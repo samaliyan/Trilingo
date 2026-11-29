@@ -585,8 +585,12 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
                 // Misspelled and the "translation" only repeats it: show the corrected word's translation instead.
                 // Also when the service left the typo as it is in English or German and only wrote it in Persian
                 // letters (anzeihen → آنزیهن), or itself suggested the same word we are sure of.
+                // Or, in automatic mode, when the service read the typo as another language than the word meant
+                // (Schmeterling as English): its "translation" is only a guess at a word that does not exist.
+                Lang fixLang = fix == null ? null : Lexicon.guessLatin(fix.word);
                 boolean sureFix = fix != null && res.hasSuggestion() && fix.word.equalsIgnoreCase(res.suggestion)
-                        && (untranslated(res) || fix.word.equalsIgnoreCase(serviceFix));
+                        && (untranslated(res) || fix.word.equalsIgnoreCase(serviceFix)
+                        || f == null && fixLang != null && fixLang != res.source);
                 if (res.hasSuggestion() && (echoes(res) || sureFix)) {
                     try {
                         Lookup fixed = engine.translate(res.suggestion, f != null ? f : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis());
@@ -2068,7 +2072,9 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
             if (c != null) c.show(WindowInsets.Type.ime());
         }
         InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-        if (im != null) im.showSoftInput(input, InputMethodManager.SHOW_IMPLICIT);
+        // an explicit request (0): this screen opens to type a word. An implicit one may be left unanswered
+        // (Android 14: the keyboard connected to the field and still stayed down)
+        if (im != null) im.showSoftInput(input, 0);
         // seen up a moment later: the later retries are not needed
         input.postDelayed(() -> {
             if (req == keyboardRequest && keyboardVisible()) keyboardCameUp = true;

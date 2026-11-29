@@ -737,6 +737,13 @@ public final class ResolveTest {
         Lookup ch = Senses.choose(new Lookup("put on", Lang.EN, rs, "Google", 1), new Senses.Option("switch on", Lang.EN, true), by, "switch on");
         eq("روشن کردن", ch.result(Lang.FA).text, "برای is dropped");
         eq("einschalten", ch.result(Lang.DE).text, "zu is dropped");
+        // "wear" comes back in German as a conjugated form: the infinitive
+        by.put(Lang.DE, "tragt");
+        eq("tragen", Senses.choose(new Lookup("put on", Lang.EN, rs, "Google", 1), new Senses.Option("wear", Lang.EN, true), by, "wear")
+                .result(Lang.DE).text, "tragt → tragen");
+        by.put(Lang.DE, "anhaben");
+        eq("anhaben", Senses.choose(new Lookup("put on", Lang.EN, rs, "Google", 1), new Senses.Option("wear", Lang.EN, true), by, "wear")
+                .result(Lang.DE).text, "an infinitive stays");
         // a phrasal verb is an action: no picture
         eq(true, MeaningSource.phrasalVerb(new Lookup("put on", Lang.EN, rs, "Google", 1)), "put on is a phrasal verb");
         eq(false, MeaningSource.phrasalVerb(new Lookup("apple pie", Lang.EN, rs, "Google", 1)), "apple pie is not");

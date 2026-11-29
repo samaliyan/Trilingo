@@ -193,10 +193,15 @@ type_text "x"
 # 2b. Misspelled word → "Did you mean", tap it
 clear_field
 type_text "hous"
-wait_for "Did you mean" "" 20
+# "Did you mean house" (tap it), or, when the service itself suggests house (be7b7ee), house shown at once
+wait_for "a correction" "^(Did you mean|Showing results for)$" 20
 shot 02b_did_you_mean 1
 expect "house" "^house$"
-tap "Did you mean house? Tap to translate it"
+if [ -n "$(nfind "Did you mean" "^Did you mean$")" ]; then
+  tap "Did you mean house? Tap to translate it"
+else
+  log "ok: hous corrected at once (the service suggested house)"
+fi
 wait_for "Haus" "Haus" 10
 expect_not "Did you mean"
 clear_field

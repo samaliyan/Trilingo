@@ -8,6 +8,9 @@
 - **Fewer failed lookups**: one of Google's three answers failing (often the one not even needed) no longer switches to the poorer backup service; one dictionary that does not answer no longer hides the whole meaning.
 - **Scan text**: a long text (also Persian) is translated in parts instead of failing; a tapped word and the whole-text translation no longer cancel each other; turning the phone keeps the photo.
 - **Learn**: turning the phone no longer ends the lesson; the summary stays after switching to another app; if notifications are refused, it says the reminder cannot appear.
+- **Which meaning, German in its dictionary form**: *put on* chosen as wear sometimes showed German *tragt*; now *tragen*.
+- **A typo read as another language**: *Schmeterling*, taken by the service for English, now shows the results for Schmetterling at once instead of only "Did you mean".
+- **Keyboard on first start**: it is asked for explicitly, so it also comes up on Android 14 right after the introduction.
 - **Smaller fixes**: choosing a meaning is not kept when recent words are off; the translate window does not keep words while you type them; a word answered on the Word card widget is not graded again in Review; renaming a folder to an existing name merges the two; the microphone stops when you leave the app; turning the phone during an update download no longer cancels it.
 
 ## 1.16 — 2026-11-29

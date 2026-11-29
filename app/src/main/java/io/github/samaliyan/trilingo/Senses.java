@@ -119,6 +119,13 @@ final class Senses {
             if (main == null || Text.clean(main).isEmpty()) main = r.text;
             // "to wear" was asked: the German "zu tragen" is tragen, the Persian "برای روشن کردن" روشن کردن
             main = Text.clean(main).replaceFirst("^(zu|to|um) ", "").replaceFirst("^برای ", "");
+            // a verb meaning comes back from the service as a conjugated form now and then (wear → "tragt"):
+            // the dictionary form, as everywhere else (tragen)
+            if (o.verb && r.lang == Lang.DE && !main.contains(" ") && !main.isEmpty()
+                    && Character.isLowerCase(main.charAt(0)) && !GermanVerbs.isInfinitive(main)) {
+                String inf = GermanVerbs.lemma(main);
+                if (inf != null && GermanVerbs.isInfinitive(inf)) main = inf;
+            }
             List<Lookup.Sense> senses = new ArrayList<>();
             for (Lookup.Sense s : r.senses) {
                 List<String> rest = new ArrayList<>();
