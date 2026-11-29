@@ -2050,7 +2050,8 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         // later, for a few seconds on a slow first start — but only until it has come up once. Once it was
         // up, closing it (the Back or hide-keyboard button) is the user's choice and it stays closed.
         input.post(() -> askKeyboard(req));
-        for (int ms : new int[]{450, 1200, 2000, 3000}) input.postDelayed(() -> askKeyboard(req), ms);
+        // (up to 6 s: on a cold start the keyboard app itself may still be starting)
+        for (int ms : new int[]{450, 1200, 2000, 3000, 4500, 6000}) input.postDelayed(() -> askKeyboard(req), ms);
     }
 
     private void askKeyboard(int req) {

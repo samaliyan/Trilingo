@@ -99,7 +99,10 @@ expect "Learn from real texts"
 tap "Get started"
 sleep 2.5
 shot 01_first_start
-keyboard_up && log "ok: keyboard open on first start" || fail "keyboard not open on first start"
+if keyboard_up 10; then KB=1; log "ok: keyboard open on first start"; else
+  KB=0; fail "keyboard not open on first start"
+  adb shell dumpsys input_method | grep -E "mInputShown|mShowRequested|mCurMethodId|mServedView|mCurFocusedWindow" | head -8 | sed 's/^/[ui]   ime: /' | tee -a "$OUT/report.txt"
+fi
 # 1.10: closed with Back, the keyboard stays closed (it used to come back up twice)
 if [ "$KB" -gt 0 ]; then
   back
