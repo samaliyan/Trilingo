@@ -165,6 +165,13 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         if (saved == null) {
             wantKeyboard = !hasText;
             handleIntent(getIntent());
+        } else if (saved.getBoolean("afterIntro", false)) {
+            // The screen was made anew while the introduction was open over it (Android may do this): the
+            // keyboard it was to open when the introduction closes still comes up — onRestart() is not called
+            // for a new screen, and the restored window would keep the keyboard hidden.
+            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                    | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+            if (Text.clean(input.getText().toString()).isEmpty()) showKeyboard();
         }
 
         try {
@@ -225,6 +232,7 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         if (forced != null) out.putString("forced", forced.code);
+        out.putBoolean("afterIntro", afterIntro);
     }
 
     @Override protected void onDestroy() {
