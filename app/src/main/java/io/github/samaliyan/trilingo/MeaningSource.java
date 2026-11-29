@@ -3,6 +3,7 @@ package io.github.samaliyan.trilingo;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Locale;
 
 /**
@@ -273,7 +274,7 @@ final class MeaningSource {
                 m.imageSource = "";
             }
             Meaning d = new Meaning(m.lang, m.word);
-            if (pictogram(d, l, kind, net)) {
+            if (pictogram(d, l, kind, net, r)) {
                 m.image = d.image;
                 m.imageCaption = "";
                 m.imageSource = d.imageSource;
@@ -292,7 +293,7 @@ final class MeaningSource {
         }
         if (m.image.isEmpty()) photo(m, l, net, de, r);
         // a thing with no photo anywhere (a word of everyday life): its drawing
-        if (m.image.isEmpty() && isNounLookup(m, l)) pictogram(m, l, Pictograms.NOUN, net);
+        if (m.image.isEmpty() && isNounLookup(m, l)) pictogram(m, l, Pictograms.NOUN, net, r);
     }
 
     private static boolean isNounLookup(Meaning m, Lookup l) {
@@ -361,23 +362,69 @@ final class MeaningSource {
      * False when no drawing is both.
      */
     static boolean pictogram(Meaning m, Lookup l, int kind, Fetch net) {
+        return pictogram(m, l, kind, net, null);
+    }
+
+    /**
+     * {@code r} (may be null) gives the built-in dictionaries: their meanings check a drawing too (پوشیدن is
+     * German anziehen; anziehen is Persian پوشیدن).
+     */
+    static boolean pictogram(Meaning m, Lookup l, int kind, Fetch net, Resolver r) {
         if (!m.image.isEmpty()) return true;
-        Lang other = l.source == Lang.EN ? Lang.DE : Lang.EN;
-        Lookup.Result tr = null;
-        for (Lookup.Result x : l.results) if (x.lang == other) tr = x;
-        if (tr == null) for (Lookup.Result x : l.results) if (x.lang != l.source) { tr = x; break; }
-        if (tr == null) return false;
-        // the translation's drawings
-        java.util.Set<Integer> allowed = new java.util.HashSet<>();
+        // the words that confirm a drawing, each with its weight: a translation shown (3), the dictionary's
+        // meaning (2), another meaning the service lists (1). A drawing needs 2: one weak meaning ("tighten"
+        // for anziehen, "take off" of a plane) is not enough.
+        List<Pictograms.Check> checks = new ArrayList<>();
+        for (Lookup.Result x : l.results) {
+            if (x.lang == l.source) continue;
+            for (String t : Pictograms.terms("", Pictograms.strip(x.text))) checks.add(new Pictograms.Check(x.lang, t, 3));
+            if (!x.senses.isEmpty()) {
+                int n = 0;
+                for (String w : x.senses.get(0).terms) {
+                    if (n >= 3) break;
+                    String t = Pictograms.strip(w);
+                    if (t.isEmpty() || Pictograms.has(checks, x.lang, t)) continue;
+                    checks.add(new Pictograms.Check(x.lang, t, 1));
+                    n++;
+                }
+            }
+        }
+        if (r != null) {
+            String sense = l.source == Lang.EN ? l.sense : "";
+            String w = sense != null && !sense.trim().isEmpty() ? sense.replaceAll("\\(.*?\\)", " ").trim() : Text.clean(l.query);
+            if (l.source == Lang.FA) {
+                if (r.deDict != null) for (String d : r.deDict.byPersian(w, 2)) Pictograms.add(checks, Lang.DE, d, 2);
+                if (r.enDict != null) for (String e : r.enDict.byPersian(w, 2)) Pictograms.add(checks, Lang.EN, e, 2);
+            } else {
+                Dict d = l.source == Lang.DE ? r.deDict : r.enDict;
+                Dict.Entry e = d == null ? null : d.find(w);
+                if (e != null && e.word.equalsIgnoreCase(w)) {
+                    for (Map.Entry<Lang, List<Lookup.Sense>> t : e.targets.entrySet()) {
+                        if (t.getValue().isEmpty()) continue;
+                        List<String> ts = t.getValue().get(0).terms;
+                        for (int i = 0; i < ts.size() && i < 2; i++) Pictograms.add(checks, t.getKey(), ts.get(i), 2);
+                    }
+                }
+            }
+        }
+        if (checks.isEmpty()) return false;
         try {
-            for (String t : Pictograms.checkTerms(tr)) allowed.addAll(Pictograms.ids(net.get(Pictograms.searchUrl(tr.lang, t)), t, kind));
+            Map<Integer, Integer> score = new java.util.HashMap<>();
+            for (Pictograms.Check c : checks) {
+                for (int id : Pictograms.ids(net.get(Pictograms.searchUrl(c.lang, c.word)), c.word, kind)) {
+                    Integer s0 = score.get(id);
+                    score.put(id, (s0 == null ? 0 : s0) + c.weight);
+                }
+            }
+            java.util.Set<Integer> allowed = new java.util.HashSet<>();
+            for (Map.Entry<Integer, Integer> e : score.entrySet()) if (e.getValue() >= 2) allowed.add(e.getKey());
             if (allowed.isEmpty()) return false;
             String sense = l.source == Lang.EN ? l.sense : "";
             String hint = Pictograms.hint(sense);
             String own = l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query);
             List<String> terms = l.source == Lang.EN ? Pictograms.terms(sense, own) : Pictograms.terms("", own);
             for (String t : terms) {
-                int id = Pictograms.best(net.get(Pictograms.searchUrl(l.source, t)), t, kind, hint, null, allowed);
+                int id = Pictograms.best(net.get(Pictograms.searchUrl(l.source, t)), t, kind, hint, null, allowed, score);
                 if (id >= 0) {
                     m.image = Pictograms.imageUrl(id);
                     m.imageCaption = "";

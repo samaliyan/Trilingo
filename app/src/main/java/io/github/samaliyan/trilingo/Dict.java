@@ -83,6 +83,19 @@ final class Dict {
     }
 
     /** The entry for a word: the same spelling first ("Essen" the noun, "essen" the verb), else any case. */
+    /** Words whose first Persian meaning is {@code fa} (پوشیدن → anziehen), most common first; at most {@code max}. */
+    List<String> byPersian(String fa, int max) {
+        List<String> out = new ArrayList<>();
+        String k = Text.clean(fa);
+        for (Entry e : entries) {
+            List<Lookup.Sense> s = e.targets.get(Lang.FA);
+            if (s == null || s.isEmpty() || s.get(0).terms.isEmpty()) continue;
+            if (Text.clean(s.get(0).terms.get(0)).equals(k) && !out.contains(e.word)) out.add(e.word);
+            if (out.size() >= max) break;
+        }
+        return out;
+    }
+
     Entry find(String word) {
         String w = Text.clean(word);
         if (lang == Lang.EN && w.toLowerCase(Locale.ROOT).startsWith("to ")) w = w.substring(3);
