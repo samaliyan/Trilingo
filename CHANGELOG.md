@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.17 — 2026-11-29
+
+- **A drawing for a misspelt word**: *anzeihen* shown with "Did you mean anziehen" now gets the drawing of anziehen (it was looked for under the typo). One picture search that does not answer no longer loses the drawing, and a meaning whose picture could not be fetched is tried again the next time instead of staying without one until the app is closed.
+- **Backups keep your learning**: the Learn plan (stages, level, words per day) and the grammar lessons read are now in the backup, and restoring brings back your streak and charts. A restored reminder is set at once. A backup saved by an editor that adds a hidden mark at the start (BOM) is accepted; a damaged setting in it is skipped instead of making the app fail to start.
+- **Safer saved words**: saving waits until the file is really on the phone's storage, so a power cut cannot leave an empty file; a file that cannot be read is kept aside (notebook.json.bad) instead of being replaced.
+- **Fewer failed lookups**: one of Google's three answers failing (often the one not even needed) no longer switches to the poorer backup service; one dictionary that does not answer no longer hides the whole meaning.
+- **Scan text**: a long text (also Persian) is translated in parts instead of failing; a tapped word and the whole-text translation no longer cancel each other; turning the phone keeps the photo.
+- **Learn**: turning the phone no longer ends the lesson; the summary stays after switching to another app; if notifications are refused, it says the reminder cannot appear.
+- **Smaller fixes**: choosing a meaning is not kept when recent words are off; the translate window does not keep words while you type them; a word answered on the Word card widget is not graded again in Review; renaming a folder to an existing name merges the two; the microphone stops when you leave the app; turning the phone during an update download no longer cancels it.
+
 ## 1.16 — 2026-11-29
 
 - **Drawings checked in two languages**: a drawing is looked for in the word's own language (anziehen, پوشیدن) and must also be a drawing of its translation or of the built-in dictionary's meaning. No more sun lotion for *anziehen*, a plane for *take off* (clothes), a request for *bestellen* (now ordering at a table), or worn-out gears for *پوشیدن*. A verb or an adjective never shows a Wikipedia photo, and is never explained by a Wikipedia article on something else of that name.
