@@ -58,6 +58,26 @@ scroll_to() {
   done
   [ "${3:-}" = quiet ] || fail "could not scroll to '$1'"; return 1
 }
+# into_reach LABEL → moves the row up if it sits at the bottom edge of the screen: a swipe that starts
+# there is taken by the system's gesture bar (Android 10+) and never reaches the list
+into_reach() {
+  local label="$1" p h
+  h=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f2)
+  for i in 1 2 3; do
+    p=$(nfind "$label"); [ -n "$p" ] || return 1
+    [ "${p#* }" -lt $((h - 350)) ] && return 0
+    adb shell input swipe 540 1100 540 800 400; sleep 0.6
+  done
+  return 0
+}
+# keyboard_up [seconds] → true once the keyboard is shown (a slow emulator needs a few seconds)
+keyboard_up() {
+  for i in $(seq 1 "${1:-8}"); do
+    [ "$(adb shell dumpsys input_method | grep -c "mInputShown=true")" -gt 0 ] && return 0
+    sleep 1
+  done
+  return 1
+}
 
 log "API $API"
 adb install -r "$APK" || { echo "install failed"; exit 1; }
@@ -79,8 +99,7 @@ expect "Learn from real texts"
 tap "Get started"
 sleep 2.5
 shot 01_first_start
-KB=$(adb shell dumpsys input_method | grep -c "mInputShown=true")
-[ "$KB" -gt 0 ] && log "ok: keyboard open on first start" || fail "keyboard not open on first start"
+keyboard_up && log "ok: keyboard open on first start" || fail "keyboard not open on first start"
 # 1.10: closed with Back, the keyboard stays closed (it used to come back up twice)
 if [ "$KB" -gt 0 ]; then
   back
@@ -695,12 +714,14 @@ tap "Undo"                         # right away: the bar goes after 8 s, and eac
 sleep 1
 scroll_to "fernsehen" && log "ok: undo brought the word back"
 # swipe left removes (with Undo), swipe right saves
+into_reach "fernsehen" || true
 P=$(nfind "fernsehen")
 if [ -n "$P" ]; then set -- $P; adb shell input swipe 900 $2 100 $2 250; sleep 1.2; fi
 shot 10b_swiped_away 0.3
 expect "Removed “fernsehen”"
 expect_not "fernsehen"
 scroll_to "Gift"
+into_reach "Gift" || true
 P=$(nfind "Gift")
 if [ -n "$P" ]; then set -- $P; adb shell input swipe 150 $2 950 $2 250; sleep 1.2; fi
 shot 10c_swiped_saved 0.3
