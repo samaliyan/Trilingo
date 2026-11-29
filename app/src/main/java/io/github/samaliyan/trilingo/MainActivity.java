@@ -565,6 +565,10 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
                 // "put on" as wear (پوشیدن · tragen), not the service's word-for-word قرار دادن. The others are
                 // a tap away under "Which meaning?".
                 res = firstMeaning(res, service);
+                final String serviceFix = res.suggestion;
+                // A single word no list knows, with a correction we are sure of (anzeihen → anziehen)
+                Spelling.Candidate fix = prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
+                if (fix != null && fix.cost >= 0.85) fix = null;
                 // No correction from the service for a word it does not know: the closest word of the built-in list.
                 if (!res.hasSuggestion() && echoes(res)) {
                     // automatic and one word: English and German both (Termien is German, though the
@@ -575,19 +579,14 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
                 }
                 // The service "translated" a word no list knows (hous → Haus): a very likely correction is
                 // still offered, without replacing the answer.
-                if (!res.hasSuggestion() && !echoes(res) && prep.split == null && !query.contains(" ")) {
-                    // automatic: English and German both (the service may take a German typo for English)
-                    Spelling.Candidate c = null;
-                    if (f == null) c = Lexicon.bestAny(query);
-                    else if (!(f == Lang.EN && Character.isUpperCase(query.charAt(0)))) {
-                        List<Spelling.Candidate> all = Lexicon.spellings(query, f, 1);
-                        c = all.isEmpty() ? null : all.get(0);
-                    }
-                    if (c != null && c.cost < 0.85) res = res.withSuggestion(c.word);
-                }
+                if (!res.hasSuggestion() && !echoes(res) && fix != null) res = res.withSuggestion(fix.word);
                 if (!res.hasSuggestion() && umlautHint != null) res = res.withSuggestion(umlautHint);
                 // Misspelled and the "translation" only repeats it: show the corrected word's translation instead.
-                if (res.hasSuggestion() && echoes(res)) {
+                // Also when the service left the typo as it is in English or German and only wrote it in Persian
+                // letters (anzeihen → آنزیهن), or itself suggested the same word we are sure of.
+                boolean sureFix = fix != null && res.hasSuggestion() && fix.word.equalsIgnoreCase(res.suggestion)
+                        && (untranslated(res) || fix.word.equalsIgnoreCase(serviceFix));
+                if (res.hasSuggestion() && (echoes(res) || sureFix)) {
                     try {
                         Lookup fixed = engine.translate(res.suggestion, f != null ? f : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis());
                         res = fixed;
@@ -694,6 +693,28 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
     static boolean echoes(Lookup l) {
         for (Lookup.Result r : l.results) if (!Text.key(r.text).equals(Text.key(l.query))) return false;
         return true;
+    }
+
+    /**
+     * The service left the word as it is in English or German (a typo it did not know: anzeihen → anzeihen),
+     * whatever it wrote in Persian letters (often only the same sounds: آنزیهن).
+     */
+    static boolean untranslated(Lookup l) {
+        for (Lookup.Result r : l.results)
+            if (r.lang != Lang.FA && Text.key(r.text).equals(Text.key(l.query))) return true;
+        return false;
+    }
+
+    /**
+     * The best correction of a typed word, or null: automatic, in English and German both (the service may take
+     * a German typo for English); a chosen language in that language only (an English word with a capital is
+     * taken for a name).
+     */
+    private static Spelling.Candidate likelyFix(String query, Lang f) {
+        if (f == null) return Lexicon.bestAny(query);
+        if (f == Lang.EN && Character.isUpperCase(query.charAt(0))) return null;
+        List<Spelling.Candidate> all = Lexicon.spellings(query, f, 1);
+        return all.isEmpty() ? null : all.get(0);
     }
 
     /** The word is saved to the history once the user has stopped typing (or copied it, pressed Enter…). */
