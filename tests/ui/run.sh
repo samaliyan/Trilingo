@@ -101,7 +101,14 @@ sleep 2.5
 shot 01_first_start
 if keyboard_up 10; then KB=1; log "ok: keyboard open on first start"; else
   KB=0; fail "keyboard not open on first start"
-  adb shell dumpsys input_method | grep -E "mInputShown|mShowRequested|mCurMethodId|mServedView|mCurFocusedWindow" | head -8 | sed 's/^/[ui]   ime: /' | tee -a "$OUT/report.txt"
+  # why: is the field focused, which window has focus, did the app ask for the keyboard
+  { echo "--- first start, no keyboard ---"
+    adb shell dumpsys input_method | grep -E "mInputShown|mShowRequested|mCurFocusedWindow=|mServedView|mCurClient=|mCurMethodId" | head -12
+    adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | head -4
+    grep -o 'focused="true"[^>]*' "$OUT/01_first_start.xml" | head -3
+    adb logcat -d | grep -E "$PKG|InputMethod|ImeTracker" | tail -40
+  } > "$OUT/first_start_keyboard.txt" 2>&1
+  sed 's/^/[ui]   /' "$OUT/first_start_keyboard.txt" | head -30
 fi
 # 1.10: closed with Back, the keyboard stays closed (it used to come back up twice)
 if [ "$KB" -gt 0 ]; then
