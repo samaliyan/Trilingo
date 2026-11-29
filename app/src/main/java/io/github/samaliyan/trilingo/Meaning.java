@@ -36,6 +36,8 @@ final class Meaning {
     final List<String> audio = new ArrayList<>();
     /** Picture: a Wikimedia Commons file name (or a full URL), its caption, and where it was found. */
     String image = "", imageCaption = "", imageSource = "";
+    /** A search for the picture failed (no answer): this meaning is not kept, so the next look tries again. */
+    boolean incomplete;
     /**
      * When the meaning is not the word's own entry, what it is instead ("Meaning of Assistentin", "From
      * Wikipedia", "The words of this sentence"); "" for the word's own meaning. Kind: one of NOTE_*.

@@ -70,6 +70,7 @@ final class MeaningSource {
             // the picture of the chosen meaning (anziehen for "put on" as wear), not of the word's first one
             Meaning p = new Meaning(m.lang, m.word);
             picture(p, l, net, german, r);
+            if (p.incomplete) m.incomplete = true;
             if (!p.image.isEmpty()) {
                 m.image = p.image;
                 m.imageCaption = p.imageCaption;
@@ -240,6 +241,17 @@ final class MeaningSource {
         }
     }
 
+    /**
+     * The lookup of a misspelt word as if the correction had been typed: the word lists do not know the typed
+     * word, but they know its "Did you mean" (anzeihen → anziehen). The translations stay (the service read the
+     * typo as the word meant); else the lookup as it is.
+     */
+    static Lookup spelled(Lookup l, Resolver r) {
+        if (r == null || !l.hasSuggestion() || l.source == Lang.FA) return l;
+        if (r.isWord(l.source, l.query) || !r.isWord(l.source, l.suggestion)) return l;
+        return new Lookup(Text.clean(l.suggestion), l.source, l.results, l.service, l.time, "", "", l.sense);
+    }
+
     /** German prefixes of separable and inseparable verbs, longest first (einschlafen → schlafen). */
     private static final String[] PREFIXES = {"zurück", "zusammen", "weiter", "herein", "heraus", "hinaus", "vorbei", "entgegen",
             "durch", "nach", "fern", "fest", "weg", "hin", "her", "auf", "aus", "ein", "mit", "vor", "zu", "ab", "an", "be", "er",
@@ -260,6 +272,8 @@ final class MeaningSource {
     static void picture(Meaning m, Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Resolver r) {
         // a number: the app draws it (Wikipedia's "25" or "1000" is a year, a calendar)
         if (Resolver.NUMBER.equals(l.service)) return;
+        // a misspelt word shown with "Did you mean": the picture of the word meant (anzeihen → anziehen)
+        l = spelled(l, r);
         String de = germanWord(l);
         if (de != null && german != null) de = german.apply(de);
         boolean verb = isVerb(m, l) || (de != null && isGermanInfinitive(de)) || phrasalVerb(l);
@@ -274,7 +288,9 @@ final class MeaningSource {
                 m.imageSource = "";
             }
             Meaning d = new Meaning(m.lang, m.word);
-            if (pictogram(d, l, kind, net, r)) {
+            boolean drawn = pictogram(d, l, kind, net, r);
+            if (d.incomplete) m.incomplete = true;
+            if (drawn) {
                 m.image = d.image;
                 m.imageCaption = "";
                 m.imageSource = d.imageSource;
@@ -411,7 +427,15 @@ final class MeaningSource {
         try {
             Map<Integer, Integer> score = new java.util.HashMap<>();
             for (Pictograms.Check c : checks) {
-                for (int id : Pictograms.ids(net.get(Pictograms.searchUrl(c.lang, c.word)), c.word, kind)) {
+                // one search that fails (slow answer, server error) costs only its own word, not the drawing
+                String body;
+                try {
+                    body = net.get(Pictograms.searchUrl(c.lang, c.word));
+                } catch (IOException e) {
+                    m.incomplete = true;
+                    continue;
+                }
+                for (int id : Pictograms.ids(body, c.word, kind)) {
                     Integer s0 = score.get(id);
                     score.put(id, (s0 == null ? 0 : s0) + c.weight);
                 }
@@ -424,7 +448,14 @@ final class MeaningSource {
             String own = l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query);
             List<String> terms = l.source == Lang.EN ? Pictograms.terms(sense, own) : Pictograms.terms("", own);
             for (String t : terms) {
-                int id = Pictograms.best(net.get(Pictograms.searchUrl(l.source, t)), t, kind, hint, null, allowed, score);
+                String body;
+                try {
+                    body = net.get(Pictograms.searchUrl(l.source, t));
+                } catch (IOException e) {
+                    m.incomplete = true;
+                    continue;
+                }
+                int id = Pictograms.best(body, t, kind, hint, null, allowed, score);
                 if (id >= 0) {
                     m.image = Pictograms.imageUrl(id);
                     m.imageCaption = "";
@@ -432,7 +463,7 @@ final class MeaningSource {
                     return true;
                 }
             }
-        } catch (IOException | RuntimeException e) {
+        } catch (RuntimeException e) {
             return false;
         }
         return false;

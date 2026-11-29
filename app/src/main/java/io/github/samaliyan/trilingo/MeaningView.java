@@ -88,7 +88,8 @@ final class MeaningView {
         loading.add(k);
         Net.run(() -> MeaningSource.load(l, Net::get, Lexicon.resolver()), (m, err) -> {
             loading.remove(k);
-            if (m != null) CACHE.put(k, m);
+            // kept for this session, unless a picture search failed: then the next look tries again
+            if (m != null && !m.incomplete) CACHE.put(k, m);
             if (!k.equals(shownKey) || act.isDestroyed()) return;
             LinearLayout pb = shownPicture, mb = shownMeaning;
             if (m == null) {

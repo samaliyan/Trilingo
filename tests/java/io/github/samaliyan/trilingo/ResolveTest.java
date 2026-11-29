@@ -51,6 +51,7 @@ public final class ResolveTest {
         course(nouns);
         polish(nouns);
         misdetected(en, de);
+        typoPicture();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -197,6 +198,62 @@ public final class ResolveTest {
                 if (pairs[i].startsWith("$") ? url.endsWith(pairs[i].substring(1)) : url.contains(pairs[i])) return pairs[i + 1];
             return "";
         };
+    }
+
+    static String drawing(int id, String keyword, String cats) {
+        StringBuilder k = new StringBuilder();
+        for (String w : keyword.split(",")) k.append(k.length() > 0 ? "," : "").append("{\"keyword\":\"").append(w).append("\",\"type\":3}");
+        StringBuilder c = new StringBuilder();
+        for (String w : cats.split(",")) c.append(c.length() > 0 ? "," : "").append('"').append(w).append('"');
+        return "{\"_id\":" + id + ",\"sex\":false,\"violence\":false,\"keywords\":[" + k + "],\"categories\":[" + c + "],\"tags\":[]}";
+    }
+
+    /**
+     * anzeihen, translated by the service with "Did you mean anziehen": the drawing of anziehen. One drawing
+     * search that fails costs only its own word, and the meaning is marked to be tried again.
+     */
+    static void typoPicture() throws IOException {
+        java.util.Map<String, String> pages = new java.util.HashMap<>();
+        String dress = "[" + drawing(6627, "dress,get dressed,put on", "usual verbs,routine") + "]";
+        pages.put(Pictograms.searchUrl(Lang.DE, "anziehen"), "[" + drawing(6627, "bekleiden,anziehen", "usual verbs,routine") + ","
+                + drawing(23771, "anziehen,magnetisch anziehen", "verb,physics") + "]");
+        pages.put(Pictograms.searchUrl(Lang.EN, "put on"), dress);
+        pages.put(Pictograms.searchUrl(Lang.EN, "dress"), dress);
+        pages.put(Pictograms.searchUrl(Lang.FA, "پوشیدن"), "[" + drawing(6627, "لباس پوشیدن,پوشیدن", "usual verbs") + "]");
+        List<String> asked = new ArrayList<>();
+        MeaningSource.Fetch net = url -> {
+            asked.add(url);
+            String p = pages.get(url);
+            return p == null ? "" : p;
+        };
+        Lookup typo = new Lookup("anzeihen", Lang.DE, java.util.Arrays.asList(
+                new Lookup.Result(Lang.EN, "put on", new ArrayList<>()),
+                new Lookup.Result(Lang.FA, "پوشیدن", new ArrayList<>())), "Google", 0, "anziehen");
+        eq("anziehen", MeaningSource.spelled(typo, r).query, "the word meant");
+        eq("anzeihen", MeaningSource.spelled(typo, null).query, "no word lists: as typed");
+        eq("Haus", MeaningSource.spelled(new Lookup("Haus", Lang.DE, new ArrayList<>(), "Google", 0, "Hals"), r).query,
+                "a known word stays, whatever the suggestion");
+        Meaning m = new Meaning(Lang.DE, "anzeihen");
+        MeaningSource.picture(m, typo, net, r::germanCase, r);
+        eq(Pictograms.imageUrl(6627), m.image, "anzeihen → the drawing of anziehen");
+        ok(!asked.contains(Pictograms.searchUrl(Lang.DE, "anzeihen")), "not searched as misspelt");
+        ok(!m.incomplete, "nothing failed");
+        // the search for "put on" fails: the others still confirm the drawing
+        MeaningSource.Fetch flaky = url -> {
+            if (url.equals(Pictograms.searchUrl(Lang.EN, "put on"))) throw new IOException("timeout");
+            return net.get(url);
+        };
+        m = new Meaning(Lang.DE, "anziehen");
+        MeaningSource.picture(m, new Lookup("anziehen", Lang.DE, typo.results, "Google", 0), flaky, r::germanCase, r);
+        eq(Pictograms.imageUrl(6627), m.image, "one failed search does not lose the drawing");
+        ok(m.incomplete, "marked to be tried again");
+        // every search fails: no drawing, and not kept
+        m = new Meaning(Lang.DE, "anziehen");
+        MeaningSource.picture(m, new Lookup("anziehen", Lang.DE, typo.results, "Google", 0), url -> {
+            throw new IOException("offline");
+        }, r::germanCase, r);
+        eq("", m.image, "offline: no drawing");
+        ok(m.incomplete, "offline: tried again later");
     }
 
     /** "put on" kept as German by an older version is removed once the word lists know it is English. */
