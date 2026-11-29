@@ -37,9 +37,20 @@ final class Engine {
     }
 
     static final int TIMEOUT = 9000;
+    /**
+     * A whole lookup, both services together, ends within this time: a lookup that fails no longer keeps
+     * the spinner for up to a minute (9 s per request, up to three rounds).
+     */
+    static final int TOTAL = 15000;
+    /** Of the total, the time kept for the backup service when the first one does not answer. */
+    static final int BACKUP_MIN = 5000;
 
     private final Http http;
-    private final ExecutorService pool = Executors.newFixedThreadPool(3, r -> {
+    /** The whole lookup's time and the backup's share (ms); changed only by tests. */
+    int total = TOTAL, backupMin = BACKUP_MIN;
+    // more threads than requests in one round: a request given up on (time is over) may still hold its
+    // thread until its own timeout, and the next lookup does not wait for it
+    private final ExecutorService pool = Executors.newFixedThreadPool(6, r -> {
         Thread t = new Thread(r, "translate");
         t.setDaemon(true);          // never keeps the app process (or a test) alive
         return t;
@@ -59,17 +70,36 @@ final class Engine {
      * @param service preferred service ({@link Services#GOOGLE} or {@link Services#MYMEMORY})
      */
     Lookup translate(String q, Lang forced, int service, long now) throws Failure {
+        long start = clock();
+        // the first service has the time but what is kept for the second; the second has what is left
+        long firstEnd = start + total - backupMin, end = start + total;
         IOException first;
         try {
-            return service == Services.MYMEMORY ? myMemory(q, forced, now) : google(q, forced, now);
+            return service == Services.MYMEMORY ? myMemory(q, forced, now, firstEnd) : google(q, forced, now, firstEnd);
         } catch (IOException e) {
             first = e;
         }
         try {
-            return service == Services.MYMEMORY ? google(q, forced, now) : myMemory(q, forced, now);
+            return service == Services.MYMEMORY ? google(q, forced, now, end) : myMemory(q, forced, now, end);
         } catch (IOException e) {
             throw new Failure(isOffline(first) && isOffline(e), first);
         }
+    }
+
+    /** How long to wait for an answer that is due by {@code end} (a moment more than the request's own limit). */
+    private static long patience(long end) {
+        return Math.max(1, end - clock() + 250);
+    }
+
+    private static long clock() {
+        return System.nanoTime() / 1_000_000L;
+    }
+
+    /** The time left until {@code end} for one request (never more than {@link #TIMEOUT}); throws when none. */
+    private static int left(long end) throws IOException {
+        long l = end - clock();
+        if (l <= 0) throw new java.net.SocketTimeoutException("no answer in time");
+        return (int) Math.min(TIMEOUT, Math.max(500, l));
     }
 
     private static boolean isOffline(Throwable e) {
@@ -83,18 +113,18 @@ final class Engine {
 
     // ------------------------------------------------------------------ Google
 
-    private Lookup google(String q, Lang forced, long now) throws IOException {
+    private Lookup google(String q, Lang forced, long now, long end) throws IOException {
         Lang src = forced != null ? forced : Text.hasPersian(q) ? Lang.FA : null;
         if (src != null) {
             Lang[] t = src.targets();
-            List<Services.Answer> a = all(gReq(q, src.code, t[0]), gReq(q, src.code, t[1]));
+            List<Services.Answer> a = all(end, gReq(q, src.code, t[0], end), gReq(q, src.code, t[1], end));
             return make(q, src, a.get(0).result, a.get(1).result, Services.GOOGLE, now, spell(a), base(a));
         }
         // Automatic Latin text: ask for all three at once and keep what fits the detected language.
         // The Persian answer is always needed (it says the language); of the English and German answers only
         // the one that is not the detected language is: a failure of the other one does not cost the answer.
         IOException[] failed = new IOException[3];
-        List<Services.Answer> a = some(failed, gReq(q, "auto", Lang.FA), gReq(q, "auto", Lang.EN), gReq(q, "auto", Lang.DE));
+        List<Services.Answer> a = some(end, failed, gReq(q, "auto", Lang.FA, end), gReq(q, "auto", Lang.EN, end), gReq(q, "auto", Lang.DE, end));
         if (a.get(0) == null) throw failed[0];
         Lang det = Lang.of(a.get(0).detected);
         if (det == null || det == Lang.FA) {
@@ -109,7 +139,7 @@ final class Engine {
             }
             if (det == null || det == Lang.FA) det = Text.guessLatin(q);
             Lang[] t = det.targets();
-            List<Services.Answer> b = all(gReq(q, det.code, t[0]), gReq(q, det.code, t[1]));
+            List<Services.Answer> b = all(end, gReq(q, det.code, t[0], end), gReq(q, det.code, t[1], end));
             return make(q, det, b.get(0).result, b.get(1).result, Services.GOOGLE, now, spell(b), base(b));
         }
         Services.Answer fa = a.get(0), other = det == Lang.EN ? a.get(2) : a.get(1);
@@ -119,21 +149,21 @@ final class Engine {
         return make(q, det, r0.result, r1.result, Services.GOOGLE, now, spell(a), base(a));
     }
 
-    private Callable<Services.Answer> gReq(String q, String sl, Lang tl) {
-        return () -> Services.parseGoogle(http.get(Services.googleUrl(q, sl, tl), TIMEOUT), tl);
+    private Callable<Services.Answer> gReq(String q, String sl, Lang tl, long end) {
+        return () -> Services.parseGoogle(http.get(Services.googleUrl(q, sl, tl), left(end)), tl);
     }
 
     // ------------------------------------------------------------------ MyMemory
 
-    private Lookup myMemory(String q, Lang forced, long now) throws IOException {
+    private Lookup myMemory(String q, Lang forced, long now, long end) throws IOException {
         Lang src = forced != null ? forced : Text.hasPersian(q) ? Lang.FA : Text.guessLatin(q);
         Lang[] t = src.targets();
-        List<Services.Answer> a = all(mReq(q, src, t[0]), mReq(q, src, t[1]));
+        List<Services.Answer> a = all(end, mReq(q, src, t[0], end), mReq(q, src, t[1], end));
         return make(q, src, a.get(0).result, a.get(1).result, Services.MYMEMORY, now, "", "");
     }
 
-    private Callable<Services.Answer> mReq(String q, Lang sl, Lang tl) {
-        return () -> Services.parseMyMemory(http.get(Services.myMemoryUrl(q, sl, tl), TIMEOUT), tl);
+    private Callable<Services.Answer> mReq(String q, Lang sl, Lang tl, long end) {
+        return () -> Services.parseMyMemory(http.get(Services.myMemoryUrl(q, sl, tl), left(end)), tl);
     }
 
     // ------------------------------------------------------------------ helpers
@@ -167,7 +197,7 @@ final class Engine {
      * place). Closing the screen or an interruption still fails the whole lookup.
      */
     @SafeVarargs
-    private final List<Services.Answer> some(IOException[] failed, Callable<Services.Answer>... calls) throws IOException {
+    private final List<Services.Answer> some(long end, IOException[] failed, Callable<Services.Answer>... calls) throws IOException {
         List<Future<Services.Answer>> fs = new ArrayList<>();
         try {
             for (Callable<Services.Answer> c : calls) fs.add(pool.submit(c));
@@ -178,7 +208,11 @@ final class Engine {
         List<Services.Answer> out = new ArrayList<>();
         for (int i = 0; i < fs.size(); i++) {
             try {
-                out.add(fs.get(i).get());
+                out.add(fs.get(i).get(patience(end), java.util.concurrent.TimeUnit.MILLISECONDS));
+            } catch (java.util.concurrent.TimeoutException e) {
+                fs.get(i).cancel(true);
+                failed[i] = new java.net.SocketTimeoutException("no answer in time");
+                out.add(null);
             } catch (ExecutionException e) {
                 Throwable c = e.getCause();
                 failed[i] = c instanceof IOException ? (IOException) c : new IOException(c);
@@ -196,7 +230,7 @@ final class Engine {
     }
 
     @SafeVarargs
-    private final List<Services.Answer> all(Callable<Services.Answer>... calls) throws IOException {
+    private final List<Services.Answer> all(long end, Callable<Services.Answer>... calls) throws IOException {
         List<Future<Services.Answer>> fs = new ArrayList<>();
         try {
             for (Callable<Services.Answer> c : calls) fs.add(pool.submit(c));
@@ -207,7 +241,10 @@ final class Engine {
         }
         List<Services.Answer> out = new ArrayList<>();
         try {
-            for (Future<Services.Answer> f : fs) out.add(f.get());
+            for (Future<Services.Answer> f : fs) out.add(f.get(patience(end), java.util.concurrent.TimeUnit.MILLISECONDS));
+        } catch (java.util.concurrent.TimeoutException e) {
+            for (Future<Services.Answer> f : fs) f.cancel(true);
+            throw new java.net.SocketTimeoutException("no answer in time");
         } catch (ExecutionException e) {
             for (Future<Services.Answer> f : fs) f.cancel(true);
             Throwable c = e.getCause();

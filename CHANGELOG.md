@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18 — 2026-11-29
+
+- **A lookup that gets no answer ends in 15 seconds**, not up to a minute: both translation services together have 15 seconds (the backup service always keeps at least 5 of them), so a slow or silent service no longer keeps the spinner turning. A request the app has given up on no longer holds up the next lookup.
+
 ## 1.17 — 2026-11-29
 
 - **A drawing for a misspelt word**: *anzeihen* shown with "Did you mean anziehen" now gets the drawing of anziehen (it was looked for under the typo). One picture search that does not answer no longer loses the drawing, and a meaning whose picture could not be fetched is tried again the next time instead of staying without one until the app is closed.

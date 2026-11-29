@@ -282,7 +282,7 @@ public final class CoreTest {
 
     // ------------------------------------------------------------------ Engine with a fake network
 
-    static final class Fake implements Engine.Http {
+    static class Fake implements Engine.Http {
         final Map<String, String> answers = new ConcurrentHashMap<>();
         final List<String> calls = Collections.synchronizedList(new ArrayList<>());
         boolean googleDown, memoryDown, offline;
@@ -339,6 +339,55 @@ public final class CoreTest {
         f.answers.put("langpair=en%7Cfa", mm(KHANE, 200));
         f.answers.put("langpair=en%7Cde", mm("Haus", 200));
         eq("MyMemory", new Engine(f).translate("house", null, Services.GOOGLE, 1).service, "a needed failed request: backup");
+
+        // Google does not answer at all: the backup is asked in time, the whole lookup ends within its limit
+        Fake slow = new Fake() {
+            @Override public String get(String url, int timeoutMs) throws IOException {
+                if (url.contains("googleapis")) {
+                    try {
+                        Thread.sleep(Math.min(timeoutMs, 3000));
+                    } catch (InterruptedException ie) {
+                        Thread.currentThread().interrupt();
+                    }
+                    throw new java.net.SocketTimeoutException("read timed out");
+                }
+                return super.get(url, timeoutMs);
+            }
+        };
+        slow.answers.put("langpair=en%7Cfa", mm(KHANE, 200));
+        slow.answers.put("langpair=en%7Cde", mm("Haus", 200));
+        Engine se = new Engine(slow);
+        se.total = 1500;
+        se.backupMin = 600;
+        long t0 = System.nanoTime();
+        l = se.translate("house", null, Services.GOOGLE, 1);
+        long ms = (System.nanoTime() - t0) / 1_000_000L;
+        eq("MyMemory", l.service, "no answer from Google: the backup");
+        ok(ms < 1500, "within the time of a lookup (" + ms + " ms)");
+        // nothing answers: the failure comes within the limit, not after a minute
+        Fake dead = new Fake() {
+            @Override public String get(String url, int timeoutMs) throws IOException {
+                try {
+                    Thread.sleep(timeoutMs);
+                } catch (InterruptedException ie) {
+                    Thread.currentThread().interrupt();
+                }
+                throw new java.net.SocketTimeoutException("read timed out");
+            }
+        };
+        Engine de = new Engine(dead);
+        de.total = 1500;
+        de.backupMin = 600;
+        t0 = System.nanoTime();
+        boolean failed = false;
+        try {
+            de.translate("Haus", null, Services.GOOGLE, 1);
+        } catch (Engine.Failure x) {
+            failed = true;
+        }
+        ms = (System.nanoTime() - t0) / 1_000_000L;
+        ok(failed, "no service: a failure");
+        ok(ms < 2200, "and it comes in time (" + ms + " ms)");
 
         // Detected as Dutch: candidate list contains German → translate again from German
         f = new Fake();
