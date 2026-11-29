@@ -146,12 +146,18 @@ final class Net {
         return IMAGES.get(url);
     }
 
+    static final int MAX_READ = 12 * 1024 * 1024;
+
     private static byte[] read(InputStream in) throws IOException {
         try (InputStream i = in) {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buf = new byte[16384];
             int n;
-            while ((n = i.read(buf)) > 0) out.write(buf, 0, n);
+            while ((n = i.read(buf)) > 0) {
+                out.write(buf, 0, n);
+                // a page or picture this big is not one the app can use (a huge original photo): stop
+                if (out.size() > MAX_READ) throw new IOException("too big");
+            }
             return out.toByteArray();
         }
     }

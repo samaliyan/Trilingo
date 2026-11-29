@@ -51,7 +51,10 @@ final class Updater {
     private static final Pattern VERSION = Pattern.compile("(?m)^version=(\\S+)\\s*$");
     private static final String ACTION = "io.github.samaliyan.trilingo.INSTALL_RESULT";
     private static final int MAX_APK = 80 * 1024 * 1024;
-    private static final Pattern CODE = Pattern.compile("code=(\\d{1,9})");
+    /** The build number: its own line at the end of the release notes (not a "code=" in the text above it). */
+    private static final Pattern CODE = Pattern.compile("(?m)^code=(\\d{1,9})\\s*$");
+    /** An update downloaded while its screen was turned (and so made anew): installed by the new screen. */
+    private static volatile File readyApk;
 
     private final Activity act;
     private final Ui ui;
@@ -63,6 +66,13 @@ final class Updater {
     Updater(Activity a, Ui ui) {
         act = a;
         this.ui = ui;
+        File ready = readyApk;
+        if (ready != null) {
+            readyApk = null;
+            if (ready.isFile()) a.getWindow().getDecorView().post(() -> {
+                if (!a.isFinishing() && !a.isDestroyed()) install(ready);
+            });
+        }
     }
 
     int versionCode() {
@@ -110,7 +120,15 @@ final class Updater {
                     body = VERSION.matcher(body).replaceAll("");
                 }
                 Matcher m = CODE.matcher(body);
-                if (!m.find()) throw new java.io.IOException("no build number");
+                if (!m.find()) {
+                    // release notes written by hand, without the build line: the release file has it
+                    body = readText(INFO_URL, silent ? 8000 : 15000);
+                    Matcher vm = VERSION.matcher(body);
+                    if (vm.find()) version = vm.group(1);
+                    body = VERSION.matcher(body).replaceAll("");
+                    m = CODE.matcher(body);
+                    if (!m.find()) throw new java.io.IOException("no build number");
+                }
                 int code = Integer.parseInt(m.group(1));
                 final String notes = CODE.matcher(body).replaceAll("").trim();
                 final String ver = version;
@@ -204,7 +222,10 @@ final class Updater {
                 if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("cache");
                 HttpURLConnection c = open(APK_URL, 30000);
                 long len = c.getContentLengthLong();
-                if (len > MAX_APK) throw new IOException("too big");
+                if (len > MAX_APK) {
+                    c.disconnect();
+                    throw new IOException("too big");
+                }
                 int total = 0, last = -1;
                 boolean zip = false;
                 try (InputStream in = c.getInputStream(); OutputStream out = new FileOutputStream(tmp)) {
@@ -238,7 +259,10 @@ final class Updater {
                 if (code <= versionCode()) throw new IOException("not newer");
                 if (apk.exists() && !apk.delete()) throw new IOException("cache");
                 if (!tmp.renameTo(apk)) throw new IOException("rename");
+                // kept for the next screen in case this one was turned meanwhile (then ui() does not run)
+                readyApk = apk;
                 ui(() -> {
+                    readyApk = null;
                     dismiss(dlg);
                     install(apk);
                 });
@@ -345,7 +369,8 @@ final class Updater {
 
     /** Called when the screen closes: stops a running download. A started installation still finishes. */
     void destroy() {
-        cancelled = true;
+        // turning the phone makes the screen anew: the download goes on and the new screen installs it
+        if (act.isFinishing()) cancelled = true;
     }
 
     // ------------------------------------------------------------------ network helpers

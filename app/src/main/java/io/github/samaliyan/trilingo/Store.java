@@ -191,8 +191,38 @@ final class Store {
             else if (v instanceof Long) out.put(e.getKey(), "l:" + v);
             else if (v instanceof Float) out.put(e.getKey(), "f:" + v);
             else if (v instanceof String) out.put(e.getKey(), "s:" + v);
+            else if (v instanceof java.util.Set) {                    // the grammar lessons read
+                StringBuilder b = new StringBuilder("S:[");
+                boolean first = true;
+                for (Object o : new java.util.TreeSet<>((java.util.Set<?>) v)) {
+                    if (!(o instanceof String)) continue;
+                    b.append(first ? "" : ",").append(Json.quote((String) o));
+                    first = false;
+                }
+                out.put(e.getKey(), b.append(']').toString());
+            }
         }
         return out;
+    }
+
+    /**
+     * The kind of each setting the app reads ('b' yes/no, 'i' number, 's' text, 'S' set of texts); a setting
+     * of another kind in a backup (a damaged or edited file) would make every start of the app fail.
+     */
+    static char kind(String key) {
+        switch (key) {
+            case K_SAVE_HISTORY: case K_AUTO_UPD: case K_MEANING_FIRST: case K_REVIEW_RECENT: case K_HAPTICS:
+            case K_ONBOARDED:
+                return 'b';
+            case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_SORT: case "reminder":
+                return 'i';
+            case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION:
+                return 's';
+            case "readLessons":
+                return 'S';
+            default:
+                return key.startsWith(K_MY_LEVEL) ? 's' : 0;
+        }
     }
 
     /** Restores settings written by {@link #exportSettings}; unknown or damaged values are skipped. */
@@ -201,17 +231,31 @@ final class Store {
         for (java.util.Map.Entry<String, String> e : in.entrySet()) {
             String v = e.getValue();
             if (LOCAL.contains(e.getKey()) || v == null || v.length() < 2 || v.charAt(1) != ':') continue;
+            // only the app's own settings, each of the kind the app reads
+            if (v.charAt(0) != kind(e.getKey())) continue;
             String x = v.substring(2);
             try {
                 switch (v.charAt(0)) {
                     case 'b': ed.putBoolean(e.getKey(), Boolean.parseBoolean(x)); break;
-                    case 'i': ed.putInt(e.getKey(), Integer.parseInt(x)); break;
-                    case 'l': ed.putLong(e.getKey(), Long.parseLong(x)); break;
-                    case 'f': ed.putFloat(e.getKey(), Float.parseFloat(x)); break;
+                    case 'i': {
+                        int n = Integer.parseInt(x);
+                        if ("reminder".equals(e.getKey()) && (n < -1 || n >= 24 * 60)) break;
+                        if (n < -1 || n > 100) break;                     // all others are small choices
+                        ed.putInt(e.getKey(), n);
+                        break;
+                    }
                     case 's': ed.putString(e.getKey(), x); break;
+                    case 'S': {
+                        java.util.Set<String> set = new java.util.HashSet<>();
+                        java.util.List<Object> a = Json.arr(Json.parse(x));
+                        if (a != null) for (Object o : a) if (o instanceof String) set.add((String) o);
+                        set.addAll(p.getStringSet(e.getKey(), new java.util.HashSet<>()));   // added, not replaced
+                        ed.putStringSet(e.getKey(), set);
+                        break;
+                    }
                     default: break;
                 }
-            } catch (NumberFormatException ignored) {
+            } catch (RuntimeException ignored) {
                 // skipped
             }
         }

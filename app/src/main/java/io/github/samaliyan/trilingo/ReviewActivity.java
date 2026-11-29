@@ -87,6 +87,7 @@ public final class ReviewActivity extends Activity implements TextToSpeech.OnIni
         done = 0;
         long now = System.currentTimeMillis();
         queue.addAll(nb.due(folder(), recent(), anyway ? Long.MAX_VALUE : now, 20));
+        for (Notebook.Card c : queue) dueHere.put(c.key(), c.due);
         if (anyway) Collections.shuffle(queue);
         total = queue.size();
         if (queue.isEmpty()) empty();
@@ -255,9 +256,15 @@ public final class ReviewActivity extends Activity implements TextToSpeech.OnIni
                 .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
     }
 
+    /** The due time of each card as this screen last left it: a change means the card was answered elsewhere. */
+    private final java.util.Map<String, Long> dueHere = new java.util.HashMap<>();
+
     private void answer(int a) {
         Notebook.Card c = queue.remove(0);
-        nb.answer(c, a, System.currentTimeMillis());
+        Long was = dueHere.get(c.key());
+        // already answered on the Word card widget meanwhile: not graded a second time
+        if (was == null || was == c.due) nb.answer(c, a, System.currentTimeMillis());
+        dueHere.put(c.key(), c.due);
         if (a == Notebook.AGAIN) queue.add(c);         // once more in this session
         else done++;
         if (queue.isEmpty()) empty();

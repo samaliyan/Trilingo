@@ -53,6 +53,7 @@ public final class StudyTest {
         notebook();
         review();
         backup();
+        audit();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -415,5 +416,71 @@ public final class StudyTest {
         eq("{\"a\":[1,2.5,\"x\",true,null],\"b\":{}}", Json.write(Json.parse("{\"a\":[1,2.5,\"x\",true,null],\"b\":{}}")), "JSON written back");
         hf.delete();
         hf2.delete();
+    }
+
+    /** Fixes from the code audit: backups keep learning progress, damaged files are kept, folder names. */
+    static void audit() throws IOException {
+        long now = 1_764_000_000_000L;
+        // the days learned travel with a backup (streak, charts)
+        Notebook a = new Notebook(null);
+        a.save(Lang.EN, "apple", "Apfel", "", now);
+        a.progress.add(now, Progress.REVIEWS, 3);
+        a.progress.add(now - 86_400_000L, Progress.REVIEWS, 2);
+        Notebook b = new Notebook(null);
+        b.progress.add(now, Progress.REVIEWS, 1);
+        b.merge(a.toJson());
+        eq(3, b.progress.on(Progress.day(now), Progress.REVIEWS), "a day keeps the larger count");
+        eq(2, b.progress.streak(now), "the streak comes back");
+
+        // the learning plan in the backup, merged: the word that got further wins
+        String plan = "{\"learning\":\"de\",\"tracks\":{\"de\":{\"level\":\"B1\",\"new\":7}},\"words\":["
+                + "{\"l\":\"de\",\"w\":\"Tisch\",\"s\":4,\"r\":5},{\"l\":\"de\",\"w\":\"Haus\",\"s\":1}]}";
+        String text = Backup.create(new TreeMap<>(), a.toJson(), "[]", plan, now, "1.17");
+        Backup.Contents c = Backup.read("\uFEFF" + text);
+        ok(c.courseJson != null, "the learning plan is in the backup (and a BOM does not stop it)");
+        Course here = new Course(null);
+        here.merge("{\"learning\":\"de\",\"words\":[{\"l\":\"de\",\"w\":\"Haus\",\"s\":3}]}");
+        here.merge(c.courseJson);
+        eq(4, here.words.get("de|tisch").stage, "a missing word is added");
+        eq(3, here.words.get("de|haus").stage, "a word that got further here keeps its stage");
+        eq("B1", here.track(Lang.DE).level, "the higher level");
+        eq(null, Backup.read(Backup.create(new TreeMap<>(), "{}", "[]", now, "1.16")).courseJson, "older backups: no plan");
+
+        // renaming a folder to the name of another: one folder, not two of the same name
+        Notebook f = new Notebook(null);
+        f.addFolder("Work");
+        f.addFolder("Travel");
+        f.save(Lang.EN, "desk", "Tisch", "Work", now);
+        f.renameFolder("Work", "Travel");
+        eq(1, java.util.Collections.frequency(f.folders(), "Travel"), "one Travel folder");
+        ok(!f.folders().contains("Work"), "Work is gone");
+        eq(1, f.count("Travel"), "its words moved");
+
+        // a damaged file is kept aside, not overwritten by the next save; a save cut short is read back
+        File dir = java.nio.file.Files.createTempDirectory("store").toFile();
+        File nbFile = new File(dir, "notebook.json");
+        java.nio.file.Files.write(nbFile.toPath(), "{\"cards\":[{\"l\":\"en\",\"w\":\"ap".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        Notebook broken = new Notebook(nbFile);
+        eq(0, broken.count(null), "a damaged file starts empty");
+        ok(new File(dir, "notebook.json.bad").isFile(), "but is kept as notebook.json.bad");
+        broken.save(Lang.EN, "pear", "Birne", "", now);
+        ok(new String(java.nio.file.Files.readAllBytes(new File(dir, "notebook.json.bad").toPath()),
+                java.nio.charset.StandardCharsets.UTF_8).contains("\"ap"), "the damaged copy is not overwritten");
+        ok(FileStore.write(nbFile, "{\"cards\":[]}"), "written");
+        ok(!new File(dir, "notebook.json.tmp").exists(), "no temporary file left");
+        File only = new File(dir, "history.json");
+        java.nio.file.Files.write(new File(dir, "history.json.tmp").toPath(), "[]".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        eq("[]", FileStore.read(only), "a save that was not renamed is still read");
+        for (File x : dir.listFiles()) x.delete();
+        dir.delete();
+
+        // a long scanned text goes out in parts, cut after sentences
+        StringBuilder t = new StringBuilder();
+        for (int i = 0; i < 60; i++) t.append("این یک جملهٔ نسبتاً بلند برای آزمایش است. ");
+        List<String> parts = ScanText.chunks(t.toString(), 900);
+        ok(parts.size() > 1, "split");
+        for (String p : parts) ok(p.length() <= 900 && p.endsWith("."), "each part a whole sentence or more: " + p.length());
+        eq(t.toString().trim().replace(" ", ""), String.join("", parts).replace(" ", ""), "nothing lost");
+        eq(1, ScanText.chunks("short", 900).size(), "a short text: one part");
     }
 }

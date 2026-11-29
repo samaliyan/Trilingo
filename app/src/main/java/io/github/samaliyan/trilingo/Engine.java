@@ -91,7 +91,11 @@ final class Engine {
             return make(q, src, a.get(0).result, a.get(1).result, Services.GOOGLE, now, spell(a), base(a));
         }
         // Automatic Latin text: ask for all three at once and keep what fits the detected language.
-        List<Services.Answer> a = all(gReq(q, "auto", Lang.FA), gReq(q, "auto", Lang.EN), gReq(q, "auto", Lang.DE));
+        // The Persian answer is always needed (it says the language); of the English and German answers only
+        // the one that is not the detected language is: a failure of the other one does not cost the answer.
+        IOException[] failed = new IOException[3];
+        List<Services.Answer> a = some(failed, gReq(q, "auto", Lang.FA), gReq(q, "auto", Lang.EN), gReq(q, "auto", Lang.DE));
+        if (a.get(0) == null) throw failed[0];
         Lang det = Lang.of(a.get(0).detected);
         if (det == null || det == Lang.FA) {
             // Detected as another language (e.g. Dutch for a short German word): prefer English or German
@@ -109,6 +113,7 @@ final class Engine {
             return make(q, det, b.get(0).result, b.get(1).result, Services.GOOGLE, now, spell(b), base(b));
         }
         Services.Answer fa = a.get(0), other = det == Lang.EN ? a.get(2) : a.get(1);
+        if (other == null) throw failed[det == Lang.EN ? 2 : 1];
         Lang[] t = det.targets();
         Services.Answer r0 = t[0] == Lang.FA ? fa : other, r1 = t[1] == Lang.FA ? fa : other;
         return make(q, det, r0.result, r1.result, Services.GOOGLE, now, spell(a), base(a));
@@ -147,14 +152,47 @@ final class Engine {
 
     /** The first dictionary form any of the answers gives. */
     private static String base(List<Services.Answer> answers) {
-        for (Services.Answer x : answers) if (!x.baseForm.isEmpty()) return x.baseForm;
+        for (Services.Answer x : answers) if (x != null && !x.baseForm.isEmpty()) return x.baseForm;
         return "";
     }
 
     /** The first correction any of the answers gives. */
     private static String spell(List<Services.Answer> answers) {
-        for (Services.Answer x : answers) if (!x.suggestion.isEmpty()) return x.suggestion;
+        for (Services.Answer x : answers) if (x != null && !x.suggestion.isEmpty()) return x.suggestion;
         return "";
+    }
+
+    /**
+     * Runs the calls at once; a call that fails gives null in the list and its error in {@code failed} (same
+     * place). Closing the screen or an interruption still fails the whole lookup.
+     */
+    @SafeVarargs
+    private final List<Services.Answer> some(IOException[] failed, Callable<Services.Answer>... calls) throws IOException {
+        List<Future<Services.Answer>> fs = new ArrayList<>();
+        try {
+            for (Callable<Services.Answer> c : calls) fs.add(pool.submit(c));
+        } catch (java.util.concurrent.RejectedExecutionException e) {
+            for (Future<Services.Answer> f : fs) f.cancel(true);
+            throw new IOException("closed", e);
+        }
+        List<Services.Answer> out = new ArrayList<>();
+        for (int i = 0; i < fs.size(); i++) {
+            try {
+                out.add(fs.get(i).get());
+            } catch (ExecutionException e) {
+                Throwable c = e.getCause();
+                failed[i] = c instanceof IOException ? (IOException) c : new IOException(c);
+                out.add(null);
+            } catch (InterruptedException e) {
+                for (Future<Services.Answer> f : fs) f.cancel(true);
+                Thread.currentThread().interrupt();
+                throw new IOException("interrupted", e);
+            } catch (java.util.concurrent.CancellationException e) {
+                failed[i] = new IOException("cancelled", e);
+                out.add(null);
+            }
+        }
+        return out;
     }
 
     @SafeVarargs

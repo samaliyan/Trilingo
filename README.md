@@ -18,7 +18,7 @@ and choosing "English to Persian" or "German to English" every time.
 - **Check a sentence** and **grammar exercises** — practice questions, "find the mistake", five at a time with new sets on demand.
 - **Grammar** — English and German grammar from A1 to C1 (109 lessons), explained in Persian, English or German, with tables and examples. Search by topic in any of the three languages or by a word (fernsehen → separable verbs); a looked-up word shows its grammar lessons too.
 - **Conjugation** — for verbs, the conjugation in German, English and Persian, built in (works offline).
-- **Widget** — a search bar on the home screen that opens the app with the keyboard up. Make it taller to see your recent words.
+- **Widgets** — a search bar on the home screen that opens a small translate window right there, with buttons to speak a word, review saved words and scan text; make it taller to see your recent words and the word of the day. A second widget, *Word card*, reviews saved words on the home screen.
 - **From any app** — select a word and choose *Trilingo* in the text menu, share text to it, or use the Quick Settings tile.
 - **Works offline** — a built-in dictionary of about 14,000 common English and German words (and Persian through them), and every looked-up word is saved (can be turned off).
 - **Quick-translate bubble** — an optional button over other apps: copy text, tap it, read the translation.
@@ -32,7 +32,7 @@ and choosing "English to Persian" or "German to English" every time.
 German nouns from [German Wiktionary](https://de.wiktionary.org) via [german-nouns](https://github.com/gambolputty/german-nouns)
 (CC BY-SA 4.0); grammar lessons in `app/src/main/assets/grammar` (written for this app, format in `Grammar.java`); word frequencies from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (MIT);
 example sentences from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR); meanings from [Wiktionary](https://www.wiktionary.org) (CC BY-SA)
-and the [Free Dictionary API](https://dictionaryapi.dev); pictures from Wikimedia Commons / Wikipedia; word levels from
+and the [Free Dictionary API](https://dictionaryapi.dev); pictures from Wikimedia Commons / Wikipedia; drawings for actions and qualities from [ARASAAC](https://arasaac.org) (Sergio Palao, Government of Aragón, CC BY-NC-SA); word levels from
 [Words-CEFR-Dataset](https://github.com/Maximax67/Words-CEFR-Dataset) (MIT, based on CEFR-J) and
 [german-cefr-wordlist](https://github.com/ph98/german-cefr-wordlist) (MIT) — `tools/build_levels.py`;
 sentence checks by [LanguageTool](https://languagetool.org); text recognition by Google ML Kit; the offline dictionary from
@@ -45,7 +45,7 @@ Android 8.0 or newer.
 
 ## Build
 
-Requires JDK 17 and the Android SDK (API 34). No third-party libraries.
+Requires JDK 17 and the Android SDK (API 34). The only library is Google ML Kit text recognition (for *Scan text*).
 
 ```
 gradle assembleRelease
@@ -60,5 +60,5 @@ gradle assembleRelease
 
 ## Releases
 
-Every push to `main` tests, lints and signs the APK, then publishes it as the GitHub release for the `versionName`
+Every push to `main` (except one that changes only the README or other documentation) tests, lints and signs the APK, then publishes it as the GitHub release for the `versionName`
 in `app/build.gradle`, with notes from `CHANGELOG.md`. The repository secret `SIGNING_PASSWORD` is required.

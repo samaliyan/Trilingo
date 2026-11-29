@@ -16,6 +16,12 @@ final class Backup {
 
     /** The file's text. {@code notebookJson} and {@code historyJson} are the apps' own JSON. */
     static String create(Map<String, String> settings, String notebookJson, String historyJson, long now, String version) {
+        return create(settings, notebookJson, historyJson, null, now, version);
+    }
+
+    /** As above, with the learning plan ({@code courseJson}, may be null). */
+    static String create(Map<String, String> settings, String notebookJson, String historyJson, String courseJson, long now,
+                         String version) {
         StringBuilder b = new StringBuilder();
         b.append("{\"kind\":").append(Json.quote(KIND))
                 .append(",\"format\":").append(FORMAT)
@@ -29,8 +35,9 @@ final class Backup {
             b.append(Json.quote(e.getKey())).append(':').append(Json.quote(e.getValue()));
         }
         b.append("},\n\"notebook\":").append(notebookJson == null ? "{}" : notebookJson)
-                .append(",\n\"history\":").append(historyJson == null ? "[]" : historyJson)
-                .append("}\n");
+                .append(",\n\"history\":").append(historyJson == null ? "[]" : historyJson);
+        if (courseJson != null) b.append(",\n\"course\":").append(courseJson);
+        b.append("}\n");
         return b.toString();
     }
 
@@ -41,6 +48,8 @@ final class Backup {
         final String notebookJson;
         final List<Object> history;
         final int savedWords;
+        /** The learning plan, or null (a backup of an older version has none). */
+        String courseJson;
 
         Contents(long created, String notebookJson, List<Object> history, int savedWords) {
             this.created = created;
@@ -52,7 +61,9 @@ final class Backup {
 
     /** Reads a backup file; throws IllegalArgumentException when it is not one (or damaged). */
     static Contents read(String text) {
-        Map<String, Object> m = Json.obj(Json.parse(text == null ? "" : text.trim()));
+        String t = text == null ? "" : text.trim();
+        if (t.startsWith("\uFEFF")) t = t.substring(1).trim();      // saved by an editor that adds a BOM
+        Map<String, Object> m = Json.obj(Json.parse(t));
         if (m == null || !KIND.equals(Json.str(m, "kind"))) throw new IllegalArgumentException("not a Trilingo backup");
         if (Json.num(m, "format", 0) > FORMAT) throw new IllegalArgumentException("made by a newer version");
         Map<String, Object> nb = Json.obj(m.get("notebook"));
@@ -61,6 +72,8 @@ final class Backup {
         if (cards != null) for (Object o : cards) if (Json.num(Json.obj(o), "s", 0) == 1) saved++;
         List<Object> history = Json.arr(m, "history");
         Contents c = new Contents((long) Json.num(m, "created", 0), nb == null ? "{}" : Json.write(nb), history, saved);
+        Map<String, Object> course = Json.obj(m.get("course"));
+        if (course != null) c.courseJson = Json.write(course);
         Map<String, Object> s = Json.obj(m.get("settings"));
         if (s != null) for (Map.Entry<String, Object> e : s.entrySet()) if (e.getValue() instanceof String) c.settings.put(e.getKey(), (String) e.getValue());
         return c;

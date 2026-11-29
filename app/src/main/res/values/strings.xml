@@ -584,4 +584,5 @@
     <string name="learn_tomorrow_plan">%1$d words to review and up to %2$d new ones.</string>
     <string name="learn_move_up">This looks easy. Move up to %1$s?</string>
     <string name="learn_done">Done</string>
+    <string name="learn_reminder_no_notifications">Notifications are off for Trilingo, so the reminder cannot appear. Turn them on in the phone\'s settings (Apps → Trilingo → Notifications).</string>
 </resources>

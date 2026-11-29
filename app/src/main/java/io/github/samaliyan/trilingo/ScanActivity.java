@@ -66,6 +66,8 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     private EditText textBox;
     private PhotoView photoView;
     private int generation;
+    /** The whole text's translation has its own counter: a tapped word does not cancel it, nor it the word. */
+    private int wholeGeneration;
     private TextToSpeech tts;
     private boolean ttsReady;
 
@@ -397,16 +399,16 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     /** Translates a text into the two other languages, shown as cards in {@code into}. */
     private void translateText(String t, LinearLayout into, boolean whole) {
         if (t.isEmpty() || into == null) return;
-        int gen = ++generation;
+        int gen = whole ? ++wholeGeneration : ++generation;
         into.removeAllViews();
         TextView wait = ui.text(14, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         into.addView(wait, Page.full(ui.dp(8), 0));
         String q = t.length() > 4500 ? t.substring(0, 4500) : t;
         Lang src = language(q);
-        Net.run(() -> engine.translate(q, src, store.service(), System.currentTimeMillis()), (l, err) -> {
-            // a tapped word does not cancel the whole text's translation, only an earlier area's
-            if (!whole && gen != generation || isDestroyed()) return;
+        Net.run(() -> translateLong(q, src), (l, err) -> {
+            // a newer request of the same kind wins (an older, slower answer is not shown over it)
+            if (gen != (whole ? wholeGeneration : generation) || isDestroyed()) return;
             into.removeAllViews();
             if (l == null) {
                 TextView e = ui.text(14, ui.sub, Ui.REGULAR);
@@ -416,6 +418,26 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             }
             for (Lookup.Result r : l.results) into.addView(resultCard(r), Page.full(ui.dp(8), 0));
         });
+    }
+
+    /** A long text is translated in parts, joined again (one request for a short text). */
+    private Lookup translateLong(String q, Lang src) throws Engine.Failure {
+        java.util.List<String> parts = ScanText.chunks(q, 900);
+        if (parts.size() <= 1) return engine.translate(q, src, store.service(), System.currentTimeMillis());
+        Lookup first = null;
+        java.util.Map<Lang, StringBuilder> by = new java.util.LinkedHashMap<>();
+        for (String p : parts) {
+            Lookup l = engine.translate(p, src, store.service(), System.currentTimeMillis());
+            if (first == null) first = l;
+            for (Lookup.Result r : l.results) {
+                StringBuilder b = by.computeIfAbsent(r.lang, k -> new StringBuilder());
+                b.append(b.length() > 0 ? " " : "").append(r.text);
+            }
+        }
+        java.util.List<Lookup.Result> rs = new java.util.ArrayList<>();
+        for (java.util.Map.Entry<Lang, StringBuilder> e : by.entrySet())
+            rs.add(new Lookup.Result(e.getKey(), e.getValue().toString(), new java.util.ArrayList<>()));
+        return new Lookup(q, first.source, rs, first.service, first.time);
     }
 
     private View resultCard(Lookup.Result r) {

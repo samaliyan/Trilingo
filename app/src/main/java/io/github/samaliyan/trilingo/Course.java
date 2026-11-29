@@ -91,12 +91,11 @@ final class Course {
 
     Course(File file) {
         this.file = file;
-        if (file != null && file.exists()) {
-            try {
-                read(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
-            } catch (IOException | RuntimeException e) {
-                // a broken file starts again
-            }
+        try {
+            String text = FileStore.read(file);
+            if (text != null) read(text);
+        } catch (IOException | RuntimeException e) {
+            FileStore.keepDamaged(file);    // a broken file starts again, kept aside first
         }
     }
 
@@ -512,16 +511,7 @@ final class Course {
 
     void save() {
         if (file == null) return;
-        File tmp = new File(file.getPath() + ".tmp");
-        try (Writer w = new OutputStreamWriter(new FileOutputStream(tmp), StandardCharsets.UTF_8)) {
-            w.write(toJson());
-        } catch (IOException e) {
-            return;
-        }
-        if (!tmp.renameTo(file)) {
-            file.delete();
-            tmp.renameTo(file);
-        }
+        FileStore.write(file, toJson());
     }
 
     String toJson() {
@@ -552,6 +542,28 @@ final class Course {
             b.append("]}");
         }
         return b.append("]}").toString();
+    }
+
+    /**
+     * Adds a backup's learning plan: a word missing here is added, a word both have keeps the state that got
+     * further; a language not learned here takes the backup's settings. Nothing is removed.
+     */
+    void merge(String json) {
+        Course other = new Course(null);
+        other.read(json);
+        boolean fresh = words.isEmpty();
+        for (WordState o : other.words.values()) {
+            WordState s = words.get(o.key());
+            if (s == null || o.stage > s.stage || o.stage == s.stage && o.right + o.wrong > s.right + s.wrong)
+                words.put(o.key(), o);
+        }
+        for (Map.Entry<Lang, Track> e : other.tracks.entrySet()) {
+            Track t = tracks.get(e.getKey());
+            if (t == null || fresh) tracks.put(e.getKey(), e.getValue());
+            else if (e.getValue().level.compareTo(t.level) > 0) t.level = e.getValue().level;
+        }
+        if (fresh) learning = other.learning;
+        save();
     }
 
     private void read(String json) {

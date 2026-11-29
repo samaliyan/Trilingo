@@ -254,6 +254,23 @@ public final class ResolveTest {
         }, r::germanCase, r);
         eq("", m.image, "offline: no drawing");
         ok(m.incomplete, "offline: tried again later");
+        // the dictionary refuses (rate limit): Wikipedia still explains the word, and it is tried again later
+        Lookup berlin = new Lookup("Berlin", Lang.DE, new ArrayList<>(), "Google", 0);
+        m = MeaningSource.load(berlin, url -> {
+            if (url.contains("wiktionary")) throw new IOException("http 429");
+            return url.contains("wikipedia") ? "{\"type\":\"standard\",\"extract\":\"Berlin ist die Hauptstadt.\"}" : "";
+        }, r);
+        ok(!m.isEmpty(), "one refused dictionary does not lose the meaning");
+        ok(m.incomplete, "and the meaning is fetched again next time");
+        boolean threw = false;
+        try {
+            MeaningSource.load(berlin, url -> {
+                throw new IOException("http 503");
+            }, r);
+        } catch (IOException e) {
+            threw = true;
+        }
+        ok(threw, "nothing at all: the failure is shown (with Try again)");
     }
 
     /** "put on" kept as German by an older version is removed once the word lists know it is English. */

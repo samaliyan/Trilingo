@@ -325,6 +325,21 @@ public final class CoreTest {
         eq("house", l.results.get(0).text, "german → english first");
         eq(KHANE, l.results.get(1).text, "german → persian second");
 
+        // the request not needed fails (English to English, rate-limited): still Google's full answer
+        f = new Fake();
+        f.answers.put("sl=auto&tl=fa", gObj(KHANE, "en", null, "\"en\""));
+        f.answers.put("sl=auto&tl=de", gObj("Haus", "en", null, "\"en\""));
+        l = new Engine(f).translate("house", null, Services.GOOGLE, 1);
+        eq("Google Translate", l.service, "an unneeded failed request does not cost Google's answer");
+        eq("Haus", l.results.get(1).text, "german kept");
+        // the needed one fails: the backup service
+        f = new Fake();
+        f.answers.put("sl=auto&tl=fa", gObj(KHANE, "en", null, "\"en\""));
+        f.answers.put("sl=auto&tl=en", gObj("house", "en", null, "\"en\""));
+        f.answers.put("langpair=en%7Cfa", mm(KHANE, 200));
+        f.answers.put("langpair=en%7Cde", mm("Haus", 200));
+        eq("MyMemory", new Engine(f).translate("house", null, Services.GOOGLE, 1).service, "a needed failed request: backup");
+
         // Detected as Dutch: candidate list contains German → translate again from German
         f = new Fake();
         f.answers.put("sl=auto&tl=", gObj("?", "nl", null, "\"nl\",\"de\""));

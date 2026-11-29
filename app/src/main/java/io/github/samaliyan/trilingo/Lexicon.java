@@ -21,6 +21,8 @@ final class Lexicon {
     private static volatile Nouns nouns;
     private static volatile Phrasal phrasal;
     private static volatile Grammar grammar;
+    /** The loading thread is done, with or without every list. */
+    private static volatile boolean finished;
     private static volatile Levels enLevels, deLevels;
     private static volatile Dict enDict, deDict;
     private static volatile Resolver resolver;
@@ -42,7 +44,7 @@ final class Lexicon {
 
     /** Starts loading (once); {@code done} runs on the loading thread when everything is there. */
     static synchronized void load(Context c, Runnable done) {
-        if (grammar != null) {                         // set last: everything is loaded
+        if (grammar != null || finished) {             // set last: everything is loaded (or all that could be)
             if (done != null) done.run();
             return;
         }
@@ -72,12 +74,17 @@ final class Lexicon {
             } catch (IOException | RuntimeException e) {
                 // no offline dictionary: answers come from the translation service only
             }
-            resolver = new Resolver(en, de, nouns, enDict, deDict);
-            Engine.polish = new Polish(enDict, deDict, en, de, nouns);
-            grammar = readGrammar(am);
+            try {
+                resolver = new Resolver(en, de, nouns, enDict, deDict);
+                Engine.polish = new Polish(enDict, deDict, en, de, nouns);
+                grammar = readGrammar(am);
+            } catch (RuntimeException e) {
+                // a damaged list: the app goes on without it, and no screen waits for it forever
+            }
             LOADED.countDown();
             List<Runnable> run;
             synchronized (Lexicon.class) {
+                finished = true;
                 run = new ArrayList<>(waiting);
                 waiting.clear();
             }

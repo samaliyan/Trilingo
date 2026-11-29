@@ -84,16 +84,21 @@ final class History {
 
     private void load() {
         items.clear();
-        if (file == null || !file.isFile()) return;
+        if (file == null) return;
         try {
-            String s = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+            String s = FileStore.read(file);
+            if (s == null) return;
             List<Object> a = Json.arr(Json.parse(s));
-            if (a == null) return;
+            if (a == null) {
+                FileStore.keepDamaged(file);
+                return;
+            }
             for (Object o : a) {
                 Lookup l = Lookup.fromJson(o);
                 if (l != null && items.size() < MAX) items.add(l);
             }
-        } catch (IOException | IllegalArgumentException e) {
+        } catch (IOException | RuntimeException e) {
+            FileStore.keepDamaged(file);
             items.clear();          // a damaged file starts a fresh history instead of crashing
         }
     }
@@ -158,18 +163,6 @@ final class History {
     /** Written to a temporary file first and then renamed, so a crash never leaves half a file. */
     private void save() {
         if (file == null) return;
-        String b = toJson();
-        File tmp = new File(file.getPath() + ".tmp");
-        try (Writer w = new OutputStreamWriter(new FileOutputStream(tmp), StandardCharsets.UTF_8)) {
-            w.write(b);
-        } catch (IOException e) {
-            return;
-        }
-        if (!tmp.renameTo(file)) {
-            //noinspection ResultOfMethodCallIgnored
-            file.delete();
-            //noinspection ResultOfMethodCallIgnored
-            tmp.renameTo(file);
-        }
+        FileStore.write(file, toJson());
     }
 }

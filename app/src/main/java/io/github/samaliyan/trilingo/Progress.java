@@ -91,6 +91,18 @@ final class Progress {
 
     // ------------------------------------------------------------------ the file
 
+    /** Adds another log (a backup's): each day keeps the larger count of each kind. */
+    void merge(Progress other) {
+        for (Map.Entry<Long, int[]> e : other.days.entrySet()) {
+            int[] c = days.get(e.getKey());
+            if (c == null) {
+                days.put(e.getKey(), e.getValue().clone());
+                continue;
+            }
+            for (int i = 0; i < FIELDS; i++) c[i] = Math.max(c[i], e.getValue()[i]);
+        }
+    }
+
     void read(Map<String, Object> log) {
         if (log == null) return;
         for (Map.Entry<String, Object> e : log.entrySet()) {

@@ -106,7 +106,10 @@ public final class TextWordsActivity extends Activity {
         c.addView(results, Page.full());
 
         String given = getIntent().getStringExtra(EXTRA_TEXT);
-        if (given == null && Intent.ACTION_SEND.equals(getIntent().getAction())) given = getIntent().getStringExtra(Intent.EXTRA_TEXT);
+        if (given == null && Intent.ACTION_SEND.equals(getIntent().getAction())) {
+            CharSequence cs = getIntent().getCharSequenceExtra(Intent.EXTRA_TEXT);     // styled text too
+            given = cs == null ? null : cs.toString();
+        }
         if (given != null && saved == null) input.setText(given);
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (!isDestroyed() && !Text.clean(input.getText().toString()).isEmpty()) analyse(false);

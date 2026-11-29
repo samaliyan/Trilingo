@@ -80,4 +80,29 @@ final class ScanText {
     static boolean aboveLevel(String wordLevel, String myLevel) {
         return wordLevel != null && myLevel != null && wordLevel.compareTo(myLevel) > 0;
     }
+
+    /**
+     * A long text in parts of at most {@code max} characters, cut after a sentence or a line where possible
+     * (a translation service takes the text in its address: a long Persian text would be refused whole).
+     */
+    static java.util.List<String> chunks(String text, int max) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        String t = text == null ? "" : text.trim();
+        while (t.length() > max) {
+            int cut = -1;
+            for (int i = max; i > max / 2; i--) {
+                char c = t.charAt(i - 1);
+                if (c == '\n' || ((c == '.' || c == '!' || c == '?' || c == '؟' || c == '。') && Character.isWhitespace(t.charAt(i)))) {
+                    cut = i;
+                    break;
+                }
+            }
+            if (cut < 0) cut = t.lastIndexOf(' ', max);
+            if (cut <= 0) cut = max;
+            out.add(t.substring(0, cut).trim());
+            t = t.substring(cut).trim();
+        }
+        if (!t.isEmpty()) out.add(t);
+        return out;
+    }
 }

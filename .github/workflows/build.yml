@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - '**.md'
+      - '!CHANGELOG.md'          # the release notes: a fix to them is published
       - 'docs/**'
       - 'tests/ui/**'
       - '.github/workflows/ui-test.yml'

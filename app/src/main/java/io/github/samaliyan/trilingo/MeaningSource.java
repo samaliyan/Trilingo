@@ -111,19 +111,22 @@ final class MeaningSource {
     private static Meaning loadAll(Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Words enWords, Resolver r)
             throws IOException {
         String w = word(l);
+        // one dictionary that does not answer (rate limit, server error) does not stop the others; only when
+        // nothing at all could be shown is the failure passed on (the screen then offers to try again)
+        IOException[] err = new IOException[1];
         Meaning m;
         if (w == null) {
             m = new Meaning(l.source, Text.clean(l.query));
         } else {
-            m = own(l.source, w, net, german, enWords);
+            m = own(l.source, w, net, german, enWords, err);
             if (m.isEmpty() && r != null && l.source != Lang.FA) {
                 // a German noun typed in lower case, an English word with a capital
                 String alt = l.source == Lang.DE ? r.germanCase(w) : w.toLowerCase(Locale.ROOT);
-                if (!alt.equals(w)) m = keepPicture(m, own(l.source, alt, net, german, enWords));
+                if (!alt.equals(w)) m = keepPicture(m, own(l.source, alt, net, german, enWords, err));
             }
             if (m.isEmpty() && r != null) {
                 for (String b : r.bases(w, l.source)) {
-                    Meaning x = own(l.source, b, net, german, enWords);
+                    Meaning x = own(l.source, b, net, german, enWords, err);
                     if (!x.isEmpty()) {
                         x.note = Meaning.NOTE_BASE;
                         x.noteWord = b;
@@ -144,6 +147,10 @@ final class MeaningSource {
         if (m.isEmpty() && r != null) words(m, l, net, german, enWords, r);
         // never the meaning of a translation: the meaning section is only in the word's own language
         if (w != null) picture(m, l, net, german, r);
+        if (err[0] != null) {
+            if (m.isEmpty() && m.image.isEmpty()) throw err[0];
+            m.incomplete = true;
+        }
         return m;
     }
 
@@ -186,6 +193,17 @@ final class MeaningSource {
     }
 
     /** The entry of a word in its own language's dictionary (may be empty). */
+    /** As below; a failed request gives an empty entry and is noted in {@code err} (the first one). */
+    private static Meaning own(Lang lang, String w, Fetch net, java.util.function.UnaryOperator<String> german, Words enWords,
+                               IOException[] err) {
+        try {
+            return own(lang, w, net, german, enWords);
+        } catch (IOException e) {
+            if (err[0] == null) err[0] = e;
+            return new Meaning(lang, w);
+        }
+    }
+
     private static Meaning own(Lang lang, String w, Fetch net, java.util.function.UnaryOperator<String> german, Words enWords)
             throws IOException {
         switch (lang) {

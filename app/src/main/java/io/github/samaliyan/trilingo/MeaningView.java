@@ -18,7 +18,6 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -37,7 +36,14 @@ final class MeaningView {
         void openWord(String word);
     }
 
-    private static final Map<String, Meaning> CACHE = new HashMap<>();
+    /** The last 150 meanings (a phone keeps the app for days: not every word ever looked up). */
+    private static final Map<String, Meaning> CACHE = new java.util.LinkedHashMap<String, Meaning>(64, 0.75f, true) {
+        private static final long serialVersionUID = 1L;
+
+        @Override protected boolean removeEldestEntry(Map.Entry<String, Meaning> e) {
+            return size() > 150;
+        }
+    };
 
     private final Activity act;
     private final Ui ui;

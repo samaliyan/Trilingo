@@ -256,7 +256,7 @@ public final class BubbleActivity extends Activity {
                 busy.setVisibility(View.INVISIBLE);
                 if (res != null && !MainActivity.echoes(res)) {
                     show(res);
-                    keep(res);
+                    if (save) keep(res);            // not while the word is still being typed
                 } else if (first == null) {
                     Lookup any = Lexicon.resolver().offline(prep, true, System.currentTimeMillis());
                     if (any != null) show(any);

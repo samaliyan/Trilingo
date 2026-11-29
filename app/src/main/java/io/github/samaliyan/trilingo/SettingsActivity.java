@@ -141,7 +141,7 @@ public final class SettingsActivity extends Activity {
         if (request == BACKUP) {
             Notebook nb = Store.notebook(this);
             String text = Backup.create(store.exportSettings(), nb.toJson(), Store.history(this).toJson(),
-                    System.currentTimeMillis(), updater.versionName());
+                    Store.course(this).toJson(), System.currentTimeMillis(), updater.versionName());
             try (java.io.OutputStream o = getContentResolver().openOutputStream(uri, "wt")) {
                 if (o == null) throw new java.io.IOException("no stream");
                 o.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
@@ -181,7 +181,9 @@ public final class SettingsActivity extends Activity {
                     int added = Store.notebook(this).merge(b.notebookJson);
                     Store.history(this).merge(b.history);
                     int theme = store.theme(), scale = store.textScale();
+                    if (b.courseJson != null) Store.course(this).merge(b.courseJson);
                     store.importSettings(b.settings);
+                    Reminder.schedule(this);            // a reminder time from the backup is set at once
                     WidgetProvider.updateAll(this);
                     Toast.makeText(this, getResources().getQuantityString(R.plurals.restored_n, added, added), Toast.LENGTH_LONG).show();
                     if (store.theme() != theme || store.textScale() != scale) recreate();

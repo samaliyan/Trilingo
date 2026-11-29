@@ -102,7 +102,9 @@
             android:theme="@style/BubbleTheme" />
         <activity android:name=".ReviewActivity" android:exported="false" />
         <activity android:name=".PracticeActivity" android:exported="false" />
-        <activity android:name=".LearnActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+        <!-- turning the phone keeps a lesson running (it lives only on this screen) -->
+        <activity android:name=".LearnActivity" android:exported="false" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
         <activity android:name=".ProgressActivity" android:exported="false" />
         <activity
             android:name=".CheckActivity"
@@ -112,6 +114,7 @@
         <activity
             android:name=".ScanActivity"
             android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
             android:label="@string/scan_share_label">
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

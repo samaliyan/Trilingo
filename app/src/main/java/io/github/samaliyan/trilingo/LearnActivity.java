@@ -85,7 +85,18 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
 
     @Override protected void onResume() {
         super.onResume();
-        if (lesson == null && Lexicon.dict(Lang.DE) != null) home();
+        // back from another app: the plan is drawn again, but the summary of a lesson just done stays
+        if (lesson == null && !onSummary && Lexicon.dict(Lang.DE) != null) home();
+    }
+
+    /** The end-of-lesson summary is on the screen. */
+    private boolean onSummary;
+
+    @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        // the reminder needs notifications: refused, it could never be seen — say so, with the way to change it
+        if (request == 7 && results.length > 0 && results[0] != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            Toast.makeText(this, R.string.learn_reminder_no_notifications, Toast.LENGTH_LONG).show();
     }
 
     @Override protected void onPause() {
@@ -151,6 +162,7 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
 
     private void home() {
         lesson = null;
+        onSummary = false;
         page.title.setText(R.string.learn);
         LinearLayout c = page.content;
         c.removeAllViews();
@@ -782,6 +794,7 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
         boolean easy = completed && answeredCount > 0 && course.finished(lang(), percent, now);
         course.save();
         lesson = null;
+        onSummary = true;
         page.title.setText(R.string.learn);
         LinearLayout c = page.content;
         c.removeAllViews();

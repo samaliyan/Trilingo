@@ -76,8 +76,10 @@ final class Notebook {
     void renameFolder(String from, String to) {
         String n = Text.clean(to);
         int i = folders.indexOf(from);
-        if (i < 0 || n.isEmpty()) return;
-        folders.set(i, n);
+        if (i < 0 || n.isEmpty() || n.equals(from)) return;
+        // to the name of another folder: the two become one
+        if (folders.contains(n)) folders.remove(i);
+        else folders.set(i, n);
         for (Card c : cards.values()) if (from.equals(c.folder)) c.folder = n;
         save();
     }
@@ -231,6 +233,7 @@ final class Notebook {
         other.read(json);
         int added = 0;
         for (String f : other.folders) if (!folders.contains(f)) folders.add(f);
+        progress.merge(other.progress);             // the days learned (streak, charts)
         for (Card o : other.cards.values()) {
             Card c = cards.get(o.key());
             if (c == null) {
@@ -441,12 +444,26 @@ final class Notebook {
     // ------------------------------------------------------------------ file
 
     private void load() {
-        if (file == null || !file.exists()) return;
+        String text;
         try {
-            read(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+            text = FileStore.read(file);
         } catch (IOException e) {
-            // a broken file starts empty
+            FileStore.keepDamaged(file);
+            return;
         }
+        if (text == null) return;
+        boolean whole;
+        try {
+            whole = Json.obj(Json.parse(text)) != null;
+        } catch (RuntimeException e) {
+            whole = false;
+        }
+        // a broken file starts empty, but is kept aside first (the next save would overwrite it)
+        if (!whole) {
+            FileStore.keepDamaged(file);
+            return;
+        }
+        read(text);
     }
 
     /** Reads words and folders from JSON (the file's format); damaged parts are skipped. */
@@ -489,17 +506,7 @@ final class Notebook {
 
     void save() {
         if (file == null) return;
-        String json = toJson();
-        File tmp = new File(file.getPath() + ".tmp");
-        try (Writer w = new OutputStreamWriter(new FileOutputStream(tmp), StandardCharsets.UTF_8)) {
-            w.write(json);
-        } catch (IOException e) {
-            return;
-        }
-        if (!tmp.renameTo(file)) {
-            file.delete();
-            tmp.renameTo(file);
-        }
+        FileStore.write(file, toJson());
     }
 
     /** Everything as JSON (the file's format, also used in backups). */

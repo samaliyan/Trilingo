@@ -218,6 +218,7 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
 
     @Override protected void onPause() {
         saveNow();
+        voice.release();            // the microphone is not kept recording behind another app
         super.onPause();
     }
 
@@ -597,6 +598,10 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
                 }
             } catch (Engine.Failure e) {
                 fail = e;
+            } catch (RuntimeException e) {
+                // an answer the tidying-up steps could not handle: a service error, not a crash of the app
+                res = null;
+                fail = new Engine.Failure(false, e);
             }
             // Without an answer (no internet) a misspelt word is not lost: the built-in dictionary's entry
             // for the closest word, shown as "Showing results for".
@@ -1569,7 +1574,7 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
             // the meaning in English: the chip itself (wear), or the English of a Persian chip (پوشیدن → wear)
             String sense = o.lang == Lang.EN ? Senses.gloss(o) : by.containsKey(Lang.EN) ? by.get(Lang.EN) : q;
             Lookup chosen = Senses.choose(l, o, by, sense);
-            history.add(chosen);
+            if (store.saveHistory()) history.add(chosen);       // not kept when recent words are turned off
             WidgetProvider.updateAll(this);
             showLookup(chosen, false, shownCorrected);
         });

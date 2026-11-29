@@ -193,7 +193,8 @@ public final class CheckActivity extends Activity {
                         String cur = text.getText().toString();
                         if (cur.trim().equals(s)) {
                             int start = cur.indexOf(s);
-                            String fixed = s.substring(0, i.offset) + r + s.substring(Math.min(s.length(), i.offset + i.length));
+                            int from = Math.max(0, Math.min(s.length(), i.offset));
+                            String fixed = s.substring(0, from) + r + s.substring(Math.max(from, Math.min(s.length(), i.offset + i.length)));
                             text.setText(cur.substring(0, start) + fixed + cur.substring(start + s.length()));
                             text.setSelection(text.getText().length());
                             check();
