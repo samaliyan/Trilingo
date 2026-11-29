@@ -53,3 +53,13 @@ aufstehen
 happy
 müde
 cup
+=de anziehen
+anziehen
+=de bestellen
+=fa پوشیدن
+=de tragen
+=de essen
+=en order
+=de schenken
+=de Brille
+=de nur

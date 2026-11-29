@@ -130,6 +130,31 @@ final class History {
         return added;
     }
 
+    /**
+     * Removes lookups whose language was guessed wrong (an older version, or the service's guess, took
+     * "put on" for German): text the word lists give to the other language. A single word its own language
+     * knows too may have been chosen on purpose (Gift in German) and stays.
+     * Returns how many were removed.
+     */
+    int dropMisdetected(Words en, Words de) {
+        if (en == null || de == null) return 0;
+        int n = 0;
+        for (java.util.Iterator<Lookup> it = items.iterator(); it.hasNext(); ) {
+            Lookup l = it.next();
+            if (l.source != Lang.EN && l.source != Lang.DE || Text.hasPersian(l.query)) continue;
+            Lang g = Words.guessLatin(en, de, l.query);
+            if (g == null || g == l.source) continue;
+            // one word its own language knows may have been chosen on purpose (Gift in German); a phrase
+            // whose words the lists give to the other language was not ("put on": Put is a German word too)
+            String q = Text.clean(l.query);
+            if (!q.contains(" ") && (l.source == Lang.EN ? en : de).known(q)) continue;
+            it.remove();
+            n++;
+        }
+        if (n > 0) save();
+        return n;
+    }
+
     /** Written to a temporary file first and then renamed, so a crash never leaves half a file. */
     private void save() {
         if (file == null) return;

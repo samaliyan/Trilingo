@@ -29,9 +29,14 @@ final class Pictograms {
     private Pictograms() { }
 
     static String searchUrl(String english) {
+        return searchUrl(Lang.EN, english);
+    }
+
+    /** ARASAAC has the words of its drawings in English, German and Persian. */
+    static String searchUrl(Lang lang, String word) {
         try {
-            return "https://api.arasaac.org/api/pictograms/en/search/"
-                    + java.net.URLEncoder.encode(english, "UTF-8").replace("+", "%20");
+            return "https://api.arasaac.org/api/pictograms/" + lang.code + "/search/"
+                    + java.net.URLEncoder.encode(word, "UTF-8").replace("+", "%20");
         } catch (java.io.UnsupportedEncodingException e) {
             throw new IllegalStateException(e);
         }
@@ -54,6 +59,62 @@ final class Pictograms {
      * drawing must also be of that meaning — one of its words is the meaning's word, or it is about the hint.
      */
     static int best(String json, String term, int kind, String hint, String sense) {
+        return best(json, term, kind, hint, sense, null);
+    }
+
+    /** The drawings in a search answer that are of {@code term} of {@code kind} (not of a topic to avoid). */
+    static Set<Integer> ids(String json, String term, int kind) {
+        Set<Integer> out = new HashSet<>();
+        List<Object> all;
+        try {
+            all = Json.arr(Json.parse(json));
+        } catch (RuntimeException e) {
+            return out;
+        }
+        if (all == null) return out;
+        for (Object o : all) {
+            int id = exact(Json.obj(o), norm(term), kind);
+            if (id >= 0) out.add(id);
+        }
+        return out;
+    }
+
+    /** The drawing's number if it is of {@code t} (already normalised) of {@code kind}, else -1. */
+    private static int exact(Map<String, Object> p, String t, int kind) {
+        if (p == null || Boolean.TRUE.equals(p.get("sex")) || Boolean.TRUE.equals(p.get("violence"))) return -1;
+        int id = (int) Json.num(p, "_id", -1);
+        List<String> topics = new ArrayList<>(strings(Json.arr(p, "categories")));
+        topics.addAll(strings(Json.arr(p, "tags")));
+        for (String c : topics) if (AVOID.contains(norm(c))) return -1;
+        List<Object> kws = Json.arr(p, "keywords");
+        if (kws == null) return -1;
+        for (Object k : kws) {
+            Map<String, Object> kw = Json.obj(k);
+            if (norm(Json.str(kw, "keyword")).equals(t) && (int) Json.num(kw, "type", -1) == kind) return id;
+        }
+        return -1;
+    }
+
+    /**
+     * The words of a translation to check a drawing against: the translation and its first other words
+     * (wearing → wear; to put on → put on). At most four.
+     */
+    static List<String> checkTerms(Lookup.Result tr) {
+        List<String> out = new ArrayList<>();
+        for (String t : terms("", strip(tr.text))) if (!out.contains(t)) out.add(t);
+        if (!tr.senses.isEmpty())
+            for (String w : tr.senses.get(0).terms) {
+                if (out.size() >= 4) break;
+                for (String t : terms("", strip(w))) if (!out.contains(t) && out.size() < 4) out.add(t);
+            }
+        return out;
+    }
+
+    private static String strip(String s) {
+        return norm(s).replaceFirst("^(zu|sich|to) ", "").replaceFirst("^(der|die|das|ein|eine) ", "");
+    }
+
+    static int best(String json, String term, int kind, String hint, String sense, Set<Integer> allowed) {
         List<Object> all;
         try {
             all = Json.arr(Json.parse(json));
@@ -67,7 +128,7 @@ final class Pictograms {
             Map<String, Object> p = Json.obj(o);
             if (p == null || Boolean.TRUE.equals(p.get("sex")) || Boolean.TRUE.equals(p.get("violence"))) continue;
             int id = (int) Json.num(p, "_id", -1);
-            if (id < 0) continue;
+            if (id < 0 || allowed != null && !allowed.contains(id)) continue;
             List<String> topics = new ArrayList<>(strings(Json.arr(p, "categories")));
             topics.addAll(strings(Json.arr(p, "tags")));
             boolean avoid = false;

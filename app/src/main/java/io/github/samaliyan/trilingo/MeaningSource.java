@@ -132,7 +132,8 @@ final class MeaningSource {
             }
             if (m.isEmpty() && Resolver.NUMBER.equals(l.service)) number(m, l);
             // Wikipedia explains names and things (Berlin, EU, Kühlschrank), not phrases (how are you)
-            if (m.isEmpty() && !Resolver.NUMBER.equals(l.service) && (!w.contains(" ") || Character.isUpperCase(w.charAt(0))))
+            if (m.isEmpty() && !Resolver.NUMBER.equals(l.service) && (!w.contains(" ") || Character.isUpperCase(w.charAt(0)))
+                    && !action(l, w))
                 wikipedia(m, l.source, w, net);
         }
         if (m.isEmpty() && Resolver.NUMBER.equals(l.service)) number(m, l);
@@ -256,37 +257,29 @@ final class MeaningSource {
     }
 
     static void picture(Meaning m, Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Resolver r) {
-        photo(m, l, net, german, r);
-        // a thing with no photo anywhere (a word of everyday life): its drawing
-        if (m.image.isEmpty() && !Resolver.NUMBER.equals(l.service) && isNounLookup(m, l)) pictogram(m, l, Pictograms.NOUN, net);
-    }
-
-    private static boolean isNounLookup(Meaning m, Lookup l) {
-        String k = mainKind(l);
-        if (!k.isEmpty()) return k.startsWith("noun");
-        return !m.senses.isEmpty() && "Noun".equals(m.senses.get(0).pos);
-    }
-
-    private static void photo(Meaning m, Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Resolver r) {
-        if (!m.image.isEmpty()) return;
         // a number: the app draws it (Wikipedia's "25" or "1000" is a year, a calendar)
         if (Resolver.NUMBER.equals(l.service)) return;
         String de = germanWord(l);
         if (de != null && german != null) de = german.apply(de);
         boolean verb = isVerb(m, l) || (de != null && isGermanInfinitive(de)) || phrasalVerb(l);
-        // An action has no picture of its own. For a German verb its Wiktionary page has one chosen for that
-        // verb; for an English or Persian verb the German translation is only one of its meanings (پوشیدن →
-        // tragen, whose picture shows carrying), and a Wikipedia article on "Wear" is about worn-out gears:
-        // no picture is better than a wrong one.
-        if (verb && l.source != Lang.DE) {
-            // first a drawing of that very action (put on as wear → a person dressing; switch on → a switch)
-            if (pictogram(m, l, Pictograms.VERB, net)) return;
-            // only when the German verb has one meaning or two (fall asleep → einschlafen → a sleeping boy);
-            // a verb of many meanings (tragen: carry, wear, bear …) may show another one
-            if (de == null || !isGermanInfinitive(de)) return;
-            Meaning page = germanPage(de, net);
-            if (page != null && page.senses.size() <= 2) take(m, page, "");
-            if (m.image.isEmpty() && (page == null || page.senses.size() <= 2)) {
+        int kind = verb ? Pictograms.VERB : isAdjective(m, l) ? Pictograms.ADJECTIVE : 0;
+        if (kind != 0) {
+            // An action or a quality has no photo: a Wikipedia article on "Wear" shows worn-out gears, one on
+            // "Beautiful" a song. Its drawing, checked in two languages, comes first; a German word's own
+            // Wiktionary picture (chosen for that word) only when there is no drawing; else nothing.
+            if (m.imageSource.startsWith("Wikipedia")) {
+                m.image = "";
+                m.imageCaption = "";
+                m.imageSource = "";
+            }
+            Meaning d = new Meaning(m.lang, m.word);
+            if (pictogram(d, l, kind, net)) {
+                m.image = d.image;
+                m.imageCaption = "";
+                m.imageSource = d.imageSource;
+            }
+            // a German verb with a prefix and no picture: its base verb's own (einschlafen → schlafen)
+            if (m.image.isEmpty() && l.source == Lang.DE && de != null && isGermanInfinitive(de)) {
                 for (String p : PREFIXES) {
                     String base = de.startsWith(p) ? de.substring(p.length()) : "";
                     if (base.length() >= 4 && isGermanInfinitive(base)) {
@@ -297,30 +290,23 @@ final class MeaningSource {
             }
             return;
         }
-        if (m.image.isEmpty() && de != null && isGermanInfinitive(de)) {
-            for (String p : PREFIXES) {
-                String base = de.startsWith(p) ? de.substring(p.length()) : "";
-                if (base.length() >= 4 && isGermanInfinitive(base)) {
-                    take(m, germanPage(base, net), base);
-                    if (!m.image.isEmpty()) break;
-                }
-            }
-        }
-        if (!m.image.isEmpty()) return;
-        // a German verb with no picture of its own, a quality (beautiful): a drawing, never a Wikipedia article
-        // (the article "Gehen" is about a sport, "Beautiful" about songs)
-        if (verb) {
-            pictogram(m, l, Pictograms.VERB, net);
-            return;
-        }
-        if (isAdjective(m, l)) {
-            pictogram(m, l, Pictograms.ADJECTIVE, net);
-            if (!m.image.isEmpty()) return;
-        }
+        if (m.image.isEmpty()) photo(m, l, net, de, r);
+        // a thing with no photo anywhere (a word of everyday life): its drawing
+        if (m.image.isEmpty() && isNounLookup(m, l)) pictogram(m, l, Pictograms.NOUN, net);
+    }
+
+    private static boolean isNounLookup(Meaning m, Lookup l) {
+        String k = mainKind(l);
+        if (!k.isEmpty()) return k.startsWith("noun");
+        return !m.senses.isEmpty() && "Noun".equals(m.senses.get(0).pos);
+    }
+
+    /** A thing's photo: its Wikipedia article, the German Wiktionary page, a compound's last part. */
+    private static void photo(Meaning m, Lookup l, Fetch net, String de, Resolver r) {
         String en = englishWord(l);
         if (en != null && en.toLowerCase(Locale.ROOT).startsWith("to ")) en = en.substring(3);
         List<String[]> tries = new ArrayList<>();                       // {wikipedia language, title}
-        if (isNoun(m) || m.senses.isEmpty() && !verb) {
+        if (isNoun(m) || m.senses.isEmpty()) {
             if (en != null && !en.isEmpty() && en.split(" ").length <= 2) tries.add(new String[]{"en", capital(en)});
         }
         // a German compound: its own Wikipedia article, then the picture of its last part (…lampe → Lampe)
@@ -368,30 +354,39 @@ final class MeaningSource {
     }
 
     /**
-     * A drawing of the word's meaning (see {@link Pictograms}), looked for in English: the chosen meaning first
-     * ("take off" as "remove (clothes)"), then the English word or translation. False when none fits exactly.
+     * A drawing of the word's meaning (see {@link Pictograms}). It is looked for in the word's own language
+     * (anziehen, پوشیدن, or for English the chosen meaning first: "put on" as wear) and must also be a
+     * drawing of its translation in another language (wear; anziehen): a drawing of the word in another sense
+     * (anziehen as a magnet attracting, bestellen as giving an order, "put on" as sun lotion) is not taken.
+     * False when no drawing is both.
      */
     static boolean pictogram(Meaning m, Lookup l, int kind, Fetch net) {
         if (!m.image.isEmpty()) return true;
-        String sense = l.source == Lang.EN ? l.sense : "";
-        String hint = Pictograms.hint(sense);
-        List<String> terms = Pictograms.terms(sense, englishWord(l));
-        int own = sense == null || sense.trim().isEmpty() ? 0 : Pictograms.terms(sense, "").size();
-        for (int i = 0; i < terms.size(); i++) {
-            String t = terms.get(i);
-            try {
-                // the word itself after its chosen meaning: only a drawing of that meaning (take off: not a plane)
-                String json = net.get(Pictograms.searchUrl(t));
-                int id = i < own ? Pictograms.best(json, t, kind, hint) : Pictograms.best(json, t, kind, hint, own > 0 ? sense : null);
+        Lang other = l.source == Lang.EN ? Lang.DE : Lang.EN;
+        Lookup.Result tr = null;
+        for (Lookup.Result x : l.results) if (x.lang == other) tr = x;
+        if (tr == null) for (Lookup.Result x : l.results) if (x.lang != l.source) { tr = x; break; }
+        if (tr == null) return false;
+        // the translation's drawings
+        java.util.Set<Integer> allowed = new java.util.HashSet<>();
+        try {
+            for (String t : Pictograms.checkTerms(tr)) allowed.addAll(Pictograms.ids(net.get(Pictograms.searchUrl(tr.lang, t)), t, kind));
+            if (allowed.isEmpty()) return false;
+            String sense = l.source == Lang.EN ? l.sense : "";
+            String hint = Pictograms.hint(sense);
+            String own = l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query);
+            List<String> terms = l.source == Lang.EN ? Pictograms.terms(sense, own) : Pictograms.terms("", own);
+            for (String t : terms) {
+                int id = Pictograms.best(net.get(Pictograms.searchUrl(l.source, t)), t, kind, hint, null, allowed);
                 if (id >= 0) {
                     m.image = Pictograms.imageUrl(id);
                     m.imageCaption = "";
                     m.imageSource = Pictograms.SOURCE;
                     return true;
                 }
-            } catch (IOException | RuntimeException e) {
-                return false;
             }
+        } catch (IOException | RuntimeException e) {
+            return false;
         }
         return false;
     }
@@ -453,6 +448,16 @@ final class MeaningSource {
             if (!r.senses.isEmpty() && r.senses.get(0).pos != null && !r.senses.get(0).pos.isEmpty())
                 return r.senses.get(0).pos.toLowerCase(Locale.ROOT);
         return "";
+    }
+
+    /**
+     * An action or a quality (پوشیدن, put on, anziehen, beautiful): Wikipedia has no article on it, only on
+     * something else of that name ("Wear": worn gears).
+     */
+    static boolean action(Lookup l, String w) {
+        String k = mainKind(l);
+        return persianVerb(l) || phrasalVerb(l) || k.startsWith("verb") || k.startsWith("adj")
+                || l.source == Lang.DE && Character.isLowerCase(w.charAt(0)) && isGermanInfinitive(w);
     }
 
     private static boolean isAdjective(Meaning m, Lookup l) {

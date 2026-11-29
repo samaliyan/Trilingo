@@ -155,6 +155,9 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         // at once when they are already loaded, so it comes after build(); it posts to the screen thread.
         Lexicon.load(this, () -> handler.post(() -> {
             if (isDestroyed() || input == null) return;
+            // a lookup kept from before under a wrong language ("put on" as German) is not shown again
+            if (history.dropMisdetected(Lexicon.words(Lang.EN), Lexicon.words(Lang.DE)) > 0 && shown == null
+                    && Text.clean(input.getText().toString()).isEmpty()) showRecent();
             if (shown != null) showLookup(shown, forced == null, shownCorrected);
             if (input.hasFocus()) updateSuggestions();
         }));
@@ -526,8 +529,10 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         // Automatic: the language our word lists see (put on is English); a lookup kept from before under
         // another language (a wrong guess of the service) is not taken for it.
         Lang known = forced != null ? forced : prep.source != null ? prep.source : Lexicon.guessLatin(query);
-        Lookup cached = history.find(query, known);
-        Lookup pre = cached == null ? prefetched.get(prefetchKey(query, forced)) : null;
+        // the word lists are still loading: the language is not known yet, so nothing kept is taken for it
+        boolean unsure = known == null && !Text.hasPersian(query) && Lexicon.words(Lang.EN) == null;
+        Lookup cached = unsure ? null : history.find(query, known);
+        Lookup pre = cached == null && !unsure ? prefetched.get(prefetchKey(query, forced)) : null;
         if (cached == null && pre != null) cached = pre;
         // Shown at once: the saved lookup, or what is known without the network (dictionary, number, a
         // compound's parts). A dictionary answer is replaced by the translation service's (richer) answer

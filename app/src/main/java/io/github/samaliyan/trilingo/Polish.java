@@ -56,11 +56,11 @@ final class Polish {
             List<Lookup.Sense> fa = e.targets.get(Lang.FA);
             String first = fa == null || fa.isEmpty() || fa.get(0).terms.isEmpty() ? null : fa.get(0).terms.get(0);
             if (first != null && !same(first, main) && !listed(fa, main)
-                    // the service lists the dictionary's word too; or it gave no list at all (German → Persian goes
-                    // through English): for a noun (Tisch → table → جدول, Apfel → apple → اپل), or for a verb
-                    // whose answer is an order (gehen → go → برو)
-                    && (listed(r.senses, first) || r.senses.isEmpty() && (Character.isUpperCase(Text.clean(l.query).charAt(0))
-                    && l.source == Lang.DE || first.endsWith("ن") && !main.endsWith("ن")))) main = first;
+                    // the service lists the dictionary's word too; or it gave no list at all. German → Persian goes
+                    // through English and loses the meaning (Tisch → table → جدول, anziehen → put on → قرار دادن,
+                    // gehen → go → برو): the dictionary's word. English: only for an order (go → برو).
+                    && (listed(r.senses, first) || r.senses.isEmpty() && (l.source == Lang.DE
+                    || first.endsWith("ن") && !main.endsWith("ن")))) main = first;
         }
         // a verb (its first kind is verb): the infinitive (…ن), not an order (برو، رانندگی کنید)
         boolean verb = !r.senses.isEmpty() && r.senses.get(0).pos != null && r.senses.get(0).pos.toLowerCase(Locale.ROOT).startsWith("verb");
