@@ -179,6 +179,15 @@ final class Pictograms {
                 if (conf < 2 && !(conf >= 1 && core)) continue;
             }
             int score = 10 + 4 * conf;
+            // a drawing of several actions (bestellen · schicken · bitten: a request) is less clear than one of
+            // this word alone (ordering in a restaurant)
+            int others = 0;
+            for (Object k : kws) {
+                Map<String, Object> kw = Json.obj(k);
+                String w = norm(Json.str(kw, "keyword"));
+                if ((int) Json.num(kw, "type", -1) == kind && !w.contains(t) && !t.contains(w)) others++;
+            }
+            if (others >= 2) score -= 3;
             if (exact == 0) score += 3;                               // the drawing is mainly of this word
             if (!h.isEmpty()) {
                 for (String c : topics) if (norm(c).contains(h)) { score += 6; break; }
