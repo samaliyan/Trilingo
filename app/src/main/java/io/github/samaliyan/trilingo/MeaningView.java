@@ -104,7 +104,28 @@ final class MeaningView {
                 return;
             }
             show(l, m, pb, mb);
+            if (m.incomplete && m.image.isEmpty()) retryPicture(l, k);
         });
+    }
+
+    /** Words whose picture was asked for again (once each): a search that did not answer may answer now. */
+    private final java.util.Set<String> retried = new java.util.HashSet<>();
+
+    /**
+     * A picture search did not answer: a few seconds later the meaning is loaded once more in the background,
+     * and shown again only if it now has a picture (the explanation on screen is not replaced by a spinner).
+     */
+    private void retryPicture(Lookup l, String k) {
+        if (!retried.add(k)) return;
+        Net.MAIN.postDelayed(() -> {
+            if (!k.equals(shownKey) || act.isDestroyed()) return;
+            Net.run(() -> MeaningSource.load(l, Net::get, Lexicon.resolver()), (m, err) -> {
+                if (m == null || m.image.isEmpty()) return;
+                if (!m.incomplete) CACHE.put(k, m);
+                if (!k.equals(shownKey) || act.isDestroyed()) return;
+                show(l, m, shownPicture, shownMeaning);
+            });
+        }, 4000);
     }
 
     private final java.util.Set<String> loading = new java.util.HashSet<>();

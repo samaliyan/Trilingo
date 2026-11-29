@@ -602,7 +602,7 @@ shot 03z15f_put_on_wear 1
 # its meaning has a drawing of that meaning (a person dressing), not a photo of another one
 scroll_to "Meaning tab" "^Meaning$"
 tap "Meaning tab" "^Meaning$"
-wait_for "drawing" "^Drawing: Sergio Palao.*" 25
+wait_for "drawing" "^Drawing: Sergio Palao.*" 40
 expect_not "German caption" ".*(trägt|Pavian).*"
 shot 03z15g_put_on_drawing 1
 # the app keeps the chosen tab: back to Translation for the next steps
