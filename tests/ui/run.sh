@@ -827,6 +827,27 @@ scroll_to "Examples"; tap "Examples" && { wait_for "example sentences" "([.!?]$)
 open_app; type_text "gehen"; wait_for "ENGLISH" "" 20; back
 scroll_to "Conjugation"; tap "Conjugation" && { sleep 1; shot 20b_dark_conjugation 1; back; }
 
+# 11a. Translations shown (1.18): Persian turned off → a German word shows only English; then on again
+open_app; back; tap "Settings"
+tap "Translations shown" "^Translations shown$"
+sleep 1
+tap "Persian in the list" "^Persian$"
+shot 20d_shown_choice 0.5
+tap_any "OK" "Ok"
+sleep 0.5
+open_app; type_text "Haus"; wait_for "ENGLISH" "" 20; back
+shot 20e_english_only 1
+expect "English translation" "^ENGLISH$"
+expect_not "Persian translation" "^PERSIAN$"
+open_app; back; tap "Settings"
+tap "Translations shown" "^Translations shown$"
+sleep 1
+tap "Persian in the list" "^Persian$"
+tap_any "OK" "Ok"
+sleep 0.5
+expect "all three again" "^English · German · Persian"
+back
+
 # 11b. Quick-translate bubble over other apps: copy a word, tap the bubble, the panel translates it
 adb shell appops set "$PKG" SYSTEM_ALERT_WINDOW allow
 open_app; type_text "Wasser"; wait_for "ENGLISH" "" 20; back

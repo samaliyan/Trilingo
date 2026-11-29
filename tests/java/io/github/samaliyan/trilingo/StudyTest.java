@@ -487,5 +487,22 @@ public final class StudyTest {
         for (String p : parts) ok(p.length() <= 900 && p.endsWith("."), "each part a whole sentence or more: " + p.length());
         eq(t.toString().trim().replace(" ", ""), String.join("", parts).replace(" ", ""), "nothing lost");
         eq(1, ScanText.chunks("short", 900).size(), "a short text: one part");
+
+        // Translations shown: only English chosen
+        List<Lookup.Result> rs = new ArrayList<>();
+        rs.add(new Lookup.Result(Lang.EN, "house", new ArrayList<>()));
+        rs.add(new Lookup.Result(Lang.FA, "خانه", new ArrayList<>()));
+        Lookup haus = new Lookup("Haus", Lang.DE, rs, "Google", 1);
+        java.util.Set<Lang> onlyEn = java.util.EnumSet.of(Lang.EN);
+        eq(1, haus.shownIn(onlyEn).size(), "German word: English only");
+        eq(Lang.EN, haus.shownIn(onlyEn).get(0).lang, "the English one");
+        List<Lookup.Result> rs2 = new ArrayList<>();
+        rs2.add(new Lookup.Result(Lang.DE, "Haus", new ArrayList<>()));
+        rs2.add(new Lookup.Result(Lang.FA, "خانه", new ArrayList<>()));
+        eq(2, new Lookup("house", Lang.EN, rs2, "Google", 1).shownIn(onlyEn).size(),
+                "an English word: nothing to hide it to, both shown (never an empty screen)");
+        java.util.Set<Lang> enDe = java.util.EnumSet.of(Lang.EN, Lang.DE);
+        eq(1, new Lookup("house", Lang.EN, rs2, "Google", 1).shownIn(enDe).size(), "English and German chosen: German for an English word");
+        eq(2, haus.shownIn(null).size(), "no choice: all");
     }
 }

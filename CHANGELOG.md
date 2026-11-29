@@ -2,6 +2,7 @@
 
 ## 1.18 — 2026-11-29
 
+- **Choose the translations you see** (Settings → Translations shown): for example only English and German, without Persian. A German word then shows only its English translation; a word typed in a language you hid still shows the others. The meaning section is not changed. Also in the small translate window.
 - **A lookup that gets no answer ends in 15 seconds**, not up to a minute: both translation services together have 15 seconds (the backup service always keeps at least 5 of them), so a slow or silent service no longer keeps the spinner turning. A request the app has given up on no longer holds up the next lookup.
 
 ## 1.17 — 2026-11-29

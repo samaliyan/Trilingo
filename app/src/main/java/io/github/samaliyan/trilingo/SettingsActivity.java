@@ -208,6 +208,8 @@ public final class SettingsActivity extends Activity {
                     store.setService(i);
                     build();
                 }));
+        item(getString(R.string.shown_translations), shownLabel() + "\n" + getString(R.string.shown_translations_hint),
+                v -> chooseShown());
 
         section(R.string.section_quick);
         toggle(getString(R.string.bubble), getString(R.string.bubble_hint), store.bubble() && BubbleService.canDraw(this), this::bubbleSwitch);
@@ -287,6 +289,42 @@ public final class SettingsActivity extends Activity {
                 Toast.makeText(this, R.string.no_browser, Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    /** "English · German" — the languages shown as translations. */
+    private String shownLabel() {
+        java.util.Set<Lang> s = store.shownTranslations();
+        if (s.size() == Lang.values().length) return getString(R.string.shown_translations_all);
+        StringBuilder b = new StringBuilder();
+        for (Lang l : s) b.append(b.length() > 0 ? " · " : "").append(l.label);
+        return b.toString();
+    }
+
+    /** Which languages are shown as translations: one, two or all three. */
+    private void chooseShown() {
+        Lang[] all = Lang.values();
+        String[] names = new String[all.length];
+        boolean[] on = new boolean[all.length];
+        java.util.Set<Lang> now = store.shownTranslations();
+        for (int i = 0; i < all.length; i++) {
+            names[i] = all[i].label;
+            on[i] = now.contains(all[i]);
+        }
+        new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.shown_translations)
+                .setMultiChoiceItems(names, on, (d, which, checked) -> on[which] = checked)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    java.util.Set<Lang> chosen = java.util.EnumSet.noneOf(Lang.class);
+                    for (int i = 0; i < all.length; i++) if (on[i]) chosen.add(all[i]);
+                    if (chosen.isEmpty()) {
+                        Toast.makeText(this, R.string.shown_translations_none, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    store.setShownTranslations(chosen);
+                    build();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     // ------------------------------------------------------------------ building blocks

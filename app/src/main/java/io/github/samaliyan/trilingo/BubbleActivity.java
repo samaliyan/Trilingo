@@ -286,7 +286,8 @@ public final class BubbleActivity extends Activity {
         from.setText(getString(R.string.from_lang, l.source.label));
         from.setPadding(0, ui.dp(10), 0, ui.dp(2));
         results.addView(from);
-        for (Lookup.Result r : l.results) {
+        // only the languages chosen in Settings (Translations shown)
+        for (Lookup.Result r : l.shownIn(store.shownTranslations())) {
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             LinearLayout texts = new LinearLayout(this);

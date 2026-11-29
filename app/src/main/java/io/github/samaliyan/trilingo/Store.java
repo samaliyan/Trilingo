@@ -16,7 +16,7 @@ final class Store {
     private static final String K_THEME = "theme", K_SERVICE = "service", K_SAVE_HISTORY = "saveHistory";
     private static final String K_AUTO_UPD = "autoUpdate", K_LAST_UPD = "lastUpdateCheck";
     private static final String K_SCALE = "textScale", K_WIDGET_THEME = "widgetTheme", K_MEANING_FIRST = "meaningFirst";
-    private static final String K_VOICE = "voiceLang", K_REVIEW_RECENT = "reviewRecent";
+    private static final String K_VOICE = "voiceLang", K_REVIEW_RECENT = "reviewRecent", K_SHOWN = "shownLangs";
     static final float[] SCALES = {0.9f, 1f, 1.15f, 1.3f};
     private static Notebook notebook;
     private static Course course;
@@ -79,6 +79,22 @@ final class Store {
 
     void setMeaningFirst(boolean b) {
         p.edit().putBoolean(K_MEANING_FIRST, b).apply();
+    }
+
+    /** The languages shown as translations (all three unless chosen in Settings). */
+    java.util.Set<Lang> shownTranslations() {
+        java.util.Set<Lang> out = java.util.EnumSet.noneOf(Lang.class);
+        for (String c : p.getString(K_SHOWN, "en,de,fa").split(",")) {
+            Lang l = Lang.of(c.trim());
+            if (l != null) out.add(l);
+        }
+        return out.isEmpty() ? java.util.EnumSet.allOf(Lang.class) : out;
+    }
+
+    void setShownTranslations(java.util.Set<Lang> langs) {
+        StringBuilder b = new StringBuilder();
+        for (Lang l : langs) b.append(b.length() > 0 ? "," : "").append(l.code);
+        p.edit().putString(K_SHOWN, b.toString()).apply();
     }
 
     /** Last language chosen for voice search. */
@@ -216,7 +232,7 @@ final class Store {
                 return 'b';
             case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_SORT: case "reminder":
                 return 'i';
-            case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION:
+            case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN:
                 return 's';
             case "readLessons":
                 return 'S';

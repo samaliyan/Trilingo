@@ -4,7 +4,7 @@ A small Android app for quick word translation between **English, German and Per
 and choosing "English to Persian" or "German to English" every time.
 
 - **Type once, see both** — type a word in any of the three languages; its translation into the other two appears
-  as you type. The language is detected automatically, or tap *English*, *German* or *Persian* to choose it.
+  as you type. The language is detected automatically, or tap *English*, *German* or *Persian* to choose it. You can also choose in Settings which languages are shown as translations (e.g. only English).
 - **German articles** — der / die / das in colour, with the plural, for every German noun.
 - **Suggestions while typing** — dicti → dictionary; German words typed without ä/ö/ü/ß are understood (mude → müde).
 - **All meanings** — not only one translation: the different meanings, grouped by word type (noun, verb…).

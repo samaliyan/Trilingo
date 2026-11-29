@@ -833,7 +833,7 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
             first.addView(meaningBox);
             LinearLayout hidden = column();
             hidden.setVisibility(View.GONE);
-            for (Lookup.Result r : l.results) hidden.addView(card(l, r));
+            for (Lookup.Result r : l.shownIn(store.shownTranslations())) hidden.addView(card(l, r));
             TextView reveal = ui.pill(getString(R.string.show_translation), true);
             reveal.setOnClickListener(v -> {
                 reveal.setVisibility(View.GONE);
@@ -847,7 +847,7 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
             if (actions != null) second.addView(actions);
         } else {
             // translation, its tools (examples, conjugation …), then the picture and the meaning
-            for (Lookup.Result r : l.results) first.addView(card(l, r));
+            for (Lookup.Result r : l.shownIn(store.shownTranslations())) first.addView(card(l, r));
             if (actions != null) first.addView(actions);
             if (meaning) second.addView(picture);
             if (meaning) second.addView(meaningBox);

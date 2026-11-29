@@ -106,6 +106,18 @@ final class Lookup {
         return new Lookup(query, source, results, service, t, suggestion, baseForm, sense);
     }
 
+    /**
+     * The translations to show when only some languages are wanted ({@code shown}: English and German, not
+     * Persian). A word typed in a wanted language still shows the others; when none of its translations is
+     * wanted, all are shown (a translation screen is never empty).
+     */
+    List<Result> shownIn(java.util.Set<Lang> shown) {
+        if (shown == null) return results;
+        List<Result> out = new ArrayList<>();
+        for (Result r : results) if (shown.contains(r.lang)) out.add(r);
+        return out.isEmpty() ? results : out;
+    }
+
     Result result(Lang l) {
         for (Result r : results) if (r.lang == l) return r;
         return null;

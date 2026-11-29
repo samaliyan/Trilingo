@@ -585,4 +585,8 @@
     <string name="learn_move_up">This looks easy. Move up to %1$s?</string>
     <string name="learn_done">Done</string>
     <string name="learn_reminder_no_notifications">Notifications are off for Trilingo, so the reminder cannot appear. Turn them on in the phone\'s settings (Apps → Trilingo → Notifications).</string>
+    <string name="shown_translations">Translations shown</string>
+    <string name="shown_translations_hint">Choose the languages you want to see as translations. A word in one of them still shows the others; the meaning is not changed.</string>
+    <string name="shown_translations_all">English · German · Persian</string>
+    <string name="shown_translations_none">Choose at least one language</string>
 </resources>
