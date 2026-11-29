@@ -416,8 +416,8 @@ final class MeaningSource {
                     score.put(id, (s0 == null ? 0 : s0) + c.weight);
                 }
             }
-            java.util.Set<Integer> allowed = new java.util.HashSet<>();
-            for (Map.Entry<Integer, Integer> e : score.entrySet()) if (e.getValue() >= 2) allowed.add(e.getKey());
+            // confirmed at all; how strongly is weighed when the drawing is chosen (see Pictograms.best)
+            java.util.Set<Integer> allowed = new java.util.HashSet<>(score.keySet());
             if (allowed.isEmpty()) return false;
             String sense = l.source == Lang.EN ? l.sense : "";
             String hint = Pictograms.hint(sense);

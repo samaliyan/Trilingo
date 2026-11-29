@@ -167,7 +167,18 @@ final class Pictograms {
                 if (!h.isEmpty()) for (String c : topics) if (norm(c).contains(h)) of = true;
                 if (!of) continue;
             }
-            int score = 10 + (confirmed == null || !confirmed.containsKey(id) ? 0 : 4 * confirmed.get(id));
+            int conf = confirmed == null || !confirmed.containsKey(id) ? 0 : confirmed.get(id);
+            if (confirmed != null) {
+                // one weak confirmation (another meaning the service lists) only for the standard drawing of
+                // the word ("usual verbs", "core vocabulary"): not anziehen as tightening a clamp
+                boolean core = false;
+                for (String c : topics) {
+                    String n = norm(c);
+                    if (n.equals("usual verbs") || n.startsWith("core vocabulary")) core = true;
+                }
+                if (conf < 2 && !(conf >= 1 && core)) continue;
+            }
+            int score = 10 + 4 * conf;
             if (exact == 0) score += 3;                               // the drawing is mainly of this word
             if (!h.isEmpty()) {
                 for (String c : topics) if (norm(c).contains(h)) { score += 6; break; }
