@@ -14,6 +14,11 @@ import java.util.List;
  */
 final class Backfill {
     private static boolean running, again;
+    /**
+     * Words already asked for since the app started: a word the service cannot translate (a name, a typo)
+     * is not asked for again in every run, and does not keep newer words waiting behind it.
+     */
+    private static final java.util.Set<String> tried = new java.util.HashSet<>();
     /** Words a run asks the service for at most (many saved at once: the rest at the next run). */
     static final int MAX_WORDS = 60;
 
@@ -28,8 +33,11 @@ final class Backfill {
         }
         Context app = context.getApplicationContext();
         Notebook nb = Store.notebook(app);
-        List<Notebook.Card> all = nb.withoutBack();
-        List<Notebook.Card> todo = new ArrayList<>(all.subList(0, Math.min(MAX_WORDS, all.size())));
+        List<Notebook.Card> todo = new ArrayList<>();
+        for (Notebook.Card c : nb.withoutBack()) {
+            if (todo.size() >= MAX_WORDS) break;
+            if (tried.add(c.key())) todo.add(c);
+        }
         if (todo.isEmpty()) return;
         running = true;
         again = false;
@@ -39,9 +47,11 @@ final class Backfill {
         new Thread(() -> {
             Engine engine = new Engine(Engine.NET);
             boolean more = false;
+            int i = 0;
             try {
                 int failures = 0;
-                for (Notebook.Card c : todo) {
+                for (; i < todo.size(); i++) {
+                    Notebook.Card c = todo.get(i);
                     Lookup l;
                     try {
                         l = engine.translate(c.word, c.lang, service, System.currentTimeMillis());
@@ -63,6 +73,8 @@ final class Backfill {
             } finally {
                 engine.shutdown();
                 synchronized (Backfill.class) {
+                    // stopped early (no internet, refused): the words not answered are asked for again later
+                    for (int k = i; k < todo.size(); k++) tried.remove(todo.get(k).key());
                     running = false;
                     more = again;
                     again = false;

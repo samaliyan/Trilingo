@@ -554,8 +554,9 @@ final class Course {
         boolean fresh = words.isEmpty();
         for (WordState o : other.words.values()) {
             WordState s = words.get(o.key());
-            if (s == null || o.stage > s.stage || o.stage == s.stage && o.right + o.wrong > s.right + s.wrong)
-                words.put(o.key(), o);
+            // the state with more answers is the newer one (answers only add up; the stage also goes back)
+            int mine = s == null ? -1 : s.right + s.wrong, theirs = o.right + o.wrong;
+            if (s == null || theirs > mine || theirs == mine && o.stage > s.stage) words.put(o.key(), o);
         }
         for (Map.Entry<Lang, Track> e : other.tracks.entrySet()) {
             Track t = tracks.get(e.getKey());

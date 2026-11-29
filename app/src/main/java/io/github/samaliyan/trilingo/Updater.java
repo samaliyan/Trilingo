@@ -58,7 +58,14 @@ final class Updater {
 
     private final Activity act;
     private final Ui ui;
-    private volatile boolean checking, downloading, cancelled;
+    private volatile boolean checking;
+    /**
+     * One download for the whole app: it goes on when the screen that started it is turned (and so made
+     * anew), and ends in the screen shown at that moment ({@link #current}).
+     */
+    private static volatile boolean downloading, cancelled;
+    /** The Updater of the screen on view (the last one made and not yet closed). */
+    private static volatile Updater current;
     private BroadcastReceiver receiver;
     private volatile int sessionId = -1;
     private volatile String token;
@@ -66,6 +73,7 @@ final class Updater {
     Updater(Activity a, Ui ui) {
         act = a;
         this.ui = ui;
+        current = this;
         File ready = readyApk;
         if (ready != null) {
             readyApk = null;
@@ -259,20 +267,26 @@ final class Updater {
                 if (code <= versionCode()) throw new IOException("not newer");
                 if (apk.exists() && !apk.delete()) throw new IOException("cache");
                 if (!tmp.renameTo(apk)) throw new IOException("rename");
-                // kept for the next screen in case this one was turned meanwhile (then ui() does not run)
+                // installed by the screen on view now (this one may have been turned meanwhile); with none,
+                // by the next one opened
                 readyApk = apk;
-                ui(() -> {
-                    readyApk = null;
+                Net.MAIN.post(() -> {
                     dismiss(dlg);
-                    install(apk);
+                    Updater u = current;
+                    if (u != null && readyApk == apk && !u.act.isFinishing() && !u.act.isDestroyed()) {
+                        readyApk = null;
+                        u.install(apk);
+                    }
                 });
             } catch (Exception e) {
                 //noinspection ResultOfMethodCallIgnored
                 tmp.delete();
                 final boolean byUser = cancelled;
-                ui(() -> {
+                Net.MAIN.post(() -> {
                     dismiss(dlg);
-                    if (!byUser) Toast.makeText(act, R.string.download_failed, Toast.LENGTH_LONG).show();
+                    Updater u = current;
+                    if (!byUser && u != null && !u.act.isFinishing() && !u.act.isDestroyed())
+                        Toast.makeText(u.act, R.string.download_failed, Toast.LENGTH_LONG).show();
                 });
             } finally {
                 downloading = false;
@@ -369,8 +383,12 @@ final class Updater {
 
     /** Called when the screen closes: stops a running download. A started installation still finishes. */
     void destroy() {
-        // turning the phone makes the screen anew: the download goes on and the new screen installs it
-        if (act.isFinishing()) cancelled = true;
+        // turning the phone makes the screen anew: the download goes on and the new screen installs it;
+        // leaving the screen stops it
+        if (current == this) {
+            if (act.isFinishing()) cancelled = true;
+            current = null;
+        }
     }
 
     // ------------------------------------------------------------------ network helpers

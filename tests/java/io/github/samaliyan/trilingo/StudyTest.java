@@ -444,6 +444,11 @@ public final class StudyTest {
         eq(4, here.words.get("de|tisch").stage, "a missing word is added");
         eq(3, here.words.get("de|haus").stage, "a word that got further here keeps its stage");
         eq("B1", here.track(Lang.DE).level, "the higher level");
+        // a word answered more since the backup (and back to a lower stage after mistakes) is not reset
+        Course later = new Course(null);
+        later.merge("{\"learning\":\"de\",\"words\":[{\"l\":\"de\",\"w\":\"Tisch\",\"s\":2,\"r\":6,\"x\":3}]}");
+        later.merge(c.courseJson);
+        eq(2, later.words.get("de|tisch").stage, "newer progress kept");
         eq(null, Backup.read(Backup.create(new TreeMap<>(), "{}", "[]", now, "1.16")).courseJson, "older backups: no plan");
 
         // renaming a folder to the name of another: one folder, not two of the same name

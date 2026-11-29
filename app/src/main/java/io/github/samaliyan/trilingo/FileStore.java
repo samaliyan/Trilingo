@@ -33,7 +33,11 @@ final class FileStore {
             Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
             return true;
         } catch (IOException | RuntimeException e) {
-            return false;       // the new text stays in the .tmp file, which read() also looks at
+            // last try: the old file out of the way. If even then the new one cannot take its place, the
+            // main file is missing and read() takes the .tmp file, which holds the newest text
+            //noinspection ResultOfMethodCallIgnored
+            file.delete();
+            return tmp.renameTo(file);
         }
     }
 

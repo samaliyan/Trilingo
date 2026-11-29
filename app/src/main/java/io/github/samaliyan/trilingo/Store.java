@@ -239,8 +239,9 @@ final class Store {
                     case 'b': ed.putBoolean(e.getKey(), Boolean.parseBoolean(x)); break;
                     case 'i': {
                         int n = Integer.parseInt(x);
-                        if ("reminder".equals(e.getKey()) && (n < -1 || n >= 24 * 60)) break;
-                        if (n < -1 || n > 100) break;                     // all others are small choices
+                        if ("reminder".equals(e.getKey())) {                 // minutes after midnight
+                            if (n < -1 || n >= 24 * 60) break;
+                        } else if (n < -1 || n > 100) break;                // all others are small choices
                         ed.putInt(e.getKey(), n);
                         break;
                     }
