@@ -29,9 +29,14 @@ final class Pictograms {
     private Pictograms() { }
 
     static String searchUrl(String english) {
+        return searchUrl(Lang.EN, english);
+    }
+
+    /** ARASAAC has the words of its drawings in English, German and Persian. */
+    static String searchUrl(Lang lang, String word) {
         try {
-            return "https://api.arasaac.org/api/pictograms/en/search/"
-                    + java.net.URLEncoder.encode(english, "UTF-8").replace("+", "%20");
+            return "https://api.arasaac.org/api/pictograms/" + lang.code + "/search/"
+                    + java.net.URLEncoder.encode(word, "UTF-8").replace("+", "%20");
         } catch (java.io.UnsupportedEncodingException e) {
             throw new IllegalStateException(e);
         }
@@ -54,6 +59,78 @@ final class Pictograms {
      * drawing must also be of that meaning — one of its words is the meaning's word, or it is about the hint.
      */
     static int best(String json, String term, int kind, String hint, String sense) {
+        return best(json, term, kind, hint, sense, null);
+    }
+
+    /** The drawings in a search answer that are of {@code term} of {@code kind} (not of a topic to avoid). */
+    static Set<Integer> ids(String json, String term, int kind) {
+        Set<Integer> out = new HashSet<>();
+        List<Object> all;
+        try {
+            all = Json.arr(Json.parse(json));
+        } catch (RuntimeException e) {
+            return out;
+        }
+        if (all == null) return out;
+        for (Object o : all) {
+            int id = exact(Json.obj(o), norm(term), kind);
+            if (id >= 0) out.add(id);
+        }
+        return out;
+    }
+
+    /** The drawing's number if it is of {@code t} (already normalised) of {@code kind}, else -1. */
+    private static int exact(Map<String, Object> p, String t, int kind) {
+        if (p == null || Boolean.TRUE.equals(p.get("sex")) || Boolean.TRUE.equals(p.get("violence"))) return -1;
+        int id = (int) Json.num(p, "_id", -1);
+        List<String> topics = new ArrayList<>(strings(Json.arr(p, "categories")));
+        topics.addAll(strings(Json.arr(p, "tags")));
+        for (String c : topics) if (AVOID.contains(norm(c))) return -1;
+        List<Object> kws = Json.arr(p, "keywords");
+        if (kws == null) return -1;
+        for (Object k : kws) {
+            Map<String, Object> kw = Json.obj(k);
+            if (norm(Json.str(kw, "keyword")).equals(t) && (int) Json.num(kw, "type", -1) == kind) return id;
+        }
+        return -1;
+    }
+
+    /** A word that confirms a drawing, in its language, with a weight. */
+    static final class Check {
+        final Lang lang;
+        final String word;
+        final int weight;
+
+        Check(Lang lang, String word, int weight) {
+            this.lang = lang;
+            this.word = word;
+            this.weight = weight;
+        }
+    }
+
+    static boolean has(List<Check> cs, Lang lang, String word) {
+        for (Check c : cs) if (c.lang == lang && c.word.equals(word)) return true;
+        return false;
+    }
+
+    /** Adds a check word (cleaned; "to wear" → wear) unless that word is there already. */
+    static void add(List<Check> cs, Lang lang, String word, int weight) {
+        String t = strip(word);
+        if (t.isEmpty() || t.contains("(") || has(cs, lang, t)) return;
+        cs.add(new Check(lang, t, weight));
+    }
+
+    static String strip(String s) {
+        return norm(s).replaceFirst("^(zu|sich|to) ", "").replaceFirst("^(der|die|das|ein|eine) ", "");
+    }
+
+    static int best(String json, String term, int kind, String hint, String sense, Set<Integer> allowed) {
+        return best(json, term, kind, hint, sense, allowed, null);
+    }
+
+    /** {@code confirmed}: how strongly each drawing is confirmed in other languages; the stronger first. */
+    static int best(String json, String term, int kind, String hint, String sense, Set<Integer> allowed,
+                    Map<Integer, Integer> confirmed) {
         List<Object> all;
         try {
             all = Json.arr(Json.parse(json));
@@ -67,7 +144,7 @@ final class Pictograms {
             Map<String, Object> p = Json.obj(o);
             if (p == null || Boolean.TRUE.equals(p.get("sex")) || Boolean.TRUE.equals(p.get("violence"))) continue;
             int id = (int) Json.num(p, "_id", -1);
-            if (id < 0) continue;
+            if (id < 0 || allowed != null && !allowed.contains(id)) continue;
             List<String> topics = new ArrayList<>(strings(Json.arr(p, "categories")));
             topics.addAll(strings(Json.arr(p, "tags")));
             boolean avoid = false;
@@ -90,7 +167,27 @@ final class Pictograms {
                 if (!h.isEmpty()) for (String c : topics) if (norm(c).contains(h)) of = true;
                 if (!of) continue;
             }
-            int score = 10;
+            int conf = confirmed == null || !confirmed.containsKey(id) ? 0 : confirmed.get(id);
+            if (confirmed != null) {
+                // one weak confirmation (another meaning the service lists) only for the standard drawing of
+                // the word ("usual verbs", "core vocabulary"): not anziehen as tightening a clamp
+                boolean core = false;
+                for (String c : topics) {
+                    String n = norm(c);
+                    if (n.equals("usual verbs") || n.startsWith("core vocabulary")) core = true;
+                }
+                if (conf < 2 && !(conf >= 1 && core)) continue;
+            }
+            int score = 10 + 4 * conf;
+            // a drawing of several actions (bestellen · schicken · bitten: a request) is less clear than one of
+            // this word alone (ordering in a restaurant)
+            int others = 0;
+            for (Object k : kws) {
+                Map<String, Object> kw = Json.obj(k);
+                String w = norm(Json.str(kw, "keyword"));
+                if ((int) Json.num(kw, "type", -1) == kind && !w.contains(t) && !t.contains(w)) others++;
+            }
+            if (others >= 2) score -= 3;
             if (exact == 0) score += 3;                               // the drawing is mainly of this word
             if (!h.isEmpty()) {
                 for (String c : topics) if (norm(c).contains(h)) { score += 6; break; }

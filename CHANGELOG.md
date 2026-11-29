@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.16 — 2026-11-29
+
+- **Drawings checked in two languages**: a drawing is looked for in the word's own language (anziehen, پوشیدن) and must also be a drawing of its translation or of the built-in dictionary's meaning. No more sun lotion for *anziehen*, a plane for *take off* (clothes), a request for *bestellen* (now ordering at a table), or worn-out gears for *پوشیدن*. A verb or an adjective never shows a Wikipedia photo, and is never explained by a Wikipedia article on something else of that name.
+- **Better Persian for German words**: German → Persian no longer goes through English when the built-in dictionary knows the word (anziehen → پوشیدن, not قرار دادن; bestellen → سفارش دادن, not فرمودن).
+- **The built-in dictionary reviewed**: the Persian of 720 of the 1008 A1–A2 German words corrected (nur → فقط, ja → بله, wann → کی, schenken → هدیه دادن …), and the wrong first English word of 40 (Brille → glasses, Wein → wine, schenken → give as a present).
+- **Auto, right after opening the app**: a word typed before the word lists have loaded is not answered from an old lookup kept under another language; lookups kept under a wrong language ("put on" as German) are removed from the history.
+
 ## 1.15 — 2026-11-28
 
 - **A drawing for actions and qualities**: verbs, phrasal verbs and adjectives now show a clear drawing of what they mean — *put on* as wear: a person getting dressed; as switch on: a hand turning on a device; *eat*, *drive*, *open*, *write*, *stand up*, *beautiful*, *happy*, and the same for their German and Persian words (پوشیدن, خوردن, رانندگی, زیبا, fahren, öffnen). The drawings come from ARASAAC (Sergio Palao, CC BY-NC-SA) and are named under the picture. A drawing is shown only when it is of that very word and of that meaning; otherwise none (*give up*).

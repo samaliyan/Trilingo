@@ -52,6 +52,12 @@ public final class Coverage {
                 spoken = Lang.FA;
                 q = q.substring(3).trim();
             }
+            // "=de anziehen": the language chosen by hand
+            Lang forced = null;
+            if (q.startsWith("=") && q.length() > 4 && q.charAt(3) == ' ') {
+                forced = Lang.of(q.substring(1, 3));
+                q = q.substring(4).trim();
+            }
             // "sense:put on|wear": the lookup with that meaning chosen, as the app does
             String sense = null;
             if (q.startsWith("sense:")) {
@@ -59,12 +65,12 @@ public final class Coverage {
                 q = x[0];
                 sense = x[1];
             }
-            Resolver.Prepared p = res.prepare(q, null, spoken);
+            Resolver.Prepared p = res.prepare(q, forced, spoken);
             if (p.corrected) note += "corrected:" + p.text + " ";
             if (p.number >= 0 || p.decimal != null) l = res.offline(p, false, System.currentTimeMillis());
             if (l == null) {
                 try {
-                    l = engine.translate(p.text, p.source != null ? p.source : res.guess(p.text), Services.GOOGLE,
+                    l = engine.translate(p.text, forced != null ? forced : p.source != null ? p.source : res.guess(p.text), Services.GOOGLE,
                             System.currentTimeMillis());
                     if (l.hasSuggestion()) note += "did-you-mean:" + l.suggestion + " ";
                 } catch (Exception e) {

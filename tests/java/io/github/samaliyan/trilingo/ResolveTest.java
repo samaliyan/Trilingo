@@ -50,6 +50,7 @@ public final class ResolveTest {
         senses();
         course(nouns);
         polish(nouns);
+        misdetected(en, de);
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -196,6 +197,22 @@ public final class ResolveTest {
                 if (pairs[i].startsWith("$") ? url.endsWith(pairs[i].substring(1)) : url.contains(pairs[i])) return pairs[i + 1];
             return "";
         };
+    }
+
+    /** "put on" kept as German by an older version is removed once the word lists know it is English. */
+    static void misdetected(Words en, Words de) throws java.io.IOException {
+        java.io.File f = java.io.File.createTempFile("history", ".json");
+        f.deleteOnExit();
+        History h = new History(f);
+        h.add(lookup("put on", Lang.DE, "put on", "قرار دادن"));
+        h.add(lookup("Gift", Lang.DE, "poison", "سم"));
+        h.add(lookup("house", Lang.EN, "Haus", "خانه"));
+        h.add(lookup("Haus", Lang.EN, "house", "خانه"));
+        eq(2, h.dropMisdetected(en, de), "put on as German and Haus as English removed");
+        eq(null, h.find("put on", null), "put on is gone");
+        ok(h.find("Gift", Lang.DE) != null, "Gift chosen in German stays");
+        ok(h.find("house", Lang.EN) != null, "house stays");
+        eq(0, new History(f).dropMisdetected(en, de), "saved without them");
     }
 
     static Lookup lookup(String q, Lang src, String... translations) {

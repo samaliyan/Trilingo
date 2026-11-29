@@ -131,11 +131,11 @@ public final class LearnTest {
         Meaning m = MeaningSource.load(ein, net, w -> w, null);
         eq("Anker Schlafender Knabe im Heu.jpg", m.image, "einschlafen → picture of schlafen");
         ok(m.imageCaption.startsWith("schlafen"), "the caption says it is the base verb: " + m.imageCaption);
-        // the same for an English word whose German translation is that verb
+        // an English verb: never the German translation's page (tragen's picture is of carrying, not wearing)
         Lookup fall = new Lookup("fall asleep", Lang.EN, Arrays.asList(new Lookup.Result(Lang.DE, "einschlafen", Collections.emptyList()),
                 new Lookup.Result(Lang.FA, "خوابیدن", Collections.emptyList())), "Google", 0);
         m = MeaningSource.load(fall, net, w -> w, null);
-        eq("Anker Schlafender Knabe im Heu.jpg", m.image, "fall asleep → picture of schlafen");
+        eq("", m.image, "fall asleep: no German page's picture");
         // a verb with no Wiktionary picture: none (a Wikipedia article on "Opening" or "Wear" is about
         // something else — worn gears for wear)
         Lookup open = new Lookup("öffnen", Lang.DE, Arrays.asList(new Lookup.Result(Lang.EN, "open", Collections.emptyList())), "Google", 0);
@@ -198,9 +198,14 @@ public final class LearnTest {
         wm2.senses.add(new Meaning.Sense("Verb", "to carry or have on the body", ""));
         MeaningSource.mainKindFirst(wm2, new Lookup("put on", Lang.EN, Collections.emptyList(), "Google", 0));
         eq("Verb", wm2.senses.get(0).pos, "put on as wear: the verb first, not clothing");
-        // put on, chosen as wear: the drawing of wear
+        // put on, chosen as wear: the drawing of wear that is also German anziehen
+        String anziehen = "[" + pic(6627, "bekleiden:3,anziehen:3", "usual verbs,routine", false) + ","
+                + pic(23771, "anziehen:3,magnetisch anziehen:3", "verb,physics", false) + "]";
         pages.put(Pictograms.searchUrl("wear"), wear);
         pages.put(Pictograms.searchUrl("put on"), putOn);
+        pages.put(Pictograms.searchUrl(Lang.DE, "anziehen"), anziehen);
+        pages.put(Pictograms.searchUrl(Lang.FA, "پوشیدن"), "[" + pic(26024, "پوشاندن:3,پنهان کردن:3,پوشیدن:3", "verb", false) + ","
+                + pic(6627, "لباس پوشیدن:3,پوشیدن:3", "usual verbs", false) + "]");
         Lookup put = new Lookup("put on", Lang.EN, Arrays.asList(new Lookup.Result(Lang.DE, "anziehen", Collections.emptyList()),
                 new Lookup.Result(Lang.FA, "پوشیدن", Collections.emptyList())), "Google", 0, null, null, "wear");
         Meaning m = MeaningSource.load(put, net, w -> w, null);
@@ -215,6 +220,28 @@ public final class LearnTest {
         MeaningSource.picture(m, pu, net, w -> w);
         eq(Pictograms.imageUrl(6627), m.image, "پوشیدن → a person dressing");
         eq("https://static.arasaac.org/pictograms/6627/6627_500.png", Meaning.fileUrl(m.image, 400), "used as it is");
+        // the word in another sense is not taken: German anziehen as a magnet (physics) is not wear
+        Lookup mag = new Lookup("anziehen", Lang.DE, Arrays.asList(new Lookup.Result(Lang.EN, "attract", Collections.emptyList())), "Google", 0);
+        pages.put(Pictograms.searchUrl("attract"), "[" + pic(23771, "attract:3", "verb,physics", false) + "]");
+        m = new Meaning(Lang.DE, "anziehen");
+        MeaningSource.picture(m, mag, net, w -> w);
+        eq(Pictograms.imageUrl(23771), m.image, "anziehen as attract → the magnet");
+        // put on alone ("put on" in German auflegen): the sun-lotion drawing is not German auflegen → none
+        Lookup lot = new Lookup("put on", Lang.EN, Arrays.asList(new Lookup.Result(Lang.DE, "auflegen", Collections.emptyList())), "Google", 0);
+        pages.put(Pictograms.searchUrl(Lang.DE, "auflegen"), "[" + pic(5, "auflegen:3", "verb,music", false) + "]");
+        m = new Meaning(Lang.EN, "put on");
+        MeaningSource.picture(m, lot, net, w -> w);
+        eq("", m.image, "no drawing that is both");
+        // a verb never keeps a Wikipedia photo
+        m = new Meaning(Lang.FA, "پوشیدن");
+        m.image = "Gears.jpg";
+        m.imageSource = "Wikipedia";
+        MeaningSource.picture(m, new Lookup("پوشیدن", Lang.FA, Arrays.asList(new Lookup.Result(Lang.EN, "wearing", Collections.emptyList())), "Google", 0), net, w -> w);
+        eq(Pictograms.imageUrl(6627), m.image, "the drawing instead of the gears");
+        ok(MeaningSource.action(new Lookup("پوشیدن", Lang.FA, Arrays.asList(new Lookup.Result(Lang.EN, "wearing", Collections.emptyList())), "Google", 0), "پوشیدن"),
+                "پوشیدن is not looked up on Wikipedia");
+        ok(MeaningSource.action(new Lookup("anziehen", Lang.DE, Collections.emptyList(), "Google", 0), "anziehen"), "anziehen neither");
+        ok(!MeaningSource.action(new Lookup("Berlin", Lang.DE, Collections.emptyList(), "Google", 0), "Berlin"), "Berlin is");
         // پوشیدن → "wearing": a verb, its drawing is of wear
         Lookup pw = new Lookup("پوشیدن", Lang.FA, Arrays.asList(new Lookup.Result(Lang.EN, "wearing", Collections.emptyList())), "Google", 0);
         ok(MeaningSource.persianVerb(pw), "پوشیدن is a verb");
