@@ -291,6 +291,7 @@ open_app
 type_text "house"
 wait_for "PERSIAN" "" 20
 back
+scroll_to "Examples"          # 1.21: the word group row ("At home · see all") sits above it
 expect "Examples"
 expect_not "Conjugation"      # "house" is mainly a noun
 
