@@ -58,6 +58,8 @@ scroll_to() {
   done
   [ "${3:-}" = quiet ] || fail "could not scroll to '$1'"; return 1
 }
+# scroll_top → back to the top of the screen
+scroll_top() { for i in 1 2 3 4; do adb shell input swipe 540 650 540 1500 300; sleep 0.4; done; }
 # into_reach LABEL → moves the row up if it sits at the bottom edge of the screen: a swipe that starts
 # there is taken by the system's gesture bar (Android 10+) and never reaches the list
 into_reach() {
@@ -281,7 +283,8 @@ expect "tense sentences" "^Listen in English$"
 back
 back
 scroll_to "Examples"; tap "Examples"
-wait_for "examples result" "^(Sentences from Tatoeba|No examples found)" 25
+# 1.21: the speaker buttons make the cards taller; the source line may be below the screen
+wait_for "examples result" "^(Sentences from Tatoeba|No examples found|Read aloud in English)" 25
 shot 03i_examples_persian 1
 back
 open_app
@@ -375,7 +378,10 @@ wait_for "ENGLISH" "" 20
 back
 tap "Show the meaning in the word's own language first"
 wait_for "meaning header" "^MEANING IN GERMAN$" 25
-wait_for "German meaning" ".*Möbelstück.*" 20
+# 1.21: the word group ("Zu Hause · see all") and the plural line push the meaning down
+sleep 3
+scroll_to "German meaning" ".*Möbelstück.*"
+scroll_top
 wait_for "picture" "^Picture: Tisch.*" 25
 shot 03v_meaning_first 1
 expect "Level A1, Beginner"
@@ -678,6 +684,7 @@ open_app
 type_text "8"
 wait_for "number row" "^Number 8$" 10
 wait_for "eight" "(?i)^eight$" 10
+scroll_to "acht" "(?i)^acht$"
 expect "acht" "(?i)^acht$"
 back
 scroll_to "number meaning" "^MEANING IN PERSIAN$"
