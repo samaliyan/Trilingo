@@ -230,6 +230,12 @@ public final class NotebookActivity extends Activity {
         String level = Lexicon.level(w.word, w.lang);
         meta.setText(w.lang.label + (level == null ? "" : " · " + level) + (folder == null && !w.folder.isEmpty() ? " · " + w.folder : ""));
         top.addView(meta);
+        if (Speech.canSpeak(w.lang)) {
+            LinearLayout.LayoutParams sp = ui.speakParams();
+            sp.leftMargin = ui.dp(4);
+            top.addView(ui.speakButton(w.word, w.lang), sp);
+            row.setPadding(ui.dp(18), ui.dp(8), ui.dp(8), ui.dp(12));
+        }
         row.addView(top, Page.full());
         TextView back = ui.text(14, ui.sub, Ui.REGULAR);
         back.setText(w.back);

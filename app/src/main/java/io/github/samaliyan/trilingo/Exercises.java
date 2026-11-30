@@ -156,6 +156,25 @@ final class Exercises {
         return out;
     }
 
+    /**
+     * What a speaker button reads once a question is answered: the right sentence (ORDER), the gap of the
+     * prompt filled with the right option ("du ___  (sein)" → "du bist"), or else the right option.
+     */
+    static String spoken(Question q) {
+        if (q.type == Question.ORDER) return q.explain;
+        if (q.answer < 0 || q.answer >= q.options.size()) return "";
+        String right = q.options.get(q.answer);
+        String p = q.prompt;
+        if (!p.contains("___")) return right;
+        int hint = p.indexOf("  (");
+        if (hint >= 0) p = p.substring(0, hint);
+        int arrow = p.lastIndexOf('→');
+        if (arrow >= 0) p = p.substring(arrow + 1);
+        int colon = p.lastIndexOf(':');
+        if (colon >= 0 && colon < p.indexOf("___")) p = p.substring(colon + 1);
+        return p.replace("___", right).trim();
+    }
+
     /** Options with the answer at a random place. */
     private Question make(String prompt, String hint, String answer, List<String> wrong, String explain, String lesson) {
         List<String> opts = new ArrayList<>();

@@ -146,7 +146,14 @@ public final class PracticeActivity extends Activity {
         result.setLineSpacing(0, 1.2f);
         if (q.type == Exercises.Question.ORDER) order(b, q, result);
         else choice(b, q, result);
-        b.addView(result, Page.full(ui.dp(10), 0));
+        // once answered: the result, with a speaker for the right answer
+        View resultBox = ui.withSpeaker(result, Exercises.spoken(q), lang());
+        if (resultBox != result) {
+            result.setVisibility(View.VISIBLE);
+            resultBox.setVisibility(View.GONE);
+            resultBox.setTag("result");
+        }
+        b.addView(resultBox, Page.full(ui.dp(10), 0));
         if (q.lessonId != null && Lexicon.grammar() != null && Lexicon.grammar().get(q.lessonId) != null
                 && !q.lessonId.equals(getIntent().getStringExtra(EXTRA_LESSON))) {
             Grammar.Lesson l = Lexicon.grammar().get(q.lessonId);
@@ -165,6 +172,8 @@ public final class PracticeActivity extends Activity {
         result.setText((ok ? getString(R.string.correct) : getString(R.string.wrong)) + (text.isEmpty() ? "" : "  " + text));
         result.setTextColor(ok ? green() : ui.danger);
         result.setVisibility(View.VISIBLE);
+        View box = b.findViewWithTag("result");
+        if (box != null) box.setVisibility(View.VISIBLE);
         View lesson = b.findViewWithTag("lesson");
         if (lesson != null && !ok) lesson.setVisibility(View.VISIBLE);
         if (ok) right++;

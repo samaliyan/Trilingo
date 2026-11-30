@@ -147,6 +147,14 @@ public final class CheckActivity extends Activity {
         int green = ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
         if (issues.isEmpty()) {
             note(getString(R.string.check_ok), green);
+            // the sentence, right as it is: hear how it sounds
+            if (Speech.canSpeak(l)) {
+                TextView said = ui.text(16, ui.text, Ui.REGULAR);
+                said.setText(s);
+                said.setLineSpacing(0, 1.2f);
+                GrammarViews.direction(said, l);
+                results.addView(ui.withSpeaker(said, s, l), Page.full(ui.dp(8), 0));
+            }
             return;
         }
         // the sentence with the mistakes marked
@@ -164,7 +172,7 @@ public final class CheckActivity extends Activity {
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(ui.round(ui.surface, 18));
         card.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
-        card.addView(marked);
+        card.addView(ui.withSpeaker(marked, s, l));
         results.addView(card, Page.full(0, ui.dp(12)));
         note(getResources().getQuantityString(R.plurals.mistakes_found, issues.size(), issues.size()), ui.text);
 

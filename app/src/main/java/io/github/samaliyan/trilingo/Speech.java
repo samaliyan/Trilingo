@@ -1,0 +1,143 @@
+package io.github.samaliyan.trilingo;
+
+import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.speech.tts.TextToSpeech;
+import android.widget.Toast;
+
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+/**
+ * One text-to-speech voice for the whole app, made the first time something is read aloud and kept for
+ * the life of the process (so the many small speaker buttons do not each start the engine). All calls
+ * come from the screen thread.
+ */
+final class Speech {
+    private static TextToSpeech tts;
+    private static boolean ready, failed;
+    private static final Set<Lang> available = EnumSet.noneOf(Lang.class);
+    /** Asked for before the engine was ready: said as soon as it is. */
+    private static Runnable pending;
+    /** Told once the engine has answered (whether it works and which languages it has). */
+    private static final List<Runnable> waiting = new ArrayList<>();
+    private static final Handler MAIN = new Handler(Looper.getMainLooper());
+
+    private Speech() {
+    }
+
+    static Locale locale(Lang l) {
+        switch (l) {
+            case DE: return Locale.GERMANY;
+            case FA: return new Locale("fa", "IR");
+            default: return Locale.US;
+        }
+    }
+
+    /** Starts the engine early (optional): the first tap then speaks without waiting. */
+    static void warmUp(Context c) {
+        init(c);
+    }
+
+    /** Runs {@code r} on the screen thread once the engine has answered (at once if it already has). */
+    static void whenReady(Context c, Runnable r) {
+        init(c);
+        if (ready || failed) r.run();
+        else waiting.add(r);
+    }
+
+    /** The engine has answered and has a voice for this language. */
+    static boolean has(Lang l) {
+        return ready && available.contains(l);
+    }
+
+    private static void init(Context c) {
+        if (tts != null || failed) return;
+        try {
+            tts = new TextToSpeech(c.getApplicationContext(), status -> MAIN.post(() -> onInit(status)));
+        } catch (RuntimeException e) {
+            tts = null;
+            failed = true;
+        }
+    }
+
+    private static void onInit(int status) {
+        if (tts == null) return;
+        if (status != TextToSpeech.SUCCESS) {
+            failed = true;
+            try {
+                tts.shutdown();
+            } catch (RuntimeException ignored) {
+                // engine already gone
+            }
+            tts = null;
+        } else {
+            ready = true;
+            available.clear();
+            for (Lang l : Lang.values()) {
+                try {
+                    if (tts.isLanguageAvailable(locale(l)) >= TextToSpeech.LANG_AVAILABLE) available.add(l);
+                } catch (RuntimeException ignored) {
+                    // engine without this language
+                }
+            }
+        }
+        List<Runnable> told = new ArrayList<>(waiting);
+        waiting.clear();
+        for (Runnable r : told) r.run();
+        if (pending != null) {
+            Runnable r = pending;
+            pending = null;
+            r.run();
+        }
+    }
+
+    /** False only once the engine has answered and has no voice for this language. */
+    static boolean canSpeak(Lang l) {
+        return !failed && (!ready || available.contains(l));
+    }
+
+    /** Reads {@code text} aloud in {@code l}, stopping anything said before. */
+    static void speak(Context c, String text, Lang l) {
+        if (text == null || l == null) return;
+        String t = text.trim();
+        if (t.isEmpty()) return;
+        if (t.length() > 3900) t = t.substring(0, 3900);   // longer than the engine accepts
+        Context app = c.getApplicationContext();
+        init(app);
+        if (failed || tts == null) {
+            Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (!ready) {
+            final String said = t;
+            pending = () -> speak(app, said, l);
+            return;
+        }
+        if (!available.contains(l)) {
+            Toast.makeText(app, app.getString(R.string.speak_no_voice, l.label), Toast.LENGTH_SHORT).show();
+            return;
+        }
+        try {
+            tts.setLanguage(locale(l));
+            tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "trilingo-speech");
+        } catch (RuntimeException e) {
+            Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    /** Stops what is being said (e.g. when a screen closes). */
+    static void stop() {
+        pending = null;
+        if (tts == null || !ready) return;
+        try {
+            tts.stop();
+        } catch (RuntimeException ignored) {
+            // engine gone
+        }
+    }
+}

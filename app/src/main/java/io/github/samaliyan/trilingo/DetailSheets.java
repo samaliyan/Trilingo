@@ -282,8 +282,8 @@ final class DetailSheets {
                 Ui.bidi(tv);
                 LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 vp.topMargin = ui.dp(2);
-                vp.rightMargin = ui.dp(10);
-                card.addView(tv, vp);
+                vp.rightMargin = ui.dp(Speech.canSpeak(l) ? 0 : 10);
+                card.addView(ui.withSpeaker(tv, t, l), vp);
             }
             LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             cp.bottomMargin = ui.dp(12);
@@ -359,7 +359,7 @@ final class DetailSheets {
             row.setBackground(ui.ripple(null, 0));
             TextView verb = ui.line(17, ui.text, Ui.MEDIUM);
             verb.setText(e.verb);
-            row.addView(verb);
+            row.addView(ui.withSpeaker(verb, e.verb, lang));
             TextView meaning = ui.text(14, ui.sub, Ui.REGULAR);
             meaning.setText(e.meaning);
             meaning.setVisibility(e.meaning.isEmpty() ? View.GONE : View.VISIBLE);
@@ -628,6 +628,15 @@ final class DetailSheets {
                 nat.setText(t.nativeName);
                 head.addView(nat);
             }
+            if (Speech.canSpeak(c.lang)) {
+                // the whole tense, row after row
+                ImageButton all = ui.speakButton(t.spokenAll(), c.lang);
+                all.setContentDescription(act.getString(R.string.speak_all_forms, c.lang.label));
+                all.setTooltipText(act.getString(R.string.speak_all_forms, c.lang.label));
+                LinearLayout.LayoutParams ap = ui.speakParams();
+                ap.leftMargin = ui.dp(4);
+                head.addView(all, ap);
+            }
             LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             hp.bottomMargin = ui.dp(6);
             card.addView(head, hp);
@@ -641,6 +650,9 @@ final class DetailSheets {
                 TextView form = ui.text(16, ui.text, Ui.MEDIUM);
                 form.setText(t.forms[i]);
                 form.setTextIsSelectable(true);
+                // a speaker for "ich habe": at the row's end, which for Persian is its left side
+                ImageButton say = Speech.canSpeak(c.lang) ? ui.speakButton(t.spoken(i), c.lang) : null;
+                if (say != null && rtl) row.addView(say, rowSpeakParams());
                 if (rtl) {
                     // Persian: person in a column on the right, its form right next to it (right-aligned)
                     rightAligned(form);
@@ -653,6 +665,7 @@ final class DetailSheets {
                     row.addView(person, new LinearLayout.LayoutParams(ui.dp(c.lang == Lang.DE ? 84 : 76), ViewGroup.LayoutParams.WRAP_CONTENT));
                     row.addView(form, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
                 }
+                if (say != null && !rtl) row.addView(say, rowSpeakParams());
                 card.addView(row);
             }
             // sentences that use this tense, from real texts
@@ -669,6 +682,11 @@ final class DetailSheets {
             cp.bottomMargin = ui.dp(12);
             sheet.body.addView(card, cp);
         }
+    }
+
+    /** A speaker in a conjugation row: a little smaller than elsewhere, so the table stays compact. */
+    private LinearLayout.LayoutParams rowSpeakParams() {
+        return new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36));
     }
 
     /** Example sentences of one tense ("Perfect · gehen"): sentences with any of its forms, the forms in bold. */

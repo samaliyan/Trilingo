@@ -54,6 +54,11 @@ public final class VerbTest {
         eq("werde haben, wirst haben, wird haben, werden haben, werdet haben, werden haben", forms(c, "Future"), "haben future");
         eq("hab, habt, haben Sie", forms(c, "Imperative"), "haben imperative");
         eq("Irregular", info(c, "Type"), "haben irregular");
+        // what the speaker buttons read: person + form, the first of "er/sie/es"; an imperative alone
+        eq("er hat", c.tense("Present").spoken(2), "haben spoken er");
+        eq("sie haben", c.tense("Present").spoken(5), "haben spoken sie/Sie");
+        eq("haben Sie", c.tense("Imperative").spoken(2), "haben spoken imperative");
+        eq("ich habe, du hast, er hat, wir haben, ihr habt, sie haben", c.tense("Present").spokenAll(), "haben spoken all");
 
         c = Conjugation.of(Lang.DE, "sein");
         eq("bin, bist, ist, sind, seid, sind", forms(c, "Present"), "sein present");

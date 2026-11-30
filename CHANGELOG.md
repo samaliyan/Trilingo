@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21 — unreleased
+
+- **Listen to everything**: a speaker button next to the texts you learn from reads them aloud in their own language — each row of a verb table (*ich habe*, *du hast* …) and a whole tense at once, a German noun with its article and its plural, the other translations of a word, the meanings and their examples, example sentences and their translations, the phrasal and prefix verbs, grammar lessons (the explanation, the examples and their translations), the words found in a text, saved words, a checked sentence, and the right answer in Learn and Practice. When the phone has no voice for a language, a short message says so. The whole app now shares one text-to-speech voice.
+
 ## 1.20 — 2026-11-30
 
 - **Photos for words with no drawing**: when neither a drawing (ARASAAC) nor Wiktionary or Wikipedia has a picture, a photo from Pixabay that its authors tagged with exactly that word is shown (*fleißig*: busy bees; *müde*: a yawning cat), credited to Pixabay. Pictures made by AI are skipped. For a Persian word, its German or English translation is searched. When Pixabay has none either, a photo from Unsplash described with the word, credited to its photographer.

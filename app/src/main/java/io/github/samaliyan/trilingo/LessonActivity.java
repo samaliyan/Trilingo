@@ -2,7 +2,6 @@ package io.github.samaliyan.trilingo;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,19 +10,15 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
-
-import java.util.Locale;
 
 /** One grammar lesson: explanation, table, examples (with translations and a speaker button) and related lessons. */
-public final class LessonActivity extends Activity implements TextToSpeech.OnInitListener {
+public final class LessonActivity extends Activity {
     static final String EXTRA_ID = "id";
 
     private Ui ui;
     private Store store;
     private LinearLayout content;
     private ScrollView scroll;
-    private TextToSpeech tts;
     private boolean canSpeak;
     private Grammar.Lesson lesson;
 
@@ -57,51 +52,29 @@ public final class LessonActivity extends Activity implements TextToSpeech.OnIni
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
 
-        try {
-            tts = new TextToSpeech(getApplicationContext(), this);
-        } catch (RuntimeException e) {
-            tts = null;
-        }
+        // the app-wide voice: once it has answered, the examples get their speaker buttons
+        Speech.whenReady(this, () -> {
+            if (isDestroyed()) return;
+            canSpeak = true;
+            if (lesson != null) build();
+        });
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (!isDestroyed()) build();
         }));
     }
 
-    @Override protected void onDestroy() {
-        if (tts != null) {
-            try {
-                tts.shutdown();
-            } catch (RuntimeException ignored) {
-                // engine already gone
-            }
-        }
-        super.onDestroy();
+    @Override protected void onStop() {
+        Speech.stop();          // a long explanation does not go on reading behind another screen
+        super.onStop();
     }
 
-    @Override public void onInit(int status) {
-        runOnUiThread(() -> {
-            if (isDestroyed() || tts == null || status != TextToSpeech.SUCCESS || lesson == null) return;
-            try {
-                canSpeak = tts.isLanguageAvailable(locale(lesson.lang)) >= TextToSpeech.LANG_AVAILABLE;
-            } catch (RuntimeException e) {
-                canSpeak = false;
-            }
-            if (canSpeak) build();
-        });
-    }
-
-    private static Locale locale(Lang l) {
-        return l == Lang.DE ? Locale.GERMANY : Locale.US;
+    /** {@code v} with a speaker for {@code text} at its end, once the voice has this language. */
+    private View say(View v, String text, Lang l) {
+        return canSpeak && Speech.has(l) ? ui.withSpeaker(v, text, l) : v;
     }
 
     private void speak(String text) {
-        if (tts == null) return;
-        try {
-            tts.setLanguage(locale(lesson.lang));
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "lesson");
-        } catch (RuntimeException e) {
-            Toast.makeText(this, R.string.speak_failed, Toast.LENGTH_SHORT).show();
-        }
+        Speech.speak(this, text, lesson.lang);
     }
 
     private void build() {
@@ -127,7 +100,9 @@ public final class LessonActivity extends Activity implements TextToSpeech.OnIni
         LinearLayout.LayoutParams tp = full();
         tp.topMargin = ui.dp(6);
         tp.bottomMargin = ui.dp(14);
-        content.addView(title, tp);
+        StringBuilder all = new StringBuilder(lesson.title(ex));
+        for (String p : lesson.body(ex)) all.append(".\n").append(p.startsWith("•") ? p.substring(1).trim() : p);
+        content.addView(say(title, all.toString(), ex), tp);
 
         // explanation
         LinearLayout card = card();
@@ -253,7 +228,7 @@ public final class LessonActivity extends Activity implements TextToSpeech.OnIni
         s.setTextIsSelectable(true);
         GrammarViews.direction(s, lesson.lang);
         top.addView(s, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        if (canSpeak) {
+        if (canSpeak && Speech.has(lesson.lang)) {
             ImageButton sp = ui.iconButton(Icons.Kind.SPEAK, ui.accent, getString(R.string.speak_lang, lesson.lang.label));
             sp.setOnClickListener(v -> speak(e[0]));
             top.addView(sp, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
@@ -273,7 +248,9 @@ public final class LessonActivity extends Activity implements TextToSpeech.OnIni
             t.setPadding(0, 0, ui.dp(10), 0);
             LinearLayout.LayoutParams lp = full();
             lp.topMargin = ui.dp(i == 0 ? 6 : 4);
-            c.addView(t, lp);
+            View tv = say(t, order[i], langs[i]);
+            if (tv != t) t.setPadding(0, 0, 0, 0);
+            c.addView(tv, lp);
         }
         LinearLayout.LayoutParams lp = full();
         lp.bottomMargin = ui.dp(8);
