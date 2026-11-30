@@ -63,6 +63,7 @@ final class TopicSheet {
             rest.setText(others);
             texts.addView(rest);
             row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            row.addView(ui.speakButton(w.in(lang), lang), ui.speakParams());
             row.setOnClickListener(v -> {
                 sheet.dismiss();
                 open.accept(w.bare(lang));

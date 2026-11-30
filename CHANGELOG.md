@@ -4,6 +4,10 @@
 
 - **Listen to everything**: a speaker button next to the texts you learn from reads them aloud in their own language — each row of a verb table (*ich habe*, *du hast* …) and a whole tense at once, a German noun with its article and its plural, the other translations of a word, the meanings and their examples, example sentences and their translations, the phrasal and prefix verbs, grammar lessons (the explanation, the examples and their translations), the words found in a text, saved words, a checked sentence, and the right answer in Learn and Practice. When the phone has no voice for a language, a short message says so. The whole app now shares one text-to-speech voice.
 
+- **Word groups**: a word that belongs to a group (colours, days of the week, months, seasons, numbers, fruit, vegetables, animals, body, family, clothes, food, drinks, home, kitchen, school, jobs, transport, city, weather, nature, feelings, character, opposites, shapes, directions, sports, instruments, countries, languages) shows "… · see all": the whole group in English, German and Persian, each word a tap away and read aloud.
+- **Days, months and colours are drawn**: *Mittwoch* shows the week with Wednesday marked, *März* the year, *lila* the colour, instead of a painting or an old god.
+- **Fewer wrong pictures and suggestions**: a photo of a thing must really be of it (*die Hose* showed a man falling); *anräumen* (an + räumen) is no longer taken for a typo of *abräumen*; a German verb translated into Persian as a noun (*einsteigen* → تخته) gets its verb (سوار شدن); the Persian meanings of the built-in German verbs were checked.
+
 ## 1.20 — 2026-11-30
 
 - **Photos for words with no drawing**: when neither a drawing (ARASAAC) nor Wiktionary or Wikipedia has a picture, a photo from Pixabay that its authors tagged with exactly that word is shown (*fleißig*: busy bees; *müde*: a yawning cat), credited to Pixabay. Pictures made by AI are skipped. For a Persian word, its German or English translation is searched. When Pixabay has none either, a photo from Unsplash described with the word, credited to its photographer.
