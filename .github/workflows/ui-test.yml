@@ -46,6 +46,7 @@ jobs:
         env:
           TEST_EMULATOR: '1'
           PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
         run: |
           BUILD_NUMBER=999999 gradle --no-daemon lintRelease assembleRelease || FAILED=1
           R=app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt

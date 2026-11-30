@@ -13,8 +13,12 @@ import java.util.Map;
 final class StockPhotos {
     static final String SOURCE = "Pixabay";
 
+    static final String UNSPLASH = "Unsplash";
+
     /** Set by the app from its build (empty: no key, no Pixabay pictures). */
     static volatile String key = "";
+    /** The Unsplash access key (empty: no Unsplash pictures). Few searches an hour: only after Pixabay. */
+    static volatile String unsplashKey = "";
 
     private StockPhotos() { }
 
@@ -65,6 +69,58 @@ final class StockPhotos {
             if (tagged && !ai) return url;
         }
         return "";
+    }
+
+    static boolean unsplashEnabled() {
+        return unsplashKey != null && !unsplashKey.isEmpty();
+    }
+
+    static String unsplashUrl(Lang lang, String word) {
+        try {
+            return "https://api.unsplash.com/search/photos?client_id=" + unsplashKey + "&lang=" + lang.code
+                    + "&content_filter=high&per_page=10&query=" + java.net.URLEncoder.encode(word, "UTF-8");
+        } catch (java.io.UnsupportedEncodingException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /**
+     * From an Unsplash search answer: {picture, photographer} of the first photo tagged with the word or
+     * described with it ("a busy bee on a flower" for busy); null when none.
+     */
+    static String[] bestUnsplash(String json, String word) {
+        List<Object> results;
+        try {
+            results = Json.arr(Json.obj(Json.parse(json)), "results");
+        } catch (RuntimeException e) {
+            return null;
+        }
+        if (results == null) return null;
+        String w = norm(word);
+        if (w.isEmpty()) return null;
+        java.util.regex.Pattern whole = java.util.regex.Pattern.compile("(^|[^\\p{L}])" + java.util.regex.Pattern.quote(w) + "($|[^\\p{L}])");
+        for (Object o : results) {
+            Map<String, Object> h = Json.obj(o);
+            if (h == null) continue;
+            Map<String, Object> urls = Json.obj(h, "urls");
+            String url = urls == null ? null : Json.str(urls, "small");
+            if (url == null || !url.startsWith("https://")) continue;
+            boolean of = false;
+            List<Object> tags = Json.arr(h, "tags");
+            if (tags != null) for (Object t : tags) {
+                Map<String, Object> tm = Json.obj(t);
+                if (tm != null && norm(Json.str(tm, "title")).equals(w)) of = true;
+            }
+            for (String f : new String[]{"alt_description", "description"}) {
+                String d = norm(Json.str(h, f));
+                if (whole.matcher(d).find()) of = true;
+            }
+            if (!of) continue;
+            Map<String, Object> user = Json.obj(h, "user");
+            String name = user == null || Json.str(user, "name") == null ? "" : Json.str(user, "name").trim();
+            return new String[]{url, name};
+        }
+        return null;
     }
 
     private static String norm(String s) {

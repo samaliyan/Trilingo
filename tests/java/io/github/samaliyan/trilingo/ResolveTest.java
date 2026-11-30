@@ -249,6 +249,24 @@ public final class ResolveTest {
         eq("", StockPhotos.best("{\"hits\":[" + hit("https://cdn.pixabay.com/x.jpg", "hardworking woman") + "]}", "hardworking"),
                 "only a tag that is the word itself");
         eq("", StockPhotos.best("not json", "x"), "bad answer");
+        // Pixabay has nothing: Unsplash, credited to its photographer
+        StockPhotos.unsplashKey = "u";
+        Lookup busy = new Lookup("emsig", Lang.DE, java.util.Arrays.asList(
+                new Lookup.Result(Lang.EN, "busy", new ArrayList<>())), "Google", 0);
+        pages.put(StockPhotos.unsplashUrl(Lang.EN, "busy"), "{\"results\":["
+                + "{\"urls\":{\"small\":\"https://images.unsplash.com/street\"},\"alt_description\":\"a business street\",\"user\":{\"name\":\"A\"}},"
+                + "{\"urls\":{\"small\":\"https://images.unsplash.com/bee\"},\"alt_description\":\"a busy bee on a flower\",\"user\":{\"name\":\"Kim Lee\"}}]}");
+        m = new Meaning(Lang.DE, "emsig");
+        MeaningSource.picture(m, busy, net, r::germanCase, r);
+        eq("https://images.unsplash.com/bee", m.image, "Unsplash: described with the word itself (not business)");
+        eq("Kim Lee · Unsplash", m.imageSource, "photographer named");
+        m = new Meaning(Lang.DE, "fleißig");
+        MeaningSource.picture(m, fl, net, r::germanCase, r);
+        eq("https://cdn.pixabay.com/bees.jpg", m.image, "Pixabay first when it has one");
+        String[] tagged = StockPhotos.bestUnsplash("{\"results\":[{\"urls\":{\"small\":\"https://x/y\"},\"tags\":[{\"title\":\"tired\"}]}]}", "tired");
+        ok(tagged != null && tagged[0].equals("https://x/y") && tagged[1].isEmpty(), "Unsplash tag, no name");
+        eq(null, StockPhotos.bestUnsplash("oops", "x"), "Unsplash bad answer");
+        StockPhotos.unsplashKey = "";
         StockPhotos.key = "";
     }
 

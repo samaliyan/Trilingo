@@ -1,8 +1,8 @@
 # Changelog
 
-## 1.20 — unreleased
+## 1.20 — 2026-11-30
 
-- **Photos for words with no drawing**: when neither a drawing (ARASAAC) nor Wiktionary or Wikipedia has a picture, a photo from Pixabay that its authors tagged with exactly that word is shown (*fleißig*: busy bees; *müde*: a yawning cat), credited to Pixabay. Pictures made by AI are skipped. For a Persian word, its German or English translation is searched.
+- **Photos for words with no drawing**: when neither a drawing (ARASAAC) nor Wiktionary or Wikipedia has a picture, a photo from Pixabay that its authors tagged with exactly that word is shown (*fleißig*: busy bees; *müde*: a yawning cat), credited to Pixabay. Pictures made by AI are skipped. For a Persian word, its German or English translation is searched. When Pixabay has none either, a photo from Unsplash described with the word, credited to its photographer.
 
 ## 1.19 — 2026-11-30
 

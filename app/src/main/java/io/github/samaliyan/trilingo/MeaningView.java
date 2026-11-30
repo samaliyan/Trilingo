@@ -53,6 +53,7 @@ final class MeaningView {
     MeaningView(Activity act, Ui ui, Host host, Voice voice) {
         this.act = act;
         StockPhotos.key = act.getString(R.string.pixabay_key).trim();
+        StockPhotos.unsplashKey = act.getString(R.string.unsplash_key).trim();
         this.ui = ui;
         this.host = host;
         this.voice = voice;
@@ -166,6 +167,7 @@ final class MeaningView {
         TextView credit = ui.text(11, ui.sub, Ui.REGULAR);
         credit.setText(Pictograms.SOURCE.equals(m.imageSource) ? act.getString(R.string.pictogram_credit)
                 : StockPhotos.SOURCE.equals(m.imageSource) ? act.getString(R.string.pixabay_credit)
+                : m.imageSource.endsWith(StockPhotos.UNSPLASH) ? act.getString(R.string.photo_credit, m.imageSource)
                 : act.getString(R.string.picture_credit, m.imageSource.isEmpty() ? "Wikimedia" : m.imageSource));
         credit.setGravity(Gravity.CENTER);
         credit.setPadding(0, ui.dp(2), 0, 0);

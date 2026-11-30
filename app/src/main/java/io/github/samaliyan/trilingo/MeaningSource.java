@@ -338,7 +338,7 @@ final class MeaningSource {
      * English translation (for a Persian word, or when the word's own has none).
      */
     static void stockPhoto(Meaning m, Lookup l, String de, Fetch net) {
-        if (!StockPhotos.enabled() || !m.image.isEmpty()) return;
+        if (!StockPhotos.enabled() && !StockPhotos.unsplashEnabled() || !m.image.isEmpty()) return;
         List<Object[]> tries = new ArrayList<>();                        // {language, word}
         String own = l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query);
         if (StockPhotos.searchable(l.source) && !own.isEmpty() && own.split(" ").length <= 2) tries.add(new Object[]{l.source, own});
@@ -346,7 +346,7 @@ final class MeaningSource {
         String en = englishWord(l);
         if (en != null) en = en.replaceFirst("(?i)^(to|a|an|the) ", "");
         if (l.source != Lang.EN && en != null && !en.isEmpty() && en.split(" ").length <= 2) tries.add(new Object[]{Lang.EN, en});
-        for (Object[] t : tries) {
+        for (Object[] t : StockPhotos.enabled() ? tries : new ArrayList<Object[]>()) {
             String url;
             try {
                 url = StockPhotos.best(net.get(StockPhotos.searchUrl((Lang) t[0], (String) t[1])), (String) t[1]);
@@ -360,6 +360,24 @@ final class MeaningSource {
                 m.image = url;
                 m.imageCaption = "";
                 m.imageSource = StockPhotos.SOURCE;
+                return;
+            }
+        }
+        // then Unsplash (its few searches an hour are kept for what Pixabay does not have)
+        if (!StockPhotos.unsplashEnabled()) return;
+        for (Object[] t : tries) {
+            String[] found;
+            try {
+                found = StockPhotos.bestUnsplash(net.get(StockPhotos.unsplashUrl((Lang) t[0], (String) t[1])), (String) t[1]);
+            } catch (IOException e) {
+                continue;               // most often its hourly limit: not tried again at once
+            } catch (RuntimeException e) {
+                continue;
+            }
+            if (found != null) {
+                m.image = found[0];
+                m.imageCaption = "";
+                m.imageSource = found[1].isEmpty() ? StockPhotos.UNSPLASH : found[1] + " · " + StockPhotos.UNSPLASH;
                 return;
             }
         }
