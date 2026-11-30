@@ -793,6 +793,12 @@ public final class ResolveTest {
         Lookup g = p.apply(new Lookup("gehen", Lang.DE, rs, "Google", 1));
         eq("رفتن", g.result(Lang.FA).text, "a verb in the infinitive, not an order");
         eq("روشن کردن", Polish.infinitive("روشن کنید"), "روشن کنید → روشن کردن");
+        // einsteigen → board → تخته (a plank): the dictionary's verb
+        rs = new ArrayList<>();
+        rs.add(new Lookup.Result(Lang.EN, "get in", new ArrayList<>()));
+        rs.add(new Lookup.Result(Lang.FA, "تخته", new ArrayList<>()));
+        eq("سوار شدن", p.apply(new Lookup("einsteigen", Lang.DE, rs, "Google", 1)).result(Lang.FA).text,
+                "a German verb gets a Persian verb, not a noun");
         // Haus → House → house
         rs = new ArrayList<>();
         rs.add(new Lookup.Result(Lang.EN, "House", new ArrayList<>()));
