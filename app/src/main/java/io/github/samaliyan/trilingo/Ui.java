@@ -139,6 +139,38 @@ final class Ui {
         return b;
     }
 
+    /**
+     * Small speaker button that reads {@code text} aloud in {@code lang} with the app-wide voice
+     * ({@link Speech}). Placed at the end of a row with {@link #speakParams()}.
+     */
+    ImageButton speakButton(String text, Lang lang) {
+        ImageButton b = iconButton(Icons.Kind.SPEAK, sub, ctx.getString(R.string.speak_short, lang.label));
+        int p = dp(10);
+        b.setPadding(p, p, p, p);
+        b.setOnClickListener(v -> Speech.speak(ctx, text, lang));
+        return b;
+    }
+
+    /** Size of a {@link #speakButton}: 40 dp square, kept from shrinking. */
+    android.widget.LinearLayout.LayoutParams speakParams() {
+        return new android.widget.LinearLayout.LayoutParams(dp(40), dp(40));
+    }
+
+    /**
+     * {@code content} (a text, taking the free width) followed by a speaker button for {@code text},
+     * or {@code content} alone when there is nothing to say or no voice for the language.
+     */
+    View withSpeaker(View content, String text, Lang lang) {
+        if (text == null || text.trim().isEmpty() || lang == null || !Speech.canSpeak(lang)) return content;
+        android.widget.LinearLayout row = new android.widget.LinearLayout(ctx);
+        row.setOrientation(android.widget.LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(content, new android.widget.LinearLayout.LayoutParams(0,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        row.addView(speakButton(text, lang), speakParams());
+        return row;
+    }
+
     /** Outlined button with an icon before its label, content centred, for secondary actions. */
     android.widget.LinearLayout actionPill(Icons.Kind kind, CharSequence label) {
         android.widget.LinearLayout b = new android.widget.LinearLayout(ctx);

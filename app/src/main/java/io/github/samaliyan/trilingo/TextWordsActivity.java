@@ -288,6 +288,10 @@ public final class TextWordsActivity extends Activity {
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             tp.leftMargin = ui.dp(4);
             r.addView(texts, tp);
+            if (Speech.canSpeak(lang)) {
+                r.setPadding(ui.dp(8), ui.dp(8), ui.dp(4), ui.dp(8));
+                r.addView(ui.speakButton(item.word, lang), ui.speakParams());
+            }
             r.setContentDescription(item.word + (item.level == null ? "" : ", " + item.level) + (meaning.isEmpty() ? "" : ". " + meaning));
             r.setOnClickListener(v -> {
                 if (!chosen.remove(item.word)) chosen.add(item.word);

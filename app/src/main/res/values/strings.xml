@@ -17,6 +17,9 @@
     <string name="copy_lang">Copy %1$s</string>
     <string name="copied">Copied</string>
     <string name="speak_failed">Could not play the sound</string>
+    <string name="speak_short">Read aloud in %1$s</string>
+    <string name="speak_all_forms">Read all forms aloud in %1$s</string>
+    <string name="speak_no_voice">No %1$s voice on this phone: add it in Android\'s text-to-speech settings.</string>
     <string name="via_service">Translated by %1$s</string>
     <string name="did_you_mean">Did you mean</string>
     <string name="showing_results_for">Showing results for</string>

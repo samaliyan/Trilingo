@@ -16,7 +16,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.speech.tts.TextToSpeech;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
@@ -50,7 +49,7 @@ import java.util.Set;
  * Results come from the history when the word was looked up before (instant, works offline),
  * otherwise from the translation service, 400 ms after the last key press.
  */
-public final class MainActivity extends Activity implements TextToSpeech.OnInitListener, DetailSheets.Host {
+public final class MainActivity extends Activity implements DetailSheets.Host {
     static final String ACTION_OPEN = "io.github.samaliyan.trilingo.OPEN";
     /** From the widget's microphone: listen at once. */
     static final String ACTION_VOICE = "io.github.samaliyan.trilingo.VOICE";
@@ -95,7 +94,6 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
     /** Open the keyboard as soon as the window has focus (it cannot be opened before). */
     private boolean wantKeyboard;
 
-    private TextToSpeech tts;
     private Voice voice;
     private MeaningView meaningView;
     private ImageButton micBtn;
@@ -174,11 +172,8 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
             if (Text.clean(input.getText().toString()).isEmpty()) showKeyboard();
         }
 
-        try {
-            tts = new TextToSpeech(getApplicationContext(), this);
-        } catch (RuntimeException e) {
-            tts = null;
-        }
+        // the app-wide voice: once it is known which languages it has, the result gets its speaker buttons
+        Speech.whenReady(this, this::onSpeechReady);
         if (introduce) {
             afterIntro = true;
             startActivity(new Intent(this, OnboardingActivity.class));
@@ -241,13 +236,6 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         engine.shutdown();
         updater.destroy();
         voice.release();
-        if (tts != null) {
-            try {
-                tts.shutdown();
-            } catch (RuntimeException ignored) {
-                // engine already gone
-            }
-        }
         super.onDestroy();
     }
 
@@ -1366,6 +1354,18 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         return b;
     }
 
+    /** What a speaker says for a German noun: "das Haus" (the first article), "die Häuser" for a plural. */
+    private static String spokenNoun(Nouns.Info n, String shownWord) {
+        boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.plurals.contains(shownWord);
+        String article = plural ? "die" : n.articles().split(" / ")[0].trim();
+        return article.isEmpty() ? shownWord : article + " " + shownWord;
+    }
+
+    /** {@code v} with a speaker for {@code text} at its end, when there is a voice for the language. */
+    private View withSay(View v, String text, Lang l) {
+        return speakable.contains(l) ? ui.withSpeaker(v, text, l) : v;
+    }
+
     /** Small line under a German noun: its plural (or its singular, when the plural is shown). */
     private View otherNumber(Nouns.Info n, String shownWord) {
         boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.plurals.contains(shownWord);
@@ -1384,6 +1384,10 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.leftMargin = ui.dp(8);
         row.addView(v, lp);
+        if (speakable.contains(Lang.DE)) {
+            row.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+            row.addView(ui.speakButton(v.getText().toString(), Lang.DE), ui.speakParams());
+        }
         row.setPadding(0, ui.dp(4), 0, 0);
         return row;
     }
@@ -1423,7 +1427,7 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         TextView word = ui.text(22, ui.text, Ui.REGULAR);
         word.setText(withArticle(n, shown));
         word.setTextIsSelectable(true);
-        box.addView(word);
+        box.addView(withSay(word, spokenNoun(n, shown), Lang.DE));
         View other = otherNumber(n, shown);
         if (other != null) box.addView(other);
         box.setContentDescription(getString(R.string.german_noun_desc, n.articles(), n.noun));
@@ -1653,10 +1657,12 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         tag.setText(r.lang.label.toUpperCase(Locale.ROOT));
         tag.setLetterSpacing(0.08f);
         head.addView(tag, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        Nouns.Info noun = r.lang == Lang.DE ? germanNoun(r.text, false) : null;
         if (speakable.contains(r.lang)) {
             ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, r.lang.label));
+            final String said = noun != null ? spokenNoun(noun, r.text) : r.text;
             say.setOnClickListener(v -> {
-                speak(r.text, r.lang);
+                speak(said, r.lang);
                 saveNow();
             });
             head.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
@@ -1667,7 +1673,6 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         c.addView(head);
 
         TextView main = ui.text(r.text.length() > 60 ? 18 : 24, ui.text, Ui.REGULAR);
-        Nouns.Info noun = r.lang == Lang.DE ? germanNoun(r.text, false) : null;
         main.setText(noun != null ? withArticle(noun, r.text) : r.text);
         main.setTextIsSelectable(true);
         main.setLineSpacing(0, 1.2f);
@@ -1704,7 +1709,9 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
             terms.setTextIsSelectable(true);
             terms.setLineSpacing(0, 1.25f);
             Ui.bidi(terms);
-            c.addView(terms, lp);
+            View line = withSay(terms, terms.getText().toString(), r.lang);
+            if (line != terms) lp.rightMargin = 0;
+            c.addView(line, lp);
         }
 
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -2048,36 +2055,18 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
     }
 
     static Locale locale(Lang l) {
-        switch (l) {
-            case DE: return Locale.GERMANY;
-            case FA: return new Locale("fa", "IR");
-            default: return Locale.US;
-        }
+        return Speech.locale(l);
     }
 
-    @Override public void onInit(int status) {
-        runOnUiThread(() -> {
-            if (isDestroyed() || tts == null || status != TextToSpeech.SUCCESS) return;
-            speakable.clear();
-            for (Lang l : Lang.values()) {
-                try {
-                    if (tts.isLanguageAvailable(locale(l)) >= TextToSpeech.LANG_AVAILABLE) speakable.add(l);
-                } catch (RuntimeException ignored) {
-                    // engine without this language
-                }
-            }
-            if (shown != null && !speakable.isEmpty()) showLookup(shown, forced == null, shownCorrected);
-        });
+    private void onSpeechReady() {
+        if (isDestroyed()) return;
+        speakable.clear();
+        for (Lang l : Lang.values()) if (Speech.has(l)) speakable.add(l);
+        if (shown != null && !speakable.isEmpty() && input != null) showLookup(shown, forced == null, shownCorrected);
     }
 
     @Override public void speak(String text, Lang l) {
-        if (tts == null) return;
-        try {
-            tts.setLanguage(locale(l));
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "trilingo");
-        } catch (RuntimeException e) {
-            Toast.makeText(this, R.string.speak_failed, Toast.LENGTH_SHORT).show();
-        }
+        Speech.speak(this, text, l);
     }
 
     /** Opens the keyboard now if the window has focus, otherwise as soon as it gets it. */

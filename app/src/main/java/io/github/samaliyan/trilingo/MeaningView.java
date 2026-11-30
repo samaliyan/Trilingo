@@ -449,14 +449,14 @@ final class MeaningView {
                 t.setLineSpacing(0, 1.25f);
                 LinearLayout.LayoutParams tp = full();
                 tp.topMargin = ui.dp(6);
-                box.addView(t, tp);
+                box.addView(say(t, s.text, lang), tp);
                 if (!s.example.isEmpty()) {
                     TextView ex = ui.text(14, ui.sub, Ui.REGULAR);
                     ex.setTypeface(Typeface.create(Ui.REGULAR, Typeface.ITALIC));
                     GrammarViews.show(ex, s.example, lang);
                     ex.setLineSpacing(0, 1.2f);
                     ex.setPadding(lang == Lang.FA ? 0 : ui.dp(14), ui.dp(2), lang == Lang.FA ? ui.dp(14) : 0, 0);
-                    box.addView(ex, full());
+                    box.addView(say(ex, s.example, lang), full());
                 }
             }
         }
@@ -580,6 +580,11 @@ final class MeaningView {
         lp.bottomMargin = ui.dp(12);
         row.setLayoutParams(lp);
         return row;
+    }
+
+    /** {@code v} with a speaker for {@code text} at its end, when there is a voice for the language. */
+    private View say(View v, String text, Lang l) {
+        return host.canSpeak(l) ? ui.withSpeaker(v, text, l) : v;
     }
 
     private LinearLayout.LayoutParams full() {

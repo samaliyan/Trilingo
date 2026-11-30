@@ -394,6 +394,13 @@ public final class LearnTest {
         for (int i = 0; i < files.length; i++) all.addAll(Grammar.parse(new FileInputStream(files[i]), i * 1000));
         Grammar g = new Grammar(all);
         Exercises ex = new Exercises(g, nouns, deL, de, new Random(1));
+        // what the speaker reads once a question is answered: the gap filled, or the right sentence
+        List<String> two = Arrays.asList("bist", "bin");
+        eq("du bist", Exercises.spoken(new Exercises.Question("du ___  (sein)", "", two, 0, "", null)), "spoken: gap");
+        eq("die Häuser", Exercises.spoken(new Exercises.Question("das Haus → die ___", "", Arrays.asList("x", "Häuser"), 1, "", null)), "spoken: plural");
+        eq("gemacht", Exercises.spoken(new Exercises.Question("machen → Partizip II: ___", "", Arrays.asList("gemacht"), 0, "", null)), "spoken: participle");
+        eq("Ich bin müde.", Exercises.spoken(new Exercises.Question("Which sentence is correct?", "", Arrays.asList("Ich bin müde."), 0, "", null)), "spoken: sentence");
+        eq("Ich gehe heute.", Exercises.spoken(new Exercises.Question(Exercises.Question.ORDER, "", "", Arrays.asList("heute"), 0, "Ich gehe heute.", null)), "spoken: order");
 
         int few = 0;
         for (Grammar.Lesson l : g.all()) {

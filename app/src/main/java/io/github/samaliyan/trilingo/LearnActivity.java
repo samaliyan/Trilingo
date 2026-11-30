@@ -57,6 +57,8 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
     private final Set<String> movedOn = new HashSet<>();
     private final List<Course.WordState> newWords = new ArrayList<>(), troubles = new ArrayList<>();
     private TextView feedback, go;
+    /** The feedback line, with a speaker for the right answer at its end (shown once answered). */
+    private View feedbackBox;
     private EditText field;
     private ProgressBar bar;
 
@@ -673,9 +675,10 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
         }
         feedback = ui.text(16, ui.text, Ui.MEDIUM);
         feedback.setLineSpacing(0, 1.25f);
-        feedback.setVisibility(View.GONE);
         Ui.bidi(feedback);
-        c.addView(feedback, Page.full(ui.dp(14), 0));
+        feedbackBox = ui.withSpeaker(feedback, e.kind == Course.FORM_Q ? e.person + " " + e.form : w.display, w.lang);
+        feedbackBox.setVisibility(View.GONE);
+        c.addView(feedbackBox, Page.full(ui.dp(14), 0));
         go = ui.pill(getString(R.string.learn_continue), true);
         go.setVisibility(View.GONE);
         go.setOnClickListener(v -> {
@@ -775,7 +778,7 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
             feedback.setTextColor(ui.danger);
             Feel.wrong(feedback);
         }
-        feedback.setVisibility(View.VISIBLE);
+        feedbackBox.setVisibility(View.VISIBLE);
         go.setVisibility(View.VISIBLE);
         if (e.kind != Course.SAY && e.kind != Course.CHOOSE_MEANING) say(e.kind == Course.FORM_Q ? e.person + " " + e.form : w.display, w.lang);
         course.save();
@@ -908,7 +911,7 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
         if (v == WordQuiz.WRONG) {
             feedback.setText(getString(R.string.practice_say_try, heard.get(0)));
             feedback.setTextColor(ui.danger);
-            feedback.setVisibility(View.VISIBLE);
+            feedbackBox.setVisibility(View.VISIBLE);
             Feel.wrong(feedback);
             return;
         }
