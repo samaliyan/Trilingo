@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19 — 2026-11-30
+
+- **Drawings for more adjectives**: a drawing whose word is written another way (*hard-working* for *hardworking*, Persian with a space instead of a half space, Arabic letters) is now found; *fleißig* and *industrious* had wrong meanings in the built-in dictionary (keen, زیرک, تخشا) that kept their drawing from being confirmed.
+
 ## 1.18 — 2026-11-29
 
 - **Choose the translations you see** (Settings → Translations shown): for example only English and German, without Persian. A German word then shows only its English translation; a word typed in a language you hid still shows the others. The meaning section is not changed. Also in the small translate window.
