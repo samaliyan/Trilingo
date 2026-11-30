@@ -139,6 +139,11 @@ final class MeaningView {
         meaningBox.removeAllViews();
         if (!m.image.isEmpty()) picture(m, pictureBox);
         else if (Resolver.NUMBER.equals(l.service)) numberPicture(l, pictureBox);
+        else {
+            Topics topics = Topics.get();
+            Topics.Hit h = topics == null ? null : topics.drawn(l);
+            if (h != null) topicPicture(h, l.source, pictureBox);
+        }
         meaningBox.addView(meaningCard(l, m));
     }
 
@@ -224,6 +229,97 @@ final class MeaningView {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = ui.dp(12);
         box.addView(card, lp);
+    }
+
+    /** A day in its week, a month in its year, a colour: drawn, so it shows exactly what the word means. */
+    private void topicPicture(Topics.Hit h, Lang lang, LinearLayout box) {
+        LinearLayout card = new LinearLayout(act);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setGravity(Gravity.CENTER);
+        card.setBackground(ui.round(ui.surface, 18));
+        card.setPadding(ui.dp(12), ui.dp(16), ui.dp(12), ui.dp(16));
+        card.setMinimumHeight(ui.dp(170));
+        card.setContentDescription(act.getString(R.string.picture_of, h.word.in(lang)));
+        List<Topics.Word> ws = h.topic.words;
+        if (h.topic.kind == Topics.Kind.COLOR) {
+            int c;
+            try {
+                c = android.graphics.Color.parseColor(h.word.extra);
+            } catch (RuntimeException e) {
+                return;
+            }
+            View swatch = new View(act);
+            android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+            g.setColor(c);
+            g.setCornerRadius(ui.dp(16));
+            g.setStroke(ui.dp(1), ui.line);
+            swatch.setBackground(g);
+            card.addView(swatch, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(120)));
+            TextView name = ui.text(15, ui.text, Ui.MEDIUM);
+            name.setText(h.word.in(lang));
+            name.setGravity(Gravity.CENTER);
+            name.setPadding(0, ui.dp(10), 0, 0);
+            card.addView(name);
+        } else if (h.topic.kind == Topics.Kind.WEEK) {
+            // the week as a calendar row: Monday first, in Persian Saturday first (شنبه … جمعه)
+            int start = lang == Lang.FA ? 5 : 0;
+            LinearLayout row = new LinearLayout(act);
+            row.setGravity(Gravity.CENTER);
+            for (int i = 0; i < ws.size(); i++) {
+                Topics.Word w = ws.get((start + i) % ws.size());
+                row.addView(dayBox(shortName(w.bare(lang), lang, lang == Lang.DE ? 2 : 3), w == h.word),
+                        weighted(i == 0 ? 0 : 4));
+            }
+            card.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(84)));
+            TextView name = ui.text(15, ui.text, Ui.MEDIUM);
+            name.setText(h.word.in(lang));
+            name.setGravity(Gravity.CENTER);
+            name.setPadding(0, ui.dp(12), 0, 0);
+            card.addView(name);
+        } else if (h.topic.kind == Topics.Kind.MONTH) {
+            for (int r = 0; r * 4 < ws.size(); r++) {
+                LinearLayout row = new LinearLayout(act);
+                for (int i = r * 4; i < Math.min(ws.size(), r * 4 + 4); i++) {
+                    Topics.Word w = ws.get(i);
+                    row.addView(dayBox(shortName(w.bare(lang), lang, 3), w == h.word), weighted(i % 4 == 0 ? 0 : 6));
+                }
+                LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(46));
+                if (r > 0) rp.topMargin = ui.dp(6);
+                card.addView(row, rp);
+            }
+        } else {
+            return;
+        }
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = ui.dp(12);
+        box.addView(card, lp);
+    }
+
+    private LinearLayout.LayoutParams weighted(int leftDp) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+        p.leftMargin = ui.dp(leftDp);
+        return p;
+    }
+
+    private View dayBox(String label, boolean on) {
+        TextView t = ui.text(lengthOf(label) > 3 ? 11 : 13, on ? ui.onAccent : ui.sub, Ui.MEDIUM);
+        t.setText(label);
+        t.setGravity(Gravity.CENTER);
+        t.setSingleLine(false);
+        t.setMaxLines(2);
+        t.setBackground(ui.round(on ? ui.accent : ui.bg, 10));
+        t.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return t;
+    }
+
+    private static int lengthOf(String s) {
+        return s == null ? 0 : s.length();
+    }
+
+    /** Mo, Di, Mi … / Jan, Feb …; Persian names in full (they have no short forms). */
+    private static String shortName(String w, Lang lang, int n) {
+        if (lang == Lang.FA || w == null) return w;
+        return w.length() <= n ? w : w.substring(0, n);
     }
 
     private void zoom(String url) {

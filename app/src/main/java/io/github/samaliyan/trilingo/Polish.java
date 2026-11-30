@@ -62,6 +62,15 @@ final class Polish {
                     && (listed(r.senses, first) || r.senses.isEmpty() && (l.source == Lang.DE
                     || first.endsWith("ن") && !main.endsWith("ن")))) main = first;
         }
+        // a German verb the service gave a noun for (einsteigen → board → تخته): the dictionary's verb
+        if (e != null && l.source == Lang.DE && !main.endsWith("ن") && e.word.equalsIgnoreCase(Text.clean(l.query))
+                && Text.clean(l.query).toLowerCase(Locale.ROOT).endsWith("n")) {
+            List<Lookup.Sense> fa = e.targets.get(Lang.FA);
+            if (fa != null) for (Lookup.Sense s : fa) {
+                if (s.pos == null || !s.pos.toLowerCase(Locale.ROOT).startsWith("verb")) continue;
+                for (String t : s.terms) if (t.endsWith("ن")) return t;
+            }
+        }
         // a verb (its first kind is verb): the infinitive (…ن), not an order (برو، رانندگی کنید)
         boolean verb = !r.senses.isEmpty() && r.senses.get(0).pos != null && r.senses.get(0).pos.toLowerCase(Locale.ROOT).startsWith("verb");
         if (verb && !main.endsWith("ن")) {

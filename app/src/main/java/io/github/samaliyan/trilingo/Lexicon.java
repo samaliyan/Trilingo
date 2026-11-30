@@ -63,6 +63,11 @@ final class Lexicon {
                 // without the lists the app works as before (no suggestions, no articles)
             }
             try {
+                Topics.set(Topics.read(am.open("topics.txt")));
+            } catch (IOException | RuntimeException e) {
+                // no word groups shown
+            }
+            try {
                 enLevels = Levels.read(am.open("levels_en.txt"));
                 deLevels = Levels.read(am.open("levels_de.txt"));
             } catch (IOException | RuntimeException e) {
@@ -265,6 +270,23 @@ final class Lexicon {
         if (e == null) return l == Lang.DE && word.endsWith("n");
         for (List<Lookup.Sense> senses : e.targets.values())
             if (!senses.isEmpty()) return "verb".equalsIgnoreCase(senses.get(0).pos);
+        return false;
+    }
+
+    /**
+     * A German verb the lists do not have, made of a prefix and a verb they have (anräumen = an + räumen):
+     * a real word, not a typo of a near one (abräumen).
+     */
+    static boolean prefixVerb(String typed) {
+        Words d = de;
+        String t = Text.clean(typed).toLowerCase(java.util.Locale.ROOT);
+        if (d == null || t.contains(" ") || !t.endsWith("n") || d.known(t)) return false;
+        for (String p : Phrasal.PREFIXES) {
+            if (!t.startsWith(p)) continue;
+            String base = t.substring(p.length());
+            if (base.length() >= 4 && (base.endsWith("en") || base.endsWith("ern") || base.endsWith("eln")) && d.known(base))
+                return true;
+        }
         return false;
     }
 

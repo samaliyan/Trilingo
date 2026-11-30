@@ -53,6 +53,7 @@ public final class ResolveTest {
         misdetected(en, de);
         typoPicture();
         stockPicture();
+        topics();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -213,6 +214,48 @@ public final class ResolveTest {
      * anzeihen, translated by the service with "Did you mean anziehen": the drawing of anziehen. One drawing
      * search that fails costs only its own word, and the meaning is marked to be tried again.
      */
+    static void topics() throws IOException {
+        Topics t = Topics.read(new java.io.FileInputStream(A + "topics.txt"));
+        ok(t.all.size() >= 25, "many groups: " + t.all.size());
+        for (Topics.Topic x : t.all) {
+            ok(!x.words.isEmpty(), "group has words: " + x.id);
+            for (Topics.Word w : x.words)
+                for (Lang l : Lang.values()) ok(w.in(l) != null && !w.in(l).isEmpty(), x.id + " word in " + l);
+            if (x.kind == Topics.Kind.COLOR) for (Topics.Word w : x.words) ok(w.extra.matches("#[0-9A-Fa-f]{6}"), "colour " + w.in(Lang.EN));
+        }
+        List<Topics.Hit> mi = t.find("Mittwoch", Lang.DE);
+        eq(1, mi.size(), "Mittwoch: one group");
+        eq("weekdays", mi.get(0).topic.id, "Mittwoch is a weekday");
+        eq(7, mi.get(0).topic.words.size(), "seven days");
+        eq("Wednesday", mi.get(0).word.in(Lang.EN), "its English");
+        eq("weekdays", t.find("mittwoch", Lang.DE).get(0).topic.id, "lower case");
+        eq("weekdays", t.find("der Mittwoch", Lang.DE).get(0).topic.id, "with article");
+        eq("colors", t.find("بنفش", Lang.FA).get(0).topic.id, "بنفش is a colour");
+        eq("weekdays", t.find("سه شنبه", Lang.FA).get(0).topic.id, "Persian with a space for the half space");
+        eq("months", t.find("März", Lang.DE).get(0).topic.id, "März");
+        eq(2, t.find("orange", Lang.EN).size(), "orange: colour and fruit");
+        eq(0, t.find("Haustür", Lang.DE).size(), "no group");
+        eq(0, t.find("may", Lang.EN).size(), "may (the verb) is not the month");
+        eq("months", t.find("May", Lang.EN).get(0).topic.id, "May is");
+        eq("weekdays", t.find("monday", Lang.EN).get(0).topic.id, "monday in small letters is still a day");
+        // the lookup: typed word, else a translation shown
+        Lookup wed = new Lookup("Mittwoch", Lang.DE, java.util.Arrays.asList(
+                new Lookup.Result(Lang.EN, "Wednesday", new ArrayList<>())), "Google", 0);
+        ok(t.drawn(wed) != null && t.drawn(wed).topic.kind == Topics.Kind.WEEK, "Mittwoch is drawn as a week");
+        Lookup typo = new Lookup("purpel", Lang.EN, java.util.Arrays.asList(
+                new Lookup.Result(Lang.DE, "lila", new ArrayList<>())), "Google", 0);
+        eq("colors", t.find(typo).get(0).topic.id, "found through the translation");
+        Lookup or = new Lookup("orange", Lang.EN, new ArrayList<>(), "Google", 0);
+        eq(null, t.drawn(or), "orange is also a fruit: not drawn as a colour only");
+        // a drawn word gets no photo, not even the dictionary's own
+        Topics.set(t);
+        Meaning m = new Meaning(Lang.DE, "Mittwoch");
+        m.image = "https://upload.wikimedia.org/odin.jpg";
+        MeaningSource.picture(m, wed, url -> { throw new IOException("no network needed"); }, r::germanCase, r);
+        eq("", m.image, "Mittwoch: no photo, the app draws the week");
+        Topics.set(null);
+    }
+
     static String hit(String url, String tags) {
         return "{\"type\":\"photo\",\"webformatURL\":\"" + url + "\",\"tags\":\"" + tags + "\"}";
     }
@@ -249,6 +292,9 @@ public final class ResolveTest {
         eq("", StockPhotos.best("{\"hits\":[" + hit("https://cdn.pixabay.com/x.jpg", "hardworking woman") + "]}", "hardworking"),
                 "only a tag that is the word itself");
         eq("", StockPhotos.best("not json", "x"), "bad answer");
+        String falling = "{\"hits\":[" + hit("https://cdn.pixabay.com/fall.jpg", "man, falling, sky, jump, pants") + "]}";
+        eq("", StockPhotos.best(falling, "pants", 3), "a thing: only a photo of it (first tags), not a man falling in pants");
+        eq("https://cdn.pixabay.com/fall.jpg", StockPhotos.best(falling, "pants"), "without the limit any tag");
         // Pixabay has nothing: Unsplash, credited to its photographer
         StockPhotos.unsplashKey = "u";
         Lookup busy = new Lookup("emsig", Lang.DE, java.util.Arrays.asList(

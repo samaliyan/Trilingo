@@ -45,6 +45,11 @@ final class StockPhotos {
      * the word itself, not made by an AI; "" when none is.
      */
     static String best(String json, String word) {
+        return best(json, word, 0);
+    }
+
+    /** As above; {@code firstTags} &gt; 0: the word must be one of the picture's first tags (what it is of). */
+    static String best(String json, String word, int firstTags) {
         List<Object> hits;
         try {
             hits = Json.arr(Json.obj(Json.parse(json)), "hits");
@@ -60,9 +65,11 @@ final class StockPhotos {
             String url = Json.str(h, "webformatURL");
             if (url == null || !url.startsWith("https://")) continue;
             boolean tagged = false, ai = false;
+            int i = 0;
             for (String t : Json.str(h, "tags") == null ? new String[0] : Json.str(h, "tags").split(",")) {
                 String n = norm(t);
-                if (n.equals(w)) tagged = true;
+                if (n.equals(w) && (firstTags <= 0 || i < firstTags)) tagged = true;
+                i++;
                 if (n.startsWith("ai ") || n.startsWith("ki ") || n.equals("ai") || n.equals("ki")
                         || n.contains("generated") || n.contains("generiert")) ai = true;
             }

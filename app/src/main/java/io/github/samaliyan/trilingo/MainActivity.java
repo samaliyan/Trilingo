@@ -578,8 +578,11 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
                 // A single word no list knows, with a correction we are sure of (anzeihen → anziehen)
                 Spelling.Candidate fix = prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
                 if (fix != null && fix.cost >= 0.85) fix = null;
+                // a prefix and a known verb (anräumen): a real word the lists lack, not a typo of abräumen
+                boolean madeWord = (f == null || f == Lang.DE) && Lexicon.prefixVerb(query);
+                if (madeWord) fix = null;
                 // No correction from the service for a word it does not know: the closest word of the built-in list.
-                if (!res.hasSuggestion() && echoes(res)) {
+                if (!res.hasSuggestion() && echoes(res) && !madeWord) {
                     // automatic and one word: English and German both (Termien is German, though the
                     // service took it for English)
                     String near = f == null && !query.contains(" ") ? Lexicon.closestAny(query) : Lexicon.closest(query, res.source);
@@ -808,6 +811,8 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         if (!voiceAlternatives.isEmpty()) content.addView(alternativesRow(l));
         View numRow = numberRow(l);
         if (numRow != null) content.addView(numRow);
+        View groups = topicRow(l);
+        if (groups != null) content.addView(groups);
         View nounRow = typedNounRow(l);
         if (nounRow != null) content.addView(nounRow);
         View senseRow = senseRow(l);
@@ -1606,6 +1611,34 @@ public final class MainActivity extends Activity implements TextToSpeech.OnInitL
         t.setText(getString(R.string.number_row, shown));
         t.setPadding(ui.dp(6), 0, 0, ui.dp(10));
         return t;
+    }
+
+    /** "Colors · see all": the word groups the looked-up word is in (days, months, fruit, …). */
+    private View topicRow(Lookup l) {
+        Topics topics = Topics.get();
+        if (topics == null) return null;
+        List<Topics.Hit> hits = topics.find(l);
+        if (hits.isEmpty()) return null;
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(0, 0, 0, ui.dp(10));
+        int n = 0;
+        for (Topics.Hit h : hits) {
+            if (n++ == 2) break;
+            Lang lang = h.word.in(l.source) != null ? l.source : Lang.EN;
+            String name = h.topic.name.get(lang == Lang.EN ? Lang.EN : lang);
+            TextView p = ui.pill(getString(R.string.topic_see_all, name, h.topic.words.size()), false);
+            p.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+            p.setOnClickListener(v -> {
+                saveNow();
+                TopicSheet.show(this, ui, h.topic, h.word, lang, this::openWord);
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (n > 1) lp.topMargin = ui.dp(6);
+            row.addView(p, lp);
+        }
+        return row;
     }
 
     private View card(Lookup l, Lookup.Result r) {

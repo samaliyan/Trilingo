@@ -290,6 +290,14 @@ final class MeaningSource {
     static void picture(Meaning m, Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Resolver r) {
         // a number: the app draws it (Wikipedia's "25" or "1000" is a year, a calendar)
         if (Resolver.NUMBER.equals(l.service)) return;
+        // a day, a month, a colour: the app draws it too (a photo of "Mittwoch" is an old god or a poster)
+        Topics topics = Topics.get();
+        if (topics != null && topics.drawn(l) != null) {
+            m.image = "";                       // also a dictionary page's own picture (Mittwoch: Odin)
+            m.imageCaption = "";
+            m.imageSource = "";
+            return;
+        }
         // a misspelt word shown with "Did you mean": the picture of the word meant (anzeihen → anziehen)
         l = spelled(l, r);
         String de = germanWord(l);
@@ -340,7 +348,9 @@ final class MeaningSource {
     static void stockPhoto(Meaning m, Lookup l, String de, Fetch net) {
         if (!StockPhotos.enabled() && !StockPhotos.unsplashEnabled() || !m.image.isEmpty()) return;
         List<Object[]> tries = new ArrayList<>();                        // {language, word}
-        String own = l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query);
+        String own = Topics.stripArticle(l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query));
+        // a thing must be what the photo is of (one of its first tags): "pants" is also a tag of a man falling
+        int tags = isNounLookup(m, l) || l.source == Lang.DE && !own.isEmpty() && Character.isUpperCase(own.charAt(0)) ? 3 : 0;
         if (StockPhotos.searchable(l.source) && !own.isEmpty() && own.split(" ").length <= 2) tries.add(new Object[]{l.source, own});
         if (l.source != Lang.DE && de != null && !de.isEmpty() && de.split(" ").length <= 2) tries.add(new Object[]{Lang.DE, de});
         String en = englishWord(l);
@@ -349,7 +359,7 @@ final class MeaningSource {
         for (Object[] t : StockPhotos.enabled() ? tries : new ArrayList<Object[]>()) {
             String url;
             try {
-                url = StockPhotos.best(net.get(StockPhotos.searchUrl((Lang) t[0], (String) t[1])), (String) t[1]);
+                url = StockPhotos.best(net.get(StockPhotos.searchUrl((Lang) t[0], (String) t[1])), (String) t[1], tags);
             } catch (IOException e) {
                 m.incomplete = true;
                 continue;
@@ -392,7 +402,8 @@ final class MeaningSource {
     /** A thing's photo: its Wikipedia article, the German Wiktionary page, a compound's last part. */
     private static void photo(Meaning m, Lookup l, Fetch net, String de, Resolver r) {
         String en = englishWord(l);
-        if (en != null && en.toLowerCase(Locale.ROOT).startsWith("to ")) en = en.substring(3);
+        // "the pants" (Hose), "to wear": the word itself (Pants → the article on trousers)
+        if (en != null) en = en.replaceFirst("(?i)^(to|the|a|an) ", "");
         List<String[]> tries = new ArrayList<>();                       // {wikipedia language, title}
         if (isNoun(m) || m.senses.isEmpty()) {
             if (en != null && !en.isEmpty() && en.split(" ").length <= 2) tries.add(new String[]{"en", capital(en)});

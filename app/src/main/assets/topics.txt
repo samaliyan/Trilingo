@@ -1,0 +1,546 @@
+# Word groups shown under a looked-up word ("Colors: see all"). A group starts with
+#   @id|English name|German name|Persian name|kind
+# (kind: color, week, month or plain), followed by its words, one per line:
+#   English|German (nouns with their article)|Persian[|extra]
+# For colors the extra is the colour shown (#RRGGBB).
+
+@colors|Colors|Farben|رنگ‌ها|color
+red|rot|قرمز|#E53935
+orange|orange|نارنجی|#FB8C00
+yellow|gelb|زرد|#FDD835
+green|grün|سبز|#43A047
+blue|blau|آبی|#1E88E5
+light blue|hellblau|آبی روشن|#81D4FA
+dark blue|dunkelblau|سرمه‌ای|#1A237E
+purple|lila|بنفش|#8E24AA
+pink|rosa|صورتی|#F48FB1
+brown|braun|قهوه‌ای|#6D4C41
+black|schwarz|سیاه|#212121
+white|weiß|سفید|#FFFFFF
+grey|grau|خاکستری|#9E9E9E
+beige|beige|کرم|#E8D9B5
+turquoise|türkis|فیروزه‌ای|#26C6DA
+gold|golden|طلایی|#D4AF37
+silver|silbern|نقره‌ای|#C0C0C0
+
+@weekdays|Days of the week|Wochentage|روزهای هفته|week
+Monday|der Montag|دوشنبه
+Tuesday|der Dienstag|سه‌شنبه
+Wednesday|der Mittwoch|چهارشنبه
+Thursday|der Donnerstag|پنجشنبه
+Friday|der Freitag|جمعه
+Saturday|der Samstag|شنبه
+Sunday|der Sonntag|یکشنبه
+
+@months|Months|Monate|ماه‌های میلادی|month
+January|der Januar|ژانویه
+February|der Februar|فوریه
+March|der März|مارس
+April|der April|آوریل
+May|der Mai|مه
+June|der Juni|ژوئن
+July|der Juli|ژوئیه
+August|der August|اوت
+September|der September|سپتامبر
+October|der Oktober|اکتبر
+November|der November|نوامبر
+December|der Dezember|دسامبر
+
+@seasons|Seasons|Jahreszeiten|فصل‌ها|plain
+spring|der Frühling|بهار
+summer|der Sommer|تابستان
+autumn|der Herbst|پاییز
+winter|der Winter|زمستان
+
+@time|Times of day|Tageszeiten|زمان‌های روز|plain
+morning|der Morgen|صبح
+noon|der Mittag|ظهر
+afternoon|der Nachmittag|بعدازظهر
+evening|der Abend|عصر
+night|die Nacht|شب
+midnight|die Mitternacht|نیمه‌شب
+today|heute|امروز
+tomorrow|morgen|فردا
+yesterday|gestern|دیروز
+day|der Tag|روز
+week|die Woche|هفته
+month|der Monat|ماه
+year|das Jahr|سال
+hour|die Stunde|ساعت
+minute|die Minute|دقیقه
+
+@numbers|Numbers|Zahlen|عددها|plain
+zero|null|صفر
+one|eins|یک
+two|zwei|دو
+three|drei|سه
+four|vier|چهار
+five|fünf|پنج
+six|sechs|شش
+seven|sieben|هفت
+eight|acht|هشت
+nine|neun|نه
+ten|zehn|ده
+eleven|elf|یازده
+twelve|zwölf|دوازده
+thirteen|dreizehn|سیزده
+fourteen|vierzehn|چهارده
+fifteen|fünfzehn|پانزده
+sixteen|sechzehn|شانزده
+seventeen|siebzehn|هفده
+eighteen|achtzehn|هجده
+nineteen|neunzehn|نوزده
+twenty|zwanzig|بیست
+thirty|dreißig|سی
+forty|vierzig|چهل
+fifty|fünfzig|پنجاه
+sixty|sechzig|شصت
+seventy|siebzig|هفتاد
+eighty|achtzig|هشتاد
+ninety|neunzig|نود
+hundred|hundert|صد
+thousand|tausend|هزار
+million|die Million|میلیون
+
+@fruits|Fruit|Obst|میوه‌ها|plain
+apple|der Apfel|سیب
+pear|die Birne|گلابی
+banana|die Banane|موز
+orange|die Orange|پرتقال
+lemon|die Zitrone|لیمو
+grape|die Weintraube|انگور
+strawberry|die Erdbeere|توت‌فرنگی
+cherry|die Kirsche|گیلاس
+peach|der Pfirsich|هلو
+apricot|die Aprikose|زردآلو
+plum|die Pflaume|آلو
+watermelon|die Wassermelone|هندوانه
+melon|die Melone|خربزه
+pineapple|die Ananas|آناناس
+pomegranate|der Granatapfel|انار
+fig|die Feige|انجیر
+kiwi|die Kiwi|کیوی
+mango|die Mango|انبه
+date|die Dattel|خرما
+raspberry|die Himbeere|تمشک
+
+@vegetables|Vegetables|Gemüse|سبزیجات|plain
+potato|die Kartoffel|سیب‌زمینی
+tomato|die Tomate|گوجه‌فرنگی
+cucumber|die Gurke|خیار
+carrot|die Karotte|هویج
+onion|die Zwiebel|پیاز
+garlic|der Knoblauch|سیر
+pepper|die Paprika|فلفل دلمه‌ای
+lettuce|der Salat|کاهو
+cabbage|der Kohl|کلم
+eggplant|die Aubergine|بادمجان
+pumpkin|der Kürbis|کدو حلوایی
+spinach|der Spinat|اسفناج
+pea|die Erbse|نخود فرنگی
+bean|die Bohne|لوبیا
+mushroom|der Pilz|قارچ
+corn|der Mais|ذرت
+
+@animals|Animals|Tiere|حیوانات|plain
+dog|der Hund|سگ
+cat|die Katze|گربه
+horse|das Pferd|اسب
+cow|die Kuh|گاو
+sheep|das Schaf|گوسفند
+goat|die Ziege|بز
+pig|das Schwein|خوک
+chicken|das Huhn|مرغ
+duck|die Ente|اردک
+rabbit|das Kaninchen|خرگوش
+mouse|die Maus|موش
+bird|der Vogel|پرنده
+fish|der Fisch|ماهی
+lion|der Löwe|شیر
+tiger|der Tiger|ببر
+bear|der Bär|خرس
+wolf|der Wolf|گرگ
+fox|der Fuchs|روباه
+elephant|der Elefant|فیل
+monkey|der Affe|میمون
+camel|das Kamel|شتر
+snake|die Schlange|مار
+frog|der Frosch|قورباغه
+bee|die Biene|زنبور
+butterfly|der Schmetterling|پروانه
+ant|die Ameise|مورچه
+spider|die Spinne|عنکبوت
+deer|der Hirsch|گوزن
+donkey|der Esel|الاغ
+turtle|die Schildkröte|لاک‌پشت
+
+@body|Body|Körper|بدن|plain
+head|der Kopf|سر
+hair|das Haar|مو
+face|das Gesicht|صورت
+eye|das Auge|چشم
+ear|das Ohr|گوش
+nose|die Nase|بینی
+mouth|der Mund|دهان
+tooth|der Zahn|دندان
+tongue|die Zunge|زبان
+neck|der Hals|گردن
+shoulder|die Schulter|شانه
+arm|der Arm|بازو
+hand|die Hand|دست
+finger|der Finger|انگشت
+back|der Rücken|کمر
+stomach|der Bauch|شکم
+leg|das Bein|پا
+knee|das Knie|زانو
+foot|der Fuß|پا
+heart|das Herz|قلب
+
+@family|Family|Familie|خانواده|plain
+mother|die Mutter|مادر
+father|der Vater|پدر
+parents|die Eltern|والدین
+son|der Sohn|پسر
+daughter|die Tochter|دختر
+brother|der Bruder|برادر
+sister|die Schwester|خواهر
+grandmother|die Großmutter|مادربزرگ
+grandfather|der Großvater|پدربزرگ
+uncle|der Onkel|عمو
+aunt|die Tante|خاله
+cousin|der Cousin|پسرعمو
+husband|der Ehemann|شوهر
+wife|die Ehefrau|همسر
+child|das Kind|بچه
+baby|das Baby|نوزاد
+
+@clothes|Clothes|Kleidung|لباس‌ها|plain
+shirt|das Hemd|پیراهن
+T-shirt|das T-Shirt|تی‌شرت
+trousers|die Hose|شلوار
+jeans|die Jeans|شلوار جین
+skirt|der Rock|دامن
+dress|das Kleid|لباس زنانه
+jacket|die Jacke|کاپشن
+coat|der Mantel|پالتو
+sweater|der Pullover|پلیور
+shoe|der Schuh|کفش
+boot|der Stiefel|چکمه
+sock|die Socke|جوراب
+hat|der Hut|کلاه
+cap|die Mütze|کلاه بافتنی
+scarf|der Schal|شال گردن
+glove|der Handschuh|دستکش
+belt|der Gürtel|کمربند
+tie|die Krawatte|کراوات
+
+@food|Food|Essen|غذا|plain
+bread|das Brot|نان
+butter|die Butter|کره
+cheese|der Käse|پنیر
+egg|das Ei|تخم‌مرغ
+meat|das Fleisch|گوشت
+rice|der Reis|برنج
+soup|die Suppe|سوپ
+salad|der Salat|سالاد
+pasta|die Nudeln|ماکارونی
+sugar|der Zucker|شکر
+salt|das Salz|نمک
+honey|der Honig|عسل
+cake|der Kuchen|کیک
+chocolate|die Schokolade|شکلات
+breakfast|das Frühstück|صبحانه
+lunch|das Mittagessen|ناهار
+dinner|das Abendessen|شام
+
+@drinks|Drinks|Getränke|نوشیدنی‌ها|plain
+water|das Wasser|آب
+milk|die Milch|شیر
+tea|der Tee|چای
+coffee|der Kaffee|قهوه
+juice|der Saft|آبمیوه
+beer|das Bier|آبجو
+wine|der Wein|شراب
+lemonade|die Limonade|لیموناد
+
+@home|At home|Zu Hause|خانه|plain
+house|das Haus|خانه
+flat|die Wohnung|آپارتمان
+room|das Zimmer|اتاق
+kitchen|die Küche|آشپزخانه
+bathroom|das Badezimmer|حمام
+bedroom|das Schlafzimmer|اتاق خواب
+living room|das Wohnzimmer|اتاق نشیمن
+door|die Tür|در
+window|das Fenster|پنجره
+wall|die Wand|دیوار
+floor|der Boden|کف
+roof|das Dach|سقف
+stairs|die Treppe|پله
+table|der Tisch|میز
+chair|der Stuhl|صندلی
+bed|das Bett|تخت
+sofa|das Sofa|مبل
+cupboard|der Schrank|کمد
+lamp|die Lampe|چراغ
+mirror|der Spiegel|آینه
+key|der Schlüssel|کلید
+
+@kitchen|In the kitchen|In der Küche|در آشپزخانه|plain
+plate|der Teller|بشقاب
+cup|die Tasse|فنجان
+glass|das Glas|لیوان
+bowl|die Schüssel|کاسه
+knife|das Messer|چاقو
+fork|die Gabel|چنگال
+spoon|der Löffel|قاشق
+pot|der Topf|قابلمه
+pan|die Pfanne|ماهیتابه
+fridge|der Kühlschrank|یخچال
+oven|der Ofen|فر
+stove|der Herd|اجاق گاز
+bottle|die Flasche|بطری
+
+@school|School|Schule|مدرسه|plain
+school|die Schule|مدرسه
+teacher|der Lehrer|معلم
+student|der Schüler|دانش‌آموز
+class|die Klasse|کلاس
+book|das Buch|کتاب
+notebook|das Heft|دفتر
+pen|der Kugelschreiber|خودکار
+pencil|der Bleistift|مداد
+eraser|der Radiergummi|پاک‌کن
+ruler|das Lineal|خط‌کش
+bag|die Tasche|کیف
+board|die Tafel|تخته
+homework|die Hausaufgabe|تکلیف
+exam|die Prüfung|امتحان
+lesson|der Unterricht|درس
+
+@jobs|Jobs|Berufe|شغل‌ها|plain
+doctor|der Arzt|پزشک
+nurse|die Pflegekraft|پرستار
+teacher|der Lehrer|معلم
+engineer|der Ingenieur|مهندس
+cook|der Koch|آشپز
+driver|der Fahrer|راننده
+police officer|der Polizist|پلیس
+farmer|der Bauer|کشاورز
+baker|der Bäcker|نانوا
+lawyer|der Anwalt|وکیل
+salesperson|der Verkäufer|فروشنده
+waiter|der Kellner|گارسون
+mechanic|der Mechaniker|مکانیک
+hairdresser|der Friseur|آرایشگر
+programmer|der Programmierer|برنامه‌نویس
+dentist|der Zahnarzt|دندان‌پزشک
+pilot|der Pilot|خلبان
+worker|der Arbeiter|کارگر
+
+@transport|Transport|Verkehrsmittel|وسایل نقلیه|plain
+car|das Auto|ماشین
+bus|der Bus|اتوبوس
+train|der Zug|قطار
+tram|die Straßenbahn|تراموا
+underground|die U-Bahn|مترو
+taxi|das Taxi|تاکسی
+bicycle|das Fahrrad|دوچرخه
+motorcycle|das Motorrad|موتورسیکلت
+plane|das Flugzeug|هواپیما
+ship|das Schiff|کشتی
+boat|das Boot|قایق
+truck|der Lastwagen|کامیون
+
+@city|In the city|In der Stadt|در شهر|plain
+street|die Straße|خیابان
+city|die Stadt|شهر
+village|das Dorf|روستا
+shop|das Geschäft|مغازه
+supermarket|der Supermarkt|سوپرمارکت
+bakery|die Bäckerei|نانوایی
+bank|die Bank|بانک
+hospital|das Krankenhaus|بیمارستان
+pharmacy|die Apotheke|داروخانه
+post office|die Post|اداره پست
+station|der Bahnhof|ایستگاه قطار
+airport|der Flughafen|فرودگاه
+park|der Park|پارک
+restaurant|das Restaurant|رستوران
+hotel|das Hotel|هتل
+church|die Kirche|کلیسا
+mosque|die Moschee|مسجد
+museum|das Museum|موزه
+library|die Bibliothek|کتابخانه
+cinema|das Kino|سینما
+
+@weather|Weather|Wetter|آب و هوا|plain
+sun|die Sonne|خورشید
+rain|der Regen|باران
+snow|der Schnee|برف
+wind|der Wind|باد
+cloud|die Wolke|ابر
+storm|der Sturm|طوفان
+fog|der Nebel|مه
+ice|das Eis|یخ
+thunder|der Donner|رعد
+lightning|der Blitz|برق
+sunny|sonnig|آفتابی
+rainy|regnerisch|بارانی
+cloudy|bewölkt|ابری
+windy|windig|بادی
+hot|heiß|گرم
+cold|kalt|سرد
+warm|warm|گرم
+cool|kühl|خنک
+
+@nature|Nature|Natur|طبیعت|plain
+tree|der Baum|درخت
+flower|die Blume|گل
+grass|das Gras|چمن
+forest|der Wald|جنگل
+mountain|der Berg|کوه
+river|der Fluss|رودخانه
+lake|der See|دریاچه
+sea|das Meer|دریا
+beach|der Strand|ساحل
+island|die Insel|جزیره
+desert|die Wüste|بیابان
+stone|der Stein|سنگ
+sky|der Himmel|آسمان
+moon|der Mond|ماه
+star|der Stern|ستاره
+earth|die Erde|زمین
+
+@feelings|Feelings|Gefühle|احساسات|plain
+happy|glücklich|خوشحال
+sad|traurig|غمگین
+angry|wütend|عصبانی
+tired|müde|خسته
+afraid|ängstlich|ترسیده
+surprised|überrascht|متعجب
+bored|gelangweilt|بی‌حوصله
+nervous|nervös|عصبی
+calm|ruhig|آرام
+excited|aufgeregt|هیجان‌زده
+proud|stolz|سربلند
+hungry|hungrig|گرسنه
+thirsty|durstig|تشنه
+sick|krank|بیمار
+
+@character|Character|Eigenschaften|ویژگی‌های اخلاقی|plain
+hardworking|fleißig|سخت‌کوش
+lazy|faul|تنبل
+friendly|freundlich|مهربان
+kind|nett|خوش‌برخورد
+polite|höflich|مؤدب
+rude|unhöflich|بی‌ادب
+honest|ehrlich|صادق
+funny|lustig|بامزه
+shy|schüchtern|خجالتی
+brave|mutig|شجاع
+clever|klug|باهوش
+patient|geduldig|صبور
+generous|großzügig|سخاوتمند
+serious|ernst|جدی
+
+@opposites|Opposites|Gegenteile|متضادها|plain
+big|groß|بزرگ
+small|klein|کوچک
+long|lang|بلند
+short|kurz|کوتاه
+old|alt|پیر
+young|jung|جوان
+new|neu|نو
+fast|schnell|سریع
+slow|langsam|آهسته
+easy|leicht|آسان
+difficult|schwer|سخت
+cheap|billig|ارزان
+expensive|teuer|گران
+good|gut|خوب
+bad|schlecht|بد
+full|voll|پر
+empty|leer|خالی
+open|offen|باز
+closed|geschlossen|بسته
+light|hell|روشن
+dark|dunkel|تاریک
+
+@shapes|Shapes|Formen|شکل‌ها|plain
+circle|der Kreis|دایره
+square|das Quadrat|مربع
+triangle|das Dreieck|مثلث
+rectangle|das Rechteck|مستطیل
+line|die Linie|خط
+point|der Punkt|نقطه
+heart|das Herz|قلب
+star|der Stern|ستاره
+
+@directions|Directions|Richtungen|جهت‌ها|plain
+left|links|چپ
+right|rechts|راست
+straight on|geradeaus|مستقیم
+up|oben|بالا
+down|unten|پایین
+in front|vorne|جلو
+behind|hinten|عقب
+north|der Norden|شمال
+south|der Süden|جنوب
+east|der Osten|شرق
+west|der Westen|غرب
+
+@sports|Sports|Sport|ورزش‌ها|plain
+football|der Fußball|فوتبال
+basketball|der Basketball|بسکتبال
+volleyball|der Volleyball|والیبال
+tennis|das Tennis|تنیس
+swimming|das Schwimmen|شنا
+running|das Laufen|دویدن
+cycling|das Radfahren|دوچرخه‌سواری
+skiing|das Skifahren|اسکی
+wrestling|das Ringen|کشتی
+chess|das Schach|شطرنج
+yoga|das Yoga|یوگا
+
+@music|Musical instruments|Musikinstrumente|سازهای موسیقی|plain
+piano|das Klavier|پیانو
+guitar|die Gitarre|گیتار
+violin|die Geige|ویولن
+drum|die Trommel|طبل
+flute|die Flöte|فلوت
+trumpet|die Trompete|ترومپت
+harp|die Harfe|چنگ
+
+@countries|Countries|Länder|کشورها|plain
+Germany|Deutschland|آلمان
+Austria|Österreich|اتریش
+Switzerland|die Schweiz|سوئیس
+Iran|der Iran|ایران
+England|England|انگلستان
+United States|die USA|آمریکا
+France|Frankreich|فرانسه
+Italy|Italien|ایتالیا
+Spain|Spanien|اسپانیا
+Turkey|die Türkei|ترکیه
+Russia|Russland|روسیه
+China|China|چین
+Japan|Japan|ژاپن
+India|Indien|هند
+Canada|Kanada|کانادا
+Afghanistan|Afghanistan|افغانستان
+Iraq|der Irak|عراق
+Netherlands|die Niederlande|هلند
+Sweden|Schweden|سوئد
+
+@languages|Languages|Sprachen|زبان‌ها|plain
+German|Deutsch|آلمانی
+English|Englisch|انگلیسی
+Persian|Persisch|فارسی
+French|Französisch|فرانسوی
+Spanish|Spanisch|اسپانیایی
+Italian|Italienisch|ایتالیایی
+Arabic|Arabisch|عربی
+Turkish|Türkisch|ترکی
+Russian|Russisch|روسی
+Chinese|Chinesisch|چینی
