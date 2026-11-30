@@ -52,6 +52,7 @@ public final class ResolveTest {
         polish(nouns);
         misdetected(en, de);
         typoPicture();
+        stockPicture();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -212,6 +213,45 @@ public final class ResolveTest {
      * anzeihen, translated by the service with "Did you mean anziehen": the drawing of anziehen. One drawing
      * search that fails costs only its own word, and the meaning is marked to be tried again.
      */
+    static String hit(String url, String tags) {
+        return "{\"type\":\"photo\",\"webformatURL\":\"" + url + "\",\"tags\":\"" + tags + "\"}";
+    }
+
+    static void stockPicture() {
+        java.util.Map<String, String> pages = new java.util.HashMap<>();
+        Lookup fl = new Lookup("fleißig", Lang.DE, java.util.Arrays.asList(
+                new Lookup.Result(Lang.EN, "diligent", new ArrayList<>()),
+                new Lookup.Result(Lang.FA, "سخت‌کوش", new ArrayList<>())), "Google", 0);
+        MeaningSource.Fetch net = url -> {
+            String p = pages.get(url);
+            return p == null ? "" : p;
+        };
+        StockPhotos.key = "";
+        Meaning m = new Meaning(Lang.DE, "fleißig");
+        MeaningSource.picture(m, fl, net, r::germanCase, r);
+        eq("", m.image, "no key: no Pixabay");
+        StockPhotos.key = "k";
+        pages.put(StockPhotos.searchUrl(Lang.DE, "fleißig"), "{\"hits\":[" + hit("https://cdn.pixabay.com/hands.jpg", "hände, arbeit")
+                + "," + hit("https://cdn.pixabay.com/ai.jpg", "fleißig, fleißige frau, ai generiert")
+                + "," + hit("https://cdn.pixabay.com/bees.jpg", "bienen, arbeit, fleißig, frühling") + "]}");
+        m = new Meaning(Lang.DE, "fleißig");
+        MeaningSource.picture(m, fl, net, r::germanCase, r);
+        eq("https://cdn.pixabay.com/bees.jpg", m.image, "fleißig: the photo tagged fleißig, not by an AI");
+        eq(StockPhotos.SOURCE, m.imageSource, "credited to Pixabay");
+        // a Persian word: its German and English translations are searched
+        Lookup fa = new Lookup("خسته", Lang.FA, java.util.Arrays.asList(
+                new Lookup.Result(Lang.EN, "tired", new ArrayList<>()),
+                new Lookup.Result(Lang.DE, "müde", new ArrayList<>())), "Google", 0);
+        pages.put(StockPhotos.searchUrl(Lang.EN, "tired"), "{\"hits\":[" + hit("https://cdn.pixabay.com/cat.jpg", "cat, tired, yawn") + "]}");
+        m = new Meaning(Lang.FA, "خسته");
+        MeaningSource.picture(m, fa, net, r::germanCase, r);
+        eq("https://cdn.pixabay.com/cat.jpg", m.image, "Persian word: photo of its translation");
+        eq("", StockPhotos.best("{\"hits\":[" + hit("https://cdn.pixabay.com/x.jpg", "hardworking woman") + "]}", "hardworking"),
+                "only a tag that is the word itself");
+        eq("", StockPhotos.best("not json", "x"), "bad answer");
+        StockPhotos.key = "";
+    }
+
     static void typoPicture() throws IOException {
         java.util.Map<String, String> pages = new java.util.HashMap<>();
         String dress = "[" + drawing(6627, "dress,get dressed,put on", "usual verbs,routine") + "]";

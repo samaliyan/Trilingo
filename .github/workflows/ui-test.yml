@@ -45,6 +45,7 @@ jobs:
       - name: Build release APK (minified, debug-signed, high build number so no update is offered)
         env:
           TEST_EMULATOR: '1'
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
         run: |
           BUILD_NUMBER=999999 gradle --no-daemon lintRelease assembleRelease || FAILED=1
           R=app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt

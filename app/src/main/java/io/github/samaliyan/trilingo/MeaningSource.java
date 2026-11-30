@@ -323,11 +323,46 @@ final class MeaningSource {
                     }
                 }
             }
+            // a quality or action with no drawing anywhere (fleißig, müde): a photo tagged with the word
+            if (m.image.isEmpty()) stockPhoto(m, l, de, net);
             return;
         }
         if (m.image.isEmpty()) photo(m, l, net, de, r);
         // a thing with no photo anywhere (a word of everyday life): its drawing
         if (m.image.isEmpty() && isNounLookup(m, l)) pictogram(m, l, Pictograms.NOUN, net, r);
+        if (m.image.isEmpty()) stockPhoto(m, l, de, net);
+    }
+
+    /**
+     * The last source: a Pixabay picture tagged with the word itself (in German or English), then with its
+     * English translation (for a Persian word, or when the word's own has none).
+     */
+    static void stockPhoto(Meaning m, Lookup l, String de, Fetch net) {
+        if (!StockPhotos.enabled() || !m.image.isEmpty()) return;
+        List<Object[]> tries = new ArrayList<>();                        // {language, word}
+        String own = l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query);
+        if (StockPhotos.searchable(l.source) && !own.isEmpty() && own.split(" ").length <= 2) tries.add(new Object[]{l.source, own});
+        if (l.source != Lang.DE && de != null && !de.isEmpty() && de.split(" ").length <= 2) tries.add(new Object[]{Lang.DE, de});
+        String en = englishWord(l);
+        if (en != null) en = en.replaceFirst("(?i)^(to|a|an|the) ", "");
+        if (l.source != Lang.EN && en != null && !en.isEmpty() && en.split(" ").length <= 2) tries.add(new Object[]{Lang.EN, en});
+        for (Object[] t : tries) {
+            String url;
+            try {
+                url = StockPhotos.best(net.get(StockPhotos.searchUrl((Lang) t[0], (String) t[1])), (String) t[1]);
+            } catch (IOException e) {
+                m.incomplete = true;
+                continue;
+            } catch (RuntimeException e) {
+                continue;
+            }
+            if (!url.isEmpty()) {
+                m.image = url;
+                m.imageCaption = "";
+                m.imageSource = StockPhotos.SOURCE;
+                return;
+            }
+        }
     }
 
     private static boolean isNounLookup(Meaning m, Lookup l) {

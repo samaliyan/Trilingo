@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20 — unreleased
+
+- **Photos for words with no drawing**: when neither a drawing (ARASAAC) nor Wiktionary or Wikipedia has a picture, a photo from Pixabay that its authors tagged with exactly that word is shown (*fleißig*: busy bees; *müde*: a yawning cat), credited to Pixabay. Pictures made by AI are skipped. For a Persian word, its German or English translation is searched.
+
 ## 1.19 — 2026-11-30
 
 - **Drawings for more adjectives**: a drawing whose word is written another way (*hard-working* for *hardworking*, Persian with a space instead of a half space, Arabic letters) is now found; *fleißig* and *industrious* had wrong meanings in the built-in dictionary (keen, زیرک, تخشا) that kept their drawing from being confirmed.

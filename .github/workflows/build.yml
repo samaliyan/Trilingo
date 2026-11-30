@@ -40,6 +40,7 @@ jobs:
       - name: Lint and build release APK
         env:
           SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+          PIXABAY_KEY: ${{ secrets.PIXABAY_KEY }}
         run: |
           export BUILD_NUMBER=$((GITHUB_RUN_NUMBER + 100))
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
