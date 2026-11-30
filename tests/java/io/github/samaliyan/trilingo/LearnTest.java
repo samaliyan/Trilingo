@@ -177,6 +177,14 @@ public final class LearnTest {
         eq(-1, Pictograms.best(putOn, "put on", Pictograms.NOUN, ""), "not of another kind");
         eq(-1, Pictograms.best(putOn, "give up", Pictograms.VERB, ""), "nothing when no drawing has the word");
         eq(11751, Pictograms.best(takeOff, "take off", Pictograms.VERB, "clothes", "remove (clothes)"), "take off as remove: not the plane, not underwear");
+        // the same word written another way still finds its drawing (fleißig: hard-working, سخت کوش)
+        String hard = "[{\"_id\":7001,\"keywords\":[{\"keyword\":\"hard-working\",\"type\":4}]},"
+                + "{\"_id\":7002,\"keywords\":[{\"keyword\":\"\u0633\u062e\u062a \u0643\u0648\u0634\",\"type\":4}]}]";
+        eq(true, Pictograms.ids(hard, "hardworking", Pictograms.ADJECTIVE).contains(7001), "hardworking = hard-working");
+        eq(true, Pictograms.ids(hard, "\u0633\u062e\u062a\u200c\u06a9\u0648\u0634", Pictograms.ADJECTIVE).contains(7002),
+                "Persian with half space = with space and Arabic kaf");
+        eq(7001, Pictograms.best(hard, "hard working", Pictograms.ADJECTIVE, ""), "best: spaced form too");
+        eq(false, Pictograms.same("hardworking", "working"), "not a part of the word");
         eq(7018, Pictograms.best(takeOff, "take off", Pictograms.VERB, ""), "take off with no meaning chosen: its first drawing");
         eq(-1, Pictograms.best("[" + pic(1, "kiss:3", "verb", true) + "]", "kiss", Pictograms.VERB, ""), "no adult drawings");
         eq(-1, Pictograms.best("", "x", Pictograms.VERB, ""), "no answer");

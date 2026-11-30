@@ -7405,7 +7405,7 @@ emission	de=noun:Ausstoß,Emission	fa=noun:گسیلش,گسیل
 exemption	de=noun:Befreiung,Freistellung,Ausnahmebestimmung,Freibetrag	fa=noun:بخشایش,بخشودگی
 dependence	de=noun:Abhängigkeit	fa=noun:بستگی,تعلق,وابستگی
 traitorous	de=adjective:untreu,verräterisch,treulos	fa=adjective:بی‌وفا
-industrious	de=adjective:fleißig,eifrig,arbeitsam	fa=adjective:تخشا
+industrious	de=adjective:fleißig,eifrig,arbeitsam	fa=adjective:سخت‌کوش,کوشا
 millionth	de=adjective:millionstel,milliontel	fa=adjective:میلیونم
 compile	de=verb:zusammenstellen,kompilieren	fa=verb:فراهمیستن,ترجمیستن
 unwritten	de=adjective:ungeschrieben	fa=adjective:نانوشته

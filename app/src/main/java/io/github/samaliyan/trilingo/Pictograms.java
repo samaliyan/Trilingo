@@ -90,7 +90,7 @@ final class Pictograms {
         if (kws == null) return -1;
         for (Object k : kws) {
             Map<String, Object> kw = Json.obj(k);
-            if (norm(Json.str(kw, "keyword")).equals(t) && (int) Json.num(kw, "type", -1) == kind) return id;
+            if (same(norm(Json.str(kw, "keyword")), t) && (int) Json.num(kw, "type", -1) == kind) return id;
         }
         return -1;
     }
@@ -158,7 +158,7 @@ final class Pictograms {
                 Map<String, Object> kw = Json.obj(k);
                 String w = norm(Json.str(kw, "keyword"));
                 words.add(w);
-                if (exact < 0 && w.equals(t) && (int) Json.num(kw, "type", -1) == kind) exact = words.size() - 1;
+                if (exact < 0 && same(w, t) && (int) Json.num(kw, "type", -1) == kind) exact = words.size() - 1;
             }
             if (exact < 0) continue;
             if (sense != null) {
@@ -247,6 +247,19 @@ final class Pictograms {
         List<String> out = new ArrayList<>();
         if (l != null) for (Object o : l) if (o instanceof String) out.add((String) o);
         return out;
+    }
+
+    /**
+     * The same word written another way: "hard-working" · "hardworking" · "hard working", Persian with or
+     * without the half space (سخت‌کوش · سخت کوش · سختکوش) and with Arabic or Persian letters (ي/ی, ك/ک).
+     */
+    static boolean same(String a, String b) {
+        return squash(a).equals(squash(b));
+    }
+
+    private static String squash(String s) {
+        return norm(s).replace('\u064A', '\u06CC').replace('\u0649', '\u06CC').replace('\u0643', '\u06A9')
+                .replaceAll("[\\s\\-\u200c\u200d_]", "");
     }
 
     private static String norm(String s) {

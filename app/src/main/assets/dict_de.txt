@@ -3532,7 +3532,7 @@ Ausstellung	en=noun:exhibition,exposition,issue	fa=noun:نمایش,نمایشگ�
 rasch	en=adjective:quick	fa=adjective:تند,فرز,چابک
 Polizistin	en=noun:bobby,constable,policewoman	fa=noun:آژان
 aufheben	en=verb:pick up,abolish,keep	fa=verb:برداشتن,برچیدن,کپیدن,برانداختن
-fleißig	en=adjective:keen,hardworking,diligent	fa=adjective:زیرک,سخت‌کوش,پرتکاپو
+fleißig	en=adjective:hardworking,diligent,industrious	fa=adjective:سخت‌کوش,کوشا,پرتکاپو
 Freizeit	en=noun:leisure,pastime,free time	fa=noun:فرصت,وسعت,سرگرمی,شغل
 elegant	en=adjective:elegant	fa=adjective:لطیف,زیبا,موزون
 Dolch	en=noun:dagger,dirk	fa=noun:خنجر
