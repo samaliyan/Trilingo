@@ -338,11 +338,26 @@ final class Notebook {
 
     /** A word removed from Recent is no longer reviewed (unless it is saved). */
     void forgetRecent(Lang l, String word) {
+        takeRecent(l, word);
+    }
+
+    /**
+     * As {@link #forgetRecent}, and returns the card it removed (null when none was), so that Undo can put
+     * its review progress back with {@link #putBack}.
+     */
+    Card takeRecent(Lang l, String word) {
         Card c = get(l, word);
-        if (c != null && !c.saved) {
-            cards.remove(c.key());
-            save();
-        }
+        if (c == null || c.saved) return null;
+        cards.remove(c.key());
+        save();
+        return c;
+    }
+
+    /** Puts back a card removed by {@link #takeRecent} (undo); a card made again meanwhile is kept. */
+    void putBack(Card c) {
+        if (c == null || c.lang == null || c.word == null || cards.containsKey(c.key())) return;
+        cards.put(c.key(), c);
+        save();
     }
 
     /** Recent was cleared: the review progress of words that were not saved goes too. */
