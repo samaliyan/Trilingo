@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.25 — 2026-12-07
+
+The rest of the review:
+- **Meanings appear at once**: the explanation is shown as soon as it arrives; the picture follows on its own (with a time limit) and only the picture is retried. Searches for words no longer on screen stop and don't hold up the new word.
+- **Faster lookups while typing**: superseded lookups are cancelled instead of filling the queue; a Wi-Fi with a login page now says "no internet".
+- **Plural-only nouns**: die Leute, die Eltern, die Ferien, die Kosten.
+- **Text size** applies on every screen; grammar tables line up at large text.
+- **Undo** when removing a saved word, and when removing a recent word its review progress comes back too.
+- **Kept when Android rebuilds a screen** (turning the phone, dark mode, the app sent to the background): a Learn lesson in progress, a scanned photo, a backup being restored, the microphone permission question.
+- **Scan text** never shows the previous photo; the result button says "Open the word".
+- **One voice everywhere** (Dictation and the bubble included, with Persian in the bubble when the phone has it); your system speech rate is respected; bigger speaker buttons.
+- **Safety**: other apps can still share text with Trilingo, but can no longer make it look up words or start the microphone.
+
 ## 1.24 — 2026-12-07
 
 A full independent review of the app, with every finding checked and fixed:
