@@ -167,7 +167,9 @@ scroll_to "Phrasal verbs"
 tap "Phrasal verbs"
 sleep 2
 shot 02a5_phrasal_verbs 1
+scroll_to "give up" "^give up$"        # 1.25: taller rows (48dp speaker buttons)
 expect "give up" "^give up$"
+scroll_to "stop trying; quit"
 expect "stop trying; quit"
 tap "give up" "^give up$"
 wait_for "From English" "^From English" 20
@@ -219,6 +221,7 @@ type_text "Schmeterling"
 wait_for "Showing results for" "" 25
 shot 02c_corrected_german 1
 expect "Schmetterling" "^Schmetterling$"
+scroll_to "butterfly" "(?i)butterfly"   # 1.25: the word group row and taller rows push it down
 expect "butterfly" "(?i)butterfly"
 # 1.9: two mistakes and sound-alike letters are understood; more spellings to choose from
 clear_field
