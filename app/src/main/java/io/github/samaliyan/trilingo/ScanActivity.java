@@ -426,9 +426,15 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         if (parts.size() <= 1) return engine.translate(q, src, store.service(), System.currentTimeMillis());
         Lookup first = null;
         java.util.Map<Lang, StringBuilder> by = new java.util.LinkedHashMap<>();
+        // Auto: the language found in the first part is used for all (each part detected on its own could
+        // be read as another language, and its translations would go into the wrong cards)
+        Lang from = src;
         for (String p : parts) {
-            Lookup l = engine.translate(p, src, store.service(), System.currentTimeMillis());
-            if (first == null) first = l;
+            Lookup l = engine.translate(p, from, store.service(), System.currentTimeMillis());
+            if (first == null) {
+                first = l;
+                if (from == null) from = l.source;
+            }
             for (Lookup.Result r : l.results) {
                 StringBuilder b = by.computeIfAbsent(r.lang, k -> new StringBuilder());
                 b.append(b.length() > 0 ? " " : "").append(r.text);

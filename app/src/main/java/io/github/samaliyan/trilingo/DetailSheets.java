@@ -159,6 +159,7 @@ final class DetailSheets {
             // asked when there are not enough good sentences yet. One retry when the site is busy.
             List<Examples.Candidate> all = new ArrayList<>();
             int ok = 0;
+            boolean failed = false;             // a level that did not answer: what was found may be not all
             IOException last = null;
             for (String f : Examples.FILTERS) {
                 String body = null;
@@ -176,19 +177,28 @@ final class DetailSheets {
                         }
                     }
                 }
-                if (body == null) continue;
+                if (body == null) {
+                    failed = true;
+                    continue;
+                }
                 try {
                     all.addAll(Examples.parse(body, src));
                     ok++;
                 } catch (IOException e) {
                     last = e;
+                    failed = true;
                 }
                 if (Examples.select(all, src, expected, Examples.MAX).size() >= Examples.MAX) break;
             }
-            if (ok > 0) list = fillMissing(Examples.select(all, src, expected, Examples.MAX), src);
+            List<Examples.Example> chosen = ok > 0 ? Examples.select(all, src, expected, Examples.MAX) : null;
+            // nothing found while a level did not answer: not "no examples", but the failure (try again)
+            if (chosen != null && chosen.isEmpty() && failed) chosen = null;
+            if (chosen != null) list = fillMissing(chosen, src);
             else offline = last instanceof java.net.UnknownHostException || last instanceof java.net.ConnectException;
             final List<Examples.Example> res = list;
             final boolean off = offline;
+            // kept only when complete: all levels answered, or enough sentences anyway
+            final boolean keep = res != null && (!failed || res.size() >= Examples.MAX);
             act.runOnUiThread(() -> {
                 if (act.isFinishing() || act.isDestroyed() || !sheet.isShowing() || !key.equals(sheet.token)) return;
                 if (res == null) {
@@ -196,7 +206,7 @@ final class DetailSheets {
                             act.getString(R.string.retry), v -> loadExamples(sheet, word, src, expected));
                     return;
                 }
-                cache.put(key, res);
+                if (keep) cache.put(key, res);
                 renderExamples(sheet, word, src, res);
             });
         }, "examples").start();
@@ -706,6 +716,7 @@ final class DetailSheets {
         new Thread(() -> {
             List<Examples.Candidate> all = new ArrayList<>();
             int ok = 0;
+            boolean failed = false;
             IOException last = null;
             for (String f : Examples.FILTERS) {
                 try {
@@ -713,6 +724,7 @@ final class DetailSheets {
                     ok++;
                 } catch (IOException e) {
                     last = e;
+                    failed = true;
                     if (e instanceof java.net.UnknownHostException) break;
                 }
                 // only sentences that really show this tense
@@ -729,8 +741,13 @@ final class DetailSheets {
                 all.removeIf(x -> !Examples.showsTense(x.example.text, t.forms, others, imperative, ord));
                 if (Examples.select(all, c.lang, null, 4).size() >= 4) break;
             }
-            final List<Examples.Example> res = ok > 0 ? fillMissing(Examples.select(all, c.lang, null, 4), c.lang) : null;
+            List<Examples.Example> chosen = ok > 0 ? Examples.select(all, c.lang, null, 4) : null;
+            // nothing found while a search did not answer: the failure (try again), not "no examples"
+            if (chosen != null && chosen.isEmpty() && failed) chosen = null;
+            final List<Examples.Example> res = chosen != null ? fillMissing(chosen, c.lang) : null;
             final boolean off = last instanceof java.net.UnknownHostException || last instanceof java.net.ConnectException;
+            // kept only when complete: every search answered, or enough sentences anyway
+            final boolean keep = res != null && (!failed || res.size() >= 4);
             act.runOnUiThread(() -> {
                 if (act.isFinishing() || act.isDestroyed() || !sheet.isShowing() || !key.equals(sheet.token)) return;
                 if (res == null) {
@@ -741,7 +758,7 @@ final class DetailSheets {
                             });
                     return;
                 }
-                cache.put(key, res);
+                if (keep) cache.put(key, res);
                 renderExamples(sheet, bold, c.lang, res, R.string.tense_examples_none);
             });
         }, "tense-examples").start();

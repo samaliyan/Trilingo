@@ -38,6 +38,8 @@ final class Meaning {
     String image = "", imageCaption = "", imageSource = "";
     /** A search for the picture failed (no answer): this meaning is not kept, so the next look tries again. */
     boolean incomplete;
+    /** When this meaning was loaded (ms; 0: not set): a Pixabay picture's address works for 24 hours only. */
+    long loadedAt;
     /**
      * When the meaning is not the word's own entry, what it is instead ("Meaning of Assistentin", "From
      * Wikipedia", "The words of this sentence"); "" for the word's own meaning. Kind: one of NOTE_*.
@@ -56,6 +58,13 @@ final class Meaning {
         return senses.isEmpty();
     }
 
+    /** A Pixabay picture address is valid for 24 hours: a meaning kept longer than 20 hours is loaded again. */
+    static final long PIXABAY_TTL = 20L * 60 * 60 * 1000;
+
+    boolean expired(long now) {
+        return StockPhotos.SOURCE.equals(imageSource) && loadedAt > 0 && now - loadedAt > PIXABAY_TTL;
+    }
+
     /** Senses grouped by word type, in their order. */
     Map<String, List<Sense>> byPos() {
         Map<String, List<Sense>> m = new LinkedHashMap<>();
@@ -65,7 +74,13 @@ final class Meaning {
 
     // ------------------------------------------------------------------ URLs
 
-    static final String UA = "Trilingo/1.6 (https://github.com/samaliyan/Trilingo)";
+    /** The User-Agent of the app's requests; the app sets its version at start ({@link #setVersion}). */
+    static volatile String UA = "Trilingo (https://github.com/samaliyan/Trilingo)";
+
+    static void setVersion(String versionName) {
+        if (versionName != null && !versionName.trim().isEmpty())
+            UA = "Trilingo/" + versionName.trim() + " (https://github.com/samaliyan/Trilingo)";
+    }
 
     static String dictionaryUrl(String word) {
         return "https://api.dictionaryapi.dev/api/v2/entries/en/" + enc(word.toLowerCase(Locale.ROOT));
@@ -180,17 +195,28 @@ final class Meaning {
 
     // ------------------------------------------------------------------ Wiktionary (wikitext)
 
-    /** The wikitext inside a Wiktionary "parse" answer, or "" (page missing). */
+    /**
+     * The wikitext inside a Wiktionary "parse" answer, or "" (page missing). Any other error the API answers
+     * with (maxlag, ratelimited, readonly, internal_api_error_…) is a failure, not "no entry": it throws, so
+     * the empty meaning is not kept as if the word had none.
+     */
     @SuppressWarnings("unchecked")
-    static String wikitext(String body) {
+    static String wikitext(String body) throws java.io.IOException {
+        Object o;
         try {
-            Object o = Json.parse(body);
-            if (!(o instanceof Map)) return "";
-            Object p = ((Map<String, Object>) o).get("parse");
-            return p instanceof Map ? s((Map<String, Object>) p, "wikitext") : "";
+            o = Json.parse(body);
         } catch (RuntimeException e) {
             return "";
         }
+        if (!(o instanceof Map)) return "";
+        Object err = ((Map<String, Object>) o).get("error");
+        if (err instanceof Map) {
+            String code = s((Map<String, Object>) err, "code");
+            if (code.equals("missingtitle") || code.equals("invalidtitle") || code.equals("pagecannotexist")) return "";
+            throw new java.io.IOException("wiki error: " + code);
+        }
+        Object p = ((Map<String, Object>) o).get("parse");
+        return p instanceof Map ? s((Map<String, Object>) p, "wikitext") : "";
     }
 
     private static final Pattern LINK = Pattern.compile("\\[\\[([^\\]|]*)(?:\\|([^\\]]*))?\\]\\]");

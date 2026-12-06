@@ -18,6 +18,16 @@ final class MeaningSource {
 
     private MeaningSource() { }
 
+    /**
+     * A failed request that may answer next time (no internet, a timeout, too many requests, a server error),
+     * not one refused for good (400 bad or missing key, 403, 404…): only those keep a meaning from being kept.
+     */
+    static boolean temporary(IOException e) {
+        String msg = e.getMessage();
+        if (msg != null && msg.matches("HTTP 4\\d\\d")) return msg.equals("HTTP 429") || msg.equals("HTTP 408");
+        return true;
+    }
+
     /** The word whose meaning is shown: the typed word, if it is one word or a short phrase. */
     static String word(Lookup l) {
         String q = Text.clean(l.query);
@@ -148,12 +158,12 @@ final class MeaningSource {
             // Wikipedia explains names and things (Berlin, EU, Kühlschrank), not phrases (how are you)
             if (m.isEmpty() && !Resolver.NUMBER.equals(l.service) && (!w.contains(" ") || Character.isUpperCase(w.charAt(0)))
                     && !action(l, w))
-                wikipedia(m, l.source, w, net);
+                wikipedia(m, l.source, w, net, err);
         }
         if (m.isEmpty() && Resolver.NUMBER.equals(l.service)) number(m, l);
         if (l.source == Lang.EN) mainKindFirst(m, l);
         // a sentence (or a word with no entry of its own): the meanings of its words, in its own language
-        if (m.isEmpty() && r != null) words(m, l, net, german, enWords, r);
+        if (m.isEmpty() && r != null) words(m, l, net, german, enWords, r, err);
         // never the meaning of a translation: the meaning section is only in the word's own language
         if (w != null) picture(m, l, net, german, r);
         if (err[0] != null) {
@@ -165,7 +175,7 @@ final class MeaningSource {
 
     /** "Hund: Haustier, das …" for up to 5 words of the text, each from its own language's dictionary. */
     private static void words(Meaning m, Lookup l, Fetch net, java.util.function.UnaryOperator<String> german,
-                              Words enWords, Resolver r) {
+                              Words enWords, Resolver r, IOException[] err) {
         int found = 0;
         List<String> words = new ArrayList<>();
         for (String[] g : r.glossary(l.query, l.source, 8)) words.add(g[0]);
@@ -183,7 +193,10 @@ final class MeaningSource {
                 if (x.senses.isEmpty()) continue;
                 m.senses.add(new Meaning.Sense("", g[0] + ": " + x.senses.get(0).text, ""));
                 found++;
-            } catch (IOException | RuntimeException e) {
+            } catch (IOException e) {
+                // the next word; the failure is noted (offline: "nothing found" would be wrong, and kept)
+                if (err[0] == null) err[0] = e;
+            } catch (RuntimeException e) {
                 // the next word
             }
         }
@@ -248,7 +261,7 @@ final class MeaningSource {
     }
 
     /** The first sentences of the Wikipedia article in the word's language (and its picture). */
-    private static void wikipedia(Meaning m, Lang lang, String w, Fetch net) {
+    private static void wikipedia(Meaning m, Lang lang, String w, Fetch net, IOException[] err) {
         String title = lang == Lang.FA ? w : Character.toUpperCase(w.charAt(0)) + w.substring(1);
         try {
             String body = net.get(Meaning.wikipediaUrl(lang.code, title));
@@ -263,7 +276,10 @@ final class MeaningSource {
                     m.imageSource = "Wikipedia";
                 }
             }
-        } catch (IOException | RuntimeException e) {
+        } catch (IOException e) {
+            // no answer (busy, offline): not "no article" — noted, so the meaning is not kept without it
+            if (temporary(e) && err[0] == null) err[0] = e;
+        } catch (RuntimeException e) {
             // no article
         }
     }
@@ -335,7 +351,7 @@ final class MeaningSource {
                 for (String p : PREFIXES) {
                     String base = de.startsWith(p) ? de.substring(p.length()) : "";
                     if (base.length() >= 4 && isGermanInfinitive(base)) {
-                        take(m, germanPage(base, net), base);
+                        take(m, germanPage(m, base, net), base);
                         if (!m.image.isEmpty()) break;
                     }
                 }
@@ -370,7 +386,8 @@ final class MeaningSource {
             try {
                 url = StockPhotos.best(net.get(StockPhotos.searchUrl((Lang) t[0], (String) t[1])), (String) t[1], tags);
             } catch (IOException e) {
-                m.incomplete = true;
+                // busy or offline: tried again later; refused for good (bad key, 403): no picture
+                if (temporary(e)) m.incomplete = true;
                 continue;
             } catch (RuntimeException e) {
                 continue;
@@ -424,21 +441,21 @@ final class MeaningSource {
             try {
                 if (wikipediaPicture(m, t[0], t[1], net)) return;
             } catch (RuntimeException e) {
-                return;
+                continue;
             }
         }
         // then the picture of the German translation's Wiktionary page (its first meaning: for an English
         // word the Wikipedia article above is more often the meaning meant — Bank as a bank, not a bench)
-        if (m.image.isEmpty() && de != null && l.source != Lang.DE) take(m, germanPage(de, net), "");
+        if (m.image.isEmpty() && de != null && l.source != Lang.DE) take(m, germanPage(m, de, net), "");
         if (!m.image.isEmpty()) return;
         // an activity (Couchsurfen: …Surfen): the last part's picture shows another thing (a wave)
         if (split != null && isGermanInfinitive(split.parts.get(split.parts.size() - 1).base.toLowerCase(Locale.ROOT))) split = null;
         if (split != null) {
             String last = split.parts.get(split.parts.size() - 1).base;
-            take(m, germanPage(last, net), last);
+            take(m, germanPage(m, last, net), last);
             if (m.image.isEmpty() && !split.male.isEmpty()) {
                 String male = last.substring(0, last.length() - 2);
-                take(m, germanPage(male, net), male);
+                take(m, germanPage(m, male, net), male);
             }
             if (m.image.isEmpty() && en != null && en.contains(" ")) {                   // "marketing assistant" → Assistant
                 String head = en.substring(en.lastIndexOf(' ') + 1);
@@ -452,7 +469,7 @@ final class MeaningSource {
                 forms.add(part);
                 if (i == split.parts.size() - 1 && !split.male.isEmpty()) forms.add(part.substring(0, part.length() - 2));
                 for (String f : forms) {
-                    if (i < split.parts.size() - 1) take(m, germanPage(f, net), f);
+                    if (i < split.parts.size() - 1) take(m, germanPage(m, f, net), f);
                     if (m.image.isEmpty()) wikipediaPicture(m, "de", Compounds.capital(f), net);
                     String[] tr = r.compounds.translate(f);
                     String e = tr == null ? "" : tr[0].replaceFirst("^(to|a|an|the) ", "");
@@ -525,7 +542,7 @@ final class MeaningSource {
                 try {
                     body = net.get(Pictograms.searchUrl(c.lang, c.word));
                 } catch (IOException e) {
-                    m.incomplete = true;
+                    if (temporary(e)) m.incomplete = true;
                     continue;
                 }
                 for (int id : Pictograms.ids(body, c.word, kind)) {
@@ -545,7 +562,7 @@ final class MeaningSource {
                 try {
                     body = net.get(Pictograms.searchUrl(l.source, t));
                 } catch (IOException e) {
-                    m.incomplete = true;
+                    if (temporary(e)) m.incomplete = true;
                     continue;
                 }
                 int id = Pictograms.best(body, t, kind, hint, null, allowed, score);
@@ -572,14 +589,22 @@ final class MeaningSource {
             m.imageSource = "Wikipedia";
             return true;
         } catch (IOException e) {
+            // no answer is not "no picture": the meaning is not kept, so the next look tries again
+            if (temporary(e)) m.incomplete = true;
+            return false;
+        } catch (RuntimeException e) {
             return false;
         }
     }
 
-    private static Meaning germanPage(String page, Fetch net) {
+    /** A German Wiktionary page for its picture; null when there is none or it did not answer (then {@code m} is incomplete). */
+    private static Meaning germanPage(Meaning m, String page, Fetch net) {
         try {
             return Meaning.parseGerman(Meaning.wikitext(net.get(Meaning.wiktionaryUrl("de", page))), page);
-        } catch (IOException | RuntimeException e) {
+        } catch (IOException e) {
+            if (temporary(e)) m.incomplete = true;
+            return null;
+        } catch (RuntimeException e) {
             return null;
         }
     }

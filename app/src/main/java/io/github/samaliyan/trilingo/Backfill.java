@@ -48,6 +48,8 @@ final class Backfill {
             Engine engine = new Engine(Engine.NET);
             boolean more = false;
             int i = 0;
+            // words that failed for now (too many requests, no answer in time): asked for again in a later run
+            List<String> retry = new ArrayList<>();
             try {
                 int failures = 0;
                 for (; i < todo.size(); i++) {
@@ -59,6 +61,8 @@ final class Backfill {
                     } catch (Engine.Failure e) {
                         // no internet, or the services refuse (too many requests): the next start tries again
                         if (e.offline || ++failures >= 3) break;
+                        // a word the services have nothing for stays tried; one that failed for now does not
+                        if (!e.emptyAnswer()) retry.add(c.key());
                         continue;
                     }
                     if (MainActivity.echoes(l)) continue;
@@ -75,6 +79,7 @@ final class Backfill {
                 synchronized (Backfill.class) {
                     // stopped early (no internet, refused): the words not answered are asked for again later
                     for (int k = i; k < todo.size(); k++) tried.remove(todo.get(k).key());
+                    tried.removeAll(retry);
                     running = false;
                     more = again;
                     again = false;

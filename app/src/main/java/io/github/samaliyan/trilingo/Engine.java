@@ -34,6 +34,23 @@ final class Engine {
             super(offline ? "offline" : "service", cause);
             this.offline = offline;
         }
+
+        /**
+         * A service answered, with nothing for the text ("empty answer": a name, a typo): asking again gives
+         * the same. Not a failure that may pass (no internet, too many requests, a timeout).
+         */
+        boolean emptyAnswer() {
+            if (offline) return false;
+            if (isEmptyAnswer(getCause())) return true;
+            for (Throwable s : getSuppressed()) if (isEmptyAnswer(s)) return true;
+            return false;
+        }
+
+        private static boolean isEmptyAnswer(Throwable e) {
+            for (int guard = 0; e != null && guard < 8; guard++, e = e.getCause())
+                if ("empty answer".equals(e.getMessage())) return true;
+            return false;
+        }
     }
 
     static final int TIMEOUT = 9000;
@@ -82,7 +99,9 @@ final class Engine {
         try {
             return service == Services.MYMEMORY ? google(q, forced, now, end) : myMemory(q, forced, now, end);
         } catch (IOException e) {
-            throw new Failure(isOffline(first) && isOffline(e), first);
+            Failure f = new Failure(isOffline(first) && isOffline(e), first);
+            f.addSuppressed(e);                 // the second service's reason too (see Failure.emptyAnswer)
+            throw f;
         }
     }
 

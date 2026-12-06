@@ -54,6 +54,7 @@ public final class ResolveTest {
         typoPicture();
         stockPicture();
         topics();
+        failedSources();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -204,6 +205,107 @@ public final class ResolveTest {
                 if (pairs[i].startsWith("$") ? url.endsWith(pairs[i].substring(1)) : url.contains(pairs[i])) return pairs[i + 1];
             return "";
         };
+    }
+
+    /** Like {@link #fake}, but every address containing {@code part} fails with {@code msg} ("HTTP 503"). */
+    static MeaningSource.Fetch failing(String part, String msg, MeaningSource.Fetch other) {
+        return url -> {
+            if (url.contains(part)) throw new IOException(msg);
+            return other.get(url);
+        };
+    }
+
+    /** True when loading throws (nothing to show and a source did not answer: the screen offers to try again). */
+    static boolean loadFails(Lookup l, MeaningSource.Fetch net) {
+        try {
+            MeaningSource.load(l, net, r);
+            return false;
+        } catch (IOException e) {
+            return true;
+        }
+    }
+
+    /**
+     * A source that did not answer (busy, offline, a Wiktionary error answer) is not "no entry": the empty
+     * meaning is not kept. A source that refuses for good (a bad Pixabay key) is "no picture".
+     */
+    static void failedSources() throws IOException {
+        // Wiktionary answers an error with HTTP 200: only a missing page means "no entry"
+        eq("", Meaning.wikitext("{\"error\":{\"code\":\"missingtitle\",\"info\":\"The page you specified doesn't exist.\"}}"),
+                "missing page: no entry");
+        eq("", Meaning.wikitext("{\"error\":{\"code\":\"invalidtitle\"}}"), "invalid title: no entry");
+        eq("x", Meaning.wikitext("{\"parse\":{\"title\":\"X\",\"wikitext\":\"x\"}}"), "a page's wikitext");
+        eq("", Meaning.wikitext("not json"), "not an answer: empty");
+        for (String code : new String[]{"maxlag", "ratelimited", "readonly", "internal_api_error_DBQueryError"}) {
+            boolean thrown = false;
+            try {
+                Meaning.wikitext("{\"error\":{\"code\":\"" + code + "\"}}");
+            } catch (IOException e) {
+                thrown = true;
+            }
+            ok(thrown, "wiki error " + code + " is a failure");
+        }
+        String maxlag = "{\"error\":{\"code\":\"maxlag\",\"info\":\"Waiting for a database server\"}}";
+        ok(loadFails(lookup("Hund", Lang.DE, "dog", "سگ"), fake("wiktionary", maxlag)),
+                "German word, Wiktionary busy: a failure, not \"no meaning\"");
+        ok(!loadFails(lookup("Xyzwort", Lang.DE, "go", "رفتن"),
+                fake("wiktionary", "{\"error\":{\"code\":\"missingtitle\"}}")), "missing page: no meaning, no failure");
+
+        // Wikipedia busy for a name: not "no explanation"
+        ok(loadFails(lookup("Berlin", Lang.EN, "Berlin", "برلین"), failing("wikipedia.org", "HTTP 503", fake())),
+                "Wikipedia busy: a failure");
+        ok(!loadFails(lookup("Berlin", Lang.EN, "Berlin", "برلین"), fake()), "no article (404): no failure");
+
+        // a sentence offline: not "No explanation found"
+        ok(loadFails(lookup("Ich habe einen Hund", Lang.DE, "I have a dog", "من یک سگ دارم"),
+                failing("https://", "timeout", fake())), "sentence offline: a failure");
+
+        // what counts as "try again later"
+        ok(MeaningSource.temporary(new IOException("HTTP 429")), "429 is for now");
+        ok(MeaningSource.temporary(new IOException("HTTP 503")), "503 is for now");
+        ok(MeaningSource.temporary(new java.net.SocketTimeoutException("timeout")), "a timeout is for now");
+        ok(!MeaningSource.temporary(new IOException("HTTP 400")), "400 (bad key) is for good");
+        ok(!MeaningSource.temporary(new IOException("HTTP 403")), "403 is for good");
+
+        // Pixabay refusing the key: no picture, and the meaning is kept; too many requests: tried again
+        Lookup fl = new Lookup("fleißig", Lang.DE, java.util.Arrays.asList(
+                new Lookup.Result(Lang.EN, "diligent", new ArrayList<>()),
+                new Lookup.Result(Lang.FA, "سخت‌کوش", new ArrayList<>())), "Google", 0);
+        StockPhotos.key = "k";
+        StockPhotos.unsplashKey = "";
+        Meaning m = new Meaning(Lang.DE, "fleißig");
+        MeaningSource.stockPhoto(m, fl, null, failing("pixabay.com", "HTTP 400", fake()));
+        ok(!m.incomplete && m.image.isEmpty(), "Pixabay 400: no picture, complete");
+        m = new Meaning(Lang.DE, "fleißig");
+        MeaningSource.stockPhoto(m, fl, null, failing("pixabay.com", "HTTP 429", fake()));
+        ok(m.incomplete, "Pixabay 429: tried again");
+        StockPhotos.key = "";
+
+        // a Pixabay picture's address lasts a day: a kept meaning with one expires after 20 hours
+        m = new Meaning(Lang.DE, "fleißig");
+        m.imageSource = StockPhotos.SOURCE;
+        m.loadedAt = 1_000_000L;
+        ok(!m.expired(1_000_000L + 19L * 3600 * 1000), "19 hours: still good");
+        ok(m.expired(1_000_000L + 21L * 3600 * 1000), "21 hours: loaded again");
+        m.imageSource = "Wikipedia";
+        ok(!m.expired(1_000_000L + 100L * 3600 * 1000), "a Wikimedia picture does not expire");
+
+        // the User-Agent names the app's version
+        String ua = Meaning.UA;
+        ok(ua.startsWith("Trilingo") && !ua.contains("1.6"), "default User-Agent without an old version: " + ua);
+        Meaning.setVersion("2.3");
+        eq("Trilingo/2.3 (https://github.com/samaliyan/Trilingo)", Meaning.UA, "User-Agent with the version");
+        Meaning.setVersion("");
+        eq("Trilingo/2.3 (https://github.com/samaliyan/Trilingo)", Meaning.UA, "no version: unchanged");
+        Meaning.UA = ua;
+
+        // the translation services: "nothing for this word" is for good, a refusal or timeout is not
+        ok(new Engine.Failure(false, new IOException("empty answer")).emptyAnswer(), "empty answer: for good");
+        Engine.Failure f = new Engine.Failure(false, new IOException("HTTP 429"));
+        ok(!f.emptyAnswer(), "429: for now");
+        f.addSuppressed(new IOException("empty answer"));
+        ok(f.emptyAnswer(), "the second service had nothing");
+        ok(!new Engine.Failure(true, new IOException("empty answer")).emptyAnswer(), "offline: for now");
     }
 
     static String drawing(int id, String keyword, String cats) {

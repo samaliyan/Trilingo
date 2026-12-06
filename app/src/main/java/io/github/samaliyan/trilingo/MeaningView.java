@@ -54,6 +54,11 @@ final class MeaningView {
         this.act = act;
         StockPhotos.key = act.getString(R.string.pixabay_key).trim();
         StockPhotos.unsplashKey = act.getString(R.string.unsplash_key).trim();
+        try {
+            Meaning.setVersion(act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionName);
+        } catch (Exception e) {
+            // the User-Agent without a version
+        }
         this.ui = ui;
         this.host = host;
         this.voice = voice;
@@ -85,6 +90,11 @@ final class MeaningView {
         shownPicture = pictureBox;
         shownMeaning = meaningBox;
         Meaning cached = CACHE.get(key(l));
+        // a Pixabay picture's address expires after a day: an old meaning with one is loaded again
+        if (cached != null && cached.expired(System.currentTimeMillis())) {
+            CACHE.remove(key(l));
+            cached = null;
+        }
         if (cached != null) {
             show(l, cached, pictureBox, meaningBox);
             return;
@@ -97,7 +107,10 @@ final class MeaningView {
         Net.run(() -> MeaningSource.load(l, Net::get, Lexicon.resolver()), (m, err) -> {
             loading.remove(k);
             // kept for this session, unless a picture search failed: then the next look tries again
-            if (m != null && !m.incomplete) CACHE.put(k, m);
+            if (m != null && !m.incomplete) {
+                m.loadedAt = System.currentTimeMillis();
+                CACHE.put(k, m);
+            }
             if (!k.equals(shownKey) || act.isDestroyed()) return;
             LinearLayout pb = shownPicture, mb = shownMeaning;
             if (m == null) {
@@ -123,7 +136,10 @@ final class MeaningView {
             if (!k.equals(shownKey) || act.isDestroyed()) return;
             Net.run(() -> MeaningSource.load(l, Net::get, Lexicon.resolver()), (m, err) -> {
                 if (m == null || m.image.isEmpty()) return;
-                if (!m.incomplete) CACHE.put(k, m);
+                if (!m.incomplete) {
+                    m.loadedAt = System.currentTimeMillis();
+                    CACHE.put(k, m);
+                }
                 if (!k.equals(shownKey) || act.isDestroyed()) return;
                 show(l, m, shownPicture, shownMeaning);
             });
@@ -252,7 +268,8 @@ final class MeaningView {
             android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
             g.setColor(c);
             g.setCornerRadius(ui.dp(16));
-            g.setStroke(ui.dp(1), ui.line);
+            // a clear edge: black or dark blue on the dark theme's card would vanish
+            g.setStroke(ui.dp(2), ui.sub);
             swatch.setBackground(g);
             card.addView(swatch, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(120)));
             TextView name = ui.text(15, ui.text, Ui.MEDIUM);
@@ -265,6 +282,7 @@ final class MeaningView {
             int start = lang == Lang.FA ? 5 : 0;
             LinearLayout row = new LinearLayout(act);
             row.setGravity(Gravity.CENTER);
+            row.setLayoutDirection(direction(lang));
             for (int i = 0; i < ws.size(); i++) {
                 Topics.Word w = ws.get((start + i) % ws.size());
                 row.addView(dayBox(shortName(w.bare(lang), lang, lang == Lang.DE ? 2 : 3), w == h.word),
@@ -279,6 +297,7 @@ final class MeaningView {
         } else if (h.topic.kind == Topics.Kind.MONTH) {
             for (int r = 0; r * 4 < ws.size(); r++) {
                 LinearLayout row = new LinearLayout(act);
+                row.setLayoutDirection(direction(lang));
                 for (int i = r * 4; i < Math.min(ws.size(), r * 4 + 4); i++) {
                     Topics.Word w = ws.get(i);
                     row.addView(dayBox(shortName(w.bare(lang), lang, 3), w == h.word), weighted(i % 4 == 0 ? 0 : 6));
@@ -295,9 +314,15 @@ final class MeaningView {
         box.addView(card, lp);
     }
 
-    private LinearLayout.LayoutParams weighted(int leftDp) {
+    /** A Persian week or year reads from right to left (شنبه on the right); the others from left to right. */
+    private static int direction(Lang lang) {
+        return lang == Lang.FA ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR;
+    }
+
+    private LinearLayout.LayoutParams weighted(int startDp) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
-        p.leftMargin = ui.dp(leftDp);
+        // the gap before each box but the first, on the side the row starts from (right in Persian)
+        p.setMarginStart(ui.dp(startDp));
         return p;
     }
 
