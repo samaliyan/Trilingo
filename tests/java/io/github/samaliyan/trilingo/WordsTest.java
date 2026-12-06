@@ -101,6 +101,11 @@ public final class WordsTest {
         for (String w : new String[]{"organise", "realise", "centre", "colour", "travelling", "cancelled", "theatre", "favourite"})
             ok(Spelling.known(en, w) && Spelling.suggest(en, w, 3).isEmpty(), "British spelling is known: " + w);
         ok(!Spelling.known(en, "recieve"), "a typo is still a typo");
+        for (String w : new String[]{"licence", "defence", "litres", "kilometre", "manoeuvre", "catalogue", "programme"})
+            ok(Spelling.known(en, w), "British spelling is known: " + w);
+        // typos that only look like British -re / -ence spellings still get a suggestion
+        for (String w : new String[]{"ovre", "nevre", "othre", "watre", "numbre", "lettre", "sence", "dence"})
+            ok(!Spelling.known(en, w), "a typo, not British: " + w);
         eq(null, Umlauts.fix("house", de, en), "english word unchanged");
         eq(null, Umlauts.fix("müde", de, en), "already with umlaut");
         eq(null, Umlauts.fix("خانه", de, en), "persian unchanged");

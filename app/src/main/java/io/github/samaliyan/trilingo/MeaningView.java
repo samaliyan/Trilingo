@@ -282,9 +282,11 @@ final class MeaningView {
             int start = lang == Lang.FA ? 5 : 0;
             LinearLayout row = new LinearLayout(act);
             row.setGravity(Gravity.CENTER);
-            row.setLayoutDirection(direction(lang));
-            for (int i = 0; i < ws.size(); i++) {
-                Topics.Word w = ws.get((start + i) % ws.size());
+            int n = ws.size();
+            for (int i = 0; i < n; i++) {
+                // added left to right: in Persian the first day (شنبه) is the rightmost box
+                int k = lang == Lang.FA ? n - 1 - i : i;
+                Topics.Word w = ws.get((start + k) % n);
                 row.addView(dayBox(shortName(w.bare(lang), lang, lang == Lang.DE ? 2 : 3), w == h.word),
                         weighted(i == 0 ? 0 : 4));
             }
@@ -297,10 +299,11 @@ final class MeaningView {
         } else if (h.topic.kind == Topics.Kind.MONTH) {
             for (int r = 0; r * 4 < ws.size(); r++) {
                 LinearLayout row = new LinearLayout(act);
-                row.setLayoutDirection(direction(lang));
-                for (int i = r * 4; i < Math.min(ws.size(), r * 4 + 4); i++) {
-                    Topics.Word w = ws.get(i);
-                    row.addView(dayBox(shortName(w.bare(lang), lang, 3), w == h.word), weighted(i % 4 == 0 ? 0 : 6));
+                int from = r * 4, to = Math.min(ws.size(), r * 4 + 4);
+                for (int i = from; i < to; i++) {
+                    // added left to right: in Persian a row of months reads from the right
+                    Topics.Word w = ws.get(lang == Lang.FA ? to - 1 - (i - from) : i);
+                    row.addView(dayBox(shortName(w.bare(lang), lang, 3), w == h.word), weighted(i == from ? 0 : 6));
                 }
                 LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(46));
                 if (r > 0) rp.topMargin = ui.dp(6);
@@ -314,15 +317,10 @@ final class MeaningView {
         box.addView(card, lp);
     }
 
-    /** A Persian week or year reads from right to left (شنبه on the right); the others from left to right. */
-    private static int direction(Lang lang) {
-        return lang == Lang.FA ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR;
-    }
-
     private LinearLayout.LayoutParams weighted(int startDp) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
-        // the gap before each box but the first, on the side the row starts from (right in Persian)
-        p.setMarginStart(ui.dp(startDp));
+        // the gap left of each box but the leftmost (the app is left to right: supportsRtl is off)
+        p.leftMargin = ui.dp(startDp);
         return p;
     }
 

@@ -90,19 +90,38 @@ final class PersianVerbs {
         if (r == null) r = fromPresent(s, true, known);                       // دارم، باشم (no می)
         if (r == null && s.startsWith("ن") && s.length() > 2) {               // نرفتم، نخور، نروید
             r = fromPast(s.substring(1), known);
-            if (r == null) r = fromPresent(s.substring(1), false, known);
-            if (r == null && s.startsWith("نیا")) r = fromPresent("آ" + s.substring(3), false, known);
-            if (r == null && s.startsWith("نی")) r = fromPresent("ا" + s.substring(2), false, known);
+            if (r == null) r = fromPrefixed(s.substring(1), known);
+            if (r == null && s.startsWith("نیا")) r = fromPrefixed("آ" + s.substring(3), known);
+            if (r == null && s.startsWith("نی")) r = fromPrefixed("ا" + s.substring(2), known);
         }
         if (r == null && s.startsWith("ب") && s.length() > 2) {               // بروید، بخور، بیاور، بینداز
-            r = fromPresent(s.substring(1), false, known);
-            if (r == null && s.startsWith("بیا")) r = fromPresent("آ" + s.substring(3), false, known);
-            if (r == null && s.startsWith("بی")) r = fromPresent("ا" + s.substring(2), false, known);
+            r = fromPrefixed(s.substring(1), known);
+            if (r == null && s.startsWith("بیا")) r = fromPrefixed("آ" + s.substring(3), known);
+            if (r == null && s.startsWith("بی")) r = fromPrefixed("ا" + s.substring(2), known);
         }
         return r;
     }
 
     private static final String[] ENDINGS = {"یم", "ید", "ند", "م", "ی", "د", ""};
+
+    /** Literary verbs whose stems are mostly other words today (خواب is خوابیدن, ره a way, نه no). */
+    private static final java.util.Set<String> LITERARY = new java.util.HashSet<>(java.util.Arrays.asList(
+            "خفتن", "رستن", "نهادن"));
+    /** Verbs whose bare ب-/ن- form is rather a noun (بدم، بنام، بره، بتن). */
+    private static final java.util.Set<String> NOUN_LIKE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "دمیدن", "نامیدن", "رهیدن", "چریدن", "تنیدن"));
+
+    /**
+     * The present stem after ب- or ن- (بخور، نروید). Without a personal ending (an imperative) only common verbs,
+     * so that nouns such as ننه, بنام, بدم, نره are not taken for a verb.
+     */
+    private static String fromPrefixed(String s, java.util.function.Predicate<String> known) {
+        return fromPresent(s, false, known, true);
+    }
+
+    private static String fromPresent(String s, boolean noMi, java.util.function.Predicate<String> known) {
+        return fromPresent(s, noMi, known, false);
+    }
 
     private static boolean endsIn(String rest) {
         for (String e : ENDINGS) if (rest.equals(e)) return true;
@@ -128,7 +147,8 @@ final class PersianVerbs {
      * A present stem with a personal ending (روم, خرم; بخور without its ب). {@code noMi}: only the verbs whose
      * present goes without می (دارم، باشم), so that other words are not taken for a verb.
      */
-    private static String fromPresent(String s, boolean noMi, java.util.function.Predicate<String> known) {
+    private static String fromPresent(String s, boolean noMi, java.util.function.Predicate<String> known,
+                                      boolean prefixed) {
         for (String end : ENDINGS) {
             if (!s.endsWith(end) || s.length() - end.length() < 1) continue;
             String stem = s.substring(0, s.length() - end.length());
@@ -138,8 +158,23 @@ final class PersianVerbs {
                 if (stem.equals("باش")) return "بودن";
                 continue;
             }
-            for (String[] e : TABLE.values()) if (e[1].equals(stem) || e.length > 2 && e[2].equals(stem)) return e[0];
-            if (stem.length() >= 2 && regular(stem + "یدن", known)) return stem + "یدن";
+            String inf = null, literary = null;
+            for (String[] e : TABLE.values()) {
+                if (!e[1].equals(stem) && !(e.length > 2 && e[2].equals(stem))) continue;
+                if (!LITERARY.contains(e[0])) {
+                    inf = e[0];
+                    break;
+                }
+                literary = e[0];
+            }
+            // the regular verb before a literary one: خواب → خوابیدن, not خفتن
+            if (inf == null && stem.length() >= 2 && regular(stem + "یدن", known)) inf = stem + "یدن";
+            if (inf == null) inf = literary;
+            if (inf == null) continue;
+            // a bare ب-/ن- stem (an imperative): only common verbs, not ننه (نهادن), بدم (دمیدن), بنام (نامیدن)
+            if (prefixed && end.isEmpty() && (LITERARY.contains(inf) || NOUN_LIKE.contains(inf)
+                    || !TABLE.containsKey(inf) && !REGULAR.contains(inf))) continue;
+            return inf;
         }
         return null;
     }

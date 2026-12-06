@@ -57,7 +57,8 @@ final class GermanVerbs {
             "schlafen|schläfst|schläft|schlief|geschlafen|h", "schlagen|schlägst|schlägt|schlug|geschlagen|h",
             "schleichen|||schlich|geschlichen|s", "schließen|||schloss|geschlossen|h",
             "schmeißen|||schmiss|geschmissen|h", "schmelzen|schmilzt|schmilzt|schmolz|geschmolzen|s",
-            "schneiden|||schnitt|geschnitten|h", "schreiben|||schrieb|geschrieben|h",
+            "schneiden|||schnitt|geschnitten|h", "schreiben|||schrieb|geschrieben|h", "schreiten|||schritt|geschritten|s",
+            "scheiden|||schied|geschieden|h", "winden|||wand|gewunden|h",
             "schreien|||schrie|geschrien|h", "schweigen|||schwieg|geschwiegen|h",
             "schwimmen|||schwamm|geschwommen|s", "schwören|||schwor|geschworen|h",
             "sehen|siehst|sieht|sah|gesehen|h", "sein|||war|gewesen|s", "singen|||sang|gesungen|h",
@@ -113,20 +114,24 @@ final class GermanVerbs {
             "nieder", "weiter", "wieder", "kennen", "durch", "unter", "statt", "fern", "fest", "fort", "teil", "über",
             "voll", "auf", "aus", "bei", "ein", "her", "hin", "los", "mit", "nach", "vor", "weg", "ab", "an", "um", "zu"};
     private static final String[] INSEPARABLE = {"hinter", "wider", "miss", "zer", "emp", "ent", "ver", "be", "er", "ge"};
-    /** Prefixes that are separable in some verbs (umziehen, wiederkommen) and inseparable in others. */
+    /** Prefixes that are separable in some verbs (umziehen, unterbringen) and inseparable in others. */
     private static final String[] BOTH = {"wieder", "durch", "unter", "über", "voll", "um"};
-    /** Verbs with one of those prefixes that do not separate it (übersetzen → übersetzt, wiederholen → wiederholt). */
+    /** Of those, the ones mostly inseparable (übersetzen, unterschreiben): separable only in SEPARABLE_VERBS. */
+    private static final Set<String> MOSTLY_INSEPARABLE = new HashSet<>(Arrays.asList("über", "unter"));
+    /** über-/unter- verbs that do separate the prefix (das Wasser kocht über, ich bringe ihn unter). */
+    private static final Set<String> SEPARABLE_VERBS = new HashSet<>(Arrays.asList(
+            "überkochen", "überlaufen", "übersiedeln", "unterbringen", "untergehen", "unterkommen", "untertauchen"));
+    /** durch-/um-/wieder-/voll- verbs that do not separate it (durchsuchen → durchsucht, wiederholen → wiederholt). */
     private static final Set<String> INSEPARABLE_VERBS = new HashSet<>(Arrays.asList(
-            "übersetzen", "übernachten", "überweisen", "überraschen", "überlegen", "übernehmen", "überholen",
-            "überzeugen", "übertreiben", "überprüfen", "überqueren", "überleben", "übertragen", "überfallen",
-            "überreden", "überwachen", "überwinden", "übergeben", "übersehen", "überstehen", "überschreiten",
-            "überschätzen", "überfordern", "überarbeiten", "überblicken", "überdenken", "überlassen", "übermitteln",
-            "unterschreiben", "unterrichten", "unterhalten", "unterbrechen", "unterscheiden", "unterstützen",
-            "untersuchen", "unternehmen", "unterlassen", "unterdrücken", "unterschätzen", "unterstreichen",
-            "unterwerfen", "unterzeichnen", "unterbieten", "unterliegen", "unterlaufen", "untersagen",
             "durchsuchen", "durchqueren", "durchschauen", "durchdenken", "durchleben", "durchdringen",
             "umarmen", "umgeben", "umfassen", "umringen", "umrunden", "umzingeln", "umkreisen", "umschreiben",
             "wiederholen", "vollenden", "vollziehen", "vollbringen"));
+
+    /** True if this verb keeps its prefix from {@link #BOTH} (übertreffen, durchsuchen; not umziehen, untergehen). */
+    private static boolean inseparable(String verb, String pre) {
+        if (MOSTLY_INSEPARABLE.contains(pre)) return !SEPARABLE_VERBS.contains(verb);
+        return INSEPARABLE_VERBS.contains(verb);
+    }
 
     /** Common regular verbs that are often used with a separable prefix (aufmachen, einkaufen …). */
     private static final Set<String> COMMON_WEAK = new HashSet<>(Arrays.asList(
@@ -177,18 +182,18 @@ final class GermanVerbs {
         p.full = s;
         p.base = s;
         if (TABLE.containsKey(s)) return p;
-        if (INSEPARABLE_VERBS.contains(s)) {
-            for (String pre : BOTH) {
-                if (s.startsWith(pre)) {
-                    p.insep = pre;
-                    p.base = s.substring(pre.length());
-                    return p;
-                }
+        for (String pre : BOTH) {
+            if (s.length() > pre.length() + 2 && s.startsWith(pre) && inseparable(s, pre)
+                    && isInfinitive(s.substring(pre.length()))) {
+                p.insep = pre;
+                p.base = s.substring(pre.length());
+                return p;
             }
         }
         for (String pre : SEPARABLE) {
             if (s.length() > pre.length() + 2 && s.startsWith(pre)) {
                 String rest = s.substring(pre.length());
+                if (MOSTLY_INSEPARABLE.contains(pre) && !SEPARABLE_VERBS.contains(s)) continue;
                 if (TABLE.containsKey(rest) || COMMON_WEAK.contains(rest)) {
                     p.sep = pre;
                     p.base = rest;
@@ -406,7 +411,7 @@ final class GermanVerbs {
             if (!w.startsWith(pre) || w.length() <= pre.length() + 4) continue;
             String rest = w.substring(pre.length());
             String inf = rest.startsWith("ge") ? pp.get(rest) : null;
-            if (inf != null && !INSEPARABLE_VERBS.contains(pre + inf)) return pre + inf;
+            if (inf != null && !INSEPARABLE_VERBS.contains(pre + inf) && isInfinitive(pre + inf)) return pre + inf;
         }
         for (String[] group : new String[][]{INSEPARABLE, BOTH}) {
             for (String pre : group) {
@@ -415,11 +420,35 @@ final class GermanVerbs {
                 if (rest.startsWith("ge") || pre.equals("ge")) continue;
                 String inf = pp.get("ge" + rest);
                 if (inf == null) continue;
-                if (group == BOTH && !INSEPARABLE_VERBS.contains(pre + inf)) continue;
+                if (inf.startsWith("ge") && !participle(inf).startsWith("gege")) continue; // gelingen: miss|lungen
+                if (group == BOTH && !inseparable(pre + inf, pre)) continue;
+                if (!isInfinitive(pre + inf)) continue;                                // verwesen is not ver|sein
                 return pre + inf;
             }
         }
         return null;
+    }
+
+    /** Participles the rules get wrong: erwogen is from erwägen, not wiegen; hineingeraten from geraten. */
+    private static final Map<String, String> ODD_PARTICIPLES = new HashMap<>();
+    static {
+        ODD_PARTICIPLES.put("erwogen", "erwägen");
+        ODD_PARTICIPLES.put("bewogen", "bewegen");
+        ODD_PARTICIPLES.put("abgewogen", "abwägen");
+        ODD_PARTICIPLES.put("hineingeraten", "hineingeraten");
+        ODD_PARTICIPLES.put("misslungen", "misslingen");
+    }
+
+    /** True if the word is a prefix and a built-in verb (belegen, verlegen, widerlegen, hinterlegen, anfangen). */
+    private static boolean prefixedVerb(String w) {
+        for (String[] group : new String[][]{SEPARABLE, INSEPARABLE, BOTH}) {
+            for (String pre : group) {
+                if (!w.startsWith(pre) || w.length() < pre.length() + 4) continue;
+                String rest = w.substring(pre.length());
+                if (TABLE.containsKey(rest) || COMMON_WEAK.contains(rest)) return true;
+            }
+        }
+        return false;
     }
 
     /** True if the word is a form of a built-in irregular verb (habe, ging, gegessen …) or such an infinitive. */
@@ -439,6 +468,10 @@ final class GermanVerbs {
         if (w.contains(" ")) return null;
         String known = reverse().get(w);
         if (known != null) return known;
+        String odd = ODD_PARTICIPLES.get(w);
+        if (odd != null) return odd;
+        // a prefix and a known verb is an infinitive, not a participle (belegen is not beliegen)
+        if (isInfinitive(w) && prefixedVerb(w)) return w;
         String strong = strongParticiple(w);
         if (strong != null) return strong;
         if (isInfinitive(w)) return w;

@@ -80,6 +80,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** Source language chosen with the chips; null = automatic. */
     private Lang forced;
+    /**
+     * True when {@link #forced} was set for one word only (a saved word, a word of a text): the chip goes back
+     * to automatic as soon as the user types something else. A chip the user picked stays.
+     */
+    private boolean forcedOnce;
     /** Increases with every new text; answers for an older text are thrown away. Written on the screen thread. */
     private volatile int generation;
     private String lastQuery = "";
@@ -143,7 +148,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }, voice);
         // Builds the irregular-verb index once, off the screen thread, so the first result shows without delay.
         new Thread(() -> GermanVerbs.isKnownForm("habe"), "verbs").start();
-        if (saved != null) forced = Lang.of(saved.getString("forced"));
+        if (saved != null) {
+            forced = Lang.of(saved.getString("forced"));
+            forcedOnce = saved.getBoolean("forcedOnce");
+        }
 
         boolean hasText = incomingText(getIntent()) != null;
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
@@ -229,6 +237,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         if (forced != null) out.putString("forced", forced.code);
+        out.putBoolean("forcedOnce", forcedOnce);
         out.putBoolean("afterIntro", afterIntro);
     }
 
@@ -266,10 +275,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (text != null) {
             // a word of a known language (a saved word, a word of a text): looked up as that language
             Lang l = it.hasExtra(EXTRA_LANG) ? Lang.of(it.getStringExtra(EXTRA_LANG)) : null;
-            if (l != null) {
-                forced = l;
-                updateChips();
-            }
+            if (l != null) forceOnce(l);
             setInput(text);
             lookup(true);
             hideKeyboard();
@@ -280,6 +286,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         } else if ((it != null && ACTION_OPEN.equals(it.getAction())) || wantKeyboard) {
             // From the widget or the quick-settings tile: a clean field, ready to type.
             forced = null;
+            forcedOnce = false;
             updateChips();
             setInput("");
             showKeyboard();
@@ -391,6 +398,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             c.setFocusable(true);
             c.setContentDescription(getString(R.string.from_chip, labels[k]));
             c.setOnClickListener(v -> {
+                forcedOnce = false;
                 if (forced == l) return;
                 forced = l;
                 updateChips();
@@ -462,6 +470,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     private void onTextChanged() {
+        if (forcedOnce) {                         // the language was for the opened word only
+            forcedOnce = false;
+            forced = null;
+            updateChips();
+        }
         voiceAlternatives.clear();
         updateFieldButtons();
         updateSuggestions();
@@ -1228,11 +1241,23 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** Translates a word chosen in a panel, as {@code lang} (null: automatic) — "Hand" of a German group is German. */
     private void openWord(String word, Lang lang) {
-        forced = lang;
-        updateChips();
+        if (lang != null) forceOnce(lang);
+        else {
+            forced = null;
+            forcedOnce = false;
+            updateChips();
+        }
         setInput(word);
         lookup(true);
         hideKeyboard();
+    }
+
+    /** Looks up the next word as {@code l}; the chip goes back to automatic when the user types again. */
+    private void forceOnce(Lang l) {
+        if (forced == l && !forcedOnce) return;   // the user's own chip already says so: keep it
+        forced = l;
+        forcedOnce = true;
+        updateChips();
     }
 
     // DetailSheets.Host

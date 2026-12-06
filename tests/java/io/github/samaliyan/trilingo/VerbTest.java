@@ -214,6 +214,28 @@ public final class VerbTest {
         eq("überweisen", GermanVerbs.lemma("überwiesen"), "überweisen");
         eq("vergessen", GermanVerbs.lemma("vergessen"), "vergessen stays");
         eq("gehen", GermanVerbs.lemma("gehen"), "an infinitive stays");
+        // an infinitive with a prefix stays itself, it is not taken for a participle
+        for (String v : new String[]{"belegen", "verlegen", "zerlegen", "widerlegen", "hinterlegen", "verwesen"})
+            eq(v, GermanVerbs.lemma(v), v + " stays");
+        eq("misslingen", GermanVerbs.lemma("misslungen"), "misslungen → misslingen");
+        eq("erwägen", GermanVerbs.lemma("erwogen"), "erwogen → erwägen");
+        eq("bewegen", GermanVerbs.lemma("bewogen"), "bewogen → bewegen");
+        eq("hineingeraten", GermanVerbs.lemma("hineingeraten"), "hineingeraten stays");
+        eq("unterscheiden", GermanVerbs.lemma("unterschieden"), "unterschieden → unterscheiden");
+        eq("entscheiden", GermanVerbs.lemma("entschieden"), "entschieden → entscheiden");
+        // über-/unter- are inseparable unless listed; durch-/um- separable unless listed
+        c = Conjugation.of(Lang.DE, "übertreffen");
+        eq("übertreffe", c.tense("Present").form(0), "ich übertreffe");
+        eq("übertroffen", info(c, "Participle"), "übertroffen");
+        eq("überschritten", info(Conjugation.of(Lang.DE, "überschreiten"), "Participle"), "überschreiten: strong");
+        eq("überwand", Conjugation.of(Lang.DE, "überwinden").tense("Simple past").form(0), "überwand");
+        eq("unterschied", Conjugation.of(Lang.DE, "unterscheiden").tense("Simple past").form(0), "unterschied");
+        eq("bringe unter", Conjugation.of(Lang.DE, "unterbringen").tense("Present").form(0), "unterbringen: separable");
+        eq("gehe unter", Conjugation.of(Lang.DE, "untergehen").tense("Present").form(0), "untergehen: separable");
+        eq("durchsuche", Conjugation.of(Lang.DE, "durchsuchen").tense("Present").form(0), "durchsuchen: inseparable");
+        eq("umarme", Conjugation.of(Lang.DE, "umarmen").tense("Present").form(0), "umarmen: inseparable");
+        eq("ziehe um", Conjugation.of(Lang.DE, "umziehen").tense("Present").form(0), "umziehen: separable");
+        eq("hinterlasse", Conjugation.of(Lang.DE, "hinterlassen").tense("Present").form(0), "hinterlassen: inseparable");
     }
 
     // ------------------------------------------------------------------ English
@@ -294,8 +316,12 @@ public final class VerbTest {
                 {"نیستم", "بودن"}, {"بیاورید", "آوردن"}, {"رفته" + Z + "ام", "رفتن"}, {"می" + Z + "بازم", "باختن"},
                 {"دارم", "داشتن"}, {"می" + Z + "کنم", "کردن"}};
         for (String[] x : inf) eq(x[1], PersianVerbs.infinitiveOf(x[0]), x[0] + " → " + x[1]);
-        for (String w : new String[]{"کتاب", "خانه", "بزرگ", "نان", "بد", "بیست"})
+        for (String w : new String[]{"کتاب", "خانه", "بزرگ", "نان", "بد", "بیست", "ننه", "بنام", "بدم", "ندم", "نره", "بره"})
             eq(null, PersianVerbs.infinitiveOf(w), "not a verb: " + w);
+        eq("خوابیدن", PersianVerbs.infinitiveOf("بخواب"), "بخواب → خوابیدن, not the literary خفتن");
+        eq("خوابیدن", PersianVerbs.infinitiveOf("می" + Z + "خوابم"), "می‌خوابم → خوابیدن");
+        eq("خریدن", PersianVerbs.infinitiveOf("بخر"), "بخر → خریدن");
+        eq("رفتن", PersianVerbs.infinitiveOf("برو"), "برو → رفتن");
         eq("می" + Z + "درخشم", Conjugation.of(Lang.FA, "درخشیدن").tense("Present").form(0), "درخشیدن: در is no preverb here");
         eq("درمی" + Z + "یابم", Conjugation.of(Lang.FA, "دریافتن").tense("Present").form(0), "دریافتن: preverb در");
         eq("می" + Z + "بازم", Conjugation.of(Lang.FA, "باختن").tense("Present").form(0), "باختن: present stem باز");

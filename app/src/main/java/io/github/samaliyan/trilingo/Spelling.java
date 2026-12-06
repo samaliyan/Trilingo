@@ -57,9 +57,7 @@ final class Spelling {
                 {"is(e|ed|es|ing|er|ers|ation|ations)$", "iz$1"},       // organise, realised, organisation
                 {"ys(e|ed|es|ing)$", "yz$1"},                           // analyse
                 {"our(s|ed|ing|ite|ites|ful|able|er|ers|hood|hoods)?$", "or$1"}, // colour, favourite, neighbourhood
-                {"([^aeiou])re(s|d)?$", "$1er$2"},                      // centre, theatre, litres
                 {"([aeiou])ll(ed|ing|er|ers)$", "$1l$2"},               // travelling, cancelled, traveller
-                {"ence$", "ense"},                                      // licence, defence, offence
                 {"ogue(s)?$", "og$1"},                                  // catalogue, dialogue
                 {"amme(s)?$", "am$1"},                                  // programme
         };
@@ -67,8 +65,30 @@ final class Spelling {
             String us = low.replaceFirst(r[0], r[1]);
             if (!us.equals(low)) out.add(us);
         }
+        // -re and -ence only for the known British words: a general rule took typos (ovre, numbre, sence) for them
+        for (String suffix : new String[]{"", "s", "d"}) {
+            if (suffix.length() > 0 && !low.endsWith(suffix)) continue;
+            String stem = low.substring(0, low.length() - suffix.length());
+            if (BRITISH_RE.contains(stem)) {
+                String us = stem.replace("manoeu", "maneu");                   // manoeuvre → maneuver
+                out.add(us.substring(0, us.length() - 2) + "er" + suffix);
+            }
+            if (!suffix.equals("d") && BRITISH_ENCE.contains(stem))
+                out.add(stem.substring(0, stem.length() - 4) + "ense" + suffix);
+        }
         return out;
     }
+
+    /** British words in -re whose American spelling ends in -er (centre → center). */
+    private static final java.util.Set<String> BRITISH_RE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "centre", "epicentre", "theatre", "amphitheatre", "metre", "kilometre", "centimetre", "millimetre",
+            "litre", "millilitre", "fibre", "calibre", "sombre", "spectre", "meagre", "lustre", "manoeuvre",
+            "sabre", "sceptre", "mitre", "goitre", "louvre", "nitre", "saltpetre", "reconnoitre", "sepulchre",
+            "accoutre", "titre"));
+
+    /** British nouns in -ence whose American spelling ends in -ense (licence → license). */
+    private static final java.util.Set<String> BRITISH_ENCE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "licence", "defence", "offence", "pretence"));
 
     /** The best suggestion for one word, or null (known, too short, or nothing close). */
     static String best(Words w, String typed) {

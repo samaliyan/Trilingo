@@ -175,15 +175,19 @@ public final class NotebookActivity extends Activity {
             c.addView(h, Page.full());
             return;
         }
-        // as many as Review will show: the cards due now, or — none due — the folder's cards anyway
-        int due = nb.due(folder, null, System.currentTimeMillis(), ReviewActivity.SESSION).size();
-        final boolean anyway = due == 0;
-        int toReview = anyway ? nb.due(folder, null, Long.MAX_VALUE, ReviewActivity.SESSION).size() : due;
-        TextView review = ui.pill(getResources().getQuantityString(R.plurals.review_these, toReview, toReview), true);
-        review.setOnClickListener(v -> startActivity(new Intent(this, ReviewActivity.class)
-                .putExtra(ReviewActivity.EXTRA_FOLDER, folder == null ? ReviewActivity.ALL_SAVED : folder)
-                .putExtra(ReviewActivity.EXTRA_ANYWAY, anyway)));
         if (!searching) {
+            // as many as Review will show: the cards due now, or — none due — the folder's cards anyway.
+            // One pass: the first cards by due time, those due by now counted (not on every search keystroke).
+            List<Notebook.Card> first = nb.due(folder, null, Long.MAX_VALUE, ReviewActivity.SESSION);
+            long now = System.currentTimeMillis();
+            int due = 0;
+            for (Notebook.Card card : first) if (card.due <= now) due++;
+            final boolean anyway = due == 0;
+            int toReview = anyway ? first.size() : due;
+            TextView review = ui.pill(getResources().getQuantityString(R.plurals.review_these, toReview, toReview), true);
+            review.setOnClickListener(v -> startActivity(new Intent(this, ReviewActivity.class)
+                    .putExtra(ReviewActivity.EXTRA_FOLDER, folder == null ? ReviewActivity.ALL_SAVED : folder)
+                    .putExtra(ReviewActivity.EXTRA_ANYWAY, anyway)));
             if (toReview > 0) c.addView(review, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
         } else {
             TextView n = ui.line(13, ui.sub, Ui.MEDIUM);

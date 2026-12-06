@@ -224,6 +224,11 @@ public final class ResolveTest {
         ok(r.bases("making", Lang.EN).contains("make"), "making → make still");
         ok(!r.bases("مرسی", Lang.FA).contains("مرس"), "مرسی is not مرس + ی: " + r.bases("مرسی", Lang.FA));
         ok(!r.bases("بیمارستان", Lang.FA).contains("بیمارست"), "بیمارستان is not بیمارست + ان");
+        ok(!r.bases("ننه", Lang.FA).contains("نهادن"), "ننه is no verb: " + r.bases("ننه", Lang.FA));
+        ok(!r.bases("بنام", Lang.FA).contains("نامیدن"), "بنام is no verb");
+        ok(r.bases("نرفتم", Lang.FA).contains("رفتن"), "نرفتم → رفتن");
+        ok(!r.bases("numbre", Lang.EN).contains("number"), "numbre is a typo, not British");
+        ok(r.bases("centre", Lang.EN).contains("center"), "centre → center");
         List<String[]> g = r.glossary("Ich habe einen Hund", Lang.DE, 10);
         boolean dog = false;
         for (String[] x : g) dog |= x[0].equalsIgnoreCase("Hund");
