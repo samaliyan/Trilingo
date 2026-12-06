@@ -31,6 +31,45 @@ final class Spelling {
         }
     }
 
+    /**
+     * A real word, not a typo: in the list; a Persian verb form of a known verb (میروم، نخریدم، بروید); a British
+     * spelling of a known American word (colour, organise, centre, travelling, licence, catalogue).
+     */
+    static boolean known(Words w, String typed) {
+        if (w == null) return false;
+        String t = Text.clean(typed);
+        if (t.isEmpty() || w.known(t)) return true;
+        if (w.lang == Lang.FA) {
+            String inf = t.contains(" ") ? null : PersianVerbs.infinitiveOf(t, w::known);
+            return inf != null && (w.known(inf) || PersianVerbs.analyze(inf) != null);
+        }
+        if (w.lang == Lang.EN) {
+            for (String us : american(t.toLowerCase(Locale.ROOT))) if (w.known(us)) return true;
+        }
+        return false;
+    }
+
+    /** The American spellings a British one may stand for (colour → color, organise → organize). */
+    static List<String> american(String low) {
+        List<String> out = new ArrayList<>();
+        if (low.length() < 4 || low.contains(" ")) return out;
+        String[][] rules = {
+                {"is(e|ed|es|ing|er|ers|ation|ations)$", "iz$1"},       // organise, realised, organisation
+                {"ys(e|ed|es|ing)$", "yz$1"},                           // analyse
+                {"our(s|ed|ing|ite|ites|ful|able|er|ers|hood|hoods)?$", "or$1"}, // colour, favourite, neighbourhood
+                {"([^aeiou])re(s|d)?$", "$1er$2"},                      // centre, theatre, litres
+                {"([aeiou])ll(ed|ing|er|ers)$", "$1l$2"},               // travelling, cancelled, traveller
+                {"ence$", "ense"},                                      // licence, defence, offence
+                {"ogue(s)?$", "og$1"},                                  // catalogue, dialogue
+                {"amme(s)?$", "am$1"},                                  // programme
+        };
+        for (String[] r : rules) {
+            String us = low.replaceFirst(r[0], r[1]);
+            if (!us.equals(low)) out.add(us);
+        }
+        return out;
+    }
+
     /** The best suggestion for one word, or null (known, too short, or nothing close). */
     static String best(Words w, String typed) {
         List<String> s = suggest(w, typed, 1);
@@ -55,7 +94,7 @@ final class Spelling {
         String t = Text.clean(typed);
         if (t.isEmpty() || t.contains(" ")) return out;
         String low = norm(w.lang, t);
-        if (low.length() < minLength || w.known(t) || !hasLetters(low)) return out;
+        if (low.length() < minLength || known(w, t) || !hasLetters(low)) return out;
         double limit = limit(low.length());
         String key = sound(w.lang, low);
         List<Candidate> all = new ArrayList<>();
@@ -104,7 +143,7 @@ final class Spelling {
         StringBuilder b = new StringBuilder();
         for (String p : parts) {
             String core = p.replaceAll("^[^\\p{L}]+|[^\\p{L}]+$", "");
-            List<Candidate> c = core.length() >= 2 && !w.known(core) ? candidates(w, core, 1, 2) : null;
+            List<Candidate> c = core.length() >= 2 && !known(w, core) ? candidates(w, core, 1, 2) : null;
             String fix = c == null || c.isEmpty() ? null : c.get(0).word;
             if (b.length() > 0) b.append(' ');
             if (fix != null) {

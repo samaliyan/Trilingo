@@ -200,8 +200,8 @@ final class Resolver {
      * (ging → gehen, Häuser → Haus, kleinen → klein, Lehrerin → Lehrer, Schreibtischlampe → Lampe;
      * went → go, children → child; رفتم → رفتن, کتاب‌ها → کتاب).
      */
-    private static final String[] SEPARABLE = {"zusammen", "zurück", "weiter", "heraus", "hinaus", "herum", "fest",
-            "fort", "nach", "auf", "aus", "bei", "ein", "her", "hin", "los", "mit", "vor", "weg", "dazu", "ab", "an", "zu"};
+    private static final String[] SEPARABLE = {"zusammen", "zurück", "weiter", "wieder", "heraus", "hinaus", "herum", "fest",
+            "fort", "nach", "auf", "aus", "bei", "ein", "her", "hin", "los", "mit", "vor", "weg", "dazu", "ab", "an", "um", "zu"};
 
     /** The infinitive of a separable verb's participle or zu-form (aufgestanden, aufzustehen → aufstehen), or null. */
     String separable(String low) {
@@ -255,10 +255,26 @@ final class Resolver {
                 break;
             }
             case EN: {
+                add(out, IRREGULAR_EN.get(low), w);
                 add(out, EnglishVerbs.lemma(low), w);
                 String l = EnglishVerbs.lemma(low);
-                if (l != null && !l.equals(low)) add(out, l + "e", w);
+                // running → run, not rune: a doubled letter before -ing/-ed is not a dropped e
+                boolean doubled = l != null && low.length() > l.length() + 1 && low.startsWith(l)
+                        && low.charAt(l.length()) == l.charAt(l.length() - 1);
+                if (l != null && !l.equals(low) && !doubled) add(out, l + "e", w);
                 if (low.endsWith("ies")) add(out, low.substring(0, low.length() - 3) + "y", w);
+                if (low.endsWith("ier") || low.endsWith("iest"))                   // happier, happiest → happy
+                    add(out, low.substring(0, low.length() - (low.endsWith("ier") ? 3 : 4)) + "y", w);
+                for (String us : Spelling.american(low)) add(out, us, w);           // colour → color
+                for (String end : new String[]{"est", "er"})                         // bigger, biggest → big
+                    if (!IRREGULAR_EN.containsKey(low) && low.endsWith(end) && low.length() > end.length() + 3) {
+                        String s = low.substring(0, low.length() - end.length());
+                        if (s.charAt(s.length() - 1) == s.charAt(s.length() - 2)) add(out, s.substring(0, s.length() - 1), w);
+                    }
+                if (low.endsWith("ves") && low.length() > 4) {                       // lives → life, wolves → wolf
+                    add(out, low.substring(0, low.length() - 3) + "fe", w);
+                    add(out, low.substring(0, low.length() - 3) + "f", w);
+                }
                 if (low.endsWith("es")) add(out, low.substring(0, low.length() - 2), w);
                 if (low.endsWith("s")) add(out, low.substring(0, low.length() - 1), w);
                 if (low.endsWith("er")) add(out, low.substring(0, low.length() - 2), w);
@@ -271,11 +287,33 @@ final class Resolver {
             default: {
                 String u = Text.unifyPersian(w).replace("‌", "");
                 add(out, PersianVerbs.infinitiveOf(w), w);
+                // only a real word (مرسی is not مرس + ی, بیمارستان not بیمارست + ان)
                 for (String end : new String[]{"های", "ها", "ان", "ی", "ای"})
-                    if (u.endsWith(end) && u.length() - end.length() >= 2) add(out, u.substring(0, u.length() - end.length()), w);
+                    if (u.endsWith(end) && u.length() - end.length() >= 2) {
+                        String b = u.substring(0, u.length() - end.length());
+                        if (persianWord(b)) add(out, b, w);
+                    }
             }
         }
         return out;
+    }
+
+    /** Irregular English plurals and comparisons (children → child, better → good). */
+    private static final java.util.Map<String, String> IRREGULAR_EN = new java.util.HashMap<>();
+
+    static {
+        String[] pairs = {"children", "child", "mice", "mouse", "men", "man", "women", "woman", "feet", "foot",
+                "teeth", "tooth", "geese", "goose", "people", "person", "lice", "louse", "oxen", "ox", "dice", "die",
+                "better", "good", "best", "good", "worse", "bad", "worst", "bad", "further", "far", "furthest", "far", "farther", "far",
+                "farthest", "far", "elder", "old", "eldest", "old", "data", "datum", "criteria", "criterion",
+                "phenomena", "phenomenon", "analyses", "analysis", "crises", "crisis", "theses", "thesis"};
+        for (int i = 0; i < pairs.length; i += 2) IRREGULAR_EN.put(pairs[i], pairs[i + 1]);
+    }
+
+    /** A Persian word the dictionaries know (or any word, without dictionaries). */
+    private boolean persianWord(String fa) {
+        if (enDict == null && deDict == null) return true;
+        return enDict != null && !enDict.fromPersian(fa).isEmpty() || deDict != null && !deDict.fromPersian(fa).isEmpty();
     }
 
     private static void add(List<String> out, String b, String word) {

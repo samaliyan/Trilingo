@@ -156,19 +156,22 @@ final class Compounds {
     private List<Part> fuzzy(String low) {
         // one typo in a whole known word (Schmeterling → Schmetterling) is a spelling mistake, not a compound
         if (de.closest(low) != null) return null;
+        // ae/oe/ue typed for ä/ö/ü (Duesseldorf, not Dussel + Dorf): left to the umlaut fix
+        if (low.matches(".*(?<![eaqi])(ae|oe|ue).*")) return null;
         for (int i = 3; i <= low.length() - 4; i++) {
             String head = low.substring(0, i), tail = low.substring(i);
             List<Part> front = front(head, 2);
-            if (front != null && tail.length() >= 4) {
+            // only a part of 5+ letters is corrected, and only to a noun or dictionary word (wlan is not plan)
+            if (front != null && tail.length() >= 5) {
                 String fixed = de.closest(tail);
-                if (fixed != null && isNounOrWord(fixed.toLowerCase(Locale.GERMAN))) {
+                if (fixed != null && isNounOrWord(fixed.toLowerCase(Locale.GERMAN)) && strength(fixed) >= 2) {
                     front.add(new Part(cased(fixed), cased(fixed)));
                     return front;
                 }
             }
-            if (isNounOrWord(tail) && head.length() >= 4) {
+            if (isNounOrWord(tail) && head.length() >= 5) {
                 String fixed = de.closest(head);
-                if (fixed != null && isWord(fixed.toLowerCase(Locale.GERMAN))) {
+                if (fixed != null && isWord(fixed.toLowerCase(Locale.GERMAN)) && strength(fixed) >= 2) {
                     List<Part> out = list(new Part(cased(fixed), cased(fixed)));
                     out.add(new Part(cased(tail), cased(tail)));
                     return out;
@@ -181,6 +184,9 @@ final class Compounds {
     /** "Marketingassistentin" → "Marketingassistent" when the last part is a female form of a known noun. */
     private String male(String word, String last) {
         if (nouns == null || !last.endsWith("in") || last.length() < 6) return "";
+        // a word of its own in -in that is not female (der Termin, das Benzin): no male form
+        Nouns.Info self = nouns.exact(capital(last));
+        if (self != null && !self.genders.contains("f")) return "";
         String m = last.substring(0, last.length() - 2);
         for (String c : new String[]{m, m.replace("ä", "a").replace("ö", "o").replace("ü", "u")}) {
             Nouns.Info i = nouns.lookup(capital(c));

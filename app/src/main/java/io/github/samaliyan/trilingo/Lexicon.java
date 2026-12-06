@@ -300,7 +300,7 @@ final class Lexicon {
         Spelling.Candidate best = null;
         for (Lang l : lang == null ? new Lang[]{Lang.DE, Lang.EN} : new Lang[]{lang}) {
             Words w = words(l);
-            if (w == null || w.known(t)) return null;
+            if (w == null || Spelling.known(w, t)) return null;
             List<Spelling.Candidate> cs = Spelling.candidates(w, t, 2);
             if (!cs.isEmpty() && cs.get(0).cost < 0.85 && (best == null || cs.get(0).cost < best.cost)) best = cs.get(0);
         }
@@ -322,7 +322,7 @@ final class Lexicon {
         if (t.isEmpty() || t.contains(" ")) return null;
         if (Character.isUpperCase(t.charAt(0)) && !Text.hasPersian(t)) {
             List<Spelling.Candidate> d = Spelling.candidates(de, t, 1);
-            return d.isEmpty() || en != null && en.known(t) ? null : d.get(0);
+            return d.isEmpty() || Spelling.known(en, t) ? null : d.get(0);
         }
         List<Spelling.Candidate> c = spellings(t, null, 1);
         return c.isEmpty() ? null : c.get(0);
@@ -346,7 +346,7 @@ final class Lexicon {
         for (Lang l : langs) {
             Words w = words(l);
             // known in one of the languages: no typo
-            if (w != null && w.known(t)) return new ArrayList<>();
+            if (w != null && Spelling.known(w, t)) return new ArrayList<>();
         }
         for (Lang l : langs) out.addAll(Spelling.candidates(words(l), t, max));
         out.sort((a, b) -> Double.compare(a.cost, b.cost));

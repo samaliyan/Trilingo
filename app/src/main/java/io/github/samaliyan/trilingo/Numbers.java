@@ -100,6 +100,12 @@ final class Numbers {
         if (n < 0 || n > MAX) return "";
         switch (l) {
             case DE: {
+                if (n >= 1_000_000) {
+                    long rest = n % 1_000_000, m = n / 1_000_000;
+                    // millionste, zweimillionste; eine Million erste
+                    if (rest == 0) return (m == 1 ? "" : german(m)) + "millionste";
+                    return german(n - rest) + " " + ordinal(rest, l);
+                }
                 long small = n % 100;
                 String head = n >= 100 && small > 0 && small < 20 ? german(n - small) : "";
                 if (!head.isEmpty() || n < 20) {
@@ -117,7 +123,9 @@ final class Numbers {
                 if (n == 1) return "یکم";
                 if (n == 3) return "سوم";
                 String w = persian(n);
-                return w.endsWith("سه") ? w.substring(0, w.length() - 2) + "سوم" : w + "م";
+                if (w.endsWith("سه")) return w.substring(0, w.length() - 2) + "سوم";
+                // سی → سی‌ام (a word ending in the vowel ی takes ‌ام)
+                return w.endsWith("سی") ? w + "‌ام" : w + "م";
             }
             default: {
                 String w = english(n);
@@ -196,11 +204,38 @@ final class Numbers {
             for (long i = 0; i <= 1000; i++)
                 for (Lang l : Lang.values()) known.putIfAbsent(key(words(i, l)), i);
         }
-        Long v = known.get(key(word == null ? "" : word));
-        return v == null ? -1 : v;
+        String k = key(word == null ? "" : word);
+        Long v = known.get(k);
+        if (v != null) return v;
+        long g = ofGerman(k);
+        return g >= 0 ? g : ofEnglish(k);
     }
 
-    /** English number words of any size ("one thousand nine hundred ninety" → 1990), as {@link #words} writes them; else -1. */
+    /**
+     * German number words up to 999,999 as people write them ("hundert", "tausend", "zweitausend",
+     * "hundertzwei", "dreissig"); else -1.
+     */
+    private static long ofGerman(String k) {
+        if (!k.matches("[a-zäöü]+")) return -1;
+        int t = k.indexOf("tausend");
+        if (t < 0) return germanSmall(k);
+        String head = k.substring(0, t), tail = k.substring(t + "tausend".length());
+        long h = head.isEmpty() || head.equals("ein") ? 1 : germanSmall(head);
+        long r = tail.isEmpty() ? 0 : germanSmall(tail);
+        return h < 1 || r < 0 ? -1 : h * 1000 + r;
+    }
+
+    /** German words of 0 … 999 ("hundert" = einhundert); else -1. */
+    private static long germanSmall(String k) {
+        if (k.startsWith("hundert")) k = "ein" + k;
+        Long v = known.get(k);
+        return v != null && v < 1000 && key(german(v)).equals(k) ? v : -1;
+    }
+
+    /**
+     * English number words of any size ("one thousand nine hundred ninety" → 1990, "a hundred",
+     * "one hundred and five"); else -1.
+     */
     static long ofEnglish(String text) {
         String t = Text.clean(text).toLowerCase(Locale.ROOT);
         if (t.isEmpty()) return -1;
@@ -209,11 +244,12 @@ final class Numbers {
         for (String tok : t.split("[ -]+")) {
             int v = java.util.Arrays.asList(EN_ONES).indexOf(tok);
             int tens = java.util.Arrays.asList(EN_TENS).indexOf(tok);
+            if (tok.equals("and") || tok.equals("a")) continue;       // a hundred, one hundred and five
             if (v >= 0 && !tok.isEmpty()) cur += v;
             else if (tens > 0) cur += tens * 10L;
-            else if (tok.equals("hundred")) cur *= 100;
-            else if (tok.equals("thousand")) { total += cur * 1000; cur = 0; }
-            else if (tok.equals("million")) { total += cur * 1_000_000; cur = 0; }
+            else if (tok.equals("hundred")) cur = (cur == 0 ? 1 : cur) * 100;
+            else if (tok.equals("thousand")) { total += (cur == 0 ? 1 : cur) * 1000; cur = 0; }
+            else if (tok.equals("million")) { total += (cur == 0 ? 1 : cur) * 1_000_000; cur = 0; }
             else return -1;
             any = true;
         }
@@ -231,11 +267,16 @@ final class Numbers {
     /** The language whose words for {@code n} are {@code word} (vierzig → German), or null. */
     static Lang languageOf(String word, long n) {
         for (Lang l : Lang.values()) if (key(words(n, l)).equals(key(word))) return l;
+        // written another way (hundert, zweitausend, a hundred, one hundred and five)
+        if (n < 0 || valueOf(word) != n) return null;
+        String k = key(word);
+        if (ofGerman(k) == n) return Lang.DE;
+        if (ofEnglish(k) == n) return Lang.EN;
         return null;
     }
 
     private static String key(String s) {
-        return Text.unifyPersian(Text.clean(s)).toLowerCase(Locale.ROOT).replace('‌', ' ');
+        return Text.unifyPersian(Text.clean(s)).toLowerCase(Locale.ROOT).replace('‌', ' ').replace("ß", "ss");
     }
 
     /** "8" in the script of the language: Persian digits for Persian. */

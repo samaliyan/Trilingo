@@ -26,6 +26,7 @@ public final class VerbTest {
 
     public static void main(String[] args) throws Exception {
         german();
+        prefixes();
         english();
         persian();
         verbs();
@@ -184,6 +185,37 @@ public final class VerbTest {
         ok(!GermanVerbs.isKnownForm("Haus"), "Haus is not a known form");
     }
 
+    /** über-, unter-, um-, wieder-, durch-: separable or not, strong forms from the base verb. */
+    static void prefixes() {
+        Conjugation c = Conjugation.of(Lang.DE, "umziehen");
+        eq("umgezogen", info(c, "Participle"), "umziehen: separable um");
+        eq("ziehe um", c.tense("Present").form(0), "ich ziehe um");
+        eq("bin umgezogen", c.tense("Perfect").form(0), "umziehen with sein");
+        c = Conjugation.of(Lang.DE, "umsteigen");
+        eq("umgestiegen", info(c, "Participle"), "umsteigen: separable, strong like steigen");
+        eq("übersetzt", info(Conjugation.of(Lang.DE, "übersetzen"), "Participle"), "übersetzen: inseparable");
+        eq("übersetze", Conjugation.of(Lang.DE, "übersetzen").tense("Present").form(0), "ich übersetze");
+        c = Conjugation.of(Lang.DE, "unterschreiben");
+        eq("unterschrieben", info(c, "Participle"), "unterschreiben: strong like schreiben");
+        eq("unterschrieb", c.tense("Simple past").form(0), "unterschrieb");
+        eq("wiederholt", info(Conjugation.of(Lang.DE, "wiederholen"), "Participle"), "wiederholen: inseparable");
+        eq("übernachtet", info(Conjugation.of(Lang.DE, "übernachten"), "Participle"), "übernachten: no ge");
+        eq("überwiesen", info(Conjugation.of(Lang.DE, "überweisen"), "Participle"), "überweisen: strong like weisen");
+        c = Conjugation.of(Lang.DE, "wiederkommen");
+        eq("wiedergekommen", info(c, "Participle"), "wiederkommen: separable");
+        eq("komme wieder", c.tense("Present").form(0), "ich komme wieder");
+        eq("widersprochen", info(Conjugation.of(Lang.DE, "widersprechen"), "Participle"), "wider- is inseparable");
+        // participle → infinitive
+        eq("verstehen", GermanVerbs.lemma("verstanden"), "verstanden → verstehen");
+        eq("anfangen", GermanVerbs.lemma("angefangen"), "angefangen → anfangen");
+        eq("einschlafen", GermanVerbs.lemma("eingeschlafen"), "eingeschlafen → einschlafen");
+        eq("zerbrechen", GermanVerbs.lemma("zerbrochen"), "zerbrochen → zerbrechen");
+        eq("umziehen", GermanVerbs.lemma("umgezogen"), "umgezogen → umziehen");
+        eq("überweisen", GermanVerbs.lemma("überwiesen"), "überweisen");
+        eq("vergessen", GermanVerbs.lemma("vergessen"), "vergessen stays");
+        eq("gehen", GermanVerbs.lemma("gehen"), "an infinitive stays");
+    }
+
     // ------------------------------------------------------------------ English
 
     static void english() {
@@ -198,6 +230,14 @@ public final class VerbTest {
         eq("am, are, is, are, are, are", forms(c, "Present"), "be present");
         eq("was, were, was, were, were, were", forms(c, "Simple past"), "be past");
         eq("has", Conjugation.of(Lang.EN, "have").tense("Present").form(2), "has");
+        for (String m : new String[]{"can", "must", "should", "may", "might", "will", "would", "shall", "ought"})
+            ok(Conjugation.of(Lang.EN, m) == null, "a modal has no table: " + m);
+        eq("quitting", info(Conjugation.of(Lang.EN, "quit"), "-ing form"), "quit → quitting");
+        eq("panicked", Conjugation.of(Lang.EN, "panic").tense("Simple past").form(0), "panic → panicked");
+        eq("panicking", info(Conjugation.of(Lang.EN, "panic"), "-ing form"), "panic → panicking");
+        eq("picnicked", Conjugation.of(Lang.EN, "picnic").tense("Simple past").form(0), "picnic → picnicked");
+        eq("panic", EnglishVerbs.lemma("panicked"), "panicked → panic");
+        eq("kick", EnglishVerbs.lemma("kicked"), "kicked → kick");
         eq("to have", "to " + Conjugation.of(Lang.EN, "to have").verb, "to … removed");
         eq("studies", EnglishVerbs.third("study"), "studies");
         eq("plays", EnglishVerbs.third("play"), "plays");
@@ -248,6 +288,17 @@ public final class VerbTest {
         eq("رفته است", c.tense("Perfect").form(2), "رفتن perfect 3sg");
         eq("بروم", c.tense("Subjunctive").form(0), "رفتن subjunctive");
         eq("خواهم رفت", c.tense("Future").form(0), "رفتن future");
+        // forms → infinitive: regular -یدن verbs, negation, ب-forms, to be
+        String[][] inf = {{"خریدم", "خریدن"}, {"نخریدم", "خریدن"}, {"می" + Z + "خرم", "خریدن"}, {"میخرم", "خریدن"},
+                {"نرفتم", "رفتن"}, {"بروید", "رفتن"}, {"بخور", "خوردن"}, {"نخور", "خوردن"}, {"هستم", "بودن"},
+                {"نیستم", "بودن"}, {"بیاورید", "آوردن"}, {"رفته" + Z + "ام", "رفتن"}, {"می" + Z + "بازم", "باختن"},
+                {"دارم", "داشتن"}, {"می" + Z + "کنم", "کردن"}};
+        for (String[] x : inf) eq(x[1], PersianVerbs.infinitiveOf(x[0]), x[0] + " → " + x[1]);
+        for (String w : new String[]{"کتاب", "خانه", "بزرگ", "نان", "بد", "بیست"})
+            eq(null, PersianVerbs.infinitiveOf(w), "not a verb: " + w);
+        eq("می" + Z + "درخشم", Conjugation.of(Lang.FA, "درخشیدن").tense("Present").form(0), "درخشیدن: در is no preverb here");
+        eq("درمی" + Z + "یابم", Conjugation.of(Lang.FA, "دریافتن").tense("Present").form(0), "دریافتن: preverb در");
+        eq("می" + Z + "بازم", Conjugation.of(Lang.FA, "باختن").tense("Present").form(0), "باختن: present stem باز");
         eq("برو, بروید", forms(c, "Imperative"), "رفتن imperative");
         eq("رو", info(c, "Present stem"), "present stem");
         eq("رفت", info(c, "Past stem"), "past stem");

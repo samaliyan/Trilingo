@@ -186,25 +186,59 @@ final class Dict {
         return b.toString().replaceAll(" +", " ").trim();
     }
 
+    /**
+     * Slurs and vulgar words: never offered for a Persian word (ابی, a spelling of آبی "blue", is also a slur for
+     * "fag"; کس "someone" is also a vulgar word). Words of the entry (English or German) and Persian terms.
+     */
+    private static final java.util.Set<String> OFFENSIVE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "fag", "faggot", "nigger", "nigga", "cunt", "twat", "whore", "slut", "schwuchtel", "neger", "fotze",
+            "hure", "schlampe", "flittchen", "nutte"));
+    private static final java.util.Set<String> OFFENSIVE_FA = new java.util.HashSet<>(java.util.Arrays.asList(
+            "کونی", "بچه کونی", "ضعیفه", "کس", "کص", "سوراخ کس", "کیر", "کون", "جنده", "سیاه سوخته", "غلام سیاه",
+            "کاکا سیاه", "مادهسگ", "سلیطه"));
+
+    /** Whether an entry is a slur or a vulgar word (by its own word, or for German by its English words). */
+    private boolean offensive(Entry e) {
+        if (OFFENSIVE.contains(e.word.toLowerCase(Locale.ROOT))) return true;
+        List<Lookup.Sense> other = e.targets.get(lang == Lang.DE ? Lang.EN : Lang.DE);
+        if (lang == Lang.DE && other != null)
+            for (Lookup.Sense s : other) for (String t : s.terms) if (OFFENSIVE.contains(t.toLowerCase(Locale.ROOT))) return true;
+        return false;
+    }
+
     /** Persian term → entries whose translation it is, the main translation and common words first. */
-    private Map<String, List<Entry>> persian;
+    private Map<String, List<Entry>> persian, persianCompact;
+    /** Persian terms that are the main translation of some entry (not only a rare, later meaning). */
+    private java.util.Set<String> persianMain;
 
     private synchronized Map<String, List<Entry>> persianIndex() {
         if (persian != null) return persian;
-        Map<String, List<long[]>> scored = new HashMap<>();
+        Map<String, List<long[]>> scored = new HashMap<>(), compact = new HashMap<>();
+        java.util.Set<String> main = new java.util.HashSet<>();
         for (int i = 0; i < entries.size(); i++) {
             Entry e = entries.get(i);
             List<Lookup.Sense> fa = e.targets.get(Lang.FA);
-            if (fa == null) continue;
+            if (fa == null || offensive(e)) continue;
             for (int s = 0; s < fa.size(); s++) {
                 List<String> terms = fa.get(s).terms;
                 for (int t = 0; t < terms.size(); t++) {
+                    String key = persianKey(terms.get(t));
+                    if (OFFENSIVE_FA.contains(key)) continue;
                     // the first word of the first meaning counts most; a later, rarer meaning much less
                     long score = e.rank + (s == 0 && t == 0 ? 0 : t == 0 ? 4000 : 8000 + 2000L * t);
-                    scored.computeIfAbsent(persianKey(terms.get(t)), k -> new ArrayList<>()).add(new long[]{score, i});
+                    scored.computeIfAbsent(key, k -> new ArrayList<>()).add(new long[]{score, i});
+                    compact.computeIfAbsent(key.replace(" ", ""), k -> new ArrayList<>()).add(new long[]{score, i});
+                    if (s == 0 && t == 0) main.add(key);
                 }
             }
         }
+        persianCompact = sorted(compact);
+        persianMain = main;
+        persian = sorted(scored);
+        return persian;
+    }
+
+    private Map<String, List<Entry>> sorted(Map<String, List<long[]>> scored) {
         Map<String, List<Entry>> out = new HashMap<>();
         for (Map.Entry<String, List<long[]>> m : scored.entrySet()) {
             List<long[]> v = m.getValue();
@@ -216,24 +250,53 @@ final class Dict {
             }
             out.put(m.getKey(), es);
         }
-        persian = out;
         return out;
     }
 
-    /** Words of this dictionary that translate the Persian word, best first. */
+    /**
+     * Words of this dictionary that translate the Persian word, best first. Written with or without a
+     * half-space or space (پنج‌شنبه، پنجشنبه، خدا حافظ) it is the same word.
+     */
     List<Entry> fromPersian(String fa) {
-        List<Entry> es = persianIndex().get(persianKey(fa));
+        String key = persianKey(fa);
+        List<Entry> es = persianIndex().get(key);
+        if (es == null) es = persianCompact.get(key.replace(" ", ""));
         return es == null ? new ArrayList<>() : es;
+    }
+
+    /** Whether the Persian word is the main translation of some entry. */
+    private boolean persianMain(String fa) {
+        persianIndex();
+        String key = persianKey(fa);
+        if (persianMain.contains(key)) return true;
+        List<Entry> es = persian.get(key);
+        return es == null && persianCompact.containsKey(key.replace(" ", ""));
     }
 
     /** A Persian word's lookup from the English and the German dictionary; null when either has nothing. */
     static Lookup persian(String query, Dict en, Dict de, long now) {
         if (en == null || de == null || !Text.hasPersian(query)) return null;
-        List<Entry> e = en.fromPersian(query), d = de.fromPersian(query);
+        String q = Text.clean(query);
+        // ا typed for آ (ابی for آبی, اپارتمان): the word with آ, unless the typed one is a main translation itself
+        if (q.length() > 1 && q.charAt(0) == 'ا') {
+            String alt = "آ" + q.substring(1);
+            if (!en.persianMain(q) && !de.persianMain(q) && (en.persianMain(alt) || de.persianMain(alt))) q = alt;
+        }
+        List<Entry> e = en.fromPersian(q), d = de.fromPersian(q);
         if (e.isEmpty() && d.isEmpty()) return null;
+        boolean paired = true;
+        if (!e.isEmpty() && !d.isEmpty()) {
+            // English and German from the same meaning (کرم: cream and Sahne, not cream and Wurm; من: my and
+            // mein, not my and ich); when none of the best agree, German as the best English word's translation
+            int[] p = samePair(e, d);
+            if (p != null) {
+                e = front(e, p[0]);
+                d = front(d, p[1]);
+            } else paired = false;
+        }
         // one side missing: the translation of the other side's best word (same word type)
         List<Lookup.Sense> enS = e.isEmpty() ? viaOther(d.get(0), Lang.EN) : group(e);
-        List<Lookup.Sense> deS = d.isEmpty() ? viaOther(e.get(0), Lang.DE) : group(d);
+        List<Lookup.Sense> deS = d.isEmpty() || !paired ? viaOther(e.get(0), Lang.DE) : group(d);
         if (enS.isEmpty() || deS.isEmpty()) return null;
         List<Lookup.Result> rs = new ArrayList<>();
         rs.add(new Lookup.Result(Lang.EN, enS.get(0).terms.get(0), enS));
@@ -252,6 +315,34 @@ final class Dict {
         }
         List<Lookup.Sense> out = new ArrayList<>();
         for (Map.Entry<String, List<String>> m : byPos.entrySet()) if (!m.getValue().isEmpty()) out.add(new Lookup.Sense(m.getKey(), m.getValue()));
+        return out;
+    }
+
+    /**
+     * An English entry and a German entry (among the best few of each) that translate each other, one of them
+     * the best of its side; null when none do.
+     */
+    private static int[] samePair(List<Entry> e, List<Entry> d) {
+        int n = Math.min(5, e.size()), m = Math.min(5, d.size());
+        for (int j = 0; j < m; j++) if (pair(e.get(0), d.get(j))) return new int[]{0, j};
+        for (int i = 1; i < n; i++) if (pair(e.get(i), d.get(0))) return new int[]{i, 0};
+        return null;
+    }
+
+    private static boolean pair(Entry en, Entry de) {
+        return has(en.targets.get(Lang.DE), de.word) || has(de.targets.get(Lang.EN), en.word);
+    }
+
+    private static boolean has(List<Lookup.Sense> senses, String word) {
+        if (senses == null) return false;
+        for (Lookup.Sense s : senses) for (String t : s.terms) if (t.equalsIgnoreCase(word)) return true;
+        return false;
+    }
+
+    private static List<Entry> front(List<Entry> es, int i) {
+        if (i == 0) return es;
+        List<Entry> out = new ArrayList<>(es);
+        out.add(0, out.remove(i));
         return out;
     }
 

@@ -43,8 +43,13 @@ final class Umlauts {
             String cand = de.sameKey(Words.fold(Lang.DE, lower));
             if (cand == null || !hasUmlaut(cand)) {
                 String alt = lower.replace("ae", "a").replace("oe", "o").replace("ue", "u");
-                if (!alt.equals(lower)) cand = de.sameKey(Words.fold(Lang.DE, alt));
-                if (cand != null && !hasUmlaut(cand)) cand = null;
+                cand = null;
+                // typed ae/oe/ue: the word with the umlaut, also when one without exists (schoen → schön, not schon)
+                if (!alt.equals(lower))
+                    for (String c : de.allSameKey(Words.fold(Lang.DE, alt))) if (hasUmlaut(c)) {
+                        cand = c;
+                        break;
+                    }
                 // "fuer" → "für" only when the ae/oe/ue spelling itself is not a word
                 if (cand != null && (de.known(lower) || (en != null && en.known(lower)))) cand = null;
             }

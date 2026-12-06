@@ -110,6 +110,26 @@ public final class ResolveTest {
         eq(1990L, Numbers.ofEnglish(Numbers.words(1990, Lang.EN)), "English words of any size back to digits");
         eq(1990L, Numbers.valueOfLookup(Resolver.number(1990, Lang.FA, 1)), "the value of a number lookup");
         eq(-1L, Numbers.ofEnglish("house"), "not a number");
+        eq("سی‌ام", Numbers.ordinal(30, Lang.FA), "30th in Persian: سی‌ام, not سیم");
+        eq("بیستم", Numbers.ordinal(20, Lang.FA), "20th in Persian");
+        eq("سی و یکم", Numbers.ordinal(31, Lang.FA), "31st in Persian");
+        eq("millionste", Numbers.ordinal(1_000_000, Lang.DE), "the millionth");
+        eq("zweimillionste", Numbers.ordinal(2_000_000, Lang.DE), "the two millionth");
+        eq("eine Million erste", Numbers.ordinal(1_000_001, Lang.DE), "1,000,001st");
+        eq(100L, Numbers.ofEnglish("hundred"), "hundred alone");
+        eq(1000L, Numbers.ofEnglish("thousand"), "thousand alone");
+        eq(100L, Numbers.ofEnglish("a hundred"), "a hundred");
+        eq(105L, Numbers.ofEnglish("one hundred and five"), "with and");
+        eq(-1L, Numbers.ofEnglish("a"), "a alone is no number");
+        eq(100L, Numbers.valueOf("hundert"), "hundert");
+        eq(1000L, Numbers.valueOf("tausend"), "tausend");
+        eq(2000L, Numbers.valueOf("zweitausend"), "zweitausend");
+        eq(102L, Numbers.valueOf("hundertzwei"), "hundertzwei");
+        eq(30L, Numbers.valueOf("dreissig"), "dreissig (ss for ß)");
+        eq(30L, Numbers.valueOf("dreißig"), "dreißig");
+        eq(105L, Numbers.valueOf("one hundred and five"), "one hundred and five");
+        eq(Lang.DE, Numbers.languageOf("zweitausend", 2000), "zweitausend is German");
+        eq(-1L, Numbers.valueOf("Jahrtausend"), "not a number");
         // a decimal
         p = r.prepare("3,5", Lang.DE, null);
         eq("drei Komma fünf", p.text, "3,5 with German chosen");
@@ -147,6 +167,14 @@ public final class ResolveTest {
         eq(null, c.split("Haus"), "a short known word");
         eq(null, c.split("xqzvbn"), "nonsense is not a compound");
         eq(null, c.split("Schmeterling"), "one typo in a known word is not a compound (Schmetterling)");
+        // no confident correction of a short part or of ae/oe/ue typed for an umlaut
+        s = c.split("Wlanpasswort");
+        ok(s == null || !s.corrected, "Wlanpasswort is not Planpasswort");
+        s = c.split("Duesseldorf");
+        ok(s == null || !s.corrected, "Duesseldorf is not Dusseldorf");
+        // a last part in -in that is a word of its own (der Termin) is no female form
+        s = c.split("Arzttermin", true);
+        ok(s != null && s.male.isEmpty(), "Arzttermin has no male form" + (s == null ? "" : ": " + s.male));
     }
 
     static void prepare() {
@@ -184,6 +212,17 @@ public final class ResolveTest {
         ok(r.bases("houses", Lang.EN).contains("house"), "houses → house");
         ok(r.bases("کتاب‌ها", Lang.FA).contains("کتاب"), "Persian plural: " + r.bases("کتاب‌ها", Lang.FA));
         ok(r.bases("رفتم", Lang.FA).contains("رفتن"), "Persian past: " + r.bases("رفتم", Lang.FA));
+        eq("verstehen", r.bases("verstanden", Lang.DE).get(0), "verstanden → verstehen, not der Verstand");
+        eq("umziehen", r.bases("umgezogen", Lang.DE).get(0), "umgezogen → umziehen");
+        String[][] en = {{"children", "child"}, {"mice", "mouse"}, {"men", "man"}, {"women", "woman"}, {"feet", "foot"},
+                {"teeth", "tooth"}, {"better", "good"}, {"best", "good"}, {"worse", "bad"}, {"happiest", "happy"},
+                {"bigger", "big"}, {"colour", "color"}};
+        for (String[] x : en) ok(r.bases(x[0], Lang.EN).contains(x[1]), x[0] + " → " + x[1] + ": " + r.bases(x[0], Lang.EN));
+        ok(!r.bases("running", Lang.EN).contains("rune"), "running → run, not rune: " + r.bases("running", Lang.EN));
+        ok(r.bases("running", Lang.EN).contains("run"), "running → run");
+        ok(r.bases("making", Lang.EN).contains("make"), "making → make still");
+        ok(!r.bases("مرسی", Lang.FA).contains("مرس"), "مرسی is not مرس + ی: " + r.bases("مرسی", Lang.FA));
+        ok(!r.bases("بیمارستان", Lang.FA).contains("بیمارست"), "بیمارستان is not بیمارست + ان");
         List<String[]> g = r.glossary("Ich habe einen Hund", Lang.DE, 10);
         boolean dog = false;
         for (String[] x : g) dog |= x[0].equalsIgnoreCase("Hund");
@@ -803,6 +842,15 @@ public final class ResolveTest {
         rs.add(new Lookup.Result(Lang.FA, "تخته", new ArrayList<>()));
         eq("سوار شدن", p.apply(new Lookup("einsteigen", Lang.DE, rs, "Google", 1)).result(Lang.FA).text,
                 "a German verb gets a Persian verb, not a noun");
+        // a German noun without a list keeps the service's word (the dictionary's first may be another meaning)
+        String[][] kept = {{"Termin", "appointment", "قرار ملاقات"}, {"Brötchen", "bread roll", "نان"},
+                {"Strom", "electricity", "برق"}, {"Leiter", "manager", "مدیر"}};
+        for (String[] k : kept) {
+            rs = new ArrayList<>();
+            rs.add(new Lookup.Result(Lang.EN, k[1], new ArrayList<>()));
+            rs.add(new Lookup.Result(Lang.FA, k[2], new ArrayList<>()));
+            eq(k[2], p.apply(new Lookup(k[0], Lang.DE, rs, "Google", 1)).result(Lang.FA).text, k[0] + ": the service's word kept");
+        }
         // Haus → House → house
         rs = new ArrayList<>();
         rs.add(new Lookup.Result(Lang.EN, "House", new ArrayList<>()));
