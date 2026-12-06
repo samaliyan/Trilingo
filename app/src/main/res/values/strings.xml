@@ -159,6 +159,8 @@
     <string name="picture_credit">Picture: %1$s (Wikimedia Commons)</string>
     <string name="topic_see_all">%1$s · see all %2$d</string>
     <string name="topic_count">%1$d words</string>
+    <string name="scan_open_word">Open the word</string>
+    <string name="scan_open_word_desc">Open “%1$s” on the main screen, with all its meanings</string>
     <plurals name="exported_n">
         <item quantity="one">%d word exported. In Anki: File, Import.</item>
         <item quantity="other">%d words exported. In Anki: File, Import.</item>

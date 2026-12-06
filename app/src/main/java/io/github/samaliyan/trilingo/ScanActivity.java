@@ -70,7 +70,16 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     private int wholeGeneration;
     private TextToSpeech tts;
     private boolean ttsReady;
+    /** The picture shown (camera photo, chosen or shared picture): read again when the screen is made anew. */
+    private Uri source;
+    /** Quarter turns made with "Turn photo", kept with {@link #source}. */
+    private int turns;
+    /** When the camera was opened: a photo older than that is not the one just taken. */
+    private long cameraAt;
+    /** Counts {@link #read} calls: only the latest one's picture is shown. */
+    private int readGeneration;
 
+    @SuppressWarnings("deprecation")
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         ui = Ui.of(this);
@@ -86,11 +95,28 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             tts = null;
         }
         Uri shared = sharedImage(getIntent());
-        if (saved == null && shared != null) read(shared);
+        Uri before = null;
+        if (saved != null) {
+            // made anew (dark mode switched, or the app was closed by Android meanwhile): the same picture
+            Object o = saved.getParcelable("source");
+            if (o instanceof Uri) before = (Uri) o;
+            turns = saved.getInt("turns");
+            cameraAt = saved.getLong("cameraAt");
+        }
+        // a shared picture is kept as the source, so it is read again too (but not after it was replaced)
+        if (before != null) read(before, turns);
+        else if (saved == null && shared != null) read(shared, 0);
         else {
             start();
             if (saved == null && getIntent().getBooleanExtra(EXTRA_CAMERA, false)) camera();
         }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (source != null) out.putParcelable("source", source);
+        out.putInt("turns", turns);
+        out.putLong("cameraAt", cameraAt);
     }
 
     @Override public void onInit(int status) {
@@ -122,6 +148,8 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     }
 
     private void start() {
+        source = null;          // no picture now: the start page is what comes back after a recreation
+        turns = 0;
         LinearLayout c = page.content;
         c.removeAllViews();
         TextView t = ui.text(16, ui.text, Ui.REGULAR);
@@ -146,6 +174,12 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
 
     @SuppressWarnings("deprecation")
     private void camera() {
+        // the last photo goes first: a camera app that answers "OK" without writing must not show it again
+        java.io.File f = PhotoProvider.file(this);
+        boolean gone = !f.exists() || f.delete();       // if not, its old date gives it away on return
+        if (!gone) f.setLastModified(0);
+        if (source != null && source.equals(Uri.fromFile(f))) source = null;   // that photo is gone now
+        cameraAt = System.currentTimeMillis();
         Intent it = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
         it.putExtra(android.provider.MediaStore.EXTRA_OUTPUT, PhotoProvider.URI);
         it.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -171,15 +205,29 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (result != RESULT_OK) return;
+        if (request == CAMERA) {
+            // the photo must have been written by this camera visit (the old one was deleted before it)
+            java.io.File f = PhotoProvider.file(this);
+            if (!f.isFile() || f.length() == 0 || f.lastModified() < cameraAt - 2000) {
+                Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show();
+                return;
+            }
+        }
         Uri uri = request == CAMERA ? Uri.fromFile(PhotoProvider.file(this)) : data != null ? data.getData() : null;
-        if (uri != null) read(uri);
+        if (uri != null) read(uri, 0);
     }
 
-    private void read(Uri uri) {
+    /** Reads the picture at {@code uri}, turned {@code quarterTurns} times to the right. */
+    private void read(Uri uri, int quarterTurns) {
+        source = uri;
+        turns = quarterTurns;
+        int gen = ++readGeneration;
         loading();
-        Net.run(() -> load(uri), (bmp, err) -> {
-            if (isDestroyed()) return;
+        Net.run(() -> turned(load(uri), quarterTurns), (bmp, err) -> {
+            if (isDestroyed() || gen != readGeneration) return;
             if (bmp == null) {
+                source = null;
+                turns = 0;
                 Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show();
                 start();
                 return;
@@ -187,6 +235,13 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             photo = bmp;
             recognise(bmp);
         });
+    }
+
+    private static Bitmap turned(Bitmap b, int quarterTurns) {
+        if (b == null || quarterTurns % 4 == 0) return b;
+        Matrix m = new Matrix();
+        m.postRotate(90 * (quarterTurns % 4));
+        return Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
     }
 
     private void loading() {
@@ -291,6 +346,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         Matrix m = new Matrix();
         m.postRotate(90);
         photo = Bitmap.createBitmap(photo, 0, 0, photo.getWidth(), photo.getHeight(), m, true);
+        turns = (turns + 1) % 4;
         loading();
         recognise(photo);
     }
@@ -335,7 +391,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         textBox = new EditText(this);
         textBox.setText(allText);
         textBox.setTextColor(ui.text);
-        textBox.setTextSize(16);
+        ui.textSize(textBox, 16);
         textBox.setLineSpacing(0, 1.25f);
         textBox.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         textBox.setBackground(ui.outline(ui.surface, ui.line, 14));
@@ -570,8 +626,11 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
                 photoView.invalidate();
                 WidgetProvider.updateAll(this);
             });
-            TextView open = ui.pill(getString(R.string.open_word), false);
-            open.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class).putExtra(MainActivity.EXTRA_TEXT, found.query)));
+            // opens the word on the main screen: all its meanings, examples and grammar
+            TextView open = ui.pill(getString(R.string.scan_open_word), false);
+            open.setContentDescription(getString(R.string.scan_open_word_desc, found.query));
+            open.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
+                    .putExtra(MainActivity.EXTRA_TEXT, found.query).putExtra(MainActivity.EXTRA_LANG, found.source.code)));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = ui.dp(10);
             card.addView(open, lp);

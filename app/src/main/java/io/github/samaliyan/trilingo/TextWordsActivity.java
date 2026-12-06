@@ -70,7 +70,7 @@ public final class TextWordsActivity extends Activity {
         input.setHint(R.string.text_words_hint);
         input.setHintTextColor(ui.sub);
         input.setTextColor(ui.text);
-        input.setTextSize(16);
+        ui.textSize(input, 16);
         input.setGravity(Gravity.TOP | Gravity.START);
         input.setMinLines(5);
         input.setMaxLines(12);

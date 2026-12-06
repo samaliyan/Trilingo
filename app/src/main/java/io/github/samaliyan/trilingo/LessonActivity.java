@@ -188,29 +188,38 @@ public final class LessonActivity extends Activity {
         LinearLayout t = new LinearLayout(this);
         t.setOrientation(LinearLayout.VERTICAL);
         int cols = lesson.table.get(0).length;
-        // column widths: measured by the longest text, so the table lines up
-        int[] width = new int[cols];
-        android.graphics.Paint paint = new android.graphics.Paint();
-        paint.setTextSize(ui.dp(15) * getResources().getConfiguration().fontScale);
-        for (String[] row : lesson.table)
-            for (int c = 0; c < cols && c < row.length; c++)
-                width[c] = Math.max(width[c], (int) paint.measureText(row[c]) + ui.dp(24));
-        int screen = getResources().getDisplayMetrics().widthPixels - ui.dp(44);
-        int total = 0;
-        for (int w : width) total += w;
-        if (total < screen) for (int c = 0; c < cols; c++) width[c] += (screen - total) / cols;   // fill the card
-        for (int r = 0; r < lesson.table.size(); r++) {
+        int rows = lesson.table.size();
+        TextView[][] cells = new TextView[rows][cols];
+        for (int r = 0; r < rows; r++) {
             String[] row = lesson.table.get(r);
-            LinearLayout line = new LinearLayout(this);
-            if (r == 0) line.setBackground(ui.round(ui.accentSoft, 12));
             for (int c = 0; c < cols; c++) {
                 TextView cell = ui.text(15, ui.text, r == 0 || c == 0 ? Ui.MEDIUM : Ui.REGULAR);
                 cell.setText(c < row.length ? row[c] : "");
                 cell.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
                 cell.setTextIsSelectable(r > 0);
                 Ui.bidi(cell);
-                line.addView(cell, new LinearLayout.LayoutParams(width[c], ViewGroup.LayoutParams.WRAP_CONTENT));
+                cells[r][c] = cell;
             }
+        }
+        // column widths: the longest text, measured with each cell's own size (the chosen text size) and
+        // typeface (bold header and first column), so the table lines up
+        int[] width = new int[cols];
+        for (int r = 0; r < rows; r++)
+            for (int c = 0; c < cols; c++) {
+                TextView cell = cells[r][c];
+                int w = (int) Math.ceil(cell.getPaint().measureText(cell.getText().toString()))
+                        + cell.getPaddingLeft() + cell.getPaddingRight() + ui.dp(4);
+                width[c] = Math.max(width[c], w);
+            }
+        int screen = getResources().getDisplayMetrics().widthPixels - ui.dp(44);
+        int total = 0;
+        for (int w : width) total += w;
+        if (total < screen) for (int c = 0; c < cols; c++) width[c] += (screen - total) / cols;   // fill the card
+        for (int r = 0; r < rows; r++) {
+            LinearLayout line = new LinearLayout(this);
+            if (r == 0) line.setBackground(ui.round(ui.accentSoft, 12));
+            for (int c = 0; c < cols; c++)
+                line.addView(cells[r][c], new LinearLayout.LayoutParams(width[c], ViewGroup.LayoutParams.WRAP_CONTENT));
             t.addView(line);
             if (r > 0 && r < lesson.table.size() - 1) {
                 View sep = new View(this);

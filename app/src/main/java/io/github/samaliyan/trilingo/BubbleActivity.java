@@ -8,7 +8,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.speech.tts.TextToSpeech;
 import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
@@ -38,7 +37,10 @@ public final class BubbleActivity extends Activity {
     private Store store;
     private History history;
     private Engine engine;
-    private TextToSpeech tts;
+    /** The app-wide voice ({@link Speech}) has answered: the speakers can be shown (for its languages). */
+    private boolean voiceAnswered;
+    /** The translation shown, so it gets its speakers once the voice has answered. */
+    private Lookup shown;
     private EditText input;
     private ProgressBar busy;
     private LinearLayout results;
@@ -93,7 +95,7 @@ public final class BubbleActivity extends Activity {
         input.setHint(R.string.bubble_hint_input);
         input.setHintTextColor(ui.sub);
         input.setTextColor(ui.text);
-        input.setTextSize(19);
+        ui.textSize(input, 19);
         input.setMaxLines(3);
         input.setHorizontallyScrolling(false);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
@@ -151,12 +153,15 @@ public final class BubbleActivity extends Activity {
         Feel.appear(card);
         if (saved == null) showWord(getIntent());
 
-        try {
-            tts = new TextToSpeech(getApplicationContext(), status -> { });
-        } catch (RuntimeException e) {
-            tts = null;
-        }
+        Speech.whenReady(this, voiceReady);
     }
+
+    /** Kept, so that a closed panel can be taken off the voice's waiting list. */
+    private final Runnable voiceReady = () -> {
+        if (isDestroyed()) return;
+        voiceAnswered = true;
+        if (shown != null) show(shown);
+    };
 
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
@@ -193,13 +198,8 @@ public final class BubbleActivity extends Activity {
         handler.removeCallbacksAndMessages(null);
         generation++;
         engine.shutdown();
-        if (tts != null) {
-            try {
-                tts.shutdown();
-            } catch (RuntimeException ignored) {
-                // gone
-            }
-        }
+        Speech.cancel(voiceReady);
+        Speech.stop();
         super.onDestroy();
     }
 
@@ -282,6 +282,7 @@ public final class BubbleActivity extends Activity {
     }
 
     private void message(String m) {
+        shown = null;
         results.removeAllViews();
         TextView t = ui.text(15, ui.sub, Ui.REGULAR);
         t.setText(m);
@@ -290,6 +291,7 @@ public final class BubbleActivity extends Activity {
     }
 
     private void show(Lookup l) {
+        shown = l;
         results.removeAllViews();
         TextView from = ui.line(12, ui.sub, Ui.MEDIUM);
         from.setText(getString(R.string.from_lang, l.source.label));
@@ -320,9 +322,10 @@ public final class BubbleActivity extends Activity {
                 texts.addView(m);
             }
             row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            if (tts != null && r.lang != Lang.FA) {
+            // a speaker once the voice has answered, for each language it has (Persian too, when installed)
+            if (voiceAnswered && Speech.has(r.lang)) {
                 ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, r.lang.label));
-                say.setOnClickListener(v -> speak(r.text, r.lang));
+                say.setOnClickListener(v -> Speech.speak(this, r.text, r.lang));
                 row.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
             }
             ImageButton copy = ui.iconButton(Icons.Kind.COPY, ui.sub, getString(R.string.copy_lang, r.lang.label));
@@ -338,12 +341,4 @@ public final class BubbleActivity extends Activity {
         }
     }
 
-    private void speak(String text, Lang l) {
-        try {
-            tts.setLanguage(MainActivity.locale(l));
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "bubble");
-        } catch (RuntimeException e) {
-            Toast.makeText(this, R.string.speak_failed, Toast.LENGTH_SHORT).show();
-        }
-    }
 }

@@ -94,14 +94,7 @@ final class Speech {
             tts = null;
         } else {
             ready = true;
-            available.clear();
-            for (Lang l : Lang.values()) {
-                try {
-                    if (tts.isLanguageAvailable(locale(l)) >= TextToSpeech.LANG_AVAILABLE) available.add(l);
-                } catch (RuntimeException ignored) {
-                    // engine without this language
-                }
-            }
+            findVoices();
         }
         List<Runnable> told = new ArrayList<>(waiting);
         waiting.clear();
@@ -113,6 +106,25 @@ final class Speech {
         }
     }
 
+    private static void findVoices() {
+        available.clear();
+        for (Lang l : Lang.values()) {
+            try {
+                if (tts.isLanguageAvailable(locale(l)) >= TextToSpeech.LANG_AVAILABLE) available.add(l);
+            } catch (RuntimeException ignored) {
+                // engine without this language
+            }
+        }
+    }
+
+    /**
+     * Asks the engine again which languages it has (a voice may have been installed meanwhile, e.g. from
+     * "Install voice"). Does nothing before the engine has answered.
+     */
+    static void recheck() {
+        if (tts != null && ready) findVoices();
+    }
+
     /** False only once the engine has answered and has no voice for this language. */
     static boolean canSpeak(Lang l) {
         return !failed && (!ready || available.contains(l));
@@ -120,6 +132,14 @@ final class Speech {
 
     /** Reads {@code text} aloud in {@code l}, stopping anything said before. */
     static void speak(Context c, String text, Lang l) {
+        speak(c, text, l, 1f);
+    }
+
+    /**
+     * Reads {@code text} aloud in {@code l} at {@code rate} (1 = normal, 0.6 = slow), stopping anything said
+     * before. The rate is for this text only: the next one is said at the normal rate again.
+     */
+    static void speak(Context c, String text, Lang l, float rate) {
         if (text == null || l == null) return;
         String t = text.trim();
         if (t.isEmpty()) return;
@@ -132,18 +152,29 @@ final class Speech {
         }
         if (!ready) {
             final String said = t;
-            pending = () -> speak(app, said, l);
+            pending = () -> speak(app, said, l, rate);
             return;
         }
         if (!available.contains(l)) {
             Toast.makeText(app, app.getString(R.string.speak_no_voice, l.label), Toast.LENGTH_SHORT).show();
             return;
         }
+        boolean otherRate = rate != 1f;
         try {
             tts.setLanguage(locale(l));
+            // the engine takes the rate with the text when it is queued, so it is set back right after
+            if (otherRate) tts.setSpeechRate(rate);
             tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "trilingo-speech");
         } catch (RuntimeException e) {
             Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+        } finally {
+            if (otherRate) {
+                try {
+                    tts.setSpeechRate(1f);
+                } catch (RuntimeException ignored) {
+                    // engine gone
+                }
+            }
         }
     }
 

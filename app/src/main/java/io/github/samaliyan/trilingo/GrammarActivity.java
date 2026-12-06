@@ -72,7 +72,7 @@ public final class GrammarActivity extends Activity {
         search.setHint(R.string.grammar_search_hint);
         search.setHintTextColor(ui.sub);
         search.setTextColor(ui.text);
-        search.setTextSize(16);
+        ui.textSize(search, 16);
         search.setSingleLine(true);
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         search.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
