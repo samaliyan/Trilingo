@@ -965,8 +965,8 @@ adb shell settings put system user_rotation 1
 sleep 2
 shot 25_landscape 2
 # 1.24: the word group row ("At home · see all") pushes the cards under the keyboard sideways
-adb shell input keyevent KEYCODE_ESCAPE; sleep 1
-scroll_to "PERSIAN"
+# (Back closes the keyboard; the portrait-sized swipes of scroll_to would leave the app sideways)
+if keyboard_up 1; then back; sleep 1; fi
 expect "PERSIAN"
 # sideways there is room for two columns: the meaning is next to the translation, without scrolling
 shot 25b_landscape_two_columns 1
