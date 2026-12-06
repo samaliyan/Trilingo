@@ -265,11 +265,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     // ------------------------------------------------------------------ intents
 
     /**
-     * True when the intent came from the app itself: it names this screen, which is not exported (only the
-     * app may open it). Other apps reach the screen only through its public alias (.Launcher: the launcher
-     * icon, Share, the text menu, OPEN); from there the app's own extras and actions are ignored — another
-     * app must not make it look up text (sent to the translation service, kept in the history) or start
-     * the microphone.
+     * True when the intent came from the app itself: it carries the app's secret token (see internal()).
+     * Other apps can open this screen (launcher icon, Share, the text menu, OPEN), but its own extras and
+     * actions are then ignored — another app must not make it look up text (sent to the translation
+     * service, kept in the history) or start the microphone.
      */
     static boolean fromApp(Intent it) {
         if (it == null) return false;

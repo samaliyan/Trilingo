@@ -45,8 +45,6 @@ wait_for() {
   fail "expected '$1' within ${t}s"; return 1
 }
 back() { adb shell input keyevent KEYCODE_BACK; sleep 0.8; }
-# .Launcher is the app's public entry (an alias of MainActivity); MainActivity itself is not exported, so
-# adb (another app to Android) cannot start it by name
 open_app() { adb shell am start -a io.github.samaliyan.trilingo.OPEN -f 0x14000000 -n "$PKG/.MainActivity" > /dev/null; sleep 2.5; }
 type_text() { adb shell input text "$1"; }
 clear_field() { tap "Clear" > /dev/null || true; }
