@@ -629,7 +629,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             // opens the word on the main screen: all its meanings, examples and grammar
             TextView open = ui.pill(getString(R.string.scan_open_word), false);
             open.setContentDescription(getString(R.string.scan_open_word_desc, found.query));
-            open.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
+            open.setOnClickListener(v -> startActivity(MainActivity.internal(this)
                     .putExtra(MainActivity.EXTRA_TEXT, found.query).putExtra(MainActivity.EXTRA_LANG, found.source.code)));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = ui.dp(10);

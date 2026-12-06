@@ -135,7 +135,7 @@ public final class BubbleActivity extends Activity {
         TextView open = ui.pill(getString(R.string.open_in_app), false);
         open.setOnClickListener(v -> {
             String t = Text.clean(input.getText().toString());
-            Intent it = new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            Intent it = MainActivity.internal(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             if (!t.isEmpty()) it.putExtra(MainActivity.EXTRA_TEXT, t);
             startActivity(it);
             finish();

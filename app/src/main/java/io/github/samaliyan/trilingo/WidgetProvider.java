@@ -90,7 +90,7 @@ public final class WidgetProvider extends AppWidgetProvider {
         } else {
             v.setViewVisibility(R.id.daily, View.GONE);
         }
-        Intent voice = new Intent(c, MainActivity.class).setAction(MainActivity.ACTION_VOICE)
+        Intent voice = MainActivity.internal(c).setAction(MainActivity.ACTION_VOICE)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         v.setOnClickPendingIntent(R.id.btn_voice, PendingIntent.getActivity(c, 10, voice, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         // review the saved words (the translate window of the search bar already has Paste)
@@ -147,7 +147,7 @@ public final class WidgetProvider extends AppWidgetProvider {
     }
 
     static PendingIntent open(Context c, String text, int requestCode) {
-        Intent it = new Intent(c, MainActivity.class).setAction(MainActivity.ACTION_OPEN)
+        Intent it = MainActivity.internal(c).setAction(MainActivity.ACTION_OPEN)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         if (text != null) it.putExtra(MainActivity.EXTRA_TEXT, text);
         return PendingIntent.getActivity(c, requestCode, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

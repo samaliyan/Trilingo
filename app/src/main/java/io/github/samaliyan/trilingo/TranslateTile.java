@@ -12,7 +12,7 @@ public final class TranslateTile extends TileService {
 
     @Override public void onClick() {
         super.onClick();
-        Intent it = new Intent(this, MainActivity.class).setAction(MainActivity.ACTION_OPEN)
+        Intent it = MainActivity.internal(this).setAction(MainActivity.ACTION_OPEN)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         if (Build.VERSION.SDK_INT >= 34) {
             startActivityAndCollapse(PendingIntent.getActivity(this, 100, it,

@@ -317,7 +317,7 @@ public final class NotebookActivity extends Activity {
         back.setEllipsize(android.text.TextUtils.TruncateAt.END);
         Ui.bidi(back);
         row.addView(back, Page.full(ui.dp(4), 0));
-        row.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
+        row.setOnClickListener(v -> startActivity(MainActivity.internal(this)
                 .putExtra(MainActivity.EXTRA_TEXT, w.word).putExtra(MainActivity.EXTRA_LANG, w.lang.code).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
         row.setOnLongClickListener(v -> {
             wordMenu(w);

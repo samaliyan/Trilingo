@@ -114,6 +114,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        token(this);                                   // before any intent is read: see internal()
         store = new Store(this);
         // First start of a new install: a short introduction. (Updated installs already know the app.)
         boolean introduce = false;
@@ -271,8 +272,37 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * the microphone.
      */
     static boolean fromApp(Intent it) {
-        ComponentName c = it == null ? null : it.getComponent();
-        return c != null && MainActivity.class.getName().equals(c.getClassName());
+        if (it == null) return false;
+        String t = it.getStringExtra(EXTRA_TOKEN);
+        return t != null && sToken != null && t.equals(sToken);
+    }
+
+    static final String EXTRA_TOKEN = "io.github.samaliyan.trilingo.TOKEN";
+    private static volatile String sToken;
+
+    /**
+     * An intent to the main screen from the app itself (other screens, widgets, tile, bubble): it carries a
+     * secret made once per install, so the app's own extras (a word to look up, the microphone) are honoured
+     * only for the app, not for any other app that starts the exported main screen.
+     */
+    static Intent internal(android.content.Context c) {
+        return new Intent(c, MainActivity.class).putExtra(EXTRA_TOKEN, token(c));
+    }
+
+    static synchronized String token(android.content.Context c) {
+        if (sToken != null) return sToken;
+        android.content.SharedPreferences p = c.getApplicationContext().getSharedPreferences("internal", MODE_PRIVATE);
+        String t = p.getString("token", null);
+        if (t == null) {
+            byte[] b = new byte[16];
+            new java.security.SecureRandom().nextBytes(b);
+            StringBuilder sb = new StringBuilder();
+            for (byte x : b) sb.append(String.format(java.util.Locale.ROOT, "%02x", x));
+            t = sb.toString();
+            p.edit().putString("token", t).apply();
+        }
+        sToken = t;
+        return t;
     }
 
     /** Text handed to the app: selected text ("Trilingo" in the text menu), shared text, or a widget row. */

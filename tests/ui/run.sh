@@ -47,7 +47,7 @@ wait_for() {
 back() { adb shell input keyevent KEYCODE_BACK; sleep 0.8; }
 # .Launcher is the app's public entry (an alias of MainActivity); MainActivity itself is not exported, so
 # adb (another app to Android) cannot start it by name
-open_app() { adb shell am start -a io.github.samaliyan.trilingo.OPEN -f 0x14000000 -n "$PKG/.Launcher" > /dev/null; sleep 2.5; }
+open_app() { adb shell am start -a io.github.samaliyan.trilingo.OPEN -f 0x14000000 -n "$PKG/.MainActivity" > /dev/null; sleep 2.5; }
 type_text() { adb shell input text "$1"; }
 clear_field() { tap "Clear" > /dev/null || true; }
 # scroll_to LABEL [REGEX] → scrolls the screen down in small steps until it is visible (fails if never)
@@ -89,7 +89,7 @@ adb logcat -c
 adb shell settings put global window_animation_scale 0
 
 # 1. First start: the introduction (4 pages), then the main screen with the keyboard up
-adb shell am start -W -n "$PKG/.Launcher" > /dev/null; sleep 3
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 3
 shot 00_intro_1
 expect "Translate in a moment"
 tap "Next" "^Next$"; shot 00_intro_2 0.6
@@ -269,7 +269,7 @@ expect "دارم" "^دارم$"
 adb shell input swipe 540 1700 540 500 300; sleep 0.8
 shot 03g_conjugation_persian_scrolled 1
 back
-adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'رفتن' -n $PKG/.Launcher" > /dev/null
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'رفتن' -n $PKG/.MainActivity" > /dev/null
 wait_for "Conjugation" "" 20
 scroll_to "Conjugation"; tap "Conjugation"
 sleep 1
@@ -693,7 +693,7 @@ back
 scroll_to "number meaning" "^MEANING IN PERSIAN$"
 shot 06b_number 1
 # Persian digits from another app: ۸ → هشت
-adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT '۸' -n $PKG/.Launcher" > /dev/null
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT '۸' -n $PKG/.MainActivity" > /dev/null
 sleep 2
 wait_for "eight" "(?i)^eight$" 15
 shot 06c_persian_digit 1
@@ -711,7 +711,7 @@ wait_for "a meaning, never empty" "^(Meaning of .*|From Wikipedia|Meaning of the
 shot 06d_compound 1
 
 # 6. Persian text from another app's text menu (PROCESS_TEXT)
-adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'خانه' -n $PKG/.Launcher" > /dev/null
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'خانه' -n $PKG/.MainActivity" > /dev/null
 sleep 2
 wait_for "From Persian" "^From Persian" 20
 shot 07_persian_from_text_menu 1.5
@@ -1002,7 +1002,7 @@ elif [ -f old.apk ]; then
   adb uninstall "$PKG" > /dev/null
   adb install old.apk > /dev/null && log "old build installed"
   adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow
-  adb shell am start -n "$PKG/.Launcher" > /dev/null
+  adb shell am start -n "$PKG/.MainActivity" > /dev/null
   sleep 4
   [ -n "$(nfind "Skip" "^Skip$")" ] && tap "Skip" "^Skip$"          # a new install shows the introduction first
   wait_for "Update available" "" 90
