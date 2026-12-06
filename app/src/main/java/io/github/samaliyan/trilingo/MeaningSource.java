@@ -53,6 +53,13 @@ final class MeaningSource {
         return null;
     }
 
+    /**
+     * The longest all picture searches of one word may take together (ms). A slow network would else keep
+     * trying source after source (Wiktionary, Wikipedia, several drawings, photos) for minutes; after it no
+     * further source is asked and the picture is incomplete (tried again later).
+     */
+    static final long PICTURE_TIME = 20_000;
+
     /** Meaning of the typed word (see {@link #load(Lookup, Fetch, Resolver)}), without the extra sources. */
     static Meaning load(Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Words enWords) throws IOException {
         return load(l, net, german, enWords, null);
@@ -66,6 +73,8 @@ final class MeaningSource {
      * 4. else the meaning of its English translation;
      * 5. a sentence or longer phrase: its words with their translations;
      * 6. at the very last, its translations, said as such.
+     * The same as {@link #loadText} followed by {@link #loadPicture}; the screen calls them one by one, so the
+     * explanation is shown while the picture is still being looked for.
      */
     static Meaning load(Lookup l, Fetch net, Resolver r) throws IOException {
         return load(l, net, r == null ? null : r::germanCase, r == null ? null : r.en, r);
@@ -73,21 +82,90 @@ final class MeaningSource {
 
     private static Meaning load(Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Words enWords, Resolver r)
             throws IOException {
-        Meaning m = loadAll(l, net, german, enWords, r);
+        IOException[] err = new IOException[1];
+        Meaning m = text(l, net, german, enWords, r, err);
+        withPicture(m, pictureOf(m, l, net, german, r, PICTURE_TIME));
+        failed(m, err[0]);
+        return m;
+    }
+
+    /**
+     * Only the meaning's text (and a picture the word's own page has): no picture search. {@code incomplete}
+     * when a source did not answer; throws when nothing at all could be shown because of that.
+     */
+    static Meaning loadText(Lookup l, Fetch net, Resolver r) throws IOException {
+        return loadText(l, net, r == null ? null : r::germanCase, r == null ? null : r.en, r);
+    }
+
+    static Meaning loadText(Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Words enWords) throws IOException {
+        return loadText(l, net, german, enWords, null);
+    }
+
+    private static Meaning loadText(Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Words enWords,
+                                    Resolver r) throws IOException {
+        IOException[] err = new IOException[1];
+        Meaning m = text(l, net, german, enWords, r, err);
+        failed(m, err[0]);
+        return m;
+    }
+
+    /**
+     * The picture for a meaning from {@link #loadText}, looked for as {@link #load} does: a meaning holding only
+     * the picture (image, caption and source; all "" for none) and {@code incomplete} when a search did not
+     * answer or the searches took longer than {@code timeMs} together (then no further source is asked).
+     * {@code text} is not changed; see {@link #withPicture}.
+     */
+    static Meaning loadPicture(Meaning text, Lookup l, Fetch net, Resolver r, long timeMs) {
+        return pictureOf(text, l, net, r == null ? null : r::germanCase, r, timeMs);
+    }
+
+    static Meaning loadPicture(Meaning text, Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, long timeMs) {
+        return pictureOf(text, l, net, german, null, timeMs);
+    }
+
+    /** The meaning with the picture found for it by {@link #loadPicture}. */
+    static void withPicture(Meaning m, Meaning picture) {
+        m.image = picture.image;
+        m.imageCaption = picture.imageCaption;
+        m.imageSource = picture.imageSource;
+        if (picture.incomplete) m.incomplete = true;
+    }
+
+    private static Meaning pictureOf(Meaning text, Lookup l, Fetch net, java.util.function.UnaryOperator<String> german,
+                                     Resolver r, long timeMs) {
+        long end = System.nanoTime() + Math.max(0, timeMs) * 1_000_000L;
+        boolean[] late = new boolean[1];
+        Fetch timed = url -> {
+            if (System.nanoTime() - end > 0) {
+                late[0] = true;
+                throw new IOException("picture search took too long");
+            }
+            return net.get(url);
+        };
+        // chosen with the explanations as the dictionary gave them, starting from the page's own picture
+        Meaning p = new Meaning(text.lang, text.word);
+        p.senses.addAll(text.pictureSenses != null ? text.pictureSenses : text.senses);
+        p.image = text.image;
+        p.imageCaption = text.imageCaption;
+        p.imageSource = text.imageSource;
+        if (word(l) != null) picture(p, l, timed, german, r);
         if (!l.sense.isEmpty() && l.source == Lang.EN) {
-            forSense(m, l.sense, net, german, enWords);
-            mainKindFirst(m, l);
             // the picture of the chosen meaning (anziehen for "put on" as wear), not of the word's first one
-            Meaning p = new Meaning(m.lang, m.word);
-            picture(p, l, net, german, r);
-            if (p.incomplete) m.incomplete = true;
-            if (!p.image.isEmpty()) {
-                m.image = p.image;
-                m.imageCaption = p.imageCaption;
-                m.imageSource = p.imageSource;
+            Meaning s = new Meaning(p.lang, p.word);
+            picture(s, l, timed, german, r);
+            if (s.incomplete) p.incomplete = true;
+            if (!s.image.isEmpty()) {
+                p.image = s.image;
+                p.imageCaption = s.imageCaption;
+                p.imageSource = s.imageSource;
             }
         }
-        return m;
+        Meaning out = new Meaning(text.lang, text.word);
+        out.image = p.image;
+        out.imageCaption = p.imageCaption;
+        out.imageSource = p.imageSource;
+        out.incomplete = p.incomplete || late[0];
+        return out;
     }
 
     /**
@@ -118,12 +196,15 @@ final class MeaningSource {
         }
     }
 
-    private static Meaning loadAll(Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Words enWords, Resolver r)
-            throws IOException {
+    /**
+     * The explanation (no picture search; a picture its own page has, a Wiktionary or Wikipedia one, is kept).
+     * A source that did not answer is noted in {@code err}.
+     */
+    private static Meaning text(Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, Words enWords, Resolver r,
+                                IOException[] err) {
         String w = word(l);
         // one dictionary that does not answer (rate limit, server error) does not stop the others; only when
         // nothing at all could be shown is the failure passed on (the screen then offers to try again)
-        IOException[] err = new IOException[1];
         Meaning m;
         if (w == null) {
             m = new Meaning(l.source, Text.clean(l.query));
@@ -165,12 +246,20 @@ final class MeaningSource {
         // a sentence (or a word with no entry of its own): the meanings of its words, in its own language
         if (m.isEmpty() && r != null) words(m, l, net, german, enWords, r, err);
         // never the meaning of a translation: the meaning section is only in the word's own language
-        if (w != null) picture(m, l, net, german, r);
-        if (err[0] != null) {
-            if (m.isEmpty() && m.image.isEmpty()) throw err[0];
-            m.incomplete = true;
+        if (!l.sense.isEmpty() && l.source == Lang.EN) {
+            // the word's picture is looked for with its explanations in the dictionary's order
+            m.pictureSenses = new ArrayList<>(m.senses);
+            forSense(m, l.sense, net, german, enWords);
+            mainKindFirst(m, l);
         }
         return m;
+    }
+
+    /** A source did not answer: nothing to show at all is a failure (try again), else the meaning is incomplete. */
+    private static void failed(Meaning m, IOException e) throws IOException {
+        if (e == null) return;
+        if (m.isEmpty() && m.image.isEmpty()) throw e;
+        m.incomplete = true;
     }
 
     /** "Hund: Haustier, das …" for up to 5 words of the text, each from its own language's dictionary. */

@@ -132,6 +132,27 @@ public final class WordsTest {
         eq(null, nouns.lookup("schnell"), "adjective is not a noun");
         eq(null, nouns.lookup("das Haus"), "phrase is not looked up");
         eq(null, nouns.lookup(""), "empty");
+        // nouns used only in the plural: "die Leute", not "das / der Leut"; no gender, so no article quiz
+        for (String w : new String[]{"Leute", "Eltern", "Ferien", "Geschwister", "Kosten", "Möbel"}) {
+            n = nouns.lookup(w);
+            eq(w, n == null ? null : n.noun, "plural-only noun is its own entry: " + w);
+            eq("die", n == null ? null : n.articles(), "die " + w);
+            eq("", n == null ? null : n.plural(), "no other plural: " + w);
+            ok(n != null && n.pluralOnly && n.genders.isEmpty(), "plural only, no gender: " + w);
+        }
+        n = nouns.lookup("leute");
+        eq("die Leute", n == null ? null : n.articles() + " " + n.noun, "typed in lower case");
+        n = nouns.lookup("Sommerferien");                    // compound: the last part is plural-only
+        ok(n != null && n.pluralOnly && "die".equals(n.articles()), "die Sommerferien");
+        eq(0, n == null ? -1 : n.genders.size(), "compound of a plural-only noun has no gender");
+        n = nouns.lookup("Leut");                              // the old singular stays
+        ok(n != null && !n.pluralOnly && n.genders.size() == 2, "Leut keeps its genders");
+        eq("das", Nouns.article("n"), "old codes unchanged");
+        eq("die", Nouns.article(Nouns.PLURAL_ONLY), "plural article");
+        Nouns tiny = new Nouns(java.util.Arrays.asList("Haus\tn:Häuser", "Leute\tp:", "See\tm:Seen;f:Seen"));
+        eq(3, tiny.size(), "old and new lines read together");
+        eq("das", tiny.exact("Haus").articles(), "old line still valid");
+        ok(tiny.exact("Leute").pluralOnly, "new line read");
 
         eq("Tisch", de.canonical("tisch"), "canonical German casing");
         eq("gehen", de.canonical("Gehen"), "verbs stay lower case");

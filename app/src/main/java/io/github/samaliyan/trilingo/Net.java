@@ -56,12 +56,33 @@ final class Net {
         void done(T result, Exception error);
     }
 
+    /**
+     * The meaning and picture searches of looked-up words: their own threads, so many words looked up quickly
+     * (each search may wait on slow sources) do not hold up translations and the rest of the app.
+     */
+    static final ExecutorService MEANINGS = Executors.newFixedThreadPool(3, r -> {
+        Thread t = new Thread(r, "meaning");
+        t.setDaemon(true);
+        return t;
+    });
+
     /** Runs {@code job} in the background and gives its result (or error) on the main thread. */
     static <T> void run(java.util.concurrent.Callable<T> job, Done<T> done) {
-        POOL.execute(() -> {
+        run(POOL, null, job, done);
+    }
+
+    /**
+     * Runs {@code job} on {@code pool}. When {@code wanted} (may be null) says no as the job's turn comes (the
+     * user has looked up another word meanwhile), the job is not run: {@code done} gets a
+     * {@link java.util.concurrent.CancellationException} instead, so no network work is spent on it.
+     */
+    static <T> void run(ExecutorService pool, java.util.function.BooleanSupplier wanted, java.util.concurrent.Callable<T> job,
+                        Done<T> done) {
+        pool.execute(() -> {
             T r = null;
             Exception err = null;
             try {
+                if (wanted != null && !wanted.getAsBoolean()) throw new java.util.concurrent.CancellationException("not shown any more");
                 r = job.call();
             } catch (Exception e) {
                 err = e;

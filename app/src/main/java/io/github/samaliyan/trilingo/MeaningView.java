@@ -36,14 +36,21 @@ final class MeaningView {
         void openWord(String word);
     }
 
-    /** The last 150 meanings (a phone keeps the app for days: not every word ever looked up). */
-    private static final Map<String, Meaning> CACHE = new java.util.LinkedHashMap<String, Meaning>(64, 0.75f, true) {
-        private static final long serialVersionUID = 1L;
+    /**
+     * The last 150 meanings (a phone keeps the app for days: not every word ever looked up): their text, and
+     * their picture apart, so a picture search that did not answer does not keep the text from being kept.
+     */
+    private static final Map<String, Meaning> TEXTS = lru(), PICTURES = lru();
 
-        @Override protected boolean removeEldestEntry(Map.Entry<String, Meaning> e) {
-            return size() > 150;
-        }
-    };
+    private static Map<String, Meaning> lru() {
+        return new java.util.LinkedHashMap<String, Meaning>(64, 0.75f, true) {
+            private static final long serialVersionUID = 1L;
+
+            @Override protected boolean removeEldestEntry(Map.Entry<String, Meaning> e) {
+                return size() > 150;
+            }
+        };
+    }
 
     private final Activity act;
     private final Ui ui;
@@ -80,87 +87,132 @@ final class MeaningView {
     }
 
     /**
-     * The picture and the meaning, filled in when they arrive. {@code pictureBox} receives the picture
-     * (it may be placed elsewhere on the screen), {@code meaningBox} the meaning.
+     * The picture and the meaning, filled in when they arrive: the meaning's text first, then (it may take
+     * longer: many sources are asked) the picture. {@code pictureBox} receives the picture (it may be placed
+     * elsewhere on the screen), {@code meaningBox} the meaning.
      */
     void fill(Lookup l, LinearLayout pictureBox, LinearLayout meaningBox) {
         // The boxes of the result on screen now: a load already running for the same word (the screen was
         // redrawn, e.g. the dictionary answer replaced by the service's) fills these instead of starting again.
-        shownKey = key(l);
+        final String k = key(l);
+        shownKey = k;
         shownPicture = pictureBox;
         shownMeaning = meaningBox;
-        Meaning cached = CACHE.get(key(l));
-        // a Pixabay picture's address expires after a day: an old meaning with one is loaded again
-        if (cached != null && cached.expired(System.currentTimeMillis())) {
-            CACHE.remove(key(l));
-            cached = null;
-        }
+        Meaning cached = TEXTS.get(k);
         if (cached != null) {
-            show(l, cached, pictureBox, meaningBox);
+            showText(l, cached, pictureBox, meaningBox);
+            loadPicture(l, k, cached);
             return;
         }
+        pictureBox.removeAllViews();
         meaningBox.removeAllViews();
         meaningBox.addView(loadingRow());
-        if (loading.contains(key(l))) return;
-        final String k = key(l);
-        loading.add(k);
-        Net.run(() -> MeaningSource.load(l, Net::get, Lexicon.resolver()), (m, err) -> {
-            loading.remove(k);
-            // kept for this session, unless a picture search failed: then the next look tries again
-            if (m != null && !m.incomplete) {
-                m.loadedAt = System.currentTimeMillis();
-                CACHE.put(k, m);
+        if (loadingText.contains(k)) return;
+        loadingText.add(k);
+        // not started at all when another word is shown by the time its turn comes (words looked up quickly)
+        Net.run(Net.MEANINGS, () -> k.equals(shownKey), () -> MeaningSource.loadText(l, Net::get, Lexicon.resolver()), (m, err) -> {
+            loadingText.remove(k);
+            if (act.isDestroyed()) return;
+            if (err instanceof java.util.concurrent.CancellationException) {
+                // skipped, but the word is on screen again: loaded now
+                if (k.equals(shownKey)) fill(l, shownPicture, shownMeaning);
+                return;
             }
-            if (!k.equals(shownKey) || act.isDestroyed()) return;
+            // kept for this session, unless a source did not answer: then the next look tries again
+            if (m != null && !m.incomplete) TEXTS.put(k, m);
+            if (!k.equals(shownKey)) return;
             LinearLayout pb = shownPicture, mb = shownMeaning;
             if (m == null) {
                 mb.removeAllViews();
                 mb.addView(note(act.getString(R.string.meaning_failed), true, () -> fill(l, pb, mb)));
                 return;
             }
-            show(l, m, pb, mb);
-            if (m.incomplete && m.image.isEmpty()) retryPicture(l, k);
+            showText(l, m, pb, mb);
+            loadPicture(l, k, m);
         });
+    }
+
+    /** The picture of the meaning {@code text} (shown now): from the cache, or looked for. */
+    private void loadPicture(Lookup l, String k, Meaning text) {
+        Meaning cached = PICTURES.get(k);
+        // a Pixabay picture's address expires after a day: an old one is looked for again
+        if (cached != null && cached.expired(System.currentTimeMillis())) {
+            PICTURES.remove(k);
+            cached = null;
+        }
+        if (cached != null) {
+            showPicture(l, cached, shownPicture);
+            return;
+        }
+        if (loadingPicture.contains(k)) return;
+        loadingPicture.add(k);
+        Net.run(Net.MEANINGS, () -> k.equals(shownKey),
+                () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME), (p, err) -> {
+            loadingPicture.remove(k);
+            if (act.isDestroyed()) return;
+            if (err instanceof java.util.concurrent.CancellationException) {
+                if (k.equals(shownKey)) loadPicture(l, k, text);
+                return;
+            }
+            keepPicture(k, text, p);
+            if (p == null || !k.equals(shownKey)) return;
+            showPicture(l, p, shownPicture);
+            if (p.incomplete && p.image.isEmpty()) retryPicture(l, k, text);
+        });
+    }
+
+    /** Kept when every search answered, for a complete meaning (a picture chosen with all its explanations). */
+    private static void keepPicture(String k, Meaning text, Meaning p) {
+        if (p == null || p.incomplete || text.incomplete) return;
+        p.loadedAt = System.currentTimeMillis();
+        PICTURES.put(k, p);
     }
 
     /** Words whose picture was asked for again (once each): a search that did not answer may answer now. */
     private final java.util.Set<String> retried = new java.util.HashSet<>();
 
     /**
-     * A picture search did not answer: a few seconds later the meaning is loaded once more in the background,
-     * and shown again only if it now has a picture (the explanation on screen is not replaced by a spinner).
+     * A picture search did not answer: a few seconds later only the picture is looked for once more in the
+     * background, and shown if there is one now (the explanation on screen stays as it is).
      */
-    private void retryPicture(Lookup l, String k) {
+    private void retryPicture(Lookup l, String k, Meaning text) {
         if (!retried.add(k)) return;
         Net.MAIN.postDelayed(() -> {
-            if (!k.equals(shownKey) || act.isDestroyed()) return;
-            Net.run(() -> MeaningSource.load(l, Net::get, Lexicon.resolver()), (m, err) -> {
-                if (m == null || m.image.isEmpty()) return;
-                if (!m.incomplete) {
-                    m.loadedAt = System.currentTimeMillis();
-                    CACHE.put(k, m);
-                }
+            if (!k.equals(shownKey) || act.isDestroyed() || loadingPicture.contains(k)) return;
+            loadingPicture.add(k);
+            Net.run(Net.MEANINGS, () -> k.equals(shownKey),
+                    () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME), (p, err) -> {
+                loadingPicture.remove(k);
+                if (p == null || p.image.isEmpty()) return;
+                keepPicture(k, text, p);
                 if (!k.equals(shownKey) || act.isDestroyed()) return;
-                show(l, m, shownPicture, shownMeaning);
+                showPicture(l, p, shownPicture);
             });
         }, 4000);
     }
 
-    private final java.util.Set<String> loading = new java.util.HashSet<>();
-    private String shownKey = "";
+    private final java.util.Set<String> loadingText = new java.util.HashSet<>(), loadingPicture = new java.util.HashSet<>();
+    /** The word on screen; read by the meaning threads too (a load for another word is not started). */
+    private volatile String shownKey = "";
     private LinearLayout shownPicture, shownMeaning;
 
-    private void show(Lookup l, Meaning m, LinearLayout pictureBox, LinearLayout meaningBox) {
+    /** The meaning's text; the picture box stays empty until the picture search has answered. */
+    private void showText(Lookup l, Meaning m, LinearLayout pictureBox, LinearLayout meaningBox) {
         pictureBox.removeAllViews();
         meaningBox.removeAllViews();
-        if (!m.image.isEmpty()) picture(m, pictureBox);
+        meaningBox.addView(meaningCard(l, m));
+    }
+
+    /** The picture found ({@code p}: see MeaningSource.loadPicture), or the app's own drawing of a number, day … */
+    private void showPicture(Lookup l, Meaning p, LinearLayout pictureBox) {
+        pictureBox.removeAllViews();
+        if (!p.image.isEmpty()) picture(p, pictureBox);
         else if (Resolver.NUMBER.equals(l.service)) numberPicture(l, pictureBox);
         else {
             Topics topics = Topics.get();
             Topics.Hit h = topics == null ? null : topics.drawn(l);
             if (h != null) topicPicture(h, l.source, pictureBox);
         }
-        meaningBox.addView(meaningCard(l, m));
     }
 
     // ------------------------------------------------------------------ picture

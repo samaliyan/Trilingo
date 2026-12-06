@@ -10463,6 +10463,7 @@ Elster	f:Elstern
 Elsässer	m:Elsässer
 Elsässerin	f:Elsässerinnen
 Elter	m:Eltern
+Eltern	p:
 Elternabend	m:Elternabende
 Elterngespräch	n:Elterngespräche
 Elternhaus	n:Elternhäuser
@@ -12360,6 +12361,7 @@ Fenstervorhang	m:Fenstervorhänge
 Fentanyl	n:Fentanyle
 Fenz	f:Fenzen
 Ferge	m:Fergen
+Ferien	p:
 Ferienarbeit	f:Ferienarbeiten
 Feriendomizil	n:Feriendomizile
 Feriendorf	n:Feriendörfer
@@ -13111,6 +13113,7 @@ Flirt	m:Flirts
 Flittchen	n:Flittchen
 Flitter	m:Flitter
 Flitterkram	m:
+Flitterwochen	p:
 Flitzebogen	m:Flitzebogen
 Flitzer	m:Flitzer
 Flitzpiepe	f:Flitzpiepen
@@ -15765,7 +15768,7 @@ Geschwindigkeitsmesser	m:Geschwindigkeitsmesser
 Geschwindigkeitsrausch	m:Geschwindigkeitsräusche
 Geschwindigkeitsrekord	m:Geschwindigkeitsrekorde
 Geschwindigkeitsübertretung	f:Geschwindigkeitsübertretungen
-Geschwister	n:Geschwister
+Geschwister	p:
 Geschwisterchen	n:Geschwisterchen
 Geschwisterkind	n:Geschwisterkinder
 Geschworene	f:
@@ -16902,6 +16905,7 @@ Großbäuerin	f:Großbäuerinnen
 Großdyn	n:Großdyn
 Große	f:
 Großeinsatz	m:Großeinsätze
+Großeltern	p:
 Großer	m:
 Großereignis	n:Großereignisse
 Großfamilie	f:Großfamilien
@@ -23662,6 +23666,7 @@ Kossät	m:Kossäten
 Kossäte	m:Kossäten
 Kost	f:
 Kostbarkeit	f:Kostbarkeiten
+Kosten	p:
 Kostenerstattung	f:Kostenerstattungen
 Kostenpunkt	m:Kostenpunkte
 Kostenrechnung	f:Kostenrechnungen
@@ -25866,6 +25871,7 @@ Leumundszeuge	m:Leumundszeugen
 Leumundszeugin	f:Leumundszeuginnen
 Leumundszeugnis	n:Leumundszeugnisse
 Leut	n:Leute;m:Leute
+Leute	p:
 Leutnant	m:Leutnante
 Leutseligkeit	f:Leutseligkeiten
 Levade	f:Levaden
@@ -27319,6 +27325,7 @@ Maschinist	m:Maschinisten
 Masel	n:
 Masen	f:
 Maser	m:Maser;f:Masern
+Masern	p:
 Maserung	f:Maserungen
 Mashie	m:Mashies
 Mashup	n:Mashups
@@ -29363,7 +29370,7 @@ Mäzenatentum	n:
 Mäzenin	f:Mäzeninnen
 Mäßigen	n:
 Mäßigung	f:Mäßigungen
-Möbel	n:Möbel
+Möbel	p:
 Möbelgeschäft	n:Möbelgeschäfte
 Möbelhaus	n:Möbelhäuser
 Möbelhändler	m:Möbelhändler
@@ -40465,6 +40472,7 @@ Sperrmüll	m:
 Sperrstunde	f:Sperrstunden
 Sperrung	f:Sperrungen
 Sperrzone	f:Sperrzonen
+Spesen	p:
 Spesenrechnung	f:Spesenrechnungen
 Spezi	m:Spezis
 Spezialeinheit	f:Spezialeinheiten
@@ -45323,6 +45331,7 @@ Unkenruf	m:Unkenrufe
 Unkeuschheit	f:
 Unklarheit	f:Unklarheiten
 Unkonzentriertheit	f:Unkonzentriertheiten
+Unkosten	p:
 Unkraut	n:Unkräuter
 Unlogik	f:Unlogiken
 Unlust	f:

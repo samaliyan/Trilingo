@@ -303,11 +303,61 @@ public final class LearnTest {
         Lookup dog = new Lookup("dog", Lang.EN, Arrays.asList(new Lookup.Result(Lang.DE, "Köter", Collections.emptyList())), "Google", 0);
         m = MeaningSource.load(dog, net, cas, en);
         ok(m.image.startsWith("https://") && "Wikipedia".equals(m.imageSource), "Wikipedia picture: " + m.image);
+        textFirst(dog, m, net, asked, cas, en);
         // a sentence: nothing asked
         asked.clear();
         Lookup sentence = new Lookup("how are you doing today my friend", Lang.EN, Collections.emptyList(), "Google", 0);
         ok(MeaningSource.load(sentence, net, cas, en).isEmpty() && asked.isEmpty(), "no meaning for a sentence");
         eq("Haus", MeaningSource.germanWord(house), "German word without article");
+    }
+
+    /**
+     * The screen shows the meaning's text first (no picture source asked), then the picture, found apart as
+     * load() finds it; the picture searches stop after their time.
+     */
+    static void textFirst(Lookup dog, Meaning loaded, MeaningSource.Fetch net, List<String> asked,
+                          java.util.function.UnaryOperator<String> cas, Words en) throws IOException {
+        asked.clear();
+        Meaning text = MeaningSource.loadText(dog, net, cas, en);
+        ok(!text.isEmpty() && text.image.isEmpty() && !text.incomplete, "text only: the meaning, no picture yet");
+        ok(!asked.isEmpty(), "text only: the dictionary is asked");
+        for (String u : asked)
+            ok(!u.contains("wikipedia.org") && !u.contains("arasaac") && !u.contains("pixabay") && !u.contains("unsplash"),
+                    "text only: no picture source asked: " + u);
+        asked.clear();
+        Meaning pic = MeaningSource.loadPicture(text, dog, net, cas, MeaningSource.PICTURE_TIME);
+        ok(asked.stream().anyMatch(u -> u.contains("wikipedia.org")), "picture apart: Wikipedia asked: " + asked);
+        eq(loaded.image, pic.image, "picture apart: the same picture as load()");
+        eq(loaded.imageSource, pic.imageSource, "picture apart: the same source");
+        ok(!pic.incomplete && pic.senses.isEmpty(), "picture apart: only the picture, complete");
+        ok(text.image.isEmpty(), "the text is not changed by the picture search");
+        MeaningSource.withPicture(text, pic);
+        eq(loaded.image, text.image, "text with its picture = load()");
+        eq(loaded.senses.size(), text.senses.size(), "text with its picture: the same meanings");
+
+        // a slow network: every request takes 300 ms, nothing is found
+        List<String> slowAsked = java.util.Collections.synchronizedList(new ArrayList<>());
+        MeaningSource.Fetch slow = url -> {
+            slowAsked.add(url);
+            try {
+                Thread.sleep(300);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            return "";
+        };
+        Meaning text2 = MeaningSource.loadText(dog, net, cas, en);
+        Meaning all = MeaningSource.loadPicture(text2, dog, slow, cas, 60_000);
+        int every = slowAsked.size();
+        ok(all.image.isEmpty() && !all.incomplete, "slow but in time: no picture, complete");
+        ok(every >= 3, "in time: every source asked (" + every + "): " + slowAsked);
+        slowAsked.clear();
+        long t0 = System.nanoTime();
+        Meaning late = MeaningSource.loadPicture(text2, dog, slow, cas, 500);
+        long ms = (System.nanoTime() - t0) / 1_000_000;
+        ok(late.incomplete, "too slow: the picture is incomplete (tried again later)");
+        ok(slowAsked.size() < every, "too slow: no further source asked (" + slowAsked.size() + " of " + every + ")");
+        ok(ms < 1500, "too slow: stops after its time (" + ms + " ms)");
     }
 
     static void levels() throws IOException {
@@ -426,6 +476,7 @@ public final class LearnTest {
                 if (!q.hint.equals("der, die or das?")) continue;
                 String noun = q.prompt.substring(4);
                 ok(Character.isUpperCase(noun.charAt(0)), "a noun: " + noun);
+                ok(!nouns.lookup(noun).pluralOnly, "no article quiz for a plural-only noun: " + noun);
                 eq(Nouns.article(nouns.lookup(noun).genders.get(0)), q.options.get(q.answer), "article of " + noun);
             }
         }

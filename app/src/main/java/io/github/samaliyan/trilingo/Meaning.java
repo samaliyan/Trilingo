@@ -41,6 +41,11 @@ final class Meaning {
     /** When this meaning was loaded (ms; 0: not set): a Pixabay picture's address works for 24 hours only. */
     long loadedAt;
     /**
+     * The explanations in the dictionary's order, when they were put in another for a chosen meaning ("put on"
+     * as wear); null otherwise. The picture is looked for with these (see MeaningSource.loadPicture).
+     */
+    List<Sense> pictureSenses;
+    /**
      * When the meaning is not the word's own entry, what it is instead ("Meaning of Assistentin", "From
      * Wikipedia", "The words of this sentence"); "" for the word's own meaning. Kind: one of NOTE_*.
      */

@@ -14,22 +14,34 @@ import java.util.Locale;
  * German nouns with their article (der / die / das) and plural, from German Wiktionary
  * (see tools/build_data.py). Plural forms are found too (Häuser → das Haus), and compound nouns take
  * the article of their last part (Haustür → die Tür → die Haustür). Pure Java.
+ * <p>
+ * Format of {@code de_nouns.txt}: {@code Lemma<TAB>gender:Plural;gender:Plural}, gender m, f or n. A noun used
+ * only in the plural (die Leute, die Eltern) is written {@code Leute<TAB>p:}: it has no gender (so no article
+ * quiz asks for one), and its article is the plural "die".
  */
 final class Nouns {
     /** A noun's article(s) and plural. Some nouns have several genders (der See / die See). */
     static final class Info {
         final String noun;
-        final List<String> genders;     // "m", "f", "n"
+        final List<String> genders;     // "m", "f", "n"; empty for a plural-only noun
         final List<String> plurals;     // same order; "" when there is none
+        /** Used only in the plural (die Leute, die Eltern, die Ferien): no gender, no other form. */
+        final boolean pluralOnly;
 
         Info(String noun, List<String> genders, List<String> plurals) {
+            this(noun, genders, plurals, false);
+        }
+
+        Info(String noun, List<String> genders, List<String> plurals, boolean pluralOnly) {
             this.noun = noun;
             this.genders = genders;
             this.plurals = plurals;
+            this.pluralOnly = pluralOnly;
         }
 
-        /** "der", "die", "das" or e.g. "der / die" */
+        /** "der", "die", "das" or e.g. "der / die"; "die" for a plural-only noun (die Leute) */
         String articles() {
+            if (pluralOnly) return "die";
             List<String> a = new ArrayList<>();
             for (String g : genders) {
                 String x = article(g);
@@ -45,10 +57,14 @@ final class Nouns {
         }
     }
 
+    /** The gender code of a noun used only in the plural (die Leute). */
+    static final String PLURAL_ONLY = "p";
+
     static String article(String gender) {
         switch (gender) {
             case "m": return "der";
             case "f": return "die";
+            case PLURAL_ONLY: return "die";
             default: return "das";
         }
     }
@@ -110,13 +126,21 @@ final class Nouns {
 
     private Info info(int i, String shownAs) {
         List<String> g = new ArrayList<>(), p = new ArrayList<>();
+        boolean pluralOnly = false;
         for (String part : data[i].split(";")) {
             int c = part.indexOf(':');
             if (c <= 0) continue;
-            g.add(part.substring(0, c));
+            String gender = part.substring(0, c);
+            if (gender.equals(PLURAL_ONLY)) {
+                pluralOnly = true;
+                continue;
+            }
+            g.add(gender);
             p.add(part.substring(c + 1));
         }
-        return g.isEmpty() ? null : new Info(shownAs, g, p);
+        // a noun with a singular too keeps its genders (the plural-only mark then says nothing more)
+        if (!g.isEmpty()) return new Info(shownAs, g, p);
+        return pluralOnly ? new Info(shownAs, g, p, true) : null;
     }
 
     /** The noun exactly as written (singular or plural form), without guessing compounds; null if unknown. */
@@ -148,7 +172,7 @@ final class Nouns {
                 if (t == null) return null;
                 List<String> pl = new ArrayList<>();
                 for (String p : t.plurals) pl.add(p.isEmpty() ? "" : head + p.toLowerCase(Locale.GERMAN));
-                return new Info(cap, t.genders, pl);
+                return new Info(cap, t.genders, pl, t.pluralOnly);
             }
             int pi = Arrays.binarySearch(plurals, tail);
             if (pi >= 0) {
@@ -156,7 +180,7 @@ final class Nouns {
                 if (t == null) return null;
                 List<String> pl = new ArrayList<>();
                 for (String p : t.plurals) pl.add(p.isEmpty() ? "" : head + p.toLowerCase(Locale.GERMAN));
-                return new Info(head + lemmas[pluralOf[pi]].toLowerCase(Locale.GERMAN), t.genders, pl);
+                return new Info(head + lemmas[pluralOf[pi]].toLowerCase(Locale.GERMAN), t.genders, pl, t.pluralOnly);
             }
         }
         return null;
