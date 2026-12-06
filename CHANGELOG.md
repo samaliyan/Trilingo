@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.24 — 2026-12-07
+
+A full independent review of the app, with every finding checked and fixed:
+- **Translations**: over 1000 wrong dictionary meanings corrected (Termin was خرما, Rechnung نوک, Brötchen غلط, yes چرا); a correct service answer is no longer replaced by a wrong dictionary word; offensive words are never offered for an innocent spelling (ابی).
+- **German**: über-/unter-/um-/wieder- verbs conjugated correctly (übersetzt, wiederholt, umgezogen); participles lead to their verb (verstanden → verstehen); articles cleaned up (der Bus, der Mensch); Sonne, Wagen, E-Mail added.
+- **Persian**: words with a half space are no longer called typos (می‌گویم); more verb forms recognised (خریدم، نرفتم، بخور); ordinal سی‌ام.
+- **English**: British spellings accepted (colour, centre); no tables for can/must/should; panicked, quitting.
+- **Reliability**: a busy Wikipedia/Wiktionary now shows "try again" instead of "no explanation", and is retried; example sentences likewise.
+- **Safety and data**: a damaged backup can no longer make Settings crash; damaged files keep several copies; failed saves are reported; other apps can no longer grade your cards through the widget; copied passwords are not translated by the bubble; phone backups leave out device-only data.
+- **Screens**: the Learn back arrow asks before quitting a lesson; words opened from Saved words, groups or texts are looked up in their own language; Review, Practice and Dictation survive turning the phone; the bubble stays on screen after rotation; an update downloaded while switching screens is still installed; speech stops when you leave the app.
+
 ## 1.23 — 2026-12-06
 
 - **liblingsplaz** gets "Did you mean Lieblingsplatz" also when the translation service guessed the word itself, and the meaning section shows the meaning of the word meant instead of "No dictionary entry".
