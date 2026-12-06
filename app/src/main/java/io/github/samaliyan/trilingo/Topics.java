@@ -38,9 +38,9 @@ final class Topics {
             return text.get(l);
         }
 
-        /** The word to look up: a German noun without its article. */
+        /** The word to look up: a German noun without its article; of two ("عمو / دایی") the first. */
         String bare(Lang l) {
-            return stripArticle(in(l));
+            return stripArticle(forms(in(l))[0]);
         }
     }
 
@@ -119,44 +119,93 @@ final class Topics {
     private static final java.util.Set<String> CASED = new java.util.HashSet<>(java.util.Arrays.asList(
             "May", "March", "August", "Turkey", "China"));
 
+    /**
+     * English words of a group that more often mean something else (a date in the calendar, the right answer,
+     * a light, kind = sort): typed in English they show the group only when a translation shown is the group's
+     * word (Dattel, خرما). Their German and Persian words are not ambiguous and find the group as usual.
+     */
+    private static final java.util.Set<String> VAGUE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "date", "back", "kind", "spring", "fall", "light", "right", "left", "flat", "tie", "cook", "train",
+            "cool", "point", "ruler"));
+
+    /** An English word of {@link #VAGUE}: its group is not shown for it by itself. */
+    static boolean vague(String english) {
+        return VAGUE.contains(key(Lang.EN, stripArticle(english)));
+    }
+
+    /** The forms of a word: "عمو / دایی" is عمو and دایی (one form for most words). */
+    static String[] forms(String word) {
+        if (word == null) return new String[]{""};
+        String[] f = word.split(" / ");
+        for (int i = 0; i < f.length; i++) f[i] = f[i].trim();
+        return f;
+    }
+
     private void add(Lang l, String word, Hit h) {
         Map<String, List<Hit>> m = index.computeIfAbsent(l, x -> new HashMap<>());
-        if (l == Lang.EN && CASED.contains(word)) {
-            m.computeIfAbsent(word, x -> new ArrayList<>()).add(h);
-            return;
-        }
-        for (String k : new String[]{key(l, word), key(l, stripArticle(word))}) {
-            List<Hit> hs = m.computeIfAbsent(k, x -> new ArrayList<>());
-            boolean there = false;
-            for (Hit o : hs) if (o.topic == h.topic && o.word == h.word) there = true;
-            if (!there) hs.add(h);
+        for (String form : forms(word)) {
+            if (l == Lang.EN && CASED.contains(form)) {
+                m.computeIfAbsent(form, x -> new ArrayList<>()).add(h);
+                continue;
+            }
+            for (String k : new String[]{key(l, word), key(l, form), key(l, stripArticle(form))}) {
+                List<Hit> hs = m.computeIfAbsent(k, x -> new ArrayList<>());
+                boolean there = false;
+                for (Hit o : hs) if (o.topic == h.topic && o.word == h.word) there = true;
+                if (!there) hs.add(h);
+            }
         }
     }
 
-    /** The groups {@code word} (in {@code lang}) is in, with the word itself; empty when none. */
+    /**
+     * The groups {@code word} (in {@code lang}) is in, with the word itself, each group once (پا is leg and
+     * foot, both of Body); empty when none.
+     */
     List<Hit> find(String word, Lang lang) {
         if (word == null || lang == null) return Collections.emptyList();
         Map<String, List<Hit>> m = index.get(lang);
         if (m == null) return Collections.emptyList();
         List<Hit> hs = lang == Lang.EN && CASED.contains(word.trim()) ? m.get(word.trim()) : m.get(key(lang, word));
         if (hs == null) hs = m.get(key(lang, stripArticle(word)));
-        return hs == null ? Collections.emptyList() : hs;
+        if (hs == null) return Collections.emptyList();
+        List<Hit> out = new ArrayList<>();
+        addNew(out, hs);
+        return out;
+    }
+
+    /** Adds the hits of groups not in {@code out} yet. */
+    private static void addNew(List<Hit> out, List<Hit> hs) {
+        for (Hit h : hs) {
+            boolean there = false;
+            for (Hit o : out) if (o.topic == h.topic) there = true;
+            if (!there) out.add(h);
+        }
     }
 
     /**
      * The groups of a lookup: of the typed word, else of a translation shown (a Persian word typed with
-     * another spelling still finds its group through its English or German translation).
+     * another spelling still finds its group through its English or German translation). An English word
+     * with other common meanings (date, light) only through a translation that is the group's word.
      */
     List<Hit> find(Lookup l) {
-        List<Hit> out = new ArrayList<>(find(Text.clean(l.query), l.source));
-        if (out.isEmpty() && l.baseForm != null && !l.baseForm.isEmpty()) out.addAll(find(l.baseForm, l.source));
+        String q = Text.clean(l.query);
+        boolean hasBase = l.baseForm != null && !l.baseForm.isEmpty();
+        String vagueWord = l.source != Lang.EN ? null : vague(q) ? q : hasBase && vague(l.baseForm) ? l.baseForm : null;
+        List<Hit> out = new ArrayList<>();
+        if (vagueWord == null) {
+            addNew(out, find(q, l.source));
+            if (out.isEmpty() && hasBase) addNew(out, find(l.baseForm, l.source));
+        }
         if (out.isEmpty()) {
             for (Lookup.Result r : l.results) {
+                List<Hit> hs = new ArrayList<>();
                 for (Hit h : find(Text.clean(r.text), r.lang)) {
-                    boolean there = false;
-                    for (Hit o : out) if (o.topic == h.topic) there = true;
-                    if (!there) out.add(h);
+                    // date → Datum is not the fruit; date → Dattel is
+                    if (vagueWord != null && !key(Lang.EN, h.word.bare(Lang.EN)).equals(key(Lang.EN, stripArticle(vagueWord))))
+                        continue;
+                    hs.add(h);
                 }
+                addNew(out, hs);
                 if (!out.isEmpty()) break;
             }
         }

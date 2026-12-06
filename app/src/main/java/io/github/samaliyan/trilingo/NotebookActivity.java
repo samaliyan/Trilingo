@@ -175,11 +175,17 @@ public final class NotebookActivity extends Activity {
             c.addView(h, Page.full());
             return;
         }
-        TextView review = ui.pill(getResources().getQuantityString(R.plurals.review_these, words.size(), words.size()), true);
+        // as many as Review will show: the cards due now, or — none due — the folder's cards anyway
+        int due = nb.due(folder, null, System.currentTimeMillis(), ReviewActivity.SESSION).size();
+        final boolean anyway = due == 0;
+        int toReview = anyway ? nb.due(folder, null, Long.MAX_VALUE, ReviewActivity.SESSION).size() : due;
+        TextView review = ui.pill(getResources().getQuantityString(R.plurals.review_these, toReview, toReview), true);
         review.setOnClickListener(v -> startActivity(new Intent(this, ReviewActivity.class)
-                .putExtra(ReviewActivity.EXTRA_FOLDER, folder == null ? ReviewActivity.ALL_SAVED : folder)));
-        if (!searching) c.addView(review, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
-        else {
+                .putExtra(ReviewActivity.EXTRA_FOLDER, folder == null ? ReviewActivity.ALL_SAVED : folder)
+                .putExtra(ReviewActivity.EXTRA_ANYWAY, anyway)));
+        if (!searching) {
+            if (toReview > 0) c.addView(review, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
+        } else {
             TextView n = ui.line(13, ui.sub, Ui.MEDIUM);
             n.setText(getResources().getQuantityString(R.plurals.found_n, words.size(), words.size()));
             n.setPadding(ui.dp(6), 0, 0, 0);
@@ -244,7 +250,7 @@ public final class NotebookActivity extends Activity {
         Ui.bidi(back);
         row.addView(back, Page.full(ui.dp(4), 0));
         row.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)
-                .putExtra(MainActivity.EXTRA_TEXT, w.word).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
+                .putExtra(MainActivity.EXTRA_TEXT, w.word).putExtra(MainActivity.EXTRA_LANG, w.lang.code).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
         row.setOnLongClickListener(v -> {
             wordMenu(w);
             return true;
@@ -316,6 +322,9 @@ public final class NotebookActivity extends Activity {
     private void ask(String title, String value, Answer answer) {
         EditText e = new EditText(this);
         e.setText(value);
+        // the app's colours, not the system theme's (dark text on the app's dark dialog could not be read)
+        e.setTextColor(ui.text);
+        e.setHintTextColor(ui.sub);
         e.setSingleLine(true);
         e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
         e.setSelection(value.length());
@@ -365,7 +374,8 @@ public final class NotebookActivity extends Activity {
         try (OutputStream o = getContentResolver().openOutputStream(data.getData())) {
             if (o == null) throw new java.io.IOException("no stream");
             o.write(nb.ankiExport(folder).getBytes(StandardCharsets.UTF_8));
-            Toast.makeText(this, getString(R.string.exported, nb.count(folder)), Toast.LENGTH_LONG).show();
+            int n = nb.count(folder);
+            Toast.makeText(this, getResources().getQuantityString(R.plurals.exported_n, n, n), Toast.LENGTH_LONG).show();
         } catch (java.io.IOException | RuntimeException e) {
             Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
         }

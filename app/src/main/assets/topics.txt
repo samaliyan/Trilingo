@@ -2,7 +2,8 @@
 #   @id|English name|German name|Persian name|kind
 # (kind: color, week, month or plain), followed by its words, one per line:
 #   English|German (nouns with their article)|Persian[|extra]
-# For colors the extra is the colour shown (#RRGGBB).
+# For colors the extra is the colour shown (#RRGGBB). Two words for one (Persian عمو and دایی for uncle)
+# are written "عمو / دایی": both find the group, the first is looked up from the group's list.
 
 @colors|Colors|Farben|رنگ‌ها|color
 red|rot|قرمز|#E53935
@@ -27,7 +28,7 @@ silver|silbern|نقره‌ای|#C0C0C0
 Monday|der Montag|دوشنبه
 Tuesday|der Dienstag|سه‌شنبه
 Wednesday|der Mittwoch|چهارشنبه
-Thursday|der Donnerstag|پنجشنبه
+Thursday|der Donnerstag|پنج‌شنبه
 Friday|der Freitag|جمعه
 Saturday|der Samstag|شنبه
 Sunday|der Sonntag|یکشنبه
@@ -189,7 +190,7 @@ shoulder|die Schulter|شانه
 arm|der Arm|بازو
 hand|die Hand|دست
 finger|der Finger|انگشت
-back|der Rücken|کمر
+back|der Rücken|پشت
 stomach|der Bauch|شکم
 leg|das Bein|پا
 knee|das Knie|زانو
@@ -206,9 +207,9 @@ brother|der Bruder|برادر
 sister|die Schwester|خواهر
 grandmother|die Großmutter|مادربزرگ
 grandfather|der Großvater|پدربزرگ
-uncle|der Onkel|عمو
-aunt|die Tante|خاله
-cousin|der Cousin|پسرعمو
+uncle|der Onkel|عمو / دایی
+aunt|die Tante|خاله / عمه
+cousin|der Cousin / die Cousine|پسرعمو / دخترعمو
 husband|der Ehemann|شوهر
 wife|die Ehefrau|همسر
 child|das Kind|بچه
@@ -228,7 +229,7 @@ shoe|der Schuh|کفش
 boot|der Stiefel|چکمه
 sock|die Socke|جوراب
 hat|der Hut|کلاه
-cap|die Mütze|کلاه بافتنی
+beanie|die Mütze|کلاه بافتنی
 scarf|der Schal|شال گردن
 glove|der Handschuh|دستکش
 belt|der Gürtel|کمربند
@@ -275,7 +276,7 @@ door|die Tür|در
 window|das Fenster|پنجره
 wall|die Wand|دیوار
 floor|der Boden|کف
-roof|das Dach|سقف
+roof|das Dach|پشت‌بام
 stairs|die Treppe|پله
 table|der Tisch|میز
 chair|der Stuhl|صندلی
@@ -316,7 +317,7 @@ bag|die Tasche|کیف
 board|die Tafel|تخته
 homework|die Hausaufgabe|تکلیف
 exam|die Prüfung|امتحان
-lesson|der Unterricht|درس
+lesson|die Unterrichtsstunde|درس
 
 @jobs|Jobs|Berufe|شغل‌ها|plain
 doctor|der Arzt|پزشک
@@ -384,12 +385,12 @@ storm|der Sturm|طوفان
 fog|der Nebel|مه
 ice|das Eis|یخ
 thunder|der Donner|رعد
-lightning|der Blitz|برق
+lightning|der Blitz|صاعقه
 sunny|sonnig|آفتابی
 rainy|regnerisch|بارانی
 cloudy|bewölkt|ابری
 windy|windig|بادی
-hot|heiß|گرم
+hot|heiß|داغ
 cold|kalt|سرد
 warm|warm|گرم
 cool|kühl|خنک
@@ -420,7 +421,7 @@ tired|müde|خسته
 afraid|ängstlich|ترسیده
 surprised|überrascht|متعجب
 bored|gelangweilt|بی‌حوصله
-nervous|nervös|عصبی
+nervous|nervös|مضطرب
 calm|ruhig|آرام
 excited|aufgeregt|هیجان‌زده
 proud|stolz|سربلند
@@ -431,8 +432,8 @@ sick|krank|بیمار
 @character|Character|Eigenschaften|ویژگی‌های اخلاقی|plain
 hardworking|fleißig|سخت‌کوش
 lazy|faul|تنبل
-friendly|freundlich|مهربان
-kind|nett|خوش‌برخورد
+friendly|freundlich|خوش‌برخورد
+kind|nett|مهربان
 polite|höflich|مؤدب
 rude|unhöflich|بی‌ادب
 honest|ehrlich|صادق

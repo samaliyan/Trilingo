@@ -251,6 +251,46 @@ public final class ResolveTest {
         eq("colors", t.find(typo).get(0).topic.id, "found through the translation");
         Lookup or = new Lookup("orange", Lang.EN, new ArrayList<>(), "Google", 0);
         eq(null, t.drawn(or), "orange is also a fruit: not drawn as a colour only");
+        // each group once: پا is leg and foot (Body), Morgen is morning and (lower case) tomorrow
+        eq(1, t.find("پا", Lang.FA).size(), "پا: Body once");
+        eq(1, t.find(new Lookup("پا", Lang.FA, new ArrayList<>(), "Google", 0)).size(), "پا looked up: one pill");
+        eq(1, t.find("Morgen", Lang.DE).size(), "Morgen: Times of day once");
+        Lookup viaFa = new Lookup("paa", Lang.EN, java.util.Arrays.asList(
+                new Lookup.Result(Lang.FA, "پا", new ArrayList<>())), "Google", 0);
+        eq(1, t.find(viaFa).size(), "through a translation: one pill");
+        // English words with other common meanings: the group only for the meaning shown
+        Lookup dateDay = new Lookup("date", Lang.EN, java.util.Arrays.asList(
+                new Lookup.Result(Lang.FA, "تاریخ", new ArrayList<>()),
+                new Lookup.Result(Lang.DE, "das Datum", new ArrayList<>())), "Google", 0);
+        eq(0, t.find(dateDay).size(), "date (Datum) is not Fruit");
+        Lookup dateFruit = new Lookup("date", Lang.EN, java.util.Arrays.asList(
+                new Lookup.Result(Lang.FA, "خرما", new ArrayList<>())), "Google", 0);
+        eq("fruits", t.find(dateFruit).isEmpty() ? null : t.find(dateFruit).get(0).topic.id, "date (خرما) is");
+        Lookup right = new Lookup("right", Lang.EN, java.util.Arrays.asList(
+                new Lookup.Result(Lang.DE, "richtig", new ArrayList<>())), "Google", 0);
+        eq(0, t.find(right).size(), "right (richtig) is not a direction");
+        Lookup back = new Lookup("back", Lang.EN, java.util.Arrays.asList(
+                new Lookup.Result(Lang.FA, "عقب", new ArrayList<>())), "Google", 0);
+        eq(0, t.find(back).size(), "back (عقب) is not behind of Directions");
+        Lookup spring = new Lookup("spring", Lang.EN, java.util.Arrays.asList(
+                new Lookup.Result(Lang.DE, "der Frühling", new ArrayList<>())), "Google", 0);
+        eq("seasons", t.find(spring).isEmpty() ? null : t.find(spring).get(0).topic.id, "spring (Frühling) is a season");
+        eq("colors", t.find(new Lookup("light blue", Lang.EN, new ArrayList<>(), "Google", 0)).get(0).topic.id, "light blue is a colour");
+        eq("opposites", t.find(new Lookup("hell", Lang.DE, new ArrayList<>(), "Google", 0)).get(0).topic.id, "German hell still is");
+        eq("body", t.find(new Lookup("Rücken", Lang.DE, new ArrayList<>(), "Google", 0)).get(0).topic.id, "German Rücken still is");
+        // two words for one: both find it; the first is looked up
+        eq("family", t.find("دایی", Lang.FA).get(0).topic.id, "دایی is family");
+        eq("uncle", t.find("عمو", Lang.FA).get(0).word.in(Lang.EN), "عمو is uncle");
+        eq("عمو", t.find("دایی", Lang.FA).get(0).word.bare(Lang.FA), "looked up as عمو");
+        eq("cousin", t.find("Cousine", Lang.DE).get(0).word.in(Lang.EN), "die Cousine is cousin");
+        eq("Cousin", t.find("Cousine", Lang.DE).get(0).word.bare(Lang.DE), "looked up as Cousin");
+        eq("kind", t.find("مهربان", Lang.FA).get(0).word.in(Lang.EN), "مهربان is kind");
+        eq("weekdays", t.find("پنجشنبه", Lang.FA).get(0).topic.id, "پنج‌شنبه also without the half space");
+        // every Persian word (each of two) is written in Persian letters
+        for (Topics.Topic x : t.all)
+            for (Topics.Word w : x.words)
+                for (String f : Topics.forms(w.in(Lang.FA)))
+                    ok(!f.isEmpty() && !f.matches(".*[A-Za-z].*"), "Persian of " + w.in(Lang.EN) + ": " + f);
         // a drawn word gets no photo, not even the dictionary's own
         Topics.set(t);
         Meaning m = new Meaning(Lang.DE, "Mittwoch");

@@ -2,7 +2,6 @@ package io.github.samaliyan.trilingo;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,24 +12,25 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Flashcards with spaced repetition: the word first, the translation after "Show answer".
  * "Again" brings it back in 10 minutes; "Good" and "Easy" push it further each time.
  */
-public final class ReviewActivity extends Activity implements TextToSpeech.OnInitListener {
+public final class ReviewActivity extends Activity {
     /** Folder to review; {@link #ALL_SAVED} = all saved words; missing = saved and recently looked-up words. */
     static final String EXTRA_FOLDER = "folder";
     static final String ALL_SAVED = "\u0001all";
+    /** True: the cards of the folder even if none is due ("Review these words" in Saved words). */
+    static final String EXTRA_ANYWAY = "anyway";
+    /** Cards in one session at most. */
+    static final int SESSION = 20;
 
     private Ui ui;
     private Notebook nb;
     private Page page;
     private final List<Notebook.Card> queue = new ArrayList<>();
     private int done, total;
-    private TextToSpeech tts;
-    private boolean ttsReady;
 
     /** Answers and saved words change what the Word card widget shows. */
     @Override protected void onPause() {
@@ -44,30 +44,16 @@ public final class ReviewActivity extends Activity implements TextToSpeech.OnIni
         ui.applyWindow(this);
         nb = Store.notebook(this);
         page = new Page(this, ui, getString(R.string.review));
-        try {
-            tts = new TextToSpeech(getApplicationContext(), this);
-        } catch (RuntimeException e) {
-            tts = null;
-        }
+        Speech.warmUp(this);        // the app-wide voice (one engine, so voices of two screens do not overlap)
         // the word lists decide which recent words are real words: loaded first (at once when already loaded)
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) start(false);
+            if (!isDestroyed()) start(getIntent().getBooleanExtra(EXTRA_ANYWAY, false));
         }));
     }
 
     @Override protected void onDestroy() {
-        if (tts != null) {
-            try {
-                tts.shutdown();
-            } catch (RuntimeException ignored) {
-                // gone
-            }
-        }
+        Speech.stop();
         super.onDestroy();
-    }
-
-    @Override public void onInit(int status) {
-        ttsReady = status == TextToSpeech.SUCCESS;
     }
 
     private String folder() {
@@ -86,7 +72,7 @@ public final class ReviewActivity extends Activity implements TextToSpeech.OnIni
         queue.clear();
         done = 0;
         long now = System.currentTimeMillis();
-        queue.addAll(nb.due(folder(), recent(), anyway ? Long.MAX_VALUE : now, 20));
+        queue.addAll(nb.due(folder(), recent(), anyway ? Long.MAX_VALUE : now, SESSION));
         for (Notebook.Card c : queue) dueHere.put(c.key(), c.due);
         if (anyway) Collections.shuffle(queue);
         total = queue.size();
@@ -153,7 +139,7 @@ public final class ReviewActivity extends Activity implements TextToSpeech.OnIni
                 box.addView(art, Page.full(ui.dp(4), 0));
             }
         }
-        if (ttsReady && tts != null) {
+        if (Speech.canSpeak(c.lang)) {
             ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.accent, getString(R.string.speak_lang, c.lang.label));
             say.setOnClickListener(v -> speak(c));
             box.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
@@ -161,13 +147,9 @@ public final class ReviewActivity extends Activity implements TextToSpeech.OnIni
         return box;
     }
 
+    /** Tapped: said, or the app's message when there is no voice for the language. */
     private void speak(Notebook.Card c) {
-        try {
-            tts.setLanguage(c.lang == Lang.DE ? Locale.GERMANY : c.lang == Lang.EN ? Locale.US : new Locale("fa", "IR"));
-            tts.speak(c.word, TextToSpeech.QUEUE_FLUSH, null, "review");
-        } catch (RuntimeException ignored) {
-            // no voice for this language
-        }
+        Speech.speak(this, c.word, c.lang);
     }
 
     private void front() {
@@ -206,7 +188,7 @@ public final class ReviewActivity extends Activity implements TextToSpeech.OnIni
         }
         content.addView(box, Page.full(ui.dp(8), 0));
         flip(box);
-        if (ttsReady && tts != null) speak(c);
+        if (Speech.has(c.lang)) speak(c);       // said by itself only when there is a voice
 
         TextView q = ui.text(14, ui.sub, Ui.REGULAR);
         q.setText(R.string.review_how);

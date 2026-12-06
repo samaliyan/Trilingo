@@ -243,4 +243,20 @@ final class Ui {
         t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
         t.setTextAlignment(View.TEXT_ALIGNMENT_TEXT_START);
     }
+
+    /** When the last click made by {@link #once} was let through (screen thread only). */
+    private static long lastOnce;
+
+    /**
+     * A click that opens a screen or a sheet: a second tap within 600 ms — a quick double tap, on this
+     * or another such button — is ignored, so only one opens.
+     */
+    static View.OnClickListener once(View.OnClickListener l) {
+        return v -> {
+            long now = android.os.SystemClock.uptimeMillis();
+            if (now - lastOnce < 600) return;
+            lastOnce = now;
+            l.onClick(v);
+        };
+    }
 }
