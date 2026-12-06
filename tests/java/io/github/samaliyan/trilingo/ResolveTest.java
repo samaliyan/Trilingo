@@ -985,7 +985,7 @@ public final class ResolveTest {
         eq("سوار شدن", p.apply(new Lookup("einsteigen", Lang.DE, rs, "Google", 1)).result(Lang.FA).text,
                 "a German verb gets a Persian verb, not a noun");
         // a German noun without a list keeps the service's word (the dictionary's first may be another meaning)
-        String[][] kept = {{"Termin", "appointment", "قرار ملاقات"}, {"Brötchen", "bread roll", "نان"},
+        String[][] kept = {{"Termin", "appointment", "قرار ملاقات"}, {"Brötchen", "roll", "نان"},
                 {"Strom", "electricity", "برق"}, {"Leiter", "manager", "مدیر"}};
         for (String[] k : kept) {
             rs = new ArrayList<>();
