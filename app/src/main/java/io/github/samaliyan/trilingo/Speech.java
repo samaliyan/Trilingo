@@ -160,22 +160,36 @@ final class Speech {
             return;
         }
         boolean otherRate = rate != 1f;
+        // setSpeechRate replaces the rate chosen in the phone's settings: the rate asked for is relative to it,
+        // and that rate (not 1) is set back afterwards
+        float normal = otherRate ? systemRate(app) : 1f;
         try {
             tts.setLanguage(locale(l));
             // the engine takes the rate with the text when it is queued, so it is set back right after
-            if (otherRate) tts.setSpeechRate(rate);
+            if (otherRate) tts.setSpeechRate(rate * normal);
             tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "trilingo-speech");
         } catch (RuntimeException e) {
             Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
         } finally {
             if (otherRate) {
                 try {
-                    tts.setSpeechRate(1f);
+                    tts.setSpeechRate(normal);
                 } catch (RuntimeException ignored) {
                     // engine gone
                 }
             }
         }
+    }
+
+    /** The speech rate chosen in the phone's text-to-speech settings (1 = normal). */
+    private static float systemRate(Context c) {
+        int r = 100;
+        try {
+            r = android.provider.Settings.Secure.getInt(c.getContentResolver(), "tts_default_rate", 100);
+        } catch (RuntimeException ignored) {
+            // not readable: normal
+        }
+        return r > 0 ? r / 100f : 1f;
     }
 
     /** Stops what is being said (e.g. when a screen closes). */

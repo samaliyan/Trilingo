@@ -73,7 +73,9 @@ public final class LearnActivity extends Activity {
         // made anew (dark mode, language, text size switched, or the app closed by Android meanwhile):
         // the lesson running goes on where it was
         Bundle running = saved == null ? null : saved.getBundle("lesson");
+        restorePending = running != null;
         Lexicon.load(this, () -> runOnUiThread(() -> {
+            restorePending = false;
             if (isDestroyed()) return;
             if (running == null || lesson != null || !restoreLesson(running)) home();
         }));
@@ -216,8 +218,12 @@ public final class LearnActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         // back from another app: the plan is drawn again, but the summary of a lesson just done stays
-        if (lesson == null && !onSummary && Lexicon.dict(Lang.DE) != null) home();
+        // (not while a saved lesson is still to be restored: the plan would flash up before it)
+        if (lesson == null && !onSummary && !restorePending && Lexicon.dict(Lang.DE) != null) home();
     }
+
+    /** A lesson from the saved state waits for the dictionaries to be restored (see onCreate). */
+    private boolean restorePending;
 
     /** The end-of-lesson summary is on the screen. */
     private boolean onSummary;

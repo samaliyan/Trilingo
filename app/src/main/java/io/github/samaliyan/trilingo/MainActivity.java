@@ -154,7 +154,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             forcedOnce = saved.getBoolean("forcedOnce");
             // turned while the speech recognizer or the microphone question was open: its answer still counts
             voiceLang = Lang.of(saved.getString("voiceLang"));
-            voice.setWaitingForPermission(saved.getBoolean("voicePermission", false));
+            voice.setWaitingForPermission(saved.getBoolean("voicePermission", false), saved.getString("voicePermissionFor"));
         }
 
         boolean hasText = incomingText(getIntent()) != null;
@@ -245,6 +245,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         out.putBoolean("afterIntro", afterIntro);
         if (voiceLang != null) out.putString("voiceLang", voiceLang.code);
         out.putBoolean("voicePermission", voice.waitingForPermission());
+        if (voice.askedFor() != null) out.putString("voicePermissionFor", voice.askedFor());
     }
 
     @Override protected void onStop() {
@@ -299,6 +300,15 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             for (byte x : b) sb.append(String.format(java.util.Locale.ROOT, "%02x", x));
             t = sb.toString();
             p.edit().putString("token", t).apply();
+            sToken = t;
+            // a new token (e.g. the app's data was cleared): widgets made before still hold the old one, so
+            // they are redrawn with this one (sToken is set first: their internal() does not come back here)
+            try {
+                WidgetProvider.updateAll(c.getApplicationContext());
+            } catch (RuntimeException ignored) {
+                // no widget service: nothing to redraw
+            }
+            return t;
         }
         sToken = t;
         return t;
@@ -1454,7 +1464,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private CharSequence withArticle(Nouns.Info n, String shownWord) {
         boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.plurals.contains(shownWord);
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
-        b.append(plural ? pluralArticle() : coloredArticles(n.articles()));
+        b.append(plural || n.pluralOnly ? pluralArticle() : coloredArticles(n.articles()));
         b.append(' ').append(shownWord);
         return b;
     }
@@ -1483,7 +1493,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         row.addView(label);
         TextView v = ui.line(15, ui.text, Ui.MEDIUM);
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
-        b.append(plural ? coloredArticles(n.articles()) : pluralArticle()).append(' ').append(other);
+        b.append(plural && !n.pluralOnly ? coloredArticles(n.articles()) : pluralArticle()).append(' ').append(other);
         v.setText(b);
         v.setTextIsSelectable(true);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);

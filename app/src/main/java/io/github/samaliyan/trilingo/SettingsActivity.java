@@ -157,7 +157,7 @@ public final class SettingsActivity extends Activity {
             Notebook nb = Store.notebook(this);
             String text = Backup.create(store.exportSettings(), nb.toJson(), Store.history(this).toJson(),
                     Store.course(this).toJson(), System.currentTimeMillis(), updater.versionName());
-            try (java.io.OutputStream o = getContentResolver().openOutputStream(uri, "wt")) {
+            try (java.io.OutputStream o = NotebookActivity.openForWriting(getContentResolver(), uri)) {
                 if (o == null) throw new java.io.IOException("no stream");
                 o.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
                 int n = nb.count(null);
@@ -171,12 +171,15 @@ public final class SettingsActivity extends Activity {
             // screen asks the question.
             final android.content.ContentResolver cr = getContentResolver();
             final android.content.Context app = getApplicationContext();
+            final int gen = ++restoreGen;
             Net.run(() -> readBackup(cr, uri), (b, error) -> {
+                if (gen != restoreGen) return;   // Settings was left meanwhile: no question later
                 if (b == null) {
                     Toast.makeText(app, R.string.restore_not_backup, Toast.LENGTH_LONG).show();
                     return;
                 }
                 pendingRestore = b;
+                pendingRestoreAt = android.os.SystemClock.elapsedRealtime();
                 SettingsActivity a = live.get();
                 if (a != null && !a.isFinishing() && !a.isDestroyed()) a.takePendingRestore();
             });
@@ -185,6 +188,10 @@ public final class SettingsActivity extends Activity {
 
     /** A backup read and checked, waiting for the question "Restore?" (kept over a recreation of the screen). */
     private static Backup.Contents pendingRestore;
+    /** When {@link #pendingRestore} was read (elapsed time): a question left unasked for long is dropped. */
+    private static long pendingRestoreAt;
+    /** Counts backup reads; one finishing after Settings was left (a newer count) is not asked about. */
+    private static int restoreGen;
     /** The Settings screen now on the phone, to ask the question when the backup has been read. */
     private static java.lang.ref.WeakReference<SettingsActivity> live = new java.lang.ref.WeakReference<>(null);
     private AlertDialog restoreDialog;
@@ -192,6 +199,10 @@ public final class SettingsActivity extends Activity {
     /** Asks about the backup read meanwhile, if any (once: not while the question is already up). */
     private void takePendingRestore() {
         if (pendingRestore == null || restoreDialog != null || isFinishing() || isDestroyed()) return;
+        if (android.os.SystemClock.elapsedRealtime() - pendingRestoreAt > 2 * 60_000L) {
+            pendingRestore = null;              // read long ago: not asked out of the blue now
+            return;
+        }
         confirmRestore(pendingRestore);
     }
 
@@ -251,6 +262,10 @@ public final class SettingsActivity extends Activity {
             restoreDialog.dismiss();            // not answered: asked again by the new screen when made anew
             restoreDialog = null;
             if (!isChangingConfigurations()) pendingRestore = null;
+        }
+        if (isFinishing() && !isChangingConfigurations()) {
+            pendingRestore = null;              // Settings left: a backup still being read is not asked about
+            restoreGen++;
         }
         if (live.get() == this) live.clear();
         super.onDestroy();

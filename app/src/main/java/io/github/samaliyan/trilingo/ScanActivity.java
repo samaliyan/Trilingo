@@ -104,7 +104,9 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             cameraAt = saved.getLong("cameraAt");
         }
         // a shared picture is kept as the source, so it is read again too (but not after it was replaced)
-        if (before != null) read(before, turns);
+        // a picked or shared picture may not be readable any more after Android closed the app (its permission
+        // ended with the process): then the start page, without a "could not read" message
+        if (before != null) read(before, turns, true);
         else if (saved == null && shared != null) read(shared, 0);
         else {
             start();
@@ -219,6 +221,11 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
 
     /** Reads the picture at {@code uri}, turned {@code quarterTurns} times to the right. */
     private void read(Uri uri, int quarterTurns) {
+        read(uri, quarterTurns, false);
+    }
+
+    /** As above; {@code quiet}: a picture that cannot be read only goes back to the start page (no message). */
+    private void read(Uri uri, int quarterTurns, boolean quiet) {
         source = uri;
         turns = quarterTurns;
         int gen = ++readGeneration;
@@ -228,7 +235,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             if (bmp == null) {
                 source = null;
                 turns = 0;
-                Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show();
+                if (!quiet) Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show();
                 start();
                 return;
             }

@@ -146,8 +146,9 @@ final class MeaningView {
         }
         if (loadingPicture.contains(k)) return;
         loadingPicture.add(k);
-        Net.run(Net.MEANINGS, () -> k.equals(shownKey),
-                () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME), (p, err) -> {
+        Net.run(Net.PICTURES, () -> k.equals(shownKey),
+                () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME,
+                        () -> k.equals(shownKey)), (p, err) -> {
             loadingPicture.remove(k);
             if (act.isDestroyed()) return;
             if (err instanceof java.util.concurrent.CancellationException) {
@@ -180,8 +181,9 @@ final class MeaningView {
         Net.MAIN.postDelayed(() -> {
             if (!k.equals(shownKey) || act.isDestroyed() || loadingPicture.contains(k)) return;
             loadingPicture.add(k);
-            Net.run(Net.MEANINGS, () -> k.equals(shownKey),
-                    () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME), (p, err) -> {
+            Net.run(Net.PICTURES, () -> k.equals(shownKey),
+                    () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME,
+                            () -> k.equals(shownKey)), (p, err) -> {
                 loadingPicture.remove(k);
                 if (p == null || p.image.isEmpty()) return;
                 keepPicture(k, text, p);
@@ -578,7 +580,7 @@ final class MeaningView {
             mine.setEnabled(voice.hasRecording());
             mine.setAlpha(voice.hasRecording() ? 1f : 0.4f);
         };
-        voice.setListener(update::run);
+        voice.setListener(update::run, l.source + ":" + m.word);
         update.run();
         rec.setOnClickListener(v -> voice.toggleRecording());
         mine.setOnClickListener(v -> voice.playMine());

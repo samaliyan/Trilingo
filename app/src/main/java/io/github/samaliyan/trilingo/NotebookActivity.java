@@ -445,11 +445,23 @@ public final class NotebookActivity extends Activity {
         }
     }
 
+    /**
+     * Opens a chosen file for writing, emptied ("wt"); some document providers do not know that mode
+     * ("Unsupported mode"): then plain "w" (the file was just made, so it is empty anyway).
+     */
+    static OutputStream openForWriting(android.content.ContentResolver cr, android.net.Uri uri) throws java.io.IOException {
+        try {
+            return cr.openOutputStream(uri, "wt");
+        } catch (java.io.IOException | RuntimeException e) {
+            return cr.openOutputStream(uri, "w");
+        }
+    }
+
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request != EXPORT || result != RESULT_OK || data == null || data.getData() == null) return;
-        try (OutputStream o = getContentResolver().openOutputStream(data.getData(), "wt")) {
+        try (OutputStream o = openForWriting(getContentResolver(), data.getData())) {
             if (o == null) throw new java.io.IOException("no stream");
             o.write(nb.ankiExport(folder).getBytes(StandardCharsets.UTF_8));
             int n = nb.count(folder);

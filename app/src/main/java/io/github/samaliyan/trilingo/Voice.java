@@ -40,6 +40,10 @@ final class Voice {
      * recording): recording starts when the button is there, if that is soon (uptime ms; 0 = none).
      */
     private long recordWhenShownUntil;
+    /** The word whose Record button asked for the microphone (null: none): only its button starts recording. */
+    private String askedFor;
+    /** The word of the Record button now shown (see {@link #setListener(Listener, String)}). */
+    private String shownFor;
     private final Runnable autoStop = this::stopRecording;
 
     Voice(Activity act) {
@@ -47,12 +51,15 @@ final class Voice {
         this.mine = new File(act.getCacheDir(), "my_voice.m4a");
     }
 
-    void setListener(Listener l) {
+    /** The Record button of the word {@code key} is shown and listens. */
+    void setListener(Listener l, String key) {
         listener = l;
+        shownFor = key;
         if (l != null && recordWhenShownUntil != 0) {
             boolean soon = android.os.SystemClock.uptimeMillis() < recordWhenShownUntil;
             recordWhenShownUntil = 0;
-            if (soon && recorder == null) startRecording();
+            // only the button of the word that asked: another word's Record button does not start by itself
+            if (soon && recorder == null && key != null && key.equals(askedFor)) startRecording();
         }
     }
 
@@ -104,6 +111,7 @@ final class Voice {
         }
         if (act.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             recordAfterPermission = true;
+            askedFor = shownFor;
             act.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, PERMISSION_REQUEST);
             return;
         }
@@ -115,7 +123,9 @@ final class Voice {
         boolean wanted = recordAfterPermission;
         recordAfterPermission = false;
         if (granted && wanted && recorder == null) {
-            if (listener != null) startRecording();
+            if (listener != null) {
+                if (askedFor != null && askedFor.equals(shownFor)) startRecording();
+            }
             else recordWhenShownUntil = android.os.SystemClock.uptimeMillis() + 10_000;     // the screen is still being made
         } else if (!granted) Toast.makeText(act, R.string.mic_denied, Toast.LENGTH_LONG).show();
     }
@@ -125,9 +135,15 @@ final class Voice {
         return recordAfterPermission;
     }
 
-    /** The screen was made anew while the microphone question was open. */
-    void setWaitingForPermission(boolean waiting) {
+    /** The word whose Record button asked (for the screen's saved state; null: none). */
+    String askedFor() {
+        return askedFor;
+    }
+
+    /** The screen was made anew while the microphone question was open (asked by the word {@code key}). */
+    void setWaitingForPermission(boolean waiting, String key) {
         recordAfterPermission = waiting;
+        askedFor = waiting ? key : null;
     }
 
     @SuppressWarnings("deprecation")

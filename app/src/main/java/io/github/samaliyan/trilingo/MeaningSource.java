@@ -116,7 +116,20 @@ final class MeaningSource {
      * {@code text} is not changed; see {@link #withPicture}.
      */
     static Meaning loadPicture(Meaning text, Lookup l, Fetch net, Resolver r, long timeMs) {
-        return pictureOf(text, l, net, r == null ? null : r::germanCase, r, timeMs);
+        return loadPicture(text, l, net, r, timeMs, null);
+    }
+
+    /**
+     * As above; the search stops (no further source is asked) as soon as {@code wanted} (may be null) says the
+     * word is no longer shown, so a search for a word gone from the screen does not hold a thread for long.
+     */
+    static Meaning loadPicture(Meaning text, Lookup l, Fetch net, Resolver r, long timeMs,
+                               java.util.function.BooleanSupplier wanted) {
+        Fetch checked = wanted == null ? net : url -> {
+            if (!wanted.getAsBoolean()) throw new IOException("not shown any more");
+            return net.get(url);
+        };
+        return pictureOf(text, l, checked, r == null ? null : r::germanCase, r, timeMs);
     }
 
     static Meaning loadPicture(Meaning text, Lookup l, Fetch net, java.util.function.UnaryOperator<String> german, long timeMs) {

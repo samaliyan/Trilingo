@@ -57,11 +57,21 @@ final class Net {
     }
 
     /**
-     * The meaning and picture searches of looked-up words: their own threads, so many words looked up quickly
+     * The meaning (text) searches of looked-up words: their own threads, so many words looked up quickly
      * (each search may wait on slow sources) do not hold up translations and the rest of the app.
      */
     static final ExecutorService MEANINGS = Executors.newFixedThreadPool(3, r -> {
         Thread t = new Thread(r, "meaning");
+        t.setDaemon(true);
+        return t;
+    });
+
+    /**
+     * The picture searches of looked-up words, apart from {@link #MEANINGS}: a slow picture search never makes
+     * the text of a newly looked-up word wait.
+     */
+    static final ExecutorService PICTURES = Executors.newFixedThreadPool(2, r -> {
+        Thread t = new Thread(r, "picture");
         t.setDaemon(true);
         return t;
     });
