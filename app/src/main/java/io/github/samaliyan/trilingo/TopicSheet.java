@@ -11,13 +11,13 @@ import android.widget.TextView;
 
 /**
  * All the words of a group ("Colors": red, blue, …) in the three languages, the looked-up one marked.
- * Tapping a word looks it up.
+ * Tapping a word looks it up, in the language of the sheet ("Hand" of a German group is German).
  */
 final class TopicSheet {
     private TopicSheet() { }
 
     static void show(Activity a, Ui ui, Topics.Topic t, Topics.Word current, Lang lang,
-                     java.util.function.Consumer<String> open) {
+                     java.util.function.BiConsumer<String, Lang> open) {
         String title = t.name.get(Lang.EN);
         String sub = lang == Lang.EN ? null : t.name.get(lang);
         Sheet sheet = new Sheet(a, ui, title, sub);
@@ -52,6 +52,7 @@ final class TopicSheet {
             texts.setOrientation(LinearLayout.VERTICAL);
             TextView main = ui.line(17, here ? ui.accent : ui.text, Ui.MEDIUM);
             main.setText(w.in(lang));
+            Ui.bidi(main);
             texts.addView(main);
             StringBuilder others = new StringBuilder();
             for (Lang o : Lang.values()) {
@@ -61,12 +62,14 @@ final class TopicSheet {
             }
             TextView rest = ui.line(13, ui.sub, Ui.REGULAR);
             rest.setText(others);
+            Ui.bidi(rest);
             texts.addView(rest);
             row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-            row.addView(ui.speakButton(w.in(lang), lang), ui.speakParams());
+            // no speaker once the voice is known to lack the language
+            if (Speech.canSpeak(lang)) row.addView(ui.speakButton(w.in(lang), lang), ui.speakParams());
             row.setOnClickListener(v -> {
                 sheet.dismiss();
-                open.accept(w.bare(lang));
+                open.accept(w.bare(lang), lang);
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);

@@ -55,13 +55,29 @@ final class Speech {
         return ready && available.contains(l);
     }
 
+    /** Takes {@code r} (given to {@link #whenReady}) off the waiting list: its screen has closed. */
+    static void cancel(Runnable r) {
+        waiting.remove(r);
+    }
+
+    /** When the engine last failed to start; it is tried again on a later call after {@link #RETRY_MS}. */
+    private static long failedAt;
+    private static final long RETRY_MS = 30_000;
+
     private static void init(Context c) {
-        if (tts != null || failed) return;
+        if (tts != null) return;
+        if (failed) {
+            // a voice installed or an engine updated meanwhile: tried once more, not on every tap
+            if (android.os.SystemClock.elapsedRealtime() - failedAt < RETRY_MS) return;
+            failed = false;
+            ready = false;
+        }
         try {
             tts = new TextToSpeech(c.getApplicationContext(), status -> MAIN.post(() -> onInit(status)));
         } catch (RuntimeException e) {
             tts = null;
             failed = true;
+            failedAt = android.os.SystemClock.elapsedRealtime();
         }
     }
 
@@ -69,6 +85,7 @@ final class Speech {
         if (tts == null) return;
         if (status != TextToSpeech.SUCCESS) {
             failed = true;
+            failedAt = android.os.SystemClock.elapsedRealtime();
             try {
                 tts.shutdown();
             } catch (RuntimeException ignored) {

@@ -16,6 +16,7 @@ final class Page {
     final TextView title;
     private final int ui48;
 
+    @SuppressWarnings("deprecation")
     Page(Activity a, Ui ui, CharSequence titleText) {
         ui48 = ui.dp(48);
         root = new LinearLayout(a);
@@ -27,7 +28,8 @@ final class Page {
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(ui.dp(4), ui.dp(8), ui.dp(8), ui.dp(4));
         ImageButton back = ui.iconButton(Icons.Kind.BACK, ui.text, a.getString(R.string.back));
-        back.setOnClickListener(v -> a.finish());
+        // Back as the system Back: a screen may ask first (LearnActivity: "Quit the lesson?")
+        back.setOnClickListener(v -> a.onBackPressed());
         bar.addView(back, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         title = ui.line(21, ui.text, Ui.MEDIUM);
         title.setText(titleText);

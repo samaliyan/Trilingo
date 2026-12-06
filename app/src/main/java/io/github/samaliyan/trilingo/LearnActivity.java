@@ -6,7 +6,6 @@ import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
-import android.speech.tts.TextToSpeech;
 import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
@@ -36,7 +35,7 @@ import java.util.Set;
  * need (meaning, writing, article, verb form, saying); a wrong answer comes back at the end. At the end:
  * the result, the words to practise again, and what comes tomorrow. Everything is kept ({@link Course}).
  */
-public final class LearnActivity extends Activity implements TextToSpeech.OnInitListener {
+public final class LearnActivity extends Activity {
     private static final int SPEECH = 91;
 
     private Ui ui;
@@ -44,8 +43,6 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
     private Store store;
     private Notebook nb;
     private Course course;
-    private TextToSpeech tts;
-    private boolean ttsReady;
     private final Random random = new Random();
     /** The level's words (course order), per language and level. */
     private static final Map<String, List<Course.Entry>> ENTRIES = new HashMap<>();
@@ -70,19 +67,11 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
         nb = Store.notebook(this);
         course = Store.course(this);
         page = new Page(this, ui, getString(R.string.learn));
-        try {
-            tts = new TextToSpeech(getApplicationContext(), this);
-        } catch (RuntimeException e) {
-            tts = null;
-        }
+        Speech.warmUp(this);        // the app-wide voice (one engine, so voices of two screens do not overlap)
         loading();
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (!isDestroyed()) home();
         }));
-    }
-
-    @Override public void onInit(int status) {
-        ttsReady = status == TextToSpeech.SUCCESS;
     }
 
     @Override protected void onResume() {
@@ -108,19 +97,13 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
     }
 
     @Override protected void onDestroy() {
-        if (tts != null) {
-            try {
-                tts.shutdown();
-            } catch (RuntimeException ignored) {
-                // gone
-            }
-        }
+        Speech.stop();
         super.onDestroy();
     }
 
     @Override public void onBackPressed() {
         if (lesson != null) {
-            new AlertDialog.Builder(this).setMessage(R.string.learn_quit_question)
+            new AlertDialog.Builder(this, ui.dialogTheme()).setMessage(R.string.learn_quit_question)
                     .setPositiveButton(R.string.learn_quit, (d, w) -> {
                         lesson = null;
                         course.save();
@@ -455,7 +438,7 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
         String[] levels = {"A1", "A2", "B1", "B2", "C1"};
         String[] names = new String[levels.length];
         for (int i = 0; i < levels.length; i++) names[i] = levels[i] + " · " + Levels.name(levels[i]);
-        new AlertDialog.Builder(this).setTitle(R.string.learn_change_level)
+        new AlertDialog.Builder(this, ui.dialogTheme()).setTitle(R.string.learn_change_level)
                 .setItems(names, (d, w) -> {
                     course.track(lang()).level = levels[w];
                     store.setMyLevel(lang(), levels[w]);
@@ -467,7 +450,7 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
     private void reminder() {
         int rem = store.reminder();
         String[] items = {getString(R.string.learn_reminder_pick), getString(R.string.learn_reminder_turn_off)};
-        new AlertDialog.Builder(this).setTitle(R.string.learn_reminder).setItems(rem < 0 ? new String[]{items[0]} : items, (d, w) -> {
+        new AlertDialog.Builder(this, ui.dialogTheme()).setTitle(R.string.learn_reminder).setItems(rem < 0 ? new String[]{items[0]} : items, (d, w) -> {
             if (w == 1) {
                 store.setReminder(-1);
                 Reminder.schedule(this);
@@ -581,7 +564,8 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
         if (hint.getText().length() > 0) card.addView(hint, Page.full(ui.dp(6), 0));
         if (e.kind == Course.INTRO || e.kind == Course.CHOOSE_MEANING || e.kind == Course.SAY || e.kind == Course.ARTICLE_Q) {
             LinearLayout listen = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.listen));
-            listen.setOnClickListener(v -> say(e.kind == Course.ARTICLE_Q ? w.word : w.display, w.lang));
+            // tapped: said, or a message when there is no voice for the language
+            listen.setOnClickListener(v -> Speech.speak(this, e.kind == Course.ARTICLE_Q ? w.word : w.display, w.lang));
             card.addView(listen, Page.full(ui.dp(12), 0));
         }
         c.addView(card, Page.full());
@@ -865,14 +849,9 @@ public final class LearnActivity extends Activity implements TextToSpeech.OnInit
 
     // ------------------------------------------------------------------ speech
 
+    /** Reads {@code text} aloud when the voice has its language (silent otherwise, as said by itself). */
     private void say(String text, Lang l) {
-        if (tts == null || !ttsReady) return;
-        try {
-            tts.setLanguage(MainActivity.locale(l));
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "learn");
-        } catch (RuntimeException ignored) {
-            // no voice for this language
-        }
+        if (Speech.has(l)) Speech.speak(this, text, l);
     }
 
     @SuppressWarnings("deprecation")

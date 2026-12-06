@@ -54,6 +54,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     /** From the widget's microphone: listen at once. */
     static final String ACTION_VOICE = "io.github.samaliyan.trilingo.VOICE";
     static final String EXTRA_TEXT = "io.github.samaliyan.trilingo.TEXT";
+    /** With {@link #EXTRA_TEXT}: the language of the text ("de"), looked up as that language. */
+    static final String EXTRA_LANG = "io.github.samaliyan.trilingo.LANG";
 
     private static final long TYPE_DELAY = 400, SAVE_DELAY = 2000;
     private static final int RECENT_SHOWN = 100;
@@ -78,8 +80,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** Source language chosen with the chips; null = automatic. */
     private Lang forced;
-    /** Increases with every new text; answers for an older text are thrown away. */
-    private int generation;
+    /** Increases with every new text; answers for an older text are thrown away. Written on the screen thread. */
+    private volatile int generation;
     private String lastQuery = "";
     private Lookup shown;
     /** Key of the typed text the shown result answers (differs from shown.query after a spelling correction). */
@@ -173,7 +175,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
 
         // the app-wide voice: once it is known which languages it has, the result gets its speaker buttons
-        Speech.whenReady(this, this::onSpeechReady);
+        Speech.whenReady(this, speechReady);
         if (introduce) {
             afterIntro = true;
             startActivity(new Intent(this, OnboardingActivity.class));
@@ -230,7 +232,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         out.putBoolean("afterIntro", afterIntro);
     }
 
+    @Override protected void onStop() {
+        Speech.stop();              // what is being read aloud does not go on behind another app (Home)
+        super.onStop();
+    }
+
     @Override protected void onDestroy() {
+        Speech.cancel(speechReady);
         handler.removeCallbacksAndMessages(null);
         generation++;
         engine.shutdown();
@@ -256,6 +264,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private void handleIntent(Intent it) {
         String text = incomingText(it);
         if (text != null) {
+            // a word of a known language (a saved word, a word of a text): looked up as that language
+            Lang l = it.hasExtra(EXTRA_LANG) ? Lang.of(it.getStringExtra(EXTRA_LANG)) : null;
+            if (l != null) {
+                forced = l;
+                updateChips();
+            }
             setInput(text);
             lookup(true);
             hideKeyboard();
@@ -552,6 +566,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             // right after the app starts the word lists may still be loading: wait a moment for them, so the
             // language is decided by them and not guessed by the service
             if (f == null && prep.source == null && Lexicon.words(Lang.EN) == null) Lexicon.await(4000);
+            // already typed on (or the screen closed) meanwhile: this answer would be thrown away
+            if (g != generation) return;
             final Lang source = f != null ? f : prep.source != null ? prep.source : Lexicon.guessLatin(query);
             Lookup res = null;
             Engine.Failure fail = null;
@@ -1004,10 +1020,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
             LinearLayout t = ui.actionTile(icons[i], labels[i]);
             final Class<?> screen = screens[i];
-            t.setOnClickListener(v -> {
+            t.setOnClickListener(Ui.once(v -> {
                 hideKeyboard();
                 startActivity(new Intent(this, screen));
-            });
+            }));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             if (i % perRow > 0) lp.leftMargin = ui.dp(10);
             row.addView(t, lp);
@@ -1134,36 +1150,36 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         List<View> tiles = new java.util.ArrayList<>();
         if (examples) {
             LinearLayout b = ui.actionTile(Icons.Kind.EXAMPLES, getString(R.string.examples));
-            b.setOnClickListener(v -> {
+            b.setOnClickListener(Ui.once(v -> {
                 saveNow();
                 sheets.showExamples(l);
-            });
+            }));
             tiles.add(b);
         }
         if (!verbs.isEmpty()) {
             LinearLayout b = ui.actionTile(Icons.Kind.TABLE, getString(R.string.conjugation));
-            b.setOnClickListener(v -> {
+            b.setOnClickListener(Ui.once(v -> {
                 saveNow();
                 sheets.showConjugation(verbs, l.source);
-            });
+            }));
             tiles.add(b);
         }
         if (!families.isEmpty()) {
             boolean english = families.containsKey(Lang.EN);
             LinearLayout b = ui.actionTile(Icons.Kind.FAMILY, getString(english ? R.string.phrasal_verbs : R.string.prefix_verbs));
-            b.setOnClickListener(v -> {
+            b.setOnClickListener(Ui.once(v -> {
                 saveNow();
                 sheets.showFamilies(families, verbs, l.source, this::openWord);
-            });
+            }));
             tiles.add(b);
         }
         List<Grammar.Lesson> lessons = Lexicon.lessonsFor(l, verbs, 8);
         if (!lessons.isEmpty()) {
             LinearLayout b = ui.actionTile(Icons.Kind.BOOK, getString(R.string.grammar));
-            b.setOnClickListener(v -> {
+            b.setOnClickListener(Ui.once(v -> {
                 saveNow();
                 showGrammar(l, lessons);
-            });
+            }));
             tiles.add(b);
         }
         if (tiles.isEmpty()) return null;
@@ -1207,7 +1223,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** Translates a word chosen in a panel (a phrasal verb, a prefix verb). */
     private void openWord(String word) {
-        forced = null;
+        openWord(word, null);
+    }
+
+    /** Translates a word chosen in a panel, as {@code lang} (null: automatic) — "Hand" of a German group is German. */
+    private void openWord(String word, Lang lang) {
+        forced = lang;
         updateChips();
         setInput(word);
         lookup(true);
@@ -1639,10 +1660,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             String name = h.topic.name.get(lang == Lang.EN ? Lang.EN : lang);
             TextView p = ui.pill(getString(R.string.topic_see_all, name, h.topic.words.size()), false);
             p.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
-            p.setOnClickListener(v -> {
+            Ui.bidi(p);             // a Persian name with "see all": in the order of the Persian
+            p.setOnClickListener(Ui.once(v -> {
                 saveNow();
                 TopicSheet.show(this, ui, h.topic, h.word, lang, this::openWord);
-            });
+            }));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT);
             if (n > 1) lp.topMargin = ui.dp(6);
@@ -2063,6 +2085,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     static Locale locale(Lang l) {
         return Speech.locale(l);
     }
+
+    /** Kept, so that a closed screen can be taken off the voice's waiting list. */
+    private final Runnable speechReady = this::onSpeechReady;
 
     private void onSpeechReady() {
         if (isDestroyed()) return;

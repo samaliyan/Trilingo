@@ -53,14 +53,22 @@ public final class LessonActivity extends Activity {
         setContentView(root);
 
         // the app-wide voice: once it has answered, the examples get their speaker buttons
-        Speech.whenReady(this, () -> {
-            if (isDestroyed()) return;
-            canSpeak = true;
-            if (lesson != null) build();
-        });
+        Speech.whenReady(this, speechReady);
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (!isDestroyed()) build();
         }));
+    }
+
+    /** Kept, so that a closed screen can be taken off the voice's waiting list. */
+    private final Runnable speechReady = () -> {
+        if (isDestroyed()) return;
+        canSpeak = true;
+        if (lesson != null) build();
+    };
+
+    @Override protected void onDestroy() {
+        Speech.cancel(speechReady);
+        super.onDestroy();
     }
 
     @Override protected void onStop() {

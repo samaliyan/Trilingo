@@ -159,6 +159,10 @@
     <string name="picture_credit">Picture: %1$s (Wikimedia Commons)</string>
     <string name="topic_see_all">%1$s · see all %2$d</string>
     <string name="topic_count">%1$d words</string>
+    <plurals name="exported_n">
+        <item quantity="one">%d word exported. In Anki: File, Import.</item>
+        <item quantity="other">%d words exported. In Anki: File, Import.</item>
+    </plurals>
     <string name="pixabay_credit">Picture: Pixabay</string>
     <string name="photo_credit">Photo: %1$s</string>
     <string name="pictogram_credit">Drawing: Sergio Palao · ARASAAC (CC BY-NC-SA)</string>
