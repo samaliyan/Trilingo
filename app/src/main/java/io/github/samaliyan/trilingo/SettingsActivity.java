@@ -30,6 +30,9 @@ public final class SettingsActivity extends Activity {
         ui = Ui.of(this);
         ui.applyWindow(this);
         themeAtStart = store.theme();
+        // sent to allow "display over other apps" and made anew meanwhile: the bubble is still wanted
+        if (saved != null) wantBubble = saved.getBoolean("wantBubble");
+        live = new java.lang.ref.WeakReference<>(this);
         updater = new Updater(this, ui);
 
         LinearLayout root = new LinearLayout(this);
@@ -68,6 +71,12 @@ public final class SettingsActivity extends Activity {
         }
         build();
         warnIfNotSaved();
+        takePendingRestore();
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putBoolean("wantBubble", wantBubble);
     }
 
     /** Saved words, history or the course could not be written (storage full): said once, not lost silently. */
@@ -158,13 +167,32 @@ public final class SettingsActivity extends Activity {
             }
         } else if (request == RESTORE) {
             // a backup can be large: read and checked in the background, restored here after the question
+            // The answer is kept outside this screen: made anew meanwhile (dark mode, rotation…), the new
+            // screen asks the question.
             final android.content.ContentResolver cr = getContentResolver();
+            final android.content.Context app = getApplicationContext();
             Net.run(() -> readBackup(cr, uri), (b, error) -> {
-                if (isFinishing() || isDestroyed()) return;
-                if (b == null) Toast.makeText(this, R.string.restore_not_backup, Toast.LENGTH_LONG).show();
-                else confirmRestore(b);
+                if (b == null) {
+                    Toast.makeText(app, R.string.restore_not_backup, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                pendingRestore = b;
+                SettingsActivity a = live.get();
+                if (a != null && !a.isFinishing() && !a.isDestroyed()) a.takePendingRestore();
             });
         }
+    }
+
+    /** A backup read and checked, waiting for the question "Restore?" (kept over a recreation of the screen). */
+    private static Backup.Contents pendingRestore;
+    /** The Settings screen now on the phone, to ask the question when the backup has been read. */
+    private static java.lang.ref.WeakReference<SettingsActivity> live = new java.lang.ref.WeakReference<>(null);
+    private AlertDialog restoreDialog;
+
+    /** Asks about the backup read meanwhile, if any (once: not while the question is already up). */
+    private void takePendingRestore() {
+        if (pendingRestore == null || restoreDialog != null || isFinishing() || isDestroyed()) return;
+        confirmRestore(pendingRestore);
     }
 
     /** Reads and checks a backup file (not on the main thread); throws when it is not one or too big. */
@@ -188,10 +216,12 @@ public final class SettingsActivity extends Activity {
     private void confirmRestore(Backup.Contents b) {
         String when = b.created > 0 ? java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(new java.util.Date(b.created)) : "?";
         int recent = b.history == null ? 0 : b.history.size();
-        new AlertDialog.Builder(this, ui.dialogTheme())
+        restoreDialog = new AlertDialog.Builder(this, ui.dialogTheme())
                 .setTitle(R.string.restore)
                 .setMessage(getString(R.string.restore_confirm, when, b.savedWords, recent))
                 .setPositiveButton(R.string.restore_short, (d, w) -> {
+                    pendingRestore = null;
+                    restoreDialog = null;
                     int theme = store.theme(), scale = store.textScale();
                     store.importSettings(b.settings);   // first: the history below follows the choice in effect
                     int added = Store.notebook(this).merge(b.notebookJson);
@@ -204,12 +234,25 @@ public final class SettingsActivity extends Activity {
                     if (store.theme() != theme || store.textScale() != scale) recreate();
                     else build();
                 })
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(android.R.string.cancel, (d, w) -> {
+                    pendingRestore = null;
+                    restoreDialog = null;
+                })
+                .setOnCancelListener(d -> {
+                    pendingRestore = null;
+                    restoreDialog = null;
+                })
                 .show();
     }
 
     @Override protected void onDestroy() {
         updater.destroy();
+        if (restoreDialog != null) {
+            restoreDialog.dismiss();            // not answered: asked again by the new screen when made anew
+            restoreDialog = null;
+            if (!isChangingConfigurations()) pendingRestore = null;
+        }
+        if (live.get() == this) live.clear();
         super.onDestroy();
     }
 

@@ -69,7 +69,7 @@ public final class NotebookActivity extends Activity {
         search.setHint(R.string.search_saved);
         search.setHintTextColor(ui.sub);
         search.setTextColor(ui.text);
-        search.setTextSize(16);
+        ui.textSize(search, 16);
         search.setSingleLine(true);
         search.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
@@ -97,6 +97,70 @@ public final class NotebookActivity extends Activity {
         body = new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL);
         page.content.addView(body, Page.full());
+
+        // the page under an Undo bar (shown after a word is removed), like the main screen's
+        page.content.setPadding(page.content.getPaddingLeft(), page.content.getPaddingTop(),
+                page.content.getPaddingRight(), ui.dp(72));      // room for the bar under the last row
+        ((ViewGroup) page.root.getParent()).removeView(page.root);
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
+        frame.addView(page.root);
+        frame.addView(buildUndoBar());
+        setContentView(frame);
+    }
+
+    // ------------------------------------------------------------------ undo bar
+
+    private LinearLayout undoBar;
+    private TextView undoText;
+    private Runnable undoAction;
+    private final Runnable hideUndo = () -> {
+        if (undoBar != null) undoBar.setVisibility(View.GONE);
+        undoAction = null;
+    };
+
+    private void showUndo(String text, Runnable undo) {
+        undoText.setText(text);
+        undoAction = undo;
+        undoBar.setVisibility(View.VISIBLE);
+        Feel.appear(undoBar);
+        undoBar.removeCallbacks(hideUndo);
+        undoBar.postDelayed(hideUndo, 8000);
+    }
+
+    private View buildUndoBar() {
+        undoBar = new LinearLayout(this);
+        undoBar.setGravity(Gravity.CENTER_VERTICAL);
+        undoBar.setPadding(ui.dp(18), ui.dp(4), ui.dp(6), ui.dp(4));
+        undoBar.setMinimumHeight(ui.dp(52));
+        undoBar.setBackground(ui.round(ui.dark ? 0xFFE6E9EE : 0xFF232A33, 14));
+        undoBar.setElevation(ui.dp(6));
+        undoText = ui.line(14, ui.dark ? 0xFF12161C : 0xFFF2F4F7, Ui.REGULAR);
+        undoText.setId(R.id.undo_text);
+        undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView undo = ui.text(14, ui.dark ? 0xFF2563EB : 0xFF7AB0FF, Ui.MEDIUM);
+        undo.setText(R.string.undo);
+        undo.setId(R.id.undo_button);
+        undo.setGravity(Gravity.CENTER);
+        undo.setMinHeight(ui.dp(44));
+        undo.setPadding(ui.dp(14), 0, ui.dp(14), 0);
+        undo.setBackground(ui.ripple(null, 0));
+        undo.setOnClickListener(v -> {
+            Runnable r = undoAction;
+            hideUndo.run();
+            if (r != null) r.run();
+        });
+        undoBar.addView(undo);
+        undoBar.setVisibility(View.GONE);
+        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
+        lp.setMargins(ui.dp(12), 0, ui.dp(12), ui.dp(12));
+        undoBar.setLayoutParams(lp);
+        return undoBar;
+    }
+
+    @Override protected void onDestroy() {
+        if (undoBar != null) undoBar.removeCallbacks(hideUndo);
+        super.onDestroy();
     }
 
     private void chooseSort() {
@@ -269,8 +333,18 @@ public final class NotebookActivity extends Activity {
                 .setTitle(w.word)
                 .setItems(items, (d, i) -> {
                     if (i == 1) {
-                        nb.unsave(w.lang, w.word);
+                        // what the card had, so Undo saves it again as it was (its review progress stays
+                        // on the card when it has been reviewed; a new card is made again with its date)
+                        Lang lang = w.lang;
+                        String word = w.word, back = w.back, inFolder = w.folder;
+                        long added = w.added;
+                        nb.unsave(lang, word);
                         render();
+                        showUndo(getString(R.string.removed_word, word), () -> {
+                            if (isFinishing() || isDestroyed()) return;
+                            nb.save(lang, word, back, inFolder, added);
+                            render();
+                        });
                         return;
                     }
                     List<String> fs = nb.folders();
@@ -375,7 +449,7 @@ public final class NotebookActivity extends Activity {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request != EXPORT || result != RESULT_OK || data == null || data.getData() == null) return;
-        try (OutputStream o = getContentResolver().openOutputStream(data.getData())) {
+        try (OutputStream o = getContentResolver().openOutputStream(data.getData(), "wt")) {
             if (o == null) throw new java.io.IOException("no stream");
             o.write(nb.ankiExport(folder).getBytes(StandardCharsets.UTF_8));
             int n = nb.count(folder);

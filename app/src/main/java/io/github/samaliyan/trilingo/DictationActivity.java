@@ -31,7 +31,7 @@ import java.util.Set;
  * "5 new" for more. Words come from your saved words or a level's word list; sentences from the
  * grammar lessons. Each answer shows the right spelling with the missed letters marked, and the meaning.
  */
-public final class DictationActivity extends Activity implements TextToSpeech.OnInitListener {
+public final class DictationActivity extends Activity {
     private static final int N = 5;
     static final String SAVED = "saved", SENTENCES = "sentences";
     private static final String[] SOURCES = {SAVED, "A1", "A2", "B1", "B2", "C1", SENTENCES};
@@ -42,8 +42,8 @@ public final class DictationActivity extends Activity implements TextToSpeech.On
     private Ui ui;
     private Store store;
     private Page page;
-    private TextToSpeech tts;
-    private boolean ttsReady, ttsMissing;
+    /** The app-wide voice ({@link Speech}) has answered: it works (with or without this language) or not. */
+    private boolean voiceAnswered;
     private Lang lang;
     private final Random random = new Random();
     private int checked, right;
@@ -70,55 +70,50 @@ public final class DictationActivity extends Activity implements TextToSpeech.On
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
-        try {
-            tts = new TextToSpeech(getApplicationContext(), this);
-        } catch (RuntimeException e) {
-            tts = null;
-            ttsMissing = true;
-        }
+        // the app-wide voice; once it has answered, the page shows the questions or "Install voice"
+        Speech.whenReady(this, voiceReady);
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (!isDestroyed()) next();
         }));
     }
 
-    @Override protected void onDestroy() {
-        if (tts != null) {
-            try {
-                tts.shutdown();
-            } catch (RuntimeException ignored) {
-                // already gone
-            }
+    /** Kept, so that a closed screen can be taken off the voice's waiting list. */
+    private final Runnable voiceReady = () -> {
+        if (isDestroyed()) return;
+        voiceAnswered = true;
+        if (Lexicon.grammar() != null) render();
+    };
+
+    private boolean resumedOnce;
+
+    @Override protected void onResume() {
+        super.onResume();
+        // back from "Install voice": the voice may have the language now
+        if (resumedOnce && voiceAnswered) {
+            boolean had = canSpeak();
+            Speech.recheck();
+            if (had != canSpeak() && Lexicon.grammar() != null) render();
         }
+        resumedOnce = true;
+    }
+
+    @Override protected void onStop() {
+        Speech.stop();          // not said on behind another screen
+        super.onStop();
+    }
+
+    @Override protected void onDestroy() {
+        Speech.cancel(voiceReady);
         super.onDestroy();
     }
 
-    @Override public void onInit(int status) {
-        runOnUiThread(() -> {
-            if (isDestroyed()) return;
-            ttsReady = status == TextToSpeech.SUCCESS;
-            ttsMissing = !ttsReady;
-            if (Lexicon.grammar() != null) render();
-        });
-    }
-
     private boolean canSpeak() {
-        if (!ttsReady || tts == null) return false;
-        try {
-            return tts.isLanguageAvailable(MainActivity.locale(lang)) >= TextToSpeech.LANG_AVAILABLE;
-        } catch (RuntimeException e) {
-            return false;
-        }
+        return voiceAnswered && Speech.has(lang);
     }
 
     private void say(String text, boolean slow) {
         if (!canSpeak()) return;
-        try {
-            tts.setLanguage(MainActivity.locale(lang));
-            tts.setSpeechRate(slow ? 0.6f : 0.95f);
-            tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "dictation");
-        } catch (RuntimeException ignored) {
-            // no voice
-        }
+        Speech.speak(this, text, lang, slow ? 0.6f : 0.95f);
     }
 
     // ------------------------------------------------------------------ choosing items
@@ -200,9 +195,9 @@ public final class DictationActivity extends Activity implements TextToSpeech.On
         if (!canSpeak()) {
             LinearLayout b = box();
             TextView t = ui.text(16, ui.text, Ui.MEDIUM);
-            t.setText(ttsReady || ttsMissing ? getString(R.string.no_voice, lang.label) : getString(R.string.loading));
+            t.setText(voiceAnswered ? getString(R.string.no_voice, lang.label) : getString(R.string.loading));
             b.addView(t);
-            if (ttsReady || ttsMissing) {
+            if (voiceAnswered) {
                 TextView h = ui.text(14, ui.sub, Ui.REGULAR);
                 h.setText(R.string.no_voice_hint);
                 h.setLineSpacing(0, 1.2f);
@@ -310,7 +305,7 @@ public final class DictationActivity extends Activity implements TextToSpeech.On
         in.setHint(R.string.write_what_you_hear);
         in.setHintTextColor(ui.sub);
         in.setTextColor(ui.text);
-        in.setTextSize(17);
+        ui.textSize(in, 17);
         in.setSingleLine(true);
         in.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         in.setImeOptions(EditorInfo.IME_ACTION_DONE);

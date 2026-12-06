@@ -99,6 +99,11 @@ final class Ui {
         return t;
     }
 
+    /** Sets {@code t}'s text size to {@code sp} times the chosen text size (for views not made by {@link #text}). */
+    void textSize(TextView t, float sp) {
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp * scale);
+    }
+
     /** Single-line text that ends with "…" instead of overflowing. */
     TextView line(float sp, int color, Typeface face) {
         TextView t = text(sp, color, face);
@@ -145,15 +150,20 @@ final class Ui {
      */
     ImageButton speakButton(String text, Lang lang) {
         ImageButton b = iconButton(Icons.Kind.SPEAK, sub, ctx.getString(R.string.speak_short, lang.label));
+        // the icon stays 20 dp (smaller only in a smaller box) while the button, the touch target, is 48 dp
+        android.graphics.drawable.LayerDrawable icon = new android.graphics.drawable.LayerDrawable(
+                new Drawable[]{Icons.of(Icons.Kind.SPEAK, sub)});
+        icon.setLayerSize(0, dp(20), dp(20));
+        b.setImageDrawable(icon);
         int p = dp(10);
         b.setPadding(p, p, p, p);
         b.setOnClickListener(v -> Speech.speak(ctx, text, lang));
         return b;
     }
 
-    /** Size of a {@link #speakButton}: 40 dp square, kept from shrinking. */
+    /** Size of a {@link #speakButton}: 48 dp square (the touch target; the icon is 20 dp), kept from shrinking. */
     android.widget.LinearLayout.LayoutParams speakParams() {
-        return new android.widget.LinearLayout.LayoutParams(dp(40), dp(40));
+        return new android.widget.LinearLayout.LayoutParams(dp(48), dp(48));
     }
 
     /**

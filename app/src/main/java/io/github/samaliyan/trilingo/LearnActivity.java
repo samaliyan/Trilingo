@@ -49,6 +49,7 @@ public final class LearnActivity extends Activity {
 
     // the lesson running
     private List<Course.Exercise> lesson;
+    private String lessonTitle;
     private int at, right, answeredCount;
     private boolean answered, noSpeaking;
     private final Set<String> movedOn = new HashSet<>();
@@ -69,9 +70,147 @@ public final class LearnActivity extends Activity {
         page = new Page(this, ui, getString(R.string.learn));
         Speech.warmUp(this);        // the app-wide voice (one engine, so voices of two screens do not overlap)
         loading();
+        // made anew (dark mode, language, text size switched, or the app closed by Android meanwhile):
+        // the lesson running goes on where it was
+        Bundle running = saved == null ? null : saved.getBundle("lesson");
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) home();
+            if (isDestroyed()) return;
+            if (running == null || lesson != null || !restoreLesson(running)) home();
         }));
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (lesson != null) out.putBundle("lesson", saveLesson());
+    }
+
+    // ------------------------------------------------------------------ keeping a lesson over a recreation
+
+    private Bundle saveLesson() {
+        Bundle b = new Bundle();
+        b.putString("title", lessonTitle);
+        // an exercise already answered is counted: the lesson goes on with the next one
+        b.putInt("at", answered ? at + 1 : at);
+        b.putInt("right", right);
+        b.putInt("answeredCount", answeredCount);
+        b.putBoolean("noSpeaking", noSpeaking);
+        b.putStringArrayList("movedOn", new ArrayList<>(movedOn));
+        ArrayList<Bundle> ex = new ArrayList<>();
+        for (Course.Exercise e : lesson) {
+            Bundle x = wordBundle(e.word);
+            x.putInt("kind", e.kind);
+            x.putStringArrayList("choices", e.choices == null ? new ArrayList<>() : new ArrayList<>(e.choices));
+            x.putString("person", e.person);
+            x.putString("tense", e.tense);
+            x.putString("form", e.form);
+            x.putBoolean("again", e.again);
+            ex.add(x);
+        }
+        b.putParcelableArrayList("exercises", ex);
+        b.putParcelableArrayList("newWords", wordBundles(newWords));
+        b.putParcelableArrayList("troubles", wordBundles(troubles));
+        return b;
+    }
+
+    private static ArrayList<Bundle> wordBundles(List<Course.WordState> ws) {
+        ArrayList<Bundle> out = new ArrayList<>();
+        for (Course.WordState w : ws) out.add(wordBundle(w));
+        return out;
+    }
+
+    private static Bundle wordBundle(Course.WordState s) {
+        Bundle x = new Bundle();
+        x.putString("lang", s.lang.code);
+        x.putString("word", s.word);
+        x.putString("display", s.display);
+        x.putString("back", s.back);
+        x.putInt("stage", s.stage);
+        x.putInt("wordRight", s.right);
+        x.putInt("wordWrong", s.wrong);
+        x.putIntArray("mistakes", s.mistakes.clone());
+        x.putLong("introduced", s.introduced);
+        x.putLong("seen", s.seen);
+        x.putBoolean("noun", s.noun);
+        x.putBoolean("verb", s.verb);
+        return x;
+    }
+
+    /**
+     * The word of a kept exercise: the course's own (so answers count on it), or — a new word not met yet —
+     * made again from what was kept, once per word ({@code made}), as the lesson had it.
+     */
+    private Course.WordState wordOf(Bundle x, Map<String, Course.WordState> made) {
+        Lang l = Lang.of(x.getString("lang"));
+        String word = x.getString("word");
+        if (l == null || word == null) return null;
+        Course.WordState s = course.state(l, word);
+        if (s != null) return s;
+        String key = l.code + "|" + word.toLowerCase(Locale.ROOT);
+        s = made.get(key);
+        if (s != null) return s;
+        s = new Course.WordState();
+        s.lang = l;
+        s.word = word;
+        s.display = x.getString("display", word);
+        s.back = x.getString("back", "");
+        s.stage = x.getInt("stage");
+        s.right = x.getInt("wordRight");
+        s.wrong = x.getInt("wordWrong");
+        int[] m = x.getIntArray("mistakes");
+        if (m != null) System.arraycopy(m, 0, s.mistakes, 0, Math.min(m.length, s.mistakes.length));
+        s.introduced = x.getLong("introduced");
+        s.seen = x.getLong("seen");
+        s.noun = x.getBoolean("noun");
+        s.verb = x.getBoolean("verb");
+        made.put(key, s);
+        return s;
+    }
+
+    /** Puts back a lesson kept by {@link #saveLesson}; false when it cannot be (then the plan is shown). */
+    @SuppressWarnings("deprecation")
+    private boolean restoreLesson(Bundle b) {
+        try {
+            ArrayList<Bundle> ex = b.getParcelableArrayList("exercises");
+            if (ex == null || ex.isEmpty()) return false;
+            Map<String, Course.WordState> made = new HashMap<>();
+            List<Course.Exercise> list = new ArrayList<>();
+            for (Bundle x : ex) {
+                Course.WordState w = wordOf(x, made);
+                if (w == null) return false;
+                List<String> choices = x.getStringArrayList("choices");
+                list.add(new Course.Exercise(x.getInt("kind"), w, choices == null ? new ArrayList<>() : choices,
+                        x.getString("person"), x.getString("tense"), x.getString("form"), x.getBoolean("again")));
+            }
+            List<Course.WordState> news = new ArrayList<>(), hard = new ArrayList<>();
+            for (String k : new String[]{"newWords", "troubles"}) {
+                ArrayList<Bundle> ws = b.getParcelableArrayList(k);
+                if (ws == null) continue;
+                for (Bundle x : ws) {
+                    Course.WordState w = wordOf(x, made);
+                    if (w != null) ("newWords".equals(k) ? news : hard).add(w);
+                }
+            }
+            lesson = list;
+            at = Math.max(0, b.getInt("at"));
+            right = b.getInt("right");
+            answeredCount = b.getInt("answeredCount");
+            noSpeaking = b.getBoolean("noSpeaking");
+            movedOn.clear();
+            ArrayList<String> moved = b.getStringArrayList("movedOn");
+            if (moved != null) movedOn.addAll(moved);
+            newWords.clear();
+            newWords.addAll(news);
+            troubles.clear();
+            troubles.addAll(hard);
+            lessonTitle = b.getString("title", getString(R.string.learn));
+            onSummary = false;
+            page.title.setText(lessonTitle);
+            show();
+            return true;
+        } catch (RuntimeException e) {
+            lesson = null;
+            return false;
+        }
     }
 
     @Override protected void onResume() {
@@ -490,6 +629,7 @@ public final class LearnActivity extends Activity {
         movedOn.clear();
         newWords.clear();
         troubles.clear();
+        lessonTitle = title;
         page.title.setText(title);
         show();
     }
@@ -559,7 +699,7 @@ public final class LearnActivity extends Activity {
                 hint.setText(Course.meaning(w));
         }
         if (e.again) ask.setText(getString(R.string.learn_again_prefix, ask.getText()));
-        if (prompt.getText().length() > 22) prompt.setTextSize(22);
+        if (prompt.getText().length() > 22) ui.textSize(prompt, 22);
         card.addView(prompt, Page.full(ui.dp(6), 0));
         if (hint.getText().length() > 0) card.addView(hint, Page.full(ui.dp(6), 0));
         if (e.kind == Course.INTRO || e.kind == Course.CHOOSE_MEANING || e.kind == Course.SAY || e.kind == Course.ARTICLE_Q) {
@@ -595,7 +735,7 @@ public final class LearnActivity extends Activity {
                 List<TextView> buttons = new ArrayList<>();
                 for (String choice : e.choices) {
                     TextView b = ui.pill(choice, false);
-                    b.setTextSize(17);
+                    ui.textSize(b, 17);
                     Ui.bidi(b);
                     b.setOnClickListener(v -> {
                         if (answered) return;
@@ -620,7 +760,7 @@ public final class LearnActivity extends Activity {
                 field.setHint(e.kind == Course.WRITE ? getString(R.string.practice_type_word, w.lang.label) : getString(R.string.practice_type_form));
                 field.setHintTextColor(ui.sub);
                 field.setTextColor(ui.text);
-                field.setTextSize(19);
+                ui.textSize(field, 19);
                 field.setSingleLine(true);
                 field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
                 field.setImeOptions(EditorInfo.IME_ACTION_DONE);
