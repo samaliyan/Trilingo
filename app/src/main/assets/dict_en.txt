@@ -1,7 +1,7 @@
 you	de=pronoun:Sie,Ihnen,euch,dich;determiner:Sie,du;verb:siezen	fa=pronoun:تو,شما,ترا
 the	de=article:der,den,dieser;adverb:umso	fa=article:این
-to	de=particle:zu;conjunction:um … zu;preposition:zu,in,dem,hoch	fa=particle:دن,تن;preposition:به,پیش,زی
-it	de=pronoun:sie,es,er;noun:Fänger	fa=pronoun:این,او,او را
+to	de=particle:zu;conjunction:um … zu;preposition:zu,in,dem,hoch	fa=preposition:به,پیش,زی
+it	de=pronoun:sie,es,er	fa=pronoun:این,او,او را
 and	de=conjunction:und,sowie	fa=conjunction:و
 that	de=conjunction:damit,sodass,dass;determiner:jener,jene,jenes;pronoun:jener,jene,jenes,der	fa=conjunction:که;determiner:آن;pronoun:آن,اون,که
 of	de=preposition:von,aus,der,vor	fa=preposition:از,عن
@@ -11,201 +11,201 @@ we	de=pronoun:wir	fa=pronoun:ما
 me	de=pronoun:mich,mir,ich	fa=pronoun:منو,مرا
 this	de=determiner:dieser,folgend,so ein;adverb:so;pronoun:diese,dieser,dieses	fa=determiner:این;pronoun:این
 he	de=pronoun:er	fa=pronoun:او,وی,اوی
-for	de=conjunction:da,denn,weil;preposition:zu,nach,für,wegen	fa=conjunction:برای,برای اینکه;preposition:برای
-my	de=determiner:mein	fa=determiner:من,م
-on	de=adjective:ein,an,eingeschaltet;adverb:ein,an,weiter;preposition:auf,an,über,in	fa=adjective:روشن,فعال;adverb:روشن;preposition:روی,بر,در,سوار
+for	de=preposition:für,zu,wegen;conjunction:da,denn,weil	fa=conjunction:برای,برای اینکه;preposition:برای
+my	de=determiner:mein	fa=determiner:مال من
+on	de=preposition:auf,an,über;adjective:ein,an,eingeschaltet;adverb:ein,an,weiter	fa=preposition:روی,بر,در;adjective:روشن,فعال;adverb:روشن
 have	de=verb:haben,besitzen,bekommen,lassen	fa=verb:داشتن
-your	de=determiner:Ihr,dein,euer	fa=determiner:تو,ت
-do	de=verb:tun,ja,reichen,nehmen	fa=verb:کردن,آیا
+your	de=determiner:Ihr,dein,euer	fa=determiner:مال تو,مال شما
+do	de=verb:tun,machen	fa=verb:انجام دادن,کردن
 no	de=particle:nein,nee,nö;determiner:kein,verboten;noun:Nein,Gegenstimme	fa=particle:نه,خیر,نخیر;determiner:هیچ,ممنوع است;noun:نه
 not	de=adverb:nicht;conjunction:nicht	fa=adverb:نه;conjunction:نه
-be	de=verb:werden,sein	fa=verb:بودن,داشتن,هست
+be	de=verb:sein,werden	fa=verb:بودن,شدن
 Don	de=proper noun:Don	fa=proper noun:دن
-know	de=verb:wissen,erkennen,können,kennen	fa=verb:شناختن,دانستن,دونستن
-can	de=verb:können,einmachen,abbrechen,die Klappe halten;noun:Kanne,Gießkanne,Arschbacken,Blechdose	fa=verb:توانستن,قادر بودن;noun:قوطی
+know	de=verb:wissen,kennen,können	fa=verb:دانستن,شناختن
+can	de=verb:können;noun:Dose,Büchse	fa=verb:توانستن,قادر بودن;noun:قوطی
 with	de=preposition:mit,gegen,durch	fa=preposition:با,ابا
 but	de=conjunction:aber,aber trotzdem,sondern,außer	fa=conjunction:اما,ولی,بلکه
 all	de=determiner:alle,jeder,all,ganz;adverb:ganz,völlig,total,pro Stück;noun:alles	fa=determiner:همه,سراسر,تمام;adverb:همه;noun:جمله
 so	de=conjunction:damit,sodass,also;adverb:so,sehr;adjective:so	fa=conjunction:پس;adverb:خب,چندان,آنچنان;interjection:پس,باری
-just	de=adjective:angemessen,gerecht;adverb:einfach,nur einfach,einfach nur,nur mal	fa=adjective:عادل,دادگر,دادگری;adverb:جخت
+just	de=adverb:nur,gerade,einfach;adjective:angemessen,gerecht	fa=adverb:فقط,همین الان,تازه;adjective:عادل,منصف
 there	de=adverb:da,dort,dorthin;pronoun:es	fa=adverb:آنجا
 here	de=adverb:hier,hierher;noun:Hier	fa=adverb:اینجا,ایدر,باینجا
-they	de=pronoun:man,sie	fa=pronoun:او,ایشان
-like	de=verb:gefallen,mögen,gern haben,liken;noun:Vorliebe,Like,ihresgleichen,seinesgleichen;adjective:ähnlich	fa=verb:خوش آمدن,دوست داشتن,میل داشتن;noun:لایک;preposition:مثل,مانند
-get	de=verb:bekommen,kriegen,mitbringen,werden	fa=verb:گرفتن,بدست آوردن
-she	de=pronoun:sie,es,er	fa=pronoun:او,وی,آن
-go	de=verb:gehen,dran,verschwinden,kaputtgehen	fa=verb:رفتن,شدن
+they	de=pronoun:sie,man	fa=pronoun:آنها,ایشان
+like	de=verb:mögen,gern haben,gefallen;noun:Vorliebe,Like,ihresgleichen,seinesgleichen;adjective:ähnlich	fa=verb:دوست داشتن,خوش آمدن;noun:لایک;preposition:مثل,مانند
+get	de=verb:bekommen,kriegen,holen,werden	fa=verb:گرفتن,به دست آوردن,شدن
+she	de=pronoun:sie	fa=pronoun:او
+go	de=verb:gehen,fahren	fa=verb:رفتن
 if	de=conjunction:wenn,wenn auch,ob;noun:Wenn	fa=conjunction:اگر,که آیا
 right	de=adjective:recht,richtig,in Ordnung,rechtwinklig;adverb:rechts,ganz,richtig,recht;interjection:richtig,ja,also,nicht wahr	fa=adjective:درست,راست;adverb:راست,به راست;interjection:درسته,درست
-out	de=adverb:draußen,heraus,hinaus,aus;preposition:aus;verb:outen	fa=preposition:بیرون
-about	de=preposition:über,bereit zu;adverb:etwa,ungefähr	fa=preposition:درباره,پیرامون,نزد,در اطراف;adverb:تقریبا
-up	de=adverb:empor,nach oben;preposition:hoch,hinauf,herauf,weiter;adjective:hoch,oben,auf,um	fa=adverb:بالا,ابر,فراز;adjective:زبر
+out	de=adverb:raus,heraus,hinaus,aus;preposition:aus;verb:outen	fa=adverb:بیرون;preposition:بیرون
+about	de=preposition:über,um;adverb:etwa,ungefähr	fa=preposition:درباره,در مورد,حدود;adverb:تقریبا
+up	de=adverb:hoch,nach oben,auf;preposition:hoch,hinauf,herauf,weiter;adjective:hoch,oben,auf,um	fa=adverb:بالا,به بالا
 at	de=preposition:zu,nach,bei,an	fa=preposition:در
-now	de=adjective:jetzig;adverb:jetzt,nun,gerade,jetzt —not sentence-initially;conjunction:nun da,nun wo,jetzt wo	fa=adverb:حالا,تازه,حاضر
+now	de=adverb:jetzt,nun;adjective:jetzig;conjunction:nun da,nun wo,jetzt wo	fa=adverb:حالا,تازه,حاضر
 oh	de=interjection:oh,ach,o	fa=interjection:آه,اه
-one	de=number:ein,eins	fa=number:یک,١
+one	de=number:ein,eins	fa=number:یک
 come	de=verb:kommen	fa=verb:آمدن,رسیدن
 well	de=adverb:gut,ganz;adjective:gut,gesund;interjection:na,na ja,gut	fa=adverb:خوب,بخوبی;adjective:خوب,خیر;interjection:خب
-her	de=determiner:ihr,ihre;pronoun:sie,es,ihr	fa=determiner:او
+her	de=determiner:ihr,ihre;pronoun:sie,es,ihr	fa=determiner:مال او
 how	de=adverb:wie	fa=adverb:چطور,چگونه,چجور,چقدر
-will	de=verb:wollen,werden,vermachen;noun:Wille	fa=noun:خواسته,آرزو,اختیار
+will	de=verb:werden,wollen;noun:Wille,Testament	fa=verb:خواستن;noun:اراده,خواسته,وصیت‌نامه
 want	de=verb:wollen;noun:Not,Mangel	fa=verb:خواستن;noun:نیاز,خواست,آرزو,بینوایی
-think	de=verb:nachdenken,überlegen,denken,halten für;noun:Denke,Gedanke	fa=verb:اندیشیدن,فکر کردن,با خود اندیشیدن,گمان کردن
-as	de=adverb:wie,so wie,als,während;preposition:als;noun:As	fa=adverb:به,مانند;preposition:به عنوان
-see	de=verb:verstehen,sehen;noun:Bischofssitz	fa=verb:دیدن,فهمیدن
+think	de=verb:denken,glauben,meinen;noun:Denke,Gedanke	fa=verb:فکر کردن,گمان کردن
+as	de=preposition:als,wie;adverb:wie,so wie,als,während;noun:As	fa=adverb:به,مانند;preposition:به عنوان
+see	de=verb:sehen,verstehen;noun:Bischofssitz	fa=verb:دیدن,فهمیدن
 good	de=adjective:gut,brav,lecker;noun:das Gute,Gut	fa=adjective:خوب,نیک;noun:خیر,نیکی
 who	de=pronoun:wer,der	fa=pronoun:کی,که
 why	de=adverb:warum,wieso,weshalb;noun:warum;interjection:nanu,na	fa=adverb:چرا,برای چه,برای چی
 from	de=preposition:von,aus	fa=preposition:از,ز
-let	de=verb:lassen,verlassen,zurücklassen,ablassen;noun:Netzball	fa=verb:گذاشتن,اجازه دادن
-his	de=determiner:sein,seine,n;pronoun:sein,seiner,seines	fa=determiner:او,ش
-yes	de=particle:doch,wohl,ja;interjection:ja;noun:Ja	fa=particle:چرا,بله;interjection:چرا
+let	de=verb:lassen;noun:Netzball	fa=verb:گذاشتن,اجازه دادن
+his	de=determiner:sein,seine,n;pronoun:sein,seiner,seines	fa=determiner:مال او
+yes	de=particle:ja,doch;interjection:ja;noun:Ja	fa=particle:بله,آره,چرا;interjection:بله
 when	de=adverb:wenn,als,wo,wann;conjunction:wenn,sobald;pronoun:wann	fa=adverb:کی;conjunction:وقتی,چون,وقتی که
-time	de=noun:Zeit,Zeitalter,Uhrzeit,Mal	fa=noun:وقت,ساعت,زمان,تایم
+time	de=noun:Zeit,Mal,Uhrzeit	fa=noun:وقت,زمان,بار
 an	de=article:ein,eine	fa=article:یک,ی,یک -ی
-back	de=adjective:hinterer,früher,abgelegen;adverb:zurück,wieder da;noun:Rückenlehne,Ende,Verteidiger,Rückseite	fa=adjective:پشت;adverb:پس,عقب به;noun:پشت,عقب
-look	de=verb:aussehen,scheinen,schaut,erwarten;noun:Blick,Aussehen,Fratze	fa=verb:نگاه کردن,به نظر آمدن,به نظر رسیدن;noun:نگاه,نظر
+back	de=adverb:zurück;adjective:hinterer,früher,abgelegen;noun:Rücken,Rückseite	fa=adverb:عقب,برگشته,پس;adjective:پشت;noun:پشت,کمر
+look	de=verb:schauen,sehen,aussehen;noun:Blick,Aussehen,Fratze	fa=verb:نگاه کردن,به نظر آمدن,به نظر رسیدن;noun:نگاه,نظر
 us	de=pronoun:mir,mich,uns	fa=pronoun:ما
 where	de=adverb:wo,wohin;noun:Wo	fa=adverb:کجا,کو
 take	de=verb:nehmen,greifen,annehmen,einnehmen	fa=verb:بردن,برداشتن,طول کشیدن,گرفتن
 then	de=adverb:dann,damals,danach,genauso;adjective:damalig	fa=adverb:سپس,پس
 or	de=conjunction:oder;noun:Gold;adjective:golden	fa=conjunction:یا
 our	de=determiner:unser	fa=determiner:ما
-tell	de=verb:sagen,erklären,petzen,unterscheiden	fa=verb:گفتن
+tell	de=verb:sagen,erzählen	fa=verb:گفتن,تعریف کردن
 really	de=adverb:wirklich;interjection:ach nee,ach was,sag bloß,echt	fa=adverb:واقعا;interjection:واقعا,نه پس,واقعا که!,جدا؟
 Man	de=proper noun:Mensch	fa=proper noun:مردم
-man	de=noun:Mann,Herr,Mensch,Stein;interjection:Mann;verb:bemannen	fa=noun:مرد,انسان
+man	de=noun:Mann,Mensch;interjection:Mann;verb:bemannen	fa=noun:مرد,انسان
 some	de=pronoun:einige,manche,ein paar,etwas;determiner:einige,manch,etwas,irgendein;adverb:um,etwa,ungefähr	fa=pronoun:کمی;determiner:برخی,بعض,چند
-say	de=verb:sagen,laut,es heißt,sagen wir;noun:Mitspracherecht,Mitsprache;adverb:sagen wir	fa=verb:گفتن
-hey	de=interjection:Hallo,ey	fa=interjection:هی,هلا
-by	de=preposition:bei,neben,bis,von;adverb:längs	fa=preposition:تا
+say	de=verb:sagen;noun:Mitspracherecht,Mitsprache;adverb:sagen wir	fa=verb:گفتن
+hey	de=interjection:Hallo,ey	fa=interjection:هی
+by	de=preposition:von,durch,bei,mit;adverb:längs	fa=preposition:توسط,با,کنار,تا
 need	de=noun:Bedarf,Bedürfnis,Notwendigkeit,Not;verb:brauchen,benötigen,müssen	fa=noun:نیاز,احتیاج,ضرورت;verb:احتیاج داشتن,لازم داشتن,نیاز داشتن
-something	de=pronoun:etwas,Etwas,klein	fa=pronoun:چیزی
+something	de=pronoun:etwas	fa=pronoun:چیزی
 too	de=adverb:auch,zu,wohl	fa=adverb:هم,نیز
 more	de=determiner:mehr;adverb:mehr	fa=determiner:بیشتر;adverb:بیشتر
-way	de=noun:Weg,Weise	fa=noun:راه
-down	de=adverb:runter,herunter,hinunter,geradeaus;preposition:ab;adjective:unten,down	fa=adverb:پایین;noun:میدان
-make	de=verb:machen,bauen,lassen;noun:Marke,Fabrikat	fa=verb:ساختن,تولید کردن,تشکیل دادن
+way	de=noun:Weg,Art,Weise	fa=noun:راه,روش
+down	de=adverb:runter,herunter,hinunter,geradeaus;preposition:ab;adjective:unten,down	fa=adverb:پایین
+make	de=verb:machen,herstellen,lassen;noun:Marke,Fabrikat	fa=verb:درست کردن,ساختن,وادار کردن
 very	de=adverb:sehr,ganz,wahrlich;adjective:derselbe,alleinig	fa=adverb:خیلی,بسیار
 never	de=adverb:nie,niemals,nimmer	fa=adverb:هرگز,هیچوقت,ابدا
 only	de=adjective:einzigartig,geschwisterlos,einzig;adverb:nur,allein,lediglich,erst	fa=adjective:تنها;adverb:فقط
-people	de=noun:Leute,Menschen,Volk,Familie;verb:bevölkern,bewohnen	fa=noun:مردم,خویشان
-over	de=adjective:vorbei;preposition:über,durch;interjection:kommen,Schluss	fa=preposition:طی,علی,سر;interjection:تمام
+people	de=noun:Leute,Menschen,Volk,Familie;verb:bevölkern,bewohnen	fa=noun:مردم,آدم‌ها
+over	de=preposition:über;adjective:vorbei;interjection:kommen,Schluss	fa=preposition:روی,بالای,بیش از;interjection:تمام
 because	de=conjunction:da,denn,weil;interjection:darum,deshalb,deswegen	fa=conjunction:چون,چونکه,زیرا
-little	de=adjective:wenig,klein,lütt;adverb:wenig,kaum;determiner:wenig	fa=adjective:که,کوچک,خرد;adverb:کم
-please	de=verb:gefallen,rechtmachen,belieben;adverb:bitte;interjection:bitte,gerne	fa=interjection:لطفا
+little	de=adjective:wenig,klein,lütt;adverb:wenig,kaum;determiner:wenig	fa=adjective:کوچک,کم;adverb:کم
+please	de=interjection:bitte;verb:gefallen,erfreuen,zufriedenstellen;adverb:bitte	fa=interjection:لطفا
 love	de=noun:Liebe,Zuneigung,Minne,Liebling;verb:lieben,lieb haben,gern haben,lechzen	fa=noun:عشق,محبت,مهر,عزیز;verb:عاشق بودن,دوست داشتن,عشق داشتن
 should	de=verb:dürfen,sollen	fa=verb:باید
-mean	de=verb:bedeuten,meinen,beabsichtigen;adjective:mittelmäßig,gemein;noun:Mittel	fa=verb:معنی کردن;adjective:حقیر,خوار,خسیس;noun:میانه
+mean	de=verb:bedeuten,meinen,beabsichtigen;adjective:mittelmäßig,gemein;noun:Mittel	fa=verb:منظور داشتن,معنی دادن;adjective:بدجنس,پست,خسیس;noun:میانه
 said	de=adjective:besagt;determiner:besagt	fa=adjective:مذکور
-sorry	de=adjective:traurig,armselig,beklagenswert;interjection:Entschuldigung,Verzeihung,sorry,wie bitte?	fa=adjective:پشیمان,متأسف;noun:پوزش
+sorry	de=interjection:Entschuldigung,es tut mir leid,Verzeihung;adjective:leid,traurig,bedauernswert	fa=interjection:ببخشید,متأسفم;adjective:متأسف,پشیمان;noun:پوزش
 give	de=verb:geben,abgeben,nachgeben;noun:Dehnbarkeit	fa=verb:دادن
 thank	de=verb:danken,sich bedanken	fa=verb:تشکر کردن
-two	de=number:zwei,zwo,zween	fa=number:دو,اثنان,۲
-even	de=adjective:eben,gleichmäßig,gerade,gleich;adverb:sogar,überhaupt,noch;verb:ebnen	fa=adjective:جفت;adverb:هنوز
-much	de=determiner:viel;adverb:viel	fa=determiner:بسیار
+two	de=number:zwei,zwo,zween	fa=number:دو
+even	de=adverb:sogar,noch;adjective:eben,gleichmäßig,gerade,gleich;verb:ebnen	fa=adverb:حتی,باز هم;adjective:زوج,هموار
+much	de=determiner:viel;adverb:viel	fa=determiner:زیاد,خیلی
 sure	de=adjective:sicher,wasserdicht,stichhaltig;interjection:sicher	fa=adjective:مطمئن
 Thing	de=noun:Ding,Thing	fa=noun:چیز
 thing	de=noun:Sache,Ding,Gegenstand	fa=noun:چیز,شیء
 these	de=determiner:diese;pronoun:diese	fa=determiner:این;pronoun:اینها
-help	de=noun:Hilfe,Beistand,Hausangestellter;verb:helfen;interjection:Hilfe,zu Hilfe	fa=noun:کمک,چاره,امداد;verb:کمک کردن,یاری کردن
+help	de=noun:Hilfe;verb:helfen;interjection:Hilfe,zu Hilfe	fa=noun:کمک,چاره,امداد;verb:کمک کردن,یاری کردن
 first	de=adjective:erste,erster;adverb:zuerst,erstens,an erster Stelle;noun:Erste,Novum,Erstausgabe	fa=adjective:اولین,اول,یکم;adverb:نخست
 into	de=preposition:in,gegen,für,auf	fa=preposition:به,به سوی
-still	de=adjective:ruhig,still,bewegungslos,noch;adverb:noch,doch;noun:Ruhe,Stille,Photographie,Anstieg	fa=adjective:آرام;adverb:هنوز,بی حرکت
-find	de=verb:finden;noun:Fund,Finden	fa=verb:یافتن,پیدا کردن,نمایاندن
-life	de=noun:Leben,lebenslänglich,Lebensdauer	fa=noun:زندگی,حیات,زیست,زنده
-nothing	de=pronoun:nichts	fa=pronoun:هیچ,هیچچیز
+still	de=adverb:noch,trotzdem;adjective:ruhig,still,bewegungslos,noch;noun:Ruhe,Stille,Photographie,Anstieg	fa=adverb:هنوز,با این حال;adjective:آرام,بی‌حرکت
+find	de=verb:finden;noun:Fund,Finden	fa=verb:پیدا کردن,یافتن
+life	de=noun:Leben	fa=noun:زندگی,حیات
+nothing	de=pronoun:nichts	fa=pronoun:هیچ,هیچ‌چیز
 Sir	de=noun:Sir	fa=noun:سر
 sir	de=noun:Herr,mein Herr;verb:Siezen	fa=noun:آقا,خان
 day	de=noun:Tag	fa=noun:روز,یوم,شبانه‌روز
 God	de=proper noun:Gott;noun:Gott	fa=proper noun:الله,خدا;noun:خدا
 god	de=noun:Gott,Göttin,Idol	fa=noun:خدا,اله,یزدان,بت
 work	de=noun:Arbeit,Werk;verb:arbeiten,funktionieren	fa=noun:کار,شغل;verb:کار کردن
-their	de=determiner:ihr,ihre,sier	fa=determiner:شان
-uh	de=interjection:äh	fa=interjection:یعنی
+their	de=determiner:ihr,ihre,sier	fa=determiner:مال آنها
+uh	de=interjection:äh	fa=interjection:اِ,اوم
 again	de=adverb:wieder,noch einmal,nochmal	fa=adverb:دوباره,باز,دگربار
 maybe	de=adverb:vielleicht,möglicherweise,womöglich	fa=adverb:شاید
 must	de=verb:müssen;noun:Muss,Most	fa=verb:باید;noun:باده,پوراب
 before	de=preposition:vor;adverb:vorher,zuvor,eher,vorn;conjunction:bevor	fa=preposition:قبل از,پیش از,قبل;adverb:پیش
 other	de=adjective:andere,sonstig,anders;noun:andere;determiner:andere	fa=adjective:دیگر;noun:سایر
-wait	de=verb:warten,bedienen;noun:Warten	fa=verb:شکیفتن,صبر کردن,پایستن;noun:انتظار
-stop	de=verb:stoppen,anhalten,stehen bleiben,aufhören;noun:Haltestelle,Busstopp,Stopp,Register	fa=verb:ایستادن,نگه داشتن,بازایستادن,بستن;noun:ایستگاه
+wait	de=verb:warten,bedienen;noun:Warten	fa=verb:صبر کردن,منتظر ماندن;noun:انتظار
+stop	de=verb:stoppen,anhalten,stehen bleiben,aufhören;noun:Haltestelle,Busstopp,Stopp,Register	fa=verb:ایستادن,متوقف کردن,دست کشیدن;noun:ایستگاه
 call	de=verb:rufen,anrufen,herbeirufen,nennen;noun:Ruf,Rufen,Anruf,Besuch	fa=verb:صدا زدن,تلفن کردن,خواندن;noun:صدا,دعوت,ندا
 after	de=adverb:darauf,hinterher;preposition:wegen,trotz,hinter,nach;conjunction:nachdem	fa=adverb:پس از;preposition:بعد از,پس از,بعد
 won	de=noun:Won	fa=noun:وون
 talk	de=verb:reden,sprechen;noun:Vortrag,Gespräch,Unterredung	fa=verb:حرف زدن,صحبت کردن,دم زدن;noun:سخنرانی,گفتگو
 away	de=adverb:weg,fort,fern;adjective:weg,fort,abwesend	fa=adverb:دور
 than	de=preposition:als	fa=preposition:از
-thought	de=noun:Gedanke,Nachdenken	fa=noun:فکر,اندیشه,ظن
+thought	de=noun:Gedanke,Nachdenken	fa=noun:فکر,اندیشه
 home	de=noun:Zuhause,Nest,Elternhaus,Heimat;verb:zielen,anpeilen;adverb:zuhause,daheim,zu Hause,nach Hause	fa=noun:خانه,میهن;adverb:منزل,در منزل
-night	de=noun:Nacht,Übernachtung,Abend;interjection:Nacht!	fa=noun:شب,شو,شامگاه,تاریکی
-put	de=verb:tun,stellen,setzen,bringen;noun:Put	fa=verb:گذاشتن,ماندن,قرار دادن
-great	de=adjective:schön,großartig,wundervoll,der Große;interjection:super,prima;noun:Größe	fa=adjective:والا,کبیر,بزرگ,عالی
-those	de=determiner:jene	fa=determiner:آن
-last	de=adjective:letzte;determiner:letzte;adverb:zuletzt	fa=adjective:گذشته,آخر;verb:طول کشیدن;noun:قالب کفش,تولبره,خهل
-better	de=adjective:besser;adverb:besser;verb:verbessern	fa=adjective:بهتر;verb:بهبودی,بهبودن
-everything	de=pronoun:alles	fa=pronoun:هر چیز,همهچیز
+night	de=noun:Nacht,Übernachtung,Abend;interjection:Nacht!	fa=noun:شب
+put	de=verb:tun,stellen,setzen,bringen;noun:Put	fa=verb:گذاشتن,قرار دادن
+great	de=adjective:großartig,toll,groß;interjection:super,prima;noun:Größe	fa=adjective:عالی,بزرگ
+those	de=determiner:jene	fa=determiner:آن,آنها
+last	de=adjective:letzte;determiner:letzte;adverb:zuletzt	fa=adjective:آخرین,گذشته;verb:طول کشیدن;noun:قالب کفش,تولبره,خهل
+better	de=adjective:besser;adverb:besser;verb:verbessern	fa=adjective:بهتر;verb:بهتر کردن
+everything	de=pronoun:alles	fa=pronoun:همه‌چیز,هر چیز
 new	de=adjective:neu	fa=adjective:جدید,نو,تازه,تازه کار
 always	de=adverb:immer,stets	fa=adverb:همیشه
-keep	de=verb:behalten,aufheben,bewahren,heraushalten;noun:Bergfried,Lebensunterhalt	fa=verb:نگه داشتن
+keep	de=verb:behalten,aufheben,bewahren,heraushalten;noun:Bergfried,Lebensunterhalt	fa=verb:نگه داشتن,ادامه دادن
 long	de=adjective:lang;adverb:weit,lange;verb:sehnen	fa=adjective:دراز,طولانی,دیرند;adverb:طولانی
-leave	de=verb:lassen,zurücklassen,verlassen,hinterlassen;noun:Urlaub,Beurlaubung,Freistellung,Abschied	fa=verb:رفتن;noun:مرخصی
-money	de=noun:Geld,Bargeld,Vermögen	fa=noun:پول,پیسه
-around	de=preposition:um,etwa;adjective:es gibt X noch;adverb:herum,ungefähr,um	fa=preposition:دور
+leave	de=verb:lassen,zurücklassen,verlassen,hinterlassen;noun:Urlaub,Beurlaubung,Freistellung,Abschied	fa=verb:ترک کردن,رفتن,گذاشتن;noun:مرخصی
+money	de=noun:Geld,Bargeld,Vermögen	fa=noun:پول
+around	de=adverb:herum,ungefähr;preposition:um,etwa;adjective:es gibt X noch	fa=preposition:اطراف,دور,حدود
 name	de=noun:Name;verb:nennen,bezeichnen,benennen,ernennen	fa=noun:اسم,نام;verb:نامیدن,نامبردن,شناختن,گماردن
-place	de=noun:Platz,Bude;verb:stellen,platzieren,einordnen	fa=noun:محل,جایگاه,میدان,جای;verb:گذاشتن,ماندن,قرار دادن
-ever	de=adverb:immer,ewig,stets,jemals	fa=adverb:همیشه
-feel	de=verb:nach etw. tasten,spüren,denken,sich fühlen;noun:Gefühl,Eindruck,Gespür,expressed verbally with anfühlen	fa=verb:احساس کردن,حس کردن
+place	de=noun:Ort,Platz,Stelle;verb:stellen,platzieren,einordnen	fa=noun:جا,مکان,محل;verb:گذاشتن,ماندن,قرار دادن
+ever	de=adverb:jemals,je,immer	fa=adverb:هرگز,تا حالا,همیشه
+feel	de=verb:fühlen,spüren;noun:Gefühl	fa=verb:احساس کردن,حس کردن
 Father	de=proper noun:Vater;noun:Vater,Pater	fa=proper noun:خدای پدر;noun:پدر
 father	de=noun:Vater,Papa,Vati,Väterchen;verb:zeugen	fa=noun:پدر,والد,بابا
-old	de=adjective:alt	fa=adjective:قدیمی,پیر,کهنه,ساله
+old	de=adjective:alt	fa=adjective:پیر,قدیمی,کهنه
 which	de=determiner:welche,welcher,welches;pronoun:welche,welcher,welches,der	fa=pronoun:کدام,که
-big	de=adjective:groß	fa=adjective:بزرگ,گنده,بزرگسال
+big	de=adjective:groß	fa=adjective:بزرگ
 Lot	de=proper noun:Lot	fa=proper noun:لوط
-lot	de=noun:leute,Menge,Gruppe,Parzelle	fa=noun:بخش,قسمت
+lot	de=noun:Menge,Los,Grundstück	fa=noun:مقدار زیاد,خیلی,قطعه زمین
 hello	de=interjection:hallo,hallo?,hallo!	fa=interjection:سلام,الو
 Nice	de=proper noun:Nizza	fa=proper noun:نیس
-nice	de=adjective:nett,lieb,freundlich,lecker	fa=adjective:دلپذیر,ناز,خوشمزه,پسندیده
-believe	de=verb:glauben,glauben an	fa=verb:اعتقاد داشتن,باور کردن
-girl	de=noun:Mädchen,Mädel,Maadche,Frau	fa=noun:دختر,کلفت,کنیز,زن
+nice	de=adjective:nett,schön	fa=adjective:خوب,قشنگ,دلپذیر
+believe	de=verb:glauben,glauben an	fa=verb:باور کردن,اعتقاد داشتن
+girl	de=noun:Mädchen	fa=noun:دختر
 someone	de=pronoun:einer,jemand	fa=pronoun:کسی,یکی
-fine	de=adjective:fein,gut,sexy,herrlich;adverb:gut;verb:sieben,klären,filtern,mit einer Geldstrafe belegen	fa=adjective:خیر,لطیف,مستظرف;noun:جریمه,جرمانه
+fine	de=adjective:gut,in Ordnung,fein;adverb:gut;verb:sieben,klären,filtern,mit einer Geldstrafe belegen	fa=adjective:خوب,عالی,ظریف;noun:جریمه,جرمانه
 thanks	de=interjection:danke;noun:Dank,Danksagung	fa=interjection:ممنون,مرسی,تشکر;noun:تشکر,سپاس,شکرانه
-kind	de=noun:Art;adjective:nett,lieb,freundlich,mild	fa=noun:گونه,خیم;adjective:مهربان
+kind	de=noun:Art,Sorte;adjective:nett,lieb,freundlich,mild	fa=noun:نوع,گونه;adjective:مهربان
 coming	de=noun:Kommen,Aufkommen	fa=noun:رسیدن,درآمدن
-house	de=noun:Haus	fa=noun:خانه,کاشانه,خونه,مجلس
+house	de=noun:Haus	fa=noun:خانه
 every	de=determiner:jeder	fa=determiner:هر
-through	de=preposition:durch	fa=preposition:از طریق
-being	de=noun:Wesen,Geschöpf,Sein	fa=noun:بوش,هستی,وجود
-course	de=noun:Gang,Strecke,Bahn,Kurs;verb:fließen,verfolgen	fa=noun:جریان,مسیر,روانی
-stay	de=verb:bleiben,sich aufhalten,aufschieben;noun:Aufenthalt,Aussetzung,Stag,Abspannung	fa=verb:ماندن;noun:هاچه
-left	de=adjective:link,links,übrig;adverb:links;noun:Linke	fa=adjective:چپ,اشکلک;adverb:چپ,در سمت چپ;noun:چپ,چپگرا
+through	de=preposition:durch	fa=preposition:از طریق,از میان
+being	de=noun:Wesen,Sein	fa=noun:موجود,هستی,وجود
+course	de=noun:Kurs,Lauf,Gang;verb:fließen,verfolgen	fa=noun:دوره,مسیر,درس
+stay	de=verb:bleiben,sich aufhalten,aufschieben;noun:Aufenthalt	fa=verb:ماندن;noun:اقامت
+left	de=adjective:link,links,übrig;adverb:links;noun:Linke	fa=adjective:چپ,باقی‌مانده;adverb:چپ,در سمت چپ;noun:چپ,چپگرا
 enough	de=determiner:genug;adverb:genug;pronoun:genug	fa=determiner:کافی;adverb:بس,کافی;interjection:بس است!,بسه!
 May	de=proper noun:Mai,Wonnemond	fa=proper noun:مه
-may	de=verb:können,dürfen,mögen;noun:Weißdornblüte	fa=verb:توانستن,شاید;noun:ایار
-mother	de=noun:Mutter,Mama,Mutti	fa=noun:مادر,والده,مامان,مادراندر
-wrong	de=adjective:irren,falschliegen,danebenliegen,falsch;adverb:falsch,verkehrt;noun:Unrecht,Vergehen,Verfehlung	fa=adjective:غلط;noun:غلط
-world	de=noun:Welt	fa=noun:جهان,گیتی
-bad	de=adjective:schlecht,schlimm,übel,böse;interjection:pfui	fa=adjective:بد,گستاخ,ناشایست,بدبو
-might	de=noun:Macht,Kraft;verb:könnte	fa=noun:زور
-three	de=number:drei	fa=number:سه,سو,۳
+may	de=verb:können,dürfen,mögen	fa=verb:توانستن,شاید
+mother	de=noun:Mutter,Mama,Mutti	fa=noun:مادر,مامان
+wrong	de=adjective:falsch;adverb:falsch,verkehrt;noun:Unrecht,Vergehen,Verfehlung	fa=adjective:اشتباه,غلط;noun:غلط
+world	de=noun:Welt	fa=noun:دنیا,جهان
+bad	de=adjective:schlecht,schlimm,übel,böse;interjection:pfui	fa=adjective:بد
+might	de=verb:könnte,mag;noun:Macht,Kraft	fa=verb:شاید,ممکن بودن;noun:قدرت,زور
+three	de=number:drei	fa=number:سه
 today	de=adverb:heute,heutzutage;noun:Heute	fa=adverb:امروز;noun:امروز
 listen	de=verb:hören,zuhören,lauschen	fa=verb:شنیدن,گوش دادن,گوش کردن,استماع کردن
-another	de=determiner:noch einer,noch eine,noch eines,ein anderer	fa=determiner:دیگر,افزون
+another	de=determiner:noch einer,noch eine,noch eines,ein anderer	fa=determiner:یکی دیگر,دیگر
 understand	de=verb:verstehen,den Eindruck haben	fa=verb:فهمیدن,دریافتن
 hear	de=verb:hören	fa=verb:شنیدن,شنفتن
-remember	de=verb:sich erinnern,sich merken,daran denken,grüßen	fa=verb:به یاد آوردن,به یاد داشتن,یاد کردن,یاد آمدن
+remember	de=verb:sich erinnern,sich merken,daran denken,grüßen	fa=verb:به یاد آوردن,یادآوری
 ask	de=verb:fragen,stellen,bitten	fa=verb:پرسیدن,درخواستن,سؤال کردن
-own	de=adjective:eigen;verb:haben,besitzen,eingestehen	fa=verb:داشتن
+own	de=adjective:eigen;verb:haben,besitzen,eingestehen	fa=adjective:خود,مال خود;verb:داشتن
 same	de=adjective:derselbe,selbe,gleich;pronoun:derselbe	fa=adjective:یکسان,یکی,شبیه
 show	de=verb:zeigen,führen,sich zeigen;noun:Schau,Show,Sendung,Demonstration	fa=verb:نشان دادن;noun:نمایش
 kill	de=verb:töten,umbringen,ermorden,abtöten;noun:Mord,Ermordung,Tötung,Gnadenschuss	fa=verb:کشتن
-next	de=adjective:nächster;preposition:neben;noun:der/die Nächste	fa=adjective:آینده,سپس
-care	de=noun:Sorge,Pflege;verb:sorgen,sich sorgen,sich kümmern,respektieren	fa=noun:احتیاط,رعایت,دقت
+next	de=adjective:nächster;preposition:neben;noun:der/die Nächste	fa=adjective:بعدی,آینده
+care	de=noun:Sorge,Pflege;verb:sorgen,sich sorgen,sich kümmern,respektieren	fa=noun:مراقبت,توجه,نگرانی
 car	de=noun:Auto,Wagen,Karre,Kabine	fa=noun:ماشین,خودرو,اتومبیل
 son	de=noun:Sohn,Adoptivsohn	fa=noun:پسر,پور,فرزند
-try	de=verb:versuchen,testen,kosten,den Prozess machen;noun:Versuch,Test,Probe	fa=verb:چشیدن,کوشیدن,آزمودن;noun:کوشش,چشش
-woman	de=noun:Frau,Mensch,Weib	fa=noun:زن,خانم,ضعیفه
+try	de=verb:versuchen,testen,kosten,den Prozess machen;noun:Versuch,Test,Probe	fa=verb:سعی کردن,امتحان کردن,چشیدن;noun:تلاش,سعی
+woman	de=noun:Frau	fa=noun:زن,خانم
 hi	de=interjection:hallo,'n Tag	fa=interjection:سلام,درود
 dead	de=adjective:leblos,bewegungslos,reglos,aus;adverb:ganz,genau,total;noun:Mitte,Tiefe	fa=adjective:مرده
 many	de=determiner:viele	fa=determiner:خیلی,زیاد,بسیار
@@ -213,362 +213,362 @@ mind	de=noun:Bewusstsein,Gedächtnis,Aufmerksamkeit,Genie;verb:aufpassen,dagegen
 friend	de=noun:Freund,Freundin,Kumpel,Bekannter	fa=noun:دوست,یار,رفیق
 best	de=adjective:Beste;adverb:am besten;noun:Bestes,Bester	fa=adjective:بهترین,خوبترین
 hell	de=proper noun:Hölle,Brand,Fegefeuer;noun:Hölle;interjection:zur Hölle!,Himmel!,Teufel!	fa=proper noun:جهنم,دوزخ;noun:جهنم,دوزخ
-morning	de=noun:Morgen,Vormittag	fa=noun:صبح,بام,سحر
-boy	de=noun:Junge,Bub,Bube,Jung;interjection:Junge,Junge!	fa=noun:پسر,پس,جوانک,نوکر
+morning	de=noun:Morgen,Vormittag	fa=noun:صبح
+boy	de=noun:Junge;interjection:Junge,Junge!	fa=noun:پسر
 together	de=adverb:zusammen	fa=adverb:با هم
 yourself	de=pronoun:dich,sich,dich selbst	fa=pronoun:خودت
 Job	de=proper noun:Hiob	fa=proper noun:ایوب
-job	de=noun:Aufgabe,Auftrag,Arbeit,Job;verb:jobben	fa=noun:شغل,کار
+job	de=noun:Job,Arbeit,Aufgabe;verb:jobben	fa=noun:شغل,کار
 saw	de=noun:Säge,Spruch,Sprichwort;verb:sägen	fa=noun:اره,منشار;verb:اره کردن
-family	de=noun:Familie;adjective:vom anderen Ufer	fa=noun:خانواده,خاندان,تیره,همنوا
+family	de=noun:Familie	fa=noun:خانواده,خاندان,تیره,همنوا
 real	de=adjective:wirklich,echt,real,reell;noun:Real	fa=adjective:واقعی,حقیقی
 without	de=preposition:ohne	fa=preposition:بی,بدون,فاقد
-baby	de=noun:Baby,Junges,Nesthäkchen,Schatz	fa=noun:کره,توله,بچه,ته تغاری
-room	de=noun:Platz,Raum	fa=noun:اتاق,گریچه,یاخته
-already	de=adverb:schon,bereits	fa=adverb:اینک,قبلا,به این زودی,دیگه
-move	de=verb:sich bewegen,umziehen,bewegen;noun:Umzug,Zug	fa=verb:حرکت کردن,کوچیدن,جنبیدن;noun:اسبابکشی
+baby	de=noun:Baby,Schatz	fa=noun:بچه,نوزاد
+room	de=noun:Zimmer,Raum,Platz	fa=noun:اتاق,جا
+already	de=adverb:schon,bereits	fa=adverb:قبلاً,دیگه,همین حالا
+move	de=verb:sich bewegen,umziehen,bewegen;noun:Zug,Umzug,Bewegung	fa=verb:حرکت کردن,اسباب‌کشی کردن;noun:حرکت,اسباب‌کشی
 live	de=verb:leben,überleben,wohnen;adjective:lebend,scharf;adverb:direkt,live	fa=verb:زیستن,زندگی کردن;adjective:زنده
 Miss	de=noun:Frau,Miss,Fräulein	fa=noun:دوشیزه,مادمازل,دختر خانم
-miss	de=verb:verfehlen,verpassen,vermissen,nicht bemerken;noun:Fehlschuss,Fräulein	fa=verb:جا انداختن
+miss	de=verb:vermissen,verpassen,verfehlen;noun:Fehlschuss,Fräulein	fa=verb:دلتنگ شدن,از دست دادن,جا انداختن
 actually	de=adverb:wirklich,eigentlich,tatsächlich	fa=adverb:در حقیقت,در واقع,راستش
-shit	de=noun:Scheiße,Kacke,Scheiß,Scheißkerl;adjective:beschissen,fies;verb:scheißen,kacken	fa=noun:ان,گه,ککه;verb:ریدن
+shit	de=noun:Scheiße,Kacke,Scheiß,Scheißkerl;adjective:beschissen,fies;verb:scheißen,kacken	fa=noun:گه,کثافت;verb:ریدن
 both	de=determiner:beide;conjunction:sowohl ... als auch	fa=determiner:هردو,هر دو;conjunction:هم... هم...
-once	de=adverb:einmal,früher;conjunction:als,sobald	fa=adverb:یکبار
+once	de=adverb:einmal,früher;conjunction:als,sobald	fa=adverb:یک بار,زمانی
 ready	de=adjective:bereit;verb:vorbereiten,bereit machen,fertig machen	fa=adjective:آماده,تیار,رو به راه;verb:آماده کردن
 head	de=noun:Kopf,Haupt,Spitze,Magnetkopf	fa=noun:سر,کله,رئیس,رهبر
-used	de=adjective:gebraucht,Second-Hand	fa=adjective:کهنه,فرسوده
-idea	de=noun:Ahnung,Idee,Begriff	fa=noun:ایده,اندیشه,خیال
+used	de=adjective:gebraucht	fa=adjective:دست دوم,استفاده‌شده
+idea	de=noun:Idee,Ahnung	fa=noun:ایده,فکر
 hold	de=verb:halten,gelten,austragen;noun:Frachtraum,Laderaum,Schiffsraum	fa=verb:نگه داشتن
-happy	de=adjective:froh,zufrieden,fröhlich,glücklich	fa=adjective:شاد,خرسند,خشنود
-door	de=noun:Tür,Türe	fa=noun:در,باب
+happy	de=adjective:glücklich,froh	fa=adjective:خوشحال,شاد
+door	de=noun:Tür,Türe	fa=noun:در
 such	de=determiner:solch,derartig,so ein,ein;pronoun:solch	fa=determiner:چنین
 fuck	de=verb:ficken,eindringen,knallen,bescheißen;noun:Nummer,Fick,Ritt,Fickpartner;interjection:Scheiße,verdammt,fick	fa=verb:گائیدن;interjection:فاک
 brother	de=noun:Bruder;verb:verbrüdern	fa=noun:برادر,اخ,داداش
 also	de=adverb:auch	fa=adverb:هم,همچنین,نیز
 pretty	de=adjective:schön,nett,hübsch;adverb:ziemlich,einigermaßen,leidlich	fa=adjective:خوشگل,زیبا,قشنگ
-bit	de=noun:Gebiss,Mundstück,Bohrer,Bit	fa=noun:خرده
+bit	de=noun:bisschen,Stück,Bit	fa=noun:کمی,تکه,ذره
 haven	de=noun:Hafen,Zufluchtsort	fa=noun:گریزگاه
-yet	de=adverb:noch;conjunction:doch	fa=adverb:سرانجام,نیز,تا این اندازه
-men	de=noun:Leute,Menschen	fa=noun:ذکر
+yet	de=adverb:noch,schon;conjunction:doch	fa=adverb:هنوز,تا کنون
+men	de=noun:Männer,Leute	fa=noun:مردان,مردها
 whole	de=adjective:ganz;adverb:ganz;noun:Ganze	fa=adjective:تمام,سراسر;noun:کل
 start	de=noun:Anfang,Beginn,Ruck,Start;verb:anfangen,starten,gründen,beginnen	fa=noun:آغاز;verb:آغاز کردن,آغازیدن,شروع کردن
 use	de=noun:Gebrauch,Anwendung,Benutzung,Nutzen;verb:benutzen,nutzen,gebrauchen,ausnutzen	fa=noun:استفاده,فایده,اعمال;verb:استفاده کردن,به کار بردن,استعمال کردن,استفادن
 while	de=noun:Weile,Zeitspanne,Weilchen n diminutive;conjunction:während,solange,obwohl;verb:vertrödeln,unterhalten	fa=noun:برهه,حین;conjunction:هنگامی که,مادامی که
 since	de=adverb:seitdem,seither;preposition:seit;conjunction:seit,seitdem,weil	fa=preposition:از;conjunction:از زمانی که,از آنجایی که
-wife	de=noun:Frau,Weib,Ehefrau	fa=noun:زوجه,زن
-guess	de=verb:schätzen,raten,erraten,denken;noun:Vermutung	fa=verb:حدسیدن,گمانیدن;noun:حدس
+wife	de=noun:Ehefrau,Frau	fa=noun:همسر,زن
+guess	de=verb:schätzen,raten,erraten,denken;noun:Vermutung	fa=verb:حدس زدن;noun:حدس
 tomorrow	de=adverb:morgen,murgen;noun:Morgen	fa=adverb:فردا;noun:فردا
-matter	de=noun:Stoff,Masse,Substanz,Angelegenheit;verb:zählen,wichtig sein,etwas ausmachen	fa=noun:موضوع,قضیه,بابت;verb:فرق کردن
-meet	de=verb:treffen,begegnen,kennen lernen,aufeinandertreffen;adjective:recht	fa=verb:دیدار کردن
+matter	de=noun:Sache,Angelegenheit,Materie;verb:zählen,wichtig sein,etwas ausmachen	fa=noun:موضوع,مسئله,ماده;verb:فرق کردن
+meet	de=verb:treffen,begegnen,kennen lernen,aufeinandertreffen	fa=verb:ملاقات کردن,دیدن,آشنا شدن
 bring	de=verb:bringen,holen	fa=verb:آوردن
 tonight	de=adverb:heute Abend,heute Nacht;noun:heute Abend,heute Nacht	fa=adverb:امشب
-everyone	de=pronoun:alle,jeder,jedermann	fa=pronoun:هر کس
+everyone	de=pronoun:alle,jeder,jedermann	fa=pronoun:همه,هر کس
 run	de=verb:laufen,rennen,umlaufen,laufen lassen;noun:Lauf,Rennen,Spurt,Flucht	fa=verb:دویدن,اداره کردن;noun:دو
-hard	de=adjective:fest,hart,stark,schwierig	fa=adjective:سخت,سفت,پایدار,قوی
-alone	de=adjective:einzig,alleinig,allein;adverb:allein,einsam,selbst,nur	fa=adjective:تنها,جدا,یکه;adverb:تنها,تنهایی,یکه
+hard	de=adjective:hart,schwer,schwierig	fa=adjective:سخت,سفت
+alone	de=adjective:allein;adverb:allein,einsam,selbst,nur	fa=adjective:تنها;adverb:تنها,تنهایی,یکه
 school	de=noun:Schule,Universität,Schwarm;verb:unterrichten,schulen	fa=noun:مدرسه,دبستان,مکتب
 end	de=noun:Ende,Tod;verb:enden,beenden	fa=noun:آخر,پایان,انتها;verb:تمام شدن,تمام کردن
 saying	de=noun:Sprichwort,Redensart,Ausspruch	fa=noun:مثل,قول
-phone	de=verb:anrufen,telefonieren;noun:Phon	fa=verb:دورواژیدن,تلفن کردن,تلفن زدن;noun:آوا,دورگویال
-play	de=verb:spielen,abspielen,täuschen,vorspielen;noun:Zug,Spielzug,Bühnenstück,Spiel	fa=verb:زدن,بازی کردن;noun:نمایش,نمایشنامه,پیس,بازی
-problem	de=noun:Übung,Problem	fa=noun:مشکل,مسئله,معضل
-few	de=determiner:wenig	fa=determiner:کم,اندک;pronoun:اندک
-open	de=adjective:offen,geöffnet,aufrichtig,öffentlich;verb:öffnen,aufmachen,offen,eröffnen	fa=adjective:باز;verb:باز شدن,باز کردن,گشودن;noun:اوپن
+phone	de=noun:Telefon,Handy;verb:anrufen,telefonieren	fa=noun:تلفن,گوشی;verb:تلفن زدن,زنگ زدن
+play	de=verb:spielen,abspielen,täuschen,vorspielen;noun:Zug,Spielzug,Bühnenstück,Spiel	fa=verb:بازی کردن,نواختن;noun:نمایشنامه,بازی
+problem	de=noun:Problem,Aufgabe	fa=noun:مشکل,مسئله,معضل
+few	de=determiner:wenige,ein paar	fa=determiner:کم,چند;pronoun:اندک
+open	de=adjective:offen,geöffnet,aufrichtig,öffentlich;verb:öffnen,aufmachen,offen,eröffnen	fa=adjective:باز;verb:باز شدن,باز کردن,گشودن
 anyone	de=pronoun:wer,jemand,irgendjemand	fa=pronoun:کسی
 hope	de=verb:hoffen;noun:Hoffnung	fa=verb:امیدوار بودن;noun:امید,امل,آرمان
-face	de=noun:Gesicht,Fläche	fa=noun:روی,صورت,چهره,وجه
+face	de=noun:Gesicht,Fläche	fa=noun:صورت,چهره
 until	de=preposition:bis,bis zu,bis an;conjunction:bis	fa=preposition:تا
-lost	de=adjective:verloren,verirrt,verschollen,unauffindbar	fa=adjective:گم,مفقود
+lost	de=adjective:verloren,verirrt,verschollen,unauffindbar	fa=adjective:گم,گمشده
 police	de=noun:Polizei	fa=noun:پلیس,شهربانی
-excuse	de=verb:entschuldigen,verzeihen,sich entschuldigen;noun:Ausrede,Ausflucht	fa=verb:توجیه کردن;noun:عذر,بهانه,توجیه
-turn	de=verb:sich drehen,sich wenden,drehen,abbiegen;noun:Drehung,Abbiegung,be one's turn,Zug	fa=verb:گشتن,چرخیدن;noun:بار,دور,نوبت
-business	de=noun:Geschäft,Firma,Unternehmen,Angelegenheit	fa=noun:کسب,امر,کاروبار
-case	de=noun:Sache,Fall,Beispiel,Kiste;verb:einpacken,ausbaldowern	fa=noun:مورد,کیس
-true	de=adjective:wahr,echt;adverb:genau,akkurat,reinrassig;noun:Ausrichtung,Zentrierung,Justierung	fa=adjective:درست,صحیح,راستین
-die	de=verb:sterben,umkommen,versterben;noun:Würfel	fa=verb:مردن;noun:طاس
+excuse	de=verb:entschuldigen,verzeihen,sich entschuldigen;noun:Ausrede,Ausflucht	fa=verb:بخشیدن,معذرت خواستن;noun:عذر,بهانه,توجیه
+turn	de=verb:sich drehen,sich wenden,drehen,abbiegen;noun:Reihe,Drehung,Abbiegung	fa=verb:چرخیدن,پیچیدن,برگشتن;noun:نوبت,چرخش,پیچ
+business	de=noun:Geschäft,Unternehmen,Sache	fa=noun:کسب و کار,تجارت,کار
+case	de=noun:Fall,Sache,Koffer;verb:einpacken,ausbaldowern	fa=noun:مورد,پرونده,جعبه
+true	de=adjective:wahr,echt;adverb:genau,akkurat,reinrassig	fa=adjective:درست,صحیح,راستین
+die	de=verb:sterben,umkommen,versterben;noun:Würfel	fa=verb:مردن;noun:تاس
 heart	de=noun:Herz,Herzchen,Kern	fa=noun:قلب,دل,مهر
 each	de=determiner:alle,jeder;adverb:jeweils	fa=determiner:هر,هر یک
-worry	de=verb:besorgt sein,besorgen;noun:Sorge	fa=verb:اندیشیدن;noun:نگرانی,دلواپسی
+worry	de=verb:sich sorgen,beunruhigen;noun:Sorge	fa=verb:نگران بودن,نگران کردن;noun:نگرانی,دلواپسی
 later	de=adverb:später;interjection:bis bald	fa=adverb:بعدا,دیرتر
 year	de=noun:Jahr	fa=noun:سال
-watch	de=noun:Uhr,Armbanduhr,Wache;verb:beobachten,aufpassen,wachen,ansehen	fa=noun:گشت,پاس,بیداری;verb:نگاه کردن,تماشا کردن,پاییدن
+watch	de=noun:Uhr,Armbanduhr,Wache;verb:beobachten,aufpassen,wachen,ansehen	fa=noun:ساعت,ساعت مچی,نگهبانی;verb:نگاه کردن,تماشا کردن,پاییدن
 music	de=noun:Musik,Musikstück,Noten	fa=noun:موسیقی,موزیک
-hand	de=noun:Hand,Zeiger,Handlanger,Handschrift	fa=noun:دست,دس,عقربه,زبردستی
-probably	de=adverb:wahrscheinlich,glaublich	fa=adverb:شاید,احتمالا,لابد
-beautiful	de=adjective:schön,toll,heiter	fa=adjective:خوشگل,زیبا,قشنگ
+hand	de=noun:Hand,Zeiger,Handlanger,Handschrift	fa=noun:دست,عقربه
+probably	de=adverb:wahrscheinlich,glaublich	fa=adverb:احتمالاً,شاید
+beautiful	de=adjective:schön,wunderschön	fa=adjective:زیبا,قشنگ
 Doctor	de=noun:Doktor,Doktorin,Dr.	fa=noun:دکتر,پزشک
 doctor	de=noun:Doktor,Doktorin;verb:verarzten,doktorieren	fa=noun:دکتر
 sit	de=verb:sitzen,liegen	fa=verb:نشستن
-eat	de=verb:essen,fressen	fa=verb:خوردن,خواردن
-young	de=adjective:jung,jugendlich	fa=adjective:جوان,بچه
+eat	de=verb:essen,fressen	fa=verb:خوردن
+young	de=adjective:jung,jugendlich	fa=adjective:جوان
 second	de=adjective:zweite;noun:zweite Wahl,Nachschlag,Sekunde,Sekundant;verb:unterstützen,beipflichten	fa=adjective:دوم;noun:ثانیه
-water	de=noun:Wasser,Gewässer	fa=noun:آب,او
-person	de=noun:Körper,Person	fa=noun:شخص,انسان,تن
+water	de=noun:Wasser,Gewässer	fa=noun:آب
+person	de=noun:Person,Mensch	fa=noun:شخص,آدم,نفر
 part	de=noun:Teil,Rolle,Scheitel;verb:sich trennen,teilen,scheiteln	fa=noun:بخش,قسمت,پاره,رل;verb:جدا شدن
 late	de=adjective:spät,verspätet,verstorben;adverb:spät	fa=adjective:دیر;adverb:دیر
-stuff	de=noun:Ding,Zeug,Kram,Stoff;verb:füllen,ausstopfen,hineinstopfen,voll sein	fa=noun:چیز میز;verb:تپاندن,چپاندن
+stuff	de=noun:Zeug,Sachen,Kram;verb:füllen,ausstopfen,hineinstopfen,voll sein	fa=noun:چیز,وسایل,خرت و پرت;verb:تپاندن,چپاندن
 under	de=preposition:unter	fa=preposition:زیر,تحت
 death	de=noun:Tod,der Tod	fa=noun:مرگ,درگذشت,موت
-minute	de=noun:Minute,Protokoll,Moment;verb:aufzeichnen,protokollieren;adjective:winzig,minutiös	fa=noun:دقیقه,دقه,صورتجلسه;adjective:ریز
-pay	de=verb:bezahlen,zahlen,schenken,sich lohnen;noun:Gehalt	fa=verb:پرداختن;noun:مزد
+minute	de=noun:Minute,Protokoll,Moment;verb:aufzeichnen,protokollieren;adjective:winzig,minutiös	fa=noun:دقیقه,صورت‌جلسه;adjective:ریز
+pay	de=verb:bezahlen,zahlen;noun:Gehalt	fa=verb:پرداختن,پول دادن;noun:حقوق,دستمزد
 crazy	de=adjective:verrückt	fa=adjective:دیوانه,مجنون
 forget	de=verb:vergessen,verlernen,verlegen	fa=verb:از یاد بردن,فراموش کردن
 everybody	de=pronoun:jeder,jedermann	fa=pronoun:همه,هر کس
-kid	de=noun:Kind,Bursche,Kitz;verb:verarschen,veräppeln,spaßen,an der Nase herumführen	fa=noun:بچه,بزغاله
-change	de=verb:sich ändern,sich verändern,sich wandeln,ändern;noun:Veränderung,Änderung,Wandel,Wechselgeld	fa=verb:دگرگون کردن,تغییر کردن;noun:تغییر
+kid	de=noun:Kind,Bursche,Kitz;verb:verarschen,veräppeln,spaßen,an der Nase herumführen	fa=noun:بچه
+change	de=verb:ändern,wechseln,sich ändern;noun:Veränderung,Änderung,Wandel,Wechselgeld	fa=verb:تغییر دادن,عوض کردن,تغییر کردن;noun:تغییر,پول خرد
 happen	de=verb:passieren,geschehen,stattfinden	fa=verb:اتفاق افتادن,روی دادن,واقع شدن
 damn	de=verb:verfluchen,verdammen,ächten,verteufeln;adjective:verdammt,verflucht,verflixt;adverb:verdammt,schrecklich,verflucht	fa=verb:لعنت کردن,نفرین کردن;interjection:لعنتی
-five	de=number:fünf	fa=number:پنج,۵
+five	de=number:fünf	fa=number:پنج
 drink	de=verb:trinken,saufen	fa=verb:نوشیدن,آشامیدن
-far	de=adjective:entfernt,fern,weit weg	fa=adjective:دور
+far	de=adjective:weit,fern,entfernt	fa=adjective:دور
 shut	de=verb:schließen,zumachen	fa=verb:بستن
-hit	de=verb:schlagen,knallen,morden,treffen;noun:Schlag,Treffer,Stoß,Anschlag	fa=verb:زدن;noun:ضربه,نتیجه
+hit	de=verb:schlagen,knallen,morden,treffen;noun:Schlag,Treffer,Stoß,Anschlag	fa=verb:زدن;noun:ضربه,موفقیت
 easy	de=adjective:einfach,leicht	fa=adjective:آسان,راحت
-check	de=noun:Kontrolle,Test,Untersuchung,Schach;verb:überprüfen,kontrollieren,untersuchen,gegenlesen	fa=noun:چک,بررسی,کیش;verb:بررسی کردن,بررسیدن
-deal	de=noun:Anteil,Portion,Menge,Deal;verb:erteilen,austeilen,zuteilen,sich widmen	fa=noun:توافق;verb:سر و کار داشتن
-different	de=adjective:verschieden,unterschiedlich,different,anders	fa=adjective:آخر,متفاوت,مختلف
-means	de=noun:Mittel	fa=noun:وسیله,برگ,وسایل
-point	de=noun:Punkt,Komma,Spitze,Halbinsel;verb:zeigen,weisen	fa=noun:نقطه,نکته,نوک;verb:اشاره کردن
-inside	de=noun:Inneres,Innenseite;adverb:drinnen,hinein;preposition:in,innerhalb,innen	fa=noun:داخل,اندرون;adverb:درون;preposition:اندرون
+check	de=noun:Kontrolle,Überprüfung,Scheck,Rechnung;verb:überprüfen,kontrollieren,untersuchen,gegenlesen	fa=noun:بررسی,چک,صورت‌حساب;verb:بررسی کردن,بررسیدن
+deal	de=noun:Deal,Abmachung,Geschäft;verb:erteilen,austeilen,zuteilen,sich widmen	fa=noun:معامله,توافق;verb:سر و کار داشتن,پخش کردن
+different	de=adjective:anders,verschieden,unterschiedlich	fa=adjective:متفاوت,مختلف
+means	de=noun:Mittel	fa=noun:وسیله,راه
+point	de=noun:Punkt,Spitze,Sinn;verb:zeigen,weisen	fa=noun:نکته,نقطه,امتیاز;verb:اشاره کردن
+inside	de=noun:Inneres,Innenseite;adverb:drinnen,hinein;preposition:in,innerhalb,innen	fa=noun:داخل,اندرون;adverb:درون;preposition:داخل,درون
 somebody	de=pronoun:wer,einer,jemand	fa=pronoun:کسی
-mine	de=pronoun:mein,meins;noun:Mine,Grube,Bergwerk,Quelle;verb:fördern,abbauen,verminen	fa=pronoun:مرا,مال من;noun:معدن,مین,کان,کانسار
-making	de=noun:Herstellung,Anfertigen,Anfertigung	fa=noun:جعل
+mine	de=pronoun:meins,meiner;noun:Mine,Grube,Bergwerk,Quelle;verb:fördern,abbauen,verminen	fa=pronoun:مال من;noun:معدن,مین,کان,کانسار
+making	de=noun:Herstellung,Anfertigen,Anfertigung	fa=noun:ساخت,تولید
 body	de=noun:Körper,Karosse,Funktionsrumpf,Körperschaft	fa=noun:بدن,تن,پیکر,جسم
-afraid	de=adjective:ängstlich,bedauern	fa=adjective:هراسان
-sleep	de=verb:schlafen,pennen,unterbringen;noun:Schlaf	fa=verb:خوابیدن;noun:خواب,ژفک
+afraid	de=adjective:ängstlich,erschrocken	fa=adjective:ترسیده,هراسان,نگران
+sleep	de=verb:schlafen,pennen,unterbringen;noun:Schlaf	fa=verb:خوابیدن;noun:خواب
 chance	de=noun:Chance,Möglichkeit,Gelegenheit,Zufall;adjective:zufällig;verb:wagen,riskieren	fa=noun:شانس,فرصت,مجال;adjective:تصادفی
-dear	de=adjective:lieb,teuer,Lieber,sehr geehrter/sehr geehrte;noun:Liebste,Liebster,Teuerste	fa=adjective:عزیز,گرامی,فری;noun:الیجو
-four	de=number:vier	fa=number:چهار,چار,۴
+dear	de=adjective:lieb,teuer,Lieber,sehr geehrter/sehr geehrte;noun:Liebling,Schatz	fa=adjective:عزیز,گرامی;noun:عزیزم
+four	de=number:vier	fa=number:چهار
 anyway	de=adverb:trotzdem,ohnehin,auf jeden Fall,wie auch immer	fa=adverb:در هر حال
-close	de=verb:schließen,zumachen,verkleinern,abschließen;adjective:nah,schwül;noun:Sackgasse	fa=verb:بستن;adjective:نزدیک,قریب
-party	de=noun:Partei,Partizipant,Party,Feier	fa=noun:پارتی,مهمانی,جشن
-fun	de=noun:Spaß,Vergnügen,Gaudi;adjective:lustig,spaßig,Spaß machen	fa=noun:سرگرمی
+close	de=verb:schließen,zumachen,verkleinern,abschließen;adjective:nah,eng;noun:Sackgasse	fa=verb:بستن;adjective:نزدیک,قریب
+party	de=noun:Party,Feier,Partei	fa=noun:مهمانی,جشن,حزب
+fun	de=noun:Spaß,Vergnügen,Gaudi;adjective:lustig,spaßig,Spaß machen	fa=noun:تفریح,سرگرمی,خوشی;adjective:بامزه,سرگرم‌کننده
 against	de=preposition:gegen	fa=preposition:علیه,ضد
 Word	de=proper noun:Wort	fa=proper noun:کلمه
-word	de=noun:Wort,Ehrenwort	fa=noun:واژه,گفتار,پیمان
+word	de=noun:Wort,Ehrenwort	fa=noun:کلمه,واژه,قول
 important	de=adjective:wichtig	fa=adjective:مهم
 Set	de=proper noun:Seth	fa=proper noun:ست
-set	de=verb:stellen,setzen,legen,festsetzen;noun:Gerät,Satz,Set,Menge;adjective:fertig,bereit	fa=verb:نهادن,گذاشتن;noun:مجموعه
-story	de=noun:Geschichte,Erzählung	fa=noun:داستان,طبقه,افسانه
+set	de=verb:stellen,setzen,legen,festsetzen;noun:Gerät,Satz,Set,Menge;adjective:fertig,bereit	fa=verb:نهادن,گذاشتن;noun:مجموعه,دست,ست
+story	de=noun:Geschichte,Erzählung	fa=noun:داستان,ماجرا,طبقه
 number	de=noun:Zahl,Nummer,Anzahl;verb:zählen,nummerieren	fa=noun:شماره,تعداد,عدد,نمره
 daughter	de=noun:Tochter	fa=noun:دختر,فرزند
 waiting	de=noun:Warten	fa=noun:انتظار
-hurt	de=verb:verletzen,quälen,weh tun;adjective:verletzt	fa=verb:درد کشیدن;adjective:زخمی
+hurt	de=verb:verletzen,quälen,weh tun;adjective:verletzt	fa=verb:آسیب زدن,درد کردن,صدمه زدن;adjective:زخمی,آسیب‌دیده,رنجیده
 wish	de=noun:Wunsch;verb:wünschen	fa=noun:آرزو;verb:خواستن,آرزو داشتن,آرزو کردن
 moment	de=noun:Moment,Augenblick,Zeitpunkt	fa=noun:لحظه,موقع,آن
 fight	de=verb:kämpfen,fechten,bekämpfen,kämpfen gegen;noun:Kampf,Keilerei,Streit,Kampfgeist	fa=verb:جنگیدن,مبارزه کردن,تلاش کردن,مقابله کردن;noun:نبرد,کارزار,دعوا,مسابقه
 week	de=noun:Woche	fa=noun:هفته
-husband	de=noun:Mann,Ehemann,Gemahl	fa=noun:شوهر,زوج;verb:شوهر
+husband	de=noun:Mann,Ehemann,Gemahl	fa=noun:شوهر,زوج
 rest	de=noun:Ruhe,Erholung,Pause,Pausenzeichen;verb:ruhen,sich erholen	fa=noun:استراحت,آرامش,بقیه,سایر;verb:آسودن,استراحت کردن
 married	de=adjective:verheiratet	fa=adjective:متأهل
-fire	de=noun:Feuer,Ofen;verb:brennen,feuern,abfeuern,schießen	fa=noun:آتش,آذر,آتشسوزی,بخاری;verb:اخراج کردن,شلیک کردن
+fire	de=noun:Feuer,Ofen;verb:brennen,feuern,abfeuern,schießen	fa=noun:آتش,آتش‌سوزی;verb:اخراج کردن,شلیک کردن
 game	de=noun:Spiel,Computerspiel,Wild;adjective:dabei,bereit;verb:zocken	fa=noun:بازی
 side	de=noun:Seite	fa=noun:طرف,سمت,پهلو,ضلع
-stand	de=verb:stehen,aufstehen,stellen,ausstehen;noun:Standpunkt,Ständer,Zeugenstand,Stand	fa=verb:ایستادن,وایسادن,ایست,وایسوندن
-read	de=verb:gelesen werden,vorlesen,lesen können,verstehen	fa=verb:خواندن,خوندن
-though	de=adverb:doch,trotzdem,allerdings;conjunction:obwohl,obgleich,obschon	fa=adverb:گرچه
-cut	de=verb:einschneiden,beschneiden,schwänzen,ausschneiden;adjective:geschnitten;noun:Schnitt,Filmbearbeitung,Aufnahmestück	fa=verb:بریدن;noun:قطع,کت,چرت
+stand	de=verb:stehen,aufstehen,stellen,ausstehen;noun:Standpunkt,Ständer,Zeugenstand,Stand	fa=verb:ایستادن,تحمل کردن
+read	de=verb:lesen,vorlesen	fa=verb:خواندن,خوندن
+though	de=adverb:doch,trotzdem,allerdings;conjunction:obwohl,obgleich,obschon	fa=adverb:با این حال,هرچند
+cut	de=verb:schneiden,abschneiden;adjective:geschnitten;noun:Schnitt,Filmbearbeitung,Aufnahmestück	fa=verb:بریدن;noun:بریدگی,برش,سهم
 sister	de=noun:Schwester	fa=noun:خواهر,همشیره,اخت
-supposed	de=adjective:vermeintlich	fa=adjective:مفروض
+supposed	de=adjective:angeblich,vermeintlich	fa=adjective:فرضی,مفروض
 between	de=preposition:zwischen	fa=preposition:بین,میان
 child	de=noun:Kind	fa=noun:بچه,فرزند
 speak	de=verb:reden,sprechen,kommunizieren	fa=verb:حرف زدن,سخن گفتن,صحبت کردن,گفتن
-behind	de=preposition:hinter;adverb:hinten;noun:Hintern	fa=preposition:پشت;adverb:پس;noun:پس,دنبال
+behind	de=preposition:hinter;adverb:hinten;noun:Hintern	fa=preposition:پشت;adverb:پس;noun:باسن
 almost	de=adverb:fast,beinahe,so gut wie	fa=adverb:تقریبا
-truth	de=noun:Wahrheit	fa=noun:راست,راستی,صدق
-blood	de=noun:Blut	fa=noun:خون,دم,خین
-able	de=adjective:fähig,imstande,kompetent	fa=adjective:توانستن
+truth	de=noun:Wahrheit	fa=noun:حقیقت,راستی
+blood	de=noun:Blut	fa=noun:خون
+able	de=adjective:fähig,imstande,kompetent	fa=adjective:توانا,قادر
 Lady	de=noun:Frau,Dame,Herrin	fa=noun:بانو
 lady	de=noun:Hausherrin,Herrin des Hauses,Ehefrau des Hausherrn,Dame	fa=noun:بانو,خانم,کدبانو,بانوان
-shot	de=noun:Schuss,Kugel,Versuch,Kurzer	fa=noun:پیک,شوت,شلیک,نما
-reason	de=noun:Grund,Verstand;verb:schlussfolgern,vernünftig argumentieren,einreden	fa=noun:عقل
-trouble	de=noun:Ärger,Schwierigkeit,Störung,Anstrengung;verb:belästigen,beunruhigen,bekümmern	fa=noun:زحمت
-break	de=verb:brechen,zerbrechen,kaputtgehen,zähmen;noun:Bruch,Öffnung,Pause,Unterbrechung	fa=verb:شکستن,خرد کردن,خراب کردن;noun:وقفه,بریک
-war	de=noun:Krieg;verb:Krieg führen	fa=noun:جنگ,محاربه,پادرزم;verb:جنگیدن
+shot	de=noun:Schuss,Kugel,Versuch,Kurzer	fa=noun:شلیک,تیر,شوت
+reason	de=noun:Grund,Verstand;verb:schlussfolgern,vernünftig argumentieren,einreden	fa=noun:دلیل,علت,عقل
+trouble	de=noun:Ärger,Schwierigkeiten,Problem;verb:belästigen,beunruhigen,bekümmern	fa=noun:دردسر,مشکل,زحمت
+break	de=verb:brechen,zerbrechen,kaputtgehen,zähmen;noun:Pause,Bruch,Unterbrechung	fa=verb:شکستن,خرد کردن,خراب کردن;noun:استراحت,وقفه,شکستگی
+war	de=noun:Krieg;verb:Krieg führen	fa=noun:جنگ;verb:جنگیدن
 city	de=noun:Stadt,Großstadt	fa=noun:شهر,شارستان
-walk	de=verb:gehen,freigelassen werden,wegkommen,laufen;noun:Spaziergang,Weg,Kantenzug	fa=verb:راه بردن,راه رفتن,پیاده رفتن
+walk	de=verb:gehen,laufen,spazieren gehen;noun:Spaziergang,Weg	fa=verb:راه رفتن,پیاده رفتن
 town	de=noun:Stadt,Ort,Gemeinde	fa=noun:شهر,شهرک
 trust	de=noun:Vertrauen,Trust;verb:vertrauen,anschreiben	fa=noun:اعتماد,اطمینان,اعتبار;verb:اعتماد داشتن,اعتماد کردن,باور کردن
-office	de=noun:Amt,Dienst,Büro	fa=noun:اداره,مقام,سمت
-question	de=noun:Frage,Anfrage;verb:fragen,befragen,hinterfragen,anzweifeln	fa=noun:مسئله,سؤال,پرسش;verb:سؤال کردن
+office	de=noun:Büro,Amt	fa=noun:دفتر,اداره
+question	de=noun:Frage,Anfrage;verb:fragen,befragen,hinterfragen,anzweifeln	fa=noun:سؤال,پرسش,مسئله;verb:سؤال کردن
 welcome	de=adjective:willkommen;interjection:willkommen;noun:Empfang,Begrüßung,Herzlich willkommen Begrüßung	fa=interjection:خوش آمدید,خوش آمدی,خوش اومدین
 high	de=adjective:hoch,berauscht,angegangen	fa=adjective:بالا,بلند
-wow	de=interjection:toll!,boah!,Junge!,wow;verb:begeistern,in Begeisterung versetzen,tief beeindrucken	fa=interjection:به,وه,واه
-couple	de=noun:Paar,einige	fa=noun:جفت,زوج,کوپل
+wow	de=interjection:toll!,boah!,Junge!,wow;verb:begeistern,in Begeisterung versetzen,tief beeindrucken	fa=interjection:وای,به به
+couple	de=noun:Paar,ein paar	fa=noun:جفت,زوج,کوپل
 half	de=noun:Hälfte;adjective:halb;adverb:halb	fa=noun:نصف,نیمه,نیم;adjective:نیم
-cool	de=adjective:kühl,cool,in Ordnung;verb:abkühlen	fa=adjective:خنک;verb:خنکیدن
-free	de=adjective:frei;adverb:umsonst,gratis;verb:befreien,freisetzen	fa=adjective:رها,آزاد,بدون;adverb:آزاد;verb:آزاد ساختن,آزاد کردن
+cool	de=adjective:kühl,cool,in Ordnung;verb:abkühlen	fa=adjective:خنک,باحال;verb:خنک کردن
+free	de=adjective:frei;adverb:umsonst,gratis;verb:befreien,freisetzen	fa=adjective:آزاد,رایگان,مجانی;adverb:مجانی;verb:آزاد ساختن,آزاد کردن
 either	de=determiner:beide;adverb:auch,ebenso,ebenfalls;conjunction:entweder,entweder ... oder	fa=adverb:هم;conjunction:یا
-power	de=noun:Macht,Kraft,Strom,Potenz	fa=noun:قدرت,زور,رای
-buy	de=verb:abnehmen,abkaufen,kaufen	fa=verb:خریدن
-honey	de=noun:Honig	fa=noun:عسل,شهد,انگبین,عزیزم
-front	de=noun:Front,Vorderseite,Frontmann,Fassade;adjective:vorderer;verb:etwas vormachen,fingieren,etwas vorspielen	fa=noun:پیش,جلو,جبهه
-team	de=noun:Gespann,Mannschaft	fa=noun:تیم
-answer	de=noun:Lösung,Antwort;verb:antworten	fa=noun:جواب,پاسخ;verb:جواب دادن,پاسخ دادن
-gun	de=noun:Pistole,Handbüchse,Gewehr,Geschütz	fa=noun:اسلحه,تفنگ
-line	de=noun:Leine,Linie,Gerade,Strecke	fa=noun:خط,سطر,کش
+power	de=noun:Macht,Kraft,Strom,Potenz	fa=noun:قدرت,نیرو,برق
+buy	de=verb:kaufen	fa=verb:خریدن
+honey	de=noun:Honig	fa=noun:عسل,عزیزم
+front	de=noun:Vorderseite,Front;adjective:vorderer;verb:etwas vormachen,fingieren,etwas vorspielen	fa=noun:جلو,جبهه
+team	de=noun:Team,Mannschaft	fa=noun:تیم
+answer	de=noun:Antwort,Lösung;verb:antworten	fa=noun:جواب,پاسخ;verb:جواب دادن,پاسخ دادن
+gun	de=noun:Waffe,Pistole,Gewehr	fa=noun:اسلحه,تفنگ
+line	de=noun:Linie,Leitung,Zeile	fa=noun:خط,صف,سطر
 send	de=verb:schicken,senden,verschicken	fa=verb:فرستادن
-news	de=noun:Neues,Nachricht	fa=noun:خبر,اطلاع,تازه‌ها
+news	de=noun:Nachrichten,Neuigkeit	fa=noun:خبر,اخبار
 stupid	de=adjective:dumm,blöd,doof;noun:Dummkopf	fa=adjective:احمق,کودن,خنگ
-bed	de=noun:Bett,Lager,Fläche,Boden	fa=noun:تختخواب,رختخواب,تخت
-hurry	de=noun:Eile;verb:eilen,sich beeilen	fa=noun:عجله
-full	de=adjective:voll,gesamt,satt,komplett;verb:walken	fa=adjective:پر,سیر
+bed	de=noun:Bett,Beet	fa=noun:تخت,تختخواب
+hurry	de=noun:Eile;verb:eilen,sich beeilen	fa=noun:عجله;verb:عجله کردن
+full	de=adjective:voll,satt;verb:walken	fa=adjective:پر,سیر
 save	de=verb:retten,erretten,sichern,sparen	fa=verb:نجات دادن,ذخیره کردن,پس انداز کردن
-sometimes	de=adverb:manchmal	fa=adverb:گاهی,بعضیوقتها
-become	de=verb:werden,stehen	fa=verb:شدن,آمدن,شاویدن
-hate	de=verb:hassen	fa=verb:نفرت داشتن,بیزار بودن
-food	de=noun:Essen,Nahrung,Lebensmittel	fa=noun:غذا,خوراکی,خوردنی
+sometimes	de=adverb:manchmal	fa=adverb:گاهی,بعضی وقت‌ها
+become	de=verb:werden,stehen	fa=verb:شدن
+hate	de=verb:hassen	fa=verb:متنفر بودن,نفرت داشتن
+food	de=noun:Essen,Nahrung,Lebensmittel	fa=noun:غذا
 outside	de=noun:Außenseite;adverb:draußen,außerhalb;preposition:außerhalb	fa=noun:خارج,بیرون;adverb:بیرون;preposition:بیرون,خارج
-light	de=noun:Licht,Lichtquelle,Erleuchtung,Flamme	fa=noun:نور,چراغ,شید,روشنایی
-dog	de=noun:Hund,Hündin,Rüde,Schabracke	fa=noun:سگ
-country	de=noun:Land,Staat,Vaterland,Country;adjective:ländlich	fa=noun:کشور,سرزمین,میهن,روستا;adjective:روستایی,حاشیه نشین
-clear	de=adjective:klar,durchsichtig,eindeutig,rein;adverb:weg von;verb:abräumen,klar werden,klären,befreien	fa=adjective:روشن;verb:زدودن
-order	de=noun:Ordnung,Reihenfolge,Order,Bestellung;verb:befehlen,anordnen,bestellen,ordnen	fa=noun:دستور,ترتیب,حکم;verb:فرمودن,سفارش دادن
+light	de=noun:Licht,Lampe	fa=noun:نور,چراغ,شید,روشنایی
+dog	de=noun:Hund	fa=noun:سگ
+country	de=noun:Land,Staat;adjective:ländlich	fa=noun:کشور,سرزمین,روستا;adjective:روستایی,حاشیه نشین
+clear	de=adjective:klar,durchsichtig,eindeutig,rein;adverb:weg von;verb:abräumen,klar werden,klären,befreien	fa=adjective:روشن,واضح,صاف;verb:پاک کردن,روشن کردن
+order	de=noun:Ordnung,Bestellung,Befehl,Reihenfolge;verb:befehlen,anordnen,bestellen,ordnen	fa=noun:دستور,سفارش,نظم,ترتیب;verb:دستور دادن,سفارش دادن
 fact	de=noun:Tatsache,Fakt,Faktum	fa=noun:حقیقت,واقعیت
-Lord	de=proper noun:Gott,Herr;noun:Herr,Lord	fa=proper noun:خداوند,اهورا;noun:آقا,لرد,بان
+Lord	de=proper noun:Gott,Herr;noun:Herr,Lord	fa=proper noun:خداوند,اهورا;noun:ارباب,لرد
 lord	de=noun:Gebieter,Herr;verb:herrschen	fa=noun:لرد,ارباب,کدخدا,سرور
-captain	de=noun:Kapitän,Flugkapitän,Stabshauptmann,Kapitän zur See	fa=noun:ناخدا;verb:هدایت کردن
+captain	de=noun:Kapitän,Hauptmann	fa=noun:کاپیتان,ناخدا,سروان;verb:هدایت کردن
 six	de=number:sechs	fa=number:شش
 hot	de=adjective:heiß,scharf	fa=adjective:گرم,داغ,تند
-funny	de=adjective:lustig,komisch	fa=adjective:مضحک,مسخره,کمیک
+funny	de=adjective:lustig,komisch	fa=adjective:خنده‌دار,بامزه,عجیب
 black	de=adjective:schwarz;noun:Schwarz,Schwarzer,Schwarze	fa=adjective:سیاه,سیاه‌پوست;noun:سیاه,سیاه‌پوست
 alive	de=adjective:lebendig	fa=adjective:زنده
-pick	de=noun:Pickel,Hacke,Spitzhacke,Dietrich;verb:pflücken,zupfen	fa=noun:کلنگ;verb:چیدن
-feeling	de=adjective:einfühlsam,gefühlvoll;noun:Gefühl,Gefühle	fa=noun:احساس,حس
+pick	de=verb:pflücken,aussuchen,wählen;noun:Pickel,Hacke,Spitzhacke,Dietrich	fa=verb:انتخاب کردن,چیدن,برداشتن;noun:کلنگ
+feeling	de=noun:Gefühl;adjective:einfühlsam,gefühlvoll	fa=noun:احساس,حس
 living	de=adjective:lebend,lebensecht;noun:Lebende,Lebender,Lebensunterhalt,Leben	fa=adjective:زنده,جاندار
-cause	de=noun:Sache,Ursache;verb:verursachen,auslösen,lassen	fa=noun:سبب;verb:باعث شدن
+cause	de=noun:Ursache,Sache,Grund;verb:verursachen,auslösen,lassen	fa=noun:علت,دلیل,هدف;verb:باعث شدن
 ahead	de=adverb:voraus,vorn	fa=adverb:جلو
-lose	de=verb:verlieren,abnehmen,loswerden	fa=verb:باختن,از دست دادن,گم کردن,زدودن
-king	de=noun:König,Dame	fa=noun:پادشاه,شاه
-plan	de=noun:Plan,Tarif;verb:planen,anlegen	fa=noun:نقشه,پلان;verb:طراحی کردن
-dinner	de=noun:Abendessen,Dinner,Mittagessen,Futter	fa=noun:شام
-sort	de=noun:Letter,Art;verb:sortieren	fa=noun:مرتبسازی,رتبش;verb:گروهیستن,مرتبسازی
+lose	de=verb:verlieren,abnehmen,loswerden	fa=verb:از دست دادن,باختن,گم کردن
+king	de=noun:König	fa=noun:پادشاه,شاه
+plan	de=noun:Plan;verb:planen,anlegen	fa=noun:برنامه,نقشه;verb:برنامه‌ریزی کردن
+dinner	de=noun:Abendessen	fa=noun:شام
+sort	de=noun:Art,Sorte;verb:sortieren	fa=noun:نوع,جور;verb:مرتب کردن,دسته‌بندی کردن
 running	de=adjective:laufend,eiternd;noun:Laufen,Rennen,Laufsport	fa=adjective:جاری,دایر
-boss	de=noun:Chef,Chefin,Boss,Buckel	fa=noun:ارباب,مدیر,کارفرما
+boss	de=noun:Chef,Boss	fa=noun:رئیس
 promise	de=noun:Versprechen;verb:versprechen	fa=noun:قول,وعده,عهد;verb:قول دادن,وعده دادن
 safe	de=adjective:sicher,gefahrlos;noun:Safe,Tresor,Geldschrank	fa=adjective:ایمن;noun:گاوصندوق
 ma	de=noun:Mutter,Mamma	fa=noun:مامان
-book	de=noun:Buch,Wettliste,Album,Bücher;verb:buchen,reservieren,notieren,rasen	fa=noun:کتاب,نامه,آلبوم,دفاتر حسابداری;verb:رزرو کردن
-white	de=adjective:weiß;noun:Weiß,Weißer,Weißling,Lederhaut	fa=adjective:سفید;noun:سفید,سپید
-hour	de=noun:Zeit,Uhr,Stunde	fa=noun:ساعت,وقت,تسو
+book	de=noun:Buch;verb:buchen,reservieren,notieren,rasen	fa=noun:کتاب;verb:رزرو کردن
+white	de=adjective:weiß;noun:Weiß,Weißer,Weißling,Lederhaut	fa=adjective:سفید;noun:سفید,سفیدپوست
+hour	de=noun:Stunde,Uhr	fa=noun:ساعت
 anybody	de=pronoun:wer,jemand	fa=pronoun:هرکس,کسی
-small	de=adjective:klein,jung	fa=adjective:کوچک,جوان,برنا
+small	de=adjective:klein	fa=adjective:کوچک
 perfect	de=adjective:perfekt,vollkommen;verb:vollenden,perfektionieren,vervollkommnen	fa=adjective:کامل,پرفکت
 special	de=adjective:besondere,ungewöhnlich,speziell;noun:Sonderangebot,Sondersendung	fa=adjective:خاص,ویژه,مخصوص,استثنایی
 John	de=proper noun:Otto,Johannes,Joh,Johann	fa=proper noun:انجیل یوحنا,یحیى
 perhaps	de=adverb:vielleicht,wohl	fa=adverb:شاید
 serious	de=adjective:ernst,seriös,ernsthaft	fa=adjective:جدی
-sick	de=adjective:durch den Wind,übel,leid,geisteskrank;noun:Kotze	fa=adjective:مریض,بیمار,آزاری;noun:دردمند
-company	de=noun:Kompanie,Gesellschaft,Besuch	fa=noun:شرکت,بدرقه,صحبت
-uncle	de=noun:Onkel	fa=noun:عمو
-poor	de=adjective:arm,armselig;noun:Arme,Armer	fa=adjective:فقیر,ضعیف,بدبخت,کم داشتن;noun:درویش
-red	de=adjective:rot	fa=adjective:قرمز,سرخ,احمر
-past	de=noun:Vergangenheit;adjective:vergangen;adverb:vorbei	fa=noun:پیشینه;adjective:گذشته
+sick	de=adjective:krank,übel,schlecht;noun:Kotze	fa=adjective:مریض,بیمار
+company	de=noun:Firma,Gesellschaft,Begleitung	fa=noun:شرکت,همراهی,هم‌صحبتی
+uncle	de=noun:Onkel	fa=noun:عمو,دایی
+poor	de=adjective:arm,armselig;noun:Arme,Armer	fa=adjective:فقیر,بیچاره,ضعیف;noun:فقرا
+red	de=adjective:rot	fa=adjective:قرمز,سرخ
+past	de=noun:Vergangenheit;adjective:vergangen;adverb:vorbei	fa=noun:گذشته;adjective:گذشته
 Earth	de=proper noun:Erde	fa=proper noun:زمین
-earth	de=noun:Land,Erde,Grund,Erdloch;verb:erden,beerdigen	fa=noun:زمین,خاک,لانه,گیتی;verb:زمین کردن,ارت کردن,خاکسپاری
+earth	de=noun:Erde,Land,Boden;verb:erden,beerdigen	fa=noun:زمین,خاک,لانه,گیتی;verb:زمین کردن,ارت کردن,خاکسپاری
 possible	de=adjective:möglich	fa=adjective:ممکن
 shoot	de=verb:schießen,anschießen;noun:Ableger;interjection:Scheibe	fa=verb:شلیک کردن,تیراندازی کردن,زدن;noun:نهال
-touch	de=verb:anfassen,angreifen,berühren;noun:Berührung,Touch,Spur	fa=verb:لمس کردن,زدن,پرماسیدن;noun:لامسه
+touch	de=verb:anfassen,angreifen,berühren;noun:Berührung,Touch,Spur	fa=verb:لمس کردن,زدن,پرماسیدن;noun:لمس,تماس
 Sound	de=proper noun:Öresund,Sund	fa=proper noun:تنگه اورسوند
-sound	de=adjective:gesund;noun:Laut,Klang,Schall,Sund;verb:klingen,lauten,erklingen,aussprechen	fa=adjective:تندرست;noun:صدا,آواز;verb:صدا دادن
-top	de=noun:Deckel,Kappe,Oberteil,Topp;adjective:top	fa=noun:بالا,فاعل,تاپ;adjective:تاپ,درجه یک
-ass	de=noun:Idiot,Trottel,Esel,Arsch	fa=noun:خر,کون,کس
+sound	de=noun:Geräusch,Klang,Ton;adjective:gesund;verb:klingen,lauten,erklingen,aussprechen	fa=noun:صدا,آوا;adjective:سالم;verb:صدا دادن
+top	de=noun:Spitze,Oberteil,Deckel;adjective:top	fa=noun:بالا,نوک,سر,تاپ;adjective:برتر,درجه یک
+ass	de=noun:Arsch,Esel,Idiot	fa=noun:کون,خر,احمق
 win	de=verb:gewinnen,erobern,siegen;noun:Erfolg,Sieg,Einzelsieg	fa=verb:بردن,پیروز شدن
-glad	de=adjective:glücklich,froh,fröhlich	fa=adjective:شاد,دلشاد,مسرور
-control	de=verb:regeln,kontrollieren,steuern;noun:Kontrolle,Regelung,Kontrollelement	fa=verb:واپاییدن;noun:کنترل,بازبینی,زمام
+glad	de=adjective:glücklich,froh,fröhlich	fa=adjective:خوشحال,شاد
+control	de=verb:regeln,kontrollieren,steuern;noun:Kontrolle,Regelung,Kontrollelement	fa=verb:کنترل کردن,مهار کردن;noun:کنترل,بازبینی,زمام
 human	de=adjective:menschlich;noun:Mensch,menschliches Wesen	fa=adjective:انسانی,بشری;noun:آدم,انسان,مردم
-drive	de=verb:fahren,antreiben,forttreiben,schlagen;noun:Schwung,Drive,Elan,Antrieb	fa=verb:راندن,روندن,انگیختن,واداشتن;noun:سائق
-hair	de=noun:Haar	fa=noun:مو,گیس
+drive	de=verb:fahren,antreiben;noun:Schwung,Drive,Elan,Antrieb	fa=verb:رانندگی کردن,راندن,بردن;noun:رانندگی,انگیزه,درایو
+hair	de=noun:Haar	fa=noun:مو
 Jack	de=proper noun:Hans,Hanns,Hannes	fa=proper noun:جک,یعقوب
 jack	de=noun:Wagenheber,Steckdose,Zielkugel,Gösch	fa=noun:جک
-bitch	de=noun:Hündin,Wölfin,Fähe,Schlampe;verb:meckern,maulen	fa=noun:مادهسگ,لاج,سلیطه;verb:نق زدن,غر زدن
-luck	de=noun:Glück	fa=noun:شانس
+bitch	de=noun:Hündin,Wölfin,Fähe,Schlampe;verb:meckern,maulen	fa=noun:سگ ماده,زن بدجنس;verb:نق زدن,غر زدن
+luck	de=noun:Glück	fa=noun:شانس,بخت
 murder	de=noun:Mord;verb:massakrieren,umbringen,ermorden	fa=noun:قتل,کشتگی;verb:کشتن,خون کردن
-air	de=noun:Luft,Arie	fa=noun:جو,باد,هوا⁩
+air	de=noun:Luft,Arie	fa=noun:هوا,جو
 ten	de=number:zehn	fa=number:ده,۱۰
-finally	de=adverb:schließlich,definitiv,endlich	fa=adverb:بالاخره
-fast	de=adjective:fest,befestigt,verankert,eng;adverb:fest,tief,schnell,vorgehen;verb:hungern,fasten	fa=adjective:تند,فرز,تیز;adverb:تند;verb:روزه گرفتن
-cold	de=adjective:kalt,kaltherzig;noun:Kälte,Erkältung	fa=adjective:سرد;noun:سرما,زکام
+finally	de=adverb:endlich,schließlich	fa=adverb:بالاخره,سرانجام
+fast	de=adjective:schnell;adverb:schnell;verb:hungern,fasten	fa=adjective:سریع,تند;adverb:سریع,تند;verb:روزه گرفتن
+cold	de=adjective:kalt,kaltherzig;noun:Kälte,Erkältung	fa=adjective:سرد;noun:سرما,سرماخوردگی
 seem	de=verb:scheinen,vorkommen,dünken	fa=verb:به نظر آمدن,به نظر رسیدن
 laughing	de=noun:Lachen	fa=noun:خنده
-words	de=noun:Streit	fa=noun:قول
+words	de=noun:Worte,Wörter,Streit	fa=noun:کلمات,سخنان
 hospital	de=noun:Krankenhaus	fa=noun:بیمارستان,بیمارخانه,شفاخانه
-street	de=noun:Straße	fa=noun:خیابان,کوی,زقاق
+street	de=noun:Straße	fa=noun:خیابان,کوچه
 hang	de=verb:hängen,hängte,aufhängen,herumlungern	fa=verb:آویزان شدن,آویزان بودن,آویزان کردن,دار زدن
 dance	de=noun:Tanz;verb:tanzen	fa=noun:رقص,دانس;verb:رقصیدن,رقص کردن
-meeting	de=noun:Sitzung,Besprechung,Versammlung,Treffen	fa=noun:ملاقات,جلسه,انجمن
+meeting	de=noun:Treffen,Besprechung,Sitzung	fa=noun:جلسه,ملاقات
 till	de=preposition:bis;conjunction:bis;noun:Kasse,Registrierkasse,Ladenkasse,Kassenlade	fa=preposition:تا;conjunction:تا;noun:صندوق
 others	de=noun:andere,Andere	fa=noun:بقیه,دیگران
-catch	de=noun:Fang,Haken;verb:fangen,bekommen,einfangen,verstehen	fa=noun:گیر;verb:گرفتن
-follow	de=verb:folgen,followen	fa=verb:دنبال کردن,بعد از چیزی آمدن,طبق چیزی عمل کردن,پیروی کردن
-sense	de=noun:Sinn,Gefühl,Versand;verb:spüren,empfinden,wahrnehmen	fa=noun:حس,چم;verb:حس کردن,احساس کردن
+catch	de=noun:Fang,Haken;verb:fangen,bekommen,einfangen,verstehen	fa=noun:صید,گیر;verb:گرفتن,دستگیر کردن
+follow	de=verb:folgen,followen	fa=verb:دنبال کردن,پیروی کردن
+sense	de=noun:Sinn,Gefühl,Verstand;verb:spüren,empfinden,wahrnehmen	fa=noun:حس,معنی,عقل;verb:حس کردن,احساس کردن
 sex	de=noun:Sex,Geschlechtsverkehr,Geschlecht;verb:sexen,Sex haben	fa=noun:سکس,آمیزش,آمیزش جنسی,جنس
 lie	de=verb:liegen,lügen,täuschen;noun:Kindslage,Lüge	fa=verb:دروغ گفتن,دراز کشیدن;noun:دروغ
-evening	de=noun:Abend,Dämmerung	fa=noun:شب,عصر,ایوار
-master	de=noun:Meister,Frauchen,Junker;verb:beherrschen,meistern,mastern	fa=noun:کارشناس ارشد,اصلی;adjective:استاد,ماهر,اصل
-known	de=adjective:bekannt	fa=adjective:شناخته
+evening	de=noun:Abend,Dämmerung	fa=noun:عصر,شب
+master	de=noun:Meister,Herr;verb:beherrschen,meistern,mastern	fa=noun:استاد,ارباب,سرور;adjective:اصلی,ماهر
+known	de=adjective:bekannt	fa=adjective:شناخته‌شده,معروف
 dream	de=noun:Traum;verb:träumen	fa=noun:رؤیا,خواب,آرزو;verb:خواب دیدن
 write	de=verb:schreiben,brennen	fa=verb:نوشتن
 million	de=number:Million	fa=number:میلیون
-voice	de=noun:Stimme,Gattung	fa=noun:صدا,آواز,بانگ,گوینده;verb:بانگ
-sweet	de=adjective:süß,lecker,zuckerhaltig,lieblich	fa=adjective:شیرین
-rather	de=adverb:lieber,eher,im Gegenteil	fa=adverb:نسبتا
+voice	de=noun:Stimme,Gattung	fa=noun:صدا
+sweet	de=adjective:süß,lecker,zuckerhaltig,lieblich	fa=adjective:شیرین,بامزه
+rather	de=adverb:eher,lieber,ziemlich	fa=adverb:نسبتاً,ترجیحاً,بلکه
 felt	de=noun:Filz,Filzhut;verb:filzen	fa=noun:نمد
-sign	de=noun:Zeichen,Vorzeichen,Schild,Gebärde;verb:unterschreiben,unterzeichnen,unterschriften,gebärden	fa=noun:سراغ,اثر,اشاره;verb:امضاء کردن
-lucky	de=adjective:glücklich,glückbringend	fa=adjective:خوششانس,خوشبخت
-somewhere	de=adverb:irgendwo,irgendwohin	fa=adverb:یه جایی
-quiet	de=adjective:ruhig,still,leise;verb:ruhen	fa=adjective:خاموش,آرام,کم صدا;verb:ساکت شدن,آرام شدن
+sign	de=noun:Zeichen,Schild;verb:unterschreiben,unterzeichnen,unterschriften,gebärden	fa=noun:نشانه,علامت,تابلو;verb:امضا کردن
+lucky	de=adjective:glücklich,glückbringend	fa=adjective:خوش‌شانس,خوشبخت
+somewhere	de=adverb:irgendwo,irgendwohin	fa=adverb:یک جایی,جایی
+quiet	de=adjective:ruhig,still,leise;verb:ruhen	fa=adjective:ساکت,آرام;verb:ساکت شدن,آرام شدن
 less	de=adverb:weniger;determiner:weniger;verb:verringern,verkleinern	fa=adverb:کمتر
 pull	de=verb:ziehen	fa=verb:کشیدن
-beat	de=noun:Schlag,Grundschlag,Schwebung,Beat;verb:schlagen,hauen	fa=noun:ضربه,ضرب;verb:زدن
+beat	de=verb:schlagen,besiegen;noun:Schlag,Takt,Beat	fa=verb:زدن,شکست دادن;noun:ضربه,ضرب
 careful	de=adjective:vorsichtig,behutsam,sorgfältig	fa=adjective:محتاط,دقیق
-coffee	de=noun:Kaffee,Kaffebohne,Kaffeepflanze,Kaffeebraun;adjective:kaffeebraun,kaffeefarben,kaffeefarbig	fa=noun:قهوه,کافه;adjective:قهوه‌ای
+coffee	de=noun:Kaffee;adjective:kaffeebraun,kaffeefarben,kaffeefarbig	fa=noun:قهوه,کافه;adjective:قهوه‌ای
 return	de=verb:zurückkommen,zurückkehren,zurückgeben;noun:Rückkehr,Bericht,Rückgabe	fa=verb:برگشتن,برگرداندن,بازگشتن;noun:برگشت,بازگشت,برگشتی
-secret	de=noun:Geheimnis;adjective:geheim	fa=noun:سر,راز;adjective:مخفی,پنهانی,نهانی
-date	de=noun:Dattel,Datum,Zeitpunkt,Verabredung;verb:datieren,ausgehen	fa=noun:خرما,تاریخ,خرمارطب,روزماه
+secret	de=noun:Geheimnis;adjective:geheim	fa=noun:راز;adjective:مخفی,پنهانی,نهانی
+date	de=noun:Datum,Verabredung,Dattel;verb:datieren,ausgehen	fa=noun:تاریخ,قرار ملاقات,خرما
 seeing	de=adjective:sehend;noun:Sehen	fa=noun:نظر,تماشا
-fall	de=verb:fallen;noun:Fall,Absturz,Niedergang	fa=verb:افتادن,فتادن,شدن;noun:سقوط
-fault	de=noun:Schuld,Charakterschwäche,Verfehlung,Fehler;verb:fehlen,sündigen	fa=noun:تقصیر,خطا,عیب
-straight	de=adjective:gerade,rechtschaffen,gewöhnlich,hetero;adverb:geradeaus,stracks;noun:Straße	fa=adjective:مستقیم,رک;adverb:رأسا
+fall	de=verb:fallen;noun:Herbst,Fall,Sturz	fa=verb:افتادن,فتادن,شدن;noun:پاییز,سقوط,افت
+fault	de=noun:Schuld,Charakterschwäche,Verfehlung,Fehler;verb:fehlen,sündigen	fa=noun:تقصیر,اشتباه,عیب
+straight	de=adjective:gerade,rechtschaffen,gewöhnlich,hetero;adverb:geradeaus,stracks;noun:Straße	fa=adjective:مستقیم,صاف,رک;adverb:مستقیم,یکراست
 song	de=noun:Lied,Song,Gesang,Singen	fa=noun:ترانه,آهنگ,سرود
 future	de=noun:Zukunft,Futur,Future;adjective:künftig,zukünftig	fa=noun:آینده,آتیه;adjective:آینده,آتیه
 road	de=noun:Straße	fa=noun:راه,جاده,طریق
-calm	de=adjective:ruhig,windstill;noun:Ruhe,Windstille;verb:beruhigen,ruhig stellen	fa=adjective:آرام;noun:آرام,آرامی,سکون
-wonderful	de=adjective:wunderbar,wundervoll,eitel	fa=adjective:شگرف,شگفت
-mad	de=adjective:toll,verrückt,irre,sauer	fa=adjective:دیوانه
-drop	de=noun:Tropfen,Bonbon,Fall,Abstieg;verb:tropfen,tröpfeln,fallen,zusammenbrechen	fa=noun:قطره,چکه,ژیگ;verb:انداختن,یله کردن
+calm	de=adjective:ruhig,windstill;noun:Ruhe,Windstille;verb:beruhigen,ruhig stellen	fa=adjective:آرام;noun:آرامش
+wonderful	de=adjective:wunderbar,wundervoll	fa=adjective:عالی,فوق‌العاده,شگفت‌انگیز
+mad	de=adjective:verrückt,sauer,wütend	fa=adjective:دیوانه,عصبانی
+drop	de=noun:Tropfen,Bonbon,Fall,Abstieg;verb:tropfen,tröpfeln,fallen,zusammenbrechen	fa=noun:قطره,افت;verb:انداختن,افتادن,رها کردن
 learn	de=verb:lernen,studieren,erfahren	fa=verb:آموختن,یاد گرفتن
-step	de=noun:Schritt,Stufe;verb:treten,schreiten	fa=noun:گام
-absolutely	de=adverb:gar,überhaupt,total;interjection:allerdings,aber hallo	fa=adverb:مطلقا
+step	de=noun:Schritt,Stufe;verb:treten,schreiten	fa=noun:قدم,گام,پله
+absolutely	de=adverb:absolut,völlig,unbedingt;interjection:allerdings,aber hallo	fa=adverb:کاملاً,مطلقاً,حتماً
 early	de=adjective:früh,frühzeitig,verfrüht;adverb:früh	fa=adjective:زود;adverb:زود
 explain	de=verb:erklären	fa=verb:توضیح دادن,شرح دادن
 clean	de=adjective:rein,sauber,clean;verb:putzen,reinigen,säubern,aufräumen	fa=adjective:پاک,تمیز;verb:تمیز کردن
-piece	de=noun:Stück,Spielfigur,Beitrag	fa=noun:تکه,لخت,قطعه
+piece	de=noun:Stück,Spielfigur,Beitrag	fa=noun:تکه,قطعه
 yesterday	de=noun:gestern,gestriger Tag;adverb:gestern	fa=noun:دیروز;adverb:دیروز
-throw	de=verb:werfen,schmeißen	fa=verb:انداختن,افگندن
-picture	de=noun:Bild,Gemälde,Abbild,Foto;verb:fotographieren,ein Foto machen,etwas vorstellen	fa=noun:عکس,نگار
-land	de=noun:Land,Vaterland;verb:landen,an Land ziehen	fa=noun:سرزمین;verb:فرود آمدن,پیاده شدن
-wonder	de=noun:Wunder,Mirakel;verb:sich wundern,sich fragen	fa=noun:شگفتی;verb:شگفتیدن
+throw	de=verb:werfen,schmeißen	fa=verb:انداختن,پرت کردن
+picture	de=noun:Bild,Gemälde,Abbild,Foto;verb:fotographieren,ein Foto machen,etwas vorstellen	fa=noun:عکس,تصویر,نقاشی
+land	de=noun:Land,Vaterland;verb:landen,an Land ziehen	fa=noun:زمین,سرزمین,خشکی;verb:فرود آمدن,پیاده شدن
+wonder	de=noun:Wunder,Mirakel;verb:sich wundern,sich fragen	fa=noun:شگفتی,تعجب;verb:تعجب کردن,از خود پرسیدن
 speaking	de=adjective:sprechend;noun:Sprechen;interjection:am Apparat	fa=noun:تکلم
-worth	de=adjective:Wert,verdienen;noun:Wert	fa=noun:ارزش,قدر,نفاست
-darling	de=noun:Schatz,Liebling,Schätzchen;adjective:lieb	fa=noun:یار,دلبر,دلارام;adjective:نازنین,دلنواز,دلفریب
-dude	de=noun:Kerl,Alter;interjection:Alter	fa=noun:آقاپسر,آقا
+worth	de=adjective:Wert,verdienen;noun:Wert	fa=adjective:ارزش داشتن,ارزشمند;noun:ارزش,قدر,نفاست
+darling	de=noun:Schatz,Liebling,Schätzchen;adjective:lieb	fa=noun:عزیزم,عزیز,دلبر;adjective:نازنین,دلنواز,دلفریب
+dude	de=noun:Kerl,Alter;interjection:Alter	fa=noun:یارو,رفیق
 president	de=noun:Präsident,Präsidentin,Vorsitzender	fa=noun:رئیس,رئیس‌جمهور
-eye	de=noun:Auge,Öhr,Öse,Pfauenauge	fa=noun:چشم,عین
-quick	de=adjective:schnell,rasch,geschwind,scharfsinnig;noun:Nagelbett	fa=adjective:فرز,چابک
+eye	de=noun:Auge,Öhr,Öse,Pfauenauge	fa=noun:چشم
+quick	de=adjective:schnell,rasch,geschwind,scharfsinnig	fa=adjective:سریع,تند,چابک
 moving	de=adjective:bewegend,rührend	fa=adjective:متحرک,مؤثر
-figure	de=noun:Gestalt,Figur,Ziffer,Form	fa=noun:صورت,شکل,تصویر
-state	de=noun:Zustand,Staat;verb:nennen,darlegen,erklären	fa=noun:حالت,دولت,ایالت,کشور
+figure	de=noun:Figur,Zahl,Gestalt	fa=noun:عدد,شکل,اندام,چهره
+state	de=noun:Zustand,Staat;verb:nennen,darlegen,erklären	fa=noun:وضعیت,حالت,ایالت,دولت
 strong	de=adjective:stark,kräftig,standhaft,streng	fa=adjective:قوی,زورمند
-none	de=pronoun:niemand,keine;adverb:keine,nichts,kein	fa=pronoun:هیچیک
-act	de=noun:Tat,Akt,Handlung,Gesetz;verb:machen,tun,handeln,spielen	fa=noun:کار,قانون;verb:کردن
+none	de=pronoun:niemand,keine;adverb:keine,nichts,kein	fa=pronoun:هیچ‌کدام,هیچ
+act	de=noun:Tat,Akt,Handlung,Gesetz;verb:machen,tun,handeln,spielen	fa=noun:عمل,کار,پرده,قانون;verb:عمل کردن,رفتار کردن,بازی کردن
 weird	de=adjective:komisch,seltsam,merkwürdig,eigenartig	fa=adjective:عجیب,عجیب و غریب
 law	de=noun:Gesetz	fa=noun:قانون,حقوق
 worried	de=adjective:besorgt,beunruhigt	fa=adjective:نگران
-report	de=verb:melden,berichten,anzeigen,sich melden;noun:Bericht,Meldung,Mitteilung	fa=noun:گزارش
+report	de=noun:Bericht;verb:melden,berichten,anzeigen,sich melden	fa=noun:گزارش
 goodbye	de=interjection:tschüss,auf Wiedersehen,auf Wiederhören;noun:Abschied	fa=interjection:خداحافظ,بدرود,به سلامت
-missing	de=adjective:verschwunden,abgängig,fehlend	fa=adjective:گم,مفقود
-choice	de=noun:Wahl,Auswahl;adjective:erlesen	fa=noun:گزینه,گزینش,اختیار;adjective:وش
+missing	de=adjective:verschwunden,abgängig,fehlend	fa=adjective:گمشده,مفقود,ناپدید
+choice	de=noun:Wahl,Auswahl;adjective:erlesen	fa=noun:گزینه,گزینش,اختیار;adjective:ممتاز
 happening	de=noun:Happening	fa=noun:اتفاق,حادثه
 chief	de=noun:Häuptling,Oberhaupt,Chef,Schildhaupt;adjective:hauptsächlich,primär	fa=noun:رئیس,سردسته,سرگروه,فرنشین;adjective:عمده
 wedding	de=noun:Hochzeit,Trauung	fa=noun:عروسی,زفاف
@@ -576,46 +576,46 @@ strange	de=adjective:komisch,seltsam,sonderbar,fremd	fa=adjective:عجیب,عج�
 general	de=adjective:allgemein,generell;noun:General	fa=adjective:عمومی,عام,فراگیر;noun:ژنرال
 pain	de=noun:Schmerz;verb:schmerzen	fa=noun:درد
 pass	de=verb:reichen,weitergeben,vorübergehen,abgeben;noun:Pass,Passierschein	fa=verb:گذشتن,درگذشتن;noun:پاس,گذرگاه
-tired	de=adjective:müde	fa=adjective:زده,مانده
+tired	de=adjective:müde	fa=adjective:خسته
 class	de=noun:Klasse,Unterricht,Classis;verb:klassifizieren	fa=noun:کلاس,طبقه,قشر
-officer	de=noun:Funktionär,Funktionärin,Beamter,Offizier	fa=noun:افسر,مأمور
+officer	de=noun:Offizier,Beamter,Polizist	fa=noun:افسر,مأمور
 worse	de=adjective:ärger,schlimmer,schlechter;adverb:schlimmer,schlechter	fa=adjective:بدتر
 busy	de=adjective:beschäftigt,besetzt;verb:beschäftigen	fa=adjective:مشغول,شلوغ
 eh	de=interjection:oder,gell,ne	fa=interjection:نه؟,ها
 mistake	de=verb:verwechseln,fehlen;noun:Fehler	fa=noun:اشتباه,خطا,تقصیر
 kiss	de=verb:küssen,knutschen,sich küssen;noun:Kuss,Bussi,Busserl	fa=verb:بوسیدن,ماچ کردن;noun:بوس,بوسه,ماچ
-court	de=noun:Hof,Gericht,Platz;verb:werben,den Hof machen	fa=noun:دادگاه,عرصه
+court	de=noun:Gericht,Hof,Platz;verb:werben,den Hof machen	fa=noun:دادگاه,دربار,زمین
 building	de=noun:Bauen,Bau,Gebäude	fa=noun:ساختمان,بنا,عمارت
 finish	de=noun:Ende,Lack;verb:beenden,fertigstellen,enden	fa=verb:تمام کردن,تمام شدن
 during	de=preposition:unter,während	fa=preposition:در طول
-age	de=noun:Alter,Generation,Volljährigkeit,Ära;verb:but see altern lassen,alt machen,altern	fa=noun:زمان,سن,زمانه
+age	de=noun:Alter,Zeitalter;verb:but see altern lassen,alt machen,altern	fa=noun:سن,عصر,دوران
 ship	de=noun:Schiff;verb:verschiffen,verschicken,weitergeben	fa=noun:کشتی,سفینه,ناو;verb:ترابار کردن
 marry	de=verb:heiraten,in die Ehe geben,verheiraten	fa=verb:ازدواج کردن,به هم رسیدن
 sell	de=verb:verkaufen,vertreiben,sich verkaufen,beschwindeln	fa=verb:فروختن
-dark	de=adjective:dunkel,schwarz;noun:Dunkel,Dunkelheit,Dunkelwerden	fa=adjective:تاریک,پنهان,پوشیده,نهان;noun:تاریکی
-system	de=noun:Akkolade,System	fa=noun:سیستم,نظام,سامانه
+dark	de=adjective:dunkel,schwarz;noun:Dunkel,Dunkelheit,Dunkelwerden	fa=adjective:تاریک,تیره;noun:تاریکی
+system	de=noun:System	fa=noun:سیستم,نظام,سامانه
 suppose	de=verb:annehmen,vermuten,vermeinen	fa=verb:انگاشتن,فرض کردن,پنداشتن
-evidence	de=noun:Beweis,Indiz,Beweismittel;verb:beweisen	fa=noun:دلیل,گواه,اثر,مدارک
+evidence	de=noun:Beweis,Indiz,Beweismittel;verb:beweisen	fa=noun:مدرک,شواهد,دلیل
 movie	de=noun:Film,Spielfilm	fa=noun:فیلم
-ride	de=verb:fahren,reiten;noun:Fahrt,Mitfahrgelegenheit,Fahrgeschäft	fa=verb:راندن,سواری کردن
-completely	de=adverb:ganz,völlig,vollständig,vollumfänglich	fa=adverb:حسابی,تماما,کاملا
+ride	de=verb:fahren,reiten;noun:Fahrt,Mitfahrgelegenheit,Fahrgeschäft	fa=verb:سوار شدن,راندن
+completely	de=adverb:ganz,völlig,vollständig,vollumfänglich	fa=adverb:کاملاً
 mouth	de=noun:Mund,Maul,Gosche,Mündung	fa=noun:دهان,دهانه
-totally	de=adverb:völlig,komplett,vollständig,absolut	fa=adverb:حسابی,کاملا
+totally	de=adverb:völlig,komplett,vollständig,absolut	fa=adverb:کاملاً
 birthday	de=noun:Geburtsdatum,Geburtstag	fa=noun:تولد,میلاد,زادروز
-forgive	de=verb:verzeihen	fa=verb:آمرزیدن,بخشودن,عفو کردن
+forgive	de=verb:verzeihen	fa=verb:بخشیدن
 born	de=adjective:geboren	fa=adjective:متولد
 imagine	de=verb:vorstellen,einbilden	fa=verb:تصور کردن,پنداشتن
 information	de=noun:Information,Auskunft	fa=noun:آگاهی,خبر,اطلاعات
 definitely	de=adverb:sicher,bestimmt,definitiv	fa=adverb:حتما
-security	de=noun:Sicherheit,Sicherheitsdienst,Wertpapier	fa=noun:امنیت,امان,گرو
-certainly	de=adverb:sicherlich,gewiss,zweifellos,sicher	fa=adverb:بطور محرز
-film	de=noun:Film;verb:drehen,filmen	fa=noun:فیلم,توژ
+security	de=noun:Sicherheit,Sicherheitsdienst,Wertpapier	fa=noun:امنیت
+certainly	de=adverb:sicherlich,gewiss,zweifellos,sicher	fa=adverb:حتماً,مطمئناً,البته
+film	de=noun:Film;verb:drehen,filmen	fa=noun:فیلم
 month	de=noun:Monat	fa=noun:ماه
 unless	de=conjunction:es sei denn	fa=conjunction:مگر اینکه
-train	de=noun:Schleppe,Gedankenfolge,Zug;verb:üben,dressieren,trainieren,zielen	fa=noun:قطار,ترن;verb:ورزیدن
+train	de=noun:Zug,Schleppe;verb:üben,dressieren,trainieren,zielen	fa=noun:قطار;verb:آموزش دادن,تمرین کردن
 seven	de=number:sieben	fa=number:هفت,۷
-wear	de=verb:sich abnutzen,tragen;noun:Kleidung,Mode,Bekleidung,Abnutzung	fa=verb:پوشیدن;noun:افزار
-clothes	de=noun:Kleidung	fa=noun:پوشاک,برتن,جندر
+wear	de=verb:sich abnutzen,tragen;noun:Kleidung,Mode,Bekleidung,Abnutzung	fa=verb:پوشیدن;noun:لباس,فرسودگی
+clothes	de=noun:Kleidung	fa=noun:لباس,پوشاک
 hotel	de=noun:Hotel,Gasthof	fa=noun:هتل,مهمانخانه
 attack	de=noun:Angriff,Attacke,Anfall;verb:angreifen,attackieren	fa=noun:حمله,تک,هجوم;verb:حمله کردن,هجوم آوردن
 round	de=adjective:rund,mollig,abgerundet,gerundet;noun:Runde,Kreis,Kanon,Sprosse;verb:runden	fa=adjective:گرد,مدور;noun:دور,دایره
@@ -627,140 +627,140 @@ history	de=noun:Geschichte,Historie,Geschichtswissenschaft,Anamnese	fa=noun:تا
 blue	de=adjective:traurig,niedergeschlagen,depressiv,blau;noun:Blau;verb:bläuen,blau werden	fa=adjective:آبی,افسرده,غمگین;noun:آبی
 near	de=adjective:nah;adverb:nah;preposition:neben	fa=adjective:نزدیک,نزد,قریب;adverb:نزدیک;preposition:نزدیک,کنار
 station	de=noun:Station,Bahnhof;verb:postieren,stationieren	fa=noun:ایستگاه,جایگاه
-seriously	de=adverb:ernst,ernsthaft,im Ernst	fa=adverb:جدا
+seriously	de=adverb:ernst,ernsthaft,im Ernst	fa=adverb:جدی,جداً
 forever	de=adverb:ewig,unaufhörlich,für immer	fa=adverb:برای همیشه
 Frank	de=noun:Franke,Fränkin;proper noun:Frank	fa=proper noun:فرانک
 frank	de=adjective:ehrlich,offen,aufrichtig;verb:freimachen,frankieren	fa=adjective:رک
-except	de=verb:ausschließen,ausnehmen,ausklammern,widersprechen;preposition:außer,bis auf,abgesehen von;conjunction:höchstens,ausgenommen,bis auf	fa=verb:جز,مگر,بجز;preposition:جز;conjunction:الا,به جز
-message	de=noun:Nachricht,Botschaft,Mitteilung;verb:schreiben	fa=noun:پیغام
-table	de=noun:Spiegel,Tabelle,Tisch	fa=noun:میز,جدول,زیج
-across	de=preposition:über,quer,gegenüber	fa=preposition:در طول
-rock	de=noun:Fels,Gestein,Felsen,Klippe;verb:schaukeln,stampfen,aufwühlen,schwanken	fa=noun:راک,برد,تخته سنگ;verb:جنباندن
-lovely	de=adjective:schön,herrlich,lieblich	fa=adjective:دلفریب,قشنگ,دلربا
-handle	de=noun:Griff,Stiel,Schaft,Klinke;verb:berühren,befühlen,an die Hand gewöhnen,umgehen mit	fa=noun:دسته;verb:کیاستن
+except	de=preposition:außer;verb:ausschließen,ausnehmen,ausklammern,widersprechen;conjunction:höchstens,ausgenommen,bis auf	fa=preposition:جز,به جز,غیر از;conjunction:الا,به جز
+message	de=noun:Nachricht,Botschaft,Mitteilung;verb:schreiben	fa=noun:پیام,پیغام
+table	de=noun:Tisch,Tabelle	fa=noun:میز,جدول
+across	de=preposition:über,quer durch,gegenüber	fa=preposition:آن طرف,از عرض,در سراسر
+rock	de=noun:Fels,Stein,Rock;verb:schaukeln,stampfen,aufwühlen,schwanken	fa=noun:صخره,سنگ,راک;verb:جنباندن
+lovely	de=adjective:schön,herrlich,lieblich	fa=adjective:دوست‌داشتنی,قشنگ,دلپذیر
+handle	de=noun:Griff,Stiel,Schaft,Klinke;verb:umgehen mit,handhaben,bewältigen	fa=noun:دسته,دستگیره;verb:از پس برآمدن,اداره کردن
 middle	de=noun:Mittelpunkt,Mitte;adjective:mittlere,mittig	fa=noun:میان,وسط;adjective:میانه,میانی
 buddy	de=pronoun:Kumpel,Kollege	fa=pronoun:رفیق
-protect	de=verb:beschützen,schützen	fa=verb:پاییدن
-floor	de=noun:Boden,Fußboden,Bodenbelag,Land;verb:belegen,ausstatten,niederschlagen,niederschmettern	fa=noun:طبقه
+protect	de=verb:beschützen,schützen	fa=verb:محافظت کردن,حمایت کردن
+floor	de=noun:Boden,Fußboden,Stock;verb:belegen,ausstatten,niederschlagen,niederschmettern	fa=noun:کف,زمین,طبقه
 swear	de=verb:fluchen,schimpfen,schwören	fa=verb:فحش دادن,دشنام دادن,سوگند خوردن
-spend	de=verb:ausgeben,spendieren,verbrauchen,verbringen	fa=verb:سپنج کردن
+spend	de=verb:ausgeben,spendieren,verbrauchen,verbringen	fa=verb:خرج کردن,گذراندن
 situation	de=noun:Situation,Lage,Stellung	fa=noun:وضعیت,جایگاه
-ring	de=noun:Ring,Manege,Anruf,Mengenring;verb:beringen,läuten,klingeln,klingen	fa=noun:حلقه,زنگ,چنبره;verb:تلفن کردن
+ring	de=noun:Ring,Manege,Anruf,Mengenring;verb:beringen,läuten,klingeln,klingen	fa=noun:حلقه,زنگ,چنبره;verb:زنگ زدن
 dangerous	de=adjective:gefährlich	fa=adjective:خطرناک,ناامن
-bill	de=noun:Gesetzentwurf,Gesetzesentwurf,Gesetzesvorlage,Rechnung;verb:ankündigen,verrechnen,schnäbeln	fa=noun:نوک,کلب,منقار
-army	de=noun:Heeresamt,Heer,Schar	fa=noun:گند
-lead	de=noun:Blei,Senkblei,Durchschuss,Führung;verb:verbleien,führen,leiten,anführen	fa=noun:سرب;verb:گذراندن,اداره کردن,سوق دادن
-fair	de=adjective:schön,wunderbar,hell,fair;noun:Jahrmarkt,Kirmes,Kirchweih,Markt	fa=adjective:روشن;noun:نمایشگاه
+bill	de=noun:Rechnung,Gesetzentwurf,Schnabel;verb:ankündigen,verrechnen,schnäbeln	fa=noun:صورت‌حساب,لایحه,منقار
+army	de=noun:Armee,Heer	fa=noun:ارتش,سپاه
+lead	de=verb:führen,leiten;noun:Führung,Blei,Hinweis	fa=verb:هدایت کردن,رهبری کردن,منجر شدن;noun:سرب,رهبری,سرنخ
+fair	de=adjective:fair,gerecht,hell;noun:Jahrmarkt,Kirmes,Kirchweih,Markt	fa=adjective:منصفانه,عادلانه,روشن;noun:نمایشگاه,بازار مکاره
 Sun	de=proper noun:Sonne;noun:So.,Son.,Sonnt.	fa=noun:لیو,خور,هور
 sun	de=proper noun:Sonne;noun:Sonne	fa=proper noun:خورشید,آفتاب,خور;noun:خور,آفتاب,شمس,خورشید
-letter	de=noun:Buchstabe,Letter,Brief	fa=noun:حرف,نامه,نویسه,وات
+letter	de=noun:Buchstabe,Letter,Brief	fa=noun:نامه,حرف
 fool	de=noun:Tor,Trottel,Dummkopf,Narr;verb:verarschen,täuschen,betrügen	fa=noun:احمق,ابله,خنگ
 attention	de=noun:Aufmerksamkeit,Beachtung,Wachsamkeit,Achtung;interjection:Achtung	fa=noun:توجه,حواس,دقت
-club	de=noun:Schläger,Nachtklub,Kreuz,Klub;verb:knüppeln,zusammenlegen	fa=noun:باشگاه,کلاب,باتوم
+club	de=noun:Klub,Verein,Schläger;verb:knüppeln,zusammenlegen	fa=noun:باشگاه,کلوپ,چماق
 simple	de=adjective:einfach,simpel	fa=adjective:ساده
 interesting	de=adjective:interessant,reizvoll	fa=adjective:جالب
-space	de=noun:Platz,Raum,Weltraum,Freiraum	fa=noun:فضا,وسعت,جا
+space	de=noun:Platz,Raum,Weltraum,Freiraum	fa=noun:فضا,جا
 test	de=noun:Prüfung,Examen,Test,Gehäuse;verb:prüfen,erproben,aufzeigen,fordern	fa=noun:آزمایش,تست,آزمون;verb:آزمودن
 box	de=noun:Kiste,Box,Kasten,Loge;verb:einpacken,verpacken	fa=noun:جعبه,صندوق,باکس,لژ
-group	de=noun:Gruppe,Geschwader,Benutzergruppe;verb:gruppieren	fa=noun:گروه;verb:گروهیدن,گروهادن
-single	de=adjective:allein,einzig,einzeln,einzel;noun:Single,Alleinstehender,Einer	fa=adjective:واحد,یک,یکدونه,یک دانه;noun:تکآهنگ,سینگل
+group	de=noun:Gruppe,Geschwader,Benutzergruppe;verb:gruppieren	fa=noun:گروه;verb:گروه‌بندی کردن
+single	de=adjective:einzeln,ledig,single;noun:Single,Alleinstehender,Einer	fa=adjective:مجرد,تنها,یک;noun:تکآهنگ,سینگل
 marriage	de=noun:Ehe,Heirat,Hochzeit,Verheiratung	fa=noun:ازدواج,زناشویی,نکاح
-join	de=verb:verbinden,anschließen,vereinigen,zusammenkommen;noun:Verbindung	fa=verb:پیوستن
+join	de=verb:verbinden,anschließen,vereinigen,zusammenkommen;noun:Verbindung	fa=verb:پیوستن,عضو شدن
 fear	de=noun:Angst,Furcht,Ehrfurcht;verb:fürchten,Angst haben vor,Angst haben um,but see leider	fa=noun:ترس,پروا,هراس,بیم;verb:ترسیدن
-peace	de=noun:Ruhe,Frieden	fa=noun:آرامش,صلح,آشتی
-force	de=noun:Kraft,Macht,Gewalt,Kräfte;verb:erzwingen,zwingen	fa=noun:نیرو;verb:مجبور کردن,واداشتن
+peace	de=noun:Ruhe,Frieden	fa=noun:صلح,آرامش
+force	de=noun:Kraft,Macht,Gewalt,Kräfte;verb:erzwingen,zwingen	fa=noun:نیرو,زور;verb:مجبور کردن,واداشتن
 short	de=adjective:kurz,klein;verb:kurzschließen	fa=adjective:کوتاه
-normal	de=adjective:normal;noun:Normale	fa=adjective:نرمال
-present	de=adjective:gegenwärtig,jetzig,anwesend;noun:Jetzt,Gegenwart,Jetztzeit;verb:präsentieren,vorlegen	fa=adjective:حالی,کنونی,حاضر;noun:هدیه,ارمغان,پیشکش;verb:نمایاندن,ارائه کردن
+normal	de=adjective:normal;noun:Normale	fa=adjective:عادی,معمولی,نرمال
+present	de=adjective:gegenwärtig,jetzig,anwesend;noun:Geschenk,Gegenwart;verb:präsentieren,vorlegen	fa=adjective:حالی,کنونی,حاضر;noun:هدیه,زمان حال;verb:نمایاندن,ارائه کردن
 enjoy	de=verb:genießen,sich erfreuen an	fa=verb:لذت بردن
 Mike	de=proper noun:Mike,Maik,Meik	fa=proper noun:مایک
 crime	de=noun:Straftat,Kriminalität,Verbrechen	fa=noun:جرم,جنایت,گنه
 horse	de=noun:Pferd,Ross,Hengst,Springer	fa=noun:اسب,اسپ
-ground	de=noun:Grund,Land,Erde,Grundfeste;verb:Hausarrest geben,Startverbot erteilen;adjective:gemahlen	fa=noun:لاد,ارض;adjective:کوفته,مهین
-count	de=verb:zählen;noun:zählen,Anzahl,Zählung,Graf	fa=verb:شمردن;noun:کنت
+ground	de=noun:Boden,Grund,Erde;verb:Hausarrest geben,Startverbot erteilen;adjective:gemahlen	fa=noun:زمین,خاک;adjective:آسیاب‌شده
+count	de=verb:zählen;noun:zählen,Anzahl,Zählung,Graf	fa=verb:شمردن;noun:کنت,شمارش
 area	de=noun:Oberfläche,Flächeninhalt,Gebiet,Bereich	fa=noun:منطقه,ناحیه,عرصه
-charge	de=noun:Entgelt,Ladung,Last,Rempeln;verb:buchen,berechnen,belasten,anklagen	fa=noun:بار,بار الکتریکی;verb:متهم کردن
+charge	de=noun:Gebühr,Anklage,Ladung;verb:buchen,berechnen,belasten,anklagen	fa=noun:هزینه,اتهام,شارژ;verb:متهم کردن
 honor	de=noun:Ehre;verb:ehren	fa=noun:افتخار
 lunch	de=noun:Mittagessen,Lunch;verb:zu Mittag essen	fa=noun:ناهار,چاش
 radio	de=noun:Radio,Funk,Hörfunk,Rundfunksender	fa=noun:رادیو
 idiot	de=noun:Idiot,Dummkopf,Narr	fa=noun:احمق,ابله,هالو
-ball	de=noun:Knäuel,Kugel,Fußballen,Mist	fa=noun:گلوله,کلاف,گندله,کره
-surprise	de=noun:Überraschung;verb:überraschen,wundern überraschen	fa=noun:شگفت,سورپرایز,حیرت;verb:تعجب ساختن,شگفتزده ساختن
-paper	de=noun:Papier,Artikel,Referat;adjective:Papierbecher,etc;verb:tapezieren	fa=noun:کاغذ;adjective:کاغذی
+ball	de=noun:Ball,Kugel	fa=noun:توپ,گلوله
+surprise	de=noun:Überraschung;verb:überraschen,wundern überraschen	fa=noun:سورپرایز,غافلگیری,تعجب;verb:غافلگیر کردن
+paper	de=noun:Papier,Artikel,Referat;verb:tapezieren	fa=noun:کاغذ,روزنامه,مقاله;adjective:کاغذی
 key	de=noun:Schlüssel,Zeichenerklärung,Taste,Zone;verb:verdrücken	fa=noun:کلید,راهنما,مرحله کلیدی;verb:قفل کردن;adjective:کلیدی
-boat	de=noun:Schiff,Boot	fa=noun:کشتی,قایق
-quickly	de=adverb:schnell,rasch,geschwind	fa=adverb:تند,سریعا,بهسرعت
+boat	de=noun:Schiff,Boot	fa=noun:قایق,کشتی
+quickly	de=adverb:schnell,rasch,geschwind	fa=adverb:سریعاً,به سرعت
 gold	de=noun:Gold,Goldmünze,Goldmedaille	fa=noun:طلا,زر,زرین,نشان زرین
-bar	de=noun:Block,Stange,Barren,Balken;verb:blockieren,versperren,verbieten	fa=noun:بار,میخانه,میله
+bar	de=noun:Bar,Stange,Riegel;verb:blockieren,versperren,verbieten	fa=noun:بار,میخانه,میله
 fish	de=noun:Fisch,Fischzug	fa=noun:ماهی
 Mark	de=proper noun:Markus	fa=proper noun:مارک,مرقس
-mark	de=noun:Note,Zensur,Zeichen,Mark;verb:markieren,beflecken,begehen,merken	fa=noun:اثر,نشان,علامت
-accident	de=noun:Unfall,Zufall,Malheur	fa=noun:عرض
+mark	de=noun:Zeichen,Note,Fleck;verb:markieren,beflecken,begehen,merken	fa=noun:اثر,نشان,علامت
+accident	de=noun:Unfall,Zufall,Malheur	fa=noun:تصادف,حادثه,اتفاق
 government	de=noun:Regierung,Rektion	fa=noun:دولت,حکومت
 eight	de=number:acht	fa=number:هشت,۸
 fell	de=verb:fällen	fa=verb:انداختن,به زمین زدن
 cover	de=noun:Deckel,Abdeckung,Einband,Decke;verb:behandeln,abdecken,covern,zurücklegen	fa=noun:پوشش,جلد,رو پوشانی;verb:پوشیدن,پوشاندن,پوشش دادن
 certain	de=adjective:sicher,gewiss;determiner:bestimmt,gewiss	fa=adjective:مطمئن,معین,یقین;determiner:بعض
 deep	de=adjective:tief,dunkel;adverb:tief;noun:Tiefe	fa=adjective:عمیق,گود,ژرف
-star	de=noun:Stern,Gestirn,Himmelskörper,Prominenter	fa=noun:ستاره,اختر
+star	de=noun:Stern,Star	fa=noun:ستاره,اختر
 sea	de=noun:See,Meer	fa=noun:دریا,زو,بحر
 agree	de=verb:zustimmen,einverstanden sein,akzeptieren,sich verständigen	fa=verb:موافق بودن
 detective	de=noun:Detektiv,Ermittler,Detektivin	fa=noun:کارآگاه
 prison	de=noun:Gefängnis,Knast,Kerker,Haft	fa=noun:زندان
 major	de=adjective:wichtig,bedeutend,volljährig,dur;noun:Volljährige,Major,Hauptfach;verb:sich spezialisieren	fa=adjective:ماژور,بزرگ,مهم,عمده;noun:سرگرد
 stick	de=noun:Stock,Ast,Zweig,Gehstock;verb:kleben,steckenbleiben,dabeibleiben,stecken	fa=noun:عصا,چوب,چیله;verb:چسبیدن
-offer	de=noun:Angebot,Vorschlag;verb:anbieten,vorschlagen,opfern	fa=verb:تقدیم کردن,پیشنهاد کردن
+offer	de=noun:Angebot,Vorschlag;verb:anbieten,vorschlagen,opfern	fa=verb:تقدیم کردن,پیشنهاد کردن;noun:پیشنهاد
 difficult	de=adjective:schwer,schwierig	fa=adjective:مشکل,سخت,دشوار
-smart	de=verb:schmerzen;adjective:klug,intelligent,gescheit	fa=adjective:هوشمند
+smart	de=adjective:klug,schlau,intelligent;verb:schmerzen	fa=adjective:باهوش,زرنگ,شیک
 personal	de=adjective:persönlich	fa=adjective:شخصی
 record	de=noun:Aufnahme,Aufzeichnung,Eintrag,Datensatz;verb:eintragen,aufzeichnen,protokollieren	fa=noun:رکورد,ضبط;verb:ضبط کردن
 hide	de=verb:verstecken,verbergen,verheimlichen,sich verbergen;noun:Haut,Fell,Leder,Hochsitz	fa=verb:نهفتن,پنهان کردن;noun:چرم
 whether	de=conjunction:ob	fa=conjunction:آیا
-bank	de=noun:Bank,Sparschwein,Ufer	fa=noun:بانک
-trip	de=noun:Trip,Rausch,Drogenrausch,Beinstellen;verb:stolpern,ein Bein stellen,einschalten,fantasieren	fa=noun:مسافرت,سفر,سیر
-relax	de=verb:entspannen,sich entspannen,lockern	fa=verb:آرمیدن,آرام گرفتن,آسودن
+bank	de=noun:Bank,Ufer	fa=noun:بانک
+trip	de=noun:Reise,Ausflug,Trip;verb:stolpern,ein Bein stellen,einschalten,fantasieren	fa=noun:مسافرت,سفر,سیر
+relax	de=verb:entspannen,sich entspannen,lockern	fa=verb:استراحت کردن,آرام گرفتن
 public	de=adjective:öffentlich;noun:Publikum,Öffentlichkeit	fa=adjective:عمومی,عموم,علنی;noun:عموم,عامه
 list	de=noun:Liste,Schlagseite,Krängung;verb:aufzählen,wünschen,neigen,krängen	fa=noun:لیست,فهرست,سیاهه;verb:فهرست کردن,سیاهه کردن
 afternoon	de=noun:Nachmittag	fa=noun:بعد از ظهر
-brain	de=noun:Verstand,Hirn,Köpfchen,Gehirn	fa=noun:مغز
-fix	de=verb:machen,vorbereiten,zubereiten,manipulieren;noun:Dilemma,Ortung,Reparatur,Schuss	fa=verb:تعمیر کردن,درست کردن;noun:تنگنا,تعمیر
-bastard	de=noun:Bastard,Bastardin;interjection:Bastard!	fa=noun:مول,حرامزاده,روسپیزاده
-proud	de=adjective:stolz	fa=adjective:باعث افتخار,مایهی افتخار,آشکار,دلیر
-tea	de=noun:Tee,Teeblatt,Kaffee	fa=noun:چای
-service	de=noun:Dienst,Service,Dienstleistung,Aufschlag;verb:warten,bedienen	fa=noun:خدمت,نوکری;verb:خدمت کردن
+brain	de=noun:Gehirn,Hirn,Verstand	fa=noun:مغز
+fix	de=verb:reparieren,in Ordnung bringen,festmachen;noun:Dilemma,Ortung,Reparatur,Schuss	fa=verb:تعمیر کردن,درست کردن;noun:تنگنا,تعمیر
+bastard	de=noun:Bastard,Bastardin;interjection:Bastard!	fa=noun:حرام‌زاده,عوضی
+proud	de=adjective:stolz	fa=adjective:مفتخر,مغرور,سربلند
+tea	de=noun:Tee	fa=noun:چای
+service	de=noun:Dienst,Service,Dienstleistung,Aufschlag;verb:warten,bedienen	fa=noun:خدمت,سرویس;verb:خدمت کردن
 forward	de=adjective:erwartet,berechnet,vorhergesagt,frühreif;adverb:weiter,vorwärts,ab;verb:weiterhelfen,befördern,fördern,nachsenden	fa=adjective:جلو;adverb:جلو;noun:نوک حمله
 angry	de=adjective:böse,verärgert,zornig	fa=adjective:عصبانی,خشمگین
-park	de=noun:Park;verb:parken	fa=noun:پارک;verb:پارک کردن,نگه داشتن,قرار دادن
-soul	de=noun:Seele,Geist,Soul	fa=noun:جان,روح,نفس
+park	de=noun:Park;verb:parken	fa=noun:پارک;verb:پارک کردن
+soul	de=noun:Seele,Geist,Soul	fa=noun:روح,جان
 Peter	de=proper noun:Per,Peter,Petrus	fa=proper noun:پیتر,پطرس
 rich	de=adjective:reich	fa=adjective:ثروتمند,غنی,رایومند
 agent	de=noun:Agent,Agentin,Wirkstoff,Agens	fa=noun:مأمور,عامل,گماشته
-blow	de=verb:blasen,wehen,pusten,schnäuzen;noun:Bö,Böe,Schlag,Rückschlag	fa=verb:وزیدن,دمیدن,ساک زدن;noun:ضربه,ضرب
-dress	de=verb:anmachen,tragen,kleiden,sich anziehen;noun:Kleid,Kleidung	fa=verb:پوشاندن;noun:پیراهن,ملبوس
+blow	de=verb:blasen,wehen,pusten,schnäuzen;noun:Bö,Böe,Schlag,Rückschlag	fa=verb:دمیدن,وزیدن,منفجر کردن;noun:ضربه,ضرب
+dress	de=verb:anziehen,kleiden;noun:Kleid,Kleidung	fa=verb:لباس پوشیدن,پوشاندن;noun:لباس,پیراهن
 scene	de=noun:Szene	fa=noun:صحنه
 killing	de=noun:Töten,Erlegen,Reibach	fa=noun:قتل
 standing	de=adjective:vertikal,ständig,aufgestaut;noun:Ruf,Ansehen,Stellung,Dauer	fa=noun:حیثیت
 respect	de=noun:Achtung,Respekt;verb:respektieren	fa=noun:احترام,عزت,حرمت;verb:احترام گذاشتن
 killer	de=noun:Killer,Killerin,Töter	fa=noun:قاتل
 ice	de=noun:Eis	fa=noun:یخ,هسر,هسیر
-tough	de=adjective:widerstandsfähig,knifflig,zäh;interjection:Pech,Pech gehabt	fa=adjective:سفت,چغر
+tough	de=adjective:hart,zäh,schwierig;interjection:Pech,Pech gehabt	fa=adjective:سخت,سرسخت,محکم
 church	de=noun:Kirche,Gottesdienst	fa=noun:کلیسا
-sad	de=adjective:traurig,trist	fa=adjective:غمگین,دژم
-cell	de=noun:Zelle,Mönchszelle,Handy	fa=noun:سلول,یاخته
-drunk	de=adjective:betrunken,besoffen;noun:Säufer,Trinker,Säuferin	fa=adjective:مست,سرخوش,پیان;noun:مست
-share	de=noun:Teil,Anteil,Aktie,Freigabe;verb:teilen,mitteilen	fa=noun:سهم,بهر,نصیب;verb:قسمت کردن
+sad	de=adjective:traurig,trist	fa=adjective:غمگین,ناراحت
+cell	de=noun:Zelle,Handy	fa=noun:سلول,یاخته
+drunk	de=adjective:betrunken,besoffen;noun:Säufer,Trinker,Säuferin	fa=adjective:مست;noun:مست
+share	de=noun:Teil,Anteil,Aktie,Freigabe;verb:teilen,mitteilen	fa=noun:سهم,بهر,نصیب;verb:تقسیم کردن,به اشتراک گذاشتن
 camera	de=noun:Kamera,Fotoapparat,Videokamera	fa=noun:دوربین
 within	de=preposition:in,innerhalb	fa=preposition:در,ظرف,درون
 card	de=noun:Karte;verb:kämmen,krempeln,kardätschen	fa=noun:کارت;verb:بخیدن,واخیدن
-fly	de=noun:Fliege,Kunstköder,Hosenschlitz;verb:fliegen,fliehen,fahren	fa=noun:مگس,دوبالان;verb:پریدن,پرواز کردن
-girlfriend	de=noun:Freundin	fa=noun:دوستدختر
+fly	de=noun:Fliege,Kunstköder,Hosenschlitz;verb:fliegen,fliehen,fahren	fa=noun:مگس,زیپ شلوار;verb:پریدن,پرواز کردن
+girlfriend	de=noun:Freundin	fa=noun:دوست‌دختر
 laugh	de=noun:Lachen,Lache;verb:lachen,auslachen	fa=noun:خنده;verb:خندیدن
-smell	de=noun:Geruch,Geruchssinn;verb:riechen	fa=noun:بوی,بو;verb:انبوییدن,بوییدن,شنفتن,بو داشتن
-broken	de=adjective:gebrochen,aufgerissen,gestrichelt,unterbrochen	fa=adjective:شکسته,ترک خورده,خراب,شکست داده شده
-honest	de=adjective:ehrlich,aufrichtig	fa=adjective:امین,صادق
+smell	de=noun:Geruch,Geruchssinn;verb:riechen	fa=noun:بوی,بو;verb:بوییدن,بو دادن
+broken	de=adjective:gebrochen,aufgerissen,gestrichelt,unterbrochen	fa=adjective:شکسته,خراب
+honest	de=adjective:ehrlich,aufrichtig	fa=adjective:صادق,درستکار
 often	de=adverb:oft,häufig	fa=adverb:اغلب,بارها
-third	de=adjective:dritte;noun:Dritte,Dritter,Drittel,Terz;verb:dreiteilen	fa=adjective:سوم;noun:سیک,سهیک
-visit	de=verb:besuchen;noun:Besuch	fa=verb:دیدن کردن,بازدید کردن;noun:دیدنی,عیادت,دیدار
+third	de=adjective:dritte;noun:Dritte,Dritter,Drittel,Terz;verb:dreiteilen	fa=adjective:سوم;noun:یک‌سوم,سومی
+visit	de=verb:besuchen;noun:Besuch	fa=verb:دیدن کردن,بازدید کردن;noun:دیدار,ملاقات,بازدید
 judge	de=noun:Richter,Richterin,Schiedsrichter,Kenner;verb:urteilen,eine Verhandlung führen,beurteilen,finden	fa=noun:قاضی;verb:قضاوت کردن
 window	de=noun:Fenster,Intervall	fa=noun:پنجره,دریچه
 hungry	de=adjective:hungrig,Hunger haben,gierig	fa=adjective:گرسنه
@@ -768,15 +768,15 @@ dare	de=verb:wagen,herausfordern,trotzen;noun:Mutprobe	fa=verb:جرأت کردن
 relationship	de=noun:Beziehung,Verwandtschaft	fa=noun:رابطه,صله
 prove	de=verb:beweisen,prüfen,sich herausstellen	fa=verb:اثبات کردن
 private	de=adjective:privat;noun:Schütze,Private,Gemeiner	fa=adjective:مخصوص,خصوصی;noun:سرباز,سرباز وظیفه
-wall	de=noun:Wall,Mauer,Wand,Mauerfuchs;verb:einmauern,vermauern,zumauern	fa=noun:دیوار,بارو,مانع;verb:دور ... دیوار کشیدن
-seat	de=noun:Sitz,Sitzplatz,Sitzgelegenheit,Stuhl	fa=noun:جا
-position	de=noun:Platz,Stelle,Position,Arbeitsplatz;verb:postieren,positionieren	fa=noun:مکان,موقعیت,مرتبه;verb:برپا کردن
-lieutenant	de=noun:Stellvertreter,Gehilfe,Leutnant;adjective:Leutnant	fa=noun:ستوان
-realize	de=verb:verwirklichen,realisieren	fa=verb:دانستن,دریافتن
-especially	de=adverb:außergewöhnlich,speziell,originell,besonders	fa=adverb:خصوصا,مخصوصا,بالاخص
+wall	de=noun:Wand,Mauer;verb:einmauern,vermauern,zumauern	fa=noun:دیوار,بارو,مانع;verb:دور ... دیوار کشیدن
+seat	de=noun:Sitz,Platz	fa=noun:صندلی,جا
+position	de=noun:Position,Stelle;verb:postieren,positionieren	fa=noun:موقعیت,جایگاه,مقام;verb:برپا کردن
+lieutenant	de=noun:Leutnant	fa=noun:ستوان
+realize	de=verb:merken,erkennen,realisieren	fa=verb:متوجه شدن,فهمیدن,تحقق بخشیدن
+especially	de=adverb:besonders	fa=adverb:مخصوصاً,به‌ویژه
 machine	de=noun:Maschine;verb:herstellen,bearbeiten	fa=noun:ماشین
-art	de=noun:Kunst,Kunstwerk	fa=noun:هنر,صنعت
-pleasure	de=noun:Vergnügen,Genuss,Freude,Wollust	fa=noun:لذت,کیف,عیش
+art	de=noun:Kunst,Kunstwerk	fa=noun:هنر
+pleasure	de=noun:Vergnügen,Genuss,Freude,Wollust	fa=noun:لذت,خوشی
 bloody	de=adjective:blutig,verdammt;adverb:verdammt;verb:bluten lassen,bluten machen,blutig machen	fa=adjective:خونین
 college	de=noun:Fachhochschule,Berufsfachschule,Berufskolleg,Hochschule	fa=noun:دانشکده
 French	de=proper noun:Französisch;noun:die Franzosen;adjective:französisch	fa=proper noun:فرانسوی;noun:فرانسویان;adjective:فرانسوی
@@ -785,27 +785,27 @@ cry	de=verb:weinen,heulen,schreien,rufen;noun:Weinen,Schrei	fa=verb:گریستن
 impossible	de=adjective:unmöglich	fa=adjective:غیرممکن
 neither	de=determiner:weder;conjunction:weder X noch Y;pronoun:keine,keiner,keines	fa=determiner:هیچکدام,هیچیک;conjunction:نه;pronoun:هیچ‌کدام
 accept	de=verb:annehmen,akzeptieren,abnehmen,aufnehmen	fa=verb:پذیرفتن,قبول کردن
-boyfriend	de=noun:mein/dein/ihr/sein Freund,Boyfriend,fester Freund,Freund	fa=noun:دوست پسر,دوست‌پسر
-besides	de=preposition:außer;adverb:außerdem,weiterhin,darüber hinaus	fa=preposition:جز,بجز
-queen	de=noun:Königin,Tunte,Dame,Kätzin	fa=noun:ملکه,شهبانو,وزیر,بیبی
+boyfriend	de=noun:Freund,fester Freund	fa=noun:دوست‌پسر
+besides	de=preposition:außer;adverb:außerdem,weiterhin,darüber hinaus	fa=preposition:جز,بجز;adverb:به علاوه,علاوه بر این
+queen	de=noun:Königin,Dame	fa=noun:ملکه,وزیر,بی‌بی
 teacher	de=noun:Lehrer,Lehrerin	fa=noun:معلم,آموزگار,استاد
-sake	de=noun:Sinn,Ziel,Vorteil	fa=noun:بهر
-carry	de=verb:tragen,führen,übernehmen	fa=verb:بردن
-teach	de=verb:unterrichten,lehren	fa=verb:نمایاندن,یاد دادن درس دادن
+sake	de=noun:Sinn,Ziel,Vorteil	fa=noun:خاطر
+carry	de=verb:tragen,führen,übernehmen	fa=verb:حمل کردن,بردن
+teach	de=verb:unterrichten,lehren	fa=verb:یاد دادن,درس دادن
 apartment	de=noun:Wohnung	fa=noun:آپارتمان
-upset	de=adjective:aufgebracht,aufgewühlt,verstimmt;noun:Überraschungssieg;verb:ärgern,aufregen,umstoßen,umwerfen	fa=adjective:ناراحت
+upset	de=adjective:aufgebracht,aufgewühlt,verstimmt;noun:Überraschungssieg;verb:ärgern,aufregen,umstoßen,umwerfen	fa=adjective:ناراحت,دلخور
 green	de=adjective:grün,grünschnäblig;noun:Grün,Grüner;verb:grünen,begrünen	fa=adjective:سبز;noun:سبز
-cute	de=adjective:süß,lieb,niedlich	fa=adjective:ملوس,ناز
+cute	de=adjective:süß,lieb,niedlich	fa=adjective:بامزه,ناز
 evil	de=adjective:böse,übel;noun:Böse,Übel	fa=adjective:شرور,بدکار,شرورانه;noun:شر,سوء,شرارت
 professor	de=noun:Professor,Professorin,Prof,Bekenner	fa=noun:استاد,پروفسور
 contact	de=noun:Kontakt,Berührung,Kontaktlinse;verb:berühren,kontaktieren	fa=noun:تماس,مخاطب;verb:لمس کردن,تماس گرفتن
 joke	de=noun:Witz,Scherz;verb:scherzen,Witze machen,Spaß machen	fa=noun:شوخی,جوک,بذله
-huge	de=adjective:riesig	fa=adjective:کلان,سترگ
-holy	de=adjective:heilig	fa=adjective:مقدس,سپنتا,اسپنتا
-store	de=noun:Lager,Speicher,Vorrat;verb:lagern,sich halten,speichern	fa=noun:ذخیره,ستنج;verb:ذخیره کردن
+huge	de=adjective:riesig	fa=adjective:بزرگ,عظیم
+holy	de=adjective:heilig	fa=adjective:مقدس
+store	de=noun:Laden,Geschäft,Lager;verb:lagern,sich halten,speichern	fa=noun:فروشگاه,مغازه,انبار;verb:ذخیره کردن
 jail	de=noun:Gefängnis	fa=noun:زندان,حبسخانه,بندیخانه
 lawyer	de=noun:Anwalt,Anwältin,Rechtsanwalt	fa=noun:وکیل
-doubt	de=verb:zweifeln,bezweifeln;noun:Zweifel	fa=noun:شک,اشکال,تردید
+doubt	de=verb:zweifeln,bezweifeln;noun:Zweifel	fa=noun:شک,اشکال,تردید;verb:شک داشتن
 continue	de=verb:fortsetzen,weiterhin etwas tun,etwas weiter tun,weitermachen	fa=verb:ادامه دادن
 appreciate	de=verb:würdigen,zu schätzen wissen,verstehen,im Wert steigen	fa=verb:قدردان بودن,قدر دانستن,درک کردن
 cat	de=noun:Katze,Kater,Kätzin,Katzenartige	fa=noun:گربه,پیشی
@@ -814,8 +814,8 @@ driving	de=adjective:treibend;noun:Fahren,Lenkung	fa=adjective:محرک;noun:ر�
 congratulations	de=interjection:Glückwunsch,herzlichen Glückwunsch	fa=interjection:تبریک
 village	de=noun:Dorf,Kirchdorf	fa=noun:ده,روستا,آبادی
 quit	de=verb:verlassen,kündigen,aufhören	fa=verb:ترک کردن,ول کردن
-field	de=noun:Feld,Lagerstätte,Förderstätte,Körper;verb:einsetzen	fa=noun:میدان,رشته
-wine	de=noun:Wein,Woi,weinrot;verb:mit Wein traktieren,Wein trinken	fa=noun:می,شراب,باده,شرابی
+field	de=noun:Feld,Bereich,Gebiet;verb:einsetzen	fa=noun:میدان,مزرعه,رشته
+wine	de=noun:Wein,Woi,weinrot;verb:mit Wein traktieren,Wein trinken	fa=noun:شراب
 decision	de=noun:Entscheidung,Beschluss,Beschluß	fa=noun:تصمیم
 south	de=noun:Süden,Sied;adjective:südlich;adverb:den Bach runter,auf dem absteigen Ast	fa=noun:جنوب
 slow	de=adjective:langsam,träge,dumm,ruhig	fa=adjective:آهسته
@@ -831,7 +831,7 @@ plane	de=adjective:eben;noun:Ebene,Hobel,Flugzeug,Maschine;verb:hobeln,gleiten	f
 push	de=verb:drücken,schieben,stoßen,drängen;noun:Stoß,Schubs,Druck	fa=verb:هل دادن;noun:هل,سوق
 singing	de=noun:Singen,Gesang	fa=noun:سماع
 north	de=noun:Norden,Nord;adjective:nördlich,nordwärts;adverb:nordwärts,nach Norden	fa=noun:شمال,اپاختر;adjective:شمالی
-tree	de=noun:Baum,Baam,Gras,Schuhspanner	fa=noun:دار,درخت
+tree	de=noun:Baum	fa=noun:درخت
 gift	de=noun:Geschenk,Gabe,Spende,Begabung;verb:schenken	fa=noun:هدیه,بخشش,کادو
 truck	de=noun:Laster,LKW,Lastwagen	fa=noun:کامیون
 bear	de=noun:Bär,Bärin,Baissier	fa=noun:خرس
@@ -883,7 +883,7 @@ nervous	de=adjective:nervös	fa=adjective:دستپاچه,عصبانی
 choose	de=verb:wählen,auswählen,entscheiden	fa=verb:برگزیدن,گزیدن
 decide	de=verb:entscheiden,beschließen,entschließen	fa=verb:تصمیم گرفتن
 mate	de=noun:Kollege,Maat,Kumpel,Gegenstück;verb:sich paaren	fa=noun:رفیق
-press	de=noun:Presse,Druckerpresse;verb:bügeln,drücken	fa=noun:قید;verb:فشردن
+press	de=noun:Presse;verb:bügeln,drücken	fa=noun:مطبوعات,پرس;verb:فشردن
 bother	de=verb:stören,nerven,Mühe machen;noun:Schwierigkeiten,Umstände;interjection:verdammt,Mist	fa=verb:آزار دادن,اذیت کردن,کرم ریختن;noun:دردسر
 foot	de=noun:Fuß,Pfote;verb:bezahlen	fa=noun:پا,پی,پایه,بنیاد
 blame	de=noun:Schuld;verb:beschuldigen,verantwortlich machen	fa=noun:تقصیر,سرزنش,ملامت;verb:سرزنش کردن
@@ -945,7 +945,7 @@ fired	de=adjective:gekündigt	fa=adjective:برکنار
 taste	de=noun:Geschmack,Schmecken;verb:kosten,probieren,schmecken	fa=noun:مزه,طعم,سلیقه;verb:چشیدن,مزه داشتن
 locked	de=adjective:abgeschlossen,abgesperrt,zugeschlossen	fa=adjective:قفل
 writing	de=noun:Schrift,Schreiben	fa=noun:نوشته,نویسندگی,نگارش
-prince	de=noun:König,Fürst,Prinz	fa=noun:بان,پرنس,امیر
+prince	de=noun:Prinz,Fürst	fa=noun:شاهزاده,پرنس
 form	de=noun:Form,Gestalt,Formular;verb:bilden,aufbauen,formen,sich bilden	fa=noun:شکل,عرض,هیئت;verb:شکل دادن,شکل گرفتن
 mention	de=noun:Erwähnung;verb:erwähnen	fa=noun:ذکر;verb:اشاریدن
 build	de=verb:bauen;noun:Bau,Körperbau	fa=verb:ساختن
@@ -970,14 +970,14 @@ study	de=verb:lernen,studieren;noun:Studium,Arbeitszimmer,Studie	fa=verb:درآ�
 burn	de=noun:Verbrennung,Brandwunde,Bach;verb:verbrennen,brennen	fa=noun:سوختن,آتشسوزی,دل سوختن;verb:سوختن
 reading	de=noun:Lesung,Rezitation,Gedichtlesung,Lesen	fa=noun:خوانی,خواندن
 crowd	de=noun:Haufen,Gedränge;verb:drängen	fa=noun:جمعیت,انبوه;verb:چپاندن
-roll	de=verb:rollen,aufrollen,wirbeln,laufen;noun:Rolle,Vorwärtsrolle,Überschlag,Walze	fa=verb:غلتیدن;noun:غلط
+roll	de=verb:rollen,aufrollen,wirbeln,laufen;noun:Rolle,Brötchen,Walze	fa=verb:غلتیدن;noun:رول,نان کوچک,غلتک
 double	de=adjective:doppelt,doppellagig,gefüllt;noun:Doppelte,Doppelgänger,Doppelter;verb:verdoppeln,doppeln,verzweifachen,sich verdoppeln	fa=adjective:دوبل,دوگانه
 spirit	de=noun:Geist,Stimmung,Schnaps	fa=noun:روح,روحیه,نفس
 danger	de=noun:Gefahr	fa=noun:خطر
 cost	de=verb:kosten;noun:Kosten,Verlust	fa=verb:ارزیدن;noun:هزینه,قیمت
 empty	de=adjective:leer,inhaltslos;verb:leeren,entleeren,ausleeren	fa=adjective:خالی,پوچ,تهی;verb:خالی کردن
 level	de=adjective:eben,konstant;noun:Wasserwaage,Niveau,Grad,Level;verb:ebnen,planieren,leveln	fa=adjective:مسطح;noun:درجه,سطح,مرحله
-memory	de=noun:Gedächtnis,Erinnerung,Speicher	fa=noun:برم,یاد,خاطره
+memory	de=noun:Gedächtnis,Erinnerung,Speicher	fa=noun:حافظه,خاطره,یاد
 acting	de=adjective:stellvertretend,amtierend,geschäftsführend;noun:Schauspielkunst	fa=noun:بازیگری
 interest	de=noun:Zinsen,Interesse;verb:interessieren	fa=noun:علاقه,بهره,مصلحت
 nose	de=noun:Nase,Schnauze,Nasenlänge	fa=noun:بینی,دماغ,پوز,پوزه
@@ -1192,7 +1192,7 @@ wash	de=verb:waschen,spülen,wegspülen,sich waschen;noun:Wäsche,Lavierung	fa=v
 program	de=noun:Programm;verb:programmieren,konditionieren	fa=noun:پروگرام
 heat	de=noun:Wärme,Wärmeenergie,Hitze,Schärfe;verb:heizen,erhitzen,heiß machen	fa=noun:گرما,داغی,گرمی;verb:تافتن,داغ کردن,داغیدن
 usual	de=adjective:gewöhnlich,üblich	fa=adjective:عادی,معمول
-ticket	de=noun:Karte,Ticket,Schein,Fahrkarte	fa=noun:نامزدنامه
+ticket	de=noun:Fahrkarte,Ticket,Karte,Strafzettel	fa=noun:بلیت,جریمه
 stolen	de=adjective:gestohlen	fa=adjective:دزدیده
 prefer	de=verb:bevorzugen,vorziehen,präferieren	fa=verb:ترجیح دادن,برگزیدن
 aware	de=adjective:wachsam,gewahr,bewusst	fa=adjective:آگاه
@@ -1266,7 +1266,7 @@ pig	de=noun:Schwein,Vielfraß,Fresssack,Dreckschwein	fa=noun:خوک,خوگ
 model	de=noun:Modell,Model;verb:modellieren,präsentieren	fa=noun:نمونه,پیکر
 finger	de=noun:Finger	fa=noun:انگشت,انگشد
 medicine	de=noun:Medizin,Medikament,Arznei	fa=noun:دارو,پزشکی,دوا,درمان
-flat	de=adjective:glatt,platt,schal,leer;adverb:eben,glatt,flach,total;noun:erniedrigter Ton,Erniedrigungszeichen,Ballerinas,Breitpinsel	fa=adjective:صاف,پنچر;noun:هامون
+flat	de=adjective:flach,platt,glatt;adverb:eben,glatt,flach,total;noun:Wohnung,Plattfuß	fa=adjective:صاف,مسطح,پنچر;noun:آپارتمان,پنچری
 easily	de=adverb:leicht	fa=adverb:به آسانی
 based	de=adjective:basiert,fundiert	fa=adjective:مستند,مبتنی
 screw	de=noun:Schraube,Wächter,Schrauben;verb:anziehen,schrauben,anschrauben,ficken	fa=noun:پیچ
@@ -1485,7 +1485,7 @@ rat	de=noun:Ratte,Ratz,Ratze,Verräter;verb:verraten	fa=noun:موش
 disease	de=noun:Krankheit,Infektionskrankheit	fa=noun:آزار,مریضی,مرض
 winner	de=noun:Gewinner,Sieger,Gewinnerin,Siegtor	fa=noun:برنده,پیروز
 council	de=noun:Rat	fa=noun:شورا,مجمع
-appointment	de=noun:Berufung,Ernennung,Termin	fa=noun:ملاقات,تعیین,انتصاب
+appointment	de=noun:Termin,Verabredung,Ernennung	fa=noun:قرار ملاقات,وقت,انتصاب
 crack	de=verb:einreißen,bersten,knallen,knacken;noun:Sprung,Riss,Spalt,Knall	fa=noun:ترک
 threat	de=noun:Drohung,Bedrohung	fa=noun:تهدید
 physical	de=adjective:physisch,materiell,stofflich,physikalisch	fa=adjective:فیزیکی
@@ -1582,7 +1582,7 @@ holiday	de=noun:Feiertag,gesetzlicher Feiertag,Urlaub;verb:reisen,eine Ferienrei
 motherfucker	de=noun:Mutterficker,Hurensohn	fa=noun:مادر جنده,مادر قحبه
 arrive	de=verb:ankommen,eintreffen,einlaufen,schaffen	fa=verb:رسیدن,آمدن,درآمدن
 decent	de=adjective:anständig,sittsam,anständig bekleidet	fa=adjective:پاکیزه
-tip	de=noun:Spitze,Halde,Trinkgeld,Tipp;verb:ein Trinkgeld geben	fa=noun:نوک,توک,انعام,بخشیش
+tip	de=noun:Trinkgeld,Tipp,Spitze;verb:ein Trinkgeld geben	fa=noun:انعام,نوک,راهنمایی
 fail	de=verb:scheitern,keinen Erfolg haben,ohne Erfolg bleiben,fehlschlagen	fa=verb:خراب شدن,تصورکردن,موفق نشدن
 bride	de=noun:Braut	fa=noun:عروس,دغد
 claim	de=noun:Anspruch,Rechtstitel,Behauptung;verb:beanspruchen,behaupten	fa=noun:دعوا,دعوی;verb:ادعا کردن
@@ -1598,7 +1598,7 @@ dragon	de=noun:Drache	fa=noun:اژدها,اژدر
 mostly	de=adverb:meistens,größtenteils,überwiegend	fa=adverb:غالبا,اغلب
 directly	de=adverb:gerade,direkt,unmittelbar	fa=adverb:صاف,رأسا
 surface	de=noun:Oberfläche,Fläche;verb:auftauchen,publik werden	fa=noun:سطح
-false	de=adjective:falsch,unwahr	fa=adjective:غلط
+false	de=adjective:falsch,unwahr	fa=adjective:نادرست,غلط,دروغین
 cast	de=verb:werfen,wegwerfen,gießen;noun:Besetzung,Ensemble,Cast,Gips	fa=verb:انداختن
 junior	de=adjective:jünger	fa=adjective:کهتر
 hunting	de=noun:Jagd,Aalen	fa=noun:شکار,صید,نخچیر
@@ -1742,7 +1742,7 @@ international	de=adjective:international,zwischenstaatlich	fa=adjective:بین�
 curse	de=noun:Fluch,Verdammnis,Verwünschung;verb:fluchen,verfluchen,verdammen,schimpfen	fa=noun:لعنت,نفرین,فحش;verb:لعنت کردن,نفرین کردن,فحش دادن
 id	de=noun:Es	fa=noun:نهاد
 estate	de=noun:Anwesen,Stand,Gut	fa=noun:ملک
-device	de=noun:Gerät,Einheit,Apparat,Instrument	fa=noun:آپارات
+device	de=noun:Gerät,Einheit,Apparat,Instrument	fa=noun:دستگاه,وسیله
 hug	de=noun:Umarmung;verb:sich umarmen,umarmen	fa=verb:بغل کردن,در آغوش گرفتن
 design	de=noun:Entwurf,Design,Muster,Absicht;verb:entwerfen,designen	fa=noun:صدد,طرح,کام;verb:طراحی کردن,طرازیدن
 movement	de=noun:Bewegung,Satz	fa=noun:سیر,جنبش,نهضت
@@ -1822,7 +1822,7 @@ agreement	de=noun:Vereinbarung,Zustimmung,Einigkeit,Vertrag	fa=noun:توافق,�
 ability	de=noun:Fähigkeit	fa=noun:توان,توانایی
 tiger	de=noun:Tiger,Tigerin,Tigermännchen	fa=noun:ببر
 culture	de=noun:Kultur	fa=noun:فرهنگ
-Saint	de=noun:Sankt	fa=noun:قطب
+Saint	de=noun:Sankt	fa=noun:قدیس
 saint	de=noun:Heiliger	fa=noun:مقدس,سن,قدیس
 task	de=noun:Aufgabe,Pflicht;verb:beauftragen	fa=noun:وظیفه,تکلیف
 solid	de=adjective:fest,massiv,kompakt,bündig;noun:Festkörper,Feststoff,Körper	fa=adjective:جامد,سخت,صلب;noun:جسم
@@ -2009,7 +2009,7 @@ tax	de=noun:Steuer;verb:belasten,strapazieren,besteuern	fa=noun:باژ
 insist	de=verb:beharren,auf etwas bestehen,insistieren	fa=verb:اصرار کردن,پافشاری کردن
 selfish	de=adjective:egoistisch,selbstsüchtig,egozentrisch	fa=adjective:خودخواه,خودپسند,برتن
 skull	de=noun:Schädel,Kranium,Totenkopf	fa=noun:جمجمه
-bat	de=noun:Fledermaus,Schläger;verb:schlagen	fa=noun:خفاش⁩⁩⁩,شب‌کور⁩⁩⁩,چوب
+bat	de=noun:Fledermaus,Schläger;verb:schlagen	fa=noun:خفاش,شب‌کور,چوب
 print	de=verb:drucken,ausdrucken;noun:Druckschrift,Schrift,Abdruck,Druck	fa=verb:چاپ کردن,چاپ زدن;noun:چاپ
 champion	de=noun:Beschützer,Fürsprecher,Vorkämpfer,Sieger;verb:eintreten für	fa=noun:قهرمان,مبارز,بهادر
 therapy	de=noun:Therapie	fa=noun:درمان,علاج
@@ -2154,7 +2154,7 @@ complex	de=adjective:kompliziert,komplex;noun:Komplex,Gewitterkomplex	fa=adjecti
 frozen	de=adjective:gefroren	fa=adjective:یخزده
 replace	de=verb:zurückstellen,ersetzen	fa=verb:جایگزین کردن
 prayer	de=noun:Gebet,Gottesdienst,Beter,Beterin	fa=noun:دعا,نماز,صلات
-skip	de=verb:hüpfen,springen,flippen,überschlagen;noun:Sprung,Hüpfer,Hopser,Fördergefäß	fa=verb:جا انداختن
+skip	de=verb:überspringen,auslassen,hüpfen;noun:Sprung,Hüpfer,Hopser,Fördergefäß	fa=verb:جا انداختن
 guilt	de=noun:Schuld,Schuldgefühl	fa=noun:تقصیر,گناه
 tune	de=noun:Melodie;verb:stimmen	fa=noun:آهنگ,لحن,نغمه;verb:کوک کردن
 conscience	de=noun:Gewissen	fa=noun:وجدان
@@ -2212,7 +2212,7 @@ produce	de=verb:herstellen,produzieren,vorlegen;noun:Produkt,Obst und Gemüse	fa
 annoying	de=adjective:ärgerlich,lästig	fa=adjective:مزاحم
 judgment	de=noun:Urteil,Urteilsvermögen,Beurteilung,Richterspruch	fa=noun:خرد
 laundry	de=noun:Waschen,Wäsche,Waschküche	fa=noun:رخت
-existence	de=noun:Sein,Existenz,Dasein	fa=noun:بود,زندگی,هستی
+existence	de=noun:Sein,Existenz,Dasein	fa=noun:وجود,هستی
 belly	de=noun:Bauch,Magen	fa=noun:شکم
 foster	de=verb:pflegen,nähren	fa=verb:پروردن
 actress	de=noun:Schauspielerin	fa=noun:آکتریس
@@ -2358,7 +2358,7 @@ alley	de=noun:Gasse	fa=noun:کوچه
 supper	de=noun:Abendessen,Nachtessen,Nachtimbiss;verb:abendessen	fa=noun:شام
 penis	de=noun:Teil,Schwanz,Gerät	fa=noun:نری,ذکر,قضیب
 Pole	de=noun:Pole,Polin	fa=noun:لهستانی
-pole	de=noun:Stab,Stange,Pol,Polstelle	fa=noun:قطب
+pole	de=noun:Pol,Stange,Mast	fa=noun:قطب,تیرک,میله
 scientist	de=noun:Wissenschaftler,Wissenschaftlerin,Wissenschafter	fa=noun:دانشمند
 fighter	de=noun:Kämpfer,Jäger	fa=noun:جنگنده
 blade	de=noun:Turbinenschaufel,Grashalm,Klinge,Blatt	fa=noun:تیغ,تیغه
@@ -3108,7 +3108,7 @@ flood	de=noun:Flut,Überschwemmung,Hochwasser;verb:überfluten,überschwemmen,ü
 mansion	de=noun:Villa,Anwesen,Herrenhaus	fa=noun:کاخ
 auction	de=noun:Auktion,Versteigerung;verb:versteigern	fa=noun:مزایده,حراج;verb:مزایده
 distracted	de=adjective:abgelenkt	fa=adjective:پریشان,گیج
-nigger	de=noun:Nigger,Neger,Bimbo	fa=noun:سیاه سوخته,غلام سیاه,کاکا سیاه
+nigger	de=noun:Nigger,Neger,Bimbo	fa=noun:سیاه‌پوست (توهین نژادی)
 cocktail	de=noun:Cocktail	fa=noun:کوکتل
 donkey	de=noun:Esel,Grauchen	fa=noun:خر,الاغ,حمار
 butler	de=noun:Butler	fa=noun:پیشخدمت
@@ -3451,7 +3451,7 @@ sketch	de=verb:skizzieren;noun:Skizze,Sketch	fa=verb:نقش بستن,رسم کر
 parliament	de=noun:Parlament,Eulenschwarm	fa=noun:مجلس,پارلمان
 behold	de=verb:sehen,schauen,ansehen	fa=verb:نگریستن
 topic	de=noun:Thema	fa=noun:موضوع,مطلب
-loop	de=noun:Schlinge,Schlaufe,Endlosschleife,Stromkreis	fa=noun:خم
+loop	de=noun:Schleife,Schlinge	fa=noun:حلقه
 blond	de=adjective:blond,blondhaarig,flachshaarig;noun:Blond,Blonder	fa=adjective:بور;noun:بور,بلوند
 salmon	de=noun:lachsfarben,lachsfarbig,lachsrot,Lachs;adjective:lachsfarben	fa=noun:ماهی آزاد,سالمون
 bizarre	de=adjective:komisch,seltsam,bizarr	fa=adjective:طرفه,عجیب و غریب
@@ -3510,7 +3510,7 @@ maker	de=noun:Hersteller,Macher,Fabrikant	fa=noun:خالق
 brake	de=noun:Bremse,Geckstock,Abkantbank,Schwenkbiegemaschine;verb:bremsen,brechen,bracken,brecheln	fa=noun:ترمز;verb:ترمز کردن
 photography	de=noun:Fotografie	fa=noun:عکاسی
 vengeance	de=noun:Rache,Vergeltung	fa=noun:انتقام
-vacuum	de=noun:Vakuum;verb:staubsaugen	fa=noun:خلاء
+vacuum	de=noun:Vakuum;verb:staubsaugen	fa=noun:خلأ,جاروبرقی
 endure	de=verb:ertragen,aushalten,dulden,von Bestand sein	fa=verb:دوام آوردن,تحمل کردن
 substance	de=noun:Substanz	fa=noun:ماده
 corrupt	de=adjective:korrupt;verb:verderben,korrumpieren	fa=adjective:تباه,فاسد
@@ -3716,7 +3716,7 @@ adopt	de=verb:übernehmen,annehmen,adoptieren	fa=verb:پذیرفتن
 consideration	de=noun:Erwägung,Überlegung,Rücksicht,Vergütung	fa=noun:جعاله
 loneliness	de=noun:Einsamkeit	fa=noun:تنهایی
 epic	de=noun:Epos;adjective:episch,außergewöhnlich	fa=adjective:حماسی
-frost	de=noun:Reif,Frost;verb:glasieren	fa=noun:هسر,یخبندان
+frost	de=noun:Reif,Frost;verb:glasieren	fa=noun:یخبندان,شبنم یخ‌زده
 registration	de=noun:Anmelden,Registrierung,Anmeldung	fa=noun:ثبت
 prophet	de=noun:Prophet,Prophetin,Weissager	fa=noun:پیامبر,رسول,نبی
 constitution	de=noun:Verfassung,Verfassen	fa=noun:قانون اساسی
@@ -3904,7 +3904,7 @@ obligation	de=noun:Pflicht,Verpflichtung	fa=noun:وظیفه,تعهد,التزا�
 reserved	de=adjective:reserviert	fa=adjective:کمحرف,تودار,رزروشده
 reflect	de=verb:spiegeln,reflektieren,zurückspiegeln,sich spiegeln	fa=verb:سنجیدن
 sleeve	de=noun:Ärmel,Hülse,Schallplattenhülle;verb:überziehen,eintüten,bekleiden	fa=noun:آستین
-fag	de=noun:Schwuchtel,Homo,Schwuler	fa=noun:کونی,ابی,بچه کونی
+fag	de=noun:Kippe,Schwuchtel	fa=noun:سیگار,همجنس‌گرا (توهین‌آمیز)
 confirmation	de=noun:Bestätigung,Firmung	fa=noun:تایید
 millionaire	de=noun:Millionär,Millionärin	fa=noun:میلیونر
 adoption	de=noun:Adoption	fa=noun:اتخاذ
@@ -4309,7 +4309,7 @@ ethics	de=noun:Ethik,Verhaltenskodex	fa=noun:ادب,اخلاق,فلسفه اخل
 devotion	de=noun:Zuneigung,Hingabe,Widmung,Ergebenheit	fa=noun:ارادت
 plumber	de=noun:Bleiarbeiter,Bleiarbeiterin,Klempner	fa=noun:لولهکش
 broom	de=noun:Besen,Baasa,Bäse,Ginster	fa=noun:جاروب,جارو
-curve	de=noun:Kurve,Linie,Kurven;verb:biegen,verbiegen	fa=noun:خم,پیچ,منحنی
+curve	de=noun:Kurve,Linie,Kurven;verb:biegen,verbiegen	fa=noun:منحنی,پیچ,خم
 informant	de=noun:Informant,Informantin	fa=noun:مخبر
 app	de=noun:App	fa=noun:اپلیکیشن
 blog	de=noun:Blog,Internetblog;verb:bloggen	fa=noun:بلاگ,وب نوشت
@@ -4853,7 +4853,7 @@ circulation	de=noun:Kreislauf,Umlauf,Zirkulation,Umlaufen	fa=noun:تیراژ
 socialist	de=adjective:sozialistisch;noun:Sozialist,Sozialistin	fa=adjective:سوسیالیستی;noun:سوسیالیست
 semen	de=noun:Samen,Sperma	fa=noun:منی,اسپرم
 harness	de=noun:Geschirr,Gurt,Pferdegeschirr,Harnisch;verb:vorspannen,aufzäumen,nutzbar machen	fa=noun:افسار;verb:کنترل کردن
-slate	de=noun:Dachschiefer,Dachschindel,Schieferplatte,Schiefertafel;adjective:schiefergrau;verb:bestimmen,vorsehen,ansetzen,verreissen	fa=noun:نامزدنامه,پلمه;adjective:پلمه
+slate	de=noun:Dachschiefer,Dachschindel,Schieferplatte,Schiefertafel;adjective:schiefergrau;verb:bestimmen,vorsehen,ansetzen,verreissen	fa=noun:لوح,سنگ لوح;adjective:پلمه
 necessity	de=noun:Not,Bedarf,Bedürfnis,Bedürftigkeit	fa=noun:نیاز,احتیاج,واجب
 orderly	de=adjective:ordentlich,geordnet;noun:Krankenpfleger,Pflegehelfer,Ordonnanzsoldat	fa=adjective:مرتب
 certainty	de=noun:Gewissheit	fa=noun:یقین
@@ -5445,7 +5445,7 @@ casualty	de=noun:Unfall,Unglück,Desaster,Notaufnahme	fa=noun:شهید
 proportion	de=noun:Teil,Proportion,Anteil	fa=noun:تناسب
 quantity	de=noun:Menge,Quantität,in Klammern	fa=noun:مقدار,قدر,تعداد
 weave	de=verb:weben;noun:Webart	fa=verb:بافتن
-gallows	de=noun:Galgen	fa=noun:دار,چوبه دار
+gallows	de=noun:Galgen	fa=noun:چوبه دار
 fraction	de=noun:Bruchteil,Bruch,Brotbrechen	fa=noun:کسر,برخ
 dusk	de=noun:Abenddämmerung;verb:dunkeln	fa=noun:شامگاه
 saliva	de=noun:Speichel	fa=noun:بزاق
@@ -5602,7 +5602,7 @@ enlightenment	de=noun:Aufklärung	fa=noun:روشنگری
 demise	de=noun:Verpachtung,Übertragung,Tod,Untergang	fa=noun:فوت
 fungus	de=noun:Pilz	fa=noun:قارچ
 barefoot	de=adjective:barfuß,barfüßig;adverb:barfuß,barfüßig	fa=adjective:پابرهنه;adverb:پابرهنه
-beak	de=noun:Schnabel	fa=noun:نوک,کلب,منقار
+beak	de=noun:Schnabel	fa=noun:منقار,نوک
 fanfare	de=noun:Fanfare	fa=noun:طمطراق
 intrude	de=verb:stören,eindringen,sich eindrängen	fa=verb:مداخله کردن
 deprived	de=adjective:arm,beraubt,benachteiligt	fa=adjective:محروم
@@ -6451,8 +6451,8 @@ calculation	de=noun:Berechnung,Kalkulation	fa=noun:محاسبه,تعداد
 companionship	de=noun:Kameradschaft	fa=noun:معاشرت,صحبت,اتفاق
 withholding	de=noun:Quellensteuer	fa=noun:دریغ
 contradiction	de=noun:Widerspruch,Gegensatz	fa=noun:خلاف
-VAT	de=noun:MwSt.	fa=noun:خم,دبه
-vat	de=noun:Wanne,Trog,Bottich	fa=noun:خم,خمره,خمبه
+VAT	de=noun:MwSt.,Mehrwertsteuer	fa=noun:مالیات بر ارزش افزوده
+vat	de=noun:Wanne,Trog,Bottich	fa=noun:خمره,خم
 nominee	de=noun:Kandidat,Nominierte	fa=noun:نامزد
 insolence	de=noun:Frechheit,Unverschämtheit,Dreistigkeit	fa=noun:اهانت,گستاخی
 wartime	de=noun:Kriegszeit	fa=noun:زمان جنگ
