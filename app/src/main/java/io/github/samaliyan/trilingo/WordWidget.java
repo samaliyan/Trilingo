@@ -33,14 +33,17 @@ public final class WordWidget extends AppWidgetProvider {
         e.apply();
     }
 
-    @Override public void onReceive(Context c, Intent it) {
-        String a = it.getAction();
-        int id = it.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
-        if (id == AppWidgetManager.INVALID_APPWIDGET_ID || a == null || !a.startsWith("io.github.samaliyan.trilingo.CARD_")) {
-            super.onReceive(c, it);
-            return;
-        }
+    /**
+     * A tap on Show, Again, Got it or Next. These arrive at {@link WordCardReceiver}, which is not exported: this
+     * provider must be exported (for the launcher's widget updates), and so could be sent a "Got it" by any app.
+     */
+    static void onCardAction(Context c, Intent it) {
+        String a = it == null ? null : it.getAction();
+        int id = it == null ? AppWidgetManager.INVALID_APPWIDGET_ID
+                : it.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID);
+        if (id == AppWidgetManager.INVALID_APPWIDGET_ID || a == null || !a.startsWith("io.github.samaliyan.trilingo.CARD_")) return;
         AppWidgetManager m = AppWidgetManager.getInstance(c);
+        if (m == null) return;
         SharedPreferences p = prefs(c);
         String key = p.getString(K_KEY + id, null);
         if (ACTION_SHOW.equals(a)) {
@@ -133,7 +136,7 @@ public final class WordWidget extends AppWidgetProvider {
     }
 
     private static PendingIntent action(Context c, String action, int id) {
-        Intent it = new Intent(c, WordWidget.class).setAction(action).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+        Intent it = new Intent(c, WordCardReceiver.class).setAction(action).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
         int code = id * 8 + (ACTION_SHOW.equals(action) ? 1 : ACTION_AGAIN.equals(action) ? 2 : ACTION_GOOD.equals(action) ? 3 : 4);
         return PendingIntent.getBroadcast(c, code, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }

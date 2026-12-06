@@ -49,18 +49,87 @@ final class FileStore {
         return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
     }
 
+    /** How many damaged copies of one file are kept ("name.bad-<time>"), the newest ones. */
+    static final int KEEP_DAMAGED = 3;
+    /** The folder (next to the data files) for damaged copies; left out of Android's backup (res/xml). */
+    static final String DAMAGED_DIR = "damaged";
+
+    /** The folder that holds the damaged copies of {@code file}. */
+    static File damagedDir(File file) {
+        File parent = file.getAbsoluteFile().getParentFile();
+        return parent == null ? null : new File(parent, DAMAGED_DIR);
+    }
+
     /**
-     * A file that could not be read is copied to "name.bad" before the app starts again without it, so the
-     * next save does not destroy what may still be recovered. An older copy is kept (the first damage).
+     * A file that could not be read is copied to "damaged/name.bad-<time>" before the app starts again without
+     * it, so the next save does not destroy what may still be recovered. The newest {@link #KEEP_DAMAGED} copies
+     * are kept (a second damage must not be lost because an older copy exists).
      */
     static void keepDamaged(File file) {
+        keepDamaged(file, System.currentTimeMillis());
+    }
+
+    static void keepDamaged(File file, long now) {
         if (file == null || !file.isFile()) return;
-        File bad = new File(file.getPath() + ".bad");
-        if (bad.exists()) return;
+        File dir = damagedDir(file);
+        if (dir == null || !dir.isDirectory() && !dir.mkdirs()) return;
+        String prefix = file.getName() + ".bad-";
         try {
+            File bad = new File(dir, prefix + now);
+            for (long t = now + 1; bad.exists(); t++) bad = new File(dir, prefix + t);
             Files.copy(file.toPath(), bad.toPath());
         } catch (IOException | RuntimeException ignored) {
             // nothing more can be done
         }
+        // older copies beyond the newest few go
+        File[] copies = dir.listFiles((d, n) -> n.startsWith(prefix) && stamp(n.substring(prefix.length())) >= 0);
+        if (copies == null || copies.length <= KEEP_DAMAGED) return;
+        java.util.Arrays.sort(copies, (a, b) -> Long.compare(stamp(b.getName().substring(prefix.length())),
+                stamp(a.getName().substring(prefix.length()))));
+        for (int i = KEEP_DAMAGED; i < copies.length; i++) {
+            //noinspection ResultOfMethodCallIgnored
+            copies[i].delete();
+        }
+    }
+
+    private static long stamp(String s) {
+        try {
+            return Long.parseLong(s);
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    // ------------------------------------------------------------------ failed saves
+
+    /** Files whose last save failed (a full storage): their newest changes exist only in memory. */
+    private static final java.util.Set<String> FAILED = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+    private static volatile boolean reported;
+
+    /**
+     * {@link #write}, remembering a failure until a later save of the same file works, so that the screen can
+     * tell the user once ({@link #takeSaveFailure}) instead of the changes being lost without a word.
+     */
+    static boolean save(File file, String text) {
+        boolean ok = write(file, text);
+        if (ok) {
+            FAILED.remove(file.getPath());
+        } else {
+            if (FAILED.add(file.getPath())) reported = false;
+            System.err.println("Trilingo: could not save " + file.getName());
+        }
+        return ok;
+    }
+
+    /** True when a data file could not be saved; for one message: true only once per failure. */
+    static boolean takeSaveFailure() {
+        if (FAILED.isEmpty() || reported) return false;
+        reported = true;
+        return true;
+    }
+
+    /** True while some data file could not be saved (the last try failed). */
+    static boolean saveFailing() {
+        return !FAILED.isEmpty();
     }
 }

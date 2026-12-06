@@ -17,7 +17,7 @@ final class Store {
     private static final String K_AUTO_UPD = "autoUpdate", K_LAST_UPD = "lastUpdateCheck";
     private static final String K_SCALE = "textScale", K_WIDGET_THEME = "widgetTheme", K_MEANING_FIRST = "meaningFirst";
     private static final String K_VOICE = "voiceLang", K_REVIEW_RECENT = "reviewRecent", K_SHOWN = "shownLangs";
-    static final float[] SCALES = {0.9f, 1f, 1.15f, 1.3f};
+    static final float[] SCALES = Backup.TEXT_SCALES;
     private static Notebook notebook;
     private static Course course;
     private static final String K_EXPLAIN = "grammarExplain", K_GRAMMAR_LANG = "grammarLang";
@@ -65,7 +65,8 @@ final class Store {
 
     /** Widget colours: {@link #THEME_SYSTEM} (as the phone), light or dark. */
     int widgetTheme() {
-        return p.getInt(K_WIDGET_THEME, THEME_SYSTEM);
+        int t = p.getInt(K_WIDGET_THEME, THEME_SYSTEM);
+        return Backup.settingOk(K_WIDGET_THEME, t) ? t : THEME_SYSTEM;
     }
 
     void setWidgetTheme(int t) {
@@ -150,7 +151,8 @@ final class Store {
 
     /** Order of the saved words ({@link Notebook#SORT_NEWEST} …). */
     int notebookSort() {
-        return p.getInt(K_SORT, Notebook.SORT_NEWEST);
+        int s = p.getInt(K_SORT, Notebook.SORT_NEWEST);
+        return Backup.settingOk(K_SORT, s) ? s : Notebook.SORT_NEWEST;
     }
 
     void setNotebookSort(int s) {
@@ -255,10 +257,8 @@ final class Store {
                     case 'b': ed.putBoolean(e.getKey(), Boolean.parseBoolean(x)); break;
                     case 'i': {
                         int n = Integer.parseInt(x);
-                        if ("reminder".equals(e.getKey())) {                 // minutes after midnight
-                            if (n < -1 || n >= 24 * 60) break;
-                        } else if (n < -1 || n > 100) break;                // all others are small choices
-                        ed.putInt(e.getKey(), n);
+                        // each number within what the app reads (a theme of 3 would break Settings)
+                        if (Backup.settingOk(e.getKey(), n)) ed.putInt(e.getKey(), n);
                         break;
                     }
                     case 's': ed.putString(e.getKey(), x); break;
@@ -280,7 +280,8 @@ final class Store {
     }
 
     int theme() {
-        return p.getInt(K_THEME, THEME_SYSTEM);
+        int t = p.getInt(K_THEME, THEME_SYSTEM);
+        return Backup.settingOk(K_THEME, t) ? t : THEME_SYSTEM;
     }
 
     void setTheme(int t) {

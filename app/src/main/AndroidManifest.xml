@@ -35,13 +35,16 @@
          Persian results are still shown right-to-left (see Ui.bidi). -->
     <application
         android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="false"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false"
-        tools:ignore="RtlEnabled">
+        tools:ignore="RtlEnabled"
+        tools:targetApi="31">
 
         <activity
             android:name=".MainActivity"
@@ -79,7 +82,9 @@
             android:exported="false" />
 
         <activity android:name=".NotebookActivity" android:exported="false" />
-        <activity android:name=".DictationActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden" />
+        <!-- turning the phone keeps the listening practice, the review and the practice running (as in Learn) -->
+        <activity android:name=".DictationActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
         <activity android:name=".OnboardingActivity" android:exported="false" />
         <!-- Share text → "Find new words" -->
         <activity
@@ -100,8 +105,10 @@
             android:launchMode="singleTask"
             android:taskAffinity="io.github.samaliyan.trilingo.bubble"
             android:theme="@style/BubbleTheme" />
-        <activity android:name=".ReviewActivity" android:exported="false" />
-        <activity android:name=".PracticeActivity" android:exported="false" />
+        <activity android:name=".ReviewActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+        <activity android:name=".PracticeActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
         <!-- turning the phone keeps a lesson running (it lives only on this screen) -->
         <activity android:name=".LearnActivity" android:exported="false" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
@@ -167,6 +174,9 @@
 
         <!-- The daily reminder of Learn. -->
         <receiver android:name=".Reminder" android:exported="false" />
+
+        <!-- The Word card's buttons (Show, Again, Got it): not exported, so only the widget itself can answer. -->
+        <receiver android:name=".WordCardReceiver" android:exported="false" />
 
         <!-- Word card: review saved words on the home screen. -->
         <receiver

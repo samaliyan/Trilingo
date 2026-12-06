@@ -64,7 +64,13 @@ public final class BubbleService extends Service {
         super.onCreate();
         ui = Ui.of(this);
         pos = getSharedPreferences("bubble", MODE_PRIVATE);
-        foreground();
+        try {
+            foreground();
+        } catch (RuntimeException e) {
+            // not allowed now (e.g. started from the background on a new Android): nothing to show
+            stopSelf();
+            return;
+        }
         if (!canDraw(this)) {
             stopSelf();
             return;
@@ -79,7 +85,35 @@ public final class BubbleService extends Service {
             stopSelf();
             return START_NOT_STICKY;
         }
+        // switched off, the permission taken away, or the bubble could not be shown: not started again
+        if (bubble == null || !canDraw(this) || !new Store(this).bubble()) {
+            stopSelf();
+            return START_NOT_STICKY;
+        }
         return START_STICKY;
+    }
+
+    /** Turning the phone (or folding it) changes the screen: the bubble is moved back onto it. */
+    @Override public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        if (bubble == null || bp == null) return;
+        showTarget(false);
+        clamp();
+        update();
+        bubble.post(() -> {                     // once more when the new size has surely arrived
+            if (bubble != null && bp != null) {
+                clamp();
+                update();
+            }
+        });
+    }
+
+    /** Keeps the bubble on the screen (it may be drawn beyond its edges). */
+    private void clamp() {
+        int screenW = getResources().getDisplayMetrics().widthPixels, screenH = getResources().getDisplayMetrics().heightPixels;
+        int size = bp.width;
+        bp.x = Math.max(0, Math.min(bp.x, screenW - size));
+        bp.y = Math.max(0, Math.min(bp.y, screenH - size));
     }
 
     @Override public void onDestroy() {
@@ -135,11 +169,13 @@ public final class BubbleService extends Service {
         bubble.setAlpha(0.9f);
         bp = params(size, size);
         int screenW = getResources().getDisplayMetrics().widthPixels, screenH = getResources().getDisplayMetrics().heightPixels;
-        bp.x = Math.min(pos.getInt("x", screenW - size - ui.dp(8)), screenW - size);
-        bp.y = Math.min(pos.getInt("y", screenH / 3), screenH - size);
+        bp.x = pos.getInt("x", screenW - size - ui.dp(8));
+        bp.y = pos.getInt("y", screenH / 3);
+        clamp();
         try {
             wm.addView(bubble, bp);
         } catch (RuntimeException e) {
+            bubble = null;
             stopSelf();
             return;
         }

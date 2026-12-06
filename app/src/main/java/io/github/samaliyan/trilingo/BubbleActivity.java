@@ -207,11 +207,20 @@ public final class BubbleActivity extends Activity {
         ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         try {
             ClipData clip = cm != null ? cm.getPrimaryClip() : null;
+            if (clip != null && sensitive(clip.getDescription())) return "";      // a password: not read in, not sent
             CharSequence cs = clip != null && clip.getItemCount() > 0 ? clip.getItemAt(0).coerceToText(this) : null;
             return cs == null ? "" : Text.clean(cs.toString());
         } catch (RuntimeException e) {
             return "";
         }
+    }
+
+    /** Copied text the copying app marked as sensitive (a password, a code; Android 13+ hides it too). */
+    private static boolean sensitive(android.content.ClipDescription d) {
+        if (d == null) return false;
+        android.os.PersistableBundle extras = d.getExtras();          // API 24
+        // ClipDescription.EXTRA_IS_SENSITIVE (API 33); password managers set the same key on older Android too
+        return extras != null && extras.getBoolean("android.content.extra.IS_SENSITIVE", false);
     }
 
     private void setText(String t) {
