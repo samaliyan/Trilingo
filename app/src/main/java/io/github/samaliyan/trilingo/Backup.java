@@ -12,7 +12,26 @@ final class Backup {
     static final String KIND = "trilingo-backup";
     static final int FORMAT = 1;
 
+    /** Text sizes inside the app ({@link Store#SCALES}); the setting "textScale" is an index into it. */
+    static final float[] TEXT_SCALES = {0.9f, 1f, 1.15f, 1.3f};
+
     private Backup() { }
+
+    /**
+     * True when {@code n} is a value the app can use for the number setting {@code key} (a backup that was
+     * edited or made by another version could hold "theme" = 3, and Settings would then fail on every open).
+     */
+    static boolean settingOk(String key, int n) {
+        if (key == null) return false;
+        switch (key) {
+            case "theme": case "widgetTheme": return n >= 0 && n <= 2;          // phone setting, light, dark
+            case "textScale": return n >= 0 && n < TEXT_SCALES.length;
+            case "service": return n == Services.GOOGLE || n == Services.MYMEMORY;
+            case "notebookSort": return n >= Notebook.SORT_NEWEST && n <= Notebook.SORT_DUE;
+            case "reminder": return n >= -1 && n < 24 * 60;                     // minutes after midnight, -1 off
+            default: return false;
+        }
+    }
 
     /** The file's text. {@code notebookJson} and {@code historyJson} are the apps' own JSON. */
     static String create(Map<String, String> settings, String notebookJson, String historyJson, long now, String version) {

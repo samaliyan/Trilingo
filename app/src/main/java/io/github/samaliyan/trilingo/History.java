@@ -163,6 +163,6 @@ final class History {
     /** Written to a temporary file first and then renamed, so a crash never leaves half a file. */
     private void save() {
         if (file == null) return;
-        FileStore.write(file, toJson());
+        FileStore.save(file, toJson());           // a failure is remembered and shown once
     }
 }

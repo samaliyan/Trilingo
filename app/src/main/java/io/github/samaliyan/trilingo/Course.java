@@ -511,7 +511,7 @@ final class Course {
 
     void save() {
         if (file == null) return;
-        FileStore.write(file, toJson());
+        FileStore.save(file, toJson());           // a failure is remembered and shown once
     }
 
     String toJson() {

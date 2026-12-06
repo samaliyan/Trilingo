@@ -596,4 +596,9 @@
     <string name="shown_translations_hint">Choose the languages you want to see as translations. A word in one of them still shows the others; the meaning is not changed.</string>
     <string name="shown_translations_all">English · German · Persian</string>
     <string name="shown_translations_none">Choose at least one language</string>
+    <plurals name="history_count">
+        <item quantity="one">%d word in the history</item>
+        <item quantity="other">%d words in the history</item>
+    </plurals>
+    <string name="save_failed">Could not save your words: the phone\'s storage may be full. Free some space; the app will try again.</string>
 </resources>

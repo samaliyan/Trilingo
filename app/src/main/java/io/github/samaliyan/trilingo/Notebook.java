@@ -77,9 +77,18 @@ final class Notebook {
         String n = Text.clean(to);
         int i = folders.indexOf(from);
         if (i < 0 || n.isEmpty() || n.equals(from)) return;
-        // to the name of another folder: the two become one
-        if (folders.contains(n)) folders.remove(i);
-        else folders.set(i, n);
+        // to the name of another folder (in any case, as addFolder sees it): the two become one, under the
+        // name typed now; only the case of this folder's own name changed ("work" → "Work"): renamed
+        int j = -1;
+        for (int k = 0; k < folders.size() && j < 0; k++) if (k != i && folders.get(k).equalsIgnoreCase(n)) j = k;
+        if (j >= 0) {
+            String other = folders.get(j);
+            folders.set(j, n);
+            folders.remove(i);
+            for (Card c : cards.values()) if (other.equals(c.folder)) c.folder = n;
+        } else {
+            folders.set(i, n);
+        }
         for (Card c : cards.values()) if (from.equals(c.folder)) c.folder = n;
         save();
     }
@@ -226,7 +235,8 @@ final class Notebook {
 
     /**
      * Adds a backup's words: missing words are added, a word both have keeps the one with more review
-     * progress, and is saved when either is. Returns the number of words added.
+     * progress, and is saved when either is. Returns the number of words that are saved now and were not
+     * before (the review progress of words that were only looked up is merged too, but not counted).
      */
     int merge(String json) {
         Notebook other = new Notebook(null);
@@ -238,7 +248,7 @@ final class Notebook {
             Card c = cards.get(o.key());
             if (c == null) {
                 cards.put(o.key(), o);
-                added++;
+                if (o.saved) added++;
                 continue;
             }
             if (o.reps > c.reps) {
@@ -248,6 +258,7 @@ final class Notebook {
                 c.lapses = o.lapses;
             }
             if (o.saved && !c.saved) {
+                added++;
                 c.saved = true;
                 c.folder = o.folder;
             }
@@ -506,7 +517,7 @@ final class Notebook {
 
     void save() {
         if (file == null) return;
-        FileStore.write(file, toJson());
+        FileStore.save(file, toJson());           // a failure is remembered and shown once
     }
 
     /** Everything as JSON (the file's format, also used in backups). */

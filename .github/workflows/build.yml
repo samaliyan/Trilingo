@@ -80,7 +80,36 @@ jobs:
             ${{ runner.temp }}/Trilingo.apk
             app/build/reports/lint-results-release.html
 
+      # Only main publishes: a manual run on another branch builds and checks, but never replaces "latest".
+      - name: Check the build number goes up
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The app updates only to a higher versionCode. It is run_number + 100, which starts again if this
+          # workflow is ever made anew: then publishing would offer nothing (or an older build) to the phones.
+          set +e
+          PREV_NOTES=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.body' 2>/dev/null)
+          STATUS=$?
+          set -e
+          if [ "$STATUS" -ne 0 ] || [ -z "$PREV_NOTES" ]; then
+            echo "No earlier release (or it could not be read): nothing to compare with."
+            exit 0
+          fi
+          PREV=$(printf '%s\n' "$PREV_NOTES" | tr -d '\r' | sed -n 's/^code=\([0-9][0-9]*\) *$/\1/p' | tail -n1)
+          if [ -z "$PREV" ]; then
+            echo "The latest release has no code= line: nothing to compare with."
+            exit 0
+          fi
+          echo "latest release: code=$PREV, this build: $BUILD_NUMBER (attempt $GITHUB_RUN_ATTEMPT)"
+          # a re-run of the same run keeps its number (the same build number is published again)
+          if [ "$BUILD_NUMBER" -lt "$PREV" ] || { [ "$BUILD_NUMBER" -eq "$PREV" ] && [ "${GITHUB_RUN_ATTEMPT:-1}" -le 1 ]; }; then
+            echo "::error::Build number $BUILD_NUMBER is not higher than the published code=$PREV. Raise the offset in 'export BUILD_NUMBER=' above it."
+            exit 1
+          fi
+
       - name: Publish GitHub release
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

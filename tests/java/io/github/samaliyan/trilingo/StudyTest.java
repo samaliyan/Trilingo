@@ -54,6 +54,7 @@ public final class StudyTest {
         review();
         backup();
         audit();
+        auditFixes();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -467,15 +468,19 @@ public final class StudyTest {
         java.nio.file.Files.write(nbFile.toPath(), "{\"cards\":[{\"l\":\"en\",\"w\":\"ap".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         Notebook broken = new Notebook(nbFile);
         eq(0, broken.count(null), "a damaged file starts empty");
-        ok(new File(dir, "notebook.json.bad").isFile(), "but is kept as notebook.json.bad");
+        File[] kept = damagedCopies(nbFile);
+        eq(1, kept.length, "but is kept as damaged/notebook.json.bad-<time>");
         broken.save(Lang.EN, "pear", "Birne", "", now);
-        ok(new String(java.nio.file.Files.readAllBytes(new File(dir, "notebook.json.bad").toPath()),
+        ok(new String(java.nio.file.Files.readAllBytes(kept[0].toPath()),
                 java.nio.charset.StandardCharsets.UTF_8).contains("\"ap"), "the damaged copy is not overwritten");
         ok(FileStore.write(nbFile, "{\"cards\":[]}"), "written");
         ok(!new File(dir, "notebook.json.tmp").exists(), "no temporary file left");
         File only = new File(dir, "history.json");
         java.nio.file.Files.write(new File(dir, "history.json.tmp").toPath(), "[]".getBytes(java.nio.charset.StandardCharsets.UTF_8));
         eq("[]", FileStore.read(only), "a save that was not renamed is still read");
+        File dmg = FileStore.damagedDir(nbFile);
+        if (dmg.listFiles() != null) for (File x : dmg.listFiles()) x.delete();
+        dmg.delete();
         for (File x : dir.listFiles()) x.delete();
         dir.delete();
 
@@ -504,5 +509,96 @@ public final class StudyTest {
         java.util.Set<Lang> enDe = java.util.EnumSet.of(Lang.EN, Lang.DE);
         eq(1, new Lookup("house", Lang.EN, rs2, "Google", 1).shownIn(enDe).size(), "English and German chosen: German for an English word");
         eq(2, haus.shownIn(null).size(), "no choice: all");
+    }
+
+    /** The damaged copies kept of {@code file} ("damaged/name.bad-<time>"). */
+    static File[] damagedCopies(File file) {
+        File[] fs = FileStore.damagedDir(file).listFiles((d, n) -> n.startsWith(file.getName() + ".bad-"));
+        return fs == null ? new File[0] : fs;
+    }
+
+    /** Findings of the second audit: backups, damaged files, failed saves, folders. */
+    static void auditFixes() throws IOException {
+        // a backup's numbers are taken only within what the app can show (theme 3 broke Settings)
+        ok(Backup.settingOk("theme", 2) && !Backup.settingOk("theme", 3) && !Backup.settingOk("theme", -1), "theme 0..2");
+        ok(Backup.settingOk("widgetTheme", 0) && !Backup.settingOk("widgetTheme", 3), "widget theme 0..2");
+        ok(Backup.settingOk("textScale", Backup.TEXT_SCALES.length - 1) && !Backup.settingOk("textScale", Backup.TEXT_SCALES.length),
+                "text size within the sizes");
+        ok(Backup.settingOk("service", Services.MYMEMORY) && !Backup.settingOk("service", 7), "a known service only");
+        ok(Backup.settingOk("notebookSort", Notebook.SORT_DUE) && !Backup.settingOk("notebookSort", Notebook.SORT_DUE + 1), "a known order");
+        ok(Backup.settingOk("reminder", -1) && Backup.settingOk("reminder", 23 * 60 + 59) && !Backup.settingOk("reminder", 24 * 60),
+                "reminder: off or a time of day");
+        ok(!Backup.settingOk("somethingElse", 1) && !Backup.settingOk(null, 1), "unknown numbers are not taken");
+
+        // every damage is kept (not only the first), the newest three
+        File dir = Files.createTempDirectory("damage").toFile();
+        File f = new File(dir, "history.json");
+        for (int i = 0; i < 5; i++) {
+            Files.write(f.toPath(), ("broken " + i).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            FileStore.keepDamaged(f, 1000 + i);
+        }
+        File[] kept = damagedCopies(f);
+        eq(FileStore.KEEP_DAMAGED, kept.length, "the newest three damaged copies are kept");
+        java.util.Set<String> names = new HashSet<>();
+        for (File k : kept) names.add(k.getName());
+        ok(names.contains("history.json.bad-1004") && names.contains("history.json.bad-1002") && !names.contains("history.json.bad-1001"),
+                "the newest ones: " + names);
+        Files.write(f.toPath(), "again".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        FileStore.keepDamaged(f, 1004);                  // the same moment twice: a copy of its own
+        eq(FileStore.KEEP_DAMAGED, damagedCopies(f).length, "still three");
+        ok(new File(FileStore.damagedDir(f), "history.json.bad-1005").isFile(), "the second damage of one moment is kept too");
+
+        // a save that fails (storage full, here: no folder) is remembered and told once, until a save works
+        while (FileStore.takeSaveFailure()) { /* earlier ones */ }
+        File nowhere = new File(new File(dir, "missing-folder"), "notebook.json");
+        Notebook nb = new Notebook(nowhere);
+        nb.save(Lang.EN, "pear", "Birne", "", 1);
+        ok(FileStore.saveFailing(), "the failed save is known");
+        ok(FileStore.takeSaveFailure(), "and told");
+        ok(!FileStore.takeSaveFailure(), "once");
+        ok(new File(dir, "missing-folder").mkdirs(), "space again");
+        nb.save(Lang.EN, "apple", "Apfel", "", 2);
+        ok(!FileStore.saveFailing(), "a save that works clears it");
+        ok(new Notebook(nowhere).isSaved(Lang.EN, "pear"), "and the earlier word is on the disk now");
+
+        // restoring counts saved words, not the review progress of words only looked up
+        Notebook from = new Notebook(null);
+        from.save(Lang.EN, "desk", "Tisch", "", 1);
+        from.answer(card("chair", "Stuhl"), Notebook.GOOD, 1);     // a recent word, reviewed: a card, not saved
+        from.answer(card("lamp", "Lampe"), Notebook.GOOD, 1);
+        from.save(Lang.EN, "lamp", "Lampe", "", 2);                 // saved there, only reviewed here
+        Notebook into = new Notebook(null);
+        into.answer(card("lamp", "Lampe"), Notebook.AGAIN, 1);
+        eq(2, into.merge(from.toJson()), "desk and lamp are saved words now; chair is not counted");
+        ok(into.get(Lang.EN, "chair") != null && !into.isSaved(Lang.EN, "chair"), "the recent word's progress still comes");
+
+        // renaming a folder: other case of another folder's name: one folder; a case change of itself: renamed
+        Notebook fo = new Notebook(null);
+        fo.addFolder("Work");
+        fo.addFolder("travel");
+        fo.save(Lang.EN, "desk", "Tisch", "Work", 1);
+        fo.save(Lang.EN, "train", "Zug", "travel", 1);
+        fo.renameFolder("Work", "Travel");
+        eq(Arrays.asList("Travel"), fo.folders(), "one folder, named as typed now");
+        eq(2, fo.count("Travel"), "the words of both");
+        fo.renameFolder("Travel", "TRAVEL");
+        eq(Arrays.asList("TRAVEL"), fo.folders(), "only the case changed: renamed");
+        eq(2, fo.count("TRAVEL"), "its words follow");
+        ok(!fo.addFolder("travel"), "addFolder still sees it in any case");
+
+        for (File x : FileStore.damagedDir(f).listFiles()) x.delete();
+        FileStore.damagedDir(f).delete();
+        for (File x : new File(dir, "missing-folder").listFiles()) x.delete();
+        for (File x : dir.listFiles()) x.delete();
+        dir.delete();
+    }
+
+    private static Notebook.Card card(String word, String back) {
+        Notebook.Card c = new Notebook.Card();
+        c.lang = Lang.EN;
+        c.word = word;
+        c.back = back;
+        c.folder = "";
+        return c;
     }
 }

@@ -38,6 +38,25 @@ and the [Free Dictionary API](https://dictionaryapi.dev); pictures from Wikimedi
 sentence checks by [LanguageTool](https://languagetool.org); text recognition by Google ML Kit; the offline dictionary from
 Wiktionary translation tables (CC BY-SA) via [wiktextract / kaikki.org](https://kaikki.org) — `tools/build_dict.py`. `tools/build_data.py` rebuilds `app/src/main/assets`.
 
+## Privacy
+
+No account, no analytics, no ads. Your saved words, history, course and settings stay on the phone (and in a
+backup file only when you make one). What leaves the phone, and to whom:
+
+- **Text you translate** — typed, shared or selected in another app, or copied and opened with the bubble —
+  goes to Google Translate (`translate.googleapis.com`), or to MyMemory (`api.mymemory.translated.net`) when
+  that service is chosen or Google does not answer. The bubble reads the clipboard only when you open it, and
+  never text the copying app marked as sensitive (e.g. a password).
+- **The word you look up**, for meanings, pictures and examples: Wiktionary and Wikipedia (`*.wiktionary.org`,
+  `*.wikipedia.org`, pictures from `commons.wikimedia.org`), the Free Dictionary API (`api.dictionaryapi.dev`),
+  Tatoeba (`api.tatoeba.org`), ARASAAC (`api.arasaac.org`, `static.arasaac.org`), and Pixabay (`pixabay.com`)
+  and Unsplash (`api.unsplash.com`) when the build has their keys.
+- **A sentence you check** in Check: LanguageTool (`api.languagetool.org`).
+- **Updates**: the latest release is read from GitHub (`api.github.com`, `github.com`) and downloaded only when
+  you agree.
+
+Voice search uses the phone's own speech recognition; text recognition (Scan text) runs on the phone (ML Kit).
+
 ## Install
 
 Download `Trilingo.apk` from the [latest release](https://github.com/samaliyan/Trilingo/releases/latest) and open it.

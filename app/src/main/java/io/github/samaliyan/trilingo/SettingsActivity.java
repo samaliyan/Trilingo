@@ -67,6 +67,12 @@ public final class SettingsActivity extends Activity {
             if (BubbleService.canDraw(this)) enableBubble();
         }
         build();
+        warnIfNotSaved();
+    }
+
+    /** Saved words, history or the course could not be written (storage full): said once, not lost silently. */
+    private void warnIfNotSaved() {
+        if (FileStore.takeSaveFailure()) Toast.makeText(this, R.string.save_failed, Toast.LENGTH_LONG).show();
     }
 
     // ------------------------------------------------------------------ quick-translate bubble
@@ -151,23 +157,31 @@ public final class SettingsActivity extends Activity {
                 Toast.makeText(this, R.string.backup_failed, Toast.LENGTH_LONG).show();
             }
         } else if (request == RESTORE) {
-            Backup.Contents b;
-            try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
-                if (in == null) throw new java.io.IOException("no stream");
-                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
-                byte[] buf = new byte[16384];
-                int n, total = 0;
-                while ((n = in.read(buf)) > 0) {
-                    total += n;
-                    if (total > 30 * 1024 * 1024) throw new java.io.IOException("too big");
-                    bo.write(buf, 0, n);
-                }
-                b = Backup.read(bo.toString("UTF-8"));
-            } catch (java.io.IOException | RuntimeException e) {
-                Toast.makeText(this, R.string.restore_not_backup, Toast.LENGTH_LONG).show();
-                return;
+            // a backup can be large: read and checked in the background, restored here after the question
+            final android.content.ContentResolver cr = getContentResolver();
+            Net.run(() -> readBackup(cr, uri), (b, error) -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (b == null) Toast.makeText(this, R.string.restore_not_backup, Toast.LENGTH_LONG).show();
+                else confirmRestore(b);
+            });
+        }
+    }
+
+    /** Reads and checks a backup file (not on the main thread); throws when it is not one or too big. */
+    private static Backup.Contents readBackup(android.content.ContentResolver cr, Uri uri) throws java.io.IOException {
+        try (java.io.InputStream in = cr.openInputStream(uri)) {
+            if (in == null) throw new java.io.IOException("no stream");
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[16384];
+            int n, total = 0;
+            while ((n = in.read(buf)) > 0) {
+                total += n;
+                if (total > 30 * 1024 * 1024) throw new java.io.IOException("too big");
+                bo.write(buf, 0, n);
             }
-            confirmRestore(b);
+            return Backup.read(bo.toString("UTF-8"));
+        } catch (OutOfMemoryError e) {
+            throw new java.io.IOException("too big for memory");
         }
     }
 
@@ -178,11 +192,12 @@ public final class SettingsActivity extends Activity {
                 .setTitle(R.string.restore)
                 .setMessage(getString(R.string.restore_confirm, when, b.savedWords, recent))
                 .setPositiveButton(R.string.restore_short, (d, w) -> {
-                    int added = Store.notebook(this).merge(b.notebookJson);
-                    Store.history(this).merge(b.history);
                     int theme = store.theme(), scale = store.textScale();
+                    store.importSettings(b.settings);   // first: the history below follows the choice in effect
+                    int added = Store.notebook(this).merge(b.notebookJson);
+                    if (store.saveHistory()) Store.history(this).merge(b.history);
                     if (b.courseJson != null) Store.course(this).merge(b.courseJson);
-                    store.importSettings(b.settings);
+                    warnIfNotSaved();
                     Reminder.schedule(this);            // a reminder time from the backup is set at once
                     WidgetProvider.updateAll(this);
                     Toast.makeText(this, getResources().getQuantityString(R.plurals.restored_n, added, added), Toast.LENGTH_LONG).show();
@@ -235,7 +250,7 @@ public final class SettingsActivity extends Activity {
             WidgetProvider.updateAll(this);
         });
         int n = Store.history(this).items().size();
-        item(getString(R.string.clear_history), getResources().getQuantityString(R.plurals.words_saved, n, n), v -> {
+        item(getString(R.string.clear_history), getResources().getQuantityString(R.plurals.history_count, n, n), v -> {
             if (Store.history(this).items().isEmpty()) {
                 Toast.makeText(this, R.string.history_empty, Toast.LENGTH_SHORT).show();
                 return;
@@ -281,7 +296,7 @@ public final class SettingsActivity extends Activity {
 
         section(R.string.section_about);
         item(getString(R.string.show_intro), getString(R.string.show_intro_hint), v -> startActivity(new Intent(this, OnboardingActivity.class)));
-        item(getString(R.string.data_sources), getString(R.string.data_sources_value), v -> { });
+        item(getString(R.string.data_sources), getString(R.string.data_sources_value), null);     // information only
         item(getString(R.string.source_code), Updater.REPO_URL.replace("https://", ""), v -> {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Updater.REPO_URL)));
@@ -356,8 +371,10 @@ public final class SettingsActivity extends Activity {
         row.setPadding(ui.dp(24), ui.dp(12), ui.dp(24), ui.dp(12));
         row.setMinimumHeight(ui.dp(64));
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setBackground(ui.ripple(null, 0));
-        row.setOnClickListener(click);
+        if (click != null) {                    // a row without an action shows no touch feedback
+            row.setBackground(ui.ripple(null, 0));
+            row.setOnClickListener(click);
+        }
         TextView t = ui.text(16, ui.text, Ui.REGULAR);
         t.setText(title);
         TextView s = ui.text(13, ui.sub, Ui.REGULAR);

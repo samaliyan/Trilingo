@@ -66,20 +66,71 @@ final class Updater {
     private static volatile boolean downloading, cancelled;
     /** The Updater of the screen on view (the last one made and not yet closed). */
     private static volatile Updater current;
+    /**
+     * The Updater whose screen started the running download (or took it over when that screen was turned). Its
+     * screen may still be open under another one that was closed meanwhile (Settings over the main screen):
+     * the download then still ends there, and only leaving this screen stops it.
+     */
+    private static volatile Updater downloader;
+    /** The old downloaded APK is looked at once per process (see {@link #cleanCache}). */
+    private static volatile boolean cacheChecked;
     private BroadcastReceiver receiver;
     private volatile int sessionId = -1;
     private volatile String token;
+    /** The APK handed to the installer (offered again by the next screen if its question could not be shown). */
+    private volatile File installing;
 
     Updater(Activity a, Ui ui) {
         act = a;
         this.ui = ui;
         current = this;
+        if (downloading && downloader == null) downloader = this;      // the turned screen goes on with it
+        if (!cacheChecked) {
+            cacheChecked = true;
+            new Thread(this::cleanCache, "update-clean").start();
+        }
         File ready = readyApk;
         if (ready != null) {
             readyApk = null;
             if (ready.isFile()) a.getWindow().getDecorView().post(() -> {
                 if (!a.isFinishing() && !a.isDestroyed()) install(ready);
             });
+        }
+    }
+
+    /** A screen of this Updater that is still open. */
+    private boolean alive() {
+        return !act.isFinishing() && !act.isDestroyed();
+    }
+
+    /** The open screen that should finish the download: the one on view, else the one that started it. */
+    private static Updater target() {
+        Updater u = current;
+        if (u != null && u.alive()) return u;
+        u = downloader;
+        return u != null && u.alive() ? u : null;
+    }
+
+    /**
+     * Deletes what an earlier update left in the cache: an unfinished download, and the downloaded APK once it
+     * is installed (the version on the phone is the same or newer). Runs in the background.
+     */
+    private void cleanCache() {
+        try {
+            File dir = new File(act.getCacheDir(), "update");
+            if (downloading || readyApk != null || !dir.isDirectory()) return;
+            File tmp = new File(dir, "download.tmp"), apk = new File(dir, "Trilingo.apk");
+            //noinspection ResultOfMethodCallIgnored
+            tmp.delete();
+            if (!apk.isFile()) return;
+            PackageInfo pi = act.getPackageManager().getPackageArchiveInfo(apk.getAbsolutePath(), 0);
+            int code = pi == null ? 0 : Build.VERSION.SDK_INT >= 28 ? (int) pi.getLongVersionCode() : versionCodeOld(pi);
+            if (code <= versionCode() && !downloading && readyApk == null) {
+                //noinspection ResultOfMethodCallIgnored
+                apk.delete();
+            }
+        } catch (RuntimeException ignored) {
+            // tried again at the next start
         }
     }
 
@@ -140,8 +191,9 @@ final class Updater {
                 int code = Integer.parseInt(m.group(1));
                 final String notes = CODE.matcher(body).replaceAll("").trim();
                 final String ver = version;
-                new Store(act).setLastUpdateCheck(System.currentTimeMillis());
                 ui(() -> {
+                    // remembered only when the answer reached an open screen (one turned meanwhile asks again)
+                    new Store(act).setLastUpdateCheck(System.currentTimeMillis());
                     if (code > versionCode()) offer(ver, code, notes);
                     else if (!silent) Toast.makeText(act, R.string.up_to_date, Toast.LENGTH_SHORT).show();
                 });
@@ -201,6 +253,7 @@ final class Updater {
         if (downloading) return;
         downloading = true;
         cancelled = false;
+        downloader = this;
 
         LinearLayout box = new LinearLayout(act);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -272,8 +325,9 @@ final class Updater {
                 readyApk = apk;
                 Net.MAIN.post(() -> {
                     dismiss(dlg);
-                    Updater u = current;
-                    if (u != null && readyApk == apk && !u.act.isFinishing() && !u.act.isDestroyed()) {
+                    downloader = null;
+                    Updater u = target();
+                    if (u != null && readyApk == apk) {
                         readyApk = null;
                         u.install(apk);
                     }
@@ -284,8 +338,9 @@ final class Updater {
                 final boolean byUser = cancelled;
                 Net.MAIN.post(() -> {
                     dismiss(dlg);
-                    Updater u = current;
-                    if (!byUser && u != null && !u.act.isFinishing() && !u.act.isDestroyed())
+                    Updater u = target();
+                    downloader = null;
+                    if (!byUser && u != null)
                         Toast.makeText(u.act, R.string.download_failed, Toast.LENGTH_LONG).show();
                 });
             } finally {
@@ -298,6 +353,7 @@ final class Updater {
 
     @SuppressLint("InlinedApi")
     private void install(final File apk) {
+        installing = apk;
         new Thread(() -> {
             try {
                 registerReceiver();
@@ -343,6 +399,11 @@ final class Updater {
                         || !token.equals(it.getStringExtra("token"))) return;
                 int st = it.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
                 if (st == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+                    // Android may not let a screen be opened while the app is in the background: then the next
+                    // screen of the app made asks again (the question shown now ends with an answer below)
+                    Updater u = current;
+                    File apk = installing;
+                    if (apk != null && (u == null || !u.alive() || !u.act.hasWindowFocus())) readyApk = apk;
                     Intent confirm = confirmIntent(it);
                     if (confirm != null) {
                         confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -359,6 +420,7 @@ final class Updater {
                 } else if (st != PackageInstaller.STATUS_SUCCESS && st != PackageInstaller.STATUS_FAILURE_ABORTED) {
                     Toast.makeText(app, R.string.install_failed, Toast.LENGTH_LONG).show();
                 }
+                if (readyApk != null && readyApk.equals(installing)) readyApk = null;     // answered: not asked again
                 unregister();
             }
         };
@@ -381,13 +443,17 @@ final class Updater {
         receiver = null;
     }
 
-    /** Called when the screen closes: stops a running download. A started installation still finishes. */
+    /**
+     * Called when the screen closes: leaving the screen that started a download stops it (another screen
+     * closing, or this one being turned, does not). A started installation still finishes.
+     */
     void destroy() {
         // turning the phone makes the screen anew: the download goes on and the new screen installs it;
         // leaving the screen stops it
-        if (current == this) {
+        if (current == this) current = null;
+        if (downloader == this) {
             if (act.isFinishing()) cancelled = true;
-            current = null;
+            else downloader = null;                 // turned: the screen made anew takes the download over
         }
     }
 
@@ -407,6 +473,7 @@ final class Updater {
             c.setConnectTimeout(timeoutMs);
             c.setReadTimeout(timeoutMs);
             c.setInstanceFollowRedirects(false);
+            c.setUseCaches(false);                  // always the latest release, never an answer from the HTTP cache
             c.setRequestProperty("User-Agent", "Trilingo-updater");
             c.setRequestProperty("Accept", "application/vnd.github+json, application/octet-stream, */*");
             int st = c.getResponseCode();

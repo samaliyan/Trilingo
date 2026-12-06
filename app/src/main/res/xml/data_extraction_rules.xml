@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: cloud backup and transfer to a new phone. The same list as backup_rules.xml. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="bubble.xml" />
+        <exclude domain="sharedpref" path="word_card.xml" />
+        <exclude domain="file" path="notebook.json.tmp" />
+        <exclude domain="file" path="history.json.tmp" />
+        <exclude domain="file" path="course.json.tmp" />
+        <exclude domain="file" path="notebook.json.bad" />
+        <exclude domain="file" path="history.json.bad" />
+        <exclude domain="file" path="course.json.bad" />
+        <exclude domain="file" path="damaged" />
+        <exclude domain="root" path="cache/update" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="bubble.xml" />
+        <exclude domain="sharedpref" path="word_card.xml" />
+        <exclude domain="file" path="notebook.json.tmp" />
+        <exclude domain="file" path="history.json.tmp" />
+        <exclude domain="file" path="course.json.tmp" />
+        <exclude domain="file" path="notebook.json.bad" />
+        <exclude domain="file" path="history.json.bad" />
+        <exclude domain="file" path="course.json.bad" />
+        <exclude domain="file" path="damaged" />
+        <exclude domain="root" path="cache/update" />
+    </device-transfer>
+</data-extraction-rules>
