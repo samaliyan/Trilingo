@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.23 — 2026-12-06
+
+- **liblingsplaz** gets "Did you mean Lieblingsplatz" also when the translation service guessed the word itself, and the meaning section shows the meaning of the word meant instead of "No dictionary entry".
+- **An activity made of two words** (*Couchsurfen*) no longer shows the picture of its last part (a wave for *Surfen*).
+
 ## 1.22 — 2026-12-06
 
 - **A long word with two typos is corrected**: *liblingsplaz* now offers "Did you mean Lieblingsplatz" (with its meaning and picture); before, only one-letter typos were corrected.

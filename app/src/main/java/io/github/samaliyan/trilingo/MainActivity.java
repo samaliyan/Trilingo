@@ -582,8 +582,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 if (!res.hasSuggestion() && !echoes(res) && fix != null) res = res.withSuggestion(fix.word);
                 if (!res.hasSuggestion() && umlautHint != null) res = res.withSuggestion(umlautHint);
                 // a long word with two typos (liblingsplaz): the word meant, offered as "Did you mean"
-                if (!res.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")
-                        && (echoes(res) || untranslated(res))) {
+                // (also when the service guessed a translation: it reads through typos, the dictionaries do not)
+                if (!res.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
                     String far = Lexicon.longFix(query, f);
                     if (far != null) res = res.withSuggestion(far);
                 }

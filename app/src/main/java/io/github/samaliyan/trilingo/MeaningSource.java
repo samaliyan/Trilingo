@@ -135,6 +135,15 @@ final class MeaningSource {
                     }
                 }
             }
+            // a typo with "Did you mean" (liblingsplaz): the meaning of the word meant
+            if (m.isEmpty() && l.hasSuggestion() && !l.suggestion.equalsIgnoreCase(w)) {
+                Meaning x = own(l.source, l.suggestion, net, german, enWords, err);
+                if (!x.isEmpty()) {
+                    x.note = Meaning.NOTE_BASE;
+                    x.noteWord = l.suggestion;
+                    m = keepPicture(m, x);
+                }
+            }
             if (m.isEmpty() && Resolver.NUMBER.equals(l.service)) number(m, l);
             // Wikipedia explains names and things (Berlin, EU, Kühlschrank), not phrases (how are you)
             if (m.isEmpty() && !Resolver.NUMBER.equals(l.service) && (!w.contains(" ") || Character.isUpperCase(w.charAt(0)))
@@ -422,6 +431,8 @@ final class MeaningSource {
         // word the Wikipedia article above is more often the meaning meant — Bank as a bank, not a bench)
         if (m.image.isEmpty() && de != null && l.source != Lang.DE) take(m, germanPage(de, net), "");
         if (!m.image.isEmpty()) return;
+        // an activity (Couchsurfen: …Surfen): the last part's picture shows another thing (a wave)
+        if (split != null && isGermanInfinitive(split.parts.get(split.parts.size() - 1).base.toLowerCase(Locale.ROOT))) split = null;
         if (split != null) {
             String last = split.parts.get(split.parts.size() - 1).base;
             take(m, germanPage(last, net), last);
