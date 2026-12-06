@@ -151,6 +151,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (saved != null) {
             forced = Lang.of(saved.getString("forced"));
             forcedOnce = saved.getBoolean("forcedOnce");
+            // turned while the speech recognizer or the microphone question was open: its answer still counts
+            voiceLang = Lang.of(saved.getString("voiceLang"));
+            voice.setWaitingForPermission(saved.getBoolean("voicePermission", false));
         }
 
         boolean hasText = incomingText(getIntent()) != null;
@@ -239,6 +242,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (forced != null) out.putString("forced", forced.code);
         out.putBoolean("forcedOnce", forcedOnce);
         out.putBoolean("afterIntro", afterIntro);
+        if (voiceLang != null) out.putString("voiceLang", voiceLang.code);
+        out.putBoolean("voicePermission", voice.waitingForPermission());
     }
 
     @Override protected void onStop() {
@@ -258,13 +263,25 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     // ------------------------------------------------------------------ intents
 
+    /**
+     * True when the intent came from the app itself: it names this screen, which is not exported (only the
+     * app may open it). Other apps reach the screen only through its public alias (.Launcher: the launcher
+     * icon, Share, the text menu, OPEN); from there the app's own extras and actions are ignored — another
+     * app must not make it look up text (sent to the translation service, kept in the history) or start
+     * the microphone.
+     */
+    static boolean fromApp(Intent it) {
+        ComponentName c = it == null ? null : it.getComponent();
+        return c != null && MainActivity.class.getName().equals(c.getClassName());
+    }
+
     /** Text handed to the app: selected text ("Trilingo" in the text menu), shared text, or a widget row. */
     private static String incomingText(Intent it) {
         if (it == null) return null;
         CharSequence cs = null;
         if (Intent.ACTION_PROCESS_TEXT.equals(it.getAction())) cs = it.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT);
         else if (Intent.ACTION_SEND.equals(it.getAction())) cs = it.getCharSequenceExtra(Intent.EXTRA_TEXT);
-        else if (it.hasExtra(EXTRA_TEXT)) cs = it.getStringExtra(EXTRA_TEXT);
+        else if (fromApp(it) && it.hasExtra(EXTRA_TEXT)) cs = it.getStringExtra(EXTRA_TEXT);
         if (cs == null) return null;
         String t = Text.clean(cs.toString());
         return t.isEmpty() ? null : t;
@@ -274,12 +291,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         String text = incomingText(it);
         if (text != null) {
             // a word of a known language (a saved word, a word of a text): looked up as that language
-            Lang l = it.hasExtra(EXTRA_LANG) ? Lang.of(it.getStringExtra(EXTRA_LANG)) : null;
+            Lang l = fromApp(it) && it.hasExtra(EXTRA_LANG) ? Lang.of(it.getStringExtra(EXTRA_LANG)) : null;
             if (l != null) forceOnce(l);
             setInput(text);
             lookup(true);
             hideKeyboard();
-        } else if (it != null && ACTION_VOICE.equals(it.getAction())) {
+        } else if (it != null && ACTION_VOICE.equals(it.getAction()) && fromApp(it)) {
             wantKeyboard = false;
             setInput("");
             voiceSearch();
@@ -320,7 +337,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         input.setHint(R.string.input_hint);
         input.setHintTextColor(ui.sub);
         input.setTextColor(ui.text);
-        input.setTextSize(18);
+        input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 18 * ui.scale);     // the "Text size" setting too
         input.setTypeface(Ui.REGULAR);
         input.setPadding(ui.dp(10), ui.dp(12), ui.dp(6), ui.dp(12));
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
@@ -582,11 +599,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             // already typed on (or the screen closed) meanwhile: this answer would be thrown away
             if (g != generation) return;
             final Lang source = f != null ? f : prep.source != null ? prep.source : Lexicon.guessLatin(query);
+            // typed on meanwhile (or the screen closed): the requests of this lookup are given up, so they do
+            // not hold the threads the newer lookup needs
+            final java.util.function.BooleanSupplier wanted = () -> g == generation;
             Lookup res = null;
             Engine.Failure fail = null;
             boolean corrected = false;                       // the service's word was replaced by a corrected one
             try {
-                res = engine.translate(query, source, service, System.currentTimeMillis());
+                res = engine.translate(query, source, service, System.currentTimeMillis(), wanted);
                 // An English phrasal verb opens with its first (most common) meaning from the built-in list:
                 // "put on" as wear (پوشیدن · tragen), not the service's word-for-word قرار دادن. The others are
                 // a tap away under "Which meaning?".
@@ -627,7 +647,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                         || f == null && fixLang != null && fixLang != res.source);
                 if (res.hasSuggestion() && (echoes(res) || sureFix)) {
                     try {
-                        Lookup fixed = engine.translate(res.suggestion, f != null ? f : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis());
+                        Lookup fixed = engine.translate(res.suggestion, f != null ? f : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis(), wanted);
                         res = fixed;
                         corrected = true;
                     } catch (Engine.Failure ignored) {
@@ -641,6 +661,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 res = null;
                 fail = new Engine.Failure(false, e);
             }
+            // given up for a newer lookup: nothing to show (and no failure)
+            if (g != generation || (fail != null && fail.cancelled)) return;
             // Without an answer (no internet) a misspelt word is not lost: the built-in dictionary's entry
             // for the closest word, shown as "Showing results for".
             Lookup nearOffline = null;
@@ -679,7 +701,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                     shownFor = Text.key(q);
                     scheduleSave(shownNow, now);
                 } else {
-                    boolean offlineNow = (x != null && x.offline) || !online();
+                    // no connection, or a network without working internet (a sign-in page, no answer)
+                    boolean offlineNow = (x != null && x.offline) || !online()
+                            || (x != null && x.unreachable && !validated());
                     showMessage(getString(offlineNow ? R.string.error_offline : R.string.error_service),
                             getString(offlineNow ? R.string.error_offline_hint : R.string.error_service_hint), true);
                 }
@@ -1897,11 +1921,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         Runnable remove = () -> {
             int index = history.items().indexOf(l);
             history.remove(l);
-            nb.forgetRecent(l.source, l.query);
+            // the review progress of the word goes with it, and comes back with Undo
+            Notebook.Card card = nb.takeRecent(l.source, l.query);
             WidgetProvider.updateAll(this);
             collapse(swipe);
             showUndo(getString(R.string.removed_word, l.query), () -> {
                 history.restore(l, index);
+                nb.putBack(card);
                 WidgetProvider.updateAll(this);
                 if (Text.clean(input.getText().toString()).isEmpty()) showRecent();
             });
@@ -2061,15 +2087,37 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 .show();
     }
 
-    /** True when the phone has a network that reaches the internet. */
+    /**
+     * True when the phone has a network that may reach the internet. Requests are still tried on a network
+     * Android has not validated (its check can be blocked where the services answer, e.g. behind some VPNs);
+     * {@link #validated} only decides how a failure is explained.
+     */
     private boolean online() {
+        return network() != NET_NONE;
+    }
+
+    /**
+     * True when Android found working internet on the network (not a hotel or train sign-in page, not a
+     * network without a way out). Unknown counts as validated: "no internet" is not claimed without reason.
+     */
+    private boolean validated() {
+        int n = network();
+        return n == NET_VALIDATED || n == NET_UNKNOWN;
+    }
+
+    private static final int NET_UNKNOWN = -1, NET_NONE = 0, NET_UNVALIDATED = 1, NET_VALIDATED = 2;
+
+    /** What the active network offers: none, internet not (yet) validated, validated internet, or unknown. */
+    private int network() {
         try {
             ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-            Network n = cm != null ? cm.getActiveNetwork() : null;
+            if (cm == null) return NET_UNKNOWN;
+            Network n = cm.getActiveNetwork();
             NetworkCapabilities nc = n != null ? cm.getNetworkCapabilities(n) : null;
-            return nc != null && nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+            if (nc == null || !nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) return NET_NONE;
+            return nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) ? NET_VALIDATED : NET_UNVALIDATED;
         } catch (RuntimeException e) {
-            return true;      // unknown: do not claim "no internet"
+            return NET_UNKNOWN;      // unknown: do not claim "no internet"
         }
     }
 

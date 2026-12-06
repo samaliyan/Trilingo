@@ -50,12 +50,13 @@ final class History {
                 break;
             }
         }
-        // Typing "hous" then "house": the unfinished word is replaced, not kept as its own entry.
+        // Typing "hous" then "house": the unfinished word is replaced, not kept as its own entry. Only when
+        // the new text goes on from the earlier one: "Haus" tapped right after "Hausaufgabe" is a word of
+        // its own, and Hausaufgabe stays.
         if (!items.isEmpty()) {
             Lookup top = items.get(0);
             String a = Text.key(top.query), b = Text.key(l.query);
-            if (l.time - top.time >= 0 && l.time - top.time < MERGE_MS && !a.equals(b)
-                    && (b.startsWith(a) || a.startsWith(b))) items.remove(0);
+            if (l.time - top.time >= 0 && l.time - top.time < MERGE_MS && !a.equals(b) && b.startsWith(a)) items.remove(0);
         }
         items.add(0, l);
         while (items.size() > MAX) items.remove(items.size() - 1);

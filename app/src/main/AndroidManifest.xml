@@ -46,10 +46,20 @@
         tools:ignore="RtlEnabled"
         tools:targetApi="31">
 
+        <!-- The main screen. Not exported: only the app itself (its other screens, widgets, tile, bubble,
+             notifications) may open it by name, with a word to look up or the microphone (EXTRA_TEXT,
+             EXTRA_LANG, ACTION_VOICE). Other apps reach it only through .Launcher below. -->
         <activity
             android:name=".MainActivity"
-            android:exported="true"
-            android:launchMode="singleTop">
+            android:exported="false"
+            android:launchMode="singleTop" />
+        <!-- The public entry to the main screen: the launcher icon, Share text, the text menu, and the OPEN
+             action (a clean field). MainActivity sees it came this way (getComponent) and ignores the app's
+             own extras. Keep this name: launchers keep home-screen icons by it (tests/ui/run.sh starts it). -->
+        <activity-alias
+            android:name=".Launcher"
+            android:targetActivity=".MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -66,7 +76,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <activity
             android:name=".SettingsActivity"

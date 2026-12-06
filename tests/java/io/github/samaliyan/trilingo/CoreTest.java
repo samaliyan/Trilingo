@@ -40,7 +40,10 @@ public final class CoreTest {
         spelling();
         lookupJson();
         engine();
+        engineCancel();
+        engineReach();
         history();
+        notebookUndo();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -483,6 +486,155 @@ public final class CoreTest {
         eq("Haus", l.results.get(1).text, "backup german");
     }
 
+    // ------------------------------------------------------------------ Engine: superseded lookups
+
+    /**
+     * A slow service (every request takes 4 s, unless the lookup is cancelled): three older lookups whose
+     * requests fill all six threads and more are given up when no longer wanted; the newest one is answered
+     * at once instead of waiting behind them (and running into "no answer in time").
+     */
+    static void engineCancel() throws Exception {
+        final java.util.concurrent.atomic.AtomicInteger interrupted = new java.util.concurrent.atomic.AtomicInteger();
+        final java.util.concurrent.atomic.AtomicInteger started = new java.util.concurrent.atomic.AtomicInteger();
+        Fake slow = new Fake() {
+            @Override public String get(String url, int timeoutMs) throws IOException {
+                if (url.contains("q=old")) {
+                    started.incrementAndGet();
+                    try {
+                        Thread.sleep(4000);
+                    } catch (InterruptedException ie) {
+                        interrupted.incrementAndGet();
+                        throw new java.io.InterruptedIOException("cut off");
+                    }
+                    throw new java.net.SocketTimeoutException("read timed out");
+                }
+                return super.get(url, timeoutMs);
+            }
+        };
+        slow.answers.put("sl=auto&tl=fa", gObj(KHANE, "en", null, "\"en\""));
+        slow.answers.put("sl=auto&tl=de", gObj("Haus", "en", null, "\"en\""));
+        slow.answers.put("sl=auto&tl=en", gObj("house", "en", null, "\"en\""));
+        Engine e = new Engine(slow);
+        // each old lookup is wanted until the newest one starts (then all at once are not)
+        final java.util.concurrent.atomic.AtomicBoolean oldWanted = new java.util.concurrent.atomic.AtomicBoolean(true);
+        List<Thread> olds = new ArrayList<>();
+        final List<Engine.Failure> oldFailures = Collections.synchronizedList(new ArrayList<>());
+        final List<Lookup> oldAnswers = Collections.synchronizedList(new ArrayList<>());
+        for (int k = 0; k < 3; k++) {
+            final int n = k;
+            Thread t = new Thread(() -> {
+                try {
+                    oldAnswers.add(e.translate("old" + n, null, Services.GOOGLE, 1, oldWanted::get));
+                } catch (Engine.Failure x) {
+                    oldFailures.add(x);
+                }
+            });
+            t.start();
+            olds.add(t);
+            Thread.sleep(60);
+        }
+        // the old requests hold the threads (9 requests, 6 threads)
+        for (int k = 0; k < 60 && started.get() < 6; k++) Thread.sleep(50);
+        Thread.sleep(100);
+        eq(6, started.get(), "old lookups fill all threads (9 requests, 6 started)");
+        oldWanted.set(false);
+        long t0 = System.nanoTime();
+        Lookup l = e.translate("house", null, Services.GOOGLE, 1, () -> true);
+        long ms = (System.nanoTime() - t0) / 1_000_000L;
+        eq("Haus", l.results.get(1).text, "the newest lookup is answered");
+        ok(ms < 1500, "at once, not behind the old lookups (" + ms + " ms)");
+        for (Thread t : olds) t.join(5000);
+        eq(0, oldAnswers.size(), "old lookups give no answer");
+        eq(3, oldFailures.size(), "old lookups end");
+        boolean allCancelled = true;
+        for (Engine.Failure x : oldFailures) allCancelled &= x.cancelled && !x.offline;
+        ok(allCancelled, "old lookups end as cancelled (not shown as a failure), not offline");
+        ok(interrupted.get() >= 1, "requests under way are cut off (" + interrupted.get() + ")");
+        eq(6, started.get(), "queued old requests never start");
+        // the default (always wanted) still works as before
+        eq("Google Translate", e.translate("house", null, Services.GOOGLE, 1).service, "plain translate still works");
+        e.shutdown();
+    }
+
+    // ------------------------------------------------------------------ Engine: offline or unreachable
+
+    static void engineReach() {
+        ok(Engine.isOffline(new UnknownHostException("x")), "unknown host = offline");
+        ok(!Engine.isOffline(new javax.net.ssl.SSLHandshakeException("portal")), "ssl failure alone is not 'offline'");
+        ok(Engine.isUnreachable(new javax.net.ssl.SSLHandshakeException("portal")), "ssl handshake failure = unreachable");
+        ok(Engine.isUnreachable(new IOException("wrapped", new javax.net.ssl.SSLPeerUnverifiedException("cert"))), "ssl cause = unreachable");
+        ok(Engine.isUnreachable(new java.net.SocketTimeoutException("read timed out")), "no answer = unreachable");
+        ok(Engine.isUnreachable(new java.net.ConnectException("refused")), "offline = unreachable");
+        ok(!Engine.isUnreachable(new IOException("http 429")), "an error answer was reached");
+        ok(!Engine.isUnreachable(new IOException("empty answer")), "an empty answer was reached");
+
+        // captive portal: every request fails in the TLS handshake → unreachable, not offline
+        Fake portal = new Fake() {
+            @Override public String get(String url, int timeoutMs) throws IOException {
+                calls.add(url);
+                throw new javax.net.ssl.SSLHandshakeException("Chain validation failed");
+            }
+        };
+        try {
+            new Engine(portal).translate("house", null, Services.GOOGLE, 1);
+            ok(false, "portal must fail");
+        } catch (Engine.Failure x) {
+            ok(!x.offline && x.unreachable && !x.cancelled, "captive portal = unreachable (offline when the network is not validated)");
+        }
+        // one service blocked by the portal, the other answers with an error: reached, a service failure
+        Fake mixed = new Fake() {
+            @Override public String get(String url, int timeoutMs) throws IOException {
+                if (url.contains("googleapis")) throw new javax.net.ssl.SSLHandshakeException("portal");
+                throw new IOException("http 500");
+            }
+        };
+        try {
+            new Engine(mixed).translate("house", null, Services.GOOGLE, 1);
+            ok(false, "mixed must fail");
+        } catch (Engine.Failure x) {
+            ok(!x.offline && !x.unreachable, "a service that answered: not unreachable");
+        }
+        Fake off = new Fake();
+        off.offline = true;
+        try {
+            new Engine(off).translate("house", null, Services.GOOGLE, 1);
+            ok(false, "offline must fail");
+        } catch (Engine.Failure x) {
+            ok(x.offline && x.unreachable, "offline is also unreachable");
+        }
+    }
+
+    // ------------------------------------------------------------------ Notebook: undo of a removed recent word
+
+    static void notebookUndo() throws IOException {
+        File dir = Files.createTempDirectory("trilingo-nb").toFile();
+        File file = new File(dir, "notebook.json");
+        Notebook nb = new Notebook(file);
+        List<Lookup> recent = new ArrayList<>();
+        recent.add(sample("Hund", Lang.DE, 1_000));
+        List<Notebook.Card> due = nb.due(null, recent, 10_000, 10);
+        eq(1, due.size(), "a recent word to review");
+        Notebook.Card c = due.get(0);
+        nb.answer(c, Notebook.GOOD, 10_000);
+        nb.answer(c, Notebook.GOOD, 10_000 + 2 * Notebook.DAY);
+        Notebook.Card before = nb.get(Lang.DE, "Hund");
+        ok(before != null && before.reps == 2, "reviewed twice");
+        double interval = before.interval;
+        long dueAt = before.due;
+        Notebook.Card taken = nb.takeRecent(Lang.DE, "Hund");
+        ok(taken != null && nb.get(Lang.DE, "Hund") == null, "removed from Recent: its card goes");
+        eq(null, new Notebook(file).get(Lang.DE, "Hund"), "and is gone from the file");
+        nb.putBack(taken);
+        Notebook.Card back = new Notebook(file).get(Lang.DE, "Hund");
+        ok(back != null && back.reps == 2 && back.interval == interval && back.due == dueAt,
+                "undo brings the review progress back (and keeps it in the file)");
+        // a saved word keeps its card: nothing taken, nothing to put back
+        nb.save(Lang.EN, "dog", "Hund", "", 5);
+        eq(null, nb.takeRecent(Lang.EN, "dog"), "a saved word's card is not taken");
+        ok(nb.isSaved(Lang.EN, "dog"), "and stays saved");
+        nb.putBack(null);                                     // nothing removed: no harm
+    }
+
     // ------------------------------------------------------------------ History
 
     static void history() throws IOException {
@@ -510,6 +662,14 @@ public final class CoreTest {
         h.add(sample("Kind", Lang.DE, 20_000_000));
         h.add(sample("Kinder", Lang.DE, 20_000_000 + History.MERGE_MS + 1));
         eq(5, h.items().size(), "slow lookups are separate entries");
+        // a shorter word right after a longer one ("Hausaufgabe", then "Haus" tapped): both kept
+        h.add(sample("Hausaufgabe", Lang.DE, 30_000_000));
+        h.add(sample("Hausa", Lang.DE, 30_002_000));
+        eq("Hausa", h.items().get(0).query, "shorter word on top");
+        eq("Hausaufgabe", h.items().get(1).query, "the longer word is not dropped by a shorter one");
+        h.remove(h.items().get(0));
+        h.remove(h.items().get(0));
+        eq(5, h.items().size(), "back to five");
 
         // persisted
         History h2 = new History(file);

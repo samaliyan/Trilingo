@@ -29,7 +29,17 @@ final class Voice {
     private MediaPlayer player;
     private MediaRecorder recorder;
     private Listener listener;
-    private Runnable afterPermission;
+    /**
+     * Recording was asked for and waits for the microphone permission. Kept by the screen across a rotation
+     * ({@link #waitingForPermission}, {@link #setWaitingForPermission}): the answer to the question reaches
+     * the new screen, which then starts recording.
+     */
+    private boolean recordAfterPermission;
+    /**
+     * Allowed after a rotation, before the new screen has its Record button (building it clears the old
+     * recording): recording starts when the button is there, if that is soon (uptime ms; 0 = none).
+     */
+    private long recordWhenShownUntil;
     private final Runnable autoStop = this::stopRecording;
 
     Voice(Activity act) {
@@ -39,6 +49,11 @@ final class Voice {
 
     void setListener(Listener l) {
         listener = l;
+        if (l != null && recordWhenShownUntil != 0) {
+            boolean soon = android.os.SystemClock.uptimeMillis() < recordWhenShownUntil;
+            recordWhenShownUntil = 0;
+            if (soon && recorder == null) startRecording();
+        }
     }
 
     boolean isRecording() {
@@ -88,7 +103,7 @@ final class Voice {
             return;
         }
         if (act.checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-            afterPermission = this::startRecording;
+            recordAfterPermission = true;
             act.requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, PERMISSION_REQUEST);
             return;
         }
@@ -97,10 +112,22 @@ final class Voice {
 
     /** From the activity's onRequestPermissionsResult. */
     void permissionResult(boolean granted) {
-        Runnable r = afterPermission;
-        afterPermission = null;
-        if (granted && r != null) r.run();
-        else if (!granted) Toast.makeText(act, R.string.mic_denied, Toast.LENGTH_LONG).show();
+        boolean wanted = recordAfterPermission;
+        recordAfterPermission = false;
+        if (granted && wanted && recorder == null) {
+            if (listener != null) startRecording();
+            else recordWhenShownUntil = android.os.SystemClock.uptimeMillis() + 10_000;     // the screen is still being made
+        } else if (!granted) Toast.makeText(act, R.string.mic_denied, Toast.LENGTH_LONG).show();
+    }
+
+    /** True while the microphone question is open (for the screen's saved state). */
+    boolean waitingForPermission() {
+        return recordAfterPermission;
+    }
+
+    /** The screen was made anew while the microphone question was open. */
+    void setWaitingForPermission(boolean waiting) {
+        recordAfterPermission = waiting;
     }
 
     @SuppressWarnings("deprecation")

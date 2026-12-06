@@ -11,6 +11,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.function.BooleanSupplier;
 
 /**
  * Translates one text into the two other languages. Pure Java (the network is behind {@link Http},
@@ -29,10 +30,24 @@ final class Engine {
     static final class Failure extends IOException {
         private static final long serialVersionUID = 1L;
         final boolean offline;
+        /**
+         * No service could be reached: no connection, a secure connection that could not be made (a captive
+         * portal - a hotel or train sign-in page - answers in place of the service), or no answer at all.
+         * On a network the phone has not found working internet on, this means offline (see MainActivity).
+         */
+        final boolean unreachable;
+        /** The lookup was no longer wanted (a newer one replaced it): not a failure to show. */
+        final boolean cancelled;
 
         Failure(boolean offline, Throwable cause) {
-            super(offline ? "offline" : "service", cause);
+            this(offline, offline, false, cause);
+        }
+
+        Failure(boolean offline, boolean unreachable, boolean cancelled, Throwable cause) {
+            super(cancelled ? "cancelled" : offline ? "offline" : "service", cause);
             this.offline = offline;
+            this.unreachable = offline || unreachable;
+            this.cancelled = cancelled;
         }
 
         /**
@@ -87,21 +102,42 @@ final class Engine {
      * @param service preferred service ({@link Services#GOOGLE} or {@link Services#MYMEMORY})
      */
     Lookup translate(String q, Lang forced, int service, long now) throws Failure {
+        return translate(q, forced, service, now, () -> true);
+    }
+
+    /**
+     * As above, for a lookup that a newer one may replace (typing on): as soon as {@code wanted} says false,
+     * its requests are given up - those still waiting for a thread never start, those under way are cut
+     * off - so they do not hold the threads the newer lookup needs. It then ends with a Failure that is
+     * {@link Failure#cancelled}. {@code wanted} is asked often, from other threads: it must be quick.
+     */
+    Lookup translate(String q, Lang forced, int service, long now, BooleanSupplier wanted) throws Failure {
         long start = clock();
         // the first service has the time but what is kept for the second; the second has what is left
         long firstEnd = start + total - backupMin, end = start + total;
         IOException first;
         try {
-            return service == Services.MYMEMORY ? myMemory(q, forced, now, firstEnd) : google(q, forced, now, firstEnd);
+            return service == Services.MYMEMORY ? myMemory(q, forced, now, firstEnd, wanted) : google(q, forced, now, firstEnd, wanted);
         } catch (IOException e) {
+            if (e instanceof Cancelled || !wanted.getAsBoolean()) throw new Failure(false, false, true, e);
             first = e;
         }
         try {
-            return service == Services.MYMEMORY ? google(q, forced, now, end) : myMemory(q, forced, now, end);
+            return service == Services.MYMEMORY ? google(q, forced, now, end, wanted) : myMemory(q, forced, now, end, wanted);
         } catch (IOException e) {
-            Failure f = new Failure(isOffline(first) && isOffline(e), first);
+            if (e instanceof Cancelled || !wanted.getAsBoolean()) throw new Failure(false, false, true, e);
+            Failure f = new Failure(isOffline(first) && isOffline(e), isUnreachable(first) && isUnreachable(e), false, first);
             f.addSuppressed(e);                 // the second service's reason too (see Failure.emptyAnswer)
             throw f;
+        }
+    }
+
+    /** A request given up on because its lookup is no longer wanted. */
+    static final class Cancelled extends IOException {
+        private static final long serialVersionUID = 1L;
+
+        Cancelled() {
+            super("no longer wanted");
         }
     }
 
@@ -121,29 +157,41 @@ final class Engine {
         return (int) Math.min(TIMEOUT, Math.max(500, l));
     }
 
-    private static boolean isOffline(Throwable e) {
-        while (e != null) {
+    static boolean isOffline(Throwable e) {
+        for (int guard = 0; e != null && guard < 8; guard++, e = e.getCause()) {
             if (e instanceof java.net.UnknownHostException || e instanceof java.net.ConnectException
                     || e instanceof java.net.NoRouteToHostException) return true;
-            e = e.getCause();
+        }
+        return false;
+    }
+
+    /**
+     * The service could not be reached: offline, a secure connection that failed (a captive portal answers
+     * with its own certificate, or cuts the handshake), or no answer in time. A service that answered with
+     * an error (429, a broken answer) was reached.
+     */
+    static boolean isUnreachable(Throwable e) {
+        for (int guard = 0; e != null && guard < 8; guard++, e = e.getCause()) {
+            if (isOffline(e) || e instanceof javax.net.ssl.SSLException
+                    || e instanceof java.net.SocketTimeoutException) return true;
         }
         return false;
     }
 
     // ------------------------------------------------------------------ Google
 
-    private Lookup google(String q, Lang forced, long now, long end) throws IOException {
+    private Lookup google(String q, Lang forced, long now, long end, BooleanSupplier wanted) throws IOException {
         Lang src = forced != null ? forced : Text.hasPersian(q) ? Lang.FA : null;
         if (src != null) {
             Lang[] t = src.targets();
-            List<Services.Answer> a = all(end, gReq(q, src.code, t[0], end), gReq(q, src.code, t[1], end));
+            List<Services.Answer> a = all(end, wanted, gReq(q, src.code, t[0], end), gReq(q, src.code, t[1], end));
             return make(q, src, a.get(0).result, a.get(1).result, Services.GOOGLE, now, spell(a), base(a));
         }
         // Automatic Latin text: ask for all three at once and keep what fits the detected language.
         // The Persian answer is always needed (it says the language); of the English and German answers only
         // the one that is not the detected language is: a failure of the other one does not cost the answer.
         IOException[] failed = new IOException[3];
-        List<Services.Answer> a = some(end, failed, gReq(q, "auto", Lang.FA, end), gReq(q, "auto", Lang.EN, end), gReq(q, "auto", Lang.DE, end));
+        List<Services.Answer> a = some(end, wanted, failed, gReq(q, "auto", Lang.FA, end), gReq(q, "auto", Lang.EN, end), gReq(q, "auto", Lang.DE, end));
         if (a.get(0) == null) throw failed[0];
         Lang det = Lang.of(a.get(0).detected);
         if (det == null || det == Lang.FA) {
@@ -158,7 +206,7 @@ final class Engine {
             }
             if (det == null || det == Lang.FA) det = Text.guessLatin(q);
             Lang[] t = det.targets();
-            List<Services.Answer> b = all(end, gReq(q, det.code, t[0], end), gReq(q, det.code, t[1], end));
+            List<Services.Answer> b = all(end, wanted, gReq(q, det.code, t[0], end), gReq(q, det.code, t[1], end));
             return make(q, det, b.get(0).result, b.get(1).result, Services.GOOGLE, now, spell(b), base(b));
         }
         Services.Answer fa = a.get(0), other = det == Lang.EN ? a.get(2) : a.get(1);
@@ -174,10 +222,10 @@ final class Engine {
 
     // ------------------------------------------------------------------ MyMemory
 
-    private Lookup myMemory(String q, Lang forced, long now, long end) throws IOException {
+    private Lookup myMemory(String q, Lang forced, long now, long end, BooleanSupplier wanted) throws IOException {
         Lang src = forced != null ? forced : Text.hasPersian(q) ? Lang.FA : Text.guessLatin(q);
         Lang[] t = src.targets();
-        List<Services.Answer> a = all(end, mReq(q, src, t[0], end), mReq(q, src, t[1], end));
+        List<Services.Answer> a = all(end, wanted, mReq(q, src, t[0], end), mReq(q, src, t[1], end));
         return make(q, src, a.get(0).result, a.get(1).result, Services.MYMEMORY, now, "", "");
     }
 
@@ -212,78 +260,174 @@ final class Engine {
     }
 
     /**
-     * Runs the calls at once; a call that fails gives null in the list and its error in {@code failed} (same
-     * place). Closing the screen or an interruption still fails the whole lookup.
+     * One request of a lookup, run on the pool. It does not start when its lookup is no longer wanted, and
+     * {@link #abort} cuts off its connection when it is under way (an interrupt alone does not stop a
+     * connection that waits for an answer).
      */
-    @SafeVarargs
-    private final List<Services.Answer> some(long end, IOException[] failed, Callable<Services.Answer>... calls) throws IOException {
+    private static final class Task implements Callable<Services.Answer> {
+        private final Callable<Services.Answer> call;
+        private final BooleanSupplier wanted;
+        private Thread runner;                  // guarded by this
+        private volatile boolean aborted;
+
+        Task(Callable<Services.Answer> call, BooleanSupplier wanted) {
+            this.call = call;
+            this.wanted = wanted;
+        }
+
+        @Override public Services.Answer call() throws Exception {
+            synchronized (this) {
+                if (aborted || !wanted.getAsBoolean()) throw new Cancelled();
+                runner = Thread.currentThread();
+            }
+            try {
+                return call.call();
+            } catch (IOException e) {
+                if (aborted) throw new Cancelled();         // the connection was cut off on purpose
+                throw e;
+            } finally {
+                synchronized (this) {
+                    runner = null;
+                }
+            }
+        }
+
+        /** Gives the request up: it never starts, or its connection is closed. */
+        synchronized void abort() {
+            aborted = true;
+            // still running this request (runner is cleared only after the request has ended): its connection
+            Thread t = runner;
+            HttpURLConnection c = t == null ? null : OPEN.get(t);
+            if (c != null) {
+                try {
+                    c.disconnect();
+                } catch (RuntimeException ignored) {
+                    // already closed
+                }
+            }
+        }
+    }
+
+    private List<Future<Services.Answer>> submit(List<Task> tasks, BooleanSupplier wanted, List<Callable<Services.Answer>> calls) throws IOException {
         List<Future<Services.Answer>> fs = new ArrayList<>();
         try {
-            for (Callable<Services.Answer> c : calls) fs.add(pool.submit(c));
+            for (Callable<Services.Answer> c : calls) {
+                Task t = new Task(c, wanted);
+                tasks.add(t);
+                fs.add(pool.submit(t));
+            }
         } catch (java.util.concurrent.RejectedExecutionException e) {
-            for (Future<Services.Answer> f : fs) f.cancel(true);
+            // the screen was closed while a lookup was still on its way: no answer, no crash
+            cancel(fs, tasks);
             throw new IOException("closed", e);
         }
+        return fs;
+    }
+
+    private static void cancel(List<Future<Services.Answer>> fs, List<Task> tasks) {
+        for (Task t : tasks) t.abort();
+        for (Future<Services.Answer> f : fs) f.cancel(true);
+    }
+
+    /** How often a waiting lookup asks whether it is still wanted (ms). */
+    private static final long POLL_MS = 50;
+
+    /**
+     * Waits for one answer until {@code end}, asking {@code wanted} in between; a lookup no longer wanted
+     * gives up all its requests at once.
+     */
+    private static Services.Answer await(Future<Services.Answer> f, long end, BooleanSupplier wanted,
+                                         List<Future<Services.Answer>> fs, List<Task> tasks)
+            throws java.util.concurrent.TimeoutException, ExecutionException, InterruptedException, Cancelled {
+        long until = clock() + patience(end);
+        while (true) {
+            if (!wanted.getAsBoolean()) {
+                cancel(fs, tasks);
+                throw new Cancelled();
+            }
+            long wait = until - clock();
+            if (wait <= 0) throw new java.util.concurrent.TimeoutException();
+            try {
+                return f.get(Math.min(wait, POLL_MS), java.util.concurrent.TimeUnit.MILLISECONDS);
+            } catch (java.util.concurrent.TimeoutException e) {
+                // not yet: ask again whether the lookup is still wanted
+            }
+        }
+    }
+
+    /**
+     * Runs the calls at once; a call that fails gives null in the list and its error in {@code failed} (same
+     * place). Closing the screen, an interruption or a lookup no longer wanted still fails the whole lookup.
+     */
+    @SafeVarargs
+    private final List<Services.Answer> some(long end, BooleanSupplier wanted, IOException[] failed, Callable<Services.Answer>... calls) throws IOException {
+        List<Task> tasks = new ArrayList<>();
+        List<Callable<Services.Answer>> list = new ArrayList<>();
+        for (Callable<Services.Answer> c : calls) list.add(c);
+        List<Future<Services.Answer>> fs = submit(tasks, wanted, list);
         List<Services.Answer> out = new ArrayList<>();
         for (int i = 0; i < fs.size(); i++) {
             try {
-                out.add(fs.get(i).get(patience(end), java.util.concurrent.TimeUnit.MILLISECONDS));
+                out.add(await(fs.get(i), end, wanted, fs, tasks));
             } catch (java.util.concurrent.TimeoutException e) {
+                tasks.get(i).abort();
                 fs.get(i).cancel(true);
                 failed[i] = new java.net.SocketTimeoutException("no answer in time");
                 out.add(null);
-            } catch (ExecutionException e) {
-                Throwable c = e.getCause();
+            } catch (ExecutionException | java.util.concurrent.CancellationException e) {
+                if (!wanted.getAsBoolean()) {
+                    cancel(fs, tasks);
+                    throw new Cancelled();
+                }
+                Throwable c = e instanceof ExecutionException ? e.getCause() : e;
                 failed[i] = c instanceof IOException ? (IOException) c : new IOException(c);
                 out.add(null);
             } catch (InterruptedException e) {
-                for (Future<Services.Answer> f : fs) f.cancel(true);
+                cancel(fs, tasks);
                 Thread.currentThread().interrupt();
                 throw new IOException("interrupted", e);
-            } catch (java.util.concurrent.CancellationException e) {
-                failed[i] = new IOException("cancelled", e);
-                out.add(null);
             }
         }
         return out;
     }
 
     @SafeVarargs
-    private final List<Services.Answer> all(long end, Callable<Services.Answer>... calls) throws IOException {
-        List<Future<Services.Answer>> fs = new ArrayList<>();
-        try {
-            for (Callable<Services.Answer> c : calls) fs.add(pool.submit(c));
-        } catch (java.util.concurrent.RejectedExecutionException e) {
-            // the screen was closed while a lookup was still on its way: no answer, no crash
-            for (Future<Services.Answer> f : fs) f.cancel(true);
-            throw new IOException("closed", e);
-        }
+    private final List<Services.Answer> all(long end, BooleanSupplier wanted, Callable<Services.Answer>... calls) throws IOException {
+        List<Task> tasks = new ArrayList<>();
+        List<Callable<Services.Answer>> list = new ArrayList<>();
+        for (Callable<Services.Answer> c : calls) list.add(c);
+        List<Future<Services.Answer>> fs = submit(tasks, wanted, list);
         List<Services.Answer> out = new ArrayList<>();
         try {
-            for (Future<Services.Answer> f : fs) out.add(f.get(patience(end), java.util.concurrent.TimeUnit.MILLISECONDS));
+            for (Future<Services.Answer> f : fs) out.add(await(f, end, wanted, fs, tasks));
         } catch (java.util.concurrent.TimeoutException e) {
-            for (Future<Services.Answer> f : fs) f.cancel(true);
+            cancel(fs, tasks);
             throw new java.net.SocketTimeoutException("no answer in time");
-        } catch (ExecutionException e) {
-            for (Future<Services.Answer> f : fs) f.cancel(true);
-            Throwable c = e.getCause();
+        } catch (ExecutionException | java.util.concurrent.CancellationException e) {
+            cancel(fs, tasks);
+            if (!wanted.getAsBoolean()) throw new Cancelled();
+            Throwable c = e instanceof ExecutionException ? e.getCause() : e;
             if (c instanceof IOException) throw (IOException) c;
             throw new IOException(c);
         } catch (InterruptedException e) {
-            for (Future<Services.Answer> f : fs) f.cancel(true);
+            cancel(fs, tasks);
             Thread.currentThread().interrupt();
             throw new IOException("interrupted", e);
-        } catch (java.util.concurrent.RejectedExecutionException e) {
-            throw new IOException("closed", e);
         }
         return out;
     }
 
     // ------------------------------------------------------------------ real network
 
+    /** The connection each pool thread has open now, so that a request given up on can be cut off. */
+    private static final java.util.Map<Thread, HttpURLConnection> OPEN = new java.util.concurrent.ConcurrentHashMap<>();
+
     /** HTTPS GET with a browser-like user agent; at most 1 MB is read. */
     static final Http NET = (url, timeoutMs) -> {
+        Thread me = Thread.currentThread();
+        if (me.isInterrupted()) throw new Cancelled();
         HttpURLConnection c = (HttpURLConnection) java.net.URI.create(url).toURL().openConnection();
+        OPEN.put(me, c);
         try {
             c.setConnectTimeout(timeoutMs);
             c.setReadTimeout(timeoutMs);
@@ -296,6 +440,7 @@ final class Engine {
                 byte[] buf = new byte[8192];
                 int n, total = 0;
                 while ((n = in.read(buf)) > 0) {
+                    if (me.isInterrupted()) throw new Cancelled();
                     total += n;
                     if (total > 1024 * 1024) throw new IOException("too big");
                     bo.write(buf, 0, n);
@@ -303,6 +448,7 @@ final class Engine {
                 return bo.toString("UTF-8");
             }
         } finally {
+            OPEN.remove(me, c);
             c.disconnect();
         }
     };
