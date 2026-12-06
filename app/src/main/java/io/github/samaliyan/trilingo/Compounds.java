@@ -107,6 +107,8 @@ final class Compounds {
         for (int i = 3; i <= low.length() - 3; i++) {
             String tail = low.substring(i);
             if (!isNounOrWord(tail) || SUFFIXES.contains(tail)) continue;
+            // a short last part that is only a word form, no noun or dictionary word (Couchsur|fing): no split
+            if (tail.length() < 5 && strength(tail) < 2) continue;
             List<Part> front = front(low.substring(0, i), max - 1);
             if (front == null) continue;
             front.add(new Part(cased(tail), cased(tail)));

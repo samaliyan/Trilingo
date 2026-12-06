@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.22 — 2026-12-06
+
+- **A long word with two typos is corrected**: *liblingsplaz* now offers "Did you mean Lieblingsplatz" (with its meaning and picture); before, only one-letter typos were corrected.
+- **Couchsurfing** is no longer split into *Couch + Sur + fing* (which looked for the meaning and picture of *fing*): its Wikipedia article explains it.
+
 ## 1.21 — 2026-11-30
 
 - **Listen to everything**: a speaker button next to the texts you learn from reads them aloud in their own language — each row of a verb table (*ich habe*, *du hast* …) and a whole tense at once, a German noun with its article and its plural, the other translations of a word, the meanings and their examples, example sentences and their translations, the phrasal and prefix verbs, grammar lessons (the explanation, the examples and their translations), the words found in a text, saved words, a checked sentence, and the right answer in Learn and Practice. When the phone has no voice for a language, a short message says so. The whole app now shares one text-to-speech voice.

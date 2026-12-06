@@ -118,6 +118,10 @@ public final class ResolveTest {
     }
 
     static void compounds() {
+        eq(null, r.compounds.split("Couchsurfing", true), "Couchsurfing is not Couch + Sur + fing");
+        ok(r.compounds.split("Lieblingsplatz", true) != null, "Lieblingsplatz still splits");
+        List<Spelling.Candidate> far = Spelling.candidates(r.de, "liblingsplaz", 2);
+        ok(!far.isEmpty() && far.get(0).word.equals("Lieblingsplatz") && far.get(0).cost < 0.85, "liblingsplaz: two typos, still found");
         Compounds c = r.compounds;
         Compounds.Split s = c.split("marketingassitentin");
         ok(s != null, "a compound with a typo is split");

@@ -581,6 +581,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 // still offered, without replacing the answer.
                 if (!res.hasSuggestion() && !echoes(res) && fix != null) res = res.withSuggestion(fix.word);
                 if (!res.hasSuggestion() && umlautHint != null) res = res.withSuggestion(umlautHint);
+                // a long word with two typos (liblingsplaz): the word meant, offered as "Did you mean"
+                if (!res.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")
+                        && (echoes(res) || untranslated(res))) {
+                    String far = Lexicon.longFix(query, f);
+                    if (far != null) res = res.withSuggestion(far);
+                }
                 // Misspelled and the "translation" only repeats it: show the corrected word's translation instead.
                 // Also when the service left the typo as it is in English or German and only wrote it in Persian
                 // letters (anzeihen → آنزیهن), or itself suggested the same word we are sure of.

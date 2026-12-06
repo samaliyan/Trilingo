@@ -290,6 +290,23 @@ final class Lexicon {
         return false;
     }
 
+    /**
+     * A long word with two typos (liblingsplaz → Lieblingsplatz): one-letter corrections do not reach it.
+     * Only words of 9 letters or more, and only a correction that is still close; null when none.
+     */
+    static String longFix(String typed, Lang lang) {
+        String t = Text.clean(typed);
+        if (t.length() < 9 || t.contains(" ") || Text.hasPersian(t)) return null;
+        Spelling.Candidate best = null;
+        for (Lang l : lang == null ? new Lang[]{Lang.DE, Lang.EN} : new Lang[]{lang}) {
+            Words w = words(l);
+            if (w == null || w.known(t)) return null;
+            List<Spelling.Candidate> cs = Spelling.candidates(w, t, 2);
+            if (!cs.isEmpty() && cs.get(0).cost < 0.85 && (best == null || cs.get(0).cost < best.cost)) best = cs.get(0);
+        }
+        return best == null ? null : best.word;
+    }
+
     /** The best correction of one word in English or German (or Persian for Persian letters), or null. */
     static String closestAny(String typed) {
         Spelling.Candidate c = bestAny(typed);
