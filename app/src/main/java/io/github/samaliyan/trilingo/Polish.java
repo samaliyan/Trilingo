@@ -56,11 +56,13 @@ final class Polish {
             List<Lookup.Sense> fa = e.targets.get(Lang.FA);
             String first = fa == null || fa.isEmpty() || fa.get(0).terms.isEmpty() ? null : fa.get(0).terms.get(0);
             if (first != null && !same(first, main) && !listed(fa, main)
-                    // the service lists the dictionary's word too; or it gave no list at all. German → Persian goes
-                    // through English and loses the meaning (Tisch → table → جدول, anziehen → put on → قرار دادن,
-                    // gehen → go → برو): the dictionary's word. English: only for an order (go → برو).
-                    && (listed(r.senses, first) || r.senses.isEmpty() && (l.source == Lang.DE
-                    || first.endsWith("ن") && !main.endsWith("ن")))) main = first;
+                    // the service lists the dictionary's word too; or it gave no list at all and its word is an
+                    // order (go → برو), or German went through English and lost its meaning: a verb (anziehen →
+                    // put on → قرار دادن), or a word whose English is the dictionary's too (Tisch → table → جدول).
+                    // Otherwise the service's word stays: the dictionary's first word may be another meaning
+                    // (Termin → appointment → قرار ملاقات, not the date خرما; Strom → electricity → برق, not جریان).
+                    && (listed(r.senses, first) || r.senses.isEmpty() && (infinitive(fa.get(0), first) && !main.endsWith("ن")
+                    || l.source == Lang.DE && (germanVerb(l.query, fa) || sameEnglish(l, e))))) main = first;
         }
         // a German verb the service gave a noun for (einsteigen → board → تخته): the dictionary's verb
         if (e != null && l.source == Lang.DE && !main.endsWith("ن") && e.word.equalsIgnoreCase(Text.clean(l.query))
@@ -119,6 +121,26 @@ final class Polish {
             return !noun && small && de != null && de.known(low) ? low : main;
         }
         return main;
+    }
+
+    /** A Persian infinitive (رفتن، خوردن), not a noun that only ends in ن (جریان، نردبان). */
+    private static boolean infinitive(Lookup.Sense s, String t) {
+        return (t.endsWith("دن") || t.endsWith("تن")) && (s.pos == null || s.pos.toLowerCase(Locale.ROOT).startsWith("verb"));
+    }
+
+    /** Whether the service's English answer is the dictionary entry's first English word (the same meaning). */
+    private static boolean sameEnglish(Lookup l, Dict.Entry e) {
+        Lookup.Result en = l.result(Lang.EN);
+        List<Lookup.Sense> s = e.targets.get(Lang.EN);
+        return en != null && s != null && !s.isEmpty() && !s.get(0).terms.isEmpty()
+                && Text.clean(en.text).equalsIgnoreCase(Text.clean(s.get(0).terms.get(0)));
+    }
+
+    /** A German verb (small letters, …n) whose dictionary meanings start with a verb. */
+    private static boolean germanVerb(String query, List<Lookup.Sense> fa) {
+        String q = Text.clean(query);
+        return !q.isEmpty() && Character.isLowerCase(q.charAt(0)) && q.endsWith("n")
+                && fa.get(0).pos != null && fa.get(0).pos.toLowerCase(Locale.ROOT).startsWith("verb");
     }
 
     private static boolean listed(List<Lookup.Sense> senses, String term) {

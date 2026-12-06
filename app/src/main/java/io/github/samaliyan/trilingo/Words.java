@@ -73,6 +73,8 @@ final class Words {
     int rank(String w) {
         Integer r = rank.get(w.toLowerCase(Locale.ROOT));
         if (r == null && lang == Lang.FA) r = rank.get(Text.unifyPersian(w));
+        // Persian with or without half-spaces is the same word (می‌گویم = میگویم, کتاب‌ها = کتابها)
+        if (r == null && lang == Lang.FA) r = rank.get(fold(lang, w));
         return r == null ? -1 : r;
     }
 
@@ -118,6 +120,13 @@ final class Words {
         int i = lowerBound(key);
         if (i < byKey.length && keys[byKey[i]].equals(key)) return words[byKey[i]];
         return null;
+    }
+
+    /** All words whose fold key is exactly this one, most frequent first ("schon", "schön"). */
+    List<String> allSameKey(String key) {
+        List<String> out = new ArrayList<>();
+        for (int i = lowerBound(key); i < byKey.length && keys[byKey[i]].equals(key); i++) out.add(words[byKey[i]]);
+        return out;
     }
 
     private int lowerBound(String key) {

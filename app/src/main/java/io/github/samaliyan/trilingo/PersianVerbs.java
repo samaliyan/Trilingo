@@ -1,7 +1,7 @@
 package io.github.samaliyan.trilingo;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -35,9 +35,9 @@ final class PersianVerbs {
             "فروختن|فروش", "فریفتن|فریب", "فشردن|فشار", "کاستن|کاه", "کردن|کن", "کشتن|کش", "کندن|کن",
             "گذاشتن|گذار", "گذشتن|گذر", "گرفتن|گیر", "گریختن|گریز", "گریستن|گری", "گزیدن|گزین", "گشتن|گرد",
             "گشودن|گشا", "گفتن|گوی|گو", "گماشتن|گمار", "ماندن|مان", "مردن|میر", "نشستن|نشین", "نگریستن|نگر",
-            "نمودن|نما", "نوشتن|نویس", "نهادن|نه", "یافتن|یاب", "بودن|باش",
+            "نمودن|نما", "نوشتن|نویس", "نهادن|نه", "یافتن|یاب", "بودن|باش", "باختن|باز",
     };
-    private static final Map<String, String[]> TABLE = new HashMap<>();
+    private static final Map<String, String[]> TABLE = new LinkedHashMap<>();
 
     static {
         for (String row : DATA) {
@@ -53,33 +53,99 @@ final class PersianVerbs {
         String before = "", preverb = "", verb, presentStem, imperativeStem;
     }
 
+    /** Common regular verbs in -یدن (present stem = infinitive without یدن: خریدن → خر). */
+    private static final java.util.Set<String> REGULAR = new java.util.HashSet<>(java.util.Arrays.asList(
+            "خریدن", "پرسیدن", "رسیدن", "کشیدن", "فهمیدن", "خوابیدن", "ترسیدن", "دویدن", "بخشیدن", "پوشیدن",
+            "رقصیدن", "چرخیدن", "خندیدن", "جنگیدن", "بوسیدن", "پریدن", "لرزیدن", "نامیدن", "کوشیدن", "جوشیدن",
+            "چسبیدن", "دزدیدن", "گردیدن", "طلبیدن", "خشکیدن", "بلعیدن", "کوبیدن", "نوشیدن", "ورزیدن", "رنجیدن",
+            "سنجیدن", "تابیدن", "باریدن", "درخشیدن", "چشیدن", "لغزیدن", "پاشیدن", "تراشیدن", "غلتیدن", "مالیدن",
+            "نالیدن", "وزیدن", "چکیدن", "خزیدن", "تپیدن", "پسندیدن", "جنبیدن", "دمیدن", "چریدن", "بوییدن",
+            "کوچیدن", "خمیدن", "شوریدن", "رهیدن", "لیسیدن", "مکیدن", "گنجیدن", "تنیدن", "چاپیدن"));
+
+    /** Verbs with the preverb در (درآمدن، دریافتن); درخشیدن is not one. */
+    private static final java.util.Set<String> DAR = new java.util.HashSet<>(java.util.Arrays.asList(
+            "درآمدن", "دریافتن", "درگذشتن", "درآوردن", "درافتادن", "درماندن", "دررفتن", "درگرفتن"));
+
     /**
-     * The infinitive of a conjugated Persian verb form, or null: رفتم → رفتن, می‌روم → رفتن, نمی‌خورد → خوردن.
-     * Only verbs of the table (and regular -یدن verbs in the past).
+     * The infinitive of a conjugated Persian verb form, or null: رفتم → رفتن, می‌روم → رفتن, نمی‌خورد → خوردن,
+     * نرفتم → رفتن, بروید → رفتن, خریدم → خریدن, هستم → بودن. Verbs of the table and common regular -یدن verbs.
      */
     static String infinitiveOf(String form) {
+        return infinitiveOf(form, null);
+    }
+
+    /** As {@link #infinitiveOf(String)}; {@code known} (the word list) also accepts other regular -یدن verbs. */
+    static String infinitiveOf(String form, java.util.function.Predicate<String> known) {
         if (form == null) return null;
-        String s = Text.unifyPersian(Text.clean(form)).replace("\u200C", "");
+        String s = Text.unifyPersian(Text.clean(form)).replace(Z, "");
         if (s.contains(" ") || s.length() < 2 || !Text.hasPersian(s)) return null;
-        if (TABLE.containsKey(s)) return s;
-        boolean present = false;
-        for (String pre : new String[]{"نمی", "می"}) {
-            if (s.startsWith(pre) && s.length() > pre.length() + 1) {
-                s = s.substring(pre.length());
-                present = true;
-                break;
-            }
+        if (TABLE.containsKey(s) || REGULAR.contains(s)) return s;
+        // to be: هستم، نیستم، است، نیست
+        for (String b : new String[]{"هست", "نیست"})
+            if (s.startsWith(b) && endsIn(s.substring(b.length()))) return "بودن";
+        if (s.equals("است")) return "بودن";
+        for (String pre : new String[]{"نمی", "می"})
+            if (s.startsWith(pre) && s.length() > pre.length() + 1) return fromPresent(s.substring(pre.length()), false, known);
+        String r = fromPast(s, known);                                         // رفتم: past stem رفت
+        if (r == null) r = fromPresent(s, true, known);                       // دارم، باشم (no می)
+        if (r == null && s.startsWith("ن") && s.length() > 2) {               // نرفتم، نخور، نروید
+            r = fromPast(s.substring(1), known);
+            if (r == null) r = fromPresent(s.substring(1), false, known);
+            if (r == null && s.startsWith("نیا")) r = fromPresent("آ" + s.substring(3), false, known);
+            if (r == null && s.startsWith("نی")) r = fromPresent("ا" + s.substring(2), false, known);
         }
-        for (String end : new String[]{"یم", "ید", "ند", "م", "ی", "د", ""}) {
-            if (!s.endsWith(end) || s.length() - end.length() < 1) continue;
-            String stem = s.substring(0, s.length() - end.length());
-            if (present) {                                                          // می‌روم: present stem رو
-                for (String[] e : TABLE.values()) if (e[1].equals(stem)) return e[0];
-            } else if (TABLE.containsKey(stem + "ن")) {                            // رفتم: past stem رفت + ن
-                return stem + "ن";
-            }
+        if (r == null && s.startsWith("ب") && s.length() > 2) {               // بروید، بخور، بیاور، بینداز
+            r = fromPresent(s.substring(1), false, known);
+            if (r == null && s.startsWith("بیا")) r = fromPresent("آ" + s.substring(3), false, known);
+            if (r == null && s.startsWith("بی")) r = fromPresent("ا" + s.substring(2), false, known);
+        }
+        return r;
+    }
+
+    private static final String[] ENDINGS = {"یم", "ید", "ند", "م", "ی", "د", ""};
+
+    private static boolean endsIn(String rest) {
+        for (String e : ENDINGS) if (rest.equals(e)) return true;
+        return false;
+    }
+
+    /** A past stem with a personal ending: رفتم → رفتن, خریدند → خریدن. */
+    private static String fromPast(String s, java.util.function.Predicate<String> known) {
+        for (String end : ENDINGS) {
+            if (!s.endsWith(end) || s.length() - end.length() < 2) continue;
+            String inf = s.substring(0, s.length() - end.length()) + "ن";
+            if (TABLE.containsKey(inf) || regular(inf, known)) return inf;
+        }
+        for (String end : new String[]{"هایم", "هاید", "هاند", "هام", "های", "ه"}) {          // رفته‌ام، رفته
+            if (!s.endsWith(end) || s.length() - end.length() < 2) continue;
+            String inf = s.substring(0, s.length() - end.length()) + "ن";
+            if (TABLE.containsKey(inf) || regular(inf, known)) return inf;
         }
         return null;
+    }
+
+    /**
+     * A present stem with a personal ending (روم, خرم; بخور without its ب). {@code noMi}: only the verbs whose
+     * present goes without می (دارم، باشم), so that other words are not taken for a verb.
+     */
+    private static String fromPresent(String s, boolean noMi, java.util.function.Predicate<String> known) {
+        for (String end : ENDINGS) {
+            if (!s.endsWith(end) || s.length() - end.length() < 1) continue;
+            String stem = s.substring(0, s.length() - end.length());
+            if (stem.endsWith("ای") && !end.isEmpty()) stem = stem.substring(0, stem.length() - 1);   // نمایم
+            if (noMi) {
+                if (stem.equals("دار")) return "داشتن";
+                if (stem.equals("باش")) return "بودن";
+                continue;
+            }
+            for (String[] e : TABLE.values()) if (e[1].equals(stem) || e.length > 2 && e[2].equals(stem)) return e[0];
+            if (stem.length() >= 2 && regular(stem + "یدن", known)) return stem + "یدن";
+        }
+        return null;
+    }
+
+    private static boolean regular(String inf, java.util.function.Predicate<String> known) {
+        return inf.endsWith("یدن") && (REGULAR.contains(inf) || known != null && inf.length() >= 5 && known.test(inf));
     }
 
     static boolean isInfinitive(String w) {
@@ -98,10 +164,13 @@ final class PersianVerbs {
         }
         if (!isInfinitive(s)) return null;
         String v = s;
-        if (!TABLE.containsKey(v)) {
+        if (!TABLE.containsKey(v) && !REGULAR.contains(v)) {
             for (String pre : PREVERBS) {
                 String rest = s.substring(Math.min(pre.length(), s.length()));
-                if (s.startsWith(pre) && rest.length() >= 3 && (TABLE.containsKey(rest) || (rest.endsWith("یدن") && rest.length() >= 5))) {
+                // در only in its known verbs (درآمدن، دریافتن; not درخشیدن), ور only before a verb of the table
+                boolean verb = pre.equals("در") ? DAR.contains(s) : TABLE.containsKey(rest) || REGULAR.contains(rest)
+                        || !pre.equals("ور") && rest.endsWith("یدن") && rest.length() >= 5;
+                if (s.startsWith(pre) && rest.length() >= 3 && verb) {
                     p.preverb = pre;
                     v = rest;
                     break;

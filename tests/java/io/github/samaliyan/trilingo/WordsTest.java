@@ -81,6 +81,26 @@ public final class WordsTest {
         ok(f != null && f.text.equals("für") && !f.sure, "fur (English word) → only a suggestion für: " + (f == null ? null : f.text));
         eq(null, Umlauts.fix("Haus", de, en), "normal word unchanged");
         eq(null, Umlauts.fix("schon", de, en), "schon is a common word itself (not schön)");
+        // typed ae/oe/ue: the word with the umlaut, although one without exists (schon, hatte, zahlen)
+        for (String[] x : new String[][]{{"schoen", "schön"}, {"haette", "hätte"}, {"zaehlen", "zählen"}}) {
+            Umlauts.Fix u = Umlauts.fix(x[0], de, en);
+            eq(x[1], u == null ? null : u.text, x[0] + " → " + x[1]);
+        }
+        ok(de.allSameKey(Words.fold(Lang.DE, "schon")).contains("schön"), "all words of a key: " + de.allSameKey("schon"));
+
+        // Persian with a half-space is the same word as without
+        for (String w : new String[]{"می‌گویم", "کتاب‌ها", "بزرگ‌تر"})
+            ok(!fa.known(w.replace("‌", "")) || fa.known(w), "half-space ignored: " + w);
+        ok(fa.known("کتاب‌ها"), "کتاب‌ها is known");
+        eq(fa.rank("کتابها"), fa.rank("کتاب‌ها"), "the same rank");
+        ok(Spelling.suggest(fa, "می‌گویم", 3).isEmpty(), "می‌گویم is no typo");
+        // a Persian verb form of a known verb is a word, not a typo (میروم is not میرم)
+        for (String w : new String[]{"میروم", "می‌روم", "نخریدم", "بروید", "نرفتم"})
+            ok(Spelling.known(fa, w) && Spelling.suggest(fa, w, 3).isEmpty(), "a verb form is known: " + w);
+        // British spellings of known American words
+        for (String w : new String[]{"organise", "realise", "centre", "colour", "travelling", "cancelled", "theatre", "favourite"})
+            ok(Spelling.known(en, w) && Spelling.suggest(en, w, 3).isEmpty(), "British spelling is known: " + w);
+        ok(!Spelling.known(en, "recieve"), "a typo is still a typo");
         eq(null, Umlauts.fix("house", de, en), "english word unchanged");
         eq(null, Umlauts.fix("müde", de, en), "already with umlaut");
         eq(null, Umlauts.fix("خانه", de, en), "persian unchanged");

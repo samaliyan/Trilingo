@@ -105,6 +105,26 @@ public final class StudyTest {
         eq("Geschenk", gift.result(Lang.DE).text, "German through the English word");
         ok(Dict.persian("ناشناخته", d, g, 0) == null, "unknown Persian word");
 
+        // ا for آ, slurs left out, half-spaces, English and German from the same meaning
+        Dict e2 = new Dict(Lang.EN, Arrays.asList(
+                "blue\tde=adjective:blau\tfa=adjective:آبی",
+                "fag\tde=noun:Schwuchtel\tfa=noun:کونی,ابی",
+                "Thursday\tde=noun:Donnerstag\tfa=noun:پنجشنبه",
+                "cream\tde=noun:Sahne,Creme\tfa=noun:کرم",
+                "worm\tde=noun:Wurm\tfa=noun:کرم"));
+        Dict g2 = new Dict(Lang.DE, Arrays.asList(
+                "blau\ten=adjective:blue\tfa=adjective:آبی",
+                "Wurm\ten=noun:worm\tfa=noun:کرم",
+                "Donnerstag\ten=noun:Thursday\tfa=noun:پنجشنبه",
+                "Sahne\ten=noun:cream\tfa=noun:کرم,خامه"));
+        eq("blue", Dict.persian("ابی", e2, g2, 0).result(Lang.EN).text, "ابی is آبی, not a slur");
+        ok(Dict.persian("کونی", e2, g2, 0) == null, "a slur is not offered");
+        eq("Thursday", Dict.persian("پنج‌شنبه", e2, g2, 0).result(Lang.EN).text, "with a half-space");
+        eq("Thursday", Dict.persian("پنج شنبه", e2, g2, 0).result(Lang.EN).text, "with a space");
+        Lookup cream = Dict.persian("کرم", e2, g2, 0);
+        eq("cream", cream.result(Lang.EN).text, "کرم: cream");
+        eq("Sahne", cream.result(Lang.DE).text, "and German of the same meaning, not Wurm");
+
         // automatic language
         eq(Lang.DE, Dict.choose("Haus", null, false, 0, d, g, en, de).source, "German-only word → German");
         eq(Lang.EN, Dict.choose("house", null, false, 0, d, g, en, de).source, "English-only word → English");

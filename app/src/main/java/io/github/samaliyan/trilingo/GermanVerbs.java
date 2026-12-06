@@ -110,9 +110,23 @@ final class GermanVerbs {
 
     /** Longest first, so "zurück" is found before "zu". */
     private static final String[] SEPARABLE = {"zusammen", "vorbei", "zurück", "herein", "heraus", "hinein",
-            "nieder", "weiter", "kennen", "statt", "fern", "fest", "fort", "teil", "auf", "aus", "bei", "ein", "her",
-            "hin", "los", "mit", "nach", "vor", "weg", "ab", "an", "zu"};
-    private static final String[] INSEPARABLE = {"miss", "zer", "emp", "ent", "ver", "be", "er", "ge"};
+            "nieder", "weiter", "wieder", "kennen", "durch", "unter", "statt", "fern", "fest", "fort", "teil", "über",
+            "voll", "auf", "aus", "bei", "ein", "her", "hin", "los", "mit", "nach", "vor", "weg", "ab", "an", "um", "zu"};
+    private static final String[] INSEPARABLE = {"hinter", "wider", "miss", "zer", "emp", "ent", "ver", "be", "er", "ge"};
+    /** Prefixes that are separable in some verbs (umziehen, wiederkommen) and inseparable in others. */
+    private static final String[] BOTH = {"wieder", "durch", "unter", "über", "voll", "um"};
+    /** Verbs with one of those prefixes that do not separate it (übersetzen → übersetzt, wiederholen → wiederholt). */
+    private static final Set<String> INSEPARABLE_VERBS = new HashSet<>(Arrays.asList(
+            "übersetzen", "übernachten", "überweisen", "überraschen", "überlegen", "übernehmen", "überholen",
+            "überzeugen", "übertreiben", "überprüfen", "überqueren", "überleben", "übertragen", "überfallen",
+            "überreden", "überwachen", "überwinden", "übergeben", "übersehen", "überstehen", "überschreiten",
+            "überschätzen", "überfordern", "überarbeiten", "überblicken", "überdenken", "überlassen", "übermitteln",
+            "unterschreiben", "unterrichten", "unterhalten", "unterbrechen", "unterscheiden", "unterstützen",
+            "untersuchen", "unternehmen", "unterlassen", "unterdrücken", "unterschätzen", "unterstreichen",
+            "unterwerfen", "unterzeichnen", "unterbieten", "unterliegen", "unterlaufen", "untersagen",
+            "durchsuchen", "durchqueren", "durchschauen", "durchdenken", "durchleben", "durchdringen",
+            "umarmen", "umgeben", "umfassen", "umringen", "umrunden", "umzingeln", "umkreisen", "umschreiben",
+            "wiederholen", "vollenden", "vollziehen", "vollbringen"));
 
     /** Common regular verbs that are often used with a separable prefix (aufmachen, einkaufen …). */
     private static final Set<String> COMMON_WEAK = new HashSet<>(Arrays.asList(
@@ -163,6 +177,15 @@ final class GermanVerbs {
         p.full = s;
         p.base = s;
         if (TABLE.containsKey(s)) return p;
+        if (INSEPARABLE_VERBS.contains(s)) {
+            for (String pre : BOTH) {
+                if (s.startsWith(pre)) {
+                    p.insep = pre;
+                    p.base = s.substring(pre.length());
+                    return p;
+                }
+            }
+        }
         for (String pre : SEPARABLE) {
             if (s.length() > pre.length() + 2 && s.startsWith(pre)) {
                 String rest = s.substring(pre.length());
@@ -362,6 +385,43 @@ final class GermanVerbs {
         return m;
     }
 
+    private static Map<String, String> participles;
+
+    /** Participle II → infinitive for the built-in irregular verbs (gestanden → stehen). */
+    private static synchronized Map<String, String> participles() {
+        if (participles != null) return participles;
+        Map<String, String> m = new HashMap<>();
+        for (String inf : TABLE.keySet()) m.putIfAbsent(participle(inf), inf);
+        participles = m;
+        return m;
+    }
+
+    /**
+     * The infinitive of a strong participle with a prefix: verstanden → verstehen, zerbrochen → zerbrechen
+     * (inseparable: no ge), angefangen → anfangen, eingeschlafen → einschlafen (separable + ge); null otherwise.
+     */
+    static String strongParticiple(String w) {
+        Map<String, String> pp = participles();
+        for (String pre : SEPARABLE) {
+            if (!w.startsWith(pre) || w.length() <= pre.length() + 4) continue;
+            String rest = w.substring(pre.length());
+            String inf = rest.startsWith("ge") ? pp.get(rest) : null;
+            if (inf != null && !INSEPARABLE_VERBS.contains(pre + inf)) return pre + inf;
+        }
+        for (String[] group : new String[][]{INSEPARABLE, BOTH}) {
+            for (String pre : group) {
+                if (!w.startsWith(pre) || w.length() <= pre.length() + 3) continue;
+                String rest = w.substring(pre.length());
+                if (rest.startsWith("ge") || pre.equals("ge")) continue;
+                String inf = pp.get("ge" + rest);
+                if (inf == null) continue;
+                if (group == BOTH && !INSEPARABLE_VERBS.contains(pre + inf)) continue;
+                return pre + inf;
+            }
+        }
+        return null;
+    }
+
     /** True if the word is a form of a built-in irregular verb (habe, ging, gegessen …) or such an infinitive. */
     static boolean isKnownForm(String word) {
         String w = Text.clean(word).toLowerCase(Locale.GERMAN);
@@ -379,6 +439,8 @@ final class GermanVerbs {
         if (w.contains(" ")) return null;
         String known = reverse().get(w);
         if (known != null) return known;
+        String strong = strongParticiple(w);
+        if (strong != null) return strong;
         if (isInfinitive(w)) return w;
         String rest = null;
         if (w.startsWith("ge") && w.endsWith("t") && w.length() > 5) rest = w.substring(2, w.length() - 1);

@@ -57,7 +57,19 @@ final class EnglishVerbs {
     /** Two-syllable verbs that double the last consonant (begin → beginning). */
     private static final Set<String> DOUBLE = new HashSet<>(Arrays.asList(
             "begin", "forget", "prefer", "admit", "occur", "refer", "control", "regret", "commit", "permit", "submit",
-            "omit", "equip", "upset", "compel", "propel", "patrol", "transfer", "deter", "forbid", "acquit"));
+            "omit", "equip", "upset", "compel", "propel", "patrol", "transfer", "deter", "forbid", "acquit", "quit",
+            "squat"));
+
+    /** Verbs in -ic that take k before -ed/-ing (panic → panicked, panicking). */
+    private static final Set<String> CK = new HashSet<>(Arrays.asList("panic", "picnic", "mimic", "traffic", "frolic"));
+
+    /** Modal verbs: no tenses of their own (no "musted", "shoulded"). */
+    private static final Set<String> MODALS = new HashSet<>(Arrays.asList(
+            "can", "could", "must", "should", "may", "might", "will", "would", "shall", "ought", "ought to"));
+
+    static boolean isModal(String w) {
+        return w != null && MODALS.contains(Text.clean(w).toLowerCase(Locale.ROOT));
+    }
 
     static boolean isIrregular(String base) {
         return TABLE.containsKey(base);
@@ -104,6 +116,7 @@ final class EnglishVerbs {
         if (b.endsWith("ie")) return b.substring(0, b.length() - 2) + "ying";
         if (b.endsWith("e") && !b.endsWith("ee") && !b.endsWith("ye") && !b.endsWith("oe") && b.length() > 2) return b.substring(0, b.length() - 1) + "ing";
         if (doubles(b)) return b + b.charAt(b.length() - 1) + "ing";
+        if (CK.contains(b)) return b + "king";
         return b + "ing";
     }
 
@@ -111,6 +124,7 @@ final class EnglishVerbs {
         if (b.endsWith("e")) return b + "d";
         if (b.endsWith("y") && b.length() > 1 && !vowel(b.charAt(b.length() - 2))) return b.substring(0, b.length() - 1) + "ied";
         if (doubles(b)) return b + b.charAt(b.length() - 1) + "ed";
+        if (CK.contains(b)) return b + "ked";
         return b + "ed";
     }
 
@@ -150,9 +164,10 @@ final class EnglishVerbs {
         return new ArrayList<>(new java.util.TreeSet<>(TABLE.keySet()));
     }
 
+    /** The tenses of an English verb; null when it is not one, or a modal verb (can, must, should …). */
     static Conjugation conjugate(String input) {
         String s = clean(input);
-        if (s == null) return null;
+        if (s == null || isModal(s)) return null;
         // Phrasal verbs ("give up"): the first word is conjugated, the rest follows.
         int sp = s.indexOf(' ');
         String b = sp < 0 ? s : s.substring(0, sp);
@@ -227,6 +242,7 @@ final class EnglishVerbs {
     /** Stem left after removing -ed/-ing: stopp → stop, mak → make, visit → visit. */
     private static String undo(String r) {
         int n = r.length();
+        if (r.endsWith("ck") && CK.contains(r.substring(0, n - 1))) return r.substring(0, n - 1);   // panick → panic
         if (n >= 3 && r.charAt(n - 1) == r.charAt(n - 2) && !vowel(r.charAt(n - 1)) && "lsfz".indexOf(r.charAt(n - 1)) < 0) return r.substring(0, n - 1);
         if (n <= 4 && vowelGroups(r) == 1 && n >= 2 && !vowel(r.charAt(n - 1)) && vowel(r.charAt(n - 2))
                 && (n == 2 || !vowel(r.charAt(n - 3))) && "wxy".indexOf(r.charAt(n - 1)) < 0) return r + "e";
