@@ -148,7 +148,13 @@ public final class LessonActivity extends Activity {
         if (lesson != null) build();
     };
 
+    @Override protected void onPause() {
+        stopMoving();           // the prefix stops moving (and stays in its place) when the screen is left
+        super.onPause();
+    }
+
     @Override protected void onDestroy() {
+        stopMoving();
         Speech.cancel(speechReady);
         super.onDestroy();
     }
@@ -309,6 +315,7 @@ public final class LessonActivity extends Activity {
     // ================================================================== the cards
 
     private void render(int dir) {
+        stopMoving();
         LessonCards.Card card = cards.get(pos);
         boolean last = card.type == LessonCards.DONE;
         if (last && !finished) {
@@ -478,12 +485,28 @@ public final class LessonActivity extends Activity {
         b.setOrientation(LinearLayout.VERTICAL);
         b.setBackground(ui.round(ui.bg, 16));
         b.setPadding(ui.dp(16), ui.dp(16), ui.dp(8), ui.dp(16));
+        int[] moving = LessonCards.keyMovingSpan(lesson);
+        String[] inf = moving == null ? null : LessonCards.splitInfinitive(lesson, lesson.marked.get(0));
+        if (inf != null) {
+            // separable verb: the infinitive in two colours above the sentence, "fern" + "sehen"
+            TextView i = ui.text(20, ui.text, Ui.MEDIUM);
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(inf[0] + inf[1]);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(GrammarViews.orange(ui)), 0, inf[0].length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new android.text.style.ForegroundColorSpan(ui.accent), inf[0].length(), sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, sb.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            i.setText(sb);
+            GrammarViews.direction(i, lesson.lang);
+            b.addView(i, Page.full(0, ui.dp(10)));
+        }
+        List<int[]> spans = Grammar.highlights(lesson, 0);
         TextView s = ui.text(21, ui.text, Ui.MEDIUM);
-        s.setText(highlighted(e[0], Grammar.highlights(lesson, 0), false));
+        s.setText(highlighted(e[0], spans, false));
         s.setLineSpacing(0, 1.2f);
         s.setTextIsSelectable(true);
         GrammarViews.direction(s, lesson.lang);
-        b.addView(say(s, e[0], lesson.lang));
+        View sentence = moving != null && android.animation.ValueAnimator.areAnimatorsEnabled()
+                ? movingPrefix(s, e[0], spans, moving) : s;
+        b.addView(say(sentence, e[0], lesson.lang));
         String tr = ex == Lang.FA || e.length < 3 ? e[1] : (lesson.lang == Lang.DE ? Lang.EN : Lang.DE) == ex ? e[2] : e[1];
         Lang trLang = tr.equals(e[1]) ? Lang.FA : ex;
         TextView t = ui.text(15, ui.sub, Ui.REGULAR);
@@ -492,6 +515,96 @@ public final class LessonActivity extends Activity {
         t.setPadding(0, 0, ui.dp(8), 0);
         b.addView(t, Page.full(ui.dp(8), 0));
         return b;
+    }
+
+    /** Stops the moving prefix of the first card (and shows the sentence as it is); null when nothing moves. */
+    private Runnable stopMoving;
+
+    private void stopMoving() {
+        Runnable r = stopMoving;
+        stopMoving = null;
+        if (r != null) r.run();
+    }
+
+    /**
+     * The key sentence of a separable-verb lesson with its prefix moving: a copy of the prefix ({@code mv}: verb
+     * start/end, prefix start/end) starts right after the verb and slides to its place at the end of the sentence,
+     * a few times, while the real prefix is transparent (the sentence keeps its text and its layout). Only when the
+     * sentence is on one line; otherwise it stays as it is.
+     */
+    private View movingPrefix(TextView s, String plain, List<int[]> spans, int[] mv) {
+        FrameLayout f = new FrameLayout(this);
+        f.addView(s, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        String prefix = plain.substring(mv[2], mv[3]);
+        int pad = ui.dp(3);
+        TextView o = ui.text(21, ui.text, Ui.MEDIUM);
+        o.setText(highlighted(prefix, java.util.Collections.singletonList(new int[]{0, prefix.length()}), false));
+        o.setMaxLines(1);
+        o.setPadding(pad, 0, pad, 0);
+        o.setBackground(ui.round(ui.bg, 6));      // covers the words it passes over
+        o.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        o.setClickable(false);
+        o.setFocusable(false);
+        o.setVisibility(View.INVISIBLE);
+        f.addView(o, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        CharSequence normal = highlighted(plain, spans, false);
+        android.text.SpannableStringBuilder hidden = new android.text.SpannableStringBuilder(normal);
+        hidden.setSpan(new android.text.style.ForegroundColorSpan(android.graphics.Color.TRANSPARENT), mv[2], mv[3],
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        f.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                f.removeOnLayoutChangeListener(this);
+                startMoving(s, o, normal, hidden, mv, pad);
+            }
+        });
+        return f;
+    }
+
+    private void startMoving(TextView s, TextView o, CharSequence normal, CharSequence hidden, int[] mv, int pad) {
+        android.text.Layout lay = s.getLayout();
+        if (isFinishing() || isDestroyed() || lay == null || lay.getLineCount() != 1 || o.getWidth() == 0
+                || lay.getLineForOffset(mv[0]) != 0 || lay.getLineForOffset(mv[3]) != 0) return;
+        stopMoving();
+        float left = s.getTotalPaddingLeft();
+        float from = left + lay.getPrimaryHorizontal(mv[1]) + s.getPaint().measureText(" ") - pad;
+        float to = left + lay.getPrimaryHorizontal(mv[2]) - pad;
+        o.setTranslationY(s.getTotalPaddingTop() + lay.getLineBaseline(0) - o.getBaseline());
+        android.animation.ValueAnimator va = android.animation.ValueAnimator.ofFloat(from, to);
+        va.setDuration(900);
+        va.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
+        va.addUpdateListener(a -> o.setTranslationX((float) a.getAnimatedValue()));
+        Runnable[] cycle = new Runnable[1];
+        Runnable stop = () -> {
+            va.removeAllListeners();
+            va.removeAllUpdateListeners();
+            va.cancel();
+            o.removeCallbacks(cycle[0]);
+            o.setVisibility(View.GONE);
+            s.setText(normal);
+        };
+        cycle[0] = new Runnable() {
+            int n;
+
+            @Override public void run() {
+                if (n++ >= 3) {
+                    if (stopMoving == stop) stopMoving();
+                    return;
+                }
+                if (n == 1) {
+                    s.setText(hidden);
+                    o.setVisibility(View.VISIBLE);
+                }
+                o.setTranslationX(from);
+                va.start();
+            }
+        };
+        va.addListener(new android.animation.AnimatorListenerAdapter() {
+            @Override public void onAnimationEnd(android.animation.Animator a) {
+                o.postDelayed(cycle[0], 1500);
+            }
+        });
+        stopMoving = stop;
+        o.postDelayed(cycle[0], 500);
     }
 
     /** Text with highlighted parts: orange and bold in a lesson; on a coloured card ({@code onAccent}) a light marker. */

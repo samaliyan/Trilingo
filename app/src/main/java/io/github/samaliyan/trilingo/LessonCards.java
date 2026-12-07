@@ -156,6 +156,71 @@ final class LessonCards {
         return w;
     }
 
+    // ------------------------------------------------------------------ the moving prefix (separable verbs)
+
+    /** True for a German lesson about separable verbs ("separable" / "trennbar" in its id or tags, not "inseparable"). */
+    static boolean separable(Grammar.Lesson l) {
+        if (l == null || l.lang != Lang.DE) return false;
+        List<String> names = new ArrayList<>(l.tags);
+        names.add(l.id);
+        for (String n : names) {
+            String s = n == null ? "" : n.toLowerCase(java.util.Locale.ROOT);
+            if (s.contains("insep") || s.contains("untrennbar")) continue;
+            if (s.contains("separable") || s.contains("trennbar") || s.contains("sep-verb")) return true;
+        }
+        return false;
+    }
+
+    /**
+     * In a marked sentence like "Ich *sehe* jeden Abend *fern*.": {verb start, verb end, prefix start, prefix end}
+     * in the sentence without the marks, when it has at least two marked parts, the last is one word that ends
+     * right before the closing punctuation, and other words stand between the first and the last. Else null.
+     */
+    static int[] movingSpan(String marked) {
+        if (marked == null) return null;
+        List<int[]> m = Grammar.marks(marked);
+        if (m.size() < 2) return null;
+        String plain = Grammar.stripMarks(marked);
+        int[] verb = m.get(0), pre = m.get(m.size() - 1);
+        String tail = plain.substring(pre[1]);
+        if (tail.isEmpty() || !tail.matches("[.!?…]+")) return null;
+        String word = plain.substring(pre[0], pre[1]);
+        if (!word.matches("\\p{L}+")) return null;
+        if (pre[0] == 0 || plain.charAt(pre[0] - 1) != ' ') return null;
+        if (verb[1] >= pre[0] || plain.substring(verb[1], pre[0]).trim().isEmpty()) return null;
+        return new int[]{verb[0], verb[1], pre[0], pre[1]};
+    }
+
+    /** {@link #movingSpan} of the lesson's first example (the one on its first card), for a separable-verb lesson only. */
+    static int[] keyMovingSpan(Grammar.Lesson l) {
+        if (!separable(l) || l.marked.isEmpty()) return null;
+        return movingSpan(l.marked.get(0));
+    }
+
+    /**
+     * The infinitive of the separable verb in a marked sentence, split in prefix and verb ("fern", "sehen"):
+     * the lesson's table (first column) or "words" entry that is the prefix and the verb of the sentence's
+     * first marked part (sehe → sehen). Null when there is none.
+     */
+    static String[] splitInfinitive(Grammar.Lesson l, String marked) {
+        int[] sp = movingSpan(marked);
+        if (l == null || sp == null) return null;
+        String plain = Grammar.stripMarks(marked);
+        java.util.Locale de = java.util.Locale.GERMAN;
+        String pre = plain.substring(sp[2], sp[3]).toLowerCase(de);
+        String lemma = GermanVerbs.lemma(plain.substring(sp[0], sp[1]));
+        List<String> candidates = new ArrayList<>();
+        for (String[] row : l.table) if (row.length > 0) candidates.add(row[0]);
+        candidates.addAll(l.words);
+        for (String c : candidates) {
+            String w = c == null ? "" : c.trim().toLowerCase(de);
+            if (!w.startsWith(pre) || w.length() < pre.length() + 3) continue;
+            String rest = w.substring(pre.length());
+            if (GermanVerbs.isInfinitive(w) && rest.equals(lemma)) return new String[]{pre, rest};
+        }
+        return null;
+    }
+
     /** Stars for a result: 3 all right, 2 at least half, 1 otherwise; 0 when there was nothing to answer. */
     static int stars(int right, int of) {
         if (of <= 0 || right < 0) return 0;

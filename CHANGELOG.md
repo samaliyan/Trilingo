@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.28 — 2026-12-07
+
+- Separable verbs: the prefix moves to the end of the sentence on the lesson's first card (the infinitive is shown above it, split in prefix and verb: fern + sehen). The movement stops after a few times, when you leave the card, and does not play when animations are turned off in the system settings.
+
 ## 1.27 — 2026-12-07
 
 A new Grammar section:

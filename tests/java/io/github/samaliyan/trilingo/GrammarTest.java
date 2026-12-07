@@ -395,6 +395,38 @@ public final class GrammarTest {
                 eq(i, LessonCards.map(fa, i, fa), l.id + ": the same plan: the same card");
             }
         }
+        // ---------------------------------------------------------------- the moving prefix of separable verbs
+        ok(Arrays.equals(new int[]{4, 8, 21, 25}, LessonCards.movingSpan("Ich *sehe* jeden Abend *fern*.")), "verb and prefix");
+        ok(LessonCards.movingSpan("*Kommst* du *mit*?") != null, "a question");
+        eq(null, LessonCards.movingSpan("Ich habe *ferngesehen*."), "one marked part: nothing moves");
+        eq(null, LessonCards.movingSpan("Ich *sehe* *fern*."), "nothing between verb and prefix");
+        eq(null, LessonCards.movingSpan("Ich *sehe* fern, *weil* ich müde bin."), "the last part not at the end");
+        eq(null, LessonCards.movingSpan("Ich *sehe* jeden Abend *fern*"), "no closing punctuation");
+        eq(null, LessonCards.movingSpan("Ich *sehe* jeden *Abend fern*."), "two words do not move");
+        eq(null, LessonCards.movingSpan("Ich *sehe* jeden Abend *fern."), "unpaired marks");
+        List<String> moving = new ArrayList<>();
+        for (Grammar.Lesson l : g.of(Lang.DE)) {
+            boolean sepLesson = LessonCards.separable(l);
+            if (LessonCards.keyMovingSpan(l) != null) moving.add(l.id);
+            for (int i = 0; i < l.marked.size(); i++) {
+                int[] mv = LessonCards.movingSpan(l.marked.get(i));
+                if (mv == null) continue;
+                String plain = l.examples.get(i)[0];
+                ok(mv[0] < mv[1] && mv[1] < mv[2] && mv[2] < mv[3] && plain.substring(mv[3]).matches("[.!?…]+"),
+                        l.id + ": the prefix ends the sentence: " + plain);
+                if (sepLesson) ok(LessonCards.splitInfinitive(l, l.marked.get(i)) != null, l.id + ": infinitive of " + plain);
+            }
+        }
+        eq(Arrays.asList("de-separable-verbs"), moving, "lessons whose first card moves the prefix");
+        ok(!LessonCards.separable(g.get("de-insep-verbs")), "inseparable verbs: not a separable lesson");
+        ok(!LessonCards.separable(g.get("de-modal-verbs")), "modal verbs: not a separable lesson");
+        Grammar.Lesson sv = g.get("de-separable-verbs");
+        eq("fern|sehen", String.join("|", LessonCards.splitInfinitive(sv, sv.marked.get(0))), "fernsehen split");
+        eq("an|rufen", String.join("|", LessonCards.splitInfinitive(sv, sv.marked.get(1))), "anrufen split");
+        eq("an|kommen", String.join("|", LessonCards.splitInfinitive(sv, sv.marked.get(2))), "ankommen split (from words)");
+        eq(null, LessonCards.splitInfinitive(sv, "Er *gibt* das Buch *ab*."), "abgeben: not in the lesson");
+        eq(null, LessonCards.splitInfinitive(sv, "Ich habe *ferngesehen*."), "no moving prefix: no split");
+
         // ---------------------------------------------------------------- table column widths
         int[] tw = LessonCards.tableWidths(new int[]{340, 80, 80}, new int[]{100, 60, 60}, 300);
         eq(135, tw[0], "wide first column: capped at 45% of the room");
