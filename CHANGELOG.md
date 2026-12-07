@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.30 — 2026-12-07
+
+- **Fuller grammar**: every lesson explains more, with "Common mistake" paragraphs about what Persian speakers typically get wrong (and why), notes on exceptions, and 10 examples (1680 in all, each with its key part highlighted).
+- **59 new lessons (168 in all)**, among them: numbers, time and dates; gender from word endings; welcher / was für ein; gern / mögen; dieser / jener; jemand / niemand; where nicht goes; the order of two objects; three lessons on adjective endings; modal particles (doch, mal, ja); wenn or ob; modal verbs in the Perfekt and passive; Konjunktiv II of strong verbs; the three uses of werden; English possessive 's, question words, numbers and time, present simple vs continuous, past simple vs present perfect, too/enough and so/such, bored/boring, make/do and say/tell, defining and non-defining relative clauses, reported questions and commands, and more.
+- All lessons were checked line by line by independent reviewers for correct grammar, natural examples and correct Persian.
+
 ## 1.29 — 2026-12-07
 
 - The prefix animation now plays when the sentence is on screen, loops, replays on tap; with animations off a still picture shows the move.

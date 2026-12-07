@@ -142,7 +142,7 @@ see: de-perfekt, de-praeteritum, de-modal-verbs
 
 اشتباه رایج: به du، wir و sie پسوند نمی‌دهند، چون فقط ich war را حفظ کرده‌اند: Du war krank → Du warst krank. Wir war zu Hause → Wir waren zu Hause.
 
-نکته: «بودم» و «داشتم» فارسی گاهی معنای استمراری دارند (داشتم کار می‌کردم). این را در آلمانی با war یا hatte نمی‌سازند، بلکه با گذشته‌ی معمولیِ خود فعل، اغلب همراه gerade: Ich habe gerade gearbeitet, als du angerufen hast.
+نکته: «داشتم» در فارسی گاهی معنای استمراری دارد (داشتم کار می‌کردم). این را در آلمانی با hatte یا war نمی‌سازند، بلکه با گذشته‌ی معمولیِ خود فعل، اغلب همراه gerade: Ich habe gerade gearbeitet, als du angerufen hast.
 --- en
 Even in speech, sein, haben and the modal verbs usually use the simple past (Präteritum), not the Perfekt: Ich war krank rather than Ich bin krank gewesen.
 
@@ -204,7 +204,7 @@ keys: Dativ, dative, مفعول غیرمستقیم, به کسی, dem, der, einem
 words: dem, einem, einer, meinem, meiner, ihm, ihr, ihnen, keinem, meinen
 see: de-nominative-accusative, de-prep-dative, de-dative-verbs, de-pronouns-cases, de-object-order, de-n-declension
 --- fa
-Dativ معمولاً برای «به کسی» است: کسی که چیزی را دریافت می‌کند. سؤالش Wem? (به چه کسی؟) است: Ich gebe dem Kind einen Apfel (سیب را به بچه می‌دهم).
+Dativ معمولاً برای «به کسی» است: کسی که چیزی را دریافت می‌کند. سؤالش Wem? (به چه کسی؟) است: Ich gebe dem Kind einen Apfel (یک سیب به بچه می‌دهم).
 
 حرف تعریف‌ها در Dativ:
 • مذکر و خنثی: dem / einem
@@ -340,7 +340,7 @@ Common mistake: Persian has one word "u" for he and she, so learners mix up ihm 
 
 Common mistake: mixing up mir and mich: Kannst du mich helfen? → Kannst du mir helfen?
 
-Common mistake: putting the object pronoun late, as in Persian or English. In German pronouns come early, right after the verb or subject: Ich sehe morgen dich → Ich sehe dich morgen.
+Common mistake: putting the object pronoun late, as in Persian. In German pronouns come early, right after the verb or subject: Ich sehe morgen dich → Ich sehe dich morgen.
 
 Note: the formal Sie and Ihnen are always written with a capital letter, even in the middle of a sentence: Ich danke Ihnen.
 --- de
@@ -879,7 +879,7 @@ Hinweis: fragen und anrufen haben ein Akkusativobjekt: Ich frage dich. Ich rufe 
 --- examples
 Kann ich *Ihnen* *helfen*? | می‌توانم کمکتان کنم؟ | Can I help you?
 Das Buch *gehört* *meinem Bruder*. | کتاب مال برادرم است. | The book belongs to my brother.
-Die Suppe *schmeckt* *mir* sehr gut. | سوپ خیلی به من مزه می‌دهد. | I really like the soup.
+Die Suppe *schmeckt* *mir* sehr gut. | سوپ به نظرم خیلی خوشمزه است. | I really like the soup.
 Ich *danke* *dir* für deine Hilfe. | از کمکت ممنونم. | Thank you for your help.
 Meine Familie *fehlt* *mir*. | دلم برای خانواده‌ام تنگ شده. | I miss my family.
 *Gefallen* *dir* die Schuhe? | از این کفش‌ها خوشت می‌آید؟ | Do you like the shoes?
@@ -963,7 +963,7 @@ wir | uns | uns
 ihr | euch | euch
 sie / Sie | sich | sich
 --- examples
-Ich *freue mich* auf das Wochenende. | منتظر آخر هفته‌ام (با خوشحالی). | I'm looking forward to the weekend.
+Ich *freue mich* auf das Wochenende. | بی‌صبرانه منتظر آخر هفته‌ام. | I'm looking forward to the weekend.
 *Beeil dich*, der Bus kommt! | عجله کن، اتوبوس دارد می‌آید! | Hurry up, the bus is coming!
 *Erinnerst* du *dich* an ihn? | او را یادت می‌آید؟ | Do you remember him?
 Ich *putze mir* die Zähne. | مسواک می‌زنم. | I'm brushing my teeth.
@@ -1224,8 +1224,8 @@ Sie steht auf *und* trinkt einen Kaffee. | بلند می‌شود و یک قهو
 level: A2
 cat: sentences
 title.fa: جمله‌ی وابسته: weil، dass، wenn، ob — فعل به آخر جمله می‌رود
-title.en: Subordinate clauses: weil, dass, wenn – the verb goes to the end
-title.de: Nebensätze mit weil, dass, wenn – Verb am Ende
+title.en: Subordinate clauses: weil, dass, wenn, ob – the verb goes to the end
+title.de: Nebensätze mit weil, dass, wenn, ob – Verb am Ende
 keys: Nebensatz, subordinate clause, جمله وابسته, weil, dass, wenn, obwohl, فعل آخر جمله, Verb am Ende, because, that, if, ob, whether, چون, که, اگر, comma
 words: weil, dass, wenn, obwohl, ob, damit, als, bevor, nachdem, während
 see: de-conjunctions, de-temporal-clauses, de-indirect-questions, de-word-order-v2, de-wenn-ob
@@ -1392,7 +1392,7 @@ see: de-adjective-endings, de-adj-endings-weak, de-adj-endings-mixed
 • صفت عالی (بیشترین): am + صفت + sten: am schnellsten. یا قبل از اسم: der schnellste Zug.
 • برابری: so … wie: Sie ist so alt wie ich.
 
-بیشتر صفت‌های یک‌هجایی اوملاوت می‌گیرند: alt → älter → am ältesten، groß → größer → am größten، jung → jünger.
+بسیاری از صفت‌های یک‌هجایی که a، o یا u دارند اوملاوت می‌گیرند: alt → älter → am ältesten، groß → größer → am größten، jung → jünger.
 
 بی‌قاعده‌ها را حفظ کن: gut → besser → am besten، viel → mehr → am meisten، gern → lieber → am liebsten، hoch → höher → am höchsten، nah → näher → am nächsten.
 
@@ -1416,9 +1416,9 @@ see: de-adjective-endings, de-adj-endings-weak, de-adj-endings-mixed
 • Superlative: am + adjective + sten: am schnellsten, or before a noun: der schnellste Zug.
 • Equality: so … wie: Sie ist so alt wie ich.
 
-Most one-syllable adjectives add an umlaut: alt → älter → am ältesten, groß → größer → am größten.
+Many one-syllable adjectives with a, o or u add an umlaut: alt → älter → am ältesten, groß → größer → am größten.
 
-Irregular: gut → besser → am besten, viel → mehr → am meisten, gern → lieber → am liebsten, hoch → höher, nah → näher → am nächsten.
+Irregular: gut → besser → am besten, viel → mehr → am meisten, gern → lieber → am liebsten, hoch → höher → am höchsten, nah → näher → am nächsten.
 
 Adjectives ending in -t, -d, -s, -ß, -z take -esten: am kältesten.
 
@@ -1461,7 +1461,7 @@ Im Winter ist es hier *am kältesten*. | اینجا زمستان از همه س�
 Das ist das *beste* Restaurant der Stadt. | این بهترین رستوران شهر است. | This is the best restaurant in town.
 Mein Handy ist *nicht so teuer wie* deins. | گوشی من به گرانیِ گوشی تو نیست. | My phone isn't as expensive as yours.
 Heute ist es *viel wärmer als* gestern. | امروز خیلی گرم‌تر از دیروز است. | It's much warmer today than yesterday.
-Wer ist *am ältesten* in deiner Familie? | در خانواده‌تان چه کسی از همه بزرگ‌تر است؟ | Who is the oldest in your family?
+Wer ist *am ältesten* in deiner Familie? | در خانواده‌ات چه کسی از همه بزرگ‌تر است؟ | Who is the oldest in your family?
 Ich suche eine *größere* Wohnung. | دنبال یک آپارتمان بزرگ‌تر می‌گردم. | I'm looking for a bigger flat.
 Am Wochenende schlafe ich *am liebsten* lange. | آخر هفته بیشتر از هر چیز دوست دارم زیاد بخوابم. | At the weekend I like sleeping in most of all.
 
@@ -1542,7 +1542,7 @@ Ich trinke gern *kaltes* Wasser. | آب سرد را دوست دارم. | I like 
 Das ist ein *schönes* Geschenk. | این هدیه‌ی قشنگی است. | That's a lovely present.
 Wir haben eine *große* Wohnung gemietet. | یک آپارتمان بزرگ اجاره کرده‌ایم. | We've rented a big flat.
 Ich suche den *roten* Pullover. | دنبال پلیور قرمز می‌گردم. | I'm looking for the red jumper.
-Er fährt ein *altes* Auto. | او یک ماشین قدیمی دارد. | He drives an old car.
+Er fährt ein *altes* Auto. | او یک ماشین قدیمی می‌راند. | He drives an old car.
 Das Hotel hat *schöne* Zimmer. | هتل اتاق‌های قشنگی دارد. | The hotel has nice rooms.
 Wir wohnen in einem *alten* Haus mit einem *großen* Garten. | در یک خانه‌ی قدیمی با یک باغ بزرگ زندگی می‌کنیم. | We live in an old house with a big garden.
 
@@ -1916,7 +1916,7 @@ sie / Sie | werden
 --- examples
 Ich *werde* dich nie *vergessen*. | هرگز فراموشت نخواهم کرد. | I will never forget you.
 Morgen *wird* es *regnen*. | فردا باران خواهد آمد. | It will rain tomorrow.
-*Nächstes Jahr* fliegen wir nach Kanada. | سال بعد به کانادا پرواز می‌کنیم. | Next year we're flying to Canada.
+*Nächstes Jahr* fliegen wir nach Kanada. | سال آینده به کانادا پرواز می‌کنیم. | Next year we're flying to Canada.
 Sie *wird* wohl noch im Büro *sein*. | احتمالاً هنوز در دفتر است. | She's probably still at the office.
 Mein Sohn will Pilot *werden*. | پسرم می‌خواهد خلبان شود. | My son wants to become a pilot.
 Ich *werde* dir morgen *helfen*. | فردا کمکت خواهم کرد. | I'll help you tomorrow.
@@ -2260,7 +2260,7 @@ eben | so ist es, nicht zu ändern | Das ist *eben* so.
 halt | so ist es (eher süddeutsch) | Dann warten wir *halt*.
 --- examples
 Kannst du *mal* das Fenster aufmachen? | می‌توانی یک لحظه پنجره را باز کنی؟ | Could you open the window for a sec?
-Komm *doch* mit ins Kino! | بیا با ما سینما دیگر! | Why don't you come to the cinema with us!
+Komm *doch* mit ins Kino! | خب تو هم با ما بیا سینما! | Why don't you come to the cinema with us!
 Das habe ich dir *doch* gesagt! | من که به تو گفته بودم! | I told you so!
 Das ist *ja* super! | این که عالی است! | That's great!
 Wie heißt du *denn*? | خب، اسمت چیست؟ | So what's your name?

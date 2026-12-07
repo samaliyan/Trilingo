@@ -225,7 +225,7 @@ If I had more money, I would travel more (اگر پول بیشتری داشتم�
 • would در گفتار کوتاه می‌شود: I'd، you'd، we'd، they'd.
 
 اشتباه رایج:
-• would در بخش if، چون در فارسی هر دو بخش «می‌…» دارند (اگر داشتم، می‌خریدم): If I would have money, I would buy it → If I had money, I would buy it.
+• would در بخش if، چون در فارسی بخش «اگر» هم اغلب مثل بخش نتیجه «می‌…» دارد (اگر می‌دانستم، می‌گفتم): If I would have money, I would buy it → If I had money, I would buy it.
 • استفاده از نوع یک برای چیزی که واقعی نیست: If I am you, I will call her → If I were you, I would call her.
 • فکر کردن که گذشته‌ی ساده اینجا معنای گذشته دارد. If I had a car یعنی «اگر (الان) ماشین داشتم»: If I have a car now, I would … → If I had a car now, I would …
 
@@ -241,7 +241,7 @@ With be, were is used for all persons: If I were you, I'd take the job. could/mi
 • would is often shortened: I'd, you'd, we'd, they'd.
 
 Common mistake:
-• would in the if-part, because in Persian both parts have the same verb form: If I would have money, I would buy it → If I had money, I would buy it.
+• would in the if-part, because in Persian the if-part often has the same "mi-" form as the result (اگر می‌دانستم، می‌گفتم): If I would have money, I would buy it → If I had money, I would buy it.
 • the first conditional for something unreal: If I am you, I will call her → If I were you, I would call her.
 • thinking the past simple here means the past. If I had a car means "if I had a car now": If I have a car now, I would … → If I had a car now, I would …
 
@@ -415,8 +415,8 @@ Hinweis: Formell kann die Präposition vor which/whom stehen (the person to whom
 The woman *who* lives upstairs is a teacher. | خانمی که طبقه‌ی بالا زندگی می‌کند معلم است. | Die Frau, die oben wohnt, ist Lehrerin.
 Is this *the book you* were talking about? | این همان کتابی است که درباره‌اش حرف می‌زدی؟ | Ist das das Buch, von dem du gesprochen hast?
 I have a friend *whose* father is a pilot. | دوستی دارم که پدرش خلبان است. | Ich habe einen Freund, dessen Vater Pilot ist.
-That's the restaurant *where* we first met. | آن رستورانی است که اولین بار همدیگر را آنجا دیدیم. | Das ist das Restaurant, wo wir uns kennengelernt haben.
-My car, *which* is ten years old, still runs well. | ماشینم که ده سال دارد، هنوز خوب کار می‌کند. | Mein Auto, das zehn Jahre alt ist, fährt noch gut.
+That's the restaurant *where* we first met. | این همان رستورانی است که اولین بار آنجا همدیگر را دیدیم. | Das ist das Restaurant, wo wir uns kennengelernt haben.
+My car, *which* is ten years old, still runs well. | ماشینم که ده سال عمر دارد، هنوز خوب کار می‌کند. | Mein Auto, das zehn Jahre alt ist, fährt noch gut.
 The man *who* called you didn't leave his name. | مردی که به تو زنگ زد اسمش را نگفت. | Der Mann, der dich angerufen hat, hat seinen Namen nicht hinterlassen.
 This is the phone *that* I bought last week. | این همان گوشی‌ای است که هفته‌ی پیش خریدم. | Das ist das Handy, das ich letzte Woche gekauft habe.
 He passed the exam, *which* surprised everyone. | امتحان را قبول شد و این همه را غافلگیر کرد. | Er hat die Prüfung bestanden, was alle überrascht hat.
@@ -492,7 +492,7 @@ He *asked if* I *could* help him. | پرسید آیا می‌توانم کمکش
 The doctor *told* me *to rest*. | دکتر به من گفت استراحت کنم. | Der Arzt hat mir gesagt, ich soll mich ausruhen.
 She *says* she *is* tired. | می‌گوید خسته است. | Sie sagt, sie ist müde.
 He *said* he *would call* me *the next day*. | گفت فردای آن روز به من زنگ می‌زند. | Er sagte, er würde mich am nächsten Tag anrufen.
-They *told* us they *had moved* to Berlin. | به ما گفتند که به برلین رفته‌اند. | Sie erzählten uns, dass sie nach Berlin gezogen waren.
+They *told* us they *had moved* to Berlin. | به ما گفتند که به برلین نقل مکان کرده‌اند. | Sie erzählten uns, dass sie nach Berlin gezogen waren.
 She *said* she *couldn't* come to the party. | گفت نمی‌تواند به مهمانی بیاید. | Sie sagte, sie könne nicht zur Party kommen.
 He *explained* that the train *had been cancelled*. | توضیح داد که قطار لغو شده است. | Er erklärte, dass der Zug ausgefallen war.
 
@@ -559,7 +559,7 @@ Hinweis: need + -ing hat im britischen Englisch passive Bedeutung: The car needs
 He *stopped smoking* last year. | پارسال سیگار را ترک کرد. | Er hat letztes Jahr mit dem Rauchen aufgehört.
 We *stopped to buy* some water. | ایستادیم تا آب بخریم. | Wir haben angehalten, um Wasser zu kaufen.
 *Remember to call* your mother. | یادت باشد به مادرت زنگ بزنی. | Denk daran, deine Mutter anzurufen.
-I *remember visiting* this place as a child. | یادم هست بچه که بودم اینجا آمدم. | Ich erinnere mich, als Kind hier gewesen zu sein.
+I *remember visiting* this place as a child. | یادم هست بچه که بودم به اینجا آمده بودم. | Ich erinnere mich, als Kind hier gewesen zu sein.
 *Try turning* it off and on again. | امتحان کن خاموش و روشنش کنی. | Versuch mal, es aus- und wieder einzuschalten.
 I'll never *forget seeing* the sea for the first time. | هیچ‌وقت اولین باری را که دریا را دیدم فراموش نمی‌کنم. | Ich werde nie vergessen, wie ich zum ersten Mal das Meer gesehen habe.
 Sorry, I *forgot to buy* bread. | ببخشید، یادم رفت نان بخرم. | Entschuldigung, ich habe vergessen, Brot zu kaufen.
@@ -696,12 +696,12 @@ Hinweis: can für allgemeine Möglichkeit ist richtig: It can be cold here in Ap
 --- examples
 You *must be* hungry after the trip. | حتماً بعد از سفر گرسنه‌ای. | Nach der Reise musst du hungrig sein.
 He *might be* in a meeting. | شاید در جلسه باشد. | Er ist vielleicht in einer Besprechung.
-That *can't be* Ali – he's in London. | آن نمی‌تواند علی باشد – او لندن است. | Das kann nicht Ali sein – er ist in London.
+That *can't be* Ali – he's in London. | امکان ندارد علی باشد – او در لندن است. | Das kann nicht Ali sein – er ist in London.
 It *may rain* later. | شاید بعداً باران بیاید. | Später könnte es regnen.
 The lights are off – they *must be* asleep. | چراغ‌ها خاموش است – حتماً خوابیده‌اند. | Das Licht ist aus – sie schlafen bestimmt.
 She's not answering. She *must be sleeping*. | جواب نمی‌دهد. حتماً خواب است. | Sie geht nicht ran. Sie schläft bestimmt.
 He *might not know* the answer. | شاید جواب را نداند. | Vielleicht kennt er die Antwort nicht.
-You *can't be* serious! | نمی‌شود که جدی بگویی! | Das kann nicht dein Ernst sein!
+You *can't be* serious! | جدی که نمی‌گویی! | Das kann nicht dein Ernst sein!
 Someone's at the door. It *could be* the postman. | کسی پشت در است. شاید پستچی باشد. | Jemand ist an der Tür. Das könnte der Briefträger sein.
 They've got three cars – they *must be* rich. | سه تا ماشین دارند – حتماً پولدارند. | Sie haben drei Autos – sie müssen reich sein.
 
@@ -732,7 +732,7 @@ tag از همان فعل کمکی جمله ساخته می‌شود (is، can، 
 اشتباه رایج:
 • یک tag ثابت برای همه، چون فارسی «نه؟» و آلمانی «oder?» همیشه یکی‌اند: You are coming, isn't it? → You are coming, aren't you?
 • تکرار اسم به جای ضمیر: Ali is here, isn't Ali? → Ali is here, isn't he?
-• جواب Yes به معنای «نه، درسته» مثل فارسی: "You don't like fish, do you?" "Yes." (یعنی دوست ندارم) → "No, I don't."
+• جواب Yes به معنای «آره، درسته (دوست ندارم)» مثل فارسی: "You don't like fish, do you?" "Yes." (یعنی دوست ندارم) → "No, I don't."
 
 نکته: با have به معنای داشتن tag با do می‌آید: You have a car, don't you? ولی با have got: You've got a car, haven't you?
 --- en
@@ -1013,7 +1013,7 @@ The phone *that* I bought last week has stopped working. | گوشی‌ای که 
 This book, *which* I read on holiday, is really funny. | این کتاب که در تعطیلات خواندمش، خیلی خنده‌دار است. | Dieses Buch, das ich im Urlaub gelesen habe, ist wirklich lustig.
 It's the best film *that* I've ever seen. | بهترین فیلمی است که تا حالا دیده‌ام. | Das ist der beste Film, den ich je gesehen habe.
 Everything *that* he said was true. | هر چیزی که گفت درست بود. | Alles, was er gesagt hat, war wahr.
-She didn't call me back, *which* made me angry. | دیگر به من زنگ نزد و همین عصبانی‌ام کرد. | Sie hat mich nicht zurückgerufen, was mich geärgert hat.
+She didn't call me back, *which* made me angry. | دوباره به من زنگ نزد و همین عصبانی‌ام کرد. | Sie hat mich nicht zurückgerufen, was mich geärgert hat.
 My sister, *whose* husband is a chef, loves cooking. | خواهرم که شوهرش آشپز است، عاشق آشپزی است. | Meine Schwester, deren Mann Koch ist, kocht sehr gern.
 The cake *you made* was delicious. | کیکی که درست کردی خوشمزه بود. | Der Kuchen, den du gebacken hast, war lecker.
 
@@ -1449,7 +1449,7 @@ see: en-adverbs, en-countable, en-comparatives
 very یا too؟ very فقط تأکید است (The bag is very heavy, but I can carry it)، too یعنی «بیش از حد، نمی‌شود» (The bag is too heavy – I can't carry it).
 
 اشتباه رایج:
-• too به جای very برای تعریف، چون «خیلی» فارسی برای هر دو است: This food is too delicious! → This food is very delicious! / This food is so delicious!
+• too به جای very برای تعریف، چون «خیلی» فارسی برای هر دو است: This food is too delicious! → This food is really delicious! / This food is so delicious!
 • enough قبل از صفت، به ترتیب فارسی («به اندازه‌ی کافی بزرگ»): He isn't enough old → He isn't old enough.
 • so قبل از a + اسم: It was so a good party → It was such a good party.
 
@@ -1466,7 +1466,7 @@ very یا too؟ very فقط تأکید است (The bag is very heavy, but I can 
 very or too? very only makes the word stronger (The bag is very heavy, but I can carry it); too means it's a problem (The bag is too heavy – I can't carry it).
 
 Common mistake:
-• too instead of very as praise, because Persian "خیلی" covers both: This food is too delicious! → This food is very delicious! / This food is so delicious!
+• too instead of very as praise, because Persian "خیلی" covers both: This food is too delicious! → This food is really delicious! / This food is so delicious!
 • enough before an adjective, following Persian word order: He isn't enough old → He isn't old enough.
 • so before a + noun: It was so a good party → It was such a good party.
 
@@ -1479,7 +1479,7 @@ too + Adjektiv = zu (Problem): This coffee is too hot. too much + Unzählbares, 
 very oder too? very = sehr, too = zu (es geht nicht): The bag is too heavy – I can't carry it.
 
 Typischer Fehler:
-• too als Lob: This food is too delicious! → This food is very delicious!
+• too als Lob: This food is too delicious! → This food is really delicious!
 • enough vor dem Adjektiv: He isn't enough old → He isn't old enough.
 • so a: It was so a good party → It was such a good party.
 
@@ -1497,7 +1497,7 @@ It's *so* hot today! | امروز خیلی گرم است! | Heute ist es so hei�
 She's *such a* kind person. | آدم خیلی مهربانی است. | Sie ist so ein freundlicher Mensch.
 The film was *so* boring *that* I fell asleep. | فیلم آن‌قدر خسته‌کننده بود که خوابم برد. | Der Film war so langweilig, dass ich eingeschlafen bin.
 This tea is *too hot* to drink. | این چای برای خوردن زیادی داغ است. | Dieser Tee ist zu heiß zum Trinken.
-There are *too many* people here. | اینجا آدم زیادی هست. | Hier sind zu viele Leute.
+There are *too many* people here. | اینجا بیش از حد شلوغ است. | Hier sind zu viele Leute.
 He isn't *old enough* to drive. | هنوز به سن رانندگی نرسیده است. | Er ist noch nicht alt genug, um Auto zu fahren.
 Do we have *enough* chairs for everyone? | برای همه صندلی کافی داریم؟ | Haben wir genug Stühle für alle?
 It was *such* bad weather *that* we stayed at home. | هوا آن‌قدر بد بود که خانه ماندیم. | Das Wetter war so schlecht, dass wir zu Hause geblieben sind.

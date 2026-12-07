@@ -334,7 +334,7 @@ Gestern | habe | ich Pizza | gegessen.
 Wir *lernen* am Abend Deutsch. | ما عصرها آلمانی می‌خوانیم. | We study German in the evening.
 Am Abend *lernen* wir Deutsch. | عصرها آلمانی می‌خوانیم. | In the evening we study German.
 Morgen *fahre* ich nach Berlin. | فردا به برلین می‌روم. | Tomorrow I'm going to Berlin.
-Den Film *kenne* ich schon. | این فیلم را قبلاً دیده‌ام (می‌شناسم). | I already know the film.
+Den Film *kenne* ich schon. | این فیلم را از قبل می‌شناسم. | I already know the film.
 Ich *muss* heute lange *arbeiten*. | امروز باید تا دیر وقت کار کنم. | I have to work late today.
 Heute *habe* ich keine Zeit. | امروز وقت ندارم. | I have no time today.
 In Berlin *wohnt* meine Schwester. | خواهرم در برلین زندگی می‌کند. | My sister lives in Berlin.
@@ -1000,7 +1000,7 @@ sie / Sie | können | müssen | wollen | dürfen | möchten
 Ich *kann* gut *kochen*. | من خوب آشپزی بلدم. | I can cook well.
 Du *musst* heute nicht *arbeiten*. | امروز لازم نیست کار کنی. | You don't have to work today.
 Hier *darf* man nicht *parken*. | اینجا نباید پارک کرد. | You aren't allowed to park here.
-Wir *wollen* nächstes Jahr nach Deutschland *ziehen*. | می‌خواهیم سال بعد به آلمان برویم. | We want to move to Germany next year.
+Wir *wollen* nächstes Jahr nach Deutschland *ziehen*. | می‌خواهیم سال آینده به آلمان نقل مکان کنیم. | We want to move to Germany next year.
 Ich *möchte* einen Tee, bitte. | یک چای می‌خواهم، لطفاً. | I'd like a tea, please.
 *Kannst* du mir *helfen*? | می‌توانی به من کمک کنی؟ | Can you help me?
 Ich *muss* jetzt nach Hause. | الان باید بروم خانه. | I have to go home now.
@@ -1215,7 +1215,7 @@ Was *gibt es* heute zum Mittagessen? | امروز ناهار چه داریم؟ |
 In meiner Stadt *gibt es* keinen Bahnhof. | در شهر من ایستگاه قطار نیست. | There is no train station in my town.
 *Es gibt* ein Problem. | یک مشکل هست. | There is a problem.
 Am Sonntag arbeitet *man* hier nicht. | اینجا یکشنبه‌ها کار نمی‌کنند. | People don't work here on Sundays.
-Was macht *man* am Wochenende in Wien? | آخر هفته در وین چه کار می‌شود کرد؟ | What do people do in Vienna at the weekend?
+Was macht *man* am Wochenende in Wien? | مردم آخر هفته در وین چه کار می‌کنند؟ | What do people do in Vienna at the weekend?
 
 === de-numbers
 level: A1

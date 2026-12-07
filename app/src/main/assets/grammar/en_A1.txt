@@ -628,7 +628,7 @@ see: en-countable, en-plural
 --- fa
 • a / an = یک، برای اسم مفرد قابل‌شمارش که اولین بار گفته می‌شود: I have a car. an قبل از «صدای» حرف صدادار: an apple، an hour (h خوانده نمی‌شود)، ولی a university (صدای «یو»).
 • the = همان، معین: چیزی که هر دو می‌دانیم کدام است، یا بار دوم: I have a car. The car is red. و برای چیزهای یکتا: the sun، the internet.
-• بدون حرف تعریف: برای حرف کلی با اسم جمع یا غیرقابل‌شمارش: I like cats. Water is important. و همچنین اسم شهر و کشور و زبان: in Germany، I speak English.
+• بدون حرف تعریف: برای حرف کلی با اسم جمع یا غیرقابل‌شمارش: I like cats. Water is important. و همچنین بیشتر اسم‌های شهر و کشور و زبان: in Germany، I speak English.
 
 برای شغل حتماً a لازم است: She is a teacher (نه She is teacher).
 
@@ -1035,7 +1035,7 @@ can برای توانایی (I can swim)، اجازه (You can sit here) و در
 • بعدش فعل ساده بدون to: I can speak (نه can to speak).
 • منفی: can't / cannot. سؤال: Can you …?
 • گذشته: could / couldn't: I couldn't sleep.
-• Could you …? مؤدبانه‌تر از Can you … ? است.
+• Could you …? مؤدبانه‌تر از Can you …? است.
 
 • جواب کوتاه: Can you swim? – Yes, I can. / No, I can't.
 • can برای امکان هم هست: You can buy tickets online.
@@ -1088,7 +1088,7 @@ I *can speak* a little German. | کمی آلمانی بلدم. | Ich kann ein bi
 *Can* I open the window? | می‌توانم پنجره را باز کنم؟ | Darf ich das Fenster öffnen?
 She *can't* come today. | امروز نمی‌تواند بیاید. | Sie kann heute nicht kommen.
 *Could* you speak more slowly, please? | ممکن است لطفاً آهسته‌تر صحبت کنید؟ | Könnten Sie bitte langsamer sprechen?
-When I was young, I *could* run very fast. | جوان که بودم، خیلی تند می‌دویدم. | Als ich jung war, konnte ich sehr schnell laufen.
+When I was young, I *could* run very fast. | جوان که بودم، می‌توانستم خیلی تند بدوم. | Als ich jung war, konnte ich sehr schnell laufen.
 *Can* you *swim*? – Yes, I *can*. | شنا بلدی؟ – بله، بلدم. | Kannst du schwimmen? – Ja.
 You *can't park* here. | اینجا نمی‌توانی پارک کنی. | Hier darfst du nicht parken.
 *Can* I *have* the bill, please? | می‌شود لطفاً صورت‌حساب را بیاورید؟ | Kann ich bitte die Rechnung haben?
@@ -1160,7 +1160,7 @@ Hinweis: Die Antwort auf einen Vorschlag mit let's ist oft: Yes, let's! Verneint
 Please *sit down*. | لطفاً بنشینید. | Bitte setzen Sie sich.
 *Don't forget* your keys! | کلیدهایت را فراموش نکن! | Vergiss deine Schlüssel nicht!
 *Let's* have a break. | بیا استراحت کنیم. | Lass uns eine Pause machen.
-*Turn* left at the traffic lights. | سر چراغ راهنمایی بپیچ چپ. | Biegen Sie an der Ampel links ab.
+*Turn* left at the traffic lights. | سر چراغ راهنمایی به چپ بپیچ. | Biegen Sie an der Ampel links ab.
 *Don't worry*, everything is fine. | نگران نباش، همه چیز خوب است. | Mach dir keine Sorgen, alles ist gut.
 *Be* careful! The floor is wet. | مواظب باش! زمین خیس است. | Sei vorsichtig! Der Boden ist nass.
 *Don't be* late tomorrow. | فردا دیر نکن. | Komm morgen nicht zu spät.
@@ -1242,7 +1242,7 @@ Your keys are *on* the table. | کلیدهایت روی میز است. | Deine S
 She's *at* work. | او سر کار است. | Sie ist auf der Arbeit.
 We live *in* a small flat *in* the city centre. | ما در یک آپارتمان کوچک در مرکز شهر زندگی می‌کنیم. | Wir wohnen in einer kleinen Wohnung im Stadtzentrum.
 See you *on* Friday evening. | جمعه عصر می‌بینمت. | Wir sehen uns am Freitagabend.
-We're travelling to Shiraz *next week*. | هفته‌ی بعد به شیراز سفر می‌کنیم. | Nächste Woche reisen wir nach Schiras.
+We're travelling to Shiraz *next week*. | هفته‌ی آینده به شیراز سفر می‌کنیم. | Nächste Woche reisen wir nach Schiras.
 The children are *at* school. | بچه‌ها مدرسه‌اند. | Die Kinder sind in der Schule.
 I usually read *in* bed *at* night. | معمولاً شب‌ها در رختخواب کتاب می‌خوانم. | Ich lese nachts meistens im Bett.
 I saw him *on* the train. | او را در قطار دیدم. | Ich habe ihn im Zug gesehen.
@@ -1487,7 +1487,7 @@ Typischer Fehler: Im Persischen gibt es für „dieser“ und „diese (Plural)�
 Hinweis: Im Deutschen sagt man oft einfach „das“ (Das sind meine Kinder); im Englischen muss man these oder those wählen.
 --- examples
 *This* coffee is very hot. | این قهوه خیلی داغ است. | Dieser Kaffee ist sehr heiß.
-Are *these* your glasses? | این‌ها عینک توست؟ | Ist das deine Brille?
+Are *these* your glasses? | این عینک مال توست؟ | Ist das deine Brille?
 Who is *that* man? | آن مرد کیست؟ | Wer ist der Mann da?
 *Those* shoes are expensive. | آن کفش‌ها گران‌اند. | Die Schuhe da sind teuer.
 *That's* a great idea! | فکر خیلی خوبی است! | Das ist eine tolle Idee!

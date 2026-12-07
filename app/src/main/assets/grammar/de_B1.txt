@@ -103,7 +103,7 @@ Früher *gab* es hier einen Bahnhof. | قبلاً اینجا یک ایستگاه
 Als Kind *wohnte* ich in Teheran. | در کودکی در تهران زندگی می‌کردم. | As a child I lived in Tehran.
 Gestern *hatte* ich leider keine Zeit. | دیروز متأسفانه وقت نداشتم. | Unfortunately I didn't have time yesterday.
 Er *schrieb* jeden Tag einen Brief an seine Mutter. | هر روز برای مادرش نامه می‌نوشت. | He wrote a letter to his mother every day.
-Die Kinder *spielten* im Garten, während die Eltern *kochten*. | بچه‌ها در حیاط بازی می‌کردند و پدر و مادر آشپزی می‌کردند. | The children were playing in the garden while the parents were cooking.
+Die Kinder *spielten* im Garten, während die Eltern *kochten*. | بچه‌ها در حیاط بازی می‌کردند، در حالی که پدر و مادر آشپزی می‌کردند. | The children were playing in the garden while the parents were cooking.
 Ich *wusste* nicht, was ich sagen *sollte*. | نمی‌دانستم چه بگویم. | I didn't know what to say.
 
 === de-plusquamperfekt
@@ -185,8 +185,8 @@ sie / Sie | hatten gemacht | waren gegangen
 --- examples
 Ich *hatte* meinen Schlüssel *vergessen*. | کلیدم را جا گذاشته بودم. | I had forgotten my key.
 Als wir ankamen, *hatte* der Film schon *begonnen*. | وقتی رسیدیم، فیلم شروع شده بود. | When we arrived, the film had already started.
-Nachdem sie das Studium *beendet hatte*, zog sie nach Berlin. | بعد از اینکه درسش را تمام کرده بود، به برلین رفت. | After she had finished her studies, she moved to Berlin.
-Er *war* nie vorher in Deutschland *gewesen*. | قبلاً هیچ‌وقت آلمان نبوده بود. | He had never been to Germany before.
+Nachdem sie das Studium *beendet hatte*, zog sie nach Berlin. | بعد از اینکه درسش را تمام کرد، به برلین رفت. | After she had finished her studies, she moved to Berlin.
+Er *war* vorher nie in Deutschland *gewesen*. | قبلاً هیچ‌وقت به آلمان نرفته بود. | He had never been to Germany before.
 Wir *hatten* uns lange nicht *gesehen*. | مدت زیادی همدیگر را ندیده بودیم. | We hadn't seen each other for a long time.
 Als ich zum Bahnhof kam, *war* der Zug schon *abgefahren*. | وقتی به ایستگاه رسیدم، قطار رفته بود. | When I got to the station, the train had already left.
 Sie *hatte* den ganzen Tag nichts *gegessen*. | تمام روز چیزی نخورده بود. | She hadn't eaten anything all day.
@@ -757,7 +757,7 @@ Konjunktiv II برای چیزهای غیرواقعی یا خیالی به کار
 
 در بخش wenn معمولاً به جای würde از hätte، wäre، könnte یا شکل خاص فعل استفاده می‌شود. شکل‌های فعل‌های بی‌قاعده را در درس «Konjunktiv II فعل‌های بی‌قاعده» ببین.
 
-اشتباه رایج: در فارسی شرط غیرواقعی با ماضی استمراری ساخته می‌شود («اگر داشتم، می‌خریدم»)، پس فارسی‌زبان‌ها Präteritum می‌گذارند: Wenn ich Geld hatte, kaufte ich ein Auto. → Wenn ich Geld hätte, würde ich ein Auto kaufen.
+اشتباه رایج: در فارسی شرط غیرواقعی با فعل گذشته (ماضی ساده و استمراری) ساخته می‌شود («اگر داشتم، می‌خریدم»)، پس فارسی‌زبان‌ها Präteritum می‌گذارند: Wenn ich Geld hatte, kaufte ich ein Auto. → Wenn ich Geld hätte, würde ich ein Auto kaufen.
 
 اشتباه رایج: فراموش کردن اوملاوت، که معنی را به گذشته تبدیل می‌کند: Wenn ich reich war … → Wenn ich reich wäre …
 
@@ -1029,7 +1029,7 @@ als یا wenn؟ هر دو یعنی «وقتی»:
 
 بقیه:
 • während (در حالی که، همزمان)، bevor (قبل از اینکه)، nachdem (بعد از اینکه؛ معمولاً با زمان قبل‌تر: Perfekt یا Plusquamperfekt)
-• seit/seitdem (از وقتی که)، bis (تا وقتی که)، sobald (به محض اینکه)، solange (تا زمانی که)
+• seit/seitdem (از وقتی که)، bis (تا، تا اینکه)، sobald (به محض اینکه)، solange (تا وقتی که، در تمام مدتی که)
 
 همه جمله‌ی وابسته می‌سازند، پس فعل آخر می‌آید.
 
@@ -1134,7 +1134,7 @@ see: de-conjunctions, de-comparison
 
 اشتباه رایج: ترتیب کلمه‌ها بعد از desto: Je mehr ich lerne, desto ich spreche besser. → Je mehr ich lerne, desto besser spreche ich.
 
-نکته: je … umso همان معنی je … desto را دارد. بعد از sondern auch ترتیب عادی می‌آید و بعد از nicht nur … sondern auch معمولاً ویرگول قبل از sondern لازم است.
+نکته: je … umso همان معنی je … desto را دارد. بعد از sondern auch ترتیب عادی می‌آید و در nicht nur … sondern auch قبل از sondern ویرگول لازم است.
 --- en
 • sowohl … als auch = both … and
 • nicht nur … sondern auch = not only … but also
@@ -1175,7 +1175,7 @@ Hinweis: je … umso = je … desto. Vor sondern steht ein Komma.
 Ich spreche *sowohl* Persisch *als auch* Deutsch. | هم فارسی صحبت می‌کنم هم آلمانی. | I speak both Persian and German.
 Er hat *weder* Zeit *noch* Geld. | نه وقت دارد نه پول. | He has neither time nor money.
 *Entweder* wir fahren mit dem Zug *oder* wir nehmen das Auto. | یا با قطار می‌رویم یا با ماشین. | Either we go by train or we take the car.
-Die Wohnung ist *zwar* klein, *aber* sehr gemütlich. | آپارتمان درست است که کوچک است، ولی خیلی دنج است. | The flat is small, but very cosy.
+Die Wohnung ist *zwar* klein, *aber* sehr gemütlich. | درست است که آپارتمان کوچک است، ولی خیلی دنج است. | The flat is small, but very cosy.
 *Je früher* wir anfangen, *desto schneller* sind wir fertig. | هرچه زودتر شروع کنیم، زودتر تمام می‌شود. | The earlier we start, the sooner we're done.
 Sie ist *nicht nur* Ärztin, *sondern auch* Musikerin. | او نه تنها پزشک است، بلکه نوازنده هم هست. | She is not only a doctor but also a musician.
 Ich habe *weder* gefrühstückt *noch* zu Mittag gegessen. | نه صبحانه خورده‌ام نه ناهار. | I've had neither breakfast nor lunch.
@@ -1432,7 +1432,7 @@ Es tut mir leid, dass ich nicht *habe anrufen können*. | ببخشید که نت
 Die Heizung *muss* dringend *repariert werden*. | شوفاژ باید فوراً تعمیر شود. | The heating urgently needs to be repaired.
 Das Problem *kann* leicht *gelöst werden*. | این مشکل را می‌شود به‌راحتی حل کرد. | The problem can easily be solved.
 Hier *darf* nicht *geparkt werden*. | اینجا پارک کردن ممنوع است. | Parking is not allowed here.
-Der Termin *musste* leider *verschoben werden*. | متأسفانه وقت قرار باید عقب انداخته می‌شد. | Unfortunately the appointment had to be postponed.
+Der Termin *musste* leider *verschoben werden*. | متأسفانه مجبور شدند وقت قرار را عقب بیندازند. | Unfortunately the appointment had to be postponed.
 
 === de-konjunktiv2-forms
 level: B1
@@ -1546,7 +1546,7 @@ werden سه نقش اصلی دارد. برای فهمیدن نقشش به کلم
 
 Perfekt به معنی «شدن» با sein و geworden ساخته می‌شود: Er ist Lehrer geworden. Es ist dunkel geworden. ولی در مجهول geworden کوتاه می‌شود و worden می‌آید: Das Haus ist verkauft worden.
 
-آینده با werden در آلمانی کمتر از فارسی و انگلیسی به کار می‌رود. وقتی زمان از متن روشن است، Präsens کافی است: Morgen fahre ich nach Köln. werden + مصدر بیشتر برای قول، تصمیم، پیش‌بینی و حدس است: Er wird wohl krank sein.
+آینده با werden در آلمانی کمتر از انگلیسی به کار می‌رود. مثل فارسی گفتاری («فردا می‌روم»)، وقتی زمان از متن روشن است، Präsens کافی است: Morgen fahre ich nach Köln. werden + مصدر بیشتر برای قول، تصمیم، پیش‌بینی و حدس است: Er wird wohl krank sein.
 
 برای «تبدیل شدن به» werden zu + Dativ می‌آید: Das Wasser wird zu Eis. Der Traum ist zur Wirklichkeit geworden.
 
@@ -1567,7 +1567,7 @@ werden is irregular in the present: ich werde, du wirst, er/sie/es wird, wir wer
 
 The Perfekt of "become" uses sein + geworden: Er ist Lehrer geworden. Es ist dunkel geworden. In the passive geworden is shortened to worden: Das Haus ist verkauft worden.
 
-German uses the werden future less than Persian or English. When the time is clear, the present is enough: Morgen fahre ich nach Köln. werden + infinitive is mostly for promises, decisions, predictions and guesses: Er wird wohl krank sein.
+German uses the werden future less than English. As in spoken Persian, the present is enough when the time is clear: Morgen fahre ich nach Köln. werden + infinitive is mostly for promises, decisions, predictions and guesses: Er wird wohl krank sein.
 
 "Turn into" is werden zu + dative: Das Wasser wird zu Eis. Der Traum ist zur Wirklichkeit geworden.
 

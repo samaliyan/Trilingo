@@ -36,7 +36,7 @@ For things that did not happen in the past (regrets, imagined past): hätte or w
 
 • Wenn ich das gewusst hätte, wäre ich gekommen (If I had known, I would have come).
 • Ich hätte früher anfangen sollen (I should have started earlier) – with a modal, two infinitives at the end.
-• Fast wäre ich zu spät gekommen (I almost came too late).
+• Fast wäre ich zu spät gekommen (I was almost late).
 
 Form: hätte or wäre takes the place of the finite verb and the participle goes to the end. hätte: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten; wäre: ich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wären.
 
@@ -167,7 +167,7 @@ Sie behauptet, sie *habe* nichts *gewusst*. | ادعا می‌کند چیزی ن
 Er erklärte, er *werde* *zurücktreten*. | او اعلام کرد که استعفا خواهد داد. | He announced he would resign.
 Laut Polizei *sei* niemand *verletzt worden*. | به گفته‌ی پلیس کسی زخمی نشده است. | According to the police, nobody was injured.
 Die Kunden sagten, sie *hätten* zu lange *gewartet*. | مشتری‌ها گفتند خیلی منتظر مانده‌اند. | The customers said they had waited too long.
-Sie fragte, *ob* ich Zeit *habe*. | پرسید که آیا وقت دارم. | She asked whether I had time.
+Sie fragte, *ob* er Zeit *habe*. | پرسید که آیا او وقت دارد. | She asked whether he had time.
 Er sagte, ich *solle* draußen *warten*. | گفت بیرون منتظر بمانم. | He told me to wait outside.
 Die Firma teilte mit, man *habe* den Fehler bereits *behoben*. | شرکت اعلام کرد که خطا را رفع کرده‌اند. | The company announced that the error had already been fixed.
 Der Zeuge gab an, er *sei* zu Hause *gewesen*. | شاهد اظهار کرد که در خانه بوده است. | The witness stated that he had been at home.
@@ -252,7 +252,7 @@ Hinweis: Das unpersönliche Passiv kann auch eine energische Aufforderung sein: 
 --- examples
 Das Restaurant *ist* montags *geschlossen*. | رستوران دوشنبه‌ها تعطیل است. | The restaurant is closed on Mondays.
 Der Tisch *ist* schon *gedeckt*. | میز چیده شده است. | The table is already laid.
-Bei uns *wird* viel *gelacht*. | پیش ما زیاد خندیده می‌شود (زیاد می‌خندیم). | There's a lot of laughing at our place.
+Bei uns *wird* viel *gelacht*. | در جمع ما زیاد می‌خندیم. | There's a lot of laughing at our place.
 Mir *wurde* nicht *gesagt*, dass der Kurs ausfällt. | به من نگفتند که کلاس تشکیل نمی‌شود. | I wasn't told that the course was cancelled.
 Am Wochenende *wird* nicht *gearbeitet*. | آخر هفته کار نمی‌شود. | There's no work at the weekend.
 Das Auto *ist* gestern *repariert worden*. | ماشین دیروز تعمیر شد. | The car was repaired yesterday.
@@ -939,11 +939,11 @@ jedoch | Position 1 oder Mittelfeld | Es ist billig. *Jedoch ist* es laut.
 hingegen | oft nach dem Subjekt | Er ist laut, sie *hingegen* ist ruhig.
 --- examples
 *Einerseits* möchte ich reisen, *andererseits* fehlt mir das Geld. | از یک طرف دلم می‌خواهد سفر کنم، از طرف دیگر پولش را ندارم. | On the one hand I'd like to travel, on the other hand I don't have the money.
-Die Wohnung ist *zwar* klein, *aber* sie liegt sehr zentral. | آپارتمان درست است که کوچک است، ولی خیلی مرکزی است. | The flat is small, admittedly, but it's very central.
+Die Wohnung ist *zwar* klein, *aber* sie liegt sehr zentral. | درست است که آپارتمان کوچک است، ولی خیلی مرکزی است. | The flat is small, admittedly, but it's very central.
 Er spricht *nicht nur* Englisch, *sondern auch* Chinesisch. | او نه تنها انگلیسی، بلکه چینی هم صحبت می‌کند. | He speaks not only English but also Chinese.
 Das Angebot klingt gut. *Allerdings* *müssen* wir die Kosten prüfen. | پیشنهاد خوب به نظر می‌رسد. البته باید هزینه‌ها را بررسی کنیم. | The offer sounds good. However, we have to check the costs.
 Mein Mann kocht gern, ich *hingegen* esse lieber im Restaurant. | شوهرم آشپزی را دوست دارد، من در مقابل ترجیح می‌دهم در رستوران غذا بخورم. | My husband likes cooking; I, on the other hand, prefer eating out.
-Das Projekt war *zwar* teuer, *jedoch* *hat* es sich gelohnt. | پروژه درست است که گران بود، اما ارزشش را داشت. | The project was expensive, admittedly, but it was worth it.
+Das Projekt war *zwar* teuer, *jedoch* *hat* es sich gelohnt. | درست است که پروژه گران بود، اما ارزشش را داشت. | The project was expensive, admittedly, but it was worth it.
 Homeoffice hat *einerseits* Vorteile, *andererseits* aber auch Nachteile. | کار در خانه از یک طرف مزایایی دارد، ولی از طرف دیگر معایبی هم دارد. | Working from home has advantages on the one hand, but also disadvantages on the other.
 *Nicht nur* die Kinder, *sondern auch* die Eltern hatten viel Spaß. | نه تنها بچه‌ها، بلکه پدر و مادرها هم خیلی خوش گذراندند. | Not only the children but also the parents had a lot of fun.
 In der Stadt ist es laut. Auf dem Land *dagegen* ist es sehr ruhig. | در شهر سر و صدا زیاد است. در مقابل، در روستا خیلی آرام است. | It's noisy in the city. In the country, by contrast, it's very quiet.
@@ -1119,7 +1119,7 @@ ohne … zu / ohne dass | without · بدون اینکه | Er ging, *ohne* sich 
 (an)statt … zu / (an)statt dass | instead of · به جای اینکه | *Statt zu lernen*, spielt er Computerspiele.
 --- examples
 Man lernt eine Sprache am besten, *indem* man viel *spricht*. | زبان را بهتر از همه با زیاد صحبت کردن یاد می‌گیری. | The best way to learn a language is by speaking a lot.
-Sie spart Geld, *indem* sie mit dem Fahrrad zur Arbeit *fährt*. | با دوچرخه سر کار رفتن پول پس‌انداز می‌کند. | She saves money by cycling to work.
+Sie spart Geld, *indem* sie mit dem Fahrrad zur Arbeit *fährt*. | با دوچرخه رفتن به سر کار پول پس‌انداز می‌کند. | She saves money by cycling to work.
 Er hat *dadurch* viel gelernt, *dass* er im Ausland *gearbeitet hat*. | از راه کار کردن در خارج چیزهای زیادی یاد گرفت. | He learned a lot by working abroad.
 Er verließ den Raum, *ohne* ein Wort *zu sagen*. | بدون اینکه کلمه‌ای بگوید، اتاق را ترک کرد. | He left the room without saying a word.
 Die Kinder sind weggelaufen, *ohne dass* wir es *gemerkt haben*. | بچه‌ها رفتند، بدون اینکه ما متوجه شویم. | The children ran off without us noticing.
@@ -1225,7 +1225,7 @@ title.fa: فعل‌های مُدال برای حدس و ادعا: muss، dürfte
 title.en: Modal verbs for guesses and claims: muss, dürfte, soll, will
 title.de: Subjektiver Gebrauch der Modalverben
 keys: subjektive Modalverben, Vermutung, Behauptung, deduction, muss gewesen sein, dürfte, soll angeblich, will gesehen haben, kann nicht, حدس, شایعه, ادعا, Infinitiv Perfekt, soll gewesen sein, muss gewesen sein, must have been, can't have, is said to have, angeblich, wahrscheinlich, گفته می‌شود
-see: de-modal-verbs, de-future-perfect, de-konjunktiv1, de-konjunktiv1
+see: de-modal-verbs, de-future-perfect, de-konjunktiv1
 --- fa
 فعل‌های مُدال جز معنی اصلی، میزان اطمینان گوینده را هم نشان می‌دهند:
 
@@ -1300,7 +1300,7 @@ Das *kann* nicht *stimmen*. | این نمی‌تواند درست باشد. | Th
 Der Täter *soll* über die Grenze *geflohen sein*. | گفته می‌شود مجرم از مرز فرار کرده است. | The offender is said to have fled across the border.
 Sie *dürfte* schon *gegangen sein*. | احتمالاً دیگر رفته است. | She has probably already left.
 Das *muss* ein Missverständnis *gewesen sein*. | حتماً سوءتفاهم بوده است. | That must have been a misunderstanding.
-Er *kann* das nicht *gewusst haben*. | امکان ندارد این را می‌دانسته. | He can't have known that.
+Er *kann* das nicht *gewusst haben*. | امکان ندارد این را می‌دانسته باشد. | He can't have known that.
 Es klingelt. Das *könnte* der Nachbar *sein*. | زنگ می‌زنند. شاید همسایه باشد. | The doorbell's ringing. It could be the neighbour.
 
 === de-verb-noun-phrases
@@ -1402,7 +1402,7 @@ see: de-konjunktiv2, de-konjunktiv2-past
 • پیش از جمله‌ی اصلی: Konjunktiv II گذشته: Er tut so, als ob er nichts gehört hätte.
 • بعد از آن: würde + مصدر: Es sieht aus, als ob es gleich regnen würde.
 
-• جمله‌ی اصلی اغلب یکی از این‌هاست: so tun (وانمود کردن)، aussehen (به نظر رسیدن)، sich anfühlen (حس شدن)، klingen (شنیده شدن)، es kommt mir vor (به نظرم می‌رسد).
+• جمله‌ی اصلی اغلب یکی از این‌هاست: so tun (وانمود کردن)، aussehen (به نظر رسیدن)، sich anfühlen (حس شدن)، klingen (به گوش رسیدن)، es kommt mir vor (به نظرم می‌رسد).
 • در شکل کوتاه، ob حذف می‌شود و فعل صرف‌شده بلافاصله بعد از als می‌آید.
 
 اشتباه رایج: دو شکل را قاطی می‌کنند و بعد از als ob فعل را جلو می‌آورند: Er tut so, als ob wüsste er nichts → Er tut so, als ob er nichts wüsste / Er tut so, als wüsste er nichts.
@@ -1444,7 +1444,7 @@ Typischer Fehler: Indikativ, weil das Persische ihn hier verwendet: Du siehst au
 
 Hinweis: Als ob allein drückt ironischen Widerspruch aus: Als ob ich das nicht wüsste!
 --- examples
-Er tut so, *als ob* er mich nicht kennen *würde*. | طوری رفتار می‌کند انگار من را نمی‌شناسد. | He acts as if he didn't know me.
+Er tut so, *als ob* er keine Zeit *hätte*. | طوری رفتار می‌کند انگار وقت ندارد. | He acts as if he had no time.
 Du siehst aus, *als hättest* du ein Gespenst gesehen. | طوری به نظر می‌رسی انگار روح دیده‌ای. | You look as if you'd seen a ghost.
 Es fühlt sich an, *als wäre* ich nie weg gewesen. | حس می‌کنم انگار هیچ‌وقت نرفته بودم. | It feels as if I had never been away.
 Sie spricht Deutsch, *als wäre* es ihre Muttersprache. | آلمانی را طوری صحبت می‌کند انگار زبان مادری‌اش است. | She speaks German as if it were her mother tongue.
@@ -1471,7 +1471,7 @@ see: de-separable-verbs, de-insep-verbs
 
 جفت‌های مهم:
 • UMfahren (زیر گرفتن، fuhr um، umgefahren) / umFAHRen (دور زدن، umfahren)
-• WIEDERholen (پس گرفتن) / wiederHOLen (تکرار کردن)
+• WIEDERholen (پس آوردن) / wiederHOLen (تکرار کردن)
 • UNTERhalten (زیر چیزی گرفتن) / unterHALten (سرگرم کردن؛ sich unterhalten = گپ زدن)
 • UMziehen (اسباب‌کشی کردن) / sich UMziehen (لباس عوض کردن) — هر دو جداشدنی
 
@@ -1732,7 +1732,7 @@ Ich habe lange gewartet *auf dich*. | خیلی منتظرت ماندم. | I wait
 Ich habe gestern gehört, *dass er umzieht*. | دیروز شنیدم که دارد اسباب‌کشی می‌کند. | I heard yesterday that he's moving.
 Sie ist viel schneller gelaufen *als ich*. | او خیلی سریع‌تر از من دوید. | She ran much faster than me.
 Er hat mehrmals versucht, *mich anzurufen*. | چند بار سعی کرد به من زنگ بزند. | He tried to call me several times.
-Wir haben den Mann gesehen, *der nebenan wohnt*. | مردی را که خانه‌ی بغلی زندگی می‌کند دیدیم. | We saw the man who lives next door.
+Wir haben den Mann gesehen, *der nebenan wohnt*. | مردی را که در خانه‌ی بغلی زندگی می‌کند دیدیم. | We saw the man who lives next door.
 Du musst mehr lernen *als im letzten Jahr*. | باید بیشتر از سال گذشته درس بخوانی. | You have to study more than last year.
 Wir haben lange gesprochen *über Politik, Kultur und Geschichte*. | مدت زیادی درباره‌ی سیاست، فرهنگ و تاریخ صحبت کردیم. | We talked for a long time about politics, culture and history.
 Er ist gestern gekommen *mit seiner neuen Freundin*. | دیروز با دوست‌دختر جدیدش آمد. | He came yesterday with his new girlfriend.

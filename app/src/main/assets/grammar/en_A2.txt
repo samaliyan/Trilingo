@@ -104,7 +104,7 @@ see: en-past-simple, en-present-perfect, en-passive
 • دوم و سوم یکی: buy – bought – bought، think – thought، bring – brought، make – made، say – said
 • هر سه متفاوت: go – went – gone، see – saw – seen، write – wrote – written، eat – ate – eaten، take – took – taken
 
-برنامه وقتی یک فعل انگلیسی را جستجو کنی، در بخش Conjugation هر سه شکل را نشان می‌دهد.
+اگر در برنامه یک فعل انگلیسی را جستجو کنی، بخش Conjugation هر سه شکل آن را نشان می‌دهد.
 
 بیشتر فعل‌های پرکاربرد انگلیسی بی‌قاعده‌اند، پس بهتر است آن‌ها را در جمله یاد بگیری، نه فقط در فهرست. شکل دوم (went) فقط در جمله‌ی مثبتِ گذشته‌ی ساده می‌آید؛ در منفی و سؤال شکل اول برمی‌گردد: I went → I didn't go.
 
@@ -179,7 +179,7 @@ We *bought* a new car last month. | ماه پیش یک ماشین نو خرید�
 Have you ever *seen* snow? | تا حالا برف دیده‌ای؟ | Hast du schon mal Schnee gesehen?
 He *forgot* his phone at home. | تلفنش را خانه جا گذاشت. | Er hat sein Handy zu Hause vergessen.
 Who *taught* you to swim? | چه کسی به تو شنا یاد داد؟ | Wer hat dir das Schwimmen beigebracht?
-The film has already *begun*. | فیلم شروع شده است. | Der Film hat schon angefangen.
+The film has already *begun*. | فیلم دیگر شروع شده است. | Der Film hat schon angefangen.
 I *read* that book last summer. | آن کتاب را تابستان گذشته خواندم. | Ich habe das Buch letzten Sommer gelesen.
 He has *gone* to work. | او سر کار رفته است. | Er ist zur Arbeit gegangen.
 She *gave* me a beautiful present. | او یک هدیه‌ی قشنگ به من داد. | Sie hat mir ein schönes Geschenk gegeben.
@@ -316,7 +316,7 @@ Typischer Fehler: to nach will oder fehlendes be vor going to: I will to call yo
 
 Hinweis: Nach when, if, as soon as, before und after steht für die Zukunft kein will: I'll call you when I arrive (siehe die Lektion zu Zeitsätzen mit Zukunftsbezug).
 --- examples
-I'm *going to learn* German next year. | سال بعد قرار است آلمانی یاد بگیرم. | Nächstes Jahr werde ich Deutsch lernen.
+I'm *going to learn* German next year. | سال آینده می‌خواهم آلمانی یاد بگیرم. | Nächstes Jahr werde ich Deutsch lernen.
 *I'll help* you with your bags. | در بردن کیف‌ها کمکت می‌کنم. | Ich helfe dir mit den Taschen.
 Don't worry, I *won't tell* anyone. | نگران نباش، به کسی نمی‌گویم. | Keine Sorge, ich sage es niemandem.
 Be careful! You're *going to fall*! | مراقب باش! الان می‌افتی! | Vorsicht! Du fällst gleich!
@@ -478,7 +478,7 @@ My brother is *older than* me. | برادرم از من بزرگ‌تر است. 
 This is *the best* pizza in town. | این بهترین پیتزای شهر است. | Das ist die beste Pizza der Stadt.
 German is *more difficult than* English. | آلمانی از انگلیسی سخت‌تر است. | Deutsch ist schwieriger als Englisch.
 Today is *worse than* yesterday. | امروز از دیروز بدتر است. | Heute ist es schlimmer als gestern.
-He isn't *as tall as* his father. | او به بلندی پدرش نیست. | Er ist nicht so groß wie sein Vater.
+He isn't *as tall as* his father. | قدش به بلندی پدرش نیست. | Er ist nicht so groß wie sein Vater.
 This bag is *a bit cheaper than* that one. | این کیف کمی از آن یکی ارزان‌تر است. | Diese Tasche ist etwas billiger als die da.
 Damavand is *the highest* mountain in Iran. | دماوند بلندترین کوه ایران است. | Der Damavand ist der höchste Berg im Iran.
 It's *much hotter* today. | امروز خیلی گرم‌تر است. | Heute ist es viel heißer.
@@ -507,7 +507,7 @@ see: en-present-simple, en-adverbs
 • hardly ever (تقریباً هیچ‌وقت) و seldom (به‌ندرت، رسمی) هم هستند: I hardly ever watch TV.
 • در جمله‌ی منفی قید معمولاً بعد از don't / doesn't و قبل از فعل اصلی می‌آید: I don't usually eat meat. ولی never خودش منفی است و با not نمی‌آید.
 • usually، often و sometimes برای تأکید می‌توانند اول جمله هم بیایند: Sometimes I work at home. ولی always و never اول جمله نمی‌آیند (جز در جمله‌ی امری: Never give up!).
-• در سؤال قید بعد از فاعل می‌آید: Do you often go swimming? ever فقط در سؤال و منفی می‌آید: Do you ever eat fish?
+• در سؤال قید بعد از فاعل می‌آید: Do you often go swimming? ever بیشتر در سؤال و منفی می‌آید: Do you ever eat fish?
 
 اشتباه رایج: در فارسی فعل آخر جمله است و قید قبل از آن می‌آید، پس زبان‌آموز قید را قبل از be می‌گذارد یا آن را بعد از فعل اصلی می‌آورد: She always is late → She is always late. I go always to the park → I always go to the park.
 
@@ -522,7 +522,7 @@ Position: before the main verb (I usually get up at seven), after be (She is alw
 • hardly ever (almost never) and seldom (rarely, formal) also exist: I hardly ever watch TV.
 • In negatives the adverb usually goes after don't / doesn't and before the main verb: I don't usually eat meat. never is already negative and is not used with not.
 • usually, often and sometimes can also start a sentence for emphasis: Sometimes I work at home. always and never don't (except in imperatives: Never give up!).
-• In questions the adverb comes after the subject: Do you often go swimming? ever is used only in questions and negatives: Do you ever eat fish?
+• In questions the adverb comes after the subject: Do you often go swimming? ever is used mainly in questions and negatives: Do you ever eat fish?
 
 Common mistake: in Persian the verb comes last and the adverb goes before it, so learners put the adverb before be or after the main verb: She always is late → She is always late. I go always to the park → I always go to the park.
 
@@ -535,7 +535,7 @@ always, usually, often, sometimes, rarely, never stehen vor dem Vollverb, aber n
 • Außerdem gibt es hardly ever (fast nie) und seldom (selten, formell): I hardly ever watch TV.
 • In verneinten Sätzen steht das Adverb meist nach don't / doesn't und vor dem Vollverb: I don't usually eat meat. never ist schon verneint und steht nicht mit not.
 • usually, often und sometimes können zur Betonung auch am Satzanfang stehen: Sometimes I work at home. always und never nicht (außer im Imperativ: Never give up!).
-• In Fragen steht das Adverb nach dem Subjekt: Do you often go swimming? ever steht nur in Fragen und verneinten Sätzen: Do you ever eat fish?
+• In Fragen steht das Adverb nach dem Subjekt: Do you often go swimming? ever steht vor allem in Fragen und verneinten Sätzen: Do you ever eat fish?
 
 Typischer Fehler: Im Persischen steht das Verb am Ende und das Adverb davor, deshalb setzen Lernende das Adverb vor be oder hinter das Vollverb: She always is late → She is always late. I go always to the park → I always go to the park.
 
@@ -543,7 +543,7 @@ Typischer Fehler: never zusammen mit not, wie im Persischen (doppelte Verneinung
 
 Hinweis: Längere Angaben wie every day, once a week, twice a year, three times a month stehen meist am Satzende, nicht in der Mitte: I go swimming twice a week.
 --- examples
-I *always* drink tea in the morning. | همیشه صبح چای می‌خورم. | Ich trinke morgens immer Tee.
+I *always* drink tea in the morning. | همیشه صبح‌ها چای می‌خورم. | Ich trinke morgens immer Tee.
 He is *never* late. | او هیچ‌وقت دیر نمی‌کند. | Er kommt nie zu spät.
 We *sometimes* eat out on Fridays. | گاهی جمعه‌ها بیرون غذا می‌خوریم. | Freitags gehen wir manchmal essen.
 *How often* do you go to the gym? | هر چند وقت یک بار باشگاه می‌روی؟ | Wie oft gehst du ins Fitnessstudio?
@@ -692,7 +692,7 @@ Hinweis: Im britischen Alltagsenglisch bedeutet have got to dasselbe wie have to
 --- examples
 I *have to* get up early tomorrow. | فردا باید زود بیدار شوم. | Ich muss morgen früh aufstehen.
 You *must* wear a seatbelt. | باید کمربند ببندید. | Man muss sich anschnallen.
-You *mustn't* park here. | اینجا نباید پارک کنید. | Hier darfst du nicht parken.
+You *mustn't* park here. | اینجا نباید پارک کنید. | Hier dürfen Sie nicht parken.
 You *don't have to* pay – it's free. | لازم نیست پول بدهی – مجانی است. | Du musst nicht bezahlen – es ist kostenlos.
 She *had to* wait for an hour. | مجبور شد یک ساعت صبر کند. | Sie musste eine Stunde warten.
 *Does* she *have to* work on Saturdays? | مجبور است شنبه‌ها کار کند؟ | Muss sie samstags arbeiten?
@@ -832,7 +832,7 @@ Typischer Fehler: Reflexivpronomen bei Verben, die im Englischen nicht reflexiv 
 
 Hinweis: Nach Ortspräpositionen steht meist ein normales Pronomen: She put the bag next to her (nicht next to herself). They looked at themselves (jeder sich selbst) ist etwas anderes als They looked at each other (einander).
 --- examples
-Did you hurt *yourself*? | به خودت آسیب زدی؟ | Hast du dich verletzt?
+Did you hurt *yourself*? | جاییت آسیب دید؟ | Hast du dich verletzt?
 I painted the room *myself*. | اتاق را خودم رنگ کردم. | Ich habe das Zimmer selbst gestrichen.
 She lives *by herself*. | او تنها زندگی می‌کند. | Sie lebt allein.
 We met *each other* at university. | در دانشگاه با هم آشنا شدیم. | Wir haben uns an der Uni kennengelernt.
@@ -899,7 +899,7 @@ Typischer Fehler: although und but zusammen, wie im persischen „obwohl … abe
 
 Hinweis: because of + Nomen, aber because + Satz: We stayed at home because of the rain / because it was raining.
 --- examples
-I like tea *but* my wife prefers coffee. | من چای دوست دارم ولی همسرم قهوه را ترجیح می‌دهد. | Ich mag Tee, aber meine Frau trinkt lieber Kaffee.
+I like tea, *but* my wife prefers coffee. | من چای دوست دارم ولی همسرم قهوه را ترجیح می‌دهد. | Ich mag Tee, aber meine Frau trinkt lieber Kaffee.
 It was raining, *so* we stayed at home. | باران می‌آمد، برای همین خانه ماندیم. | Es regnete, also blieben wir zu Hause.
 She's learning German *because* she wants to study in Berlin. | آلمانی یاد می‌گیرد چون می‌خواهد در برلین درس بخواند. | Sie lernt Deutsch, weil sie in Berlin studieren will.
 I'll call you *when* I get home. | وقتی رسیدم خانه، زنگت می‌زنم. | Ich rufe dich an, wenn ich zu Hause bin.
@@ -1175,7 +1175,7 @@ We *moved* to Karaj five years *ago*. | پنج سال پیش به کرج آمد�
 I *have worked* here *for* six months. | شش ماه است اینجا کار می‌کنم. | Ich arbeite seit sechs Monaten hier.
 She *has had* this car *since* 2018. | از سال ۲۰۱۸ این ماشین را دارد. | Sie hat dieses Auto seit 2018.
 *Have* you eaten *yet*? | غذا خورده‌ای؟ | Hast du schon gegessen?
-The bus *has already left*. | اتوبوس رفته است. | Der Bus ist schon abgefahren.
+The bus *has already left*. | اتوبوس دیگر رفته است. | Der Bus ist schon abgefahren.
 I *have just finished* my homework. | همین الان تکلیفم را تمام کردم. | Ich habe gerade meine Hausaufgaben fertig gemacht.
 *Have* you *ever been* to Kish? – Yes, I *went* there last year. | تا حالا کیش رفته‌ای؟ – بله، پارسال رفتم. | Warst du schon mal auf Kisch? – Ja, ich war letztes Jahr dort.
 When *did* you *start* learning English? | کی یادگیری انگلیسی را شروع کردی؟ | Wann hast du angefangen, Englisch zu lernen?
@@ -1200,7 +1200,7 @@ too یعنی «بیش از حد، بیشتر از آنچه باید» و معم�
 
 بعد از هر دو می‌توان for + شخص و to + فعل آورد: The box is too heavy for me to carry. Is the water warm enough to swim in?
 
-اشتباه رایج: در فارسی «خیلی» هم معنای very می‌دهد و هم too، پس زبان‌آموز too را به جای very می‌گذارد: The food is too delicious → The food is very delicious. too معمولاً معنای منفی دارد: The food is too salty.
+اشتباه رایج: در فارسی «خیلی» هم معنای very می‌دهد و هم too، پس زبان‌آموز too را به جای very می‌گذارد: This film is too interesting → This film is very interesting. too معمولاً معنای منفی دارد: The food is too salty.
 
 اشتباه رایج: enough در جای اشتباه، چون «کافی» در فارسی بعد از اسم می‌آید: I have money enough → I have enough money. She is enough tall → She is tall enough.
 
@@ -1217,7 +1217,7 @@ too means "more than is good or necessary" and usually shows a problem. enough m
 
 Both can be followed by for + person and to + verb: The box is too heavy for me to carry. Is the water warm enough to swim in?
 
-Common mistake: Persian "خیلی" means both very and too, so learners use too instead of very: The food is too delicious → The food is very delicious. too usually has a negative meaning: The food is too salty.
+Common mistake: Persian "خیلی" means both very and too, so learners use too instead of very: This film is too interesting → This film is very interesting. too usually has a negative meaning: The food is too salty.
 
 Common mistake: enough in the wrong place, because Persian "کافی" comes after the noun: I have money enough → I have enough money. She is enough tall → She is tall enough.
 
@@ -1234,7 +1234,7 @@ too bedeutet „zu, mehr als gut oder nötig“ und zeigt meist ein Problem. eno
 
 Bei beiden kann for + Person und to + Verb folgen: The box is too heavy for me to carry. Is the water warm enough to swim in?
 
-Typischer Fehler: Persisch „خیلی“ bedeutet sowohl very als auch too, deshalb benutzen Lernende too statt very: The food is too delicious → The food is very delicious. too ist meist negativ: The food is too salty.
+Typischer Fehler: Persisch „خیلی“ bedeutet sowohl very als auch too, deshalb benutzen Lernende too statt very: This film is too interesting → This film is very interesting. too ist meist negativ: The food is too salty.
 
 Typischer Fehler: enough an der falschen Stelle, weil persisch „کافی“ nach dem Nomen steht: I have money enough → I have enough money. She is enough tall → She is tall enough.
 
@@ -1249,7 +1249,7 @@ enough + noun | We have *enough time*. | as much as needed
 too much / too many + noun | There are *too many cars*. | more than OK, a problem
 --- examples
 This T-shirt is *too small* for me. | این تی‌شرت برایم خیلی کوچک است. | Dieses T-Shirt ist mir zu klein.
-Are you *old enough* to vote? | سنت برای رأی دادن کافی است؟ | Bist du alt genug zum Wählen?
+Are you *old enough* to vote? | سنت به رأی دادن می‌رسد؟ | Bist du alt genug zum Wählen?
 We don't have *enough money* for a holiday. | پول کافی برای سفر نداریم. | Wir haben nicht genug Geld für einen Urlaub.
 There's *too much salt* in this soup. | این سوپ نمکش زیادی است. | In dieser Suppe ist zu viel Salz.
 There were *too many people* at the party. | در مهمانی آدم خیلی زیادی بود. | Auf der Party waren zu viele Leute.
@@ -1630,7 +1630,7 @@ question | How *many* …? | How *much* …?
 --- examples
 I've got *a few* questions. | چند تا سؤال دارم. | Ich habe ein paar Fragen.
 Could I have *a little* sugar in my tea? | می‌شود کمی شکر در چایم بریزید؟ | Könnte ich ein bisschen Zucker in den Tee bekommen?
-*Few* people know about this place. | تعداد خیلی کمی از وجود این جا خبر دارند. | Nur wenige Leute kennen diesen Ort.
+*Few* people know about this place. | آدم‌های خیلی کمی این‌جا را می‌شناسند. | Nur wenige Leute kennen diesen Ort.
 We have very *little* time. | وقت خیلی کمی داریم. | Wir haben sehr wenig Zeit.
 She has *a lot of* friends in Shiraz. | او در شیراز دوستان زیادی دارد. | Sie hat viele Freunde in Schiras.
 There isn't *much* milk in the fridge. | شیر زیادی در یخچال نیست. | Es ist nicht viel Milch im Kühlschrank.

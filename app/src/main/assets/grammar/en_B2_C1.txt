@@ -52,7 +52,7 @@ The third conditional is always about a past that cannot be changed, so its mean
 
 Compared with the second conditional: the second is about an unreal present (If I had time, I would help), the third about an unreal past (If I had had time, I would have helped).
 
-Fixed phrase for "if it weren't for": If it hadn't been for your help, I would have failed. A shorter, formal version is But for your help, …
+Fixed phrase for "without …" in the past: If it hadn't been for your help, I would have failed. A shorter, formal version is But for your help, …
 
 Common mistake: putting would in the if-clause, because Persian uses the same "mi-" form in both halves: If I would have known, I would have come → If I had known, I would have come.
 
@@ -96,7 +96,7 @@ She *would have passed* if she *had studied* more. | اگر بیشتر درس خ
 *If* it *hadn't been for* your help, I *would have failed*. | اگر کمک تو نبود، رد می‌شدم. | Ohne deine Hilfe wäre ich durchgefallen.
 If I *had taken* that job, I *would be living* in London now. | اگر آن کار را قبول کرده بودم، الان در لندن زندگی می‌کردم. | Wenn ich den Job angenommen hätte, würde ich jetzt in London leben.
 If she *weren't* so shy, she *would have spoken* to him. | اگر این‌قدر خجالتی نبود، با او حرف می‌زد. | Wenn sie nicht so schüchtern wäre, hätte sie mit ihm gesprochen.
-We *might have won* if our best player *hadn't been* injured. | اگر بهترین بازیکنمان مصدوم نشده بود، شاید برده بودیم. | Wir hätten vielleicht gewonnen, wenn unser bester Spieler nicht verletzt gewesen wäre.
+We *might have won* if our best player *hadn't been* injured. | اگر بهترین بازیکنمان مصدوم نشده بود، شاید برنده می‌شدیم. | Wir hätten vielleicht gewonnen, wenn unser bester Spieler nicht verletzt gewesen wäre.
 What *would* you *have done* if you *had lost* your passport? | اگر پاسپورتت را گم کرده بودی، چه کار می‌کردی؟ | Was hättest du gemacht, wenn du deinen Pass verloren hättest?
 
 === en-wish
@@ -441,7 +441,7 @@ get + person + to + infinitive | persuade | I *got* him *to help* me.
 make + person + infinitive | force | She *made* me *wait*.
 let + person + infinitive | allow | They *let* us *go*.
 --- examples
-I'm going to *have* my eyes *tested*. | می‌خواهم چشم‌هایم را معاینه کنم (بدهم معاینه کنند). | Ich lasse meine Augen untersuchen.
+I'm going to *have* my eyes *tested*. | می‌خواهم بروم چشم‌هایم را معاینه کنند. | Ich lasse meine Augen untersuchen.
 We *had* the house *painted* last summer. | تابستان گذشته خانه را دادیم رنگ کنند. | Wir haben letzten Sommer das Haus streichen lassen.
 Where do you *get* your hair *cut*? | موهایت را کجا کوتاه می‌کنی؟ | Wo lässt du dir die Haare schneiden?
 He *had* his wallet *stolen* on the train. | کیف پولش را در قطار دزدیدند. | Ihm wurde im Zug das Portemonnaie gestohlen.
@@ -538,7 +538,7 @@ The flight was cancelled *due to* bad weather. | پرواز به دلیل هوا
 *In spite of* feeling ill, she went to work. | با وجود اینکه حالش خوب نبود، سر کار رفت. | Obwohl sie sich krank fühlte, ging sie zur Arbeit.
 *Despite the fact that* it was expensive, we bought it. | با وجود اینکه گران بود، آن را خریدیم. | Obwohl es teuer war, haben wir es gekauft.
 The hotel was lovely. The food was disappointing, *though*. | هتل خیلی خوب بود. البته غذایش ناامیدکننده بود. | Das Hotel war schön. Das Essen war allerdings enttäuschend.
-He missed the deadline. *As a result*, he lost the contract. | مهلت را از دست داد. در نتیجه، قرارداد را از دست داد. | Er hat die Frist verpasst. Infolgedessen verlor er den Auftrag.
+He missed the deadline. *As a result*, he lost the contract. | کار را سر موعد تحویل نداد. در نتیجه، قرارداد را از دست داد. | Er hat die Frist verpasst. Infolgedessen verlor er den Auftrag.
 
 === en-future-in-past
 level: B2
@@ -619,9 +619,9 @@ She promised she *would send* me the photos. | قول داد عکس‌ها را 
 I knew the exam *would be* difficult. | می‌دانستم امتحان سخت خواهد بود. | Ich wusste, dass die Prüfung schwer sein würde.
 The meeting *was supposed to* start at nine. | جلسه قرار بود ساعت نه شروع شود. | Die Besprechung sollte um neun anfangen.
 Nobody knew then that he *was to* become president. | آن موقع کسی نمی‌دانست که او روزی رئیس‌جمهور خواهد شد. | Damals wusste niemand, dass er einmal Präsident werden sollte.
-It looked as if it *was going to* rain, so we stayed in. | به نظر می‌رسید باران می‌آید، پس در خانه ماندیم. | Es sah nach Regen aus, also blieben wir zu Hause.
+It looked as if it *was going to* rain, so we stayed in. | به نظر می‌رسید می‌خواهد باران بیاید، پس در خانه ماندیم. | Es sah nach Regen aus, also blieben wir zu Hause.
 We *were leaving* the next morning, so we packed our bags. | صبح روز بعد راه می‌افتادیم، پس چمدان‌هایمان را بستیم. | Wir reisten am nächsten Morgen ab, also packten wir unsere Koffer.
-I *was just about to* text you! | تازه می‌خواستم به تو پیام بدهم! | Ich wollte dir gerade schreiben!
+I *was just about to* text you! | همین الان می‌خواستم به تو پیام بدهم! | Ich wollte dir gerade schreiben!
 They told us the work *would be finished* by May. | به ما گفتند کار تا ماه مه تمام می‌شود. | Sie sagten uns, die Arbeit würde bis Mai fertig sein.
 
 === en-passive-advanced
@@ -827,7 +827,7 @@ I *do like* your new haircut – it really suits you. | واقعاً از مدل
 "You never help me." – "That's not true. I *did help* you yesterday!" | «تو هیچ‌وقت کمکم نمی‌کنی.» – «درست نیست. دیروز کمکت کردم که!» | „Du hilfst mir nie.“ – „Das stimmt nicht. Ich habe dir doch gestern geholfen!“
 She *does work* hard, but she never gets promoted. | او واقعاً سخت کار می‌کند، ولی هیچ‌وقت ترفیع نمی‌گیرد. | Sie arbeitet wirklich hart, wird aber nie befördert.
 *Do sit* down and make yourself at home. | بفرمایید بنشینید و راحت باشید. | Setzen Sie sich doch und fühlen Sie sich wie zu Hause.
-I didn't see the whole match, but I *did see* the goal. | کل مسابقه را ندیدم، ولی گل را دیدم. | Ich habe nicht das ganze Spiel gesehen, aber das Tor habe ich gesehen.
+I didn't see the whole match, but I *did see* the goal. | کل مسابقه را ندیدم، ولی گل را که دیدم. | Ich habe nicht das ganze Spiel gesehen, aber das Tor habe ich gesehen.
 I *do hope* you'll be able to come to the party. | خیلی امیدوارم بتوانی به مهمانی بیایی. | Ich hoffe sehr, dass du zur Party kommen kannst.
 He *does seem* a bit tired today. | امروز واقعاً کمی خسته به نظر می‌رسد. | Er wirkt heute wirklich etwas müde.
 I don't like horror films *at all*. | اصلاً از فیلم‌های ترسناک خوشم نمی‌آید. | Ich mag Horrorfilme überhaupt nicht.
@@ -944,7 +944,7 @@ after all | a reason to remember | آخر، هرچه باشد
 *Actually*, I don't eat meat any more. | راستش، دیگر گوشت نمی‌خورم. | Eigentlich esse ich kein Fleisch mehr.
 *Anyway*, it's getting late – I'd better go home. | به هر حال، دیر شده – بهتر است بروم خانه. | Jedenfalls wird es spät – ich gehe besser nach Hause.
 *By the way*, have you heard from Sara? | راستی، از سارا خبر داری؟ | Übrigens, hast du etwas von Sara gehört?
-I don't mind the cold. *As a matter of fact*, I quite like it. | از سرما بدم نمی‌آید. در واقع، کمی هم دوستش دارم. | Die Kälte stört mich nicht. Eigentlich mag ich sie sogar.
+I don't mind the cold. *As a matter of fact*, I quite like it. | از سرما بدم نمی‌آید. در واقع، از آن خوشم هم می‌آید. | Die Kälte stört mich nicht. Eigentlich mag ich sie sogar.
 Living in the city is exciting. *On the other hand*, it's very expensive. | زندگی در شهر هیجان‌انگیز است. از طرف دیگر، خیلی گران است. | Das Leben in der Stadt ist aufregend. Andererseits ist es sehr teuer.
 The hotel was a bit noisy. *Mind you*, it was very cheap. | هتل کمی پر سر و صدا بود. البته خیلی ارزان بود. | Das Hotel war etwas laut. Allerdings war es sehr billig.
 Don't be too hard on him. *After all*, he's only a beginner. | زیاد به او سخت نگیر. هرچه باشد، تازه‌کار است. | Sei nicht zu streng mit ihm. Schließlich ist er nur ein Anfänger.
@@ -1039,7 +1039,7 @@ to | I'd love to come. | I'd love *to*.
 do so | He promised to help, and he helped. | He promised to help, and he *did so*.
 --- examples
 "Will the shops be open tomorrow?" – "I *think so*." | «فردا مغازه‌ها باز است؟» – «فکر می‌کنم آره.» | „Haben die Geschäfte morgen offen?“ – „Ich glaube schon.“
-"Is it going to rain?" – "I *hope not*." | «باران می‌آید؟» – «امیدوارم نه.» | „Wird es regnen?“ – „Ich hoffe nicht.“
+"Is it going to rain?" – "I *hope not*." | «باران می‌آید؟» – «امیدوارم نیاید.» | „Wird es regnen?“ – „Ich hoffe nicht.“
 "Did you get the job?" – "I'm *afraid not*." | «کار را گرفتی؟» – «متأسفانه نه.» | „Hast du den Job bekommen?“ – „Leider nicht.“
 This cup is dirty – could I have a clean *one*? | این فنجان کثیف است – می‌شود یک فنجان تمیز به من بدهید؟ | Diese Tasse ist schmutzig – könnte ich eine saubere haben?
 "I'm really hungry." – "*So am I*." | «خیلی گرسنه‌ام.» – «من هم همین‌طور.» | „Ich habe großen Hunger.“ – „Ich auch.“
@@ -1131,7 +1131,7 @@ earlier action | After I had finished, I left. | *Having finished*, I left.
 passive | The house, which was built in 1890, … | The house, *built* in 1890, …
 relative | the man who is standing there | the man *standing* there
 --- examples
-*Not knowing* what to do, I called my brother. | نمی‌دانستم چه کنم، به برادرم زنگ زدم. | Da ich nicht wusste, was ich tun sollte, rief ich meinen Bruder an.
+*Not knowing* what to do, I called my brother. | چون نمی‌دانستم چه کنم، به برادرم زنگ زدم. | Da ich nicht wusste, was ich tun sollte, rief ich meinen Bruder an.
 *Having lived* in Germany for years, she speaks perfect German. | چون سال‌ها در آلمان زندگی کرده، آلمانی را عالی صحبت می‌کند. | Da sie jahrelang in Deutschland gelebt hat, spricht sie perfekt Deutsch.
 *Written* in simple English, the book is easy to read. | کتاب چون به انگلیسی ساده نوشته شده، راحت خوانده می‌شود. | Da das Buch in einfachem Englisch geschrieben ist, ist es leicht zu lesen.
 The woman *sitting* next to me was a doctor. | خانمی که کنارم نشسته بود پزشک بود. | Die Frau, die neben mir saß, war Ärztin.
@@ -1233,11 +1233,11 @@ little | I had no idea. | *Little did I* know.
 *Not only is he* smart, but he is *also* very kind. | او نه تنها باهوش است، بلکه خیلی هم مهربان است. | Er ist nicht nur klug, sondern auch sehr freundlich.
 *No sooner had we* left *than* it started to rain. | تازه راه افتاده بودیم که باران شروع شد. | Kaum waren wir losgegangen, fing es an zu regnen.
 *Under no circumstances should you* share your password. | تحت هیچ شرایطی نباید رمزتان را به کسی بدهید. | Unter keinen Umständen sollten Sie Ihr Passwort weitergeben.
-*Little did they* know what was about to happen. | اصلاً خبر نداشتند چه اتفاقی در شرف وقوع است. | Sie ahnten nicht, was gleich passieren würde.
+*Little did they* know what was about to happen. | اصلاً خبر نداشتند قرار است چه اتفاقی بیفتد. | Sie ahnten nicht, was gleich passieren würde.
 *Rarely do we* see such talent in someone so young. | به ندرت چنین استعدادی را در کسی به این جوانی می‌بینیم. | Selten sieht man so viel Talent bei jemandem, der so jung ist.
 *Only when* I got home *did I* realise my phone was missing. | تازه وقتی به خانه رسیدم فهمیدم گوشی‌ام نیست. | Erst als ich nach Hause kam, merkte ich, dass mein Handy fehlte.
 *Hardly had she* closed her eyes *when* the baby started crying. | تازه چشم‌هایش را بسته بود که بچه زد زیر گریه. | Kaum hatte sie die Augen geschlossen, fing das Baby an zu weinen.
-*Not until* the next morning *did we* hear the news. | تا صبح روز بعد خبر را نشنیدیم. | Erst am nächsten Morgen hörten wir die Nachricht.
+*Not until* the next morning *did we* hear the news. | تازه صبح روز بعد خبر را شنیدیم. | Erst am nächsten Morgen hörten wir die Nachricht.
 *Should you* need any help, please call me. | اگر به کمکی احتیاج داشتید، لطفاً به من زنگ بزنید. | Sollten Sie Hilfe brauchen, rufen Sie mich bitte an.
 
 === en-cleft-sentences
@@ -1317,7 +1317,7 @@ what + do | I called the police. | *What I did was* call the police.
 reason | I'm calling because I need help. | *The reason why* I'm calling *is* that I need help.
 --- examples
 *It was* my father *who* taught me to drive. | پدرم بود که رانندگی یادم داد. | Es war mein Vater, der mir das Autofahren beigebracht hat.
-*What* I really need *is* a good night's sleep. | چیزی که واقعاً لازم دارم یک خواب خوب شبانه است. | Was ich wirklich brauche, ist eine Nacht guter Schlaf.
+*What* I really need *is* a good night's sleep. | چیزی که واقعاً لازم دارم یک خواب خوب شبانه است. | Was ich wirklich brauche, ist eine erholsame Nacht.
 *It's* not the money *that* matters, it's the time. | پول مهم نیست، وقت مهم است. | Nicht das Geld ist wichtig, sondern die Zeit.
 *All* I want *is* to be happy. | تنها چیزی که می‌خواهم این است که خوشحال باشم. | Ich will nur glücklich sein.
 *What* annoys me *is* his attitude. | چیزی که اذیتم می‌کند رفتار اوست. | Was mich ärgert, ist seine Einstellung.
