@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.26 — 2026-12-07
+
+- **Back goes home**: with a word on screen, Back returns to the home screen (the word stays in Recent) instead of closing the app; with nothing typed it closes the app as before. A word sent from another app (Share, the text menu) still returns to that app.
+
 ## 1.25 — 2026-12-07
 
 The rest of the review:

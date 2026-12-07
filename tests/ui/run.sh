@@ -46,7 +46,25 @@ wait_for() {
 }
 back() { adb shell input keyevent KEYCODE_BACK; sleep 0.8; }
 open_app() { adb shell am start -a io.github.samaliyan.trilingo.OPEN -f 0x14000000 -n "$PKG/.MainActivity" > /dev/null; sleep 2.5; }
-type_text() { adb shell input text "$1"; }
+# type_text TEXT (spaces as %s) → types into the focused field, then reads the field back: the emulator
+# keyboard sometimes drops or swaps letters (Calss for Class). A wrong field is emptied and typed again.
+type_text() {
+  local want="${1//%s/ }" got n
+  for try in 1 2 3; do
+    adb shell input text "$1"
+    sleep 0.3                                              # before a lookup could change the field
+    dump
+    got=$(python3 focused_text.py "$OUT/.ui.xml")
+    [ "$got" = "__NONE__" ] && return 0                    # no text field focused (nothing to check)
+    case "$got" in *"$want"*) return 0 ;; esac
+    log "typed '$want' but the field shows '$got' — typing it again"
+    n=${#got}
+    adb shell input keyevent KEYCODE_MOVE_END
+    [ "$n" -gt 0 ] && adb shell input keyevent $(for i in $(seq 1 "$n"); do printf 'KEYCODE_DEL '; done)
+    sleep 0.3
+  done
+  fail "could not type '$want' (the field shows '$got')"
+}
 clear_field() { tap "Clear" > /dev/null || true; }
 # scroll_to LABEL [REGEX] → scrolls the screen down in small steps until it is visible (fails if never)
 scroll_to() {
@@ -453,7 +471,7 @@ type_text "Class"
 tap_any "OK" "Ok"
 sleep 1
 shot 03z6_folder 1
-expect "folder chip" "^C[a-z]{4} +[0-9]+$"     # the emulator keyboard sometimes swaps letters (Calss)
+expect "folder chip" "^Class .*"
 back
 [ -n "$(nfind "Search saved words")" ] && back      # a first Back may only close the keyboard
 tap "Review tile" "^Review( \(\d+\))?$"
@@ -956,6 +974,15 @@ if scroll_to "Add widget to home screen" "" quiet; then
 else
   fail "no 'Add widget' item"
 fi
+
+# 12b. Back with a word on screen goes back to the home screen (the tiles), not out of the app
+open_app
+type_text "Haus"
+wait_for "ENGLISH" "" 20
+if keyboard_up 1; then back; fi
+back
+wait_for "home after Back" "^Review( \(\d+\))?$" 6
+expect_not "result after Back" "^ENGLISH$"
 
 # 13. Large text and landscape
 adb shell settings put system font_scale 1.3

@@ -332,6 +332,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             // a word of a known language (a saved word, a word of a text): looked up as that language
             Lang l = fromApp(it) && it.hasExtra(EXTRA_LANG) ? Lang.of(it.getStringExtra(EXTRA_LANG)) : null;
             if (l != null) forceOnce(l);
+            // text from another app (Share, the text menu): Back returns to that app, not to the home screen
+            fromOutside = !fromApp(it);
             setInput(text);
             lookup(true);
             hideKeyboard();
@@ -525,7 +527,27 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         updateFieldButtons();
     }
 
+    /** The word on screen came from another app (Share, the text menu); cleared once the user types. */
+    private boolean fromOutside;
+
+    /**
+     * Back with a word on screen goes back to the home screen (the tiles), as the Clear button does, instead
+     * of leaving the app; with nothing typed (or a word another app sent), Back leaves as usual.
+     */
+    @SuppressWarnings("deprecation")
+    @Override public void onBackPressed() {
+        if (input != null && input.getText().length() > 0 && !fromOutside) {
+            saveNow();                              // the word stays in Recent, as when it is left by typing
+            setInput("");
+            onTextChanged();
+            hideKeyboard();
+            return;
+        }
+        super.onBackPressed();
+    }
+
     private void onTextChanged() {
+        if (!settingText) fromOutside = false;
         if (forcedOnce) {                         // the language was for the opened word only
             forcedOnce = false;
             forced = null;
