@@ -52,11 +52,17 @@ type_text() {
   local want="${1//%s/ }" got n
   for try in 1 2 3; do
     adb shell input text "$1"
-    sleep 0.3                                              # before a lookup could change the field
-    dump
-    got=$(python3 focused_text.py "$OUT/.ui.xml")
-    [ "$got" = "__NONE__" ] && return 0                    # no text field focused (nothing to check)
-    case "$got" in *"$want"*) return 0 ;; esac
+    # a slow emulator may still be typing: read the field until it shows the text or stops changing
+    local prev="" k
+    for k in 1 2 3 4 5 6 7 8; do
+      sleep 0.3
+      dump
+      got=$(python3 focused_text.py "$OUT/.ui.xml")
+      [ "$got" = "__NONE__" ] && return 0                  # no text field focused (nothing to check)
+      case "$got" in *"$want"*) return 0 ;; esac
+      [ "$k" -gt 2 ] && [ "$got" = "$prev" ] && break      # stable and still wrong
+      prev="$got"
+    done
     log "typed '$want' but the field shows '$got' — typing it again"
     n=${#got}
     adb shell input keyevent KEYCODE_MOVE_END
