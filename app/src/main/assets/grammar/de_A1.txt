@@ -36,11 +36,11 @@ wir | sind | haben
 ihr | seid | habt
 sie / Sie | sind | haben
 --- examples
-Ich bin müde. | من خسته‌ام. | I am tired.
-Bist du Student? | تو دانشجو هستی؟ | Are you a student?
-Wir haben ein Auto. | ما یک ماشین داریم. | We have a car.
-Haben Sie Zeit? | وقت دارید؟ (مؤدبانه) | Do you have time? (formal)
-Sie ist Ärztin. | او پزشک است. | She is a doctor.
+Ich *bin* müde. | من خسته‌ام. | I am tired.
+*Bist du* Student? | تو دانشجو هستی؟ | Are you a student?
+Wir *haben* ein Auto. | ما یک ماشین داریم. | We have a car.
+*Haben Sie* Zeit? | وقت دارید؟ (مؤدبانه) | Do you have time? (formal)
+Sie *ist* Ärztin. | او پزشک است. | She is a doctor.
 
 === de-present-regular
 level: A1
@@ -85,11 +85,11 @@ wir | machen | arbeiten | heißen
 ihr | macht | arbeitet | heißt
 sie / Sie | machen | arbeiten | heißen
 --- examples
-Ich wohne in Teheran. | من در تهران زندگی می‌کنم. | I live in Tehran.
-Du lernst Deutsch. | تو آلمانی یاد می‌گیری. | You are learning German.
-Er arbeitet in einer Bank. | او در یک بانک کار می‌کند. | He works in a bank.
-Wir spielen am Wochenende Fußball. | ما آخر هفته فوتبال بازی می‌کنیم. | We play football at the weekend.
-Morgen besuche ich meine Eltern. | فردا به پدر و مادرم سر می‌زنم. | Tomorrow I am visiting my parents.
+Ich *wohne* in Teheran. | من در تهران زندگی می‌کنم. | I live in Tehran.
+Du *lernst* Deutsch. | تو آلمانی یاد می‌گیری. | You are learning German.
+Er *arbeitet* in einer Bank. | او در یک بانک کار می‌کند. | He works in a bank.
+Wir *spielen* am Wochenende Fußball. | ما آخر هفته فوتبال بازی می‌کنیم. | We play football at the weekend.
+Morgen *besuche* ich meine Eltern. | فردا به پدر و مادرم سر می‌زنم. | Tomorrow I am visiting my parents.
 
 === de-present-stem-change
 level: A1
@@ -130,11 +130,11 @@ wir | fahren | sprechen | lesen
 ihr | fahrt | sprecht | lest
 sie / Sie | fahren | sprechen | lesen
 --- examples
-Fährst du mit dem Bus? | با اتوبوس می‌روی؟ | Are you going by bus?
-Sie spricht sehr gut Deutsch. | او خیلی خوب آلمانی صحبت می‌کند. | She speaks German very well.
-Er liest jeden Tag die Zeitung. | او هر روز روزنامه می‌خواند. | He reads the newspaper every day.
-Das Kind schläft schon. | بچه خوابیده است. | The child is already asleep.
-Nimmst du einen Kaffee? | قهوه می‌خوری؟ | Will you have a coffee?
+*Fährst* du mit dem Bus? | با اتوبوس می‌روی؟ | Are you going by bus?
+Sie *spricht* sehr gut Deutsch. | او خیلی خوب آلمانی صحبت می‌کند. | She speaks German very well.
+Er *liest* jeden Tag die Zeitung. | او هر روز روزنامه می‌خواند. | He reads the newspaper every day.
+Das Kind *schläft* schon. | بچه خوابیده است. | The child is already asleep.
+*Nimmst* du einen Kaffee? | قهوه می‌خوری؟ | Will you have a coffee?
 
 === de-word-order-v2
 level: A1
@@ -175,11 +175,11 @@ Heute | gehe | ich ins Kino. | –
 Am Samstag | kann | ich nicht | kommen.
 Gestern | habe | ich Pizza | gegessen.
 --- examples
-Wir lernen am Abend Deutsch. | ما عصرها آلمانی می‌خوانیم. | We study German in the evening.
-Am Abend lernen wir Deutsch. | عصرها آلمانی می‌خوانیم. | In the evening we study German.
-Morgen fahre ich nach Berlin. | فردا به برلین می‌روم. | Tomorrow I'm going to Berlin.
-Den Film kenne ich schon. | این فیلم را قبلاً دیده‌ام (می‌شناسم). | I already know the film.
-Ich muss heute lange arbeiten. | امروز باید تا دیر وقت کار کنم. | I have to work late today.
+Wir *lernen* am Abend Deutsch. | ما عصرها آلمانی می‌خوانیم. | We study German in the evening.
+Am Abend *lernen* wir Deutsch. | عصرها آلمانی می‌خوانیم. | In the evening we study German.
+Morgen *fahre* ich nach Berlin. | فردا به برلین می‌روم. | Tomorrow I'm going to Berlin.
+Den Film *kenne* ich schon. | این فیلم را قبلاً دیده‌ام (می‌شناسم). | I already know the film.
+Ich *muss* heute lange *arbeiten*. | امروز باید تا دیر وقت کار کنم. | I have to work late today.
 
 === de-questions
 level: A1
@@ -208,18 +208,18 @@ Ja/Nein-Frage: Das Verb steht auf Position 1 (Kommst du morgen?). Antwort auf ei
 W-Frage: Fragewort auf Position 1, Verb auf Position 2 (Wo wohnst du?).
 --- table
 Fragewort | Bedeutung | Beispiel
-wer | who · چه کسی | Wer ist das?
-was | what · چه چیزی | Was machst du?
-wo / woher / wohin | where · کجا / از کجا / به کجا | Woher kommst du?
-wann | when · کی | Wann beginnt der Kurs?
-wie | how · چطور | Wie heißt du?
-warum | why · چرا | Warum lernst du Deutsch?
+wer | who · چه کسی | *Wer* *ist* das?
+was | what · چه چیزی | *Was* *machst* du?
+wo / woher / wohin | where · کجا / از کجا / به کجا | *Woher* *kommst* du?
+wann | when · کی | *Wann* *beginnt* der Kurs?
+wie | how · چطور | *Wie* *heißt* du?
+warum | why · چرا | *Warum* *lernst* du Deutsch?
 --- examples
-Sprichst du Englisch? | انگلیسی صحبت می‌کنی؟ | Do you speak English?
-Woher kommen Sie? | اهل کجا هستید؟ | Where are you from?
-Wann fährt der Zug ab? | قطار کی حرکت می‌کند؟ | When does the train leave?
-Wie viel kostet das? | این چقدر قیمت دارد؟ | How much does this cost?
-Hast du keinen Hunger? – Doch! | گرسنه نیستی؟ – چرا، هستم! | Aren't you hungry? – Yes, I am!
+*Sprichst* du Englisch? | انگلیسی صحبت می‌کنی؟ | Do you speak English?
+*Woher* *kommen* Sie? | اهل کجا هستید؟ | Where are you from?
+*Wann* *fährt* der Zug ab? | قطار کی حرکت می‌کند؟ | When does the train leave?
+*Wie viel* *kostet* das? | این چقدر قیمت دارد؟ | How much does this cost?
+Hast du keinen Hunger? – *Doch*! | گرسنه نیستی؟ – چرا، هستم! | Aren't you hungry? – Yes, I am!
 
 === de-gender-articles
 level: A1
@@ -262,11 +262,11 @@ feminin | die | eine | die Lampe
 neutral | das | ein | das Buch
 Plural | die | – | die Bücher
 --- examples
-Der Tisch ist neu. | میز نو است. | The table is new.
-Die Zeitung liegt auf dem Sofa. | روزنامه روی مبل است. | The newspaper is on the sofa.
-Das Mädchen heißt Sara. | اسم دختر سارا است. | The girl's name is Sara.
-Ich habe eine Frage. | یک سؤال دارم. | I have a question.
-Das ist ein Kühlschrank. | این یک یخچال است. | This is a fridge.
+*Der* Tisch ist neu. | میز نو است. | The table is new.
+*Die* Zeitung liegt auf dem Sofa. | روزنامه روی مبل است. | The newspaper is on the sofa.
+*Das* Mädchen heißt Sara. | اسم دختر سارا است. | The girl's name is Sara.
+Ich habe *eine* Frage. | یک سؤال دارم. | I have a question.
+Das ist *ein* Kühlschrank. | این یک یخچال است. | This is a fridge.
 
 === de-plural
 level: A1
@@ -310,11 +310,11 @@ Endung | Singular | Plural
 – / -¨ | der Vater | die Väter
 -s | das Auto | die Autos
 --- examples
-Ich habe zwei Kinder. | دو بچه دارم. | I have two children.
-Die Häuser hier sind sehr alt. | خانه‌های اینجا خیلی قدیمی‌اند. | The houses here are very old.
-Wir brauchen drei Stühle. | سه صندلی لازم داریم. | We need three chairs.
-Die Lehrer sind nett. | معلم‌ها مهربان‌اند. | The teachers are nice.
-Wo sind meine Schlüssel? | کلیدهایم کجاست؟ | Where are my keys?
+Ich habe zwei *Kinder*. | دو بچه دارم. | I have two children.
+Die *Häuser* hier sind sehr alt. | خانه‌های اینجا خیلی قدیمی‌اند. | The houses here are very old.
+Wir brauchen drei *Stühle*. | سه صندلی لازم داریم. | We need three chairs.
+Die *Lehrer* sind nett. | معلم‌ها مهربان‌اند. | The teachers are nice.
+Wo sind meine *Schlüssel*? | کلیدهایم کجاست؟ | Where are my keys?
 
 === de-nominative-accusative
 level: A1
@@ -350,11 +350,11 @@ Nominativ: Subjekt (Frage: Wer? Was?). Akkusativ: direktes Objekt (Frage: Wen? W
 Nominativ | der / ein | die / eine | das / ein | die / –
 Akkusativ | den / einen | die / eine | das / ein | die / –
 --- examples
-Der Hund spielt im Garten. | سگ در باغ بازی می‌کند. | The dog is playing in the garden.
-Ich sehe den Hund. | سگ را می‌بینم. | I see the dog.
-Wir brauchen einen Tisch. | یک میز لازم داریم. | We need a table.
-Hast du einen Bruder? | برادر داری؟ | Do you have a brother?
-Es gibt hier keinen Supermarkt. | اینجا سوپرمارکت نیست. | There is no supermarket here.
+*Der Hund* spielt im Garten. | سگ در باغ بازی می‌کند. | The dog is playing in the garden.
+Ich sehe *den Hund*. | سگ را می‌بینم. | I see the dog.
+Wir brauchen *einen Tisch*. | یک میز لازم داریم. | We need a table.
+Hast du *einen Bruder*? | برادر داری؟ | Do you have a brother?
+Es gibt hier *keinen Supermarkt*. | اینجا سوپرمارکت نیست. | There is no supermarket here.
 
 === de-negation
 level: A1
@@ -382,11 +382,11 @@ Position of nicht: to negate the whole sentence it usually goes near the end, bu
 --- de
 kein verneint Nomen ohne Artikel oder mit unbestimmtem Artikel (kein Auto, keine Zeit). nicht verneint Verben, Adjektive, Adverbien und Nomen mit bestimmtem Artikel. nicht steht vor dem zweiten Verbteil, vor Adjektiven und vor Präpositionalangaben.
 --- examples
-Ich habe keine Zeit. | وقت ندارم. | I have no time.
-Das ist kein Problem. | مشکلی نیست. | That's no problem.
-Er wohnt nicht in Berlin. | او در برلین زندگی نمی‌کند. | He doesn't live in Berlin.
-Der Kaffee ist nicht heiß. | قهوه داغ نیست. | The coffee isn't hot.
-Ich kann heute nicht kommen. | امروز نمی‌توانم بیایم. | I can't come today.
+Ich habe *keine* Zeit. | وقت ندارم. | I have no time.
+Das ist *kein* Problem. | مشکلی نیست. | That's no problem.
+Er wohnt *nicht* in Berlin. | او در برلین زندگی نمی‌کند. | He doesn't live in Berlin.
+Der Kaffee ist *nicht* heiß. | قهوه داغ نیست. | The coffee isn't hot.
+Ich kann heute *nicht* kommen. | امروز نمی‌توانم بیایم. | I can't come today.
 
 === de-possessive
 level: A1
@@ -423,11 +423,11 @@ wir | unser | unsere
 ihr | euer | eure
 sie / Sie | ihr / Ihr | ihre / Ihre
 --- examples
-Das ist mein Bruder. | این برادر من است. | This is my brother.
-Wo ist deine Tasche? | کیفت کجاست؟ | Where is your bag?
-Sara und ihr Mann wohnen in Köln. | سارا و شوهرش در کلن زندگی می‌کنند. | Sara and her husband live in Cologne.
-Er besucht seine Eltern. | او به پدر و مادرش سر می‌زند. | He visits his parents.
-Ist das Ihr Auto? | این ماشین شماست؟ | Is this your car?
+Das ist *mein* Bruder. | این برادر من است. | This is my brother.
+Wo ist *deine* Tasche? | کیفت کجاست؟ | Where is your bag?
+Sara und *ihr* Mann wohnen in Köln. | سارا و شوهرش در کلن زندگی می‌کنند. | Sara and her husband live in Cologne.
+Er besucht *seine* Eltern. | او به پدر و مادرش سر می‌زند. | He visits his parents.
+Ist das *Ihr* Auto? | این ماشین شماست؟ | Is this your car?
 
 === de-separable-verbs
 level: A1
@@ -465,17 +465,17 @@ Trennbare Verben bestehen aus einem betonten Präfix und einem Verb (fern + sehe
 Nicht getrennt wird im Infinitiv mit Modalverb (Ich will fernsehen), im Nebensatz (…, weil ich fernsehe). Im Partizip II steht ge- zwischen Präfix und Verb (ferngesehen), ebenso zu (fernzusehen).
 --- table
 Infinitiv | Hauptsatz | Perfekt
-fernsehen | Ich sehe heute fern. | Ich habe ferngesehen.
-anrufen | Ich rufe dich morgen an. | Ich habe dich angerufen.
-aufstehen | Er steht um 7 Uhr auf. | Er ist um 7 Uhr aufgestanden.
-einkaufen | Wir kaufen am Samstag ein. | Wir haben eingekauft.
-mitkommen | Kommst du mit? | Bist du mitgekommen?
+fernsehen | Ich *sehe* heute *fern*. | Ich habe *ferngesehen*.
+anrufen | Ich *rufe* dich morgen *an*. | Ich habe dich *angerufen*.
+aufstehen | Er *steht* um 7 Uhr *auf*. | Er ist um 7 Uhr *aufgestanden*.
+einkaufen | Wir *kaufen* am Samstag *ein*. | Wir haben *eingekauft*.
+mitkommen | *Kommst* du *mit*? | Bist du *mitgekommen*?
 --- examples
-Ich sehe jeden Abend fern. | من هر شب تلویزیون می‌بینم. | I watch TV every evening.
-Ich rufe dich später an. | بعداً به تو زنگ می‌زنم. | I'll call you later.
-Der Zug kommt um acht Uhr an. | قطار ساعت هشت می‌رسد. | The train arrives at eight.
-Ich möchte heute fernsehen. | می‌خواهم امروز تلویزیون ببینم. | I'd like to watch TV today.
-Er sagt, dass er morgen mitkommt. | می‌گوید فردا با ما می‌آید. | He says he is coming along tomorrow.
+Ich *sehe* jeden Abend *fern*. | من هر شب تلویزیون می‌بینم. | I watch TV every evening.
+Ich *rufe* dich später *an*. | بعداً به تو زنگ می‌زنم. | I'll call you later.
+Der Zug *kommt* um acht Uhr *an*. | قطار ساعت هشت می‌رسد. | The train arrives at eight.
+Ich möchte heute *fernsehen*. | می‌خواهم امروز تلویزیون ببینم. | I'd like to watch TV today.
+Er sagt, dass er morgen *mitkommt*. | می‌گوید فردا با ما می‌آید. | He says he is coming along tomorrow.
 
 === de-modal-verbs
 level: A1
@@ -517,11 +517,11 @@ wir | können | müssen | wollen | dürfen | möchten
 ihr | könnt | müsst | wollt | dürft | möchtet
 sie / Sie | können | müssen | wollen | dürfen | möchten
 --- examples
-Ich kann gut kochen. | من خوب آشپزی بلدم. | I can cook well.
-Du musst heute nicht arbeiten. | امروز لازم نیست کار کنی. | You don't have to work today.
-Hier darf man nicht parken. | اینجا نباید پارک کرد. | You aren't allowed to park here.
-Wir wollen nächstes Jahr nach Deutschland ziehen. | می‌خواهیم سال بعد به آلمان برویم. | We want to move to Germany next year.
-Ich möchte einen Tee, bitte. | یک چای می‌خواهم، لطفاً. | I'd like a tea, please.
+Ich *kann* gut *kochen*. | من خوب آشپزی بلدم. | I can cook well.
+Du *musst* heute nicht *arbeiten*. | امروز لازم نیست کار کنی. | You don't have to work today.
+Hier *darf* man nicht *parken*. | اینجا نباید پارک کرد. | You aren't allowed to park here.
+Wir *wollen* nächstes Jahr nach Deutschland *ziehen*. | می‌خواهیم سال بعد به آلمان برویم. | We want to move to Germany next year.
+Ich *möchte* einen Tee, bitte. | یک چای می‌خواهم، لطفاً. | I'd like a tea, please.
 
 === de-imperative
 level: A1
@@ -550,11 +550,11 @@ bitte, mal and doch make it softer: Komm doch mal! sein is special: Sei ruhig! S
 --- de
 du-Form: Verbstamm ohne -st (Komm! Gib! Lies!). ihr-Form: wie Präsens ohne Pronomen (Kommt!). Sie-Form: Verb + Sie (Kommen Sie!). sein: Sei! Seid! Seien Sie!
 --- examples
-Komm bitte her! | لطفاً بیا اینجا! | Please come here!
-Gib mir das Buch! | کتاب را به من بده! | Give me the book!
-Macht die Fenster zu! | پنجره‌ها را ببندید! | Close the windows! (you all)
-Warten Sie bitte einen Moment! | لطفاً یک لحظه صبر کنید! | Please wait a moment!
-Sei nicht traurig! | ناراحت نباش! | Don't be sad!
+*Komm* bitte her! | لطفاً بیا اینجا! | Please come here!
+*Gib* mir das Buch! | کتاب را به من بده! | Give me the book!
+*Macht* die Fenster *zu*! | پنجره‌ها را ببندید! | Close the windows! (you all)
+*Warten Sie* bitte einen Moment! | لطفاً یک لحظه صبر کنید! | Please wait a moment!
+*Sei* nicht traurig! | ناراحت نباش! | Don't be sad!
 
 === de-time-prepositions
 level: A1
@@ -586,11 +586,11 @@ For times in German these rules are enough:
 --- de
 um + Uhrzeit, am + Tag/Tageszeit (aber: in der Nacht), im + Monat/Jahreszeit, Jahreszahlen ohne Präposition. von … bis, vor, nach.
 --- examples
-Der Kurs beginnt um neun Uhr. | کلاس ساعت نه شروع می‌شود. | The course starts at nine o'clock.
-Am Samstag gehen wir ins Kino. | شنبه به سینما می‌رویم. | On Saturday we're going to the cinema.
-Im Sommer ist es hier sehr heiß. | تابستان اینجا خیلی گرم است. | In summer it is very hot here.
-Ich arbeite von neun bis fünf. | از نه تا پنج کار می‌کنم. | I work from nine to five.
-Vor zwei Jahren war ich in Wien. | دو سال پیش در وین بودم. | Two years ago I was in Vienna.
+Der Kurs beginnt *um neun Uhr*. | کلاس ساعت نه شروع می‌شود. | The course starts at nine o'clock.
+*Am Samstag* gehen wir ins Kino. | شنبه به سینما می‌رویم. | On Saturday we're going to the cinema.
+*Im Sommer* ist es hier sehr heiß. | تابستان اینجا خیلی گرم است. | In summer it is very hot here.
+Ich arbeite *von neun bis fünf*. | از نه تا پنج کار می‌کنم. | I work from nine to five.
+*Vor zwei Jahren* war ich in Wien. | دو سال پیش در وین بودم. | Two years ago I was in Vienna.
 
 === de-es-gibt-man
 level: A1
@@ -612,8 +612,8 @@ man means "one / people / you in general". The verb takes the er-form: Man spric
 --- de
 es gibt + Akkusativ: Existenz (Es gibt einen Park). man + Verb in der 3. Person Singular für allgemeine Aussagen (Hier darf man nicht rauchen).
 --- examples
-Es gibt hier viele Restaurants. | اینجا رستوران زیادی هست. | There are many restaurants here.
-Gibt es noch Brot? | هنوز نان هست؟ | Is there any bread left?
-Heute gibt es Fisch. | امروز ماهی داریم. | Today there is fish.
-Wie sagt man das auf Deutsch? | این را به آلمانی چه می‌گویند؟ | How do you say that in German?
-Hier darf man nicht rauchen. | اینجا نباید سیگار کشید. | Smoking is not allowed here.
+*Es gibt* hier viele Restaurants. | اینجا رستوران زیادی هست. | There are many restaurants here.
+*Gibt es* noch Brot? | هنوز نان هست؟ | Is there any bread left?
+Heute *gibt es* Fisch. | امروز ماهی داریم. | Today there is fish.
+Wie sagt *man* das auf Deutsch? | این را به آلمانی چه می‌گویند؟ | How do you say that in German?
+Hier darf *man* nicht rauchen. | اینجا نباید سیگار کشید. | Smoking is not allowed here.

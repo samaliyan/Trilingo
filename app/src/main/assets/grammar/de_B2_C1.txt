@@ -23,11 +23,11 @@ For things that did not happen in the past (regrets, imagined past): hätte or w
 --- de
 Konjunktiv II Vergangenheit: hätte/wäre + Partizip II. Mit Modalverb: hätte + Infinitiv + Modalverb im Infinitiv (hätte kommen sollen).
 --- examples
-Wenn du angerufen hättest, hätte ich dich abgeholt. | اگر زنگ زده بودی، دنبالت می‌آمدم. | If you had called, I would have picked you up.
-Ich hätte das nicht sagen sollen. | نباید این را می‌گفتم. | I shouldn't have said that.
-Ohne deine Hilfe hätte ich es nicht geschafft. | بدون کمک تو موفق نمی‌شدم. | Without your help I wouldn't have managed.
-Wären wir früher losgefahren, hätten wir den Zug erreicht. | اگر زودتر راه افتاده بودیم، به قطار می‌رسیدیم. | If we had left earlier, we would have caught the train.
-Fast hätte ich es vergessen. | نزدیک بود فراموش کنم. | I almost forgot.
+Wenn du *angerufen hättest*, *hätte* ich dich *abgeholt*. | اگر زنگ زده بودی، دنبالت می‌آمدم. | If you had called, I would have picked you up.
+Ich *hätte* das nicht *sagen sollen*. | نباید این را می‌گفتم. | I shouldn't have said that.
+Ohne deine Hilfe *hätte* ich es nicht *geschafft*. | بدون کمک تو موفق نمی‌شدم. | Without your help I wouldn't have managed.
+*Wären* wir früher *losgefahren*, *hätten* wir den Zug erreicht. | اگر زودتر راه افتاده بودیم، به قطار می‌رسیدیم. | If we had left earlier, we would have caught the train.
+Fast *hätte* ich es *vergessen*. | نزدیک بود فراموش کنم. | I almost forgot.
 
 === de-konjunktiv1
 level: B2
@@ -61,11 +61,11 @@ In everyday speech people use the indicative or Konjunktiv II instead.
 --- de
 Indirekte Rede in Medien und formellen Texten: Konjunktiv I (er sei, er habe, er komme). Vergangenheit: habe/sei + Partizip II; Zukunft: werde + Infinitiv. Ist Konjunktiv I gleich dem Indikativ, nimmt man Konjunktiv II.
 --- examples
-Der Sprecher sagte, die Lage sei unter Kontrolle. | سخنگو گفت اوضاع تحت کنترل است. | The spokesman said the situation was under control.
-Sie behauptet, sie habe nichts gewusst. | ادعا می‌کند چیزی نمی‌دانسته است. | She claims she knew nothing.
-Er erklärte, er werde zurücktreten. | او اعلام کرد که استعفا خواهد داد. | He announced he would resign.
-Laut Polizei sei niemand verletzt worden. | به گفته‌ی پلیس کسی زخمی نشده است. | According to the police, nobody was injured.
-Die Kunden sagten, sie hätten zu lange gewartet. | مشتری‌ها گفتند خیلی منتظر مانده‌اند. | The customers said they had waited too long.
+Der Sprecher sagte, die Lage *sei* unter Kontrolle. | سخنگو گفت اوضاع تحت کنترل است. | The spokesman said the situation was under control.
+Sie behauptet, sie *habe* nichts *gewusst*. | ادعا می‌کند چیزی نمی‌دانسته است. | She claims she knew nothing.
+Er erklärte, er *werde* *zurücktreten*. | او اعلام کرد که استعفا خواهد داد. | He announced he would resign.
+Laut Polizei *sei* niemand *verletzt worden*. | به گفته‌ی پلیس کسی زخمی نشده است. | According to the police, nobody was injured.
+Die Kunden sagten, sie *hätten* zu lange *gewartet*. | مشتری‌ها گفتند خیلی منتظر مانده‌اند. | The customers said they had waited too long.
 
 === de-passive-advanced
 level: B2
@@ -90,11 +90,11 @@ Impersonal passive: verbs without an accusative object can be passive too; if po
 --- de
 Vorgangspassiv (werden + P II) beschreibt den Prozess, Zustandspassiv (sein + P II) das Resultat. Unpersönliches Passiv ohne Subjekt (Hier wird getanzt; Es wird gefeiert). Dativobjekte bleiben im Dativ (Mir wurde geholfen).
 --- examples
-Das Restaurant ist montags geschlossen. | رستوران دوشنبه‌ها تعطیل است. | The restaurant is closed on Mondays.
-Der Tisch ist schon gedeckt. | میز چیده شده است. | The table is already laid.
-Bei uns wird viel gelacht. | پیش ما زیاد خندیده می‌شود (زیاد می‌خندیم). | There's a lot of laughing at our place.
-Mir wurde nicht gesagt, dass der Kurs ausfällt. | به من نگفتند که کلاس تشکیل نمی‌شود. | I wasn't told that the course was cancelled.
-Am Wochenende wird nicht gearbeitet. | آخر هفته کار نمی‌شود. | There's no work at the weekend.
+Das Restaurant *ist* montags *geschlossen*. | رستوران دوشنبه‌ها تعطیل است. | The restaurant is closed on Mondays.
+Der Tisch *ist* schon *gedeckt*. | میز چیده شده است. | The table is already laid.
+Bei uns *wird* viel *gelacht*. | پیش ما زیاد خندیده می‌شود (زیاد می‌خندیم). | There's a lot of laughing at our place.
+Mir *wurde* nicht *gesagt*, dass der Kurs ausfällt. | به من نگفتند که کلاس تشکیل نمی‌شود. | I wasn't told that the course was cancelled.
+Am Wochenende *wird* nicht *gearbeitet*. | آخر هفته کار نمی‌شود. | There's no work at the weekend.
 
 === de-passive-alternatives
 level: B2
@@ -120,11 +120,11 @@ German has several structures with passive meaning that often sound more natural
 --- de
 Passiversatz: man; sich lassen + Infinitiv (Möglichkeit); Adjektive auf -bar (Möglichkeit); sein + zu + Infinitiv (Notwendigkeit oder Möglichkeit).
 --- examples
-Das lässt sich leicht reparieren. | این به‌راحتی تعمیر می‌شود. | That can be repaired easily.
-Ist das Wasser trinkbar? | این آب قابل نوشیدن است؟ | Is the water drinkable?
-Der Antrag ist bis Ende Mai einzureichen. | درخواست باید تا آخر ماه مه تحویل داده شود. | The application must be submitted by the end of May.
-Seine Schrift ist kaum zu lesen. | دست‌خطش به‌سختی خوانده می‌شود. | His handwriting is barely legible.
-Wie schreibt man das? | این را چطور می‌نویسند؟ | How is that spelt?
+Das *lässt sich* leicht *reparieren*. | این به‌راحتی تعمیر می‌شود. | That can be repaired easily.
+Ist das Wasser *trinkbar*? | این آب قابل نوشیدن است؟ | Is the water drinkable?
+Der Antrag *ist* bis Ende Mai *einzureichen*. | درخواست باید تا آخر ماه مه تحویل داده شود. | The application must be submitted by the end of May.
+Seine Schrift *ist* kaum *zu lesen*. | دست‌خطش به‌سختی خوانده می‌شود. | His handwriting is barely legible.
+Wie schreibt *man* das? | این را چطور می‌نویسند؟ | How is that spelt?
 
 === de-concessive
 level: B2
@@ -153,15 +153,15 @@ auch wenn / selbst wenn = even if.
 obwohl (Nebensatz, Verb am Ende), trotzdem (Adverb, Position 1 oder Mittelfeld), trotz + Genitiv. auch wenn / selbst wenn = auch im Fall, dass.
 --- table
 Konnektor | Satzart | Beispiel
-obwohl | Nebensatz | Obwohl er müde war, arbeitete er weiter.
-trotzdem | Hauptsatz | Er war müde. Trotzdem arbeitete er weiter.
-trotz | Präposition + Genitiv | Trotz seiner Müdigkeit arbeitete er weiter.
+obwohl | Nebensatz | *Obwohl* er müde *war*, arbeitete er weiter.
+trotzdem | Hauptsatz | Er war müde. *Trotzdem* *arbeitete* er weiter.
+trotz | Präposition + Genitiv | *Trotz seiner Müdigkeit* arbeitete er weiter.
 --- examples
-Obwohl sie krank ist, geht sie zur Arbeit. | با اینکه مریض است، سر کار می‌رود. | Although she is ill, she goes to work.
-Es war sehr teuer. Trotzdem haben wir es gekauft. | خیلی گران بود. با این حال خریدیمش. | It was very expensive. We bought it anyway.
-Trotz der Probleme sind wir zufrieden. | با وجود مشکلات، راضی هستیم. | Despite the problems we are satisfied.
-Ich gehe joggen, auch wenn es regnet. | می‌روم دویدن، حتی اگر باران بیاید. | I'll go jogging even if it rains.
-Er hat die Prüfung bestanden, obwohl er wenig gelernt hatte. | امتحان را قبول شد، با اینکه کم درس خوانده بود. | He passed the exam although he had studied little.
+*Obwohl* sie krank *ist*, geht sie zur Arbeit. | با اینکه مریض است، سر کار می‌رود. | Although she is ill, she goes to work.
+Es war sehr teuer. *Trotzdem* *haben* wir es gekauft. | خیلی گران بود. با این حال خریدیمش. | It was very expensive. We bought it anyway.
+*Trotz der Probleme* sind wir zufrieden. | با وجود مشکلات، راضی هستیم. | Despite the problems we are satisfied.
+Ich gehe joggen, *auch wenn* es regnet. | می‌روم دویدن، حتی اگر باران بیاید. | I'll go jogging even if it rains.
+Er hat die Prüfung bestanden, *obwohl* er wenig gelernt *hatte*. | امتحان را قبول شد، با اینکه کم درس خوانده بود. | He passed the exam although he had studied little.
 
 === de-causal-connectors
 level: B2
@@ -188,11 +188,11 @@ Result: deshalb / deswegen / daher / darum = that's why (adverb in position 1, v
 --- de
 Kausal: weil, da (Nebensatz), denn (Hauptsatz), nämlich (Adverb), wegen (Präposition). Konsekutiv: deshalb, deswegen, daher, darum (Hauptsatz, Inversion), sodass / so …, dass (Nebensatz).
 --- examples
-Ich hatte Kopfschmerzen, deshalb bin ich früh gegangen. | سرم درد می‌کرد، برای همین زود رفتم. | I had a headache, so I left early.
-Da der Zug Verspätung hatte, kam ich zu spät. | چون قطار تأخیر داشت، دیر رسیدم. | As the train was late, I arrived late.
-Er hat viel geübt, sodass er jetzt fließend spricht. | خیلی تمرین کرد، طوری که الان روان صحبت می‌کند. | He practised a lot, so now he speaks fluently.
-Es war so kalt, dass der See gefroren ist. | آن‌قدر سرد بود که دریاچه یخ زد. | It was so cold that the lake froze.
-Ich kann nicht kommen, ich muss nämlich arbeiten. | نمی‌توانم بیایم، آخر باید کار کنم. | I can't come – I have to work, you see.
+Ich hatte Kopfschmerzen, *deshalb* *bin* ich früh gegangen. | سرم درد می‌کرد، برای همین زود رفتم. | I had a headache, so I left early.
+*Da* der Zug Verspätung *hatte*, kam ich zu spät. | چون قطار تأخیر داشت، دیر رسیدم. | As the train was late, I arrived late.
+Er hat viel geübt, *sodass* er jetzt fließend *spricht*. | خیلی تمرین کرد، طوری که الان روان صحبت می‌کند. | He practised a lot, so now he speaks fluently.
+Es war *so* kalt, *dass* der See gefroren ist. | آن‌قدر سرد بود که دریاچه یخ زد. | It was so cold that the lake froze.
+Ich kann nicht kommen, ich muss *nämlich* arbeiten. | نمی‌توانم بیایم، آخر باید کار کنم. | I can't come – I have to work, you see.
 
 === de-participles-adjectives
 level: B2
@@ -222,11 +222,11 @@ Formal texts expand them into long attributes, best translated with a relative c
 --- de
 Partizip I (Gleichzeitigkeit, aktiv) und Partizip II (Vorzeitigkeit, passiv) können als Adjektive dekliniert werden. Erweiterte Partizipialattribute ersetzen Relativsätze: der in Berlin lebende Künstler.
 --- examples
-Er kam lachend ins Zimmer. | خندان وارد اتاق شد. | He came into the room laughing.
-Das schlafende Baby sieht süß aus. | بچه‌ی خوابیده بامزه به نظر می‌رسد. | The sleeping baby looks sweet.
-Ich esse gern gekochte Eier. | تخم‌مرغ آب‌پز دوست دارم. | I like boiled eggs.
-Die steigenden Mieten sind ein großes Problem. | اجاره‌های رو به افزایش مشکل بزرگی است. | Rising rents are a big problem.
-Der vor zwei Jahren eröffnete Flughafen ist schon zu klein. | فرودگاهی که دو سال پیش افتتاح شد، الان دیگر کوچک است. | The airport that opened two years ago is already too small.
+Er kam *lachend* ins Zimmer. | خندان وارد اتاق شد. | He came into the room laughing.
+Das *schlafende* Baby sieht süß aus. | بچه‌ی خوابیده بامزه به نظر می‌رسد. | The sleeping baby looks sweet.
+Ich esse gern *gekochte* Eier. | تخم‌مرغ آب‌پز دوست دارم. | I like boiled eggs.
+Die *steigenden* Mieten sind ein großes Problem. | اجاره‌های رو به افزایش مشکل بزرگی است. | Rising rents are a big problem.
+Der *vor zwei Jahren eröffnete* Flughafen ist schon zu klein. | فرودگاهی که دو سال پیش افتتاح شد، الان دیگر کوچک است. | The airport that opened two years ago is already too small.
 
 === de-nominal-style
 level: B2
@@ -264,11 +264,11 @@ Bevor Sie abfahren, … | Vor der Abfahrt …
 Weil es stark regnete, … | Wegen des starken Regens …
 Obwohl er krank war, … | Trotz seiner Krankheit …
 --- examples
-Bei der Ankunft erhalten Sie einen Schlüssel. | هنگام ورود یک کلید دریافت می‌کنید. | On arrival you will receive a key.
-Nach dem Essen trinken wir Kaffee. | بعد از غذا قهوه می‌خوریم. | After the meal we drink coffee.
-Vor der Abfahrt prüfen Sie bitte Ihr Gepäck. | قبل از حرکت لطفاً چمدانتان را بررسی کنید. | Please check your luggage before departure.
-Die Bearbeitung Ihres Antrags dauert zwei Wochen. | رسیدگی به درخواست شما دو هفته طول می‌کشد. | Processing your application takes two weeks.
-Zur Verbesserung des Service bitten wir um Ihre Meinung. | برای بهتر شدن خدمات، نظرتان را می‌خواهیم. | To improve our service we would like your opinion.
+*Bei der Ankunft* erhalten Sie einen Schlüssel. | هنگام ورود یک کلید دریافت می‌کنید. | On arrival you will receive a key.
+*Nach dem Essen* trinken wir Kaffee. | بعد از غذا قهوه می‌خوریم. | After the meal we drink coffee.
+*Vor der Abfahrt* prüfen Sie bitte Ihr Gepäck. | قبل از حرکت لطفاً چمدانتان را بررسی کنید. | Please check your luggage before departure.
+*Die Bearbeitung* Ihres Antrags dauert zwei Wochen. | رسیدگی به درخواست شما دو هفته طول می‌کشد. | Processing your application takes two weeks.
+*Zur Verbesserung* des Service bitten wir um Ihre Meinung. | برای بهتر شدن خدمات، نظرتان را می‌خواهیم. | To improve our service we would like your opinion.
 
 === de-future-perfect
 level: B2
@@ -293,11 +293,11 @@ A guess about the present: werden + infinitive: Sie wird (wohl) noch schlafen.
 --- de
 Futur II (werden + Partizip II + haben/sein): Abschluss in der Zukunft oder Vermutung über die Vergangenheit. Futur I + wohl: Vermutung über die Gegenwart.
 --- examples
-Bis Ende des Jahres werden wir das Projekt abgeschlossen haben. | تا آخر سال پروژه را تمام کرده‌ایم. | By the end of the year we will have finished the project.
-Er wird wohl im Stau gestanden haben. | احتمالاً در ترافیک گیر کرده بوده. | He was probably stuck in traffic.
-Sie wird das schon vergessen haben. | حتماً این را فراموش کرده است. | She has probably forgotten it already.
-Das wird der Postbote sein. | حتماً پستچی است. | That'll be the postman.
-In einer Stunde werde ich angekommen sein. | یک ساعت دیگر رسیده‌ام. | In an hour I will have arrived.
+Bis Ende des Jahres *werden* wir das Projekt *abgeschlossen haben*. | تا آخر سال پروژه را تمام کرده‌ایم. | By the end of the year we will have finished the project.
+Er *wird* wohl im Stau *gestanden haben*. | احتمالاً در ترافیک گیر کرده بوده. | He was probably stuck in traffic.
+Sie *wird* das schon *vergessen haben*. | حتماً این را فراموش کرده است. | She has probably forgotten it already.
+Das *wird* der Postbote *sein*. | حتماً پستچی است. | That'll be the postman.
+In einer Stunde *werde* ich *angekommen sein*. | یک ساعت دیگر رسیده‌ام. | In an hour I will have arrived.
 
 === de-modal-subjective
 level: C1
@@ -331,11 +331,11 @@ For the past: modal + participle + haben/sein: Sie muss den Zug verpasst haben.
 --- de
 Subjektive Modalverben: muss (sicher), dürfte (wahrscheinlich), kann/könnte (möglich), kann nicht (unmöglich), soll (fremde Behauptung), will (eigene Behauptung). Vergangenheit: Modalverb + Infinitiv Perfekt.
 --- examples
-Das Licht ist an, sie muss zu Hause sein. | چراغ روشن است، حتماً خانه است. | The light is on, she must be at home.
-Die Reparatur dürfte etwa 200 Euro kosten. | تعمیر احتمالاً حدود ۲۰۰ یورو خرج دارد. | The repair will probably cost about 200 euros.
-Das Restaurant soll sehr gut sein. | می‌گویند این رستوران خیلی خوب است. | The restaurant is said to be very good.
-Er will den Täter gesehen haben. | ادعا می‌کند مجرم را دیده است. | He claims to have seen the culprit.
-Das kann nicht stimmen. | این نمی‌تواند درست باشد. | That can't be right.
+Das Licht ist an, sie *muss* zu Hause *sein*. | چراغ روشن است، حتماً خانه است. | The light is on, she must be at home.
+Die Reparatur *dürfte* etwa 200 Euro *kosten*. | تعمیر احتمالاً حدود ۲۰۰ یورو خرج دارد. | The repair will probably cost about 200 euros.
+Das Restaurant *soll* sehr gut *sein*. | می‌گویند این رستوران خیلی خوب است. | The restaurant is said to be very good.
+Er *will* den Täter *gesehen haben*. | ادعا می‌کند مجرم را دیده است. | He claims to have seen the culprit.
+Das *kann* nicht *stimmen*. | این نمی‌تواند درست باشد. | That can't be right.
 
 === de-verb-noun-phrases
 level: C1
@@ -364,11 +364,11 @@ In formal German the meaning often sits in a noun and the verb is only a helper.
 --- de
 Nomen-Verb-Verbindungen sind feste Wendungen, in denen das Nomen die Bedeutung trägt: eine Entscheidung treffen, zur Verfügung stellen, in Frage kommen, Rücksicht nehmen, in Kraft treten, Kritik üben, zum Ausdruck bringen.
 --- examples
-Wir müssen bald eine Entscheidung treffen. | باید زود تصمیم بگیریم. | We have to make a decision soon.
-Die Firma stellt uns einen Laptop zur Verfügung. | شرکت یک لپ‌تاپ در اختیار ما می‌گذارد. | The company provides us with a laptop.
-Das kommt nicht in Frage! | این اصلاً مطرح نیست! (امکان ندارد) | That's out of the question!
-Das neue Gesetz tritt im Januar in Kraft. | قانون جدید در ژانویه اجرایی می‌شود. | The new law comes into force in January.
-Gib mir bitte Bescheid, wenn du ankommst. | لطفاً وقتی رسیدی خبرم کن. | Please let me know when you arrive.
+Wir müssen bald *eine Entscheidung treffen*. | باید زود تصمیم بگیریم. | We have to make a decision soon.
+Die Firma *stellt* uns einen Laptop *zur Verfügung*. | شرکت یک لپ‌تاپ در اختیار ما می‌گذارد. | The company provides us with a laptop.
+Das *kommt* nicht *in Frage*! | این اصلاً مطرح نیست! (امکان ندارد) | That's out of the question!
+Das neue Gesetz *tritt* im Januar *in Kraft*. | قانون جدید در ژانویه اجرایی می‌شود. | The new law comes into force in January.
+*Gib* mir bitte *Bescheid*, wenn du ankommst. | لطفاً وقتی رسیدی خبرم کن. | Please let me know when you arrive.
 
 === de-als-ob
 level: C1
@@ -392,11 +392,11 @@ Shorter: just als with the verb right after it: Er tut so, als wüsste er nichts
 --- de
 Irreale Vergleiche: als ob / als wenn + Konjunktiv II (Verb am Ende) oder als + Konjunktiv II (Verb direkt nach als).
 --- examples
-Er tut so, als ob er mich nicht kennen würde. | طوری رفتار می‌کند انگار من را نمی‌شناسد. | He acts as if he didn't know me.
-Du siehst aus, als hättest du ein Gespenst gesehen. | طوری به نظر می‌رسی انگار روح دیده‌ای. | You look as if you'd seen a ghost.
-Es fühlt sich an, als wäre ich nie weg gewesen. | حس می‌کنم انگار هیچ‌وقت نرفته بودم. | It feels as if I had never been away.
-Sie spricht Deutsch, als wäre es ihre Muttersprache. | آلمانی را طوری صحبت می‌کند انگار زبان مادری‌اش است. | She speaks German as if it were her mother tongue.
-Es sieht so aus, als ob es gleich regnen würde. | به نظر می‌رسد الان باران می‌آید. | It looks as if it's going to rain any minute.
+Er tut so, *als ob* er mich nicht kennen *würde*. | طوری رفتار می‌کند انگار من را نمی‌شناسد. | He acts as if he didn't know me.
+Du siehst aus, *als hättest* du ein Gespenst gesehen. | طوری به نظر می‌رسی انگار روح دیده‌ای. | You look as if you'd seen a ghost.
+Es fühlt sich an, *als wäre* ich nie weg gewesen. | حس می‌کنم انگار هیچ‌وقت نرفته بودم. | It feels as if I had never been away.
+Sie spricht Deutsch, *als wäre* es ihre Muttersprache. | آلمانی را طوری صحبت می‌کند انگار زبان مادری‌اش است. | She speaks German as if it were her mother tongue.
+Es sieht so aus, *als ob* es gleich regnen *würde*. | به نظر می‌رسد الان باران می‌آید. | It looks as if it's going to rain any minute.
 
 === de-prefix-verbs-both
 level: C1
@@ -434,8 +434,8 @@ UMfahren | knock down · زیر گرفتن | umFAHRen | drive around · دور �
 WIEDERholen | fetch back · پس آوردن | wiederHOLen | repeat · تکرار کردن
 UNTERhalten | hold under · زیر چیزی گرفتن | unterHALten | entertain · سرگرم کردن
 --- examples
-Kannst du diesen Brief übersetzen? | می‌توانی این نامه را ترجمه کنی؟ | Can you translate this letter?
-Der Fährmann setzt uns ans andere Ufer über. | قایقران ما را به آن طرف رود می‌برد. | The ferryman takes us across to the other bank.
-Könnten Sie das bitte wiederholen? | ممکن است لطفاً تکرار کنید؟ | Could you repeat that, please?
-Wir haben uns lange unterhalten. | مدت زیادی با هم گپ زدیم. | We had a long chat.
-Wir umfahren die Stadt, um den Stau zu vermeiden. | شهر را دور می‌زنیم تا در ترافیک نمانیم. | We're driving around the city to avoid the traffic jam.
+Kannst du diesen Brief *übersetzen*? | می‌توانی این نامه را ترجمه کنی؟ | Can you translate this letter?
+Der Fährmann *setzt* uns ans andere Ufer *über*. | قایقران ما را به آن طرف رود می‌برد. | The ferryman takes us across to the other bank.
+Könnten Sie das bitte *wiederholen*? | ممکن است لطفاً تکرار کنید؟ | Could you repeat that, please?
+Wir haben uns lange *unterhalten*. | مدت زیادی با هم گپ زدیم. | We had a long chat.
+Wir *umfahren* die Stadt, um den Stau zu vermeiden. | شهر را دور می‌زنیم تا در ترافیک نمانیم. | We're driving around the city to avoid the traffic jam.

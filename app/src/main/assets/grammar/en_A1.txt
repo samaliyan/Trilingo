@@ -29,15 +29,15 @@ Use be for age, feelings, jobs, nationality and location: I'm 30, I'm hungry, Sh
 to be = sein: I am, he/she/it is, you/we/they are. Verneinung mit not (isn't, aren't), Frage durch Umstellung (Are you …?). Mit be sagt man auch das Alter: I am 30 (nicht „I have 30“).
 --- table
 Person | positive | negative | question
-I | I am (I'm) | I'm not | Am I …?
-he / she / it | is ('s) | isn't | Is he …?
-you / we / they | are ('re) | aren't | Are you …?
+I | I am (I'm) | I'm not | *Am* I …?
+he / she / it | is ('s) | isn't | *Is* he …?
+you / we / they | are ('re) | aren't | *Are* you …?
 --- examples
-I'm tired today. | امروز خسته‌ام. | Ich bin heute müde.
-She is a doctor. | او پزشک است. | Sie ist Ärztin.
-Are you from Germany? | اهل آلمان هستی؟ | Kommst du aus Deutschland?
-We aren't at home. | ما خانه نیستیم. | Wir sind nicht zu Hause.
-My son is ten years old. | پسرم ده ساله است. | Mein Sohn ist zehn Jahre alt.
+*I'm* tired today. | امروز خسته‌ام. | Ich bin heute müde.
+She *is* a doctor. | او پزشک است. | Sie ist Ärztin.
+*Are* you from Germany? | اهل آلمان هستی؟ | Kommst du aus Deutschland?
+We *aren't* at home. | ما خانه نیستیم. | Wir sind nicht zu Hause.
+My son *is* ten years old. | پسرم ده ساله است. | Mein Sohn ist zehn Jahre alt.
 
 === en-present-simple
 level: A1
@@ -68,14 +68,14 @@ For actions happening right now, use the present continuous.
 Present simple: Gewohnheiten, Fakten, Fahrpläne. 3. Person Singular mit -s (she works). Verneinung mit don't/doesn't, Fragen mit do/does + Grundform. Für „gerade jetzt“ nimmt man das present continuous.
 --- table
  | positive | negative | question
-I / you / we / they | work | don't work | Do you work?
-he / she / it | works | doesn't work | Does she work?
+I / you / we / they | work | don't work | *Do* you *work*?
+he / she / it | works | doesn't work | *Does* she *work*?
 --- examples
-I live in Tehran. | در تهران زندگی می‌کنم. | Ich wohne in Teheran.
-She speaks three languages. | او سه زبان صحبت می‌کند. | Sie spricht drei Sprachen.
-He doesn't drink coffee. | او قهوه نمی‌خورد. | Er trinkt keinen Kaffee.
-Do you work on Saturdays? | شنبه‌ها کار می‌کنی؟ | Arbeitest du samstags?
-The shop opens at nine. | مغازه ساعت نه باز می‌شود. | Der Laden öffnet um neun.
+I *live* in Tehran. | در تهران زندگی می‌کنم. | Ich wohne in Teheran.
+She *speaks* three languages. | او سه زبان صحبت می‌کند. | Sie spricht drei Sprachen.
+He *doesn't drink* coffee. | او قهوه نمی‌خورد. | Er trinkt keinen Kaffee.
+*Do* you *work* on Saturdays? | شنبه‌ها کار می‌کنی؟ | Arbeitest du samstags?
+The shop *opens* at nine. | مغازه ساعت نه باز می‌شود. | Der Laden öffnet um neun.
 
 === en-present-continuous
 level: A1
@@ -107,11 +107,11 @@ State verbs are usually not continuous: know, like, want, need, believe, underst
 --- de
 Present continuous (am/is/are + -ing): Handlung gerade jetzt, vorübergehende Situation, feste Pläne. Zustandsverben (know, like, want) nicht in der Verlaufsform. Im Deutschen gibt es diese Form nicht; man sagt „gerade“.
 --- examples
-I'm cooking dinner right now. | الان دارم شام درست می‌کنم. | Ich koche gerade Abendessen.
-What are you doing? | داری چه کار می‌کنی؟ | Was machst du gerade?
-She isn't working today. | امروز کار نمی‌کند. | Sie arbeitet heute nicht.
-They're staying with friends this week. | این هفته پیش دوستانشان می‌مانند. | Sie wohnen diese Woche bei Freunden.
-We're flying to Berlin on Friday. | جمعه به برلین پرواز می‌کنیم. | Wir fliegen am Freitag nach Berlin.
+*I'm cooking* dinner right now. | الان دارم شام درست می‌کنم. | Ich koche gerade Abendessen.
+What *are* you *doing*? | داری چه کار می‌کنی؟ | Was machst du gerade?
+She *isn't working* today. | امروز کار نمی‌کند. | Sie arbeitet heute nicht.
+*They're staying* with friends this week. | این هفته پیش دوستانشان می‌مانند. | Sie wohnen diese Woche bei Freunden.
+*We're flying* to Berlin on Friday. | جمعه به برلین پرواز می‌کنیم. | Wir fliegen am Freitag nach Berlin.
 
 === en-questions-do
 level: A1
@@ -141,11 +141,11 @@ Exception: when who/what is the subject, no do: Who lives here? What happened?
 --- de
 Fragen brauchen ein Hilfsverb vor dem Subjekt: be/can/will usw. umstellen, sonst do/does/did + Grundform. Ist who/what das Subjekt, braucht man kein do.
 --- examples
-Do you speak German? | آلمانی صحبت می‌کنی؟ | Sprichst du Deutsch?
-Where does your sister live? | خواهرت کجا زندگی می‌کند؟ | Wo wohnt deine Schwester?
-How many children do they have? | چند تا بچه دارند؟ | Wie viele Kinder haben sie?
-What did you do yesterday? | دیروز چه کار کردی؟ | Was hast du gestern gemacht?
-Who called you? | چه کسی به تو زنگ زد؟ | Wer hat dich angerufen?
+*Do* you speak German? | آلمانی صحبت می‌کنی؟ | Sprichst du Deutsch?
+*Where does* your sister live? | خواهرت کجا زندگی می‌کند؟ | Wo wohnt deine Schwester?
+*How many* children *do* they have? | چند تا بچه دارند؟ | Wie viele Kinder haben sie?
+*What did* you do yesterday? | دیروز چه کار کردی؟ | Was hast du gestern gemacht?
+*Who* called you? | چه کسی به تو زنگ زد؟ | Wer hat dich angerufen?
 
 === en-articles
 level: A1
@@ -171,11 +171,11 @@ Jobs need a: She is a teacher.
 --- de
 a/an = unbestimmter Artikel (an vor Vokallaut). the = bestimmter Artikel für alle Genera. Allgemeine Aussagen im Plural oder bei unzählbaren Nomen ohne Artikel. Berufe mit a: She is a teacher.
 --- examples
-I'm reading a book. The book is about history. | دارم یک کتاب می‌خوانم. کتاب درباره‌ی تاریخ است. | Ich lese ein Buch. Das Buch handelt von Geschichte.
-She's an engineer. | او مهندس است. | Sie ist Ingenieurin.
-Can you close the door, please? | می‌شود لطفاً در را ببندی؟ | Kannst du bitte die Tür schließen?
-I love music. | موسیقی را دوست دارم. | Ich liebe Musik.
-It takes an hour by train. | با قطار یک ساعت طول می‌کشد. | Mit dem Zug dauert es eine Stunde.
+I'm reading *a* book. *The* book is about history. | دارم یک کتاب می‌خوانم. کتاب درباره‌ی تاریخ است. | Ich lese ein Buch. Das Buch handelt von Geschichte.
+She's *an* engineer. | او مهندس است. | Sie ist Ingenieurin.
+Can you close *the* door, please? | می‌شود لطفاً در را ببندی؟ | Kannst du bitte die Tür schließen?
+I love *music*. | موسیقی را دوست دارم. | Ich liebe Musik.
+It takes *an* hour by train. | با قطار یک ساعت طول می‌کشد. | Mit dem Zug dauert es eine Stunde.
 
 === en-plural
 level: A1
@@ -210,11 +210,11 @@ child | children
 person | people
 foot / tooth | feet / teeth
 --- examples
-I have two children. | دو بچه دارم. | Ich habe zwei Kinder.
-There are many people here. | اینجا آدم زیادی هست. | Hier sind viele Leute.
-My feet hurt. | پاهایم درد می‌کند. | Mir tun die Füße weh.
-The boxes are in the car. | جعبه‌ها در ماشین‌اند. | Die Kisten sind im Auto.
-Brush your teeth! | مسواک بزن! | Putz dir die Zähne!
+I have two *children*. | دو بچه دارم. | Ich habe zwei Kinder.
+There are many *people* here. | اینجا آدم زیادی هست. | Hier sind viele Leute.
+My *feet* hurt. | پاهایم درد می‌کند. | Mir tun die Füße weh.
+The *boxes* are in the car. | جعبه‌ها در ماشین‌اند. | Die Kisten sind im Auto.
+Brush your *teeth*! | مسواک بزن! | Putz dir die Zähne!
 
 === en-pronouns-possessive
 level: A1
@@ -249,11 +249,11 @@ it | it | its | –
 we | us | our | ours
 they | them | their | theirs
 --- examples
-Can you help me? | می‌توانی کمکم کنی؟ | Kannst du mir helfen?
-This is my brother. His name is Reza. | این برادر من است. اسمش رضاست. | Das ist mein Bruder. Er heißt Reza.
-Is this bag yours? | این کیف مال توست؟ | Ist das deine Tasche?
-I see them every day. | هر روز می‌بینمشان. | Ich sehe sie jeden Tag.
-The dog is eating its food. | سگ دارد غذایش را می‌خورد. | Der Hund frisst sein Futter.
+Can you help *me*? | می‌توانی کمکم کنی؟ | Kannst du mir helfen?
+This is *my* brother. *His* name is Reza. | این برادر من است. اسمش رضاست. | Das ist mein Bruder. Er heißt Reza.
+Is this bag *yours*? | این کیف مال توست؟ | Ist das deine Tasche?
+I see *them* every day. | هر روز می‌بینمشان. | Ich sehe sie jeden Tag.
+The dog is eating *its* food. | سگ دارد غذایش را می‌خورد. | Der Hund frisst sein Futter.
 
 === en-there-is
 level: A1
@@ -279,11 +279,11 @@ To say something exists somewhere: there is + singular/uncountable noun, there a
 --- de
 there is (Singular, unzählbar) / there are (Plural) = es gibt. Anders als im Deutschen richtet sich das Verb nach dem Nomen. Vergangenheit: there was/were.
 --- examples
-There's a good restaurant on this street. | در این خیابان یک رستوران خوب هست. | In dieser Straße gibt es ein gutes Restaurant.
-There are thirty students in my class. | در کلاس ما سی دانشجو هست. | In meiner Klasse sind dreißig Studenten.
-Is there a pharmacy near here? | این نزدیکی داروخانه هست؟ | Gibt es hier in der Nähe eine Apotheke?
-There isn't any sugar left. | دیگر شکر نمانده. | Es ist kein Zucker mehr da.
-There were a lot of people at the party. | در مهمانی آدم زیادی بود. | Auf der Party waren viele Leute.
+*There's* a good restaurant on this street. | در این خیابان یک رستوران خوب هست. | In dieser Straße gibt es ein gutes Restaurant.
+*There are* thirty students in my class. | در کلاس ما سی دانشجو هست. | In meiner Klasse sind dreißig Studenten.
+*Is there* a pharmacy near here? | این نزدیکی داروخانه هست؟ | Gibt es hier in der Nähe eine Apotheke?
+*There isn't* any sugar left. | دیگر شکر نمانده. | Es ist kein Zucker mehr da.
+*There were* a lot of people at the party. | در مهمانی آدم زیادی بود. | Auf der Party waren viele Leute.
 
 === en-can
 level: A1
@@ -311,11 +311,11 @@ can expresses ability (I can swim), permission (You can sit here) and requests (
 --- de
 can = können/dürfen. Eine Form für alle Personen, danach Grundform ohne to. Vergangenheit could. Could you …? ist höflicher.
 --- examples
-I can speak a little German. | کمی آلمانی بلدم. | Ich kann ein bisschen Deutsch.
-Can I open the window? | می‌توانم پنجره را باز کنم؟ | Darf ich das Fenster öffnen?
-She can't come today. | امروز نمی‌تواند بیاید. | Sie kann heute nicht kommen.
-Could you speak more slowly, please? | ممکن است لطفاً آهسته‌تر صحبت کنید؟ | Könnten Sie bitte langsamer sprechen?
-When I was young, I could run very fast. | جوان که بودم، خیلی تند می‌دویدم. | Als ich jung war, konnte ich sehr schnell laufen.
+I *can speak* a little German. | کمی آلمانی بلدم. | Ich kann ein bisschen Deutsch.
+*Can* I open the window? | می‌توانم پنجره را باز کنم؟ | Darf ich das Fenster öffnen?
+She *can't* come today. | امروز نمی‌تواند بیاید. | Sie kann heute nicht kommen.
+*Could* you speak more slowly, please? | ممکن است لطفاً آهسته‌تر صحبت کنید؟ | Könnten Sie bitte langsamer sprechen?
+When I was young, I *could* run very fast. | جوان که بودم، خیلی تند می‌دویدم. | Als ich jung war, konnte ich sehr schnell laufen.
 
 === en-imperative
 level: A1
@@ -338,11 +338,11 @@ The imperative is the base verb without a subject: Sit down. Negative: Don't + v
 --- de
 Imperativ = Grundform ohne Subjekt; Verneinung mit don't; Vorschlag mit let's. Es gibt nur eine Form (keine Unterscheidung du/ihr/Sie).
 --- examples
-Please sit down. | لطفاً بنشینید. | Bitte setzen Sie sich.
-Don't forget your keys! | کلیدهایت را فراموش نکن! | Vergiss deine Schlüssel nicht!
-Let's have a break. | بیا استراحت کنیم. | Lass uns eine Pause machen.
-Turn left at the traffic lights. | سر چراغ راهنمایی بپیچ چپ. | Biegen Sie an der Ampel links ab.
-Don't worry, everything is fine. | نگران نباش، همه چیز خوب است. | Mach dir keine Sorgen, alles ist gut.
+Please *sit down*. | لطفاً بنشینید. | Bitte setzen Sie sich.
+*Don't forget* your keys! | کلیدهایت را فراموش نکن! | Vergiss deine Schlüssel nicht!
+*Let's* have a break. | بیا استراحت کنیم. | Lass uns eine Pause machen.
+*Turn* left at the traffic lights. | سر چراغ راهنمایی بپیچ چپ. | Biegen Sie an der Ampel links ab.
+*Don't worry*, everything is fine. | نگران نباش، همه چیز خوب است. | Mach dir keine Sorgen, alles ist gut.
 
 === en-prepositions-time-place
 level: A1
@@ -372,11 +372,11 @@ Place: at + a point or activity place (at home, at work); on + a surface (on the
 --- de
 Zeit: at (Uhrzeit), on (Tag, Datum), in (Monat, Jahreszeit, Jahr, Tageszeit). Ort: at (Punkt), on (Oberfläche), in (Innenraum, Stadt, Land).
 --- examples
-The meeting is at 10 o'clock on Monday. | جلسه دوشنبه ساعت ده است. | Das Meeting ist am Montag um 10 Uhr.
-I was born in 1985. | من در سال ۱۹۸۵ به دنیا آمدم. | Ich bin 1985 geboren.
-Your keys are on the table. | کلیدهایت روی میز است. | Deine Schlüssel liegen auf dem Tisch.
-She's at work. | او سر کار است. | Sie ist auf der Arbeit.
-We live in a small flat in the city centre. | ما در یک آپارتمان کوچک در مرکز شهر زندگی می‌کنیم. | Wir wohnen in einer kleinen Wohnung im Stadtzentrum.
+The meeting is *at* 10 o'clock *on* Monday. | جلسه دوشنبه ساعت ده است. | Das Meeting ist am Montag um 10 Uhr.
+I was born *in* 1985. | من در سال ۱۹۸۵ به دنیا آمدم. | Ich bin 1985 geboren.
+Your keys are *on* the table. | کلیدهایت روی میز است. | Deine Schlüssel liegen auf dem Tisch.
+She's *at* work. | او سر کار است. | Sie ist auf der Arbeit.
+We live *in* a small flat *in* the city centre. | ما در یک آپارتمان کوچک در مرکز شهر زندگی می‌کنیم. | Wir wohnen in einer kleinen Wohnung im Stadtzentrum.
 
 === en-countable
 level: A1
@@ -403,11 +403,11 @@ Quantity words: some (positive) / any (negative, questions); many (countable) / 
 --- de
 Unzählbare Nomen (information, advice, money) haben keinen Plural und kein a. some/any, many (zählbar)/much (unzählbar), a lot of, a few/a little.
 --- examples
-Could I have some water, please? | می‌شود لطفاً کمی آب بدهید؟ | Könnte ich bitte etwas Wasser haben?
-We don't have any bread. | نان نداریم. | Wir haben kein Brot.
-How much money do you need? | چقدر پول لازم داری؟ | Wie viel Geld brauchst du?
-I have a few friends in Berlin. | چند تا دوست در برلین دارم. | Ich habe ein paar Freunde in Berlin.
-Can you give me some advice? | می‌توانی راهنمایی‌ام کنی؟ | Kannst du mir einen Rat geben?
+Could I have *some* water, please? | می‌شود لطفاً کمی آب بدهید؟ | Könnte ich bitte etwas Wasser haben?
+We don't have *any* bread. | نان نداریم. | Wir haben kein Brot.
+How *much* money do you need? | چقدر پول لازم داری؟ | Wie viel Geld brauchst du?
+I have *a few* friends in Berlin. | چند تا دوست در برلین دارم. | Ich habe ein paar Freunde in Berlin.
+Can you give me *some* advice? | می‌توانی راهنمایی‌ام کنی؟ | Kannst du mir einen Rat geben?
 
 === en-this-that
 level: A1
@@ -428,8 +428,8 @@ this / these = near (singular / plural); that / those = far (singular / plural).
 --- de
 this/these = nah, that/those = fern; Singular/Plural. Auch allein möglich: That's a good idea!
 --- examples
-This coffee is very hot. | این قهوه خیلی داغ است. | Dieser Kaffee ist sehr heiß.
-Are these your glasses? | این‌ها عینک توست؟ | Ist das deine Brille?
-Who is that man? | آن مرد کیست؟ | Wer ist der Mann da?
-Those shoes are expensive. | آن کفش‌ها گران‌اند. | Die Schuhe da sind teuer.
-That's a great idea! | فکر خیلی خوبی است! | Das ist eine tolle Idee!
+*This* coffee is very hot. | این قهوه خیلی داغ است. | Dieser Kaffee ist sehr heiß.
+Are *these* your glasses? | این‌ها عینک توست؟ | Ist das deine Brille?
+Who is *that* man? | آن مرد کیست؟ | Wer ist der Mann da?
+*Those* shoes are expensive. | آن کفش‌ها گران‌اند. | Die Schuhe da sind teuer.
+*That's* a great idea! | فکر خیلی خوبی است! | Das ist eine tolle Idee!

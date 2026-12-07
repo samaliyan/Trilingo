@@ -40,11 +40,11 @@ wir | machten | gingen | dachten
 ihr | machtet | gingt | dachtet
 sie / Sie | machten | gingen | dachten
 --- examples
-Es war einmal ein König. | روزی روزگاری پادشاهی بود. | Once upon a time there was a king.
-Sie öffnete die Tür und ging hinaus. | در را باز کرد و بیرون رفت. | She opened the door and went out.
-Der Zug kam mit zehn Minuten Verspätung an. | قطار با ده دقیقه تأخیر رسید. | The train arrived ten minutes late.
-Ich dachte, du wärst schon weg. | فکر کردم رفته‌ای. | I thought you had already left.
-Früher gab es hier einen Bahnhof. | قبلاً اینجا یک ایستگاه قطار بود. | There used to be a station here.
+Es *war* einmal ein König. | روزی روزگاری پادشاهی بود. | Once upon a time there was a king.
+Sie *öffnete* die Tür und *ging* hinaus. | در را باز کرد و بیرون رفت. | She opened the door and went out.
+Der Zug *kam* mit zehn Minuten Verspätung *an*. | قطار با ده دقیقه تأخیر رسید. | The train arrived ten minutes late.
+Ich *dachte*, du wärst schon weg. | فکر کردم رفته‌ای. | I thought you had already left.
+Früher *gab* es hier einen Bahnhof. | قبلاً اینجا یک ایستگاه قطار بود. | There used to be a station here.
 
 === de-plusquamperfekt
 level: B1
@@ -69,11 +69,11 @@ hatte or war follows the Perfekt rule. It is often used with nachdem: Nachdem er
 --- de
 Plusquamperfekt = hatte/war + Partizip II. Es beschreibt Vorzeitigkeit in der Vergangenheit, oft mit nachdem.
 --- examples
-Ich hatte meinen Schlüssel vergessen. | کلیدم را جا گذاشته بودم. | I had forgotten my key.
-Als wir ankamen, hatte der Film schon begonnen. | وقتی رسیدیم، فیلم شروع شده بود. | When we arrived, the film had already started.
-Nachdem sie das Studium beendet hatte, zog sie nach Berlin. | بعد از اینکه درسش را تمام کرده بود، به برلین رفت. | After she had finished her studies, she moved to Berlin.
-Er war nie vorher in Deutschland gewesen. | قبلاً هیچ‌وقت آلمان نبوده بود. | He had never been to Germany before.
-Wir hatten uns lange nicht gesehen. | مدت زیادی همدیگر را ندیده بودیم. | We hadn't seen each other for a long time.
+Ich *hatte* meinen Schlüssel *vergessen*. | کلیدم را جا گذاشته بودم. | I had forgotten my key.
+Als wir ankamen, *hatte* der Film schon *begonnen*. | وقتی رسیدیم، فیلم شروع شده بود. | When we arrived, the film had already started.
+Nachdem sie das Studium *beendet hatte*, zog sie nach Berlin. | بعد از اینکه درسش را تمام کرده بود، به برلین رفت. | After she had finished her studies, she moved to Berlin.
+Er *war* nie vorher in Deutschland *gewesen*. | قبلاً هیچ‌وقت آلمان نبوده بود. | He had never been to Germany before.
+Wir *hatten* uns lange nicht *gesehen*. | مدت زیادی همدیگر را ندیده بودیم. | We hadn't seen each other for a long time.
 
 === de-relative-clauses
 level: B1
@@ -115,11 +115,11 @@ Akkusativ | den | die | das | die
 Dativ | dem | der | dem | denen
 Genitiv | dessen | deren | dessen | deren
 --- examples
-Das ist die Frau, die neben mir wohnt. | این خانمی است که کنار من زندگی می‌کند. | That's the woman who lives next door to me.
-Der Film, den wir gestern gesehen haben, war super. | فیلمی که دیروز دیدیم عالی بود. | The film we saw yesterday was great.
-Die Kollegen, mit denen ich arbeite, sind sehr nett. | همکارانی که با آن‌ها کار می‌کنم خیلی خوب‌اند. | The colleagues I work with are very nice.
-Ich habe einen Freund, dessen Vater Arzt ist. | دوستی دارم که پدرش دکتر است. | I have a friend whose father is a doctor.
-Das ist alles, was ich weiß. | این همه‌ی چیزی است که می‌دانم. | That's all I know.
+Das ist die Frau, *die* neben mir *wohnt*. | این خانمی است که کنار من زندگی می‌کند. | That's the woman who lives next door to me.
+Der Film, *den* wir gestern gesehen *haben*, war super. | فیلمی که دیروز دیدیم عالی بود. | The film we saw yesterday was great.
+Die Kollegen, *mit denen* ich *arbeite*, sind sehr nett. | همکارانی که با آن‌ها کار می‌کنم خیلی خوب‌اند. | The colleagues I work with are very nice.
+Ich habe einen Freund, *dessen* Vater Arzt *ist*. | دوستی دارم که پدرش دکتر است. | I have a friend whose father is a doctor.
+Das ist alles, *was* ich *weiß*. | این همه‌ی چیزی است که می‌دانم. | That's all I know.
 
 === de-infinitive-zu
 level: B1
@@ -151,11 +151,11 @@ With separable verbs zu goes in the middle: Ich habe vergessen, dich anzurufen.
 --- de
 zu + Infinitiv nach Verben (versuchen, vergessen, anfangen …), Nomen (Lust, Zeit) und es ist + Adjektiv. Kein zu nach Modalverben, werden, lassen. Bei trennbaren Verben: anzurufen.
 --- examples
-Ich habe keine Lust, heute zu kochen. | امروز حوصله‌ی آشپزی ندارم. | I don't feel like cooking today.
-Es ist wichtig, jeden Tag zu üben. | مهم است که هر روز تمرین کنیم. | It's important to practise every day.
-Vergiss nicht, die Tür abzuschließen! | یادت نرود در را قفل کنی! | Don't forget to lock the door!
-Er hat angefangen, Deutsch zu lernen. | شروع کرده آلمانی یاد بگیرد. | He has started learning German.
-Wir haben vor, im Sommer zu heiraten. | قصد داریم تابستان ازدواج کنیم. | We plan to get married in the summer.
+Ich habe keine Lust, heute *zu kochen*. | امروز حوصله‌ی آشپزی ندارم. | I don't feel like cooking today.
+Es ist wichtig, jeden Tag *zu üben*. | مهم است که هر روز تمرین کنیم. | It's important to practise every day.
+Vergiss nicht, die Tür *abzuschließen*! | یادت نرود در را قفل کنی! | Don't forget to lock the door!
+Er hat angefangen, Deutsch *zu lernen*. | شروع کرده آلمانی یاد بگیرد. | He has started learning German.
+Wir haben vor, im Sommer *zu heiraten*. | قصد داریم تابستان ازدواج کنیم. | We plan to get married in the summer.
 
 === de-um-zu-damit
 level: B1
@@ -180,11 +180,11 @@ Two ways to express purpose:
 --- de
 Finalsätze: um … zu bei gleichem Subjekt, damit bei verschiedenen Subjekten (Verb am Ende). Frage: Wozu?
 --- examples
-Ich spare Geld, um ein Auto zu kaufen. | پول جمع می‌کنم تا ماشین بخرم. | I'm saving money to buy a car.
-Er steht früh auf, um den Bus nicht zu verpassen. | زود بیدار می‌شود تا اتوبوس را از دست ندهد. | He gets up early so as not to miss the bus.
-Ich erkläre es noch einmal, damit alle es verstehen. | دوباره توضیح می‌دهم تا همه بفهمند. | I'll explain it again so that everyone understands.
-Wir gehen früh los, damit wir pünktlich sind. | زود راه می‌افتیم که به موقع برسیم. | We're leaving early so that we're on time.
-Wozu brauchst du das? | این را برای چه لازم داری؟ | What do you need that for?
+Ich spare Geld, *um* ein Auto *zu kaufen*. | پول جمع می‌کنم تا ماشین بخرم. | I'm saving money to buy a car.
+Er steht früh auf, *um* den Bus nicht *zu verpassen*. | زود بیدار می‌شود تا اتوبوس را از دست ندهد. | He gets up early so as not to miss the bus.
+Ich erkläre es noch einmal, *damit* alle es *verstehen*. | دوباره توضیح می‌دهم تا همه بفهمند. | I'll explain it again so that everyone understands.
+Wir gehen früh los, *damit* wir pünktlich *sind*. | زود راه می‌افتیم که به موقع برسیم. | We're leaving early so that we're on time.
+*Wozu* brauchst du das? | این را برای چه لازم داری؟ | What do you need that for?
 
 === de-passive
 level: B1
@@ -216,16 +216,16 @@ The agent, if needed, comes with von + dative. The accusative object of the acti
 Vorgangspassiv: werden + Partizip II. Präsens: wird gebaut, Präteritum: wurde gebaut, Perfekt: ist gebaut worden, mit Modalverb: muss gebaut werden. Agens mit von + Dativ.
 --- table
 Zeit | Aktiv | Passiv
-Präsens | Man repariert das Auto. | Das Auto wird repariert.
-Präteritum | Man reparierte das Auto. | Das Auto wurde repariert.
-Perfekt | Man hat das Auto repariert. | Das Auto ist repariert worden.
-Modalverb | Man muss das Auto reparieren. | Das Auto muss repariert werden.
+Präsens | *Man* *repariert* das Auto. | Das Auto *wird repariert*.
+Präteritum | *Man* *reparierte* das Auto. | Das Auto *wurde repariert*.
+Perfekt | *Man* *hat* das Auto *repariert*. | Das Auto *ist repariert worden*.
+Modalverb | *Man* *muss* das Auto *reparieren*. | Das Auto *muss repariert werden*.
 --- examples
-In Österreich wird Deutsch gesprochen. | در اتریش به آلمانی صحبت می‌شود. | German is spoken in Austria.
-Das Museum wurde 1905 eröffnet. | موزه در سال ۱۹۰۵ افتتاح شد. | The museum was opened in 1905.
-Mein Fahrrad ist gestohlen worden. | دوچرخه‌ام دزدیده شده است. | My bike has been stolen.
-Die Rechnung muss bis Freitag bezahlt werden. | صورتحساب باید تا جمعه پرداخت شود. | The bill must be paid by Friday.
-Das Buch wurde von einer jungen Autorin geschrieben. | این کتاب را یک نویسنده‌ی جوان نوشته است. | The book was written by a young author.
+In Österreich *wird* Deutsch *gesprochen*. | در اتریش به آلمانی صحبت می‌شود. | German is spoken in Austria.
+Das Museum *wurde* 1905 *eröffnet*. | موزه در سال ۱۹۰۵ افتتاح شد. | The museum was opened in 1905.
+Mein Fahrrad *ist gestohlen worden*. | دوچرخه‌ام دزدیده شده است. | My bike has been stolen.
+Die Rechnung *muss* bis Freitag *bezahlt werden*. | صورتحساب باید تا جمعه پرداخت شود. | The bill must be paid by Friday.
+Das Buch *wurde* *von einer jungen Autorin* *geschrieben*. | این کتاب را یک نویسنده‌ی جوان نوشته است. | The book was written by a young author.
 
 === de-genitive
 level: B1
@@ -261,11 +261,11 @@ Genitiv: des/eines + -(e)s (m, n), der/einer (f, Pl). Namen: Peters Auto. Mündl
 Genitiv | des Mannes | der Frau | des Kindes | der Kinder
 unbestimmt | eines Mannes | einer Frau | eines Kindes | –
 --- examples
-Das ist das Auto meines Vaters. | این ماشین پدرم است. | This is my father's car.
-Saras Bruder wohnt in Wien. | برادر سارا در وین زندگی می‌کند. | Sara's brother lives in Vienna.
-Am Ende des Tages war ich sehr müde. | آخر روز خیلی خسته بودم. | At the end of the day I was very tired.
-Die Farbe der Wände gefällt mir nicht. | رنگ دیوارها را دوست ندارم. | I don't like the colour of the walls.
-Wessen Tasche ist das? | این کیف مال کیست؟ | Whose bag is this?
+Das ist das Auto *meines Vaters*. | این ماشین پدرم است. | This is my father's car.
+*Saras* Bruder wohnt in Wien. | برادر سارا در وین زندگی می‌کند. | Sara's brother lives in Vienna.
+Am Ende *des Tages* war ich sehr müde. | آخر روز خیلی خسته بودم. | At the end of the day I was very tired.
+Die Farbe *der Wände* gefällt mir nicht. | رنگ دیوارها را دوست ندارم. | I don't like the colour of the walls.
+*Wessen* Tasche ist das? | این کیف مال کیست؟ | Whose bag is this?
 
 === de-prep-genitive
 level: B1
@@ -293,11 +293,11 @@ In casual speech many people use the dative after wegen and trotz (wegen dem Reg
 --- de
 Mit Genitiv: wegen, trotz, während, (an)statt, innerhalb, außerhalb, aufgrund. Umgangssprachlich oft mit Dativ.
 --- examples
-Wegen des Streiks fahren heute keine Züge. | به خاطر اعتصاب امروز قطاری حرکت نمی‌کند. | Because of the strike no trains are running today.
-Trotz des schlechten Wetters sind wir gewandert. | با وجود هوای بد، پیاده‌روی کردیم. | Despite the bad weather we went hiking.
-Während des Unterrichts darf man nicht telefonieren. | در طول کلاس نباید با تلفن صحبت کرد. | You can't make phone calls during the lesson.
-Statt eines Kuchens habe ich Kekse gekauft. | به جای کیک، بیسکویت خریدم. | Instead of a cake I bought biscuits.
-Bitte antworten Sie innerhalb einer Woche. | لطفاً ظرف یک هفته جواب دهید. | Please reply within a week.
+*Wegen des Streiks* fahren heute keine Züge. | به خاطر اعتصاب امروز قطاری حرکت نمی‌کند. | Because of the strike no trains are running today.
+*Trotz des schlechten Wetters* sind wir gewandert. | با وجود هوای بد، پیاده‌روی کردیم. | Despite the bad weather we went hiking.
+*Während des Unterrichts* darf man nicht telefonieren. | در طول کلاس نباید با تلفن صحبت کرد. | You can't make phone calls during the lesson.
+*Statt eines Kuchens* habe ich Kekse gekauft. | به جای کیک، بیسکویت خریدم. | Instead of a cake I bought biscuits.
+Bitte antworten Sie *innerhalb einer Woche*. | لطفاً ظرف یک هفته جواب دهید. | Please reply within a week.
 
 === de-konjunktiv2
 level: B1
@@ -345,11 +345,11 @@ wir | wären | hätten | würden | könnten
 ihr | wärt | hättet | würdet | könntet
 sie / Sie | wären | hätten | würden | könnten
 --- examples
-Wenn ich mehr Geld hätte, würde ich ein Haus kaufen. | اگر پول بیشتری داشتم، خانه می‌خریدم. | If I had more money, I would buy a house.
-Wenn ich du wäre, würde ich das nicht machen. | اگر جای تو بودم، این کار را نمی‌کردم. | If I were you, I wouldn't do that.
-Ich wünschte, ich könnte besser Deutsch sprechen. | کاش می‌توانستم بهتر آلمانی صحبت کنم. | I wish I could speak German better.
-Du solltest mehr Wasser trinken. | بهتر است آب بیشتری بخوری. | You should drink more water.
-Wenn ich das nur wüsste! | کاش این را می‌دانستم! | If only I knew that!
+Wenn ich mehr Geld *hätte*, *würde* ich ein Haus *kaufen*. | اگر پول بیشتری داشتم، خانه می‌خریدم. | If I had more money, I would buy a house.
+Wenn ich du *wäre*, *würde* ich das nicht *machen*. | اگر جای تو بودم، این کار را نمی‌کردم. | If I were you, I wouldn't do that.
+Ich *wünschte*, ich *könnte* besser Deutsch sprechen. | کاش می‌توانستم بهتر آلمانی صحبت کنم. | I wish I could speak German better.
+Du *solltest* mehr Wasser trinken. | بهتر است آب بیشتری بخوری. | You should drink more water.
+Wenn ich das nur *wüsste*! | کاش این را می‌دانستم! | If only I knew that!
 
 === de-indirect-questions
 level: B1
@@ -377,11 +377,11 @@ Common mistake: don't use wenn for "if" here – it must be ob.
 --- de
 Indirekte Fragen sind Nebensätze (Verb am Ende). W-Fragen behalten das Fragewort, Ja/Nein-Fragen werden mit ob eingeleitet.
 --- examples
-Wissen Sie, wann der Zug abfährt? | می‌دانید قطار کی حرکت می‌کند؟ | Do you know when the train leaves?
-Ich weiß nicht, ob ich morgen Zeit habe. | نمی‌دانم فردا وقت دارم یا نه. | I don't know if I'll have time tomorrow.
-Kannst du mir sagen, wie spät es ist? | می‌توانی بگویی ساعت چند است؟ | Can you tell me what time it is?
-Er fragt, ob wir mitkommen. | می‌پرسد آیا ما هم می‌آییم. | He's asking whether we're coming along.
-Ich frage mich, warum sie nicht angerufen hat. | از خودم می‌پرسم چرا زنگ نزد. | I wonder why she didn't call.
+Wissen Sie, *wann* der Zug *abfährt*? | می‌دانید قطار کی حرکت می‌کند؟ | Do you know when the train leaves?
+Ich weiß nicht, *ob* ich morgen Zeit *habe*. | نمی‌دانم فردا وقت دارم یا نه. | I don't know if I'll have time tomorrow.
+Kannst du mir sagen, *wie spät* es *ist*? | می‌توانی بگویی ساعت چند است؟ | Can you tell me what time it is?
+Er fragt, *ob* wir *mitkommen*. | می‌پرسد آیا ما هم می‌آییم. | He's asking whether we're coming along.
+Ich frage mich, *warum* sie nicht angerufen *hat*. | از خودم می‌پرسم چرا زنگ نزد. | I wonder why she didn't call.
 
 === de-verbs-prepositions
 level: B1
@@ -421,11 +421,11 @@ sich interessieren für | dafür | Wofür? | für ihn / Für wen?
 sprechen über | darüber | Worüber? | über sie / Über wen?
 Angst haben vor | davor | Wovor? | vor ihm / Vor wem?
 --- examples
-Ich warte seit einer Stunde auf den Bus. | یک ساعت است منتظر اتوبوسم. | I've been waiting for the bus for an hour.
-Denk bitte daran, Brot zu kaufen! | لطفاً یادت باشد نان بخری! | Please remember to buy bread!
-Worüber habt ihr gesprochen? | درباره‌ی چه صحبت کردید؟ | What did you talk about?
-Sie interessiert sich sehr für Kunst. | او خیلی به هنر علاقه دارد. | She is very interested in art.
-Ich freue mich schon auf die Ferien. | از الان منتظر تعطیلاتم. | I'm already looking forward to the holidays.
+Ich *warte* seit einer Stunde *auf den Bus*. | یک ساعت است منتظر اتوبوسم. | I've been waiting for the bus for an hour.
+*Denk* bitte *daran*, Brot zu kaufen! | لطفاً یادت باشد نان بخری! | Please remember to buy bread!
+*Worüber* habt ihr *gesprochen*? | درباره‌ی چه صحبت کردید؟ | What did you talk about?
+Sie *interessiert sich* sehr *für Kunst*. | او خیلی به هنر علاقه دارد. | She is very interested in art.
+Ich *freue mich* schon *auf die Ferien*. | از الان منتظر تعطیلاتم. | I'm already looking forward to the holidays.
 
 === de-temporal-clauses
 level: B1
@@ -455,11 +455,11 @@ Others: während (while), bevor (before), nachdem (after – usually with an ear
 --- de
 als: einmalig in der Vergangenheit; wenn: Gegenwart/Zukunft und wiederholt in der Vergangenheit. Weitere: während, bevor, nachdem (Vorzeitigkeit), seit(dem), bis, sobald, solange.
 --- examples
-Als ich in Berlin ankam, regnete es. | وقتی به برلین رسیدم، باران می‌آمد. | When I arrived in Berlin, it was raining.
-Wenn ich nach Hause komme, koche ich zuerst. | وقتی به خانه می‌رسم، اول آشپزی می‌کنم. | When I get home, I cook first.
-Bevor du gehst, mach bitte das Licht aus. | قبل از اینکه بروی، لطفاً چراغ را خاموش کن. | Before you go, please turn off the light.
-Nachdem wir gegessen hatten, gingen wir spazieren. | بعد از اینکه غذا خوردیم، قدم زدیم. | After we had eaten, we went for a walk.
-Ruf mich an, sobald du da bist. | به محض اینکه رسیدی، زنگ بزن. | Call me as soon as you're there.
+*Als* ich in Berlin *ankam*, regnete es. | وقتی به برلین رسیدم، باران می‌آمد. | When I arrived in Berlin, it was raining.
+*Wenn* ich nach Hause *komme*, koche ich zuerst. | وقتی به خانه می‌رسم، اول آشپزی می‌کنم. | When I get home, I cook first.
+*Bevor* du *gehst*, mach bitte das Licht aus. | قبل از اینکه بروی، لطفاً چراغ را خاموش کن. | Before you go, please turn off the light.
+*Nachdem* wir gegessen *hatten*, gingen wir spazieren. | بعد از اینکه غذا خوردیم، قدم زدیم. | After we had eaten, we went for a walk.
+Ruf mich an, *sobald* du da *bist*. | به محض اینکه رسیدی، زنگ بزن. | Call me as soon as you're there.
 
 === de-two-part-conjunctions
 level: B1
@@ -487,11 +487,11 @@ see: de-conjunctions, de-comparison
 --- de
 sowohl … als auch, nicht nur … sondern auch, weder … noch, entweder … oder, zwar … aber, je + Komparativ (Verb am Ende) … desto/umso + Komparativ (Verb folgt).
 --- examples
-Ich spreche sowohl Persisch als auch Deutsch. | هم فارسی صحبت می‌کنم هم آلمانی. | I speak both Persian and German.
-Er hat weder Zeit noch Geld. | نه وقت دارد نه پول. | He has neither time nor money.
-Entweder wir fahren mit dem Zug oder wir nehmen das Auto. | یا با قطار می‌رویم یا با ماشین. | Either we go by train or we take the car.
-Die Wohnung ist zwar klein, aber sehr gemütlich. | آپارتمان درست است که کوچک است، ولی خیلی دنج است. | The flat is small, but very cosy.
-Je früher wir anfangen, desto schneller sind wir fertig. | هرچه زودتر شروع کنیم، زودتر تمام می‌شود. | The earlier we start, the sooner we're done.
+Ich spreche *sowohl* Persisch *als auch* Deutsch. | هم فارسی صحبت می‌کنم هم آلمانی. | I speak both Persian and German.
+Er hat *weder* Zeit *noch* Geld. | نه وقت دارد نه پول. | He has neither time nor money.
+*Entweder* wir fahren mit dem Zug *oder* wir nehmen das Auto. | یا با قطار می‌رویم یا با ماشین. | Either we go by train or we take the car.
+Die Wohnung ist *zwar* klein, *aber* sehr gemütlich. | آپارتمان درست است که کوچک است، ولی خیلی دنج است. | The flat is small, but very cosy.
+*Je früher* wir anfangen, *desto schneller* sind wir fertig. | هرچه زودتر شروع کنیم، زودتر تمام می‌شود. | The earlier we start, the sooner we're done.
 
 === de-n-declension
 level: B1
@@ -524,11 +524,11 @@ Akkusativ | den Kollegen | die Kollegen
 Dativ | dem Kollegen | den Kollegen
 Genitiv | des Kollegen | der Kollegen
 --- examples
-Ich frage meinen Kollegen. | از همکارم می‌پرسم. | I'll ask my colleague.
-Kennst du den neuen Studenten? | دانشجوی جدید را می‌شناسی؟ | Do you know the new student?
-Sehr geehrter Herr Müller, … | آقای مولر عزیز، … | Dear Mr Müller, …
-Ich habe mit dem Nachbarn gesprochen. | با همسایه صحبت کردم. | I spoke to the neighbour.
-Der Polizist hat dem Touristen geholfen. | پلیس به گردشگر کمک کرد. | The policeman helped the tourist.
+Ich frage meinen *Kollegen*. | از همکارم می‌پرسم. | I'll ask my colleague.
+Kennst du den neuen *Studenten*? | دانشجوی جدید را می‌شناسی؟ | Do you know the new student?
+Sehr geehrter *Herr* Müller, … | آقای مولر عزیز، … | Dear Mr Müller, …
+Ich habe mit dem *Nachbarn* gesprochen. | با همسایه صحبت کردم. | I spoke to the neighbour.
+Der Polizist hat dem *Touristen* geholfen. | پلیس به گردشگر کمک کرد. | The policeman helped the tourist.
 
 === de-lassen
 level: B1
@@ -558,8 +558,8 @@ Like a modal, the second verb goes to the end without zu. Perfekt with another v
 --- de
 lassen: zurücklassen, erlauben, veranlassen (etwas machen lassen), sich lassen = Passiversatz (Das lässt sich machen). Infinitiv ohne zu; Perfekt: hat … machen lassen.
 --- examples
-Ich lasse mein Handy reparieren. | گوشی‌ام را می‌دهم تعمیر کنند. | I'm having my phone repaired.
-Lass mich bitte in Ruhe! | لطفاً راحتم بگذار! | Please leave me alone!
-Meine Eltern lassen mich nicht allein reisen. | پدر و مادرم نمی‌گذارند تنها سفر کنم. | My parents don't let me travel alone.
-Ich habe meinen Schirm im Bus liegen lassen. | چترم را در اتوبوس جا گذاشتم. | I left my umbrella on the bus.
-Das Fenster lässt sich nicht öffnen. | این پنجره باز نمی‌شود. | The window won't open.
+Ich *lasse* mein Handy *reparieren*. | گوشی‌ام را می‌دهم تعمیر کنند. | I'm having my phone repaired.
+*Lass* mich bitte in Ruhe! | لطفاً راحتم بگذار! | Please leave me alone!
+Meine Eltern *lassen* mich nicht allein *reisen*. | پدر و مادرم نمی‌گذارند تنها سفر کنم. | My parents don't let me travel alone.
+Ich habe meinen Schirm im Bus *liegen lassen*. | چترم را در اتوبوس جا گذاشتم. | I left my umbrella on the bus.
+Das Fenster *lässt sich* nicht *öffnen*. | این پنجره باز نمی‌شود. | The window won't open.
