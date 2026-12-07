@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.27 — unreleased
+## 1.27 — 2026-12-07
 
 A new Grammar section:
 - **A path through the lessons**: each level (A1, A2, B1, B2/C1) shows how many lessons you have done, with a bar; done lessons get a green tick and one to three stars, the lesson you are on is outlined, the others are numbered.
