@@ -404,6 +404,21 @@ public final class GrammarTest {
         eq(null, LessonCards.movingSpan("Ich *sehe* jeden Abend *fern*"), "no closing punctuation");
         eq(null, LessonCards.movingSpan("Ich *sehe* jeden *Abend fern*."), "two words do not move");
         eq(null, LessonCards.movingSpan("Ich *sehe* jeden Abend *fern."), "unpaired marks");
+        // 1.29: the still picture of the move (animations off, a wrapped sentence, the screen reader)
+        eq("Ich sehe fern jeden Abend.", LessonCards.prefixAfterVerb("Ich *sehe* jeden Abend *fern*."), "prefix right after the verb");
+        eq("Kommst mit du?", LessonCards.prefixAfterVerb("*Kommst* du *mit*?"), "question: after the verb");
+        eq("Der Zug kommt an um acht Uhr.", LessonCards.prefixAfterVerb("Der Zug *kommt* um acht Uhr *an*."), "verb in the middle");
+        ok(Arrays.equals(new int[]{4, 8, 9, 13}, LessonCards.prefixAfterVerbSpan("Ich *sehe* jeden Abend *fern*.")), "span of the moved prefix");
+        for (String mk : new String[]{"Ich *sehe* jeden Abend *fern*.", "*Kommst* du *mit*?", "Der Zug *kommt* um acht Uhr *an*."}) {
+            int[] a = LessonCards.prefixAfterVerbSpan(mk), mv = LessonCards.movingSpan(mk);
+            String before = LessonCards.prefixAfterVerb(mk), plain = Grammar.stripMarks(mk);
+            eq(plain.substring(mv[2], mv[3]), before.substring(a[2], a[3]), "moved prefix span: " + mk);
+            eq(plain.substring(mv[0], mv[1]), before.substring(a[0], a[1]), "verb span: " + mk);
+            eq(plain.length(), before.length(), "same length: " + mk);
+        }
+        eq("Ich sehe fern jeden Abend. → Ich sehe jeden Abend fern.", LessonCards.stillPicture("Ich *sehe* jeden Abend *fern*."), "still picture in words");
+        eq(null, LessonCards.stillPicture("Ich habe *ferngesehen*."), "no move: no picture");
+        eq(null, LessonCards.prefixAfterVerbSpan("Ich *sehe* *fern*."), "no move: no span");
         List<String> moving = new ArrayList<>();
         for (Grammar.Lesson l : g.of(Lang.DE)) {
             boolean sepLesson = LessonCards.separable(l);

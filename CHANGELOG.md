@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.29 — 2026-12-07
+
+- The prefix animation now plays when the sentence is on screen, loops, replays on tap; with animations off a still picture shows the move.
+- Separable verbs: the key example stands right after the first paragraph of the first card, so a phone shows it without scrolling. The moving prefix rises in a small arc over the words it passes and lands exactly in its place; it stops when the sentence scrolls away or the card changes and starts again when it comes back.
+- When animations are off (battery saver, "remove animations") or the sentence does not fit on one line, a still picture shows the move: the sentence with the prefix after the verb, faded, an arrow, and the real sentence. A screen reader reads the same picture in words.
+
 ## 1.28 — 2026-12-07
 
 - Separable verbs: the prefix moves to the end of the sentence on the lesson's first card (the infinitive is shown above it, split in prefix and verb: fern + sehen). The movement stops after a few times, when you leave the card, and does not play when animations are turned off in the system settings.

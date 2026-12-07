@@ -198,6 +198,36 @@ final class LessonCards {
     }
 
     /**
+     * The still picture of the move, its first line: the sentence with the prefix right after the verb, where it
+     * "belongs" before it moves ("Ich sehe fern jeden Abend." for "Ich *sehe* jeden Abend *fern*."). Null when
+     * nothing moves ({@link #movingSpan}).
+     */
+    static String prefixAfterVerb(String marked) {
+        int[] sp = movingSpan(marked);
+        if (sp == null) return null;
+        String plain = Grammar.stripMarks(marked);
+        return plain.substring(0, sp[1]) + " " + plain.substring(sp[2], sp[3])
+                + plain.substring(sp[1], sp[2] - 1) + plain.substring(sp[3]);
+    }
+
+    /** In {@link #prefixAfterVerb}: {verb start, verb end, prefix start, prefix end}. Null when nothing moves. */
+    static int[] prefixAfterVerbSpan(String marked) {
+        int[] sp = movingSpan(marked);
+        if (sp == null) return null;
+        int at = sp[1] + 1;
+        return new int[]{sp[0], sp[1], at, at + sp[3] - sp[2]};
+    }
+
+    /**
+     * The still picture in words, for a screen reader and when nothing can move:
+     * "Ich sehe fern jeden Abend. → Ich sehe jeden Abend fern." Null when nothing moves.
+     */
+    static String stillPicture(String marked) {
+        String before = prefixAfterVerb(marked);
+        return before == null ? null : before + " → " + Grammar.stripMarks(marked);
+    }
+
+    /**
      * The infinitive of the separable verb in a marked sentence, split in prefix and verb ("fern", "sehen"):
      * the lesson's table (first column) or "words" entry that is the prefix and the verb of the sentence's
      * first marked part (sehe → sehen). Null when there is none.

@@ -149,8 +149,13 @@ public final class LessonActivity extends Activity {
     };
 
     @Override protected void onPause() {
-        stopMoving();           // the prefix stops moving (and stays in its place) when the screen is left
+        if (move != null) move.pause();     // the prefix stops moving (and stays in its place) when the screen is left
         super.onPause();
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (move != null) move.resume();    // and moves again on return, if the sentence is on screen
     }
 
     @Override protected void onDestroy() {
@@ -437,12 +442,17 @@ public final class LessonActivity extends Activity {
             box.addView(title, Page.full(ui.dp(6), ui.dp(4)));
         }
         List<String> body = lesson.body(ex);
-        boolean firstPara = true;
+        boolean firstPara = true, key = first && !lesson.examples.isEmpty();
         for (int i : card.items) {
             box.addView(paragraph(body.get(i), ex), Page.full(ui.dp(firstPara ? 14 : body.get(i).startsWith("•") ? 8 : 14), 0));
+            if (firstPara && key) {
+                // 1.29: the key example right after the first paragraph, where a phone shows it without scrolling
+                box.addView(keyExample(ex), Page.full(ui.dp(16), ui.dp(4)));
+                key = false;
+            }
             firstPara = false;
         }
-        if (first && !lesson.examples.isEmpty()) box.addView(keyExample(ex), Page.full(ui.dp(20), 0));
+        if (key) box.addView(keyExample(ex), Page.full(ui.dp(20), 0));
     }
 
     /**
@@ -504,8 +514,7 @@ public final class LessonActivity extends Activity {
         s.setLineSpacing(0, 1.2f);
         s.setTextIsSelectable(true);
         GrammarViews.direction(s, lesson.lang);
-        View sentence = moving != null && android.animation.ValueAnimator.areAnimatorsEnabled()
-                ? movingPrefix(s, e[0], spans, moving) : s;
+        View sentence = moving != null ? movingPrefix(s, e[0], spans, moving, lesson.marked.get(0)) : s;
         b.addView(say(sentence, e[0], lesson.lang));
         String tr = ex == Lang.FA || e.length < 3 ? e[1] : (lesson.lang == Lang.DE ? Lang.EN : Lang.DE) == ex ? e[2] : e[1];
         Lang trLang = tr.equals(e[1]) ? Lang.FA : ex;
@@ -517,94 +526,303 @@ public final class LessonActivity extends Activity {
         return b;
     }
 
-    /** Stops the moving prefix of the first card (and shows the sentence as it is); null when nothing moves. */
-    private Runnable stopMoving;
+    /** The moving prefix of the first card (separable verbs); null when there is none. */
+    private PrefixMove move;
 
+    /** Stops the moving prefix for good (another card, the screen closed) and shows the sentence as it is. */
     private void stopMoving() {
-        Runnable r = stopMoving;
-        stopMoving = null;
-        if (r != null) r.run();
+        PrefixMove m = move;
+        move = null;
+        if (m != null) m.release();
     }
 
     /**
-     * The key sentence of a separable-verb lesson with its prefix moving: a copy of the prefix ({@code mv}: verb
-     * start/end, prefix start/end) starts right after the verb and slides to its place at the end of the sentence,
-     * a few times, while the real prefix is transparent (the sentence keeps its text and its layout). Only when the
-     * sentence is on one line; otherwise it stays as it is.
+     * The key sentence of a separable-verb lesson with its prefix moving ({@code mv}: verb start/end, prefix
+     * start/end): a copy of the prefix starts right after the verb and slides in an arc to its place at the end
+     * of the sentence, while the real prefix is transparent (the sentence keeps its text and its layout). It plays
+     * while the sentence is on screen, again and again with a pause, and again on a tap. When animations are off
+     * (battery saver, "remove animations") or the sentence does not fit on one line, a still picture shows the
+     * move instead: the sentence with the prefix after the verb, faded, an arrow, and the real sentence.
      */
-    private View movingPrefix(TextView s, String plain, List<int[]> spans, int[] mv) {
+    private View movingPrefix(TextView s, String plain, List<int[]> spans, int[] mv, String marked) {
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        String still = LessonCards.stillPicture(marked);
+        if (still != null) col.setContentDescription(still);
+
+        // the still picture: "Ich sehe fern jeden Abend." faded, and an arrow down to where "fern" goes
+        TextView before = ui.text(18, ui.text, Ui.MEDIUM);
+        int[] bs = LessonCards.prefixAfterVerbSpan(marked);
+        String bt = LessonCards.prefixAfterVerb(marked);
+        if (bt != null && bs != null) before.setText(highlighted(bt, Arrays.asList(new int[]{bs[0], bs[1]}, new int[]{bs[2], bs[3]}), false));
+        before.setAlpha(0.55f);
+        before.setLineSpacing(0, 1.2f);
+        GrammarViews.direction(before, lesson.lang);
+        before.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        before.setVisibility(View.GONE);
+        col.addView(before, Page.full());
+
         FrameLayout f = new FrameLayout(this);
-        f.addView(s, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        ArrowView arrow = new ArrowView(before, f, s, bs, mv);
+        arrow.setVisibility(View.GONE);
+        col.addView(arrow, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(26)));
+
+        // the sentence, with room above it for the arc of the moving prefix
+        int lift = Math.round(0.6f * s.getLineHeight());
+        FrameLayout.LayoutParams sp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sp.topMargin = lift;
+        f.addView(s, sp);
         String prefix = plain.substring(mv[2], mv[3]);
         int pad = ui.dp(3);
         TextView o = ui.text(21, ui.text, Ui.MEDIUM);
         o.setText(highlighted(prefix, java.util.Collections.singletonList(new int[]{0, prefix.length()}), false));
         o.setMaxLines(1);
         o.setPadding(pad, 0, pad, 0);
-        o.setBackground(ui.round(ui.bg, 6));      // covers the words it passes over
+        o.setBackground(ui.round(ui.bg, 6));      // at the start it stands in front of the word after the verb
         o.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         o.setClickable(false);
         o.setFocusable(false);
         o.setVisibility(View.INVISIBLE);
         f.addView(o, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        col.addView(f, Page.full());
+
         CharSequence normal = highlighted(plain, spans, false);
         android.text.SpannableStringBuilder hidden = new android.text.SpannableStringBuilder(normal);
         hidden.setSpan(new android.text.style.ForegroundColorSpan(android.graphics.Color.TRANSPARENT), mv[2], mv[3],
                 android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        f.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
-            @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
-                f.removeOnLayoutChangeListener(this);
-                startMoving(s, o, normal, hidden, mv, pad);
-            }
-        });
-        return f;
+        stopMoving();
+        PrefixMove m = new PrefixMove(s, o, new View[]{before, arrow}, normal, hidden, mv, pad);
+        move = m;
+        View.OnClickListener replay = v -> m.replay();
+        col.setOnClickListener(replay);
+        s.setOnClickListener(replay);
+        if (!android.animation.ValueAnimator.areAnimatorsEnabled()) m.showStill();
+        return col;
     }
 
-    private void startMoving(TextView s, TextView o, CharSequence normal, CharSequence hidden, int[] mv, int pad) {
-        android.text.Layout lay = s.getLayout();
-        if (isFinishing() || isDestroyed() || lay == null || lay.getLineCount() != 1 || o.getWidth() == 0
-                || lay.getLineForOffset(mv[0]) != 0 || lay.getLineForOffset(mv[3]) != 0) return;
-        stopMoving();
-        float left = s.getTotalPaddingLeft();
-        float from = left + lay.getPrimaryHorizontal(mv[1]) + s.getPaint().measureText(" ") - pad;
-        float to = left + lay.getPrimaryHorizontal(mv[2]) - pad;
-        o.setTranslationY(s.getTotalPaddingTop() + lay.getLineBaseline(0) - o.getBaseline());
-        android.animation.ValueAnimator va = android.animation.ValueAnimator.ofFloat(from, to);
-        va.setDuration(900);
-        va.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
-        va.addUpdateListener(a -> o.setTranslationX((float) a.getAnimatedValue()));
-        Runnable[] cycle = new Runnable[1];
-        Runnable stop = () -> {
-            va.removeAllListeners();
-            va.removeAllUpdateListeners();
-            va.cancel();
-            o.removeCallbacks(cycle[0]);
-            o.setVisibility(View.GONE);
-            s.setText(normal);
-        };
-        cycle[0] = new Runnable() {
-            int n;
+    /** The moving prefix: plays while the sentence is on screen, stops when it is not. */
+    private final class PrefixMove {
+        final TextView s, o;
+        final View[] still;
+        final CharSequence normal, hidden;
+        final int[] mv;
+        final int pad;
+        final android.graphics.Rect seen = new android.graphics.Rect();
+        final android.view.ViewTreeObserver.OnScrollChangedListener onScroll = this::check;
+        final android.view.ViewTreeObserver.OnGlobalLayoutListener onLayout = this::check;
+        final Runnable cycle = this::cycle;
+        android.view.ViewTreeObserver observer;
+        android.animation.ValueAnimator va;
+        boolean playing, paused, released, stillShown;
+        int tries;
+        float from, to, base, lift;
 
-            @Override public void run() {
-                if (n++ >= 3) {
-                    if (stopMoving == stop) stopMoving();
-                    return;
-                }
-                if (n == 1) {
-                    s.setText(hidden);
-                    o.setVisibility(View.VISIBLE);
-                }
-                o.setTranslationX(from);
-                va.start();
+        final View.OnAttachStateChangeListener attach = new View.OnAttachStateChangeListener() {
+            @Override public void onViewAttachedToWindow(View v) {
+                listen();
+                check();
+            }
+
+            @Override public void onViewDetachedFromWindow(View v) {
+                unlisten();
+                halt();
             }
         };
-        va.addListener(new android.animation.AnimatorListenerAdapter() {
-            @Override public void onAnimationEnd(android.animation.Animator a) {
-                o.postDelayed(cycle[0], 1500);
+
+        PrefixMove(TextView s, TextView o, View[] still, CharSequence normal, CharSequence hidden, int[] mv, int pad) {
+            this.s = s;
+            this.o = o;
+            this.still = still;
+            this.normal = normal;
+            this.hidden = hidden;
+            this.mv = mv;
+            this.pad = pad;
+            s.addOnAttachStateChangeListener(attach);
+        }
+
+        void listen() {
+            unlisten();
+            observer = s.getViewTreeObserver();
+            observer.addOnScrollChangedListener(onScroll);
+            observer.addOnGlobalLayoutListener(onLayout);
+        }
+
+        void unlisten() {
+            if (observer != null && observer.isAlive()) {
+                observer.removeOnScrollChangedListener(onScroll);
+                observer.removeOnGlobalLayoutListener(onLayout);
             }
-        });
-        stopMoving = stop;
-        o.postDelayed(cycle[0], 500);
+            observer = null;
+        }
+
+        /** Most of the sentence on screen, the screen in front. */
+        boolean visible() {
+            return !paused && s.isShown() && s.getWindowVisibility() == View.VISIBLE && s.getHeight() > 0
+                    && s.getGlobalVisibleRect(seen) && seen.height() * 3 >= s.getHeight() * 2;
+        }
+
+        void check() {
+            if (released || stillShown) return;
+            boolean v = visible();
+            if (v && !playing) {
+                playing = true;
+                tries = 0;
+                o.removeCallbacks(cycle);
+                o.postDelayed(cycle, 400);
+            } else if (!v && playing) {
+                halt();
+            }
+        }
+
+        /** Stops moving; the sentence shows as it is. */
+        void halt() {
+            playing = false;
+            o.removeCallbacks(cycle);
+            if (va != null) {
+                va.removeAllListeners();
+                va.removeAllUpdateListeners();
+                va.cancel();
+                va = null;
+            }
+            o.setVisibility(View.INVISIBLE);
+            s.setText(normal);
+        }
+
+        /** A tap: from the start, now. */
+        void replay() {
+            if (released || stillShown) return;
+            halt();
+            paused = false;
+            playing = true;
+            tries = 0;
+            o.post(cycle);
+        }
+
+        void pause() {
+            paused = true;
+            halt();
+        }
+
+        void resume() {
+            paused = false;
+            check();
+        }
+
+        void release() {
+            released = true;
+            halt();
+            unlisten();
+            s.removeOnAttachStateChangeListener(attach);
+        }
+
+        /** Nothing moves: the still picture (prefix after the verb, an arrow) above the sentence. */
+        void showStill() {
+            halt();
+            stillShown = true;
+            for (View v : still) {
+                v.setVisibility(View.VISIBLE);
+                v.invalidate();
+            }
+        }
+
+        /** Where the prefix starts and lands, from the sentence as it is laid out now; false when it cannot move. */
+        boolean measure() {
+            android.text.Layout lay = s.getLayout();
+            if (lay == null || s.getWidth() == 0 || o.getWidth() == 0) {
+                if (tries++ < 20) o.postDelayed(cycle, 100);       // not laid out yet: measure again a moment later
+                else showStill();
+                return false;
+            }
+            if (lay.getLineCount() != 1 || lay.getLineForOffset(mv[0]) != 0 || lay.getLineForOffset(mv[3]) != 0) {
+                showStill();                                    // a wrapped sentence (narrow screen, large text)
+                return false;
+            }
+            float left = s.getLeft() + s.getTotalPaddingLeft();
+            from = left + lay.getPrimaryHorizontal(mv[1]) + s.getPaint().measureText(" ") - pad;
+            to = left + lay.getPrimaryHorizontal(mv[2]) - pad;
+            base = s.getTop() + s.getTotalPaddingTop() + lay.getLineBaseline(0) - o.getBaseline();
+            lift = 0.6f * s.getLineHeight();
+            return true;
+        }
+
+        void cycle() {
+            if (released || stillShown || !playing) return;
+            if (!android.animation.ValueAnimator.areAnimatorsEnabled()) {
+                showStill();
+                return;
+            }
+            if (!measure()) return;
+            s.setText(hidden);
+            o.setTranslationX(from);
+            o.setTranslationY(base);
+            o.setVisibility(View.VISIBLE);
+            android.view.animation.Interpolator ease = new android.view.animation.AccelerateDecelerateInterpolator();
+            android.animation.ValueAnimator a = android.animation.ValueAnimator.ofFloat(0f, 1f);
+            a.setDuration(1100);
+            a.setInterpolator(new android.view.animation.LinearInterpolator());
+            a.addUpdateListener(x -> {
+                float t = (float) x.getAnimatedValue();
+                o.setTranslationX(from + (to - from) * ease.getInterpolation(t));
+                o.setTranslationY(base - lift * (float) Math.sin(Math.PI * t));   // over the words between
+            });
+            a.addListener(new android.animation.AnimatorListenerAdapter() {
+                @Override public void onAnimationEnd(android.animation.Animator x) {
+                    o.setTranslationX(to);                       // exactly on the real place
+                    o.setTranslationY(base);
+                    if (playing && !released) o.postDelayed(cycle, 1500);
+                }
+            });
+            va = a;
+            a.start();
+        }
+    }
+
+    /** The arrow of the still picture: from the prefix after the verb down to its place at the end. */
+    private final class ArrowView extends View {
+        final TextView before, s;
+        final View frame;
+        final int[] bs, mv;
+        final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        final android.graphics.Path path = new android.graphics.Path();
+
+        ArrowView(TextView before, View frame, TextView s, int[] bs, int[] mv) {
+            super(LessonActivity.this);
+            this.before = before;
+            this.frame = frame;
+            this.s = s;
+            this.bs = bs;
+            this.mv = mv;
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            paint.setStrokeJoin(Paint.Join.ROUND);
+            paint.setStrokeWidth(ui.dp(2));
+            paint.setColor(GrammarViews.orange(ui));
+            setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        /** The middle of the text from {@code a} to {@code b} of {@code t}, in this view's coordinates; -1 if unknown. */
+        private float middle(TextView t, int dx, int a, int b) {
+            android.text.Layout l = t.getLayout();
+            if (l == null || a < 0 || b > t.getText().length()) return -1;
+            float x = l.getPrimaryHorizontal(a) + t.getPaint().measureText(t.getText(), a, b) / 2f;
+            return dx + t.getLeft() + t.getTotalPaddingLeft() + x - getLeft();
+        }
+
+        @Override protected void onDraw(Canvas c) {
+            float h = getHeight(), w = getWidth(), m = ui.dp(3);
+            float x1 = bs == null ? -1 : middle(before, 0, bs[2], bs[3]);
+            float x2 = middle(s, frame.getLeft(), mv[2], mv[3]);
+            if (x1 < 0 || x2 < 0) x1 = x2 = Math.max(x1, Math.max(x2, w / 2f));
+            x1 = Math.min(Math.max(x1, m), w - m);
+            x2 = Math.min(Math.max(x2, m), w - m);
+            path.reset();
+            path.moveTo(x1, m);
+            path.cubicTo(x1, h * 0.75f, x2, h * 0.25f, x2, h - m);
+            c.drawPath(path, paint);
+            float head = ui.dp(6);
+            c.drawLine(x2, h - m, x2 - head * 0.7f, h - m - head, paint);
+            c.drawLine(x2, h - m, x2 + head * 0.7f, h - m - head, paint);
+        }
     }
 
     /** Text with highlighted parts: orange and bold in a lesson; on a coloured card ({@code onAccent}) a light marker. */
