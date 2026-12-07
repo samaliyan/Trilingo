@@ -607,4 +607,45 @@
         <item quantity="other">%d words in the history</item>
     </plurals>
     <string name="save_failed">Could not save your words: the phone\'s storage may be full. Free some space; the app will try again.</string>
+    <!-- 1.27: grammar path and lessons as cards -->
+    <string name="grammar_continue">Continue</string>
+    <string name="grammar_start">Start</string>
+    <string name="grammar_review">Review</string>
+    <string name="grammar_continue_head">Continue · %1$s</string>
+    <string name="grammar_next_head">Next lesson · %1$s</string>
+    <string name="grammar_review_head">Due for review · %1$s</string>
+    <string name="grammar_all_done">All lessons done. Lessons due for review are marked on the path.</string>
+    <string name="grammar_cards_progress">%1$d / %2$d</string>
+    <string name="grammar_level_done">%1$d of %2$d done</string>
+    <string name="grammar_in_progress">In progress · %1$d of %2$d cards</string>
+    <string name="grammar_review_due">Review due</string>
+    <string name="grammar_stars_desc">%1$d of 3 stars</string>
+    <string name="grammar_lesson_done_desc">done</string>
+    <string name="grammar_lesson_current_desc">your next lesson</string>
+    <plurals name="grammar_suggest">
+        <item quantity="one">“Check a sentence” found %1$d mistake that “%2$s” explains. Open the lesson?</item>
+        <item quantity="other">“Check a sentence” found %1$d mistakes that “%2$s” explains. Open the lesson?</item>
+    </plurals>
+    <string name="grammar_suggest_hide">Hide this suggestion</string>
+    <string name="lesson_close">Close lesson</string>
+    <string name="lesson_whole">Whole lesson</string>
+    <string name="lesson_card_n">Card %1$d · %2$s</string>
+    <string name="lesson_kind_idea">The idea</string>
+    <string name="lesson_kind_turn">Your turn</string>
+    <string name="lesson_kind_review">Review</string>
+    <string name="lesson_translation_task">Which is the translation?</string>
+    <string name="lesson_right_de">Richtig!</string>
+    <string name="lesson_done_title">Lesson done!</string>
+    <string name="lesson_review_done_title">Review done!</string>
+    <string name="lesson_score">%1$d of %2$d right</string>
+    <string name="lesson_with_your_words">With your words</string>
+    <string name="lesson_with_your_words_note">Your saved words that this lesson is about</string>
+    <string name="lesson_comes_back">This lesson comes back tomorrow for a short review.</string>
+    <string name="lesson_next_review">It comes back for a short review in %1$d days.</string>
+    <string name="lesson_no_more_reviews">You know this one well: no more reviews planned.</string>
+    <string name="lesson_back_to_path">Back to path</string>
+    <string name="lesson_next_lesson">Next lesson</string>
+    <string name="lesson_progress_desc">Card %1$d of %2$d</string>
+    <string name="lesson_option_desc">Answer: %1$s</string>
+    <string name="lesson_word_desc">Word: %1$s</string>
 </resources>

@@ -178,6 +178,14 @@ public final class CheckActivity extends Activity {
         card.addView(ui.withSpeaker(marked, s, l));
         results.addView(card, Page.full(0, ui.dp(12)));
         note(getResources().getQuantityString(R.plurals.mistakes_found, issues.size(), issues.size()), ui.text);
+        // the lesson for the first mistake that has one is suggested on the Grammar screen
+        for (Exercises.Issue i : issues) {
+            String id = Exercises.lessonFor(i, l);
+            if (id != null && Lexicon.grammar() != null && Lexicon.grammar().get(id) != null) {
+                Store.grammarProgress(this).suggest(id, System.currentTimeMillis());
+                break;
+            }
+        }
 
         for (Exercises.Issue i : issues) {
             LinearLayout c = new LinearLayout(this);

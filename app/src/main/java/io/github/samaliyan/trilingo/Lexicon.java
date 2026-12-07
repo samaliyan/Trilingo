@@ -181,6 +181,12 @@ final class Lexicon {
         return g.forLookup(l, verbs, nouns, de, en, max);
     }
 
+    /** True when the lesson is about this word of the lesson's language (the word's "Grammar" button lists it). */
+    static boolean lessonApplies(Grammar.Lesson lesson, String word) {
+        Grammar g = grammar;
+        return g != null && g.isAbout(lesson, word, nouns, lesson.lang == Lang.DE ? de : en);
+    }
+
     /** Lessons for what is typed in the grammar search. */
     static List<Grammar.Lesson> searchGrammar(String query) {
         Grammar g = grammar;

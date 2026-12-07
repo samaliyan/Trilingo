@@ -223,11 +223,227 @@ public final class GrammarTest {
         for (Grammar.Lesson x : g.forLookup(fern, Verbs.of(fern), nouns, de, en, 8))
             ok(x.lang == Lang.DE, "fernsehen: no English tense lessons from 'watch TV': " + x.id);
 
+        cardsAndProgress(g);
+
         // names
         eq("Verbs", Grammar.categoryName("verbs", Lang.EN), "category name");
         eq("مبتدی", Grammar.levelName("A1", Lang.FA), "level name");
 
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
+    }
+
+    static String spans(List<int[]> s, String text) {
+        StringBuilder b = new StringBuilder();
+        for (int[] x : s) b.append(b.length() == 0 ? "" : ",").append(text, x[0], x[1]);
+        return b.toString();
+    }
+
+    /** 1.27: lessons as cards (nothing lost), marked key parts, Latin examples in Persian text, progress. */
+    static void cardsAndProgress(Grammar g) throws IOException {
+        // ---------------------------------------------------------------- nothing of any lesson is lost on the cards
+        int lessons = 0;
+        for (Grammar.Lesson l : g.all()) {
+            lessons++;
+            for (Lang e : Grammar.EXPLAIN) {
+                List<String> body = l.body(e);
+                // the groups of paragraphs, joined, are the explanation: every paragraph once, in order
+                List<String> joined = new ArrayList<>();
+                for (List<Integer> grp : LessonCards.group(body)) {
+                    ok(!grp.isEmpty(), l.id + " " + e + ": no empty card");
+                    for (int i : grp) joined.add(body.get(i));
+                }
+                eq(body, joined, l.id + " " + e + ": cards hold the whole explanation");
+                for (int qn = 1; qn <= 3; qn++) {
+                    List<LessonCards.Card> cards = LessonCards.plan(l, e, qn);
+                    List<String> shown = new ArrayList<>();
+                    List<Integer> examples = new ArrayList<>(), questions = new ArrayList<>();
+                    int tables = 0;
+                    for (LessonCards.Card c : cards) {
+                        if (c.type == LessonCards.EXPLAIN) for (int i : c.items) shown.add(body.get(i));
+                        if (c.type == LessonCards.EXAMPLES) {
+                            examples.addAll(c.items);
+                            ok(c.items.size() >= 1 && c.items.size() <= LessonCards.PER_CARD, l.id + ": 1 to 3 examples a card");
+                        }
+                        if (c.type == LessonCards.QUESTION) questions.add(c.items.get(0));
+                        if (c.type == LessonCards.TABLE) tables++;
+                    }
+                    eq(body, shown, l.id + " " + e + ": every paragraph and bullet on a card");
+                    List<Integer> all = new ArrayList<>();
+                    for (int i = 0; i < l.examples.size(); i++) all.add(i);
+                    eq(all, examples, l.id + ": every example on a card, once");
+                    eq(l.table.isEmpty() ? 0 : 1, tables, l.id + ": the table (all of it) on a card");
+                    eq(qn, questions.size(), l.id + ": question cards");
+                    eq(LessonCards.EXPLAIN, cards.get(0).type, l.id + ": starts with the explanation");
+                    eq(LessonCards.DONE, cards.get(cards.size() - 1).type, l.id + ": ends with the result");
+                }
+                // a Persian paragraph cut around its German/English example keeps every character
+                if (e == Lang.FA) for (String p : body) {
+                    StringBuilder b = new StringBuilder();
+                    for (Grammar.Piece piece : Grammar.latinPieces(p)) {
+                        b.append(piece.text);
+                        if (piece.latin) {
+                            boolean persianLetter = false;
+                            for (char ch : piece.text.toCharArray())
+                                persianLetter |= Character.isLetter(ch) && Character.UnicodeBlock.of(ch) == Character.UnicodeBlock.ARABIC;
+                            ok(!persianLetter && !piece.text.trim().isEmpty(), l.id + ": Latin piece is Latin: " + piece.text);
+                            int depth = 0;
+                            for (char ch : piece.text.toCharArray()) depth += ch == '(' ? 1 : ch == ')' ? -1 : 0;
+                            ok(depth <= 0, l.id + ": no open bracket on a Latin line: " + piece.text);
+                        }
+                    }
+                    eq(p, b.toString(), l.id + ": Latin pieces keep all characters");
+                }
+            }
+            // highlights are inside their sentence; sentences have no marks left
+            for (int i = 0; i < l.examples.size(); i++) {
+                String s = l.examples.get(i)[0];
+                ok(!s.contains("*") && !l.examples.get(i)[1].contains("*") && !l.examples.get(i)[2].contains("*"), l.id + ": no * left in examples");
+                for (int[] h : Grammar.highlights(l, i)) ok(h[0] >= 0 && h[1] <= s.length() && h[0] < h[1], l.id + ": highlight inside the sentence");
+                eq(s, Grammar.stripMarks(l.marked.get(i)), l.id + ": marked sentence is the sentence");
+            }
+            // the card plan of a review: the questions, then the result
+            eq(4, LessonCards.review(3).size(), "review cards");
+        }
+        ok(lessons > 100, "all lessons checked: " + lessons);
+
+        // grouping: a lead-in with ":" stays with its bullets; long text goes on several cards
+        List<String> paras = Arrays.asList("When the verb does not split:", "• one", "• two", "Another paragraph.");
+        List<List<Integer>> grp = LessonCards.group(paras);
+        ok(grp.get(0).size() >= 2 && grp.get(0).get(1) == 1, "lead-in stays with its first bullet: " + grp);
+        String longP = new String(new char[300]).replace('\0', 'a');
+        eq(3, LessonCards.group(Arrays.asList(longP, longP, longP)).size(), "long paragraphs: one per card");
+        eq(1, LessonCards.group(Arrays.asList("a.", "b.")).size(), "two short paragraphs share a card");
+        eq(2, LessonCards.group(Arrays.asList("a.", "b.", "c.")).size(), "at most two paragraphs a card");
+
+        // Latin example after a colon on its own line
+        List<Grammar.Piece> ps = Grammar.latinPieces("مثلاً fernsehen (تلویزیون دیدن): Ich sehe jeden Abend fern. فعل اصلی (sehe) در جایگاه دوم است.");
+        eq(3, ps.size(), "Persian, example, Persian");
+        eq("Ich sehe jeden Abend fern.", ps.get(1).text, "the example");
+        ok(ps.get(1).latin && !ps.get(0).latin && !ps.get(2).latin, "kinds");
+        eq(1, Grammar.latinPieces("پیشوند: ab و an.").size(), "a single word stays in the text");
+        eq("ab، an، auf، aus.", Grammar.latinPieces("پیشوندهای رایج: ab، an، auf، aus. در تلفظ").get(1).text, "a German list on its own line");
+        ps = Grammar.latinPieces("مثل: an apple، an hour (h خوانده نمی‌شود)");
+        eq("an apple، an hour", ps.get(1).text, "a bracket closed in Persian stays with the Persian text");
+        eq(1, Grammar.latinPieces("فقط فارسی: بدون مثال.").size(), "no example");
+        ps = Grammar.latinPieces("• با فعل مُدال، فعل در آخر جمله کامل می‌ماند: Ich will heute fernsehen.");
+        eq("Ich will heute fernsehen.", ps.get(ps.size() - 1).text, "example at the end of a bullet");
+        ps = Grammar.latinPieces("مثال: Ich will gehen (می‌خواهم بروم) و بعد");
+        for (Grammar.Piece x : ps) if (x.latin) ok(!x.text.contains("("), "an open bracket stays with the Persian: " + x.text);
+        Grammar.Lesson sep = g.get("de-separable-verbs");
+        boolean anyLatin = false;
+        for (Grammar.Piece x : Grammar.latinPieces(sep.body(Lang.FA).get(0))) anyLatin |= x.latin;
+        ok(anyLatin, "separable verbs: the example of the first paragraph on its own line");
+
+        // ---------------------------------------------------------------- marks "*…*" in examples
+        List<Grammar.Lesson> ml = Grammar.parse(Arrays.asList(
+                "=== de-test", "level: A1", "cat: verbs", "title.fa: t", "title.en: t", "title.de: t", "words: fernsehen, anrufen",
+                "--- fa", "x", "--- en", "x", "--- de", "x", "--- examples",
+                "Ich sehe heute *fern*. | امروز تلویزیون می‌بینم. | I watch TV today.",
+                "*Ich* rufe dich *an*. | زنگ می‌زنم. | I call you.",
+                "Ich will anrufen. | می‌خواهم زنگ بزنم. | I want to call.",
+                "Ich *will fern. | x | y"), 0);
+        Grammar.Lesson m = ml.get(0);
+        eq("Ich sehe heute fern.", m.examples.get(0)[0], "marks taken out of the sentence");
+        eq("Ich sehe heute *fern*.", m.marked.get(0), "marked sentence kept");
+        eq("fern", spans(Grammar.highlights(m, 0), m.examples.get(0)[0]), "marked part");
+        eq("Ich,an", spans(Grammar.highlights(m, 1), m.examples.get(1)[0]), "two marked parts");
+        eq("anrufen", spans(Grammar.highlights(m, 2), m.examples.get(2)[0]), "no marks: the lesson's words");
+        eq("Ich will fern.", m.examples.get(3)[0], "unpaired mark taken out");
+        eq(0, Grammar.marks("Ich *will fern.").size(), "unpaired mark: no highlight");
+        ok(!Grammar.marksOk("a ** b") && Grammar.marksOk("a *b* c") && !Grammar.marksOk("*a"), "marks pair up");
+        eq("fern", spans(Grammar.highlights(m, "Ich sehe heute fern."), "Ich sehe heute fern."), "highlights of a sentence");
+        Grammar mg = new Grammar(ml);
+        boolean flagged = false;
+        for (String p : mg.problems()) flagged |= p.contains("unpaired *");
+        ok(flagged, "an unpaired mark is a problem");
+        eq("", spans(Grammar.wordSpans("Fernsehen ist toll", Arrays.asList("fern")), "Fernsehen ist toll"), "whole words only");
+
+        // ---------------------------------------------------------------- questions from examples
+        Exercises.Question tq = LessonCards.translation(sep, 0, new java.util.Random(3));
+        ok(tq != null && tq.options.size() == 3, "translation question");
+        if (tq != null) eq(sep.examples.get(0)[1], tq.options.get(tq.answer), "its answer is the example's translation");
+        eq(3, LessonCards.stars(5, 5), "all right: 3 stars");
+        eq(2, LessonCards.stars(1, 2), "half: 2 stars");
+        eq(1, LessonCards.stars(0, 3), "none: 1 star");
+        eq(0, LessonCards.stars(-1, 0), "no result: no stars");
+        eq("★★☆", LessonCards.starText(2), "star text");
+
+        // ---------------------------------------------------------------- progress
+        java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("grammar");
+        File f = new File(dir.toFile(), "grammar.json");
+        long day = GrammarProgress.DAY, t0 = 1_764_000_000_000L;
+        GrammarProgress p = new GrammarProgress(f);
+        List<Grammar.Lesson> de = g.of(Lang.DE);
+        eq(de.get(0).id, p.continueId(de), "nothing done: the first lesson");
+        p.migrate(new java.util.HashSet<>(Arrays.asList(de.get(0).id)), t0);
+        ok(p.done(de.get(0).id), "a lesson read before counts as done");
+        ok(!p.due(de.get(0).id, t0 + 30 * day), "read before: no review");
+        eq(0, p.stars(de.get(0).id), "read before: no stars");
+        p.finish(de.get(0).id, 2, 2, t0);
+        ok(p.due(de.get(0).id, t0 + day) && p.stars(de.get(0).id) == 3, "read before, then done as cards: stars and reviews");
+        p.migrate(new java.util.HashSet<>(Arrays.asList(de.get(1).id)), t0);
+        ok(!p.done(de.get(1).id), "migration happens once");
+        eq(de.get(1).id, p.continueId(de), "next not done");
+        String id = de.get(2).id;
+        p.opened(id, t0);
+        p.at(id, 2, 7, "1--");
+        eq(id, p.continueId(de), "the lesson in progress comes first");
+        eq(1, p.get(id).right(), "answers so far");
+        p.finish(id, 2, 3, t0);
+        ok(p.done(id) && !p.get(id).inProgress(), "finished");
+        eq(2, p.stars(id), "2 of 3: two stars");
+        ok(!p.due(id, t0 + day - 1) && p.due(id, t0 + day), "review after 1 day");
+        p.finish(id, 3, 3, t0 + day);
+        eq(3, p.stars(id), "better result kept");
+        ok(!p.due(id, t0 + day + 2 * day) && p.due(id, t0 + day + 3 * day), "then after 3 days");
+        p.finish(id, 0, 3, t0 + 4 * day);
+        ok(p.due(id, t0 + 7 * day) && !p.due(id, t0 + 6 * day), "a poor review: again after the same time");
+        eq(3, p.stars(id), "best result stays");
+        p.finish(id, 3, 3, t0 + 7 * day);
+        p.finish(id, 3, 3, t0 + 14 * day);
+        p.finish(id, 3, 3, t0 + 35 * day);
+        ok(!p.due(id, t0 + 400 * day), "after 1, 3, 7, 21 days: no more reviews");
+        p.finish(id, 1, 3, t0 + 40 * day);
+        eq(3, p.stars(id), "not due: doing it again keeps the best");
+        p.suggest("de-perfekt", t0);
+        p.suggest("de-perfekt", t0 + 1);
+        eq("de-perfekt", p.suggestion(t0 + day), "suggested lesson");
+        eq(2, p.suggestCount, "suggested twice");
+        eq(null, p.suggestion(t0 + 20 * day), "an old suggestion is not shown");
+        p.opened("de-perfekt", t0 + 2);
+        eq(null, p.suggestion(t0 + 3), "opening the lesson clears the suggestion");
+        // read back from the file
+        GrammarProgress q = new GrammarProgress(f);
+        ok(q.done(id) && q.done(de.get(0).id), "kept in the file");
+        eq(3, q.stars(id), "stars kept");
+        q.migrate(new java.util.HashSet<>(Arrays.asList(de.get(5).id)), t0);
+        ok(!q.done(de.get(5).id), "migrated once, also after reading the file");
+        // merge: the more advanced state wins, nothing is removed
+        GrammarProgress other = new GrammarProgress(null);
+        other.at(de.get(3).id, 3, 8, "");
+        other.at(id, 4, 9, "");                       // not done there: the done state here stays
+        other.finish(de.get(4).id, 1, 2, t0);
+        q.merge(other.toJson());
+        ok(q.done(id) && q.get(de.get(3).id).pos == 3 && q.done(de.get(4).id), "merged");
+        ok(q.done(de.get(0).id), "nothing removed");
+        // in the backup
+        String text = Backup.create(new java.util.TreeMap<>(), "{}", "[]", null, q.toJson(), t0, "1.27");
+        Backup.Contents c = Backup.read(text);
+        ok(c.grammarJson != null, "grammar progress in the backup");
+        GrammarProgress fromBackup = new GrammarProgress(null);
+        fromBackup.merge(c.grammarJson);
+        ok(fromBackup.done(id) && fromBackup.stars(id) == 3, "restored from the backup");
+        eq(null, Backup.read(Backup.create(new java.util.TreeMap<>(), "{}", "[]", t0, "1.26")).grammarJson, "older backup: none");
+        java.util.Map<String, String> settings = new java.util.TreeMap<>();
+        settings.put("readLessons", "S:[\"de-perfekt\",\"en-articles\"]");
+        eq(Arrays.asList("de-perfekt", "en-articles"), Backup.readLessons(Backup.read(Backup.create(settings, "{}", "[]", t0, "1.26"))),
+                "lessons read, from an older backup");
+        // a damaged file starts again, kept aside
+        java.nio.file.Files.write(f.toPath(), "{broken".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        GrammarProgress broken = new GrammarProgress(f);
+        ok(!broken.done(id), "damaged file: starts empty");
+        File[] kept = FileStore.damagedDir(f).listFiles();
+        ok(kept != null && kept.length == 1, "damaged file kept aside");
     }
 }

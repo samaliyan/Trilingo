@@ -41,6 +41,12 @@ final class Backup {
     /** As above, with the learning plan ({@code courseJson}, may be null). */
     static String create(Map<String, String> settings, String notebookJson, String historyJson, String courseJson, long now,
                          String version) {
+        return create(settings, notebookJson, historyJson, courseJson, null, now, version);
+    }
+
+    /** As above, with the grammar lessons' progress ({@code grammarJson}, may be null). */
+    static String create(Map<String, String> settings, String notebookJson, String historyJson, String courseJson,
+                         String grammarJson, long now, String version) {
         StringBuilder b = new StringBuilder();
         b.append("{\"kind\":").append(Json.quote(KIND))
                 .append(",\"format\":").append(FORMAT)
@@ -56,6 +62,7 @@ final class Backup {
         b.append("},\n\"notebook\":").append(notebookJson == null ? "{}" : notebookJson)
                 .append(",\n\"history\":").append(historyJson == null ? "[]" : historyJson);
         if (courseJson != null) b.append(",\n\"course\":").append(courseJson);
+        if (grammarJson != null) b.append(",\n\"grammar\":").append(grammarJson);
         b.append("}\n");
         return b.toString();
     }
@@ -69,6 +76,8 @@ final class Backup {
         final int savedWords;
         /** The learning plan, or null (a backup of an older version has none). */
         String courseJson;
+        /** The grammar lessons' progress, or null (a backup of an older version has none). */
+        String grammarJson;
 
         Contents(long created, String notebookJson, List<Object> history, int savedWords) {
             this.created = created;
@@ -76,6 +85,20 @@ final class Backup {
             this.history = history;
             this.savedWords = savedWords;
         }
+    }
+
+    /** The grammar lessons read, from the settings of a backup ("readLessons"); empty when there are none. */
+    static List<String> readLessons(Contents c) {
+        List<String> out = new java.util.ArrayList<>();
+        String v = c.settings.get("readLessons");
+        if (v == null || !v.startsWith("S:")) return out;
+        try {
+            List<Object> a = Json.arr(Json.parse(v.substring(2)));
+            if (a != null) for (Object o : a) if (o instanceof String) out.add((String) o);
+        } catch (RuntimeException ignored) {
+            // a damaged value: none
+        }
+        return out;
     }
 
     /** Reads a backup file; throws IllegalArgumentException when it is not one (or damaged). */
@@ -93,6 +116,8 @@ final class Backup {
         Contents c = new Contents((long) Json.num(m, "created", 0), nb == null ? "{}" : Json.write(nb), history, saved);
         Map<String, Object> course = Json.obj(m.get("course"));
         if (course != null) c.courseJson = Json.write(course);
+        Map<String, Object> grammar = Json.obj(m.get("grammar"));
+        if (grammar != null) c.grammarJson = Json.write(grammar);
         Map<String, Object> s = Json.obj(m.get("settings"));
         if (s != null) for (Map.Entry<String, Object> e : s.entrySet()) if (e.getValue() instanceof String) c.settings.put(e.getKey(), (String) e.getValue());
         return c;

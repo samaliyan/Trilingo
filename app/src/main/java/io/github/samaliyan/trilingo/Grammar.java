@@ -33,7 +33,10 @@ import java.util.Set;
  * --- fa | --- en | --- de        explanation: paragraphs (blank line between), "• " bullets
  * --- table                       rows "a | b | c", the first row is the header
  * --- examples                    rows "sentence | Persian | English (German lessons) or German (English lessons)"
+ *                                 the sentence may mark its key part with asterisks: "Ich sehe heute *fern*."
  * </pre>
+ * The asterisks are taken out when the lessons are read ({@link Lesson#examples} has the plain sentences
+ * used everywhere: speech, search, exercises); {@link #highlights} gives the marked parts.
  */
 final class Grammar {
     static final String[] LEVELS = {"A1", "A2", "B1", "B2", "C1"};
@@ -53,6 +56,8 @@ final class Grammar {
         final Map<Lang, List<String>> body = new EnumMap<>(Lang.class);
         final List<String> keys = new ArrayList<>(), words = new ArrayList<>(), tags = new ArrayList<>(), see = new ArrayList<>();
         final List<String[]> table = new ArrayList<>(), examples = new ArrayList<>();
+        /** Each example's sentence as written, with its "*key part*" marks (examples has them taken out). */
+        final List<String> marked = new ArrayList<>();
         int order;                                     // position in its file (lessons keep the author's order)
 
         String title(Lang l) {
@@ -157,7 +162,12 @@ final class Grammar {
                     if (!line.trim().isEmpty()) cur.table.add(cells(line));
                     break;
                 case "examples":
-                    if (!line.trim().isEmpty()) cur.examples.add(cells(line));
+                    if (!line.trim().isEmpty()) {
+                        String[] c = cells(line);
+                        cur.marked.add(c[0]);
+                        for (int i = 0; i < c.length; i++) c[i] = stripMarks(c[i]);
+                        cur.examples.add(c);
+                    }
                     break;
                 default:
                     if (line.trim().isEmpty()) flush(cur, section, para);
@@ -209,6 +219,7 @@ final class Grammar {
             if (l.examples.size() < 3) p.add(l.id + ": fewer than 3 examples");
             for (String[] ex : l.examples) if (ex.length != 3 || ex[0].isEmpty() || ex[1].isEmpty() || ex[2].isEmpty())
                 p.add(l.id + ": example needs 3 parts: " + String.join(" | ", ex));
+            for (String m : l.marked) if (!marksOk(m)) p.add(l.id + ": unpaired * in example: " + m);
             int cols = l.table.isEmpty() ? 0 : l.table.get(0).length;
             for (String[] row : l.table) if (row.length != cols) p.add(l.id + ": table row has " + row.length + " cells, header " + cols);
             for (String s : l.see) if (!byId.containsKey(s)) p.add(l.id + ": see unknown lesson " + s);
@@ -436,6 +447,177 @@ final class Grammar {
 
     private static boolean inRun(char c) {
         return c == ' ' || Character.isDigit(c) || "'’.,!?…-/+=→·&*\"„“".indexOf(c) >= 0;
+    }
+
+    // ------------------------------------------------------------------ marked key parts of examples
+
+    /** {@code s} without the "*" marks. */
+    static String stripMarks(String s) {
+        return s == null ? null : s.replace("*", "");
+    }
+
+    /** True when the marks pair up and each marks something ("*fern*", not "*fern" or "**"). */
+    static boolean marksOk(String s) {
+        int n = 0;
+        for (int i = 0; i < s.length(); i++) if (s.charAt(i) == '*') n++;
+        return n % 2 == 0 && !s.contains("**");
+    }
+
+    /** The parts marked "*…*" in {@code marked}, as {start, end} in the sentence without the marks. */
+    static List<int[]> marks(String marked) {
+        List<int[]> out = new ArrayList<>();
+        if (marked == null || !marksOk(marked)) return out;
+        int plain = 0, start = -1;
+        for (int i = 0; i < marked.length(); i++) {
+            if (marked.charAt(i) == '*') {
+                if (start < 0) {
+                    start = plain;
+                } else {
+                    if (plain > start) out.add(new int[]{start, plain});
+                    start = -1;
+                }
+            } else {
+                plain++;
+            }
+        }
+        return out;
+    }
+
+    /**
+     * The parts of example {@code i} to highlight: its "*…*" marks, or else the words of the lesson's "words"
+     * list that the sentence contains (whole words, any case). {start, end} in {@code examples.get(i)[0]}.
+     */
+    static List<int[]> highlights(Lesson l, int i) {
+        if (i < 0 || i >= l.examples.size()) return new ArrayList<>();
+        List<int[]> m = i < l.marked.size() ? marks(l.marked.get(i)) : new ArrayList<>();
+        return m.isEmpty() ? wordSpans(l.examples.get(i)[0], l.words) : m;
+    }
+
+    /** Highlights for any sentence of a lesson: an example's own, or the lesson's words in it. */
+    static List<int[]> highlights(Lesson l, String sentence) {
+        for (int i = 0; i < l.examples.size(); i++) if (l.examples.get(i)[0].equals(sentence)) return highlights(l, i);
+        return wordSpans(sentence, l.words);
+    }
+
+    /** Where the words (or word groups) of {@code words} stand in {@code text}: whole words only, any case. */
+    static List<int[]> wordSpans(String text, java.util.Collection<String> words) {
+        List<int[]> out = new ArrayList<>();
+        if (text == null || words == null) return out;
+        String low = text.toLowerCase(Locale.ROOT);
+        if (low.length() != text.length()) return out;      // (lower case changed the length: no safe positions)
+        for (String w : words) {
+            if (w == null || w.isEmpty()) continue;
+            String lw = w.toLowerCase(Locale.ROOT);
+            for (int at = low.indexOf(lw); at >= 0; at = low.indexOf(lw, at + 1)) {
+                int end = at + lw.length();
+                boolean startOk = at == 0 || !Character.isLetter(low.charAt(at - 1));
+                boolean endOk = end == low.length() || !Character.isLetter(low.charAt(end));
+                if (!startOk || !endOk) continue;
+                boolean overlaps = false;
+                for (int[] o : out) if (at < o[1] && end > o[0]) overlaps = true;
+                if (!overlaps) out.add(new int[]{at, end});
+            }
+        }
+        out.sort((a, b) -> Integer.compare(a[0], b[0]));
+        return out;
+    }
+
+    // ------------------------------------------------------------------ German / English sentences in Persian text
+
+    /** A piece of a paragraph: Persian text, or a German/English sentence to show on a left-to-right line of its own. */
+    static final class Piece {
+        final String text;
+        final boolean latin;
+
+        Piece(String text, boolean latin) {
+            this.text = text;
+            this.latin = latin;
+        }
+    }
+
+    /**
+     * A Persian paragraph cut where a long German or English example follows a colon ("…: Ich sehe jeden Abend
+     * fern. …"): the example becomes a piece of its own, so it can stand on its own left-to-right line. Every
+     * character is kept: the pieces joined give the paragraph again. A paragraph without such an example is one piece.
+     */
+    static List<Piece> latinPieces(String para) {
+        List<Piece> out = new ArrayList<>();
+        int from = 0, i = 0, n = para.length();
+        while (i < n) {
+            int colon = para.indexOf(':', i);
+            if (colon < 0) break;
+            int s = colon + 1;
+            while (s < n && para.charAt(s) == ' ') s++;
+            int e = s;
+            // up to the next Persian word (a Persian comma between German words belongs to the list)
+            while (e < n && (!isArabicBlock(para.charAt(e)) || para.charAt(e) == '،')) e++;
+            // the run ends at its last letter or digit, with the sentence's closing marks
+            int end = runEnd(para, s, e);
+            // a bracket opened in the run and closed only in the Persian text after it: the run stops before it
+            int open = unclosed(para, s, end);
+            if (open >= 0) end = runEnd(para, s, open);
+            // "I have a car. an قبل از …": words after the last full stop belong to the Persian sentence
+            String run = para.substring(s, end);
+            if (!run.isEmpty() && ".!?…".indexOf(run.charAt(run.length() - 1)) < 0) {
+                int stop = Math.max(Math.max(run.lastIndexOf(". "), run.lastIndexOf("! ")), run.lastIndexOf("? "));
+                if (stop > 0) {
+                    end = s + stop + 1;
+                    run = para.substring(s, end);
+                }
+            }
+            if (end > s && isLongLatin(run)) {
+                if (s > from) out.add(new Piece(para.substring(from, s), false));
+                out.add(new Piece(run, true));
+                from = end;
+            }
+            i = Math.max(colon + 1, end);
+        }
+        if (from < n || out.isEmpty()) out.add(new Piece(para.substring(from), false));
+        return out;
+    }
+
+    /**
+     * Where a Latin run that starts at {@code s} ends, looking no further than {@code limit}: after its last
+     * letter or digit, with the closing marks that follow (". ! ? …", quotes, a ")" that closes a bracket of the run).
+     */
+    private static int runEnd(String p, int s, int limit) {
+        int end = s;
+        for (int k = s; k < limit; k++) if (isLatinLetter(p.charAt(k)) || Character.isDigit(p.charAt(k))) end = k + 1;
+        while (end < limit) {
+            char c = p.charAt(end);
+            if (".!?…\"“”'’".indexOf(c) >= 0 || c == ')' && unclosed(p, s, end) >= 0) end++;
+            else break;
+        }
+        return end;
+    }
+
+    /** The first "(" in {@code p[s, end)} that is not closed in it, or -1. */
+    private static int unclosed(String p, int s, int end) {
+        java.util.ArrayDeque<Integer> open = new java.util.ArrayDeque<>();
+        for (int k = s; k < end; k++) {
+            if (p.charAt(k) == '(') open.push(k);
+            else if (p.charAt(k) == ')' && !open.isEmpty()) open.pop();
+        }
+        return open.isEmpty() ? -1 : open.peekLast();
+    }
+
+    /** At least three words with Latin letters ("Ich will heute fernsehen."), not a list of single words. */
+    private static boolean isLongLatin(String run) {
+        int letters = 0;
+        for (int i = 0; i < run.length(); i++) if (isLatinLetter(run.charAt(i))) letters++;
+        return letters >= 6 && run.trim().split("\\s+").length >= 3;
+    }
+
+    private static boolean isArabicBlock(char c) {
+        Character.UnicodeBlock b = Character.UnicodeBlock.of(c);
+        return b == Character.UnicodeBlock.ARABIC || b == Character.UnicodeBlock.ARABIC_PRESENTATION_FORMS_A
+                || b == Character.UnicodeBlock.ARABIC_PRESENTATION_FORMS_B || c == 0x200C || c == '«' || c == '»';
+    }
+
+    /** True when the lesson is about {@code word}: the "Grammar" button of that word would list it. */
+    boolean isAbout(Lesson l, String word, Nouns nouns, Words list) {
+        if (word == null || l == null) return false;
+        return about(word, l.lang, tagsFor(word, l.lang, nouns, list), 12).contains(l);
     }
 
     // ------------------------------------------------------------------ names

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.27 — unreleased
+
+A new Grammar section:
+- **A path through the lessons**: each level (A1, A2, B1, B2/C1) shows how many lessons you have done, with a bar; done lessons get a green tick and one to three stars, the lesson you are on is outlined, the others are numbered.
+- **Continue where you left off**: a card at the top shows the lesson in progress (or the next one) with its first example and how far you got.
+- **Lessons as short cards**: the explanation comes in small steps (one or two paragraphs at a time), then the table, all examples with Persian and English/German translations and a speaker, and two or three quick questions in between — put the words in order, pick the right sentence or translation — with an answer right away. Swipe or use Next / Back; the bar at the top shows where you are; the X closes the lesson and you continue later from the same card.
+- **Nothing is left out**: every paragraph, every table row and every example of a lesson is on the cards (this is checked for all lessons), and "Whole lesson" still shows the complete lesson on one page as before.
+- **Easier to read in Persian**: a German or English example inside the Persian explanation stands on its own left-to-right line; the key part of an example is highlighted.
+- **Tables** keep their first column in place while the rest scrolls sideways: no column is cut off.
+- **The last card** shows your result, your own saved words that the lesson is about (with translation and speaker), the related lessons, and "Next lesson".
+- **Short reviews**: a finished lesson comes back for review after 1, 3, 7 and 21 days (its questions again); lessons due are marked on the path.
+- **Check a sentence** now suggests the lesson that explains your mistake on the Grammar screen.
+- Lessons you had already opened count as done; your grammar progress is part of the backup.
+
 ## 1.26 — 2026-12-07
 
 - **Back goes home**: with a word on screen, Back returns to the home screen (the word stays in Recent) instead of closing the app; with nothing typed it closes the app as before. A word sent from another app (Share, the text menu) still returns to that app.

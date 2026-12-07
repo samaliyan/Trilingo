@@ -575,7 +575,8 @@ public final class LearnActivity extends Activity {
         Grammar g = Lexicon.grammar();
         if (g == null) return null;
         Set<String> read = store.readLessons();
-        for (Grammar.Lesson l : g.of(lang())) if (l.level.equals(level()) && !read.contains(l.id)) return l;
+        GrammarProgress done = Store.grammarProgress(this);
+        for (Grammar.Lesson l : g.of(lang())) if (l.level.equals(level()) && !read.contains(l.id) && !done.done(l.id)) return l;
         return null;
     }
 

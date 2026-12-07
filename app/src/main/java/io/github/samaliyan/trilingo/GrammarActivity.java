@@ -11,12 +11,15 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -168,15 +171,7 @@ public final class GrammarActivity extends Activity {
             return;
         }
         if (q.isEmpty()) {
-            list.addView(exerciseTiles());
-            String level = null;
-            for (Grammar.Lesson l : g.of(store.grammarLang())) {
-                if (!l.level.equals(level)) {
-                    level = l.level;
-                    list.addView(GrammarViews.header(this, ui, level + " · " + Grammar.levelName(level, Lang.EN)));
-                }
-                list.addView(GrammarViews.row(this, ui, l, explain, false, v -> GrammarViews.open(this, l)));
-            }
+            path(g, explain);
             return;
         }
         List<Grammar.Lesson> found = Lexicon.searchGrammar(q);
@@ -190,6 +185,294 @@ public final class GrammarActivity extends Activity {
                 hideKeyboard();
                 GrammarViews.open(this, l);
             }));
+    }
+
+    /** Levels on the path; B2 and C1 share one part. */
+    private static final String[][] PARTS = {{"A1"}, {"A2"}, {"B1"}, {"B2", "C1"}};
+
+    /**
+     * The lessons as a path: the lesson to continue on top, a suggestion from "Check a sentence", the exercises,
+     * then each level with how much is done and its lessons in order (done, the current one, the rest).
+     */
+    private void path(Grammar g, Lang explain) {
+        GrammarProgress p = Store.grammarProgress(this);
+        long now = System.currentTimeMillis();
+        List<Grammar.Lesson> all = g.of(store.grammarLang());
+        String current = p.continueId(all);
+        View cont = continueCard(g, p, current, all, explain, now);
+        if (cont != null) list.addView(cont, Page.full(ui.dp(10), 0));
+        View sug = suggestionCard(g, p, explain, now);
+        if (sug != null) list.addView(sug, Page.full(ui.dp(10), 0));
+        list.addView(exerciseTiles());
+        for (String[] part : PARTS) {
+            List<Grammar.Lesson> ls = new ArrayList<>();
+            for (Grammar.Lesson l : all) if (Arrays.asList(part).contains(l.level)) ls.add(l);
+            if (ls.isEmpty()) continue;
+            int done = 0;
+            for (Grammar.Lesson l : ls) if (p.done(l.id)) done++;
+            list.addView(levelHeader(part, done, ls.size()));
+            for (int i = 0; i < ls.size(); i++) list.addView(pathRow(ls.get(i), i, ls.size(), p, current, explain, now));
+        }
+    }
+
+    /** The lesson to go on with: title, its first example, how far, and Continue (or Start / Review). */
+    private View continueCard(Grammar g, GrammarProgress p, String id, List<Grammar.Lesson> all, Lang explain, long now) {
+        Grammar.Lesson l = id == null ? null : g.get(id);
+        boolean reviewing = false;
+        if (l == null) {                                       // all done: the first one due for review
+            for (Grammar.Lesson x : all) if (p.due(x.id, now)) {
+                l = x;
+                reviewing = true;
+                break;
+            }
+        }
+        if (l == null) {
+            TextView t = ui.text(14, ui.sub, Ui.REGULAR);
+            t.setText(R.string.grammar_all_done);
+            t.setPadding(ui.dp(6), ui.dp(6), ui.dp(6), 0);
+            return t;
+        }
+        final Grammar.Lesson lesson = l;
+        final boolean rev = reviewing;
+        GrammarProgress.State s = p.get(l.id);
+        boolean going = s != null && s.inProgress();
+        int white = ui.onAccent;
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setBackground(ui.ripple(ui.round(ui.accent, 20), 20));
+        c.setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(18));
+        TextView head = ui.line(12, white, Ui.MEDIUM);
+        head.setText(getString(rev ? R.string.grammar_review_head : going ? R.string.grammar_continue_head : R.string.grammar_next_head, l.level));
+        head.setAllCaps(true);
+        head.setLetterSpacing(0.08f);
+        head.setAlpha(0.85f);
+        c.addView(head);
+        TextView title = ui.text(19, white, Ui.MEDIUM);
+        GrammarViews.show(title, l.title(explain), explain);
+        title.setLineSpacing(0, 1.3f);
+        c.addView(title, Page.full(ui.dp(8), 0));
+        if (!l.examples.isEmpty()) {
+            TextView ex = ui.text(15, white, Ui.MEDIUM);
+            ex.setText(GrammarViews.highlight(ui, l.examples.get(0)[0], Grammar.highlights(l, 0), true));
+            ex.setLineSpacing(0, 1.3f);
+            GrammarViews.direction(ex, l.lang);
+            c.addView(ex, Page.full(ui.dp(8), 0));
+        }
+        if (going) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.addView(bar(s.pos, s.cards, (white & 0x00FFFFFF) | 0x4D000000, white),
+                    new LinearLayout.LayoutParams(0, ui.dp(6), 1));
+            TextView n = ui.line(12, white, Ui.MEDIUM);
+            n.setText(getString(R.string.grammar_cards_progress, s.pos, s.cards));
+            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            np.leftMargin = ui.dp(12);
+            row.addView(n, np);
+            c.addView(row, Page.full(ui.dp(12), 0));
+        }
+        TextView go = ui.text(15, ui.accent, Ui.MEDIUM);
+        go.setText(rev ? R.string.grammar_review : going ? R.string.grammar_continue : R.string.grammar_start);
+        go.setGravity(Gravity.CENTER);
+        go.setMinHeight(ui.dp(44));
+        go.setPadding(ui.dp(22), 0, ui.dp(22), 0);
+        go.setBackground(ui.ripple(ui.round(ui.dark ? ui.surface : 0xFFFFFFFF, 22), 22));
+        go.setClickable(true);
+        go.setFocusable(true);
+        View.OnClickListener open = Ui.once(v -> {
+            if (rev) GrammarViews.openReview(this, lesson);
+            else GrammarViews.open(this, lesson);
+        });
+        go.setOnClickListener(open);
+        c.setOnClickListener(open);
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        gp.topMargin = ui.dp(14);
+        c.addView(go, gp);
+        return c;
+    }
+
+    /** A thin rounded progress bar: {@code done} of {@code of} filled. */
+    private View bar(int done, int of, int track, int fill) {
+        LinearLayout b = new LinearLayout(this);
+        b.setBackground(ui.round(track, 3));
+        b.setWeightSum(Math.max(1, of));
+        if (done > 0) {
+            View f = new View(this);
+            f.setBackground(ui.round(fill, 3));
+            b.addView(f, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, Math.min(done, Math.max(1, of))));
+        }
+        b.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return b;
+    }
+
+    /** "Check a sentence found a mistake that … explains. Open the lesson?" (when it found one lately). */
+    private View suggestionCard(Grammar g, GrammarProgress p, Lang explain, long now) {
+        String id = p.suggestion(now);
+        Grammar.Lesson l = id == null ? null : g.get(id);
+        if (l == null) return null;
+        LinearLayout c = new LinearLayout(this);
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        c.setBackground(ui.ripple(ui.outline(GrammarViews.orangeSoft(ui), GrammarViews.orangeLine(ui), 16), 16));
+        c.setPadding(ui.dp(14), ui.dp(10), ui.dp(2), ui.dp(10));
+        ImageView icon = new ImageView(this);
+        icon.setImageDrawable(Icons.of(Icons.Kind.BOOK, GrammarViews.orange(ui)));
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        c.addView(icon, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
+        TextView t = ui.text(14, GrammarViews.orangeText(ui), Ui.REGULAR);
+        t.setText(Grammar.isolateLatin(getResources().getQuantityString(R.plurals.grammar_suggest, p.suggestCount, p.suggestCount, l.title(explain))));
+        Ui.bidi(t);
+        t.setLineSpacing(0, 1.3f);
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        tp.leftMargin = ui.dp(12);
+        c.addView(t, tp);
+        ImageButton hide = ui.iconButton(Icons.Kind.CLOSE, GrammarViews.orangeText(ui), getString(R.string.grammar_suggest_hide));
+        hide.setOnClickListener(v -> {
+            p.dropSuggestion();
+            render();
+        });
+        c.addView(hide, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        c.setOnClickListener(Ui.once(v -> GrammarViews.open(this, l)));
+        return c;
+    }
+
+    /** "A1 · Beginner      7 of 18 done" and a green bar. */
+    private View levelHeader(String[] part, int done, int of) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(ui.dp(4), ui.dp(22), ui.dp(4), ui.dp(10));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView name = ui.line(13, ui.text, Ui.MEDIUM);
+        name.setText(String.join(" / ", part) + " · " + Grammar.levelName(part[part.length - 1], Lang.EN));
+        name.setAllCaps(true);
+        name.setLetterSpacing(0.06f);
+        row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView n = ui.line(13, ui.sub, Ui.REGULAR);
+        n.setText(getString(R.string.grammar_level_done, done, of));
+        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        np.leftMargin = ui.dp(8);
+        row.addView(n, np);
+        box.addView(row);
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(6));
+        bp.topMargin = ui.dp(10);
+        box.addView(bar(done, of, ui.line, GrammarViews.green(ui)), bp);
+        return box;
+    }
+
+    /** A lesson on the path: a circle (done ✓, current outlined, others numbered) on the line, and its card. */
+    private View pathRow(Grammar.Lesson l, int i, int count, GrammarProgress p, String current, Lang explain, long now) {
+        boolean done = p.done(l.id), cur = l.id.equals(current), due = p.due(l.id, now);
+        GrammarProgress.State s = p.get(l.id);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+
+        FrameLayout left = new FrameLayout(this);
+        left.addView(new PathLine(this, i > 0, i < count - 1), new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        FrameLayout circle = new FrameLayout(this);
+        int green = GrammarViews.green(ui);
+        if (done) {
+            circle.setBackground(ui.round(green, 22));
+            ImageView check = new ImageView(this);
+            check.setImageDrawable(Icons.of(Icons.Kind.CHECK, ui.dark ? ui.bg : 0xFFFFFFFF));
+            check.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            circle.addView(check, new FrameLayout.LayoutParams(ui.dp(20), ui.dp(20), Gravity.CENTER));
+        } else {
+            GradientDrawableHolder.ring(circle, ui, cur ? ui.accent : ui.line);
+            TextView num = ui.text(15, cur ? ui.accent : ui.sub, Ui.MEDIUM);
+            num.setText(String.valueOf(i + 1));
+            num.setGravity(Gravity.CENTER);
+            num.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            circle.addView(num, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        left.addView(circle, new FrameLayout.LayoutParams(ui.dp(44), ui.dp(44), Gravity.CENTER));
+        row.addView(left, new LinearLayout.LayoutParams(ui.dp(44), ViewGroup.LayoutParams.MATCH_PARENT));
+
+        LinearLayout card = new LinearLayout(this);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setMinimumHeight(ui.dp(56));
+        card.setPadding(ui.dp(14), ui.dp(10), ui.dp(12), ui.dp(10));
+        card.setBackground(ui.ripple(cur ? ui.outline(ui.surface, ui.accent, 16) : ui.round(ui.surface, 16), 16));
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView title = ui.text(15, ui.text, cur ? Ui.MEDIUM : Ui.REGULAR);
+        GrammarViews.show(title, l.title(explain), explain);
+        title.setLineSpacing(0, 1.2f);
+        texts.addView(title, Page.full());
+        if (cur && s != null && s.inProgress()) {
+            TextView sub = ui.line(12, ui.sub, Ui.REGULAR);
+            sub.setText(getString(R.string.grammar_in_progress, s.pos, s.cards));
+            GrammarViews.direction(sub, explain);
+            texts.addView(sub, Page.full(ui.dp(4), 0));
+        }
+        card.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        StringBuilder desc = new StringBuilder(l.title(explain)).append(", ").append(l.level);
+        if (due) {
+            TextView chip = ui.line(11, GrammarViews.orangeText(ui), Ui.MEDIUM);
+            chip.setText(R.string.grammar_review_due);
+            chip.setPadding(ui.dp(8), ui.dp(3), ui.dp(8), ui.dp(3));
+            chip.setBackground(ui.round(GrammarViews.orangeSoft(ui), 10));
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            cp.leftMargin = ui.dp(8);
+            card.addView(chip, cp);
+            desc.append(", ").append(getString(R.string.grammar_review_due));
+        }
+        if (done) {
+            int stars = p.stars(l.id);
+            desc.append(", ").append(getString(R.string.grammar_lesson_done_desc));
+            if (stars > 0) {
+                TextView st = ui.line(12, green, Ui.MEDIUM);
+                st.setText(LessonCards.starText(stars));
+                st.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                sp.leftMargin = ui.dp(8);
+                card.addView(st, sp);
+                desc.append(", ").append(getString(R.string.grammar_stars_desc, stars));
+            }
+        } else if (cur) {
+            desc.append(", ").append(getString(R.string.grammar_lesson_current_desc));
+        }
+        card.setContentDescription(desc.toString());
+        card.setOnClickListener(Ui.once(v -> {
+            hideKeyboard();
+            if (due) GrammarViews.openReview(this, l);
+            else GrammarViews.open(this, l);
+        }));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        cp.leftMargin = ui.dp(14);
+        cp.topMargin = ui.dp(5);
+        cp.bottomMargin = ui.dp(5);
+        row.addView(card, cp);
+        return row;
+    }
+
+    /** A ring for the path's circles. */
+    private static final class GradientDrawableHolder {
+        static void ring(View v, Ui ui, int color) {
+            android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+            d.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+            d.setColor(ui.surface);
+            d.setStroke(ui.dp(3), color);
+            v.setBackground(d);
+        }
+    }
+
+    /** The vertical line that joins the circles of the path (from the row above, to the row below). */
+    private final class PathLine extends View {
+        private final boolean up, down;
+        private final android.graphics.Paint paint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+
+        PathLine(android.content.Context c, boolean up, boolean down) {
+            super(c);
+            this.up = up;
+            this.down = down;
+            paint.setColor(ui.line);
+            paint.setStrokeWidth(ui.dp(3));
+            setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        }
+
+        @Override protected void onDraw(android.graphics.Canvas c) {
+            float x = getWidth() / 2f, mid = getHeight() / 2f;
+            c.drawLine(x, up ? 0 : mid, x, down ? getHeight() : mid, paint);
+        }
     }
 
     /** Practice (mixed, up to a level), Find the mistake, Check a sentence — for the language of the tab. */

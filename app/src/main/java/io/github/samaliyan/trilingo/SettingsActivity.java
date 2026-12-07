@@ -156,7 +156,8 @@ public final class SettingsActivity extends Activity {
         if (request == BACKUP) {
             Notebook nb = Store.notebook(this);
             String text = Backup.create(store.exportSettings(), nb.toJson(), Store.history(this).toJson(),
-                    Store.course(this).toJson(), System.currentTimeMillis(), updater.versionName());
+                    Store.course(this).toJson(), Store.grammarProgress(this).toJson(), System.currentTimeMillis(),
+                    updater.versionName());
             try (java.io.OutputStream o = NotebookActivity.openForWriting(getContentResolver(), uri)) {
                 if (o == null) throw new java.io.IOException("no stream");
                 o.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
@@ -238,6 +239,8 @@ public final class SettingsActivity extends Activity {
                     int added = Store.notebook(this).merge(b.notebookJson);
                     if (store.saveHistory()) Store.history(this).merge(b.history);
                     if (b.courseJson != null) Store.course(this).merge(b.courseJson);
+                    if (b.grammarJson != null) Store.grammarProgress(this).merge(b.grammarJson);
+                    else Store.grammarProgress(this).markRead(Backup.readLessons(b), System.currentTimeMillis());
                     warnIfNotSaved();
                     Reminder.schedule(this);            // a reminder time from the backup is set at once
                     WidgetProvider.updateAll(this);

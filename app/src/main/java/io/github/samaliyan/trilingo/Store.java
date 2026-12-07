@@ -47,6 +47,20 @@ final class Store {
         return course;
     }
 
+    private static GrammarProgress grammarProgress;
+
+    /**
+     * Progress in the grammar lessons, one per app, kept in grammar.json. The first time, the lessons opened
+     * in earlier versions ("lessons read") count as done.
+     */
+    static synchronized GrammarProgress grammarProgress(Context c) {
+        if (grammarProgress == null) {
+            grammarProgress = new GrammarProgress(new File(c.getApplicationContext().getFilesDir(), "grammar.json"));
+            grammarProgress.migrate(new Store(c).readLessons(), System.currentTimeMillis());
+        }
+        return grammarProgress;
+    }
+
     /** Saved words and review progress, one object per process. */
     static synchronized Notebook notebook(Context c) {
         if (notebook == null) notebook = new Notebook(new File(c.getApplicationContext().getFilesDir(), "notebook.json"));

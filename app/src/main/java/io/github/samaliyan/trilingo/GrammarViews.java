@@ -110,7 +110,65 @@ final class GrammarViews {
         return b;
     }
 
+    /** Opens a lesson as cards. */
     static void open(Activity a, Grammar.Lesson l) {
         a.startActivity(new Intent(a, LessonActivity.class).putExtra(LessonActivity.EXTRA_ID, l.id));
+    }
+
+    /** Opens a lesson's review: its questions again. */
+    static void openReview(Activity a, Grammar.Lesson l) {
+        a.startActivity(new Intent(a, LessonActivity.class).putExtra(LessonActivity.EXTRA_ID, l.id)
+                .putExtra(LessonActivity.EXTRA_REVIEW, true));
+    }
+
+    // ------------------------------------------------------------------ colours of the lessons (light / dark)
+
+    static int green(Ui ui) {
+        return ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
+    }
+
+    static int greenSoft(Ui ui) {
+        return ui.dark ? 0xFF13291C : 0xFFF0FDF4;
+    }
+
+    static int redSoft(Ui ui) {
+        return ui.dark ? 0xFF2E1616 : 0xFFFEF2F2;
+    }
+
+    /** The highlighted key part of an example. */
+    static int orange(Ui ui) {
+        return ui.dark ? 0xFFFB923C : 0xFFC2410C;
+    }
+
+    static int orangeSoft(Ui ui) {
+        return ui.dark ? 0xFF2B1C10 : 0xFFFFF7ED;
+    }
+
+    static int orangeLine(Ui ui) {
+        return ui.dark ? 0xFF7C3A12 : 0xFFFED7AA;
+    }
+
+    static int orangeText(Ui ui) {
+        return ui.dark ? 0xFFFDBA74 : 0xFF7C2D12;
+    }
+
+    /**
+     * {@code text} with the parts {@code spans} ({start, end}) highlighted: orange and bold, or on a card in the
+     * accent colour ({@code onAccent}) dark text on a light yellow marker.
+     */
+    static CharSequence highlight(Ui ui, String text, java.util.List<int[]> spans, boolean onAccent) {
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(text);
+        for (int[] s : spans) {
+            int from = Math.max(0, Math.min(text.length(), s[0])), to = Math.max(from, Math.min(text.length(), s[1]));
+            if (to <= from) continue;
+            if (onAccent) {
+                b.setSpan(new android.text.style.BackgroundColorSpan(0xFFFDE68A), from, to, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                b.setSpan(new android.text.style.ForegroundColorSpan(0xFF111827), from, to, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            } else {
+                b.setSpan(new android.text.style.ForegroundColorSpan(orange(ui)), from, to, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                b.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), from, to, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+        }
+        return b;
     }
 }

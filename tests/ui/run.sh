@@ -357,13 +357,75 @@ sleep 1
 for i in 1 2 3 4 5; do adb shell input swipe 540 500 540 1800 200; done; sleep 0.8
 shot 03p_lesson_english 1
 expect "Separable verbs (like fernsehen, anrufen)"
-back                     # lesson
+# 1.27: the lesson as cards — Next / Back, a question answered, the last card, the whole lesson on one page
+expect "progress of the cards" "^Card 1 of \d+$"
+tap "Next" "^Next$"
+sleep 1
+shot 03p1_lesson_card2 1
+expect "card 2" "^Card 2 of \d+$"
+tap "Back" "^Back$"
+sleep 1
+expect "card 1 again" "^Card 1 of \d+$"
+for i in $(seq 1 8); do [ -n "$(nfind q "^(Answer|Word): .*")" ] && break; p=$(nfind next "^Next$"); [ -n "$p" ] && adb shell input tap $p; sleep 1; done
+shot 03p2_lesson_question 1
+expect "a question card" "^(Answer|Word): .*"
+for i in $(seq 1 14); do
+  [ -n "$(nfind fb "^(Correct!|Richtig!|Not quite\.)$")" ] && break
+  p=$(nfind a "^(Answer|Word): .*"); [ -n "$p" ] && adb shell input tap $p; sleep 0.7
+done
+shot 03p3_lesson_answered 1
+expect "answer checked" "^(Correct!|Richtig!|Not quite\.)$"
+for i in $(seq 1 12); do [ -n "$(nfind d "^Lesson done!$")" ] && break; p=$(nfind next "^Next$"); [ -n "$p" ] && adb shell input tap $p; sleep 1; done
+shot 03p4_lesson_done 1
+expect "Lesson done!"
+expect "score" "^\d+ of \d+ right .*"
+expect "Back to path"
+expect "Next lesson"
+scroll_to "related lessons" "(?i)^related lessons$"
+shot 03p5_lesson_related 1
+scroll_to "Whole lesson" "^Whole lesson$"
+tap "Whole lesson" "^Whole lesson$"
+sleep 1.5
+shot 03p6_whole_lesson 1
+expect "whole lesson: explanation" "^When the verb does not split:$"
+scroll_to "example on the whole page" "^Ich sehe jeden Abend fern\\.$"
+scroll_to "Practice this lesson"
+tap "Practice this lesson"
+wait_for "lesson practice" "^Question 1$" 10
+shot 03p7_practice_lesson 1
+back                     # practice
+scroll_to "related lessons" "(?i)^related lessons$"
+back                     # whole lesson
+tap "Back to path"
+sleep 1.5
+shot 03p8_back_to_path 1
+expect "German grammar"
+scroll_to "lesson done on the path" "^Separable verbs \(like fernsehen, anrufen\), A1, done.*" && log "ok: lesson done on the path"
+shot 03p9_path_done 1
+back                     # grammar screen
 back                     # panel
 tap "Grammar lessons"
 sleep 1.5
 shot 03q_grammar_screen 1
 expect "German grammar"
 expect "first German lesson" "^Personal pronouns, sein and haben$"
+# the Continue card: the first lesson not done; started, then closed, it says how far it got
+expect "Start" "^Start$"
+tap "Start" "^Start$"
+sleep 1.5
+tap "Next" "^Next$"
+sleep 1
+tap "Close lesson"
+sleep 1.5
+shot 03q1_continue_card 1
+expect "Continue" "^Continue$"
+scroll_to "cards done" "^In progress · 1 of \d+ cards$" && log "ok: lesson in progress on the path"
+scroll_top
+tap "Continue" "^Continue$"
+sleep 1.5
+expect "continued at card 2" "^Card 2 of \d+$"
+tap "Close lesson"
+sleep 1
 tap "English grammar"
 sleep 1
 shot 03r_grammar_english_list 1
@@ -523,6 +585,19 @@ wait_for "result" "^(\d+ possible mistakes?|No mistakes found\.|Could not check.
 shot 03z11_check 1
 expect "possible mistake" "^\d+ possible mistakes?$"
 back
+back
+# 1.27: a mistake that a lesson explains is suggested on the Grammar screen (when LanguageTool names the rule)
+open_app
+back
+tap "Grammar lessons"
+sleep 1.5
+if [ -n "$(nfind "suggestion" "Open the lesson\?")" ]; then
+  log "ok: lesson suggested after Check a sentence"; shot 03z11b_suggestion 1
+  tap "Hide this suggestion"; sleep 0.8
+  expect_not "suggestion" "Open the lesson\?"
+else
+  log "(no lesson suggested for this mistake)"
+fi
 back
 
 # 3z12. Scan text: a shared picture with three German words
