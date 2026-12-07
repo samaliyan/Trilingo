@@ -35,8 +35,10 @@ import java.util.Set;
  * --- examples                    rows "sentence | Persian | English (German lessons) or German (English lessons)"
  *                                 the sentence may mark its key part with asterisks: "Ich sehe heute *fern*."
  * </pre>
- * The asterisks are taken out when the lessons are read ({@link Lesson#examples} has the plain sentences
- * used everywhere: speech, search, exercises); {@link #highlights} gives the marked parts.
+ * The asterisks are taken out when the lessons are read ({@link Lesson#examples} and {@link Lesson#table} have
+ * the plain text used everywhere: speech, search, exercises); {@link #highlights} and {@link #marks} give the
+ * marked parts ({@link Lesson#marked}, {@link Lesson#markedTable} keep the text as written). Table cells may be
+ * marked the same way.
  */
 final class Grammar {
     static final String[] LEVELS = {"A1", "A2", "B1", "B2", "C1"};
@@ -58,6 +60,8 @@ final class Grammar {
         final List<String[]> table = new ArrayList<>(), examples = new ArrayList<>();
         /** Each example's sentence as written, with its "*key part*" marks (examples has them taken out). */
         final List<String> marked = new ArrayList<>();
+        /** Each table row as written, with its "*key part*" marks ({@link #table} has them taken out). */
+        final List<String[]> markedTable = new ArrayList<>();
         int order;                                     // position in its file (lessons keep the author's order)
 
         String title(Lang l) {
@@ -159,7 +163,12 @@ final class Grammar {
             }
             switch (section) {
                 case "table":
-                    if (!line.trim().isEmpty()) cur.table.add(cells(line));
+                    if (!line.trim().isEmpty()) {
+                        String[] c = cells(line);
+                        cur.markedTable.add(c.clone());
+                        for (int i = 0; i < c.length; i++) c[i] = stripMarks(c[i]);
+                        cur.table.add(c);
+                    }
                     break;
                 case "examples":
                     if (!line.trim().isEmpty()) {
@@ -220,6 +229,7 @@ final class Grammar {
             for (String[] ex : l.examples) if (ex.length != 3 || ex[0].isEmpty() || ex[1].isEmpty() || ex[2].isEmpty())
                 p.add(l.id + ": example needs 3 parts: " + String.join(" | ", ex));
             for (String m : l.marked) if (!marksOk(m)) p.add(l.id + ": unpaired * in example: " + m);
+            for (String[] row : l.markedTable) for (String m : row) if (!marksOk(m)) p.add(l.id + ": unpaired * in table: " + m);
             int cols = l.table.isEmpty() ? 0 : l.table.get(0).length;
             for (String[] row : l.table) if (row.length != cols) p.add(l.id + ": table row has " + row.length + " cells, header " + cols);
             for (String s : l.see) if (!byId.containsKey(s)) p.add(l.id + ": see unknown lesson " + s);

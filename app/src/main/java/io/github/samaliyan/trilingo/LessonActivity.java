@@ -54,9 +54,13 @@ public final class LessonActivity extends Activity {
     private final Set<Integer> translationQs = new HashSet<>();
     private char[] answers = new char[0];
     private int pos;
+    /** The seed of this run's questions: the same questions come back (rotation, Continue) with their answers. */
+    private long seed;
     private boolean finished, started;
     private GestureDetector swipe;
-    private boolean noSwipe;
+    private boolean noSwipe, dragging;
+    private float downX, downY;
+    private int slop;
     private final List<View> noSwipeViews = new ArrayList<>();
     private Bundle saved;
 
@@ -116,6 +120,7 @@ public final class LessonActivity extends Activity {
             nav.setGravity(Gravity.CENTER_VERTICAL);
             nav.setPadding(ui.sidePadding(640, 16), ui.dp(12), ui.sidePadding(640, 16), ui.dp(16));
             root.addView(nav, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            slop = android.view.ViewConfiguration.get(this).getScaledTouchSlop();
             swipe = new GestureDetector(this, new GestureDetector.SimpleOnGestureListener() {
                 @Override public boolean onFling(MotionEvent a, MotionEvent b, float vx, float vy) {
                     if (a == null || b == null || cards == null) return false;
@@ -158,12 +163,31 @@ public final class LessonActivity extends Activity {
         out.putInt("pos", pos);
         out.putString("answers", new String(answers));
         out.putBoolean("finished", finished);
+        out.putLong("seed", seed);
     }
 
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
         if (swipe != null) {
-            if (e.getActionMasked() == MotionEvent.ACTION_DOWN) noSwipe = inNoSwipe(e.getRawX(), e.getRawY());
+            int action = e.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN) {
+                noSwipe = inNoSwipe(e.getRawX(), e.getRawY());
+                dragging = false;
+                downX = e.getRawX();
+                downY = e.getRawY();
+            }
             if (!noSwipe) swipe.onTouchEvent(e);
+            if (!noSwipe && !dragging && action == MotionEvent.ACTION_MOVE) {
+                float dx = Math.abs(e.getRawX() - downX), dy = Math.abs(e.getRawY() - downY);
+                if (dx > slop && dx > dy) {
+                    // a sideways drag turns the card: the view under the finger (an answer) gets no click
+                    dragging = true;
+                    MotionEvent cancel = MotionEvent.obtain(e);
+                    cancel.setAction(MotionEvent.ACTION_CANCEL);
+                    super.dispatchTouchEvent(cancel);
+                    cancel.recycle();
+                }
+            }
+            if (dragging) return true;
         }
         return super.dispatchTouchEvent(e);
     }
@@ -201,8 +225,12 @@ public final class LessonActivity extends Activity {
             return;
         }
         if (!started) start();
-        // the explanation language may have changed: the cards are planned again, the place kept
-        if (!review) cards = LessonCards.plan(lesson, store.explainLang(), questions.size());
+        // the explanation language may have changed: the cards are planned again, on the same card
+        if (!review) {
+            List<LessonCards.Card> was = cards;
+            cards = LessonCards.plan(lesson, store.explainLang(), questions.size());
+            pos = LessonCards.map(was, pos, cards);
+        }
         pos = Math.max(0, Math.min(pos, cards.size() - 1));
         render(0);
     }
@@ -210,12 +238,17 @@ public final class LessonActivity extends Activity {
     /** The first build: the questions, and where to go on from. */
     private void start() {
         started = true;
-        store.markLessonRead(lesson.id);
         long now = System.currentTimeMillis();
+        GrammarProgress.State s = progress.get(lesson.id);
         progress.opened(lesson.id, now);
         if (review && !progress.done(lesson.id)) review = false;
         int n = review ? 3 : LessonCards.questionCount(lesson, store.explainLang());
-        Random rnd = new Random();
+        // the same seed makes the same questions: after a rotation, or when the lesson is continued
+        boolean resume = saved == null && !review && s != null && s.midway() && s.seed != 0;
+        if (saved != null && saved.getLong("seed", 0) != 0) seed = saved.getLong("seed", 0);
+        else if (resume) seed = s.seed;
+        else while (seed == 0) seed = new Random().nextLong();
+        Random rnd = new Random(seed);
         if (Lexicon.grammar() != null) {
             Exercises ex = new Exercises(Lexicon.grammar(), Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), rnd);
             try {
@@ -238,14 +271,13 @@ public final class LessonActivity extends Activity {
         answers = new char[questions.size()];
         Arrays.fill(answers, '-');
         cards = review ? LessonCards.review(questions.size()) : LessonCards.plan(lesson, store.explainLang(), questions.size());
-        GrammarProgress.State s = progress.get(lesson.id);
         if (saved != null) {
             pos = saved.getInt("pos", 0);
             finished = saved.getBoolean("finished", false);
             String a = saved.getString("answers", "");
-            if (a.length() == answers.length) answers = a.toCharArray();
-        } else if (!review && s != null && s.inProgress()) {
-            pos = s.pos;                                   // go on where the lesson was left
+            if (a.length() == answers.length && saved.getLong("seed", 0) == seed) answers = a.toCharArray();
+        } else if (resume) {
+            pos = s.pos;                                   // go on where the lesson was left, with its questions
             if (s.answers.length() == answers.length) answers = s.answers.toCharArray();
         }
     }
@@ -266,7 +298,7 @@ public final class LessonActivity extends Activity {
 
     private void go(int to, int dir) {
         pos = to;
-        if (!review && !finished) progress.at(lesson.id, pos, cards.size(), new String(answers));
+        if (!review && !finished) progress.at(lesson.id, pos, cards.size(), new String(answers), seed);
         render(dir);
     }
 
@@ -502,7 +534,7 @@ public final class LessonActivity extends Activity {
 
     private void answered(int qi, boolean ok, LinearLayout feedback, Exercises.Question q, boolean translation, View where) {
         answers[qi] = ok ? '1' : '0';
-        if (!review && !finished) progress.at(lesson.id, pos, cards.size(), new String(answers));
+        if (!review && !finished) progress.at(lesson.id, pos, cards.size(), new String(answers), seed);
         if (ok) Feel.right(where);
         else Feel.wrong(where);
         showFeedback(feedback, q, translation, ok);
@@ -663,12 +695,14 @@ public final class LessonActivity extends Activity {
         title.setText(review ? R.string.lesson_review_done_title : R.string.lesson_done_title);
         title.setGravity(Gravity.CENTER);
         box.addView(title, Page.full(ui.dp(16), 0));
-        int stars = LessonCards.stars(right(), answers.length);
+        // no questions (nothing to score): the best result so far, if there is one
+        int stars = answers.length == 0 ? progress.stars(lesson.id) : LessonCards.stars(right(), answers.length);
         TextView score = ui.text(16, ui.sub, Ui.REGULAR);
         String st = answers.length == 0 ? "" : getString(R.string.lesson_score, right(), answers.length) + "  ·  ";
         score.setText(st + LessonCards.starText(stars));
         score.setContentDescription(st + getString(R.string.grammar_stars_desc, stars));
         score.setGravity(Gravity.CENTER);
+        if (answers.length == 0 && stars == 0) score.setVisibility(View.GONE);
         box.addView(score, Page.full(ui.dp(6), 0));
 
         // the learner's own saved words that this lesson is about
@@ -765,7 +799,6 @@ public final class LessonActivity extends Activity {
     // ================================================================== the whole lesson on one page
 
     private void buildWhole(Grammar g) {
-        store.markLessonRead(lesson.id);
         int y = scroll.getScrollY();
         content.removeAllViews();
         noSwipeViews.clear();
@@ -861,42 +894,46 @@ public final class LessonActivity extends Activity {
 
     /**
      * The lesson's table, every row and column: the first column stays in place while the others scroll
-     * sideways when the table is wider than the screen. Header row tinted, rows separated by thin lines.
+     * sideways when the table is wider than the screen. A wide first column takes at most about 45% of the
+     * width and its cells wrap ({@link LessonCards#tableWidths}), so the other columns always have room.
+     * Header row tinted, rows separated by thin lines; "*key parts*" of the cells highlighted.
      */
     private View table(boolean inCard) {
         int cols = lesson.table.get(0).length;
         int rows = lesson.table.size();
         TextView[][] cells = new TextView[rows][cols];
+        int[] natural = new int[cols], word = new int[cols];
         for (int r = 0; r < rows; r++) {
             String[] row = lesson.table.get(r);
+            String[] marked = r < lesson.markedTable.size() ? lesson.markedTable.get(r) : row;
             for (int c = 0; c < cols; c++) {
                 TextView cell = ui.text(15, ui.text, r == 0 || c == 0 ? Ui.MEDIUM : Ui.REGULAR);
-                cell.setText(c < row.length ? row[c] : "");
+                String text = c < row.length ? row[c] : "";
+                List<int[]> spans = c < marked.length ? Grammar.marks(marked[c]) : new ArrayList<>();
+                if (spans.isEmpty()) cell.setText(text);
+                else cell.setText(highlighted(text, spans, false));
                 cell.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
                 cell.setTextIsSelectable(r > 0);
-                cell.setSingleLine(true);
                 Ui.bidi(cell);
                 cells[r][c] = cell;
+                // widths: the text on one line and its longest word, measured with the cell's own size and typeface
+                int pad = cell.getPaddingLeft() + cell.getPaddingRight() + ui.dp(4);
+                natural[c] = Math.max(natural[c], (int) Math.ceil(cell.getPaint().measureText(text)) + pad);
+                for (String w : text.split("\\s+"))
+                    word[c] = Math.max(word[c], (int) Math.ceil(cell.getPaint().measureText(w)) + pad);
             }
         }
-        // column widths: the longest text, measured with each cell's own size and typeface, so the table lines up
-        int[] width = new int[cols];
+        int room = getResources().getDisplayMetrics().widthPixels - 2 * ui.sidePadding(640, 16) - ui.dp(inCard ? 52 : 12);
+        int[] width = LessonCards.tableWidths(natural, word, Math.max(ui.dp(120), room));
+        // row heights: the tallest cell of the row at its column's width (a wrapped first-column cell), so the
+        // fixed column and the scrolling ones stay in line
         int[] height = new int[rows];
         int unspecified = View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED);
         for (int r = 0; r < rows; r++)
             for (int c = 0; c < cols; c++) {
-                TextView cell = cells[r][c];
-                int w = (int) Math.ceil(cell.getPaint().measureText(cell.getText().toString()))
-                        + cell.getPaddingLeft() + cell.getPaddingRight() + ui.dp(4);
-                width[c] = Math.max(width[c], w);
-                cell.measure(unspecified, unspecified);
-                height[r] = Math.max(height[r], cell.getMeasuredHeight());
+                cells[r][c].measure(View.MeasureSpec.makeMeasureSpec(width[c], View.MeasureSpec.EXACTLY), unspecified);
+                height[r] = Math.max(height[r], cells[r][c].getMeasuredHeight());
             }
-        int room = getResources().getDisplayMetrics().widthPixels - 2 * ui.sidePadding(640, 16) - ui.dp(inCard ? 52 : 12);
-        int total = 0;
-        for (int w : width) total += w;
-        if (total < room) for (int c = 0; c < cols; c++) width[c] += (room - total) / cols;   // fill the card
-        // the first column may take at most half the room, the rest scrolls
         LinearLayout outer = new LinearLayout(this);
         outer.setBackground(ui.round(inCard ? ui.bg : ui.surface, 16));
         outer.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
@@ -924,7 +961,7 @@ public final class LessonActivity extends Activity {
                 rest.addView(s2, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, sepH));
             }
         }
-        outer.addView(first);
+        outer.addView(first, new LinearLayout.LayoutParams(width[0], ViewGroup.LayoutParams.WRAP_CONTENT));
         if (cols > 1) {
             HorizontalScrollView hs = new HorizontalScrollView(this);
             hs.setHorizontalScrollBarEnabled(true);

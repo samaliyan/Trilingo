@@ -32,6 +32,8 @@ final class GrammarProgress {
         long completed, opened, reviewed, next;
         /** Reviews passed (index into {@link #REVIEW_DAYS}). */
         int stage;
+        /** The seed the run's questions were made with, so the same questions come back with their answers. */
+        long seed;
 
         int right() {
             int n = 0;
@@ -39,9 +41,14 @@ final class GrammarProgress {
             return n;
         }
 
-        /** Started and not finished: a card after the first, before the last. */
-        boolean inProgress() {
+        /** At a card after the first, before the last (a lesson done before may be gone through again). */
+        boolean midway() {
             return pos > 0 && pos < cards - 1;
+        }
+
+        /** Started and not finished yet: not done, at a card after the first, before the last. */
+        boolean inProgress() {
+            return !done && midway();
         }
 
         /** How far it got: higher is further (for merging two copies). */
@@ -122,16 +129,24 @@ final class GrammarProgress {
     /** At card {@code pos} of {@code cards}, with the answers so far. */
     void at(String id, int pos, int cards, String answers) {
         State s = state(id);
+        at(id, pos, cards, answers, s.seed);
+    }
+
+    /** At card {@code pos} of {@code cards}, with the answers so far to the questions made with {@code seed}. */
+    void at(String id, int pos, int cards, String answers, long seed) {
+        State s = state(id);
         s.pos = pos;
         s.cards = cards;
         s.answers = answers == null ? "" : answers;
+        s.seed = seed;
         save();
     }
 
     /**
      * The lesson's last card was reached with {@code right} of {@code of} answers right. The first time it
      * becomes done and comes back tomorrow; a review (or the lesson again once due) moves the next review
-     * further when at least half was right, else it comes back after the same time.
+     * further when at least half was right, else it comes back after the same time. Without questions
+     * ({@code of} 0) nothing is scored: the review stage stays and the best result is kept.
      */
     void finish(String id, int right, int of, long now) {
         State s = state(id);
@@ -143,23 +158,25 @@ final class GrammarProgress {
             s.next = now + REVIEW_DAYS[0] * DAY;
         } else if (review) {
             s.reviewed = now;
-            if (right * 2 >= of) s.stage++;
+            if (of > 0 && right * 2 >= of) s.stage++;
             s.next = s.stage >= REVIEW_DAYS.length ? 0 : now + REVIEW_DAYS[s.stage] * DAY;
         } else if (s.next == 0 && s.stage < REVIEW_DAYS.length) {
             s.next = now + REVIEW_DAYS[s.stage] * DAY;     // read in an earlier version, now done here: reviews start
         }
-        if (s.best < 0 || of > 0 && (s.of <= 0 || right * s.of > s.best * of)) {
+        if (of > 0 && (s.best < 0 || s.of <= 0 || right * s.of > s.best * of)) {
             s.best = right;
             s.of = of;
         }
         s.pos = 0;
         s.answers = "";
+        s.seed = 0;
         save();
     }
 
     /**
-     * The lesson to continue: the one opened last that is still in progress, or else the first lesson not
-     * done (in the order given). Null when all are done.
+     * The lesson to continue: the one opened last that is still in progress (not done), or else the first
+     * lesson not done (in the order given). Null when all are done: a done lesson is never "continued", it
+     * comes back as a review when it is due.
      */
     String continueId(List<Grammar.Lesson> ordered) {
         String best = null;
@@ -178,8 +195,36 @@ final class GrammarProgress {
 
     /** "Check a sentence" found a mistake that this lesson explains. */
     void suggest(String id, long now) {
+        suggest(id, null, now);
+    }
+
+    /** Mistakes counted for the suggestion (so checking the same sentence again does not count them twice). */
+    private final Set<String> suggestKeys = new java.util.LinkedHashSet<>();
+    /** At most this many mistakes are remembered. */
+    static final int KEYS = 50;
+
+    /**
+     * "Check a sentence" found a mistake that this lesson explains; {@code key} names the mistake (the sentence,
+     * the rule and where it is): the same mistake found again is not counted again.
+     */
+    void suggest(String id, String key, long now) {
         if (id == null) return;
-        suggestCount = id.equals(suggestId) ? suggestCount + 1 : 1;
+        boolean same = id.equals(suggestId);
+        if (!same) suggestKeys.clear();
+        if (same && key != null && suggestKeys.contains(key)) {
+            suggestAt = now;
+            save();
+            return;
+        }
+        if (key != null) {
+            suggestKeys.add(key);
+            while (suggestKeys.size() > KEYS) {
+                java.util.Iterator<String> it = suggestKeys.iterator();
+                it.next();
+                it.remove();
+            }
+        }
+        suggestCount = same ? suggestCount + 1 : 1;
         suggestId = id;
         suggestAt = now;
         save();
@@ -205,7 +250,8 @@ final class GrammarProgress {
     String toJson() {
         StringBuilder b = new StringBuilder("{\"v\":1,\"migrated\":").append(migrated);
         if (suggestId != null) b.append(",\"suggest\":{\"id\":").append(Json.quote(suggestId))
-                .append(",\"n\":").append(suggestCount).append(",\"t\":").append(suggestAt).append('}');
+                .append(",\"n\":").append(suggestCount).append(",\"t\":").append(suggestAt)
+                .append(",\"k\":").append(Json.quote(String.join("\n", suggestKeys))).append('}');
         b.append(",\"lessons\":{");
         boolean first = true;
         for (Map.Entry<String, State> e : lessons.entrySet()) {
@@ -217,7 +263,7 @@ final class GrammarProgress {
                     .append(",\"b\":").append(s.best).append(",\"of\":").append(s.of)
                     .append(",\"done\":").append(s.completed).append(",\"open\":").append(s.opened)
                     .append(",\"rev\":").append(s.reviewed).append(",\"next\":").append(s.next)
-                    .append(",\"st\":").append(s.stage).append('}');
+                    .append(",\"st\":").append(s.stage).append(",\"seed\":").append(Json.quote(Long.toString(s.seed))).append('}');
         }
         return b.append("}}").toString();
     }
@@ -231,6 +277,8 @@ final class GrammarProgress {
             suggestId = Json.str(sg, "id");
             suggestCount = (int) Json.num(sg, "n", 1);
             suggestAt = (long) Json.num(sg, "t", 0);
+            String k = Json.str(sg, "k");
+            if (k != null) for (String x : k.split("\n")) if (!x.isEmpty()) suggestKeys.add(x);
         }
         Map<String, Object> ls = Json.obj(m.get("lessons"));
         if (ls == null) return;
@@ -249,6 +297,11 @@ final class GrammarProgress {
             s.reviewed = (long) Json.num(x, "rev", 0);
             s.next = (long) Json.num(x, "next", 0);
             s.stage = Math.max(0, Math.min(REVIEW_DAYS.length, (int) Json.num(x, "st", 0)));
+            try {
+                s.seed = Json.str(x, "seed") == null ? 0 : Long.parseLong(Json.str(x, "seed"));
+            } catch (NumberFormatException bad) {
+                s.seed = 0;                                // other questions then; the answers are not restored
+            }
             lessons.put(e.getKey(), s);
         }
     }

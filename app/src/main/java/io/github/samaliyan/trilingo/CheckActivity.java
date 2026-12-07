@@ -146,6 +146,23 @@ public final class CheckActivity extends Activity {
         results.addView(t, Page.full(ui.dp(4), 0));
     }
 
+    /**
+     * Suggests the lesson of the first mistake that has one. A mistake counts once: checking the same sentence
+     * again (or after taking a fix for another mistake) does not count it twice.
+     */
+    private void suggest(String s, Lang l, List<Exercises.Issue> issues) {
+        Grammar g = Lexicon.grammar();
+        if (g == null) return;
+        for (Exercises.Issue i : issues) {
+            String id = Exercises.lessonFor(i, l);
+            if (id != null && g.get(id) != null) {
+                String key = l.code + "|" + i.rule + "|" + i.offset + "|" + Integer.toHexString(s.hashCode());
+                Store.grammarProgress(this).suggest(id, key, System.currentTimeMillis());
+                break;
+            }
+        }
+    }
+
     private void show(String s, Lang l, List<Exercises.Issue> issues) {
         int green = ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
         if (issues.isEmpty()) {
@@ -178,13 +195,13 @@ public final class CheckActivity extends Activity {
         card.addView(ui.withSpeaker(marked, s, l));
         results.addView(card, Page.full(0, ui.dp(12)));
         note(getResources().getQuantityString(R.plurals.mistakes_found, issues.size(), issues.size()), ui.text);
-        // the lesson for the first mistake that has one is suggested on the Grammar screen
-        for (Exercises.Issue i : issues) {
-            String id = Exercises.lessonFor(i, l);
-            if (id != null && Lexicon.grammar() != null && Lexicon.grammar().get(id) != null) {
-                Store.grammarProgress(this).suggest(id, System.currentTimeMillis());
-                break;
-            }
+        // the lesson for the first mistake that has one is suggested on the Grammar screen (once the lessons are read)
+        if (Lexicon.grammar() != null) suggest(s, l, issues);
+        else {
+            int gen = generation;
+            Lexicon.load(this, () -> runOnUiThread(() -> {
+                if (gen == generation && !isDestroyed()) suggest(s, l, issues);
+            }));
         }
 
         for (Exercises.Issue i : issues) {

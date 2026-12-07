@@ -105,6 +105,57 @@ final class LessonCards {
         return new Card(QUESTION, Collections.singletonList(n));
     }
 
+    /**
+     * The card in {@code to} that matches card {@code pos} of {@code from} (the cards planned again for another
+     * explanation language): the same question, the table, the examples card with the same first example, the
+     * last card; an explanation card goes to the explanation card at about the same place.
+     */
+    static int map(List<Card> from, int pos, List<Card> to) {
+        if (to.isEmpty()) return 0;
+        if (from == null || pos < 0 || pos >= from.size()) return Math.max(0, Math.min(pos, to.size() - 1));
+        Card c = from.get(pos);
+        if (c.type == EXPLAIN) {
+            int at = 0, n = 0;
+            for (int i = 0; i < from.size(); i++) if (from.get(i).type == EXPLAIN) {
+                if (i < pos) at++;
+                n++;
+            }
+            List<Integer> explain = new ArrayList<>();
+            for (int i = 0; i < to.size(); i++) if (to.get(i).type == EXPLAIN) explain.add(i);
+            if (explain.isEmpty()) return 0;
+            return explain.get(Math.min(explain.size() - 1, at * explain.size() / Math.max(1, n)));
+        }
+        for (int i = 0; i < to.size(); i++) {
+            Card d = to.get(i);
+            if (d.type != c.type) continue;
+            if (c.type == EXAMPLES ? !c.items.isEmpty() && d.items.contains(c.items.get(0)) : d.items.equals(c.items)) return i;
+        }
+        return Math.max(0, Math.min(pos, to.size() - 1));
+    }
+
+    /**
+     * Column widths of a table that is wider than {@code room}: {@code natural} is each column's width on one
+     * line, {@code word} its longest word. When all fit they share the room; otherwise the first column (which
+     * stays in place while the others scroll sideways) takes at most about 45% of the room, its cells wrapping
+     * (never narrower than its longest word, up to 60% of the room), and every other column keeps its natural
+     * width. So there is always room left for the scrolling columns.
+     */
+    static int[] tableWidths(int[] natural, int[] word, int room) {
+        int n = natural.length;
+        int[] w = natural.clone();
+        int total = 0;
+        for (int x : natural) total += x;
+        if (total <= room) {
+            if (n > 0) for (int c = 0; c < n; c++) w[c] += (room - total) / n;     // fill the card
+            return w;
+        }
+        if (n > 1) {
+            int cap = room * 45 / 100;
+            if (natural[0] > cap) w[0] = Math.min(natural[0], Math.max(cap, Math.min(word[0], room * 60 / 100)));
+        }
+        return w;
+    }
+
     /** Stars for a result: 3 all right, 2 at least half, 1 otherwise; 0 when there was nothing to answer. */
     static int stars(int right, int of) {
         if (of <= 0 || right < 0) return 0;

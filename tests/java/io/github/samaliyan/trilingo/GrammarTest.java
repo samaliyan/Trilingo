@@ -239,6 +239,10 @@ public final class GrammarTest {
         return b.toString();
     }
 
+    private static long REVIEW1(long day) {
+        return GrammarProgress.REVIEW_DAYS[0] * day;
+    }
+
     /** 1.27: lessons as cards (nothing lost), marked key parts, Latin examples in Persian text, progress. */
     static void cardsAndProgress(Grammar g) throws IOException {
         // ---------------------------------------------------------------- nothing of any lesson is lost on the cards
@@ -295,10 +299,20 @@ public final class GrammarTest {
                     eq(p, b.toString(), l.id + ": Latin pieces keep all characters");
                 }
             }
-            // highlights are inside their sentence; sentences have no marks left
+            // highlights are inside their sentence; sentences and table cells have no marks left
+            for (String[] ex : l.examples) for (String x : ex) ok(!x.contains("*"), l.id + ": no * left in examples: " + x);
+            eq(l.table.size(), l.markedTable.size(), l.id + ": a marked copy of each table row");
+            for (int r = 0; r < l.table.size(); r++) {
+                eq(l.table.get(r).length, l.markedTable.get(r).length, l.id + ": marked row has the same cells");
+                for (int c = 0; c < l.table.get(r).length; c++) {
+                    String cell = l.table.get(r)[c];
+                    ok(!cell.contains("*"), l.id + ": no * left in the table: " + cell);
+                    eq(cell, Grammar.stripMarks(l.markedTable.get(r)[c]), l.id + ": marked cell is the cell");
+                    for (int[] h : Grammar.marks(l.markedTable.get(r)[c])) ok(h[0] >= 0 && h[1] <= cell.length() && h[0] < h[1], l.id + ": table highlight inside the cell");
+                }
+            }
             for (int i = 0; i < l.examples.size(); i++) {
                 String s = l.examples.get(i)[0];
-                ok(!s.contains("*") && !l.examples.get(i)[1].contains("*") && !l.examples.get(i)[2].contains("*"), l.id + ": no * left in examples");
                 for (int[] h : Grammar.highlights(l, i)) ok(h[0] >= 0 && h[1] <= s.length() && h[0] < h[1], l.id + ": highlight inside the sentence");
                 eq(s, Grammar.stripMarks(l.marked.get(i)), l.id + ": marked sentence is the sentence");
             }
@@ -369,6 +383,37 @@ public final class GrammarTest {
         eq(0, LessonCards.stars(-1, 0), "no result: no stars");
         eq("★★☆", LessonCards.starText(2), "star text");
 
+        // ---------------------------------------------------------------- the same card after another explanation language
+        for (Grammar.Lesson l : g.all()) {
+            List<LessonCards.Card> fa = LessonCards.plan(l, Lang.FA, 3), en = LessonCards.plan(l, Lang.EN, 3);
+            for (int i = 0; i < fa.size(); i++) {
+                int j = LessonCards.map(fa, i, en);
+                LessonCards.Card a = fa.get(i), b = en.get(j);
+                eq(a.type, b.type, l.id + ": same kind of card after the language change (" + i + ")");
+                if (a.type == LessonCards.QUESTION) eq(a.items, b.items, l.id + ": the same question");
+                if (a.type == LessonCards.EXAMPLES) ok(b.items.contains(a.items.get(0)), l.id + ": the same examples");
+                eq(i, LessonCards.map(fa, i, fa), l.id + ": the same plan: the same card");
+            }
+        }
+        // ---------------------------------------------------------------- table column widths
+        int[] tw = LessonCards.tableWidths(new int[]{340, 80, 80}, new int[]{100, 60, 60}, 300);
+        eq(135, tw[0], "wide first column: capped at 45% of the room");
+        ok(tw[1] == 80 && tw[2] == 80, "the scrolling columns keep their natural width");
+        tw = LessonCards.tableWidths(new int[]{340, 80}, new int[]{250, 60}, 300);
+        eq(180, tw[0], "a long word: wider, but at most 60% of the room");
+        tw = LessonCards.tableWidths(new int[]{100, 80}, new int[]{50, 50}, 300);
+        ok(tw[0] == 160 && tw[1] == 140, "a table that fits fills the room: " + tw[0] + "," + tw[1]);
+        tw = LessonCards.tableWidths(new int[]{120, 200, 200}, new int[]{60, 60, 60}, 300);
+        ok(tw[0] == 120 && tw[1] == 200 && tw[2] == 200, "a narrow first column stays as it is");
+        tw = LessonCards.tableWidths(new int[]{400}, new int[]{100}, 300);
+        eq(400, tw[0], "a single column is not cut");
+        for (int room : new int[]{240, 300, 360, 500})
+            for (int w0 : new int[]{50, 200, 340, 600}) {
+                int[] x = LessonCards.tableWidths(new int[]{w0, 90, 120}, new int[]{Math.min(w0, 150), 50, 50}, room);
+                ok(x[0] <= room * 60 / 100 || x[0] + x[1] + x[2] <= room + 3, "room left for the other columns: " + w0 + " in " + room);
+                ok(x[1] >= 90 && x[2] >= 120, "other columns at least their natural width");
+            }
+
         // ---------------------------------------------------------------- progress
         java.nio.file.Path dir = java.nio.file.Files.createTempDirectory("grammar");
         File f = new File(dir.toFile(), "grammar.json");
@@ -410,9 +455,45 @@ public final class GrammarTest {
         p.suggest("de-perfekt", t0 + 1);
         eq("de-perfekt", p.suggestion(t0 + day), "suggested lesson");
         eq(2, p.suggestCount, "suggested twice");
+        p.suggest("de-perfekt", "de|RULE|3|abc", t0 + 2);
+        p.suggest("de-perfekt", "de|RULE|3|abc", t0 + 3);
+        eq(3, p.suggestCount, "the same mistake checked again counts once");
+        p.suggest("de-perfekt", "de|RULE|9|abc", t0 + 4);
+        eq(4, p.suggestCount, "another mistake counts");
+        eq(4, new GrammarProgress(f).suggestCount, "count kept in the file");
+        GrammarProgress kf = new GrammarProgress(f);
+        kf.suggest("de-perfekt", "de|RULE|3|abc", t0 + 5);
+        eq(4, kf.suggestCount, "counted mistakes kept in the file");
+        kf.suggest("en-articles", "en|R|0|x", t0 + 6);
+        eq(1, kf.suggestCount, "another lesson: counting starts again");
+        p.suggest("de-perfekt", t0 + 4);
         eq(null, p.suggestion(t0 + 20 * day), "an old suggestion is not shown");
         p.opened("de-perfekt", t0 + 2);
         eq(null, p.suggestion(t0 + 3), "opening the lesson clears the suggestion");
+        // the questions' seed comes back with the place, and is gone once finished
+        String sid = de.get(6).id;
+        p.at(sid, 2, 7, "1-", 1234567890123456789L);
+        eq(1234567890123456789L, new GrammarProgress(f).get(sid).seed, "question seed kept in the file (exactly)");
+        p.at(sid, 3, 7, "10");
+        eq(1234567890123456789L, p.get(sid).seed, "seed kept when moving on");
+        // a done lesson gone through again is not "in progress" and not the lesson to continue
+        p.finish(sid, 1, 2, t0);
+        eq(0L, p.get(sid).seed, "finished: no seed");
+        p.opened(sid, t0 + 50 * day);
+        p.at(sid, 2, 7, "--", 5);
+        ok(p.get(sid).midway() && !p.get(sid).inProgress(), "done, gone through again: midway, not in progress");
+        ok(!sid.equals(p.continueId(de)), "a done lesson is not the one to continue");
+        // a review without questions scores nothing and does not move the review on
+        String rid = de.get(7).id;
+        p.finish(rid, 2, 2, t0);
+        int stage = p.get(rid).stage;
+        p.finish(rid, 0, 0, t0 + day);
+        eq(stage, p.get(rid).stage, "a review without questions: the stage stays");
+        eq(3, p.stars(rid), "a review without questions: the stars stay");
+        ok(p.due(rid, t0 + day + REVIEW1(day)), "it comes back again");
+        GrammarProgress none = new GrammarProgress(null);
+        none.finish(rid, 0, 0, t0);
+        eq(0, none.stars(rid), "done without questions: no stars");
         // read back from the file
         GrammarProgress q = new GrammarProgress(f);
         ok(q.done(id) && q.done(de.get(0).id), "kept in the file");

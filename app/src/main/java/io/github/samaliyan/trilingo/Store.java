@@ -173,14 +173,13 @@ final class Store {
         p.edit().putInt(K_SORT, s).apply();
     }
 
-    /** Grammar lessons opened (their ids), for "the next lesson" in Learn. */
+    /**
+     * Grammar lessons opened before 1.27 (their ids). Only read now: since 1.27 the lessons' progress is in
+     * {@link GrammarProgress}, and this list is what the one-time migration counts as done (nothing is added
+     * to it any more, so a lost progress file does not turn every lesson opened since into a done one).
+     */
     java.util.Set<String> readLessons() {
         return new java.util.HashSet<>(p.getStringSet("readLessons", new java.util.HashSet<>()));
-    }
-
-    void markLessonRead(String id) {
-        java.util.Set<String> s = readLessons();
-        if (s.add(id)) p.edit().putStringSet("readLessons", s).apply();
     }
 
     /** Daily reminder for the lesson: minutes after midnight, or -1 (off). */
