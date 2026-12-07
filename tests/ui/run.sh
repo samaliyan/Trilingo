@@ -395,6 +395,8 @@ sleep 1.5
 shot 03p6_whole_lesson 1
 expect "whole lesson: explanation" "^When the verb does not split:$"
 scroll_to "example on the whole page" "^Ich sehe jeden Abend fern\\.$"
+# 1.30: the whole lesson is much longer now (more paragraphs, 10 examples): long swipes to its end first
+for i in $(seq 1 14); do [ -n "$(nfind "Practice this lesson")" ] && break; adb shell input swipe 540 1400 540 400 250; sleep 0.4; done
 scroll_to "Practice this lesson"
 tap "Practice this lesson"
 wait_for "lesson practice" "^Question 1$" 10
