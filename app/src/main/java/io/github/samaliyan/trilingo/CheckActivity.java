@@ -68,7 +68,10 @@ public final class CheckActivity extends Activity {
         text.setTextSize(17 * ui.scale);
         text.setMinLines(3);
         text.setGravity(Gravity.TOP | Gravity.START);
-        text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        // no keyboard autocorrect: it would change the sentence to be checked (often into another language:
+        // "Ich habe gestern" → "Inch have heater") and hide the learner's own mistakes
+        text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         text.setBackground(ui.outline(ui.surface, ui.line, 16));
         text.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         Ui.bidi(text);

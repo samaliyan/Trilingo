@@ -3,6 +3,7 @@
 ## 1.26 — 2026-12-07
 
 - **Back goes home**: with a word on screen, Back returns to the home screen (the word stays in Recent) instead of closing the app; with nothing typed it closes the app as before. A word sent from another app (Share, the text menu) still returns to that app.
+- **Check a sentence**: the keyboard no longer autocorrects the sentence you want checked (it turned "Ich habe gestern" into "Inch have heater" and hid your own mistakes).
 
 ## 1.25 — 2026-12-07
 
