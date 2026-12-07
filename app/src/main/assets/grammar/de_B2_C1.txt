@@ -6,28 +6,84 @@ cat: conditionals
 title.fa: شرطی گذشته (Konjunktiv II گذشته): hätte gemacht، wäre gegangen
 title.en: Past unreal conditions: hätte gemacht, wäre gegangen
 title.de: Konjunktiv II der Vergangenheit
-keys: Konjunktiv II Vergangenheit, third conditional, شرطی نوع سوم, hätte gemacht, wäre gegangen, regret, پشیمانی, hätte machen sollen
-see: de-konjunktiv2, de-perfekt
+keys: Konjunktiv II Vergangenheit, third conditional, شرطی نوع سوم, hätte gemacht, wäre gegangen, regret, پشیمانی, hätte machen sollen, hätte gewusst, wenn ich doch nur, Konjunktiv Plusquamperfekt, if I had known, if only, اگر می‌دانستم, کاش
+see: de-konjunktiv2, de-perfekt, de-als-ob
 --- fa
 برای چیزی که در گذشته اتفاق نیفتاد (پشیمانی، خیال درباره‌ی گذشته): hätte یا wäre + Partizip II. انتخاب hätte/wäre همان قانون Perfekt است.
 
 • Wenn ich das gewusst hätte, wäre ich gekommen (اگر این را می‌دانستم، می‌آمدم).
 • Ich hätte früher anfangen sollen (باید زودتر شروع می‌کردم). با فعل مُدال، دو مصدر پشت هم در آخر جمله می‌آیند.
 • Fast wäre ich zu spät gekommen (نزدیک بود دیر برسم).
+
+ساختن: hätte یا wäre در جایگاه فعل صرف‌شده می‌آید و Partizip II به آخر جمله می‌رود. صرف: ich hätte، du hättest، er hätte، wir hätten، ihr hättet، sie hätten؛ ich wäre، du wärst، er wäre، wir wären، ihr wärt، sie wären.
+
+• هر دو بخش جمله‌ی شرطی در Konjunktiv II گذشته‌اند: Wenn ich mehr Zeit gehabt hätte, hätte ich dir geholfen.
+• شرط بدون wenn: فعل صرف‌شده اول جمله می‌آید: Hätte ich das gewusst, wäre ich gekommen.
+• آرزو درباره‌ی گذشته (کاش …) با doch یا nur: Wenn ich doch nur früher aufgestanden wäre!
+• شرط در گذشته و نتیجه در حال: Wenn ich damals Deutsch gelernt hätte, wäre ich jetzt nicht so unsicher.
+
+در جمله‌ی وابسته با فعل مُدال، hätte قبل از دو مصدر می‌آید، نه در آخر جمله: Er sagt, dass er früher hätte anfangen sollen.
+
+اشتباه رایج: در فارسی «اگر می‌دانستم» هم برای حال به کار می‌رود هم برای گذشته، برای همین خیلی‌ها برای گذشته هم Konjunktiv II حال را می‌گذارند: Wenn ich das wüsste, wäre ich gekommen → Wenn ich das gewusst hätte, wäre ich gekommen.
+
+اشتباه رایج: فعل کمکی غلط. فعل‌های حرکت و تغییر حالت، مثل Perfekt، با wäre می‌آیند: Ich hätte gekommen → Ich wäre gekommen.
+
+اشتباه رایج: با فعل مُدال، Partizip II مُدال را می‌گذارند؛ درستش دو مصدر است: Ich hätte das machen gemusst → Ich hätte das machen müssen.
+
+نکته: Konjunktiv II فقط یک شکل گذشته دارد (wäre gekommen) و فرق Präteritum، Perfekt و Plusquamperfekt در آن نیست. در گفتار گاهی würde … haben هم شنیده می‌شود، ولی شکل معمول hätte/wäre است.
 --- en
 For things that did not happen in the past (regrets, imagined past): hätte or wäre + past participle (same choice as in the Perfekt).
 
 • Wenn ich das gewusst hätte, wäre ich gekommen (If I had known, I would have come).
 • Ich hätte früher anfangen sollen (I should have started earlier) – with a modal, two infinitives at the end.
 • Fast wäre ich zu spät gekommen (I almost came too late).
+
+Form: hätte or wäre takes the place of the finite verb and the participle goes to the end. hätte: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten; wäre: ich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wären.
+
+• Both halves of the condition are in the past Konjunktiv II: Wenn ich mehr Zeit gehabt hätte, hätte ich dir geholfen.
+• Without wenn, the verb comes first: Hätte ich das gewusst, wäre ich gekommen.
+• Wishes about the past (if only …) with doch or nur: Wenn ich doch nur früher aufgestanden wäre!
+• Past condition, present result: Wenn ich damals Deutsch gelernt hätte, wäre ich jetzt nicht so unsicher.
+
+In a subordinate clause with a modal, hätte comes before the two infinitives, not at the very end: Er sagt, dass er früher hätte anfangen sollen.
+
+Common mistake: in Persian the same form often means "if I knew" and "if I had known", so learners use the present Konjunktiv II for the past: Wenn ich das wüsste, wäre ich gekommen → Wenn ich das gewusst hätte, wäre ich gekommen.
+
+Common mistake: the wrong auxiliary. Verbs of movement and change take wäre, as in the Perfekt: Ich hätte gekommen → Ich wäre gekommen.
+
+Common mistake: using the participle of the modal instead of two infinitives: Ich hätte das machen gemusst → Ich hätte das machen müssen.
+
+Note: Konjunktiv II has only one past form (wäre gekommen); there is no difference between Präteritum, Perfekt and Plusquamperfekt. In speech you may hear würde … haben, but hätte/wäre is the normal form.
 --- de
 Konjunktiv II Vergangenheit: hätte/wäre + Partizip II. Mit Modalverb: hätte + Infinitiv + Modalverb im Infinitiv (hätte kommen sollen).
+
+Bildung: hätte/wäre steht an der Stelle des finiten Verbs, das Partizip II am Satzende (ich hätte, du hättest, wir hätten; ich wäre, du wärst, wir wären).
+
+• Bedingung und Folge stehen beide im Konjunktiv II der Vergangenheit: Wenn ich mehr Zeit gehabt hätte, hätte ich dir geholfen.
+• Ohne wenn steht das Verb am Satzanfang: Hätte ich das gewusst, wäre ich gekommen.
+• Irreale Wünsche mit doch / nur: Wenn ich doch nur früher aufgestanden wäre!
+• Gemischt: Bedingung in der Vergangenheit, Folge in der Gegenwart: Wenn ich damals Deutsch gelernt hätte, wäre ich jetzt nicht so unsicher.
+
+Im Nebensatz mit Modalverb steht hätte vor den beiden Infinitiven: Er sagt, dass er früher hätte anfangen sollen.
+
+Typischer Fehler: Im Persischen gibt es für „wenn ich wüsste“ und „wenn ich gewusst hätte“ oft dieselbe Form, deshalb wird der Konjunktiv II der Gegenwart auch für die Vergangenheit benutzt: Wenn ich das wüsste, wäre ich gekommen → Wenn ich das gewusst hätte, wäre ich gekommen.
+
+Typischer Fehler: falsches Hilfsverb. Verben der Bewegung und Zustandsveränderung bilden die Form mit wäre: Ich hätte gekommen → Ich wäre gekommen.
+
+Typischer Fehler: Partizip des Modalverbs statt Ersatzinfinitiv: Ich hätte das machen gemusst → Ich hätte das machen müssen.
+
+Hinweis: Der Konjunktiv II hat nur eine Vergangenheitsform (wäre gekommen). Umgangssprachlich hört man auch würde … haben, üblich ist aber hätte/wäre.
 --- examples
 Wenn du *angerufen hättest*, *hätte* ich dich *abgeholt*. | اگر زنگ زده بودی، دنبالت می‌آمدم. | If you had called, I would have picked you up.
 Ich *hätte* das nicht *sagen sollen*. | نباید این را می‌گفتم. | I shouldn't have said that.
 Ohne deine Hilfe *hätte* ich es nicht *geschafft*. | بدون کمک تو موفق نمی‌شدم. | Without your help I wouldn't have managed.
 *Wären* wir früher *losgefahren*, *hätten* wir den Zug erreicht. | اگر زودتر راه افتاده بودیم، به قطار می‌رسیدیم. | If we had left earlier, we would have caught the train.
 Fast *hätte* ich es *vergessen*. | نزدیک بود فراموش کنم. | I almost forgot.
+*Hätte* ich das gewusst, *wäre* ich *gekommen*. | اگر این را می‌دانستم، می‌آمدم. | Had I known that, I would have come.
+Wenn ich doch nur früher *aufgestanden wäre*! | کاش زودتر بیدار شده بودم! | If only I had got up earlier!
+Du *hättest* mir das früher *sagen können*. | می‌توانستی زودتر این را به من بگویی. | You could have told me that earlier.
+Wenn ich damals Deutsch *gelernt hätte*, *wäre* ich jetzt nicht so unsicher. | اگر آن موقع آلمانی یاد گرفته بودم، الان این‌قدر نامطمئن نبودم. | If I had learned German back then, I wouldn't be so unsure now.
+Ich *wäre* fast *eingeschlafen*. | نزدیک بود خوابم ببرد. | I almost fell asleep.
 
 === de-konjunktiv1
 level: B2
@@ -35,8 +91,8 @@ cat: verbs
 title.fa: نقل قول غیرمستقیم (Konjunktiv I): er sagt, er sei krank
 title.en: Reported speech (Konjunktiv I): er sagt, er sei krank
 title.de: Indirekte Rede: Konjunktiv I
-keys: Konjunktiv I, indirekte Rede, reported speech, نقل قول, سی, sei, habe, werde, Nachrichten, اخبار
-words: sei, seien, habe, werde, könne, müsse
+keys: Konjunktiv I, indirekte Rede, reported speech, نقل قول, سی, sei, habe, werde, Nachrichten, اخبار, indirekte Frage, Redewiedergabe, er solle, ob er Zeit habe, man habe, reported question, سؤال غیرمستقیم
+words: sei, seien, habe, werde, könne, müsse, solle, möge
 see: de-konjunktiv2, de-indirect-questions
 --- fa
 در اخبار و متن‌های رسمی، حرف دیگران را با Konjunktiv I نقل می‌کنند تا معلوم باشد این حرف خودِ نویسنده نیست: Der Minister sagte, er sei zufrieden.
@@ -48,6 +104,21 @@ see: de-konjunktiv2, de-indirect-questions
 • اگر شکل Konjunktiv I با زمان حال یکی شود (بیشتر در جمع: sie haben)، به جای آن Konjunktiv II می‌آید: Sie sagten, sie hätten keine Zeit.
 
 در گفتار معمولی به جای این ساختار، زمان حال یا Konjunktiv II یا dass می‌گویند.
+
+صرف کامل برای مرور: ich komme، du kommest، er komme، wir kommen، ihr kommet، sie kommen. فقط شکل سوم‌شخص مفرد (و شکل‌های کم‌کاربرد du و ihr) با زمان حال فرق دارد؛ برای همین در عمل بیشتر er/sie/es می‌بینی.
+
+• سؤال غیرمستقیم با ob یا کلمه‌ی پرسشی: Sie fragte, ob er Zeit habe. / Er wollte wissen, wann der Zug komme.
+• امر یا خواهش غیرمستقیم با sollen (در متن رسمی گاهی mögen): Er sagte, ich solle warten.
+• dass اختیاری است؛ با dass فعل به آخر می‌رود: Er sagt, er sei krank = Er sagt, dass er krank sei.
+• ضمیرها و قیدهای زمان از دید گزارشگر عوض می‌شوند: Ich komme morgen → Er sagte, er komme am nächsten Tag.
+
+اشتباه رایج: در فارسی نقل قول را اغلب با همان ضمیر اصلی می‌گویند («گفت من خسته‌ام»)، برای همین ضمیر را عوض نمی‌کنند: Sie sagte, ich bin müde → Sie sagte, sie sei müde.
+
+اشتباه رایج: شکل ساختگی seie به جای sei: Er sagt, er seie krank → Er sagt, er sei krank.
+
+اشتباه رایج: در جمع شکلی را می‌گذارند که با زمان حال یکی است؛ در نوشتار رسمی Konjunktiv II لازم است: Sie sagten, sie haben keine Zeit → Sie sagten, sie hätten keine Zeit.
+
+نکته: Konjunktiv I خودش نمی‌گوید که حرف دروغ است؛ فقط نشان می‌دهد که از کس دیگری نقل شده. در گزارش طولانی، جمله‌های بعدی هم بدون sagen در Konjunktiv I می‌مانند: Der Minister sprach von Erfolgen. Man habe viel erreicht.
 --- en
 News and formal texts report other people's words in the Konjunktiv I, which shows that the writer is only reporting: Der Minister sagte, er sei zufrieden.
 
@@ -58,14 +129,49 @@ Form: infinitive stem + ending; mainly used in the third person singular: er kom
 • where Konjunktiv I looks like the present (mostly plural), use Konjunktiv II: Sie sagten, sie hätten keine Zeit.
 
 In everyday speech people use the indicative or Konjunktiv II instead.
+
+Full forms for review: ich komme, du kommest, er komme, wir kommen, ihr kommet, sie kommen. Only the third person singular (and the rare du/ihr forms) differs from the present, so in practice you mostly see er/sie/es forms.
+
+• Reported questions with ob or a question word: Sie fragte, ob er Zeit habe. / Er wollte wissen, wann der Zug komme.
+• Reported commands with sollen (formally also mögen): Er sagte, ich solle warten.
+• dass is optional; with dass the verb goes to the end: Er sagt, er sei krank = Er sagt, dass er krank sei.
+• Pronouns and time words change to the reporter's point of view: Ich komme morgen → Er sagte, er komme am nächsten Tag.
+
+Common mistake: Persian often keeps the original person in reported speech ("she said I am tired"), so learners don't change the pronoun: Sie sagte, ich bin müde → Sie sagte, sie sei müde.
+
+Common mistake: the invented form seie: Er sagt, er seie krank → Er sagt, er sei krank.
+
+Common mistake: plural forms that look exactly like the present; formal writing needs Konjunktiv II: Sie sagten, sie haben keine Zeit → Sie sagten, sie hätten keine Zeit.
+
+Note: Konjunktiv I does not say the statement is false; it only marks it as someone else's words. In a longer report the following sentences stay in Konjunktiv I even without sagen: Der Minister sprach von Erfolgen. Man habe viel erreicht.
 --- de
 Indirekte Rede in Medien und formellen Texten: Konjunktiv I (er sei, er habe, er komme). Vergangenheit: habe/sei + Partizip II; Zukunft: werde + Infinitiv. Ist Konjunktiv I gleich dem Indikativ, nimmt man Konjunktiv II.
+
+Formen: ich komme, du kommest, er komme, wir kommen, ihr kommet, sie kommen. Eindeutig vom Indikativ unterscheidbar ist vor allem die 3. Person Singular.
+
+• Indirekte Fragen mit ob oder Fragewort: Sie fragte, ob er Zeit habe. / Er wollte wissen, wann der Zug komme.
+• Indirekte Aufforderungen mit sollen (gehoben auch mögen): Er sagte, ich solle warten.
+• dass ist fakultativ; mit dass steht das Verb am Ende: Er sagt, dass er krank sei.
+• Pronomen und Zeitangaben werden angepasst: Ich komme morgen → Er sagte, er komme am nächsten Tag.
+
+Typischer Fehler: Das Pronomen wird nicht angepasst, weil das Persische oft die Perspektive des Sprechers beibehält: Sie sagte, ich bin müde → Sie sagte, sie sei müde.
+
+Typischer Fehler: die falsche Form seie: Er sagt, er seie krank → Er sagt, er sei krank.
+
+Typischer Fehler: Konjunktiv I im Plural, obwohl er dem Indikativ gleicht: Sie sagten, sie haben keine Zeit → Sie sagten, sie hätten keine Zeit.
+
+Hinweis: Der Konjunktiv I bewertet nicht, er kennzeichnet nur fremde Rede. In längeren Berichten bleibt er auch ohne Redeeinleitung: Der Minister sprach von Erfolgen. Man habe viel erreicht.
 --- examples
 Der Sprecher sagte, die Lage *sei* unter Kontrolle. | سخنگو گفت اوضاع تحت کنترل است. | The spokesman said the situation was under control.
 Sie behauptet, sie *habe* nichts *gewusst*. | ادعا می‌کند چیزی نمی‌دانسته است. | She claims she knew nothing.
 Er erklärte, er *werde* *zurücktreten*. | او اعلام کرد که استعفا خواهد داد. | He announced he would resign.
 Laut Polizei *sei* niemand *verletzt worden*. | به گفته‌ی پلیس کسی زخمی نشده است. | According to the police, nobody was injured.
 Die Kunden sagten, sie *hätten* zu lange *gewartet*. | مشتری‌ها گفتند خیلی منتظر مانده‌اند. | The customers said they had waited too long.
+Sie fragte, *ob* ich Zeit *habe*. | پرسید که آیا وقت دارم. | She asked whether I had time.
+Er sagte, ich *solle* draußen *warten*. | گفت بیرون منتظر بمانم. | He told me to wait outside.
+Die Firma teilte mit, man *habe* den Fehler bereits *behoben*. | شرکت اعلام کرد که خطا را رفع کرده‌اند. | The company announced that the error had already been fixed.
+Der Zeuge gab an, er *sei* zu Hause *gewesen*. | شاهد اظهار کرد که در خانه بوده است. | The witness stated that he had been at home.
+Sie meinte, das *könne* jedem *passieren*. | گفت این ممکن است برای هر کسی پیش بیاید. | She said that could happen to anyone.
 
 === de-passive-advanced
 level: B2
@@ -73,7 +179,7 @@ cat: passive
 title.fa: مجهول پیشرفته: مجهول حالتی (ist geöffnet) و مجهول بدون فاعل
 title.en: More passive: state passive (ist geöffnet) and impersonal passive
 title.de: Zustandspassiv und unpersönliches Passiv
-keys: Zustandspassiv, state passive, sein Passiv, ist geschlossen, unpersönliches Passiv, es wird getanzt, Passiv mit Modalverb Perfekt
+keys: Zustandspassiv, state passive, sein Passiv, ist geschlossen, unpersönliches Passiv, es wird getanzt, Passiv mit Modalverb Perfekt, Vorgangspassiv, worden, geworden, von, durch, Passiv Perfekt, ist repariert worden, مجهول حالتی, مجهول فرایندی
 see: de-passive, de-passive-alternatives
 --- fa
 • مجهول فرایندی (werden): خود عمل: Die Tür wird geöffnet (در دارد باز می‌شود).
@@ -81,20 +187,79 @@ see: de-passive, de-passive-alternatives
 
 مجهول بدون فاعل: با فعل‌هایی که مفعول Akkusativ ندارند هم می‌شود مجهول ساخت. اگر جای اول خالی باشد، es می‌آید: Es wird hier viel gearbeitet / Hier wird viel gearbeitet. با فعل‌های Dativ، مفعول Dativ می‌ماند: Mir wurde geholfen.
 
-مجهول با مُدال در Perfekt: Das hätte gemacht werden müssen. (معمولاً در نوشتار)
+مجهول با مُدال در گذشته: Das hat gemacht werden müssen (Perfekt)؛ Das hätte gemacht werden müssen (Konjunktiv II، یعنی باید انجام می‌شد). (معمولاً در نوشتار)
+
+زمان‌های مجهول حالتی: حال Die Tür ist geöffnet، گذشته Die Tür war geöffnet. Perfekt آن (ist geöffnet gewesen) کم به کار می‌رود.
+
+• مجهول فرایندی در Perfekt با worden (نه geworden): Die Tür ist geöffnet worden.
+• کننده‌ی کار با von (شخص) یا durch (وسیله، علت): Das Haus wurde durch ein Feuer zerstört.
+• با فعل مُدال: Das muss repariert werden؛ گذشته: Das musste repariert werden.
+
+ist + Partizip II می‌تواند Perfekt معلوم هم باشد: Er ist gefahren (خودش رانندگی کرد). در مجهول حالتی، کسی روی فاعل کاری کرده است: Das Auto ist repariert (ماشین تعمیرشده است).
+
+اشتباه رایج: در فارسی «باز شد» و «باز است» نزدیک‌اند، برای همین werden و sein را قاطی می‌کنند. برای حالت، sein لازم است: Das Museum wird heute geöffnet (یعنی امروز افتتاح می‌شود) → Das Museum ist heute geöffnet (امروز باز است).
+
+اشتباه رایج: geworden به جای worden در مجهول Perfekt: Der Brief ist geschrieben geworden → Der Brief ist geschrieben worden.
+
+اشتباه رایج: مفعول Dativ را مثل انگلیسی (I was helped) فاعل می‌کنند: Ich wurde geholfen → Mir wurde geholfen.
+
+نکته: es فقط جایگاه اول را پر می‌کند؛ اگر چیز دیگری اول بیاید، es حذف می‌شود: Heute wird es gefeiert → Heute wird gefeiert.
+
+نکته: مجهول بدون فاعل گاهی دستوری قاطع است، مخصوصاً به بچه‌ها: Jetzt wird geschlafen! (حالا دیگر وقت خواب است!)
 --- en
 • Process passive (werden): the action: Die Tür wird geöffnet (the door is being opened).
 • State passive (sein + participle): the resulting state: Die Tür ist geöffnet (the door is open). Das Geschäft ist sonntags geschlossen.
 
 Impersonal passive: verbs without an accusative object can be passive too; if position 1 is empty, es fills it: Es wird hier viel gearbeitet / Hier wird viel gearbeitet. Dative objects stay dative: Mir wurde geholfen.
+
+Tenses of the state passive: Die Tür ist geöffnet (present), Die Tür war geöffnet (past). Its Perfekt (ist geöffnet gewesen) is rare.
+
+• The process passive in the Perfekt uses worden (not geworden): Die Tür ist geöffnet worden.
+• The agent: von for people, durch for means or causes: Das Haus wurde durch ein Feuer zerstört.
+• With modals: Das muss repariert werden; past: Das musste repariert werden. Perfekt: Das hat gemacht werden müssen; Konjunktiv II: Das hätte gemacht werden müssen (it should have been done), mostly in writing.
+
+ist + participle can also be an active Perfekt: Er ist gefahren (he drove). In the state passive someone has done something to the subject: Das Auto ist repariert (the car is repaired).
+
+Common mistake: in Persian "it was opened" and "it is open" are close, so werden and sein get mixed up. A state needs sein: Das Museum wird heute geöffnet (= it opens for the first time today) → Das Museum ist heute geöffnet (it is open today).
+
+Common mistake: geworden instead of worden: Der Brief ist geschrieben geworden → Der Brief ist geschrieben worden.
+
+Common mistake: making the dative object the subject, as in English "I was helped": Ich wurde geholfen → Mir wurde geholfen.
+
+Note: es only fills position 1; if something else comes first, es disappears: Heute wird es gefeiert → Heute wird gefeiert.
+
+Note: the impersonal passive can be a firm command, especially to children: Jetzt wird geschlafen! (Time to sleep now!)
 --- de
 Vorgangspassiv (werden + P II) beschreibt den Prozess, Zustandspassiv (sein + P II) das Resultat. Unpersönliches Passiv ohne Subjekt (Hier wird getanzt; Es wird gefeiert). Dativobjekte bleiben im Dativ (Mir wurde geholfen).
+
+Zustandspassiv: Präsens ist geöffnet, Präteritum war geöffnet; das Perfekt (ist geöffnet gewesen) ist selten.
+
+• Vorgangspassiv im Perfekt mit worden (nicht geworden): Die Tür ist geöffnet worden.
+• Agens: von (Person), durch (Mittel, Ursache): Das Haus wurde durch ein Feuer zerstört.
+• Mit Modalverb: Das muss repariert werden; Vergangenheit: Das musste repariert werden; Perfekt: Das hat gemacht werden müssen; Konjunktiv II: Das hätte gemacht werden müssen.
+
+ist + Partizip II kann auch Perfekt Aktiv sein (Er ist gefahren). Beim Zustandspassiv wurde mit dem Subjekt etwas gemacht (Das Auto ist repariert).
+
+Typischer Fehler: werden und sein verwechselt, weil das Persische Vorgang und Zustand ähnlich ausdrückt: Das Museum wird heute geöffnet (= eröffnet) → Das Museum ist heute geöffnet.
+
+Typischer Fehler: geworden statt worden: Der Brief ist geschrieben geworden → Der Brief ist geschrieben worden.
+
+Typischer Fehler: Dativobjekt als Subjekt wie im Englischen: Ich wurde geholfen → Mir wurde geholfen.
+
+Hinweis: es steht nur auf Position 1: Heute wird es gefeiert → Heute wird gefeiert.
+
+Hinweis: Das unpersönliche Passiv kann auch eine energische Aufforderung sein: Jetzt wird geschlafen!
 --- examples
 Das Restaurant *ist* montags *geschlossen*. | رستوران دوشنبه‌ها تعطیل است. | The restaurant is closed on Mondays.
 Der Tisch *ist* schon *gedeckt*. | میز چیده شده است. | The table is already laid.
 Bei uns *wird* viel *gelacht*. | پیش ما زیاد خندیده می‌شود (زیاد می‌خندیم). | There's a lot of laughing at our place.
 Mir *wurde* nicht *gesagt*, dass der Kurs ausfällt. | به من نگفتند که کلاس تشکیل نمی‌شود. | I wasn't told that the course was cancelled.
 Am Wochenende *wird* nicht *gearbeitet*. | آخر هفته کار نمی‌شود. | There's no work at the weekend.
+Das Auto *ist* gestern *repariert worden*. | ماشین دیروز تعمیر شد. | The car was repaired yesterday.
+Die Brücke *wurde* 1997 *durch* ein Hochwasser *zerstört*. | پل در سال ۱۹۹۷ بر اثر سیل ویران شد. | The bridge was destroyed by a flood in 1997.
+Jetzt *wird* aber *geschlafen*! | حالا دیگر وقت خواب است! | Time to go to sleep now!
+Hier *darf* nicht *geraucht werden*. | اینجا نباید سیگار کشید. | Smoking is not allowed here.
+Als wir ankamen, *war* das Essen schon *vorbereitet*. | وقتی رسیدیم، غذا آماده بود. | When we arrived, the food was already prepared.
 
 === de-passive-alternatives
 level: B2
@@ -102,7 +267,8 @@ cat: passive
 title.fa: جایگزین‌های مجهول: man، sich lassen، ‎-bar، sein + zu
 title.en: Alternatives to the passive: man, sich lassen, -bar, sein + zu
 title.de: Passiversatzformen
-keys: Passiversatz, man, lässt sich, -bar, ist zu machen, sein zu, machbar, lesbar, alternatives passive, قابل
+keys: Passiversatz, man, lässt sich, -bar, ist zu machen, sein zu, machbar, lesbar, alternatives passive, قابل, bekommen Passiv, Rezipientenpassiv, erfolgen, -lich, -fähig, verständlich, einen, einem, sich lassen, قابل فهم
+words: lösbar, machbar, essbar, lesbar, trinkbar, verständlich
 see: de-passive, de-lassen, de-es-gibt-man
 --- fa
 آلمانی چند ساختار دارد که معنی مجهول دارند و اغلب طبیعی‌ترند:
@@ -111,20 +277,74 @@ see: de-passive, de-lassen, de-es-gibt-man
 • sich lassen + مصدر (قابل … بودن): Das Problem lässt sich lösen = Das Problem kann gelöst werden.
 • صفت با ‎-bar‎ (قابل …): lösbar، machbar، essbar، lesbar: Das Problem ist lösbar.
 • sein + zu + مصدر (باید / می‌شود): Die Rechnung ist bis Montag zu bezahlen (باید پرداخت شود). Das ist nicht zu verstehen (قابل فهم نیست).
+
+فرق معنی‌ها:
+
+• sich lassen و ‎-bar‎ همیشه «امکان» را می‌رسانند (می‌شود …).
+• sein + zu گاهی «امکان» است و گاهی «لزوم»؛ در قانون، فرم اداری و دستورالعمل معمولاً لزوم است.
+• صفت‌های ‎-lich‎ و ‎-fähig‎ هم گاهی همین معنی را دارند: verständlich (قابل فهم)، unvermeidlich (اجتناب‌ناپذیر)، transportfähig (قابل حمل).
+
+ساختارهای دیگر:
+
+• bekommen + Partizip II (مجهول با گیرنده، بیشتر در گفتار): Ich bekomme das Paket geschickt = Mir wird das Paket geschickt.
+• در متن رسمی، فعل‌هایی مثل erfolgen همراه یک اسم: Die Lieferung erfolgt morgen (= Es wird morgen geliefert).
+
+اشتباه رایج: ‎-bar‎ را مثل «ـپذیر» فارسی به هر فعلی می‌چسبانند. این پسوند فقط با فعل‌های متعدی و در کلمه‌های رایج درست است: Das Bett ist nicht schlafbar → In dem Bett kann man nicht schlafen.
+
+اشتباه رایج: در sein + zu با فعل جداشدنی، zu را بیرون از فعل می‌گذارند: Das Formular ist zu ausfüllen → Das Formular ist auszufüllen.
+
+اشتباه رایج: بعد از man با ضمیر er ادامه می‌دهند، چون در فارسی بعد از «آدم» می‌شود «او» گفت: Wenn man müde ist, sollte er schlafen → Wenn man müde ist, sollte man schlafen.
+
+نکته: man فقط فاعل است. در Akkusativ و Dativ جای آن einen و einem می‌آید: Das kann einem passieren (این ممکن است برای آدم پیش بیاید).
 --- en
 German has several structures with passive meaning that often sound more natural:
 • man + active verb: Man spricht hier Deutsch.
 • sich lassen + infinitive ("can be done"): Das Problem lässt sich lösen.
 • adjectives in -bar ("-able"): lösbar, machbar, essbar: Das Problem ist lösbar.
 • sein + zu + infinitive ("must / can be done"): Die Rechnung ist bis Montag zu bezahlen. Das ist nicht zu verstehen.
+
+Differences in meaning:
+• sich lassen and -bar always express possibility ("can be done").
+• sein + zu can mean possibility or necessity; in laws, forms and instructions it usually means necessity.
+• Adjectives in -lich and -fähig can have the same meaning: verständlich (understandable), unvermeidlich (unavoidable), transportfähig (transportable).
+
+More structures:
+• bekommen + participle (recipient passive, mainly spoken): Ich bekomme das Paket geschickt = Mir wird das Paket geschickt.
+• In formal texts, verbs like erfolgen with a noun: Die Lieferung erfolgt morgen (= it will be delivered tomorrow).
+
+Common mistake: adding -bar to any verb, like the Persian ending "-پذیر". It only works with transitive verbs and in established words: Das Bett ist nicht schlafbar → In dem Bett kann man nicht schlafen.
+
+Common mistake: with separable verbs, zu goes inside the verb: Das Formular ist zu ausfüllen → Das Formular ist auszufüllen.
+
+Common mistake: continuing man with er, as Persian can continue "one" with "he/she": Wenn man müde ist, sollte er schlafen → Wenn man müde ist, sollte man schlafen.
+
+Note: man is only a subject; its accusative is einen and its dative einem: Das kann einem passieren (that can happen to anyone).
 --- de
 Passiversatz: man; sich lassen + Infinitiv (Möglichkeit); Adjektive auf -bar (Möglichkeit); sein + zu + Infinitiv (Notwendigkeit oder Möglichkeit).
+
+• sich lassen und -bar drücken immer eine Möglichkeit aus; sein + zu kann Möglichkeit oder Notwendigkeit bedeuten (in Vorschriften meist Notwendigkeit).
+• Auch Adjektive auf -lich und -fähig: verständlich, unvermeidlich, transportfähig.
+• bekommen-Passiv (Rezipientenpassiv), vor allem mündlich: Ich bekomme das Paket geschickt.
+• Funktionsverben wie erfolgen: Die Lieferung erfolgt morgen.
+
+Typischer Fehler: -bar an beliebige Verben hängen: Das Bett ist nicht schlafbar → In dem Bett kann man nicht schlafen.
+
+Typischer Fehler: zu bei trennbaren Verben falsch platziert: Das Formular ist zu ausfüllen → Das Formular ist auszufüllen.
+
+Typischer Fehler: man mit er fortsetzen: Wenn man müde ist, sollte er schlafen → Wenn man müde ist, sollte man schlafen.
+
+Hinweis: man hat im Akkusativ und Dativ die Formen einen und einem: Das kann einem passieren.
 --- examples
 Das *lässt sich* leicht *reparieren*. | این به‌راحتی تعمیر می‌شود. | That can be repaired easily.
 Ist das Wasser *trinkbar*? | این آب قابل نوشیدن است؟ | Is the water drinkable?
 Der Antrag *ist* bis Ende Mai *einzureichen*. | درخواست باید تا آخر ماه مه تحویل داده شود. | The application must be submitted by the end of May.
 Seine Schrift *ist* kaum *zu lesen*. | دست‌خطش به‌سختی خوانده می‌شود. | His handwriting is barely legible.
 Wie schreibt *man* das? | این را چطور می‌نویسند؟ | How is that spelt?
+Das Paket *bekommst* du morgen *geliefert*. | بسته فردا به دستت می‌رسد. | You'll get the parcel delivered tomorrow.
+Die Anleitung ist leicht *verständlich*. | دستورالعمل به‌راحتی قابل فهم است. | The instructions are easy to understand.
+Die Lieferung *erfolgt* innerhalb von drei Tagen. | ارسال ظرف سه روز انجام می‌شود. | Delivery takes place within three days.
+Das Fenster *lässt sich* nicht *öffnen*. | پنجره باز نمی‌شود. | The window won't open.
+Diese Frage *ist* schwer *zu beantworten*. | جواب دادن به این سؤال سخت است. | This question is hard to answer.
 
 === de-concessive
 level: B2
@@ -132,9 +352,9 @@ cat: sentences
 title.fa: جمله‌های تقابلی: obwohl، trotzdem، trotz
 title.en: Contrast: obwohl, trotzdem, trotz
 title.de: Konzessive Sätze: obwohl, trotzdem, trotz
-keys: obwohl, trotzdem, trotz, dennoch, although, despite, nevertheless, با اینکه, با این حال, Konzessivsatz, auch wenn, selbst wenn
-words: obwohl, trotzdem, dennoch, obgleich
-see: de-weil-dass, de-prep-genitive, de-causal-connectors
+keys: obwohl, trotzdem, trotz, dennoch, although, despite, nevertheless, با اینکه, با این حال, Konzessivsatz, auch wenn, selbst wenn, obschon, ungeachtet, wenn auch, so sehr auch, however much, regardless of, هر قدر هم, هرچند
+words: obwohl, trotzdem, dennoch, obgleich, ungeachtet, obschon
+see: de-weil-dass, de-prep-genitive, de-causal-connectors, de-text-connectors
 --- fa
 سه راه برای گفتن یک معنی («با اینکه هوا بد بود، بیرون رفتیم»):
 • obwohl + جمله‌ی وابسته (فعل آخر): Obwohl das Wetter schlecht war, gingen wir raus.
@@ -142,6 +362,20 @@ see: de-weil-dass, de-prep-genitive, de-causal-connectors
 • trotz + Genitiv (+ اسم): Trotz des schlechten Wetters gingen wir raus.
 
 auch wenn / selbst wenn = حتی اگر: Ich komme, auch wenn es regnet.
+
+• obwohl و trotzdem یک معنی دارند، ولی جای فعل فرق دارد: بعد از obwohl فعل به آخر می‌رود؛ بعد از trotzdem در جایگاه ۱، فعل بلافاصله می‌آید.
+• trotzdem وسط جمله هم می‌آید: Wir gingen trotzdem raus.
+• شکل‌های رسمی‌تر: obgleich و obschon (= obwohl)، dennoch (= trotzdem)، ungeachtet + Genitiv (= trotz).
+• wenn … auch (هرچند که): Wenn er auch reich ist, glücklich ist er nicht.
+• so … auch (هر قدر هم که): So sehr ich mich auch bemühe, ich schaffe es nicht.
+
+اشتباه رایج: در فارسی بعد از «با اینکه» ترتیب جمله عوض نمی‌شود، برای همین فعل را بعد از obwohl به آخر نمی‌برند: Obwohl ich war müde, … → Obwohl ich müde war, …
+
+اشتباه رایج: trotzdem را مثل obwohl حرف ربط می‌گیرند: Trotzdem es regnet, gehe ich raus → Obwohl es regnet, gehe ich raus.
+
+اشتباه رایج: بعد از trotzdem در جایگاه ۱، فاعل را قبل از فعل می‌گذارند: Trotzdem wir gingen raus → Trotzdem gingen wir raus.
+
+نکته: وقتی جمله‌ی obwohl اول می‌آید، کل آن جایگاه ۱ است، پس جمله‌ی اصلی با فعل شروع می‌شود: Obwohl es regnet, gehe ich raus.
 --- en
 Three ways to say the same thing:
 • obwohl + subordinate clause (verb last): Obwohl das Wetter schlecht war, gingen wir raus.
@@ -149,19 +383,53 @@ Three ways to say the same thing:
 • trotz + genitive noun: Trotz des schlechten Wetters gingen wir raus.
 
 auch wenn / selbst wenn = even if.
+
+• obwohl and trotzdem mean the same, but the verb position differs: after obwohl the verb goes to the end; after trotzdem in position 1 the verb follows immediately.
+• trotzdem can also stand in the middle: Wir gingen trotzdem raus.
+• More formal: obgleich and obschon (= obwohl), dennoch (= trotzdem), ungeachtet + genitive (= trotz).
+• wenn … auch (even though): Wenn er auch reich ist, glücklich ist er nicht.
+• so … auch (however much): So sehr ich mich auch bemühe, ich schaffe es nicht.
+
+Common mistake: Persian word order doesn't change after "با اینکه", so learners don't move the verb to the end after obwohl: Obwohl ich war müde, … → Obwohl ich müde war, …
+
+Common mistake: using trotzdem as a conjunction like obwohl: Trotzdem es regnet, gehe ich raus → Obwohl es regnet, gehe ich raus.
+
+Common mistake: putting the subject before the verb after trotzdem in position 1: Trotzdem wir gingen raus → Trotzdem gingen wir raus.
+
+Note: when the obwohl clause comes first, the whole clause is position 1, so the main clause starts with the verb: Obwohl es regnet, gehe ich raus.
 --- de
 obwohl (Nebensatz, Verb am Ende), trotzdem (Adverb, Position 1 oder Mittelfeld), trotz + Genitiv. auch wenn / selbst wenn = auch im Fall, dass.
+
+• obwohl und trotzdem bedeuten dasselbe, unterscheiden sich aber in der Wortstellung: nach obwohl Verbendstellung, nach trotzdem auf Position 1 folgt direkt das Verb.
+• Gehobene Varianten: obgleich, obschon (= obwohl), dennoch (= trotzdem), ungeachtet + Genitiv (= trotz).
+• wenn … auch: Wenn er auch reich ist, glücklich ist er nicht.
+• so … auch: So sehr ich mich auch bemühe, ich schaffe es nicht.
+
+Typischer Fehler: Im Persischen ändert sich die Wortstellung nach „obwohl“ nicht, deshalb fehlt die Verbendstellung: Obwohl ich war müde, … → Obwohl ich müde war, …
+
+Typischer Fehler: trotzdem als Konjunktion: Trotzdem es regnet, gehe ich raus → Obwohl es regnet, gehe ich raus.
+
+Typischer Fehler: keine Inversion nach trotzdem: Trotzdem wir gingen raus → Trotzdem gingen wir raus.
+
+Hinweis: Steht der obwohl-Satz vorne, besetzt er Position 1; der Hauptsatz beginnt mit dem Verb: Obwohl es regnet, gehe ich raus.
 --- table
 Konnektor | Satzart | Beispiel
 obwohl | Nebensatz | *Obwohl* er müde *war*, arbeitete er weiter.
 trotzdem | Hauptsatz | Er war müde. *Trotzdem* *arbeitete* er weiter.
 trotz | Präposition + Genitiv | *Trotz seiner Müdigkeit* arbeitete er weiter.
+dennoch | Hauptsatz (gehoben) | Er war müde. *Dennoch* *arbeitete* er weiter.
+auch wenn | Nebensatz | Er arbeitet weiter, *auch wenn* er müde *ist*.
 --- examples
 *Obwohl* sie krank *ist*, geht sie zur Arbeit. | با اینکه مریض است، سر کار می‌رود. | Although she is ill, she goes to work.
 Es war sehr teuer. *Trotzdem* *haben* wir es gekauft. | خیلی گران بود. با این حال خریدیمش. | It was very expensive. We bought it anyway.
 *Trotz der Probleme* sind wir zufrieden. | با وجود مشکلات، راضی هستیم. | Despite the problems we are satisfied.
 Ich gehe joggen, *auch wenn* es regnet. | می‌روم دویدن، حتی اگر باران بیاید. | I'll go jogging even if it rains.
 Er hat die Prüfung bestanden, *obwohl* er wenig gelernt *hatte*. | امتحان را قبول شد، با اینکه کم درس خوانده بود. | He passed the exam although he had studied little.
+Die Bedingungen waren schlecht, sie hat *dennoch* zugesagt. | شرایط بد بود، با این حال قبول کرد. | The conditions were poor, but she accepted nevertheless.
+*Selbst wenn* ich Zeit hätte, würde ich nicht mitkommen. | حتی اگر وقت داشتم، همراهتان نمی‌آمدم. | Even if I had time, I wouldn't come along.
+*So sehr* ich mich *auch* bemühe, ich verstehe es nicht. | هر قدر هم تلاش می‌کنم، نمی‌فهمم. | However hard I try, I don't understand it.
+Wir sind *trotzdem* pünktlich angekommen. | با این حال به‌موقع رسیدیم. | We arrived on time anyway.
+*Ungeachtet der Kritik* hält die Regierung an ihrem Plan fest. | دولت بدون توجه به انتقادها بر برنامه‌اش پافشاری می‌کند. | Regardless of the criticism, the government is sticking to its plan.
 
 === de-causal-connectors
 level: B2
@@ -169,9 +437,9 @@ cat: sentences
 title.fa: بیان علت و نتیجه: weil، da، deshalb، daher، sodass، wegen
 title.en: Cause and result: weil, da, deshalb, daher, sodass
 title.de: Kausal- und Konsekutivsätze: deshalb, sodass, da
-keys: kausal, konsekutiv, deshalb, deswegen, daher, darum, sodass, so dass, da, nämlich, therefore, so that, because, به همین دلیل, در نتیجه
-words: deshalb, deswegen, daher, darum, sodass, nämlich, folglich, da
-see: de-weil-dass, de-concessive, de-conjunctions
+keys: kausal, konsekutiv, deshalb, deswegen, daher, darum, sodass, so dass, da, nämlich, therefore, so that, because, به همین دلیل, در نتیجه, denn, weil oder denn, aufgrund, infolgedessen, somit, consequently, due to, چون, زیرا, پس
+words: deshalb, deswegen, daher, darum, sodass, nämlich, folglich, da, somit, infolgedessen, denn
+see: de-weil-dass, de-concessive, de-conjunctions, de-text-connectors, de-prep-genitive-formal, de-indem
 --- fa
 علت:
 • weil / da + جمله‌ی وابسته؛ da بیشتر وقتی است که علت معلوم است و اغلب اول جمله می‌آید: Da es spät ist, gehen wir.
@@ -181,18 +449,69 @@ see: de-weil-dass, de-concessive, de-conjunctions
 نتیجه:
 • deshalb / deswegen / daher / darum = به همین دلیل (قید، جایگاه ۱ با فعل بعدش): Ich war krank. Deshalb bin ich nicht gekommen.
 • sodass / so …, dass = طوری که / به‌طوری که (جمله‌ی وابسته): Es regnete stark, sodass wir zu Hause blieben. / Er war so müde, dass er sofort einschlief.
+
+فرق weil، denn و da:
+
+• weil رایج‌ترین است و تنها کلمه‌ای است که می‌تواند به‌تنهایی جواب warum باشد: Warum kommst du nicht? – Weil ich krank bin.
+• denn جمله‌ی اصلی می‌سازد (فعل در جایگاه دوم) و هیچ‌وقت اول جمله‌ی اول نمی‌آید.
+• da رسمی‌تر است و اغلب علتی را می‌گوید که شنونده از قبل می‌داند.
+
+• شکل‌های رسمی‌تر: aufgrund / infolge + Genitiv (علت)، folglich / somit / infolgedessen (در نتیجه).
+• so … dass شدت را تأکید می‌کند (so müde, dass)؛ sodass را می‌شود جدا هم نوشت: so dass.
+
+اشتباه رایج: بعد از weil ترتیب جمله‌ی اصلی را نگه می‌دارند، چون بعد از «چون» در فارسی ترتیب عوض نمی‌شود: …, weil ich bin krank → …, weil ich krank bin. (در گفتار آلمانی گاهی شنیده می‌شود، ولی در نوشتار غلط است.)
+
+اشتباه رایج: deshalb را مثل «برای همین» بعد از فاعل می‌گذارند: Deshalb ich bin gekommen → Deshalb bin ich gekommen.
+
+اشتباه رایج: sodass (نتیجه) را با damit (هدف) قاطی می‌کنند. اگر منظورت هدف است: Ich lerne viel, sodass ich die Prüfung bestehe → Ich lerne viel, damit ich die Prüfung bestehe.
+
+نکته: nämlich هیچ‌وقت اول جمله نمی‌آید و جمله‌ی قبل را توضیح می‌دهد: Ich bleibe zu Hause, ich bin nämlich erkältet.
 --- en
 Cause: weil / da + subordinate clause (da for known reasons, often at the start); denn (main clause); nämlich (after the verb: Ich bin nämlich krank); wegen + genitive.
 
 Result: deshalb / deswegen / daher / darum = that's why (adverb in position 1, verb follows); sodass / so …, dass = so that, so … that (subordinate clause).
+
+weil, denn or da?
+• weil is the most common and the only one that can answer warum on its own: Warum kommst du nicht? – Weil ich krank bin.
+• denn makes a main clause (verb second) and never starts the first sentence.
+• da is more formal and often gives a reason the listener already knows.
+
+• More formal: aufgrund / infolge + genitive (cause); folglich / somit / infolgedessen (consequently).
+• so … dass stresses degree (so müde, dass); sodass can also be written so dass.
+
+Common mistake: keeping main-clause order after weil, because Persian word order doesn't change after "چون": …, weil ich bin krank → …, weil ich krank bin. (You hear this in casual German, but it is wrong in writing.)
+
+Common mistake: putting deshalb before the subject without inversion: Deshalb ich bin gekommen → Deshalb bin ich gekommen.
+
+Common mistake: confusing sodass (result) with damit (purpose). For a purpose: Ich lerne viel, sodass ich die Prüfung bestehe → Ich lerne viel, damit ich die Prüfung bestehe.
+
+Note: nämlich never comes first and explains the previous sentence: Ich bleibe zu Hause, ich bin nämlich erkältet.
 --- de
 Kausal: weil, da (Nebensatz), denn (Hauptsatz), nämlich (Adverb), wegen (Präposition). Konsekutiv: deshalb, deswegen, daher, darum (Hauptsatz, Inversion), sodass / so …, dass (Nebensatz).
+
+• weil ist am häufigsten und kann allein auf warum antworten: Warum kommst du nicht? – Weil ich krank bin.
+• denn leitet einen Hauptsatz ein und steht nie am Anfang des ersten Satzes.
+• da ist formeller und nennt oft einen bekannten Grund.
+• Gehoben: aufgrund / infolge + Genitiv; folglich, somit, infolgedessen.
+
+Typischer Fehler: Hauptsatzstellung nach weil, weil sich im Persischen nach „چون“ die Wortstellung nicht ändert: …, weil ich bin krank → …, weil ich krank bin. (Mündlich verbreitet, schriftlich falsch.)
+
+Typischer Fehler: keine Inversion nach deshalb: Deshalb ich bin gekommen → Deshalb bin ich gekommen.
+
+Typischer Fehler: sodass (Folge) statt damit (Zweck): Ich lerne viel, sodass ich die Prüfung bestehe → Ich lerne viel, damit ich die Prüfung bestehe.
+
+Hinweis: nämlich steht nie auf Position 1 und begründet den vorigen Satz: Ich bleibe zu Hause, ich bin nämlich erkältet.
 --- examples
 Ich hatte Kopfschmerzen, *deshalb* *bin* ich früh gegangen. | سرم درد می‌کرد، برای همین زود رفتم. | I had a headache, so I left early.
 *Da* der Zug Verspätung *hatte*, kam ich zu spät. | چون قطار تأخیر داشت، دیر رسیدم. | As the train was late, I arrived late.
 Er hat viel geübt, *sodass* er jetzt fließend *spricht*. | خیلی تمرین کرد، طوری که الان روان صحبت می‌کند. | He practised a lot, so now he speaks fluently.
 Es war *so* kalt, *dass* der See gefroren ist. | آن‌قدر سرد بود که دریاچه یخ زد. | It was so cold that the lake froze.
 Ich kann nicht kommen, ich muss *nämlich* arbeiten. | نمی‌توانم بیایم، آخر باید کار کنم. | I can't come – I have to work, you see.
+*Aufgrund des Streiks* fallen viele Flüge aus. | به دلیل اعتصاب، بسیاری از پروازها لغو می‌شوند. | Due to the strike, many flights are cancelled.
+Ich nehme einen Schirm mit, *denn* es soll regnen. | چتر برمی‌دارم، چون قرار است باران بیاید. | I'm taking an umbrella because it's supposed to rain.
+Der Akku war leer. *Darum* *konnte* ich dich nicht anrufen. | باتری تمام شده بود. برای همین نتوانستم به تو زنگ بزنم. | The battery was dead. That's why I couldn't call you.
+Die Nachfrage ist gestiegen, *folglich* *steigen* auch die Preise. | تقاضا بالا رفته، در نتیجه قیمت‌ها هم بالا می‌روند. | Demand has risen; consequently prices are rising too.
+Warum lernst du Deutsch? – *Weil* ich in Wien studieren *möchte*. | چرا آلمانی یاد می‌گیری؟ – چون می‌خواهم در وین درس بخوانم. | Why are you learning German? – Because I want to study in Vienna.
 
 === de-participles-adjectives
 level: B2
@@ -200,8 +519,9 @@ cat: adjectives
 title.fa: اسم مفعول و اسم فاعل به عنوان صفت: das schlafende Kind، das gekochte Ei
 title.en: Participles as adjectives: das schlafende Kind, das gekochte Ei
 title.de: Partizipien als Adjektive und Partizipialattribute
-keys: Partizip I, Partizip II, participle, Partizipialattribut, schlafend, gekocht, -end, صفت فعلی, erweitertes Attribut
-see: de-adjective-endings, de-relative-clauses, de-nominal-style
+keys: Partizip I, Partizip II, participle, Partizipialattribut, schlafend, gekocht, -end, صفت فعلی, erweitertes Attribut, spannend, gespannt, kommend, der Reisende, die Studierenden, Partizip als Nomen, zu + Partizip I, Gerundiv, exciting excited
+words: spannend, gespannt, kommend
+see: de-adjective-endings, de-relative-clauses, de-nominal-style, de-extended-attributes
 --- fa
 • Partizip I (مصدر + d): کاری که همزمان در جریان است (‎-ing‎ در انگلیسی): das schlafende Kind (بچه‌ی خوابیده / در حال خواب)، die steigenden Preise.
 • Partizip II: کار انجام‌شده یا مجهول: das gekochte Ei (تخم‌مرغ آب‌پز)، die geschlossene Tür.
@@ -212,6 +532,20 @@ see: de-adjective-endings, de-relative-clauses, de-nominal-style
 der seit Jahren in Berlin lebende Künstler = der Künstler, der seit Jahren in Berlin lebt (هنرمندی که سال‌هاست در برلین زندگی می‌کند).
 
 روش خواندن: از حرف تعریف به اسم بپر، بعد برگرد و وسط را بخوان.
+
+ساختن:
+
+• Partizip I: مصدر + d: lachen → lachend، kommen → kommend. قبل از اسم پسوند صفت می‌گیرد: die kommende Woche (هفته‌ی آینده).
+• Partizip II: همان شکل Perfekt: kaufen → gekauft، schreiben → geschrieben: der geschriebene Text.
+• Partizip II فعل‌هایی که با sein صرف می‌شوند معنی معلوم دارد: der angekommene Zug (قطاری که رسیده است).
+• بدون اسم، Partizip I مثل قید حالت به کار می‌رود (… کنان): Sie kam weinend nach Hause.
+• بعضی‌ها اسم شده‌اند و مثل صفت صرف می‌شوند: der Reisende (مسافر)، ein Reisender، die Studierenden (دانشجویان)، der Verletzte (زخمی).
+
+اشتباه رایج: Partizip I و II را قاطی می‌کنند، مثل exciting و excited در انگلیسی. Partizip I حالتی است که چیزی ایجاد می‌کند، Partizip II حسی است که کسی دارد: Ich bin spannend → Ich bin gespannt (کنجکاو و منتظرم).
+
+اشتباه رایج: پسوند صفت را فراموش می‌کنند، چون در فارسی صفت پسوند نمی‌گیرد: das schlafend Kind → das schlafende Kind.
+
+نکته: zu + Partizip I قبل از اسم در متن رسمی معنی «باید / می‌شود» دارد: das zu lösende Problem (مسئله‌ای که باید حل شود). درباره‌ی گروه‌های طولانی قبل از اسم، درس «صفت فعلی گسترده» را ببین.
 --- en
 • Partizip I (infinitive + d): an ongoing action (-ing): das schlafende Kind, die steigenden Preise.
 • Partizip II: a completed or passive action: das gekochte Ei, die geschlossene Tür.
@@ -219,14 +553,44 @@ der seit Jahren in Berlin lebende Künstler = der Künstler, der seit Jahren in 
 Before a noun they take normal adjective endings.
 
 Formal texts expand them into long attributes, best translated with a relative clause: der seit Jahren in Berlin lebende Künstler = der Künstler, der seit Jahren in Berlin lebt. Reading tip: jump from the article to the noun, then read the middle.
+
+Forming them:
+• Partizip I: infinitive + d: lachen → lachend, kommen → kommend. Before a noun it takes adjective endings: die kommende Woche (next week).
+• Partizip II: the Perfekt form: kaufen → gekauft, schreiben → geschrieben: der geschriebene Text.
+• The Partizip II of verbs with sein has an active meaning: der angekommene Zug (the train that has arrived).
+• Without a noun, Partizip I works as an adverb of manner: Sie kam weinend nach Hause.
+• Some have become nouns and are declined like adjectives: der Reisende (traveller), ein Reisender, die Studierenden (students), der Verletzte (injured person).
+
+Common mistake: mixing up Partizip I and II, like exciting and excited: Ich bin spannend → Ich bin gespannt (I'm curious / eager to know).
+
+Common mistake: forgetting the adjective ending, because Persian adjectives never change: das schlafend Kind → das schlafende Kind.
+
+Note: zu + Partizip I before a noun means "to be done" in formal texts: das zu lösende Problem (the problem to be solved). For long phrases before the noun see the lesson on extended participle attributes.
 --- de
 Partizip I (Gleichzeitigkeit, aktiv) und Partizip II (Vorzeitigkeit, passiv) können als Adjektive dekliniert werden. Erweiterte Partizipialattribute ersetzen Relativsätze: der in Berlin lebende Künstler.
+
+Bildung: Partizip I = Infinitiv + d (lachend, kommend); Partizip II = Perfektform (gekauft, geschrieben). Vor dem Nomen werden beide wie Adjektive dekliniert: die kommende Woche, der geschriebene Text.
+
+• Partizip II von Verben mit sein hat aktive Bedeutung: der angekommene Zug.
+• Partizip I ohne Nomen als Modaladverb: Sie kam weinend nach Hause.
+• Substantivierte Partizipien werden wie Adjektive dekliniert: der Reisende, ein Reisender, die Studierenden, der Verletzte.
+
+Typischer Fehler: Partizip I und II verwechselt (wie exciting / excited): Ich bin spannend → Ich bin gespannt.
+
+Typischer Fehler: fehlende Adjektivendung, weil persische Adjektive nicht dekliniert werden: das schlafend Kind → das schlafende Kind.
+
+Hinweis: zu + Partizip I (Gerundiv) drückt Notwendigkeit oder Möglichkeit aus: das zu lösende Problem. Zu längeren Attributen siehe die Lektion über erweiterte Partizipialattribute.
 --- examples
 Er kam *lachend* ins Zimmer. | خندان وارد اتاق شد. | He came into the room laughing.
 Das *schlafende* Baby sieht süß aus. | بچه‌ی خوابیده بامزه به نظر می‌رسد. | The sleeping baby looks sweet.
 Ich esse gern *gekochte* Eier. | تخم‌مرغ آب‌پز دوست دارم. | I like boiled eggs.
 Die *steigenden* Mieten sind ein großes Problem. | اجاره‌های رو به افزایش مشکل بزرگی است. | Rising rents are a big problem.
 Der *vor zwei Jahren eröffnete* Flughafen ist schon zu klein. | فرودگاهی که دو سال پیش افتتاح شد، الان دیگر کوچک است. | The airport that opened two years ago is already too small.
+Wir sehen uns in der *kommenden* Woche. | هفته‌ی آینده همدیگر را می‌بینیم. | We'll see each other next week.
+Alle *Reisenden* werden gebeten, ihre Fahrkarten bereitzuhalten. | از همه‌ی مسافران خواهش می‌شود بلیت‌هایشان را آماده نگه دارند. | All passengers are asked to have their tickets ready.
+Ich bin *gespannt*, wie der Film endet. | کنجکاوم ببینم فیلم چطور تمام می‌شود. | I'm curious to see how the film ends.
+Das war ein *spannendes* Spiel. | بازی هیجان‌انگیزی بود. | That was an exciting match.
+Das *gestohlene* Fahrrad wurde gefunden. | دوچرخه‌ی دزدیده‌شده پیدا شد. | The stolen bicycle was found.
 
 === de-nominal-style
 level: B2
@@ -234,8 +598,8 @@ cat: nouns
 title.fa: اسم‌سازی و سبک رسمی: die Erklärung، bei der Ankunft
 title.en: Nominal style: die Erklärung, bei der Ankunft
 title.de: Nominalisierung und Nominalstil
-keys: Nominalisierung, Nominalstil, nominalization, اسم‌سازی, -ung, das Lesen, bei, nach, vor, wegen, formal writing, نامه رسمی
-see: de-temporal-clauses, de-prep-genitive, de-verb-noun-phrases
+keys: Nominalisierung, Nominalstil, nominalization, اسم‌سازی, -ung, das Lesen, bei, nach, vor, wegen, formal writing, نامه رسمی, Verbalstil, Genitiv im Nominalstil, nach Abschluss, während der, zur, sachlich, Amtsdeutsch, متن اداری
+see: de-temporal-clauses, de-prep-genitive, de-verb-noun-phrases, de-prep-genitive-formal
 --- fa
 در متن‌های اداری، علمی و خبری، به جای جمله‌ی وابسته از «اسم + حرف اضافه» استفاده می‌کنند. این کار جمله را کوتاه‌تر و رسمی‌تر می‌کند.
 
@@ -248,14 +612,59 @@ see: de-temporal-clauses, de-prep-genitive, de-verb-noun-phrases
 • als / wenn → bei: Als ich ankam → Bei meiner Ankunft
 • nachdem → nach، bevor → vor، während → während
 • weil → wegen، obwohl → trotz، damit / um … zu → zu / für
+
+جهت برعکس هم مهم است: برای فهمیدن متن رسمی، گروه اسمی را دوباره به جمله تبدیل کن: Nach Abschluss der Arbeiten → Nachdem die Arbeiten abgeschlossen sind.
+
+• فاعل فعل در سبک اسمی Genitiv یا ضمیر ملکی می‌شود: Der Zug fährt ab → die Abfahrt des Zuges؛ wir kommen an → unsere Ankunft.
+• مفعول هم Genitiv می‌شود یا با حرف اضافه می‌آید: Man repariert das Dach → die Reparatur des Daches؛ sich für Kunst interessieren → das Interesse an Kunst.
+• قید به صفت تبدیل می‌شود: Er antwortet schnell → seine schnelle Antwort.
+• اسم‌های ‎-ung‎ همیشه die هستند و مصدرهای اسم‌شده همیشه das؛ اسم‌هایی مثل der Beginn و die Ankunft را باید با حرف تعریف حفظ کرد.
+
+اشتباه رایج: در فارسی بعد از اسم کسره‌ی اضافه می‌آید («رسیدنِ قطار»)، برای همین فارسی‌زبان‌ها Genitiv را فراموش می‌کنند: die Ankunft der Zug → die Ankunft des Zuges.
+
+اشتباه رایج: حرف اضافه را با حرف ربط قاطی می‌کنند: nach و vor با اسم، nachdem و bevor با جمله: Nach ich gegessen habe, … → Nachdem ich gegessen habe, … / Nach dem Essen …
+
+اشتباه رایج: سبک اسمی را در گفتار روزمره به کار می‌برند که خشک و اداری به نظر می‌رسد. به دوستت بگو: Nachdem wir gegessen haben, gehen wir spazieren.
+
+نکته: مصدر اسم‌شده (das Lesen) برای خودِ فعالیت است، اسم ‎-ung‎ اغلب برای نتیجه یا روند رسمی: das Erklären (توضیح دادن) / die Erklärung (توضیح).
 --- en
 Official, academic and news texts replace clauses with "preposition + noun", which is shorter and more formal.
 
 Making nouns from verbs: das + infinitive (das Lesen); stem + -ung (die Erklärung); other forms (die Ankunft, die Abfahrt, der Beginn).
 
 Typical swaps: als/wenn → bei, nachdem → nach, bevor → vor, weil → wegen, obwohl → trotz, um … zu → zu/für.
+
+The other direction matters too: to understand a formal text, turn the noun phrase back into a clause: Nach Abschluss der Arbeiten → Nachdem die Arbeiten abgeschlossen sind.
+
+• The subject becomes a genitive or a possessive: Der Zug fährt ab → die Abfahrt des Zuges; wir kommen an → unsere Ankunft.
+• The object becomes a genitive or a prepositional phrase: Man repariert das Dach → die Reparatur des Daches; sich für Kunst interessieren → das Interesse an Kunst.
+• An adverb becomes an adjective: Er antwortet schnell → seine schnelle Antwort.
+• Nouns in -ung are always die, nominalised infinitives always das; learn others like der Beginn, die Ankunft with their article.
+
+Common mistake: Persian links nouns with the ezafe ("arrival-e train"), so learners forget the genitive: die Ankunft der Zug → die Ankunft des Zuges.
+
+Common mistake: mixing up prepositions and conjunctions: nach and vor take a noun, nachdem and bevor a clause: Nach ich gegessen habe, … → Nachdem ich gegessen habe, … / Nach dem Essen …
+
+Common mistake: using nominal style in everyday speech, where it sounds stiff and bureaucratic. To a friend say: Nachdem wir gegessen haben, gehen wir spazieren.
+
+Note: a nominalised infinitive (das Lesen) names the activity itself; an -ung noun often names the result or an official process: das Erklären (explaining) / die Erklärung (the explanation).
 --- de
 Nominalstil: Nebensätze werden zu Präpositionalgruppen (bei, nach, vor, während, wegen, trotz, zu). Nomen aus Verben: das Lesen, die Erklärung, die Ankunft.
+
+Umgekehrt hilft es beim Verstehen, Nominalgruppen in Sätze zurückzuverwandeln: Nach Abschluss der Arbeiten → Nachdem die Arbeiten abgeschlossen sind.
+
+• Subjekt → Genitivattribut oder Possessivartikel: die Abfahrt des Zuges, unsere Ankunft.
+• Objekt → Genitiv oder Präpositionalattribut: die Reparatur des Daches, das Interesse an Kunst.
+• Adverb → Adjektiv: seine schnelle Antwort.
+• Nomen auf -ung sind feminin, substantivierte Infinitive neutral.
+
+Typischer Fehler: Das Persische verbindet Nomen mit der Ezafe, deshalb fehlt der Genitiv: die Ankunft der Zug → die Ankunft des Zuges.
+
+Typischer Fehler: Präposition und Konjunktion verwechselt: Nach ich gegessen habe, … → Nachdem ich gegessen habe, … / Nach dem Essen …
+
+Typischer Fehler: Nominalstil im Alltag wirkt steif. Unter Freunden besser: Nachdem wir gegessen haben, gehen wir spazieren.
+
+Hinweis: Der substantivierte Infinitiv bezeichnet die Tätigkeit (das Erklären), das Nomen auf -ung oft das Ergebnis (die Erklärung).
 --- table
 Verbalstil | Nominalstil
 Als wir ankamen, … | Bei unserer Ankunft …
@@ -263,12 +672,19 @@ Nachdem er das Studium beendet hatte, … | Nach dem Ende seines Studiums …
 Bevor Sie abfahren, … | Vor der Abfahrt …
 Weil es stark regnete, … | Wegen des starken Regens …
 Obwohl er krank war, … | Trotz seiner Krankheit …
+Damit wir den Service verbessern, … | Zur Verbesserung des Service …
+Während wir renovieren, … | Während der Renovierung …
 --- examples
 *Bei der Ankunft* erhalten Sie einen Schlüssel. | هنگام ورود یک کلید دریافت می‌کنید. | On arrival you will receive a key.
 *Nach dem Essen* trinken wir Kaffee. | بعد از غذا قهوه می‌خوریم. | After the meal we drink coffee.
 *Vor der Abfahrt* prüfen Sie bitte Ihr Gepäck. | قبل از حرکت لطفاً چمدانتان را بررسی کنید. | Please check your luggage before departure.
 *Die Bearbeitung* Ihres Antrags dauert zwei Wochen. | رسیدگی به درخواست شما دو هفته طول می‌کشد. | Processing your application takes two weeks.
 *Zur Verbesserung* des Service bitten wir um Ihre Meinung. | برای بهتر شدن خدمات، نظرتان را می‌خواهیم. | To improve our service we would like your opinion.
+*Nach Abschluss der Arbeiten* wird die Straße wieder geöffnet. | پس از پایان کارها، خیابان دوباره باز می‌شود. | After completion of the work, the road will be reopened.
+*Während der Renovierung* bleibt das Büro geschlossen. | در طول بازسازی، دفتر بسته می‌ماند. | The office remains closed during the renovation.
+*Das Rauchen* ist hier verboten. | سیگار کشیدن اینجا ممنوع است. | Smoking is prohibited here.
+*Wegen der hohen Nachfrage* kann es zu Verzögerungen kommen. | به دلیل تقاضای زیاد ممکن است تأخیر پیش بیاید. | Due to high demand there may be delays.
+*Seine schnelle Antwort* hat mich überrascht. | جواب سریعش غافلگیرم کرد. | His quick answer surprised me.
 
 === de-future-perfect
 level: B2
@@ -276,7 +692,7 @@ cat: tenses
 title.fa: آینده‌ی کامل (Futur II) و حدس زدن با werden
 title.en: Future perfect (Futur II) and guesses with werden
 title.de: Futur II und Vermutungen
-keys: Futur II, future perfect, آینده کامل, wird gemacht haben, Vermutung, guess, حدس, wohl, bis dahin
+keys: Futur II, future perfect, آینده کامل, wird gemacht haben, Vermutung, guess, حدس, wohl, bis dahin, will have done, wird angekommen sein, wahrscheinlich, vermutlich, by then, تا آن موقع, احتمالاً
 see: de-future, de-modal-subjective
 --- fa
 Futur II = werden + Partizip II + haben/sein. دو کاربرد:
@@ -284,20 +700,523 @@ Futur II = werden + Partizip II + haben/sein. دو کاربرد:
 • حدس درباره‌ی گذشته (خیلی رایج‌تر)، اغلب با wohl: Er wird den Zug verpasst haben (احتمالاً قطار را از دست داده).
 
 حدس درباره‌ی حال: werden + مصدر: Sie wird (wohl) noch schlafen.
+
+ترتیب کلمات: werden صرف می‌شود و در جایگاه دوم است؛ Partizip II و haben/sein به آخر جمله می‌روند. در جمله‌ی وابسته، werden آخرِ آخر می‌آید: …, dass er den Zug verpasst haben wird.
+
+• انتخاب haben یا sein مثل Perfekt است: Er wird angekommen sein / Er wird gegessen haben.
+• برای کاری که تا زمانی در آینده تمام می‌شود، در گفتار اغلب فقط Perfekt + قید زمان می‌گویند: Bis Freitag habe ich den Bericht geschrieben.
+• قیدهای wohl، sicher، bestimmt و vermutlich حدس را قوی‌تر یا ضعیف‌تر می‌کنند.
+
+اشتباه رایج: کلمه‌ها را مثل انگلیسی (will have done) می‌چینند و haben را وسط می‌گذارند: Er wird haben den Zug verpasst → Er wird den Zug verpasst haben.
+
+اشتباه رایج: فعل کمکی غلط با فعل‌های حرکتی: Sie wird schon angekommen haben → Sie wird schon angekommen sein.
+
+اشتباه رایج: werden + مصدر را همیشه آینده ترجمه می‌کنند، در حالی که اغلب حدس درباره‌ی حال است: Er wird krank sein یعنی «احتمالاً مریض است»، نه Er wird krank werden («مریض خواهد شد»).
+
+نکته: با Futur II گوینده نشان می‌دهد که مطمئن نیست. اگر مطمئن هستی، Perfekt بگو: Er hat den Zug verpasst.
 --- en
 Futur II = werden + participle + haben/sein. Two uses:
 • finished by a future time: Bis Freitag werde ich den Bericht geschrieben haben.
 • (more common) a guess about the past, often with wohl: Er wird den Zug verpasst haben (he has probably missed the train).
 
 A guess about the present: werden + infinitive: Sie wird (wohl) noch schlafen.
+
+Word order: werden is conjugated in position 2; the participle and haben/sein go to the end. In a subordinate clause werden comes last of all: …, dass er den Zug verpasst haben wird.
+
+• haben or sein as in the Perfekt: Er wird angekommen sein / Er wird gegessen haben.
+• For something finished by a future time, speakers often use just the Perfekt + a time phrase: Bis Freitag habe ich den Bericht geschrieben.
+• wohl, sicher, bestimmt and vermutlich make the guess stronger or weaker.
+
+Common mistake: English word order (will have done) with haben in the middle: Er wird haben den Zug verpasst → Er wird den Zug verpasst haben.
+
+Common mistake: the wrong auxiliary with verbs of movement: Sie wird schon angekommen haben → Sie wird schon angekommen sein.
+
+Common mistake: always translating werden + infinitive as future, though it is often a guess about the present: Er wird krank sein means "he's probably ill", not Er wird krank werden ("he will get ill").
+
+Note: with Futur II the speaker shows he isn't sure. If you are sure, use the Perfekt: Er hat den Zug verpasst.
 --- de
 Futur II (werden + Partizip II + haben/sein): Abschluss in der Zukunft oder Vermutung über die Vergangenheit. Futur I + wohl: Vermutung über die Gegenwart.
+
+Wortstellung: werden auf Position 2, Partizip II + haben/sein am Ende; im Nebensatz steht werden ganz am Ende: …, dass er den Zug verpasst haben wird.
+
+• haben oder sein wie im Perfekt: Er wird angekommen sein.
+• Mündlich ersetzt oft das Perfekt mit Zeitangabe das Futur II: Bis Freitag habe ich den Bericht geschrieben.
+• wohl, sicher, bestimmt, vermutlich verstärken oder schwächen die Vermutung.
+
+Typischer Fehler: englische Wortstellung: Er wird haben den Zug verpasst → Er wird den Zug verpasst haben.
+
+Typischer Fehler: falsches Hilfsverb: Sie wird schon angekommen haben → Sie wird schon angekommen sein.
+
+Typischer Fehler: werden + Infinitiv immer als Zukunft verstanden: Er wird krank sein heißt „er ist wahrscheinlich krank“, nicht Er wird krank werden.
+
+Hinweis: Das Futur II zeigt Unsicherheit. Wer sicher ist, sagt das Perfekt: Er hat den Zug verpasst.
 --- examples
 Bis Ende des Jahres *werden* wir das Projekt *abgeschlossen haben*. | تا آخر سال پروژه را تمام کرده‌ایم. | By the end of the year we will have finished the project.
 Er *wird* wohl im Stau *gestanden haben*. | احتمالاً در ترافیک گیر کرده بوده. | He was probably stuck in traffic.
 Sie *wird* das schon *vergessen haben*. | حتماً این را فراموش کرده است. | She has probably forgotten it already.
 Das *wird* der Postbote *sein*. | حتماً پستچی است. | That'll be the postman.
 In einer Stunde *werde* ich *angekommen sein*. | یک ساعت دیگر رسیده‌ام. | In an hour I will have arrived.
+Bis du zurückkommst, *werde* ich das Essen *gekocht haben*. | تا تو برگردی، غذا را پخته‌ام. | By the time you get back, I will have cooked the meal.
+Sie *wird* den Termin wohl *vergessen haben*. | احتمالاً قرار را فراموش کرده است. | She has probably forgotten the appointment.
+Keine Sorge, er *wird* schon gut *angekommen sein*. | نگران نباش، حتماً به‌سلامت رسیده است. | Don't worry, he will have arrived safely.
+Ich hoffe, dass wir bis Juni alles *erledigt haben werden*. | امیدوارم تا ژوئن همه‌چیز را انجام داده باشیم. | I hope we will have done everything by June.
+Nach der langen Reise *wirst* du müde *sein*. | بعد از این سفر طولانی حتماً خسته‌ای. | You must be tired after the long journey.
+
+=== de-prep-genitive-formal
+level: B2
+cat: prepositions
+title.fa: حرف اضافه‌های Genitiv در زبان رسمی: angesichts، aufgrund، hinsichtlich، mithilfe، infolge
+title.en: Formal genitive prepositions: angesichts, aufgrund, hinsichtlich, mithilfe, infolge
+title.de: Präpositionen mit Genitiv in der Schriftsprache
+keys: Genitivpräpositionen, formal prepositions, angesichts, aufgrund, hinsichtlich, bezüglich, mithilfe, infolge, anlässlich, zugunsten, mangels, seitens, zwecks, ungeachtet, in view of, due to, regarding, with the help of, با توجه به, به دلیل, در خصوص, به کمک, در پی, به مناسبت, نامه رسمی
+words: angesichts, aufgrund, hinsichtlich, bezüglich, mithilfe, infolge, anlässlich, zugunsten, mangels, seitens, zwecks, ungeachtet, oberhalb, unterhalb
+see: de-prep-genitive, de-genitive, de-nominal-style, de-causal-connectors
+--- fa
+در نامه‌ی اداری، خبر و متن علمی، جز wegen و trotz حرف اضافه‌های دیگری هم با Genitiv می‌آیند. بیشترشان از یک اسم ساخته شده‌اند (Anlass → anlässlich، Folge → infolge) و یک جمله‌ی وابسته را کوتاه می‌کنند.
+
+• angesichts = با توجه به، در برابرِ (وضعیتی که پیش چشم است): angesichts der hohen Preise
+• aufgrund = به دلیلِ (رسمی‌تر از wegen): aufgrund des Wetters
+• infolge = در پیِ، در نتیجه‌ی (یک رویداد): infolge eines Unfalls
+• hinsichtlich / bezüglich = در خصوصِ، درباره‌ی (بیشتر در نامه‌ها): bezüglich Ihrer Anfrage
+• mithilfe = به کمکِ: mithilfe eines Wörterbuchs
+• anlässlich = به مناسبتِ: anlässlich seines Geburtstags
+• zugunsten = به نفعِ: zugunsten der Kinder
+• mangels = به علت نبودِ: mangels Beweisen
+• seitens = از طرفِ: seitens der Regierung
+• zwecks = به منظورِ: zwecks Klärung
+• ungeachtet = بدون توجه به: ungeachtet der Kritik
+• oberhalb / unterhalb = بالای / پایینِ (مکان): oberhalb des Dorfes
+
+بعد از این حرف‌ها حرف تعریف و صفت شکل Genitiv می‌گیرند (des، der، des؛ جمع der) و اسم مذکر و خنثی ‎-(e)s‎ می‌گیرد: infolge eines schweren Unfalls، hinsichtlich der neuen Regeln.
+
+اشتباه رایج: در فارسی بعد از «به دلیلِ» فقط کسره‌ی اضافه می‌آید و اسم تغییری نمی‌کند، برای همین حالت را فراموش می‌کنند و Nominativ یا Akkusativ می‌گذارند: aufgrund das schlechte Wetter → aufgrund des schlechten Wetters.
+
+اشتباه رایج: ‎-s‎ اسم مذکر یا خنثی را جا می‌اندازند: infolge des Unfall → infolge des Unfalls.
+
+اشتباه رایج: این حرف‌ها را در گفتار روزمره به کار می‌برند که خیلی اداری می‌شود. به دوستت بگو: Wegen des Regens bleibe ich zu Hause، نه Angesichts des Regens …
+
+نکته: اگر اسم جمع بدون حرف تعریف و صفت بیاید، Genitiv دیده نمی‌شود؛ آن‌وقت Dativ یا von می‌آید: mangels Beweisen، mithilfe von Freunden، aufgrund von Problemen.
+
+نکته: mithilfe، aufgrund و zugunsten را جدا هم می‌نویسند (mit Hilfe، auf Grund، zu Gunsten)؛ هر دو املا درست است.
+--- en
+In official letters, news and academic texts many prepositions besides wegen and trotz take the genitive. Most come from nouns (Anlass → anlässlich, Folge → infolge) and shorten a whole clause.
+
+• angesichts = in view of, faced with: angesichts der hohen Preise
+• aufgrund = due to (more formal than wegen): aufgrund des Wetters
+• infolge = as a result of (an event): infolge eines Unfalls
+• hinsichtlich / bezüglich = regarding (mainly in letters): bezüglich Ihrer Anfrage
+• mithilfe = with the help of: mithilfe eines Wörterbuchs
+• anlässlich = on the occasion of: anlässlich seines Geburtstags
+• zugunsten = in favour of: zugunsten der Kinder
+• mangels = for lack of: mangels Beweisen
+• seitens = on the part of: seitens der Regierung
+• zwecks = for the purpose of: zwecks Klärung
+• ungeachtet = regardless of: ungeachtet der Kritik
+• oberhalb / unterhalb = above / below (place): oberhalb des Dorfes
+
+After them, articles and adjectives are in the genitive (des, der, des; plural der) and masculine and neuter nouns add -(e)s: infolge eines schweren Unfalls, hinsichtlich der neuen Regeln.
+
+Common mistake: Persian only adds the ezafe after "به دلیلِ" and the noun doesn't change, so learners forget the case: aufgrund das schlechte Wetter → aufgrund des schlechten Wetters.
+
+Common mistake: dropping the -s of masculine and neuter nouns: infolge des Unfall → infolge des Unfalls.
+
+Common mistake: using them in everyday speech, where they sound bureaucratic. To a friend: Wegen des Regens bleibe ich zu Hause, not Angesichts des Regens …
+
+Note: when a plural noun has no article or adjective, the genitive can't be seen, so the dative or von is used: mangels Beweisen, mithilfe von Freunden, aufgrund von Problemen.
+
+Note: mithilfe, aufgrund and zugunsten may also be written as two words (mit Hilfe, auf Grund, zu Gunsten); both spellings are correct.
+--- de
+In der Schriftsprache verlangen viele Präpositionen den Genitiv. Die meisten sind aus Nomen entstanden (Anlass → anlässlich, Folge → infolge) und ersetzen einen Nebensatz.
+
+• angesichts, aufgrund, infolge (Grund, Folge)
+• hinsichtlich, bezüglich (Bezug, vor allem in Briefen)
+• mithilfe, zwecks (Mittel, Zweck)
+• anlässlich, zugunsten, seitens, mangels, ungeachtet
+• oberhalb, unterhalb (Ort)
+
+Artikel und Adjektive stehen im Genitiv, maskuline und neutrale Nomen erhalten -(e)s: infolge eines schweren Unfalls.
+
+Typischer Fehler: Im Persischen ändert sich das Nomen nach der Präposition nicht (nur die Ezafe), deshalb fehlt der Genitiv: aufgrund das schlechte Wetter → aufgrund des schlechten Wetters.
+
+Typischer Fehler: fehlendes Genitiv-s: infolge des Unfall → infolge des Unfalls.
+
+Typischer Fehler: Diese Präpositionen klingen im Alltag zu förmlich: Wegen des Regens bleibe ich zu Hause, nicht Angesichts des Regens …
+
+Hinweis: Ist der Genitiv nicht erkennbar (Plural ohne Artikel), steht Dativ oder von: mangels Beweisen, mithilfe von Freunden, aufgrund von Problemen.
+
+Hinweis: Getrennt- und Zusammenschreibung sind beide korrekt: mithilfe / mit Hilfe, aufgrund / auf Grund, zugunsten / zu Gunsten.
+--- table
+Präposition | Bedeutung | Beispiel
+angesichts | in view of · با توجه به | angesichts der Lage
+aufgrund | due to · به دلیلِ | aufgrund des Wetters
+infolge | as a result of · در پیِ | infolge eines Unfalls
+hinsichtlich / bezüglich | regarding · در خصوصِ | bezüglich Ihrer Anfrage
+mithilfe | with the help of · به کمکِ | mithilfe eines Wörterbuchs
+anlässlich | on the occasion of · به مناسبتِ | anlässlich des Jubiläums
+zugunsten | in favour of · به نفعِ | zugunsten der Kinder
+mangels | for lack of · به علت نبودِ | mangels Beweisen
+--- examples
+*Angesichts der hohen Preise* kaufen viele Leute weniger ein. | با توجه به قیمت‌های بالا، خیلی‌ها کمتر خرید می‌کنند. | In view of the high prices, many people are buying less.
+*Aufgrund des Wetters* wurde das Konzert abgesagt. | به دلیل وضع هوا، کنسرت لغو شد. | Due to the weather, the concert was cancelled.
+*Infolge eines Unfalls* ist die Autobahn gesperrt. | در پی یک تصادف، بزرگراه بسته است. | As a result of an accident, the motorway is closed.
+*Bezüglich Ihrer Anfrage* teilen wir Ihnen Folgendes mit. | در خصوص درخواست شما، موارد زیر را به اطلاعتان می‌رسانیم. | Regarding your enquiry, we would like to inform you of the following.
+*Mithilfe einer App* lerne ich jeden Tag neue Wörter. | به کمک یک اپ هر روز کلمه‌های جدید یاد می‌گیرم. | With the help of an app I learn new words every day.
+*Anlässlich seines Geburtstags* gab es ein großes Fest. | به مناسبت تولدش جشن بزرگی برپا شد. | There was a big party on the occasion of his birthday.
+Der Verein sammelt Geld *zugunsten kranker Kinder*. | انجمن به نفع کودکان بیمار پول جمع می‌کند. | The association is collecting money for sick children.
+Der Angeklagte wurde *mangels Beweisen* freigesprochen. | متهم به علت نبود مدرک تبرئه شد. | The defendant was acquitted for lack of evidence.
+*Hinsichtlich der Kosten* gibt es noch offene Fragen. | در خصوص هزینه‌ها هنوز سؤال‌های بی‌جواب وجود دارد. | There are still open questions regarding the costs.
+*Seitens der Regierung* gab es keine Stellungnahme. | از طرف دولت هیچ اظهار نظری نشد. | There was no statement from the government.
+
+=== de-text-connectors
+level: B2
+cat: sentences
+title.fa: ربط‌دهنده‌های استدلال: einerseits … andererseits، zwar … aber، nicht nur … sondern auch
+title.en: Connectors for arguments: einerseits … andererseits, zwar … aber, nicht nur … sondern auch
+title.de: Konnektoren zum Argumentieren: einerseits … andererseits, zwar … aber
+keys: einerseits andererseits, on the one hand on the other hand, zwar aber, nicht nur sondern auch, not only but also, jedoch, allerdings, hingegen, dagegen, im Gegensatz dazu, however, whereas, by contrast, از یک طرف, از طرف دیگر, درست است که, نه تنها بلکه, در مقابل, Erörterung, Argumentation, Pro und Contra
+words: einerseits, andererseits, zwar, jedoch, allerdings, hingegen, dagegen, sondern
+see: de-two-part-conjunctions, de-concessive, de-causal-connectors, de-word-order-v2
+--- fa
+در متن‌های استدلالی (مقاله، ایمیل رسمی، بحث درباره‌ی موافق و مخالف) این ربط‌دهنده‌ها دو فکر را کنار هم می‌گذارند. پایه‌ی zwar … aber و nicht nur … sondern auch را در سطح B1 دیدی؛ اینجا جای دقیق کلمه‌ها و شکل‌های رسمی‌تر را می‌بینی.
+
+• einerseits … andererseits = از یک طرف … از طرف دیگر: دو جنبه‌ی یک موضوع. هر دو قیدند: یا جایگاه ۱ را می‌گیرند و فعل بلافاصله بعدشان می‌آید، یا بعد از فعل می‌آیند: Einerseits verdient er gut, andererseits hat er kaum Freizeit.
+• zwar … aber = درست است که … ولی: اول چیزی را قبول می‌کنی، بعد محدودش می‌کنی. zwar معمولاً بعد از فعل می‌آید؛ aber جمله‌ی دوم را شروع می‌کند و جایگاهی نمی‌گیرد: Das Hotel ist zwar teuer, aber der Service ist ausgezeichnet.
+• در متن رسمی به جای aber: doch، jedoch یا allerdings. jedoch و allerdings در جایگاه ۱ فعل را بلافاصله بعد از خود می‌آورند: Die Idee ist zwar gut, jedoch fehlt das Geld.
+• nicht nur … sondern auch = نه تنها … بلکه: nicht nur درست قبل از بخشی می‌آید که تأکید دارد: Sie spricht nicht nur Deutsch, sondern auch Arabisch.
+• برای مقایسه‌ی دو چیز متفاوت: hingegen / dagegen / im Gegensatz dazu (در مقابل)، یا جمله‌ی وابسته با während: Mein Bruder liebt Sport, ich hingegen lese lieber.
+
+اشتباه رایج: در فارسی «از یک طرف» ترتیب جمله را عوض نمی‌کند، برای همین بعد از einerseits فاعل را قبل از فعل می‌گذارند: Einerseits das Auto ist praktisch → Einerseits ist das Auto praktisch.
+
+اشتباه رایج: بعد از aber فعل را جابه‌جا می‌کنند، در حالی که بعد از aber ترتیب عادی می‌ماند: …, aber ist der Service gut → …, aber der Service ist gut. برعکس، بعد از jedoch در اول جمله فعل می‌آید: Jedoch fehlt das Geld.
+
+اشتباه رایج: sondern را با aber قاطی می‌کنند. sondern فقط بعد از نفی (nicht، kein) و برای جایگزینی می‌آید: Nicht nur Kinder, aber auch Erwachsene → Nicht nur Kinder, sondern auch Erwachsene.
+
+نکته: andererseits گاهی تنها می‌آید (بدون einerseits) و یعنی «از طرف دیگر»: Das ist teuer. Andererseits hält es lange.
+
+نکته: allerdings دو معنی دارد: «البته / ولی» برای محدود کردن، و در جواب کوتاه «کاملاً، البته که»: Hast du das gewusst? – Allerdings!
+--- en
+In argumentative texts (essays, formal emails, pros and cons) these connectors set two ideas side by side. You met the basics of zwar … aber and nicht nur … sondern auch at B1; here you see their exact position and more formal alternatives.
+
+• einerseits … andererseits = on the one hand … on the other hand: two sides of one topic. Both are adverbs: in position 1 the verb follows immediately, or they come after the verb: Einerseits verdient er gut, andererseits hat er kaum Freizeit.
+• zwar … aber = admittedly … but: you concede a point, then limit it. zwar usually comes after the verb; aber starts the second clause and takes no position: Das Hotel ist zwar teuer, aber der Service ist ausgezeichnet.
+• Instead of aber in formal texts: doch, jedoch or allerdings. jedoch and allerdings in position 1 are followed directly by the verb: Die Idee ist zwar gut, jedoch fehlt das Geld.
+• nicht nur … sondern auch = not only … but also: nicht nur stands right before the stressed part: Sie spricht nicht nur Deutsch, sondern auch Arabisch.
+• To contrast two different things: hingegen / dagegen / im Gegensatz dazu (by contrast), or a während clause: Mein Bruder liebt Sport, ich hingegen lese lieber.
+
+Common mistake: in Persian "از یک طرف" doesn't change the word order, so learners put the subject before the verb after einerseits: Einerseits das Auto ist praktisch → Einerseits ist das Auto praktisch.
+
+Common mistake: inverting after aber, which keeps normal order: …, aber ist der Service gut → …, aber der Service ist gut. By contrast, jedoch in position 1 is followed by the verb: Jedoch fehlt das Geld.
+
+Common mistake: mixing up sondern and aber. sondern only follows a negation (nicht, kein) and replaces something: Nicht nur Kinder, aber auch Erwachsene → Nicht nur Kinder, sondern auch Erwachsene.
+
+Note: andererseits can also stand alone (without einerseits) and means "then again": Das ist teuer. Andererseits hält es lange.
+
+Note: allerdings has two meanings: "however" (limiting), and as a short answer "indeed, certainly": Hast du das gewusst? – Allerdings!
+--- de
+Diese Konnektoren strukturieren Argumentationen (Erörterung, formelle E-Mail, Pro und Contra).
+
+• einerseits … andererseits: zwei Seiten eines Themas; Adverbien auf Position 1 (mit Inversion) oder im Mittelfeld: Einerseits verdient er gut, andererseits hat er kaum Freizeit.
+• zwar … aber: Einräumung und Einschränkung; zwar meist im Mittelfeld, aber auf Position 0: Das Hotel ist zwar teuer, aber der Service ist ausgezeichnet.
+• Formeller statt aber: doch, jedoch, allerdings (jedoch und allerdings auf Position 1 mit Inversion): Die Idee ist zwar gut, jedoch fehlt das Geld.
+• nicht nur … sondern auch: nicht nur steht direkt vor dem betonten Teil.
+• Gegensatz: hingegen, dagegen, im Gegensatz dazu, während: Mein Bruder liebt Sport, ich hingegen lese lieber.
+
+Typischer Fehler: keine Inversion nach einerseits, weil das Persische hier die Wortstellung nicht ändert: Einerseits das Auto ist praktisch → Einerseits ist das Auto praktisch.
+
+Typischer Fehler: Inversion nach aber: …, aber ist der Service gut → …, aber der Service ist gut. Nach jedoch auf Position 1 dagegen Inversion: Jedoch fehlt das Geld.
+
+Typischer Fehler: aber statt sondern nach Negation: Nicht nur Kinder, aber auch Erwachsene → Nicht nur Kinder, sondern auch Erwachsene.
+
+Hinweis: andererseits kann auch allein stehen: Das ist teuer. Andererseits hält es lange.
+
+Hinweis: allerdings bedeutet einschränkend „jedoch“, als Antwort aber „ja, gewiss“: Hast du das gewusst? – Allerdings!
+--- table
+Konnektor | Stellung | Beispiel
+einerseits … andererseits | Position 1 oder Mittelfeld | *Einerseits ist* es billig, *andererseits ist* es laut.
+zwar … aber | zwar im Mittelfeld, aber auf Position 0 | Es ist *zwar* billig, *aber* es ist laut.
+nicht nur … sondern auch | vor dem betonten Teil | Es ist *nicht nur* billig, *sondern auch* schön.
+jedoch | Position 1 oder Mittelfeld | Es ist billig. *Jedoch ist* es laut.
+hingegen | oft nach dem Subjekt | Er ist laut, sie *hingegen* ist ruhig.
+--- examples
+*Einerseits* möchte ich reisen, *andererseits* fehlt mir das Geld. | از یک طرف دلم می‌خواهد سفر کنم، از طرف دیگر پولش را ندارم. | On the one hand I'd like to travel, on the other hand I don't have the money.
+Die Wohnung ist *zwar* klein, *aber* sie liegt sehr zentral. | آپارتمان درست است که کوچک است، ولی خیلی مرکزی است. | The flat is small, admittedly, but it's very central.
+Er spricht *nicht nur* Englisch, *sondern auch* Chinesisch. | او نه تنها انگلیسی، بلکه چینی هم صحبت می‌کند. | He speaks not only English but also Chinese.
+Das Angebot klingt gut. *Allerdings* *müssen* wir die Kosten prüfen. | پیشنهاد خوب به نظر می‌رسد. البته باید هزینه‌ها را بررسی کنیم. | The offer sounds good. However, we have to check the costs.
+Mein Mann kocht gern, ich *hingegen* esse lieber im Restaurant. | شوهرم آشپزی را دوست دارد، من در مقابل ترجیح می‌دهم در رستوران غذا بخورم. | My husband likes cooking; I, on the other hand, prefer eating out.
+Das Projekt war *zwar* teuer, *jedoch* *hat* es sich gelohnt. | پروژه درست است که گران بود، اما ارزشش را داشت. | The project was expensive, admittedly, but it was worth it.
+Homeoffice hat *einerseits* Vorteile, *andererseits* aber auch Nachteile. | کار در خانه از یک طرف مزایایی دارد، ولی از طرف دیگر معایبی هم دارد. | Working from home has advantages on the one hand, but also disadvantages on the other.
+*Nicht nur* die Kinder, *sondern auch* die Eltern hatten viel Spaß. | نه تنها بچه‌ها، بلکه پدر و مادرها هم خیلی خوش گذراندند. | Not only the children but also the parents had a lot of fun.
+In der Stadt ist es laut. Auf dem Land *dagegen* ist es sehr ruhig. | در شهر سر و صدا زیاد است. در مقابل، در روستا خیلی آرام است. | It's noisy in the city. In the country, by contrast, it's very quiet.
+Das ist teuer. *Andererseits* *hält* es viele Jahre. | گران است. از طرف دیگر سال‌ها دوام می‌آورد. | It's expensive. Then again, it lasts for years.
+
+=== de-konjunktiv-formal
+level: B2
+cat: verbs
+title.fa: Konjunktiv II برای ادب و فاصله‌ی رسمی: Ich hätte eine Frage، Wären Sie so freundlich …
+title.en: Konjunktiv II for politeness and formal distance: Ich hätte eine Frage, Wären Sie so freundlich …
+title.de: Konjunktiv II für Höflichkeit und Distanz
+keys: höflich, formell, Höflichkeit, polite request, formal request, Ich hätte eine Frage, Wären Sie so freundlich, Würden Sie, Dürfte ich, Wäre es möglich, Würde es Ihnen etwas ausmachen, would you mind, Ich würde sagen, Ich wäre Ihnen dankbar, Ich wollte fragen, درخواست رسمی, مؤدبانه, ادب, ایمیل رسمی, اشکالی ندارد
+words: ausmachen, dankbar
+see: de-konjunktiv-polite, de-konjunktiv2, de-modal-particles
+--- fa
+در سطح A2 جمله‌هایی مثل Könnten Sie mir helfen? را یاد گرفتی. در محل کار، ایمیل رسمی و صحبت با غریبه‌ها، آلمانی‌ها با Konjunktiv II فاصله و احترام نشان می‌دهند: خواسته، نظر یا انتقاد را نرم‌تر و غیرمستقیم‌تر می‌گویند.
+
+• Ich hätte eine Frage / eine Bitte (سؤالی / خواهشی داشتم): مقدمه‌ی مؤدبانه برای شروع صحبت؛ با da نرم‌تر: Ich hätte da noch eine Frage.
+• Wären Sie so freundlich / nett, … zu + مصدر? (لطف می‌کنید …؟): Wären Sie so freundlich, mir das Salz zu geben?
+• Dürfte ich …? (اجازه می‌فرمایید …؟)، مؤدبانه‌تر از Darf ich: Dürfte ich kurz Ihr Telefon benutzen?
+• Wäre es möglich, … zu + مصدر? (امکانش هست …؟): Wäre es möglich, den Termin zu verschieben?
+• Würde es Ihnen etwas ausmachen, … zu + مصدر? (اشکالی ندارد اگر …؟): Würde es Ihnen etwas ausmachen, das Fenster zu schließen?
+• Hätten Sie einen Moment Zeit? (یک لحظه وقت دارید؟)
+
+Konjunktiv II نظر و انتقاد را هم نرم می‌کند:
+
+• Ich würde sagen, … / Ich würde vorschlagen, … (به نظرم …، پیشنهاد می‌کنم …)
+• Es wäre besser / sinnvoll, wenn … (بهتر است اگر …)
+• Ich hätte gedacht, … (فکر می‌کردم …)، وقتی با کسی موافق نیستی.
+• پایان ایمیل رسمی: Ich wäre Ihnen dankbar, wenn Sie mir bald antworten könnten.
+
+Präteritum هم فاصله‌ی مؤدبانه می‌سازد: Ich wollte fragen, ob … (می‌خواستم بپرسم که آیا …)؛ گارسون: Was wollten Sie bestellen?
+
+اشتباه رایج: در فارسی «یک سؤال دارم» کاملاً مؤدبانه است، ولی در موقعیت رسمی آلمانی کمی مستقیم به نظر می‌رسد: Ich habe eine Frage → Ich hätte eine Frage.
+
+اشتباه رایج: بعد از Wären Sie so freundlich و Würde es Ihnen etwas ausmachen، ساختار zu + مصدر را فراموش می‌کنند: Wären Sie so freundlich, mir helfen? → Wären Sie so freundlich, mir zu helfen?
+
+اشتباه رایج: dürfte را با durfte (گذشته) قاطی می‌کنند؛ اوملاوت مهم است: Durfte ich Sie etwas fragen? → Dürfte ich Sie etwas fragen?
+
+نکته: جواب Würde es Ihnen etwas ausmachen …? برعکس است: «نه» یعنی موافقم (اشکالی ندارد): Nein, gar nicht. / Natürlich nicht.
+
+نکته: dürfte در جمله‌ی خبری معنی «احتمالاً» دارد (Das dürfte reichen)؛ در سؤال با ich یا wir معنی اجازه‌خواستن مؤدبانه دارد.
+--- en
+At A2 you learned sentences like Könnten Sie mir helfen? At work, in formal emails and with strangers, Germans use Konjunktiv II to show distance and respect: wishes, opinions and criticism become softer and more indirect.
+
+• Ich hätte eine Frage / eine Bitte (I have a question / a request): a polite opener; softer with da: Ich hätte da noch eine Frage.
+• Wären Sie so freundlich / nett, … zu + infinitive? (Would you be so kind as to …?): Wären Sie so freundlich, mir das Salz zu geben?
+• Dürfte ich …? (Might I …?), more polite than Darf ich: Dürfte ich kurz Ihr Telefon benutzen?
+• Wäre es möglich, … zu + infinitive? (Would it be possible to …?): Wäre es möglich, den Termin zu verschieben?
+• Würde es Ihnen etwas ausmachen, … zu + infinitive? (Would you mind …?): Würde es Ihnen etwas ausmachen, das Fenster zu schließen?
+• Hätten Sie einen Moment Zeit? (Do you have a moment?)
+
+Konjunktiv II also softens opinions and criticism:
+• Ich würde sagen, … / Ich würde vorschlagen, … (I'd say …, I'd suggest …)
+• Es wäre besser / sinnvoll, wenn … (It would be better / sensible if …)
+• Ich hätte gedacht, … (I would have thought …), when you disagree.
+• Ending a formal email: Ich wäre Ihnen dankbar, wenn Sie mir bald antworten könnten.
+
+The Präteritum also creates polite distance: Ich wollte fragen, ob … (I wanted to ask whether …); a waiter: Was wollten Sie bestellen?
+
+Common mistake: in Persian "I have a question" is perfectly polite, but in formal German it can sound a little direct: Ich habe eine Frage → Ich hätte eine Frage.
+
+Common mistake: forgetting zu + infinitive after Wären Sie so freundlich and Würde es Ihnen etwas ausmachen: Wären Sie so freundlich, mir helfen? → Wären Sie so freundlich, mir zu helfen?
+
+Common mistake: confusing dürfte with durfte (past); the umlaut matters: Durfte ich Sie etwas fragen? → Dürfte ich Sie etwas fragen?
+
+Note: the answer to Würde es Ihnen etwas ausmachen …? works the other way round: "no" means "I don't mind": Nein, gar nicht. / Natürlich nicht.
+
+Note: in a statement dürfte means "probably" (Das dürfte reichen); only in a question with ich or wir does it ask for permission.
+--- de
+Auf A2-Niveau: Könnten Sie mir helfen? Im Beruf, in formellen E-Mails und mit Fremden schafft der Konjunktiv II Distanz und Respekt; Bitten, Meinungen und Kritik werden abgeschwächt.
+
+• Ich hätte eine Frage / eine Bitte; Ich hätte da noch eine Frage.
+• Wären Sie so freundlich / nett, mir das Salz zu geben?
+• Dürfte ich kurz Ihr Telefon benutzen? (höflicher als Darf ich)
+• Wäre es möglich, den Termin zu verschieben?
+• Würde es Ihnen etwas ausmachen, das Fenster zu schließen?
+• Hätten Sie einen Moment Zeit?
+
+Abschwächung von Meinungen: Ich würde sagen / vorschlagen, …; Es wäre besser, wenn …; Ich hätte gedacht, … Briefschluss: Ich wäre Ihnen dankbar, wenn Sie mir bald antworten könnten.
+
+Auch das Präteritum schafft Distanz: Ich wollte fragen, ob …; Was wollten Sie bestellen?
+
+Typischer Fehler: Im Persischen ist „ich habe eine Frage“ höflich genug, im formellen Deutsch wirkt es etwas direkt: Ich habe eine Frage → Ich hätte eine Frage.
+
+Typischer Fehler: fehlendes zu: Wären Sie so freundlich, mir helfen? → Wären Sie so freundlich, mir zu helfen?
+
+Typischer Fehler: durfte statt dürfte: Durfte ich Sie etwas fragen? → Dürfte ich Sie etwas fragen?
+
+Hinweis: Auf Würde es Ihnen etwas ausmachen …? bedeutet „nein“ Zustimmung: Nein, gar nicht.
+
+Hinweis: Im Aussagesatz bedeutet dürfte eine Vermutung (Das dürfte reichen), in der Frage mit ich/wir eine höfliche Bitte um Erlaubnis.
+--- table
+direkt | höflich / distanziert
+Ich habe eine Frage. | Ich *hätte* eine Frage.
+Geben Sie mir das Salz! | *Wären* Sie so freundlich, mir das Salz *zu geben*?
+Darf ich hier sitzen? | *Dürfte* ich hier sitzen?
+Können wir den Termin verschieben? | *Wäre* es möglich, den Termin *zu verschieben*?
+Das ist falsch. | Ich *würde sagen*, das stimmt nicht ganz.
+--- examples
+Entschuldigung, ich *hätte* eine Frage. | ببخشید، یک سؤال داشتم. | Excuse me, I have a question.
+*Wären* Sie so freundlich, mir kurz *zu helfen*? | لطف می‌کنید یک لحظه به من کمک کنید؟ | Would you be so kind as to help me for a moment?
+*Dürfte* ich kurz Ihr Telefon *benutzen*? | اجازه می‌دهید یک لحظه از تلفنتان استفاده کنم؟ | Might I use your phone for a moment?
+*Wäre* es möglich, den Termin auf Freitag *zu verschieben*? | امکانش هست قرار را به جمعه موکول کنیم؟ | Would it be possible to move the appointment to Friday?
+*Würde* es Ihnen etwas *ausmachen*, leiser zu sprechen? | اشکالی ندارد کمی آهسته‌تر صحبت کنید؟ | Would you mind speaking more quietly?
+Ich *wäre* Ihnen sehr *dankbar*, wenn Sie mir bald antworten könnten. | خیلی ممنون می‌شوم اگر زود جوابم را بدهید. | I would be very grateful if you could reply soon.
+Ich *würde vorschlagen*, dass wir eine Pause machen. | پیشنهاد می‌کنم کمی استراحت کنیم. | I would suggest that we take a break.
+*Hätten* Sie einen Moment Zeit? | یک لحظه وقت دارید؟ | Do you have a moment?
+Ich *wollte* fragen, ob das Zimmer noch frei ist. | می‌خواستم بپرسم که آیا اتاق هنوز خالی است. | I wanted to ask whether the room is still available.
+*Es wäre besser*, wenn wir früher anfangen würden. | بهتر است زودتر شروع کنیم. | It would be better if we started earlier.
+
+=== de-indem
+level: B2
+cat: sentences
+title.fa: بیان روش: indem، dadurch dass، ohne dass، (an)statt dass
+title.en: Saying how: indem, dadurch dass, ohne dass, (an)statt dass
+title.de: Modalsätze: indem, dadurch dass, ohne dass, (an)statt dass
+keys: indem, dadurch dass, Modalsatz, Art und Weise, by doing, by -ing, ohne dass, ohne zu, without doing, anstatt dass, statt zu, instead of, wodurch, با انجام دادن, از راه, بدون اینکه, به جای اینکه, روش
+words: indem, wodurch, anstatt
+see: de-infinitive-zu, de-um-zu-damit, de-causal-connectors, de-correlates
+--- fa
+برای گفتن اینکه کاری «چطور» یا «از چه راهی» انجام می‌شود (در فارسی «با …کردن»، در انگلیسی by + ‎-ing‎)، آلمانی از indem استفاده می‌کند. indem جمله‌ی وابسته می‌سازد و فعل به آخر می‌رود: Man lernt eine Sprache am besten, indem man viel spricht.
+
+• جمله‌ی indem جواب سؤال wie? است: Wie kann ich Geld sparen? – Indem du weniger auswärts isst.
+• dadurch, dass = همان indem با تأکید بیشتر روی روش یا علت. dadurch در جمله‌ی اصلی می‌ماند و dass جمله‌ی وابسته را شروع می‌کند: Er hat dadurch abgenommen, dass er jeden Tag Rad fährt.
+• ohne … zu / ohne dass = بدون اینکه. اگر فاعل دو جمله یکی است، ohne … zu؛ اگر فرق دارد، ohne dass: Er ging, ohne sich zu verabschieden. / Er ging, ohne dass ich es merkte.
+• (an)statt … zu / (an)statt dass = به جای اینکه: Statt zu lernen, spielt er Computerspiele. / Anstatt dass er hilft, sieht er nur zu.
+• wodurch (که در نتیجه‌ی آن) جمله‌ی بعدی را به کل جمله‌ی قبل وصل می‌کند: Es regnete stark, wodurch die Straßen überflutet wurden.
+
+اشتباه رایج: «با …کردن» فارسی یا by + ‎-ing‎ انگلیسی را با mit و مصدر ترجمه می‌کنند: Mit viel sprechen lernt man → Indem man viel spricht, lernt man. (شکل اسمی هم درست است: Durch häufiges Sprechen lernt man.)
+
+اشتباه رایج: indem را به معنی «در حالی که» به کار می‌برند. برای همزمانی während لازم است: Indem ich koche, höre ich Musik → Während ich koche, höre ich Musik.
+
+اشتباه رایج: بعد از indem فعل را آخر نمی‌گذارند: …, indem man spricht viel → …, indem man viel spricht.
+
+نکته: بعد از ohne dass نفی دوباره نمی‌آید، چون ohne خودش منفی است: Er ging, ohne dass es niemand merkte → Er ging, ohne dass es jemand merkte.
+--- en
+To say how or by what means something is done (English by + -ing), German uses indem. indem starts a subordinate clause, so the verb goes to the end: Man lernt eine Sprache am besten, indem man viel spricht.
+
+• An indem clause answers the question wie?: Wie kann ich Geld sparen? – Indem du weniger auswärts isst.
+• dadurch, dass = like indem, with more stress on the means or cause. dadurch stays in the main clause and dass starts the subordinate clause: Er hat dadurch abgenommen, dass er jeden Tag Rad fährt.
+• ohne … zu / ohne dass = without: same subject in both clauses → ohne … zu; different subjects → ohne dass: Er ging, ohne sich zu verabschieden. / Er ging, ohne dass ich es merkte.
+• (an)statt … zu / (an)statt dass = instead of: Statt zu lernen, spielt er Computerspiele. / Anstatt dass er hilft, sieht er nur zu.
+• wodurch (as a result of which) links a clause to the whole previous sentence: Es regnete stark, wodurch die Straßen überflutet wurden.
+
+Common mistake: translating Persian "با …کردن" or English by + -ing with mit + infinitive: Mit viel sprechen lernt man → Indem man viel spricht, lernt man. (A noun also works: Durch häufiges Sprechen lernt man.)
+
+Common mistake: using indem for "while". For two things at the same time you need während: Indem ich koche, höre ich Musik → Während ich koche, höre ich Musik.
+
+Common mistake: not moving the verb to the end after indem: …, indem man spricht viel → …, indem man viel spricht.
+
+Note: no second negation after ohne dass, because ohne is already negative: Er ging, ohne dass es niemand merkte → Er ging, ohne dass es jemand merkte.
+--- de
+Modalsätze nennen das Mittel oder die Art und Weise (Frage: wie?). indem leitet einen Nebensatz ein: Man lernt eine Sprache am besten, indem man viel spricht.
+
+• dadurch, dass: wie indem, mit Betonung des Mittels; dadurch steht im Hauptsatz: Er hat dadurch abgenommen, dass er jeden Tag Rad fährt.
+• ohne … zu (gleiches Subjekt) / ohne dass (verschiedene Subjekte): Er ging, ohne sich zu verabschieden. / Er ging, ohne dass ich es merkte.
+• (an)statt … zu / (an)statt dass: Statt zu lernen, spielt er Computerspiele.
+• wodurch bezieht sich auf den ganzen vorigen Satz: Es regnete stark, wodurch die Straßen überflutet wurden.
+
+Typischer Fehler: persisches „با …کردن“ bzw. englisches by + -ing wörtlich übersetzt: Mit viel sprechen lernt man → Indem man viel spricht, lernt man.
+
+Typischer Fehler: indem im Sinn von „während“: Indem ich koche, höre ich Musik → Während ich koche, höre ich Musik.
+
+Typischer Fehler: keine Verbendstellung: …, indem man spricht viel → …, indem man viel spricht.
+
+Hinweis: Nach ohne dass keine doppelte Verneinung: Er ging, ohne dass es niemand merkte → Er ging, ohne dass es jemand merkte.
+--- table
+Konnektor | Bedeutung | Beispiel
+indem | by doing · با …کردن | Sie spart Geld, *indem* sie selbst *kocht*.
+dadurch, dass | by (means of) · از این راه که | Er hat *dadurch* abgenommen, *dass* er Rad *fährt*.
+ohne … zu / ohne dass | without · بدون اینکه | Er ging, *ohne* sich *zu verabschieden*.
+(an)statt … zu / (an)statt dass | instead of · به جای اینکه | *Statt zu lernen*, spielt er Computerspiele.
+--- examples
+Man lernt eine Sprache am besten, *indem* man viel *spricht*. | زبان را بهتر از همه با زیاد صحبت کردن یاد می‌گیری. | The best way to learn a language is by speaking a lot.
+Sie spart Geld, *indem* sie mit dem Fahrrad zur Arbeit *fährt*. | با دوچرخه سر کار رفتن پول پس‌انداز می‌کند. | She saves money by cycling to work.
+Er hat *dadurch* viel gelernt, *dass* er im Ausland *gearbeitet hat*. | از راه کار کردن در خارج چیزهای زیادی یاد گرفت. | He learned a lot by working abroad.
+Er verließ den Raum, *ohne* ein Wort *zu sagen*. | بدون اینکه کلمه‌ای بگوید، اتاق را ترک کرد. | He left the room without saying a word.
+Die Kinder sind weggelaufen, *ohne dass* wir es *gemerkt haben*. | بچه‌ها رفتند، بدون اینکه ما متوجه شویم. | The children ran off without us noticing.
+*Statt zu lernen*, spielt er den ganzen Tag Computerspiele. | به جای درس خواندن، تمام روز بازی کامپیوتری می‌کند. | Instead of studying, he plays computer games all day.
+*Anstatt dass* er mir *hilft*, sieht er nur zu. | به جای اینکه به من کمک کند، فقط تماشا می‌کند. | Instead of helping me, he just watches.
+Wie kann ich meine Aussprache verbessern? – *Indem* du laut *liest*. | چطور می‌توانم تلفظم را بهتر کنم؟ – با بلند خواندن. | How can I improve my pronunciation? – By reading aloud.
+Es hat stark geregnet, *wodurch* viele Keller *überflutet wurden*. | باران شدیدی آمد و در نتیجه زیرزمین‌های زیادی را آب گرفت. | It rained heavily, as a result of which many cellars were flooded.
+Du kannst den Fehler beheben, *indem* du das Programm neu *startest*. | می‌توانی با دوباره راه‌اندازی کردن برنامه، خطا را برطرف کنی. | You can fix the error by restarting the program.
+
+=== de-correlates
+level: B2
+cat: sentences
+title.fa: کلمه‌های پیش‌جمله (Korrelat): Ich freue mich darauf, dass …
+title.en: Placeholders before clauses (correlates): Ich freue mich darauf, dass …
+title.de: Korrelate: darauf, dass … / es …, dass
+keys: Korrelat, Pronominaladverb, darauf dass, daran dass, darüber dass, davon dass, es dass, placeholder, da-compound, da-Wort, sich freuen darauf, warten darauf, es hängt davon ab, woran, worauf, ضمیر قیدی, منتظرم که, بستگی دارد
+words: darauf, daran, darüber, davon, dafür, dazu, danach, davor, dabei, woran, worauf, worüber
+see: de-verbs-prepositions, de-infinitive-zu, de-weil-dass, de-indem
+--- fa
+وقتی فعلی حرف اضافه‌ی ثابت دارد (sich freuen auf، denken an، sich ärgern über)، مفعولش می‌تواند به جای اسم یک جمله‌ی کامل باشد. آن‌وقت در جمله‌ی اصلی da(r) + حرف اضافه می‌آید و بعد جمله‌ی dass، ob، کلمه‌ی پرسشی یا zu + مصدر: Ich freue mich darauf, dass du kommst.
+
+ساختن: da + حرف اضافه؛ اگر حرف اضافه با واکه شروع شود، r اضافه می‌شود: dafür، damit، davon، dazu؛ darauf، daran، darüber، darum.
+
+• با dass: Ich denke daran, dass morgen Feiertag ist.
+• با zu + مصدر (وقتی فاعل یکی است): Ich freue mich darauf, dich zu sehen.
+• با ob یا کلمه‌ی پرسشی: Es hängt davon ab, ob es regnet. / Wir sprechen darüber, wie wir das lösen.
+
+es هم همین نقش را برای فاعل یا مفعولِ بدون حرف اضافه دارد: Es freut mich, dass du da bist. / Ich finde es gut, dass du hilfst. اگر جمله‌ی dass اول بیاید، es حذف می‌شود: Dass du da bist, freut mich.
+
+• گاهی Korrelat لازم است (Es hängt davon ab, ob …) و گاهی اختیاری: Ich habe (darauf) gewartet, dass du anrufst.
+
+اشتباه رایج: در فارسی «منتظرم که …» حرف اضافه ندارد، برای همین da-word را جا می‌اندازند یا حرف اضافه را تنها قبل از dass می‌گذارند: Ich warte auf, dass du anrufst → Ich warte darauf, dass du anrufst.
+
+اشتباه رایج: به جای da-word، حرف اضافه + es یا das می‌گذارند: Ich freue mich auf es → Ich freue mich darauf.
+
+اشتباه رایج: حرف اضافه را از فعل فارسی ترجمه می‌کنند («فکر کردن به» → zu): Ich denke dazu, dass … → Ich denke daran, dass …
+
+نکته: برای آدم‌ها da-word به کار نمی‌رود؛ حرف اضافه + ضمیر لازم است: Ich denke an sie (به او فکر می‌کنم). در سؤال هم: Woran denkst du? (به چه چیزی) / An wen denkst du? (به چه کسی).
+--- en
+When a verb has a fixed preposition (sich freuen auf, denken an, sich ärgern über), its object can be a whole clause instead of a noun. The main clause then has da(r) + preposition, followed by a dass clause, ob, a question word or zu + infinitive: Ich freue mich darauf, dass du kommst.
+
+Form: da + preposition; if the preposition starts with a vowel, add r: dafür, damit, davon, dazu; darauf, daran, darüber, darum.
+
+• with dass: Ich denke daran, dass morgen Feiertag ist.
+• with zu + infinitive (same subject): Ich freue mich darauf, dich zu sehen.
+• with ob or a question word: Es hängt davon ab, ob es regnet. / Wir sprechen darüber, wie wir das lösen.
+
+es does the same job for a subject or an object without a preposition: Es freut mich, dass du da bist. / Ich finde es gut, dass du hilfst. If the dass clause comes first, es disappears: Dass du da bist, freut mich.
+
+• Sometimes the correlate is required (Es hängt davon ab, ob …), sometimes optional: Ich habe (darauf) gewartet, dass du anrufst.
+
+Common mistake: Persian "I'm waiting for you to …" needs no preposition, so learners drop the da-word or leave the bare preposition before dass: Ich warte auf, dass du anrufst → Ich warte darauf, dass du anrufst.
+
+Common mistake: using preposition + es or das instead of a da-word: Ich freue mich auf es → Ich freue mich darauf.
+
+Common mistake: taking the preposition from the Persian verb ("فکر کردن به" → zu): Ich denke dazu, dass … → Ich denke daran, dass …
+
+Note: for people there is no da-word; use preposition + pronoun: Ich denke an sie. In questions: Woran denkst du? (what) / An wen denkst du? (whom).
+--- de
+Verben mit fester Präposition (sich freuen auf, denken an, sich ärgern über) können statt eines Nomens einen Satz anschließen. Im Hauptsatz steht dann ein Pronominaladverb (da(r) + Präposition) als Korrelat: Ich freue mich darauf, dass du kommst.
+
+Bildung: da + Präposition, vor Vokal mit r: dafür, davon, dazu; darauf, daran, darüber.
+
+• mit dass-Satz: Ich denke daran, dass morgen Feiertag ist.
+• mit zu-Infinitiv (gleiches Subjekt): Ich freue mich darauf, dich zu sehen.
+• mit ob- oder w-Satz: Es hängt davon ab, ob es regnet.
+
+Auch es ist ein Korrelat (für Subjekt- und Objektsätze): Es freut mich, dass du da bist. Steht der Nebensatz vorn, entfällt es: Dass du da bist, freut mich.
+
+• Manchmal ist das Korrelat obligatorisch (Es hängt davon ab, ob …), manchmal fakultativ: Ich habe (darauf) gewartet, dass du anrufst.
+
+Typischer Fehler: Das Persische braucht hier keine Präposition, deshalb fehlt das Pronominaladverb: Ich warte auf, dass du anrufst → Ich warte darauf, dass du anrufst.
+
+Typischer Fehler: Präposition + es statt Pronominaladverb: Ich freue mich auf es → Ich freue mich darauf.
+
+Typischer Fehler: Präposition aus dem Persischen übertragen: Ich denke dazu, dass … → Ich denke daran, dass …
+
+Hinweis: Bei Personen kein Pronominaladverb, sondern Präposition + Pronomen: Ich denke an sie. Frage: Woran denkst du? / An wen denkst du?
+--- table
+Verb + Präposition | mit Korrelat und Nebensatz
+sich freuen auf | Ich freue mich *darauf*, dich *zu sehen*.
+denken an | Denk *daran*, die Tür *abzuschließen*!
+sich ärgern über | Er ärgert sich *darüber*, *dass* der Zug Verspätung hat.
+abhängen von | Es hängt *davon* ab, *ob* wir Zeit haben.
+sich kümmern um | Ich kümmere mich *darum*, *dass* alles klappt.
+es (Subjekt) | *Es* freut mich, *dass* du da bist.
+--- examples
+Ich freue mich *darauf*, dich bald *zu sehen*. | مشتاقم به‌زودی ببینمت. | I'm looking forward to seeing you soon.
+Wir warten *darauf*, *dass* der Regen aufhört. | منتظریم که باران بند بیاید. | We're waiting for the rain to stop.
+Denk bitte *daran*, die Tür *abzuschließen*. | لطفاً یادت باشد در را قفل کنی. | Please remember to lock the door.
+Es hängt *davon* ab, *ob* ich morgen frei habe. | بستگی دارد به اینکه فردا مرخصی داشته باشم یا نه. | It depends on whether I have tomorrow off.
+Sie ärgert sich *darüber*, *dass* niemand ihr geholfen hat. | از اینکه کسی کمکش نکرده، ناراحت و عصبانی است. | She is annoyed that nobody helped her.
+*Es* freut mich sehr, *dass* Sie gekommen sind. | خیلی خوشحالم که تشریف آوردید. | I'm very pleased that you came.
+Ich kümmere mich *darum*, *dass* alles pünktlich fertig wird. | ترتیبی می‌دهم که همه‌چیز سر وقت آماده شود. | I'll make sure that everything is ready on time.
+Wir haben lange *darüber* gesprochen, *wie* wir das Problem lösen können. | مدت زیادی درباره‌ی اینکه چطور مسئله را حل کنیم صحبت کردیم. | We talked for a long time about how we can solve the problem.
+Ich finde *es* wichtig, *dass* alle mitmachen. | به نظرم مهم است که همه شرکت کنند. | I think it's important that everyone takes part.
+Er besteht *darauf*, die Rechnung *zu bezahlen*. | اصرار دارد که صورت‌حساب را خودش بپردازد. | He insists on paying the bill.
 
 === de-modal-subjective
 level: C1
@@ -305,8 +1224,8 @@ cat: verbs
 title.fa: فعل‌های مُدال برای حدس و ادعا: muss، dürfte، soll، will
 title.en: Modal verbs for guesses and claims: muss, dürfte, soll, will
 title.de: Subjektiver Gebrauch der Modalverben
-keys: subjektive Modalverben, Vermutung, Behauptung, deduction, muss gewesen sein, dürfte, soll angeblich, will gesehen haben, kann nicht, حدس, شایعه, ادعا
-see: de-modal-verbs, de-future-perfect, de-konjunktiv1
+keys: subjektive Modalverben, Vermutung, Behauptung, deduction, muss gewesen sein, dürfte, soll angeblich, will gesehen haben, kann nicht, حدس, شایعه, ادعا, Infinitiv Perfekt, soll gewesen sein, muss gewesen sein, must have been, can't have, is said to have, angeblich, wahrscheinlich, گفته می‌شود
+see: de-modal-verbs, de-future-perfect, de-konjunktiv1, de-konjunktiv1
 --- fa
 فعل‌های مُدال جز معنی اصلی، میزان اطمینان گوینده را هم نشان می‌دهند:
 
@@ -318,6 +1237,20 @@ see: de-modal-verbs, de-future-perfect, de-konjunktiv1
 • will = خودش ادعا می‌کند: Er will nichts gesehen haben.
 
 برای گذشته: مُدال + Partizip II + haben/sein: Sie muss den Zug verpasst haben (حتماً قطار را از دست داده).
+
+درجه‌ی اطمینان، از زیاد به کم: muss → wird (wohl) → dürfte → kann → könnte. اگر کاملاً مطمئن باشی، بدون مُدال می‌گویی: Er ist krank.
+
+• برای گذشته، خودِ مُدال در حال می‌ماند و فقط مصدر گذشته می‌شود (Infinitiv Perfekt): Er muss krank gewesen sein (حتماً مریض بوده).
+• اگر خودِ مُدال را گذشته کنی، معنی عینی می‌شود: Er musste zu Hause bleiben (مجبور بود در خانه بماند).
+• در خبرها soll همان کار Konjunktiv I را می‌کند، ولی کوتاه‌تر است: Laut Zeugen soll der Fahrer zu schnell gefahren sein.
+
+اشتباه رایج: برای حدس درباره‌ی گذشته، مُدال را گذشته می‌کنند (مثل «باید … می‌بود» در فارسی): Er musste krank sein → Er muss krank gewesen sein.
+
+اشتباه رایج: will را از روی انگلیسی برای آینده به کار می‌برند؛ در آلمانی will یعنی «می‌خواهد» یا «ادعا می‌کند»: Ich will morgen kommen (یعنی می‌خواهم بیایم) → برای آینده: Ich werde morgen kommen.
+
+اشتباه رایج: soll را همیشه «باید» ترجمه می‌کنند. در خبر و شایعه یعنی «گفته می‌شود»: Er soll reich sein = گفته می‌شود پولدار است (نه «باید پولدار باشد»).
+
+نکته: dürfte در این معنی ربطی به «اجازه» ندارد: Das dürfte stimmen = احتمالاً درست است.
 --- en
 Besides their basic meaning, modals show how sure the speaker is:
 • muss = must be (almost certain): Er muss krank sein.
@@ -328,14 +1261,47 @@ Besides their basic meaning, modals show how sure the speaker is:
 • will = claims to: Er will nichts gesehen haben.
 
 For the past: modal + participle + haben/sein: Sie muss den Zug verpasst haben.
+
+Degree of certainty, from high to low: muss → wird (wohl) → dürfte → kann → könnte. If you are completely sure, use no modal: Er ist krank.
+
+• For the past, the modal stays in the present and only the infinitive becomes past (perfect infinitive): Er muss krank gewesen sein (he must have been ill).
+• If the modal itself is past, the meaning is objective: Er musste zu Hause bleiben (he had to stay at home).
+• In the news, soll does the job of Konjunktiv I in a shorter way: Laut Zeugen soll der Fahrer zu schnell gefahren sein.
+
+Common mistake: putting the modal in the past for a guess about the past (Persian also puts "باید" in the past): Er musste krank sein → Er muss krank gewesen sein.
+
+Common mistake: using will for the future, as in English; German will means "wants" or "claims": Ich will morgen kommen (= I want to come) → for the future: Ich werde morgen kommen.
+
+Common mistake: always translating soll as "should". In news and rumours it means "is said to": Er soll reich sein = he is said to be rich.
+
+Note: dürfte in this sense has nothing to do with permission: Das dürfte stimmen = that's probably right.
 --- de
 Subjektive Modalverben: muss (sicher), dürfte (wahrscheinlich), kann/könnte (möglich), kann nicht (unmöglich), soll (fremde Behauptung), will (eigene Behauptung). Vergangenheit: Modalverb + Infinitiv Perfekt.
+
+Grad der Sicherheit (absteigend): muss → wird (wohl) → dürfte → kann → könnte. Bei voller Sicherheit ohne Modalverb: Er ist krank.
+
+• Vergangenheit: Modalverb im Präsens + Infinitiv Perfekt: Er muss krank gewesen sein.
+• Ein Modalverb im Präteritum hat objektive Bedeutung: Er musste zu Hause bleiben.
+• In Nachrichten ersetzt soll den Konjunktiv I: Laut Zeugen soll der Fahrer zu schnell gefahren sein.
+
+Typischer Fehler: Modalverb in der Vergangenheit statt Infinitiv Perfekt: Er musste krank sein → Er muss krank gewesen sein.
+
+Typischer Fehler: will für die Zukunft wie im Englischen: Ich will morgen kommen (= Wunsch) → Ich werde morgen kommen.
+
+Typischer Fehler: soll immer als „muss“ verstanden; in Berichten heißt es „angeblich“: Er soll reich sein.
+
+Hinweis: dürfte hat hier nichts mit Erlaubnis zu tun: Das dürfte stimmen = das stimmt wahrscheinlich.
 --- examples
 Das Licht ist an, sie *muss* zu Hause *sein*. | چراغ روشن است، حتماً خانه است. | The light is on, she must be at home.
 Die Reparatur *dürfte* etwa 200 Euro *kosten*. | تعمیر احتمالاً حدود ۲۰۰ یورو خرج دارد. | The repair will probably cost about 200 euros.
 Das Restaurant *soll* sehr gut *sein*. | می‌گویند این رستوران خیلی خوب است. | The restaurant is said to be very good.
 Er *will* den Täter *gesehen haben*. | ادعا می‌کند مجرم را دیده است. | He claims to have seen the culprit.
 Das *kann* nicht *stimmen*. | این نمی‌تواند درست باشد. | That can't be right.
+Der Täter *soll* über die Grenze *geflohen sein*. | گفته می‌شود مجرم از مرز فرار کرده است. | The offender is said to have fled across the border.
+Sie *dürfte* schon *gegangen sein*. | احتمالاً دیگر رفته است. | She has probably already left.
+Das *muss* ein Missverständnis *gewesen sein*. | حتماً سوءتفاهم بوده است. | That must have been a misunderstanding.
+Er *kann* das nicht *gewusst haben*. | امکان ندارد این را می‌دانسته. | He can't have known that.
+Es klingelt. Das *könnte* der Nachbar *sein*. | زنگ می‌زنند. شاید همسایه باشد. | The doorbell's ringing. It could be the neighbour.
 
 === de-verb-noun-phrases
 level: C1
@@ -343,9 +1309,9 @@ cat: verbs
 title.fa: ترکیب‌های اسم و فعل: eine Entscheidung treffen، in Frage kommen
 title.en: Noun-verb combinations: eine Entscheidung treffen, in Frage kommen
 title.de: Nomen-Verb-Verbindungen
-keys: Nomen-Verb-Verbindung, Funktionsverbgefüge, collocation, ترکیب, eine Entscheidung treffen, zur Verfügung stellen, in Kraft treten, Kritik üben, Rücksicht nehmen
-words: treffen, stellen, nehmen, bringen, kommen, Verfügung, Entscheidung, Rücksicht, Kraft
-see: de-nominal-style
+keys: Nomen-Verb-Verbindung, Funktionsverbgefüge, collocation, ترکیب, eine Entscheidung treffen, zur Verfügung stellen, in Kraft treten, Kritik üben, Rücksicht nehmen, Stellung nehmen, eine Rolle spielen, in Betracht ziehen, zur Sprache bringen, Abschied nehmen, Funktionsverb, اظهار نظر, نقش داشتن, در نظر گرفتن
+words: treffen, stellen, nehmen, bringen, kommen, Verfügung, Entscheidung, Rücksicht, Kraft, Rolle, Stellung, Betracht, Anspruch, Abschied
+see: de-nominal-style, de-correlates
 --- fa
 در آلمانی رسمی، معنی اصلی اغلب در یک اسم است و فعل فقط نقش کمکی دارد. این ترکیب‌ها ثابت‌اند و باید همان‌طور حفظ شوند:
 
@@ -359,16 +1325,60 @@ see: de-nominal-style
 • zum Ausdruck bringen = بیان کردن
 • in Anspruch nehmen = استفاده کردن (از خدمات، وقت)
 • Bescheid geben / sagen = خبر دادن
+
+• فعل‌های رایج در این ترکیب‌ها: bringen، kommen، nehmen، stellen، stehen، treffen، finden، geben، halten، üben، ziehen.
+• بسیاری جفت معلوم و «حالتی» دارند: zur Diskussion stellen (به بحث گذاشتن) / zur Diskussion stehen (مطرح بودن)؛ in Gang bringen / in Gang kommen؛ zur Verfügung stellen / stehen.
+• ترکیب‌های مهم دیگر: Stellung nehmen zu (اظهار نظر کردن درباره‌ی)، eine Rolle spielen (نقش داشتن)، in Betracht ziehen (در نظر گرفتن)، zur Sprache bringen (مطرح کردن)، Abschied nehmen (خداحافظی کردن)، zu Ende bringen (تمام کردن).
+• منفی: با گروه حرف اضافه‌ای nicht می‌آید (Das kommt nicht in Frage)؛ با اسم بدون حرف تعریف معمولاً kein: Er nimmt keine Rücksicht.
+
+اشتباه رایج: فعل فارسی را کلمه‌به‌کلمه ترجمه می‌کنند («تصمیم گرفتن» → nehmen، «سؤال پرسیدن» → fragen): eine Entscheidung nehmen → eine Entscheidung treffen؛ eine Frage fragen → eine Frage stellen.
+
+اشتباه رایج: حرف اضافه یا حرف تعریفِ ثابت را عوض می‌کنند: zu Verfügung stellen → zur Verfügung stellen.
+
+اشتباه رایج: بخش اسمی را مثل فارسی کنار فعل نگه می‌دارند؛ این بخش مثل پیشوند فعل جداشدنی به آخر جمله می‌رود: Das Gesetz tritt in Kraft im Januar → Das Gesetz tritt im Januar in Kraft.
+
+نکته: این ترکیب‌ها معمولاً رسمی‌تر از فعل ساده‌اند: در گفتار entscheiden، در نامه و خبر eine Entscheidung treffen. بعضی معنی مجهول دارند: Das Projekt kommt zum Abschluss = Das Projekt wird abgeschlossen.
 --- en
 In formal German the meaning often sits in a noun and the verb is only a helper. These combinations are fixed: eine Entscheidung treffen (decide), zur Verfügung stellen/stehen (provide / be available), in Frage kommen (be possible), Rücksicht nehmen auf (be considerate), in Kraft treten (come into force), eine Frage stellen (ask), Kritik üben an (criticise), zum Ausdruck bringen (express), in Anspruch nehmen (make use of), Bescheid geben (let know).
+
+• Typical verbs: bringen, kommen, nehmen, stellen, stehen, treffen, finden, geben, halten, üben, ziehen.
+• Many come in active / state pairs: zur Diskussion stellen (put up for discussion) / zur Diskussion stehen (be under discussion); in Gang bringen / in Gang kommen; zur Verfügung stellen / stehen.
+• More important ones: Stellung nehmen zu (comment on), eine Rolle spielen (play a role), in Betracht ziehen (consider), zur Sprache bringen (raise), Abschied nehmen (say goodbye), zu Ende bringen (finish).
+• Negation: nicht with a prepositional phrase (Das kommt nicht in Frage); usually kein with a bare noun: Er nimmt keine Rücksicht.
+
+Common mistake: translating the Persian verb word for word ("take a decision", "ask a question" with fragen): eine Entscheidung nehmen → eine Entscheidung treffen; eine Frage fragen → eine Frage stellen.
+
+Common mistake: changing the fixed preposition or article: zu Verfügung stellen → zur Verfügung stellen.
+
+Common mistake: keeping the noun part next to the verb; like a separable prefix, it goes to the end: Das Gesetz tritt in Kraft im Januar → Das Gesetz tritt im Januar in Kraft.
+
+Note: these combinations are usually more formal than the simple verb: entscheiden in speech, eine Entscheidung treffen in letters and news. Some have a passive meaning: Das Projekt kommt zum Abschluss = Das Projekt wird abgeschlossen.
 --- de
 Nomen-Verb-Verbindungen sind feste Wendungen, in denen das Nomen die Bedeutung trägt: eine Entscheidung treffen, zur Verfügung stellen, in Frage kommen, Rücksicht nehmen, in Kraft treten, Kritik üben, zum Ausdruck bringen.
+
+• Typische Funktionsverben: bringen, kommen, nehmen, stellen, stehen, treffen, finden, geben, halten, üben, ziehen.
+• Aktiv-/Zustandspaare: zur Diskussion stellen / stehen, in Gang bringen / kommen, zur Verfügung stellen / stehen.
+• Weitere: Stellung nehmen zu, eine Rolle spielen, in Betracht ziehen, zur Sprache bringen, Abschied nehmen, zu Ende bringen.
+• Negation: nicht bei Präpositionalgruppen (Das kommt nicht in Frage), kein bei artikellosem Nomen (Er nimmt keine Rücksicht).
+
+Typischer Fehler: wörtliche Übersetzung aus dem Persischen: eine Entscheidung nehmen → eine Entscheidung treffen; eine Frage fragen → eine Frage stellen.
+
+Typischer Fehler: veränderte Präposition oder fehlender Artikel: zu Verfügung stellen → zur Verfügung stellen.
+
+Typischer Fehler: Der nominale Teil bildet mit dem Verb eine Klammer und steht am Ende: Das Gesetz tritt in Kraft im Januar → Das Gesetz tritt im Januar in Kraft.
+
+Hinweis: Nomen-Verb-Verbindungen sind formeller als das einfache Verb; manche haben passivische Bedeutung: Das Projekt kommt zum Abschluss.
 --- examples
 Wir müssen bald *eine Entscheidung treffen*. | باید زود تصمیم بگیریم. | We have to make a decision soon.
 Die Firma *stellt* uns einen Laptop *zur Verfügung*. | شرکت یک لپ‌تاپ در اختیار ما می‌گذارد. | The company provides us with a laptop.
 Das *kommt* nicht *in Frage*! | این اصلاً مطرح نیست! (امکان ندارد) | That's out of the question!
 Das neue Gesetz *tritt* im Januar *in Kraft*. | قانون جدید در ژانویه اجرایی می‌شود. | The new law comes into force in January.
 *Gib* mir bitte *Bescheid*, wenn du ankommst. | لطفاً وقتی رسیدی خبرم کن. | Please let me know when you arrive.
+Bitte *nehmen* Sie *Rücksicht* auf die Nachbarn. | لطفاً ملاحظه‌ی همسایه‌ها را بکنید. | Please be considerate of the neighbours.
+Der Minister *nahm* zu den Vorwürfen *Stellung*. | وزیر درباره‌ی اتهام‌ها اظهار نظر کرد. | The minister commented on the accusations.
+Geld *spielt* für ihn keine große *Rolle*. | پول برای او نقش مهمی ندارد. | Money doesn't play a big role for him.
+Wir sollten auch andere Lösungen *in Betracht ziehen*. | باید راه‌حل‌های دیگر را هم در نظر بگیریم. | We should also consider other solutions.
+Darf ich Ihnen *eine Frage stellen*? | اجازه هست یک سؤال از شما بپرسم؟ | May I ask you a question?
 
 === de-als-ob
 level: C1
@@ -376,7 +1386,7 @@ cat: conditionals
 title.fa: مقایسه‌ی غیرواقعی: als ob، als wenn، als + Konjunktiv
 title.en: Unreal comparisons: als ob, als wenn
 title.de: Irreale Vergleichssätze: als ob, als wenn
-keys: als ob, als wenn, as if, as though, انگار, مثل اینکه, irrealer Vergleich, Konjunktiv II
+keys: als ob, als wenn, as if, as though, انگار, مثل اینکه, irrealer Vergleich, Konjunktiv II, so tun als ob, als hätte, als wäre, pretend, وانمود کردن, aussehen als, klingen als
 words: ob
 see: de-konjunktiv2, de-konjunktiv2-past
 --- fa
@@ -384,19 +1394,66 @@ see: de-konjunktiv2, de-konjunktiv2-past
 
 شکل کوتاه‌تر: فقط als، که فعل بلافاصله بعدش می‌آید: Er tut so, als wüsste er nichts.
 
-برای گذشته: Sie sieht aus, als hätte sie nicht geschlafen. در گفتار گاهی به جای Konjunktiv II، Konjunktiv I یا حتی زمان حال هم می‌شنوی.
+برای گذشته: Sie sieht aus, als hätte sie nicht geschlafen. گاهی به جای Konjunktiv II، در نوشتار Konjunktiv I (als sei) و در گفتار حتی زمان حال هم می‌بینی یا می‌شنوی.
+
+زمان در als ob:
+
+• همزمان با جمله‌ی اصلی: Konjunktiv II حال: Er tut so, als ob er krank wäre.
+• پیش از جمله‌ی اصلی: Konjunktiv II گذشته: Er tut so, als ob er nichts gehört hätte.
+• بعد از آن: würde + مصدر: Es sieht aus, als ob es gleich regnen würde.
+
+• جمله‌ی اصلی اغلب یکی از این‌هاست: so tun (وانمود کردن)، aussehen (به نظر رسیدن)، sich anfühlen (حس شدن)، klingen (شنیده شدن)، es kommt mir vor (به نظرم می‌رسد).
+• در شکل کوتاه، ob حذف می‌شود و فعل صرف‌شده بلافاصله بعد از als می‌آید.
+
+اشتباه رایج: دو شکل را قاطی می‌کنند و بعد از als ob فعل را جلو می‌آورند: Er tut so, als ob wüsste er nichts → Er tut so, als ob er nichts wüsste / Er tut so, als wüsste er nichts.
+
+اشتباه رایج: چون «انگار» در فارسی با فعل اخباری می‌آید، فعل اخباری می‌گذارند: Du siehst aus, als ob du müde bist → Du siehst aus, als ob du müde wärst. (در گفتار شنیده می‌شود، ولی در نوشتار درست نیست.)
+
+نکته: als ob به‌تنهایی برای جواب کنایه‌آمیز هم می‌آید: Als ob ich das nicht wüsste! (انگار من این را نمی‌دانم!)
 --- en
 For "as if / as though" (something not real) use als ob or als wenn + Konjunktiv II with the verb at the end: Er tut so, als ob er nichts wüsste.
 
 Shorter: just als with the verb right after it: Er tut so, als wüsste er nichts. Past: Sie sieht aus, als hätte sie nicht geschlafen.
+
+Time in als ob clauses:
+• at the same time as the main clause: present Konjunktiv II: Er tut so, als ob er krank wäre.
+• before it: past Konjunktiv II: Er tut so, als ob er nichts gehört hätte.
+• after it: würde + infinitive: Es sieht aus, als ob es gleich regnen würde.
+
+• Typical main clauses: so tun (pretend), aussehen (look), sich anfühlen (feel), klingen (sound), es kommt mir vor (it seems to me).
+• In the short form ob is dropped and the finite verb comes right after als.
+
+In writing you may also find Konjunktiv I after als (als sei er krank); in speech people often use the indicative.
+
+Common mistake: mixing the two forms and putting the verb right after als ob: Er tut so, als ob wüsste er nichts → Er tut so, als ob er nichts wüsste / Er tut so, als wüsste er nichts.
+
+Common mistake: the indicative, because Persian "انگار" takes it: Du siehst aus, als ob du müde bist → Du siehst aus, als ob du müde wärst. (Heard in speech, but not correct in writing.)
+
+Note: als ob on its own makes a sarcastic reply: Als ob ich das nicht wüsste! (As if I didn't know that!)
 --- de
 Irreale Vergleiche: als ob / als wenn + Konjunktiv II (Verb am Ende) oder als + Konjunktiv II (Verb direkt nach als).
+
+Zeitverhältnis: gleichzeitig Konjunktiv II Gegenwart (als ob er krank wäre), vorzeitig Konjunktiv II Vergangenheit (als ob er nichts gehört hätte), nachzeitig würde + Infinitiv (als ob es gleich regnen würde).
+
+• Typische Hauptsätze: so tun, aussehen, sich anfühlen, klingen, es kommt mir vor.
+• In der Kurzform fällt ob weg und das finite Verb steht direkt nach als. Schriftlich kommt auch Konjunktiv I vor (als sei er krank), mündlich oft der Indikativ.
+
+Typischer Fehler: Mischung beider Formen: Er tut so, als ob wüsste er nichts → Er tut so, als ob er nichts wüsste / als wüsste er nichts.
+
+Typischer Fehler: Indikativ, weil das Persische ihn hier verwendet: Du siehst aus, als ob du müde bist → Du siehst aus, als ob du müde wärst.
+
+Hinweis: Als ob allein drückt ironischen Widerspruch aus: Als ob ich das nicht wüsste!
 --- examples
 Er tut so, *als ob* er mich nicht kennen *würde*. | طوری رفتار می‌کند انگار من را نمی‌شناسد. | He acts as if he didn't know me.
 Du siehst aus, *als hättest* du ein Gespenst gesehen. | طوری به نظر می‌رسی انگار روح دیده‌ای. | You look as if you'd seen a ghost.
 Es fühlt sich an, *als wäre* ich nie weg gewesen. | حس می‌کنم انگار هیچ‌وقت نرفته بودم. | It feels as if I had never been away.
 Sie spricht Deutsch, *als wäre* es ihre Muttersprache. | آلمانی را طوری صحبت می‌کند انگار زبان مادری‌اش است. | She speaks German as if it were her mother tongue.
 Es sieht so aus, *als ob* es gleich regnen *würde*. | به نظر می‌رسد الان باران می‌آید. | It looks as if it's going to rain any minute.
+*Als ob* ich das nicht *wüsste*! | انگار من این را نمی‌دانم! | As if I didn't know that!
+Er tut so, *als hätte* er nichts *gehört*. | طوری وانمود می‌کند انگار چیزی نشنیده. | He pretends he hasn't heard anything.
+Das klingt, *als ob* du keine Lust *hättest*. | این‌طور به نظر می‌رسد که حوصله نداری. | That sounds as if you don't feel like it.
+Mir kommt es vor, *als hätten* die Ferien gerade erst *angefangen*. | به نظرم می‌رسد انگار تعطیلات تازه شروع شده. | It feels to me as if the holidays had only just begun.
+Sie lächelte, *als wäre* nichts *passiert*. | لبخند زد، انگار هیچ اتفاقی نیفتاده بود. | She smiled as if nothing had happened.
 
 === de-prefix-verbs-both
 level: C1
@@ -404,8 +1461,8 @@ cat: verbs
 title.fa: فعل‌هایی که هم جداشدنی‌اند هم جدانشدنی: übersetzen، umfahren، wiederholen
 title.en: Verbs that are separable or inseparable: übersetzen, umfahren, wiederholen
 title.de: Trennbar oder untrennbar: über-, um-, durch-, unter-, wieder-
-keys: über, um, durch, unter, wieder, hinter, voll, wider, trennbar untrennbar, übersetzen, umfahren, wiederholen, unterhalten, Betonung, تکیه
-words: übersetzen, umfahren, wiederholen, unterhalten, überlegen, umziehen, durchfallen, übernachten, unterschreiben, umgehen, übergeben
+keys: über, um, durch, unter, wieder, hinter, voll, wider, trennbar untrennbar, übersetzen, umfahren, wiederholen, unterhalten, Betonung, تکیه, durchschauen, überziehen, umgehen, durchbrechen, ge im Partizip, Partizip II trennbar, zu Infinitiv trennbar
+words: übersetzen, umfahren, wiederholen, unterhalten, überlegen, umziehen, durchfallen, übernachten, unterschreiben, umgehen, übergeben, durchschauen, überziehen, durchbrechen
 see: de-separable-verbs, de-insep-verbs
 --- fa
 پیشوندهای durch، hinter، über، um، unter، voll، wider و wieder گاهی جداشدنی‌اند و گاهی جدانشدنی. معمولاً:
@@ -419,23 +1476,265 @@ see: de-separable-verbs, de-insep-verbs
 • UMziehen (اسباب‌کشی کردن) / sich UMziehen (لباس عوض کردن) — هر دو جداشدنی
 
 بیشتر این فعل‌ها در کاربرد روزمره جدانشدنی‌اند؛ برنامه نوع فعل را در بخش Conjugation نشان می‌دهد.
+
+• Partizip II: در جداشدنی ge بین پیشوند و فعل می‌آید (übergesetzt، umgefahren)؛ در جدانشدنی ge نمی‌آید (übersetzt، umfahren، wiederholt).
+• zu + مصدر: در جداشدنی zu وسط می‌آید (überzusetzen، umzufahren)؛ در جدانشدنی جدا قبل از فعل (zu übersetzen، zu umfahren).
+• جفت‌های دیگر: DURCHschauen (از میان چیزی نگاه کردن) / durchSCHAUen (دست کسی را خواندن)؛ ÜBERziehen (روی لباس پوشیدن) / überZIEHen (بیش از موجودی برداشت کردن)؛ UMgehen mit (رفتار کردن با) / umGEHen (دور زدن، طفره رفتن از).
+• wieder فقط در wiederholen (تکرار کردن) جدانشدنی است؛ بقیه‌ی فعل‌های wieder- جداشدنی‌اند: wiederkommen، wiedersehen.
+
+اشتباه رایج: چون در فارسی تکیه معنی فعل را عوض نمی‌کند، به تکیه دقت نمی‌کنند و فعل جدانشدنی را جدا می‌کنند: Er setzt den Text über → Er übersetzt den Text.
+
+اشتباه رایج: در Partizip II فعل جدانشدنی ge می‌گذارند: Ich habe den Brief übergesetzt → Ich habe den Brief übersetzt.
+
+اشتباه رایج: wiederholen در معنی تکرار را جدا می‌کنند: Holen Sie das bitte wieder? → Wiederholen Sie das bitte?
+
+نکته: در فرهنگ لغت تکیه معمولاً با خط یا نقطه زیر واکه نشان داده می‌شود. اگر Partizip را با ge در وسط دیدی (umgefahren)، فعل جداشدنی است.
 --- en
 The prefixes durch, hinter, über, um, unter, voll, wider and wieder can be separable or inseparable. Usually:
 • separable (stressed prefix) = literal, spatial meaning: ÜBERsetzen = ferry across.
 • inseparable (stressed verb) = figurative meaning: überSETZen = translate; participle übersetzt (no ge).
 
 Key pairs: UMfahren (knock down) / umFAHRen (drive around); WIEDERholen (fetch back) / wiederHOLen (repeat); UNTERhalten (hold underneath) / unterHALten (entertain; sich unterhalten = chat).
+
+• Partizip II: separable verbs put ge between prefix and verb (übergesetzt, umgefahren); inseparable ones have no ge (übersetzt, umfahren, wiederholt).
+• zu + infinitive: separable verbs put zu inside (überzusetzen, umzufahren); inseparable ones put it before (zu übersetzen, zu umfahren).
+• More pairs: DURCHschauen (look through) / durchSCHAUen (see through someone); ÜBERziehen (put on over) / überZIEHen (overdraw); UMgehen mit (deal with) / umGEHen (avoid, bypass).
+• wieder is inseparable only in wiederholen (repeat); other wieder- verbs are separable: wiederkommen, wiedersehen.
+
+Common mistake: in Persian stress doesn't change a verb's meaning, so learners ignore it and split inseparable verbs: Er setzt den Text über → Er übersetzt den Text.
+
+Common mistake: ge in the participle of an inseparable verb: Ich habe den Brief übergesetzt → Ich habe den Brief übersetzt.
+
+Common mistake: splitting wiederholen in the sense "repeat": Holen Sie das bitte wieder? → Wiederholen Sie das bitte?
+
+Note: dictionaries usually mark the stress with a line or dot under the vowel. A participle with ge in the middle (umgefahren) shows a separable verb.
 --- de
 Bei durch-, hinter-, über-, um-, unter-, voll-, wider-, wieder- gibt es trennbare (betontes Präfix, wörtliche Bedeutung) und untrennbare Verben (betonter Stamm, übertragene Bedeutung, Partizip ohne ge-).
+
+• Partizip II: trennbar mit ge- zwischen Präfix und Stamm (übergesetzt, umgefahren), untrennbar ohne ge- (übersetzt, umfahren, wiederholt).
+• zu-Infinitiv: trennbar überzusetzen, umzufahren; untrennbar zu übersetzen, zu umfahren.
+• Weitere Paare: DURCHschauen / durchSCHAUen, ÜBERziehen / überZIEHen, UMgehen mit / umGEHen.
+• wieder- ist nur in wiederholen (noch einmal sagen/machen) untrennbar.
+
+Typischer Fehler: Die Betonung wird ignoriert, weil sie im Persischen die Bedeutung nicht ändert: Er setzt den Text über → Er übersetzt den Text.
+
+Typischer Fehler: ge- bei untrennbaren Verben: Ich habe den Brief übergesetzt → Ich habe den Brief übersetzt.
+
+Typischer Fehler: Holen Sie das bitte wieder? → Wiederholen Sie das bitte?
+
+Hinweis: Wörterbücher markieren den betonten Vokal. Ein Partizip mit -ge- in der Mitte (umgefahren) zeigt ein trennbares Verb.
 --- table
 trennbar | Bedeutung | untrennbar | Bedeutung
 ÜBERsetzen | ferry across · با قایق رد کردن | überSETZen | translate · ترجمه کردن
 UMfahren | knock down · زیر گرفتن | umFAHRen | drive around · دور زدن
 WIEDERholen | fetch back · پس آوردن | wiederHOLen | repeat · تکرار کردن
 UNTERhalten | hold under · زیر چیزی گرفتن | unterHALten | entertain · سرگرم کردن
+DURCHschauen | look through · از میان چیزی دیدن | durchSCHAUen | see through · دست کسی را خواندن
+UMgehen (mit) | deal with · رفتار کردن با | umGEHen | avoid · دور زدن، طفره رفتن
+ÜBERziehen | put on over · روی لباس پوشیدن | überZIEHen | overdraw · بیش از موجودی برداشتن
 --- examples
 Kannst du diesen Brief *übersetzen*? | می‌توانی این نامه را ترجمه کنی؟ | Can you translate this letter?
 Der Fährmann *setzt* uns ans andere Ufer *über*. | قایقران ما را به آن طرف رود می‌برد. | The ferryman takes us across to the other bank.
 Könnten Sie das bitte *wiederholen*? | ممکن است لطفاً تکرار کنید؟ | Could you repeat that, please?
 Wir haben uns lange *unterhalten*. | مدت زیادی با هم گپ زدیم. | We had a long chat.
 Wir *umfahren* die Stadt, um den Stau zu vermeiden. | شهر را دور می‌زنیم تا در ترافیک نمانیم. | We're driving around the city to avoid the traffic jam.
+Der Fahrer hat ein Verkehrsschild *umgefahren*. | راننده یک تابلوی راهنمایی را زیر گرفت. | The driver knocked down a road sign.
+Er *geht* sehr geduldig mit Kindern *um*. | خیلی صبورانه با بچه‌ها رفتار می‌کند. | He deals with children very patiently.
+Ich habe seinen Plan sofort *durchschaut*. | فوراً دستش را خواندم و نقشه‌اش را فهمیدم. | I saw through his plan immediately.
+Sie hat ihr Konto um 500 Euro *überzogen*. | ۵۰۰ یورو بیشتر از موجودی حسابش برداشت کرده است. | She has overdrawn her account by 500 euros.
+Der Lehrer *wiederholt* die Regel noch einmal. | معلم قاعده را یک بار دیگر تکرار می‌کند. | The teacher repeats the rule once more.
+
+=== de-extended-attributes
+level: C1
+cat: adjectives
+title.fa: صفت فعلی گسترده قبل از اسم: der seit Jahren geplante Bau
+title.en: Extended participle attributes: der seit Jahren geplante Bau
+title.de: Erweiterte Partizipialattribute
+keys: erweitertes Partizipialattribut, erweitertes Attribut, Partizipialattribut, Linksattribut, extended attribute, participle phrase, der seit Jahren geplante Bau, Relativsatz, zu + Partizip I, Gerundiv, Wissenschaftssprache, Zeitungssprache, Behördensprache, صفت فعلی, گروه صفتی, متن علمی, روزنامه
+see: de-participles-adjectives, de-relative-clauses, de-nominal-style, de-adjective-endings
+--- fa
+در متن‌های خبری، علمی و اداری، به جای جمله‌ی موصولی، همه‌ی اطلاعات را بین حرف تعریف و اسم می‌گذارند. هسته‌ی این گروه یک Partizip است که مثل صفت پسوند می‌گیرد و کلمه‌های وابسته‌اش قبل از آن می‌آیند: der seit Jahren geplante Bau (ساختمانی که سال‌ها برنامه‌اش ریخته شده بود).
+
+سه نوع اصلی:
+
+• Partizip I (معلوم، همزمان): die in Berlin lebende Künstlerin = die Künstlerin, die in Berlin lebt.
+• Partizip II (مجهول یا تمام‌شده): das 2020 eröffnete Museum = das Museum, das 2020 eröffnet wurde.
+• zu + Partizip I (باید / می‌شود): die bis Freitag zu erledigenden Aufgaben = die Aufgaben, die bis Freitag erledigt werden müssen.
+
+صفت‌های معمولی هم می‌توانند گسترش پیدا کنند: ein für alle Teilnehmer wichtiger Termin (قراری که برای همه‌ی شرکت‌کنندگان مهم است).
+
+ساختن از جمله‌ی موصولی: فعل را به Partizip تبدیل کن، ضمیر موصولی و فعل کمکی را حذف کن، بقیه را قبل از Partizip بگذار و پسوند صفت را اضافه کن: der Zug, der aus München kommt → der aus München kommende Zug.
+
+روش خواندن، گام به گام:
+
+• حرف تعریف را پیدا کن و جلو برو تا به اسمی برسی که با آن جور است (der … Bau).
+• کلمه‌ی درست قبل از اسم را ببین: Partizip I، Partizip II یا zu + Partizip I.
+• بقیه‌ی کلمه‌های وسط را به یک جمله‌ی موصولی تبدیل کن.
+
+اشتباه رایج: در فارسی توضیح بعد از اسم می‌آید («ساختمانی که …»)، برای همین فارسی‌زبان‌ها گروه را بعد از اسم می‌گذارند: der Bau seit Jahren geplante → der seit Jahren geplante Bau.
+
+اشتباه رایج: پسوند صفت را فراموش می‌کنند، چون Partizip را مثل فعل می‌بینند: die in Berlin lebend Künstlerin → die in Berlin lebende Künstlerin.
+
+اشتباه رایج: Partizip I و II را قاطی می‌کنند. اگر اسم خودش کار را انجام می‌دهد، Partizip I؛ اگر کار روی اسم انجام شده، Partizip II: die gestern veröffentlichende Studie → die gestern veröffentlichte Studie.
+
+نکته: در گفتار و نامه‌ی معمولی، جمله‌ی موصولی طبیعی‌تر است. گروه‌های خیلی طولانی را خودت ننویس، ولی باید بتوانی آن‌ها را در روزنامه و متن دانشگاهی بفهمی.
+
+نکته: بین حرف تعریف و اسم اصلی گاهی اسم دیگری می‌آید که مال گروه وسط است؛ حرف تعریف را با آن اشتباه نگیر: die von der Regierung beschlossenen Maßnahmen (اقداماتی که دولت تصویب کرده است).
+--- en
+News, academic and official texts often put all the information between the article and the noun instead of using a relative clause. The core of this phrase is a participle with an adjective ending, and the words that depend on it come before it: der seit Jahren geplante Bau (the building that has been planned for years).
+
+Three main types:
+• Partizip I (active, simultaneous): die in Berlin lebende Künstlerin = die Künstlerin, die in Berlin lebt.
+• Partizip II (passive or completed): das 2020 eröffnete Museum = das Museum, das 2020 eröffnet wurde.
+• zu + Partizip I (must / can be done): die bis Freitag zu erledigenden Aufgaben = die Aufgaben, die bis Freitag erledigt werden müssen.
+
+Ordinary adjectives can be extended too: ein für alle Teilnehmer wichtiger Termin (an appointment that is important for all participants).
+
+Building one from a relative clause: turn the verb into a participle, drop the relative pronoun and the auxiliary, put the rest before the participle and add the adjective ending: der Zug, der aus München kommt → der aus München kommende Zug.
+
+Reading step by step:
+• find the article and move on until you reach the noun that agrees with it (der … Bau);
+• look at the word right before the noun: Partizip I, Partizip II or zu + Partizip I;
+• turn the words in between into a relative clause.
+
+Common mistake: in Persian (and English) the description follows the noun, so learners put the phrase after it: der Bau seit Jahren geplante → der seit Jahren geplante Bau.
+
+Common mistake: forgetting the adjective ending because the participle feels like a verb: die in Berlin lebend Künstlerin → die in Berlin lebende Künstlerin.
+
+Common mistake: mixing up Partizip I and II. If the noun does the action, use Partizip I; if the action is done to it, Partizip II: die gestern veröffentlichende Studie → die gestern veröffentlichte Studie.
+
+Note: in speech and ordinary letters a relative clause is more natural. Don't write very long attributes yourself, but you need to understand them in newspapers and academic texts.
+
+Note: another noun belonging to the middle part may stand between the article and the head noun; don't match the article with it: die von der Regierung beschlossenen Maßnahmen (the measures adopted by the government).
+--- de
+In Fach-, Zeitungs- und Verwaltungstexten ersetzen erweiterte Partizipialattribute oft Relativsätze. Das Partizip steht direkt vor dem Nomen und wird wie ein Adjektiv dekliniert; seine Ergänzungen stehen davor: der seit Jahren geplante Bau.
+
+• Partizip I (aktiv, gleichzeitig): die in Berlin lebende Künstlerin.
+• Partizip II (passiv oder vorzeitig): das 2020 eröffnete Museum.
+• zu + Partizip I (Gerundiv, Notwendigkeit/Möglichkeit): die bis Freitag zu erledigenden Aufgaben.
+
+Auch Adjektive lassen sich erweitern: ein für alle Teilnehmer wichtiger Termin.
+
+Umformung: Relativpronomen und Hilfsverb streichen, Verb ins Partizip setzen, Endung ergänzen: der Zug, der aus München kommt → der aus München kommende Zug.
+
+Lesestrategie: vom Artikel zum passenden Nomen springen, dann das Partizip bestimmen, dann den Rest als Relativsatz lesen.
+
+Typischer Fehler: Im Persischen steht die Erläuterung nach dem Nomen, deshalb wird das Attribut nachgestellt: der Bau seit Jahren geplante → der seit Jahren geplante Bau.
+
+Typischer Fehler: fehlende Adjektivendung: die in Berlin lebend Künstlerin → die in Berlin lebende Künstlerin.
+
+Typischer Fehler: Partizip I statt II: die gestern veröffentlichende Studie → die gestern veröffentlichte Studie.
+
+Hinweis: Mündlich und in normalen Briefen sind Relativsätze natürlicher; lange Attribute sollte man vor allem verstehen können.
+
+Hinweis: Zwischen Artikel und Bezugsnomen kann ein weiteres Nomen stehen: die von der Regierung beschlossenen Maßnahmen.
+--- table
+Relativsatz | erweitertes Attribut
+der Künstler, der seit Jahren in Berlin lebt | der seit Jahren in Berlin lebende Künstler
+der Bau, der seit Jahren geplant ist | der seit Jahren geplante Bau
+das Museum, das 2020 eröffnet wurde | das 2020 eröffnete Museum
+die Aufgaben, die erledigt werden müssen | die zu erledigenden Aufgaben
+der Zug, der aus München kommt | der aus München kommende Zug
+--- examples
+Der *seit Jahren geplante* Bau beginnt endlich im Mai. | ساخت این بنا که سال‌ها برنامه‌اش ریخته شده بود، بالاخره در ماه مه شروع می‌شود. | Construction of the building, planned for years, finally begins in May.
+Die *in Berlin lebende* Künstlerin stellt zum ersten Mal in Wien aus. | هنرمندی که در برلین زندگی می‌کند، برای اولین بار در وین آثارش را به نمایش می‌گذارد. | The Berlin-based artist is exhibiting in Vienna for the first time.
+Das *im letzten Jahr renovierte* Rathaus ist wieder geöffnet. | ساختمان شهرداری که پارسال بازسازی شد، دوباره باز است. | The town hall, renovated last year, is open again.
+Der *aus München kommende* Zug hat zehn Minuten Verspätung. | قطاری که از مونیخ می‌آید، ده دقیقه تأخیر دارد. | The train coming from Munich is ten minutes late.
+Die *bis Freitag zu erledigenden* Aufgaben stehen auf der Liste. | کارهایی که باید تا جمعه انجام شوند، روی فهرست هستند. | The tasks to be done by Friday are on the list.
+Die *von der Regierung beschlossenen* Maßnahmen gelten ab Montag. | اقداماتی که دولت تصویب کرده، از دوشنبه اجرا می‌شوند. | The measures adopted by the government apply from Monday.
+Wir suchen eine *gut Deutsch sprechende* Mitarbeiterin. | دنبال همکاری هستیم که خوب آلمانی صحبت کند. | We are looking for an employee who speaks good German.
+Die *gestern veröffentlichte* Studie zeigt überraschende Ergebnisse. | پژوهشی که دیروز منتشر شد، نتایج غافلگیرکننده‌ای نشان می‌دهد. | The study published yesterday shows surprising results.
+Das ist ein *für alle Beteiligten wichtiger* Termin. | این قرار برای همه‌ی کسانی که درگیرند مهم است. | This is an important appointment for everyone involved.
+Die *ständig steigenden* Energiepreise belasten viele Familien. | قیمت انرژی که مدام بالا می‌رود، به خیلی از خانواده‌ها فشار می‌آورد. | Constantly rising energy prices are a burden on many families.
+
+=== de-nachfeld
+level: C1
+cat: sentences
+title.fa: بعد از فعل آخر (Nachfeld و Ausklammerung): Ich habe gewartet auf dich
+title.en: After the final verb (Nachfeld and Ausklammerung): Ich habe gewartet auf dich
+title.de: Nachfeld und Ausklammerung
+keys: Nachfeld, Ausklammerung, Satzklammer, Verbklammer, Mittelfeld, Vorfeld, verbal bracket, sentence bracket, word order, after the final verb, Vergleich mit als, gesprochene Sprache, ترتیب کلمات, قاب فعلی, بعد از فعل
+see: de-word-order-v2, de-word-order-tekamolo, de-relative-clauses, de-infinitive-zu, de-comparison
+--- fa
+جمله‌ی آلمانی یک «قاب فعلی» (Satzklammer) دارد: فعل صرف‌شده در جایگاه ۲ و بخش دوم فعل (Partizip، مصدر، پیشوند) در آخر. بیشتر کلمه‌ها داخل این قاب‌اند (Mittelfeld). جایی که بعد از بخش دوم فعل است Nachfeld نام دارد، و آوردن چیزی به آنجا را Ausklammerung (بیرون گذاشتن از قاب) می‌گویند.
+
+در آلمانی معیار این موارد معمولاً در Nachfeld می‌آیند:
+
+• جمله‌های وابسته (dass، weil، ob …): Ich habe gestern gehört, dass er umzieht.
+• گروه zu + مصدر: Er hat mehrmals versucht, mich anzurufen.
+• مقایسه با als و wie: Sie ist schneller gelaufen als ich.
+• جمله‌ی موصولی، وقتی بعد از اسمش فقط بخش دوم فعل مانده است: Ich habe den Mann gesehen, der nebenan wohnt.
+
+در گفتار، گروه‌های حرف اضافه‌ای هم گاهی به Nachfeld می‌روند، برای تأکید یا توضیحی که بعداً به ذهن می‌رسد: Ich habe gewartet auf dich.
+
+در نوشتار رسمی، گروه حرف اضافه‌ای معمولاً داخل قاب می‌ماند: Ich habe auf dich gewartet. فقط گروه‌های طولانی یا فهرست‌ها را برای روشنی بیرون می‌گذارند: Wir haben lange gesprochen über Politik, Kultur und Geschichte.
+
+اشتباه رایج: چون در فارسی فعل آخر جمله است، جمله‌ی وابسته را داخل قاب و قبل از Partizip می‌گذارند: Ich habe, dass er kommt, gehört → Ich habe gehört, dass er kommt.
+
+اشتباه رایج: مقایسه را داخل قاب می‌گذارند: Er hat als ich mehr gearbeitet → Er hat mehr gearbeitet als ich.
+
+اشتباه رایج: مثل انگلیسی، مفعول اسمی را بعد از Partizip می‌گذارند: Ich habe gekauft ein neues Auto → Ich habe ein neues Auto gekauft.
+
+نکته: ضمیرها و مفعول‌های اسمی کوتاه هیچ‌وقت به Nachfeld نمی‌روند؛ فقط جمله‌ها، گروه‌های مصدری، مقایسه‌ها و (بیشتر در گفتار) گروه‌های حرف اضافه‌ای.
+
+نکته: Ausklammerung فهم جمله‌های طولانی را آسان‌تر می‌کند، چون شنونده زودتر به فعل آخر می‌رسد.
+--- en
+A German clause has a "verbal bracket" (Satzklammer): the finite verb in position 2 and the second part of the verb (participle, infinitive, prefix) at the end. Most words stand inside the bracket (Mittelfeld). The slot after the second verb part is the Nachfeld, and moving something there is called Ausklammerung.
+
+In standard German these usually go into the Nachfeld:
+• subordinate clauses (dass, weil, ob …): Ich habe gestern gehört, dass er umzieht.
+• zu + infinitive phrases: Er hat mehrmals versucht, mich anzurufen.
+• comparisons with als and wie: Sie ist schneller gelaufen als ich.
+• relative clauses when only the second verb part follows their noun: Ich habe den Mann gesehen, der nebenan wohnt.
+
+In speech, prepositional phrases sometimes move to the Nachfeld too, for emphasis or as an afterthought: Ich habe gewartet auf dich.
+
+In formal writing a prepositional phrase normally stays inside the bracket: Ich habe auf dich gewartet. Only long phrases or lists are moved out for clarity: Wir haben lange gesprochen über Politik, Kultur und Geschichte.
+
+Common mistake: since Persian puts the verb last, learners put the subordinate clause inside the bracket before the participle: Ich habe, dass er kommt, gehört → Ich habe gehört, dass er kommt.
+
+Common mistake: putting the comparison inside the bracket: Er hat als ich mehr gearbeitet → Er hat mehr gearbeitet als ich.
+
+Common mistake: putting a noun object after the participle, as in English: Ich habe gekauft ein neues Auto → Ich habe ein neues Auto gekauft.
+
+Note: pronouns and short noun objects never go into the Nachfeld; only clauses, infinitive phrases, comparisons and (mostly in speech) prepositional phrases.
+
+Note: Ausklammerung makes long sentences easier to follow, because the listener reaches the final verb sooner.
+--- de
+Der deutsche Satz hat eine Satzklammer: finites Verb auf Position 2, infiniter Verbteil (Partizip, Infinitiv, Präfix) am Ende. Dazwischen liegt das Mittelfeld, nach der rechten Klammer das Nachfeld. Das Verschieben ins Nachfeld heißt Ausklammerung.
+
+Standardsprachlich stehen im Nachfeld meist:
+• Nebensätze: Ich habe gestern gehört, dass er umzieht.
+• Infinitivgruppen: Er hat mehrmals versucht, mich anzurufen.
+• Vergleiche mit als und wie: Sie ist schneller gelaufen als ich.
+• Relativsätze, wenn nur noch der Verbteil folgt: Ich habe den Mann gesehen, der nebenan wohnt.
+
+Mündlich werden auch Präpositionalgruppen ausgeklammert (Nachtrag, Betonung): Ich habe gewartet auf dich. Schriftlich bleiben sie meist im Mittelfeld (Ich habe auf dich gewartet); ausgeklammert werden vor allem lange Gruppen und Aufzählungen.
+
+Typischer Fehler: Weil im Persischen das Verb am Ende steht, wird der Nebensatz ins Mittelfeld gesetzt: Ich habe, dass er kommt, gehört → Ich habe gehört, dass er kommt.
+
+Typischer Fehler: Vergleich im Mittelfeld: Er hat als ich mehr gearbeitet → Er hat mehr gearbeitet als ich.
+
+Typischer Fehler: Akkusativobjekt nach dem Partizip wie im Englischen: Ich habe gekauft ein neues Auto → Ich habe ein neues Auto gekauft.
+
+Hinweis: Pronomen und kurze Nominalgruppen werden nie ausgeklammert.
+
+Hinweis: Ausklammerung erleichtert das Verstehen langer Sätze, weil die rechte Klammer früher kommt.
+--- table
+Vorfeld | Verb | Mittelfeld | Verbende | Nachfeld
+Ich | habe | gestern | gehört, | dass er umzieht.
+Sie | ist | viel schneller | gelaufen | als ich.
+Er | hat | mehrmals | versucht, | mich anzurufen.
+Wir | haben | den Mann | gesehen, | der nebenan wohnt.
+Ich | habe | lange | gewartet | auf dich. (mündlich)
+--- examples
+Ich habe lange gewartet *auf dich*. | خیلی منتظرت ماندم. | I waited for you for a long time.
+Ich habe gestern gehört, *dass er umzieht*. | دیروز شنیدم که دارد اسباب‌کشی می‌کند. | I heard yesterday that he's moving.
+Sie ist viel schneller gelaufen *als ich*. | او خیلی سریع‌تر از من دوید. | She ran much faster than me.
+Er hat mehrmals versucht, *mich anzurufen*. | چند بار سعی کرد به من زنگ بزند. | He tried to call me several times.
+Wir haben den Mann gesehen, *der nebenan wohnt*. | مردی را که خانه‌ی بغلی زندگی می‌کند دیدیم. | We saw the man who lives next door.
+Du musst mehr lernen *als im letzten Jahr*. | باید بیشتر از سال گذشته درس بخوانی. | You have to study more than last year.
+Wir haben lange gesprochen *über Politik, Kultur und Geschichte*. | مدت زیادی درباره‌ی سیاست، فرهنگ و تاریخ صحبت کردیم. | We talked for a long time about politics, culture and history.
+Er ist gestern gekommen *mit seiner neuen Freundin*. | دیروز با دوست‌دختر جدیدش آمد. | He came yesterday with his new girlfriend.
+Sie hat mir versprochen, *pünktlich zu sein*. | به من قول داد که سر وقت باشد. | She promised me she would be on time.
+Ich kann nicht glauben, *dass das wahr ist*. | باورم نمی‌شود که این حقیقت دارد. | I can't believe that's true.

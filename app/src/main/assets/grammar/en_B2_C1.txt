@@ -6,7 +6,7 @@ cat: conditionals
 title.fa: شرطی نوع سه و شرطی ترکیبی: If I had known, I would have …
 title.en: Third and mixed conditionals: If I had known, I would have …
 title.de: Bedingungssatz Typ 3 und gemischte Bedingungssätze
-keys: third conditional, mixed conditional, شرطی نوع سوم, would have, had known, regret, پشیمانی, Konjunktiv II Vergangenheit
+keys: third conditional, mixed conditional, شرطی نوع سوم, would have, had known, regret, پشیمانی, Konjunktiv II Vergangenheit, if it hadn't been for, but for, could have, might have, had I known, شرطی ترکیبی, Wenn ich gewusst hätte
 see: en-conditional-2, en-wish, en-modals-past, en-past-perfect
 --- fa
 شرطی نوع سه برای گذشته‌ای که اتفاق نیفتاد: If + past perfect، would have + اسم مفعول:
@@ -18,20 +18,86 @@ could have و might have هم به جای would have می‌آیند.
 • If I spoke German, I would have got the job.
 
 در نوشتار رسمی if حذف می‌شود و فعل جلو می‌آید: Had I known, I would have come.
+
+شرطی نوع سه همیشه درباره‌ی گذشته‌ای است که دیگر نمی‌شود عوضش کرد؛ پس معنایش برعکسِ واقعیت است. این جمله یعنی نپرسیدی و من هم کمک نکردم: If you had asked me, I would have helped.
+
+• شکل منفی: If I hadn't missed the bus, I wouldn't have been late.
+• سؤال: What would you have done if you had lost your passport?
+• شکل کوتاه در گفتار: If I'd known, I'd have come. ‎'d‎ بعد از if یعنی had و در بخش نتیجه یعنی would.
+
+مقایسه با شرطی نوع دو: نوع دو درباره‌ی حالِ غیرواقعی است و نوع سه درباره‌ی گذشته‌ی غیرواقعی:
+If I had time, I would help. / If I had had time, I would have helped.
+
+عبارت ثابت برای «اگر … نبود»: If it hadn't been for your help, I would have failed. شکل رسمی و کوتاه‌ترش But for your help است.
+
+اشتباه رایج: گذاشتن would در بخش if، چون در فارسی هر دو بخش «می‌…» دارند: If I would have known, I would have come → If I had known, I would have come.
+
+اشتباه رایج: نوشتن of به جای have، چون would've در گفتار شبیه would of شنیده می‌شود: I would of helped you → I would have helped you.
+
+اشتباه رایج: در شرطی ترکیبی هر دو بخش را گذشته‌ی کامل کردن، با اینکه نتیجه درباره‌ی الان است: If I had studied medicine, I would have been a doctor now → If I had studied medicine, I would be a doctor now.
+
+نکته: به جای would have می‌شود could have (توانایی) یا might have (احتمال) گذاشت. در وارونگیِ رسمی فقط had، were و should جلو می‌آیند و if حذف می‌شود: Had she called, I would have answered.
 --- en
 Third conditional for an unreal past: If + past perfect, would have + past participle: If I had known, I would have come. could have / might have are also possible.
 
 Mixed conditionals: past condition → present result (If I had studied medicine, I would be a doctor now) or present condition → past result (If I spoke German, I would have got the job).
 
 Formal inversion: Had I known, I would have come.
+
+The third conditional is always about a past that cannot be changed, so its meaning is the opposite of what happened: If you had asked me, I would have helped (= you didn't ask, and I didn't help).
+
+• Negative: If I hadn't missed the bus, I wouldn't have been late.
+• Question: What would you have done if you had lost your passport?
+• Contracted in speech: If I'd known, I'd have come. After if, 'd = had; in the result, 'd = would.
+
+Compared with the second conditional: the second is about an unreal present (If I had time, I would help), the third about an unreal past (If I had had time, I would have helped).
+
+Fixed phrase for "if it weren't for": If it hadn't been for your help, I would have failed. A shorter, formal version is But for your help, …
+
+Common mistake: putting would in the if-clause, because Persian uses the same "mi-" form in both halves: If I would have known, I would have come → If I had known, I would have come.
+
+Common mistake: writing of instead of have, because would've sounds like "would of": I would of helped you → I would have helped you.
+
+Common mistake: using the past perfect in both halves of a mixed conditional when the result is about now: If I had studied medicine, I would have been a doctor now → If I had studied medicine, I would be a doctor now.
+
+Note: could have (ability) and might have (possibility) can replace would have. In formal inversion only had, were and should move to the front and if disappears: Had she called, I would have answered.
 --- de
 Typ 3: If + past perfect, would have + past participle (= hätte/wäre … + Partizip II). Gemischte Formen verbinden Vergangenheit und Gegenwart. Formell: Had I known …
+
+Typ 3 spricht immer über eine Vergangenheit, die man nicht mehr ändern kann – die Bedeutung ist also das Gegenteil der Wirklichkeit: If you had asked me, I would have helped (= du hast nicht gefragt, ich habe nicht geholfen).
+
+• Verneinung: If I hadn't missed the bus, I wouldn't have been late.
+• Frage: What would you have done if you had lost your passport?
+• Kurzform: If I'd known, I'd have come. Nach if bedeutet 'd = had, im Hauptsatz 'd = would.
+
+Vergleich mit Typ 2: Typ 2 = unwirkliche Gegenwart (If I had time, I would help), Typ 3 = unwirkliche Vergangenheit (If I had had time, I would have helped).
+
+Feste Wendung: If it hadn't been for your help, I would have failed (= Ohne deine Hilfe wäre ich durchgefallen). Formell und kürzer: But for your help, …
+
+Typischer Fehler: would im if-Satz, weil im Deutschen in beiden Teilen Konjunktiv steht: If I would have known, I would have come → If I had known, I would have come.
+
+Typischer Fehler: of statt have schreiben, weil would've wie „would of“ klingt: I would of helped you → I would have helped you.
+
+Typischer Fehler: In gemischten Bedingungssätzen beide Teile in die Vergangenheit setzen, obwohl das Ergebnis die Gegenwart betrifft: If I had studied medicine, I would have been a doctor now → … I would be a doctor now.
+
+Hinweis: Statt would have sind auch could have (Fähigkeit) und might have (Möglichkeit) möglich. Bei der formellen Inversion rücken nur had, were und should nach vorn, if fällt weg: Had she called, I would have answered.
+--- table
+type | if-clause | result
+third (past → past) | If I *had known*, | I *would have come*.
+mixed (past → present) | If I *had taken* the job, | I *would be* rich now.
+mixed (present → past) | If I *were* braver, | I *would have asked* her.
+formal inversion | *Had I known*, | I *would have come*.
 --- examples
 *If* we *had left* earlier, we *wouldn't have missed* the flight. | اگر زودتر راه افتاده بودیم، پرواز را از دست نمی‌دادیم. | Wenn wir früher losgefahren wären, hätten wir den Flug nicht verpasst.
 *If* you *had told* me, I *could have helped* you. | اگر به من گفته بودی، می‌توانستم کمکت کنم. | Wenn du es mir gesagt hättest, hätte ich dir helfen können.
 *If* I *hadn't met* her, my life *would be* very different now. | اگر با او آشنا نشده بودم، زندگی‌ام الان خیلی فرق داشت. | Wenn ich sie nicht kennengelernt hätte, wäre mein Leben jetzt ganz anders.
 *Had I known* about the problem, I *would have fixed* it. | اگر از مشکل خبر داشتم، درستش می‌کردم. | Hätte ich von dem Problem gewusst, hätte ich es behoben.
 She *would have passed* if she *had studied* more. | اگر بیشتر درس خوانده بود، قبول می‌شد. | Sie hätte bestanden, wenn sie mehr gelernt hätte.
+*If* it *hadn't been for* your help, I *would have failed*. | اگر کمک تو نبود، رد می‌شدم. | Ohne deine Hilfe wäre ich durchgefallen.
+If I *had taken* that job, I *would be living* in London now. | اگر آن کار را قبول کرده بودم، الان در لندن زندگی می‌کردم. | Wenn ich den Job angenommen hätte, würde ich jetzt in London leben.
+If she *weren't* so shy, she *would have spoken* to him. | اگر این‌قدر خجالتی نبود، با او حرف می‌زد. | Wenn sie nicht so schüchtern wäre, hätte sie mit ihm gesprochen.
+We *might have won* if our best player *hadn't been* injured. | اگر بهترین بازیکنمان مصدوم نشده بود، شاید برده بودیم. | Wir hätten vielleicht gewonnen, wenn unser bester Spieler nicht verletzt gewesen wäre.
+What *would* you *have done* if you *had lost* your passport? | اگر پاسپورتت را گم کرده بودی، چه کار می‌کردی؟ | Was hättest du gemacht, wenn du deinen Pass verloren hättest?
 
 === en-wish
 level: B2
@@ -39,8 +105,8 @@ cat: conditionals
 title.fa: آرزو و پشیمانی: I wish، If only
 title.en: Wishes and regrets: I wish, If only
 title.de: Wünsche und Bedauern: I wish, If only
-keys: wish, if only, آرزو, کاش, ای کاش, regret, would rather, it's time, ich wünschte, hätte
-words: wish, if only, rather
+keys: wish, if only, آرزو, کاش, ای کاش, regret, would rather, it's time, ich wünschte, hätte, I wish I could, it's high time, I'd rather you, hope, کاش می‌توانستم, ترجیح می‌دهم, wenn ich nur
+words: wish, if only, rather, hope
 see: en-conditional-2, en-conditional-3-mixed
 --- fa
 • آرزو درباره‌ی حال: wish + گذشته‌ی ساده: I wish I had more time (کاش وقت بیشتری داشتم). با be: I wish I were taller.
@@ -49,6 +115,22 @@ see: en-conditional-2, en-conditional-3-mixed
 • If only = همان wish ولی قوی‌تر: If only I had listened!
 
 ساختارهای مشابه: I'd rather you didn't … (ترجیح می‌دهم که نکنی)، It's time we left (وقتش است برویم).
+
+• wish + could برای توانایی‌ای که نداریم: I wish I could swim (کاش شنا بلد بودم).
+• would rather + فاعلِ دیگر + گذشته = ترجیح می‌دهم کس دیگری …: I'd rather you didn't smoke here. وقتی فاعل یکی است، مصدر بی‌to می‌آید: I'd rather stay at home.
+• It's (high) time + فاعل + گذشته = وقتش رسیده (و حتی دیر شده): It's high time you found a job. بدون فاعل با to: It's time to go.
+
+هرچند فعل به شکل گذشته است، معنای جمله درباره‌ی حال یا آینده است. گذشته‌ی ساده اینجا «غیرواقعی بودن» را نشان می‌دهد، نه زمان گذشته را.
+
+اشتباه رایج: wish برای آرزوی ممکن در آینده، چون در فارسی «کاش» و «امیدوارم» گاهی جای هم می‌آیند. برای چیزی که ممکن است اتفاق بیفتد hope لازم است: I wish you pass the exam → I hope you pass the exam.
+
+اشتباه رایج: زمان حال بعد از wish، مثل «کاش بیاید» در فارسی: I wish he comes → I wish he would come. یا برای خودِ گوینده: I wish I would be taller → I wish I were taller.
+
+اشتباه رایج: wish + would برای خودِ گوینده. would فقط برای رفتار کس دیگر یا چیزی بیرون از اختیار ماست: I wish I would know the answer → I wish I knew the answer.
+
+نکته: در تبریک‌ها و آرزوهای خوب wish + مفعول + اسم درست است: I wish you a happy birthday. We wish you all the best.
+
+نکته: بعد از wish و if only در انگلیسی رسمی برای همه‌ی شخص‌ها were می‌آید: I wish he were here. در گفتار was هم رایج است.
 --- en
 • present wishes: wish + past simple (I wish I had more time; I wish I were taller)
 • past regrets: wish + past perfect (I wish I hadn't said that)
@@ -56,14 +138,58 @@ see: en-conditional-2, en-conditional-3-mixed
 • If only = stronger wish
 
 Similar: I'd rather you didn't …; It's time we left.
+
+• wish + could for an ability we don't have: I wish I could swim.
+• would rather + another subject + past = I'd prefer someone else to …: I'd rather you didn't smoke here. With the same subject, use the bare infinitive: I'd rather stay at home.
+• It's (high) time + subject + past = it should happen now (it's even late): It's high time you found a job. Without a subject, use to: It's time to go.
+
+Although the verb is in a past form, the meaning is present or future: the past simple here shows that something is unreal, not that it happened in the past.
+
+Common mistake: using wish for a hope that can still come true, because Persian "کاش" and "امیدوارم" are sometimes interchangeable. For something possible, use hope: I wish you pass the exam → I hope you pass the exam.
+
+Common mistake: a present tense after wish, as in Persian "کاش بیاید": I wish he comes → I wish he would come. And for the speaker himself: I wish I would be taller → I wish I were taller.
+
+Common mistake: wish + would about yourself. would is only for other people's behaviour or things outside our control: I wish I would know the answer → I wish I knew the answer.
+
+Note: in greetings and good wishes, wish + object + noun is correct: I wish you a happy birthday. We wish you all the best.
+
+Note: after wish and if only, formal English uses were for all persons: I wish he were here. In speech was is also common.
 --- de
 I wish + past = Ich wünschte, ich hätte …; I wish + past perfect = Bedauern über die Vergangenheit; I wish you would … = Kritik/Wunsch nach Änderung.
+
+• wish + could für eine Fähigkeit, die man nicht hat: I wish I could swim (= Ich wünschte, ich könnte schwimmen).
+• would rather + anderes Subjekt + past = mir wäre lieber, dass jemand …: I'd rather you didn't smoke here. Mit demselben Subjekt steht der Infinitiv ohne to: I'd rather stay at home.
+• It's (high) time + Subjekt + past = es wird (höchste) Zeit: It's high time you found a job. Ohne Subjekt mit to: It's time to go.
+
+Obwohl das Verb in der Vergangenheitsform steht, geht es um Gegenwart oder Zukunft – die Form zeigt das Unwirkliche, wie der deutsche Konjunktiv II.
+
+Typischer Fehler: wish für einen Wunsch, der sich noch erfüllen kann. Dafür braucht man hope: I wish you pass the exam → I hope you pass the exam.
+
+Typischer Fehler: Präsens nach wish: I wish he comes → I wish he would come. Für den Sprecher selbst: I wish I would be taller → I wish I were taller.
+
+Typischer Fehler: wish + would über sich selbst. would steht nur für das Verhalten anderer oder Dinge, die man nicht beeinflusst: I wish I would know the answer → I wish I knew the answer.
+
+Hinweis: Bei Glückwünschen ist wish + Objekt + Nomen richtig: I wish you a happy birthday. We wish you all the best.
+
+Hinweis: Nach wish und if only steht im formellen Englisch für alle Personen were: I wish he were here. Umgangssprachlich auch was.
+--- table
+meaning | form | example
+present wish | wish + past simple | I *wish* I *had* a car.
+missing ability | wish + could | I *wish* I *could* swim.
+past regret | wish + past perfect | I *wish* I *hadn't gone*.
+annoyance, wanting change | wish + would | I *wish* you *would* stop.
+preference about others | would rather + past | I'd *rather* you *stayed*.
 --- examples
 *I wish* I *could speak* German fluently. | کاش می‌توانستم روان آلمانی صحبت کنم. | Ich wünschte, ich könnte fließend Deutsch sprechen.
 *I wish* I *hadn't eaten* so much. | کاش این‌قدر نخورده بودم. | Ich wünschte, ich hätte nicht so viel gegessen.
 *If only* I *had* more time! | ای کاش وقت بیشتری داشتم! | Wenn ich nur mehr Zeit hätte!
 *I wish* you *would listen* to me. | کاش به حرفم گوش می‌دادی. | Ich wünschte, du würdest mir zuhören.
 *It's time* we *went* home. | وقتش است برویم خانه. | Es ist Zeit, nach Hause zu gehen.
+*I wish* it *would stop* raining. | کاش باران بند بیاید. | Ich wünschte, es würde aufhören zu regnen.
+*If only* I *hadn't lost* my keys! | ای کاش کلیدهایم را گم نکرده بودم! | Hätte ich nur meine Schlüssel nicht verloren!
+*I'd rather* you *didn't tell* anyone. | ترجیح می‌دهم به کسی نگویی. | Mir wäre lieber, du würdest es niemandem erzählen.
+*It's high time* you *found* a job. | دیگر وقتش رسیده که کاری پیدا کنی. | Es wird höchste Zeit, dass du dir einen Job suchst.
+*I wish* I *were* a bit taller. | کاش کمی قدبلندتر بودم. | Ich wünschte, ich wäre etwas größer.
 
 === en-modals-past
 level: B2
@@ -71,7 +197,7 @@ cat: verbs
 title.fa: مُدال در گذشته: should have، must have، might have، could have
 title.en: Past modals: should have, must have, might have, could have
 title.de: Modalverben in der Vergangenheit: should have, must have …
-keys: past modals, should have, must have, might have, could have, can't have, would have, needn't have, مُدال گذشته, پشیمانی, حدس گذشته
+keys: past modals, should have, must have, might have, could have, can't have, would have, needn't have, مُدال گذشته, پشیمانی, حدس گذشته, should have been, must have been doing, didn't need to, was able to, مجبور بودم, hätte sollen
 see: en-modals-deduction, en-modals-advice, en-conditional-3-mixed
 --- fa
 مُدال + have + اسم مفعول برای گذشته:
@@ -81,6 +207,24 @@ see: en-modals-deduction, en-modals-advice, en-conditional-3-mixed
 • can't / couldn't have = امکان ندارد که …: You can't have seen him – he's in Paris.
 • could have = می‌توانست (ولی نشد): You could have been killed!
 • needn't have = لازم نبود (ولی انجام شد): You needn't have bought flowers.
+
+• would have = می‌کردم (اگر …)؛ معمولاً با شرط یا but: I would have come, but I was ill.
+
+برای کاری که در گذشته در جریان بوده: مُدال + have been + ‎-ing‎: She must have been sleeping when I called.
+
+مقایسه‌ی needn't have و didn't need to: You needn't have come یعنی آمدی ولی لازم نبود. I didn't need to go یعنی لازم نبود بروم (و معمولاً نرفتم).
+
+مقایسه‌ی could have و was able to: could have یعنی امکانش بود ولی نشد؛ was able to یعنی توانستم و انجام شد: We could have won. / We were able to win.
+
+اشتباه رایج: گذشته‌ی ساده بعد از مُدال، چون در فارسی «باید می‌رفتم» خودش گذشته است: I should went → I should have gone.
+
+اشتباه رایج: must have برای اجبار در گذشته. must have فقط حدس است؛ اجبارِ گذشته با had to ساخته می‌شود: I must have gone to the dentist yesterday → I had to go to the dentist yesterday.
+
+اشتباه رایج: اسم مفعول را با گذشته‌ی ساده عوض کردن: He might have took it → He might have taken it.
+
+نکته: برای حدس منفی درباره‌ی گذشته در انگلیسی بریتانیایی can't have یا couldn't have می‌آید، نه mustn't have: He can't have known about it.
+
+نکته: might have / could have با لحن انتقادی یعنی «می‌توانستی … (ولی نکردی)»: You might have told me!
 --- en
 modal + have + past participle:
 • should(n't) have = regret / criticism: I should have called you.
@@ -89,14 +233,63 @@ modal + have + past participle:
 • can't / couldn't have = impossible: You can't have seen him.
 • could have = possible but didn't happen: You could have been killed!
 • needn't have = unnecessary but done: You needn't have bought flowers.
+
+• would have = would have done (if …), usually with a condition or but: I would have come, but I was ill.
+
+For an action in progress in the past: modal + have been + -ing: She must have been sleeping when I called.
+
+needn't have vs didn't need to: You needn't have come = you came, but it wasn't necessary. I didn't need to go = it wasn't necessary (and usually I didn't go).
+
+could have vs was able to: could have = it was possible but didn't happen; was able to = I managed and did it: We could have won. / We were able to win.
+
+Common mistake: the past simple after a modal, because Persian "باید می‌رفتم" is already past: I should went → I should have gone.
+
+Common mistake: must have for past obligation. must have is only deduction; past obligation is had to: I must have gone to the dentist yesterday → I had to go to the dentist yesterday.
+
+Common mistake: using the past simple instead of the past participle: He might have took it → He might have taken it.
+
+Note: for negative deduction about the past, British English uses can't have or couldn't have, not mustn't have: He can't have known about it.
+
+Note: might have / could have can also criticise ("you could have done it but didn't"): You might have told me!
 --- de
 should have = hätte … sollen; must have = muss … haben; might have = könnte … haben; can't have = kann nicht … haben; needn't have = hätte nicht … müssen.
+
+would have = hätte/wäre … (wenn …), meist mit Bedingung oder but: I would have come, but I was ill (= Ich wäre gekommen, aber ich war krank).
+
+Für eine Handlung im Verlauf: Modalverb + have been + -ing: She must have been sleeping when I called (= Sie muss geschlafen haben, als ich anrief).
+
+needn't have vs. didn't need to: You needn't have come = du bist gekommen, aber es war unnötig. I didn't need to go = ich musste nicht gehen (und bin meist nicht gegangen).
+
+could have vs. was able to: could have = wäre möglich gewesen, ist aber nicht passiert; was able to = hat geklappt: We could have won. / We were able to win.
+
+Typischer Fehler: Präteritum nach dem Modalverb: I should went → I should have gone.
+
+Typischer Fehler: must have für eine Pflicht in der Vergangenheit. must have ist nur Vermutung; Pflicht = had to: I must have gone to the dentist yesterday → I had to go to the dentist yesterday.
+
+Typischer Fehler: Präteritum statt Partizip: He might have took it → He might have taken it.
+
+Hinweis: Für verneinte Vermutungen über die Vergangenheit sagt man im britischen Englisch can't have oder couldn't have, nicht mustn't have: He can't have known about it.
+
+Hinweis: might have / could have kann auch Vorwurf sein: You might have told me! (= Du hättest es mir ruhig sagen können!)
+--- table
+form | meaning | example
+should have done | regret, criticism | I *should have called*.
+must have done | almost certain | She *must have forgotten*.
+might / may have done | maybe | He *might have missed* it.
+can't have done | impossible | You *can't have seen* him.
+could have done | possible, but it didn't happen | We *could have won*.
+needn't have done | done, but unnecessary | You *needn't have paid*.
 --- examples
 I *should have listened* to you. | باید به حرفت گوش می‌دادم. | Ich hätte auf dich hören sollen.
 She *must have left* already. | حتماً رفته است. | Sie muss schon gegangen sein.
 They *might have got* lost. | شاید گم شده باشند. | Sie haben sich vielleicht verlaufen.
 He *can't have finished* so quickly. | امکان ندارد این‌قدر زود تمام کرده باشد. | Er kann nicht so schnell fertig geworden sein.
 You *needn't have waited* for me. | لازم نبود منتظرم بمانی. | Du hättest nicht auf mich warten müssen.
+The streets are wet – it *must have rained* last night. | خیابان‌ها خیس است – حتماً دیشب باران آمده. | Die Straßen sind nass – es muss letzte Nacht geregnet haben.
+You *shouldn't have said* that to her. | نباید آن حرف را به او می‌زدی. | Das hättest du ihr nicht sagen sollen.
+We *could have taken* a taxi, but we walked. | می‌توانستیم تاکسی بگیریم، ولی پیاده رفتیم. | Wir hätten ein Taxi nehmen können, aber wir sind zu Fuß gegangen.
+He didn't answer – he *may have been sleeping*. | جواب نداد – شاید خواب بوده. | Er hat nicht geantwortet – vielleicht hat er geschlafen.
+I *would have come*, but I was ill. | می‌آمدم، ولی مریض بودم. | Ich wäre gekommen, aber ich war krank.
 
 === en-future-continuous-perfect
 level: B2
@@ -104,22 +297,74 @@ cat: tenses
 title.fa: آینده‌ی استمراری و آینده‌ی کامل: will be doing، will have done
 title.en: Future continuous and future perfect: will be doing, will have done
 title.de: Future continuous und future perfect
-keys: future continuous, future perfect, will be doing, will have done, by then, by the time, this time tomorrow, آینده استمراری, آینده کامل, Futur II
+keys: future continuous, future perfect, will be doing, will have done, by then, by the time, this time tomorrow, آینده استمراری, آینده کامل, Futur II, future perfect continuous, will have been doing, by, until, this time next year, تا آن موقع, Futur I
 see: en-future
 --- fa
 • آینده‌ی استمراری (will be + ‎-ing‎): کاری که در یک لحظه از آینده در جریان است: This time tomorrow I'll be flying to Berlin. همچنین برای پرسیدن مؤدبانه درباره‌ی برنامه‌ها: Will you be using the car tonight?
 • آینده‌ی کامل (will have + اسم مفعول): کاری که تا زمانی در آینده تمام شده است، معمولاً با by: By next year I'll have finished my degree.
+
+• آینده‌ی کامل استمراری (will have been + ‎-ing‎): مدتِ کاری را تا یک نقطه در آینده نشان می‌دهد: In June I'll have been working here for ten years.
+• will be + ‎-ing‎ برای حدس درباره‌ی همین الان: Don't call him now – he'll be sleeping.
+• will be + ‎-ing‎ برای کاری که طبق روال یا برنامه پیش می‌آید، بدون قصد خاص: I'll be passing the shop anyway, so I can buy milk.
+
+کلمه‌های همراه: this time tomorrow / next week، at 8 tomorrow برای آینده‌ی استمراری؛ by Friday، by then، by the time، in two years' time برای آینده‌ی کامل.
+
+اشتباه رایج: will بعد از by the time و when برای آینده. مثل فارسی «تا تو برسی» که فعلش حال است، در انگلیسی هم حال ساده می‌آید: By the time you will arrive, … → By the time you arrive, …
+
+اشتباه رایج: قاطی کردن by و until، چون هر دو در فارسی «تا» ترجمه می‌شوند. by یعنی حداکثر تا آن زمان (و تمام می‌شود)، until یعنی تا آن زمان ادامه دارد: I'll have finished until Friday → I'll have finished by Friday.
+
+اشتباه رایج: شکل استمراری برای فعل‌های حالت مثل know، own و believe: This time next year I'll be knowing English well → This time next year I'll know English well.
+
+نکته: Will you be + ‎-ing‎? مؤدبانه‌تر از Will you …? است، چون فقط برنامه را می‌پرسد و درخواست نیست: Will you be needing anything else?
 --- en
 • Future continuous (will be + -ing): in progress at a future moment (This time tomorrow I'll be flying to Berlin); also polite questions about plans (Will you be using the car tonight?).
 • Future perfect (will have + participle): completed before a future time, often with by: By next year I'll have finished my degree.
+
+• Future perfect continuous (will have been + -ing): the duration of an action up to a point in the future: In June I'll have been working here for ten years.
+• will be + -ing for a guess about now: Don't call him now – he'll be sleeping.
+• will be + -ing for something that will happen as part of the normal course of events, without a special intention: I'll be passing the shop anyway, so I can buy milk.
+
+Typical time words: this time tomorrow / next week, at 8 tomorrow (future continuous); by Friday, by then, by the time, in two years' time (future perfect).
+
+Common mistake: will after by the time or when about the future. As in Persian "تا تو برسی", English uses the present simple: By the time you will arrive, … → By the time you arrive, …
+
+Common mistake: mixing up by and until, since both are "تا" in Persian. by = at the latest (finished then); until = continuing up to then: I'll have finished until Friday → I'll have finished by Friday.
+
+Common mistake: continuous forms of state verbs like know, own, believe: This time next year I'll be knowing English well → This time next year I'll know English well.
+
+Note: Will you be + -ing? is more polite than Will you …? because it only asks about plans and is not a request: Will you be needing anything else?
 --- de
 will be + -ing = Handlung zu einem Zeitpunkt in der Zukunft im Verlauf; will have + past participle = Futur II (bis dahin abgeschlossen).
+
+• Future perfect continuous (will have been + -ing): Dauer einer Handlung bis zu einem Zeitpunkt in der Zukunft: In June I'll have been working here for ten years (= Im Juni arbeite ich seit zehn Jahren hier).
+• will be + -ing als Vermutung über jetzt: Don't call him now – he'll be sleeping (= er schläft bestimmt).
+• will be + -ing für etwas, das ohnehin passiert: I'll be passing the shop anyway (= Ich komme sowieso am Laden vorbei).
+
+Typische Zeitangaben: this time tomorrow, at 8 tomorrow (Verlaufsform); by Friday, by then, by the time, in two years' time (future perfect).
+
+Typischer Fehler: will nach by the time oder when mit Zukunftsbedeutung. Wie im Deutschen steht das Präsens: By the time you will arrive, … → By the time you arrive, …
+
+Typischer Fehler: by und until verwechseln. by = spätestens bis (dann fertig), until = bis (dauert an): I'll have finished until Friday → I'll have finished by Friday.
+
+Typischer Fehler: Zustandsverben wie know, own, believe in der Verlaufsform: This time next year I'll be knowing English well → This time next year I'll know English well.
+
+Hinweis: Will you be + -ing? ist höflicher als Will you …?, weil es nur nach Plänen fragt: Will you be needing anything else?
+--- table
+tense | form | example
+future continuous | will be + -ing | This time tomorrow *I'll be lying* on the beach.
+future perfect | will have + past participle | *I'll have finished* by six.
+future perfect continuous | will have been + -ing | By May *I'll have been living* here for a year.
 --- examples
 At 8 tomorrow *I'll be sitting* on the plane. | فردا ساعت هشت در هواپیما نشسته‌ام. | Morgen um acht sitze ich im Flugzeug.
 Don't call at seven – *we'll be having* dinner. | ساعت هفت زنگ نزن – داریم شام می‌خوریم. | Ruf nicht um sieben an – da essen wir zu Abend.
 By the time you arrive, *I'll have cooked* dinner. | تا تو برسی، شام را درست کرده‌ام. | Bis du ankommst, habe ich das Abendessen gekocht.
 She *will have finished* the report by Friday. | تا جمعه گزارش را تمام کرده است. | Bis Freitag wird sie den Bericht fertig haben.
 *Will* you *be coming* to the meeting? | به جلسه می‌آیید؟ | Kommen Sie zur Besprechung?
+By the end of the year, *we'll have saved* enough money. | تا آخر سال پول کافی پس‌انداز کرده‌ایم. | Bis Ende des Jahres werden wir genug Geld gespart haben.
+Next month *I'll have been working* here for five years. | ماه آینده پنج سال می‌شود که اینجا کار می‌کنم. | Nächsten Monat arbeite ich seit fünf Jahren hier.
+Don't call him now – *he'll be sleeping*. | الان به او زنگ نزن – احتمالاً خواب است. | Ruf ihn jetzt nicht an – er schläft bestimmt.
+*I'll be passing* the post office anyway, so I can post it. | به هر حال از جلوی اداره‌ی پست رد می‌شوم، پس می‌توانم پستش کنم. | Ich komme sowieso an der Post vorbei, also kann ich es einwerfen.
+*Will* the film *have started* by the time we get there? | تا ما برسیم فیلم شروع شده است؟ | Wird der Film schon angefangen haben, wenn wir ankommen?
 
 === en-causative
 level: B2
@@ -127,7 +372,7 @@ cat: passive
 title.fa: have/get something done: دادن کاری به دیگری
 title.en: Causative: have/get something done
 title.de: Kausativ: have/get something done
-keys: causative, have something done, get something done, have someone do, make someone do, let, سبب‌ساز, lassen
+keys: causative, have something done, get something done, have someone do, make someone do, let, سبب‌ساز, lassen, get someone to do, have something done, be made to, be allowed to, راضی کردن, dazu bringen
 see: en-passive
 --- fa
 وقتی کاری را خودمان انجام نمی‌دهیم و به کس دیگری می‌سپاریم: have + مفعول + اسم مفعول:
@@ -142,18 +387,70 @@ get به جای have در گفتار رایج است: I need to get my phone fix
 • let someone do = اجازه دادن: My parents let me stay out late.
 
 این همان lassen در آلمانی است: Ich lasse mein Auto reparieren.
+
+این ساختار در همه‌ی زمان‌ها با صرف کردن have یا get ساخته می‌شود: I'm having / I had / I've had / I'll have my car serviced.
+
+• get someone to do something = راضی کردن کسی به انجام کاری (با to): I got my brother to help me.
+• get در گفتار رایج‌تر است و گاهی معنای «بالاخره با زحمت ترتیبش را دادن» دارد: I finally got the heating fixed.
+
+اشتباه رایج: ترتیب کلمات. اسم مفعول بعد از مفعول می‌آید، نه قبل از آن. جمله‌ی اول یعنی «خودم تعمیرش کرده بودم»: I had repaired my car → I had my car repaired.
+
+اشتباه رایج: در فارسی «موهایم را کوتاه کردم» برای هر دو حالت رایج است، ولی در انگلیسی وقتی آرایشگر کوتاه کرده باید causative بیاید: I cut my hair yesterday → I had my hair cut yesterday.
+
+اشتباه رایج: to بعد از make و let: She made me to apologise → She made me apologise. ولی در مجهولِ make، to لازم است: I was made to apologise.
+
+نکته: let مجهول ندارد؛ به جایش be allowed to می‌آید: I was allowed to stay out late.
 --- en
 have + object + past participle when someone else does a job for us: I had my car repaired. get is common in speech: I need to get my phone fixed. Also for bad experiences: She had her bag stolen.
 
 Related: have someone do (arrange), make someone do (force), let someone do (allow). German equivalent: etwas machen lassen.
+
+The structure works in every tense by changing have or get: I'm having / I had / I've had / I'll have my car serviced.
+
+• get someone to do something = persuade someone (with to): I got my brother to help me.
+• get is more common in speech and can mean "finally manage to arrange it": I finally got the heating fixed.
+
+Common mistake: word order. The past participle comes after the object. The first sentence means you repaired it yourself: I had repaired my car → I had my car repaired.
+
+Common mistake: in Persian "موهایم را کوتاه کردم" is used either way, but in English you need the causative when a hairdresser did it: I cut my hair yesterday → I had my hair cut yesterday.
+
+Common mistake: to after make and let: She made me to apologise → She made me apologise. But the passive of make needs to: I was made to apologise.
+
+Note: let has no passive; use be allowed to: I was allowed to stay out late.
 --- de
 have/get + Objekt + past participle = etwas machen lassen. make someone do = jemanden zwingen; let someone do = jemanden lassen (erlauben).
+
+Die Struktur funktioniert in allen Zeiten, indem man have oder get konjugiert: I'm having / I had / I've had / I'll have my car serviced.
+
+• get someone to do something = jemanden dazu bringen (mit to): I got my brother to help me.
+• get ist umgangssprachlicher und kann „endlich erreichen“ bedeuten: I finally got the heating fixed.
+
+Typischer Fehler: Wortstellung. Das Partizip steht nach dem Objekt. Der erste Satz heißt „ich hatte es selbst repariert“: I had repaired my car → I had my car repaired.
+
+Typischer Fehler: I cut my hair heißt, dass man es selbst geschnitten hat. Beim Friseur: I cut my hair yesterday → I had my hair cut yesterday.
+
+Typischer Fehler: to nach make und let: She made me to apologise → She made me apologise. Im Passiv von make steht aber to: I was made to apologise.
+
+Hinweis: let hat kein Passiv; stattdessen be allowed to: I was allowed to stay out late.
+--- table
+structure | meaning | example
+have + object + past participle | someone does it for you | I *had* my hair *cut*.
+get + object + past participle | the same, informal | I *got* my phone *fixed*.
+have + person + infinitive | ask, arrange | I'll *have* him *call* you.
+get + person + to + infinitive | persuade | I *got* him *to help* me.
+make + person + infinitive | force | She *made* me *wait*.
+let + person + infinitive | allow | They *let* us *go*.
 --- examples
 I'm going to *have* my eyes *tested*. | می‌خواهم چشم‌هایم را معاینه کنم (بدهم معاینه کنند). | Ich lasse meine Augen untersuchen.
 We *had* the house *painted* last summer. | تابستان گذشته خانه را دادیم رنگ کنند. | Wir haben letzten Sommer das Haus streichen lassen.
 Where do you *get* your hair *cut*? | موهایت را کجا کوتاه می‌کنی؟ | Wo lässt du dir die Haare schneiden?
 He *had* his wallet *stolen* on the train. | کیف پولش را در قطار دزدیدند. | Ihm wurde im Zug das Portemonnaie gestohlen.
 The teacher *made* us *rewrite* the essay. | معلم وادارمان کرد انشا را دوباره بنویسیم. | Die Lehrerin ließ uns den Aufsatz neu schreiben.
+I *got* my brother *to help* me with the move. | برادرم را راضی کردم در اسباب‌کشی کمکم کند. | Ich habe meinen Bruder dazu gebracht, mir beim Umzug zu helfen.
+We're *having* a new kitchen *fitted* next week. | هفته‌ی بعد برایمان آشپزخانه‌ی جدیدی نصب می‌کنند. | Nächste Woche lassen wir eine neue Küche einbauen.
+I'll *have* my secretary *send* you the details. | می‌گویم منشی‌ام جزئیات را برایتان بفرستد. | Ich lasse Ihnen die Einzelheiten von meiner Sekretärin schicken.
+My parents never *let* me *stay* out after midnight. | پدر و مادرم هیچ‌وقت نمی‌گذاشتند بعد از نیمه‌شب بیرون بمانم. | Meine Eltern ließen mich nie nach Mitternacht draußen bleiben.
+You should *get* that tooth *checked* by a dentist. | بهتر است آن دندان را بدهی دندان‌پزشک معاینه کند. | Du solltest den Zahn von einem Zahnarzt untersuchen lassen.
 
 === en-linking-contrast
 level: B2
@@ -161,8 +458,8 @@ cat: sentences
 title.fa: کلمه‌های ربط برای تضاد و علت: although، despite، however، whereas، due to
 title.en: Linking words: although, despite, however, whereas, due to
 title.de: Konnektoren: although, despite, however, whereas, due to
-keys: although, though, even though, despite, in spite of, however, nevertheless, whereas, while, due to, because of, therefore, linking words, connectors, با اینکه, با وجود, obwohl, trotz
-words: although, though, despite, however, nevertheless, whereas, therefore, moreover, due
+keys: although, though, even though, despite, in spite of, however, nevertheless, whereas, while, due to, because of, therefore, linking words, connectors, با اینکه, با وجود, obwohl, trotz, despite the fact that, even if, on the other hand, as a result, owing to, moreover, furthermore, در نتیجه, از طرف دیگر, trotzdem
+words: although, though, despite, however, nevertheless, whereas, therefore, moreover, due, furthermore, besides
 see: en-conjunctions
 --- fa
 تضاد:
@@ -176,18 +473,581 @@ see: en-conjunctions
 • therefore / as a result (در نتیجه) در شروع جمله‌ی جدید
 
 اشتباه رایج: despite of غلط است؛ despite یا in spite of.
+
+• though در آخر جمله در گفتار یعنی «البته، ولی»: The food was good. The service was slow, though.
+• despite the fact that + جمله: اگر بعد از despite جمله لازم داری، the fact that اضافه کن: Despite the fact that it was raining, we went out.
+• even though از although قوی‌تر است؛ even if یعنی «حتی اگر» و فرضی است: I'll go even if it rains.
+• moreover / furthermore / in addition (علاوه بر این) برای افزودن نکته‌ی تازه، و on the other hand (از طرف دیگر) برای جنبه‌ی دیگر موضوع.
+• due to و owing to رسمی‌تر از because of هستند؛ due to بعد از be هم می‌آید: The delay was due to fog.
+
+اشتباه رایج: although و but با هم، چون در فارسی «با اینکه …، ولی …» عادی است: Although it was late, but we kept working → Although it was late, we kept working.
+
+اشتباه رایج: however بین دو جمله فقط با ویرگول، مثل but. however جمله‌ی تازه یا نقطه‌ویرگول می‌خواهد: It was cheap, however it was bad → It was cheap. However, it was bad.
+
+اشتباه رایج: because of یا despite با جمله‌ی کامل: because of it was raining → because it was raining.
+
+نکته: while هم معنی «در حالی که» (تضاد) دارد و هم «در مدتی که» (زمان): While I was cooking, he called.
 --- en
 Contrast: although / even though + clause; despite / in spite of + noun or -ing (never a clause, never "despite of"); however / nevertheless at the start of a new sentence; whereas / while for comparing two things.
 
 Cause and result: because + clause; because of / due to + noun; therefore / as a result at the start of a sentence.
+
+• though at the end of a sentence in speech = "but", "however": The food was good. The service was slow, though.
+• despite the fact that + clause: if you need a clause after despite, add the fact that: Despite the fact that it was raining, we went out.
+• even though is stronger than although; even if means "whether or not" and is hypothetical: I'll go even if it rains.
+• moreover / furthermore / in addition add a new point; on the other hand gives the other side of an argument.
+• due to and owing to are more formal than because of; due to can also follow be: The delay was due to fog.
+
+Common mistake: although and but together, because Persian often says "با اینکه …، ولی …": Although it was late, but we kept working → Although it was late, we kept working.
+
+Common mistake: joining two sentences with however and a comma, like but. however needs a new sentence or a semicolon: It was cheap, however it was bad → It was cheap. However, it was bad.
+
+Common mistake: because of or despite with a full clause: because of it was raining → because it was raining.
+
+Note: while can mean "whereas" (contrast) or "during the time that": While I was cooking, he called.
 --- de
 although = obwohl (Satz), despite = trotz (Nomen/-ing), however = jedoch, whereas = während/wohingegen, due to = aufgrund, therefore = deshalb.
+
+• though am Satzende (gesprochen) = allerdings: The food was good. The service was slow, though.
+• despite the fact that + Satz: Braucht man nach despite einen Satz, ergänzt man the fact that: Despite the fact that it was raining, we went out.
+• even though ist stärker als although; even if = selbst wenn (hypothetisch): I'll go even if it rains.
+• moreover / furthermore / in addition = außerdem; on the other hand = andererseits.
+• due to und owing to sind formeller als because of; due to steht auch nach be: The delay was due to fog.
+
+Typischer Fehler: although und but zusammen: Although it was late, but we kept working → Although it was late, we kept working.
+
+Typischer Fehler: however wie but mit Komma zwischen zwei Sätzen. however braucht einen neuen Satz oder ein Semikolon: It was cheap, however it was bad → It was cheap. However, it was bad.
+
+Typischer Fehler: because of oder despite mit ganzem Satz: because of it was raining → because it was raining.
+
+Hinweis: while bedeutet „während“ als Gegensatz (wohingegen) und als Zeit: While I was cooking, he called.
+--- table
+meaning | + clause | + noun / -ing | new sentence
+contrast | although, even though | despite, in spite of | However, Nevertheless,
+comparison | whereas, while | – | On the other hand,
+cause | because, since, as | because of, due to | –
+result | so | – | Therefore, As a result,
+addition | and | in addition to, as well as | Moreover, Furthermore,
 --- examples
 *Although* he's rich, he isn't happy. | با اینکه پولدار است، خوشحال نیست. | Obwohl er reich ist, ist er nicht glücklich.
 *Despite* the traffic, we arrived on time. | با وجود ترافیک، به موقع رسیدیم. | Trotz des Verkehrs kamen wir pünktlich an.
 The plan was good. *However*, it was too expensive. | برنامه خوب بود. با این حال، خیلی گران بود. | Der Plan war gut. Er war jedoch zu teuer.
 My brother loves sport, *whereas* I prefer reading. | برادرم عاشق ورزش است، در حالی که من کتاب خواندن را ترجیح می‌دهم. | Mein Bruder liebt Sport, während ich lieber lese.
 The flight was cancelled *due to* bad weather. | پرواز به دلیل هوای بد لغو شد. | Der Flug wurde wegen schlechten Wetters gestrichen.
+*Even though* I was exhausted, I couldn't sleep. | با اینکه خیلی خسته بودم، خوابم نمی‌برد. | Obwohl ich erschöpft war, konnte ich nicht schlafen.
+*In spite of* feeling ill, she went to work. | با وجود اینکه حالش خوب نبود، سر کار رفت. | Obwohl sie sich krank fühlte, ging sie zur Arbeit.
+*Despite the fact that* it was expensive, we bought it. | با وجود اینکه گران بود، آن را خریدیم. | Obwohl es teuer war, haben wir es gekauft.
+The hotel was lovely. The food was disappointing, *though*. | هتل خیلی خوب بود. البته غذایش ناامیدکننده بود. | Das Hotel war schön. Das Essen war allerdings enttäuschend.
+He missed the deadline. *As a result*, he lost the contract. | مهلت را از دست داد. در نتیجه، قرارداد را از دست داد. | Er hat die Frist verpasst. Infolgedessen verlor er den Auftrag.
+
+=== en-future-in-past
+level: B2
+cat: tenses
+title.fa: آینده در گذشته: was going to، was about to، would
+title.en: Future in the past: was going to, was about to, would
+title.de: Zukunft in der Vergangenheit: was going to, was about to, would
+keys: future in the past, was going to, were going to, was about to, would, was supposed to, was to, قصد داشتم, می‌خواستم, داشتم می‌رفتم که, قرار بود, wollte gerade, sollte
+see: en-future, en-reported-speech, en-future-continuous-perfect
+--- fa
+گاهی از یک نقطه در گذشته به «آینده‌ی آن زمان» نگاه می‌کنیم. انگلیسی برای این کار شکلِ گذشته‌ی ساختارهای آینده را به کار می‌برد.
+
+• was / were going to = قصد داشتم، می‌خواستم (و معمولاً انجام نشد): I was going to call you, but I forgot.
+• was / were about to = داشتم … که (درست قبل از اتفاق): I was about to leave when the phone rang.
+• would = آینده از دید گذشته، به‌خصوص در نقل‌قول غیرمستقیم و داستان: She said she would help. I knew he would be late.
+• was / were supposed to = قرار بود (طبق برنامه یا انتظار، ولی نشد): The train was supposed to arrive at six.
+• was / were to = رسمی و داستانی، برای سرنوشت یا برنامه‌ی رسمی: He was to become the most famous writer of his time.
+• گذشته‌ی استمراری برای برنامه‌ی قطعی در آن زمان: We were leaving the next day, so we packed.
+
+اشتباه رایج: will در نقل‌قولِ گذشته، چون در فارسی «گفت که می‌آید» زمان عوض نمی‌شود: He said he will come → He said he would come. اگر آن کار هنوز در آینده باشد، will هم ممکن است.
+
+اشتباه رایج: about to با ‎-ing‎، چون در فارسی «داشتم می‌رفتم» شکل استمراری دارد: I was about to leaving → I was about to leave.
+
+اشتباه رایج: گذشته‌ی استمراری برای کاری که هنوز شروع نشده بود. جمله‌ی اول یعنی در حال رفتن بودم: I was leaving when he called → I was about to leave when he called.
+
+نکته: be about to برای آینده‌ی خیلی نزدیک در زمان حال هم می‌آید: Hurry up, the film is about to start.
+
+نکته: was to have + اسم مفعول یعنی برنامه‌ای بود که انجام نشد: She was to have married him, but she changed her mind.
+--- en
+Sometimes we look from a point in the past towards what was then the future. English uses the past forms of future structures for this.
+
+• was / were going to = intention or plan (often not carried out): I was going to call you, but I forgot.
+• was / were about to = on the point of doing: I was about to leave when the phone rang.
+• would = the future seen from the past, especially in reported speech and stories: She said she would help. I knew he would be late.
+• was / were supposed to = it was planned or expected (but didn't happen): The train was supposed to arrive at six.
+• was / were to = formal or literary, for destiny or official arrangements: He was to become the most famous writer of his time.
+• past continuous for a fixed arrangement at that time: We were leaving the next day, so we packed.
+
+Common mistake: will in past reported speech, because Persian "گفت که می‌آید" keeps the tense: He said he will come → He said he would come. If the event is still in the future, will is also possible.
+
+Common mistake: about to with -ing, because Persian "داشتم می‌رفتم" is continuous: I was about to leaving → I was about to leave.
+
+Common mistake: the past continuous for something that had not started yet. The first sentence means you were already on your way: I was leaving when he called → I was about to leave when he called.
+
+Note: be about to is also used for the very near future in the present: Hurry up, the film is about to start.
+
+Note: was to have + past participle means a plan that didn't happen: She was to have married him, but she changed her mind.
+--- de
+Manchmal blickt man von einem Punkt in der Vergangenheit auf die damalige Zukunft. Englisch benutzt dafür die Vergangenheitsformen der Zukunftsstrukturen.
+
+• was / were going to = wollte, hatte vor (meist nicht geschehen): I was going to call you, but I forgot.
+• was / were about to = wollte gerade, war kurz davor: I was about to leave when the phone rang.
+• would = Zukunft aus Sicht der Vergangenheit, besonders in indirekter Rede und Erzählungen: She said she would help. I knew he would be late.
+• was / were supposed to = sollte eigentlich (laut Plan, ist aber nicht passiert): The train was supposed to arrive at six.
+• was / were to = formell/literarisch für Schicksal oder offizielle Pläne: He was to become the most famous writer of his time (= Er sollte der berühmteste Schriftsteller seiner Zeit werden).
+• past continuous für feste Pläne zu jener Zeit: We were leaving the next day, so we packed.
+
+Typischer Fehler: will in indirekter Rede der Vergangenheit: He said he will come → He said he would come. Liegt das Ereignis noch in der Zukunft, ist will auch möglich.
+
+Typischer Fehler: about to mit -ing: I was about to leaving → I was about to leave.
+
+Typischer Fehler: past continuous für etwas, das noch nicht begonnen hatte. Der erste Satz heißt „ich war schon im Gehen“: I was leaving when he called → I was about to leave when he called.
+
+Hinweis: be about to gibt es auch in der Gegenwart für die unmittelbare Zukunft: Hurry up, the film is about to start.
+
+Hinweis: was to have + past participle = ein Plan, der nicht verwirklicht wurde: She was to have married him, but she changed her mind.
+--- table
+form | meaning | example
+was going to | plan, intention (often not done) | I *was going to* call you.
+was about to | on the point of doing | I *was about to* leave.
+would | future seen from the past | She said she *would* help.
+was supposed to | planned or expected, but … | It *was supposed to* start at six.
+was to | formal: destiny or arrangement | He *was to* become famous.
+--- examples
+I *was going to* call you, but my phone died. | می‌خواستم به تو زنگ بزنم، ولی شارژ گوشی‌ام تمام شد. | Ich wollte dich anrufen, aber mein Akku war leer.
+We *were about to* go to bed when someone knocked at the door. | داشتیم می‌رفتیم بخوابیم که کسی در زد. | Wir wollten gerade ins Bett gehen, als jemand an die Tür klopfte.
+She promised she *would send* me the photos. | قول داد عکس‌ها را برایم بفرستد. | Sie versprach, mir die Fotos zu schicken.
+I knew the exam *would be* difficult. | می‌دانستم امتحان سخت خواهد بود. | Ich wusste, dass die Prüfung schwer sein würde.
+The meeting *was supposed to* start at nine. | جلسه قرار بود ساعت نه شروع شود. | Die Besprechung sollte um neun anfangen.
+Nobody knew then that he *was to* become president. | آن موقع کسی نمی‌دانست که او روزی رئیس‌جمهور خواهد شد. | Damals wusste niemand, dass er einmal Präsident werden sollte.
+It looked as if it *was going to* rain, so we stayed in. | به نظر می‌رسید باران می‌آید، پس در خانه ماندیم. | Es sah nach Regen aus, also blieben wir zu Hause.
+We *were leaving* the next morning, so we packed our bags. | صبح روز بعد راه می‌افتادیم، پس چمدان‌هایمان را بستیم. | Wir reisten am nächsten Morgen ab, also packten wir unsere Koffer.
+I *was just about to* text you! | تازه می‌خواستم به تو پیام بدهم! | Ich wollte dir gerade schreiben!
+They told us the work *would be finished* by May. | به ما گفتند کار تا ماه مه تمام می‌شود. | Sie sagten uns, die Arbeit würde bis Mai fertig sein.
+
+=== en-passive-advanced
+level: B2
+cat: passive
+title.fa: مجهول پیشرفته: get + اسم مفعول، need doing، to be done، being done
+title.en: Advanced passives: get stolen, it needs doing, to be done, being done
+title.de: Passiv für Fortgeschrittene: get + Partizip, need doing, to be done
+keys: get passive, got stolen, get married, get hurt, get paid, needs doing, needs to be done, want doing, being done, to be done, infinitive with to be, happened, مجهول با get, احتیاج به تعمیر دارد, ازدواج کردن, Passiv mit get, muss gemacht werden
+see: en-passive, en-causative, en-passive-reporting, en-gerund-infinitive
+--- fa
+get + اسم مفعول (به جای be) در گفتار برای اتفاق‌هایی است که ناگهانی، ناخواسته یا تصادفی‌اند، یا برای تغییر وضعیت: My bike got stolen. He got hurt in the accident. They got married last year.
+
+• get-passive بیشتر برای اتفاق‌ها (معمولاً بد) است، نه برای حالت‌ها یا فرایندهای رسمی. می‌گوییم English is spoken here، نه English gets spoken here.
+• عبارت‌های رایج: get married, get divorced, get dressed, get lost, get hurt, get paid, get fired, get caught, get invited.
+• سؤال و منفیِ get-passive با do ساخته می‌شود: Did you get paid? I didn't get invited.
+
+need / want + ‎-ing‎ معنای مجهول دارد، یعنی «احتیاج دارد که … شود». در انگلیسی آمریکایی شکل to be + اسم مفعول رایج‌تر است: The car needs washing. / The car needs to be washed.
+
+مجهولِ مصدر و ‎-ing‎: بعد از فعل‌هایی که to یا ‎-ing‎ می‌خواهند، شکل مجهول هم ممکن است:
+• to be + اسم مفعول: I want to be left alone.
+• being + اسم مفعول: I hate being told what to do.
+• to have been + اسم مفعول برای گذشته: He seems to have been injured.
+
+کننده‌ی کار با by می‌آید، ولی فقط وقتی مهم یا خبر تازه باشد. ابزار با with: The window was broken with a hammer.
+
+اشتباه رایج: مجهول کردن فعل‌های ناگذر مثل happen، arrive و die، چون «اتفاق افتاد» در فارسی شبیه مجهول به نظر می‌رسد: The accident was happened at night → The accident happened at night.
+
+اشتباه رایج: need + to + فعلِ معلوم وقتی معنا مجهول است، چون «ماشین احتیاج به شستن دارد» در فارسی معلوم است: The car needs to wash → The car needs washing.
+
+اشتباه رایج: ‎-ing‎ معلوم به جای being + اسم مفعول. جمله‌ی اول یعنی «دوست ندارم از دیگران انتقاد کنم»: I don't like criticising → I don't like being criticised.
+
+نکته: be married حالت را نشان می‌دهد (متأهل بودن)، get married خودِ اتفاق را: I am married since 2015 → I have been married since 2015. / I got married in 2015.
+
+نکته: get + صفت (get tired, get angry, get dark) هم تغییر حالت است، ولی مجهول نیست.
+--- en
+get + past participle (instead of be) is used in speech for events that are sudden, unwanted or accidental, or for a change of state: My bike got stolen. He got hurt in the accident. They got married last year.
+
+• The get-passive is mainly for events (often bad ones), not for states or formal processes. We say English is spoken here, not English gets spoken here.
+• Common phrases: get married, get divorced, get dressed, get lost, get hurt, get paid, get fired, get caught, get invited.
+• Questions and negatives of the get-passive use do: Did you get paid? I didn't get invited.
+
+need / want + -ing has a passive meaning ("needs to be done"). American English prefers to be + past participle: The car needs washing. / The car needs to be washed.
+
+Passive infinitive and -ing: after verbs that take to or -ing, the passive is also possible:
+• to be + past participle: I want to be left alone.
+• being + past participle: I hate being told what to do.
+• to have been + past participle for the past: He seems to have been injured.
+
+The doer is added with by, but only when it is important or new information. An instrument takes with: The window was broken with a hammer.
+
+Common mistake: making intransitive verbs like happen, arrive and die passive, because Persian "اتفاق افتاد" feels passive: The accident was happened at night → The accident happened at night.
+
+Common mistake: need + to + active verb when the meaning is passive, because Persian "احتیاج به شستن دارد" is active: The car needs to wash → The car needs washing.
+
+Common mistake: an active -ing instead of being + past participle. The first sentence means "I don't like criticising others": I don't like criticising → I don't like being criticised.
+
+Note: be married describes a state, get married the event: I am married since 2015 → I have been married since 2015. / I got married in 2015.
+
+Note: get + adjective (get tired, get angry, get dark) is also a change of state, but it is not a passive.
+--- de
+get + past participle (statt be) steht in der gesprochenen Sprache für plötzliche, ungewollte oder zufällige Ereignisse oder eine Zustandsänderung: My bike got stolen. He got hurt in the accident. They got married last year.
+
+• Das get-Passiv steht vor allem für Ereignisse (oft negative), nicht für Zustände oder formelle Vorgänge. Man sagt English is spoken here, nicht English gets spoken here.
+• Häufig: get married (heiraten), get divorced, get dressed (sich anziehen), get lost (sich verlaufen), get hurt, get paid, get fired, get caught, get invited.
+• Fragen und Verneinung mit do: Did you get paid? I didn't get invited.
+
+need / want + -ing hat passive Bedeutung (= muss gemacht werden). Im amerikanischen Englisch ist to be + Partizip häufiger: The car needs washing. / The car needs to be washed.
+
+Passiv im Infinitiv und mit -ing:
+• to be + past participle: I want to be left alone (= Ich will in Ruhe gelassen werden).
+• being + past participle: I hate being told what to do.
+• to have been + past participle für die Vergangenheit: He seems to have been injured.
+
+Der Handelnde steht mit by, aber nur wenn er wichtig oder neu ist. Ein Werkzeug steht mit with: The window was broken with a hammer.
+
+Typischer Fehler: intransitive Verben wie happen, arrive, die ins Passiv setzen: The accident was happened at night → The accident happened at night.
+
+Typischer Fehler: need + to + Aktiv bei passiver Bedeutung: The car needs to wash → The car needs washing.
+
+Typischer Fehler: aktives -ing statt being + Partizip. Der erste Satz heißt „ich kritisiere nicht gern“: I don't like criticising → I don't like being criticised.
+
+Hinweis: be married ist ein Zustand (verheiratet sein), get married das Ereignis (heiraten): I am married since 2015 → I have been married since 2015. / I got married in 2015.
+
+Hinweis: get + Adjektiv (get tired, get angry, get dark) ist ebenfalls eine Zustandsänderung, aber kein Passiv.
+--- table
+form | example | meaning
+get + past participle | My phone *got stolen*. | sudden or unwanted event
+need + -ing | The grass *needs cutting*. | = needs to be cut
+to be + past participle | I want *to be left* alone. | passive infinitive
+being + past participle | I hate *being lied* to. | passive -ing
+modal + be + past participle | It *must be done* today. | passive with modals
+--- examples
+My wallet *got stolen* on the bus. | کیف پولم در اتوبوس دزدیده شد. | Mein Portemonnaie wurde im Bus gestohlen.
+They *got married* in Shiraz last spring. | بهار گذشته در شیراز ازدواج کردند. | Sie haben letzten Frühling in Schiras geheiratet.
+Be careful or you'll *get hurt*. | مراقب باش وگرنه آسیب می‌بینی. | Pass auf, sonst verletzt du dich.
+Did you *get paid* for the extra hours? | برای ساعت‌های اضافه پول گرفتی؟ | Wurdest du für die Überstunden bezahlt?
+The windows *need cleaning*. | پنجره‌ها احتیاج به تمیز کردن دارند. | Die Fenster müssen geputzt werden.
+This shirt *needs to be ironed*. | این پیراهن باید اتو شود. | Dieses Hemd muss gebügelt werden.
+I hate *being interrupted* when I'm working. | بدم می‌آید وقتی کار می‌کنم حرفم را قطع کنند. | Ich hasse es, bei der Arbeit unterbrochen zu werden.
+She expects *to be promoted* next year. | انتظار دارد سال آینده ترفیع بگیرد. | Sie erwartet, nächstes Jahr befördert zu werden.
+He *got caught* cheating in the exam. | موقع تقلب در امتحان گیر افتاد. | Er wurde beim Schummeln in der Prüfung erwischt.
+The report *must be finished* by Friday. | گزارش باید تا جمعه تمام شود. | Der Bericht muss bis Freitag fertig sein.
+
+=== en-emphatic-do
+level: B2
+cat: verbs
+title.fa: تأکید با do و راه‌های دیگر تأکید: I do like it
+title.en: Emphatic do and other ways of adding emphasis: I do like it
+title.de: Betonung mit do und andere Mittel der Hervorhebung: I do like it
+keys: emphatic do, emphasis, I do like, does work, did go, do sit down, at all, the very, on earth, really, تأکید, واقعاً, اصلاً, Betonung, Hervorhebung, doch, wirklich
+see: en-cleft-sentences, en-inversion, en-so-such
+--- fa
+در جمله‌ی مثبتِ حال ساده و گذشته‌ی ساده می‌شود do / does / did را قبل از فعل اصلی گذاشت تا روی درستی جمله تأکید شود. فعل اصلی به شکل ساده برمی‌گردد و do با صدای بلندتر و تکیه گفته می‌شود: I do like your dress.
+
+کاربردها:
+• رد کردن حرف یا تردید کسی: «You don't like me.» – «I do like you!»
+• تضاد با بخش منفی یا چیزی که انتظارش نمی‌رفت: I didn't buy a car, but I did buy a bike.
+• تأکید بر احساس یا شدت: I do hope you'll come.
+• در امری برای دعوت گرم یا اصرار مؤدبانه: Do sit down. Do be careful.
+
+در زمان‌های دیگر do نمی‌آید؛ خودِ فعل کمکی با تکیه گفته می‌شود (در نوشته گاهی با حروف درشت): I HAVE finished! She IS coming.
+
+راه‌های دیگر تأکید:
+• really / so / such: I really enjoyed it. It was so good.
+• at all در جمله‌ی منفی و سؤالی = اصلاً: I don't like it at all.
+• the very = دقیقاً همان: This is the very book I was looking for.
+• on earth / ever بعد از کلمه‌ی پرسشی: What on earth are you doing?
+• ضمیر انعکاسی: I made it myself.
+
+اشتباه رایج: صرف کردن فعل اصلی بعد از do: She does likes it → She does like it. / I did went → I did go.
+
+اشتباه رایج: do تأکیدی در زمان‌های دیگر، مثلاً حال کامل: I do have been there → I HAVE been there. do فقط در حال ساده، گذشته‌ی ساده و امری می‌آید.
+
+اشتباه رایج: do تأکیدی همراه be یا مُدال‌ها؛ این فعل‌ها خودشان با تکیه گفته می‌شوند: She does be happy → She IS happy. / I do can swim → I CAN swim.
+
+نکته: do تأکیدی در آلمانی معمولاً با doch، wirklich یا schon بیان می‌شود: I do like it = Ich mag es doch / wirklich.
+
+نکته: do در امرِ منفی (Don't go!) و در سؤال تأکیدی نیست؛ فقط در جمله‌ی مثبت و امرِ مثبت تأکید می‌سازد.
+--- en
+In positive sentences in the present simple and past simple, we can put do / does / did before the main verb to stress that something is true. The main verb goes back to its base form and do is stressed in speech: I do like your dress.
+
+Uses:
+• contradicting someone or a doubt: "You don't like me." – "I do like you!"
+• contrast with a negative or something unexpected: I didn't buy a car, but I did buy a bike.
+• stressing a feeling: I do hope you'll come.
+• in imperatives for a warm invitation or polite insistence: Do sit down. Do be careful.
+
+In other tenses there is no do; the auxiliary itself is stressed (in writing sometimes in capitals): I HAVE finished! She IS coming.
+
+Other ways of adding emphasis:
+• really / so / such: I really enjoyed it. It was so good.
+• at all in negatives and questions: I don't like it at all.
+• the very = exactly that one: This is the very book I was looking for.
+• on earth / ever after a question word: What on earth are you doing?
+• a reflexive pronoun: I made it myself.
+
+Common mistake: inflecting the main verb after do: She does likes it → She does like it. / I did went → I did go.
+
+Common mistake: emphatic do in other tenses, e.g. the present perfect: I do have been there → I HAVE been there. do is only used in the present simple, past simple and imperative.
+
+Common mistake: emphatic do with be or modal verbs; these are simply stressed themselves: She does be happy → She IS happy. / I do can swim → I CAN swim.
+
+Note: German usually expresses emphatic do with doch, wirklich or schon: I do like it = Ich mag es doch / wirklich.
+
+Note: do in negative imperatives (Don't go!) and in questions is not emphatic; only positive sentences and positive imperatives get emphatic do.
+--- de
+In bejahten Sätzen im present simple und past simple kann man do / does / did vor das Vollverb setzen, um zu betonen, dass etwas wirklich stimmt. Das Vollverb steht im Infinitiv, do wird betont: I do like your dress (= Dein Kleid gefällt mir wirklich).
+
+Verwendung:
+• Widerspruch: „You don't like me.“ – „I do like you!“ (= Doch, ich mag dich!)
+• Gegensatz: I didn't buy a car, but I did buy a bike.
+• Gefühl verstärken: I do hope you'll come (= Ich hoffe sehr …).
+• Im Imperativ als herzliche Einladung: Do sit down (= Setzen Sie sich doch).
+
+In anderen Zeiten gibt es kein do; das Hilfsverb selbst wird betont: I HAVE finished! She IS coming.
+
+Andere Mittel der Betonung:
+• really / so / such: I really enjoyed it.
+• at all = überhaupt: I don't like it at all.
+• the very = genau der/die/das: This is the very book I was looking for.
+• on earth / ever nach Fragewort: What on earth are you doing? (= Was um Himmels willen …)
+• Reflexivpronomen: I made it myself.
+
+Typischer Fehler: das Vollverb nach do beugen: She does likes it → She does like it. / I did went → I did go.
+
+Typischer Fehler: betontes do in anderen Zeiten: I do have been there → I HAVE been there. do gibt es nur im present simple, past simple und Imperativ.
+
+Typischer Fehler: betontes do mit be oder Modalverben; diese werden selbst betont: She does be happy → She IS happy. / I do can swim → I CAN swim.
+
+Hinweis: Betontes do entspricht im Deutschen meist doch, wirklich oder schon.
+
+Hinweis: do im verneinten Imperativ (Don't go!) und in Fragen ist nicht betont; betontes do gibt es nur in bejahten Sätzen und Aufforderungen.
+--- table
+normal | emphatic | when
+I like it. | I *do like* it. | contradicting a doubt
+She works hard. | She *does work* hard. | insisting
+We went there. | We *did go* there. | correcting, contrast
+Sit down. | *Do sit* down. | warm, polite invitation
+I've finished. | I *HAVE* finished. | other tenses: stress the auxiliary
+--- examples
+I *do like* your new haircut – it really suits you. | واقعاً از مدل موی جدیدت خوشم می‌آید – خیلی بهت می‌آید. | Deine neue Frisur gefällt mir wirklich – sie steht dir sehr gut.
+"You never help me." – "That's not true. I *did help* you yesterday!" | «تو هیچ‌وقت کمکم نمی‌کنی.» – «درست نیست. دیروز کمکت کردم که!» | „Du hilfst mir nie.“ – „Das stimmt nicht. Ich habe dir doch gestern geholfen!“
+She *does work* hard, but she never gets promoted. | او واقعاً سخت کار می‌کند، ولی هیچ‌وقت ترفیع نمی‌گیرد. | Sie arbeitet wirklich hart, wird aber nie befördert.
+*Do sit* down and make yourself at home. | بفرمایید بنشینید و راحت باشید. | Setzen Sie sich doch und fühlen Sie sich wie zu Hause.
+I didn't see the whole match, but I *did see* the goal. | کل مسابقه را ندیدم، ولی گل را دیدم. | Ich habe nicht das ganze Spiel gesehen, aber das Tor habe ich gesehen.
+I *do hope* you'll be able to come to the party. | خیلی امیدوارم بتوانی به مهمانی بیایی. | Ich hoffe sehr, dass du zur Party kommen kannst.
+He *does seem* a bit tired today. | امروز واقعاً کمی خسته به نظر می‌رسد. | Er wirkt heute wirklich etwas müde.
+I don't like horror films *at all*. | اصلاً از فیلم‌های ترسناک خوشم نمی‌آید. | Ich mag Horrorfilme überhaupt nicht.
+This is *the very* place where we first met. | این دقیقاً همان جایی است که اولین بار همدیگر را دیدیم. | Das ist genau der Ort, an dem wir uns zum ersten Mal getroffen haben.
+What *on earth* are you doing? | آخر داری چه کار می‌کنی؟ | Was um Himmels willen machst du da?
+
+=== en-discourse-markers
+level: B2
+cat: sentences
+title.fa: نشانه‌های گفتمان در گفتار و نوشتار: actually، anyway، on the other hand
+title.en: Discourse markers in speech and writing: actually, anyway, as a matter of fact, on the other hand
+title.de: Diskursmarker in Rede und Text: actually, anyway, on the other hand
+keys: discourse markers, actually, anyway, as a matter of fact, in fact, on the other hand, on the contrary, by the way, mind you, after all, I mean, to be honest, firstly, in conclusion, furthermore, besides, راستی, در واقع, به هر حال, از طرف دیگر, برعکس, Diskursmarker, übrigens, eigentlich, andererseits
+words: actually, anyway, anyhow, besides, basically, meanwhile
+see: en-linking-contrast, en-conjunctions
+--- fa
+نشانه‌های گفتمان کلمه‌ها یا عبارت‌هایی‌اند که معنای اصلی جمله را عوض نمی‌کنند، بلکه نشان می‌دهند گوینده دارد چه می‌کند: موضوع را عوض می‌کند، حرفی را اصلاح می‌کند، نظرش را می‌گوید یا متن را مرتب می‌کند. معمولاً اول جمله و با ویرگول می‌آیند.
+
+در گفتار:
+• actually = در واقع، راستش (برای اصلاح یا خبر غیرمنتظره): Actually, I've changed my mind.
+• anyway = به هر حال، خلاصه (برگشتن به موضوع اصلی یا تمام کردن حرف): Anyway, I'd better go.
+• by the way = راستی (موضوع تازه): By the way, did you call your mum?
+• as a matter of fact / in fact = در واقع، اتفاقاً (اطلاعات دقیق‌تر یا مخالف): As a matter of fact, I've never been there.
+• mind you = البته (یک محدودیت یا نکته‌ی مخالف): It's expensive. Mind you, it's very good.
+• I mean = منظورم این است که (توضیح یا اصلاح): She's nice – I mean, she's always friendly.
+• to be honest / frankly = راستش را بخواهی
+• after all = آخر، هرچه باشد (دلیلی که شنونده باید به یاد بیاورد): Don't be angry with him. After all, he's only five.
+
+در نوشتار:
+• ترتیب: firstly, secondly, finally, to begin with
+• افزودن: furthermore, moreover, in addition, besides
+• تضاد: on the other hand (از طرف دیگر)، on the contrary (برعکس)، however
+• مثال: for example, for instance
+• نتیجه‌گیری: in conclusion, to sum up, overall
+
+اشتباه رایج: actually به معنای «الان، در حال حاضر»، چون aktuell در آلمانی این معنا را دارد. actually یعنی «در واقع»: Actually I live in Berlin → At the moment I live in Berlin.
+
+اشتباه رایج: on the other hand به جای on the contrary. on the other hand دو جنبه‌ی یک موضوع را کنار هم می‌گذارد؛ on the contrary حرف قبلی را رد می‌کند: «Was it boring?» – «On the other hand, it was great!» → «On the contrary, it was great!»
+
+اشتباه رایج: قاطی کردن beside (کنارِ) و besides (علاوه بر این)، و آوردن نشانه‌های گفتاری در نوشته‌ی رسمی: Beside, it's too late → Besides, it's too late.
+
+نکته: بعضی نشانه‌ها آخر جمله هم می‌آیند: I didn't like it, actually. It was too late anyway.
+
+نکته: در نوشته‌ی رسمی از anyway، I mean و mind you کمتر استفاده می‌شود؛ به جایش nevertheless، in other words و however می‌آید.
+--- en
+Discourse markers are words or phrases that don't change the main meaning of a sentence but show what the speaker is doing: changing the topic, correcting something, giving an opinion or organising a text. They usually come at the start, followed by a comma.
+
+In speech:
+• actually = in reality (correcting or giving surprising news): Actually, I've changed my mind.
+• anyway = returning to the main point or ending a conversation: Anyway, I'd better go.
+• by the way = introducing a new topic: By the way, did you call your mum?
+• as a matter of fact / in fact = adding a more exact or contrasting fact: As a matter of fact, I've never been there.
+• mind you = adding a limitation: It's expensive. Mind you, it's very good.
+• I mean = explaining or correcting: She's nice – I mean, she's always friendly.
+• to be honest / frankly = giving an honest opinion
+• after all = a reason the listener should remember: Don't be angry with him. After all, he's only five.
+
+In writing:
+• sequence: firstly, secondly, finally, to begin with
+• addition: furthermore, moreover, in addition, besides
+• contrast: on the other hand, on the contrary, however
+• examples: for example, for instance
+• conclusion: in conclusion, to sum up, overall
+
+Common mistake: actually meaning "currently", because German aktuell means that. actually means "in fact": Actually I live in Berlin → At the moment I live in Berlin.
+
+Common mistake: on the other hand instead of on the contrary. on the other hand gives a second side of the same topic; on the contrary rejects what was just said: "Was it boring?" – "On the other hand, it was great!" → "On the contrary, it was great!"
+
+Common mistake: mixing up beside (next to) and besides (in addition), and using spoken markers in formal writing: Beside, it's too late → Besides, it's too late.
+
+Note: some markers can also come at the end: I didn't like it, actually. It was too late anyway.
+
+Note: formal writing avoids anyway, I mean and mind you; use nevertheless, in other words and however instead.
+--- de
+Diskursmarker ändern den Inhalt eines Satzes nicht, sondern zeigen, was der Sprecher tut: das Thema wechseln, etwas korrigieren, eine Meinung äußern oder einen Text gliedern. Sie stehen meist am Satzanfang mit Komma.
+
+Gesprochen:
+• actually = eigentlich, tatsächlich (Korrektur, Überraschung): Actually, I've changed my mind.
+• anyway = jedenfalls, wie auch immer (zurück zum Thema, Gesprächsende): Anyway, I'd better go.
+• by the way = übrigens: By the way, did you call your mum?
+• as a matter of fact / in fact = genau genommen, tatsächlich: As a matter of fact, I've never been there.
+• mind you = allerdings: It's expensive. Mind you, it's very good.
+• I mean = ich meine, also: She's nice – I mean, she's always friendly.
+• to be honest / frankly = ehrlich gesagt
+• after all = schließlich: Don't be angry with him. After all, he's only five.
+
+Geschrieben:
+• Reihenfolge: firstly, secondly, finally
+• Ergänzung: furthermore, moreover, in addition, besides (= außerdem)
+• Gegensatz: on the other hand (= andererseits), on the contrary (= im Gegenteil), however
+• Beispiele: for example, for instance
+• Schluss: in conclusion, to sum up, overall
+
+Typischer Fehler: actually im Sinne von „aktuell“ – ein falscher Freund. actually heißt „eigentlich, tatsächlich“: Actually I live in Berlin → At the moment I live in Berlin.
+
+Typischer Fehler: on the other hand statt on the contrary. on the other hand = andererseits; on the contrary = im Gegenteil: „Was it boring?“ – „On the other hand, it was great!“ → „On the contrary, it was great!“
+
+Typischer Fehler: beside (neben) und besides (außerdem) verwechseln: Beside, it's too late → Besides, it's too late.
+
+Hinweis: Manche Marker stehen auch am Satzende: I didn't like it, actually. It was too late anyway.
+
+Hinweis: In formellen Texten vermeidet man anyway, I mean und mind you; stattdessen nevertheless, in other words, however.
+--- table
+marker | use | Persian
+actually | correction, surprise | در واقع، راستش
+anyway | back to the point, ending | به هر حال
+by the way | new topic | راستی
+as a matter of fact | more exact or opposite fact | در واقع، اتفاقاً
+on the other hand | the other side of an argument | از طرف دیگر
+on the contrary | rejecting what was said | برعکس
+mind you | adding a limitation | البته
+after all | a reason to remember | آخر، هرچه باشد
+--- examples
+*Actually*, I don't eat meat any more. | راستش، دیگر گوشت نمی‌خورم. | Eigentlich esse ich kein Fleisch mehr.
+*Anyway*, it's getting late – I'd better go home. | به هر حال، دیر شده – بهتر است بروم خانه. | Jedenfalls wird es spät – ich gehe besser nach Hause.
+*By the way*, have you heard from Sara? | راستی، از سارا خبر داری؟ | Übrigens, hast du etwas von Sara gehört?
+I don't mind the cold. *As a matter of fact*, I quite like it. | از سرما بدم نمی‌آید. در واقع، کمی هم دوستش دارم. | Die Kälte stört mich nicht. Eigentlich mag ich sie sogar.
+Living in the city is exciting. *On the other hand*, it's very expensive. | زندگی در شهر هیجان‌انگیز است. از طرف دیگر، خیلی گران است. | Das Leben in der Stadt ist aufregend. Andererseits ist es sehr teuer.
+The hotel was a bit noisy. *Mind you*, it was very cheap. | هتل کمی پر سر و صدا بود. البته خیلی ارزان بود. | Das Hotel war etwas laut. Allerdings war es sehr billig.
+Don't be too hard on him. *After all*, he's only a beginner. | زیاد به او سخت نگیر. هرچه باشد، تازه‌کار است. | Sei nicht zu streng mit ihm. Schließlich ist er nur ein Anfänger.
+"Was the exam difficult?" – "*On the contrary*, it was really easy." | «امتحان سخت بود؟» – «برعکس، خیلی آسان بود.» | „War die Prüfung schwer?“ – „Im Gegenteil, sie war ganz leicht.“
+The plan is cheap. *Furthermore*, it can be done quickly. | این طرح ارزان است. علاوه بر این، سریع انجام می‌شود. | Der Plan ist günstig. Außerdem lässt er sich schnell umsetzen.
+*To be honest*, I didn't really enjoy the party. | راستش را بخواهی، از مهمانی زیاد لذت نبردم. | Ehrlich gesagt hat mir die Party nicht so gefallen.
+
+=== en-ellipsis-substitution
+level: B2
+cat: sentences
+title.fa: حذف و جایگزینی: I think so، I hope not، do so، one
+title.en: Ellipsis and substitution: I think so, I hope not, do so, one
+title.de: Ellipse und Ersetzung: I think so, I hope not, do so, one
+keys: ellipsis, substitution, I think so, I don't think so, I hope so, I hope not, I'm afraid not, do so, one, ones, so do I, neither do I, nor do I, I'd love to, short answers, حذف, جایگزینی, من هم همین‌طور, فکر می‌کنم آره, ich glaube schon, ich auch
+words: ones, neither, nor
+see: en-question-tags, en-emphatic-do, en-so-such
+--- fa
+در انگلیسی تکرار کلمه‌ها و جمله‌هایی که شنونده از قبل می‌داند طبیعی نیست. برای همین بخشی را حذف می‌کنیم (ellipsis) یا با یک کلمه‌ی کوتاه جایگزین می‌کنیم (substitution).
+
+• so / not به جای یک جمله‌ی کامل، بعد از think, hope, expect, suppose, guess, be afraid: «Is it going to rain?» – «I think so.» / «I hope not.»
+• منفیِ think، expect و suppose معمولاً با don't ساخته می‌شود: I don't think so. ولی برای hope و be afraid فقط not: I hope not. I'm afraid not.
+• one / ones به جای اسم قابل شمارشی که قبلاً گفته شد: I don't like this shirt – I prefer the blue one.
+• do / do so / do it / do that به جای فعل و ادامه‌اش: She said she would call, and she did. شکل do so رسمی‌تر است: He was asked to leave, and he did so.
+• حذف بعد از فعل کمکی یا مُدال: «Can you swim?» – «Yes, I can.» I haven't finished, but she has.
+• حذف بعد از to: «Do you want to come?» – «I'd love to.»
+• so / neither + فعل کمکی + فاعل = «من هم» / «من هم نه»: «I'm tired.» – «So am I.» «I don't eat meat.» – «Neither do I.»
+• حذف در جمله‌های هم‌پایه: Some people prefer tea, others coffee.
+
+اشتباه رایج: در فارسی «فکر می‌کنم» به تنهایی جواب کاملی است، ولی در انگلیسی so یا not لازم است: «Is he coming?» – «I think.» → «I think so.»
+
+اشتباه رایج: منفی کردن hope با don't، یا گفتن I think not در گفتار روزمره: I don't hope so → I hope not. / I think not → I don't think so.
+
+اشتباه رایج: ترتیب کلمات در So … و فعل کمکیِ نادرست. So I did یعنی «آره، راست می‌گویی، رفتم»: «I went to the party.» – «So I did.» → «So did I.»
+
+نکته: one برای اسم غیرقابل شمارش به کار نمی‌رود؛ صفت به تنهایی کافی است: I prefer red wine to white one → I prefer red wine to white.
+
+نکته: فعل کمکی در جواب کوتاه با زمانِ جمله‌ی اول جور می‌شود: «She's been to Japan.» – «Has she? So have I.»
+
+نکته: آلمانی هم چیزی شبیه دارد: I think so = Ich glaube schon، I hope not = Ich hoffe nicht، So am I = Ich auch.
+--- en
+English avoids repeating words and clauses the listener already knows. We either leave part out (ellipsis) or replace it with a short word (substitution).
+
+• so / not replace a whole clause after think, hope, expect, suppose, guess, be afraid: "Is it going to rain?" – "I think so." / "I hope not."
+• The negative of think, expect and suppose is usually made with don't: I don't think so. But hope and be afraid take not: I hope not. I'm afraid not.
+• one / ones replace a countable noun already mentioned: I don't like this shirt – I prefer the blue one.
+• do / do so / do it / do that replace a verb and what follows: She said she would call, and she did. do so is more formal: He was asked to leave, and he did so.
+• Ellipsis after an auxiliary or modal: "Can you swim?" – "Yes, I can." I haven't finished, but she has.
+• Ellipsis after to: "Do you want to come?" – "I'd love to."
+• so / neither + auxiliary + subject = "me too" / "me neither": "I'm tired." – "So am I." "I don't eat meat." – "Neither do I."
+• Ellipsis in coordinated clauses: Some people prefer tea, others coffee.
+
+Common mistake: in Persian "فکر می‌کنم" is a complete answer, but English needs so or not: "Is he coming?" – "I think." → "I think so."
+
+Common mistake: making hope negative with don't, or saying I think not in everyday speech: I don't hope so → I hope not. / I think not → I don't think so.
+
+Common mistake: wrong word order or auxiliary after So. So I did means "yes, you're right, I did": "I went to the party." – "So I did." → "So did I."
+
+Note: one is not used for uncountable nouns; the adjective alone is enough: I prefer red wine to white one → I prefer red wine to white.
+
+Note: in short answers the auxiliary matches the tense of the first sentence: "She's been to Japan." – "Has she? So have I."
+
+Note: German has similar forms: I think so = Ich glaube schon, I hope not = Ich hoffe nicht, So am I = Ich auch.
+--- de
+Englisch vermeidet es, Wörter und Sätze zu wiederholen, die der Hörer schon kennt. Man lässt Teile weg (Ellipse) oder ersetzt sie durch ein kurzes Wort (Ersetzung).
+
+• so / not ersetzen einen ganzen Satz nach think, hope, expect, suppose, guess, be afraid: „Is it going to rain?“ – „I think so.“ (= Ich glaube schon) / „I hope not.“ (= Ich hoffe nicht)
+• Die Verneinung von think, expect und suppose bildet man meist mit don't: I don't think so. Bei hope und be afraid steht not: I hope not. I'm afraid not (= leider nicht).
+• one / ones ersetzen ein schon genanntes zählbares Nomen: I don't like this shirt – I prefer the blue one.
+• do / do so / do it / do that ersetzen ein Verb mit Ergänzungen: She said she would call, and she did. do so ist formeller: He was asked to leave, and he did so.
+• Ellipse nach Hilfs- oder Modalverb: „Can you swim?“ – „Yes, I can.“ I haven't finished, but she has.
+• Ellipse nach to: „Do you want to come?“ – „I'd love to.“ (= Sehr gern)
+• so / neither + Hilfsverb + Subjekt = „ich auch“ / „ich auch nicht“: „I'm tired.“ – „So am I.“ „I don't eat meat.“ – „Neither do I.“
+• Ellipse in verbundenen Sätzen: Some people prefer tea, others coffee.
+
+Typischer Fehler: „I think“ allein als Antwort – Englisch braucht so oder not: „Is he coming?“ – „I think.“ → „I think so.“
+
+Typischer Fehler: hope mit don't verneinen oder im Alltag I think not sagen: I don't hope so → I hope not. / I think not → I don't think so.
+
+Typischer Fehler: falsche Wortstellung nach So. So I did heißt „stimmt, das habe ich“: „I went to the party.“ – „So I did.“ → „So did I.“
+
+Hinweis: one steht nicht für unzählbare Nomen; das Adjektiv allein genügt: I prefer red wine to white one → I prefer red wine to white.
+
+Hinweis: In Kurzantworten passt das Hilfsverb zur Zeit des ersten Satzes: „She's been to Japan.“ – „Has she? So have I.“
+--- table
+type | full | shortened
+so | I think it will rain. | I think *so*.
+not | I hope it won't rain. | I hope *not*.
+one / ones | I want the red shirt. | I want the red *one*.
+so + auxiliary | She can swim and I can swim too. | She can swim and *so can I*.
+neither + auxiliary | He doesn't smoke and I don't smoke either. | He doesn't smoke and *neither do I*.
+to | I'd love to come. | I'd love *to*.
+do so | He promised to help, and he helped. | He promised to help, and he *did so*.
+--- examples
+"Will the shops be open tomorrow?" – "I *think so*." | «فردا مغازه‌ها باز است؟» – «فکر می‌کنم آره.» | „Haben die Geschäfte morgen offen?“ – „Ich glaube schon.“
+"Is it going to rain?" – "I *hope not*." | «باران می‌آید؟» – «امیدوارم نه.» | „Wird es regnen?“ – „Ich hoffe nicht.“
+"Did you get the job?" – "I'm *afraid not*." | «کار را گرفتی؟» – «متأسفانه نه.» | „Hast du den Job bekommen?“ – „Leider nicht.“
+This cup is dirty – could I have a clean *one*? | این فنجان کثیف است – می‌شود یک فنجان تمیز به من بدهید؟ | Diese Tasse ist schmutzig – könnte ich eine saubere haben?
+"I'm really hungry." – "*So am I*." | «خیلی گرسنه‌ام.» – «من هم همین‌طور.» | „Ich habe großen Hunger.“ – „Ich auch.“
+"I didn't enjoy the film." – "*Neither did I*." | «از فیلم خوشم نیامد.» – «من هم خوشم نیامد.» | „Der Film hat mir nicht gefallen.“ – „Mir auch nicht.“
+"Would you like to join us?" – "I'd love *to*." | «دوست داری با ما بیایی؟» – «خیلی دوست دارم.» | „Möchtest du mitkommen?“ – „Sehr gern.“
+I haven't read the report yet, but my boss *has*. | من هنوز گزارش را نخوانده‌ام، ولی رئیسم خوانده است. | Ich habe den Bericht noch nicht gelesen, aber mein Chef schon.
+Visitors were asked to leave their bags at the entrance, and most *did so*. | از بازدیدکنندگان خواسته شد کیف‌هایشان را دم در بگذارند و بیشترشان همین کار را کردند. | Die Besucher wurden gebeten, ihre Taschen am Eingang zu lassen, und die meisten taten das auch.
+These shoes are more comfortable than my old *ones*. | این کفش‌ها از کفش‌های قدیمی‌ام راحت‌ترند. | Diese Schuhe sind bequemer als meine alten.
 
 === en-participle-clauses
 level: C1
@@ -195,7 +1055,7 @@ cat: sentences
 title.fa: جمله‌های وصفی کوتاه با ‎-ing‎ و اسم مفعول: Feeling tired, I went to bed
 title.en: Participle clauses: Feeling tired, I went to bed
 title.de: Partizipialkonstruktionen: Feeling tired, I went to bed
-keys: participle clause, reduced relative clause, -ing clause, having done, written by, جمله کوتاه شده, Partizipialsatz
+keys: participle clause, reduced relative clause, -ing clause, having done, written by, جمله کوتاه شده, Partizipialsatz, after doing, while doing, with + -ing, dangling participle, not knowing, having done, فاعل آویزان
 see: en-relative-clauses, en-passive
 --- fa
 در انگلیسیِ نوشتاری، جمله‌های وابسته را می‌شود کوتاه کرد:
@@ -205,6 +1065,22 @@ see: en-relative-clauses, en-passive
 • کوتاه‌کردن جمله‌ی موصولی: The man standing at the door (= who is standing) … / A book written by a child (= which was written).
 
 قانون مهم: فاعل دو بخش باید یکی باشد. «Walking home, the rain started» غلط است، چون باران راه نمی‌رفت.
+
+• بعد از حرف‌های ربط هم می‌آید: after / before / while / since / when + ‎-ing‎: After finishing dinner, we watched a film.
+• with + اسم + ‎-ing‎ یا اسم مفعول برای توضیح وضعیت: With prices rising, people are spending less.
+• منفی با not قبل از participle: Not wanting to be late, I took a taxi.
+
+یک جمله‌ی ‎-ing‎ بسته به متن می‌تواند علت (چون)، زمان (وقتی) یا نتیجه (و همین باعث شد) را نشان دهد: The train was late, causing a lot of problems.
+
+اشتباه رایج: «فاعل آویزان». فاعل جمله‌ی اصلی باید همان کسی باشد که کارِ participle را انجام می‌دهد: Arriving at the station, the train had left → Arriving at the station, I found that the train had left.
+
+اشتباه رایج: قاطی کردن ‎-ing‎ و اسم مفعول. ‎-ing‎ معنای معلوم دارد و اسم مفعول معنای مجهول: a letter writing in English → a letter written in English.
+
+اشتباه رایج: ترجمه‌ی کلمه‌به‌کلمه‌ی «بعد از اینکه» با to: After to finish dinner, we left → After finishing dinner, we left.
+
+نکته: وقتی کار اول کاملاً قبل از کار دوم تمام شده، Having + اسم مفعول روشن‌تر است: Having finished the report, she sent it to her boss.
+
+نکته: این ساختار بیشتر نوشتاری است. در گفتار معمولاً جمله‌ی کامل می‌گوییم: Because I felt tired, I went to bed.
 --- en
 Written English often shortens clauses:
 • -ing (active, same time or reason): Feeling tired, I went to bed early.
@@ -213,14 +1089,58 @@ Written English often shortens clauses:
 • reduced relative clauses: the man standing at the door; a book written by a child.
 
 Both parts must have the same subject – "Walking home, the rain started" is wrong.
+
+• After conjunctions too: after / before / while / since / when + -ing: After finishing dinner, we watched a film.
+• with + noun + -ing or past participle describes a situation: With prices rising, people are spending less.
+• Negative with not before the participle: Not wanting to be late, I took a taxi.
+
+Depending on context, an -ing clause can show reason (because), time (when) or result (and so): The train was late, causing a lot of problems.
+
+Common mistake: the "dangling participle". The subject of the main clause must be the one doing the participle's action: Arriving at the station, the train had left → Arriving at the station, I found that the train had left.
+
+Common mistake: confusing -ing and the past participle. -ing is active, the past participle passive: a letter writing in English → a letter written in English.
+
+Common mistake: translating "بعد از اینکه" word for word with to: After to finish dinner, we left → After finishing dinner, we left.
+
+Note: when the first action is completely finished before the second, Having + past participle is clearer: Having finished the report, she sent it to her boss.
+
+Note: these clauses are mostly written. In speech we usually use a full clause: Because I felt tired, I went to bed.
 --- de
 Partizipialsätze verkürzen Neben- und Relativsätze: -ing (aktiv), having done (vorzeitig), past participle (passiv). Das Subjekt muss in beiden Teilen gleich sein.
+
+• Auch nach Konjunktionen: after / before / while / since / when + -ing: After finishing dinner, we watched a film (= Nach dem Essen …).
+• with + Nomen + -ing oder Partizip beschreibt eine Situation: With prices rising, people are spending less (= Da die Preise steigen, …).
+• Verneinung mit not vor dem Partizip: Not wanting to be late, I took a taxi.
+
+Je nach Zusammenhang drückt ein -ing-Satz Grund, Zeit oder Folge aus: The train was late, causing a lot of problems (= was viele Probleme verursachte).
+
+Typischer Fehler: das „hängende Partizip“. Das Subjekt des Hauptsatzes muss die Handlung des Partizips ausführen: Arriving at the station, the train had left → Arriving at the station, I found that the train had left.
+
+Typischer Fehler: -ing und Partizip verwechseln. -ing ist aktiv, das Partizip passiv: a letter writing in English → a letter written in English.
+
+Typischer Fehler: After mit to: After to finish dinner, we left → After finishing dinner, we left.
+
+Hinweis: Ist die erste Handlung ganz vor der zweiten abgeschlossen, ist Having + Partizip klarer: Having finished the report, she sent it to her boss.
+
+Hinweis: Diese Konstruktionen sind vor allem schriftlich. Gesprochen benutzt man meist einen ganzen Nebensatz: Because I felt tired, I went to bed.
+--- table
+type | full clause | participle clause
+active, same time | As I walked home, I saw an accident. | *Walking* home, I saw an accident.
+reason | Because I didn't know what to do, … | *Not knowing* what to do, …
+earlier action | After I had finished, I left. | *Having finished*, I left.
+passive | The house, which was built in 1890, … | The house, *built* in 1890, …
+relative | the man who is standing there | the man *standing* there
 --- examples
 *Not knowing* what to do, I called my brother. | نمی‌دانستم چه کنم، به برادرم زنگ زدم. | Da ich nicht wusste, was ich tun sollte, rief ich meinen Bruder an.
 *Having lived* in Germany for years, she speaks perfect German. | چون سال‌ها در آلمان زندگی کرده، آلمانی را عالی صحبت می‌کند. | Da sie jahrelang in Deutschland gelebt hat, spricht sie perfekt Deutsch.
 *Written* in simple English, the book is easy to read. | کتاب چون به انگلیسی ساده نوشته شده، راحت خوانده می‌شود. | Da das Buch in einfachem Englisch geschrieben ist, ist es leicht zu lesen.
 The woman *sitting* next to me was a doctor. | خانمی که کنارم نشسته بود پزشک بود. | Die Frau, die neben mir saß, war Ärztin.
 Most of the goods *sold* here are made locally. | بیشتر کالاهایی که اینجا فروخته می‌شود محلی‌اند. | Die meisten hier verkauften Waren werden vor Ort hergestellt.
+*Having spent* all his money, he had to walk home. | چون همه‌ی پولش را خرج کرده بود، مجبور شد پیاده به خانه برود. | Da er sein ganzes Geld ausgegeben hatte, musste er zu Fuß nach Hause gehen.
+*After finishing* the exam, I went for a coffee. | بعد از تمام کردن امتحان، رفتم قهوه بخورم. | Nach der Prüfung ging ich einen Kaffee trinken.
+*With* prices *rising*, many families are spending less. | با بالا رفتن قیمت‌ها، خیلی از خانواده‌ها کمتر خرج می‌کنند. | Da die Preise steigen, geben viele Familien weniger aus.
+*Asked* about the accident, he refused to comment. | وقتی درباره‌ی تصادف از او سؤال شد، از اظهارنظر خودداری کرد. | Auf den Unfall angesprochen, wollte er sich nicht äußern.
+The storm hit the coast, *causing* serious damage. | طوفان به ساحل رسید و خسارت جدی به بار آورد. | Der Sturm traf die Küste und richtete schwere Schäden an.
 
 === en-inversion
 level: C1
@@ -228,31 +1148,97 @@ cat: sentences
 title.fa: وارونگی برای تأکید: Never have I seen …، Not only … but also
 title.en: Inversion for emphasis: Never have I seen …, Not only … but also
 title.de: Inversion zur Betonung: Never have I seen …
-keys: inversion, emphasis, never have I, rarely, seldom, not only, no sooner, hardly, little did I know, under no circumstances, only then, تأکید, وارونگی, Inversion
-words: never, rarely, seldom, hardly, scarcely, sooner, only
+keys: inversion, emphasis, never have I, rarely, seldom, not only, no sooner, hardly, little did I know, under no circumstances, only then, تأکید, وارونگی, Inversion, not until, only when, only after, scarcely, barely, on no account, so … that, should you, were I, nur selten, kaum
+words: never, rarely, seldom, hardly, scarcely, sooner, only, barely, until
 see: en-cleft-sentences, en-conditional-3-mixed
 --- fa
 در انگلیسی رسمی و ادبی، وقتی جمله با یک کلمه‌ی منفی یا محدودکننده شروع شود، فعل کمکی قبل از فاعل می‌آید (مثل سؤال). این کار جمله را تأکیدی‌تر می‌کند:
 • Never have I seen such a beautiful place.
 • Rarely / Seldom do we get such good weather.
 • Not only did she win, but she also broke the record.
-• No sooner had I arrived than it started raining (هنوز نرسیده بودم که …).
+• No sooner had I arrived than it started raining (تازه رسیده بودم که …).
 • Hardly had we sat down when the phone rang.
 • Under no circumstances should you open this door.
 • Little did I know that … (اصلاً خبر نداشتم که …)
 • Only then did I understand.
 
 این ساختار برای کسی که آلمانی می‌داند آشناست، چون در آلمانی هم فعل بعد از بخش اول می‌آید.
+
+ساختارهای دیگر:
+• Not until … + وارونگی در جمله‌ی اصلی: Not until I got home did I realise I had lost my keys.
+• Only when / Only after / Only if + وارونگی در جمله‌ی اصلی: Only when he left did I feel relaxed.
+• Scarcely / Barely had … when …: مثل Hardly.
+• On no account / In no way / Nowhere: On no account must you tell her.
+• So + صفت + be/فعل کمکی + فاعل + that: So tired was she that she fell asleep at the table.
+• شرطیِ رسمی بدون if: Had I known … / Should you need help … / Were I in your position …
+
+اشتباه رایج: جا انداختن فعل کمکی. وقتی جمله فعل کمکی ندارد، مثل سؤال do / does / did لازم است: Rarely we go out → Rarely do we go out. همچنین: Never I have seen this → Never have I seen this.
+
+اشتباه رایج: وارونه کردن بخش اشتباه. بعد از Not until و Only when فقط جمله‌ی اصلی وارونه می‌شود، نه بخش زمانی: Not until did I get home I realised → Not until I got home did I realise.
+
+اشتباه رایج: when بعد از No sooner. No sooner با than می‌آید، ولی Hardly و Scarcely با when: No sooner had I sat down when the phone rang → No sooner had I sat down than the phone rang.
+
+نکته: وقتی never یا rarely در جای معمولش وسط جمله باشد، وارونگی لازم نیست؛ وارونگی فقط وقتی است که کلمه‌ی منفی اول جمله بیاید: I have never seen such a place.
+
+نکته: این ساختارها رسمی یا ادبی‌اند. در گفتار روزمره بیشتر برای تأثیر دراماتیک یا شوخی به کار می‌روند.
 --- en
 In formal or literary English, starting with a negative or restrictive expression puts the auxiliary before the subject: Never have I seen … / Rarely do we … / Not only did she win, but … / No sooner had I arrived than … / Hardly had we sat down when … / Under no circumstances should you … / Little did I know … / Only then did I understand.
+
+More patterns:
+• Not until … + inversion in the main clause: Not until I got home did I realise I had lost my keys.
+• Only when / Only after / Only if + inversion in the main clause: Only when he left did I feel relaxed.
+• Scarcely / Barely had … when …: like Hardly.
+• On no account / In no way / Nowhere: On no account must you tell her.
+• So + adjective + be/auxiliary + subject + that: So tired was she that she fell asleep at the table.
+• Formal conditionals without if: Had I known … / Should you need help … / Were I in your position …
+
+Common mistake: leaving out the auxiliary. If there is none, use do / does / did as in a question: Rarely we go out → Rarely do we go out. Also: Never I have seen this → Never have I seen this.
+
+Common mistake: inverting the wrong part. After Not until and Only when, only the main clause is inverted, not the time clause: Not until did I get home I realised → Not until I got home did I realise.
+
+Common mistake: when after No sooner. No sooner goes with than; Hardly and Scarcely go with when: No sooner had I sat down when the phone rang → No sooner had I sat down than the phone rang.
+
+Note: when never or rarely stays in its normal mid position, there is no inversion; inversion only happens when the negative word starts the sentence: I have never seen such a place.
+
+Note: these structures are formal or literary. In everyday speech they are used mainly for dramatic or humorous effect.
 --- de
 Nach negativen oder einschränkenden Ausdrücken am Satzanfang steht im Englischen das Hilfsverb vor dem Subjekt – ähnlich wie die deutsche Verbzweitstellung.
+
+Weitere Muster:
+• Not until … + Inversion im Hauptsatz: Not until I got home did I realise I had lost my keys (= Erst als ich zu Hause war, merkte ich …).
+• Only when / Only after / Only if + Inversion im Hauptsatz: Only when he left did I feel relaxed.
+• Scarcely / Barely had … when …: wie Hardly (= kaum).
+• On no account / In no way / Nowhere: On no account must you tell her.
+• So + Adjektiv + be/Hilfsverb + Subjekt + that: So tired was she that she fell asleep at the table.
+• Formelle Bedingungssätze ohne if: Had I known … / Should you need help … / Were I in your position …
+
+Typischer Fehler: das Hilfsverb vergessen. Gibt es keins, braucht man wie in Fragen do / does / did: Rarely we go out → Rarely do we go out. Ebenso: Never I have seen this → Never have I seen this.
+
+Typischer Fehler: den falschen Teil umstellen. Nach Not until und Only when wird nur der Hauptsatz invertiert: Not until did I get home I realised → Not until I got home did I realise.
+
+Typischer Fehler: when nach No sooner. No sooner steht mit than, Hardly und Scarcely mit when: No sooner had I sat down when the phone rang → No sooner had I sat down than the phone rang.
+
+Hinweis: Steht never oder rarely an der normalen Stelle im Satz, gibt es keine Inversion: I have never seen such a place.
+
+Hinweis: Diese Strukturen sind formell oder literarisch; im Alltag klingen sie dramatisch oder scherzhaft.
+--- table
+expression | normal order | inversion
+never | I have never seen this. | *Never have I* seen this.
+not only | She not only sang but also danced. | *Not only did she* sing, but she also danced.
+no sooner … than | I had just sat down when the phone rang. | *No sooner had I* sat down *than* the phone rang.
+only then | I understood only then. | *Only then did I* understand.
+little | I had no idea. | *Little did I* know.
 --- examples
-*Never have I* eaten such delicious food. | هرگز چنین غذای خوشمزه‌ای نخورده بودم. | Noch nie habe ich so leckeres Essen gegessen.
+*Never have I* eaten such delicious food. | هرگز چنین غذای خوشمزه‌ای نخورده‌ام. | Noch nie habe ich so leckeres Essen gegessen.
 *Not only is he* smart, but he is *also* very kind. | او نه تنها باهوش است، بلکه خیلی هم مهربان است. | Er ist nicht nur klug, sondern auch sehr freundlich.
 *No sooner had we* left *than* it started to rain. | تازه راه افتاده بودیم که باران شروع شد. | Kaum waren wir losgegangen, fing es an zu regnen.
 *Under no circumstances should you* share your password. | تحت هیچ شرایطی نباید رمزتان را به کسی بدهید. | Unter keinen Umständen sollten Sie Ihr Passwort weitergeben.
 *Little did they* know what was about to happen. | اصلاً خبر نداشتند چه اتفاقی در شرف وقوع است. | Sie ahnten nicht, was gleich passieren würde.
+*Rarely do we* see such talent in someone so young. | به ندرت چنین استعدادی را در کسی به این جوانی می‌بینیم. | Selten sieht man so viel Talent bei jemandem, der so jung ist.
+*Only when* I got home *did I* realise my phone was missing. | تازه وقتی به خانه رسیدم فهمیدم گوشی‌ام نیست. | Erst als ich nach Hause kam, merkte ich, dass mein Handy fehlte.
+*Hardly had she* closed her eyes *when* the baby started crying. | تازه چشم‌هایش را بسته بود که بچه زد زیر گریه. | Kaum hatte sie die Augen geschlossen, fing das Baby an zu weinen.
+*Not until* the next morning *did we* hear the news. | تا صبح روز بعد خبر را نشنیدیم. | Erst am nächsten Morgen hörten wir die Nachricht.
+*Should you* need any help, please call me. | اگر به کمکی احتیاج داشتید، لطفاً به من زنگ بزنید. | Sollten Sie Hilfe brauchen, rufen Sie mich bitte an.
 
 === en-cleft-sentences
 level: C1
@@ -260,7 +1246,7 @@ cat: sentences
 title.fa: جمله‌های تأکیدی: It was … that …، What I need is …
 title.en: Cleft sentences: It was … that …, What I need is …
 title.de: Spaltsätze: It was … that …, What I need is …
-keys: cleft sentence, emphasis, it is that, what I need is, the thing is, all I want, تأکید, Spaltsatz, Hervorhebung
+keys: cleft sentence, emphasis, it is that, what I need is, the thing is, all I want, تأکید, Spaltsatz, Hervorhebung, what I did was, the reason why, it was not until, the place where, the person who, it-cleft, wh-cleft, Was ich brauche, ist
 see: en-inversion, en-relative-clauses
 --- fa
 برای تأکید روی یک بخش جمله، آن را جدا می‌کنیم:
@@ -270,16 +1256,76 @@ see: en-inversion, en-relative-clauses
 • The reason why … is that …، The thing is, …
 
 در آلمانی معمولاً همین تأکید را با جابه‌جا کردن کلمات یا با Es war … , der … می‌سازند.
+
+• It-cleft برای اصلاح حرف کسی خیلی رایج است: It wasn't John who broke it – it was Tom.
+• What-cleft با do برای تأکید روی یک کار: What I did was call the police. What happened was that the car broke down.
+• شکل وارونه هم ممکن است: A holiday is what I need.
+• The place where … / The person who … / The day when …: The place where I feel happiest is the beach.
+• It was not until … that … = تازه وقتی …: It was not until I was thirty that I learned to swim.
+
+اشتباه رایج: جا انداختن is بین دو بخش، چون در فارسی «است» آخر جمله می‌آید و گاهی حذف می‌شود: What I need a holiday → What I need is a holiday.
+
+اشتباه رایج: جا انداختن it، چون در فارسی «سارا بود که …» فاعل ظاهری ندارد: Was Sara who called → It was Sara who called.
+
+اشتباه رایج: that به جای what در اول جمله: That I need is a holiday → What I need is a holiday.
+
+نکته: در It-cleft برای آدم‌ها who و that هر دو درست است؛ برای چیزها that: It was the noise that woke me.
+
+نکته: در What-cleft با do، فعل بعد از is معمولاً شکل ساده است (گاهی با to): What you should do is apologise.
 --- en
 Cleft sentences emphasise one part: It was Sara who called. What I need is a holiday. All I want is some peace. The reason why … is that …
+
+• It-clefts are very common for correcting someone: It wasn't John who broke it – it was Tom.
+• What-clefts with do emphasise an action: What I did was call the police. What happened was that the car broke down.
+• The reversed order is also possible: A holiday is what I need.
+• The place where … / The person who … / The day when …: The place where I feel happiest is the beach.
+• It was not until … that …: It was not until I was thirty that I learned to swim.
+
+Common mistake: leaving out is between the two parts, because Persian puts "است" at the end and sometimes drops it: What I need a holiday → What I need is a holiday.
+
+Common mistake: leaving out it, because Persian "سارا بود که …" has no dummy subject: Was Sara who called → It was Sara who called.
+
+Common mistake: that instead of what at the start: That I need is a holiday → What I need is a holiday.
+
+Note: in it-clefts both who and that are correct for people; for things use that: It was the noise that woke me.
+
+Note: in what-clefts with do, the verb after is is usually the bare infinitive (sometimes with to): What you should do is apologise.
 --- de
 Spaltsätze heben einen Satzteil hervor: It was Sara who called (Es war Sara, die angerufen hat). What I need is … (Was ich brauche, ist …).
+
+• It-Spaltsätze dienen oft zur Korrektur: It wasn't John who broke it – it was Tom (= Nicht John, sondern Tom war es).
+• What-Spaltsätze mit do betonen eine Handlung: What I did was call the police (= Ich habe dann die Polizei gerufen). What happened was that the car broke down.
+• Umgekehrte Reihenfolge: A holiday is what I need.
+• The place where … / The person who … / The day when …: The place where I feel happiest is the beach.
+• It was not until … that … = erst als …: It was not until I was thirty that I learned to swim.
+
+Typischer Fehler: is zwischen den beiden Teilen vergessen: What I need a holiday → What I need is a holiday.
+
+Typischer Fehler: it vergessen: Was Sara who called → It was Sara who called.
+
+Typischer Fehler: that statt what am Satzanfang (wie deutsch „das“): That I need is a holiday → What I need is a holiday.
+
+Hinweis: Im It-Spaltsatz sind für Personen who und that richtig, für Sachen that: It was the noise that woke me.
+
+Hinweis: Im What-Spaltsatz mit do steht nach is meist der Infinitiv ohne to: What you should do is apologise.
+--- table
+type | neutral | cleft
+it-cleft | Sara called. | *It was* Sara *who* called.
+what-cleft | I need a holiday. | *What* I need *is* a holiday.
+all-cleft | I only want peace. | *All* I want *is* peace.
+what + do | I called the police. | *What I did was* call the police.
+reason | I'm calling because I need help. | *The reason why* I'm calling *is* that I need help.
 --- examples
 *It was* my father *who* taught me to drive. | پدرم بود که رانندگی یادم داد. | Es war mein Vater, der mir das Autofahren beigebracht hat.
 *What* I really need *is* a good night's sleep. | چیزی که واقعاً لازم دارم یک خواب خوب شبانه است. | Was ich wirklich brauche, ist eine Nacht guter Schlaf.
 *It's* not the money *that* matters, it's the time. | پول مهم نیست، وقت مهم است. | Nicht das Geld ist wichtig, sondern die Zeit.
 *All* I want *is* to be happy. | تنها چیزی که می‌خواهم این است که خوشحال باشم. | Ich will nur glücklich sein.
 *What* annoys me *is* his attitude. | چیزی که اذیتم می‌کند رفتار اوست. | Was mich ärgert, ist seine Einstellung.
+*It was* only when I moved abroad *that* I learned to cook. | تازه وقتی به خارج رفتم آشپزی یاد گرفتم. | Erst als ich ins Ausland zog, lernte ich kochen.
+*What* we *did was* call the police immediately. | کاری که کردیم این بود که فوراً به پلیس زنگ زدیم. | Was wir getan haben, war, sofort die Polizei zu rufen.
+*The reason why* I'm calling *is* to ask about the job. | دلیل اینکه زنگ می‌زنم این است که درباره‌ی آن کار بپرسم. | Der Grund, warum ich anrufe, ist, dass ich mich nach der Stelle erkundigen möchte.
+*It wasn't* me *who* broke the window – it was my brother. | من نبودم که پنجره را شکستم – برادرم بود. | Nicht ich habe das Fenster kaputt gemacht, sondern mein Bruder.
+A good teacher *is what* this school needs. | چیزی که این مدرسه لازم دارد یک معلم خوب است. | Ein guter Lehrer ist das, was diese Schule braucht.
 
 === en-passive-reporting
 level: C1
@@ -287,7 +1333,7 @@ cat: passive
 title.fa: مجهول گزارشی: It is said that …، He is believed to …
 title.en: Reporting passive: It is said that …, He is believed to …
 title.de: Berichtendes Passiv: It is said that …, He is believed to …
-keys: reporting passive, it is said, is believed to, is thought to, is reported, is known, is expected, گفته می‌شود, sagt man, soll
+keys: reporting passive, it is said, is believed to, is thought to, is reported, is known, is expected, گفته می‌شود, sagt man, soll, is supposed to, is considered, is expected to, there is said to be, to have been, angeblich, man glaubt
 see: en-passive, en-modals-deduction
 --- fa
 در اخبار و متن‌های رسمی، برای نقل باور یا شایعه بدون گفتن منبع:
@@ -296,13 +1342,173 @@ see: en-passive, en-modals-deduction
 • برای گذشته: to have + اسم مفعول: The fire is believed to have started in the kitchen.
 
 این همان soll در آلمانی است: Er soll sehr reich sein.
+
+• فعل‌های رایج: say, believe, think, report, know, expect, consider, claim, understand.
+• برای کاری که الان در جریان است: to be + ‎-ing‎: He is thought to be hiding in the mountains.
+• وقتی خودِ باور در گذشته بوده، فعل اول گذشته می‌شود: He was believed to be dead.
+• با there: There are thought to be over a hundred people inside.
+
+اشتباه رایج: ترکیب دو ساختار با هم: It is said him to be rich → He is said to be rich. شکل دیگرِ درست: It is said that he is rich.
+
+اشتباه رایج: جا انداختن have برای گذشته، چون در فارسی «گفته می‌شود رفته است» فقط فعل دوم گذشته است: He is said to left the country → He is said to have left the country.
+
+اشتباه رایج: جا انداختن is. جمله‌ی اول یعنی «او گفت که پولدار است»: He said to be rich → He is said to be rich.
+
+نکته: be supposed to دو معنا دارد: «قرار است / باید» و «می‌گویند»: You're supposed to be at work. / This film is supposed to be very good.
+
+نکته: با این ساختار نویسنده مسئولیت درستی خبر را به عهده نمی‌گیرد؛ برای همین در اخبار و متن‌های علمی خیلی رایج است.
 --- en
 News and formal texts report beliefs without naming the source: It is said / believed / reported that … or Subject + is said / believed + to + verb (He is said to be very rich). Past: to have + participle (The fire is believed to have started in the kitchen). German equivalent: Er soll sehr reich sein.
+
+• Common verbs: say, believe, think, report, know, expect, consider, claim, understand.
+• For something in progress now: to be + -ing: He is thought to be hiding in the mountains.
+• When the belief itself was in the past, the first verb is past: He was believed to be dead.
+• With there: There are thought to be over a hundred people inside.
+
+Common mistake: mixing the two structures: It is said him to be rich → He is said to be rich. The other correct form: It is said that he is rich.
+
+Common mistake: leaving out have for the past, because in Persian "گفته می‌شود رفته است" only the second verb is past: He is said to left the country → He is said to have left the country.
+
+Common mistake: leaving out is. The first sentence means "he said he was rich": He said to be rich → He is said to be rich.
+
+Note: be supposed to has two meanings, "should / is planned" and "people say": You're supposed to be at work. / This film is supposed to be very good.
+
+Note: with this structure the writer does not take responsibility for the information, which is why it is so common in news and academic texts.
 --- de
 It is said that … / He is said to … = man sagt, dass … / Er soll … Vergangenheit: to have + past participle (soll … haben).
+
+• Häufige Verben: say, believe, think, report, know, expect, consider, claim, understand.
+• Für etwas, das gerade passiert: to be + -ing: He is thought to be hiding in the mountains (= Er soll sich in den Bergen verstecken).
+• Lag die Vermutung in der Vergangenheit, steht das erste Verb im past: He was believed to be dead (= Man hielt ihn für tot).
+• Mit there: There are thought to be over a hundred people inside.
+
+Typischer Fehler: beide Strukturen mischen: It is said him to be rich → He is said to be rich (oder: It is said that he is rich).
+
+Typischer Fehler: have für die Vergangenheit vergessen: He is said to left the country → He is said to have left the country.
+
+Typischer Fehler: is vergessen. Der erste Satz heißt „er sagte, er sei reich“: He said to be rich → He is said to be rich.
+
+Hinweis: be supposed to hat zwei Bedeutungen, „sollen (Plan/Pflicht)“ und „angeblich“: You're supposed to be at work. / This film is supposed to be very good.
+
+Hinweis: Mit dieser Struktur übernimmt der Schreiber keine Verantwortung für die Information – daher ist sie in Nachrichten und wissenschaftlichen Texten so häufig.
+--- table
+time | It + passive + that | subject + passive + to
+present | *It is said that* he lives in Rome. | He *is said to live* in Rome.
+in progress | *It is thought that* they are hiding. | They *are thought to be hiding*.
+past | *It is believed that* she left. | She *is believed to have left*.
 --- examples
 *It is believed that* the painting is a fake. | گمان می‌رود که این نقاشی تقلبی است. | Man glaubt, dass das Gemälde eine Fälschung ist.
 The singer *is said to be* very shy. | گفته می‌شود این خواننده خیلی خجالتی است. | Der Sänger soll sehr schüchtern sein.
 The thieves *are thought to have escaped* by car. | تصور می‌شود دزدها با ماشین فرار کرده‌اند. | Die Diebe sollen mit dem Auto geflohen sein.
 *It has been reported that* the minister will resign. | گزارش شده که وزیر استعفا خواهد داد. | Es wird berichtet, dass der Minister zurücktreten wird.
 Prices *are expected to rise* next year. | انتظار می‌رود قیمت‌ها سال آینده بالا برود. | Man erwartet, dass die Preise nächstes Jahr steigen.
+The suspect *is thought to be hiding* in the city. | تصور می‌شود مظنون در شهر مخفی شده است. | Der Verdächtige soll sich in der Stadt versteckt halten.
+*There are said to be* over a thousand species here. | گفته می‌شود بیش از هزار گونه اینجا وجود دارد. | Hier soll es über tausend Arten geben.
+The building *was believed to be* safe. | گمان می‌رفت ساختمان امن باشد. | Man hielt das Gebäude für sicher.
+This restaurant *is supposed to be* excellent. | می‌گویند این رستوران عالی است. | Dieses Restaurant soll ausgezeichnet sein.
+The company *is reported to have lost* millions. | گزارش شده که شرکت میلیون‌ها ضرر کرده است. | Das Unternehmen soll Millionen verloren haben.
+
+=== en-subjunctive
+level: C1
+cat: verbs
+title.fa: وجه التزامی در انگلیسی: I suggest she go، It's essential that he be
+title.en: The subjunctive: I suggest she go, It's essential that he be on time
+title.de: Der Konjunktiv im Englischen: I suggest she go, It's essential that he be
+keys: subjunctive, mandative subjunctive, suggest that, insist that, recommend that, demand that, it is essential that, it is important that, it is vital that, if I were, as if, be that as it may, so be it, if need be, التزامی, وجه التزامی, پیشنهاد می‌کنم که, ضروری است که, Konjunktiv, ich schlage vor, dass
+words: suggest, insist, recommend, demand, essential, vital, require
+see: en-wish, en-conditional-2, en-reported-speech, en-modals-advice
+--- fa
+وجه التزامیِ انگلیسی (subjunctive) همان شکل ساده‌ی فعل است، بدون ‎-s‎ و بدون نشانه‌ی زمان. بعد از فعل‌ها و صفت‌هایی می‌آید که خواستن، پیشنهاد، لزوم یا اصرار را نشان می‌دهند: I suggest that she go home.
+
+• فعل‌ها: suggest, recommend, insist, demand, request, propose, ask, require + that + فاعل + فعل ساده.
+• صفت‌ها: It is essential / vital / important / necessary / crucial that + فاعل + فعل ساده: It's essential that he be on time.
+• اسم‌ها: the suggestion / recommendation / requirement that …
+• فعل be در همه‌ی شخص‌ها be است: They insisted that the meeting be postponed.
+• منفی با not قبل از فعل و بدون do: I recommend that he not sign the contract.
+• در زمان گذشته هم شکل فعل عوض نمی‌شود: The doctor suggested that she rest.
+• that را می‌شود حذف کرد: I suggest she go.
+
+در انگلیسی بریتانیایی به جای این شکل بیشتر should + فعل یا زمان عادی به کار می‌رود. در انگلیسی آمریکایی و نوشتار رسمی شکل ساده رایج‌تر است: I suggest that she should go. / I suggest that she goes.
+
+وجه التزامیِ گذشته: were برای همه‌ی شخص‌ها در موقعیت‌های غیرواقعی: If I were you … / I wish she were here. / He acts as if he were the boss.
+
+عبارت‌های ثابت با وجه التزامی: Long live …، God save the King، Be that as it may (با این حال)، So be it (باشد، همین‌طور باشد)، Suffice it to say (همین بس که …)، if need be (در صورت لزوم).
+
+اشتباه رایج: suggest و insist با مفعول و to، چون در فارسی «به او پیشنهاد کردم برود» ساخت ساده‌ای دارد: I suggest him to go → I suggest that he go. / She insisted me to stay → She insisted that I stay.
+
+اشتباه رایج: منفی با don't یا doesn't، چون فعل ساده شبیه زمان حال است: I suggest that he don't go → I suggest that he not go.
+
+اشتباه رایج: گذاشتن to بعد از «که»: It is necessary that you to come → It is necessary that you come. شکل دیگرِ درست: It is necessary for you to come.
+
+نکته: suggest در معنای «نشان دادن، القا کردن» وجه التزامی نمی‌گیرد و زمان عادی دارد: The evidence suggests that he was at home.
+
+نکته: در آلمانی این معنا بیشتر با dass + زمان عادی یا با sollen گفته می‌شود: Ich schlage vor, dass sie nach Hause geht.
+--- en
+The English subjunctive is the base form of the verb, with no -s and no tense. It follows verbs and adjectives of wanting, suggesting, necessity or insisting: I suggest that she go home.
+
+• Verbs: suggest, recommend, insist, demand, request, propose, ask, require + that + subject + base form.
+• Adjectives: It is essential / vital / important / necessary / crucial that + subject + base form: It's essential that he be on time.
+• Nouns: the suggestion / recommendation / requirement that …
+• be is be for every person: They insisted that the meeting be postponed.
+• Negative with not before the verb and no do: I recommend that he not sign the contract.
+• The form stays the same in the past: The doctor suggested that she rest.
+• that can be left out: I suggest she go.
+
+British English often uses should + verb or an ordinary tense instead; American English and formal writing prefer the subjunctive: I suggest that she should go. / I suggest that she goes.
+
+The past subjunctive were is used for all persons in unreal situations: If I were you … / I wish she were here. / He acts as if he were the boss.
+
+Fixed subjunctive phrases: Long live …, God save the King, Be that as it may (= nevertheless), So be it, Suffice it to say, if need be.
+
+Common mistake: suggest and insist with an object and to, because Persian "به او پیشنهاد کردم برود" is simple: I suggest him to go → I suggest that he go. / She insisted me to stay → She insisted that I stay.
+
+Common mistake: a negative with don't or doesn't, because the base form looks like the present: I suggest that he don't go → I suggest that he not go.
+
+Common mistake: to after that: It is necessary that you to come → It is necessary that you come. Also correct: It is necessary for you to come.
+
+Note: suggest meaning "indicate" takes a normal tense, not the subjunctive: The evidence suggests that he was at home.
+
+Note: German usually expresses this with dass + an ordinary tense or with sollen: Ich schlage vor, dass sie nach Hause geht.
+--- de
+Der englische Konjunktiv (subjunctive) ist die Grundform des Verbs, ohne -s und ohne Zeitform. Er steht nach Verben und Adjektiven des Wollens, Vorschlagens, der Notwendigkeit oder des Bestehens auf etwas: I suggest that she go home (= Ich schlage vor, dass sie nach Hause geht).
+
+• Verben: suggest, recommend, insist, demand, request, propose, ask, require + that + Subjekt + Grundform.
+• Adjektive: It is essential / vital / important / necessary / crucial that + Subjekt + Grundform: It's essential that he be on time.
+• Nomen: the suggestion / recommendation / requirement that …
+• be bleibt in allen Personen be: They insisted that the meeting be postponed.
+• Verneinung mit not vor dem Verb, ohne do: I recommend that he not sign the contract.
+• Auch in der Vergangenheit bleibt die Form gleich: The doctor suggested that she rest.
+• that kann wegfallen: I suggest she go.
+
+Britisches Englisch benutzt oft should + Verb oder eine normale Zeitform; amerikanisches Englisch und formelle Texte bevorzugen den subjunctive: I suggest that she should go. / I suggest that she goes.
+
+Der Konjunktiv der Vergangenheit were steht für alle Personen in unwirklichen Situationen: If I were you … / I wish she were here. / He acts as if he were the boss (= als ob er der Chef wäre).
+
+Feste Wendungen: Long live … (= Es lebe …), God save the King, Be that as it may (= Wie dem auch sei), So be it (= So sei es), Suffice it to say (= Es genügt zu sagen), if need be (= notfalls).
+
+Typischer Fehler: suggest und insist mit Objekt und to: I suggest him to go → I suggest that he go. / She insisted me to stay → She insisted that I stay.
+
+Typischer Fehler: Verneinung mit don't oder doesn't: I suggest that he don't go → I suggest that he not go.
+
+Typischer Fehler: to nach that: It is necessary that you to come → It is necessary that you come. Ebenfalls richtig: It is necessary for you to come.
+
+Hinweis: suggest im Sinne von „darauf hindeuten“ steht mit normaler Zeitform: The evidence suggests that he was at home.
+
+Hinweis: Im Deutschen drückt man das meist mit dass + Indikativ oder mit sollen aus, nicht mit Konjunktiv I.
+--- table
+trigger | subjunctive | British alternative
+I suggest that | she *go* home. | she *should go* home.
+It's essential that | he *be* on time. | he *should be* on time.
+They insisted that | the meeting *be* postponed. | the meeting *should be* postponed.
+I recommend that | he *not sign* it. | he *shouldn't sign* it.
+--- examples
+*It's essential that* he *be* on time for the interview. | ضروری است که برای مصاحبه سر وقت باشد. | Es ist unbedingt notwendig, dass er pünktlich zum Vorstellungsgespräch kommt.
+*I suggest* she *go* to the doctor. | پیشنهاد می‌کنم پیش دکتر برود. | Ich schlage vor, dass sie zum Arzt geht.
+The manager *insisted that* everyone *attend* the meeting. | مدیر اصرار کرد که همه در جلسه حاضر باشند. | Der Manager bestand darauf, dass alle an der Besprechung teilnehmen.
+We *recommend that* passengers *not leave* their bags unattended. | توصیه می‌کنیم مسافران کیف‌هایشان را بی‌مراقب رها نکنند. | Wir empfehlen den Fahrgästen, ihr Gepäck nicht unbeaufsichtigt zu lassen.
+*It is important that* every child *have* access to education. | مهم است که هر کودکی به آموزش دسترسی داشته باشد. | Es ist wichtig, dass jedes Kind Zugang zu Bildung hat.
+The doctor *suggested that* he *should cut* down on sugar. | دکتر پیشنهاد کرد که مصرف شکر را کم کند. | Der Arzt schlug vor, dass er weniger Zucker essen sollte.
+*If I were* you, I'd accept the offer. | اگر جای تو بودم، پیشنهاد را قبول می‌کردم. | An deiner Stelle würde ich das Angebot annehmen.
+He talks *as if* he *were* the boss. | طوری حرف می‌زند که انگار رئیس است. | Er redet, als ob er der Chef wäre.
+*The law requires that* every driver *carry* a licence. | قانون الزام می‌کند که هر راننده‌ای گواهی‌نامه همراه داشته باشد. | Das Gesetz schreibt vor, dass jeder Fahrer einen Führerschein mitführt.
+*Be that as it may*, we still have to finish the project. | با این حال، باز هم باید پروژه را تمام کنیم. | Wie dem auch sei, wir müssen das Projekt trotzdem fertigstellen.

@@ -6,7 +6,7 @@ cat: verbs
 title.fa: فعل to be: am، is، are
 title.en: The verb to be: am, is, are
 title.de: Das Verb to be: am, is, are
-keys: be, am, is, are, I'm, you're, isn't, aren't, بودن, هستم, sein
+keys: be, am, is, are, I'm, you're, isn't, aren't, بودن, هستم, sein, short answer, جواب کوتاه, Kurzantwort
 words: be, am, is, are, isn't, aren't, i'm, you're, he's, she's, it's, we're, they're
 see: en-present-simple, en-past-simple, en-there-is
 --- fa
@@ -17,6 +17,20 @@ to be یعنی «بودن» و سه شکل در زمان حال دارد: I am،
 • در گفتار معمولاً کوتاه می‌شود: I'm، you're، he's، it's، we're، they're
 
 برای سن، حس و حال، شغل، ملیت و جا از be استفاده می‌شود: I am 30 (نه I have 30)، I'm hungry، She's a nurse، We're from Iran.
+
+• جواب کوتاه با همان فعل be ساخته می‌شود: Are you tired? – Yes, I am. / No, I'm not.
+• در جواب کوتاه مثبت، شکل کوتاه به کار نمی‌رود: Yes, I am. (نه Yes, I'm.)
+
+در فارسی گاهی «است» حذف می‌شود یا فقط به‌صورت «ـه» می‌آید («خسته‌ام»، «خونه‌ست»)، ولی جمله‌ی انگلیسی همیشه فعل لازم دارد. اگر فعل دیگری در جمله نیست، be را بگذار: The room is small.
+
+بعد از be معمولاً صفت، اسم یا جا می‌آید: صفت (I'm happy)، اسم با a (He's a student)، جا (They're at the park).
+
+اشتباه رایج: فارسی‌زبان‌ها گاهی be را جا می‌اندازند یا آن را کنار یک فعل دیگر می‌گذارند:
+• جا انداختن فعل: She very happy → She is very happy.
+• be کنار فعل اصلی: I am agree → I agree. I'm work here → I work here.
+• سن با have: I have 20 years → I am 20 years old.
+
+نکته: بعضی حالت‌ها که در فارسی با جمله‌ی دیگری گفته می‌شوند، در انگلیسی با be می‌آیند: I'm cold (سردم است)، I'm right (حق با من است)، I'm afraid (می‌ترسم)، I'm late (دیرم شده).
 --- en
 to be has three present forms: I am, he/she/it is, you/we/they are.
 
@@ -25,8 +39,36 @@ to be has three present forms: I am, he/she/it is, you/we/they are.
 • in speech use short forms: I'm, you're, he's, it's, we're, they're
 
 Use be for age, feelings, jobs, nationality and location: I'm 30, I'm hungry, She's a nurse, We're from Iran.
+
+• short answers use be again: Are you tired? – Yes, I am. / No, I'm not.
+• in a positive short answer, don't use the short form: Yes, I am. (not Yes, I'm.)
+
+An English sentence always needs a verb. Persian can leave out «است», but English cannot leave out be: The room is small.
+
+After be we usually have an adjective (I'm happy), a noun with a (He's a student) or a place (They're at the park).
+
+Common mistake: Persian speakers sometimes leave out be or use it together with another verb:
+• missing verb: She very happy → She is very happy.
+• be + main verb: I am agree → I agree. I'm work here → I work here.
+• age with have: I have 20 years → I am 20 years old.
+
+Note: some states that Persian expresses in other ways use be in English: I'm cold, I'm right, I'm afraid, I'm late.
 --- de
 to be = sein: I am, he/she/it is, you/we/they are. Verneinung mit not (isn't, aren't), Frage durch Umstellung (Are you …?). Mit be sagt man auch das Alter: I am 30 (nicht „I have 30“).
+
+Kurzformen im Gespräch: I'm, you're, he's, it's, we're, they're. Verneint: isn't, aren't, aber I'm not.
+
+• Kurzantworten mit be: Are you tired? – Yes, I am. / No, I'm not.
+• In der bejahten Kurzantwort keine Kurzform: Yes, I am. (nicht Yes, I'm.)
+
+Nach be steht meist ein Adjektiv (I'm happy), ein Nomen mit a (He's a student) oder eine Ortsangabe (They're at the park). Ein englischer Satz braucht immer ein Verb.
+
+Typischer Fehler: Persischsprachige lassen be oft weg, weil „ist“ im Persischen manchmal entfällt, oder setzen es vor ein anderes Verb:
+• Verb fehlt: She very happy → She is very happy.
+• be + Vollverb: I am agree → I agree. I'm work here → I work here.
+• Alter mit have: I have 20 years → I am 20 years old.
+
+Hinweis: Manches, was im Deutschen mit „haben“ gesagt wird, steht im Englischen mit be: I'm hungry (Ich habe Hunger), I'm right (Ich habe recht), I'm afraid (Ich habe Angst). Auch: I'm cold (Mir ist kalt).
 --- table
 Person | positive | negative | question
 I | I am (I'm) | I'm not | *Am* I …?
@@ -38,6 +80,91 @@ She *is* a doctor. | او پزشک است. | Sie ist Ärztin.
 *Are* you from Germany? | اهل آلمان هستی؟ | Kommst du aus Deutschland?
 We *aren't* at home. | ما خانه نیستیم. | Wir sind nicht zu Hause.
 My son *is* ten years old. | پسرم ده ساله است. | Mein Sohn ist zehn Jahre alt.
+*Is* your phone new? – Yes, it *is*. | گوشی‌ات نو است؟ – بله، نو است. | Ist dein Handy neu? – Ja.
+*I'm not* hungry, thanks. | گرسنه نیستم، ممنون. | Ich habe keinen Hunger, danke.
+*They're* my parents. | آن‌ها پدر و مادر من هستند. | Das sind meine Eltern.
+*It's* cold outside. | بیرون سرد است. | Draußen ist es kalt.
+Where *are* my keys? | کلیدهایم کجاست؟ | Wo sind meine Schlüssel?
+
+=== en-have-got
+level: A1
+cat: verbs
+title.fa: have got: I've got a brother (داشتن)
+title.en: have got: I've got a brother
+title.de: have got: I've got a brother (haben)
+keys: have got, has got, I've got, haven't got, hasn't got, have you got, داشتن, دارم, ندارم, possession, مالکیت, haben, besitzen
+words: got, have got, has got, haven't got, hasn't got, have, has
+see: en-present-simple, en-be, en-questions-do
+--- fa
+have got و have هر دو یعنی «داشتن»، برای چیزهایی که مال ماست، خانواده، ظاهر و بیماری. have got بیشتر در انگلیسی بریتانیایی و در گفتار رایج است: I've got a car. = I have a car.
+
+• شکل‌ها: I/you/we/they have got (کوتاه: 've got)، he/she/it has got (کوتاه: 's got)
+• منفی: haven't got / hasn't got: I haven't got time.
+• سؤال: Have you got …? Has she got …?
+• جواب کوتاه: Yes, I have. / No, she hasn't. (بدون got)
+
+با have got از do استفاده نمی‌شود؛ ولی با have تنها، do لازم است: Have you got a pen? = Do you have a pen?
+
+have got فقط برای «داشتن» است، نه برای کارها. خوردن، دوش گرفتن و خوش گذراندن با have تنها گفته می‌شوند: I have lunch at one. We have a good time.
+
+have got فقط برای زمان حال است. برای گذشته had به کار می‌رود: I had a bike when I was a child.
+
+اشتباه رایج:
+• قاطی کردن دو ساختار: Do you have got a car? → Have you got a car? / Do you have a car?
+• have برای he/she/it: She have got a cat → She has got a cat.
+• got برای کارها: I've got breakfast at seven → I have breakfast at seven.
+
+نکته: در he's got و she's got، ‎'s‎ یعنی has، نه is: She's got a cold (سرما خورده). She's a doctor (او پزشک است). در انگلیسی آمریکایی بیشتر have و do you have می‌گویند.
+--- en
+have got and have both mean possession: things we own, family, appearance and illnesses. have got is more common in British English and in speech: I've got a car. = I have a car.
+
+• forms: I/you/we/they have got (short: 've got), he/she/it has got (short: 's got)
+• negative: haven't got / hasn't got: I haven't got time.
+• question: Have you got …? Has she got …?
+• short answers: Yes, I have. / No, she hasn't. (without got)
+
+have got never uses do; have alone needs do: Have you got a pen? = Do you have a pen?
+
+have got is only for possession, not for activities. Eating, showers and having fun use have alone: I have lunch at one. We have a good time.
+
+have got is only present. For the past use had: I had a bike when I was a child.
+
+Common mistake:
+• mixing the two forms: Do you have got a car? → Have you got a car? / Do you have a car?
+• have with he/she/it: She have got a cat → She has got a cat.
+• got for activities: I've got breakfast at seven → I have breakfast at seven.
+
+Note: in he's got and she's got, 's means has, not is: She's got a cold. She's a doctor. American English usually prefers have and do you have.
+--- de
+have got = have = haben (Besitz, Familie, Aussehen, Krankheiten). have got ist vor allem britisch und umgangssprachlich: I've got a car. = I have a car.
+
+• Formen: I/you/we/they have got ('ve got), he/she/it has got ('s got)
+• Verneinung: haven't got / hasn't got. Frage: Have you got …? Has she got …?
+• Kurzantwort ohne got: Yes, I have. / No, she hasn't.
+
+have got nie mit do; have allein braucht do: Have you got a pen? = Do you have a pen? have got nur für Besitz, nicht für Tätigkeiten: I have lunch at one. Vergangenheit: had.
+
+Typischer Fehler:
+• Mischform: Do you have got a car? → Have you got a car? / Do you have a car?
+• She have got → She has got.
+• got bei Tätigkeiten: I've got breakfast at seven → I have breakfast at seven.
+
+Hinweis: In she's got bedeutet 's has, nicht is: She's got a cold (Sie ist erkältet).
+--- table
+ | positive | negative | question
+I / you / we / they | I've got | I haven't got | *Have* you *got* …?
+he / she / it | she's got | she hasn't got | *Has* she *got* …?
+--- examples
+*I've got* a brother and two sisters. | یک برادر و دو خواهر دارم. | Ich habe einen Bruder und zwei Schwestern.
+She *has got* blue eyes. | او چشم‌های آبی دارد. | Sie hat blaue Augen.
+*Have* you *got* a pen? | خودکار داری؟ | Hast du einen Stift?
+We *haven't got* much time. | وقت زیادی نداریم. | Wir haben nicht viel Zeit.
+*Has* he *got* a car? – No, he *hasn't*. | ماشین دارد؟ – نه، ندارد. | Hat er ein Auto? – Nein.
+*I've got* a headache. | سرم درد می‌کند. | Ich habe Kopfschmerzen.
+Our flat *has got* two bedrooms. | آپارتمان ما دو اتاق خواب دارد. | Unsere Wohnung hat zwei Schlafzimmer.
+*They've got* a big garden. | آن‌ها یک باغچه‌ی بزرگ دارند. | Sie haben einen großen Garten.
+*Do* you *have* any brothers or sisters? | خواهر یا برادر داری؟ | Hast du Geschwister?
+My son *hasn't got* a phone yet. | پسرم هنوز گوشی ندارد. | Mein Sohn hat noch kein Handy.
 
 === en-present-simple
 level: A1
@@ -45,7 +172,7 @@ cat: tenses
 title.fa: حال ساده (Present simple): I work، she works
 title.en: Present simple: I work, she works
 title.de: Present simple: I work, she works
-keys: present simple, simple present, حال ساده, عادت, routine, does, doesn't, -s, he she it, Gewohnheit
+keys: present simple, simple present, حال ساده, عادت, routine, does, doesn't, -s, he she it, Gewohnheit, every day, هر روز, third person, سوم شخص
 tags: en-verb
 see: en-present-continuous, en-questions-do, en-adverbs-frequency
 --- fa
@@ -56,6 +183,22 @@ see: en-present-continuous, en-questions-do, en-adverbs-frequency
 • سؤال: Do / Does + فاعل + فعل ساده: Do you like coffee? Does he work here?
 
 یادت باشد: «من دارم کار می‌کنم» (الان) با حال ساده گفته نمی‌شود؛ برای آن present continuous لازم است.
+
+املای ‎-s‎ برای he/she/it:
+• بیشتر فعل‌ها فقط ‎-s‎: work → works، play → plays
+• بعد از s، sh، ch، x، o حرف ‎-es‎: watch → watches، wash → washes، go → goes، do → does
+• صامت + y → ‎-ies‎: study → studies، fly → flies (ولی play → plays)
+
+جواب کوتاه با do / does: Do you smoke? – No, I don't. Does she drive? – Yes, she does.
+
+کلمه‌های زمانی که اغلب با حال ساده می‌آیند: every day، every week، on Mondays، at the weekend، in the morning، usually، always، never.
+
+اشتباه رایج:
+• فراموش کردن ‎-s‎ برای he، she، it؛ این ‎-s‎ کوچک است و در گفتار راحت جا می‌افتد: He work in a bank → He works in a bank.
+• ‎-s‎ دوباره بعد از does / doesn't: She doesn't works → She doesn't work. Does he lives here? → Does he live here?
+• گذاشتن be کنار فعل (ترجمه‌ی «هستم»): I am live in Tehran → I live in Tehran.
+
+نکته: فعل‌هایی مثل like، want، know، need حتی برای «الان» هم با حال ساده می‌آیند: I want a coffee now. I know the answer.
 --- en
 Use the present simple for habits, repeated actions, facts and fixed schedules: I drink tea every morning. Water boils at 100 degrees.
 
@@ -64,8 +207,40 @@ Use the present simple for habits, repeated actions, facts and fixed schedules: 
 • question: Do / Does + subject + base verb: Does he work here?
 
 For actions happening right now, use the present continuous.
+
+Spelling of the -s form:
+• most verbs add -s: works, plays
+• after s, sh, ch, x and o add -es: watches, washes, goes, does
+• consonant + y → -ies: studies, flies (but plays)
+
+Short answers use do / does: Do you smoke? – No, I don't. Does she drive? – Yes, she does.
+
+Time words often used with the present simple: every day, every week, on Mondays, at the weekend, in the morning, usually, always, never.
+
+Common mistake:
+• forgetting the -s for he/she/it: He work in a bank → He works in a bank.
+• a second -s after does / doesn't: She doesn't works → She doesn't work. Does he lives here? → Does he live here?
+• adding be before the verb (a word-for-word translation): I am live in Tehran → I live in Tehran.
+
+Note: verbs like like, want, know and need use the present simple even for right now: I want a coffee now. I know the answer.
 --- de
 Present simple: Gewohnheiten, Fakten, Fahrpläne. 3. Person Singular mit -s (she works). Verneinung mit don't/doesn't, Fragen mit do/does + Grundform. Für „gerade jetzt“ nimmt man das present continuous.
+
+Schreibung der -s-Form:
+• meist nur -s: works, plays
+• nach s, sh, ch, x und o: -es (watches, washes, goes, does)
+• Konsonant + y → -ies: studies, flies (aber plays)
+
+Kurzantworten mit do/does: Do you smoke? – No, I don't. Does she drive? – Yes, she does.
+
+Typische Zeitangaben: every day, on Mondays, at the weekend, in the morning, usually, always, never.
+
+Typischer Fehler:
+• -s bei he/she/it vergessen: He work in a bank → He works in a bank.
+• doppeltes -s nach does/doesn't: She doesn't works → She doesn't work. Does he lives here? → Does he live here?
+• be vor das Verb setzen: I am live in Tehran → I live in Tehran.
+
+Hinweis: Verben wie like, want, know, need stehen auch für „jetzt“ im present simple: I want a coffee now.
 --- table
  | positive | negative | question
 I / you / we / they | work | don't work | *Do* you *work*?
@@ -76,6 +251,11 @@ She *speaks* three languages. | او سه زبان صحبت می‌کند. | Sie
 He *doesn't drink* coffee. | او قهوه نمی‌خورد. | Er trinkt keinen Kaffee.
 *Do* you *work* on Saturdays? | شنبه‌ها کار می‌کنی؟ | Arbeitest du samstags?
 The shop *opens* at nine. | مغازه ساعت نه باز می‌شود. | Der Laden öffnet um neun.
+My father *gets up* at six every day. | پدرم هر روز ساعت شش بیدار می‌شود. | Mein Vater steht jeden Tag um sechs auf.
+*Does* your sister *like* cats? | خواهرت گربه دوست دارد؟ | Mag deine Schwester Katzen?
+We *don't watch* TV in the morning. | ما صبح‌ها تلویزیون تماشا نمی‌کنیم. | Wir sehen morgens nicht fern.
+He *studies* English every evening. | او هر شب انگلیسی می‌خواند. | Er lernt jeden Abend Englisch.
+The sun *rises* in the east. | خورشید از مشرق طلوع می‌کند. | Die Sonne geht im Osten auf.
 
 === en-present-continuous
 level: A1
@@ -83,7 +263,7 @@ cat: tenses
 title.fa: حال استمراری (Present continuous): I am working
 title.en: Present continuous: I am working
 title.de: Present continuous: I am working
-keys: present continuous, progressive, حال استمراری, دارم, now, right now, -ing, am is are + ing, Verlaufsform, gerade
+keys: present continuous, progressive, حال استمراری, دارم, now, right now, -ing, am is are + ing, Verlaufsform, gerade, at the moment, الان
 tags: en-verb
 see: en-present-simple, en-be, en-future
 --- fa
@@ -95,6 +275,21 @@ see: en-present-simple, en-be, en-future
 قواعد ‎-ing‎: come → coming (حذف e)، sit → sitting (دو برابر شدن حرف آخر)، lie → lying.
 
 بعضی فعل‌ها (فعل‌های حالت) معمولاً استمراری نمی‌شوند: know، like، want، need، believe، understand. نگو I'm knowing، بگو I know.
+
+• منفی: am/is/are + not + فعل ‎-ing‎: I'm not working. She isn't sleeping.
+• سؤال: am/is/are اول جمله: Are you listening? What is he doing?
+• جواب کوتاه: Are you working? – Yes, I am. / No, I'm not.
+
+کلمه‌هایی که اغلب با این زمان می‌آیند: now، right now، at the moment، today، this week، و جمله‌هایی مثل Look! و Listen!
+
+مقایسه با حال ساده: کار همیشگی با حال ساده، کار این لحظه یا این روزها با حال استمراری: I work in a bank, but today I'm working at home.
+
+اشتباه رایج:
+• جا انداختن am/is/are، چون «دارم می‌خوانم» در فارسی فعل کمکی جدا ندارد: I reading → I'm reading. She working now → She's working now.
+• استمراری برای عادت: I'm going to the gym every day → I go to the gym every day.
+• استمراری با فعل‌های حالت: I'm wanting a tea → I want a tea.
+
+نکته: have برای «داشتن» استمراری نمی‌شود (I'm having a car → I have a car)، ولی در معنای کارهایی مثل خوردن و دوش گرفتن می‌شود: I'm having lunch. She's having a shower.
 --- en
 Present continuous = am/is/are + verb-ing. Use it for:
 • actions happening now: I'm reading a book. Look, it's raining!
@@ -104,14 +299,132 @@ Present continuous = am/is/are + verb-ing. Use it for:
 Spelling: come → coming, sit → sitting, lie → lying.
 
 State verbs are usually not continuous: know, like, want, need, believe, understand (I know, not I'm knowing).
+
+• negative: am/is/are + not + verb-ing: I'm not working. She isn't sleeping.
+• question: put am/is/are first: Are you listening? What is he doing?
+• short answers: Are you working? – Yes, I am. / No, I'm not.
+
+Words often used with it: now, right now, at the moment, today, this week, and Look! or Listen!
+
+Compare with the present simple: permanent or regular actions use the present simple, actions now or these days use the present continuous: I work in a bank, but today I'm working at home.
+
+Common mistake:
+• leaving out am/is/are: I reading → I'm reading. She working now → She's working now.
+• using the continuous for habits: I'm going to the gym every day → I go to the gym every day.
+• using state verbs in the continuous: I'm wanting a tea → I want a tea.
+
+Note: have meaning "own" is not continuous (I'm having a car → I have a car), but have for activities is: I'm having lunch. She's having a shower.
 --- de
 Present continuous (am/is/are + -ing): Handlung gerade jetzt, vorübergehende Situation, feste Pläne. Zustandsverben (know, like, want) nicht in der Verlaufsform. Im Deutschen gibt es diese Form nicht; man sagt „gerade“.
+
+• Verneinung: I'm not working. She isn't sleeping.
+• Frage: am/is/are an den Anfang: Are you listening? What is he doing?
+• Kurzantwort: Yes, I am. / No, I'm not.
+
+Signalwörter: now, right now, at the moment, today, this week, Look!, Listen! Vergleich: I work in a bank (immer), but today I'm working at home (heute, vorübergehend).
+
+Typischer Fehler:
+• am/is/are vergessen: I reading → I'm reading.
+• Verlaufsform für Gewohnheiten: I'm going to the gym every day → I go to the gym every day.
+• Zustandsverben in der Verlaufsform: I'm wanting a tea → I want a tea.
+
+Hinweis: have im Sinn von „besitzen“ steht nicht in der Verlaufsform (I have a car), wohl aber bei Tätigkeiten: I'm having lunch. She's having a shower.
+--- table
+ | positive | negative | question
+I | I'm working | I'm not working | *Am* I *working*?
+he / she / it | she's working | she isn't working | *Is* she *working*?
+you / we / they | they're working | they aren't working | *Are* they *working*?
 --- examples
 *I'm cooking* dinner right now. | الان دارم شام درست می‌کنم. | Ich koche gerade Abendessen.
 What *are* you *doing*? | داری چه کار می‌کنی؟ | Was machst du gerade?
 She *isn't working* today. | امروز کار نمی‌کند. | Sie arbeitet heute nicht.
 *They're staying* with friends this week. | این هفته پیش دوستانشان می‌مانند. | Sie wohnen diese Woche bei Freunden.
 *We're flying* to Berlin on Friday. | جمعه به برلین پرواز می‌کنیم. | Wir fliegen am Freitag nach Berlin.
+Listen! The baby *is crying*. | گوش کن! بچه دارد گریه می‌کند. | Hör mal! Das Baby weint.
+*Is* it *raining* now? | الان دارد باران می‌آید؟ | Regnet es gerade?
+*I'm not watching* TV, you can turn it off. | تلویزیون نگاه نمی‌کنم، می‌توانی خاموشش کنی. | Ich sehe nicht fern, du kannst ihn ausmachen.
+My brother *is learning* to drive at the moment. | برادرم این روزها دارد رانندگی یاد می‌گیرد. | Mein Bruder lernt gerade Auto fahren.
+Why *are* you *laughing*? | چرا داری می‌خندی؟ | Warum lachst du?
+
+=== en-word-order
+level: A1
+cat: sentences
+title.fa: ترتیب کلمات در جمله: فاعل + فعل + مفعول
+title.en: Word order: subject + verb + object
+title.de: Satzstellung: Subjekt + Verb + Objekt
+keys: word order, sentence order, SVO, subject verb object, ترتیب کلمات, جای فعل, فاعل, مفعول, جمله, place and time, Wortstellung, Satzbau
+see: en-questions-do, en-adjectives-position, en-prepositions-time-place, en-adverbs-frequency
+--- fa
+در فارسی فعل معمولاً آخر جمله می‌آید: «من هر روز چای می‌نوشم». در انگلیسی ترتیب ثابت است و فعل درست بعد از فاعل می‌آید: I drink tea every day.
+
+ترتیب پایه‌ی جمله‌ی خبری: فاعل + فعل + مفعول + جا + زمان: She met her friends in the park yesterday.
+
+• فاعل همیشه لازم است، حتی وقتی فارسی آن را نمی‌گوید («خسته‌ام» = I'm tired). برای هوا، زمان و فاصله it می‌آید: It's cold. It's late.
+• مفعول بلافاصله بعد از فعل می‌آید و چیزی بینشان نمی‌گذاریم: I like coffee very much.
+• جا قبل از زمان: We go to the park on Sundays.
+• زمان را می‌شود اول جمله هم گذاشت: On Sundays, we go to the park.
+
+قیدهای تکرار مثل always، often، never قبل از فعل اصلی می‌آیند، ولی بعد از be: I always get up early. She is never late.
+
+در سؤال، فعل کمکی قبل از فاعل می‌آید (Do you like tea?)؛ در جمله‌ی خبری هیچ‌وقت.
+
+اشتباه رایج: ترتیب فارسی را کلمه‌به‌کلمه به انگلیسی بردن:
+• فعل آخر جمله: I every day tea drink → I drink tea every day.
+• حذف فاعل: Is raining → It's raining. Am tired → I'm tired.
+• چیزی بین فعل و مفعول: I like very much music → I like music very much.
+
+نکته: با فعل‌هایی مثل give، send، show دو مفعول می‌آید؛ اول آدم، بعد چیز: I gave my mother a present. یا با to: I gave a present to my mother.
+--- en
+In Persian the verb usually comes at the end of the sentence. In English the order is fixed and the verb comes right after the subject: I drink tea every day.
+
+Basic order of a statement: subject + verb + object + place + time: She met her friends in the park yesterday.
+
+• a subject is always needed, even when Persian leaves it out. For weather, time and distance use it: It's cold. It's late.
+• the object comes straight after the verb, with nothing in between: I like coffee very much.
+• place before time: We go to the park on Sundays.
+• time can also go at the start: On Sundays, we go to the park.
+
+Frequency adverbs like always, often and never go before the main verb but after be: I always get up early. She is never late.
+
+In questions the auxiliary comes before the subject (Do you like tea?), but never in statements.
+
+Common mistake: copying the Persian word order:
+• verb at the end: I every day tea drink → I drink tea every day.
+• no subject: Is raining → It's raining. Am tired → I'm tired.
+• something between verb and object: I like very much music → I like music very much.
+
+Note: verbs like give, send and show can have two objects, the person first and then the thing: I gave my mother a present. Or with to: I gave a present to my mother.
+--- de
+Im Persischen steht das Verb meist am Satzende. Im Englischen ist die Reihenfolge fest: Subjekt + Verb + Objekt: I drink tea every day.
+
+Grundordnung: Subjekt + Verb + Objekt + Ort + Zeit: She met her friends in the park yesterday. Anders als im Deutschen bleibt das Verb auch dann an zweiter Stelle nach dem Subjekt, wenn der Satz mit einer Zeitangabe beginnt: On Sundays, we go to the park (nicht On Sundays go we …).
+
+• Ein Subjekt ist immer nötig; für Wetter und Zeit steht it: It's cold. It's late.
+• Zwischen Verb und Objekt steht nichts: I like coffee very much.
+• Häufigkeitsadverbien vor dem Vollverb, aber nach be: I always get up early. She is never late.
+
+Typischer Fehler: persische Wortstellung übernehmen:
+• Verb am Ende: I every day tea drink → I drink tea every day.
+• Subjekt fehlt: Is raining → It's raining.
+• Adverb zwischen Verb und Objekt: I like very much music → I like music very much.
+
+Hinweis: Bei give, send, show zuerst die Person, dann die Sache: I gave my mother a present. Oder mit to: I gave a present to my mother.
+--- table
+subject | verb | object | place | time
+I | drink | tea | at home | every morning
+She | met | her friends | in the park | yesterday
+We | are watching | a film | at the cinema | now
+--- examples
+*My brother plays* football on Fridays. | برادرم جمعه‌ها فوتبال بازی می‌کند. | Mein Bruder spielt freitags Fußball.
+*It's* very cold today. | امروز هوا خیلی سرد است. | Heute ist es sehr kalt.
+I *like* coffee *very much*. | قهوه را خیلی دوست دارم. | Ich mag Kaffee sehr.
+We met Ali *at the station yesterday*. | دیروز علی را در ایستگاه دیدیم. | Wir haben Ali gestern am Bahnhof getroffen.
+*On Sundays*, we visit my grandmother. | یکشنبه‌ها به مادربزرگم سر می‌زنیم. | Sonntags besuchen wir meine Großmutter.
+She *always drinks* tea after lunch. | او همیشه بعد از ناهار چای می‌نوشد. | Sie trinkt nach dem Mittagessen immer Tee.
+He *is never* late. | او هیچ‌وقت دیر نمی‌کند. | Er kommt nie zu spät.
+*I'm* hungry. Let's eat. | گرسنه‌ام. بیا غذا بخوریم. | Ich habe Hunger. Lass uns essen.
+I *gave* my mother *a present*. | به مادرم یک هدیه دادم. | Ich habe meiner Mutter ein Geschenk gegeben.
+*The children are playing* in the garden. | بچه‌ها دارند در حیاط بازی می‌کنند. | Die Kinder spielen im Garten.
 
 === en-questions-do
 level: A1
@@ -119,9 +432,9 @@ cat: questions
 title.fa: ساختن سؤال در انگلیسی: do، does، did و کلمه‌های پرسشی
 title.en: Making questions: do, does, did and question words
 title.de: Fragen bilden: do, does, did und Fragewörter
-keys: question, سؤال, do, does, did, what, where, when, who, why, how, which, how much, how many, Frage
+keys: question, سؤال, do, does, did, what, where, when, who, why, how, which, how much, how many, Frage, short answer, جواب کوتاه, word order, Kurzantwort
 words: what, where, when, who, why, how, which, whose
-see: en-present-simple, en-be, en-question-tags
+see: en-present-simple, en-be, en-question-tags, en-question-words
 --- fa
 در انگلیسی، برای سؤال یک فعل کمکی باید قبل از فاعل بیاید:
 • اگر جمله be یا فعل کمکی (can، will، have) دارد، همان جلو می‌آید: Is she here? Can you swim?
@@ -130,6 +443,21 @@ see: en-present-simple, en-be, en-question-tags
 کلمه‌های پرسشی: what (چه)، where (کجا)، when (کی)، who (چه کسی)، why (چرا)، how (چطور)، which (کدام)، whose (مال چه کسی)، how much (چقدر، برای غیرقابل‌شمارش)، how many (چند تا).
 
 استثنا: وقتی who یا what خودش فاعل است، do لازم نیست: Who lives here? What happened?
+
+ترتیب کلمات در سؤال: (کلمه‌ی پرسشی) + فعل کمکی + فاعل + فعل اصلی + بقیه: Where do you work? Why is she sad?
+
+• do برای I، you، we، they و does برای he، she، it: Do they live here? Does she live here?
+• did برای گذشته و برای همه‌ی شخص‌ها؛ فعل اصلی ساده می‌ماند: Did you see the film?
+• جواب کوتاه با همان فعل کمکی: Do you like tea? – Yes, I do. / No, I don't. Did he call? – No, he didn't.
+
+در فارسی برای سؤال کافی است لحن را عوض کنیم یا «آیا» بگذاریم؛ ترتیب کلمات عوض نمی‌شود. در انگلیسی ترتیب عوض می‌شود و کلمه‌ای مثل «آیا» وجود ندارد.
+
+اشتباه رایج:
+• سؤال فقط با لحن، مثل فارسی: You live here? → Do you live here?
+• جا انداختن do بعد از کلمه‌ی پرسشی: Where you work? → Where do you work?
+• ‎-s‎ یا گذشته بعد از does / did: Does she works? → Does she work? Did you went? → Did you go?
+
+نکته: حرف اضافه در سؤال معمولاً آخر جمله می‌آید، نه اول آن مثل فارسی: Where are you from? Who are you waiting for?
 --- en
 English questions need an auxiliary before the subject:
 • with be or another auxiliary (can, will, have), move it to the front: Is she here? Can you swim?
@@ -138,14 +466,155 @@ English questions need an auxiliary before the subject:
 Question words: what, where, when, who, why, how, which, whose, how much (uncountable), how many (countable).
 
 Exception: when who/what is the subject, no do: Who lives here? What happened?
+
+Word order: (question word) + auxiliary + subject + main verb + rest: Where do you work? Why is she sad?
+
+• do for I, you, we, they; does for he, she, it: Do they live here? Does she live here?
+• did for the past, for all persons, with the base verb: Did you see the film?
+• short answers repeat the auxiliary: Do you like tea? – Yes, I do. / No, I don't. Did he call? – No, he didn't.
+
+Persian makes a question with intonation or «آیا» and keeps the word order. English changes the word order and has no word like «آیا».
+
+Common mistake:
+• a question with intonation only: You live here? → Do you live here?
+• no do after a question word: Where you work? → Where do you work?
+• -s or past form after does / did: Does she works? → Does she work? Did you went? → Did you go?
+
+Note: a preposition in a question usually goes at the end: Where are you from? Who are you waiting for?
 --- de
 Fragen brauchen ein Hilfsverb vor dem Subjekt: be/can/will usw. umstellen, sonst do/does/did + Grundform. Ist who/what das Subjekt, braucht man kein do.
+
+Wortstellung: (Fragewort) + Hilfsverb + Subjekt + Verb + Rest: Where do you work? Why is she sad?
+
+• do bei I, you, we, they; does bei he, she, it; did für die Vergangenheit bei allen Personen.
+• Kurzantworten wiederholen das Hilfsverb: Do you like tea? – Yes, I do. / No, I don't.
+
+Anders als im Deutschen kann man das Vollverb nicht einfach nach vorne stellen: Like you tea? ist falsch, richtig ist Do you like tea?
+
+Typischer Fehler:
+• Frage nur durch Intonation: You live here? → Do you live here?
+• do fehlt nach dem Fragewort: Where you work? → Where do you work?
+• -s oder Vergangenheitsform nach does/did: Does she works? → Does she work? Did you went? → Did you go?
+
+Hinweis: Präpositionen stehen in Fragen meist am Ende: Where are you from? Who are you waiting for?
+--- table
+question word | auxiliary | subject | verb | rest
+– | *Do* | you | speak | German?
+Where | *does* | she | work | now?
+What | *did* | they | buy | yesterday?
+Why | *are* | you | – | sad?
 --- examples
 *Do* you speak German? | آلمانی صحبت می‌کنی؟ | Sprichst du Deutsch?
 *Where does* your sister live? | خواهرت کجا زندگی می‌کند؟ | Wo wohnt deine Schwester?
 *How many* children *do* they have? | چند تا بچه دارند؟ | Wie viele Kinder haben sie?
 *What did* you do yesterday? | دیروز چه کار کردی؟ | Was hast du gestern gemacht?
 *Who* called you? | چه کسی به تو زنگ زد؟ | Wer hat dich angerufen?
+*Does* your brother *play* football? – Yes, he *does*. | برادرت فوتبال بازی می‌کند؟ – بله، بازی می‌کند. | Spielt dein Bruder Fußball? – Ja.
+*Why are* you sad? | چرا ناراحتی؟ | Warum bist du traurig?
+*What time does* the train leave? | قطار ساعت چند حرکت می‌کند؟ | Um wie viel Uhr fährt der Zug ab?
+*Did* you *sleep* well? | خوب خوابیدی؟ | Hast du gut geschlafen?
+Where *are* you *from*? | اهل کجایی؟ | Woher kommst du?
+
+=== en-question-words
+level: A1
+cat: questions
+title.fa: کلمه‌های پرسشی: who، what، where، when، why، how، which، whose
+title.en: Question words: who, what, where, when, why, how, which, whose
+title.de: Fragewörter: who, what, where, when, why, how, which, whose
+keys: question words, wh-questions, wh question, کلمه پرسشی, کلمه‌های پرسشی, چه کسی, چی, کجا, چرا, چطور, کدام, مال کی, چند تا, چقدر, how old, how long, how often, how far, what time, Fragewörter, W-Fragen
+words: who, what, where, when, why, how, which, whose
+see: en-questions-do, en-possessive-s, en-numbers-time
+--- fa
+کلمه‌ی پرسشی همیشه اول جمله می‌آید و بعد از آن ترتیب سؤال (فعل کمکی + فاعل + فعل): Where do you live? What are you doing?
+
+در فارسی کلمه‌ی پرسشی می‌تواند وسط جمله باشد («تو کجا زندگی می‌کنی؟»)، ولی در انگلیسی تقریباً همیشه اول جمله است.
+
+• who = چه کسی، برای آدم: Who is that woman?
+• what = چه، چه چیزی: What is your name?
+• where = کجا: Where is the station?
+• when = کی، چه وقت: When is your birthday?
+• why = چرا، جوابش با because: Why are you late? – Because the bus was late.
+• how = چطور، چگونه: How are you? How do you go to work?
+• which = کدام، برای انتخاب از بین چند چیز مشخص: Which colour do you want, red or blue?
+• whose = مال چه کسی: Whose phone is this?
+
+how با یک صفت یا قید بعد از آن سؤال‌های زیادی می‌سازد: How old are you? How long is the film? How often do you swim? How far is the airport? How much is it? How many brothers have you got?
+
+what هم با اسم می‌آید: What time is it? What colour is your car? What kind of music do you like?
+
+who و what وقتی فاعل باشند do نمی‌گیرند؛ وقتی مفعول باشند do لازم است: Who called you? (فاعل) / Who did you call? (مفعول).
+
+اشتباه رایج:
+• کلمه‌ی پرسشی وسط جمله یا بدون فعل کمکی، مثل فارسی: You live where? → Where do you live? Where you live? → Where do you live?
+• how much و how many: How much people? → How many people? How many money? → How much money?
+• whose و who's (= who is) که یک‌جور خوانده می‌شوند: Who's car is this? → Whose car is this?
+
+نکته: «چند سالته؟» را کلمه‌به‌کلمه ترجمه نکن: How many years do you have? → How old are you? برای پیشنهاد دادن هم How about …? به کار می‌رود: How about a coffee?
+--- en
+A question word always comes first, followed by question word order (auxiliary + subject + verb): Where do you live? What are you doing?
+
+In Persian a question word can be in the middle of the sentence, but in English it almost always comes first.
+
+• who = which person: Who is that woman?
+• what = which thing: What is your name?
+• where = which place: Where is the station?
+• when = what time or day: When is your birthday?
+• why = for what reason, answered with because: Why are you late? – Because the bus was late.
+• how = in what way: How are you? How do you go to work?
+• which = choice from a known group: Which colour do you want, red or blue?
+• whose = belonging to which person: Whose phone is this?
+
+how + adjective or adverb makes many questions: How old are you? How long is the film? How often do you swim? How far is the airport? How much is it? How many brothers have you got?
+
+what can go with a noun: What time is it? What colour is your car? What kind of music do you like?
+
+who and what as the subject take no do; as the object they need do: Who called you? (subject) / Who did you call? (object).
+
+Common mistake:
+• the question word in the middle or no auxiliary: You live where? → Where do you live? Where you live? → Where do you live?
+• how much and how many: How much people? → How many people? How many money? → How much money?
+• whose and who's (= who is), which sound the same: Who's car is this? → Whose car is this?
+
+Note: don't translate the Persian question about age word for word: How many years do you have? → How old are you? For suggestions use How about …?: How about a coffee?
+--- de
+Das Fragewort steht am Anfang, danach die Fragestellung (Hilfsverb + Subjekt + Verb): Where do you live? What are you doing?
+
+• who = wer, what = was, where = wo, when = wann, why = warum (Antwort mit because), how = wie, which = welche(r/s), whose = wessen
+• how + Adjektiv: How old are you? How long is the film? How often do you swim? How far is it? How much is it? How many brothers have you got?
+• what + Nomen: What time is it? What colour is your car?
+
+Vorsicht bei falschen Freunden: where = wo (nicht „wer“), who = wer, when = wann (nicht „wenn“).
+
+who/what als Subjekt ohne do: Who called you? Als Objekt mit do: Who did you call?
+
+Typischer Fehler:
+• Fragewort in der Mitte oder ohne Hilfsverb: You live where? → Where do you live? Where you live? → Where do you live?
+• how much/how many verwechselt: How much people? → How many people?
+• whose und who's (= who is): Who's car is this? → Whose car is this?
+
+Hinweis: Nach dem Alter fragt man mit be: How old are you? (nicht How many years do you have?). Vorschlag: How about a coffee?
+--- table
+question word | asks about | example
+who | a person | *Who* is she?
+what | a thing | *What* is this?
+where | a place | *Where* do you live?
+when | a time | *When* does it start?
+why | a reason | *Why* are you sad?
+how | the way | *How* do you go to work?
+which | a choice | *Which* bus goes to the centre?
+whose | the owner | *Whose* bag is this?
+how much / how many | an amount / a number | *How many* children have you got?
+--- examples
+*Who* is your favourite singer? | خواننده‌ی محبوبت کیست؟ | Wer ist dein Lieblingssänger?
+*What* is your phone number? | شماره‌ی تلفنت چیست؟ | Wie ist deine Telefonnummer?
+*Where* is the nearest bus stop? | نزدیک‌ترین ایستگاه اتوبوس کجاست؟ | Wo ist die nächste Bushaltestelle?
+*When* is your birthday? | تولدت کی است؟ | Wann hast du Geburtstag?
+*Why* is the shop closed today? | چرا مغازه امروز بسته است؟ | Warum ist der Laden heute geschlossen?
+*How old* is your daughter? | دخترت چند سالش است؟ | Wie alt ist deine Tochter?
+*Which* bus goes to the airport? | کدام اتوبوس به فرودگاه می‌رود؟ | Welcher Bus fährt zum Flughafen?
+*Whose* keys are these? | این کلیدها مال کیست؟ | Wessen Schlüssel sind das?
+*How much* is this bag? | این کیف چند است؟ | Wie viel kostet diese Tasche?
+*How often* do you visit your parents? | هر چند وقت یک بار به پدر و مادرت سر می‌زنی؟ | Wie oft besuchst du deine Eltern?
 
 === en-articles
 level: A1
@@ -153,7 +622,7 @@ cat: articles
 title.fa: حرف تعریف: a، an، the
 title.en: Articles: a, an, the
 title.de: Artikel: a, an, the
-keys: article, a, an, the, حرف تعریف, یک, zero article, Artikel
+keys: article, a, an, the, حرف تعریف, یک, zero article, Artikel, vowel sound, صدادار, no article, بدون حرف تعریف
 words: a, an, the
 see: en-countable, en-plural
 --- fa
@@ -162,20 +631,66 @@ see: en-countable, en-plural
 • بدون حرف تعریف: برای حرف کلی با اسم جمع یا غیرقابل‌شمارش: I like cats. Water is important. و همچنین اسم شهر و کشور و زبان: in Germany، I speak English.
 
 برای شغل حتماً a لازم است: She is a teacher (نه She is teacher).
+
+فارسی حرف تعریف ندارد؛ «یک» یا «ـی» گاهی معنای a را می‌دهد و «این/آن» گاهی معنای the را. برای همین در انگلیسی باید قبل از هر اسم مفرد قابل‌شمارش فکر کنی: a، the، یا my و this؟ اسم مفرد قابل‌شمارش تنها نمی‌آید.
+
+• a / an فقط با مفرد: a book، ولی books یا some books (نه a books).
+• the با مفرد و جمع و غیرقابل‌شمارش: the book، the books، the water.
+• the برای جاهایی که در شهر همه می‌شناسند: the station، the bank، the cinema، the doctor.
+
+عبارت‌های ثابت بدون حرف تعریف: at home، at work، go to school، go to bed، by bus، have breakfast، on Monday.
+
+اشتباه رایج:
+• جا انداختن a، چون فارسی آن را لازم ندارد: I have car → I have a car. He is engineer → He is an engineer.
+• the برای حرف کلی، مثل «زندگی» یا «موسیقی» به معنای کلی: The life is hard → Life is hard. I like the music → I like music.
+• a با جمع یا غیرقابل‌شمارش: a good news → good news. a homeworks → homework.
+
+نکته: انتخاب a یا an به صدای اول کلمه‌ی بعدی بستگی دارد، حتی اگر آن کلمه صفت باشد: an old car، a big apple، an umbrella، a European city.
 --- en
 • a / an = one, for a singular countable noun mentioned for the first time: I have a car. Use an before a vowel sound: an apple, an hour, but a university.
 • the = a specific thing both people know, something mentioned before, or something unique: The car is red. the sun, the internet.
 • no article for general statements with plural or uncountable nouns (I like cats. Water is important), and for most countries, cities and languages.
 
 Jobs need a: She is a teacher.
+
+Persian has no articles, so think before every singular countable noun: a, the, or a word like my or this? A singular countable noun cannot stand alone.
+
+• a / an only with singular nouns: a book, but books or some books (not a books).
+• the with singular, plural and uncountable nouns: the book, the books, the water.
+• the for places everyone in town knows: the station, the bank, the cinema, the doctor.
+
+Fixed phrases without an article: at home, at work, go to school, go to bed, by bus, have breakfast, on Monday.
+
+Common mistake:
+• leaving out a: I have car → I have a car. He is engineer → He is an engineer.
+• the for general ideas: The life is hard → Life is hard. I like the music → I like music.
+• a with plural or uncountable nouns: a good news → good news. a homeworks → homework.
+
+Note: a or an depends on the sound of the next word, even an adjective: an old car, a big apple, an umbrella, a European city.
 --- de
 a/an = unbestimmter Artikel (an vor Vokallaut). the = bestimmter Artikel für alle Genera. Allgemeine Aussagen im Plural oder bei unzählbaren Nomen ohne Artikel. Berufe mit a: She is a teacher.
+
+Ein Nomen im Singular, das zählbar ist, steht nie allein: a book, the book, my book. a/an nur im Singular; the für Singular, Plural und Unzählbares.
+
+the steht auch für bekannte Orte in der Stadt: the station, the bank, the cinema. Feste Wendungen ohne Artikel: at home, at work, go to school, go to bed, by bus, have breakfast.
+
+Typischer Fehler: Persisch hat keine Artikel, daher fehlt oft a, oder the steht bei allgemeinen Aussagen:
+• a fehlt: I have car → I have a car. He is engineer → He is an engineer.
+• the bei Allgemeinem: The life is hard → Life is hard. I like the music → I like music.
+• a bei Plural oder Unzählbarem: a good news → good news.
+
+Hinweis: a oder an richtet sich nach dem Laut des nächsten Wortes, auch bei Adjektiven: an old car, a big apple, a European city. Anders als im Deutschen steht beim Beruf immer a: He is a doctor (Er ist Arzt).
 --- examples
 I'm reading *a* book. *The* book is about history. | دارم یک کتاب می‌خوانم. کتاب درباره‌ی تاریخ است. | Ich lese ein Buch. Das Buch handelt von Geschichte.
 She's *an* engineer. | او مهندس است. | Sie ist Ingenieurin.
 Can you close *the* door, please? | می‌شود لطفاً در را ببندی؟ | Kannst du bitte die Tür schließen?
 I love *music*. | موسیقی را دوست دارم. | Ich liebe Musik.
 It takes *an* hour by train. | با قطار یک ساعت طول می‌کشد. | Mit dem Zug dauert es eine Stunde.
+There's *an* umbrella in the car. | یک چتر در ماشین هست. | Im Auto ist ein Regenschirm.
+*The* sun is very strong today. | امروز آفتاب خیلی تند است. | Die Sonne ist heute sehr stark.
+*Children* need a lot of sleep. | بچه‌ها خواب زیادی لازم دارند. | Kinder brauchen viel Schlaf.
+My father is *a* taxi driver. | پدرم راننده‌ی تاکسی است. | Mein Vater ist Taxifahrer.
+I bought *a* shirt and *a* jacket. *The* jacket was cheap. | یک پیراهن و یک کت خریدم. کت ارزان بود. | Ich habe ein Hemd und eine Jacke gekauft. Die Jacke war billig.
 
 === en-plural
 level: A1
@@ -183,8 +698,8 @@ cat: nouns
 title.fa: جمع اسم‌ها و جمع‌های بی‌قاعده
 title.en: Plural nouns and irregular plurals
 title.de: Plural im Englischen und unregelmäßige Formen
-keys: plural, جمع, -s, -es, -ies, irregular plural, children, men, women, people, feet, teeth, Plural
-words: children, men, women, people, feet, teeth, mice, knives, wives
+keys: plural, جمع, -s, -es, -ies, irregular plural, children, men, women, people, feet, teeth, Plural, after numbers, بعد از عدد, jeans, trousers
+words: children, men, women, people, feet, teeth, mice, knives, wives, jeans, trousers, glasses, sheep, fish
 see: en-articles, en-countable
 --- fa
 بیشتر اسم‌ها با ‎-s‎ جمع می‌شوند: book → books.
@@ -193,12 +708,53 @@ see: en-articles, en-countable
 • ‎-f / -fe‎ → ‎-ves‎: knife → knives، wife → wives، leaf → leaves
 
 جمع‌های بی‌قاعده‌ی مهم: man → men، woman → women، child → children، person → people، foot → feet، tooth → teeth، mouse → mice. چند اسم مفرد و جمعشان یکی است: sheep، fish.
+
+بعد از هر عددی بیشتر از یک، اسم جمع می‌شود. در فارسی می‌گوییم «دو کتاب»، ولی در انگلیسی: two books، three children، ten minutes.
+
+• people جمع است و فعل جمع می‌گیرد: People are friendly here.
+• بعضی اسم‌ها فقط جمع‌اند، چون دو بخش دارند: jeans، trousers، glasses (عینک)، scissors. می‌گوییم These jeans are new، یا a pair of jeans.
+• بعضی اسم‌هایی که به o ختم می‌شوند فقط ‎-s‎ می‌گیرند: photo → photos، piano → pianos، radio → radios.
+
+تلفظ ‎-s‎ سه حالت دارد: «س» بعد از صداهای بی‌واک (cats، books)، «ز» بعد از صداهای واک‌دار (dogs، days)، و «ایز» بعد از s، sh، ch، x (buses، boxes).
+
+اشتباه رایج:
+• اسم مفرد بعد از عدد، مثل فارسی: two book → two books. five year → five years.
+• جمع بستن اسم غیرقابل‌شمارش، چون در فارسی «اطلاعات» و «وسایل» جمع‌اند: informations → information. furnitures → furniture.
+• people با فعل مفرد یا ‎-s‎: people is → people are. peoples → people.
+
+نکته: وقتی عدد مثل صفت قبل از اسم دیگری می‌آید، ‎-s‎ نمی‌گیرد: a ten-minute walk، a five-year-old girl.
 --- en
 Most nouns add -s. Add -es after s, sh, ch, x and often o (buses, watches, potatoes); consonant + y → -ies (cities, but days); -f/-fe → -ves (knives, leaves).
 
 Irregular: men, women, children, people, feet, teeth, mice. Same form: sheep, fish.
+
+After any number bigger than one, the noun is plural. Persian says «دو کتاب», but English says two books, three children, ten minutes.
+
+• people is plural and takes a plural verb: People are friendly here.
+• some nouns are always plural because they have two parts: jeans, trousers, glasses, scissors (These jeans are new, a pair of jeans).
+• some nouns in -o just add -s: photos, pianos, radios.
+
+The -s ending has three sounds: /s/ after voiceless sounds (cats, books), /z/ after voiced sounds (dogs, days) and /ɪz/ after s, sh, ch, x (buses, boxes).
+
+Common mistake:
+• a singular noun after a number, as in Persian: two book → two books. five year → five years.
+• a plural for uncountable nouns: informations → information. furnitures → furniture.
+• people with a singular verb or an extra -s: people is → people are. peoples → people.
+
+Note: when a number and a noun go before another noun, there is no -s: a ten-minute walk, a five-year-old girl.
 --- de
 Plural meist mit -s; -es nach Zischlauten; -y → -ies; -f(e) → -ves. Unregelmäßig: men, women, children, people, feet, teeth, mice.
+
+Nach jeder Zahl über eins steht der Plural: two books, ten minutes. people ist Plural: People are friendly here.
+
+Nur im Plural: jeans, trousers, glasses (Brille), scissors (Schere) – These jeans are new, a pair of jeans. Manche Wörter auf -o nur mit -s: photos, pianos.
+
+Typischer Fehler: Im Persischen steht nach Zahlen der Singular („zwei Buch“), deshalb:
+• two book → two books. five year → five years.
+• unzählbare Nomen im Plural: informations → information. furnitures → furniture.
+• people is → people are.
+
+Hinweis: Steht die Zahl mit dem Nomen vor einem anderen Nomen, gibt es kein -s: a ten-minute walk (ein Spaziergang von zehn Minuten).
 --- table
 singular | plural
 book | books
@@ -215,6 +771,94 @@ There are many *people* here. | اینجا آدم زیادی هست. | Hier sind
 My *feet* hurt. | پاهایم درد می‌کند. | Mir tun die Füße weh.
 The *boxes* are in the car. | جعبه‌ها در ماشین‌اند. | Die Kisten sind im Auto.
 Brush your *teeth*! | مسواک بزن! | Putz dir die Zähne!
+I need two *tomatoes* and three *potatoes*. | دو تا گوجه و سه تا سیب‌زمینی لازم دارم. | Ich brauche zwei Tomaten und drei Kartoffeln.
+The *women* in my office are very friendly. | خانم‌های دفتر ما خیلی خوش‌برخوردند. | Die Frauen in meinem Büro sind sehr freundlich.
+These *jeans* are too long. | این شلوار جین خیلی بلند است. | Diese Jeans ist zu lang.
+We visited five *cities* in ten *days*. | در ده روز پنج شهر را دیدیم. | Wir haben in zehn Tagen fünf Städte besucht.
+How many *sheep* are there on the farm? | در مزرعه چند تا گوسفند هست؟ | Wie viele Schafe gibt es auf dem Bauernhof?
+
+=== en-possessive-s
+level: A1
+cat: nouns
+title.fa: مالکیت با 's و of: Anna's book، the end of the film
+title.en: Possessive 's and of: Anna's book, the end of the film
+title.de: Besitz mit 's und of: Anna's book, the end of the film
+keys: possessive s, 's, apostrophe, آپاستروف, of, genitive, ملکی, مالکیت, اضافه, کسره اضافه, مال, Genitiv, Besitz, Apostroph
+words: of, whose
+see: en-pronouns-possessive, en-plural, en-question-words
+--- fa
+در فارسی مالکیت را با کسره‌ی اضافه می‌گوییم: «کتابِ آنا». در انگلیسی برای آدم‌ها و حیوان‌ها معمولاً ‎'s‎ به آخر اسمِ صاحب اضافه می‌شود و صاحب اول می‌آید: Anna's book، my brother's car، the dog's bed.
+
+• اسم مفرد + ‎'s‎: the teacher's desk، Ali's phone
+• اسم جمع با s آخر، فقط آپاستروف: my parents' house، the students' books
+• جمع بی‌قاعده + ‎'s‎: the children's toys، women's clothes
+• وقتی دو نفر با هم صاحب یک چیزند، ‎'s‎ فقط به آخری می‌چسبد: Sara and Reza's flat
+
+برای چیزها، بخش‌ها و جاها معمولاً of به کار می‌رود و ترتیب مثل فارسی است: the end of the film، the name of the street، the top of the mountain.
+
+صاحب با ‎'s‎ می‌تواند بدون اسم هم بیاید، به‌خصوص در جواب whose: Whose bag is this? – It's Anna's.
+
+اسمی که بعد از ‎'s‎ می‌آید the نمی‌گیرد: Anna's book (نه the Anna's book).
+
+اشتباه رایج:
+• ترجمه‌ی کلمه‌به‌کلمه‌ی کسره‌ی اضافه برای آدم‌ها: the book of Anna → Anna's book. the car of my father → my father's car.
+• جای آپاستروف در جمع: my parent's house (خانه‌ی یکی از والدین) → my parents' house.
+• the قبل از اسم صاحب: the Ali's phone → Ali's phone.
+
+نکته: ‎'s‎ همیشه مالکیت نیست؛ می‌تواند شکل کوتاه is یا has باشد: Anna's tired (= Anna is)، Anna's got a cat (= Anna has). معنی از جمله معلوم می‌شود. با زمان هم ‎'s‎ می‌آید: today's newspaper.
+--- en
+For people and animals, English usually adds 's to the owner, and the owner comes first: Anna's book, my brother's car, the dog's bed. Persian uses the ezafe and puts the thing first.
+
+• singular noun + 's: the teacher's desk, Ali's phone
+• plural noun ending in s + ' only: my parents' house, the students' books
+• irregular plural + 's: the children's toys, women's clothes
+• two owners of one thing: 's only on the last: Sara and Reza's flat
+
+For things, parts and places we usually use of, in the same order as Persian: the end of the film, the name of the street, the top of the mountain.
+
+The owner with 's can stand alone, especially after whose: Whose bag is this? – It's Anna's.
+
+The noun after 's has no the: Anna's book (not the Anna's book).
+
+Common mistake:
+• translating the ezafe word for word for people: the book of Anna → Anna's book. the car of my father → my father's car.
+• the apostrophe in plurals: my parent's house (one parent) → my parents' house.
+• the before the owner's name: the Ali's phone → Ali's phone.
+
+Note: 's is not always possessive; it can be short for is or has: Anna's tired (= Anna is), Anna's got a cat (= Anna has). The sentence shows the meaning. 's is also used with time: today's newspaper.
+--- de
+Bei Personen und Tieren hängt man 's an den Besitzer, der vorne steht: Anna's book, my brother's car. Im Deutschen ähnlich wie „Annas Buch“, aber mit Apostroph.
+
+• Singular + 's: the teacher's desk
+• Plural auf -s + nur ': my parents' house
+• unregelmäßiger Plural + 's: the children's toys
+• zwei Besitzer einer Sache: Sara and Reza's flat
+
+Bei Sachen, Teilen und Orten steht meist of: the end of the film, the name of the street. Der Besitzer kann allein stehen: Whose bag is this? – It's Anna's.
+
+Typischer Fehler: Im Persischen steht die Sache vorne, verbunden mit einer Endung (Ezafe), deshalb:
+• the book of Anna → Anna's book.
+• my parent's house (ein Elternteil) → my parents' house.
+• the Ali's phone → Ali's phone.
+
+Hinweis: 's kann auch is oder has bedeuten: Anna's tired (= is), Anna's got a cat (= has). Auch bei Zeitangaben: today's newspaper (die Zeitung von heute).
+--- table
+owner | form | example
+one person | + 's | *Anna's* book
+plural in -s | + ' | my *parents'* house
+irregular plural | + 's | the *children's* room
+thing or part | of | the end *of* the film
+--- examples
+This is *Anna's* book. | این کتاب آناست. | Das ist Annas Buch.
+My *brother's* car is red. | ماشین برادرم قرمز است. | Das Auto meines Bruders ist rot.
+We had lunch at my *parents'* house. | ناهار را در خانه‌ی پدر و مادرم خوردیم. | Wir haben bei meinen Eltern zu Mittag gegessen.
+The *children's* toys are everywhere. | اسباب‌بازی‌های بچه‌ها همه‌جا ریخته است. | Die Spielsachen der Kinder liegen überall herum.
+I didn't like *the end of* the film. | پایان فیلم را دوست نداشتم. | Das Ende des Films hat mir nicht gefallen.
+What's the name *of* this street? | اسم این خیابان چیست؟ | Wie heißt diese Straße?
+*Whose* jacket is this? – It's *Reza's*. | این کت مال کیست؟ – مال رضاست. | Wessen Jacke ist das? – Sie gehört Reza.
+*Sara and Ali's* wedding is in June. | عروسی سارا و علی در ماه ژوئن است. | Die Hochzeit von Sara und Ali ist im Juni.
+The *dog's* bed is in the kitchen. | جای خواب سگ در آشپزخانه است. | Das Hundebett ist in der Küche.
+Where is *today's* newspaper? | روزنامه‌ی امروز کجاست؟ | Wo ist die Zeitung von heute?
 
 === en-pronouns-possessive
 level: A1
@@ -222,9 +866,9 @@ cat: pronouns
 title.fa: ضمیرها: I / me / my / mine
 title.en: Pronouns: I / me / my / mine
 title.de: Pronomen: I / me / my / mine
-keys: pronoun, ضمیر, I me my mine, subject, object, possessive, ملکی, his her their, Pronomen, myself
+keys: pronoun, ضمیر, I me my mine, subject, object, possessive, ملکی, his her their, Pronomen, myself, he she, او, its it's
 words: me, my, mine, him, his, her, hers, us, our, ours, them, their, theirs, your, yours, its
-see: en-be, en-reflexive
+see: en-be, en-reflexive, en-possessive-s
 --- fa
 انگلیسی برای هر شخص چهار شکل دارد:
 • فاعلی (قبل از فعل): I، you، he، she، it، we، they
@@ -233,12 +877,51 @@ see: en-be, en-reflexive
 • ضمیر ملکی (به‌تنهایی): mine، yours، his، hers، ours، theirs: The car is mine.
 
 دقت کن: its (مال آن) بدون آپاستروف است؛ it's یعنی it is. و his برای مرد، her برای زن است، بر اساس صاحب.
+
+فارسی برای مرد و زن فقط «او» دارد، ولی انگلیسی سه ضمیر دارد: he (مرد)، she (زن)، it (چیز و حیوان). پس قبل از گفتن، فکر کن درباره‌ی چه کسی حرف می‌زنی: My sister is a nurse. She works at night.
+
+• you برای یک نفر، چند نفر و حالت مؤدبانه یکی است؛ «تو» و «شما» فرقی ندارند.
+• ضمیر ملکی جای اسم را می‌گیرد و بعدش اسم نمی‌آید: This is my bag. This bag is mine.
+• صفت ملکی با the یا a نمی‌آید: my book (نه the my book).
+
+در فارسی «کتابم» یا «کتابِ من» می‌گوییم؛ در انگلیسی صفت ملکی همیشه قبل از اسم است: my book، their house.
+
+اشتباه رایج:
+• قاطی کردن he و she، چون در فارسی هر دو «او» هستند: My mother is a teacher. He works in a school → She works in a school.
+• شکل فاعلی بعد از فعل: He loves she → He loves her. Give it to I → Give it to me.
+• ترجمه‌ی کلمه‌به‌کلمه‌ی اضافه: the car of me → my car. the house of them → their house.
+
+نکته: his و her به صاحب بستگی دارند، نه به چیزی که مال اوست: Ali and his mother (مادرِ علی)، Sara and her father (پدرِ سارا).
 --- en
 Each person has four forms: subject (I, he, they), object (me, him, them), possessive adjective (my, his, their + noun) and possessive pronoun (mine, his, theirs – alone).
 
 Careful: its (possessive) has no apostrophe; it's = it is.
+
+Persian has one word «او» for a man and a woman, but English has three: he (man), she (woman), it (thing or animal): My sister is a nurse. She works at night.
+
+• you is the same for one person, several people and polite speech.
+• a possessive pronoun replaces the noun: This is my bag. This bag is mine.
+• a possessive adjective never goes with the or a: my book (not the my book).
+
+Common mistake:
+• mixing up he and she: My mother is a teacher. He works in a school → She works in a school.
+• the subject form after a verb: He loves she → He loves her. Give it to I → Give it to me.
+• translating the Persian ezafe word for word: the car of me → my car. the house of them → their house.
+
+Note: his and her depend on the owner, not on the thing: Ali and his mother, Sara and her father.
 --- de
 Subjekt: I, you, he, she, it, we, they; Objekt: me, you, him, her, it, us, them; Possessivbegleiter: my, your, his, her, its, our, their; Possessivpronomen: mine, yours, his, hers, ours, theirs. Englisch unterscheidet keinen Dativ und Akkusativ.
+
+he (Mann), she (Frau), it (Sache, Tier). Anders als im Deutschen ist ein Gegenstand immer it: The table? It is new. you gilt für du, ihr und Sie.
+
+Das Possessivpronomen steht allein: This bag is mine. Der Possessivbegleiter steht ohne Artikel vor dem Nomen: my book (nicht the my book).
+
+Typischer Fehler:
+• he und she verwechseln, weil Persisch für beide nur ein Wort hat: My mother is a teacher. He works in a school → She works in a school.
+• Subjektform nach dem Verb: He loves she → He loves her.
+• Wort-für-Wort aus dem Persischen: the car of me → my car.
+
+Hinweis: his/her richtet sich nach dem Besitzer, nicht nach dem Besitz: Sara and her father, Ali and his mother.
 --- table
 subject | object | possessive | pronoun
 I | me | my | mine
@@ -254,6 +937,11 @@ This is *my* brother. *His* name is Reza. | این برادر من است. اس�
 Is this bag *yours*? | این کیف مال توست؟ | Ist das deine Tasche?
 I see *them* every day. | هر روز می‌بینمشان. | Ich sehe sie jeden Tag.
 The dog is eating *its* food. | سگ دارد غذایش را می‌خورد. | Der Hund frisst sein Futter.
+My mother is a nurse. *She* works at night. | مادرم پرستار است. شب‌ها کار می‌کند. | Meine Mutter ist Krankenschwester. Sie arbeitet nachts.
+This is *our* new house. | این خانه‌ی جدید ماست. | Das ist unser neues Haus.
+Sara is late. Can you call *her*? | سارا دیر کرده. می‌توانی به او زنگ بزنی؟ | Sara ist spät dran. Kannst du sie anrufen?
+These books aren't *mine*, they're *hers*. | این کتاب‌ها مال من نیستند، مال او هستند. | Diese Bücher gehören nicht mir, sondern ihr.
+The children are playing with *their* friends. | بچه‌ها دارند با دوستانشان بازی می‌کنند. | Die Kinder spielen mit ihren Freunden.
 
 === en-there-is
 level: A1
@@ -261,7 +949,7 @@ cat: other
 title.fa: there is / there are (وجود دارد، هست)
 title.en: there is / there are
 title.de: there is / there are (es gibt)
-keys: there is, there are, there's, is there, are there, هست, وجود دارد, es gibt
+keys: there is, there are, there's, is there, are there, هست, وجود دارد, es gibt, there was, there were, دارد
 words: there
 see: en-be, en-countable
 --- fa
@@ -274,16 +962,62 @@ see: en-be, en-countable
 • گذشته: there was / there were
 
 برخلاف آلمانی (es gibt)، فعل با اسم بعدی جمع یا مفرد می‌شود.
+
+ترتیب جمله: there is/are + چیز + جا. در فارسی جا اول می‌آید («در اتاق دو صندلی هست»)، ولی در انگلیسی معمولاً آخر: There are two chairs in the room.
+
+• جواب کوتاه: Is there a bank near here? – Yes, there is. / No, there isn't.
+• با a lot of: There is a lot of traffic. There are a lot of cars.
+• no = not any: There's no milk. = There isn't any milk.
+
+there is برای معرفی چیزی است که هست؛ برای توضیح دادن درباره‌ی همان چیز بعداً از it استفاده می‌کنیم: There's a café near my house. It's very nice.
+
+اشتباه رایج:
+• ترجمه‌ی «دارد» به have: In my city has a big park → There is a big park in my city.
+• it به جای there: It is a pharmacy near here → There is a pharmacy near here.
+• is با اسم جمع: There is two chairs → There are two chairs.
+
+نکته: در گفتار گاهی there's را با اسم جمع هم می‌شنوی، ولی در نوشتن درست there are است. شکل کوتاه there're معمولاً نوشته نمی‌شود.
 --- en
 To say something exists somewhere: there is + singular/uncountable noun, there are + plural noun. Negative: there isn't / aren't any. Question: Is there …? Are there …? Past: there was / were.
+
+Word order: there is/are + thing + place. Persian usually puts the place first, but English puts it at the end: There are two chairs in the room.
+
+• short answers: Is there a bank near here? – Yes, there is. / No, there isn't.
+• with a lot of: There is a lot of traffic. There are a lot of cars.
+• no = not any: There's no milk. = There isn't any milk.
+
+there is introduces something; to say more about it, use it: There's a café near my house. It's very nice.
+
+Common mistake:
+• translating Persian «دارد» as have: In my city has a big park → There is a big park in my city.
+• it instead of there: It is a pharmacy near here → There is a pharmacy near here.
+• is with a plural noun: There is two chairs → There are two chairs.
+
+Note: in speech you sometimes hear there's with a plural noun, but in writing use there are. The short form there're is not usually written.
 --- de
 there is (Singular, unzählbar) / there are (Plural) = es gibt. Anders als im Deutschen richtet sich das Verb nach dem Nomen. Vergangenheit: there was/were.
+
+Satzstellung: there is/are + Sache + Ort: There are two chairs in the room. Kurzantwort: Is there a bank near here? – Yes, there is. / No, there isn't.
+
+there is stellt etwas vor; danach spricht man mit it weiter: There's a café near my house. It's very nice. no = not any: There's no milk.
+
+Typischer Fehler:
+• persisches „hat“ mit have übersetzen: In my city has a big park → There is a big park in my city.
+• it statt there: It is a pharmacy near here → There is a pharmacy near here.
+• is mit Plural: There is two chairs → There are two chairs.
+
+Hinweis: Im Gespräch hört man manchmal there's mit Plural; geschrieben ist there are richtig.
 --- examples
 *There's* a good restaurant on this street. | در این خیابان یک رستوران خوب هست. | In dieser Straße gibt es ein gutes Restaurant.
 *There are* thirty students in my class. | در کلاس ما سی دانشجو هست. | In meiner Klasse sind dreißig Studenten.
 *Is there* a pharmacy near here? | این نزدیکی داروخانه هست؟ | Gibt es hier in der Nähe eine Apotheke?
 *There isn't* any sugar left. | دیگر شکر نمانده. | Es ist kein Zucker mehr da.
 *There were* a lot of people at the party. | در مهمانی آدم زیادی بود. | Auf der Party waren viele Leute.
+*There are* some eggs in the fridge. | در یخچال چند تا تخم‌مرغ هست. | Im Kühlschrank sind ein paar Eier.
+*Are there* any good cafés near the station? – Yes, *there are*. | نزدیک ایستگاه کافه‌ی خوب هست؟ – بله، هست. | Gibt es gute Cafés in der Nähe des Bahnhofs? – Ja.
+*There's* a man at the door. | یک مرد دم در است. | Da ist ein Mann an der Tür.
+*There aren't* any buses after midnight. | بعد از نیمه‌شب اتوبوس نیست. | Nach Mitternacht fahren keine Busse.
+*There was* a problem with my phone. | گوشی‌ام مشکلی داشت. | Es gab ein Problem mit meinem Handy.
 
 === en-can
 level: A1
@@ -291,7 +1025,7 @@ cat: verbs
 title.fa: can و can't: توانستن، اجازه، درخواست
 title.en: can and can't: ability, permission, requests
 title.de: can und can't
-keys: can, can't, cannot, could, توانستن, ability, permission, request, können, dürfen
+keys: can, can't, cannot, could, توانستن, ability, permission, request, können, dürfen, بلد بودن, اجازه, possibility
 words: can, can't, cannot, could
 see: en-modals-obligation, en-questions-do, en-modals-advice
 --- fa
@@ -302,20 +1036,64 @@ can برای توانایی (I can swim)، اجازه (You can sit here) و در
 • منفی: can't / cannot. سؤال: Can you …?
 • گذشته: could / couldn't: I couldn't sleep.
 • Could you …? مؤدبانه‌تر از Can you … ? است.
+
+• جواب کوتاه: Can you swim? – Yes, I can. / No, I can't.
+• can برای امکان هم هست: You can buy tickets online.
+• برای اجازه گرفتن: Can I …? و رسمی‌تر: May I …?
+
+در فارسی برای مهارت‌ها می‌گوییم «بلدم»؛ در انگلیسی برای آن can به کار می‌رود: I can drive (رانندگی بلدم)، I can't cook (آشپزی بلد نیستم).
+
+تلفظ: در جمله‌ی مثبت can معمولاً کوتاه و ضعیف خوانده می‌شود، ولی can't کشیده و با تأکید. برای همین به t آخر can't و به تأکید جمله دقت کن.
+
+اشتباه رایج:
+• to بعد از can: I can to speak English → I can speak English.
+• ‎-s‎ برای سوم شخص: She cans drive → She can drive. He can speaks → He can speak.
+• do در سؤال و منفی: Do you can swim? → Can you swim? I don't can come → I can't come.
+
+نکته: can شکل آینده و کامل ندارد؛ برای آینده از will be able to استفاده می‌شود: I will be able to help you tomorrow. نوشتن cannot معمولاً سرهم است.
 --- en
 can expresses ability (I can swim), permission (You can sit here) and requests (Can you help me?).
 
 • same form for all persons (she can), followed by the base verb without to.
 • negative can't / cannot; question Can you …?
 • past: could / couldn't. Could you …? is more polite.
+
+• short answers: Can you swim? – Yes, I can. / No, I can't.
+• can also expresses possibility: You can buy tickets online.
+• to ask for permission: Can I …? More formal: May I …?
+
+Pronunciation: in positive sentences can is usually short and weak, but can't is long and stressed. Listen for the stress and the t.
+
+Common mistake:
+• to after can: I can to speak English → I can speak English.
+• -s with he/she/it: She cans drive → She can drive. He can speaks → He can speak.
+• do in questions and negatives: Do you can swim? → Can you swim? I don't can come → I can't come.
+
+Note: can has no future or perfect form; use will be able to: I will be able to help you tomorrow. cannot is usually written as one word.
 --- de
 can = können/dürfen. Eine Form für alle Personen, danach Grundform ohne to. Vergangenheit could. Could you …? ist höflicher.
+
+Kurzantworten: Can you swim? – Yes, I can. / No, I can't. can drückt auch Möglichkeit aus: You can buy tickets online. Erlaubnis fragen: Can I …? (förmlicher: May I …?)
+
+Aussprache: can ist im bejahten Satz meist schwach und kurz, can't dagegen betont.
+
+Typischer Fehler:
+• to nach can: I can to speak English → I can speak English.
+• -s bei he/she/it: She cans drive → She can drive.
+• do bei Frage und Verneinung: Do you can swim? → Can you swim? I don't can come → I can't come.
+
+Hinweis: can hat keine Zukunftsform; dafür sagt man will be able to: I will be able to help you tomorrow. cannot schreibt man meist zusammen.
 --- examples
 I *can speak* a little German. | کمی آلمانی بلدم. | Ich kann ein bisschen Deutsch.
 *Can* I open the window? | می‌توانم پنجره را باز کنم؟ | Darf ich das Fenster öffnen?
 She *can't* come today. | امروز نمی‌تواند بیاید. | Sie kann heute nicht kommen.
 *Could* you speak more slowly, please? | ممکن است لطفاً آهسته‌تر صحبت کنید؟ | Könnten Sie bitte langsamer sprechen?
 When I was young, I *could* run very fast. | جوان که بودم، خیلی تند می‌دویدم. | Als ich jung war, konnte ich sehr schnell laufen.
+*Can* you *swim*? – Yes, I *can*. | شنا بلدی؟ – بله، بلدم. | Kannst du schwimmen? – Ja.
+You *can't park* here. | اینجا نمی‌توانی پارک کنی. | Hier darfst du nicht parken.
+*Can* I *have* the bill, please? | می‌شود لطفاً صورت‌حساب را بیاورید؟ | Kann ich bitte die Rechnung haben?
+My grandmother *can't use* a computer. | مادربزرگم کار با کامپیوتر بلد نیست. | Meine Großmutter kann keinen Computer benutzen.
+You *can buy* tickets online. | می‌توانی بلیت را اینترنتی بخری. | Du kannst die Tickets online kaufen.
 
 === en-imperative
 level: A1
@@ -323,7 +1101,7 @@ cat: verbs
 title.fa: فعل امر در انگلیسی: Open the door، Don't worry، Let's go
 title.en: The imperative: Open the door, Don't worry, Let's go
 title.de: Der Imperativ im Englischen
-keys: imperative, امر, دستور, don't, let's, please, Imperativ
+keys: imperative, امر, دستور, don't, let's, please, Imperativ, be careful, don't be, instruction, دستور العمل
 words: let's, don't, please
 see: en-can
 --- fa
@@ -333,16 +1111,62 @@ see: en-can
 • با please مؤدب‌تر می‌شود: Please wait here.
 
 برای یک نفر و چند نفر و مؤدبانه یک شکل است.
+
+کاربردهای امر: دستور و راهنمایی (Turn left)، دستور پخت (Add some salt)، هشدار (Be careful!)، دعوت و تعارف (Come in! Have a seat).
+
+• با صفت، فعل be لازم است: Be quiet! Be careful!
+• منفی آن هم با don't: Don't be late! Don't be sad.
+• please می‌تواند اول یا آخر جمله بیاید: Please sit down. / Sit down, please.
+
+امر بدون please برای غریبه‌ها می‌تواند تند به نظر برسد. برای خواهش مؤدبانه بهتر است سؤال بپرسی: Could you open the window, please?
+
+اشتباه رایج:
+• not یا no به جای don't، مثل «نکن» در فارسی: Not touch! → Don't touch! No be late → Don't be late.
+• to یا ‎-ing‎ بعد از let's: Let's to go → Let's go. Let's going → Let's go.
+• جا انداختن be قبل از صفت: Don't nervous → Don't be nervous. Please quiet → Please be quiet.
+
+نکته: فارسی بین «بنشین» و «بنشینید» فرق می‌گذارد، ولی انگلیسی فقط یک شکل دارد: Sit down. جواب let's معمولاً این است: Yes, let's! یا OK.
 --- en
 The imperative is the base verb without a subject: Sit down. Negative: Don't + verb. Suggestions: Let's + verb (Let's go!). please makes it polite. One form for everyone.
+
+Uses: instructions and directions (Turn left), recipes (Add some salt), warnings (Be careful!), invitations and offers (Come in! Have a seat).
+
+• with an adjective use be: Be quiet! Be careful!
+• negative with don't: Don't be late! Don't be sad.
+• please can go at the start or the end: Please sit down. / Sit down, please.
+
+An imperative without please can sound rude to strangers. For a polite request, a question is better: Could you open the window, please?
+
+Common mistake:
+• not or no instead of don't: Not touch! → Don't touch! No be late → Don't be late.
+• to or -ing after let's: Let's to go → Let's go. Let's going → Let's go.
+• leaving out be before an adjective: Don't nervous → Don't be nervous. Please quiet → Please be quiet.
+
+Note: Persian has different forms for one person and for several people or polite speech; English has only one: Sit down. A typical answer to let's is: Yes, let's! or OK.
 --- de
 Imperativ = Grundform ohne Subjekt; Verneinung mit don't; Vorschlag mit let's. Es gibt nur eine Form (keine Unterscheidung du/ihr/Sie).
+
+Verwendung: Anweisungen und Wegbeschreibungen (Turn left), Rezepte (Add some salt), Warnungen (Be careful!), Einladungen (Come in! Have a seat).
+
+Mit Adjektiv braucht man be: Be quiet! Don't be late! please steht am Anfang oder am Ende. Gegenüber Fremden ist eine Frage höflicher: Could you open the window, please?
+
+Typischer Fehler:
+• not/no statt don't: Not touch! → Don't touch! No be late → Don't be late.
+• to oder -ing nach let's: Let's to go → Let's go.
+• be fehlt vor dem Adjektiv: Don't nervous → Don't be nervous.
+
+Hinweis: Die Antwort auf einen Vorschlag mit let's ist oft: Yes, let's! Verneint: Let's not …
 --- examples
 Please *sit down*. | لطفاً بنشینید. | Bitte setzen Sie sich.
 *Don't forget* your keys! | کلیدهایت را فراموش نکن! | Vergiss deine Schlüssel nicht!
 *Let's* have a break. | بیا استراحت کنیم. | Lass uns eine Pause machen.
 *Turn* left at the traffic lights. | سر چراغ راهنمایی بپیچ چپ. | Biegen Sie an der Ampel links ab.
 *Don't worry*, everything is fine. | نگران نباش، همه چیز خوب است. | Mach dir keine Sorgen, alles ist gut.
+*Be* careful! The floor is wet. | مواظب باش! زمین خیس است. | Sei vorsichtig! Der Boden ist nass.
+*Don't be* late tomorrow. | فردا دیر نکن. | Komm morgen nicht zu spät.
+*Come in* and *have* a seat. | بفرمایید تو و بنشینید. | Kommen Sie herein und nehmen Sie Platz.
+*Let's not* talk about work. | بیا درباره‌ی کار حرف نزنیم. | Lass uns nicht über die Arbeit reden.
+*Call* me when you arrive. | وقتی رسیدی به من زنگ بزن. | Ruf mich an, wenn du ankommst.
 
 === en-prepositions-time-place
 level: A1
@@ -350,9 +1174,9 @@ cat: prepositions
 title.fa: حرف اضافه‌های زمان و مکان: in، on، at
 title.en: Prepositions of time and place: in, on, at
 title.de: Präpositionen der Zeit und des Ortes: in, on, at
-keys: in on at, preposition, حرف اضافه, time, place, زمان, مکان, Präposition, at home, on Monday, in July
+keys: in on at, preposition, حرف اضافه, time, place, زمان, مکان, Präposition, at home, on Monday, in July, next week, at night, on the bus, در
 words: in, on, at
-see: en-articles
+see: en-articles, en-numbers-time
 --- fa
 زمان:
 • at + ساعت و لحظه: at 7 o'clock، at night، at the weekend (British)
@@ -365,18 +1189,163 @@ see: en-articles
 • in + داخل یک فضا: in the box، in the room، in Tehran
 
 قاعده‌ی کمکی: at کوچک‌ترین، on متوسط، in بزرگ‌ترین.
+
+بدون حرف اضافه: قبل از this، next، last، every و همچنین today، tomorrow، yesterday حرف اضافه نمی‌آید: next Monday، last year، every day، this morning.
+
+• in the morning / in the afternoon / in the evening، ولی at night
+• روز + بخش روز با on: on Monday morning، on Friday evening
+• وسیله‌ی نقلیه: in a car / in a taxi، ولی on the bus / on the train / on a plane
+• جهت و جا: on the left، on the right، at the door، at the station
+
+اشتباه رایج: در فارسی برای بیشتر این‌ها «در» می‌گوییم، برای همین in زیاد استفاده می‌شود:
+• in Monday → on Monday. in 8 o'clock → at 8 o'clock.
+• in home → at home. in work → at work.
+• on next week → next week. in this morning → this morning.
+
+نکته: با go و come بعد از home حرف اضافه نمی‌آید: go home (نه go to home). ولی: I'm at home.
 --- en
 Time: at + clock times (at 7, at night); on + days and dates (on Monday, on 5 May); in + months, seasons, years, parts of the day (in July, in 2025, in the morning).
 
 Place: at + a point or activity place (at home, at work); on + a surface (on the table, on the wall); in + inside a space (in the box, in Tehran).
+
+No preposition before this, next, last, every and with today, tomorrow, yesterday: next Monday, last year, every day, this morning.
+
+• in the morning / afternoon / evening, but at night
+• day + part of the day with on: on Monday morning, on Friday evening
+• transport: in a car / in a taxi, but on the bus / on the train / on a plane
+• position: on the left, on the right, at the door, at the station
+
+Common mistake: Persian uses «در» for most of these, so learners use in too often:
+• in Monday → on Monday. in 8 o'clock → at 8 o'clock.
+• in home → at home. in work → at work.
+• on next week → next week. in this morning → this morning.
+
+Note: no preposition after go or come before home: go home (not go to home). But: I'm at home.
 --- de
 Zeit: at (Uhrzeit), on (Tag, Datum), in (Monat, Jahreszeit, Jahr, Tageszeit). Ort: at (Punkt), on (Oberfläche), in (Innenraum, Stadt, Land).
+
+Keine Präposition vor this, next, last, every und bei today, tomorrow, yesterday: next Monday, last year, this morning.
+
+• in the morning/evening, aber at night; on Monday morning
+• in a car / in a taxi, aber on the bus / on the train / on a plane
+• on the left / on the right, at the door, at the station
+
+Typischer Fehler: Im Persischen steht fast immer dasselbe Wort („dar“), daher wird in zu oft benutzt:
+• in Monday → on Monday. in 8 o'clock → at 8 o'clock.
+• in home → at home. on next week → next week.
+
+Hinweis: go home ohne to (nicht go to home), aber I'm at home. Deutsch „am Wochenende“ = at the weekend (britisch) oder on the weekend (amerikanisch).
 --- examples
 The meeting is *at* 10 o'clock *on* Monday. | جلسه دوشنبه ساعت ده است. | Das Meeting ist am Montag um 10 Uhr.
 I was born *in* 1985. | من در سال ۱۹۸۵ به دنیا آمدم. | Ich bin 1985 geboren.
 Your keys are *on* the table. | کلیدهایت روی میز است. | Deine Schlüssel liegen auf dem Tisch.
 She's *at* work. | او سر کار است. | Sie ist auf der Arbeit.
 We live *in* a small flat *in* the city centre. | ما در یک آپارتمان کوچک در مرکز شهر زندگی می‌کنیم. | Wir wohnen in einer kleinen Wohnung im Stadtzentrum.
+See you *on* Friday evening. | جمعه عصر می‌بینمت. | Wir sehen uns am Freitagabend.
+We're travelling to Shiraz *next week*. | هفته‌ی بعد به شیراز سفر می‌کنیم. | Nächste Woche reisen wir nach Schiras.
+The children are *at* school. | بچه‌ها مدرسه‌اند. | Die Kinder sind in der Schule.
+I usually read *in* bed *at* night. | معمولاً شب‌ها در رختخواب کتاب می‌خوانم. | Ich lese nachts meistens im Bett.
+I saw him *on* the train. | او را در قطار دیدم. | Ich habe ihn im Zug gesehen.
+
+=== en-numbers-time
+level: A1
+cat: other
+title.fa: عدد، تاریخ و ساعت: half past seven، on 3 May
+title.en: Numbers, dates and the time: half past seven, on 3 May
+title.de: Zahlen, Datum und Uhrzeit: half past seven, on 3 May
+keys: numbers, number, ordinal, first second third, date, time, clock, o'clock, half past, quarter past, quarter to, what time, عدد, شماره, تاریخ, ساعت, ساعت چند, چندم, Zahlen, Datum, Uhrzeit, Ordinalzahl
+words: o'clock, half, quarter, first, second, third, hundred, thousand, thirteen, thirty, midnight
+see: en-prepositions-time-place, en-question-words
+--- fa
+عددها: ۱۳ تا ۱۹ با ‎-teen‎ ساخته می‌شوند و دهگان‌ها با ‎-ty‎. این دو را با هم اشتباه نکن: thirteen (۱۳) / thirty (۳۰)، fifteen (۱۵) / fifty (۵۰). در ‎-teen‎ تأکید روی آخر است و در ‎-ty‎ روی اول.
+
+• ۲۱ تا ۹۹ با خط تیره: twenty-one، forty-five
+• صد و هزار بدون ‎-s‎ بعد از عدد: two hundred، three thousand
+• در انگلیسی بریتانیایی بعد از hundred حرف and می‌آید: 125 = one hundred and twenty-five
+
+عدد ترتیبی (اول، دوم…): first، second، third، و بقیه با ‎-th‎: fourth، fifth، ninth، twelfth، twentieth، twenty-first. کوتاه‌نوشت: 1st، 2nd، 3rd، 4th.
+
+تاریخ: با on، و برای روز عدد ترتیبی خوانده می‌شود: on 3 May (بخوان: on the third of May). در انگلیسی آمریکایی: on May 3 (بخوان: May third). اسم ماه‌ها و روزها با حرف بزرگ نوشته می‌شوند: Monday، January.
+
+سال‌ها دو رقم دو رقم خوانده می‌شوند: 1998 = nineteen ninety-eight. برای ۲۰۰۰ به بعد: 2025 = twenty twenty-five یا two thousand and twenty-five.
+
+ساعت: برای پرسیدن What time is it? یا What's the time? و جواب با It's …:
+• ساعت کامل: It's seven o'clock.
+• past برای بعد از ساعت و to برای قبل از ساعت: ten past seven (۷:۱۰)، quarter past seven (۷:۱۵)، half past seven (۷:۳۰)، quarter to eight (۷:۴۵)
+• شکل ساده‌تر با عدد: seven ten، seven fifteen، seven thirty، seven forty-five
+• a.m. برای صبح و p.m. برای بعدازظهر و شب: 8 a.m.، 8 p.m.
+• با at: at half past seven، at 6 p.m.
+
+اشتباه رایج:
+• ترجمه‌ی «هفت و نیم» کلمه‌به‌کلمه: seven and half → half past seven یا seven thirty.
+• ‎-s‎ بعد از hundred یا thousand: two hundreds people → two hundred people.
+• حرف اضافه‌ی تاریخ و ساعت: in 3 May → on 3 May. in 8 o'clock → at 8 o'clock.
+
+نکته: o'clock فقط برای ساعت کامل است: half past seven (نه half past seven o'clock). شماره تلفن را رقم به رقم می‌خوانند و 0 را oh یا zero می‌گویند.
+--- en
+Numbers: 13 to 19 end in -teen and the tens end in -ty. Don't mix them up: thirteen / thirty, fifteen / fifty. In -teen the stress is at the end, in -ty at the start.
+
+• 21 to 99 with a hyphen: twenty-one, forty-five
+• hundred and thousand have no -s after a number: two hundred, three thousand
+• British English uses and after hundred: 125 = one hundred and twenty-five
+
+Ordinal numbers: first, second, third, then -th: fourth, fifth, ninth, twelfth, twentieth, twenty-first. Short forms: 1st, 2nd, 3rd, 4th.
+
+Dates use on, and the day is read as an ordinal: on 3 May (say: on the third of May). American English: on May 3 (say: May third). Months and days start with a capital letter: Monday, January.
+
+Years are read in pairs: 1998 = nineteen ninety-eight. From 2000: 2025 = twenty twenty-five or two thousand and twenty-five.
+
+The time: ask What time is it? or What's the time? and answer with It's …:
+• full hours: It's seven o'clock.
+• past after the hour, to before the hour: ten past seven (7:10), quarter past seven (7:15), half past seven (7:30), quarter to eight (7:45)
+• the simple way with numbers: seven ten, seven fifteen, seven thirty, seven forty-five
+• a.m. for the morning, p.m. for the afternoon and evening: 8 a.m., 8 p.m.
+• with at: at half past seven, at 6 p.m.
+
+Common mistake:
+• translating the Persian «هفت و نیم» word for word: seven and half → half past seven or seven thirty.
+• -s after hundred or thousand: two hundreds people → two hundred people.
+• the wrong preposition: in 3 May → on 3 May. in 8 o'clock → at 8 o'clock.
+
+Note: o'clock is only for full hours: half past seven (not half past seven o'clock). Phone numbers are read digit by digit, and 0 is oh or zero.
+--- de
+Zahlen: 13–19 enden auf -teen, die Zehner auf -ty: thirteen / thirty, fifteen / fifty. Bei -teen liegt die Betonung am Ende, bei -ty am Anfang. Anders als im Deutschen kommt der Zehner zuerst: twenty-one (einundzwanzig).
+
+• hundred und thousand ohne -s: two hundred, three thousand. Britisch mit and: one hundred and twenty-five.
+• Ordnungszahlen: first, second, third, dann -th: fourth, fifth, twelfth, twenty-first (1st, 2nd, 3rd, 4th).
+
+Datum mit on: on 3 May (gesprochen: on the third of May), amerikanisch on May 3. Jahre paarweise: 1998 = nineteen ninety-eight, 2025 = twenty twenty-five.
+
+Uhrzeit: What time is it? – It's …
+• volle Stunde: seven o'clock
+• past = nach, to = vor: ten past seven, quarter past seven, half past seven (7:30), quarter to eight
+• einfach mit Zahlen: seven thirty; a.m. (vormittags), p.m. (nachmittags/abends); Präposition at: at half past seven
+
+Typischer Fehler:
+• seven and half → half past seven / seven thirty.
+• two hundreds people → two hundred people.
+• in 3 May → on 3 May. in 8 o'clock → at 8 o'clock.
+
+Hinweis: Vorsicht, deutsches „halb acht“ ist 7:30 = half past seven. Im britischen Alltag bedeutet half eight dagegen 8:30! o'clock nur bei vollen Stunden.
+--- table
+time | way 1 | way 2
+7:00 | seven o'clock | seven
+7:10 | ten *past* seven | seven ten
+7:15 | quarter *past* seven | seven fifteen
+7:30 | half *past* seven | seven thirty
+7:45 | quarter *to* eight | seven forty-five
+7:50 | ten *to* eight | seven fifty
+--- examples
+It's *half past seven*. | ساعت هفت و نیم است. | Es ist halb acht.
+The film starts *at quarter to nine*. | فیلم ساعت یک ربع به نه شروع می‌شود. | Der Film beginnt um Viertel vor neun.
+My birthday is *on 3 May*. | تولد من سوم ماه مه است. | Mein Geburtstag ist am 3. Mai.
+*What time* is it? – It's *ten o'clock*. | ساعت چند است؟ – ساعت ده است. | Wie spät ist es? – Es ist zehn Uhr.
+We live on the *fifth* floor. | ما در طبقه‌ی پنجم زندگی می‌کنیم. | Wir wohnen im fünften Stock.
+There are *two hundred* students in our school. | مدرسه‌ی ما دویست دانش‌آموز دارد. | Unsere Schule hat zweihundert Schüler.
+She was born *in 1998*. | او در سال ۱۹۹۸ به دنیا آمد. | Sie ist 1998 geboren.
+The shop closes *at 8 p.m.* | مغازه ساعت ۸ شب بسته می‌شود. | Der Laden schließt um 20 Uhr.
+I get up *at twenty past six*. | ساعت شش و بیست دقیقه بیدار می‌شوم. | Ich stehe um zwanzig nach sechs auf.
+Today is *the first of June*. | امروز اول ژوئن است. | Heute ist der erste Juni.
 
 === en-countable
 level: A1
@@ -384,8 +1353,8 @@ cat: nouns
 title.fa: اسم‌های قابل‌شمارش و غیرقابل‌شمارش: some، any، much، many
 title.en: Countable and uncountable nouns: some, any, much, many
 title.de: Zählbare und unzählbare Nomen: some, any, much, many
-keys: countable, uncountable, قابل شمارش, some, any, much, many, a lot of, a few, a little, how much, how many, zählbar
-words: some, any, much, many, few, little, lot
+keys: countable, uncountable, قابل شمارش, some, any, much, many, a lot of, a few, a little, how much, how many, zählbar, a piece of, a cup of, information, advice
+words: some, any, much, many, few, little, lot, piece, information, advice, furniture
 see: en-articles, en-there-is, en-plural
 --- fa
 • قابل‌شمارش: می‌شود شمرد و جمع دارد: an apple، two apples.
@@ -396,18 +1365,66 @@ see: en-articles, en-there-is, en-plural
 • many (قابل‌شمارش) / much (غیرقابل‌شمارش)، بیشتر در منفی و سؤال: How many people? How much time?
 • a lot of برای هر دو، بیشتر در جمله‌ی مثبت.
 • a few (چند تا، قابل‌شمارش) / a little (کمی، غیرقابل‌شمارش).
+
+اسم غیرقابل‌شمارش فعل مفرد می‌گیرد: The information is useful. Your hair is beautiful.
+
+برای شمردن چیزهای غیرقابل‌شمارش از یک ظرف یا واحد استفاده می‌کنیم: a cup of tea، a glass of water، a bottle of milk، a piece of cake، a loaf of bread، a kilo of rice.
+
+• some در تعارف و درخواست، حتی در سؤال: Would you like some tea? Can I have some water?
+• no = not any: I have no time. = I don't have any time.
+• How much …? برای قیمت هم هست: How much is this?
+
+اشتباه رایج:
+• جمع یا a برای اسم غیرقابل‌شمارش، چون در فارسی «اطلاعات» و «توصیه‌ها» جمع‌اند: an information → some information. advices → advice.
+• much با اسم قابل‌شمارش یا many با غیرقابل‌شمارش: much people → many people. many money → a lot of money.
+• a bread، مثل «یک نان» در فارسی: a bread → some bread / a loaf of bread.
+
+نکته: بعضی اسم‌ها هر دو حالت را دارند و معنایشان کمی فرق می‌کند: coffee (قهوه به‌طور کلی) و a coffee (یک فنجان قهوه)، chicken (گوشت مرغ) و a chicken (یک مرغ).
 --- en
 Countable nouns can be counted (an apple, two apples). Uncountable nouns have no plural and no a: water, money, information, advice, furniture, bread.
 
 Quantity words: some (positive) / any (negative, questions); many (countable) / much (uncountable), mostly in negatives and questions; a lot of for both; a few (countable) / a little (uncountable).
+
+Uncountable nouns take a singular verb: The information is useful. Your hair is beautiful.
+
+To count uncountable things, use a container or unit: a cup of tea, a glass of water, a bottle of milk, a piece of cake, a loaf of bread, a kilo of rice.
+
+• some in offers and requests, even in questions: Would you like some tea? Can I have some water?
+• no = not any: I have no time. = I don't have any time.
+• How much …? also asks about price: How much is this?
+
+Common mistake:
+• a plural or a with uncountable nouns: an information → some information. advices → advice.
+• much with countable or many with uncountable nouns: much people → many people. many money → a lot of money.
+• a bread, from Persian «یک نان»: a bread → some bread / a loaf of bread.
+
+Note: some nouns can be both, with a small change in meaning: coffee (in general) and a coffee (a cup of coffee), chicken (meat) and a chicken (the animal).
 --- de
 Unzählbare Nomen (information, advice, money) haben keinen Plural und kein a. some/any, many (zählbar)/much (unzählbar), a lot of, a few/a little.
+
+Unzählbare Nomen haben ein Verb im Singular: The information is useful. Your hair is beautiful. Zum Zählen nimmt man eine Einheit: a cup of tea, a glass of water, a piece of cake, a loaf of bread.
+
+• some auch in Angeboten und Bitten: Would you like some tea?
+• no = not any: I have no time.
+• How much is this? fragt nach dem Preis.
+
+Typischer Fehler:
+• Plural oder a bei unzählbaren Nomen: an information → some information. advices → advice.
+• much/many verwechselt: much people → many people. many money → a lot of money.
+• a bread → some bread / a loaf of bread.
+
+Hinweis: Anders als im Deutschen sind information, advice und furniture unzählbar (Informationen, Ratschläge, Möbel). Manche Nomen sind beides: coffee (Kaffee allgemein) und a coffee (eine Tasse Kaffee).
 --- examples
 Could I have *some* water, please? | می‌شود لطفاً کمی آب بدهید؟ | Könnte ich bitte etwas Wasser haben?
 We don't have *any* bread. | نان نداریم. | Wir haben kein Brot.
 How *much* money do you need? | چقدر پول لازم داری؟ | Wie viel Geld brauchst du?
 I have *a few* friends in Berlin. | چند تا دوست در برلین دارم. | Ich habe ein paar Freunde in Berlin.
 Can you give me *some* advice? | می‌توانی راهنمایی‌ام کنی؟ | Kannst du mir einen Rat geben?
+Would you like *some* tea? | چای میل دارید؟ | Möchten Sie etwas Tee?
+I need *some* information about the course. | درباره‌ی دوره کمی اطلاعات لازم دارم. | Ich brauche ein paar Informationen über den Kurs.
+There are *a lot of* cars in the street. | در خیابان ماشین زیادی هست. | Auf der Straße sind viele Autos.
+I bought *a bottle of* water and *two pieces of* cake. | یک بطری آب و دو تکه کیک خریدم. | Ich habe eine Flasche Wasser und zwei Stück Kuchen gekauft.
+There's only *a little* milk left. | فقط کمی شیر مانده. | Es ist nur noch ein bisschen Milch da.
 
 === en-this-that
 level: A1
@@ -415,7 +1432,7 @@ cat: pronouns
 title.fa: this، that، these، those (این، آن)
 title.en: this, that, these, those
 title.de: this, that, these, those
-keys: this, that, these, those, این, آن, اینها, آنها, dieser, jener
+keys: this, that, these, those, این, آن, اینها, آنها, dieser, jener, this one, that one, این یکی
 words: this, that, these, those
 see: en-articles
 --- fa
@@ -423,13 +1440,142 @@ see: en-articles
 • that (آن، دور، مفرد) / those (آن‌ها، دور، جمع)
 
 می‌توانند قبل از اسم بیایند (this book) یا به‌تنهایی (Is this yours?). در تلفن: Hello, this is Sara. برای چیزی که همین الان گفته شده هم that به کار می‌رود: That's a good idea!
+
+در فارسی «این» برای مفرد و جمع یکی است («این کتاب»، «این کتاب‌ها»)، ولی در انگلیسی باید با اسم جور باشد: this book، these books. فعل هم جور می‌شود: This is … / These are …
+
+• برای معرفی آدم‌ها: This is my friend Ali.
+• با زمان: this morning، this week (زمان حال یا نزدیک)، that day (زمانی در گذشته)
+• برای تکرار نکردن اسم: this one / that one: I don't like this shirt. I like that one.
+
+در جواب سؤال با this/that معمولاً it یا they می‌آید: Is this your bag? – Yes, it is. Are these your keys? – Yes, they are.
+
+اشتباه رایج:
+• this با اسم جمع، مثل «این کتاب‌ها» در فارسی: this books → these books. that shoes → those shoes.
+• فعل مفرد با these/those: These is my children → These are my children.
+• جواب با this: Is this your car? – Yes, this is → Yes, it is.
+
+نکته: that در گفتار برای جواب دادن به حرف دیگران خیلی رایج است: That's right. That's great. That's OK.
 --- en
 this / these = near (singular / plural); that / those = far (singular / plural). Use them before a noun or alone. On the phone: This is Sara. That also refers to something just said: That's a good idea!
+
+Persian uses one word «این» for singular and plural, but in English it must match the noun: this book, these books. The verb matches too: This is … / These are …
+
+• to introduce people: This is my friend Ali.
+• with time: this morning, this week (now or soon), that day (in the past)
+• to avoid repeating a noun: this one / that one: I don't like this shirt. I like that one.
+
+In answers we usually use it or they: Is this your bag? – Yes, it is. Are these your keys? – Yes, they are.
+
+Common mistake:
+• this with a plural noun: this books → these books. that shoes → those shoes.
+• a singular verb with these/those: These is my children → These are my children.
+• answering with this: Is this your car? – Yes, this is → Yes, it is.
+
+Note: that is very common in replies: That's right. That's great. That's OK.
 --- de
 this/these = nah, that/those = fern; Singular/Plural. Auch allein möglich: That's a good idea!
+
+this/that muss zum Nomen passen: this book, these books; ebenso das Verb: These are my children. Vorstellen: This is my friend Ali. Mit Zeit: this morning, this week. Statt das Nomen zu wiederholen: this one / that one.
+
+In der Antwort steht it oder they: Is this your bag? – Yes, it is.
+
+Typischer Fehler: Im Persischen gibt es für „dieser“ und „diese (Plural)“ nur ein Wort, daher:
+• this books → these books. that shoes → those shoes.
+• These is my children → These are my children.
+• Is this your car? – Yes, this is → Yes, it is.
+
+Hinweis: Im Deutschen sagt man oft einfach „das“ (Das sind meine Kinder); im Englischen muss man these oder those wählen.
 --- examples
 *This* coffee is very hot. | این قهوه خیلی داغ است. | Dieser Kaffee ist sehr heiß.
 Are *these* your glasses? | این‌ها عینک توست؟ | Ist das deine Brille?
 Who is *that* man? | آن مرد کیست؟ | Wer ist der Mann da?
 *Those* shoes are expensive. | آن کفش‌ها گران‌اند. | Die Schuhe da sind teuer.
 *That's* a great idea! | فکر خیلی خوبی است! | Das ist eine tolle Idee!
+*This* is my friend Maryam. | این دوستم مریم است. | Das ist meine Freundin Maryam.
+I'm very busy *this* week. | این هفته خیلی سرم شلوغ است. | Ich habe diese Woche viel zu tun.
+Which shirt do you want, *this one* or *that one*? | کدام پیراهن را می‌خواهی، این یکی یا آن یکی؟ | Welches Hemd möchtest du, dieses oder das da?
+*These* are my children. | این‌ها بچه‌های من هستند. | Das sind meine Kinder.
+Who lives in *that* house? | چه کسی در آن خانه زندگی می‌کند؟ | Wer wohnt in dem Haus da?
+
+=== en-adjectives-position
+level: A1
+cat: adjectives
+title.fa: جای صفت در انگلیسی و بدون جمع: a big house، big houses
+title.en: Adjectives: position and no plural (a big house, big houses)
+title.de: Adjektive: Stellung und kein Plural (a big house, big houses)
+keys: adjective, صفت, position, order, before noun, جای صفت, صفت و موصوف, very, too, one, Adjektiv, Stellung
+words: very, too, one, big, small, new, old, good, bad
+see: en-be, en-articles, en-plural, en-comparatives
+--- fa
+در فارسی صفت بعد از اسم می‌آید و با کسره به آن وصل می‌شود: «خانه‌ی بزرگ». در انگلیسی صفت قبل از اسم می‌آید و چیزی بینشان نیست: a big house، a new car، an old man.
+
+صفت در انگلیسی هیچ‌وقت جمع نمی‌شود و برای مرد و زن یکی است: a big house → big houses، a tall man، a tall woman.
+
+صفت دو جا می‌آید:
+• قبل از اسم: a beautiful city
+• بعد از be و فعل‌هایی مثل look، feel، seem: The city is beautiful. You look tired.
+
+• قیدهای شدت قبل از صفت می‌آیند: very، really، quite، too: a very good film، It's too hot.
+• a یا an را صدای صفت تعیین می‌کند، نه اسم: an apple، ولی a big apple؛ a car، ولی an old car.
+• صفت تنها جای اسم نمی‌نشیند؛ برای تکرار نکردن اسم one یا ones می‌آید: I don't want the red one. I like the small ones.
+
+وقتی دو صفت داریم، معمولاً نظر (nice، beautiful) اول، بعد اندازه و سن، بعد رنگ: a lovely little dog، a big black bag، a nice old house.
+
+اشتباه رایج:
+• ترتیب فارسی: a house big → a big house. the car red → the red car.
+• جمع بستن صفت: bigs houses → big houses. differents people → different people.
+• جا انداختن be بین اسم و صفت: The weather nice → The weather is nice.
+
+نکته: بعضی صفت‌ها فقط بعد از فعل می‌آیند، مثل afraid و alone: The child is afraid (نه an afraid child). too یعنی «بیش از حد»، نه «خیلی»: It's too expensive (نمی‌خرم).
+--- en
+In Persian the adjective comes after the noun and is linked with the ezafe. In English it comes before the noun, with nothing in between: a big house, a new car, an old man.
+
+English adjectives never take a plural ending and are the same for men and women: a big house → big houses, a tall man, a tall woman.
+
+Adjectives go in two places:
+• before a noun: a beautiful city
+• after be and verbs like look, feel, seem: The city is beautiful. You look tired.
+
+• words like very, really, quite and too go before the adjective: a very good film, It's too hot.
+• a or an depends on the sound of the adjective, not the noun: an apple, but a big apple; a car, but an old car.
+• an adjective does not replace a noun on its own; use one or ones: I don't want the red one. I like the small ones.
+
+With two adjectives, opinion (nice, beautiful) usually comes first, then size and age, then colour: a lovely little dog, a big black bag, a nice old house.
+
+Common mistake:
+• Persian order: a house big → a big house. the car red → the red car.
+• a plural adjective: bigs houses → big houses. differents people → different people.
+• no be between noun and adjective: The weather nice → The weather is nice.
+
+Note: some adjectives only go after a verb, like afraid and alone: The child is afraid (not an afraid child). too means "more than is good", not "very": It's too expensive (so I won't buy it).
+--- de
+Das Adjektiv steht vor dem Nomen: a big house, a new car. Es hat keine Endungen: kein Plural, kein Geschlecht, kein Kasus: a big house → big houses, the big houses, in a big house. Das ist einfacher als im Deutschen (ein großes Haus, große Häuser).
+
+Zwei Stellungen: vor dem Nomen (a beautiful city) oder nach be, look, feel (The city is beautiful. You look tired).
+
+• very, really, quite, too stehen vor dem Adjektiv: a very good film.
+• a/an richtet sich nach dem Adjektiv: an old car, a big apple.
+• Statt das Nomen zu wiederholen: one/ones: I don't want the red one.
+
+Typischer Fehler: Im Persischen steht das Adjektiv nach dem Nomen, deshalb:
+• a house big → a big house.
+• bigs houses → big houses. differents people → different people.
+• The weather nice → The weather is nice.
+
+Hinweis: Reihenfolge bei zwei Adjektiven: Meinung, dann Größe und Alter, dann Farbe: a lovely little dog, a big black bag. too = zu (It's too expensive), nicht „sehr“.
+--- table
+ | singular | plural
+before a noun | a *big* house | *big* houses
+after be | The house *is big*. | The houses *are big*.
+with very | a *very old* car | *very old* cars
+--- examples
+They live in *a big house*. | آن‌ها در یک خانه‌ی بزرگ زندگی می‌کنند. | Sie wohnen in einem großen Haus.
+There are *big houses* on this street. | در این خیابان خانه‌های بزرگ هست. | In dieser Straße gibt es große Häuser.
+This soup *is very hot*. | این سوپ خیلی داغ است. | Diese Suppe ist sehr heiß.
+She has *beautiful* eyes. | چشم‌های زیبایی دارد. | Sie hat schöne Augen.
+I need *a new phone*. | یک گوشی نو لازم دارم. | Ich brauche ein neues Handy.
+My grandparents are *old* but very *active*. | پدربزرگ و مادربزرگم پیرند ولی خیلی فعال‌اند. | Meine Großeltern sind alt, aber sehr aktiv.
+We stayed in *an old* hotel near the sea. | در یک هتل قدیمی نزدیک دریا ماندیم. | Wir haben in einem alten Hotel am Meer übernachtet.
+You *look tired*. | خسته به نظر می‌رسی. | Du siehst müde aus.
+I don't like this shirt. Have you got *a blue one*? | این پیراهن را دوست ندارم. آبی‌اش را دارید؟ | Dieses Hemd gefällt mir nicht. Haben Sie ein blaues?
+These are *very good* questions. | این‌ها سؤال‌های خیلی خوبی هستند. | Das sind sehr gute Fragen.

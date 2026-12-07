@@ -6,9 +6,9 @@ cat: tenses
 title.fa: گذشته‌ی نقلی (Perfekt): habe gemacht، bin gegangen
 title.en: The Perfekt (spoken past): habe gemacht, bin gegangen
 title.de: Das Perfekt
-keys: Perfekt, past, گذشته, ماضی, Partizip II, gemacht, gegangen, haben oder sein, ge-
+keys: Perfekt, past, گذشته, ماضی, Partizip II, gemacht, gegangen, haben oder sein, ge-, gewesen, geblieben, Hilfsverb, فعل کمکی, have done
 tags: de-verb
-see: de-praeteritum, de-separable-verbs, de-insep-verbs, de-word-order-v2
+see: de-praeteritum, de-separable-verbs, de-insep-verbs, de-word-order-v2, de-praeteritum-basic
 --- fa
 در آلمانیِ گفتاری، برای گذشته تقریباً همیشه Perfekt به کار می‌رود. ساختارش این است: haben یا sein (صرف‌شده، جایگاه دوم) + اسم مفعول (Partizip II، آخر جمله): Ich habe Pizza gegessen.
 
@@ -19,6 +19,26 @@ see: de-praeteritum, de-separable-verbs, de-insep-verbs, de-word-order-v2
 • فعل‌هایی که پیشوند جدانشدنی دارند (be-، ver-، er- …) و فعل‌های ‎-ieren‎ اصلاً ge نمی‌گیرند: bezahlt، verstanden، studiert
 
 haben یا sein؟ بیشتر فعل‌ها با haben می‌آیند. فعل‌هایی که حرکت از جایی به جایی (gehen، fahren، fliegen، kommen) یا تغییر حالت (aufstehen، einschlafen، sterben، werden) را نشان می‌دهند، و همچنین sein و bleiben، با sein می‌آیند.
+
+ترجمه: Perfekt آلمانی هم «خوردم» را می‌رساند و هم «خورده‌ام». پس برای کار تمام‌شده در گذشته، حتی با زمان مشخص (gestern، letzte Woche)، از Perfekt استفاده کن.
+
+چند فعل بی‌قاعده‌ی پرکاربرد را با فعل کمکی‌شان حفظ کن:
+
+• با haben: essen → gegessen، trinken → getrunken، schreiben → geschrieben، lesen → gelesen، finden → gefunden، nehmen → genommen
+
+• با sein: kommen → gekommen، fliegen → geflogen، bleiben → geblieben، sein → gewesen، werden → geworden، passieren → passiert
+
+• فعل‌های مختلط: ریشه عوض می‌شود ولی پسوند ‎-t‎ است: bringen → gebracht، denken → gedacht، wissen → gewusst، kennen → gekannt
+
+در جمله‌ی وابسته، فعل کمکی بعد از Partizip II آخرِ جمله می‌آید: …, weil ich lange gearbeitet habe.
+
+اشتباه رایج: در فارسی فعل آخر جمله است، پس فارسی‌زبان‌ها هر دو بخش فعل را کنار هم آخر جمله می‌گذارند. در جمله‌ی اصلی فقط Partizip II آخر می‌رود و haben یا sein در جایگاه دوم می‌ماند: Ich gestern gearbeitet habe → Ich habe gestern gearbeitet.
+
+اشتباه رایج: haben به جای sein برای فعل‌های حرکت، چون در انگلیسی همیشه have است: Ich habe nach Berlin gefahren → Ich bin nach Berlin gefahren.
+
+اشتباه رایج: ge اضافه کردن به فعل‌های ‎-ieren‎ یا فعل‌های با پیشوند جدانشدنی: Ich habe Medizin gestudiert → Ich habe Medizin studiert.
+
+نکته: fahren وقتی مفعول مستقیم دارد (راندنِ چیزی) با haben می‌آید: Ich habe das Auto in die Garage gefahren. در جنوب آلمان، اتریش و سوئیس stehen، sitzen و liegen را با sein هم می‌گویند (Ich bin gestanden)، ولی در آلمان معمولاً با haben است.
 --- en
 In spoken German the past is almost always the Perfekt: haben or sein (conjugated, position 2) + past participle (Partizip II, at the end): Ich habe Pizza gegessen.
 
@@ -31,10 +51,48 @@ Forming the participle:
 haben or sein? Most verbs use haben. Verbs of movement from A to B (gehen, fahren, fliegen, kommen), verbs of change of state (aufstehen, einschlafen, sterben, werden), and sein and bleiben use sein.
 
 The German Perfekt translates both "I ate" and "I have eaten".
+
+Choosing between Perfekt and Präteritum: for a finished action in the past, even with a time word (gestern, letzte Woche), spoken German uses the Perfekt.
+
+Learn common irregular verbs together with their auxiliary:
+
+• with haben: essen → gegessen, trinken → getrunken, schreiben → geschrieben, lesen → gelesen, finden → gefunden, nehmen → genommen
+
+• with sein: kommen → gekommen, fliegen → geflogen, bleiben → geblieben, sein → gewesen, werden → geworden, passieren → passiert
+
+• mixed verbs: the stem changes but the ending is -t: bringen → gebracht, denken → gedacht, wissen → gewusst, kennen → gekannt
+
+In a subordinate clause the auxiliary comes last, after the participle: …, weil ich lange gearbeitet habe.
+
+Common mistake: Persian puts the verb at the end, so learners put both verb parts together at the end. In a main clause only the participle goes to the end; haben or sein stays in position 2: Ich gestern gearbeitet habe → Ich habe gestern gearbeitet.
+
+Common mistake: haben instead of sein with verbs of movement, because English always uses "have": Ich habe nach Berlin gefahren → Ich bin nach Berlin gefahren.
+
+Common mistake: adding ge- to verbs in -ieren or with an inseparable prefix: Ich habe Medizin gestudiert → Ich habe Medizin studiert.
+
+Note: fahren with a direct object (driving something) takes haben: Ich habe das Auto in die Garage gefahren. In southern Germany, Austria and Switzerland stehen, sitzen and liegen take sein (Ich bin gestanden); in Germany haben is more usual.
 --- de
 Perfekt = haben/sein (Position 2) + Partizip II (Satzende). Regelmäßig: ge…t (gemacht), unregelmäßig: ge…en (gegangen). Trennbare Verben: eingekauft. Keine ge- bei be-, ver-, er-, ent-, zer-, ge-, emp-, miss- und bei -ieren.
 
 Mit sein: Bewegung von A nach B, Zustandsänderung, sein, bleiben, passieren. Alle anderen mit haben.
+
+Das Perfekt übersetzt sowohl "I ate" als auch "I have eaten". Für abgeschlossene Handlungen in der Vergangenheit benutzt man es mündlich auch mit Zeitangaben wie gestern oder letzte Woche.
+
+Wichtige unregelmäßige Verben mit Hilfsverb:
+
+• mit haben: gegessen, getrunken, geschrieben, gelesen, gefunden, genommen
+
+• mit sein: gekommen, geflogen, geblieben, gewesen, geworden, passiert
+
+• Mischverben (Vokalwechsel + -t): gebracht, gedacht, gewusst, gekannt
+
+Im Nebensatz steht das Hilfsverb ganz am Ende: …, weil ich lange gearbeitet habe.
+
+Typischer Fehler: Beide Verbteile stehen am Satzende, wie im Persischen. Im Hauptsatz steht das Hilfsverb auf Position 2: Ich gestern gearbeitet habe → Ich habe gestern gearbeitet.
+
+Typischer Fehler: haben statt sein bei Bewegungsverben (Englisch: immer "have"): Ich habe nach Berlin gefahren → Ich bin nach Berlin gefahren. Ebenso falsch: gestudiert → studiert.
+
+Hinweis: fahren mit Akkusativobjekt bildet das Perfekt mit haben: Ich habe das Auto in die Garage gefahren. In Süddeutschland, Österreich und der Schweiz bilden stehen, sitzen und liegen das Perfekt mit sein.
 --- table
 Infinitiv | Hilfsverb | Partizip II
 machen | haben | gemacht
@@ -51,6 +109,11 @@ Wir *sind* nach Hamburg *gefahren*. | به هامبورگ رفتیم. | We went 
 *Hast* du schon *gegessen*? | غذا خورده‌ای؟ | Have you eaten yet?
 Er *ist* um sechs Uhr *aufgestanden*. | ساعت شش بیدار شد. | He got up at six.
 Ich *habe* das nicht *verstanden*. | این را نفهمیدم. | I didn't understand that.
+Wir *haben* am Wochenende einen Film *gesehen*. | آخر هفته یک فیلم دیدیم. | We watched a film at the weekend.
+Sie *ist* letztes Jahr nach Deutschland *gekommen*. | او پارسال به آلمان آمد. | She came to Germany last year.
+*Hast* du die Rechnung schon *bezahlt*? | صورتحساب را پرداخت کرده‌ای؟ | Have you paid the bill yet?
+Ich *bin* gestern zu Hause *geblieben*. | دیروز خانه ماندم. | I stayed at home yesterday.
+Wir *haben* im Supermarkt *eingekauft*. | از سوپرمارکت خرید کردیم. | We did the shopping at the supermarket.
 
 === de-praeteritum-basic
 level: A2
@@ -58,8 +121,8 @@ cat: tenses
 title.fa: گذشته‌ی ساده‌ی sein، haben و فعل‌های مُدال: war، hatte، konnte
 title.en: Simple past of sein, haben and modals: war, hatte, konnte
 title.de: Präteritum von sein, haben und Modalverben
-keys: Präteritum, war, hatte, konnte, musste, wollte, simple past, گذشته ساده, was, had
-words: war, warst, waren, wart, hatte, hattest, hatten, konnte, musste, wollte, durfte, sollte
+keys: Präteritum, war, hatte, konnte, musste, wollte, simple past, گذشته ساده, was, had, mochte, wusste, es gab, gab, Vergangenheit
+words: war, warst, waren, wart, hatte, hattest, hatten, konnte, musste, wollte, durfte, sollte, mochte, wusste, gab
 see: de-perfekt, de-praeteritum, de-modal-verbs
 --- fa
 حتی در گفتار، برای sein، haben و فعل‌های مُدال معمولاً گذشته‌ی ساده (Präteritum) را به کار می‌برند، نه Perfekt. یعنی می‌گویند Ich war krank، نه Ich bin krank gewesen.
@@ -68,6 +131,18 @@ see: de-perfekt, de-praeteritum, de-modal-verbs
 • مُدال‌ها: ریشه بدون اوملاوت + te: können → konnte، müssen → musste، dürfen → durfte، wollen → wollte، sollen → sollte
 
 برای ich و er/sie/es شکل یکسان است و پسوندی ندارد: ich war، er war.
+
+• mögen کمی فرق دارد: mögen → mochte. wissen هم در گفتار معمولاً Präteritum است: wusste. و es gibt در گذشته می‌شود es gab.
+
+در گفتار معمولاً هر دو زمان را کنار هم می‌شنوی: war، hatte و مُدال‌ها در Präteritum، بیشتر فعل‌های دیگر در Perfekt: Ich war gestern im Kino und habe einen Film gesehen.
+
+جمله با مُدال در گذشته: مُدال صرف‌شده در جایگاه دوم و مصدر در آخر جمله: Ich musste gestern lange arbeiten.
+
+اشتباه رایج: اوملاوتِ زمان حال را نگه می‌دارند: Ich könnte nicht kommen → Ich konnte nicht kommen. شکل با اوملاوت (könnte) یعنی «می‌توانستم / ممکن بود» مؤدبانه (Konjunktiv II)، نه گذشته.
+
+اشتباه رایج: به du، wir و sie پسوند نمی‌دهند، چون فقط ich war را حفظ کرده‌اند: Du war krank → Du warst krank. Wir war zu Hause → Wir waren zu Hause.
+
+نکته: «بودم» و «داشتم» فارسی گاهی معنای استمراری دارند (داشتم کار می‌کردم). این را در آلمانی با war یا hatte نمی‌سازند، بلکه با گذشته‌ی معمولیِ خود فعل، اغلب همراه gerade: Ich habe gerade gearbeitet, als du angerufen hast.
 --- en
 Even in speech, sein, haben and the modal verbs usually use the simple past (Präteritum), not the Perfekt: Ich war krank rather than Ich bin krank gewesen.
 
@@ -75,8 +150,30 @@ Even in speech, sein, haben and the modal verbs usually use the simple past (Pr�
 • modals: stem without umlaut + te: können → konnte, müssen → musste, dürfen → durfte, wollen → wollte, sollen → sollte
 
 ich and er/sie/es have the same form with no ending: ich war, er war.
+
+• mögen is a little different: mögen → mochte. wissen is also usually Präteritum in speech: wusste. And es gibt becomes es gab.
+
+In speech you usually hear both tenses together: war, hatte and modals in the Präteritum, most other verbs in the Perfekt: Ich war gestern im Kino und habe einen Film gesehen.
+
+With a modal in the past: the conjugated modal in position 2, the infinitive at the end: Ich musste gestern lange arbeiten.
+
+Common mistake: keeping the umlaut: Ich könnte nicht kommen → Ich konnte nicht kommen. The form with umlaut (könnte) is the polite Konjunktiv II ("could / might"), not the past.
+
+Common mistake: forgetting the endings for du, wir and sie, because only "ich war" was learned: Du war krank → Du warst krank. Wir war zu Hause → Wir waren zu Hause.
+
+Note: English "I was working" is not war + verb in German. Use the normal past of the verb, often with gerade: Ich habe gerade gearbeitet, als du angerufen hast.
 --- de
 Bei sein, haben und den Modalverben benutzt man auch mündlich meist das Präteritum: war, hatte, konnte, musste, durfte, wollte, sollte. 1. und 3. Person Singular sind gleich.
+
+mögen → mochte, wissen → wusste, es gibt → es gab. Im Gespräch mischt man: war, hatte und Modalverben im Präteritum, die meisten anderen Verben im Perfekt: Ich war gestern im Kino und habe einen Film gesehen.
+
+Modalverb in der Vergangenheit: Modalverb auf Position 2, Infinitiv am Ende: Ich musste gestern lange arbeiten.
+
+Typischer Fehler: Umlaut im Präteritum: Ich könnte nicht kommen → Ich konnte nicht kommen. könnte ist Konjunktiv II (höflich), nicht Vergangenheit.
+
+Typischer Fehler: fehlende Endungen: Du war krank → Du warst krank. Wir war zu Hause → Wir waren zu Hause.
+
+Hinweis: Eine Verlaufsform wie "I was working" gibt es nicht. Man sagt: Ich habe gerade gearbeitet, als du angerufen hast.
 --- table
 Person | sein | haben | können | müssen
 ich | war | hatte | konnte | musste
@@ -91,6 +188,11 @@ Wir *hatten* keine Zeit. | وقت نداشتیم. | We had no time.
 Ich *konnte* nicht schlafen. | نمی‌توانستم بخوابم. | I couldn't sleep.
 Er *musste* lange warten. | مجبور شد مدت زیادی صبر کند. | He had to wait a long time.
 Wo *warst* du am Wochenende? | آخر هفته کجا بودی؟ | Where were you at the weekend?
+*Hattest* du gestern Zeit? | دیروز وقت داشتی؟ | Did you have time yesterday?
+Als Kind *wollte* ich Arzt werden. | بچه که بودم می‌خواستم دکتر شوم. | As a child I wanted to become a doctor.
+Wir *durften* im Büro nicht rauchen. | اجازه نداشتیم در دفتر سیگار بکشیم. | We weren't allowed to smoke in the office.
+Das Essen *war* sehr lecker. | غذا خیلی خوشمزه بود. | The food was very tasty.
+Gestern *gab* es keinen Bus. | دیروز اتوبوس نبود. | There was no bus yesterday.
 
 === de-dative
 level: A2
@@ -98,9 +200,9 @@ cat: cases
 title.fa: حالت Dativ (مفعول غیرمستقیم)
 title.en: The dative case
 title.de: Der Dativ
-keys: Dativ, dative, مفعول غیرمستقیم, به کسی, dem, der, einem, einer, den -n, wem
-words: dem, einem, einer, meinem, meiner, ihm, ihr, ihnen
-see: de-nominative-accusative, de-prep-dative, de-dative-verbs, de-pronouns-cases
+keys: Dativ, dative, مفعول غیرمستقیم, به کسی, dem, der, einem, einer, den -n, wem, Dativ Plural, meinem, meiner, keinem, indirektes Objekt
+words: dem, einem, einer, meinem, meiner, ihm, ihr, ihnen, keinem, meinen
+see: de-nominative-accusative, de-prep-dative, de-dative-verbs, de-pronouns-cases, de-object-order, de-n-declension
 --- fa
 Dativ معمولاً برای «به کسی» است: کسی که چیزی را دریافت می‌کند. سؤالش Wem? (به چه کسی؟) است: Ich gebe dem Kind einen Apfel (سیب را به بچه می‌دهم).
 
@@ -112,6 +214,26 @@ Dativ معمولاً برای «به کسی» است: کسی که چیزی را 
 Dativ بعد از بعضی حرف اضافه‌ها (mit، bei، von، zu، aus، nach …) و بعضی فعل‌ها (helfen، danken، gefallen …) هم همیشه می‌آید.
 
 ترتیب دو مفعول: اگر هر دو اسم‌اند، اول Dativ بعد Akkusativ: Ich gebe dem Mann das Buch. اگر Akkusativ ضمیر باشد، اول می‌آید: Ich gebe es dem Mann.
+
+Dativ کجا می‌آید؟ چهار جای اصلی:
+
+• مفعول غیرمستقیم، معمولاً یک آدم: Ich schreibe meiner Oma eine Postkarte.
+
+• بعد از حرف اضافه‌های Dativ: mit dem Auto، bei der Arbeit
+
+• بعد از حرف اضافه‌های دوحالته برای Wo?: im Haus، auf dem Tisch
+
+• بعد از فعل‌های Dativ: Ich helfe dem Kind.
+
+ملکی‌ها و kein مثل ein صرف می‌شوند: meinem Vater، meiner Mutter، keinem Kind، meinen Eltern.
+
+اشتباه رایج: چون در فارسی «به» یک حرف اضافه‌ی جداست، فارسی‌زبان‌ها zu یا an اضافه می‌کنند. در آلمانی خودِ Dativ معنای «به» را دارد: Ich gebe das Buch zu dem Mann → Ich gebe dem Mann das Buch.
+
+اشتباه رایج: فراموش کردن ‎-n‎ در جمع: mit den Kinder → mit den Kindern.
+
+اشتباه رایج: der برای مؤنث در Dativ عجیب به نظر می‌رسد و به جایش die می‌گویند: mit die Frau → mit der Frau.
+
+نکته: اسم‌های مذکر ضعیف (مثل der Junge، der Kollege، der Student) در Dativ هم ‎-n‎ یا ‎-en‎ می‌گیرند: dem Jungen، dem Studenten.
 --- en
 The dative is usually the "to someone" case – the person who receives something. Its question is Wem? (to whom?): Ich gebe dem Kind einen Apfel.
 
@@ -123,8 +245,36 @@ Articles in the dative:
 The dative also always follows certain prepositions (mit, bei, von, zu, aus, nach …) and certain verbs (helfen, danken, gefallen …).
 
 Order of two objects: two nouns → dative before accusative (Ich gebe dem Mann das Buch); an accusative pronoun comes first (Ich gebe es dem Mann).
+
+Where is the dative used? Four main places:
+
+• the indirect object, usually a person: Ich schreibe meiner Oma eine Postkarte.
+
+• after dative prepositions: mit dem Auto, bei der Arbeit
+
+• after two-way prepositions for Wo?: im Haus, auf dem Tisch
+
+• after dative verbs: Ich helfe dem Kind.
+
+Possessives and kein change like ein: meinem Vater, meiner Mutter, keinem Kind, meinen Eltern.
+
+Common mistake: Persian (and English) use a separate word for "to", so learners add zu or an. In German the dative itself means "to": Ich gebe das Buch zu dem Mann → Ich gebe dem Mann das Buch.
+
+Common mistake: forgetting the plural -n: mit den Kinder → mit den Kindern.
+
+Common mistake: der for a feminine noun looks strange, so learners say die: mit die Frau → mit der Frau.
+
+Note: weak masculine nouns (der Junge, der Kollege, der Student) add -n or -en in the dative too: dem Jungen, dem Studenten.
 --- de
 Dativ: indirektes Objekt (Frage: Wem?). Artikel: dem/einem (m, n), der/einer (f), den + -n (Plural). Der Dativ steht auch nach Dativpräpositionen und Dativverben.
+
+Der Dativ steht: beim indirekten Objekt (meist eine Person), nach Dativpräpositionen (mit dem Auto), nach Wechselpräpositionen auf die Frage Wo? (im Haus) und nach Dativverben (Ich helfe dem Kind). Possessivartikel und kein: meinem, meiner, keinem, meinen.
+
+Typischer Fehler: eine zusätzliche Präposition für "zu/an": Ich gebe das Buch zu dem Mann → Ich gebe dem Mann das Buch.
+
+Typischer Fehler: kein -n im Dativ Plural: mit den Kinder → mit den Kindern. Oder die statt der im Femininum: mit die Frau → mit der Frau.
+
+Hinweis: Schwache Maskulina bekommen auch im Dativ -n/-en: dem Jungen, dem Studenten.
 --- table
  | maskulin | feminin | neutral | Plural
 Nominativ | der / ein | die / eine | das / ein | die
@@ -136,6 +286,11 @@ Er hilft *dem Mann*. | او به آن مرد کمک می‌کند. | He is helpi
 Wir zeigen *den Kindern* den Zoo. | باغ‌وحش را به بچه‌ها نشان می‌دهیم. | We're showing the children the zoo.
 Kannst du *mir* das Salz geben? | می‌توانی نمک را به من بدهی؟ | Can you pass me the salt?
 Ich gebe es *dir* morgen. | فردا آن را به تو می‌دهم. | I'll give it to you tomorrow.
+Ich schreibe *meiner Oma* eine Postkarte. | برای مادربزرگم یک کارت‌پستال می‌نویسم. | I'm writing my grandma a postcard.
+Der Kellner bringt *dem Gast* die Suppe. | گارسون سوپ را برای مهمان می‌آورد. | The waiter brings the guest the soup.
+Wir fahren *mit dem Zug* nach Köln. | با قطار به کلن می‌رویم. | We're going to Cologne by train.
+Ich habe *meinen Eltern* alles erzählt. | همه‌چیز را به پدر و مادرم گفتم. | I told my parents everything.
+Gib *dem Hund* bitte Wasser! | لطفاً به سگ آب بده! | Please give the dog some water!
 
 === de-pronouns-cases
 level: A2
@@ -143,21 +298,61 @@ cat: pronouns
 title.fa: ضمیرهای شخصی در Akkusativ و Dativ: mich، mir، dich، dir …
 title.en: Personal pronouns in accusative and dative: mich, mir …
 title.de: Personalpronomen im Akkusativ und Dativ
-keys: mich, mir, dich, dir, ihn, ihm, uns, euch, ihnen, Pronomen, object pronoun, ضمیر مفعولی, me, him
+keys: mich, mir, dich, dir, ihn, ihm, uns, euch, ihnen, Pronomen, object pronoun, ضمیر مفعولی, me, him, euch, ihr, Ihnen, ضمیر, او, him her, it
 words: mich, mir, dich, dir, ihn, ihm, uns, euch, ihnen
-see: de-nominative-accusative, de-dative, de-reflexive-verbs
+see: de-nominative-accusative, de-dative, de-reflexive-verbs, de-object-order
 --- fa
 ضمیرهای شخصی هم مثل حرف تعریف‌ها در هر حالت شکل خودشان را دارند. Akkusativ برای مفعول مستقیم (Ich sehe dich) و Dativ برای مفعول غیرمستقیم یا بعد از فعل/حرف اضافه‌ی Dativ (Ich helfe dir، mit mir).
 
 مهم‌ترین‌ها: ich → mich / mir، du → dich / dir، er → ihn / ihm، sie → sie / ihr، wir → uns / uns، ihr → euch / euch، sie → sie / ihnen، Sie → Sie / Ihnen.
 
 دقت کن که ihr در Dativ (برای «او، مؤنث») با ihr (شما) و ihr (مال او) هم‌شکل است؛ از جمله معلوم می‌شود.
+
+کدام حالت؟ از فعل یا حرف اضافه معلوم می‌شود:
+
+• Akkusativ: بعد از sehen، lieben، besuchen، anrufen، fragen و بعد از für، ohne، durch
+
+• Dativ: بعد از helfen، danken، gefallen، gehören و بعد از mit، bei، von، zu
+
+برای چیزها هم همین ضمیرها به کار می‌روند، بر اساس جنس دستوری اسم: Der Tisch ist neu. Ich habe ihn gestern gekauft. (ihn = den Tisch)
+
+اشتباه رایج: در فارسی «او» برای مرد و زن یکی است، ولی در آلمانی باید جنس را دید: Ich helfe ihm (به مرد) / Ich helfe ihr (به زن). برای چیزها هم es کافی نیست: Der Kuchen? Ich esse es → Ich esse ihn.
+
+اشتباه رایج: قاطی کردن mir و mich: Kannst du mich helfen? → Kannst du mir helfen?
+
+اشتباه رایج: ضمیر مفعولی را مثل فارسی دیر می‌آورند. در آلمانی ضمیرها زود می‌آیند، معمولاً بلافاصله بعد از فعل یا فاعل: Ich sehe morgen dich → Ich sehe dich morgen.
+
+نکته: Sie و Ihnen (رسمی) همیشه با حرف بزرگ نوشته می‌شوند، حتی وسط جمله: Ich danke Ihnen.
 --- en
 Personal pronouns change with the case, like articles. Accusative for the direct object (Ich sehe dich), dative for the indirect object or after dative verbs/prepositions (Ich helfe dir, mit mir).
 
 Key forms: ich → mich / mir, du → dich / dir, er → ihn / ihm, sie → sie / ihr, wir → uns / uns, ihr → euch / euch, sie → sie / ihnen, Sie → Sie / Ihnen.
+
+Which case? The verb or preposition decides:
+
+• accusative: after sehen, lieben, besuchen, anrufen, fragen and after für, ohne, durch
+
+• dative: after helfen, danken, gefallen, gehören and after mit, bei, von, zu
+
+The same pronouns are used for things, following the noun's grammatical gender: Der Tisch ist neu. Ich habe ihn gestern gekauft. (ihn = den Tisch)
+
+Common mistake: Persian has one word "u" for he and she, so learners mix up ihm and ihr: Ich helfe ihm (the man) / Ich helfe ihr (the woman). And es is not used for every thing: Der Kuchen? Ich esse es → Ich esse ihn.
+
+Common mistake: mixing up mir and mich: Kannst du mich helfen? → Kannst du mir helfen?
+
+Common mistake: putting the object pronoun late, as in Persian or English. In German pronouns come early, right after the verb or subject: Ich sehe morgen dich → Ich sehe dich morgen.
+
+Note: the formal Sie and Ihnen are always written with a capital letter, even in the middle of a sentence: Ich danke Ihnen.
 --- de
 Personalpronomen im Akkusativ: mich, dich, ihn, sie, es, uns, euch, sie, Sie. Im Dativ: mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen.
+
+Der Kasus hängt vom Verb oder von der Präposition ab: Akkusativ nach sehen, besuchen, fragen, für, ohne; Dativ nach helfen, danken, gefallen, mit, bei, von, zu. Für Sachen nimmt man das Pronomen nach dem Genus: Der Tisch? Ich habe ihn gekauft.
+
+Typischer Fehler: Persisch hat nur ein Wort für er und sie, deshalb werden ihm und ihr verwechselt. Auch Sachen sind nicht immer es: Der Kuchen? Ich esse es → Ich esse ihn.
+
+Typischer Fehler: mich statt mir: Kannst du mich helfen? → Kannst du mir helfen? Und Pronomen zu spät: Ich sehe morgen dich → Ich sehe dich morgen.
+
+Hinweis: Die Höflichkeitsform Sie / Ihnen schreibt man immer groß.
 --- table
 Nominativ | Akkusativ | Dativ
 ich | mich | mir
@@ -174,6 +369,192 @@ Kannst du *mir* helfen? | می‌توانی کمکم کنی؟ | Can you help me?
 Ich rufe *ihn* morgen an. | فردا به او زنگ می‌زنم. | I'll call him tomorrow.
 Das Kleid gefällt *ihr*. | لباس را دوست دارد (به نظرش قشنگ است). | She likes the dress.
 Wie geht es *Ihnen*? | حالتان چطور است؟ | How are you? (formal)
+Wir besuchen *euch* am Sonntag. | یکشنبه به دیدنتان می‌آییم. | We'll visit you on Sunday.
+Der Pullover? Ich habe *ihn* gestern gekauft. | پلیور؟ دیروز خریدمش. | The jumper? I bought it yesterday.
+Kommst du *mit uns* ins Kino? | با ما به سینما می‌آیی؟ | Are you coming to the cinema with us?
+Ich danke *Ihnen* für die Hilfe. | از کمکتان متشکرم. | Thank you for your help.
+Das Geschenk ist *für sie*. | هدیه برای اوست. | The present is for her.
+
+=== de-demonstratives
+level: A2
+cat: pronouns
+title.fa: اسم اشاره: dieser، jener، derselbe
+title.en: Demonstratives: dieser, jener, derselbe
+title.de: Demonstrativartikel: dieser, jener, derselbe
+keys: Demonstrativ, demonstrative, اسم اشاره, این, آن, همان, dieser, diese, dieses, jener, derselbe, dasselbe, this, that, these, the same
+words: dieser, diese, dieses, diesen, diesem, jener, jene, jenes, derselbe, dieselbe, dasselbe, denselben, demselben, derselben, dieselben
+see: de-gender-articles, de-adj-endings-weak, de-nominative-accusative, de-dative
+--- fa
+dieser یعنی «این». مثل der/die/das صرف می‌شود و همان پسوندها را دارد: der → dieser، die → diese، das → dieses، den → diesen، dem → diesem.
+
+• Nominativ: dieser Mann، diese Frau، dieses Kind، diese Leute
+
+• Akkusativ: diesen Mann، diese Frau، dieses Kind، diese Leute
+
+• Dativ: diesem Mann، dieser Frau، diesem Kind، diesen Leuten
+
+jener یعنی «آن» و مثل dieser صرف می‌شود، ولی بیشتر در نوشتار است. در گفتار برای «آن» معمولاً der/die/das با تأکید یا با da می‌گویند: Ich nehme den da (آن یکی را برمی‌دارم).
+
+derselbe یعنی «همان» (همان یکی، نه یکی دیگر). دو بخش دارد و هر دو صرف می‌شوند: derselbe Mann، dieselbe Frau، dasselbe Kind، mit demselben Bus، dieselben Schuhe.
+
+صفت بعد از dieser و jener مثل بعد از der پسوند ‎-e‎ یا ‎-en‎ می‌گیرد: dieser alte Mann، mit diesem neuen Auto.
+
+dieser بدون اسم هم به کار می‌رود (ضمیر): Welcher Pullover? – Dieser!
+
+اشتباه رایج: در فارسی «این» صرف نمی‌شود، پس dieser را برای همه‌ی جنس‌ها می‌گویند: Dieser Frau ist nett → Diese Frau ist nett. Dieser Auto → Dieses Auto.
+
+اشتباه رایج: در Akkusativ مذکر ‎-en‎ را فراموش می‌کنند: Ich kaufe dieser Tisch → Ich kaufe diesen Tisch.
+
+اشتباه رایج: برای معرفی کردن dieser می‌گذارند، از روی «این برادرم است». در این جمله‌ها همیشه das می‌آید: Dieser ist mein Bruder → Das ist mein Bruder.
+
+نکته: در زبان دقیق derselbe یعنی دقیقاً همان یکی و der gleiche یعنی یکی دیگر از همان نوع: Wir fahren dasselbe Auto (یک ماشین داریم) / Wir haben das gleiche Auto (دو ماشینِ مثل هم). در گفتار روزمره این دو را اغلب جای هم به کار می‌برند.
+--- en
+dieser means "this". It changes like der/die/das and has the same endings: der → dieser, die → diese, das → dieses, den → diesen, dem → diesem.
+
+• nominative: dieser Mann, diese Frau, dieses Kind, diese Leute
+
+• accusative: diesen Mann, diese Frau, dieses Kind, diese Leute
+
+• dative: diesem Mann, dieser Frau, diesem Kind, diesen Leuten
+
+jener means "that" and changes like dieser, but it is mostly written. In speech "that" is usually a stressed der/die/das, or with da: Ich nehme den da (I'll take that one).
+
+derselbe means "the same" (the very same one). Both parts change: derselbe Mann, dieselbe Frau, dasselbe Kind, mit demselben Bus, dieselben Schuhe.
+
+After dieser and jener adjectives take -e or -en, as after der: dieser alte Mann, mit diesem neuen Auto.
+
+dieser can also stand without a noun (as a pronoun): Welcher Pullover? – Dieser!
+
+Common mistake: Persian "in" (this) never changes, so learners use dieser for every gender: Dieser Frau ist nett → Diese Frau ist nett. Dieser Auto → Dieses Auto.
+
+Common mistake: forgetting -en in the masculine accusative: Ich kaufe dieser Tisch → Ich kaufe diesen Tisch.
+
+Common mistake: using dieser to introduce someone. Introductions always use das: Dieser ist mein Bruder → Das ist mein Bruder.
+
+Note: strictly, derselbe means the very same one and der gleiche means another one of the same kind: Wir fahren dasselbe Auto (one car) / Wir haben das gleiche Auto (two identical cars). In everyday speech they are often mixed.
+--- de
+dieser wird wie der bestimmte Artikel dekliniert: dieser, diese, dieses; diesen, diesem. jener wird genauso dekliniert, ist aber eher schriftlich; mündlich sagt man meist der da / die da / das da. derselbe (dieselbe, dasselbe) bedeutet "genau der gleiche"; beide Teile werden dekliniert: mit demselben Bus.
+
+Nach dieser und jener haben Adjektive die Endungen -e / -en wie nach der: dieser alte Mann, mit diesem neuen Auto.
+
+Typischer Fehler: dieser für alle Genera: Dieser Frau ist nett → Diese Frau ist nett. Akkusativ ohne -en: Ich kaufe dieser Tisch → Ich kaufe diesen Tisch.
+
+Typischer Fehler: dieser beim Vorstellen: Dieser ist mein Bruder → Das ist mein Bruder.
+
+Hinweis: derselbe = identisch (ein Ding), der gleiche = gleiche Art (zwei Dinge). Umgangssprachlich wird das oft nicht unterschieden.
+--- table
+ | maskulin | feminin | neutral | Plural
+Nominativ | dieser | diese | dieses | diese
+Akkusativ | diesen | diese | dieses | diese
+Dativ | diesem | dieser | diesem | diesen
+Nominativ (derselbe) | derselbe | dieselbe | dasselbe | dieselben
+Akkusativ (derselbe) | denselben | dieselbe | dasselbe | dieselben
+Dativ (derselbe) | demselben | derselben | demselben | denselben
+--- examples
+*Dieser* Film ist wirklich spannend. | این فیلم واقعاً هیجان‌انگیز است. | This film is really exciting.
+Wie viel kostet *diese* Jacke? | این کاپشن چند است؟ | How much is this jacket?
+Ich nehme *dieses* Brot, bitte. | لطفاً این نان را می‌خواهم. | I'll take this bread, please.
+Kennst du *diesen* Mann? | این مرد را می‌شناسی؟ | Do you know this man?
+Mit *diesem* Bus kommst du zum Bahnhof. | با این اتوبوس به ایستگاه قطار می‌رسی. | This bus will take you to the station.
+*Diese* Schuhe sind zu klein. | این کفش‌ها زیادی کوچک‌اند. | These shoes are too small.
+In *diesem* Jahr fahren wir nicht in Urlaub. | امسال به تعطیلات نمی‌رویم. | This year we're not going on holiday.
+Wir wohnen in *derselben* Straße. | ما در یک خیابان زندگی می‌کنیم. | We live in the same street.
+Er trägt jeden Tag *dasselbe* T-Shirt. | او هر روز همان تی‌شرت را می‌پوشد. | He wears the same T-shirt every day.
+Ich habe *denselben* Fehler wieder gemacht. | دوباره همان اشتباه را کردم. | I made the same mistake again.
+
+=== de-indefinite-pronouns
+level: A2
+cat: pronouns
+title.fa: ضمیرهای مبهم: jemand، niemand، etwas، nichts، einer، keiner
+title.en: Indefinite pronouns: jemand, niemand, etwas, nichts, einer, keiner
+title.de: Indefinitpronomen: jemand, niemand, etwas, nichts, einer, keiner
+keys: Indefinitpronomen, indefinite pronoun, ضمیر مبهم, کسی, هیچ‌کس, چیزی, هیچ‌چیز, یکی, someone, nobody, something, nothing, everything, one, jemand, niemand, etwas, nichts, alles, einer, keiner, welche
+words: jemand, jemanden, jemandem, niemand, niemanden, niemandem, etwas, nichts, alles, einer, eins, keiner, keins, welche
+see: de-negation, de-pronouns-cases, de-es-gibt-man, de-welcher-was-fuer
+--- fa
+برای آدم‌ها: jemand (کسی، یک نفر) و niemand (هیچ‌کس). برای چیزها: etwas (چیزی) و nichts (هیچ‌چیز). alles یعنی «همه‌چیز».
+
+jemand و niemand در Akkusativ و Dativ پسوند می‌گیرند: jemanden / jemandem، niemanden / niemandem. در گفتار شکل بدون پسوند هم زیاد شنیده می‌شود. فعلشان همیشه سوم‌شخص مفرد است: Ist jemand da?
+
+etwas، nichts و alles صرف نمی‌شوند. در گفتار به جای etwas اغلب was می‌گویند: Ich möchte was trinken.
+
+einer و keiner به جای اسمی می‌آیند که قبلاً گفته شده («یکی» و «هیچ‌کدام»). جنس آن اسم را نگه می‌دارند: Hast du einen Stift? – Ja, ich habe einen. / Nein, ich habe keinen.
+
+• مذکر: einer / keiner (Akkusativ: einen / keinen)
+
+• مؤنث: eine / keine
+
+• خنثی: eins / keins
+
+• جمع: welche / keine: Brauchst du Eier? – Nein, ich habe noch welche.
+
+صفت بعد از etwas، nichts و alles با حرف بزرگ نوشته می‌شود: etwas Neues (چیز تازه‌ای)، nichts Besonderes (چیز خاصی نه)، alles Gute (بهترین آرزوها).
+
+اشتباه رایج: در فارسی منفیِ دوتایی عادی است (هیچ‌کس نیامد)، ولی niemand و nichts خودشان منفی‌اند و nicht یا kein لازم ندارند: Niemand ist nicht gekommen → Niemand ist gekommen.
+
+اشتباه رایج: در جواب، ein را بدون پسوند می‌گذارند، چون «یکی» در فارسی صرف نمی‌شود: Hast du ein Auto? – Ja, ich habe ein → Ja, ich habe eins. Hast du einen Stift? – Nein, ich habe kein → Nein, ich habe keinen.
+
+اشتباه رایج: صفت بعد از etwas را کوچک و بدون پسوند می‌نویسند: etwas neu → etwas Neues.
+
+نکته: man (آدم، کسی به طور کلی) هم ضمیر مبهم است و درس جداگانه دارد. jeder (هر کس) مثل der صرف می‌شود: Jeder kennt ihn.
+--- en
+For people: jemand (someone) and niemand (nobody). For things: etwas (something) and nichts (nothing). alles means "everything".
+
+jemand and niemand take endings in the accusative and dative: jemanden / jemandem, niemanden / niemandem. In speech the forms without endings are common too. The verb is always third person singular: Ist jemand da?
+
+etwas, nichts and alles never change. In speech etwas is often shortened to was: Ich möchte was trinken.
+
+einer and keiner replace a noun that was already mentioned ("one" and "none"). They keep its gender: Hast du einen Stift? – Ja, ich habe einen. / Nein, ich habe keinen.
+
+• masculine: einer / keiner (accusative: einen / keinen)
+
+• feminine: eine / keine
+
+• neuter: eins / keins
+
+• plural: welche / keine: Brauchst du Eier? – Nein, ich habe noch welche.
+
+An adjective after etwas, nichts and alles is written with a capital letter: etwas Neues (something new), nichts Besonderes (nothing special), alles Gute (all the best).
+
+Common mistake: Persian uses a double negative ("nobody didn't come"), but niemand and nichts are already negative and need no nicht or kein: Niemand ist nicht gekommen → Niemand ist gekommen.
+
+Common mistake: answering with ein without an ending, because Persian "yeki" (one) never changes: Hast du ein Auto? – Ja, ich habe ein → Ja, ich habe eins. Hast du einen Stift? – Nein, ich habe kein → Nein, ich habe keinen.
+
+Common mistake: a small letter and no ending after etwas: etwas neu → etwas Neues.
+
+Note: man (one, people in general) is also an indefinite pronoun and has its own lesson. jeder (everyone) changes like der: Jeder kennt ihn.
+--- de
+Personen: jemand, niemand (Akkusativ jemanden / niemanden, Dativ jemandem / niemandem; mündlich oft ohne Endung). Sachen: etwas, nichts, alles (unveränderlich; mündlich was statt etwas).
+
+einer / keiner ersetzen ein schon genanntes Nomen und richten sich nach seinem Genus: einer, eine, eins; keiner, keine, keins; Akkusativ maskulin einen / keinen; Plural welche / keine.
+
+Nach etwas, nichts, alles wird ein Adjektiv großgeschrieben: etwas Neues, nichts Besonderes, alles Gute.
+
+Typischer Fehler: doppelte Verneinung wie im Persischen: Niemand ist nicht gekommen → Niemand ist gekommen.
+
+Typischer Fehler: ein ohne Endung als Pronomen: Ja, ich habe ein → Ja, ich habe eins. Nein, ich habe kein → Nein, ich habe keinen.
+
+Hinweis: Auch man und jeder (Jeder kennt ihn) sind Indefinitpronomen.
+--- table
+Pronomen | Nominativ | Akkusativ | Dativ
+jemand | jemand | jemanden | jemandem
+niemand | niemand | niemanden | niemandem
+einer (m) | einer | einen | einem
+eine (f) | eine | eine | einer
+eins (n) | eins | eins | einem
+keiner (m) | keiner | keinen | keinem
+Plural | welche / keine | welche / keine | welchen / keinen
+--- examples
+Ist *jemand* zu Hause? | کسی خانه هست؟ | Is anyone at home?
+*Niemand* hat mich angerufen. | هیچ‌کس به من زنگ نزد. | Nobody called me.
+Ich habe *etwas* für dich. | یک چیزی برایت دارم. | I've got something for you.
+Er hat den ganzen Tag *nichts* gegessen. | او تمام روز هیچ‌چیز نخورده است. | He hasn't eaten anything all day.
+Ich kenne hier *niemanden*. | اینجا هیچ‌کس را نمی‌شناسم. | I don't know anybody here.
+Hast du einen Kuli? – Ja, ich habe *einen*. | خودکار داری؟ – آره، یکی دارم. | Have you got a pen? – Yes, I've got one.
+Brauchst du Eier? – Nein, ich habe noch *welche*. | تخم‌مرغ لازم داری؟ – نه، هنوز دارم. | Do you need eggs? – No, I've still got some.
+Gibt es *etwas Neues*? | خبر تازه‌ای هست؟ | Is there any news?
+*Alles* ist gut. | همه‌چیز خوب است. | Everything is fine.
+Kann mir *jemand* helfen? | کسی می‌تواند کمکم کند؟ | Can someone help me?
 
 === de-prep-accusative
 level: A2
@@ -181,7 +562,7 @@ cat: prepositions
 title.fa: حرف اضافه‌هایی که همیشه Akkusativ می‌خواهند
 title.en: Prepositions with the accusative
 title.de: Präpositionen mit Akkusativ
-keys: Akkusativ Präposition, durch, für, gegen, ohne, um, bis, entlang, DOGFU, حرف اضافه
+keys: Akkusativ Präposition, durch, für, gegen, ohne, um, bis, entlang, DOGFU, حرف اضافه, durchs, fürs, bis zum, gegen acht, for, without, through
 words: durch, für, gegen, ohne, um, bis
 see: de-prep-dative, de-two-way-prepositions, de-nominative-accusative
 --- fa
@@ -190,18 +571,69 @@ see: de-prep-dative, de-two-way-prepositions, de-nominative-accusative
 راه حفظ کردن: DOGFU = durch، ohne، gegen، für، um.
 
 یادآوری: در Akkusativ فقط مذکر عوض می‌شود: für den Vater، ohne meinen Bruder.
+
+معنی‌های مهم:
+
+• durch: از وسطِ (مکان): durch die Stadt
+
+• für: برای / به مدتِ: für meine Mutter، für eine Woche
+
+• gegen: علیه، برخورد به / حدودِ (ساعت): gegen die Wand، gegen acht Uhr
+
+• ohne: بدون؛ اغلب بدون حرف تعریف: ohne Geld، ohne Zucker
+
+• um: دورِ / ساعتِ دقیق: um den Tisch، um acht Uhr
+
+• bis: تا؛ معمولاً بدون حرف تعریف: bis Montag، bis morgen. با حرف تعریف همراه zu می‌آید و آن‌وقت Dativ است: bis zum Bahnhof.
+
+اشتباه رایج: چون بعد از «برای» و «بدون» در فارسی چیزی عوض نمی‌شود، شکل Nominativ را می‌گذارند: für der Vater → für den Vater، ohne mein Bruder → ohne meinen Bruder.
+
+اشتباه رایج: ضمیر فاعلی بعد از حرف اضافه: für ich → für mich، ohne er → ohne ihn.
+
+نکته: در گفتار با das ادغام می‌شوند: durch + das = durchs، für + das = fürs، um + das = ums: fürs Wochenende.
 --- en
 These prepositions always take the accusative: durch (through), für (for), gegen (against; around a time), ohne (without), um (around; at a time), bis (until) and entlang (along, usually after the noun).
 
 Memory aid: DOGFU = durch, ohne, gegen, für, um. Only masculine changes: für den Vater, ohne meinen Bruder.
+
+Main meanings:
+
+• durch: through (a place): durch die Stadt
+
+• für: for / for a period: für meine Mutter, für eine Woche
+
+• gegen: against / around (a time): gegen die Wand, gegen acht Uhr
+
+• ohne: without, often with no article: ohne Geld, ohne Zucker
+
+• um: around / at (an exact time): um den Tisch, um acht Uhr
+
+• bis: until, usually without an article: bis Montag, bis morgen. With an article it is combined with zu, and then the case is dative: bis zum Bahnhof.
+
+Common mistake: nothing changes after "for" or "without" in Persian or English, so learners keep the nominative: für der Vater → für den Vater, ohne mein Bruder → ohne meinen Bruder.
+
+Common mistake: a subject pronoun after the preposition: für ich → für mich, ohne er → ohne ihn.
+
+Note: in speech they merge with das: durchs, fürs, ums: fürs Wochenende.
 --- de
 Immer mit Akkusativ: durch, für, gegen, ohne, um, bis, entlang (nachgestellt). Merkwort: DOGFU.
+
+Bedeutungen: durch (Ort), für (Person / Zeitdauer: für eine Woche), gegen (Kontakt, Gegnerschaft / ungefähre Uhrzeit), ohne (oft ohne Artikel), um (räumlich / genaue Uhrzeit), bis (meist ohne Artikel; mit Artikel: bis zum Bahnhof, dann Dativ wegen zu).
+
+Typischer Fehler: Nominativ nach der Präposition: für der Vater → für den Vater, ohne mein Bruder → ohne meinen Bruder. Auch Pronomen: für ich → für mich.
+
+Hinweis: Umgangssprachlich verschmelzen sie mit das: durchs, fürs, ums.
 --- examples
 Das Geschenk ist *für dich*. | هدیه برای توست. | The present is for you.
 Wir gehen *durch den Park*. | از وسط پارک می‌رویم. | We're walking through the park.
 Ich trinke Kaffee *ohne Zucker*. | قهوه را بدون شکر می‌خورم. | I drink coffee without sugar.
 Wir sitzen *um den Tisch*. | دور میز نشسته‌ایم. | We're sitting around the table.
 Er ist *gegen den Plan*. | او مخالف این برنامه است. | He is against the plan.
+Ich warte *bis Montag*. | تا دوشنبه صبر می‌کنم. | I'll wait until Monday.
+Wir kommen *gegen acht Uhr*. | حدود ساعت هشت می‌آییم. | We'll come at around eight.
+Ich habe ein Zimmer *für eine Woche* gebucht. | یک اتاق برای یک هفته رزرو کرده‌ام. | I've booked a room for a week.
+Er geht nie *ohne seinen Hund* spazieren. | او هیچ‌وقت بدون سگش قدم نمی‌زند. | He never goes for a walk without his dog.
+Der Film beginnt *um halb neun*. | فیلم ساعت هشت و نیم شروع می‌شود. | The film starts at half past eight.
 
 === de-prep-dative
 level: A2
@@ -209,7 +641,7 @@ cat: prepositions
 title.fa: حرف اضافه‌هایی که همیشه Dativ می‌خواهند
 title.en: Prepositions with the dative
 title.de: Präpositionen mit Dativ
-keys: Dativ Präposition, aus, bei, mit, nach, seit, von, zu, gegenüber, حرف اضافه, zum, zur, beim, vom
+keys: Dativ Präposition, aus, bei, mit, nach, seit, von, zu, gegenüber, حرف اضافه, zum, zur, beim, vom, aus oder von, bei oder mit, ab, nach Hause, zu Hause, with, from
 words: aus, bei, mit, nach, seit, von, zu, zum, zur, beim, vom, gegenüber, ab
 see: de-dative, de-prep-accusative, de-two-way-prepositions, de-time-prepositions
 --- fa
@@ -220,6 +652,30 @@ see: de-dative, de-prep-accusative, de-two-way-prepositions, de-time-preposition
 نکته‌ی مهم: seit برای کاری است که از گذشته شروع شده و هنوز ادامه دارد، و فعلش در زمان حال است: Ich wohne seit zwei Jahren hier (دو سال است اینجا زندگی می‌کنم).
 
 nach یا zu؟ برای شهر و کشور بی‌حرف‌تعریف nach (nach Berlin)، برای آدم‌ها و مکان‌های دیگر zu (zum Arzt، zur Arbeit)، و برای خانه nach Hause (ولی zu Hause یعنی «در خانه»).
+
+معنی‌های مهم:
+
+• aus: از داخلِ / اهلِ / از جنسِ: aus dem Haus، aus Holz
+
+• bei: نزدِ کسی / محل کار / هنگامِ: bei meinen Eltern، bei Siemens، beim Essen
+
+• mit: با (همراه یا وسیله): mit dem Bus، mit meiner Frau
+
+• von: از (نقطه‌ی شروع یا از طرفِ کسی) / مالِ: von der Arbeit، das Auto von Anna
+
+• ab: از (شروع زمان یا مکان): ab Montag
+
+aus یا von؟ aus یعنی بیرون آمدن از داخلِ یک جا (aus dem Haus، aus Deutschland)؛ von یعنی از یک نقطه یا از پیش کسی (vom Arzt، von meiner Mutter).
+
+bei یا mit؟ bei یعنی در جای کسی (Ich wohne bei meinen Eltern)، mit یعنی همراهِ کسی (Ich fahre mit meinen Eltern).
+
+اشتباه رایج: بعد از mit حالت را عوض نمی‌کنند، چون «با» در فارسی تغییری نمی‌دهد: mit den Bus → mit dem Bus، mit meine Freundin → mit meiner Freundin.
+
+اشتباه رایج: seit با Perfekt، از روی ترجمه‌ی «… است که» یا have been: Ich habe seit zwei Jahren hier gewohnt → Ich wohne seit zwei Jahren hier.
+
+اشتباه رایج: zu برای شهرها: Ich fahre zu Berlin → Ich fahre nach Berlin.
+
+نکته: کشورهایی که حرف تعریف دارند (die Türkei، die Schweiz، der Iran، die USA) با nach نمی‌آیند، بلکه با in + Akkusativ: Ich fahre in die Türkei.
 --- en
 These prepositions always take the dative: aus (out of, from), bei (at, near, with), mit (with), nach (after; to cities and countries), seit (since, for), von (from, of), zu (to people and places), gegenüber (opposite).
 
@@ -228,14 +684,51 @@ Contractions: zum, zur, beim, vom.
 seit + present tense for something that started in the past and still continues: Ich wohne seit zwei Jahren hier (I have lived here for two years).
 
 nach or zu? Cities/countries → nach Berlin; people and other places → zum Arzt, zur Arbeit; home → nach Hause (but zu Hause = at home).
+
+Main meanings:
+
+• aus: out of / from (origin) / made of: aus dem Haus, aus Holz
+
+• bei: at someone's place / at a company / during: bei meinen Eltern, bei Siemens, beim Essen
+
+• mit: with (together or by means of): mit dem Bus, mit meiner Frau
+
+• von: from (a starting point or a person) / of: von der Arbeit, das Auto von Anna
+
+• ab: from (a starting time or place): ab Montag
+
+aus or von? aus = coming out of the inside of a place (aus dem Haus, aus Deutschland); von = from a point or from a person (vom Arzt, von meiner Mutter).
+
+bei or mit? bei = at someone's place (Ich wohne bei meinen Eltern); mit = together with someone (Ich fahre mit meinen Eltern).
+
+Common mistake: not changing the case after mit, because "with" changes nothing in Persian or English: mit den Bus → mit dem Bus, mit meine Freundin → mit meiner Freundin.
+
+Common mistake: seit with the Perfekt, translating "I have lived": Ich habe seit zwei Jahren hier gewohnt → Ich wohne seit zwei Jahren hier.
+
+Common mistake: zu for cities: Ich fahre zu Berlin → Ich fahre nach Berlin.
+
+Note: countries with an article (die Türkei, die Schweiz, der Iran, die USA) don't take nach but in + accusative: Ich fahre in die Türkei.
 --- de
 Immer mit Dativ: aus, bei, mit, nach, seit, von, zu, gegenüber, ab. Kurzformen: zum, zur, beim, vom. seit + Präsens für Handlungen, die noch andauern.
+
+Bedeutungen: aus (aus dem Inneren, Herkunft, Material), bei (Person, Firma, gleichzeitig: beim Essen), mit (Begleitung, Mittel), von (Ausgangspunkt, Person, Besitz), ab (Beginn: ab Montag).
+
+aus oder von? aus dem Haus, aus Deutschland (aus dem Inneren); vom Arzt, von meiner Mutter (Ausgangspunkt, Person). bei oder mit? Ich wohne bei meinen Eltern. / Ich fahre mit meinen Eltern.
+
+Typischer Fehler: Akkusativ nach mit: mit den Bus → mit dem Bus. seit mit Perfekt: Ich habe seit zwei Jahren hier gewohnt → Ich wohne seit zwei Jahren hier. zu bei Städten: Ich fahre zu Berlin → Ich fahre nach Berlin.
+
+Hinweis: Länder mit Artikel stehen mit in + Akkusativ: Ich fahre in die Türkei, in die Schweiz.
 --- examples
 Ich komme *aus dem Iran*. | من اهل ایران هستم. | I'm from Iran.
 Sie fährt *mit dem Bus* *zur Arbeit*. | او با اتوبوس سر کار می‌رود. | She goes to work by bus.
 *Nach dem Essen* gehen wir spazieren. | بعد از غذا قدم می‌زنیم. | After the meal we go for a walk.
 Ich lerne *seit einem Jahr* Deutsch. | یک سال است که آلمانی یاد می‌گیرم. | I have been learning German for a year.
 Morgen muss ich *zum Arzt*. | فردا باید پیش دکتر بروم. | Tomorrow I have to go to the doctor.
+Ich wohne noch *bei meinen Eltern*. | هنوز پیش پدر و مادرم زندگی می‌کنم. | I still live with my parents.
+Das Geschenk ist *von meiner Schwester*. | این هدیه از طرف خواهرم است. | The present is from my sister.
+*Ab Montag* arbeite ich wieder. | از دوشنبه دوباره کار می‌کنم. | I'm working again from Monday.
+Die Apotheke ist *gegenüber dem Bahnhof*. | داروخانه روبه‌روی ایستگاه قطار است. | The pharmacy is opposite the station.
+Wann kommst du *nach Hause*? | کی به خانه می‌آیی؟ | When are you coming home?
 
 === de-two-way-prepositions
 level: A2
@@ -243,7 +736,7 @@ cat: prepositions
 title.fa: حرف اضافه‌های دوحالته: Wo? (Dativ) یا Wohin? (Akkusativ)
 title.en: Two-way prepositions: Wo? (dative) or Wohin? (accusative)
 title.de: Wechselpräpositionen: Wo? oder Wohin?
-keys: Wechselpräposition, two-way, in, an, auf, über, unter, vor, hinter, neben, zwischen, wo wohin, stellen stehen, legen liegen, دوحالته
+keys: Wechselpräposition, two-way, in, an, auf, über, unter, vor, hinter, neben, zwischen, wo wohin, stellen stehen, legen liegen, دوحالته, Akkusativ oder Dativ, put, lie, stand, hang, گذاشتن
 words: in, an, auf, über, unter, vor, hinter, neben, zwischen, ins, im, am, legen, liegen, stellen, stehen, hängen, setzen, sitzen
 see: de-prep-dative, de-prep-accusative, de-dative
 --- fa
@@ -260,6 +753,22 @@ see: de-prep-dative, de-prep-accusative, de-dative
 • hängen → hängen
 
 ادغام‌ها: in + dem = im، in + das = ins، an + dem = am، an + das = ans.
+
+معنی هر حرف اضافه:
+
+• in: داخلِ؛ an: کنارِ یا چسبیده به سطح عمودی و لبه (an der Wand، am Fenster)؛ auf: روی سطح افقی (auf dem Tisch)
+
+• über: بالای (بدون تماس)؛ unter: زیرِ؛ vor: جلوی؛ hinter: پشتِ؛ neben: کنارِ؛ zwischen: بینِ
+
+سؤال کلیدی: آیا چیزی به مقصد جدیدی می‌رود؟ اگر بله، Akkusativ. حرکت داخل همان جا، بدون رسیدن به جای تازه، Dativ است: Wir laufen im Park (در پارک می‌دویم) / Wir laufen in den Park (به پارک می‌دویم).
+
+اشتباه رایج: در فارسی «توی یخچال گذاشتم» و «توی یخچال است» یک شکل دارند، پس فرق Wo و Wohin دیده نمی‌شود: Ich stelle die Milch in dem Kühlschrank → Ich stelle die Milch in den Kühlschrank.
+
+اشتباه رایج: قاطی کردن legen و liegen یا stellen و stehen. legen و stellen مفعول دارند (چیزی را گذاشتن)، liegen و stehen ندارند: Ich liege das Buch auf den Tisch → Ich lege das Buch auf den Tisch.
+
+نکته: فعل‌های قرار دادن (legen، stellen، setzen، hängen) باقاعده‌اند: Ich habe das Buch auf den Tisch gelegt. فعل‌های جای ثابت بی‌قاعده‌اند: gelegen، gestanden، gesessen، gehangen.
+
+نکته: وقتی in، an یا auf معنای مکانی ندارند (warten auf، denken an)، حالت به فعل بستگی دارد و باید با فعل حفظ شود.
 --- en
 Nine place prepositions can take either case: in, an, auf, über, unter, vor, hinter, neben, zwischen.
 
@@ -270,8 +779,32 @@ The rule:
 Important verb pairs (position → putting): liegen → legen (lying flat), stehen → stellen (standing upright), sitzen → setzen / sich setzen, hängen → hängen.
 
 Contractions: im, ins, am, ans.
+
+Meaning of each preposition:
+
+• in: inside; an: at, on a vertical surface or an edge (an der Wand, am Fenster); auf: on a horizontal surface (auf dem Tisch)
+
+• über: above (not touching); unter: under; vor: in front of; hinter: behind; neben: next to; zwischen: between
+
+Key question: is something moving to a new destination? If yes, accusative. Movement inside the same place, without reaching a new one, is dative: Wir laufen im Park (we run in the park) / Wir laufen in den Park (we run into the park).
+
+Common mistake: in Persian "I put it in the fridge" and "it is in the fridge" look the same, so the difference between Wo and Wohin is missed: Ich stelle die Milch in dem Kühlschrank → Ich stelle die Milch in den Kühlschrank.
+
+Common mistake: mixing up legen / liegen and stellen / stehen. legen and stellen have an object (put something), liegen and stehen don't: Ich liege das Buch auf den Tisch → Ich lege das Buch auf den Tisch.
+
+Note: the "putting" verbs (legen, stellen, setzen, hängen) are regular: Ich habe das Buch auf den Tisch gelegt. The "position" verbs are irregular: gelegen, gestanden, gesessen, gehangen.
+
+Note: when in, an or auf are not about place (warten auf, denken an), the case depends on the verb and must be learned with it.
 --- de
 Wechselpräpositionen (in, an, auf, über, unter, vor, hinter, neben, zwischen): Wo? → Dativ (Position), Wohin? → Akkusativ (Richtung). Verbpaare: liegen/legen, stehen/stellen, sitzen/setzen, hängen/hängen.
+
+Bedeutungen: in (innen), an (seitlich, an einer senkrechten Fläche: an der Wand), auf (auf einer waagerechten Fläche), über, unter, vor, hinter, neben, zwischen.
+
+Entscheidend ist ein neues Ziel: Wir laufen im Park (Dativ, Bewegung am selben Ort) / Wir laufen in den Park (Akkusativ, Richtung).
+
+Typischer Fehler: Dativ nach Verben der Bewegung: Ich stelle die Milch in dem Kühlschrank → Ich stelle die Milch in den Kühlschrank. Verwechslung der Verbpaare: Ich liege das Buch auf den Tisch → Ich lege das Buch auf den Tisch.
+
+Hinweis: legen, stellen, setzen, hängen sind regelmäßig (gelegt, gestellt), liegen, stehen, sitzen, hängen unregelmäßig (gelegen, gestanden, gesessen, gehangen). Bei Verben mit fester Präposition (warten auf, denken an) muss man den Kasus mitlernen.
 --- table
 Wo? + Dativ | Wohin? + Akkusativ
 Das Buch liegt *auf dem Tisch*. | Ich lege das Buch *auf den Tisch*.
@@ -284,6 +817,11 @@ Die Katze läuft *unter das Bett*. | گربه می‌دود زیر تخت. | The
 Wir gehen heute Abend *ins Theater*. | امشب به تئاتر می‌رویم. | We're going to the theatre tonight.
 Stell die Milch bitte *in den Kühlschrank*! | لطفاً شیر را بگذار توی یخچال! | Please put the milk in the fridge!
 Das Auto steht *vor dem Haus*. | ماشین جلوی خانه پارک است. | The car is in front of the house.
+Ich hänge die Jacke *an den Haken*. | کت را به جالباسی آویزان می‌کنم. | I'm hanging the jacket on the hook.
+Die Lampe hängt *über dem Tisch*. | چراغ بالای میز آویزان است. | The lamp hangs above the table.
+Setz dich bitte *neben mich*! | لطفاً کنار من بنشین! | Please sit next to me!
+Die Post ist *zwischen der Bank und dem Supermarkt*. | اداره‌ی پست بین بانک و سوپرمارکت است. | The post office is between the bank and the supermarket.
+Wir laufen jeden Morgen *im Park*. | هر روز صبح در پارک می‌دویم. | We run in the park every morning.
 
 === de-dative-verbs
 level: A2
@@ -291,29 +829,64 @@ cat: verbs
 title.fa: فعل‌هایی که Dativ می‌خواهند: helfen، gefallen، gehören …
 title.en: Verbs with the dative: helfen, gefallen, gehören …
 title.de: Verben mit Dativ
-keys: Dativverben, dative verbs, helfen, danken, gefallen, gehören, schmecken, passen, antworten, gratulieren, فعل دتیو
+keys: Dativverben, dative verbs, helfen, danken, gefallen, gehören, schmecken, passen, antworten, gratulieren, فعل دتیو, Mir ist kalt, es geht mir gut, fragen, like, belong
 words: helfen, danken, gefallen, gehören, schmecken, passen, antworten, gratulieren, folgen, glauben, fehlen, wehtun, leidtun, gelingen
-see: de-dative, de-pronouns-cases
+see: de-dative, de-pronouns-cases, de-object-order
 --- fa
 بعضی فعل‌ها مفعولشان را در Dativ می‌خواهند، در حالی که در فارسی یا انگلیسی مفعول مستقیم به نظر می‌رسد: Ich helfe dir (نه dich).
 
 پرکاربردها: helfen (کمک کردن)، danken (تشکر کردن)، antworten (جواب دادن)، gratulieren (تبریک گفتن)، glauben (باور کردن حرف کسی)، folgen (دنبال کردن)، gehören (مال کسی بودن)، gefallen (خوش آمدن)، schmecken (خوشمزه بودن برای کسی)، passen (اندازه بودن)، fehlen (کم بودن / دلتنگی)، wehtun (درد کردن)، leidtun (متأسف بودن).
 
 در gefallen، schmecken، fehlen و wehtun، کسی که حس را دارد Dativ است و چیز فاعل است: Der Film gefällt mir (فیلم به نظرم خوب است). Mir tut der Kopf weh (سرم درد می‌کند). Du fehlst mir (دلم برایت تنگ شده).
+
+در جمله‌های بی‌فاعلِ حسی هم شخص Dativ است: Mir ist kalt (سردم است)، Mir ist schlecht (حالم بد است)، Es geht mir gut (حالم خوب است).
+
+بعضی فعل‌ها دو مفعول دارند: آدم در Dativ و چیز در Akkusativ: geben، schenken، zeigen، bringen، erklären، schicken: Ich zeige dir die Stadt.
+
+اشتباه رایج: در انگلیسی help me است، پس Akkusativ می‌گذارند: Ich helfe dich → Ich helfe dir. همین‌طور: Ich danke dich → Ich danke dir.
+
+اشتباه رایج: ترجمه‌ی کلمه‌به‌کلمه از «من … را دوست دارم» با gefallen. فاعل چیزی است که خوش می‌آید: Ich gefalle den Film → Der Film gefällt mir.
+
+اشتباه رایج: وقتی چیز جمع است، فعل هم جمع می‌شود: Die Schuhe gefällt mir → Die Schuhe gefallen mir.
+
+نکته: fragen و anrufen برخلاف فارسی («از کسی پرسیدن»، «به کسی زنگ زدن») Akkusativ می‌گیرند: Ich frage dich. Ich rufe dich an.
 --- en
 Some verbs take a dative object where English uses a direct object: Ich helfe dir (not dich).
 
 Common ones: helfen, danken, antworten, gratulieren, glauben, folgen, gehören, gefallen, schmecken, passen, fehlen, wehtun, leidtun.
 
 With gefallen, schmecken, fehlen and wehtun the person who feels it is dative and the thing is the subject: Der Film gefällt mir (I like the film). Mir tut der Kopf weh (my head hurts). Du fehlst mir (I miss you).
+
+In impersonal sentences about feelings the person is dative too: Mir ist kalt (I'm cold), Mir ist schlecht (I feel sick), Es geht mir gut (I'm fine).
+
+Some verbs have two objects: the person in the dative, the thing in the accusative: geben, schenken, zeigen, bringen, erklären, schicken: Ich zeige dir die Stadt.
+
+Common mistake: English says "help me", so learners use the accusative: Ich helfe dich → Ich helfe dir. Likewise: Ich danke dich → Ich danke dir.
+
+Common mistake: translating "I like the film" word for word with gefallen. The subject is the thing that is liked: Ich gefalle den Film → Der Film gefällt mir.
+
+Common mistake: when the thing is plural, the verb is plural too: Die Schuhe gefällt mir → Die Schuhe gefallen mir.
+
+Note: fragen and anrufen take the accusative, although Persian says "ask from someone" and "call to someone": Ich frage dich. Ich rufe dich an.
 --- de
 Verben mit Dativobjekt: helfen, danken, antworten, gratulieren, glauben, folgen, gehören, gefallen, schmecken, passen, fehlen, wehtun, leidtun. Bei gefallen, schmecken, fehlen ist die Person im Dativ.
+
+Auch in unpersönlichen Ausdrücken steht die Person im Dativ: Mir ist kalt. Mir ist schlecht. Es geht mir gut. Verben wie geben, schenken, zeigen, bringen, erklären haben ein Dativobjekt (Person) und ein Akkusativobjekt (Sache).
+
+Typischer Fehler: Akkusativ wie im Englischen: Ich helfe dich → Ich helfe dir. Wörtliche Übersetzung von "ich mag": Ich gefalle den Film → Der Film gefällt mir. Verb im Singular bei Pluralsubjekt: Die Schuhe gefällt mir → Die Schuhe gefallen mir.
+
+Hinweis: fragen und anrufen haben ein Akkusativobjekt: Ich frage dich. Ich rufe dich an.
 --- examples
 Kann ich *Ihnen* *helfen*? | می‌توانم کمکتان کنم؟ | Can I help you?
 Das Buch *gehört* *meinem Bruder*. | کتاب مال برادرم است. | The book belongs to my brother.
 Die Suppe *schmeckt* *mir* sehr gut. | سوپ خیلی به من مزه می‌دهد. | I really like the soup.
 Ich *danke* *dir* für deine Hilfe. | از کمکت ممنونم. | Thank you for your help.
 Meine Familie *fehlt* *mir*. | دلم برای خانواده‌ام تنگ شده. | I miss my family.
+*Gefallen* *dir* die Schuhe? | از این کفش‌ها خوشت می‌آید؟ | Do you like the shoes?
+Die Hose *passt* *mir* nicht. | شلوار اندازه‌ام نیست. | The trousers don't fit me.
+*Mir* ist kalt. | سردم است. | I'm cold.
+Ich *gratuliere* *dir* zum Geburtstag! | تولدت را تبریک می‌گویم! | Happy birthday!
+Bitte *antworten* Sie *mir* bald. | لطفاً زود به من جواب بدهید. | Please answer me soon.
 
 === de-reflexive-verbs
 level: A2
@@ -321,10 +894,10 @@ cat: verbs
 title.fa: فعل‌های بازتابی: sich freuen، sich waschen …
 title.en: Reflexive verbs: sich freuen, sich waschen …
 title.de: Reflexive Verben
-keys: reflexiv, reflexive, sich, mich, dich, بازتابی, خود, myself, sich freuen, sich interessieren, sich treffen
+keys: reflexiv, reflexive, sich, mich, dich, بازتابی, خود, myself, sich freuen, sich interessieren, sich treffen, sich ärgern, sich kümmern, each other, همدیگر
 words: sich, freuen, interessieren, beeilen, erinnern, ärgern, ausruhen, anziehen, waschen, setzen, fühlen, verlieben, entschuldigen, kümmern
 tags: de-reflexive
-see: de-pronouns-cases, de-verbs-prepositions
+see: de-pronouns-cases, de-verbs-prepositions, de-reflexive-dative
 --- fa
 فعل بازتابی فعلی است که با ضمیر sich (خود) می‌آید. ضمیر با فاعل عوض می‌شود: ich → mich، du → dich، er/sie/es → sich، wir → uns، ihr → euch، sie/Sie → sich.
 
@@ -333,6 +906,22 @@ see: de-pronouns-cases, de-verbs-prepositions
 اگر جمله مفعول مستقیم دیگری هم داشته باشد، ضمیر بازتابی Dativ می‌شود (فقط برای ich و du فرق دارد): Ich wasche mir die Hände. Ich ziehe mir die Jacke an.
 
 جای sich: بلافاصله بعد از فعل صرف‌شده (یا بعد از فاعل اگر فاعل بعد از فعل بیاید): Heute freue ich mich.
+
+بازتابی‌های پرکاربرد با حرف اضافه (با حرف اضافه‌شان حفظ کن):
+
+• sich freuen auf (منتظرِ چیز خوبی در آینده) / sich freuen über (خوشحال از چیزی که شده)
+
+• sich interessieren für، sich erinnern an، sich ärgern über، sich kümmern um
+
+در Perfekt فعل‌های بازتابی با haben می‌آیند و ضمیر بلافاصله بعد از haben است: Ich habe mich sehr gefreut.
+
+با فعل مُدال، ضمیر بعد از مُدال (و فاعل) می‌آید و مصدر آخر جمله: Ich muss mich beeilen.
+
+اشتباه رایج: در فارسی «خوشحال شدن» یا «عجله کردن» ضمیر ندارد، پس sich را جا می‌اندازند: Ich freue auf das Wochenende → Ich freue mich auf das Wochenende.
+
+اشتباه رایج: sich را برای همه‌ی شخص‌ها به کار می‌برند: Ich freue sich → Ich freue mich. Wir treffen sich → Wir treffen uns.
+
+نکته: با فاعل جمع، sich treffen، sich kennen و sich lieben معنای «همدیگر» دارند: Wir kennen uns seit zehn Jahren.
 --- en
 A reflexive verb comes with the pronoun sich (oneself). It changes with the subject: mich, dich, sich, uns, euch, sich.
 
@@ -341,8 +930,30 @@ Some verbs are always reflexive and sich is not translated: sich freuen (be happ
 If there is another direct object, the reflexive pronoun is dative (only differs for ich and du): Ich wasche mir die Hände.
 
 Position: right after the conjugated verb, or after the subject if it follows the verb: Heute freue ich mich.
+
+Common reflexive verbs with a preposition (learn them together):
+
+• sich freuen auf (look forward to something) / sich freuen über (be pleased about something that happened)
+
+• sich interessieren für, sich erinnern an, sich ärgern über, sich kümmern um
+
+In the Perfekt reflexive verbs take haben, and the pronoun comes right after it: Ich habe mich sehr gefreut.
+
+With a modal verb the pronoun follows the modal (and subject), and the infinitive goes to the end: Ich muss mich beeilen.
+
+Common mistake: Persian "be happy" or "hurry" has no pronoun, so learners drop sich: Ich freue auf das Wochenende → Ich freue mich auf das Wochenende.
+
+Common mistake: using sich for every person: Ich freue sich → Ich freue mich. Wir treffen sich → Wir treffen uns.
+
+Note: with a plural subject, sich treffen, sich kennen and sich lieben mean "each other": Wir kennen uns seit zehn Jahren.
 --- de
 Reflexive Verben stehen mit einem Reflexivpronomen (mich, dich, sich, uns, euch, sich). Gibt es ein weiteres Akkusativobjekt, steht das Pronomen im Dativ (mir, dir): Ich wasche mir die Hände.
+
+Viele reflexive Verben haben eine feste Präposition: sich freuen auf (Zukunft) / über (Gegenwart, Vergangenheit), sich interessieren für, sich erinnern an, sich ärgern über, sich kümmern um. Perfekt mit haben: Ich habe mich gefreut. Mit Modalverb: Ich muss mich beeilen.
+
+Typischer Fehler: Das Reflexivpronomen fehlt: Ich freue auf das Wochenende → Ich freue mich auf das Wochenende. Oder sich für alle Personen: Wir treffen sich → Wir treffen uns.
+
+Hinweis: Im Plural kann das Pronomen "einander" bedeuten: Wir kennen uns seit zehn Jahren.
 --- table
 Person | Akkusativ | Dativ
 ich | mich | mir
@@ -357,6 +968,92 @@ Ich *freue mich* auf das Wochenende. | منتظر آخر هفته‌ام (با �
 *Erinnerst* du *dich* an ihn? | او را یادت می‌آید؟ | Do you remember him?
 Ich *putze mir* die Zähne. | مسواک می‌زنم. | I'm brushing my teeth.
 Wir *treffen uns* um acht. | ساعت هشت همدیگر را می‌بینیم. | We're meeting at eight.
+Ich *interessiere mich* für Musik. | به موسیقی علاقه دارم. | I'm interested in music.
+Er *hat sich* über das Geschenk *gefreut*. | از هدیه خوشحال شد. | He was pleased with the present.
+Du musst *dich* nicht *beeilen*. | لازم نیست عجله کنی. | You don't need to hurry.
+*Setzen* Sie *sich* bitte! | لطفاً بنشینید! | Please sit down!
+Wir *kennen uns* seit zehn Jahren. | ده سال است همدیگر را می‌شناسیم. | We've known each other for ten years.
+
+=== de-reflexive-dative
+level: A2
+cat: verbs
+title.fa: فعل بازتابی با ضمیر Dativ: ich wasche mir die Hände
+title.en: Reflexive verbs with a dative pronoun: ich wasche mir die Hände
+title.de: Reflexivpronomen im Dativ: Ich wasche mir die Hände
+keys: Reflexivpronomen Dativ, reflexive dative, mir, dir, sich, بازتابی, ضمیر بازتابی, Körperteile, اعضای بدن, sich etwas ansehen, sich vorstellen, sich wünschen, sich merken, sich leisten, myself
+words: kämmen, putzen, ansehen, vorstellen, wünschen, merken, leisten, ausziehen
+see: de-reflexive-verbs, de-pronouns-cases, de-dative, de-object-order
+--- fa
+ضمیر بازتابی گاهی Dativ است. این وقتی پیش می‌آید که جمله یک مفعول مستقیم (Akkusativ) دیگر هم داشته باشد؛ آن‌وقت ضمیر یعنی «برای خودم» یا «مالِ خودم»: Ich wasche mich (خودم را می‌شویم) / Ich wasche mir die Hände (دست‌هایم را می‌شویم).
+
+ضمیر بازتابی Dativ فقط برای ich و du با Akkusativ فرق دارد: mir، dir. بقیه یکسان‌اند: sich، uns، euch، sich.
+
+کاربرد ۱، بدن و لباس: برای اعضای بدن معمولاً ملکی (meine) نمی‌آید، بلکه ضمیر Dativ و حرف تعریف: Ich putze mir die Zähne. Er kämmt sich die Haare. Ich ziehe mir die Schuhe an.
+
+کاربرد ۲، فعل‌هایی که همیشه این شکل را دارند: sich etwas ansehen (تماشا کردن)، sich etwas vorstellen (تصور کردن)، sich etwas wünschen (آرزو داشتن، خواستن)، sich etwas merken (به خاطر سپردن)، sich etwas leisten (توانِ خریدِ چیزی را داشتن)، sich etwas kaufen (برای خود خریدن).
+
+تست ساده: اگر جمله غیر از ضمیر یک Akkusativ دیگر دارد (die Hände، einen Film، ein Auto)، ضمیر Dativ است: mir یا dir. اگر ندارد، Akkusativ: mich یا dich.
+
+جای ضمیر: مثل ضمیرهای دیگر زود می‌آید، قبل از مفعولِ اسمی: Ich sehe mir heute den Film an. اگر مفعول هم ضمیر باشد، Akkusativ اول است: Ich sehe ihn mir an.
+
+اشتباه رایج: فارسی «دست‌هایم را» را با ضمیر ملکی می‌گوید، پس فارسی‌زبان‌ها meine می‌گذارند و ضمیر بازتابی را جا می‌اندازند. این از نظر دستوری غلط نیست، ولی طبیعی نیست: Ich wasche meine Hände → Ich wasche mir die Hände.
+
+اشتباه رایج: mich به جای mir، وقتی مفعول دیگری هست: Ich putze mich die Zähne → Ich putze mir die Zähne. Ich wünsche mich ein Fahrrad → Ich wünsche mir ein Fahrrad.
+
+اشتباه رایج: در سوم‌شخص ihm یا ihr به جای sich. با ihm یعنی دست‌های کسِ دیگری را می‌شوید: Er wäscht ihm die Hände → Er wäscht sich die Hände.
+
+نکته: sich vorstellen دو معنی دارد: با Akkusativ «خود را معرفی کردن» (Ich stelle mich vor)، با Dativ «تصور کردن» (Ich stelle mir das schwierig vor).
+--- en
+The reflexive pronoun is sometimes dative. This happens when the sentence has another direct (accusative) object; the pronoun then means "for myself" or "my own": Ich wasche mich (I wash myself) / Ich wasche mir die Hände (I wash my hands).
+
+The dative reflexive differs from the accusative only for ich and du: mir, dir. The rest are the same: sich, uns, euch, sich.
+
+Use 1, body and clothes: with body parts German usually doesn't use a possessive (meine) but a dative pronoun and the article: Ich putze mir die Zähne. Er kämmt sich die Haare. Ich ziehe mir die Schuhe an.
+
+Use 2, verbs that always have this pattern: sich etwas ansehen (watch, have a look at), sich etwas vorstellen (imagine), sich etwas wünschen (wish for), sich etwas merken (remember), sich etwas leisten (afford), sich etwas kaufen (buy oneself).
+
+Simple test: if the sentence has another accusative besides the pronoun (die Hände, einen Film, ein Auto), the pronoun is dative: mir or dir. If not, accusative: mich or dich.
+
+Position: like other pronouns it comes early, before a noun object: Ich sehe mir heute den Film an. If the object is also a pronoun, the accusative comes first: Ich sehe ihn mir an.
+
+Common mistake: Persian (and English) say "my hands" with a possessive, so learners use meine and drop the reflexive. This is not wrong, but it is not natural: Ich wasche meine Hände → Ich wasche mir die Hände.
+
+Common mistake: mich instead of mir when there is another object: Ich putze mich die Zähne → Ich putze mir die Zähne. Ich wünsche mich ein Fahrrad → Ich wünsche mir ein Fahrrad.
+
+Common mistake: ihm or ihr instead of sich in the third person. With ihm he washes someone else's hands: Er wäscht ihm die Hände → Er wäscht sich die Hände.
+
+Note: sich vorstellen has two meanings: with the accusative "introduce oneself" (Ich stelle mich vor), with the dative "imagine" (Ich stelle mir das schwierig vor).
+--- de
+Hat ein reflexives Verb noch ein Akkusativobjekt, steht das Reflexivpronomen im Dativ: Ich wasche mich. / Ich wasche mir die Hände. Nur bei ich und du ist die Form anders (mir, dir); sonst sich, uns, euch, sich.
+
+Bei Körperteilen und Kleidung steht meist Dativpronomen + Artikel statt Possessivartikel: Ich putze mir die Zähne. Ich ziehe mir die Schuhe an. Feste Verben: sich etwas ansehen, vorstellen, wünschen, merken, leisten, kaufen.
+
+Stellung: Pronomen vor Nomen: Ich sehe mir heute den Film an. Zwei Pronomen: Akkusativ vor Dativ: Ich sehe ihn mir an.
+
+Typischer Fehler: mich statt mir: Ich putze mich die Zähne → Ich putze mir die Zähne. Possessivartikel wie im Persischen: Ich wasche meine Hände → Ich wasche mir die Hände (natürlicher).
+
+Typischer Fehler: ihm statt sich: Er wäscht ihm die Hände → Er wäscht sich die Hände.
+
+Hinweis: sich vorstellen (Akkusativ) = sich präsentieren; sich etwas vorstellen (Dativ) = imaginieren.
+--- table
+Person | ohne Akkusativobjekt | mit Akkusativobjekt
+ich | Ich wasche *mich*. | Ich wasche *mir* die Hände.
+du | Du wäschst *dich*. | Du wäschst *dir* die Hände.
+er / sie / es | Er wäscht *sich*. | Er wäscht *sich* die Hände.
+wir | Wir waschen *uns*. | Wir waschen *uns* die Hände.
+ihr | Ihr wascht *euch*. | Ihr wascht *euch* die Hände.
+sie / Sie | Sie waschen *sich*. | Sie waschen *sich* die Hände.
+--- examples
+Ich wasche *mir* die Hände. | دست‌هایم را می‌شویم. | I'm washing my hands.
+Putz *dir* bitte die Zähne! | لطفاً مسواک بزن! | Please brush your teeth!
+Er kämmt *sich* die Haare. | او موهایش را شانه می‌کند. | He's combing his hair.
+Zieh *dir* eine Jacke an, es ist kalt! | یک کاپشن بپوش، هوا سرد است! | Put a jacket on, it's cold!
+Heute Abend sehe ich *mir* einen Film an. | امشب یک فیلم تماشا می‌کنم. | Tonight I'm going to watch a film.
+Ich wünsche *mir* ein neues Fahrrad. | دلم یک دوچرخه‌ی نو می‌خواهد. | I'd like a new bike.
+Das kann ich *mir* nicht vorstellen. | این را نمی‌توانم تصور کنم. | I can't imagine that.
+*Merk dir* bitte die Nummer! | لطفاً شماره را به خاطر بسپار! | Please remember the number!
+Wir können *uns* kein Auto leisten. | پولِ خریدِ ماشین را نداریم. | We can't afford a car.
+Sie hat *sich* das Bein gebrochen. | پایش شکست. | She broke her leg.
 
 === de-insep-verbs
 level: A2
@@ -364,8 +1061,8 @@ cat: verbs
 title.fa: فعل‌های جدانشدنی: besuchen، verstehen، erklären …
 title.en: Inseparable verbs: besuchen, verstehen, erklären …
 title.de: Untrennbare Verben
-keys: untrennbar, inseparable, جدانشدنی, be, ver, er, ent, emp, ge, miss, zer, Präfix, پیشوند
-words: besuchen, bezahlen, bekommen, beginnen, verstehen, vergessen, verkaufen, erklären, erzählen, empfehlen, entscheiden, gehören, gefallen, zerstören
+keys: untrennbar, inseparable, جدانشدنی, be, ver, er, ent, emp, ge, miss, zer, Präfix, پیشوند, bestellen, verlieren, erzählen, kein ge, unbetont
+words: besuchen, bezahlen, bekommen, beginnen, verstehen, vergessen, verkaufen, erklären, erzählen, empfehlen, entscheiden, gehören, gefallen, zerstören, bestellen, verlieren, erreichen
 tags: de-insep-verb
 see: de-separable-verbs, de-perfekt
 --- fa
@@ -376,6 +1073,26 @@ see: de-separable-verbs, de-perfekt
 • پیشوند معنی را عوض می‌کند: kommen (آمدن) ← bekommen (دریافت کردن، نه become!)، stehen → verstehen (فهمیدن)، kaufen → verkaufen (فروختن).
 
 چند پیشوند (über، unter، um، durch، wieder) گاهی جداشدنی و گاهی جدانشدنی‌اند و معنی‌ها فرق دارد؛ این‌ها در سطح بالاتر می‌آیند.
+
+فهرست کوچک با معنی، برای حفظ کردن:
+
+• be-: besuchen (سر زدن، دیدن کردن)، bezahlen (پرداختن)، beginnen (شروع کردن)، bestellen (سفارش دادن)
+
+• ver-: verstehen (فهمیدن)، vergessen (فراموش کردن)، verkaufen (فروختن)، verlieren (گم کردن)
+
+• er-: erklären (توضیح دادن)، erzählen (تعریف کردن)، erreichen (رسیدن به)
+
+• ent-، emp-، zer-: entscheiden (تصمیم گرفتن)، empfehlen (توصیه کردن)، zerstören (خراب کردن)
+
+در همه‌ی زمان‌ها و در جمله‌ی وابسته، فعل جدانشدنی مثل فعل ساده رفتار می‌کند: Ich verstehe dich. …, weil ich dich verstehe.
+
+اشتباه رایج: پیشوند را مثل فعل جداشدنی آخر جمله می‌برند: Ich stehe das nicht ver → Ich verstehe das nicht.
+
+اشتباه رایج: ge اضافه کردن در Perfekt: Ich habe meine Oma gebesucht → Ich habe meine Oma besucht.
+
+اشتباه رایج: bekommen را با become انگلیسی قاطی می‌کنند. «شدن» در آلمانی werden است: Ich bekomme Arzt → Ich werde Arzt.
+
+نکته: Partizip II خیلی از این فعل‌ها با شکل er/sie/es در زمان حال یکی است. از فعل کمکی معلوم می‌شود کدام است: Er bezahlt (حال) / Er hat bezahlt (Perfekt).
 --- en
 The prefixes be-, emp-, ent-, er-, ge-, miss-, ver- and zer- never split from the verb and are never stressed: verSTEHen.
 
@@ -384,14 +1101,47 @@ Two points:
 • the prefix changes the meaning: kommen → bekommen (to receive – not "become"!), stehen → verstehen (understand), kaufen → verkaufen (sell).
 
 A few prefixes (über, unter, um, durch, wieder) can be separable or inseparable with different meanings.
+
+A short list with meanings to learn:
+
+• be-: besuchen (visit), bezahlen (pay), beginnen (begin), bestellen (order)
+
+• ver-: verstehen (understand), vergessen (forget), verkaufen (sell), verlieren (lose)
+
+• er-: erklären (explain), erzählen (tell), erreichen (reach)
+
+• ent-, emp-, zer-: entscheiden (decide), empfehlen (recommend), zerstören (destroy)
+
+In every tense and in subordinate clauses an inseparable verb behaves like a simple verb: Ich verstehe dich. …, weil ich dich verstehe.
+
+Common mistake: moving the prefix to the end like a separable verb: Ich stehe das nicht ver → Ich verstehe das nicht.
+
+Common mistake: adding ge- in the Perfekt: Ich habe meine Oma gebesucht → Ich habe meine Oma besucht.
+
+Common mistake: confusing bekommen with English "become". "Become" is werden: Ich bekomme Arzt → Ich werde Arzt.
+
+Note: for many of these verbs the participle looks like the present-tense er/sie/es form. The auxiliary shows which it is: Er bezahlt (present) / Er hat bezahlt (Perfekt).
 --- de
 Untrennbare Präfixe: be-, emp-, ent-, er-, ge-, miss-, ver-, zer-. Sie sind unbetont, werden nie abgetrennt und das Partizip II hat kein ge-: besucht, verstanden.
+
+Wichtige Verben: besuchen, bezahlen, beginnen, bestellen; verstehen, vergessen, verkaufen, verlieren; erklären, erzählen, erreichen; entscheiden, empfehlen, zerstören. Im Nebensatz und in allen Zeiten verhalten sie sich wie einfache Verben.
+
+Typischer Fehler: Das Präfix wird abgetrennt: Ich stehe das nicht ver → Ich verstehe das nicht. Partizip mit ge-: gebesucht → besucht.
+
+Typischer Fehler: bekommen = "become": Ich bekomme Arzt → Ich werde Arzt.
+
+Hinweis: Partizip II und 3. Person Präsens sind oft gleich (er bezahlt / er hat bezahlt); das Hilfsverb zeigt die Zeit.
 --- examples
 Ich *besuche* morgen meine Oma. | فردا به مادربزرگم سر می‌زنم. | I'm visiting my grandma tomorrow.
 *Verstehen* Sie mich? | حرفم را می‌فهمید؟ | Do you understand me?
 Ich habe meinen Schlüssel *vergessen*. | کلیدم را جا گذاشتم. | I forgot my key.
 Kannst du mir das *erklären*? | می‌توانی این را برایم توضیح بدهی؟ | Can you explain that to me?
 Ich habe eine E-Mail *bekommen*. | یک ایمیل گرفتم. | I received an email.
+Wir *bestellen* zwei Pizzas. | دو پیتزا سفارش می‌دهیم. | We're ordering two pizzas.
+Ich habe mein Handy *verloren*. | گوشی‌ام را گم کرده‌ام. | I've lost my mobile.
+Er *erzählt* gern Geschichten. | او دوست دارد داستان تعریف کند. | He likes telling stories.
+Können Sie mir ein Restaurant *empfehlen*? | می‌توانید یک رستوران به من توصیه کنید؟ | Can you recommend a restaurant?
+Der Kurs *beginnt* um neun Uhr. | کلاس ساعت نه شروع می‌شود. | The course begins at nine.
 
 === de-conjunctions
 level: A2
@@ -399,9 +1149,9 @@ cat: sentences
 title.fa: حرف ربط‌های هم‌پایه: und، aber، oder، denn، sondern
 title.en: Coordinating conjunctions: und, aber, oder, denn, sondern
 title.de: Konjunktionen: und, aber, oder, denn, sondern
-keys: Konjunktion, conjunction, حرف ربط, und, aber, oder, denn, sondern, ADUSO, Position 0
+keys: Konjunktion, conjunction, حرف ربط, und, aber, oder, denn, sondern, ADUSO, Position 0, aber oder sondern, denn oder weil, ولی, یا, بلکه, چون
 words: und, aber, oder, denn, sondern
-see: de-weil-dass, de-word-order-v2
+see: de-weil-dass, de-word-order-v2, de-nicht-position
 --- fa
 این پنج حرف ربط دو جمله‌ی اصلی را به هم وصل می‌کنند و ترتیب کلمات را عوض نمی‌کنند (در «جایگاه صفر» هستند): aber، denn، und، sondern، oder (برای حفظ کردن: ADUSO).
 
@@ -410,6 +1160,20 @@ see: de-weil-dass, de-word-order-v2
 • sondern = بلکه، فقط بعد از جمله‌ی منفی: Das ist nicht rot, sondern blau.
 
 قبل از aber، denn و sondern ویرگول لازم است.
+
+«جایگاه صفر» یعنی حرف ربط در شمارش حساب نمی‌شود. بعد از آن یک جمله‌ی کامل با فعل در جایگاه دوم می‌آید: …, aber morgen habe ich Zeit. (morgen جایگاه اول، habe جایگاه دوم)
+
+اگر فاعل دو جمله یکی باشد، بعد از und و oder می‌شود آن را حذف کرد: Ich stehe auf und trinke Kaffee. قبل از und و oder معمولاً ویرگول لازم نیست.
+
+aber یا sondern؟ aber چیزی را اضافه یا محدود می‌کند (ولی)؛ sondern جانشینِ چیزی می‌شود که منفی شد (نه این، بلکه آن): Das Auto ist nicht neu, aber gut. / Das Auto ist nicht neu, sondern alt.
+
+اشتباه رایج: denn را با weil یکی می‌گیرند و فعل را آخر می‌برند: …, denn ich keine Zeit habe → …, denn ich habe keine Zeit.
+
+اشتباه رایج: بعد از جمله‌ی منفی aber به جای sondern: Ich trinke nicht Tee, aber Kaffee → Ich trinke nicht Tee, sondern Kaffee.
+
+اشتباه رایج: بعد از und dann فاعل را قبل از فعل می‌گذارند. اینجا dann جایگاه اول است، نه und: und dann ich gehe nach Hause → und dann gehe ich nach Hause.
+
+نکته: denn در جواب Warum? تنها نمی‌آید؛ برای جواب کوتاه weil لازم است: Warum kommst du nicht? – Weil ich krank bin.
 --- en
 These five conjunctions join two main clauses and do not change the word order ("position 0"): aber, denn, und, sondern, oder (memory aid: ADUSO).
 
@@ -418,14 +1182,43 @@ These five conjunctions join two main clauses and do not change the word order (
 • sondern = but rather, only after a negative: Das ist nicht rot, sondern blau.
 
 Put a comma before aber, denn and sondern.
+
+"Position 0" means the conjunction is not counted. After it comes a complete clause with the verb in position 2: …, aber morgen habe ich Zeit. (morgen is position 1, habe position 2)
+
+If both clauses have the same subject, it can be left out after und and oder: Ich stehe auf und trinke Kaffee. No comma is usually needed before und and oder.
+
+aber or sondern? aber adds or limits (but); sondern replaces something that was negated (not this, but that): Das Auto ist nicht neu, aber gut. / Das Auto ist nicht neu, sondern alt.
+
+Common mistake: treating denn like weil and moving the verb to the end: …, denn ich keine Zeit habe → …, denn ich habe keine Zeit.
+
+Common mistake: aber instead of sondern after a negative: Ich trinke nicht Tee, aber Kaffee → Ich trinke nicht Tee, sondern Kaffee.
+
+Common mistake: putting the subject before the verb after und dann. Here dann is position 1, not und: und dann ich gehe nach Hause → und dann gehe ich nach Hause.
+
+Note: denn cannot stand alone as an answer to Warum?; a short answer needs weil: Warum kommst du nicht? – Weil ich krank bin.
 --- de
 und, oder, aber, denn, sondern verbinden Hauptsätze; sie stehen auf Position 0, danach normale Wortstellung. sondern nur nach Negation. Komma vor aber, denn, sondern.
+
+Position 0 bedeutet: Nach der Konjunktion folgt ein normaler Hauptsatz mit dem Verb auf Position 2: …, aber morgen habe ich Zeit. Bei gleichem Subjekt kann es nach und / oder wegfallen: Ich stehe auf und trinke Kaffee.
+
+aber oder sondern? aber schränkt ein oder ergänzt, sondern ersetzt das Verneinte: nicht neu, aber gut / nicht neu, sondern alt.
+
+Typischer Fehler: Verbendstellung nach denn: …, denn ich keine Zeit habe → …, denn ich habe keine Zeit. aber statt sondern: Ich trinke nicht Tee, aber Kaffee → Ich trinke nicht Tee, sondern Kaffee.
+
+Typischer Fehler: und dann ich gehe → und dann gehe ich (dann steht auf Position 1).
+
+Hinweis: Als Antwort auf eine Warum-Frage steht weil, nicht denn: Warum kommst du nicht? – Weil ich krank bin.
 --- examples
 Ich trinke Tee *und* meine Frau trinkt Kaffee. | من چای می‌خورم و همسرم قهوه. | I drink tea and my wife drinks coffee.
 Das Hotel ist schön, *aber* teuer. | هتل قشنگ است، ولی گران. | The hotel is nice but expensive.
 Ich komme nicht mit, *denn* ich habe keine Zeit. | با شما نمی‌آیم، چون وقت ندارم. | I'm not coming, because I don't have time.
 Er wohnt nicht in München, *sondern* in Köln. | او نه در مونیخ، بلکه در کلن زندگی می‌کند. | He doesn't live in Munich but in Cologne.
 Möchtest du Tee *oder* Kaffee? | چای می‌خواهی یا قهوه؟ | Would you like tea or coffee?
+Ich habe Hunger, *aber* der Kühlschrank ist leer. | گرسنه‌ام، ولی یخچال خالی است. | I'm hungry, but the fridge is empty.
+Wir gehen ins Kino *oder* wir bleiben zu Hause. | به سینما می‌رویم یا خانه می‌مانیم. | We'll go to the cinema or stay at home.
+Er trinkt keinen Kaffee, *sondern* Tee. | او قهوه نمی‌خورد، بلکه چای می‌خورد. | He doesn't drink coffee but tea.
+Ich nehme ein Taxi, *denn* es regnet. | تاکسی می‌گیرم، چون باران می‌آید. | I'm taking a taxi because it's raining.
+Sie steht auf *und* trinkt einen Kaffee. | بلند می‌شود و یک قهوه می‌خورد. | She gets up and drinks a coffee.
 
 === de-weil-dass
 level: A2
@@ -433,9 +1226,9 @@ cat: sentences
 title.fa: جمله‌ی وابسته: weil، dass، wenn، ob — فعل به آخر جمله می‌رود
 title.en: Subordinate clauses: weil, dass, wenn – the verb goes to the end
 title.de: Nebensätze mit weil, dass, wenn – Verb am Ende
-keys: Nebensatz, subordinate clause, جمله وابسته, weil, dass, wenn, obwohl, فعل آخر جمله, Verb am Ende, because, that, if
+keys: Nebensatz, subordinate clause, جمله وابسته, weil, dass, wenn, obwohl, فعل آخر جمله, Verb am Ende, because, that, if, ob, whether, چون, که, اگر, comma
 words: weil, dass, wenn, obwohl, ob, damit, als, bevor, nachdem, während
-see: de-conjunctions, de-temporal-clauses, de-indirect-questions, de-word-order-v2
+see: de-conjunctions, de-temporal-clauses, de-indirect-questions, de-word-order-v2, de-wenn-ob
 --- fa
 حرف ربط‌هایی مثل weil (چون)، dass (که)، wenn (اگر / وقتی)، obwohl (با اینکه) یک «جمله‌ی وابسته» می‌سازند. در جمله‌ی وابسته، فعل صرف‌شده به آخر جمله می‌رود: …, weil ich krank bin.
 
@@ -444,6 +1237,20 @@ see: de-conjunctions, de-temporal-clauses, de-indirect-questions, de-word-order-
 • جمله‌ی وابسته همیشه با ویرگول جدا می‌شود.
 
 اگر جمله‌ی وابسته اول بیاید، کل آن جایگاه اول را می‌گیرد، پس فعل جمله‌ی اصلی بلافاصله بعد از ویرگول می‌آید: Wenn ich Zeit habe, komme ich.
+
+ob (آیا) هم جمله‌ی وابسته می‌سازد و برای سؤال بله/خیرِ غیرمستقیم است: Ich weiß nicht, ob er kommt. (فرق wenn و ob در درس جداگانه‌ای آمده است.)
+
+در جمله‌ی وابسته، فاعل معمولاً درست بعد از حرف ربط می‌آید: …, weil meine Schwester heute Geburtstag hat.
+
+dass را در گفتار گاهی حذف می‌کنند؛ آن‌وقت جمله‌ی دوم ترتیب عادی دارد: Ich glaube, er hat recht. = Ich glaube, dass er recht hat.
+
+اشتباه رایج: در فارسی بعد از «چون» ترتیب کلمات عوض نمی‌شود، پس فعل را وسط جمله می‌گذارند: …, weil ich bin müde → …, weil ich müde bin.
+
+اشتباه رایج: وقتی جمله‌ی وابسته اول می‌آید، فاعل جمله‌ی اصلی را قبل از فعل می‌گذارند: Wenn ich Zeit habe, ich komme → Wenn ich Zeit habe, komme ich.
+
+اشتباه رایج: فعل جداشدنی را در جمله‌ی وابسته جدا می‌کنند: …, weil ich früh stehe auf → …, weil ich früh aufstehe.
+
+نکته: «که» فارسی همیشه dass نیست. بعد از کلمه‌ی پرسشی، خودِ آن کلمه جمله را شروع می‌کند: Ich weiß nicht, wo er wohnt.
 --- en
 Conjunctions like weil (because), dass (that), wenn (if/when) and obwohl (although) start a subordinate clause. In it the conjugated verb goes to the very end: …, weil ich krank bin.
 
@@ -452,8 +1259,30 @@ Conjunctions like weil (because), dass (that), wenn (if/when) and obwohl (althou
 • always separate it with a comma.
 
 If the subordinate clause comes first, it counts as position 1, so the main verb follows right after the comma: Wenn ich Zeit habe, komme ich.
+
+ob (whether) also starts a subordinate clause; it is used for indirect yes/no questions: Ich weiß nicht, ob er kommt. (The difference between wenn and ob has its own lesson.)
+
+In a subordinate clause the subject usually comes right after the conjunction: …, weil meine Schwester heute Geburtstag hat.
+
+In speech dass is sometimes left out; the second clause then has normal word order: Ich glaube, er hat recht. = Ich glaube, dass er recht hat.
+
+Common mistake: Persian (and English) keep normal word order after "because", so learners leave the verb in the middle: …, weil ich bin müde → …, weil ich müde bin.
+
+Common mistake: when the subordinate clause comes first, putting the main subject before the verb: Wenn ich Zeit habe, ich komme → Wenn ich Zeit habe, komme ich.
+
+Common mistake: splitting a separable verb in the subordinate clause: …, weil ich früh stehe auf → …, weil ich früh aufstehe.
+
+Note: Persian "ke" is not always dass. After a question word, the question word itself starts the clause: Ich weiß nicht, wo er wohnt.
 --- de
 In Nebensätzen (weil, dass, wenn, obwohl, ob …) steht das konjugierte Verb am Ende. Steht der Nebensatz vorne, beginnt der Hauptsatz mit dem Verb: Wenn ich Zeit habe, komme ich.
+
+Auch ob leitet einen Nebensatz ein (indirekte Ja/Nein-Frage): Ich weiß nicht, ob er kommt. Das Subjekt steht meist direkt nach der Konjunktion. Ohne dass bleibt die Hauptsatzstellung: Ich glaube, er hat recht.
+
+Typischer Fehler: Verb nicht am Ende: …, weil ich bin müde → …, weil ich müde bin. Nach vorangestelltem Nebensatz: Wenn ich Zeit habe, ich komme → Wenn ich Zeit habe, komme ich.
+
+Typischer Fehler: trennbares Verb im Nebensatz getrennt: …, weil ich früh stehe auf → …, weil ich früh aufstehe.
+
+Hinweis: Nach einem Fragewort leitet das Fragewort selbst den Nebensatz ein: Ich weiß nicht, wo er wohnt.
 --- table
 Hauptsatz | Nebensatz
 Ich *bin* müde. | …, *weil* ich müde *bin*.
@@ -467,6 +1296,87 @@ Ich glaube, *dass* er recht *hat*. | فکر می‌کنم حق با اوست. | 
 *Wenn* das Wetter gut *ist*, gehen wir schwimmen. | اگر هوا خوب باشد، شنا می‌رویم. | If the weather is good, we'll go swimming.
 Sie kommt nicht, *obwohl* sie Zeit *hat*. | نمی‌آید، با اینکه وقت دارد. | She isn't coming although she has time.
 Er sagt, *dass* er heute nicht kommen *kann*. | می‌گوید امروز نمی‌تواند بیاید. | He says he can't come today.
+Ich bleibe heute zu Hause, *weil* ich Kopfschmerzen *habe*. | امروز خانه می‌مانم، چون سردرد دارم. | I'm staying at home today because I have a headache.
+*Weil* es *regnet*, nehmen wir den Bus. | چون باران می‌آید، با اتوبوس می‌رویم. | Because it's raining, we'll take the bus.
+Ich hoffe, *dass* du bald gesund *wirst*. | امیدوارم زود خوب شوی. | I hope you get well soon.
+Ruf mich an, *wenn* du in Berlin *ankommst*. | وقتی به برلین رسیدی، به من زنگ بزن. | Call me when you arrive in Berlin.
+Ich weiß nicht, *ob* er heute *kommt*. | نمی‌دانم امروز می‌آید یا نه. | I don't know if he's coming today.
+
+=== de-wenn-ob
+level: A2
+cat: sentences
+title.fa: wenn یا ob؟ «اگر» یا «آیا»
+title.en: wenn or ob? "if" as a condition or "if/whether" as a question
+title.de: wenn oder ob?
+keys: wenn, ob, if, whether, اگر, آیا, یا نه, Nebensatz, indirekte Frage, Bedingung, condition, falls
+words: wenn, ob, falls
+see: de-weil-dass, de-indirect-questions, de-temporal-clauses
+--- fa
+در انگلیسی هر دو را if می‌گویند، ولی آلمانی دو کلمه‌ی جدا دارد:
+
+• wenn: اگر (شرط) یا وقتی / هر وقت: Wenn es regnet, bleibe ich zu Hause.
+
+• ob: آیا … (یا نه)، برای سؤال بله/خیرِ غیرمستقیم: Ich weiß nicht, ob es regnet.
+
+تست ساده: اگر در فارسی بتوانی «آیا» یا «… یا نه» بگذاری، ob است. اگر «اگر» یا «وقتی» معنی می‌دهد، wenn است.
+
+ob بعد از فعل‌هایی مثل wissen، fragen، nicht sicher sein، keine Ahnung haben و überlegen می‌آید، و بعد از سؤال‌هایی مثل Weißt du …?: Weißt du, ob der Laden heute offen ist?
+
+هر دو جمله‌ی وابسته می‌سازند، پس فعل صرف‌شده به آخر می‌رود و قبلشان ویرگول می‌آید. جمله‌ی wenn می‌تواند اول بیاید؛ جمله‌ی ob معمولاً بعد از جمله‌ی اصلی است.
+
+اشتباه رایج: ترجمه از if انگلیسی و گذاشتن wenn برای سؤال: Ich weiß nicht, wenn er kommt → Ich weiß nicht, ob er kommt.
+
+اشتباه رایج: در فارسی بعد از «آیا» ترتیب جمله عوض نمی‌شود، پس ترتیب سؤال را نگه می‌دارند: Ich frage ihn, ob kommt er mit → Ich frage ihn, ob er mitkommt.
+
+اشتباه رایج: ob هیچ‌وقت شرط نیست. برای شرط wenn یا falls می‌آید: Ob du Zeit hast, ruf mich an → Wenn du Zeit hast, ruf mich an.
+
+نکته: «یا نه» در آخر جمله‌ی ob اختیاری است: Ich weiß nicht, ob er kommt oder nicht. برای یک بار در گذشته به جای wenn از als استفاده می‌شود (درس جمله‌های زمانی).
+--- en
+English uses "if" for both, but German has two separate words:
+
+• wenn: if (condition) or when / whenever: Wenn es regnet, bleibe ich zu Hause.
+
+• ob: if / whether, for indirect yes/no questions: Ich weiß nicht, ob es regnet.
+
+Simple test: if you can say "whether" (or Persian "âyâ … yâ na"), use ob. If it means "on condition that" or "when", use wenn.
+
+ob follows verbs like wissen, fragen, nicht sicher sein, keine Ahnung haben and überlegen, and questions like Weißt du …?: Weißt du, ob der Laden heute offen ist?
+
+Both start a subordinate clause, so the conjugated verb goes to the end and a comma comes before them. A wenn-clause can come first; an ob-clause usually follows the main clause.
+
+Common mistake: translating English "if" and using wenn for a question: Ich weiß nicht, wenn er kommt → Ich weiß nicht, ob er kommt.
+
+Common mistake: keeping question word order after ob, as Persian does after "âyâ": Ich frage ihn, ob kommt er mit → Ich frage ihn, ob er mitkommt.
+
+Common mistake: ob is never a condition. Use wenn or falls: Ob du Zeit hast, ruf mich an → Wenn du Zeit hast, ruf mich an.
+
+Note: "or not" at the end of an ob-clause is optional: Ich weiß nicht, ob er kommt oder nicht. For a single event in the past, use als instead of wenn (see the time-clause lesson).
+--- de
+wenn leitet eine Bedingung oder eine Zeitangabe ein (Wenn es regnet, bleibe ich zu Hause.). ob leitet eine indirekte Ja/Nein-Frage ein (Ich weiß nicht, ob es regnet.). ob steht nach wissen, fragen, nicht sicher sein, keine Ahnung haben, überlegen.
+
+Beide Konjunktionen leiten Nebensätze ein: Das Verb steht am Ende, davor steht ein Komma. Der wenn-Satz kann vorne stehen; der ob-Satz steht meist nach dem Hauptsatz.
+
+Typischer Fehler: wenn statt ob (Englisch "if"): Ich weiß nicht, wenn er kommt → Ich weiß nicht, ob er kommt.
+
+Typischer Fehler: Fragestellung nach ob: Ich frage ihn, ob kommt er mit → Ich frage ihn, ob er mitkommt. ob als Bedingung: Ob du Zeit hast, ruf mich an → Wenn du Zeit hast, ruf mich an.
+
+Hinweis: oder nicht am Ende ist möglich: …, ob er kommt oder nicht. Für ein einmaliges Ereignis in der Vergangenheit steht als statt wenn.
+--- table
+wenn (Bedingung / Zeit) | ob (Ja/Nein-Frage)
+*Wenn* du Zeit hast, komm vorbei. | Ich weiß nicht, *ob* du Zeit hast.
+*Wenn* es regnet, bleibe ich zu Hause. | Weißt du, *ob* es morgen regnet?
+Ruf mich an, *wenn* du ankommst. | Er fragt, *ob* wir mitkommen.
+--- examples
+*Wenn* ich Zeit *habe*, rufe ich dich an. | اگر وقت داشته باشم، به تو زنگ می‌زنم. | If I have time, I'll call you.
+Ich weiß nicht, *ob* ich Zeit *habe*. | نمی‌دانم وقت دارم یا نه. | I don't know if I'll have time.
+Weißt du, *ob* der Supermarkt heute offen *ist*? | می‌دانی سوپرمارکت امروز باز است یا نه؟ | Do you know if the supermarket is open today?
+*Wenn* du Hunger *hast*, mache ich dir ein Brot. | اگر گرسنه‌ای، برایت یک ساندویچ درست می‌کنم. | If you're hungry, I'll make you a sandwich.
+Er fragt, *ob* wir morgen *mitkommen*. | می‌پرسد آیا فردا با او می‌آییم. | He's asking if we're coming along tomorrow.
+Ich bin nicht sicher, *ob* das richtig *ist*. | مطمئن نیستم این درست باشد. | I'm not sure if that's right.
+Sag mir Bescheid, *wenn* du fertig *bist*. | وقتی کارت تمام شد، خبرم کن. | Let me know when you're done.
+Kannst du fragen, *ob* noch Plätze frei *sind*? | می‌توانی بپرسی هنوز جای خالی هست یا نه؟ | Can you ask whether there are still seats free?
+*Wenn* es morgen *regnet*, gehen wir ins Museum. | اگر فردا باران بیاید، به موزه می‌رویم. | If it rains tomorrow, we'll go to the museum.
+Ich habe keine Ahnung, *ob* sie verheiratet *ist*. | هیچ نمی‌دانم ازدواج کرده یا نه. | I have no idea whether she's married.
 
 === de-comparison
 level: A2
@@ -474,9 +1384,9 @@ cat: adjectives
 title.fa: مقایسه‌ی صفت‌ها: größer، am größten
 title.en: Comparison: größer, am größten
 title.de: Komparativ und Superlativ
-keys: Komparativ, Superlativ, comparative, superlative, مقایسه, صفت تفضیلی, عالی, als, wie, so wie, besser, am besten, mehr, lieber
+keys: Komparativ, Superlativ, comparative, superlative, مقایسه, صفت تفضیلی, عالی, als, wie, so wie, besser, am besten, mehr, lieber, nicht so wie, viel größer, noch, more, than, as
 words: als, wie, besser, am besten, mehr, am meisten, lieber, am liebsten, größer, älter
-see: de-adjective-endings
+see: de-adjective-endings, de-adj-endings-weak, de-adj-endings-mixed
 --- fa
 • صفت تفضیلی (بیشتر): صفت + er: schnell → schneller. مقایسه با als: Er ist größer als ich.
 • صفت عالی (بیشترین): am + صفت + sten: am schnellsten. یا قبل از اسم: der schnellste Zug.
@@ -487,6 +1397,20 @@ see: de-adjective-endings
 بی‌قاعده‌ها را حفظ کن: gut → besser → am besten، viel → mehr → am meisten، gern → lieber → am liebsten، hoch → höher → am höchsten، nah → näher → am nächsten.
 
 اگر صفت به ‎-t، ‎-d، ‎-s، ‎-ß، ‎-z‎ تمام شود، در عالی ‎-esten‎ می‌گیرد: am kältesten، am heißesten.
+
+صفت تفضیلی و عالی وقتی قبل از اسم بیایند، مثل صفت‌های دیگر پسوند می‌گیرند: ein größeres Auto، der schnellste Zug، die besten Freunde.
+
+• als فقط بعد از تفضیلی می‌آید (größer als)؛ wie برای برابری است (so groß wie). نابرابری منفی: nicht so … wie: Er ist nicht so alt wie ich.
+
+• برای قوی‌تر کردن تفضیلی viel یا noch می‌آید: viel größer (خیلی بزرگ‌تر)، noch schöner (حتی قشنگ‌تر).
+
+اشتباه رایج: در فارسی برای مقایسه «از» می‌آید، پس von یا aus می‌گذارند: Er ist größer von mir → Er ist größer als ich.
+
+اشتباه رایج: mehr را مثل more انگلیسی با صفت می‌آورند: mehr schön → schöner، mehr interessant → interessanter. در آلمانی صفت‌های بلند هم ‎-er‎ می‌گیرند.
+
+اشتباه رایج: wie به جای als بعد از تفضیلی (در محاوره‌ی بعضی مناطق شنیده می‌شود، ولی در زبان معیار غلط است): Er ist größer wie ich → Er ist größer als ich.
+
+نکته: groß استثناست و در عالی ‎-esten‎ نمی‌گیرد: am größten. صفت‌های ‎-sch‎ هم ‎-esten‎ می‌گیرند: am frischesten. صفت‌های ‎-el‎ و ‎-er‎ در تفضیلی e را می‌اندازند: dunkel → dunkler، teuer → teurer.
 --- en
 • Comparative: adjective + er: schnell → schneller. Compare with als: Er ist größer als ich.
 • Superlative: am + adjective + sten: am schnellsten, or before a noun: der schnellste Zug.
@@ -497,8 +1421,30 @@ Most one-syllable adjectives add an umlaut: alt → älter → am ältesten, gro
 Irregular: gut → besser → am besten, viel → mehr → am meisten, gern → lieber → am liebsten, hoch → höher, nah → näher → am nächsten.
 
 Adjectives ending in -t, -d, -s, -ß, -z take -esten: am kältesten.
+
+Comparatives and superlatives before a noun take normal adjective endings: ein größeres Auto, der schnellste Zug, die besten Freunde.
+
+• als comes only after a comparative (größer als); wie is for equality (so groß wie). Negative: nicht so … wie: Er ist nicht so alt wie ich.
+
+• To make a comparative stronger use viel or noch: viel größer (much bigger), noch schöner (even nicer).
+
+Common mistake: Persian uses "az" (from) to compare, so learners say von or aus: Er ist größer von mir → Er ist größer als ich.
+
+Common mistake: using mehr like English "more" with long adjectives: mehr schön → schöner, mehr interessant → interessanter. In German even long adjectives add -er.
+
+Common mistake: wie instead of als after a comparative (heard in some regions, but wrong in standard German): Er ist größer wie ich → Er ist größer als ich.
+
+Note: groß is an exception and has no -esten: am größten. Adjectives in -sch also take -esten: am frischesten. Adjectives in -el and -er drop the e in the comparative: dunkel → dunkler, teuer → teurer.
 --- de
 Komparativ: -er (+ als), Superlativ: am -sten. Gleichheit: so … wie. Oft Umlaut (alt – älter – am ältesten). Unregelmäßig: gut – besser – am besten, viel – mehr – am meisten, gern – lieber – am liebsten.
+
+Vor einem Nomen bekommen Komparativ und Superlativ Adjektivendungen: ein größeres Auto, der schnellste Zug. Negativ: nicht so … wie. Verstärkung: viel größer, noch schöner.
+
+Typischer Fehler: von statt als (Persisch "az"): Er ist größer von mir → Er ist größer als ich. mehr + Adjektiv wie im Englischen: mehr interessant → interessanter.
+
+Typischer Fehler: wie nach dem Komparativ: Er ist größer wie ich → Er ist größer als ich.
+
+Hinweis: am größten (ohne -e-), am frischesten; dunkel → dunkler, teuer → teurer.
 --- table
 Positiv | Komparativ | Superlativ
 schnell | schneller | am schnellsten
@@ -513,6 +1459,11 @@ Mein Bruder ist *so groß wie* ich. | برادرم هم‌قد من است. | My
 Ich trinke *lieber* Tee *als* Kaffee. | چای را به قهوه ترجیح می‌دهم. | I prefer tea to coffee.
 Im Winter ist es hier *am kältesten*. | اینجا زمستان از همه سردتر است. | It's coldest here in winter.
 Das ist das *beste* Restaurant der Stadt. | این بهترین رستوران شهر است. | This is the best restaurant in town.
+Mein Handy ist *nicht so teuer wie* deins. | گوشی من به گرانیِ گوشی تو نیست. | My phone isn't as expensive as yours.
+Heute ist es *viel wärmer als* gestern. | امروز خیلی گرم‌تر از دیروز است. | It's much warmer today than yesterday.
+Wer ist *am ältesten* in deiner Familie? | در خانواده‌تان چه کسی از همه بزرگ‌تر است؟ | Who is the oldest in your family?
+Ich suche eine *größere* Wohnung. | دنبال یک آپارتمان بزرگ‌تر می‌گردم. | I'm looking for a bigger flat.
+Am Wochenende schlafe ich *am liebsten* lange. | آخر هفته بیشتر از هر چیز دوست دارم زیاد بخوابم. | At the weekend I like sleeping in most of all.
 
 === de-adjective-endings
 level: A2
@@ -520,8 +1471,8 @@ cat: adjectives
 title.fa: پسوند صفت‌ها قبل از اسم: der gute Mann، ein guter Mann
 title.en: Adjective endings: der gute Mann, ein guter Mann
 title.de: Adjektivdeklination
-keys: Adjektivendung, adjective endings, پسوند صفت, صرف صفت, schwach, stark, gemischt, guten, guter, gutes
-see: de-gender-articles, de-nominative-accusative, de-dative, de-comparison
+keys: Adjektivendung, adjective endings, پسوند صفت, صرف صفت, schwach, stark, gemischt, guten, guter, gutes, Adjektiv vor Nomen, صفت قبل از اسم, endings overview
+see: de-gender-articles, de-nominative-accusative, de-dative, de-comparison, de-adj-endings-weak, de-adj-endings-mixed, de-adj-endings-strong
 --- fa
 صفت بعد از اسم (Der Mann ist gut) پسوند ندارد. ولی وقتی قبل از اسم می‌آید، پسوند می‌گیرد. سه حالت هست:
 
@@ -532,6 +1483,18 @@ see: de-gender-articles, de-nominative-accusative, de-dative, de-comparison
 ۳) بدون حرف تعریف: صفت پسوند حرف تعریف را می‌گیرد: guter Wein (der)، frische Milch (die)، kaltes Wasser (das)، mit kaltem Wasser (dem).
 
 قاعده‌ی ساده: «یک کلمه باید جنس و حالت را نشان دهد». اگر حرف تعریف نشان داده، صفت ‎-e/-en‎ می‌گیرد؛ اگر نه، صفت خودش نشان می‌دهد.
+
+این درس خلاصه است. برای هر حالت یک درس جداگانه با جزئیات و تمرین هست: بعد از der/die/das، بعد از ein/kein/mein، و بدون حرف تعریف.
+
+راه سریع برای حالت ۱: پنج جا ‎-e‎ دارد (Nominativ مفرد در هر سه جنس، و Akkusativ مؤنث و خنثی). همه‌ی جاهای دیگر، و همه‌ی جمع‌ها، ‎-en‎.
+
+وقتی دو صفت پشت سر هم می‌آیند، هر دو یک پسوند می‌گیرند: ein schönes, großes Haus، mit dem netten, jungen Mann.
+
+اشتباه رایج: در فارسی صفت بعد از اسم می‌آید و با کسره وصل می‌شود (ماشینِ نو)، پس فارسی‌زبان‌ها صفت را بعد از اسم می‌گذارند: das Auto neu → das neue Auto.
+
+اشتباه رایج: صفت بدون پسوند قبل از اسم: ein neu Auto → ein neues Auto. فقط وقتی صفت بعد از sein می‌آید (Das Auto ist neu) پسوند ندارد.
+
+نکته: چند صفت اصلاً پسوند نمی‌گیرند، مثل lila و rosa: ein lila Kleid. صفت‌هایی مثل teuer و dunkel e را می‌اندازند: ein teures Auto، im dunklen Zimmer. hoch قبل از اسم hoh- می‌شود: ein hohes Haus.
 --- en
 An adjective after the noun (Der Mann ist gut) has no ending. Before a noun it takes one. Three situations:
 
@@ -542,8 +1505,26 @@ An adjective after the noun (Der Mann ist gut) has no ending. Before a noun it t
 3) Without an article: the adjective takes the article's ending: guter Wein, frische Milch, kaltes Wasser, mit kaltem Wasser.
 
 Simple rule: one word must show gender and case. If the article shows it, the adjective gets -e/-en; if not, the adjective shows it.
+
+This lesson is an overview. Each situation has its own detailed lesson with practice: after der/die/das, after ein/kein/mein, and without an article.
+
+Quick rule for situation 1: -e in five places (nominative singular of all three genders, feminine and neuter accusative). Everywhere else, and in all plurals, -en.
+
+Two adjectives in a row take the same ending: ein schönes, großes Haus, mit dem netten, jungen Mann.
+
+Common mistake: in Persian the adjective follows the noun, joined by the ezafe (mâshin-e now), so learners put it after the noun: das Auto neu → das neue Auto.
+
+Common mistake: no ending before the noun: ein neu Auto → ein neues Auto. Only after sein (Das Auto ist neu) is there no ending.
+
+Note: a few adjectives never take endings, such as lila and rosa: ein lila Kleid. Adjectives like teuer and dunkel drop an e: ein teures Auto, im dunklen Zimmer. hoch becomes hoh- before a noun: ein hohes Haus.
 --- de
 Nach bestimmtem Artikel: -e (Nom. Sg., Akk. f/n) sonst -en. Nach ein/kein/mein: ohne Artikelendung zeigt das Adjektiv das Genus (ein guter Mann, ein gutes Kind). Ohne Artikel: Adjektiv hat die Artikelendung (kaltes Wasser, mit kaltem Wasser).
+
+Diese Lektion ist ein Überblick; für jeden Fall gibt es eine eigene Lektion (nach bestimmtem Artikel, nach ein/kein/mein, ohne Artikel). Faustregel für Fall 1: -e an fünf Stellen (Nominativ Singular, Akkusativ feminin und neutral), sonst -en. Mehrere Adjektive haben dieselbe Endung: ein schönes, großes Haus.
+
+Typischer Fehler: Adjektiv nach dem Nomen wie im Persischen (Ezafe): das Auto neu → das neue Auto. Oder ohne Endung: ein neu Auto → ein neues Auto.
+
+Hinweis: lila und rosa bleiben ohne Endung. teuer → ein teures Auto, dunkel → im dunklen Zimmer, hoch → ein hohes Haus.
 --- table
 nach der/die/das | maskulin | feminin | neutral | Plural
 Nominativ | der gute Wein | die gute Milch | das gute Brot | die guten Äpfel
@@ -559,6 +1540,228 @@ Ich habe einen *neuen* Computer. | یک کامپیوتر جدید دارم. | I 
 Sie wohnt in einem *kleinen* Dorf. | او در یک روستای کوچک زندگی می‌کند. | She lives in a small village.
 Ich trinke gern *kaltes* Wasser. | آب سرد را دوست دارم. | I like drinking cold water.
 Das ist ein *schönes* Geschenk. | این هدیه‌ی قشنگی است. | That's a lovely present.
+Wir haben eine *große* Wohnung gemietet. | یک آپارتمان بزرگ اجاره کرده‌ایم. | We've rented a big flat.
+Ich suche den *roten* Pullover. | دنبال پلیور قرمز می‌گردم. | I'm looking for the red jumper.
+Er fährt ein *altes* Auto. | او یک ماشین قدیمی دارد. | He drives an old car.
+Das Hotel hat *schöne* Zimmer. | هتل اتاق‌های قشنگی دارد. | The hotel has nice rooms.
+Wir wohnen in einem *alten* Haus mit einem *großen* Garten. | در یک خانه‌ی قدیمی با یک باغ بزرگ زندگی می‌کنیم. | We live in an old house with a big garden.
+
+=== de-adj-endings-weak
+level: A2
+cat: adjectives
+title.fa: پسوند صفت بعد از der/die/das: der neue Film، den neuen Film
+title.en: Adjective endings after der/die/das (weak): der neue Film, den neuen Film
+title.de: Adjektivdeklination nach dem bestimmten Artikel
+keys: schwache Deklination, weak declension, bestimmter Artikel, Adjektivendung, adjective endings, پسوند صفت, صفت بعد از der, -e, -en, dieser, jeder, welcher, alle
+see: de-adjective-endings, de-adj-endings-mixed, de-adj-endings-strong, de-demonstratives
+--- fa
+بعد از حرف تعریف معین (der، die، das) خودِ حرف تعریف جنس و حالت را نشان می‌دهد. پس صفت فقط دو پسوند ساده دارد: ‎-e‎ یا ‎-en‎.
+
+‎-e‎ فقط در پنج جا می‌آید:
+
+• Nominativ مفرد در هر سه جنس: der neue Film، die neue Lampe، das neue Auto
+
+• Akkusativ مؤنث و خنثی: die neue Lampe، das neue Auto
+
+همه‌ی جاهای دیگر ‎-en‎ است: Akkusativ مذکر (den neuen Film)، همه‌ی Dativها (dem neuen Film، der neuen Lampe) و همه‌ی جمع‌ها (die neuen Filme، mit den neuen Filmen).
+
+همین قاعده بعد از dieser، jener، jeder، welcher، derselbe و alle (در جمع) هم هست: dieser alte Mann، jedes kleine Kind، alle neuen Kollegen.
+
+اشتباه رایج: در فارسی صفت بعد از اسم می‌آید و پسوند نمی‌گیرد، پس پسوند را فراموش می‌کنند: der neu Film → der neue Film.
+
+اشتباه رایج: در جمع ‎-e‎ می‌گذارند، چون die شبیه مؤنث است: die neue Filme → die neuen Filme.
+
+اشتباه رایج: در Akkusativ مذکر فقط حرف تعریف را عوض می‌کنند: Ich sehe den neue Film → Ich sehe den neuen Film.
+
+نکته: صفتی که بعد از sein یا بعد از اسم می‌آید پسوند ندارد: Der Film ist neu. فقط صفتِ قبل از اسم پسوند می‌گیرد.
+--- en
+After the definite article (der, die, das) the article itself shows gender and case. So the adjective only has two simple endings: -e or -en.
+
+-e appears in only five places:
+
+• nominative singular of all three genders: der neue Film, die neue Lampe, das neue Auto
+
+• feminine and neuter accusative: die neue Lampe, das neue Auto
+
+Everywhere else it is -en: masculine accusative (den neuen Film), every dative (dem neuen Film, der neuen Lampe) and every plural (die neuen Filme, mit den neuen Filmen).
+
+The same rule applies after dieser, jener, jeder, welcher, derselbe and alle (plural): dieser alte Mann, jedes kleine Kind, alle neuen Kollegen.
+
+Common mistake: in Persian the adjective follows the noun and has no ending, so learners forget it: der neu Film → der neue Film.
+
+Common mistake: -e in the plural, because die looks feminine: die neue Filme → die neuen Filme.
+
+Common mistake: changing only the article in the masculine accusative: Ich sehe den neue Film → Ich sehe den neuen Film.
+
+Note: an adjective after sein or after the noun has no ending: Der Film ist neu. Only an adjective before a noun takes an ending.
+--- de
+Nach dem bestimmten Artikel zeigt der Artikel Genus und Kasus; das Adjektiv hat nur -e oder -en. -e steht im Nominativ Singular (der neue Film, die neue Lampe, das neue Auto) und im Akkusativ feminin und neutral (die neue Lampe, das neue Auto). Sonst immer -en: den neuen Film, dem neuen Film, der neuen Lampe, die neuen Filme.
+
+Genauso nach dieser, jener, jeder, welcher, derselbe und alle: dieser alte Mann, alle neuen Kollegen.
+
+Typischer Fehler: keine Endung: der neu Film → der neue Film. -e im Plural: die neue Filme → die neuen Filme. Akkusativ maskulin: Ich sehe den neue Film → Ich sehe den neuen Film.
+
+Hinweis: Prädikativ (Der Film ist neu) hat das Adjektiv keine Endung.
+--- table
+nach der/die/das | maskulin | feminin | neutral | Plural
+Nominativ | der neue Film | die neue Lampe | das neue Auto | die neuen Schuhe
+Akkusativ | den neuen Film | die neue Lampe | das neue Auto | die neuen Schuhe
+Dativ | dem neuen Film | der neuen Lampe | dem neuen Auto | den neuen Schuhen
+--- examples
+Der *neue* Film ist sehr lustig. | فیلم جدید خیلی خنده‌دار است. | The new film is very funny.
+Hast du den *neuen* Film schon gesehen? | فیلم جدید را دیده‌ای؟ | Have you seen the new film yet?
+Die *kleine* Bäckerei an der Ecke ist super. | نانوایی کوچکِ سر نبش عالی است. | The little bakery on the corner is great.
+Ich nehme das *blaue* Hemd. | پیراهن آبی را برمی‌دارم. | I'll take the blue shirt.
+Wir sprechen mit dem *neuen* Nachbarn. | با همسایه‌ی جدید صحبت می‌کنیم. | We're talking to the new neighbour.
+Sie wohnt in der *großen* Wohnung im dritten Stock. | او در آپارتمان بزرگِ طبقه‌ی سوم زندگی می‌کند. | She lives in the big flat on the third floor.
+Die *alten* Fotos sind sehr schön. | عکس‌های قدیمی خیلی قشنگ‌اند. | The old photos are very nice.
+Ich spiele gern mit den *kleinen* Kindern. | دوست دارم با بچه‌های کوچک بازی کنم. | I like playing with the little children.
+Dieser *schwarze* Kaffee ist zu stark. | این قهوه‌ی سیاه زیادی غلیظ است. | This black coffee is too strong.
+Jedes *neue* Wort schreibe ich in mein Heft. | هر کلمه‌ی جدید را در دفترم می‌نویسم. | I write every new word in my notebook.
+
+=== de-adj-endings-mixed
+level: A2
+cat: adjectives
+title.fa: پسوند صفت بعد از ein/kein/mein: ein neuer Film، einen neuen Film
+title.en: Adjective endings after ein/kein/mein (mixed): ein neuer Film, einen neuen Film
+title.de: Adjektivdeklination nach ein, kein und Possessivartikel
+keys: gemischte Deklination, mixed declension, unbestimmter Artikel, ein, kein, mein, Possessivartikel, Adjektivendung, adjective endings, پسوند صفت, صفت بعد از ein, -er, -es, -en
+see: de-adjective-endings, de-adj-endings-weak, de-adj-endings-strong, de-possessive
+--- fa
+ein، kein و ملکی‌ها (mein، dein، sein، ihr، unser، euer) در سه جا پسوند ندارند: Nominativ مذکر، Nominativ خنثی و Akkusativ خنثی. در این سه جا حرف تعریف جنس را نشان نمی‌دهد، پس صفت باید نشانش دهد:
+
+• مذکر Nominativ: ‎-er‎ (مثل der): ein neuer Film، mein alter Freund
+
+• خنثی Nominativ و Akkusativ: ‎-es‎ (مثل das): ein neues Auto، mein kleines Zimmer
+
+بقیه‌ی جاها درست مثل بعد از der است: مؤنث Nominativ و Akkusativ ‎-e‎ (eine neue Lampe)، و همه‌ی جاهای دیگر ‎-en‎ (einen neuen Film، mit einem neuen Auto، meine neuen Schuhe).
+
+ein جمع ندارد. در جمع، بعد از kein و ملکی‌ها همیشه ‎-en‎ می‌آید: keine neuen Schuhe، meine alten Freunde. جمعِ بدون حرف تعریف (neue Schuhe) قاعده‌ی درس «بدون حرف تعریف» را دارد.
+
+اشتباه رایج: در فارسی «یک فیلمِ جدید» و «آن فیلمِ جدید» فرقی ندارند، پس بعد از ein هم ‎-e‎ می‌گذارند: ein neue Film → ein neuer Film، ein neue Auto → ein neues Auto.
+
+اشتباه رایج: در Akkusativ مذکر ‎-er‎ را نگه می‌دارند: Ich habe einen neuer Computer → Ich habe einen neuen Computer.
+
+اشتباه رایج: پسوند ملکی را از روی صاحب (مرد یا زن) انتخاب می‌کنند. پسوند فقط به جنس و حالتِ اسمِ بعدی بستگی دارد: sein neue Freundin → seine neue Freundin.
+
+نکته: سؤال ساده برای خودت: «آیا ein یا mein پسوند دارد؟» اگر نه، صفت ‎-er‎ (مذکر) یا ‎-es‎ (خنثی) می‌گیرد. اگر بله، صفت ‎-e‎ یا ‎-en‎ می‌گیرد، مثل بعد از der.
+--- en
+ein, kein and the possessives (mein, dein, sein, ihr, unser, euer) have no ending in three places: masculine nominative, neuter nominative and neuter accusative. There the article doesn't show the gender, so the adjective must:
+
+• masculine nominative: -er (like der): ein neuer Film, mein alter Freund
+
+• neuter nominative and accusative: -es (like das): ein neues Auto, mein kleines Zimmer
+
+Everywhere else it is exactly as after der: feminine nominative and accusative -e (eine neue Lampe), all other places -en (einen neuen Film, mit einem neuen Auto, meine neuen Schuhe).
+
+ein has no plural. In the plural, after kein and possessives, the ending is always -en: keine neuen Schuhe, meine alten Freunde. A plural without an article (neue Schuhe) follows the "no article" lesson.
+
+Common mistake: Persian makes no difference between "a new film" and "the new film", so learners use -e after ein too: ein neue Film → ein neuer Film, ein neue Auto → ein neues Auto.
+
+Common mistake: keeping -er in the masculine accusative: Ich habe einen neuer Computer → Ich habe einen neuen Computer.
+
+Common mistake: choosing the possessive's ending by the owner (man or woman). The ending depends only on the gender and case of the noun that follows: sein neue Freundin → seine neue Freundin.
+
+Note: ask yourself "Does ein / mein have an ending?" If not, the adjective takes -er (masculine) or -es (neuter). If yes, the adjective takes -e or -en, as after der.
+--- de
+ein, kein und Possessivartikel haben im Nominativ maskulin sowie im Nominativ und Akkusativ neutral keine Endung. Dort zeigt das Adjektiv das Genus: ein neuer Film, mein alter Freund; ein neues Auto, mein kleines Zimmer. Sonst wie nach dem bestimmten Artikel: eine neue Lampe, einen neuen Film, mit einem neuen Auto. Plural nach kein / mein: immer -en (meine neuen Schuhe).
+
+Typischer Fehler: -e nach ein: ein neue Film → ein neuer Film, ein neue Auto → ein neues Auto. -er im Akkusativ: einen neuer Computer → einen neuen Computer.
+
+Typischer Fehler: Die Endung des Possessivartikels richtet sich nach dem Nomen, nicht nach dem Besitzer: sein neue Freundin → seine neue Freundin.
+
+Hinweis: Hat der Artikel keine Endung, bekommt das Adjektiv -er oder -es; sonst -e oder -en.
+--- table
+nach ein/kein/mein | maskulin | feminin | neutral | Plural (kein/mein)
+Nominativ | ein neuer Film | eine neue Lampe | ein neues Auto | meine neuen Schuhe
+Akkusativ | einen neuen Film | eine neue Lampe | ein neues Auto | meine neuen Schuhe
+Dativ | einem neuen Film | einer neuen Lampe | einem neuen Auto | meinen neuen Schuhen
+--- examples
+Das ist ein *guter* Film. | این فیلم خوبی است. | That's a good film.
+Ich habe ein *neues* Handy. | یک گوشی جدید دارم. | I've got a new mobile.
+Wir suchen eine *günstige* Wohnung. | دنبال یک آپارتمان ارزان می‌گردیم. | We're looking for an affordable flat.
+Er hat einen *kleinen* Hund. | او یک سگ کوچک دارد. | He has a small dog.
+Mein *alter* Freund kommt heute zu Besuch. | دوست قدیمی‌ام امروز به دیدنم می‌آید. | My old friend is coming to visit today.
+Sie arbeitet in einer *großen* Firma. | او در یک شرکت بزرگ کار می‌کند. | She works for a big company.
+Das ist kein *schlechtes* Angebot. | پیشنهاد بدی نیست. | That's not a bad offer.
+Hast du meine *neuen* Schuhe gesehen? | کفش‌های جدیدم را دیده‌ای؟ | Have you seen my new shoes?
+Ich fahre mit meinem *alten* Fahrrad zur Arbeit. | با دوچرخه‌ی قدیمی‌ام سر کار می‌روم. | I ride my old bike to work.
+Unser *neues* Auto ist rot. | ماشین جدیدمان قرمز است. | Our new car is red.
+
+=== de-adj-endings-strong
+level: A2
+cat: adjectives
+title.fa: پسوند صفت بدون حرف تعریف: kalter Kaffee، frische Milch
+title.en: Adjective endings without an article (strong): kalter Kaffee, frische Milch
+title.de: Adjektivdeklination ohne Artikel
+keys: starke Deklination, strong declension, ohne Artikel, Nullartikel, Adjektivendung, adjective endings, پسوند صفت, بدون حرف تعریف, Guten Morgen, viele, zwei, -er, -es, -em
+see: de-adjective-endings, de-adj-endings-weak, de-adj-endings-mixed, de-dative
+--- fa
+وقتی حرف تعریفی نیست، صفت خودش پسوندِ حرف تعریف را می‌گیرد: der → ‎-er‎، die → ‎-e‎، das → ‎-es‎، dem → ‎-em‎، den → ‎-en‎.
+
+• Nominativ: kalter Kaffee، frische Milch، kaltes Wasser، frische Eier
+
+• Akkusativ: kalten Kaffee، frische Milch، kaltes Wasser، frische Eier
+
+• Dativ: mit kaltem Kaffee، mit frischer Milch، mit kaltem Wasser، mit frischen Eiern
+
+کجا پیش می‌آید؟ با اسم‌های غیرقابل‌شمارش، مثل غذا و نوشیدنی (Ich trinke gern grünen Tee)، با جمعِ بدون حرف تعریف (Hier gibt es schöne Häuser)، بعد از عددها (zwei kleine Kinder) و بعد از viele، einige و wenige (viele neue Wörter).
+
+در عبارت‌های ثابت هم زیاد است: Guten Morgen! Gute Nacht! Herzlichen Glückwunsch! Liebe Grüße! و در نامه: Lieber Ali، Liebe Sara.
+
+اشتباه رایج: بعد از عدد یا در جمعِ بدون حرف تعریف ‎-en‎ می‌گذارند، چون از درس der یاد گرفته‌اند که جمع همیشه ‎-en‎ است: zwei kleinen Kinder → zwei kleine Kinder، Ich habe neuen Freunde → Ich habe neue Freunde.
+
+اشتباه رایج: در خنثی ‎-e‎ می‌گذارند: kalte Wasser → kaltes Wasser، frische Brot → frisches Brot.
+
+اشتباه رایج: Guten Morgen را با Guter Morgen قاطی می‌کنند. در سلام‌ها Akkusativ می‌آید و Morgen، Tag و Abend مذکرند: Guten Morgen! Guten Tag! ولی Nacht مؤنث است: Gute Nacht!
+
+نکته: صفت‌های پشتِ سر هم همه یک پسوند می‌گیرند: frischer, heißer Kaffee. صفت‌هایی مثل teuer و dunkel یک e را می‌اندازند: teurer Wein، dunkles Brot.
+--- en
+When there is no article, the adjective takes the article's ending itself: der → -er, die → -e, das → -es, dem → -em, den → -en.
+
+• nominative: kalter Kaffee, frische Milch, kaltes Wasser, frische Eier
+
+• accusative: kalten Kaffee, frische Milch, kaltes Wasser, frische Eier
+
+• dative: mit kaltem Kaffee, mit frischer Milch, mit kaltem Wasser, mit frischen Eiern
+
+When does this happen? With uncountable nouns like food and drink (Ich trinke gern grünen Tee), with plurals without an article (Hier gibt es schöne Häuser), after numbers (zwei kleine Kinder) and after viele, einige and wenige (viele neue Wörter).
+
+It is also common in fixed phrases: Guten Morgen! Gute Nacht! Herzlichen Glückwunsch! Liebe Grüße! And in letters: Lieber Ali, Liebe Sara.
+
+Common mistake: -en after numbers or in plurals without an article, because the der-lesson taught "plural is always -en": zwei kleinen Kinder → zwei kleine Kinder, Ich habe neuen Freunde → Ich habe neue Freunde.
+
+Common mistake: -e for neuter nouns: kalte Wasser → kaltes Wasser, frische Brot → frisches Brot.
+
+Common mistake: mixing up Guten Morgen and Guter Morgen. Greetings are accusative, and Morgen, Tag and Abend are masculine: Guten Morgen! Guten Tag! But Nacht is feminine: Gute Nacht!
+
+Note: several adjectives in a row take the same ending: frischer, heißer Kaffee. Adjectives like teuer and dunkel drop an e: teurer Wein, dunkles Brot.
+--- de
+Ohne Artikel übernimmt das Adjektiv die Endung des bestimmten Artikels: -er (der), -e (die), -es (das), -em (dem), -en (den): kalter Kaffee, frische Milch, kaltes Wasser, mit kaltem Wasser, mit frischen Eiern.
+
+Das kommt vor bei Stoffnamen (grüner Tee), bei Plural ohne Artikel (schöne Häuser), nach Zahlen (zwei kleine Kinder), nach viele, einige, wenige und in festen Wendungen: Guten Morgen! Gute Nacht! Herzlichen Glückwunsch! Liebe Grüße!
+
+Typischer Fehler: -en im Plural ohne Artikel: zwei kleinen Kinder → zwei kleine Kinder. -e im Neutrum: kalte Wasser → kaltes Wasser.
+
+Typischer Fehler: Guter Morgen statt Guten Morgen (Akkusativ in Grüßen).
+
+Hinweis: Mehrere Adjektive haben dieselbe Endung: frischer, heißer Kaffee. teuer → teurer Wein, dunkel → dunkles Brot.
+--- table
+ohne Artikel | maskulin | feminin | neutral | Plural
+Nominativ | kalter Kaffee | frische Milch | kaltes Wasser | frische Eier
+Akkusativ | kalten Kaffee | frische Milch | kaltes Wasser | frische Eier
+Dativ | kaltem Kaffee | frischer Milch | kaltem Wasser | frischen Eiern
+--- examples
+Ich trinke gern *kalten* Kaffee. | قهوه‌ی سرد دوست دارم. | I like drinking cold coffee.
+*Frische* Milch ist im Kühlschrank. | شیر تازه توی یخچال است. | There's fresh milk in the fridge.
+Bei *schönem* Wetter gehen wir spazieren. | در هوای خوب قدم می‌زنیم. | In nice weather we go for a walk.
+Hier gibt es viele *alte* Häuser. | اینجا خانه‌های قدیمی زیادی هست. | There are lots of old houses here.
+Wir haben zwei *kleine* Kinder. | ما دو بچه‌ی کوچک داریم. | We have two small children.
+*Guten* Morgen! Wie geht's? | صبح بخیر! چطوری؟ | Good morning! How are you?
+Ich wünsche dir *gute* Besserung! | امیدوارم زود خوب شوی! | Get well soon!
+Sie trinkt ihren Tee mit *warmer* Milch. | او چایش را با شیر گرم می‌خورد. | She drinks her tea with warm milk.
+*Liebe* Grüße aus Hamburg! | سلام‌های گرم از هامبورگ! | Best wishes from Hamburg!
+Das Brot schmeckt mit *frischem* Käse am besten. | این نان با پنیر تازه از همه خوشمزه‌تر است. | The bread tastes best with fresh cheese.
 
 === de-konjunktiv-polite
 level: A2
@@ -566,8 +1769,8 @@ cat: verbs
 title.fa: درخواست مؤدبانه: würde، könnte، hätte gern
 title.en: Polite requests: würde, könnte, hätte gern
 title.de: Höfliche Bitten: würde, könnte, hätte gern
-keys: höflich, polite, مؤدبانه, würde, könnte, hätte gern, möchte, Konjunktiv II, Bitte, would, could
-words: würde, würden, könnte, könnten, hätte, hätten, wäre
+keys: höflich, polite, مؤدبانه, würde, könnte, hätte gern, möchte, Konjunktiv II, Bitte, would, could, Vorschlag, suggestion, Ich will, könntest, würdest
+words: würde, würden, könnte, könnten, hätte, hätten, wäre, könntest, würdest, hättest, wären, möchten
 see: de-konjunktiv2, de-modal-verbs
 --- fa
 برای درخواست مؤدبانه آلمانی‌ها از Konjunktiv II استفاده می‌کنند (مثل would و could در انگلیسی):
@@ -579,6 +1782,20 @@ see: de-konjunktiv2, de-modal-verbs
 • Es wäre schön, wenn … (خوب می‌شد اگر …)
 
 ساختار مثل فعل مُدال است: فعل اصلی به شکل مصدر به آخر جمله می‌رود.
+
+صرف‌های لازم: ich könnte، du könntest، Sie könnten؛ ich würde، du würdest، Sie würden؛ ich hätte، du hättest، Sie hätten؛ ich wäre، Sie wären.
+
+درجه‌ی ادب، از کم به زیاد: Hilf mir! → Hilfst du mir? → Kannst du mir helfen? → Könntest du mir helfen? → Könnten Sie mir bitte helfen?
+
+برای پیشنهاد دادن هم könnte به کار می‌رود: Wir könnten ins Kino gehen (می‌توانیم به سینما برویم). برای توصیه: An deiner Stelle würde ich zum Arzt gehen (من جای تو بودم پیش دکتر می‌رفتم).
+
+اشتباه رایج: ترجمه‌ی کلمه‌به‌کلمه‌ی «می‌خواهم» در مغازه یا رستوران با will، که بی‌ادبانه به نظر می‌رسد: Ich will einen Kaffee → Ich hätte gern einen Kaffee / Ich möchte einen Kaffee.
+
+اشتباه رایج: مصدر را آخر جمله نمی‌گذارند: Könnten Sie helfen mir? → Könnten Sie mir helfen?
+
+اشتباه رایج: konnte (گذشته) به جای könnte (مؤدبانه). اوملاوت اینجا مهم است: Konnten Sie mir helfen? → Könnten Sie mir helfen?
+
+نکته: با sein، haben و مُدال‌ها معمولاً würde نمی‌آید؛ شکل خودشان را به کار می‌برند: Das würde toll sein → Das wäre toll.
 --- en
 For polite requests German uses the Konjunktiv II (like "would" and "could"):
 
@@ -589,14 +1806,41 @@ For polite requests German uses the Konjunktiv II (like "would" and "could"):
 • Es wäre schön, wenn … (It would be nice if …)
 
 As with modals, the main verb goes to the end as an infinitive.
+
+Forms you need: ich könnte, du könntest, Sie könnten; ich würde, du würdest, Sie würden; ich hätte, du hättest, Sie hätten; ich wäre, Sie wären.
+
+Levels of politeness, from less to more: Hilf mir! → Hilfst du mir? → Kannst du mir helfen? → Könntest du mir helfen? → Könnten Sie mir bitte helfen?
+
+könnte is also used for suggestions: Wir könnten ins Kino gehen (we could go to the cinema). For advice: An deiner Stelle würde ich zum Arzt gehen (if I were you, I'd see a doctor).
+
+Common mistake: translating "I want" word for word with will in a shop or restaurant, which sounds rude: Ich will einen Kaffee → Ich hätte gern einen Kaffee / Ich möchte einen Kaffee.
+
+Common mistake: not moving the infinitive to the end: Könnten Sie helfen mir? → Könnten Sie mir helfen?
+
+Common mistake: konnte (past) instead of könnte (polite). The umlaut matters: Konnten Sie mir helfen? → Könnten Sie mir helfen?
+
+Note: with sein, haben and modals, würde is usually not used; they have their own forms: Das würde toll sein → Das wäre toll.
 --- de
 Höflich bittet man mit dem Konjunktiv II: Könnten Sie …? Würden Sie …? Ich hätte gern … Es wäre nett, wenn …
+
+Formen: könnte, könntest, könnten; würde, würdest, würden; hätte, hättest, hätten; wäre, wären. Steigerung der Höflichkeit: Hilf mir! → Kannst du mir helfen? → Könnten Sie mir bitte helfen? Vorschläge: Wir könnten ins Kino gehen. Ratschläge: An deiner Stelle würde ich zum Arzt gehen.
+
+Typischer Fehler: Ich will einen Kaffee (unhöflich) → Ich hätte gern einen Kaffee. Infinitiv nicht am Ende: Könnten Sie helfen mir? → Könnten Sie mir helfen?
+
+Typischer Fehler: konnte statt könnte: Konnten Sie mir helfen? → Könnten Sie mir helfen?
+
+Hinweis: Bei sein, haben und Modalverben nimmt man meist die eigene Form statt würde: Das wäre toll.
 --- examples
 *Könnten* Sie das bitte wiederholen? | ممکن است لطفاً دوباره بگویید؟ | Could you repeat that, please?
 Ich *hätte gern* einen Kaffee. | یک قهوه می‌خواستم. | I'd like a coffee.
 *Würdest* du mir kurz *helfen*? | یک لحظه کمکم می‌کنی؟ | Would you help me for a moment?
 *Könnte* ich bitte die Rechnung haben? | می‌شود لطفاً صورتحساب را بیاورید؟ | Could I have the bill, please?
 Es *wäre* schön, wenn du kommen *würdest*. | خوب می‌شد اگر می‌آمدی. | It would be nice if you came.
+*Könnten* Sie mir bitte *helfen*? | ممکن است لطفاً کمکم کنید؟ | Could you help me, please?
+Ich *hätte gern* ein Kilo Tomaten. | یک کیلو گوجه‌فرنگی می‌خواستم. | I'd like a kilo of tomatoes.
+Wir *könnten* am Samstag ins Kino *gehen*. | می‌توانیم شنبه به سینما برویم. | We could go to the cinema on Saturday.
+Das *wäre* sehr nett von Ihnen. | خیلی لطف می‌کنید. | That would be very kind of you.
+*Möchten* Sie noch etwas *trinken*? | چیز دیگری میل دارید بنوشید؟ | Would you like something else to drink?
 
 === de-future
 level: A2
@@ -604,7 +1848,7 @@ cat: tenses
 title.fa: زمان آینده (Futur I): werden + مصدر
 title.en: The future: werden + infinitive
 title.de: Futur I
-keys: Futur, future, آینده, werden, will, wird, morgen, nächste Woche
+keys: Futur, future, آینده, werden, will, wird, morgen, nächste Woche, werden oder wollen, Versprechen, Vermutung, Prognose, promise
 words: werden, werde, wirst, wird, werdet
 see: de-present-regular, de-passive
 --- fa
@@ -618,6 +1862,18 @@ Futur I (werden + مصدر در آخر جمله) بیشتر برای این‌ه
 مراقب باش: ich will یعنی «می‌خواهم» (از wollen)، نه «خواهم»! «خواهم کرد» می‌شود ich werde.
 
 صرف werden: ich werde، du wirst، er wird، wir werden، ihr werdet، sie werden. werden به‌تنهایی یعنی «شدن»: Ich werde Arzt.
+
+ساختار جمله: werden صرف‌شده در جایگاه دوم، مصدر در آخر جمله. در جمله‌ی وابسته werden آخرین کلمه است: …, dass ich dir helfen werde.
+
+با wohl، sicher یا bestimmt، Futur I حدس یا اطمینان را نشان می‌دهد: Das wird bestimmt teuer sein.
+
+اشتباه رایج: will (از wollen) به جای werde، از روی will انگلیسی. بعد از قید زمان هم فعل باید جایگاه دوم باشد: Morgen ich will nach Berlin fahren → Morgen werde ich nach Berlin fahren.
+
+اشتباه رایج: مصدر را بلافاصله بعد از werden می‌گذارند: Ich werde kommen morgen → Ich werde morgen kommen.
+
+نکته: برای برنامه‌های عادی، زمان حال طبیعی‌تر است. هر دو جمله درست‌اند، ولی دومی رایج‌تر است: Nächste Woche werde ich meine Oma besuchen. / Nächste Woche besuche ich meine Oma.
+
+نکته: werden سه نقش دارد: فعل اصلی «شدن» (Er wird Arzt)، کمکیِ آینده (Er wird kommen) و کمکیِ مجهول (Das Haus wird gebaut). از کلمه‌ی آخر جمله معلوم می‌شود کدام است.
 --- en
 For the future German usually uses the present + a time word: Morgen fahre ich nach Köln.
 
@@ -629,8 +1885,26 @@ Futur I (werden + infinitive at the end) is used mainly for:
 Careful: ich will means "I want" (wollen), not "I will"! "I will" is ich werde.
 
 werden alone means "to become": Ich werde Arzt.
+
+Sentence structure: conjugated werden in position 2, infinitive at the end. In a subordinate clause werden is the last word: …, dass ich dir helfen werde.
+
+With wohl, sicher or bestimmt, Futur I expresses a guess or certainty: Das wird bestimmt teuer sein.
+
+Common mistake: will (from wollen) instead of werde, because of English "will". After a time word the verb must also be in position 2: Morgen ich will nach Berlin fahren → Morgen werde ich nach Berlin fahren.
+
+Common mistake: putting the infinitive right after werden: Ich werde kommen morgen → Ich werde morgen kommen.
+
+Note: for normal plans the present tense is more natural. Both are correct, but the second is more common: Nächste Woche werde ich meine Oma besuchen. / Nächste Woche besuche ich meine Oma.
+
+Note: werden has three jobs: main verb "become" (Er wird Arzt), future auxiliary (Er wird kommen) and passive auxiliary (Das Haus wird gebaut). The last word of the sentence shows which.
 --- de
 Zukunft meist mit Präsens + Zeitangabe. Futur I (werden + Infinitiv) für Versprechen, Prognosen und Vermutungen. Achtung: ich will ≠ I will.
+
+werden steht auf Position 2, der Infinitiv am Ende; im Nebensatz steht werden ganz am Ende: …, dass ich dir helfen werde. Mit wohl, sicher, bestimmt drückt das Futur eine Vermutung oder Sicherheit aus: Das wird bestimmt teuer sein.
+
+Typischer Fehler: will statt werde (Englisch "will") und falsche Verbstellung: Morgen ich will nach Berlin fahren → Morgen werde ich nach Berlin fahren. Infinitiv zu früh: Ich werde kommen morgen → Ich werde morgen kommen.
+
+Hinweis: Für Pläne ist das Präsens üblicher: Nächste Woche besuche ich meine Oma. werden ist Vollverb (Er wird Arzt), Futur-Hilfsverb (Er wird kommen) oder Passiv-Hilfsverb (Das Haus wird gebaut).
 --- table
 Person | werden
 ich | werde
@@ -645,6 +1919,11 @@ Morgen *wird* es *regnen*. | فردا باران خواهد آمد. | It will ra
 *Nächstes Jahr* fliegen wir nach Kanada. | سال بعد به کانادا پرواز می‌کنیم. | Next year we're flying to Canada.
 Sie *wird* wohl noch im Büro *sein*. | احتمالاً هنوز در دفتر است. | She's probably still at the office.
 Mein Sohn will Pilot *werden*. | پسرم می‌خواهد خلبان شود. | My son wants to become a pilot.
+Ich *werde* dir morgen *helfen*. | فردا کمکت خواهم کرد. | I'll help you tomorrow.
+Das *wird* bestimmt teuer *sein*. | حتماً گران خواهد بود. | That will certainly be expensive.
+Ich verspreche dir, dass ich pünktlich *sein werde*. | قول می‌دهم که سر وقت باشم. | I promise you that I'll be on time.
+Es *wird* langsam dunkel. | کم‌کم هوا دارد تاریک می‌شود. | It's slowly getting dark.
+*Wirst* du mich *anrufen*? | به من زنگ خواهی زد؟ | Will you call me?
 
 === de-word-order-tekamolo
 level: A2
@@ -652,25 +1931,341 @@ cat: sentences
 title.fa: ترتیب بخش‌های وسط جمله: زمان، علت، حالت، مکان (TeKaMoLo)
 title.en: Middle of the sentence: time, cause, manner, place (TeKaMoLo)
 title.de: Mittelfeld: TeKaMoLo
-keys: TeKaMoLo, Wortstellung, Mittelfeld, word order, ترتیب, زمان مکان, temporal kausal modal lokal
-see: de-word-order-v2, de-dative
+keys: TeKaMoLo, Wortstellung, Mittelfeld, word order, ترتیب, زمان مکان, temporal kausal modal lokal, Te Ka Mo Lo, Satzglieder, قید, adverb, wann warum wie wo
+see: de-word-order-v2, de-dative, de-object-order, de-nicht-position
 --- fa
 وقتی در وسط جمله چند قید داریم، ترتیب معمول این است: Te (زمان: wann?)، Ka (علت: warum?)، Mo (حالت: wie?)، Lo (مکان: wo/wohin?).
 
 Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.
 
 در انگلیسی معمولاً برعکس است (مکان قبل از زمان)، پس فارسی‌زبان‌ها و انگلیسی‌زبان‌ها اینجا زیاد اشتباه می‌کنند. یک قانون دیگر: ضمیرها جلوتر از اسم‌ها می‌آیند، و nicht قبل از قید مکان و حالت.
+
+این ترتیب فقط درباره‌ی وسطِ جمله است. هر کدام از این بخش‌ها می‌تواند برای تأکید به جایگاه اول برود و بعد فعل می‌آید: Morgen fahre ich mit dem Zug nach Berlin.
+
+نمونه‌ی هر گروه:
+
+• Te (زمان): heute، morgen، am Montag، um acht Uhr، seit März
+
+• Ka (علت): wegen des Wetters، deshalb
+
+• Mo (حالت): mit dem Bus، zu Fuß، gern، schnell، allein
+
+• Lo (مکان): in Berlin، nach Hause، im Büro، vor dem Kino
+
+اشتباه رایج: در فارسی ترتیب آزادتر است و فعل آخر می‌آید، پس قید مکان را جلو می‌آورند: Ich fahre nach Berlin morgen → Ich fahre morgen nach Berlin.
+
+اشتباه رایج: از انگلیسی «زمان در آخر» را می‌آورند: Ich habe meinen Lehrer in der Stadt gestern getroffen → Ich habe gestern in der Stadt meinen Lehrer getroffen.
+
+نکته: TeKaMoLo یک ترتیب معمول است، نه قانونی سخت. برای تأکید می‌شود آن را عوض کرد، ولی «زمان قبل از مکان» تقریباً همیشه درست است.
 --- en
 When several adverbials are in the middle of the sentence, the usual order is Te (time: when?), Ka (cause: why?), Mo (manner: how?), Lo (place: where?).
 
 Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.
 
 English usually puts place before time, so learners often get this wrong. Also: pronouns come before nouns.
+
+This order is only about the middle of the sentence. Any of these parts can move to position 1 for emphasis, followed by the verb: Morgen fahre ich mit dem Zug nach Berlin.
+
+Examples of each group:
+
+• Te (time): heute, morgen, am Montag, um acht Uhr, seit März
+
+• Ka (cause): wegen des Wetters, deshalb
+
+• Mo (manner): mit dem Bus, zu Fuß, gern, schnell, allein
+
+• Lo (place): in Berlin, nach Hause, im Büro, vor dem Kino
+
+Common mistake: Persian word order is freer and the verb comes last, so learners put the place first: Ich fahre nach Berlin morgen → Ich fahre morgen nach Berlin.
+
+Common mistake: the English habit of putting time at the end: Ich habe meinen Lehrer in der Stadt gestern getroffen → Ich habe gestern in der Stadt meinen Lehrer getroffen.
+
+Note: TeKaMoLo is the usual order, not a strict law. It can change for emphasis, but "time before place" is almost always right.
 --- de
 Reihenfolge im Mittelfeld: temporal – kausal – modal – lokal. Pronomen stehen vor Nomen.
+
+Jede Angabe kann zur Betonung auf Position 1 stehen: Morgen fahre ich mit dem Zug nach Berlin. Beispiele: temporal (heute, am Montag, seit März), kausal (wegen des Wetters), modal (mit dem Bus, zu Fuß, gern), lokal (in Berlin, nach Hause, im Büro).
+
+Typischer Fehler: Ort vor Zeit: Ich fahre nach Berlin morgen → Ich fahre morgen nach Berlin. Ich habe meinen Lehrer in der Stadt gestern getroffen → Ich habe gestern in der Stadt meinen Lehrer getroffen.
+
+Hinweis: TeKaMoLo ist eine Grundregel, keine feste Regel; "Zeit vor Ort" stimmt aber fast immer.
 --- examples
 Ich gehe *heute* *mit meiner Schwester* *ins Kino*. | امروز با خواهرم به سینما می‌روم. | I'm going to the cinema with my sister today.
 Er fährt *jeden Tag* *mit dem Fahrrad* *zur Arbeit*. | او هر روز با دوچرخه سر کار می‌رود. | He cycles to work every day.
 Wir sind *gestern* *wegen des Regens* *zu Hause* geblieben. | دیروز به خاطر باران خانه ماندیم. | We stayed home yesterday because of the rain.
 Sie lernt *abends* *gern* *im Café*. | او عصرها دوست دارد در کافه درس بخواند. | She likes studying in the café in the evening.
 Ich habe ihn *letzte Woche* *zufällig* *in der Stadt* getroffen. | هفته‌ی پیش تصادفی در شهر دیدمش. | I happened to meet him in town last week.
+Wir fliegen *im Sommer* *mit unseren Kindern* *nach Spanien*. | تابستان با بچه‌هایمان به اسپانیا پرواز می‌کنیم. | We're flying to Spain with our children in summer.
+Er ist *heute* *wegen einer Erkältung* *zu Hause* geblieben. | او امروز به خاطر سرماخوردگی خانه ماند. | He stayed at home today because of a cold.
+Am Montag gehe ich *zu Fuß* *ins Büro*. | دوشنبه پیاده به دفتر می‌روم. | On Monday I'm walking to the office.
+Sie arbeitet *seit März* *in einer Bäckerei*. | او از ماه مارس در یک نانوایی کار می‌کند. | She has been working in a bakery since March.
+Wir treffen uns *um sieben* *vor dem Kino*. | ساعت هفت جلوی سینما همدیگر را می‌بینیم. | We're meeting in front of the cinema at seven.
+
+=== de-object-order
+level: A2
+cat: sentences
+title.fa: ترتیب دو مفعول: Ich gebe dem Mann das Buch / Ich gebe es ihm
+title.en: Order of two objects: Ich gebe dem Mann das Buch / Ich gebe es ihm
+title.de: Reihenfolge der Objekte: Dativ und Akkusativ
+keys: Objekte, Reihenfolge, Wortstellung, word order, ترتیب مفعول, دو مفعول, Dativ Akkusativ, indirect object, direct object, es ihm, geben, schenken, zeigen
+words: geben, schenken, zeigen, bringen, schicken, leihen
+see: de-dative, de-pronouns-cases, de-dative-verbs, de-word-order-tekamolo
+--- fa
+فعل‌هایی مثل geben، schenken، zeigen، bringen، schicken، erklären و leihen دو مفعول دارند: یک آدم در Dativ (به چه کسی؟) و یک چیز در Akkusativ (چه چیزی؟). ترتیب این دو به این بستگی دارد که اسم‌اند یا ضمیر.
+
+• قاعده‌ی ۱، هر دو اسم: اول Dativ، بعد Akkusativ: Ich gebe dem Mann das Buch.
+
+• قاعده‌ی ۲، هر دو ضمیر: اول Akkusativ، بعد Dativ: Ich gebe es ihm.
+
+• قاعده‌ی ۳، یکی ضمیر و یکی اسم: ضمیر اول می‌آید، هر حالتی که داشته باشد: Ich gebe ihm das Buch. / Ich gebe es dem Mann.
+
+خلاصه: ضمیر قبل از اسم؛ بین دو اسم Dativ اول؛ بین دو ضمیر Akkusativ اول.
+
+این ترتیب بعد از فعل صرف‌شده (و بعد از فاعل، اگر فاعل بعد از فعل آمده باشد) است. بخش دوم فعل همچنان آخر جمله می‌ماند: Ich habe es ihm gestern gegeben.
+
+اشتباه رایج: در فارسی «کتاب را به مرد دادم» چیز اول می‌آید، پس فارسی‌زبان‌ها Akkusativ اسمی را اول می‌گذارند. این ترتیب فقط برای تأکید خاص به کار می‌رود: Ich gebe das Buch dem Mann → Ich gebe dem Mann das Buch.
+
+اشتباه رایج: ضمیر را مثل فارسی بعد از اسم یا آخر جمله می‌گذارند: Ich gebe dem Mann es → Ich gebe es dem Mann.
+
+اشتباه رایج: برای «به» حرف اضافه می‌گذارند: Ich schenke ein Buch zu meiner Mutter → Ich schenke meiner Mutter ein Buch.
+
+نکته: با schicken و schreiben می‌شود به جای Dativ از an + Akkusativ هم استفاده کرد: Ich schicke den Brief an meine Mutter. با geben و schenken این کار رایج نیست.
+--- en
+Verbs like geben, schenken, zeigen, bringen, schicken, erklären and leihen have two objects: a person in the dative (to whom?) and a thing in the accusative (what?). Their order depends on whether they are nouns or pronouns.
+
+• Rule 1, two nouns: dative first, then accusative: Ich gebe dem Mann das Buch.
+
+• Rule 2, two pronouns: accusative first, then dative: Ich gebe es ihm.
+
+• Rule 3, one pronoun and one noun: the pronoun comes first, whatever its case: Ich gebe ihm das Buch. / Ich gebe es dem Mann.
+
+Summary: pronouns before nouns; two nouns: dative first; two pronouns: accusative first.
+
+This order starts after the conjugated verb (and after the subject, if it follows the verb). The second part of the verb still goes to the end: Ich habe es ihm gestern gegeben.
+
+Common mistake: Persian says "the book to the man I gave", with the thing first, so learners put the accusative noun first. That order is only used for special emphasis: Ich gebe das Buch dem Mann → Ich gebe dem Mann das Buch.
+
+Common mistake: putting the pronoun after the noun or at the end, as in Persian or English: Ich gebe dem Mann es → Ich gebe es dem Mann.
+
+Common mistake: adding a preposition for "to": Ich schenke ein Buch zu meiner Mutter → Ich schenke meiner Mutter ein Buch.
+
+Note: with schicken and schreiben you can also use an + accusative instead of the dative: Ich schicke den Brief an meine Mutter. This is not usual with geben and schenken.
+--- de
+Verben wie geben, schenken, zeigen, bringen, schicken, erklären, leihen haben ein Dativobjekt (Person) und ein Akkusativobjekt (Sache). Die Reihenfolge hängt davon ab, ob es Nomen oder Pronomen sind.
+
+• Zwei Nomen: Dativ vor Akkusativ: Ich gebe dem Mann das Buch.
+
+• Zwei Pronomen: Akkusativ vor Dativ: Ich gebe es ihm.
+
+• Pronomen und Nomen: Das Pronomen steht zuerst: Ich gebe ihm das Buch. / Ich gebe es dem Mann.
+
+Die Objekte stehen nach dem konjugierten Verb (und dem Subjekt); der zweite Verbteil bleibt am Ende: Ich habe es ihm gestern gegeben.
+
+Typischer Fehler: Akkusativ-Nomen zuerst, wie im Persischen: Ich gebe das Buch dem Mann → Ich gebe dem Mann das Buch. Pronomen nach dem Nomen: Ich gebe dem Mann es → Ich gebe es dem Mann.
+
+Typischer Fehler: eine Präposition für "zu": Ich schenke ein Buch zu meiner Mutter → Ich schenke meiner Mutter ein Buch.
+
+Hinweis: Bei schicken und schreiben geht auch an + Akkusativ: Ich schicke den Brief an meine Mutter.
+--- table
+Objekte | Beispiel
+Dativ-Nomen + Akkusativ-Nomen | Ich gebe *dem Mann* *das Buch*.
+Dativ-Pronomen + Akkusativ-Nomen | Ich gebe *ihm* *das Buch*.
+Akkusativ-Pronomen + Dativ-Nomen | Ich gebe *es* *dem Mann*.
+Akkusativ-Pronomen + Dativ-Pronomen | Ich gebe *es* *ihm*.
+--- examples
+Ich gebe *dem Mann* *das Buch*. | کتاب را به آن مرد می‌دهم. | I'm giving the man the book.
+Ich gebe *es* *ihm*. | آن را به او می‌دهم. | I'm giving it to him.
+Ich gebe *ihm* das Buch. | کتاب را به او می‌دهم. | I'm giving him the book.
+Ich gebe *es* dem Mann. | آن را به آن مرد می‌دهم. | I'm giving it to the man.
+Wir schenken *unserer Tochter* *ein Fahrrad*. | به دخترمان یک دوچرخه هدیه می‌دهیم. | We're giving our daughter a bike.
+Kannst du *mir* den Weg zeigen? | می‌توانی راه را به من نشان بدهی؟ | Can you show me the way?
+Der Lehrer erklärt *den Schülern* *die Grammatik*. | معلم دستور زبان را برای شاگردها توضیح می‌دهد. | The teacher explains the grammar to the students.
+Die Fotos? Ich habe *sie* *dir* gestern geschickt. | عکس‌ها؟ دیروز برایت فرستادمشان. | The photos? I sent them to you yesterday.
+Leihst du *mir* dein Auto? | ماشینت را به من قرض می‌دهی؟ | Will you lend me your car?
+Bring *es* *mir* bitte morgen! | لطفاً فردا آن را برایم بیاور! | Please bring it to me tomorrow!
+
+=== de-nicht-position
+level: A2
+cat: other
+title.fa: جای nicht در جمله: قاعده‌های کامل
+title.en: Where nicht goes in the sentence: the full rules
+title.de: Die Stellung von nicht im Satz
+keys: nicht, Stellung, Position, Negation, negation, منفی, جای nicht, Satznegation, Teilnegation, not, noch nicht, nicht mehr, gar nicht
+words: nicht
+see: de-negation, de-word-order-tekamolo, de-conjunctions, de-word-order-v2
+--- fa
+دو نوع منفی داریم: منفی کردن کل جمله و منفی کردن فقط یک بخش از آن. جای nicht در این دو فرق دارد.
+
+منفی کردن کل جمله: nicht تا جایی که می‌شود به آخر جمله می‌رود: Ich arbeite heute nicht. Er kommt nicht.
+
+ولی nicht قبل از این بخش‌ها می‌ماند:
+
+• بخش دوم فعل (مصدر، Partizip II، پیشوند جداشدنی): Ich kann nicht kommen. Ich habe ihn nicht gesehen. Ich rufe dich nicht an.
+
+• صفت یا قیدی که بعد از sein یا werden می‌آید: Das Essen ist nicht warm. Er ist nicht zu Hause.
+
+• مکان یا مقصدی که فعل به آن نیاز دارد، و بیشتر بخش‌های حرف اضافه‌ای: Ich fahre nicht nach Berlin. Ich warte nicht auf dich.
+
+• قید حالت: Er fährt nicht schnell. Ich esse nicht gern Fisch.
+
+nicht بعد از این‌ها می‌آید: مفعول با der/die/das یا ملکی، ضمیرها و قید زمانِ معین (heute، morgen): Ich kenne den Mann nicht. Ich helfe dir heute nicht.
+
+منفی کردن یک بخش: nicht درست قبل از همان بخش می‌آید و معمولاً sondern دنبالش است: Ich fahre nicht heute, sondern morgen. Nicht ich habe das gesagt, sondern er.
+
+اشتباه رایج: در فارسی منفی روی خود فعل است (نمی‌شناسم)، پس nicht را بلافاصله بعد از فعل صرف‌شده می‌گذارند. این شکل فقط با sondern درست است: Ich kenne nicht den Mann → Ich kenne den Mann nicht.
+
+اشتباه رایج: nicht را بعد از بخش دوم فعل، یعنی آخرِ آخر، می‌گذارند: Ich habe ihn gesehen nicht → Ich habe ihn nicht gesehen.
+
+اشتباه رایج: nicht به جای kein برای اسمِ بدون حرف تعریف: Ich habe nicht Zeit → Ich habe keine Zeit.
+
+نکته: ترکیب‌های ثابت را با هم یاد بگیر: noch nicht (هنوز نه)، nicht mehr (دیگر نه)، gar nicht (اصلاً): Er wohnt nicht mehr hier. Ich bin noch nicht fertig.
+--- en
+There are two kinds of negation: negating the whole sentence and negating only one part. nicht goes in a different place for each.
+
+Negating the whole sentence: nicht goes as far towards the end as possible: Ich arbeite heute nicht. Er kommt nicht.
+
+But nicht stays before these parts:
+
+• the second verb part (infinitive, participle, separable prefix): Ich kann nicht kommen. Ich habe ihn nicht gesehen. Ich rufe dich nicht an.
+
+• an adjective or adverb after sein or werden: Das Essen ist nicht warm. Er ist nicht zu Hause.
+
+• a place or destination the verb needs, and most prepositional phrases: Ich fahre nicht nach Berlin. Ich warte nicht auf dich.
+
+• adverbs of manner: Er fährt nicht schnell. Ich esse nicht gern Fisch.
+
+nicht comes after: objects with der/die/das or a possessive, pronouns, and definite time words (heute, morgen): Ich kenne den Mann nicht. Ich helfe dir heute nicht.
+
+Negating one part: put nicht directly before that part, usually followed by sondern: Ich fahre nicht heute, sondern morgen. Nicht ich habe das gesagt, sondern er.
+
+Common mistake: in Persian the negation is on the verb itself, so learners put nicht right after the conjugated verb. That is only correct with sondern: Ich kenne nicht den Mann → Ich kenne den Mann nicht.
+
+Common mistake: putting nicht after the second verb part, at the very end: Ich habe ihn gesehen nicht → Ich habe ihn nicht gesehen.
+
+Common mistake: nicht instead of kein for a noun without an article: Ich habe nicht Zeit → Ich habe keine Zeit.
+
+Note: learn the fixed combinations: noch nicht (not yet), nicht mehr (not any more), gar nicht (not at all): Er wohnt nicht mehr hier. Ich bin noch nicht fertig.
+--- de
+Man unterscheidet Satznegation (der ganze Satz ist verneint) und Teilnegation (nur ein Teil). Bei der Satznegation steht nicht möglichst weit hinten: Ich arbeite heute nicht.
+
+nicht steht aber vor:
+
+• dem zweiten Verbteil (Infinitiv, Partizip II, Verbzusatz): Ich kann nicht kommen. Ich rufe dich nicht an.
+
+• Adjektiven und Angaben nach sein / werden: Das Essen ist nicht warm.
+
+• notwendigen Orts- und Richtungsangaben und den meisten Präpositionalangaben: Ich fahre nicht nach Berlin. Ich warte nicht auf dich.
+
+• Modalangaben: Er fährt nicht schnell.
+
+nicht steht nach definiten Objekten, Pronomen und bestimmten Zeitangaben: Ich kenne den Mann nicht. Ich helfe dir heute nicht. Bei der Teilnegation steht nicht direkt vor dem verneinten Teil, oft mit sondern: Ich fahre nicht heute, sondern morgen.
+
+Typischer Fehler: nicht direkt nach dem Verb wie im Persischen: Ich kenne nicht den Mann → Ich kenne den Mann nicht. Oder ganz am Ende: Ich habe ihn gesehen nicht → Ich habe ihn nicht gesehen.
+
+Typischer Fehler: nicht statt kein: Ich habe nicht Zeit → Ich habe keine Zeit.
+
+Hinweis: Feste Verbindungen: noch nicht, nicht mehr, gar nicht.
+--- table
+Satz | Regel
+Ich komme *nicht*. | am Satzende
+Ich kann heute *nicht* kommen. | vor dem Infinitiv
+Ich habe ihn *nicht* gesehen. | vor dem Partizip II
+Ich rufe dich *nicht* an. | vor dem Verbzusatz
+Das ist *nicht* richtig. | vor dem Adjektiv
+Er wohnt *nicht* in Berlin. | vor der Ortsangabe
+Ich kenne den Mann *nicht*. | nach dem Objekt
+Ich fahre *nicht* heute, sondern morgen. | vor dem verneinten Teil
+--- examples
+Ich verstehe das *nicht*. | این را نمی‌فهمم. | I don't understand that.
+Wir können morgen *nicht* kommen. | فردا نمی‌توانیم بیاییم. | We can't come tomorrow.
+Ich habe den Brief *nicht* gelesen. | نامه را نخوانده‌ام. | I haven't read the letter.
+Sie ruft mich *nicht* an. | او به من زنگ نمی‌زند. | She doesn't call me.
+Die Wohnung ist *nicht* groß. | آپارتمان بزرگ نیست. | The flat isn't big.
+Ich gehe heute *nicht* ins Fitnessstudio. | امروز به باشگاه نمی‌روم. | I'm not going to the gym today.
+Er hilft mir *nicht*. | او به من کمک نمی‌کند. | He doesn't help me.
+Ich trinke *nicht* gern Bier. | آبجو دوست ندارم. | I don't like drinking beer.
+*Nicht* ich, *sondern* mein Bruder hat angerufen. | من زنگ نزدم، برادرم زنگ زد. | It wasn't me who called, it was my brother.
+Er wohnt *nicht mehr* hier. | او دیگر اینجا زندگی نمی‌کند. | He doesn't live here any more.
+
+=== de-modal-particles
+level: A2
+cat: adverbs
+title.fa: کلمه‌های لحن در گفتار: doch، mal، ja، eben، denn، halt
+title.en: Modal particles in speech: doch, mal, ja, eben, denn, halt
+title.de: Modalpartikeln: doch, mal, ja, eben, denn, halt
+keys: Modalpartikel, Partikel, modal particles, particles, لحن, گفتار, محاوره, doch, mal, ja, eben, denn, halt, Umgangssprache, spoken German
+words: doch, mal, ja, eben, denn, halt
+see: de-imperative, de-questions, de-conjunctions
+--- fa
+در آلمانیِ گفتاری کلمه‌های کوچکی هست که معنای اصلی جمله را عوض نمی‌کنند، ولی لحن را عوض می‌کنند: دوستانه‌تر، صمیمی‌تر، متعجب یا بی‌حوصله. ترجمه‌ی دقیق ندارند و در فارسی گاهی با «دیگر»، «که»، «خب» یا فقط با آهنگ صدا گفته می‌شوند.
+
+• mal: درخواست را نرم و خودمانی می‌کند (یک لحظه، یک سر): Komm mal her! Kannst du mal helfen?
+
+• doch: در جمله‌ی امری یعنی «خب … دیگر» (تشویق یا کمی بی‌حوصلگی)؛ در جمله‌ی خبری یعنی «که خودت می‌دانی»: Komm doch mit! Das habe ich dir doch gesagt!
+
+• ja: «که معلوم است، که می‌دانیم»، یا تعجب: Das ist ja toll! Du weißt ja, ich habe keine Zeit.
+
+• denn: فقط در سؤال؛ سؤال را صمیمی‌تر یا کنجکاوتر می‌کند: Wie heißt du denn? Was ist denn los?
+
+• eben و halt: «همین است که هست»، برای چیزی که نمی‌شود عوضش کرد. halt بیشتر در جنوب آلمان رایج است: Das ist eben so. Dann warten wir halt.
+
+جای این کلمه‌ها: وسط جمله، معمولاً بعد از فعل و ضمیرها، و هیچ‌وقت در جایگاه اول. چند تا را می‌شود با هم آورد: Komm doch mal vorbei!
+
+اشتباه رایج: این کلمه‌ها را مثل «خب» یا «دیگه» در فارسی اول جمله می‌گذارند: Doch komm mit! → Komm doch mit! Mal komm her! → Komm mal her!
+
+اشتباه رایج: denn لحن را با denn به معنی «چون» قاطی می‌کنند. denn به معنی «چون» دو جمله را وصل می‌کند و اولِ جمله‌ی دوم است؛ denn لحن فقط وسط سؤال است: Wo wohnst du denn?
+
+اشتباه رایج: doch لحن را با doch جوابی (جواب مثبت به سؤال منفی) یکی می‌گیرند: Hast du keinen Hunger? – Doch! جواب است، ولی Iss doch etwas! لحن است.
+
+نکته: این کلمه‌ها مالِ گفتار و پیام‌های خودمانی‌اند و در متن رسمی کمتر می‌آیند. جمله بدون آن‌ها هم درست است، ولی فهمیدنشان برای گفت‌وگو مهم است.
+--- en
+Spoken German has small words that don't change the basic meaning of a sentence but change its tone: friendlier, more personal, surprised or impatient. They have no exact translation; English often uses tone of voice, "just", "then" or "after all".
+
+• mal: makes a request softer and casual ("just, for a sec"): Komm mal her! Kannst du mal helfen?
+
+• doch: in commands "go on, why don't you" (encouraging or a bit impatient); in statements "as you know, after all": Komm doch mit! Das habe ich dir doch gesagt!
+
+• ja: "as we know, obviously", or surprise: Das ist ja toll! Du weißt ja, ich habe keine Zeit.
+
+• denn: only in questions; makes them friendlier or more curious: Wie heißt du denn? Was ist denn los?
+
+• eben and halt: "that's just how it is", for things that can't be changed. halt is more common in southern Germany: Das ist eben so. Dann warten wir halt.
+
+Position: in the middle of the sentence, usually after the verb and pronouns, never in position 1. Several can be combined: Komm doch mal vorbei!
+
+Common mistake: putting them at the start, like Persian "khob" (well) or "dige": Doch komm mit! → Komm doch mit! Mal komm her! → Komm mal her!
+
+Common mistake: confusing the particle denn with denn meaning "because". "Because" denn joins two clauses and starts the second one; the particle denn sits inside a question: Wo wohnst du denn?
+
+Common mistake: confusing the particle doch with the answer doch (yes to a negative question): Hast du keinen Hunger? – Doch! is an answer, but Iss doch etwas! is a particle.
+
+Note: these words belong to speech and casual messages and are rare in formal texts. Sentences are correct without them, but understanding them matters in conversation.
+--- de
+Modalpartikeln ändern nicht die Grundbedeutung, sondern den Ton eines Satzes. mal macht Bitten beiläufig und freundlich (Komm mal her!). doch verstärkt Aufforderungen oder erinnert an Bekanntes (Komm doch mit! Das habe ich dir doch gesagt!). ja drückt Bekanntes oder Überraschung aus (Das ist ja toll!). denn steht nur in Fragen und zeigt Interesse (Was ist denn los?). eben und halt: Es ist so und nicht zu ändern (Das ist eben so.); halt ist eher süddeutsch.
+
+Modalpartikeln stehen im Mittelfeld, nie auf Position 1, oft kombiniert: Komm doch mal vorbei!
+
+Typischer Fehler: Partikel am Satzanfang: Doch komm mit! → Komm doch mit! Mal komm her! → Komm mal her!
+
+Typischer Fehler: Verwechslung mit der Konjunktion denn oder der Antwort doch (Hast du keinen Hunger? – Doch!).
+
+Hinweis: Modalpartikeln sind typisch für die gesprochene Sprache.
+--- table
+Partikel | Wirkung | Beispiel
+mal | freundlich, beiläufig | Komm *mal* her!
+doch | Aufforderung, Erinnerung | Komm *doch* mit!
+ja | Bekanntes, Überraschung | Das ist *ja* toll!
+denn | Interesse in Fragen | Was ist *denn* los?
+eben | so ist es, nicht zu ändern | Das ist *eben* so.
+halt | so ist es (eher süddeutsch) | Dann warten wir *halt*.
+--- examples
+Kannst du *mal* das Fenster aufmachen? | می‌توانی یک لحظه پنجره را باز کنی؟ | Could you open the window for a sec?
+Komm *doch* mit ins Kino! | بیا با ما سینما دیگر! | Why don't you come to the cinema with us!
+Das habe ich dir *doch* gesagt! | من که به تو گفته بودم! | I told you so!
+Das ist *ja* super! | این که عالی است! | That's great!
+Wie heißt du *denn*? | خب، اسمت چیست؟ | So what's your name?
+Was ist *denn* hier los? | اینجا چه خبر است؟ | What's going on here?
+Das ist *eben* so. | همین است که هست. | That's just the way it is.
+Dann nehmen wir *halt* den nächsten Bus. | خب، با اتوبوس بعدی می‌رویم دیگر. | Then we'll just take the next bus.
+Sag *mal*, hast du morgen Zeit? | راستی، فردا وقت داری؟ | Tell me, are you free tomorrow?
+Du bist *ja* schon da! | عه، تو که اینجایی! | Oh, you're already here!

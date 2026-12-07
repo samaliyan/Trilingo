@@ -6,7 +6,7 @@ cat: tenses
 title.fa: حال کامل استمراری: I have been working
 title.en: Present perfect continuous: I have been working
 title.de: Present perfect continuous: I have been working
-keys: present perfect continuous, progressive, have been + ing, for, since, how long, مدتی است که, seit
+keys: present perfect continuous, progressive, have been + ing, for, since, how long, مدتی است که, seit, have been doing, has been, for and since, recently, lately, I work here since
 tags: en-verb
 see: en-present-perfect
 --- fa
@@ -18,18 +18,56 @@ have/has been + فعل ‎-ing‎. برای کاری که از گذشته شرو
 فرق با present perfect ساده: ساده روی نتیجه یا تعداد تأکید دارد (I've written three emails)، استمراری روی مدت و جریان کار (I've been writing emails all morning). فعل‌های حالت (know، like، have به معنی داشتن) استمراری نمی‌شوند: I've known her for years.
 
 در آلمانی همه‌ی این‌ها با زمان حال + seit گفته می‌شوند.
+
+• ساخت: I/you/we/they have been + ‎-ing‎، he/she/it has been + ‎-ing‎. منفی و سؤال: I haven't been sleeping well. / Have you been waiting long?
+• با for مدت را می‌گوییم (for two hours، for ages) و با since نقطه‌ی شروع را (since Monday، since 9 o'clock، since I came here).
+• برای کاری که این اواخر بارها تکرار شده هم می‌آید: I've been calling you all day!
+
+اشتباه رایج:
+• استفاده از زمان حال ساده، چون فارسی و آلمانی برای این معنی زمان حال دارند: I work here since 2020 → I've been working here since 2020.
+• جابه‌جا کردن for و since؛ «دو سال است» مدت است، پس for: since two years → for two years.
+• استمراری کردن فعل‌های حالت: I've been knowing him for years → I've known him for years.
+
+نکته: با live و work فرق ساده و استمراری خیلی کم است و هر دو درست‌اند: I've lived here for ten years / I've been living here for ten years. سؤال How long …? معمولاً استمراری است، ولی How many …? با ساده می‌آید: How many pages have you read?
 --- en
 have/has been + -ing for an action that started in the past and is still going on (or has just stopped with visible results), focusing on duration: I've been waiting for an hour. How long have you been learning German? You're out of breath – have you been running?
 
 Simple vs continuous: simple = result or number (I've written three emails); continuous = duration (I've been writing emails all morning). State verbs stay simple: I've known her for years.
+
+• Form: I/you/we/they have been + -ing; he/she/it has been + -ing. Negative and question: I haven't been sleeping well. Have you been waiting long?
+• for + a period (for two hours, for ages); since + the starting point (since Monday, since 9 o'clock, since I came here).
+• It also describes an activity repeated again and again recently: I've been calling you all day!
+
+Common mistake:
+• using the present simple, as Persian and German do: I work here since 2020 → I've been working here since 2020.
+• mixing up for and since; "two years" is a period, so use for: since two years → for two years.
+• using the continuous with state verbs: I've been knowing him for years → I've known him for years.
+
+Note: with live and work the difference is very small and both forms are correct: I've lived here for ten years / I've been living here for ten years. How long …? usually takes the continuous, but How many …? takes the simple: How many pages have you read?
 --- de
 have/has been + -ing: Handlung, die in der Vergangenheit begann und noch andauert (Betonung auf Dauer). Deutsch: Präsens + seit (Ich warte seit einer Stunde).
+
+Form: I/you/we/they have been + -ing, he/she/it has been + -ing. Verneinung und Frage: I haven't been sleeping well. Have you been waiting long? for + Zeitraum (for two hours), since + Zeitpunkt (since Monday, since I came here).
+
+Das einfache present perfect betont Ergebnis oder Anzahl (I've written three emails), die Verlaufsform die Dauer (I've been writing emails all morning). Zustandsverben bleiben einfach: I've known her for years. Auch wiederholte Handlungen der letzten Zeit: I've been calling you all day!
+
+Typischer Fehler: Wie im Deutschen und Persischen wird oft das Präsens benutzt:
+• I work here since 2020 → I've been working here since 2020.
+• seit + Zeitraum heißt for: since two years → for two years.
+• Zustandsverb in der Verlaufsform: I've been knowing him for years → I've known him for years.
+
+Hinweis: Bei live und work ist der Unterschied klein, beide Formen sind richtig: I've lived here for ten years / I've been living here for ten years. How many …? steht mit der einfachen Form: How many pages have you read?
 --- examples
 *I've been living* here since 2019. | از ۲۰۱۹ اینجا زندگی می‌کنم. | Ich wohne seit 2019 hier.
 How long *have* you *been waiting*? | چند وقت است منتظری؟ | Wie lange wartest du schon?
 *It's been raining* all day. | تمام روز باران آمده است. | Es regnet schon den ganzen Tag.
 She's tired because *she's been working* all night. | خسته است چون تمام شب کار کرده. | Sie ist müde, weil sie die ganze Nacht gearbeitet hat.
 *We've been learning* English for three years. | سه سال است انگلیسی یاد می‌گیریم. | Wir lernen seit drei Jahren Englisch.
+*I've been trying* to call you all morning. | تمام صبح سعی کردم به تو زنگ بزنم. | Ich versuche schon den ganzen Morgen, dich anzurufen.
+Your eyes are red. *Have* you *been crying*? | چشم‌هایت قرمز است. گریه می‌کردی؟ | Deine Augen sind rot. Hast du geweint?
+I *haven't been sleeping* well lately. | این اواخر خوب نخوابیده‌ام. | Ich schlafe in letzter Zeit nicht gut.
+He *has been working* here *for* ten years. | ده سال است که اینجا کار می‌کند. | Er arbeitet seit zehn Jahren hier.
+What *have* you *been doing* since I last saw you? | از آخرین باری که دیدمت چه کار می‌کردی؟ | Was hast du gemacht, seit ich dich zuletzt gesehen habe?
 
 === en-past-perfect
 level: B1
@@ -37,7 +75,8 @@ cat: tenses
 title.fa: گذشته‌ی کامل (Past perfect): I had done
 title.en: Past perfect: I had done
 title.de: Past perfect: I had done
-keys: past perfect, ماضی بعید, گذشته بعید, had done, had been, before, already, by the time, Plusquamperfekt
+keys: past perfect, ماضی بعید, گذشته بعید, had done, had been, before, already, by the time, Plusquamperfekt, hadn't, had already, had just, never before, I'd
+words: had, hadn't
 tags: en-verb
 see: en-past-simple, en-reported-speech, en-conditional-3-mixed
 --- fa
@@ -45,16 +84,53 @@ had + اسم مفعول، برای کاری که قبل از یک کار دیگ�
 When I arrived, the film had already started (وقتی رسیدم فیلم شروع شده بود).
 
 اگر ترتیب با before / after واضح باشد، گذشته‌ی ساده هم کافی است. past perfect در نقل قول غیرمستقیم و شرطی نوع سوم هم به کار می‌رود.
+
+• ساخت برای همه‌ی شخص‌ها یکی است: I/he/they had gone. منفی: hadn't + اسم مفعول. سؤال: Had you met him before?
+• کلمه‌های رایج همراهش: already، just، never … before، by the time، when، after، because.
+
+مقایسه‌ی دو جمله: When I arrived, the film started (اول رسیدم، بعد فیلم شروع شد). / When I arrived, the film had started (اول فیلم شروع شده بود، بعد رسیدم).
+
+اشتباه رایج:
+• استفاده از past perfect برای هر گذشته‌ی دور، چون در فارسی «ماضی بعید» را گاهی برای گذشته‌ی دور می‌گوییم. past perfect فقط وقتی لازم است که دو زمان در گذشته را با هم مقایسه کنیم: I had been born in 1990 → I was born in 1990.
+• جا انداختن آن وقتی ترتیب مهم است و معنی را عوض می‌کند: When I got home, my brother left → When I got home, my brother had left.
+
+نکته: در گفتار had کوتاه می‌شود: I'd، she'd، we'd. I'd هم می‌تواند I had باشد هم I would؛ کلمه‌ی بعدی معلوم می‌کند: I'd seen (had)، I'd see (would).
 --- en
 had + past participle for an action before another past action: When I arrived, the film had already started. If before/after makes the order clear, the past simple is also fine. It is also used in reported speech and third conditionals.
+
+• The form is the same for all persons: I/he/they had gone. Negative: hadn't + past participle. Question: Had you met him before?
+• Common partners: already, just, never … before, by the time, when, after, because.
+
+Compare: When I arrived, the film started (I arrived first, then it started). When I arrived, the film had started (it started first, then I arrived).
+
+Common mistake:
+• using the past perfect for anything long ago, because Persian sometimes uses its "distant past" that way. Use it only when you compare two past times: I had been born in 1990 → I was born in 1990.
+• leaving it out when the order matters and changes the meaning: When I got home, my brother left → When I got home, my brother had left.
+
+Note: in speech had is shortened: I'd, she'd, we'd. I'd can mean I had or I would; the next word tells you: I'd seen (had), I'd see (would).
 --- de
 had + past participle = Plusquamperfekt: Vorzeitigkeit in der Vergangenheit.
+
+Form für alle Personen gleich: had + Partizip (I/he/they had gone). Verneinung: hadn't, Frage: Had you met him before? Häufig mit already, just, never … before, by the time.
+
+Vergleich: When I arrived, the film started (erst kam ich, dann begann der Film). When I arrived, the film had started (der Film lief schon).
+
+Typischer Fehler:
+• Plusquamperfekt für alles weit Zurückliegende; es braucht immer einen zweiten Zeitpunkt in der Vergangenheit: I had been born in 1990 → I was born in 1990.
+• Es fehlt, obwohl die Reihenfolge wichtig ist: When I got home, my brother left → When I got home, my brother had left.
+
+Hinweis: I'd kann I had oder I would sein; das nächste Wort entscheidet: I'd seen (had), I'd see (would).
 --- examples
 I *had* never *seen* the sea before that trip. | قبل از آن سفر هیچ‌وقت دریا ندیده بودم. | Vor dieser Reise hatte ich nie das Meer gesehen.
 When we got to the station, the train *had left*. | وقتی به ایستگاه رسیدیم، قطار رفته بود. | Als wir am Bahnhof ankamen, war der Zug abgefahren.
 She was nervous because she *hadn't flown* before. | مضطرب بود چون قبلاً پرواز نکرده بود. | Sie war nervös, weil sie noch nie geflogen war.
 By the time I woke up, everyone *had gone*. | تا بیدار شدم، همه رفته بودند. | Als ich aufwachte, waren alle schon gegangen.
 He realised he *had forgotten* his passport. | فهمید که پاسپورتش را جا گذاشته بود. | Er merkte, dass er seinen Pass vergessen hatte.
+*Had* you *met* him before the party? | قبل از مهمانی او را دیده بودی؟ | Hattest du ihn vor der Party schon kennengelernt?
+I *had* just *finished* dinner when the phone rang. | تازه شامم را تمام کرده بودم که تلفن زنگ زد. | Ich hatte gerade zu Abend gegessen, als das Telefon klingelte.
+The streets were wet because it *had rained*. | خیابان‌ها خیس بود چون باران آمده بود. | Die Straßen waren nass, weil es geregnet hatte.
+After she *had read* the letter, she started to cry. | بعد از اینکه نامه را خواند، زد زیر گریه. | Nachdem sie den Brief gelesen hatte, fing sie an zu weinen.
+We *hadn't booked* a table, so we couldn't get in. | میز رزرو نکرده بودیم، برای همین نتوانستیم وارد شویم. | Wir hatten keinen Tisch reserviert, deshalb kamen wir nicht hinein.
 
 === en-conditionals-0-1
 level: B1
@@ -62,8 +138,8 @@ cat: conditionals
 title.fa: جمله‌های شرطی نوع صفر و یک: If it rains, I'll stay home
 title.en: Zero and first conditional: If it rains, I'll stay home
 title.de: Bedingungssätze Typ 0 und 1
-keys: conditional, if, شرطی, zero conditional, first conditional, will, unless, as long as, Bedingungssatz, wenn
-words: if, unless
+keys: conditional, if, شرطی, zero conditional, first conditional, will, unless, as long as, Bedingungssatz, wenn, as soon as, when or if, if he will come
+words: if, unless, when, as soon as
 see: en-conditional-2, en-future, en-conjunctions
 --- fa
 • نوع صفر (حقیقت کلی): If + حال ساده، حال ساده: If you heat ice, it melts.
@@ -73,19 +149,57 @@ see: en-conditional-2, en-future, en-conjunctions
 
 unless = اگر … نه: I won't go unless you come with me. as long as = به شرطی که.
 اگر جمله‌ی if اول بیاید، ویرگول لازم است.
+
+• فرق نوع صفر و یک: نوع صفر همیشه درست است (قانون، عادت)؛ نوع یک درباره‌ی یک موقعیت مشخص در آینده است: If I'm late, my boss gets angry (همیشه). / If I'm late tomorrow, my boss will get angry (فردا).
+• در نوع یک به جای will می‌شود can، may، might یا فعل امر گذاشت: If you're tired, go to bed. / If it rains, we might stay in.
+• when یا if؟ when یعنی مطمئنم اتفاق می‌افتد، if یعنی شاید: When I get home, I'll call you. / If I get the job, I'll move to Berlin.
+
+اشتباه رایج:
+• will بعد از if، چون در فارسی «اگر بیاید» معنای آینده دارد: If he will come, I'll tell him → If he comes, I'll tell him.
+• unless همراه فعل منفی؛ unless خودش منفی است: unless you don't hurry → unless you hurry.
+• when برای چیزی که مطمئن نیستیم، چون آلمانی برای هر دو wenn دارد: When it rains tomorrow, we'll stay in → If it rains tomorrow, we'll stay in.
+
+نکته: بعد از when، as soon as، before، after و until هم برای آینده زمان حال ساده می‌آید، نه will: I'll call you as soon as I arrive.
 --- en
 • Zero conditional (general truths): If + present, present: If you heat ice, it melts.
 • First conditional (real future possibility): If + present, will + verb: If it rains, I'll stay at home.
 
 No will after if: If it rains (not If it will rain). unless = if not; as long as = provided that. Comma when the if-clause comes first.
+
+• Zero vs first: zero is always true (rules, habits); first is about one particular future situation: If I'm late, my boss gets angry (always). If I'm late tomorrow, my boss will get angry (tomorrow).
+• Instead of will you can use can, may, might or an imperative: If you're tired, go to bed. If it rains, we might stay in.
+• when or if? when = I'm sure it will happen; if = maybe: When I get home, I'll call you. If I get the job, I'll move to Berlin.
+
+Common mistake:
+• will after if, because the Persian "if he comes" feels like the future: If he will come, I'll tell him → If he comes, I'll tell him.
+• a negative verb after unless, which is already negative: unless you don't hurry → unless you hurry.
+• when for something uncertain, because German uses wenn for both: When it rains tomorrow, we'll stay in → If it rains tomorrow, we'll stay in.
+
+Note: after when, as soon as, before, after and until we also use the present simple for the future, not will: I'll call you as soon as I arrive.
 --- de
 Typ 0: If + Präsens, Präsens (allgemeine Wahrheit). Typ 1: If + Präsens, will + Grundform (reale Möglichkeit). Kein will im if-Satz. unless = wenn nicht.
+
+Typ 0 gilt immer (Regeln, Gewohnheiten), Typ 1 betrifft eine bestimmte Situation in der Zukunft: If I'm late, my boss gets angry (immer) / If I'm late tomorrow, my boss will get angry (morgen). Statt will auch can, may, might oder ein Imperativ: If you're tired, go to bed.
+
+when oder if? Das deutsche wenn hat zwei Übersetzungen: when = sicher (sobald), if = vielleicht (falls): When I get home, I'll call you. If I get the job, I'll move to Berlin.
+
+Typischer Fehler:
+• will im if-Satz: If he will come, I'll tell him → If he comes, I'll tell him.
+• doppelte Verneinung mit unless: unless you don't hurry → unless you hurry.
+• when für Unsicheres: When it rains tomorrow, we'll stay in → If it rains tomorrow, we'll stay in.
+
+Hinweis: Auch nach when, as soon as, before, after und until steht für die Zukunft das Präsens: I'll call you as soon as I arrive.
 --- examples
 *If* you *press* this button, the machine *stops*. | اگر این دکمه را فشار دهی، دستگاه می‌ایستد. | Wenn man diesen Knopf drückt, hält die Maschine an.
 *If* you *study* hard, *you'll pass* the exam. | اگر خوب درس بخوانی، امتحان را قبول می‌شوی. | Wenn du fleißig lernst, bestehst du die Prüfung.
 *If* I *see* him, *I'll tell* him. | اگر ببینمش، به او می‌گویم. | Wenn ich ihn sehe, sage ich es ihm.
 *We'll miss* the bus *unless* we hurry. | اگر عجله نکنیم، به اتوبوس نمی‌رسیم. | Wir verpassen den Bus, wenn wir uns nicht beeilen.
 You can borrow my car *as long as* you're careful. | می‌توانی ماشینم را قرض بگیری به شرطی که مراقب باشی. | Du kannst mein Auto leihen, solange du vorsichtig bist.
+*If* water *reaches* 100 degrees, it *boils*. | اگر آب به ۱۰۰ درجه برسد، می‌جوشد. | Wenn Wasser 100 Grad erreicht, kocht es.
+*If* you *feel* tired, *go* to bed early. | اگر احساس خستگی می‌کنی، زود بخواب. | Wenn du müde bist, geh früh ins Bett.
+*If* it *rains* tomorrow, we *might stay* at home. | اگر فردا باران بیاید، شاید خانه بمانیم. | Wenn es morgen regnet, bleiben wir vielleicht zu Hause.
+*I'll call* you *as soon as* I *arrive*. | به محض اینکه برسم به تو زنگ می‌زنم. | Ich rufe dich an, sobald ich ankomme.
+What *will* you *do if* you *don't get* the job? | اگر آن کار را نگیری چه کار می‌کنی؟ | Was machst du, wenn du die Stelle nicht bekommst?
 
 === en-conditional-2
 level: B1
@@ -93,7 +207,7 @@ cat: conditionals
 title.fa: شرطی نوع دو: If I had …, I would …
 title.en: Second conditional: If I had …, I would …
 title.de: Bedingungssatz Typ 2: If I had …, I would …
-keys: second conditional, شرطی نوع دوم, would, if I were, unreal, imaginary, Konjunktiv II, wenn ich wäre
+keys: second conditional, شرطی نوع دوم, would, if I were, unreal, imaginary, Konjunktiv II, wenn ich wäre, if I was, would you mind if, I'd, unreal present
 words: would, wouldn't, were
 see: en-conditionals-0-1, en-conditional-3-mixed, en-wish
 --- fa
@@ -104,18 +218,56 @@ If I had more money, I would travel more (اگر پول بیشتری داشتم�
 • could و might هم به جای would می‌آیند: If I had time, I could help you.
 
 فرق با نوع یک: نوع یک واقعاً ممکن است؛ نوع دو بعید یا غیرواقعی است.
+
+• در گفتار If I was … هم رایج است، ولی در عبارت If I were you همیشه were بهتر است.
+• ترتیب دو بخش می‌تواند عوض شود؛ آن وقت ویرگول لازم نیست: I'd travel more if I had more money.
+• منفی: If I didn't have to work, I'd come with you. / I wouldn't worry if I were you.
+• would در گفتار کوتاه می‌شود: I'd، you'd، we'd، they'd.
+
+اشتباه رایج:
+• would در بخش if، چون در فارسی هر دو بخش «می‌…» دارند (اگر داشتم، می‌خریدم): If I would have money, I would buy it → If I had money, I would buy it.
+• استفاده از نوع یک برای چیزی که واقعی نیست: If I am you, I will call her → If I were you, I would call her.
+• فکر کردن که گذشته‌ی ساده اینجا معنای گذشته دارد. If I had a car یعنی «اگر (الان) ماشین داشتم»: If I have a car now, I would … → If I had a car now, I would …
+
+نکته: نوع دو در خواهش و پیشنهاد مؤدبانه هم می‌آید: Would you mind if I opened the window? It would be great if you could help me.
 --- en
 For imaginary or unlikely situations now or in the future: If + past simple, would + verb: If I had more money, I would travel more.
 
 With be, were is used for all persons: If I were you, I'd take the job. could/might can replace would.
+
+• In speech If I was … is also common, but in If I were you, were is always better.
+• The two parts can change places; then no comma is needed: I'd travel more if I had more money.
+• Negatives: If I didn't have to work, I'd come with you. I wouldn't worry if I were you.
+• would is often shortened: I'd, you'd, we'd, they'd.
+
+Common mistake:
+• would in the if-part, because in Persian both parts have the same verb form: If I would have money, I would buy it → If I had money, I would buy it.
+• the first conditional for something unreal: If I am you, I will call her → If I were you, I would call her.
+• thinking the past simple here means the past. If I had a car means "if I had a car now": If I have a car now, I would … → If I had a car now, I would …
+
+Note: the second conditional is also used for polite requests and suggestions: Would you mind if I opened the window? It would be great if you could help me.
 --- de
 Typ 2: If + past simple, would + Grundform = Konjunktiv II (Wenn ich mehr Geld hätte, würde ich …). If I were you = Wenn ich du wäre.
+
+Im Gespräch auch If I was …, aber in If I were you immer were. Die Teile können getauscht werden (dann ohne Komma): I'd travel more if I had more money. Verneinung: If I didn't have to work, I'd come.
+
+Typischer Fehler:
+• would im if-Satz (wie würde im Deutschen): If I would have money, I would buy it → If I had money, I would buy it.
+• Typ 1 für Unwirkliches: If I am you, I will call her → If I were you, I would call her.
+• Die Vergangenheitsform bedeutet hier Gegenwart: If I had a car = wenn ich (jetzt) ein Auto hätte.
+
+Hinweis: Typ 2 dient auch für höfliche Bitten: Would you mind if I opened the window? It would be great if you could help me.
 --- examples
 *If* I *won* the lottery, I *would buy* a house by the sea. | اگر لاتاری می‌بردم، خانه‌ای کنار دریا می‌خریدم. | Wenn ich im Lotto gewinnen würde, würde ich ein Haus am Meer kaufen.
 *If* I *were* you, I *would talk* to her. | اگر جای تو بودم، با او صحبت می‌کردم. | An deiner Stelle würde ich mit ihr reden.
 What *would* you *do* if you *lost* your job? | اگر کارت را از دست می‌دادی چه می‌کردی؟ | Was würdest du machen, wenn du deinen Job verlieren würdest?
 *If* he *spoke* German, he *could work* in Vienna. | اگر آلمانی بلد بود، می‌توانست در وین کار کند. | Wenn er Deutsch spräche, könnte er in Wien arbeiten.
 I *wouldn't do* that if I *were* you. | اگر جای تو بودم این کار را نمی‌کردم. | Ich würde das an deiner Stelle nicht tun.
+*If* I *had* more time, I *would learn* the piano. | اگر وقت بیشتری داشتم، پیانو یاد می‌گرفتم. | Wenn ich mehr Zeit hätte, würde ich Klavier lernen.
+She *would be* happier *if* she *lived* closer to her family. | اگر نزدیک‌تر به خانواده‌اش زندگی می‌کرد، شادتر بود. | Sie wäre glücklicher, wenn sie näher bei ihrer Familie wohnen würde.
+*If* we *didn't have* a car, we *couldn't visit* my parents. | اگر ماشین نداشتیم، نمی‌توانستیم به پدر و مادرم سر بزنیم. | Wenn wir kein Auto hätten, könnten wir meine Eltern nicht besuchen.
+*Would* you *mind if* I *opened* the window? | اشکالی دارد پنجره را باز کنم؟ | Würde es dich stören, wenn ich das Fenster öffne?
+Where *would* you *live if* you *could choose*? | اگر می‌توانستی انتخاب کنی، کجا زندگی می‌کردی؟ | Wo würdest du wohnen, wenn du wählen könntest?
 
 === en-passive
 level: B1
@@ -123,7 +275,8 @@ cat: passive
 title.fa: جمله‌ی مجهول (Passive): is made، was built، has been done
 title.en: The passive: is made, was built, has been done
 title.de: Das Passiv: is made, was built, has been done
-keys: passive, مجهول, be + past participle, by, is made, was built, has been, will be, Passiv
+keys: passive, مجهول, be + past participle, by, is made, was built, has been, will be, Passiv, was being, had been, get + past participle, passive questions, was born
+words: born, made, built, written
 see: en-irregular-verbs, en-causative
 --- fa
 مجهول = be (در زمان مناسب) + اسم مفعول. وقتی انجام‌دهنده معلوم نیست یا مهم نیست:
@@ -137,10 +290,47 @@ see: en-irregular-verbs, en-causative
 انجام‌دهنده با by: The book was written by a young author.
 
 در آلمانی برای مجهول werden می‌آید، ولی در انگلیسی be (نه will!).
+
+• کِی مجهول؟ وقتی خود کار یا نتیجه از انجام‌دهنده مهم‌تر است؛ مخصوصاً در خبر، متن علمی، دستورالعمل و تابلوها: Breakfast is served from 7 to 10.
+• زمان‌های دیگر: گذشته‌ی استمراری: The house was being painted. / گذشته‌ی کامل: The money had been spent.
+• منفی و سؤال با همان be ساخته می‌شوند: It wasn't built in 1990. / When was it built?
+• فعل‌هایی که دو مفعول دارند (give، send، show، tell) معمولاً با آدم شروع می‌شوند: They gave me a prize → I was given a prize.
+• فقط فعل‌های مفعول‌دار مجهول می‌شوند؛ happen، arrive، die، sleep مجهول ندارند.
+
+اشتباه رایج:
+• جا انداختن be، چون در فارسی «ساخته شد» یک فعل است: The house built in 1990 → The house was built in 1990.
+• مجهول کردن فعل بی‌مفعول، مثل «اتفاق افتاده شد»: The accident was happened → The accident happened.
+• گذشته‌ی ساده به جای اسم مفعول: The letter was wrote → The letter was written.
+
+نکته: by را فقط وقتی می‌آوریم که انجام‌دهنده اطلاعات مهمی باشد؛ by someone یا by people را نمی‌گوییم. «به دنیا آمدم» در انگلیسی مجهول است: I was born in Shiraz. در گفتار به جای be گاهی get می‌آید: He got hurt in the accident.
 --- en
 Passive = be (in the right tense) + past participle, when the doer is unknown or unimportant: English is spoken here. The bridge was built in 1990. My car has been stolen. The results will be announced tomorrow. This must be done today. The road is being repaired. Add the doer with by.
+
+• Use the passive when the action or result matters more than the doer – in news, science, instructions and signs: Breakfast is served from 7 to 10.
+• Other tenses: past continuous: The house was being painted. Past perfect: The money had been spent.
+• Negatives and questions are formed with be: It wasn't built in 1990. When was it built?
+• Verbs with two objects (give, send, show, tell) usually start with the person: They gave me a prize → I was given a prize.
+• Only verbs with an object have a passive; happen, arrive, die and sleep do not.
+
+Common mistake:
+• leaving out be, because the Persian passive is one verb: The house built in 1990 → The house was built in 1990.
+• making a passive from a verb without an object: The accident was happened → The accident happened.
+• using the past simple instead of the past participle: The letter was wrote → The letter was written.
+
+Note: only add by when the doer is important information; we don't say by someone or by people. "I was born" is passive in English: I was born in Shiraz. In speech get sometimes replaces be: He got hurt in the accident.
 --- de
 Passiv = be + past participle (im Deutschen werden + Partizip II). is spoken = wird gesprochen, was built = wurde gebaut, has been stolen = ist gestohlen worden. Täter mit by = von.
+
+Das Passiv steht, wenn die Handlung oder das Ergebnis wichtiger ist als der Täter (Nachrichten, Wissenschaft, Anleitungen, Schilder): Breakfast is served from 7 to 10. Weitere Zeiten: was being painted (wurde gerade gestrichen), had been spent (war ausgegeben worden). Verneinung und Frage mit be: It wasn't built. When was it built?
+
+Verben mit zwei Objekten beginnen meist mit der Person: I was given a prize (Ich bekam einen Preis). happen, arrive, die haben kein Passiv.
+
+Typischer Fehler:
+• be fehlt: The house built in 1990 → The house was built in 1990.
+• Passiv ohne Objekt: The accident was happened → The accident happened.
+• Vergangenheitsform statt Partizip: The letter was wrote → The letter was written.
+
+Hinweis: by nur, wenn der Täter wichtig ist. „Ich bin geboren“ heißt I was born (nicht I am born). Umgangssprachlich auch get: He got hurt.
 --- table
 tense | active | passive
 present simple | They *make* cars here. | Cars *are made* here.
@@ -148,12 +338,20 @@ past simple | They *built* it in 1990. | It *was built* in 1990.
 present perfect | Someone *has stolen* my bike. | My bike *has been stolen*.
 future | They *will announce* it. | It *will be announced*.
 modal | You *must do* it today. | It *must be done* today.
+past continuous | They *were painting* the house. | The house *was being painted*.
+past perfect | They *had sold* the tickets. | The tickets *had been sold*.
+present continuous | They *are repairing* the road. | The road *is being repaired*.
 --- examples
 This house *was built* 100 years ago. | این خانه صد سال پیش ساخته شده است. | Dieses Haus wurde vor 100 Jahren gebaut.
 German *is spoken* in Austria. | در اتریش آلمانی صحبت می‌شود. | In Österreich wird Deutsch gesprochen.
 My wallet *has been stolen*. | کیف پولم دزدیده شده است. | Mein Portemonnaie ist gestohlen worden.
 The meeting *will be held* on Monday. | جلسه دوشنبه برگزار خواهد شد. | Die Besprechung findet am Montag statt.
 The road *is being repaired*. | جاده در حال تعمیر است. | Die Straße wird gerade repariert.
+Breakfast *is served* from 7 to 10. | صبحانه از ساعت ۷ تا ۱۰ سرو می‌شود. | Frühstück wird von 7 bis 10 Uhr serviert.
+When *was* this mosque *built*? | این مسجد کی ساخته شد؟ | Wann wurde diese Moschee gebaut?
+I *was given* a prize at school. | در مدرسه به من جایزه دادند. | Ich habe in der Schule einen Preis bekommen.
+Smoking *is not allowed* in this building. | سیگار کشیدن در این ساختمان ممنوع است. | Rauchen ist in diesem Gebäude nicht erlaubt.
+The tickets *had* already *been sold* when we arrived. | وقتی رسیدیم، بلیت‌ها فروخته شده بود. | Als wir ankamen, waren die Karten schon verkauft.
 
 === en-relative-clauses
 level: B1
@@ -161,8 +359,8 @@ cat: sentences
 title.fa: جمله‌ی موصولی: who، which، that، whose، where
 title.en: Relative clauses: who, which, that, whose, where
 title.de: Relativsätze: who, which, that, whose, where
-keys: relative clause, جمله موصولی, که, who, which, that, whose, where, whom, defining, non-defining, Relativsatz
-words: who, whom, which, that, whose, where
+keys: relative clause, جمله موصولی, که, who, which, that, whose, where, whom, defining, non-defining, Relativsatz, when, which for a whole sentence, preposition at the end, the book that I bought it
+words: who, whom, which, that, whose, where, when
 see: en-participle-clauses
 --- fa
 • who برای آدم، which برای چیز، that برای هر دو (در گفتار رایج): The man who lives next door … / The book which/that I bought …
@@ -174,20 +372,56 @@ see: en-participle-clauses
 جمله‌ی توضیحی (با ویرگول) فقط اطلاعات اضافه می‌دهد؛ در آن that نمی‌آید و ضمیر حذف نمی‌شود: My brother, who lives in Canada, is a doctor.
 
 حرف اضافه معمولاً آخر می‌آید: the people I work with.
+
+• whom رسمی است و فقط برای مفعولِ آدم می‌آید: the man whom I met. در گفتار معمولاً حذف می‌شود: the man I met.
+• when برای زمان: the day when we met (یا فقط the day we met).
+• which می‌تواند به کل جمله‌ی قبلی اشاره کند: He passed the exam, which surprised everyone.
+
+اشتباه رایج:
+• تکرار ضمیر، چون در فارسی می‌گوییم «کتابی که خریدمش»: This is the book that I bought it → This is the book that I bought.
+• which برای آدم، چون «که» فارسی برای همه چیز است: the man which called → the man who called.
+• what به جای that: The film what I saw was great → The film that I saw was great.
+
+نکته: در نوشته‌ی رسمی حرف اضافه می‌تواند قبل از which یا whom بیاید: the person to whom I spoke. ولی بعد از حرف اضافه هیچ‌وقت that یا who نمی‌آید. درس «جمله‌ی موصولی تعریفی و توضیحی» فرق ویرگول‌ها را دقیق‌تر توضیح می‌دهد.
 --- en
 who for people, which for things, that for both (common in speech). whose = possession; where = place.
 
 Leave out the pronoun when it is the object: The film (that) we saw was great – but not when it is the subject.
 
 Non-defining clauses (with commas) add extra information; no that, no omission: My brother, who lives in Canada, is a doctor. Prepositions usually go at the end: the people I work with.
+
+• whom is formal and only used for a person as object: the man whom I met. In speech it is usually left out: the man I met.
+• when is used for time: the day when we met (or just the day we met).
+• which can refer to the whole previous sentence: He passed the exam, which surprised everyone.
+
+Common mistake:
+• repeating the pronoun, as Persian does ("the book that I bought it"): This is the book that I bought it → This is the book that I bought.
+• which for people, because Persian "که" is used for everything: the man which called → the man who called.
+• what instead of that: The film what I saw was great → The film that I saw was great.
+
+Note: in formal writing the preposition can come before which or whom: the person to whom I spoke. But that and who never follow a preposition. The lesson on defining and non-defining clauses explains the commas in detail.
 --- de
 who (Personen), which (Sachen), that (beides), whose (dessen/deren), where (wo). Als Objekt kann das Relativpronomen wegfallen (the film we saw). Präposition meist am Ende: the people I work with.
+
+whom ist formell (Objekt, Person): the man whom I met, umgangssprachlich the man I met. when für Zeit: the day (when) we met. which kann sich auf den ganzen Satz beziehen (= was): He passed the exam, which surprised everyone.
+
+Typischer Fehler:
+• Das Pronomen wird wiederholt: This is the book that I bought it → This is the book that I bought.
+• which für Personen: the man which called → the man who called.
+• what statt that (wie „was“): The film what I saw → The film that I saw.
+
+Hinweis: Formell kann die Präposition vor which/whom stehen (the person to whom I spoke), aber nie vor that oder who. Anders als im Deutschen hat ein notwendiger Relativsatz im Englischen kein Komma.
 --- examples
 The woman *who* lives upstairs is a teacher. | خانمی که طبقه‌ی بالا زندگی می‌کند معلم است. | Die Frau, die oben wohnt, ist Lehrerin.
 Is this *the book you* were talking about? | این همان کتابی است که درباره‌اش حرف می‌زدی؟ | Ist das das Buch, von dem du gesprochen hast?
 I have a friend *whose* father is a pilot. | دوستی دارم که پدرش خلبان است. | Ich habe einen Freund, dessen Vater Pilot ist.
 That's the restaurant *where* we first met. | آن رستورانی است که اولین بار همدیگر را آنجا دیدیم. | Das ist das Restaurant, wo wir uns kennengelernt haben.
 My car, *which* is ten years old, still runs well. | ماشینم که ده سال دارد، هنوز خوب کار می‌کند. | Mein Auto, das zehn Jahre alt ist, fährt noch gut.
+The man *who* called you didn't leave his name. | مردی که به تو زنگ زد اسمش را نگفت. | Der Mann, der dich angerufen hat, hat seinen Namen nicht hinterlassen.
+This is the phone *that* I bought last week. | این همان گوشی‌ای است که هفته‌ی پیش خریدم. | Das ist das Handy, das ich letzte Woche gekauft habe.
+He passed the exam, *which* surprised everyone. | امتحان را قبول شد و این همه را غافلگیر کرد. | Er hat die Prüfung bestanden, was alle überrascht hat.
+I'll never forget the day *when* we met. | هیچ‌وقت روزی را که با هم آشنا شدیم فراموش نمی‌کنم. | Ich werde den Tag, an dem wir uns kennengelernt haben, nie vergessen.
+Who's the girl *you were talking to*? | دختری که داشتی با او حرف می‌زدی کیست؟ | Wer ist das Mädchen, mit dem du gesprochen hast?
 
 === en-reported-speech
 level: B1
@@ -195,8 +429,8 @@ cat: sentences
 title.fa: نقل قول غیرمستقیم: He said (that) he was tired
 title.en: Reported speech: He said (that) he was tired
 title.de: Indirekte Rede: He said (that) he was tired
-keys: reported speech, indirect speech, نقل قول, said, told, asked, backshift, say vs tell, indirekte Rede
-words: said, told, asked, say, tell
+keys: reported speech, indirect speech, نقل قول, said, told, asked, backshift, say vs tell, indirekte Rede, says, explained, promised, the next day, the day before, that day, said me, backshift optional
+words: said, told, asked, say, tell, says, explained, promised
 see: en-past-perfect, en-indirect-questions
 --- fa
 وقتی حرف کسی را با said یا told نقل می‌کنیم، زمان فعل معمولاً یک قدم به عقب می‌رود:
@@ -209,18 +443,58 @@ see: en-past-perfect, en-indirect-questions
 say یا tell؟ say something (He said that …)، tell somebody something (He told me that …). نگو He said me.
 
 سؤال‌ها: ترتیب کلمات مثل جمله‌ی خبری می‌شود: "Where do you live?" → She asked where I lived. سؤال بله/خیر با if یا whether. دستور: told me to …
+
+• اگر فعل نقل در زمان حال باشد (says، has said)، زمان عوض نمی‌شود: She says she's tired.
+• اگر حرف هنوز درست است، عقب بردن زمان اختیاری است: He said the museum is closed on Mondays.
+• would، could، should، might و past perfect عوض نمی‌شوند.
+• کلمه‌های دیگر: this → that، now → then، yesterday → the day before، next week → the following week، ago → before.
+• به جای said فعل‌های دقیق‌تر هم می‌آیند: explained، promised، admitted، complained، replied.
+
+اشتباه رایج:
+• said me، چون در فارسی «به من گفت» با یک فعل گفته می‌شود: He said me that he was busy → He told me that he was busy / He said that he was busy.
+• عوض نکردن ضمیر: She said "I am tired" → She said I was tired (یعنی من!) → She said she was tired.
+• نگه داشتن will برای حرفی که قبلاً زده شده: He said he will come → He said he would come.
+
+نکته: that بعد از said و told در گفتار معمولاً حذف می‌شود: He said (that) he was busy. سؤال‌ها و دستورها در درس «نقل قول سؤال و دستور» با جزئیات آمده‌اند.
 --- en
 After said/told the tense usually moves one step back: present → past, past/present perfect → past perfect, will → would, can → could, must → had to. Pronouns and time words change too (tomorrow → the next day).
 
 say something; tell somebody something (not He said me). Questions use statement word order: She asked where I lived; yes/no with if/whether. Orders: He told me to wait.
+
+• If the reporting verb is in the present (says, has said), the tense doesn't change: She says she's tired.
+• If the statement is still true, backshift is optional: He said the museum is closed on Mondays.
+• would, could, should, might and the past perfect don't change.
+• Other changes: this → that, now → then, yesterday → the day before, next week → the following week, ago → before.
+• More precise verbs: explained, promised, admitted, complained, replied.
+
+Common mistake:
+• said me, because Persian uses one verb for "say to me": He said me that he was busy → He told me that he was busy / He said that he was busy.
+• not changing the pronoun: She said "I am tired" → She said I was tired (that means me!) → She said she was tired.
+• keeping will for something said earlier: He said he will come → He said he would come.
+
+Note: that after said and told is often left out in speech: He said (that) he was busy. Reported questions and commands have their own lesson.
 --- de
 In der indirekten Rede verschiebt sich die Zeit (backshift): is → was, did → had done, will → would. say vs. tell (tell + Person). Indirekte Fragen mit Aussagesatzstellung, ob = if/whether.
+
+Steht das Einleitungsverb im Präsens (says), ändert sich die Zeit nicht: She says she's tired. Ist die Aussage noch wahr, ist der backshift freiwillig: He said the museum is closed on Mondays. would, could, should, might und had done bleiben gleich. yesterday → the day before, next week → the following week, ago → before.
+
+Typischer Fehler:
+• said me: He said me that … → He told me that … / He said that …
+• Pronomen nicht angepasst: She said I was tired → She said she was tired.
+• will bleibt: He said he will come → He said he would come.
+
+Hinweis: that kann wegfallen: He said (that) he was busy. Anders als im Deutschen gibt es keinen Konjunktiv; das Englische nutzt nur den Zeitenwechsel.
 --- examples
 He *said* he *was* busy. | گفت سرش شلوغ است. | Er sagte, er sei beschäftigt.
 She *told* me she *had seen* the film. | به من گفت که فیلم را دیده است. | Sie hat mir gesagt, dass sie den Film gesehen hat.
 They *asked* me *where I worked*. | از من پرسیدند کجا کار می‌کنم. | Sie fragten mich, wo ich arbeite.
 He *asked if* I *could* help him. | پرسید آیا می‌توانم کمکش کنم. | Er fragte, ob ich ihm helfen könnte.
 The doctor *told* me *to rest*. | دکتر به من گفت استراحت کنم. | Der Arzt hat mir gesagt, ich soll mich ausruhen.
+She *says* she *is* tired. | می‌گوید خسته است. | Sie sagt, sie ist müde.
+He *said* he *would call* me *the next day*. | گفت فردای آن روز به من زنگ می‌زند. | Er sagte, er würde mich am nächsten Tag anrufen.
+They *told* us they *had moved* to Berlin. | به ما گفتند که به برلین رفته‌اند. | Sie erzählten uns, dass sie nach Berlin gezogen waren.
+She *said* she *couldn't* come to the party. | گفت نمی‌تواند به مهمانی بیاید. | Sie sagte, sie könne nicht zur Party kommen.
+He *explained* that the train *had been cancelled*. | توضیح داد که قطار لغو شده است. | Er erklärte, dass der Zug ausgefallen war.
 
 === en-gerund-infinitive
 level: B1
@@ -228,7 +502,7 @@ cat: verbs
 title.fa: ‎-ing‎ یا to: فعل‌هایی که معنی‌شان عوض می‌شود (stop، remember، try)
 title.en: -ing or to: verbs that change meaning (stop, remember, try)
 title.de: -ing oder to: Verben mit Bedeutungsunterschied (stop, remember, try)
-keys: gerund, infinitive, -ing, to, remember doing, remember to, stop doing, stop to, try, forget, regret, used to, verb patterns
+keys: gerund, infinitive, -ing, to, remember doing, remember to, stop doing, stop to, try, forget, regret, used to, verb patterns, go on doing, go on to do, mean doing, mean to do, need doing, like doing or like to do
 words: stop, remember, forget, try, regret, mean, go on
 see: en-gerund-infinitive-basic, en-used-to
 --- fa
@@ -240,6 +514,17 @@ see: en-gerund-infinitive-basic, en-used-to
 • regret doing = پشیمان بودن از کاری / regret to tell = متأسفم که بگویم (رسمی).
 
 قاعده‌ی کمکی: ‎-ing‎ معمولاً به کار قبلی یا خود کار اشاره دارد، to به کار بعدی.
+
+• go on doing = ادامه دادن همان کار: He went on talking. / go on to do = بعد سراغ کار دیگری رفتن: She went on to become a doctor.
+• mean doing = لازمه‌اش بودن: This job means travelling a lot. / mean to do = قصد داشتن: I didn't mean to hurt you.
+• like، love، hate، prefer، begin و start با هر دو شکل می‌آیند و معنی تقریباً یکی است: I like swimming / I like to swim. ولی would like همیشه با to: I'd like to go.
+
+اشتباه رایج:
+• ترجمه‌ی «یادم رفت در را قفل کنم» با ‎-ing‎؛ کاری که باید انجام می‌شد to می‌گیرد: I forgot locking the door → I forgot to lock the door.
+• stop to برای ترک کردن: I stopped to smoke last year (یعنی ایستادم تا سیگار بکشم!) → I stopped smoking last year.
+• to برای خاطره: I remember to meet him in 2010 → I remember meeting him in 2010.
+
+نکته: در انگلیسی بریتانیایی need + ‎-ing‎ معنای مجهول دارد: The car needs washing = The car needs to be washed. منفیِ regret معمولاً با not + ‎-ing‎ است: I regret not learning English earlier.
 --- en
 Some verbs change meaning:
 • stop doing = quit / stop to do = pause in order to do
@@ -248,14 +533,39 @@ Some verbs change meaning:
 • regret doing = be sorry about the past / regret to tell = formal "I'm sorry to say"
 
 Rough rule: -ing looks back at the action itself, to looks forward to it.
+
+• go on doing = continue the same action: He went on talking. / go on to do = move on to something new: She went on to become a doctor.
+• mean doing = involve: This job means travelling a lot. / mean to do = intend: I didn't mean to hurt you.
+• like, love, hate, prefer, begin and start take both forms with almost no difference: I like swimming / I like to swim. But would like always takes to: I'd like to go.
+
+Common mistake:
+• translating "I forgot to lock the door" with -ing; a task you should do takes to: I forgot locking the door → I forgot to lock the door.
+• stop to for quitting: I stopped to smoke last year (= I stopped in order to smoke!) → I stopped smoking last year.
+• to for a memory: I remember to meet him in 2010 → I remember meeting him in 2010.
+
+Note: in British English need + -ing has a passive meaning: The car needs washing = The car needs to be washed. The negative of regret is usually not + -ing: I regret not learning English earlier.
 --- de
 stop doing (aufhören) vs. stop to do (anhalten, um zu); remember doing (sich erinnern) vs. remember to do (daran denken); try doing (ausprobieren) vs. try to do (versuchen).
+
+go on doing (weitermachen) vs. go on to do (danach etwas Neues tun); mean doing (bedeuten) vs. mean to do (beabsichtigen): I didn't mean to hurt you. like, love, hate, start: beide Formen fast gleich; would like immer mit to.
+
+Typischer Fehler:
+• Aufgabe mit -ing: I forgot locking the door → I forgot to lock the door.
+• stop to statt stop doing: I stopped to smoke last year → I stopped smoking last year.
+• Erinnerung mit to: I remember to meet him in 2010 → I remember meeting him in 2010.
+
+Hinweis: need + -ing hat im britischen Englisch passive Bedeutung: The car needs washing (muss gewaschen werden).
 --- examples
 He *stopped smoking* last year. | پارسال سیگار را ترک کرد. | Er hat letztes Jahr mit dem Rauchen aufgehört.
 We *stopped to buy* some water. | ایستادیم تا آب بخریم. | Wir haben angehalten, um Wasser zu kaufen.
 *Remember to call* your mother. | یادت باشد به مادرت زنگ بزنی. | Denk daran, deine Mutter anzurufen.
 I *remember visiting* this place as a child. | یادم هست بچه که بودم اینجا آمدم. | Ich erinnere mich, als Kind hier gewesen zu sein.
 *Try turning* it off and on again. | امتحان کن خاموش و روشنش کنی. | Versuch mal, es aus- und wieder einzuschalten.
+I'll never *forget seeing* the sea for the first time. | هیچ‌وقت اولین باری را که دریا را دیدم فراموش نمی‌کنم. | Ich werde nie vergessen, wie ich zum ersten Mal das Meer gesehen habe.
+Sorry, I *forgot to buy* bread. | ببخشید، یادم رفت نان بخرم. | Entschuldigung, ich habe vergessen, Brot zu kaufen.
+I *tried to lift* the box, but it was too heavy. | سعی کردم جعبه را بلند کنم، ولی خیلی سنگین بود. | Ich habe versucht, die Kiste hochzuheben, aber sie war zu schwer.
+I *regret not studying* harder at school. | پشیمانم که در مدرسه بیشتر درس نخواندم. | Ich bereue, dass ich in der Schule nicht fleißiger gelernt habe.
+I *didn't mean to hurt* you. | قصد نداشتم ناراحتت کنم. | Ich wollte dich nicht verletzen.
 
 === en-used-to
 level: B1
@@ -263,7 +573,7 @@ cat: verbs
 title.fa: used to (قبلاً …) و be used to (عادت داشتن)
 title.en: used to, be used to, get used to
 title.de: used to, be used to, get used to
-keys: used to, be used to, get used to, would, قبلاً, عادت داشتن, عادت کردن, früher, gewohnt sein
+keys: used to, be used to, get used to, would, قبلاً, عادت داشتن, عادت کردن, früher, gewohnt sein, didn't use to, there used to be, I'm used to get up, usually
 words: used
 see: en-past-simple, en-gerund-infinitive
 --- fa
@@ -273,20 +583,60 @@ see: en-past-simple, en-gerund-infinitive
 • get used to + ‎-ing‎ / اسم = عادت کردن: You'll get used to the weather.
 
 would هم برای کارهای تکراری گذشته (نه حالت‌ها) می‌آید: When I was a child, we would play in the street.
+
+• used to فقط برای گذشته است. برای عادت در حال usually می‌گوییم: I usually get up at 7.
+• used to هم برای کار تکراری (I used to swim every day) و هم برای حالت (I used to have long hair) می‌آید، ولی would فقط برای کار تکراری: نه I would have long hair.
+• در be used to و get used to کلمه‌ی to حرف اضافه است، برای همین بعدش ‎-ing‎ یا اسم می‌آید.
+• be used to در همه‌ی زمان‌ها: I wasn't used to it. / I've never been used to it.
+• there used to be = قبلاً … بود: There used to be a cinema here.
+
+اشتباه رایج:
+• فعل ساده بعد از be used to، چون to را بخشی از مصدر می‌گیریم: I'm used to get up early → I'm used to getting up early.
+• used to برای حال، چون فارسی «عادت دارم» را برای حال می‌گوید: I use to drink tea every morning → I usually drink tea every morning.
+• نوشتن used در منفی و سؤال: I didn't used to like it → I didn't use to like it.
+
+نکته: برای کاری که فقط یک بار در گذشته اتفاق افتاده used to نمی‌آید: I used to go to Paris in 2015 → I went to Paris in 2015.
 --- en
 • used to + base verb = past habit or state that is no longer true: I used to smoke. (didn't use to / Did you use to …?)
 • be used to + -ing/noun = be accustomed to: I'm used to getting up early.
 • get used to + -ing/noun = become accustomed: You'll get used to the weather.
 
 would also describes repeated past actions (not states): We would play in the street.
+
+• used to is only for the past. For present habits use usually: I usually get up at 7.
+• used to is for repeated actions (I used to swim every day) and states (I used to have long hair); would only for repeated actions – not I would have long hair.
+• In be used to and get used to, to is a preposition, so -ing or a noun follows.
+• be used to works in all tenses: I wasn't used to it. I've never been used to it.
+• there used to be = there was (but not any more): There used to be a cinema here.
+
+Common mistake:
+• a base verb after be used to: I'm used to get up early → I'm used to getting up early.
+• used to for the present, because Persian "I'm used to" is present: I use to drink tea every morning → I usually drink tea every morning.
+• writing used in negatives and questions: I didn't used to like it → I didn't use to like it.
+
+Note: used to is not for a single past event: I used to go to Paris in 2015 → I went to Paris in 2015.
 --- de
 used to + Grundform = früher (nicht mehr); be used to + -ing = an etwas gewöhnt sein; get used to + -ing = sich an etwas gewöhnen.
+
+used to nur für die Vergangenheit, für Gewohnheiten jetzt: usually. used to für Handlungen und Zustände, would nur für wiederholte Handlungen. In be/get used to ist to eine Präposition, deshalb -ing. there used to be = früher gab es.
+
+Typischer Fehler:
+• I'm used to get up early → I'm used to getting up early.
+• Gegenwart: I use to drink tea → I usually drink tea.
+• I didn't used to → I didn't use to.
+
+Hinweis: Für ein einmaliges Ereignis kein used to: I went to Paris in 2015.
 --- examples
 I *used to live* in Isfahan. | قبلاً در اصفهان زندگی می‌کردم. | Früher habe ich in Isfahan gewohnt.
 She *didn't use to like* coffee. | قبلاً قهوه دوست نداشت. | Früher mochte sie keinen Kaffee.
 *I'm used to working* at night. | به کار کردن در شب عادت دارم. | Ich bin es gewohnt, nachts zu arbeiten.
 It took me a year to *get used to* the cold. | یک سال طول کشید تا به سرما عادت کنم. | Ich habe ein Jahr gebraucht, um mich an die Kälte zu gewöhnen.
 *Did* you *use to play* football? | قبلاً فوتبال بازی می‌کردی؟ | Hast du früher Fußball gespielt?
+We *would spend* every summer at my grandmother's. | هر تابستان را خانه‌ی مادربزرگم می‌گذراندیم. | Wir haben jeden Sommer bei meiner Großmutter verbracht.
+He *used to have* long hair. | قبلاً موهای بلند داشت. | Früher hatte er lange Haare.
+I *wasn't used to driving* on the left. | به رانندگی در سمت چپ عادت نداشتم. | Ich war es nicht gewohnt, links zu fahren.
+Don't worry, you'll *get used to* it. | نگران نباش، به آن عادت می‌کنی. | Keine Sorge, du wirst dich daran gewöhnen.
+There *used to be* a cinema here. | قبلاً اینجا یک سینما بود. | Früher gab es hier ein Kino.
 
 === en-modals-deduction
 level: B1
@@ -294,7 +644,7 @@ cat: verbs
 title.fa: حدس با must، might، can't: He must be tired
 title.en: Deduction: must, might, can't
 title.de: Vermutungen: must, might, can't
-keys: deduction, speculation, حدس, must be, might be, may, could, can't be, probably, certainly, Vermutung
+keys: deduction, speculation, حدس, must be, might be, may, could, can't be, probably, certainly, Vermutung, must be doing, might not, couldn't be, mustn't or can't, certainty
 words: might, may, could, must, can't
 see: en-modals-obligation, en-modals-past
 --- fa
@@ -306,16 +656,54 @@ see: en-modals-obligation, en-modals-past
 دقت: مخالفِ must در این معنی can't است، نه mustn't.
 
 برای گذشته، درس «مُدال در گذشته» را ببین (must have been).
+
+• برای کاری که همین الان در جریان است: must / might / can't + be + ‎-ing‎: She must be sleeping. / He might be working.
+• couldn't هم مثل can't یعنی «امکان ندارد»: It couldn't be him.
+• منفیِ «شاید»: might not / may not: He might not know.
+• درجه‌ی اطمینان: must (تقریباً مطمئن) > might / may / could (شاید) > might not (شاید نه) > can't (امکان ندارد).
+
+اشتباه رایج:
+• mustn't برای «امکان ندارد»، چون «نباید» فارسی دو معنی دارد: He mustn't be at home → He can't be at home.
+• to بعد از مُدال: He must to be tired → He must be tired.
+• can برای حدس درباره‌ی یک موقعیت مشخص: It can be true → It could be true / It may be true.
+
+نکته: can برای امکان کلی درست است (چیزی که گاهی پیش می‌آید): It can be cold here in April. برای حدس درباره‌ی گذشته: must have / can't have / might have + اسم مفعول.
 --- en
 Guessing about the present: must = almost certain (He must be tired); might / may / could = possible (She might be at home); can't = impossible (That can't be true). The opposite of must here is can't, not mustn't.
+
+• For an action in progress now: must / might / can't + be + -ing: She must be sleeping. He might be working.
+• couldn't means the same as can't here: It couldn't be him.
+• "Maybe not": might not / may not: He might not know.
+• Scale of certainty: must > might / may / could > might not > can't.
+
+Common mistake:
+• mustn't for "impossible", because Persian "نباید" has both meanings: He mustn't be at home → He can't be at home.
+• to after a modal: He must to be tired → He must be tired.
+• can for a guess about one situation: It can be true → It could be true / It may be true.
+
+Note: can is fine for general possibility (something that sometimes happens): It can be cold here in April. For guesses about the past use must have / can't have / might have + past participle.
 --- de
 must = muss (sicher), might/may/could = könnte (vielleicht), can't = kann nicht (unmöglich).
+
+Für Handlungen im Verlauf: must/might/can't + be + -ing (She must be sleeping). couldn't = can't (unmöglich). might not / may not = vielleicht nicht. Skala: must > might/may/could > might not > can't.
+
+Typischer Fehler:
+• mustn't für „unmöglich“: He mustn't be at home → He can't be at home.
+• to nach Modalverb: He must to be tired → He must be tired.
+• can für eine konkrete Vermutung: It can be true → It could be true.
+
+Hinweis: can für allgemeine Möglichkeit ist richtig: It can be cold here in April. Für die Vergangenheit: must have / can't have + Partizip.
 --- examples
 You *must be* hungry after the trip. | حتماً بعد از سفر گرسنه‌ای. | Nach der Reise musst du hungrig sein.
 He *might be* in a meeting. | شاید در جلسه باشد. | Er ist vielleicht in einer Besprechung.
 That *can't be* Ali – he's in London. | آن نمی‌تواند علی باشد – او لندن است. | Das kann nicht Ali sein – er ist in London.
 It *may rain* later. | شاید بعداً باران بیاید. | Später könnte es regnen.
 The lights are off – they *must be* asleep. | چراغ‌ها خاموش است – حتماً خوابیده‌اند. | Das Licht ist aus – sie schlafen bestimmt.
+She's not answering. She *must be sleeping*. | جواب نمی‌دهد. حتماً خواب است. | Sie geht nicht ran. Sie schläft bestimmt.
+He *might not know* the answer. | شاید جواب را نداند. | Vielleicht kennt er die Antwort nicht.
+You *can't be* serious! | نمی‌شود که جدی بگویی! | Das kann nicht dein Ernst sein!
+Someone's at the door. It *could be* the postman. | کسی پشت در است. شاید پستچی باشد. | Jemand ist an der Tür. Das könnte der Briefträger sein.
+They've got three cars – they *must be* rich. | سه تا ماشین دارند – حتماً پولدارند. | Sie haben drei Autos – sie müssen reich sein.
 
 === en-question-tags
 level: B1
@@ -323,7 +711,7 @@ cat: questions
 title.fa: سؤال‌های کوتاه آخر جمله: isn't it? don't you?
 title.en: Question tags: isn't it? don't you?
 title.de: Frageanhängsel: isn't it? don't you?
-keys: question tags, tag questions, isn't it, don't you, aren't I, right, نه؟, مگه نه, oder, nicht wahr
+keys: question tags, tag questions, isn't it, don't you, aren't I, right, نه؟, مگه نه, oder, nicht wahr, will you, shall we, there is tag, intonation, nobody, never
 see: en-questions-do
 --- fa
 در انگلیسی برای تأیید گرفتن («… نه؟ / مگه نه؟») آخر جمله یک سؤال کوتاه می‌آید:
@@ -333,16 +721,58 @@ see: en-questions-do
 tag از همان فعل کمکی جمله ساخته می‌شود (is، can، have، will …). اگر فعل کمکی نباشد: do / does / did: She works here, doesn't she? He went home, didn't he?
 
 استثناها: I am → aren't I? / Let's … → shall we?
+
+• آهنگ صدا: اگر صدا پایین بیاید، مطمئنی و فقط تأیید می‌خواهی؛ اگر بالا برود، واقعاً سؤال می‌کنی.
+• جمله با never، nobody، nothing یا hardly منفی حساب می‌شود، پس tag مثبت است: He never calls, does he?
+• فاعل tag همیشه ضمیر است: Your sister lives here, doesn't she? برای nothing و everything ضمیر it، برای nobody و everybody ضمیر they.
+• there is / there are: There's a problem, isn't there?
+• بعد از فعل امر: will you? یا could you?: Close the door, will you?
+• جواب بر اساس واقعیت است، نه tag: "You don't smoke, do you?" "No, I don't" (سیگار نمی‌کشم).
+
+اشتباه رایج:
+• یک tag ثابت برای همه، چون فارسی «نه؟» و آلمانی «oder?» همیشه یکی‌اند: You are coming, isn't it? → You are coming, aren't you?
+• تکرار اسم به جای ضمیر: Ali is here, isn't Ali? → Ali is here, isn't he?
+• جواب Yes به معنای «نه، درسته» مثل فارسی: "You don't like fish, do you?" "Yes." (یعنی دوست ندارم) → "No, I don't."
+
+نکته: با have به معنای داشتن tag با do می‌آید: You have a car, don't you? ولی با have got: You've got a car, haven't you?
 --- en
 Question tags ask for confirmation: positive sentence → negative tag (It's cold, isn't it?); negative sentence → positive tag (You don't smoke, do you?). Use the same auxiliary, or do/does/did. Exceptions: I'm right, aren't I? Let's go, shall we?
+
+• Intonation: falling = you're sure and want agreement; rising = a real question.
+• never, nobody, nothing and hardly make the sentence negative, so the tag is positive: He never calls, does he?
+• The tag subject is always a pronoun: Your sister lives here, doesn't she? nothing/everything → it; nobody/everybody → they.
+• there is / there are: There's a problem, isn't there?
+• After an imperative: will you? or could you?: Close the door, will you?
+• Answer according to the facts, not the tag: "You don't smoke, do you?" "No, I don't."
+
+Common mistake:
+• one fixed tag for everything, because Persian "نه؟" and German "oder?" never change: You are coming, isn't it? → You are coming, aren't you?
+• repeating the noun instead of a pronoun: Ali is here, isn't Ali? → Ali is here, isn't he?
+• answering Yes to mean "right, I don't", as in Persian: "You don't like fish, do you?" "Yes." → "No, I don't."
+
+Note: with have meaning possess, the tag uses do: You have a car, don't you? With have got: You've got a car, haven't you?
 --- de
 Positive Aussage + negatives Anhängsel, negative Aussage + positives Anhängsel, mit demselben Hilfsverb oder do/does/did. Im Deutschen: „…, oder?“ / „…, nicht wahr?“
+
+Fallende Intonation = Bestätigung, steigende = echte Frage. never, nobody, nothing machen den Satz negativ: He never calls, does he? Im Anhängsel steht immer ein Pronomen (nothing → it, nobody → they). There's a problem, isn't there? Nach Imperativ: Close the door, will you?
+
+Typischer Fehler:
+• Ein festes Anhängsel wie „oder?“: You are coming, isn't it? → You are coming, aren't you?
+• Nomen statt Pronomen: Ali is here, isn't Ali? → Ali is here, isn't he?
+• Falsche Antwort: "You don't like fish, do you?" "Yes." → "No, I don't." (Die Antwort richtet sich nach den Fakten.)
+
+Hinweis: have (besitzen) bildet das Anhängsel mit do: You have a car, don't you? Aber: You've got a car, haven't you?
 --- examples
 It's a beautiful day, *isn't it*? | روز قشنگی است، نه؟ | Es ist ein schöner Tag, oder?
 You're coming tomorrow, *aren't you*? | فردا می‌آیی، نه؟ | Du kommst morgen, oder?
 She doesn't eat meat, *does she*? | او گوشت نمی‌خورد، درسته؟ | Sie isst kein Fleisch, oder?
 You've met my wife, *haven't you*? | همسرم را دیده‌ای، نه؟ | Du kennst meine Frau, nicht wahr?
 They left early, *didn't they*? | زود رفتند، نه؟ | Sie sind früh gegangen, oder?
+He never calls, *does he*? | هیچ‌وقت زنگ نمی‌زند، نه؟ | Er ruft nie an, oder?
+There's a bank near here, *isn't there*? | این نزدیکی بانک هست، نه؟ | Hier in der Nähe gibt es eine Bank, oder?
+I'm late, *aren't I*? | دیر کرده‌ام، نه؟ | Ich bin spät dran, oder?
+Let's order pizza, *shall we*? | پیتزا سفارش بدهیم، موافقی؟ | Lass uns Pizza bestellen, ja?
+You can swim, *can't you*? | شنا بلدی، نه؟ | Du kannst schwimmen, oder?
 
 === en-phrasal-verbs
 level: B1
@@ -350,9 +780,9 @@ cat: verbs
 title.fa: فعل‌های دوکلمه‌ای (Phrasal verbs): give up، look after، turn on
 title.en: Phrasal verbs: give up, look after, turn on
 title.de: Phrasal verbs: give up, look after, turn on
-keys: phrasal verb, phrasal verbs, فعل دوکلمه‌ای, فعل عبارتی, particle, give up, look after, turn on, pick up, separable, Partikelverb
+keys: phrasal verb, phrasal verbs, فعل دوکلمه‌ای, فعل عبارتی, particle, give up, look after, turn on, pick up, separable, Partikelverb, put off, break down, take off, grow up, wake up, look for
 tags: en-phrasal
-words: give up, look after, turn on, turn off, pick up, look for, find out, get up, put on, take off, look forward to
+words: give up, look after, turn on, turn off, pick up, look for, find out, get up, put on, take off, look forward to, put off, break down, grow up, wake up, turn down
 see: en-gerund-infinitive-basic
 --- fa
 phrasal verb یعنی فعل + یک یا دو کلمه‌ی کوچک (up، on، off، out، in …) که با هم معنی تازه‌ای می‌سازند و اغلب از تک‌تک کلمه‌ها قابل حدس نیست: give up = دست کشیدن، look after = مراقبت کردن، find out = فهمیدن.
@@ -364,6 +794,18 @@ phrasal verb یعنی فعل + یک یا دو کلمه‌ی کوچک (up، on، 
 • سه‌کلمه‌ای‌ها هم جدا نمی‌شوند: I'm looking forward to it.
 
 این شبیه فعل‌های جداشدنی آلمانی است (anrufen → ruf mich an)، ولی قاعده‌ها فرق دارد. وقتی یک phrasal verb را در برنامه جستجو کنی، معنی و شکل‌های فعلش را نشان می‌دهد.
+
+• یک phrasal verb می‌تواند چند معنی داشته باشد: take off = درآوردن لباس / بلند شدن هواپیما. pick up = برداشتن / دنبال کسی رفتن / یاد گرفتن (زبان).
+• بعضی‌ها مفعول ندارند: get up، wake up، grow up، break down (خراب شدن).
+• در گفتار، phrasal verb از فعل تک‌کلمه‌ای رسمی رایج‌تر است: find out به جای discover، put off به جای postpone.
+• فقط بخش فعلی صرف می‌شود و ذره ثابت می‌ماند: gave up، has given up، is giving up.
+
+اشتباه رایج:
+• ضمیر در آخر: Pick up it → Pick it up.
+• جدا کردن فعل‌های جدانشدنی: Look the children after → Look after the children.
+• ترجمه‌ی کلمه‌به‌کلمه یا عوض کردن ذره؛ ذره معنی را کاملاً عوض می‌کند: I'm looking after my keys → I'm looking for my keys.
+
+نکته: با phrasal verbها مجهول هم ساخته می‌شود و ذره کنار فعل می‌ماند: The meeting was put off. بعد از look forward to اسم یا ‎-ing‎ می‌آید: I look forward to hearing from you.
 --- en
 A phrasal verb is a verb + particle (up, on, off, out, in …) with a new, often unguessable meaning: give up, look after, find out.
 
@@ -374,8 +816,29 @@ Object position:
 • three-word verbs don't separate: I'm looking forward to it.
 
 Similar to German separable verbs (ruf mich an), but the rules differ.
+
+• One phrasal verb can have several meanings: take off = remove clothes / leave the ground (plane). pick up = lift / collect someone / learn (a language).
+• Some have no object: get up, wake up, grow up, break down.
+• In speech phrasal verbs are more common than formal one-word verbs: find out instead of discover, put off instead of postpone.
+• Only the verb changes, the particle stays: gave up, has given up, is giving up.
+
+Common mistake:
+• a pronoun at the end: Pick up it → Pick it up.
+• separating inseparable verbs: Look the children after → Look after the children.
+• changing the particle or translating word for word; the particle changes the meaning: I'm looking after my keys → I'm looking for my keys.
+
+Note: phrasal verbs can be passive, with the particle staying next to the verb: The meeting was put off. look forward to is followed by a noun or -ing: I look forward to hearing from you.
 --- de
 Phrasal verbs = Verb + Partikel mit eigener Bedeutung (give up = aufgeben). Ein Pronomen-Objekt steht zwischen Verb und Partikel (turn it on). Manche sind untrennbar (look after them). Vergleichbar mit trennbaren Verben im Deutschen.
+
+Ein Phrasal verb kann mehrere Bedeutungen haben: take off = ausziehen / abheben. Manche haben kein Objekt: get up, grow up, break down (eine Panne haben). Nur das Verb wird konjugiert: gave up, has given up.
+
+Typischer Fehler:
+• Pronomen am Ende: Pick up it → Pick it up.
+• Untrennbares getrennt: Look the children after → Look after the children.
+• Falsche Partikel: I'm looking after my keys → I'm looking for my keys.
+
+Hinweis: Auch im Passiv bleibt die Partikel beim Verb: The meeting was put off. Nach look forward to steht -ing: I look forward to hearing from you.
 --- table
 phrasal verb | meaning | example
 give up | stop trying · دست کشیدن | Don't *give up*!
@@ -383,12 +846,21 @@ look after | take care of · مراقبت کردن | She *looks after* her mothe
 find out | discover · فهمیدن | I *found out* the truth.
 pick up | collect · دنبال کسی رفتن | I'll *pick* you *up* at six.
 turn on / off | start / stop a device · روشن / خاموش کردن | *Turn* it *off*, please.
+put off | postpone · عقب انداختن | Let's *put* it *off*.
+get up | leave your bed · از خواب بلند شدن | I *get up* at seven.
+look forward to | be happy about something coming · مشتاق بودن | I'm *looking forward to* it.
+take off | remove / leave the ground · درآوردن / بلند شدن | The plane *took off*.
 --- examples
 I'm trying to *give up* sugar. | دارم سعی می‌کنم شکر را کنار بگذارم. | Ich versuche, auf Zucker zu verzichten.
 Can you *look after* my cat this weekend? | می‌توانی این آخر هفته مراقب گربه‌ام باشی؟ | Kannst du dieses Wochenende auf meine Katze aufpassen?
 I'll *pick* you *up* at the airport. | فرودگاه دنبالت می‌آیم. | Ich hole dich vom Flughafen ab.
 Please *turn* it *down* – it's too loud. | لطفاً صدایش را کم کن – خیلی بلند است. | Mach es bitte leiser – es ist zu laut.
 We need to *find out* what happened. | باید بفهمیم چه اتفاقی افتاد. | Wir müssen herausfinden, was passiert ist.
+Please *take off* your shoes. | لطفاً کفش‌هایت را دربیاور. | Zieh bitte deine Schuhe aus.
+The meeting *was put off* until Friday. | جلسه به جمعه موکول شد. | Die Besprechung wurde auf Freitag verschoben.
+I'm *looking forward to* seeing you. | مشتاق دیدنت هستم. | Ich freue mich darauf, dich zu sehen.
+My car *broke down* on the motorway. | ماشینم در آزادراه خراب شد. | Mein Auto ist auf der Autobahn liegen geblieben.
+I can't find my glasses. Can you help me *look for* them? | عینکم را پیدا نمی‌کنم. می‌توانی کمکم کنی دنبالش بگردم؟ | Ich finde meine Brille nicht. Kannst du mir helfen, sie zu suchen?
 
 === en-indirect-questions
 level: B1
@@ -396,20 +868,638 @@ cat: questions
 title.fa: سؤال غیرمستقیم: Do you know where …?
 title.en: Indirect questions: Do you know where …?
 title.de: Indirekte Fragen: Do you know where …?
-keys: indirect question, سؤال غیرمستقیم, polite question, do you know, could you tell me, I wonder, whether, if, indirekte Frage
+keys: indirect question, سؤال غیرمستقیم, polite question, do you know, could you tell me, I wonder, whether, if, indirekte Frage, I'd like to know, I'm not sure, what to do, how to, have you any idea
 see: en-questions-do, en-reported-speech
 --- fa
 برای مؤدب‌تر پرسیدن، سؤال را با Do you know …? / Could you tell me …? / I wonder … شروع می‌کنیم. بعد از آن، ترتیب کلمات مثل جمله‌ی خبری است و do/does/did حذف می‌شود:
 • Where is the station? → Could you tell me where the station is?
 • What time does it start? → Do you know what time it starts?
 • سؤال بله/خیر ← if / whether: Is he coming? → Do you know if he's coming?
+
+• شروع‌های دیگر: Can you tell me …?، I'd like to know …، I'm not sure …، I don't know …، Do you have any idea …?
+• علامت آخر جمله: اگر شروعش سؤال است (Do you know …?) علامت سؤال می‌آید؛ اگر خبری است (I wonder …) نقطه.
+• whether کمی رسمی‌تر از if است و با or not می‌آید: I don't know whether or not he's coming.
+• با کلمه‌ی پرسشی + to + فعل: I don't know what to do. / Can you tell me how to get there?
+
+اشتباه رایج:
+• نگه داشتن ترتیب سؤال، چون در فارسی ترتیب سؤال و خبر یکی است: Do you know where is the station? → Do you know where the station is?
+• نگه داشتن do/does/did: Can you tell me what time does the bus leave? → Can you tell me what time the bus leaves?
+• جا انداختن if، چون در فارسی «می‌دانی می‌آید؟» درست است: Do you know is he coming? → Do you know if he's coming?
+
+نکته: اگر who یا what خودش فاعل باشد، ترتیب عوض نمی‌شود: Who called? → Do you know who called? همین قاعده در نقل قول سؤال هم هست: She asked where I lived.
 --- en
 To ask politely, start with Do you know …? / Could you tell me …? / I wonder … Then use statement word order and drop do/does/did: Could you tell me where the station is? Do you know what time it starts? Yes/no questions take if/whether.
+
+• Other openings: Can you tell me …?, I'd like to know …, I'm not sure …, I don't know …, Do you have any idea …?
+• Punctuation: if the opening is a question (Do you know …?) use a question mark; if it is a statement (I wonder …) use a full stop.
+• whether is a little more formal than if and can take or not: I don't know whether or not he's coming.
+• Question word + to + verb: I don't know what to do. Can you tell me how to get there?
+
+Common mistake:
+• keeping question word order, because Persian questions and statements have the same order: Do you know where is the station? → Do you know where the station is?
+• keeping do/does/did: Can you tell me what time does the bus leave? → Can you tell me what time the bus leaves?
+• leaving out if: Do you know is he coming? → Do you know if he's coming?
+
+Note: when who or what is the subject, the order doesn't change: Who called? → Do you know who called? The same rule applies in reported questions: She asked where I lived.
 --- de
 Indirekte Fragen: Aussagesatzstellung, kein do/does/did; Ja/Nein-Fragen mit if/whether (= ob).
+
+Weitere Einleitungen: Can you tell me …?, I'd like to know …, I'm not sure …, Do you have any idea …? Fragezeichen nur, wenn die Einleitung eine Frage ist. Fragewort + to + Verb: I don't know what to do (was ich tun soll).
+
+Typischer Fehler:
+• Fragestellung bleibt: Do you know where is the station? → Do you know where the station is?
+• do bleibt: what time does the bus leave → what time the bus leaves.
+• if fehlt: Do you know is he coming? → Do you know if he's coming?
+
+Hinweis: Ist who/what das Subjekt, bleibt die Reihenfolge: Do you know who called? Im Deutschen steht das Verb in der indirekten Frage am Ende, im Englischen direkt nach dem Subjekt.
 --- examples
 Could you tell me *where the toilets are*? | ممکن است بگویید سرویس بهداشتی کجاست؟ | Könnten Sie mir sagen, wo die Toiletten sind?
 Do you know *what time the shop closes*? | می‌دانی مغازه کی می‌بندد؟ | Weißt du, wann der Laden schließt?
 I wonder *why she didn't come*. | نمی‌دانم چرا نیامد. | Ich frage mich, warum sie nicht gekommen ist.
 Do you know *if he's married*? | می‌دانی ازدواج کرده یا نه؟ | Weißt du, ob er verheiratet ist?
 Can you tell me *how much this costs*? | می‌توانید بگویید این چقدر است؟ | Können Sie mir sagen, wie viel das kostet?
+I'm not sure *whether the shop is open* today. | مطمئن نیستم مغازه امروز باز است یا نه. | Ich bin nicht sicher, ob der Laden heute geöffnet hat.
+Do you know *who called*? | می‌دانی کی زنگ زد؟ | Weißt du, wer angerufen hat?
+I don't know *what to do*. | نمی‌دانم چه کار کنم. | Ich weiß nicht, was ich tun soll.
+Could you tell me *how to get* to the museum? | ممکن است بگویید چطور به موزه بروم؟ | Könnten Sie mir sagen, wie ich zum Museum komme?
+Do you have any idea *when the train arrives*? | هیچ می‌دانی قطار کی می‌رسد؟ | Hast du eine Ahnung, wann der Zug ankommt?
+
+=== en-relative-non-defining
+level: B1
+cat: sentences
+title.fa: جمله‌ی موصولی تعریفی و توضیحی: ویرگول، which یا that
+title.en: Defining and non-defining relative clauses: commas, which or that
+title.de: Notwendige und nicht notwendige Relativsätze: Kommas, which oder that
+keys: defining relative clause, non-defining relative clause, identifying, commas, which or that, that or which, جمله موصولی توضیحی, جمله موصولی تعریفی, ویرگول, notwendiger Relativsatz, Zusatzinformation, Komma
+words: which, that, who, whose
+see: en-relative-clauses, en-participle-clauses
+--- fa
+دو نوع جمله‌ی موصولی داریم و فرقشان هم در معنی مهم است و هم در نوشتن.
+
+• تعریفی (defining): می‌گوید «کدام» آدم یا چیز؛ بدون آن جمله مبهم یا ناقص می‌شود. ویرگول ندارد: The students who passed the test got a certificate (فقط دانشجوهایی که قبول شدند).
+• توضیحی (non-defining): درباره‌ی چیزی که از قبل معلوم است اطلاعات اضافه می‌دهد و می‌شود حذفش کرد. بین دو ویرگول (یا ویرگول و نقطه) می‌آید: My mother, who is 70, still works.
+
+قاعده‌های جمله‌ی توضیحی:
+• that نمی‌آید؛ فقط who، which، whose، where و when: Berlin, which is the capital, is very big.
+• ضمیر حذف نمی‌شود، حتی وقتی مفعول است: This film, which I saw last year, won an Oscar.
+• بعد از اسم خاص و چیزهای یکتا (Tehran، my father، the Eiffel Tower) تقریباً همیشه جمله‌ی توضیحی می‌آید.
+
+قاعده‌های جمله‌ی تعریفی:
+• برای چیزها which و that هر دو درست‌اند؛ that در گفتار رایج‌تر است.
+• بعد از all، everything، nothing، something، only و صفت عالی معمولاً that می‌آید: It's the best film that I've ever seen.
+• ضمیر مفعولی را می‌شود حذف کرد: The cake (that) you made was delicious.
+
+ویرگول معنی را عوض می‌کند: My brother who lives in London is a doctor (چند برادر دارم؛ آن که در لندن است). / My brother, who lives in London, is a doctor (فقط یک برادر دارم).
+
+اشتباه رایج:
+• that در جمله‌ی توضیحی: My car, that is ten years old, still works → My car, which is ten years old, still works.
+• جا انداختن ویرگول‌ها یا گذاشتن فقط یکی، چون «که» فارسی ویرگول نمی‌خواهد: Ali who is my neighbour is a pilot → Ali, who is my neighbour, is a pilot.
+• تکرار ضمیر مثل «که خوب می‌شناسمش»: Mr Karimi, who I know him well, is here → Mr Karimi, who I know well, is here.
+
+نکته: which توضیحی می‌تواند به کل جمله‌ی قبل اشاره کند: She didn't call, which made me angry. در گفتار، جمله‌ی توضیحی با مکث کوتاه گفته می‌شود و بیشتر در نوشته دیده می‌شود.
+--- en
+There are two kinds of relative clause, and the difference matters both for meaning and for punctuation.
+
+• Defining: tells us which person or thing we mean; without it the sentence is unclear. No commas: The students who passed the test got a certificate (only those students).
+• Non-defining: adds extra information about something already clear; you could leave it out. It goes between commas: My mother, who is 70, still works.
+
+Rules for non-defining clauses:
+• no that – only who, which, whose, where and when: Berlin, which is the capital, is very big.
+• the pronoun can't be left out, even as an object: This film, which I saw last year, won an Oscar.
+• after names and unique things (Tehran, my father, the Eiffel Tower) the clause is almost always non-defining.
+
+Rules for defining clauses:
+• for things both which and that are correct; that is more common in speech.
+• after all, everything, nothing, something, only and superlatives we usually use that: It's the best film that I've ever seen.
+• an object pronoun can be left out: The cake (that) you made was delicious.
+
+Commas change the meaning: My brother who lives in London is a doctor (I have several brothers). My brother, who lives in London, is a doctor (I have one brother).
+
+Common mistake:
+• that in a non-defining clause: My car, that is ten years old, still works → My car, which is ten years old, still works.
+• missing commas, or only one, because Persian "که" needs none: Ali who is my neighbour is a pilot → Ali, who is my neighbour, is a pilot.
+• repeating the pronoun, as in Persian: Mr Karimi, who I know him well, is here → Mr Karimi, who I know well, is here.
+
+Note: non-defining which can refer to a whole sentence: She didn't call, which made me angry. In speech a non-defining clause is marked by short pauses; it is more typical of writing.
+--- de
+Notwendige Relativsätze (defining) sagen, welche Person oder Sache gemeint ist, und haben im Englischen kein Komma: The students who passed the test got a certificate. Nicht notwendige Relativsätze (non-defining) geben Zusatzinformationen und stehen zwischen Kommas: My mother, who is 70, still works.
+
+Im nicht notwendigen Relativsatz:
+• kein that, nur who, which, whose, where, when.
+• das Pronomen kann nie wegfallen: This film, which I saw last year, won an Oscar.
+• nach Namen und Einmaligem (Tehran, my father) fast immer.
+
+Im notwendigen Relativsatz sind which und that möglich, nach all, everything, nothing, only und Superlativen meist that: It's the best film that I've ever seen. Das Objektpronomen kann wegfallen: The cake you made was delicious.
+
+Das Komma ändert die Bedeutung: My brother who lives in London … (ich habe mehrere Brüder) / My brother, who lives in London, … (ich habe nur einen).
+
+Typischer Fehler:
+• that mit Komma: My car, that is old, … → My car, which is old, …
+• Kommas fehlen: Ali who is my neighbour is a pilot → Ali, who is my neighbour, is a pilot.
+• Pronomen doppelt: who I know him well → who I know well.
+
+Hinweis: Im Deutschen steht vor jedem Relativsatz ein Komma, im Englischen nur vor dem nicht notwendigen. which kann sich auf den ganzen Satz beziehen (= was): She didn't call, which made me angry.
+--- table
+feature | defining | non-defining
+commas | no | yes
+that possible | yes | no
+pronoun can be left out | yes, as object | no
+example | The man *who* called is my boss. | Mr Smith, *who* called, is my boss.
+--- examples
+The students *who passed* the test got a certificate. | دانشجوهایی که امتحان را قبول شدند گواهی گرفتند. | Die Studenten, die die Prüfung bestanden haben, bekamen ein Zertifikat.
+My mother, *who is 70*, still works. | مادرم که ۷۰ سال دارد، هنوز کار می‌کند. | Meine Mutter, die 70 ist, arbeitet noch.
+Tehran, *which* is the capital of Iran, has about nine million people. | تهران که پایتخت ایران است، حدود نه میلیون نفر جمعیت دارد. | Teheran, das die Hauptstadt des Iran ist, hat etwa neun Millionen Einwohner.
+The phone *that* I bought last week has stopped working. | گوشی‌ای که هفته‌ی پیش خریدم از کار افتاده است. | Das Handy, das ich letzte Woche gekauft habe, funktioniert nicht mehr.
+This book, *which* I read on holiday, is really funny. | این کتاب که در تعطیلات خواندمش، خیلی خنده‌دار است. | Dieses Buch, das ich im Urlaub gelesen habe, ist wirklich lustig.
+It's the best film *that* I've ever seen. | بهترین فیلمی است که تا حالا دیده‌ام. | Das ist der beste Film, den ich je gesehen habe.
+Everything *that* he said was true. | هر چیزی که گفت درست بود. | Alles, was er gesagt hat, war wahr.
+She didn't call me back, *which* made me angry. | دیگر به من زنگ نزد و همین عصبانی‌ام کرد. | Sie hat mich nicht zurückgerufen, was mich geärgert hat.
+My sister, *whose* husband is a chef, loves cooking. | خواهرم که شوهرش آشپز است، عاشق آشپزی است. | Meine Schwester, deren Mann Koch ist, kocht sehr gern.
+The cake *you made* was delicious. | کیکی که درست کردی خوشمزه بود. | Der Kuchen, den du gebacken hast, war lecker.
+
+=== en-reported-questions-commands
+level: B1
+cat: sentences
+title.fa: نقل قول سؤال و دستور: She asked if …، He told me to …
+title.en: Reported questions and commands: She asked if …, He told me to …
+title.de: Indirekte Fragen und Aufforderungen: She asked if …, He told me to …
+keys: reported questions, reported commands, reported requests, asked if, asked whether, told me to, asked me to, told me not to, wanted to know, advised, reminded, نقل قول سؤال, نقل قول دستور, درخواست, پرسید, indirekte Aufforderung, fragte ob, bat mich
+words: asked, ask, told, tell, whether, wanted to know, advised, reminded
+see: en-reported-speech, en-indirect-questions
+--- fa
+سؤال‌ها با asked، wanted to know یا wondered نقل می‌شوند. سه تغییر لازم است:
+• ترتیب کلمات مثل جمله‌ی خبری می‌شود و علامت سؤال حذف می‌شود.
+• do، does و did حذف می‌شوند.
+• زمان مثل نقل قول معمولی یک قدم عقب می‌رود.
+
+سؤال با کلمه‌ی پرسشی (where، what، why، how …): خود کلمه می‌ماند: "Where do you live?" → She asked me where I lived. / "What are you doing?" → He asked what I was doing.
+
+سؤال بله/خیر: if یا whether اضافه می‌شود: "Are you hungry?" → She asked if I was hungry. / "Did you see the film?" → He asked whether I had seen the film.
+
+دستور و خواهش: فعل + شخص + to + فعل ساده. منفی با not to: "Sit down." → He told me to sit down. / "Please help me." → She asked me to help her. / "Don't be late." → She told us not to be late.
+
+tell برای دستور است و ask برای خواهش مؤدبانه. فعل‌های دیگر با همین ساختار: advise، remind، warn، invite، order: The doctor advised me to drink more water.
+
+اشتباه رایج:
+• نگه داشتن ترتیب سؤال: She asked me where did I live → She asked me where I lived.
+• جا انداختن if در سؤال بله/خیر، چون در فارسی «پرسید گرسنه‌ای؟» درست است: He asked was I hungry → He asked if I was hungry.
+• ترجمه‌ی «که» فارسی با that یا گذاشتن don't در دستور: She told me that sit down → She told me to sit down. / He told me don't go → He told me not to go.
+
+نکته: بعد از ask شخص را می‌شود گفت یا نگفت (She asked if … / She asked me if …)، ولی بعد از tell شخص لازم است. پیشنهاد با suggest + ‎-ing‎ نقل می‌شود: "Let's go out." → He suggested going out.
+--- en
+Questions are reported with asked, wanted to know or wondered. Three changes:
+• statement word order and no question mark;
+• no do, does or did;
+• the usual backshift of tenses.
+
+Wh-questions keep the question word: "Where do you live?" → She asked me where I lived. "What are you doing?" → He asked what I was doing.
+
+Yes/no questions add if or whether: "Are you hungry?" → She asked if I was hungry. "Did you see the film?" → He asked whether I had seen the film.
+
+Commands and requests: verb + person + to + base verb; negative not to: "Sit down." → He told me to sit down. "Please help me." → She asked me to help her. "Don't be late." → She told us not to be late.
+
+tell is for orders, ask for polite requests. Other verbs with this pattern: advise, remind, warn, invite, order: The doctor advised me to drink more water.
+
+Common mistake:
+• keeping question word order: She asked me where did I live → She asked me where I lived.
+• leaving out if, because Persian needs no word for it: He asked was I hungry → He asked if I was hungry.
+• translating Persian "که" as that, or using don't in a command: She told me that sit down → She told me to sit down. He told me don't go → He told me not to go.
+
+Note: after ask the person is optional (She asked if … / She asked me if …), after tell it is necessary. Suggestions are reported with suggest + -ing: "Let's go out." → He suggested going out.
+--- de
+Fragen werden mit asked, wanted to know oder wondered wiedergegeben: Aussagesatzstellung, kein do/does/did, kein Fragezeichen, Zeitenwechsel. W-Fragen behalten das Fragewort: She asked me where I lived. Ja/Nein-Fragen mit if oder whether (= ob): She asked if I was hungry.
+
+Aufforderungen und Bitten: Verb + Person + to + Grundform, verneint not to: He told me to sit down. She asked me to help her. She told us not to be late. tell = auffordern, ask = bitten; ebenso advise, remind, warn, invite.
+
+Typischer Fehler:
+• Fragestellung bleibt: She asked me where did I live → She asked me where I lived.
+• if fehlt: He asked was I hungry → He asked if I was hungry.
+• that oder don't statt to: She told me that sit down → She told me to sit down. He told me don't go → He told me not to go.
+
+Hinweis: Nach ask kann die Person fehlen, nach tell nicht. Vorschläge mit suggest + -ing: He suggested going out. Im Deutschen steht oft sollen (Er sagte, ich solle mich setzen), im Englischen einfach to.
+--- table
+direct | reported
+"Where do you work?" | She asked me *where I worked*.
+"Are you ready?" | He asked *if I was* ready.
+"Can you help me?" | She asked *whether I could* help her.
+"Close the door." | He told me *to close* the door.
+"Please wait." | She asked me *to wait*.
+"Don't touch it." | He told us *not to touch* it.
+--- examples
+She *asked* me *where I lived*. | از من پرسید کجا زندگی می‌کنم. | Sie fragte mich, wo ich wohne.
+He *asked if* I *was* hungry. | پرسید گرسنه‌ام یا نه. | Er fragte, ob ich Hunger hätte.
+They *wanted to know when* the film *started*. | می‌خواستند بدانند فیلم کی شروع می‌شود. | Sie wollten wissen, wann der Film anfängt.
+The teacher *told* us *to open* our books. | معلم به ما گفت کتاب‌هایمان را باز کنیم. | Die Lehrerin sagte uns, wir sollten unsere Bücher aufschlagen.
+My mother *told* me *not to be* late. | مادرم به من گفت دیر نکنم. | Meine Mutter sagte mir, ich solle nicht zu spät kommen.
+She *asked* me *to help* her with her homework. | از من خواست در تکالیفش کمکش کنم. | Sie bat mich, ihr bei den Hausaufgaben zu helfen.
+He *asked whether* we *had finished*. | پرسید کارمان را تمام کرده‌ایم یا نه. | Er fragte, ob wir schon fertig seien.
+The doctor *advised* me *to get* more sleep. | دکتر به من توصیه کرد بیشتر بخوابم. | Der Arzt riet mir, mehr zu schlafen.
+I *asked* the waiter *how much* the tea *cost*. | از گارسون پرسیدم چای چند است. | Ich fragte den Kellner, wie viel der Tee kostet.
+She *reminded* me *to take* my keys. | به من یادآوری کرد کلیدهایم را بردارم. | Sie erinnerte mich daran, meine Schlüssel mitzunehmen.
+
+=== en-both-either-neither
+level: B1
+cat: pronouns
+title.fa: both، either، neither، all، none: هر دو، هیچ‌کدام، همه
+title.en: both, either, neither, all, none
+title.de: both, either, neither, all, none: beide, keiner, alle
+keys: both, either, neither, all, none, both and, either or, neither nor, neither do I, me neither, هر دو, هیچ‌کدام, یا … یا, نه … نه, همه, من هم نه, beide, weder noch, entweder oder, keiner, alle, ich auch nicht
+words: both, either, neither, all, none, nor
+see: en-countable, en-conjunctions
+--- fa
+این کلمه‌ها می‌گویند چند تا از آدم‌ها یا چیزها منظور است. برای دو تا: both، either، neither؛ برای بیشتر از دو تا: all و none.
+
+• both = هر دو (فعل جمع): Both my parents are teachers.
+• either = هر کدام از دو تا (فرقی نمی‌کند کدام)؛ در جمله‌ی منفی یعنی «هیچ‌کدام»: You can take either bus. / I don't like either of them.
+• neither = هیچ‌کدام از دو تا؛ خودش منفی است و فعل مثبت می‌ماند: Neither answer is correct.
+• all = همه (سه تا یا بیشتر): All the students passed.
+• none = هیچ‌کدام (سه تا یا بیشتر): None of my friends came.
+
+شکل‌ها: بعد از either و neither اسم مفرد می‌آید: either side، neither answer. با of: both of / either of / neither of / all of / none of + the، my، these یا ضمیر: neither of them، all of us، none of the shops.
+
+جفت‌ها:
+• both … and = هم … هم: She speaks both English and German.
+• either … or = یا … یا: We can either walk or take a taxi.
+• neither … nor = نه … نه: He neither called nor wrote.
+
+جواب کوتاه: برای موافقت با جمله‌ی مثبت So do I / Me too، با جمله‌ی منفی Neither do I / Me neither: "I don't like coffee." "Neither do I."
+
+جای both و all در جمله: بعد از be و فعل کمکی، قبل از فعل اصلی: We are both tired. / They have all left. / We all love music.
+
+اشتباه رایج:
+• دو منفی، چون در فارسی «هیچ‌کدام نیامدند» فعل منفی دارد: Neither of them didn't come → Neither of them came. / None of my friends didn't call → None of my friends called.
+• either در جمله‌ی مثبت به معنای «هم»؛ either فقط در منفی: I like it either → I like it too. / I don't like it either.
+• both برای بیشتر از دو تا: Both my three brothers are tall → All three of my brothers are tall.
+
+نکته: بعد از neither of و none of در نوشته‌ی رسمی فعل مفرد می‌آید (Neither of them is ready)، ولی در گفتار فعل جمع هم رایج است. none با غیرقابل‌شمارش هم می‌آید: None of the money was found. all بدون the معنای کلی دارد: All children like games.
+--- en
+These words say how many of a group we mean. For two: both, either, neither; for more than two: all and none.
+
+• both = the two together (plural verb): Both my parents are teachers.
+• either = one or the other, it doesn't matter which; in a negative sentence = not one and not the other: You can take either bus. I don't like either of them.
+• neither = not one and not the other; it is negative itself, so the verb stays positive: Neither answer is correct.
+• all = every one of three or more: All the students passed.
+• none = not one of three or more: None of my friends came.
+
+Forms: either and neither take a singular noun: either side, neither answer. With of: both of / either of / neither of / all of / none of + the, my, these or a pronoun: neither of them, all of us, none of the shops.
+
+Pairs:
+• both … and: She speaks both English and German.
+• either … or: We can either walk or take a taxi.
+• neither … nor: He neither called nor wrote.
+
+Short answers: agreeing with a positive sentence: So do I / Me too; with a negative sentence: Neither do I / Me neither: "I don't like coffee." "Neither do I."
+
+Position of both and all: after be and auxiliaries, before the main verb: We are both tired. They have all left. We all love music.
+
+Common mistake:
+• a double negative, because the Persian verb is negative too: Neither of them didn't come → Neither of them came. None of my friends didn't call → None of my friends called.
+• either in a positive sentence to mean "too": I like it either → I like it too (either only in negatives: I don't like it either).
+• both for more than two: Both my three brothers are tall → All three of my brothers are tall.
+
+Note: after neither of and none of, formal writing uses a singular verb (Neither of them is ready), but a plural verb is common in speech. none also works with uncountable nouns: None of the money was found. all without the is general: All children like games.
+--- de
+Für zwei: both (beide), either (einer von beiden, egal welcher; verneint: keiner von beiden), neither (keiner von beiden). Für mehr als zwei: all (alle), none (keiner). Nach either/neither steht der Singular: neither answer. Mit of: both of / neither of / none of + the, my oder Pronomen: neither of them, none of us.
+
+Paare: both … and (sowohl … als auch), either … or (entweder … oder), neither … nor (weder … noch). Kurzantworten: So do I / Me too (ich auch), Neither do I / Me neither (ich auch nicht).
+
+both und all stehen nach be und Hilfsverb, vor dem Vollverb: We are both tired. We all love music.
+
+Typischer Fehler:
+• doppelte Verneinung: Neither of them didn't come → Neither of them came.
+• either im positiven Satz für „auch“: I like it either → I like it too.
+• both für mehr als zwei: Both my three brothers → All three of my brothers.
+
+Hinweis: Nach neither of / none of steht formell der Singular (Neither of them is ready), umgangssprachlich auch der Plural. none auch bei Unzählbarem: None of the money was found.
+--- table
+word | used for | example
+both | two, positive | *Both* sisters are tall.
+either | two, one of them or negative | I don't like *either* of them.
+neither | two, negative | *Neither* answer is right.
+all | three or more | *All* the shops were closed.
+none | three or more, negative | *None* of us knew.
+--- examples
+*Both* my parents are teachers. | پدر و مادرم هر دو معلم‌اند. | Meine Eltern sind beide Lehrer.
+You can take *either* bus – they both go to the centre. | می‌توانی هر کدام از این دو اتوبوس را سوار شوی – هر دو به مرکز شهر می‌روند. | Du kannst jeden der beiden Busse nehmen – beide fahren ins Zentrum.
+*Neither of* them speaks German. | هیچ‌کدام از آن دو آلمانی بلد نیست. | Keiner von beiden spricht Deutsch.
+She speaks *both* English *and* French. | هم انگلیسی بلد است هم فرانسوی. | Sie spricht sowohl Englisch als auch Französisch.
+We can *either* walk *or* take a taxi. | یا می‌توانیم پیاده برویم یا تاکسی بگیریم. | Wir können entweder zu Fuß gehen oder ein Taxi nehmen.
+He *neither* called *nor* wrote. | نه زنگ زد نه نامه نوشت. | Er hat weder angerufen noch geschrieben.
+*None of* my friends came to the party. | هیچ‌کدام از دوستانم به مهمانی نیامدند. | Keiner meiner Freunde kam zur Party.
+*All* the shops were closed on Sunday. | یکشنبه همه‌ی مغازه‌ها بسته بودند. | Am Sonntag waren alle Geschäfte geschlossen.
+"I don't eat meat." – "*Neither do I*." | «من گوشت نمی‌خورم.» – «من هم نمی‌خورم.» | „Ich esse kein Fleisch.“ – „Ich auch nicht.“
+We were *both* very tired. | هر دومان خیلی خسته بودیم. | Wir waren beide sehr müde.
+
+=== en-gerund-after-prepositions
+level: B1
+cat: verbs
+title.fa: ‎-ing‎ بعد از حرف اضافه: interested in learning، before leaving
+title.en: -ing after prepositions: interested in learning, before leaving
+title.de: -ing nach Präpositionen: interested in learning, before leaving
+keys: gerund after preposition, preposition + ing, interested in, good at, afraid of, before leaving, after eating, without saying, instead of, by doing, thank you for, look forward to, حرف اضافه, اسم مصدر, Gerundium, Präposition, ohne zu, statt zu
+words: interested in, good at, afraid of, without, instead of, apologise, look forward to
+see: en-gerund-infinitive-basic, en-gerund-infinitive, en-used-to
+--- fa
+قاعده‌ی ساده: اگر بعد از یک حرف اضافه (in، at، of، about، for، with، without، before، after، by، instead of …) فعل بیاید، آن فعل همیشه ‎-ing‎ می‌گیرد؛ نه to و نه شکل ساده: I'm interested in learning Chinese.
+
+سه جای رایج:
+• صفت + حرف اضافه: good at، bad at، interested in، afraid of، tired of، proud of، worried about، excited about: She's good at drawing.
+• فعل + حرف اضافه: think about، talk about، dream of، insist on، apologise for، succeed in، thank someone for: Thank you for helping me.
+• حرف اضافه‌ی تنها یا بعد از اسم: before، after، without، instead of، by (روش)، the idea of، a reason for: Wash your hands before eating. / You can learn a lot by reading.
+
+منفی با not قبل از ‎-ing‎: I'm sorry for not calling you.
+
+گاهی to خودش حرف اضافه است، نه بخشی از مصدر؛ بعد از آن هم ‎-ing‎ می‌آید: look forward to، be used to، get used to، object to: I'm looking forward to meeting you.
+
+اشتباه رایج:
+• to یا فعل ساده بعد از حرف اضافه، چون در فارسی «در آشپزی کردن خوبم» با مصدر گفته می‌شود: I'm good at to cook → I'm good at cooking. / I'm thinking about buy a car → I'm thinking about buying a car.
+• فعل ساده بعد از before، after یا without: He left without say goodbye → He left without saying goodbye.
+• فعل ساده بعد از look forward to، چون to را بخشی از مصدر می‌گیریم: I look forward to hear from you → I look forward to hearing from you.
+
+نکته: بعد از before و after می‌شود جمله‌ی کامل هم آورد: before I go to bed = before going to bed؛ ولی ‎-ing‎ فقط وقتی درست است که فاعل هر دو بخش یکی باشد. by + ‎-ing‎ روش انجام کار را می‌گوید: I got there by taking the bus.
+--- en
+A simple rule: when a verb follows a preposition (in, at, of, about, for, with, without, before, after, by, instead of …), it always takes -ing – never to and never the base form: I'm interested in learning Chinese.
+
+Three common places:
+• adjective + preposition: good at, bad at, interested in, afraid of, tired of, proud of, worried about, excited about: She's good at drawing.
+• verb + preposition: think about, talk about, dream of, insist on, apologise for, succeed in, thank someone for: Thank you for helping me.
+• a preposition on its own or after a noun: before, after, without, instead of, by (method), the idea of, a reason for: Wash your hands before eating. You can learn a lot by reading.
+
+The negative puts not before -ing: I'm sorry for not calling you.
+
+Sometimes to is a preposition, not part of an infinitive, so -ing follows: look forward to, be used to, get used to, object to: I'm looking forward to meeting you.
+
+Common mistake:
+• to or the base form after a preposition: I'm good at to cook → I'm good at cooking. I'm thinking about buy a car → I'm thinking about buying a car.
+• the base form after before, after or without: He left without say goodbye → He left without saying goodbye.
+• the base form after look forward to, because to looks like part of an infinitive: I look forward to hear from you → I look forward to hearing from you.
+
+Note: before and after can also take a full clause: before I go to bed = before going to bed; -ing is only correct when both parts have the same subject. by + -ing tells us how something is done: I got there by taking the bus.
+--- de
+Nach einer Präposition (in, at, of, about, for, without, before, after, by, instead of …) steht ein Verb immer in der -ing-Form, nie mit to: I'm interested in learning Chinese. Das Deutsche nutzt hier oft zu + Infinitiv oder einen Nebensatz (ohne zu sagen, statt zu fahren, bevor ich gehe).
+
+Häufig nach Adjektiv + Präposition (good at, afraid of, interested in), Verb + Präposition (apologise for, think about, thank someone for) und allein (before, after, without, instead of, by = indem). Verneinung: not + -ing: I'm sorry for not calling you.
+
+to ist manchmal eine Präposition: look forward to, be used to, get used to: I'm looking forward to meeting you.
+
+Typischer Fehler:
+• to oder Grundform: I'm good at to cook → I'm good at cooking.
+• without say: He left without say goodbye → He left without saying goodbye.
+• look forward to hear → look forward to hearing.
+
+Hinweis: before/after auch mit Nebensatz (before I go to bed); -ing nur bei gleichem Subjekt. by + -ing = indem: I improved my English by watching films.
+--- table
+pattern | example
+adjective + preposition | She's *good at singing*.
+verb + preposition | He *apologised for being* late.
+before / after | *Before leaving*, check the windows.
+without | He left *without saying* goodbye.
+instead of | *Instead of driving*, we walked.
+by (method) | I improved my English *by watching* films.
+look forward to | I'm *looking forward to seeing* you.
+--- examples
+I'm *interested in learning* Chinese. | به یاد گرفتن زبان چینی علاقه دارم. | Ich interessiere mich dafür, Chinesisch zu lernen.
+She's very *good at drawing*. | در نقاشی خیلی خوب است. | Sie kann sehr gut zeichnen.
+*Before leaving*, please turn off the lights. | قبل از رفتن لطفاً چراغ‌ها را خاموش کنید. | Bevor Sie gehen, schalten Sie bitte das Licht aus.
+He left *without saying* goodbye. | بدون خداحافظی رفت. | Er ist gegangen, ohne sich zu verabschieden.
+Thank you *for helping* me. | ممنون که کمکم کردی. | Danke, dass du mir geholfen hast.
+*Instead of taking* the bus, we walked. | به جای اینکه سوار اتوبوس شویم، پیاده رفتیم. | Statt den Bus zu nehmen, sind wir zu Fuß gegangen.
+I improved my English *by watching* films. | با دیدن فیلم انگلیسی‌ام را بهتر کردم. | Ich habe mein Englisch verbessert, indem ich Filme geschaut habe.
+I'm *looking forward to meeting* you. | مشتاق دیدارتان هستم. | Ich freue mich darauf, Sie kennenzulernen.
+She's *afraid of flying*. | از پرواز می‌ترسد. | Sie hat Angst vorm Fliegen.
+I'm sorry *for not calling* you. | ببخشید که به تو زنگ نزدم. | Entschuldige, dass ich dich nicht angerufen habe.
+
+=== en-articles-places
+level: B1
+cat: articles
+title.fa: حرف تعریف با مکان‌ها، نهادها و وعده‌های غذا: go to school یا go to the school
+title.en: Articles with places, institutions and meals: school or the school?
+title.de: Artikel bei Orten, Institutionen und Mahlzeiten: school oder the school?
+keys: zero article, no article, the with places, institutions, go to school, in hospital, in prison, at university, go to church, go home, meals, have breakfast, the with countries, the United States, rivers, mountains, geographical names, بدون حرف تعریف, حرف تعریف, اسم جغرافیایی, Nullartikel, Artikel, Ländernamen
+words: school, hospital, prison, church, university, breakfast, lunch, dinner, bed, home
+see: en-articles, en-countable, en-prepositions-time-place
+--- fa
+این درس ادامه‌ی درس «حرف تعریف» است و جاهایی را نشان می‌دهد که انگلیسی بدون حرف تعریف (zero article) است یا حتماً the می‌خواهد.
+
+نهادها: school، university، college، hospital، prison، church. وقتی برای کار اصلی آن جا می‌رویم (درس خواندن، درمان، زندانی بودن، عبادت)، حرف تعریف نمی‌آید: She's in hospital (بیمار است). / He went to prison (زندانی شد). وقتی فقط به خود ساختمان می‌رویم، the می‌آید: I went to the hospital to visit my aunt. / Our house is near the school.
+
+جاهای روزمره بدون حرف تعریف: at home، go home (بدون to)، at work، go to work، go to bed، in bed، in town. ولی با the: the cinema، the theatre، the station، the airport، the bank، the supermarket، the doctor's.
+
+وعده‌های غذا: breakfast، lunch و dinner بدون حرف تعریف: We have lunch at one. / What's for dinner? با صفت a می‌گیرند (We had a lovely dinner) و برای یک وعده‌ی مشخص the (The dinner was excellent).
+
+اسم‌های جغرافیایی:
+• بدون the: بیشتر کشورها، شهرها، قاره‌ها، خیابان‌ها، تک‌کوه‌ها و دریاچه‌ها: Iran، Berlin، Asia، Oxford Street، Mount Damavand، Lake Urmia.
+• با the: کشورهای جمع یا با Republic، Kingdom و States: the United States، the UK، the Netherlands، the Czech Republic.
+• با the: رودها، دریاها، اقیانوس‌ها، رشته‌کوه‌ها و گروه جزیره‌ها: the Nile، the Caspian Sea، the Atlantic، the Alps، the Canary Islands.
+• با the: نام‌هایی که of دارند: the University of Tehran، the Tower of London.
+
+اشتباه رایج:
+• the برای رفتن به مدرسه یا بیمارستان به عنوان دانش‌آموز یا بیمار، مخصوصاً اگر آلمانی هم بلدی (in die Schule، im Krankenhaus): My son goes to the school → My son goes to school. / She is in the hospital (در انگلیسی بریتانیایی) → She is in hospital.
+• to قبل از home، چون در فارسی «به خانه رفتم» حرف اضافه دارد: I went to home → I went home.
+• جا انداختن the قبل از کشورهای جمع و رودها، چون فارسی حرف تعریف ندارد: I live in USA → I live in the USA. / Karun is the longest river in Iran → The Karun is the longest river in Iran.
+
+نکته: در انگلیسی آمریکایی in the hospital و to the hospital رایج است، ولی go to school، go to church و in prison مثل بریتانیایی است. by bus، by car و by train بدون حرف تعریف‌اند، ولی on the bus و in the car با the.
+--- en
+This lesson continues the basic article lesson and shows where English uses no article (zero article) and where it needs the.
+
+Institutions: school, university, college, hospital, prison, church. When we go there for the main purpose (studying, treatment, being a prisoner, praying), there is no article: She's in hospital (she is ill). He went to prison (he became a prisoner). When we just visit the building, we use the: I went to the hospital to visit my aunt. Our house is near the school.
+
+Everyday places without an article: at home, go home (no to), at work, go to work, go to bed, in bed, in town. But with the: the cinema, the theatre, the station, the airport, the bank, the supermarket, the doctor's.
+
+Meals: breakfast, lunch and dinner take no article: We have lunch at one. What's for dinner? With an adjective they take a (We had a lovely dinner), and for one particular meal the (The dinner was excellent).
+
+Geographical names:
+• no the: most countries, cities, continents, streets, single mountains and lakes: Iran, Berlin, Asia, Oxford Street, Mount Damavand, Lake Urmia.
+• the: plural country names or names with Republic, Kingdom, States: the United States, the UK, the Netherlands, the Czech Republic.
+• the: rivers, seas, oceans, mountain ranges and groups of islands: the Nile, the Caspian Sea, the Atlantic, the Alps, the Canary Islands.
+• the: names with of: the University of Tehran, the Tower of London.
+
+Common mistake:
+• the for going to school or hospital as a pupil or patient, especially if you also know German (in die Schule, im Krankenhaus): My son goes to the school → My son goes to school. She is in the hospital (British English) → She is in hospital.
+• to before home, because Persian uses a preposition there: I went to home → I went home.
+• leaving out the before plural countries and rivers, because Persian has no articles: I live in USA → I live in the USA. Karun is the longest river in Iran → The Karun is the longest river in Iran.
+
+Note: American English says in the hospital and to the hospital, but go to school, go to church and in prison are the same as in British English. by bus, by car and by train have no article, but on the bus and in the car do.
+--- de
+Institutionen ohne Artikel, wenn man sie für ihren eigentlichen Zweck besucht: go to school (als Schüler), be in hospital (als Patient), go to prison, go to church. Nur das Gebäude: the school, the hospital (I went to the hospital to visit my aunt).
+
+Ohne Artikel: at home, go home (ohne to), at work, go to bed, in town. Mit the: the cinema, the station, the airport, the bank. Mahlzeiten ohne Artikel: have breakfast, What's for dinner? Aber: a lovely dinner, the dinner (eine bestimmte).
+
+Geografische Namen: ohne the die meisten Länder, Städte, Kontinente, Straßen, einzelne Berge und Seen (Iran, Mount Damavand, Lake Urmia). Mit the: Länder im Plural oder mit Republic/Kingdom/States (the USA, the Netherlands), Flüsse, Meere, Gebirge, Inselgruppen (the Nile, the Caspian Sea, the Alps) und Namen mit of (the University of Tehran).
+
+Typischer Fehler:
+• Artikel wie im Deutschen: My son goes to the school → My son goes to school. She is in the hospital → She is in hospital (britisch).
+• to vor home: I went to home → I went home.
+• the fehlt (Persisch hat keine Artikel): I live in USA → I live in the USA.
+
+Hinweis: Im amerikanischen Englisch sagt man in the hospital. by bus / by car ohne Artikel, aber on the bus, in the car. Anders als im Deutschen haben Länder wie Iran oder Switzerland keinen Artikel (der Iran, die Schweiz).
+--- table
+without article | with the
+go to *school* (as a pupil) | go to *the school* (for a meeting)
+be in *hospital* (as a patient) | visit someone at *the hospital*
+have *breakfast* | *The breakfast* was cold.
+Iran, Germany, Asia | *the* USA, *the* Netherlands
+Mount Damavand, Lake Urmia | *the* Alps, *the* Caspian Sea
+--- examples
+My little brother *goes to school* by bus. | برادر کوچکم با اتوبوس به مدرسه می‌رود. | Mein kleiner Bruder fährt mit dem Bus zur Schule.
+I went to *the school* to talk to his teacher. | به مدرسه رفتم تا با معلمش حرف بزنم. | Ich bin zur Schule gegangen, um mit seinem Lehrer zu sprechen.
+Her grandfather is *in hospital*. | پدربزرگش در بیمارستان بستری است. | Ihr Großvater liegt im Krankenhaus.
+We usually have *dinner* at eight. | معمولاً ساعت هشت شام می‌خوریم. | Wir essen normalerweise um acht zu Abend.
+It's late – let's *go home*. | دیر است – برویم خانه. | Es ist spät – lass uns nach Hause gehen.
+They live in *the Netherlands*. | در هلند زندگی می‌کنند. | Sie wohnen in den Niederlanden.
+*The Nile* is the longest river in Africa. | نیل طولانی‌ترین رود آفریقاست. | Der Nil ist der längste Fluss Afrikas.
+We went skiing in *the Alps*. | برای اسکی به آلپ رفتیم. | Wir waren in den Alpen Ski fahren.
+She studied at *the University of* Tehran. | در دانشگاه تهران درس خواند. | Sie hat an der Universität Teheran studiert.
+He was sent *to prison* for five years. | به پنج سال زندان محکوم شد. | Er musste für fünf Jahre ins Gefängnis.
+
+=== en-modals-possibility
+level: B1
+cat: verbs
+title.fa: may، might، could: احتمال در حال و آینده
+title.en: may, might, could: possibility now and in the future
+title.de: may, might, could: Möglichkeit jetzt und in der Zukunft
+keys: possibility, may, might, could, might not, may not, may well, might well, probably, likely, perhaps, maybe, شاید, احتمال, ممکن است, احتمالاً, vielleicht, könnte, wahrscheinlich, Möglichkeit, Zukunft
+words: may, might, could, maybe, perhaps, likely
+see: en-modals-deduction, en-modals-past, en-future
+--- fa
+may، might و could یعنی «شاید / ممکن است». هر سه برای حال و آینده به کار می‌روند و بعدشان فعل ساده بدون to می‌آید: It might rain tomorrow. / She may be at work now.
+
+• may کمی رسمی‌تر است؛ might در گفتار رایج‌تر است؛ could بیشتر امکان را نشان می‌دهد: It could be dangerous.
+• منفی: may not و might not یعنی «شاید نه»: I might not come tonight. ولی couldn't یعنی «امکان ندارد»: That couldn't be true.
+• سؤال درباره‌ی احتمال معمولاً با Do you think …? یا could ساخته می‌شود: Do you think it will rain? / Could it be a mistake? (May it …? برای احتمال نمی‌آید.)
+• برای کاری که در جریان است: might be + ‎-ing‎: He might be working late.
+
+درجه‌ی احتمال در آینده: will (مطمئن) > will probably / is likely to > may / might / could > probably won't > won't. may well و might well یعنی «به احتمال زیاد»: Prices may well go up next year.
+
+maybe و perhaps قید هستند و معمولاً اول جمله می‌آیند: Maybe I'll call him = I might call him. ولی maybe و might را با هم نمی‌آوریم.
+
+اشتباه رایج:
+• to بعد از مُدال: It might to rain → It might rain.
+• ترجمه‌ی «ممکن است» با can برای یک موقعیت مشخص: It can rain tomorrow → It might rain tomorrow. (can برای امکان کلی است: It can get very hot here in summer.)
+• couldn't به جای might not برای «شاید نیایم»: I couldn't come tomorrow → I might not come tomorrow.
+
+نکته: may برای اجازه هم هست (May I come in?) و could برای درخواست مؤدبانه (Could I ask you something?)؛ معنی را از جمله بفهم. برای احتمال در گذشته may have / might have + اسم مفعول می‌آید (درس «مُدال در گذشته»).
+--- en
+may, might and could mean "perhaps / it's possible". All three work for now and the future, followed by a base verb without to: It might rain tomorrow. She may be at work now.
+
+• may is a little more formal; might is more common in speech; could stresses that something is possible: It could be dangerous.
+• Negative: may not and might not mean "perhaps not": I might not come tonight. But couldn't means "impossible": That couldn't be true.
+• Questions about possibility usually use Do you think …? or could: Do you think it will rain? Could it be a mistake? (May it …? is not used for possibility.)
+• For an action in progress: might be + -ing: He might be working late.
+
+Scale for the future: will (certain) > will probably / is likely to > may / might / could > probably won't > won't. may well and might well mean "quite likely": Prices may well go up next year.
+
+maybe and perhaps are adverbs and usually come first: Maybe I'll call him = I might call him. Don't use maybe and might together.
+
+Common mistake:
+• to after the modal: It might to rain → It might rain.
+• translating "it's possible" with can for one situation: It can rain tomorrow → It might rain tomorrow. (can is for general possibility: It can get very hot here in summer.)
+• couldn't instead of might not for "maybe I won't": I couldn't come tomorrow → I might not come tomorrow.
+
+Note: may also gives permission (May I come in?) and could makes polite requests (Could I ask you something?); the context shows the meaning. For possibility in the past use may have / might have + past participle (see past modals).
+--- de
+may, might und could bedeuten „vielleicht / es ist möglich“, für Gegenwart und Zukunft, mit Grundform ohne to: It might rain tomorrow. may ist etwas formeller, might im Gespräch häufiger, could betont die Möglichkeit. might not / may not = vielleicht nicht; couldn't = unmöglich. Im Verlauf: He might be working late.
+
+Skala: will > will probably / is likely to > may/might/could > probably won't > won't. may well = sehr wahrscheinlich. maybe/perhaps sind Adverbien: Maybe I'll call him = I might call him.
+
+Typischer Fehler:
+• to nach Modalverb: It might to rain → It might rain.
+• can für eine konkrete Möglichkeit: It can rain tomorrow → It might rain tomorrow.
+• couldn't statt might not: I couldn't come tomorrow → I might not come tomorrow.
+
+Hinweis: may auch für Erlaubnis (May I come in?), could für höfliche Bitten. Fragen zur Möglichkeit meist mit Do you think …? Für die Vergangenheit: might have + Partizip.
+--- table
+meaning | example
+possible now | She *may be* at home.
+possible in the future | It *might rain* later.
+possible, not sure | It *could be* a mistake.
+possibly not | I *might not* have time.
+impossible | That *can't be* right.
+quite likely | He *may well* be late.
+--- examples
+It *might rain* this afternoon. | شاید بعدازظهر باران بیاید. | Heute Nachmittag könnte es regnen.
+I *may be* a bit late tonight. | شاید امشب کمی دیر کنم. | Ich komme heute Abend vielleicht etwas später.
+Take a coat – it *could get* cold. | کت بردار – ممکن است سرد شود. | Nimm eine Jacke mit – es könnte kalt werden.
+We *might not* go on holiday this year. | شاید امسال به تعطیلات نرویم. | Wir fahren dieses Jahr vielleicht nicht in den Urlaub.
+She *might be working* late today. | شاید امروز تا دیروقت کار کند. | Sie arbeitet heute vielleicht länger.
+Don't touch it. It *could be* dangerous. | دست نزن. ممکن است خطرناک باشد. | Fass das nicht an. Es könnte gefährlich sein.
+Prices *may well* go up next year. | به احتمال زیاد قیمت‌ها سال دیگر بالا می‌روند. | Die Preise werden nächstes Jahr wahrscheinlich steigen.
+*Maybe* I'll call him later. | شاید بعداً به او زنگ بزنم. | Vielleicht rufe ich ihn später an.
+Ask Sara – she *might know* the answer. | از سارا بپرس – شاید جواب را بداند. | Frag Sara – vielleicht weiß sie die Antwort.
+Be careful, you *could hurt* yourself. | مراقب باش، ممکن است به خودت آسیب بزنی. | Pass auf, du könntest dich verletzen.
+
+=== en-so-such-too-enough
+level: B1
+cat: adverbs
+title.fa: so، such، too، enough: آن‌قدر … که، بیش از حد، به اندازه‌ی کافی
+title.en: so, such, too, enough
+title.de: so, such, too, enough: so, solch, zu, genug
+keys: so, such, too, enough, so that, such a, too much, too many, not enough, so … that, very or too, آن‌قدر, چنان, خیلی, زیادی, کافی, به اندازه کافی, بیش از حد, zu, genug, so … dass, solch, zu viel
+words: so, such, too, enough
+see: en-adverbs, en-countable, en-comparatives
+--- fa
+• so + صفت یا قید: It's so cold today! / He speaks so fast.
+• such + (a/an) + (صفت +) اسم: It's such a nice day! / They are such kind people. با اسم جمع و غیرقابل‌شمارش بدون a: such bad weather.
+• so و such با that نتیجه را می‌گویند (آن‌قدر … که): The film was so boring that I fell asleep. / It was such a boring film that I fell asleep.
+
+• too + صفت = بیش از حد (یعنی مشکل دارد): This coffee is too hot. too much + غیرقابل‌شمارش، too many + جمع: too much sugar، too many people.
+• enough = به اندازه‌ی کافی؛ بعد از صفت و قید، ولی قبل از اسم: old enough، fast enough / enough money، enough chairs.
+• بعد از too و enough می‌شود to + فعل یا for + شخص آورد: He's too young to drive. / She isn't old enough to vote. / The box is too heavy for me.
+
+very یا too؟ very فقط تأکید است (The bag is very heavy, but I can carry it)، too یعنی «بیش از حد، نمی‌شود» (The bag is too heavy – I can't carry it).
+
+اشتباه رایج:
+• too به جای very برای تعریف، چون «خیلی» فارسی برای هر دو است: This food is too delicious! → This food is very delicious! / This food is so delicious!
+• enough قبل از صفت، به ترتیب فارسی («به اندازه‌ی کافی بزرگ»): He isn't enough old → He isn't old enough.
+• so قبل از a + اسم: It was so a good party → It was such a good party.
+
+نکته: در ساختار too … to مفعول تکرار نمی‌شود: The soup is too hot to eat (نه to eat it). so that معنای دیگری دارد و هدف را می‌گوید (تا): I left early so that I wouldn't miss the bus. در گفتار so much و so many هم رایج است: I have so much work!
+--- en
+• so + adjective or adverb: It's so cold today! He speaks so fast.
+• such + (a/an) + (adjective +) noun: It's such a nice day! They are such kind people. No a with plural or uncountable nouns: such bad weather.
+• so and such + that give a result: The film was so boring that I fell asleep. It was such a boring film that I fell asleep.
+
+• too + adjective = more than is good, a problem: This coffee is too hot. too much + uncountable, too many + plural: too much sugar, too many people.
+• enough = as much as needed; after adjectives and adverbs, but before nouns: old enough, fast enough / enough money, enough chairs.
+• too and enough can take to + verb or for + person: He's too young to drive. She isn't old enough to vote. The box is too heavy for me.
+
+very or too? very only makes the word stronger (The bag is very heavy, but I can carry it); too means it's a problem (The bag is too heavy – I can't carry it).
+
+Common mistake:
+• too instead of very as praise, because Persian "خیلی" covers both: This food is too delicious! → This food is very delicious! / This food is so delicious!
+• enough before an adjective, following Persian word order: He isn't enough old → He isn't old enough.
+• so before a + noun: It was so a good party → It was such a good party.
+
+Note: in too … to the object is not repeated: The soup is too hot to eat (not to eat it). so that is different – it gives a purpose: I left early so that I wouldn't miss the bus. In speech so much and so many are common: I have so much work!
+--- de
+so + Adjektiv (It's so cold!), such + a + Adjektiv + Nomen (It's such a nice day! = so ein schöner Tag). Mit that = so … dass: The film was so boring that I fell asleep.
+
+too + Adjektiv = zu (Problem): This coffee is too hot. too much + Unzählbares, too many + Plural (zu viel / zu viele). enough steht nach Adjektiv und Adverb, aber vor dem Nomen: old enough, enough money. Mit to oder for: He's too young to drive. The box is too heavy for me.
+
+very oder too? very = sehr, too = zu (es geht nicht): The bag is too heavy – I can't carry it.
+
+Typischer Fehler:
+• too als Lob: This food is too delicious! → This food is very delicious!
+• enough vor dem Adjektiv: He isn't enough old → He isn't old enough.
+• so a: It was so a good party → It was such a good party.
+
+Hinweis: In too … to wird das Objekt nicht wiederholt: The soup is too hot to eat. so that = damit (Zweck): I left early so that I wouldn't miss the bus.
+--- table
+word | pattern | example
+so | so + adjective | It's *so* cold!
+such | such a + adjective + noun | It's *such a* nice day!
+too | too + adjective + to | I'm *too tired* to cook.
+too much / many | + noun | There are *too many* cars.
+enough | adjective + enough | Are you *warm enough*?
+enough | enough + noun | We have *enough time*.
+--- examples
+It's *so* hot today! | امروز خیلی گرم است! | Heute ist es so heiß!
+She's *such a* kind person. | آدم خیلی مهربانی است. | Sie ist so ein freundlicher Mensch.
+The film was *so* boring *that* I fell asleep. | فیلم آن‌قدر خسته‌کننده بود که خوابم برد. | Der Film war so langweilig, dass ich eingeschlafen bin.
+This tea is *too hot* to drink. | این چای برای خوردن زیادی داغ است. | Dieser Tee ist zu heiß zum Trinken.
+There are *too many* people here. | اینجا آدم زیادی هست. | Hier sind zu viele Leute.
+He isn't *old enough* to drive. | هنوز به سن رانندگی نرسیده است. | Er ist noch nicht alt genug, um Auto zu fahren.
+Do we have *enough* chairs for everyone? | برای همه صندلی کافی داریم؟ | Haben wir genug Stühle für alle?
+It was *such* bad weather *that* we stayed at home. | هوا آن‌قدر بد بود که خانه ماندیم. | Das Wetter war so schlecht, dass wir zu Hause geblieben sind.
+I drank *too much* coffee yesterday. | دیروز زیادی قهوه خوردم. | Ich habe gestern zu viel Kaffee getrunken.
+You're not speaking *loudly enough*. | به اندازه‌ی کافی بلند حرف نمی‌زنی. | Du sprichst nicht laut genug.
