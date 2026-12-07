@@ -33,15 +33,15 @@ The form is the same for all persons.
 Past simple: abgeschlossene Handlung zu einem bestimmten Zeitpunkt (yesterday, last week, ago). Regelmäßig -ed, unregelmäßige Formen lernen. Verneinung didn't + Grundform, Frage Did …? Im Deutschen meist Perfekt.
 --- table
  | positive | negative | question
-regular | I worked | I didn't work | Did you work?
-irregular | she went | she didn't go | Did she go?
-be | I was / they were | I wasn't / they weren't | Were you …?
+regular | I worked | I didn't work | *Did* you *work*?
+irregular | she went | she didn't go | *Did* she *go*?
+be | I was / they were | I wasn't / they weren't | *Were* you …?
 --- examples
-I watched a film last night. | دیشب یک فیلم دیدم. | Ich habe gestern Abend einen Film gesehen.
-We went to Shiraz two years ago. | دو سال پیش به شیراز رفتیم. | Vor zwei Jahren sind wir nach Schiras gefahren.
-She didn't call me yesterday. | دیروز به من زنگ نزد. | Sie hat mich gestern nicht angerufen.
-Did you enjoy the party? | از مهمانی لذت بردی؟ | Hat dir die Party gefallen?
-I was very tired after work. | بعد از کار خیلی خسته بودم. | Nach der Arbeit war ich sehr müde.
+I *watched* a film last night. | دیشب یک فیلم دیدم. | Ich habe gestern Abend einen Film gesehen.
+We *went* to Shiraz two years ago. | دو سال پیش به شیراز رفتیم. | Vor zwei Jahren sind wir nach Schiras gefahren.
+She *didn't call* me yesterday. | دیروز به من زنگ نزد. | Sie hat mich gestern nicht angerufen.
+*Did* you *enjoy* the party? | از مهمانی لذت بردی؟ | Hat dir die Party gefallen?
+I *was* very tired after work. | بعد از کار خیلی خسته بودم. | Nach der Arbeit war ich sehr müde.
 
 === en-irregular-verbs
 level: A2
@@ -80,11 +80,11 @@ take | took | taken
 buy | bought | bought
 write | wrote | written
 --- examples
-I took the bus this morning. | امروز صبح با اتوبوس رفتم. | Ich habe heute Morgen den Bus genommen.
-She has written three books. | او سه کتاب نوشته است. | Sie hat drei Bücher geschrieben.
-We bought a new car last month. | ماه پیش یک ماشین نو خریدیم. | Wir haben letzten Monat ein neues Auto gekauft.
-Have you ever seen snow? | تا حالا برف دیده‌ای؟ | Hast du schon mal Schnee gesehen?
-He forgot his phone at home. | تلفنش را خانه جا گذاشت. | Er hat sein Handy zu Hause vergessen.
+I *took* the bus this morning. | امروز صبح با اتوبوس رفتم. | Ich habe heute Morgen den Bus genommen.
+She has *written* three books. | او سه کتاب نوشته است. | Sie hat drei Bücher geschrieben.
+We *bought* a new car last month. | ماه پیش یک ماشین نو خریدیم. | Wir haben letzten Monat ein neues Auto gekauft.
+Have you ever *seen* snow? | تا حالا برف دیده‌ای؟ | Hast du schon mal Schnee gesehen?
+He *forgot* his phone at home. | تلفنش را خانه جا گذاشت. | Er hat sein Handy zu Hause vergessen.
 
 === en-past-continuous
 level: A2
@@ -109,11 +109,11 @@ Often with the past simple: a longer action interrupted by a short one: I was wa
 --- de
 Past continuous (was/were + -ing): Handlung, die zu einem Zeitpunkt in der Vergangenheit im Gange war, oft unterbrochen durch eine Handlung im past simple (when). Deutsch: gerade, als …
 --- examples
-I was sleeping when you called. | وقتی زنگ زدی خواب بودم. | Ich habe geschlafen, als du angerufen hast.
-What were you doing at ten last night? | دیشب ساعت ده داشتی چه کار می‌کردی؟ | Was hast du gestern um zehn Uhr gemacht?
-It was raining all day. | تمام روز باران می‌آمد. | Es hat den ganzen Tag geregnet.
-While she was driving, she was listening to music. | وقتی رانندگی می‌کرد، موسیقی گوش می‌داد. | Während sie fuhr, hörte sie Musik.
-They weren't listening to the teacher. | به معلم گوش نمی‌دادند. | Sie haben dem Lehrer nicht zugehört.
+I *was sleeping* when you called. | وقتی زنگ زدی خواب بودم. | Ich habe geschlafen, als du angerufen hast.
+What *were* you *doing* at ten last night? | دیشب ساعت ده داشتی چه کار می‌کردی؟ | Was hast du gestern um zehn Uhr gemacht?
+It *was raining* all day. | تمام روز باران می‌آمد. | Es hat den ganzen Tag geregnet.
+While she *was driving*, she *was listening* to music. | وقتی رانندگی می‌کرد، موسیقی گوش می‌داد. | Während sie fuhr, hörte sie Musik.
+They *weren't listening* to the teacher. | به معلم گوش نمی‌دادند. | Sie haben dem Lehrer nicht zugehört.
 
 === en-future
 level: A2
@@ -138,11 +138,11 @@ will برای همه‌ی شخص‌هاست و بعدش فعل ساده می‌�
 --- de
 going to: Plan, Absicht, sichtbare Anzeichen. will: spontane Entscheidung, Versprechen, Vermutung. Present continuous: feste Verabredung. Im Deutschen reicht oft das Präsens.
 --- examples
-I'm going to learn German next year. | سال بعد قرار است آلمانی یاد بگیرم. | Nächstes Jahr werde ich Deutsch lernen.
-I'll help you with your bags. | در بردن کیف‌ها کمکت می‌کنم. | Ich helfe dir mit den Taschen.
-Don't worry, I won't tell anyone. | نگران نباش، به کسی نمی‌گویم. | Keine Sorge, ich sage es niemandem.
-Be careful! You're going to fall! | مراقب باش! الان می‌افتی! | Vorsicht! Du fällst gleich!
-We're having dinner with Ali on Friday. | جمعه با علی شام داریم. | Am Freitag essen wir mit Ali zu Abend.
+I'm *going to learn* German next year. | سال بعد قرار است آلمانی یاد بگیرم. | Nächstes Jahr werde ich Deutsch lernen.
+*I'll help* you with your bags. | در بردن کیف‌ها کمکت می‌کنم. | Ich helfe dir mit den Taschen.
+Don't worry, I *won't tell* anyone. | نگران نباش، به کسی نمی‌گویم. | Keine Sorge, ich sage es niemandem.
+Be careful! You're *going to fall*! | مراقب باش! الان می‌افتی! | Vorsicht! Du fällst gleich!
+*We're having* dinner with Ali on Friday. | جمعه با علی شام داریم. | Am Freitag essen wir mit Ali zu Abend.
 
 === en-present-perfect
 level: A2
@@ -173,11 +173,11 @@ With a finished time (yesterday, in 2019, ago) use the past simple: I saw him ye
 --- de
 Present perfect (have/has + past participle): Erfahrungen, Ergebnisse in der Gegenwart, just/already/yet, und mit for/since für Andauerndes. Achtung: Mit Zeitangaben der Vergangenheit (yesterday, ago) steht im Englischen das past simple – anders als im deutschen Perfekt. I have lived here for five years = Ich wohne seit fünf Jahren hier.
 --- examples
-I've been to Germany three times. | سه بار آلمان رفته‌ام. | Ich war schon dreimal in Deutschland.
-She has just left. | همین الان رفت. | Sie ist gerade gegangen.
-Have you finished your homework yet? | تکلیفت را تمام کرده‌ای؟ | Hast du deine Hausaufgaben schon fertig?
-We've known each other since 2015. | از سال ۲۰۱۵ همدیگر را می‌شناسیم. | Wir kennen uns seit 2015.
-I haven't seen him for a long time. | خیلی وقت است ندیده‌امش. | Ich habe ihn lange nicht gesehen.
+*I've been* to Germany three times. | سه بار آلمان رفته‌ام. | Ich war schon dreimal in Deutschland.
+She *has* just *left*. | همین الان رفت. | Sie ist gerade gegangen.
+*Have* you *finished* your homework yet? | تکلیفت را تمام کرده‌ای؟ | Hast du deine Hausaufgaben schon fertig?
+*We've known* each other since 2015. | از سال ۲۰۱۵ همدیگر را می‌شناسیم. | Wir kennen uns seit 2015.
+I *haven't seen* him for a long time. | خیلی وقت است ندیده‌امش. | Ich habe ihn lange nicht gesehen.
 
 === en-comparatives
 level: A2
@@ -211,11 +211,11 @@ expensive | more expensive | the most expensive
 good | better | the best
 bad | worse | the worst
 --- examples
-My brother is older than me. | برادرم از من بزرگ‌تر است. | Mein Bruder ist älter als ich.
-This is the best pizza in town. | این بهترین پیتزای شهر است. | Das ist die beste Pizza der Stadt.
-German is more difficult than English. | آلمانی از انگلیسی سخت‌تر است. | Deutsch ist schwieriger als Englisch.
-Today is worse than yesterday. | امروز از دیروز بدتر است. | Heute ist es schlimmer als gestern.
-He isn't as tall as his father. | او به بلندی پدرش نیست. | Er ist nicht so groß wie sein Vater.
+My brother is *older than* me. | برادرم از من بزرگ‌تر است. | Mein Bruder ist älter als ich.
+This is *the best* pizza in town. | این بهترین پیتزای شهر است. | Das ist die beste Pizza der Stadt.
+German is *more difficult than* English. | آلمانی از انگلیسی سخت‌تر است. | Deutsch ist schwieriger als Englisch.
+Today is *worse than* yesterday. | امروز از دیروز بدتر است. | Heute ist es schlimmer als gestern.
+He isn't *as tall as* his father. | او به بلندی پدرش نیست. | Er ist nicht so groß wie sein Vater.
 
 === en-adverbs-frequency
 level: A2
@@ -242,11 +242,11 @@ Position: before the main verb (I usually get up at seven), after be (She is alw
 --- de
 always, usually, often, sometimes, rarely, never stehen vor dem Vollverb, aber nach be und nach dem ersten Hilfsverb – anders als im Deutschen.
 --- examples
-I always drink tea in the morning. | همیشه صبح چای می‌خورم. | Ich trinke morgens immer Tee.
-He is never late. | او هیچ‌وقت دیر نمی‌کند. | Er kommt nie zu spät.
-We sometimes eat out on Fridays. | گاهی جمعه‌ها بیرون غذا می‌خوریم. | Freitags gehen wir manchmal essen.
-How often do you go to the gym? | هر چند وقت یک بار باشگاه می‌روی؟ | Wie oft gehst du ins Fitnessstudio?
-I have rarely seen him so happy. | به‌ندرت او را این‌قدر خوشحال دیده‌ام. | Ich habe ihn selten so glücklich gesehen.
+I *always* drink tea in the morning. | همیشه صبح چای می‌خورم. | Ich trinke morgens immer Tee.
+He is *never* late. | او هیچ‌وقت دیر نمی‌کند. | Er kommt nie zu spät.
+We *sometimes* eat out on Fridays. | گاهی جمعه‌ها بیرون غذا می‌خوریم. | Freitags gehen wir manchmal essen.
+*How often* do you go to the gym? | هر چند وقت یک بار باشگاه می‌روی؟ | Wie oft gehst du ins Fitnessstudio?
+I have *rarely* seen him so happy. | به‌ندرت او را این‌قدر خوشحال دیده‌ام. | Ich habe ihn selten so glücklich gesehen.
 
 === en-adverbs
 level: A2
@@ -274,11 +274,11 @@ Irregular: good → well, fast, hard, late. Careful: hardly = almost not, lately
 --- de
 Adverbien mit -ly (quickly). Unregelmäßig: well, fast, hard, late. Im Deutschen sind Adjektiv und Adverb meist gleich, im Englischen nicht. Nach look, feel, sound steht ein Adjektiv.
 --- examples
-Please drive carefully. | لطفاً با احتیاط رانندگی کن. | Bitte fahr vorsichtig.
-She speaks English very well. | او خیلی خوب انگلیسی صحبت می‌کند. | Sie spricht sehr gut Englisch.
-He works hard every day. | او هر روز سخت کار می‌کند. | Er arbeitet jeden Tag hart.
-I can hardly hear you. | به‌زحمت صدایت را می‌شنوم. | Ich kann dich kaum hören.
-This soup tastes delicious. | این سوپ خوشمزه است. | Diese Suppe schmeckt köstlich.
+Please drive *carefully*. | لطفاً با احتیاط رانندگی کن. | Bitte fahr vorsichtig.
+She speaks English very *well*. | او خیلی خوب انگلیسی صحبت می‌کند. | Sie spricht sehr gut Englisch.
+He works *hard* every day. | او هر روز سخت کار می‌کند. | Er arbeitet jeden Tag hart.
+I can *hardly* hear you. | به‌زحمت صدایت را می‌شنوم. | Ich kann dich kaum hören.
+This soup tastes *delicious*. | این سوپ خوشمزه است. | Diese Suppe schmeckt köstlich.
 
 === en-modals-obligation
 level: A2
@@ -304,11 +304,11 @@ German learners: du musst nicht = you don't have to, NOT you mustn't.
 --- de
 must / have to = müssen; Vergangenheit had to. mustn't = nicht dürfen (Verbot)! don't have to = nicht müssen. Häufige Fehlerquelle für Deutschsprachige.
 --- examples
-I have to get up early tomorrow. | فردا باید زود بیدار شوم. | Ich muss morgen früh aufstehen.
-You must wear a seatbelt. | باید کمربند ببندید. | Man muss sich anschnallen.
-You mustn't park here. | اینجا نباید پارک کنید. | Hier darfst du nicht parken.
-You don't have to pay – it's free. | لازم نیست پول بدهی – مجانی است. | Du musst nicht bezahlen – es ist kostenlos.
-She had to wait for an hour. | مجبور شد یک ساعت صبر کند. | Sie musste eine Stunde warten.
+I *have to* get up early tomorrow. | فردا باید زود بیدار شوم. | Ich muss morgen früh aufstehen.
+You *must* wear a seatbelt. | باید کمربند ببندید. | Man muss sich anschnallen.
+You *mustn't* park here. | اینجا نباید پارک کنید. | Hier darfst du nicht parken.
+You *don't have to* pay – it's free. | لازم نیست پول بدهی – مجانی است. | Du musst nicht bezahlen – es ist kostenlos.
+She *had to* wait for an hour. | مجبور شد یک ساعت صبر کند. | Sie musste eine Stunde warten.
 
 === en-modals-advice
 level: A2
@@ -334,11 +334,11 @@ Ask for advice: Should I call him? What should I do?
 --- de
 should = sollte (Rat), ought to (formeller), had better (dringender Rat mit Warnung).
 --- examples
-You should drink more water. | بهتر است آب بیشتری بخوری. | Du solltest mehr Wasser trinken.
-You shouldn't work so much. | نباید این‌قدر کار کنی. | Du solltest nicht so viel arbeiten.
-What should I wear to the interview? | برای مصاحبه چه بپوشم؟ | Was soll ich zum Vorstellungsgespräch anziehen?
-We'd better leave now – it's getting dark. | بهتر است الان برویم – دارد تاریک می‌شود. | Wir sollten jetzt gehen – es wird dunkel.
-You ought to apologise. | باید عذرخواهی کنی. | Du solltest dich entschuldigen.
+You *should* drink more water. | بهتر است آب بیشتری بخوری. | Du solltest mehr Wasser trinken.
+You *shouldn't* work so much. | نباید این‌قدر کار کنی. | Du solltest nicht so viel arbeiten.
+What *should* I wear to the interview? | برای مصاحبه چه بپوشم؟ | Was soll ich zum Vorstellungsgespräch anziehen?
+*We'd better* leave now – it's getting dark. | بهتر است الان برویم – دارد تاریک می‌شود. | Wir sollten jetzt gehen – es wird dunkel.
+You *ought to* apologise. | باید عذرخواهی کنی. | Du solltest dich entschuldigen.
 
 === en-reflexive
 level: A2
@@ -364,11 +364,11 @@ Many German reflexive verbs are not reflexive in English: sich freuen = be happy
 --- de
 myself, yourself … stehen, wenn Subjekt und Objekt gleich sind, oder zur Betonung. Viele deutsche reflexive Verben sind im Englischen nicht reflexiv (sich erinnern = remember). each other = einander.
 --- examples
-Did you hurt yourself? | به خودت آسیب زدی؟ | Hast du dich verletzt?
-I painted the room myself. | اتاق را خودم رنگ کردم. | Ich habe das Zimmer selbst gestrichen.
-She lives by herself. | او تنها زندگی می‌کند. | Sie lebt allein.
-We met each other at university. | در دانشگاه با هم آشنا شدیم. | Wir haben uns an der Uni kennengelernt.
-Please help yourselves to some food. | لطفاً از غذا بردارید. | Bitte bedient euch.
+Did you hurt *yourself*? | به خودت آسیب زدی؟ | Hast du dich verletzt?
+I painted the room *myself*. | اتاق را خودم رنگ کردم. | Ich habe das Zimmer selbst gestrichen.
+She lives *by herself*. | او تنها زندگی می‌کند. | Sie lebt allein.
+We met *each other* at university. | در دانشگاه با هم آشنا شدیم. | Wir haben uns an der Uni kennengelernt.
+Please help *yourselves* to some food. | لطفاً از غذا بردارید. | Bitte bedient euch.
 
 === en-conjunctions
 level: A2
@@ -393,11 +393,11 @@ and, but, or; so (result); because (reason); when, before, after, until (time). 
 --- de
 Englische Konjunktionen verändern die Wortstellung nicht: because I am tired (≠ weil ich müde bin). In Zeitsätzen mit Zukunftsbezug steht das Präsens: when I arrive.
 --- examples
-I like tea but my wife prefers coffee. | من چای دوست دارم ولی همسرم قهوه را ترجیح می‌دهد. | Ich mag Tee, aber meine Frau trinkt lieber Kaffee.
-It was raining, so we stayed at home. | باران می‌آمد، برای همین خانه ماندیم. | Es regnete, also blieben wir zu Hause.
-She's learning German because she wants to study in Berlin. | آلمانی یاد می‌گیرد چون می‌خواهد در برلین درس بخواند. | Sie lernt Deutsch, weil sie in Berlin studieren will.
-I'll call you when I get home. | وقتی رسیدم خانه، زنگت می‌زنم. | Ich rufe dich an, wenn ich zu Hause bin.
-Wash your hands before you eat. | قبل از غذا خوردن دست‌هایت را بشور. | Wasch dir die Hände, bevor du isst.
+I like tea *but* my wife prefers coffee. | من چای دوست دارم ولی همسرم قهوه را ترجیح می‌دهد. | Ich mag Tee, aber meine Frau trinkt lieber Kaffee.
+It was raining, *so* we stayed at home. | باران می‌آمد، برای همین خانه ماندیم. | Es regnete, also blieben wir zu Hause.
+She's learning German *because* she wants to study in Berlin. | آلمانی یاد می‌گیرد چون می‌خواهد در برلین درس بخواند. | Sie lernt Deutsch, weil sie in Berlin studieren will.
+I'll call you *when* I get home. | وقتی رسیدم خانه، زنگت می‌زنم. | Ich rufe dich an, wenn ich zu Hause bin.
+Wash your hands *before* you eat. | قبل از غذا خوردن دست‌هایت را بشور. | Wasch dir die Hände, bevor du isst.
 
 === en-gerund-infinitive-basic
 level: A2
@@ -420,8 +420,8 @@ After some verbs use -ing (enjoy, finish, mind, stop, avoid): I enjoy swimming. 
 --- de
 -ing nach enjoy, finish, mind, stop; to + Infinitiv nach want, need, hope, decide, would like; beides nach like, love, start. Nach Präpositionen immer -ing.
 --- examples
-I enjoy cooking for my friends. | از آشپزی برای دوستانم لذت می‌برم. | Ich koche gern für meine Freunde.
-We want to buy a house. | می‌خواهیم خانه بخریم. | Wir wollen ein Haus kaufen.
-Would you like to come with us? | دوست داری با ما بیایی؟ | Möchtest du mitkommen?
-Have you finished writing the report? | نوشتن گزارش را تمام کرده‌ای؟ | Bist du mit dem Bericht fertig?
-I'm thinking about changing my job. | دارم به عوض کردن کارم فکر می‌کنم. | Ich denke darüber nach, meinen Job zu wechseln.
+I *enjoy cooking* for my friends. | از آشپزی برای دوستانم لذت می‌برم. | Ich koche gern für meine Freunde.
+We *want to buy* a house. | می‌خواهیم خانه بخریم. | Wir wollen ein Haus kaufen.
+Would you *like to come* with us? | دوست داری با ما بیایی؟ | Möchtest du mitkommen?
+Have you *finished writing* the report? | نوشتن گزارش را تمام کرده‌ای؟ | Bist du mit dem Bericht fertig?
+I'm thinking *about changing* my job. | دارم به عوض کردن کارم فکر می‌کنم. | Ich denke darüber nach, meinen Job zu wechseln.

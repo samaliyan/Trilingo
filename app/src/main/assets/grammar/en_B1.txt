@@ -25,11 +25,11 @@ Simple vs continuous: simple = result or number (I've written three emails); con
 --- de
 have/has been + -ing: Handlung, die in der Vergangenheit begann und noch andauert (Betonung auf Dauer). Deutsch: Präsens + seit (Ich warte seit einer Stunde).
 --- examples
-I've been living here since 2019. | از ۲۰۱۹ اینجا زندگی می‌کنم. | Ich wohne seit 2019 hier.
-How long have you been waiting? | چند وقت است منتظری؟ | Wie lange wartest du schon?
-It's been raining all day. | تمام روز باران آمده است. | Es regnet schon den ganzen Tag.
-She's tired because she's been working all night. | خسته است چون تمام شب کار کرده. | Sie ist müde, weil sie die ganze Nacht gearbeitet hat.
-We've been learning English for three years. | سه سال است انگلیسی یاد می‌گیریم. | Wir lernen seit drei Jahren Englisch.
+*I've been living* here since 2019. | از ۲۰۱۹ اینجا زندگی می‌کنم. | Ich wohne seit 2019 hier.
+How long *have* you *been waiting*? | چند وقت است منتظری؟ | Wie lange wartest du schon?
+*It's been raining* all day. | تمام روز باران آمده است. | Es regnet schon den ganzen Tag.
+She's tired because *she's been working* all night. | خسته است چون تمام شب کار کرده. | Sie ist müde, weil sie die ganze Nacht gearbeitet hat.
+*We've been learning* English for three years. | سه سال است انگلیسی یاد می‌گیریم. | Wir lernen seit drei Jahren Englisch.
 
 === en-past-perfect
 level: B1
@@ -50,11 +50,11 @@ had + past participle for an action before another past action: When I arrived, 
 --- de
 had + past participle = Plusquamperfekt: Vorzeitigkeit in der Vergangenheit.
 --- examples
-I had never seen the sea before that trip. | قبل از آن سفر هیچ‌وقت دریا ندیده بودم. | Vor dieser Reise hatte ich nie das Meer gesehen.
-When we got to the station, the train had left. | وقتی به ایستگاه رسیدیم، قطار رفته بود. | Als wir am Bahnhof ankamen, war der Zug abgefahren.
-She was nervous because she hadn't flown before. | مضطرب بود چون قبلاً پرواز نکرده بود. | Sie war nervös, weil sie noch nie geflogen war.
-By the time I woke up, everyone had gone. | تا بیدار شدم، همه رفته بودند. | Als ich aufwachte, waren alle schon gegangen.
-He realised he had forgotten his passport. | فهمید که پاسپورتش را جا گذاشته بود. | Er merkte, dass er seinen Pass vergessen hatte.
+I *had* never *seen* the sea before that trip. | قبل از آن سفر هیچ‌وقت دریا ندیده بودم. | Vor dieser Reise hatte ich nie das Meer gesehen.
+When we got to the station, the train *had left*. | وقتی به ایستگاه رسیدیم، قطار رفته بود. | Als wir am Bahnhof ankamen, war der Zug abgefahren.
+She was nervous because she *hadn't flown* before. | مضطرب بود چون قبلاً پرواز نکرده بود. | Sie war nervös, weil sie noch nie geflogen war.
+By the time I woke up, everyone *had gone*. | تا بیدار شدم، همه رفته بودند. | Als ich aufwachte, waren alle schon gegangen.
+He realised he *had forgotten* his passport. | فهمید که پاسپورتش را جا گذاشته بود. | Er merkte, dass er seinen Pass vergessen hatte.
 
 === en-conditionals-0-1
 level: B1
@@ -81,11 +81,11 @@ No will after if: If it rains (not If it will rain). unless = if not; as long as
 --- de
 Typ 0: If + Präsens, Präsens (allgemeine Wahrheit). Typ 1: If + Präsens, will + Grundform (reale Möglichkeit). Kein will im if-Satz. unless = wenn nicht.
 --- examples
-If you press this button, the machine stops. | اگر این دکمه را فشار دهی، دستگاه می‌ایستد. | Wenn man diesen Knopf drückt, hält die Maschine an.
-If you study hard, you'll pass the exam. | اگر خوب درس بخوانی، امتحان را قبول می‌شوی. | Wenn du fleißig lernst, bestehst du die Prüfung.
-If I see him, I'll tell him. | اگر ببینمش، به او می‌گویم. | Wenn ich ihn sehe, sage ich es ihm.
-We'll miss the bus unless we hurry. | اگر عجله نکنیم، به اتوبوس نمی‌رسیم. | Wir verpassen den Bus, wenn wir uns nicht beeilen.
-You can borrow my car as long as you're careful. | می‌توانی ماشینم را قرض بگیری به شرطی که مراقب باشی. | Du kannst mein Auto leihen, solange du vorsichtig bist.
+*If* you *press* this button, the machine *stops*. | اگر این دکمه را فشار دهی، دستگاه می‌ایستد. | Wenn man diesen Knopf drückt, hält die Maschine an.
+*If* you *study* hard, *you'll pass* the exam. | اگر خوب درس بخوانی، امتحان را قبول می‌شوی. | Wenn du fleißig lernst, bestehst du die Prüfung.
+*If* I *see* him, *I'll tell* him. | اگر ببینمش، به او می‌گویم. | Wenn ich ihn sehe, sage ich es ihm.
+*We'll miss* the bus *unless* we hurry. | اگر عجله نکنیم، به اتوبوس نمی‌رسیم. | Wir verpassen den Bus, wenn wir uns nicht beeilen.
+You can borrow my car *as long as* you're careful. | می‌توانی ماشینم را قرض بگیری به شرطی که مراقب باشی. | Du kannst mein Auto leihen, solange du vorsichtig bist.
 
 === en-conditional-2
 level: B1
@@ -111,11 +111,11 @@ With be, were is used for all persons: If I were you, I'd take the job. could/mi
 --- de
 Typ 2: If + past simple, would + Grundform = Konjunktiv II (Wenn ich mehr Geld hätte, würde ich …). If I were you = Wenn ich du wäre.
 --- examples
-If I won the lottery, I would buy a house by the sea. | اگر لاتاری می‌بردم، خانه‌ای کنار دریا می‌خریدم. | Wenn ich im Lotto gewinnen würde, würde ich ein Haus am Meer kaufen.
-If I were you, I would talk to her. | اگر جای تو بودم، با او صحبت می‌کردم. | An deiner Stelle würde ich mit ihr reden.
-What would you do if you lost your job? | اگر کارت را از دست می‌دادی چه می‌کردی؟ | Was würdest du machen, wenn du deinen Job verlieren würdest?
-If he spoke German, he could work in Vienna. | اگر آلمانی بلد بود، می‌توانست در وین کار کند. | Wenn er Deutsch spräche, könnte er in Wien arbeiten.
-I wouldn't do that if I were you. | اگر جای تو بودم این کار را نمی‌کردم. | Ich würde das an deiner Stelle nicht tun.
+*If* I *won* the lottery, I *would buy* a house by the sea. | اگر لاتاری می‌بردم، خانه‌ای کنار دریا می‌خریدم. | Wenn ich im Lotto gewinnen würde, würde ich ein Haus am Meer kaufen.
+*If* I *were* you, I *would talk* to her. | اگر جای تو بودم، با او صحبت می‌کردم. | An deiner Stelle würde ich mit ihr reden.
+What *would* you *do* if you *lost* your job? | اگر کارت را از دست می‌دادی چه می‌کردی؟ | Was würdest du machen, wenn du deinen Job verlieren würdest?
+*If* he *spoke* German, he *could work* in Vienna. | اگر آلمانی بلد بود، می‌توانست در وین کار کند. | Wenn er Deutsch spräche, könnte er in Wien arbeiten.
+I *wouldn't do* that if I *were* you. | اگر جای تو بودم این کار را نمی‌کردم. | Ich würde das an deiner Stelle nicht tun.
 
 === en-passive
 level: B1
@@ -143,17 +143,17 @@ Passive = be (in the right tense) + past participle, when the doer is unknown or
 Passiv = be + past participle (im Deutschen werden + Partizip II). is spoken = wird gesprochen, was built = wurde gebaut, has been stolen = ist gestohlen worden. Täter mit by = von.
 --- table
 tense | active | passive
-present simple | They make cars here. | Cars are made here.
-past simple | They built it in 1990. | It was built in 1990.
-present perfect | Someone has stolen my bike. | My bike has been stolen.
-future | They will announce it. | It will be announced.
-modal | You must do it today. | It must be done today.
+present simple | They *make* cars here. | Cars *are made* here.
+past simple | They *built* it in 1990. | It *was built* in 1990.
+present perfect | Someone *has stolen* my bike. | My bike *has been stolen*.
+future | They *will announce* it. | It *will be announced*.
+modal | You *must do* it today. | It *must be done* today.
 --- examples
-This house was built 100 years ago. | این خانه صد سال پیش ساخته شده است. | Dieses Haus wurde vor 100 Jahren gebaut.
-German is spoken in Austria. | در اتریش آلمانی صحبت می‌شود. | In Österreich wird Deutsch gesprochen.
-My wallet has been stolen. | کیف پولم دزدیده شده است. | Mein Portemonnaie ist gestohlen worden.
-The meeting will be held on Monday. | جلسه دوشنبه برگزار خواهد شد. | Die Besprechung findet am Montag statt.
-The road is being repaired. | جاده در حال تعمیر است. | Die Straße wird gerade repariert.
+This house *was built* 100 years ago. | این خانه صد سال پیش ساخته شده است. | Dieses Haus wurde vor 100 Jahren gebaut.
+German *is spoken* in Austria. | در اتریش آلمانی صحبت می‌شود. | In Österreich wird Deutsch gesprochen.
+My wallet *has been stolen*. | کیف پولم دزدیده شده است. | Mein Portemonnaie ist gestohlen worden.
+The meeting *will be held* on Monday. | جلسه دوشنبه برگزار خواهد شد. | Die Besprechung findet am Montag statt.
+The road *is being repaired*. | جاده در حال تعمیر است. | Die Straße wird gerade repariert.
 
 === en-relative-clauses
 level: B1
@@ -183,11 +183,11 @@ Non-defining clauses (with commas) add extra information; no that, no omission: 
 --- de
 who (Personen), which (Sachen), that (beides), whose (dessen/deren), where (wo). Als Objekt kann das Relativpronomen wegfallen (the film we saw). Präposition meist am Ende: the people I work with.
 --- examples
-The woman who lives upstairs is a teacher. | خانمی که طبقه‌ی بالا زندگی می‌کند معلم است. | Die Frau, die oben wohnt, ist Lehrerin.
-Is this the book you were talking about? | این همان کتابی است که درباره‌اش حرف می‌زدی؟ | Ist das das Buch, von dem du gesprochen hast?
-I have a friend whose father is a pilot. | دوستی دارم که پدرش خلبان است. | Ich habe einen Freund, dessen Vater Pilot ist.
-That's the restaurant where we first met. | آن رستورانی است که اولین بار همدیگر را آنجا دیدیم. | Das ist das Restaurant, wo wir uns kennengelernt haben.
-My car, which is ten years old, still runs well. | ماشینم که ده سال دارد، هنوز خوب کار می‌کند. | Mein Auto, das zehn Jahre alt ist, fährt noch gut.
+The woman *who* lives upstairs is a teacher. | خانمی که طبقه‌ی بالا زندگی می‌کند معلم است. | Die Frau, die oben wohnt, ist Lehrerin.
+Is this *the book you* were talking about? | این همان کتابی است که درباره‌اش حرف می‌زدی؟ | Ist das das Buch, von dem du gesprochen hast?
+I have a friend *whose* father is a pilot. | دوستی دارم که پدرش خلبان است. | Ich habe einen Freund, dessen Vater Pilot ist.
+That's the restaurant *where* we first met. | آن رستورانی است که اولین بار همدیگر را آنجا دیدیم. | Das ist das Restaurant, wo wir uns kennengelernt haben.
+My car, *which* is ten years old, still runs well. | ماشینم که ده سال دارد، هنوز خوب کار می‌کند. | Mein Auto, das zehn Jahre alt ist, fährt noch gut.
 
 === en-reported-speech
 level: B1
@@ -216,11 +216,11 @@ say something; tell somebody something (not He said me). Questions use statement
 --- de
 In der indirekten Rede verschiebt sich die Zeit (backshift): is → was, did → had done, will → would. say vs. tell (tell + Person). Indirekte Fragen mit Aussagesatzstellung, ob = if/whether.
 --- examples
-He said he was busy. | گفت سرش شلوغ است. | Er sagte, er sei beschäftigt.
-She told me she had seen the film. | به من گفت که فیلم را دیده است. | Sie hat mir gesagt, dass sie den Film gesehen hat.
-They asked me where I worked. | از من پرسیدند کجا کار می‌کنم. | Sie fragten mich, wo ich arbeite.
-He asked if I could help him. | پرسید آیا می‌توانم کمکش کنم. | Er fragte, ob ich ihm helfen könnte.
-The doctor told me to rest. | دکتر به من گفت استراحت کنم. | Der Arzt hat mir gesagt, ich soll mich ausruhen.
+He *said* he *was* busy. | گفت سرش شلوغ است. | Er sagte, er sei beschäftigt.
+She *told* me she *had seen* the film. | به من گفت که فیلم را دیده است. | Sie hat mir gesagt, dass sie den Film gesehen hat.
+They *asked* me *where I worked*. | از من پرسیدند کجا کار می‌کنم. | Sie fragten mich, wo ich arbeite.
+He *asked if* I *could* help him. | پرسید آیا می‌توانم کمکش کنم. | Er fragte, ob ich ihm helfen könnte.
+The doctor *told* me *to rest*. | دکتر به من گفت استراحت کنم. | Der Arzt hat mir gesagt, ich soll mich ausruhen.
 
 === en-gerund-infinitive
 level: B1
@@ -251,11 +251,11 @@ Rough rule: -ing looks back at the action itself, to looks forward to it.
 --- de
 stop doing (aufhören) vs. stop to do (anhalten, um zu); remember doing (sich erinnern) vs. remember to do (daran denken); try doing (ausprobieren) vs. try to do (versuchen).
 --- examples
-He stopped smoking last year. | پارسال سیگار را ترک کرد. | Er hat letztes Jahr mit dem Rauchen aufgehört.
-We stopped to buy some water. | ایستادیم تا آب بخریم. | Wir haben angehalten, um Wasser zu kaufen.
-Remember to call your mother. | یادت باشد به مادرت زنگ بزنی. | Denk daran, deine Mutter anzurufen.
-I remember visiting this place as a child. | یادم هست بچه که بودم اینجا آمدم. | Ich erinnere mich, als Kind hier gewesen zu sein.
-Try turning it off and on again. | امتحان کن خاموش و روشنش کنی. | Versuch mal, es aus- und wieder einzuschalten.
+He *stopped smoking* last year. | پارسال سیگار را ترک کرد. | Er hat letztes Jahr mit dem Rauchen aufgehört.
+We *stopped to buy* some water. | ایستادیم تا آب بخریم. | Wir haben angehalten, um Wasser zu kaufen.
+*Remember to call* your mother. | یادت باشد به مادرت زنگ بزنی. | Denk daran, deine Mutter anzurufen.
+I *remember visiting* this place as a child. | یادم هست بچه که بودم اینجا آمدم. | Ich erinnere mich, als Kind hier gewesen zu sein.
+*Try turning* it off and on again. | امتحان کن خاموش و روشنش کنی. | Versuch mal, es aus- und wieder einzuschalten.
 
 === en-used-to
 level: B1
@@ -282,11 +282,11 @@ would also describes repeated past actions (not states): We would play in the st
 --- de
 used to + Grundform = früher (nicht mehr); be used to + -ing = an etwas gewöhnt sein; get used to + -ing = sich an etwas gewöhnen.
 --- examples
-I used to live in Isfahan. | قبلاً در اصفهان زندگی می‌کردم. | Früher habe ich in Isfahan gewohnt.
-She didn't use to like coffee. | قبلاً قهوه دوست نداشت. | Früher mochte sie keinen Kaffee.
-I'm used to working at night. | به کار کردن در شب عادت دارم. | Ich bin es gewohnt, nachts zu arbeiten.
-It took me a year to get used to the cold. | یک سال طول کشید تا به سرما عادت کنم. | Ich habe ein Jahr gebraucht, um mich an die Kälte zu gewöhnen.
-Did you use to play football? | قبلاً فوتبال بازی می‌کردی؟ | Hast du früher Fußball gespielt?
+I *used to live* in Isfahan. | قبلاً در اصفهان زندگی می‌کردم. | Früher habe ich in Isfahan gewohnt.
+She *didn't use to like* coffee. | قبلاً قهوه دوست نداشت. | Früher mochte sie keinen Kaffee.
+*I'm used to working* at night. | به کار کردن در شب عادت دارم. | Ich bin es gewohnt, nachts zu arbeiten.
+It took me a year to *get used to* the cold. | یک سال طول کشید تا به سرما عادت کنم. | Ich habe ein Jahr gebraucht, um mich an die Kälte zu gewöhnen.
+*Did* you *use to play* football? | قبلاً فوتبال بازی می‌کردی؟ | Hast du früher Fußball gespielt?
 
 === en-modals-deduction
 level: B1
@@ -311,11 +311,11 @@ Guessing about the present: must = almost certain (He must be tired); might / ma
 --- de
 must = muss (sicher), might/may/could = könnte (vielleicht), can't = kann nicht (unmöglich).
 --- examples
-You must be hungry after the trip. | حتماً بعد از سفر گرسنه‌ای. | Nach der Reise musst du hungrig sein.
-He might be in a meeting. | شاید در جلسه باشد. | Er ist vielleicht in einer Besprechung.
-That can't be Ali – he's in London. | آن نمی‌تواند علی باشد – او لندن است. | Das kann nicht Ali sein – er ist in London.
-It may rain later. | شاید بعداً باران بیاید. | Später könnte es regnen.
-The lights are off – they must be asleep. | چراغ‌ها خاموش است – حتماً خوابیده‌اند. | Das Licht ist aus – sie schlafen bestimmt.
+You *must be* hungry after the trip. | حتماً بعد از سفر گرسنه‌ای. | Nach der Reise musst du hungrig sein.
+He *might be* in a meeting. | شاید در جلسه باشد. | Er ist vielleicht in einer Besprechung.
+That *can't be* Ali – he's in London. | آن نمی‌تواند علی باشد – او لندن است. | Das kann nicht Ali sein – er ist in London.
+It *may rain* later. | شاید بعداً باران بیاید. | Später könnte es regnen.
+The lights are off – they *must be* asleep. | چراغ‌ها خاموش است – حتماً خوابیده‌اند. | Das Licht ist aus – sie schlafen bestimmt.
 
 === en-question-tags
 level: B1
@@ -338,11 +338,11 @@ Question tags ask for confirmation: positive sentence → negative tag (It's col
 --- de
 Positive Aussage + negatives Anhängsel, negative Aussage + positives Anhängsel, mit demselben Hilfsverb oder do/does/did. Im Deutschen: „…, oder?“ / „…, nicht wahr?“
 --- examples
-It's a beautiful day, isn't it? | روز قشنگی است، نه؟ | Es ist ein schöner Tag, oder?
-You're coming tomorrow, aren't you? | فردا می‌آیی، نه؟ | Du kommst morgen, oder?
-She doesn't eat meat, does she? | او گوشت نمی‌خورد، درسته؟ | Sie isst kein Fleisch, oder?
-You've met my wife, haven't you? | همسرم را دیده‌ای، نه؟ | Du kennst meine Frau, nicht wahr?
-They left early, didn't they? | زود رفتند، نه؟ | Sie sind früh gegangen, oder?
+It's a beautiful day, *isn't it*? | روز قشنگی است، نه؟ | Es ist ein schöner Tag, oder?
+You're coming tomorrow, *aren't you*? | فردا می‌آیی، نه؟ | Du kommst morgen, oder?
+She doesn't eat meat, *does she*? | او گوشت نمی‌خورد، درسته؟ | Sie isst kein Fleisch, oder?
+You've met my wife, *haven't you*? | همسرم را دیده‌ای، نه؟ | Du kennst meine Frau, nicht wahr?
+They left early, *didn't they*? | زود رفتند، نه؟ | Sie sind früh gegangen, oder?
 
 === en-phrasal-verbs
 level: B1
@@ -378,17 +378,17 @@ Similar to German separable verbs (ruf mich an), but the rules differ.
 Phrasal verbs = Verb + Partikel mit eigener Bedeutung (give up = aufgeben). Ein Pronomen-Objekt steht zwischen Verb und Partikel (turn it on). Manche sind untrennbar (look after them). Vergleichbar mit trennbaren Verben im Deutschen.
 --- table
 phrasal verb | meaning | example
-give up | stop trying · دست کشیدن | Don't give up!
-look after | take care of · مراقبت کردن | She looks after her mother.
-find out | discover · فهمیدن | I found out the truth.
-pick up | collect · دنبال کسی رفتن | I'll pick you up at six.
-turn on / off | start / stop a device · روشن / خاموش کردن | Turn it off, please.
+give up | stop trying · دست کشیدن | Don't *give up*!
+look after | take care of · مراقبت کردن | She *looks after* her mother.
+find out | discover · فهمیدن | I *found out* the truth.
+pick up | collect · دنبال کسی رفتن | I'll *pick* you *up* at six.
+turn on / off | start / stop a device · روشن / خاموش کردن | *Turn* it *off*, please.
 --- examples
-I'm trying to give up sugar. | دارم سعی می‌کنم شکر را کنار بگذارم. | Ich versuche, auf Zucker zu verzichten.
-Can you look after my cat this weekend? | می‌توانی این آخر هفته مراقب گربه‌ام باشی؟ | Kannst du dieses Wochenende auf meine Katze aufpassen?
-I'll pick you up at the airport. | فرودگاه دنبالت می‌آیم. | Ich hole dich vom Flughafen ab.
-Please turn it down – it's too loud. | لطفاً صدایش را کم کن – خیلی بلند است. | Mach es bitte leiser – es ist zu laut.
-We need to find out what happened. | باید بفهمیم چه اتفاقی افتاد. | Wir müssen herausfinden, was passiert ist.
+I'm trying to *give up* sugar. | دارم سعی می‌کنم شکر را کنار بگذارم. | Ich versuche, auf Zucker zu verzichten.
+Can you *look after* my cat this weekend? | می‌توانی این آخر هفته مراقب گربه‌ام باشی؟ | Kannst du dieses Wochenende auf meine Katze aufpassen?
+I'll *pick* you *up* at the airport. | فرودگاه دنبالت می‌آیم. | Ich hole dich vom Flughafen ab.
+Please *turn* it *down* – it's too loud. | لطفاً صدایش را کم کن – خیلی بلند است. | Mach es bitte leiser – es ist zu laut.
+We need to *find out* what happened. | باید بفهمیم چه اتفاقی افتاد. | Wir müssen herausfinden, was passiert ist.
 
 === en-indirect-questions
 level: B1
@@ -408,8 +408,8 @@ To ask politely, start with Do you know …? / Could you tell me …? / I wonder
 --- de
 Indirekte Fragen: Aussagesatzstellung, kein do/does/did; Ja/Nein-Fragen mit if/whether (= ob).
 --- examples
-Could you tell me where the toilets are? | ممکن است بگویید سرویس بهداشتی کجاست؟ | Könnten Sie mir sagen, wo die Toiletten sind?
-Do you know what time the shop closes? | می‌دانی مغازه کی می‌بندد؟ | Weißt du, wann der Laden schließt?
-I wonder why she didn't come. | نمی‌دانم چرا نیامد. | Ich frage mich, warum sie nicht gekommen ist.
-Do you know if he's married? | می‌دانی ازدواج کرده یا نه؟ | Weißt du, ob er verheiratet ist?
-Can you tell me how much this costs? | می‌توانید بگویید این چقدر است؟ | Können Sie mir sagen, wie viel das kostet?
+Could you tell me *where the toilets are*? | ممکن است بگویید سرویس بهداشتی کجاست؟ | Könnten Sie mir sagen, wo die Toiletten sind?
+Do you know *what time the shop closes*? | می‌دانی مغازه کی می‌بندد؟ | Weißt du, wann der Laden schließt?
+I wonder *why she didn't come*. | نمی‌دانم چرا نیامد. | Ich frage mich, warum sie nicht gekommen ist.
+Do you know *if he's married*? | می‌دانی ازدواج کرده یا نه؟ | Weißt du, ob er verheiratet ist?
+Can you tell me *how much this costs*? | می‌توانید بگویید این چقدر است؟ | Können Sie mir sagen, wie viel das kostet?

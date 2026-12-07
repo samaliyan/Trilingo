@@ -46,11 +46,11 @@ aufstehen | sein | aufgestanden
 bezahlen | haben | bezahlt
 studieren | haben | studiert
 --- examples
-Ich habe gestern lange gearbeitet. | دیروز تا دیر وقت کار کردم. | I worked late yesterday.
-Wir sind nach Hamburg gefahren. | به هامبورگ رفتیم. | We went to Hamburg.
-Hast du schon gegessen? | غذا خورده‌ای؟ | Have you eaten yet?
-Er ist um sechs Uhr aufgestanden. | ساعت شش بیدار شد. | He got up at six.
-Ich habe das nicht verstanden. | این را نفهمیدم. | I didn't understand that.
+Ich *habe* gestern lange *gearbeitet*. | دیروز تا دیر وقت کار کردم. | I worked late yesterday.
+Wir *sind* nach Hamburg *gefahren*. | به هامبورگ رفتیم. | We went to Hamburg.
+*Hast* du schon *gegessen*? | غذا خورده‌ای؟ | Have you eaten yet?
+Er *ist* um sechs Uhr *aufgestanden*. | ساعت شش بیدار شد. | He got up at six.
+Ich *habe* das nicht *verstanden*. | این را نفهمیدم. | I didn't understand that.
 
 === de-praeteritum-basic
 level: A2
@@ -86,11 +86,11 @@ wir | waren | hatten | konnten | mussten
 ihr | wart | hattet | konntet | musstet
 sie / Sie | waren | hatten | konnten | mussten
 --- examples
-Gestern war ich krank. | دیروز مریض بودم. | Yesterday I was ill.
-Wir hatten keine Zeit. | وقت نداشتیم. | We had no time.
-Ich konnte nicht schlafen. | نمی‌توانستم بخوابم. | I couldn't sleep.
-Er musste lange warten. | مجبور شد مدت زیادی صبر کند. | He had to wait a long time.
-Wo warst du am Wochenende? | آخر هفته کجا بودی؟ | Where were you at the weekend?
+Gestern *war* ich krank. | دیروز مریض بودم. | Yesterday I was ill.
+Wir *hatten* keine Zeit. | وقت نداشتیم. | We had no time.
+Ich *konnte* nicht schlafen. | نمی‌توانستم بخوابم. | I couldn't sleep.
+Er *musste* lange warten. | مجبور شد مدت زیادی صبر کند. | He had to wait a long time.
+Wo *warst* du am Wochenende? | آخر هفته کجا بودی؟ | Where were you at the weekend?
 
 === de-dative
 level: A2
@@ -131,11 +131,11 @@ Nominativ | der / ein | die / eine | das / ein | die
 Akkusativ | den / einen | die / eine | das / ein | die
 Dativ | dem / einem | der / einer | dem / einem | den …n
 --- examples
-Ich schenke meiner Mutter Blumen. | به مادرم گل هدیه می‌دهم. | I'm giving my mother flowers.
-Er hilft dem Mann. | او به آن مرد کمک می‌کند. | He is helping the man.
-Wir zeigen den Kindern den Zoo. | باغ‌وحش را به بچه‌ها نشان می‌دهیم. | We're showing the children the zoo.
-Kannst du mir das Salz geben? | می‌توانی نمک را به من بدهی؟ | Can you pass me the salt?
-Ich gebe es dir morgen. | فردا آن را به تو می‌دهم. | I'll give it to you tomorrow.
+Ich schenke *meiner Mutter* Blumen. | به مادرم گل هدیه می‌دهم. | I'm giving my mother flowers.
+Er hilft *dem Mann*. | او به آن مرد کمک می‌کند. | He is helping the man.
+Wir zeigen *den Kindern* den Zoo. | باغ‌وحش را به بچه‌ها نشان می‌دهیم. | We're showing the children the zoo.
+Kannst du *mir* das Salz geben? | می‌توانی نمک را به من بدهی؟ | Can you pass me the salt?
+Ich gebe es *dir* morgen. | فردا آن را به تو می‌دهم. | I'll give it to you tomorrow.
 
 === de-pronouns-cases
 level: A2
@@ -169,11 +169,11 @@ wir | uns | uns
 ihr | euch | euch
 sie / Sie | sie / Sie | ihnen / Ihnen
 --- examples
-Ich liebe dich. | دوستت دارم. | I love you.
-Kannst du mir helfen? | می‌توانی کمکم کنی؟ | Can you help me?
-Ich rufe ihn morgen an. | فردا به او زنگ می‌زنم. | I'll call him tomorrow.
-Das Kleid gefällt ihr. | لباس را دوست دارد (به نظرش قشنگ است). | She likes the dress.
-Wie geht es Ihnen? | حالتان چطور است؟ | How are you? (formal)
+Ich liebe *dich*. | دوستت دارم. | I love you.
+Kannst du *mir* helfen? | می‌توانی کمکم کنی؟ | Can you help me?
+Ich rufe *ihn* morgen an. | فردا به او زنگ می‌زنم. | I'll call him tomorrow.
+Das Kleid gefällt *ihr*. | لباس را دوست دارد (به نظرش قشنگ است). | She likes the dress.
+Wie geht es *Ihnen*? | حالتان چطور است؟ | How are you? (formal)
 
 === de-prep-accusative
 level: A2
@@ -197,11 +197,11 @@ Memory aid: DOGFU = durch, ohne, gegen, für, um. Only masculine changes: für d
 --- de
 Immer mit Akkusativ: durch, für, gegen, ohne, um, bis, entlang (nachgestellt). Merkwort: DOGFU.
 --- examples
-Das Geschenk ist für dich. | هدیه برای توست. | The present is for you.
-Wir gehen durch den Park. | از وسط پارک می‌رویم. | We're walking through the park.
-Ich trinke Kaffee ohne Zucker. | قهوه را بدون شکر می‌خورم. | I drink coffee without sugar.
-Wir sitzen um den Tisch. | دور میز نشسته‌ایم. | We're sitting around the table.
-Er ist gegen den Plan. | او مخالف این برنامه است. | He is against the plan.
+Das Geschenk ist *für dich*. | هدیه برای توست. | The present is for you.
+Wir gehen *durch den Park*. | از وسط پارک می‌رویم. | We're walking through the park.
+Ich trinke Kaffee *ohne Zucker*. | قهوه را بدون شکر می‌خورم. | I drink coffee without sugar.
+Wir sitzen *um den Tisch*. | دور میز نشسته‌ایم. | We're sitting around the table.
+Er ist *gegen den Plan*. | او مخالف این برنامه است. | He is against the plan.
 
 === de-prep-dative
 level: A2
@@ -231,11 +231,11 @@ nach or zu? Cities/countries → nach Berlin; people and other places → zum Ar
 --- de
 Immer mit Dativ: aus, bei, mit, nach, seit, von, zu, gegenüber, ab. Kurzformen: zum, zur, beim, vom. seit + Präsens für Handlungen, die noch andauern.
 --- examples
-Ich komme aus dem Iran. | من اهل ایران هستم. | I'm from Iran.
-Sie fährt mit dem Bus zur Arbeit. | او با اتوبوس سر کار می‌رود. | She goes to work by bus.
-Nach dem Essen gehen wir spazieren. | بعد از غذا قدم می‌زنیم. | After the meal we go for a walk.
-Ich lerne seit einem Jahr Deutsch. | یک سال است که آلمانی یاد می‌گیرم. | I have been learning German for a year.
-Morgen muss ich zum Arzt. | فردا باید پیش دکتر بروم. | Tomorrow I have to go to the doctor.
+Ich komme *aus dem Iran*. | من اهل ایران هستم. | I'm from Iran.
+Sie fährt *mit dem Bus* *zur Arbeit*. | او با اتوبوس سر کار می‌رود. | She goes to work by bus.
+*Nach dem Essen* gehen wir spazieren. | بعد از غذا قدم می‌زنیم. | After the meal we go for a walk.
+Ich lerne *seit einem Jahr* Deutsch. | یک سال است که آلمانی یاد می‌گیرم. | I have been learning German for a year.
+Morgen muss ich *zum Arzt*. | فردا باید پیش دکتر بروم. | Tomorrow I have to go to the doctor.
 
 === de-two-way-prepositions
 level: A2
@@ -274,16 +274,16 @@ Contractions: im, ins, am, ans.
 Wechselpräpositionen (in, an, auf, über, unter, vor, hinter, neben, zwischen): Wo? → Dativ (Position), Wohin? → Akkusativ (Richtung). Verbpaare: liegen/legen, stehen/stellen, sitzen/setzen, hängen/hängen.
 --- table
 Wo? + Dativ | Wohin? + Akkusativ
-Das Buch liegt auf dem Tisch. | Ich lege das Buch auf den Tisch.
-Die Flasche steht im Kühlschrank. | Ich stelle die Flasche in den Kühlschrank.
-Ich bin im Kino. | Ich gehe ins Kino.
-Das Bild hängt an der Wand. | Ich hänge das Bild an die Wand.
+Das Buch liegt *auf dem Tisch*. | Ich lege das Buch *auf den Tisch*.
+Die Flasche steht *im Kühlschrank*. | Ich stelle die Flasche *in den Kühlschrank*.
+Ich bin *im Kino*. | Ich gehe *ins Kino*.
+Das Bild hängt *an der Wand*. | Ich hänge das Bild *an die Wand*.
 --- examples
-Die Katze schläft unter dem Bett. | گربه زیر تخت خوابیده. | The cat is sleeping under the bed.
-Die Katze läuft unter das Bett. | گربه می‌دود زیر تخت. | The cat runs under the bed.
-Wir gehen heute Abend ins Theater. | امشب به تئاتر می‌رویم. | We're going to the theatre tonight.
-Stell die Milch bitte in den Kühlschrank! | لطفاً شیر را بگذار توی یخچال! | Please put the milk in the fridge!
-Das Auto steht vor dem Haus. | ماشین جلوی خانه پارک است. | The car is in front of the house.
+Die Katze schläft *unter dem Bett*. | گربه زیر تخت خوابیده. | The cat is sleeping under the bed.
+Die Katze läuft *unter das Bett*. | گربه می‌دود زیر تخت. | The cat runs under the bed.
+Wir gehen heute Abend *ins Theater*. | امشب به تئاتر می‌رویم. | We're going to the theatre tonight.
+Stell die Milch bitte *in den Kühlschrank*! | لطفاً شیر را بگذار توی یخچال! | Please put the milk in the fridge!
+Das Auto steht *vor dem Haus*. | ماشین جلوی خانه پارک است. | The car is in front of the house.
 
 === de-dative-verbs
 level: A2
@@ -309,11 +309,11 @@ With gefallen, schmecken, fehlen and wehtun the person who feels it is dative an
 --- de
 Verben mit Dativobjekt: helfen, danken, antworten, gratulieren, glauben, folgen, gehören, gefallen, schmecken, passen, fehlen, wehtun, leidtun. Bei gefallen, schmecken, fehlen ist die Person im Dativ.
 --- examples
-Kann ich Ihnen helfen? | می‌توانم کمکتان کنم؟ | Can I help you?
-Das Buch gehört meinem Bruder. | کتاب مال برادرم است. | The book belongs to my brother.
-Die Suppe schmeckt mir sehr gut. | سوپ خیلی به من مزه می‌دهد. | I really like the soup.
-Ich danke dir für deine Hilfe. | از کمکت ممنونم. | Thank you for your help.
-Meine Familie fehlt mir. | دلم برای خانواده‌ام تنگ شده. | I miss my family.
+Kann ich *Ihnen* *helfen*? | می‌توانم کمکتان کنم؟ | Can I help you?
+Das Buch *gehört* *meinem Bruder*. | کتاب مال برادرم است. | The book belongs to my brother.
+Die Suppe *schmeckt* *mir* sehr gut. | سوپ خیلی به من مزه می‌دهد. | I really like the soup.
+Ich *danke* *dir* für deine Hilfe. | از کمکت ممنونم. | Thank you for your help.
+Meine Familie *fehlt* *mir*. | دلم برای خانواده‌ام تنگ شده. | I miss my family.
 
 === de-reflexive-verbs
 level: A2
@@ -352,11 +352,11 @@ wir | uns | uns
 ihr | euch | euch
 sie / Sie | sich | sich
 --- examples
-Ich freue mich auf das Wochenende. | منتظر آخر هفته‌ام (با خوشحالی). | I'm looking forward to the weekend.
-Beeil dich, der Bus kommt! | عجله کن، اتوبوس دارد می‌آید! | Hurry up, the bus is coming!
-Erinnerst du dich an ihn? | او را یادت می‌آید؟ | Do you remember him?
-Ich putze mir die Zähne. | مسواک می‌زنم. | I'm brushing my teeth.
-Wir treffen uns um acht. | ساعت هشت همدیگر را می‌بینیم. | We're meeting at eight.
+Ich *freue mich* auf das Wochenende. | منتظر آخر هفته‌ام (با خوشحالی). | I'm looking forward to the weekend.
+*Beeil dich*, der Bus kommt! | عجله کن، اتوبوس دارد می‌آید! | Hurry up, the bus is coming!
+*Erinnerst* du *dich* an ihn? | او را یادت می‌آید؟ | Do you remember him?
+Ich *putze mir* die Zähne. | مسواک می‌زنم. | I'm brushing my teeth.
+Wir *treffen uns* um acht. | ساعت هشت همدیگر را می‌بینیم. | We're meeting at eight.
 
 === de-insep-verbs
 level: A2
@@ -387,11 +387,11 @@ A few prefixes (über, unter, um, durch, wieder) can be separable or inseparable
 --- de
 Untrennbare Präfixe: be-, emp-, ent-, er-, ge-, miss-, ver-, zer-. Sie sind unbetont, werden nie abgetrennt und das Partizip II hat kein ge-: besucht, verstanden.
 --- examples
-Ich besuche morgen meine Oma. | فردا به مادربزرگم سر می‌زنم. | I'm visiting my grandma tomorrow.
-Verstehen Sie mich? | حرفم را می‌فهمید؟ | Do you understand me?
-Ich habe meinen Schlüssel vergessen. | کلیدم را جا گذاشتم. | I forgot my key.
-Kannst du mir das erklären? | می‌توانی این را برایم توضیح بدهی؟ | Can you explain that to me?
-Ich habe eine E-Mail bekommen. | یک ایمیل گرفتم. | I received an email.
+Ich *besuche* morgen meine Oma. | فردا به مادربزرگم سر می‌زنم. | I'm visiting my grandma tomorrow.
+*Verstehen* Sie mich? | حرفم را می‌فهمید؟ | Do you understand me?
+Ich habe meinen Schlüssel *vergessen*. | کلیدم را جا گذاشتم. | I forgot my key.
+Kannst du mir das *erklären*? | می‌توانی این را برایم توضیح بدهی؟ | Can you explain that to me?
+Ich habe eine E-Mail *bekommen*. | یک ایمیل گرفتم. | I received an email.
 
 === de-conjunctions
 level: A2
@@ -421,11 +421,11 @@ Put a comma before aber, denn and sondern.
 --- de
 und, oder, aber, denn, sondern verbinden Hauptsätze; sie stehen auf Position 0, danach normale Wortstellung. sondern nur nach Negation. Komma vor aber, denn, sondern.
 --- examples
-Ich trinke Tee und meine Frau trinkt Kaffee. | من چای می‌خورم و همسرم قهوه. | I drink tea and my wife drinks coffee.
-Das Hotel ist schön, aber teuer. | هتل قشنگ است، ولی گران. | The hotel is nice but expensive.
-Ich komme nicht mit, denn ich habe keine Zeit. | با شما نمی‌آیم، چون وقت ندارم. | I'm not coming, because I don't have time.
-Er wohnt nicht in München, sondern in Köln. | او نه در مونیخ، بلکه در کلن زندگی می‌کند. | He doesn't live in Munich but in Cologne.
-Möchtest du Tee oder Kaffee? | چای می‌خواهی یا قهوه؟ | Would you like tea or coffee?
+Ich trinke Tee *und* meine Frau trinkt Kaffee. | من چای می‌خورم و همسرم قهوه. | I drink tea and my wife drinks coffee.
+Das Hotel ist schön, *aber* teuer. | هتل قشنگ است، ولی گران. | The hotel is nice but expensive.
+Ich komme nicht mit, *denn* ich habe keine Zeit. | با شما نمی‌آیم، چون وقت ندارم. | I'm not coming, because I don't have time.
+Er wohnt nicht in München, *sondern* in Köln. | او نه در مونیخ، بلکه در کلن زندگی می‌کند. | He doesn't live in Munich but in Cologne.
+Möchtest du Tee *oder* Kaffee? | چای می‌خواهی یا قهوه؟ | Would you like tea or coffee?
 
 === de-weil-dass
 level: A2
@@ -456,17 +456,17 @@ If the subordinate clause comes first, it counts as position 1, so the main verb
 In Nebensätzen (weil, dass, wenn, obwohl, ob …) steht das konjugierte Verb am Ende. Steht der Nebensatz vorne, beginnt der Hauptsatz mit dem Verb: Wenn ich Zeit habe, komme ich.
 --- table
 Hauptsatz | Nebensatz
-Ich bin müde. | …, weil ich müde bin.
-Er kommt morgen. | …, dass er morgen kommt.
-Ich muss arbeiten. | …, weil ich arbeiten muss.
-Sie hat angerufen. | …, dass sie angerufen hat.
-Ich sehe fern. | …, wenn ich fernsehe.
+Ich *bin* müde. | …, *weil* ich müde *bin*.
+Er *kommt* morgen. | …, *dass* er morgen *kommt*.
+Ich *muss* arbeiten. | …, *weil* ich arbeiten *muss*.
+Sie *hat* angerufen. | …, *dass* sie angerufen *hat*.
+Ich *sehe* fern. | …, *wenn* ich *fernsehe*.
 --- examples
-Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte. | آلمانی یاد می‌گیرم چون می‌خواهم در آلمان کار کنم. | I'm learning German because I want to work in Germany.
-Ich glaube, dass er recht hat. | فکر می‌کنم حق با اوست. | I think he's right.
-Wenn das Wetter gut ist, gehen wir schwimmen. | اگر هوا خوب باشد، شنا می‌رویم. | If the weather is good, we'll go swimming.
-Sie kommt nicht, obwohl sie Zeit hat. | نمی‌آید، با اینکه وقت دارد. | She isn't coming although she has time.
-Er sagt, dass er heute nicht kommen kann. | می‌گوید امروز نمی‌تواند بیاید. | He says he can't come today.
+Ich lerne Deutsch, *weil* ich in Deutschland arbeiten *möchte*. | آلمانی یاد می‌گیرم چون می‌خواهم در آلمان کار کنم. | I'm learning German because I want to work in Germany.
+Ich glaube, *dass* er recht *hat*. | فکر می‌کنم حق با اوست. | I think he's right.
+*Wenn* das Wetter gut *ist*, gehen wir schwimmen. | اگر هوا خوب باشد، شنا می‌رویم. | If the weather is good, we'll go swimming.
+Sie kommt nicht, *obwohl* sie Zeit *hat*. | نمی‌آید، با اینکه وقت دارد. | She isn't coming although she has time.
+Er sagt, *dass* er heute nicht kommen *kann*. | می‌گوید امروز نمی‌تواند بیاید. | He says he can't come today.
 
 === de-comparison
 level: A2
@@ -508,11 +508,11 @@ viel | mehr | am meisten
 gern | lieber | am liebsten
 hoch | höher | am höchsten
 --- examples
-Berlin ist größer als München. | برلین از مونیخ بزرگ‌تر است. | Berlin is bigger than Munich.
-Mein Bruder ist so groß wie ich. | برادرم هم‌قد من است. | My brother is as tall as me.
-Ich trinke lieber Tee als Kaffee. | چای را به قهوه ترجیح می‌دهم. | I prefer tea to coffee.
-Im Winter ist es hier am kältesten. | اینجا زمستان از همه سردتر است. | It's coldest here in winter.
-Das ist das beste Restaurant der Stadt. | این بهترین رستوران شهر است. | This is the best restaurant in town.
+Berlin ist *größer als* München. | برلین از مونیخ بزرگ‌تر است. | Berlin is bigger than Munich.
+Mein Bruder ist *so groß wie* ich. | برادرم هم‌قد من است. | My brother is as tall as me.
+Ich trinke *lieber* Tee *als* Kaffee. | چای را به قهوه ترجیح می‌دهم. | I prefer tea to coffee.
+Im Winter ist es hier *am kältesten*. | اینجا زمستان از همه سردتر است. | It's coldest here in winter.
+Das ist das *beste* Restaurant der Stadt. | این بهترین رستوران شهر است. | This is the best restaurant in town.
 
 === de-adjective-endings
 level: A2
@@ -554,11 +554,11 @@ Nominativ | ein guter Wein | eine gute Milch | ein gutes Brot | keine guten Äpf
 Akkusativ | einen guten Wein | eine gute Milch | ein gutes Brot | keine guten Äpfel
 Dativ | einem guten Wein | einer guten Milch | einem guten Brot | keinen guten Äpfeln
 --- examples
-Der neue Kollege ist sehr nett. | همکار جدید خیلی مهربان است. | The new colleague is very nice.
-Ich habe einen neuen Computer. | یک کامپیوتر جدید دارم. | I have a new computer.
-Sie wohnt in einem kleinen Dorf. | او در یک روستای کوچک زندگی می‌کند. | She lives in a small village.
-Ich trinke gern kaltes Wasser. | آب سرد را دوست دارم. | I like drinking cold water.
-Das ist ein schönes Geschenk. | این هدیه‌ی قشنگی است. | That's a lovely present.
+Der *neue* Kollege ist sehr nett. | همکار جدید خیلی مهربان است. | The new colleague is very nice.
+Ich habe einen *neuen* Computer. | یک کامپیوتر جدید دارم. | I have a new computer.
+Sie wohnt in einem *kleinen* Dorf. | او در یک روستای کوچک زندگی می‌کند. | She lives in a small village.
+Ich trinke gern *kaltes* Wasser. | آب سرد را دوست دارم. | I like drinking cold water.
+Das ist ein *schönes* Geschenk. | این هدیه‌ی قشنگی است. | That's a lovely present.
 
 === de-konjunktiv-polite
 level: A2
@@ -592,11 +592,11 @@ As with modals, the main verb goes to the end as an infinitive.
 --- de
 Höflich bittet man mit dem Konjunktiv II: Könnten Sie …? Würden Sie …? Ich hätte gern … Es wäre nett, wenn …
 --- examples
-Könnten Sie das bitte wiederholen? | ممکن است لطفاً دوباره بگویید؟ | Could you repeat that, please?
-Ich hätte gern einen Kaffee. | یک قهوه می‌خواستم. | I'd like a coffee.
-Würdest du mir kurz helfen? | یک لحظه کمکم می‌کنی؟ | Would you help me for a moment?
-Könnte ich bitte die Rechnung haben? | می‌شود لطفاً صورتحساب را بیاورید؟ | Could I have the bill, please?
-Es wäre schön, wenn du kommen würdest. | خوب می‌شد اگر می‌آمدی. | It would be nice if you came.
+*Könnten* Sie das bitte wiederholen? | ممکن است لطفاً دوباره بگویید؟ | Could you repeat that, please?
+Ich *hätte gern* einen Kaffee. | یک قهوه می‌خواستم. | I'd like a coffee.
+*Würdest* du mir kurz *helfen*? | یک لحظه کمکم می‌کنی؟ | Would you help me for a moment?
+*Könnte* ich bitte die Rechnung haben? | می‌شود لطفاً صورتحساب را بیاورید؟ | Could I have the bill, please?
+Es *wäre* schön, wenn du kommen *würdest*. | خوب می‌شد اگر می‌آمدی. | It would be nice if you came.
 
 === de-future
 level: A2
@@ -640,11 +640,11 @@ wir | werden
 ihr | werdet
 sie / Sie | werden
 --- examples
-Ich werde dich nie vergessen. | هرگز فراموشت نخواهم کرد. | I will never forget you.
-Morgen wird es regnen. | فردا باران خواهد آمد. | It will rain tomorrow.
-Nächstes Jahr fliegen wir nach Kanada. | سال بعد به کانادا پرواز می‌کنیم. | Next year we're flying to Canada.
-Sie wird wohl noch im Büro sein. | احتمالاً هنوز در دفتر است. | She's probably still at the office.
-Mein Sohn will Pilot werden. | پسرم می‌خواهد خلبان شود. | My son wants to become a pilot.
+Ich *werde* dich nie *vergessen*. | هرگز فراموشت نخواهم کرد. | I will never forget you.
+Morgen *wird* es *regnen*. | فردا باران خواهد آمد. | It will rain tomorrow.
+*Nächstes Jahr* fliegen wir nach Kanada. | سال بعد به کانادا پرواز می‌کنیم. | Next year we're flying to Canada.
+Sie *wird* wohl noch im Büro *sein*. | احتمالاً هنوز در دفتر است. | She's probably still at the office.
+Mein Sohn will Pilot *werden*. | پسرم می‌خواهد خلبان شود. | My son wants to become a pilot.
 
 === de-word-order-tekamolo
 level: A2
@@ -669,8 +669,8 @@ English usually puts place before time, so learners often get this wrong. Also: 
 --- de
 Reihenfolge im Mittelfeld: temporal – kausal – modal – lokal. Pronomen stehen vor Nomen.
 --- examples
-Ich gehe heute mit meiner Schwester ins Kino. | امروز با خواهرم به سینما می‌روم. | I'm going to the cinema with my sister today.
-Er fährt jeden Tag mit dem Fahrrad zur Arbeit. | او هر روز با دوچرخه سر کار می‌رود. | He cycles to work every day.
-Wir sind gestern wegen des Regens zu Hause geblieben. | دیروز به خاطر باران خانه ماندیم. | We stayed home yesterday because of the rain.
-Sie lernt abends gern im Café. | او عصرها دوست دارد در کافه درس بخواند. | She likes studying in the café in the evening.
-Ich habe ihn letzte Woche zufällig in der Stadt getroffen. | هفته‌ی پیش تصادفی در شهر دیدمش. | I happened to meet him in town last week.
+Ich gehe *heute* *mit meiner Schwester* *ins Kino*. | امروز با خواهرم به سینما می‌روم. | I'm going to the cinema with my sister today.
+Er fährt *jeden Tag* *mit dem Fahrrad* *zur Arbeit*. | او هر روز با دوچرخه سر کار می‌رود. | He cycles to work every day.
+Wir sind *gestern* *wegen des Regens* *zu Hause* geblieben. | دیروز به خاطر باران خانه ماندیم. | We stayed home yesterday because of the rain.
+Sie lernt *abends* *gern* *im Café*. | او عصرها دوست دارد در کافه درس بخواند. | She likes studying in the café in the evening.
+Ich habe ihn *letzte Woche* *zufällig* *in der Stadt* getroffen. | هفته‌ی پیش تصادفی در شهر دیدمش. | I happened to meet him in town last week.
