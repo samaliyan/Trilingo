@@ -264,7 +264,9 @@ clear_field
 type_text "Schmetterling"
 wait_for "From German · detected" "" 20
 shot 03_german_word 1.5
+scroll_to "butterfly" "(?i)butterfly"   # 1.31: the word-kind chip row pushes it down
 expect "butterfly" "(?i)butterfly"
+scroll_top
 
 # 3b. Examples (Tatoeba) and conjugation (built in)
 back        # keyboard
@@ -863,7 +865,9 @@ type_text "x"            # the next step starts with clear_field
 # 4. Ambiguous word: auto vs forced German ("Gift" = poison in German)
 clear_field
 type_text "Gift"
-wait_for "ENGLISH|GERMAN" "^(ENGLISH|GERMAN)$" 20
+wait_for "PERSIAN|ENGLISH|GERMAN" "^(PERSIAN|ENGLISH|GERMAN)$" 20   # 1.31: the word-kind row pushes the other cards down
+scroll_to "ENGLISH|GERMAN" "^(ENGLISH|GERMAN)$"
+scroll_top
 shot 04_gift_auto 1.5
 adb shell input keyevent KEYCODE_BACK; sleep 0.8        # close the keyboard so the chips are visible
 tap "Translate from German"
