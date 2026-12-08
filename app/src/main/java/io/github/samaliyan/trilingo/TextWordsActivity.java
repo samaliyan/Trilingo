@@ -33,6 +33,11 @@ import java.util.Set;
  */
 public final class TextWordsActivity extends Activity {
     static final String EXTRA_TEXT = "text";
+    /**
+     * The longest text looked at (a long article): another app may share megabytes, and the words are found on
+     * the main thread, which must not stall (an ANR).
+     */
+    static final int MAX_TEXT = 20000;
     private static final String[] LEVELS = {"A1", "A2", "B1", "B2", "C1"};
 
     private Ui ui;
@@ -110,6 +115,7 @@ public final class TextWordsActivity extends Activity {
             CharSequence cs = getIntent().getCharSequenceExtra(Intent.EXTRA_TEXT);     // styled text too
             given = cs == null ? null : cs.toString();
         }
+        if (given != null && given.length() > MAX_TEXT) given = given.substring(0, MAX_TEXT);   // see MAX_TEXT
         if (given != null && saved == null) input.setText(given);
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (!isDestroyed() && !Text.clean(input.getText().toString()).isEmpty()) analyse(false);
@@ -136,6 +142,7 @@ public final class TextWordsActivity extends Activity {
 
     private void analyse(boolean user) {
         String text = input.getText().toString();
+        if (text.length() > MAX_TEXT) text = text.substring(0, MAX_TEXT);
         results.removeAllViews();
         chosen.clear();
         found = new ArrayList<>();

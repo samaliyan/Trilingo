@@ -44,6 +44,10 @@ final class FileStore {
     /** The file's text; when only the temporary file of an unfinished save is there, that one. Null: none. */
     static String read(File file) throws IOException {
         if (file == null) return null;
+        synchronized (PENDING) {
+            String waiting = PENDING.get(file.getPath());          // a save not yet written is the newest text
+            if (waiting != null) return waiting;
+        }
         File f = file.isFile() ? file : new File(file.getPath() + ".tmp");
         if (!f.isFile()) return null;
         return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
@@ -111,6 +115,50 @@ final class FileStore {
      * tell the user once ({@link #takeSaveFailure}) instead of the changes being lost without a word.
      */
     static boolean save(File file, String text) {
+        if (!background) return saveNow(file, text);
+        // in the app: written on one background thread, so a tap never waits for the disk (a write ends with
+        // fsync, which can take long on slow storage: an ANR on the main thread). Saves of one file coalesce:
+        // only the newest text is written, and always after the older ones (one thread, in order).
+        final String path = file.getPath();
+        synchronized (PENDING) {
+            boolean queued = PENDING.containsKey(path);
+            PENDING.put(path, text);
+            if (queued) return true;
+        }
+        WRITER.execute(() -> {
+            String t;
+            synchronized (PENDING) {
+                t = PENDING.remove(path);
+            }
+            if (t != null) saveNow(file, t);
+        });
+        return true;
+    }
+
+    /** True in the app (see {@link #save}); the tests write at once. */
+    private static volatile boolean background;
+    private static final java.util.Map<String, String> PENDING = new java.util.HashMap<>();
+    private static final java.util.concurrent.ExecutorService WRITER = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "filestore");
+        t.setDaemon(true);
+        return t;
+    });
+
+    /** Saves from now on are written in the background (called once by the app). */
+    static void writeInBackground() {
+        background = true;
+    }
+
+    /** Waits until every save handed over so far is on the disk (at most {@code ms}); for tests and backups. */
+    static void flush(long ms) {
+        try {
+            WRITER.submit(() -> { }).get(ms, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (Exception ignored) {
+            // the writes go on in the background
+        }
+    }
+
+    private static boolean saveNow(File file, String text) {
         boolean ok = write(file, text);
         if (ok) {
             FAILED.remove(file.getPath());

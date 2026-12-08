@@ -36,6 +36,10 @@ final class Store {
     }
 
     /** One History object for the whole process (the file is read once). */
+    static {
+        FileStore.writeInBackground();                  // the app's data files are never written on the main thread
+    }
+
     static synchronized History history(Context c) {
         if (history == null) history = new History(new File(c.getApplicationContext().getFilesDir(), "history.json"));
         return history;

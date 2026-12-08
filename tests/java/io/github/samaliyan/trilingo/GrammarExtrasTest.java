@@ -53,8 +53,26 @@ public final class GrammarExtrasTest {
         certificate();
         fileAndBackup();
         realLessons();
+        backgroundSaves();                          // last: from here on saves are written in the background
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
+    }
+
+    /** The app writes its files on a background thread (never the main thread): newest text wins, nothing lost. */
+    static void backgroundSaves() throws IOException {
+        java.io.File dir = java.nio.file.Files.createTempDirectory("fs").toFile();
+        java.io.File f = new java.io.File(dir, "grammar.json");
+        FileStore.writeInBackground();
+        for (int i = 0; i <= 200; i++) FileStore.save(f, "{\"n\":" + i + "}");
+        eq("{\"n\":200}", FileStore.read(f), "a save not yet written is read as the newest text");
+        FileStore.flush(5000);
+        ok(f.isFile(), "written in the background");
+        eq("{\"n\":200}", new String(java.nio.file.Files.readAllBytes(f.toPath()), java.nio.charset.StandardCharsets.UTF_8),
+                "the newest save is what ends up on the disk");
+        GrammarProgress p = new GrammarProgress(f);
+        p.recordMistake("de-x", "Ich ___ müde.", "bist", "bin", T0);
+        FileStore.flush(5000);
+        eq(1, new GrammarProgress(f).mistakes().size(), "a change saved in the background is there after a restart");
     }
 
     static GrammarProgress fresh(TimeZone tz) {

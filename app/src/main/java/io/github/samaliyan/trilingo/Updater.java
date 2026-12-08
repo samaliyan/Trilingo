@@ -404,7 +404,7 @@ final class Updater {
                     Updater u = current;
                     File apk = installing;
                     if (apk != null && (u == null || !u.alive() || !u.act.hasWindowFocus())) readyApk = apk;
-                    Intent confirm = confirmIntent(it);
+                    Intent confirm = trustedConfirm(app, confirmIntent(it));
                     if (confirm != null) {
                         confirm.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                         try {
@@ -426,6 +426,29 @@ final class Updater {
         };
         // Not exported on Android 13+; on older versions the random token above rejects foreign broadcasts.
         app.registerReceiver(receiver, new IntentFilter(ACTION), Context.RECEIVER_NOT_EXPORTED);
+    }
+
+    /**
+     * The installer's question, never with access to files and never opening an app that is not a system app
+     * (Android's package installer): an intent inside a broadcast is not started blindly (intent redirection).
+     */
+    @SuppressWarnings("deprecation")
+    static Intent trustedConfirm(Context c, Intent confirm) {
+        if (confirm == null) return null;
+        confirm.removeFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+                | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION | Intent.FLAG_GRANT_PREFIX_URI_PERMISSION);
+        try {
+            android.content.pm.PackageManager pm = c.getPackageManager();
+            android.content.pm.ResolveInfo ri = pm.resolveActivity(confirm, 0);
+            // not visible to this app (Android 11+ package visibility): the broadcast itself is already known
+            // to come from this app's install session (its random token), so it is started without file access
+            if (ri == null || ri.activityInfo == null) return confirm;
+            android.content.pm.ApplicationInfo ai = ri.activityInfo.applicationInfo;
+            if (ai == null || (ai.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) == 0) return null;
+            return confirm.setClassName(ri.activityInfo.packageName, ri.activityInfo.name);
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     @SuppressWarnings("deprecation")

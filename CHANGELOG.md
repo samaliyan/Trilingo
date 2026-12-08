@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.33 — 2026-12-08
+
+- **No freezes when saving**: saved words, history, the course and grammar progress are written to the disk on a background thread instead of the main one (each write waits for the storage, which on a slow phone can stall a tap). Saves of the same file coalesce; the Word card buttons wait until their answer is on the disk.
+- **Find new words**: a very long shared text is limited to its first 20,000 characters, so the words are found without the screen stalling.
+- **Safer Share → Scan text**: only pictures that another app shares (content://) are opened; a file:// address or this app's own files are refused.
+- **Safer update**: the installer's confirmation is opened without access to files, and only if it belongs to a system app.
+
 ## 1.32 — 2026-12-08
 
 - **Clearer path**: every lesson keeps its number in its circle, and the circle shows where you are: grey (not started), outlined (your next lesson), light green with a small tick (done), solid green with a tick and ★★★ (mastered: all or at least 90 % right), orange with a small clock and a "Review due" chip (time to review). A screen reader says it in words ("Lesson 7, done, 2 stars").

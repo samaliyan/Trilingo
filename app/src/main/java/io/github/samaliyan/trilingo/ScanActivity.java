@@ -94,7 +94,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         } catch (RuntimeException e) {
             tts = null;
         }
-        Uri shared = sharedImage(getIntent());
+        Uri shared = sharedImage(getIntent(), getPackageName());
         Uri before = null;
         if (saved != null) {
             // made anew (dark mode switched, or the app was closed by Android meanwhile): the same picture
@@ -127,14 +127,25 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
 
     /** A picture shared to "Scan text" (a screenshot, a photo from the gallery), or null. */
     @SuppressWarnings("deprecation")
-    private static Uri sharedImage(Intent it) {
+    private static Uri sharedImage(Intent it, String pkg) {
         if (it == null) return null;
+        Uri u = null;
         if (Intent.ACTION_SEND.equals(it.getAction())) {
             Object o = it.getParcelableExtra(Intent.EXTRA_STREAM);
-            if (o instanceof Uri) return (Uri) o;
+            if (o instanceof Uri) u = (Uri) o;
         }
-        if (Intent.ACTION_SEND.equals(it.getAction()) || Intent.ACTION_VIEW.equals(it.getAction())) return it.getData();
-        return null;
+        if (u == null && (Intent.ACTION_SEND.equals(it.getAction()) || Intent.ACTION_VIEW.equals(it.getAction()))) u = it.getData();
+        return foreignContent(u, pkg) ? u : null;
+    }
+
+    /**
+     * True for a content:// address of another app. This screen is open to every app (Share), so a file://
+     * address or one of this app's own provider could make it open the app's private files: refused.
+     */
+    static boolean foreignContent(Uri u, String pkg) {
+        return u != null && android.content.ContentResolver.SCHEME_CONTENT.equals(u.getScheme())
+                && u.getAuthority() != null && !u.getAuthority().equals(PhotoProvider.AUTHORITY)
+                && !u.getAuthority().startsWith(pkg + ".");
     }
 
     @Override protected void onDestroy() {
@@ -215,7 +226,8 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
                 return;
             }
         }
-        Uri uri = request == CAMERA ? Uri.fromFile(PhotoProvider.file(this)) : data != null ? data.getData() : null;
+        Uri uri = request == CAMERA ? Uri.fromFile(PhotoProvider.file(this))
+                : data != null && foreignContent(data.getData(), getPackageName()) ? data.getData() : null;
         if (uri != null) read(uri, 0);
     }
 
