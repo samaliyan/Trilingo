@@ -159,6 +159,14 @@
     <string name="picture_credit">Picture: %1$s (Wikimedia Commons)</string>
     <string name="topic_see_all">%1$s · see all %2$d</string>
     <string name="topic_count">%1$d words</string>
+    <string name="lesson_summary">Summary</string>
+    <string name="lesson_type_task">Type the missing part</string>
+    <string name="lesson_transform_task">Put into %1$s</string>
+    <string name="lesson_listen_task">Which sentence do you hear?</string>
+    <string name="lesson_listen_play">Play the sentence</string>
+    <string name="lesson_listen_no_voice">Which sentence means this?</string>
+    <string name="lesson_answer_field">Your answer</string>
+    <string name="lesson_your_answer">Your answer: %1$s</string>
     <string name="scan_open_word">Open the word</string>
     <string name="scan_open_word_desc">Open “%1$s” on the main screen, with all its meanings</string>
     <plurals name="exported_n">

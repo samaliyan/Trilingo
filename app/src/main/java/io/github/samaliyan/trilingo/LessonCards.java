@@ -7,12 +7,13 @@ import java.util.Random;
 
 /**
  * A grammar lesson as a row of short cards: the explanation (one or two paragraphs per card), questions in
- * between, the table, all examples (two or three per card) and a last card with the result. Nothing of the
- * lesson is left out: every paragraph, every table row and every example is on a card (see the tests).
+ * between, the table, all examples (two or three per card), the lesson in short (when it has a summary) and a
+ * last card with the result. Nothing of the lesson is left out: every paragraph, every table row and every
+ * example is on a card (see the tests).
  * Pure Java.
  */
 final class LessonCards {
-    static final int EXPLAIN = 0, TABLE = 1, EXAMPLES = 2, QUESTION = 3, DONE = 4;
+    static final int EXPLAIN = 0, TABLE = 1, EXAMPLES = 2, QUESTION = 3, DONE = 4, SUMMARY = 5;
     /** About how much explanation text fits on one card without scrolling (characters). */
     static final int BUDGET = 340;
     /** Examples on one card. */
@@ -63,12 +64,14 @@ final class LessonCards {
 
     /** How many question cards a lesson gets: 1 to 3, so that it has about {@link #MOST} cards. */
     static int questionCount(Grammar.Lesson l, Lang explain) {
-        return Math.max(1, Math.min(3, MOST - plan(l, explain, 0).size()));
+        int cards = plan(l, explain, 0).size() - (l.summary(explain).isEmpty() ? 0 : 1);   // the summary is extra
+        return Math.max(1, Math.min(3, MOST - cards));
     }
 
     /**
      * The cards of a lesson, with {@code questions} question cards: the explanation, the first question,
-     * the table, the examples with the other questions between them, and the last card.
+     * the table, the examples with the other questions between them, the summary (when the lesson has one,
+     * in any language) and the last card.
      */
     static List<Card> plan(Grammar.Lesson l, Lang explain, int questions) {
         List<Card> out = new ArrayList<>();
@@ -89,8 +92,15 @@ final class LessonCards {
             }
         }
         while (q < questions) out.add(question(q++));
+        if (!l.summary(explain).isEmpty()) out.add(new Card(SUMMARY, Collections.emptyList()));
         out.add(new Card(DONE, Collections.emptyList()));
         return out;
+    }
+
+    /** Where the summary card is in {@code cards}, or -1. */
+    static int summaryAt(List<Card> cards) {
+        for (int i = 0; cards != null && i < cards.size(); i++) if (cards.get(i).type == SUMMARY) return i;
+        return -1;
     }
 
     /** The cards of a review: the questions again, then the last card. */
@@ -154,6 +164,46 @@ final class LessonCards {
             if (natural[0] > cap) w[0] = Math.min(natural[0], Math.max(cap, Math.min(word[0], room * 60 / 100)));
         }
         return w;
+    }
+
+    // ------------------------------------------------------------------ wrong answers
+
+    /** A wrong answer to a lesson's question: the lesson, what was asked, what was given, what is right. */
+    static final class Mistake {
+        final String lessonId, question, given, correct;
+
+        Mistake(String lessonId, String question, String given, String correct) {
+            this.lessonId = lessonId;
+            this.question = question == null ? "" : question;
+            this.given = given == null ? "" : given;
+            this.correct = correct == null ? "" : correct;
+        }
+    }
+
+    /**
+     * Told about every wrong answer on a lesson's question cards and in lesson practice (to be set by whoever
+     * keeps the mistakes, e.g. GrammarProgress); null: nobody listens.
+     */
+    static volatile java.util.function.Consumer<Mistake> onMistake;
+
+    /**
+     * The mistake of answering {@code given} to {@code q}: the question as the learner saw it (the sentence
+     * of a listening question, the prompt otherwise) and the right answer (the right sentence for word order).
+     */
+    static Mistake mistakeOf(Exercises.Question q, String lessonId, String given) {
+        String asked = q.type == Exercises.Question.LISTEN ? q.sentence : q.prompt;
+        return new Mistake(q.lessonId != null ? q.lessonId : lessonId, asked, given, q.right());
+    }
+
+    /** Tells {@link #onMistake} (when set) about a wrong answer; a listener that fails does not stop the lesson. */
+    static void mistake(Exercises.Question q, String lessonId, String given) {
+        java.util.function.Consumer<Mistake> c = onMistake;
+        if (c == null || q == null) return;
+        try {
+            c.accept(mistakeOf(q, lessonId, given));
+        } catch (RuntimeException ignored) {
+            // the lesson goes on
+        }
     }
 
     // ------------------------------------------------------------------ the moving prefix (separable verbs)

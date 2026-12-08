@@ -131,10 +131,31 @@ public final class PracticeActivity extends Activity {
         num.setText(getString(R.string.question_n, n));
         b.addView(num);
         TextView p = ui.text(18, ui.text, Ui.MEDIUM);
-        p.setText(q.prompt);
+        boolean voice = Speech.canSpeak(lang());
+        if (q.audio()) {
+            // a sentence to hear (or, with no voice for the language, its meaning) and the written choices
+            p.setText(voice ? R.string.lesson_listen_task : R.string.lesson_listen_no_voice);
+        } else {
+            p.setText(q.prompt);
+        }
         p.setLineSpacing(0, 1.2f);
         GrammarViews.direction(p, Lang.EN);
         b.addView(p, Page.full(ui.dp(6), 0));
+        if (q.audio() && voice) {
+            TextView play = ui.pill(getString(R.string.lesson_listen_play), false);
+            play.setCompoundDrawablesRelativeWithIntrinsicBounds(Icons.of(Icons.Kind.SPEAK, ui.accent), null, null, null);
+            play.setCompoundDrawablePadding(ui.dp(8));
+            play.setPadding(ui.dp(16), 0, ui.dp(18), 0);
+            int[] plays = {0};
+            play.setOnClickListener(v -> Speech.speak(this, q.sentence, lang(), plays[0]++ == 0 ? 1f : 0.8f));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            lp.topMargin = ui.dp(10);
+            b.addView(play, lp);
+        } else if (q.audio()) {
+            TextView m = ui.text(16, ui.text, Ui.REGULAR);
+            GrammarViews.show(m, q.explain, Lang.FA);
+            b.addView(m, Page.full(ui.dp(6), 0));
+        }
         if (!q.hint.isEmpty()) {
             TextView h = ui.text(14, ui.sub, Ui.REGULAR);
             boolean persian = Text.hasPersian(q.hint);
@@ -145,6 +166,7 @@ public final class PracticeActivity extends Activity {
         result.setVisibility(View.GONE);
         result.setLineSpacing(0, 1.2f);
         if (q.type == Exercises.Question.ORDER) order(b, q, result);
+        else if (q.typed()) typing(b, q, result);
         else choice(b, q, result);
         // once answered: the result, with a speaker for the right answer
         View resultBox = ui.withSpeaker(result, Exercises.spoken(q), lang());
@@ -205,12 +227,63 @@ public final class PracticeActivity extends Activity {
                     o.setBackground(ui.outline(ui.surface, ui.danger, 14));
                     o.setTextColor(ui.danger);
                     Feel.wrong(o);
+                    LessonCards.mistake(q, getIntent().getStringExtra(EXTRA_LESSON), q.options.get(k));
                 } else {
                     Feel.right(o);
                 }
-                reveal(b, result, ok, ok ? "" : q.explain);
+                reveal(b, result, ok, ok ? "" : q.audio() ? q.right() + "  " + q.explain : q.explain);
             });
         }
+    }
+
+    /** Type the answer, then Check: any case, ae/oe/ue/ss for umlauts ({@link Exercises#accepts}). */
+    private void typing(LinearLayout b, Exercises.Question q, TextView result) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.EditText in = new android.widget.EditText(this);
+        in.setHint(R.string.lesson_answer_field);
+        in.setHintTextColor(ui.sub);
+        in.setTextColor(ui.text);
+        ui.textSize(in, 17);
+        // one logical line (Enter = Check, no autocorrect) that wraps on screen for a long sentence
+        in.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        in.setHorizontallyScrolling(false);
+        in.setMaxLines(4);
+        in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        in.setTextDirection(View.TEXT_DIRECTION_LTR);
+        in.setBackground(ui.outline(ui.bg, ui.line, 12));
+        in.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        in.setMinHeight(ui.dp(48));
+        in.setContentDescription(getString(R.string.lesson_answer_field));
+        row.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView check = ui.pill(getString(R.string.check), true);
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44));
+        cp.leftMargin = ui.dp(10);
+        row.addView(check, cp);
+        b.addView(row, Page.full(ui.dp(10), 0));
+        Runnable submit = () -> {
+            String given = in.getText().toString().trim();
+            if (given.isEmpty()) return;
+            boolean ok = Exercises.accepts(q, given);
+            in.setEnabled(false);
+            in.setTextColor(ok ? green() : ui.danger);
+            check.setVisibility(View.GONE);
+            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (im != null) im.hideSoftInputFromWindow(in.getWindowToken(), 0);
+            if (ok) Feel.right(in);
+            else {
+                Feel.wrong(in);
+                LessonCards.mistake(q, getIntent().getStringExtra(EXTRA_LESSON), given);
+            }
+            reveal(b, result, ok, ok ? "" : Exercises.spoken(q));
+        };
+        check.setOnClickListener(v -> submit.run());
+        in.setOnEditorActionListener((v, action, e) -> {
+            if (action != android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+                    && (e == null || e.getKeyCode() != android.view.KeyEvent.KEYCODE_ENTER || e.getAction() != android.view.KeyEvent.ACTION_DOWN)) return false;
+            submit.run();
+            return true;
+        });
     }
 
     /** Tap the words in order; tap a placed word to take it back. Checked when all words are placed. */
@@ -235,7 +308,10 @@ public final class PracticeActivity extends Activity {
                 boolean ok = String.join(" ", placed).equals(q.explain);
                 built.setTextColor(ok ? green() : ui.danger);
                 if (ok) Feel.right(built);
-                else Feel.wrong(built);
+                else {
+                    Feel.wrong(built);
+                    LessonCards.mistake(q, getIntent().getStringExtra(EXTRA_LESSON), String.join(" ", placed));
+                }
                 reveal(b, result, ok, ok ? "" : q.explain);
             }
         };

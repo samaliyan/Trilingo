@@ -175,6 +175,8 @@ public final class LessonActivity extends Activity {
         out.putString("answers", new String(answers));
         out.putBoolean("finished", finished);
         out.putLong("seed", seed);
+        out.putStringArray("typed", typed);
+        out.putIntegerArrayList("played", new ArrayList<>(played));
     }
 
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
@@ -281,12 +283,17 @@ public final class LessonActivity extends Activity {
         }
         answers = new char[questions.size()];
         Arrays.fill(answers, '-');
+        typed = new String[questions.size()];
         cards = review ? LessonCards.review(questions.size()) : LessonCards.plan(lesson, store.explainLang(), questions.size());
         if (saved != null) {
             pos = saved.getInt("pos", 0);
             finished = saved.getBoolean("finished", false);
             String a = saved.getString("answers", "");
             if (a.length() == answers.length && saved.getLong("seed", 0) == seed) answers = a.toCharArray();
+            String[] t = saved.getStringArray("typed");
+            if (t != null && t.length == typed.length && saved.getLong("seed", 0) == seed) typed = t;
+            ArrayList<Integer> heard = saved.getIntegerArrayList("played");
+            if (heard != null) played.addAll(heard);
         } else if (resume) {
             pos = s.pos;                                   // go on where the lesson was left, with its questions
             if (s.answers.length() == answers.length) answers = s.answers.toCharArray();
@@ -321,6 +328,11 @@ public final class LessonActivity extends Activity {
 
     private void render(int dir) {
         stopMoving();
+        View focused = getCurrentFocus();               // a typed answer's keyboard does not stay over the next card
+        if (focused != null) {
+            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (im != null) im.hideSoftInputFromWindow(focused.getWindowToken(), 0);
+        }
         LessonCards.Card card = cards.get(pos);
         boolean last = card.type == LessonCards.DONE;
         if (last && !finished) {
@@ -351,6 +363,10 @@ public final class LessonActivity extends Activity {
                 for (int i : card.items) box.addView(example(lesson.examples.get(i), i, ex, true), Page.full(ui.dp(12), 0));
                 break;
             case LessonCards.QUESTION: questionCard(box, card.items.get(0)); break;
+            case LessonCards.SUMMARY:
+                box.addView(label(getString(R.string.lesson_summary)));
+                box.addView(summary(ex, true), Page.full(ui.dp(10), 0));
+                break;
             default: doneCard(box, ex); break;
         }
         host.removeAllViews();
@@ -837,18 +853,41 @@ public final class LessonActivity extends Activity {
         if (qi >= questions.size()) return;
         Exercises.Question q = questions.get(qi);
         boolean translation = translationQs.contains(qi);
+        boolean voice = canSpeak && Speech.has(lesson.lang);
+        if (q.typed() || q.audio()) {
+            // what to do: "Type the missing part", "Put into Perfekt", "Which sentence do you hear?"
+            TextView task = ui.text(15, ui.sub, Ui.MEDIUM);
+            task.setText(q.type == Exercises.Question.TRANSFORM ? getString(R.string.lesson_transform_task, q.target)
+                    : q.type == Exercises.Question.TYPE ? getString(R.string.lesson_type_task)
+                    : getString(voice ? R.string.lesson_listen_task : R.string.lesson_listen_no_voice));
+            GrammarViews.direction(task, Lang.EN);
+            box.addView(task, Page.full(ui.dp(12), 0));
+        }
         TextView p = ui.text(19, ui.text, Ui.MEDIUM);
-        p.setText(translation ? getString(R.string.lesson_translation_task) : q.prompt);
         p.setLineSpacing(0, 1.25f);
-        GrammarViews.direction(p, Lang.EN);
-        box.addView(p, Page.full(ui.dp(12), 0));
-        if (translation) {
+        if (q.audio() && voice) {
+            box.addView(listenButton(q, qi), Page.full(ui.dp(14), ui.dp(4)));
+        } else if (q.audio()) {
+            // no voice for the language: the sentence's meaning instead, pick the sentence
+            GrammarViews.show(p, q.explain, Lang.FA);
+            box.addView(p, Page.full(ui.dp(8), 0));
+        } else if (q.type == Exercises.Question.TRANSFORM) {
+            p.setText(highlighted(q.sentence, Grammar.highlights(lesson, q.sentence), false));
+            GrammarViews.direction(p, lesson.lang);
+            box.addView(say(p, q.sentence, lesson.lang), Page.full(ui.dp(8), 0));
+        } else {
+            p.setText(translation ? getString(R.string.lesson_translation_task) : q.prompt);
+            GrammarViews.direction(p, Lang.EN);
+            box.addView(p, Page.full(ui.dp(q.typed() ? 8 : 12), 0));
+        }
+        boolean more = !q.audio() && q.type != Exercises.Question.TRANSFORM;      // those show nothing more before the answer
+        if (more && translation) {
             TextView s = ui.text(19, ui.text, Ui.MEDIUM);
             s.setText(highlighted(q.prompt, Grammar.highlights(lesson, q.prompt), false));
             s.setLineSpacing(0, 1.2f);
             GrammarViews.direction(s, lesson.lang);
             box.addView(say(s, q.prompt, lesson.lang), Page.full(ui.dp(10), 0));
-        } else if (!q.hint.isEmpty()) {
+        } else if (more && !q.hint.isEmpty()) {
             TextView h = ui.text(15, ui.sub, Ui.REGULAR);
             GrammarViews.show(h, q.hint, Text.hasPersian(q.hint) ? Lang.FA : Lang.EN);
             h.setLineSpacing(0, 1.3f);
@@ -858,17 +897,159 @@ public final class LessonActivity extends Activity {
         feedback.setOrientation(LinearLayout.VERTICAL);
         feedback.setVisibility(View.GONE);
         if (q.type == Exercises.Question.ORDER) order(box, q, qi, feedback);
+        else if (q.typed()) typing(box, q, qi, feedback);
+        else if (q.type == Exercises.Question.ARTICLE) articles(box, q, qi, feedback);
         else choice(box, q, qi, translation, feedback);
         box.addView(feedback, Page.full(ui.dp(18), 0));
         if (answers[qi] != '-') showFeedback(feedback, q, translation, answers[qi] == '1');
     }
 
-    private void answered(int qi, boolean ok, LinearLayout feedback, Exercises.Question q, boolean translation, View where) {
+    private void answered(int qi, boolean ok, LinearLayout feedback, Exercises.Question q, boolean translation, View where, String given) {
         answers[qi] = ok ? '1' : '0';
+        if (qi < typed.length) typed[qi] = given;
         if (!review && !finished) progress.at(lesson.id, pos, cards.size(), new String(answers), seed);
         if (ok) Feel.right(where);
-        else Feel.wrong(where);
+        else {
+            Feel.wrong(where);
+            LessonCards.mistake(q, lesson.id, given);
+        }
         showFeedback(feedback, q, translation, ok);
+    }
+
+    /** What was typed or tapped for each question (shown under a wrong typed answer). */
+    private String[] typed = new String[0];
+    /** Listening questions already played once (each plays by itself only the first time it is shown). */
+    private final Set<Integer> played = new HashSet<>();
+
+    /**
+     * The big speaker of a listening question: plays the sentence once when the card is first shown, and again
+     * (a little slower) on every tap.
+     */
+    private View listenButton(Exercises.Question q, int qi) {
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.CENTER_HORIZONTAL);
+        ImageButton b = ui.iconButton(Icons.Kind.SPEAK, ui.onAccent, getString(R.string.lesson_listen_play));
+        b.setBackground(ui.ripple(ui.round(ui.accent, 44), 44));
+        int pad = ui.dp(22);
+        b.setPadding(pad, pad, pad, pad);
+        int[] plays = {0};
+        View.OnClickListener play = v -> Speech.speak(this, q.sentence, lesson.lang, plays[0]++ == 0 ? 1f : 0.8f);
+        b.setOnClickListener(play);
+        col.addView(b, new LinearLayout.LayoutParams(ui.dp(88), ui.dp(88)));
+        TextView again = ui.text(14, ui.accent, Ui.MEDIUM);
+        again.setText(R.string.lesson_listen_play);
+        again.setGravity(Gravity.CENTER);
+        again.setMinHeight(ui.dp(40));
+        again.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
+        again.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);    // the button says it
+        again.setOnClickListener(play);
+        col.addView(again, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (answers[qi] == '-' && played.add(qi)) {
+            int at = pos;
+            b.postDelayed(() -> {
+                if (!isDestroyed() && pos == at && b.isShown() && plays[0] == 0) play.onClick(b);
+            }, 450);
+        }
+        return col;
+    }
+
+    /** Type the answer, then Check (or the keyboard's Done): any case, ae/oe/ue/ss for umlauts ({@link Exercises#accepts}). */
+    private void typing(LinearLayout box, Exercises.Question q, int qi, LinearLayout feedback) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.EditText in = new android.widget.EditText(this);
+        in.setHint(R.string.lesson_answer_field);
+        in.setHintTextColor(ui.sub);
+        in.setTextColor(ui.text);
+        ui.textSize(in, 18);
+        // one logical line (Enter = Check, no autocorrect) that wraps on screen for a long sentence
+        in.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        in.setHorizontallyScrolling(false);
+        in.setMaxLines(4);
+        in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        in.setTextDirection(View.TEXT_DIRECTION_LTR);
+        in.setBackground(ui.outline(ui.bg, ui.line, 14));
+        in.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        in.setMinHeight(ui.dp(52));
+        in.setContentDescription(getString(R.string.lesson_answer_field));
+        row.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView check = ui.pill(getString(R.string.check), true);
+        check.setMinWidth(ui.dp(72));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        cp.leftMargin = ui.dp(10);
+        row.addView(check, cp);
+        box.addView(row, Page.full(ui.dp(16), 0));
+        noSwipeViews.add(in);                          // selecting text does not turn the card
+        if (answers[qi] != '-') {                      // answered before: as it was
+            in.setText(qi < typed.length && typed[qi] != null ? typed[qi] : "");
+            in.setEnabled(false);
+            in.setTextColor(answers[qi] == '1' ? GrammarViews.green(ui) : ui.danger);
+            check.setVisibility(View.GONE);
+            return;
+        }
+        Runnable submit = () -> {
+            String given = in.getText().toString();
+            if (given.trim().isEmpty()) {
+                in.requestFocus();
+                return;
+            }
+            boolean ok = Exercises.accepts(q, given);
+            in.setEnabled(false);
+            in.setTextColor(ok ? GrammarViews.green(ui) : ui.danger);
+            in.setBackground(ui.outline(ui.bg, ok ? GrammarViews.green(ui) : ui.danger, 14));
+            check.setVisibility(View.GONE);
+            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (im != null) im.hideSoftInputFromWindow(in.getWindowToken(), 0);
+            answered(qi, ok, feedback, q, false, in, given.trim());
+        };
+        check.setOnClickListener(v -> submit.run());
+        in.setOnEditorActionListener((v, action, e) -> {
+            if (action != android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+                    && (e == null || e.getKeyCode() != android.view.KeyEvent.KEYCODE_ENTER || e.getAction() != android.view.KeyEvent.ACTION_DOWN)) return false;
+            submit.run();
+            return true;
+        });
+    }
+
+    /** der / die / das as three big chips in a row. */
+    private void articles(LinearLayout box, Exercises.Question q, int qi, LinearLayout feedback) {
+        LinearLayout row = new LinearLayout(this);
+        boolean done = answers[qi] != '-';
+        int green = GrammarViews.green(ui);
+        List<TextView> chips = new ArrayList<>();
+        for (int i = 0; i < q.options.size(); i++) {
+            final int k = i;
+            TextView c = ui.text(18, ui.text, Ui.MEDIUM);
+            c.setText(q.options.get(i));
+            c.setGravity(Gravity.CENTER);
+            c.setMinHeight(ui.dp(56));
+            c.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 16), 16));
+            c.setClickable(!done);
+            c.setFocusable(!done);
+            if (!done) c.setContentDescription(getString(R.string.lesson_option_desc, q.options.get(i)));
+            if (done && i == q.answer) {
+                c.setBackground(ui.outline(ui.surface, green, 16));
+                c.setTextColor(green);
+            }
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(56), 1);
+            if (i > 0) lp.leftMargin = ui.dp(10);
+            row.addView(c, lp);
+            chips.add(c);
+            if (done) continue;
+            c.setOnClickListener(v -> {
+                for (TextView x : chips) x.setClickable(false);
+                boolean ok = k == q.answer;
+                chips.get(q.answer).setBackground(ui.outline(ui.surface, green, 16));
+                chips.get(q.answer).setTextColor(green);
+                if (!ok) {
+                    c.setBackground(ui.outline(ui.surface, ui.danger, 16));
+                    c.setTextColor(ui.danger);
+                }
+                answered(qi, ok, feedback, q, false, c, q.options.get(k));
+            });
+        }
+        box.addView(row, Page.full(ui.dp(16), 0));
     }
 
     /** "Richtig!" with the right form, its key part highlighted (or "Not quite." and the right form). */
@@ -901,6 +1082,18 @@ public final class LessonActivity extends Activity {
             }
             s.setLineSpacing(0, 1.25f);
             f.addView(translation ? s : say(s, form, lesson.lang), Page.full(ui.dp(6), 0));
+        }
+        int qi = questions.indexOf(q);
+        if (!ok && q.typed() && qi >= 0 && qi < typed.length && typed[qi] != null && !typed[qi].isEmpty()) {
+            TextView y = ui.text(14, ui.sub, Ui.REGULAR);        // what was typed, under the right form
+            y.setText(getString(R.string.lesson_your_answer, typed[qi]));
+            GrammarViews.direction(y, Lang.EN);
+            f.addView(y, Page.full(ui.dp(6), 0));
+        }
+        if (q.audio() && !q.explain.isEmpty()) {
+            TextView m = ui.text(15, ui.sub, Ui.REGULAR);        // what the heard sentence means
+            GrammarViews.show(m, q.explain, Lang.FA);
+            f.addView(m, Page.full(ui.dp(6), 0));
         }
         f.setVisibility(View.VISIBLE);
     }
@@ -941,7 +1134,7 @@ public final class LessonActivity extends Activity {
                     o.setBackground(ui.outline(ui.surface, ui.danger, 14));
                     o.setTextColor(ui.danger);
                 }
-                answered(qi, ok, feedback, q, translation, o);
+                answered(qi, ok, feedback, q, translation, o, q.options.get(k));
             });
         }
     }
@@ -973,7 +1166,7 @@ public final class LessonActivity extends Activity {
                 built.setClickable(false);
                 boolean ok = String.join(" ", placed).equals(q.explain);
                 built.setTextColor(ok ? GrammarViews.green(ui) : ui.danger);
-                answered(qi, ok, feedback, q, false, built);
+                answered(qi, ok, feedback, q, false, built, String.join(" ", placed));
             }
         };
         for (String w : q.options) {
@@ -1006,6 +1199,43 @@ public final class LessonActivity extends Activity {
             }
             refresh[0].run();
         });
+    }
+
+    // ------------------------------------------------------------------ the lesson in short
+
+    /** The language the summary is shown in: the explanation language, else English, else Persian. */
+    private Lang summaryLang(Lang ex) {
+        for (Lang l : new Lang[]{ex, Lang.EN, Lang.FA}) {
+            List<String> s = lesson.summary.get(l);
+            if (s != null && !s.isEmpty()) return l;
+        }
+        return ex;
+    }
+
+    /**
+     * The lesson in short: "In short" (or its Persian / German title), the summary lines (Persian right-to-left
+     * with its German and English words kept intact) and the first three rows of the table.
+     */
+    private View summary(Lang ex, boolean inCard) {
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        Lang sl = summaryLang(ex);
+        TextView title = ui.text(21, ui.text, Ui.MEDIUM);
+        GrammarViews.show(title, Grammar.summaryTitle(sl), sl);
+        col.addView(title, Page.full());
+        boolean first = true;
+        for (String line : lesson.summary(sl)) {
+            TextView t = ui.text(16, ui.text, Ui.REGULAR);
+            GrammarViews.show(t, line, sl);
+            t.setLineSpacing(0, sl == Lang.FA ? 1.45f : 1.3f);
+            t.setTextIsSelectable(true);
+            if (sl == Lang.FA) t.setPadding(0, 0, ui.dp(6), 0);
+            else t.setPadding(ui.dp(6), 0, 0, 0);
+            col.addView(t, Page.full(ui.dp(first ? 12 : 8), 0));
+            first = false;
+        }
+        if (!lesson.table.isEmpty()) col.addView(table(inCard, 4), Page.full(ui.dp(14), 0));
+        return col;
     }
 
     // ------------------------------------------------------------------ the last card
@@ -1069,6 +1299,16 @@ public final class LessonActivity extends Activity {
             View row = GrammarViews.row(this, ui, r, ex, r.lang != lesson.lang, Ui.once(v -> GrammarViews.open(this, r)));
             row.setBackground(ui.ripple(ui.round(ui.bg, 16), 16));
             box.addView(row);
+        }
+        // the lesson in short, again
+        if (!review && LessonCards.summaryAt(cards) >= 0) {
+            TextView again = ui.pill(getString(R.string.lesson_summary), false);
+            again.setOnClickListener(v -> {
+                int at = LessonCards.summaryAt(cards);
+                if (at >= 0) go(at, -1);
+            });
+            box.addView(again, Page.full(ui.dp(14), 0));
+            again.getLayoutParams().height = ui.dp(44);
         }
         // practice and the whole lesson
         LinearLayout more = new LinearLayout(this);
@@ -1148,6 +1388,15 @@ public final class LessonActivity extends Activity {
         StringBuilder all = new StringBuilder(lesson.title(ex));
         for (String p : lesson.body(ex)) all.append(".\n").append(p.startsWith("•") ? p.substring(1).trim() : p);
         content.addView(say(title, all.toString(), ex), tp);
+
+        // the lesson in short, first
+        if (!lesson.summary(ex).isEmpty()) {
+            LinearLayout sc = card();
+            sc.addView(summary(ex, false));
+            LinearLayout.LayoutParams sp = full();
+            sp.bottomMargin = ui.dp(14);
+            content.addView(sc, sp);
+        }
 
         // explanation
         LinearLayout card = card();
@@ -1230,8 +1479,13 @@ public final class LessonActivity extends Activity {
      * Header row tinted, rows separated by thin lines; "*key parts*" of the cells highlighted.
      */
     private View table(boolean inCard) {
+        return table(inCard, Integer.MAX_VALUE);
+    }
+
+    /** The table's first {@code most} rows (the header counts). */
+    private View table(boolean inCard, int most) {
         int cols = lesson.table.get(0).length;
-        int rows = lesson.table.size();
+        int rows = Math.min(most, lesson.table.size());
         TextView[][] cells = new TextView[rows][cols];
         int[] natural = new int[cols], word = new int[cols];
         for (int r = 0; r < rows; r++) {
