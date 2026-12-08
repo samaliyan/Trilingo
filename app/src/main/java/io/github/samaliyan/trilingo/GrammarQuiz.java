@@ -33,13 +33,7 @@ final class GrammarQuiz {
      * is the same question however its words were shuffled.
      */
     static String questionText(Exercises.Question q) {
-        String p = q.prompt;
-        if (q.type == Exercises.Question.ORDER) {
-            List<String> words = new ArrayList<>(q.options);
-            words.sort(String.CASE_INSENSITIVE_ORDER);
-            p = q.prompt + ": " + String.join(" / ", words);
-        }
-        return q.hint.isEmpty() ? p : p + "\n" + q.hint;
+        return q.text();
     }
 
     /** The right answer as text. */
@@ -116,7 +110,7 @@ final class GrammarQuiz {
         Runnable go = () -> {
             String given = field.getText().toString().trim();
             if (given.isEmpty()) return;
-            boolean ok = norm(given).equals(norm(correct));
+            boolean ok = Exercises.foldAnswer(given, false).equals(Exercises.foldAnswer(correct, false));
             field.setEnabled(false);
             check.setEnabled(false);
             check.setVisibility(View.GONE);
@@ -220,7 +214,7 @@ final class GrammarQuiz {
         open.setText(R.string.gq_open_lesson);
         open.setContentDescription(a.getString(R.string.gq_open_lesson_desc, lesson.title(explain)));
         open.setPadding(0, ui.dp(12), 0, ui.dp(4));
-        open.setMinHeight(ui.dp(40));
+        open.setMinHeight(ui.dp(48));
         open.setGravity(Gravity.CENTER_VERTICAL);
         open.setTag("lesson");
         open.setVisibility(always ? View.VISIBLE : View.GONE);

@@ -160,7 +160,7 @@ public final class PlacementActivity extends Activity {
         int n = test.answered() + 1;
         page.title.setText(getString(R.string.gx_placement_progress, n));
         TextView lv = ui.text(13, ui.accent, Ui.MEDIUM);
-        lv.setText(getString(R.string.gx_placement_level, test.level(), Grammar.levelName(test.level(), Lang.EN)));
+        lv.setText(getString(R.string.gx_placement_level, test.level(), Grammar.levelName(test.level(), explain)));
         c.addView(lv, Page.full(0, ui.dp(10)));
         TextView next = ui.pill(getString(R.string.gx_next), true);
         next.setVisibility(View.GONE);
@@ -193,7 +193,7 @@ public final class PlacementActivity extends Activity {
         big.setContentDescription(getString(R.string.gx_placement_your_level) + " " + level);
         c.addView(big, Page.full(ui.dp(4), 0));
         TextView name = ui.text(16, ui.text, Ui.REGULAR);
-        name.setText(Grammar.levelName(level, Lang.EN));
+        name.setText(Grammar.levelName(level, explain));
         name.setGravity(Gravity.CENTER);
         c.addView(name, Page.full(0, 0));
         TextView detail = ui.text(14, ui.sub, Ui.REGULAR);

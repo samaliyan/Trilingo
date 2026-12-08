@@ -314,6 +314,13 @@ final class GrammarProgress {
     }
 
     /** Days in a row with grammar that end on day {@code d}. */
+    /** The longest run of days in a row (counted from each run's last day only: linear, not quadratic). */
+    private int longestRun() {
+        int best = 0;
+        for (long d : days) if (!days.contains(d + 1)) best = Math.max(best, run(d));
+        return best;
+    }
+
     private int run(long d) {
         int n = 0;
         while (days.contains(d - n)) n++;
@@ -606,7 +613,7 @@ final class GrammarProgress {
         if (ds != null) for (Object o : ds) if (o instanceof Double) days.add(((Double) o).longValue());
         while (days.size() > KEEP_DAYS) days.pollFirst();
         bestStreak = Math.max(0, (int) Json.num(m, "bestStreak", 0));
-        for (long d : days) bestStreak = Math.max(bestStreak, run(d));
+        bestStreak = Math.max(bestStreak, longestRun());
         if (m.get("daily") instanceof Double) dailyDay = ((Double) m.get("daily")).longValue();
         List<Object> ms = Json.arr(m, "mistakes");
         if (ms != null) for (Object o : ms) {
@@ -669,7 +676,7 @@ final class GrammarProgress {
         days.addAll(other.days);
         while (days.size() > KEEP_DAYS) days.pollFirst();
         bestStreak = Math.max(bestStreak, other.bestStreak);
-        for (long d : days) bestStreak = Math.max(bestStreak, run(d));
+        bestStreak = Math.max(bestStreak, longestRun());
         dailyDay = Math.max(dailyDay, other.dailyDay);
         // the mistakes of both, one per question (the newer one), newest first
         for (Mistake x : other.mistakes) {

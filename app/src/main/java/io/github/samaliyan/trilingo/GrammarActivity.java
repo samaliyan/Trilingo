@@ -471,7 +471,8 @@ public final class GrammarActivity extends Activity {
         box.addView(bar(done, of, ui.line, GrammarViews.green(ui)), bp);
         String level = String.join(" / ", part);
         GrammarProgress.Certificate cert = p.certificate(level, store.grammarLang(), ls);
-        if (cert != null) {
+        // a level only marked as known (Find my level) earned no stars: no certificate for it
+        if (cert != null && cert.stars > 0) {
             LinearLayout done2 = new LinearLayout(this);
             done2.setGravity(Gravity.CENTER_VERTICAL);
             LinearLayout badge = new LinearLayout(this);
@@ -493,7 +494,7 @@ public final class GrammarActivity extends Activity {
             TextView cb = ui.pill(getString(R.string.gx_certificate), false);
             cb.setContentDescription(getString(R.string.gx_certificate_desc, level));
             cb.setOnClickListener(Ui.once(v -> certificate(cert)));
-            done2.addView(cb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
+            done2.addView(cb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
             box.addView(done2, Page.full(ui.dp(10), 0));
         }
         return box;

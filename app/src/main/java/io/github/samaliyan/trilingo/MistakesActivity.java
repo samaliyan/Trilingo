@@ -112,7 +112,7 @@ public final class MistakesActivity extends Activity {
             removed = null;
             list();
         });
-        bar.addView(undo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
+        bar.addView(undo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
         return bar;
     }
 
@@ -135,7 +135,7 @@ public final class MistakesActivity extends Activity {
         top.addView(lt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         ImageButton x = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.gx_mistake_remove));
         x.setOnClickListener(v -> remove(m));
-        top.addView(x, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
+        top.addView(x, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         box.addView(top, Page.full());
         TextView q = ui.text(16, ui.text, Ui.MEDIUM);
         q.setText(m.question);
@@ -181,15 +181,18 @@ public final class MistakesActivity extends Activity {
         ask();
     }
 
-    /** Answers to choose from: the right one, your answer, and up to two right answers of other mistakes. */
+    /** Answers to choose from: the right one, your answer, and (gap questions only) up to two right answers of other mistakes. */
     static List<String> options(GrammarProgress.Mistake m, List<GrammarProgress.Mistake> all, Random rnd) {
         List<String> out = new ArrayList<>();
         out.add(m.correct);
         if (!m.given.isEmpty() && !GrammarQuiz.norm(m.given).equals(GrammarQuiz.norm(m.correct))) out.add(m.given);
         List<GrammarProgress.Mistake> others = new ArrayList<>(all);
         Collections.shuffle(others, rnd);
+        // only a gap question takes other answers: for "which sentence is correct?" another right sentence
+        // would be right as well
+        boolean gap = m.question.contains("___");
         for (GrammarProgress.Mistake o : others) {
-            if (out.size() >= 3) break;
+            if (!gap || out.size() >= 3) break;
             if (o == m || !o.lesson.equals(m.lesson)) continue;
             boolean same = false;
             for (String x : out) if (GrammarQuiz.norm(x).equals(GrammarQuiz.norm(o.correct))) same = true;

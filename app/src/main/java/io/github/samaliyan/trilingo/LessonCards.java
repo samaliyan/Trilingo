@@ -187,11 +187,11 @@ final class LessonCards {
     static volatile java.util.function.Consumer<Mistake> onMistake;
 
     /**
-     * The mistake of answering {@code given} to {@code q}: the question as the learner saw it (the sentence
-     * of a listening question, the prompt otherwise) and the right answer (the right sentence for word order).
+     * The mistake of answering {@code given} to {@code q}: the question as one text ({@link Exercises.Question#text},
+     * the same as in the daily review) and the right answer (the right sentence for word order).
      */
     static Mistake mistakeOf(Exercises.Question q, String lessonId, String given) {
-        String asked = q.type == Exercises.Question.LISTEN ? q.sentence : q.prompt;
+        String asked = q.text();
         return new Mistake(q.lessonId != null ? q.lessonId : lessonId, asked, given, q.right());
     }
 

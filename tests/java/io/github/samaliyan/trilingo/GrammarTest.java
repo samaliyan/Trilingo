@@ -328,7 +328,12 @@ public final class GrammarTest {
         Exercises.Question lq = new Exercises.Question(Exercises.Question.LISTEN, "Which sentence do you hear?", "",
                 Arrays.asList("Ich bin müde.", "Ich bist müde.", "Er ist da."), 0, "خسته‌ام.", null, "Ich bin müde.", "");
         m = LessonCards.mistakeOf(lq, "de-x", "Er ist da.");
-        eq("de-x|Ich bin müde.|Er ist da.|Ich bin müde.", m.lessonId + "|" + m.question + "|" + m.given + "|" + m.correct, "mistake of a listening question");
+        // the question is its meaning, not the sentence itself (that is the answer)
+        eq("de-x|Which sentence do you hear?\nخسته‌ام.|Er ist da.|Ich bin müde.", m.lessonId + "|" + m.question + "|" + m.given + "|" + m.correct, "mistake of a listening question");
+        Exercises.Question oq = new Exercises.Question(Exercises.Question.ORDER, "Put the words in order", "",
+                Arrays.asList("müde", "Ich", "bin"), -1, "Ich bin müde", null);
+        eq("Put the words in order: bin / Ich / müde", LessonCards.mistakeOf(oq, "de-x", "bin Ich müde").question,
+                "a word-order mistake keeps its words (two such mistakes are two entries)");
         List<LessonCards.Mistake> got = new ArrayList<>();
         LessonCards.mistake(q, "x", "bist");                           // nobody listens: nothing happens
         LessonCards.onMistake = got::add;

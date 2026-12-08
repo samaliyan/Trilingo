@@ -81,6 +81,21 @@ final class Exercises {
             if (type == ORDER) return explain;
             return answer >= 0 && answer < options.size() ? options.get(answer) : "";
         }
+
+        /**
+         * The question as one text, the same wherever it is asked (it keys "My mistakes"): the prompt, the
+         * words of a word-order question, the hint; a listening question gives its meaning, not the sentence.
+         */
+        String text() {
+            String p = prompt;
+            if (type == ORDER) {
+                List<String> words = new ArrayList<>(options);
+                words.sort(String.CASE_INSENSITIVE_ORDER);
+                p = prompt + ": " + String.join(" / ", words);
+            }
+            if (type == LISTEN) return explain.isEmpty() ? p : p + "\n" + explain;
+            return hint.isEmpty() ? p : p + "\n" + hint;
+        }
     }
 
     /** The question types {@link #practice} may give (all by default). */
@@ -157,7 +172,7 @@ final class Exercises {
         Set<String> now = new HashSet<>();
         for (int pass = 0; pass < 2 && out.size() < n; pass++) {
             boolean fresh = pass == 0;                       // first only questions not asked before
-            take(classic, out, now, Math.min(n, out.size() + n / 2), fresh);
+            take(classic, out, now, Math.min(n, out.size() + Math.max(1, n / 2)), fresh);
             for (boolean any = true; any && out.size() < n; ) {
                 any = false;
                 for (List<Question> k : kinds) if (out.size() < n && take(k, out, now, out.size() + 1, fresh)) any = true;

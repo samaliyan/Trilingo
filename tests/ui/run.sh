@@ -511,7 +511,10 @@ if [ -n "$(nfind p "^Practice these$")" ]; then
   for i in $(seq 1 90); do
     [ -n "$(nfind r "^Back to my mistakes$")" ] && break
     p=$(nfind n "^(Next|Finish)$"); if [ -n "$p" ]; then adb shell input tap $p; sleep 1; continue; fi
-    p=$(nfind a "^Answer: .*"); [ -n "$p" ] && adb shell input tap $p
+    p=$(nfind a "^Answer: .*")
+    if [ -n "$p" ]; then adb shell input tap $p
+    else c=$(nfind c "^Check$"); f=$(nfind f "^Type the answer$"); [ -n "$f" ] && adb shell input tap $f; [ -n "$c" ] && { adb shell input text "x"; sleep 0.5; adb shell input tap $c; }   # a typing card
+    fi
     sleep 0.6
     [ -z "$(nfind n "^(Next|Finish)$")" ] && [ -n "$(nfind ok "^(Correct!|Not quite\.)$")" ] && { adb shell input swipe 540 1400 540 700 300; sleep 0.5; }
   done
