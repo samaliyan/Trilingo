@@ -466,11 +466,24 @@ public final class ResolveTest {
         StockPhotos.key = "k";
         pages.put(StockPhotos.searchUrl(Lang.DE, "fleißig"), "{\"hits\":[" + hit("https://cdn.pixabay.com/hands.jpg", "hände, arbeit")
                 + "," + hit("https://cdn.pixabay.com/ai.jpg", "fleißig, fleißige frau, ai generiert")
-                + "," + hit("https://cdn.pixabay.com/bees.jpg", "bienen, arbeit, fleißig, frühling") + "]}");
+                + "," + hit("https://cdn.pixabay.com/far.jpg", "frau, arbeit, fleißig, büro")
+                + "," + hit("https://cdn.pixabay.com/bees.jpg", "bienen, fleißig, arbeit, frühling") + "]}");
         m = new Meaning(Lang.DE, "fleißig");
         MeaningSource.picture(m, fl, net, r::germanCase, r);
         eq("https://cdn.pixabay.com/bees.jpg", m.image, "fleißig: the photo tagged fleißig, not by an AI");
         eq(StockPhotos.SOURCE, m.imageSource, "credited to Pixabay");
+        // demütig (humble): a woman jumping with an umbrella, tagged demütig as its third tag, is not taken; the
+        // third tag is enough only when the photo is also tagged with the translation
+        Lookup dm = new Lookup("demütig", Lang.DE, java.util.Arrays.asList(
+                new Lookup.Result(Lang.EN, "humble", new ArrayList<>()),
+                new Lookup.Result(Lang.FA, "فروتن", new ArrayList<>())), "Google", 0);
+        pages.put(StockPhotos.searchUrl(Lang.DE, "demütig"), "{\"hits\":[" + hit("https://cdn.pixabay.com/jump.jpg", "frau, regenschirm, demütig, springen") + "]}");
+        m = new Meaning(Lang.DE, "demütig");
+        MeaningSource.picture(m, dm, net, r::germanCase, r);
+        eq("", m.image, "demütig: not a photo where the word is only the third tag");
+        String jump = "{\"hits\":[" + hit("https://cdn.pixabay.com/pray.jpg", "gebet, hände, demütig, humble") + "]}";
+        eq("https://cdn.pixabay.com/pray.jpg", StockPhotos.best(jump, "demütig", 2, "humble"), "third tag with the translation tagged too");
+        eq("", StockPhotos.best(jump, "demütig", 2, null), "third tag alone: no");
         // a Persian word: its German and English translations are searched
         Lookup fa = new Lookup("خسته", Lang.FA, java.util.Arrays.asList(
                 new Lookup.Result(Lang.EN, "tired", new ArrayList<>()),
@@ -683,6 +696,8 @@ public final class ResolveTest {
                 {"de", "Kuehlschrank", "Kühlschrank"}, {"de", "Strasenbahn", "Straßenbahn"}, {"de", "Fräulien", "Fräulein"},
                 {"de", "biette", "bitte"}, {"de", "Mitwoch", "Mittwoch"}, {"de", "eigendlich", "eigentlich"},
                 {"de", "Arbiet", "Arbeit"}, {"de", "nähmlich", "nämlich"},
+                // an adjective ending taken for another, and the first letter is seldom the wrong one
+                {"de", "gemütig", "gemütlich"},
                 {"fa", "صلام", "سلام"}, {"fa", "سلم", "سلام"}, {"fa", "تحران", "تهران"}, {"fa", "حیلی", "خیلی"},
                 {"fa", "قذا", "غذا"}, {"fa", "خداحافز", "خداحافظ"}, {"fa", "حواپیما", "هواپیما"}, {"fa", "مهربون", "مهربان"},
                 {"fa", "آسمون", "آسمان"}, {"fa", "کامپیتر", "کامپیوتر"}, {"fa", "بزرک", "بزرگ"},
@@ -969,6 +984,20 @@ public final class ResolveTest {
         java.util.Set<String> kinds = new java.util.HashSet<>(java.util.Arrays.asList("verb"));
         eq(0, Senses.of(new Lookup("light", Lang.EN, rs, "t", 1), null, kinds).size(),
                 "a kind the dictionary does not know is not offered (give as a noun)");
+        // the word kinds under the word, as a dictionary shows them; tapping one shows its meaning
+        Lookup lightL = new Lookup("light", Lang.EN, rs, "t", 1);
+        eq(java.util.Arrays.asList("Noun", "Adjective", "Verb"), Senses.kinds(lightL, null, null, false), "word kinds");
+        eq(java.util.Arrays.asList("Verb"), Senses.kinds(lightL, kinds, null, false), "only the kinds the dictionary knows");
+        eq("روشن کردن", Senses.ofKind(lightL, "Verb").label, "the verb's meaning");
+        eq(null, Senses.ofKind(lightL, "Adverb"), "no adverb");
+        eq("Noun", Senses.shownKind(lightL), "the translation shown is the noun");
+        List<Lookup.Result> none = new ArrayList<>();
+        none.add(new Lookup.Result(Lang.EN, "exercise", new ArrayList<>()));
+        none.add(new Lookup.Result(Lang.FA, "تمرین", new ArrayList<>()));
+        Lookup ub = new Lookup("Übung", Lang.DE, none, "t", 1);
+        eq(java.util.Arrays.asList("Noun"), Senses.kinds(ub, null, java.util.Arrays.asList("noun"), false), "from the dictionary");
+        eq(java.util.Arrays.asList("Noun"), Senses.kinds(ub, null, null, true), "a known German noun");
+        eq(0, Senses.kinds(new Lookup("ich gehe nach Hause jetzt", Lang.DE, none, "t", 1), null, null, true).size(), "not for a sentence");
     }
 
     static void polish(Nouns nouns) throws IOException {
@@ -989,6 +1018,16 @@ public final class ResolveTest {
         rs.add(new Lookup.Result(Lang.FA, "تخته", new ArrayList<>()));
         eq("سوار شدن", p.apply(new Lookup("einsteigen", Lang.DE, rs, "Google", 1)).result(Lang.FA).text,
                 "a German verb gets a Persian verb, not a noun");
+        // Übung → exercise → ورزش کردن ("to do sports", a verb): the dictionary's noun تمرین
+        rs = new ArrayList<>();
+        rs.add(new Lookup.Result(Lang.EN, "exercise", new ArrayList<>()));
+        rs.add(new Lookup.Result(Lang.FA, "ورزش کردن", new ArrayList<>()));
+        eq("تمرین", p.apply(new Lookup("Übung", Lang.DE, rs, "Google", 1)).result(Lang.FA).text,
+                "a German noun gets a Persian noun, not a verb");
+        ok(PersianVerbs.isVerbInfinitive("ورزش کردن") && PersianVerbs.isVerbInfinitive("خریدن") && PersianVerbs.isVerbInfinitive("برگشتن"),
+                "verbs in the infinitive");
+        ok(!PersianVerbs.isVerbInfinitive("بدن") && !PersianVerbs.isVerbInfinitive("گردن") && !PersianVerbs.isVerbInfinitive("جریان"),
+                "nouns ending in دن/ن are not verbs");
         // a German noun without a list keeps the service's word (the dictionary's first may be another meaning)
         String[][] kept = {{"Termin", "appointment", "قرار ملاقات"}, {"Brötchen", "roll", "نان"},
                 {"Strom", "electricity", "برق"}, {"Leiter", "manager", "مدیر"}};

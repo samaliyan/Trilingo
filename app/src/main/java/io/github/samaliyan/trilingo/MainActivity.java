@@ -915,8 +915,18 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             src.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
         }
         content.addView(src);
+        View kinds = kindRow(l);
+        if (kinds != null) content.addView(kinds);
 
-        if (!voiceAlternatives.isEmpty()) content.addView(alternativesRow(l));
+        // one suggestion: a word the recognizer also heard and that is a real word (gemütlich) goes before a
+        // spelling correction (demütig); the other heard words join the other spellings below it
+        String suggestion = corrected ? null : l.hasSuggestion() ? l.suggestion : null;
+        if (!corrected && !voiceAlternatives.isEmpty()) {
+            String heard = knownAlternative(l);
+            if (heard != null && (suggestion != null || !Spelling.known(Lexicon.words(l.source), Text.clean(l.query)))) suggestion = heard;
+        }
+        boolean suggestionCard = corrected || suggestion != null;
+        if (!voiceAlternatives.isEmpty() && !suggestionCard) content.addView(alternativesRow(l));
         View numRow = numberRow(l);
         if (numRow != null) content.addView(numRow);
         View groups = topicRow(l);
@@ -926,9 +936,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         View senseRow = senseRow(l);
         if (senseRow != null) content.addView(senseRow);
         if (corrected) content.addView(correctedRow(l.query));
-        else if (l.hasSuggestion()) content.addView(suggestionRow(l.suggestion));
-        if (corrected || l.hasSuggestion()) {
-            View also = otherSpellings(corrected ? l.query : l.suggestion);
+        else if (suggestion != null) content.addView(suggestionRow(suggestion));
+        if (suggestionCard) {
+            View also = otherSpellings(corrected ? l.query : suggestion, l);
             if (also != null) content.addView(also);
         }
 
@@ -1060,6 +1070,67 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         super.onRequestPermissionsResult(request, permissions, results);
         if (request == Voice.PERMISSION_REQUEST)
             voice.permissionResult(results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED);
+    }
+
+    /** The first other word the recognizer heard that is a known word of the language looked up in, or null. */
+    private String knownAlternative(Lookup l) {
+        Words w = Lexicon.words(l.source);
+        if (w == null) return null;
+        for (String a : voiceAlternatives) {
+            if (Text.key(a).equals(Text.key(l.query)) || a.contains(" ")) continue;
+            if (Spelling.known(w, a)) return a;
+        }
+        return null;
+    }
+
+    /**
+     * The word kinds of the looked-up word, as in a dictionary ("Noun", "Verb · Adjective"): tap one to see
+     * that kind's meaning (light as a verb: روشن کردن). The kind shown now is marked.
+     */
+    private View kindRow(Lookup l) {
+        if (!MeaningView.applies(l) || l.results.isEmpty() || Resolver.NUMBER.equals(l.service)) return null;
+        String q = Text.clean(l.query);
+        java.util.Set<String> dictKinds = new java.util.HashSet<>();
+        List<String> dictOrder = new ArrayList<>();
+        Dict d = Lexicon.dict(l.source);
+        Dict.Entry de = d == null ? null : d.find(q);
+        if (de != null && de.word.equalsIgnoreCase(q)) {
+            List<Lookup.Sense> ss = de.targets.get(l.source == Lang.FA ? Lang.EN : Lang.FA);
+            if (ss != null) for (Lookup.Sense x : ss) if (x.pos != null) {
+                dictKinds.add(x.pos.toLowerCase(Locale.ROOT));
+                dictOrder.add(x.pos);
+            }
+        }
+        boolean noun = l.source == Lang.DE && !q.contains(" ") && germanNoun(q, true) != null
+                && (Character.isUpperCase(q.charAt(0)) || dictKinds.isEmpty() || dictKinds.contains("noun"));
+        List<String> kinds = Senses.kinds(l, dictKinds, dictOrder, noun);
+        if (kinds.isEmpty()) return null;
+        String shownKind = Senses.shownKind(l);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(ui.dp(6), 0, 0, ui.dp(10));
+        for (String k : kinds) {
+            Senses.Option o = kinds.size() > 1 ? Senses.ofKind(l, k) : null;
+            boolean on = kinds.size() > 1 && k.equals(shownKind);
+            TextView c = ui.text(13, on ? ui.onAccent : ui.accent, Ui.MEDIUM);
+            c.setText(k);
+            c.setGravity(Gravity.CENTER);
+            c.setMinHeight(ui.dp(o != null && !on ? 44 : 28));
+            c.setPadding(ui.dp(12), ui.dp(3), ui.dp(12), ui.dp(3));
+            c.setBackground(on ? ui.round(ui.accent, 14) : o != null ? ui.ripple(ui.outline(ui.bg, ui.accent, 14), 14) : ui.round(ui.accentSoft, 14));
+            c.setSelected(on);
+            if (o != null && !on) {
+                c.setContentDescription(getString(R.string.word_kind_show_desc, k, o.label));
+                c.setOnClickListener(v -> chooseSense(l, o, c));
+            } else c.setContentDescription(getString(R.string.word_kind_desc, k));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = ui.dp(6);
+            row.addView(c, lp);
+        }
+        HorizontalScrollView hs = new HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.addView(row);
+        return hs;
     }
 
     /** "You said: … · or: a, b" — tap another spelling the recognizer heard. */
@@ -1362,19 +1433,30 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * "Other spellings": the next best corrections of what was typed, under "Did you mean" or "Showing
      * results for" — tap one to look it up.
      */
-    private View otherSpellings(String shown) {
+    private View otherSpellings(String shown, Lookup l) {
         String typed = Text.clean(input.getText().toString());
-        if (typed.contains(" ") || typed.isEmpty()) return null;
+        // what the recognizer also heard comes first (not the word looked up, nor the one suggested)
+        List<String> heard = new ArrayList<>();
+        for (String a : voiceAlternatives) {
+            if (Text.key(a).equals(Text.key(l.query)) || Text.key(a).equals(Text.key(shown))) continue;
+            heard.add(a);
+        }
+        if ((typed.contains(" ") || typed.isEmpty()) && heard.isEmpty()) return null;
         // the search takes a moment on a slow phone: done in the background, the row appears when ready
         LinearLayout holder = column();
         int gen = generation;
         new Thread(() -> {
             List<String> words = new ArrayList<>();
-            for (Spelling.Candidate c : Lexicon.spellings(typed, forced, 6)) {
-                // not the word shown, nor just a form of it (Kühlschrank → Kühlschränke)
+            for (String a : heard) if (words.size() < 3) words.add(a);
+            int max = Math.min(5, words.size() + 3);
+            for (Spelling.Candidate c : typed.contains(" ") || typed.isEmpty() ? new ArrayList<Spelling.Candidate>()
+                    : Lexicon.spellings(typed, forced, 6)) {
+                // not the word shown, nor just a form of it (Kühlschrank → Kühlschränke), nor one already there
                 String k = c.word.toLowerCase(Locale.ROOT), sh = shown.toLowerCase(Locale.ROOT);
                 if (k.equals(sh) || sh.length() >= 4 && (k.startsWith(sh) || Words.fold(Lang.DE, k).startsWith(Words.fold(Lang.DE, sh)))) continue;
-                if (words.size() < 3) words.add(c.word);
+                boolean dup = false;
+                for (String w : words) dup |= Text.key(w).equals(Text.key(c.word));
+                if (!dup && words.size() < max) words.add(c.word);
             }
             runOnUiThread(() -> {
                 if (gen != generation || isDestroyed() || words.isEmpty()) return;

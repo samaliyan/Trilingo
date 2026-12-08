@@ -183,6 +183,16 @@ final class PersianVerbs {
         return inf.endsWith("یدن") && (REGULAR.contains(inf) || known != null && inf.length() >= 5 && known.test(inf));
     }
 
+    /** Whether a Persian word or phrase is a verb in the infinitive: ورزش کردن، رفتن، خریدن (not بدن، گردن، جریان). */
+    static boolean isVerbInfinitive(String w) {
+        String t = Text.unifyPersian(Text.clean(w == null ? "" : w));
+        int sp = t.lastIndexOf(' ');
+        String last = sp < 0 ? t : t.substring(sp + 1);
+        if (TABLE.containsKey(last)) return true;
+        for (String pre : PREVERBS) if (last.startsWith(pre) && TABLE.containsKey(last.substring(pre.length()))) return true;
+        return last.length() >= 4 && last.endsWith("یدن");
+    }
+
     static boolean isInfinitive(String w) {
         return w.length() >= 3 && (w.endsWith("تن") || w.endsWith("دن")) && Text.hasPersian(w);
     }

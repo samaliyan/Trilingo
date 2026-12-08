@@ -50,6 +50,14 @@ final class StockPhotos {
 
     /** As above; {@code firstTags} &gt; 0: the word must be one of the picture's first tags (what it is of). */
     static String best(String json, String word, int firstTags) {
+        return best(json, word, firstTags, null);
+    }
+
+    /**
+     * As above; with {@code also} (the word's translation): the word may be one tag further back when the
+     * picture is tagged with the translation too (demütig and humble: it is about that).
+     */
+    static String best(String json, String word, int firstTags, String also) {
         List<Object> hits;
         try {
             hits = Json.arr(Json.obj(Json.parse(json)), "hits");
@@ -64,15 +72,18 @@ final class StockPhotos {
             if (h == null) continue;
             String url = Json.str(h, "webformatURL");
             if (url == null || !url.startsWith("https://")) continue;
-            boolean tagged = false, ai = false;
-            int i = 0;
+            boolean tagged = false, ai = false, translated = false;
+            int i = 0, at = -1;
+            String a = norm(also);
             for (String t : Json.str(h, "tags") == null ? new String[0] : Json.str(h, "tags").split(",")) {
                 String n = norm(t);
-                if (n.equals(w) && (firstTags <= 0 || i < firstTags)) tagged = true;
+                if (n.equals(w) && at < 0) at = i;
+                if (!a.isEmpty() && n.equals(a)) translated = true;
                 i++;
                 if (n.startsWith("ai ") || n.startsWith("ki ") || n.equals("ai") || n.equals("ki")
                         || n.contains("generated") || n.contains("generiert")) ai = true;
             }
+            tagged = at >= 0 && (firstTags <= 0 || at < firstTags || translated && at < firstTags + 1);
             if (tagged && !ai) return url;
         }
         return "";

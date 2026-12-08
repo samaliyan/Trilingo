@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.31 — 2026-12-08
+
+- **Word kind under the word**: like a dictionary, the result now says whether the word is a noun, a verb, an adjective … ("Noun", "Verb · Adjective"). When the word has several kinds, tap one to see that kind's translation (light as a verb: روشن کردن).
+- **Related words**: for German words the meaning card lists words made from it, grouped by kind (Luft → Adjective: luftig, luftleer …; Verb: lüften; Noun: Luftballon …; gehen → das Gehen first). Tap one to look it up.
+- **Better Persian for German nouns**: a German noun no longer gets a Persian verb through English (Übung → exercise → ورزش کردن "to do sports"); it gets the dictionary's noun: تمرین.
+- **Fewer wrong pictures**: a symbol, sign, logo or icon is no longer shown as the word's picture (Luft showed the alchemical sign of air; now the atmosphere). Stock photos for adjectives and verbs must be clearly about the word (it is one of the photo's first two tags, or the third when the photo is also tagged with the translation): demütig no longer shows a woman jumping with an umbrella.
+- **One "Did you mean"**: after voice search, a real word the phone also heard is suggested first (gemütig → gemütlich, not demütig), and the other heard words join the "Other spellings" row below it instead of a second "Or did you mean" row.
+- **Better spelling suggestions**: a German adjective ending taken for another (‑ig / ‑lich / ‑isch) is recognised, and changing the first letter counts as less likely, so gemütig suggests gemütlich.
+
 ## 1.30 — 2026-12-07
 
 - **Fuller grammar**: every lesson explains more, with "Common mistake" paragraphs about what Persian speakers typically get wrong (and why), notes on exceptions, and 10 examples (1680 in all, each with its key part highlighted).

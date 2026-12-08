@@ -82,6 +82,71 @@ final class Senses {
         return out.size() >= 2 ? out : Collections.emptyList();
     }
 
+    /**
+     * The word kinds of the looked-up word, as a dictionary shows them ("Noun", "Verb", "Adjective"), most
+     * usual first: from the translation's word kinds (only those the built-in dictionary knows, when it has the
+     * word: {@code dictKinds}), else the dictionary's, else "Noun" for a known German noun ({@code noun}).
+     */
+    static List<String> kinds(Lookup l, java.util.Set<String> dictKinds, List<String> dictOrder, boolean noun) {
+        List<String> out = new ArrayList<>();
+        String q = Text.clean(l.query);
+        if (q.isEmpty() || q.split(" ").length > 3) return out;
+        Lang own = l.source == Lang.FA ? Lang.EN : Lang.FA;
+        List<Lookup.Result> rs = new ArrayList<>();
+        if (l.result(own) != null) rs.add(l.result(own));
+        for (Lookup.Result r : l.results) if (r.lang != own) rs.add(r);
+        for (Lookup.Result r : rs) {
+            for (Lookup.Sense s : r.senses) {
+                if (s.pos == null || s.pos.trim().isEmpty() || s.terms.isEmpty()) continue;
+                String k = s.pos.trim().toLowerCase(Locale.ROOT);
+                if (dictKinds != null && !dictKinds.isEmpty() && !dictKinds.contains(k)) continue;
+                String label = label(k);
+                if (!out.contains(label)) out.add(label);
+            }
+            if (!out.isEmpty()) break;
+        }
+        if (out.isEmpty() && dictOrder != null) for (String k : dictOrder) {
+            String label = label(k.toLowerCase(Locale.ROOT));
+            if (!label.isEmpty() && !out.contains(label)) out.add(label);
+        }
+        if (out.isEmpty() && noun) out.add("Noun");
+        return out;
+    }
+
+    /** "noun" → "Noun", "phrasal verb" → "Phrasal verb". */
+    static String label(String kind) {
+        String k = Text.clean(kind);
+        return k.isEmpty() ? "" : Character.toUpperCase(k.charAt(0)) + k.substring(1).toLowerCase(Locale.ROOT);
+    }
+
+    /**
+     * The meaning of one word kind to switch to (light as a verb: روشن کردن), from the translation's first word
+     * of that kind; null when the translation has none of that kind.
+     */
+    static Option ofKind(Lookup l, String kind) {
+        Lang own = l.source == Lang.FA ? Lang.EN : Lang.FA;
+        Lookup.Result r = l.result(own);
+        if (r == null) return null;
+        for (Lookup.Sense s : r.senses) {
+            if (s.pos == null || s.terms.isEmpty() || !label(s.pos).equals(kind)) continue;
+            String t = Text.clean(s.terms.get(0));
+            return t.isEmpty() || t.length() > 40 ? null : new Option(t, own);
+        }
+        return null;
+    }
+
+    /** The word kind of the translation shown now (its word is the first of that kind), or "". */
+    static String shownKind(Lookup l) {
+        Lang own = l.source == Lang.FA ? Lang.EN : Lang.FA;
+        Lookup.Result r = l.result(own);
+        if (r == null) return "";
+        for (Lookup.Sense s : r.senses) {
+            if (s.pos == null) continue;
+            for (String t : s.terms) if (Text.clean(t).equalsIgnoreCase(Text.clean(r.text))) return label(s.pos);
+        }
+        return "";
+    }
+
     private static void add(List<Option> out, String label, Lang lang) {
         add(out, label, lang, false);
     }

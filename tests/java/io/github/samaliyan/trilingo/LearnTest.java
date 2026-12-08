@@ -88,6 +88,32 @@ public final class LearnTest {
         ok(!gehen.image.isEmpty(), "verbs have pictures too");
         for (Meaning.Sense s : gehen.senses) ok(!s.example.contains("„"), "no long quotations as examples");
         ok(Meaning.parseGerman("", "x").isEmpty(), "missing page");
+        // Luft: the alchemical sign (Bild 1) is no picture of air; the atmosphere (Bild 2) is
+        String luftPage = "== Luft ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Substantiv|Deutsch}}, {{f}} ===\n\n"
+                + "{{Deutsch Substantiv Übersicht\n|Genus=f\n|Nominativ Singular=Luft\n"
+                + "|Bild 1=Alchemical air symbol (fixed width).svg|mini|1|[[Symbol]] des [[Element]]s \n"
+                + "|Bild 2=Atmosphere3 de.png|mini|1|''Luft'' ist ein [[Gasgemisch]]\n}}\n\n"
+                + "{{Bedeutungen}}\n:[1] Gasgemisch der Erdatmosphäre\n\n"
+                + "{{Wortbildungen}}\n:Adjektive:\n:[1] [[luftdicht]], [[luftdurchlässig]], [[luftgebunden]], [[luftgefüllt]], [[luftig]], "
+                + "[[luftleer]], [[lufttrocken]], [[luftverlastbar]], [[luftzu]]\n:Substantive:\n:[1] [[Luftballon]], [[Luftdruck]]\n"
+                + ":''Eigennamen, Toponyme:'' [[Lufthansa]]\n:''[[Verben]]:'' [[lüften]]\n\n==== {{Übersetzungen}} ====\n";
+        Meaning luft = Meaning.parseGerman(luftPage, "Luft");
+        eq("Atmosphere3 de.png", luft.image, "a symbol is skipped for the next picture");
+        ok(luft.imageCaption.startsWith("Luft ist ein Gasgemisch"), "its caption: " + luft.imageCaption);
+        ok(Meaning.symbolic("Alchemical air symbol (fixed width).svg") && Meaning.symbolic("Verkehrszeichen 123.svg")
+                && Meaning.symbolic("Firefox logo.png") && !Meaning.symbolic("Table.png"), "symbols, signs, logos");
+        eq(java.util.Arrays.asList("Noun", "Verb", "Adjective"), new ArrayList<>(luft.related.keySet()), "related words by kind");
+        eq(Meaning.RELATED_PER_KIND, luft.related.get("Adjective").size(), "at most 8 per kind");
+        eq("luftdicht", luft.related.get("Adjective").get(0), "the first adjective");
+        eq(java.util.Arrays.asList("Luftballon", "Luftdruck"), luft.related.get("Noun"), "nouns; names left out");
+        eq(java.util.Arrays.asList("lüften"), luft.related.get("Verb"), "a labelled verb");
+        ok(gehen.related.containsKey("Noun") && gehen.related.get("Noun").get(0).equals("Gehen"), "the verb's own noun first: " + gehen.related);
+        ok(gehen.related.get("Adjective").contains("gehbehindert") && gehen.related.get("Verb").contains("gehenlassen"), "gehen: " + gehen.related);
+        Meaning apfel = Meaning.parseGerman(Meaning.wikitext(read("dewkt_Apfel.json")), "Apfel");
+        ok(apfel.related.get("Adjective").contains("apfelgrün") && apfel.related.get("Noun").contains("Apfelbaum"), "inline labels: " + apfel.related);
+        Meaning hund = Meaning.parseGerman(Meaning.wikitext(read("dewkt_Hund.json")), "Hund");
+        ok(hund.related.get("Adjective").contains("hundeartig"), "a label with links: " + hund.related);
+        ok(tisch.related.get("Noun").contains("Tischbein"), "unlabelled words with a capital are nouns");
 
         // Persian (Wiktionary)
         Meaning khane = Meaning.parsePersian(Meaning.wikitext(read("fawkt_خانه.json")), "خانه");

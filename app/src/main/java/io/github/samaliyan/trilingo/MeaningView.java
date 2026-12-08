@@ -472,7 +472,8 @@ final class MeaningView {
 
         chips(card, R.string.synonyms, m.synonyms, l.source);
         chips(card, R.string.opposites, m.antonyms, l.source);
-        chips(card, R.string.word_family, m.family, l.source);
+        if (!m.related.isEmpty()) related(card, m.related, l.source);
+        else chips(card, R.string.word_family, m.family, l.source);
 
         TextView src = ui.text(11, ui.sub, Ui.REGULAR);
         if (Meaning.NOTE_WIKIPEDIA.equals(m.note)) src.setText(R.string.meaning_source_wikipedia);
@@ -589,6 +590,48 @@ final class MeaningView {
     }
 
     /** "Synonyms: a, b, c" — each word can be tapped to look it up. */
+    /**
+     * "Related words" by word kind (Luft → Adjective: luftig, luftleer …; Verb: lüften): a word of another kind
+     * made from this one, as chips; tap one to look it up.
+     */
+    private void related(LinearLayout card, java.util.Map<String, List<String>> byKind, Lang lang) {
+        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        h.setText(R.string.related_words);
+        LinearLayout.LayoutParams hp = full();
+        hp.topMargin = ui.dp(14);
+        card.addView(h, hp);
+        for (java.util.Map.Entry<String, List<String>> e : byKind.entrySet()) {
+            if (e.getValue().isEmpty()) continue;
+            if (!e.getKey().isEmpty()) {
+                TextView k = ui.line(12, ui.sub, Ui.MEDIUM);
+                k.setText(e.getKey());
+                LinearLayout.LayoutParams kp = full();
+                kp.topMargin = ui.dp(8);
+                card.addView(k, kp);
+            }
+            android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(act);
+            hs.setHorizontalScrollBarEnabled(false);
+            LinearLayout row = new LinearLayout(act);
+            for (String w : e.getValue()) {
+                TextView c = ui.line(15, ui.text, Ui.MEDIUM);
+                c.setText(w);
+                c.setGravity(Gravity.CENTER);
+                c.setMinHeight(ui.dp(40));
+                c.setPadding(ui.dp(14), 0, ui.dp(14), 0);
+                c.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 20), 20));
+                c.setContentDescription(act.getString(R.string.suggestion_desc, w));
+                c.setOnClickListener(v -> host.openWord(w));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.rightMargin = ui.dp(8);
+                row.addView(c, lp);
+            }
+            hs.addView(row);
+            LinearLayout.LayoutParams sp = full();
+            sp.topMargin = ui.dp(4);
+            card.addView(hs, sp);
+        }
+    }
+
     private void chips(LinearLayout card, int label, List<String> words, Lang lang) {
         if (words.isEmpty()) return;
         TextView h = ui.line(13, ui.accent, Ui.MEDIUM);

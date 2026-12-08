@@ -64,6 +64,16 @@ final class Polish {
                     && (listed(r.senses, first) || r.senses.isEmpty() && (infinitive(fa.get(0), first) && !main.endsWith("ن")
                     || l.source == Lang.DE && (germanVerb(l.query, fa) || sameEnglish(l, e))))) main = first;
         }
+        // a German noun the service gave a verb for, through English (Übung → exercise → ورزش کردن, "to do
+        // sports"): the dictionary's first noun (تمرین)
+        if (e != null && l.source == Lang.DE && e.word.equalsIgnoreCase(Text.clean(l.query)) && germanNoun(l.query, e)
+                && PersianVerbs.isVerbInfinitive(main)) {
+            List<Lookup.Sense> fa = e.targets.get(Lang.FA);
+            if (fa != null && !listedAs(fa, main, "noun")) for (Lookup.Sense s : fa) {
+                if (s.pos == null || !s.pos.toLowerCase(Locale.ROOT).startsWith("noun")) continue;
+                for (String t : s.terms) if (!PersianVerbs.isVerbInfinitive(t)) return t;
+            }
+        }
         // a German verb the service gave a noun for (einsteigen → board → تخته): the dictionary's verb
         if (e != null && l.source == Lang.DE && !main.endsWith("ن") && e.word.equalsIgnoreCase(Text.clean(l.query))
                 && Text.clean(l.query).toLowerCase(Locale.ROOT).endsWith("n")) {
@@ -141,6 +151,23 @@ final class Polish {
         String q = Text.clean(query);
         return !q.isEmpty() && Character.isLowerCase(q.charAt(0)) && q.endsWith("n")
                 && fa.get(0).pos != null && fa.get(0).pos.toLowerCase(Locale.ROOT).startsWith("verb");
+    }
+
+    /** A German noun: written with a capital, known as a noun, or the dictionary's first meaning is a noun. */
+    private boolean germanNoun(String query, Dict.Entry e) {
+        String q = Text.clean(query);
+        if (q.isEmpty() || q.contains(" ")) return false;
+        if (Character.isUpperCase(q.charAt(0)) || nouns != null && nouns.exact(q) != null) return true;
+        List<Lookup.Sense> fa = e.targets.get(Lang.FA);
+        return fa != null && !fa.isEmpty() && fa.get(0).pos != null && fa.get(0).pos.toLowerCase(Locale.ROOT).startsWith("noun");
+    }
+
+    private static boolean listedAs(List<Lookup.Sense> senses, String term, String kind) {
+        for (Lookup.Sense s : senses) {
+            if (s.pos == null || !s.pos.toLowerCase(Locale.ROOT).startsWith(kind)) continue;
+            for (String t : s.terms) if (same(t, term)) return true;
+        }
+        return false;
     }
 
     private static boolean listed(List<Lookup.Sense> senses, String term) {

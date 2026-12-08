@@ -31,6 +31,8 @@ final class Meaning {
     final String word;
     final List<Sense> senses = new ArrayList<>();
     final List<String> synonyms = new ArrayList<>(), antonyms = new ArrayList<>(), family = new ArrayList<>();
+    /** Words made from this one by word kind ("Noun", "Verb", "Adjective", "Adverb"; "" unknown), German only. */
+    final Map<String, List<String>> related = new LinkedHashMap<>();
     /** Pronunciation: IPA text (may be empty) and sound file URLs (best first). */
     String ipa = "";
     final List<String> audio = new ArrayList<>();
@@ -377,17 +379,23 @@ final class Meaning {
             syn.addAll(linked(main(block(sec, "Synonyme")), 8));
             syn.addAll(linked(main(block(sec, "Sinnverwandte Wörter")), 8));
             ant.addAll(linked(main(block(sec, "Gegenwörter")), 6));
-            fam.addAll(linked(block(sec, "Wortbildungen"), 12));
+            List<String> formations = block(sec, "Wortbildungen");
+            fam.addAll(linked(formations, 12));
+            if (blocks == 1) related(formations, word, m.related);
             // a name's picture (Essen the city, a person) does not show the word's meaning
             String header = sec.substring(0, Math.max(0, sec.indexOf('\n')));
             boolean name = header.matches("(?s).*\\|(Toponym|Eigenname|Vorname|Nachname|Familienname|Abkürzung)\\|.*");
             if (m.image.isEmpty() && !name) {
-                Matcher b = Pattern.compile("\\|Bild(?: ?1)?=([^\\n]+)").matcher(sec);
-                if (b.find()) {
+                Matcher b = Pattern.compile("\\|Bild(?: ?[0-9]+)?=([^\\n]+)").matcher(sec);
+                while (b.find()) {
                     List<String> parts = topLevel(b.group(1));
-                    m.image = parts.get(0).trim();
-                    m.imageCaption = parts.size() >= 3 ? plain(parts.get(parts.size() - 1)) : "";
+                    String file = parts.get(0).trim(), raw = parts.size() >= 3 ? parts.get(parts.size() - 1) : "";
+                    // a symbol (the alchemical sign of Luft), a logo or an icon does not show what the word means
+                    if (symbolic(file) || symbolic(raw)) continue;
+                    m.image = file;
+                    m.imageCaption = plain(raw);
                     m.imageSource = "Wiktionary";
+                    break;
                 }
             }
             if (m.ipa.isEmpty()) {
@@ -408,6 +416,70 @@ final class Meaning {
         fam.remove(word);
         m.family.addAll(limit(fam, 12));
         return m;
+    }
+
+    private static final Pattern SYMBOLIC = Pattern.compile(
+            "(?i).*(symbol|zeichen|\\bsign\\b|icon|logo|piktogramm|pictogram|alchem|fixed width|emblem|wappen|coat of arms).*");
+
+    /**
+     * A picture of a sign, not of the thing: a symbol, a logo, an icon, a pictogram (file name or caption). A
+     * colour's swatch ("Color icon red.svg" for rot) shows the colour itself and is kept.
+     */
+    static boolean symbolic(String fileOrCaption) {
+        return fileOrCaption != null && SYMBOLIC.matcher(fileOrCaption).matches()
+                && !fileOrCaption.toLowerCase(Locale.ROOT).matches("colou?r icon.*");
+    }
+
+    /** Most related words shown per word kind. */
+    static final int RELATED_PER_KIND = 8;
+
+    /**
+     * The German Wiktionary's "Wortbildungen" (words made from this one) by word kind: Adjective → luftig,
+     * luftleer …; Noun → Luftballon …; Verb → …. Labelled lines (":Adjektive:", ":''[[Verben]]:''") give the
+     * kind; an unlabelled word is a noun when it has a capital, else of unknown kind (""). Names are left out.
+     * The verb's own noun (gehen → das Gehen) comes first among the nouns.
+     */
+    static void related(List<String> lines, String word, Map<String, List<String>> out) {
+        String kind = "";
+        boolean skip = false;
+        String own = word == null || word.isEmpty() ? "" : Character.toUpperCase(word.charAt(0)) + word.substring(1);
+        for (String line : lines) {
+            String t = line.replaceFirst("^:\\s*", "");
+            // a label before the words: "Adjektive:", "''[[Adjektiv]]e/[[Adverb]]ien:''", "''Substantive:''"
+            Matcher lab = Pattern.compile("^((?:''|\\[\\[|\\]\\]|[\\p{L} /,-])+?):(?:'')?\\s*(.*)$").matcher(t);
+            if (lab.find()) {
+                String k = labelKind(lab.group(1));
+                kind = k == null || k.equals("-") ? "" : k;
+                skip = "-".equals(k);
+                t = lab.group(2);
+            }
+            if (skip) continue;
+            for (String w : linked(java.util.Collections.singletonList(t), 200)) {
+                if (w.equals(word) || w.contains(" ") || w.equalsIgnoreCase(word) && !w.equals(own)) continue;
+                String k = kind.isEmpty() && Character.isUpperCase(w.charAt(0)) ? "Noun" : kind;
+                List<String> list = out.computeIfAbsent(k, x -> new ArrayList<>());
+                if (list.contains(w)) continue;
+                if (w.equals(own) && k.equals("Noun")) list.add(0, w);      // das Gehen
+                else if (list.size() < RELATED_PER_KIND) list.add(w);
+                if (list.size() > RELATED_PER_KIND) list.remove(list.size() - 1);
+            }
+        }
+        // keep the order Noun, Verb, Adjective, Adverb, unknown
+        Map<String, List<String>> sorted = new LinkedHashMap<>();
+        for (String k : new String[]{"Noun", "Verb", "Adjective", "Adverb", ""}) if (out.containsKey(k) && !out.get(k).isEmpty()) sorted.put(k, out.get(k));
+        out.clear();
+        out.putAll(sorted);
+    }
+
+    /** The word kind a Wortbildungen label names ("Adjektive samt …" → Adjective); "-" for names; null: no label. */
+    private static String labelKind(String label) {
+        String l = label.replace("''", "").replace("[[", "").replace("]]", "").trim().toLowerCase(Locale.ROOT);
+        if (l.startsWith("adjektiv")) return "Adjective";
+        if (l.startsWith("adverb")) return "Adverb";
+        if (l.startsWith("substantiv")) return "Noun";
+        if (l.startsWith("verb")) return "Verb";
+        if (l.startsWith("eigenname") || l.startsWith("toponym") || l.startsWith("name")) return "-";
+        return null;
     }
 
     private static String germanPos(String w) {

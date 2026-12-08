@@ -132,9 +132,12 @@ final class Spelling {
                 double ds = distance(w.lang, key, sound(w.lang, c), limit) + 0.35;   // sounds the same
                 d = Math.min(d, ds);
             }
+            if (w.lang == Lang.DE && d > 0.6) d = Math.min(d, suffixSwap(low, c, limit));
             if (d > limit) continue;
-            // a common word is a likelier meaning: up to 0.5 for the rarest
-            double cost = d + 0.1 * Math.log10(r + 10);
+            // a common word is a likelier meaning: up to 0.5 for the rarest; the first letter is seldom wrong
+            // (gemütig is gemütlich more likely than demütig)
+            double first = c.charAt(0) != low.charAt(0) && !similar(w.lang, c.charAt(0), low.charAt(0)) ? 0.3 : 0;
+            double cost = d + first + 0.1 * Math.log10(r + 10);
             all.add(new Candidate(cased(word, t, w.lang), cost));
         }
         Collections.sort(all, (a, b) -> Double.compare(a.cost, b.cost));
@@ -147,6 +150,24 @@ final class Spelling {
             if (out.size() >= max) break;
         }
         return out;
+    }
+
+    /** German adjective endings learners mix up (gemütig → gemütlich, launich → launisch). */
+    private static final String[] DE_SUFFIXES = {"lich", "isch", "ig", "ich"};
+
+    /** The distance when one German adjective ending is taken for another: the stems' distance plus 0.6. */
+    private static double suffixSwap(String typed, String word, double limit) {
+        double best = limit + 1;
+        for (String a : DE_SUFFIXES) {
+            if (!typed.endsWith(a) || typed.length() - a.length() < 3) continue;
+            for (String b : DE_SUFFIXES) {
+                if (a.equals(b) || !word.endsWith(b) || word.length() - b.length() < 3) continue;
+                String st = typed.substring(0, typed.length() - a.length()), sw = word.substring(0, word.length() - b.length());
+                if (st.charAt(0) != sw.charAt(0)) continue;
+                best = Math.min(best, distance(Lang.DE, st, sw, limit) + 0.6);
+            }
+        }
+        return best;
     }
 
     /**

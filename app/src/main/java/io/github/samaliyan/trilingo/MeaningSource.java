@@ -476,8 +476,12 @@ final class MeaningSource {
         if (!StockPhotos.enabled() && !StockPhotos.unsplashEnabled() || !m.image.isEmpty()) return;
         List<Object[]> tries = new ArrayList<>();                        // {language, word}
         String own = Topics.stripArticle(l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query));
-        // a thing must be what the photo is of (one of its first tags): "pants" is also a tag of a man falling
-        int tags = isNounLookup(m, l) || l.source == Lang.DE && !own.isEmpty() && Character.isUpperCase(own.charAt(0)) ? 3 : 0;
+        // a thing must be what the photo is of (one of its first three tags): "pants" is also a tag of a man
+        // falling. A quality or an action is harder to show: the word must be one of the first two tags (a
+        // photo of a woman jumping with an umbrella that is also tagged "demütig" far back is not humble), or
+        // the third when the photo is tagged with the translation too.
+        boolean thing = isNounLookup(m, l) || l.source == Lang.DE && !own.isEmpty() && Character.isUpperCase(own.charAt(0));
+        int tags = thing ? 3 : 2;
         if (StockPhotos.searchable(l.source) && !own.isEmpty() && own.split(" ").length <= 2) tries.add(new Object[]{l.source, own});
         if (l.source != Lang.DE && de != null && !de.isEmpty() && de.split(" ").length <= 2) tries.add(new Object[]{Lang.DE, de});
         String en = englishWord(l);
@@ -486,7 +490,9 @@ final class MeaningSource {
         for (Object[] t : StockPhotos.enabled() ? tries : new ArrayList<Object[]>()) {
             String url;
             try {
-                url = StockPhotos.best(net.get(StockPhotos.searchUrl((Lang) t[0], (String) t[1])), (String) t[1], tags);
+                // the translation in the other search language (fleißig ↔ diligent), for a quality or an action
+                String also = thing ? null : t[0] == Lang.DE ? en : de;
+                url = StockPhotos.best(net.get(StockPhotos.searchUrl((Lang) t[0], (String) t[1])), (String) t[1], tags, also);
             } catch (IOException e) {
                 // busy or offline: tried again later; refused for good (bad key, 403): no picture
                 if (temporary(e)) m.incomplete = true;
