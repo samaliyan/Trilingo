@@ -648,4 +648,105 @@
     <string name="lesson_progress_desc">Card %1$d of %2$d</string>
     <string name="lesson_option_desc">Answer: %1$s</string>
     <string name="lesson_word_desc">Word: %1$s</string>
+    <!-- 1.32: grammar path states, streak, certificate, daily grammar review, My mistakes, Find my level -->
+    <string name="gx_more">More</string>
+    <string name="gx_mastered">mastered</string>
+    <string name="gx_node_todo">Lesson %1$d, not started</string>
+    <string name="gx_node_current">Lesson %1$d, your next lesson</string>
+    <string name="gx_node_done">Lesson %1$d, done</string>
+    <plurals name="gx_node_done_stars">
+        <item quantity="one">Lesson %1$d, done, %2$d star</item>
+        <item quantity="other">Lesson %1$d, done, %2$d stars</item>
+    </plurals>
+    <string name="gx_node_mastered">Lesson %1$d, mastered, 3 stars</string>
+    <string name="gx_node_due">Lesson %1$d, review due</string>
+    <plurals name="gx_streak_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="gx_streak_desc">
+        <item quantity="one">Grammar streak: %1$d day</item>
+        <item quantity="other">Grammar streak: %1$d days</item>
+    </plurals>
+    <string name="gx_streak_best">Best: %1$d</string>
+    <string name="gx_streak_not_today">no grammar yet today</string>
+    <string name="gx_level_complete">%1$s complete</string>
+    <string name="gx_certificate">Certificate</string>
+    <string name="gx_certificate_desc">Certificate for %1$s</string>
+    <string name="gx_cert_head">Certificate of completion</string>
+    <string name="gx_cert_title">%1$s grammar %2$s</string>
+    <string name="gx_cert_facts">%1$d lessons done\n%2$d of %3$d stars</string>
+    <string name="gx_cert_date">Completed on %1$s</string>
+    <string name="gx_cert_share">I finished all %3$d lessons of %1$s grammar %2$s in Trilingo (%4$d of %5$d stars) on %6$s.</string>
+    <string name="gx_share">Share</string>
+    <string name="gx_daily_title">Today\'s grammar review</string>
+    <plurals name="gx_daily_questions">
+        <item quantity="one">Grammar: %1$d question</item>
+        <item quantity="other">Grammar: %1$d questions</item>
+    </plurals>
+    <string name="gx_daily_note">Review</string>
+    <string name="gx_daily_review_note">A few questions from grammar lessons that are due for review.</string>
+    <string name="gx_daily_review_note_short">From lessons due for review</string>
+    <string name="gx_daily_start">Start the grammar questions</string>
+    <string name="gx_daily_sub">From lessons due for review. A wrong answer goes to My mistakes.</string>
+    <string name="gx_daily_progress">Grammar %1$d of %2$d</string>
+    <string name="gx_question_of">Question %1$d of %2$d</string>
+    <string name="gx_daily_result">%1$d of %2$d right</string>
+    <string name="gx_daily_done_today">Today\'s grammar review is done. See you tomorrow!</string>
+    <string name="gx_daily_nothing">No grammar lesson is due for review today.</string>
+    <string name="gx_next">Next</string>
+    <string name="gx_finish">Finish</string>
+    <string name="gx_done">Done</string>
+    <string name="gx_back_to_path">Back</string>
+    <string name="gx_back_to_list">Back to my mistakes</string>
+    <string name="gq_type_answer">Type the answer</string>
+    <string name="gq_check">Check</string>
+    <string name="gq_right_answer">Right answer: %1$s</string>
+    <string name="gq_open_lesson">Open lesson</string>
+    <string name="gq_open_lesson_desc">Open lesson: %1$s</string>
+    <string name="gx_mistakes">My mistakes</string>
+    <string name="gx_mistakes_none_short">None yet</string>
+    <plurals name="gx_mistakes_n">
+        <item quantity="one">%1$d to practise</item>
+        <item quantity="other">%1$d to practise</item>
+    </plurals>
+    <plurals name="gx_mistakes_count">
+        <item quantity="one">%1$d question you answered wrong. Answer it right twice in Practice and it leaves the list.</item>
+        <item quantity="other">%1$d questions you answered wrong. Answer one right twice in Practice and it leaves the list.</item>
+    </plurals>
+    <string name="gx_mistakes_empty">No mistakes yet</string>
+    <string name="gx_mistakes_empty_hint">Grammar questions you answer wrong (in lessons and reviews) are kept here to practise again.</string>
+    <string name="gx_practice_these">Practice these</string>
+    <string name="gx_practice_progress">Practice %1$d of %2$d</string>
+    <string name="gx_your_answer">Your answer: %1$s</string>
+    <string name="gx_mistake_remove">Remove this mistake</string>
+    <string name="gx_mistake_removed">Mistake removed</string>
+    <string name="gx_mistake_once_right">Right once — once more and it leaves the list</string>
+    <string name="gx_mistake_cleared">Right twice: off the list!</string>
+    <plurals name="gx_mistakes_cleared_n">
+        <item quantity="one">%1$d mistake left the list</item>
+        <item quantity="other">%1$d mistakes left the list</item>
+    </plurals>
+    <string name="gx_find_level">Find my level</string>
+    <string name="gx_find_level_title">Not sure where to start?</string>
+    <string name="gx_find_level_note">A short test finds your level.</string>
+    <string name="gx_placement_title">Which level are you?</string>
+    <string name="gx_placement_note">About 15 questions, from A1 up to B2. Two wrong answers end a level. Then you can mark the lessons below your level as known and start at the right lesson.</string>
+    <string name="gx_placement_note_fa">حدود ۱۵ سؤال از A1 تا B2. با دو جواب غلط در یک سطح، آزمون تمام می‌شود و سطح مناسب شما پیشنهاد می‌شود.</string>
+    <string name="gx_placement_start">Start the test</string>
+    <string name="gx_placement_progress">Find my level · %1$d</string>
+    <string name="gx_placement_level">Level %1$s · %2$s</string>
+    <string name="gx_placement_your_level">Your level</string>
+    <string name="gx_placement_passed">You know %1$s well.</string>
+    <string name="gx_placement_none_passed">Start from the beginning: the first lessons are quick.</string>
+    <plurals name="gx_placement_mark">
+        <item quantity="one">Mark %1$d lesson below as known</item>
+        <item quantity="other">Mark %1$d lessons below as known</item>
+    </plurals>
+    <plurals name="gx_placement_marked">
+        <item quantity="one">%1$d lesson marked as known</item>
+        <item quantity="other">%1$d lessons marked as known</item>
+    </plurals>
+    <string name="gx_placement_start_at">Start at “%1$s”</string>
+    <string name="gx_placement_again">Take the test again</string>
 </resources>

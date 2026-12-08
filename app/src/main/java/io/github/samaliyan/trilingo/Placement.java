@@ -1,0 +1,110 @@
+package io.github.samaliyan.trilingo;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+/**
+ * "Find my level": a short test from A1 up to B2. Each level asks two to four questions: two wrong answers end
+ * the test at that level, three right answers (or four questions with one wrong) pass it and the next level
+ * starts. The suggested level is the first one not passed (C1 when all four were passed). Pure Java.
+ */
+final class Placement {
+    static final String[] LEVELS = {"A1", "A2", "B1", "B2"};
+    /** Wrong answers that end the test at a level. */
+    static final int FAIL = 2;
+    /** Right answers that pass a level. */
+    static final int PASS = 3;
+    /** Questions of a level at most. */
+    static final int MAX = 4;
+
+    private final int[] right = new int[LEVELS.length], wrong = new int[LEVELS.length];
+    private int level;
+    private boolean over;
+
+    /** The level being asked, or null when the test is over. */
+    String level() {
+        return over ? null : LEVELS[level];
+    }
+
+    boolean over() {
+        return over;
+    }
+
+    /** Questions answered so far (all levels). */
+    int answered() {
+        int n = 0;
+        for (int i = 0; i < LEVELS.length; i++) n += right[i] + wrong[i];
+        return n;
+    }
+
+    int right(int levelIndex) {
+        return right[levelIndex];
+    }
+
+    int wrong(int levelIndex) {
+        return wrong[levelIndex];
+    }
+
+    /** The answer to a question of the current level. */
+    void answer(boolean ok) {
+        if (over) return;
+        if (ok) right[level]++;
+        else wrong[level]++;
+        if (wrong[level] >= FAIL) over = true;
+        else if (right[level] >= PASS || right[level] + wrong[level] >= MAX) next();
+    }
+
+    /** The level has no questions to ask: the test ends there (it cannot say more). */
+    void noQuestions() {
+        over = true;
+    }
+
+    private void next() {
+        level++;
+        if (level >= LEVELS.length) {
+            level = LEVELS.length;
+            over = true;
+        }
+    }
+
+    /** Levels passed, from A1 on. */
+    int passed() {
+        return level;
+    }
+
+    /** The names of the levels passed ("A1", "A2" …). */
+    List<String> passedLevels() {
+        return new ArrayList<>(Arrays.asList(LEVELS).subList(0, Math.min(level, LEVELS.length)));
+    }
+
+    /** The level to start at: the first one not passed; C1 when all were passed. */
+    String suggested() {
+        return level >= LEVELS.length ? "C1" : LEVELS[level];
+    }
+
+    /** The lessons of the levels passed that are not done yet (those "Mark as known" marks). */
+    static List<Grammar.Lesson> below(List<Grammar.Lesson> all, List<String> passed, GrammarProgress p) {
+        List<Grammar.Lesson> out = new ArrayList<>();
+        for (Grammar.Lesson l : all) if (passed.contains(l.level) && !p.done(l.id)) out.add(l);
+        return out;
+    }
+
+    /** The first lesson not done of the level (or the level's first lesson), or null when it has none. */
+    static Grammar.Lesson start(List<Grammar.Lesson> all, String level, GrammarProgress p) {
+        Grammar.Lesson first = null;
+        for (Grammar.Lesson l : all) {
+            if (!l.level.equals(level)) continue;
+            if (first == null) first = l;
+            if (!p.done(l.id)) return l;
+        }
+        return first;
+    }
+
+    /** The lessons of a level, in order (the test picks its questions from them). */
+    static List<Grammar.Lesson> of(List<Grammar.Lesson> all, String level) {
+        List<Grammar.Lesson> out = new ArrayList<>();
+        for (Grammar.Lesson l : all) if (l.level.equals(level)) out.add(l);
+        return out;
+    }
+}

@@ -94,6 +94,8 @@ public final class ReviewActivity extends Activity {
         h.setGravity(Gravity.CENTER);
         h.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), 0);
         c.addView(h, Page.full());
+        View grammar = grammarCard();
+        if (grammar != null) c.addView(grammar, Page.full(ui.dp(24), 0));
         if (nb.due(folder(), recent(), Long.MAX_VALUE, 1).isEmpty()) {
             TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
             hint.setText(R.string.review_empty_hint);
@@ -109,6 +111,38 @@ public final class ReviewActivity extends Activity {
         lp.gravity = Gravity.CENTER_HORIZONTAL;
         lp.topMargin = ui.dp(24);
         c.addView(anyway, lp);
+    }
+
+    /** Back from today's grammar review: the summary without its card. */
+    @Override protected void onRestart() {
+        super.onRestart();
+        if (queue.isEmpty() && page != null && Lexicon.grammar() != null) empty();
+    }
+
+    /**
+     * "Grammar: 3 questions" when grammar lessons are due for review and today's grammar review is not done
+     * yet (only in the review of all words, not of one folder). Null otherwise.
+     */
+    private View grammarCard() {
+        if (getIntent().getStringExtra(EXTRA_FOLDER) != null && !ALL_SAVED.equals(getIntent().getStringExtra(EXTRA_FOLDER))) return null;
+        int n = GrammarReviewActivity.plan(this).size();
+        if (n == 0) return null;
+        LinearLayout b = new LinearLayout(this);
+        b.setOrientation(LinearLayout.VERTICAL);
+        b.setBackground(ui.ripple(ui.outline(GrammarViews.orangeSoft(ui), GrammarViews.orangeLine(ui), 18), 18));
+        b.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(16));
+        TextView t = ui.text(17, ui.text, Ui.MEDIUM);
+        t.setText(getResources().getQuantityString(R.plurals.gx_daily_questions, n, n));
+        b.addView(t, Page.full());
+        TextView s = ui.text(14, ui.sub, Ui.REGULAR);
+        s.setText(R.string.gx_daily_review_note);
+        s.setLineSpacing(0, 1.2f);
+        b.addView(s, Page.full(ui.dp(4), ui.dp(12)));
+        TextView go = ui.pill(getString(R.string.gx_daily_start), true);
+        go.setOnClickListener(Ui.once(v -> startActivity(new android.content.Intent(this, GrammarReviewActivity.class))));
+        b.addView(go, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(46)));
+        b.setOnClickListener(Ui.once(v -> startActivity(new android.content.Intent(this, GrammarReviewActivity.class))));
+        return b;
     }
 
     private LinearLayout card(Notebook.Card c) {

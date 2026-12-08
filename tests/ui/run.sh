@@ -434,6 +434,64 @@ sleep 1.5
 expect "continued at card 2" "^Card 2 of \d+$"
 tap "Close lesson"
 sleep 1
+# 1.32: the path's circles say their state, the grammar streak, Find my level, My mistakes, the menu
+scroll_top
+shot 03q2_path_states 1
+expect "grammar streak" "^Grammar streak: 1 day$"
+expect "Find my level on the path" "^Find my level$"
+scroll_to "a done lesson's circle" "^Lesson \d+, (done|mastered).*" && log "ok: a done lesson's circle says so"
+scroll_to "the next lesson's circle" "^Lesson \d+, your next lesson$" && log "ok: the next lesson's circle says so"
+scroll_top
+tap "Find my level" "^Find my level$"
+sleep 1.5
+shot 03q3_placement_intro 1
+expect "placement test start" "^Start the test$"
+tap "Start the test"
+sleep 1
+expect "first placement question" "^Question 1$"
+shot 03q4_placement_question 1
+for i in $(seq 1 90); do
+  [ -n "$(nfind r "^Your level$")" ] && break
+  p=$(nfind n "^Next$"); if [ -n "$p" ]; then adb shell input tap $p; sleep 1; continue; fi
+  p=$(nfind a "^(Answer|Word): .*"); [ -n "$p" ] && adb shell input tap $p
+  sleep 0.6
+  # the Next button may be just below the screen on a small phone
+  [ -z "$(nfind n "^Next$")" ] && [ -n "$(nfind ok "^(Correct!|Not quite\.)$")" ] && { adb shell input swipe 540 1400 540 700 300; sleep 0.5; }
+done
+shot 03q5_placement_result 1
+expect "placement result" "^Your level$"
+expect "suggested level" "^Your level (A1|A2|B1|B2|C1)$"
+expect "Take the test again"
+back                     # placement result → path
+sleep 1
+scroll_to "My mistakes row" "^My mistakes$"
+tap "My mistakes" "^My mistakes$"
+sleep 1.5
+shot 03q6_my_mistakes 1
+if [ -n "$(nfind p "^Practice these$")" ]; then
+  tap "Practice these"
+  sleep 1
+  for i in $(seq 1 90); do
+    [ -n "$(nfind r "^Back to my mistakes$")" ] && break
+    p=$(nfind n "^(Next|Finish)$"); if [ -n "$p" ]; then adb shell input tap $p; sleep 1; continue; fi
+    p=$(nfind a "^Answer: .*"); [ -n "$p" ] && adb shell input tap $p
+    sleep 0.6
+    [ -z "$(nfind n "^(Next|Finish)$")" ] && [ -n "$(nfind ok "^(Correct!|Not quite\.)$")" ] && { adb shell input swipe 540 1400 540 700 300; sleep 0.5; }
+  done
+  shot 03q7_mistakes_practiced 1
+  expect "practice result" "^Back to my mistakes$"
+else
+  expect "no mistakes yet" "^No mistakes yet$"
+fi
+back                     # my mistakes → path
+sleep 1
+tap "More"
+sleep 1
+shot 03q8_grammar_menu 1
+expect "menu: Find my level" "^Find my level$"
+expect "menu: My mistakes" "^My mistakes$"
+back                     # menu
+scroll_top
 tap "English grammar"
 sleep 1
 shot 03r_grammar_english_list 1
