@@ -6,7 +6,7 @@ cat: tenses
 title.fa: گذشته‌ی ساده (Präteritum) در متن‌های نوشتاری
 title.en: The Präteritum (written past)
 title.de: Das Präteritum
-keys: Präteritum, Imperfekt, simple past, گذشته ساده, ماضی مطلق, ging, kam, machte, sagte, داستان, schwache Verben, starke Verben, Mischverben, war, hatte, wurde, konnte, Erzählung, روایت
+keys: Präteritum, Imperfekt, simple past, گذشته ساده, ماضی مطلق, ging, kam, machte, sagte, داستان, schwache Verben, starke Verben, Mischverben, war, hatte, wurde, konnte, Erzählung, روایت, گذشته ساده در آلمانی چیست, کی از Präteritum استفاده کنم, فرق Präteritum و Perfekt, گذشته فعل بی‌قاعده چطور ساخته می‌شود
 tags: de-strong-verb
 see: de-perfekt, de-praeteritum-basic, de-plusquamperfekt
 --- fa
@@ -86,6 +86,21 @@ Typischer Fehler: eine Endung bei ich oder er: Ich kame zu spät. → Ich kam zu
 Typischer Fehler: das Präfix bleibt am Verb: Der Zug ankam um acht. → Der Zug kam um acht an.
 
 Hinweis: Starke Verben lernt man am besten mit drei Stammformen: gehen – ging – gegangen, schreiben – schrieb – geschrieben, nehmen – nahm – genommen.
+--- summary.fa
+• Präteritum گذشته‌ی نوشتاری است، برای داستان، خبر و گزارش: Er ging nach Hause.
+• باقاعده = ریشه + te + پسوند: ich machte, wir machten
+• بی‌قاعده ریشه‌ی تازه می‌گیرد و ich و er پسوند ندارند: gehen → ging, kommen → kam
+• در گفتار هم برای sein، haben و مُدال‌ها به کار می‌رود: war, hatte, konnte
+--- summary.en
+• The Präteritum is the written past, used in stories, news and reports: Er ging nach Hause.
+• Regular = stem + te + ending: ich machte, wir machten
+• Irregular verbs get a new stem, with no ending for ich and er: gehen → ging, kommen → kam
+• Also used in speech for sein, haben and modal verbs: war, hatte, konnte
+--- summary.de
+• Das Präteritum ist die Vergangenheit der Schriftsprache, für Geschichten, Nachrichten und Berichte: Er ging nach Hause.
+• Regelmäßig = Stamm + te + Endung: ich machte, wir machten
+• Unregelmäßig: neuer Stamm, keine Endung bei ich und er: gehen → ging, kommen → kam
+• Auch mündlich bei sein, haben und Modalverben: war, hatte, konnte
 --- table
 Person | machen | gehen | denken
 ich | machte | ging | dachte
@@ -112,7 +127,7 @@ cat: tenses
 title.fa: گذشته‌ی بعید (Plusquamperfekt): hatte gemacht، war gegangen
 title.en: The past perfect: hatte gemacht, war gegangen
 title.de: Das Plusquamperfekt
-keys: Plusquamperfekt, past perfect, گذشته بعید, ماضی بعید, hatte, war, nachdem, vorher, hatte gemacht, war gegangen, vorher, schon, Vorzeitigkeit, رفته بودم
+keys: Plusquamperfekt, past perfect, گذشته بعید, ماضی بعید, hatte, war, nachdem, vorher, hatte gemacht, war gegangen, vorher, schon, Vorzeitigkeit, رفته بودم, ماضی بعید در آلمانی چیست, گذشته بعید چطور ساخته می‌شود, کی از Plusquamperfekt استفاده کنم, بعد از nachdem چه زمانی بیاید
 see: de-perfekt, de-praeteritum, de-temporal-clauses
 --- fa
 Plusquamperfekt کاری را نشان می‌دهد که قبل از یک کار دیگر در گذشته انجام شده بود. ساختار: hatte یا war (گذشته‌ی haben/sein) + Partizip II.
@@ -174,6 +189,18 @@ Typischer Fehler: Plusquamperfekt für eine einfache, ferne Vergangenheit: Letzt
 Typischer Fehler: nachdem vor einem Nomen: Nachdem dem Essen … → Nach dem Essen …
 
 Hinweis: Mündlich ersetzt man das Plusquamperfekt oft durch Perfekt oder Präteritum mit vorher oder schon.
+--- summary.fa
+• Plusquamperfekt = hatte یا war + Partizip II: Ich hatte gegessen.
+• برای کاری که پیش از کار دیگری در گذشته تمام شده بود: Nachdem er gegessen hatte, ging er.
+• انتخاب hatte یا war مثل Perfekt است: Sie war schon gegangen.
+--- summary.en
+• Plusquamperfekt = hatte or war + past participle: Ich hatte gegessen.
+• For an action finished before another past action: Nachdem er gegessen hatte, ging er.
+• hatte or war is chosen as in the Perfekt: Sie war schon gegangen.
+--- summary.de
+• Plusquamperfekt = hatte oder war + Partizip II: Ich hatte gegessen.
+• Für eine Handlung, die vor einer anderen Handlung in der Vergangenheit abgeschlossen war: Nachdem er gegessen hatte, ging er.
+• hatte oder war wählt man wie im Perfekt: Sie war schon gegangen.
 --- table
 Person | machen | gehen
 ich | hatte gemacht | war gegangen
@@ -200,7 +227,7 @@ cat: sentences
 title.fa: جمله‌ی موصولی: der Mann, der …، das Buch, das …
 title.en: Relative clauses: der Mann, der … / das Buch, das …
 title.de: Relativsätze
-keys: Relativsatz, relative clause, جمله موصولی, که, der die das, dem, den, dessen, deren, who, which, wo, was, Relativpronomen, wo, worüber, whose, ضمیر موصولی
+keys: Relativsatz, relative clause, جمله موصولی, که, der die das, dem, den, dessen, deren, who, which, wo, was, Relativpronomen, wo, worüber, whose, ضمیر موصولی, جمله موصولی در آلمانی چطور ساخته می‌شود, «که» در آلمانی چه می‌شود, der یا den در جمله موصولی, فرق dessen و deren
 words: dessen, deren, denen, welcher
 see: de-weil-dass, de-dative, de-genitive
 --- fa
@@ -271,6 +298,21 @@ Typischer Fehler: Verb an Position 2: Die Frau, die wohnt neben mir … → Die 
 Typischer Fehler: ein zusätzliches Pronomen wie im Persischen: Die Frau, mit der ich mit ihr arbeite … → Die Frau, mit der ich arbeite …
 
 Hinweis: Das Relativpronomen kann nie wegfallen, und die Kommas sind Pflicht.
+--- summary.fa
+• ضمیر موصولی جنس و شمارش را از اسم قبلی می‌گیرد: der Mann, der dort steht
+• حالتش را نقش آن در جمله‌ی موصولی تعیین می‌کند: der Mann, den ich kenne
+• فعل صرف‌شده به آخر جمله‌ی موصولی می‌رود: das Buch, das ich lese
+• برای مالکیت dessen یا deren: die Frau, deren Sohn hier wohnt
+--- summary.en
+• The relative pronoun takes gender and number from the noun before it: der Mann, der dort steht
+• Its case depends on its role inside the relative clause: der Mann, den ich kenne
+• The conjugated verb goes to the end of the relative clause: das Buch, das ich lese
+• For possession use dessen or deren: die Frau, deren Sohn hier wohnt
+--- summary.de
+• Das Relativpronomen richtet sich in Genus und Numerus nach dem Bezugswort: der Mann, der dort steht
+• Der Kasus hängt von seiner Rolle im Relativsatz ab: der Mann, den ich kenne
+• Das konjugierte Verb steht am Ende des Relativsatzes: das Buch, das ich lese
+• Besitz mit dessen oder deren: die Frau, deren Sohn hier wohnt
 --- table
  | maskulin | feminin | neutral | Plural
 Nominativ | der | die | das | die
@@ -295,7 +337,7 @@ cat: verbs
 title.fa: مصدر با zu: Ich habe keine Zeit, zu …
 title.en: Infinitive with zu
 title.de: Infinitiv mit zu
-keys: zu Infinitiv, infinitive, مصدر, zu, anzufangen, Lust haben, versuchen, vergessen, es ist wichtig, ohne zu, statt zu, anstatt zu, brauchen zu, haben zu, کردن
+keys: zu Infinitiv, infinitive, مصدر, zu, anzufangen, Lust haben, versuchen, vergessen, es ist wichtig, ohne zu, statt zu, anstatt zu, brauchen zu, haben zu, کردن, کی zu قبل از مصدر بگذارم, مصدر با zu یا بدون zu, anzufangen یعنی چه, zu در فعل جداشدنی کجا می‌آید
 words: ohne, anstatt
 see: de-um-zu-damit, de-separable-verbs, de-modal-verbs
 --- fa
@@ -365,6 +407,21 @@ Typischer Fehler: zu nach Modalverben: Ich muss heute zu arbeiten. → Ich muss 
 Typischer Fehler: zu vor dem trennbaren Verb: Ich habe vergessen, zu anrufen. → Ich habe vergessen, anzurufen.
 
 Hinweis: nicht/nur brauchen + zu (Du brauchst nicht zu kommen) und haben + zu im Sinne von müssen (Ich habe viel zu tun).
+--- summary.fa
+• بعد از بسیاری از فعل‌ها، اسم‌ها و صفت‌ها مصدر با zu می‌آید: Ich habe keine Lust zu arbeiten.
+• zu درست پیش از مصدر و در آخر جمله می‌آید: Es ist wichtig, Deutsch zu lernen.
+• در فعل‌های جداشدنی zu وسط فعل می‌آید: anfangen → anzufangen
+• بعد از فعل‌های مُدال zu نمی‌آید: Ich kann schwimmen.
+--- summary.en
+• After many verbs, nouns and adjectives the infinitive takes zu: Ich habe keine Lust zu arbeiten.
+• zu comes right before the infinitive at the end of the clause: Es ist wichtig, Deutsch zu lernen.
+• With separable verbs zu goes in the middle: anfangen → anzufangen
+• No zu after modal verbs: Ich kann schwimmen.
+--- summary.de
+• Nach vielen Verben, Nomen und Adjektiven steht der Infinitiv mit zu: Ich habe keine Lust zu arbeiten.
+• zu steht direkt vor dem Infinitiv am Satzende: Es ist wichtig, Deutsch zu lernen.
+• Bei trennbaren Verben steht zu in der Mitte: anfangen → anzufangen
+• Nach Modalverben steht kein zu: Ich kann schwimmen.
 --- examples
 Ich habe keine Lust, heute *zu kochen*. | امروز حوصله‌ی آشپزی ندارم. | I don't feel like cooking today.
 Es ist wichtig, jeden Tag *zu üben*. | مهم است که هر روز تمرین کنیم. | It's important to practise every day.
@@ -383,7 +440,7 @@ cat: sentences
 title.fa: هدف: um … zu و damit (برای اینکه)
 title.en: Purpose: um … zu and damit (in order to)
 title.de: Finalsätze: um … zu und damit
-keys: um zu, damit, purpose, in order to, هدف, برای اینکه, تا, Finalsatz, wozu, für, zum, um zu können, برای
+keys: um zu, damit, purpose, in order to, هدف, برای اینکه, تا, Finalsatz, wozu, für, zum, um zu können, برای, فرق um zu و damit, um zu یا damit, «برای اینکه» در آلمانی چه می‌شود, هدف را در آلمانی چطور بگویم
 words: um, damit, wozu
 see: de-infinitive-zu, de-weil-dass
 --- fa
@@ -441,6 +498,18 @@ Typischer Fehler: um … zu bei verschiedenen Subjekten: Ich spreche langsam, um
 Typischer Fehler: wollen im damit-Satz: …, damit du ein Eis kaufen willst. → …, damit du ein Eis kaufst.
 
 Hinweis: Kurz geht es auch mit für + Nomen oder zum + Infinitiv: Ich brauche eine Brille zum Lesen.
+--- summary.fa
+• um … zu برای هدف، وقتی فاعل هر دو بخش یکی است: Ich lerne Deutsch, um in Berlin zu arbeiten.
+• damit وقتی فاعل‌ها فرق دارند: Ich erkläre es, damit du es verstehst.
+• در جمله‌ی damit فعل صرف‌شده به آخر می‌رود و در um … zu مصدر با zu در آخر است.
+--- summary.en
+• um … zu expresses purpose when both parts have the same subject: Ich lerne Deutsch, um in Berlin zu arbeiten.
+• damit is used when the subjects are different: Ich erkläre es, damit du es verstehst.
+• In a damit clause the conjugated verb goes to the end; with um … zu the zu-infinitive comes last.
+--- summary.de
+• um … zu drückt einen Zweck aus, wenn beide Teile dasselbe Subjekt haben: Ich lerne Deutsch, um in Berlin zu arbeiten.
+• damit bei verschiedenen Subjekten: Ich erkläre es, damit du es verstehst.
+• Im damit-Satz steht das konjugierte Verb am Ende, bei um … zu der Infinitiv mit zu.
 --- examples
 Ich spare Geld, *um* ein Auto *zu kaufen*. | پول جمع می‌کنم تا ماشین بخرم. | I'm saving money to buy a car.
 Er steht früh auf, *um* den Bus nicht *zu verpassen*. | زود بیدار می‌شود تا اتوبوس را از دست ندهد. | He gets up early so as not to miss the bus.
@@ -459,7 +528,7 @@ cat: passive
 title.fa: جمله‌ی مجهول (Passiv): wird gemacht، wurde gebaut
 title.en: The passive: wird gemacht, wurde gebaut
 title.de: Das Passiv (Vorgangspassiv)
-keys: Passiv, passive, مجهول, werden, wird gemacht, wurde, worden, von, durch, Vorgangspassiv, worden, geworden, Passiv Präteritum, Passiv Perfekt, durch, ساخته شد
+keys: Passiv, passive, مجهول, werden, wird gemacht, wurde, worden, von, durch, Vorgangspassiv, worden, geworden, Passiv Präteritum, Passiv Perfekt, durch, ساخته شد, مجهول در آلمانی چطور ساخته می‌شود, فرق worden و geworden, von یا durch در مجهول, گذشته مجهول در آلمانی
 see: de-future, de-passive-advanced, de-perfekt
 --- fa
 در جمله‌ی مجهول، خود کار مهم است نه انجام‌دهنده‌اش. ساختار: werden (صرف‌شده) + Partizip II (آخر جمله).
@@ -529,6 +598,21 @@ Typischer Fehler: geworden statt worden: Das Auto ist repariert geworden. → Da
 Typischer Fehler: falscher Kasus nach von: von meinen Bruder → von meinem Bruder.
 
 Hinweis: von + Dativ für Personen, durch + Akkusativ für Mittel oder Ursachen: Die Stadt wurde durch ein Erdbeben zerstört.
+--- summary.fa
+• مجهول = werden + Partizip II: Das Haus wird gebaut.
+• گذشته‌ی ساده با wurde: Das Haus wurde gebaut.
+• Perfekt با sein و worden (نه geworden): Das Haus ist gebaut worden.
+• کننده با von (شخص) یا durch (وسیله یا علت): Das Bild wurde von Picasso gemalt.
+--- summary.en
+• Passive = werden + past participle: Das Haus wird gebaut.
+• Simple past with wurde: Das Haus wurde gebaut.
+• Perfekt with sein and worden (not geworden): Das Haus ist gebaut worden.
+• The doer with von (a person) or durch (a means or cause): Das Bild wurde von Picasso gemalt.
+--- summary.de
+• Passiv = werden + Partizip II: Das Haus wird gebaut.
+• Präteritum mit wurde: Das Haus wurde gebaut.
+• Perfekt mit sein und worden (nicht geworden): Das Haus ist gebaut worden.
+• Der Handelnde mit von (Person) oder durch (Mittel, Ursache): Das Bild wurde von Picasso gemalt.
 --- table
 Zeit | Aktiv | Passiv
 Präsens | *Man* *repariert* das Auto. | Das Auto *wird repariert*.
@@ -553,7 +637,7 @@ cat: cases
 title.fa: حالت ملکی (Genitiv): des Mannes، der Frau
 title.en: The genitive case: des Mannes, der Frau
 title.de: Der Genitiv
-keys: Genitiv, genitive, ملکی, اضافه, des, eines, -s, -es, wessen, von, whose, of, Genitiv Endung, Peters, Klaus', apostrophe, کسره اضافه
+keys: Genitiv, genitive, ملکی, اضافه, des, eines, -s, -es, wessen, von, whose, of, Genitiv Endung, Peters, Klaus', apostrophe, کسره اضافه, حالت ملکی در آلمانی چیست, کی des بگویم, s آخر اسم برای مالکیت, Genitiv یا von
 words: des, eines, wessen, wegen, trotz, während, statt
 see: de-dative, de-prep-genitive, de-relative-clauses
 --- fa
@@ -626,6 +710,21 @@ Typischer Fehler: Apostroph wie im Englischen: Sara's Bruder → Saras Bruder.
 Typischer Fehler: -s bei femininen Nomen: der Fraus → der Frau.
 
 Hinweis: Namen auf s, ß, x, z bekommen nur einen Apostroph: Klaus' Auto.
+--- summary.fa
+• Genitiv مالکیت را نشان می‌دهد و بعد از اسم اصلی می‌آید: das Auto des Vaters
+• مذکر و خنثی: des یا eines و پسوند -s یا -es روی اسم: des Mannes, des Kindes
+• مؤنث و جمع: der و بدون پسوند: die Tasche der Frau
+• در گفتار بیشتر von + Dativ می‌گویند: das Auto von meinem Vater
+--- summary.en
+• The genitive shows possession and follows the main noun: das Auto des Vaters
+• Masculine and neuter: des or eines, plus -s or -es on the noun: des Mannes, des Kindes
+• Feminine and plural: der, no ending: die Tasche der Frau
+• In speech von + dative is more common: das Auto von meinem Vater
+--- summary.de
+• Der Genitiv zeigt Besitz und steht nach dem Bezugswort: das Auto des Vaters
+• Maskulin und neutral: des oder eines, Nomen mit -s oder -es: des Mannes, des Kindes
+• Feminin und Plural: der, ohne Endung: die Tasche der Frau
+• Mündlich oft von + Dativ: das Auto von meinem Vater
 --- table
  | maskulin | feminin | neutral | Plural
 Genitiv | des Mannes | der Frau | des Kindes | der Kinder
@@ -648,7 +747,7 @@ cat: prepositions
 title.fa: حرف اضافه‌های Genitiv: wegen، trotz، während، statt
 title.en: Genitive prepositions: wegen, trotz, während, statt
 title.de: Präpositionen mit Genitiv
-keys: wegen, trotz, während, statt, anstatt, innerhalb, außerhalb, aufgrund, به خاطر, با وجود, Genitiv Präposition, meinetwegen, deinetwegen, wegen weil, trotz obwohl, به دلیل
+keys: wegen, trotz, während, statt, anstatt, innerhalb, außerhalb, aufgrund, به خاطر, با وجود, Genitiv Präposition, meinetwegen, deinetwegen, wegen weil, trotz obwohl, به دلیل, wegen با چه حالتی می‌آید, فرق wegen و weil, فرق trotz و obwohl, «به خاطر» در آلمانی چه می‌شود
 words: wegen, trotz, während, statt, anstatt, innerhalb, außerhalb, aufgrund, meinetwegen
 see: de-genitive, de-concessive
 --- fa
@@ -711,6 +810,21 @@ Typischer Fehler: Akkusativ statt Genitiv: trotz den Regen → trotz des Regens.
 Typischer Fehler: fehlendes -s: während des Unterricht → während des Unterrichts.
 
 Hinweis: meinetwegen, deinetwegen, seinetwegen; umgangssprachlich heißt meinetwegen auch „von mir aus“.
+--- summary.fa
+• wegen، trotz، während، statt و innerhalb با Genitiv می‌آیند: wegen des Regens
+• wegen علت را می‌گوید و trotz یعنی «با وجود»: trotz des Wetters
+• wegen و trotz پیش از اسم می‌آیند، weil و obwohl جمله‌ی پیرو می‌سازند: Obwohl es regnet, …
+• در گفتار گاهی wegen با Dativ هم می‌آید: wegen dem Regen
+--- summary.en
+• wegen, trotz, während, statt and innerhalb take the genitive: wegen des Regens
+• wegen gives a reason, trotz means "despite": trotz des Wetters
+• wegen and trotz go before a noun; weil and obwohl start a subordinate clause: Obwohl es regnet, …
+• In speech wegen is sometimes used with the dative: wegen dem Regen
+--- summary.de
+• wegen, trotz, während, statt und innerhalb stehen mit Genitiv: wegen des Regens
+• wegen nennt einen Grund, trotz einen Gegengrund: trotz des Wetters
+• wegen und trotz stehen vor einem Nomen, weil und obwohl leiten einen Nebensatz ein: Obwohl es regnet, …
+• Mündlich steht wegen manchmal mit Dativ: wegen dem Regen
 --- examples
 *Wegen des Streiks* fahren heute keine Züge. | به خاطر اعتصاب امروز قطاری حرکت نمی‌کند. | Because of the strike no trains are running today.
 *Trotz des schlechten Wetters* sind wir gewandert. | با وجود هوای بد، پیاده‌روی کردیم. | Despite the bad weather we went hiking.
@@ -729,7 +843,7 @@ cat: conditionals
 title.fa: جمله‌ی شرطی غیرواقعی و آرزو (Konjunktiv II): wenn ich … wäre
 title.en: Unreal conditions and wishes (Konjunktiv II): wenn ich … wäre
 title.de: Konjunktiv II: irreale Bedingungen und Wünsche
-keys: Konjunktiv II, conditional, شرطی, آرزو, wish, if I were, würde, wäre, hätte, wenn, irreal, Ratschlag, wenn ich Zeit hätte, an deiner Stelle, ich wünschte, اگر … بودم, کاش
+keys: Konjunktiv II, conditional, شرطی, آرزو, wish, if I were, würde, wäre, hätte, wenn, irreal, Ratschlag, wenn ich Zeit hätte, an deiner Stelle, ich wünschte, اگر … بودم, کاش, «اگر … بودم» در آلمانی, «کاش» در آلمانی چه می‌شود, کی از würde استفاده کنم, درخواست مؤدبانه در آلمانی, جمله شرطی غیرواقعی
 words: wäre, hätte, würde, könnte, müsste, sollte, dürfte
 see: de-konjunktiv-polite, de-konjunktiv2-past, de-weil-dass, de-konjunktiv2-forms
 --- fa
@@ -808,6 +922,21 @@ Typischer Fehler: Umlaut fehlt: Wenn ich reich war … → Wenn ich reich wäre 
 Typischer Fehler: Indikativ im irrealen wenn-Satz: Wenn ich kann, würde ich helfen. → Wenn ich könnte, würde ich helfen.
 
 Hinweis: Der Konjunktiv II dient auch der Höflichkeit: Könnten Sie mir helfen?
+--- summary.fa
+• برای آرزو، شرط غیرواقعی، درخواست مؤدبانه و پیشنهاد: Wenn ich Zeit hätte, käme ich.
+• بیشتر فعل‌ها: würde + مصدر: Ich würde gern reisen.
+• sein، haben و مُدال‌ها شکل خودشان را دارند: wäre, hätte, könnte
+• پیشنهاد دادن: An deiner Stelle würde ich mehr schlafen.
+--- summary.en
+• For wishes, unreal conditions, polite requests and advice: Wenn ich Zeit hätte, käme ich.
+• Most verbs: würde + infinitive: Ich würde gern reisen.
+• sein, haben and modal verbs have their own forms: wäre, hätte, könnte
+• Giving advice: An deiner Stelle würde ich mehr schlafen.
+--- summary.de
+• Für Wünsche, irreale Bedingungen, höfliche Bitten und Ratschläge: Wenn ich Zeit hätte, käme ich.
+• Die meisten Verben: würde + Infinitiv: Ich würde gern reisen.
+• sein, haben und Modalverben haben eigene Formen: wäre, hätte, könnte
+• Ratschlag: An deiner Stelle würde ich mehr schlafen.
 --- table
 Person | sein | haben | werden | können
 ich | wäre | hätte | würde | könnte
@@ -834,7 +963,7 @@ cat: questions
 title.fa: سؤال غیرمستقیم: Weißt du, wo …? / ob …
 title.en: Indirect questions: Weißt du, wo …? / ob …
 title.de: Indirekte Fragen
-keys: indirekte Frage, indirect question, سؤال غیرمستقیم, ob, whether, if, Können Sie mir sagen, Wissen Sie, Ich frage mich, ob oder, wie viel, wie lange, آیا
+keys: indirekte Frage, indirect question, سؤال غیرمستقیم, ob, whether, if, Können Sie mir sagen, Wissen Sie, Ich frage mich, ob oder, wie viel, wie lange, آیا, فرق ob و wenn, «آیا» در آلمانی چه می‌شود, سؤال مؤدبانه در آلمانی, ترتیب کلمات در سؤال غیرمستقیم
 words: ob
 see: de-questions, de-weil-dass
 --- fa
@@ -895,6 +1024,18 @@ Typischer Fehler: dass nach dem Fragewort: Ich weiß nicht, wo dass er wohnt. �
 Typischer Fehler: ob fehlt: Ich weiß nicht, er kommt. → Ich weiß nicht, ob er kommt.
 
 Hinweis: ob … oder nicht: Ich weiß nicht, ob er kommt oder nicht.
+--- summary.fa
+• سؤال بله/نه با ob غیرمستقیم می‌شود: Ich weiß nicht, ob er kommt.
+• سؤال با کلمه‌ی پرسشی همان کلمه را نگه می‌دارد: Können Sie mir sagen, wo der Bahnhof ist?
+• فعل صرف‌شده به آخر جمله می‌رود و این شکل مؤدبانه‌تر است.
+--- summary.en
+• Yes/no questions become indirect with ob: Ich weiß nicht, ob er kommt.
+• Questions with a question word keep that word: Können Sie mir sagen, wo der Bahnhof ist?
+• The conjugated verb goes to the end; this form sounds more polite.
+--- summary.de
+• Ja/Nein-Fragen werden mit ob indirekt: Ich weiß nicht, ob er kommt.
+• W-Fragen behalten das Fragewort: Können Sie mir sagen, wo der Bahnhof ist?
+• Das konjugierte Verb steht am Ende; diese Form ist höflicher.
 --- examples
 Wissen Sie, *wann* der Zug *abfährt*? | می‌دانید قطار کی حرکت می‌کند؟ | Do you know when the train leaves?
 Ich weiß nicht, *ob* ich morgen Zeit *habe*. | نمی‌دانم فردا وقت دارم یا نه. | I don't know if I'll have time tomorrow.
@@ -913,7 +1054,7 @@ cat: verbs
 title.fa: فعل با حرف اضافه‌ی ثابت: warten auf، denken an … و darauf / worauf
 title.en: Verbs with prepositions: warten auf, denken an … and darauf / worauf
 title.de: Verben mit Präpositionen, da- und wo-Wörter
-keys: Präpositionalverb, verb preposition, warten auf, denken an, sich freuen auf, sich interessieren für, Angst haben vor, darauf, daran, worauf, woran, dafür, wofür, da-Wort, wo-Wort, sich erinnern an, sich ärgern über, sich gewöhnen an, bitten um, sich bewerben um, fragen nach, sich beschäftigen mit, davor, wovor
+keys: Präpositionalverb, verb preposition, warten auf, denken an, sich freuen auf, sich interessieren für, Angst haben vor, darauf, daran, worauf, woran, dafür, wofür, da-Wort, wo-Wort, sich erinnern an, sich ärgern über, sich gewöhnen an, bitten um, sich bewerben um, fragen nach, sich beschäftigen mit, davor, wovor, warten با چه حرف اضافه‌ای می‌آید, darauf یعنی چه, فرق worauf و auf wen, فعل‌های با حرف اضافه ثابت
 words: darauf, daran, dafür, damit, davon, darüber, worauf, woran, wofür, womit, wovon, worüber, warten, denken, träumen, sprechen, davor, wovor, erinnern, ärgern, gewöhnen, bewerben, kümmern
 see: de-reflexive-verbs, de-two-way-prepositions
 --- fa
@@ -994,6 +1135,21 @@ Typischer Fehler: Präposition + es: Ich warte auf es. → Ich warte darauf.
 Typischer Fehler: da-Wort für Personen: Ich denke oft daran (an meine Mutter). → Ich denke oft an sie.
 
 Hinweis: Umgangssprachlich hört man Auf was wartest du?; standardsprachlich heißt es Worauf wartest du?
+--- summary.fa
+• بعضی فعل‌ها حرف اضافه‌ی ثابت دارند که باید با فعل حفظ شود: warten auf, denken an
+• حالت اسم را خود حرف اضافه تعیین می‌کند: Ich warte auf den Bus.
+• برای چیزها da- یا wo- + حرف اضافه: Ich freue mich darauf. Worauf wartest du?
+• برای آدم‌ها حرف اضافه + ضمیر: Auf wen wartest du?
+--- summary.en
+• Some verbs have a fixed preposition to learn with the verb: warten auf, denken an
+• The preposition decides the case: Ich warte auf den Bus.
+• For things use da- or wo- + preposition: Ich freue mich darauf. Worauf wartest du?
+• For people use preposition + pronoun: Auf wen wartest du?
+--- summary.de
+• Manche Verben haben eine feste Präposition, die man mitlernt: warten auf, denken an
+• Die Präposition bestimmt den Kasus: Ich warte auf den Bus.
+• Für Sachen da- oder wo- + Präposition: Ich freue mich darauf. Worauf wartest du?
+• Für Personen Präposition + Pronomen: Auf wen wartest du?
 --- table
 Verb | Sache | Frage (Sache) | Person
 warten auf | darauf | Worauf? | auf ihn / Auf wen?
@@ -1019,7 +1175,7 @@ cat: sentences
 title.fa: جمله‌های زمانی: als، wenn، während، bevor، nachdem، seit، bis
 title.en: Time clauses: als, wenn, während, bevor, nachdem, seit, bis
 title.de: Temporalsätze: als, wenn, während, bevor, nachdem
-keys: Temporalsatz, als wenn, when, وقتی, هنگامی که, während, bevor, nachdem, seitdem, bis, sobald, solange, immer wenn, whenever, since, until, as soon as, while, از وقتی که, تا, به محض اینکه
+keys: Temporalsatz, als wenn, when, وقتی, هنگامی که, während, bevor, nachdem, seitdem, bis, sobald, solange, immer wenn, whenever, since, until, as soon as, while, از وقتی که, تا, به محض اینکه, فرق wenn و als, als یا wenn, فرق bevor و nachdem, «به محض اینکه» در آلمانی, «وقتی که» در آلمانی
 words: als, wenn, während, bevor, nachdem, seit, seitdem, bis, sobald, solange
 see: de-weil-dass, de-plusquamperfekt
 --- fa
@@ -1084,6 +1240,21 @@ Typischer Fehler: Verb an Position 2: Bevor ich gehe nach Hause, … → Bevor i
 Typischer Fehler: nachdem mit gleicher Zeitform: Nachdem ich esse, … → Nachdem ich gegessen habe, …
 
 Hinweis: Vor Nomen stehen Präpositionen: vor dem Essen, nach der Arbeit, seit einem Jahr.
+--- summary.fa
+• als برای یک بار در گذشته، wenn برای حال، آینده یا کار تکراری: Als ich klein war, …
+• bevor = قبل از اینکه، nachdem = بعد از اینکه (با زمان قدیمی‌تر): Nachdem ich gegessen hatte, …
+• während = در حالی که، seit = از وقتی که، bis = تا وقتی که، sobald = به محض اینکه
+• فعل صرف‌شده در جمله‌ی پیرو به آخر می‌رود: …, bevor du gehst.
+--- summary.en
+• als for a single event in the past, wenn for present, future or repeated events: Als ich klein war, …
+• bevor = before, nachdem = after (with an earlier tense): Nachdem ich gegessen hatte, …
+• während = while, seit = since, bis = until, sobald = as soon as
+• The conjugated verb goes to the end of the subordinate clause: …, bevor du gehst.
+--- summary.de
+• als für ein einmaliges Ereignis in der Vergangenheit, wenn für Gegenwart, Zukunft oder Wiederholung: Als ich klein war, …
+• bevor = vorher, nachdem = danach (mit früherer Zeitform): Nachdem ich gegessen hatte, …
+• während = gleichzeitig, seit = ab einem Zeitpunkt, bis = Endpunkt, sobald = direkt danach
+• Das konjugierte Verb steht im Nebensatz am Ende: …, bevor du gehst.
 --- table
 Konnektor | Zeitverhältnis | Präposition
 als / wenn | gleichzeitig | bei
@@ -1110,7 +1281,7 @@ cat: sentences
 title.fa: حرف ربط‌های دوقسمتی: sowohl … als auch، weder … noch، entweder … oder
 title.en: Two-part conjunctions: sowohl … als auch, weder … noch, entweder … oder
 title.de: Zweiteilige Konnektoren
-keys: zweiteilig, both and, neither nor, either or, sowohl als auch, weder noch, entweder oder, nicht nur sondern auch, je desto, zwar aber, هم هم, نه نه, یا یا, einerseits andererseits, on the one hand, نه تنها بلکه, از یک طرف
+keys: zweiteilig, both and, neither nor, either or, sowohl als auch, weder noch, entweder oder, nicht nur sondern auch, je desto, zwar aber, هم هم, نه نه, یا یا, einerseits andererseits, on the one hand, نه تنها بلکه, از یک طرف, «هم … هم» در آلمانی, «نه … نه» در آلمانی, je desto یعنی چه, «هر چه بیشتر … بهتر» در آلمانی, فرق weder noch و entweder oder
 words: sowohl, weder, noch, entweder, desto, umso, zwar, einerseits, andererseits, sondern
 see: de-conjunctions, de-comparison
 --- fa
@@ -1171,6 +1342,21 @@ Typischer Fehler: auch … auch statt sowohl … als auch: Ich spreche auch Pers
 Typischer Fehler: Wortstellung nach desto: …, desto ich spreche besser. → …, desto besser spreche ich.
 
 Hinweis: je … umso = je … desto. Vor sondern steht ein Komma.
+--- summary.fa
+• sowohl … als auch = هم … هم، weder … noch = نه … نه: Er hat weder Zeit noch Geld.
+• entweder … oder = یا … یا، nicht nur … sondern auch = نه تنها … بلکه
+• zwar … aber و einerseits … andererseits برای سنجیدن دو طرف: Die Wohnung ist zwar klein, aber gemütlich.
+• je + صفت تفضیلی (فعل در آخر)، desto + صفت تفضیلی (فعل بلافاصله): Je mehr ich lerne, desto besser spreche ich.
+--- summary.en
+• sowohl … als auch = both … and, weder … noch = neither … nor: Er hat weder Zeit noch Geld.
+• entweder … oder = either … or, nicht nur … sondern auch = not only … but also
+• zwar … aber and einerseits … andererseits weigh two sides: Die Wohnung ist zwar klein, aber gemütlich.
+• je + comparative (verb at the end), desto + comparative (verb right after): Je mehr ich lerne, desto besser spreche ich.
+--- summary.de
+• sowohl … als auch = beides, weder … noch = keins von beiden: Er hat weder Zeit noch Geld.
+• entweder … oder = Alternative, nicht nur … sondern auch = Steigerung
+• zwar … aber und einerseits … andererseits wägen zwei Seiten ab: Die Wohnung ist zwar klein, aber gemütlich.
+• je + Komparativ (Verb am Ende), desto + Komparativ (Verb direkt danach): Je mehr ich lerne, desto besser spreche ich.
 --- examples
 Ich spreche *sowohl* Persisch *als auch* Deutsch. | هم فارسی صحبت می‌کنم هم آلمانی. | I speak both Persian and German.
 Er hat *weder* Zeit *noch* Geld. | نه وقت دارد نه پول. | He has neither time nor money.
@@ -1189,7 +1375,7 @@ cat: nouns
 title.fa: اسم‌های مذکر با پسوند ‎-n: den Kollegen، dem Studenten
 title.en: Weak masculine nouns (n-declension): den Kollegen
 title.de: N-Deklination
-keys: n-Deklination, weak nouns, Kollege, Student, Mensch, Herr, Junge, Name, Nachbar, Kunde, Präsident, اسم ضعیف, Herrn, Kollegen, Studenten, Menschen, Junge, schwache Nomen
+keys: n-Deklination, weak nouns, Kollege, Student, Mensch, Herr, Junge, Name, Nachbar, Kunde, Präsident, اسم ضعیف, Herrn, Kollegen, Studenten, Menschen, Junge, schwache Nomen, چرا Herrn و نه Herr, کی Kollegen بگویم, اسم‌های ضعیف آلمانی کدام‌اند, چرا به اسم n اضافه می‌شود
 words: Kollege, Student, Mensch, Herr, Junge, Nachbar, Kunde, Name, Präsident, Löwe, Affe, Journalist, Tourist, Polizist
 see: de-nominative-accusative, de-dative, de-genitive
 --- fa
@@ -1245,6 +1431,18 @@ Typischer Fehler: -s im Genitiv: des Students → des Studenten.
 Typischer Fehler: -n im Nominativ: Der Kollegen ist nett. → Der Kollege ist nett.
 
 Hinweis: Nur maskuline Nomen auf -e für Personen und Tiere gehören dazu (nicht der Käse). Sonderfall: das Herz, des Herzens, dem Herzen.
+--- summary.fa
+• بعضی اسم‌های مذکر در همه‌ی حالت‌ها جز Nominativ مفرد -n یا -en می‌گیرند: Ich kenne den Kollegen.
+• بیشتر مذکرهای مختوم به -e و بعضی اسم‌های آدم و حیوان: der Junge, der Student, der Mensch
+• Herr در مفرد Herrn می‌شود: Ich sehe Herrn Müller.
+--- summary.en
+• Some masculine nouns add -n or -en in every case except nominative singular: Ich kenne den Kollegen.
+• Mostly masculine nouns ending in -e and some nouns for people and animals: der Junge, der Student, der Mensch
+• Herr becomes Herrn in the singular: Ich sehe Herrn Müller.
+--- summary.de
+• Manche maskuline Nomen bekommen außer im Nominativ Singular immer -n oder -en: Ich kenne den Kollegen.
+• Meist Maskulina auf -e und einige Personen- und Tierbezeichnungen: der Junge, der Student, der Mensch
+• Herr wird im Singular zu Herrn: Ich sehe Herrn Müller.
 --- table
 Kasus | Singular | Plural
 Nominativ | der Kollege | die Kollegen
@@ -1269,7 +1467,7 @@ cat: verbs
 title.fa: فعل lassen: اجازه دادن، گذاشتن، دادن کاری به کسی دیگر
 title.en: The verb lassen: let, leave, have something done
 title.de: Das Verb lassen
-keys: lassen, let, leave, have something done, اجازه دادن, گذاشتن, دادن به کسی برای انجام, sich lassen, lass uns, let's, ließ, machen lassen, reparieren lassen, liegen lassen, بیا برویم
+keys: lassen, let, leave, have something done, اجازه دادن, گذاشتن, دادن به کسی برای انجام, sich lassen, lass uns, let's, ließ, machen lassen, reparieren lassen, liegen lassen, بیا برویم, lassen یعنی چه, سپردن کاری به دیگری در آلمانی, «بیا برویم» در آلمانی, «جا گذاشتن» در آلمانی
 words: lassen, lasse, lässt, ließ, gelassen, lasst, ließen
 see: de-modal-verbs, de-passive-alternatives
 --- fa
@@ -1338,6 +1536,21 @@ Typischer Fehler: zu nach lassen: Er lässt mich nicht zu gehen. → Er lässt m
 Typischer Fehler: gelassen mit Infinitiv: reparieren gelassen → reparieren lassen.
 
 Hinweis: Im Nebensatz steht haben vor den Infinitiven: …, weil ich mein Auto habe reparieren lassen.
+--- summary.fa
+• lassen + مصدر = اجازه دادن: Lass mich gehen!
+• lassen + مصدر = سپردن کاری به دیگری: Ich lasse mein Auto reparieren.
+• lassen به تنهایی = جا گذاشتن یا رها کردن: Ich habe den Schlüssel zu Hause gelassen.
+• Lass uns + مصدر = بیا …: Lass uns gehen!
+--- summary.en
+• lassen + infinitive = to let someone do something: Lass mich gehen!
+• lassen + infinitive = to have something done: Ich lasse mein Auto reparieren.
+• lassen alone = to leave something somewhere: Ich habe den Schlüssel zu Hause gelassen.
+• Lass uns + infinitive = let's …: Lass uns gehen!
+--- summary.de
+• lassen + Infinitiv = erlauben: Lass mich gehen!
+• lassen + Infinitiv = jemand anderen etwas machen lassen: Ich lasse mein Auto reparieren.
+• lassen allein = an einem Ort zurücklassen: Ich habe den Schlüssel zu Hause gelassen.
+• Lass uns + Infinitiv = Vorschlag: Lass uns gehen!
 --- examples
 Ich *lasse* mein Handy *reparieren*. | گوشی‌ام را می‌دهم تعمیر کنند. | I'm having my phone repaired.
 *Lass* mich bitte in Ruhe! | لطفاً راحتم بگذار! | Please leave me alone!
@@ -1356,7 +1569,7 @@ cat: verbs
 title.fa: فعل‌های مُدال در Perfekt و مجهول: hat machen müssen، muss gemacht werden
 title.en: Modal verbs in the Perfekt and the passive: hat machen müssen, muss gemacht werden
 title.de: Modalverben im Perfekt und im Passiv
-keys: Modalverb Perfekt, Ersatzinfinitiv, doppelter Infinitiv, double infinitive, Modalverb Passiv, modal passive, hat machen müssen, muss gemacht werden, kann gelöst werden, gemusst, gekonnt, ماضی نقلی مُدال, مجهول با مُدال, مجبور شدم
+keys: Modalverb Perfekt, Ersatzinfinitiv, doppelter Infinitiv, double infinitive, Modalverb Passiv, modal passive, hat machen müssen, muss gemacht werden, kann gelöst werden, gemusst, gekonnt, ماضی نقلی مُدال, مجهول با مُدال, مجبور شدم, گذشته فعل مُدال چطور ساخته می‌شود, «مجبور شدم» در آلمانی, چرا hat machen müssen و نه gemusst, مجهول با müssen
 words: gemusst, gekonnt, gewollt, gedurft, gesollt, gemocht
 tags: de-modal
 see: de-modal-verbs, de-praeteritum-basic, de-perfekt, de-passive
@@ -1414,6 +1627,21 @@ Typischer Fehler: sein als Hilfsverb: Ich bin nach Hause gehen müssen. → Ich 
 Typischer Fehler: werden fehlt: Das Auto muss repariert. → Das Auto muss repariert werden.
 
 Hinweis: Auch lassen und oft sehen und hören bilden das Perfekt mit Ersatzinfinitiv: Ich habe mein Auto reparieren lassen.
+--- summary.fa
+• Perfekt مُدال همراه فعل دیگر: haben + مصدر + مصدر مُدال: Ich habe arbeiten müssen.
+• بدون فعل دیگر Partizip عادی می‌آید: Das habe ich nicht gewollt.
+• مجهول با مُدال: مُدال + Partizip II + werden: Das muss gemacht werden.
+• در جمله‌ی پیرو haben پیش از دو مصدر می‌آید: …, weil ich habe arbeiten müssen.
+--- summary.en
+• Perfekt of a modal with another verb: haben + infinitive + modal infinitive: Ich habe arbeiten müssen.
+• Without another verb, use the normal participle: Das habe ich nicht gewollt.
+• Passive with a modal: modal + past participle + werden: Das muss gemacht werden.
+• In a subordinate clause haben comes before the two infinitives: …, weil ich habe arbeiten müssen.
+--- summary.de
+• Perfekt mit Modalverb und Vollverb: haben + Infinitiv + Modalverb im Infinitiv: Ich habe arbeiten müssen.
+• Ohne Vollverb steht das normale Partizip: Das habe ich nicht gewollt.
+• Passiv mit Modalverb: Modalverb + Partizip II + werden: Das muss gemacht werden.
+• Im Nebensatz steht haben vor den zwei Infinitiven: …, weil ich habe arbeiten müssen.
 --- table
 Form | Beispiel
 Perfekt ohne Infinitiv | Das habe ich nicht *gewollt*.
@@ -1440,7 +1668,7 @@ cat: conditionals
 title.fa: Konjunktiv II فعل‌های بی‌قاعده و würde: käme، ginge، wüsste، bräuchte
 title.en: Konjunktiv II of strong verbs and würde: käme, ginge, wüsste, bräuchte
 title.de: Konjunktiv II: starke Verben und würde-Form
-keys: Konjunktiv II Formen, starke Verben, würde-Form, subjunctive forms, käme, ginge, wüsste, bräuchte, gäbe, bliebe, fände, ließe, wäre, hätte, شکل‌های Konjunktiv II, اوملاوت, کاش, اگر
+keys: Konjunktiv II Formen, starke Verben, würde-Form, subjunctive forms, käme, ginge, wüsste, bräuchte, gäbe, bliebe, fände, ließe, wäre, hätte, شکل‌های Konjunktiv II, اوملاوت, کاش, اگر, käme از کجا آمده, کی würde بگویم و کی شکل خود فعل, Konjunktiv II فعل‌های بی‌قاعده, اوملاوت در Konjunktiv II
 words: käme, kämen, ginge, wüsste, wüssten, bräuchte, gäbe, bliebe, fände, ließe, hielte, läge, stünde, sähe, nähme, würdest, würden
 tags: de-strong-verb
 see: de-konjunktiv2, de-praeteritum, de-konjunktiv-polite, de-konjunktiv2-past
@@ -1504,6 +1732,21 @@ Typischer Fehler: Wortstellung: Ich gern kommen würde. → Ich würde gern komm
 Typischer Fehler (Stil): würde mit sein und haben: Wenn ich reich sein würde, … → Wenn ich reich wäre, hätte ich ein Haus.
 
 Hinweis: Feste Wendungen: Das ginge. Ich fände es gut. Es gäbe da ein Problem.
+--- summary.fa
+• فعل‌های قوی: ریشه‌ی Präteritum + e و اوملاوت روی a، o، u: kam → käme, ging → ginge
+• شکل‌های پرکاربرد: wäre, hätte, würde, wüsste, gäbe, käme
+• مُدال‌ها: könnte, müsste, dürfte، ولی sollte و wollte اوملاوت ندارند
+• برای بیشتر فعل‌های دیگر würde + مصدر: Ich würde fahren.
+--- summary.en
+• Strong verbs: Präteritum stem + e, with umlaut on a, o, u: kam → käme, ging → ginge
+• Common forms: wäre, hätte, würde, wüsste, gäbe, käme
+• Modals: könnte, müsste, dürfte, but sollte and wollte have no umlaut
+• For most other verbs use würde + infinitive: Ich würde fahren.
+--- summary.de
+• Starke Verben: Präteritumstamm + e, Umlaut bei a, o, u: kam → käme, ging → ginge
+• Häufige Formen: wäre, hätte, würde, wüsste, gäbe, käme
+• Modalverben: könnte, müsste, dürfte, aber sollte und wollte ohne Umlaut
+• Bei den meisten anderen Verben würde + Infinitiv: Ich würde fahren.
 --- table
 Infinitiv | Präteritum | Konjunktiv II | würde-Form
 kommen | kam | käme | würde kommen
@@ -1533,7 +1776,7 @@ cat: verbs
 title.fa: سه کاربرد werden: شدن، آینده، مجهول
 title.en: The three uses of werden: become, future, passive
 title.de: Die drei Funktionen von werden
-keys: werden, become, get, شدن, Vollverb, Hilfsverb, Futur, future, آینده, Passiv, passive, مجهول, wird, wurde, geworden, worden, würde, werden zu
+keys: werden, become, get, شدن, Vollverb, Hilfsverb, Futur, future, آینده, Passiv, passive, مجهول, wird, wurde, geworden, worden, würde, werden zu, werden چه کاربردهایی دارد, werden یعنی چه, آینده در آلمانی چطور ساخته می‌شود, فرق geworden و worden
 words: werden, werde, wirst, wird, werdet, wurde, wurdest, wurden, geworden, worden
 see: de-future, de-passive, de-konjunktiv2, de-future-perfect
 --- fa
@@ -1590,6 +1833,21 @@ Typischer Fehler: haben als Hilfsverb: Er hat Lehrer geworden. → Er ist Lehrer
 Typischer Fehler: bekommen statt werden (engl. become): Ich bekomme müde. → Ich werde müde.
 
 Hinweis: Für die Zukunft reicht oft das Präsens mit Zeitangabe; werden + Infinitiv drückt eher Versprechen, Vorhersagen oder Vermutungen aus.
+--- summary.fa
+• werden + اسم یا صفت = شدن: Er wird Arzt. Es wird kalt.
+• werden + مصدر = آینده یا حدس: Ich werde morgen kommen.
+• werden + Partizip II = مجهول: Das Haus wird gebaut.
+• würde + مصدر = Konjunktiv II: Ich würde gern kommen.
+--- summary.en
+• werden + noun or adjective = to become: Er wird Arzt. Es wird kalt.
+• werden + infinitive = future or a guess: Ich werde morgen kommen.
+• werden + past participle = passive: Das Haus wird gebaut.
+• würde + infinitive = Konjunktiv II: Ich würde gern kommen.
+--- summary.de
+• werden + Nomen oder Adjektiv = Veränderung: Er wird Arzt. Es wird kalt.
+• werden + Infinitiv = Futur oder Vermutung: Ich werde morgen kommen.
+• werden + Partizip II = Passiv: Das Haus wird gebaut.
+• würde + Infinitiv = Konjunktiv II: Ich würde gern kommen.
 --- table
 Funktion | Struktur | Beispiel
 Vollverb | werden + Nomen / Adjektiv | Sie *wird* Ärztin.
@@ -1616,7 +1874,7 @@ cat: verbs
 title.fa: مصدر بدون zu: بعد از sehen، hören، lassen، bleiben، gehen، lernen
 title.en: Infinitive without zu: sehen, hören, lassen, bleiben, gehen, lernen
 title.de: Infinitiv ohne zu
-keys: Infinitiv ohne zu, infinitive without zu, bare infinitive, sehen, hören, fühlen, lassen, bleiben, gehen, fahren, lernen, helfen, einkaufen gehen, spazieren gehen, schwimmen gehen, sitzen bleiben, kennenlernen, مصدر بدون zu
+keys: Infinitiv ohne zu, infinitive without zu, bare infinitive, sehen, hören, fühlen, lassen, bleiben, gehen, fahren, lernen, helfen, einkaufen gehen, spazieren gehen, schwimmen gehen, sitzen bleiben, kennenlernen, مصدر بدون zu, کی zu نمی‌آید, مصدر بدون zu بعد از کدام فعل‌ها, einkaufen gehen یعنی چه, بعد از sehen و hören چه بیاید
 words: spazieren, kennenlernen, einkaufen
 see: de-infinitive-zu, de-modal-verbs, de-lassen, de-modal-perfect-passive
 --- fa
@@ -1681,6 +1939,18 @@ Typischer Fehler: konjugiertes zweites Verb: Ich sehe ihn kommt. → Ich sehe ih
 Typischer Fehler: haben statt sein: Ich habe einkaufen gegangen. → Ich bin einkaufen gegangen.
 
 Hinweis: Bei längeren Ergänzungen steht nach helfen und lernen zu: Er hat mir geholfen, die ganze Wohnung aufzuräumen.
+--- summary.fa
+• بعد از مُدال‌ها و werden مصدر بدون zu می‌آید: Ich kann schwimmen.
+• بعد از sehen، hören، fühlen و lassen: Ich höre ihn singen.
+• بعد از gehen، fahren، bleiben، lernen و helfen: Wir gehen einkaufen.
+--- summary.en
+• After modal verbs and werden the infinitive has no zu: Ich kann schwimmen.
+• After sehen, hören, fühlen and lassen: Ich höre ihn singen.
+• After gehen, fahren, bleiben, lernen and helfen: Wir gehen einkaufen.
+--- summary.de
+• Nach Modalverben und werden steht der Infinitiv ohne zu: Ich kann schwimmen.
+• Nach sehen, hören, fühlen und lassen: Ich höre ihn singen.
+• Nach gehen, fahren, bleiben, lernen und helfen: Wir gehen einkaufen.
 --- table
 Verb | Präsens | Perfekt
 Modalverb | Ich *kann* gut *kochen*. | Ich habe gut kochen können.
@@ -1707,7 +1977,7 @@ cat: adjectives
 title.fa: صفت با حرف اضافه‌ی ثابت: stolz auf، interessiert an، zufrieden mit
 title.en: Adjectives with prepositions: stolz auf, interessiert an, zufrieden mit
 title.de: Adjektive mit Präpositionen
-keys: Adjektiv mit Präposition, adjective preposition, stolz auf, gespannt auf, froh über, verantwortlich für, bekannt für, zufrieden mit, verheiratet mit, fertig mit, interessiert an, abhängig von, überzeugt von, proud of, interested in, happy with, صفت با حرف اضافه, افتخار, راضی, علاقه‌مند
+keys: Adjektiv mit Präposition, adjective preposition, stolz auf, gespannt auf, froh über, verantwortlich für, bekannt für, zufrieden mit, verheiratet mit, fertig mit, interessiert an, abhängig von, überzeugt von, proud of, interested in, happy with, صفت با حرف اضافه, افتخار, راضی, علاقه‌مند, stolz با چه حرف اضافه‌ای می‌آید, «علاقه‌مند به» در آلمانی, «راضی بودن از» در آلمانی, صفت‌های با حرف اضافه ثابت
 words: stolz, gespannt, neidisch, froh, verantwortlich, dankbar, bekannt, typisch, zufrieden, fertig, verheiratet, einverstanden, interessiert, abhängig, überzeugt, begeistert
 see: de-verbs-prepositions, de-dative, de-nominative-accusative
 --- fa
@@ -1770,6 +2040,18 @@ Typischer Fehler: falscher Kasus: zufrieden mit meinen Job → zufrieden mit mei
 Typischer Fehler: verheiratet zu (engl. married to) → verheiratet mit.
 
 Hinweis: Bedeutungsunterschiede: gut zu (nett zu) – gut in (Er ist gut in Mathe); fertig mit – fertig für.
+--- summary.fa
+• بعضی صفت‌ها حرف اضافه‌ی ثابت دارند که باید با صفت حفظ شود: stolz auf, zufrieden mit, interessiert an
+• حالت اسم را خود حرف اضافه تعیین می‌کند: Ich bin stolz auf meinen Sohn.
+• برای چیزها مثل فعل‌ها da- یا wo-: Ich bin damit zufrieden. Worauf bist du stolz?
+--- summary.en
+• Some adjectives have a fixed preposition to learn with them: stolz auf, zufrieden mit, interessiert an
+• The preposition decides the case: Ich bin stolz auf meinen Sohn.
+• For things use da- or wo-, as with verbs: Ich bin damit zufrieden. Worauf bist du stolz?
+--- summary.de
+• Manche Adjektive haben eine feste Präposition, die man mitlernt: stolz auf, zufrieden mit, interessiert an
+• Die Präposition bestimmt den Kasus: Ich bin stolz auf meinen Sohn.
+• Für Sachen wie bei Verben da- oder wo-: Ich bin damit zufrieden. Worauf bist du stolz?
 --- table
 Adjektiv | Präposition | Kasus | Beispiel
 stolz | auf | Akkusativ | Ich bin *stolz auf* dich.
@@ -1798,7 +2080,7 @@ cat: adjectives
 title.fa: ساخت صفت: un- و ‎-bar‎، ‎-los‎، ‎-lich‎، ‎-ig‎، ‎-isch‎
 title.en: Word formation: un-, -bar, -los, -lich, -ig, -isch
 title.de: Wortbildung: un-, -bar, -los, -lich, -ig, -isch
-keys: Wortbildung, word formation, Präfix, Suffix, Vorsilbe, Nachsilbe, prefix, suffix, ساخت واژه, پیشوند, پسوند, un-, -bar, -los, -lich, -ig, -isch, -keit, unmöglich, machbar, arbeitslos, freundlich, sonnig, typisch
+keys: Wortbildung, word formation, Präfix, Suffix, Vorsilbe, Nachsilbe, prefix, suffix, ساخت واژه, پیشوند, پسوند, un-, -bar, -los, -lich, -ig, -isch, -keit, unmöglich, machbar, arbeitslos, freundlich, sonnig, typisch, پیشوند un یعنی چه, پسوندهای صفت در آلمانی, فرق lich و ig, چطور از اسم صفت بسازم
 words: unmöglich, unbekannt, unglücklich, unfreundlich, machbar, essbar, lesbar, erreichbar, arbeitslos, kostenlos, hoffnungslos, sprachlos, freundlich, gefährlich, täglich, verständlich, sonnig, lustig, ruhig, salzig, typisch, praktisch, politisch, iranisch
 see: de-passive-alternatives, de-gender-endings, de-adjective-endings
 --- fa
@@ -1863,6 +2145,21 @@ Typischer Fehler: -lich und -ig verwechselt: sonnlich → sonnig, freundig → f
 Typischer Fehler: Großschreibung: ein Iranisches Restaurant → ein iranisches Restaurant.
 
 Hinweis: Adjektive auf -bar ersetzen das Passiv mit können: Das Wasser ist trinkbar.
+--- summary.fa
+• un- معنی صفت را برعکس می‌کند: möglich → unmöglich
+• -bar یعنی «قابلِ …» و -los یعنی «بدون …»: machbar, arbeitslos
+• -lich، -ig و -isch از اسم صفت می‌سازند: freundlich, sonnig, typisch
+• با -heit یا -keit از صفت اسم مؤنث ساخته می‌شود: die Freundlichkeit
+--- summary.en
+• un- turns an adjective into its opposite: möglich → unmöglich
+• -bar means "can be done" and -los means "without": machbar, arbeitslos
+• -lich, -ig and -isch make adjectives from nouns: freundlich, sonnig, typisch
+• -heit or -keit turns an adjective into a feminine noun: die Freundlichkeit
+--- summary.de
+• un- bildet das Gegenteil: möglich → unmöglich
+• -bar heißt „kann gemacht werden“, -los heißt „ohne“: machbar, arbeitslos
+• -lich, -ig und -isch bilden Adjektive aus Nomen: freundlich, sonnig, typisch
+• Mit -heit oder -keit wird ein feminines Nomen daraus: die Freundlichkeit
 --- table
 Wortteil | Bedeutung | Beispiele
 un- | Gegenteil | unmöglich, unbekannt, unruhig
@@ -1889,7 +2186,7 @@ cat: adjectives
 title.fa: صفت به جای اسم: der Deutsche، etwas Neues، nichts Besonderes
 title.en: Adjectives used as nouns: der Deutsche, etwas Neues
 title.de: Nominalisierte Adjektive
-keys: nominalisiertes Adjektiv, substantiviertes Adjektiv, adjectival noun, adjective as noun, der Deutsche, ein Deutscher, der Bekannte, der Erwachsene, der Verwandte, etwas Neues, nichts Besonderes, alles Gute, صفت اسم‌شده, چیز تازه
+keys: nominalisiertes Adjektiv, substantiviertes Adjektiv, adjectival noun, adjective as noun, der Deutsche, ein Deutscher, der Bekannte, der Erwachsene, der Verwandte, etwas Neues, nichts Besonderes, alles Gute, صفت اسم‌شده, چیز تازه, der Deutsche یا ein Deutscher, چرا etwas Neues با حرف بزرگ, «چیز تازه» در آلمانی, صفت به جای اسم
 words: Deutsche, Deutscher, Bekannte, Bekannter, Erwachsene, Erwachsener, Verwandte, Verwandter, Jugendliche, Jugendlicher, Angestellte, Angestellter, Arbeitslose, Kranke, Neues, Besonderes, Gute, Gutes, Schönes, Interessantes
 see: de-adjective-endings, de-n-declension, de-participles-adjectives
 --- fa
@@ -1944,6 +2241,18 @@ Typischer Fehler: Kleinschreibung: etwas neues → etwas Neues.
 Typischer Fehler: zusätzliches Nomen: etwas neue Sache → etwas Neues.
 
 Hinweis: Nur der Deutsche wird bei den Nationalitäten wie ein Adjektiv dekliniert (aber: der Iraner, der Franzose). Auch Partizipien: der Reisende, die Studierenden.
+--- summary.fa
+• صفت می‌تواند به جای اسم بیاید و با حرف بزرگ نوشته می‌شود: der Deutsche, die Kranke
+• پسوندش مثل صفت عوض می‌شود: der Deutsche, ein Deutscher
+• بعد از etwas، nichts و viel با -es و بعد از alles با -e: etwas Neues, alles Gute
+--- summary.en
+• An adjective can be used as a noun and is capitalised: der Deutsche, die Kranke
+• Its ending changes like an adjective: der Deutsche, ein Deutscher
+• After etwas, nichts and viel it ends in -es, after alles in -e: etwas Neues, alles Gute
+--- summary.de
+• Adjektive können als Nomen stehen und werden großgeschrieben: der Deutsche, die Kranke
+• Die Endung ändert sich wie beim Adjektiv: der Deutsche, ein Deutscher
+• Nach etwas, nichts und viel auf -es, nach alles auf -e: etwas Neues, alles Gute
 --- table
 Kasus | maskulin | feminin | Plural
 Nominativ (der/die) | der Deutsche | die Deutsche | die Deutschen

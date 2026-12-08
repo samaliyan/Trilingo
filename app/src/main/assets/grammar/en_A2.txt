@@ -6,7 +6,7 @@ cat: tenses
 title.fa: گذشته‌ی ساده (Past simple): worked، went، did
 title.en: Past simple: worked, went, did
 title.de: Past simple: worked, went, did
-keys: past simple, simple past, گذشته ساده, ماضی, -ed, did, didn't, yesterday, ago, last, Vergangenheit, spelling -ed, pronunciation -ed, wasn't, weren't, did not, گذشته ساده انگلیسی, ago or before
+keys: past simple, simple past, گذشته ساده, ماضی, -ed, did, didn't, yesterday, ago, last, Vergangenheit, spelling -ed, pronunciation -ed, wasn't, weren't, did not, گذشته ساده انگلیسی, ago or before, گذشته در انگلیسی چطور ساخته می‌شود, بعد از didn't چه فعلی بیاید, کی did بگذارم, ed را چطور اضافه کنم
 tags: en-verb, en-irregular-verb
 see: en-irregular-verbs, en-past-continuous, en-present-perfect, en-be
 --- fa
@@ -70,6 +70,21 @@ Typischer Fehler: Im Persischen zeigt schon die verneinte Form die Vergangenheit
 Typischer Fehler: was / were wird weggelassen, wenn es kein Vollverb gibt, weil „sein“ im Persischen oft nur eine kurze Endung ist („خسته‌ام“ = ich bin müde) und leicht vergessen wird: I tired yesterday → I was tired yesterday.
 
 Hinweis: ago steht nach der Zeitangabe, nicht davor: two days ago (= vor zwei Tagen). Vor last und yesterday steht keine Präposition: last week (nicht in last week).
+--- summary.fa
+• گذشته‌ی ساده برای کار تمام‌شده در زمان مشخصی از گذشته است: I worked yesterday.
+• فعل باقاعده ed می‌گیرد و فعل بی‌قاعده شکل خودش را دارد: work → worked، go → went
+• منفی و سؤال با did + فعل ساده: I didn't go. Did you see him?
+• گذشته‌ی be می‌شود was / were: I was tired.
+--- summary.en
+• Past simple = a finished action at a definite past time: I worked yesterday.
+• Regular verbs add -ed, irregular verbs have their own form: work → worked, go → went
+• Negative and question: did + base verb: I didn't go. Did you see him?
+• The past of be is was / were: I was tired.
+--- summary.de
+• Past simple = abgeschlossene Handlung zu einem bestimmten Zeitpunkt: I worked yesterday.
+• Regelmäßige Verben bekommen -ed, unregelmäßige haben eigene Formen: work → worked, go → went
+• Verneinung und Frage: did + Grundform: I didn't go. Did you see him?
+• Die Vergangenheit von be ist was / were: I was tired.
 --- table
  | positive | negative | question
 regular | I worked | I didn't work | *Did* you *work*?
@@ -93,7 +108,7 @@ cat: verbs
 title.fa: فعل‌های بی‌قاعده‌ی انگلیسی: go – went – gone
 title.en: Irregular verbs: go – went – gone
 title.de: Unregelmäßige Verben: go – went – gone
-keys: irregular verbs, بی‌قاعده, past participle, اسم مفعول, three forms, went, gone, unregelmäßig, V2, V3, drink drank drunk, been or gone, learnt, learned, buyed, past forms
+keys: irregular verbs, بی‌قاعده, past participle, اسم مفعول, three forms, went, gone, unregelmäßig, V2, V3, drink drank drunk, been or gone, learnt, learned, buyed, past forms, سه شکل فعل go چیست, شکل سوم فعل کجا استفاده می‌شود, went یا gone, فرق been و gone
 tags: en-irregular-verb
 see: en-past-simple, en-present-perfect, en-passive
 --- fa
@@ -158,6 +173,21 @@ Typischer Fehler: unregelmäßige Verben regelmäßig bilden: I buyed → I boug
 Hinweis: read wird in allen drei Formen gleich geschrieben, Vergangenheit und Partizip spricht man aber wie „red“. been und gone unterscheiden sich: She has been to Paris (war dort und ist zurück) / She has gone to Paris (ist jetzt dort).
 
 Hinweis: Manche Verben haben zwei Formen: learn – learnt / learned, dream – dreamt / dreamed. Im amerikanischen Englisch sind die -ed-Formen häufiger.
+--- summary.fa
+• فعل بی‌قاعده سه شکل دارد: go – went – gone
+• شکل دوم فقط برای گذشته‌ی ساده‌ی مثبت است: I went home.
+• شکل سوم همیشه بعد از have یا be می‌آید: I have gone.
+• در منفی و سؤال گذشته، شکل ساده برمی‌گردد: I didn't go.
+--- summary.en
+• Irregular verbs have three forms: go – went – gone
+• The second form is only for the positive past simple: I went home.
+• The third form always comes after have or be: I have gone.
+• In past negatives and questions, use the base form: I didn't go.
+--- summary.de
+• Unregelmäßige Verben haben drei Formen: go – went – gone
+• Die zweite Form steht nur im bejahten past simple: I went home.
+• Die dritte Form steht immer nach have oder be: I have gone.
+• In Verneinung und Frage steht die Grundform: I didn't go.
 --- table
 base | past | past participle
 be | was / were | been
@@ -190,7 +220,7 @@ cat: tenses
 title.fa: گذشته‌ی استمراری: I was working when …
 title.en: Past continuous: I was working when …
 title.de: Past continuous: I was working when …
-keys: past continuous, گذشته استمراری, was were + ing, while, when, داشتم, Verlaufsform Vergangenheit, wasn't, weren't, was doing, interrupted action, background, gerade, als
+keys: past continuous, گذشته استمراری, was were + ing, while, when, داشتم, Verlaufsform Vergangenheit, wasn't, weren't, was doing, interrupted action, background, gerade, als, داشتم کار می‌کردم به انگلیسی, فرق when و while, گذشته استمراری یا گذشته ساده, was doing کی استفاده می‌شود
 tags: en-verb
 see: en-past-simple, en-present-continuous
 --- fa
@@ -245,6 +275,21 @@ Typischer Fehler: Im Persischen steht dieselbe Form für laufende Handlungen und
 Typischer Fehler: was / were wird vergessen: I watching TV when he called → I was watching TV when he called.
 
 Hinweis: Zustandsverben wie know, want, like, believe stehen normalerweise nicht in der Verlaufsform, auch nicht in der Vergangenheit: I wanted to go (nicht I was wanting to go).
+--- summary.fa
+• گذشته‌ی استمراری = was/were + فعل با ing: I was working.
+• برای کاری که در لحظه‌ای از گذشته در جریان بود: At 8 I was eating.
+• کار طولانی با استمراری، کار کوتاهی که آن را قطع کرد با گذشته‌ی ساده: I was cooking when he called.
+• while قبل از کار طولانی، when قبل از کار کوتاه: While I was walking, I met Sara.
+--- summary.en
+• Past continuous = was/were + -ing: I was working.
+• For an action in progress at a moment in the past: At 8 I was eating.
+• Long action in the past continuous, short interrupting action in the past simple: I was cooking when he called.
+• while before the long action, when before the short one: While I was walking, I met Sara.
+--- summary.de
+• Past continuous = was/were + -ing: I was working.
+• Für eine Handlung, die zu einem Zeitpunkt in der Vergangenheit im Gange war: At 8 I was eating.
+• Lange Handlung in der Verlaufsform, kurze Unterbrechung im past simple: I was cooking when he called.
+• while vor der langen, when vor der kurzen Handlung: While I was walking, I met Sara.
 --- examples
 I *was sleeping* when you called. | وقتی زنگ زدی خواب بودم. | Ich habe geschlafen, als du angerufen hast.
 What *were* you *doing* at ten last night? | دیشب ساعت ده داشتی چه کار می‌کردی؟ | Was hast du gestern um zehn Uhr gemacht?
@@ -263,7 +308,7 @@ cat: tenses
 title.fa: آینده: will، be going to و حال استمراری
 title.en: The future: will, going to and the present continuous
 title.de: Zukunft: will, going to und present continuous
-keys: future, آینده, will, won't, going to, gonna, plan, prediction, promise, decision, Zukunft, shall, I think will, timetable, arrangement, will or going to, werden
+keys: future, آینده, will, won't, going to, gonna, plan, prediction, promise, decision, Zukunft, shall, I think will, timetable, arrangement, will or going to, werden, فرق will و going to, آینده در انگلیسی چطور ساخته می‌شود, کی از will استفاده کنم, برنامه آینده را چطور بگویم
 words: will, won't, going, shall
 see: en-present-continuous, en-future-continuous-perfect, en-conditionals-0-1, en-future-time-clauses
 --- fa
@@ -315,6 +360,21 @@ Typischer Fehler: Im Persischen (wie im Deutschen) steht für die Zukunft oft da
 Typischer Fehler: to nach will oder fehlendes be vor going to: I will to call you → I will call you. I going to study → I'm going to study.
 
 Hinweis: Nach when, if, as soon as, before und after steht für die Zukunft kein will: I'll call you when I arrive (siehe die Lektion zu Zeitsätzen mit Zukunftsbezug).
+--- summary.fa
+• going to برای برنامه و قصد قبلی و نشانه‌ای که می‌بینیم: I'm going to visit my aunt.
+• will برای تصمیم همان لحظه، قول و پیش‌بینی: I'll help you.
+• حال استمراری برای قرار قطعی: I'm meeting Ali tomorrow.
+• بعد از will فعل ساده بدون to می‌آید: I will call you.
+--- summary.en
+• going to for plans, intentions and visible signs: I'm going to visit my aunt.
+• will for instant decisions, promises and predictions: I'll help you.
+• Present continuous for fixed arrangements: I'm meeting Ali tomorrow.
+• will + base verb, without to: I will call you.
+--- summary.de
+• going to für Pläne, Absichten und sichtbare Anzeichen: I'm going to visit my aunt.
+• will für spontane Entscheidungen, Versprechen und Vermutungen: I'll help you.
+• Present continuous für feste Verabredungen: I'm meeting Ali tomorrow.
+• will + Grundform ohne to: I will call you.
 --- examples
 I'm *going to learn* German next year. | سال آینده می‌خواهم آلمانی یاد بگیرم. | Nächstes Jahr werde ich Deutsch lernen.
 *I'll help* you with your bags. | در بردن کیف‌ها کمکت می‌کنم. | Ich helfe dir mit den Taschen.
@@ -333,7 +393,7 @@ cat: tenses
 title.fa: حال کامل (Present perfect): I have done
 title.en: Present perfect: I have done
 title.de: Present perfect: I have done
-keys: present perfect, ماضی نقلی, have done, has been, ever, never, already, yet, just, since, for, experience, Perfekt, how long, been or gone, have you ever, haven't, hasn't, so far, seit
+keys: present perfect, ماضی نقلی, have done, has been, ever, never, already, yet, just, since, for, experience, Perfekt, how long, been or gone, have you ever, haven't, hasn't, so far, seit, ماضی نقلی انگلیسی چطور ساخته می‌شود, فرق for و since, have done کی استفاده می‌شود, تا حالا رفته‌ای را چطور بگویم
 tags: en-verb
 see: en-past-simple, en-irregular-verbs, en-present-perfect-continuous, en-past-simple-vs-present-perfect
 --- fa
@@ -391,6 +451,21 @@ Typischer Fehler: Das Persische (wie das Deutsche mit „seit“) benutzt für e
 Typischer Fehler: present perfect mit abgeschlossener Zeitangabe und just an falscher Stelle: I have bought it last week → I bought it last week. I have finished just → I have just finished.
 
 Hinweis: Im amerikanischen Alltagsenglisch hört man mit just, already und yet manchmal das past simple (Did you eat yet?); im Unterricht und in Prüfungen nimm das present perfect.
+--- summary.fa
+• ماضی نقلی = have/has + شکل سوم فعل: I have seen it.
+• برای تجربه، نتیجه‌ای که الان مهم است و کاری که هنوز ادامه دارد (for + مدت، since + شروع): I have lived here for five years.
+• با ever، never، just، already و yet می‌آید: I haven't eaten yet.
+• با زمان تمام‌شده مثل yesterday و ago نمی‌آید: I saw him yesterday.
+--- summary.en
+• Present perfect = have/has + past participle: I have seen it.
+• For experience, present results and things still going on (for + period, since + starting point): I have lived here for five years.
+• Used with ever, never, just, already and yet: I haven't eaten yet.
+• Not with finished times like yesterday or ago: I saw him yesterday.
+--- summary.de
+• Present perfect = have/has + Partizip: I have seen it.
+• Für Erfahrungen, Ergebnisse in der Gegenwart und Andauerndes (for + Zeitraum, since + Anfangspunkt): I have lived here for five years.
+• Mit ever, never, just, already und yet: I haven't eaten yet.
+• Nicht mit abgeschlossenen Zeitangaben wie yesterday oder ago: I saw him yesterday.
 --- examples
 *I've been* to Germany three times. | سه بار آلمان رفته‌ام. | Ich war schon dreimal in Deutschland.
 She *has* just *left*. | همین الان رفت. | Sie ist gerade gegangen.
@@ -409,7 +484,7 @@ cat: adjectives
 title.fa: مقایسه‌ی صفت‌ها: bigger، more expensive، the best
 title.en: Comparatives and superlatives: bigger, more expensive, the best
 title.de: Steigerung: bigger, more expensive, the best
-keys: comparative, superlative, مقایسه, تفضیلی, عالی, -er, -est, more, most, than, as as, better, best, worse, worst, Komparativ, less, least, much bigger, a bit cheaper, the most, more than, double comparative, viel größer
+keys: comparative, superlative, مقایسه, تفضیلی, عالی, -er, -est, more, most, than, as as, better, best, worse, worst, Komparativ, less, least, much bigger, a bit cheaper, the most, more than, double comparative, viel größer, صفت برتر و برترین در انگلیسی, کی more بگذارم, than یا from, بزرگ‌تر از را چطور بگویم
 words: than, more, most, better, best, worse, worst, less, least, further, farther
 see: en-adverbs
 --- fa
@@ -462,6 +537,21 @@ Typischer Fehler: doppelte Steigerung: more cheaper → cheaper, the most bigges
 Typischer Fehler: persisches „از“ wird mit from (oder that) statt than übersetzt, und beim Superlativ fehlt the: He is taller from me → He is taller than me. She is best student → She is the best student.
 
 Hinweis: less / the least sind das Gegenteil von more / the most: This hotel is less expensive than that one. In der Umgangssprache steht nach than ein Objektpronomen: taller than me (formeller: taller than I am).
+--- summary.fa
+• صفت کوتاه با er و the … est: big → bigger → the biggest
+• صفت بلند با more و the most: more expensive، the most expensive
+• بی‌قاعده: good – better – best، bad – worse – worst
+• «از» در مقایسه می‌شود than: He is taller than me.
+--- summary.en
+• Short adjectives: -er and the -est: big → bigger → the biggest
+• Long adjectives: more and the most: more expensive, the most expensive
+• Irregular: good – better – best, bad – worse – worst
+• Use than to compare: He is taller than me.
+--- summary.de
+• Kurze Adjektive: -er und the -est: big → bigger → the biggest
+• Lange Adjektive: more und the most: more expensive, the most expensive
+• Unregelmäßig: good – better – best, bad – worse – worst
+• als = than: He is taller than me.
 --- table
 adjective | comparative | superlative
 cheap | cheaper | the cheapest
@@ -491,7 +581,7 @@ cat: adverbs
 title.fa: قیدهای تکرار: always، usually، often، sometimes، never
 title.en: Adverbs of frequency: always, usually, often, sometimes, never
 title.de: Häufigkeitsadverbien: always, usually, often, sometimes, never
-keys: frequency, adverbs, تکرار, always, usually, often, sometimes, rarely, never, how often, Häufigkeit, hardly ever, seldom, once a week, twice a week, every day, do you ever, nie, manchmal
+keys: frequency, adverbs, تکرار, always, usually, often, sometimes, rarely, never, how often, Häufigkeit, hardly ever, seldom, once a week, twice a week, every day, do you ever, nie, manchmal, جای always در جمله کجاست, همیشه را کجا بگذارم, چند وقت یک بار را چطور بگویم, قید تکرار قبل یا بعد از فعل
 words: always, usually, often, sometimes, rarely, seldom, never, ever
 see: en-present-simple, en-adverbs
 --- fa
@@ -542,6 +632,21 @@ Typischer Fehler: Im Persischen steht das Verb am Ende und das Adverb davor, des
 Typischer Fehler: never zusammen mit not, wie im Persischen (doppelte Verneinung): I don't never go → I never go / I don't ever go.
 
 Hinweis: Längere Angaben wie every day, once a week, twice a year, three times a month stehen meist am Satzende, nicht in der Mitte: I go swimming twice a week.
+--- summary.fa
+• قیدهای تکرار: always، usually، often، sometimes، rarely، never
+• قبل از فعل اصلی می‌آیند: I always get up early.
+• بعد از be و بعد از اولین فعل کمکی می‌آیند: She is always late. I have never seen it.
+• never خودش منفی است و با not نمی‌آید: I never go.
+--- summary.en
+• Adverbs of frequency: always, usually, often, sometimes, rarely, never
+• They go before the main verb: I always get up early.
+• They go after be and after the first auxiliary: She is always late. I have never seen it.
+• never is already negative, so no not: I never go.
+--- summary.de
+• Häufigkeitsadverbien: always, usually, often, sometimes, rarely, never
+• Sie stehen vor dem Vollverb: I always get up early.
+• Sie stehen nach be und nach dem ersten Hilfsverb: She is always late. I have never seen it.
+• never ist schon verneint, also kein not: I never go.
 --- examples
 I *always* drink tea in the morning. | همیشه صبح‌ها چای می‌خورم. | Ich trinke morgens immer Tee.
 He is *never* late. | او هیچ‌وقت دیر نمی‌کند. | Er kommt nie zu spät.
@@ -560,7 +665,7 @@ cat: adverbs
 title.fa: قید حالت: quickly، carefully، well
 title.en: Adverbs of manner: quickly, carefully, well
 title.de: Adverbien der Art und Weise: quickly, carefully, well
-keys: adverb, قید, -ly, quickly, well, hard, fast, adjective or adverb, Adverb, badly, really, quite, very, friendly, good or well, word order, gut
+keys: adverb, قید, -ly, quickly, well, hard, fast, adjective or adverb, Adverb, badly, really, quite, very, friendly, good or well, word order, gut, فرق good و well, صفت یا قید, ly کی اضافه می‌شود, خوب صحبت می‌کند را چطور بگویم
 words: well, fast, hard, hardly, late, lately
 see: en-comparatives, en-adverbs-frequency
 --- fa
@@ -618,6 +723,21 @@ Typischer Fehler: Persisch „خوب“ ist Adjektiv und Adverb zugleich (wie de
 Typischer Fehler: Adverb zwischen Verb und Objekt: I like very much pizza → I like pizza very much.
 
 Hinweis: well ist auch ein Adjektiv mit der Bedeutung „gesund“: I don't feel well. hard und fast haben in dieser Bedeutung keine -ly-Form: hardly bedeutet etwas anderes und fastly gibt es nicht.
+--- summary.fa
+• قید حالت = صفت + ly: quick → quickly، careful → carefully
+• صفت اسم را توصیف می‌کند و قید فعل را: She is a good singer. She sings well.
+• بی‌قاعده: good → well؛ fast، hard و late تغییر نمی‌کنند: He works hard.
+• بعد از look، feel و sound صفت می‌آید: You look tired.
+--- summary.en
+• Adverb of manner = adjective + -ly: quick → quickly, careful → carefully
+• Adjectives describe nouns, adverbs describe verbs: She is a good singer. She sings well.
+• Irregular: good → well; fast, hard and late stay the same: He works hard.
+• After look, feel and sound use an adjective: You look tired.
+--- summary.de
+• Adverb der Art und Weise = Adjektiv + -ly: quick → quickly, careful → carefully
+• Adjektive beschreiben Nomen, Adverbien beschreiben Verben: She is a good singer. She sings well.
+• Unregelmäßig: good → well; fast, hard und late bleiben gleich: He works hard.
+• Nach look, feel und sound steht ein Adjektiv: You look tired.
 --- examples
 Please drive *carefully*. | لطفاً با احتیاط رانندگی کن. | Bitte fahr vorsichtig.
 She speaks English very *well*. | او خیلی خوب انگلیسی صحبت می‌کند. | Sie spricht sehr gut Englisch.
@@ -636,7 +756,7 @@ cat: verbs
 title.fa: اجبار و منع: must، have to، don't have to، mustn't
 title.en: Obligation: must, have to, don't have to, mustn't
 title.de: Pflicht: must, have to, don't have to, mustn't
-keys: must, have to, has to, had to, don't have to, mustn't, obligation, اجبار, باید, نباید, لازم نیست, müssen, dürfen nicht, need to, don't need to, needn't, will have to, have got to, does he have to
+keys: must, have to, has to, had to, don't have to, mustn't, obligation, اجبار, باید, نباید, لازم نیست, müssen, dürfen nicht, need to, don't need to, needn't, will have to, have got to, does he have to, فرق must و have to, فرق mustn't و don't have to, باید را چطور بگویم, لازم نیست به انگلیسی
 words: must, mustn't, have to, has to, had to, needn't, need to
 see: en-can, en-modals-advice, en-modals-deduction
 --- fa
@@ -689,6 +809,21 @@ Typischer Fehler: to oder -s nach must: He must to go → He must go. She musts 
 Typischer Fehler: mustn't und don't have to werden verwechselt, weil beides im Persischen mit „نباید“ übersetzt werden kann, obwohl die Bedeutung ganz verschieden ist: You mustn't come tomorrow, it's a holiday → You don't have to come tomorrow, it's a holiday.
 
 Hinweis: Im britischen Alltagsenglisch bedeutet have got to dasselbe wie have to: I've got to go now.
+--- summary.fa
+• must و have to یعنی «باید»: I must go. She has to work.
+• گذشته‌ی هر دو had to است: I had to wait.
+• mustn't یعنی «نباید، ممنوع است»: You mustn't smoke here.
+• don't have to یعنی «لازم نیست»: You don't have to come.
+--- summary.en
+• must and have to = obligation: I must go. She has to work.
+• The past of both is had to: I had to wait.
+• mustn't = it is not allowed: You mustn't smoke here.
+• don't have to = it is not necessary: You don't have to come.
+--- summary.de
+• must und have to = müssen: I must go. She has to work.
+• Die Vergangenheit von beiden ist had to: I had to wait.
+• mustn't = nicht dürfen (Verbot): You mustn't smoke here.
+• don't have to = nicht müssen: You don't have to come.
 --- examples
 I *have to* get up early tomorrow. | فردا باید زود بیدار شوم. | Ich muss morgen früh aufstehen.
 You *must* wear a seatbelt. | باید کمربند ببندید. | Man muss sich anschnallen.
@@ -707,7 +842,7 @@ cat: verbs
 title.fa: توصیه: should، ought to، had better
 title.en: Advice: should, ought to, had better
 title.de: Ratschläge: should, ought to, had better
-keys: should, shouldn't, ought to, had better, advice, توصیه, بهتر است, sollte, Ratschlag, I think you should, I don't think you should, had better not, should not, sollen
+keys: should, shouldn't, ought to, had better, advice, توصیه, بهتر است, sollte, Ratschlag, I think you should, I don't think you should, had better not, should not, sollen, بهتر است را چطور بگویم, فرق should و must, توصیه کردن به انگلیسی, had better یعنی چه
 words: should, shouldn't, ought, better
 see: en-modals-obligation, en-modals-past
 --- fa
@@ -760,6 +895,21 @@ Typischer Fehler: to nach should, wegen des persischen „بهتر است که �
 Typischer Fehler: had better bezieht sich trotz had nicht auf die Vergangenheit, sondern auf jetzt und die nahe Zukunft: You'd better call her now. Und die Stellung von not: You'd not better → You'd better not.
 
 Hinweis: shouldn't wird im Persischen oft mit „نباید“ übersetzt, ist aber schwächer als mustn't: You shouldn't eat so much sugar (Rat). You mustn't drive without a licence (Verbot).
+--- summary.fa
+• should + فعل ساده برای توصیه: You should rest.
+• منفی آن shouldn't است: You shouldn't eat so much sugar.
+• ought to کمی رسمی‌تر از should است: You ought to see a doctor.
+• had better برای توصیه‌ی فوری همراه با هشدار: You'd better go now.
+--- summary.en
+• should + base verb for advice: You should rest.
+• The negative is shouldn't: You shouldn't eat so much sugar.
+• ought to is a little more formal: You ought to see a doctor.
+• had better for urgent advice with a warning: You'd better go now.
+--- summary.de
+• should + Grundform für Ratschläge: You should rest.
+• Die Verneinung ist shouldn't: You shouldn't eat so much sugar.
+• ought to ist etwas formeller: You ought to see a doctor.
+• had better für dringenden Rat mit Warnung: You'd better go now.
 --- examples
 You *should* drink more water. | بهتر است آب بیشتری بخوری. | Du solltest mehr Wasser trinken.
 You *shouldn't* work so much. | نباید این‌قدر کار کنی. | Du solltest nicht so viel arbeiten.
@@ -778,7 +928,7 @@ cat: pronouns
 title.fa: ضمیرهای انعکاسی و each other: myself، yourself …
 title.en: Reflexive pronouns and each other: myself, yourself …
 title.de: Reflexivpronomen und each other: myself, yourself …
-keys: reflexive, myself, yourself, himself, herself, itself, ourselves, yourselves, themselves, each other, by myself, خودم, همدیگر, sich, enjoy yourself, introduce yourself, help yourself, teach yourself, themselves, خودش, selbst, einander
+keys: reflexive, myself, yourself, himself, herself, itself, ourselves, yourselves, themselves, each other, by myself, خودم, همدیگر, sich, enjoy yourself, introduce yourself, help yourself, teach yourself, themselves, خودش, selbst, einander, خودم را چطور بگویم, فرق themselves و each other, myself کی استفاده می‌شود, خودم تنهایی انجامش دادم به انگلیسی
 words: myself, yourself, himself, herself, itself, ourselves, yourselves, themselves
 see: en-pronouns-possessive
 --- fa
@@ -831,6 +981,21 @@ Typischer Fehler: Das persische „خود“ ist für alle Personen gleich, und 
 Typischer Fehler: Reflexivpronomen bei Verben, die im Englischen nicht reflexiv sind: I feel myself tired → I feel tired. I relaxed myself → I relaxed.
 
 Hinweis: Nach Ortspräpositionen steht meist ein normales Pronomen: She put the bag next to her (nicht next to herself). They looked at themselves (jeder sich selbst) ist etwas anderes als They looked at each other (einander).
+--- summary.fa
+• ضمیر انعکاسی وقتی فاعل و مفعول یک نفرند: She hurt herself.
+• مفرد با self و جمع با selves: myself، yourself، ourselves، themselves
+• by + ضمیر انعکاسی یعنی «تنهایی، بدون کمک»: I did it by myself.
+• each other یعنی «همدیگر»: They love each other.
+--- summary.en
+• Use a reflexive pronoun when subject and object are the same: She hurt herself.
+• Singular -self, plural -selves: myself, yourself, ourselves, themselves
+• by + reflexive = alone, without help: I did it by myself.
+• each other = one another: They love each other.
+--- summary.de
+• Reflexivpronomen, wenn Subjekt und Objekt gleich sind: She hurt herself.
+• Singular -self, Plural -selves: myself, yourself, ourselves, themselves
+• by + Reflexivpronomen = allein, ohne Hilfe: I did it by myself.
+• each other = einander: They love each other.
 --- examples
 Did you hurt *yourself*? | جاییت آسیب دید؟ | Hast du dich verletzt?
 I painted the room *myself*. | اتاق را خودم رنگ کردم. | Ich habe das Zimmer selbst gestrichen.
@@ -849,7 +1014,7 @@ cat: sentences
 title.fa: حرف ربط‌ها: and، but، or، so، because، when
 title.en: Linking words: and, but, or, so, because, when
 title.de: Konjunktionen: and, but, or, so, because, when
-keys: conjunction, linking words, حرف ربط, and, but, or, so, because, when, if, before, after, Konjunktion, because of, until, although, comma, or in negatives, weil, deshalb
+keys: conjunction, linking words, حرف ربط, and, but, or, so, because, when, if, before, after, Konjunktion, because of, until, although, comma, or in negatives, weil, deshalb, چون را چطور بگویم, فرق because و so, پس به انگلیسی, although و but با هم می‌آیند
 words: and, but, or, so, because, when, before, after, if, until
 see: en-linking-contrast, en-conditionals-0-1
 --- fa
@@ -898,6 +1063,21 @@ Typischer Fehler: Im Persischen stehen „weil … , deshalb …“ zusammen, im
 Typischer Fehler: although und but zusammen, wie im persischen „obwohl … aber …“: Although I was tired, but I went out → Although I was tired, I went out.
 
 Hinweis: because of + Nomen, aber because + Satz: We stayed at home because of the rain / because it was raining.
+--- summary.fa
+• and = و، but = اما، or = یا، so = پس (نتیجه)، because = چون (دلیل)، when = وقتی
+• بعد از حرف ربط ترتیب کلمات عوض نمی‌شود: because I am tired
+• because و so با هم در یک جمله نمی‌آیند: It was late, so I took a taxi.
+• although و but هم با هم نمی‌آیند: Although I was tired, I went out.
+--- summary.en
+• and, but, or, so (result), because (reason), when (time)
+• The word order does not change after a conjunction: because I am tired
+• Don't use because and so in the same sentence: It was late, so I took a taxi.
+• Don't use although and but together: Although I was tired, I went out.
+--- summary.de
+• and, but, or, so (Folge), because (Grund), when (Zeit)
+• Die Wortstellung ändert sich nicht: because I am tired (≠ weil ich müde bin)
+• because und so nicht im selben Satz: It was late, so I took a taxi.
+• although und but nicht zusammen: Although I was tired, I went out.
 --- examples
 I like tea, *but* my wife prefers coffee. | من چای دوست دارم ولی همسرم قهوه را ترجیح می‌دهد. | Ich mag Tee, aber meine Frau trinkt lieber Kaffee.
 It was raining, *so* we stayed at home. | باران می‌آمد، برای همین خانه ماندیم. | Es regnete, also blieben wir zu Hause.
@@ -916,7 +1096,7 @@ cat: verbs
 title.fa: like doing / want to do: فعل بعد از فعل
 title.en: like doing / want to do: verb after verb
 title.de: like doing / want to do: Verb nach Verb
-keys: gerund, infinitive, -ing, to, like doing, want to, enjoy, would like, verb patterns, Gerundium, go swimming, not to, promise to, keep doing, suggest, would like to, mind doing, zu + Infinitiv
+keys: gerund, infinitive, -ing, to, like doing, want to, enjoy, would like, verb patterns, Gerundium, go swimming, not to, promise to, keep doing, suggest, would like to, mind doing, zu + Infinitiv, بعد از want چه بیاید, ing یا to, فعل بعد از فعل چه شکلی دارد, enjoy با ing یا to
 words: like, love, enjoy, hate, want, would like, need, hope, decide, finish, mind, promise, agree, refuse, keep, suggest, avoid, learn
 see: en-gerund-infinitive
 --- fa
@@ -972,6 +1152,21 @@ Typischer Fehler: Im Persischen folgt auf „wollen“ der Konjunktiv ohne Parti
 Typischer Fehler: Grundform oder to nach einer Präposition: I'm interested in learn → I'm interested in learning. Thank you for help me → Thank you for helping me.
 
 Hinweis: Nach stop, remember, forget und try ändern -ing und to die Bedeutung (Lektion B1). Nach can, must und should steht die Grundform ohne to: I can swim.
+--- summary.fa
+• بعد از want، need، hope، decide و would like فعل با to می‌آید: I want to go.
+• بعد از enjoy، finish، mind و stop فعل با ing می‌آید: I enjoy swimming.
+• بعد از like، love و start هر دو درست است: I like swimming / to swim.
+• بعد از حرف اضافه همیشه فعل با ing می‌آید: I'm interested in learning.
+--- summary.en
+• to + verb after want, need, hope, decide, would like: I want to go.
+• -ing after enjoy, finish, mind, stop: I enjoy swimming.
+• Both after like, love, start: I like swimming / to swim.
+• Always -ing after a preposition: I'm interested in learning.
+--- summary.de
+• to + Verb nach want, need, hope, decide, would like: I want to go.
+• -ing nach enjoy, finish, mind, stop: I enjoy swimming.
+• Beides nach like, love, start: I like swimming / to swim.
+• Nach Präpositionen immer -ing: I'm interested in learning.
 --- examples
 I *enjoy cooking* for my friends. | از آشپزی برای دوستانم لذت می‌برم. | Ich koche gern für meine Freunde.
 We *want to buy* a house. | می‌خواهیم خانه بخریم. | Wir wollen ein Haus kaufen.
@@ -990,7 +1185,7 @@ cat: tenses
 title.fa: حال ساده یا حال استمراری؟ I work / I'm working و فعل‌های حالت
 title.en: Present simple or present continuous? Stative verbs (know, like, want)
 title.de: Present simple oder present continuous? Zustandsverben (know, like, want)
-keys: present simple vs present continuous, stative verbs, state verbs, فعل حالت, فعل‌های حالت, حال ساده یا استمراری, know, like, want, I'm knowing, temporary, permanent, at the moment, Zustandsverben, Verlaufsform
+keys: present simple vs present continuous, stative verbs, state verbs, فعل حالت, فعل‌های حالت, حال ساده یا استمراری, know, like, want, I'm knowing, temporary, permanent, at the moment, Zustandsverben, Verlaufsform, فرق حال ساده و حال استمراری, چرا I'm knowing غلط است, کی ing بگذارم, دارم کار می‌کنم به انگلیسی
 words: know, believe, understand, belong, seem, prefer, own, mean, remember, contain, depend
 tags: en-verb
 see: en-present-simple, en-present-continuous, en-future
@@ -1057,6 +1252,21 @@ Typischer Fehler: Im Persischen (wie im Deutschen) steht dieselbe Form für Gewo
 Hinweis: Manche Zustandsverben stehen mit anderer Bedeutung in der Verlaufsform: I think it's good (Meinung) / I'm thinking about the trip (nachdenken). I have a car (besitzen) / I'm having lunch (essen). The soup tastes good / He's tasting the soup (probieren).
 
 Hinweis: I'm loving it hört man in Werbung und moderner Umgangssprache, im normalen Englisch sagt man aber I love it.
+--- summary.fa
+• حال ساده برای عادت، برنامه‌ی روزانه و واقعیت کلی: I usually walk to work.
+• حال استمراری برای کاری که الان یا این روزها در جریان است: Look! It's raining.
+• وضعیت موقت با استمراری و دائمی با ساده: I'm living with my aunt this month.
+• فعل‌های حالت (know، like، want) معمولاً استمراری نمی‌شوند: I know the answer.
+--- summary.en
+• Present simple for habits, routines and general facts: I usually walk to work.
+• Present continuous for actions happening now or around now: Look! It's raining.
+• Temporary situations in the continuous, permanent ones in the simple: I'm living with my aunt this month.
+• Stative verbs (know, like, want) are not usually continuous: I know the answer.
+--- summary.de
+• Present simple für Gewohnheiten, Tagesablauf und allgemeine Tatsachen: I usually walk to work.
+• Present continuous für Handlungen, die gerade oder in dieser Zeit ablaufen: Look! It's raining.
+• Vorübergehendes in der Verlaufsform, Dauerhaftes im present simple: I'm living with my aunt this month.
+• Zustandsverben (know, like, want) meist nicht in der Verlaufsform: I know the answer.
 --- table
  | present simple | present continuous
 use | habits, facts, permanent | now, temporary, changing
@@ -1081,7 +1291,7 @@ cat: tenses
 title.fa: گذشته‌ی ساده یا حال کامل؟ for، since، ago، just، already، yet، ever، never
 title.en: Past simple or present perfect? for, since, ago, just, already, yet, ever, never
 title.de: Past simple oder present perfect? for, since, ago, just, already, yet, ever, never
-keys: past simple vs present perfect, گذشته ساده یا ماضی نقلی, for, since, ago, just, already, yet, ever, never, still, how long, finished time, ماضی نقلی, Perfekt oder Präteritum, seit, vor
+keys: past simple vs present perfect, گذشته ساده یا ماضی نقلی, for, since, ago, just, already, yet, ever, never, still, how long, finished time, ماضی نقلی, Perfekt oder Präteritum, seit, vor, فرق گذشته ساده و ماضی نقلی, ago یا since, کی have بگذارم, با yesterday کدام زمان می‌آید
 words: ago, since, already, yet, ever, never, just
 tags: en-verb
 see: en-past-simple, en-present-perfect, en-present-perfect-continuous
@@ -1163,6 +1373,21 @@ Typischer Fehler: yet und already an der falschen Stelle: I have finished yet �
 Hinweis: Mit einem Zeitraum, der noch nicht vorbei ist (today, this week, this year), steht das present perfect: I've drunk three coffees today. Ist der Tagesteil vorbei, steht das past simple: I drank a lot of coffee this morning (jetzt ist Nachmittag).
 
 Hinweis: Für Menschen, die nicht mehr leben, oder abgeschlossene Zeiträume steht das past simple: Hafez wrote many poems.
+--- summary.fa
+• گذشته‌ی ساده با زمان تمام‌شده و مشخص: I saw him yesterday.
+• ماضی نقلی وقتی زمان گفته نمی‌شود یا کار تا حالا ادامه دارد: I have seen this film.
+• ago با گذشته‌ی ساده و since با ماضی نقلی: I came three years ago. I have lived here since 2021.
+• سؤال با When همیشه گذشته‌ی ساده است: When did you arrive?
+--- summary.en
+• Past simple with a finished, definite time: I saw him yesterday.
+• Present perfect when no time is given or it continues to now: I have seen this film.
+• ago with the past simple, since with the present perfect: I came three years ago. I have lived here since 2021.
+• Questions with When always take the past simple: When did you arrive?
+--- summary.de
+• Past simple mit abgeschlossener, genannter Zeit: I saw him yesterday.
+• Present perfect ohne Zeitangabe oder bis jetzt andauernd: I have seen this film.
+• ago mit past simple, since mit present perfect: I came three years ago. I have lived here since 2021.
+• Fragen mit When stehen immer im past simple: When did you arrive?
 --- table
  | past simple | present perfect
 time | finished: yesterday, in 2020, ago | not finished or not said: ever, never, yet
@@ -1187,7 +1412,7 @@ cat: adjectives
 title.fa: too و enough: too expensive، old enough
 title.en: too and enough: too expensive, old enough
 title.de: too und enough: too expensive, old enough
-keys: too, enough, not enough, too much, too many, خیلی, زیادی, بیش از حد, کافی, به اندازه کافی, too + adjective, adjective + enough, zu, genug
+keys: too, enough, not enough, too much, too many, خیلی, زیادی, بیش از حد, کافی, به اندازه کافی, too + adjective, adjective + enough, zu, genug, فرق too و very, جای enough در جمله کجاست, خیلی گران است را چطور بگویم, too much یا too many
 words: too, enough
 see: en-countable, en-comparatives, en-so-such
 --- fa
@@ -1241,6 +1466,21 @@ Typischer Fehler: enough an der falschen Stelle, weil persisch „کافی“ na
 Typischer Fehler: too vor einem Nomen ohne much oder many: There are too people → There are too many people.
 
 Hinweis: too am Satzende bedeutet „auch“: I like tea too. not … enough ist oft höflicher als too: It's not big enough (statt It's too small).
+--- summary.fa
+• too + صفت یعنی «بیش از حد» و معمولاً مشکلی را نشان می‌دهد: This coffee is too hot.
+• صفت + enough (بعد از صفت): He isn't old enough.
+• enough + اسم (قبل از اسم): We have enough chairs.
+• too much + اسم غیرقابل‌شمارش، too many + اسم جمع: too many people
+--- summary.en
+• too + adjective = more than is good, usually a problem: This coffee is too hot.
+• adjective + enough (after the adjective): He isn't old enough.
+• enough + noun (before the noun): We have enough chairs.
+• too much + uncountable noun, too many + plural: too many people
+--- summary.de
+• too + Adjektiv = zu (meist ein Problem): This coffee is too hot.
+• Adjektiv + enough (nach dem Adjektiv): He isn't old enough.
+• enough + Nomen (vor dem Nomen): We have enough chairs.
+• too much + unzählbares Nomen, too many + Plural: too many people
 --- table
 pattern | example | meaning
 too + adjective | It's *too expensive*. | more than OK, a problem
@@ -1265,7 +1505,7 @@ cat: adjectives
 title.fa: so و such: so cold، such a nice day
 title.en: so and such: so cold, such a nice day
 title.de: so und such: so cold, such a nice day
-keys: so, such, such a, so that, such that, so much, so many, این‌قدر, آن‌قدر, چنین, so ein, solch
+keys: so, such, such a, so that, such that, so much, so many, این‌قدر, آن‌قدر, چنین, so ein, solch, فرق so و such, such a یا a such, این‌قدر خوب را چطور بگویم, چه روز خوبی به انگلیسی
 words: so, such
 see: en-too-enough, en-articles, en-conjunctions
 --- fa
@@ -1316,6 +1556,21 @@ Typischer Fehler: so vor einem Nomen oder such vor einem Adjektiv allein: It was
 Typischer Fehler: Stellung von a, weil man im Persischen „ein sehr guter Tag“ sagt: a such nice day → such a nice day. Außerdem fehlt a vor einem Nomen im Singular, weil das Persische keine Artikel hat: such nice day → such a nice day.
 
 Hinweis: so kann auch „deshalb“ bedeuten (It was late, so I left), siehe die Lektion zu Konjunktionen. so kann auch einen Satz ersetzen: I think so. I hope so.
+--- summary.fa
+• so + صفت یا قید (بدون اسم): It's so cold today.
+• such + (صفت) + اسم: such a nice day، such nice people
+• so much / so many + اسم: so many problems
+• نتیجه را با that می‌گوییم: It was so hot that we stayed inside.
+--- summary.en
+• so + adjective or adverb (no noun): It's so cold today.
+• such + (adjective) + noun: such a nice day, such nice people
+• so much / so many + noun: so many problems
+• Show the result with that: It was so hot that we stayed inside.
+--- summary.de
+• so + Adjektiv oder Adverb (ohne Nomen): It's so cold today.
+• such + (Adjektiv) + Nomen: such a nice day, such nice people
+• so much / so many + Nomen: so many problems
+• Die Folge mit that: It was so hot that we stayed inside.
 --- table
 word | followed by | example
 so | adjective / adverb | The test was *so easy*.
@@ -1340,7 +1595,7 @@ cat: adjectives
 title.fa: صفت‌های -ed و -ing: bored یا boring؟
 title.en: -ed and -ing adjectives: bored or boring?
 title.de: Adjektive auf -ed und -ing: bored oder boring?
-keys: -ed adjectives, -ing adjectives, bored, boring, interested, interesting, tired, tiring, excited, exciting, حوصله‌ام سر رفته, خسته‌کننده, جالب, gelangweilt, langweilig
+keys: -ed adjectives, -ing adjectives, bored, boring, interested, interesting, tired, tiring, excited, exciting, حوصله‌ام سر رفته, خسته‌کننده, جالب, gelangweilt, langweilig, فرق bored و boring, فرق interested و interesting, حوصله‌ام سر رفته را چطور بگویم, ed یا ing
 words: bored, boring, interested, interesting, tiring, excited, exciting, surprised, surprising, worried, worrying, embarrassed, embarrassing, confused, confusing, frightened, frightening, disappointed, disappointing, relaxed, relaxing, annoyed, annoying
 see: en-adjective-prepositions, en-adverbs
 --- fa
@@ -1388,6 +1643,18 @@ Typischer Fehler: Das Persische drückt Langeweile anders aus (wie deutsch „mi
 Typischer Fehler: interested und interesting verwechseln: I'm interesting in music → I'm interested in music. The book was very interested → The book was very interesting.
 
 Hinweis: Auch Menschen können -ing sein, wenn sie auf andere wirken: He's so annoying (er nervt). Nach -ed-Adjektiven steht oft eine feste Präposition: interested in, bored with, excited about, worried about, surprised at / by.
+--- summary.fa
+• صفت با ed احساس آدم را می‌گوید: I'm bored.
+• صفت با ing چیزی را توصیف می‌کند که آن احساس را ایجاد می‌کند: The film is boring.
+• قاعده‌ی ساده: ed = حس من، ing = علت آن: I'm interested because history is interesting.
+--- summary.en
+• -ed adjectives describe how someone feels: I'm bored.
+• -ing adjectives describe the thing that causes the feeling: The film is boring.
+• Simple rule: -ed = my feeling, -ing = the cause: I'm interested because history is interesting.
+--- summary.de
+• -ed-Adjektive beschreiben, wie sich jemand fühlt: I'm bored.
+• -ing-Adjektive beschreiben, was das Gefühl auslöst: The film is boring.
+• Einfache Regel: -ed = mein Gefühl, -ing = die Ursache: I'm interested because history is interesting.
 --- table
 feeling (-ed) | cause (-ing)
 I'm *bored*. | The lesson is *boring*.
@@ -1412,7 +1679,7 @@ cat: verbs
 title.fa: make یا do؟ make a mistake، do homework
 title.en: make or do? make a mistake, do homework
 title.de: make oder do? make a mistake, do homework
-keys: make, do, make or do, make a mistake, do homework, make a decision, do the shopping, ساختن, درست کردن, انجام دادن, کردن, collocations, machen, tun
+keys: make, do, make or do, make a mistake, do homework, make a decision, do the shopping, ساختن, درست کردن, انجام دادن, کردن, collocations, machen, tun, فرق make و do, اشتباه کردن به انگلیسی, تکلیف انجام دادن را چطور بگویم, تصمیم گرفتن به انگلیسی
 words: make, makes, made, making, do, does, did, done, doing
 see: en-irregular-verbs, en-say-tell
 --- fa
@@ -1463,6 +1730,18 @@ Typischer Fehler: Wort-für-Wort-Übersetzung aus dem Persischen: I did a mistak
 Typischer Fehler: „eine Entscheidung treffen“ mit do oder take übersetzen: I did a decision → I made a decision. (take a decision hört man auch im britischen Englisch, make ist aber häufiger.)
 
 Hinweis: make + Person + Grundform bedeutet „zwingen“ oder „dazu bringen“: My boss made me work late. The film made me cry. do in Fragen und Verneinungen (Do you …? I don't …) ist ein Hilfsverb und hat damit nichts zu tun.
+--- summary.fa
+• make برای ساختن یا درست کردن چیزی تازه: make a cake، make coffee
+• do برای انجام دادن کار، وظیفه یا فعالیت: do homework، do the dishes
+• ترکیب‌های ثابت را حفظ کنید: make a mistake، make a decision، do the shopping
+--- summary.en
+• make = create or prepare something new: make a cake, make coffee
+• do = carry out a task, job or activity: do homework, do the dishes
+• Learn the fixed phrases: make a mistake, make a decision, do the shopping
+--- summary.de
+• make = etwas Neues herstellen oder zubereiten: make a cake, make coffee
+• do = eine Aufgabe, Arbeit oder Tätigkeit erledigen: do homework, do the dishes
+• Feste Verbindungen lernen: make a mistake, make a decision, do the shopping
 --- table
 make | do
 *make* a mistake | *do* homework
@@ -1489,7 +1768,7 @@ cat: verbs
 title.fa: say یا tell؟ say something، tell someone
 title.en: say or tell? say something, tell someone
 title.de: say oder tell? say something, tell someone
-keys: say, tell, said, told, say or tell, گفتن, tell me, say to, tell a story, tell the truth, tell someone to, sagen, erzählen
+keys: say, tell, said, told, say or tell, گفتن, tell me, say to, tell a story, tell the truth, tell someone to, sagen, erzählen, فرق say و tell, چرا said me غلط است, به من گفت را چطور بگویم, دروغ گفتن به انگلیسی
 words: say, says, said, saying, tell, tells, told, telling
 see: en-reported-speech, en-make-do, en-irregular-verbs
 --- fa
@@ -1543,6 +1822,21 @@ Typischer Fehler: Im Persischen (wie mit deutschem „sagen“) steht für „ic
 Typischer Fehler: tell ohne Person oder tell mit to: She told that she was busy → She said that she was busy. Tell to me → Tell me.
 
 Hinweis: Um nach einem Ausdruck zu fragen, nimmt man say: How do you say this in English? tell kann auch „erkennen, unterscheiden“ bedeuten: I can't tell the difference.
+--- summary.fa
+• tell + شخص (بدون to): She told me the news.
+• say + چیزی (بدون شخص)؛ اگر شخص بیاید با to: He said hello. He said something to me.
+• tell + شخص + to + فعل برای دستور و درخواست: The doctor told me to rest.
+• ترکیب‌های ثابت: tell the truth، tell a story، say sorry، say goodbye
+--- summary.en
+• tell + person (no to): She told me the news.
+• say + something (no person); with a person, use to: He said hello. He said something to me.
+• tell + person + to + verb for instructions: The doctor told me to rest.
+• Fixed phrases: tell the truth, tell a story, say sorry, say goodbye
+--- summary.de
+• tell + Person (ohne to): She told me the news.
+• say + etwas (ohne Person); mit Person steht to: He said hello. He said something to me.
+• tell + Person + to + Verb für Anweisungen: The doctor told me to rest.
+• Feste Verbindungen: tell the truth, tell a story, say sorry, say goodbye
 --- table
  | say | tell
 pattern | say + something | tell + person + something
@@ -1567,7 +1861,7 @@ cat: nouns
 title.fa: a few، a little، a lot of، few، little: مقدار و تعداد
 title.en: Quantifiers: a few, a little, a lot of, few, little
 title.de: Mengenwörter: a few, a little, a lot of, few, little
-keys: quantifiers, a few, a little, few, little, a lot of, lots of, plenty of, several, not many, not much, کمی, چند تا, تعداد کمی, مقدار کم, زیاد, wenige, ein paar, ein bisschen, viel
+keys: quantifiers, a few, a little, few, little, a lot of, lots of, plenty of, several, not many, not much, کمی, چند تا, تعداد کمی, مقدار کم, زیاد, wenige, ein paar, ein bisschen, viel, فرق a few و a little, فرق much و many, فرق few و a few, کمی را چطور بگویم
 words: few, little, lot, lots, plenty, several
 see: en-countable, en-too-enough
 --- fa
@@ -1621,6 +1915,21 @@ Typischer Fehler: a fehlt, obwohl die Bedeutung positiv ist, und of fehlt nach a
 Hinweis: few und little ohne a klingen etwas formell; im Gespräch sagt man meist not many und not much: Not many people came. quite a few bedeutet „ziemlich viele“: quite a few students.
 
 Hinweis: a lot ohne of steht nach einem Verb oder am Satzende: I like it a lot. Thanks a lot.
+--- summary.fa
+• a few + اسم جمع و a little + اسم غیرقابل‌شمارش یعنی «کمی، ولی کافی»: a few friends، a little milk
+• few و little بدون a یعنی «خیلی کم، تقریباً هیچ»: Few people came.
+• a lot of برای هر دو نوع اسم در جمله‌ی مثبت: a lot of books، a lot of water
+• در منفی و سؤال much (غیرقابل‌شمارش) و many (جمع): I don't have much money.
+--- summary.en
+• a few + plural, a little + uncountable = a small but enough amount: a few friends, a little milk
+• few / little without a = almost none: Few people came.
+• a lot of with both kinds of nouns in positive sentences: a lot of books, a lot of water
+• In negatives and questions: much (uncountable), many (plural): I don't have much money.
+--- summary.de
+• a few + Plural, a little + unzählbar = ein paar, ein bisschen: a few friends, a little milk
+• few / little ohne a = (zu) wenig, fast nichts: Few people came.
+• a lot of mit beiden Arten von Nomen im bejahten Satz: a lot of books, a lot of water
+• In Verneinung und Frage: much (unzählbar), many (Plural): I don't have much money.
 --- table
  | countable (plural) | uncountable
 small amount, enough | *a few* eggs | *a little* sugar
@@ -1645,7 +1954,7 @@ cat: sentences
 title.fa: جمله‌های زمانی آینده: when، as soon as، before + حال ساده
 title.en: Future time clauses: when, as soon as, before + present
 title.de: Zeitsätze mit Zukunftsbezug: when, as soon as, before + Präsens
-keys: future time clauses, time clause, when, as soon as, before, after, until, once, جمله زمانی, وقتی که, به محض اینکه, قبل از اینکه, no will after when, Temporalsatz, sobald, bevor
+keys: future time clauses, time clause, when, as soon as, before, after, until, once, جمله زمانی, وقتی که, به محض اینکه, قبل از اینکه, no will after when, Temporalsatz, sobald, bevor, بعد از when چرا will نمی‌آید, when I will arrive درست است, وقتی رسیدم را چطور بگویم, به محض اینکه به انگلیسی
 words: as soon as, until, till, once
 see: en-future, en-conjunctions, en-conditionals-0-1
 --- fa
@@ -1699,6 +2008,18 @@ Typischer Fehler: Im Persischen steht nach „وقتی“ (wenn) der Konjunktiv,
 Typischer Fehler: Das -s der 3. Person im present simple wird vergessen: When she get home, she'll call you → When she gets home, she'll call you.
 
 Hinweis: when in einer Frage (When will you come? = Wann kommst du?) ist kein Zeitsatz und hat will. Für if gilt dieselbe Regel wie für Zeitsätze: If it rains, we'll stay at home (siehe die Lektion zu Bedingungssätzen).
+--- summary.fa
+• بعد از when، as soon as، before، after و until برای آینده حال ساده می‌آید، نه will: I'll call you when I arrive.
+• جمله‌ی اصلی آینده است (will، going to یا امری): When I finish, I'll look for a job.
+• اگر جمله‌ی زمانی اول بیاید، بعد از آن ویرگول می‌گذاریم: As soon as the film ends, we'll go home.
+--- summary.en
+• After when, as soon as, before, after and until, use the present simple for the future, not will: I'll call you when I arrive.
+• The main clause is in the future (will, going to or an imperative): When I finish, I'll look for a job.
+• If the time clause comes first, add a comma: As soon as the film ends, we'll go home.
+--- summary.de
+• Nach when, as soon as, before, after und until steht für die Zukunft das present simple, nicht will: I'll call you when I arrive.
+• Der Hauptsatz steht in der Zukunft (will, going to oder Imperativ): When I finish, I'll look for a job.
+• Steht der Zeitsatz vorn, folgt ein Komma: As soon as the film ends, we'll go home.
 --- table
 time word | time clause (present) | main clause (future)
 when | *when* I *get* home | I'll phone you
@@ -1723,7 +2044,7 @@ cat: prepositions
 title.fa: حرف اضافه بعد از صفت: good at، afraid of، interested in
 title.en: Adjectives + prepositions: good at, afraid of, interested in
 title.de: Adjektive mit Präpositionen: good at, afraid of, interested in
-keys: adjective preposition, adjectives with prepositions, dependent prepositions, good at, bad at, afraid of, interested in, proud of, worried about, angry with, married to, famous for, different from, حرف اضافه بعد از صفت, Adjektiv mit Präposition
+keys: adjective preposition, adjectives with prepositions, dependent prepositions, good at, bad at, afraid of, interested in, proud of, worried about, angry with, married to, famous for, different from, حرف اضافه بعد از صفت, Adjektiv mit Präposition, afraid of یا afraid from, بعد از interested چه حرف اضافه‌ای می‌آید, married to یا married with, ترسیدن از را چطور بگویم
 words: afraid, interested, proud, worried, angry, fond, famous, different, similar, responsible, married, scared, jealous, pleased
 see: en-ed-ing-adjectives, en-gerund-infinitive-basic, en-prepositions-time-place
 --- fa
@@ -1777,6 +2098,18 @@ Typischer Fehler: die persische Präposition direkt übersetzen: „از“ (von
 Typischer Fehler: Grundform nach der Präposition: I'm good at swim → I'm good at swimming. I'm tired of wait → I'm tired of waiting.
 
 Hinweis: Manche Adjektive ändern mit anderer Präposition die Bedeutung: good at (gut in), good for (gut für, gesund), good to (nett zu). angry with someone, aber angry about something. sorry for someone (Mitleid), aber sorry about something.
+--- summary.fa
+• بسیاری از صفت‌ها حرف اضافه‌ی ثابت دارند؛ آن را همراه صفت حفظ کنید: good at، afraid of، interested in
+• حرف اضافه را از فارسی ترجمه نکنید: afraid of (نه from)، married to (نه with)
+• بعد از حرف اضافه فعل با ing می‌آید: I'm good at cooking.
+--- summary.en
+• Many adjectives have a fixed preposition; learn them together: good at, afraid of, interested in
+• Don't translate the preposition from Persian: afraid of (not from), married to (not with)
+• A verb after the preposition takes -ing: I'm good at cooking.
+--- summary.de
+• Viele Adjektive haben eine feste Präposition; lerne sie zusammen: good at, afraid of, interested in
+• Die Präposition nicht wörtlich übersetzen: afraid of (nicht from), married to (nicht with)
+• Ein Verb nach der Präposition steht in der -ing-Form: I'm good at cooking.
 --- table
 preposition | adjectives | example
 at | good, bad, surprised | She's *good at* tennis.
@@ -1803,7 +2136,7 @@ cat: pronouns
 title.fa: something، anyone، nobody، everywhere: ضمیرهای نامعین
 title.en: Indefinite pronouns: something, anyone, nobody, everywhere
 title.de: Indefinitpronomen: something, anyone, nobody, everywhere
-keys: indefinite pronouns, something, anything, nothing, everything, someone, somebody, anyone, anybody, no one, nobody, everyone, everybody, somewhere, anywhere, nowhere, everywhere, else, چیزی, کسی, هیچ‌کس, هیچ چیز, همه, همه‌جا, jemand, niemand, etwas, nichts, überall
+keys: indefinite pronouns, something, anything, nothing, everything, someone, somebody, anyone, anybody, no one, nobody, everyone, everybody, somewhere, anywhere, nowhere, everywhere, else, چیزی, کسی, هیچ‌کس, هیچ چیز, همه, همه‌جا, jemand, niemand, etwas, nichts, überall, فرق something و anything, هیچ‌کس را چطور بگویم, کسی به انگلیسی, everyone مفرد است یا جمع
 words: something, anything, nothing, everything, someone, somebody, anyone, anybody, nobody, everyone, everybody, somewhere, anywhere, nowhere, everywhere
 see: en-countable, en-present-simple
 --- fa
@@ -1860,6 +2193,21 @@ Typischer Fehler: doppelte Verneinung, weil im Persischen auch bei „niemand“
 Typischer Fehler: Verb im Plural nach everyone, weil persisch „همه“ (alle) Plural ist, und das Adjektiv an der falschen Stelle: Everyone are happy → Everyone is happy. a new something → something new.
 
 Hinweis: Im Alltagsenglisch beziehen sich they und their oft auf someone und everyone: Someone left their bag here. no one schreibt man getrennt, nobody und nothing zusammen.
+--- summary.fa
+• some در جمله‌ی مثبت، پیشنهاد و درخواست: I saw someone. Would you like something?
+• any در منفی و سؤال: I didn't buy anything. Is anyone there?
+• کلمه‌های no خودشان منفی‌اند و فعل مثبت می‌آید: Nobody called.
+• این کلمه‌ها مفردند و صفت بعد از آن‌ها می‌آید: Everyone is here. something new
+--- summary.en
+• some- in positive sentences, offers and requests: I saw someone. Would you like something?
+• any- in negatives and questions: I didn't buy anything. Is anyone there?
+• no- words are already negative, so the verb is positive: Nobody called.
+• They are singular and adjectives come after them: Everyone is here. something new
+--- summary.de
+• some- in bejahten Sätzen, Angeboten und Bitten: I saw someone. Would you like something?
+• any- in Verneinung und Frage: I didn't buy anything. Is anyone there?
+• no- ist schon verneint, das Verb bleibt bejaht: Nobody called.
+• Sie sind Singular, Adjektive stehen danach: Everyone is here. something new
 --- table
  | thing | person | place
 some | *something* | *someone* / somebody | *somewhere*
