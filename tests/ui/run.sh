@@ -916,6 +916,7 @@ expect "female form" "^Female form of Marketingassistent$"
 expect "part Marketing" "^Marketing$"
 back
 scroll_to "compound meaning" "^MEANING IN GERMAN$"
+adb shell input swipe 540 1500 540 800 400; sleep 0.6   # the heading may sit at the bottom edge, its text below
 wait_for "a meaning, never empty" "^(Meaning of .*|From Wikipedia|Meaning of the English word .*|The words of this text|No dictionary explains this.*|\\d\\..*)$" 25
 shot 06d_compound 1
 
