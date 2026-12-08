@@ -477,6 +477,7 @@ shot 03q2_path_states 1
 expect "grammar streak" "^Grammar streak: 1 day$"
 expect "Find my level on the path" "^Find my level$"
 scroll_to "a done lesson's circle" "^Lesson \d+, (done|mastered).*" && log "ok: a done lesson's circle says so"
+scroll_top                # the done lesson may sit far below the next one
 scroll_to "the next lesson's circle" "^Lesson \d+, your next lesson$" && log "ok: the next lesson's circle says so"
 scroll_top
 tap "Find my level" "^Find my level$"
