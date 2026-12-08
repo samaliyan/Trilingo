@@ -224,6 +224,7 @@ public final class GrammarTest {
             ok(x.lang == Lang.DE, "fernsehen: no English tense lessons from 'watch TV': " + x.id);
 
         cardsAndProgress(g);
+        summaryAndQuestions(g, all, nouns, de, en);
 
         // names
         eq("Verbs", Grammar.categoryName("verbs", Lang.EN), "category name");
@@ -231,6 +232,112 @@ public final class GrammarTest {
 
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
+    }
+
+    /** 1.31: the lesson in short (summary sections), search by a Persian question, the mistake hook. */
+    static void summaryAndQuestions(Grammar g, List<Grammar.Lesson> all, Nouns nouns, Words de, Words en) {
+        // ---------------------------------------------------------------- summary sections
+        List<String> text = Arrays.asList(
+                "=== de-test-summary", "level: A1", "cat: verbs", "title.fa: آزمون", "title.en: Test", "title.de: Test",
+                "--- fa", "یک بند.", "--- en", "One paragraph.", "--- de", "Ein Absatz.",
+                "--- summary.fa", "• فعل دوم است.", "• fern به آخر می‌رود.", "",
+                "--- summary.en", "• The verb is second.", "• The prefix goes", "  to the end.",
+                "--- summary.de", "• Das Verb steht an Position 2.", "• Das Präfix steht am Ende.", "• Drei.",
+                "--- table", "a | b", "1 | 2", "3 | 4",
+                "--- examples", "Ich *sehe* fern. | من تلویزیون می‌بینم. | I watch TV.",
+                "=== de-test-plain", "level: A1", "cat: verbs", "--- en", "Text.", "--- examples", "Ich bin da. | هستم. | I'm here.");
+        List<Grammar.Lesson> parsed = Grammar.parse(text, 0);
+        Grammar.Lesson sl = parsed.get(0), plain = parsed.get(1);
+        eq(Arrays.asList("• فعل دوم است.", "• fern به آخر می‌رود."), sl.summary(Lang.FA), "summary.fa lines");
+        eq(Arrays.asList("• The verb is second.", "• The prefix goes to the end."), sl.summary(Lang.EN), "summary.en: a line that goes on");
+        eq(3, sl.summary(Lang.DE).size(), "summary.de lines");
+        eq(Arrays.asList("One paragraph."), sl.body(Lang.EN), "the summary is not part of the explanation");
+        eq(Arrays.asList("Ein Absatz."), sl.body(Lang.DE), "the summary is not part of the German explanation");
+        eq(1, sl.examples.size(), "examples after the summary still read");
+        eq(3, sl.table.size(), "table after the summary still read");
+        ok(plain.summary(Lang.FA).isEmpty() && plain.summary(Lang.EN).isEmpty(), "a lesson without summary");
+        List<LessonCards.Card> sc = LessonCards.plan(sl, Lang.FA, 2);
+        eq(LessonCards.SUMMARY, sc.get(sc.size() - 2).type, "summary card before the result");
+        eq(sc.size() - 2, LessonCards.summaryAt(sc), "where the summary card is");
+        List<LessonCards.Card> pc = LessonCards.plan(plain, Lang.FA, 2);
+        eq(-1, LessonCards.summaryAt(pc), "no summary card without a summary");
+        eq(LessonCards.DONE, pc.get(pc.size() - 1).type, "still ends with the result");
+        List<String> noSummary = new ArrayList<>(text.subList(0, text.indexOf("--- summary.fa")));
+        noSummary.addAll(text.subList(text.indexOf("--- table"), text.size()));
+        eq(LessonCards.questionCount(Grammar.parse(noSummary, 0).get(0), Lang.EN), LessonCards.questionCount(sl, Lang.EN), "the summary does not take a question card");
+        List<LessonCards.Card> enCards = LessonCards.plan(sl, Lang.EN, 2);
+        eq(LessonCards.summaryAt(enCards), LessonCards.map(sc, LessonCards.summaryAt(sc), enCards), "another explanation language: the same summary card");
+        Grammar sg = new Grammar(parsed);
+        for (String p : sg.problems()) ok(!p.contains(": summary") && !p.contains("no summary"), "summary is well formed: " + p);
+        List<String> broken = new ArrayList<>(text);
+        broken.set(broken.indexOf("• Drei."), "Drei.");
+        broken.remove("--- summary.fa");
+        broken.remove("• فعل دوم است.");
+        broken.remove("• fern به آخر می‌رود.");
+        Grammar bg = new Grammar(Grammar.parse(broken, 0));
+        boolean missing = false;
+        for (String p : bg.problems()) missing |= p.contains("no summary.fa");
+        ok(missing, "a summary missing in one language is a problem: " + bg.problems());
+        eq("In short", Grammar.summaryTitle(Lang.EN), "summary title");
+        eq("خلاصه", Grammar.summaryTitle(Lang.FA), "summary title in Persian");
+
+        // ---------------------------------------------------------------- search by a Persian question
+        eq("کی از sein استفاده کنم", Grammar.norm("كِی از sein استفاده کنم؟"), "normalised: ك ی, short vowels, ؟");
+        eq("فرق wenn و als", Grammar.norm("فرق  wenn، و als?"), "normalised: punctuation and spaces");
+        eq("می شود", Grammar.norm("می‌شود"), "normalised: half-space");
+        eq(Arrays.asList("sein"), Grammar.topicWords("کِی از sein استفاده کنم؟"), "question words left out");
+        eq(Arrays.asList("wenn", "als"), Grammar.topicWords("فرق wenn و als"), "difference between: the two words");
+        List<Grammar.Lesson> s = g.search("فرق wenn و als", nouns, de, en);
+        eq("de-temporal-clauses", first(s), "فرق wenn و als → time clauses: " + ids(s));
+        s = g.search("تفاوت بین wenn و als چیه؟", nouns, de, en);
+        eq("de-temporal-clauses", first(s), "another way to ask it: " + ids(s));
+        s = g.search("کی از Dativ استفاده کنم؟", nouns, de, en);
+        eq("de-dative", first(s), "when do I use the dative: " + ids(s));
+        s = g.search("فرق some و any", nouns, de, en);
+        ok(top(s, "en-countable", 2), "some or any: " + ids(s));
+        s = g.search("فرق Perfekt و Präteritum", nouns, de, en);
+        ok(top(s, "de-praeteritum", 3) && top(s, "de-perfekt", 5), "Perfekt or Präteritum: " + ids(s));
+        s = g.search("مجهول در آلمانی", nouns, de, en);
+        ok(top(s, "de-passive", 3), "Persian title word with filler words: " + ids(s));
+        s = g.search("کِی از sein استفاده کنم؟", nouns, de, en);
+        ok(!s.isEmpty(), "a question about sein finds lessons: " + ids(s));
+        // a lesson whose keys hold the question (as the lessons get them): that lesson first
+        List<Grammar.Lesson> copy = new ArrayList<>();
+        for (Grammar.Lesson l : all) copy.add(l);
+        Grammar.Lesson perfekt = null;
+        for (Grammar.Lesson l : copy) if (l.id.equals("de-perfekt")) perfekt = l;
+        boolean has = false;
+        for (String k : perfekt.keys) has |= Grammar.norm(k).contains("sein") && Grammar.norm(k).contains("استفاده");
+        if (!has) perfekt.keys.add("کی از sein استفاده کنم");
+        Grammar withKeys = new Grammar(copy);
+        s = withKeys.search("کِی از sein استفاده کنم؟", nouns, de, en);
+        eq("de-perfekt", first(s), "کی از sein استفاده کنم → Perfekt with sein: " + ids(s));
+        s = withKeys.search("کی باید از sein استفاده کنم", nouns, de, en);
+        eq("de-perfekt", first(s), "the question asked a bit differently: " + ids(s));
+        s = withKeys.search("کی از Dativ استفاده کنم؟", nouns, de, en);
+        eq("de-dative", first(s), "the same question about another word: that word's lesson: " + ids(s));
+        ok(!top(s, "de-perfekt", 3), "a key that only shares the question words does not count: " + ids(s));
+        s = withKeys.search("sein", nouns, de, en);
+        ok(!"de-perfekt".equals(first(s)), "the word alone still finds sein and haben first: " + ids(s));
+        if (!has) perfekt.keys.remove(perfekt.keys.size() - 1);
+
+        // ---------------------------------------------------------------- the mistake hook
+        Exercises.Question q = new Exercises.Question(Exercises.Question.TYPE, "Ich ___ müde.  (sein)", "", Arrays.asList("bin"), 0, "Ich bin müde.", "de-pronouns-sein-haben");
+        LessonCards.Mistake m = LessonCards.mistakeOf(q, "x", "bist");
+        eq("de-pronouns-sein-haben|Ich ___ müde.  (sein)|bist|bin", m.lessonId + "|" + m.question + "|" + m.given + "|" + m.correct, "mistake of a typed answer");
+        Exercises.Question lq = new Exercises.Question(Exercises.Question.LISTEN, "Which sentence do you hear?", "",
+                Arrays.asList("Ich bin müde.", "Ich bist müde.", "Er ist da."), 0, "خسته‌ام.", null, "Ich bin müde.", "");
+        m = LessonCards.mistakeOf(lq, "de-x", "Er ist da.");
+        eq("de-x|Ich bin müde.|Er ist da.|Ich bin müde.", m.lessonId + "|" + m.question + "|" + m.given + "|" + m.correct, "mistake of a listening question");
+        List<LessonCards.Mistake> got = new ArrayList<>();
+        LessonCards.mistake(q, "x", "bist");                           // nobody listens: nothing happens
+        LessonCards.onMistake = got::add;
+        LessonCards.mistake(q, "x", "bist");
+        eq(1, got.size(), "the hook is told");
+        LessonCards.onMistake = x -> { throw new IllegalStateException("broken listener"); };
+        LessonCards.mistake(q, "x", "bist");                           // a broken listener does not stop the lesson
+        LessonCards.onMistake = null;
+        ok(true, "a broken listener is caught");
     }
 
     static String spans(List<int[]> s, String text) {
@@ -280,6 +387,12 @@ public final class GrammarTest {
                     eq(qn, questions.size(), l.id + ": question cards");
                     eq(LessonCards.EXPLAIN, cards.get(0).type, l.id + ": starts with the explanation");
                     eq(LessonCards.DONE, cards.get(cards.size() - 1).type, l.id + ": ends with the result");
+                    // the summary, when the lesson has one: once, right before the result
+                    int summaries = 0;
+                    for (LessonCards.Card c : cards) if (c.type == LessonCards.SUMMARY) summaries++;
+                    eq(l.summary(e).isEmpty() ? 0 : 1, summaries, l.id + " " + e + ": a summary card when there is a summary");
+                    eq(l.summary(e).isEmpty() ? -1 : cards.size() - 2, LessonCards.summaryAt(cards), l.id + ": the summary before the result");
+                    if (!l.summary(e).isEmpty()) eq(LessonCards.SUMMARY, cards.get(cards.size() - 2).type, l.id + ": summary card second to last");
                 }
                 // a Persian paragraph cut around its German/English example keeps every character
                 if (e == Lang.FA) for (String p : body) {

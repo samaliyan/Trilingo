@@ -387,13 +387,25 @@ expect "Lesson done!"
 expect "score" "^\d+ of \d+ right .*"
 expect "Back to path"
 expect "Next lesson"
+# 1.31: the lesson in short — its own card right before the result, opened again from the result card
+scroll_to "Summary button" "^Summary$"
+tap "Summary" "^Summary$"
+sleep 1.2
+shot 03p4b_lesson_summary 1
+expect "summary card" "^In short$"
+expect "summary line" "^• .*"
+tap "Next" "^Next$"
+sleep 1
+expect "the result again after the summary" "Lesson done!"
 scroll_to "related lessons" "(?i)^related lessons$"
 shot 03p5_lesson_related 1
 scroll_to "Whole lesson" "^Whole lesson$"
 tap "Whole lesson" "^Whole lesson$"
 sleep 1.5
 shot 03p6_whole_lesson 1
-expect "whole lesson: explanation" "^When the verb does not split:$"
+expect "whole lesson: the summary at the top" "^In short$"
+# 1.31: the summary comes first, so the explanation may start below the screen
+scroll_to "whole lesson: explanation" "^When the verb does not split:$" && log "ok: whole lesson: explanation"
 scroll_to "example on the whole page" "^Ich sehe jeden Abend fern\\.$"
 # 1.30: the whole lesson is much longer now (more paragraphs, 10 examples): long swipes to its end first
 for i in $(seq 1 14); do [ -n "$(nfind "Practice this lesson")" ] && break; adb shell input swipe 540 1400 540 400 250; sleep 0.4; done
@@ -401,6 +413,29 @@ scroll_to "Practice this lesson"
 tap "Practice this lesson"
 wait_for "lesson practice" "^Question 1$" 10
 shot 03p7_practice_lesson 1
+# 1.31: more kinds of question — type the answer (no autocorrect), checked with Enter; a sentence to listen to
+typedq=""
+for i in $(seq 1 6); do
+  if scroll_to "answer field" "^Your answer$" quiet; then typedq=1; break; fi
+  scroll_to "5 new questions" "^5 new questions$" quiet && tap "5 new questions" "^5 new questions$"
+  sleep 1; scroll_top
+done
+if [ -n "$typedq" ]; then
+  into_reach "Your answer"
+  tap "answer field" "^Your answer$"
+  type_text "qqq"
+  adb shell input keyevent KEYCODE_ENTER; sleep 1
+  shot 03p7b_practice_typed 1
+  expect "typed answer checked" "^Not quite\..*"
+  keyboard_up 1 && back  # the keyboard, if it stayed
+else
+  fail "no typed question in six sets of lesson practice"
+fi
+scroll_top
+for i in $(seq 1 6); do
+  [ -n "$(nfind play "^Play the sentence$")" ] && { log "ok: a listening question"; break; }
+  adb shell input swipe 540 1100 540 650 400; sleep 0.5
+done
 back                     # practice
 scroll_to "related lessons" "(?i)^related lessons$"
 back                     # whole lesson
@@ -510,6 +545,12 @@ tap "Clear"
 type_text "trennbar"
 sleep 1.5
 expect "Separable verbs (like fernsehen, anrufen)"
+tap "Clear"
+# 1.31: two words asked about together ("فرق wenn و als" without the Persian question words): the time clauses lesson
+type_text "wenn%sals"
+sleep 1.5
+shot 03t2_search_two_words 1
+expect "time clauses lesson" "^Time clauses: als, wenn.*"
 tap "Clear"
 type_text "qqqzzz"
 sleep 1

@@ -18,23 +18,43 @@ import java.util.Set;
  *       a gap in a lesson example, articles of real nouns, verb forms from the conjugation engines.</li>
  *   <li><b>Find the mistake</b> — one correct sentence (a lesson example) and versions of it with a typical
  *       mistake (wrong article, verb not in second position, wrong verb form …); pick the correct one.</li>
+ *   <li><b>Type the form</b> — a lesson example with its marked part blanked, the infinitive (or noun) in
+ *       brackets; <b>der, die or das</b>; <b>Put into …</b> (a sentence and its other form from the lesson's
+ *       table); <b>Listen and choose</b> (an example is spoken, pick it among three). See {@link Question}.</li>
  * </ul>
+ * A lesson's set mixes these kinds; with the same {@link Random} seed it is the same set.
  * Each call gives a new set; questions already asked in this session are avoided. Pure Java.
  */
 final class Exercises {
     static final class Question {
-        /** CHOICE: pick one of {@link #options}. ORDER: tap the words ({@link #options}, shuffled) in the right order. */
-        static final int CHOICE = 0, ORDER = 1;
+        /**
+         * CHOICE: pick one of {@link #options}. ORDER: tap the words ({@link #options}, shuffled) in the right order.
+         * TYPE: type the blanked part of the sentence ({@link #prompt} has "___" and maybe "  (base form)");
+         * {@link #options} are the accepted answers, the first the right one. ARTICLE: der / die / das
+         * ({@link #options} always in that order). TRANSFORM: type {@link #sentence} put into {@link #target}
+         * ("Perfekt"); {@link #options} as for TYPE. LISTEN: {@link #sentence} is spoken (not shown); pick it
+         * among {@link #options}; {@link #explain} is its Persian translation.
+         */
+        static final int CHOICE = 0, ORDER = 1, TYPE = 2, ARTICLE = 3, TRANSFORM = 4, LISTEN = 5;
         final int type;
         final String prompt, hint, explain, lessonId;
         final List<String> options;
         final int answer;
+        /** TRANSFORM: the sentence to change; LISTEN: the sentence that is spoken. Else "". */
+        final String sentence;
+        /** TYPE: the hint in brackets (base form, noun) or ""; TRANSFORM: the form to put it into. Else "". */
+        final String target;
 
         Question(String prompt, String hint, List<String> options, int answer, String explain, String lessonId) {
             this(CHOICE, prompt, hint, options, answer, explain, lessonId);
         }
 
         Question(int type, String prompt, String hint, List<String> options, int answer, String explain, String lessonId) {
+            this(type, prompt, hint, options, answer, explain, lessonId, "", "");
+        }
+
+        Question(int type, String prompt, String hint, List<String> options, int answer, String explain, String lessonId,
+                 String sentence, String target) {
             this.type = type;
             this.prompt = prompt;
             this.hint = hint == null ? "" : hint;
@@ -42,7 +62,65 @@ final class Exercises {
             this.answer = answer;
             this.explain = explain == null ? "" : explain;
             this.lessonId = lessonId;
+            this.sentence = sentence == null ? "" : sentence;
+            this.target = target == null ? "" : target;
         }
+
+        /** The answer is typed (TYPE, TRANSFORM), not tapped. */
+        boolean typed() {
+            return type == TYPE || type == TRANSFORM;
+        }
+
+        /** The question is heard (LISTEN): a big speaker button, played once when shown. */
+        boolean audio() {
+            return type == LISTEN;
+        }
+
+        /** The right answer: the right option, or the sentence (ORDER). */
+        String right() {
+            if (type == ORDER) return explain;
+            return answer >= 0 && answer < options.size() ? options.get(answer) : "";
+        }
+    }
+
+    /** The question types {@link #practice} may give (all by default). */
+    private final Set<Integer> allowed = new HashSet<>(Arrays.asList(Question.CHOICE, Question.ORDER, Question.TYPE,
+            Question.ARTICLE, Question.TRANSFORM, Question.LISTEN));
+
+    /**
+     * Only these question types from now on (for a screen that cannot show the others, e.g. no typing):
+     * {@code allow(Question.CHOICE, Question.ORDER, Question.ARTICLE)}. CHOICE is always allowed.
+     */
+    Exercises allow(int... types) {
+        allowed.clear();
+        allowed.add(Question.CHOICE);
+        for (int t : types) allowed.add(t);
+        return this;
+    }
+
+    // ================================================================== typed answers
+
+    /**
+     * True when {@code typed} is a right answer of a TYPE or TRANSFORM question (any of its options): case,
+     * spaces at the ends and doubled spaces do not count; ae / oe / ue / ss count as ä / ö / ü / ß; closing
+     * punctuation does not count (in a TRANSFORM, no punctuation counts at all).
+     */
+    static boolean accepts(Question q, String typed) {
+        if (q == null || typed == null) return false;
+        boolean sentence = q.type == Question.TRANSFORM;
+        String t = foldAnswer(typed, sentence);
+        if (t.isEmpty()) return false;
+        for (String o : q.options) if (foldAnswer(o, sentence).equals(t)) return true;
+        return false;
+    }
+
+    /** An answer as it is compared: see {@link #accepts}. */
+    static String foldAnswer(String s, boolean sentence) {
+        String x = s.toLowerCase(Locale.ROOT).replace('’', '\'').replace('‘', '\'').replace('`', '\'')
+                .replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss");
+        if (sentence) x = x.replaceAll("[^\\p{L}\\p{N}' ]", " ");
+        else x = x.replaceAll("^[\\s.,!?;:\"„“”«»…]+", "").replaceAll("[\\s.,!?;:\"„“”«»…]+$", "");
+        return x.trim().replaceAll("\\s+", " ");
     }
 
     private final Grammar grammar;
@@ -67,13 +145,72 @@ final class Exercises {
      * filled up with "which sentence is correct?" and "put the words in order" from the lesson's examples.
      */
     List<Question> practice(Grammar.Lesson l, int n) {
-        List<Question> pool = new ArrayList<>();
-        for (int round = 0; round < 3 && pool.size() < n * 3; round++) pool.addAll(candidates(l));
-        List<Question> out = pick(pool, n);
+        List<Question> classic = new ArrayList<>();
+        for (int round = 0; round < 3 && classic.size() < n * 3; round++) classic.addAll(candidates(l));
+        Collections.shuffle(classic, rnd);
+        // the other kinds, one of each in turn (their order differs from set to set)
+        List<List<Question>> kinds = new ArrayList<>(Arrays.asList(typeQuestions(l), listenQuestions(l),
+                articleQuestions(l), transformQuestions(l), mistakes(l.lang, l, n), order(l, n)));
+        for (List<Question> k : kinds) Collections.shuffle(k, rnd);
+        Collections.shuffle(kinds, rnd);
+        List<Question> out = new ArrayList<>();
+        Set<String> now = new HashSet<>();
+        for (int pass = 0; pass < 2 && out.size() < n; pass++) {
+            boolean fresh = pass == 0;                       // first only questions not asked before
+            take(classic, out, now, Math.min(n, out.size() + n / 2), fresh);
+            for (boolean any = true; any && out.size() < n; ) {
+                any = false;
+                for (List<Question> k : kinds) if (out.size() < n && take(k, out, now, out.size() + 1, fresh)) any = true;
+            }
+            take(classic, out, now, n, fresh);
+        }
+        for (Question q : out) seen.add(key(q));
         if (out.size() < n) out.addAll(mistakes(l.lang, l, n - out.size()));
-        if (out.size() < n) out.addAll(order(l, n - out.size()));
+        if (out.size() < n && allowed.contains(Question.ORDER)) out.addAll(order(l, n - out.size()));
         Collections.shuffle(out, rnd);
+        tapFirst(out, l);
         return out;
+    }
+
+    /** Moves questions from {@code from} to {@code out} until it has {@code upTo}; false when none was taken. */
+    private boolean take(List<Question> from, List<Question> out, Set<String> now, int upTo, boolean fresh) {
+        boolean took = false;
+        for (java.util.Iterator<Question> it = from.iterator(); it.hasNext() && out.size() < upTo; ) {
+            Question q = it.next();
+            String k = key(q);
+            if (!allowed.contains(q.type) || now.contains(k) || fresh && seen.contains(k)) continue;
+            it.remove();
+            now.add(k);
+            out.add(q);
+            took = true;
+        }
+        return took;
+    }
+
+    /**
+     * The first question is one to tap (an easy start, and a lesson with a single question card never has only
+     * typing): a typed first question changes place with the first one to tap, or, when there is none, the
+     * set gets one to tap instead of its last question.
+     */
+    private void tapFirst(List<Question> out, Grammar.Lesson l) {
+        if (out.isEmpty() || !out.get(0).typed()) return;
+        for (int i = 1; i < out.size(); i++) if (!out.get(i).typed()) {
+            Collections.swap(out, 0, i);
+            return;
+        }
+        List<Question> tap = mistakes(l.lang, l, 1);
+        if (tap.isEmpty()) tap = order(l, 1);
+        if (tap.isEmpty()) {
+            for (Question q : listenQuestions(l)) if (allowed.contains(q.type)) { tap.add(q); break; }
+        }
+        if (tap.isEmpty()) return;
+        out.set(out.size() - 1, out.get(0));
+        out.set(0, tap.get(0));
+    }
+
+    /** What makes a question the same as another (not asked twice in a set, avoided in the next sets). */
+    private static String key(Question q) {
+        return q.prompt + "|" + q.hint + (q.sentence.isEmpty() ? "" : "|" + q.sentence);
     }
 
     /** "Put the words in order" from the lesson's examples (short sentences only). */
@@ -119,11 +256,20 @@ final class Exercises {
         List<Question> pool = new ArrayList<>();
         for (Grammar.Lesson l : ls) {
             List<Question> c = candidates(l);
+            // and one of the other kinds of this lesson
+            List<Question> other = new ArrayList<>();
+            for (List<Question> k : Arrays.asList(typeQuestions(l), listenQuestions(l), articleQuestions(l), transformQuestions(l)))
+                for (Question q : k) if (allowed.contains(q.type)) other.add(q);
+            if (!other.isEmpty()) c.add(other.get(rnd.nextInt(other.size())));
+            c.removeIf(q -> !allowed.contains(q.type));
             Collections.shuffle(c, rnd);
             pool.addAll(c.subList(0, Math.min(2, c.size())));
             if (pool.size() >= n * 4) break;
         }
-        return pick(pool, n);
+        List<Question> out = pick(pool, n);
+        Collections.shuffle(out, rnd);
+        for (int i = 1; i < out.size() && out.get(0).typed(); i++) if (!out.get(i).typed()) Collections.swap(out, 0, i);
+        return out;
     }
 
     /** True when the lesson has its own practice questions. */
@@ -138,13 +284,13 @@ final class Exercises {
         for (int pass = 0; pass < 2 && out.size() < n; pass++) {
             for (Question q : pool) {
                 if (out.size() >= n) break;
-                String k = q.prompt + "|" + q.hint;
+                String k = key(q);
                 if (now.contains(k) || (pass == 0 && seen.contains(k))) continue;
                 now.add(k);
                 out.add(q);
             }
         }
-        for (Question q : out) seen.add(q.prompt + "|" + q.hint);
+        for (Question q : out) seen.add(key(q));
         return out;
     }
 
@@ -164,8 +310,12 @@ final class Exercises {
         if (q.type == Question.ORDER) return q.explain;
         if (q.answer < 0 || q.answer >= q.options.size()) return "";
         String right = q.options.get(q.answer);
+        if (q.type == Question.TRANSFORM || q.type == Question.LISTEN) return right;
         String p = q.prompt;
         if (!p.contains("___")) return right;
+        // a sentence that starts with the gap: "___ Hund schläft." → "Der Hund schläft."
+        if (p.startsWith("___") && p.matches("(?s).*[.!?](  \\(.*\\))?$") && !right.isEmpty())
+            right = Character.toUpperCase(right.charAt(0)) + right.substring(1);
         int hint = p.indexOf("  (");
         if (hint >= 0) p = p.substring(0, hint);
         int arrow = p.lastIndexOf('→');
@@ -361,10 +511,7 @@ final class Exercises {
         if (w == null) return null;
         Nouns.Info n = nouns.lookup(w);
         String a = Nouns.article(n.genders.get(0));
-        List<String> wrong = new ArrayList<>(Arrays.asList("der", "die", "das"));
-        wrong.remove(a);
-        Question q = make("___ " + w, "der, die or das?", a, wrong, a + " " + w, "de-gender-articles");
-        return q == null ? null : new Question(q.prompt, q.hint, q.options, q.answer, q.explain, lesson);
+        return article("___ " + w, "der, die or das?", a, a + " " + w, lesson);
     }
 
     private Question pluralQuestion(String lesson) {
@@ -518,6 +665,338 @@ final class Exercises {
         Collections.shuffle(wl, rnd);
         String who = any(Arrays.asList("She", "He", "My brother", "It"));
         return make(who + " ___ every day.  (" + v + ")", "present simple", s, wl, who + " " + s + " every day.", lesson);
+    }
+
+    // ================================================================== type the form, article, transform, listen
+
+    /** A question with options der / die / das (always in this order). */
+    private static Question article(String prompt, String hint, String right, String explain, String lesson) {
+        List<String> opts = Arrays.asList("der", "die", "das");
+        int at = opts.indexOf(right);
+        return at < 0 ? null : new Question(Question.ARTICLE, prompt, hint, opts, at, explain, lesson);
+    }
+
+    private static final Set<String> DE_ARTICLES = new HashSet<>(Arrays.asList("der", "die", "das", "den", "dem", "des",
+            "ein", "eine", "einen", "einem", "einer", "eines", "kein", "keine", "keinen", "keinem", "keiner", "keines"));
+    private static final Set<String> AUX = new HashSet<>(Arrays.asList("haben", "sein", "werden", "be", "have", "do", "will"));
+    private static final Set<String> EN_AUX_FORMS = new HashSet<>(Arrays.asList("am", "is", "are", "was", "were", "be", "been",
+            "being", "have", "has", "had", "'s", "'re", "'m", "'ve", "'d", "i'm", "you're", "he's", "she's", "it's", "we're",
+            "they're", "i've", "you've", "we've", "they've"));
+
+    /** The words of a sentence part without punctuation at their ends. */
+    private static String bare(String w) {
+        return w.replaceAll("^[^\\p{L}']+", "").replaceAll("[^\\p{L}']+$", "");
+    }
+
+    /**
+     * "Type the form": each example with a marked part becomes the sentence with that part blanked ("Ich ___
+     * gestern lange gearbeitet.  (haben)"). The hint in brackets: the infinitive / base form when the part is
+     * a verb form, the noun when it is article + noun; else none (the Persian translation is the hint).
+     */
+    List<Question> typeQuestions(Grammar.Lesson l) {
+        List<Question> out = new ArrayList<>();
+        for (int i = 0; i < l.examples.size() && i < l.marked.size(); i++) {
+            String[] ex = l.examples.get(i);
+            String plain = ex[0];
+            List<int[]> spans = new ArrayList<>(), verbs = new ArrayList<>();
+            List<String> hints = new ArrayList<>(), verbHints = new ArrayList<>();
+            for (int[] m : Grammar.marks(l.marked.get(i))) {
+                String part = plain.substring(m[0], m[1]);
+                if (!typeable(part, plain)) continue;
+                String h = typeHint(l.lang, plain, m);
+                spans.add(m);
+                hints.add(h);
+                if (!h.isEmpty() && !Character.isUpperCase(h.charAt(0))) {
+                    verbs.add(m);
+                    verbHints.add(h);
+                }
+            }
+            if (spans.isEmpty()) continue;
+            if (!verbs.isEmpty()) {                       // a verb form with its infinitive is the best gap
+                spans = verbs;
+                hints = verbHints;
+            }
+            int k = rnd.nextInt(spans.size());
+            int[] m = spans.get(k);
+            String part = plain.substring(m[0], m[1]), h = hints.get(k);
+            String prompt = plain.substring(0, m[0]) + "___" + plain.substring(m[1]) + (h.isEmpty() ? "" : "  (" + h + ")");
+            out.add(new Question(Question.TYPE, prompt, ex[1], variants(part, l.lang), 0, plain, l.id, "", h));
+        }
+        return out;
+    }
+
+    /** The accepted answers: the answer, and in English also written out without short forms (don't → do not). */
+    static List<String> variants(String answer, Lang lang) {
+        List<String> out = new ArrayList<>();
+        out.add(answer);
+        if (lang != Lang.EN || answer.indexOf('\'') < 0 && answer.indexOf('’') < 0) return out;
+        String x = answer.replace('’', '\'');
+        String[][] whole = {{"can't", "cannot"}, {"won't", "will not"}, {"shan't", "shall not"}, {"I'm", "I am"}, {"let's", "let us"}};
+        for (String[] w : whole) x = x.replaceAll("(?i)\\b" + w[0] + "\\b", w[1]);
+        x = x.replaceAll("(?i)n't\\b", " not").replaceAll("(?i)'re\\b", " are").replaceAll("(?i)'ve\\b", " have")
+                .replaceAll("(?i)'ll\\b", " will").replaceAll("(?i)\\b(it|that|there|he|she|what|who|where)'s\\b(?! (been|got)\\b)", "$1 is");
+        if (!x.equals(answer.replace('’', '\''))) out.add(x);
+        return out;
+    }
+
+    /** A marked part that can be typed: up to three words, letters, not the whole sentence, no gap marks. */
+    static boolean typeable(String part, String sentence) {
+        String p = part.trim();
+        if (!p.equals(part) || p.isEmpty() || p.length() > 30 || p.split(" ").length > 3) return false;
+        if (!p.matches(".*\\p{L}.*") || p.contains("…") || p.contains("/") || p.contains("___") || sentence.contains("___")) return false;
+        String rest = sentence.replace(part, "").replaceAll("[^\\p{L}]", "");
+        return !rest.isEmpty();
+    }
+
+    /** The hint in brackets for a blanked part: an infinitive / base form, a noun, or "". */
+    private String typeHint(Lang lang, String plain, int[] m) {
+        String part = plain.substring(m[0], m[1]);
+        String[] w = part.split(" ");
+        if (lang == Lang.DE && w.length >= 2 && DE_ARTICLES.contains(w[0].toLowerCase(Locale.GERMAN))) {
+            String noun = bare(w[w.length - 1]);
+            return !noun.isEmpty() && Character.isUpperCase(noun.charAt(0)) ? noun : "";
+        }
+        String before = plain.substring(0, m[0]).trim();
+        String prev = before.isEmpty() ? "" : bare(before.substring(before.lastIndexOf(' ') + 1)).toLowerCase(Locale.ROOT);
+        String best = null;
+        for (int i = 0; i < w.length; i++) {
+            String word = bare(w[i]);
+            if (word.isEmpty()) continue;
+            boolean start = m[0] == 0 && i == 0;
+            String inf = lang == Lang.DE ? germanVerb(word, start) : englishVerb(word, i == 0 ? prev : bare(w[i - 1]).toLowerCase(Locale.ROOT), part);
+            if (inf == null) continue;
+            if (best == null || AUX.contains(best) && !AUX.contains(inf)) best = inf;
+        }
+        if (best == null || foldAnswer(best, false).equals(foldAnswer(part, false))) return "";
+        return best;
+    }
+
+    /** The infinitive of a German verb form in a sentence ("gearbeitet" → "arbeiten"), or null. */
+    private String germanVerb(String word, boolean sentenceStart) {
+        if (word.isEmpty() || Character.isUpperCase(word.charAt(0)) && !sentenceStart) return null;
+        String w = word.toLowerCase(Locale.GERMAN);
+        if (!w.matches("[a-zäöüß]+")) return null;
+        String inf;
+        try {
+            inf = knownVerb(w) ? w : GermanVerbs.lemma(w);      // gefallen is a verb, not the participle of fallen
+        } catch (RuntimeException e) {
+            return null;
+        }
+        if (inf == null || !GermanVerbs.isKnownForm(w) && !knownVerb(inf)) return null;
+        Conjugation c = GermanVerbs.conjugate(inf);
+        return c != null && hasForm(c, w) ? inf : null;
+    }
+
+    /** A verb of the built-in lists (sein, machen …), or one of them with a prefix (ankommen, bezahlen). */
+    private boolean knownVerb(String inf) {
+        if (practiceVerbs == null) practiceVerbs = new HashSet<>(GermanVerbs.practiceVerbs());
+        if (practiceVerbs.contains(inf)) return true;
+        GermanVerbs.Parts p = GermanVerbs.analyze(inf);
+        return p != null && (!p.sep.isEmpty() || !p.insep.isEmpty()) && practiceVerbs.contains(p.base);
+    }
+
+    /** Words that look like English verb forms but are not ("always", "this"). */
+    private static final Set<String> EN_NOT_VERBS = new HashSet<>(Arrays.asList("always", "sometimes", "perhaps", "towards",
+            "afterwards", "besides", "nowadays", "upstairs", "downstairs", "unless", "yes", "this", "his", "its", "us", "thus",
+            "news", "less", "across", "series", "species", "plus", "bus", "gas", "nothing", "something", "anything", "everything",
+            "morning", "evening", "during", "ceiling", "building", "meeting", "wedding", "feeling", "interesting", "boring",
+            "exciting", "amazing", "tiring", "surprising", "red", "bed", "need", "speed", "hundred", "tired", "bored", "excited"));
+
+    /** The base form of an English verb form ("went" → "go", "is" → "be"), or null. */
+    private static String englishVerb(String word, String prev, String part) {
+        String w = word.toLowerCase(Locale.ROOT);
+        if (!w.matches("[a-z]+") || EN_NOT_VERBS.contains(w)) return null;
+        String base = EnglishVerbs.lemma(w);
+        if (base == null || base.contains(" ") || base.length() < 2) return null;
+        // the guess drops an "e" English words keep: serv(ed) → serve, argu(ed) → argue
+        if (!EnglishVerbs.isIrregular(base) && !base.equals(w) && dropsE(base)) base = base + "e";
+        else if (!base.equals(w) && base.length() >= 6 && base.endsWith("ell")) base = base.substring(0, base.length() - 1);   // cancell(ed) → cancel
+        Conjugation c = EnglishVerbs.conjugate(base);
+        if (c == null || !hasForm(c, w)) return null;
+        boolean aux = EN_AUX_FORMS.contains(prev) || part.toLowerCase(Locale.ROOT).matches(".*\\b(am|is|are|was|were|been|have|has|had|will)\\b.*");
+        if (base.equals("be") || base.equals("have")) return base;
+        if (base.equals(w)) return null;
+        if (EnglishVerbs.isIrregular(base)) return base;
+        if ((w.endsWith("ed") || w.endsWith("ing")) && aux) return base;
+        if (w.endsWith("ed") && Arrays.asList("i", "you", "he", "she", "it", "we", "they").contains(prev)) return base;
+        if (w.endsWith("s") && Arrays.asList("he", "she", "it").contains(prev)) return base;
+        return null;
+    }
+
+    /** A stem that has lost the "e" of its verb: serv(e), argu(e), danc(e), surpris(e), creat(e), promot(e). */
+    private static boolean dropsE(String b) {
+        int n = b.length();
+        return b.endsWith("v") || b.endsWith("u") || b.endsWith("z") && !b.endsWith("zz") || b.endsWith("c") && !b.endsWith("ic")
+                || n >= 4 && (b.endsWith("is") || b.endsWith("os") || b.endsWith("as")) || n >= 5 && b.endsWith("fus") || n >= 5 && b.endsWith("at") || n >= 6 && b.endsWith("ot")
+                || b.endsWith("g") && n >= 3 && "aeiou".indexOf(b.charAt(n - 2)) < 0 && b.charAt(n - 2) != 'n' && b.charAt(n - 2) != 'g';
+    }
+
+    private static boolean hasForm(Conjugation c, String w) {
+        for (Conjugation.Tense t : c.tenses)
+            for (String f : t.forms) for (String x : f.split("[ ,/()]+")) if (x.equals(w)) return true;
+        return false;
+    }
+
+    /**
+     * "der, die or das?" in the lesson's examples: an article before a noun, where the article is the noun's own
+     * (der Tisch, die Frau, das Kind, die Kinder), so exactly one of the three is right. German lessons about nouns
+     * or articles use any such article; other lessons only a marked one.
+     */
+    List<Question> articleQuestions(Grammar.Lesson l) {
+        List<Question> out = new ArrayList<>();
+        if (l.lang != Lang.DE || nouns == null) return out;
+        boolean nounLesson = l.cat.equals("nouns") || l.cat.equals("articles");
+        for (int i = 0; i < l.examples.size(); i++) {
+            String[] ex = l.examples.get(i);
+            String plain = ex[0];
+            List<int[]> marks = i < l.marked.size() ? Grammar.marks(l.marked.get(i)) : new ArrayList<>();
+            int at = 0;
+            String[] w = plain.split(" ");
+            for (int k = 0; k + 1 < w.length; at += w[k].length() + 1, k++) {
+                String art = w[k].toLowerCase(Locale.GERMAN);
+                if (!art.equals("der") && !art.equals("die") && !art.equals("das")) continue;
+                if (!nounLesson && !inside(marks, at, at + w[k].length())) continue;
+                String noun = bare(w[k + 1]);
+                if (noun.length() < 2 || !Character.isUpperCase(noun.charAt(0)) || !noun.equals(w[k + 1].replaceAll("[.,!?;:]+$", ""))) continue;
+                Nouns.Info n = nouns.lookup(noun);
+                if (n == null || n.genders.size() != 1 || n.pluralOnly) continue;
+                boolean plural = !noun.equals(n.noun);
+                String own = plural ? "die" : Nouns.article(n.genders.get(0));
+                if (!own.equals(art)) continue;
+                String prompt = plain.substring(0, at) + "___" + plain.substring(at + w[k].length());
+                Question q = article(prompt, ex[1], art, plural ? "die " + noun + " (Plural)" : own + " " + n.noun, l.id);
+                if (q != null) out.add(q);
+                break;                                     // one gap per sentence
+            }
+        }
+        return out;
+    }
+
+    private static boolean inside(List<int[]> spans, int from, int to) {
+        for (int[] s : spans) if (from >= s[0] && to <= s[1]) return true;
+        return false;
+    }
+
+    /**
+     * "Put into Perfekt": the lesson's table pairs a sentence with the same sentence in another form (Aktiv →
+     * Passiv, direkt → höflich, normal order → inversion …). Only columns whose headers name such forms, and only
+     * rows where both cells are whole sentences that share most of their words; a lesson without such pairs has none.
+     */
+    List<Question> transformQuestions(Grammar.Lesson l) {
+        List<Question> out = new ArrayList<>();
+        if (l.table.size() < 2) return out;
+        String[] head = l.table.get(0);
+        for (int a = 0; a < head.length; a++) {
+            if (!TRANSFORM_FROM.contains(head[a].toLowerCase(Locale.ROOT).trim())) continue;
+            for (int b = a + 1; b < head.length; b++) {
+                String to = head[b].trim();
+                if (!TRANSFORM_TO.contains(to.toLowerCase(Locale.ROOT))) continue;
+                for (int r = 1; r < l.table.size(); r++) {
+                    String[] row = l.table.get(r);
+                    if (b >= row.length) continue;
+                    String src = row[a], dst = row[b];
+                    if (!wholeSentence(src) || !wholeSentence(dst) || !samePairs(src, dst)) continue;
+                    String label = to;
+                    if (a > 0 && !row[0].isEmpty() && !wholeSentence(row[0]) && row[0].length() <= 24) label += " (" + row[0] + ")";
+                    String prompt = "Put into " + label + ": " + src;
+                    out.add(new Question(Question.TRANSFORM, prompt, "", variants(dst, l.lang), 0, dst, l.id, src, label));
+                }
+            }
+        }
+        return out;
+    }
+
+    /** Table headers of a form a sentence can be put into, and of the form it comes from. */
+    static final Set<String> TRANSFORM_FROM = new HashSet<>(Arrays.asList("aktiv", "active", "präsens", "hauptsatz", "direkt",
+            "normal", "normal order", "neutral", "full clause", "direct", "verbalstil", "relativsatz", "full"));
+    static final Set<String> TRANSFORM_TO = new HashSet<>(Arrays.asList("passiv", "passive", "perfekt", "höflich / distanziert",
+            "emphatic", "inversion", "cleft", "participle clause", "reported", "nominalstil", "erweitertes attribut", "shortened"));
+
+    /** A whole sentence: a capital letter (or a quote) first, ". ! ?" last, at least three words, no "…". */
+    static boolean wholeSentence(String s) {
+        String t = s.trim();
+        if (t.length() < 8 || t.contains("…") || t.contains("...") || t.split(" ").length < 3) return false;
+        char f = t.charAt(0), e = t.charAt(t.length() - 1);
+        boolean start = Character.isUpperCase(f) || f == '"' || f == '„' || f == '“';
+        boolean end = ".!?".indexOf(e) >= 0 || (e == '"' || e == '“' || e == '”') && t.length() > 2 && ".!?".indexOf(t.charAt(t.length() - 2)) >= 0;
+        return start && end;
+    }
+
+    /**
+     * The same sentence in two forms: at least two words in common, together at least half of the longer
+     * sentence's words, and the second at most three words longer ("Man repariert das Auto." / "Das Auto wird
+     * repariert."; not "Ich rufe dich morgen an." / "Ich habe dich angerufen.", which leaves "morgen" out).
+     */
+    static boolean samePairs(String a, String b) {
+        Set<String> x = new HashSet<>(), y = new HashSet<>();
+        for (String w : a.toLowerCase(Locale.ROOT).split("[^\\p{L}']+")) if (!w.isEmpty()) x.add(w);
+        for (String w : b.toLowerCase(Locale.ROOT).split("[^\\p{L}']+")) if (!w.isEmpty()) y.add(w);
+        int common = 0;
+        for (String w : x) if (y.contains(w)) common++;
+        return common >= 2 && common * 2 >= Math.max(x.size(), y.size()) && y.size() <= x.size() + 3 && !a.trim().equals(b.trim());
+    }
+
+    /**
+     * "Listen and choose": an example is spoken; the learner picks it among three written sentences: the right
+     * one, the same sentence with its marked part changed (or with a typical mistake), and another example.
+     */
+    List<Question> listenQuestions(Grammar.Lesson l) {
+        List<Question> out = new ArrayList<>();
+        if (l.examples.size() < 2) return out;
+        for (int i = 0; i < l.examples.size(); i++) {
+            String[] ex = l.examples.get(i);
+            String s = ex[0];
+            if (s.split(" ").length > 14) continue;
+            List<String> wrong = new ArrayList<>();
+            String changed = changedPart(l, i);
+            if (changed != null) wrong.add(changed);
+            else {
+                List<String[]> mk = l.lang == Lang.DE ? germanMistakes(s) : englishMistakes(s);
+                if (!mk.isEmpty()) wrong.add(mk.get(rnd.nextInt(mk.size()))[0]);
+            }
+            List<String> others = new ArrayList<>();
+            for (String[] o : l.examples) if (!o[0].equals(s)) others.add(o[0]);
+            Collections.shuffle(others, rnd);
+            wrong.addAll(others);
+            List<String> opts = new ArrayList<>();
+            Set<String> low = new HashSet<>();
+            low.add(foldAnswer(s, true));
+            for (String w : wrong) if (opts.size() < 2 && low.add(foldAnswer(w, true))) opts.add(w);
+            if (opts.size() < 2) continue;
+            int at = rnd.nextInt(opts.size() + 1);
+            opts.add(at, s);
+            out.add(new Question(Question.LISTEN, "Which sentence do you hear?", "", opts, at, ex[1], l.id, s, ""));
+        }
+        return out;
+    }
+
+    /** Example {@code i} with one marked word changed: another form of its table column or of its verb; or null. */
+    private String changedPart(Grammar.Lesson l, int i) {
+        if (i >= l.marked.size()) return null;
+        String plain = l.examples.get(i)[0];
+        for (int[] m : Grammar.marks(l.marked.get(i))) {
+            String part = plain.substring(m[0], m[1]);
+            if (part.contains(" ") || !part.matches("\\p{L}+")) continue;
+            List<String> alts = new ArrayList<>();
+            List<String> column = l.table.isEmpty() ? null : columnOf(l, part);
+            if (column != null) alts.addAll(column);
+            else {
+                String lw = part.toLowerCase(Locale.ROOT);
+                String inf = l.lang == Lang.DE ? germanVerb(part, m[0] == 0) : englishVerb(part, "", part);
+                Conjugation c = inf == null ? null : l.lang == Lang.DE ? GermanVerbs.conjugate(inf) : EnglishVerbs.conjugate(inf);
+                if (c != null) for (Conjugation.Tense t : c.tenses) {
+                    boolean has = false;
+                    for (String f : t.forms) has |= f.equals(lw);
+                    if (has) for (String f : t.forms) if (!f.contains(" ") && !alts.contains(f)) alts.add(f);
+                }
+            }
+            alts.removeIf(x -> x.equalsIgnoreCase(part) || x.isEmpty());
+            if (alts.isEmpty()) continue;
+            String alt = alts.get(rnd.nextInt(alts.size()));
+            if (Character.isUpperCase(part.charAt(0))) alt = Character.toUpperCase(alt.charAt(0)) + alt.substring(1);
+            return plain.substring(0, m[0]) + alt + plain.substring(m[1]);
+        }
+        return null;
     }
 
     // ================================================================== find the mistake

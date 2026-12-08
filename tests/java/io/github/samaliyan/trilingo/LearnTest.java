@@ -492,9 +492,9 @@ public final class LearnTest {
         // "5 more" gives other questions
         Grammar.Lesson art = g.get("de-gender-articles");
         Set<String> first = new HashSet<>();
-        for (Exercises.Question q : ex.practice(art, 5)) first.add(q.prompt);
+        for (Exercises.Question q : ex.practice(art, 5)) first.add(q.prompt + "|" + q.hint + "|" + q.sentence);
         int repeated = 0;
-        for (Exercises.Question q : ex.practice(art, 5)) if (first.contains(q.prompt)) repeated++;
+        for (Exercises.Question q : ex.practice(art, 5)) if (first.contains(q.prompt + "|" + q.hint + "|" + q.sentence)) repeated++;
         ok(repeated <= 1, "next set is new: " + repeated + " repeated");
         // articles are right
         for (int i = 0; i < 20; i++) {
@@ -506,6 +506,7 @@ public final class LearnTest {
                 eq(Nouns.article(nouns.lookup(noun).genders.get(0)), q.options.get(q.answer), "article of " + noun);
             }
         }
+        newTypes(g, nouns, deL, de);
         // mixed practice
         ok(ex.practice(Lang.EN, "B1", 5).size() == 5, "mixed English practice");
         ok(ex.practice(Lang.DE, "A1", 5).size() == 5, "mixed German practice");
@@ -563,10 +564,158 @@ public final class LearnTest {
         ok(Exercises.checkBody("Ich bin", Lang.DE).contains("language=de-DE"), "request body");
     }
 
+    /** 1.31: type the form, der/die/das, transform, listen and choose; mixed per seed; typed answers. */
+    static void newTypes(Grammar g, Nouns nouns, Levels deL, Words de) {
+        Exercises ex = new Exercises(g, nouns, deL, de, new Random(7));
+        int[] count = new int[6];
+        int withHint = 0;
+        for (Grammar.Lesson l : g.all()) {
+            // type the form: the blank is exactly a marked part of the example
+            for (Exercises.Question q : ex.typeQuestions(l)) {
+                count[q.type]++;
+                check(q, l.id + " type");
+                eq(Exercises.Question.TYPE, q.type, l.id + ": type");
+                String p = q.prompt, ans = q.right();
+                ok(p.indexOf("___") >= 0 && p.indexOf("___") == p.lastIndexOf("___"), l.id + ": one gap: " + p);
+                if (!q.target.isEmpty()) {
+                    withHint++;
+                    ok(p.endsWith("  (" + q.target + ")"), l.id + ": hint in brackets: " + p);
+                    p = p.substring(0, p.length() - q.target.length() - 4);
+                    ok(!Exercises.accepts(q, q.target), l.id + ": the hint is not the answer: " + q.prompt);
+                }
+                int at = p.indexOf("___");
+                String sentence = p.substring(0, at) + ans + p.substring(at + 3);
+                eq(q.explain, sentence, l.id + ": the gap filled is the example");
+                int ei = -1;
+                for (int i = 0; i < l.examples.size(); i++) if (l.examples.get(i)[0].equals(sentence)) ei = i;
+                ok(ei >= 0, l.id + ": an example: " + sentence);
+                boolean marked = false;
+                if (ei >= 0) for (int[] m : Grammar.marks(l.marked.get(ei))) marked |= m[0] == at && m[1] == at + ans.length();
+                ok(marked, l.id + ": the blank is exactly a marked part: " + q.prompt + " / " + ans);
+                eq(l.examples.get(Math.max(0, ei))[1], q.hint, l.id + ": the Persian translation is the hint");
+                // typed answers: any case, spaces, ae/oe/ue/ss for umlauts, a final full stop
+                ok(Exercises.accepts(q, "  " + ans.toUpperCase(java.util.Locale.ROOT) + " "), l.id + ": any case: " + ans);
+                ok(Exercises.accepts(q, ans.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss")), l.id + ": umlauts as ae/oe/ue/ss: " + ans);
+                ok(Exercises.accepts(q, ans + "."), l.id + ": with a full stop: " + ans);
+                ok(!Exercises.accepts(q, ans + "x") && !Exercises.accepts(q, "") && !Exercises.accepts(q, " "), l.id + ": wrong answers: " + ans);
+                eq(sentence, Exercises.spoken(q), l.id + ": the speaker reads the whole sentence");
+            }
+            // der, die or das: the article is the noun's own
+            for (Exercises.Question q : ex.articleQuestions(l)) {
+                count[q.type]++;
+                check(q, l.id + " article");
+                int at = q.prompt.indexOf("___");
+                String filled = q.prompt.substring(0, at) + q.right() + q.prompt.substring(at + 3);
+                boolean found = false;
+                for (String[] e : l.examples) found |= e[0].equalsIgnoreCase(filled) && e[0].regionMatches(true, at, q.right(), 0, 3);
+                ok(found, l.id + ": the article of the example: " + filled);
+                String noun = q.prompt.substring(at + 4).split("[ .,!?]")[0];
+                Nouns.Info n = nouns.lookup(noun);
+                ok(n != null && (noun.equals(n.noun) ? Nouns.article(n.genders.get(0)).equals(q.right()) : q.right().equals("die")), l.id + ": gender of " + noun);
+            }
+            // transform: both sentences from one row of the table
+            for (Exercises.Question q : ex.transformQuestions(l)) {
+                count[q.type]++;
+                check(q, l.id + " transform");
+                boolean row = false;
+                for (String[] r : l.table) row |= Arrays.asList(r).contains(q.sentence) && Arrays.asList(r).contains(q.right());
+                ok(row, l.id + ": a pair of the table: " + q.sentence + " → " + q.right());
+                ok(q.prompt.startsWith("Put into " + q.target + ": ") && q.prompt.endsWith(q.sentence), l.id + ": transform prompt: " + q.prompt);
+                ok(Exercises.accepts(q, q.right().toLowerCase(java.util.Locale.ROOT).replaceAll("[.,!?]", "")), l.id + ": without punctuation: " + q.right());
+                ok(!Exercises.accepts(q, q.sentence), l.id + ": the sentence itself is wrong: " + q.sentence);
+                eq(q.right(), Exercises.spoken(q), l.id + ": the speaker reads the new sentence");
+            }
+            // listen and choose: the spoken sentence is an example
+            for (Exercises.Question q : ex.listenQuestions(l)) {
+                count[q.type]++;
+                check(q, l.id + " listen");
+                ok(q.audio(), l.id + ": audio");
+                boolean found = false;
+                for (String[] e : l.examples) found |= e[0].equals(q.sentence) && e[1].equals(q.explain);
+                ok(found, l.id + ": an example and its translation: " + q.sentence);
+                ok(!q.prompt.contains(q.sentence), l.id + ": the sentence is not written in the question");
+            }
+        }
+        ok(count[Exercises.Question.TYPE] > 400, "type the form in most lessons: " + count[Exercises.Question.TYPE]);
+        ok(withHint > 150, "infinitive / noun hints: " + withHint);
+        ok(count[Exercises.Question.ARTICLE] >= 10, "der/die/das from the examples: " + count[Exercises.Question.ARTICLE]);
+        ok(count[Exercises.Question.TRANSFORM] >= 10, "transform pairs: " + count[Exercises.Question.TRANSFORM]);
+        ok(count[Exercises.Question.LISTEN] > 400, "listen and choose: " + count[Exercises.Question.LISTEN]);
+        ok(ex.transformQuestions(g.get("de-perfekt")).isEmpty(), "no transform without sentence pairs");
+        ok(ex.transformQuestions(g.get("de-two-way-prepositions")).isEmpty(), "Wo? / Wohin? are two sentences, not one transformed");
+        for (Exercises.Question q : ex.transformQuestions(g.get("de-separable-verbs")))
+            ok(!q.sentence.contains("morgen"), "a pair that drops a word is not a transform: " + q.sentence);
+        // hints in brackets
+        boolean perfekt = false;
+        for (Exercises.Question q : ex.typeQuestions(g.get("de-perfekt"))) perfekt |= q.target.equals("arbeiten") || q.target.equals("haben") || q.target.equals("fahren") || q.target.equals("sein");
+        ok(perfekt, "Perfekt: an infinitive in brackets");
+        for (Grammar.Lesson l : g.all()) for (Exercises.Question q : ex.typeQuestions(l))
+            ok(!Arrays.asList("alway", "vielen", "seinen", "neuen", "serv").contains(q.target), l.id + ": not a verb: " + q.target);
+
+        // typed answers
+        Exercises.Question tq = new Exercises.Question(Exercises.Question.TYPE, "Wir ___ ein Haus.  (Häuser)", "", Arrays.asList("kaufen große Häuser"), 0, "", null);
+        ok(Exercises.accepts(tq, "Kaufen GROSSE haeuser"), "umlaut and ß typed as ae / ss");
+        ok(Exercises.accepts(tq, " kaufen   große Häuser! "), "spaces and a final mark");
+        ok(!Exercises.accepts(tq, "kaufen grose hauser"), "a missing letter is wrong");
+        eq(Arrays.asList("doesn't work", "does not work"), Exercises.variants("doesn't work", Lang.EN), "short forms written out");
+        eq(Arrays.asList("I'm", "I am"), Exercises.variants("I'm", Lang.EN), "I'm");
+        eq(Arrays.asList("It's been raining"), Exercises.variants("It's been raining", Lang.EN).subList(0, 1), "it's been");
+        ok(!Exercises.variants("It's been raining", Lang.EN).contains("It is been raining"), "it's been is not it is been");
+        eq(Arrays.asList("can't", "cannot"), Exercises.variants("can't", Lang.EN), "can't");
+        eq(Arrays.asList("Hast"), Exercises.variants("Hast", Lang.DE), "German: the answer only");
+        Exercises.Question cq = new Exercises.Question(Exercises.Question.TYPE, "She ___ coffee.", "", Exercises.variants("doesn't drink", Lang.EN), 0, "", null);
+        ok(Exercises.accepts(cq, "does not drink") && Exercises.accepts(cq, "doesn’t drink"), "short or long form, either apostrophe");
+        Exercises.Question tr = new Exercises.Question(Exercises.Question.TRANSFORM, "Put into Passiv: Man repariert das Auto.", "",
+                Arrays.asList("Das Auto wird repariert."), 0, "", null, "Man repariert das Auto.", "Passiv");
+        ok(Exercises.accepts(tr, "das auto wird repariert"), "transform: no punctuation, any case");
+        ok(!Exercises.accepts(tr, "das auto ist repariert"), "transform: another verb is wrong");
+        eq("Der Hund schläft.", Exercises.spoken(new Exercises.Question(Exercises.Question.ARTICLE, "___ Hund schläft.", "",
+                Arrays.asList("der", "die", "das"), 0, "", null)), "spoken: a capital at the start");
+
+        // the mix: the same seed gives the same questions (a lesson's cards after a rotation); the first is tapped
+        for (Grammar.Lesson l : g.all()) {
+            for (int n = 1; n <= 5; n += 2) {
+                List<Exercises.Question> a = new Exercises(g, nouns, deL, de, new Random(42)).practice(l, n);
+                List<Exercises.Question> b = new Exercises(g, nouns, deL, de, new Random(42)).practice(l, n);
+                eq(a.size(), b.size(), l.id + ": same seed, same number");
+                for (int i = 0; i < Math.min(a.size(), b.size()); i++) {
+                    eq(a.get(i).type + a.get(i).prompt + a.get(i).sentence + a.get(i).options,
+                            b.get(i).type + b.get(i).prompt + b.get(i).sentence + b.get(i).options, l.id + ": same seed, same question " + i);
+                }
+                if (!a.isEmpty()) ok(!a.get(0).typed(), l.id + ": the first question is tapped, not typed (" + n + ")");
+            }
+        }
+        // several kinds in a set of five
+        int kinds = 0, sets = 0;
+        Exercises mix = new Exercises(g, nouns, deL, de, new Random(3));
+        for (Grammar.Lesson l : g.all()) {
+            Set<Integer> t = new HashSet<>();
+            for (Exercises.Question q : mix.practice(l, 5)) t.add(q.type);
+            kinds += t.size();
+            sets++;
+        }
+        ok(kinds >= sets * 2.5, "about three kinds of question in a set of five: " + kinds + " / " + sets);
+        // a screen that cannot show typing
+        Exercises tapOnly = new Exercises(g, nouns, deL, de, new Random(5)).allow(Exercises.Question.ORDER, Exercises.Question.ARTICLE);
+        for (Grammar.Lesson l : g.all()) for (Exercises.Question q : tapOnly.practice(l, 5))
+            ok(!q.typed() && !q.audio(), l.id + ": only the allowed kinds");
+    }
+
     static void check(Exercises.Question q, String where) {
         if (q.type == Exercises.Question.ORDER) {
             ok(q.options.size() >= 3, where + ": order words");
             return;
+        }
+        if (q.typed()) {
+            ok(!q.options.isEmpty() && q.answer == 0 && !q.right().trim().isEmpty(), where + ": a typed answer " + q.options);
+            ok(Exercises.accepts(q, q.right()), where + ": the right answer is accepted: " + q.right());
+            ok(!q.prompt.isEmpty(), where + ": prompt");
+            return;
+        }
+        if (q.type == Exercises.Question.ARTICLE) eq(Arrays.asList("der", "die", "das"), q.options, where + ": der / die / das");
+        if (q.type == Exercises.Question.LISTEN) {
+            eq(3, q.options.size(), where + ": listen: three sentences");
+            eq(q.sentence, q.right(), where + ": listen: the spoken sentence is the answer");
         }
         ok(q.options.size() >= 2 && q.options.size() <= 4, where + ": 2–4 options " + q.options);
         ok(q.answer >= 0 && q.answer < q.options.size(), where + ": answer index");

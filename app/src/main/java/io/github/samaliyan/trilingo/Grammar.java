@@ -34,6 +34,7 @@ import java.util.Set;
  * --- table                       rows "a | b | c", the first row is the header
  * --- examples                    rows "sentence | Persian | English (German lessons) or German (English lessons)"
  *                                 the sentence may mark its key part with asterisks: "Ich sehe heute *fern*."
+ * --- summary.fa | .en | .de      the lesson in short: 2–4 lines, each starting with "• " (optional)
  * </pre>
  * The asterisks are taken out when the lessons are read ({@link Lesson#examples} and {@link Lesson#table} have
  * the plain text used everywhere: speech, search, exercises); {@link #highlights} and {@link #marks} give the
@@ -56,6 +57,8 @@ final class Grammar {
         Lang lang;                                     // the language the lesson teaches
         final Map<Lang, String> title = new EnumMap<>(Lang.class);
         final Map<Lang, List<String>> body = new EnumMap<>(Lang.class);
+        /** The lesson in short, per explanation language: lines starting with "• " (none when the lesson has no summary). */
+        final Map<Lang, List<String>> summary = new EnumMap<>(Lang.class);
         final List<String> keys = new ArrayList<>(), words = new ArrayList<>(), tags = new ArrayList<>(), see = new ArrayList<>();
         final List<String[]> table = new ArrayList<>(), examples = new ArrayList<>();
         /** Each example's sentence as written, with its "*key part*" marks (examples has them taken out). */
@@ -72,6 +75,14 @@ final class Grammar {
         List<String> body(Lang l) {
             List<String> b = body.get(l);
             return b != null ? b : body.get(Lang.EN);
+        }
+
+        /** The summary lines in {@code l}, else in English, else in Persian; empty when the lesson has none. */
+        List<String> summary(Lang l) {
+            List<String> s = summary.get(l);
+            if (s == null || s.isEmpty()) s = summary.get(Lang.EN);
+            if (s == null || s.isEmpty()) s = summary.get(Lang.FA);
+            return s == null ? Collections.emptyList() : s;
         }
 
         int levelIndex() {
@@ -161,6 +172,15 @@ final class Grammar {
                 }
                 continue;
             }
+            if (section.startsWith("summary.")) {
+                Lang sl = Lang.of(section.substring(8));
+                String t = line.trim();
+                if (sl == null || t.isEmpty()) continue;
+                List<String> sum = cur.summary.computeIfAbsent(sl, k -> new ArrayList<>());
+                if (t.startsWith("•") || sum.isEmpty()) sum.add(t);
+                else sum.set(sum.size() - 1, sum.get(sum.size() - 1) + " " + t);    // a line that goes on
+                continue;
+            }
             switch (section) {
                 case "table":
                     if (!line.trim().isEmpty()) {
@@ -233,6 +253,14 @@ final class Grammar {
             int cols = l.table.isEmpty() ? 0 : l.table.get(0).length;
             for (String[] row : l.table) if (row.length != cols) p.add(l.id + ": table row has " + row.length + " cells, header " + cols);
             for (String s : l.see) if (!byId.containsKey(s)) p.add(l.id + ": see unknown lesson " + s);
+            if (!l.summary.isEmpty()) for (Lang e : EXPLAIN) {
+                List<String> sum = l.summary.get(e);
+                if (sum == null || sum.isEmpty()) p.add(l.id + ": no summary." + e.code);
+                else {
+                    if (sum.size() > 6) p.add(l.id + ": summary." + e.code + " has " + sum.size() + " lines");
+                    for (String x : sum) if (!x.startsWith("•")) p.add(l.id + ": summary line without •: " + x);
+                }
+            }
         }
         return p;
     }
@@ -350,19 +378,56 @@ final class Grammar {
 
     // ------------------------------------------------------------------ search
 
-    private static String norm(String s) {
-        return Words.fold(Lang.DE, Text.unifyPersian(Text.clean(s))).replace(String.valueOf((char) 0x200C), " ");
+    /**
+     * Text as the search compares it: lower case, German umlauts folded (ä → a), Arabic ي / ك as Persian ی / ک,
+     * Persian short vowels and the half-space dropped, punctuation (؟ ? ، , « » …) as spaces, single spaces.
+     */
+    static String norm(String s) {
+        String t = Words.fold(Lang.DE, Text.unifyPersian(Text.clean(s)));
+        StringBuilder b = new StringBuilder(t.length());
+        for (int i = 0; i < t.length(); i++) {
+            char c = t.charAt(i);
+            if (c >= 0x064B && c <= 0x0652 || c == 0x0670 || c == 0x0640) continue;       // ِ  ُ  َ  ّ  ـ
+            if (c == 0x200C || c == 0x200F || c == 0x200E) b.append(' ');                   // half-space, marks
+            else if (Character.isLetterOrDigit(c) || c == '\'' || c == '-' || c == '+') b.append(c);
+            else b.append(' ');
+        }
+        return b.toString().trim().replaceAll(" +", " ");
+    }
+
+    /**
+     * Words of a typed question that say nothing about the topic ("کی از sein استفاده کنم؟" → "sein"):
+     * question words, "use", "difference", "between", "and", "or", "in German" …
+     */
+    static final Set<String> QUESTION_WORDS = new LinkedHashSet<>(Arrays.asList("کی", "چه", "چطور", "چطوری", "چگونه", "از",
+            "استفاده", "کنم", "کنیم", "کنیم", "کرد", "کرد", "فرق", "تفاوت", "بین", "و", "یا", "در", "آلمانی", "المانی", "انگلیسی",
+            "را", "رو", "با", "به", "می", "چی", "چیه", "چیست", "کدوم", "کدام", "است", "هست", "یعنی", "برای", "این", "اون", "آن",
+            "که", "شود", "میشه", "میشود", "بگم", "بگویم", "باید", "بکار", "کار", "ببرم", "میبرم", "معنی", "معنای", "زبان", "توی",
+            "داره", "دارد", "ها", "های", "هم", "اگه", "اصلا", "اصلاً", "لطفا", "لطفاً", "دقیقا", "دقیقاً", "مورد", "درباره",
+            "کجا", "کنه", "کند", "بزنم", "بنویسم", "نوشت", "گفت", "میگن", "میگیم"));
+
+    /** The words of a search that tell its topic: {@link #norm}ed, without {@link #QUESTION_WORDS}. */
+    static List<String> topicWords(String query) {
+        List<String> out = new ArrayList<>();
+        for (String w : norm(query).split(" ")) if (!w.isEmpty() && !QUESTION_WORDS.contains(w)) out.add(w);
+        return out;
     }
 
     /**
      * Lessons for what was typed in the grammar search: a topic in any of the three languages
-     * ("separable", "trennbar", "جداشدنی"), or a word ("fernsehen" → separable verbs).
+     * ("separable", "trennbar", "جداشدنی"), a word ("fernsehen" → separable verbs), or a question in Persian
+     * ("کی از sein استفاده کنم؟", "فرق wenn و als"): its question words are left out and the rest is
+     * matched against the lessons' search keys, titles and words, a key that is the same question first.
      * Best first; empty for an empty query.
      */
     List<Lesson> search(String query, Nouns nouns, Words de, Words en) {
-        String q = norm(query);
+        String full = norm(query);
         List<Lesson> out = new ArrayList<>();
-        if (q.isEmpty()) return out;
+        if (full.isEmpty()) return out;
+        List<String> topic = topicWords(query);
+        boolean question = !topic.isEmpty() && topic.size() < full.split(" ").length;
+        String q = question ? String.join(" ", topic) : full;
+        Set<String> fullWords = new LinkedHashSet<>(Arrays.asList(full.split(" ")));
         String[] terms = q.split(" ");
         Map<Lesson, Integer> score = new HashMap<>();
         for (Lesson l : lessons) {
@@ -375,9 +440,26 @@ final class Grammar {
             }
             for (String k : l.keys) {
                 String nk = norm(k);
-                if (nk.equals(q)) s += 30;
+                if (nk.equals(q) || nk.equals(full)) s += 30;
                 else if (nk.startsWith(q) && q.length() >= 3) s += 14;
                 else if (nk.contains(q) && q.length() >= 4) s += 8;
+                // a key that is (almost) the same question, about the same words: "کی از sein استفاده کنم"
+                // (not "کی از Dativ استفاده کنم", which only shares the question words)
+                String[] kw = nk.split(" ");
+                if (question && kw.length >= 2) {
+                    Set<String> keyWords = new LinkedHashSet<>(Arrays.asList(kw));
+                    int common = 0;
+                    boolean sameTopic = false, otherTopic = false;
+                    for (String w : keyWords) {
+                        if (fullWords.contains(w)) common++;
+                        if (!QUESTION_WORDS.contains(w)) {
+                            if (fullWords.contains(w)) sameTopic = true;
+                            else otherTopic = true;
+                        }
+                    }
+                    int union = keyWords.size() + fullWords.size() - common;
+                    if (sameTopic && !otherTopic && common * 10 >= union * 6) s += 100 + 150 * common / union;   // stronger than any one word
+                }
             }
             for (String x : l.words) if (norm(x).equals(q)) s += 30;
             int hit = 0;                                   // every term somewhere in titles / keys
@@ -389,6 +471,7 @@ final class Grammar {
                 if (found) hit++;
             }
             if (terms.length > 1 && hit == terms.length) s += 12;
+            if (question) s += topicScore(l, topic);
             if (s == 0 && q.length() >= 3) {               // the word appears in an example sentence
                 for (String[] ex : l.examples) {
                     for (String part : norm(ex[0]).split("[^\\p{L}]+")) if (part.equals(q)) {
@@ -402,9 +485,10 @@ final class Grammar {
         }
         // a word: the lessons about its kind (fernsehen → separable verbs)
         if (terms.length <= 2) {
+            String word = question ? q : query;
             for (Lang lang : new Lang[]{Lang.DE, Lang.EN}) {
-                Set<String> tags = tagsFor(query, lang, nouns, lang == Lang.DE ? de : en);
-                for (Lesson l : about(query, lang, tags, 6)) score.merge(l, 20, Integer::sum);
+                Set<String> tags = tagsFor(word, lang, nouns, lang == Lang.DE ? de : en);
+                for (Lesson l : about(word, lang, tags, 6)) score.merge(l, question ? 6 : 20, Integer::sum);
             }
         }
         out.addAll(score.keySet());
@@ -415,6 +499,39 @@ final class Grammar {
             return c != 0 ? c : Integer.compare(a.order, b.order);
         });
         return out;
+    }
+
+    /**
+     * How well the topic words of a question match a lesson, word by word (whole words, not parts of words):
+     * a search key that is the word, a word of a title or a key, a word of the lesson's "words"; more when
+     * every topic word matches.
+     */
+    private static int topicScore(Lesson l, List<String> topic) {
+        int s = 0, matched = 0;
+        Set<String> titleWords = new java.util.HashSet<>(), keyWords = new java.util.HashSet<>(), keys = new java.util.HashSet<>(), words = new java.util.HashSet<>();
+        for (Lang e : EXPLAIN) titleWords.addAll(Arrays.asList(norm(l.title(e)).split(" ")));
+        for (String k : l.keys) {
+            String nk = norm(k);
+            keys.add(nk);
+            keyWords.addAll(Arrays.asList(nk.split(" ")));
+        }
+        for (String w : l.words) words.add(norm(w));
+        for (String t : topic) {
+            int m = 0;
+            if (keys.contains(t)) m += 10;
+            if (titleWords.contains(t)) m += 6;
+            if (keyWords.contains(t)) m += 5;
+            if (words.contains(t)) m += 6;
+            if (m > 0) matched++;
+            s += m;
+        }
+        if (topic.size() > 1 && matched == topic.size()) s += 10;
+        return s;
+    }
+
+    /** The title of the summary card: "In short", «خلاصه», "Kurz gesagt". */
+    static String summaryTitle(Lang in) {
+        return in == Lang.FA ? "خلاصه" : in == Lang.DE ? "Kurz gesagt" : "In short";
     }
 
     // ------------------------------------------------------------------ Persian text with Latin words
