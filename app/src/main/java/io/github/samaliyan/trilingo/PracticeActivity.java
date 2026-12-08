@@ -30,6 +30,10 @@ public final class PracticeActivity extends Activity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        // a wrong grammar answer goes into "My mistakes"
+        final android.content.Context app = getApplicationContext();
+        LessonCards.onMistake = mk -> Store.grammarProgress(app).recordMistake(mk.lessonId, mk.question, mk.given, mk.correct,
+                System.currentTimeMillis());
         ui = Ui.of(this);
         ui.applyWindow(this);
         boolean mistakes = MODE_MISTAKES.equals(getIntent().getStringExtra(EXTRA_MODE));

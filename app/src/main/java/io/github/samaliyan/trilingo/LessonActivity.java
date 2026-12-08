@@ -66,6 +66,10 @@ public final class LessonActivity extends Activity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        // a wrong grammar answer goes into "My mistakes"
+        final android.content.Context app = getApplicationContext();
+        LessonCards.onMistake = mk -> Store.grammarProgress(app).recordMistake(mk.lessonId, mk.question, mk.given, mk.correct,
+                System.currentTimeMillis());
         this.saved = saved;
         store = new Store(this);
         ui = Ui.of(this);

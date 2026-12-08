@@ -68,7 +68,9 @@ public final class GrammarReviewActivity extends Activity {
         Grammar g = Lexicon.grammar();
         if (g == null) return;
         if (exercises == null)
-            exercises = new Exercises(g, Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), new Random());
+            exercises = new Exercises(g, Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), new Random())
+                    // this screen shows tap answers only (GrammarQuiz): no typing, listening or transform cards
+                    .allow(Exercises.Question.CHOICE, Exercises.Question.ORDER, Exercises.Question.ARTICLE);
         List<String> plan = progress.dailyPlan(allLessons(g), System.currentTimeMillis());
         Map<String, Integer> count = new LinkedHashMap<>();
         for (String id : plan) count.merge(id, 1, Integer::sum);

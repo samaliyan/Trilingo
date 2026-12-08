@@ -108,7 +108,9 @@ public final class PlacementActivity extends Activity {
     private void begin() {
         Grammar g = Lexicon.grammar();
         if (g == null) return;
-        exercises = new Exercises(g, Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), random);
+        exercises = new Exercises(g, Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), random)
+                    // this screen shows tap answers only (GrammarQuiz): no typing, listening or transform cards
+                    .allow(Exercises.Question.CHOICE, Exercises.Question.ORDER, Exercises.Question.ARTICLE);
         test = new Placement();
         asked.clear();
         next();
