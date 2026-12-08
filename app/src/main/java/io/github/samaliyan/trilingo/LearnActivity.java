@@ -391,12 +391,21 @@ public final class LearnActivity extends Activity {
         for (int i = from; i < to; i++) c.addView(unitRow(units, i, cur, due, all), Page.full(0, ui.dp(8)));
         if (to < units.size()) c.addView(smallNote(getString(R.string.learn_units_more, units.size() - to)), Page.full(0, ui.dp(14)));
 
-        // grammar of the level
+        // grammar of the level, and today's grammar review (2–3 questions from lessons due)
         Grammar.Lesson g = nextGrammar();
-        if (g != null) {
+        int grammarReview = GrammarReviewActivity.plan(this).size();
+        if (g != null || grammarReview > 0) {
             TextView gh = ui.line(13, ui.accent, Ui.MEDIUM);
             gh.setText(R.string.learn_grammar);
             c.addView(gh, Page.full(ui.dp(10), ui.dp(6)));
+        }
+        if (grammarReview > 0) {
+            LinearLayout rv = row(Icons.Kind.CHECK, getResources().getQuantityString(R.plurals.gx_daily_questions, grammarReview, grammarReview),
+                    getString(R.string.gx_daily_review_note_short));
+            rv.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, GrammarReviewActivity.class))));
+            c.addView(rv, Page.full(0, ui.dp(10)));
+        }
+        if (g != null) {
             LinearLayout gr = row(Icons.Kind.BOOK, g.title(store.explainLang()), getString(R.string.learn_grammar_note, g.level));
             gr.setOnClickListener(v -> startActivity(new Intent(this, LessonActivity.class).putExtra(LessonActivity.EXTRA_ID, g.id)));
             c.addView(gr, Page.full(0, ui.dp(10)));

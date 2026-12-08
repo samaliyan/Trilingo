@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.32 — 2026-12-08
+
+- **Clearer path**: every lesson keeps its number in its circle, and the circle shows where you are: grey (not started), outlined (your next lesson), light green with a small tick (done), solid green with a tick and ★★★ (mastered: all or at least 90 % right), orange with a small clock and a "Review due" chip (time to review). A screen reader says it in words ("Lesson 7, done, 2 stars").
+- **Level certificate and grammar streak**: a finished level shows "A1 complete" and a Certificate button: the level, language, date, lessons and stars, with Share. At the top of the path a flame shows your grammar streak (days in a row with a lesson card finished or a grammar question reviewed); it is part of the backup.
+- **Daily grammar review**: two or three questions a day from lessons due for review, with the lesson's title and "Open lesson" — in Review after the word cards ("Grammar: 3 questions"), in Learn's plan, on the Grammar screen and in its menu. Answering moves the lesson's review on like a lesson review.
+- **My mistakes**: every grammar question you answer wrong is kept (the newest 200, each question once) with the lesson, your answer in red and the right answer in green. "Practice these" asks them again; answered right twice, a mistake leaves the list. Swipe one away (or ×) to remove it, with Undo. Kept in the backup.
+- **Find my level**: a short placement test (about 15 questions, A1 to B2, two to four per level; two wrong answers end a level) suggests your level, can mark the lessons below it as known and starts you at the right lesson. Shown on the path while you have done fewer than three lessons, and always in the menu (⋮).
 ## 1.31 — 2026-12-08
 
 - **Word kind under the word**: like a dictionary, the result now says whether the word is a noun, a verb, an adjective … ("Noun", "Verb · Adjective"). When the word has several kinds, tap one to see that kind's translation (light as a verb: روشن کردن).

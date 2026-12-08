@@ -2,16 +2,22 @@ package io.github.samaliyan.trilingo;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TimeZone;
+import java.util.TreeSet;
 
 /**
  * How far the learner is in each grammar lesson: the card to continue at, done, the best result, when it was
  * finished and when it comes back for review (after 1, 3, 7 and 21 days; a review is the lesson's questions
- * again). Also the lesson that "Check a sentence" suggests after a mistake. Kept in a file (grammar.json),
- * included in the backup. Pure Java.
+ * again). Also the lesson that "Check a sentence" suggests after a mistake, the grammar day streak (days with a
+ * lesson card finished or a grammar review answered), the daily grammar review (2–3 questions from lessons due),
+ * the "My mistakes" notebook (wrong answers, until answered right twice) and the data of a level's certificate.
+ * Kept in a file (grammar.json), included in the backup. Pure Java.
  */
 final class GrammarProgress {
     static final long DAY = 24L * 60 * 60 * 1000;
@@ -135,6 +141,7 @@ final class GrammarProgress {
     /** At card {@code pos} of {@code cards}, with the answers so far to the questions made with {@code seed}. */
     void at(String id, int pos, int cards, String answers, long seed) {
         State s = state(id);
+        if (pos > s.pos) addDay(now());                  // a card was finished: a grammar day
         s.pos = pos;
         s.cards = cards;
         s.answers = answers == null ? "" : answers;
@@ -170,6 +177,7 @@ final class GrammarProgress {
         s.pos = 0;
         s.answers = "";
         s.seed = 0;
+        addDay(now);
         save();
     }
 
@@ -240,6 +248,302 @@ final class GrammarProgress {
         save();
     }
 
+    // ------------------------------------------------------------------ the state of a lesson on the path
+
+    /** How a lesson's circle on the path looks. */
+    enum Node { TODO, CURRENT, READ, MASTERED, DUE }
+
+    /**
+     * Done with all answers right (three stars) or at least 90 % right (a lesson marked as known, without a
+     * result, is not mastered).
+     */
+    boolean mastered(String id) {
+        State s = lessons.get(id);
+        if (s == null || !s.done || s.best < 0 || s.of <= 0) return false;
+        return LessonCards.stars(s.best, s.of) == 3 || s.best * 10 >= s.of * 9;
+    }
+
+    /** Review due first, then mastered, done (read), the lesson to continue (current), else not started. */
+    Node node(String id, String current, long now) {
+        if (due(id, now)) return Node.DUE;
+        if (mastered(id)) return Node.MASTERED;
+        if (done(id)) return Node.READ;
+        return id.equals(current) ? Node.CURRENT : Node.TODO;
+    }
+
+    // ------------------------------------------------------------------ the grammar day streak
+
+    /** Days kept for the streak (older ones are dropped). */
+    static final int KEEP_DAYS = 800;
+    /** The days with grammar (day numbers in the phone's time zone of that moment), oldest first. */
+    private final TreeSet<Long> days = new TreeSet<>();
+    private int bestStreak;
+    /** The time zone for day numbers (null: the phone's); tests set one. */
+    TimeZone zone;
+    /** The clock for the cards finished ({@link #at}); tests set one. */
+    java.util.function.LongSupplier clock = System::currentTimeMillis;
+
+    long now() {
+        return clock.getAsLong();
+    }
+
+    /**
+     * The day number of a moment: days since 1970-01-01 in the time zone {@code tz}, so a day starts at local
+     * midnight (summer time included). Kept as a number, never as a moment, so a later change of time zone
+     * does not move days already counted.
+     */
+    static long dayKey(long time, TimeZone tz) {
+        return Math.floorDiv(time + tz.getOffset(time), DAY);
+    }
+
+    long dayKey(long time) {
+        return dayKey(time, zone == null ? TimeZone.getDefault() : zone);
+    }
+
+    /** Grammar was learned at {@code now} (a lesson card finished, a grammar question answered). */
+    void active(long now) {
+        addDay(now);
+        save();
+    }
+
+    private void addDay(long now) {
+        long d = dayKey(now);
+        if (!days.add(d)) return;
+        while (days.size() > KEEP_DAYS) days.pollFirst();
+        bestStreak = Math.max(bestStreak, run(d));
+    }
+
+    /** Days in a row with grammar that end on day {@code d}. */
+    private int run(long d) {
+        int n = 0;
+        while (days.contains(d - n)) n++;
+        return n;
+    }
+
+    /** Days in a row with grammar up to today, or up to yesterday while today has nothing yet. */
+    int streak(long now) {
+        long d = dayKey(now);
+        return days.contains(d) ? run(d) : run(d - 1);
+    }
+
+    /** True when grammar was learned today. */
+    boolean activeToday(long now) {
+        return days.contains(dayKey(now));
+    }
+
+    int bestStreak() {
+        return bestStreak;
+    }
+
+    // ------------------------------------------------------------------ the daily grammar review
+
+    /** Questions of the daily review at most. */
+    static final int DAILY = 3;
+    /** The day the daily review was last finished (a day number, {@link Long#MIN_VALUE}: never). */
+    long dailyDay = Long.MIN_VALUE;
+
+    /**
+     * Today's grammar review: the lesson of each question (2–3 questions) from the lessons due, the one due
+     * longest first (one lesson due: two questions of it). Empty when nothing is due or it was done today.
+     */
+    List<String> dailyPlan(List<Grammar.Lesson> all, long now) {
+        List<String> out = new ArrayList<>();
+        if (dailyDone(now)) return out;
+        List<String> ids = new ArrayList<>();
+        for (Grammar.Lesson l : all) if (due(l.id, now) && !ids.contains(l.id)) ids.add(l.id);
+        ids.sort((a, b) -> Long.compare(lessons.get(a).next, lessons.get(b).next));
+        for (int i = 0; i < Math.min(DAILY, ids.size()); i++) out.add(ids.get(i));
+        if (out.size() == 1) out.add(out.get(0));
+        return out;
+    }
+
+    boolean dailyDone(long now) {
+        return dailyDay == dayKey(now);
+    }
+
+    /** Today's review was gone through. */
+    void dailyFinished(long now) {
+        dailyDay = dayKey(now);
+        addDay(now);
+        save();
+    }
+
+    /**
+     * Questions of a due lesson were answered in a short review ({@code right} of {@code of}): like a lesson
+     * review, the next review moves further when at least half was right, else it comes back after the same
+     * time. The lesson's best result (its stars) stays: a few questions are not the lesson. A lesson not due
+     * is left as it is.
+     */
+    void reviewed(String id, int right, int of, long now) {
+        State s = lessons.get(id);
+        addDay(now);
+        if (s != null && s.done && s.next > 0 && now >= s.next && of > 0) {
+            s.reviewed = now;
+            if (right * 2 >= of) s.stage++;
+            s.next = s.stage >= REVIEW_DAYS.length ? 0 : now + REVIEW_DAYS[s.stage] * DAY;
+        }
+        save();
+    }
+
+    // ------------------------------------------------------------------ "My mistakes"
+
+    /** A wrong answer to a grammar question. */
+    static final class Mistake {
+        final String lesson, question;
+        String given, correct;
+        long time;
+        /** Right answers since (it leaves the list at {@link #MISTAKE_RIGHT}). */
+        int right;
+
+        Mistake(String lesson, String question, String given, String correct, long time) {
+            this.lesson = lesson == null ? "" : lesson;
+            this.question = question;
+            this.given = given == null ? "" : given;
+            this.correct = correct == null ? "" : correct;
+            this.time = time;
+        }
+    }
+
+    /** Mistakes kept at most (the oldest go). */
+    static final int MISTAKES = 200;
+    /** Right answers in "Practice these" that take a mistake off the list. */
+    static final int MISTAKE_RIGHT = 2;
+    /** Newest first; one per question. */
+    private final List<Mistake> mistakes = new ArrayList<>();
+
+    private static String mistakeKey(String question) {
+        return question == null ? "" : question.trim();
+    }
+
+    /**
+     * A grammar question was answered wrong: kept in "My mistakes", newest first, one per question (the same
+     * question again moves to the top with the new answer, and needs two right answers again). For a "put the
+     * words in order" question pass the words in the question, in alphabetical order ("Put the words in order:
+     * er / geht / heute"; {@code GrammarQuiz.questionText} makes it), so two such questions stay apart and the
+     * same one is the same however it was shuffled. Nothing is kept without a question or a right answer.
+     *
+     * @param lessonId the lesson the question is from (may be null)
+     * @param question the question as shown (prompt, and its hint on a second line)
+     * @param given    the learner's answer
+     * @param correct  the right answer
+     * @param time     when (System.currentTimeMillis())
+     */
+    void recordMistake(String lessonId, String question, String given, String correct, long time) {
+        String q = mistakeKey(question);
+        if (q.isEmpty() || correct == null || correct.trim().isEmpty()) return;
+        Mistake old = mistake(q);
+        if (old != null) mistakes.remove(old);
+        mistakes.add(0, new Mistake(lessonId, q, given == null ? "" : given.trim(), correct.trim(), time));
+        while (mistakes.size() > MISTAKES) mistakes.remove(mistakes.size() - 1);
+        save();
+    }
+
+    /** The mistakes, newest first (a copy). */
+    List<Mistake> mistakes() {
+        return new ArrayList<>(mistakes);
+    }
+
+    int mistakeCount() {
+        return mistakes.size();
+    }
+
+    /** The mistake of a question, or null. */
+    Mistake mistake(String question) {
+        String q = mistakeKey(question);
+        for (Mistake m : mistakes) if (m.question.equals(q)) return m;
+        return null;
+    }
+
+    /**
+     * A mistake was asked again in "Practice these": right counts towards taking it off the list (true: it
+     * left now); wrong keeps it with this answer, and the count starts again.
+     */
+    boolean practiced(String question, boolean right, String given, long now) {
+        Mistake m = mistake(question);
+        addDay(now);
+        boolean gone = false;
+        if (m != null && right) {
+            m.right++;
+            if (m.right >= MISTAKE_RIGHT) {
+                mistakes.remove(m);
+                gone = true;
+            }
+        } else if (m != null) {
+            m.right = 0;
+            if (given != null && !given.trim().isEmpty()) m.given = given.trim();
+        }
+        save();
+        return gone;
+    }
+
+    /** Takes a mistake off the list (swiped away); its place, for Undo (-1: not there). */
+    int removeMistake(String question) {
+        Mistake m = mistake(question);
+        int at = mistakes.indexOf(m);
+        if (m != null) {
+            mistakes.remove(m);
+            save();
+        }
+        return at;
+    }
+
+    /** Puts a removed mistake back at its place (Undo). */
+    void restoreMistake(Mistake m, int at) {
+        if (m == null || mistake(m.question) != null) return;
+        mistakes.add(Math.max(0, Math.min(at, mistakes.size())), m);
+        save();
+    }
+
+    // ------------------------------------------------------------------ a level's certificate
+
+    /** What a level's certificate shows. */
+    static final class Certificate {
+        final String level;
+        final Lang lang;
+        /** When its last lesson was finished. */
+        final long date;
+        final int lessons, stars, maxStars;
+
+        Certificate(String level, Lang lang, long date, int lessons, int stars) {
+            this.level = level;
+            this.lang = lang;
+            this.date = date;
+            this.lessons = lessons;
+            this.stars = stars;
+            this.maxStars = lessons * 3;
+        }
+    }
+
+    /** True when every lesson of the list is done (and there is one). */
+    boolean allDone(List<Grammar.Lesson> ls) {
+        if (ls.isEmpty()) return false;
+        for (Grammar.Lesson l : ls) if (!done(l.id)) return false;
+        return true;
+    }
+
+    /**
+     * The certificate of a level ({@code level}, e.g. "A1" or "B2 / C1") with its lessons {@code ls}, or null
+     * while a lesson of it is not done.
+     */
+    Certificate certificate(String level, Lang lang, List<Grammar.Lesson> ls) {
+        if (!allDone(ls)) return null;
+        long date = 0;
+        int stars = 0;
+        for (Grammar.Lesson l : ls) {
+            State s = lessons.get(l.id);
+            date = Math.max(date, s.completed);
+            stars += stars(l.id);
+        }
+        return new Certificate(level, lang, date, ls.size(), stars);
+    }
+
+    // ------------------------------------------------------------------ the placement test
+
+    /** Lessons the placement test found known: done, without a result and without reviews. */
+    void markKnown(java.util.Collection<String> ids, long now) {
+        markRead(ids, now);
+    }
+
     // ------------------------------------------------------------------ the file
 
     void save() {
@@ -252,6 +556,24 @@ final class GrammarProgress {
         if (suggestId != null) b.append(",\"suggest\":{\"id\":").append(Json.quote(suggestId))
                 .append(",\"n\":").append(suggestCount).append(",\"t\":").append(suggestAt)
                 .append(",\"k\":").append(Json.quote(String.join("\n", suggestKeys))).append('}');
+        b.append(",\"days\":[");
+        boolean firstDay = true;
+        for (long d : days) {
+            if (!firstDay) b.append(',');
+            firstDay = false;
+            b.append(d);
+        }
+        b.append("],\"bestStreak\":").append(bestStreak);
+        if (dailyDay != Long.MIN_VALUE) b.append(",\"daily\":").append(dailyDay);
+        b.append(",\"mistakes\":[");
+        for (int i = 0; i < mistakes.size(); i++) {
+            Mistake x = mistakes.get(i);
+            if (i > 0) b.append(',');
+            b.append("{\"l\":").append(Json.quote(x.lesson)).append(",\"q\":").append(Json.quote(x.question))
+                    .append(",\"g\":").append(Json.quote(x.given)).append(",\"c\":").append(Json.quote(x.correct))
+                    .append(",\"t\":").append(x.time).append(",\"r\":").append(x.right).append('}');
+        }
+        b.append(']');
         b.append(",\"lessons\":{");
         boolean first = true;
         for (Map.Entry<String, State> e : lessons.entrySet()) {
@@ -279,6 +601,21 @@ final class GrammarProgress {
             suggestAt = (long) Json.num(sg, "t", 0);
             String k = Json.str(sg, "k");
             if (k != null) for (String x : k.split("\n")) if (!x.isEmpty()) suggestKeys.add(x);
+        }
+        List<Object> ds = Json.arr(m, "days");
+        if (ds != null) for (Object o : ds) if (o instanceof Double) days.add(((Double) o).longValue());
+        while (days.size() > KEEP_DAYS) days.pollFirst();
+        bestStreak = Math.max(0, (int) Json.num(m, "bestStreak", 0));
+        for (long d : days) bestStreak = Math.max(bestStreak, run(d));
+        if (m.get("daily") instanceof Double) dailyDay = ((Double) m.get("daily")).longValue();
+        List<Object> ms = Json.arr(m, "mistakes");
+        if (ms != null) for (Object o : ms) {
+            Map<String, Object> x = Json.obj(o);
+            String q = x == null ? null : mistakeKey(Json.str(x, "q"));
+            if (q == null || q.isEmpty() || Json.str(x, "c") == null || mistake(q) != null) continue;
+            Mistake mk = new Mistake(Json.str(x, "l"), q, Json.str(x, "g"), Json.str(x, "c"), (long) Json.num(x, "t", 0));
+            mk.right = Math.max(0, (int) Json.num(x, "r", 0));
+            if (mistakes.size() < MISTAKES) mistakes.add(mk);
         }
         Map<String, Object> ls = Json.obj(m.get("lessons"));
         if (ls == null) return;
@@ -309,6 +646,8 @@ final class GrammarProgress {
     /**
      * Adds a backup's progress: a lesson missing here is added, a lesson both have keeps the state that got
      * further (done before not done, then more reviews, a better result, a later card). Nothing is removed.
+     * The grammar days of both count for the streak (the best streak is the higher one), and the mistakes of
+     * both are kept (one per question, the newer).
      */
     void merge(String json) {
         GrammarProgress other = new GrammarProgress(null);
@@ -326,6 +665,20 @@ final class GrammarProgress {
             suggestCount = other.suggestCount;
             suggestAt = other.suggestAt;
         }
+        // the streak: the days of both (so it is at least the longer of the two), the best of both
+        days.addAll(other.days);
+        while (days.size() > KEEP_DAYS) days.pollFirst();
+        bestStreak = Math.max(bestStreak, other.bestStreak);
+        for (long d : days) bestStreak = Math.max(bestStreak, run(d));
+        dailyDay = Math.max(dailyDay, other.dailyDay);
+        // the mistakes of both, one per question (the newer one), newest first
+        for (Mistake x : other.mistakes) {
+            Mistake mine = mistake(x.question);
+            if (mine == null) mistakes.add(x);
+            else if (x.time > mine.time) mistakes.set(mistakes.indexOf(mine), x);
+        }
+        mistakes.sort((a, b) -> Long.compare(b.time, a.time));
+        while (mistakes.size() > MISTAKES) mistakes.remove(mistakes.size() - 1);
         save();
     }
 }

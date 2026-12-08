@@ -1,0 +1,318 @@
+package io.github.samaliyan.trilingo;
+
+import android.app.Activity;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * One grammar question on a card, for the daily grammar review, "My mistakes" and "Find my level": pick an
+ * answer (or tap the words in order, or type the answer), then right or wrong with the right answer, and a
+ * link to the lesson. The screen is told the answer once (to record a mistake, count, show Next).
+ */
+final class GrammarQuiz {
+    private GrammarQuiz() { }
+
+    interface Answered {
+        /** {@code given}: the learner's answer as text; {@code correct}: the right one. */
+        void answered(boolean ok, String given, String correct);
+    }
+
+    /**
+     * The question as kept in "My mistakes": the prompt, and its hint on a second line. An order question
+     * lists its words in alphabetical order ("Put the words in order: er / geht / heute"), so the same sentence
+     * is the same question however its words were shuffled.
+     */
+    static String questionText(Exercises.Question q) {
+        String p = q.prompt;
+        if (q.type == Exercises.Question.ORDER) {
+            List<String> words = new ArrayList<>(q.options);
+            words.sort(String.CASE_INSENSITIVE_ORDER);
+            p = q.prompt + ": " + String.join(" / ", words);
+        }
+        return q.hint.isEmpty() ? p : p + "\n" + q.hint;
+    }
+
+    /** The right answer as text. */
+    static String correctText(Exercises.Question q) {
+        if (q.type == Exercises.Question.ORDER) return q.explain;
+        return q.answer >= 0 && q.answer < q.options.size() ? q.options.get(q.answer) : "";
+    }
+
+    static int green(Ui ui) {
+        return GrammarViews.green(ui);
+    }
+
+    /**
+     * The card of a question. {@code head}: a small line on top ("Question 1 of 3"); {@code lesson}: the lesson
+     * it is from (its title and an "Open lesson" link are shown), may be null; {@code explain}: the language of
+     * the lesson titles.
+     */
+    static LinearLayout card(Activity a, Ui ui, Exercises.Question q, String head, Grammar.Lesson lesson, Lang explain,
+                             Answered done) {
+        LinearLayout b = box(a, ui);
+        header(a, ui, b, head, lesson, explain);
+        TextView p = ui.text(18, ui.text, Ui.MEDIUM);
+        p.setText(q.prompt);
+        p.setLineSpacing(0, 1.2f);
+        GrammarViews.direction(p, Lang.EN);
+        b.addView(p, Page.full(ui.dp(8), 0));
+        if (!q.hint.isEmpty()) {
+            TextView h = ui.text(14, ui.sub, Ui.REGULAR);
+            GrammarViews.show(h, q.hint, Text.hasPersian(q.hint) ? Lang.FA : Lang.EN);
+            b.addView(h, Page.full(ui.dp(4), 0));
+        }
+        TextView result = result(a, ui);
+        Answered reveal = (ok, given, correct) -> {
+            show(a, ui, result, ok, ok ? "" : correct);
+            if (!ok) {
+                View link = b.findViewWithTag("lesson");
+                if (link != null) link.setVisibility(View.VISIBLE);
+            }
+            done.answered(ok, given, correct);
+        };
+        if (q.type == Exercises.Question.ORDER) order(a, ui, b, q, reveal);
+        else choice(a, ui, b, q.options, q.answer, reveal);
+        b.addView(result, Page.full(ui.dp(10), 0));
+        lessonLink(a, ui, b, lesson, explain, true);
+        return b;
+    }
+
+    /**
+     * A card that asks for a typed answer (a kept mistake with no other answers to choose from). Checked
+     * without case and the spaces around.
+     */
+    static LinearLayout typing(Activity a, Ui ui, String question, String correct, String head, Grammar.Lesson lesson,
+                               Lang explain, Answered done) {
+        LinearLayout b = box(a, ui);
+        header(a, ui, b, head, lesson, explain);
+        TextView p = ui.text(18, ui.text, Ui.MEDIUM);
+        p.setText(question);
+        p.setLineSpacing(0, 1.2f);
+        Ui.bidi(p);
+        b.addView(p, Page.full(ui.dp(8), 0));
+        EditText field = new EditText(a);
+        field.setSingleLine(true);
+        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        field.setImeOptions(EditorInfo.IME_ACTION_DONE);
+        field.setTextColor(ui.text);
+        field.setHint(R.string.gq_type_answer);
+        field.setHintTextColor(ui.sub);
+        field.setContentDescription(a.getString(R.string.gq_type_answer));
+        field.setBackground(ui.outline(ui.surface, ui.line, 14));
+        field.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+        b.addView(field, Page.full(ui.dp(10), 0));
+        TextView check = ui.pill(a.getString(R.string.gq_check), true);
+        TextView result = result(a, ui);
+        Runnable go = () -> {
+            String given = field.getText().toString().trim();
+            if (given.isEmpty()) return;
+            boolean ok = norm(given).equals(norm(correct));
+            field.setEnabled(false);
+            check.setEnabled(false);
+            check.setVisibility(View.GONE);
+            if (ok) Feel.right(field);
+            else Feel.wrong(field);
+            show(a, ui, result, ok, ok ? "" : correct);
+            if (!ok) {
+                View link = b.findViewWithTag("lesson");
+                if (link != null) link.setVisibility(View.VISIBLE);
+            }
+            done.answered(ok, given, correct);
+        };
+        check.setOnClickListener(v -> go.run());
+        field.setOnEditorActionListener((v, id, ev) -> {
+            go.run();
+            return true;
+        });
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44));
+        cp.topMargin = ui.dp(10);
+        b.addView(check, cp);
+        b.addView(result, Page.full(ui.dp(10), 0));
+        lessonLink(a, ui, b, lesson, explain, true);
+        return b;
+    }
+
+    /** A card with the answers {@code options} ({@code answer}: the right one's index) for a question in text. */
+    static LinearLayout choiceCard(Activity a, Ui ui, String question, List<String> options, int answer, String head,
+                                   Grammar.Lesson lesson, Lang explain, Answered done) {
+        LinearLayout b = box(a, ui);
+        header(a, ui, b, head, lesson, explain);
+        TextView p = ui.text(18, ui.text, Ui.MEDIUM);
+        p.setText(question);
+        p.setLineSpacing(0, 1.2f);
+        Ui.bidi(p);
+        b.addView(p, Page.full(ui.dp(8), 0));
+        TextView result = result(a, ui);
+        choice(a, ui, b, options, answer, (ok, given, correct) -> {
+            show(a, ui, result, ok, ok ? "" : correct);
+            if (!ok) {
+                View link = b.findViewWithTag("lesson");
+                if (link != null) link.setVisibility(View.VISIBLE);
+            }
+            done.answered(ok, given, correct);
+        });
+        b.addView(result, Page.full(ui.dp(10), 0));
+        lessonLink(a, ui, b, lesson, explain, true);
+        return b;
+    }
+
+    static String norm(String s) {
+        return Text.clean(s).toLowerCase(Locale.ROOT).replaceAll("[.!?]+$", "").trim();
+    }
+
+    private static LinearLayout box(Activity a, Ui ui) {
+        LinearLayout b = new LinearLayout(a);
+        b.setOrientation(LinearLayout.VERTICAL);
+        b.setBackground(ui.round(ui.surface, 18));
+        b.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(16));
+        return b;
+    }
+
+    private static void header(Activity a, Ui ui, LinearLayout b, String head, Grammar.Lesson lesson, Lang explain) {
+        if (head != null) {
+            TextView num = ui.line(12, ui.accent, Ui.MEDIUM);
+            num.setText(head);
+            b.addView(num);
+        }
+        if (lesson != null) {
+            TextView t = ui.text(13, ui.sub, Ui.MEDIUM);
+            GrammarViews.show(t, lesson.title(explain) + " · " + lesson.level, explain);
+            b.addView(t, Page.full(ui.dp(4), 0));
+        }
+    }
+
+    private static TextView result(Activity a, Ui ui) {
+        TextView r = ui.text(14, ui.sub, Ui.REGULAR);
+        r.setVisibility(View.GONE);
+        r.setLineSpacing(0, 1.2f);
+        Ui.bidi(r);
+        return r;
+    }
+
+    private static void show(Activity a, Ui ui, TextView result, boolean ok, String right) {
+        result.setText(ok ? a.getString(R.string.correct) : a.getString(R.string.wrong));
+        result.setTextColor(ok ? green(ui) : ui.danger);
+        result.setVisibility(View.VISIBLE);
+        if (!ok && right != null && !right.isEmpty()) {
+            TextView r = ui.text(15, green(ui), Ui.MEDIUM);
+            r.setText(a.getString(R.string.gq_right_answer, right));
+            Ui.bidi(r);
+            ViewGroup parent = (ViewGroup) result.getParent();
+            if (parent != null) parent.addView(r, parent.indexOfChild(result) + 1, Page.full(ui.dp(4), 0));
+            else result.setText(a.getString(R.string.wrong) + "  " + right);
+        }
+    }
+
+    /** "Open lesson" under a card: shown at once ({@code always}) or after a wrong answer. */
+    private static void lessonLink(Activity a, Ui ui, LinearLayout b, Grammar.Lesson lesson, Lang explain, boolean always) {
+        if (lesson == null) return;
+        TextView open = ui.text(14, ui.accent, Ui.MEDIUM);
+        open.setText(R.string.gq_open_lesson);
+        open.setContentDescription(a.getString(R.string.gq_open_lesson_desc, lesson.title(explain)));
+        open.setPadding(0, ui.dp(12), 0, ui.dp(4));
+        open.setMinHeight(ui.dp(40));
+        open.setGravity(Gravity.CENTER_VERTICAL);
+        open.setTag("lesson");
+        open.setVisibility(always ? View.VISIBLE : View.GONE);
+        open.setOnClickListener(Ui.once(v -> GrammarViews.open(a, lesson)));
+        b.addView(open, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    private static void choice(Activity a, Ui ui, LinearLayout b, List<String> options, int answer, Answered done) {
+        List<TextView> buttons = new ArrayList<>();
+        for (int i = 0; i < options.size(); i++) {
+            final int k = i;
+            TextView o = ui.text(16, ui.text, Ui.REGULAR);
+            o.setText(options.get(i));
+            o.setContentDescription(a.getString(R.string.lesson_option_desc, options.get(i)));
+            o.setMinHeight(ui.dp(48));
+            o.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
+            o.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 14), 14));
+            o.setClickable(true);
+            o.setFocusable(true);
+            Ui.bidi(o);
+            o.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+            buttons.add(o);
+            b.addView(o, Page.full(ui.dp(8), 0));
+            o.setOnClickListener(v -> {
+                for (TextView x : buttons) x.setClickable(false);
+                boolean ok = k == answer;
+                if (answer >= 0 && answer < buttons.size()) {
+                    buttons.get(answer).setBackground(ui.outline(ui.surface, green(ui), 14));
+                    buttons.get(answer).setTextColor(green(ui));
+                }
+                if (!ok) {
+                    o.setBackground(ui.outline(ui.surface, ui.danger, 14));
+                    o.setTextColor(ui.danger);
+                    Feel.wrong(o);
+                } else {
+                    Feel.right(o);
+                }
+                done.answered(ok, options.get(k), answer >= 0 && answer < options.size() ? options.get(answer) : "");
+            });
+        }
+    }
+
+    /** Tap the words in order; tap the sentence to take the last word back. Checked when all are placed. */
+    private static void order(Activity a, Ui ui, LinearLayout b, Exercises.Question q, Answered done) {
+        TextView built = ui.text(17, ui.text, Ui.MEDIUM);
+        built.setMinHeight(ui.dp(48));
+        built.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        built.setBackground(ui.round(ui.bg, 12));
+        built.setHint(R.string.order_hint);
+        built.setHintTextColor(ui.sub);
+        built.setContentDescription(a.getString(R.string.order_desc));
+        b.addView(built, Page.full(ui.dp(10), 0));
+        PracticeActivity.Flow words = new PracticeActivity.Flow(a, ui.dp(8));
+        b.addView(words, Page.full(ui.dp(10), 0));
+        List<String> placed = new ArrayList<>();
+        List<TextView> chips = new ArrayList<>();
+        Runnable[] refresh = new Runnable[1];
+        refresh[0] = () -> {
+            built.setText(String.join(" ", placed));
+            if (placed.size() == q.options.size()) {
+                for (TextView t : chips) t.setClickable(false);
+                built.setClickable(false);
+                String given = String.join(" ", placed);
+                boolean ok = given.equals(q.explain);
+                built.setTextColor(ok ? green(ui) : ui.danger);
+                if (ok) Feel.right(built);
+                else Feel.wrong(built);
+                done.answered(ok, given, q.explain);
+            }
+        };
+        for (String w : q.options) {
+            TextView chip = ui.pill(w, false);
+            chip.setAllCaps(false);
+            chip.setContentDescription(a.getString(R.string.lesson_word_desc, w));
+            chip.setOnClickListener(v -> {
+                placed.add(w);
+                chip.setVisibility(View.INVISIBLE);
+                chip.setClickable(false);
+                refresh[0].run();
+            });
+            chips.add(chip);
+            words.addView(chip);
+        }
+        built.setOnClickListener(v -> {
+            if (placed.isEmpty() || placed.size() == q.options.size()) return;
+            String last = placed.remove(placed.size() - 1);
+            for (TextView t : chips) if (t.getVisibility() == View.INVISIBLE && t.getText().toString().equals(last)) {
+                t.setVisibility(View.VISIBLE);
+                t.setClickable(true);
+                break;
+            }
+            refresh[0].run();
+        });
+    }
+}
