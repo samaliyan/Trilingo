@@ -14,12 +14,18 @@ import android.widget.TextView;
 
 /**
  * A short introduction on the first start: four pages (swipe or Next), each with one picture and two
- * lines. Skip leaves at once. Can be opened again from Settings.
+ * lines, then the learning profile (the language being learned, the language of the explanations; German and
+ * Persian unless changed). Skip leaves at once (the profile keeps its defaults). Can be opened again from Settings.
  */
 public final class OnboardingActivity extends Activity {
-    private static final Icons.Kind[] ICONS = {Icons.Kind.SEARCH, Icons.Kind.BOOK, Icons.Kind.CARDS, Icons.Kind.CAMERA};
-    private static final int[] TITLES = {R.string.intro1_title, R.string.intro2_title, R.string.intro3_title, R.string.intro4_title};
-    private static final int[] BODIES = {R.string.intro1_body, R.string.intro2_body, R.string.intro3_body, R.string.intro4_body};
+    private static final Icons.Kind[] ICONS = {Icons.Kind.SEARCH, Icons.Kind.BOOK, Icons.Kind.CARDS, Icons.Kind.CAMERA, Icons.Kind.PERSON};
+    private static final int[] TITLES = {R.string.intro1_title, R.string.intro2_title, R.string.intro3_title, R.string.intro4_title,
+            R.string.intro5_title};
+    private static final int[] BODIES = {R.string.intro1_body, R.string.intro2_body, R.string.intro3_body, R.string.intro4_body,
+            R.string.intro5_body};
+    /** The last page: the learning profile. */
+    private static final int PROFILE = ICONS.length - 1;
+    private Store store;
 
     private Ui ui;
     private int index;
@@ -31,6 +37,7 @@ public final class OnboardingActivity extends Activity {
         super.onCreate(saved);
         ui = Ui.of(this);
         ui.applyWindow(this);
+        store = new Store(this);
         if (saved != null) index = saved.getInt("page");
 
         LinearLayout root = new LinearLayout(this);
@@ -112,10 +119,11 @@ public final class OnboardingActivity extends Activity {
         art.setBackground(ui.round(ui.accentSoft, 80));
         ImageView icon = new ImageView(this);
         icon.setImageDrawable(Icons.of(ICONS[i], ui.accent));
-        art.addView(icon, new FrameLayout.LayoutParams(ui.dp(68), ui.dp(68), Gravity.CENTER));
+        boolean small = i == PROFILE;           // room for the choices under it
+        art.addView(icon, new FrameLayout.LayoutParams(ui.dp(small ? 48 : 68), ui.dp(small ? 48 : 68), Gravity.CENTER));
         art.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ui.dp(160), ui.dp(160));
-        ap.bottomMargin = ui.dp(28);
+        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ui.dp(small ? 104 : 160), ui.dp(small ? 104 : 160));
+        ap.bottomMargin = ui.dp(small ? 20 : 28);
         pageBox.addView(art, ap);
         TextView t = ui.text(25, ui.text, Ui.MEDIUM);
         t.setText(TITLES[i]);
@@ -129,6 +137,18 @@ public final class OnboardingActivity extends Activity {
         bp.topMargin = ui.dp(12);
         pageBox.addView(b, bp);
         pageBox.setContentDescription(getString(R.string.intro_page, i + 1, ICONS.length) + ". " + getString(TITLES[i]) + ". " + getString(BODIES[i]));
+        if (i == PROFILE) {
+            // the choices are buttons of their own: the page is not read as one block
+            pageBox.setContentDescription(null);
+            String[] learnNames = new String[Profile.LEARNABLE.length];
+            for (int k = 0; k < learnNames.length; k++) learnNames[k] = Profile.LEARNABLE[k].label;
+            pageBox.addView(choice(getString(R.string.profile_learning), learnNames,
+                    () -> java.util.Arrays.asList(Profile.LEARNABLE).indexOf(store.learning()),
+                    k -> store.setLearning(Profile.LEARNABLE[k])), Page.full(ui.dp(24), 0));
+            pageBox.addView(choice(getString(R.string.profile_explain), GrammarViews.EXPLAIN_NAMES,
+                    () -> java.util.Arrays.asList(Grammar.EXPLAIN).indexOf(store.explainLang()),
+                    k -> store.setExplainLang(Grammar.EXPLAIN[k])), Page.full(ui.dp(16), 0));
+        }
 
         if (android.animation.ValueAnimator.areAnimatorsEnabled()) {
             pageBox.setAlpha(0f);
@@ -150,5 +170,51 @@ public final class OnboardingActivity extends Activity {
         next.setText(last ? R.string.get_started : R.string.next);
         skip.setVisibility(last ? View.INVISIBLE : View.VISIBLE);
         if (widget != null) widget.setVisibility(last ? View.VISIBLE : View.GONE);
+    }
+
+    /** A label and a row of chips, one of them chosen ({@code current}); a tap chooses another ({@code pick}). */
+    private View choice(String label, String[] names, java.util.function.IntSupplier current, java.util.function.IntConsumer pick) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        TextView l = ui.line(14, ui.sub, Ui.MEDIUM);
+        l.setText(label);
+        l.setGravity(Gravity.CENTER);
+        box.addView(l, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER);
+        TextView[] chips = new TextView[names.length];
+        Runnable paint = () -> {
+            int cur = current.getAsInt();
+            for (int k = 0; k < chips.length; k++) {
+                boolean on = k == cur;
+                chips[k].setTextColor(on ? ui.onAccent : ui.text);
+                chips[k].setBackground(ui.ripple(on ? ui.round(ui.accent, 22) : ui.outline(ui.surface, ui.line, 22), 22));
+                chips[k].setSelected(on);
+            }
+        };
+        for (int k = 0; k < names.length; k++) {
+            TextView c = ui.line(15, ui.text, Ui.MEDIUM);
+            c.setText(names[k]);
+            c.setGravity(Gravity.CENTER);
+            c.setMinHeight(ui.dp(48));
+            c.setPadding(ui.dp(16), 0, ui.dp(16), 0);
+            c.setContentDescription(getString(R.string.intro_choice_desc, label, names[k]));
+            c.setClickable(true);
+            c.setFocusable(true);
+            final int pos = k;
+            c.setOnClickListener(v -> {
+                pick.accept(pos);
+                paint.run();
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            if (k > 0) lp.leftMargin = ui.dp(8);
+            row.addView(c, lp);
+            chips[k] = c;
+        }
+        paint.run();
+        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rp.topMargin = ui.dp(8);
+        box.addView(row, rp);
+        return box;
     }
 }

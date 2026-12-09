@@ -118,6 +118,9 @@
         <activity android:name=".LearnActivity" android:exported="false" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
         <activity android:name=".ProgressActivity" android:exported="false" />
+        <!-- the Practice and Me tabs (Translate is MainActivity, Learn is LearnActivity): see TabBar -->
+        <activity android:name=".PracticeHubActivity" android:exported="false" />
+        <activity android:name=".MeActivity" android:exported="false" />
         <!-- 1.32: today's grammar review, My mistakes, Find my level (turning the phone keeps the questions) -->
         <activity android:name=".GrammarReviewActivity" android:exported="false"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />

@@ -65,7 +65,9 @@ public final class DictationActivity extends Activity {
         ui = Ui.of(this);
         ui.applyWindow(this);
         store = new Store(this);
-        lang = store.dictationLang();
+        // opened anew, the language being learned; the language chosen here is kept while the screen is open
+        lang = saved == null ? store.learning() : store.dictationLang();
+        if (saved == null) store.setDictationLang(lang);
         page = new Page(this, ui, getString(R.string.listen_write));
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);

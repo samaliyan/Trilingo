@@ -41,6 +41,8 @@ public final class GrammarActivity extends Activity {
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         store = new Store(this);
+        // opened anew, the screen starts on the language being learned; its German | English tabs browse the other
+        if (saved == null) store.setGrammarLang(store.learning());
         ui = Ui.of(this);
         ui.applyWindow(this);
 

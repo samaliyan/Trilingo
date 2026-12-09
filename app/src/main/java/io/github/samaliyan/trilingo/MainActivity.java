@@ -77,6 +77,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private LinearLayout suggestRow;
     private ScrollView scroll;
     private final TextView[] chips = new TextView[4];
+    /** The bottom navigation (shown when this screen is the Translate tab, hidden while the keyboard is up). */
+    private TabBar tabBar;
+    /**
+     * Opened as the Translate tab (the app's first screen, a widget, the tile, the tab bar): Back on the empty
+     * screen leaves the app. Opened from another screen with a word (Scan text), Back returns to that screen.
+     */
+    private boolean tabRoot;
+    private boolean keyboardUp;
 
     /** Source language chosen with the chips; null = automatic. */
     private Lang forced;
@@ -161,6 +169,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
                 | (hasText || saved != null ? WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN
                 : WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE));
+        tabRoot = TabBar.openedAsTab(this);
         build();
         updateChips();
         // Word lists and German nouns (loaded once per process, in the background). The callback may run
@@ -212,6 +221,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+        // brought to the front by the tab bar (or a widget): from now on this screen is the Translate tab
+        if (!tabRoot && (TabBar.fromTabBar(intent) || (intent.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0)) {
+            tabRoot = true;
+            updateTabBar();
+        }
         handleIntent(intent);
     }
 
@@ -358,10 +372,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(ui.bg);
 
-        // Search field + settings
+        // Search field (Grammar and Settings are in the Practice and Me tabs)
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
-        top.setPadding(ui.dp(12), ui.dp(10), ui.dp(4), ui.dp(4));
+        top.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(4));
 
         LinearLayout field = new LinearLayout(this);
         field.setGravity(Gravity.CENTER_VERTICAL);
@@ -422,12 +436,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         field.addView(micBtn, new LinearLayout.LayoutParams(ui.dp(46), ui.dp(46)));
 
         top.addView(field, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        ImageButton grammar = ui.iconButton(Icons.Kind.BOOK, ui.text, getString(R.string.grammar_open));
-        grammar.setOnClickListener(v -> startActivity(new Intent(this, GrammarActivity.class)));
-        top.addView(grammar, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(48)));
-        ImageButton settings = ui.iconButton(Icons.Kind.SETTINGS, ui.text, getString(R.string.settings));
-        settings.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
-        top.addView(settings, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(48)));
         root.addView(top);
 
         // Word suggestions while typing (dicti → dictionary), right under the field
@@ -491,15 +499,34 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
         frame.addView(root);
         frame.addView(buildUndoBar());
-        setContentView(frame);
+        // the tab bar under the screen (and under the undo bar, which floats above it)
+        LinearLayout outer = new LinearLayout(this);
+        outer.setOrientation(LinearLayout.VERTICAL);
+        outer.setBackgroundColor(ui.bg);
+        outer.addView(frame, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        tabBar = new TabBar(this, ui, TabBar.TRANSLATE);
+        outer.addView(tabBar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        setContentView(outer);
         updateFieldButtons();
+        updateTabBar();
         // Suggestions belong to typing: when the keyboard closes (Back, scrolling …) they go away.
+        // The tab bar makes room for the keyboard while it is up.
         root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             android.graphics.Rect r = new android.graphics.Rect();
             root.getWindowVisibleDisplayFrame(r);
             boolean keyboard = root.getRootView().getHeight() - r.bottom > ui.dp(150);
             if (!keyboard && suggestScroll.getVisibility() == View.VISIBLE) suggestScroll.setVisibility(View.GONE);
+            if (keyboard != keyboardUp) {
+                keyboardUp = keyboard;
+                root.post(this::updateTabBar);       // not while this layout pass is running
+            }
         });
+    }
+
+    private void updateTabBar() {
+        if (tabBar == null) return;
+        int v = tabRoot && !keyboardUp ? View.VISIBLE : View.GONE;
+        if (tabBar.getVisibility() != v) tabBar.setVisibility(v);
     }
 
     private void updateChips() {
@@ -531,8 +558,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private boolean fromOutside;
 
     /**
-     * Back with a word on screen goes back to the home screen (the tiles), as the Clear button does, instead
-     * of leaving the app; with nothing typed (or a word another app sent), Back leaves as usual.
+     * Back with a word on screen goes back to the home screen (recent words), as the Clear button does, instead
+     * of leaving the app; with nothing typed (or a word another app sent), Back leaves: as the Translate tab, the
+     * whole app (the other tabs behind it are closed too, none of them comes up); opened from another screen,
+     * back to that screen.
      */
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
@@ -541,6 +570,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             setInput("");
             onTextChanged();
             hideKeyboard();
+            return;
+        }
+        if (tabRoot) {
+            saveNow();
+            finishAffinity();
             return;
         }
         super.onBackPressed();
@@ -1161,43 +1195,34 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return box;
     }
 
-    // ------------------------------------------------------------------ home: review, notebook, scan, check
+    // ------------------------------------------------------------------ home: the tools above the recent words
 
-    /** Tiles above the recent words: Review (with the number due), Saved words, the practices and tools. */
-    private View homeTiles() {
-        Notebook nb = Store.notebook(this);
-        List<Lookup> recent = store.reviewRecent() ? Notebook.reviewable(history.items(), Lexicon.resolver()::isWord) : null;
-        int due = nb.due(null, recent, System.currentTimeMillis(), 99).size();
-        String[] labels = {due > 0 ? getString(R.string.review_n, due) : getString(R.string.review), getString(R.string.saved_words),
-                getString(R.string.learn), getString(R.string.progress),
-                getString(R.string.listen_write), getString(R.string.text_words),
-                getString(R.string.scan_text), getString(R.string.check_sentence)};
-        Icons.Kind[] icons = {Icons.Kind.CARDS, Icons.Kind.STAR, Icons.Kind.PEN, Icons.Kind.CHART, Icons.Kind.EAR, Icons.Kind.LIST,
-                Icons.Kind.CAMERA, Icons.Kind.CHECK};
-        Class<?>[] screens = {ReviewActivity.class, NotebookActivity.class, LearnActivity.class, ProgressActivity.class,
-                DictationActivity.class, TextWordsActivity.class, ScanActivity.class, CheckActivity.class};
-        int perRow = ui.wide() ? 3 : 2;
-        LinearLayout box = column();
-        box.setPadding(0, ui.dp(4), 0, ui.dp(8));
-        LinearLayout row = null;
+    /**
+     * The tools above the recent words: Scan text and Words from a text (voice search is in the field). Review,
+     * the practices and the saved words are in the Learn, Practice and Me tabs.
+     */
+    private View toolsRow() {
+        LinearLayout row = new LinearLayout(this);
+        row.setPadding(0, ui.dp(4), 0, ui.dp(6));
+        String[] labels = {getString(R.string.scan_text), getString(R.string.text_words)};
+        Icons.Kind[] icons = {Icons.Kind.CAMERA, Icons.Kind.LIST};
+        Class<?>[] screens = {ScanActivity.class, TextWordsActivity.class};
         for (int i = 0; i < labels.length; i++) {
-            if (i % perRow == 0) {
-                row = new LinearLayout(this);
-                LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                if (i > 0) rp.topMargin = ui.dp(10);
-                box.addView(row, rp);
-            }
-            LinearLayout t = ui.actionTile(icons[i], labels[i]);
+            LinearLayout t = ui.actionPill(icons[i], labels[i]);
             final Class<?> screen = screens[i];
             t.setOnClickListener(Ui.once(v -> {
                 hideKeyboard();
                 startActivity(new Intent(this, screen));
             }));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-            if (i % perRow > 0) lp.leftMargin = ui.dp(10);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            if (i > 0) lp.leftMargin = ui.dp(10);
             row.addView(t, lp);
         }
-        return box;
+        // a large text size may make the row wider than the screen: it then scrolls sideways
+        HorizontalScrollView hs = new HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.addView(row);
+        return hs;
     }
 
     private LinearLayout column() {
@@ -1985,7 +2010,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }));
             return;
         }
-        content.addView(homeTiles());
+        content.addView(toolsRow());
         List<Lookup> items = history.items();
         if (items.isEmpty() || !store.saveHistory()) {
             intro();
