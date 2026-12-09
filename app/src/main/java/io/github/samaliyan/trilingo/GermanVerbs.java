@@ -377,18 +377,59 @@ final class GermanVerbs {
     private static synchronized Map<String, String> reverse() {
         if (reverse != null) return reverse;
         Map<String, String> m = new HashMap<>();
-        for (String inf : TABLE.keySet()) {
-            Conjugation c = conjugate(inf);
-            if (c == null) continue;
-            for (Conjugation.Tense t : c.tenses) {
-                if (!t.name.equals("Present") && !t.name.equals("Simple past") && !t.name.equals("Imperative")) continue;
-                for (String f : t.forms) if (!f.contains(" ") && !m.containsKey(f)) m.put(f, inf);
+        Set<String> imperative = new HashSet<>();
+        List<String> infs = new ArrayList<>(TABLE.keySet());
+        java.util.Collections.sort(infs);
+        // present, past and participle first; an imperative only where no such form has the spelling (heiß)
+        for (String tense : new String[]{"Present", "Simple past", "Imperative"}) {
+            for (String inf : infs) {
+                Conjugation c = conjugate(inf);
+                if (c == null) continue;
+                for (Conjugation.Tense t : c.tenses) {
+                    if (!t.name.equals(tense)) continue;
+                    for (String f : t.forms) {
+                        if (f.contains(" ") || m.containsKey(f)) continue;
+                        m.put(f, inf);
+                        if (tense.equals("Imperative")) imperative.add(f);
+                    }
+                }
+                if (tense.equals("Simple past")) m.putIfAbsent(participle(inf), inf);
             }
-            m.putIfAbsent(participle(inf), inf);
         }
+        // Konjunktiv II of the common verbs (hätte → haben, möchte → mögen, wüsste → wissen), after the
+        // tenses above so a real present or past form keeps its verb
+        for (int i = 0; i < SUBJUNCTIVE.length; i += 2) {
+            String ich = SUBJUNCTIVE[i], inf = SUBJUNCTIVE[i + 1];
+            for (String f : new String[]{ich, ich + "st", ich + "n", ich + "t"}) m.putIfAbsent(f, inf);
+        }
+        m.putIfAbsent("wärst", "sein");
+        m.putIfAbsent("wärt", "sein");
+        for (String f : SUBJUNCTIVE) imperative.remove(f);
+        imperativeOnly = imperative;
         reverse = m;
         return m;
     }
+
+    /** Forms of the built-in verbs that are only a du-imperative (heiß of heißen, weis of weisen). */
+    private static Set<String> imperativeOnly;
+
+    /**
+     * The infinitive of a present, past, participle or Konjunktiv II form of a built-in irregular verb (weiß →
+     * wissen, war → sein, gelesen → lesen); null for other words and for a mere imperative (heiß is not heißen).
+     */
+    static String formOf(String word) {
+        String w = Text.clean(word).toLowerCase(Locale.GERMAN);
+        String inf = reverse().get(w);
+        return inf == null || imperativeOnly.contains(w) || inf.equals(w) ? null : inf;
+    }
+
+    /** ich-form of the Konjunktiv II → infinitive, for the verbs it is common with (not fahren: führe is führen). */
+    private static final String[] SUBJUNCTIVE = {
+            "wäre", "sein", "hätte", "haben", "würde", "werden", "könnte", "können", "müsste", "müssen",
+            "dürfte", "dürfen", "möchte", "mögen", "wüsste", "wissen", "brächte", "bringen", "dächte", "denken",
+            "gäbe", "geben", "käme", "kommen", "ginge", "gehen", "ließe", "lassen", "täte", "tun", "stünde", "stehen",
+            "stände", "stehen", "fände", "finden", "hielte", "halten", "bliebe", "bleiben", "läge", "liegen",
+            "sähe", "sehen", "nähme", "nehmen", "kennte", "kennen"};
 
     private static Map<String, String> participles;
 
@@ -462,33 +503,144 @@ final class GermanVerbs {
      * Regular forms are guessed by their endings, so only call this for words known to be verbs.
      */
     static String lemma(String word) {
+        List<String> all = lemmas(word);
+        return all.isEmpty() ? null : all.get(0);
+    }
+
+    /**
+     * The infinitive of a form known for sure (a built-in irregular verb: ging, hätte, verstanden), or null when
+     * only the rules could guess it.
+     */
+    static String knownLemma(String word) {
         String w = Text.clean(word).toLowerCase(Locale.GERMAN);
-        if (w.isEmpty() || !w.matches("[a-zäöüß ]+")) return null;
-        if (w.startsWith("sich ") && isInfinitive(w.substring(5))) return w;
-        if (w.contains(" ")) return null;
+        if (w.isEmpty() || w.contains(" ")) return null;
         String known = reverse().get(w);
         if (known != null) return known;
         String odd = ODD_PARTICIPLES.get(w);
         if (odd != null) return odd;
-        // a prefix and a known verb is an infinitive, not a participle (belegen is not beliegen)
-        if (isInfinitive(w) && prefixedVerb(w)) return w;
+        if (isInfinitive(w) && (TABLE.containsKey(w) || prefixedVerb(w))) return w;
         String strong = strongParticiple(w);
-        if (strong != null) return strong;
-        if (isInfinitive(w)) return w;
-        String rest = null;
-        if (w.startsWith("ge") && w.endsWith("t") && w.length() > 5) rest = w.substring(2, w.length() - 1);
-        else {
-            for (String end : new String[]{"test", "teten", "tet", "ten", "te", "st", "t", "e"}) {
-                if (w.endsWith(end) && w.length() - end.length() >= 3) {
-                    rest = w.substring(0, w.length() - end.length());
-                    break;
-                }
+        return strong;
+    }
+
+    /** A prefix and a form of a built-in irregular verb: verlässt → verlassen, bekam → bekommen; else null. */
+    private static String prefixedForm(String w) {
+        for (String[] group : new String[][]{INSEPARABLE, BOTH, SEPARABLE}) {
+            for (String pre : group) {
+                if (!w.startsWith(pre) || w.length() < pre.length() + 3) continue;
+                String rest = w.substring(pre.length());
+                String inf = reverse().get(rest);
+                if (inf == null || rest.startsWith("ge") || inf.equals("sein")) continue;  // gewesen: no prefix
+                if (group == BOTH && !inseparable(pre + inf, pre)) continue;
+                if (group == SEPARABLE && MOSTLY_INSEPARABLE.contains(pre) && !SEPARABLE_VERBS.contains(pre + inf)) continue;
+                if (isInfinitive(pre + inf)) return pre + inf;
             }
         }
-        if (rest == null) return null;
+        return null;
+    }
+
+    /** ge-verbs whose forms look like participles (gewöhnt is er gewöhnt, gehört also er gehört). */
+    private static final Set<String> GE_VERBS = new HashSet<>(Arrays.asList(
+            "gehören", "gewöhnen", "gebrauchen", "genehmigen", "gestatten", "gefährden", "gestalten", "gewähren",
+            "geleiten", "genügen", "gelangen", "gedulden"));
+
+    /**
+     * Infinitives a verb form may belong to, the likeliest first: "wartet" → warten (not waren), "passt" →
+     * passen, "hätte" → haben, "gewöhnt" → gewöhnen and wöhnen. Regular forms are guessed by their endings,
+     * so the later ones are often no words at all: callers with a dictionary keep the known ones.
+     */
+    static List<String> lemmas(String word) {
+        List<String> out = new ArrayList<>();
+        String w = Text.clean(word).toLowerCase(Locale.GERMAN);
+        if (w.isEmpty() || !w.matches("[a-zäöüß ]+")) return out;
+        if (w.startsWith("sich ") && isInfinitive(w.substring(5))) {
+            out.add(w);
+            return out;
+        }
+        if (w.contains(" ")) return out;
+        String known = knownLemma(w);
+        if (known != null) {
+            out.add(known);
+            return out;
+        }
+        // arbeiteten, warteten: a past plural of a stem in t/d, no infinitive (beten, vertreten are)
+        if (w.endsWith("eten") && w.length() > 7 && needsE(w.substring(0, w.length() - 4)) && hasVowel(w.substring(0, w.length() - 4)))
+            addLemma(out, infinitiveOf(w.substring(0, w.length() - 4)));
+        if (isInfinitive(w)) addLemma(out, w);
+        addLemma(out, prefixedForm(w));                                        // verlässt → verlassen
+        // a separable prefix and a weak participle: kennengelernt → kennenlernen, aufgemacht → aufmachen
+        for (String pre : SEPARABLE) {
+            if (!w.startsWith(pre) || !w.startsWith("ge", pre.length()) || !w.endsWith("t") || w.length() < pre.length() + 6) continue;
+            if (MOSTLY_INSEPARABLE.contains(pre)) continue;
+            String rest = participleStem(w.substring(pre.length()));
+            if (rest != null && hasVowel(rest)) addLemma(out, pre + infinitiveOf(rest));
+        }
+        if (w.startsWith("ge") && w.endsWith("t") && w.length() > 5) {
+            String rest = participleStem(w);
+            List<String> regular = new ArrayList<>();
+            if (rest != null && hasVowel(rest)) addLemma(regular, infinitiveOf(rest));
+            List<String> geVerb = finite(w);                                   // gewöhnt, gehörst: a ge-verb
+            for (String g : geVerb) if (GE_VERBS.contains(g)) addLemma(out, g);
+            for (String g : regular) addLemma(out, g);
+            for (String g : geVerb) addLemma(out, g);
+            return out;
+        }
+        for (String g : finite(w)) addLemma(out, g);
+        return out;
+    }
+
+    /** gemacht → mach, gearbeitet → arbeit, gereist → reis; null if too short. */
+    private static String participleStem(String w) {
+        if (!w.startsWith("ge") || !w.endsWith("t") || w.length() < 5) return null;
+        String rest = w.substring(2, w.length() - 1);
         if (rest.endsWith("e") && needsE(rest.substring(0, rest.length() - 1))) rest = rest.substring(0, rest.length() - 1);
-        // sammelt → sammeln, wandert → wandern; but spielt → spielen, verliert → verlieren ("ie" is one vowel)
+        return rest.length() >= 2 ? rest : null;
+    }
+
+    /** Infinitives of a present or past form by its ending, likeliest first. */
+    private static List<String> finite(String w) {
+        List<String> out = new ArrayList<>();
+        // a stem in t/d (or öffn-, atm-) keeps an e before the ending: wartet → warten, not war + tet
+        for (String end : new String[]{"etest", "eten", "etet", "ete", "est", "et"}) {
+            if (!w.endsWith(end) || w.length() - end.length() < 3) continue;
+            String s = w.substring(0, w.length() - end.length());
+            if (needsE(s) && hasVowel(s)) addLemma(out, infinitiveOf(s));
+            break;
+        }
+        // a stem in s, ß, z: passt → pass-t, hasst, vermisst (not pas-st); else lebst → leb-st first
+        if (w.endsWith("st") && w.length() >= 5) {
+            String sib = w.substring(0, w.length() - 1), st = w.substring(0, w.length() - 2);
+            if (st.endsWith("e") && needsE(st.substring(0, st.length() - 1))) st = st.substring(0, st.length() - 1);
+            if (sibilant(st)) addLemma(out, infinitiveOf(sib));
+            if (hasVowel(st)) addLemma(out, infinitiveOf(st));
+            if (!sibilant(st) && sibilant(sib)) addLemma(out, infinitiveOf(sib));   // reist: reis-t
+        }
+        for (String end : new String[]{"test", "teten", "tet", "ten", "te", "st", "t", "e"}) {
+            if (w.endsWith(end) && w.length() - end.length() >= 3) {
+                String rest = w.substring(0, w.length() - end.length());
+                if (rest.endsWith("e") && needsE(rest.substring(0, rest.length() - 1))) rest = rest.substring(0, rest.length() - 1);
+                if (hasVowel(rest)) addLemma(out, infinitiveOf(rest));
+                break;
+            }
+        }
+        // ich-form of a stem in t/d: erwarte → erwarten, fürchte → fürchten (also machte → machten: known words decide)
+        if (w.endsWith("te") && w.length() >= 5 && needsE(w.substring(0, w.length() - 1)))
+            addLemma(out, infinitiveOf(w.substring(0, w.length() - 1)));
+        return out;
+    }
+
+    /** Stem → infinitive: sammel → sammeln, wander → wandern; spiel → spielen, verlier → verlieren. */
+    private static String infinitiveOf(String rest) {
         boolean shortE = (rest.endsWith("el") || rest.endsWith("er")) && !rest.endsWith("iel") && !rest.endsWith("ier");
         return shortE ? rest + "n" : rest + "en";
+    }
+
+    private static boolean hasVowel(String s) {
+        for (char c : s.toCharArray()) if ("aeiouäöüy".indexOf(c) >= 0) return true;
+        return false;
+    }
+
+    private static void addLemma(List<String> out, String l) {
+        if (l != null && !out.contains(l)) out.add(l);
     }
 }

@@ -1,0 +1,50 @@
+# Hand-written entries for very common words the Wiktionary extract misses (dict, then a line of dict_*.txt); tools/build_dict.py adds each one its dictionary does not have
+de	das	en=determiner:the;pronoun:that,this,which	fa=determiner:این,آن;pronoun:آن,این,که
+de	den	en=determiner:the;pronoun:whom,which,that	fa=determiner:این,آن;pronoun:که,او را
+de	dem	en=determiner:the;pronoun:whom,to whom,which	fa=determiner:این,آن;pronoun:که,به او
+de	dir	en=pronoun:you,to you	fa=pronoun:به تو,برای تو
+de	sich	en=pronoun:oneself,himself,herself,themselves	fa=pronoun:خود,خودش,خودشان
+de	eine	en=determiner:a,an;number:one;pronoun:one	fa=determiner:یک;number:یک;pronoun:یکی
+de	genau	en=adverb:exactly,precisely;adjective:exact,precise	fa=adverb:دقیقاً,درست;adjective:دقیق
+de	gern	en=adverb:gladly,with pleasure	fa=adverb:با کمال میل,با خوشحالی
+de	gerne	en=adverb:gladly,with pleasure	fa=adverb:با کمال میل,با خوشحالی
+de	sogar	en=adverb:even	fa=adverb:حتی
+de	woher	en=adverb:where from,from where	fa=adverb:از کجا
+de	Eltern	en=noun:parents	fa=noun:پدر و مادر,والدین
+de	Ahnung	en=noun:idea,clue,notion,hunch	fa=noun:ایده,خبر,حدس
+de	Mama	en=noun:mom,mum,mommy	fa=noun:مامان,مادر
+de	Papa	en=noun:dad,daddy	fa=noun:بابا,پدر
+de	super	en=adjective:great,super;adverb:really,super	fa=adjective:عالی,محشر;adverb:خیلی
+de	tschüss	en=interjection:bye,see you	fa=interjection:خداحافظ,بای
+de	hoffentlich	en=adverb:hopefully	fa=adverb:امیدوارم,ان‌شاءالله
+de	Beruf	en=noun:job,profession,occupation	fa=noun:شغل,حرفه
+de	Politik	en=noun:politics,policy	fa=noun:سیاست
+de	im	en=preposition:in the	fa=preposition:در
+de	zum	en=preposition:to the,for the	fa=preposition:به,برای
+de	zur	en=preposition:to the,for the	fa=preposition:به,برای
+de	am	en=preposition:at the,on the	fa=preposition:در,کنار
+de	ins	en=preposition:into the,to the	fa=preposition:به,به داخل
+de	vom	en=preposition:from the,of the	fa=preposition:از
+de	beim	en=preposition:at the,while	fa=preposition:پیش,موقع
+en	him	de=pronoun:ihn,ihm	fa=pronoun:او را,به او
+en	them	de=pronoun:sie,ihnen	fa=pronoun:آنها را,به آنها
+en	would	de=verb:würde,wollte	fa=verb:خواستن
+en	could	de=verb:konnte,könnte	fa=verb:توانستن
+en	any	de=determiner:irgendein,jeder,kein;pronoun:irgendeiner,welche	fa=determiner:هر,هیچ;pronoun:هر کدام,هیچ کدام
+en	anything	de=pronoun:etwas,irgendetwas,alles	fa=pronoun:چیزی,هر چیزی,هیچ چیز
+en	else	de=adverb:sonst,anders,noch	fa=adverb:دیگر,وگرنه
+en	ago	de=adverb:vor,her	fa=adverb:پیش,قبل
+en	soon	de=adverb:bald,gleich	fa=adverb:به‌زودی,زود
+en	wake	de=verb:aufwachen,wecken,erwachen	fa=verb:بیدار شدن,بیدار کردن
+en	suit	de=noun:Anzug,Kostüm,Klage;verb:passen,stehen	fa=noun:کت و شلوار,کت و دامن,دادخواست;verb:مناسب بودن,برازنده بودن
+en	hero	de=noun:Held,Heldin	fa=noun:قهرمان
+en	photo	de=noun:Foto,Bild	fa=noun:عکس
+en	weekend	de=noun:Wochenende	fa=noun:آخر هفته
+en	favorite	de=adjective:Lieblings-,liebste;noun:Liebling,Favorit	fa=adjective:مورد علاقه,محبوب;noun:محبوب,برگزیده
+en	silly	de=adjective:albern,dumm,blöd	fa=adjective:احمقانه,مسخره,لوس
+en	simply	de=adverb:einfach,bloß,schlicht	fa=adverb:به سادگی,فقط,واقعاً
+en	entire	de=adjective:ganz,gesamt,vollständig	fa=adjective:تمام,کل,کامل
+en	nobody	de=pronoun:niemand,keiner;noun:Niemand	fa=pronoun:هیچ‌کس;noun:آدم بی‌اهمیت
+en	myself	de=pronoun:mich,mir,selbst	fa=pronoun:خودم
+en	upon	de=preposition:auf,an,nach	fa=preposition:روی,بر,بر روی
+en	whose	de=pronoun:wessen,dessen,deren	fa=pronoun:مال چه کسی,که

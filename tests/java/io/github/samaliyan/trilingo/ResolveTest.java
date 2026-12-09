@@ -52,6 +52,7 @@ public final class ResolveTest {
         polish(nouns);
         gleich(nouns);
         gleiche();
+        audit(en, de);
         misdetected(en, de);
         typoPicture();
         stockPicture();
@@ -1289,6 +1290,112 @@ public final class ResolveTest {
         ok(!Verbs.of(l).containsKey(Lang.DE), "gleiche as gleich: no German conjugation");
         Lookup noBase = new Lookup("gleiche", Lang.DE, plain.results, "MyMemory", 1);
         eq("gleichen", Verbs.of(noBase).get(Lang.DE), "without a base form: the verb gleichen, as before");
+    }
+
+    /** Base forms, the instant offline answer and missing words found by the audit of the frequency lists. */
+    static void audit(Words en, Words de) {
+        // German: a sure verb form, an adjective of the dictionary, then rule-guessed verbs that are words
+        String[][] first = {{"wartet", "warten"}, {"kostet", "kosten"}, {"passt", "passen"}, {"vermisst", "vermissen"},
+                {"verlässt", "verlassen"}, {"hätte", "haben"}, {"möchte", "mögen"}, {"wüsste", "wissen"},
+                {"gewöhnt", "gewöhnen"}, {"gehörst", "gehören"}, {"kennengelernt", "kennenlernen"},
+                {"echte", "echt"}, {"nette", "nett"}, {"schlechte", "schlecht"}, {"harte", "hart"}, {"perfekte", "perfekt"},
+                {"monate", "Monat"}, {"worte", "Wort"}, {"gleiche", "gleich"}, {"schöne", "schön"}, {"bessere", "besser"},
+                {"wahre", "wahr"}, {"jungen", "jung"}, {"roten", "rot"}, {"besten", "gut"}, {"nächsten", "nah"},
+                {"letzten", "letzte"}, {"schönste", "schön"}, {"wichtigste", "wichtig"}, {"größer", "groß"},
+                {"größte", "groß"}, {"länger", "lang"}, {"älter", "alt"}, {"stärker", "stark"}, {"höher", "hoch"},
+                {"öfter", "oft"}, {"machten", "machen"}, {"erwarte", "erwarten"}, {"heiße", "heißen"},
+                {"Jungen", "Junge"}, {"gefahren", "fahren"}, {"Häuser", "Haus"}, {"letzter", "letzte"},
+                {"mach", "machen"}, {"sag", "sagen"}, {"Kindern", "Kind"}, {"Lebens", "Leben"}, {"Vaters", "Vater"},
+                {"kennenzulernen", "kennenlernen"}, {"gewarnt", "warnen"}};
+        for (String[] x : first) {
+            List<String> b = r.bases(x[0], Lang.DE);
+            eq(x[1], b.isEmpty() ? null : b.get(0), x[0] + " → " + x[1] + ": " + b);
+        }
+        // no base forms that are no words, nor readings of other kinds first
+        for (String[] x : new String[][]{{"wartet", "waren"}, {"echte", "echen"}, {"monate", "monaen"}, {"passt", "pasen"},
+                {"hätte", "häten"}, {"gewöhnt", "wöhnen"}, {"machten", "machten"}})
+            ok(!r.bases(x[0], Lang.DE).contains(x[1]), x[0] + " is not " + x[1] + ": " + r.bases(x[0], Lang.DE));
+        for (String[] x : new String[][]{{"halte", "halt"}, {"liebst", "lieb"}, {"wege", "wegen"}})
+            ok(!r.bases(x[0], Lang.DE).get(0).equals(x[1]), x[0] + " is not first " + x[1] + ": " + r.bases(x[0], Lang.DE));
+        // genuinely both: kept, the service's base form decides the meaning (MeaningSource)
+        ok(r.bases("heiße", Lang.DE).contains("heiß"), "heiße: also heiß");
+        ok(r.bases("gleiche", Lang.DE).contains("gleichen"), "gleiche: also ich gleiche");
+        List<Lookup.Result> hot = java.util.Arrays.asList(new Lookup.Result(Lang.EN, "hot", new ArrayList<>()),
+                new Lookup.Result(Lang.FA, "داغ", new ArrayList<>()));
+        eq("heiß", MeaningSource.lemmas(new Lookup("heiße", Lang.DE, hot, "Google", 1, "", "heiß"), r, "heiße").get(0),
+                "heiße translated \"hot\": heiß first");
+        // English
+        String[][] enFirst = {{"died", "die"}, {"lied", "lie"}, {"agreed", "agree"}, {"freed", "free"}, {"using", "use"},
+                {"closer", "close"}, {"nicer", "nice"}, {"closest", "close"}, {"gotten", "get"}};
+        for (String[] x : enFirst) {
+            List<String> b = r.bases(x[0], Lang.EN);
+            eq(x[1], b.isEmpty() ? null : b.get(0), x[0] + " → " + x[1] + ": " + b);
+        }
+
+        // automatic: a German word only the English dictionary has is not answered in English
+        Dict ed = r.enDict, dd = r.deDict;
+        for (String w : new String[]{"war", "will", "half", "bat", "bring", "lag"})
+            eq(null, Dict.choose(w, null, false, 0, ed, dd, en, de), w + ": the service decides, not the English dictionary");
+        Lookup war = Dict.choose("war", null, true, 0, ed, dd, en, de);
+        eq(Lang.DE, war == null ? null : war.source, "war without a service: German (more common there)");
+        eq("sein", war == null ? null : war.baseForm, "war: a form of sein");
+        eq(Lang.EN, Dict.choose("house", null, false, 0, ed, dd, en, de).source, "an English word still is English");
+
+        // a headword that is also a form of a common verb gets the verb's meaning
+        Lookup weiss = Dict.choose("weiß", null, false, 0, ed, dd, en, de);
+        eq("white", weiss.result(Lang.EN).text, "weiß: white first");
+        ok(kinds(weiss.result(Lang.FA)).contains("verb") && terms(weiss.result(Lang.FA)).contains("دانستن"),
+                "weiß: also wissen " + terms(weiss.result(Lang.FA)));
+        Lookup saw = Dict.choose("saw", Lang.EN, true, 0, ed, dd, en, de);
+        eq("sehen", saw.result(Lang.DE).text, "saw: past of see first");
+        eq("see", saw.baseForm, "saw: base form see");
+        ok(terms(saw.result(Lang.DE)).contains("Säge"), "saw: still the tool");
+        for (String w : new String[]{"said", "felt", "won", "thought"})
+            eq("verb", Dict.choose(w, Lang.EN, true, 0, ed, dd, en, de).result(Lang.DE).senses.get(0).pos, w + ": the verb first");
+        Lookup left = Dict.choose("left", Lang.EN, true, 0, ed, dd, en, de);
+        eq("adjective", left.result(Lang.DE).senses.get(0).pos, "left: the direction first");
+        ok(kinds(left.result(Lang.DE)).contains("verb"), "left: also leave");
+        Lookup heiss = Dict.choose("heiß", Lang.DE, true, 0, ed, dd, en, de);
+        ok(!kinds(heiss.result(Lang.EN)).contains("verb"), "heiß is no form of heißen (only its imperative)");
+        Lookup gefallen = Dict.choose("gefallen", Lang.DE, true, 0, ed, dd, en, de);
+        ok(!terms(gefallen.result(Lang.EN)).contains("fall"), "gefallen is a verb of its own: " + terms(gefallen.result(Lang.EN)));
+
+        // a capital at the start of a sentence
+        eq("unter", dd.find("Unter").word, "Unter: the preposition, not the card");
+        eq("Essen", dd.find("Essen").word, "Essen: the noun");
+        eq("Sie", dd.find("Sie").word, "Sie stays");
+        eq("sun", ed.find("Sun").word, "Sun: the sun");
+        eq("man", ed.find("Man").word, "Man: man");
+        eq("China", ed.find("China").word, "China: the country, not porcelain");
+
+        // very common words added by hand (tools/dict_additions.txt)
+        for (String w : new String[]{"das", "den", "dem", "dir", "sich", "eine", "genau", "gern", "sogar", "woher", "Eltern",
+                "Ahnung", "Mama", "Papa", "super", "tschüss", "hoffentlich", "Beruf", "Politik", "im", "zum", "zur", "am",
+                "ins", "vom", "beim"}) {
+            Dict.Entry e = dd.find(w);
+            ok(e != null && e.word.equals(w), "German dictionary has " + w);
+        }
+        for (String w : new String[]{"him", "them", "would", "could", "any", "anything", "else", "ago", "soon", "wake", "suit",
+                "hero", "photo", "weekend", "favorite", "silly", "simply", "entire", "nobody", "myself", "upon", "whose"}) {
+            Dict.Entry e = ed.find(w);
+            ok(e != null && e.word.equals(w), "English dictionary has " + w);
+        }
+        eq("پدر و مادر", dd.lookup("Eltern", 0).result(Lang.FA).text, "Eltern in Persian");
+        eq("in the", dd.lookup("im", 0).result(Lang.EN).text, "im = in dem");
+        eq("آخر هفته", ed.lookup("weekend", 0).result(Lang.FA).text, "weekend in Persian");
+        ok(ed.rank("him") < ed.rank("weekend") && dd.rank("das") < dd.rank("Politik"), "added at their frequency rank");
+    }
+
+    private static List<String> kinds(Lookup.Result x) {
+        List<String> out = new ArrayList<>();
+        for (Lookup.Sense s : x.senses) out.add(s.pos);
+        return out;
+    }
+
+    private static List<String> terms(Lookup.Result x) {
+        List<String> out = new ArrayList<>();
+        for (Lookup.Sense s : x.senses) out.addAll(s.terms);
+        return out;
     }
 
     static void progress() {
