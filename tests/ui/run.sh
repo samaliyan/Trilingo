@@ -506,6 +506,12 @@ scroll_to "My mistakes row" "^My mistakes$"
 tap "My mistakes" "^My mistakes$"
 sleep 1.5
 shot 03q6_my_mistakes 1
+# --- phase34 begin: My mistakes has two parts, Words (Learn's weak words) and Grammar; the title counts both
+expect "My mistakes title" "^My mistakes( · \d+)?$"
+expect "Words part" "^Words$"
+expect "words: practise or none yet" "^(Practise words|No word mistakes yet)$"
+scroll_to "Grammar part" "^Grammar$"
+# --- phase34 end
 if [ -n "$(nfind p "^Practice these$")" ]; then
   tap "Practice these"
   sleep 1
@@ -522,7 +528,9 @@ if [ -n "$(nfind p "^Practice these$")" ]; then
   shot 03q7_mistakes_practiced 1
   expect "practice result" "^Back to my mistakes$"
 else
-  expect "no mistakes yet" "^No mistakes yet$"
+  # --- phase34 begin: the Grammar part's own empty state
+  expect "no grammar mistakes yet" "^No grammar mistakes yet$"
+  # --- phase34 end
 fi
 back                     # my mistakes → path
 sleep 1
@@ -801,8 +809,30 @@ scroll_to "Progress" "^Progress$"
 tap "Progress" "^Progress$"
 wait_for "streak" "^days? in a row$" 10
 expect "answers this week" "^answers$"
-expect "chart" "^Words learned per week$"
+# --- phase34 begin: one streak (words or grammar), mistakes to practise; the chart moved down (checked below)
+expect "streak counts words and grammar" "^Best: \d+ · A day with words or grammar counts\.$"
+expect "mistakes to practise" "^Mistakes to practise$"
+# --- phase34 end
 shot 03z15e_progress 1
+# --- phase34 begin: the parts Words, Grammar and Certificates
+scroll_to "Words part" "^Words$" && log "ok: sees 'Words part'"
+scroll_to "words per level" "^Words learned per level · (German|English)$" && log "ok: sees 'words per level'"
+scroll_to "chart" "^Words learned per week$" && log "ok: sees 'chart'"
+scroll_to "Grammar part" "^Grammar$" && log "ok: sees 'Grammar part'"
+scroll_to "grammar lessons done" "^lessons done$" && log "ok: sees 'grammar lessons done'"
+expect "grammar stars" "^stars$"
+scroll_to "lessons mastered" "^lessons mastered$" && log "ok: sees 'lessons mastered'"
+scroll_to "Certificates part" "^Certificates$" && log "ok: sees 'Certificates part'"
+scroll_to "certificates or none yet" "^((German|English) grammar (A1|A2|B1|B2 / C1)|None yet\. Finish every lesson of a level to earn its certificate\.)$" \
+  && log "ok: sees 'certificates or none yet'"
+shot 03z15e2_progress_grammar 1
+scroll_top
+tap "Mistakes to practise" "^Mistakes to practise$"
+sleep 1.5
+expect "My mistakes from Progress" "^Words$"
+back                     # my mistakes → progress
+sleep 0.8
+# --- phase34 end
 back
 
 # 3z15f. Which meaning (1.13): put on as wear, not as put

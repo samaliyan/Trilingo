@@ -15,19 +15,25 @@ import java.util.List;
 import java.util.Random;
 
 /**
- * "My mistakes": the grammar questions answered wrong (newest first) with the lesson, your answer (red) and
- * the right answer (green). Swipe one away (or ×) to remove it, with Undo. "Practice these" asks them again
- * (pick the right answer, or type it when there is nothing to choose from); right twice takes one off the list.
+ * "My mistakes", in two parts. Words: the words of the learning language with mistakes (Learn's weak words),
+ * with what went wrong; "Practise words" starts Learn's drill of them. Grammar: the grammar questions answered
+ * wrong (newest first) with the lesson, your answer (red) and the right answer (green). Swipe one away (or ×)
+ * to remove it, with Undo. "Practice these" asks them again (pick the right answer, or type it when there is
+ * nothing to choose from); right twice takes one off the list. The title counts both.
  */
 public final class MistakesActivity extends Activity {
     /** Questions in one practice at most. */
     static final int PRACTICE = 10;
+    /** Words shown at most (the rest as "and N more"). */
+    static final int WORDS_SHOWN = 30;
 
     private Ui ui;
     private Page page;
     private GrammarProgress progress;
     private Lang explain;
     private final Random random = new Random();
+    /** The lists were loaded (Lexicon): the list is shown again when coming back (from the words' drill). */
+    private boolean loaded;
 
     // practice
     private List<GrammarProgress.Mistake> round;
@@ -47,8 +53,19 @@ public final class MistakesActivity extends Activity {
         wait.setText(R.string.loading);
         page.content.addView(wait);
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) list();
+            if (isDestroyed()) return;
+            loaded = true;
+            list();
         }));
+    }
+
+    private boolean resumed;
+
+    @Override protected void onResume() {
+        super.onResume();
+        // back from the words' drill: the words answered right may have left the list
+        if (resumed && loaded && round == null) list();
+        resumed = true;
     }
 
     @Override public void onBackPressed() {
@@ -69,23 +86,40 @@ public final class MistakesActivity extends Activity {
 
     private void list() {
         round = null;
-        page.title.setText(R.string.gx_mistakes);
         LinearLayout c = page.content;
         c.removeAllViews();
+        Lang lang = Links.learning(this);
+        List<Course.WordState> words = Store.course(this).weak(lang);
         List<GrammarProgress.Mistake> all = progress.mistakes();
+        int total = words.size() + all.size();
+        page.title.setText(total > 0 ? getString(R.string.mx_title_n, total) : getString(R.string.gx_mistakes));
         if (removed != null) c.addView(undoBar(), Page.full(0, ui.dp(10)));
+
+        // words
+        c.addView(header(getString(R.string.mx_words)), Page.full(ui.dp(4), ui.dp(8)));
+        if (words.isEmpty()) {
+            empty(c, getString(R.string.mx_words_empty), getString(R.string.mx_words_empty_hint));
+        } else {
+            TextView n = ui.text(14, ui.sub, Ui.REGULAR);
+            n.setText(getResources().getQuantityString(R.plurals.mx_words_count, words.size(), words.size(), lang.label));
+            n.setLineSpacing(0, 1.2f);
+            c.addView(n, Page.full(0, ui.dp(10)));
+            TextView drill = ui.pill(getString(R.string.mx_practise_words), true);
+            drill.setOnClickListener(Ui.once(v -> startActivity(Links.drillWeakWords(this))));
+            c.addView(drill, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+            for (int i = 0; i < Math.min(WORDS_SHOWN, words.size()); i++) c.addView(wordRow(words.get(i)), Page.full(ui.dp(10), 0));
+            if (words.size() > WORDS_SHOWN) {
+                TextView more = ui.text(13, ui.sub, Ui.REGULAR);
+                more.setText(getString(R.string.mx_words_more, words.size() - WORDS_SHOWN));
+                more.setGravity(Gravity.CENTER);
+                c.addView(more, Page.full(ui.dp(10), 0));
+            }
+        }
+
+        // grammar
+        c.addView(header(getString(R.string.mx_grammar)), Page.full(ui.dp(24), ui.dp(8)));
         if (all.isEmpty()) {
-            TextView t = ui.text(18, ui.text, Ui.MEDIUM);
-            t.setText(R.string.gx_mistakes_empty);
-            t.setGravity(Gravity.CENTER);
-            t.setPadding(ui.dp(16), ui.dp(40), ui.dp(16), 0);
-            c.addView(t, Page.full());
-            TextView h = ui.text(14, ui.sub, Ui.REGULAR);
-            h.setText(R.string.gx_mistakes_empty_hint);
-            h.setGravity(Gravity.CENTER);
-            h.setLineSpacing(0, 1.25f);
-            h.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), 0);
-            c.addView(h, Page.full());
+            empty(c, getString(R.string.mx_grammar_empty), getString(R.string.gx_mistakes_empty_hint));
             return;
         }
         TextView n = ui.text(14, ui.sub, Ui.REGULAR);
@@ -96,6 +130,69 @@ public final class MistakesActivity extends Activity {
         practice.setOnClickListener(v -> practice());
         c.addView(practice, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
         for (GrammarProgress.Mistake m : all) c.addView(row(m), Page.full(ui.dp(10), 0));
+    }
+
+    /** A part's heading (as on the Progress screen). */
+    private TextView header(String text) {
+        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        h.setText(text);
+        if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+        return h;
+    }
+
+    /** A part with nothing in it: a short line and what comes here. */
+    private void empty(LinearLayout c, String title, String hint) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(ui.round(ui.surface, 16));
+        box.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), ui.dp(16));
+        TextView t = ui.text(16, ui.text, Ui.MEDIUM);
+        t.setText(title);
+        t.setGravity(Gravity.CENTER);
+        box.addView(t, Page.full());
+        TextView h = ui.text(14, ui.sub, Ui.REGULAR);
+        h.setText(hint);
+        h.setGravity(Gravity.CENTER);
+        h.setLineSpacing(0, 1.25f);
+        box.addView(h, Page.full(ui.dp(8), 0));
+        c.addView(box, Page.full());
+    }
+
+    /** The name of what went wrong with a word (as Learn names it). */
+    private String skillName(int skill) {
+        switch (skill) {
+            case Course.SPELLING: return getString(R.string.learn_skill_spelling);
+            case Course.ARTICLE: return getString(R.string.learn_skill_article);
+            case Course.FORM: return getString(R.string.learn_skill_form);
+            case Course.SPEAKING: return getString(R.string.learn_skill_speaking);
+            default: return getString(R.string.learn_skill_meaning);
+        }
+    }
+
+    /** A weak word: what went wrong most, the word, its meaning. */
+    private View wordRow(Course.WordState w) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(ui.round(ui.surface, 16));
+        box.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        int n = w.mistakeCount();
+        String skill = skillName(w.weakest() < 0 ? Course.MEANING : w.weakest());
+        TextView k = ui.text(12, ui.danger, Ui.MEDIUM);
+        k.setText(getResources().getQuantityString(R.plurals.mx_word_mistakes, n, n, skill));
+        box.addView(k, Page.full());
+        TextView word = ui.text(17, ui.text, Ui.MEDIUM);
+        word.setText(w.display);
+        Ui.bidi(word);
+        box.addView(word, Page.full(ui.dp(2), 0));
+        String meaning = w.back == null ? "" : w.back.trim().replace("\n", " · ");
+        if (!meaning.isEmpty()) {
+            TextView m = ui.text(14, ui.sub, Ui.REGULAR);
+            m.setText(meaning);
+            Ui.bidi(m);
+            box.addView(m, Page.full(ui.dp(2), 0));
+        }
+        box.setContentDescription(getString(R.string.mx_word_desc, w.display, k.getText()));
+        return box;
     }
 
     private View undoBar() {

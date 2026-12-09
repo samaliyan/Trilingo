@@ -760,4 +760,42 @@
     </plurals>
     <string name="gx_placement_start_at">Start at “%1$s”</string>
     <string name="gx_placement_again">Take the test again</string>
+    <!-- phase34: one My mistakes (words and grammar), one streak, the full Progress screen -->
+    <string name="mx_title_n">My mistakes · %1$d</string>
+    <string name="mx_words">Words</string>
+    <string name="mx_grammar">Grammar</string>
+    <plurals name="mx_words_count">
+        <item quantity="one">%1$d %2$s word with mistakes. Answer it right in practice and it leaves the list.</item>
+        <item quantity="other">%1$d %2$s words with mistakes. Answer them right in practice and they leave the list.</item>
+    </plurals>
+    <string name="mx_practise_words">Practise words</string>
+    <plurals name="mx_word_mistakes">
+        <item quantity="one">%2$s · %1$d mistake</item>
+        <item quantity="other">%2$s · %1$d mistakes</item>
+    </plurals>
+    <string name="mx_word_desc">%1$s, %2$s</string>
+    <string name="mx_words_more">and %1$d more</string>
+    <string name="mx_words_empty">No word mistakes yet</string>
+    <string name="mx_words_empty_hint">Words you get wrong in Learn are kept here, with what went wrong: the meaning, the spelling, the article, the verb form or saying it.</string>
+    <string name="mx_grammar_empty">No grammar mistakes yet</string>
+    <string name="progress_words">Words</string>
+    <string name="progress_grammar">Grammar</string>
+    <string name="progress_certificates">Certificates</string>
+    <string name="progress_streak_note">A day with words or grammar counts.</string>
+    <string name="progress_mistakes">Mistakes to practise</string>
+    <string name="progress_mistakes_split">%1$d words · %2$d grammar</string>
+    <string name="progress_mistakes_none">None right now</string>
+    <string name="progress_mistakes_desc">Mistakes to practise: %1$d words, %2$d grammar. Open My mistakes</string>
+    <string name="progress_by_level">Words learned per level · %1$s</string>
+    <string name="progress_by_level_row">%1$s · %2$s</string>
+    <string name="progress_by_level_none">None yet. A word counts once you have written it right in Learn.</string>
+    <string name="progress_grammar_lang">%1$s grammar</string>
+    <string name="progress_lessons_done">lessons done</string>
+    <string name="progress_stars">stars</string>
+    <string name="progress_mastered">lessons mastered</string>
+    <string name="progress_grammar_mistakes">grammar mistakes</string>
+    <string name="progress_of">%1$d / %2$d</string>
+    <string name="progress_cert_row">Completed on %1$s · %2$d of %3$d stars</string>
+    <string name="progress_certificates_none">None yet. Finish every lesson of a level to earn its certificate.</string>
+    <!-- phase34 end -->
 </resources>

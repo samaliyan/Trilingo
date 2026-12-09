@@ -53,6 +53,8 @@ public final class GrammarExtrasTest {
         certificate();
         fileAndBackup();
         realLessons();
+        combinedStreak();
+        progressTotals();
         backgroundSaves();                          // last: from here on saves are written in the background
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
@@ -384,6 +386,93 @@ public final class GrammarExtrasTest {
         // a later review does not change the date
         p.reviewed("a2-0", 1, 1, T0 + 5 * DAY);
         eq(T0 + 3 * DAY, p.certificate("A2", Lang.DE, a2).date, "a later review: the same date");
+    }
+
+    /** One streak: a day with words (the notebook's log) or grammar counts; neither log is changed. */
+    static void combinedStreak() {
+        TimeZone before = TimeZone.getDefault();
+        TimeZone.setDefault(UTC);
+        try {
+            Progress words = new Progress();
+            GrammarProgress grammar = fresh(null);                 // the phone's zone, like Progress
+            long noon = T0 + 12 * 3_600_000L;
+            eq(0, Streak.combined(words, grammar, noon), "nothing yet: no streak");
+            ok(!Streak.activeToday(words, grammar, noon), "nothing today");
+            words.add(noon, Progress.REVIEWS, 1);                  // day 0: words
+            grammar.active(noon + DAY);                            // day 1: grammar
+            words.add(noon + 2 * DAY, Progress.PRACTICE, 1);       // day 2: both
+            grammar.active(noon + 2 * DAY);
+            eq(3, Streak.combined(words, grammar, noon + 2 * DAY), "words, grammar, both: three days in a row");
+            eq(1, words.streak(noon + 2 * DAY), "the words streak alone is 1 (unchanged)");
+            eq(2, grammar.streak(noon + 2 * DAY), "the grammar streak alone is 2 (unchanged)");
+            ok(Streak.activeToday(words, grammar, noon + 2 * DAY), "active today");
+            eq(3, Streak.combined(words, grammar, noon + 3 * DAY), "today nothing yet: up to yesterday");
+            eq(0, Streak.combined(words, grammar, noon + 4 * DAY), "a whole day missed: over");
+            grammar.active(noon + 4 * DAY);
+            eq(1, Streak.combined(words, grammar, noon + 4 * DAY), "a new streak with grammar only");
+            eq(3, Streak.bestCombined(words, grammar, noon + 4 * DAY), "the best combined streak");
+            // a word saved counts; a day with only a count of learned words (no answer) does not
+            Progress w2 = new Progress();
+            w2.add(noon, Progress.SAVED, 1);
+            eq(1, Streak.combined(w2, fresh(null), noon), "a word saved counts");
+            Progress w3 = new Progress();
+            w3.add(noon, Progress.LEARNED, 1);
+            eq(0, Streak.combined(w3, fresh(null), noon), "only a count of learned words: not a day");
+            eq(1, Streak.combined(w2, null, noon), "without grammar progress: words only");
+            // the best is at least each one's own best, even for days outside the window
+            Progress old = new Progress();
+            for (int i = 0; i < 5; i++) old.add(noon - (Streak.WINDOW + 50 - i) * DAY, Progress.REVIEWS, 1);
+            eq(5, Streak.bestCombined(old, fresh(null), noon), "an old best streak of words stays the best");
+            ok(grammar.activeOn(GrammarProgress.dayKey(noon + DAY, UTC)), "activeOn reads a grammar day");
+            ok(!grammar.activeOn(GrammarProgress.dayKey(noon, UTC)), "no grammar on day 0");
+        } finally {
+            TimeZone.setDefault(before);
+        }
+    }
+
+    /** The Progress screen's grammar totals, certificates and words learned per level. */
+    static void progressTotals() {
+        List<Grammar.Lesson> ls = lessons();
+        GrammarProgress p = fresh(UTC);
+        GrammarProgress.Totals t = p.totals(ls);
+        eq(15, t.lessons, "all lessons");
+        eq(0, t.done, "none done");
+        eq(45, t.maxStars, "stars at most");
+        p.finish("a1-0", 3, 3, T0);                     // 3 stars, mastered
+        p.finish("a1-1", 1, 3, T0);                     // done, not mastered
+        p.markKnown(Collections.singletonList("a2-0"), T0);   // known: done, no stars
+        t = p.totals(ls);
+        eq(3, t.done, "three done");
+        eq(1, t.mastered, "one mastered");
+        eq(p.stars("a1-0") + p.stars("a1-1"), t.stars, "the stars of the lessons");
+        eq(0, p.certificates(Lang.DE, ls).size(), "no level finished: no certificate");
+        for (int i = 2; i < 5; i++) p.finish("a1-" + i, 2, 3, T0 + i * DAY);
+        p.markKnown(Arrays.asList("a2-1", "a2-2", "a2-3"), T0 + 9 * DAY);
+        List<GrammarProgress.Certificate> cs = p.certificates(Lang.DE, ls);
+        eq(1, cs.size(), "A1 finished: its certificate; A2 only marked as known: none");
+        eq("A1", cs.get(0).level, "the certificate's level");
+        eq(T0 + 4 * DAY, cs.get(0).date, "its date: the last lesson finished");
+        p.finish("b2-0", 3, 3, T0);
+        p.finish("b2-1", 3, 3, T0);
+        eq(1, p.certificates(Lang.DE, ls).size(), "B2 done but C1 not: B2 / C1 not finished");
+        p.finish("c1-0", 3, 3, T0 + 20 * DAY);
+        cs = p.certificates(Lang.DE, ls);
+        eq(2, cs.size(), "B2 / C1 finished too");
+        eq("B2 / C1", cs.get(1).level, "levels in order, B2 and C1 together");
+        // words learned per level
+        Course c = new Course(null);
+        String[][] ws = {{"Tisch", "A1"}, {"Haus", "A1"}, {"gehen", "A1"}, {"Freundschaft", "B1"}, {"rot", "A1"}};
+        int[] stages = {3, 5, 2, 4, 3};
+        for (int i = 0; i < ws.length; i++) {
+            Course.WordState s = c.adopt(Lang.DE, ws[i][0], ws[i][0], "", false, false);
+            s.stage = stages[i];
+        }
+        c.adopt(Lang.EN, "house", "house", "", false, false).stage = 5;
+        java.util.Map<String, String> lv = new java.util.HashMap<>();
+        for (String[] w : ws) lv.put(w[0], w[1]);
+        lv.remove("rot");                                // a word without a level is not counted
+        java.util.Map<String, Integer> by = c.learnedByLevel(Lang.DE, lv::get);
+        eq("{A1=2, B1=1}", by.toString(), "learned (written right once) by level, A1 first; other languages apart");
     }
 
     /** The real lessons: every level of the placement test has lessons with questions, in both languages. */
