@@ -28,7 +28,7 @@ de	vom	en=preposition:from the,of the	fa=preposition:از
 de	beim	en=preposition:at the,while	fa=preposition:پیش,موقع
 en	him	de=pronoun:ihn,ihm	fa=pronoun:او را,به او
 en	them	de=pronoun:sie,ihnen	fa=pronoun:آنها را,به آنها
-en	would	de=verb:würde,wollte	fa=verb:خواستن
+en	would	de=verb:würde,wollte	fa=verb:می‌خواست,(فعل کمکی شرطی)
 en	could	de=verb:konnte,könnte	fa=verb:توانستن
 en	any	de=determiner:irgendein,jeder,kein;pronoun:irgendeiner,welche	fa=determiner:هر,هیچ;pronoun:هر کدام,هیچ کدام
 en	anything	de=pronoun:etwas,irgendetwas,alles	fa=pronoun:چیزی,هر چیزی,هیچ چیز

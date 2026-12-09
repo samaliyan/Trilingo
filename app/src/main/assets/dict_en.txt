@@ -67,7 +67,7 @@ an	de=article:ein,eine	fa=article:یک
 back	de=adverb:zurück;adjective:hinterer,früher,abgelegen;noun:Rücken,Rückseite	fa=adverb:عقب,برگشته,پس;adjective:پشت;noun:پشت,کمر
 look	de=verb:schauen,sehen,aussehen;noun:Blick,Aussehen,Fratze	fa=verb:نگاه کردن,به نظر آمدن,به نظر رسیدن;noun:نگاه,نظر
 us	de=pronoun:mir,mich,uns	fa=pronoun:ما
-would	de=verb:würde,wollte	fa=verb:خواستن
+would	de=verb:würde,wollte	fa=verb:می‌خواست,(فعل کمکی شرطی)
 them	de=pronoun:sie,ihnen	fa=pronoun:آنها را,به آنها
 where	de=adverb:wo,wohin;noun:Wo	fa=adverb:کجا,کو
 take	de=verb:nehmen,greifen,annehmen,einnehmen	fa=verb:گرفتن,برداشتن,بردن,طول کشیدن
