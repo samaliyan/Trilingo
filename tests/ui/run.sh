@@ -1305,6 +1305,8 @@ back
 sleep 1.5
 FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus" | head -1 | tr -d '\r')
 case "$FOCUS" in
+  # the translate window the widget opened earlier (step 12) is its own task and may come up behind
+  *BubbleActivity*) log "ok: Back on Translate's home left the app (the earlier translate window is behind)" ;;
   *"$PKG"*) fail "Back on Translate's home did not leave the app ($FOCUS)" ;;
   *) log "ok: Back on Translate's home left the app" ;;
 esac
@@ -1323,6 +1325,13 @@ shot 25_landscape 2
 # 1.24: the word group row ("At home · see all") pushes the cards under the keyboard sideways
 # (Back closes the keyboard; the portrait-sized swipes of scroll_to would leave the app sideways)
 if keyboard_up 1; then back; sleep 1; fi
+# 1.35: the tab bar takes part of the short side too; a short sideways-sized swipe brings the cards up
+if [ -z "$(nfind "PERSIAN")" ]; then
+  WH=$(adb shell wm size | sed -n 's/.*: *\([0-9]*\)x\([0-9]*\).*/\1 \2/p' | tail -1)
+  set -- $WH
+  adb shell input swipe $(( ${2:-1920} / 2 )) $(( ${1:-1080} * 6 / 10 )) $(( ${2:-1920} / 2 )) $(( ${1:-1080} * 3 / 10 )) 400
+  sleep 1
+fi
 expect "PERSIAN"
 # sideways there is room for two columns: the meaning is next to the translation, without scrolling
 shot 25b_landscape_two_columns 1

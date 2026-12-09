@@ -2,6 +2,7 @@ package io.github.samaliyan.trilingo;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,40 +23,71 @@ final class TabBar extends LinearLayout {
     private static final int[] LABELS = {R.string.tab_translate, R.string.tab_learn, R.string.tab_practice, R.string.tab_me};
     private static final Icons.Kind[] ICONS = {Icons.Kind.GLOBE, Icons.Kind.BOOK, Icons.Kind.CARDS, Icons.Kind.PERSON};
 
+    private final Activity a;
+    private final Ui ui;
+    private final int selected;
+    private final LinearLayout row;
+    private int builtFor = -1;
+
     TabBar(Activity a, Ui ui, int selected) {
         super(a);
+        this.a = a;
+        this.ui = ui;
+        this.selected = selected;
         setOrientation(VERTICAL);
         setBackgroundColor(ui.surface);
         View divider = new View(a);
         divider.setBackgroundColor(ui.line);
         divider.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         addView(divider, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(1))));
-        LinearLayout row = new LinearLayout(a);
+        row = new LinearLayout(a);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(ui.dp(56));
+        addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        build();
+    }
+
+    /** The screens keep running when the phone turns (configChanges), so the bar follows the new shape itself. */
+    @Override
+    protected void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        build();
+    }
+
+    /**
+     * Upright: the icon above its label (56dp). Sideways the height is scarce, so the icon sits beside its
+     * label and the bar is 48dp: the cards of a word keep their room.
+     */
+    private void build() {
+        int orientation = a.getResources().getConfiguration().orientation;
+        if (orientation == builtFor) return;
+        builtFor = orientation;
+        boolean compact = orientation == Configuration.ORIENTATION_LANDSCAPE;
+        int h = ui.dp(compact ? 48 : 56);
+        row.removeAllViews();
+        row.setMinimumHeight(h);
         for (int i = 0; i < LABELS.length; i++) {
             boolean on = i == selected;
             String label = a.getString(LABELS[i]);
             LinearLayout item = new LinearLayout(a);
-            item.setOrientation(VERTICAL);
+            item.setOrientation(compact ? HORIZONTAL : VERTICAL);
             item.setGravity(Gravity.CENTER);
-            item.setMinimumHeight(ui.dp(56));
-            item.setPadding(ui.dp(2), ui.dp(4), ui.dp(2), ui.dp(4));
+            item.setMinimumHeight(h);
+            item.setPadding(ui.dp(2), ui.dp(compact ? 2 : 4), ui.dp(2), ui.dp(compact ? 2 : 4));
             item.setBackground(ui.ripple(null, 0));
             ImageView icon = new ImageView(a);
             icon.setImageDrawable(Icons.of(ICONS[i], on ? ui.accent : ui.sub));
             icon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-            int ph = ui.dp(16), pv = ui.dp(3);
+            int ph = ui.dp(compact ? 10 : 16), pv = ui.dp(3);
             icon.setPadding(ph, pv, ph, pv);
             // the chosen tab: its icon on a soft accent pill
             if (on) icon.setBackground(ui.round(ui.accentSoft, 14));
             icon.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-            item.addView(icon, new LayoutParams(ui.dp(56), ui.dp(28)));
+            item.addView(icon, new LayoutParams(ui.dp(compact ? 44 : 56), ui.dp(28)));
             TextView t = ui.line(12, on ? ui.accent : ui.sub, Ui.MEDIUM);
             t.setText(label);
             t.setGravity(Gravity.CENTER);
             LayoutParams tp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            tp.topMargin = ui.dp(3);
+            if (compact) tp.setMarginStart(ui.dp(6)); else tp.topMargin = ui.dp(3);
             item.addView(t, tp);
             item.setContentDescription(label);
             item.setSelected(on);
@@ -67,7 +99,6 @@ final class TabBar extends LinearLayout {
             });
             row.addView(item, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         }
-        addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     private static Class<?> screen(int tab) {

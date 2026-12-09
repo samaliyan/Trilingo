@@ -7,6 +7,7 @@
 - **One level per language**: the level chosen in Me, the result of Find my level, Words from a text and "move up" all change the same level.
 - **Grammar reference**: the grammar screen is now a reference to look things up (no second Continue card, streak or Find my level banner). Find my level is in Me → Level and in Learn.
 - A lesson's "Back to path" returns to the screen that opened it.
+- **Sideways, the tab bar is lower**: the icon sits beside its label, so a word's cards keep their room.
 
 ## 1.35 — 2026-12-09
 
