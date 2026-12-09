@@ -4,8 +4,23 @@ name: UI test (emulator)
 # or by pushing to the branch ui-test.
 # It drives the real app on Android 8.0 and Android 14 emulators, takes screenshots of every screen,
 # checks that no texts overlap, and fails on any crash. Screenshots are pushed to the branch ui-results-<api>.
+#
+# Run with job = audit instead (by hand only), it runs the live lookup audit (tools/audit): about 600 words looked
+# up through the app's own pure-Java pipeline with Google Translate, about one request a second, stopping after
+# 5 "too many requests" blocks. Results (lookups.jsonl, report.md) are pushed to the branch audit-results.
+#   gh api -X POST repos/samaliyan/Trilingo/actions/workflows/ui-test.yml/dispatches -f ref=<branch> -f inputs[job]=audit
 on:
   workflow_dispatch:
+    inputs:
+      job:
+        description: 'What to run: ui (emulator test) or audit (live lookup audit)'
+        type: choice
+        options: [ui, audit]
+        default: ui
+      words:
+        description: 'Audit only: word list (one per line, optional de:/en:/fa: prefix)'
+        type: string
+        default: tools/audit/words.txt
   push:
     branches: [ui-test]
 
@@ -14,6 +29,7 @@ permissions:
 
 jobs:
   ui:
+    if: github.event_name == 'push' || inputs.job == 'ui'
     runs-on: ubuntu-latest
     timeout-minutes: 95
     strategy:
@@ -84,3 +100,43 @@ jobs:
           git add -A
           git commit -qm "UI test results, API ${{ matrix.api }}, run ${{ github.run_number }}"
           git push -f origin "HEAD:refs/heads/ui-results-${{ matrix.api }}"
+
+  audit:
+    if: github.event_name == 'workflow_dispatch' && inputs.job == 'audit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Unit tests of the audit (no network)
+        run: bash tools/audit/run_audit_tests.sh
+
+      - name: Look the words up (live, about one request a second per service)
+        env:
+          WORDS: ${{ inputs.words }}
+        run: |
+          W="${WORDS:-tools/audit/words.txt}"
+          [ -f "$W" ] || { echo "no word list $W"; exit 1; }
+          bash tools/audit/run_audit.sh "$RUNNER_TEMP/audit" --words "$W" --max-minutes 48
+
+      - name: Publish results to branch audit-results
+        if: always()
+        run: |
+          OUT="$RUNNER_TEMP/audit"
+          [ -f "$OUT/lookups.jsonl" ] || exit 0
+          [ -f "$OUT/report.md" ] || python3 tools/audit/report.py "$OUT/lookups.jsonl" "$OUT/status.json" > "$OUT/report.md" || true
+          if [ -f "$OUT/report.md" ]; then head -n 30 "$OUT/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+          git config user.name "ui-test"
+          git config user.email "ui-test@users.noreply.github.com"
+          git checkout --orphan audit-results
+          git rm -rq --cached . > /dev/null
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r "$OUT/." .
+          git add -A
+          git commit -qm "Lookup audit results, run ${{ github.run_number }}"
+          git push -f origin "HEAD:refs/heads/audit-results"
