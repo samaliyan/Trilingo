@@ -342,6 +342,11 @@ final class GrammarProgress {
         return bestStreak;
     }
 
+    /** True when grammar was learned on day {@code day} (a day number, see {@link #dayKey}). Read only. */
+    boolean activeOn(long day) {
+        return days.contains(day);
+    }
+
     // ------------------------------------------------------------------ the daily grammar review
 
     /** Questions of the daily review at most. */
@@ -542,6 +547,45 @@ final class GrammarProgress {
             stars += stars(l.id);
         }
         return new Certificate(level, lang, date, ls.size(), stars);
+    }
+
+    // ------------------------------------------------------------------ totals (the Progress screen)
+
+    /** The levels as the Grammar screen groups them (B2 and C1 together); one certificate each. */
+    static final String[][] LEVEL_PARTS = {{"A1"}, {"A2"}, {"B1"}, {"B2", "C1"}};
+
+    /** How far a list of lessons is: done, stars (of 3 each), mastered. */
+    static final class Totals {
+        int lessons, done, stars, maxStars, mastered;
+    }
+
+    /** Lessons done, their stars and the lessons mastered, of the lessons {@code ls}. Read only. */
+    Totals totals(List<Grammar.Lesson> ls) {
+        Totals t = new Totals();
+        for (Grammar.Lesson l : ls) {
+            t.lessons++;
+            if (done(l.id)) t.done++;
+            t.stars += stars(l.id);
+            if (mastered(l.id)) t.mastered++;
+        }
+        t.maxStars = t.lessons * 3;
+        return t;
+    }
+
+    /**
+     * The certificates earned in one language, by level ({@link #LEVEL_PARTS}) with the lessons {@code all} of
+     * that language: a level whose lessons are all done, with at least one star (a level only marked as known
+     * by "Find my level" earned none, as on the Grammar screen). Read only.
+     */
+    List<Certificate> certificates(Lang lang, List<Grammar.Lesson> all) {
+        List<Certificate> out = new ArrayList<>();
+        for (String[] part : LEVEL_PARTS) {
+            List<Grammar.Lesson> ls = new ArrayList<>();
+            for (Grammar.Lesson l : all) if (java.util.Arrays.asList(part).contains(l.level)) ls.add(l);
+            Certificate c = certificate(String.join(" / ", part), lang, ls);
+            if (c != null && c.stars > 0) out.add(c);
+        }
+        return out;
     }
 
     // ------------------------------------------------------------------ the placement test

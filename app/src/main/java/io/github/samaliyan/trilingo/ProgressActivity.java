@@ -13,14 +13,21 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import android.widget.ImageView;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.function.LongPredicate;
 
 /**
- * Progress: the streak (days in a row with some learning) and the last seven days as dots, this week's
- * numbers, and two charts of the last eight weeks — words learned, and answers given.
+ * Progress, in four parts. This week: the streak (days in a row with words or grammar, {@link Streak}) and the
+ * last seven days as dots, this week's numbers, and the mistakes to practise (words and grammar, opening My
+ * mistakes). Words: words learned and saved, words learned per level, and two charts of the last eight weeks —
+ * words learned, and answers given. Grammar: the lessons done of the learning language, stars, lessons
+ * mastered, grammar mistakes. Certificates: each level finished, with its date.
  */
 public final class ProgressActivity extends Activity {
     private Ui ui;
@@ -36,46 +43,124 @@ public final class ProgressActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         fill();
+        // the grammar lessons and word levels come with the lists: shown as soon as they are there
+        if (Lexicon.grammar() == null) Lexicon.load(this, () -> runOnUiThread(() -> {
+            if (!isDestroyed()) fill();
+        }));
     }
 
     private void fill() {
         Notebook nb = Store.notebook(this);
         Progress p = nb.progress;
+        GrammarProgress gp = Store.grammarProgress(this);
+        Lang lang = Links.learning(this);
         long now = System.currentTimeMillis();
+        int scrollY = page.scroll.getScrollY();
         LinearLayout c = page.content;
         c.removeAllViews();
 
-        // streak
+        // ---------------------------------------------------------------- this week
+        c.addView(header(getString(R.string.progress_this_week)), Page.full(ui.dp(4), ui.dp(8)));
         LinearLayout top = box();
-        int streak = p.streak(now);
+        int streak = Streak.combined(p, gp, now), best = Streak.bestCombined(p, gp, now);
         TextView big = ui.text(40, ui.accent, Ui.MEDIUM);
         big.setText(String.valueOf(streak));
         top.addView(big);
         TextView label = ui.text(16, ui.text, Ui.MEDIUM);
         label.setText(getResources().getQuantityString(R.plurals.streak_label, streak));
         top.addView(label);
-        TextView best = ui.text(13, ui.sub, Ui.REGULAR);
-        best.setText(getString(R.string.progress_best, p.bestStreak()));
-        top.addView(best, Page.full(ui.dp(2), ui.dp(12)));
-        top.addView(weekDots(p, now));
+        TextView bestT = ui.text(13, ui.sub, Ui.REGULAR);
+        bestT.setText(getString(R.string.progress_best, best) + " · " + getString(R.string.progress_streak_note));
+        top.addView(bestT, Page.full(ui.dp(2), ui.dp(12)));
+        top.addView(weekDots(Streak.either(p, gp), now));
         top.setContentDescription(getResources().getQuantityString(R.plurals.streak_days, streak, streak) + ". "
-                + getString(R.string.progress_best, p.bestStreak()));
-        c.addView(top, Page.full(ui.dp(4), ui.dp(12)));
+                + getString(R.string.progress_best, best) + ". " + getString(R.string.progress_streak_note));
+        c.addView(top, Page.full(0, ui.dp(12)));
 
-        // this week
-        LinearLayout grid = new LinearLayout(this);
-        grid.setOrientation(LinearLayout.VERTICAL);
         int acc = p.accuracy(now);
-        String[][] cells = {
+        c.addView(grid(new String[][]{
                 {String.valueOf(p.week(now, Progress.REVIEWS, 0) + p.week(now, Progress.PRACTICE, 0)), getString(R.string.progress_answers)},
                 {acc < 0 ? "–" : acc + "%", getString(R.string.progress_right)},
                 {String.valueOf(p.week(now, Progress.SAVED, 0)), getString(R.string.progress_saved)},
                 {String.valueOf(p.week(now, Progress.LEARNED, 0)), getString(R.string.progress_learned_week)},
-        };
-        TextView wh = ui.line(13, ui.accent, Ui.MEDIUM);
-        wh.setText(R.string.progress_this_week);
-        c.addView(wh, Page.full(ui.dp(8), ui.dp(8)));
-        for (int r = 0; r < 2; r++) {
+        }), Page.full());
+
+        // mistakes to practise → My mistakes
+        int wordMistakes = Store.course(this).weak(lang).size(), grammarMistakes = gp.mistakeCount();
+        c.addView(mistakesRow(wordMistakes, grammarMistakes), Page.full(0, ui.dp(4)));
+
+        // ---------------------------------------------------------------- words
+        c.addView(header(getString(R.string.progress_words)), Page.full(ui.dp(18), ui.dp(8)));
+        TextView total = ui.text(14, ui.sub, Ui.REGULAR);
+        total.setText(getString(R.string.progress_total, nb.learned(), nb.saved(null).size()));
+        total.setLineSpacing(0, 1.25f);
+        c.addView(total, Page.full(0, ui.dp(12)));
+        c.addView(byLevel(lang), Page.full(0, ui.dp(12)));
+        c.addView(chart(getString(R.string.progress_chart_learned), p.weeks(now, Progress.LEARNED, 8), now), Page.full(0, ui.dp(12)));
+        List<Integer> answers = p.weeks(now, Progress.REVIEWS, 8);
+        List<Integer> practice = p.weeks(now, Progress.PRACTICE, 8);
+        for (int i = 0; i < answers.size(); i++) answers.set(i, answers.get(i) + practice.get(i));
+        c.addView(chart(getString(R.string.progress_chart_answers), answers, now), Page.full(0, ui.dp(12)));
+        if (p.isEmpty()) {
+            TextView none = ui.text(14, ui.sub, Ui.REGULAR);
+            none.setText(R.string.progress_empty);
+            none.setLineSpacing(0, 1.25f);
+            c.addView(none, Page.full(ui.dp(4), ui.dp(12)));
+        }
+        TextView practise = ui.pill(getString(R.string.learn), true);
+        practise.setOnClickListener(v -> startActivity(new Intent(this, LearnActivity.class)));
+        c.addView(practise, Page.full(ui.dp(4), 0));
+        practise.getLayoutParams().height = ui.dp(48);
+
+        // ---------------------------------------------------------------- grammar
+        Grammar g = Lexicon.grammar();
+        List<Grammar.Lesson> lessons = g == null ? null : g.of(lang);
+        c.addView(header(getString(R.string.progress_grammar)), Page.full(ui.dp(22), ui.dp(8)));
+        if (lessons == null) {
+            TextView wait = ui.text(14, ui.sub, Ui.REGULAR);
+            wait.setText(R.string.loading);
+            c.addView(wait, Page.full(0, ui.dp(12)));
+        } else {
+            GrammarProgress.Totals t = gp.totals(lessons);
+            TextView which = ui.text(14, ui.sub, Ui.REGULAR);
+            which.setText(getString(R.string.progress_grammar_lang, lang.label));
+            c.addView(which, Page.full(0, ui.dp(8)));
+            c.addView(grid(new String[][]{
+                    {getString(R.string.progress_of, t.done, t.lessons), getString(R.string.progress_lessons_done)},
+                    {getString(R.string.progress_of, t.stars, t.maxStars), getString(R.string.progress_stars)},
+                    {String.valueOf(t.mastered), getString(R.string.progress_mastered)},
+                    {String.valueOf(grammarMistakes), getString(R.string.progress_grammar_mistakes)},
+            }), Page.full());
+        }
+
+        // ---------------------------------------------------------------- certificates
+        c.addView(header(getString(R.string.progress_certificates)), Page.full(ui.dp(12), ui.dp(8)));
+        List<GrammarProgress.Certificate> certs = lessons == null ? null : gp.certificates(lang, lessons);
+        if (certs == null || certs.isEmpty()) {
+            TextView none = ui.text(14, ui.sub, Ui.REGULAR);
+            none.setText(certs == null ? R.string.loading : R.string.progress_certificates_none);
+            none.setLineSpacing(0, 1.25f);
+            c.addView(none, Page.full(0, ui.dp(20)));
+        } else {
+            for (GrammarProgress.Certificate cert : certs) c.addView(certificateRow(cert), Page.full(0, ui.dp(10)));
+            c.addView(new View(this), Page.full(0, ui.dp(10)));
+        }
+        page.scroll.post(() -> page.scroll.scrollTo(0, scrollY));
+    }
+
+    /** A part's heading. */
+    private TextView header(String text) {
+        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        h.setText(text);
+        if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+        return h;
+    }
+
+    /** Two rows of two numbers with their labels. */
+    private View grid(String[][] cells) {
+        LinearLayout grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        for (int r = 0; r < cells.length / 2; r++) {
             LinearLayout row = new LinearLayout(this);
             for (int k = 0; k < 2; k++) {
                 String[] cell = cells[r * 2 + k];
@@ -93,31 +178,104 @@ public final class ProgressActivity extends Activity {
             }
             grid.addView(row, Page.full(0, ui.dp(10)));
         }
-        c.addView(grid, Page.full());
+        return grid;
+    }
 
-        // all time
-        TextView total = ui.text(14, ui.sub, Ui.REGULAR);
-        total.setText(getString(R.string.progress_total, nb.learned(), nb.saved(null).size()));
-        total.setLineSpacing(0, 1.25f);
-        c.addView(total, Page.full(ui.dp(2), ui.dp(16)));
+    /** "Mistakes to practise": words and grammar; opens My mistakes. */
+    private View mistakesRow(int words, int grammar) {
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
+        r.setPadding(ui.dp(16), ui.dp(12), ui.dp(12), ui.dp(12));
+        r.setMinimumHeight(ui.dp(60));
+        ImageView i = new ImageView(this);
+        i.setImageDrawable(Icons.of(Icons.Kind.PEN, ui.danger));
+        i.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        r.addView(i, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
+        t.setText(R.string.progress_mistakes);
+        texts.addView(t);
+        TextView n = ui.text(13, ui.sub, Ui.REGULAR);
+        n.setText(words + grammar == 0 ? getString(R.string.progress_mistakes_none)
+                : getString(R.string.progress_mistakes_split, words, grammar));
+        texts.addView(n);
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        tp.leftMargin = ui.dp(14);
+        r.addView(texts, tp);
+        TextView count = ui.line(20, words + grammar == 0 ? ui.sub : ui.text, Ui.MEDIUM);
+        count.setText(String.valueOf(words + grammar));
+        r.addView(count);
+        ImageView go = new ImageView(this);
+        go.setImageDrawable(Icons.of(Icons.Kind.CHEVRON, ui.sub));
+        go.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20));
+        gp.leftMargin = ui.dp(6);
+        r.addView(go, gp);
+        r.setContentDescription(getString(R.string.progress_mistakes_desc, words, grammar));
+        r.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, MistakesActivity.class))));
+        return r;
+    }
 
-        // charts
-        c.addView(chart(getString(R.string.progress_chart_learned), p.weeks(now, Progress.LEARNED, 8), now), Page.full(0, ui.dp(12)));
-        List<Integer> answers = p.weeks(now, Progress.REVIEWS, 8);
-        List<Integer> practice = p.weeks(now, Progress.PRACTICE, 8);
-        for (int i = 0; i < answers.size(); i++) answers.set(i, answers.get(i) + practice.get(i));
-        c.addView(chart(getString(R.string.progress_chart_answers), answers, now), Page.full(0, ui.dp(12)));
-
-        if (p.isEmpty()) {
-            TextView none = ui.text(14, ui.sub, Ui.REGULAR);
-            none.setText(R.string.progress_empty);
+    /** Words learned (written right at least once in Learn) per level, of the learning language. */
+    private View byLevel(Lang lang) {
+        LinearLayout b = box();
+        TextView t = ui.line(14, ui.text, Ui.MEDIUM);
+        t.setText(getString(R.string.progress_by_level, lang.label));
+        b.addView(t);
+        Map<String, Integer> by = Lexicon.levels(lang) == null ? java.util.Collections.emptyMap()
+                : Store.course(this).learnedByLevel(lang, w -> Lexicon.level(w, lang));
+        StringBuilder desc = new StringBuilder(t.getText());
+        if (by.isEmpty()) {
+            TextView none = ui.text(13, ui.sub, Ui.REGULAR);
+            none.setText(Lexicon.levels(lang) == null ? getString(R.string.loading) : getString(R.string.progress_by_level_none));
             none.setLineSpacing(0, 1.25f);
-            c.addView(none, Page.full(ui.dp(4), ui.dp(12)));
+            b.addView(none, Page.full(ui.dp(6), 0));
+            desc.append(". ").append(none.getText());
         }
-        TextView practise = ui.pill(getString(R.string.learn), true);
-        practise.setOnClickListener(v -> startActivity(new Intent(this, LearnActivity.class)));
-        c.addView(practise, Page.full(ui.dp(4), ui.dp(20)));
-        practise.getLayoutParams().height = ui.dp(48);
+        for (Map.Entry<String, Integer> e : by.entrySet()) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            TextView name = ui.line(14, ui.sub, Ui.REGULAR);
+            String level = e.getKey(), title = Levels.name(level);
+            name.setText(title.isEmpty() ? level : getString(R.string.progress_by_level_row, level, title));
+            row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            TextView n = ui.line(16, ui.text, Ui.MEDIUM);
+            n.setText(String.valueOf(e.getValue()));
+            row.addView(n);
+            b.addView(row, Page.full(ui.dp(8), 0));
+            desc.append(", ").append(name.getText()).append(": ").append(e.getValue());
+        }
+        b.setContentDescription(desc);
+        return b;
+    }
+
+    /** A level's certificate: the medal, its name, the date and stars. Nothing to open. */
+    private View certificateRow(GrammarProgress.Certificate cert) {
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setBackground(ui.outline(GrammarViews.greenSoft(ui), GrammarViews.green(ui), 18));
+        r.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
+        ImageView medal = new ImageView(this);
+        medal.setImageDrawable(GrammarBadge.of(GrammarBadge.Kind.MEDAL, GrammarViews.green(ui)));
+        medal.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        r.addView(medal, new LinearLayout.LayoutParams(ui.dp(28), ui.dp(28)));
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
+        String langName = getString(cert.lang == Lang.DE ? R.string.grammar_german : R.string.grammar_english);
+        t.setText(getString(R.string.gx_cert_title, langName, cert.level));
+        texts.addView(t);
+        TextView d = ui.text(13, ui.sub, Ui.REGULAR);
+        String date = java.text.DateFormat.getDateInstance(java.text.DateFormat.LONG).format(new Date(cert.date));
+        d.setText(getString(R.string.progress_cert_row, date, cert.stars, cert.maxStars));
+        texts.addView(d);
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        tp.leftMargin = ui.dp(14);
+        r.addView(texts, tp);
+        r.setContentDescription(t.getText() + ". " + d.getText());
+        return r;
     }
 
     private LinearLayout box() {
@@ -128,8 +286,8 @@ public final class ProgressActivity extends Activity {
         return b;
     }
 
-    /** The last seven days: a filled dot for a day with learning, the day's letter under it. */
-    private View weekDots(Progress p, long now) {
+    /** The last seven days: a filled dot for a day with words or grammar, the day's letter under it. */
+    private View weekDots(LongPredicate active, long now) {
         LinearLayout row = new LinearLayout(this);
         long today = Progress.day(now);
         SimpleDateFormat f = new SimpleDateFormat("EEEEE", Locale.ENGLISH);
@@ -139,7 +297,7 @@ public final class ProgressActivity extends Activity {
             col.setOrientation(LinearLayout.VERTICAL);
             col.setGravity(Gravity.CENTER_HORIZONTAL);
             View dot = new View(this);
-            boolean on = p.active(d);
+            boolean on = active.test(d);
             dot.setBackground(on ? ui.round(ui.accent, 12) : ui.outline(ui.bg, ui.line, 12));
             col.addView(dot, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
             TextView t = ui.line(11, i == 0 ? ui.text : ui.sub, i == 0 ? Ui.MEDIUM : Ui.REGULAR);

@@ -499,6 +499,23 @@ final class Course {
         return n >= 3 && t.recent.get(n - 1) >= 95 && t.recent.get(n - 2) >= 95 && t.recent.get(n - 3) >= 95;
     }
 
+    /** The stage from which a word counts as learned: written right at least once (as for a unit's progress). */
+    static final int LEARNED_STAGE = 3;
+
+    /**
+     * Words of {@code l} learned ({@link #LEARNED_STAGE} or further) by level, the levels in order (A1 first);
+     * {@code levelOf} gives a word's level (null: not counted). Read only.
+     */
+    Map<String, Integer> learnedByLevel(Lang l, java.util.function.Function<String, String> levelOf) {
+        Map<String, Integer> out = new java.util.TreeMap<>();
+        for (WordState s : words.values()) {
+            if (s.lang != l || s.stage < LEARNED_STAGE) continue;
+            String level = levelOf.apply(s.word);
+            if (level != null && !level.isEmpty()) out.merge(level, 1, Integer::sum);
+        }
+        return out;
+    }
+
     /** The words with mistakes, most first. */
     List<WordState> weak(Lang l) {
         List<WordState> out = new ArrayList<>();
