@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.37 — 2026-12-09
+
+- **Better answers for words**, after a check of 630 words against the real translation service:
+  - Persian lists its meanings per word kind like English (gleich: یکسان، برابر · الان، فوراً), and a Persian word that does not fit the English answer is replaced by the dictionary's (gleich is no longer حتی; sondern is بلکه).
+  - An inflected word follows the translation: gleiche → gleich (its meaning, picture and form, not the verb gleichen); schöne → schön, echte → echt, größer → groß, besten → gut.
+  - Verb forms find their verb: wartet → warten, passt → passen, hätte → haben, möchte → mögen, gewöhnt → gewöhnen, habe → haben (not "possessions"), macht → machen.
+  - For a German learner a word known in both languages is German: war is "was" (not جنگ), Bank, Tor.
+  - weiß shows wissen too; saw, said, won, felt show their verb first; articles (dem, des, den) have a real answer.
+  - A picture tagged with the opposite meaning is not shown.
+- **Dictionary**: 124 corrections (plane → هواپیما, Mutti → مامان, duck → اردک, everyday Persian first: live → زندگی کردن, choose → انتخاب کردن) and about 60 frequent words added (das, sich, gern, sogar, tschüss, hoffentlich, im, zum, him, would, could, soon…).
+- **Widget**: Settings → "A tap on the widget opens" → Trilingo opens the app itself (search, recent words, the Word card's word). The recent words show the translation in your languages, and a lookup without a translation no longer stops the widget from updating.
+
 ## 1.36 — 2026-12-09
 
 - **Learn and Grammar are one course**: Learn's path now holds the grammar lessons of your level between the word units, each where it fits. There is no separate "Grammar of your level" section any more.
