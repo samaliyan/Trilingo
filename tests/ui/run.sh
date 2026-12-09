@@ -468,36 +468,57 @@ scroll_to "Grammar reference"
 tap "Grammar reference"
 sleep 1.5
 shot 03q_grammar_screen 1
+# --- one course begin: the reference has no Continue card, no streak and no Find my level banner (they are in Learn)
+expect "reference title" "^Grammar reference$"
 expect "German grammar"
-expect "first German lesson" "^Personal pronouns, sein and haben$"
-# the Continue card: the first lesson not done; started, then closed, it says how far it got
-expect "Start" "^Start$"
-tap "Start" "^Start$"
+scroll_to "first German lesson" "^Personal pronouns, sein and haben$"
+scroll_top
+expect_not "no Continue card on the reference" "^(Start|Continue)$"
+expect_not "no streak on the reference" "^Streak: .*"
+back                     # reference → Practice
+# the grammar lessons of the level are on Learn's path: the next one is a step of today; started, then closed,
+# its row says how far it got, and tapped again it goes on at that card
+tab Learn
+wait_for "Learn: today's lesson" "^Today's lesson$" 20
+scroll_top
+expect "streak in Learn (words or grammar)" "^Streak: 1 day in a row\. .*"
+expect "today: the grammar lesson" "^Grammar: .*, to do$"
+scroll_to "Find my level in Learn" "^Find my level$" && log "ok: Find my level in Learn"
+scroll_to "grammar lesson on Learn's path" "^Grammar lesson: .*\. Not started$"
+tap "grammar lesson on Learn's path" "^Grammar lesson: .*\. Not started$"
 sleep 1.5
+expect "the lesson from Learn" "^Card 1 of \d+$"
 tap "Next" "^Next$"
 sleep 1
 tap "Close lesson"
 sleep 1.5
 shot 03q1_continue_card 1
-expect "Continue" "^Continue$"
-scroll_to "cards done" "^In progress · 1 of \d+ cards$" && log "ok: lesson in progress on the path"
-scroll_top
-tap "Continue" "^Continue$"
+expect "closed: back on Learn" "^Today's lesson$|^Grammar lesson: .*"
+scroll_to "cards done" "^Grammar lesson: .*\. In progress · 1 of \d+ cards$" && log "ok: lesson in progress on Learn's path"
+tap "lesson in progress" "^Grammar lesson: .*\. In progress · 1 of \d+ cards$"
 sleep 1.5
 expect "continued at card 2" "^Card 2 of \d+$"
 tap "Close lesson"
 sleep 1
-# 1.32: the path's circles say their state, the grammar streak, Find my level, My mistakes, the menu
+# 1.32: the reference's circles say their state; My mistakes and the menu are there too
+tab Practice
+scroll_to "Grammar reference"
+tap "Grammar reference"
+sleep 1.5
 scroll_top
 shot 03q2_path_states 1
-expect "streak (words or grammar)" "^Streak: 1 day in a row$"
-expect "Find my level on the path" "^Find my level$"
 scroll_to "a done lesson's circle" "^Lesson \d+, (done|mastered).*" && log "ok: a done lesson's circle says so"
 scroll_top                # the done lesson may sit far below the next one
 scroll_to "the next lesson's circle" "^Lesson \d+, your next lesson$" && log "ok: the next lesson's circle says so"
-scroll_top
-tap "Find my level" "^Find my level$"
+back                     # reference → Practice
+# Find my level is in Me › Level (and in Learn while little is done); its result is the learner's level
+tab Me
+tap "Level row" "^Level: .*\. Change$"
+sleep 1
+expect "level dialog: Find my level" "(?i)^find my level$"
+tap "Find my level" "(?i)^find my level$"
 sleep 1.5
+# --- one course end
 shot 03q3_placement_intro 1
 expect "placement test start" "^Start the test$"
 tap "Start the test"
@@ -515,9 +536,17 @@ done
 shot 03q5_placement_result 1
 expect "placement result" "^Your level$"
 expect "suggested level" "^Your level (A1|A2|B1|B2|C1)$"
-expect "Take the test again"
-back                     # placement result → path
+# --- one course begin
+expect "the result is the learner's level" "^Your German level is now (A1|A2|B1|B2|C1): .*"
+scroll_to "Take the test again" && log "ok: sees 'Take the test again'"
+back                     # placement result → Me
 sleep 1
+expect "Me shows the level found" "^Level: (A1|A2|B1|B2|C1) · .*\. Change$"
+tab Practice
+scroll_to "Grammar reference"
+tap "Grammar reference"
+sleep 1.5
+# --- one course end
 scroll_to "My mistakes row" "^My mistakes$"
 tap "My mistakes" "^My mistakes$"
 sleep 1.5
@@ -830,7 +859,13 @@ open_app
 back
 tab Learn
 wait_for "today's lesson" "^Today's lesson$" 20
-expect "units" "^Unit 1$"
+# --- one course begin: today's steps (new words first), and the path with word units and grammar lessons
+expect "today: new words first" "^New words: \d+ · unit 1, to do$"
+scroll_to "units" "^Unit 1$" && log "ok: sees 'units'"
+scroll_to "a grammar lesson on the path" "^Grammar lesson: .*" && log "ok: a grammar lesson on the path"
+scroll_top
+expect_not "no separate grammar section" "^Grammar of your level$"
+# --- one course end
 shot 03z15b_learn 1
 scroll_to "weak spots" "^Your weak spots$"
 shot 03z15b2_learn_weak 1
@@ -839,7 +874,7 @@ back
 tab Learn
 scroll_top               # the Learn tab keeps its place: back to the top of the plan
 wait_for "today's lesson again" "^Today's lesson$" 20
-tap "Start" "^Start$"
+tap "Start" "^(Start|Continue)$"     # Continue once a step of today is done (one course)
 wait_for "lesson exercise" "^(New word|What does it mean\?|Which (German|English) word\?|Write it in .*|Which article\?|Write the right form|Say it aloud)$" 15
 shot 03z15c_lesson 1
 if [ -n "$(nfind "Got it" "^Got it$")" ]; then
@@ -850,7 +885,7 @@ back
 wait_for "stop question" "^Stop this lesson\? Your answers so far are kept\.$" 5
 tap "Stop" "(?i)^stop$"
 wait_for "learn home again" "^Today's lesson$" 10
-expect "a word met" "^[1-9][0-9]* of [0-9]+ words of this level met$"
+scroll_to "a word met" "^[1-9][0-9]* of [0-9]+ words of this level met$" && log "ok: sees 'a word met'"   # below today's steps
 back
 open_app
 back

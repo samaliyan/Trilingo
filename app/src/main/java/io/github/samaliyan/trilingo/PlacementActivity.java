@@ -18,11 +18,12 @@ import java.util.Set;
 
 /**
  * "Find my level": about 15 grammar questions from A1 up to B2, two to four per level ({@link Placement}),
- * from different lessons of each level. The result suggests a level, can mark the lessons of the levels passed
- * as known (done, without stars) and starts the first lesson of the suggested level.
+ * from different lessons of each level. The result becomes the learner's level of that language (Learn's path
+ * follows it, {@link Profile#setLevel}), can mark the grammar lessons of the levels passed as known (done,
+ * without stars) and starts the first lesson of the level.
  */
 public final class PlacementActivity extends Activity {
-    /** The language to test ("de" or "en"); missing: the Grammar screen's language. */
+    /** The language to test ("de" or "en"); missing: the Grammar reference's language. */
     static final String EXTRA_LANG = "lang";
 
     private Ui ui;
@@ -35,6 +36,8 @@ public final class PlacementActivity extends Activity {
     private final Random random = new Random();
     /** Lessons already asked (one question per lesson while the level has others). */
     private final Set<String> asked = new HashSet<>();
+    /** The result of this test was made the learner's level (once per test). */
+    private boolean levelSet;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -113,6 +116,7 @@ public final class PlacementActivity extends Activity {
                     .allow(Exercises.Question.CHOICE, Exercises.Question.ORDER, Exercises.Question.ARTICLE);
         test = new Placement();
         asked.clear();
+        levelSet = false;
         next();
     }
 
@@ -202,7 +206,17 @@ public final class PlacementActivity extends Activity {
                 : getString(R.string.gx_placement_passed, String.join(", ", passed)));
         detail.setGravity(Gravity.CENTER);
         detail.setLineSpacing(0, 1.25f);
-        c.addView(detail, Page.full(ui.dp(12), ui.dp(20)));
+        c.addView(detail, Page.full(ui.dp(12), 0));
+        // the result is the learner's level: Learn's path (words and grammar) follows it, as when chosen in Me
+        if (!levelSet) {
+            Profile.setLevel(this, lang, level);
+            levelSet = true;
+        }
+        TextView set = ui.text(14, ui.sub, Ui.REGULAR);
+        set.setText(getString(R.string.gx_placement_level_set, lang.label, level));
+        set.setGravity(Gravity.CENTER);
+        set.setLineSpacing(0, 1.25f);
+        c.addView(set, Page.full(ui.dp(8), ui.dp(20)));
         List<Grammar.Lesson> below = Placement.below(all, passed, progress);
         if (!below.isEmpty()) {
             TextView mark = ui.pill(getResources().getQuantityString(R.plurals.gx_placement_mark, below.size(), below.size()), false);

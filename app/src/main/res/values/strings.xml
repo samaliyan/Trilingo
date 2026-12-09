@@ -572,7 +572,14 @@
     <string name="learn_today_done">Today\'s lesson · done</string>
     <string name="learn_today_title">%1$s · Unit %2$d</string>
     <string name="learn_today_done_title">Well done. Practise more?</string>
-    <string name="learn_today_plan">%1$d new words · %2$d to review · %3$d weak words</string>
+    <string name="learn_step_words">New words: %1$d · unit %2$d</string>
+    <string name="learn_step_grammar">Grammar: %1$s</string>
+    <string name="learn_step_review">Review · words: %1$d · grammar: %2$d</string>
+    <string name="learn_step_review_done">Review</string>
+    <string name="learn_step_weak">Weak spots · words: %1$d</string>
+    <string name="learn_step_weak_done">Weak spots</string>
+    <string name="learn_step_done">done</string>
+    <string name="learn_step_todo">to do</string>
     <string name="learn_start">Start</string>
     <string name="learn_more">Another lesson</string>
     <string name="learn_nothing_now">Nothing to practise right now. New words come tomorrow; reviews when they are due.</string>
@@ -580,14 +587,17 @@
     <string name="learn_level">%1$s %2$s · %3$s</string>
     <string name="learn_change_level">Change level</string>
     <string name="learn_level_progress">%1$d of %2$d words of this level met</string>
-    <string name="learn_units_done">%1$d units done before these</string>
-    <string name="learn_units_more">%1$d more units</string>
+    <string name="learn_units_done">%1$d earlier steps</string>
+    <string name="learn_units_more">%1$d more steps in this level</string>
     <string name="learn_unit">Unit %1$d</string>
     <string name="learn_unit_count">%1$d/%2$d</string>
     <string name="learn_unit_locked">Finish unit %1$d first.</string>
     <string name="learn_unit_locked_short">Not open yet</string>
-    <string name="learn_grammar">Grammar of your level</string>
-    <string name="learn_grammar_note">Next lesson · %1$s</string>
+    <string name="learn_grammar_kind">Grammar · %1$s</string>
+    <string name="learn_grammar_row">Grammar lesson: %1$s. %2$s</string>
+    <string name="learn_g_todo">Not started</string>
+    <string name="learn_g_done">Done</string>
+    <string name="learn_g_mastered">Mastered</string>
     <string name="learn_weak_spots">Your weak spots</string>
     <string name="learn_weak_words">Weak words (%1$d)</string>
     <string name="learn_weak_none">No mistakes yet. They show up here, with what went wrong.</string>
@@ -653,14 +663,6 @@
     </plurals>
     <string name="save_failed">Could not save your words: the phone\'s storage may be full. Free some space; the app will try again.</string>
     <!-- 1.27: grammar path and lessons as cards -->
-    <string name="grammar_continue">Continue</string>
-    <string name="grammar_start">Start</string>
-    <string name="grammar_review">Review</string>
-    <string name="grammar_continue_head">Continue · %1$s</string>
-    <string name="grammar_next_head">Next lesson · %1$s</string>
-    <string name="grammar_review_head">Due for review · %1$s</string>
-    <string name="grammar_all_done">All lessons done. Lessons due for review are marked on the path.</string>
-    <string name="grammar_cards_progress">%1$d / %2$d</string>
     <string name="grammar_level_done">%1$d of %2$d done</string>
     <string name="grammar_in_progress">In progress · %1$d of %2$d cards</string>
     <string name="grammar_review_due">Review due</string>
@@ -705,16 +707,10 @@
     </plurals>
     <string name="gx_node_mastered">Lesson %1$d, mastered, 3 stars</string>
     <string name="gx_node_due">Lesson %1$d, review due</string>
-    <plurals name="gx_streak_days">
-        <item quantity="one">%1$d day</item>
-        <item quantity="other">%1$d days</item>
-    </plurals>
     <plurals name="gx_streak_desc">
         <item quantity="one">Streak: %1$d day in a row</item>
         <item quantity="other">Streak: %1$d days in a row</item>
     </plurals>
-    <string name="gx_streak_best">Best: %1$d</string>
-    <string name="gx_streak_not_today">nothing practised yet today</string>
     <string name="gx_level_complete">%1$s complete</string>
     <string name="gx_certificate">Certificate</string>
     <string name="gx_certificate_desc">Certificate for %1$s</string>
@@ -794,6 +790,7 @@
     </plurals>
     <string name="gx_placement_start_at">Start at “%1$s”</string>
     <string name="gx_placement_again">Take the test again</string>
+    <string name="gx_placement_level_set">Your %1$s level is now %2$s: Learn\'s words and grammar follow it. You can change it in Me.</string>
     <!-- phase34: one My mistakes (words and grammar), one streak, the full Progress screen -->
     <string name="mx_title_n">My mistakes · %1$d</string>
     <string name="mx_words">Words</string>

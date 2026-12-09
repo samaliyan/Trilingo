@@ -12,6 +12,7 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -28,8 +29,9 @@ import java.util.Random;
 import java.util.Set;
 
 /**
- * Learn: the learning plan. The home of it shows today's lesson, the level and its units (a path of
- * eight words each), the next grammar lesson of the level, and the learner's weak spots. A lesson runs one
+ * Learn: the course. The home of it shows today's plan (new words, the next grammar lesson, reviews, weak spots,
+ * each ticked when done), the level, and its path: word units of eight words with the level's grammar lessons
+ * among them ({@link LearnPath}), and the learner's weak spots. A lesson runs one
  * exercise at a time: new words are introduced and practised; due and weak words are asked the way they
  * need (meaning, writing, article, verb form, saying); a wrong answer comes back at the end. At the end:
  * the result, the words to practise again, and what comes tomorrow. Everything is kept ({@link Course}).
@@ -65,6 +67,8 @@ public final class LearnActivity extends Activity {
     private EditText field;
     private ProgressBar bar;
 
+    /** The lesson running is the weak words' drill: done to the end, it ticks "weak spots" in today's plan. */
+    private boolean weakRun;
     /** The drill this screen was opened for ({@link #EXTRA_DRILL}), or {@link #NO_DRILL} for the plan. */
     private int drillOnly = NO_DRILL;
     /** Opened as the Learn tab: the tab bar under the plan, and Back goes to Translate. */
@@ -335,9 +339,21 @@ public final class LearnActivity extends Activity {
 
     // ------------------------------------------------------------------ the plan
 
+    /** The grammar lessons of the level, in the Grammar reference's order (the grammar of Learn's path). */
+    private List<Grammar.Lesson> grammarLessons() {
+        Grammar g = Lexicon.grammar();
+        return g == null ? new ArrayList<>() : LearnPath.lessons(g.of(lang()), level());
+    }
+
+    /**
+     * The plan: today's steps (new words, the next grammar lesson, reviews, weak spots) with Start / Continue,
+     * the level, the path of the level (word units and grammar lessons, {@link LearnPath}) around the learner's
+     * place, and the weak spots. Drawn again whenever the screen comes back (a lesson done elsewhere ticks its step).
+     */
     private void home() {
         lesson = null;
         onSummary = false;
+        weakRun = false;
         page.title.setText(R.string.learn);
         chrome();
         LinearLayout c = page.content;
@@ -347,45 +363,79 @@ public final class LearnActivity extends Activity {
         List<Course.Entry> all = entries();
         List<List<Course.Entry>> units = Course.units(all);
         Course.Track t = course.track(lang());
-
-        // today
-        List<Course.WordState> due = due(now);
+        GrammarProgress gp = Store.grammarProgress(this);
+        List<Grammar.Lesson> lessons = grammarLessons();
+        List<LearnPath.Item> path = LearnPath.of(units.size(), lessons.size());
         int cur = course.currentUnit(lang(), units);
+        int here = LearnPath.current(path, cur);
+        int gAt = LearnPath.nextGrammar(path, here, j -> gp.done(lessons.get(j).id));
+        Grammar.Lesson nextGrammar = gAt < 0 ? null : lessons.get(path.get(gAt).index);
+        long today = gp.dayKey(now);
+        Grammar.Lesson grammarDoneToday = null;
+        for (Grammar.Lesson l : lessons) {
+            GrammarProgress.State s = gp.get(l.id);
+            if (s != null && s.done && s.completed > 0 && gp.dayKey(s.completed) == today) grammarDoneToday = l;
+        }
+
+        // today: the steps, each ticked when done
+        List<Course.WordState> due = due(now);
         int newLeft = 0;
         if (!units.isEmpty()) for (Course.Entry e : units.get(cur)) if (course.state(lang(), e.word) == null) newLeft++;
         newLeft = Math.min(newLeft, Math.max(0, t.dailyNew - t.newToday));
-        int weak = Math.min(3, course.weak(lang()).size());
-        LinearLayout today = box(ui.accentSoft);
+        int grammarQuestions = GrammarReviewActivity.plan(this).size();
+        List<Course.WordState> weakList = course.weak(lang());
+        int weak = Math.min(3, weakList.size());
+        boolean reviewedToday = t.lessonsToday > 0 || gp.dailyDone(now);
+        List<LearnPath.Step> steps = LearnPath.today(newLeft, t.newToday, nextGrammar != null, grammarDoneToday != null,
+                due.size(), grammarQuestions, reviewedToday, weak, store.weakDrillDay(lang()) == today);
+        int open = LearnPath.firstOpen(steps);
+        boolean allDone = open < 0 && !steps.isEmpty();
+
+        LinearLayout box = box(ui.accentSoft);
         TextView th = ui.line(13, ui.accent, Ui.MEDIUM);
-        th.setText(t.lessonsToday > 0 ? R.string.learn_today_done : R.string.learn_today);
-        today.addView(th);
+        th.setText(allDone ? R.string.learn_today_done : R.string.learn_today);
+        box.addView(th);
         TextView tt = ui.text(22, ui.text, Ui.MEDIUM);
-        tt.setText(t.lessonsToday > 0 ? getString(R.string.learn_today_done_title) : getString(R.string.learn_today_title,
-                level(), cur + 1));
-        today.addView(tt, Page.full(ui.dp(4), 0));
-        TextView plan = ui.text(14, ui.sub, Ui.REGULAR);
-        plan.setText(getString(R.string.learn_today_plan, newLeft, Math.min(6, due.size()), weak));
-        plan.setLineSpacing(0, 1.25f);
-        today.addView(plan, Page.full(ui.dp(4), ui.dp(12)));
-        boolean any = newLeft + due.size() + weak > 0;
-        TextView start = ui.pill(getString(t.lessonsToday > 0 ? R.string.learn_more : R.string.learn_start), true);
-        start.setOnClickListener(v -> {
-            if (units.isEmpty()) return;
-            List<Course.Exercise> ex = course.lesson(lang(), units.get(cur), due, all, System.currentTimeMillis(), random);
-            if (ex.isEmpty()) {
-                Toast.makeText(this, R.string.learn_nothing_now, Toast.LENGTH_LONG).show();
-                return;
+        tt.setText(allDone ? getString(R.string.learn_today_done_title) : getString(R.string.learn_today_title, level(), cur + 1));
+        box.addView(tt, Page.full(ui.dp(4), ui.dp(8)));
+        Grammar.Lesson stepLesson = nextGrammar != null ? nextGrammar : grammarDoneToday;
+        for (int i = 0; i < steps.size(); i++) {
+            LearnPath.Step s = steps.get(i);
+            String text;
+            switch (s.kind) {
+                case LearnPath.WORDS:
+                    text = getString(R.string.learn_step_words, s.done ? t.newToday : newLeft, cur + 1);
+                    break;
+                case LearnPath.LESSON:
+                    text = getString(R.string.learn_step_grammar, stepLesson.title(store.explainLang()));
+                    break;
+                case LearnPath.REVIEW:
+                    text = s.done ? getString(R.string.learn_step_review_done)
+                            : getString(R.string.learn_step_review, Math.min(6, due.size()), grammarQuestions);
+                    break;
+                default:
+                    text = s.done ? getString(R.string.learn_step_weak_done) : getString(R.string.learn_step_weak, weak);
             }
-            run(ex, getString(R.string.learn_today));
-        });
-        start.setEnabled(any || t.lessonsToday == 0);
-        today.addView(start, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
-        int streak = Streak.combined(nb.progress, Store.grammarProgress(this), now);
+            final int k = s.kind;
+            box.addView(stepRow(text, s.done, i == open, v -> openStep(k, units, cur, due, all, nextGrammar)), Page.full(0, ui.dp(2)));
+        }
+        boolean any = newLeft + due.size() + weak > 0;
+        TextView start = ui.pill(getString(allDone ? R.string.learn_more : LearnPath.anyDone(steps) ? R.string.learn_continue
+                : R.string.learn_start), true);
+        start.setOnClickListener(v -> openStep(open < 0 ? LearnPath.WORDS : steps.get(open).kind, units, cur, due, all, nextGrammar));
+        start.setEnabled(any || open >= 0 || t.lessonsToday == 0);
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+        sp.topMargin = ui.dp(10);
+        box.addView(start, sp);
+        int streak = Streak.combined(nb.progress, gp, now);
         TextView st = ui.text(13, ui.sub, Ui.REGULAR);
         st.setText(getResources().getQuantityString(R.plurals.streak_days, streak, streak)
                 + " · " + getString(R.string.learn_new_per_day, t.dailyNew));
-        today.addView(st, Page.full(ui.dp(10), 0));
-        c.addView(today, Page.full(0, ui.dp(14)));
+        // one streak in the whole app (a day with words or grammar counts), said as on Progress
+        st.setContentDescription(getResources().getQuantityString(R.plurals.gx_streak_desc, streak, streak)
+                + ". " + getString(R.string.learn_new_per_day, t.dailyNew));
+        box.addView(st, Page.full(ui.dp(10), 0));
+        c.addView(box, Page.full(0, ui.dp(14)));
 
         // level
         int met = course.introduced(lang(), all);
@@ -408,37 +458,28 @@ public final class LearnActivity extends Activity {
         lvp.setText(getString(R.string.learn_level_progress, met, all.size()));
         c.addView(lvp, Page.full(ui.dp(2), ui.dp(14)));
 
-        // the path: units around the current one
-        int from = Math.max(0, cur - 2), to = Math.min(units.size(), cur + 4);
-        if (from > 0) c.addView(smallNote(getString(R.string.learn_units_done, from)), Page.full(0, ui.dp(8)));
-        for (int i = from; i < to; i++) c.addView(unitRow(units, i, cur, due, all), Page.full(0, ui.dp(8)));
-        if (to < units.size()) c.addView(smallNote(getString(R.string.learn_units_more, units.size() - to)), Page.full(0, ui.dp(14)));
+        // not sure of the level: Find my level (while fewer than three things are done)
+        int doneThings = 0;
+        Grammar g = Lexicon.grammar();
+        if (g != null) for (Grammar.Lesson l : g.of(lang())) if (gp.done(l.id)) doneThings++;
+        for (List<Course.Entry> u : units) if (course.unitDone(lang(), u) == u.size()) doneThings++;
+        if (doneThings < 3) c.addView(placementCard(), Page.full(0, ui.dp(14)));
 
-        // grammar of the level, and today's grammar review (2–3 questions from lessons due)
-        Grammar.Lesson g = nextGrammar();
-        int grammarReview = GrammarReviewActivity.plan(this).size();
-        if (g != null || grammarReview > 0) {
-            TextView gh = ui.line(13, ui.accent, Ui.MEDIUM);
-            gh.setText(R.string.learn_grammar);
-            c.addView(gh, Page.full(ui.dp(10), ui.dp(6)));
+        // the path of the level: word units and grammar lessons around the learner's place
+        int[] w = LearnPath.window(path.size(), here);
+        if (w[0] > 0) c.addView(smallNote(getString(R.string.learn_units_done, w[0])), Page.full(0, ui.dp(8)));
+        for (int i = w[0]; i < w[1]; i++) {
+            LearnPath.Item it = path.get(i);
+            View row = it.unit() ? unitRow(units, it.index, cur, due, all)
+                    : grammarRow(lessons.get(it.index), gp, i == gAt, i > here, now);
+            c.addView(row, Page.full(0, ui.dp(8)));
         }
-        if (grammarReview > 0) {
-            LinearLayout rv = row(Icons.Kind.CHECK, getResources().getQuantityString(R.plurals.gx_daily_questions, grammarReview, grammarReview),
-                    getString(R.string.gx_daily_review_note_short));
-            rv.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, GrammarReviewActivity.class))));
-            c.addView(rv, Page.full(0, ui.dp(10)));
-        }
-        if (g != null) {
-            LinearLayout gr = row(Icons.Kind.BOOK, g.title(store.explainLang()), getString(R.string.learn_grammar_note, g.level));
-            gr.setOnClickListener(v -> startActivity(new Intent(this, LessonActivity.class).putExtra(LessonActivity.EXTRA_ID, g.id)));
-            c.addView(gr, Page.full(0, ui.dp(10)));
-        }
+        if (w[1] < path.size()) c.addView(smallNote(getString(R.string.learn_units_more, path.size() - w[1])), Page.full(0, ui.dp(14)));
 
         // weak spots
         TextView wh = ui.line(13, ui.accent, Ui.MEDIUM);
         wh.setText(R.string.learn_weak_spots);
         c.addView(wh, Page.full(ui.dp(10), ui.dp(6)));
-        List<Course.WordState> weakList = course.weak(lang());
         StringBuilder names = new StringBuilder();
         for (int i = 0; i < Math.min(3, weakList.size()); i++) {
             Course.WordState s = weakList.get(i);
@@ -450,6 +491,185 @@ public final class LearnActivity extends Activity {
         wr.setOnClickListener(v -> startActivity(new Intent(this, MistakesActivity.class)));   // words and grammar, together
         c.addView(wr, Page.full(0, ui.dp(8)));
         // the word drills (articles, verb forms, saying) are in the Practice tab; Progress and the reminder in Me
+    }
+
+    /**
+     * Opens a step of today: the word lesson of the current unit (new words with the words due), the grammar
+     * lesson, the reviews (words due first, then today's grammar questions), or the weak words.
+     */
+    private void openStep(int kind, List<List<Course.Entry>> units, int cur, List<Course.WordState> due,
+                          List<Course.Entry> all, Grammar.Lesson grammar) {
+        if (kind == LearnPath.LESSON && grammar != null) {
+            GrammarViews.open(this, grammar);
+            return;
+        }
+        if (kind == LearnPath.REVIEW && due.isEmpty()) {
+            startActivity(new Intent(this, GrammarReviewActivity.class));
+            return;
+        }
+        if (kind == LearnPath.WEAK) {
+            drill(-1);
+            return;
+        }
+        if (units.isEmpty()) return;
+        List<Course.Exercise> ex = course.lesson(lang(), units.get(cur), due, all, System.currentTimeMillis(), random);
+        if (ex.isEmpty()) {
+            Toast.makeText(this, R.string.learn_nothing_now, Toast.LENGTH_LONG).show();
+            return;
+        }
+        run(ex, getString(R.string.learn_today));
+    }
+
+    /** One step of today: a tick (done) or an empty circle (outlined for the step Continue opens), and its text. */
+    private View stepRow(String text, boolean done, boolean next, View.OnClickListener click) {
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setMinimumHeight(ui.dp(40));
+        r.setBackground(ui.ripple(ui.round(ui.accentSoft, 12), 12));
+        r.setPadding(0, ui.dp(4), ui.dp(4), ui.dp(4));
+        TextView tick = ui.line(13, ui.onAccent, Ui.MEDIUM);
+        tick.setGravity(Gravity.CENTER);
+        tick.setText(done ? "✓" : "");
+        tick.setBackground(done ? ui.round(ui.accent, 12) : ui.outline(ui.surface, next ? ui.accent : ui.line, 12));
+        tick.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        r.addView(tick, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
+        TextView t = ui.text(15, done ? ui.sub : ui.text, next ? Ui.MEDIUM : Ui.REGULAR);
+        t.setText(text);
+        Ui.bidi(t);
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        tp.leftMargin = ui.dp(12);
+        r.addView(t, tp);
+        r.setContentDescription(text + ", " + getString(done ? R.string.learn_step_done : R.string.learn_step_todo));
+        r.setClickable(true);
+        r.setFocusable(true);
+        r.setOnClickListener(Ui.once(click));
+        return r;
+    }
+
+    /** "Not sure of your level? Find my level" (while fewer than three things are done in this language). */
+    private View placementCard() {
+        LinearLayout c = new LinearLayout(this);
+        c.setGravity(Gravity.CENTER_VERTICAL);
+        c.setBackground(ui.ripple(ui.outline(ui.accentSoft, ui.accent, 16), 16));
+        c.setPadding(ui.dp(14), ui.dp(12), ui.dp(12), ui.dp(12));
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView t = ui.text(15, ui.text, Ui.MEDIUM);
+        t.setText(R.string.gx_find_level_title);
+        texts.addView(t, Page.full());
+        TextView n = ui.text(13, ui.sub, Ui.REGULAR);
+        n.setText(R.string.gx_find_level_note);
+        n.setLineSpacing(0, 1.2f);
+        texts.addView(n, Page.full(ui.dp(2), 0));
+        c.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView go = ui.pill(getString(R.string.gx_find_level), true);
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+        gp.leftMargin = ui.dp(10);
+        c.addView(go, gp);
+        View.OnClickListener open = Ui.once(v -> Profile.findLevel(this));
+        go.setOnClickListener(open);
+        c.setOnClickListener(open);
+        return c;
+    }
+
+    /**
+     * A grammar lesson on the path: a book in a circle that shows its state (grey: not started, outlined: the
+     * next one, light green with a tick: done, green: mastered, orange with a clock: review due), "Grammar · A1",
+     * its title in the explanation language, its state in words and its stars. Opens the lesson (or its review).
+     */
+    private View grammarRow(Grammar.Lesson l, GrammarProgress p, boolean next, boolean ahead, long now) {
+        GrammarProgress.State s = p.get(l.id);
+        boolean done = p.done(l.id), due = p.due(l.id, now), mastered = p.mastered(l.id);
+        boolean going = s != null && s.inProgress();
+        int stars = mastered ? 3 : p.stars(l.id);
+        int green = GrammarViews.green(ui), orange = GrammarViews.orange(ui), white = ui.dark ? ui.bg : 0xFFFFFFFF;
+        Lang explain = store.explainLang();
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.setBackground(ui.ripple(next ? ui.outline(ui.surface, ui.accent, 18) : ui.round(ui.surface, 18), 18));
+        r.setPadding(ui.dp(14), ui.dp(12), ui.dp(16), ui.dp(12));
+        r.setAlpha(ahead && !done && !going ? 0.55f : 1f);
+
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        int iconColor;
+        if (due) {
+            d.setColor(GrammarViews.orangeSoft(ui));
+            d.setStroke(ui.dp(2), orange);
+            iconColor = orange;
+        } else if (mastered) {
+            d.setColor(green);
+            iconColor = white;
+        } else if (done) {
+            d.setColor(ui.dark ? 0xFF1F4D33 : 0xFFBBF7D0);
+            d.setStroke(ui.dp(2), green);
+            iconColor = ui.dark ? 0xFFBBF7D0 : 0xFF166534;
+        } else {
+            d.setColor(ui.surface);
+            d.setStroke(ui.dp(2), next || going ? ui.accent : ui.line);
+            iconColor = next || going ? ui.accent : ui.sub;
+        }
+        FrameLayout node = new FrameLayout(this);
+        FrameLayout circle = new FrameLayout(this);
+        circle.setBackground(d);
+        ImageView book = new ImageView(this);
+        book.setImageDrawable(Icons.of(Icons.Kind.BOOK, iconColor));
+        circle.addView(book, new FrameLayout.LayoutParams(ui.dp(20), ui.dp(20), Gravity.CENTER));
+        node.addView(circle, new FrameLayout.LayoutParams(ui.dp(40), ui.dp(40), Gravity.CENTER));
+        if (done || due) {
+            ImageView badge = new ImageView(this);
+            badge.setImageDrawable(GrammarBadge.badge(due ? GrammarBadge.Kind.CLOCK : GrammarBadge.Kind.TICK, white,
+                    due ? orange : green, ui.bg));
+            node.addView(badge, new FrameLayout.LayoutParams(ui.dp(17), ui.dp(17), Gravity.BOTTOM | Gravity.END));
+        }
+        node.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
+        r.addView(node, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+
+        String state, stateDesc;
+        int stateColor = ui.sub;
+        if (due) {
+            state = stateDesc = getString(R.string.grammar_review_due);
+            stateColor = GrammarViews.orangeText(ui);
+        } else if (mastered) {
+            state = getString(R.string.learn_g_mastered);
+            stateDesc = state + ", " + getString(R.string.grammar_stars_desc, 3);
+            stateColor = green;
+        } else if (done) {
+            state = getString(R.string.learn_g_done);
+            stateDesc = stars > 0 ? state + ", " + getString(R.string.grammar_stars_desc, stars) : state;
+            stateColor = green;
+        } else if (going) {
+            state = stateDesc = getString(R.string.grammar_in_progress, s.pos, s.cards);
+        } else {
+            state = stateDesc = getString(R.string.learn_g_todo);
+        }
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView kind = ui.line(12, ui.accent, Ui.MEDIUM);
+        kind.setText(getString(R.string.learn_grammar_kind, l.level));
+        texts.addView(kind);
+        TextView title = ui.text(16, ui.text, Ui.MEDIUM);
+        GrammarViews.show(title, l.title(explain), explain);
+        title.setLineSpacing(0, 1.2f);
+        texts.addView(title, Page.full(ui.dp(2), 0));
+        TextView n = ui.line(13, stateColor, Ui.REGULAR);
+        n.setText(state);
+        texts.addView(n, Page.full(ui.dp(2), 0));
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        tp.leftMargin = ui.dp(10);
+        r.addView(texts, tp);
+        if (done && stars > 0) {
+            TextView sv = ui.line(13, green, Ui.MEDIUM);
+            sv.setText(LessonCards.starText(stars));
+            sv.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            r.addView(sv);
+        }
+        r.setContentDescription(getString(R.string.learn_grammar_row, l.title(explain), stateDesc));
+        r.setOnClickListener(Ui.once(v -> {
+            if (due) GrammarViews.openReview(this, l);
+            else GrammarViews.open(this, l);
+        }));
+        return r;
     }
 
     private TextView smallNote(String s) {
@@ -582,16 +802,8 @@ public final class LearnActivity extends Activity {
             return false;
         }
         run(ex, skill < 0 ? getString(R.string.learn_weak_words, course.weak(lang()).size()) : getString(R.string.learn_title_drill));
+        weakRun = skill < 0;
         return true;
-    }
-
-    private Grammar.Lesson nextGrammar() {
-        Grammar g = Lexicon.grammar();
-        if (g == null) return null;
-        Set<String> read = store.readLessons();
-        GrammarProgress done = Store.grammarProgress(this);
-        for (Grammar.Lesson l : g.of(lang())) if (l.level.equals(level()) && !read.contains(l.id) && !done.done(l.id)) return l;
-        return null;
     }
 
     private String skillName(int skill) {
@@ -616,6 +828,7 @@ public final class LearnActivity extends Activity {
         newWords.clear();
         troubles.clear();
         lessonTitle = title;
+        weakRun = false;
         page.title.setText(title);
         show();
         chrome();
@@ -906,6 +1119,8 @@ public final class LearnActivity extends Activity {
         long now = System.currentTimeMillis();
         int percent = answeredCount == 0 ? 100 : Math.round(100f * right / answeredCount);
         boolean easy = completed && answeredCount > 0 && course.finished(lang(), percent, now);
+        if (completed && weakRun) store.setWeakDrillDay(lang(), Store.grammarProgress(this).dayKey(now));
+        weakRun = false;
         course.save();
         lesson = null;
         onSummary = true;
@@ -946,9 +1161,7 @@ public final class LearnActivity extends Activity {
                 String next = new String[]{"A1", "A2", "B1", "B2", "C1"}[i + 1];
                 TextView up = ui.pill(getString(R.string.learn_move_up, next), false);
                 up.setOnClickListener(v -> {
-                    t.level = next;
-                    store.setMyLevel(lang(), next);
-                    course.save();
+                    Profile.setLevel(this, lang(), next);
                     home();
                 });
                 c.addView(up, Page.full(0, ui.dp(10)));

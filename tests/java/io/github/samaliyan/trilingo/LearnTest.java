@@ -44,6 +44,7 @@ public final class LearnTest {
         levels();
         notebook();
         exercises();
+        learnPath();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -699,6 +700,82 @@ public final class LearnTest {
         Exercises tapOnly = new Exercises(g, nouns, deL, de, new Random(5)).allow(Exercises.Question.ORDER, Exercises.Question.ARTICLE);
         for (Grammar.Lesson l : g.all()) for (Exercises.Question q : tapOnly.practice(l, 5))
             ok(!q.typed() && !q.audio(), l.id + ": only the allowed kinds");
+    }
+
+    /** Learn's one path: word units and grammar lessons interleaved, the plan for today, one level. */
+    static void learnPath() throws IOException {
+        // the rule: grammar lesson j before word unit floor(j·U/G)
+        eq("[G0, U0, U1, U2, G1, U3, U4, U5, G2, U6, U7, U8]", LearnPath.of(9, 3).toString(), "3 lessons in 9 units");
+        eq("[G0, U0, G1, U1, G2, U2, G3, U3]", LearnPath.of(4, 4).toString(), "as many lessons as units");
+        eq("[G0, G1, U0, G2, G3, U1]", LearnPath.of(2, 4).toString(), "more lessons than units: two in a row");
+        eq("[U0, U1]", LearnPath.of(2, 0).toString(), "no grammar: the units alone");
+        eq("[G0, G1]", LearnPath.of(0, 2).toString(), "no units: the grammar alone");
+        eq("[]", LearnPath.of(0, 0).toString(), "nothing");
+        for (int u = 0; u <= 40; u += 7) for (int g = 0; g <= 25; g += 3) {
+            List<LearnPath.Item> p = LearnPath.of(u, g);
+            eq(u + g, p.size(), "every item once (" + u + "/" + g + ")");
+            int lastU = -1, lastG = -1;
+            boolean ordered = true;
+            for (LearnPath.Item it : p) {
+                if (it.unit()) {
+                    ordered &= it.index == lastU + 1;
+                    lastU = it.index;
+                } else {
+                    ordered &= it.index == lastG + 1;
+                    lastG = it.index;
+                }
+            }
+            ok(ordered, "units and lessons each keep their order (" + u + "/" + g + ")");
+            eq(p, LearnPath.of(u, g), "the same path every time");
+            if (u > 0 && g > 0) ok(p.get(p.size() - 1).unit(), "the last unit closes the level (" + u + "/" + g + ")");
+        }
+        List<LearnPath.Item> p = LearnPath.of(9, 3);
+        eq(5, LearnPath.position(p, LearnPath.UNIT, 3), "unit 4 is the sixth step");
+        eq(4, LearnPath.position(p, LearnPath.GRAMMAR, 1), "lesson 2 is the fifth step");
+        eq(5, LearnPath.current(p, 3), "the place of the current unit");
+        eq(1, LearnPath.current(LearnPath.of(0, 2), 0), "no units: the end of the path");
+        // the next grammar lesson: the first not done at or before the place
+        eq(0, LearnPath.nextGrammar(p, 5, i -> false), "nothing done: the level's first lesson");
+        eq(4, LearnPath.nextGrammar(p, 5, i -> i == 0), "first done: the second");
+        eq(-1, LearnPath.nextGrammar(p, 3, i -> i == 0), "the second lies ahead of the place: none yet");
+        eq(-1, LearnPath.nextGrammar(p, 11, i -> true), "all done");
+        eq("[0, 5]", Arrays.toString(LearnPath.window(12, 0)), "the start: the first five");
+        eq("[3, 10]", Arrays.toString(LearnPath.window(12, 5)), "two before, four after");
+        eq("[8, 12]", Arrays.toString(LearnPath.window(12, 10)), "the end");
+        // with the real lessons: each level of each language has lessons, in the reference's order
+        File[] files = new File(A + "grammar").listFiles((d, n) -> n.endsWith(".txt"));
+        Arrays.sort(files);
+        List<Grammar.Lesson> all = new ArrayList<>();
+        for (int i = 0; i < files.length; i++) all.addAll(Grammar.parse(new FileInputStream(files[i]), i * 1000));
+        Grammar g = new Grammar(all);
+        for (Lang l : new Lang[]{Lang.DE, Lang.EN}) for (String level : Grammar.LEVELS) {
+            List<Grammar.Lesson> ls = LearnPath.lessons(g.of(l), level);
+            ok(!ls.isEmpty(), l + " " + level + " has grammar lessons");
+            for (Grammar.Lesson x : ls) eq(level, x.level, "only lessons of the level");
+            List<Grammar.Lesson> ref = new ArrayList<>();
+            for (Grammar.Lesson x : g.of(l)) if (x.level.equals(level)) ref.add(x);
+            eq(ref, ls, "the reference's order (" + l + " " + level + ")");
+        }
+        eq("Personal pronouns, sein and haben", LearnPath.lessons(g.of(Lang.DE), "A1").get(0).title(Lang.EN),
+                "the German A1 path opens with the first lesson");
+
+        // today: new words, the grammar lesson, reviews, weak spots
+        eq("[W, L, R, K]", LearnPath.today(5, 0, true, false, 4, 2, false, 3, false).toString(), "a new day: four steps");
+        eq("[W✓, L, R, K]", LearnPath.today(0, 5, true, false, 4, 2, true, 3, false).toString(), "today's words met");
+        eq(1, LearnPath.firstOpen(LearnPath.today(0, 5, true, false, 4, 2, true, 3, false)), "Continue: the grammar lesson");
+        eq("[W✓, L✓, R✓, K✓]", LearnPath.today(0, 5, false, true, 0, 0, true, 2, true).toString(), "all done");
+        eq(-1, LearnPath.firstOpen(LearnPath.today(0, 5, false, true, 0, 0, true, 2, true)), "nothing left");
+        eq("[R]", LearnPath.today(0, 0, false, false, 0, 3, false, 0, false).toString(), "only grammar questions due");
+        eq("[]", LearnPath.today(0, 0, false, false, 0, 0, false, 0, false).toString(), "nothing at all");
+        ok(!LearnPath.anyDone(LearnPath.today(5, 0, true, false, 4, 2, false, 3, false)), "nothing done yet: Start");
+        ok(LearnPath.anyDone(LearnPath.today(0, 5, true, false, 4, 2, true, 3, false)), "something done: Continue");
+
+        // one level: the learner's level; once, a plan already started keeps the level it shows
+        eq("B1", LearnPath.oneLevel("A1", false, "B1", false), "a new plan takes the learner's level");
+        eq("B2", LearnPath.oneLevel("B2", true, "A2", false), "a plan already started keeps its level (once)");
+        eq("A2", LearnPath.oneLevel("B2", true, "A2", true), "then the learner's level leads");
+        eq("A2", LearnPath.oneLevel("X", true, "A2", false), "a broken track level is not taken");
+        eq("B1", LearnPath.oneLevel("B1", true, "Z9", true), "a broken learner's level: the track's");
     }
 
     static void check(Exercises.Question q, String where) {

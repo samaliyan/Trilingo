@@ -23,8 +23,10 @@ import java.util.Arrays;
 import java.util.List;
 
 /**
- * Grammar: every English and German lesson by level, and a search that finds lessons by topic
- * (in Persian, English or German) or by a word ("fernsehen" → separable verbs).
+ * The Grammar reference: every English and German lesson by level with its state, and a search that finds lessons
+ * by topic (in Persian, English or German) or by a word ("fernsehen" → separable verbs). The menu has Find my
+ * level, My mistakes and today's grammar review. The course itself (the lessons of the learner's level among the
+ * words, the plan for today) is Learn's path ({@link LearnActivity}).
  */
 public final class GrammarActivity extends Activity {
     /** Optional text to search for when the screen opens. */
@@ -57,7 +59,7 @@ public final class GrammarActivity extends Activity {
         back.setOnClickListener(v -> finish());
         bar.addView(back, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         TextView title = ui.line(22, ui.text, Ui.MEDIUM);
-        title.setText(R.string.grammar);
+        title.setText(R.string.hub_reference);
         title.setPadding(ui.dp(4), 0, 0, 0);
         bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         bar.addView(GrammarViews.explainButton(this, ui, store, this::render));
@@ -197,20 +199,16 @@ public final class GrammarActivity extends Activity {
     private static final String[][] PARTS = {{"A1"}, {"A2"}, {"B1"}, {"B2", "C1"}};
 
     /**
-     * The lessons as a path: the lesson to continue on top, a suggestion from "Check a sentence", the exercises,
-     * then each level with how much is done and its lessons in order (done, the current one, the rest).
+     * All lessons of the language: a suggestion from "Check a sentence", today's grammar review, the exercises,
+     * My mistakes, then each level with how much is done and its lessons in order with their states (done with
+     * stars, mastered, review due, the next one outlined, the rest).
      */
     private void path(Grammar g, Lang explain) {
         GrammarProgress p = Store.grammarProgress(this);
         long now = System.currentTimeMillis();
         List<Grammar.Lesson> all = g.of(store.grammarLang());
+        // the lesson to go on with is outlined on the path; the plan for today (and the streak) is in Learn
         String current = p.continueId(all);
-        list.addView(streakRow(p, now), Page.full(ui.dp(6), 0));
-        View cont = continueCard(g, p, current, all, explain, now);
-        if (cont != null) list.addView(cont, Page.full(ui.dp(10), 0));
-        int doneAll = 0;
-        for (Grammar.Lesson l : all) if (p.done(l.id)) doneAll++;
-        if (doneAll < 3) list.addView(placementCard(), Page.full(ui.dp(10), 0));
         View sug = suggestionCard(g, p, explain, now);
         if (sug != null) list.addView(sug, Page.full(ui.dp(10), 0));
         List<Grammar.Lesson> both = new ArrayList<>(g.of(Lang.DE));
@@ -248,63 +246,6 @@ public final class GrammarActivity extends Activity {
                 }).show();
     }
 
-    /** The grammar streak: a flame and "3 days" (grey while today has no grammar yet), and the best. */
-    private View streakRow(GrammarProgress p, long now) {
-        // one streak in the whole app: a day with words or grammar counts
-        Progress words = Store.notebook(this).progress;
-        int n = Streak.combined(words, p, now);
-        boolean today = Streak.activeToday(words, p, now);
-        int bestAll = Streak.bestCombined(words, p, now);
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(ui.dp(4), ui.dp(2), ui.dp(4), ui.dp(2));
-        ImageView flame = new ImageView(this);
-        flame.setImageDrawable(GrammarBadge.of(GrammarBadge.Kind.FLAME, today ? GrammarViews.orange(ui) : ui.sub));
-        flame.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        row.addView(flame, new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20)));
-        TextView t = ui.line(14, today ? ui.text : ui.sub, Ui.MEDIUM);
-        t.setText(getResources().getQuantityString(R.plurals.gx_streak_days, n, n));
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        tp.leftMargin = ui.dp(8);
-        row.addView(t, tp);
-        if (bestAll > n) {
-            TextView best = ui.line(12, ui.sub, Ui.REGULAR);
-            best.setText(getString(R.string.gx_streak_best, bestAll));
-            row.addView(best);
-        }
-        row.setContentDescription(getResources().getQuantityString(R.plurals.gx_streak_desc, n, n)
-                + (today ? "" : ", " + getString(R.string.gx_streak_not_today)));
-        row.setFocusable(true);
-        return row;
-    }
-
-    /** "Not sure where to start? Find my level" (while fewer than three lessons are done). */
-    private View placementCard() {
-        LinearLayout c = new LinearLayout(this);
-        c.setGravity(Gravity.CENTER_VERTICAL);
-        c.setBackground(ui.ripple(ui.outline(ui.accentSoft, ui.accent, 16), 16));
-        c.setPadding(ui.dp(14), ui.dp(12), ui.dp(12), ui.dp(12));
-        LinearLayout texts = new LinearLayout(this);
-        texts.setOrientation(LinearLayout.VERTICAL);
-        TextView t = ui.text(15, ui.text, Ui.MEDIUM);
-        t.setText(R.string.gx_find_level_title);
-        texts.addView(t, Page.full());
-        TextView n = ui.text(13, ui.sub, Ui.REGULAR);
-        n.setText(R.string.gx_find_level_note);
-        n.setLineSpacing(0, 1.2f);
-        texts.addView(n, Page.full(ui.dp(2), 0));
-        c.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView go = ui.pill(getString(R.string.gx_find_level), true);
-        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
-        gp.leftMargin = ui.dp(10);
-        c.addView(go, gp);
-        View.OnClickListener open = Ui.once(v -> startActivity(new android.content.Intent(this, PlacementActivity.class)
-                .putExtra(PlacementActivity.EXTRA_LANG, store.grammarLang().code)));
-        go.setOnClickListener(open);
-        c.setOnClickListener(open);
-        return c;
-    }
-
     /** A row with an icon, a title and a note (My mistakes, today's grammar review). */
     private View smallRow(android.graphics.drawable.Drawable icon, String title, String note, View.OnClickListener click) {
         LinearLayout r = new LinearLayout(this);
@@ -331,81 +272,6 @@ public final class GrammarActivity extends Activity {
         r.setFocusable(true);
         r.setOnClickListener(Ui.once(click));
         return r;
-    }
-
-    /** The lesson to go on with: title, its first example, how far, and Continue (or Start / Review). */
-    private View continueCard(Grammar g, GrammarProgress p, String id, List<Grammar.Lesson> all, Lang explain, long now) {
-        Grammar.Lesson l = id == null ? null : g.get(id);
-        boolean reviewing = false;
-        if (l == null) {                                       // all done: the first one due for review
-            for (Grammar.Lesson x : all) if (p.due(x.id, now)) {
-                l = x;
-                reviewing = true;
-                break;
-            }
-        }
-        if (l == null) {
-            TextView t = ui.text(14, ui.sub, Ui.REGULAR);
-            t.setText(R.string.grammar_all_done);
-            t.setPadding(ui.dp(6), ui.dp(6), ui.dp(6), 0);
-            return t;
-        }
-        final Grammar.Lesson lesson = l;
-        final boolean rev = reviewing;
-        GrammarProgress.State s = p.get(l.id);
-        boolean going = s != null && s.inProgress();
-        int white = ui.onAccent;
-        LinearLayout c = new LinearLayout(this);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setBackground(ui.ripple(ui.round(ui.accent, 20), 20));
-        c.setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(18));
-        TextView head = ui.line(12, white, Ui.MEDIUM);
-        head.setText(getString(rev ? R.string.grammar_review_head : going ? R.string.grammar_continue_head : R.string.grammar_next_head, l.level));
-        head.setAllCaps(true);
-        head.setLetterSpacing(0.08f);
-        head.setAlpha(0.85f);
-        c.addView(head);
-        TextView title = ui.text(19, white, Ui.MEDIUM);
-        GrammarViews.show(title, l.title(explain), explain);
-        title.setLineSpacing(0, 1.3f);
-        c.addView(title, Page.full(ui.dp(8), 0));
-        if (!l.examples.isEmpty()) {
-            TextView ex = ui.text(15, white, Ui.MEDIUM);
-            ex.setText(GrammarViews.highlight(ui, l.examples.get(0)[0], Grammar.highlights(l, 0), true));
-            ex.setLineSpacing(0, 1.3f);
-            GrammarViews.direction(ex, l.lang);
-            c.addView(ex, Page.full(ui.dp(8), 0));
-        }
-        if (going) {
-            LinearLayout row = new LinearLayout(this);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.addView(bar(s.pos, s.cards, (white & 0x00FFFFFF) | 0x4D000000, white),
-                    new LinearLayout.LayoutParams(0, ui.dp(6), 1));
-            TextView n = ui.line(12, white, Ui.MEDIUM);
-            n.setText(getString(R.string.grammar_cards_progress, s.pos, s.cards));
-            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            np.leftMargin = ui.dp(12);
-            row.addView(n, np);
-            c.addView(row, Page.full(ui.dp(12), 0));
-        }
-        TextView go = ui.text(15, ui.accent, Ui.MEDIUM);
-        go.setText(rev ? R.string.grammar_review : going ? R.string.grammar_continue : R.string.grammar_start);
-        go.setGravity(Gravity.CENTER);
-        go.setMinHeight(ui.dp(44));
-        go.setPadding(ui.dp(22), 0, ui.dp(22), 0);
-        go.setBackground(ui.ripple(ui.round(ui.dark ? ui.surface : 0xFFFFFFFF, 22), 22));
-        go.setClickable(true);
-        go.setFocusable(true);
-        View.OnClickListener open = Ui.once(v -> {
-            if (rev) GrammarViews.openReview(this, lesson);
-            else GrammarViews.open(this, lesson);
-        });
-        go.setOnClickListener(open);
-        c.setOnClickListener(open);
-        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        gp.topMargin = ui.dp(14);
-        c.addView(go, gp);
-        return c;
     }
 
     /** A thin rounded progress bar: {@code done} of {@code of} filled. */

@@ -1402,7 +1402,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         Sheet sheet = new Sheet(this, ui, getString(R.string.grammar_for_word), Text.clean(l.query));
         Lang explain = store.explainLang();
         for (Grammar.Lesson x : lessons)
-            sheet.body.addView(GrammarViews.row(this, ui, x, explain, true, v -> GrammarViews.open(this, x)));
+            sheet.body.addView(GrammarViews.row(this, ui, x, explain, true, v -> startActivity(new Intent(this, LessonActivity.class)
+                    // no path behind the word's lesson: its "Back to path" opens the Grammar reference
+                    .putExtra(LessonActivity.EXTRA_ID, x.id).putExtra(LessonActivity.EXTRA_TO_REFERENCE, true))));
         TextView all = ui.pill(getString(R.string.grammar_all), false);
         all.setOnClickListener(v -> {
             sheet.dialog.dismiss();

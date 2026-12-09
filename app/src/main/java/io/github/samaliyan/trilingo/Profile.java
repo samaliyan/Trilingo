@@ -5,8 +5,6 @@ import android.app.AlertDialog;
 import android.app.TimePickerDialog;
 import android.content.Context;
 
-import java.util.ArrayList;
-
 /**
  * The learning profile and its choices, shared by Me, Learn and the introduction: the language being learned,
  * the language of the explanations, the level, the new words a day and the daily reminder.
@@ -20,12 +18,36 @@ final class Profile {
     /** Request code of the notification permission asked for by the reminder (the screen says when it is refused). */
     static final int NOTIFICATIONS = 7;
 
-    /** The level of the plan in {@code l}: until the plan has started, the level chosen elsewhere ("My level"). */
+    /**
+     * The learner's level in {@code l}: one level for Learn's path (its words and its grammar), Find my level and
+     * Words from a text ({@link Store#myLevel}). Learn's track follows it. The first time (after the update that
+     * joined the two), a plan already started keeps the level it shows, and that becomes the learner's level.
+     */
     static String level(Context c, Lang l) {
+        Store store = new Store(c);
         Course course = Store.course(c);
         Course.Track t = course.track(l);
-        if (t.day < 0 && course.introduced(l, new ArrayList<>()) == 0) t.level = new Store(c).myLevel(l);
-        return t.level;
+        boolean joined = store.levelJoined(l);
+        String level = LearnPath.oneLevel(t.level, t.day >= 0, store.myLevel(l), joined);
+        if (!joined) {
+            if (!level.equals(store.myLevel(l))) store.setMyLevel(l, level);
+            store.setLevelJoined(l);
+        }
+        if (!level.equals(t.level)) {
+            t.level = level;
+            course.save();
+        }
+        return level;
+    }
+
+    /** Sets the learner's level in {@code l} (Me, Learn, Find my level, Words from a text): Learn's path follows. */
+    static void setLevel(Context c, Lang l, String level) {
+        Store store = new Store(c);
+        Course course = Store.course(c);
+        course.track(l).level = level;
+        store.setMyLevel(l, level);
+        store.setLevelJoined(l);
+        course.save();
     }
 
     /** "German" / "English" chooser for the language being learned. */
@@ -60,18 +82,23 @@ final class Profile {
 
     /** The level of the plan for the language being learned (as Learn's "Change level"). */
     static void chooseLevel(Activity a, Ui ui, Runnable done) {
-        Store store = new Store(a);
-        Course course = Store.course(a);
-        Lang l = store.learning();
+        Lang l = new Store(a).learning();
         String[] names = new String[LEVELS.length];
         for (int i = 0; i < LEVELS.length; i++) names[i] = LEVELS[i] + " · " + Levels.name(LEVELS[i]);
         new AlertDialog.Builder(a, ui.dialogTheme()).setTitle(R.string.learn_change_level)
                 .setItems(names, (d, w) -> {
-                    course.track(l).level = LEVELS[w];
-                    store.setMyLevel(l, LEVELS[w]);
-                    course.save();
+                    setLevel(a, l, LEVELS[w]);
                     done.run();
-                }).show();
+                })
+                // not sure: a short test sets it (and can mark the grammar lessons below it as known)
+                .setNeutralButton(R.string.gx_find_level, (d, w) -> findLevel(a))
+                .show();
+    }
+
+    /** Opens "Find my level" for the language being learned. */
+    static void findLevel(Activity a) {
+        a.startActivity(new android.content.Intent(a, PlacementActivity.class)
+                .putExtra(PlacementActivity.EXTRA_LANG, new Store(a).learning().code));
     }
 
     /** New words a day in the plan (Learn also adjusts it a little to how the lessons go). */

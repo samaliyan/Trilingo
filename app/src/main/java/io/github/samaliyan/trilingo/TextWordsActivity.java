@@ -205,7 +205,7 @@ public final class TextWordsActivity extends Activity {
             t.setSelected(on);
             t.setContentDescription(getString(R.string.my_level_desc, lv, Levels.name(lv)));
             t.setOnClickListener(v -> {
-                store.setMyLevel(lang, lv);
+                Profile.setLevel(this, lang, lv);       // the one level: Learn follows it
                 analyse(false);
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);

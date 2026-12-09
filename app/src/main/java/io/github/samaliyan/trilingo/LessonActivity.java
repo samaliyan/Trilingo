@@ -34,6 +34,11 @@ import java.util.Set;
  */
 public final class LessonActivity extends Activity {
     static final String EXTRA_ID = "id", EXTRA_WHOLE = "whole", EXTRA_REVIEW = "review";
+    /**
+     * Opened where no path is behind it (a word's grammar on Translate): "Back to path" opens the Grammar
+     * reference. Otherwise it simply goes back to the screen that opened the lesson (Learn's path, the reference).
+     */
+    static final String EXTRA_TO_REFERENCE = "toReference";
 
     private Ui ui;
     private Store store;
@@ -394,7 +399,9 @@ public final class LessonActivity extends Activity {
             if (nx != null) {
                 TextView n = button(getString(R.string.lesson_next_lesson), true);
                 n.setOnClickListener(Ui.once(v -> {
-                    GrammarViews.open(this, nx);
+                    // the next lesson goes back to the same screen as this one
+                    startActivity(new Intent(this, LessonActivity.class).putExtra(EXTRA_ID, nx.id)
+                            .putExtra(EXTRA_TO_REFERENCE, getIntent().getBooleanExtra(EXTRA_TO_REFERENCE, false)));
                     finish();
                 }));
                 LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(0, ui.dp(52), 1);
@@ -426,8 +433,10 @@ public final class LessonActivity extends Activity {
         return b;
     }
 
+    /** Back to the path the lesson was opened from (Learn's or the Grammar reference's); see {@link #EXTRA_TO_REFERENCE}. */
     private void backToPath() {
-        startActivity(new Intent(this, GrammarActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        if (getIntent().getBooleanExtra(EXTRA_TO_REFERENCE, false))
+            startActivity(new Intent(this, GrammarActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
         finish();
     }
 

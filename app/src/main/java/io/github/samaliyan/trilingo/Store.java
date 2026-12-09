@@ -320,6 +320,27 @@ final class Store {
         p.edit().putString(K_MY_LEVEL + l.code, level).apply();
     }
 
+    /**
+     * The learner's level and Learn's level were joined into one ({@link Profile#level}); before that, a plan
+     * already started kept its own level. Kept on this phone only (a backup has both levels as they were).
+     */
+    boolean levelJoined(Lang l) {
+        return p.getBoolean("levelJoined" + l.code, false);
+    }
+
+    void setLevelJoined(Lang l) {
+        p.edit().putBoolean("levelJoined" + l.code, true).apply();
+    }
+
+    /** The day (GrammarProgress day number) the weak words of {@code l} were last drilled to the end, or -1. */
+    long weakDrillDay(Lang l) {
+        return p.getLong("weakDrillDay" + l.code, -1);
+    }
+
+    void setWeakDrillDay(Lang l, long day) {
+        p.edit().putLong("weakDrillDay" + l.code, day).apply();
+    }
+
     /** Language of the listening practice. */
     Lang dictationLang() {
         return Lang.EN.code.equals(p.getString(K_DICTATION, "de")) ? Lang.EN : Lang.DE;
