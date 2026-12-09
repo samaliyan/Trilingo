@@ -36,6 +36,7 @@ public final class CheckActivity extends Activity {
         super.onCreate(saved);
         ui = Ui.of(this);
         ui.applyWindow(this);
+        lang = new Store(this).learning();       // starts on the language being learned (the chips change it)
         if (saved != null && Lang.of(saved.getString("lang")) != null) lang = Lang.of(saved.getString("lang"));
         page = new Page(this, ui, getString(R.string.check_sentence));
         LinearLayout c = page.content;

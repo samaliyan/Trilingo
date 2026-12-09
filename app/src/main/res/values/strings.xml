@@ -116,7 +116,42 @@
     <string name="widget_description">Search bar with voice, copied text and scan, and your recent words</string>
     <string name="widget_hint">Translate</string>
     <string name="grammar">Grammar</string>
-    <string name="grammar_open">Grammar lessons</string>
+    <!-- the four tabs (bottom navigation) and the learning profile -->
+    <string name="tab_translate">Translate</string>
+    <string name="tab_learn">Learn</string>
+    <string name="tab_practice">Practice</string>
+    <string name="tab_me">Me</string>
+    <string name="profile_section">Learning profile</string>
+    <string name="profile_learning">I\'m learning</string>
+    <string name="profile_explain">Explanations in</string>
+    <string name="profile_level">Level</string>
+    <string name="profile_level_value">%1$s · %2$s</string>
+    <string name="profile_daily">New words a day</string>
+    <string name="profile_row_desc">%1$s: %2$s. Change</string>
+    <string name="me_section_mine">Your words and progress</string>
+    <string name="me_section_app">App</string>
+    <string name="me_saved_note">Your saved words, folders and Anki export.</string>
+    <string name="me_settings_note">Translation service, theme, text size, backup, widget, bubble, updates.</string>
+    <string name="me_version">Trilingo %1$s · updates in Settings</string>
+    <string name="hub_words">Words</string>
+    <string name="hub_grammar">Grammar</string>
+    <string name="hub_review_note">Flashcards of your saved and recent words.</string>
+    <string name="hub_review_none">Nothing due now. Save words to review them.</string>
+    <string name="hub_listen_note">Hear a word or a sentence, write it down.</string>
+    <string name="hub_drills">Grammar drills</string>
+    <string name="hub_drills_note">Mixed grammar questions in %1$s, up to a level.</string>
+    <string name="hub_find_mistake_note">Spot the sentence with a mistake.</string>
+    <string name="hub_check_note">Write a sentence and get it checked.</string>
+    <string name="hub_mistakes_note">The grammar questions you got wrong, again.</string>
+    <string name="hub_reference">Grammar reference</string>
+    <string name="hub_reference_note">All grammar lessons, German and English, with search.</string>
+    <string name="intro5_title">Your languages</string>
+    <string name="intro5_body">What are you learning, and in which language should the explanations be? You can change both later in Me.</string>
+    <string name="intro_choice_desc">%1$s: %2$s</string>
+    <plurals name="me_saved_n">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
     <string name="grammar_search_hint">Search a topic or a word</string>
     <string name="grammar_german">German</string>
     <string name="grammar_english">English</string>
@@ -533,7 +568,6 @@
 
     <!-- 1.13: Learn, the learning plan -->
     <string name="learn">Learn</string>
-    <string name="learn_language_desc">Learn %1$s</string>
     <string name="learn_today">Today\'s lesson</string>
     <string name="learn_today_done">Today\'s lesson · done</string>
     <string name="learn_today_title">%1$s · Unit %2$d</string>

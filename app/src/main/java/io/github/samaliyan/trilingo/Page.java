@@ -14,7 +14,8 @@ final class Page {
     final LinearLayout root, bar, content;
     final ScrollView scroll;
     final TextView title;
-    private final int ui48;
+    private final ImageButton back;
+    private final int ui48, pad4, pad12;
 
     @SuppressWarnings("deprecation")
     Page(Activity a, Ui ui, CharSequence titleText) {
@@ -27,7 +28,9 @@ final class Page {
         bar = new LinearLayout(a);
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(ui.dp(4), ui.dp(8), ui.dp(8), ui.dp(4));
-        ImageButton back = ui.iconButton(Icons.Kind.BACK, ui.text, a.getString(R.string.back));
+        pad4 = ui.dp(4);
+        pad12 = ui.dp(12);
+        back = ui.iconButton(Icons.Kind.BACK, ui.text, a.getString(R.string.back));
         // Back as the system Back: a screen may ask first (LearnActivity: "Quit the lesson?")
         back.setOnClickListener(v -> a.onBackPressed());
         bar.addView(back, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
@@ -45,6 +48,14 @@ final class Page {
         scroll.addView(content);
         root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         a.setContentView(root);
+    }
+
+    /** Shows or hides the Back button of the top bar (a tab's own screen has none: the tab bar is there). */
+    void showBack(boolean show) {
+        back.setVisibility(show ? View.VISIBLE : View.GONE);
+        title.setPadding(show ? pad4 : pad12, 0, 0, 0);   // without Back, in line with the content
+        title.setMinHeight(ui48);                          // the bar keeps its height
+        title.setGravity(Gravity.CENTER_VERTICAL);
     }
 
     /** Adds a view at the right end of the top bar. */

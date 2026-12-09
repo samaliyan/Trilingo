@@ -42,7 +42,8 @@ public final class Reminder extends BroadcastReceiver {
         if (store.reminder() < 0) return;
         Course course = Store.course(c);
         long now = System.currentTimeMillis();
-        Course.Track t = course.track(course.learning);
+        Lang learning = store.learning();
+        Course.Track t = course.track(learning);
         if (t.day == Progress.day(now) && t.lessonsToday > 0) return;          // done today
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
@@ -51,15 +52,16 @@ public final class Reminder extends BroadcastReceiver {
                     NotificationManager.IMPORTANCE_DEFAULT));
         }
         int due = 0;
-        for (Notebook.Card card : Store.notebook(c).due(null, null, now, 500)) if (card.lang == course.learning) due++;
+        for (Notebook.Card card : Store.notebook(c).due(null, null, now, 500)) if (card.lang == learning) due++;
         int streak = Store.notebook(c).progress.streak(now);
-        Intent open = new Intent(c, LearnActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        Intent open = new Intent(c, LearnActivity.class).putExtra(TabBar.EXTRA_TAB, true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         String text = streak > 0 ? c.getResources().getQuantityString(R.plurals.learn_reminder_streak, streak, streak)
                 : c.getString(R.string.learn_reminder_text, due);
         Notification n = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_tile)
-                .setContentTitle(c.getString(R.string.learn_reminder_title, course.learning.label))
+                .setContentTitle(c.getString(R.string.learn_reminder_title, learning.label))
                 .setContentText(text)
                 .setContentIntent(pi)
                 .setAutoCancel(true)

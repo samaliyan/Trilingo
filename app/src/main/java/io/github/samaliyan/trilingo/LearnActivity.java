@@ -2,7 +2,6 @@ package io.github.samaliyan.trilingo;
 
 import android.app.Activity;
 import android.app.AlertDialog;
-import android.app.TimePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
@@ -37,6 +36,12 @@ import java.util.Set;
  */
 public final class LearnActivity extends Activity {
     private static final int SPEECH = 91;
+    /**
+     * Opens Learn for one word drill only ({@link Course#ARTICLE}, {@link Course#FORM}, {@link Course#SPEAKING},
+     * or -1 for the weak words), e.g. from the Practice tab: when it ends, the screen closes.
+     */
+    static final String EXTRA_DRILL = "io.github.samaliyan.trilingo.DRILL";
+    private static final int NO_DRILL = Integer.MIN_VALUE;
 
     private Ui ui;
     private Page page;
@@ -60,6 +65,13 @@ public final class LearnActivity extends Activity {
     private EditText field;
     private ProgressBar bar;
 
+    /** The drill this screen was opened for ({@link #EXTRA_DRILL}), or {@link #NO_DRILL} for the plan. */
+    private int drillOnly = NO_DRILL;
+    /** Opened as the Learn tab: the tab bar under the plan, and Back goes to Translate. */
+    private boolean tabRoot;
+    private TabBar tabBar;
+    private int themeAtStart, scaleAtStart;
+
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         ui = Ui.of(this);
@@ -68,6 +80,13 @@ public final class LearnActivity extends Activity {
         nb = Store.notebook(this);
         course = Store.course(this);
         page = new Page(this, ui, getString(R.string.learn));
+        themeAtStart = store.theme();
+        scaleAtStart = store.textScale();
+        drillOnly = getIntent().getIntExtra(EXTRA_DRILL, NO_DRILL);
+        tabRoot = drillOnly == NO_DRILL && TabBar.openedAsTab(this);
+        tabBar = new TabBar(this, ui, TabBar.LEARN);
+        page.root.addView(tabBar);
+        chrome();
         Speech.warmUp(this);        // the app-wide voice (one engine, so voices of two screens do not overlap)
         loading();
         // made anew (dark mode, language, text size switched, or the app closed by Android meanwhile):
@@ -77,8 +96,27 @@ public final class LearnActivity extends Activity {
         Lexicon.load(this, () -> runOnUiThread(() -> {
             restorePending = false;
             if (isDestroyed()) return;
-            if (running == null || lesson != null || !restoreLesson(running)) home();
+            if (running == null || lesson != null || !restoreLesson(running)) {
+                if (drillOnly == NO_DRILL) home();
+                else if (!drill(drillOnly)) finish();        // nothing to drill: said in a message
+            }
         }));
+    }
+
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        // brought to the front by the tab bar: from now on this screen is the Learn tab
+        if (drillOnly == NO_DRILL && TabBar.fromTabBar(intent) && !tabRoot) {
+            tabRoot = true;
+            chrome();
+        }
+    }
+
+    /** The tab bar (the plan of the Learn tab, not during a lesson) and the Back button of the top bar. */
+    private void chrome() {
+        boolean plan = lesson == null && !onSummary;
+        tabBar.setVisibility(tabRoot && lesson == null ? View.VISIBLE : View.GONE);
+        page.showBack(!tabRoot || !plan);
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
@@ -208,6 +246,7 @@ public final class LearnActivity extends Activity {
             onSummary = false;
             page.title.setText(lessonTitle);
             show();
+            chrome();
             return true;
         } catch (RuntimeException e) {
             lesson = null;
@@ -217,6 +256,11 @@ public final class LearnActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (store.theme() != themeAtStart || store.textScale() != scaleAtStart) {
+            recreate();             // changed in Settings (Me tab) meanwhile; a running lesson is kept
+            return;
+        }
+        if (drillOnly != NO_DRILL) return;
         // back from another app: the plan is drawn again, but the summary of a lesson just done stays
         // (not while a saved lesson is still to be restored: the plan would flash up before it)
         if (lesson == null && !onSummary && !restorePending && Lexicon.dict(Lang.DE) != null) home();
@@ -227,13 +271,6 @@ public final class LearnActivity extends Activity {
 
     /** The end-of-lesson summary is on the screen. */
     private boolean onSummary;
-
-    @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
-        super.onRequestPermissionsResult(request, permissions, results);
-        // the reminder needs notifications: refused, it could never be seen — say so, with the way to change it
-        if (request == 7 && results.length > 0 && results[0] != android.content.pm.PackageManager.PERMISSION_GRANTED)
-            Toast.makeText(this, R.string.learn_reminder_no_notifications, Toast.LENGTH_LONG).show();
-    }
 
     @Override protected void onPause() {
         super.onPause();
@@ -252,9 +289,18 @@ public final class LearnActivity extends Activity {
                     .setPositiveButton(R.string.learn_quit, (d, w) -> {
                         lesson = null;
                         course.save();
-                        home();
+                        if (drillOnly != NO_DRILL) finish();
+                        else home();
                     })
                     .setNegativeButton(R.string.learn_keep_going, null).show();
+            return;
+        }
+        if (onSummary && drillOnly == NO_DRILL) {
+            home();                 // the summary of a lesson: back to the plan
+            return;
+        }
+        if (tabRoot && drillOnly == NO_DRILL) {
+            TabBar.open(this, TabBar.TRANSLATE);       // the tab stays as it is, Translate comes to the front
             return;
         }
         super.onBackPressed();
@@ -267,14 +313,13 @@ public final class LearnActivity extends Activity {
         page.content.addView(wait);
     }
 
+    /** The language being learned: the learning profile's (chosen in Me or in the introduction). */
     private Lang lang() {
-        return course.learning;
+        return store.learning();
     }
 
     private String level() {
-        Course.Track t = course.track(lang());
-        if (t.day < 0 && course.introduced(lang(), new ArrayList<>()) == 0) t.level = store.myLevel(lang());
-        return t.level;
+        return Profile.level(this, lang());
     }
 
     private List<Course.Entry> entries() {
@@ -294,6 +339,7 @@ public final class LearnActivity extends Activity {
         lesson = null;
         onSummary = false;
         page.title.setText(R.string.learn);
+        chrome();
         LinearLayout c = page.content;
         c.removeAllViews();
         long now = System.currentTimeMillis();
@@ -301,29 +347,6 @@ public final class LearnActivity extends Activity {
         List<Course.Entry> all = entries();
         List<List<Course.Entry>> units = Course.units(all);
         Course.Track t = course.track(lang());
-
-        // language
-        LinearLayout langs = new LinearLayout(this);
-        for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
-            boolean on = l == lang();
-            TextView chip = ui.line(15, on ? ui.onAccent : ui.text, Ui.MEDIUM);
-            chip.setText(l.label);
-            chip.setGravity(Gravity.CENTER);
-            chip.setMinHeight(ui.dp(44));
-            chip.setPadding(ui.dp(18), 0, ui.dp(18), 0);
-            chip.setBackground(on ? ui.ripple(ui.round(ui.accent, 22), 22) : ui.ripple(ui.outline(ui.bg, ui.line, 22), 22));
-            chip.setContentDescription(getString(R.string.learn_language_desc, l.label));
-            chip.setSelected(on);
-            chip.setOnClickListener(v -> {
-                course.learning = l;
-                course.save();
-                home();
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.rightMargin = ui.dp(8);
-            langs.addView(chip, lp);
-        }
-        c.addView(langs, Page.full(ui.dp(4), ui.dp(14)));
 
         // today
         List<Course.WordState> due = due(now);
@@ -372,7 +395,7 @@ public final class LearnActivity extends Activity {
         lvt.setText(getString(R.string.learn_level, lang().label, level(), Levels.name(level())));
         lv.addView(lvt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView change = ui.pill(getString(R.string.learn_change_level), false);
-        change.setOnClickListener(v -> chooseLevel());
+        change.setOnClickListener(v -> Profile.chooseLevel(this, ui, this::home));
         lv.addView(change, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
         c.addView(lv, Page.full(ui.dp(4), ui.dp(6)));
         ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -426,27 +449,7 @@ public final class LearnActivity extends Activity {
                 weakList.isEmpty() ? getString(R.string.learn_weak_none) : names.toString());
         wr.setOnClickListener(v -> drill(-1));
         c.addView(wr, Page.full(0, ui.dp(8)));
-        if (lang() == Lang.DE) {
-            LinearLayout ar = row(Icons.Kind.TABLE, getString(R.string.practice_article), getString(R.string.learn_drill_articles));
-            ar.setOnClickListener(v -> drill(Course.ARTICLE));
-            c.addView(ar, Page.full(0, ui.dp(8)));
-        }
-        LinearLayout fr = row(Icons.Kind.PEN, getString(R.string.practice_verbs), getString(R.string.learn_drill_verbs));
-        fr.setOnClickListener(v -> drill(Course.FORM));
-        c.addView(fr, Page.full(0, ui.dp(8)));
-        LinearLayout sr = row(Icons.Kind.MIC, getString(R.string.practice_say), getString(R.string.learn_drill_speaking));
-        sr.setOnClickListener(v -> drill(Course.SPEAKING));
-        c.addView(sr, Page.full(0, ui.dp(8)));
-        LinearLayout pr = row(Icons.Kind.CHART, getString(R.string.progress), getString(R.string.learn_progress_note));
-        pr.setOnClickListener(v -> startActivity(new Intent(this, ProgressActivity.class)));
-        c.addView(pr, Page.full(0, ui.dp(8)));
-
-        // reminder
-        int rem = store.reminder();
-        LinearLayout rr = row(Icons.Kind.BELL, getString(R.string.learn_reminder),
-                rem < 0 ? getString(R.string.learn_reminder_off) : getString(R.string.learn_reminder_at, rem / 60, rem % 60));
-        rr.setOnClickListener(v -> reminder());
-        c.addView(rr, Page.full(0, ui.dp(20)));
+        // the word drills (articles, verb forms, saying) are in the Practice tab; Progress and the reminder in Me
     }
 
     private TextView smallNote(String s) {
@@ -570,14 +573,16 @@ public final class LearnActivity extends Activity {
         return out;
     }
 
-    private void drill(int skill) {
+    /** Starts a drill of one skill (-1: the weak words); false (and a message) when there is nothing to drill. */
+    private boolean drill(int skill) {
         List<Course.Exercise> ex = course.drill(lang(), skill, due(System.currentTimeMillis()), entries(), random, 10);
         if (ex.isEmpty()) {
             Toast.makeText(this, skill == Course.ARTICLE ? R.string.practice_no_nouns : skill == Course.FORM
                     ? R.string.practice_no_verbs : skill < 0 ? R.string.learn_weak_none : R.string.learn_nothing_now, Toast.LENGTH_LONG).show();
-            return;
+            return false;
         }
         run(ex, skill < 0 ? getString(R.string.learn_weak_words, course.weak(lang()).size()) : getString(R.string.learn_title_drill));
+        return true;
     }
 
     private Grammar.Lesson nextGrammar() {
@@ -587,41 +592,6 @@ public final class LearnActivity extends Activity {
         GrammarProgress done = Store.grammarProgress(this);
         for (Grammar.Lesson l : g.of(lang())) if (l.level.equals(level()) && !read.contains(l.id) && !done.done(l.id)) return l;
         return null;
-    }
-
-    private void chooseLevel() {
-        String[] levels = {"A1", "A2", "B1", "B2", "C1"};
-        String[] names = new String[levels.length];
-        for (int i = 0; i < levels.length; i++) names[i] = levels[i] + " · " + Levels.name(levels[i]);
-        new AlertDialog.Builder(this, ui.dialogTheme()).setTitle(R.string.learn_change_level)
-                .setItems(names, (d, w) -> {
-                    course.track(lang()).level = levels[w];
-                    store.setMyLevel(lang(), levels[w]);
-                    course.save();
-                    home();
-                }).show();
-    }
-
-    private void reminder() {
-        int rem = store.reminder();
-        String[] items = {getString(R.string.learn_reminder_pick), getString(R.string.learn_reminder_turn_off)};
-        new AlertDialog.Builder(this, ui.dialogTheme()).setTitle(R.string.learn_reminder).setItems(rem < 0 ? new String[]{items[0]} : items, (d, w) -> {
-            if (w == 1) {
-                store.setReminder(-1);
-                Reminder.schedule(this);
-                home();
-                return;
-            }
-            int start = rem < 0 ? 20 * 60 : rem;
-            new TimePickerDialog(this, (tp, h, m) -> {
-                store.setReminder(h * 60 + m);
-                Reminder.schedule(this);
-                if (android.os.Build.VERSION.SDK_INT >= 33
-                        && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
-                    requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 7);
-                home();
-            }, start / 60, start % 60, android.text.format.DateFormat.is24HourFormat(this)).show();
-        }).show();
     }
 
     private String skillName(int skill) {
@@ -648,6 +618,7 @@ public final class LearnActivity extends Activity {
         lessonTitle = title;
         page.title.setText(title);
         show();
+        chrome();
     }
 
     private void show() {
@@ -938,6 +909,7 @@ public final class LearnActivity extends Activity {
         course.save();
         lesson = null;
         onSummary = true;
+        chrome();
         page.title.setText(R.string.learn);
         LinearLayout c = page.content;
         c.removeAllViews();
@@ -984,7 +956,10 @@ public final class LearnActivity extends Activity {
             }
         }
         TextView back = ui.pill(getString(R.string.learn_done), true);
-        back.setOnClickListener(v -> home());
+        back.setOnClickListener(v -> {
+            if (drillOnly != NO_DRILL) finish();       // a drill opened from Practice: back there
+            else home();
+        });
         c.addView(back, Page.full(0, ui.dp(20)));
         back.getLayoutParams().height = ui.dp(50);
         WidgetProvider.updateAll(this);

@@ -104,13 +104,20 @@ keyboard_up() {
   done
   return 1
 }
+# tab NAME → taps a tab of the bottom bar (Translate, Learn, Practice, Me). On Translate the bar makes room
+# for the keyboard, so an open keyboard is closed first.
+tab() {
+  if [ -z "$(nfind "$1 tab" "^$1\$")" ] && keyboard_up 1; then back; sleep 0.5; fi
+  tap "$1 tab" "^$1\$"
+  sleep 0.7
+}
 
 log "API $API"
 adb install -r "$APK" || { echo "install failed"; exit 1; }
 adb logcat -c
 adb shell settings put global window_animation_scale 0
 
-# 1. First start: the introduction (4 pages), then the main screen with the keyboard up
+# 1. First start: the introduction (4 pages and the learning profile), then the main screen with the keyboard up
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 3
 shot 00_intro_1
 expect "Translate in a moment"
@@ -122,6 +129,13 @@ shot 00_intro_3 0.6
 expect "Keep what you learn"
 tap "Next" "^Next$"; shot 00_intro_4 0.6
 expect "Learn from real texts"
+# the learning profile: German and Persian unless changed (both kept as they are here)
+tap "Next" "^Next$"; shot 00_intro_5 0.6
+expect "Your languages"
+scroll_to "learning: German" "^I'm learning: German$"
+expect "learning: German" "^I'm learning: German$"
+scroll_to "explanations: Persian" "^Explanations in: Persian$"
+expect "explanations: Persian" "^Explanations in: Persian$"
 tap "Get started"
 sleep 2.5
 shot 01_first_start
@@ -449,7 +463,9 @@ scroll_to "lesson done on the path" "^Separable verbs \(like fernsehen, anrufen\
 shot 03p9_path_done 1
 back                     # grammar screen
 back                     # panel
-tap "Grammar lessons"
+tab Practice             # the Grammar reference is in the Practice tab
+scroll_to "Grammar reference"
+tap "Grammar reference"
 sleep 1.5
 shot 03q_grammar_screen 1
 expect "German grammar"
@@ -631,11 +647,37 @@ else
 fi
 open_app
 
-# 3z4. Home: saved words, review (flashcards)
+# 3z3b. The four tabs: Translate shows them; each tab opens its screen; Back from a tab returns to Translate
+open_app
+back
+expect "Translate tab" "^Translate$"
+expect "Learn tab" "^Learn$"
+expect "Practice tab" "^Practice$"
+expect "Me tab" "^Me$"
+expect "tool: Scan text" "^Scan text$"
+expect "tool: Words from a text" "^Words from a text$"
+tab Learn
+wait_for "Learn tab: today's lesson" "^Today's lesson$" 20
+tab Practice
+wait_for "Practice tab: Listen & write" "^Listen & write$" 8
+shot 03z3b_practice_tab 1
+tab Me
+wait_for "Me tab: learning profile" "^Learning profile$" 8
+expect "profile: German" "^I'm learning: German\. Change$"
+shot 03z3c_me_tab 1
+tab Translate
+wait_for "Translate tab again" "^Type a word$" 8
+tab Practice
+wait_for "Practice tab again" "^Listen & write$" 8
+back
+wait_for "Back from Practice: Translate" "^Type a word$" 8
+expect_not "Practice screen gone" "^Listen & write$"
+
+# 3z4. Home (Translate), then Me: saved words; Practice: review (flashcards)
 open_app
 back
 shot 03z4_home_tiles 1
-expect "Review tile" "^Review( \(\d+\))?$"
+tab Me
 tap "Saved words"
 sleep 1
 shot 03z5_saved_words 1
@@ -649,6 +691,7 @@ shot 03z6_folder 1
 expect "folder chip" "^Class .*"
 back
 [ -n "$(nfind "Search saved words")" ] && back      # a first Back may only close the keyboard
+tab Practice
 tap "Review tile" "^Review( \(\d+\))?$"
 sleep 1
 shot 03z7_review_front 1
@@ -666,8 +709,8 @@ back
 # 3z9. Grammar practice and find the mistake (5 questions, then 5 new ones)
 open_app
 back
-tap "Grammar lessons"
-sleep 1.5
+tab Practice
+scroll_to "Find the mistake"
 tap "Find the mistake"
 wait_for "question" "^Which sentence is correct\?$" 10
 shot 03z9_find_mistake 1
@@ -676,8 +719,9 @@ for i in $(seq 1 8); do [ -n "$(nfind "more" "^5 new questions$")" ] && break; a
 tap "5 new questions" "^5 new questions$"
 sleep 1
 expect "Question 1"
-back
-tap "Practice" "^Practice$"
+back                     # Find the mistake → Practice tab
+scroll_to "Grammar drills" "^Grammar drills$"
+tap "Grammar drills" "^Grammar drills$"
 tap "level" "^up to A1.*"
 wait_for "question" "^Question 1$" 10
 shot 03z10_practice 1
@@ -688,6 +732,8 @@ open_app
 # 3z11. Check a sentence (LanguageTool)
 open_app
 back
+tab Practice
+scroll_to "Check a sentence"
 tap "Check a sentence"
 sleep 1
 tap "Write a sentence…"
@@ -702,7 +748,9 @@ back
 # 1.27: a mistake that a lesson explains is suggested on the Grammar screen (when LanguageTool names the rule)
 open_app
 back
-tap "Grammar lessons"
+tab Practice
+scroll_to "Grammar reference"
+tap "Grammar reference"
 sleep 1.5
 if [ -n "$(nfind "suggestion" "Open the lesson\?")" ]; then
   log "ok: lesson suggested after Check a sentence"; shot 03z11b_suggestion 1
@@ -745,6 +793,8 @@ fi
 # 3z14. Listen and write (the phone's text-to-speech says the word)
 open_app
 back
+tab Practice
+scroll_to "Listen & write"
 tap "Listen & write"
 sleep 2
 shot 03z14_listen_write 1
@@ -770,8 +820,7 @@ back
 # 3z15b. Learn (1.13): today's lesson starts with a new word; stopping keeps the answers; then Progress
 open_app
 back
-scroll_to "Learn" "^Learn$"
-tap "Learn" "^Learn$"
+tab Learn
 wait_for "today's lesson" "^Today's lesson$" 20
 expect "units" "^Unit 1$"
 shot 03z15b_learn 1
@@ -779,8 +828,8 @@ scroll_to "weak spots" "^Your weak spots$"
 shot 03z15b2_learn_weak 1
 open_app
 back
-scroll_to "Learn" "^Learn$"
-tap "Learn" "^Learn$"
+tab Learn
+scroll_top               # the Learn tab keeps its place: back to the top of the plan
 wait_for "today's lesson again" "^Today's lesson$" 20
 tap "Start" "^Start$"
 wait_for "lesson exercise" "^(New word|What does it mean\?|Which (German|English) word\?|Write it in .*|Which article\?|Write the right form|Say it aloud)$" 15
@@ -797,6 +846,7 @@ expect "a word met" "^[1-9][0-9]* of [0-9]+ words of this level met$"
 back
 open_app
 back
+tab Me                   # Progress is in the Me tab
 scroll_to "Progress" "^Progress$"
 tap "Progress" "^Progress$"
 wait_for "streak" "^days? in a row$" 10
@@ -849,6 +899,7 @@ back
 # 3z19. Saved words: search and sort
 open_app
 back
+tab Me
 tap "Saved words"
 sleep 1
 tap "Search saved words"
@@ -1021,6 +1072,8 @@ expect "Type a word to translate."
 # 11. Settings, service choice, dark theme
 open_app
 back                     # keyboard
+tab Me                   # Settings is in the Me tab
+scroll_to "Settings"
 tap "Settings"
 shot 16_settings
 tap "Translation service"
@@ -1032,7 +1085,7 @@ type_text "window"
 wait_for "a result" "^(Translated by MyMemory|PERSIAN)$" 25
 [ -n "$(nfind "Translated by MyMemory")" ] && log "ok: MyMemory answered" || log "MyMemory did not answer from this network (daily limit); Google was used instead — ok"
 shot 18_mymemory 1.5
-back; tap "Settings"
+back; tab Me; scroll_to "Settings"; tap "Settings"
 tap "Translation service"; tap_any "Google Translate (recommended, shows all meanings)"
 tap "Theme"; tap "Dark"
 shot 19_settings_dark
@@ -1048,7 +1101,7 @@ open_app; type_text "gehen"; wait_for "ENGLISH" "" 20; back
 scroll_to "Conjugation"; tap "Conjugation" && { sleep 1; shot 20b_dark_conjugation 1; back; }
 
 # 11a. Translations shown (1.18): Persian turned off → a German word shows only English; then on again
-open_app; back; tap "Settings"
+open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
 tap "Translations shown" "^Translations shown$"
 sleep 1
 tap "Persian in the list" "^Persian$"
@@ -1059,7 +1112,7 @@ open_app; type_text "Haus"; wait_for "ENGLISH" "" 20; back
 shot 20e_english_only 1
 expect "English translation" "^ENGLISH$"
 expect_not "Persian translation" "^PERSIAN$"
-open_app; back; tap "Settings"
+open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
 tap "Translations shown" "^Translations shown$"
 sleep 1
 tap "Persian in the list" "^Persian$"
@@ -1072,6 +1125,8 @@ back
 adb shell appops set "$PKG" SYSTEM_ALERT_WINDOW allow
 open_app; type_text "Wasser"; wait_for "ENGLISH" "" 20; back
 tap "Copy English"
+tab Me
+scroll_to "Settings"
 tap "Settings"
 tap "Quick-translate bubble"
 sleep 1
@@ -1090,14 +1145,14 @@ wait_for "translation in the panel" "^Wasser$" 20
 shot 26c_bubble_panel 1
 tap "Close"
 sleep 1
-open_app; back; tap "Settings"
+open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
 tap "Quick-translate bubble"
 sleep 1
 expect "Vibration"
 back
 
 # 11c. Backup to a file and restore it (the phone's file picker)
-open_app; back; tap "Settings"
+open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
 scroll_to "Back up now"
 tap "Back up now"
 sleep 3
@@ -1125,7 +1180,7 @@ fi
 back
 
 # 12. Widget on the home screen
-open_app; back; tap "Settings"
+open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
 if scroll_to "Add widget to home screen" "" quiet; then
   # the last item may sit at the very bottom edge: a little further, then tap
   adb shell input swipe 540 1500 540 1100 300; sleep 1
@@ -1166,14 +1221,29 @@ else
   fail "no 'Add widget' item"
 fi
 
-# 12b. Back with a word on screen goes back to the home screen (the tiles), not out of the app
+# 12b. Back with a word on screen goes back to the home screen (recent words), not out of the app
 open_app
 type_text "Haus"
 wait_for "ENGLISH" "" 20
 if keyboard_up 1; then back; fi
 back
-wait_for "home after Back" "^Review( \(\d+\))?$" 6
+wait_for "home after Back" "^Scan text$" 6
 expect_not "result after Back" "^ENGLISH$"
+
+# 12c. Back on Translate's home leaves the app, also with another tab open behind it (that tab does not come up)
+tab Practice
+wait_for "Practice tab" "^Listen & write$" 8
+tab Translate
+wait_for "Translate tab" "^Type a word$" 8
+if keyboard_up 2; then back; sleep 0.5; fi
+back
+sleep 1.5
+FOCUS=$(adb shell dumpsys window | grep -E "mCurrentFocus" | head -1 | tr -d '\r')
+case "$FOCUS" in
+  *"$PKG"*) fail "Back on Translate's home did not leave the app ($FOCUS)" ;;
+  *) log "ok: Back on Translate's home left the app" ;;
+esac
+expect_not "no tab after leaving" "^(Practice|Listen & write|Me)$"
 
 # 13. Large text and landscape
 adb shell settings put system font_scale 1.3
@@ -1208,6 +1278,8 @@ sleep 1
 
 # 14. Update check button (the test build has a huge build number → "latest version" or "could not reach")
 open_app; back
+tab Me
+scroll_to "Settings"
 tap "Settings"
 scroll_to "Check for updates now"
 tap "Check for updates now"

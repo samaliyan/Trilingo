@@ -15,7 +15,7 @@ import android.graphics.drawable.Drawable;
 final class Icons {
     private Icons() { }
 
-    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL }
+    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE }
 
     static Drawable of(Kind kind, int color) {
         return new IconDrawable(kind, color);
@@ -240,6 +240,21 @@ final class Icons {
                     line(c, 4.5f, 17, 19.5f, 17);
                     line(c, 12, 3, 12, 5);
                     line(c, 10.5f, 20, 13.5f, 20);
+                    break;
+                case PERSON:
+                    // a head and shoulders: the learner (the Me tab)
+                    c.drawCircle(12, 8, 3.8f, stroke);
+                    path.moveTo(4.5f, 20.5f);
+                    path.cubicTo(4.5f, 16, 8, 13.5f, 12, 13.5f);
+                    path.cubicTo(16, 13.5f, 19.5f, 16, 19.5f, 20.5f);
+                    c.drawPath(path, stroke);
+                    break;
+                case GLOBE:
+                    // a globe: languages (the Translate tab)
+                    c.drawCircle(12, 12, 8.5f, stroke);
+                    line(c, 3.5f, 12, 20.5f, 12);
+                    r.set(8, 3.5f, 16, 20.5f);
+                    c.drawOval(r, stroke);
                     break;
                 case CHART:
                     // three bars rising: progress

@@ -21,6 +21,8 @@ final class Store {
     private static Notebook notebook;
     private static Course course;
     private static final String K_EXPLAIN = "grammarExplain", K_GRAMMAR_LANG = "grammarLang";
+    /** The learning profile: the language being learned (German or English). */
+    private static final String K_LEARNING = "learning";
 
     private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_BUBBLE = "bubble";
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_DICTATION = "dictationLang";
@@ -30,9 +32,11 @@ final class Store {
     private static History history;
 
     private final SharedPreferences p;
+    private final Context app;
 
     Store(Context c) {
-        p = c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        app = c.getApplicationContext();
+        p = app.getSharedPreferences(FILE, Context.MODE_PRIVATE);
     }
 
     /** One History object for the whole process (the file is read once). */
@@ -47,7 +51,12 @@ final class Store {
 
     /** The learning plan (Learn): one per app, kept in course.json. */
     static synchronized Course course(Context c) {
-        if (course == null) course = new Course(new File(c.getApplicationContext().getFilesDir(), "course.json"));
+        if (course == null) {
+            course = new Course(new File(c.getApplicationContext().getFilesDir(), "course.json"));
+            // the learning profile is the one source of truth for the language of the plan
+            String l = c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(K_LEARNING, null);
+            if (l != null) course.learning = Lang.EN.code.equals(l) ? Lang.EN : Lang.DE;
+        }
         return course;
     }
 
@@ -251,7 +260,7 @@ final class Store {
                 return 'b';
             case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_SORT: case "reminder":
                 return 'i';
-            case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN:
+            case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
                 return 's';
             case "readLessons":
                 return 'S';
@@ -355,5 +364,33 @@ final class Store {
 
     void setGrammarLang(Lang l) {
         p.edit().putString(K_GRAMMAR_LANG, l.code).apply();
+    }
+
+    // ------------------------------------------------------------------ the learning profile
+
+    /**
+     * The language being learned (German or English): what Learn teaches, and where Grammar, Listen & write,
+     * Check a sentence and the practices start. Earlier versions chose it in Learn only ({@link Course#learning}):
+     * that choice is kept until the profile is set.
+     */
+    Lang learning() {
+        String v = p.getString(K_LEARNING, null);
+        if (v == null) {
+            Lang l = course(app).learning == Lang.EN ? Lang.EN : Lang.DE;
+            p.edit().putString(K_LEARNING, l.code).apply();     // the earlier choice, once
+            return l;
+        }
+        return Lang.EN.code.equals(v) ? Lang.EN : Lang.DE;
+    }
+
+    /** Sets the language being learned; the plan, the Grammar screen and Listen & write follow it. */
+    void setLearning(Lang l) {
+        Lang x = l == Lang.EN ? Lang.EN : Lang.DE;
+        p.edit().putString(K_LEARNING, x.code).putString(K_GRAMMAR_LANG, x.code).putString(K_DICTATION, x.code).apply();
+        Course c = course(app);
+        if (c.learning != x) {
+            c.learning = x;
+            c.save();
+        }
     }
 }
