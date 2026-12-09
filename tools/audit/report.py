@@ -91,6 +91,8 @@ def answer(r):
             lines.append("picture (%s): would search %s" % (p.get("mode"), ", ".join(p["searches"][:6])))
     if r.get("errors"):
         lines.append("errors: " + "; ".join(r["errors"]))
+    if r.get("google_errors"):
+        lines.append("why Google failed: " + "; ".join(r["google_errors"]))
     return lines
 
 

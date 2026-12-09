@@ -246,19 +246,43 @@ final class MeaningSource {
                 String alt = l.source == Lang.DE ? r.germanCase(w) : w.toLowerCase(Locale.ROOT);
                 if (!alt.equals(w)) m = keepPicture(m, own(l.source, alt, net, german, enWords, err));
             }
+            if (!m.isEmpty() && r != null && l.source != Lang.FA) {
+                // An entry of another kind than the translation, when a form of the word has one of that kind:
+                // "to go" (an adjective: takeaway) explained as the verb go; lass (an adjective: weary) translated
+                // "let" as lassen; freund (an old adjective) translated "friend" as Freund; den (an abbreviation)
+                // as the article der. The word's own entry stays when no form fits.
+                String want = coarse(mainKind(l));
+                if (!want.isEmpty() && !hasCoarseKind(m, want)) {
+                    for (String b : kindForms(l, r, w)) {
+                        Meaning x = own(l.source, b, net, german, enWords, err);
+                        if (x.isEmpty() || !hasCoarseKind(x, want)) continue;
+                        x.note = Meaning.NOTE_BASE;
+                        x.noteWord = b;
+                        m = keepPicture(m, x);
+                        break;
+                    }
+                }
+            }
             if (m.isEmpty() && r != null) {
                 // An inflected form of several words (gleiche: the adjective gleich, or "ich gleiche" of the verb
                 // gleichen): the one the translation is of. Its forms are tried in the order the translation
                 // suggests, and one whose meaning is of another kind than the translation ("same" is an
                 // adjective, gleichen a verb) is taken only when none is of that kind.
-                String want = l.source == Lang.FA ? "" : mainKind(l);
+                String want = l.source == Lang.FA ? "" : coarse(mainKind(l));
                 Meaning found = null;
                 String foundWord = null;
                 int tried = 0;
-                for (String b : lemmas(l, r, w)) {
+                List<String> forms = lemmas(l, r, w);
+                // an article's form: the article (eine → ein, not the verb einen)
+                String article = l.source == Lang.DE ? ARTICLES.get(w.toLowerCase(Locale.ROOT)) : null;
+                if (article != null) {
+                    forms.remove(article);
+                    forms.add(0, article);
+                }
+                for (String b : forms) {
                     Meaning x = own(l.source, b, net, german, enWords, err);
                     if (x.isEmpty()) continue;
-                    boolean fits = want.isEmpty() || hasKind(x, want);
+                    boolean fits = want.isEmpty() || hasCoarseKind(x, want);
                     if (found == null || fits) {
                         found = x;
                         foundWord = b;
@@ -287,7 +311,8 @@ final class MeaningSource {
                 wikipedia(m, l.source, w, net, err);
         }
         if (m.isEmpty() && Resolver.NUMBER.equals(l.service)) number(m, l);
-        if (l.source == Lang.EN) mainKindFirst(m, l);
+        // the translation's kind first, in German too (sondern: the conjunction "but", before the rare verb trennen)
+        if (l.source != Lang.FA) mainKindFirst(m, l);
         // a sentence (or a word with no entry of its own): the meanings of its words, in its own language
         if (m.isEmpty() && r != null) words(m, l, net, german, enWords, r, err);
         // never the meaning of a translation: the meaning section is only in the word's own language
@@ -823,6 +848,55 @@ final class MeaningSource {
         return "";
     }
 
+    /**
+     * A word kind as one of the broad kinds both the services and the dictionaries name ("auxiliary verb" and
+     * "Verb" are verbs, "Possessivpronomen" is a pronoun, "determiner" an article); "" for none.
+     */
+    static String coarse(String pos) {
+        String p = pos == null ? "" : pos.trim().toLowerCase(Locale.ROOT);
+        if (p.isEmpty() || p.equals("-")) return "";
+        if (p.startsWith("adj")) return "adjective";
+        if (p.endsWith("adverb") || p.startsWith("adv")) return "adverb";
+        if (p.endsWith("pronoun") || p.endsWith("pronomen")) return "pronoun";
+        if (p.contains("verb")) return "verb";
+        if (p.contains("noun")) return "noun";
+        if (p.startsWith("determiner") || p.startsWith("article") || p.equals("artikel")) return "article";
+        if (p.startsWith("numer") || p.equals("number")) return "number";
+        if (p.contains("partikel") || p.equals("particle")) return "particle";
+        return p;
+    }
+
+    private static boolean hasCoarseKind(Meaning m, String coarseKind) {
+        for (Meaning.Sense s : m.senses) if (coarse(s.pos).equals(coarseKind)) return true;
+        return false;
+    }
+
+    /** German articles and their inflected forms: the article's own entry (den, dem, des → der; einem → ein). */
+    private static final java.util.Map<String, String> ARTICLES = new java.util.HashMap<>();
+
+    static {
+        for (String a : new String[]{"den", "dem", "des"}) ARTICLES.put(a, "der");
+        for (String a : new String[]{"eine", "einen", "einem", "einer", "eines"}) ARTICLES.put(a, "ein");
+    }
+
+    /**
+     * The forms to explain a word under when its own entry is of another kind than the translation (see
+     * {@link #text}): the verb of "to go", a German noun typed in small letters with its capital, an article's
+     * own form, then the dictionary forms (at most three).
+     */
+    private static List<String> kindForms(Lookup l, Resolver r, String w) {
+        List<String> out = new ArrayList<>();
+        String low = w.toLowerCase(Locale.ROOT);
+        if (l.source == Lang.EN && low.startsWith("to ") && low.length() > 4 && !low.substring(3).contains(" ")) out.add(low.substring(3));
+        if (l.source == Lang.DE && !w.contains(" ")) {
+            if (Character.isLowerCase(w.charAt(0)) && r.nouns != null && r.nouns.exact(Compounds.capital(w)) != null)
+                out.add(Compounds.capital(w));
+            if (ARTICLES.containsKey(low)) out.add(ARTICLES.get(low));
+        }
+        if (!w.contains(" ")) for (String b : lemmas(l, r, w)) if (!b.equals(w) && !out.contains(b)) out.add(b);
+        return out.size() > 3 ? out.subList(0, 3) : out;
+    }
+
     /** Whether a meaning has explanations of the word kind {@code kind} ("adjective"). */
     private static boolean hasKind(Meaning m, String kind) {
         for (Meaning.Sense s : m.senses) if (s.pos != null && s.pos.toLowerCase(Locale.ROOT).equals(kind)) return true;
@@ -880,8 +954,8 @@ final class MeaningSource {
      * something else of that name ("Wear": worn gears).
      */
     static boolean action(Lookup l, String w) {
-        String k = mainKind(l);
-        return persianVerb(l) || phrasalVerb(l) || k.startsWith("verb") || k.startsWith("adj")
+        String k = coarse(mainKind(l));                 // "auxiliary verb" (würde) is a verb too
+        return persianVerb(l) || phrasalVerb(l) || k.equals("verb") || k.equals("adjective")
                 || l.source == Lang.DE && Character.isLowerCase(w.charAt(0)) && isGermanInfinitive(w);
     }
 
@@ -900,7 +974,8 @@ final class MeaningSource {
     private static void kindFirst(Meaning m, String k) {
         if (k.isEmpty() || m.senses.isEmpty()) return;
         List<Meaning.Sense> yes = new ArrayList<>(), no = new ArrayList<>();
-        for (Meaning.Sense x : m.senses) (x.pos != null && x.pos.toLowerCase(Locale.ROOT).equals(k) ? yes : no).add(x);
+        String ck = coarse(k);
+        for (Meaning.Sense x : m.senses) (coarse(x.pos).equals(ck) ? yes : no).add(x);
         if (yes.isEmpty() || no.isEmpty() || m.senses.get(0) == yes.get(0)) return;
         m.senses.clear();
         m.senses.addAll(yes);

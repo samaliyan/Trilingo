@@ -48,3 +48,12 @@ en	nobody	de=pronoun:niemand,keiner;noun:Niemand	fa=pronoun:هیچ‌کس;noun:�
 en	myself	de=pronoun:mich,mir,selbst	fa=pronoun:خودم
 en	upon	de=preposition:auf,an,nach	fa=preposition:روی,بر,بر روی
 en	whose	de=pronoun:wessen,dessen,deren	fa=pronoun:مال چه کسی,که
+de	des	en=determiner:the,of the	fa=determiner:این,آن
+de	einem	en=determiner:a,an,one;pronoun:one	fa=determiner:یک;pronoun:یکی
+de	einer	en=determiner:a,an,one;pronoun:one,someone	fa=determiner:یک;pronoun:یکی,کسی
+de	eines	en=determiner:a,an,one;pronoun:one	fa=determiner:یک;pronoun:یکی
+de	keine	en=determiner:no,not any;pronoun:none	fa=determiner:هیچ;pronoun:هیچ‌کدام
+de	meine	en=determiner:my;pronoun:mine	fa=determiner:مال من;pronoun:مال من
+de	deine	en=determiner:your;pronoun:yours	fa=determiner:مال تو;pronoun:مال تو
+de	alles	en=pronoun:everything,all	fa=pronoun:همه چیز,همه
+de	alle	en=pronoun:all,everyone,everybody;determiner:all,every	fa=pronoun:همه,همگی;determiner:همه,هر

@@ -492,7 +492,16 @@ final class Meaning {
             case "Konjunktion": case "Subjunktion": return "Conjunction";
             case "Pronomen": case "Personalpronomen": return "Pronoun";
             case "Interjektion": return "Interjection";
-            default: return w;
+            case "Artikel": return "Article";
+            case "Numerale": return "Numeral";
+            case "Hilfsverb": return "Verb";
+            default:
+                // the finer kinds as the word kind they are (Possessivpronomen, Modalpartikel, Temporaladverb), so
+                // the card names them as the translation does and can put the translation's kind first
+                if (w.endsWith("pronomen")) return "Pronoun";
+                if (w.endsWith("partikel") || w.equals("Partikel")) return "Particle";
+                if (w.endsWith("adverb")) return "Adverb";
+                return w;
         }
     }
 

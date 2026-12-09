@@ -26,6 +26,8 @@ final class Lexicon {
     private static volatile Levels enLevels, deLevels;
     private static volatile Dict enDict, deDict;
     private static volatile Resolver resolver;
+    /** The language being learned (see {@link Resolver#forLearner}); null until known. */
+    private static volatile Lang learning;
     private static boolean started;
     private static final List<Runnable> waiting = new ArrayList<>();
     private static final java.util.concurrent.CountDownLatch LOADED = new java.util.concurrent.CountDownLatch(1);
@@ -52,7 +54,13 @@ final class Lexicon {
         if (started) return;
         started = true;
         AssetManager am = c.getApplicationContext().getAssets();
+        final Context app = c.getApplicationContext();
         new Thread(() -> {
+            try {
+                if (learning == null) learning = new Store(app).learning();
+            } catch (RuntimeException e) {
+                // not known: a word both languages have is left to the service
+            }
             try {
                 en = Words.read(Lang.EN, am.open("words_en.txt"));
                 de = Words.read(Lang.DE, am.open("words_de.txt"));
@@ -80,7 +88,9 @@ final class Lexicon {
                 // no offline dictionary: answers come from the translation service only
             }
             try {
-                resolver = new Resolver(en, de, nouns, enDict, deDict);
+                Resolver r = new Resolver(en, de, nouns, enDict, deDict);
+                r.learning = learning;
+                resolver = r;
                 Engine.polish = new Polish(enDict, deDict, en, de, nouns);
                 grammar = readGrammar(am);
             } catch (RuntimeException e) {
@@ -132,7 +142,17 @@ final class Lexicon {
      */
     static Resolver resolver() {
         Resolver r = resolver;
-        return r != null ? r : new Resolver(en, de, nouns, enDict, deDict);
+        if (r != null) return r;
+        r = new Resolver(en, de, nouns, enDict, deDict);
+        r.learning = learning;
+        return r;
+    }
+
+    /** The language being learned changed (or is now known): a word both languages have is read in it. */
+    static void setLearning(Lang l) {
+        learning = l;
+        Resolver r = resolver;
+        if (r != null) r.learning = l;
     }
 
     /** CEFR level of a word ("B1"), or null. */

@@ -159,6 +159,40 @@ public final class AuditTest {
         f.meaningKind = "Noun";
         ok(has(AuditFlags.check(f), AuditFlags.KIND_MISMATCH), "noun card for adjective+adverb");
 
+        // noise the live run had (2026 audit): none of these are flagged any more
+        // a one-word Persian answer with no word kinds, for an inflected form or a word with no dictionary entry
+        f = new AuditFlags.Facts();
+        f.typed = "schrieb";
+        f.shown = lookup("schrieb", Lang.DE, "schreiben", result(Lang.EN, "wrote", sense("verb", "write")), result(Lang.FA, "نوشت"));
+        ok(!has(AuditFlags.check(f), AuditFlags.FA_SINGLE), "schrieb → نوشت: not FA_SINGLE");
+        // a conjugated English form keeps a conjugated Persian (is → است)
+        f = new AuditFlags.Facts();
+        f.typed = "is";
+        f.shown = lookup("is", Lang.EN, "", result(Lang.FA, "است", sense("verb", "است")), result(Lang.DE, "ist"));
+        ok(!has(AuditFlags.check(f), AuditFlags.PERSIAN_VERB_FORM), "is → است: not PERSIAN_VERB_FORM");
+        // "pronoun" is no noun: a pronoun card for a pronoun translation
+        ok(AuditFlags.kind("pronoun").equals("pronoun") && AuditFlags.kind("Possessivpronomen").equals("pronoun"), "pronoun kinds");
+        ok(AuditFlags.kind("Artikel").equals("article") && AuditFlags.kind("Pronominaladverb").equals("adverb"), "article, adverb kinds");
+        f = new AuditFlags.Facts();
+        f.shown = lookup("mein", Lang.DE, "", result(Lang.EN, "my", sense("pronoun", "my", "mine")), result(Lang.FA, "من", sense("pronoun", "من")));
+        f.meaningLoaded = true;
+        f.meaningEmpty = false;
+        f.meaningLemma = "mein";
+        f.meaningKind = "Possessivpronomen";
+        ok(!has(AuditFlags.check(f), AuditFlags.KIND_MISMATCH), "a Possessivpronomen card for a pronoun");
+        // base forms with "!" or "to": the same word
+        f = new AuditFlags.Facts();
+        f.typed = "danke";
+        f.shown = lookup("danke", Lang.DE, "Danke!", result(Lang.EN, "thanks"), result(Lang.FA, "ممنون"));
+        ok(!has(AuditFlags.check(f), AuditFlags.BASE_FORM_ODD), "danke → Danke!: not BASE_FORM_ODD");
+        // Persian written with other vowel marks / spaces is the dictionary's word
+        f = new AuditFlags.Facts();
+        f.typed = "Haus";
+        f.dict = HAUS;
+        f.shown = lookup("Haus", Lang.DE, "", result(Lang.EN, "house", sense("noun", "house")), result(Lang.FA, "خانهٔ", sense("noun", "خانه")));
+        ok(!has(AuditFlags.check(f), AuditFlags.FA_NOT_IN_DICT), "خانهٔ is خانه");
+        ok(AuditFlags.related("hund", "schäferhund"), "a compound is related to its last part");
+
         ok(AuditFlags.kind("auxiliary verb").equals("verb") && AuditFlags.kind("Adjektiv").equals("adjective"), "kinds");
         ok(AuditFlags.related("gleich", "gleiche") && !AuditFlags.related("same", "different"), "related words");
     }

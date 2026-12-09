@@ -33,7 +33,8 @@ import java.util.concurrent.Future;
  * and after 5 such blocks the run stops and keeps what it has. Pictures are never downloaded.
  *
  * Usage: java ... LookupAudit --words FILE --out DIR [--assets DIR] [--fake FIXTURES_DIR] [--interval-ms 1000]
- *        [--max-minutes 50] [--pictures dry|search] [--no-meaning] [--limit N]
+ *        [--max-minutes 50] [--pictures dry|search] [--no-meaning] [--limit N] [--learning de|en|none]
+ *        or: java ... LookupAudit --reflag RUN/lookups.jsonl --out DIR   (a run's flags again, as the checks are now)
  */
 final class LookupAudit {
     // ================================================================== the app's data (as Lexicon.load)
@@ -144,7 +145,18 @@ final class LookupAudit {
         private int blocks;
         private volatile boolean aborted;
         final List<String> blockLog = new ArrayList<>();
+        /** Why Google's requests for a text failed (by the text asked): a backup answer says why it was needed. */
+        private final Map<String, List<String>> googleErrors = new HashMap<>();
         PrintStream log = System.err;
+
+        synchronized List<String> googleErrors(String text) {
+            return new ArrayList<>(googleErrors.getOrDefault(text, new ArrayList<>()));
+        }
+
+        private synchronized void noteGoogle(String url, String what) {
+            String q = params(url).get("q");
+            if (q != null) googleErrors.computeIfAbsent(q, k -> new ArrayList<>()).add(params(url).get("sl") + ">" + params(url).get("tl") + ": " + what);
+        }
 
         Web(Transport transport) {
             this.transport = transport;
@@ -206,6 +218,9 @@ final class LookupAudit {
                 Reply r;
                 try {
                     r = transport.fetch(url, Math.max(timeoutMs, 3000), ua);
+                } catch (IOException | RuntimeException e) {
+                    if (g.equals("google")) noteGoogle(url, e.toString());
+                    throw e;
                 } finally {
                     synchronized (this) {
                         counts.merge(g, 1, Integer::sum);
@@ -218,7 +233,17 @@ final class LookupAudit {
                     throw new IOException(meaning ? "HTTP 429" : "http 429");
                 }
                 if (r.code == 404 && meaning) return "";
-                if (r.code / 100 != 2) throw new IOException((meaning ? "HTTP " : "http ") + r.code);
+                if (r.code / 100 != 2) {
+                    if (g.equals("google")) noteGoogle(url, "http " + r.code);
+                    throw new IOException((meaning ? "HTTP " : "http ") + r.code);
+                }
+                if (g.equals("google")) {
+                    try {
+                        Services.parseGoogle(r.body, Lang.EN);
+                    } catch (IOException | RuntimeException e) {
+                        noteGoogle(url, "answer not read: " + e + " — " + (r.body.length() > 200 ? r.body.substring(0, 200) : r.body));
+                    }
+                }
                 return r.body;
             }
         }
@@ -369,6 +394,8 @@ final class LookupAudit {
         Lookup instant, service, shown;
         boolean instantReplaced, correctedWord;
         String failure = "";
+        /** Why Google failed, when the backup service answered. */
+        List<String> googleErrors = new ArrayList<>();
         List<String> bases = new ArrayList<>();
         List<String> kinds = new ArrayList<>();
         String shownKind = "";
@@ -490,6 +517,7 @@ final class LookupAudit {
             }
             rec.service = r;
             rec.correctedWord = corrected;
+            if (r != null && Services.NAMES[Services.MYMEMORY].equals(r.service)) rec.googleErrors = web.googleErrors(query);
             if (fail != null) {
                 Throwable c = fail.getCause();
                 rec.failure = fail.getMessage() + (c != null ? " (" + c + ")" : "");
@@ -568,6 +596,7 @@ final class LookupAudit {
         f.shown = rec.shown;
         f.dict = rec.dict;
         f.words = rec.shown == null ? null : d.words(rec.shown.source);
+        if (rec.shown != null) for (Lang t : rec.shown.source.targets()) if (d.words(t) != null) f.targetWords.put(t, d.words(t));
         f.bases = rec.bases;
         f.errors.addAll(rec.errors);
         if (rec.meaning != null) {
@@ -952,6 +981,7 @@ final class LookupAudit {
             j.close();
         }
         j.strings("errors", r.errors);
+        j.strings("google_errors", r.googleErrors);
         j.key("flags");
         j.raw("[");
         for (int i = 0; i < r.flags.size(); i++) {
@@ -1077,6 +1107,11 @@ final class LookupAudit {
             else if (i + 1 < args.length) o.put(a.substring(2), args[++i]);
             else throw new IllegalArgumentException("missing value for " + a);
         }
+        if (o.containsKey("reflag")) {
+            reflag(Paths.get(o.get("reflag")), Paths.get(o.getOrDefault("out", "audit-out")),
+                    load(Paths.get(o.getOrDefault("assets", "app/src/main/assets"))));
+            return;
+        }
         Path words = Paths.get(o.getOrDefault("words", "tools/audit/words.txt"));
         Path out = Paths.get(o.getOrDefault("out", "audit-out"));
         Path assets = Paths.get(o.getOrDefault("assets", "app/src/main/assets"));
@@ -1085,6 +1120,9 @@ final class LookupAudit {
         Files.createDirectories(out);
 
         Data d = load(assets);
+        // the language being learned decides a word both languages have (war, Bank): German, as for most users
+        String learning = o.getOrDefault("learning", "de");
+        d.resolver.learning = learning.equals("none") ? null : Lang.of(learning);
         Transport t = o.containsKey("fake") ? new FakeTransport(Paths.get(o.get("fake")), d) : HTTP;
         Web web = new Web(t);
         web.intervalMs = Long.parseLong(o.getOrDefault("interval-ms", "1000"));
@@ -1160,6 +1198,124 @@ final class LookupAudit {
         Files.write(out.resolve("status.json"), (s + "\n").getBytes(StandardCharsets.UTF_8));
         System.err.println("audit: " + done + " of " + list.size() + " words written" + (stop.isEmpty() ? "" : " (" + stop + ")")
                 + ", requests " + web.counts());
+    }
+
+    // ================================================================== flags again, for a run already made
+
+    /**
+     * Reads a run's lookups.jsonl and writes it again to OUT/lookups.jsonl and OUT/status.json with the flags as
+     * {@link AuditFlags} gives them now (the answers are not looked up again): to see what a change of the
+     * checks does to a live run.
+     */
+    static void reflag(Path in, Path out, Data d) throws IOException {
+        Files.createDirectories(out);
+        Map<String, Integer> counts = new java.util.TreeMap<>();
+        int n = 0;
+        StringBuilder all = new StringBuilder();
+        for (String line : Files.readAllLines(in, StandardCharsets.UTF_8)) {
+            if (line.trim().isEmpty()) continue;
+            Map<String, Object> m = Json.obj(Json.parse(line));
+            List<AuditFlags.Flag> flags = AuditFlags.check(facts(m, d));
+            StringBuilder fl = new StringBuilder("[");
+            for (int i = 0; i < flags.size(); i++) {
+                counts.merge(flags.get(i).code, 1, Integer::sum);
+                fl.append(i > 0 ? "," : "").append("{\"code\":").append(Json.quote(flags.get(i).code))
+                        .append(",\"why\":").append(Json.quote(flags.get(i).why)).append('}');
+            }
+            fl.append(']');
+            int at = line.lastIndexOf(",\"flags\":[");
+            int end = line.lastIndexOf("],\"ms\":");
+            all.append(at < 0 || end < at ? line : line.substring(0, at) + ",\"flags\":" + fl + line.substring(end + 1)).append('\n');
+            n++;
+        }
+        Files.write(out.resolve("lookups.jsonl"), all.toString().getBytes(StandardCharsets.UTF_8));
+        J s = new J();
+        s.open();
+        s.field("words_total", n);
+        s.field("words_done", n);
+        s.field("stopped_early", false);
+        s.field("stop_reason", "");
+        s.field("blocks", 0);
+        s.strings("block_log", new ArrayList<>());
+        s.field("minutes", 0);
+        s.field("network", "reflagged");
+        s.field("pictures", "dry");
+        s.field("meanings", true);
+        s.key("requests");
+        s.open();
+        s.close();
+        s.key("flags");
+        s.open();
+        for (Map.Entry<String, Integer> e : counts.entrySet()) s.field(e.getKey(), e.getValue());
+        s.close();
+        s.close();
+        Files.write(out.resolve("status.json"), (s + "\n").getBytes(StandardCharsets.UTF_8));
+        System.err.println("reflagged " + n + " words: " + counts);
+    }
+
+    /** The facts of one written record (see {@link #json}). */
+    static AuditFlags.Facts facts(Map<String, Object> m, Data d) {
+        AuditFlags.Facts f = new AuditFlags.Facts();
+        f.typed = str(m, "query");
+        Lang src = Lang.of(str(m, "source"));
+        Map<String, Object> res = Json.obj(m, "results");
+        if (src != null && res != null) {
+            List<Lookup.Result> rs = new ArrayList<>();
+            for (Lang t : src.targets()) {
+                Map<String, Object> r = Json.obj(res, t.code);
+                if (r != null) rs.add(new Lookup.Result(t, str(r, "text"), senses(Json.arr(r, "senses"))));
+            }
+            String q = str(m, "prepared").isEmpty() ? f.typed : str(m, "prepared");
+            f.shown = new Lookup(q, src, rs, str(m, "service"), 0, str(m, "suggestion"), str(m, "base_form"), str(m, "chosen_sense"));
+            f.words = d.words(src);
+            for (Lang t : src.targets()) if (d.words(t) != null) f.targetWords.put(t, d.words(t));
+        }
+        Map<String, Object> dict = Json.obj(m, "dict");
+        if (dict != null) {
+            StringBuilder line = new StringBuilder(str(dict, "word"));
+            for (Lang t : Lang.values()) {
+                List<Lookup.Sense> ss = senses(Json.arr(dict, t.code));
+                if (ss.isEmpty()) continue;
+                line.append('\t').append(t.code).append('=');
+                for (int i = 0; i < ss.size(); i++)
+                    line.append(i > 0 ? ";" : "").append(ss.get(i).pos).append(':').append(String.join(",", ss.get(i).terms));
+            }
+            f.dict = Dict.parse(line.toString(), 0);
+        }
+        List<Object> bases = Json.arr(m, "app_base_forms");
+        if (bases != null) for (Object b : bases) if (Json.str(b) != null) f.bases.add((String) b);
+        List<Object> errors = Json.arr(m, "errors");
+        if (errors != null) for (Object e : errors) if (Json.str(e) != null) f.errors.add((String) e);
+        Map<String, Object> mean = Json.obj(m, "meaning");
+        if (mean != null) {
+            f.meaningLoaded = true;
+            f.meaningEmpty = Json.num(mean, "senses", 0) == 0 && str(mean, "definition").isEmpty();
+            f.meaningLemma = str(mean, "lemma");
+            f.meaningKind = str(mean, "kind");
+        }
+        Map<String, Object> pic = Json.obj(m, "picture");
+        if (pic != null && !str(pic, "image").isEmpty()) {
+            f.pictureKeyword = str(pic, "keyword");
+            f.pictureSource = str(pic, "source");
+        }
+        return f;
+    }
+
+    private static String str(Map<String, Object> m, String k) {
+        String v = m == null ? null : Json.str(m, k);
+        return v == null ? "" : v;
+    }
+
+    private static List<Lookup.Sense> senses(List<Object> list) {
+        List<Lookup.Sense> out = new ArrayList<>();
+        if (list != null) for (Object o : list) {
+            Map<String, Object> s = Json.obj(o);
+            List<String> terms = new ArrayList<>();
+            List<Object> ts = Json.arr(s, "terms");
+            if (ts != null) for (Object t : ts) if (Json.str(t) != null) terms.add((String) t);
+            if (!terms.isEmpty()) out.add(new Lookup.Sense(str(s, "kind"), terms));
+        }
+        return out;
     }
 
     private static int write(Writer w, ArrayDeque<Future<Record>> pending, boolean all, Map<String, Integer> flagCounts)

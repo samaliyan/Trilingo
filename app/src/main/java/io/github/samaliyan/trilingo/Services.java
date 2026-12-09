@@ -85,6 +85,8 @@ final class Services {
             if (dict != null) {
                 for (Object d : dict) {
                     Map<String, Object> dm = Json.obj(d);
+                    // a group of the word as the first part of compounds (Hunde-: canine, Hör-: aural): not the word
+                    if (combining(Json.str(dm, "base_form"))) continue;
                     List<String> terms = new ArrayList<>();
                     List<Object> ts = Json.arr(dm, "terms");
                     if (ts != null) for (Object t : ts) if (Json.str(t) != null) terms.add((String) t);
@@ -96,7 +98,7 @@ final class Services {
                         }
                     }
                     addSense(senses, Json.str(dm, "pos"), terms);
-                    String bf = Json.str(dm, "base_form");
+                    String bf = baseForm(Json.str(dm, "base_form"));
                     if (bf != null && (base == null || "verb".equals(Json.str(dm, "pos")))) base = bf;
                     if (bf != null) {
                         groupBase.add(bf);
@@ -122,11 +124,12 @@ final class Services {
             if (dict != null) {
                 for (Object d : dict) {
                     List<Object> da = Json.arr(d);
+                    if (combining(Json.str(Json.at(da, 3)))) continue;
                     List<String> terms = new ArrayList<>();
                     List<Object> ts = Json.arr(Json.at(da, 1));
                     if (ts != null) for (Object t : ts) if (Json.str(t) != null) terms.add((String) t);
                     addSense(senses, Json.str(Json.at(da, 0)), terms);
-                    String bf = Json.str(Json.at(da, 3));
+                    String bf = baseForm(Json.str(Json.at(da, 3)));
                     if (bf != null && (base == null || "verb".equals(Json.str(Json.at(da, 0))))) base = bf;
                     if (bf != null) {
                         groupBase.add(bf);
@@ -155,6 +158,19 @@ final class Services {
         Answer ans = new Answer(new Lookup.Result(target, t, senses), src, cands, suggestion(spell));
         ans.baseForm = base == null ? "" : Text.clean(base);
         return ans;
+    }
+
+    /** A base form that is the first part of compounds ("Hunde-"). */
+    private static boolean combining(String bf) {
+        return bf != null && bf.trim().endsWith("-");
+    }
+
+    /** A base form without the exclamation mark an interjection's has ("Danke!", "Oh!"); null for none. */
+    private static String baseForm(String bf) {
+        if (bf == null) return null;
+        String b = bf.trim();
+        while (b.endsWith("!")) b = b.substring(0, b.length() - 1).trim();
+        return b.isEmpty() ? null : b;
     }
 
     /** Cleans Google's correction (it may carry <b>/<i> marks); "" when there is none. */

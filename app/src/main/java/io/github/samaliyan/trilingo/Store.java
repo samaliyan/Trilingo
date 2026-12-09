@@ -518,15 +518,19 @@ final class Store {
         if (v == null) {
             Lang l = course(app).learning == Lang.EN ? Lang.EN : Lang.DE;
             p.edit().putString(K_LEARNING, l.code).apply();     // the earlier choice, once
+            Lexicon.setLearning(l);
             return l;
         }
-        return Lang.EN.code.equals(v) ? Lang.EN : Lang.DE;
+        Lang l = Lang.EN.code.equals(v) ? Lang.EN : Lang.DE;
+        Lexicon.setLearning(l);                                 // also after a backup was restored
+        return l;
     }
 
     /** Sets the language being learned; the plan, the Grammar screen and Listen & write follow it. */
     void setLearning(Lang l) {
         Lang x = l == Lang.EN ? Lang.EN : Lang.DE;
         p.edit().putString(K_LEARNING, x.code).putString(K_GRAMMAR_LANG, x.code).putString(K_DICTATION, x.code).apply();
+        Lexicon.setLearning(x);
         Course c = course(app);
         if (c.learning != x) {
             c.learning = x;

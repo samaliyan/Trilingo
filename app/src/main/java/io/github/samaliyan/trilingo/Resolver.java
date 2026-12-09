@@ -129,16 +129,44 @@ final class Resolver {
                 }
             }
         }
+        // a word both languages have, read as German by someone learning German (war, Bank): decided here, so
+        // the built-in dictionary's instant answer and the service both take it as German
+        if (forced == null && p.source == null && Words.guessLatin(en, de, p.text) == null) p.source = forLearner(p.text);
         return p;
     }
 
-    /** English or German for Latin text (word lists, then German compounds); null when unsure. */
+    /** English or German for Latin text (word lists, then German compounds, then the learner's language); null when unsure. */
     Lang guess(String text) {
         Lang g = Words.guessLatin(en, de, text);
-        if (g != null || compounds == null || text == null || Text.hasPersian(text)) return g;
+        if (g != null || text == null || Text.hasPersian(text)) return g;
         String t = Text.clean(text);
-        if (!t.contains(" ") && !(en != null && en.known(t)) && compounds.split(t, true) != null) return Lang.DE;
-        return null;
+        if (compounds != null && !t.contains(" ") && !(en != null && en.known(t)) && compounds.split(t, true) != null) return Lang.DE;
+        return forLearner(t);
+    }
+
+    /**
+     * The language being learned (German or English; null = not known), which decides a word both lists have:
+     * see {@link #forLearner}.
+     */
+    volatile Lang learning;
+
+    /**
+     * German for a single word both word lists have, when German is being learned and the word reads as German:
+     * a noun written with its capital as the German list writes it ("Bank", "Art", "Tor"), or a small word more
+     * common in German than in English ("war" is the 33rd German word, a form of sein; "bald", "also", "fast").
+     * The service would take these for English (war → جنگ). Null otherwise: someone learning English keeps the
+     * service's choice, and a lower-case "bank" or "kind" stays English.
+     */
+    Lang forLearner(String text) {
+        if (learning != Lang.DE || en == null || de == null || text == null) return null;
+        String t = Text.clean(text);
+        if (t.length() < 2 || t.contains(" ") || Text.hasPersian(t) || !Text.hasLetter(t)) return null;
+        int rd = de.rank(t);
+        if (rd < 0) return null;
+        String canon = de.canonical(t);
+        if (Character.isUpperCase(canon.charAt(0))) return Character.isUpperCase(t.charAt(0)) ? Lang.DE : null;
+        int re = en.rank(t);
+        return re < 0 || (rd < re && rd < 5000) ? Lang.DE : null;
     }
 
     /**
@@ -189,6 +217,10 @@ final class Resolver {
     String germanCase(String word) {
         String w = Text.clean(word);
         if (w.isEmpty() || w.contains(" ")) return w;
+        // a noun typed with its capital stays one, though the word list writes a more common small word the same
+        // way (Schale, not "schale" of schal; Weise, not weise; Schloss, not "schloss" of schließen)
+        if (Character.isUpperCase(w.charAt(0)) && (nouns != null && nouns.exact(w) != null
+                || deDict != null && deDict.find(w) != null && deDict.find(w).word.equals(w))) return w;
         if (de != null && de.known(w)) return de.canonical(w);
         if (nouns != null && Character.isLowerCase(w.charAt(0)) && nouns.lookup(w) != null) return Compounds.capital(w);
         return w;
@@ -287,12 +319,18 @@ final class Resolver {
             }
             case EN: {
                 add(out, IRREGULAR_EN.get(low), w);
+                // an irregular form has that one dictionary form: is → be (not "bee" or "i"), has → have (not "ha")
+                if (IRREGULAR_EN.containsKey(low)) break;
                 add(out, EnglishVerbs.lemma(low), w);
                 String l = EnglishVerbs.lemma(low);
+                if (l != null && !l.equals(low) && !low.startsWith(l.substring(0, Math.max(1, l.length() - 1)))) {
+                    out.removeIf(x -> en != null && !en.known(x));
+                    break;
+                }
                 // running → run, not rune: a doubled letter before -ing/-ed is not a dropped e
                 boolean doubled = l != null && low.length() > l.length() + 1 && low.startsWith(l)
                         && low.charAt(l.length()) == l.charAt(l.length() - 1);
-                if (l != null && !l.equals(low) && !doubled) add(out, l + "e", w);
+                if (l != null && !l.equals(low) && !doubled && (low.endsWith("ing") || low.endsWith("ed"))) add(out, l + "e", w);
                 if (low.endsWith("ies")) add(out, low.substring(0, low.length() - 3) + "y", w);
                 if (low.endsWith("ier") || low.endsWith("iest"))                   // happier, happiest → happy
                     add(out, low.substring(0, low.length() - (low.endsWith("ier") ? 3 : 4)) + "y", w);

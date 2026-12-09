@@ -39,6 +39,8 @@ final class AuditFlags {
         Dict.Entry dict;
         /** The source language's word list (may be null). */
         Words words;
+        /** The word lists of the languages translated into (may be empty): a word they have is no "untranslated". */
+        final java.util.Map<Lang, Words> targetWords = new java.util.EnumMap<>(Lang.class);
         /** The app's own dictionary forms of the word (Resolver.bases). */
         List<String> bases = new ArrayList<>();
         /** Whether the meaning card was loaded at all, and what it said. */
@@ -59,6 +61,13 @@ final class AuditFlags {
     /** Every code, in the order the report lists them. */
     static final List<String> ALL = Arrays.asList(EMPTY, ERROR, UNTRANSLATED, LATIN_IN_FA, FA_SINGLE, FA_NOT_IN_DICT,
             PERSIAN_VERB_FORM, KIND_MISMATCH, BASE_FORM_ODD, PICTURE_OFF, NO_MEANING, FALLBACK);
+
+    /** English and German verb forms the app has no dictionary form for (they are their own entries). */
+    private static final Set<String> CONJUGATED = new HashSet<>(Arrays.asList("am", "are", "is", "was", "were", "did", "does",
+            "could", "should", "would", "might", "must", "can", "will", "shall", "may", "went", "had", "has"));
+
+    /** Word kinds of content words, which Persian should list as the other translation does. */
+    private static final Set<String> CONTENT = new HashSet<>(Arrays.asList("noun", "verb", "adjective", "adverb"));
 
     static List<Flag> check(Facts f) {
         List<Flag> out = new ArrayList<>();
@@ -93,6 +102,8 @@ final class AuditFlags {
         for (Lookup.Result r : l.results) {
             if (r.lang == Lang.FA || !Text.key(r.text).equals(q)) continue;
             if (f.dict != null && dictHas(f.dict, r.lang, l.query)) continue;      // fair → fair, Hotel → hotel
+            Words tw = f.targetWords.get(r.lang);
+            if (tw != null && tw.known(Text.clean(r.text)) && f.dict == null) continue;  // okay → okay: German says it too
             out.add(new Flag(UNTRANSLATED, r.lang.code + " answer is the word itself: \"" + r.text + "\""));
         }
     }
@@ -111,6 +122,19 @@ final class AuditFlags {
         Lookup.Result fa = l.result(Lang.FA), other = l.result(l.source == Lang.DE ? Lang.EN : Lang.DE);
         if (fa == null || other == null) return;
         Set<String> otherKinds = kinds(other.senses);
+        // Without the built-in dictionary nothing could add the Persian kinds: only a base form whose other
+        // translation has a content word kind is worth a look. An inflected form (geht → می رود) or a small word
+        // (pronoun, article, preposition …) rightly has one Persian word.
+        Set<String> dictFa = f.dict == null ? new HashSet<>() : kinds(f.dict.targets.getOrDefault(Lang.FA, new ArrayList<>()));
+        boolean content = false;
+        for (String k : otherKinds) content |= CONTENT.contains(k);
+        boolean inflected = !f.bases.isEmpty() || !Text.clean(l.baseForm).isEmpty() && !Text.key(l.baseForm).equals(Text.key(l.query));
+        if (f.dict == null && (!content || inflected)) return;
+        if (f.dict != null) {
+            boolean missing = false;
+            for (String k : dictFa) missing |= !kinds(fa.senses).contains(k);
+            if (!missing) return;                                       // the dictionary has no more to add
+        }
         if (fa.senses.isEmpty() && !other.senses.isEmpty()) {
             out.add(new Flag(FA_SINGLE, "Persian gives only \"" + fa.text + "\" with no word kinds, " + other.lang.code
                     + " lists " + String.join(", ", otherKinds)));
@@ -140,6 +164,9 @@ final class AuditFlags {
             for (String t : other.senses.get(0).terms) agree |= dictHas(f.dict, otherLang, t);
         if (!agree) return;
         if (dictHas(f.dict, Lang.FA, fa.text)) return;
+        // one holds the other (به طور طبیعی · طبیعی; درست است · درست): the same meaning
+        String m = norm(fa.text);
+        for (String t : dictFa) if (norm(t).length() >= 2 && (m.contains(norm(t)) || norm(t).contains(m))) return;
         out.add(new Flag(FA_NOT_IN_DICT, "Persian \"" + fa.text + "\" is not in the built-in dictionary's "
                 + String.join("، ", dictFa) + " (" + otherLang.code + " \"" + other.text + "\" agrees with the dictionary)"));
     }
@@ -159,6 +186,10 @@ final class AuditFlags {
         }
         if (!verb && l.source == Lang.EN && q.toLowerCase(Locale.ROOT).startsWith("to ")) verb = true;
         boolean infinitive = PersianVerbs.isVerbInfinitive(main) || PersianVerbs.isInfinitive(lastWord(main));
+        for (String w : main.split(" ")) infinitive |= PersianVerbs.isVerbInfinitive(w);     // دست کشیدن از تلاش
+        // a verb form typed (went, did, are, hätte): a conjugated Persian verb is its right translation
+        if (!q.contains(" ") && !q.toLowerCase(Locale.ROOT).startsWith("to ") && !f.bases.isEmpty()) infinitive = true;
+        if (CONJUGATED.contains(q.toLowerCase(Locale.ROOT))) infinitive = true;
         boolean order = Polish.infinitive(main) != null;              // روشن کنید: a compound verb's order
         if (verb && !infinitive || order)
             out.add(new Flag(PERSIAN_VERB_FORM, "a verb, but Persian shows \"" + main + "\", not an infinitive (…تن/…دن)"
@@ -178,7 +209,7 @@ final class AuditFlags {
             out.add(new Flag(KIND_MISMATCH, "meaning card is a " + mk + " (" + f.meaningLemma + ") but the translations are "
                     + String.join(", ", tk)));
         String lemma = Text.clean(f.meaningLemma), typed = Text.clean(l.query), base = Text.clean(l.baseForm);
-        if (!lemma.isEmpty() && !base.isEmpty() && !Text.key(lemma).equals(Text.key(typed))
+        if (!lemma.isEmpty() && !base.isEmpty() && !Text.key(lemma).equals(Text.key(typed)) && !sameBase(base, lemma, typed)
                 && !Text.key(lemma).equals(Text.key(base)) && !Text.key(base).equals(Text.key(typed)))
             out.add(new Flag(KIND_MISMATCH, "meaning card is for \"" + lemma + "\", the service's base form is \"" + base + "\""));
     }
@@ -186,13 +217,15 @@ final class AuditFlags {
     /** The service's dictionary form is not a word, unrelated to the typed one, or not one the app would derive. */
     private static void baseFormOdd(Facts f, Lookup l, List<Flag> out) {
         String b = Text.clean(l.baseForm), q = Text.clean(l.query);
-        if (b.isEmpty() || Text.key(b).equals(Text.key(q))) return;
+        if (b.isEmpty() || Text.key(b).equals(Text.key(q)) || sameBase(b, q, q)) return;
         Lang src = l.source;
         boolean known = f.words != null && Spelling.known(f.words, b) || f.dict != null && Text.key(f.dict.word).equals(Text.key(b));
         if (f.words != null && !known && src != Lang.FA && !b.contains(" "))
             out.add(new Flag(BASE_FORM_ODD, "base form \"" + b + "\" is not in the " + src.code + " word list"));
         boolean inBases = false;
         for (String x : f.bases) inBases |= Text.key(x).equals(Text.key(b));
+        // a form of a built-in irregular verb (wäre → sein, hätte → haben)
+        if (src == Lang.DE && b.equalsIgnoreCase(GermanVerbs.knownLemma(q) == null ? "" : GermanVerbs.knownLemma(q))) inBases = true;
         if (!inBases && commonPrefix(b.toLowerCase(Locale.ROOT), q.toLowerCase(Locale.ROOT)) < 2)
             out.add(new Flag(BASE_FORM_ODD, "base form \"" + b + "\" looks unrelated to \"" + q + "\""));
         else if (!inBases && !f.bases.isEmpty())
@@ -227,9 +260,13 @@ final class AuditFlags {
         String p = pos == null ? "" : pos.trim().toLowerCase(Locale.ROOT);
         if (p.isEmpty() || p.equals("-") || p.equals("meaning")) return "";
         if (p.startsWith("adj")) return "adjective";
-        if (p.startsWith("adv") || p.equals("particle")) return "adverb";
+        // German Wiktionary's finer kinds: Temporaladverb, Modalpartikel, Possessivpronomen, Kontraktion (im)
+        if (p.startsWith("adv") || p.endsWith("adverb") || p.equals("particle") || p.endsWith("partikel")) return "adverb";
+        if (p.endsWith("pronoun") || p.endsWith("pronomen")) return "pronoun";   // before "noun"
+        if (p.equals("kontraktion")) return "preposition";
         if (p.contains("verb")) return "verb";                      // auxiliary verb, phrasal verb
         if (p.contains("noun") || p.startsWith("substantiv")) return "noun";
+        if (p.equals("artikel")) return "article";
         if (p.startsWith("determiner") || p.startsWith("article")) return "article";
         if (p.startsWith("numeral") || p.equals("number")) return "number";
         return p;
@@ -237,9 +274,10 @@ final class AuditFlags {
 
     private static boolean compatible(String k, Set<String> tk) {
         if (tk.contains(k)) return true;
-        if (k.equals("article") || k.equals("pronoun")) return tk.contains("article") || tk.contains("pronoun");
-        if (k.equals("preposition") || k.equals("conjunction") || k.equals("adverb"))
-            return tk.contains("preposition") || tk.contains("conjunction") || tk.contains("adverb");
+        if (k.equals("article") || k.equals("pronoun") || k.equals("number"))       // ein: a number, an article
+            return tk.contains("article") || tk.contains("pronoun") || tk.contains("number");
+        if (k.equals("preposition") || k.equals("conjunction") || k.equals("adverb") || k.equals("interjection"))
+            return tk.contains("preposition") || tk.contains("conjunction") || tk.contains("adverb") || tk.contains("interjection");
         return false;
     }
 
@@ -268,8 +306,27 @@ final class AuditFlags {
 
     /** Compared without case, "to", articles, Persian letter forms and half spaces. */
     private static String norm(String s) {
-        String t = Text.unifyPersian(Text.clean(s)).replace("‌", "").toLowerCase(Locale.ROOT);
-        return t.replaceFirst("^(to|the|a|an|der|die|das|ein|eine|sich) ", "");
+        String t = Text.unifyPersian(Text.clean(s)).replace("‌", "").toLowerCase(Locale.ROOT)
+                .replaceFirst("^(to|the|a|an|der|die|das|ein|eine|sich) ", "").replace(" ", "");
+        // Persian written with or without vowel marks and hamza (واقعا · واقعاً, متاسفم · متأسفم)
+        StringBuilder b = new StringBuilder();
+        for (char c : t.toCharArray()) {
+            if (c >= 0x064B && c <= 0x065F || c == 0x0670) continue;
+            b.append(c == 'أ' || c == 'إ' || c == 'آ' ? 'ا' : c == 'ؤ' ? 'و' : c == 'ئ' ? 'ی' : c);
+        }
+        return b.toString();
+    }
+
+    /**
+     * The service's dictionary form and the app's are the same word written differently: an exclamation mark
+     * (Danke!), "to" (to go → go), Persian with or without alef madda / half spaces (آب · اب).
+     */
+    static boolean sameBase(String base, String other, String typed) {
+        String b = Text.clean(base).replaceAll("!+$", ""), o = Text.clean(other), t = Text.clean(typed);
+        if (b.equalsIgnoreCase(o) || b.equalsIgnoreCase(t)) return true;
+        if (t.toLowerCase(Locale.ROOT).startsWith("to ") && b.equalsIgnoreCase(t.substring(3))) return true;
+        String nb = norm(b);
+        return !nb.isEmpty() && (nb.equals(norm(o)) || nb.equals(norm(t)));
     }
 
     static boolean hasLatin(String s) {
@@ -310,6 +367,7 @@ final class AuditFlags {
     static boolean related(String a, String b) {
         if (a.equals(b)) return true;
         int min = Math.min(a.length(), b.length());
-        return min >= 4 && commonPrefix(a, b) >= Math.min(5, min);
+        if (min >= 4 && (a.endsWith(b) || b.endsWith(a))) return true;     // Weidenbaum ~ baum (a compound)
+        return min >= 4 && commonPrefix(a, b) >= Math.min(5, min - 1);  // hört ~ hören, gleich ~ gleiche
     }
 }

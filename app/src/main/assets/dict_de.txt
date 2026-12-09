@@ -59,11 +59,14 @@ jetzt	en=adverb:now,right now,nowadays	fa=adverb:حالا,الان,اکنون
 dann	en=adverb:then	fa=adverb:بعد,سپس
 Aus	en=noun:end,touch	fa=noun:پایان,بیرون
 aus	en=preposition:from,out of,of;adverb:over,off,out of x	fa=preposition:از,بیرون از;adverb:خاموش,تمام
+meine	en=determiner:my;pronoun:mine	fa=determiner:مال من;pronoun:مال من
 um	en=preposition:about,around,round,at	fa=preposition:دور,حول,ساعت,برای
 im	en=preposition:in the	fa=preposition:در
 mein	en=pronoun:my	fa=pronoun:مال من,من
 doch	en=adverb:but,though,yet,nonetheless;particle:yes	fa=particle:چرا,که,آخر;adverb:با این حال
+alles	en=pronoun:everything,all	fa=pronoun:همه چیز,همه
 weiß	en=adjective:white	fa=adjective:سفید
+keine	en=determiner:no,not any;pronoun:none	fa=determiner:هیچ;pronoun:هیچ‌کدام
 Oder	en=conjunction:or	fa=conjunction:یا
 nach	en=preposition:to,at,after,as to	fa=preposition:به,بعد از,به سوی,طبق
 Nichts	en=noun:void,nothingness,zero	fa=noun:نیستی,هیچ
@@ -92,6 +95,7 @@ sagen	en=verb:say,tell	fa=verb:گفتن
 machen	en=verb:make,do,put,go	fa=verb:کردن,انجام دادن,ساختن
 danke	en=particle:thanks,thank you	fa=particle:ممنون,مرسی,متشکرم
 sehr	en=particle:very,positively,much	fa=particle:خیلی,بسیار
+alle	en=pronoun:all,everyone,everybody;determiner:all,every	fa=pronoun:همه,همگی;determiner:همه,هر
 denn	en=conjunction:because,since;particle:than	fa=conjunction:چون,زیرا;particle:مگر,پس
 Mann	en=noun:man,men	fa=noun:مرد,شوهر
 tun	en=verb:do,put,work,act	fa=verb:کردن,انجام دادن,گذاشتن
@@ -101,11 +105,14 @@ gehen	en=verb:go,walk,sell,last	fa=verb:رفتن,راه رفتن
 Sehen	en=noun:seeing,sight	fa=noun:بینایی,دیدن
 sehen	en=verb:see,look	fa=verb:دیدن
 vielleicht	en=adverb:maybe,perhaps,possibly	fa=adverb:شاید,احتمالاً
+einem	en=determiner:a,an,one;pronoun:one	fa=determiner:یک;pronoun:یکی
 wer	en=pronoun:who,somebody	fa=pronoun:چه کسی,کی
 euch	en=pronoun:you	fa=pronoun:برایتان,به شما,شما را
+einer	en=determiner:a,an,one;pronoun:one,someone	fa=determiner:یک;pronoun:یکی,کسی
 über	en=preposition:over,above,during,beyond;adverb:beyond	fa=preposition:بالای,روی,درباره,از طریق
 Wissen	en=noun:knowledge	fa=noun:دانش,شناخت,آگاهی
 wissen	en=verb:know	fa=verb:دانستن
+deine	en=determiner:your;pronoun:yours	fa=determiner:مال تو;pronoun:مال تو
 müssen	en=verb:must,have to	fa=verb:مجبور بودن,بایستن
 nie	en=adverb:never	fa=adverb:هرگز,هیچ‌وقت
 wirklich	en=adjective:real,natural,true;adverb:really	fa=adjective:واقعی;adverb:واقعاً
@@ -115,6 +122,7 @@ Weg	en=noun:way,path,route	fa=noun:راه,مسیر
 weg	en=adverb:away,be gone	fa=adverb:دور,رفته
 Würde	en=noun:dignity,honour,title	fa=noun:شأن,وقار,کرامت
 am	en=preposition:at the,on the	fa=preposition:در,کنار
+des	en=determiner:the,of the	fa=determiner:این,آن
 einfach	en=adjective:easy,simple,simply,single	fa=adjective:ساده,آسان;adverb:به سادگی,فقط
 Leben	en=noun:life	fa=noun:زندگی,حیات
 leben	en=verb:live	fa=verb:زندگی کردن,زنده بودن
@@ -211,6 +219,7 @@ erst	en=adverb:first,only,just;particle:certainly,especially,positively	fa=adver
 Rein	en=adjective:pure,clean	fa=adjective:پاک
 rein	en=adjective:clean,pure;adverb:in	fa=adjective:پاک,خالص,تمیز;adverb:داخل
 nehmen	en=verb:take,seize	fa=verb:گرفتن,برداشتن
+eines	en=determiner:a,an,one;pronoun:one	fa=determiner:یک;pronoun:یکی
 glauben	en=verb:believe in,believe	fa=verb:باور کردن,فکر کردن
 bringen	en=verb:take,bring	fa=verb:آوردن,بردن
 genug	en=pronoun:enough,sufficient	fa=pronoun:کافی,بس
