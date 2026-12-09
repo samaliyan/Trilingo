@@ -98,6 +98,7 @@ final class Store {
                 history(app);
                 notebook(app);
                 course(app);
+                grammarProgress(app);
             } catch (RuntimeException ignored) {
                 // r reads what is missing itself
             }

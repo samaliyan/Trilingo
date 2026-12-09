@@ -380,7 +380,7 @@ public final class LearnActivity extends Activity {
         });
         start.setEnabled(any || t.lessonsToday == 0);
         today.addView(start, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
-        int streak = nb.progress.streak(now);
+        int streak = Streak.combined(nb.progress, Store.grammarProgress(this), now);
         TextView st = ui.text(13, ui.sub, Ui.REGULAR);
         st.setText(getResources().getQuantityString(R.plurals.streak_days, streak, streak)
                 + " · " + getString(R.string.learn_new_per_day, t.dailyNew));
@@ -447,7 +447,7 @@ public final class LearnActivity extends Activity {
         }
         LinearLayout wr = row(Icons.Kind.CARDS, getString(R.string.learn_weak_words, weakList.size()),
                 weakList.isEmpty() ? getString(R.string.learn_weak_none) : names.toString());
-        wr.setOnClickListener(v -> drill(-1));
+        wr.setOnClickListener(v -> startActivity(new Intent(this, MistakesActivity.class)));   // words and grammar, together
         c.addView(wr, Page.full(0, ui.dp(8)));
         // the word drills (articles, verb forms, saying) are in the Practice tab; Progress and the reminder in Me
     }
@@ -936,7 +936,7 @@ public final class LearnActivity extends Activity {
         Course.Track t = course.track(lang());
         c.addView(summaryBox(getString(R.string.learn_tomorrow), getString(R.string.learn_tomorrow_plan, tomorrow, t.dailyNew)),
                 Page.full(0, ui.dp(10)));
-        int streak = nb.progress.streak(now);
+        int streak = Streak.combined(nb.progress, Store.grammarProgress(this), now);
         TextView st = ui.text(15, ui.accent, Ui.MEDIUM);
         st.setText(getResources().getQuantityString(R.plurals.streak_days, streak, streak));
         c.addView(st, Page.full(ui.dp(4), ui.dp(16)));

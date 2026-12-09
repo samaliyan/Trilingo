@@ -250,8 +250,11 @@ public final class GrammarActivity extends Activity {
 
     /** The grammar streak: a flame and "3 days" (grey while today has no grammar yet), and the best. */
     private View streakRow(GrammarProgress p, long now) {
-        int n = p.streak(now);
-        boolean today = p.activeToday(now);
+        // one streak in the whole app: a day with words or grammar counts
+        Progress words = Store.notebook(this).progress;
+        int n = Streak.combined(words, p, now);
+        boolean today = Streak.activeToday(words, p, now);
+        int bestAll = Streak.bestCombined(words, p, now);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(ui.dp(4), ui.dp(2), ui.dp(4), ui.dp(2));
@@ -264,9 +267,9 @@ public final class GrammarActivity extends Activity {
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         tp.leftMargin = ui.dp(8);
         row.addView(t, tp);
-        if (p.bestStreak() > n) {
+        if (bestAll > n) {
             TextView best = ui.line(12, ui.sub, Ui.REGULAR);
-            best.setText(getString(R.string.gx_streak_best, p.bestStreak()));
+            best.setText(getString(R.string.gx_streak_best, bestAll));
             row.addView(best);
         }
         row.setContentDescription(getResources().getQuantityString(R.plurals.gx_streak_desc, n, n)

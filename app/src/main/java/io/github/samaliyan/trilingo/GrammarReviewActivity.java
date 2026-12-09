@@ -165,7 +165,7 @@ public final class GrammarReviewActivity extends Activity {
         t.setGravity(Gravity.CENTER);
         t.setPadding(ui.dp(16), ui.dp(32), ui.dp(16), 0);
         c.addView(t, Page.full());
-        int streak = progress.streak(now);
+        int streak = Streak.combined(Store.notebook(this).progress, progress, now);
         TextView s = ui.text(15, ui.sub, Ui.REGULAR);
         s.setText(getResources().getQuantityString(R.plurals.gx_streak_desc, streak, streak));
         s.setGravity(Gravity.CENTER);

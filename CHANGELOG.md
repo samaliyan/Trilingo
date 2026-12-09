@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.35 — 2026-12-09
+
+- **A new structure: four tabs** at the bottom of the screen. **Translate**: the dictionary, recent words, Scan text and Words from a text. **Learn**: today's plan and your path. **Practice**: every review and exercise in one place (Review, My mistakes, Listen & write, article / verb / speaking drills, grammar drills, Find the mistake, Check a sentence, the grammar reference). **Me**: your learning profile, saved words, progress, the daily reminder and Settings. The grid of eight tiles and the small Grammar and Settings icons are gone.
+- **One learning profile**: the language you learn and the language of explanations are chosen once (in the introduction or in Me) and every screen follows them; Learn no longer has its own German / English switch.
+- **One "My mistakes"**: weak words and wrong grammar answers together, each with its own practice.
+- **One streak**: a day with words or grammar counts, the same number in Learn, Grammar, Progress and the reminder.
+- **Complete Progress**: this week, words (per level), grammar (lessons, stars, mastered lessons) and your level certificates on one screen.
+
 ## 1.34 — 2026-12-09
 
 - **Faster, smoother start**: the app reads its data files (recent words, saved words, the course, grammar progress) on a background thread as soon as it starts, each file on its own, so the screen thread no longer reads or parses them. The home page appears as soon as the saved words are there; the widgets, the Word card buttons and the daily reminder read them in the background too.

@@ -490,7 +490,7 @@ sleep 1
 # 1.32: the path's circles say their state, the grammar streak, Find my level, My mistakes, the menu
 scroll_top
 shot 03q2_path_states 1
-expect "grammar streak" "^Grammar streak: 1 day$"
+expect "streak (words or grammar)" "^Streak: 1 day in a row$"
 expect "Find my level on the path" "^Find my level$"
 scroll_to "a done lesson's circle" "^Lesson \d+, (done|mastered).*" && log "ok: a done lesson's circle says so"
 scroll_top                # the done lesson may sit far below the next one

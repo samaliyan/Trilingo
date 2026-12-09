@@ -58,7 +58,7 @@ public final class Reminder extends BroadcastReceiver {
         }
         int due = 0;
         for (Notebook.Card card : Store.notebook(c).due(null, null, now, 500)) if (card.lang == learning) due++;
-        int streak = Store.notebook(c).progress.streak(now);
+        int streak = Streak.combined(Store.notebook(c).progress, Store.grammarProgress(c), now);
         Intent open = new Intent(c, LearnActivity.class).putExtra(TabBar.EXTRA_TAB, true)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

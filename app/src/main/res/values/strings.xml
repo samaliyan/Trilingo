@@ -710,11 +710,11 @@
         <item quantity="other">%1$d days</item>
     </plurals>
     <plurals name="gx_streak_desc">
-        <item quantity="one">Grammar streak: %1$d day</item>
-        <item quantity="other">Grammar streak: %1$d days</item>
+        <item quantity="one">Streak: %1$d day in a row</item>
+        <item quantity="other">Streak: %1$d days in a row</item>
     </plurals>
     <string name="gx_streak_best">Best: %1$d</string>
-    <string name="gx_streak_not_today">no grammar yet today</string>
+    <string name="gx_streak_not_today">nothing practised yet today</string>
     <string name="gx_level_complete">%1$s complete</string>
     <string name="gx_certificate">Certificate</string>
     <string name="gx_certificate_desc">Certificate for %1$s</string>

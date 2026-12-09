@@ -13,16 +13,15 @@ final class Links {
      * the weak words (words with mistakes) of the learning language, as "Weak words" does; a skill of
      * {@link Course} (ARTICLE, FORM, SPEAKING) drills that skill.
      */
-    static final String EXTRA_DRILL = "io.github.samaliyan.trilingo.DRILL";
+    static final String EXTRA_DRILL = LearnActivity.EXTRA_DRILL;
     static final int DRILL_WEAK = -1;
 
     private Links() {
     }
 
-    /** The language being learned (German or English). For now the course's language; later the learning profile. */
+    /** The language being learned (German or English). The learning profile. */
     static Lang learning(Context c) {
-        Lang l = Store.course(c).learning;
-        return l == Lang.EN || l == Lang.DE ? l : new Store(c).grammarLang();
+        return new Store(c).learning();
     }
 
     /** Opens Learn on the drill of the weak words. */
