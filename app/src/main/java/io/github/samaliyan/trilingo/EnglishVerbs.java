@@ -62,6 +62,10 @@ final class EnglishVerbs {
 
     /** Verbs in -ic that take k before -ed/-ing (panic → panicked, panicking). */
     private static final Set<String> CK = new HashSet<>(Arrays.asList("panic", "picnic", "mimic", "traffic", "frolic"));
+    /** Words in -eed that are no -ed forms (agreed, freed are). */
+    private static final Set<String> NOT_ED = new HashSet<>(Arrays.asList(
+            "need", "feed", "bleed", "breed", "speed", "seed", "weed", "heed", "deed", "greed", "steed", "tweed",
+            "creed", "indeed", "reed", "overfeed"));
 
     /** Modal verbs: no tenses of their own (no "musted", "shoulded"). */
     private static final Set<String> MODALS = new HashSet<>(Arrays.asList(
@@ -218,8 +222,21 @@ final class EnglishVerbs {
         for (String f : new String[]{"am", "is", "are", "was", "were", "been", "being"}) m.put(f, "be");
         m.put("has", "have");
         m.put("did", "do");
+        m.put("gotten", "get");
         reverse = m;
         return m;
+    }
+
+    /**
+     * The verb a past or past participle of a built-in irregular verb is of (saw → see, left → leave, said →
+     * say, gotten → get); null for other words and for a base form itself (lay is a verb of its own).
+     */
+    static String irregularPast(String word) {
+        String w = clean(word);
+        if (w == null || TABLE.containsKey(w)) return null;
+        if (w.equals("gotten")) return "get";
+        for (String[] e : TABLE.values()) if (e[1].equals(w) || e[2].equals(w)) return e[0];
+        return null;
     }
 
     /** Base form of an English verb form: went → go, studies → study, stopped → stop. Best effort for regular verbs. */
@@ -230,9 +247,14 @@ final class EnglishVerbs {
         if (known != null) return known;
         if (TABLE.containsKey(w)) return w;
         int n = w.length();
+        if ((w.endsWith("ied") || w.endsWith("ies")) && n == 4) return w.substring(0, 3);         // died, lies → die, lie
+        if (w.endsWith("ying") && n == 5) return w.substring(0, 1) + "ie";                    // dying, tying → die, tie
         if (w.endsWith("ies") && n > 4) return w.substring(0, n - 3) + "y";
         if (w.endsWith("ied") && n > 4) return w.substring(0, n - 3) + "y";
         if (w.endsWith("ing") && n > 5) return undo(w.substring(0, n - 3));
+        if (w.endsWith("ing") && n == 5 && vowel(w.charAt(0))) return undo(w.substring(0, 2));  // using → use, aging
+        // agreed, freed → agree, free (a doubled e is the verb's own); need, feed, succeed are no -ed forms
+        if (w.endsWith("eed") && n > 4) return NOT_ED.contains(w) || w.endsWith("ceed") ? w : w.substring(0, n - 1);
         if (w.endsWith("ed") && n > 4) return undo(w.substring(0, n - 2));
         if ((w.endsWith("ches") || w.endsWith("shes") || w.endsWith("sses") || w.endsWith("xes") || w.endsWith("zes")) && n > 4) return w.substring(0, n - 2);
         if (w.endsWith("s") && !w.endsWith("ss") && n > 3) return w.substring(0, n - 1);

@@ -101,11 +101,48 @@ final class Dict {
         if (lang == Lang.EN && w.toLowerCase(Locale.ROOT).startsWith("to ")) w = w.substring(3);
         List<Entry> es = byKey.get(w.toLowerCase(Locale.ROOT));
         if (es == null || es.isEmpty()) return null;
-        for (Entry e : es) if (e.word.equals(w)) return e;
+        for (Entry e : es) {
+            if (!e.word.equals(w)) continue;
+            // written with a capital at the start of a sentence: Unter is unter (not the card), Sun is the sun
+            Entry low = Character.isUpperCase(w.charAt(0)) ? lowerCase(es) : null;
+            return low != null && sentenceStart(e, low) ? low : e;
+        }
         // typed in lower case: a lower-case entry (verb, adjective) before a noun
         if (!w.isEmpty() && Character.isLowerCase(w.charAt(0)))
             for (Entry e : es) if (Character.isLowerCase(e.word.charAt(0))) return e;
         return es.get(0);
+    }
+
+    private static Entry lowerCase(List<Entry> es) {
+        for (Entry e : es) if (Character.isLowerCase(e.word.charAt(0))) return e;
+        return null;
+    }
+
+    /** Word kinds of small words a sentence often starts with (unter, bitte, will). */
+    private static final java.util.Set<String> FUNCTION = new java.util.HashSet<>(java.util.Arrays.asList(
+            "preposition", "conjunction", "pronoun", "article", "determiner", "particle"));
+
+    /**
+     * Whether a capitalized entry is only a rarer noun or name of a word written with a capital because it starts
+     * a sentence: German Unter (the card) of unter (a preposition); English Sun or Man, a name for the same thing
+     * as sun or man. Real nouns (Essen, Morgen) and names of other things (China, May) keep their entry.
+     */
+    private boolean sentenceStart(Entry cap, Entry low) {
+        String ck = firstKind(cap), lk = firstKind(low);
+        if (!ck.equals("noun") && !ck.equals("proper noun")) return false;
+        if (FUNCTION.contains(lk)) return true;
+        if (lang != Lang.EN || !ck.equals("proper noun")) return false;
+        Lang other = Lang.DE;
+        List<Lookup.Sense> a = cap.targets.get(other), b = low.targets.get(other);
+        if (a == null || b == null) return false;
+        for (Lookup.Sense x : a) for (String t : x.terms) if (has(b, t)) return true;
+        return false;
+    }
+
+    /** The word kind of an entry's first meaning (in the first other language). */
+    private String firstKind(Entry e) {
+        List<Lookup.Sense> s = e.targets.get(lang == Lang.DE ? Lang.EN : Lang.DE);
+        return s == null || s.isEmpty() ? "" : s.get(0).pos;
     }
 
     boolean has(String word) {
@@ -144,6 +181,8 @@ final class Dict {
      */
     static Lookup choose(String query, Lang source, boolean anyway, long now, Dict en, Dict de, Words enWords, Words deWords) {
         Lookup l = pick(query, source, anyway, now, en, de, enWords, deWords);
+        if (l != null && l.source == Lang.DE) l = withVerbForm(l, de, deWords);
+        if (l != null && l.source == Lang.EN) l = withVerbForm(l, en, enWords);
         // German typed in lower case is a noun ("tisch" → Tisch) only when it is not a small word of its own:
         // "habe" is a form of haben, not the noun "die Habe"
         if (l != null && l.source == Lang.DE && deWords != null) {
@@ -154,6 +193,54 @@ final class Dict {
                 return null;
         }
         return l;
+    }
+
+    /**
+     * A headword that is also a form of a common verb (weiß: white, and a form of wissen; saw: a saw, and the past
+     * of see): the verb's meaning added to the entry's. It comes first when the verb is very common, or common
+     * and the entry only a noun (saw, felt, won), else after it (weiß, lost, bitte); then the lookup names the
+     * verb as its base form. The word lists decide how common.
+     */
+    static Lookup withVerbForm(Lookup l, Dict d, Words words) {
+        String q = Text.clean(l.query), low = q.toLowerCase(Locale.ROOT);
+        Entry e = d.find(q);
+        if (e == null || q.contains(" ")) return l;
+        String lemma;
+        if (d.lang == Lang.DE) {
+            lemma = GermanVerbs.formOf(low);
+            if (lemma != null && GermanVerbs.isInfinitive(low) && kinds(e).contains("verb")) lemma = null;  // gefallen
+        } else {
+            lemma = EnglishVerbs.irregularPast(low);
+            if (lemma == null && low.endsWith("ed") && !kinds(e).contains("verb")) lemma = EnglishVerbs.lemma(low);  // learned
+        }
+        if (lemma == null || lemma.equalsIgnoreCase(e.word)) return l;
+        Entry b = d.find(lemma);
+        if (b == null || !b.word.equalsIgnoreCase(lemma)) return l;
+        int r = words == null ? -1 : words.rank(lemma);
+        String k = d.firstKind(e);
+        boolean first = r >= 0 && (r < 100 || r < 1000 && (k.equals("noun") || k.equals("proper noun") || k.equals("verb")));
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result x : l.results) {
+            List<Lookup.Sense> verb = new ArrayList<>();
+            List<Lookup.Sense> bs = b.targets.get(x.lang);
+            if (bs != null) for (Lookup.Sense s : bs) if (s.pos.equals("verb")) verb.add(s);
+            if (verb.isEmpty()) return l;
+            // the entry already gives the verb's meaning (lass: let, as lassen)
+            for (Lookup.Sense s : x.senses) if (s.pos.equals("verb") && s.terms.contains(verb.get(0).terms.get(0))) return l;
+            List<Lookup.Sense> senses = new ArrayList<>();
+            if (first) senses.addAll(verb);
+            senses.addAll(x.senses);
+            if (!first) senses.addAll(verb);
+            while (senses.size() > MAX_POS + 1) senses.remove(senses.size() - 1);
+            rs.add(new Lookup.Result(x.lang, senses.get(0).terms.get(0), senses));
+        }
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, first ? b.word : l.baseForm, l.sense);
+    }
+
+    private static java.util.Set<String> kinds(Entry e) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (List<Lookup.Sense> ss : e.targets.values()) for (Lookup.Sense s : ss) out.add(s.pos);
+        return out;
     }
 
     private static Lookup pick(String query, Lang source, boolean anyway, long now, Dict en, Dict de, Words enWords, Words deWords) {
@@ -168,9 +255,26 @@ final class Dict {
         int re = en.rank(q), rd = de.rank(q);
         if (re < 0 && rd < 0) return null;
         if (re < 0) return de.lookup(q, now);
-        if (rd < 0) return en.lookup(q, now);
+        if (rd < 0) {
+            // a German word or verb form only the English dictionary has (war, will, half, bat, bring, lag): the
+            // service decides; with no service, the more common of the two words (war: a form of sein)
+            boolean german = deWords != null && deWords.known(q) || GermanVerbs.isKnownForm(q);
+            if (!german) return en.lookup(q, now);
+            if (!anyway) return null;
+            Lookup form = verbForm(q, de, now);
+            int we = enWords == null ? -1 : enWords.rank(q), wd = deWords == null ? -1 : deWords.rank(q);
+            return form != null && wd >= 0 && (we < 0 || wd < we) ? form : en.lookup(q, now);
+        }
         if (!anyway) return null;
         return (rd < re ? de : en).lookup(q, now);
+    }
+
+    /** A German irregular verb form's lookup from its infinitive's entry (war → sein), or null. */
+    private static Lookup verbForm(String q, Dict de, long now) {
+        String inf = GermanVerbs.formOf(q);
+        Lookup base = inf == null ? null : de.lookup(inf, now);
+        if (base == null) return null;
+        return new Lookup(Text.clean(q), Lang.DE, base.results, SERVICE, now, "", inf);
     }
 
     // ------------------------------------------------------------------ Persian → English / German

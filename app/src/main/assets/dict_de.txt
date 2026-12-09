@@ -1,6 +1,7 @@
 ich	en=pronoun:I,me	fa=pronoun:من
 Sie	en=pronoun:you,they	fa=pronoun:شما,آنها
 sie	en=pronoun:she,her,they	fa=pronoun:او,آنها
+das	en=determiner:the;pronoun:that,this,which	fa=determiner:این,آن;pronoun:آن,این,که
 du	en=pronoun:you	fa=pronoun:تو
 nicht	en=particle:not	fa=particle:نه,نـ
 die	en=determiner:the	fa=determiner:این,آن
@@ -18,10 +19,12 @@ ja	en=particle:yes;interjection:yes !	fa=particle:بله,آره
 mir	en=pronoun:me	fa=pronoun:به من,بهم
 mit	en=preposition:with,by,against	fa=preposition:با,همراه
 wie	en=adverb:how;particle:like;conjunction:like,how	fa=adverb:چطور,چگونه;conjunction:مثل,مانند
+den	en=determiner:the;pronoun:whom,which,that	fa=determiner:این,آن;pronoun:که,او را
 mich	en=pronoun:me	fa=pronoun:مرا
 auf	en=preposition:on,onto,at,to;adverb:open	fa=preposition:روی,بر,به
 dass	en=conjunction:that	fa=conjunction:که
 aber	en=conjunction:but;adverb:again	fa=conjunction:اما,ولی
+eine	en=determiner:a,an;number:one;pronoun:one	fa=determiner:یک;number:یک;pronoun:یکی
 so	en=adverb:so,like this,then;conjunction:as ... as,be like,if;particle:so,such,kind of	fa=adverb:این‌طور,این‌قدر,خیلی
 hier	en=adverb:here	fa=adverb:اینجا
 Haben	en=noun:credit	fa=noun:بستانکار,دارایی
@@ -38,9 +41,12 @@ an	en=preposition:to,on;adverb:on	fa=preposition:به,کنار,در;adverb:رو�
 noch	en=adverb:yet,still;conjunction:nor	fa=adverb:هنوز,باز هم
 nur	en=particle:only,just	fa=particle:فقط,تنها
 da	en=adverb:there,at that moment,on that condition,in that/this regard;conjunction:for,as,because,when	fa=adverb:آنجا,اینجا;conjunction:چون
+dir	en=pronoun:you,to you	fa=pronoun:به تو,برای تو
+sich	en=pronoun:oneself,himself,herself,themselves	fa=pronoun:خود,خودش,خودشان
 einen	en=determiner:a,one;verb:unite	fa=determiner:یک;verb:متحد کردن
 uns	en=pronoun:us	fa=pronoun:ما را,به ما
 Hast	en=noun:hurry,haste,precipitation	fa=noun:عجله
+dem	en=determiner:the;pronoun:whom,to whom,which	fa=determiner:این,آن;pronoun:که,به او
 gut	en=adjective:well,good	fa=adjective:خوب,نیکو
 auch	en=adverb:also,too	fa=adverb:هم,نیز,همچنین
 schon	en=adverb:already;particle:indeed,admittedly	fa=adverb:قبلاً,دیگر,همین حالا
@@ -54,6 +60,7 @@ dann	en=adverb:then	fa=adverb:بعد,سپس
 Aus	en=noun:end,touch	fa=noun:پایان,بیرون
 aus	en=preposition:from,out of,of;adverb:over,off,out of x	fa=preposition:از,بیرون از;adverb:خاموش,تمام
 um	en=preposition:about,around,round,at	fa=preposition:دور,حول,ساعت,برای
+im	en=preposition:in the	fa=preposition:در
 mein	en=pronoun:my	fa=pronoun:مال من,من
 doch	en=adverb:but,though,yet,nonetheless;particle:yes	fa=particle:چرا,که,آخر;adverb:با این حال
 weiß	en=adjective:white	fa=adjective:سفید
@@ -89,6 +96,7 @@ denn	en=conjunction:because,since;particle:than	fa=conjunction:چون,زیرا;p
 Mann	en=noun:man,men	fa=noun:مرد,شوهر
 tun	en=verb:do,put,work,act	fa=verb:کردن,انجام دادن,گذاشتن
 ihm	en=pronoun:him,it	fa=pronoun:به او
+zum	en=preposition:to the,for the	fa=preposition:به,برای
 gehen	en=verb:go,walk,sell,last	fa=verb:رفتن,راه رفتن
 Sehen	en=noun:seeing,sight	fa=noun:بینایی,دیدن
 sehen	en=verb:see,look	fa=verb:دیدن
@@ -106,6 +114,7 @@ viel	en=adverb:much,a lot	fa=adverb:زیاد,خیلی
 Weg	en=noun:way,path,route	fa=noun:راه,مسیر
 weg	en=adverb:away,be gone	fa=adverb:دور,رفته
 Würde	en=noun:dignity,honour,title	fa=noun:شأن,وقار,کرامت
+am	en=preposition:at the,on the	fa=preposition:در,کنار
 einfach	en=adjective:easy,simple,simply,single	fa=adjective:ساده,آسان;adverb:به سادگی,فقط
 Leben	en=noun:life	fa=noun:زندگی,حیات
 leben	en=verb:live	fa=verb:زندگی کردن,زنده بودن
@@ -132,6 +141,8 @@ hallo	en=phrase:hello,hi	fa=phrase:سلام,درود
 meinen	en=verb:think,intend,mean	fa=verb:منظور داشتن,فکر کردن,عقیده داشتن
 Gott	en=noun:God,deity,god	fa=noun:خدا,خداوند
 zwei	en=number:two,two year old	fa=number:دو
+genau	en=adverb:exactly,precisely;adjective:exact,precise	fa=adverb:دقیقاً,درست;adjective:دقیق
+zur	en=preposition:to the,for the	fa=preposition:به,برای
 lass	en=verb:let	fa=verb:گذاشتن,اجازه دادن
 klar	en=adjective:clear,lucid;adverb:of course	fa=adjective:روشن,واضح;adverb:البته
 morgen	en=adverb:tomorrow	fa=adverb:فردا
@@ -166,6 +177,7 @@ lange	en=adverb:long	fa=adverb:مدت طولانی,خیلی وقت
 natürlich	en=adjective:natural,normal;adverb:naturally,course	fa=adjective:طبیعی;adverb:البته,طبعاً
 ach	en=interjection:oh,oh no!	fa=interjection:آه,اوه
 gar	en=adjective:done,cooked;particle:completely,fully,entirely	fa=adverb:اصلاً;adjective:پخته
+ins	en=preposition:into the,to the	fa=preposition:به,به داخل
 dort	en=adverb:there	fa=adverb:آنجا
 weiter	en=adverb:further,on,onward;adjective:further,wider	fa=adverb:جلوتر,به جلو,همچنان;adjective:بیشتر,دیگر
 geben	en=verb:give,there is,put	fa=verb:دادن
@@ -174,6 +186,7 @@ gleich	en=adjective:like,similar,equal;adverb:soon,immediately,just;preposition:
 recht	en=adjective:right	fa=adjective:درست,راست;adverb:نسبتاً
 richtig	en=adjective:right,correct,exact;adverb:really,real,properly	fa=adjective:درست,صحیح;adverb:واقعاً
 Ordnung	en=noun:order	fa=noun:نظم,ترتیب
+vom	en=preposition:from the,of the	fa=preposition:از
 hören	en=verb:hear,obey,listen	fa=verb:شنیدن,گوش دادن
 wegen	en=preposition:on account of,because of	fa=preposition:به خاطر,به دلیل
 Mädchen	en=noun:girl,maid	fa=noun:دختر
@@ -225,6 +238,7 @@ wann	en=adverb:when	fa=adverb:کی,چه وقت
 fertig	en=adjective:done,ready,finished,exhausted	fa=adjective:آماده,تمام
 halt	en=adverb:simply,just;interjection:stop	fa=particle:دیگر,خب;interjection:ایست
 allein	en=adjective:alone	fa=adjective:تنها,جدا,یکه
+beim	en=preposition:at the,while	fa=preposition:پیش,موقع
 Sprechen	en=noun:speaking	fa=noun:تکلم
 sprechen	en=verb:talk,speak	fa=verb:حرف زدن,صحبت کردن
 beide	en=number:both,two	fa=pronoun:هر دو
@@ -232,6 +246,7 @@ Sache	en=noun:thing,business matter,matter	fa=noun:چیز,موضوع
 Hilfe	en=noun:help	fa=noun:کمک
 verdammt	en=adjective:damn	fa=adjective:لعنتی;adverb:خیلی
 jeder	en=pronoun:every,each,everyone	fa=pronoun:هر,هر کس
+gern	en=adverb:gladly,with pleasure	fa=adverb:با کمال میل,با خوشحالی
 darüber	en=adverb:about it,above it,over it	fa=adverb:درباره‌ی آن,روی آن
 halten	en=verb:keep,hold,consider,stop	fa=verb:نگه داشتن,ایستادن,برگزار کردن
 Kind	en=noun:kid,child,kiddo	fa=noun:بچه,کودک
@@ -269,6 +284,7 @@ toll	en=adjective:great,terrific,crazy	fa=adjective:عالی,محشر
 eins	en=number:one	fa=number:یک
 bereit	en=adjective:ready	fa=adjective:آماده,حاضر
 weit	en=adjective:far,wide,vast	fa=adjective:دور,وسیع,گسترده
+Ahnung	en=noun:idea,clue,notion,hunch	fa=noun:ایده,خبر,حدس
 bisschen	en=pronoun:bit,trifle,not one bit of	fa=pronoun:کمی,یه کم
 Tür	en=noun:door	fa=noun:در
 Auto	en=noun:car,auto,motor car,toy car	fa=noun:ماشین,اتومبیل
@@ -283,6 +299,7 @@ runter	en=adverb:down	fa=adverb:پایین
 vorbei	en=adverb:over,past	fa=adverb:تمام,گذشته,از کنار
 Treffen	en=noun:meeting,encounter	fa=noun:دیدار,ملاقات,جلسه
 treffen	en=verb:meet,hit,affect	fa=verb:ملاقات کردن,دیدن,زدن
+gerne	en=adverb:gladly,with pleasure	fa=adverb:با کمال میل,با خوشحالی
 arbeiten	en=verb:work,warp,be employed	fa=verb:کار کردن
 verrückt	en=adjective:crazy,mad,moved	fa=adjective:دیوانه,مجنون
 hinter	en=preposition:behind,after	fa=preposition:پشت,عقب
@@ -296,10 +313,12 @@ ruhig	en=adjective:quiet,silent	fa=adjective:آرام,ساکت
 spät	en=adjective:late	fa=adjective:دیر
 ziemlich	en=particle:pretty,quite,rather;adjective:considerable,substantial	fa=adverb:نسبتاً,تقریباً
 Name	en=noun:name	fa=noun:اسم,نام
+sogar	en=adverb:even	fa=adverb:حتی
 kurz	en=adjective:short	fa=adjective:کوتاه
 Kerl	en=noun:guy,fellow,fella	fa=noun:یارو,مرد
 suchen	en=verb:search,seek,look for	fa=verb:جستجو کردن,دنبال چیزی گشتن
 je	en=adverb:ever,depending,the;interjection:oh dear,oh my God;preposition:per	fa=adverb:هرگز,تا حالا;preposition:هر,به ازای
+woher	en=adverb:where from,from where	fa=adverb:از کجا
 lang	en=adjective:long	fa=adjective:بلند,دراز,طولانی
 Job	en=noun:job	fa=noun:کار,شغل
 keiner	en=pronoun:nobody	fa=pronoun:هیچ‌کس
@@ -311,6 +330,7 @@ verloren	en=adjective:lost	fa=adjective:گم‌شده,باخته
 Hand	en=noun:hand	fa=noun:دست
 Grund	en=noun:reason,ground,basis,bottom	fa=noun:دلیل,علت,زمین
 Jahr	en=noun:year	fa=noun:سال
+Mama	en=noun:mom,mum,mommy	fa=noun:مامان,مادر
 Ruhe	en=noun:quiet,calm,tranquility,rest	fa=noun:آرامش,سکوت
 Tod	en=noun:death	fa=noun:مرگ
 stunden	en=verb:defer	fa=verb:مهلت دادن
@@ -392,6 +412,7 @@ Ding	en=noun:thing	fa=noun:چیز
 kriegen	en=verb:get,catch	fa=verb:گرفتن,به دست آوردن
 Blut	en=noun:blood	fa=noun:خون
 ehrlich	en=adjective:honest;adverb:honestly	fa=adjective:صادق,راستگو;adverb:راستش
+Eltern	en=noun:parents	fa=noun:پدر و مادر,والدین
 Herz	en=noun:heart	fa=noun:قلب,دل
 glücklich	en=adjective:lucky,happy,fortunate	fa=adjective:خوشحال,خوشبخت
 Alte	en=noun:old woman,old man	fa=noun:پیرزن,پیرمرد
@@ -407,6 +428,7 @@ kaum	en=adverb:hardly,barely,soon as	fa=adverb:به سختی,تقریباً نه
 irgendwas	en=pronoun:something,anything	fa=pronoun:چیزی
 Platz	en=noun:place,square,seat	fa=noun:میدان,جا,صندلی
 Rede	en=noun:speech,talk,address	fa=noun:سخنرانی,صحبت
+Papa	en=noun:dad,daddy	fa=noun:بابا,پدر
 falsch	en=adjective:wrong,false,deceitful	fa=adjective:غلط,اشتباه,جعلی
 sondern	en=conjunction:but,but rather;verb:separate,secrete	fa=conjunction:بلکه;verb:جدا کردن,ترشح کردن
 Nummer	en=noun:number	fa=noun:شماره
@@ -483,6 +505,7 @@ Straße	en=noun:street,road	fa=noun:خیابان
 Rufen	en=noun:calling	fa=noun:صدا زدن
 rufen	en=verb:call,summon,shout	fa=verb:صدا زدن,فریاد زدن,خبر کردن
 heiraten	en=verb:marry,wed,get married	fa=verb:ازدواج کردن
+super	en=adjective:great,super;adverb:really,super	fa=adjective:عالی,محشر;adverb:خیلی
 Onkel	en=noun:uncle	fa=noun:عمو,دایی
 total	en=adjective:complete,total	fa=adjective:کامل;adverb:کاملاً
 Party	en=noun:party	fa=noun:مهمانی,پارتی
@@ -664,6 +687,7 @@ arm	en=adjective:poor,needy	fa=adjective:فقیر,تهیدست,بیچاره
 geschrieben	en=adjective:written	fa=adjective:نوشته‌شده
 Chef	en=noun:boss,manager	fa=noun:رئیس
 benutzen	en=verb:use,utilize	fa=verb:استفاده کردن
+hoffentlich	en=adverb:hopefully	fa=adverb:امیدوارم,ان‌شاءالله
 tanzen	en=verb:dance	fa=verb:رقصیدن
 Ansehen	en=noun:respect,reputation,looking at,appearance	fa=noun:اعتبار,احترام
 ansehen	en=verb:watch,look at	fa=verb:نگاه کردن,تماشا کردن
@@ -673,6 +697,7 @@ Reise	en=noun:trip,travel,journey	fa=noun:سفر
 Dame	en=noun:lady,queen,checkers	fa=noun:خانم,بانو
 irgendwann	en=adverb:eventually,someday,sometime	fa=adverb:یک روزی,بالاخره
 jedenfalls	en=adverb:anyway,at any rate,in any case	fa=adverb:در هر حال
+tschüss	en=interjection:bye,see you	fa=interjection:خداحافظ,بای
 Raum	en=noun:room,space,area	fa=noun:اتاق,فضا,جا
 heiß	en=adjective:hot	fa=adjective:داغ,گرم
 Foto	en=noun:picture,photo,photography	fa=noun:عکس
@@ -1446,6 +1471,7 @@ Freundschaft	en=noun:friendship	fa=noun:دوستی
 Rate	en=noun:instalment,rate	fa=noun:قسط,نرخ
 abgeschlossen	en=adjective:completed,locked,closed	fa=adjective:تمام‌شده,قفل,بسته
 Schnauze	en=noun:snout,mouth,front end	fa=noun:پوزه,دهن
+Beruf	en=noun:job,profession,occupation	fa=noun:شغل,حرفه
 Gebiet	en=noun:area,district,territory,domain	fa=noun:منطقه,ناحیه,عرصه,قصبه
 jedoch	en=adverb:however	fa=adverb:اما,با این حال
 beten	en=verb:pray	fa=verb:دعا کردن,عبادت کردن
@@ -1627,6 +1653,7 @@ Bürger	en=noun:citizen,civilian	fa=noun:شهروند
 Hammer	en=noun:hammer	fa=noun:چکش
 Klang	en=noun:sound,ring,tone,chord	fa=noun:صدا,آهنگ,طنین
 Internet	en=noun:Internet,Net	fa=noun:اینترنت
+Politik	en=noun:politics,policy	fa=noun:سیاست
 Besitz	en=noun:possession,possessions	fa=noun:مال,ملک,دارایی
 irren	en=verb:err,be mistaken,wander	fa=verb:اشتباه کردن,سرگردان بودن
 Kommando	en=noun:command	fa=noun:دستور,فرمان,امر

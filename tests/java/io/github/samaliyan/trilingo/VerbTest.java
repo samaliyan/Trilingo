@@ -29,10 +29,49 @@ public final class VerbTest {
         prefixes();
         english();
         persian();
+        lemmas();
         verbs();
         examples();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
+    }
+
+    /** Base forms the endings used to get wrong (audit of the frequency lists). */
+    static void lemmas() {
+        // a stem in t/d keeps its e: wartet is warten, not waren + t
+        String[][] de = {{"wartet", "warten"}, {"kostet", "kosten"}, {"arbeitet", "arbeiten"}, {"bedeutet", "bedeuten"},
+                {"erwartet", "erwarten"}, {"lautet", "lauten"}, {"wartest", "warten"}, {"arbeiteten", "arbeiten"},
+                // -t after s, ss, ß, z: passt is pass-t
+                {"passt", "passen"}, {"hasst", "hassen"}, {"lebst", "leben"},
+                // a prefix and an irregular form
+                {"verlässt", "verlassen"}, {"bekam", "bekommen"},
+                // Konjunktiv II
+                {"hätte", "haben"}, {"hättest", "haben"}, {"möchte", "mögen"}, {"möchten", "mögen"}, {"wüsste", "wissen"},
+                {"wäre", "sein"}, {"würde", "werden"}, {"könnte", "können"}, {"gäbe", "geben"},
+                // ge- verbs and separable weak participles
+                {"gewöhnt", "gewöhnen"}, {"gehörst", "gehören"}, {"kennengelernt", "kennenlernen"},
+                {"aufgemacht", "aufmachen"},
+                // still as before
+                {"machte", "machen"}, {"gemacht", "machen"}, {"gereist", "reisen"}, {"spielt", "spielen"},
+                {"sammelt", "sammeln"}, {"ging", "gehen"}};
+        for (String[] x : de) eq(x[1], GermanVerbs.lemma(x[0]), "lemma " + x[0] + " " + GermanVerbs.lemmas(x[0]));
+        ok(GermanVerbs.lemmas("vermisst").contains("vermissen"), "vermisst: vermissen among " + GermanVerbs.lemmas("vermisst"));
+        ok(GermanVerbs.lemmas("erwarte").contains("erwarten"), "erwarte: erwarten among " + GermanVerbs.lemmas("erwarte"));
+        ok(GermanVerbs.lemmas("machten").contains("machen"), "machten: machen among " + GermanVerbs.lemmas("machten"));
+        eq(null, GermanVerbs.knownLemma("wartet"), "a regular form is no sure form");
+        eq("haben", GermanVerbs.knownLemma("hätte"), "hätte for sure");
+        eq("wissen", GermanVerbs.formOf("weiß"), "weiß is a form of wissen");
+        eq(null, GermanVerbs.formOf("heiß"), "heiß is only the imperative of heißen");
+        eq("bitten", GermanVerbs.formOf("bitte"), "ich bitte");
+
+        String[][] en = {{"died", "die"}, {"lied", "lie"}, {"tied", "tie"}, {"dying", "die"}, {"lies", "lie"},
+                {"agreed", "agree"}, {"freed", "free"}, {"guaranteed", "guarantee"}, {"using", "use"}, {"gotten", "get"},
+                {"needed", "need"}, {"need", "need"}, {"succeed", "succeed"}, {"feed", "feed"}, {"studied", "study"}};
+        for (String[] x : en) eq(x[1], EnglishVerbs.lemma(x[0]), "lemma " + x[0]);
+        eq("see", EnglishVerbs.irregularPast("saw"), "saw: past of see");
+        eq("get", EnglishVerbs.irregularPast("gotten"), "gotten");
+        eq(null, EnglishVerbs.irregularPast("lay"), "lay is a verb of its own");
+        eq(null, EnglishVerbs.irregularPast("walked"), "regular");
     }
 
     static String forms(Conjugation c, String tense) {

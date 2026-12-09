@@ -343,6 +343,20 @@ def fixes():
     return out
 
 
+def additions():
+    """Hand-written entries (tools/dict_additions.txt: dict, then a dict line) for common words the extract misses."""
+    out = {}
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dict_additions.txt")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                c = line.rstrip("\n").split("\t")
+                if line.startswith("#") or len(c) < 4:
+                    continue
+                out.setdefault(c[0], []).append((c[1], c[2:]))
+    return out
+
+
 def write(name, entries, keep, langs):
     rows = []
     for w, by in entries.items():
@@ -363,6 +377,10 @@ def write(name, entries, keep, langs):
             lang = part.split("=", 1)[0]
             if (d, r[1], lang) in fx:
                 r[2][i] = lang + "=" + fx[(d, r[1], lang)]
+    have = {r[1] for r in rows}
+    for w, parts in additions().get(d, []):
+        if w not in have:
+            rows.append((keep.get(w.lower(), 10 ** 6), w, parts))
     rows.sort(key=lambda r: (r[0], r[1]))
     with open(os.path.join(ASSETS, name), "w", encoding="utf-8") as f:
         for _, w, parts in rows:

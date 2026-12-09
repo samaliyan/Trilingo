@@ -200,7 +200,7 @@ final class Resolver {
      * (ging → gehen, Häuser → Haus, kleinen → klein, Lehrerin → Lehrer, Schreibtischlampe → Lampe;
      * went → go, children → child; رفتم → رفتن, کتاب‌ها → کتاب).
      */
-    private static final String[] SEPARABLE = {"zusammen", "zurück", "weiter", "wieder", "heraus", "hinaus", "herum", "fest",
+    private static final String[] SEPARABLE = {"zusammen", "kennen", "zurück", "weiter", "wieder", "heraus", "hinaus", "herum", "fest",
             "fort", "nach", "auf", "aus", "bei", "ein", "her", "hin", "los", "mit", "vor", "weg", "dazu", "ab", "an", "um", "zu"};
 
     /** The infinitive of a separable verb's participle or zu-form (aufgestanden, aufzustehen → aufstehen), or null. */
@@ -226,15 +226,46 @@ final class Resolver {
         switch (lang) {
             case DE: {
                 Nouns.Info n = nouns == null ? null : nouns.exact(Compounds.capital(w));
-                boolean lower = Character.isLowerCase(w.charAt(0));
-                // typed in lower case, a verb form comes first (gefahren → fahren, not die Gefahr)
-                if (lower) {
-                    add(out, separable(low), w);
-                    add(out, GermanVerbs.lemma(low), w);
+                String noun = n != null && !n.noun.equals(w) ? n.noun : null;
+                // a case ending the noun list does not write: Kindern, Leuten (dative plural), Lebens, Vaters (genitive)
+                if (n == null && nouns != null) {
+                    String cap = Compounds.capital(w);
+                    for (String end : new String[]{"n", "es", "s"}) {
+                        if (!cap.endsWith(end) || cap.length() - end.length() < 3) continue;
+                        Nouns.Info m = nouns.exact(cap.substring(0, cap.length() - end.length()));
+                        if (m != null) {
+                            noun = m.noun;
+                            break;
+                        }
+                    }
                 }
-                if (n != null && !n.noun.equals(w)) add(out, n.noun, w);
-                if (GermanVerbs.isKnownForm(low)) add(out, GermanVerbs.lemma(low), w);
-                for (String end : new String[]{"en", "em", "er", "es", "e"})
+                boolean lower = Character.isLowerCase(w.charAt(0));
+                // a form known for sure (ging → gehen, hätte → haben), an adjective of the dictionary without its
+                // ending (schöne → schön, größer → groß, besten → gut), then verbs guessed by the rules that are
+                // words of the dictionary (wartet → warten, not waren; echte is no form of "echen")
+                String known = GermanVerbs.knownLemma(low);
+                String adj = adjectiveBase(low);
+                List<String> guessed = new ArrayList<>();
+                for (String v : GermanVerbs.lemmas(low)) if (!v.equals(known) && (deDict == null || verbOfDict(v) || listedVerb(v))) guessed.add(v);
+                if (deDict == null && guessed.size() > 1) guessed = guessed.subList(0, 1);
+                // several words: the more common first (vermisst: vermissen, not vermessen)
+                else if (de != null) guessed.sort((a, b) -> Integer.compare(rankOr(a), rankOr(b)));
+                // both a verb form and an adjective (heiße: ich heiße, heiß; gleiche: gleich, ich gleiche): the
+                // more common word first; the translation service's base form decides later (MeaningSource)
+                boolean adjFirst = adj != null && (known == null || moreCommon(adj, known));
+                // typed in lower case, a verb form comes first (gefahren → fahren, not die Gefahr), and an
+                // adjective before a noun (jungen → jung, roten → rot)
+                if (lower) add(out, separable(low), w);
+                if (!lower) add(out, noun, w);
+                if (adjFirst) add(out, adj, w);
+                add(out, known, w);
+                add(out, adj, w);
+                if (lower) for (String v : guessed) add(out, v, w);
+                add(out, noun, w);
+                if (!lower) for (String v : guessed) add(out, v, w);
+                // a du-imperative: mach, hör, sag, frag → machen, hören, sagen, fragen
+                if (lower && out.isEmpty() && deDict != null && (verbOfDict(low + "en") || listedVerb(low + "en"))) add(out, low + "en", w);
+                for (String end : new String[]{"en", "em", "er", "es", "e"})          // any other word + ending
                     if (low.endsWith(end) && low.length() - end.length() >= 3) {
                         String stem = low.substring(0, low.length() - end.length());
                         if (deDict != null && deDict.has(stem)) add(out, deDict.find(stem).word, w);
@@ -279,6 +310,8 @@ final class Resolver {
                 if (low.endsWith("s")) add(out, low.substring(0, low.length() - 1), w);
                 if (low.endsWith("er")) add(out, low.substring(0, low.length() - 2), w);
                 if (low.endsWith("est")) add(out, low.substring(0, low.length() - 3), w);
+                if (low.endsWith("er") && low.length() > 4) add(out, low.substring(0, low.length() - 1), w);   // closer → close
+                if (low.endsWith("est") && low.length() > 5) add(out, low.substring(0, low.length() - 2), w);  // nicest → nice
                 if (low.endsWith("ly")) add(out, low.substring(0, low.length() - 2), w);
                 // keep only real words
                 out.removeIf(x -> en != null && !en.known(x));
@@ -314,6 +347,101 @@ final class Resolver {
     private boolean persianWord(String fa) {
         if (enDict == null && deDict == null) return true;
         return enDict != null && !enDict.fromPersian(fa).isEmpty() || deDict != null && !deDict.fromPersian(fa).isEmpty();
+    }
+
+    /** Irregular comparisons (and their stems without an ending): besten → gut, höher → hoch, nächsten → nah. */
+    private static final java.util.Map<String, String> IRREGULAR_DE = new java.util.HashMap<>();
+
+    static {
+        String[] pairs = {"besser", "gut", "best", "gut", "mehr", "viel", "meist", "viel", "höher", "hoch", "höchst", "hoch",
+                "näher", "nah", "nächst", "nah", "lieber", "gern"};
+        for (int i = 0; i < pairs.length; i += 2) IRREGULAR_DE.put(pairs[i], pairs[i + 1]);
+    }
+
+    /**
+     * The adjective (or adverb) of the dictionary a German form is of: its ending, a comparative -er or a
+     * superlative -(e)st- off, the umlaut back (schöne → schön, größer → groß, älteren → alt, wichtigste →
+     * wichtig, besten → gut, öfter → oft); null when none is an adjective of the dictionary.
+     */
+    String adjectiveBase(String low) {
+        if (deDict == null || low.length() < 4) return null;
+        for (String end : new String[]{"", "e", "en", "em", "er", "es", "n"}) {
+            if (!low.endsWith(end) || low.length() - end.length() < 2) continue;
+            String s = low.substring(0, low.length() - end.length());
+            if (!end.isEmpty() && adjectiveOfDict(s, false)) return s;                           // schöne, bessere
+            if (end.length() == 2 && adjectiveOfDict(s + "e", false)) return s + "e";             // letzter → letzte
+            String irr = end.isEmpty() ? null : IRREGULAR_DE.get(s);
+            if (irr != null && adjectiveOfDict(irr, true)) return irr;
+            List<String> stems = new ArrayList<>();
+            if (s.endsWith("er") && s.length() > 4) stems.add(s.substring(0, s.length() - 2));       // größer
+            // a superlative always has an ending (schönste, am schönsten): liebst is du liebst
+            if (!end.isEmpty()) {
+                if (s.endsWith("est") && s.length() > 5) stems.add(s.substring(0, s.length() - 3));  // heißeste
+                if (s.endsWith("st") && s.length() > 4) stems.add(s.substring(0, s.length() - 2));   // schönste
+                if (s.endsWith("t") && s.length() > 4 && "sßzx".indexOf(s.charAt(s.length() - 2)) >= 0)
+                    stems.add(s.substring(0, s.length() - 1));                                     // größte
+            }
+            irr = IRREGULAR_DE.get(s);
+            if (irr != null && adjectiveOfDict(irr, true)) return irr;
+            for (String st : stems) {
+                if (adjectiveOfDict(st, true)) return st;
+                String back = st.replace('ä', 'a').replace('ö', 'o').replace('ü', 'u');
+                if (!back.equals(st) && adjectiveOfDict(back, true)) return back;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * A lower-case entry of the German dictionary that is an adjective; with {@code adverb} also an adverb (öfter →
+     * oft; but halte is no form of the particle halt, nor Wege of weg).
+     */
+    private boolean adjectiveOfDict(String w, boolean adverb) {
+        Dict.Entry e = deDict.find(w);
+        return e != null && e.word.equals(w) && (hasKind(e, "adjective") || adverb && hasKind(e, "adverb"));
+    }
+
+    /** An infinitive of the German word list written in lower case (freuen, befinden; not the noun form Jahren). */
+    private boolean listedVerb(String v) {
+        if (de == null || !de.known(v) || !GermanVerbs.isInfinitive(v) || !Character.isLowerCase(de.canonical(v).charAt(0))) return false;
+        Dict.Entry e = deDict == null ? null : deDict.find(v);
+        if (e != null && e.word.equals(v)) return false;             // wegen is a preposition of the dictionary
+        String k = GermanVerbs.knownLemma(v);
+        if (k != null && !k.equals(v)) return false;                 // waren is a form of sein
+        // an inflected adjective or pronoun (strengen, gesamten, welchen, ihnen): its stem is a small word itself
+        String stem = v.substring(0, v.length() - 2);
+        if (v.endsWith("en") && de.known(stem) && Character.isLowerCase(de.canonical(stem).charAt(0))
+                && !(en != null && en.known(stem))) return false;          // (warn is English in the German list)
+        // a past plural of a known verb (machten, sagten) is no verb of its own
+        if (v.endsWith("ten") && v.length() > 5) {
+            String p = v.substring(0, v.length() - 3) + "en";
+            Dict.Entry pe = deDict == null ? null : deDict.find(p);
+            if (pe != null && pe.word.equals(p) || de.known(p)) return false;
+        }
+        return true;
+    }
+
+    /** A lower-case entry of the German dictionary that is a verb, or a built-in irregular verb. */
+    private boolean verbOfDict(String w) {
+        Dict.Entry e = deDict.find(w);
+        return e != null && e.word.equals(w) && hasKind(e, "verb") || GermanVerbs.isIrregular(w);
+    }
+
+    private static boolean hasKind(Dict.Entry e, String kind) {
+        for (List<Lookup.Sense> ss : e.targets.values()) for (Lookup.Sense x : ss) if (kind.equals(x.pos)) return true;
+        return false;
+    }
+
+    private int rankOr(String w) {
+        int r = de.rank(w);
+        return r < 0 ? Integer.MAX_VALUE : r;
+    }
+
+    /** Whether {@code a} is a more common word than {@code b} by the German word list. */
+    private boolean moreCommon(String a, String b) {
+        if (de == null) return false;
+        int ra = de.rank(a), rb = de.rank(b);
+        return ra >= 0 && (rb < 0 || ra < rb);
     }
 
     private static void add(List<String> out, String b, String word) {
