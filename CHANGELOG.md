@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.36 — 2026-12-09
+
+- **Learn and Grammar are one course**: Learn's path now holds the grammar lessons of your level between the word units, each where it fits. There is no separate "Grammar of your level" section any more.
+- **Today's plan shows its steps** with ticks: new words, the next grammar lesson, reviews of words and grammar, and weak spots. Start / Continue opens the first step that is still open.
+- **One level per language**: the level chosen in Me, the result of Find my level, Words from a text and "move up" all change the same level.
+- **Grammar reference**: the grammar screen is now a reference to look things up (no second Continue card, streak or Find my level banner). Find my level is in Me → Level and in Learn.
+- A lesson's "Back to path" returns to the screen that opened it.
+
 ## 1.35 — 2026-12-09
 
 - **A new structure: four tabs** at the bottom of the screen. **Translate**: the dictionary, recent words, Scan text and Words from a text. **Learn**: today's plan and your path. **Practice**: every review and exercise in one place (Review, My mistakes, Listen & write, article / verb / speaking drills, grammar drills, Find the mistake, Check a sentence, the grammar reference). **Me**: your learning profile, saved words, progress, the daily reminder and Settings. The grid of eight tiles and the small Grammar and Settings icons are gone.
