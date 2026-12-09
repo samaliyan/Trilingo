@@ -158,9 +158,13 @@ final class MeaningSource {
         // chosen with the explanations as the dictionary gave them, starting from the page's own picture
         Meaning p = new Meaning(text.lang, text.word);
         p.senses.addAll(text.pictureSenses != null ? text.pictureSenses : text.senses);
+        p.antonyms.addAll(text.antonyms);
         p.image = text.image;
         p.imageCaption = text.imageCaption;
         p.imageSource = text.imageSource;
+        // the picture of the word explained: an inflected form explained as the form of gleich is drawn as
+        // gleich (not looked for as the verb gleichen the service may have named)
+        l = withLemma(l, text, r);
         if (word(l) != null) picture(p, l, timed, german, r);
         if (!l.sense.isEmpty() && l.source == Lang.EN) {
             // the picture of the chosen meaning (anziehen for "put on" as wear), not of the word's first one
@@ -179,6 +183,20 @@ final class MeaningSource {
         out.imageSource = p.imageSource;
         out.incomplete = p.incomplete || late[0];
         return out;
+    }
+
+    /**
+     * The lookup with the dictionary form its meaning explains (gleiche explained as gleich) as its base form,
+     * so the picture is looked for as that word; as it is when the meaning is the word's own, a chosen
+     * meaning's, or a compound's last part (Schreibtischlampe is not pictured as any lamp).
+     */
+    static Lookup withLemma(Lookup l, Meaning text, Resolver r) {
+        if (l.source == Lang.FA || !l.sense.isEmpty() || !Meaning.NOTE_BASE.equals(text.note)) return l;
+        String b = Text.clean(text.noteWord), q = Text.clean(l.query);
+        if (b.isEmpty() || b.contains(" ") || b.equalsIgnoreCase(q) || b.equalsIgnoreCase(l.baseForm)) return l;
+        Compounds.Split s = r == null || r.compounds == null || l.source != Lang.DE ? null : r.compounds.split(q, true);
+        if (s != null && s.parts.size() > 1) return l;
+        return new Lookup(l.query, l.source, l.results, l.service, l.time, l.suggestion, b, l.sense);
     }
 
     /**
@@ -229,14 +247,28 @@ final class MeaningSource {
                 if (!alt.equals(w)) m = keepPicture(m, own(l.source, alt, net, german, enWords, err));
             }
             if (m.isEmpty() && r != null) {
-                for (String b : r.bases(w, l.source)) {
+                // An inflected form of several words (gleiche: the adjective gleich, or "ich gleiche" of the verb
+                // gleichen): the one the translation is of. Its forms are tried in the order the translation
+                // suggests, and one whose meaning is of another kind than the translation ("same" is an
+                // adjective, gleichen a verb) is taken only when none is of that kind.
+                String want = l.source == Lang.FA ? "" : mainKind(l);
+                Meaning found = null;
+                String foundWord = null;
+                int tried = 0;
+                for (String b : lemmas(l, r, w)) {
                     Meaning x = own(l.source, b, net, german, enWords, err);
-                    if (!x.isEmpty()) {
-                        x.note = Meaning.NOTE_BASE;
-                        x.noteWord = b;
-                        m = keepPicture(m, x);
-                        break;
+                    if (x.isEmpty()) continue;
+                    boolean fits = want.isEmpty() || hasKind(x, want);
+                    if (found == null || fits) {
+                        found = x;
+                        foundWord = b;
                     }
+                    if (fits || ++tried >= 3) break;
+                }
+                if (found != null) {
+                    found.note = Meaning.NOTE_BASE;
+                    found.noteWord = foundWord;
+                    m = keepPicture(m, found);
                 }
             }
             // a typo with "Did you mean" (liblingsplaz): the meaning of the word meant
@@ -459,13 +491,34 @@ final class MeaningSource {
                 }
             }
             // a quality or action with no drawing anywhere (fleißig, müde): a photo tagged with the word
-            if (m.image.isEmpty()) stockPhoto(m, l, de, net);
+            if (m.image.isEmpty()) stockPhoto(m, l, de, net, opposites(m, r));
             return;
         }
         if (m.image.isEmpty()) photo(m, l, net, de, r);
         // a thing with no photo anywhere (a word of everyday life): its drawing
         if (m.image.isEmpty() && isNounLookup(m, l)) pictogram(m, l, Pictograms.NOUN, net, r);
-        if (m.image.isEmpty()) stockPhoto(m, l, de, net);
+        if (m.image.isEmpty()) stockPhoto(m, l, de, net, opposites(m, r));
+    }
+
+    /**
+     * The opposites of the meaning (gleich: unterschiedlich, verschieden …) and their English or German words
+     * from the built-in dictionary (different, various): a photo tagged with one shows the opposite.
+     */
+    static java.util.Set<String> opposites(Meaning m, Resolver r) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (String a : m.antonyms) {
+            String t = Text.clean(a).toLowerCase(Locale.ROOT);
+            if (t.isEmpty()) continue;
+            out.add(t);
+            Dict d = r == null ? null : m.lang == Lang.DE ? r.deDict : m.lang == Lang.EN ? r.enDict : null;
+            Dict.Entry e = d == null ? null : d.find(a);
+            if (e == null || !e.word.equalsIgnoreCase(Text.clean(a))) continue;
+            List<Lookup.Sense> other = e.targets.get(m.lang == Lang.DE ? Lang.EN : Lang.DE);
+            if (other == null || other.isEmpty()) continue;
+            List<String> ts = other.get(0).terms;
+            for (int i = 0; i < ts.size() && i < 2; i++) out.add(Text.clean(ts.get(i)).toLowerCase(Locale.ROOT));
+        }
+        return out;
     }
 
     /**
@@ -473,6 +526,11 @@ final class MeaningSource {
      * English translation (for a Persian word, or when the word's own has none).
      */
     static void stockPhoto(Meaning m, Lookup l, String de, Fetch net) {
+        stockPhoto(m, l, de, net, java.util.Collections.emptySet());
+    }
+
+    /** As above; a photo tagged (or described) with one of {@code avoid}, the opposites of the meaning, is not taken. */
+    static void stockPhoto(Meaning m, Lookup l, String de, Fetch net, java.util.Set<String> avoid) {
         if (!StockPhotos.enabled() && !StockPhotos.unsplashEnabled() || !m.image.isEmpty()) return;
         List<Object[]> tries = new ArrayList<>();                        // {language, word}
         String own = Topics.stripArticle(l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query));
@@ -492,7 +550,7 @@ final class MeaningSource {
             try {
                 // the translation in the other search language (fleißig ↔ diligent), for a quality or an action
                 String also = thing ? null : t[0] == Lang.DE ? en : de;
-                url = StockPhotos.best(net.get(StockPhotos.searchUrl((Lang) t[0], (String) t[1])), (String) t[1], tags, also);
+                url = StockPhotos.best(net.get(StockPhotos.searchUrl((Lang) t[0], (String) t[1])), (String) t[1], tags, also, avoid);
             } catch (IOException e) {
                 // busy or offline: tried again later; refused for good (bad key, 403): no picture
                 if (temporary(e)) m.incomplete = true;
@@ -512,7 +570,7 @@ final class MeaningSource {
         for (Object[] t : tries) {
             String[] found;
             try {
-                found = StockPhotos.bestUnsplash(net.get(StockPhotos.unsplashUrl((Lang) t[0], (String) t[1])), (String) t[1]);
+                found = StockPhotos.bestUnsplash(net.get(StockPhotos.unsplashUrl((Lang) t[0], (String) t[1])), (String) t[1], avoid);
             } catch (IOException e) {
                 continue;               // most often its hourly limit: not tried again at once
             } catch (RuntimeException e) {
@@ -632,6 +690,11 @@ final class MeaningSource {
             } else {
                 Dict d = l.source == Lang.DE ? r.deDict : r.enDict;
                 Dict.Entry e = d == null ? null : d.find(w);
+                // an inflected form (gleiche): the entry of its dictionary form (gleich)
+                if ((e == null || !e.word.equalsIgnoreCase(w)) && sense.isEmpty() && l.baseForm != null && !l.baseForm.isEmpty()) {
+                    w = l.baseForm;
+                    e = d == null ? null : d.find(w);
+                }
                 if (e != null && e.word.equalsIgnoreCase(w)) {
                     for (Map.Entry<Lang, List<Lookup.Sense>> t : e.targets.entrySet()) {
                         if (t.getValue().isEmpty()) continue;
@@ -748,10 +811,68 @@ final class MeaningSource {
      * before the dictionary's order, which may start with a rare use ("beautiful" as a noun: a beautiful person).
      */
     static String mainKind(Lookup l) {
+        // the kind of the group that holds the translation shown ("gleiche" → "same", in the adjectives), so a
+        // word whose service lists another kind first is still taken as what it was translated as
+        for (Lookup.Result r : l.results)
+            for (Lookup.Sense s : r.senses)
+                if (s.pos != null && !s.pos.isEmpty())
+                    for (String t : s.terms) if (Text.clean(t).equalsIgnoreCase(Text.clean(r.text))) return s.pos.toLowerCase(Locale.ROOT);
         for (Lookup.Result r : l.results)
             if (!r.senses.isEmpty() && r.senses.get(0).pos != null && !r.senses.get(0).pos.isEmpty())
                 return r.senses.get(0).pos.toLowerCase(Locale.ROOT);
         return "";
+    }
+
+    /** Whether a meaning has explanations of the word kind {@code kind} ("adjective"). */
+    private static boolean hasKind(Meaning m, String kind) {
+        for (Meaning.Sense s : m.senses) if (s.pos != null && s.pos.toLowerCase(Locale.ROOT).equals(kind)) return true;
+        return false;
+    }
+
+    /**
+     * The dictionary forms to look an inflected word up under ({@link Resolver#bases}), the one the translation
+     * is of first: the service's own base form (gleiche translated as "same": gleich), then a form the built-in
+     * dictionaries pair with the translation (gleich lists "equal"; "same" lists gleich), then the others.
+     */
+    static List<String> lemmas(Lookup l, Resolver r, String w) {
+        List<String> bs = new ArrayList<>(r.bases(w, l.source));
+        if (l.source == Lang.FA) return bs;
+        List<String> first = new ArrayList<>(), paired = new ArrayList<>(), rest = new ArrayList<>();
+        String bf = l.baseForm == null ? "" : Text.clean(l.baseForm);
+        if (!bf.isEmpty() && !bf.equalsIgnoreCase(w) && !bf.contains(" ")) {
+            String hit = bf;
+            for (String b : bs) if (b.equalsIgnoreCase(bf)) hit = b;
+            first.add(hit);
+        }
+        for (String b : bs) {
+            if (!first.isEmpty() && b.equalsIgnoreCase(first.get(0))) continue;
+            (pairedWithTranslation(l, r, b) ? paired : rest).add(b);
+        }
+        first.addAll(paired);
+        first.addAll(rest);
+        return first;
+    }
+
+    /** The built-in dictionaries pair the form with a translation shown: its entry lists it, or the translation's lists the form. */
+    private static boolean pairedWithTranslation(Lookup l, Resolver r, String form) {
+        Dict own = l.source == Lang.DE ? r.deDict : r.enDict;
+        Dict.Entry e = own == null ? null : own.find(form);
+        if (e != null && !e.word.equalsIgnoreCase(form)) e = null;
+        for (Lookup.Result x : l.results) {
+            String t = Text.clean(x.text).toLowerCase(Locale.ROOT).replaceFirst("^(to|the|a|an|der|die|das) ", "");
+            if (t.isEmpty() || t.contains(" ") && t.split(" ").length > 2) continue;
+            if (e != null && lists(e.targets.get(x.lang), t)) return true;
+            Dict od = x.lang == Lang.EN ? r.enDict : x.lang == Lang.DE ? r.deDict : null;
+            Dict.Entry oe = od == null ? null : od.find(t);
+            if (oe != null && oe.word.equalsIgnoreCase(t) && lists(oe.targets.get(l.source), form)) return true;
+        }
+        return false;
+    }
+
+    private static boolean lists(List<Lookup.Sense> senses, String word) {
+        if (senses == null) return false;
+        for (Lookup.Sense s : senses) for (String t : s.terms) if (Text.clean(t).equalsIgnoreCase(Text.clean(word))) return true;
+        return false;
     }
 
     /**

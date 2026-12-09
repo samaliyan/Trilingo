@@ -68,6 +68,9 @@ final class Services {
         List<Lookup.Sense> senses = new ArrayList<>();
         String src = null, spell = null, base = null;
         List<String> cands = new ArrayList<>();
+        // each dictionary group's base form, with the group's words
+        List<String> groupBase = new ArrayList<>();
+        List<List<String>> groupTerms = new ArrayList<>();
 
         Map<String, Object> m = Json.obj(root);
         if (m != null) {
@@ -95,6 +98,10 @@ final class Services {
                     addSense(senses, Json.str(dm, "pos"), terms);
                     String bf = Json.str(dm, "base_form");
                     if (bf != null && (base == null || "verb".equals(Json.str(dm, "pos")))) base = bf;
+                    if (bf != null) {
+                        groupBase.add(bf);
+                        groupTerms.add(terms);
+                    }
                 }
             }
             src = Json.str(m, "src");
@@ -121,6 +128,10 @@ final class Services {
                     addSense(senses, Json.str(Json.at(da, 0)), terms);
                     String bf = Json.str(Json.at(da, 3));
                     if (bf != null && (base == null || "verb".equals(Json.str(Json.at(da, 0))))) base = bf;
+                    if (bf != null) {
+                        groupBase.add(bf);
+                        groupTerms.add(terms);
+                    }
                 }
             }
             src = Json.str(Json.at(a, 2));
@@ -129,6 +140,18 @@ final class Services {
         String t = text.toString().trim();
         if (t.isEmpty() && senses.isEmpty()) throw new IOException("empty answer");
         if (t.isEmpty()) t = senses.get(0).terms.get(0);
+        // The base form of the group the translation itself is in: "gleiche" translated as "same" is a form of
+        // the adjective gleich, not of the verb gleichen ("ich gleiche"), though the verb's group names one
+        // too. Only when no group has the translation is a verb's base form preferred (habe → haben).
+        search:
+        for (int i = 0; i < groupBase.size(); i++) {
+            for (String w : groupTerms.get(i)) {
+                if (Text.clean(w).equalsIgnoreCase(Text.clean(t))) {
+                    base = groupBase.get(i);
+                    break search;
+                }
+            }
+        }
         Answer ans = new Answer(new Lookup.Result(target, t, senses), src, cands, suggestion(spell));
         ans.baseForm = base == null ? "" : Text.clean(base);
         return ans;

@@ -58,6 +58,14 @@ final class StockPhotos {
      * picture is tagged with the translation too (demütig and humble: it is about that).
      */
     static String best(String json, String word, int firstTags, String also) {
+        return best(json, word, firstTags, also, null);
+    }
+
+    /**
+     * As above; a picture also tagged with one of {@code avoid} (the meaning's opposites: "different" for
+     * gleich, "same") is not taken: it shows the contrast, or the opposite.
+     */
+    static String best(String json, String word, int firstTags, String also, java.util.Set<String> avoid) {
         List<Object> hits;
         try {
             hits = Json.arr(Json.obj(Json.parse(json)), "hits");
@@ -72,11 +80,12 @@ final class StockPhotos {
             if (h == null) continue;
             String url = Json.str(h, "webformatURL");
             if (url == null || !url.startsWith("https://")) continue;
-            boolean tagged = false, ai = false, translated = false;
+            boolean tagged = false, ai = false, translated = false, opposite = false;
             int i = 0, at = -1;
             String a = norm(also);
             for (String t : Json.str(h, "tags") == null ? new String[0] : Json.str(h, "tags").split(",")) {
                 String n = norm(t);
+                if (avoid != null && avoid.contains(n)) opposite = true;
                 if (n.equals(w) && at < 0) at = i;
                 if (!a.isEmpty() && n.equals(a)) translated = true;
                 i++;
@@ -84,7 +93,7 @@ final class StockPhotos {
                         || n.contains("generated") || n.contains("generiert")) ai = true;
             }
             tagged = at >= 0 && (firstTags <= 0 || at < firstTags || translated && at < firstTags + 1);
-            if (tagged && !ai) return url;
+            if (tagged && !ai && !opposite) return url;
         }
         return "";
     }
@@ -107,6 +116,11 @@ final class StockPhotos {
      * described with it ("a busy bee on a flower" for busy); null when none.
      */
     static String[] bestUnsplash(String json, String word) {
+        return bestUnsplash(json, word, null);
+    }
+
+    /** As above; not a photo tagged or described with one of {@code avoid} (the meaning's opposites). */
+    static String[] bestUnsplash(String json, String word, java.util.Set<String> avoid) {
         List<Object> results;
         try {
             results = Json.arr(Json.obj(Json.parse(json)), "results");
@@ -123,17 +137,20 @@ final class StockPhotos {
             Map<String, Object> urls = Json.obj(h, "urls");
             String url = urls == null ? null : Json.str(urls, "small");
             if (url == null || !url.startsWith("https://")) continue;
-            boolean of = false;
+            boolean of = false, opposite = false;
             List<Object> tags = Json.arr(h, "tags");
             if (tags != null) for (Object t : tags) {
                 Map<String, Object> tm = Json.obj(t);
-                if (tm != null && norm(Json.str(tm, "title")).equals(w)) of = true;
+                String title = tm == null ? "" : norm(Json.str(tm, "title"));
+                if (title.equals(w)) of = true;
+                if (avoid != null && avoid.contains(title)) opposite = true;
             }
             for (String f : new String[]{"alt_description", "description"}) {
                 String d = norm(Json.str(h, f));
                 if (whole.matcher(d).find()) of = true;
+                if (avoid != null) for (String x : d.split("[^\\p{L}]+")) if (avoid.contains(x)) opposite = true;
             }
-            if (!of) continue;
+            if (!of || opposite) continue;
             Map<String, Object> user = Json.obj(h, "user");
             String name = user == null || Json.str(user, "name") == null ? "" : Json.str(user, "name").trim();
             return new String[]{url, name};
