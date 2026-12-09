@@ -1976,6 +1976,15 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         shown = null;
         content.removeAllViews();
         scroll.scrollTo(0, 0);                         // a long result may have been scrolled down
+        if (!Store.notebookLoaded()) {
+            // right after the app starts the saved words may still be read (in the background, see TrilingoApp):
+            // the home page comes as soon as they are there, the screen thread does not wait for the file
+            Store.whenNotebookLoaded(this, () -> runOnUiThread(() -> {
+                if (!isDestroyed() && shown == null && content.getChildCount() == 0
+                        && Text.clean(input.getText().toString()).isEmpty()) showRecent();
+            }));
+            return;
+        }
         content.addView(homeTiles());
         List<Lookup> items = history.items();
         if (items.isEmpty() || !store.saveHistory()) {

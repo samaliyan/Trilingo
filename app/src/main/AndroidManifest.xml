@@ -33,7 +33,9 @@
 
     <!-- The interface is English, so it stays left-to-right even when the phone uses a right-to-left language.
          Persian results are still shown right-to-left (see Ui.bidi). -->
+    <!-- TrilingoApp: reads the data files in the background when the app starts (no file read on the main thread). -->
     <application
+        android:name=".TrilingoApp"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"

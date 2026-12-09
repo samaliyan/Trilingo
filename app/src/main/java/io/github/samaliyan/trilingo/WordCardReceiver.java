@@ -10,16 +10,7 @@ import android.content.Intent;
  */
 public final class WordCardReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent it) {
-        WordWidget.onCardAction(c, it);
-        // the answer is saved in the background (FileStore): the receiver stays alive until it is on the disk,
-        // as Android may end the process as soon as onReceive returns
-        final PendingResult done = goAsync();
-        new Thread(() -> {
-            try {
-                FileStore.flush(8000);
-            } finally {
-                done.finish();
-            }
-        }, "card-save").start();
+        // the saved words are read in the background, the answer saved in the background (see Store.afterLoad)
+        Store.afterLoad(goAsync(), c, () -> WordWidget.onCardAction(c, it));
     }
 }

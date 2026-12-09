@@ -29,11 +29,14 @@ public final class WidgetProvider extends AppWidgetProvider {
     private static final int[] MEANINGS = {R.id.meaning1, R.id.meaning2, R.id.meaning3};
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
-        for (int id : ids) update(c, m, id);
+        // the recent words are read in the background first (no file read on the main thread)
+        Store.afterLoad(goAsync(), c, () -> {
+            for (int id : ids) update(c, m, id);
+        });
     }
 
     @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle newOptions) {
-        update(c, m, id);
+        Store.afterLoad(goAsync(), c, () -> update(c, m, id));
     }
 
     /** Redraws every widget of the app: the search widgets and the Word cards (saved words changed too). */

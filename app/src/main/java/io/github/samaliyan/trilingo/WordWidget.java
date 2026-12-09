@@ -24,7 +24,10 @@ public final class WordWidget extends AppWidgetProvider {
     private static final String PREFS = "word_card", K_KEY = "key", K_SHOWN = "shown";
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
-        for (int id : ids) update(c, m, id, false);
+        // the saved words are read in the background first (no file read on the main thread)
+        Store.afterLoad(goAsync(), c, () -> {
+            for (int id : ids) update(c, m, id, false);
+        });
     }
 
     @Override public void onDeleted(Context c, int[] ids) {

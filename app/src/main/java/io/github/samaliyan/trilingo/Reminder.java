@@ -38,6 +38,11 @@ public final class Reminder extends BroadcastReceiver {
     }
 
     @Override public void onReceive(Context c, Intent intent) {
+        // the course and the saved words are read in the background first (no file read on the main thread)
+        Store.afterLoad(goAsync(), c, () -> remind(c));
+    }
+
+    private static void remind(Context c) {
         Store store = new Store(c);
         if (store.reminder() < 0) return;
         Course course = Store.course(c);

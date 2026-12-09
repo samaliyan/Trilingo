@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.34 — 2026-12-09
+
+- **Faster, smoother start**: the app reads its data files (recent words, saved words, the course, grammar progress) on a background thread as soon as it starts, each file on its own, so the screen thread no longer reads or parses them. The home page appears as soon as the saved words are there; the widgets, the Word card buttons and the daily reminder read them in the background too.
+
 ## 1.33 — 2026-12-08
 
 - **No freezes when saving**: saved words, history, the course and grammar progress are written to the disk on a background thread instead of the main one (each write waits for the storage, which on a slow phone can stall a tap). Saves of the same file coalesce; the Word card buttons wait until their answer is on the disk.

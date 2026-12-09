@@ -4,6 +4,8 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Settings, in one SharedPreferences file (writes use apply()). The history lives in its own file
@@ -18,7 +20,7 @@ final class Store {
     private static final String K_SCALE = "textScale", K_WIDGET_THEME = "widgetTheme", K_MEANING_FIRST = "meaningFirst";
     private static final String K_VOICE = "voiceLang", K_REVIEW_RECENT = "reviewRecent", K_SHOWN = "shownLangs";
     static final float[] SCALES = Backup.TEXT_SCALES;
-    private static Notebook notebook;
+    private static volatile Notebook notebook;
     private static Course course;
     private static final String K_EXPLAIN = "grammarExplain", K_GRAMMAR_LANG = "grammarLang";
 
@@ -35,20 +37,118 @@ final class Store {
         p = c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
     }
 
-    /** One History object for the whole process (the file is read once). */
     static {
         FileStore.writeInBackground();                  // the app's data files are never written on the main thread
     }
 
-    static synchronized History history(Context c) {
-        if (history == null) history = new History(new File(c.getApplicationContext().getFilesDir(), "history.json"));
-        return history;
+    // Each data file has its own lock: a screen that needs the history never waits while the (larger) notebook is
+    // read. All four are read on a background thread when the process starts (preload), so a screen normally
+    // finds them in memory and the main thread does not read or parse a file.
+    private static final Object HISTORY_LOCK = new Object(), COURSE_LOCK = new Object(), GRAMMAR_LOCK = new Object(),
+            NOTEBOOK_LOCK = new Object();
+
+    /** Reads the data files on a background thread, the one the main screen needs first first (once per process). */
+    static void preload(Context c) {
+        final Context app = c.getApplicationContext();
+        synchronized (Store.class) {
+            if (preloadStarted) return;
+            preloadStarted = true;
+        }
+        Thread t = new Thread(() -> {
+            try {
+                history(app);
+                notebook(app);
+            } catch (RuntimeException ignored) {
+                // a screen that needs the file reads it itself
+            }
+            List<Runnable> run;
+            synchronized (NOTEBOOK_WAITERS) {
+                run = new ArrayList<>(NOTEBOOK_WAITERS);
+                NOTEBOOK_WAITERS.clear();
+            }
+            for (Runnable r : run) r.run();
+            try {
+                course(app);
+                grammarProgress(app);
+            } catch (RuntimeException ignored) {
+                // a screen that needs the file reads it itself
+            }
+        }, "preload");
+        t.setPriority(Thread.NORM_PRIORITY);
+        t.start();
+    }
+
+    private static boolean preloadStarted;
+    private static final List<Runnable> NOTEBOOK_WAITERS = new ArrayList<>();
+
+    /**
+     * For a broadcast receiver or widget (they run on the main thread): reads the data files on a background
+     * thread, runs {@code r} on the main thread (the files' objects are used there only), then waits in the
+     * background until what {@code r} saved is on the disk. The receiver stays alive throughout (goAsync), as
+     * Android may end the process once it has finished.
+     */
+    static void afterLoad(android.content.BroadcastReceiver.PendingResult done, Context c, Runnable r) {
+        final Context app = c.getApplicationContext();
+        new Thread(() -> {
+            try {
+                history(app);
+                notebook(app);
+                course(app);
+            } catch (RuntimeException ignored) {
+                // r reads what is missing itself
+            }
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                try {
+                    r.run();
+                } catch (RuntimeException ignored) {
+                    // a widget that cannot be drawn now is drawn at the next update
+                } finally {
+                    new Thread(() -> {
+                        try {
+                            FileStore.flush(8000);
+                        } finally {
+                            if (done != null) done.finish();
+                        }
+                    }, "receiver-save").start();
+                }
+            });
+        }, "receiver-load").start();
+    }
+
+    /** True when the saved words are in memory (a screen can use {@link #notebook} without reading a file). */
+    static boolean notebookLoaded() {
+        return notebook != null;
+    }
+
+    /**
+     * Runs {@code r} once the saved words are in memory: at once (on this thread) when they are, else on the
+     * preload thread when it has read them (post to the screen thread from {@code r}).
+     */
+    static void whenNotebookLoaded(Context c, Runnable r) {
+        synchronized (NOTEBOOK_WAITERS) {
+            if (notebook == null) {
+                NOTEBOOK_WAITERS.add(r);
+                r = null;
+            }
+        }
+        if (r != null) r.run();
+        else preload(c);                                // started already in the app; here for safety
+    }
+
+    /** One History object for the whole process (the file is read once). */
+    static History history(Context c) {
+        synchronized (HISTORY_LOCK) {
+            if (history == null) history = new History(new File(c.getApplicationContext().getFilesDir(), "history.json"));
+            return history;
+        }
     }
 
     /** The learning plan (Learn): one per app, kept in course.json. */
-    static synchronized Course course(Context c) {
-        if (course == null) course = new Course(new File(c.getApplicationContext().getFilesDir(), "course.json"));
-        return course;
+    static Course course(Context c) {
+        synchronized (COURSE_LOCK) {
+            if (course == null) course = new Course(new File(c.getApplicationContext().getFilesDir(), "course.json"));
+            return course;
+        }
     }
 
     private static GrammarProgress grammarProgress;
@@ -57,18 +157,23 @@ final class Store {
      * Progress in the grammar lessons, one per app, kept in grammar.json. The first time, the lessons opened
      * in earlier versions ("lessons read") count as done.
      */
-    static synchronized GrammarProgress grammarProgress(Context c) {
-        if (grammarProgress == null) {
-            grammarProgress = new GrammarProgress(new File(c.getApplicationContext().getFilesDir(), "grammar.json"));
-            grammarProgress.migrate(new Store(c).readLessons(), System.currentTimeMillis());
+    static GrammarProgress grammarProgress(Context c) {
+        synchronized (GRAMMAR_LOCK) {
+            if (grammarProgress == null) {
+                GrammarProgress g = new GrammarProgress(new File(c.getApplicationContext().getFilesDir(), "grammar.json"));
+                g.migrate(new Store(c).readLessons(), System.currentTimeMillis());
+                grammarProgress = g;
+            }
+            return grammarProgress;
         }
-        return grammarProgress;
     }
 
     /** Saved words and review progress, one object per process. */
-    static synchronized Notebook notebook(Context c) {
-        if (notebook == null) notebook = new Notebook(new File(c.getApplicationContext().getFilesDir(), "notebook.json"));
-        return notebook;
+    static Notebook notebook(Context c) {
+        synchronized (NOTEBOOK_LOCK) {
+            if (notebook == null) notebook = new Notebook(new File(c.getApplicationContext().getFilesDir(), "notebook.json"));
+            return notebook;
+        }
     }
 
     /** Text size inside the app: index into {@link #SCALES} (1 = normal). */
