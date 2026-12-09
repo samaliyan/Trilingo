@@ -92,7 +92,7 @@ ihm	en=pronoun:him,it	fa=pronoun:به او
 gehen	en=verb:go,walk,sell,last	fa=verb:رفتن,راه رفتن
 Sehen	en=noun:seeing,sight	fa=noun:بینایی,دیدن
 sehen	en=verb:see,look	fa=verb:دیدن
-vielleicht	en=adverb:maybe,perhaps,possibly	fa=adverb:شاید,گویا
+vielleicht	en=adverb:maybe,perhaps,possibly	fa=adverb:شاید,احتمالاً
 wer	en=pronoun:who,somebody	fa=pronoun:چه کسی,کی
 euch	en=pronoun:you	fa=pronoun:برایتان,به شما,شما را
 über	en=preposition:over,above,during,beyond;adverb:beyond	fa=preposition:بالای,روی,درباره,از طریق
@@ -126,7 +126,7 @@ Leid	en=noun:grief,sorrow,distress,wrong	fa=noun:رنج,غم,اندوه
 leid	en=adjective:sorry	fa=adjective:متأسف
 Macht	en=noun:might,power,sway	fa=noun:قدرت,زور
 dieser	en=pronoun:this	fa=pronoun:این
-zurück	en=adverb:back	fa=adverb:برگشت,عقب
+zurück	en=adverb:back	fa=adverb:عقب,به عقب,برگشته
 lassen	en=verb:leave,stop,let,can	fa=verb:گذاشتن,اجازه دادن,رها کردن
 hallo	en=phrase:hello,hi	fa=phrase:سلام,درود
 meinen	en=verb:think,intend,mean	fa=verb:منظور داشتن,فکر کردن,عقیده داشتن
@@ -167,7 +167,7 @@ natürlich	en=adjective:natural,normal;adverb:naturally,course	fa=adjective:طب
 ach	en=interjection:oh,oh no!	fa=interjection:آه,اوه
 gar	en=adjective:done,cooked;particle:completely,fully,entirely	fa=adverb:اصلاً;adjective:پخته
 dort	en=adverb:there	fa=adverb:آنجا
-weiter	en=adjective:further	fa=adverb:ادامه,جلوتر;adjective:بیشتر,دیگر
+weiter	en=adverb:further,on,onward;adjective:further,wider	fa=adverb:جلوتر,به جلو,همچنان;adjective:بیشتر,دیگر
 geben	en=verb:give,there is,put	fa=verb:دادن
 seit	en=preposition:since,for;conjunction:since	fa=preposition:از;conjunction:از وقتی که
 gleich	en=adjective:like,similar,equal;adverb:soon,immediately,just;preposition:like	fa=adjective:یکسان,برابر;adverb:الان,فوراً
@@ -190,7 +190,7 @@ Angst	en=noun:fear,anxiety	fa=noun:ترس
 bleiben	en=verb:stay,last	fa=verb:ماندن
 zusammen	en=adverb:together	fa=adverb:با هم
 Welt	en=noun:world,Earth	fa=noun:دنیا,جهان,عالم
-Unter	en=noun:Jack	fa=preposition:زیر
+Unter	en=noun:Jack	fa=noun:سرباز (ورق)
 unter	en=preposition:under,below,among	fa=preposition:زیر,میان
 schnell	en=adjective:fast,quick,rapid	fa=adjective:سریع,تند
 tot	en=adjective:dead	fa=adjective:مرده
@@ -381,12 +381,12 @@ bloß	en=adjective:bare,just	fa=adverb:فقط;adjective:برهنه
 unten	en=adverb:downstairs,below,down there	fa=adverb:پایین
 Teil	en=noun:part,piece,portion	fa=noun:بخش,قسمت
 Mensch	en=noun:human being,person,human;interjection:Gosh,Gee!,Blimey!	fa=noun:انسان,آدم
-mensch	en=pronoun:one	fa=interjection:وای,آخ
+mensch	en=interjection:man,gosh,wow	fa=interjection:وای,آخ
 stellen	en=verb:put,place,stand,adjust	fa=verb:گذاشتن,قرار دادن
 oft	en=adverb:often,frequently	fa=adverb:اغلب,بارها
 Sorge	en=noun:worry,concern,care	fa=noun:نگرانی
 trinken	en=verb:drink	fa=verb:نوشیدن
-einige	en=number:some,several	fa=pronoun:چند,برخی
+einige	en=pronoun:some,several	fa=pronoun:چند,برخی
 dies	en=pronoun:this	fa=pronoun:این
 Ding	en=noun:thing	fa=noun:چیز
 kriegen	en=verb:get,catch	fa=verb:گرفتن,به دست آوردن
@@ -408,7 +408,7 @@ irgendwas	en=pronoun:something,anything	fa=pronoun:چیزی
 Platz	en=noun:place,square,seat	fa=noun:میدان,جا,صندلی
 Rede	en=noun:speech,talk,address	fa=noun:سخنرانی,صحبت
 falsch	en=adjective:wrong,false,deceitful	fa=adjective:غلط,اشتباه,جعلی
-sondern	en=verb:separate	fa=conjunction:بلکه
+sondern	en=conjunction:but,but rather;verb:separate,secrete	fa=conjunction:بلکه;verb:جدا کردن,ترشح کردن
 Nummer	en=noun:number	fa=noun:شماره
 früher	en=adjective:early,former;adverb:early,used to	fa=adverb:قبلاً,زودتر;adjective:سابق
 wohin	en=adverb:where	fa=adverb:کجا
@@ -1917,7 +1917,7 @@ verbergen	en=verb:hide,conceal	fa=verb:پنهان کردن,مخفی کردن
 berühmt	en=adjective:famous,celebrated,renowned	fa=adjective:معروف,مشهور,مطرح,زبانزد
 aussteigen	en=verb:get off,get out,drop out	fa=verb:پیاده شدن,کنار کشیدن
 Korrektur	en=noun:correction	fa=noun:اصلاح,ترمیم,تصحیح
-Betreten	en=noun:access,entry	fa=noun:فقره,سرسرا,نوشته
+Betreten	en=noun:access,entry	fa=noun:ورود
 betreten	en=adjective:embarrassed;verb:enter,step onto	fa=verb:وارد شدن,پا گذاشتن
 Aufnahme	en=noun:start,reception,adoption,intake	fa=noun:آغاز,استارت,استقبال,اخذ
 Manager	en=noun:manager	fa=noun:مدیر
@@ -2822,7 +2822,7 @@ Anspruch	en=noun:demand,expectation,claim	fa=noun:خواسته,تقاضا,توق
 unsichtbar	en=adjective:invisible	fa=adjective:گم,ناپدید
 Handtuch	en=noun:towel	fa=noun:حوله
 Yang	en=noun:yang	fa=noun:یانگ
-doof	en=adjective:daft,dull	fa=adjective:کساد,کند
+doof	en=adjective:daft,dull	fa=adjective:احمق,خنگ,کودن
 wertvoll	en=adjective:valuable	fa=adjective:قیمتی,ارزشمند,گرانبها
 kardinal	en=adjective:cardinal	fa=adjective:اصلی,اساسی,کاردینال
 Kommunikation	en=noun:communication	fa=noun:ارتباط
@@ -2878,7 +2878,7 @@ Kratzer	en=noun:scratch,scraper	fa=noun:خراش,خش,خدشه
 Junges	en=noun:young,cub	fa=noun:جوان,بچه,توله
 gruselig	en=adjective:scary,creepy,gruesome	fa=adjective:ترسناک,هولناک,خوفناک
 Intelligenz	en=noun:intelligence	fa=noun:شعور,خبر,رای
-Mutti	en=noun:mommy,mummy	fa=noun:مومیا,مامان
+Mutti	en=noun:mommy,mummy	fa=noun:مامان
 Rückzug	en=noun:retreat	fa=noun:عقب‌نشینی
 konzentriert	en=adjective:focused,concentrated	fa=adjective:متمرکز
 reserviert	en=adjective:reserved,reticent	fa=adjective:کم گو
@@ -3517,7 +3517,7 @@ glücklicherweise	en=adverb:fortunately	fa=adverb:خوشبختانه
 Heilung	en=noun:healing,curing,recovery,cure	fa=noun:التیام,شفاء,مداوات
 Profit	en=noun:profit	fa=noun:فایده,سو,سود
 brüllen	en=verb:roar,yell,shout	fa=verb:فریاد زدن,غریدن,عربده کشیدن
-verschieden	en=adjective:different,various	fa=adjective:آخر,متفاوت,مختلف,گوناگون
+verschieden	en=adjective:different,various	fa=adjective:متفاوت,مختلف,گوناگون
 Regie	en=noun:direction	fa=noun:سمت,جهت,هدایت
 Verdächtiger	en=noun:suspect	fa=noun:مظنون
 Gasse	en=noun:lane,alley	fa=noun:کوچه
@@ -5084,7 +5084,7 @@ Sportler	en=noun:athlete,sportsman	fa=noun:ورزشکار
 Ski	en=noun:ski	fa=noun:اسکی
 Aufklärung	en=noun:explanation,solving,enlightenment,Enlightenment	fa=noun:توضیح,تفسیر,تعریف,حل
 Eigen	en=noun:property	fa=noun:دارایی,خاصه,خاصیت
-eigen	en=adjective:own,peculiar	fa=adjective:بوالعجب
+eigen	en=adjective:own,peculiar	fa=adjective:خود,مال خود,مخصوص,عجیب
 Kobra	en=noun:cobra	fa=noun:کفچهمار
 beantragen	en=verb:apply for,request	fa=verb:درخواست دادن,تقاضا کردن
 Spot	en=noun:spot,spotlight	fa=noun:نقطه,لکه

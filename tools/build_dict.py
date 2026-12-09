@@ -329,6 +329,20 @@ def drop_junk(entries, lang):
             del entries[w]
 
 
+def fixes():
+    """Hand corrections (tools/dict_fixes.tsv: dict, word, field, current, suggested, reason): kept over a rebuild."""
+    out = {}
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dict_fixes.tsv")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for i, line in enumerate(f):
+                c = line.rstrip("\n").split("\t")
+                if i == 0 or len(c) < 5:
+                    continue
+                out[(c[0], c[1], c[2])] = c[4]
+    return out
+
+
 def write(name, entries, keep, langs):
     rows = []
     for w, by in entries.items():
@@ -343,6 +357,12 @@ def write(name, entries, keep, langs):
                 parts.append(lang + "=" + ";".join(p + ":" + ",".join(ts) for p, ts in senses))
         if len(parts) == len(langs):          # both target languages, or the word is left to the online service
             rows.append((keep.get(w.lower(), 10 ** 6), w, parts))
+    fx, d = fixes(), name[len("dict_"):-len(".txt")]
+    for r in rows:
+        for i, part in enumerate(r[2]):
+            lang = part.split("=", 1)[0]
+            if (d, r[1], lang) in fx:
+                r[2][i] = lang + "=" + fx[(d, r[1], lang)]
     rows.sort(key=lambda r: (r[0], r[1]))
     with open(os.path.join(ASSETS, name), "w", encoding="utf-8") as f:
         for _, w, parts in rows:

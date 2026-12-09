@@ -1,0 +1,125 @@
+dict	word	field	current	suggested	reason
+en	plane	fa	adjective:صاف;noun:رنده,چنار,دلب	noun:هواپیما,سطح,رنده;adjective:صاف,مسطح	no Persian for "aeroplane" at all; چنار/دلب = plane tree
+en	plane	de	adjective:eben;noun:Ebene,Hobel,Flugzeug,Maschine;verb:hobeln,gleiten	noun:Flugzeug,Ebene,Hobel,Maschine;adjective:eben;verb:hobeln,gleiten	main sense (Flugzeug) first, same kind order as fa
+en	level	fa	adjective:مسطح;noun:درجه,سطح,مرحله	noun:سطح,مرحله,درجه;adjective:مسطح,هم‌سطح	noun sense first
+en	level	de	adjective:eben,konstant;noun:Wasserwaage,Niveau,Grad,Level;verb:ebnen,planieren,leveln	noun:Niveau,Level,Grad,Wasserwaage;adjective:eben,konstant;verb:ebnen,planieren,leveln	noun sense first (Wasserwaage was first)
+en	Sun	fa	noun:لیو,خور,هور	proper noun:خورشید;noun:یکشنبه	لیو is not Persian for sun; kinds now match de
+en	duck	fa	noun:بت,اردک,مرغابی	noun:اردک,مرغابی;verb:جاخالی دادن,خم شدن	بت (idol) is wrong; verb sense missing
+en	duck	de	verb:sich ducken,sich schnell bücken,ducken,untertauchen;noun:Ente	noun:Ente;verb:sich ducken,ducken,untertauchen	noun first like fa
+en	chase	fa	verb:یوختن,یوزیدن	verb:تعقیب کردن,دنبال کردن;noun:تعقیب	یوختن/یوزیدن are not usable Persian
+en	chase	de	noun:Jagdgebiet,Jagdgrund,Verfolgung;verb:jagen,verfolgen	verb:verfolgen,jagen;noun:Verfolgung,Jagd	Jagdgebiet first was a rare sense
+en	awesome	fa	adjective:زور	adjective:عالی,فوق‌العاده,محشر,ترسناک	زور is wrong
+en	consider	fa	verb:سگالیدن	verb:در نظر گرفتن,فکر کردن,بررسی کردن,سگالیدن	archaic purist word was the only term
+en	study	fa	verb:درآموختن;noun:مطالعه,بررسی,تحصیل	verb:درس خواندن,مطالعه کردن,تحصیل کردن;noun:مطالعه,بررسی,تحصیل	درآموختن is archaic
+en	grandma	fa	noun:آجه	noun:مادربزرگ,مامان‌بزرگ	آجه is dialectal
+en	notice	fa	noun:ملاحظه;verb:متوجه شدن	noun:اطلاعیه,اخطار,توجه;verb:متوجه شدن	ملاحظه is a different sense
+en	fit	fa	adjective:فیت;verb:سزیدن	adjective:سالم,متناسب,خوش‌اندام,مناسب;verb:اندازه بودن,جا شدن,مناسب بودن	فیت/سزیدن not usable
+en	favor	fa	noun:منت,توفیق,عنایت;verb:التفات فرمودن	noun:لطف,محبت,خدمت;verb:طرفداری کردن,ترجیح دادن	منت/توفیق wrong sense for "do me a favor"
+en	cost	fa	verb:ارزیدن;noun:هزینه,قیمت	verb:قیمت داشتن,هزینه داشتن,ارزیدن;noun:هزینه,قیمت	ارزیدن = be worth
+en	burn	fa	noun:سوختن,آتشسوزی,دل سوختن;verb:سوختن	noun:سوختگی,آتش‌سوزی;verb:سوختن,سوزاندن	noun given as infinitive
+en	singing	fa	noun:سماع	noun:آواز,آوازخوانی	سماع = Sufi ritual
+en	thousand	fa	number:هزار,زار	number:هزار	زار is wrong
+en	bus	fa	noun:اتوبوس,گذرگاه	noun:اتوبوس	گذرگاه wrong
+en	island	fa	noun:جزیره,گنگ	noun:جزیره	گنگ wrong
+en	educate	fa	verb:فرهیختن,بالا آوردن	verb:آموزش دادن,تربیت کردن,فرهیختن	بالا آوردن means vomit
+en	activate	fa	verb:انجامیدن,فعال کردن,کنشور کردن	verb:فعال کردن,راه‌اندازی کردن	انجامیدن = to result in; کنشور coinage
+en	diagram	fa	noun:نمودار,شما	noun:نمودار	شما wrong
+en	chronic	fa	adjective:مزمن,پیاده	adjective:مزمن,همیشگی	پیاده wrong
+en	merry	fa	adjective:سرمست,شادکام,شاد,تند	adjective:شاد,شادمان,سرمست	تند wrong
+en	design	fa	noun:صدد,طرح,کام;verb:طراحی کردن,طرازیدن	noun:طرح,طراحی,نقشه;verb:طراحی کردن	صدد/کام/طرازیدن wrong or odd
+en	district	fa	noun:قصبه,مرز	noun:منطقه,ناحیه,بخش	قصبه/مرز odd
+en	problematic	fa	adjective:معضل,مشکل,مشکوک	adjective:مشکل‌دار,مسئله‌دار,دردسرساز	first term was a noun
+en	file	fa	noun:سوهان,پرونده,قطار	noun:پرونده,فایل,سوهان;verb:بایگانی کردن,ثبت کردن	سوهان (rasp) first; verb missing
+en	witness	fa	noun:گواهی,شاهد;verb:شاهد بودن	noun:شاهد,گواه;verb:شاهد بودن	گواهی = testimony
+en	mission	fa	noun:رسالت	noun:مأموریت,رسالت	common sense missing
+en	above	fa	preposition:روی	preposition:بالای,بالاتر از;adverb:بالا	روی = on
+en	parent	fa	noun:ولی,منبع	noun:والد,پدر یا مادر	ولی/منبع: guardian/source
+en	applause	fa	noun:کف	noun:تشویق,کف زدن	کف alone = foam/floor
+en	trial	fa	noun:آزمایش	noun:محاکمه,دادگاه,آزمایش;adjective:آزمایشی	court sense missing
+en	live	fa	verb:زیستن,زندگی کردن;adjective:زنده	verb:زندگی کردن,زیستن;adjective:زنده;adverb:زنده,مستقیم	common verb first
+en	grow	fa	verb:رستن,رشد کردن,روییدن,رویاندن	verb:رشد کردن,بزرگ شدن,کاشتن,روییدن	رستن archaic first
+en	hide	fa	verb:نهفتن,پنهان کردن;noun:چرم	verb:پنهان کردن,قایم شدن,مخفی کردن;noun:چرم,پوست	نهفتن archaic first
+en	suppose	fa	verb:انگاشتن,فرض کردن,پنداشتن	verb:فرض کردن,گمان کردن,انگاشتن	archaic first
+en	choose	fa	verb:برگزیدن,گزیدن	verb:انتخاب کردن,برگزیدن	common verb missing
+en	raise	fa	verb:افراشتن,پرورش دادن,بالیدن	verb:بالا بردن,بلند کردن,بزرگ کردن,پرورش دادن;noun:افزایش حقوق,افزایش	بالیدن wrong; افراشتن archaic
+en	raise	de	verb:wiederbeleben,sich erheben lassen,ins Leben zurückbringen,sammeln;noun:Gehaltserhöhung,Erhöhung	verb:heben,erhöhen,großziehen,sammeln;noun:Gehaltserhöhung,Erhöhung	wiederbeleben first is a rare sense
+en	fall	fa	verb:افتادن,فتادن,شدن;noun:پاییز,سقوط,افت	verb:افتادن,سقوط کردن,شدن;noun:پاییز,سقوط,افت	فتادن poetic
+en	form	fa	noun:شکل,عرض,هیئت;verb:شکل دادن,شکل گرفتن	noun:فرم,شکل,برگه;verb:شکل دادن,تشکیل دادن,شکل گرفتن	عرض wrong
+en	well	fa	adverb:خوب,بخوبی;adjective:خوب,خیر;interjection:خب	adverb:خوب,به‌خوبی;adjective:خوب,سالم;interjection:خب	خیر wrong for adjective "well/healthy"
+en	sir	fa	noun:آقا,خان	noun:آقا,قربان	خان odd
+en	to	fa	preposition:به,پیش,زی	preposition:به,تا,پیش	زی archaic
+en	of	fa	preposition:از,عن	preposition:از	عن is Arabic
+en	in	fa	preposition:در,درون,تو,اندر;adverb:تو,درون	preposition:در,داخل,تو;adverb:تو,درون	اندر archaic
+en	what	fa	determiner:چه;pronoun:آنچه,چه,که;interjection:چگونه	determiner:چه;pronoun:چه,چی,آنچه	interjection:چگونه wrong; که is not "what"
+en	he	fa	pronoun:او,وی,اوی	pronoun:او,وی	اوی not a word
+en	with	fa	preposition:با,ابا	preposition:با,همراه	ابا archaic
+en	all	fa	determiner:همه,سراسر,تمام;adverb:همه;noun:جمله	determiner:همه,تمام,سراسر;adverb:کاملاً,همه;noun:همه چیز	جمله odd
+en	here	fa	adverb:اینجا,ایدر,باینجا	adverb:اینجا,به اینجا	ایدر archaic, باینجا misspelt
+en	an	fa	article:یک,ی,یک -ی	article:یک	ی / یک -ی not terms
+en	some	fa	pronoun:کمی;determiner:برخی,بعض,چند	pronoun:بعضی,برخی,مقداری;determiner:چند,برخی,بعضی,مقداری	pronoun کمی only covers "a little"
+en	new	fa	adjective:جدید,نو,تازه,تازه کار	adjective:جدید,نو,تازه	تازه کار = novice
+en	place	fa	noun:جا,مکان,محل;verb:گذاشتن,ماندن,قرار دادن	noun:جا,مکان,محل;verb:گذاشتن,قرار دادن	ماندن wrong
+en	name	fa	noun:اسم,نام;verb:نامیدن,نامبردن,شناختن,گماردن	noun:اسم,نام;verb:نام گذاشتن,نامیدن,نام بردن	شناختن wrong; نامبردن spacing
+en	take	fa	verb:بردن,برداشتن,طول کشیدن,گرفتن	verb:گرفتن,برداشتن,بردن,طول کشیدن	بردن (carry away) shown first
+en	remember	fa	verb:به یاد آوردن,یادآوری	verb:به یاد آوردن,به خاطر آوردن,به یاد داشتن	یادآوری is a noun
+en	use	fa	noun:استفاده,فایده,اعمال;verb:استفاده کردن,به کار بردن,استعمال کردن,استفادن	noun:استفاده,کاربرد,فایده;verb:استفاده کردن,به کار بردن,استعمال کردن	استفادن not a word; اعمال wrong
+en	family	fa	noun:خانواده,خاندان,تیره,همنوا	noun:خانواده,خاندان,تیره	همنوا wrong
+en	brother	fa	noun:برادر,اخ,داداش	noun:برادر,داداش	اخ Arabic
+en	sister	fa	noun:خواهر,همشیره,اخت	noun:خواهر,آبجی,همشیره	اخت Arabic
+en	lady	fa	noun:بانو,خانم,کدبانو,بانوان	noun:خانم,بانو,کدبانو	بانوان is a plural
+en	lady	de	noun:Hausherrin,Herrin des Hauses,Ehefrau des Hausherrn,Dame	noun:Dame,Frau,Herrin	Hausherrin first is a rare sense
+en	light	fa	noun:نور,چراغ,شید,روشنایی	noun:نور,چراغ,روشنایی	شید archaic
+en	country	fa	noun:کشور,سرزمین,روستا;adjective:روستایی,حاشیه نشین	noun:کشور,سرزمین,روستا;adjective:روستایی	حاشیه نشین = slum dweller
+en	Lord	fa	proper noun:خداوند,اهورا;noun:ارباب,لرد	proper noun:خداوند,خدا;noun:ارباب,لرد	اهورا is Zoroastrian
+en	touch	fa	verb:لمس کردن,زدن,پرماسیدن;noun:لمس,تماس	verb:لمس کردن,دست زدن;noun:لمس,تماس	پرماسیدن archaic
+en	human	fa	adjective:انسانی,بشری;noun:آدم,انسان,مردم	adjective:انسانی,بشری;noun:انسان,آدم	مردم = people
+en	John	fa	proper noun:انجیل یوحنا,یحیى	proper noun:جان,یوحنا,یحیی	first was "Gospel of John"
+en	John	de	proper noun:Otto,Johannes,Joh,Johann	proper noun:Johannes,Johann	Otto wrong
+en	last	fa	adjective:آخرین,گذشته;verb:طول کشیدن;noun:قالب کفش,تولبره,خهل	adjective:آخرین,گذشته,پیش;determiner:آخرین;adverb:آخر,در آخر	noun junk (تولبره, خهل) and verb with no de counterpart
+en	present	fa	adjective:حالی,کنونی,حاضر;noun:هدیه,زمان حال;verb:نمایاندن,ارائه کردن	adjective:کنونی,حاضر,فعلی;noun:هدیه,زمان حال;verb:ارائه کردن,معرفی کردن,نشان دادن	حالی wrong
+en	cheat	fa	noun:شامورتی	verb:تقلب کردن,کلک زدن,خیانت کردن;noun:متقلب	only an odd noun (شامورتی)
+en	kid	fa	noun:بچه	noun:بچه;verb:شوخی کردن,سر به سر گذاشتن	verb missing (you are kidding → بچه)
+en	wed	fa	verb:ازدواج,پیوند,زناشویی	verb:ازدواج کردن,به عقد درآوردن	verb given as nouns
+en	groan	fa	noun:رو,ناله,زار;verb:نالیدن	noun:ناله;verb:نالیدن	رو/زار wrong
+en	suffer	fa	verb:سوختن,خون خوردن,متحمل شدن	verb:رنج بردن,عذاب کشیدن,متحمل شدن	سوختن/خون خوردن idiomatic first
+en	commit	fa	verb:سپردن,زندانی کردن,مرتکب شدن	verb:مرتکب شدن,متعهد شدن,سپردن	سپردن first
+en	chosen	fa	adjective:مجتبی	adjective:برگزیده,انتخاب‌شده	مجتبی is a name
+en	dull	fa	adjective:کساد,کند	adjective:کسل‌کننده,کند,کدر	کساد = slack market
+en	screen	fa	noun:حجاب,صفحه	noun:صفحه,صفحه‌نمایش,پرده	حجاب = veil
+en	tease	fa	verb:فیوت کردن,اذیت کردن,بخیدن	verb:اذیت کردن,سر به سر گذاشتن,دست انداختن	فیوت/بخیدن not usable
+en	simplify	fa	verb:سادیدن,ساده کردن,ساده شدن	verb:ساده کردن,ساده شدن	سادیدن coinage
+en	injure	fa	verb:خستن,صدمه زدن,گزاییدن	verb:زخمی کردن,صدمه زدن,آسیب زدن	خستن archaic
+en	accuse	fa	verb:بهتان زدن,تهمت زدن,متهم کردن	verb:متهم کردن,تهمت زدن	بهتان first
+en	fill	fa	verb:آکندن,انباردن,پر کردن	verb:پر کردن,پر شدن,آکندن	آکندن/انباردن archaic first
+en	create	fa	verb:آفریدن,ایجاد کردن,ابداع کردن	verb:ایجاد کردن,ساختن,آفریدن,خلق کردن	آفریدن first
+en	tear	fa	verb:دریدن,پاره کردن,دراندن;noun:اشک	verb:پاره کردن,دریدن;noun:اشک,پارگی	دریدن first; دراندن
+en	nap	fa	verb:غنودن,چرت زدن;noun:چرت	verb:چرت زدن;noun:چرت	غنودن archaic
+en	weep	fa	verb:گریستن,گریه کردن	verb:گریه کردن,گریستن	order
+en	cry	fa	verb:گریستن,گریه کردن,هوار کشیدن;noun:گریه,فریاد	verb:گریه کردن,فریاد زدن,گریستن;noun:گریه,فریاد	order
+en	slice	fa	noun:لزگه,تیکه,قاچ	noun:تکه,برش,قاچ;verb:بریدن,برش زدن	لزگه odd; verb missing
+en	pay	fa	verb:پرداختن,پول دادن;noun:حقوق,دستمزد	verb:پرداخت کردن,پول دادن,پرداختن;noun:حقوق,دستمزد	order
+en	learn	fa	verb:آموختن,یاد گرفتن	verb:یاد گرفتن,آموختن	order
+en	set	fa	verb:نهادن,گذاشتن;noun:مجموعه,دست,ست	verb:گذاشتن,قرار دادن,تنظیم کردن;noun:مجموعه,دست,ست;adjective:آماده	نهادن first; adjective missing
+en	Mercury	fa	proper noun:عطارد,تیر,زاووش,مرکوری	proper noun:عطارد,تیر,مرکوری	زاووش obscure
+en	see	de	verb:sehen,verstehen;noun:Bischofssitz	verb:sehen,verstehen	noun Bischofssitz (bishop's see) shown to learners
+en	let	de	verb:lassen;noun:Netzball	verb:lassen	noun Netzball (tennis let)
+en	give	de	verb:geben,abgeben,nachgeben;noun:Dehnbarkeit	verb:geben,abgeben,nachgeben	noun Dehnbarkeit
+en	or	de	conjunction:oder;noun:Gold;adjective:golden	conjunction:oder	heraldic Gold/golden
+en	you	de	pronoun:Sie,Ihnen,euch,dich;determiner:Sie,du;verb:siezen	pronoun:du,Sie,ihr,dich,dir,euch,Ihnen	determiner Sie / verb siezen are noise
+en	ordinary	de	noun:Heroldsbild;adjective:normal,gewöhnlich	adjective:normal,gewöhnlich	noun Heroldsbild first
+en	random	de	noun:Rando;adjective:zufällig,random	adjective:zufällig,willkürlich	noun Rando first
+en	rank	de	adjective:ekelhaft,stinkend;noun:Reihe,Rang;verb:an einer Stelle stehen,rangieren	noun:Rang,Reihe;verb:rangieren,einstufen;adjective:stinkend,ekelhaft	adjective ekelhaft first
+de	Mutti	fa	noun:مومیا,مامان	noun:مامان	مومیا = mummy (embalmed)
+de	Betreten	fa	noun:فقره,سرسرا,نوشته	noun:ورود	فقره/نوشته wrong
+de	doof	fa	adjective:کساد,کند	adjective:احمق,خنگ,کودن	کساد wrong (from English "dull")
+de	eigen	fa	adjective:بوالعجب	adjective:خود,مال خود,مخصوص,عجیب	بوالعجب only
+de	verschieden	fa	adjective:آخر,متفاوت,مختلف,گوناگون	adjective:متفاوت,مختلف,گوناگون	آخر wrong
+de	vielleicht	fa	adverb:شاید,گویا	adverb:شاید,احتمالاً	گویا = apparently
+de	zurück	fa	adverb:برگشت,عقب	adverb:عقب,به عقب,برگشته	برگشت is a noun
+de	sondern	en	verb:separate	conjunction:but,but rather;verb:separate,secrete	English shows "separate" for the A2 conjunction
+de	sondern	fa	conjunction:بلکه	conjunction:بلکه;verb:جدا کردن,ترشح کردن	kinds now match
+de	mensch	en	pronoun:one	interjection:man,gosh,wow	pronoun:one is wrong; fa is an interjection
+de	einige	en	number:some,several	pronoun:some,several	kind number vs fa pronoun
+de	weiter	en	adjective:further	adverb:further,on,onward;adjective:further,wider	adverb missing (mach weiter)
+de	weiter	fa	adverb:ادامه,جلوتر;adjective:بیشتر,دیگر	adverb:جلوتر,به جلو,همچنان;adjective:بیشتر,دیگر	ادامه is a noun
+de	Unter	fa	preposition:زیر	noun:سرباز (ورق)	fa gives the preposition for the card "Jack"; better: delete this entry (capital Unter at sentence start shows Jack)
