@@ -50,6 +50,8 @@ public final class ResolveTest {
         senses();
         course(nouns);
         polish(nouns);
+        gleich(nouns);
+        gleiche();
         misdetected(en, de);
         typoPicture();
         stockPicture();
@@ -1095,6 +1097,198 @@ public final class ResolveTest {
         // a phrasal verb is an action: no picture
         eq(true, MeaningSource.phrasalVerb(new Lookup("put on", Lang.EN, rs, "Google", 1)), "put on is a phrasal verb");
         eq(false, MeaningSource.phrasalVerb(new Lookup("apple pie", Lang.EN, rs, "Google", 1)), "apple pie is not");
+    }
+
+    /** Google's English answer for "gleich" (dj=1): adjective and adverb meanings. */
+    static final String GLEICH_EN = "[{\"pos\":\"adjective\",\"terms\":[\"same\",\"equal\",\"identical\",\"like\",\"similar\"],"
+            + "\"entry\":[{\"word\":\"same\",\"reverse_translation\":[\"gleich\",\"selbe\"],\"score\":0.4}],\"base_form\":\"gleich\",\"pos_enum\":3},"
+            + "{\"pos\":\"adverb\",\"terms\":[\"immediately\",\"right away\",\"equally\",\"just\",\"soon\"],\"base_form\":\"gleich\",\"pos_enum\":4}]";
+
+    /** gleich: the service's Persian is one wrong word (حتی, "even") with no word kinds; English is right. */
+    static void gleich(Nouns nouns) throws IOException {
+        Dict ed = Dict.read(Lang.EN, new FileInputStream(A + "dict_en.txt"));
+        Dict dd = Dict.read(Lang.DE, new FileInputStream(A + "dict_de.txt"));
+        Polish before = Engine.polish;
+        Engine.polish = new Polish(ed, dd, r.en, r.de, nouns);
+        try {
+            CoreTest.Fake f = new CoreTest.Fake();
+            f.answers.put("sl=de&tl=en", CoreTest.gObj("same", "de", GLEICH_EN, "\"de\""));
+            f.answers.put("sl=de&tl=fa", CoreTest.gObj("حتی", "de", null, "\"de\""));
+            Engine eng = new Engine(f);
+            Lookup l = eng.translate("gleich", Lang.DE, Services.GOOGLE, 1);
+            Lookup.Result fa = l.result(Lang.FA);
+            eq("یکسان", fa.text, "gleich: the dictionary's adjective, not حتی (even)");
+            eq(2, fa.senses.size(), "Persian meanings per word kind, as in English");
+            eq("adjective", fa.senses.get(0).pos, "the adjective first, as in English");
+            eq(java.util.Arrays.asList("یکسان", "برابر"), fa.senses.get(0).terms, "the adjective's words");
+            eq("adverb", fa.senses.get(1).pos, "then the adverb");
+            eq(java.util.Arrays.asList("الان", "فوراً"), fa.senses.get(1).terms, "the adverb's words");
+            eq("same", l.result(Lang.EN).text, "English as the service gave it");
+            eq(2, l.result(Lang.EN).senses.size(), "with its kinds");
+            java.util.Set<String> dictKinds = new java.util.HashSet<>(java.util.Arrays.asList("adjective", "adverb"));
+            eq(java.util.Arrays.asList("Adjective", "Adverb"), Senses.kinds(l, dictKinds, null, false), "the word kinds row");
+            eq("Adjective", Senses.shownKind(l), "the translation shown is the adjective");
+            eq("الان", Senses.ofKind(l, "Adverb").label, "tapping Adverb shows its Persian meaning");
+            eq(2, Senses.of(l, null, dictKinds).size(), "a meaning to choose per kind");
+
+            // translated as the adverb: the dictionary's adverb
+            f.answers.put("sl=de&tl=en", CoreTest.gObj("immediately", "de", GLEICH_EN, "\"de\""));
+            l = eng.translate("gleich", Lang.DE, Services.GOOGLE, 1);
+            eq("الان", l.result(Lang.FA).text, "gleich as \"immediately\": the adverb الان");
+
+            // a Persian list with one kind only: the other kind is added, the service's word stays, nothing twice
+            f.answers.put("sl=de&tl=en", CoreTest.gObj("same", "de", GLEICH_EN, "\"de\""));
+            f.answers.put("sl=de&tl=fa", CoreTest.gObj("همان", "de",
+                    "[{\"pos\":\"adjective\",\"terms\":[\"همان\",\"مثل\"],\"base_form\":\"gleich\"}]", "\"de\""));
+            l = eng.translate("gleich", Lang.DE, Services.GOOGLE, 1);
+            fa = l.result(Lang.FA);
+            eq("همان", fa.text, "a word of the service's own list stays");
+            eq(2, fa.senses.size(), "the missing adverb added");
+            eq(java.util.Arrays.asList("همان", "مثل"), fa.senses.get(0).terms, "the service's adjectives as they were");
+            eq(java.util.Arrays.asList("الان", "فوراً"), fa.senses.get(1).terms, "the dictionary's adverbs");
+
+            // English the dictionary does not know either: the two answers are not overruled
+            f.answers.put("sl=de&tl=en", CoreTest.gObj("even", "de", null, "\"de\""));
+            f.answers.put("sl=de&tl=fa", CoreTest.gObj("حتی", "de", null, "\"de\""));
+            l = eng.translate("gleich", Lang.DE, Services.GOOGLE, 1);
+            eq("حتی", l.result(Lang.FA).text, "the dictionary only corrects Persian the English contradicts");
+            eng.shutdown();
+        } finally {
+            Engine.polish = before;
+        }
+
+        // nouns without a list keep the service's word, and get the dictionary's meanings
+        Polish p = new Polish(ed, dd, r.en, r.de, nouns);
+        List<Lookup.Result> rs = new ArrayList<>();
+        rs.add(new Lookup.Result(Lang.EN, "appointment", new ArrayList<>()));
+        rs.add(new Lookup.Result(Lang.FA, "قرار ملاقات", new ArrayList<>()));
+        Lookup t = p.apply(new Lookup("Termin", Lang.DE, rs, "Google", 1));
+        eq("قرار ملاقات", t.result(Lang.FA).text, "Termin keeps the service's word");
+        eq(java.util.Arrays.asList("قرار ملاقات", "وقت", "موعد"), t.result(Lang.FA).senses.get(0).terms, "and lists the dictionary's");
+        rs = new ArrayList<>();
+        rs.add(new Lookup.Result(Lang.EN, "roll", new ArrayList<>()));
+        rs.add(new Lookup.Result(Lang.FA, "نان", new ArrayList<>()));
+        eq("نان", p.apply(new Lookup("Brötchen", Lang.DE, rs, "Google", 1)).result(Lang.FA).text,
+                "نان is part of the dictionary's نان کوچک: kept");
+        // an English word: the same with German as the other answer (even → حتی is right, and kept)
+        rs = new ArrayList<>();
+        rs.add(new Lookup.Result(Lang.FA, "حتی", new ArrayList<>()));
+        rs.add(new Lookup.Result(Lang.DE, "sogar", new ArrayList<>()));
+        Lookup ev = p.apply(new Lookup("even", Lang.EN, rs, "Google", 1));
+        eq("حتی", ev.result(Lang.FA).text, "even → حتی stays");
+        eq("adverb", ev.result(Lang.FA).senses.get(0).pos, "with the dictionary's kinds");
+    }
+
+    static String wiki(String wikitext) {
+        return "{\"parse\":{\"wikitext\":" + jsonString(wikitext) + "}}";
+    }
+
+    /** German Wiktionary (shortened): gleiche is a form of the verb gleichen and of the adjective gleich. */
+    static final String GLEICHE_PAGE = "== gleiche ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Konjugierte Form|Deutsch}} ===\n"
+            + "{{Grammatische Merkmale}}\n*1. Person Singular Indikativ Präsens Aktiv des Verbs '''[[gleichen]]'''\n"
+            + "{{Grundformverweis Konj|gleichen}}\n\n=== {{Wortart|Deklinierte Form|Deutsch}} ===\n"
+            + "{{Grammatische Merkmale}}\n*Nominativ Singular Femininum Positiv der starken Flexion des Adjektivs '''[[gleich]]'''\n"
+            + "{{Grundformverweis Dekl|gleich}}\n";
+    static final String GLEICHEN_PAGE = "== gleichen ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Verb|Deutsch}} ===\n"
+            + "{{Bedeutungen}}\n:[1] wenige oder keine Unterschiede zu einer anderen Sache aufweisen\n\n"
+            + "{{Synonyme}}\n:[1] [[ähneln]], [[entsprechen]]\n\n{{Gegenwörter}}\n:[1] [[unterscheiden]]\n\n"
+            + "{{Beispiele}}\n:[1] Zwillinge ''gleichen'' sich.\n";
+    static final String GLEICH_PAGE = "== gleich ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Adjektiv|Deutsch}} ===\n"
+            + "{{Bedeutungen}}\n:[1] in jeder [[Hinsicht]] [[einander]] [[ähnelnd]]; so [[geartet]], dass die [[Eigenschaft]]en "
+            + "[[zwei]]er Dinge sich [[wenig]] [[beziehungsweise]] [[gar nicht]] [[unterscheiden]]\n:[2] sich nicht [[verändern]]d\n\n"
+            + "{{Synonyme}}\n:[1] [[identisch]], sehr [[ähnlich]]\n\n"
+            + "{{Gegenwörter}}\n:[1] [[unterschiedlich]], [[anders]], [[verschieden]], [[ungleich]]\n\n"
+            + "{{Beispiele}}\n:[1] Wir haben ja die ''gleichen'' Schuhe an!\n";
+
+    static String adjectiveDrawing(int id, String keyword) {
+        return drawing(id, keyword, "qualifying adjective,core vocabulary-communication").replace("\"type\":3", "\"type\":4");
+    }
+
+    /**
+     * gleiche (gleich + e, or "ich gleiche" of gleichen), translated "same": the base form, the meaning, the
+     * picture and the conjugation all follow the adjective gleich, as the translation does.
+     */
+    static void gleiche() throws IOException {
+        // the service names a base form for each group: the one of the group holding the translation
+        String groups = "[{\"pos\":\"adjective\",\"terms\":[\"same\",\"equal\",\"identical\"],\"base_form\":\"gleich\",\"pos_enum\":3},"
+                + "{\"pos\":\"verb\",\"terms\":[\"resemble\",\"be like\"],\"base_form\":\"gleichen\",\"pos_enum\":2}]";
+        eq("gleich", Services.parseGoogle(CoreTest.gObj("same", "de", groups, "\"de\""), Lang.EN).baseForm,
+                "translated \"same\": a form of the adjective gleich");
+        eq("gleichen", Services.parseGoogle(CoreTest.gObj("resemble", "de", groups, "\"de\""), Lang.EN).baseForm,
+                "translated \"resemble\": a form of the verb gleichen");
+        eq("gleichen", Services.parseGoogle(CoreTest.gObj("alike", "de", groups, "\"de\""), Lang.EN).baseForm,
+                "the translation in no group: the verb's, as before (habe → haben)");
+        String arr = "[[[\"same\",\"gleiche\",null,null,10]],[[\"adjective\",[\"same\",\"equal\"],[],\"gleich\",3],"
+                + "[\"verb\",[\"resemble\"],[],\"gleichen\",2]],\"de\"]";
+        eq("gleich", Services.parseGoogle(arr, Lang.EN).baseForm, "the older array form too");
+
+        // the whole lookup, as Google answers it
+        CoreTest.Fake f = new CoreTest.Fake();
+        f.answers.put("sl=de&tl=en", CoreTest.gObj("same", "de", groups, "\"de\""));
+        f.answers.put("sl=de&tl=fa", CoreTest.gObj("همان", "de", "[{\"pos\":\"adjective\",\"terms\":[\"همان\",\"یکسان\",\"برابر\"],"
+                + "\"base_form\":\"gleich\"},{\"pos\":\"verb\",\"terms\":[\"شبیه بودن\"],\"base_form\":\"gleichen\"}]", "\"de\""));
+        Engine eng = new Engine(f);
+        Lookup l = eng.translate("gleiche", Lang.DE, Services.GOOGLE, 1);
+        eng.shutdown();
+        eq("gleich", l.baseForm, "gleiche → gleich");
+
+        // its meaning: gleich's, not the verb gleichen's
+        java.util.Map<String, String> pages = new java.util.HashMap<>();
+        pages.put(Meaning.wiktionaryUrl("de", "gleiche"), wiki(GLEICHE_PAGE));
+        pages.put(Meaning.wiktionaryUrl("de", "gleichen"), wiki(GLEICHEN_PAGE));
+        pages.put(Meaning.wiktionaryUrl("de", "gleich"), wiki(GLEICH_PAGE));
+        List<String> asked = new ArrayList<>();
+        MeaningSource.Fetch net = url -> {
+            asked.add(url);
+            String p = pages.get(url);
+            return p == null ? "" : p;
+        };
+        Meaning m = MeaningSource.loadText(l, net, r);
+        eq(Meaning.NOTE_BASE, m.note, "gleiche: the meaning of its dictionary form");
+        eq("gleich", m.noteWord, "\"Meaning of gleich\", as translated");
+        eq("Adjective", m.senses.isEmpty() ? "" : m.senses.get(0).pos, "an adjective's meaning");
+        ok(!asked.contains(Meaning.wiktionaryUrl("de", "gleichen")), "the verb is not even looked up");
+
+        // a service that named the verb's base form: the meaning still follows the translation's kind
+        Lookup verbBase = new Lookup("gleiche", Lang.DE, l.results, "Google", 1, "", "gleichen");
+        m = MeaningSource.loadText(verbBase, net, r);
+        eq("gleich", m.noteWord, "translated as an adjective: gleich, not the verb gleichen");
+        // no word kinds at all (the backup service): the dictionaries pair "same" with gleich
+        Lookup plain = new Lookup("gleiche", Lang.DE, java.util.Arrays.asList(new Lookup.Result(Lang.EN, "same", new ArrayList<>()),
+                new Lookup.Result(Lang.FA, "همان", new ArrayList<>())), "MyMemory", 1);
+        eq("gleich", MeaningSource.loadText(plain, net, r).noteWord, "no kinds: the form the dictionaries pair with \"same\"");
+        // translated as the verb: the verb
+        List<Lookup.Result> verbRs = java.util.Arrays.asList(new Lookup.Result(Lang.EN, "resemble",
+                java.util.Arrays.asList(new Lookup.Sense("verb", java.util.Arrays.asList("resemble", "be like")))),
+                new Lookup.Result(Lang.FA, "شبیه بودن", java.util.Arrays.asList(new Lookup.Sense("verb", java.util.Arrays.asList("شبیه بودن")))));
+        Lookup asVerb = new Lookup("gleiche", Lang.DE, verbRs, "Google", 1, "", "gleichen");
+        eq("gleichen", MeaningSource.loadText(asVerb, net, r).noteWord, "translated \"resemble\": the verb gleichen");
+
+        // its picture: the drawing of gleich (equal · same), not a photo of something different
+        StockPhotos.key = "k";
+        pages.put(Pictograms.searchUrl(Lang.DE, "gleich"), "[" + adjectiveDrawing(4667, "gleich,egal,identisch") + "]");
+        pages.put(Pictograms.searchUrl(Lang.EN, "same"), "[" + adjectiveDrawing(4667, "equal,same,the same") + "]");
+        pages.put(StockPhotos.searchUrl(Lang.EN, "same"), "{\"hits\":[" + hit("https://cdn.pixabay.com/different.jpg", "different, same, apples")
+                + "," + hit("https://cdn.pixabay.com/equal.jpg", "same, equal, twins") + "]}");
+        m = MeaningSource.load(verbBase, net, r);
+        eq(Pictograms.imageUrl(4667), m.image, "gleiche: the drawing of gleich (same)");
+        // no drawing: a photo, but not one tagged with the meaning's opposite (different)
+        pages.remove(Pictograms.searchUrl(Lang.DE, "gleich"));
+        m = MeaningSource.load(verbBase, net, r);
+        eq("https://cdn.pixabay.com/equal.jpg", m.image, "not the photo tagged \"different\"");
+        ok(MeaningSource.opposites(m.antonyms.isEmpty() ? MeaningSource.loadText(l, net, r) : m, r).contains("different"),
+                "verschieden is \"different\" in English");
+        eq("", StockPhotos.best("{\"hits\":[" + hit("https://cdn.pixabay.com/d.jpg", "same, different") + "]}", "same", 2, null,
+                new java.util.HashSet<>(java.util.Arrays.asList("different"))), "an opposite tag: not taken");
+        String[] un = StockPhotos.bestUnsplash("{\"results\":[{\"urls\":{\"small\":\"https://x/d\"},"
+                + "\"alt_description\":\"two different cups of the same size\"}]}", "same", new java.util.HashSet<>(java.util.Arrays.asList("different")));
+        eq(null, un, "Unsplash: not a photo described as different");
+        StockPhotos.key = "";
+
+        // no conjugation of gleichen for gleiche translated as the adjective; still for "ich gleiche"
+        ok(!Verbs.of(l).containsKey(Lang.DE), "gleiche as gleich: no German conjugation");
+        Lookup noBase = new Lookup("gleiche", Lang.DE, plain.results, "MyMemory", 1);
+        eq("gleichen", Verbs.of(noBase).get(Lang.DE), "without a base form: the verb gleichen, as before");
     }
 
     static void progress() {

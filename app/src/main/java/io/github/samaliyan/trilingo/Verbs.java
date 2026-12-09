@@ -46,6 +46,12 @@ final class Verbs {
         }
     }
 
+    /** The service named a dictionary form of the German word that is not a verb (gleiche → gleich). */
+    private static boolean formOfOtherWord(Lookup l, String q) {
+        String b = Text.clean(l.baseForm);
+        return !b.isEmpty() && !b.equalsIgnoreCase(q) && !b.contains(" ") && infinitive(Lang.DE, b) == null;
+    }
+
     /** Language → infinitive, the typed word's language first. Only verbs that can be conjugated are included. */
     static Map<Lang, String> of(Lookup l) {
         Map<Lang, String> out = new LinkedHashMap<>();
@@ -58,7 +64,9 @@ final class Verbs {
             String src = null;
             switch (l.source) {
                 case DE:
-                    if (verbSense || GermanVerbs.isKnownForm(q)) {
+                    // a form of a built-in verb ("ich gleiche") that the service took as a form of another
+                    // word (gleiche → the adjective gleich, translated "same"): no conjugation of gleichen
+                    if (verbSense || GermanVerbs.isKnownForm(q) && !formOfOtherWord(l, q)) {
                         String base = l.baseForm.isEmpty() ? null : infinitive(Lang.DE, l.baseForm);
                         src = base != null ? base : GermanVerbs.lemma(q);
                     }

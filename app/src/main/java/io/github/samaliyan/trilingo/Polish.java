@@ -38,11 +38,14 @@ final class Polish {
         boolean changed = false;
         for (Lookup.Result r : l.results) {
             String main = r.text;
-            if (r.lang == Lang.FA) main = persian(l, r, main);
-            else main = cased(l, r, main);
-            if (!main.equals(r.text)) {
+            List<Lookup.Sense> senses = r.senses;
+            if (r.lang == Lang.FA) {
+                main = persian(l, r, main);
+                senses = persianSenses(l, r);
+            } else main = cased(l, r, main);
+            if (!main.equals(r.text) || senses != r.senses) {
                 changed = true;
-                rs.add(new Lookup.Result(r.lang, main, r.senses));
+                rs.add(new Lookup.Result(r.lang, main, senses));
             } else rs.add(r);
         }
         return changed ? new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, l.sense) : l;
@@ -63,6 +66,26 @@ final class Polish {
                     // (Termin → appointment → قرار ملاقات, not the date خرما; Strom → electricity → برق, not جریان).
                     && (listed(r.senses, first) || r.senses.isEmpty() && (infinitive(fa.get(0), first) && !main.endsWith("ن")
                     || l.source == Lang.DE && (germanVerb(l.query, fa) || sameEnglish(l, e))))) main = first;
+            // A poor Persian answer (no word kinds, or fewer than the other translation has) whose word is none
+            // of the dictionary's, while the other translation agrees with the dictionary: the service went
+            // astray (gleich → حتی, "even"; its English "same · like · immediately" is the dictionary's gleich).
+            // The dictionary's word of the kind the other translation was given as (adjective: یکسان).
+            // A word the dictionary has, or one of its words is part of (Brötchen → نان: نان کوچک), stays; so
+            // does a word the service's own Persian list has (that list only lacks a kind, see persianSenses).
+            if (fa != null && !fa.isEmpty() && poor(l, r, e) && !listed(r.senses, main) && !near(fa, main) && agrees(l, e)
+                    && !throughOther(l, e, main)) {
+                String k = otherKind(l, e);
+                String best = null;
+                for (Lookup.Sense s : fa) {
+                    if (s.terms.isEmpty()) continue;
+                    if (best == null) best = s.terms.get(0);
+                    if (k != null && s.pos != null && s.pos.equalsIgnoreCase(k)) {
+                        best = s.terms.get(0);
+                        break;
+                    }
+                }
+                if (best != null) main = best;
+            }
         }
         // a German noun the service gave a verb for, through English (Übung → exercise → ورزش کردن, "to do
         // sports"): the dictionary's first noun (تمرین)
@@ -101,6 +124,157 @@ final class Polish {
             if (inf != null && (verb || r.senses.isEmpty())) return inf;
         }
         return main;
+    }
+
+    // ------------------------------------------------------------------ a poor Persian answer
+
+    /** The dictionary entry of exactly the typed word (German or English), or null. */
+    private Dict.Entry entry(Lookup l) {
+        Dict d = l.source == Lang.DE ? deDict : l.source == Lang.EN ? enDict : null;
+        String q = Text.clean(l.query);
+        Dict.Entry e = d == null ? null : d.find(q);
+        return e != null && e.word.equalsIgnoreCase(q) ? e : null;
+    }
+
+    /** The other translation (English for a German word, German for an English one), or null. */
+    private static Lookup.Result other(Lookup l) {
+        for (Lookup.Result x : l.results) if (x.lang != Lang.FA && x.lang != l.source) return x;
+        return null;
+    }
+
+    private static String kind(Lookup.Sense s) {
+        return s.pos == null ? "" : s.pos.trim().toLowerCase(Locale.ROOT);
+    }
+
+    /**
+     * The word kinds the dictionary has Persian words for that the Persian answer lacks while the other
+     * translation has them (gleich: adjective and adverb in English, none in Persian), in the other's order.
+     */
+    private static List<String> missingKinds(Lookup l, Lookup.Result r, Dict.Entry e) {
+        List<String> out = new ArrayList<>();
+        Lookup.Result o = other(l);
+        List<Lookup.Sense> fa = e.targets.get(Lang.FA);
+        if (o == null || fa == null) return out;
+        java.util.Set<String> has = new java.util.HashSet<>(), dict = new java.util.HashSet<>();
+        for (Lookup.Sense s : r.senses) has.add(kind(s));
+        for (Lookup.Sense s : fa) dict.add(kind(s));
+        for (Lookup.Sense s : o.senses) {
+            String k = kind(s);
+            if (!k.isEmpty() && dict.contains(k) && !has.contains(k) && !out.contains(k)) out.add(k);
+        }
+        return out;
+    }
+
+    /** The Persian answer has no word kinds, or fewer than the word has (see {@link #missingKinds}). */
+    private static boolean poor(Lookup l, Lookup.Result r, Dict.Entry e) {
+        return r.senses.isEmpty() || !missingKinds(l, r, e).isEmpty();
+    }
+
+    /** Whether the other translation agrees with the dictionary: its word, or one of its words, is listed there. */
+    private static boolean agrees(Lookup l, Dict.Entry e) {
+        Lookup.Result o = other(l);
+        List<Lookup.Sense> list = o == null ? null : e.targets.get(o.lang);
+        if (list == null) return false;
+        if (listedText(list, o.text)) return true;
+        for (Lookup.Sense s : o.senses) for (String t : s.terms) if (listedText(list, t)) return true;
+        return false;
+    }
+
+    /**
+     * The Persian word translates the other translation's word, which the dictionary lists for the typed word
+     * too (Leiter → manager → مدیر): a meaning of the word, kept.
+     */
+    private boolean throughOther(Lookup l, Dict.Entry e, String main) {
+        Lookup.Result o = other(l);
+        if (o == null || !listedText(e.targets.get(o.lang), o.text)) return false;
+        Dict od = o.lang == Lang.EN ? enDict : o.lang == Lang.DE ? deDict : null;
+        Dict.Entry oe = od == null ? null : od.find(Text.clean(o.text));
+        return oe != null && listed(oe.targets.get(Lang.FA), main);
+    }
+
+    /**
+     * The word kind the other translation was given as: the kind of its group that holds its word, else the
+     * dictionary's kind of that word, else the first of its kinds whose words the dictionary lists.
+     */
+    private static String otherKind(Lookup l, Dict.Entry e) {
+        Lookup.Result o = other(l);
+        if (o == null) return null;
+        for (Lookup.Sense s : o.senses) for (String t : s.terms) if (sameText(t, o.text) && !kind(s).isEmpty()) return kind(s);
+        List<Lookup.Sense> list = e.targets.get(o.lang);
+        if (list != null) for (Lookup.Sense s : list) for (String t : s.terms) if (sameText(t, o.text)) return kind(s);
+        for (Lookup.Sense s : o.senses) for (String t : s.terms) if (listedText(list, t) && !kind(s).isEmpty()) return kind(s);
+        return null;
+    }
+
+    /**
+     * The Persian word kinds: when the service gave none, or fewer than the word has, the dictionary's Persian
+     * words of each kind are added (merged with the service's, none twice), in the other translation's order of
+     * kinds, so the Persian card lists meanings per word kind as the English one does. Otherwise as given.
+     */
+    private List<Lookup.Sense> persianSenses(Lookup l, Lookup.Result r) {
+        Dict.Entry e = entry(l);
+        List<Lookup.Sense> fa = e == null ? null : e.targets.get(Lang.FA);
+        if (fa == null || fa.isEmpty() || !poor(l, r, e)) return r.senses;
+        List<String> add = new ArrayList<>();
+        if (r.senses.isEmpty()) {
+            // all the dictionary's kinds, those of the other translation first, in its order
+            Lookup.Result o = other(l);
+            if (o != null) for (Lookup.Sense s : o.senses) {
+                String k = kind(s);
+                for (Lookup.Sense d : fa) if (kind(d).equals(k) && !add.contains(k)) add.add(k);
+            }
+            for (Lookup.Sense d : fa) if (!add.contains(kind(d))) add.add(kind(d));
+        } else add.addAll(missingKinds(l, r, e));
+        List<Lookup.Sense> out = new ArrayList<>(r.senses);
+        for (String k : add) {
+            if (out.size() >= Services.MAX_SENSES) break;
+            for (Lookup.Sense d : fa) {
+                if (!kind(d).equals(k)) continue;
+                List<String> terms = new ArrayList<>();
+                for (String t : d.terms) if (!listed(out, t) && !terms.contains(t)) terms.add(t);
+                if (!terms.isEmpty()) out.add(new Lookup.Sense(d.pos, terms));
+                break;
+            }
+        }
+        return out.size() == r.senses.size() ? r.senses : out;
+    }
+
+    /**
+     * The word is one of the dictionary's Persian words, or one of them is a whole word of it or it a whole
+     * word of one of them (نان and نان کوچک; برابر and برابر بودن).
+     */
+    private static boolean near(List<Lookup.Sense> fa, String main) {
+        List<String> mw = words(main);
+        for (Lookup.Sense s : fa) {
+            for (String t : s.terms) {
+                if (same(t, main)) return true;
+                List<String> tw = words(t);
+                String m = String.join(" ", mw), tt = String.join(" ", tw);
+                if (!m.isEmpty() && !tt.isEmpty() && (tw.contains(m) || mw.contains(tt))) return true;
+            }
+        }
+        return false;
+    }
+
+    private static List<String> words(String fa) {
+        List<String> out = new ArrayList<>();
+        for (String w : Text.unifyPersian(Text.clean(fa)).split("[\\s‌]+")) if (!w.isEmpty()) out.add(w);
+        return out;
+    }
+
+    /** English or German words compared: case, "to " and an article do not count. */
+    private static boolean sameText(String a, String b) {
+        return bare(a).equals(bare(b)) && !bare(a).isEmpty();
+    }
+
+    private static String bare(String s) {
+        return Text.clean(s).toLowerCase(Locale.ROOT).replaceFirst("^(to|the|a|an|der|die|das) ", "");
+    }
+
+    private static boolean listedText(List<Lookup.Sense> senses, String term) {
+        if (senses == null) return false;
+        for (Lookup.Sense s : senses) for (String t : s.terms) if (sameText(t, term)) return true;
+        return false;
     }
 
     /** "رانندگی کنید" → "رانندگی کردن", "برو" stays (no general rule for the stem). */
