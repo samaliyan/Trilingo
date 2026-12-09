@@ -1276,6 +1276,29 @@ if scroll_to "Add widget to home screen" "" quiet; then
       shot 23b_widget_after_update 2
       expect "translate window after update" "^(Copy text, or type here|Open in Trilingo)$"
       back
+      # 1.37: Settings → "A tap on the widget opens" → Trilingo: the search bar opens the app itself
+      open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
+      if scroll_to "A tap on the widget opens" "" quiet; then
+        tap "A tap on the widget opens"; sleep 1
+        tap "Trilingo option" "^Trilingo$"; sleep 1
+        expect "widget opens the app (setting)" "^Trilingo$"
+        adb shell input keyevent KEYCODE_HOME; sleep 2
+        if [ -z "$(nfind "Translate" "^Translate$")" ]; then adb shell input swipe 900 1200 150 1200 300; sleep 2; fi
+        if tap "Translate" "^Translate$"; then
+          shot 23c_widget_opens_app 2.5
+          wait_for "app from the widget" "^Type a word$" 10
+          expect_not "no small window" "^(Copy text, or type here|Open in Trilingo)$"
+          if keyboard_up 1; then back; sleep 0.5; fi
+        else
+          fail "widget not found to open the app"
+        fi
+        # back to the small window, as before
+        open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
+        scroll_to "A tap on the widget opens" "" quiet && { tap "A tap on the widget opens"; sleep 1; tap "small window option" "^A small window on the home screen$"; sleep 1; }
+        back
+      else
+        fail "no 'A tap on the widget opens' setting"
+      fi
     else
       fail "widget gone after the update"
     fi

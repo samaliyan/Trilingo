@@ -78,12 +78,19 @@ public final class WidgetProvider extends AppWidgetProvider {
     static RemoteViews views(Context c, int rows) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
         // the search bar: type a word in a small window right here, without leaving the home screen
-        Intent type = new Intent(c, BubbleActivity.class).putExtra(BubbleActivity.EXTRA_TYPE, true)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        v.setOnClickPendingIntent(R.id.bar, PendingIntent.getActivity(c, 13, type, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        // (or, as chosen in Settings, the app itself with a clean field and the keyboard)
+        Store store = new Store(c);
+        boolean app = store.widgetOpens() == Store.WIDGET_APP;
+        if (app) {
+            v.setOnClickPendingIntent(R.id.bar, open(c, null, 13));
+        } else {
+            Intent type = new Intent(c, BubbleActivity.class).putExtra(BubbleActivity.EXTRA_TYPE, true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            v.setOnClickPendingIntent(R.id.bar, PendingIntent.getActivity(c, 13, type, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        }
         // the word of the day under it: one of your saved words with its translation
         Notebook.Card day = WordCards.ofTheDay(Store.notebook(c),
-                new Store(c).saveHistory() ? Store.history(c).items() : null, System.currentTimeMillis());
+                store.saveHistory() ? Store.history(c).items() : null, System.currentTimeMillis());
         if (day != null) {
             String back = day.back.split("\n")[0];
             v.setTextViewText(R.id.daily, c.getString(R.string.widget_daily, day.word, back));
@@ -102,22 +109,34 @@ public final class WidgetProvider extends AppWidgetProvider {
         Intent scan = new Intent(c, ScanActivity.class).putExtra(ScanActivity.EXTRA_CAMERA, true)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         v.setOnClickPendingIntent(R.id.btn_scan, PendingIntent.getActivity(c, 12, scan, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        List<Lookup> items = new Store(c).saveHistory() ? Store.history(c).items() : java.util.Collections.emptyList();
-        int shown = Math.min(rows, items.size());
-        for (int k = 0; k < ROWS.length; k++) {
-            if (k < shown) {
-                Lookup l = items.get(k);
-                v.setViewVisibility(ROWS[k], View.VISIBLE);
-                v.setTextViewText(WORDS[k], l.query);
-                v.setTextViewText(MEANINGS[k], l.results.get(0).text);
-                v.setOnClickPendingIntent(ROWS[k], quick(c, l.query, k + 1));
-            } else {
-                v.setViewVisibility(ROWS[k], View.GONE);
-            }
+        List<Lookup> items = store.saveHistory() ? Store.history(c).items() : java.util.Collections.emptyList();
+        java.util.Set<Lang> langs = store.shownTranslations();
+        int shown = 0;
+        for (Lookup l : items) {
+            if (shown >= rows) break;
+            // the translation in a language the app shows (as on the home page); a lookup without one is
+            // skipped (an empty one made every later update of the widget fail)
+            String meaning = meaning(l, langs);
+            if (meaning == null) continue;
+            v.setViewVisibility(ROWS[shown], View.VISIBLE);
+            v.setTextViewText(WORDS[shown], l.query);
+            v.setTextViewText(MEANINGS[shown], meaning);
+            v.setOnClickPendingIntent(ROWS[shown], app ? open(c, l.query, l.source, 20 + shown) : quick(c, l.query, shown + 1));
+            shown++;
         }
+        for (int k = shown; k < ROWS.length; k++) v.setViewVisibility(ROWS[k], View.GONE);
         v.setViewVisibility(R.id.divider, shown > 0 ? View.VISIBLE : View.GONE);
         colors(c, v);
         return v;
+    }
+
+    /** The first translation of {@code l} in a language the app shows; null when it has none. */
+    static String meaning(Lookup l, java.util.Set<Lang> langs) {
+        if (l == null || l.results == null) return null;
+        List<Lookup.Result> rs = l.shownIn(langs);
+        if (rs.isEmpty()) rs = l.results;
+        for (Lookup.Result r : rs) if (r != null && r.text != null && !Text.clean(r.text).isEmpty()) return r.text;
+        return null;
     }
 
     /** Light or dark as chosen in Settings; "as the phone" keeps the resources (values / values-night). */
@@ -138,7 +157,6 @@ public final class WidgetProvider extends AppWidgetProvider {
         }
     }
 
-    /** Opens the app with a clean field (text == null) or with a word shown. */
     /**
      * A word on the widget: its translation in the small window over the home screen (Open in Trilingo
      * there shows everything about it).
@@ -149,10 +167,17 @@ public final class WidgetProvider extends AppWidgetProvider {
         return PendingIntent.getActivity(c, 100 + requestCode, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    /** Opens the app with a clean field and the keyboard (text == null) or with a word shown. */
     static PendingIntent open(Context c, String text, int requestCode) {
+        return open(c, text, null, requestCode);
+    }
+
+    /** As above, the word looked up as {@code lang} (a saved word's language) when given. */
+    static PendingIntent open(Context c, String text, Lang lang, int requestCode) {
         Intent it = MainActivity.internal(c).setAction(MainActivity.ACTION_OPEN)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         if (text != null) it.putExtra(MainActivity.EXTRA_TEXT, text);
+        if (text != null && lang != null) it.putExtra(MainActivity.EXTRA_LANG, lang.code);
         return PendingIntent.getActivity(c, requestCode, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 }

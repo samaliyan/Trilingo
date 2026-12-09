@@ -24,7 +24,8 @@ final class Backup {
     static boolean settingOk(String key, int n) {
         if (key == null) return false;
         switch (key) {
-            case "theme": case "widgetTheme": return n >= 0 && n <= 2;          // phone setting, light, dark
+            case "theme": case "widgetTheme": return n >= 0 && n <= 2;
+            case "widgetOpens": return n == 0 || n == 1;                       // small window, the app          // phone setting, light, dark
             case "textScale": return n >= 0 && n < TEXT_SCALES.length;
             case "service": return n == Services.GOOGLE || n == Services.MYMEMORY;
             case "notebookSort": return n >= Notebook.SORT_NEWEST && n <= Notebook.SORT_DUE;

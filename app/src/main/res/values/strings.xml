@@ -336,6 +336,9 @@
     <string name="size_large">Large</string>
     <string name="size_xlarge">Extra large</string>
     <string name="widget_theme">Widget colours</string>
+    <string name="widget_opens">A tap on the widget opens</string>
+    <string name="widget_opens_quick">A small window on the home screen</string>
+    <string name="widget_opens_app">Trilingo</string>
 
     <!-- 1.7: offline dictionary, swipe, undo -->
     <string name="via_dictionary">From the built-in dictionary</string>

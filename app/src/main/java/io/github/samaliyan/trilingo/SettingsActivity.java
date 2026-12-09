@@ -341,6 +341,12 @@ public final class SettingsActivity extends Activity {
             WidgetProvider.updateAll(this);
             build();
         }));
+        String[] opens = {getString(R.string.widget_opens_quick), getString(R.string.widget_opens_app)};
+        item(getString(R.string.widget_opens), opens[store.widgetOpens()], v -> choose(R.string.widget_opens, opens, store.widgetOpens(), i -> {
+            store.setWidgetOpens(i);
+            WidgetProvider.updateAll(this);
+            build();
+        }));
         item(getString(R.string.widget_add_home), getString(R.string.widget_add_hint), v -> {
             if (MainActivity.canPinWidget(this)) MainActivity.pinWidget(this);
             else Toast.makeText(this, R.string.widget_add_manual, Toast.LENGTH_LONG).show();

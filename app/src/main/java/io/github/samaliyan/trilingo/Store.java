@@ -17,7 +17,7 @@ final class Store {
     private static final String FILE = "trilingo";
     private static final String K_THEME = "theme", K_SERVICE = "service", K_SAVE_HISTORY = "saveHistory";
     private static final String K_AUTO_UPD = "autoUpdate", K_LAST_UPD = "lastUpdateCheck";
-    private static final String K_SCALE = "textScale", K_WIDGET_THEME = "widgetTheme", K_MEANING_FIRST = "meaningFirst";
+    private static final String K_SCALE = "textScale", K_WIDGET_THEME = "widgetTheme", K_WIDGET_OPENS = "widgetOpens", K_MEANING_FIRST = "meaningFirst";
     private static final String K_VOICE = "voiceLang", K_REVIEW_RECENT = "reviewRecent", K_SHOWN = "shownLangs";
     static final float[] SCALES = Backup.TEXT_SCALES;
     private static volatile Notebook notebook;
@@ -207,6 +207,18 @@ final class Store {
         p.edit().putInt(K_WIDGET_THEME, t).apply();
     }
 
+    /** What a tap on the widgets' words opens: the small translate window over the home screen, or the app. */
+    static final int WIDGET_QUICK = 0, WIDGET_APP = 1;
+
+    int widgetOpens() {
+        int t = p.getInt(K_WIDGET_OPENS, WIDGET_QUICK);
+        return Backup.settingOk(K_WIDGET_OPENS, t) ? t : WIDGET_QUICK;
+    }
+
+    void setWidgetOpens(int t) {
+        p.edit().putInt(K_WIDGET_OPENS, t).apply();
+    }
+
     /** Show the meaning in the word's own language first (translations behind a button). */
     boolean meaningFirst() {
         return p.getBoolean(K_MEANING_FIRST, false);
@@ -386,7 +398,7 @@ final class Store {
             case K_SAVE_HISTORY: case K_AUTO_UPD: case K_MEANING_FIRST: case K_REVIEW_RECENT: case K_HAPTICS:
             case K_ONBOARDED:
                 return 'b';
-            case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_SORT: case "reminder":
+            case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
                 return 'i';
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
                 return 's';
