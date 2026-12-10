@@ -8,7 +8,7 @@ import sys
 from collections import OrderedDict
 
 ORDER = ["EMPTY", "ERROR", "UNTRANSLATED", "LATIN_IN_FA", "FA_SINGLE", "FA_NOT_IN_DICT", "PERSIAN_VERB_FORM",
-         "KIND_MISMATCH", "BASE_FORM_ODD", "PICTURE_OFF", "NO_MEANING", "FALLBACK"]
+         "FA_KIND", "KIND_MISMATCH", "BASE_FORM_ODD", "PICTURE_OFF", "NO_MEANING", "FALLBACK"]
 MEANS = {
     "EMPTY": "no answer at all, or an empty translation",
     "ERROR": "a request failed or a step crashed",
@@ -18,6 +18,8 @@ MEANS = {
     "FA_NOT_IN_DICT": "the built-in dictionary has the word and agrees with the other translation, "
                       "but the Persian main word is none of its Persian words",
     "PERSIAN_VERB_FORM": "a verb shown in Persian as an order or conjugated form, not the infinitive",
+    "FA_KIND": "the Persian main word is of another word kind than the translation "
+               "(a verb shown as no verb, a noun as a verb, an adjective as an infinitive)",
     "KIND_MISMATCH": "the meaning card is about another word or word kind than the translation",
     "BASE_FORM_ODD": "the service's dictionary form is unknown, unrelated or none of the app's own forms",
     "PICTURE_OFF": "the picture's file name / article / drawing keywords share no word with the word or its translations",
