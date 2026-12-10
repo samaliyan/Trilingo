@@ -541,11 +541,14 @@ final class Polish {
     /**
      * A Persian noun or other word for a German verb form the English gave as a verb (funktioniert → "functions"
      * → توابع, mathematical functions; fährt → "drives" → درایوها; hoffe → "hope" → امید): not a form of a verb,
-     * not "… است" (passt → مناسب است) or a future. A form in small letters that is a noun too (sorge: die Sorge)
-     * is the verb as well, once the English is the verb's (see {@link #englishVerbForm}).
+     * not "… است" (passt → مناسب است) or a future. A form in small letters that is a noun too (beweise: die
+     * Beweise) is the verb as well when the verb is the more common word (see {@link #englishVerbForm}).
      */
     private boolean notAVerb(Lookup l, String q, String main, String inf) {
         if (inf != null || main.endsWith(" است") || main.startsWith("خواه")) return false;
+        // a noun too (tage: die Tage), more common than the verb: the noun's Persian stays
+        String base = nounToo(q) ? germanVerbBase(l, q) : null;
+        if (base != null && !moreCommon(base, nouns.exact(Compounds.capital(Text.clean(q))).noun)) return false;
         for (String w : faKey(main).split(" ")) if (PersianVerbs.infinitiveOf(w) != null) return false;
         Lookup.Result o = other(l);
         if (o == null) return false;
@@ -752,9 +755,9 @@ final class Polish {
         boolean past = EnglishVerbs.knownLemma(w) != null && !w.endsWith("s") && !w.endsWith("ing") && !EnglishVerbs.isModal(w);
         boolean other = past && !listedText(r.senses, w) && !listedText(r.senses, lemma) && presentOnly(low, germanVerbBase(l, q));
         if (inflected || other) return new Lookup.Result(r.lang, r.senses.get(0).terms.get(0), r.senses);
-        // a form in small letters the service read as the noun with a capital or an adjective's form (tage → "days",
-        // die Tage; beweise → "proofs"; sorge → "worries", die Sorgen; heiße → "hot", heiß), while its groups are
-        // the verb's: the verb (ich tage, beweise, sorge, heiße), the dictionary's first word the service lists
+        // a form in small letters the service read as the noun with a capital or an adjective's form (beweise →
+        // "proofs", die Beweise; heiße → "hot", heiß), while its groups are the verb's: the verb (ich beweise,
+        // heiße), the dictionary's first word the service lists, when the verb is the more common word
         String base = germanVerbBase(l, q);
         // not a word of its own spelled so (bitte → please, the particle; not ich bitte, ask)
         if (base == null || low.equals(base) || !GermanVerbs.lemmas(low).equals(java.util.Collections.singletonList(base))
@@ -764,22 +767,33 @@ final class Polish {
                 && EnglishVerbs.knownLemma(w) == null && !englishVerb(lemma);
         // an English -s form for a German form that is no "er/sie/es" form: the noun's plural (worries)
         boolean plural = !unlisted && !listedText(r.senses, w) && w.endsWith("s") && !w.equals(lemma) && nounToo(q) && !thirdPerson(low, base);
-        if (!(unlisted && (nounToo(q) || adjectiveForm(low)) || plural)) return r;
+        String rival = nounToo(q) ? nouns.exact(Compounds.capital(q)).noun : adjectiveForm(low);
+        if (!(unlisted && rival != null || plural)) return r;
+        // typed in small letters on a phone, the noun or adjective is meant unless the verb is the more common word
+        // (tage: Tag before tagen, the days; heiße: heißen before heiß)
+        if (!moreCommon(base, rival)) return r;
         Dict.Entry e = deDict.exact(base);
         List<Lookup.Sense> d = e == null ? null : e.targets.get(Lang.EN);
         if (d != null) for (Lookup.Sense s : d) for (String t : s.terms) if (listedText(r.senses, t)) return new Lookup.Result(r.lang, t, r.senses);
         return new Lookup.Result(r.lang, r.senses.get(0).terms.get(0), r.senses);
     }
 
-    /** A German word in small letters that is an adjective of the dictionary with an ending (heiße: heiß). */
-    private boolean adjectiveForm(String low) {
+    /** Whether the German word list ranks the verb before the other word (a word it lacks counts as rare). */
+    private boolean moreCommon(String verb, String rival) {
+        if (de == null || rival == null) return true;
+        int v = de.rank(verb), o = de.rank(rival);
+        return v >= 0 && (o < 0 || v < o);
+    }
+
+    /** The adjective of the dictionary a German word in small letters is a form of (heiße: heiß), or null. */
+    private String adjectiveForm(String low) {
         for (String end : new String[]{"en", "em", "er", "es", "e"}) {
             if (!low.endsWith(end) || low.length() - end.length() < 2) continue;
             Dict.Entry e = deDict.exact(low.substring(0, low.length() - end.length()));
             List<Lookup.Sense> en = e == null ? null : e.targets.get(Lang.EN);
-            if (en != null && !en.isEmpty() && MeaningSource.coarse(en.get(0).pos).equals("adjective")) return true;
+            if (en != null && !en.isEmpty() && MeaningSource.coarse(en.get(0).pos).equals("adjective")) return e.word;
         }
-        return false;
+        return null;
     }
 
     /** The form is the verb's present "er/sie/es" form (sorgt), which an English -s form translates. */

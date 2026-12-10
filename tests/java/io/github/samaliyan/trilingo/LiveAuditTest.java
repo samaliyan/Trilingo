@@ -485,8 +485,11 @@ public class LiveAuditTest {
         eq("care", l.result(Lang.EN).text, "sorge → care, not worries (die Sorgen)");
         ok(PersianVerbs.isVerbInfinitive(l.result(Lang.FA).text), "sorge: a Persian verb, not نگرانی (" + l.result(Lang.FA).text + ")");
         l = de("tage", g("days", dj("tagen", "verb", "dawn|meet")), g("روز", null));
-        eq("meet", l.result(Lang.EN).text, "tage → meet, not days");
-        eq("جلسه داشتن", l.result(Lang.FA).text, "tage → جلسه داشتن, not روز");
+        // tage: the noun Tag is far more common than tagen (to meet): the service's days · روز stay
+        eq("days", l.result(Lang.EN).text, "tage → days (Tag more common than tagen)");
+        eq("روز", l.result(Lang.FA).text, "tage → روز, not جلسه داشتن");
+        l = de("tage", g("days", dj("tagen", "verb", "dawn|meet")), g("روزها", null));
+        eq("روزها", l.result(Lang.FA).text, "tage → روزها stays");
         // with a capital the noun stays; sorgt (er sorgt) → "worries" is the verb's own form
         l = de("Tage", g("days", dj("Tag", "noun", "days")), g("روزها", null));
         eq("days", l.result(Lang.EN).text, "Tage → days stays");
