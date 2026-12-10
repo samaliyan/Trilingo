@@ -47,12 +47,15 @@ public class LiveAuditTest {
         eng = new Engine(f);
         try {
             german();
+            verbForms();
+            morgen();
             english();
         } finally {
             eng.shutdown();
             Engine.polish = before;
         }
         card();
+        cards();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -87,6 +90,24 @@ public class LiveAuditTest {
         eq("article", MeaningSource.coarse("determiner"), "a determiner is an article");
         eq("adverb", MeaningSource.coarse("Pronominaladverb"), "Pronominaladverb is an adverb");
         eq("noun", MeaningSource.coarse("Noun"), "noun");
+        // base forms: does → do (not doe, a female deer), anderen → anderer (the dictionary's pronoun)
+        eq(Arrays.asList("do"), r.bases("does", Lang.EN), "does → do");
+        eq(Arrays.asList("go"), r.bases("went", Lang.EN), "went → go");
+        ok(r.bases("anderen", Lang.DE).contains("anderer"), "anderen → anderer " + r.bases("anderen", Lang.DE));
+        ok(r.bases("andere", Lang.DE).contains("anderer"), "andere → anderer");
+        ok(r.bases("jeden", Lang.DE).contains("jeder"), "jeden → jeder");
+        eq("do", EnglishVerbs.knownLemma("does"), "does: a form of do");
+        eq(null, EnglishVerbs.knownLemma("do"), "do: no form");
+        // the typed word's own entry: habe is not die Habe, selbst not das Selbst; oder is the entry Oder ("or")
+        eq(null, r.deDict.own("habe", r.de), "habe: not the noun Habe");
+        eq(null, r.deDict.own("selbst", r.de), "selbst: not the noun Selbst");
+        ok(r.deDict.own("oder", r.de) != null, "oder: the conjunction Oder");
+        eq("Morgen", r.deDict.own("Morgen", r.de).word, "Morgen: the noun");
+        eq("morgen", r.deDict.own("morgen", r.de).word, "morgen: the adverb");
+        eq("Morgen", r.prepare("Morgen", null, null).text, "Morgen typed alone keeps its capital");
+        // Persian Wiktionary headings that name no word kind are no kind
+        eq("Meaning", Meaning.persianPos("عارفر"), "an unknown heading: no word kind");
+        eq("Pronoun", Meaning.persianPos("ضمیر"), "ضمیر: pronoun");
     }
 
     /** Google's groups for a combining form (Hunde-) are not the word's; "Danke!" is the base "Danke". */
@@ -178,7 +199,103 @@ public class LiveAuditTest {
         ok(!PersianVerbs.isVerbInfinitive(l.result(Lang.FA).text), "Schloss: not the verb قفل کردن");
     }
 
+    /** A German verb form answered in Persian with a conjugated form: the infinitive, the word kinds a verb's. */
+    static void verbForms() throws IOException {
+        String habe = "[{\"pos\":\"noun\",\"terms\":[\"possessions\",\"belongings\",\"goods\"],\"base_form\":\"Habe\"}]";
+        Lookup l = de("habe", g("have", habe), g("دارند", null));
+        eq("داشتن", l.result(Lang.FA).text, "habe → داشتن, not دارند (they have)");
+        eq("verb", l.result(Lang.FA).senses.get(0).pos, "habe: Persian as a verb");
+        ok(l.result(Lang.FA).senses.get(0).terms.contains("دارند"), "habe: the service's دارند kept in the list");
+        eq(Arrays.asList("Verb"), Senses.kinds(l, new java.util.HashSet<>(), new ArrayList<>(), false), "habe: the word kind is Verb, not Noun");
+        l = de("hast", g("have", "[{\"pos\":\"verb\",\"terms\":[\"have\"],\"base_form\":\"haben\"}]"), g("دارند", null));
+        eq("داشتن", l.result(Lang.FA).text, "hast → داشتن");
+        // konnte: Google's base form is könnte (another form of können), its Persian the past توانست
+        l = de("konnte", g("could", "[{\"pos\":\"auxiliary verb\",\"terms\":[\"could\",\"might\"],\"base_form\":\"könnte\"}]"),
+                g("توانست", null));
+        eq("können", l.baseForm, "konnte: base können, not könnte");
+        eq("توانستن", l.result(Lang.FA).text, "konnte → توانستن");
+        ok(l.result(Lang.FA).senses.get(0).terms.contains("توانست"), "konnte: توانست kept in the list");
+        // geht → می‌رود: رفتن
+        l = de("geht", g("goes", "[{\"pos\":\"verb\",\"terms\":[\"goes\",\"walks\"],\"base_form\":\"gehen\"}]"), g("می‌رود", null));
+        eq("رفتن", l.result(Lang.FA).text, "geht → رفتن");
+        // an adjective (a participle) keeps its Persian
+        l = de("gesprochen", g("spoken", "[{\"pos\":\"adjective\",\"terms\":[\"spoken\"],\"base_form\":\"gesprochen\"}]"),
+                g("صحبت کرد", null));
+        eq("صحبت کرد", l.result(Lang.FA).text, "gesprochen: an adjective's Persian is left");
+        // a Persian infinitive without kinds for a verb: listed as a verb (umfahren → دور زدن)
+        l = de("umfahren", g("bypass", "[{\"pos\":\"verb\",\"terms\":[\"drive around\",\"bypass\"],\"base_form\":\"umfahren\"}]"),
+                g("دور زدن", null));
+        eq("verb", l.result(Lang.FA).senses.isEmpty() ? null : l.result(Lang.FA).senses.get(0).pos, "umfahren: Persian listed as a verb");
+        // wurde: Google's groups are würde's (would): the verb werden's, base werden; تبدیل شد → تبدیل شدن
+        l = de("wurde", g("became", "[{\"pos\":\"auxiliary verb\",\"terms\":[\"would\"],\"base_form\":\"würde\"}]"), g("تبدیل شد", null));
+        eq("werden", l.baseForm, "wurde: base werden");
+        ok(!l.result(Lang.EN).senses.isEmpty() && l.result(Lang.EN).senses.get(0).terms.contains("become"), "wurde: werden's meanings, not would");
+        eq("تبدیل شدن", l.result(Lang.FA).text, "wurde → تبدیل شدن");
+        // gleiche → same: base gleich (the adjective), not gleichen, though "gleich!" is also its order
+        l = de("gleiche", g("same", "[{\"pos\":\"adjective\",\"terms\":[\"equal\",\"same\"],\"base_form\":\"gleich\"}]"), g("همان", null));
+        eq("gleich", l.baseForm, "gleiche: base gleich");
+        // wissen → "knowledge" (das Wissen), listed as the verb: know
+        l = de("wissen", g("knowledge", "[{\"pos\":\"verb\",\"terms\":[\"realize\"],\"base_form\":\"wissen\"}]"), g("دانستن", null));
+        eq("know", l.result(Lang.EN).text, "wissen → know, not knowledge");
+        // the future and a form with است are left (würde → خواهد شد; gegeben → داده شده است)
+        eq(null, Polish.persianInfinitive("خواهد شد"), "خواهد شد: no infinitive");
+        eq("انجام دادن", Polish.persianInfinitive("انجام می دهد"), "انجام می دهد → انجام دادن");
+        eq("توانستن", Polish.persianInfinitive("می تواند"), "می تواند → توانستن");
+        // oder: the dictionary's entry is written Oder; Persian یا gets its kind
+        l = de("oder", g("or", "[{\"pos\":\"conjunction\",\"terms\":[\"or\"],\"base_form\":\"oder\"}]"), g("یا", null));
+        eq("conjunction", l.result(Lang.FA).senses.isEmpty() ? null : l.result(Lang.FA).senses.get(0).pos, "oder: Persian یا as a conjunction");
+    }
+
+    /** der Morgen (morning) and morgen (tomorrow): each spelling its own meaning. */
+    static void morgen() throws IOException {
+        Lookup l = de("Morgen", g("tomorrow", "[{\"pos\":\"adverb\",\"terms\":[\"tomorrow\"],\"base_form\":\"morgen\"}]"), g("فردا", null));
+        eq("morning", l.result(Lang.EN).text, "Morgen → morning");
+        eq("صبح", l.result(Lang.FA).text, "Morgen → صبح");
+        l = de("Morgen", g("tomorrow", "[{\"pos\":\"adverb\",\"terms\":[\"tomorrow\"]},{\"pos\":\"noun\",\"terms\":[\"morning\",\"morn\"]}]"),
+                g("فردا", null));
+        eq("morning", l.result(Lang.EN).text, "Morgen → morning, from the service's nouns");
+        eq("noun", l.result(Lang.EN).senses.get(0).pos, "Morgen: the nouns first");
+        l = de("morgen", g("morning", "[{\"pos\":\"adverb\",\"terms\":[\"tomorrow\"],\"base_form\":\"morgen\"}]"), g("فردا", null));
+        eq("tomorrow", l.result(Lang.EN).text, "morgen → tomorrow, not morning");
+        eq("فردا", l.result(Lang.FA).text, "morgen → فردا");
+        // a capital at the start of a sentence is the small word: Unter → under
+        l = de("Unter", g("under", "[{\"pos\":\"preposition\",\"terms\":[\"under\",\"below\"]}]"), g("زیر", null));
+        eq("under", l.result(Lang.EN).text, "Unter → under (not the card)");
+    }
+
     static void english() throws IOException {
+        // is → Ist (the rare noun das Ist): ist
+        Lookup l0 = en("is", CoreTest.gObj("است", "en", "[{\"pos\":\"verb\",\"terms\":[\"است، هست\"],\"base_form\":\"be\"}]", "\"en\""),
+                CoreTest.gObj("Ist", "en", null, "\"en\""));
+        eq("ist", l0.result(Lang.DE).text, "is → ist, in small letters");
+        eq("است", l0.result(Lang.FA).text, "is → است (a form stays a form)");
+        // be → sei (subjunctive): the infinitive sein
+        l0 = en("be", CoreTest.gObj("بودن", "en", "[{\"pos\":\"verb\",\"terms\":[\"بودن\",\"شدن\"],\"base_form\":\"be\"}]", "\"en\""),
+                CoreTest.gObj("sei", "en", "[{\"pos\":\"verb\",\"terms\":[\"sein\",\"liegen\",\"betragen\"],\"base_form\":\"be\"}]", "\"en\""));
+        eq("sein", l0.result(Lang.DE).text, "be → sein, not sei");
+        // can → dürfen · می تواند: können · توانستن
+        l0 = en("can", CoreTest.gObj("می تواند", "en", "[{\"pos\":\"noun\",\"terms\":[\"قوطی\",\"حلبی\"],\"base_form\":\"can\"},"
+                        + "{\"pos\":\"verb\",\"terms\":[\"قادر بودن\",\"توانایی داشتن\"],\"base_form\":\"can\"}]", "\"en\""),
+                CoreTest.gObj("dürfen", "en", "[{\"pos\":\"verb\",\"terms\":[\"können\",\"dürfen\"],\"base_form\":\"can\"}]", "\"en\""));
+        eq("können", l0.result(Lang.DE).text, "can → können, not dürfen");
+        eq("توانستن", l0.result(Lang.FA).text, "can → توانستن, not می تواند");
+        // does: Google's base form doe (a female deer): do
+        l0 = en("does", CoreTest.gObj("می کند", "en", "[{\"pos\":\"noun\",\"terms\":[\"آهوی ماده\"],\"base_form\":\"doe\"}]", "\"en\""),
+                CoreTest.gObj("tut", "en", null, "\"en\""));
+        eq("do", l0.baseForm, "does: base do, not doe");
+        // lie → Lüge, tear → Träne: the service chose the noun, kept (not liegen, reißen)
+        l0 = en("lie", CoreTest.gObj("دروغ", "en", "[{\"pos\":\"noun\",\"terms\":[\"دروغ\"]},{\"pos\":\"verb\",\"terms\":[\"دروغ گفتن\",\"دراز کشیدن\"]}]", "\"en\""),
+                CoreTest.gObj("Lüge", "en", "[{\"pos\":\"verb\",\"terms\":[\"liegen\",\"lügen\"]},{\"pos\":\"noun\",\"terms\":[\"Lüge\",\"Lage\"]}]", "\"en\""));
+        eq("Lüge", l0.result(Lang.DE).text, "lie → Lüge stays");
+        eq("دروغ", l0.result(Lang.FA).text, "lie → دروغ stays");
+        // stand → Stand (the noun) keeps its capital, though "stand" is also a form of stehen
+        l0 = en("stand", CoreTest.gObj("ایستادن", "en", null, "\"en\""),
+                CoreTest.gObj("Stand", "en", "[{\"pos\":\"noun\",\"terms\":[\"Stand\",\"Ständer\"]},{\"pos\":\"verb\",\"terms\":[\"stehen\"]}]", "\"en\""));
+        eq("Stand", l0.result(Lang.DE).text, "stand → Stand");
+        // food → Essen keeps its capital (no verb)
+        l0 = en("food", CoreTest.gObj("غذا", "en", null, "\"en\""), CoreTest.gObj("Essen", "en", null, "\"en\""));
+        eq("Essen", l0.result(Lang.DE).text, "food → Essen");
+
         // please → لطفا, though Google lists it under verbs (to please = خوشحال کردن)
         Lookup l = en("please", CoreTest.gObj("لطفا", "en",
                 "[{\"pos\":\"verb\",\"terms\":[\"لطفا\",\"خوشحال کردن\",\"دلپذیر کردن\"],\"base_form\":\"please\"}]", "\"en\""),
@@ -187,6 +304,51 @@ public class LiveAuditTest {
         // turn on → روشن کن (an order): روشن کردن
         l = en("turn on", CoreTest.gObj("روشن کن", "en", null, "\"en\""), CoreTest.gObj("einschalten", "en", null, "\"en\""));
         eq("روشن کردن", l.result(Lang.FA).text, "turn on → روشن کردن");
+    }
+
+    /** A German Wiktionary page (API answer) with sections of the given kinds (Wortart), one meaning each. */
+    static String page(String word, String... kindAndMeaning) {
+        StringBuilder t = new StringBuilder("== " + word + " ({{Sprache|Deutsch}}) ==\n");
+        for (int i = 0; i < kindAndMeaning.length; i += 2)
+            t.append("=== {{Wortart|").append(kindAndMeaning[i]).append("|Deutsch}} ===\n\n{{Bedeutungen}}\n:[1] ")
+                    .append(kindAndMeaning[i + 1]).append("\n\n");
+        return "{\"parse\":{\"title\":" + Json.quote(word) + ",\"wikitext\":" + Json.quote(t.toString()) + "}}";
+    }
+
+    /** The word a card explains (its base form, when it is one). */
+    static String lemma(Meaning m) {
+        return Meaning.NOTE_BASE.equals(m.note) && !m.noteWord.isEmpty() ? m.noteWord : m.word;
+    }
+
+    /** einen translated as the article "a": the card of the article ein, not of the verb einen (unite). */
+    static void cards() throws IOException {
+        java.util.Map<String, String> pages = new java.util.HashMap<>();
+        pages.put(Meaning.wiktionaryUrl("de", "einen"), page("einen", "Verb", "zur Gemeinsamkeit führen"));
+        pages.put(Meaning.wiktionaryUrl("de", "ein"), page("ein", "Numerale", "gibt den Zahlenwert 1 an", "Indefinitpronomen", "irgendeine Person"));
+        MeaningSource.Fetch net = url -> {
+            String p = pages.get(url);
+            return p == null ? "" : p;
+        };
+        Lookup l = new Lookup("einen", Lang.DE, Arrays.asList(
+                new Lookup.Result(Lang.EN, "a", Arrays.asList(new Lookup.Sense("verb", Arrays.asList("unite")))),
+                new Lookup.Result(Lang.FA, "یک", Arrays.asList(new Lookup.Sense("determiner", Arrays.asList("یک"))))), "Google", 1, "", "einen");
+        Meaning m = MeaningSource.loadText(l, net, r);
+        eq("ein", lemma(m), "einen (the article a): the card of ein");
+        eq("Numeral", m.senses.isEmpty() ? null : m.senses.get(0).pos, "einen: the numeral (nearest the article) first");
+        // the verb einen stays the verb's card
+        l = new Lookup("einen", Lang.DE, Arrays.asList(
+                new Lookup.Result(Lang.EN, "unite", Arrays.asList(new Lookup.Sense("verb", Arrays.asList("unite")))),
+                new Lookup.Result(Lang.FA, "متحد کردن", Arrays.asList(new Lookup.Sense("verb", Arrays.asList("متحد کردن"))))), "Google", 1, "", "einen");
+        m = MeaningSource.loadText(l, net, r);
+        eq("einen", lemma(m), "einen (unite): the verb's card");
+        // a particle's card: the adverb first (not a noun)
+        m = new Meaning(Lang.EN, "not");
+        m.senses.add(new Meaning.Sense("Noun", "a logical operation", null));
+        m.senses.add(new Meaning.Sense("Adverb", "negates", null));
+        List<Lookup.Result> rs = new ArrayList<>();
+        rs.add(new Lookup.Result(Lang.FA, "نه", Arrays.asList(new Lookup.Sense("particle", Arrays.asList("نه")))));
+        MeaningSource.mainKindFirst(m, new Lookup("not", Lang.EN, rs, "Google", 1));
+        eq("Adverb", m.senses.get(0).pos, "not: the adverb first");
     }
 
     /** The meaning card puts the kind of the translation first (sondern: the conjunction, not "trennen"). */

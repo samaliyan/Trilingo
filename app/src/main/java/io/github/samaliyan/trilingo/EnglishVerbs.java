@@ -239,6 +239,17 @@ final class EnglishVerbs {
         return null;
     }
 
+    /**
+     * The verb a form of a built-in irregular verb is of, known for sure (does → do, is → be, went → go, has →
+     * have); null for other words and for a base form itself.
+     */
+    static String knownLemma(String word) {
+        String w = clean(word);
+        if (w == null || w.contains(" ") || TABLE.containsKey(w)) return null;
+        String b = reverse().get(w);
+        return b == null || b.equals(w) ? null : b;
+    }
+
     /** Base form of an English verb form: went → go, studies → study, stopped → stop. Best effort for regular verbs. */
     static String lemma(String word) {
         String w = clean(word);

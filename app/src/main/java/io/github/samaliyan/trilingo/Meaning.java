@@ -519,7 +519,8 @@ final class Meaning {
             if (l.startsWith("===")) {
                 String h = plain(l.replaceAll("=", "")).trim();
                 if (h.contains("برگردان") || h.contains("ترجمه")) break;
-                pos = h.contains("مثال") || h.contains("ریشه") || h.contains("آوایش") || h.contains("تلفظ") ? null : persianPos(h);
+                pos = h.contains("مثال") || h.contains("ریشه") || h.contains("آوایش") || h.contains("تلفظ")
+                        || h.contains("منابع") || h.contains("مترادف") || h.contains("متضاد") ? null : persianPos(h);
                 continue;
             }
             Matcher a = Pattern.compile("\\[\\[(?:File|file|پرونده):([^|\\]]+\\.(?:wav|ogg|mp3))").matcher(l);
@@ -533,13 +534,21 @@ final class Meaning {
         return m;
     }
 
-    private static String persianPos(String h) {
+    /**
+     * The word kind a Persian Wiktionary heading names; a heading that names none (the word itself, as some pages
+     * have, or a template's name) is "Meaning", so the card does not show it as a word kind.
+     */
+    static String persianPos(String h) {
         if (h.contains("اسم")) return "Noun";
         if (h.contains("صفت")) return "Adjective";
         if (h.contains("قید")) return "Adverb";
         if (h.contains("فعل") || h.contains("مصدر")) return "Verb";
+        if (h.contains("ضمیر")) return "Pronoun";
+        if (h.contains("حرف ربط")) return "Conjunction";
+        if (h.contains("صوت") || h.contains("شبه جمله")) return "Interjection";
+        if (h.contains("عدد")) return "Numeral";
         if (h.contains("حرف")) return "Preposition";
-        return h.isEmpty() ? "Meaning" : h;
+        return "Meaning";
     }
 
     private static final Pattern EN_TERM = Pattern.compile("\\{\\{(?:l|der[2-5]?|rel[2-5]?|col[2-5]?(?:-u)?|der-top[^|]*)\\|en\\|([^}]*)\\}\\}");

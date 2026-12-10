@@ -1127,8 +1127,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         java.util.Set<String> dictKinds = new java.util.HashSet<>();
         List<String> dictOrder = new ArrayList<>();
         Dict d = Lexicon.dict(l.source);
-        Dict.Entry de = d == null ? null : d.find(q);
-        if (de != null && de.word.equalsIgnoreCase(q)) {
+        // the typed word's own entry: habe is not the noun die Habe (possessions), so its kinds are the verb's
+        Dict.Entry de = d == null ? null : d.own(q, Lexicon.words(Lang.DE));
+        if (de != null) {
             List<Lookup.Sense> ss = de.targets.get(l.source == Lang.FA ? Lang.EN : Lang.FA);
             if (ss != null) for (Lookup.Sense x : ss) if (x.pos != null) {
                 dictKinds.add(x.pos.toLowerCase(Locale.ROOT));
@@ -1755,9 +1756,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // the word kinds the built-in dictionary knows (noun, verb …); without an entry, no choice by kind
         java.util.Set<String> kinds = new java.util.HashSet<>();
         Dict d = Lexicon.dict(l.source);
-        Dict.Entry de = d == null ? null : d.find(Text.clean(l.query));
-        if (de != null && de.word.equalsIgnoreCase(Text.clean(l.query)))
-        {
+        Dict.Entry de = d == null ? null : d.own(l.query, Lexicon.words(Lang.DE));
+        if (de != null) {
             // the kinds of the language the choices are in (Persian; English for a Persian word)
             List<Lookup.Sense> ss = de.targets.get(l.source == Lang.FA ? Lang.EN : Lang.FA);
             if (ss != null) for (Lookup.Sense x : ss) if (x.pos != null) kinds.add(x.pos.toLowerCase(Locale.ROOT));

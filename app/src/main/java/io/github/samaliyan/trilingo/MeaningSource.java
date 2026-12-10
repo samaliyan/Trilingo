@@ -251,16 +251,24 @@ final class MeaningSource {
                 // "to go" (an adjective: takeaway) explained as the verb go; lass (an adjective: weary) translated
                 // "let" as lassen; freund (an old adjective) translated "friend" as Freund; den (an abbreviation)
                 // as the article der. The word's own entry stays when no form fits.
+                // A form whose entry has only a kind near the translation's is taken when none has that kind:
+                // einen (the verb "unite") translated as the article "a" is explained as ein, whose entry names
+                // it a numeral and a pronoun.
                 String want = coarse(mainKind(l));
-                if (!want.isEmpty() && !hasCoarseKind(m, want)) {
+                if (!want.isEmpty() && !hasCoarseKind(m, want) && !hasNearKind(m, want)) {
+                    Meaning near = null;
                     for (String b : kindForms(l, r, w)) {
                         Meaning x = own(l.source, b, net, german, enWords, err);
-                        if (x.isEmpty() || !hasCoarseKind(x, want)) continue;
+                        if (x.isEmpty()) continue;
                         x.note = Meaning.NOTE_BASE;
                         x.noteWord = b;
-                        m = keepPicture(m, x);
-                        break;
+                        if (hasCoarseKind(x, want)) {
+                            near = x;
+                            break;
+                        }
+                        if (near == null && hasNearKind(x, want)) near = x;
                     }
+                    if (near != null) m = keepPicture(m, near);
                 }
             }
             if (m.isEmpty() && r != null) {
@@ -312,7 +320,8 @@ final class MeaningSource {
         }
         if (m.isEmpty() && Resolver.NUMBER.equals(l.service)) number(m, l);
         // the translation's kind first, in German too (sondern: the conjunction "but", before the rare verb trennen)
-        if (l.source != Lang.FA) mainKindFirst(m, l);
+        // and in Persian (آبی translated "blue": the adjective before the noun آبو)
+        mainKindFirst(m, l);
         // a sentence (or a word with no entry of its own): the meanings of its words, in its own language
         if (m.isEmpty() && r != null) words(m, l, net, german, enWords, r, err);
         // never the meaning of a translation: the meaning section is only in the word's own language
@@ -871,6 +880,27 @@ final class MeaningSource {
         return false;
     }
 
+    /**
+     * Word kinds the services and dictionaries name differently for the same word: an article is a determiner,
+     * a pronoun or a numeral (ein); a particle an adverb or an interjection (not, yes, ja).
+     */
+    private static final String[][] NEAR = {{"article", "number", "pronoun"}, {"particle", "adverb", "interjection"}};
+
+    /** The broad kinds near {@code coarseKind} (see {@link #NEAR}), without it; empty for none. */
+    static List<String> near(String coarseKind) {
+        List<String> out = new ArrayList<>();
+        for (String[] g : NEAR) {
+            if (!java.util.Arrays.asList(g).contains(coarseKind)) continue;
+            for (String k : g) if (!k.equals(coarseKind)) out.add(k);
+        }
+        return out;
+    }
+
+    private static boolean hasNearKind(Meaning m, String coarseKind) {
+        for (String k : near(coarseKind)) if (hasCoarseKind(m, k)) return true;
+        return false;
+    }
+
     /** German articles and their inflected forms: the article's own entry (den, dem, des → der; einem → ein). */
     private static final java.util.Map<String, String> ARTICLES = new java.util.HashMap<>();
 
@@ -976,6 +1006,13 @@ final class MeaningSource {
         List<Meaning.Sense> yes = new ArrayList<>(), no = new ArrayList<>();
         String ck = coarse(k);
         for (Meaning.Sense x : m.senses) (coarse(x.pos).equals(ck) ? yes : no).add(x);
+        // none of that kind: the nearest kind that it has (a particle: the adverb, not the noun "a no vote")
+        if (yes.isEmpty()) for (String n : near(ck)) {
+            if (!hasCoarseKind(m, n)) continue;
+            no.clear();
+            for (Meaning.Sense x : m.senses) (coarse(x.pos).equals(n) ? yes : no).add(x);
+            break;
+        }
         if (yes.isEmpty() || no.isEmpty() || m.senses.get(0) == yes.get(0)) return;
         m.senses.clear();
         m.senses.addAll(yes);

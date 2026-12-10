@@ -153,6 +153,7 @@ genau	en=adverb:exactly,precisely;adjective:exact,precise	fa=adverb:دقیقاً
 zur	en=preposition:to the,for the	fa=preposition:به,برای
 lass	en=verb:let	fa=verb:گذاشتن,اجازه دادن
 klar	en=adjective:clear,lucid;adverb:of course	fa=adjective:روشن,واضح;adverb:البته
+Morgen	en=noun:morning	fa=noun:صبح
 morgen	en=adverb:tomorrow	fa=adverb:فردا
 Leute	en=noun:persons,people	fa=noun:مردم
 Vater	en=noun:father,dad,daddy	fa=noun:پدر

@@ -113,6 +113,31 @@ final class Dict {
         return es.get(0);
     }
 
+    /**
+     * The entry of exactly the typed word (in any case), or null. German typed in small letters is not the noun
+     * written with a capital when it is a small word of its own: habe (a form of haben) is not die Habe, gute not
+     * die Güte, selbst not das Selbst, so the noun's word kinds are not the word's. A capitalized entry of another
+     * kind (Oder: "or") is the word's.
+     */
+    Entry own(String query, Words deWords) {
+        String q = Text.clean(query);
+        Entry e = q.isEmpty() ? null : find(q);
+        if (e == null || !e.word.equalsIgnoreCase(q)) return null;
+        if (lang == Lang.DE && !e.word.equals(q) && Character.isUpperCase(e.word.charAt(0)) && Character.isLowerCase(q.charAt(0))
+                && firstKind(e).toLowerCase(Locale.ROOT).contains("noun")
+                && (GermanVerbs.isKnownForm(q) || deWords != null && deWords.known(q) && Character.isLowerCase(deWords.canonical(q).charAt(0))))
+            return null;
+        return e;
+    }
+
+    /** The entry spelled exactly so (case counts: "Morgen" the noun, "morgen" the adverb), or null. */
+    Entry exact(String word) {
+        String w = Text.clean(word);
+        List<Entry> es = byKey.get(w.toLowerCase(Locale.ROOT));
+        if (es != null) for (Entry e : es) if (e.word.equals(w)) return e;
+        return null;
+    }
+
     private static Entry lowerCase(List<Entry> es) {
         for (Entry e : es) if (Character.isLowerCase(e.word.charAt(0))) return e;
         return null;

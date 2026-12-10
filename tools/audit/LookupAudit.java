@@ -562,8 +562,8 @@ final class LookupAudit {
                 String q = Text.clean(l.query);
                 rec.bases = d.resolver.bases(q, l.source);
                 Dict dict = d.dict(l.source);
-                Dict.Entry e = dict == null ? null : dict.find(q);
-                if (e != null && e.word.equalsIgnoreCase(q)) rec.dict = e;
+                Dict.Entry e = dict == null ? null : dict.own(q, d.words(Lang.DE));
+                if (e != null) rec.dict = e;
                 kindRow(rec, l);
                 senseRow(rec, l);
                 if (meanings && System.currentTimeMillis() > meaningsUntil) rec.errors.add("meaning skipped: time limit");
@@ -623,8 +623,8 @@ final class LookupAudit {
         java.util.Set<String> dictKinds = new java.util.HashSet<>();
         List<String> dictOrder = new ArrayList<>();
         Dict dict = d.dict(l.source);
-        Dict.Entry de = dict == null ? null : dict.find(q);
-        if (de != null && de.word.equalsIgnoreCase(q)) {
+        Dict.Entry de = dict == null ? null : dict.own(q, d.words(Lang.DE));
+        if (de != null) {
             List<Lookup.Sense> ss = de.targets.get(l.source == Lang.FA ? Lang.EN : Lang.FA);
             if (ss != null) for (Lookup.Sense x : ss) if (x.pos != null) {
                 dictKinds.add(x.pos.toLowerCase(Locale.ROOT));
@@ -643,8 +643,8 @@ final class LookupAudit {
         String phrasal = d.phrasal == null || l.source != Lang.EN ? null : d.phrasal.meaning(Text.clean(l.query).toLowerCase(Locale.ROOT));
         java.util.Set<String> kinds = new java.util.HashSet<>();
         Dict dict = d.dict(l.source);
-        Dict.Entry de = dict == null ? null : dict.find(Text.clean(l.query));
-        if (de != null && de.word.equalsIgnoreCase(Text.clean(l.query))) {
+        Dict.Entry de = dict == null ? null : dict.own(l.query, d.words(Lang.DE));
+        if (de != null) {
             List<Lookup.Sense> ss = de.targets.get(l.source == Lang.FA ? Lang.EN : Lang.FA);
             if (ss != null) for (Lookup.Sense x : ss) if (x.pos != null) kinds.add(x.pos.toLowerCase(Locale.ROOT));
         }

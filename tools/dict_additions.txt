@@ -57,3 +57,4 @@ de	meine	en=determiner:my;pronoun:mine	fa=determiner:مال من;pronoun:مال 
 de	deine	en=determiner:your;pronoun:yours	fa=determiner:مال تو;pronoun:مال تو
 de	alles	en=pronoun:everything,all	fa=pronoun:همه چیز,همه
 de	alle	en=pronoun:all,everyone,everybody;determiner:all,every	fa=pronoun:همه,همگی;determiner:همه,هر
+de	Morgen	en=noun:morning	fa=noun:صبح

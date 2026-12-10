@@ -302,6 +302,13 @@ final class Resolver {
                         String stem = low.substring(0, low.length() - end.length());
                         if (deDict != null && deDict.has(stem)) add(out, deDict.find(stem).word, w);
                     }
+                // a pronoun's form: the dictionary's form with -er (anderen, andere → anderer; jeden → jeder)
+                for (String end : new String[]{"en", "em", "es", "e"})
+                    if (lower && deDict != null && low.endsWith(end) && low.length() - end.length() >= 3) {
+                        Dict.Entry p = deDict.exact(low.substring(0, low.length() - end.length()) + "er");
+                        List<Lookup.Sense> ps = p == null ? null : p.targets.get(Lang.EN);
+                        if (ps != null && !ps.isEmpty() && MeaningSource.coarse(ps.get(0).pos).matches("pronoun|article")) add(out, p.word, w);
+                    }
                 if (w.endsWith("in") && w.length() > 5) {
                     String m = w.substring(0, w.length() - 2);
                     if (nouns != null && nouns.exact(Compounds.capital(m)) != null) add(out, Compounds.capital(m), w);
@@ -321,6 +328,12 @@ final class Resolver {
                 add(out, IRREGULAR_EN.get(low), w);
                 // an irregular form has that one dictionary form: is → be (not "bee" or "i"), has → have (not "ha")
                 if (IRREGULAR_EN.containsKey(low)) break;
+                // so has a form of a built-in irregular verb: does → do (not doe), went → go
+                String sure = EnglishVerbs.knownLemma(low);
+                if (sure != null) {
+                    add(out, sure, w);
+                    break;
+                }
                 add(out, EnglishVerbs.lemma(low), w);
                 String l = EnglishVerbs.lemma(low);
                 if (l != null && !l.equals(low) && !low.startsWith(l.substring(0, Math.max(1, l.length() - 1)))) {
