@@ -224,8 +224,102 @@ public final class AuditTest {
         ok(!has(AuditFlags.check(f), AuditFlags.FA_NOT_IN_DICT), "خانهٔ is خانه");
         ok(AuditFlags.related("hund", "schäferhund"), "a compound is related to its last part");
 
+        faKind();
+
         ok(AuditFlags.kind("auxiliary verb").equals("verb") && AuditFlags.kind("Adjektiv").equals("adjective"), "kinds");
         ok(AuditFlags.related("gleich", "gleiche") && !AuditFlags.related("same", "different"), "related words");
+    }
+
+    /** FA_KIND: the Persian main word of another word kind than the translation. */
+    static void faKind() {
+        String k = AuditFlags.FA_KIND;
+        // schneien as reported: English the verb "snow", Persian برف the noun
+        AuditFlags.Facts f = new AuditFlags.Facts();
+        f.shown = lookup("schneien", Lang.DE, "", result(Lang.EN, "snow", sense("verb", "snow")), result(Lang.FA, "برف", sense("noun", "برف")));
+        List<AuditFlags.Flag> fs = AuditFlags.check(f);
+        ok(has(fs, k), "schneien → برف: a verb shown as a noun " + fs);
+        f.shown = lookup("schneien", Lang.DE, "", result(Lang.EN, "snow", sense("verb", "snow")),
+                result(Lang.FA, "برف باریدن", sense("verb", "برف باریدن"), sense("noun", "برف")));
+        ok(!has(AuditFlags.check(f), k), "schneien → برف باریدن is fine");
+        f.shown = lookup("regnen", Lang.DE, "", result(Lang.EN, "rain", sense("verb", "rain")), result(Lang.FA, "باران"));
+        ok(has(AuditFlags.check(f), k), "regnen → باران");
+        f.shown = lookup("regnen", Lang.DE, "", result(Lang.EN, "rain", sense("verb", "rain")), result(Lang.FA, "باران می‌بارد"));
+        ok(!has(AuditFlags.check(f), k), "regnen → باران می‌بارد: a conjugated verb is a verb");
+        // no word kinds from the service: the built-in dictionary's (husten: verb)
+        f.dict = Dict.parse("husten\ten=verb:cough\tfa=verb:سرفه کردن", 0);
+        f.shown = lookup("husten", Lang.DE, "", result(Lang.EN, "cough"), result(Lang.FA, "سرفه"));
+        ok(has(AuditFlags.check(f), k), "husten → سرفه by the dictionary's kind");
+        f.dict = null;
+        ok(!has(AuditFlags.check(f), k), "no kinds at all: not judged");
+
+        // English: to snow → schneien (verb) shown as برف; snow (noun and verb in German) is ambiguous
+        f = new AuditFlags.Facts();
+        f.shown = lookup("to snow", Lang.EN, "", result(Lang.DE, "schneien"), result(Lang.FA, "برف"));
+        ok(has(AuditFlags.check(f), k), "to snow → برف");
+        f.shown = lookup("rain", Lang.EN, "", result(Lang.DE, "Regen", sense("noun", "Regen"), sense("verb", "regnen")), result(Lang.FA, "باران"));
+        ok(!has(AuditFlags.check(f), k), "rain → Regen, باران: both nouns");
+        f.shown = lookup("love", Lang.EN, "", result(Lang.DE, "Liebe", sense("noun", "Liebe"), sense("verb", "Liebe")), result(Lang.FA, "عشق"));
+        ok(!has(AuditFlags.check(f), k), "a translation listed as noun and verb: not judged");
+
+        // a noun shown as a Persian verb; a gerund may be one
+        f = new AuditFlags.Facts();
+        f.shown = lookup("Schnee", Lang.DE, "", result(Lang.EN, "snow", sense("noun", "snow")), result(Lang.FA, "برف باریدن"));
+        ok(has(AuditFlags.check(f), k), "Schnee → برف باریدن: a noun shown as a verb");
+        f.shown = lookup("Schnee", Lang.DE, "", result(Lang.EN, "snow", sense("noun", "snow")), result(Lang.FA, "برف"));
+        ok(!has(AuditFlags.check(f), k), "Schnee → برف is fine");
+        f.shown = lookup("Lauf", Lang.DE, "", result(Lang.EN, "run", sense("noun", "run", "race")), result(Lang.FA, "می‌دود"));
+        ok(has(AuditFlags.check(f), k), "Lauf → می‌دود: a noun shown as a conjugated verb");
+        f.shown = lookup("Schwimmen", Lang.DE, "", result(Lang.EN, "swimming", sense("noun", "swimming")), result(Lang.FA, "شنا کردن"));
+        ok(!has(AuditFlags.check(f), k), "Schwimmen → swimming → شنا کردن: a gerund");
+        f.shown = lookup("Mann", Lang.DE, "", result(Lang.EN, "man", sense("noun", "man")), result(Lang.FA, "مرد"));
+        ok(!has(AuditFlags.check(f), k), "مرد is a noun too (not died)");
+        f.shown = lookup("Kauf", Lang.DE, "", result(Lang.EN, "purchase", sense("noun", "purchase")), result(Lang.FA, "خرید"));
+        ok(!has(AuditFlags.check(f), k), "خرید is a noun too");
+
+        // an adjective shown as an infinitive
+        f.shown = lookup("müde", Lang.DE, "", result(Lang.EN, "tired", sense("adjective", "tired")), result(Lang.FA, "خسته شدن"));
+        ok(has(AuditFlags.check(f), k), "müde → خسته شدن");
+        f.shown = lookup("müde", Lang.DE, "", result(Lang.EN, "tired", sense("adjective", "tired")), result(Lang.FA, "خسته"));
+        ok(!has(AuditFlags.check(f), k), "müde → خسته is fine");
+        f.shown = lookup("geschlossen", Lang.DE, "", result(Lang.EN, "closed", sense("adjective", "closed")), result(Lang.FA, "بسته شده"));
+        ok(!has(AuditFlags.check(f), k), "a participle for an adjective is fine");
+
+        // modal and auxiliary words, است, participles are verbs
+        f.shown = lookup("must", Lang.EN, "", result(Lang.DE, "müssen", sense("verb", "müssen")), result(Lang.FA, "باید"));
+        ok(!has(AuditFlags.check(f), k), "must → باید");
+        f.shown = lookup("can", Lang.EN, "", result(Lang.DE, "können", sense("auxiliary verb", "können")), result(Lang.FA, "می‌توان"));
+        ok(!has(AuditFlags.check(f), k), "can → می‌توان");
+        f.shown = lookup("may", Lang.EN, "", result(Lang.DE, "dürfen", sense("verb", "dürfen")), result(Lang.FA, "ممکن است"));
+        ok(!has(AuditFlags.check(f), k), "may → ممکن است");
+        f.shown = lookup("is", Lang.EN, "", result(Lang.DE, "ist", sense("verb", "ist")), result(Lang.FA, "است"));
+        ok(!has(AuditFlags.check(f), k), "is → است");
+        f.shown = lookup("schließen", Lang.DE, "", result(Lang.EN, "close", sense("verb", "close")), result(Lang.FA, "بسته شده"));
+        ok(!has(AuditFlags.check(f), k), "a participle counts as a verb");
+        f.shown = lookup("einschalten", Lang.DE, "", result(Lang.EN, "turn on", sense("verb", "turn on")), result(Lang.FA, "روشن کنید"));
+        ok(!has(AuditFlags.check(f), k), "an order is a verb (PERSIAN_VERB_FORM's case)");
+
+        // Persian typed: its kind vs the English translation's
+        f = new AuditFlags.Facts();
+        f.shown = lookup("برف", Lang.FA, "", result(Lang.EN, "snow", sense("noun", "snow")), result(Lang.DE, "Schnee"));
+        ok(!has(AuditFlags.check(f), k), "برف → snow (noun)");
+        f.shown = lookup("برف", Lang.FA, "", result(Lang.EN, "to snow", sense("verb", "snow")), result(Lang.DE, "schneien"));
+        ok(has(AuditFlags.check(f), k), "برف → to snow: a noun typed, a verb given");
+        f.shown = lookup("دویدن", Lang.FA, "", result(Lang.EN, "run", sense("noun", "run")), result(Lang.DE, "Lauf"));
+        ok(has(AuditFlags.check(f), k), "دویدن → run (noun): a verb typed, a noun given");
+        f.shown = lookup("دویدن", Lang.FA, "", result(Lang.EN, "run", sense("verb", "run")), result(Lang.DE, "laufen"));
+        ok(!has(AuditFlags.check(f), k), "دویدن → run (verb)");
+        f.shown = lookup("خسته شدن", Lang.FA, "", result(Lang.EN, "tired", sense("adjective", "tired")), result(Lang.DE, "müde"));
+        ok(!has(AuditFlags.check(f), k), "a Persian phrase typed: not judged");
+
+        // the helpers
+        ok(AuditFlags.persianVerbLoose("برف باریدن") && AuditFlags.persianVerbLoose("می رود") && AuditFlags.persianVerbLoose("باید")
+                && AuditFlags.persianVerbLoose("هست") && AuditFlags.persianVerbLoose("ساخته شده") && AuditFlags.persianVerbLoose("رفت"),
+                "verbs, generously");
+        ok(!AuditFlags.persianVerbLoose("برف") && !AuditFlags.persianVerbLoose("بو") && !AuditFlags.persianVerbLoose("خانه"), "no verbs");
+        ok(AuditFlags.persianVerbStrict("دویدن") && AuditFlags.persianVerbStrict("برف می‌بارد") && AuditFlags.persianVerbStrict("می رود"),
+                "verbs, surely");
+        ok(!AuditFlags.persianVerbStrict("مرد") && !AuditFlags.persianVerbStrict("نوشته") && !AuditFlags.persianVerbStrict("میز")
+                && !AuditFlags.persianVerbStrict("بدن") && !AuditFlags.persianVerbStrict("میوه"), "nouns that look like verb forms");
     }
 
     // ------------------------------------------------------------------ network pacing

@@ -56,11 +56,11 @@ final class AuditFlags {
     static final String EMPTY = "EMPTY", UNTRANSLATED = "UNTRANSLATED", LATIN_IN_FA = "LATIN_IN_FA",
             FA_SINGLE = "FA_SINGLE", FA_NOT_IN_DICT = "FA_NOT_IN_DICT", KIND_MISMATCH = "KIND_MISMATCH",
             PICTURE_OFF = "PICTURE_OFF", BASE_FORM_ODD = "BASE_FORM_ODD", PERSIAN_VERB_FORM = "PERSIAN_VERB_FORM",
-            FALLBACK = "FALLBACK", NO_MEANING = "NO_MEANING", ERROR = "ERROR";
+            FA_KIND = "FA_KIND", FALLBACK = "FALLBACK", NO_MEANING = "NO_MEANING", ERROR = "ERROR";
 
     /** Every code, in the order the report lists them. */
     static final List<String> ALL = Arrays.asList(EMPTY, ERROR, UNTRANSLATED, LATIN_IN_FA, FA_SINGLE, FA_NOT_IN_DICT,
-            PERSIAN_VERB_FORM, KIND_MISMATCH, BASE_FORM_ODD, PICTURE_OFF, NO_MEANING, FALLBACK);
+            PERSIAN_VERB_FORM, FA_KIND, KIND_MISMATCH, BASE_FORM_ODD, PICTURE_OFF, NO_MEANING, FALLBACK);
 
     /** English and German verb forms the app has no dictionary form for (they are their own entries). */
     private static final Set<String> CONJUGATED = new HashSet<>(Arrays.asList("am", "are", "is", "was", "were", "did", "does",
@@ -84,6 +84,7 @@ final class AuditFlags {
         persianSingle(f, l, out);
         persianNotInDict(f, l, out);
         persianVerbForm(f, l, out);
+        persianKind(f, l, out);
         kindMismatch(f, l, out);
         baseFormOdd(f, l, out);
         pictureOff(f, l, out);
@@ -194,6 +195,111 @@ final class AuditFlags {
         if (verb && !infinitive || order)
             out.add(new Flag(PERSIAN_VERB_FORM, "a verb, but Persian shows \"" + main + "\", not an infinitive (…تن/…دن)"
                     + (order ? "; infinitive would be " + Polish.infinitive(main) : "")));
+    }
+
+    /**
+     * The Persian main word is of another word kind than the translation (schneien → "snow" as a verb, Persian
+     * برف the noun, not برف باریدن): a verb shown in Persian as no verb, a noun as a Persian verb, an adjective as
+     * a Persian infinitive. The translation's kind is the service's for the group holding it (else its first
+     * group, else the built-in dictionary's); a kind that is ambiguous there (love: noun and verb) is not judged.
+     * For a Persian word typed, the typed word is compared with the English (else German) translation's kind.
+     */
+    private static void persianKind(Facts f, Lookup l, List<Flag> out) {
+        String q = Text.clean(l.query);
+        boolean toVerb = l.source == Lang.EN && q.toLowerCase(Locale.ROOT).startsWith("to ") && !q.substring(3).trim().contains(" ");
+        if (q.isEmpty() || q.contains(" ") && !toVerb) return;                 // a phrase or sentence: not judged
+        String fa;
+        Lookup.Result other;
+        if (l.source == Lang.FA) {
+            fa = q;
+            other = l.result(Lang.EN);
+            if (other == null || Text.clean(other.text).isEmpty()) other = l.result(Lang.DE);
+        } else {
+            Lookup.Result r = l.result(Lang.FA);
+            if (r == null) return;
+            fa = Text.clean(r.text);
+            other = l.result(l.source == Lang.DE ? Lang.EN : Lang.DE);
+        }
+        if (fa.isEmpty() || !Text.hasPersian(fa) || hasLatin(fa)) return;
+        Set<String> k = otherKinds(f, l, other);
+        if (toVerb) k.add("verb");
+        if (k.isEmpty()) return;
+        String ot = other == null ? "" : Text.clean(other.text);
+        String what = other == null ? "the word" : other.lang.code + " \"" + ot + "\"";
+        boolean verb = k.contains("verb"), noun = k.contains("noun"), adj = k.contains("adjective");
+        // a gerund (swimming · Schwimmen → شنا کردن): a Persian infinitive is its noun too
+        boolean gerund = ot.toLowerCase(Locale.ROOT).endsWith("ing") || l.source == Lang.EN && q.toLowerCase(Locale.ROOT).endsWith("ing");
+        String side = l.source == Lang.FA ? "the Persian word typed" : "Persian";
+        if (verb && !noun && !adj && !persianVerbLoose(fa))
+            out.add(new Flag(FA_KIND, what + " is a verb, but " + side + " \"" + fa + "\" is no verb"));
+        else if (noun && !verb && !gerund && persianVerbStrict(fa))
+            out.add(new Flag(FA_KIND, what + " is a noun, but " + side + " \"" + fa + "\" is a verb"));
+        else if (adj && !verb && !noun && PersianVerbs.isVerbInfinitive(fa))
+            out.add(new Flag(FA_KIND, what + " is an adjective, but " + side + " \"" + fa + "\" is a verb infinitive"));
+    }
+
+    /**
+     * The content word kinds of the translation: the service's groups that hold its main text, else its first
+     * group; with no groups, the built-in dictionary's kinds in that language (all of them, so that a word of
+     * two kinds stays ambiguous).
+     */
+    private static Set<String> otherKinds(Facts f, Lookup l, Lookup.Result other) {
+        Set<String> k = new LinkedHashSet<>();
+        if (other != null && !other.senses.isEmpty()) {
+            String t = norm(other.text);
+            for (Lookup.Sense s : other.senses)
+                for (String x : s.terms) if (!t.isEmpty() && norm(x).equals(t)) k.add(kind(s.pos));
+            k.remove("");
+            if (k.isEmpty()) k.add(kind(other.senses.get(0).pos));
+            if (Text.clean(other.text).toLowerCase(Locale.ROOT).startsWith("to ")) k.add("verb");
+        } else if (other != null && Text.clean(other.text).toLowerCase(Locale.ROOT).startsWith("to ")) {
+            k.add("verb");
+        } else if (f.dict != null && l.source != Lang.FA) {
+            List<Lookup.Sense> d = f.dict.targets.get(other == null ? Lang.FA : other.lang);
+            if (d == null || d.isEmpty()) d = f.dict.targets.get(Lang.FA);
+            if (d != null) for (Lookup.Sense s : d) k.add(kind(s.pos));
+        }
+        k.retainAll(CONTENT);
+        return k;
+    }
+
+    /** Persian modal and auxiliary words, which stand for a verb (must → باید, can → می‌توان). */
+    private static final Set<String> MODAL = new HashSet<>(Arrays.asList("باید", "نباید", "شاید", "میتوان", "نمیتوان",
+            "بتوان", "توان", "میبایست", "بایست", "بایستی", "ممکن", "خواهد", "خواهم", "خواهی", "خواهیم", "خواهید", "خواهند"));
+
+    /**
+     * Whether the Persian is a verb in any form, generously (for "a verb shown as no verb"): an infinitive, a
+     * conjugated or ordered form, a compound verb (برف باریدن، روشن کنید), a participle (… شده), است/هست, a modal word.
+     */
+    static boolean persianVerbLoose(String fa) {
+        String t = Text.unifyPersian(Text.clean(fa));
+        if (t.isEmpty()) return false;
+        if (PersianVerbs.isVerbInfinitive(t) || Polish.persianInfinitive(t) != null || Polish.infinitive(t) != null) return true;
+        for (String w : t.split("[\\s،,/؛;]+")) {
+            String b = w.replace(PersianVerbs.Z, "");
+            if (b.isEmpty()) continue;
+            if (MODAL.contains(b) || b.equals("شده") || b.equals("می") || b.equals("نمی")) return true;
+            if (PersianVerbs.isVerbInfinitive(w) || PersianVerbs.isInfinitive(w) || PersianVerbs.infinitiveOf(w) != null) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Whether the Persian is surely a verb (for "a noun shown as a verb"): an infinitive (دویدن، برف باریدن), a
+     * present form with می (می‌رود، برف می‌بارد) or a compound verb's order (روشن کنید). Not a bare past stem or
+     * participle, which is a noun as often (مرد man · died, خرید purchase, نوشته writing, بسته parcel).
+     */
+    static boolean persianVerbStrict(String fa) {
+        String t = Text.unifyPersian(Text.clean(fa));
+        if (t.isEmpty()) return false;
+        if (PersianVerbs.isVerbInfinitive(t) || Polish.infinitive(t) != null) return true;
+        String[] w = t.split(" ");
+        for (int i = 0; i < w.length; i++) {
+            boolean mi = w[i].startsWith("می" + PersianVerbs.Z) || w[i].startsWith("نمی" + PersianVerbs.Z)
+                    || i > 0 && (w[i - 1].equals("می") || w[i - 1].equals("نمی"));
+            if (mi && Polish.persianInfinitive(t) != null) return true;
+        }
+        return false;
     }
 
     /**
