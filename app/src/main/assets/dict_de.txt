@@ -946,7 +946,7 @@ zuvor	en=adverb:earlier,previously	fa=adverb:پیش,قبلا
 Spur	en=noun:trace,track,lane	fa=noun:رد,اثر,ردپا
 melden	en=verb:report,announce,get in touch	fa=verb:گزارش دادن,اطلاع دادن,خبر دادن
 werfen	en=verb:throw,toss	fa=verb:انداختن,پرت کردن
-Freude	en=noun:pleasure,joy,happiness	fa=noun:لذت,خوشی,سرور
+Freude	en=noun:joy,pleasure,happiness	fa=noun:شادی,خوشحالی,لذت
 Ehemann	en=noun:husband	fa=noun:شوهر
 verzeihen	en=verb:forgive,excuse,pardon	fa=verb:بخشیدن,عفو کردن
 Schwein	en=noun:pig,swine	fa=noun:خوک
@@ -1968,7 +1968,7 @@ Betreten	en=noun:access,entry	fa=noun:ورود
 betreten	en=adjective:embarrassed;verb:enter,step onto	fa=verb:وارد شدن,پا گذاشتن
 Aufnahme	en=noun:start,reception,adoption,intake	fa=noun:آغاز,استارت,استقبال,اخذ
 Manager	en=noun:manager	fa=noun:مدیر
-Stellung	en=noun:position,opinion,function	fa=noun:مکان,موقعیت,مرتبه,گمان
+Stellung	en=noun:position,opinion,function	fa=noun:موقعیت,جایگاه,مقام,نظر
 Höhle	en=noun:cave,cavern,den,hollow	fa=noun:غار,مغاره
 Schokolade	en=noun:chocolate,hot chocolate	fa=noun:شکلات
 befreundet	en=adjective:friends,close,friendly	fa=adjective:نزدیک
@@ -2325,7 +2325,7 @@ bomben	en=verb:bomb	fa=verb:بمباران کردن
 Kämpfer	en=noun:fighter,corbel	fa=noun:مبارز,مجاهد
 Bedenken	en=noun:consideration,reflection,concern	fa=noun:حیثیت,مراعات,تأمل,انعکاس
 bedenken	en=verb:consider,bear in mind	fa=verb:در نظر گرفتن,سنجیدن
-Sitzung	en=noun:meeting,session	fa=noun:ملاقات,جلسه,انجمن,نشست
+Sitzung	en=noun:meeting,session	fa=noun:جلسه,نشست,ملاقات
 tapfer	en=adjective:brave,courageous,valiant	fa=adjective:شجاع,گو,جسور,دلیر
 Experiment	en=noun:experiment	fa=noun:تجربه,آزمایش
 Tiefe	en=noun:depth	fa=noun:شدت,عمق,نغول
@@ -2346,7 +2346,7 @@ Muster	en=noun:example,pattern,sample	fa=noun:نمونه,مثال,مثل,الگ�
 Einzelne	en=noun:individual	fa=noun:شخص,فرد,واحد
 Sandwich	en=noun:sandwich	fa=noun:ساندویچ
 Gewinner	en=noun:winner	fa=noun:برنده,پیروز
-Verständnis	en=noun:understanding,comprehension,appreciation	fa=noun:بینش
+Verständnis	en=noun:understanding,comprehension,appreciation	fa=noun:درک,فهم,تفاهم,بینش
 Toast	en=noun:toast	fa=noun:نان تست
 einsteigen	en=verb:get in,board	fa=verb:سوار شدن,وارد شدن
 einsetzen	en=verb:use,appoint,start	fa=verb:به کار بردن,گماشتن,شروع شدن
@@ -2410,7 +2410,7 @@ irgendwer	en=pronoun:anyone	fa=pronoun:هرکس,کسی
 sichern	en=verb:secure,protect,save	fa=verb:تأمین کردن,حفظ کردن,ذخیره کردن
 Gerede	en=noun:talk,chatter,gossip	fa=noun:صحبت,مکالمه,کلام,پچ پچ
 Betrug	en=noun:fraud,deceit	fa=noun:تقلب,حیله,کلاهبرداری,گول
-Trauer	en=noun:grief,sorrow,mourning,grieving	fa=noun:هم,غم,رسانه,اندوه
+Trauer	en=noun:grief,sorrow,mourning,grieving	fa=noun:سوگ,عزا,غم,اندوه
 Anwesenheit	en=noun:presence	fa=noun:حضور,وجود
 bilden	en=verb:form,educate	fa=verb:تشکیل دادن,شکل دادن,آموزش دادن
 Ausflug	en=noun:outing,excursion	fa=noun:گشت و گذار
@@ -3104,7 +3104,7 @@ gelten	en=verb:be valid,apply,be considered	fa=verb:معتبر بودن,به ح�
 Butler	en=noun:butler	fa=noun:خدمتکار,آبدار,آبدارچی
 Münze	en=noun:coin,mint	fa=noun:سکه,پول,نعناع,ضربخانه
 Saison	en=noun:season	fa=noun:زمان,فصل,اوان
-Haltung	en=noun:posture,attitude,bearing,composure	fa=noun:عقیده,دیدگاه,نگرش
+Haltung	en=noun:posture,attitude,bearing,composure	fa=noun:نگرش,طرز رفتار,حالت بدن,عقیده
 minus	en=conjunction:minus	fa=conjunction:منها
 Ruhestand	en=noun:retirement	fa=noun:بازنشستگی
 Kai	en=noun:wharf,quay	fa=noun:اسکله,بارانداز
@@ -3128,7 +3128,7 @@ befolgen	en=verb:obey	fa=verb:اطاعت کردن
 Zombie	en=noun:zombie	fa=noun:زامبی
 Mahlzeit	en=noun:meal	fa=noun:پست,غذا
 aufbrechen	en=verb:set off,break open	fa=verb:راه افتادن,شکستن و باز کردن
-Kenntnis	en=noun:knowing,knowledge,acquaintance	fa=noun:عرفان,دانش,شناخت,آگاهی
+Kenntnis	en=noun:knowing,knowledge,acquaintance	fa=noun:دانش,آگاهی,شناخت
 überraschend	en=adjective:unexpected,surprising	fa=adjective:غافلگیرکننده
 italienisch	en=adjective:Italian	fa=adjective:ایتالیایی
 Verhör	en=noun:questioning,interrogation,examination	fa=noun:بازجویی
@@ -3888,7 +3888,7 @@ Chemie	en=noun:chemistry,attunement	fa=noun:شیمی
 hinweisen	en=verb:point out,indicate	fa=verb:اشاره کردن,خاطرنشان کردن
 stumm	en=adjective:mute	fa=adjective:لال,بی‌صدا
 geradezu	en=adverb:really,absolutely,downright	fa=adverb:واقعا,حسابی,مطلقا
-Weite	en=noun:extension,expanse,amplitude,length	fa=noun:توسعه,امتداد,تمدید,گستره
+Weite	en=noun:expanse,width,distance,extent	fa=noun:وسعت,پهنا,گستره,فاصله
 rippen	en=verb:rip	fa=verb:ریپ کردن
 kühl	en=adjective:cool,chilly	fa=adjective:باحال,زور,خنک
 Techniker	en=noun:technician	fa=noun:تکنیسین
@@ -4128,7 +4128,7 @@ vorgestern	en=adverb:the day before yesterday,yesterday but one	fa=adverb:پری
 betreiben	en=verb:run,operate,pursue	fa=verb:اداره کردن,راه انداختن,پرداختن
 nötigen	en=verb:force,compel	fa=verb:مجبور کردن,واداشتن
 Dinosaurier	en=noun:dinosaur,dino	fa=noun:دایناسور
-Wahrscheinlichkeit	en=noun:chance,probability	fa=noun:شانس,فرصت,مجال,احتمال
+Wahrscheinlichkeit	en=noun:probability,likelihood,chance	fa=noun:احتمال
 worin	en=adverb:wherein,in what	fa=adverb:چگونه
 Rabbi	en=noun:rabbi,Rabbi	fa=noun:خاخام
 Nachfrage	en=noun:demand,inquiry,exit poll	fa=noun:خواسته,تقاضا,پژوهش,پرسمان
@@ -4933,7 +4933,7 @@ drittens	en=adverb:thirdly	fa=adverb:سوما,ثالثا
 biegen	en=verb:bend,turn	fa=verb:خم کردن,پیچیدن
 Konversation	en=noun:conversation	fa=noun:مکالمه,گفتگو,تکلم
 ausbrechen	en=verb:escape,break out	fa=verb:فرار کردن,شروع شدن,درگرفتن
-Traurigkeit	en=noun:sadness	fa=noun:رسانه,اندوه,رخت
+Traurigkeit	en=noun:sadness	fa=noun:غم,اندوه,ناراحتی
 speisen	en=verb:dine,feed	fa=verb:غذا خوردن,تغذیه کردن
 verfallen	en=verb:decay,expire,fall for	fa=verb:رو به ویرانی رفتن,منقضی شدن,دچار شدن
 Rechenschaft	en=noun:account,accountability	fa=noun:حساب,بابت,گزارش
@@ -4973,7 +4973,7 @@ ungeschickt	en=adjective:awkward,clumsy	fa=adjective:ناشیانه,دست و پ
 vermieten	en=verb:rent out,let	fa=verb:اجاره دادن,کرایه دادن
 ausweichen	en=verb:avoid,dodge,swerve	fa=verb:طفره رفتن,کنار کشیدن,جا خالی دادن
 Gewissheit	en=noun:certainty	fa=noun:یقین,قطعیت,آواره
-Klarheit	en=noun:clearness	fa=noun:صفا,صراحت,روشنی
+Klarheit	en=noun:clarity,clearness	fa=noun:وضوح,روشنی,صراحت
 Abdruck	en=noun:mark,pressure,impression,imprint	fa=noun:اثر,نشان,علامت,فشار
 zuversichtlich	en=adjective:confident,optimistic,hopeful	fa=adjective:مطمئن,خوشبین,خوشبینانه
 pumpen	en=verb:pump,lend	fa=verb:پمپ کردن,باد زدن,قرض دادن
@@ -5203,7 +5203,7 @@ Trophäe	en=noun:trophy,tropæum	fa=noun:تروفی
 Kaiserin	en=noun:empress	fa=noun:شهبانو
 Pfanne	en=noun:pan	fa=noun:تاوه
 Komma	en=noun:comma,point	fa=noun:ویرگول,نقطه,نکته,نوک
-Freundlichkeit	en=noun:attention,kindness,gentleness	fa=noun:توجه,حواس,دقت,خوبی
+Freundlichkeit	en=noun:friendliness,kindness,gentleness	fa=noun:مهربانی,خوش‌رفتاری,لطف
 Bomber	en=noun:bomber	fa=noun:بمب‌گذار
 Prostitution	en=noun:prostitution	fa=noun:روسپیگری
 inoffiziell	en=adjective:unofficial,off the record	fa=adjective:غیررسمی

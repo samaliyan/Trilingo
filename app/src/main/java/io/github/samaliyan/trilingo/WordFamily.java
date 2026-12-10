@@ -82,10 +82,14 @@ final class WordFamily {
             return out;
         }
 
-        /** "Freundschaft, freundlich" — the members' words, for the closed card. */
+        /**
+         * "Freundschaft, freundlich" — the members' words, for the closed card: those with a meaning first, so the
+         * line never starts with (or, cut short, shows only) a word without one.
+         */
         String words() {
             List<String> w = new ArrayList<>();
-            for (Member m : members()) w.add(m.word);
+            for (Member m : members()) if (m.hasMeaning()) w.add(m.word);
+            for (Member m : members()) if (!m.hasMeaning()) w.add(m.word);
             return String.join(", ", w);
         }
 
@@ -131,7 +135,7 @@ final class WordFamily {
             "kennen/v Kenntnis/n bekannt/a", "erkennen/v Erkenntnis/n", "geben/v Gabe/n", "beginnen/v Beginn/n",
             "anfangen/v Anfang/n", "besuchen/v Besuch/n Besucher/n", "bitten/v Bitte/n", "rufen/v Ruf/n",
             "frieren/v Frost/n", "wahr/a Wahrheit/n", "teuer/a Teuerung/n", "dunkel/a Dunkelheit/n", "trocken/a trocknen/v",
-            "Angst/n ängstlich/a", "Gefahr/n gefährlich/a gefährden/v", "Natur/n natürlich/a", "Kunst/n künstlich/a",
+            "stark/a Stärke/n stärken/v", "schwach/a Schwäche/n schwächen/v", "Angst/n ängstlich/a", "Gefahr/n gefährlich/a gefährden/v", "Natur/n natürlich/a", "Kunst/n künstlich/a",
             "Erfolg/n erfolgreich/a", "Hunger/n hungrig/a", "Durst/n durstig/a", "Ruhe/n ruhig/a", "Kraft/n kräftig/a",
             "Mut/n mutig/a", "Geduld/n geduldig/a", "Schmutz/n schmutzig/a", "Arbeit/n arbeiten/v", "Antwort/n antworten/v",
     };
@@ -156,6 +160,12 @@ final class WordFamily {
             "early", "only", "ugly", "holy", "jolly", "silly", "belly", "bully", "lily", "rally", "family", "supply",
             "apply", "reply", "fly", "July", "italy", "likely", "lovely", "lonely", "costly", "deadly", "daily",
             "weekly", "monthly", "yearly", "friendly", "lively", "orderly", "elderly", "kindly", "goodly", "badly"));
+
+    /**
+     * Words a rule makes that only look like the family and even share a translation: die Fliege (the insect "fly")
+     * is no noun of fliegen, die Lache (a puddle) none of lachen.
+     */
+    private static final Set<String> LOOKALIKES = new java.util.HashSet<>(java.util.Arrays.asList("Fliege", "Lache"));
 
     private static String[][] groups(Lang lang) {
         String[] src = lang == Lang.DE ? GROUPS_DE : GROUPS_EN;
@@ -261,7 +271,7 @@ final class WordFamily {
             if (c.word.equals(f.word) || !seen.add(c.word + "/" + c.kind)) continue;
             if (lang == Lang.EN && c.word.equalsIgnoreCase(f.word)) continue;
             Member m = check(lang, c.word, c.kind, c.listed);
-            if (m == null || c.from != null && !linked(lang, c.from, c.word)) continue;
+            if (m == null || c.from != null && (!linked(lang, c.from, c.word) || LOOKALIKES.contains(c.word))) continue;
             if (c.order == LAST) {
                 lastResort.putIfAbsent(m.kind, m);
                 continue;
@@ -434,16 +444,22 @@ final class WordFamily {
         Dict.Entry e = entry(lang, w);
         if (e != null && kindsOf(e).contains(kind)) return member(lang, e, w, kind);
         if (!listed) return null;
+        // without a meaning only a fairly common word (Schnelligkeit, happily; not Glücklichkeit)
+        Words list = lang == Lang.EN ? enWords : deWords;
+        int rank = list == null ? -1 : list.rank(w);
+        if (rank < 0 || rank >= COMMON) return null;
         if (lang == Lang.EN) {
-            if (enWords == null || !enWords.known(w)) return null;
             if (kind.equals(ADVERB) && FALSE_LY.contains(w)) return null;
             return new Member(w, kind, "", "", "");
         }
         if (kind.equals(NOUN)) return nounOfList(w) ? new Member(w, kind, "", "", article(w)) : null;
-        if (deWords == null || !deWords.known(w) || !deWords.canonical(w).equals(w)) return null;
+        if (!deWords.canonical(w).equals(w)) return null;
         if (kind.equals(VERB) && !listedVerb(w)) return null;
         return new Member(w, kind, "", "", "");
     }
+
+    /** A word known only from the word list is shown when it is among this many most common words. */
+    static final int COMMON = 20000;
 
     /** An infinitive of the word list that is no form of another word (warmen is warm + -en, waren of sein). */
     private boolean listedVerb(String v) {
@@ -475,19 +491,48 @@ final class WordFamily {
         return ss.get(0).terms.isEmpty() ? "" : ss.get(0).terms.get(0);
     }
 
-    /** The English adverb with this German adjective as its meaning (schnell → quickly), or "". */
-    private String englishAdverb(String adjective) {
-        if (en == null) return "";
-        List<String> adverbs = en.withMeaning(Lang.DE, adjective, "adverb", 12);
-        if (adverbs.isEmpty()) return "";
-        // the -ly adverb of its English adjective (schnell: quick → quickly), else the commonest (gut → well)
-        Dict.Entry e = de.exact(adjective);
+    /**
+     * The English adverb of the German adjective's own English adjective (schnell: quick → quickly; glücklich:
+     * happy → happily; gut: good → well), checked in the English dictionary or word list; "" when none is found.
+     * The English adjective whose Persian is the German word's comes first (glücklich: خوشحال is happy, not lucky);
+     * an adverb that differs from its adjective is preferred (quickly rather than fast).
+     */
+    String englishAdverb(String adjective) {
+        Dict.Entry e = de == null || en == null ? null : de.exact(adjective);
         List<Lookup.Sense> ss = e == null ? null : e.targets.get(Lang.EN);
-        if (ss != null) for (Lookup.Sense s : ss)
-            for (String t : s.terms)
-                for (Cand x : english(t, ADJECTIVE, DIRECT))
-                    if (x.kind.equals(ADVERB) && adverbs.contains(x.word)) return x.word;
-        return adverbs.get(0);
+        if (ss == null) return "";
+        List<String> terms = new ArrayList<>();
+        for (Lookup.Sense s : ss) if (ADJECTIVE.equals(kind(s.pos))) for (String t : s.terms) if (!t.contains(" ") && !terms.contains(t)) terms.add(t);
+        List<Lookup.Sense> fa = e.targets.get(Lang.FA);
+        String main = first(e, Lang.FA, ADJECTIVE);
+        List<String> best = new ArrayList<>(), same = new ArrayList<>(), other = new ArrayList<>();
+        for (String t : terms) {
+            Dict.Entry te = en.exact(t);
+            if (te != null && !main.isEmpty() && first(te, Lang.FA, ADJECTIVE).equals(main)) best.add(t);
+            else (te != null && share(te.targets.get(Lang.FA), fa, SAME) ? same : other).add(t);
+        }
+        same.addAll(0, best);
+        same.addAll(other);
+        String plain = "";
+        for (String t : same) {
+            String a = adverbOf(t);
+            if (a.isEmpty()) continue;
+            if (!a.equals(t)) return a;
+            if (plain.isEmpty()) plain = a;
+        }
+        return plain;
+    }
+
+    /** The adverb of an English adjective (quick → quickly, good → well, fast → fast), or "". */
+    private String adverbOf(String adjective) {
+        for (String[] g : groups(Lang.EN)) {
+            boolean in = false;
+            for (String x : g) in |= x.equals(adjective + "/a");
+            if (in) for (String x : g) if (x.endsWith("/d")) return x.substring(0, x.length() - 2);
+        }
+        for (Cand x : english(adjective, ADJECTIVE, DIRECT))
+            if (x.kind.equals(ADVERB) && check(Lang.EN, x.word, ADVERB, x.listed) != null) return x.word;
+        return "";
     }
 
     // ------------------------------------------------------------------ the rules

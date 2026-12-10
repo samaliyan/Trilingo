@@ -134,3 +134,20 @@ en	start	de	noun:Anfang,Beginn,Ruck,Start;verb:anfangen,starten,gründen,beginne
 de	heißen	fa	verb:نام داشتن,معنی دادن	verb:نامیده شدن,نام داشتن,معنی دادن	ich heiße … = my name is …: to be called first
 de	tagen	en	verb:dawn,meet	verb:meet,dawn	tagen is mostly to hold a meeting (es tagt, it dawns, is rarer)
 en	used	fa	adjective:دست دوم,استفاده‌شده	adjective:استفاده‌شده,دست دوم	used is mostly the past of use; second-hand is the narrower meaning
+de	Freundlichkeit	fa	noun:توجه,حواس,دقت,خوبی	noun:مهربانی,خوش‌رفتاری,لطف	توجه (attention) was first; the word is kindness
+de	Freundlichkeit	en	noun:attention,kindness,gentleness	noun:friendliness,kindness,gentleness	attention was first
+de	Verständnis	fa	noun:بینش	noun:درک,فهم,تفاهم,بینش	بینش (insight) alone; understanding is درک, فهم
+de	Klarheit	fa	noun:صفا,صراحت,روشنی	noun:وضوح,روشنی,صراحت	صفا (purity, serenity) was first
+de	Klarheit	en	noun:clearness	noun:clarity,clearness	clarity is the common word
+de	Haltung	fa	noun:عقیده,دیدگاه,نگرش	noun:نگرش,طرز رفتار,حالت بدن,عقیده	عقیده (belief) first; posture/attitude
+de	Kenntnis	fa	noun:عرفان,دانش,شناخت,آگاهی	noun:دانش,آگاهی,شناخت	عرفان (mysticism) is wrong
+de	Weite	fa	noun:توسعه,امتداد,تمدید,گستره	noun:وسعت,پهنا,گستره,فاصله	توسعه/تمدید (development, extension of a deadline) are wrong
+de	Weite	en	noun:extension,expanse,amplitude,length	noun:expanse,width,distance,extent	extension was first
+de	Stellung	fa	noun:مکان,موقعیت,مرتبه,گمان	noun:موقعیت,جایگاه,مقام,نظر	مکان (place) first; گمان wrong
+de	Sitzung	fa	noun:ملاقات,جلسه,انجمن,نشست	noun:جلسه,نشست,ملاقات	a Sitzung is a session (جلسه), not a visit
+de	Freude	fa	noun:لذت,خوشی,سرور	noun:شادی,خوشحالی,لذت	joy (شادی) is the main sense
+de	Freude	en	noun:pleasure,joy,happiness	noun:joy,pleasure,happiness	joy is the main sense
+de	Wahrscheinlichkeit	fa	noun:شانس,فرصت,مجال,احتمال	noun:احتمال	شانس/فرصت (luck, opportunity) are wrong
+de	Wahrscheinlichkeit	en	noun:chance,probability	noun:probability,likelihood,chance	probability is the main sense
+de	Traurigkeit	fa	noun:رسانه,اندوه,رخت	noun:غم,اندوه,ناراحتی	رسانه (media) and رخت (clothes) are wrong
+de	Trauer	fa	noun:هم,غم,رسانه,اندوه	noun:سوگ,عزا,غم,اندوه	هم/رسانه are wrong (هم for غم)

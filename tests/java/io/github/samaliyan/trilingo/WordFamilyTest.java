@@ -47,6 +47,9 @@ public class WordFamilyTest {
         real();
         merge();
         rules();
+        adverbs();
+        common();
+        data();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -263,6 +266,71 @@ public class WordFamilyTest {
         WordFamily.Family none = de("und");
         wf.merge(none, related, null);
         ok(none.isEmpty(), "no family for und, even with Wiktionary's words");
+    }
+
+    /** The adverb note's English: the -ly (or irregular) adverb of the adjective's own English adjective. */
+    static void adverbs() {
+        eq("happily", de("glücklich").adverbEn, "glücklich: happy → happily (its Persian is happy's, not lucky's)");
+        eq("quickly", de("schnell").adverbEn, "schnell = quickly");
+        eq("well", de("gut").adverbEn, "gut: good → well");
+        eq("beautifully", de("schön").adverbEn, "schön: beautiful → beautifully");
+        eq("slowly", de("langsam").adverbEn, "langsam = slowly");
+        eq("", wf.englishAdverb("müde"), "müde: tired has no adverb here: the note without an example");
+        ok(de("müde").adverbNote, "müde: the note is still shown");
+        for (String a : new String[]{"glücklich", "schnell", "gut", "schön", "warm", "frei", "klar", "laut", "neu", "freundlich"}) {
+            String adv = wf.englishAdverb(a);
+            ok(adv.isEmpty() || enDict.exact(adv) != null || enWords.known(adv), a + ": " + adv + " is an English word");
+            ok(!adv.equals("fortunately"), a + ": no arbitrary dictionary adverb");
+        }
+    }
+
+    /** A member without a meaning is a common word, and the closed line starts with a member that has one. */
+    static void common() {
+        eq(null, de("glücklich").kindOf("Glücklichkeit"), "Glücklichkeit is too rare");
+        eq(null, de("natürlich").kindOf("Natürlichkeit"), "Natürlichkeit is too rare");
+        has(de("schnell"), "Noun", "Schnelligkeit");
+        has(en("happy"), "Adverb", "happily");
+        String[] words = {"Freund", "schön", "warm", "kurz", "schnell", "Sonne", "Haus", "Zeit", "lesen", "essen", "groß",
+                "krank", "wichtig", "happy", "quick", "dark", "clear", "pay", "wide", "active"};
+        for (String w : words) {
+            WordFamily.Family f = Character.isUpperCase(w.charAt(0)) || deDict.exact(w) != null && enDict.exact(w) == null ? de(w) : en(w);
+            boolean meaning = false;
+            for (WordFamily.Member m : f.members()) {
+                meaning |= m.hasMeaning();
+                if (m.hasMeaning()) continue;
+                Words list = f.lang == Lang.DE ? deWords : enWords;
+                int r = list.rank(m.word);
+                ok(r >= 0 && r < WordFamily.COMMON, w + " → " + m.word + ": a word without a meaning is common (rank " + r + ")");
+            }
+            if (meaning) ok(member(f, f.words().split(", ")[0]).hasMeaning(), w + ": the closed line starts with a word that has a meaning");
+        }
+        WordFamily.Family warm = de("warm");
+        eq("Wärme", warm.words().split(", ")[0], "warm: Wärme (with a meaning) before wärmen");
+    }
+
+    /** Corrected meanings (tools/dict_fixes.tsv, applied to the dictionary). */
+    static void data() throws IOException {
+        eq("مهربانی", member(de("freundlich"), "Freundlichkeit").fa, "Freundlichkeit: مهربانی");
+        eq("friendliness", member(de("freundlich"), "Freundlichkeit").en, "Freundlichkeit: friendliness");
+        eq("درک", member(de("verstehen"), "Verständnis").fa, "Verständnis: درک");
+        eq("احتمال", member(de("wahrscheinlich"), "Wahrscheinlichkeit").fa, "Wahrscheinlichkeit: احتمال");
+        eq("غم", deDict.exact("Traurigkeit").targets.get(Lang.FA).get(0).terms.get(0), "Traurigkeit: غم");
+        eq("دانش", deDict.exact("Kenntnis").targets.get(Lang.FA).get(0).terms.get(0), "Kenntnis: دانش");
+        eq(null, de("fliegen").kindOf("Fliege"), "the fly (insect) is no noun of fliegen");
+        eq(null, de("lachen").kindOf("Lache"), "a puddle is no noun of lachen");
+        // every German fix of the table is in the dictionary as written
+        for (String line : java.nio.file.Files.readAllLines(java.nio.file.Paths.get("tools/dict_fixes.tsv"), java.nio.charset.StandardCharsets.UTF_8)) {
+            String[] c = line.split("\t");
+            if (c.length < 5 || !c[0].equals("de") || !(c[2].equals("fa") || c[2].equals("en"))) continue;
+            Dict.Entry e = deDict.exact(c[1]);
+            if (e == null) continue;
+            List<String> parts = new ArrayList<>();
+            for (Lookup.Sense s : e.targets.get(Lang.of(c[2]))) parts.add(s.pos + ":" + String.join(",", s.terms));
+            String got = String.join(";", parts);
+            if (Arrays.asList("Freundlichkeit", "Verständnis", "Klarheit", "Haltung", "Kenntnis", "Weite", "Stellung", "Sitzung",
+                    "Freude", "Wahrscheinlichkeit", "Traurigkeit", "Trauer").contains(c[1]))
+                eq(c[4], got, "dict_fixes.tsv applied: " + c[1] + " " + c[2]);
+        }
     }
 
     static void rules() {
