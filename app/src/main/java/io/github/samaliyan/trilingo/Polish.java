@@ -227,8 +227,13 @@ final class Polish {
                     break;
                 }
             }
+        // The Persian mirrors the English: for the English dictionary form (habe → "have") the infinitive, never
+        // a form of another person (دارند, "they have"); for an English form (ist → "is", ging → "went") the
+        // service's Persian form (است, رفت), the infinitive after it in the list
+        boolean form = l.source == Lang.DE && !englishBase(other(l));
         List<String> terms = new ArrayList<>();
         List<String> all = new ArrayList<>();
+        if (form) all.add(main);
         all.add(best);
         all.addAll(verbs);
         for (Lookup.Sense s : r.senses) if (MeaningSource.coarse(s.pos).equals("verb")) all.addAll(s.terms);
@@ -242,7 +247,16 @@ final class Polish {
         List<Lookup.Sense> senses = new ArrayList<>();
         senses.add(new Lookup.Sense(verbKind(other(l)), terms));
         for (Lookup.Sense s : r.senses) if (!MeaningSource.coarse(s.pos).equals("verb") && senses.size() < Services.MAX_SENSES) senses.add(s);
-        return new Lookup.Result(r.lang, best, senses);
+        return new Lookup.Result(r.lang, form ? main : best, senses);
+    }
+
+    /** An English verb translation in its dictionary form ("have", "could"), not a form of one (is, went, said, goes). */
+    private static boolean englishBase(Lookup.Result o) {
+        if (o == null) return false;
+        String t = Text.clean(o.text).toLowerCase(Locale.ROOT).replaceFirst("^to ", "");
+        if (t.isEmpty()) return false;
+        String w = t.split(" ")[0];
+        return EnglishVerbs.knownLemma(w) == null && w.equals(EnglishVerbs.lemma(w));
     }
 
     /**

@@ -215,9 +215,25 @@ public class LiveAuditTest {
         eq("können", l.baseForm, "konnte: base können, not könnte");
         eq("توانستن", l.result(Lang.FA).text, "konnte → توانستن");
         ok(l.result(Lang.FA).senses.get(0).terms.contains("توانست"), "konnte: توانست kept in the list");
-        // geht → می‌رود: رفتن
-        l = de("geht", g("goes", "[{\"pos\":\"verb\",\"terms\":[\"goes\",\"walks\"],\"base_form\":\"gehen\"}]"), g("می‌رود", null));
-        eq("رفتن", l.result(Lang.FA).text, "geht → رفتن");
+        // an English form (goes, is, went, said, was): the Persian form stays the main word, the infinitive listed
+        String goes = "[{\"pos\":\"verb\",\"terms\":[\"go\",\"walk\"],\"base_form\":\"gehen\"}]";
+        l = de("geht", g("goes", goes), g("می‌رود", null));
+        eq("می‌رود", l.result(Lang.FA).text, "geht → goes · می‌رود");
+        ok(l.result(Lang.FA).senses.get(0).terms.contains("رفتن"), "geht: رفتن in the list");
+        eq(Arrays.asList("Verb"), Senses.kinds(l, new java.util.HashSet<>(), new ArrayList<>(), false), "geht: the word kind is Verb");
+        l = de("ging", g("went", goes), g("رفت", null));
+        eq("رفت", l.result(Lang.FA).text, "ging → went · رفت");
+        ok(l.result(Lang.FA).senses.get(0).terms.contains("رفتن"), "ging: رفتن in the list");
+        String be = "[{\"pos\":\"verb\",\"terms\":[\"be\",\"be present\"],\"base_form\":\"sein\"}]";
+        l = de("ist", g("is", be), g("است", null));
+        eq("است", l.result(Lang.FA).text, "ist → is · است");
+        ok(l.result(Lang.FA).senses.get(0).terms.contains("بودن"), "ist: بودن in the list");
+        eq(Arrays.asList("Verb"), Senses.kinds(l, new java.util.HashSet<>(), new ArrayList<>(), false), "ist: the word kind is Verb");
+        l = de("war", g("was", be), g("بود", null));
+        eq("بود", l.result(Lang.FA).text, "war → was · بود");
+        l = de("sagte", g("said", "[{\"pos\":\"verb\",\"terms\":[\"say\",\"tell\"],\"base_form\":\"sagen\"}]"), g("گفت", null));
+        eq("گفت", l.result(Lang.FA).text, "sagte → said · گفت");
+        ok(l.result(Lang.FA).senses.get(0).terms.contains("گفتن"), "sagte: گفتن in the list");
         // an adjective (a participle) keeps its Persian
         l = de("gesprochen", g("spoken", "[{\"pos\":\"adjective\",\"terms\":[\"spoken\"],\"base_form\":\"gesprochen\"}]"),
                 g("صحبت کرد", null));
@@ -230,7 +246,8 @@ public class LiveAuditTest {
         l = de("wurde", g("became", "[{\"pos\":\"auxiliary verb\",\"terms\":[\"would\"],\"base_form\":\"würde\"}]"), g("تبدیل شد", null));
         eq("werden", l.baseForm, "wurde: base werden");
         ok(!l.result(Lang.EN).senses.isEmpty() && l.result(Lang.EN).senses.get(0).terms.contains("become"), "wurde: werden's meanings, not would");
-        eq("تبدیل شدن", l.result(Lang.FA).text, "wurde → تبدیل شدن");
+        eq("تبدیل شد", l.result(Lang.FA).text, "wurde → became · تبدیل شد");
+        ok(l.result(Lang.FA).senses.get(0).terms.contains("تبدیل شدن"), "wurde: تبدیل شدن in the list");
         // gleiche → same: base gleich (the adjective), not gleichen, though "gleich!" is also its order
         l = de("gleiche", g("same", "[{\"pos\":\"adjective\",\"terms\":[\"equal\",\"same\"],\"base_form\":\"gleich\"}]"), g("همان", null));
         eq("gleich", l.baseForm, "gleiche: base gleich");
