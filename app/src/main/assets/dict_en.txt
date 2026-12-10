@@ -1306,7 +1306,7 @@ speech	de=noun:Sprache,Rede	fa=noun:صحبت,سخنرانی,کلام
 covered	de=adjective:bedeckt,überlagert	fa=adjective:پنهان,مستور
 shake	de=verb:schütteln,erschüttern,händeschütteln;noun:Schütteln,Milchshake,Schindel,Triller	fa=verb:تکاندن;noun:تکان
 loose	de=verb:lösen,lockern,loslassen;adjective:locker,lose,entspannt,indiskret	fa=verb:درباختن,واگذاشتن,رهانیدن,شل بستن;adjective:لق,شل,هرز,گشاد
-snow	de=noun:Schneefall,schneeweiß,Schnee,Schnau;verb:schneien	fa=noun:برف,برفک;verb:برف آمدن
+snow	de=noun:Schnee,Schneefall;verb:schneien	fa=noun:برف,برفک;verb:برف آمدن
 lake	de=noun:See	fa=noun:دریاچه,دریاژه,دریااک
 bright	de=adjective:hell,glänzend,strahlend,heiter	fa=adjective:روشن,تابناک,فروزان,شاد
 roof	de=noun:Dach;verb:überdachen	fa=noun:سقف,بان,بام

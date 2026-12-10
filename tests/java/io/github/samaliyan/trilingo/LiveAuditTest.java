@@ -359,6 +359,13 @@ public class LiveAuditTest {
         // a German verb form whose Persian went through a wrong English sense: the dictionary's verb, in the same form
         Lookup l = de("liegt", g("lies", dj("liegen", "verb", "lie|be|be located|stand")), g("دروغ می گوید", null));
         eq("قرار دارد", l.result(Lang.FA).text, "liegt: lies → قرار دارد, not دروغ می گوید (tells a lie)");
+        // a weather verb whose Persian came back as the noun (schneien → برف "snow"): the dictionary's verb
+        l = de("schneien", g("snow", dj("schneien", "verb", "snow")), g("برف", null));
+        eq("برف باریدن", l.result(Lang.FA).text, "schneien → برف باریدن, not برف (the noun)");
+        l = de("schneit", g("snows", dj("schneien", "verb", "snow")), g("برف می بارد", null));
+        eq("برف می بارد", l.result(Lang.FA).text, "schneit: a fitting verb form stays");
+        l = de("regnen", g("rain", dj("regnen", "verb", "rain")), g("باران", null));
+        eq("باران باریدن", l.result(Lang.FA).text, "regnen → باران باریدن, not باران");
         l = de("nennt", g("calls", dj("nennen", "verb", "call|name|mention")), g("تماس می گیرد", null));
         eq("می‌نامد", l.result(Lang.FA).text, "nennt → می‌نامد, not تماس می گیرد (phones)");
         l = de("funktioniert", g("functions", dj("funktionieren", "verb", "function|work|operate")), g("توابع", null));

@@ -68,3 +68,10 @@ de	hinten	en=adverb:behind,at the back,at the rear	fa=adverb:عقب,پشت
 de	dagegen	en=adverb:against it,on the other hand,in contrast	fa=adverb:مخالف آن,در مقابل,در عوض
 de	dank	en=preposition:thanks to	fa=preposition:به لطف,به خاطر
 de	einzige	en=adjective:only,sole,single	fa=adjective:تنها,یگانه
+de	schneien	en=verb:snow	fa=verb:برف باریدن,برف آمدن
+de	hageln	en=verb:hail	fa=verb:تگرگ باریدن
+de	blitzen	en=verb:flash,sparkle	fa=verb:برق زدن,درخشیدن
+de	tauen	en=verb:thaw	fa=verb:آب شدن,ذوب شدن
+de	nieseln	en=verb:drizzle	fa=verb:نم‌نم باریدن
+de	dämmern	en=verb:dawn,grow dark	fa=verb:سپیده زدن,هوا گرگ‌ومیش شدن
+de	gefrieren	en=verb:freeze	fa=verb:یخ زدن

@@ -3908,7 +3908,7 @@ Album	en=noun:album	fa=noun:آلبوم
 Lebewesen	en=noun:organism,living being,life form	fa=noun:ارگانیسم
 Lösegeld	en=noun:ransom	fa=noun:فدا
 prügeln	en=verb:beat,thrash,brawl	fa=verb:کتک زدن,کتک‌کاری کردن
-regnen	en=verb:rain	fa=verb:باریدن
+regnen	en=verb:rain	fa=verb:باران باریدن,باریدن
 Pussy	en=noun:pussy	fa=noun:پیشی,میو
 anvertrauen	en=verb:entrust,confide	fa=verb:سپردن,درد دل کردن
 Kuppel	en=noun:dome	fa=noun:گنبد,قبه,طارم
@@ -6108,3 +6108,10 @@ Laterne	en=noun:lantern,bald face	fa=noun:فانوس
 Schreiber	en=noun:writer,writing implement,recorder	fa=noun:نویسنده,مؤلف
 unvermeidlich	en=adjective:inevitable	fa=adjective:ناگزیر,مبرم
 Schürze	en=noun:apron,stone deflector,lead apron	fa=noun:پیشبند,فوطه
+blitzen	en=verb:flash,sparkle	fa=verb:برق زدن,درخشیدن
+schneien	en=verb:snow	fa=verb:برف باریدن,برف آمدن
+gefrieren	en=verb:freeze	fa=verb:یخ زدن
+hageln	en=verb:hail	fa=verb:تگرگ باریدن
+tauen	en=verb:thaw	fa=verb:آب شدن,ذوب شدن
+nieseln	en=verb:drizzle	fa=verb:نم‌نم باریدن
+dämmern	en=verb:dawn,grow dark	fa=verb:سپیده زدن,هوا گرگ‌ومیش شدن
