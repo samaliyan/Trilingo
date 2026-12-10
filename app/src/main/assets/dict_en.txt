@@ -3850,7 +3850,7 @@ collector	de=noun:Sammler,Sammlerin,Kollektor,Kassierer	fa=noun:جمع آوری
 physician	de=noun:Doktor,Arzt,Ärztin	fa=noun:دکتر,پزشک,طبیب
 grudge	de=noun:Neid,Groll;verb:missgönnen	fa=noun:حسد
 lid	de=noun:Deckel	fa=noun:دریچه,در
-glow	de=verb:glühen,leuchten,abstrahlen;noun:Glühen	fa=noun:تاب
+glow	de=verb:glühen,leuchten,abstrahlen;noun:Glühen	fa=verb:درخشیدن,تابیدن;noun:درخشش,تابش
 submarine	de=adjective:submarin,unterseeisch,untermeerisch;noun:Unterseeboot,U-Boot,Unterwasserboot	fa=noun:زیردریایی
 pawn	de=noun:Pfandleiher,Pfandhaus,Leihhaus,Verpfändung;verb:verpfänden	fa=noun:سرباز,پیاده
 proposition	de=noun:Angebot,Aussage,Proposition,Vorschlag	fa=noun:گزاره
@@ -4621,7 +4621,7 @@ postpone	de=verb:verschieben,aufschieben,zurückstellen	fa=verb:پس انداخ�
 extensive	de=adjective:umfangreich	fa=adjective:وسیع,فراخ
 optimistic	de=adjective:optimistisch	fa=adjective:خوش بین,خوش بینانه
 lotus	de=noun:Hornklee,Lotos,Lotosblume	fa=noun:لوتوس,نیلوفر آبی
-skate	de=noun:Schlittschuh,Rollschuh,Skateboardfahren,Schlittschuhlaufen;verb:Schlittschuh laufen	fa=noun:اسکیت بورد سواری;verb:اسکیت کردن
+skate	de=noun:Schlittschuh,Rollschuh,Skateboardfahren,Schlittschuhlaufen;verb:Schlittschuh laufen	fa=noun:اسکیت,کفش اسکیت;verb:اسکیت کردن,اسکیت بازی کردن
 maze	de=noun:Irrgarten	fa=noun:هزارتو,هزارخم,لابیرنت
 fireplace	de=noun:Kamin,Herd,Feuerstelle	fa=noun:کانون,بخاری,شومینه
 Beetle	de=noun:Käfer	fa=noun:سوسک,تخماق

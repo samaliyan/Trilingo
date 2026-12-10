@@ -120,7 +120,10 @@ final class Polish {
         List<Lookup.Sense> d = e == null ? null : e.targets.get(Lang.DE);
         if (d != null && !d.isEmpty()) target = MeaningSource.coarse(d.get(0).pos);
         if (!major(target)) target = fk;
-        Lookup.Result nf = toKind(fa, fk, target), nd = toKind(de, dk, target);
+        // both only to a word the dictionary has for that kind (the service's noun list for skate opens
+        // with ادم پست, a bad man): the service's own lists are not always in order of use
+        List<Lookup.Sense> f = e == null ? null : e.targets.get(Lang.FA);
+        Lookup.Result nf = toKind(fa, fk, target, f, true), nd = toKind(de, dk, target, d, true);
         if (nf == fa && nd == de) return l;
         List<Lookup.Result> rs = new ArrayList<>();
         for (Lookup.Result x : l.results) rs.add(x == fa ? nf : x == de ? nd : x);
@@ -138,16 +141,33 @@ final class Polish {
         return persian && persianVerb(r.text) ? "verb" : "";
     }
 
-    /** The result with its first group of word kind {@code target} first and its first word the main word. */
-    private static Lookup.Result toKind(Lookup.Result r, String kind, String target) {
+    /**
+     * The result with a group of word kind {@code target} first and its main word: the dictionary's first word of
+     * that kind the service also lists, else the dictionary's first; with no dictionary words of that kind (strict)
+     * the result stays (chime: schlagen, the service's first German verb, is not what a bell does).
+     */
+    private static Lookup.Result toKind(Lookup.Result r, String kind, String target, List<Lookup.Sense> dict, boolean strict) {
         if (kind.equals(target)) return r;
+        List<String> known = new ArrayList<>();
+        if (dict != null) for (Lookup.Sense s : dict) if (MeaningSource.coarse(s.pos).equals(target)) for (String t : s.terms) known.add(Text.clean(t));
+        if (strict && known.isEmpty()) return r;
         Lookup.Sense hit = null;
         for (Lookup.Sense s : r.senses) if (hit == null && MeaningSource.coarse(s.pos).equals(target) && !s.terms.isEmpty()) hit = s;
-        if (hit == null) return r;
+        String main = null;
+        for (String t : known) if (main == null && hit != null && (strict ? listed(java.util.Collections.singletonList(hit), t) : listedText(java.util.Collections.singletonList(hit), t))) main = t;
+        if (main == null && !known.isEmpty()) main = known.get(0);
+        if (main == null && hit != null) main = Text.clean(hit.terms.get(0));
+        if (main == null) return r;
         List<Lookup.Sense> senses = new ArrayList<>();
-        senses.add(hit);
+        if (hit == null) senses.add(new Lookup.Sense(target, known));
+        else {
+            List<String> terms = new ArrayList<>();
+            terms.add(main);
+            for (String t : hit.terms) if (!(strict ? same(t, main) : sameText(t, main))) terms.add(t);
+            senses.add(new Lookup.Sense(hit.pos, terms));
+        }
         for (Lookup.Sense s : r.senses) if (s != hit) senses.add(s);
-        return new Lookup.Result(r.lang, Text.clean(hit.terms.get(0)), senses);
+        return new Lookup.Result(r.lang, main, senses);
     }
 
     /** The Persian word list (Lexicon sets it), to put back a missing madda; null in tests that need none. */

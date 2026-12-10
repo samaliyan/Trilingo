@@ -389,8 +389,12 @@ public class LiveAuditTest {
         eq("hüpfen", l.result(Lang.DE).text, "hop → hüpfen stays");
         l = en("climb", ge("بالا رفتن", dj("climb", "verb", "بالا رفتن|صعود کردن")),
                 ge("Aufstieg", dj("climb", "noun", "Aufstieg|Anstieg", "verb", "klettern|steigen")));
-        eq("klettern", l.result(Lang.DE).text, "climb → klettern as بالا رفتن, not Aufstieg");
+        eq("steigen", l.result(Lang.DE).text, "climb → steigen as بالا رفتن, not Aufstieg");
         eq("verb", kinds(l.result(Lang.DE)).get(0), "climb: German verb first");
+        // the Persian to the dictionary's word of that kind, not the service's first (skate: ادم پست, a bad man)
+        l = en("skate", ge("اسکیت بازی کردن", dj("skate", "verb", "اسکیت بازی کردن", "noun", "ادم پست|کفش یخ بازی")),
+                ge("Schlittschuh", dj("skate", "noun", "Rochen|Schlittschuh", "verb", "Schlittschuh laufen")));
+        eq("اسکیت", l.result(Lang.FA).text, "skate → the dictionary's noun, not ادم پست");
         // the same kind already: nothing changes
         l = en("snow", ge("برف", dj("snow", "noun", "برف", "verb", "برف آمدن")), ge("Schnee", dj("snow", "noun", "Schnee", "verb", "schneien")));
         eq("Schnee", l.result(Lang.DE).text, "snow → Schnee stays");

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.43 — 2026-12-10
+
+- **Fix**: when Persian and German are brought to one kind, only a word the dictionary has for that kind is shown. In 1.42 skate showed ادم پست (the first word of the service's noun list); now اسکیت.
+- **Dictionary**: skate → اسکیت; glow → درخشیدن.
+
 ## 1.42 — 2026-12-10
 
 - **Persian and German of one kind**: an English word that is a noun and a verb is no longer shown as a verb in one language and a noun in the other. hop → لی لی کردن · hüpfen (not رازک, the plant), climb → بالا رفتن · klettern (not Aufstieg), stand → ایستادن · stehen.
