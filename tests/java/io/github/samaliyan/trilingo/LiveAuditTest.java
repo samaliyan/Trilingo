@@ -52,6 +52,7 @@ public class LiveAuditTest {
             morgen();
             english();
             audit3();
+            audit4();
         } finally {
             eng.shutdown();
             Engine.polish = before;
@@ -413,6 +414,84 @@ public class LiveAuditTest {
         eq("باید", l.result(Lang.FA).text, "must → باید, not باده (wine) nor لابد شدن");
         l = en("already", ge("در حال حاضر", dj("already", "adverb", "قبلا|پیش از این")), ge("bereits", dj("already", "adverb", "bereits|schon")));
         ok(l.result(Lang.FA).text.startsWith("قبل"), "already → قبلاً, not در حال حاضر (at present): " + l.result(Lang.FA).text);
+    }
+
+    static Lookup fa(String q, String enAnswer, String deAnswer) throws Engine.Failure {
+        f.answers.clear();
+        f.answers.put("sl=fa&tl=en", enAnswer);
+        f.answers.put("sl=fa&tl=de", deAnswer);
+        return eng.translate(q, Lang.FA, Services.GOOGLE, 1);
+    }
+
+    static String gf(String trans, String dict) {
+        return CoreTest.gObj(trans, "fa", dict, "\"fa\"");
+    }
+
+    /** Answers recorded by the v1.38 live audit (live4), replayed. */
+    static void audit4() throws IOException {
+        // a Persian verb form: never a name (کنی → Kenny), the infinitive as its dictionary form (دارم: داشتن, not دار)
+        String kardan = dj("کردن", "verb", "relocate|char|do|gig|kick in|perform");
+        Lookup l = fa("کنی", gf("Kenny", kardan), gf("Kenny", null));
+        eq("do", l.result(Lang.EN).text, "کنی → do, not Kenny");
+        ok(!"Kenny".equals(l.result(Lang.DE).text) && !l.result(Lang.DE).text.isEmpty(), "کنی: German not Kenny (" + l.result(Lang.DE).text + ")");
+        eq("کردن", l.baseForm, "کنی: base کردن");
+        l = fa("کنم", gf("do", kardan), gf("tun", null));
+        eq("do", l.result(Lang.EN).text, "کنم → do stays");
+        eq("tun", l.result(Lang.DE).text, "کنم → tun stays");
+        l = fa("دارم", gf("i have", dj("دار", "noun", "gallows|scaffold")), gf("Ich habe", null));
+        eq("داشتن", l.baseForm, "دارم: base داشتن, not دار (gallows)");
+        ok(!l.result(Lang.EN).senses.toString().contains("gallows"), "دارم: not the meanings of دار (gallows)");
+        for (Lookup.Sense s : l.result(Lang.EN).senses) ok(!s.terms.contains("gallows"), "دارم: no gallows");
+        l = fa("داری", gf("you have", dj("دار", "noun", "gallows|scaffold")), gf("du hast", null));
+        eq("داشتن", l.baseForm, "داری: base داشتن");
+        eq("you have", l.result(Lang.EN).text, "داری → you have stays");
+        // a Persian word of its own that looks like a verb form (بینی, the nose; not "you see"): left
+        l = fa("بینی", gf("nose", dj("بینی", "noun", "nose")), gf("Nase", null));
+        eq("nose", l.result(Lang.EN).text, "بینی → nose");
+        eq("بینی", l.baseForm, "بینی: its own base");
+
+        // bit → bisschen (the dictionary's), Persian بیت (a computer bit): کمی
+        l = en("bit", ge("بیت", dj("bit", "noun", "ذره|تکه|مته|قطعه|لقمه")), ge("bisschen", dj("bit", "noun", "Bit|Stück|Teil|Bisschen|Gebiss")));
+        eq("کمی", l.result(Lang.FA).text, "bit → کمی, not بیت");
+        eq("bisschen", l.result(Lang.DE).text, "bit → bisschen stays");
+        // used: the past of use, استفاده‌شده; دست دوم (second-hand) in the list
+        l = en("used", ge("دست دوم", dj("use", "verb", "استفاده کردن|بکار بردن|مصرف کردن", "adjective", "دست دوم|استفاده‌شده")),
+                ge("gebraucht", dj("use", "adjective", "gebraucht|benutzt|gewöhnt")));
+        eq("استفاده شده", Polish.faKey(l.result(Lang.FA).text), "used → استفاده‌شده, not دست دوم");
+        boolean kept = false;
+        for (Lookup.Sense s : l.result(Lang.FA).senses) kept |= s.terms.contains("دست دوم");
+        ok(kept, "used: دست دوم kept in the list");
+        eq("use", l.baseForm, "used: base use");
+        // tired → خسته: a word of the verb's own (خسته کردن) stays
+        l = en("tired", ge("خسته", dj("tire", "verb", "خسته کردن|خسته شدن", "adjective", "خسته|خسته شده")),
+                ge("müde", dj("tire", "adjective", "müde")));
+        eq("خسته", l.result(Lang.FA).text, "tired → خسته stays");
+
+        // welche → which → که ("that"): کدام; jeder → everyone → همه: هر کس
+        l = de("welche", g("which", dj("welche", "pronoun", "which|that|what|who")), g("که", null));
+        eq("کدام", l.result(Lang.FA).text, "welche → کدام, not که");
+        l = de("jeder", g("everyone", dj("jeder", "adjective", "each|any", "pronoun", "each|any|every|everyone|everybody")), g("همه", null));
+        eq("هر کس", l.result(Lang.FA).text, "jeder → هر کس, not همه");
+
+        // a form in small letters read as a noun or an adjective's form: the verb's
+        l = de("heiße", g("hot", dj("heißen", "verb", "mean|be called|be named|bid|tell")), g("داغ", null));
+        eq("be called", l.result(Lang.EN).text, "heiße → be called, not hot");
+        eq("نامیده شدن", l.result(Lang.FA).text, "heiße → نامیده شدن, not داغ");
+        eq("heißen", l.baseForm, "heiße: base heißen");
+        l = de("beweise", g("proofs", dj("beweisen", "verb", "prove|demonstrate|establish|verify")), g("شواهد", null));
+        eq("prove", l.result(Lang.EN).text, "beweise → prove, not proofs");
+        eq("ثابت کردن", l.result(Lang.FA).text, "beweise → ثابت کردن, not شواهد");
+        l = de("sorge", g("worries", dj("sorgen", "verb", "care|worry|cause")), g("نگرانی", null));
+        eq("care", l.result(Lang.EN).text, "sorge → care, not worries (die Sorgen)");
+        ok(PersianVerbs.isVerbInfinitive(l.result(Lang.FA).text), "sorge: a Persian verb, not نگرانی (" + l.result(Lang.FA).text + ")");
+        l = de("tage", g("days", dj("tagen", "verb", "dawn|meet")), g("روز", null));
+        eq("meet", l.result(Lang.EN).text, "tage → meet, not days");
+        eq("جلسه داشتن", l.result(Lang.FA).text, "tage → جلسه داشتن, not روز");
+        // with a capital the noun stays; sorgt (er sorgt) → "worries" is the verb's own form
+        l = de("Tage", g("days", dj("Tag", "noun", "days")), g("روزها", null));
+        eq("days", l.result(Lang.EN).text, "Tage → days stays");
+        l = de("sorgt", g("worries", dj("sorgen", "verb", "care|worry|cause")), g("نگران است", null));
+        eq("worries", l.result(Lang.EN).text, "sorgt → worries stays");
     }
 
     static String page(String word, String... kindAndMeaning) {

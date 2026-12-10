@@ -34,7 +34,7 @@ final class Polish {
         String q = Text.clean(l.query);
         boolean word = !q.isEmpty() && q.split(" ").length <= 3;
         if (!word) return l;
-        Lookup read = baseForm(notTheNoun(l));
+        Lookup read = baseForm(notTheNoun(persianVerbForm(l)));
         boolean changed = read != l;
         l = read;
         // English and German first: the Persian is checked against the other translation as it will be shown
@@ -69,6 +69,7 @@ final class Polish {
             }
             Lookup.Result h = homograph(mid, r);
             if (h == r) h = persianInfinitive(mid, r);
+            if (h == r) h = participle(mid, r);
             if (h != r) {
                 changed = true;
                 out.add(h);
@@ -214,6 +215,62 @@ final class Polish {
     }
 
     /**
+     * A conjugated Persian verb typed (کنی "you do", دارم "I have"), which is no word of the dictionaries on its
+     * own (not بینی, the nose; not روی, on): its dictionary form is the infinitive (کردن، داشتن), not the present
+     * stem the service may name (دار, the gallows, whose noun groups are then the stem's, not the verb's). An
+     * English or German answer that only spells the Persian as a name (کنی → "Kenny") is the dictionary's word
+     * for the infinitive (do, tun), the one the service lists among its own meanings first.
+     */
+    private Lookup persianVerbForm(Lookup l) {
+        if (l.source != Lang.FA || enDict == null || deDict == null) return l;
+        String q = Text.clean(l.query);
+        if (q.isEmpty() || q.contains(" ") || PersianVerbs.isInfinitive(q)) return l;
+        String inf = PersianVerbs.infinitiveOf(q);
+        // a subjunctive without ب, as in compound verbs (کار کنی): کنی → کردن
+        if (inf == null) inf = PersianVerbs.infinitiveOfBare(q);
+        if (inf == null || same(inf, q)) return l;
+        if (!enDict.fromPersian(q).isEmpty() || !deDict.fromPersian(q).isEmpty()) return l;
+        String bf = Text.clean(l.baseForm == null ? "" : l.baseForm);
+        boolean stem = !bf.isEmpty() && !same(bf, inf) && !PersianVerbs.isVerbInfinitive(bf);
+        Lookup dict = Dict.persian(inf, enDict, deDict, l.time);
+        boolean changed = stem || bf.isEmpty();
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result r : l.results) {
+            Lookup.Result d0 = dict == null ? null : dict.result(r.lang);
+            // the dictionary's verbs only (داشتن: have, not the adjective "own")
+            List<Lookup.Sense> dv = new ArrayList<>();
+            if (d0 != null) for (Lookup.Sense s : d0.senses) if (MeaningSource.coarse(s.pos).equals("verb")) dv.add(s);
+            Lookup.Result d = d0 == null ? null : dv.isEmpty() ? d0 : new Lookup.Result(r.lang, dv.get(0).terms.get(0), dv);
+            List<Lookup.Sense> senses = r.senses;
+            boolean verbGroups = false;
+            for (Lookup.Sense s : r.senses) verbGroups |= MeaningSource.coarse(s.pos).equals("verb");
+            if (stem && d != null && !verbGroups) senses = d.senses;
+            String main = r.text;
+            if (d != null && nameLike(r)) {
+                main = null;
+                for (Lookup.Sense s : d.senses) for (String t : s.terms) if (main == null && listedText(r.senses, t)) main = t;
+                if (main == null) main = d.text;
+                if (senses.isEmpty()) senses = d.senses;
+            }
+            if (!main.equals(r.text) || senses != r.senses) {
+                changed = true;
+                rs.add(new Lookup.Result(r.lang, main, senses));
+            } else rs.add(r);
+        }
+        return changed ? new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, inf, l.sense) : l;
+    }
+
+    /** An English or German answer that is a name (Kenny): one word with a capital, which the word list lacks. */
+    private boolean nameLike(Lookup.Result r) {
+        String t = Text.clean(r.text);
+        if (t.length() < 2 || t.contains(" ") || !Character.isUpperCase(t.charAt(0)) || Text.hasPersian(t) || listedText(r.senses, t)) return false;
+        String low = t.toLowerCase(Locale.ROOT);
+        if (r.lang == Lang.EN) return en != null && !en.known(low);
+        if (r.lang == Lang.DE) return de != null && !de.known(t) && !de.known(low);
+        return false;
+    }
+
+    /**
      * The service's dictionary form when it is another form of the same irregular verb, or a word the form only
      * looks like (konnte → "könnte": können; does → "doe", a female deer: do): the verb's infinitive.
      */
@@ -341,6 +398,56 @@ final class Polish {
     }
 
     /**
+     * An English past or participle (used, base use) answered in Persian with an adjective of another meaning,
+     * none of whose words the verb's Persian has (دست دوم, "second-hand", for استفاده کردن): the participle of
+     * the verb the service lists too (استفاده‌شده), the adjective after it.
+     */
+    private Lookup.Result participle(Lookup l, Lookup.Result r) {
+        String q = Text.clean(l.query), bf = Text.clean(l.baseForm == null ? "" : l.baseForm), main = Text.clean(r.text);
+        if (l.source != Lang.EN || enDict == null || q.isEmpty() || q.contains(" ") || !Character.isLowerCase(q.charAt(0))
+                || bf.isEmpty() || bf.equalsIgnoreCase(q) || main.isEmpty()) return r;
+        String low = q.toLowerCase(Locale.ROOT), b = bf.toLowerCase(Locale.ROOT);
+        if (!b.equals(EnglishVerbs.knownLemma(low)) && !low.equals(b + "d") && !low.equals(b + "ed") && !b.equals(EnglishVerbs.lemma(low))) return r;
+        if (!low.endsWith("ed") && !low.endsWith("en") && !low.endsWith("t")) return r;
+        if (PersianVerbs.isVerbInfinitive(main) || persianInfinitive(main) != null || participle(main)) return r;
+        List<String> verbs = new ArrayList<>(verbs(enDict.own(bf, null)));
+        for (Lookup.Sense s : r.senses) if (MeaningSource.coarse(s.pos).equals("verb")) verbs.addAll(s.terms);
+        if (verbs.isEmpty()) return r;
+        List<String> mw = words(main);
+        java.util.Set<String> parts = new java.util.HashSet<>();
+        for (String v : verbs) {
+            List<String> vw = words(v);
+            for (String w : vw) if (mw.contains(w)) return r;              // tired → خسته (خسته کردن): its own
+            if (vw.size() >= 2) parts.add(String.join(" ", vw.subList(0, vw.size() - 1)));
+        }
+        for (Lookup.Sense s : r.senses)
+            for (String t : s.terms) {
+                List<String> tw = words(t);
+                if (tw.size() >= 2 && participle(t) && parts.contains(String.join(" ", tw.subList(0, tw.size() - 1)))) {
+                    List<Lookup.Sense> senses = new ArrayList<>();
+                    for (Lookup.Sense x : r.senses) {
+                        if (!x.terms.contains(t)) {
+                            senses.add(x);
+                            continue;
+                        }
+                        List<String> terms = new ArrayList<>();
+                        terms.add(t);
+                        for (String y : x.terms) if (!y.equals(t)) terms.add(y);
+                        senses.add(0, new Lookup.Sense(x.pos, terms));
+                    }
+                    return new Lookup.Result(r.lang, t, senses);
+                }
+            }
+        return r;
+    }
+
+    /** A Persian passive participle: its last word شده (استفاده‌شده، استفاده شده). */
+    private static boolean participle(String fa) {
+        List<String> w = words(fa);
+        return w.size() >= 2 && w.get(w.size() - 1).equals("شده");
+    }
+
+    /**
      * A German verb form in small letters the service gave no English word kinds for (darfst → "may", magst →
      * "like"): a form of a built-in verb, and not also a noun written with a capital.
      */
@@ -434,16 +541,23 @@ final class Polish {
     /**
      * A Persian noun or other word for a German verb form the English gave as a verb (funktioniert → "functions"
      * → توابع, mathematical functions; fährt → "drives" → درایوها; hoffe → "hope" → امید): not a form of a verb,
-     * not "… است" (passt → مناسب است) or a future, and the German word is no noun too (sorge: die Sorge).
+     * not "… است" (passt → مناسب است) or a future. A form in small letters that is a noun too (sorge: die Sorge)
+     * is the verb as well, once the English is the verb's (see {@link #englishVerbForm}).
      */
     private boolean notAVerb(Lookup l, String q, String main, String inf) {
-        if (inf != null || main.endsWith(" است") || main.startsWith("خواه") || nounToo(q)) return false;
+        if (inf != null || main.endsWith(" است") || main.startsWith("خواه")) return false;
         for (String w : faKey(main).split(" ")) if (PersianVerbs.infinitiveOf(w) != null) return false;
         Lookup.Result o = other(l);
         if (o == null) return false;
         if (o.senses.isEmpty()) return bareVerbForm(l, q);
         String t = Text.clean(o.text).toLowerCase(Locale.ROOT).replaceFirst("^to ", "");
-        if (t.isEmpty() || t.contains(" ")) return false;
+        if (t.isEmpty()) return false;
+        // a verb of several words (heiße → "be called"): one of the service's verbs as it is
+        if (t.contains(" ")) {
+            for (Lookup.Sense s : o.senses)
+                if (MeaningSource.coarse(s.pos).equals("verb") && listedText(java.util.Collections.singletonList(s), t)) return true;
+            return false;
+        }
         String lemma = EnglishVerbs.lemma(t);
         for (Lookup.Sense s : o.senses)
             if (MeaningSource.coarse(s.pos).equals("verb") && (listedText(java.util.Collections.singletonList(s), t)
@@ -637,8 +751,45 @@ final class Polish {
         // a past (saw) for a German present form (sage, ich sage): another word's (säge)
         boolean past = EnglishVerbs.knownLemma(w) != null && !w.endsWith("s") && !w.endsWith("ing") && !EnglishVerbs.isModal(w);
         boolean other = past && !listedText(r.senses, w) && !listedText(r.senses, lemma) && presentOnly(low, germanVerbBase(l, q));
-        if (!inflected && !other) return r;
+        if (inflected || other) return new Lookup.Result(r.lang, r.senses.get(0).terms.get(0), r.senses);
+        // a form in small letters the service read as the noun with a capital or an adjective's form (tage → "days",
+        // die Tage; beweise → "proofs"; sorge → "worries", die Sorgen; heiße → "hot", heiß), while its groups are
+        // the verb's: the verb (ich tage, beweise, sorge, heiße), the dictionary's first word the service lists
+        String base = germanVerbBase(l, q);
+        // not a word of its own spelled so (bitte → please, the particle; not ich bitte, ask)
+        if (base == null || low.equals(base) || !GermanVerbs.lemmas(low).equals(java.util.Collections.singletonList(base))
+                || deDict.exact(low) != null) return r;
+        // an English verb is the verb read (soll → should, würden → would), though not the one the groups list
+        boolean unlisted = !listedText(r.senses, w) && !listedText(r.senses, lemma) && !EnglishVerbs.isModal(w)
+                && EnglishVerbs.knownLemma(w) == null && !englishVerb(lemma);
+        // an English -s form for a German form that is no "er/sie/es" form: the noun's plural (worries)
+        boolean plural = !unlisted && !listedText(r.senses, w) && w.endsWith("s") && !w.equals(lemma) && nounToo(q) && !thirdPerson(low, base);
+        if (!(unlisted && (nounToo(q) || adjectiveForm(low)) || plural)) return r;
+        Dict.Entry e = deDict.exact(base);
+        List<Lookup.Sense> d = e == null ? null : e.targets.get(Lang.EN);
+        if (d != null) for (Lookup.Sense s : d) for (String t : s.terms) if (listedText(r.senses, t)) return new Lookup.Result(r.lang, t, r.senses);
         return new Lookup.Result(r.lang, r.senses.get(0).terms.get(0), r.senses);
+    }
+
+    /** A German word in small letters that is an adjective of the dictionary with an ending (heiße: heiß). */
+    private boolean adjectiveForm(String low) {
+        for (String end : new String[]{"en", "em", "er", "es", "e"}) {
+            if (!low.endsWith(end) || low.length() - end.length() < 2) continue;
+            Dict.Entry e = deDict.exact(low.substring(0, low.length() - end.length()));
+            List<Lookup.Sense> en = e == null ? null : e.targets.get(Lang.EN);
+            if (en != null && !en.isEmpty() && MeaningSource.coarse(en.get(0).pos).equals("adjective")) return true;
+        }
+        return false;
+    }
+
+    /** The form is the verb's present "er/sie/es" form (sorgt), which an English -s form translates. */
+    private static boolean thirdPerson(String low, String base) {
+        Conjugation c = GermanVerbs.conjugate(base);
+        if (c != null) for (Conjugation.Tense t : c.tenses) {
+            if (!t.name.equals("Present") || t.forms.length < 3) continue;
+            for (String x : Text.clean(t.forms[2]).toLowerCase(Locale.GERMAN).split(" ")) if (x.equals(low)) return true;
+        }
+        return false;
     }
 
     /** A German form that is only a present or an order of the verb (sage), no past or participle (sagte, gesagt). */
@@ -756,16 +907,7 @@ final class Polish {
             // does a word the service's own Persian list has (that list only lacks a kind, see persianSenses).
             if (fa != null && !fa.isEmpty() && poor(l, r, e) && !listed(r.senses, main) && !near(fa, main) && agrees(l, e)
                     && !throughOther(l, e, main)) {
-                String k = otherKind(l, e);
-                String best = null;
-                for (Lookup.Sense s : fa) {
-                    if (s.terms.isEmpty()) continue;
-                    if (best == null) best = s.terms.get(0);
-                    if (k != null && s.pos != null && s.pos.equalsIgnoreCase(k)) {
-                        best = s.terms.get(0);
-                        break;
-                    }
-                }
+                String best = dictWord(l, e, fa, main);
                 if (best != null) main = best;
             }
             // The Persian word is the dictionary's word of another kind than the other translation was given as
@@ -782,10 +924,18 @@ final class Polish {
             }
             // The Persian word is none of the service's own Persian words of the other translation's kind, which
             // is the dictionary's first kind too (miss → vermissen, a verb, but Persian خانم "Miss"; start → Start,
-            // a noun, but شروع کنید "start!"; bit → bisschen · بیت, a computer bit; already → bereits · در حال
+            // a noun, but شروع کنید "start!"; already → bereits · در حال
             // حاضر, "at present"): the dictionary's word of that kind the service lists, else the service's first
             String alt = k == null ? null : ofKind(fa, r.senses, main, k);
             if (alt != null) main = alt;
+            // An answer with word kinds whose first word its own list lacks, while the list has the dictionary's
+            // words and the other translation is a word of the dictionary entry itself: astray too (bit →
+            // bisschen, but Persian بیت, the computer bit, listing تکه · ذره): the dictionary's word as above (کمی)
+            else if (fa != null && !fa.isEmpty() && strayed(l, r, e, main) && !listed(r.senses, main) && !near(fa, main)
+                    && !throughOther(l, e, main)) {
+                String best = dictWord(l, e, fa, main);
+                if (best != null) main = best;
+            }
         }
         // a German noun the service gave a verb for, through English (Übung → exercise → ورزش کردن, "to do
         // sports"): the dictionary's first noun (تمرین)
@@ -922,11 +1072,98 @@ final class Polish {
      * too (Leiter → manager → مدیر): a meaning of the word, kept.
      */
     private boolean throughOther(Lookup l, Dict.Entry e, String main) {
+        Dict.Entry oe = otherEntry(l, e);
+        return oe != null && listed(oe.targets.get(Lang.FA), main) && shared(l, e, main) == null;
+    }
+
+    /**
+     * The dictionary's word for a Persian answer that went astray (see {@link #persian}): the word the other
+     * translation's own entry shares with the typed word's (welche → which → که, "that", while both entries have
+     * کدام; jeder → everyone → همه, both have هر کس), else the first of the kind the other translation was given
+     * as, else the dictionary's first word.
+     */
+    private String dictWord(Lookup l, Dict.Entry e, List<Lookup.Sense> fa, String main) {
+        String best = shared(l, e, main);
+        if (best != null) return best;
+        String k = otherKind(l, e);
+        for (Lookup.Sense s : fa) {
+            if (s.terms.isEmpty()) continue;
+            if (best == null) best = s.terms.get(0);
+            if (k != null && s.pos != null && s.pos.equalsIgnoreCase(k)) return s.terms.get(0);
+        }
+        return best;
+    }
+
+    /** The dictionary entry of the other translation's word, when the typed word's entry lists that word; or null. */
+    private Dict.Entry otherEntry(Lookup l, Dict.Entry e) {
         Lookup.Result o = other(l);
-        if (o == null || !listedText(e.targets.get(o.lang), o.text)) return false;
+        if (o == null || !listedText(e.targets.get(o.lang), o.text)) return null;
         Dict od = o.lang == Lang.EN ? enDict : o.lang == Lang.DE ? deDict : null;
-        Dict.Entry oe = od == null ? null : od.find(Text.clean(o.text));
-        return oe != null && listed(oe.targets.get(Lang.FA), main);
+        return od == null ? null : od.find(Text.clean(o.text));
+    }
+
+    /**
+     * The Persian word went through the other translation (welche → which → که), whose own entry also has one of
+     * the typed word's Persian words (کدام): that word, the meaning both share; else null.
+     */
+    private String shared(Lookup l, Dict.Entry e, String main) {
+        Dict.Entry oe = otherEntry(l, e);
+        List<Lookup.Sense> fa = e.targets.get(Lang.FA), ofa = oe == null ? null : oe.targets.get(Lang.FA);
+        if (fa == null || ofa == null || !listed(ofa, main)) return null;
+        for (Lookup.Sense s : fa) for (String t : s.terms) if (!same(t, main) && listed(ofa, t)) return t;
+        return null;
+    }
+
+    /**
+     * The service's Persian only spells the typed word in Persian letters (bit → بیت, the computer bit), a word
+     * its own list lacks, while the list has the dictionary's words and the other translation is a word of the
+     * dictionary entry itself (see {@link #persian}).
+     */
+    private static boolean strayed(Lookup l, Lookup.Result r, Dict.Entry e, String main) {
+        Lookup.Result o = other(l);
+        List<Lookup.Sense> fa = e.targets.get(Lang.FA);
+        if (o == null || r.senses.isEmpty() || fa == null || !listedText(e.targets.get(o.lang), o.text)
+                || !soundsLike(main, Text.clean(l.query))) return false;
+        for (Lookup.Sense s : fa) for (String t : s.terms) if (listed(r.senses, t)) return true;
+        return false;
+    }
+
+    /** Persian written as a Latin word sounds, compared by consonants (بیت · bit; کنی · Kenny), two at least. */
+    static boolean soundsLike(String fa, String latin) {
+        String a = faSkeleton(fa), b = latinSkeleton(latin);
+        return a.length() >= 2 && a.equals(b);
+    }
+
+    private static String faSkeleton(String fa) {
+        String t = faKey(fa);
+        if (t.isEmpty() || t.contains(" ")) return "";
+        String from = "بپتطثسصجچحهخدذزضظرژشغقفکگلمن", to = "bpttsssjqhhkdzzzzrjsgkfkglmn";
+        if (t.endsWith("ه")) t = t.substring(0, t.length() - 1);
+        StringBuilder b = new StringBuilder();
+        for (char c : t.toCharArray()) {
+            int i = from.indexOf(c);
+            if (i >= 0) b.append(to.charAt(i));
+            else if ("اویعءئ".indexOf(c) < 0) return "";
+        }
+        return collapse(b);
+    }
+
+    private static String latinSkeleton(String latin) {
+        String t = latin.toLowerCase(Locale.ROOT).replace('q', 'k').replace("ph", "f").replace("ck", "k").replace("sh", "s")
+                .replace("ch", "q").replace("th", "t").replace("kh", "k").replace("gh", "g").replace('x', 'k').replace('v', 'f');
+        StringBuilder b = new StringBuilder();
+        for (char c : t.toCharArray()) {
+            if ("aeiouyw".indexOf(c) >= 0) continue;
+            if (c < 'a' || c > 'z') return "";
+            b.append(c == 'c' ? 'k' : c);
+        }
+        return collapse(b);
+    }
+
+    private static String collapse(CharSequence s) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) if (i == 0 || s.charAt(i) != s.charAt(i - 1)) b.append(s.charAt(i));
+        return b.toString();
     }
 
     /**

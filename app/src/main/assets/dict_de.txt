@@ -533,7 +533,7 @@ erklären	en=verb:explain,declare	fa=verb:توضیح دادن,اعلام کرد�
 Wahl	en=noun:choice,selection,adoption,quality	fa=noun:انتخاب,انتخابات
 vertrauen	en=verb:trust	fa=verb:اعتماد کردن
 damals	en=adverb:then,at that time	fa=adverb:آن زمان,آن موقع
-tagen	en=verb:dawn,meet	fa=verb:جلسه داشتن
+tagen	en=verb:meet,dawn	fa=verb:جلسه داشتن
 leicht	en=adjective:light,easy,slightly	fa=adjective:سبک,آسان
 nachdem	en=conjunction:after,because	fa=conjunction:پس از اینکه,بعد از اینکه
 Gefühl	en=noun:feeling,emotion,affection	fa=noun:احساس,حس
@@ -565,7 +565,7 @@ Versuch	en=noun:try,attempt,experiment	fa=noun:سعی,کوشش
 Sex	en=noun:sex	fa=noun:سکس
 Wohnung	en=noun:apartment,flat,home	fa=noun:آپارتمان,خانه
 weh	en=adjective:woeful,woebegone,woesome,painful;interjection:alas,woe,alas and alack / alack and alas	fa=adjective:دردناک;interjection:آخ,وای
-heißen	en=verb:be called,be named,call,mean	fa=verb:نام داشتن,معنی دادن
+heißen	en=verb:be called,be named,call,mean	fa=verb:نامیده شدن,نام داشتن,معنی دادن
 Krankenhaus	en=noun:hospital,infirmary	fa=noun:بیمارستان
 Klasse	en=noun:class,excellence	fa=noun:کلاس,طبقه,رده
 klasse	en=adjective:great,awesome	fa=adjective:عالی,معرکه

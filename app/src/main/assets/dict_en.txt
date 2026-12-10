@@ -243,7 +243,7 @@ both	de=determiner:beide;conjunction:sowohl ... als auch	fa=determiner:هردو,
 once	de=adverb:einmal,früher;conjunction:als,sobald	fa=adverb:یک بار,زمانی
 ready	de=adjective:bereit;verb:vorbereiten,bereit machen,fertig machen	fa=adjective:آماده,تیار,رو به راه;verb:آماده کردن
 head	de=noun:Kopf,Haupt,Spitze,Magnetkopf	fa=noun:سر,کله,رئیس,رهبر
-used	de=adjective:gebraucht	fa=adjective:دست دوم,استفاده‌شده
+used	de=adjective:gebraucht	fa=adjective:استفاده‌شده,دست دوم
 idea	de=noun:Idee,Ahnung	fa=noun:ایده,فکر
 hold	de=verb:halten,gelten,austragen;noun:Frachtraum,Laderaum,Schiffsraum	fa=verb:نگه داشتن
 happy	de=adjective:glücklich,froh	fa=adjective:خوشحال,شاد

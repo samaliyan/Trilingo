@@ -371,6 +371,9 @@ final class Resolver {
             default: {
                 String u = Text.unifyPersian(w).replace("‌", "");
                 add(out, PersianVerbs.infinitiveOf(w), w);
+                // a subjunctive without ب, as in compound verbs (کار کنی): کنی → کردن; not a word of its own (بینی, nose)
+                if (out.isEmpty() && (enDict == null || enDict.fromPersian(w).isEmpty()) && (deDict == null || deDict.fromPersian(w).isEmpty()))
+                    add(out, PersianVerbs.infinitiveOfBare(w), w);
                 // only a real word (مرسی is not مرس + ی, بیمارستان not بیمارست + ان)
                 for (String end : new String[]{"های", "ها", "ان", "ی", "ای"})
                     if (u.endsWith(end) && u.length() - end.length() >= 2) {
