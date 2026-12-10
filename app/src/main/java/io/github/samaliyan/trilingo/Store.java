@@ -17,7 +17,8 @@ final class Store {
     private static final String FILE = "trilingo";
     private static final String K_THEME = "theme", K_SERVICE = "service", K_SAVE_HISTORY = "saveHistory";
     private static final String K_AUTO_UPD = "autoUpdate", K_LAST_UPD = "lastUpdateCheck";
-    private static final String K_SCALE = "textScale", K_WIDGET_THEME = "widgetTheme", K_WIDGET_OPENS = "widgetOpens", K_MEANING_FIRST = "meaningFirst";
+    private static final String K_SCALE = "textScale", K_WIDGET_THEME = "widgetTheme", K_WIDGET_OPENS = "widgetOpens", K_MEANING_FIRST = "meaningFirst",
+            K_FAMILY_OPEN = "familyOpen";
     private static final String K_VOICE = "voiceLang", K_REVIEW_RECENT = "reviewRecent", K_SHOWN = "shownLangs";
     static final float[] SCALES = Backup.TEXT_SCALES;
     private static volatile Notebook notebook;
@@ -220,6 +221,15 @@ final class Store {
     }
 
     /** Show the meaning in the word's own language first (translations behind a button). */
+    /** Whether the word family card of a result is open (it opens as the user last left it). */
+    boolean familyOpen() {
+        return p.getBoolean(K_FAMILY_OPEN, false);
+    }
+
+    void setFamilyOpen(boolean b) {
+        p.edit().putBoolean(K_FAMILY_OPEN, b).apply();
+    }
+
     boolean meaningFirst() {
         return p.getBoolean(K_MEANING_FIRST, false);
     }

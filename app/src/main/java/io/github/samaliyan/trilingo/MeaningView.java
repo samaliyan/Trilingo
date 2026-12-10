@@ -34,6 +34,9 @@ final class MeaningView {
 
         /** Looks up a word tapped in the meaning (a synonym, a family word). */
         void openWord(String word);
+
+        /** The meaning of {@code l} is shown (its related words can join the word family card). */
+        default void meaningShown(Lookup l, Meaning m) { }
     }
 
     /**
@@ -203,6 +206,7 @@ final class MeaningView {
         pictureBox.removeAllViews();
         meaningBox.removeAllViews();
         meaningBox.addView(meaningCard(l, m));
+        host.meaningShown(l, m);
     }
 
     /** The picture found ({@code p}: see MeaningSource.loadPicture), or the app's own drawing of a number, day … */

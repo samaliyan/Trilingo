@@ -111,6 +111,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     private Voice voice;
     private MeaningView meaningView;
+    /** The word family card of the result on screen, its family and the lookup it is of. */
+    private LinearLayout familyBox;
+    private WordFamily.Family family;
+    private String familyKey = "";
     private ImageButton micBtn;
     private static final int VOICE_REQUEST = 52;
     private Lang voiceLang;
@@ -153,6 +157,15 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
             @Override public void openWord(String word) {
                 MainActivity.this.openWord(word);
+            }
+
+            @Override public void meaningShown(Lookup l, Meaning m) {
+                // Wiktionary's words of the family join the card (after the dictionary's own)
+                if (familyBox == null || family == null || !l.key().equals(familyKey)) return;
+                WordFamily wf = wordFamily();
+                if (wf == null) return;
+                wf.merge(family, m.related, m.family);
+                renderFamily(familyBox, family);
             }
         }, voice);
         // Builds the irregular-verb index once, off the screen thread, so the first result shows without delay.
@@ -999,6 +1012,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             LinearLayout hidden = column();
             hidden.setVisibility(View.GONE);
             for (Lookup.Result r : l.shownIn(store.shownTranslations())) hidden.addView(card(l, r));
+            View fam = familyCard(l);
             TextView reveal = ui.pill(getString(R.string.show_translation), true);
             reveal.setOnClickListener(v -> {
                 reveal.setVisibility(View.GONE);
@@ -1009,10 +1023,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             rp.bottomMargin = ui.dp(12);
             second.addView(reveal, rp);
             second.addView(hidden);
+            second.addView(fam);
             if (actions != null) second.addView(actions);
         } else {
             // translation, its tools (examples, conjugation …), then the picture and the meaning
             for (Lookup.Result r : l.shownIn(store.shownTranslations())) first.addView(card(l, r));
+            first.addView(familyCard(l));
             if (actions != null) first.addView(actions);
             if (meaning) second.addView(picture);
             if (meaning) second.addView(meaningBox);
@@ -1166,6 +1182,161 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         hs.setHorizontalScrollBarEnabled(false);
         hs.addView(row);
         return hs;
+    }
+
+    // ------------------------------------------------------------------ word family
+
+    private static WordFamily wordFamily() {
+        Dict en = Lexicon.dict(Lang.EN), de = Lexicon.dict(Lang.DE);
+        return en == null || de == null ? null
+                : new WordFamily(en, de, Lexicon.nouns(), Lexicon.words(Lang.EN), Lexicon.words(Lang.DE));
+    }
+
+    /**
+     * The word's family across word kinds (Freund → Freundschaft, freundlich), below the translations: one line
+     * with the words, opened (as the user last left it) to a row per word with its kind and meaning; tap a word to
+     * translate it. Not shown when the word has no family (or is no single English or German word).
+     */
+    private View familyCard(Lookup l) {
+        LinearLayout box = column();
+        familyBox = box;
+        familyKey = l.key();
+        family = null;
+        WordFamily wf = wordFamily();
+        if (wf != null && MeaningView.applies(l) && l.source != Lang.FA && !l.results.isEmpty()
+                && !Resolver.NUMBER.equals(l.service)) {
+            String q = Text.clean(l.query);
+            List<String> words = new ArrayList<>();
+            words.add(q);
+            if (!l.baseForm.isEmpty()) words.add(l.baseForm);
+            Resolver r = Lexicon.resolver();
+            if (r != null) words.addAll(r.bases(q, l.source));
+            family = wf.of(l.source, words.toArray(new String[0]));
+        }
+        renderFamily(box, family);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = ui.dp(12);
+        box.setLayoutParams(lp);
+        return box;
+    }
+
+    private void renderFamily(LinearLayout box, WordFamily.Family f) {
+        box.removeAllViews();
+        if (f == null || f.isEmpty()) {
+            box.setVisibility(View.GONE);
+            return;
+        }
+        box.setVisibility(View.VISIBLE);
+        box.setBackground(ui.round(ui.surface, 18));
+        boolean open = store.familyOpen();
+        String list = f.words();
+
+        // the header: "Word family  Freundschaft, freundlich  ›" — tap to open or close
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        head.setMinimumHeight(ui.dp(52));
+        head.setPadding(ui.dp(16), ui.dp(4), ui.dp(12), ui.dp(4));
+        head.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
+        TextView title = ui.line(14, ui.accent, Ui.MEDIUM);
+        title.setText(R.string.word_family);
+        head.addView(title);
+        TextView words = ui.line(15, ui.text, Ui.REGULAR);
+        words.setText(open ? "" : list);
+        words.setPadding(ui.dp(12), 0, ui.dp(8), 0);
+        head.addView(words, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        ImageView chev = new ImageView(this);
+        chev.setImageDrawable(Icons.of(Icons.Kind.CHEVRON, ui.sub));
+        chev.setRotation(open ? 90 : 0);
+        chev.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        head.addView(chev, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
+        head.setClickable(true);
+        head.setFocusable(true);
+        head.setContentDescription(getString(open ? R.string.family_open_desc : R.string.family_closed_desc, list));
+        head.setOnClickListener(v -> {
+            boolean now = !store.familyOpen();
+            store.setFamilyOpen(now);
+            renderFamily(box, f);
+            if (now && box.getChildCount() > 1) Feel.appear(box.getChildAt(1));
+        });
+        box.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (!open) return;
+
+        LinearLayout rows = column();
+        rows.setPadding(0, 0, 0, ui.dp(8));
+        // the word itself first, with its kind: where the others stand next to it
+        rows.addView(familyRow(f.kind, f.kind, "", f.word, getString(R.string.family_this_word), "", null));
+        for (java.util.Map.Entry<String, List<WordFamily.Member>> e : f.byKind.entrySet()) {
+            boolean firstOfKind = true;
+            for (WordFamily.Member m : e.getValue()) {
+                rows.addView(familyRow(firstOfKind ? m.kind : "", m.kind, m.article, m.word, m.fa, m.en, () -> openWord(m.word, f.lang)));
+                firstOfKind = false;
+            }
+        }
+        if (f.adverbNote) {
+            TextView note = ui.text(13, ui.sub, Ui.REGULAR);
+            note.setText(f.adverbEn.isEmpty() ? getString(R.string.family_adverb_plain, f.word)
+                    : getString(R.string.family_adverb, f.word, f.adverbEn));
+            note.setLineSpacing(0, 1.2f);
+            note.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), ui.dp(4));
+            rows.addView(note);
+        }
+        box.addView(rows);
+    }
+
+    /**
+     * One word of the family: its kind ({@code label}, shown on the first word of a kind), (article and) word, and
+     * its Persian and English meaning. {@code open} null: the looked-up word itself, not tappable.
+     */
+    private View familyRow(String label, String kind, String article, String word, String fa, String en, Runnable open) {
+        boolean self = open == null;
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(ui.dp(48));
+        row.setPadding(ui.dp(16), ui.dp(4), ui.dp(16), ui.dp(4));
+        TextView k = ui.line(12, ui.sub, Ui.MEDIUM);
+        k.setText(label);
+        row.addView(k, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.27f));
+
+        LinearLayout w = new LinearLayout(this);
+        w.setGravity(Gravity.CENTER_VERTICAL);
+        if (!article.isEmpty()) {
+            TextView a = ui.text(12, ui.sub, Ui.REGULAR);
+            a.setSingleLine(true);
+            a.setText(article);
+            a.setPadding(0, 0, ui.dp(4), 0);
+            w.addView(a);
+        }
+        TextView t = ui.line(16, self ? ui.accent : ui.text, Ui.MEDIUM);
+        t.setText(word);
+        w.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.38f);
+        wp.rightMargin = ui.dp(8);
+        row.addView(w, wp);
+
+        LinearLayout m = column();
+        TextView faView = ui.line(self ? 13 : 15, self ? ui.sub : ui.text, Ui.REGULAR);
+        faView.setText(fa);
+        Ui.bidi(faView);
+        m.addView(faView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        if (!en.isEmpty()) {
+            TextView enView = ui.line(12, ui.sub, Ui.REGULAR);
+            enView.setText(en);
+            Ui.bidi(enView);
+            LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            ep.topMargin = ui.dp(2);
+            m.addView(enView, ep);
+        }
+        row.addView(m, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.35f));
+        if (!self) {
+            row.setBackground(ui.ripple(ui.round(ui.surface, 12), 12));
+            row.setClickable(true);
+            row.setFocusable(true);
+            String meaning = fa.isEmpty() ? en : en.isEmpty() ? fa : fa + ", " + en;
+            row.setContentDescription(meaning.isEmpty() ? getString(R.string.suggestion_desc, word)
+                    : getString(R.string.family_member_desc, kind, (article + " " + word).trim(), meaning));
+            row.setOnClickListener(v -> open.run());
+        }
+        return row;
     }
 
     /** "You said: … · or: a, b" — tap another spelling the recognizer heard. */

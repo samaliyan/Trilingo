@@ -350,6 +350,32 @@ expect "a sentence with Tisch" "(?i).*\\btisch.*[.!?]$"
 expect_not "No examples found"
 back
 
+# 3j2. Word family: one closed line below the translations ("Word family  Freundschaft, freundlich ›"); tapped, a
+# row per word with its kind and Persian meaning; a word tapped is translated; the card stays open for the next word
+open_app
+type_text "Freund"
+wait_for "ENGLISH" "" 20
+back        # keyboard
+scroll_to "closed word family" "^Word family: .*freundlich.*Collapsed"
+expect "the family's words" "^Freundschaft, .*freundlich"
+expect_not "no rows while closed" "^freundlich$"
+shot 03j2_family_closed 0.5
+tap "closed word family" "^Word family: .*Collapsed"
+scroll_to "freundlich row" "^freundlich$"
+expect "open word family" "^Word family: .*Expanded"
+expect "freundlich's Persian meaning" "^مهربان$"
+expect "the word itself" "^this word$"
+shot 03j3_family_open 0.5
+tap "freundlich row" "^freundlich$"
+wait_for "freundlich translated" "^From German" 20
+expect "the word looked up" "^freundlich$"
+scroll_to "still open for the next word" "^Word family: .*Expanded"
+expect "Freund in freundlich's family" "^Freund$"
+shot 03j4_family_next_word 0.5
+tap "open word family" "^Word family: .*Expanded"        # closed again: the default for the steps below
+expect "closed again" "^Word family: .*Collapsed"
+scroll_top
+
 # 3k. Grammar: the Grammar button of a word (fernsehen → separable verbs), the lesson, the Grammar screen and its search
 open_app
 type_text "fernsehen"

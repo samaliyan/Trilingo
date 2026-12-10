@@ -96,6 +96,22 @@ final class Dict {
         return out;
     }
 
+    /**
+     * Words with {@code term} among their meanings in {@code target} of the word kind {@code pos} (German schnell,
+     * adverb → quickly, fast), most common first; at most {@code max}.
+     */
+    List<String> withMeaning(Lang target, String term, String pos, int max) {
+        List<String> out = new ArrayList<>();
+        for (Entry e : entries) {
+            List<Lookup.Sense> ss = e.targets.get(target);
+            if (ss == null) continue;
+            for (Lookup.Sense s : ss)
+                if (s.pos.equals(pos) && s.terms.contains(term) && !out.contains(e.word)) out.add(e.word);
+            if (out.size() >= max) break;
+        }
+        return out;
+    }
+
     Entry find(String word) {
         String w = Text.clean(word);
         if (lang == Lang.EN && w.toLowerCase(Locale.ROOT).startsWith("to ")) w = w.substring(3);

@@ -487,6 +487,12 @@
     <string name="word_kind_desc">Word kind: %1$s</string>
     <string name="word_kind_show_desc">%1$s: show the meaning %2$s</string>
     <string name="related_words">Related words</string>
+    <string name="family_closed_desc">Word family: %1$s. Collapsed, tap to show the meanings</string>
+    <string name="family_open_desc">Word family: %1$s. Expanded, tap to hide</string>
+    <string name="family_this_word">this word</string>
+    <string name="family_adverb">As an adverb it is the same word: %1$s = %2$s</string>
+    <string name="family_adverb_plain">As an adverb it is the same word (%1$s)</string>
+    <string name="family_member_desc">%1$s %2$s: %3$s. Translate it</string>
     <string name="scan_copy">Copy</string>
     <string name="read_aloud">Read aloud</string>
     <string name="scan_saved">Saved “%1$s”</string>
