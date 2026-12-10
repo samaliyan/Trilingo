@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.40 — 2026-12-10
+
+- **Word family**: under a translation, a card shows the word's relatives with their kind and meaning, e.g. Freund → Freundschaft (دوستی), freundlich (مهربان); fahren → Fahrt, Fahrer; decide → decision; strong → strength, strongly. Tap a row to look that word up.
+- The card is closed by default and shows the relatives in one line; open or closed is remembered.
+- For a German adjective it notes that the same word is also the adverb (glücklich → happily, schnell → quickly).
+- Only real dictionary words are shown: look-alikes such as Reis for reisen or Wein for weinen are left out.
+- **Dictionary**: Freundlichkeit → مهربانی, Verständnis → درک، فهم, Kenntnis → دانش, Traurigkeit → غم, Trauer → سوگ, and other corrections.
+
 ## 1.39 — 2026-12-10
 
 - **Persian verb forms typed in Persian**: کنی → do / machen (not the name "Kenny"); دارم, داری → داشتن (not دار).
