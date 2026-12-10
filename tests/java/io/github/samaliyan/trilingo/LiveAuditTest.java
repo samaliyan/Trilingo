@@ -366,6 +366,16 @@ public class LiveAuditTest {
         eq("برف می بارد", l.result(Lang.FA).text, "schneit: a fitting verb form stays");
         l = de("regnen", g("rain", dj("regnen", "verb", "rain")), g("باران", null));
         eq("باران باریدن", l.result(Lang.FA).text, "regnen → باران باریدن, not باران");
+        // the same for any verb the built-in dictionary lacks: the English dictionary's Persian verb (smell → بوییدن)
+        l = de("riechen", g("smell", dj("riechen", "verb", "smell|stink")), g("بو", null));
+        eq("بوییدن", l.result(Lang.FA).text, "riechen → بوییدن, not بو (the noun)");
+        eq("verb", kinds(l.result(Lang.FA)).get(0), "riechen: listed as a verb");
+        // the service's own Persian verb first when it lists one
+        l = de("riechen", g("smell", dj("riechen", "verb", "smell")), g("بو", dj("riechen", "verb", "بو کردن|بوییدن", "noun", "بو")));
+        eq("بو کردن", l.result(Lang.FA).text, "riechen → the service's verb بو کردن");
+        // a Persian verb stays (warnen → هشدار دادن); a noun typed with a small letter that is a noun too stays
+        l = de("warnen", g("warn", dj("warnen", "verb", "warn")), g("هشدار دادن", null));
+        eq("هشدار دادن", l.result(Lang.FA).text, "warnen: a Persian verb stays");
         l = de("nennt", g("calls", dj("nennen", "verb", "call|name|mention")), g("تماس می گیرد", null));
         eq("می‌نامد", l.result(Lang.FA).text, "nennt → می‌نامد, not تماس می گیرد (phones)");
         l = de("funktioniert", g("functions", dj("funktionieren", "verb", "function|work|operate")), g("توابع", null));

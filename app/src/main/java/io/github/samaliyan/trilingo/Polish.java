@@ -342,7 +342,7 @@ final class Polish {
         Dict.Entry e;
         if (l.source == Lang.DE && deDict != null) {
             String base = germanVerbBase(l, q);
-            if (base == null) return r;
+            if (base == null) return verbOfEnglish(l, r, q, main, inf);
             e = deDict.exact(base);
             List<String> v = verbs(e);
             if (!v.isEmpty() && !listed(e.targets.get(Lang.FA), main) && !ownWord(l, r, main)) {
@@ -350,6 +350,10 @@ final class Polish {
                 if (of != null) inf = of;                  // طول می کشد: طول کشیدن (not کشتن), the verb's own
                 else if (otherVerb(main, inf, v) && englishAgrees(l) || notAVerb(l, q, main, inf))
                     return verbOfDictionary(l, r, main, inf, v);
+            }
+            if (v.isEmpty()) {
+                Lookup.Result x = verbOfEnglish(l, r, q, main, inf);
+                if (x != r) return x;
             }
             if (inf == null) return r;
         } else if (l.source == Lang.EN && enDict != null) {
@@ -439,6 +443,50 @@ final class Polish {
                 }
             }
         return r;
+    }
+
+    /**
+     * A German verb the built-in dictionary lacks, given as a verb in English but answered in Persian with no verb
+     * at all (schneien → "snow" · برف, the noun): the service's own Persian verb if it lists one, else the
+     * Persian verb the English dictionary has for the English verb (snow → برف آمدن); the noun after it.
+     */
+    private Lookup.Result verbOfEnglish(Lookup l, Lookup.Result r, String q, String main, String inf) {
+        if (inf != null || main.endsWith(" است") || main.startsWith("خواه")) return r;
+        String low = q.toLowerCase(Locale.GERMAN);
+        if (!low.endsWith("n") && GermanVerbs.knownLemma(low) == null) return r;
+        // a noun too (essen: das Essen), more common than the verb: the noun may be meant
+        // (the word list has no capitals, so das Essen and essen share one rank: the noun's Persian must not be
+        // the service's answer for the verb, as برف is not a verb's: then the verb is meant; else it stays)
+        if (nounToo(q) && GermanVerbs.knownLemma(low) == null && !GermanVerbs.isInfinitive(low)
+                && !moreCommon(low, nouns.exact(Compounds.capital(Text.clean(q))).noun)) return r;
+        for (String w : faKey(main).split(" ")) if (PersianVerbs.infinitiveOf(w) != null) return r;
+        for (Lookup.Sense s : r.senses) if (MeaningSource.coarse(s.pos).equals("verb") && listed(java.util.Collections.singletonList(s), main)) return r;
+        String verb = null;
+        for (Lookup.Sense s : r.senses)
+            if (verb == null && MeaningSource.coarse(s.pos).equals("verb") && !s.terms.isEmpty()) verb = s.terms.get(0);
+        List<String> more = new ArrayList<>();
+        if (verb == null && enDict != null) {
+            Lookup.Result o = other(l);
+            String t = o == null ? "" : Text.clean(o.text).toLowerCase(Locale.ROOT).replaceFirst("^to ", "");
+            if (t.isEmpty() || t.contains(" ")) return r;
+            List<String> v = verbs(enDict.own(EnglishVerbs.lemma(t), null));
+            if (v.isEmpty()) return r;
+            verb = v.get(0);
+            more.addAll(v);
+        }
+        if (verb == null) return r;
+        List<String> terms = new ArrayList<>();
+        terms.add(verb);
+        for (String t : more) if (!listed(java.util.Collections.singletonList(new Lookup.Sense("verb", terms)), t) && terms.size() < Services.MAX_TERMS) terms.add(t);
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(new Lookup.Sense(verbKind(other(l)), terms));
+        boolean nounListed = false;
+        for (Lookup.Sense s : r.senses) {
+            nounListed |= listed(java.util.Collections.singletonList(s), main);
+            if (!MeaningSource.coarse(s.pos).equals("verb") && senses.size() < Services.MAX_SENSES) senses.add(s);
+        }
+        if (!nounListed && senses.size() < Services.MAX_SENSES) senses.add(new Lookup.Sense("noun", java.util.Collections.singletonList(main)));
+        return new Lookup.Result(r.lang, verb, senses);
     }
 
     /** A Persian passive participle: its last word شده (استفاده‌شده، استفاده شده). */
