@@ -522,7 +522,7 @@ wert	en=adjective:worth,valued,dear	fa=adjective:ارزشمند,باارزش,ع�
 Arzt	en=noun:doctor	fa=noun:پزشک
 froh	en=adjective:happy,merry,glad	fa=adjective:خوشحال,شاد
 Straße	en=noun:street,road	fa=noun:خیابان
-Rufen	en=noun:calling	fa=noun:صدا زدن
+Rufen	en=noun:calling	fa=noun:صدا زدن,فریاد
 rufen	en=verb:call,summon,shout	fa=verb:صدا زدن,فریاد زدن,خبر کردن
 heiraten	en=verb:marry,wed,get married	fa=verb:ازدواج کردن
 super	en=adjective:great,super;adverb:really,super	fa=adjective:عالی,محشر;adverb:خیلی
@@ -783,7 +783,7 @@ Rücken	en=noun:back,spine	fa=noun:پشت,کمر
 rücken	en=verb:move,push,draw	fa=verb:جابه‌جا کردن,جلو رفتن
 schrecklich	en=adjective:terrible,horrible	fa=adjective:وحشتناک
 verliebt	en=adjective:fond,in love,enamoured	fa=adjective:عاشق
-Öffnen	en=noun:opening	fa=noun:باز کردن
+Öffnen	en=noun:opening	fa=noun:بازکردن,گشایش
 öffnen	en=verb:open	fa=verb:باز کردن
 Boot	en=noun:boat	fa=noun:قایق
 seltsam	en=adjective:weird,strange,bizarre	fa=adjective:عجیب,غریب
@@ -826,7 +826,7 @@ Professor	en=noun:professor	fa=noun:استاد,پروفسور
 Gericht	en=noun:court,dish	fa=noun:دادگاه,غذا
 Nase	en=noun:nose	fa=noun:بینی
 ewig	en=adjective:eternal	fa=adjective:ابدی,جاودان,ماندگار
-Singen	en=noun:singing,chanting	fa=noun:آواز خواندن
+Singen	en=noun:singing,chanting	fa=noun:آوازخوانی,خواندن
 singen	en=verb:sing	fa=verb:آواز خواندن
 Bank	en=noun:bank,bench	fa=noun:بانک,نیمکت
 beschäftigt	en=adjective:busy	fa=adjective:مشغول,سرگرم,شلوغ
@@ -1725,7 +1725,7 @@ Künstler	en=noun:artist	fa=noun:هنرمند
 wachsen	en=verb:grow,increase	fa=verb:رشد کردن,بزرگ شدن,افزایش یافتن
 verurteilt	en=adjective:sentenced,condemned	fa=adjective:محکوم
 Urteil	en=noun:verdict,judgement,court decision	fa=noun:حکم,قضاوت,داوری
-Verlust	en=noun:loss	fa=noun:از دست دادن,ضرر,فقدان
+Verlust	en=noun:loss	fa=noun:ضرر,فقدان,از دست دادن
 Schulter	en=noun:shoulder	fa=noun:شانه,کتف
 Normale	en=noun:normal	fa=noun:حالت عادی
 anbieten	en=verb:offer	fa=verb:پیشنهاد کردن,عرضه کردن
@@ -3507,7 +3507,7 @@ reinigen	en=verb:clean,purify	fa=verb:تمیز کردن,پاک کردن,تصفی
 quälen	en=verb:torment,torture	fa=verb:عذاب دادن,شکنجه دادن,اذیت کردن
 Berufung	en=noun:calling,vocation,reference,appeal	fa=noun:پیشه
 Knöchel	en=noun:ankle,knuckle	fa=noun:قوزک پا,مفصل
-Zeitplan	en=noun:schedule,time plan	fa=noun:زمانبندی کردن
+Zeitplan	en=noun:schedule,time plan	fa=noun:برنامهٔ زمانی,زمان‌بندی
 zerbrochen	en=adjective:broken,cracked	fa=adjective:دست و پا شکسته
 Weichei	en=noun:sissy,wimp,milksop	fa=noun:خواهر
 Versuchung	en=noun:temptation	fa=noun:وسوسه
@@ -3763,7 +3763,7 @@ ausreichend	en=adjective:enough,sufficient	fa=adjective:بس,کافی,بسنده
 anderthalb	en=number:one and a half	fa=number:یک و نیم
 Erlösung	en=noun:relief,deliverance,salvation	fa=noun:خلاصی
 Käfer	en=noun:beetle	fa=noun:سوسک,تخماق
-Küsschen	en=noun:peck	fa=noun:نوک زدن
+Küsschen	en=noun:peck	fa=noun:بوسه,ماچ کوچک
 auslöschen	en=verb:extinguish,erase,wipe out	fa=verb:خاموش کردن,محو کردن,نابود کردن
 Limonade	en=noun:soda,lemonade,soda pop	fa=noun:لیموناد
 Schlachtfeld	en=noun:battlefield,battleground,battle field	fa=noun:رزمگاه,کارزار
@@ -4175,7 +4175,7 @@ erlangen	en=verb:gain,obtain,achieve	fa=verb:به دست آوردن,کسب کر�
 Weltall	en=noun:universe	fa=noun:جهان,عالم,کائنات
 vertuschen	en=verb:cover up	fa=verb:لاپوشانی کردن,سرپوش گذاشتن
 Ballon	en=noun:balloon,carboy	fa=noun:بادکنک
-verflixt	en=adjective:damn	fa=adjective:لعنت کردن,نفرین کردن
+verflixt	en=adjective:damn	fa=adjective:لعنتی,نفرین‌شده
 Rudel	en=noun:pack	fa=noun:بار
 Horizont	en=noun:horizon	fa=noun:افق
 zusätzlich	en=adjective:additional,supplemental,supplementary	fa=adjective:اضافی
@@ -4598,7 +4598,7 @@ weigern	en=verb:refuse	fa=verb:امتناع کردن,سر باز زدن
 Beifall	en=noun:applause,clapping	fa=noun:تحسین,کف
 Resultat	en=noun:result,outcome,corollary	fa=noun:نتیجه,حاصل,ثمر
 aufziehen	en=verb:raise,wind up,tease	fa=verb:بزرگ کردن,کوک کردن,دست انداختن
-Vorschuss	en=noun:advance	fa=noun:پیش رفتن,پیشرفت کردن
+Vorschuss	en=noun:advance	fa=noun:پیش‌پرداخت,مساعده
 Beschützer	en=noun:guardian	fa=noun:ولی,قیم,حافظ
 wahrlich	en=adverb:verily	fa=adverb:هرآینه
 Betrag	en=noun:figure,amount,extent,absolute value	fa=noun:قامت,چهره,پیکر,مقدار
@@ -5111,7 +5111,7 @@ Kick	en=noun:kick,thrill	fa=noun:لگد,شوت
 Haupt	en=noun:head	fa=noun:سر,کله,سرکرده
 Klebeband	en=noun:tape	fa=noun:کاست
 Ehering	en=noun:wedding band,wedding ring	fa=noun:حلقه ازدواج
-Aufsehen	en=noun:stir,sensation,furor	fa=noun:به هم زدن,احساس,حس
+Aufsehen	en=noun:stir,sensation,furor	fa=noun:سروصدا,جنجال,توجه
 Heu	en=noun:hay	fa=noun:کاه
 Schwarm	en=noun:school,flock,swarm	fa=noun:شیدا
 Eule	en=noun:owl,night owl	fa=noun:بوم,جغد,بوف
@@ -6102,7 +6102,7 @@ Trümmer	en=noun:ruins	fa=noun:ویرانه
 Blutprobe	en=noun:blood sample,blood test	fa=noun:آزمایش خون
 Fingerabdruck	en=noun:fingerprint,fingermark,dactylogram	fa=noun:اثر انگشت
 spionieren	en=verb:spy	fa=verb:جاسوسی کردن
-Reservat	en=noun:reserve	fa=noun:رزرو کردن
+Reservat	en=noun:reserve	fa=noun:منطقهٔ حفاظت‌شده,قرقگاه
 einreden	en=verb:talk into,persuade	fa=verb:به خورد کسی دادن,قبولاندن
 Laterne	en=noun:lantern,bald face	fa=noun:فانوس
 Schreiber	en=noun:writer,writing implement,recorder	fa=noun:نویسنده,مؤلف

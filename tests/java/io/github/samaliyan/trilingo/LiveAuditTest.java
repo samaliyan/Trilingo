@@ -376,6 +376,12 @@ public class LiveAuditTest {
         // a Persian verb stays (warnen → هشدار دادن); a noun typed with a small letter that is a noun too stays
         l = de("warnen", g("warn", dj("warnen", "verb", "warn")), g("هشدار دادن", null));
         eq("هشدار دادن", l.result(Lang.FA).text, "warnen: a Persian verb stays");
+        // English: a verb answered in Persian with the noun (sneeze → "niesen" · عطسه): the verb
+        l = en("sneeze", ge("عطسه", null), ge("niesen", dj("niesen", "verb", "sneeze")));
+        eq("عطسه کردن", l.result(Lang.FA).text, "sneeze → عطسه کردن, not عطسه");
+        // a word whose dictionary meaning is a noun first keeps the noun (snow → "Schnee" · برف)
+        l = en("snow", ge("برف", null), ge("Schnee", dj("Schnee", "noun", "snow")));
+        eq("برف", l.result(Lang.FA).text, "snow → برف stays");
         l = de("nennt", g("calls", dj("nennen", "verb", "call|name|mention")), g("تماس می گیرد", null));
         eq("می‌نامد", l.result(Lang.FA).text, "nennt → می‌نامد, not تماس می گیرد (phones)");
         l = de("funktioniert", g("functions", dj("funktionieren", "verb", "function|work|operate")), g("توابع", null));

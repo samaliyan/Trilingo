@@ -153,3 +153,55 @@ de	Traurigkeit	fa	noun:رسانه,اندوه,رخت	noun:غم,اندوه,نار�
 de	Trauer	fa	noun:هم,غم,رسانه,اندوه	noun:سوگ,عزا,غم,اندوه	هم/رسانه are wrong (هم for غم)
 de	regnen	fa	verb:باریدن	verb:باران باریدن,باریدن	the verb is about rain: باریدن alone does not say what falls
 en	snow	de	noun:Schneefall,schneeweiß,Schnee,Schnau;verb:schneien	noun:Schnee,Schneefall;verb:schneien	Schnee first; schneeweiß is an adjective, Schnau a ship
+de	Rufen	fa	noun:صدا زدن	noun:صدا زدن,فریاد	the verbal noun; kept, with a noun
+de	Öffnen	fa	noun:باز کردن	noun:بازکردن,گشایش	the verbal noun written as one word
+de	Singen	fa	noun:آواز خواندن	noun:آوازخوانی,خواندن	the noun, not the verb
+de	Verlust	fa	noun:از دست دادن,ضرر,فقدان	noun:ضرر,فقدان,از دست دادن	ضرر first: a noun
+de	Zeitplan	fa	noun:زمانبندی کردن	noun:برنامهٔ زمانی,زمان‌بندی	the noun was a verb
+de	Küsschen	fa	noun:نوک زدن	noun:بوسه,ماچ کوچک	a small kiss, not نوک زدن (to peck)
+de	verflixt	fa	adjective:لعنت کردن,نفرین کردن	adjective:لعنتی,نفرین‌شده	the adjective was a verb
+de	Vorschuss	fa	noun:پیش رفتن,پیشرفت کردن	noun:پیش‌پرداخت,مساعده	an advance payment, not پیش رفتن
+de	Aufsehen	fa	noun:به هم زدن,احساس,حس	noun:سروصدا,جنجال,توجه	the noun was a verb
+de	Reservat	fa	noun:رزرو کردن	noun:منطقهٔ حفاظت‌شده,قرقگاه	a reserve, not رزرو کردن
+en	won	fa	verb:برنده شد,برد	verb:برنده شد,برد,بردن	the past of win; the infinitive after the forms
+en	worth	fa	adjective:ارزش داشتن,ارزشمند;noun:ارزش,قدر,نفاست	adjective:ارزشمند,به ارزش;noun:ارزش,قدر	ارزش داشتن is a verb, not an adjective
+en	hanging	fa	adjective:آویزان;noun:اعدام کردن,دار زدن	adjective:آویزان;noun:اعدام,دار زدن	the noun is اعدام, not the verb اعدام کردن
+en	target	fa	noun:هدف,آماج,سیبل,درقه;verb:هدف	noun:هدف,آماج,سیبل;verb:هدف گرفتن,نشانه گرفتن	the verb was the noun هدف
+en	base	fa	noun:پایگاه,پایه,ته;verb:بنیانگذاری,پایهگذاری,پیریزی;adjective:پست,هرزه	noun:پایگاه,پایه,ته;verb:بنا کردن,پایه گذاشتن;adjective:پست,هرزه	the verb was a noun
+en	bread	fa	noun:نان,نون;verb:نانوایی	noun:نان,نون;verb:سوخاری کردن,آرد زدن	the verb (panieren) was نانوایی, bakery
+en	dawn	fa	verb:سپیدهدم,پگاه;noun:سپیده,پرگاس	verb:سپیده زدن,روشن شدن;noun:سپیده‌دم,سپیده,پگاه	the verb was the noun سپیده‌دم
+en	value	fa	noun:ارزش,بها,مقدار;verb:ارزشگذاری,ارج نهادن	noun:ارزش,بها,مقدار;verb:ارزش قائل شدن,ارج نهادن,ارزش‌گذاری کردن	the verb was a noun
+en	flesh	fa	noun:گوشت;verb:پرواربندی	noun:گوشت;verb:پروار کردن	the verb was a noun
+en	sport	fa	noun:ورزش;verb:سرگرمی,ورزش	noun:ورزش;verb:بازی کردن,سرگرم شدن	the verb was a noun
+en	conflict	fa	noun:درگیری,کشمکش,منازعه;verb:کشاکش	noun:درگیری,کشمکش,منازعه;verb:تعارض داشتن,در تضاد بودن	the verb was a noun
+en	stab	fa	noun:خنجر زدن;verb:خلاندن	noun:ضربهٔ چاقو,زخم چاقو;verb:چاقو زدن,خنجر زدن	the noun was the verb
+en	filling	fa	noun:پر کردن	noun:پرکننده,مایه,پرکردگی;adjective:سیرکننده	the noun was the verb
+en	prostitute	fa	noun:روسپی;verb:روسپیگری,تنفروشی,فاحشهگی	noun:روسپی;verb:تن‌فروشی کردن,فروختن	the verb was a noun
+en	auction	fa	noun:مزایده,حراج;verb:مزایده	noun:مزایده,حراج;verb:حراج کردن,به مزایده گذاشتن	the verb was a noun
+en	tan	fa	noun:مازویی;adjective:برنزه,خرمائی روشن;verb:دباغی	noun:برنزگی;adjective:برنزه,قهوه‌ای روشن;verb:برنزه شدن,برنزه کردن,دباغی کردن	the verb was a noun
+en	float	fa	verb:شناوری	verb:شناور بودن,روی آب ماندن,شناور شدن	the verb was the noun شناوری
+en	withdraw	fa	verb:برداشت	verb:برداشتن,پس گرفتن,کناره‌گیری کردن	the verb was the noun برداشت
+en	update	fa	noun:بهروزرسانی;verb:بهروزرسانی,روزآمد کردن	noun:به‌روزرسانی;verb:به‌روز کردن,روزآمد کردن	the verb was a noun
+en	cue	fa	noun:علامت دادن	noun:علامت,اشاره,نشانه	the noun was a verb
+en	wrestling	de	verb:Ringen,Ringkampf	noun:Ringen,Ringkampf	a noun
+en	wrestling	fa	verb:کشتی	noun:کشتی	a noun
+en	predict	fa	verb:پیشگویی	verb:پیش‌بینی کردن,پیشگویی کردن	the verb was a noun
+en	dinosaur	de	verb:Dinosaurier,Dino,Dinosaurus	noun:Dinosaurier,Dino,Dinosaurus	a noun, not a verb
+en	dinosaur	fa	verb:دایناسور	noun:دایناسور	a noun, not a verb
+en	peek	fa	verb:نگاه دزدانه	verb:دزدکی نگاه کردن,سرک کشیدن	the verb was a noun
+en	appearance	fa	noun:پدیدار شدن	noun:ظاهر,قیافه,ظهور,پیدایش	the noun was a verb
+en	defy	fa	verb:سرپیچی,نافرمانی,سر باز زدن	verb:سرپیچی کردن,نافرمانی کردن,سر باز زدن	the verb was a noun
+en	input	fa	verb:درونداد,دروندادن	verb:وارد کردن,درون‌دادن	the verb was a noun
+en	debut	fa	noun:شروع به کار کردن	noun:اولین اجرا,شروع کار	the noun was a verb
+en	blush	fa	noun:سرخ شدن,روژ گونه;verb:سرخ شدن	noun:سرخی,رژگونه;verb:سرخ شدن	the noun was a verb
+en	clash	fa	noun:درگیری,کشمکش,زد و خورد;verb:برخورد	noun:درگیری,کشمکش,زد و خورد;verb:درگیر شدن,برخورد کردن	the verb was a noun
+en	output	fa	noun:برونداد;verb:تولید,فرآوردن,بروندادن	noun:برونداد,تولید,خروجی;verb:تولید کردن,بیرون دادن	the verb was a noun
+en	navigate	fa	verb:ناوبری	verb:مسیریابی کردن,هدایت کردن,ناوبری کردن	the verb was a noun
+en	installation	fa	noun:نصب کردن	noun:نصب,راه‌اندازی	the noun was a verb
+en	desolate	fa	adjective:ویران,سوت و کور;verb:خالی از سکنه	adjective:ویران,سوت و کور,خالی از سکنه;verb:ویران کردن	the verb was an adjective
+en	incorporate	fa	verb:انضمام	verb:گنجاندن,ادغام کردن	the verb was a noun
+en	sanction	fa	noun:تحریم;verb:تحریم	noun:تحریم;verb:تحریم کردن,تأیید کردن	the verb was a noun
+en	mistrust	fa	noun:گمان داشتن,ظن داشتن	noun:بی‌اعتمادی,بدگمانی;verb:اعتماد نداشتن	the noun was a verb
+en	browse	fa	verb:مرور	verb:مرور کردن,گشتن	the verb was a noun
+en	dearth	de	verb:Hungersnot,Mangel	noun:Mangel,Knappheit	a noun
+en	dearth	fa	verb:قحطی	noun:کمبود,قحطی	a noun, not a verb

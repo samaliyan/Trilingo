@@ -357,7 +357,7 @@ final class Polish {
             }
             if (inf == null) return r;
         } else if (l.source == Lang.EN && enDict != null) {
-            if (inf == null) return r;
+            if (inf == null) return verbOfEnglish(l, r, q, main, null);
             String low = q.toLowerCase(Locale.ROOT);
             // a form (is → است, am → هستم) is translated as the form; only the dictionary form as the infinitive
             if (EnglishVerbs.knownLemma(low) != null || !low.equals(EnglishVerbs.lemma(low))) return r;
@@ -453,6 +453,7 @@ final class Polish {
     private Lookup.Result verbOfEnglish(Lookup l, Lookup.Result r, String q, String main, String inf) {
         if (inf != null || main.endsWith(" است") || main.startsWith("خواه")) return r;
         String low = q.toLowerCase(Locale.GERMAN);
+        if (l.source == Lang.EN) return verbOfGerman(l, r, low, main);
         if (!low.endsWith("n") && GermanVerbs.knownLemma(low) == null) return r;
         // a noun too (essen: das Essen), more common than the verb: the noun may be meant
         // (the word list has no capitals, so das Essen and essen share one rank: the noun's Persian must not be
@@ -475,6 +476,40 @@ final class Polish {
             more.addAll(v);
         }
         if (verb == null) return r;
+        return verbFirst(l, r, main, verb, more);
+    }
+
+    /**
+     * The same for an English verb in its dictionary form (sneeze → "niesen" · عطسه, the noun): the service's
+     * Persian verb, else the German dictionary's Persian verb for the German verb; only when the German was given
+     * as a verb and the English word has no Persian verb of its own in the dictionary that the answer is.
+     */
+    private Lookup.Result verbOfGerman(Lookup l, Lookup.Result r, String low, String main) {
+        if (deDict == null || !low.equals(EnglishVerbs.lemma(low)) || EnglishVerbs.knownLemma(low) != null) return r;
+        for (String w : faKey(main).split(" ")) if (PersianVerbs.infinitiveOf(w) != null) return r;
+        for (Lookup.Sense s : r.senses) if (MeaningSource.coarse(s.pos).equals("verb") && listed(java.util.Collections.singletonList(s), main)) return r;
+        Dict.Entry own = enDict.own(low, null);
+        List<Lookup.Sense> ownFa = own == null ? null : own.targets.get(Lang.FA);
+        if (ownFa != null && !ownFa.isEmpty() && !MeaningSource.coarse(ownFa.get(0).pos).equals("verb")) return r;   // a noun first (snow)
+        String verb = null;
+        List<String> more = new ArrayList<>(verbs(own));
+        for (Lookup.Sense s : r.senses)
+            if (verb == null && MeaningSource.coarse(s.pos).equals("verb") && !s.terms.isEmpty()) verb = s.terms.get(0);
+        if (verb == null && !more.isEmpty()) verb = more.get(0);
+        if (verb == null) {
+            Lookup.Result o = other(l);
+            String t = o == null ? "" : Text.clean(o.text);
+            if (t.isEmpty() || t.contains(" ") || !Character.isLowerCase(t.charAt(0))) return r;
+            List<String> v = verbs(deDict.exact(t));
+            if (v.isEmpty()) return r;
+            verb = v.get(0);
+            more.addAll(v);
+        }
+        return verbFirst(l, r, main, verb, more);
+    }
+
+    /** The result with {@code verb} as the main word and a verb group first, the other groups and the noun after. */
+    private Lookup.Result verbFirst(Lookup l, Lookup.Result r, String main, String verb, List<String> more) {
         List<String> terms = new ArrayList<>();
         terms.add(verb);
         for (String t : more) if (!listed(java.util.Collections.singletonList(new Lookup.Sense("verb", terms)), t) && terms.size() < Services.MAX_TERMS) terms.add(t);
