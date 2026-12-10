@@ -524,6 +524,64 @@ final class Polish {
         return new Lookup.Result(r.lang, verb, senses);
     }
 
+    /**
+     * The English to ask the service for when a verb is shown in Persian with no verb at all, and neither
+     * dictionary has one (zischen → "hiss" · هیس, hop → "hüpfen" · رازک, the plant): "to" and the English verb,
+     * so that the service answers with the verb (to hiss → هیس کردن); else null. The answer goes to
+     * {@link #withPersianVerb}.
+     */
+    String verbQuery(Lookup l) {
+        if (l == null || l.source == Lang.FA) return null;
+        String q = Text.clean(l.query);
+        if (q.isEmpty() || q.contains(" ") || !Character.isLowerCase(q.charAt(0))) return null;
+        Lookup.Result fa = l.result(Lang.FA), o = other(l);
+        if (fa == null || o == null || !actsAsVerb(o)) return null;
+        String main = Text.clean(fa.text);
+        if (main.isEmpty() || persianVerb(main)) return null;
+        for (Lookup.Sense s : fa.senses) if (MeaningSource.coarse(s.pos).equals("verb")) return null;  // the service listed verbs
+        if (l.source == Lang.EN) return "to " + q.toLowerCase(Locale.ROOT);
+        // German: the English verb as the service gave it, else its first verb (verhungern → "starvation": starve)
+        String t = Text.clean(o.text).toLowerCase(Locale.ROOT).replaceFirst("^to ", "");
+        for (Lookup.Sense s : o.senses)
+            if (MeaningSource.coarse(s.pos).equals("verb") && listedText(java.util.Collections.singletonList(s), t)) return "to " + t;
+        for (Lookup.Sense s : o.senses)
+            if (MeaningSource.coarse(s.pos).equals("verb") && !s.terms.isEmpty()) return "to " + Text.clean(s.terms.get(0)).toLowerCase(Locale.ROOT);
+        return t.isEmpty() || o.senses.size() > 0 ? null : "to " + t;
+    }
+
+    /** The lookup with the Persian verb of the answer for {@link #verbQuery} first, the noun shown before after it. */
+    Lookup withPersianVerb(Lookup l, Lookup.Result answer) {
+        if (answer == null) return l;
+        Lookup.Result fa = l.result(Lang.FA);
+        String verb = null;
+        String t = Text.clean(answer.text);
+        if (persianVerb(t)) {
+            String inf = persianInfinitive(t);
+            verb = PersianVerbs.isVerbInfinitive(t) || PersianVerbs.isInfinitive(t) || inf == null ? t : inf;
+        }
+        List<String> more = new ArrayList<>();
+        for (Lookup.Sense s : answer.senses)
+            if (MeaningSource.coarse(s.pos).equals("verb")) for (String x : s.terms) if (persianVerb(Text.clean(x))) more.add(Text.clean(x));
+        if (verb == null && !more.isEmpty()) verb = more.get(0);
+        if (verb == null || fa == null) return l;
+        Lookup.Result r = verbFirst(l, fa, Text.clean(fa.text), verb, more);
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result x : l.results) rs.add(x == fa ? r : x);
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, l.sense);
+    }
+
+    /** A Persian verb in any form: an infinitive, a conjugated or compound verb, an order, a modal word or است. */
+    static boolean persianVerb(String fa) {
+        String t = Text.clean(fa);
+        if (t.isEmpty()) return false;
+        if (PersianVerbs.isVerbInfinitive(t) || PersianVerbs.isInfinitive(t) || persianInfinitive(t) != null || infinitive(t) != null) return true;
+        String k = faKey(t);
+        if (k.startsWith("باید") || k.startsWith("نباید") || k.startsWith("شاید") || k.startsWith("می توان") || k.endsWith(" است")
+                || k.startsWith("می ") || k.startsWith("نمی ")) return true;
+        for (String w : k.split(" ")) if (PersianVerbs.infinitiveOf(w) != null) return true;
+        return false;
+    }
+
     /** A Persian passive participle: its last word شده (استفاده‌شده، استفاده شده). */
     private static boolean participle(String fa) {
         List<String> w = words(fa);
@@ -1103,14 +1161,23 @@ final class Polish {
     }
 
     /** The other translation's first word kind is a verb, or it gives no kinds. */
-    /** A German noun given a Persian verb: the dictionary's first Persian noun, else null. */
+    /**
+     * A German noun given a Persian verb: the dictionary's first Persian noun, else null; the same for an
+     * adjective whose dictionary meanings are only adjectives (dicht → "close" · بستن: متراکم).
+     */
     private String nounFor(Lookup l, Dict.Entry e, String main) {
-        if (e == null || l.source != Lang.DE || !e.word.equalsIgnoreCase(Text.clean(l.query)) || !germanNoun(l.query, e)
+        if (e == null || l.source != Lang.DE || !e.word.equalsIgnoreCase(Text.clean(l.query))
                 || !PersianVerbs.isVerbInfinitive(main)) return null;
         List<Lookup.Sense> fa = e.targets.get(Lang.FA);
-        if (fa == null || listedAs(fa, main, "noun")) return null;
+        if (fa == null || fa.isEmpty()) return null;
+        String k = germanNoun(l.query, e) ? "noun" : null;
+        if (k == null) {
+            for (Lookup.Sense s : fa) if (!kind(s).startsWith("adjective")) return null;
+            k = "adjective";
+        }
+        if (listedAs(fa, main, k)) return null;
         for (Lookup.Sense s : fa) {
-            if (s.pos == null || !s.pos.toLowerCase(Locale.ROOT).startsWith("noun")) continue;
+            if (s.pos == null || !s.pos.toLowerCase(Locale.ROOT).startsWith(k)) continue;
             for (String t : s.terms) if (!PersianVerbs.isVerbInfinitive(t)) return t;
         }
         return null;

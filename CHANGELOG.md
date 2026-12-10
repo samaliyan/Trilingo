@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.41 — 2026-12-10
+
+- **A verb is shown as a verb in Persian**: when the answer was a noun, the Persian verb comes first, the noun after it. schneien → برف باریدن (not برف), riechen → بوییدن (not بو), zischen → هیس کردن, vergeuden → هدر دادن (not زباله), sneeze → عطسه کردن. For a verb neither dictionary has, the app asks once more for the English verb with "to".
+- **Nouns and adjectives too**: an adjective is no longer shown as a verb (dicht → متراکم, not بستن), nor a noun (Ritt → سواری, not راندن).
+- **Dictionary**: 53 entries whose Persian was of another word kind were corrected (predict → پیش‌بینی کردن, float → شناور بودن, Zeitplan → برنامهٔ زمانی, Vorschuss → پیش‌پرداخت, Küsschen → بوسه…); weather verbs added (hageln, nieseln, tauen, gefrieren, dämmern, blitzen); regnen → باران باریدن.
+
 ## 1.40 — 2026-12-10
 
 - **Word family**: under a translation, a card shows the word's relatives with their kind and meaning, e.g. Freund → Freundschaft (دوستی), freundlich (مهربان); fahren → Fahrt, Fahrer; decide → decision; strong → strength, strongly. Tap a row to look that word up.

@@ -382,6 +382,31 @@ public class LiveAuditTest {
         // a word whose dictionary meaning is a noun first keeps the noun (snow → "Schnee" · برف)
         l = en("snow", ge("برف", null), ge("Schnee", dj("Schnee", "noun", "snow")));
         eq("برف", l.result(Lang.FA).text, "snow → برف stays");
+        // neither dictionary has the verb: one more request, "to hiss" into Persian, gives it (zischen → هیس کردن)
+        f.answers.clear();
+        f.answers.put("sl=de&tl=en", g("hiss", dj("zischen", "verb", "hiss|sizzle")));
+        f.answers.put("sl=de&tl=fa", g("هیس", null));
+        f.answers.put("sl=en&tl=fa", ge("هیس کردن", null));
+        l = eng.translate("zischen", Lang.DE, Services.GOOGLE, 1);
+        eq("هیس کردن", l.result(Lang.FA).text, "zischen → هیس کردن (asked again with to hiss)");
+        eq("verb", kinds(l.result(Lang.FA)).get(0), "zischen: a verb");
+        // the verb from the answer's verb list when its main word is no verb
+        f.answers.put("sl=en&tl=fa", ge("اتلاف", dj("waste", "noun", "اتلاف|زباله", "verb", "هدر دادن|تلف کردن")));
+        f.answers.put("sl=de&tl=en", g("waste", dj("vergeuden", "verb", "waste|squander")));
+        f.answers.put("sl=de&tl=fa", g("زباله", null));
+        l = eng.translate("vergeuden", Lang.DE, Services.GOOGLE, 1);
+        eq("هدر دادن", l.result(Lang.FA).text, "vergeuden → هدر دادن, not زباله");
+        // no verb in the second answer either: the lookup stays
+        f.answers.put("sl=en&tl=fa", ge("همسایه", null));
+        f.answers.put("sl=de&tl=en", g("neigh", dj("wiehern", "verb", "neigh|whinny")));
+        f.answers.put("sl=de&tl=fa", g("همسایه", null));
+        l = eng.translate("wiehern", Lang.DE, Services.GOOGLE, 1);
+        eq("همسایه", l.result(Lang.FA).text, "wiehern: no verb found, unchanged");
+        // an adjective given a Persian verb (dicht → "close" · بستن): the dictionary's adjective
+        l = de("dicht", g("close", dj("dicht", "adjective", "close|tight|dense")), g("بستن", dj("dicht", "adjective", "متراکم|انبوه")));
+        eq("متراکم", l.result(Lang.FA).text, "dicht → متراکم, not بستن (to close)");
+        l = de("Ritt", g("ride", dj("Ritt", "noun", "ride")), g("راندن", null));
+        eq("سواری", l.result(Lang.FA).text, "Ritt → سواری, not راندن");
         l = de("nennt", g("calls", dj("nennen", "verb", "call|name|mention")), g("تماس می گیرد", null));
         eq("می‌نامد", l.result(Lang.FA).text, "nennt → می‌نامد, not تماس می گیرد (phones)");
         l = de("funktioniert", g("functions", dj("funktionieren", "verb", "function|work|operate")), g("توابع", null));

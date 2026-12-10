@@ -185,7 +185,7 @@ final class Engine {
         if (src != null) {
             Lang[] t = src.targets();
             List<Services.Answer> a = all(end, wanted, gReq(q, src.code, t[0], end), gReq(q, src.code, t[1], end));
-            return make(q, src, a.get(0).result, a.get(1).result, Services.GOOGLE, now, spell(a), base(a));
+            return verb(make(q, src, a.get(0).result, a.get(1).result, Services.GOOGLE, now, spell(a), base(a)), end, wanted);
         }
         // Automatic Latin text: ask for all three at once and keep what fits the detected language.
         // The Persian answer is always needed (it says the language); of the English and German answers only
@@ -207,13 +207,33 @@ final class Engine {
             if (det == null || det == Lang.FA) det = Text.guessLatin(q);
             Lang[] t = det.targets();
             List<Services.Answer> b = all(end, wanted, gReq(q, det.code, t[0], end), gReq(q, det.code, t[1], end));
-            return make(q, det, b.get(0).result, b.get(1).result, Services.GOOGLE, now, spell(b), base(b));
+            return verb(make(q, det, b.get(0).result, b.get(1).result, Services.GOOGLE, now, spell(b), base(b)), end, wanted);
         }
         Services.Answer fa = a.get(0), other = det == Lang.EN ? a.get(2) : a.get(1);
         if (other == null) throw failed[det == Lang.EN ? 2 : 1];
         Lang[] t = det.targets();
         Services.Answer r0 = t[0] == Lang.FA ? fa : other, r1 = t[1] == Lang.FA ? fa : other;
-        return make(q, det, r0.result, r1.result, Services.GOOGLE, now, spell(a), base(a));
+        return verb(make(q, det, r0.result, r1.result, Services.GOOGLE, now, spell(a), base(a)), end, wanted);
+    }
+
+    /**
+     * A verb the service answered in Persian with no verb (zischen → هیس): one more request, the English verb
+     * with "to" into Persian, for the Persian verb (see {@link Polish#verbQuery}). Without an answer in time the
+     * lookup stays as it was.
+     */
+    private Lookup verb(Lookup l, long end, BooleanSupplier wanted) throws IOException {
+        Polish p = polish;
+        String vq = p == null ? null : p.verbQuery(l);
+        if (vq == null) return l;
+        try {
+            List<Services.Answer> a = all(end, wanted, gReq(vq, "en", Lang.FA, end));
+            return p.withPersianVerb(l, a.get(0).result);
+        } catch (Cancelled e) {
+            throw e;
+        } catch (IOException | RuntimeException e) {
+            if (!wanted.getAsBoolean()) throw new Cancelled();
+            return l;
+        }
     }
 
     private Callable<Services.Answer> gReq(String q, String sl, Lang tl, long end) {

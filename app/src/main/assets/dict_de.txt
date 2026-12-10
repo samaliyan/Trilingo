@@ -4302,7 +4302,7 @@ Kolonie	en=noun:colony	fa=noun:مستعمره
 Studentin	en=noun:student	fa=noun:شاگرد,طالب,دانش‌آموز
 Boom	en=noun:boom	fa=noun:رونق
 kleben	en=verb:stick,glue	fa=verb:چسباندن,چسبیدن
-Ritt	en=noun:ride	fa=noun:راندن,سواری کردن
+Ritt	en=noun:ride	fa=noun:سواری,اسب‌سواری
 Marquis	en=noun:marquis,marquess	fa=noun:مارکی
 Teich	en=noun:pool,pond	fa=noun:استخر,حوض,آبگیر,برکه
 Duell	en=noun:duel	fa=noun:دوئل
