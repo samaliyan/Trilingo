@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.39 — 2026-12-10
+
+- **Persian verb forms typed in Persian**: کنی → do / machen (not the name "Kenny"); دارم, داری → داشتن (not دار).
+- **The everyday meaning first**: bit → کمی (not بیت), used → استفاده‌شده (دست دوم in the list), welche → کدام, jeder → هر کس.
+- **German verb forms typed in small letters**: heiße → be called · نامیده شدن (not "hot"), sorge → care, beweise → prove; a form whose noun is far more common stays the noun (tage → days).
+
 ## 1.38 — 2026-12-10
 
 - **Verb forms in Persian follow the English**: habe → have · داشتن (not دارند, "they have"); ist → is · است, ging → went · رفت, with the infinitive (بودن, رفتن) in the list and the word kind Verb; geh → برو, komm → بیا stay orders.
