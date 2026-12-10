@@ -258,7 +258,7 @@ haven	de=noun:Hafen,Zufluchtsort	fa=noun:گریزگاه
 yet	de=adverb:noch,schon;conjunction:doch	fa=adverb:هنوز,تا کنون
 men	de=noun:Männer,Leute	fa=noun:مردان,مردها
 whole	de=adjective:ganz;adverb:ganz;noun:Ganze	fa=adjective:تمام,سراسر;noun:کل
-start	de=noun:Anfang,Beginn,Ruck,Start;verb:anfangen,starten,gründen,beginnen	fa=noun:آغاز;verb:آغاز کردن,آغازیدن,شروع کردن
+start	de=verb:anfangen,beginnen,starten;noun:Anfang,Beginn,Start	fa=verb:شروع کردن,آغاز کردن;noun:شروع,آغاز
 use	de=noun:Gebrauch,Anwendung,Benutzung,Nutzen;verb:benutzen,nutzen,gebrauchen,ausnutzen	fa=noun:استفاده,کاربرد,فایده;verb:استفاده کردن,به کار بردن,استعمال کردن
 while	de=noun:Weile,Zeitspanne,Weilchen n diminutive;conjunction:während,solange,obwohl;verb:vertrödeln,unterhalten	fa=noun:برهه,حین;conjunction:هنگامی که,مادامی که
 since	de=adverb:seitdem,seither;preposition:seit;conjunction:seit,seitdem,weil	fa=preposition:از;conjunction:از زمانی که,از آنجایی که

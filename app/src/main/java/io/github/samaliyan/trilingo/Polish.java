@@ -87,7 +87,54 @@ final class Polish {
                 out.add(new Lookup.Result(r.lang, main, senses));
             } else out.add(r);
         }
+        // Persian written without its madda (امد for آمد): the spelling the Persian word list knows
+        for (int i = 0; i < out.size(); i++) {
+            Lookup.Result r = out.get(i);
+            if (r.lang != Lang.FA) continue;
+            Lookup.Result m = withMadda(r);
+            if (m != r) {
+                changed = true;
+                out.set(i, m);
+            }
+        }
         return changed ? new Lookup(l.query, l.source, out, l.service, l.time, l.suggestion, l.baseForm, l.sense) : l;
+    }
+
+    /** The Persian word list (Lexicon sets it), to put back a missing madda; null in tests that need none. */
+    static volatile Words persianWords;
+
+    private static Lookup.Result withMadda(Lookup.Result r) {
+        String main = madda(r.text);
+        boolean changed = !main.equals(r.text);
+        List<Lookup.Sense> senses = new ArrayList<>();
+        for (Lookup.Sense s : r.senses) {
+            List<String> terms = new ArrayList<>();
+            for (String t : s.terms) {
+                String m = madda(t);
+                if (!m.equals(t)) changed = true;
+                terms.add(m);
+            }
+            senses.add(new Lookup.Sense(s.pos, terms));
+        }
+        return changed ? new Lookup.Result(r.lang, main, senses) : r;
+    }
+
+    /** Each word that starts with ا, unknown as it is but known with آ (امد → آمد, اخر → آخر). */
+    static String madda(String text) {
+        Words fa = persianWords;
+        if (fa == null || text == null || text.indexOf('ا') < 0) return text;
+        String[] w = text.split(" ", -1);
+        boolean changed = false;
+        for (int i = 0; i < w.length; i++) {
+            String t = w[i];
+            if (t.length() < 2 || t.charAt(0) != 'ا' || fa.known(t)) continue;
+            String a = "آ" + t.substring(1);
+            if (fa.known(a)) {
+                w[i] = a;
+                changed = true;
+            }
+        }
+        return changed ? String.join(" ", w) : text;
     }
 
     /** A grammar note in place of a Persian word: "گذشته فعل امدن" ("past of the verb come"), "اسم مفعول …". */

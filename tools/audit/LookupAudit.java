@@ -67,6 +67,7 @@ final class LookupAudit {
         d.enDict = Dict.read(Lang.EN, open(assets, "dict_en.txt"));
         d.deDict = Dict.read(Lang.DE, open(assets, "dict_de.txt"));
         d.resolver = new Resolver(d.en, d.de, d.nouns, d.enDict, d.deDict);
+        Polish.persianWords = d.fa;
         Engine.polish = new Polish(d.enDict, d.deDict, d.en, d.de, d.nouns);
         return d;
     }

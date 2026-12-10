@@ -42,6 +42,7 @@ public class LiveAuditTest {
         resolver();
         parsing();
         Polish before = Engine.polish;
+        Polish.persianWords = Words.read(Lang.FA, new FileInputStream(A + "words_fa.txt"));
         Engine.polish = new Polish(enDict, deDict, en, de, nouns);
         f = new CoreTest.Fake();
         eng = new Engine(f);
@@ -399,7 +400,10 @@ public class LiveAuditTest {
         // a gloss ("past of to come") is no translation
         l = en("came", ge("گذشته فعل امدن", dj("come", "verb", "امد|گذشته فعل امدن", "noun", "بتونه سربی")),
                 ge("kam", dj("come", "verb", "kommen|stammen")));
-        eq("امد", l.result(Lang.FA).text, "came → امد, not the gloss گذشته فعل امدن");
+        eq("آمد", l.result(Lang.FA).text, "came → آمد (the madda put back), not the gloss گذشته فعل امدن");
+        eq("آمد", Polish.madda("امد"), "امد → آمد");
+        eq("اسب", Polish.madda("اسب"), "a word known with ا keeps it");
+        eq("آخر هفته", Polish.madda("اخر هفته"), "each word of a phrase");
         // a word of another kind than the dictionary's: miss → خانم (Miss), must → باده (wine)
         l = en("miss", ge("خانم", dj("miss", "noun", "دوشیزه|خطا", "verb", "از دست دادن|گم کردن")),
                 ge("vermissen", dj("miss", "noun", "Fräulein", "verb", "verpassen|vermissen")));

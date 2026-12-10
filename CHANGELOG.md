@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.38 — 2026-12-10
+
+- **Verb forms in Persian follow the English**: habe → have · داشتن (not دارند, "they have"); ist → is · است, ging → went · رفت, with the infinitive (بودن, رفتن) in the list and the word kind Verb; geh → برو, komm → بیا stay orders.
+- **German verb forms no longer go through a wrong English sense**: liegt → قرار دارد (not "lies" دروغ می‌گوید), funktioniert → کار می‌کند, fährt → می‌رود, klingt → به نظر می‌رسد, nennt → می‌نامد, magst → دوست داشتن.
+- **English → German**: is → ist, be → sein, can → können, may → können, today → heute (small letters, the infinitive).
+- **The meaning card follows the translation**: einen → the article ein, kleines → klein, letzten → letzt, denen → der.
+- **Base forms**: konnte → können, does → do, anderen → anderer; Morgen (capital) → morning · صبح, morgen → tomorrow · فردا; wissen → know, leid → sorry.
+- **Persian spelling**: a missing madda is put back (امد → آمد).
+- **Dictionary**: dabei, daran, darauf, drüben, eher, hinten, dagegen, einzige added; start, liegen, mögen, must, won, those corrected.
+
 ## 1.37 — 2026-12-09
 
 - **Better answers for words**, after a check of 630 words against the real translation service:

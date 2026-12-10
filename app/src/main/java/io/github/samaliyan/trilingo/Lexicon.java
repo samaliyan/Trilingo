@@ -91,6 +91,7 @@ final class Lexicon {
                 Resolver r = new Resolver(en, de, nouns, enDict, deDict);
                 r.learning = learning;
                 resolver = r;
+                Polish.persianWords = fa;
                 Engine.polish = new Polish(enDict, deDict, en, de, nouns);
                 grammar = readGrammar(am);
             } catch (RuntimeException e) {
