@@ -230,7 +230,9 @@ final class Polish {
         // The Persian mirrors the English: for the English dictionary form (habe → "have") the infinitive, never
         // a form of another person (دارند, "they have"); for an English form (ist → "is", ging → "went") the
         // service's Persian form (است, رفت), the infinitive after it in the list
-        boolean form = l.source == Lang.DE && !englishBase(other(l));
+        // a du-imperative (geh → "go" · برو, sag → بگو) keeps the order too
+        // when the Persian is an order too (not hab → دارند, sei → باشد)
+        boolean form = l.source == Lang.DE && (!englishBase(other(l)) || duImperative(q) && persianOrder(main));
         List<String> terms = new ArrayList<>();
         List<String> all = new ArrayList<>();
         if (form) all.add(main);
@@ -248,6 +250,27 @@ final class Polish {
         senses.add(new Lookup.Sense(verbKind(other(l)), terms));
         for (Lookup.Sense s : r.senses) if (!MeaningSource.coarse(s.pos).equals("verb") && senses.size() < Services.MAX_SENSES) senses.add(s);
         return new Lookup.Result(r.lang, form ? main : best, senses);
+    }
+
+    /** A Persian order: its last word starts with ب and has no personal ending (برو, بیا, بگو; not باشد, بود). */
+    private static boolean persianOrder(String fa) {
+        String[] w = Text.clean(fa).split(" ");
+        String last = w[w.length - 1];
+        return last.length() >= 2 && last.startsWith("ب") && !last.matches(".*[دمی]$");
+    }
+
+    /**
+     * A German du-imperative: the only form of a built-in verb so spelled (geh, komm, lies), or a verb of the
+     * dictionary without its ending (sag, mach, hör); not gehe (ich gehe) or gehst.
+     */
+    private boolean duImperative(String q) {
+        String low = Text.clean(q).toLowerCase(Locale.GERMAN);
+        if (GermanVerbs.isImperativeOnly(low)) return true;
+        if (low.length() < 2 || GermanVerbs.isKnownForm(low) || low.matches(".*(e|t|n)$") || deDict == null) return false;
+        Dict.Entry e = deDict.exact(low + "en");
+        List<Lookup.Sense> fa = e == null ? null : e.targets.get(Lang.FA);
+        if (fa != null) for (Lookup.Sense s : fa) if (MeaningSource.coarse(s.pos).equals("verb")) return true;
+        return false;
     }
 
     /** An English verb translation in its dictionary form ("have", "could"), not a form of one (is, went, said, goes). */

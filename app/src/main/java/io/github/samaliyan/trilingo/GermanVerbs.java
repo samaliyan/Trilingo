@@ -410,6 +410,12 @@ final class GermanVerbs {
         return m;
     }
 
+    /** Whether the word is only a du-imperative of a built-in verb (geh, komm, lies; not gehe, ich gehe). */
+    static boolean isImperativeOnly(String word) {
+        reverse();
+        return imperativeOnly.contains(Text.clean(word).toLowerCase(Locale.GERMAN));
+    }
+
     /** Forms of the built-in verbs that are only a du-imperative (heiß of heißen, weis of weisen). */
     private static Set<String> imperativeOnly;
 

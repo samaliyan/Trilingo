@@ -224,6 +224,16 @@ public class LiveAuditTest {
         l = de("ging", g("went", goes), g("رفت", null));
         eq("رفت", l.result(Lang.FA).text, "ging → went · رفت");
         ok(l.result(Lang.FA).senses.get(0).terms.contains("رفتن"), "ging: رفتن in the list");
+        // a du-imperative keeps the order (geh → go · برو); gehst (du gehst) → go · رفتن
+        l = de("geh", g("go", goes), g("برو", null));
+        eq("برو", l.result(Lang.FA).text, "geh → برو");
+        ok(l.result(Lang.FA).senses.get(0).terms.contains("رفتن"), "geh: رفتن in the list");
+        l = de("gehst", g("go", goes), g("برو", null));
+        eq("رفتن", l.result(Lang.FA).text, "gehst → رفتن");
+        l = de("komm", g("come", "[{\"pos\":\"verb\",\"terms\":[\"come\",\"get\"],\"base_form\":\"kommen\"}]"), g("بیا", null));
+        eq("بیا", l.result(Lang.FA).text, "komm → بیا");
+        l = de("sag", g("say", "[{\"pos\":\"verb\",\"terms\":[\"say\",\"tell\"],\"base_form\":\"sagen\"}]"), g("بگو", null));
+        eq("بگو", l.result(Lang.FA).text, "sag → بگو");
         String be = "[{\"pos\":\"verb\",\"terms\":[\"be\",\"be present\"],\"base_form\":\"sein\"}]";
         l = de("ist", g("is", be), g("است", null));
         eq("است", l.result(Lang.FA).text, "ist → is · است");
