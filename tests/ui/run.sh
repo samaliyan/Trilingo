@@ -370,8 +370,9 @@ tap "freundlich row" "^freundlich$"
 wait_for "freundlich translated" "^From German" 20
 expect "the word looked up" "^freundlich$"
 scroll_to "still open for the next word" "^Word family: .*Expanded"
-expect "Freund in freundlich's family" "^Freund$"
+scroll_to "Freund in freundlich's family" "^Freund$"
 shot 03j4_family_next_word 0.5
+scroll_to "open word family again" "^Word family: .*Expanded"
 tap "open word family" "^Word family: .*Expanded"        # closed again: the default for the steps below
 expect "closed again" "^Word family: .*Collapsed"
 scroll_top
