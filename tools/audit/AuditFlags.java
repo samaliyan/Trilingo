@@ -205,6 +205,18 @@ final class AuditFlags {
         Set<String> tk = new LinkedHashSet<>();
         for (Lookup.Result r : l.results) tk.addAll(kinds(r.senses));
         String mk = kind(f.meaningKind);
+        // An inflected form whose card is its verb (verstanden, bezahlt, called → adjective; stimmt, verschwinde →
+        // interjection; looking → noun): a participle, an order or a gerund of that verb, not another word
+        // (gleiche, a form of the verb gleichen translated "same", stays flagged: it is no participle)
+        String typed0 = Text.clean(l.query).toLowerCase(Locale.ROOT);
+        boolean participle = l.source == Lang.EN && typed0.matches("[a-z]+(ing|ed)")
+                || l.source == Lang.DE && participleOf(typed0, f.meaningLemma);
+        if (mk.equals("verb") && (participle && tk.contains("adjective") || tk.contains("interjection") && !f.bases.isEmpty())
+                || mk.equals("noun") && l.source == Lang.EN && typed0.endsWith("ing") && tk.contains("verb"))
+            mk = "";
+        // A Persian word: Persian Wiktionary's headings and the kinds of Persian → English answers often disagree
+        // for the same word (بود: noun "existence" · verb "was"; باید: adjective · verb), so no flag
+        if (l.source == Lang.FA) mk = "";
         if (!mk.isEmpty() && !tk.isEmpty() && !compatible(mk, tk))
             out.add(new Flag(KIND_MISMATCH, "meaning card is a " + mk + " (" + f.meaningLemma + ") but the translations are "
                     + String.join(", ", tk)));
@@ -258,7 +270,12 @@ final class AuditFlags {
     /** A word kind as one plain word: "adjective", "verb", "noun" …; "" for none. */
     static String kind(String pos) {
         String p = pos == null ? "" : pos.trim().toLowerCase(Locale.ROOT);
-        if (p.isEmpty() || p.equals("-") || p.equals("meaning")) return "";
+        if (p.isEmpty() || p.equals("-") || p.equals("meaning") || p.equals("phrase")) return "";
+        // a Persian Wiktionary heading (ضمیر, شبه جمله), as the app maps it
+        if (Text.hasPersian(p)) {
+            String m = Meaning.persianPos(p);
+            return m.equals("Meaning") ? "" : kind(m);
+        }
         if (p.startsWith("adj")) return "adjective";
         // German Wiktionary's finer kinds: Temporaladverb, Modalpartikel, Possessivpronomen, Kontraktion (im)
         if (p.startsWith("adv") || p.endsWith("adverb") || p.equals("particle") || p.endsWith("partikel")) return "adverb";
@@ -270,6 +287,24 @@ final class AuditFlags {
         if (p.startsWith("determiner") || p.startsWith("article")) return "article";
         if (p.startsWith("numeral") || p.equals("number")) return "number";
         return p;
+    }
+
+    /** The German word is the past participle, or a present form used as one (reicht), of the verb {@code lemma}. */
+    private static boolean participleOf(String typed, String lemma) {
+        String v = Text.clean(lemma);
+        if (v.isEmpty() || typed.isEmpty()) return false;
+        Conjugation c = GermanVerbs.conjugate(v);
+        if (c == null) return false;
+        for (Conjugation.Tense t : c.tenses) {
+            boolean present = t.name.equals("Present");
+            if (!present && !t.name.equals("Perfect")) continue;
+            for (int i = 0; i < t.forms.length; i++) {
+                if (present && i != 2) continue;          // er reicht, not ich gleiche
+                String[] w = t.forms[i].toLowerCase(Locale.ROOT).split(" ");
+                if (w[w.length - 1].equals(typed)) return true;
+            }
+        }
+        return false;
     }
 
     private static boolean compatible(String k, Set<String> tk) {

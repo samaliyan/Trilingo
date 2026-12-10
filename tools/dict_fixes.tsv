@@ -123,3 +123,9 @@ de	einige	en	number:some,several	pronoun:some,several	kind number vs fa pronoun
 de	weiter	en	adjective:further	adverb:further,on,onward;adjective:further,wider	adverb missing (mach weiter)
 de	weiter	fa	adverb:ادامه,جلوتر;adjective:بیشتر,دیگر	adverb:جلوتر,به جلو,همچنان;adjective:بیشتر,دیگر	ادامه is a noun
 de	Unter	fa	preposition:زیر	noun:سرباز (ورق)	fa gives the preposition for the card "Jack"; better: delete this entry (capital Unter at sentence start shows Jack)
+de	liegen	fa	verb:دراز کشیدن,قرار داشتن	verb:قرار داشتن,دراز کشیدن	liegt (is located) is far more common than lying down; first word shown for a form (liegt → قرار دارد)
+de	mögen	fa	verb:دوست داشتن	verb:دوست داشتن,خواستن	möchte/möchtest (would like) is خواستن
+en	must	fa	verb:باید;noun:باده,پوراب	verb:باید,مجبور بودن	باده (wine, grape must) was kept as Google's main word
+en	won	de	noun:Won	verb:gewann,gewonnen;noun:Won	won is mostly the past of win, not the Korean currency
+en	won	fa	noun:وون	verb:برنده شد,برد	won is mostly the past of win, not the Korean currency
+en	those	fa	determiner:آن,آنها	determiner:آنها,آن	those is plural

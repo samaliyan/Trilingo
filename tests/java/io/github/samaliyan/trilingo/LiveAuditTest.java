@@ -50,6 +50,7 @@ public class LiveAuditTest {
             verbForms();
             morgen();
             english();
+            audit3();
         } finally {
             eng.shutdown();
             Engine.polish = before;
@@ -334,6 +335,82 @@ public class LiveAuditTest {
     }
 
     /** A German Wiktionary page (API answer) with sections of the given kinds (Wortart), one meaning each. */
+    /** Google's word list: kind, then its terms joined by "|", repeated; every group with the base form. */
+    static String dj(String base, String... kindAndTerms) {
+        StringBuilder b = new StringBuilder("[");
+        for (int i = 0; i + 1 < kindAndTerms.length; i += 2) {
+            if (i > 0) b.append(',');
+            b.append("{\"pos\":").append(Json.quote(kindAndTerms[i])).append(",\"terms\":[");
+            String[] t = kindAndTerms[i + 1].split("\\|");
+            for (int j = 0; j < t.length; j++) b.append(j > 0 ? "," : "").append(Json.quote(t[j]));
+            b.append("],\"base_form\":").append(Json.quote(base)).append('}');
+        }
+        return b.append(']').toString();
+    }
+
+    static String ge(String trans, String dict) {
+        return CoreTest.gObj(trans, "en", dict, "\"en\"");
+    }
+
+    /** Answers recorded by the second live audit (718 new words), replayed. */
+    static void audit3() throws IOException {
+        // a German verb form whose Persian went through a wrong English sense: the dictionary's verb, in the same form
+        Lookup l = de("liegt", g("lies", dj("liegen", "verb", "lie|be|be located|stand")), g("دروغ می گوید", null));
+        eq("قرار دارد", l.result(Lang.FA).text, "liegt: lies → قرار دارد, not دروغ می گوید (tells a lie)");
+        l = de("nennt", g("calls", dj("nennen", "verb", "call|name|mention")), g("تماس می گیرد", null));
+        eq("می‌نامد", l.result(Lang.FA).text, "nennt → می‌نامد, not تماس می گیرد (phones)");
+        l = de("funktioniert", g("functions", dj("funktionieren", "verb", "function|work|operate")), g("توابع", null));
+        eq("کار می‌کند", l.result(Lang.FA).text, "funktioniert → کار می‌کند, not توابع (functions, the noun)");
+        // English of the wrong tense or kind: the dictionary's verb (sage → say, not saw; fragen → ask)
+        l = de("sage", g("saw", dj("sagen", "verb", "say|tell")), g("دید", null));
+        eq("say", l.result(Lang.EN).text, "sage → say, not saw");
+        eq("گفتن", l.result(Lang.FA).text, "sage → گفتن, not دید");
+        l = de("fragen", g("questions", dj("fragen", "verb", "ask|question")), g("پرسیدن", dj("fragen", "verb", "پرسیدن|سؤال کردن")));
+        eq("ask", l.result(Lang.EN).text, "fragen → ask, not questions");
+        // a Persian form of the wrong person: the infinitive (درک کنند "they understand" → درک کردن)
+        l = de("verstehe", g("understand", dj("verstehen", "verb", "understand|know|see")), g("درک کنند", null));
+        eq("درک کردن", l.result(Lang.FA).text, "verstehe → درک کردن");
+        // the half word می (darfst): the dictionary's verb
+        l = de("darfst", g("may", null), g("می", null));
+        eq("اجازه داشتن", l.result(Lang.FA).text, "darfst → اجازه داشتن, not می");
+        // gestanden "confessed" (from gestehen) keeps its Persian; sollte keeps باید; danke keeps ممنون
+        l = de("gestanden", g("confessed", dj("stehen", "verb", "stand|suit")), g("اعتراف کرد", null));
+        eq("اعتراف کرد", l.result(Lang.FA).text, "gestanden: confessed → اعتراف کرد stays");
+        l = de("sollte", g("should", dj("sollte", "auxiliary verb", "should")), g("باید", null));
+        eq("باید", l.result(Lang.FA).text, "sollte → باید stays");
+        l = de("danke", g("thanks", dj("Danke!", "interjection", "Thank you!|Thanks!")), g("ممنون", dj("Danke!", "particle", "ممنون|مرسی")));
+        eq("ممنون", l.result(Lang.FA).text, "danke → ممنون stays");
+        // the dictionary's spelling of the same word
+        l = de("wirklich", g("really", dj("wirklich", "adverb", "really|truly", "adjective", "real|true")),
+                g("واقعا", dj("wirklich", "adverb", "واقعاً", "adjective", "واقعی")));
+        eq("واقعاً", l.result(Lang.FA).text, "wirklich → واقعاً");
+
+        // English: may → Mai (the month): the verb können
+        l = en("may", ge("امکان داشتن", dj("may", "verb", "میتوان|امکان داشتن|توانایی داشتن")),
+                ge("Mai", dj("may", "auxiliary verb", "können|dürfen|mögen")));
+        eq("können", l.result(Lang.DE).text, "may → können, not Mai");
+        // today → Heute (the noun): heute
+        l = en("today", ge("امروز", dj("today", "noun", "امروز")), ge("Heute", dj("today", "adverb", "heute|heutzutage", "noun", "Heute|Gegenwart")));
+        eq("heute", l.result(Lang.DE).text, "today → heute");
+        // please keeps Bitte (its German verbs are "to please")
+        l = en("please", ge("لطفا", dj("please", "verb", "لطفا|خوشحال کردن", "adverb", "خواهشمند است")),
+                ge("Bitte", dj("please", "verb", "gefallen|erfreuen")));
+        eq("Bitte", l.result(Lang.DE).text, "please → Bitte stays");
+        // a gloss ("past of to come") is no translation
+        l = en("came", ge("گذشته فعل امدن", dj("come", "verb", "امد|گذشته فعل امدن", "noun", "بتونه سربی")),
+                ge("kam", dj("come", "verb", "kommen|stammen")));
+        eq("امد", l.result(Lang.FA).text, "came → امد, not the gloss گذشته فعل امدن");
+        // a word of another kind than the dictionary's: miss → خانم (Miss), must → باده (wine)
+        l = en("miss", ge("خانم", dj("miss", "noun", "دوشیزه|خطا", "verb", "از دست دادن|گم کردن")),
+                ge("vermissen", dj("miss", "noun", "Fräulein", "verb", "verpassen|vermissen")));
+        eq("از دست دادن", l.result(Lang.FA).text, "miss → از دست دادن, not خانم");
+        l = en("must", ge("باده", dj("must", "verb", "باید|بایست|لابد شدن", "adjective", "فرض", "noun", "باده|پوراب")),
+                ge("muss", dj("must", "noun", "Muss|Most", "auxiliary verb", "müssen|sollen")));
+        eq("باید", l.result(Lang.FA).text, "must → باید, not باده (wine) nor لابد شدن");
+        l = en("already", ge("در حال حاضر", dj("already", "adverb", "قبلا|پیش از این")), ge("bereits", dj("already", "adverb", "bereits|schon")));
+        ok(l.result(Lang.FA).text.startsWith("قبل"), "already → قبلاً, not در حال حاضر (at present): " + l.result(Lang.FA).text);
+    }
+
     static String page(String word, String... kindAndMeaning) {
         StringBuilder t = new StringBuilder("== " + word + " ({{Sprache|Deutsch}}) ==\n");
         for (int i = 0; i < kindAndMeaning.length; i += 2)
@@ -368,6 +445,22 @@ public class LiveAuditTest {
                 new Lookup.Result(Lang.FA, "متحد کردن", Arrays.asList(new Lookup.Sense("verb", Arrays.asList("متحد کردن"))))), "Google", 1, "", "einen");
         m = MeaningSource.loadText(l, net, r);
         eq("einen", lemma(m), "einen (unite): the verb's card");
+        // kleines, base klein: the adjective's card, not the noun Klein's (the app's forms list both)
+        pages.put(Meaning.wiktionaryUrl("de", "klein"), page("klein", "Adjektiv", "von geringer Größe"));
+        pages.put(Meaning.wiktionaryUrl("de", "Klein"), page("Klein", "Substantiv", "Gericht aus Innereien"));
+        l = new Lookup("kleines", Lang.DE, Arrays.asList(
+                new Lookup.Result(Lang.EN, "small", Arrays.asList(new Lookup.Sense("adjective", Arrays.asList("small", "little")))),
+                new Lookup.Result(Lang.FA, "کوچک", new ArrayList<>())), "Google", 1, "", "klein");
+        m = MeaningSource.loadText(l, net, r);
+        eq("klein", lemma(m), "kleines: the card of klein, not of the noun Klein");
+        // denen: the card of the article der, not of den (an abbreviation)
+        pages.put(Meaning.wiktionaryUrl("de", "der"), page("der", "Artikel", "bestimmter Artikel"));
+        pages.put(Meaning.wiktionaryUrl("de", "den"), page("den", "Abkürzung", "Denier"));
+        l = new Lookup("denen", Lang.DE, Arrays.asList(
+                new Lookup.Result(Lang.EN, "those", Arrays.asList(new Lookup.Sense("pronoun", Arrays.asList("to those", "to them")))),
+                new Lookup.Result(Lang.FA, "آن ها", new ArrayList<>())), "Google", 1, "", "denen");
+        m = MeaningSource.loadText(l, net, r);
+        eq("der", lemma(m), "denen: the card of der");
         // a particle's card: the adverb first (not a noun)
         m = new Meaning(Lang.EN, "not");
         m.senses.add(new Meaning.Sense("Noun", "a logical operation", null));

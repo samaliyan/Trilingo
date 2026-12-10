@@ -58,3 +58,13 @@ de	deine	en=determiner:your;pronoun:yours	fa=determiner:مال تو;pronoun:ما
 de	alles	en=pronoun:everything,all	fa=pronoun:همه چیز,همه
 de	alle	en=pronoun:all,everyone,everybody;determiner:all,every	fa=pronoun:همه,همگی;determiner:همه,هر
 de	Morgen	en=noun:morning	fa=noun:صبح
+de	dabei	en=adverb:there,with it,in the process,at the same time	fa=adverb:همراه,در این حین,در عین حال
+de	daran	en=adverb:on it,to it,at that,of it	fa=adverb:به آن,روی آن,در آن
+de	darauf	en=adverb:on it,on that,thereafter,afterwards	fa=adverb:روی آن,بعد از آن
+de	drauf	en=adverb:on it,on top	fa=adverb:روی آن,رویش
+de	drüben	en=adverb:over there,on the other side,yonder	fa=adverb:آن طرف,آنجا
+de	eher	en=adverb:rather,sooner,earlier,more likely	fa=adverb:بیشتر,زودتر,ترجیحاً
+de	hinten	en=adverb:behind,at the back,at the rear	fa=adverb:عقب,پشت
+de	dagegen	en=adverb:against it,on the other hand,in contrast	fa=adverb:مخالف آن,در مقابل,در عوض
+de	dank	en=preposition:thanks to	fa=preposition:به لطف,به خاطر
+de	einzige	en=adjective:only,sole,single	fa=adjective:تنها,یگانه

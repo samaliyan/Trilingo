@@ -131,14 +131,14 @@ their	de=determiner:ihr,ihre,sier	fa=determiner:مال آنها
 uh	de=interjection:äh	fa=interjection:اِ,اوم
 again	de=adverb:wieder,noch einmal,nochmal	fa=adverb:دوباره,باز,دگربار
 maybe	de=adverb:vielleicht,möglicherweise,womöglich	fa=adverb:شاید
-must	de=verb:müssen;noun:Muss,Most	fa=verb:باید;noun:باده,پوراب
+must	de=verb:müssen;noun:Muss,Most	fa=verb:باید,مجبور بودن
 before	de=preposition:vor;adverb:vorher,zuvor,eher,vorn;conjunction:bevor	fa=preposition:قبل از,پیش از,قبل;adverb:پیش
 other	de=adjective:andere,sonstig,anders;noun:andere;determiner:andere	fa=adjective:دیگر;noun:سایر
 wait	de=verb:warten,bedienen;noun:Warten	fa=verb:صبر کردن,منتظر ماندن;noun:انتظار
 stop	de=verb:stoppen,anhalten,stehen bleiben,aufhören;noun:Haltestelle,Busstopp,Stopp,Register	fa=verb:ایستادن,متوقف کردن,دست کشیدن;noun:ایستگاه
 call	de=verb:rufen,anrufen,herbeirufen,nennen;noun:Ruf,Rufen,Anruf,Besuch	fa=verb:صدا زدن,تلفن کردن,خواندن;noun:صدا,دعوت,ندا
 after	de=adverb:darauf,hinterher;preposition:wegen,trotz,hinter,nach;conjunction:nachdem	fa=adverb:پس از;preposition:بعد از,پس از,بعد
-won	de=noun:Won	fa=noun:وون
+won	de=verb:gewann,gewonnen;noun:Won	fa=verb:برنده شد,برد
 talk	de=verb:reden,sprechen;noun:Vortrag,Gespräch,Unterredung	fa=verb:حرف زدن,صحبت کردن,دم زدن;noun:سخنرانی,گفتگو
 away	de=adverb:weg,fort,fern;adjective:weg,fort,abwesend	fa=adverb:دور
 than	de=preposition:als	fa=preposition:از
@@ -147,7 +147,7 @@ home	de=noun:Zuhause,Nest,Elternhaus,Heimat;verb:zielen,anpeilen;adverb:zuhause,
 night	de=noun:Nacht,Übernachtung,Abend;interjection:Nacht!	fa=noun:شب
 put	de=verb:tun,stellen,setzen,bringen;noun:Put	fa=verb:گذاشتن,قرار دادن
 great	de=adjective:großartig,toll,groß;interjection:super,prima;noun:Größe	fa=adjective:عالی,بزرگ
-those	de=determiner:jene	fa=determiner:آن,آنها
+those	de=determiner:jene	fa=determiner:آنها,آن
 last	de=adjective:letzte;determiner:letzte;adverb:zuletzt	fa=adjective:آخرین,گذشته,پیش;determiner:آخرین;adverb:آخر,در آخر
 better	de=adjective:besser;adverb:besser;verb:verbessern	fa=adjective:بهتر;verb:بهتر کردن
 everything	de=pronoun:alles	fa=pronoun:همه‌چیز,هر چیز

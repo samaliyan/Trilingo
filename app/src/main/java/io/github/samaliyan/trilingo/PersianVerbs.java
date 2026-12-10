@@ -102,6 +102,21 @@ final class PersianVerbs {
         return r;
     }
 
+    /**
+     * The infinitive of a present stem with a personal ending and no می, as the last word of a compound verb's
+     * subjunctive (درک کنند → کردن, of درک کردن), or null. Only verbs of the table.
+     */
+    static String infinitiveOfBare(String form) {
+        if (form == null) return null;
+        String s = Text.unifyPersian(Text.clean(form)).replace(Z, "");
+        for (String end : new String[]{"یم", "ید", "ند", "م", "ی", "د"}) {
+            if (!s.endsWith(end) || s.length() - end.length() < 1) continue;
+            String stem = s.substring(0, s.length() - end.length());
+            for (String[] e : TABLE.values()) if (e[1].equals(stem) && !LITERARY.contains(e[0])) return e[0];
+        }
+        return null;
+    }
+
     private static final String[] ENDINGS = {"یم", "ید", "ند", "م", "ی", "د", ""};
 
     /** Literary verbs whose stems are mostly other words today (خواب is خوابیدن, ره a way, نه no). */

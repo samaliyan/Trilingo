@@ -180,6 +180,37 @@ public final class AuditTest {
         f.meaningLemma = "mein";
         f.meaningKind = "Possessivpronomen";
         ok(!has(AuditFlags.check(f), AuditFlags.KIND_MISMATCH), "a Possessivpronomen card for a pronoun");
+        // Persian Wiktionary headings are word kinds too (ضمیر: pronoun)
+        ok(AuditFlags.kind("ضمیر").equals("pronoun") && AuditFlags.kind("شبه جمله").equals("interjection")
+                && AuditFlags.kind("phrase").isEmpty(), "Persian headings, phrase");
+        // a participle whose card is its verb (verstanden → understood, an adjective): fine
+        f = new AuditFlags.Facts();
+        f.typed = "verstanden";
+        f.bases = new ArrayList<>(Arrays.asList("verstehen"));
+        f.shown = lookup("verstanden", Lang.DE, "verstehen", result(Lang.EN, "understood", sense("adjective", "understood")),
+                result(Lang.FA, "فهمیده"));
+        f.meaningLoaded = true;
+        f.meaningEmpty = false;
+        f.meaningLemma = "verstehen";
+        f.meaningKind = "Verb";
+        ok(!has(AuditFlags.check(f), AuditFlags.KIND_MISMATCH), "verstanden: verb card for its participle " + AuditFlags.check(f));
+        // called (adjective) with the card of the verb: fine; a Persian word's card: not compared
+        f = new AuditFlags.Facts();
+        f.typed = "called";
+        f.shown = lookup("called", Lang.EN, "called", result(Lang.DE, "genannt", sense("adjective", "genannt")), result(Lang.FA, "به نام"));
+        f.meaningLoaded = true;
+        f.meaningEmpty = false;
+        f.meaningLemma = "called";
+        f.meaningKind = "Verb";
+        ok(!has(AuditFlags.check(f), AuditFlags.KIND_MISMATCH), "called: verb card for an adjective use");
+        f = new AuditFlags.Facts();
+        f.typed = "بود";
+        f.shown = lookup("بود", Lang.FA, "", result(Lang.EN, "was", sense("verb", "was")), result(Lang.DE, "war"));
+        f.meaningLoaded = true;
+        f.meaningEmpty = false;
+        f.meaningLemma = "بود";
+        f.meaningKind = "اسم";
+        ok(!has(AuditFlags.check(f), AuditFlags.KIND_MISMATCH), "بود: Persian card kinds are not compared");
         // base forms with "!" or "to": the same word
         f = new AuditFlags.Facts();
         f.typed = "danke";

@@ -905,7 +905,7 @@ final class MeaningSource {
     private static final java.util.Map<String, String> ARTICLES = new java.util.HashMap<>();
 
     static {
-        for (String a : new String[]{"den", "dem", "des"}) ARTICLES.put(a, "der");
+        for (String a : new String[]{"den", "dem", "des", "denen", "deren", "dessen"}) ARTICLES.put(a, "der");
         for (String a : new String[]{"eine", "einen", "einem", "einer", "eines"}) ARTICLES.put(a, "ein");
     }
 
@@ -944,8 +944,10 @@ final class MeaningSource {
         List<String> first = new ArrayList<>(), paired = new ArrayList<>(), rest = new ArrayList<>();
         String bf = l.baseForm == null ? "" : Text.clean(l.baseForm);
         if (!bf.isEmpty() && !bf.equalsIgnoreCase(w) && !bf.contains(" ")) {
+            // the service's own spelling wins: kleines → klein, not the noun Klein
             String hit = bf;
-            for (String b : bs) if (b.equalsIgnoreCase(bf)) hit = b;
+            boolean small = Character.isLowerCase(bf.charAt(0)) && Character.isLowerCase(w.charAt(0));
+            if (!bs.contains(bf) && !small) for (String b : bs) if (b.equalsIgnoreCase(bf)) hit = b;
             first.add(hit);
         }
         for (String b : bs) {

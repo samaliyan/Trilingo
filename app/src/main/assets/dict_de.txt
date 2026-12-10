@@ -484,6 +484,16 @@ Tat	en=noun:act,action,deed,crime	fa=noun:عمل,کار
 Schiff	en=noun:ship,boat,nave	fa=noun:کشتی
 König	en=noun:king	fa=noun:پادشاه,شاه
 danach	en=adverb:then,after,afterwards	fa=adverb:بعد از آن,سپس
+dabei	en=adverb:there,with it,in the process,at the same time	fa=adverb:همراه,در این حین,در عین حال
+daran	en=adverb:on it,to it,at that,of it	fa=adverb:به آن,روی آن,در آن
+darauf	en=adverb:on it,on that,thereafter,afterwards	fa=adverb:روی آن,بعد از آن
+drauf	en=adverb:on it,on top	fa=adverb:روی آن,رویش
+drüben	en=adverb:over there,on the other side,yonder	fa=adverb:آن طرف,آنجا
+eher	en=adverb:rather,sooner,earlier,more likely	fa=adverb:بیشتر,زودتر,ترجیحاً
+hinten	en=adverb:behind,at the back,at the rear	fa=adverb:عقب,پشت
+dagegen	en=adverb:against it,on the other hand,in contrast	fa=adverb:مخالف آن,در مقابل,در عوض
+dank	en=preposition:thanks to	fa=preposition:به لطف,به خاطر
+einzige	en=adjective:only,sole,single	fa=adjective:تنها,یگانه
 Lernen	en=noun:study,learning	fa=noun:یادگیری
 lernen	en=verb:learn	fa=verb:یاد گرفتن,آموختن
 deswegen	en=adverb:therefore,hence,for this reason	fa=adverb:به همین دلیل,بنابراین
@@ -612,7 +622,7 @@ Team	en=noun:team	fa=noun:تیم
 General	en=noun:general	fa=noun:ژنرال
 vorher	en=adverb:before,previously	fa=adverb:قبلاً,پیش از آن
 Schluss	en=noun:end,close,conclusion,closure	fa=noun:پایان,آخر
-mögen	en=verb:like,may	fa=verb:دوست داشتن
+mögen	en=verb:like,may	fa=verb:دوست داشتن,خواستن
 perfekt	en=adjective:perfect	fa=adjective:کامل,عالی,بی‌نقص
 Handy	en=noun:mobile phone,cell phone	fa=noun:موبایل,تلفن همراه
 acht	en=number:eight	fa=number:هشت
@@ -632,7 +642,7 @@ plötzlich	en=adverb:suddenly	fa=adverb:ناگهان,یکدفعه
 Hole	en=verb:fetch,get	fa=verb:آوردن
 Tisch	en=noun:table	fa=noun:میز
 jemals	en=adverb:ever	fa=adverb:هرگز,تا حالا
-liegen	en=verb:lie,be located	fa=verb:دراز کشیدن,قرار داشتن
+liegen	en=verb:lie,be located	fa=verb:قرار داشتن,دراز کشیدن
 verkaufen	en=verb:sell	fa=verb:فروختن
 gefährlich	en=adjective:dangerous,risky,hazardous	fa=adjective:خطرناک
 anfangen	en=verb:start,begin	fa=verb:شروع کردن,شروع شدن
