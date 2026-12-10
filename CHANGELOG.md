@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.42 — 2026-12-10
+
+- **Persian and German of one kind**: an English word that is a noun and a verb is no longer shown as a verb in one language and a noun in the other. hop → لی لی کردن · hüpfen (not رازک, the plant), climb → بالا رفتن · klettern (not Aufstieg), stand → ایستادن · stehen.
+- **Dictionary**: view → منظره (not ویو); mop, load and hop got their Persian verbs (تی کشیدن, بار کردن, لی لی کردن).
+
 ## 1.41 — 2026-12-10
 
 - **A verb is shown as a verb in Persian**: when the answer was a noun, the Persian verb comes first, the noun after it. schneien → برف باریدن (not برف), riechen → بوییدن (not بو), zischen → هیس کردن, vergeuden → هدر دادن (not زباله), sneeze → عطسه کردن. For a verb neither dictionary has, the app asks once more for the English verb with "to".

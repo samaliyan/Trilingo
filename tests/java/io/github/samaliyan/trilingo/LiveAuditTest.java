@@ -321,7 +321,10 @@ public class LiveAuditTest {
         // stand → Stand (the noun) keeps its capital, though "stand" is also a form of stehen
         l0 = en("stand", CoreTest.gObj("ایستادن", "en", null, "\"en\""),
                 CoreTest.gObj("Stand", "en", "[{\"pos\":\"noun\",\"terms\":[\"Stand\",\"Ständer\"]},{\"pos\":\"verb\",\"terms\":[\"stehen\"]}]", "\"en\""));
-        eq("Stand", l0.result(Lang.DE).text, "stand → Stand");
+        eq("stehen", l0.result(Lang.DE).text, "stand → stehen, a verb as ایستادن is");
+        l0 = en("stand", CoreTest.gObj("جایگاه", "en", "[{\"pos\":\"noun\",\"terms\":[\"جایگاه\"]}]", "\"en\""),
+                CoreTest.gObj("Stand", "en", "[{\"pos\":\"noun\",\"terms\":[\"Stand\",\"Ständer\"]},{\"pos\":\"verb\",\"terms\":[\"stehen\"]}]", "\"en\""));
+        eq("Stand", l0.result(Lang.DE).text, "stand → Stand (both nouns) keeps its capital");
         // food → Essen keeps its capital (no verb)
         l0 = en("food", CoreTest.gObj("غذا", "en", null, "\"en\""), CoreTest.gObj("Essen", "en", null, "\"en\""));
         eq("Essen", l0.result(Lang.DE).text, "food → Essen");
@@ -379,6 +382,19 @@ public class LiveAuditTest {
         // English: a verb answered in Persian with the noun (sneeze → "niesen" · عطسه): the verb
         l = en("sneeze", ge("عطسه", null), ge("niesen", dj("niesen", "verb", "sneeze")));
         eq("عطسه کردن", l.result(Lang.FA).text, "sneeze → عطسه کردن, not عطسه");
+        // a noun and a verb answered as one kind in Persian, the other in German: both of the dictionary's kind
+        l = en("hop", ge("رازک", dj("hop", "noun", "رازک|آبجو", "verb", "لی لی کردن|جست وخیز کوچک کردن")),
+                ge("hüpfen", dj("hop", "verb", "hüpfen", "noun", "Hopfen")));
+        eq("لی لی کردن", l.result(Lang.FA).text, "hop → لی لی کردن as hüpfen, not رازک, the plant");
+        eq("hüpfen", l.result(Lang.DE).text, "hop → hüpfen stays");
+        l = en("climb", ge("بالا رفتن", dj("climb", "verb", "بالا رفتن|صعود کردن")),
+                ge("Aufstieg", dj("climb", "noun", "Aufstieg|Anstieg", "verb", "klettern|steigen")));
+        eq("klettern", l.result(Lang.DE).text, "climb → klettern as بالا رفتن, not Aufstieg");
+        eq("verb", kinds(l.result(Lang.DE)).get(0), "climb: German verb first");
+        // the same kind already: nothing changes
+        l = en("snow", ge("برف", dj("snow", "noun", "برف", "verb", "برف آمدن")), ge("Schnee", dj("snow", "noun", "Schnee", "verb", "schneien")));
+        eq("Schnee", l.result(Lang.DE).text, "snow → Schnee stays");
+        eq("برف", l.result(Lang.FA).text, "snow → برف stays (both nouns)");
         // a word whose dictionary meaning is a noun first keeps the noun (snow → "Schnee" · برف)
         l = en("snow", ge("برف", null), ge("Schnee", dj("Schnee", "noun", "snow")));
         eq("برف", l.result(Lang.FA).text, "snow → برف stays");

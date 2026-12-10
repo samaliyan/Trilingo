@@ -206,3 +206,8 @@ en	browse	fa	verb:مرور	verb:مرور کردن,گشتن	the verb was a noun
 en	dearth	de	verb:Hungersnot,Mangel	noun:Mangel,Knappheit	a noun
 en	dearth	fa	verb:قحطی	noun:کمبود,قحطی	a noun, not a verb
 de	Ritt	fa	noun:راندن,سواری کردن	noun:سواری,اسب‌سواری	a noun: the ride, not the verbs راندن, سواری کردن
+
+en	hop	fa	noun:رازک,خمل	verb:لی لی کردن,جهیدن,پریدن;noun:رازک	the verb first, as in German (hüpfen); رازک is the plant
+en	view	fa	noun:ویو;verb:دیدن	noun:منظره,دید,نظر;verb:دیدن	ویو is a transliteration, not Persian
+en	mop	fa	noun:زمینشوی	noun:تی,زمین‌شوی;verb:تی کشیدن	the verb was missing
+en	load	fa	noun:بار	noun:بار;verb:بار کردن,بار زدن	the verb was missing

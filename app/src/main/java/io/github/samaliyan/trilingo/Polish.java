@@ -98,7 +98,56 @@ final class Polish {
                 out.set(i, m);
             }
         }
-        return changed ? new Lookup(l.query, l.source, out, l.service, l.time, l.suggestion, l.baseForm, l.sense) : l;
+        Lookup done = changed ? new Lookup(l.query, l.source, out, l.service, l.time, l.suggestion, l.baseForm, l.sense) : l;
+        return sameKind(done);
+    }
+
+    /**
+     * An English word that is a noun and a verb (hop, hug, climb) answered as one kind in Persian and the other in
+     * German (hop → رازک, the plant · hüpfen): both shown as one kind, the English dictionary's first German kind
+     * (else the Persian answer's), each from its own list of that kind when the service gave one.
+     */
+    Lookup sameKind(Lookup l) {
+        if (l == null || l.source != Lang.EN) return l;
+        String q = Text.clean(l.query);
+        if (q.isEmpty() || q.contains(" ") || !Character.isLowerCase(q.charAt(0))) return l;
+        Lookup.Result fa = l.result(Lang.FA), de = other(l);
+        if (fa == null || de == null) return l;
+        String fk = kindOf(fa, true), dk = kindOf(de, false);
+        if (!major(fk) || !major(dk) || fk.equals(dk)) return l;
+        String target = null;
+        Dict.Entry e = enDict == null ? null : enDict.own(q.toLowerCase(Locale.ROOT), null);
+        List<Lookup.Sense> d = e == null ? null : e.targets.get(Lang.DE);
+        if (d != null && !d.isEmpty()) target = MeaningSource.coarse(d.get(0).pos);
+        if (!major(target)) target = fk;
+        Lookup.Result nf = toKind(fa, fk, target), nd = toKind(de, dk, target);
+        if (nf == fa && nd == de) return l;
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result x : l.results) rs.add(x == fa ? nf : x == de ? nd : x);
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, l.sense);
+    }
+
+    private static boolean major(String k) {
+        return "noun".equals(k) || "verb".equals(k) || "adjective".equals(k);
+    }
+
+    /** The word kind of the group holding the main word; a Persian verb with no group is a verb. */
+    private static String kindOf(Lookup.Result r, boolean persian) {
+        for (Lookup.Sense s : r.senses)
+            for (String t : s.terms) if (persian ? same(t, r.text) : sameText(t, r.text)) return MeaningSource.coarse(s.pos);
+        return persian && persianVerb(r.text) ? "verb" : "";
+    }
+
+    /** The result with its first group of word kind {@code target} first and its first word the main word. */
+    private static Lookup.Result toKind(Lookup.Result r, String kind, String target) {
+        if (kind.equals(target)) return r;
+        Lookup.Sense hit = null;
+        for (Lookup.Sense s : r.senses) if (hit == null && MeaningSource.coarse(s.pos).equals(target) && !s.terms.isEmpty()) hit = s;
+        if (hit == null) return r;
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(hit);
+        for (Lookup.Sense s : r.senses) if (s != hit) senses.add(s);
+        return new Lookup.Result(r.lang, Text.clean(hit.terms.get(0)), senses);
     }
 
     /** The Persian word list (Lexicon sets it), to put back a missing madda; null in tests that need none. */

@@ -1181,7 +1181,7 @@ credit	de=verb:annehmen,für bare Münze nehmen,gutschreiben,anrechnen;noun:Glau
 ugh	de=interjection:igitt,pfui	fa=interjection:ایش
 discuss	de=verb:besprechen,diskutieren,erörtern	fa=verb:بحث کردن
 research	de=noun:Forschung,Untersuchung;verb:erforschen,forschen	fa=noun:مطالعه,بررسی,تحقیق;verb:پژوهیدن
-view	de=noun:Sicht,Aussicht,Anblick,Aufruf;verb:sehen,anschauen	fa=noun:ویو;verb:دیدن
+view	de=noun:Sicht,Aussicht,Anblick,Aufruf;verb:sehen,anschauen	fa=noun:منظره,دید,نظر;verb:دیدن
 chair	de=noun:Stuhl,Sessel,Lehrstuhl;verb:Vorsitz m führen	fa=noun:صندلی,کرسی
 strike	de=verb:streichen,schlagen,prägen,scheinen;noun:Strike,Streik,Schlag	fa=verb:زدن;noun:ضربه,اعتصاب,اصابت
 fill	de=verb:füllen,sich füllen,besetzen;noun:Füllung,Füllmaterial	fa=verb:پر کردن,پر شدن,آکندن
@@ -1597,7 +1597,7 @@ curious	de=adjective:neugierig,kurios	fa=adjective:کنجکاو
 candy	de=noun:Bonbon,Süßigkeit,Konfekt,Candy;verb:kandieren	fa=noun:آبنبات
 bone	de=noun:Bein,Knochen,Gebeine,Gräte	fa=noun:استخوان,است,استخون
 edge	de=noun:Rand,Seite,Kante,Vorsprung;verb:schieben,verschieben	fa=noun:کنار,ضلع,یال
-load	de=noun:Last,Ladung,Belastung,Beschickung;verb:laden	fa=noun:بار
+load	de=noun:Last,Ladung,Belastung,Beschickung;verb:laden	fa=noun:بار;verb:بار کردن,بار زدن
 boom	de=verb:blühen,florieren,boomen,dröhnen;noun:Dröhnen,Boom,Aufschwung,Baum;interjection:Bumm	fa=noun:رونق
 former	de=noun:alt,früher,ehemalig,ersterer	fa=noun:سابق,قدیم,اسبق,اولی
 holiday	de=noun:Feiertag,gesetzlicher Feiertag,Urlaub;verb:reisen,eine Ferienreise machen,urlauben	fa=noun:تعطیل
@@ -2335,7 +2335,7 @@ corpse	de=noun:Leiche,Leichnam	fa=noun:جسد,جنازه,کالبد
 worthy	de=adjective:würdig	fa=adjective:اهل,لایق,سزاوار
 scale	de=noun:Skala,Ausmaß,Maßstab,Tonleiter;verb:skalieren,besteigen,entschuppen,schuppen	fa=noun:مقیاس,فلس,اندازه,پولک
 academy	de=noun:Akademie,akademische Einrichtung	fa=noun:آکادمی,فرهنگستان
-hop	de=verb:hüpfen;noun:Hopfen	fa=noun:رازک,خمل
+hop	de=verb:hüpfen;noun:Hopfen	fa=verb:لی لی کردن,جهیدن,پریدن;noun:رازک
 Judges	de=proper noun:Richter,Buch der Richter	fa=proper noun:کتاب داوران
 furniture	de=noun:Ausrüstung,Einrichtung,Ausstattung,Geschirr	fa=noun:اثاثیه,مبلمان,اثاث
 engineer	de=noun:Ingenieur,Ingenieurin,Lokomotivführer	fa=noun:مهندس
@@ -4607,7 +4607,7 @@ strategic	de=adjective:strategisch	fa=adjective:راهبردی,استراتژی�
 immense	de=adjective:immens	fa=adjective:پهناور,بیکران
 heartless	de=adjective:herzlos	fa=adjective:بیدل
 protector	de=noun:Protektor,Beschützer	fa=noun:نگهدار,حامی,حافظ
-mop	de=noun:Mopp,Wischmopp,Schrubber;verb:moppen,nass wischen	fa=noun:زمینشوی
+mop	de=noun:Mopp,Wischmopp,Schrubber;verb:moppen,nass wischen	fa=noun:تی,زمین‌شوی;verb:تی کشیدن
 sol	de=noun:Sol	fa=noun:سل
 atom	de=noun:Atom	fa=noun:اتم
 unload	de=verb:entladen,ausladen	fa=verb:پیاده کردن
