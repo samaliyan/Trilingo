@@ -4,9 +4,6 @@
 
 - **A German verb no list knows, answered in a form of the Persian verb**: shown as the infinitive. warnen → هشدار دادن (not هشدار دهد), stammen → سرچشمه گرفتن (not سرچشمه می گیرند).
 - **"to …" read word for word**: zischen → هیس کردن, not به هیس کردن.
-
-## 1.44 — 2026-12-11
-
 - **The keyboard stays down when the app opens**: the tab bar at the bottom (Learn, Practice, Me) is seen at once; a tap on the field brings the keyboard up. Opened from the widget or the quick-settings tile, the keyboard still comes up.
 - **Saved words get the corrected answer**: a word looked up before an update was shown from the history as it was saved, so schneien still showed برف. After an update such a word is shown at once as before and then asked again when online: schneien → برف باریدن.
 

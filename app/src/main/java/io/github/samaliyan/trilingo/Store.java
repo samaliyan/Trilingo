@@ -166,7 +166,8 @@ final class Store {
         } catch (Exception e) {
             return;
         }
-        if (p.getLong(K_HISTORY_CODE, -1) == code) return;
+        // nothing saved yet (a new install): nothing to mark, and nothing written
+        if (h.items().isEmpty() || p.getLong(K_HISTORY_CODE, -1) == code) return;
         java.util.Set<String> s = new java.util.HashSet<>(p.getStringSet(K_STALE, new java.util.HashSet<>()));
         for (Lookup l : h.items()) s.add(Text.key(l.query));
         p.edit().putLong(K_HISTORY_CODE, code).putStringSet(K_STALE, s).apply();
@@ -330,7 +331,11 @@ final class Store {
 
     /** True before the app has saved any setting (a new install). */
     boolean isNew() {
-        return p.getAll().isEmpty();
+        // the history's version marks (markStale) are written when the history is read: not a sign of use
+        java.util.Set<String> k = new java.util.HashSet<>(p.getAll().keySet());
+        k.remove(K_HISTORY_CODE);
+        k.remove(K_STALE);
+        return k.isEmpty();
     }
 
     /** The quick-translate bubble over other apps is switched on. */
