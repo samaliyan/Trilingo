@@ -179,9 +179,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
 
         boolean hasText = incomingText(getIntent()) != null;
+        // Opened from the app icon the keyboard stays down, so the tab bar at the bottom (Learn, Practice, Me)
+        // is seen; a tap on the field brings it up. From the widget or the tile (OPEN) it comes up at once.
+        boolean typeNow = saved == null && !hasText && ACTION_OPEN.equals(getIntent().getAction());
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
-                | (hasText || saved != null ? WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN
-                : WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE));
+                | (typeNow ? WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+                : WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN));
         tabRoot = TabBar.openedAsTab(this);
         build();
         updateChips();
@@ -197,15 +200,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }));
         // After a rotation the restored text triggers onTextChanged by itself (shown again from the history).
         if (saved == null) {
-            wantKeyboard = !hasText;
+            wantKeyboard = typeNow;
             handleIntent(getIntent());
-        } else if (saved.getBoolean("afterIntro", false)) {
-            // The screen was made anew while the introduction was open over it (Android may do this): the
-            // keyboard it was to open when the introduction closes still comes up — onRestart() is not called
-            // for a new screen, and the restored window would keep the keyboard hidden.
-            getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
-                    | WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
-            if (Text.clean(input.getText().toString()).isEmpty()) showKeyboard();
         }
 
         // the app-wide voice: once it is known which languages it has, the result gets its speaker buttons
@@ -225,10 +221,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     @Override protected void onRestart() {
         super.onRestart();
-        if (afterIntro) {
-            afterIntro = false;
-            if (Text.clean(input.getText().toString()).isEmpty()) showKeyboard();
-        }
+        if (afterIntro) afterIntro = false;     // the keyboard stays down: the tab bar is seen first
     }
 
     @Override protected void onNewIntent(Intent intent) {
@@ -692,7 +685,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             showLookup(offline, forced == null && prep.number < 0 && prep.decimal == null, umlautFixed);
             shownFor = Text.key(q);
             scheduleSave(offline, now);
-            boolean refresh = Dict.SERVICE.equals(offline.service) || Compounds.SERVICE.equals(offline.service);
+            boolean refresh = Dict.SERVICE.equals(offline.service) || Compounds.SERVICE.equals(offline.service)
+                    // saved by an older version (an answer since corrected): asked again, the saved one shown meanwhile
+                    || offline == cached && cached.sense.isEmpty() && store.stale(query);
             if (!refresh || !online()) return;
         }
         final Lookup instant = offline;
@@ -795,6 +790,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                     scroll.post(() -> scroll.scrollTo(0, y));
                     shownFor = Text.key(q);
                     scheduleSave(r, now);
+                    store.fresh(query);
                     return;
                 }
                 Lookup shownNow = r;

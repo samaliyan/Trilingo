@@ -30,7 +30,8 @@ final class Store {
     private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_BUBBLE = "bubble";
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_DICTATION = "dictationLang";
     /** Keys that describe this phone, not the user's choices: not part of a backup. */
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE));
+    private static final String K_HISTORY_CODE = "historyCode", K_STALE = "staleLookups";
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE));
 
     private static History history;
 
@@ -144,9 +145,45 @@ final class Store {
     /** One History object for the whole process (the file is read once). */
     static History history(Context c) {
         synchronized (HISTORY_LOCK) {
-            if (history == null) history = new History(new File(c.getApplicationContext().getFilesDir(), "history.json"));
+            if (history == null) {
+                history = new History(new File(c.getApplicationContext().getFilesDir(), "history.json"));
+                markStale(c.getApplicationContext(), history);
+            }
             return history;
         }
+    }
+
+    /**
+     * After an update every saved lookup is marked as made by an older version: shown at once as before, but
+     * asked again when online, so a word saved with an answer since corrected (schneien · برف) gets the new one.
+     */
+    private static void markStale(Context app, History h) {
+        SharedPreferences p = app.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        long code;
+        try {
+            android.content.pm.PackageInfo pi = app.getPackageManager().getPackageInfo(app.getPackageName(), 0);
+            code = android.os.Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
+        } catch (Exception e) {
+            return;
+        }
+        if (p.getLong(K_HISTORY_CODE, -1) == code) return;
+        java.util.Set<String> s = new java.util.HashSet<>(p.getStringSet(K_STALE, new java.util.HashSet<>()));
+        for (Lookup l : h.items()) s.add(Text.key(l.query));
+        p.edit().putLong(K_HISTORY_CODE, code).putStringSet(K_STALE, s).apply();
+    }
+
+    /** The saved lookup for this text was made by an older version of the app ({@link #markStale}). */
+    boolean stale(String q) {
+        return p.getStringSet(K_STALE, java.util.Collections.emptySet()).contains(Text.key(q));
+    }
+
+    /** This text's lookup was asked again: no longer stale. */
+    void fresh(String q) {
+        java.util.Set<String> s = p.getStringSet(K_STALE, java.util.Collections.emptySet());
+        if (!s.contains(Text.key(q))) return;
+        java.util.Set<String> n = new java.util.HashSet<>(s);
+        n.remove(Text.key(q));
+        p.edit().putStringSet(K_STALE, n).apply();
     }
 
     /** The learning plan (Learn): one per app, kept in course.json. */

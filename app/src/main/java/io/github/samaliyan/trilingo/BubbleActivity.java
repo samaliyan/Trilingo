@@ -244,7 +244,8 @@ public final class BubbleActivity extends Activity {
         Lookup instant = history.find(q, prep.source);
         if (instant == null) instant = Lexicon.resolver().offline(prep, false, System.currentTimeMillis());
         if (instant != null) show(instant);
-        if (instant != null && !Dict.SERVICE.equals(instant.service) && !Compounds.SERVICE.equals(instant.service)) {
+        if (instant != null && !Dict.SERVICE.equals(instant.service) && !Compounds.SERVICE.equals(instant.service)
+                && !(instant.sense.isEmpty() && store.stale(q))) {
             busy.setVisibility(View.INVISIBLE);
             if (save) keep(instant);
             return;
@@ -265,6 +266,7 @@ public final class BubbleActivity extends Activity {
                 busy.setVisibility(View.INVISIBLE);
                 if (res != null && !MainActivity.echoes(res)) {
                     show(res);
+                    store.fresh(q);
                     if (save) keep(res);            // not while the word is still being typed
                 } else if (first == null) {
                     Lookup any = Lexicon.resolver().offline(prep, true, System.currentTimeMillis());

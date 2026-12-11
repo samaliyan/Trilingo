@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.44 — 2026-12-11
+
+- **The keyboard stays down when the app opens**: the tab bar at the bottom (Learn, Practice, Me) is seen at once; a tap on the field brings the keyboard up. Opened from the widget or the quick-settings tile, the keyboard still comes up.
+- **Saved words get the corrected answer**: a word looked up before an update was shown from the history as it was saved, so schneien still showed برف. After an update such a word is shown at once as before and then asked again when online: schneien → برف باریدن.
+
 ## 1.43 — 2026-12-10
 
 - **Fix**: when Persian and German are brought to one kind, only a word the dictionary has for that kind is shown. In 1.42 skate showed ادم پست (the first word of the service's noun list); now اسکیت.

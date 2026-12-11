@@ -117,7 +117,7 @@ adb install -r "$APK" || { echo "install failed"; exit 1; }
 adb logcat -c
 adb shell settings put global window_animation_scale 0
 
-# 1. First start: the introduction (4 pages and the learning profile), then the main screen with the keyboard up
+# 1. First start: the introduction (4 pages and the learning profile), then the main screen, keyboard down
 adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 3
 shot 00_intro_1
 expect "Translate in a moment"
@@ -139,25 +139,14 @@ expect "explanations: Persian" "^Explanations in: Persian$"
 tap "Get started"
 sleep 2.5
 shot 01_first_start
-if keyboard_up 10; then KB=1; log "ok: keyboard open on first start"; else
-  KB=0; fail "keyboard not open on first start"
-  # why: is the field focused, which window has focus, did the app ask for the keyboard
-  { echo "--- first start, no keyboard ---"
-    adb shell dumpsys input_method | grep -E "mInputShown|mShowRequested|mCurFocusedWindow=|mServedView|mCurClient=|mCurMethodId" | head -12
-    adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp" | head -4
-    grep -o 'focused="true"[^>]*' "$OUT/01_first_start.xml" | head -3
-    adb logcat -d | grep -E "$PKG|InputMethod|ImeTracker" | tail -40
-  } > "$OUT/first_start_keyboard.txt" 2>&1
-  sed 's/^/[ui]   /' "$OUT/first_start_keyboard.txt" | head -30
-fi
-# 1.10: closed with Back, the keyboard stays closed (it used to come back up twice)
-if [ "$KB" -gt 0 ]; then
-  back
-  sleep 3.5
-  KB=$(adb shell dumpsys input_method | grep -c "mInputShown=true")
-  [ "$KB" -eq 0 ] && log "ok: keyboard stays closed" || fail "keyboard came back after Back"
-  tap "search field" "^Type a word$" > /dev/null || true
-fi
+# 1.43+: from the app icon the keyboard stays down, so the tab bar is seen; a tap on the field brings it up
+if keyboard_up 3; then fail "keyboard open on first start (it hides the tab bar)"; back; sleep 1
+else log "ok: keyboard down on first start"; fi
+expect "Learn tab" "^Learn$"
+expect "Me tab" "^Me$"
+tap "search field" "^Type a word$" > /dev/null || true
+if keyboard_up 10; then log "ok: keyboard up after a tap on the field"; back; sleep 1
+else fail "keyboard not up after a tap on the field"; fi
 expect "English · German · Persian"
 expect "Type a word"
 
