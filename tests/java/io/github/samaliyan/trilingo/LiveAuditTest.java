@@ -379,6 +379,11 @@ public class LiveAuditTest {
         // a Persian verb stays (warnen → هشدار دادن); a noun typed with a small letter that is a noun too stays
         l = de("warnen", g("warn", dj("warnen", "verb", "warn")), g("هشدار دادن", null));
         eq("هشدار دادن", l.result(Lang.FA).text, "warnen: a Persian verb stays");
+        // a conjugated Persian answer for a German infinitive: the infinitive (warnen → هشدار دهد: هشدار دادن)
+        l = de("warnen", g("warn", dj("warnen", "verb", "warn")), g("هشدار دهد", null));
+        eq("هشدار دادن", l.result(Lang.FA).text, "warnen: هشدار دهد → هشدار دادن");
+        l = de("stammen", g("originate", dj("stammen", "verb", "originate|come from")), g("سرچشمه می گیرند", null));
+        eq("سرچشمه گرفتن", l.result(Lang.FA).text, "stammen: سرچشمه می گیرند → سرچشمه گرفتن");
         // English: a verb answered in Persian with the noun (sneeze → "niesen" · عطسه): the verb
         l = en("sneeze", ge("عطسه", null), ge("niesen", dj("niesen", "verb", "sneeze")));
         eq("عطسه کردن", l.result(Lang.FA).text, "sneeze → عطسه کردن, not عطسه");
@@ -410,6 +415,10 @@ public class LiveAuditTest {
         l = eng.translate("zischen", Lang.DE, Services.GOOGLE, 1);
         eq("هیس کردن", l.result(Lang.FA).text, "zischen → هیس کردن (asked again with to hiss)");
         eq("verb", kinds(l.result(Lang.FA)).get(0), "zischen: a verb");
+        // "to hiss" read word for word: به هیس کردن, the به of "to" left out
+        f.answers.put("sl=en&tl=fa", ge("به هیس کردن", null));
+        l = eng.translate("zischen", Lang.DE, Services.GOOGLE, 1);
+        eq("هیس کردن", l.result(Lang.FA).text, "zischen → هیس کردن, not به هیس کردن");
         // the verb from the answer's verb list when its main word is no verb
         f.answers.put("sl=en&tl=fa", ge("اتلاف", dj("waste", "noun", "اتلاف|زباله", "verb", "هدر دادن|تلف کردن")));
         f.answers.put("sl=de&tl=en", g("waste", dj("vergeuden", "verb", "waste|squander")));

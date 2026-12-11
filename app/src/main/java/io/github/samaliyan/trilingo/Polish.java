@@ -411,7 +411,13 @@ final class Polish {
         Dict.Entry e;
         if (l.source == Lang.DE && deDict != null) {
             String base = germanVerbBase(l, q);
-            if (base == null) return verbOfEnglish(l, r, q, main, inf);
+            if (base == null) {
+                Lookup.Result x = verbOfEnglish(l, r, q, main, inf);
+                // a German infinitive no list knows, given in Persian in a form of a verb (warnen → "warn" ·
+                // هشدار دهد): the infinitive, as for a known one (هشدار دادن)
+                if (x != r || inf == null || !englishBase(other(l)) || !q.toLowerCase(Locale.GERMAN).endsWith("n")) return x;
+                base = q.toLowerCase(Locale.GERMAN);
+            }
             e = deDict.exact(base);
             List<String> v = verbs(e);
             if (!v.isEmpty() && !listed(e.targets.get(Lang.FA), main) && !ownWord(l, r, main)) {
@@ -623,20 +629,28 @@ final class Polish {
         if (answer == null) return l;
         Lookup.Result fa = l.result(Lang.FA);
         String verb = null;
-        String t = Text.clean(answer.text);
+        String t = withoutTo(answer.text);
         if (persianVerb(t)) {
             String inf = persianInfinitive(t);
             verb = PersianVerbs.isVerbInfinitive(t) || PersianVerbs.isInfinitive(t) || inf == null ? t : inf;
         }
         List<String> more = new ArrayList<>();
         for (Lookup.Sense s : answer.senses)
-            if (MeaningSource.coarse(s.pos).equals("verb")) for (String x : s.terms) if (persianVerb(Text.clean(x))) more.add(Text.clean(x));
+            if (MeaningSource.coarse(s.pos).equals("verb")) for (String x : s.terms) if (persianVerb(withoutTo(x))) more.add(withoutTo(x));
         if (verb == null && !more.isEmpty()) verb = more.get(0);
         if (verb == null || fa == null) return l;
         Lookup.Result r = verbFirst(l, fa, Text.clean(fa.text), verb, more);
         List<Lookup.Result> rs = new ArrayList<>();
         for (Lookup.Result x : l.results) rs.add(x == fa ? r : x);
         return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, l.sense);
+    }
+
+    /** The Persian of "to …" read word for word (به هیس کردن): without the به before an infinitive. */
+    private static String withoutTo(String fa) {
+        String t = Text.clean(fa);
+        if (!t.startsWith("به ")) return t;
+        String rest = t.substring(3).trim();
+        return PersianVerbs.isVerbInfinitive(rest) || PersianVerbs.isInfinitive(rest) || persianInfinitive(rest) != null && rest.equals(persianInfinitive(rest)) ? rest : t;
     }
 
     /** A Persian verb in any form: an infinitive, a conjugated or compound verb, an order, a modal word or است. */
