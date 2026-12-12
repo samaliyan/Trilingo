@@ -86,6 +86,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private boolean tabRoot;
     /** The keyboard is up and leaves too little room: the tab bar makes room for it. */
     private boolean tabBarCramped;
+    /** The keyboard is up. */
+    private boolean keyboardShown;
 
     /** Source language chosen with the chips; null = automatic. */
     private Lang forced;
@@ -520,16 +522,18 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         updateFieldButtons();
         updateTabBar();
         // Suggestions belong to typing: when the keyboard closes (Back, scrolling …) they go away.
-        // The tab bar stays above the keyboard, so it is always in sight; only when the window left over
-        // is short (landscape, a small phone) does it make room for the keyboard.
+        // With an empty field the tab bar stays above the keyboard, so it is in sight when the app opens to
+        // type (the widget, the tile). Once a word is typed the result needs the room, and on a short window
+        // (landscape, a small phone) it always does: then the tab bar makes room for the keyboard.
         root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             android.graphics.Rect r = new android.graphics.Rect();
             root.getWindowVisibleDisplayFrame(r);
             boolean keyboard = root.getRootView().getHeight() - r.bottom > ui.dp(150);
             if (!keyboard && suggestScroll.getVisibility() == View.VISIBLE) suggestScroll.setVisibility(View.GONE);
             boolean cramped = keyboard && r.height() < ui.dp(TAB_BAR_ROOM);
-            if (cramped != tabBarCramped) {
+            if (cramped != tabBarCramped || keyboard != keyboardShown) {
                 tabBarCramped = cramped;
+                keyboardShown = keyboard;
                 root.post(this::updateTabBar);       // not while this layout pass is running
             }
         });
@@ -540,7 +544,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     private void updateTabBar() {
         if (tabBar == null) return;
-        int v = tabRoot && !tabBarCramped ? View.VISIBLE : View.GONE;
+        boolean typing = keyboardShown && input != null && !Text.clean(input.getText().toString()).isEmpty();
+        int v = tabRoot && !tabBarCramped && !typing ? View.VISIBLE : View.GONE;
         if (tabBar.getVisibility() != v) tabBar.setVisibility(v);
     }
 
@@ -597,6 +602,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     private void onTextChanged() {
         if (!settingText) fromOutside = false;
+        updateTabBar();                           // typing: the result gets the tab bar's room
         if (forcedOnce) {                         // the language was for the opened word only
             forcedOnce = false;
             forced = null;

@@ -2,7 +2,7 @@
 
 ## 1.46 — 2026-12-12
 
-- **The tab bar stays in sight above the keyboard**: opened from the widget's search bar or the quick-settings tile, the app is ready to type with the keyboard up, and Learn, Practice and Me are seen above it (on a short screen, such as sideways, the tab bar still makes room for the keyboard). From the app icon the keyboard stays down.
+- **The tab bar stays in sight above the keyboard**: opened from the widget's search bar or the quick-settings tile, the app is ready to type with the keyboard up, and Learn, Practice and Me are seen above it. Once a word is typed the result gets that room (and on a short screen, such as sideways, the tab bar always makes room for the keyboard). From the app icon the keyboard stays down.
 
 ## 1.45 — 2026-12-11
 
