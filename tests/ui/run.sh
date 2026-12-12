@@ -1063,13 +1063,14 @@ expect "house|home" "(?i)(house|home)"
 tap "Copy English"
 shot 08_copied 0.3
 
-# 8. Recent words (empty field), long-press menu; 1.46: the keyboard stays down after opening from the
-#    widget/tile (it would hide the tab bar)
+# 8. Recent words (empty field), long-press menu; the keyboard is up after opening from the widget/tile,
+#    1.46: with the tab bar in sight above it
 open_app
 shot 09_recent_keyboard 1.5
-if keyboard_up 3; then fail "keyboard open after OPEN (it hides the tab bar)"; back; sleep 0.5
-else log "ok: keyboard down after OPEN"; fi
-expect "Learn tab after OPEN" "^Learn$"
+if keyboard_up 10; then log "ok: keyboard open"; else fail "keyboard not open after OPEN"; fi
+expect "Learn tab above the keyboard" "^Learn$"
+expect "Me tab above the keyboard" "^Me$"
+back
 shot 09b_recent 1
 expect "Recent"; scroll_to "house"; scroll_to "Gift"
 expect_not "hous" "^hous$"
@@ -1305,8 +1306,11 @@ if scroll_to "Add widget to home screen" "" quiet; then
           shot 23c_widget_opens_app 2.5
           wait_for "app from the widget" "^Type a word$" 10
           expect_not "no small window" "^(Copy text, or type here|Open in Trilingo)$"
-          if keyboard_up 3; then fail "keyboard open after the widget opened the app"; back; sleep 0.5
-          else log "ok: keyboard down after the widget"; fi
+          if keyboard_up 10; then
+            log "ok: keyboard up after the widget"
+            expect "Learn tab above the keyboard (widget)" "^Learn$"
+            back; sleep 0.5
+          else fail "keyboard not open after the widget opened the app"; fi
         else
           fail "widget not found to open the app"
         fi

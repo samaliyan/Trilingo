@@ -2,7 +2,7 @@
 
 ## 1.46 — 2026-12-12
 
-- **The keyboard stays down when the widget or the quick-settings tile opens the app** too: the tab bar at the bottom is seen at once; a tap on the field brings the keyboard up.
+- **The tab bar stays in sight above the keyboard**: opened from the widget's search bar or the quick-settings tile, the app is ready to type with the keyboard up, and Learn, Practice and Me are seen above it (on a short screen, such as sideways, the tab bar still makes room for the keyboard). From the app icon the keyboard stays down.
 
 ## 1.45 — 2026-12-11
 

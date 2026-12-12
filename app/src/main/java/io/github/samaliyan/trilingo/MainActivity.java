@@ -84,7 +84,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * screen leaves the app. Opened from another screen with a word (Scan text), Back returns to that screen.
      */
     private boolean tabRoot;
-    private boolean keyboardUp;
+    /** The keyboard is up and leaves too little room: the tab bar makes room for it. */
+    private boolean tabBarCramped;
 
     /** Source language chosen with the chips; null = automatic. */
     private Lang forced;
@@ -181,10 +182,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         boolean hasText = incomingText(getIntent()) != null;
         // Opened from the app icon the keyboard stays down, so the tab bar at the bottom (Learn, Practice, Me)
         // is seen; a tap on the field brings it up. From the widget or the tile (OPEN) it comes up at once.
-        // The keyboard stays down on every start (the widget and the tile too): it would hide the tab bar.
-        // A tap on the field brings it up.
+        // From the app icon the keyboard stays down (a tap on the field brings it up); the widget's search
+        // bar and the tile open the app to type, with the keyboard up and the tab bar above it.
+        boolean typeNow = saved == null && !hasText && ACTION_OPEN.equals(getIntent().getAction());
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
-                | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+                | (typeNow ? WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+                : WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN));
         tabRoot = TabBar.openedAsTab(this);
         build();
         updateChips();
@@ -200,7 +203,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }));
         // After a rotation the restored text triggers onTextChanged by itself (shown again from the history).
         if (saved == null) {
-            wantKeyboard = false;
+            wantKeyboard = typeNow;
             handleIntent(getIntent());
         }
 
@@ -362,14 +365,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             setInput("");
             voiceSearch();
         } else if (it != null && ACTION_OPEN.equals(it.getAction())) {
-            // From the widget or the quick-settings tile: a clean field; the keyboard stays down
-            // so the tab bar can be seen (a tap on the field brings it up).
+            // From the widget or the quick-settings tile: a clean field, ready to type (the tab bar
+            // stays in sight above the keyboard).
             forced = null;
             forcedOnce = false;
             updateChips();
             setInput("");
-            wantKeyboard = false;
-            hideKeyboard();
+            showKeyboard();
         }
     }
 
@@ -518,22 +520,27 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         updateFieldButtons();
         updateTabBar();
         // Suggestions belong to typing: when the keyboard closes (Back, scrolling …) they go away.
-        // The tab bar makes room for the keyboard while it is up.
+        // The tab bar stays above the keyboard, so it is always in sight; only when the window left over
+        // is short (landscape, a small phone) does it make room for the keyboard.
         root.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             android.graphics.Rect r = new android.graphics.Rect();
             root.getWindowVisibleDisplayFrame(r);
             boolean keyboard = root.getRootView().getHeight() - r.bottom > ui.dp(150);
             if (!keyboard && suggestScroll.getVisibility() == View.VISIBLE) suggestScroll.setVisibility(View.GONE);
-            if (keyboard != keyboardUp) {
-                keyboardUp = keyboard;
+            boolean cramped = keyboard && r.height() < ui.dp(TAB_BAR_ROOM);
+            if (cramped != tabBarCramped) {
+                tabBarCramped = cramped;
                 root.post(this::updateTabBar);       // not while this layout pass is running
             }
         });
     }
 
+    /** Height (dp) the window keeps above the keyboard before the tab bar makes room for it. */
+    static final int TAB_BAR_ROOM = 420;
+
     private void updateTabBar() {
         if (tabBar == null) return;
-        int v = tabRoot && !keyboardUp ? View.VISIBLE : View.GONE;
+        int v = tabRoot && !tabBarCramped ? View.VISIBLE : View.GONE;
         if (tabBar.getVisibility() != v) tabBar.setVisibility(v);
     }
 
