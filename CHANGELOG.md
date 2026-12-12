@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.46 — 2026-12-12
+
+- **The keyboard stays down when the widget or the quick-settings tile opens the app** too: the tab bar at the bottom is seen at once; a tap on the field brings the keyboard up.
+
 ## 1.45 — 2026-12-11
 
 - **A German verb no list knows, answered in a form of the Persian verb**: shown as the infinitive. warnen → هشدار دادن (not هشدار دهد), stammen → سرچشمه گرفتن (not سرچشمه می گیرند).

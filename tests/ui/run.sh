@@ -1063,12 +1063,13 @@ expect "house|home" "(?i)(house|home)"
 tap "Copy English"
 shot 08_copied 0.3
 
-# 8. Recent words (empty field), long-press menu; keyboard must be up after opening from the widget/tile
+# 8. Recent words (empty field), long-press menu; 1.46: the keyboard stays down after opening from the
+#    widget/tile (it would hide the tab bar)
 open_app
 shot 09_recent_keyboard 1.5
-KB=$(adb shell dumpsys input_method | grep -c "mInputShown=true")
-[ "$KB" -gt 0 ] && log "ok: keyboard open" || fail "keyboard not open after OPEN"
-back
+if keyboard_up 3; then fail "keyboard open after OPEN (it hides the tab bar)"; back; sleep 0.5
+else log "ok: keyboard down after OPEN"; fi
+expect "Learn tab after OPEN" "^Learn$"
 shot 09b_recent 1
 expect "Recent"; scroll_to "house"; scroll_to "Gift"
 expect_not "hous" "^hous$"
@@ -1304,7 +1305,8 @@ if scroll_to "Add widget to home screen" "" quiet; then
           shot 23c_widget_opens_app 2.5
           wait_for "app from the widget" "^Type a word$" 10
           expect_not "no small window" "^(Copy text, or type here|Open in Trilingo)$"
-          if keyboard_up 1; then back; sleep 0.5; fi
+          if keyboard_up 3; then fail "keyboard open after the widget opened the app"; back; sleep 0.5
+          else log "ok: keyboard down after the widget"; fi
         else
           fail "widget not found to open the app"
         fi

@@ -181,10 +181,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         boolean hasText = incomingText(getIntent()) != null;
         // Opened from the app icon the keyboard stays down, so the tab bar at the bottom (Learn, Practice, Me)
         // is seen; a tap on the field brings it up. From the widget or the tile (OPEN) it comes up at once.
-        boolean typeNow = saved == null && !hasText && ACTION_OPEN.equals(getIntent().getAction());
+        // The keyboard stays down on every start (the widget and the tile too): it would hide the tab bar.
+        // A tap on the field brings it up.
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
-                | (typeNow ? WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
-                : WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN));
+                | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
         tabRoot = TabBar.openedAsTab(this);
         build();
         updateChips();
@@ -200,7 +200,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }));
         // After a rotation the restored text triggers onTextChanged by itself (shown again from the history).
         if (saved == null) {
-            wantKeyboard = typeNow;
+            wantKeyboard = false;
             handleIntent(getIntent());
         }
 
@@ -361,13 +361,15 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             wantKeyboard = false;
             setInput("");
             voiceSearch();
-        } else if ((it != null && ACTION_OPEN.equals(it.getAction())) || wantKeyboard) {
-            // From the widget or the quick-settings tile: a clean field, ready to type.
+        } else if (it != null && ACTION_OPEN.equals(it.getAction())) {
+            // From the widget or the quick-settings tile: a clean field; the keyboard stays down
+            // so the tab bar can be seen (a tap on the field brings it up).
             forced = null;
             forcedOnce = false;
             updateChips();
             setInput("");
-            showKeyboard();
+            wantKeyboard = false;
+            hideKeyboard();
         }
     }
 
@@ -2575,6 +2577,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     private void hideKeyboard() {
+        keyboardRequest++;          // a pending request's retries stop
         InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
         if (im != null) im.hideSoftInputFromWindow(input.getWindowToken(), 0);
         input.clearFocus();
