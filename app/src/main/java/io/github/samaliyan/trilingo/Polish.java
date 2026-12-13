@@ -1304,14 +1304,25 @@ final class Polish {
     String umlautAdjectiveQuery(Lookup l) {
         if (l == null || l.source != Lang.DE || deDict == null) return null;
         String q = Text.clean(l.query), b = Text.clean(l.baseForm);
-        if (!q.matches("[a-z]{4,}") || b.isEmpty() || b.equals(q) || !Words.fold(Lang.DE, b).equals(q)) return null;
+        if (!q.matches("[a-zäöüß]{4,}")) return null;
+        // taken for its umlaut twin (toten → töten), or answered in Persian with a verb (offene → باز کردن, "to
+        // open"; doppelte → دو برابر کردن, "to double") while the dictionary has the adjective (offen, doppelt)
+        boolean twin = q.matches("[a-z]+") && !b.isEmpty() && !b.equals(q) && Words.fold(Lang.DE, b).equals(q);
+        Lookup.Result fa = l.result(Lang.FA);
+        boolean verb = fa != null && persianVerb(Text.clean(fa.text));
+        if (!twin && !verb) return null;
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("(.+?)(e|en|em|er|es)").matcher(q);
         if (!m.matches()) return null;
         // the longest stem the dictionary has as a word of its own (dumm-er, not dumme-r)
         for (String stem : new String[]{q.substring(0, q.length() - 1), m.group(1)}) {
             if (stem.length() < 3 || stem.equals(q)) continue;
             Dict.Entry e = deDict.find(stem);
-            if (e != null && e.word.equals(stem)) return stem;
+            if (e == null || !e.word.equals(stem)) continue;
+            if (twin) return stem;
+            // only an adjective of the dictionary, and not a verb form typed (offene is no form of a verb "offenen")
+            List<Lookup.Sense> fs = e.targets.get(Lang.FA);
+            if (fs == null || fs.isEmpty() || !MeaningSource.coarse(fs.get(0).pos).equals("adjective") || GermanVerbs.isKnownForm(q)) continue;
+            return stem;
         }
         return null;
     }

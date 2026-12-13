@@ -660,6 +660,26 @@ public class LiveAuditTest {
         l0 = eng.translate("flying", Lang.EN, Services.GOOGLE, 1);
         eq("پرواز کردن", l0.result(Lang.FA).text, "flying → پرواز کردن unchanged");
         f.answers.clear();
+        // big list 6: an adjective with its ending answered in Persian with a verb (offene → باز کردن; doppelte →
+        // دو برابر کردن): the adjective of the dictionary asked
+        String[][] av = {{"offene", "open", "باز کردن", "offen", "open", "باز"}, {"doppelte", "double", "دو برابر کردن", "doppelt", "double", "دو برابر"}};
+        for (String[] c : av) {
+            f.answers.clear();
+            f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=" + c[0], g(c[1], dj(c[0], "verb", c[1])));
+            f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=" + c[0], g(c[2], dj(c[0], "verb", c[2])));
+            f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=" + c[3], g(c[4], dj(c[3], "adjective", c[4])));
+            f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=" + c[3], g(c[5], dj(c[3], "adjective", c[5])));
+            l0 = eng.translate(c[0], Lang.DE, Services.GOOGLE, 1);
+            eq(c[5], l0.result(Lang.FA).text, c[0] + " → " + c[5] + ", not " + c[2]);
+        }
+        // a verb form typed (warte → صبر کن): no adjective asked
+        f.answers.clear();
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=warte", g("wait", dj("warten", "verb", "wait")));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=warte", g("صبر کن", dj("warten", "verb", "صبر کن|صبر کردن")));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=wart", g("WRONG", null));
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=wart", g("WRONG", null));
+        l0 = eng.translate("warte", Lang.DE, Services.GOOGLE, 1);
+        ok(!l0.result(Lang.FA).text.equals("WRONG"), "warte: no adjective asked (" + l0.result(Lang.FA).text + ")");
         // the service read it right (its base form is the adjective): unchanged
         f.answers.clear();
         f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=nahe", g("near", dj("nahe", "adjective", "near")));
