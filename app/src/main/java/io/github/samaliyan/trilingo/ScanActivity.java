@@ -524,11 +524,11 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     private View resultCard(Lookup.Result r) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(ui.round(ui.surface, 16));
+        card.setBackground(ui.langCard(r.lang, 16));
         card.setPadding(ui.dp(14), ui.dp(8), ui.dp(6), ui.dp(12));
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        TextView lang = ui.line(12, ui.accent, Ui.MEDIUM);
+        TextView lang = ui.line(12, ui.langColor(r.lang), Ui.MEDIUM);
         lang.setText(r.lang.label.toUpperCase(java.util.Locale.ROOT));
         head.addView(lang, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, r.lang.label));

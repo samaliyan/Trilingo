@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.50 — 2026-12-13
+
+- **Each language its own colour**: English blue, German amber, Persian teal, on the language's label and as a thin band along its card (the translation cards, the small window, the scanner and the word details), so a language is found without reading its name.
+- **The search field** sits on a soft shadow; while typing in it, its edge is blue and the shadow a little deeper.
+- **Dark theme in a faint navy**, as the tab bar, instead of plain black.
+
 ## 1.49 — 2026-12-13
 
 - **The tab bar in a soft blue-grey tint** (light and dark), with its own top line and a deeper pill for the chosen tab: it stands apart from the keyboard under it and from the screen above it. The phone's navigation bar below takes the same tint.

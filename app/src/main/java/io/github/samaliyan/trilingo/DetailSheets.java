@@ -278,7 +278,7 @@ final class DetailSheets {
             for (Lang l : src.targets()) {
                 String t = e.translations.get(l);
                 if (t == null) continue;
-                TextView tag = ui.line(11, ui.accent, Ui.MEDIUM);
+                TextView tag = ui.line(11, ui.langColor(l), Ui.MEDIUM);
                 tag.setText(l.label.toUpperCase(Locale.ROOT));
                 tag.setLetterSpacing(0.08f);
                 LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);

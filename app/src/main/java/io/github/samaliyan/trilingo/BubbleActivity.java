@@ -305,7 +305,7 @@ public final class BubbleActivity extends Activity {
             row.setGravity(Gravity.CENTER_VERTICAL);
             LinearLayout texts = new LinearLayout(this);
             texts.setOrientation(LinearLayout.VERTICAL);
-            TextView tag = ui.line(11, ui.accent, Ui.MEDIUM);
+            TextView tag = ui.line(11, ui.langColor(r.lang), Ui.MEDIUM);
             tag.setText(r.lang.label.toUpperCase(Locale.ROOT));
             tag.setLetterSpacing(0.08f);
             texts.addView(tag);

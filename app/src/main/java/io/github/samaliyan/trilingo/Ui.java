@@ -30,6 +30,8 @@ final class Ui {
      * the screen above it, with its own top line, the chosen tab's pill and the other tabs' icons and labels.
      */
     final int navBg, navLine, navPill, navIcon;
+    /** Each language's own colour (English blue, German amber, Persian teal): its label and its card's edge. */
+    private final int en, de, fa;
 
     static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     static final Typeface LIGHT = Typeface.create("sans-serif-light", Typeface.NORMAL);
@@ -40,15 +42,18 @@ final class Ui {
         this.dark = dark;
         this.scale = scale;
         if (dark) {
-            bg = 0xFF0E1116; surface = 0xFF171B22; text = 0xFFECEFF4; sub = 0xFF9AA3AF; line = 0xFF262C36;
+            // a faint navy, as the tab bar's: the dark screens read as one, and less flat than plain black
+            bg = 0xFF0C111A; surface = 0xFF151C28; text = 0xFFECEFF4; sub = 0xFF9AA3AF; line = 0xFF243042;
             accent = 0xFF7AB0FF; accentSoft = 0xFF1B2A42; onAccent = 0xFF0B1220;
             danger = 0xFFF0605A;
             navBg = 0xFF16223A; navLine = 0xFF2A3C5C; navPill = 0xFF2B4877; navIcon = 0xFF96A4BC;
+            en = 0xFF7AA9FF; de = 0xFFF0B44C; fa = 0xFF4FD1BE;
         } else {
             bg = 0xFFF4F6F9; surface = 0xFFFFFFFF; text = 0xFF12161C; sub = 0xFF66707D; line = 0xFFE3E7ED;
             accent = 0xFF2563EB; accentSoft = 0xFFE7EEFD; onAccent = 0xFFFFFFFF;
             danger = 0xFFDC3B33;
             navBg = 0xFFE0E9FA; navLine = 0xFFC7D5EE; navPill = 0xFFC4D7F9; navIcon = 0xFF4A5A76;
+            en = 0xFF2F63D8; de = 0xFFB4740A; fa = 0xFF0E8A7E;
         }
     }
 
@@ -124,6 +129,22 @@ final class Ui {
         g.setColor(color);
         g.setCornerRadius(dp(radiusDp));
         return g;
+    }
+
+    /** The colour of a language: its label, its card's edge. */
+    int langColor(Lang l) {
+        return l == Lang.DE ? de : l == Lang.FA ? fa : en;
+    }
+
+    /**
+     * A card of one language: the surface with a thin band of the language's colour along its start edge (left,
+     * or right in a right-to-left layout), in the card's own rounded shape.
+     */
+    Drawable langCard(Lang l, float radiusDp) {
+        android.graphics.drawable.LayerDrawable d = new android.graphics.drawable.LayerDrawable(
+                new Drawable[]{round(langColor(l), radiusDp), round(surface, radiusDp)});
+        d.setLayerInsetRelative(1, dp(4), 0, 0, 0);
+        return d;
     }
 
     GradientDrawable outline(int fillColor, int strokeColor, float radiusDp) {

@@ -79,6 +79,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private final TextView[] chips = new TextView[4];
     /** The bottom navigation (shown when this screen is the Translate tab, hidden while the keyboard is up). */
     private TabBar tabBar;
+    /** The search field's frame: its edge and shadow follow the field's focus (see {@link #focusField}). */
+    private LinearLayout searchField;
     /**
      * Opened as the Translate tab (the app's first screen, a widget, the tile, the tab bar): Back on the empty
      * screen leaves the app. Opened from another screen with a word (Scan text), Back returns to that screen.
@@ -392,6 +394,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         LinearLayout field = new LinearLayout(this);
         field.setGravity(Gravity.CENTER_VERTICAL);
         field.setBackground(ui.outline(ui.surface, ui.line, 26));
+        searchField = field;
         field.setPadding(ui.dp(14), 0, ui.dp(2), 0);
         field.setMinimumHeight(ui.dp(52));
         ImageView icon = new ImageView(this);
@@ -432,6 +435,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             return false;
         });
         field.addView(input, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        input.setOnFocusChangeListener((v, has) -> focusField(has));
+        focusField(false);
 
         clearBtn = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.clear));
         clearBtn.setOnClickListener(v -> {
@@ -2077,12 +2082,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private View card(Lookup l, Lookup.Result r) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
-        c.setBackground(ui.round(ui.surface, 18));
+        c.setBackground(ui.langCard(r.lang, 18));
         c.setPadding(ui.dp(18), ui.dp(6), ui.dp(6), ui.dp(18));
 
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        TextView tag = ui.line(12, ui.accent, Ui.MEDIUM);
+        TextView tag = ui.line(12, ui.langColor(r.lang), Ui.MEDIUM);
         tag.setText(r.lang.label.toUpperCase(Locale.ROOT));
         tag.setLetterSpacing(0.08f);
         head.addView(tag, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -2532,6 +2537,16 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     @Override public void speak(String text, Lang l) {
         Speech.speak(this, text, l);
+    }
+
+    /**
+     * The search field: a soft shadow lifts it off the screen; while it is being typed in, its edge is the
+     * accent colour and the shadow a little deeper, so where the typing goes is clear.
+     */
+    private void focusField(boolean focused) {
+        if (searchField == null) return;
+        searchField.setBackground(ui.outline(ui.surface, focused ? ui.accent : ui.line, 26));
+        searchField.setElevation(ui.dp(focused ? 4 : 1.5f));
     }
 
     /** Opens the keyboard now if the window has focus, otherwise as soon as it gets it. */
