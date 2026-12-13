@@ -10,7 +10,7 @@
 - **Word origin**: where the word comes from, in one sentence (house: from Middle English hous, from Old English hūs …).
 - **Word of the day**: one word of your level in the language you learn, on the start page and in the daily reminder; a new one each day, never one already saved.
 - **Print or save as PDF**: the notebook's export button offers a printable table of the saved words (word, translation, language, folder) besides the Anki file.
-- **A German noun answered through another meaning of its English word** (Gleis → track · آهنگ, a song's track; Lineal → ruler · حاکم): asked again with its article; when that is answered through English again, Google's dictionary tells which Persian noun of the English word belongs to this German noun: the most common one that shares no other English word with the other German nouns (Lineal → خط کش, not حاکم as for Herrscher).
+- **A German noun answered through another meaning of its English word** (Gleis → track · آهنگ, a song's track; Lineal → ruler · حاکم): asked again with its article; when that is answered through English again, Google's dictionary tells which Persian noun of the English word belongs to this German noun: the most common one that shares no other English word with the other German nouns (Lineal → خط کش, not حاکم as for Herrscher). An answer with the article that went through another English word is not taken (die Sehenswürdigkeit → the sight → دید; Sehenswürdigkeit stays جاذبه).
 
 ## 1.51 — 2026-12-13
 

@@ -1177,6 +1177,14 @@ final class Polish {
         return false;
     }
 
+    /** The same English word, but for an article and case (track · "the track"). */
+    boolean sameEnglish(String a, String b) {
+        if (a == null || b == null) return false;
+        java.util.function.Function<String, String> f = x -> Text.clean(x).toLowerCase(Locale.ROOT).replaceFirst("^(the|a|an) ", "").replaceAll("[.!]+$", "");
+        String x = f.apply(a), y = f.apply(b);
+        return !x.isEmpty() && x.equals(y);
+    }
+
     /** The answer for {@link #articleQuery} in Persian first when it is another noun; the first answer after it. */
     Lookup withPersianArticle(Lookup l, Lookup.Result answer) {
         Lookup.Result fa = l.result(Lang.FA);

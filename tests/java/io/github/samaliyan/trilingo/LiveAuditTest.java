@@ -693,6 +693,23 @@ public class LiveAuditTest {
             if (c[0].equals("Herrscher")) ok(!"خط کش".equals(l.result(Lang.FA).text), "Herrscher: not خط کش (" + l.result(Lang.FA).text + ")");
             else eq(c[3], l.result(Lang.FA).text, c[0] + " → " + c[3] + (c[2] == rulerFa ? "" : " (خط کش not well ahead)"));
         }
+        // asked with its article, the service went through another English word (die Sehenswürdigkeit → the sight →
+        // دید; Sehenswürdigkeit → attraction → جاذبه): the first answer stays (live run)
+        f.answers.clear();
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=Sehensw", g("Attraction", dj("Sehenswürdigkeit", "noun", "sight|showplace")));
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=die", g("the sight", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Sehensw", g("جاذبه", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=die", g("دید", null));
+        l = eng.translate("Sehenswürdigkeit", Lang.DE, Services.GOOGLE, 1);
+        eq("جاذبه", l.result(Lang.FA).text, "Sehenswürdigkeit → جاذبه, not دید");
+        // the same English word with its article (das Gleis → the track · مسیر): taken
+        f.answers.clear();
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=Gleis", g("track", dj("Gleis", "noun", "track|rail|platform")));
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=das", g("the track", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Gleis", g("آهنگ", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=das", g("مسیر", null));
+        l = eng.translate("Gleis", Lang.DE, Services.GOOGLE, 1);
+        eq("مسیر", l.result(Lang.FA).text, "Gleis → مسیر, not آهنگ");
         // an English word of one German noun (vinegar: Essig): not asked again
         f.answers.clear();
         f.answers.put("sl=de&tl=en", g("vinegar", dj("Essig", "noun", "vinegar")));

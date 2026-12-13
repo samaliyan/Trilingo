@@ -260,6 +260,11 @@ final class Engine {
             List<Services.Answer> a = all(end, wanted, gReq(ask, aq != null || dq != null ? "de" : "en", Lang.FA, end));
             Lookup.Result ans = a.get(0).result;
             if (dq != null) {
+                // the same question into English: an answer through another English word (die Sehenswürdigkeit →
+                // the sight → دید, where Sehenswürdigkeit went as attraction → جاذبه) tells nothing
+                Lookup.Result en = l.result(Lang.EN);
+                Lookup.Result ansEn = all(end, wanted, gReq(dq, "de", Lang.EN, end)).get(0).result;
+                if (en == null || !p.sameEnglish(en.text, ansEn.text)) return l;
                 Lookup r = p.withPersianArticle(l, ans);
                 return r != l ? r : back(l, end, wanted);
             }
