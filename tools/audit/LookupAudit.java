@@ -248,7 +248,7 @@ final class LookupAudit {
                     }
                     if (googleLog != null) synchronized (this) {
                         Map<String, String> pm = params(url);
-                        googleLog.println(pm.get("sl") + ">" + pm.get("tl") + "\t" + pm.get("q") + "\t"
+                        googleLog.println(pm.get("sl") + ">" + pm.get("tl") + "\t" + String.valueOf(pm.get("q")).replace("\n", " / ") + "\t"
                                 + (r.body.length() > 1500 ? r.body.substring(0, 1500) : r.body).replace('\n', ' '));
                     }
                 }

@@ -275,18 +275,16 @@ final class Engine {
     }
 
     /**
-     * The article did not help (das Lineal → حاکم again): the English word's Persian nouns, each put back into
-     * German; the one that comes back as the word is shown (خط کش → Lineal). Two requests; the lookup stays
-     * without answers in time.
+     * The article did not help (das Lineal → حاکم again): Google's dictionary of the English word into Persian and
+     * into German, to tell which Persian noun is this German noun's (see {@link Polish#withPersianSense}). Two
+     * requests; the lookup stays without answers in time.
      */
     private Lookup back(Lookup l, long end, BooleanSupplier wanted) throws IOException {
         Lookup.Result en = l.result(Lang.EN);
         if (en == null) return l;
-        Lookup.Result enFa = all(end, wanted, gReq(Text.clean(en.text), "en", Lang.FA, end)).get(0).result;
-        List<String> cands = polish.backCandidates(l, enFa);
-        if (cands == null) return l;
-        Lookup.Result de = all(end, wanted, gReq(String.join("\n", cands), "fa", Lang.DE, end)).get(0).result;
-        return polish.withPersianBack(l, cands, de);
+        String w = Text.clean(en.text);
+        List<Services.Answer> a = all(end, wanted, gReq(w, "en", Lang.FA, end), gReq(w, "en", Lang.DE, end));
+        return polish.withPersianSense(l, a.get(0), a.get(1));
     }
 
     private Callable<Services.Answer> gReq(String q, String sl, Lang tl, long end) {

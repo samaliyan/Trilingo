@@ -23,6 +23,20 @@ final class Services {
     static final int MAX_SENSES = 5, MAX_TERMS = 8;
 
     /** One answer of a service: the translation and the language it detected (may be null). */
+    /** One word of Google's dictionary: its kind, the words it translates back to (ruler, rule, ferule), its weight. */
+    static final class Entry {
+        final String pos, word;
+        final List<String> back;
+        final double score;
+
+        Entry(String pos, String word, List<String> back, double score) {
+            this.pos = pos == null ? "" : pos;
+            this.word = word;
+            this.back = back;
+            this.score = score;
+        }
+    }
+
     static final class Answer {
         final Lookup.Result result;
         final String detected;
@@ -31,6 +45,8 @@ final class Services {
         final String suggestion;
         /** Dictionary form of the typed word (habe → haben), or "". */
         String baseForm = "";
+        /** Google's dictionary words with the words they translate back to and how common they are (object form only). */
+        final List<Entry> entries = new ArrayList<>();
 
         Answer(Lookup.Result result, String detected, List<String> candidates, String suggestion) {
             this.result = result;
@@ -68,6 +84,7 @@ final class Services {
         List<Lookup.Sense> senses = new ArrayList<>();
         String src = null, spell = null, base = null;
         List<String> cands = new ArrayList<>();
+        List<Entry> entries = new ArrayList<>();
         // each dictionary group's base form, with the group's words
         List<String> groupBase = new ArrayList<>();
         List<List<String>> groupTerms = new ArrayList<>();
@@ -98,6 +115,16 @@ final class Services {
                         }
                     }
                     addSense(senses, Json.str(dm, "pos"), terms);
+                    List<Object> es = Json.arr(dm, "entry");
+                    if (es != null) for (Object e : es) {
+                        Map<String, Object> em = Json.obj(e);
+                        String w = Json.str(em, "word");
+                        if (w == null) continue;
+                        List<String> back = new ArrayList<>();
+                        List<Object> rs = Json.arr(em, "reverse_translation");
+                        if (rs != null) for (Object r : rs) if (Json.str(r) != null) back.add((String) r);
+                        entries.add(new Entry(Json.str(dm, "pos"), w, back, Json.num(em, "score", 0)));
+                    }
                     String bf = baseForm(Json.str(dm, "base_form"));
                     if (bf != null && (base == null || "verb".equals(Json.str(dm, "pos")))) base = bf;
                     if (bf != null) {
@@ -157,6 +184,7 @@ final class Services {
         }
         Answer ans = new Answer(new Lookup.Result(target, t, senses), src, cands, suggestion(spell));
         ans.baseForm = base == null ? "" : Text.clean(base);
+        ans.entries.addAll(entries);
         return ans;
     }
 

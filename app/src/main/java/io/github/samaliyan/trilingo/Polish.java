@@ -1127,42 +1127,54 @@ final class Polish {
 
     /**
      * When asking with the article did not help (the service goes through English again: das Lineal → the ruler →
-     * حاکم): the Persian nouns the service gives the English word ({@code enFa}, ruler → خط کش, حکمران …), besides
-     * the one shown, to be put back into German one per line; null when there are fewer than two.
+     * حاکم, the king). Google's dictionary of the English word into German ({@code enDe}: Herrscher, Lineal,
+     * Maßstab …) and into Persian ({@code enFa}: خط کش, حکمران, فرمانروا …) list for each word the English words it
+     * translates back to. A German noun that goes back to the English word alone (Lineal: ruler) has no meaning of
+     * its own there; the Persian of the other German nouns shares their other English words (فرمانروا: sovereign,
+     * like Herrscher). The most common Persian noun that shares none, well ahead of the next (خط کش 0.20, حکمران
+     * 0.02), is the word's; else the lookup as it was.
      */
-    List<String> backCandidates(Lookup l, Lookup.Result enFa) {
-        Lookup.Result fa = l.result(Lang.FA);
-        if (fa == null || enFa == null) return null;
-        List<String> out = new ArrayList<>();
-        List<String> all = new ArrayList<>();
-        all.add(Text.clean(enFa.text));
-        for (Lookup.Sense x : enFa.senses) if (MeaningSource.coarse(x.pos).equals("noun")) for (String t : x.terms) all.add(Text.clean(t));
-        for (String t : all)
-            if (!t.isEmpty() && Text.hasPersian(t) && !t.matches(".*[A-Za-z0-9\\n].*") && !plainVerb(t) && !same(t, fa.text)
-                    && out.stream().noneMatch(o -> same(o, t)) && out.size() < 8) out.add(t);
-        return out.size() < 2 ? null : out;
+    Lookup withPersianSense(Lookup l, Services.Answer enFa, Services.Answer enDe) {
+        Lookup.Result fa = l.result(Lang.FA), en = l.result(Lang.EN);
+        if (fa == null || en == null || enFa == null || enDe == null) return l;
+        String q = Text.clean(l.query), english = Text.clean(en.text).toLowerCase(Locale.ROOT);
+        Services.Entry own = null;
+        java.util.Set<String> others = new java.util.HashSet<>();
+        for (Services.Entry e : enDe.entries) {
+            if (!MeaningSource.coarse(e.pos).equals("noun")) continue;
+            boolean me = Text.clean(e.word).equalsIgnoreCase(q);
+            if (me) own = e;
+            for (String b : e.back) {
+                String x = Text.clean(b).toLowerCase(Locale.ROOT);
+                if (!x.equals(english) && !me) others.add(x);
+            }
+        }
+        if (own == null || others.isEmpty()) return l;
+        for (String b : own.back) if (!Text.clean(b).equalsIgnoreCase(english)) return l;
+        Services.Entry best = null;
+        double next = 0;
+        for (Services.Entry e : enFa.entries) {
+            if (!MeaningSource.coarse(e.pos).equals("noun") || !e.back.isEmpty() && !hasEnglish(e.back, english)) continue;
+            String w = Text.clean(e.word);
+            if (w.isEmpty() || !Text.hasPersian(w) || plainVerb(w)) continue;
+            boolean shared = false;
+            for (String b : e.back) shared |= others.contains(Text.clean(b).toLowerCase(Locale.ROOT));
+            if (shared) continue;
+            if (best == null || e.score > best.score) {
+                if (best != null) next = Math.max(next, best.score);
+                best = e;
+            } else next = Math.max(next, e.score);
+        }
+        if (best == null || best.score <= 0 || best.score < 3 * next || same(best.word, fa.text)) return l;
+        String w = Text.clean(best.word);
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(new Lookup.Sense("noun", new ArrayList<>(java.util.Collections.singletonList(w))));
+        return with(l, fa, new Lookup.Result(fa.lang, w, senses));
     }
 
-    /**
-     * The Persian among {@code cands} whose German ({@code back}, the candidates put into German, one per line)
-     * is the word itself (خط کش → Lineal; حکمران → Herrscher): shown first; the lookup as it was when none is,
-     * or when the lines do not match the candidates.
-     */
-    Lookup withPersianBack(Lookup l, List<String> cands, Lookup.Result back) {
-        Lookup.Result fa = l.result(Lang.FA);
-        if (fa == null || cands == null || back == null || back.text == null) return l;
-        String[] lines = back.text.trim().split("\\s*\n\\s*");
-        if (lines.length != cands.size()) return l;
-        String q = Text.clean(l.query);
-        List<String> terms = new ArrayList<>();
-        for (int i = 0; i < lines.length; i++) {
-            String g = Text.clean(lines[i]).replaceFirst("(?i)^(der|die|das|ein|eine) ", "").replaceAll("[.!]+$", "");
-            if (g.equalsIgnoreCase(q) && terms.size() < Services.MAX_TERMS) terms.add(cands.get(i));
-        }
-        if (terms.isEmpty()) return l;
-        List<Lookup.Sense> senses = new ArrayList<>();
-        senses.add(new Lookup.Sense("noun", terms));
-        return with(l, fa, new Lookup.Result(fa.lang, terms.get(0), senses));
+    private static boolean hasEnglish(List<String> back, String english) {
+        for (String b : back) if (Text.clean(b).equalsIgnoreCase(english)) return true;
+        return false;
     }
 
     /** The answer for {@link #articleQuery} in Persian first when it is another noun; the first answer after it. */

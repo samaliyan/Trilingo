@@ -674,18 +674,24 @@ public class LiveAuditTest {
         f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Lineal", g("حاکم", null));
         l = eng.translate("Lineal", Lang.DE, Services.GOOGLE, 1);
         eq("خط کش", l.result(Lang.FA).text, "Lineal → خط کش, not حاکم");
-        // the article did not help (das Lineal → the ruler → حاکم again): the Persian nouns of "ruler", put back
-        // into German one per line; the one that comes back as Lineal is shown
-        for (String[] c : new String[][]{{"Herrscher\nLineal\nHerrscher", "خط کش"}, {"Herrscher\nHerrscher\nHerrscher", "حاکم"},
-                {"Herrscher Lineal", "حاکم"}, {"Herrscher\ndas Lineal.\nHerrscher", "خط کش"}}) {
+        // the article did not help (das Lineal → the ruler → حاکم again; Google's answers of the live run): the
+        // Persian noun of "ruler" that shares no other English word with the other German nouns (Herrscher: sovereign)
+        String rulerFa = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("tests/fixtures/google_ruler_fa.json")), "UTF-8");
+        String rulerDe = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("tests/fixtures/google_ruler_de.json")), "UTF-8");
+        Services.Answer fx = Services.parseGoogle(rulerFa, Lang.FA);
+        ok(fx.entries.size() >= 8 && fx.entries.get(0).back.contains("ferule"), "ruler into Persian: dictionary words with their English");
+        String[][] cases = {{"Lineal", "das", rulerFa, "خط کش"}, {"Herrscher", "der", rulerFa, "حاکم"},
+                {"Lineal", "das", rulerFa.replace("\"score\":0.20001258", "\"score\":0.01"), "حاکم"}};
+        for (String[] c : cases) {
             f.answers.clear();
-            f.answers.put("sl=de&tl=en", g("ruler", dj("Lineal", "noun", "ruler")));
-            f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=das", g("حاکم", null));
-            f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Lineal", g("حاکم", null));
-            f.answers.put("sl=en&tl=fa", g("فرمانروا", dj("ruler", "noun", "فرمانروا|خط کش|حکمران|حاکم")));
-            f.answers.put("sl=fa&tl=de", g(c[0], null));
-            l = eng.translate("Lineal", Lang.DE, Services.GOOGLE, 1);
-            eq(c[1], l.result(Lang.FA).text, "Lineal, back from German " + c[0].replace("\n", " / "));
+            f.answers.put("sl=de&tl=en", g("ruler", dj(c[0], "noun", "ruler")));
+            f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=" + c[1], g("حاکم", null));
+            f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=" + c[0], g("حاکم", null));
+            f.answers.put("sl=en&tl=fa", c[2]);
+            f.answers.put("sl=en&tl=de", rulerDe);
+            l = eng.translate(c[0], Lang.DE, Services.GOOGLE, 1);
+            if (c[0].equals("Herrscher")) ok(!"خط کش".equals(l.result(Lang.FA).text), "Herrscher: not خط کش (" + l.result(Lang.FA).text + ")");
+            else eq(c[3], l.result(Lang.FA).text, c[0] + " → " + c[3] + (c[2] == rulerFa ? "" : " (خط کش not well ahead)"));
         }
         // an English word of one German noun (vinegar: Essig): not asked again
         f.answers.clear();
