@@ -3,7 +3,6 @@
 ## 1.54 — 2026-12-13
 
 - **An English word the German gives as a noun shown in Persian as a verb** (doings → Taten · انجام می دهد; usefulness → Nützlichkeit · مفید بودن): the German noun asked into Persian (کارها; سودمندی).
-
 - **An English -ing participle or comparative shown in Persian as a verb** (upsetting → واژگون کردن, "to overturn"; hotter → بالکنت گفتن, "to stutter"): the German adjective asked into Persian (ناراحت کننده; داغ تر), as for relieved.
 - **A verb typed in its dictionary form answered with an order** (konzentrieren → تمرکز کنید, "concentrate!"): the infinitive the service lists too (تمرکز کردن).
 
