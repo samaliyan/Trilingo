@@ -604,6 +604,47 @@ public class LiveAuditTest {
         f.answers.put("sl=en&tl=fa", ge("CV", null));
         l = eng.translate("Lebenslauf", Lang.DE, Services.GOOGLE, 1);
         eq("CV", l.result(Lang.FA).text, "Lebenslauf: no Persian found, unchanged");
+        // a German verb answered with only the object of its phrase (fernsehen → "TV", listed as watch TV · تلویزیون)
+        f.answers.clear();
+        l = de("fernsehen", g("TV", dj("fernsehen", "verb", "watch TV|watch television")), g("تلویزیون", null));
+        eq("watch TV", l.result(Lang.EN).text, "fernsehen → watch TV, not TV");
+        eq("تلویزیون نگاه کردن", l.result(Lang.FA).text, "fernsehen → تلویزیون نگاه کردن, not تلویزیون");
+        // the English a noun the service lists as one: unchanged
+        l = de("fernsehen", g("TV", dj("fernsehen", "noun", "TV|television", "verb", "watch TV")), g("تلویزیون", null));
+        eq("TV", l.result(Lang.EN).text, "fernsehen: TV listed as a noun, unchanged");
+        // a noun and a verb, the dictionary's Persian no verb at all (suspect: مظنون, مشکوک), the German the verb:
+        // the service's own Persian verb
+        l = en("suspect", ge("مشکوک", dj("suspect", "adjective", "مورد شک", "verb", "سوء ظن داشتن|گمان کردن|شک داشتن", "noun", "مظنون")),
+                ge("vermuten", dj("suspect", "verb", "vermuten|verdächtigen", "noun", "Verdächtige")));
+        eq("سوء ظن داشتن", l.result(Lang.FA).text, "suspect → سوء ظن داشتن as vermuten, not مشکوک");
+        // a German idiom answered word for word (Schwein haben → "have pig" · خوک داشته باشید): its meaning
+        f.answers.put("sl=de&tl=en", g("have pig", dj("Schwein haben", "verb", "luck out")));
+        f.answers.put("sl=de&tl=fa", g("خوک داشته باشید", null));
+        f.answers.put("sl=en&tl=fa", ge("شانس آوردن", null));
+        l = eng.translate("Schwein haben", Lang.DE, Services.GOOGLE, 1);
+        eq("luck out", l.result(Lang.EN).text, "Schwein haben → luck out, not have pig");
+        eq("شانس آوردن", l.result(Lang.FA).text, "Schwein haben → شانس آوردن, not خوک داشته باشید");
+        // the answer word for word too: the Persian unchanged
+        f.answers.put("sl=en&tl=fa", ge("خوک داشتن", null));
+        l = eng.translate("Schwein haben", Lang.DE, Services.GOOGLE, 1);
+        eq("خوک داشته باشید", l.result(Lang.FA).text, "Schwein haben: the answer word for word too, unchanged");
+        // the service gives the word-for-word meaning itself (Kein Problem → no problem): unchanged
+        f.answers.put("sl=de&tl=en", g("no problem", dj("Kein Problem", "phrase", "no problem|no worries")));
+        f.answers.put("sl=de&tl=fa", g("مشکلی نیست", null));
+        l = eng.translate("Kein Problem", Lang.DE, Services.GOOGLE, 1);
+        eq("no problem", l.result(Lang.EN).text, "Kein Problem → no problem unchanged");
+        // an English participle the German gives as an adjective, shown in Persian as the verb (relieved → erleichtert
+        // · تخفیف دادن): the German adjective asked into Persian
+        f.answers.clear();
+        f.answers.put("sl=en&tl=de", ge("erleichtert", dj("relieve", "adjective", "erleichtert")));
+        f.answers.put("sl=en&tl=fa", ge("تخفیف دادن", dj("relieve", "verb", "تخفیف دادن|خلاص کردن")));
+        f.answers.put("sl=de&tl=fa", g("آسوده", dj("erleichtert", "adjective", "آسوده|راحت")));
+        l = eng.translate("relieved", Lang.EN, Services.GOOGLE, 1);
+        eq("آسوده", l.result(Lang.FA).text, "relieved → آسوده, not تخفیف دادن");
+        // the answer a verb too: unchanged
+        f.answers.put("sl=de&tl=fa", g("راحت شدن", null));
+        l = eng.translate("relieved", Lang.EN, Services.GOOGLE, 1);
+        eq("تخفیف دادن", l.result(Lang.FA).text, "relieved: no adjective found, unchanged");
         f.answers.clear();
     }
 

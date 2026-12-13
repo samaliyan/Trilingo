@@ -248,11 +248,17 @@ final class Engine {
         String sq = p == null || nq != null ? null : p.singularQuery(l);
         // a Persian in Latin letters (Lebenslauf → CV): the English written out (curriculum vitae)
         String lq = p == null || nq != null || sq != null ? null : p.latinQuery(l);
-        if (nq == null && sq == null && lq == null) return l;
+        // a German idiom shown in Persian word for word (Schwein haben → خوک داشته باشید): its meaning (to luck out)
+        String iq = p == null || nq != null || sq != null || lq != null ? null : p.idiomQuery(l);
+        // an English participle shown in Persian as the verb (relieved → تخفیف دادن): the German adjective (erleichtert)
+        String aq = p == null || nq != null || sq != null || lq != null || iq != null ? null : p.adjectiveQuery(l);
+        if (nq == null && sq == null && lq == null && iq == null && aq == null) return l;
         try {
-            List<Services.Answer> a = all(end, wanted, gReq(nq != null ? nq : sq != null ? sq : lq, "en", Lang.FA, end));
+            String ask = nq != null ? nq : sq != null ? sq : lq != null ? lq : iq != null ? iq : aq;
+            List<Services.Answer> a = all(end, wanted, gReq(ask, aq != null ? "de" : "en", Lang.FA, end));
             Lookup.Result ans = a.get(0).result;
-            return nq != null ? p.withPersianNoun(l, ans) : sq != null ? p.withPersianSingular(l, ans) : p.withPersianWord(l, ans);
+            return nq != null ? p.withPersianNoun(l, ans) : sq != null ? p.withPersianSingular(l, ans)
+                    : lq != null ? p.withPersianWord(l, ans) : iq != null ? p.withPersianIdiom(l, ans) : p.withPersianAdjective(l, ans);
         } catch (Cancelled e) {
             throw e;
         } catch (IOException | RuntimeException e) {

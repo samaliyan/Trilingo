@@ -1,0 +1,39 @@
+# Seventh list: the words fixed after words6 (hire, Arbeitnehmer, Lebenslauf, fernsehen, suspect, relieved,
+# Schwein haben) and control words the new rules must leave as they are.
+hire
+Arbeitnehmer
+Lebenslauf
+fernsehen
+suspect
+relieved
+Schwein haben
+# similar cases
+Mitarbeiter
+Lehrer
+Bewerber
+Führerschein
+staubsaugen
+radfahren
+Tomaten auf den Augen haben
+Das ist mir Wurst
+Ich drücke dir die Daumen
+excited
+worried
+surprised
+interested
+doubt
+fire
+employ
+# controls: must stay as they are
+Kein Problem
+warten auf
+Angst haben vor
+Straße
+Häuser
+Haus
+Kinder
+tired
+used
+bored
+watch
+play

@@ -5,6 +5,10 @@
 - **A verb the dictionary lacks, answered in Persian with an order**: the infinitive the service lists (hire → استخدام کردن, not استخدام کنید, "hire!").
 - **A German noun typed in the singular, answered in the plural**: the singular (Arbeitnehmer → employee · کارمند, not employees · کارمندان).
 - **A Persian answer in Latin letters**: the English written out is asked into Persian (Lebenslauf → رزومه, not CV).
+- **A German verb answered with only its object** (fernsehen → "TV" · تلویزیون): the phrase, watch TV · تلویزیون نگاه کردن.
+- **A noun and a verb whose dictionary Persian has no verb** (suspect → مشکوک): the service's own Persian verb (سوء ظن داشتن), as the German (vermuten).
+- **An English -ed word that German gives as an adjective** (relieved → erleichtert) shown in Persian as the verb (تخفیف دادن): the German adjective asked into Persian.
+- **A German idiom translated word for word** (Schwein haben → "have pig" · خوک داشته باشید): its meaning (luck out), and the Persian asked from it.
 
 ## 1.50 — 2026-12-13
 

@@ -34,7 +34,7 @@ final class Polish {
         String q = Text.clean(l.query);
         boolean word = !q.isEmpty() && q.split(" ").length <= 3;
         if (!word) return l;
-        Lookup read = baseForm(notTheNoun(persianVerbForm(l)));
+        Lookup read = idiom(objectVerb(baseForm(notTheNoun(persianVerbForm(l)))));
         boolean changed = read != l;
         l = read;
         // English and German first: the Persian is checked against the other translation as it will be shown
@@ -122,9 +122,12 @@ final class Polish {
         Lookup.Result fa = l.result(Lang.FA), de = other(l);
         if (fa == null || de == null) return l;
         String fk = kindOf(fa, true), dk = kindOf(de, false);
+        Dict.Entry e = enDict == null ? null : enDict.own(q.toLowerCase(Locale.ROOT), null);
+        // the Persian not in the service's lists (suspect → مشکوک): its kind in the dictionary (an adjective)
+        if (fk.isEmpty() && e != null) fk = kindOf(new Lookup.Result(Lang.FA, fa.text, e.targets.getOrDefault(Lang.FA,
+                java.util.Collections.emptyList())), true);
         if (!major(fk) || !major(dk) || fk.equals(dk)) return l;
         String target = null;
-        Dict.Entry e = enDict == null ? null : enDict.own(q.toLowerCase(Locale.ROOT), null);
         List<Lookup.Sense> d = e == null ? null : e.targets.get(Lang.DE);
         if (d != null && !d.isEmpty()) target = MeaningSource.coarse(d.get(0).pos);
         if (!major(target)) target = fk;
@@ -139,6 +142,9 @@ final class Polish {
             if (v != null) nf = toKind(fa, fk, target, java.util.Collections.singletonList(
                     new Lookup.Sense("verb", java.util.Collections.singletonList(v))), true);
         }
+        // no Persian verb in the dictionary at all (suspect: مظنون, مشکوک): the service's own first verb
+        // (سوء ظن داشتن), as the German and the meaning are the verb
+        if (nf == fa && "verb".equals(target) && "verb".equals(dk) && !hasKind(f, "verb")) nf = toKind(fa, fk, target, null, false);
         if (nf == fa && nd == de) return l;
         List<Lookup.Result> rs = new ArrayList<>();
         for (Lookup.Result x : l.results) rs.add(x == fa ? nf : x == de ? nd : x);
@@ -813,6 +819,185 @@ final class Polish {
         List<Lookup.Result> rs = new ArrayList<>();
         for (Lookup.Result x : l.results) rs.add(x == fa ? r : x);
         return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, l.sense);
+    }
+
+    private static boolean hasKind(List<Lookup.Sense> senses, String kind) {
+        if (senses != null) for (Lookup.Sense s : senses) if (MeaningSource.coarse(s.pos).equals(kind) && !s.terms.isEmpty()) return true;
+        return false;
+    }
+
+    /** The lookup with one result replaced. */
+    private static Lookup with(Lookup l, Lookup.Result old, Lookup.Result now) {
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result x : l.results) rs.add(x == old ? now : x);
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, l.sense);
+    }
+
+    /**
+     * A German verb answered in English with only the object of its verb phrase (fernsehen → "TV", listed as the
+     * verb "watch TV") and in Persian with that object's word (تلویزیون): the phrase in English, and in Persian
+     * the object with the English verb's Persian verb (تلویزیون نگاه کردن).
+     */
+    private Lookup objectVerb(Lookup l) {
+        if (l.source != Lang.DE || enDict == null) return l;
+        String q = Text.clean(l.query);
+        if (q.isEmpty() || q.contains(" ") || !Character.isLowerCase(q.charAt(0))) return l;
+        Lookup.Result en = l.result(Lang.EN), fa = l.result(Lang.FA);
+        if (en == null || fa == null) return l;
+        String m = Text.clean(en.text), f = Text.clean(fa.text);
+        if (m.isEmpty() || m.contains(" ") || f.isEmpty() || !Text.hasPersian(f) || persianVerb(f)) return l;
+        for (Lookup.Sense s : en.senses) if (!MeaningSource.coarse(s.pos).equals("verb") && listedText(java.util.Collections.singletonList(s), m)) return l;
+        for (Lookup.Sense s : en.senses) {
+            if (!MeaningSource.coarse(s.pos).equals("verb")) continue;
+            for (String t : s.terms) {
+                String[] w = Text.clean(t).split(" ");
+                if (w.length < 2 || w.length > 3 || !w[w.length - 1].equalsIgnoreCase(m)) continue;
+                if (w.length == 3 && !w[1].equalsIgnoreCase("the") && !w[1].equalsIgnoreCase("a")) continue;
+                Dict.Entry e = enDict.own(w[0].toLowerCase(Locale.ROOT), null);
+                List<String> v = verbs(e);
+                if (v.isEmpty()) return l;
+                String verb = Text.clean(v.get(0));
+                String phrase = f + " " + verb;
+                List<String> terms = new ArrayList<>();
+                terms.add(phrase);
+                List<Lookup.Sense> senses = new ArrayList<>();
+                senses.add(new Lookup.Sense("verb", terms));
+                senses.addAll(fa.senses);
+                Lookup x = with(l, fa, new Lookup.Result(fa.lang, phrase, senses));
+                return with(x, x.result(Lang.EN), new Lookup.Result(en.lang, Text.clean(t), en.senses));
+            }
+        }
+        return l;
+    }
+
+    /** The English words the built-in dictionary gives each word of a German phrase (Schwein haben: pig, swine, have…). */
+    private java.util.Set<String> literalEnglish(String q) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (String w : Text.clean(q).split(" ")) {
+            for (String v : new String[]{w, w.toLowerCase(Locale.GERMAN), Compounds.capital(w)}) {
+                Dict.Entry e = deDict.exact(v);
+                List<Lookup.Sense> en = e == null ? null : e.targets.get(Lang.EN);
+                if (en != null) for (Lookup.Sense s : en) for (String t : s.terms) for (String x : Text.clean(t).toLowerCase(Locale.ROOT).split(" ")) out.add(x);
+            }
+        }
+        return out;
+    }
+
+    /** The Persian words the built-in dictionary gives each noun of a German phrase (Schwein: خوک). */
+    private List<String> literalPersian(String q) {
+        List<String> out = new ArrayList<>();
+        for (String w : Text.clean(q).split(" ")) {
+            if (!Character.isUpperCase(w.charAt(0))) continue;
+            Dict.Entry e = deDict.exact(w);
+            List<Lookup.Sense> fa = e == null ? null : e.targets.get(Lang.FA);
+            if (fa != null) for (Lookup.Sense s : fa) if (MeaningSource.coarse(s.pos).equals("noun")) for (String t : s.terms) out.add(Text.clean(t));
+        }
+        return out;
+    }
+
+    /** Each word of the English is one the dictionary gives a word of the German phrase ("have pig"). */
+    private static boolean wordForWord(String en, java.util.Set<String> literal) {
+        String[] w = Text.clean(en).toLowerCase(Locale.ROOT).replaceFirst("^to ", "").split(" ");
+        int n = 0;
+        for (String x : w) {
+            if (x.equals("a") || x.equals("the") || x.equals("an")) continue;
+            if (!literal.contains(x)) return false;
+            n++;
+        }
+        return n >= 2;
+    }
+
+    /**
+     * A German idiom answered in English word for word (Schwein haben → "have pig"): the meaning the service lists
+     * that is not word for word (luck out). The Persian follows in {@link #idiomQuery}.
+     */
+    private Lookup idiom(Lookup l) {
+        if (l.source != Lang.DE || deDict == null) return l;
+        String q = Text.clean(l.query);
+        int n = q.split(" ").length;
+        if (n < 2 || n > 4) return l;
+        Lookup.Result en = l.result(Lang.EN);
+        if (en == null) return l;
+        if (literalPersian(q).isEmpty()) return l;                 // a phrase with a noun (not warten auf)
+        java.util.Set<String> lit = literalEnglish(q);
+        if (!wordForWord(en.text, lit)) return l;
+        String meaning = null;
+        for (Lookup.Sense s : en.senses)
+            for (String t : s.terms) {
+                if (wordForWord(t, lit) || sameText(t, en.text)) return l;     // the service gives it word for word too (Kein Problem)
+                if (meaning == null && !Text.clean(t).isEmpty()) meaning = Text.clean(t);
+            }
+        return meaning == null ? l : with(l, en, new Lookup.Result(en.lang, meaning, en.senses));
+    }
+
+    /**
+     * The English to ask for when a German idiom is shown in Persian word for word (Schwein haben → خوک داشته
+     * باشید) and in English by its meaning: that meaning ("to luck out"), else null; see {@link #withPersianIdiom}.
+     */
+    String idiomQuery(Lookup l) {
+        if (l == null || l.source != Lang.DE || deDict == null) return null;
+        String q = Text.clean(l.query);
+        int n = q.split(" ").length;
+        if (n < 2 || n > 4) return null;
+        Lookup.Result en = l.result(Lang.EN), fa = l.result(Lang.FA);
+        if (en == null || fa == null || wordForWord(en.text, literalEnglish(q))) return null;
+        if (!literalIn(fa.text, literalPersian(q))) return null;
+        String t = Text.clean(en.text).toLowerCase(Locale.ROOT);
+        return actsAsVerb(en) && !t.startsWith("to ") ? "to " + t : t;
+    }
+
+    private static boolean literalIn(String fa, List<String> words) {
+        String k = " " + faKey(fa) + " ";
+        for (String w : words) if (!w.isEmpty() && k.contains(" " + faKey(w) + " ")) return true;
+        return false;
+    }
+
+    /** The answer for {@link #idiomQuery} in Persian first when it is not word for word too; the literal after it. */
+    Lookup withPersianIdiom(Lookup l, Lookup.Result answer) {
+        Lookup.Result fa = l.result(Lang.FA);
+        if (answer == null || fa == null) return l;
+        String w = withoutTo(answer.text);
+        if (w.isEmpty() || !Text.hasPersian(w) || literalIn(w, literalPersian(l.query))) return l;
+        String inf = persianInfinitive(w);
+        if (inf != null && !PersianVerbs.isVerbInfinitive(w)) w = inf;
+        List<String> terms = new ArrayList<>();
+        terms.add(w);
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(new Lookup.Sense(persianVerb(w) ? "verb" : "phrase", terms));
+        senses.addAll(fa.senses);
+        return with(l, fa, new Lookup.Result(fa.lang, w, senses));
+    }
+
+    /**
+     * The German to ask for when an English participle the German gives as an adjective (relieved → erleichtert) is
+     * shown in Persian as the verb (تخفیف دادن): the German adjective, whose Persian is an adjective; else null.
+     */
+    String adjectiveQuery(Lookup l) {
+        if (l == null || l.source != Lang.EN) return null;
+        String q = Text.clean(l.query).toLowerCase(Locale.ROOT);
+        if (q.isEmpty() || q.contains(" ") || !(q.endsWith("ed") || q.endsWith("en")) || q.equals(EnglishVerbs.lemma(q))) return null;
+        Lookup.Result fa = l.result(Lang.FA), de = other(l);
+        if (fa == null || de == null || !"adjective".equals(kindOf(de, false))) return null;
+        if (!persianVerb(Text.clean(fa.text))) return null;
+        String t = Text.clean(de.text);
+        return t.isEmpty() || t.contains(" ") ? null : t;
+    }
+
+    /** The Persian adjective of the answer for {@link #adjectiveQuery} first, the verb after it. */
+    Lookup withPersianAdjective(Lookup l, Lookup.Result answer) {
+        Lookup.Result fa = l.result(Lang.FA);
+        if (answer == null || fa == null) return l;
+        String w = Text.clean(answer.text);
+        if (w.isEmpty() || !Text.hasPersian(w) || plainVerb(w) || persianInfinitive(w) != null && w.contains(" ")) return l;
+        List<String> terms = new ArrayList<>();
+        terms.add(w);
+        for (Lookup.Sense s : answer.senses)
+            if (MeaningSource.coarse(s.pos).equals("adjective"))
+                for (String x : s.terms) if (!same(x, w) && terms.size() < Services.MAX_TERMS) terms.add(Text.clean(x));
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(new Lookup.Sense("adjective", terms));
+        senses.addAll(fa.senses);
+        return with(l, fa, new Lookup.Result(fa.lang, w, senses));
     }
 
     /** The lookup with the Persian noun of the answer for {@link #nounQuery} first, the verb shown before after it. */
