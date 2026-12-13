@@ -578,6 +578,7 @@ public class LiveAuditTest {
     }
 
     static void bigList1() throws IOException {
+        Lookup l0;
         // an adjective with its ending taken for its umlaut twin (toten → töten · kill · کشتن; junger → jünger ·
         // younger; schwarzen → schwärzen · سیاه شدن): the adjective asked again
         String[][] cases = {{"toten", "töten", "kill", "کشتن", "tot", "dead", "مرده"},
@@ -605,6 +606,13 @@ public class LiveAuditTest {
             Lookup l = de(c[0], g(c[1], dj(c[0], "noun", c[1])), g(c[2], c[3] == null ? null : dj(c[0], "noun", c[3])));
             eq(c[4], l.result(Lang.FA).text, c[0] + " → " + c[4] + (c[2].equals(c[4]) ? "" : ", not " + c[2]));
         }
+        // big list 2: کندن ("to dig") for کردن when the service lists the کردن form too (solve → حل کندن)
+        l0 = en("solve", ge("حل کندن", dj("solve", "verb", "حل کندن|حل کردن|فیصل دادن")), ge("lösen", dj("solve", "verb", "lösen")));
+        eq("حل کردن", l0.result(Lang.FA).text, "solve → حل کردن, not حل کندن");
+        ok(!l0.result(Lang.FA).senses.get(0).terms.contains("حل کندن"), "solve: the slip dropped from the list");
+        Lookup.Result peel = new Lookup.Result(Lang.FA, "پوست کندن", new java.util.ArrayList<>(java.util.List.of(
+                new Lookup.Sense("verb", new java.util.ArrayList<>(java.util.List.of("پوست کندن", "پوست گرفتن"))))));
+        eq("پوست کندن", Polish.dugSlip(peel).text, "پوست کندن (a real verb, no کردن listed) stays");
         // the service read it right (its base form is the adjective): unchanged
         f.answers.clear();
         f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=nahe", g("near", dj("nahe", "adjective", "near")));

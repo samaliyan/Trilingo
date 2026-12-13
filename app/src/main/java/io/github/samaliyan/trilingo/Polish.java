@@ -79,6 +79,7 @@ final class Polish {
             if (h == r) h = persianInfinitive(mid, r);
             if (h == r) h = participle(mid, r);
             if (h == r) h = adjectiveCopula(mid, r);
+            if (h == r) h = dugSlip(r);
             if (h == r) h = echoOrSlip(mid, r);
             if (h != r) {
                 changed = true;
@@ -1111,6 +1112,25 @@ final class Polish {
     }
 
     /** The result with this term first (in its group, and as the main text). */
+    /**
+     * The service's slip of کندن ("to dig") for کردن in a compound verb (solve → حل کندن, deny → انکار کندن)
+     * when it lists the کردن form too (حل کردن): that form, and the slip dropped from the list.
+     */
+    static Lookup.Result dugSlip(Lookup.Result r) {
+        String main = Text.clean(r.text);
+        if (!main.endsWith(" کندن") || main.indexOf(' ') != main.lastIndexOf(' ')) return r;
+        String alt = main.substring(0, main.length() - "کندن".length()) + "کردن";
+        if (!listed(r.senses, alt)) return r;
+        Lookup.Result f = first(r, alt);
+        List<Lookup.Sense> senses = new ArrayList<>();
+        for (Lookup.Sense s : f.senses) {
+            List<String> ts = new ArrayList<>();
+            for (String t : s.terms) if (!same(t, main)) ts.add(t);
+            if (!ts.isEmpty()) senses.add(new Lookup.Sense(s.pos, ts));
+        }
+        return new Lookup.Result(r.lang, alt, senses);
+    }
+
     private static Lookup.Result first(Lookup.Result r, String t) {
         List<Lookup.Sense> senses = new ArrayList<>();
         Lookup.Sense hit = null;
