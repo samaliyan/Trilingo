@@ -1000,8 +1000,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (senseRow != null) content.addView(senseRow);
         if (corrected) content.addView(correctedRow(l.query));
         else if (suggestion != null) content.addView(suggestionRow(suggestion));
-        View falseFriend = falseFriendRow(l);
-        if (falseFriend != null) content.addView(falseFriend);
         if (suggestionCard) {
             View also = otherSpellings(corrected ? l.query : suggestion, l);
             if (also != null) content.addView(also);
@@ -1023,6 +1021,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             content.addView(cols);
         }
         View actions = actionRow(l);
+        // a false friend's note under the first translation: the answer stays at the top
+        View falseFriend = falseFriendRow(l);
         if (meaning && store.meaningFirst()) {
             // learn from the meaning first; the translation is one tap away
             first.addView(picture);
@@ -1040,12 +1040,17 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
             rp.bottomMargin = ui.dp(12);
             second.addView(reveal, rp);
+            if (falseFriend != null) second.addView(falseFriend);
             second.addView(hidden);
             second.addView(fam);
             if (actions != null) second.addView(actions);
         } else {
             // translation, its tools (examples, conjugation …), then the picture and the meaning
-            for (Lookup.Result r : l.shownIn(store.shownTranslations())) first.addView(card(l, r));
+            for (Lookup.Result r : l.shownIn(store.shownTranslations())) {
+                first.addView(card(l, r));
+                if (falseFriend != null && falseFriend.getParent() == null) first.addView(falseFriend);
+            }
+            if (falseFriend != null && falseFriend.getParent() == null) first.addView(falseFriend);
             first.addView(familyCard(l));
             if (actions != null) first.addView(actions);
             if (meaning) second.addView(picture);
