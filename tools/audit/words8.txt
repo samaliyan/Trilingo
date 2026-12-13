@@ -1,0 +1,270 @@
+# Eighth word list for the live lookup audit (none of words.txt … words7.txt): travel, health and body, school,
+# food, small words, two-meaning words, inflected German forms, Persian topics and spoken forms.
+# English: travel and transport
+passport
+boarding pass
+departure
+arrival
+delay
+cancel
+platform
+ticket office
+round trip
+one-way
+seat belt
+traffic jam
+roundabout
+pedestrian
+sidewalk
+ferry
+check in
+check out
+sightseeing
+souvenir
+# English: health and body
+injury
+bruise
+scar
+wound
+rash
+allergy
+pill
+prescription
+dentist
+surgeon
+ambulance
+appointment
+recover
+faint
+vomit
+itch
+swollen
+sore throat
+forehead
+eyebrow
+chin
+cheek
+lung
+liver
+kidney
+# English: school and study
+homework
+exam
+grade
+lesson
+lecture
+essay
+dictionary
+pencil
+eraser
+ruler
+blackboard
+classmate
+graduate
+fail
+cheat
+memorize
+revise
+# English: food and cooking
+flour
+yeast
+dough
+vinegar
+cabbage
+spinach
+lettuce
+pumpkin
+mushroom
+peach
+cherry
+grape
+lemon
+walnut
+almond
+jam jar
+leftovers
+recipe
+spoon
+fork
+knife
+plate
+bowl
+# English: adverbs and small words
+hardly
+rarely
+meanwhile
+otherwise
+anyway
+somehow
+nearby
+abroad
+upstairs
+downstairs
+# English: tricky words
+bill
+current
+# German: travel and transport
+Bordkarte
+Abfahrt
+Ankunft
+Verspätung
+Gleis
+Fahrplan
+Hin- und Rückfahrt
+Sicherheitsgurt
+Stau
+Kreisverkehr
+Fußgänger
+Fähre
+Sehenswürdigkeit
+Andenken
+# German: health and body
+Verletzung
+Narbe
+Wunde
+Ausschlag
+Allergie
+Tablette
+Rezept
+Zahnarzt
+Krankenwagen
+sich erholen
+ohnmächtig werden
+sich übergeben
+geschwollen
+Halsschmerzen
+Knöchel
+Handgelenk
+Ellbogen
+Stirn
+Augenbraue
+Kinn
+Wange
+Lunge
+Leber
+Niere
+# German: school
+Prüfung
+Unterricht
+Vorlesung
+Aufsatz
+Bleistift
+Radiergummi
+Lineal
+Tafel
+Mitschüler
+durchfallen
+bestehen
+schummeln
+auswendig lernen
+# German: food
+Mehl
+Hefe
+Teig
+Essig
+Kohl
+Spinat
+Kürbis
+Pilz
+Pfirsich
+Weintraube
+Walnuss
+Mandel
+Honig
+Reste
+Löffel
+Gabel
+Teller
+Schüssel
+# German: small words and adverbs
+inzwischen
+obwohl
+stattdessen
+in der Nähe
+im Ausland
+# German: words with two meanings
+Ball
+# German: inflected forms
+# Persian: travel and health
+چمدان
+گذرنامه
+بلیط
+تاخیر
+سکو
+ترافیک
+چهارراه
+پل
+بندر
+سوغاتی
+سردرد
+تب
+زخم
+حساسیت
+قرص
+داروخانه
+دندانپزشک
+آمبولانس
+مچ پا
+مچ دست
+آرنج
+زانو
+شانه
+پیشانی
+ابرو
+چانه
+گونه
+ریه
+کبد
+کلیه
+# Persian: school and food
+تکلیف
+امتحان
+نمره
+درس
+مداد
+پاک کن
+خط کش
+همکلاسی
+آرد
+خمیر
+کره
+سرکه
+فلفل
+سیر
+خیار
+کلم
+اسفناج
+کدو
+قارچ
+هلو
+گیلاس
+لیمو
+گردو
+بادام
+عسل
+قاشق
+چنگال
+چاقو
+بشقاب
+کاسه
+# Persian: verbs
+مسافرت کردن
+پیاده شدن
+سوار شدن
+جا ماندن
+بهبود یافتن
+غش کردن
+استفراغ کردن
+خارش داشتن
+قبول شدن
+رد شدن
+تقلب کردن
+حفظ کردن
+مرور کردن
+# Persian: colloquial and spelling
+اومدم
+نمیخوام
+داری
+کجا
+چرا
+همینجا
