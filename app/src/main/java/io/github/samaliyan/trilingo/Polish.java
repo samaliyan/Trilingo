@@ -78,6 +78,8 @@ final class Polish {
             if (h == r && confusedWord) h = confused(mid, r);
             if (h == r) h = persianInfinitive(mid, r);
             if (h == r) h = participle(mid, r);
+            if (h == r) h = adjectiveCopula(mid, r);
+            if (h == r) h = echoOrSlip(mid, r);
             if (h != r) {
                 changed = true;
                 out.add(h);
@@ -987,8 +989,13 @@ final class Polish {
     Lookup withPersianAdjective(Lookup l, Lookup.Result answer) {
         Lookup.Result fa = l.result(Lang.FA);
         if (answer == null || fa == null) return l;
-        String w = Text.clean(answer.text);
-        if (w.isEmpty() || !Text.hasPersian(w) || plainVerb(w) || persianInfinitive(w) != null && w.contains(" ")) return l;
+        String w = withoutCopula(Text.clean(answer.text));
+        if (w.isEmpty() || !Text.hasPersian(w) || plainVerb(w) || persianInfinitive(w) != null && w.contains(" ")) {
+            w = "";
+            for (Lookup.Sense s : answer.senses)     // the answer a verb (راحت شد): its own first adjective
+                if (w.isEmpty() && MeaningSource.coarse(s.pos).equals("adjective") && !s.terms.isEmpty()) w = Text.clean(s.terms.get(0));
+            if (w.isEmpty()) return l;
+        }
         List<String> terms = new ArrayList<>();
         terms.add(w);
         for (Lookup.Sense s : answer.senses)
@@ -998,6 +1005,96 @@ final class Polish {
         senses.add(new Lookup.Sense("adjective", terms));
         senses.addAll(fa.senses);
         return with(l, fa, new Lookup.Result(fa.lang, w, senses));
+    }
+
+    /** An adjective with "is" or "became" after it (علاقه مند است, راحت شد): the adjective; else the text itself. */
+    static String withoutCopula(String fa) {
+        String t = Text.clean(fa);
+        for (String c : new String[]{" است", " هست", " شد", " شده", " شده است"}) {
+            if (!t.endsWith(c)) continue;
+            String a = t.substring(0, t.length() - c.length()).trim();
+            if (!a.isEmpty() && !plainVerb(a) && persianInfinitive(a) == null) return a;
+        }
+        return t;
+    }
+
+    /**
+     * A word answered in Persian with an adjective and "is" (interested → علاقه مند است), the other language an
+     * adjective (interessiert): the adjective alone.
+     */
+    private Lookup.Result adjectiveCopula(Lookup l, Lookup.Result r) {
+        Lookup.Result o = other(l);
+        String main = Text.clean(r.text);
+        if (o == null || main.isEmpty() || !"adjective".equals(kindOf(o, false))) return r;
+        String a = withoutCopula(main);
+        if (a.equals(main)) return r;
+        List<String> terms = new ArrayList<>();
+        terms.add(a);
+        List<Lookup.Sense> senses = new ArrayList<>();
+        boolean done = false;
+        for (Lookup.Sense s : r.senses) {
+            if (!done && MeaningSource.coarse(s.pos).equals("adjective")) {
+                done = true;
+                for (String t : s.terms) if (!same(t, a) && terms.size() < Services.MAX_TERMS) terms.add(t);
+                senses.add(new Lookup.Sense(s.pos, terms));
+            } else senses.add(s);
+        }
+        if (!done) senses.add(0, new Lookup.Sense("adjective", terms));
+        return new Lookup.Result(r.lang, a, senses);
+    }
+
+    /**
+     * The service's Persian put right by the dictionary, in two narrow cases: the answer alone in a group of its
+     * own while a later group of the same kind holds the dictionary's word (excited → ناراحت, "upset", alone, and
+     * هیجان زده in the next group), and a slip of one letter from a dictionary word the service lists too
+     * (deny → انکار کندن for انکار کردن).
+     */
+    private Lookup.Result echoOrSlip(Lookup l, Lookup.Result r) {
+        String q = Text.clean(l.query), main = Text.clean(r.text);
+        if (q.isEmpty() || main.isEmpty() || r.senses.size() < 1) return r;
+        Dict d = l.source == Lang.EN ? enDict : l.source == Lang.DE ? deDict : null;
+        Dict.Entry e = d == null ? null : d.own(q, null);
+        List<Lookup.Sense> fa = e == null ? null : e.targets.get(Lang.FA);
+        if (fa == null || fa.isEmpty() || listed(fa, main)) return r;
+        // a slip of one letter
+        for (Lookup.Sense s : fa)
+            for (String t : s.terms)
+                if (oneLetter(faKey(t), faKey(main)) && listed(r.senses, t)) return first(r, Text.clean(t));
+        // the answer alone in its group
+        Lookup.Sense own = null;
+        for (Lookup.Sense s : r.senses) if (own == null && listed(java.util.Collections.singletonList(s), main)) own = s;
+        if (own == null || own.terms.size() != 1) return r;
+        String kind = MeaningSource.coarse(own.pos);
+        for (Lookup.Sense s : r.senses) {
+            if (s == own || !MeaningSource.coarse(s.pos).equals(kind)) continue;
+            for (Lookup.Sense ds : fa)
+                if (MeaningSource.coarse(ds.pos).equals(kind))
+                    for (String t : ds.terms) if (listed(java.util.Collections.singletonList(s), t)) return first(r, Text.clean(t));
+        }
+        return r;
+    }
+
+    /** The result with this term first (in its group, and as the main text). */
+    private static Lookup.Result first(Lookup.Result r, String t) {
+        List<Lookup.Sense> senses = new ArrayList<>();
+        Lookup.Sense hit = null;
+        for (Lookup.Sense s : r.senses) if (hit == null && listed(java.util.Collections.singletonList(s), t)) hit = s;
+        if (hit != null) {
+            List<String> terms = new ArrayList<>();
+            terms.add(t);
+            for (String x : hit.terms) if (!same(x, t)) terms.add(x);
+            senses.add(new Lookup.Sense(hit.pos, terms));
+        }
+        for (Lookup.Sense s : r.senses) if (s != hit) senses.add(s);
+        return new Lookup.Result(r.lang, t, senses);
+    }
+
+    /** The same but for one letter put in place of another. */
+    private static boolean oneLetter(String a, String b) {
+        if (a.length() != b.length() || a.length() < 4 || a.equals(b)) return false;
+        int n = 0;
+        for (int i = 0; i < a.length(); i++) if (a.charAt(i) != b.charAt(i)) n++;
+        return n == 1;
     }
 
     /** The lookup with the Persian noun of the answer for {@link #nounQuery} first, the verb shown before after it. */

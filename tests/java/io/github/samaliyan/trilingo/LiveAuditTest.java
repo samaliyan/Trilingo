@@ -645,6 +645,27 @@ public class LiveAuditTest {
         f.answers.put("sl=de&tl=fa", g("راحت شدن", null));
         l = eng.translate("relieved", Lang.EN, Services.GOOGLE, 1);
         eq("تخفیف دادن", l.result(Lang.FA).text, "relieved: no adjective found, unchanged");
+        // the answer "became relieved" (راحت شد): the adjective
+        f.answers.put("sl=de&tl=fa", g("راحت شد", null));
+        l = eng.translate("relieved", Lang.EN, Services.GOOGLE, 1);
+        eq("راحت", l.result(Lang.FA).text, "relieved → راحت (of راحت شد)");
+        f.answers.clear();
+        // an adjective with "is" (interested → علاقه مند است · interessiert): the adjective
+        l = en("interested", ge("علاقه مند است", dj("interested", "adjective", "علاقمند|ذینفع")),
+                ge("interessiert", dj("interested", "adjective", "interessiert|beteiligt")));
+        eq("علاقه مند", l.result(Lang.FA).text, "interested → علاقه مند, not علاقه مند است");
+        // the answer alone in its group, the dictionary's word in the next (excited → ناراحت · هیجان زده)
+        l = en("excited", ge("ناراحت", dj("excited", "adjective", "ناراحت", "adjective", "هیجان زده|برانگیخته|پر هیجان")),
+                ge("aufgeregt", dj("excited", "adjective", "erregt|aufgeregt")));
+        eq("هیجان زده", l.result(Lang.FA).text, "excited → هیجان زده, not ناراحت");
+        // a synonym in the same group stays (disappointed → ناامید, the dictionary's محروم)
+        l = en("disappointed", ge("ناامید", dj("disappointed", "adjective", "ناامید|مایوس|ناکام")),
+                ge("enttäuscht", dj("disappointed", "adjective", "enttäuscht")));
+        eq("ناامید", l.result(Lang.FA).text, "disappointed → ناامید unchanged");
+        // a slip of one letter (deny → انکار کندن for انکار کردن)
+        l = en("deny", ge("انکار کندن", dj("deny", "verb", "انکار کندن|انکار کردن|رد کردن")),
+                ge("leugnen", dj("deny", "verb", "leugnen|bestreiten")));
+        eq("انکار کردن", l.result(Lang.FA).text, "deny → انکار کردن, not انکار کندن");
         f.answers.clear();
     }
 

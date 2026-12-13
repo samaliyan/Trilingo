@@ -8,6 +8,8 @@
 - **A German verb answered with only its object** (fernsehen → "TV" · تلویزیون): the phrase, watch TV · تلویزیون نگاه کردن.
 - **A noun and a verb whose dictionary Persian has no verb** (suspect → مشکوک): the service's own Persian verb (سوء ظن داشتن), as the German (vermuten).
 - **An English -ed word that German gives as an adjective** (relieved → erleichtert) shown in Persian as the verb (تخفیف دادن): the German adjective asked into Persian.
+- **A Persian adjective with "is" after it** (interested → علاقه مند است): the adjective alone.
+- **The service's Persian put right by the dictionary in two narrow cases**: an answer alone in its own group while the next group has the dictionary's word (excited → هیجان زده, not ناراحت, "upset"), and a one-letter slip (deny → انکار کردن, not انکار کندن).
 - **A German idiom translated word for word** (Schwein haben → "have pig" · خوک داشته باشید): its meaning (luck out), and the Persian asked from it.
 
 ## 1.50 — 2026-12-13
