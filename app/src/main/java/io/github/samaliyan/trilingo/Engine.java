@@ -244,10 +244,15 @@ final class Engine {
     private Lookup noun(Lookup l, long end, BooleanSupplier wanted) throws IOException {
         Polish p = polish;
         String nq = p == null ? null : p.nounQuery(l);
-        if (nq == null) return l;
+        // a German singular shown in Persian in the plural (Arbeitnehmer → کارمندان): the English singular
+        String sq = p == null || nq != null ? null : p.singularQuery(l);
+        // a Persian in Latin letters (Lebenslauf → CV): the English written out (curriculum vitae)
+        String lq = p == null || nq != null || sq != null ? null : p.latinQuery(l);
+        if (nq == null && sq == null && lq == null) return l;
         try {
-            List<Services.Answer> a = all(end, wanted, gReq(nq, "en", Lang.FA, end));
-            return p.withPersianNoun(l, a.get(0).result);
+            List<Services.Answer> a = all(end, wanted, gReq(nq != null ? nq : sq != null ? sq : lq, "en", Lang.FA, end));
+            Lookup.Result ans = a.get(0).result;
+            return nq != null ? p.withPersianNoun(l, ans) : sq != null ? p.withPersianSingular(l, ans) : p.withPersianWord(l, ans);
         } catch (Cancelled e) {
             throw e;
         } catch (IOException | RuntimeException e) {

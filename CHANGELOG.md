@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.51 — 2026-12-13
+
+- **A verb the dictionary lacks, answered in Persian with an order**: the infinitive the service lists (hire → استخدام کردن, not استخدام کنید, "hire!").
+- **A German noun typed in the singular, answered in the plural**: the singular (Arbeitnehmer → employee · کارمند, not employees · کارمندان).
+- **A Persian answer in Latin letters**: the English written out is asked into Persian (Lebenslauf → رزومه, not CV).
+
 ## 1.50 — 2026-12-13
 
 - **Each language its own colour**: English blue, German amber, Persian teal, on the language's label and as a thin band along its card (the translation cards, the small window, the scanner and the word details), so a language is found without reading its name.

@@ -54,6 +54,7 @@ public class LiveAuditTest {
             audit3();
             audit4();
             audit5();
+            audit6();
         } finally {
             eng.shutdown();
             Engine.polish = before;
@@ -563,6 +564,47 @@ public class LiveAuditTest {
         } finally {
             r.learning = was;
         }
+    }
+
+    static void audit6() throws IOException {
+        // sixth list: a verb the dictionary lacks answered with an order (hire → استخدام کنید): the infinitive it lists
+        Lookup l = en("hire", ge("استخدام کنید", dj("hire", "noun", "کرایه|اجاره", "verb", "کرایه دادن|استخدام کردن|اجیر کردن")),
+                ge("mieten", dj("hire", "verb", "mieten|einstellen", "noun", "Verleih")));
+        eq("استخدام کردن", l.result(Lang.FA).text, "hire → استخدام کردن, not استخدام کنید");
+        // the infinitive not listed: unchanged
+        l = en("hire", ge("استخدام کنید", dj("hire", "noun", "کرایه|اجاره")), ge("mieten", dj("hire", "verb", "mieten")));
+        eq("استخدام کنید", l.result(Lang.FA).text, "hire: no listed infinitive, unchanged");
+        // a German singular answered in the plural (Arbeitnehmer → employees · کارمندان): the singular
+        f.answers.clear();
+        f.answers.put("sl=de&tl=en", g("employees", dj("Arbeitnehmer", "noun", "employee|worker")));
+        f.answers.put("sl=de&tl=fa", g("کارمندان", null));
+        f.answers.put("sl=en&tl=fa", ge("کارمند", dj("employee", "noun", "کارمند|مستخدم")));
+        l = eng.translate("Arbeitnehmer", Lang.DE, Services.GOOGLE, 1);
+        eq("employee", l.result(Lang.EN).text, "Arbeitnehmer → employee, not employees");
+        eq("کارمند", l.result(Lang.FA).text, "Arbeitnehmer → کارمند, not کارمندان");
+        // a Persian word of its own ending in ان: unchanged (the answer is no shorter form of it)
+        f.answers.put("sl=de&tl=en", g("street", dj("Straße", "noun", "street|road")));
+        f.answers.put("sl=de&tl=fa", g("خیابان", null));
+        f.answers.put("sl=en&tl=fa", ge("خیابان", null));
+        l = eng.translate("Straße", Lang.DE, Services.GOOGLE, 1);
+        eq("خیابان", l.result(Lang.FA).text, "Straße → خیابان unchanged");
+        // the singular not listed by the service: unchanged
+        f.answers.put("sl=de&tl=en", g("employees", dj("Arbeitnehmer", "noun", "staff|workforce")));
+        f.answers.put("sl=de&tl=fa", g("کارمندان", null));
+        l = eng.translate("Arbeitnehmer", Lang.DE, Services.GOOGLE, 1);
+        eq("employees", l.result(Lang.EN).text, "Arbeitnehmer: no singular listed, unchanged");
+        // a Persian in Latin letters (Lebenslauf → CV · CV): the English written out asked into Persian
+        f.answers.clear();
+        f.answers.put("sl=de&tl=en", g("CV", dj("Lebenslauf", "noun", "curriculum vitae|résumé")));
+        f.answers.put("sl=de&tl=fa", g("CV", null));
+        f.answers.put("sl=en&tl=fa", ge("رزومه", null));
+        l = eng.translate("Lebenslauf", Lang.DE, Services.GOOGLE, 1);
+        eq("رزومه", l.result(Lang.FA).text, "Lebenslauf → رزومه, not CV");
+        // the answer in Latin letters too: unchanged
+        f.answers.put("sl=en&tl=fa", ge("CV", null));
+        l = eng.translate("Lebenslauf", Lang.DE, Services.GOOGLE, 1);
+        eq("CV", l.result(Lang.FA).text, "Lebenslauf: no Persian found, unchanged");
+        f.answers.clear();
     }
 
     static void audit4() throws IOException {

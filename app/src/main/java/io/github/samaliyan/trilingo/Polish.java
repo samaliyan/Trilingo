@@ -50,6 +50,7 @@ final class Polish {
             if (x == r) x = germanInfinitive(l, r);
             if (x == r) x = englishVerbForm(l, r);
             if (x == r) x = unlistedNoun(l, r);
+            if (x == r) x = singular(l, r);
             if (x == r) {
                 x = confused(l, r);
                 if (x != r) confusedWord = true;
@@ -471,8 +472,11 @@ final class Polish {
             // shown as the verb: an order (اطلاع دهید, "notify!") is never the answer for the verb
             boolean faVerb = false;
             if (fa != null) for (Lookup.Sense s : fa) faVerb |= MeaningSource.coarse(s.pos).equals("verb");
-            if (fa == null || fa.isEmpty() || !MeaningSource.coarse(fa.get(0).pos).equals("verb")
-                    && !(faVerb && actsAsVerb(other(l)))) return r;
+            if (fa == null || fa.isEmpty()) {
+                // a verb the dictionary lacks (hire · استخدام کنید, "hire!"): the infinitive when the service
+                // lists it as a verb too (استخدام کردن) and the German is a verb
+                if (!actsAsVerb(other(l)) || !listedAs(r.senses, inf, "verb")) return r;
+            } else if (!MeaningSource.coarse(fa.get(0).pos).equals("verb") && !(faVerb && actsAsVerb(other(l)))) return r;
         } else return r;
         List<String> verbs = new ArrayList<>();
         List<Lookup.Sense> fa = e == null ? null : e.targets.get(Lang.FA);
@@ -683,6 +687,132 @@ final class Polish {
         if (main.isEmpty() || !persianVerb(main) || t.isEmpty() || t.contains(" ") || t.startsWith("to ")) return null;
         for (Lookup.Sense s : fa.senses) if (MeaningSource.coarse(s.pos).equals("noun")) return null;  // the service listed nouns
         return t;
+    }
+
+    /**
+     * A German noun typed in its singular answered in English with the plural (Arbeitnehmer → "employees"; the
+     * same spelling is both): the singular the service lists too (employee), the plural after it.
+     */
+    private Lookup.Result singular(Lookup l, Lookup.Result r) {
+        if (l.source != Lang.DE || r.lang != Lang.EN || nouns == null) return r;
+        String q = Text.clean(l.query), main = Text.clean(r.text);
+        if (q.length() < 3 || q.contains(" ") || !Character.isUpperCase(q.charAt(0)) || main.contains(" ")) return r;
+        Nouns.Info n = nouns.exact(q);
+        if (n == null || n.pluralOnly || !n.noun.equals(q)) return r;
+        String one = englishSingular(main);
+        if (one == null) return r;
+        boolean listed = false;
+        for (Lookup.Sense s : r.senses)
+            if (MeaningSource.coarse(s.pos).equals("noun")) for (String t : s.terms) listed |= same(t, one);
+        if (!listed) return r;
+        List<String> terms = new ArrayList<>();
+        terms.add(one);
+        List<Lookup.Sense> senses = new ArrayList<>();
+        boolean done = false;
+        for (Lookup.Sense s : r.senses) {
+            if (done || !MeaningSource.coarse(s.pos).equals("noun")) {
+                senses.add(s);
+                continue;
+            }
+            done = true;
+            for (String t : s.terms) if (!same(t, one) && terms.size() < Services.MAX_TERMS) terms.add(t);
+            if (!listed(java.util.Collections.singletonList(new Lookup.Sense(s.pos, terms)), main) && terms.size() < Services.MAX_TERMS) terms.add(main);
+            senses.add(new Lookup.Sense(s.pos, terms));
+        }
+        return new Lookup.Result(r.lang, one, senses);
+    }
+
+    /** The singular of a plain English plural (employees → employee, boxes → box, cities → city), or null. */
+    static String englishSingular(String w) {
+        String t = Text.clean(w);
+        if (t.length() < 4 || !t.equals(t.toLowerCase(Locale.ROOT)) || !t.endsWith("s") || t.endsWith("ss") || t.endsWith("us")
+                || t.endsWith("is")) return null;
+        if (t.endsWith("ies")) return t.substring(0, t.length() - 3) + "y";
+        if (t.matches(".*(ch|sh|x|z)es")) return t.substring(0, t.length() - 2);
+        return t.substring(0, t.length() - 1);
+    }
+
+    /**
+     * The English to ask for when a German noun in its singular is shown in Persian in the plural (Arbeitnehmer →
+     * employee · کارمندان): the English singular, else null. The answer goes to {@link #withPersianSingular}.
+     */
+    String singularQuery(Lookup l) {
+        if (l == null || l.source != Lang.DE || nouns == null) return null;
+        String q = Text.clean(l.query);
+        if (q.length() < 3 || q.contains(" ") || !Character.isUpperCase(q.charAt(0))) return null;
+        Nouns.Info n = nouns.exact(q);
+        if (n == null || n.pluralOnly || !n.noun.equals(q)) return null;
+        Lookup.Result fa = l.result(Lang.FA), o = other(l);
+        if (fa == null || o == null) return null;
+        String main = Text.clean(fa.text), t = Text.clean(o.text);
+        if (!persianPlural(main) || t.isEmpty() || t.contains(" ") || englishSingular(t) != null) return null;
+        return t.toLowerCase(Locale.ROOT);
+    }
+
+    /** Ends in the Persian plural ها or ان after a word of its own (کارمندان, کتاب ها). */
+    private static boolean persianPlural(String fa) {
+        String t = Text.clean(fa).replace('\u200c', ' ');
+        if (t.isEmpty() || t.contains(" ") && !t.endsWith(" ها") && !t.endsWith(" های")) return false;
+        return t.endsWith(" ها") || t.length() >= 5 && (t.endsWith("ها") || t.endsWith("ان"));
+    }
+
+    /** The answer's Persian first when it is the plural's own singular (کارمند for کارمندان), the plural after it. */
+    Lookup withPersianSingular(Lookup l, Lookup.Result answer) {
+        Lookup.Result fa = l.result(Lang.FA);
+        if (answer == null || fa == null) return l;
+        String one = Text.clean(answer.text), main = Text.clean(fa.text).replace('\u200c', ' ');
+        if (one.isEmpty() || !Text.hasPersian(one) || one.length() >= main.length() || !main.startsWith(one)) return l;
+        String rest = main.substring(one.length()).trim();
+        if (!rest.equals("ها") && !rest.equals("ان") && !rest.equals("های")) return l;
+        List<String> terms = new ArrayList<>();
+        terms.add(one);
+        for (Lookup.Sense s : answer.senses)
+            if (MeaningSource.coarse(s.pos).equals("noun"))
+                for (String x : s.terms) if (!same(x, one) && terms.size() < Services.MAX_TERMS) terms.add(Text.clean(x));
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(new Lookup.Sense("noun", terms));
+        for (Lookup.Sense s : fa.senses) if (senses.size() < Services.MAX_SENSES) senses.add(s);
+        Lookup.Result r = new Lookup.Result(fa.lang, one, senses);
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result x : l.results) rs.add(x == fa ? r : x);
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, l.sense);
+    }
+
+    /**
+     * The English to ask for when the Persian is given in Latin letters (Lebenslauf → "CV" · CV): the English
+     * written out as the service lists it (curriculum vitae), else null; the answer goes to {@link #withPersianWord}.
+     */
+    String latinQuery(Lookup l) {
+        if (l == null || l.source == Lang.FA) return null;
+        Lookup.Result fa = l.result(Lang.FA), en = l.source == Lang.EN ? null : l.result(Lang.EN);
+        if (fa == null || Text.hasPersian(fa.text) || !Text.clean(fa.text).matches(".*[A-Za-z].*")) return null;
+        for (Lookup.Sense s : fa.senses) for (String t : s.terms) if (Text.hasPersian(t)) return null;   // the list has one
+        String q = l.source == Lang.EN ? Text.clean(l.query) : en == null ? "" : Text.clean(en.text);
+        if (en != null) for (Lookup.Sense s : en.senses)
+            for (String t : s.terms) if (!same(t, q) && !same(t, fa.text) && Text.clean(t).length() > q.length()) return Text.clean(t).toLowerCase(Locale.ROOT);
+        return null;
+    }
+
+    /** The answer's Persian first when it is written in Persian letters, the Latin shown before after it. */
+    Lookup withPersianWord(Lookup l, Lookup.Result answer) {
+        Lookup.Result fa = l.result(Lang.FA);
+        if (answer == null || fa == null) return l;
+        String w = Text.clean(answer.text);
+        if (w.isEmpty() || !Text.hasPersian(w) || w.matches(".*[A-Za-z].*")) return l;
+        List<String> terms = new ArrayList<>();
+        terms.add(w);
+        String kind = "noun";
+        for (Lookup.Sense s : answer.senses) {
+            for (String x : s.terms) if (!same(x, w) && Text.hasPersian(x) && terms.size() < Services.MAX_TERMS) terms.add(Text.clean(x));
+            if (s == answer.senses.get(0) && s.pos != null) kind = s.pos;
+        }
+        if (terms.size() < Services.MAX_TERMS) terms.add(Text.clean(fa.text));
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(new Lookup.Sense(kind, terms));
+        Lookup.Result r = new Lookup.Result(fa.lang, w, senses);
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result x : l.results) rs.add(x == fa ? r : x);
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, l.sense);
     }
 
     /** The lookup with the Persian noun of the answer for {@link #nounQuery} first, the verb shown before after it. */
