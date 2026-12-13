@@ -267,6 +267,19 @@ final class Engine {
         String aq = p == null || nq != null || sq != null || lq != null || iq != null ? null : p.adjectiveQuery(l);
         // a German noun answered through another meaning of its English word (Gleis → track · آهنگ): with its article
         String dq = p == null || nq != null || sq != null || lq != null || iq != null || aq != null ? null : p.articleQuery(l);
+        // an English word the German gives as a noun shown in Persian as a verb (doings → Taten · انجام می دهد)
+        String eq = p == null || nq != null || sq != null || lq != null || iq != null || aq != null || dq != null ? null : p.englishNounQuery(l);
+        if (eq != null) {
+            try {
+                Lookup.Result ans = all(end, wanted, gReq(eq, "de", Lang.FA, end)).get(0).result;
+                return p.withPersianNounOfGerman(l, ans);
+            } catch (Cancelled e) {
+                throw e;
+            } catch (IOException | RuntimeException e) {
+                if (!wanted.getAsBoolean()) throw new Cancelled();
+                return l;
+            }
+        }
         if (nq == null && sq == null && lq == null && iq == null && aq == null && dq == null) return l;
         try {
             String ask = nq != null ? nq : sq != null ? sq : lq != null ? lq : iq != null ? iq : aq != null ? aq : dq;

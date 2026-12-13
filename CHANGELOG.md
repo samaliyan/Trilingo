@@ -1,11 +1,16 @@
 # Changelog
 
+## 1.54 — 2026-12-13
+
+- **An English word the German gives as a noun shown in Persian as a verb** (doings → Taten · انجام می دهد; usefulness → Nützlichkeit · مفید بودن): the German noun asked into Persian (کارها; سودمندی).
+
+- **An English -ing participle or comparative shown in Persian as a verb** (upsetting → واژگون کردن, "to overturn"; hotter → بالکنت گفتن, "to stutter"): the German adjective asked into Persian (ناراحت کننده; داغ تر), as for relieved.
+- **A verb typed in its dictionary form answered with an order** (konzentrieren → تمرکز کنید, "concentrate!"): the infinitive the service lists too (تمرکز کردن).
+
 ## 1.53 — 2026-12-13
 
 - **A German noun typed in small letters that is also a rare verb** (stunden → "to defer" · مهلت دادن; dinge → "to hire"; herzen → "to hug"): looked up with its capital (Stunden, Dinge, Herzen) when the word list writes it only so. Words of their own (essen, liebe, leben) stay.
 - **An adjective with its ending taken for its umlaut twin** (toten → töten · کشتن; junger → jünger · جوان تر; schwarzen → schwärzen · سیاه شدن): the adjective asked again (tot · مرده, jung · جوان, schwarz · سیاه).
-- **An English -ing participle or comparative shown in Persian as a verb** (upsetting → واژگون کردن, "to overturn"; hotter → بالکنت گفتن, "to stutter"): the German adjective asked into Persian (ناراحت کننده; داغ تر), as for relieved.
-- **A verb typed in its dictionary form answered with an order** (konzentrieren → تمرکز کنید, "concentrate!"): the infinitive the service lists too (تمرکز کردن).
 - **کندن ("to dig") for کردن in a compound verb** (solve → حل کندن): the کردن form the service lists too (حل کردن).
 - **A German noun shown in Persian as a verb said or ordered** (Glückwunsch → تبریک می گویم; Bescheid → اطلاع دهید; Aussehen → نگاه کن): the dictionary's Persian noun, else the first noun that is no verb (تبریک, اطلاع, نگاه).
 

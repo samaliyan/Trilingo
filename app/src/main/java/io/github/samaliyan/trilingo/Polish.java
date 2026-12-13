@@ -1026,6 +1026,38 @@ final class Polish {
         return t.isEmpty() || t.contains(" ") ? null : t;
     }
 
+    /**
+     * The German to ask for when an English word the German gives as a noun (doings → Taten; usefulness →
+     * Nützlichkeit; browns → Brauntöne) is shown in Persian as a verb (انجام می دهد; مفید بودن; قهوه ای
+     * کردن): the German noun, whose Persian is a noun; else null.
+     */
+    String englishNounQuery(Lookup l) {
+        if (l == null || l.source != Lang.EN) return null;
+        String q = Text.clean(l.query).toLowerCase(Locale.ROOT);
+        if (q.length() < 4 || q.contains(" ")) return null;
+        Lookup.Result fa = l.result(Lang.FA), de = other(l);
+        if (fa == null || de == null || !persianVerb(Text.clean(fa.text))) return null;
+        String t = Text.clean(de.text);
+        if (t.isEmpty() || t.contains(" ") || !Character.isUpperCase(t.charAt(0)) || !"noun".equals(kindOf(de, false))) return null;
+        return t;
+    }
+
+    /** The Persian noun of the answer for {@link #englishNounQuery} first, the verb after it; unchanged when it is a verb too. */
+    Lookup withPersianNounOfGerman(Lookup l, Lookup.Result answer) {
+        Lookup.Result fa = l.result(Lang.FA);
+        if (answer == null || fa == null) return l;
+        String w = Text.clean(answer.text);
+        if (w.isEmpty() || !Text.hasPersian(w) || persianVerb(w) || w.matches(".*[A-Za-z].*") || same(w, fa.text)) return l;
+        List<String> terms = new ArrayList<>();
+        terms.add(w);
+        for (Lookup.Sense s : answer.senses)
+            if (MeaningSource.coarse(s.pos).equals("noun")) for (String x : s.terms) if (!same(x, w) && terms.size() < Services.MAX_TERMS) terms.add(Text.clean(x));
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(new Lookup.Sense("noun", terms));
+        senses.addAll(fa.senses);
+        return with(l, fa, new Lookup.Result(fa.lang, w, senses));
+    }
+
     /** The Persian adjective of the answer for {@link #adjectiveQuery} first, the verb after it. */
     Lookup withPersianAdjective(Lookup l, Lookup.Result answer) {
         Lookup.Result fa = l.result(Lang.FA);

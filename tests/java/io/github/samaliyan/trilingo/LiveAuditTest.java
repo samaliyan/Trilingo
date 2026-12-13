@@ -631,6 +631,24 @@ public class LiveAuditTest {
         // a form typed (konzentriert): its own Persian form stays when the infinitive is not listed
         l0 = de("konzentriert", g("focused", dj("konzentriert", "adjective", "focused")), g("متمرکز", dj("konzentriert", "adjective", "متمرکز")));
         eq("متمرکز", l0.result(Lang.FA).text, "konzentriert → متمرکز unchanged");
+        // big list 4: an English word the German gives as a noun, shown in Persian as a verb (doings → Taten ·
+        // انجام می دهد; usefulness → Nützlichkeit · مفید بودن): the German noun asked into Persian
+        String[][] nn = {{"doings", "Taten", "انجام می دهد", "کارها"}, {"usefulness", "Nützlichkeit", "مفید بودن", "سودمندی"}};
+        for (String[] c : nn) {
+            f.answers.clear();
+            f.answers.put("sl=en&tl=fa", g(c[2], dj(c[0], "verb", c[2])));
+            f.answers.put("sl=en&tl=de", g(c[1], dj(c[0], "noun", c[1])));
+            f.answers.put("sl=de&tl=fa", g(c[3], dj(c[1], "noun", c[3])));
+            l0 = eng.translate(c[0], Lang.EN, Services.GOOGLE, 1);
+            eq(c[3], l0.result(Lang.FA).text, c[0] + " → " + c[3] + ", not " + c[2]);
+        }
+        // the answer a verb too: unchanged
+        f.answers.clear();
+        f.answers.put("sl=en&tl=fa", g("سفر می کند", dj("travels", "verb", "سفر می کند")));
+        f.answers.put("sl=en&tl=de", g("Reisen", dj("travels", "noun", "Reisen")));
+        f.answers.put("sl=de&tl=fa", g("سفر کردن", null));
+        l0 = eng.translate("travels", Lang.EN, Services.GOOGLE, 1);
+        ok(!l0.result(Lang.FA).text.equals("سفر کردن"), "travels: a verb answer for Reisen not taken");
         // the German a verb too (flying → fliegen · پرواز کردن): unchanged
         f.answers.clear();
         f.answers.put("sl=en&tl=fa", g("پرواز کردن", dj("flying", "verb", "پرواز کردن")));
