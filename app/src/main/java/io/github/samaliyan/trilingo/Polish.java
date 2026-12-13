@@ -34,7 +34,7 @@ final class Polish {
         String q = Text.clean(l.query);
         boolean word = !q.isEmpty() && q.split(" ").length <= 3;
         if (!word) return l;
-        Lookup read = idiom(objectVerb(baseForm(notTheNoun(persianVerbForm(l)))));
+        Lookup read = idiom(objectVerb(baseForm(notTheNoun(persianVerbForm(nounNotVerbForm(l))))));
         boolean changed = read != l;
         l = read;
         // English and German first: the Persian is checked against the other translation as it will be shown
@@ -278,6 +278,42 @@ final class Polish {
      * dictionary form's (make · درست کردن).
      */
     private Lookup notTheNoun(Lookup l) {
+        return notTheNounRead(l);
+    }
+
+    /**
+     * A German noun (typed with its capital) shown in Persian as a said or ordered verb (Glückwunsch → تبریک
+     * می گویم, "I congratulate"; Bescheid → اطلاع دهید, "inform!"; Aussehen → نگاه کن, "look!"): the
+     * dictionary's Persian noun (تبریک), else the service's first Persian noun that is no verb (اطلاع, نگاه).
+     */
+    private Lookup nounNotVerbForm(Lookup l) {
+        if (l.source != Lang.DE || nouns == null) return l;
+        String q = Text.clean(l.query);
+        if (q.length() < 3 || q.contains(" ") || !Character.isUpperCase(q.charAt(0)) || nouns.exact(q) == null) return l;
+        Lookup.Result fa = l.result(Lang.FA);
+        if (fa == null) return l;
+        String main = Text.clean(fa.text);
+        // a verb said or ordered: no infinitive (خوردن may name the act) and no noun
+        if (main.isEmpty() || !persianVerb(main) || PersianVerbs.isVerbInfinitive(main) || PersianVerbs.isInfinitive(main)) return l;
+        String pick = null;
+        Dict.Entry e = deDict == null ? null : deDict.find(q);
+        if (e != null && e.word.equals(q) && e.targets.get(Lang.FA) != null)
+            for (Lookup.Sense x : e.targets.get(Lang.FA))
+                if (pick == null && kind(x).startsWith("noun")) for (String t : x.terms) if (pick == null && !persianVerb(t)) pick = Text.clean(t);
+        if (pick == null) for (Lookup.Sense x : fa.senses)
+            if (pick == null && kind(x).startsWith("noun")) for (String t : x.terms) if (pick == null && !persianVerb(t) && !same(t, main)) pick = Text.clean(t);
+        if (pick == null || pick.isEmpty()) return l;
+        List<Lookup.Sense> senses = new ArrayList<>();
+        for (Lookup.Sense x : fa.senses) {
+            List<String> ts = new ArrayList<>();
+            for (String t : x.terms) if (!same(t, main)) ts.add(t);
+            if (!ts.isEmpty()) senses.add(new Lookup.Sense(x.pos, ts));
+        }
+        if (senses.isEmpty()) senses.add(new Lookup.Sense("noun", new ArrayList<>(java.util.Collections.singletonList(pick))));
+        return with(l, fa, new Lookup.Result(Lang.FA, pick, senses));
+    }
+
+    private Lookup notTheNounRead(Lookup l) {
         String q = Text.clean(l.query), bf = Text.clean(l.baseForm == null ? "" : l.baseForm);
         if (l.source != Lang.DE || deDict == null || bf.isEmpty() || q.contains(" ") || !Character.isLowerCase(q.charAt(0))) return l;
         boolean nouns = false, mainListed = false;
@@ -1175,6 +1211,36 @@ final class Polish {
     private static boolean hasEnglish(List<String> back, String english) {
         for (String b : back) if (Text.clean(b).equalsIgnoreCase(english)) return true;
         return false;
+    }
+
+    /**
+     * A German adjective with its ending typed without umlauts that the service took for its umlaut twin (toten →
+     * töten · to kill; junger → jünger · younger; schwarzen → schwärzen · to blacken): the adjective (tot,
+     * jung, schwarz), to ask again into English and Persian; null otherwise. The answers go to
+     * {@link #withAdjectiveBase}.
+     */
+    String umlautAdjectiveQuery(Lookup l) {
+        if (l == null || l.source != Lang.DE || deDict == null) return null;
+        String q = Text.clean(l.query), b = Text.clean(l.baseForm);
+        if (!q.matches("[a-z]{4,}") || b.isEmpty() || b.equals(q) || !Words.fold(Lang.DE, b).equals(q)) return null;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(.+?)(e|en|em|er|es)").matcher(q);
+        if (!m.matches()) return null;
+        // the longest stem the dictionary has as a word of its own (dumm-er, not dumme-r)
+        for (String stem : new String[]{q.substring(0, q.length() - 1), m.group(1)}) {
+            if (stem.length() < 3 || stem.equals(q)) continue;
+            Dict.Entry e = deDict.find(stem);
+            if (e != null && e.word.equals(stem)) return stem;
+        }
+        return null;
+    }
+
+    /** The lookup with the answers for {@link #umlautAdjectiveQuery} (into English and Persian) and its dictionary form. */
+    Lookup withAdjectiveBase(Lookup l, String base, Lookup.Result en, Lookup.Result fa) {
+        if (en == null || fa == null || Text.clean(en.text).isEmpty() || Text.clean(fa.text).isEmpty()) return l;
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result x : l.results) rs.add(x.lang == Lang.EN ? new Lookup.Result(Lang.EN, en.text, en.senses)
+                : x.lang == Lang.FA ? new Lookup.Result(Lang.FA, fa.text, fa.senses) : x);
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, base, l.sense);
     }
 
     /** The same English word, but for an article and case (track · "the track"). */

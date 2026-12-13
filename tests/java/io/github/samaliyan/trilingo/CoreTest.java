@@ -295,7 +295,10 @@ public final class CoreTest {
             if (offline) throw new UnknownHostException("no network");
             if (googleDown && url.contains("googleapis")) throw new IOException("http 429");
             if (memoryDown && url.contains("mymemory")) throw new IOException("http 500");
-            for (Map.Entry<String, String> e : answers.entrySet()) if (url.contains(e.getKey())) return e.getValue();
+            // the longest key that matches (q=toten before q=tot), so the answer does not depend on the map's order
+            String best = null;
+            for (String k : answers.keySet()) if (url.contains(k) && (best == null || k.length() > best.length())) best = k;
+            if (best != null) return answers.get(best);
             throw new IOException("no fake answer for " + url);
         }
     }

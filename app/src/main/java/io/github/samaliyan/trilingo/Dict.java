@@ -143,6 +143,11 @@ final class Dict {
                 && firstKind(e).toLowerCase(Locale.ROOT).contains("noun")
                 && (GermanVerbs.isKnownForm(q) || deWords != null && deWords.known(q) && Character.isLowerCase(deWords.canonical(q).charAt(0))))
             return null;
+        // a verb's infinitive typed with its capital is the noun (das Aussehen, the look; das Essen, the food): not
+        // the verb's entry (aussehen: به نظر رسیدن)
+        if (lang == Lang.DE && !e.word.equals(q) && Character.isLowerCase(e.word.charAt(0)) && Character.isUpperCase(q.charAt(0))
+                && firstKind(e).toLowerCase(Locale.ROOT).startsWith("verb") && q.endsWith("n"))
+            return null;
         return e;
     }
 

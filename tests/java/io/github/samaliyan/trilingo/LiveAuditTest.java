@@ -55,6 +55,7 @@ public class LiveAuditTest {
             audit4();
             audit5();
             audit6();
+        bigList1();
         } finally {
             eng.shutdown();
             Engine.polish = before;
@@ -561,9 +562,61 @@ public class LiveAuditTest {
             eq("Fuß", p.text, "Fuss → Fuß");
             p = r.prepare("band", null, null);
             ok(p.source != Lang.DE, "band (small) → not decided as German");
+            // big list 1: a noun typed small that the service reads as a rare verb (stunden → مهلت دادن, dinge →
+            // استخدام کردن, herzen → در آغوش گرفتن): with its capital
+            for (String[] c : new String[][]{{"stunden", "Stunden"}, {"dinge", "Dinge"}, {"herzen", "Herzen"}}) {
+                p = r.prepare(c[0], null, null);
+                eq(c[1], p.text, c[0] + " → " + c[1]);
+                eq(Lang.DE, p.source, c[0] + " → German");
+            }
+            // a word of its own stays (essen, liebe, gehen, war; English words: hand, kind)
+            for (String w : new String[]{"essen", "liebe", "gehen", "war", "hand", "kind", "leben", "schon", "toten", "nahe"})
+                eq(w, r.prepare(w, null, null).text, w + " stays");
         } finally {
             r.learning = was;
         }
+    }
+
+    static void bigList1() throws IOException {
+        // an adjective with its ending taken for its umlaut twin (toten → töten · kill · کشتن; junger → jünger ·
+        // younger; schwarzen → schwärzen · سیاه شدن): the adjective asked again
+        String[][] cases = {{"toten", "töten", "kill", "کشتن", "tot", "dead", "مرده"},
+                {"junger", "jünger", "younger", "جوان تر", "jung", "young", "جوان"},
+                {"schwarzen", "schwärzen", "blacken", "سیاه شدن", "schwarz", "black", "سیاه"},
+                {"dummer", "dümmer", "dumber", "احمق تر", "dumm", "stupid", "احمق"}};
+        for (String[] c : cases) {
+            f.answers.clear();
+            f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=" + c[0], g(c[2], dj(c[1], "verb", c[2])));
+            f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=" + c[0], g(c[3], dj(c[1], "verb", c[3])));
+            f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=" + c[4], g(c[5], dj(c[4], "adjective", c[5])));
+            f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=" + c[4], g(c[6], dj(c[4], "adjective", c[6])));
+            Lookup l = eng.translate(c[0], Lang.DE, Services.GOOGLE, 1);
+            eq(c[5], l.result(Lang.EN).text, c[0] + " → " + c[5] + ", not " + c[2]);
+            eq(c[6], l.result(Lang.FA).text, c[0] + " → " + c[6] + ", not " + c[3]);
+            eq(c[4], l.baseForm, c[0] + ": dictionary form " + c[4]);
+        }
+        // a German noun shown in Persian as a verb said or ordered: the dictionary's noun, else the service's first
+        // noun that is no verb (Glückwunsch → تبریک می گویم; Bescheid → اطلاع دهید; Aussehen → نگاه کن)
+        String[][] nv = {{"Glückwunsch", "congratulations", "تبریک می گویم", null, "تبریک"},
+                {"Bescheid", "notice", "اطلاع دهید", "اطلاع دهید|اطلاع|توجه|اخطار", "اطلاع"},
+                {"Aussehen", "look", "نگاه کن", "نگاه کن|نگاه|ظاهر|قیافه", "نگاه"},
+                {"Essen", "food", "غذا", "غذا|خوراک", "غذا"}};
+        for (String[] c : nv) {
+            Lookup l = de(c[0], g(c[1], dj(c[0], "noun", c[1])), g(c[2], c[3] == null ? null : dj(c[0], "noun", c[3])));
+            eq(c[4], l.result(Lang.FA).text, c[0] + " → " + c[4] + (c[2].equals(c[4]) ? "" : ", not " + c[2]));
+        }
+        // the service read it right (its base form is the adjective): unchanged
+        f.answers.clear();
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=nahe", g("near", dj("nahe", "adjective", "near")));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=nahe", g("نزدیک", dj("nahe", "adjective", "نزدیک")));
+        Lookup l = eng.translate("nahe", Lang.DE, Services.GOOGLE, 1);
+        eq("نزدیک", l.result(Lang.FA).text, "nahe → نزدیک unchanged");
+        f.answers.clear();
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=kalten", g("cold", dj("kalt", "adjective", "cold")));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=kalten", g("سرد", dj("kalt", "adjective", "سرد")));
+        l = eng.translate("kalten", Lang.DE, Services.GOOGLE, 1);
+        eq("سرد", l.result(Lang.FA).text, "kalten → سرد unchanged");
+        f.answers.clear();
     }
 
     static void audit6() throws IOException {

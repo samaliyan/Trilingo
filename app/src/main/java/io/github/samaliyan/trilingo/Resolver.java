@@ -129,6 +129,15 @@ final class Resolver {
                 }
             }
         }
+        // a German noun typed small that the service reads as another word: the word list writes it only with its
+        // capital (stunden → Stunden, not the verb stunden "to defer"; dinge → Dinge, not dingen "to hire")
+        if ((forced == null || forced == Lang.DE) && !p.corrected && p.split == null && !Text.hasPersian(p.text)) {
+            String c = smallNoun(p.text);
+            if (c != null) {
+                p.text = c;
+                p.source = Lang.DE;
+            }
+        }
         // a German noun typed with its capital, which English writes small (Band; Fuss, the German Fuß with ss):
         // German for someone learning German (the service and the word lists would take it for English)
         if (forced == null && p.source == null && !p.corrected) {
@@ -161,6 +170,21 @@ final class Resolver {
         if (nouns.exact(t) != null) return t;
         String ss = t.replace("ss", "ß");
         return !ss.equals(t) && nouns.exact(ss) != null && (de == null || !de.known(t)) ? ss : null;
+    }
+
+    /**
+     * A German noun typed small that the word list has only with its capital ("stunden": Stunden; "dinge":
+     * Dinge), not as a word of its own (essen, liebe stay); null otherwise, or when it is an English word.
+     */
+    String smallNoun(String text) {
+        if (de == null || nouns == null || text == null) return null;
+        String t = Text.clean(text);
+        if (t.length() < 3 || t.contains(" ") || !t.equals(t.toLowerCase(Locale.GERMAN)) || !t.matches("[a-zäöüß]+")) return null;
+        if (en != null && en.known(t)) return null;
+        String c = de.canonical(t);
+        if (c.equals(t) || !c.equalsIgnoreCase(t) || !Character.isUpperCase(c.charAt(0))) return null;
+        for (String v : de.allSameKey(Words.fold(Lang.DE, t))) if (v.equals(t)) return null;
+        return nouns.exact(c) != null ? c : null;
     }
 
     /** English or German for Latin text (word lists, then German compounds, then the learner's language); null when unsure. */

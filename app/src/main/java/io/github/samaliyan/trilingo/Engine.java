@@ -243,6 +243,19 @@ final class Engine {
      */
     private Lookup noun(Lookup l, long end, BooleanSupplier wanted) throws IOException {
         Polish p = polish;
+        // an adjective taken for its umlaut twin (toten → töten · کشتن): the adjective (tot) into English and Persian
+        String uq = p == null ? null : p.umlautAdjectiveQuery(l);
+        if (uq != null) {
+            try {
+                List<Services.Answer> a = all(end, wanted, gReq(uq, "de", Lang.EN, end), gReq(uq, "de", Lang.FA, end));
+                return p.withAdjectiveBase(l, uq, a.get(0).result, a.get(1).result);
+            } catch (Cancelled e) {
+                throw e;
+            } catch (IOException | RuntimeException e) {
+                if (!wanted.getAsBoolean()) throw new Cancelled();
+                return l;
+            }
+        }
         String nq = p == null ? null : p.nounQuery(l);
         // a German singular shown in Persian in the plural (Arbeitnehmer → کارمندان): the English singular
         String sq = p == null || nq != null ? null : p.singularQuery(l);

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.53 — 2026-12-13
+
+- **A German noun typed in small letters that is also a rare verb** (stunden → "to defer" · مهلت دادن; dinge → "to hire"; herzen → "to hug"): looked up with its capital (Stunden, Dinge, Herzen) when the word list writes it only so. Words of their own (essen, liebe, leben) stay.
+- **An adjective with its ending taken for its umlaut twin** (toten → töten · کشتن; junger → jünger · جوان تر; schwarzen → schwärzen · سیاه شدن): the adjective asked again (tot · مرده, jung · جوان, schwarz · سیاه).
+- **A German noun shown in Persian as a verb said or ordered** (Glückwunsch → تبریک می گویم; Bescheid → اطلاع دهید; Aussehen → نگاه کن): the dictionary's Persian noun, else the first noun that is no verb (تبریک, اطلاع, نگاه).
+
 ## 1.52 — 2026-12-13
 
 - **British and American pronunciation**: English words with both recordings have a UK and a US button, and both spellings of the sound (UK /dɒɡ/ · US /dɔɡ/).
