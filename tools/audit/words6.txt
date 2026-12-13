@@ -1,0 +1,322 @@
+# Sixth word list for the live lookup audit (none of words.txt … words5.txt): work and money, feelings,
+# body verbs, house things, nature, phrasal/separable/reflexive verbs, idioms, umlaut spellings, colloquial Persian.
+# English: work and office
+deadline
+salary
+colleague
+meeting
+schedule
+promotion
+retire
+resign
+hire
+overtime
+contract
+negotiate
+budget
+refund
+discount
+bargain
+loan
+debt
+mortgage
+tax
+insurance
+# English: feelings and character
+grumpy
+cheerful
+generous
+confused
+disappointed
+relieved
+# English: verbs
+wink
+shiver
+heal
+grill
+slice
+hang
+lean
+kneel
+crawl
+slip
+trip
+tickle
+pray
+beg
+admit
+deny
+suspect
+regret
+# English: phrasal verbs
+put off
+put up with
+run out of
+get over
+take after
+turn up
+show off
+break up
+hang out
+# English: house and things
+curtain
+carpet
+broom
+sponge
+towel
+faucet
+sink
+oven
+kettle
+fridge
+freezer
+lamp
+plug
+socket
+battery
+charger
+scissors
+needle
+thread
+pocket
+# English: nature
+stream
+pond
+shore
+desert
+forest
+lightning
+drought
+earthquake
+volcano
+rainbow
+# English: idioms and expressions
+piece of cake
+break a leg
+under the weather
+once in a blue moon
+hit the sack
+cost an arm and a leg
+no worries
+on purpose
+by accident
+in charge of
+# German: verbs
+ausleihen
+zwinkern
+falten
+aufhängen
+klettern
+ausrutschen
+stolpern
+umarmen
+beten
+betteln
+sich entschuldigen
+sich beschweren
+zugeben
+leugnen
+verdächtigen
+bereuen
+# German: separable and reflexive verbs
+fernsehen
+mitnehmen
+sich freuen
+sich ärgern
+sich erinnern
+sich beeilen
+sich verlieben
+sich langweilen
+sich vorstellen
+sich kümmern
+# German: verbs with prepositions
+sich verlassen auf
+abhängen von
+# German: nouns (work, money)
+Kollege
+Kollegin
+Besprechung
+Beförderung
+Rente
+Kündigung
+Überstunden
+Vertrag
+Rabatt
+Schnäppchen
+Kredit
+Schulden
+Versicherung
+Bewerbung
+Vorstellungsgespräch
+Lebenslauf
+Arbeitgeber
+Arbeitnehmer
+# German: nouns (house)
+Vorhang
+Teppich
+Besen
+Schwamm
+Handtuch
+Wasserhahn
+Waschbecken
+Backofen
+Wasserkocher
+Steckdose
+Stecker
+Akku
+Ladegerät
+Schere
+Nadel
+Faden
+Tasche
+# German: nature and weather
+Bach
+Teich
+Ufer
+Wüste
+Wald
+Blitz
+Dürre
+Überschwemmung
+Erdbeben
+Vulkan
+Regenbogen
+Brise
+# German: adjectives
+schlecht gelaunt
+gelangweilt
+verwirrt
+enttäuscht
+erleichtert
+spannend
+# German: compounds and word families
+Wahrheit
+Bedeutung
+Rechnungsadresse
+Feierabend
+Wochenende
+# German: idioms and everyday expressions
+Ich drücke dir die Daumen
+Das ist mir Wurst
+Tomaten auf den Augen haben
+Schwein haben
+Bis bald
+Alles klar
+Ach so
+# German: tricky spellings and umlauts
+fuer
+Muell
+Grüsse
+Masse
+Maße
+Busse
+Buße
+# Persian: nouns
+صورتحساب
+حقوق
+جلسه
+قرارداد
+تخفیف
+وام
+بدهی
+مالیات
+بیمه
+کشو
+قفسه
+بالش
+پتو
+پرده
+فرش
+نردبان
+سطل
+جارو
+حوله
+شیر آب
+یخچال
+قیچی
+سوزن
+دکمه
+جیب
+آستین
+دره
+غار
+رعد
+برق
+مه
+تگرگ
+خشکسالی
+سیل
+زلزله
+آتشفشان
+رنگین کمان
+# Persian: verbs
+قرض گرفتن
+قرض دادن
+پچ پچ کردن
+داد زدن
+جویدن
+قورت دادن
+عطسه کردن
+سرفه کردن
+خمیازه کشیدن
+لرزیدن
+عرق کردن
+خون آمدن
+بسته بندی کردن
+تا کردن
+ریختن
+هم زدن
+سرخ کردن
+جارو کردن
+اتو کردن
+آویزان کردن
+بالا رفتن
+لیز خوردن
+بغل کردن
+بوسیدن
+دعا کردن
+عذرخواهی کردن
+شکایت کردن
+اعتراف کردن
+انکار کردن
+وانمود کردن
+بخشیدن
+پشیمان شدن
+# Persian: adjectives and feelings
+بداخلاق
+حسود
+نگران
+خجالت زده
+مغرور
+تنها
+لجباز
+سخاوتمند
+طمعکار
+صادق
+تنبل
+شجاع
+خجالتی
+بی ادب
+مودب
+کنجکاو
+سپاسگزار
+گیج
+ناامید
+آسوده
+# Persian: everyday expressions
+خسته نباشید
+دستت درد نکنه
+قربونت برم
+خواهش میکنم
+ببخشید
+اشکالی نداره
+مبارک باشه
+به سلامتی
+نوش جان
+خدا حافظ
+# Persian: colloquial and spelling variants
+چطوری
+اینجوری
+کجایی
+خونه
+نون
