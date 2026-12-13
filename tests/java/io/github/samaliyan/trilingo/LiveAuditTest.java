@@ -53,6 +53,7 @@ public class LiveAuditTest {
             english();
             audit3();
             audit4();
+            audit5();
         } finally {
             eng.shutdown();
             Engine.polish = before;
@@ -505,6 +506,31 @@ public class LiveAuditTest {
     }
 
     /** Answers recorded by the v1.38 live audit (live4), replayed. */
+    /** Words of the fourth audit list (tools/audit/words4.txt). */
+    static void audit5() throws IOException {
+        // a noun and a verb, the dictionary's Persian only the noun: the service's verb of that noun (peel → پوست کندن)
+        Lookup l = en("peel", ge("پوست", dj("peel", "noun", "پوست|محجر", "verb", "پوست کندن|کندن|مقشر کردن")),
+                ge("schälen", dj("peel", "verb", "schälen|pellen", "noun", "Schale|Haut")));
+        eq("پوست کندن", l.result(Lang.FA).text, "peel → پوست کندن as schälen, not پوست");
+        eq("schälen", l.result(Lang.DE).text, "peel → schälen stays");
+        // a noun and a verb answered with an order in Persian (notice → اطلاع دهید, "notify!") and a verb in German
+        l = en("notice", ge("اطلاع دهید", dj("notice", "noun", "اطلاع|توجه|اخطار", "verb", "ملاحظه کردن|ملتفت شدن|دیدن")),
+                ge("beachten", dj("notice", "verb", "bemerken|beachten|merken", "noun", "Bekanntmachung|Mitteilung")));
+        String n = l.result(Lang.FA).text;
+        ok(PersianVerbs.isVerbInfinitive(n) || PersianVerbs.isInfinitive(n), "notice: a Persian infinitive, not اطلاع دهید (" + n + ")");
+        // an English phrasal verb answered in Persian with a noun phrase: asked again with "to" (look forward to)
+        f.answers.clear();
+        f.answers.put("tl=de&dt=t&dt=bd&dt=qc&q=look", ge("sich freuen auf", dj("look forward to", "verb", "sich freuen auf|entgegensehen")));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=look", ge("مشتاقانه منتظر", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=to", ge("مشتاقانه منتظر بودن", null));
+        l = eng.translate("look forward to", Lang.EN, Services.GOOGLE, 1);
+        eq("مشتاقانه منتظر بودن", l.result(Lang.FA).text, "look forward to → مشتاقانه منتظر بودن (asked again with to)");
+        // no verb in the second answer: unchanged
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=to", ge("مشتاقانه منتظر", null));
+        l = eng.translate("look forward to", Lang.EN, Services.GOOGLE, 1);
+        eq("مشتاقانه منتظر", l.result(Lang.FA).text, "look forward to: no verb found, unchanged");
+    }
+
     static void audit4() throws IOException {
         // a Persian verb form: never a name (کنی → Kenny), the infinitive as its dictionary form (دارم: داشتن, not دار)
         String kardan = dj("کردن", "verb", "relocate|char|do|gig|kick in|perform");

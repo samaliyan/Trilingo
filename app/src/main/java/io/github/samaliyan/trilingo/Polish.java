@@ -124,10 +124,32 @@ final class Polish {
         // with ادم پست, a bad man): the service's own lists are not always in order of use
         List<Lookup.Sense> f = e == null ? null : e.targets.get(Lang.FA);
         Lookup.Result nf = toKind(fa, fk, target, f, true), nd = toKind(de, dk, target, d, true);
+        // no Persian verb in the dictionary (peel: only پوست, the noun): the service's own verb made of the noun
+        // shown (پوست کندن), which is that noun's own action and so of the same meaning
+        if (nf == fa && "verb".equals(target) && "noun".equals(fk)) {
+            String v = verbOfNoun(fa);
+            if (v != null) nf = toKind(fa, fk, target, java.util.Collections.singletonList(
+                    new Lookup.Sense("verb", java.util.Collections.singletonList(v))), true);
+        }
         if (nf == fa && nd == de) return l;
         List<Lookup.Result> rs = new ArrayList<>();
         for (Lookup.Result x : l.results) rs.add(x == fa ? nf : x == de ? nd : x);
         return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, l.sense);
+    }
+
+    /** The service's first Persian infinitive that holds the main noun's words (پوست → پوست کندن), or null. */
+    private static String verbOfNoun(Lookup.Result fa) {
+        List<String> mw = words(fa.text);
+        if (mw.isEmpty()) return null;
+        for (Lookup.Sense s : fa.senses) {
+            if (!MeaningSource.coarse(s.pos).equals("verb")) continue;
+            for (String t : s.terms) {
+                List<String> tw = words(t);
+                if (tw.size() > mw.size() && tw.subList(0, mw.size()).equals(mw)
+                        && (PersianVerbs.isVerbInfinitive(t) || PersianVerbs.isInfinitive(t))) return Text.clean(t);
+            }
+        }
+        return null;
     }
 
     private static boolean major(String k) {
@@ -438,7 +460,12 @@ final class Polish {
             if (EnglishVerbs.knownLemma(low) != null || !low.equals(EnglishVerbs.lemma(low))) return r;
             e = enDict.own(q, null);
             List<Lookup.Sense> fa = e == null ? null : e.targets.get(Lang.FA);
-            if (fa == null || fa.isEmpty() || !MeaningSource.coarse(fa.get(0).pos).equals("verb")) return r;
+            // the dictionary's Persian a verb first, or (notice: a noun first) a verb too, with the German
+            // shown as the verb: an order (اطلاع دهید, "notify!") is never the answer for the verb
+            boolean faVerb = false;
+            if (fa != null) for (Lookup.Sense s : fa) faVerb |= MeaningSource.coarse(s.pos).equals("verb");
+            if (fa == null || fa.isEmpty() || !MeaningSource.coarse(fa.get(0).pos).equals("verb")
+                    && !(faVerb && actsAsVerb(other(l)))) return r;
         } else return r;
         List<String> verbs = new ArrayList<>();
         List<Lookup.Sense> fa = e == null ? null : e.targets.get(Lang.FA);
@@ -608,13 +635,23 @@ final class Polish {
     String verbQuery(Lookup l) {
         if (l == null || l.source == Lang.FA) return null;
         String q = Text.clean(l.query);
-        if (q.isEmpty() || q.contains(" ") || !Character.isLowerCase(q.charAt(0))) return null;
+        // an English phrasal verb (look forward to → مشتاقانه منتظر, no verb): asked as a verb too ("to look
+        // forward to" → مشتاقانه منتظر بودن); its own list of verbs is the phrase's, of all its meanings, so it
+        // is not taken instead
+        // (a meaning asked as "to …" already, as the app asks a chosen meaning, is not asked again)
+        boolean phrase = l.source == Lang.EN && q.contains(" ") && q.split(" ").length <= 4
+                && !q.toLowerCase(Locale.ROOT).startsWith("to ");
+        if (q.isEmpty() || q.contains(" ") && !phrase || !Character.isLowerCase(q.charAt(0))) return null;
         Lookup.Result fa = l.result(Lang.FA), o = other(l);
         if (fa == null || o == null || !actsAsVerb(o)) return null;
         String main = Text.clean(fa.text);
         if (main.isEmpty() || persianVerb(main)) return null;
-        for (Lookup.Sense s : fa.senses) if (MeaningSource.coarse(s.pos).equals("verb")) return null;  // the service listed verbs
-        if (l.source == Lang.EN) return "to " + q.toLowerCase(Locale.ROOT);
+        if (!phrase)
+            for (Lookup.Sense s : fa.senses) if (MeaningSource.coarse(s.pos).equals("verb")) return null;  // the service listed verbs
+        if (l.source == Lang.EN) {
+            String v = q.toLowerCase(Locale.ROOT);
+            return v.startsWith("to ") ? v : "to " + v;
+        }
         // German: the English verb as the service gave it, else its first verb (verhungern → "starvation": starve)
         String t = Text.clean(o.text).toLowerCase(Locale.ROOT).replaceFirst("^to ", "");
         for (Lookup.Sense s : o.senses)
