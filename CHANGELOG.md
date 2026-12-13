@@ -2,7 +2,9 @@
 
 ## 1.54 — 2026-12-13
 
-- **An English word the German gives as a noun shown in Persian as a verb** (doings → Taten · انجام می دهد; usefulness → Nützlichkeit · مفید بودن): the German noun asked into Persian (کارها; سودمندی).
+- **An English word the German gives as a noun shown in Persian as a verb** (doings → Taten · انجام می دهد; usefulness → Nützlichkeit · مفید بودن): the German noun asked into Persian (کارها; سودمندی). When the German noun is answered with a verb too (hits → Treffer · ضربه بزنید; strikes → Streiks · اعتصاب می کند): the first word of the service's own Persian noun group (اصابت; اعتصاب).
+- **A German verb used as a noun shown in Persian as an order** (Empfinden → احساس کنید, "feel!"; Schwimmen → شنا کنید): the noun of the compound (احساس; شنا), else the infinitive (Laufen → دویدن).
+- **A German infinitive the service took for a past** (begeben → "embarked" · سوار شد): the Persian infinitive (سوار شدن).
 - **A German adjective with its ending answered in Persian with a verb** (offene → باز کردن, "to open"; doppelte → دو برابر کردن): the dictionary's adjective asked (offen · باز).
 - **An English -ing participle or comparative shown in Persian as a verb** (upsetting → واژگون کردن, "to overturn"; hotter → بالکنت گفتن, "to stutter"): the German adjective asked into Persian (ناراحت کننده; داغ تر), as for relieved; also when the service lists the German among other words only (disheartened → entmutigt, listed with mutlos, verzagt).
 - **A verb typed in its dictionary form answered with an order** (konzentrieren → تمرکز کنید, "concentrate!"): the infinitive the service lists too (تمرکز کردن).

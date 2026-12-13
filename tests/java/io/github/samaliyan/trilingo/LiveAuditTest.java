@@ -601,11 +601,21 @@ public class LiveAuditTest {
         String[][] nv = {{"Glückwunsch", "congratulations", "تبریک می گویم", null, "تبریک"},
                 {"Bescheid", "notice", "اطلاع دهید", "اطلاع دهید|اطلاع|توجه|اخطار", "اطلاع"},
                 {"Aussehen", "look", "نگاه کن", "نگاه کن|نگاه|ظاهر|قیافه", "نگاه"},
-                {"Essen", "food", "غذا", "غذا|خوراک", "غذا"}};
+                {"Essen", "food", "غذا", "غذا|خوراک", "غذا"},
+                // big list 8: a verb used as a noun (Empfinden → احساس کنید): the compound's noun, else the infinitive
+                {"Empfinden", "feel", "احساس کنید", "احساس کنید", "احساس"},
+                {"Schwimmen", "swim", "شنا کنید", null, "شنا"},
+                {"Laufen", "run", "بدوید", null, "دویدن"}};
         for (String[] c : nv) {
             Lookup l = de(c[0], g(c[1], dj(c[0], "noun", c[1])), g(c[2], c[3] == null ? null : dj(c[0], "noun", c[3])));
             eq(c[4], l.result(Lang.FA).text, c[0] + " → " + c[4] + (c[2].equals(c[4]) ? "" : ", not " + c[2]));
         }
+        // big list 8: a German infinitive shown with a Persian past form (begeben → سوار شد; Google's answers)
+        f.answers.clear();
+        f.answers.put("sl=de&tl=en", new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("tests/fixtures/google_begeben_en.json")), "UTF-8"));
+        f.answers.put("sl=de&tl=fa", new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("tests/fixtures/google_begeben_fa.json")), "UTF-8"));
+        l0 = eng.translate("begeben", Lang.DE, Services.GOOGLE, 1);
+        ok(PersianVerbs.isVerbInfinitive(l0.result(Lang.FA).text) || PersianVerbs.isInfinitive(l0.result(Lang.FA).text), "begeben: a Persian infinitive, not سوار شد (" + l0.result(Lang.FA).text + ")");
         // big list 2: کندن ("to dig") for کردن when the service lists the کردن form too (solve → حل کندن)
         l0 = en("solve", ge("حل کندن", dj("solve", "verb", "حل کندن|حل کردن|فیصل دادن")), ge("lösen", dj("solve", "verb", "lösen")));
         eq("حل کردن", l0.result(Lang.FA).text, "solve → حل کردن, not حل کندن");
@@ -653,6 +663,13 @@ public class LiveAuditTest {
         f.answers.put("sl=de&tl=fa", g("ضربه بزنید", null));
         l0 = eng.translate("hits", Lang.EN, Services.GOOGLE, 1);
         eq("اصابت", l0.result(Lang.FA).text, "hits → اصابت, not بازدید می کند");
+        // big list 8: strikes → اعتصاب می کند, and Streiks → اعتصاب می کند too (Google's answers): the noun group
+        f.answers.clear();
+        f.answers.put("sl=en&tl=fa", g("اعتصاب می کند", dj("strike", "noun", "اعتصاب|ضربه|ضربت", "verb", "ضربه زدن|زدن|اعتصاب کردن")));
+        f.answers.put("sl=en&tl=de", g("Streiks", dj("strike", "noun", "Streik|Schlag|Angriff", "verb", "schlagen|streiken")));
+        f.answers.put("sl=de&tl=fa", g("اعتصاب می کند", null));
+        l0 = eng.translate("strikes", Lang.EN, Services.GOOGLE, 1);
+        eq("اعتصاب", l0.result(Lang.FA).text, "strikes → اعتصاب, not اعتصاب می کند");
         // the answer a verb too, and no Persian noun group: unchanged
         f.answers.clear();
         f.answers.put("sl=en&tl=fa", g("سفر می کند", dj("travels", "verb", "سفر می کند")));

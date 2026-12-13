@@ -301,7 +301,10 @@ final class Polish {
     private Lookup nounNotVerbForm(Lookup l) {
         if (l.source != Lang.DE || nouns == null) return l;
         String q = Text.clean(l.query);
-        if (q.length() < 3 || q.contains(" ") || !Character.isUpperCase(q.charAt(0)) || nouns.exact(q) == null) return l;
+        if (q.length() < 3 || q.contains(" ") || !Character.isUpperCase(q.charAt(0))) return l;
+        // a verb used as a noun (das Empfinden), not in the noun lists: its Persian infinitive names the act
+        boolean nominal = nouns.exact(q) == null && nominalInfinitive(q);
+        if (nouns.exact(q) == null && !nominal) return l;
         Lookup.Result fa = l.result(Lang.FA);
         if (fa == null) return l;
         String main = Text.clean(fa.text);
@@ -314,6 +317,15 @@ final class Polish {
                 if (pick == null && kind(x).startsWith("noun")) for (String t : x.terms) if (pick == null && !persianVerb(t)) pick = Text.clean(t);
         if (pick == null) for (Lookup.Sense x : fa.senses)
             if (pick == null && kind(x).startsWith("noun")) for (String t : x.terms) if (pick == null && !persianVerb(t) && !same(t, main)) pick = Text.clean(t);
+        if (pick == null && (nominal || nominalInfinitive(q))) {
+            String inf = persianInfinitive(main);
+            // a compound with کردن or زدن: its first part is the noun (احساس کنید → احساس; فریاد بزن → فریاد)
+            if (inf != null) {
+                List<String> w = words(inf);
+                String last = w.get(w.size() - 1);
+                pick = w.size() >= 2 && (last.equals("کردن") || last.equals("زدن")) ? String.join(" ", w.subList(0, w.size() - 1)) : inf;
+            }
+        }
         if (pick == null || pick.isEmpty()) return l;
         List<Lookup.Sense> senses = new ArrayList<>();
         for (Lookup.Sense x : fa.senses) {
@@ -323,6 +335,16 @@ final class Polish {
         }
         if (senses.isEmpty()) senses.add(new Lookup.Sense("noun", new ArrayList<>(java.util.Collections.singletonList(pick))));
         return with(l, fa, new Lookup.Result(Lang.FA, pick, senses));
+    }
+
+    /** A capitalised German infinitive (Empfinden, Festnehmen): the small-letter word is a verb the app knows. */
+    private boolean nominalInfinitive(String q) {
+        String low = q.toLowerCase(Locale.GERMAN);
+        if (!GermanVerbs.isInfinitive(low)) return false;
+        if (low.equals(GermanVerbs.knownLemma(low))) return true;
+        Dict.Entry e = deDict == null ? null : deDict.exact(low);
+        List<Lookup.Sense> fs = e == null ? null : e.targets.get(Lang.FA);
+        return fs != null && !fs.isEmpty() && kind(fs.get(0)).startsWith("verb");
     }
 
     private Lookup notTheNounRead(Lookup l) {
@@ -550,7 +572,10 @@ final class Polish {
         // service's Persian form (است, رفت), the infinitive after it in the list
         // a du-imperative (geh → "go" · برو, sag → بگو) keeps the order too
         // when the Persian is an order too (not hab → دارند, sei → باشد)
-        boolean form = l.source == Lang.DE && (!englishBase(other(l)) || duImperative(q) && persianOrder(main));
+        // the German itself an infinitive the service took for a past (begeben → "embarked" · سوار شد): no form
+        String low = q.toLowerCase(Locale.GERMAN);
+        boolean ownInfinitive = l.source == Lang.DE && GermanVerbs.isInfinitive(low) && e != null && low.equals(e.word.toLowerCase(Locale.GERMAN));
+        boolean form = l.source == Lang.DE && (!englishBase(other(l)) && !ownInfinitive || duImperative(q) && persianOrder(main));
         List<String> terms = new ArrayList<>();
         List<String> all = new ArrayList<>();
         if (form) all.add(main);
