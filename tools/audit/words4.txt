@@ -1,0 +1,497 @@
+# Fourth word list for the live lookup audit (none of words.txt, words2.txt or words3.txt):
+# past forms, separable/reflexive verbs, compounds, plurals, false friends, Persian words, misspellings.
+# German irregular past forms and participles (ging → go, shown with its infinitive)
+flog
+lief
+blieb
+saß
+trug
+rief
+schlief
+verlor
+vergaß
+gewann
+begann
+geflogen
+geblieben
+gerufen
+# English irregular past forms (went → go)
+ate
+drank
+wrote
+read
+drove
+flew
+spoke
+gave
+stayed
+stood
+sat
+lay
+wore
+helped
+slept
+lost
+forgot
+began
+understood
+eaten
+written
+spoken
+taken
+given
+forgotten
+chosen
+frozen
+stolen
+hidden
+bitten
+# German separable verbs
+aufstehen
+einkaufen
+mitkommen
+zumachen
+aufmachen
+anziehen
+ausziehen
+umziehen
+einschlafen
+aufwachen
+abfahren
+ankommen
+zurückkommen
+einladen
+aussteigen
+einsteigen
+umsteigen
+anfangen
+abholen
+weggehen
+zuhören
+nachdenken
+ausgehen
+aufräumen
+abwaschen
+ausschalten
+einschalten
+anmachen
+ausmachen
+aufpassen
+hinfallen
+zurückrufen
+vorbereiten
+loslassen
+# German inseparable verbs and prefix pairs
+besuchen
+bezahlen
+verkaufen
+entscheiden
+empfehlen
+erreichen
+gehören
+zerstören
+misstrauen
+entdecken
+verbieten
+erlauben
+überraschen
+unterschreiben
+wiederholen
+# German reflexive verbs (as written without sich)
+beeilen
+ärgern
+verlieben
+bedanken
+beschweren
+gewöhnen
+langweilen
+verabschieden
+# German compound nouns
+Kühlschrank
+Handschuh
+Krankenhaus
+Bahnhof
+Flughafen
+Schlafzimmer
+Wohnzimmer
+Badezimmer
+Hausaufgabe
+Geburtstag
+Weihnachten
+Fahrrad
+Feuerwehr
+Tageszeitung
+Wörterbuch
+Kindergarten
+Hauptstadt
+Lieblingsfarbe
+Regenschirm
+Sonnenbrille
+Zahnbürste
+Staubsauger
+Waschmaschine
+Schreibtisch
+Bücherregal
+Briefkasten
+Straßenbahn
+Führerschein
+Reisepass
+Arbeitsplatz
+Mittagessen
+Abendessen
+Frühstück
+Spielplatz
+Schwimmbad
+Taschenlampe
+Glühbirne
+Fußball
+Handy
+Kugelschreiber
+# German plurals and umlaut forms
+Töchter
+Vögel
+Wörter
+Nächte
+Gläser
+# English phrasal verbs (not in earlier lists)
+break down
+bring up
+call off
+carry on
+come across
+figure out
+find out
+get along
+give in
+go on
+hang up
+hold on
+keep up
+let down
+look forward to
+make up
+pick up
+point out
+run out
+set up
+show up
+sort out
+take over
+throw away
+try on
+turn down
+wake up
+work out
+# English nouns and adjectives with a German false friend
+become
+chef
+art
+sensible
+map
+brief
+eventually
+actual
+# English adverbs and function words
+almost
+often
+seldom
+quickly
+slowly
+however
+although
+therefore
+perhaps
+instead
+quite
+rather
+during
+unless
+whether
+# English comparatives and superlatives
+worse
+worst
+bigger
+biggest
+smaller
+easiest
+older
+younger
+# German adverbs and particles
+sowieso
+ungefähr
+wenigstens
+# German comparatives and superlatives
+am besten
+am größten
+älter
+jünger
+höher
+# English everyday verbs
+borrow
+lend
+argue
+apologize
+complain
+deliver
+explain
+forgive
+hurry
+ignore
+improve
+invite
+marry
+measure
+mention
+notice
+obey
+offer
+pretend
+promise
+protect
+refuse
+remind
+rescue
+scratch
+steal
+suggest
+tease
+trust
+wander
+wonder
+peel
+chop
+squeeze
+# English everyday nouns
+ladder
+bucket
+pillow
+blanket
+drawer
+shelf
+closet
+ceiling
+stairs
+fence
+gate
+roof
+chimney
+puddle
+pebble
+cliff
+valley
+meadow
+swamp
+cave
+harbor
+lighthouse
+bridge
+tunnel
+crossroads
+pavement
+receipt
+invoice
+wallet
+purse
+coin
+envelope
+parcel
+ticket
+luggage
+suitcase
+backpack
+umbrella
+scarf
+sleeve
+collar
+button
+zipper
+# English adjectives
+brave
+clumsy
+eager
+fierce
+greedy
+loyal
+selfish
+stubborn
+clever
+foolish
+ancient
+modern
+sticky
+soggy
+crispy
+bitter
+bland
+# German everyday verbs
+liefern
+verzeihen
+ignorieren
+verbessern
+messen
+erwähnen
+bemerken
+gehorchen
+anbieten
+vortäuschen
+beschützen
+weigern
+reparieren
+vorschlagen
+necken
+wandern
+stricken
+nähen
+fegen
+bügeln
+backen
+braten
+schälen
+hacken
+rühren
+gießen
+# German everyday nouns
+Eimer
+Kissen
+Schublade
+Regal
+Schrank
+Treppe
+Zaun
+Dach
+Schornstein
+Pfütze
+Kieselstein
+Klippe
+Tal
+Wiese
+Sumpf
+Höhle
+Hafen
+Leuchtturm
+Brücke
+Kreuzung
+Bürgersteig
+Quittung
+Rechnung
+Geldbörse
+Münze
+Umschlag
+Briefmarke
+Paket
+Fahrkarte
+Gepäck
+Koffer
+Rucksack
+Schal
+Ärmel
+Kragen
+Knopf
+Reißverschluss
+# German adjectives
+ungeschickt
+eifrig
+wild
+eifersüchtig
+unhöflich
+egoistisch
+uralt
+rau
+klebrig
+knusprig
+salzig
+fade
+# Persian words (verbs, nouns, adjectives)
+شنیدن
+خوابیدن
+پختن
+شستن
+خریدن
+فروختن
+ساختن
+یادگرفتن
+فراموش کردن
+کمک کردن
+صحبت کردن
+کار کردن
+زندگی کردن
+دوست داشتن
+بیمارستان
+کتابخانه
+آشپزخانه
+خیابان
+آسمان
+دریا
+کوه
+باران
+برف
+آفتاب
+ابر
+باد
+زشت
+سریع
+آهسته
+شاد
+غمگین
+خسته
+گرسنه
+تشنه
+مهربان
+# Persian verbs in a conjugated form (should be read as the infinitive)
+می‌خورم
+خوردم
+نوشت
+می‌خوانم
+دیدی
+گفتند
+# Misspellings (a suggestion is expected)
+recieve
+seperate
+definately
+occured
+untill
+wierd
+beleive
+tommorow
+Schmeterling
+Fahrad
+Krankenhauß
+Brot
+Mädchen
+Strasse
+# Short phrases
+good morning
+thank you
+how are you
+see you later
+Guten Morgen
+Danke schön
+Wie geht es dir
+Bis später
+Entschuldigung
+# Numbers, colours, days and months
+eleven
+twenty
+hundred
+thousand
+elf
+zwanzig
+hundert
+tausend
+purple
+orange
+lila
+rosa
+Montag
+Dienstag
+Mittwoch
+Donnerstag
+Freitag
+Samstag
+Sonntag
+Januar
+März
+Juli
+Oktober
+Wednesday
+February
