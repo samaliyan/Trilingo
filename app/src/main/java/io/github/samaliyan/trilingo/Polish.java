@@ -1057,7 +1057,14 @@ final class Polish {
         Lookup.Result fa = l.result(Lang.FA);
         if (answer == null || fa == null) return l;
         String w = Text.clean(answer.text);
-        if (w.isEmpty() || !Text.hasPersian(w) || persianVerb(w) || w.matches(".*[A-Za-z].*") || same(w, fa.text)) return l;
+        if (w.isEmpty() || !Text.hasPersian(w) || persianVerb(w) || w.matches(".*[A-Za-z].*") || same(w, fa.text)) {
+            // the German noun answered with a verb too (Treffer → ضربه بزنید): the first word of the service's own
+            // Persian noun group for the English word (hits → اصابت; fights → جنگ)
+            for (Lookup.Sense s : fa.senses)
+                if (MeaningSource.coarse(s.pos).equals("noun") && !s.terms.isEmpty() && !persianVerb(s.terms.get(0)))
+                    return with(l, fa, first(fa, Text.clean(s.terms.get(0))));
+            return l;
+        }
         List<String> terms = new ArrayList<>();
         terms.add(w);
         for (Lookup.Sense s : answer.senses)

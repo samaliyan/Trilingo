@@ -645,7 +645,15 @@ public class LiveAuditTest {
             l0 = eng.translate(c[0], Lang.EN, Services.GOOGLE, 1);
             eq(c[3], l0.result(Lang.FA).text, c[0] + " → " + c[3] + ", not " + c[2]);
         }
-        // the answer a verb too: unchanged
+        // big list 7: the German noun answered with a verb too (hits → Treffer · ضربه بزنید): the service's own
+        // Persian noun group for the English word (اصابت)
+        f.answers.clear();
+        f.answers.put("sl=en&tl=fa", g("بازدید می کند", dj("hit", "noun", "اصابت|موفقیت|ضربت", "verb", "زدن|اصابت کردن")));
+        f.answers.put("sl=en&tl=de", g("Treffer", dj("hit", "noun", "Hit|Treffer|Erfolg")));
+        f.answers.put("sl=de&tl=fa", g("ضربه بزنید", null));
+        l0 = eng.translate("hits", Lang.EN, Services.GOOGLE, 1);
+        eq("اصابت", l0.result(Lang.FA).text, "hits → اصابت, not بازدید می کند");
+        // the answer a verb too, and no Persian noun group: unchanged
         f.answers.clear();
         f.answers.put("sl=en&tl=fa", g("سفر می کند", dj("travels", "verb", "سفر می کند")));
         f.answers.put("sl=en&tl=de", g("Reisen", dj("travels", "noun", "Reisen")));
