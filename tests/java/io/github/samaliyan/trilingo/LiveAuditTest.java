@@ -613,6 +613,32 @@ public class LiveAuditTest {
         Lookup.Result peel = new Lookup.Result(Lang.FA, "پوست کندن", new java.util.ArrayList<>(java.util.List.of(
                 new Lookup.Sense("verb", new java.util.ArrayList<>(java.util.List.of("پوست کندن", "پوست گرفتن"))))));
         eq("پوست کندن", Polish.dugSlip(peel).text, "پوست کندن (a real verb, no کردن listed) stays");
+        // big list 3: an -ing participle or a comparative the German gives as an adjective, shown in Persian as a
+        // verb (upsetting → verstörend · واژگون کردن; hotter → heißer · بالکنت گفتن): the German adjective asked
+        String[][] pa = {{"upsetting", "verstörend", "واژگون کردن", "ناراحت کننده"}, {"hotter", "heißer", "بالکنت گفتن", "داغ تر"}};
+        for (String[] c : pa) {
+            f.answers.clear();
+            f.answers.put("sl=en&tl=fa", g(c[2], dj(c[0], "verb", c[2])));
+            f.answers.put("sl=en&tl=de", g(c[1], dj(c[0], "adjective", c[1])));
+            f.answers.put("sl=de&tl=fa", g(c[3], dj(c[1], "adjective", c[3])));
+            l0 = eng.translate(c[0], Lang.EN, Services.GOOGLE, 1);
+            eq(c[3], l0.result(Lang.FA).text, c[0] + " → " + c[3] + ", not " + c[2]);
+        }
+        // a verb's dictionary form answered with an order while the infinitive is listed (konzentrieren → تمرکز کنید)
+        l0 = de("konzentrieren", g("focus", dj("konzentrieren", "verb", "focus|concentrate")),
+                g("تمرکز کنید", dj("konzentrieren", "verb", "تمرکز کنید|تمرکز کردن|متمرکز کردن")));
+        eq("تمرکز کردن", l0.result(Lang.FA).text, "konzentrieren → تمرکز کردن, not تمرکز کنید");
+        // a form typed (konzentriert): its own Persian form stays when the infinitive is not listed
+        l0 = de("konzentriert", g("focused", dj("konzentriert", "adjective", "focused")), g("متمرکز", dj("konzentriert", "adjective", "متمرکز")));
+        eq("متمرکز", l0.result(Lang.FA).text, "konzentriert → متمرکز unchanged");
+        // the German a verb too (flying → fliegen · پرواز کردن): unchanged
+        f.answers.clear();
+        f.answers.put("sl=en&tl=fa", g("پرواز کردن", dj("flying", "verb", "پرواز کردن")));
+        f.answers.put("sl=en&tl=de", g("fliegen", dj("flying", "verb", "fliegen")));
+        f.answers.put("sl=de&tl=fa", g("WRONG", null));
+        l0 = eng.translate("flying", Lang.EN, Services.GOOGLE, 1);
+        eq("پرواز کردن", l0.result(Lang.FA).text, "flying → پرواز کردن unchanged");
+        f.answers.clear();
         // the service read it right (its base form is the adjective): unchanged
         f.answers.clear();
         f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=nahe", g("near", dj("nahe", "adjective", "near")));

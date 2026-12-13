@@ -73,7 +73,8 @@ final class Polish {
                 changed = true;
                 r = g;
             }
-            Lookup.Result h = homograph(mid, r);
+            Lookup.Result h = listedInfinitive(mid, r);
+            if (h == r) h = homograph(mid, r);
             // the English was of another word (drucken → "press", drücken's): the Persian is too (را فشار دادن)
             if (h == r && confusedWord) h = confused(mid, r);
             if (h == r) h = persianInfinitive(mid, r);
@@ -1008,13 +1009,16 @@ final class Polish {
     }
 
     /**
-     * The German to ask for when an English participle the German gives as an adjective (relieved → erleichtert) is
-     * shown in Persian as the verb (تخفیف دادن): the German adjective, whose Persian is an adjective; else null.
+     * The German to ask for when an English participle or comparative the German gives as an adjective (relieved →
+     * erleichtert; upsetting → verstörend; hotter → heißer) is shown in Persian as a verb (تخفیف دادن; واژگون کردن;
+     * بالکنت گفتن, "to stutter"): the German adjective, whose Persian is an adjective; else null.
      */
     String adjectiveQuery(Lookup l) {
         if (l == null || l.source != Lang.EN) return null;
         String q = Text.clean(l.query).toLowerCase(Locale.ROOT);
-        if (q.isEmpty() || q.contains(" ") || !(q.endsWith("ed") || q.endsWith("en")) || q.equals(EnglishVerbs.lemma(q))) return null;
+        // a participle (relieved, upsetting, deranged) or a comparative (hotter → heißer, shown as بالکنت گفتن)
+        boolean participle = (q.endsWith("ed") || q.endsWith("en") || q.endsWith("ing")) && !q.equals(EnglishVerbs.lemma(q));
+        if (q.isEmpty() || q.contains(" ") || !participle && !q.endsWith("er")) return null;
         Lookup.Result fa = l.result(Lang.FA), de = other(l);
         if (fa == null || de == null || !"adjective".equals(kindOf(de, false))) return null;
         if (!persianVerb(Text.clean(fa.text))) return null;
@@ -1112,6 +1116,22 @@ final class Polish {
     }
 
     /** The result with this term first (in its group, and as the main text). */
+    /**
+     * A verb typed in its dictionary form (konzentrieren, hire) answered in Persian with an order or a person's
+     * form (تمرکز کنید, "concentrate!") while the service lists the infinitive too (تمرکز کردن): the infinitive.
+     */
+    private Lookup.Result listedInfinitive(Lookup l, Lookup.Result r) {
+        String q = Text.clean(l.query), main = Text.clean(r.text);
+        if (q.isEmpty() || q.contains(" ") || main.isEmpty() || !Character.isLowerCase(q.charAt(0))) return r;
+        if (PersianVerbs.isVerbInfinitive(main) || PersianVerbs.isInfinitive(main)) return r;
+        boolean base = l.source == Lang.DE ? q.endsWith("n") && q.equalsIgnoreCase(Text.clean(l.baseForm == null ? "" : l.baseForm))
+                : l.source == Lang.EN && q.equals(EnglishVerbs.lemma(q));
+        if (!base) return r;
+        String inf = persianInfinitive(main);
+        if (inf == null || same(inf, main) || !listed(r.senses, inf)) return r;
+        return first(r, inf);
+    }
+
     /**
      * The service's slip of کندن ("to dig") for کردن in a compound verb (solve → حل کندن, deny → انکار کندن)
      * when it lists the کردن form too (حل کردن): that form, and the slip dropped from the list.
