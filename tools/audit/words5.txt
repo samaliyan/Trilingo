@@ -1,0 +1,514 @@
+# Fifth word list for the live lookup audit (none of words.txt … words4.txt): homographs, homonyms,
+# word families (-ung, -heit), verbs with prepositions, topics (animals, food, body, town), Persian, idioms.
+# English homographs (one spelling, two words)
+bow
+bass
+desk
+file
+jam
+nail
+plant
+pound
+scale
+stick
+trunk
+yard
+club
+fan
+# German homonyms and words with two genders (der/die See, der/die Leiter)
+Band
+Erbe
+Gehalt
+Strauß
+Bauer
+Weide
+Heide
+Mangel
+Bund
+# German nouns of -ung, -heit, -keit, -schaft, -tion
+Wohnung
+Zeitung
+Meinung
+Erfahrung
+Bewegung
+Freiheit
+Gesundheit
+Krankheit
+Schönheit
+Möglichkeit
+Freundlichkeit
+Schwierigkeit
+Freundschaft
+Mannschaft
+Gesellschaft
+Wissenschaft
+Information
+Situation
+Nation
+Generation
+Lösung
+Entscheidung
+Hoffnung
+Wirkung
+# German verbs with a preposition (warten auf, denken an)
+warten auf
+denken an
+sich freuen auf
+Angst haben vor
+sich interessieren für
+teilnehmen an
+träumen von
+sprechen über
+bitten um
+achten auf
+# German nominalized adjectives and verbs
+das Gute
+der Alte
+die Kleine
+das Lesen
+das Schwimmen
+das Leben
+das Wissen
+das Können
+der Reisende
+die Angestellte
+# Professions
+Arzt
+Lehrer
+Bäcker
+Koch
+Köchin
+Polizist
+Anwalt
+Ingenieur
+Krankenschwester
+Pfleger
+Friseur
+Maler
+Schneider
+Verkäufer
+doctor
+nurse
+lawyer
+engineer
+baker
+butcher
+plumber
+carpenter
+farmer
+pilot
+teacher
+waiter
+# Animals
+Hund
+Katze
+Pferd
+Kuh
+Schwein
+Schaf
+Ziege
+Huhn
+Ente
+Gans
+Maus
+Ratte
+Hase
+Fuchs
+Wolf
+Bär
+Löwe
+Tiger
+Elefant
+Affe
+Schlange
+Frosch
+Fisch
+Wal
+Hai
+Biene
+Ameise
+Spinne
+Schmetterling
+Eule
+squirrel
+hedgehog
+deer
+goat
+donkey
+camel
+parrot
+pigeon
+crow
+turtle
+snail
+octopus
+whale
+shark
+# Food and drink
+Apfel
+Banane
+Erdbeere
+Kirsche
+Traube
+Zitrone
+Kartoffel
+Zwiebel
+Knoblauch
+Gurke
+Tomate
+Karotte
+Reis
+Nudeln
+Käse
+Butter
+Milch
+Ei
+Fleisch
+Wurst
+Kuchen
+Brötchen
+Saft
+Wasser
+Bier
+Wein
+Kaffee
+Tee
+Zucker
+Salz
+Pfeffer
+bread
+cheese
+butter
+honey
+soup
+salad
+noodles
+rice
+beef
+chicken
+pork
+lamb
+onion
+garlic
+cucumber
+pepper
+# Body and health
+Kopf
+Gesicht
+Auge
+Ohr
+Nase
+Mund
+Zahn
+Hals
+Schulter
+Arm
+Hand
+Finger
+Bein
+Knie
+Fuß
+Rücken
+Bauch
+Herz
+Blut
+Haut
+Haar
+Fieber
+Husten
+Schnupfen
+Kopfschmerzen
+Erkältung
+face
+eye
+ear
+nose
+mouth
+tooth
+neck
+shoulder
+knee
+ankle
+wrist
+elbow
+chest
+stomach
+fever
+headache
+# Feelings and character
+Freude
+Angst
+Wut
+Trauer
+Liebe
+Stolz
+Scham
+Mitleid
+Sehnsucht
+ängstlich
+verliebt
+ashamed
+grateful
+anxious
+bored
+excited
+surprised
+# Technology and modern words
+Computer
+Laptop
+Tastatur
+Bildschirm
+Drucker
+Internet
+Passwort
+Datei
+Ordner
+herunterladen
+hochladen
+speichern
+löschen
+drucken
+keyboard
+screen
+printer
+password
+download
+upload
+save
+delete
+browser
+website
+email
+app
+update
+# Time and calendar
+Morgen
+Vormittag
+Mittag
+Nachmittag
+Abend
+Nacht
+Woche
+Monat
+Jahr
+Jahrhundert
+übermorgen
+vorgestern
+Frühling
+Sommer
+Herbst
+Winter
+noon
+afternoon
+evening
+week
+month
+year
+century
+yesterday
+summer
+autumn
+winter
+# Places and town
+Rathaus
+Kirche
+Moschee
+Museum
+Bibliothek
+Apotheke
+Bäckerei
+Metzgerei
+Supermarkt
+Markt
+Post
+Polizei
+Hotel
+Restaurant
+Café
+Kino
+Theater
+Park
+Zoo
+Friedhof
+Gefängnis
+Fabrik
+library
+pharmacy
+bakery
+butcher's
+market
+post office
+police station
+hotel
+restaurant
+cinema
+theater
+museum
+church
+mosque
+cemetery
+prison
+factory
+# Prepositions and pronouns
+neben
+trotz
+above
+below
+beside
+between
+behind
+against
+among
+across
+toward
+# Persian everyday nouns and adjectives
+برادر
+خواهر
+پدربزرگ
+مادربزرگ
+عمو
+خاله
+همسایه
+همکار
+معلم
+دانشجو
+پزشک
+پرستار
+آشپز
+راننده
+پنیر
+چای
+قهوه
+برنج
+گوشت
+مرغ
+ماهی
+پرتقال
+انگور
+هندوانه
+گوجه فرنگی
+سیب زمینی
+پیاز
+لباس
+کفش
+کلاه
+پیراهن
+شلوار
+دامن
+جوراب
+ساعت
+عینک
+کیف
+اتوبوس
+قطار
+هواپیما
+دوچرخه
+کوچه
+میدان
+پارک
+بازار
+روستا
+جنگل
+بیابان
+رودخانه
+دریاچه
+# Persian adjectives
+قشنگ
+تمیز
+کثیف
+ارزان
+گران
+تازه
+کهنه
+جوان
+پیر
+بلند
+کوتاه
+چاق
+لاغر
+قوی
+ضعیف
+آسان
+سخت
+شیرین
+تلخ
+ترش
+شور
+نرم
+سفت
+روشن
+تاریک
+# Persian compound verbs
+تلفن زدن
+قدم زدن
+حرف زدن
+گوش دادن
+نگاه کردن
+فکر کردن
+استراحت کردن
+شنا کردن
+رانندگی کردن
+آشپزی کردن
+خرید کردن
+تمیز کردن
+باز کردن
+بستن
+گریه کردن
+خندیدن
+دویدن
+پریدن
+نشستن
+ایستادن
+# Persian colloquial and conjugated forms
+میرم
+میخوام
+میدونم
+نمیدونم
+بریم
+بیا
+بگو
+بشین
+وایسا
+داره
+دارم
+نداری
+هست
+نیست
+بود
+# English idioms and common expressions
+never mind
+take care
+no problem
+of course
+by the way
+good luck
+well done
+excuse me
+in fact
+at least
+as soon as possible
+# German idioms and common expressions
+Alles Gute
+Gute Nacht
+Herzlichen Glückwunsch
+Viel Glück
+Keine Ahnung
+Na und
+Mach's gut
+Kein Problem
+auf jeden Fall
+zum Beispiel
+ab und zu
+# Words with ß, ss, umlauts written ae/oe/ue
+Fuss
+Strauss
+weiss
+gross
+heiss
+Spass
+Gruesse
+Maedchen
+Koenig
+Muenchen
+Uebung
+schoen
