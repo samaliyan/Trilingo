@@ -1099,6 +1099,21 @@ tap "house"
 shot 11_from_history 1
 expect "Haus" "Haus"
 
+# 8b. 1.50: with "Save looked-up words" off the home page says so (the list is not just gone), and Turn on
+#     brings the words back
+open_app; back
+tap "Me tab" "^Me$"; sleep 1
+scroll_to "Settings" "^Settings$"; tap "Settings" "^Settings$"; sleep 1.5
+scroll_to "Save looked-up words" "^Save looked-up words$"; tap "Save looked-up words" "^Save looked-up words$"
+back; sleep 1
+open_app; back
+shot 11b_history_off 1
+expect "history off notice" "^Looked-up words are not being saved$"
+expect_not "Recent" "(?i)^recent$"
+tap "Turn on" "^Turn on$"; sleep 1
+shot 11c_history_on 1
+expect "Recent" "(?i)^recent$"; scroll_to "house"
+
 # 9. Offline: a known word still works, a new word explains the problem
 net_off() { adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true; }; adb shell svc wifi disable; adb shell svc data disable; sleep 4; }
 net_on() { adb shell cmd connectivity airplane-mode disable 2>/dev/null || { adb shell settings put global airplane_mode_on 0; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false; }; adb shell svc wifi enable; adb shell svc data enable; sleep 8; }

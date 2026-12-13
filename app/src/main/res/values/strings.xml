@@ -54,6 +54,9 @@
     <string name="recent_tip">Tip: select a word in any app and choose Trilingo from the menu.</string>
     <string name="remove_word">Remove \"%1$s\" from history?</string>
     <string name="remove">Remove</string>
+    <string name="history_off_title">Looked-up words are not being saved</string>
+    <string name="history_off_body">"Save looked-up words" is off in Settings, so your recent words are hidden and new ones are not kept.</string>
+    <string name="history_off_turn_on">Turn on</string>
     <string name="intro_title">English · German · Persian</string>
     <string name="intro_body">Type a word in any of the three languages and see it in the other two, with its different meanings.\n\nYou can also select a word in any app and choose Trilingo from the menu.</string>
 

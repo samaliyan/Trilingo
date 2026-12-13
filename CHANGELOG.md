@@ -5,6 +5,7 @@
 - **Each language its own colour**: English blue, German amber, Persian teal, on the language's label and as a thin band along its card (the translation cards, the small window, the scanner and the word details), so a language is found without reading its name.
 - **The search field** sits on a soft shadow; while typing in it, its edge is blue and the shadow a little deeper.
 - **Dark theme in a faint navy**, as the tab bar, instead of plain black.
+- **Recent words turned off is said on the home page**: with "Save looked-up words" off in Settings the recent words were hidden and new ones not kept without a word; now the home page says so, with a Turn on button that brings them back.
 
 ## 1.49 — 2026-12-13
 

@@ -2437,7 +2437,37 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             pp.topMargin = ui.dp(20);
             box.addView(pin, pp);
         }
+        if (!store.saveHistory()) box.addView(historyOff(), 0);   // why no recent words are shown
         content.addView(box);
+    }
+
+    /** With saving turned off the list is hidden and nothing new is kept: said plainly, with a way back. */
+    private View historyOff() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
+        card.setBackground(ui.outline(ui.surface, ui.accent, 18));
+        TextView t = ui.text(15, ui.text, Ui.MEDIUM);
+        t.setText(R.string.history_off_title);
+        card.addView(t);
+        TextView b = ui.text(14, ui.sub, Ui.REGULAR);
+        b.setText(R.string.history_off_body);
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bp.topMargin = ui.dp(4);
+        card.addView(b, bp);
+        TextView on = ui.pill(getString(R.string.history_off_turn_on), true);
+        on.setOnClickListener(v -> {
+            store.setSaveHistory(true);
+            WidgetProvider.updateAll(this);
+            showRecent();
+        });
+        LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        op.topMargin = ui.dp(12);
+        card.addView(on, op);
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cp.bottomMargin = ui.dp(22);
+        card.setLayoutParams(cp);
+        return card;
     }
 
     private void confirmClear() {
