@@ -176,6 +176,10 @@ final class Ui {
      * Small speaker button that reads {@code text} aloud in {@code lang} with the app-wide voice
      * ({@link Speech}). Placed at the end of a row with {@link #speakParams()}.
      */
+    /** A speaker tapped again within this time says the text slowly, at this rate. */
+    static final long SLOW_AGAIN_MS = 4_000;
+    static final float SLOW_RATE = 0.6f;
+
     ImageButton speakButton(String text, Lang lang) {
         ImageButton b = iconButton(Icons.Kind.SPEAK, sub, ctx.getString(R.string.speak_short, lang.label));
         // the icon stays 20 dp (smaller only in a smaller box) while the button, the touch target, is 48 dp
@@ -185,7 +189,20 @@ final class Ui {
         b.setImageDrawable(icon);
         int p = dp(10);
         b.setPadding(p, p, p, p);
-        b.setOnClickListener(v -> Speech.speak(ctx, text, lang));
+        // a second tap soon after the first says it slowly (as a language course does); a long press too
+        long[] last = {0};
+        b.setOnClickListener(v -> {
+            long now = android.os.SystemClock.elapsedRealtime();
+            boolean slow = now - last[0] < SLOW_AGAIN_MS;
+            last[0] = slow ? 0 : now;
+            Speech.speak(ctx, text, lang, slow ? SLOW_RATE : 1f);
+        });
+        b.setOnLongClickListener(v -> {
+            last[0] = 0;
+            Speech.speak(ctx, text, lang, SLOW_RATE);
+            return true;
+        });
+        b.setContentDescription(ctx.getString(R.string.speak_short, lang.label) + ". " + ctx.getString(R.string.speak_slow_hint));
         return b;
     }
 

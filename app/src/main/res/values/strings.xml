@@ -190,6 +190,8 @@
         <item quantity="one">%d more meaning</item>
         <item quantity="other">%d more meanings</item>
     </plurals>
+    <string name="speak_slow_hint">Tap again or hold for slow speech</string>
+    <string name="false_friend">⚠ Watch out: false friend</string>
     <string name="synonyms">Synonyms</string>
     <string name="collocations">Often used with</string>
     <string name="word_origin">Word origin</string>

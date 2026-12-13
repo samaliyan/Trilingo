@@ -5,6 +5,8 @@
 - **British and American pronunciation**: English words with both recordings have a UK and a US button, and both spellings of the sound (UK /dɒɡ/ · US /dɔɡ/).
 - **Often used with**: the word's typical combinations (ein Haus bauen, bissiger Hund; English where Wiktionary lists them), each one tap to look up.
 - **Usage labels**: a meaning that is colloquial, formal, old-fashioned, Austrian, slang… says so before it, in small letters.
+- **Watch out — false friends**: a word that looks like one of another language but means something else says so above its result, in Persian or English (Gift: poison, not a present; bekommen: to get, not to become; Handy, Chef, fast, also, eventuell … 86 words).
+- **Slow speech**: every speaker button says its text slowly when tapped again soon after, or held.
 - **Word origin**: where the word comes from, in one sentence (house: from Middle English hous, from Old English hūs …).
 - **A German noun answered through another meaning of its English word** (Gleis → track · آهنگ, a song's track; Lineal → ruler · حاکم): asked again with its article (das Lineal → خط کش).
 

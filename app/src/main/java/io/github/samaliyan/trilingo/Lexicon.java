@@ -71,6 +71,11 @@ final class Lexicon {
                 // without the lists the app works as before (no suggestions, no articles)
             }
             try {
+                FalseFriends.set(FalseFriends.read(am.open("false_friends.txt")));
+            } catch (IOException | RuntimeException e) {
+                // no false-friend notes shown
+            }
+            try {
                 Topics.set(Topics.read(am.open("topics.txt")));
             } catch (IOException | RuntimeException e) {
                 // no word groups shown

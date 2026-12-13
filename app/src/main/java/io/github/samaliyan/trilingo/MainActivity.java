@@ -1000,6 +1000,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (senseRow != null) content.addView(senseRow);
         if (corrected) content.addView(correctedRow(l.query));
         else if (suggestion != null) content.addView(suggestionRow(suggestion));
+        View falseFriend = falseFriendRow(l);
+        if (falseFriend != null) content.addView(falseFriend);
         if (suggestionCard) {
             View also = otherSpellings(corrected ? l.query : suggestion, l);
             if (also != null) content.addView(also);
@@ -1715,6 +1717,32 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     /** "Showing results for Schmetterling" — the typed word was misspelled and unknown. */
+    /** "Watch out": the word looks like one of another language but means something else (Gift: poison). */
+    private View falseFriendRow(Lookup l) {
+        FalseFriends ff = FalseFriends.get();
+        Lang explain = store.explainLang();
+        String note = ff == null ? null : ff.note(l, explain);
+        if (note == null) return null;
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setBackground(ui.outline(ui.surface, ui.langColor(Lang.DE), 18));
+        row.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
+        TextView label = ui.line(13, ui.langColor(Lang.DE), Ui.MEDIUM);
+        label.setText(R.string.false_friend);
+        row.addView(label);
+        TextView t = ui.text(15, ui.text, Ui.REGULAR);
+        t.setText(explain == Lang.FA ? Grammar.isolateLatin(note) : note);
+        t.setLineSpacing(0, 1.25f);
+        GrammarViews.direction(t, explain);
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tp.topMargin = ui.dp(4);
+        row.addView(t, tp);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = ui.dp(12);
+        row.setLayoutParams(lp);
+        return row;
+    }
+
     private View correctedRow(String corrected) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.VERTICAL);

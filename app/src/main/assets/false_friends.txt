@@ -1,0 +1,88 @@
+# False friends: words that look like a word of the other language but mean something else.
+# lang	word	note in English	note in Persian
+de	Gift	German Gift means poison, not gift (a gift is ein Geschenk).	Gift در آلمانی یعنی «سم»، نه هدیه (هدیه: ein Geschenk).
+en	gift	A gift is ein Geschenk; German Gift means poison.	gift یعنی هدیه (ein Geschenk)؛ Gift آلمانی یعنی «سم».
+de	bekommen	bekommen means to get or receive, not to become (to become is werden).	bekommen یعنی «گرفتن، دریافت کردن»، نه become (شدن: werden).
+en	become	To become is werden; German bekommen means to get.	become یعنی «شدن» (werden)؛ bekommen آلمانی یعنی «گرفتن».
+de	Handy	Handy is a mobile phone; English handy means useful (praktisch).	Handy یعنی «تلفن همراه»؛ handy انگلیسی یعنی «به‌دردبخور» (praktisch).
+en	handy	Handy means useful (praktisch, handlich); German Handy is a mobile phone.	handy یعنی «به‌دردبخور»؛ Handy آلمانی یعنی «موبایل».
+de	Chef	Chef is the boss; a cook is ein Koch.	Chef یعنی «رئیس»؛ آشپز: ein Koch.
+en	chef	A chef is ein Koch; German Chef means boss.	chef یعنی «آشپز» (Koch)؛ Chef آلمانی یعنی «رئیس».
+de	Rat	Rat is advice or a council, not a rat (eine Ratte).	Rat یعنی «توصیه، شورا»، نه موش (eine Ratte).
+de	Kind	Kind is a child; English kind (friendly) is freundlich, nett.	Kind یعنی «بچه»؛ kind انگلیسی یعنی «مهربان» (freundlich).
+en	kind	Kind (friendly) is freundlich, nett; German Kind means child.	kind یعنی «مهربان»؛ Kind آلمانی یعنی «بچه».
+de	Mist	Mist is dung or rubbish (and "Mist!" means damn!); mist is der Nebel, der Dunst.	Mist یعنی «کود، آشغال» (و «Mist!» یعنی لعنتی!)؛ mist انگلیسی یعنی «مه».
+de	also	also means so or therefore, not also (that is auch).	also یعنی «پس، بنابراین»، نه «همچنین» (auch).
+en	also	Also is auch; German also means so, therefore.	also یعنی «همچنین» (auch)؛ also آلمانی یعنی «پس».
+de	bald	bald means soon; bald (no hair) is kahl, glatzköpfig.	bald یعنی «به‌زودی»؛ bald انگلیسی یعنی «طاس» (kahl).
+en	bald	Bald (no hair) is kahl, glatzköpfig; German bald means soon.	bald یعنی «طاس»؛ bald آلمانی یعنی «به‌زودی».
+de	wer	wer means who, not where (that is wo).	wer یعنی «چه کسی»، نه where (کجا: wo).
+de	wo	wo means where; who is wer.	wo یعنی «کجا»؛ «چه کسی»: wer.
+de	will	will (from wollen) means want; the future is made with werden.	will (از wollen) یعنی «می‌خواهد»؛ آینده با werden ساخته می‌شود.
+de	fast	fast means almost; fast (quick) is schnell.	fast یعنی «تقریباً»؛ fast انگلیسی یعنی «سریع» (schnell).
+en	fast	Fast (quick) is schnell; German fast means almost.	fast یعنی «سریع» (schnell)؛ fast آلمانی یعنی «تقریباً».
+de	Brief	Brief is a letter; brief (short) is kurz.	Brief یعنی «نامه»؛ brief انگلیسی یعنی «کوتاه» (kurz).
+en	brief	Brief (short) is kurz; German Brief is a letter.	brief یعنی «کوتاه» (kurz)؛ Brief آلمانی یعنی «نامه».
+de	Bad	Bad is a bathroom or bath; bad is schlecht.	Bad یعنی «حمام»؛ bad انگلیسی یعنی «بد» (schlecht).
+de	See	der See is a lake, die See is the sea; to see is sehen.	der See یعنی «دریاچه» و die See یعنی «دریا»؛ دیدن: sehen.
+de	Art	Art means kind or manner; art is die Kunst.	Art یعنی «نوع، روش»؛ art انگلیسی یعنی «هنر» (Kunst).
+en	art	Art is die Kunst; German Art means kind or manner.	art یعنی «هنر» (Kunst)؛ Art آلمانی یعنی «نوع».
+de	sensibel	sensibel means sensitive; sensible is vernünftig.	sensibel یعنی «حساس»؛ sensible انگلیسی یعنی «معقول» (vernünftig).
+en	sensible	Sensible is vernünftig; German sensibel means sensitive.	sensible یعنی «معقول» (vernünftig)؛ sensibel آلمانی یعنی «حساس».
+de	eventuell	eventuell means possibly; eventually is schließlich, irgendwann.	eventuell یعنی «احتمالاً»؛ eventually یعنی «سرانجام» (schließlich).
+en	eventually	Eventually is schließlich, irgendwann; German eventuell means possibly.	eventually یعنی «سرانجام»؛ eventuell آلمانی یعنی «احتمالاً».
+de	aktuell	aktuell means current, up to date; actual is tatsächlich.	aktuell یعنی «کنونی، به‌روز»؛ actual یعنی «واقعی» (tatsächlich).
+en	actual	Actual is tatsächlich, wirklich; German aktuell means current.	actual یعنی «واقعی» (tatsächlich)؛ aktuell آلمانی یعنی «کنونی».
+en	actually	Actually is eigentlich, tatsächlich; German aktuell means current.	actually یعنی «در واقع» (eigentlich)؛ aktuell آلمانی یعنی «کنونی».
+de	Billion	eine Billion is a trillion (10¹²); a billion is eine Milliarde.	Billion آلمانی یعنی «هزار میلیارد» (۱۰ به توان ۱۲)؛ billion انگلیسی: eine Milliarde.
+en	billion	A billion is eine Milliarde; German Billion is a trillion.	billion یعنی «میلیارد» (Milliarde)؛ Billion آلمانی یعنی «هزار میلیارد».
+de	Fabrik	Fabrik is a factory; fabric is der Stoff.	Fabrik یعنی «کارخانه»؛ fabric یعنی «پارچه» (Stoff).
+en	fabric	Fabric is der Stoff; German Fabrik is a factory.	fabric یعنی «پارچه» (Stoff)؛ Fabrik آلمانی یعنی «کارخانه».
+de	Chips	Chips are crisps; chips (fries) are Pommes.	Chips یعنی «چیپس»؛ chips در انگلیسی بریتانیا یعنی «سیب‌زمینی سرخ‌کرده» (Pommes).
+de	Hose	Hose is trousers; a hose is ein Schlauch.	Hose یعنی «شلوار»؛ hose انگلیسی یعنی «شیلنگ» (Schlauch).
+en	hose	A hose is ein Schlauch; German Hose is trousers.	hose یعنی «شیلنگ» (Schlauch)؛ Hose آلمانی یعنی «شلوار».
+de	Kollege	Kollege is a colleague; a college is ein College or eine Hochschule.	Kollege یعنی «همکار»؛ college یعنی «دانشکده».
+de	Meinung	Meinung is an opinion, not meaning (that is Bedeutung).	Meinung یعنی «نظر»، نه «معنی» (Bedeutung).
+en	meaning	Meaning is die Bedeutung; German Meinung is an opinion.	meaning یعنی «معنی» (Bedeutung)؛ Meinung آلمانی یعنی «نظر».
+de	spenden	spenden means to donate; to spend is ausgeben (money) or verbringen (time).	spenden یعنی «اهدا کردن»؛ spend یعنی «خرج کردن» (ausgeben) یا «گذراندن» (verbringen).
+en	spend	To spend is ausgeben (money) or verbringen (time); German spenden means to donate.	spend یعنی «خرج کردن» (ausgeben) یا «گذراندن» (verbringen)؛ spenden آلمانی یعنی «اهدا کردن».
+de	Gymnasium	Gymnasium is a secondary school (for university); a gym is ein Fitnessstudio or eine Turnhalle.	Gymnasium یعنی «دبیرستان (مسیر دانشگاه)»؛ gym یعنی «باشگاه» (Fitnessstudio).
+en	gymnasium	A gymnasium is eine Turnhalle; German Gymnasium is a secondary school.	gymnasium یعنی «سالن ورزش» (Turnhalle)؛ Gymnasium آلمانی یعنی «دبیرستان».
+de	Kaution	Kaution is a deposit (rent, bail); caution is die Vorsicht.	Kaution یعنی «ودیعه، وثیقه»؛ caution یعنی «احتیاط» (Vorsicht).
+de	Note	Note is a mark at school (or a musical note); a note (written) is eine Notiz.	Note یعنی «نمره» (یا نت موسیقی)؛ note (یادداشت) یعنی eine Notiz.
+de	Pickel	Pickel is a spot on the skin (or a pickaxe); a pickle is eine Gewürzgurke.	Pickel یعنی «جوش صورت» (یا کلنگ)؛ pickle یعنی «خیارشور» (Gewürzgurke).
+de	Rente	Rente is a pension; rent is die Miete.	Rente یعنی «حقوق بازنشستگی»؛ rent یعنی «اجاره» (Miete).
+en	rent	Rent is die Miete; German Rente is a pension.	rent یعنی «اجاره» (Miete)؛ Rente آلمانی یعنی «حقوق بازنشستگی».
+de	Kritik	Kritik is criticism or a review; a critic is ein Kritiker.	Kritik یعنی «انتقاد، نقد»؛ critic یعنی «منتقد» (Kritiker).
+de	Konkurrenz	Konkurrenz is competition; concurrence (agreement) is die Übereinstimmung.	Konkurrenz یعنی «رقابت، رقیب»؛ concurrence یعنی «توافق».
+de	ordinär	ordinär means vulgar, common in a bad sense; ordinary is gewöhnlich.	ordinär یعنی «عامیانه، زشت»؛ ordinary یعنی «معمولی» (gewöhnlich).
+en	ordinary	Ordinary is gewöhnlich, normal; German ordinär means vulgar.	ordinary یعنی «معمولی» (gewöhnlich)؛ ordinär آلمانی یعنی «زشت، عامیانه».
+de	sympathisch	sympathisch means likeable; sympathetic is mitfühlend.	sympathisch یعنی «دوست‌داشتنی، خوش‌برخورد»؛ sympathetic یعنی «همدل» (mitfühlend).
+en	sympathetic	Sympathetic is mitfühlend, verständnisvoll; German sympathisch means likeable.	sympathetic یعنی «همدل» (mitfühlend)؛ sympathisch آلمانی یعنی «دوست‌داشتنی».
+de	blamieren	sich blamieren means to embarrass oneself; to blame is beschuldigen, die Schuld geben.	sich blamieren یعنی «آبروی خود را بردن»؛ blame یعنی «مقصر دانستن».
+en	blame	To blame is beschuldigen, die Schuld geben; German blamieren means to embarrass.	blame یعنی «مقصر دانستن»؛ blamieren آلمانی یعنی «آبروریزی کردن».
+de	Lokal	ein Lokal is a pub or restaurant; local is örtlich.	Lokal یعنی «رستوران، کافه»؛ local یعنی «محلی» (örtlich).
+de	Mörder	Mörder is a murderer; murder is der Mord.	Mörder یعنی «قاتل»؛ murder یعنی «قتل» (Mord).
+de	Unternehmer	Unternehmer is a businessman, an entrepreneur; an undertaker is ein Bestatter.	Unternehmer یعنی «کارآفرین»؛ undertaker یعنی «متصدی کفن و دفن» (Bestatter).
+en	undertaker	An undertaker is ein Bestatter; German Unternehmer is an entrepreneur.	undertaker یعنی «متصدی کفن و دفن» (Bestatter)؛ Unternehmer آلمانی یعنی «کارآفرین».
+de	Promotion	Promotion is a doctorate; a promotion at work is eine Beförderung.	Promotion یعنی «دکترا گرفتن»؛ promotion (ترفیع) یعنی eine Beförderung.
+en	promotion	A promotion at work is eine Beförderung; German Promotion is a doctorate.	promotion (ترفیع) یعنی Beförderung؛ Promotion آلمانی یعنی «دکترا گرفتن».
+de	Box	Box is often a loudspeaker; a box (container) is eine Schachtel, ein Karton.	Box اغلب یعنی «بلندگو»؛ box (جعبه) یعنی Schachtel یا Karton.
+de	Mobbing	Mobbing is bullying; a mob is der Mob, eine Menge.	Mobbing یعنی «آزار و قلدری»؛ mob یعنی «جمعیت خشمگین».
+de	Oldtimer	Oldtimer is a vintage car; an old-timer is a person who has been there long.	Oldtimer یعنی «ماشین کلاسیک»؛ old-timer یعنی «آدم قدیمی».
+de	Beamer	Beamer is a projector; a Beemer is a BMW.	Beamer یعنی «ویدئو پروژکتور».
+de	Smoking	Smoking is a tuxedo; smoking is das Rauchen.	Smoking یعنی «کت و شلوار رسمی (اسموکینگ)»؛ smoking یعنی «سیگار کشیدن» (Rauchen).
+de	Public Viewing	Public Viewing is watching sport on a big screen outside; in English it means seeing a dead person laid out.	Public Viewing یعنی «تماشای جمعی مسابقه در فضای باز».
+de	Familie	Familie is the family; familiar is vertraut.	Familie یعنی «خانواده»؛ familiar یعنی «آشنا» (vertraut).
+de	genial	genial means brilliant; genial (friendly) is freundlich, herzlich.	genial یعنی «فوق‌العاده، نابغه‌وار»؛ genial انگلیسی یعنی «خوش‌برخورد».
+de	Personal	Personal is the staff; personal is persönlich.	Personal یعنی «کارکنان»؛ personal یعنی «شخصی» (persönlich).
+en	personal	Personal is persönlich; German Personal is the staff.	personal یعنی «شخصی» (persönlich)؛ Personal آلمانی یعنی «کارکنان».
+de	Taste	Taste is a key (on a keyboard) or a button; taste is der Geschmack.	Taste یعنی «کلید، دکمه»؛ taste یعنی «مزه» (Geschmack).
+en	taste	Taste is der Geschmack; German Taste is a key or button.	taste یعنی «مزه» (Geschmack)؛ Taste آلمانی یعنی «کلید صفحه‌کلید».
+de	Stock	Stock is a stick or a floor of a building; stock (goods) is der Vorrat, die Aktie (shares).	Stock یعنی «عصا» یا «طبقهٔ ساختمان»؛ stock یعنی «موجودی» یا «سهام».
+de	Dose	Dose is a can or tin; a dose (of medicine) is eine Dosis.	Dose یعنی «قوطی»؛ dose یعنی «دوز دارو» (Dosis).
+de	Menü	Menü is a set meal; the menu (list) is die Speisekarte.	Menü یعنی «غذای ست»؛ menu (فهرست غذا) یعنی Speisekarte.
+de	Mappe	Mappe is a folder; a map is eine Karte, ein Stadtplan.	Mappe یعنی «پوشه»؛ map یعنی «نقشه» (Karte).
+en	map	A map is eine Karte or ein Stadtplan; German Mappe is a folder.	map یعنی «نقشه» (Karte)؛ Mappe آلمانی یعنی «پوشه».
+fa	کادو	Persian کادو (from French cadeau) is a gift; German Gift is poison.	کادو یعنی هدیه (das Geschenk)؛ مراقب باشید Gift آلمانی یعنی «سم».
+fa	سم	Poison is das Gift in German, not a gift.	«سم» در آلمانی das Gift است — نه هدیه.

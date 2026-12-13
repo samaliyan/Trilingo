@@ -71,6 +71,18 @@ public final class LearnTest {
         m.senses.add(new Meaning.Sense("Noun", "A square on a chessboard.", ""));
         Meaning.label(m, Meaning.englishLabels(house));
         eq("rare", m.senses.get(0).label, "label put on the matching meaning");
+        // false friends
+        FalseFriends ff = FalseFriends.read(new java.io.FileInputStream(A + "false_friends.txt"));
+        ok(ff.size() >= 80, "false friends read: " + ff.size());
+        java.util.List<Lookup.Result> none = new java.util.ArrayList<>();
+        Lookup gift = new Lookup("Gift", Lang.DE, none, "test", 0, "", "");
+        ok(ff.note(gift, Lang.EN).startsWith("German Gift means poison"), "Gift (German): note in English");
+        ok(ff.note(gift, Lang.FA).contains("سم"), "Gift (German): note in Persian");
+        ok(ff.note(new Lookup("gift", Lang.EN, none, "test", 0, "", ""), Lang.EN).startsWith("A gift is ein Geschenk"), "gift (English)");
+        ok(ff.note(new Lookup("bekommt", Lang.DE, none, "test", 0, "", "bekommen"), Lang.EN) != null, "bekommt: by its dictionary form");
+        ok(ff.note(new Lookup("sich blamieren", Lang.DE, none, "test", 0, "", ""), Lang.EN) != null, "sich blamieren");
+        ok(ff.note(new Lookup("Haus", Lang.DE, none, "test", 0, "", ""), Lang.EN) == null, "Haus: no note");
+        ok(ff.note(new Lookup("rat", Lang.EN, none, "test", 0, "", ""), Lang.EN) == null, "rat (English): no note (German Rat has one)");
     }
 
     public static void main(String[] args) throws IOException {
