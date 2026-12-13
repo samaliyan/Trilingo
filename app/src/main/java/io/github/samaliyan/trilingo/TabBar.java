@@ -35,15 +35,24 @@ final class TabBar extends LinearLayout {
         this.ui = ui;
         this.selected = selected;
         setOrientation(VERTICAL);
-        setBackgroundColor(ui.surface);
+        setBackgroundColor(ui.navBg);
+        // the phone's own navigation bar under it in the same tint: one band at the bottom
+        a.getWindow().setNavigationBarColor(ui.navBg);
         View divider = new View(a);
-        divider.setBackgroundColor(ui.line);
+        divider.setBackgroundColor(ui.navLine);
         divider.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         addView(divider, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(1))));
         row = new LinearLayout(a);
         row.setGravity(Gravity.CENTER_VERTICAL);
         addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         build();
+    }
+
+    /** Hidden (as on Translate while typing), the phone's navigation bar goes back to the screen's colour. */
+    @Override
+    public void setVisibility(int v) {
+        super.setVisibility(v);
+        if (a != null && ui != null) a.getWindow().setNavigationBarColor(v == VISIBLE ? ui.navBg : ui.bg);
     }
 
     /** The screens keep running when the phone turns (configChanges), so the bar follows the new shape itself. */
@@ -75,15 +84,15 @@ final class TabBar extends LinearLayout {
             item.setPadding(ui.dp(2), ui.dp(compact ? 2 : 4), ui.dp(2), ui.dp(compact ? 2 : 4));
             item.setBackground(ui.ripple(null, 0));
             ImageView icon = new ImageView(a);
-            icon.setImageDrawable(Icons.of(ICONS[i], on ? ui.accent : ui.sub));
+            icon.setImageDrawable(Icons.of(ICONS[i], on ? ui.accent : ui.navIcon));
             icon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
             int ph = ui.dp(compact ? 10 : 16), pv = ui.dp(3);
             icon.setPadding(ph, pv, ph, pv);
             // the chosen tab: its icon on a soft accent pill
-            if (on) icon.setBackground(ui.round(ui.accentSoft, 14));
+            if (on) icon.setBackground(ui.round(ui.navPill, 14));
             icon.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
             item.addView(icon, new LayoutParams(ui.dp(compact ? 44 : 56), ui.dp(28)));
-            TextView t = ui.line(12, on ? ui.accent : ui.sub, Ui.MEDIUM);
+            TextView t = ui.line(12, on ? ui.accent : ui.navIcon, Ui.MEDIUM);
             t.setText(label);
             t.setGravity(Gravity.CENTER);
             LayoutParams tp = new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);

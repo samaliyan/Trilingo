@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.49 — 2026-12-13
+
+- **The tab bar in a soft blue-grey tint** (light and dark), with its own top line and a deeper pill for the chosen tab: it stands apart from the keyboard under it and from the screen above it. The phone's navigation bar below takes the same tint.
+
 ## 1.48 — 2026-12-13
 
 - **A German noun answered in Persian with a verb**: the English noun is asked into Persian. Husten → سرفه (not سرفه کردن), Schnupfen → the noun, not بو می کشد ("he sniffs").

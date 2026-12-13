@@ -25,6 +25,11 @@ final class Ui {
     /** Text size factor chosen in Settings. */
     final float scale;
     final int bg, surface, text, sub, line, accent, accentSoft, onAccent, danger;
+    /**
+     * The tab bar: a soft blue-grey tint, so it stands apart from the white or grey keyboard under it and from
+     * the screen above it, with its own top line, the chosen tab's pill and the other tabs' icons and labels.
+     */
+    final int navBg, navLine, navPill, navIcon;
 
     static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     static final Typeface LIGHT = Typeface.create("sans-serif-light", Typeface.NORMAL);
@@ -38,10 +43,12 @@ final class Ui {
             bg = 0xFF0E1116; surface = 0xFF171B22; text = 0xFFECEFF4; sub = 0xFF9AA3AF; line = 0xFF262C36;
             accent = 0xFF7AB0FF; accentSoft = 0xFF1B2A42; onAccent = 0xFF0B1220;
             danger = 0xFFF0605A;
+            navBg = 0xFF16223A; navLine = 0xFF2A3C5C; navPill = 0xFF2B4877; navIcon = 0xFF96A4BC;
         } else {
             bg = 0xFFF4F6F9; surface = 0xFFFFFFFF; text = 0xFF12161C; sub = 0xFF66707D; line = 0xFFE3E7ED;
             accent = 0xFF2563EB; accentSoft = 0xFFE7EEFD; onAccent = 0xFFFFFFFF;
             danger = 0xFFDC3B33;
+            navBg = 0xFFE0E9FA; navLine = 0xFFC7D5EE; navPill = 0xFFC4D7F9; navIcon = 0xFF4A5A76;
         }
     }
 
