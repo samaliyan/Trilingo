@@ -1125,6 +1125,46 @@ final class Polish {
         return Nouns.article(n.genders.get(0)) + " " + q;
     }
 
+    /**
+     * When asking with the article did not help (the service goes through English again: das Lineal → the ruler →
+     * حاکم): the Persian nouns the service gives the English word ({@code enFa}, ruler → خط کش, حکمران …), besides
+     * the one shown, to be put back into German one per line; null when there are fewer than two.
+     */
+    List<String> backCandidates(Lookup l, Lookup.Result enFa) {
+        Lookup.Result fa = l.result(Lang.FA);
+        if (fa == null || enFa == null) return null;
+        List<String> out = new ArrayList<>();
+        List<String> all = new ArrayList<>();
+        all.add(Text.clean(enFa.text));
+        for (Lookup.Sense x : enFa.senses) if (MeaningSource.coarse(x.pos).equals("noun")) for (String t : x.terms) all.add(Text.clean(t));
+        for (String t : all)
+            if (!t.isEmpty() && Text.hasPersian(t) && !t.matches(".*[A-Za-z0-9\\n].*") && !plainVerb(t) && !same(t, fa.text)
+                    && out.stream().noneMatch(o -> same(o, t)) && out.size() < 8) out.add(t);
+        return out.size() < 2 ? null : out;
+    }
+
+    /**
+     * The Persian among {@code cands} whose German ({@code back}, the candidates put into German, one per line)
+     * is the word itself (خط کش → Lineal; حکمران → Herrscher): shown first; the lookup as it was when none is,
+     * or when the lines do not match the candidates.
+     */
+    Lookup withPersianBack(Lookup l, List<String> cands, Lookup.Result back) {
+        Lookup.Result fa = l.result(Lang.FA);
+        if (fa == null || cands == null || back == null || back.text == null) return l;
+        String[] lines = back.text.trim().split("\\s*\n\\s*");
+        if (lines.length != cands.size()) return l;
+        String q = Text.clean(l.query);
+        List<String> terms = new ArrayList<>();
+        for (int i = 0; i < lines.length; i++) {
+            String g = Text.clean(lines[i]).replaceFirst("(?i)^(der|die|das|ein|eine) ", "").replaceAll("[.!]+$", "");
+            if (g.equalsIgnoreCase(q) && terms.size() < Services.MAX_TERMS) terms.add(cands.get(i));
+        }
+        if (terms.isEmpty()) return l;
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(new Lookup.Sense("noun", terms));
+        return with(l, fa, new Lookup.Result(fa.lang, terms.get(0), senses));
+    }
+
     /** The answer for {@link #articleQuery} in Persian first when it is another noun; the first answer after it. */
     Lookup withPersianArticle(Lookup l, Lookup.Result answer) {
         Lookup.Result fa = l.result(Lang.FA);

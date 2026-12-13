@@ -10,7 +10,7 @@
 - **Word origin**: where the word comes from, in one sentence (house: from Middle English hous, from Old English hūs …).
 - **Word of the day**: one word of your level in the language you learn, on the start page and in the daily reminder; a new one each day, never one already saved.
 - **Print or save as PDF**: the notebook's export button offers a printable table of the saved words (word, translation, language, folder) besides the Anki file.
-- **A German noun answered through another meaning of its English word** (Gleis → track · آهنگ, a song's track; Lineal → ruler · حاکم): asked again with its article (das Lineal → خط کش).
+- **A German noun answered through another meaning of its English word** (Gleis → track · آهنگ, a song's track; Lineal → ruler · حاکم): asked again with its article; when that is answered through English again, the English word's Persian nouns are put back into German and the one that comes back as the word is shown (Lineal → خط کش).
 
 ## 1.51 — 2026-12-13
 

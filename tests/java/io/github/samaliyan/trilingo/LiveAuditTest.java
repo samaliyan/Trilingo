@@ -674,6 +674,19 @@ public class LiveAuditTest {
         f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Lineal", g("حاکم", null));
         l = eng.translate("Lineal", Lang.DE, Services.GOOGLE, 1);
         eq("خط کش", l.result(Lang.FA).text, "Lineal → خط کش, not حاکم");
+        // the article did not help (das Lineal → the ruler → حاکم again): the Persian nouns of "ruler", put back
+        // into German one per line; the one that comes back as Lineal is shown
+        for (String[] c : new String[][]{{"Herrscher\nLineal\nHerrscher", "خط کش"}, {"Herrscher\nHerrscher\nHerrscher", "حاکم"},
+                {"Herrscher Lineal", "حاکم"}, {"Herrscher\ndas Lineal.\nHerrscher", "خط کش"}}) {
+            f.answers.clear();
+            f.answers.put("sl=de&tl=en", g("ruler", dj("Lineal", "noun", "ruler")));
+            f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=das", g("حاکم", null));
+            f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Lineal", g("حاکم", null));
+            f.answers.put("sl=en&tl=fa", g("فرمانروا", dj("ruler", "noun", "فرمانروا|خط کش|حکمران|حاکم")));
+            f.answers.put("sl=fa&tl=de", g(c[0], null));
+            l = eng.translate("Lineal", Lang.DE, Services.GOOGLE, 1);
+            eq(c[1], l.result(Lang.FA).text, "Lineal, back from German " + c[0].replace("\n", " / "));
+        }
         // an English word of one German noun (vinegar: Essig): not asked again
         f.answers.clear();
         f.answers.put("sl=de&tl=en", g("vinegar", dj("Essig", "noun", "vinegar")));

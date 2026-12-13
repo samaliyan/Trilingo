@@ -259,15 +259,34 @@ final class Engine {
             String ask = nq != null ? nq : sq != null ? sq : lq != null ? lq : iq != null ? iq : aq != null ? aq : dq;
             List<Services.Answer> a = all(end, wanted, gReq(ask, aq != null || dq != null ? "de" : "en", Lang.FA, end));
             Lookup.Result ans = a.get(0).result;
+            if (dq != null) {
+                Lookup r = p.withPersianArticle(l, ans);
+                return r != l ? r : back(l, end, wanted);
+            }
             return nq != null ? p.withPersianNoun(l, ans) : sq != null ? p.withPersianSingular(l, ans)
                     : lq != null ? p.withPersianWord(l, ans) : iq != null ? p.withPersianIdiom(l, ans)
-                    : aq != null ? p.withPersianAdjective(l, ans) : p.withPersianArticle(l, ans);
+                    : p.withPersianAdjective(l, ans);
         } catch (Cancelled e) {
             throw e;
         } catch (IOException | RuntimeException e) {
             if (!wanted.getAsBoolean()) throw new Cancelled();
             return l;
         }
+    }
+
+    /**
+     * The article did not help (das Lineal → حاکم again): the English word's Persian nouns, each put back into
+     * German; the one that comes back as the word is shown (خط کش → Lineal). Two requests; the lookup stays
+     * without answers in time.
+     */
+    private Lookup back(Lookup l, long end, BooleanSupplier wanted) throws IOException {
+        Lookup.Result en = l.result(Lang.EN);
+        if (en == null) return l;
+        Lookup.Result enFa = all(end, wanted, gReq(Text.clean(en.text), "en", Lang.FA, end)).get(0).result;
+        List<String> cands = polish.backCandidates(l, enFa);
+        if (cands == null) return l;
+        Lookup.Result de = all(end, wanted, gReq(String.join("\n", cands), "fa", Lang.DE, end)).get(0).result;
+        return polish.withPersianBack(l, cands, de);
     }
 
     private Callable<Services.Answer> gReq(String q, String sl, Lang tl, long end) {
