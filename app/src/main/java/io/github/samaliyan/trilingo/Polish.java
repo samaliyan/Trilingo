@@ -1109,7 +1109,10 @@ final class Polish {
             w = "";
             for (Lookup.Sense s : answer.senses)     // the answer a verb (راحت شد): its own first adjective
                 if (w.isEmpty() && MeaningSource.coarse(s.pos).equals("adjective") && !s.terms.isEmpty()) w = Text.clean(s.terms.get(0));
-            if (w.isEmpty()) return l;
+            // none either (resigned → resigniert · استعفا داد): the participle of the English verb's Persian
+            // compound (مستعفی شدن → مستعفی شده; admiring · تحسین کردن → تحسین کننده)
+            if (w.isEmpty()) w = persianParticiple(Text.clean(l.query).toLowerCase(Locale.ROOT), Text.clean(fa.text));
+            if (w == null || w.isEmpty()) return l;
         }
         List<String> terms = new ArrayList<>();
         terms.add(w);
@@ -1120,6 +1123,20 @@ final class Polish {
         senses.add(new Lookup.Sense("adjective", terms));
         senses.addAll(fa.senses);
         return with(l, fa, new Lookup.Result(fa.lang, w, senses));
+    }
+
+    /**
+     * The participle of a Persian compound verb for an English -ed or -ing form: X کردن or X شدن → X شده for -ed,
+     * X کردن → X کننده for -ing; null for any other.
+     */
+    static String persianParticiple(String english, String inf) {
+        List<String> w = words(inf);
+        if (w.size() < 2) return null;
+        String last = w.get(w.size() - 1), head = String.join(" ", w.subList(0, w.size() - 1));
+        if (persianVerb(head)) return null;
+        if (english.endsWith("ed") && (last.equals("کردن") || last.equals("شدن"))) return head + " شده";
+        if (english.endsWith("ing") && last.equals("کردن")) return head + " کننده";
+        return null;
     }
 
     /** An adjective with "is" or "became" after it (علاقه مند است, راحت شد): the adjective; else the text itself. */
@@ -1362,6 +1379,23 @@ final class Polish {
     /** The lookup with the answers for {@link #umlautAdjectiveQuery} (into English and Persian) and its dictionary form. */
     Lookup withAdjectiveBase(Lookup l, String base, Lookup.Result en, Lookup.Result fa) {
         if (en == null || fa == null || Text.clean(en.text).isEmpty() || Text.clean(fa.text).isEmpty()) return l;
+        // the adjective answered with a verb too (sauber → تمیز کردن): the dictionary's Persian adjective (تمیز)
+        String ft = Text.clean(fa.text);
+        if (PersianVerbs.isVerbInfinitive(ft) || PersianVerbs.isInfinitive(ft) || plainVerb(ft)) {
+            String adj = null;
+            Dict.Entry e = deDict == null ? null : deDict.exact(base);
+            List<Lookup.Sense> fs = e == null ? null : e.targets.get(Lang.FA);
+            if (fs != null) for (Lookup.Sense s : fs)
+                if (adj == null && kind(s).startsWith("adjective")) for (String t : s.terms)
+                    if (adj == null && !PersianVerbs.isVerbInfinitive(t) && !PersianVerbs.isInfinitive(t)) adj = Text.clean(t);
+            if (adj == null) return l;
+            List<String> ts = new ArrayList<>();
+            ts.add(adj);
+            List<Lookup.Sense> ss = new ArrayList<>();
+            ss.add(new Lookup.Sense("adjective", ts));
+            for (Lookup.Sense s : fa.senses) ss.add(s);
+            fa = new Lookup.Result(Lang.FA, adj, ss);
+        }
         List<Lookup.Result> rs = new ArrayList<>();
         for (Lookup.Result x : l.results) rs.add(x.lang == Lang.EN ? new Lookup.Result(Lang.EN, en.text, en.senses)
                 : x.lang == Lang.FA ? new Lookup.Result(Lang.FA, fa.text, fa.senses) : x);

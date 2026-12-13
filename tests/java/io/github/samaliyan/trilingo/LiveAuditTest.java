@@ -697,6 +697,30 @@ public class LiveAuditTest {
             l0 = eng.translate(c[0], Lang.DE, Services.GOOGLE, 1);
             eq(c[5], l0.result(Lang.FA).text, c[0] + " → " + c[5] + ", not " + c[2]);
         }
+        // big list 9: the adjective answered with a verb too (saubere → تمیز کردن; sauber → تمیز کردن): the
+        // dictionary's Persian adjective (تمیز)
+        f.answers.clear();
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=saubere", g("clean", dj("saubere", "verb", "clean")));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=saubere", g("تمیز کردن", dj("saubere", "verb", "تمیز کردن")));
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=sauber", g("clean", dj("sauber", "adjective", "clean")));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=sauber", g("تمیز کردن", null));
+        l0 = eng.translate("saubere", Lang.DE, Services.GOOGLE, 1);
+        eq("تمیز", l0.result(Lang.FA).text, "saubere → تمیز, not تمیز کردن");
+        // big list 9: an English participle whose German adjective is answered with a verb too (resigned →
+        // resigniert · استعفا داد): the participle of the Persian compound (مستعفی شده; admiring → تحسین کننده)
+        String[][] pp = {{"resigned", "resigniert", "مستعفی شدن", "استعفا داد", "مستعفی شده"},
+                {"pronounced", "ausgesprochen", "تلفظ کردن", "تلفظ می شود", "تلفظ شده"},
+                {"admiring", "bewundernd", "تحسین کردن", "تحسین کردن", "تحسین کننده"},
+                {"relieved", "erleichtert", "تخفیف دادن", "راحت شدن", "تخفیف دادن"}};
+        for (String[] c : pp) {
+            f.answers.clear();
+            f.answers.put("sl=en&tl=de", ge(c[1], dj(c[0], "adjective", c[1])));
+            f.answers.put("sl=en&tl=fa", ge(c[2], dj(c[0], "verb", c[2])));
+            f.answers.put("sl=de&tl=fa", g(c[3], null));
+            l0 = eng.translate(c[0], Lang.EN, Services.GOOGLE, 1);
+            eq(c[4], l0.result(Lang.FA).text, c[0] + " → " + c[4]);
+        }
+        eq(null, Polish.persianParticiple("tried", "سعی"), "one word: no participle");
         // a verb form typed (warte → صبر کن): no adjective asked
         f.answers.clear();
         f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=warte", g("wait", dj("warten", "verb", "wait")));
