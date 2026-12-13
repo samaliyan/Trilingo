@@ -222,12 +222,32 @@ final class Engine {
      * lookup stays as it was.
      */
     private Lookup verb(Lookup l, long end, BooleanSupplier wanted) throws IOException {
+        l = noun(l, end, wanted);
         Polish p = polish;
         String vq = p == null ? null : p.verbQuery(l);
         if (vq == null) return l;
         try {
             List<Services.Answer> a = all(end, wanted, gReq(vq, "en", Lang.FA, end));
             return p.withPersianVerb(l, a.get(0).result);
+        } catch (Cancelled e) {
+            throw e;
+        } catch (IOException | RuntimeException e) {
+            if (!wanted.getAsBoolean()) throw new Cancelled();
+            return l;
+        }
+    }
+
+    /**
+     * A German noun the service answered in Persian with a verb (Husten → سرفه کردن): one more request, the
+     * English noun into Persian (see {@link Polish#nounQuery}). Without an answer in time the lookup stays.
+     */
+    private Lookup noun(Lookup l, long end, BooleanSupplier wanted) throws IOException {
+        Polish p = polish;
+        String nq = p == null ? null : p.nounQuery(l);
+        if (nq == null) return l;
+        try {
+            List<Services.Answer> a = all(end, wanted, gReq(nq, "en", Lang.FA, end));
+            return p.withPersianNoun(l, a.get(0).result);
         } catch (Cancelled e) {
             throw e;
         } catch (IOException | RuntimeException e) {

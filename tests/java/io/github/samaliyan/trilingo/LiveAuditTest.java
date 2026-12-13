@@ -529,6 +529,40 @@ public class LiveAuditTest {
         f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=to", ge("مشتاقانه منتظر", null));
         l = eng.translate("look forward to", Lang.EN, Services.GOOGLE, 1);
         eq("مشتاقانه منتظر", l.result(Lang.FA).text, "look forward to: no verb found, unchanged");
+        // fifth list: a German noun answered in Persian with a verb: the English noun asked into Persian
+        f.answers.clear();
+        f.answers.put("sl=de&tl=en", g("sniffles", dj("Schnupfen", "noun", "cold|coryza|runny nose")));
+        f.answers.put("sl=de&tl=fa", g("بو می کشد", null));
+        f.answers.put("sl=en&tl=fa", ge("آبریزش بینی", dj("sniffles", "noun", "آبریزش بینی|زکام")));
+        l = eng.translate("Schnupfen", Lang.DE, Services.GOOGLE, 1);
+        eq("آبریزش بینی", l.result(Lang.FA).text, "Schnupfen → آبریزش بینی, not بو می کشد (he sniffs)");
+        eq("noun", kinds(l.result(Lang.FA)).get(0), "Schnupfen: a noun");
+        // the answer a verb too: unchanged
+        f.answers.put("sl=en&tl=fa", ge("بو کشیدن", null));
+        l = eng.translate("Schnupfen", Lang.DE, Services.GOOGLE, 1);
+        eq("بو می کشد", l.result(Lang.FA).text, "Schnupfen: no noun found, unchanged");
+        // a word answered with the meaning of its umlaut twin (drucken → "press", drücken's): the dictionary's
+        l = de("drucken", g("press", dj("drucken", "verb", "print")),
+                g("را فشار دادن", dj("drucken", "verb", "را فشار دادن|پرینت گرفتن|چاپ کردن")));
+        eq("print", l.result(Lang.EN).text, "drucken → print, not press");
+        eq("پرینت گرفتن", l.result(Lang.FA).text, "drucken → پرینت گرفتن, not را فشار دادن");
+        // the service's own meaning stays (its choice among its meanings)
+        l = de("drucken", g("print", dj("drucken", "verb", "print|type")), g("چاپ کردن", null));
+        eq("print", l.result(Lang.EN).text, "drucken → print stays");
+        // a German noun with its capital that English writes small: German (Band, Fuss for Fuß)
+        Lang was = r.learning;
+        r.learning = Lang.DE;
+        try {
+            Resolver.Prepared p = r.prepare("Band", null, null);
+            eq(Lang.DE, p.source, "Band → German");
+            p = r.prepare("Fuss", null, null);
+            eq(Lang.DE, p.source, "Fuss → German");
+            eq("Fuß", p.text, "Fuss → Fuß");
+            p = r.prepare("band", null, null);
+            ok(p.source != Lang.DE, "band (small) → not decided as German");
+        } finally {
+            r.learning = was;
+        }
     }
 
     static void audit4() throws IOException {

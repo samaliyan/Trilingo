@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.48 — 2026-12-13
+
+- **A German noun answered in Persian with a verb**: the English noun is asked into Persian. Husten → سرفه (not سرفه کردن), Schnupfen → the noun, not بو می کشد ("he sniffs").
+- **A word answered with the meaning of its umlaut twin**: drucken → print · پرینت گرفتن, not press · را فشار دادن (drücken's).
+- **A German noun with its capital that English writes small is German** (for someone learning German): Band → Band, the music group; Fuss → Fuß, the foot (not "fuss").
+- **Dictionary**: upload → بارگذاری کردن, as the German hochladen.
+
 ## 1.47 — 2026-12-13
 
 - **A noun's own verb**: an English word that is a noun and a verb, shown in German as the verb, gets the Persian verb made of the noun when the dictionary has none: peel → پوست کندن · schälen (not پوست).

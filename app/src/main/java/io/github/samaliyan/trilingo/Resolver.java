@@ -129,10 +129,38 @@ final class Resolver {
                 }
             }
         }
+        // a German noun typed with its capital, which English writes small (Band; Fuss, the German Fuß with ss):
+        // German for someone learning German (the service and the word lists would take it for English)
+        if (forced == null && p.source == null && !p.corrected) {
+            String c = capitalNoun(p.text);
+            if (c != null) {
+                p.source = Lang.DE;
+                if (!c.equals(p.text)) {
+                    p.text = c;
+                    p.corrected = true;
+                }
+            }
+        }
         // a word both languages have, read as German by someone learning German (war, Bank): decided here, so
         // the built-in dictionary's instant answer and the service both take it as German
         if (forced == null && p.source == null && Words.guessLatin(en, de, p.text) == null) p.source = forLearner(p.text);
         return p;
+    }
+
+    /**
+     * The German noun a word with a capital is, for someone learning German: the word itself when the noun list
+     * has it (Band), else with ß for ss (Fuss → Fuß); null when it is not one, or English writes it with a
+     * capital too (a name).
+     */
+    String capitalNoun(String text) {
+        if (learning != Lang.DE || nouns == null || text == null) return null;
+        String t = Text.clean(text);
+        if (t.length() < 3 || t.contains(" ") || Text.hasPersian(t) || !Character.isUpperCase(t.charAt(0))
+                || !t.substring(1).equals(t.substring(1).toLowerCase(Locale.GERMAN))) return null;
+        if (en != null && en.known(t) && Character.isUpperCase(en.canonical(t).charAt(0))) return null;
+        if (nouns.exact(t) != null) return t;
+        String ss = t.replace("ss", "ß");
+        return !ss.equals(t) && nouns.exact(ss) != null && (de == null || !de.known(t)) ? ss : null;
     }
 
     /** English or German for Latin text (word lists, then German compounds, then the learner's language); null when unsure. */

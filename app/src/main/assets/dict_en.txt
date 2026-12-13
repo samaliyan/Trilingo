@@ -5941,7 +5941,7 @@ upwards	de=adverb:hoch,hinauf,herauf	fa=adverb:بالا
 unmarried	de=adjective:solo,ledig,unverheiratet	fa=adjective:مجرد;noun:مجرد
 mercenary	de=noun:Söldner,Legionär,Söldnerin;adjective:käuflich,geldgierig,gewinnsüchtig	fa=noun:مزدور
 copying	de=noun:Kopieren	fa=noun:کریزدن,کریزش
-upload	de=verb:hochladen,uploaden;noun:Upload	fa=noun:بارگذاری
+upload	de=verb:hochladen,uploaden;noun:Upload	fa=verb:بارگذاری کردن,آپلود کردن;noun:بارگذاری
 Python	de=proper noun:Python	fa=proper noun:پایتون
 python	de=noun:Python,Pythonschlange	fa=noun:پیتون,پایتون,شیبا
 puberty	de=noun:Geschlechtsreife,geschlechtsreifes Alter,Geschlechtsreifung	fa=noun:بلوغ

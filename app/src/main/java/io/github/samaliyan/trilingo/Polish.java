@@ -38,6 +38,7 @@ final class Polish {
         boolean changed = read != l;
         l = read;
         // English and German first: the Persian is checked against the other translation as it will be shown
+        boolean confusedWord = false;
         List<Lookup.Result> rs = new ArrayList<>();
         for (Lookup.Result r : l.results) {
             if (r.lang == Lang.FA) {
@@ -49,6 +50,10 @@ final class Polish {
             if (x == r) x = germanInfinitive(l, r);
             if (x == r) x = englishVerbForm(l, r);
             if (x == r) x = unlistedNoun(l, r);
+            if (x == r) {
+                x = confused(l, r);
+                if (x != r) confusedWord = true;
+            }
             String main = cased(l, x, x.text);
             if (x != r || !main.equals(r.text)) {
                 changed = true;
@@ -68,6 +73,8 @@ final class Polish {
                 r = g;
             }
             Lookup.Result h = homograph(mid, r);
+            // the English was of another word (drucken → "press", drücken's): the Persian is too (را فشار دادن)
+            if (h == r && confusedWord) h = confused(mid, r);
             if (h == r) h = persianInfinitive(mid, r);
             if (h == r) h = participle(mid, r);
             if (h != r) {
@@ -661,6 +668,54 @@ final class Polish {
         return t.isEmpty() || o.senses.size() > 0 ? null : "to " + t;
     }
 
+    /**
+     * The English to ask the service for when a German noun is shown in Persian as a verb (Husten → "cough" ·
+     * سرفه کردن, Schnupfen → "sniffles" · بو می کشد, "he sniffs"): the English noun, whose Persian is the noun;
+     * else null. The answer goes to {@link #withPersianNoun}.
+     */
+    String nounQuery(Lookup l) {
+        if (l == null || l.source != Lang.DE) return null;
+        String q = Text.clean(l.query);
+        if (q.length() < 2 || q.contains(" ") || !Character.isUpperCase(q.charAt(0))) return null;
+        Lookup.Result fa = l.result(Lang.FA), o = other(l);
+        if (fa == null || o == null || o.senses.isEmpty() || !MeaningSource.coarse(o.senses.get(0).pos).equals("noun")) return null;
+        String main = Text.clean(fa.text), t = Text.clean(o.text).toLowerCase(Locale.ROOT);
+        if (main.isEmpty() || !persianVerb(main) || t.isEmpty() || t.contains(" ") || t.startsWith("to ")) return null;
+        for (Lookup.Sense s : fa.senses) if (MeaningSource.coarse(s.pos).equals("noun")) return null;  // the service listed nouns
+        return t;
+    }
+
+    /** The lookup with the Persian noun of the answer for {@link #nounQuery} first, the verb shown before after it. */
+    Lookup withPersianNoun(Lookup l, Lookup.Result answer) {
+        Lookup.Result fa = l.result(Lang.FA);
+        if (answer == null || fa == null) return l;
+        String noun = Text.clean(answer.text);
+        if (noun.isEmpty() || plainVerb(noun) || !Text.hasPersian(noun)) return l;
+        List<String> terms = new ArrayList<>();
+        terms.add(noun);
+        for (Lookup.Sense s : answer.senses)
+            if (MeaningSource.coarse(s.pos).equals("noun"))
+                for (String x : s.terms) if (!same(x, noun) && !plainVerb(x) && terms.size() < Services.MAX_TERMS) terms.add(Text.clean(x));
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(new Lookup.Sense("noun", terms));
+        for (Lookup.Sense s : fa.senses) if (senses.size() < Services.MAX_SENSES) senses.add(s);
+        Lookup.Result r = new Lookup.Result(fa.lang, noun, senses);
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result x : l.results) rs.add(x == fa ? r : x);
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, l.baseForm, l.sense);
+    }
+
+    /**
+     * Plainly a Persian verb: an infinitive, a form with می or نمی, or one ending in است. Narrower than
+     * {@link #persianVerb}, which also reads a noun's last word as a verb form (آبریزش بینی: بینی, "you see").
+     */
+    private static boolean plainVerb(String fa) {
+        String t = Text.clean(fa);
+        if (PersianVerbs.isVerbInfinitive(t) || PersianVerbs.isInfinitive(t)) return true;
+        String k = faKey(t);
+        return k.startsWith("می ") || k.startsWith("نمی ") || k.contains(" می ") || k.contains(" نمی ") || k.endsWith(" است");
+    }
+
     /** The lookup with the Persian verb of the answer for {@link #verbQuery} first, the noun shown before after it. */
     Lookup withPersianVerb(Lookup l, Lookup.Result answer) {
         if (answer == null) return l;
@@ -1082,6 +1137,27 @@ final class Polish {
                 else if (!t.name.equals("Future")) return false;
             }
         return present;
+    }
+
+    /**
+     * A German word answered with the translation of a word it is easily taken for (drucken, "print", answered
+     * "press", the meaning of drücken), which is none of the service's own meanings for it, while the built-in
+     * dictionary's word is one of them: the dictionary's word. For Persian (called only after the English was so
+     * corrected) the dictionary's Persian word the service lists too.
+     */
+    private Lookup.Result confused(Lookup l, Lookup.Result r) {
+        String q = Text.clean(l.query), main = Text.clean(r.text);
+        if (l.source != Lang.DE || deDict == null || q.isEmpty() || q.contains(" ") || main.isEmpty() || r.senses.isEmpty()) return r;
+        Dict.Entry e = deDict.exact(q);
+        List<Lookup.Sense> d = e == null ? null : e.targets.get(r.lang);
+        if (d == null || d.isEmpty()) return r;
+        boolean fa = r.lang == Lang.FA;
+        if (fa ? listed(d, main) : listedText(d, main)) return r;
+        if (!fa && listedText(r.senses, main)) return r;            // the service's own meaning: its choice
+        for (Lookup.Sense s : d)
+            for (String t : s.terms)
+                if (fa ? listed(r.senses, t) : listedText(r.senses, t)) return new Lookup.Result(r.lang, Text.clean(t), r.senses);
+        return r;
     }
 
     /**
