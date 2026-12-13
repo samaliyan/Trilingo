@@ -615,11 +615,14 @@ public class LiveAuditTest {
         eq("پوست کندن", Polish.dugSlip(peel).text, "پوست کندن (a real verb, no کردن listed) stays");
         // big list 3: an -ing participle or a comparative the German gives as an adjective, shown in Persian as a
         // verb (upsetting → verstörend · واژگون کردن; hotter → heißer · بالکنت گفتن): the German adjective asked
-        String[][] pa = {{"upsetting", "verstörend", "واژگون کردن", "ناراحت کننده"}, {"hotter", "heißer", "بالکنت گفتن", "داغ تر"}};
+        String[][] pa = {{"upsetting", "verstörend", "واژگون کردن", "ناراحت کننده", "verstörend"},
+                {"hotter", "heißer", "بالکنت گفتن", "داغ تر", "heißer"},
+                // big list 5: the German itself not in its group (entmutigt, listed as mutlos, verzagt)
+                {"disheartened", "entmutigt", "دلسرد کردن", "دلسرد", "mutlos|verzagt"}};
         for (String[] c : pa) {
             f.answers.clear();
             f.answers.put("sl=en&tl=fa", g(c[2], dj(c[0], "verb", c[2])));
-            f.answers.put("sl=en&tl=de", g(c[1], dj(c[0], "adjective", c[1])));
+            f.answers.put("sl=en&tl=de", g(c[1], dj(c[0], "adjective", c[4])));
             f.answers.put("sl=de&tl=fa", g(c[3], dj(c[1], "adjective", c[3])));
             l0 = eng.translate(c[0], Lang.EN, Services.GOOGLE, 1);
             eq(c[3], l0.result(Lang.FA).text, c[0] + " → " + c[3] + ", not " + c[2]);

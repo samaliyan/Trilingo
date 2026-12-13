@@ -175,6 +175,16 @@ final class Polish {
     }
 
     /** The word kind of the group holding the main word; a Persian verb with no group is a verb. */
+    /**
+     * The word kind of a German or English translation: of the group that lists it, else of the first group when
+     * the translation itself is not listed (entmutigt, given as an adjective with mutlos, verzagt).
+     */
+    private static String givenKind(Lookup.Result r) {
+        String k = kindOf(r, false);
+        if (!k.isEmpty() || r.senses.isEmpty()) return k;
+        return MeaningSource.coarse(r.senses.get(0).pos);
+    }
+
     private static String kindOf(Lookup.Result r, boolean persian) {
         for (Lookup.Sense s : r.senses)
             for (String t : s.terms) if (persian ? same(t, r.text) : sameText(t, r.text)) return MeaningSource.coarse(s.pos);
@@ -1020,7 +1030,7 @@ final class Polish {
         boolean participle = (q.endsWith("ed") || q.endsWith("en") || q.endsWith("ing")) && !q.equals(EnglishVerbs.lemma(q));
         if (q.isEmpty() || q.contains(" ") || !participle && !q.endsWith("er")) return null;
         Lookup.Result fa = l.result(Lang.FA), de = other(l);
-        if (fa == null || de == null || !"adjective".equals(kindOf(de, false))) return null;
+        if (fa == null || de == null || !"adjective".equals(givenKind(de))) return null;
         if (!persianVerb(Text.clean(fa.text))) return null;
         String t = Text.clean(de.text);
         return t.isEmpty() || t.contains(" ") ? null : t;
@@ -1038,7 +1048,7 @@ final class Polish {
         Lookup.Result fa = l.result(Lang.FA), de = other(l);
         if (fa == null || de == null || !persianVerb(Text.clean(fa.text))) return null;
         String t = Text.clean(de.text);
-        if (t.isEmpty() || t.contains(" ") || !Character.isUpperCase(t.charAt(0)) || !"noun".equals(kindOf(de, false))) return null;
+        if (t.isEmpty() || t.contains(" ") || !Character.isUpperCase(t.charAt(0)) || !"noun".equals(givenKind(de))) return null;
         return t;
     }
 
