@@ -52,7 +52,7 @@ public final class NotebookActivity extends Activity {
         sort.setOnClickListener(v -> chooseSort());
         page.action(sort);
         ImageButton export = ui.iconButton(Icons.Kind.SHARE, ui.text, getString(R.string.export_anki));
-        export.setOnClickListener(v -> export());
+        export.setOnClickListener(v -> exportMenu());
         page.action(export);
 
         // search: stays while the list below is rebuilt
@@ -426,6 +426,49 @@ public final class NotebookActivity extends Activity {
     }
 
     // ------------------------------------------------------------------ export for Anki
+
+    /** Export: a file for Anki, or a page to print / save as PDF. */
+    private void exportMenu() {
+        if (nb.count(folder) == 0) {
+            Toast.makeText(this, R.string.saved_empty, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String[] items = {getString(R.string.export_anki), getString(R.string.print_list)};
+        new android.app.AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.export_choose)
+                .setItems(items, (d, i) -> {
+                    if (i == 0) export();
+                    else print();
+                })
+                .show();
+    }
+
+    /** Kept while the page is printed: the print system reads it after this method returns. */
+    private android.webkit.WebView printView;
+
+    /** The words as a table, given to the phone's print screen (which can also save it as a PDF). */
+    private void print() {
+        String title = getString(R.string.saved_words) + (folder == null || folder.isEmpty() ? "" : " · " + folder);
+        android.webkit.WebView w = new android.webkit.WebView(this);
+        w.getSettings().setJavaScriptEnabled(false);
+        w.setWebViewClient(new android.webkit.WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest r) {
+                return true;
+            }
+
+            @Override public void onPageFinished(android.webkit.WebView view, String url) {
+                android.print.PrintManager pm = (android.print.PrintManager) getSystemService(PRINT_SERVICE);
+                try {
+                    if (pm == null) throw new IllegalStateException("no print service");
+                    pm.print(title, view.createPrintDocumentAdapter(title), new android.print.PrintAttributes.Builder().build());
+                } catch (RuntimeException e) {
+                    Toast.makeText(NotebookActivity.this, R.string.print_failed, Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+        w.loadDataWithBaseURL(null, nb.printHtml(folder, title), "text/html", "UTF-8", null);
+        printView = w;
+    }
 
     @SuppressWarnings("deprecation")
     private void export() {

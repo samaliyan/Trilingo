@@ -192,6 +192,11 @@
     </plurals>
     <string name="speak_slow_hint">Tap again or hold for slow speech</string>
     <string name="false_friend">⚠ Watch out: false friend</string>
+    <string name="word_of_day">Word of the day · %1$s</string>
+    <string name="word_of_day_short">Word of the day: %1$s</string>
+    <string name="print_list">Print or save as PDF</string>
+    <string name="export_choose">Export</string>
+    <string name="print_failed">Could not print</string>
     <string name="synonyms">Synonyms</string>
     <string name="collocations">Often used with</string>
     <string name="word_origin">Word origin</string>

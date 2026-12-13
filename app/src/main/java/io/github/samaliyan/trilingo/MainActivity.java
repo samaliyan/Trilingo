@@ -1717,6 +1717,36 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     /** "Showing results for Schmetterling" — the typed word was misspelled and unknown. */
+    /** Today's word in the language being learned, of the learner's level; a tap looks it up. */
+    private View wordOfDayCard() {
+        Lang learning = store.learning();
+        Notebook nb = Store.notebook(this);
+        String w = WordOfDay.today(Lexicon.levels(learning), store.myLevel(learning), System.currentTimeMillis(), x -> nb.isSaved(learning, x)
+                || learning == Lang.DE && nb.isSaved(learning, Lexicon.germanCase(x)));
+        if (w == null) return null;
+        String word = learning == Lang.DE ? Lexicon.germanCase(w) : w;
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(ui.ripple(ui.langCard(learning, 18), 18));
+        card.setPadding(ui.dp(22), ui.dp(12), ui.dp(18), ui.dp(12));
+        TextView h = ui.line(12, ui.langColor(learning), Ui.MEDIUM);
+        h.setText(getString(R.string.word_of_day, store.myLevel(learning)).toUpperCase(java.util.Locale.ROOT));
+        h.setLetterSpacing(0.06f);
+        card.addView(h);
+        TextView t = ui.text(20, ui.text, Ui.MEDIUM);
+        t.setText(word);
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tp.topMargin = ui.dp(2);
+        card.addView(t, tp);
+        card.setContentDescription(getString(R.string.word_of_day, store.myLevel(learning)) + ": " + word);
+        card.setOnClickListener(v -> openWord(word, learning));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = ui.dp(10);
+        lp.topMargin = ui.dp(4);
+        card.setLayoutParams(lp);
+        return card;
+    }
+
     /** "Watch out": the word looks like one of another language but means something else (Gift: poison). */
     private View falseFriendRow(Lookup l) {
         FalseFriends ff = FalseFriends.get();
@@ -2228,6 +2258,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             return;
         }
         content.addView(toolsRow());
+        View daily = wordOfDayCard();
+        if (daily != null) content.addView(daily);
         List<Lookup> items = history.items();
         if (items.isEmpty() || !store.saveHistory()) {
             intro();

@@ -83,6 +83,17 @@ public final class LearnTest {
         ok(ff.note(new Lookup("sich blamieren", Lang.DE, none, "test", 0, "", ""), Lang.EN) != null, "sich blamieren");
         ok(ff.note(new Lookup("Haus", Lang.DE, none, "test", 0, "", ""), Lang.EN) == null, "Haus: no note");
         ok(ff.note(new Lookup("rat", Lang.EN, none, "test", 0, "", ""), Lang.EN) == null, "rat (English): no note (German Rat has one)");
+        // word of the day
+        java.util.List<String> ws = java.util.Arrays.asList("a", "b", "c", "d", "e", "f", "g");
+        eq(WordOfDay.pick(ws, 100, x -> false), WordOfDay.pick(ws, 100, x -> false), "word of the day: same all day");
+        java.util.Set<String> days = new java.util.HashSet<>();
+        for (long d = 0; d < 7; d++) days.add(WordOfDay.pick(ws, d, x -> false));
+        ok(days.size() >= 4, "word of the day: changes from day to day: " + days);
+        String first = WordOfDay.pick(ws, 5, x -> false);
+        String other = WordOfDay.pick(ws, 5, first::equals);
+        ok(other != null && !other.equals(first), "word of the day: a saved word is skipped");
+        ok(WordOfDay.pick(ws, 5, x -> true) == null, "word of the day: none when all are saved");
+        ok(WordOfDay.pick(new java.util.ArrayList<>(), 5, x -> false) == null, "word of the day: empty list");
     }
 
     public static void main(String[] args) throws IOException {

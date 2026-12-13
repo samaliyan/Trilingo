@@ -463,6 +463,26 @@ final class Notebook {
         return b.toString();
     }
 
+    /** The saved words as a page to print or save as PDF: word, its translations, language and folder. */
+    String printHtml(String folder, String title) {
+        StringBuilder b = new StringBuilder("<!doctype html><html><head><meta charset=\"utf-8\"><title>").append(esc(title))
+                .append("</title><style>body{font-family:sans-serif;margin:24px;color:#111}h1{font-size:20px}")
+                .append("table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:6px 8px;")
+                .append("text-align:start;vertical-align:top;font-size:13px}th{background:#eef2fb}.w{font-weight:600;font-size:15px}")
+                .append(".l{color:#666;white-space:nowrap}</style></head><body><h1>").append(esc(title)).append("</h1><table><tr>")
+                .append("<th>Word</th><th>Translation</th><th>Language</th><th>Folder</th></tr>");
+        for (Card c : saved(folder)) {
+            b.append("<tr><td dir=\"auto\" class=\"w\">").append(esc(c.word)).append("</td><td dir=\"auto\">")
+                    .append(esc(c.back).replace("\n", "<br>")).append("</td><td class=\"l\">").append(c.lang.label)
+                    .append("</td><td dir=\"auto\" class=\"l\">").append(esc(c.folder)).append("</td></tr>");
+        }
+        return b.append("</table></body></html>").toString();
+    }
+
+    private static String esc(String s) {
+        return s == null ? "" : s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
+    }
+
     private static String clean(String s) {
         return s.replace('\t', ' ').replace('\n', ' ').replace("\r", "");
     }
