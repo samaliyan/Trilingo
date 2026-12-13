@@ -149,6 +149,8 @@ final class LookupAudit {
         /** Why Google's requests for a text failed (by the text asked): a backup answer says why it was needed. */
         private final Map<String, List<String>> googleErrors = new HashMap<>();
         PrintStream log = System.err;
+        /** Each Google request and the start of its answer (google.log beside lookups.jsonl), to see why a word came out as it did. */
+        PrintStream googleLog;
 
         synchronized List<String> googleErrors(String text) {
             return new ArrayList<>(googleErrors.getOrDefault(text, new ArrayList<>()));
@@ -243,6 +245,11 @@ final class LookupAudit {
                         Services.parseGoogle(r.body, Lang.EN);
                     } catch (IOException | RuntimeException e) {
                         noteGoogle(url, "answer not read: " + e + " — " + (r.body.length() > 200 ? r.body.substring(0, 200) : r.body));
+                    }
+                    if (googleLog != null) synchronized (this) {
+                        Map<String, String> pm = params(url);
+                        googleLog.println(pm.get("sl") + ">" + pm.get("tl") + "\t" + pm.get("q") + "\t"
+                                + (r.body.length() > 1500 ? r.body.substring(0, 1500) : r.body).replace('\n', ' '));
                     }
                 }
                 return r.body;
@@ -1128,6 +1135,7 @@ final class LookupAudit {
         Web web = new Web(t);
         web.intervalMs = Long.parseLong(o.getOrDefault("interval-ms", "1000"));
         web.pauseMs = Long.parseLong(o.getOrDefault("pause-ms", "30000"));
+        web.googleLog = new PrintStream(Files.newOutputStream(out.resolve("google.log")), true, "UTF-8");
         LookupAudit audit = new LookupAudit(d, web);
         audit.meanings = !o.containsKey("no-meaning");
         audit.pictures = o.getOrDefault("pictures", "dry");
