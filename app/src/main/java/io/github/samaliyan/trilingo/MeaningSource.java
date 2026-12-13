@@ -400,8 +400,12 @@ final class MeaningSource {
             case EN: {
                 Meaning own = Meaning.parseDictionary(net.get(Meaning.dictionaryUrl(w)), w);
                 try {
-                    List<String> fam = Meaning.englishFamily(Meaning.wikitext(net.get(Meaning.wiktionaryUrl("en", w.replace(' ', '_')))), w, 600);
+                    String wt = Meaning.wikitext(net.get(Meaning.wiktionaryUrl("en", w.replace(' ', '_'))));
+                    List<String> fam = Meaning.englishFamily(wt, w, 600);
                     own.family.addAll(common(fam, enWords, 10));
+                    own.collocations.addAll(Meaning.englishCollocations(wt));
+                    own.origin = Meaning.englishOrigin(wt);
+                    Meaning.label(own, Meaning.englishLabels(wt));
                 } catch (IOException e) {
                     // the family is extra; the meanings are enough
                 }
@@ -425,6 +429,12 @@ final class MeaningSource {
         }
         if (other.audio.isEmpty()) other.audio.addAll(first.audio);
         if (other.ipa.isEmpty()) other.ipa = first.ipa;
+        if (other.audioUk.isEmpty() && other.audioUs.isEmpty()) {
+            other.audioUk = first.audioUk;
+            other.audioUs = first.audioUs;
+            other.ipaUk = first.ipaUk;
+            other.ipaUs = first.ipaUs;
+        }
         return other;
     }
 

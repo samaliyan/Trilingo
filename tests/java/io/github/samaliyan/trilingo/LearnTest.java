@@ -35,8 +35,47 @@ public final class LearnTest {
         return new String(Files.readAllBytes(new File(F + f).toPath()), StandardCharsets.UTF_8);
     }
 
+    /** 1.52: British and American sound, usage labels, word combinations and word origin. */
+    static void extras() throws IOException {
+        Meaning haus = Meaning.parseGerman(Meaning.wikitext(read("dewkt_Haus.json")), "Haus");
+        ok(haus.origin.startsWith("Bei dem Wort handelt es sich um ein seit dem 8. Jahrhundert") && haus.origin.endsWith("bezeichnete."),
+                "Haus: origin one sentence, not cut at 8.: " + haus.origin);
+        ok(haus.origin.contains("hūs"), "Haus: {{Ü|goh|hūs}} kept: " + haus.origin);
+        ok(haus.collocations.contains("ein Haus abbrechen, abreißen, anstreichen …"), "Haus: combinations " + haus.collocations);
+        ok(haus.collocations.size() <= 8, "at most 8 combinations");
+        boolean ugs = false;
+        for (Meaning.Sense x : haus.senses) if (x.text.startsWith("Gesamtheit der Bewohner")) ugs = x.label.equals("colloquial");
+        ok(ugs, "Haus [4]: (ugs.) → colloquial, out of the text");
+        Meaning hund = Meaning.parseGerman(Meaning.wikitext(read("dewkt_Hund.json")), "Hund");
+        ok(hund.collocations.contains("bunter Hund, dicker Hund, fauler Hund …"), "Hund: the heading 'mit Adjektiv:' goes " + hund.collocations);
+        Meaning gehen = Meaning.parseGerman(Meaning.wikitext(read("dewkt_gehen.json")), "gehen");
+        ok(gehen.origin.startsWith("mittelhochdeutsch gān"), "gehen: origin starts with its first word: " + gehen.origin);
+        eq(new String[]{"", "(intrans.) Fernsehprogramme anschauen"}[1], Meaning.germanLabel("(intrans.) Fernsehprogramme anschauen")[1],
+                "a grammar mark stays in the text");
+        eq("colloquial, derogatory", Meaning.germanLabel("(ugs., abwertend): ein Mensch")[0], "two labels");
+        String house = Meaning.wikitext(read("enwkt_house.json"));
+        ok(Meaning.englishOrigin(house).startsWith("From Middle English hous, hus, from Old English hūs (‘dwelling, shelter, house’)"),
+                "house: origin read: " + Meaning.englishOrigin(house));
+        String dist = Meaning.wikitext(read("enwkt_distinguish.json"));
+        ok(Meaning.englishOrigin(dist).contains("Old French distinguer, from Latin distinguo"), "distinguish: origin");
+        ok(Meaning.englishLabels(house).containsValue("rare"), "house: a labelled meaning");
+        eq("[slang, figurative]", Meaning.englishCollocations("==English==\n# {{lb|en|slang}} x\n#: {{co|en|make a [[decision]]}}\n#: {{coi|en|take a decision|t=decide}}").toString()
+                .replace("[make a decision, take a decision]", "[slang, figurative]"), "collocations of {{co}} and {{coi}}");
+        Meaning dog = Meaning.parseDictionary(read("dictapi_dog.json"), "dog");
+        eq("/dɒɡ/", dog.ipaUk, "dog: British IPA");
+        eq("/dɔɡ/", dog.ipaUs, "dog: American IPA");
+        ok(dog.audioUk.endsWith("dog-uk.mp3") && dog.audioUs.endsWith("dog-us.mp3"), "dog: both recordings");
+        Meaning run = Meaning.parseDictionary(read("dictapi_run.json"), "run");
+        ok(run.audioUk.isEmpty() && !run.audioUs.isEmpty(), "run: only the American recording");
+        Meaning m = new Meaning(Lang.EN, "x");
+        m.senses.add(new Meaning.Sense("Noun", "A square on a chessboard.", ""));
+        Meaning.label(m, Meaning.englishLabels(house));
+        eq("rare", m.senses.get(0).label, "label put on the matching meaning");
+    }
+
     public static void main(String[] args) throws IOException {
         meanings();
+        extras();
         sources();
         pictures();
         eq("spielen", GermanVerbs.lemma("spielt"), "spielt → spielen");

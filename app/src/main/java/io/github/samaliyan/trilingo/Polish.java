@@ -1097,6 +1097,52 @@ final class Polish {
         return n == 1;
     }
 
+    /**
+     * The German to ask for when a German noun has one Persian word and no word list (Gleis → "track" · آهنگ, a
+     * song's track; Lineal → "ruler" · حاکم, the king): the service went through the English word and took
+     * another of its meanings. The noun with its article (das Gleis) names the thing; else null. The answer goes
+     * to {@link #withPersianArticle}.
+     */
+    String articleQuery(Lookup l) {
+        if (l == null || l.source != Lang.DE || nouns == null) return null;
+        String q = Text.clean(l.query);
+        if (q.length() < 3 || q.contains(" ") || !Character.isUpperCase(q.charAt(0))) return null;
+        Nouns.Info n = nouns.exact(q);
+        if (n == null || n.pluralOnly || !n.noun.equals(q) || n.genders.size() != 1) return null;
+        Lookup.Result fa = l.result(Lang.FA), en = l.result(Lang.EN);
+        if (fa == null || en == null || !fa.senses.isEmpty()) return null;
+        String main = Text.clean(fa.text);
+        if (main.isEmpty() || !Text.hasPersian(main) || persianVerb(main)) return null;
+        // only when the English word stands for other German nouns too (track: Spur; ruler: Herrscher), so it has
+        // other meanings, and the Persian is none the dictionary gives that word (vinegar: Essig alone, not asked)
+        Dict.Entry e = enDict == null ? null : enDict.own(Text.clean(en.text).toLowerCase(Locale.ROOT), null);
+        List<Lookup.Sense> efa = e == null ? null : e.targets.get(Lang.FA), ede = e == null ? null : e.targets.get(Lang.DE);
+        if (ede == null || efa != null && listed(efa, main)) return null;
+        boolean others = false;
+        for (Lookup.Sense x : ede)
+            if (MeaningSource.coarse(x.pos).equals("noun")) for (String t : x.terms) others |= !same(t, q) && Character.isUpperCase(t.charAt(0));
+        if (!others) return null;
+        return Nouns.article(n.genders.get(0)) + " " + q;
+    }
+
+    /** The answer for {@link #articleQuery} in Persian first when it is another noun; the first answer after it. */
+    Lookup withPersianArticle(Lookup l, Lookup.Result answer) {
+        Lookup.Result fa = l.result(Lang.FA);
+        if (answer == null || fa == null) return l;
+        String w = Text.clean(answer.text);
+        if (w.isEmpty() || !Text.hasPersian(w) || plainVerb(w) || w.matches(".*[A-Za-z].*") || same(w, fa.text)) return l;
+        // the article said as a word ("این ریل"): without it
+        w = w.replaceFirst("^(این|آن|یک) ", "");
+        if (w.isEmpty() || same(w, fa.text)) return l;
+        List<String> terms = new ArrayList<>();
+        terms.add(w);
+        for (Lookup.Sense x : answer.senses)
+            if (MeaningSource.coarse(x.pos).equals("noun")) for (String t : x.terms) if (!same(t, w) && terms.size() < Services.MAX_TERMS) terms.add(Text.clean(t));
+        List<Lookup.Sense> senses = new ArrayList<>();
+        senses.add(new Lookup.Sense("noun", terms));
+        return with(l, fa, new Lookup.Result(fa.lang, w, senses));
+    }
+
     /** The lookup with the Persian noun of the answer for {@link #nounQuery} first, the verb shown before after it. */
     Lookup withPersianNoun(Lookup l, Lookup.Result answer) {
         Lookup.Result fa = l.result(Lang.FA);

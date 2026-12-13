@@ -252,13 +252,16 @@ final class Engine {
         String iq = p == null || nq != null || sq != null || lq != null ? null : p.idiomQuery(l);
         // an English participle shown in Persian as the verb (relieved → تخفیف دادن): the German adjective (erleichtert)
         String aq = p == null || nq != null || sq != null || lq != null || iq != null ? null : p.adjectiveQuery(l);
-        if (nq == null && sq == null && lq == null && iq == null && aq == null) return l;
+        // a German noun answered through another meaning of its English word (Gleis → track · آهنگ): with its article
+        String dq = p == null || nq != null || sq != null || lq != null || iq != null || aq != null ? null : p.articleQuery(l);
+        if (nq == null && sq == null && lq == null && iq == null && aq == null && dq == null) return l;
         try {
-            String ask = nq != null ? nq : sq != null ? sq : lq != null ? lq : iq != null ? iq : aq;
-            List<Services.Answer> a = all(end, wanted, gReq(ask, aq != null ? "de" : "en", Lang.FA, end));
+            String ask = nq != null ? nq : sq != null ? sq : lq != null ? lq : iq != null ? iq : aq != null ? aq : dq;
+            List<Services.Answer> a = all(end, wanted, gReq(ask, aq != null || dq != null ? "de" : "en", Lang.FA, end));
             Lookup.Result ans = a.get(0).result;
             return nq != null ? p.withPersianNoun(l, ans) : sq != null ? p.withPersianSingular(l, ans)
-                    : lq != null ? p.withPersianWord(l, ans) : iq != null ? p.withPersianIdiom(l, ans) : p.withPersianAdjective(l, ans);
+                    : lq != null ? p.withPersianWord(l, ans) : iq != null ? p.withPersianIdiom(l, ans)
+                    : aq != null ? p.withPersianAdjective(l, ans) : p.withPersianArticle(l, ans);
         } catch (Cancelled e) {
             throw e;
         } catch (IOException | RuntimeException e) {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.52 — 2026-12-13
+
+- **British and American pronunciation**: English words with both recordings have a UK and a US button, and both spellings of the sound (UK /dɒɡ/ · US /dɔɡ/).
+- **Often used with**: the word's typical combinations (ein Haus bauen, bissiger Hund; English where Wiktionary lists them), each one tap to look up.
+- **Usage labels**: a meaning that is colloquial, formal, old-fashioned, Austrian, slang… says so before it, in small letters.
+- **Word origin**: where the word comes from, in one sentence (house: from Middle English hous, from Old English hūs …).
+- **A German noun answered through another meaning of its English word** (Gleis → track · آهنگ, a song's track; Lineal → ruler · حاکم): asked again with its article (das Lineal → خط کش).
+
 ## 1.51 — 2026-12-13
 
 - **A verb the dictionary lacks, answered in Persian with an order**: the infinitive the service lists (hire → استخدام کردن, not استخدام کنید, "hire!").

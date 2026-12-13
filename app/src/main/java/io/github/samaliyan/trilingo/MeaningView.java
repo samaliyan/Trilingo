@@ -451,9 +451,11 @@ final class MeaningView {
             np.topMargin = ui.dp(4);
             card.addView(n, np);
         }
-        if (!m.ipa.isEmpty()) {
+        boolean accents = !m.ipaUk.isEmpty() && !m.ipaUs.isEmpty() && !m.ipaUk.equals(m.ipaUs);
+        if (!m.ipa.isEmpty() || accents) {
             TextView ipa = ui.text(15, ui.sub, Ui.REGULAR);
-            ipa.setText(m.ipa);
+            // British and American, when they differ: UK /dɒɡ/ · US /dɔɡ/
+            ipa.setText(accents ? "UK " + m.ipaUk + "  ·  US " + m.ipaUs : m.ipa);
             GrammarViews.direction(ipa, Lang.EN);
             card.addView(ipa, full());
         }
@@ -474,10 +476,25 @@ final class MeaningView {
         card.addView(senses, full());
         renderSenses(senses, Meaning.NOTE_ENGLISH.equals(m.note) ? Lang.EN : l.source, m, false);
 
+        chips(card, R.string.collocations, m.collocations, l.source);
         chips(card, R.string.synonyms, m.synonyms, l.source);
         chips(card, R.string.opposites, m.antonyms, l.source);
         if (!m.related.isEmpty()) related(card, m.related, l.source);
         else chips(card, R.string.word_family, m.family, l.source);
+        if (!m.origin.isEmpty()) {
+            TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+            h.setText(R.string.word_origin);
+            LinearLayout.LayoutParams hp = full();
+            hp.topMargin = ui.dp(14);
+            card.addView(h, hp);
+            TextView o = ui.text(14, ui.sub, Ui.REGULAR);
+            o.setText(m.origin);
+            o.setLineSpacing(0, 1.25f);
+            GrammarViews.direction(o, l.source == Lang.FA ? Lang.FA : Lang.EN);
+            LinearLayout.LayoutParams op = full();
+            op.topMargin = ui.dp(4);
+            card.addView(o, op);
+        }
 
         TextView src = ui.text(11, ui.sub, Ui.REGULAR);
         if (Meaning.NOTE_WIKIPEDIA.equals(m.note)) src.setText(R.string.meaning_source_wikipedia);
@@ -526,7 +543,18 @@ final class MeaningView {
                 TextView t = ui.text(16, ui.text, Ui.REGULAR);
                 // the number stays "1." in right-to-left Persian text too
                 String num = lang == Lang.FA ? (char) 0x2066 + (n + ".") + (char) 0x2069 + " " : n + ". ";
-                t.setText(num + (lang == Lang.FA ? Grammar.isolateLatin(s.text) : s.text));
+                if (s.label.isEmpty()) t.setText(num + (lang == Lang.FA ? Grammar.isolateLatin(s.text) : s.text));
+                else {
+                    // the usage label before the meaning, small and in the accent colour: [colloquial]
+                    SpannableStringBuilder b = new SpannableStringBuilder(num);
+                    int st = b.length();
+                    b.append(s.label);
+                    b.setSpan(new android.text.style.ForegroundColorSpan(ui.accent), st, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    b.setSpan(new android.text.style.RelativeSizeSpan(0.8f), st, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    b.setSpan(new android.text.style.StyleSpan(Typeface.ITALIC), st, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    b.append("  ").append(lang == Lang.FA ? Grammar.isolateLatin(s.text) : s.text);
+                    t.setText(b);
+                }
                 GrammarViews.direction(t, lang);
                 t.setLineSpacing(0, 1.25f);
                 LinearLayout.LayoutParams tp = full();
@@ -561,15 +589,29 @@ final class MeaningView {
         voice.clear();
         boolean real = !m.audio.isEmpty();
         boolean any = real || host.canSpeak(l.source);
-        LinearLayout listen = ui.actionTile(Icons.Kind.SPEAK, act.getString(R.string.listen));
-        listen.setContentDescription(act.getString(real ? R.string.listen_real : R.string.listen_tts, l.source.label));
-        listen.setOnClickListener(v -> {
-            if (real) voice.play(m.audio.get(0));
-            else host.speak(m.word, l.source);
-        });
-        listen.setEnabled(any);
-        listen.setAlpha(any ? 1f : 0.4f);
-        row.addView(listen, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        if (!m.audioUk.isEmpty() && !m.audioUs.isEmpty()) {
+            // British and American recordings, each its own button
+            LinearLayout uk = ui.actionTile(Icons.Kind.SPEAK, act.getString(R.string.listen_uk));
+            uk.setContentDescription(act.getString(R.string.listen_uk_desc));
+            uk.setOnClickListener(v -> voice.play(m.audioUk));
+            row.addView(uk, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            LinearLayout us = ui.actionTile(Icons.Kind.SPEAK, act.getString(R.string.listen_us));
+            us.setContentDescription(act.getString(R.string.listen_us_desc));
+            us.setOnClickListener(v -> voice.play(m.audioUs));
+            LinearLayout.LayoutParams up = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+            up.leftMargin = ui.dp(8);
+            row.addView(us, up);
+        } else {
+            LinearLayout listen = ui.actionTile(Icons.Kind.SPEAK, act.getString(R.string.listen));
+            listen.setContentDescription(act.getString(real ? R.string.listen_real : R.string.listen_tts, l.source.label));
+            listen.setOnClickListener(v -> {
+                if (real) voice.play(m.audio.get(0));
+                else host.speak(m.word, l.source);
+            });
+            listen.setEnabled(any);
+            listen.setAlpha(any ? 1f : 0.4f);
+            row.addView(listen, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        }
         LinearLayout rec = ui.actionTile(Icons.Kind.MIC, act.getString(R.string.record));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         lp.leftMargin = ui.dp(8);
@@ -645,7 +687,8 @@ final class MeaningView {
         card.addView(h, hp);
         SpannableStringBuilder b = new SpannableStringBuilder();
         for (String w : words) {
-            if (b.length() > 0) b.append(lang == Lang.FA ? "، " : ",  ");
+            // word combinations hold commas of their own: set apart by a dot
+            if (b.length() > 0) b.append(label == R.string.collocations ? "  ·  " : lang == Lang.FA ? "، " : ",  ");
             int start = b.length();
             b.append(w);
             b.setSpan(new ClickableSpan() {

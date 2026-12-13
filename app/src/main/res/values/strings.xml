@@ -191,6 +191,12 @@
         <item quantity="other">%d more meanings</item>
     </plurals>
     <string name="synonyms">Synonyms</string>
+    <string name="collocations">Often used with</string>
+    <string name="word_origin">Word origin</string>
+    <string name="listen_uk">UK</string>
+    <string name="listen_us">US</string>
+    <string name="listen_uk_desc">Listen: British pronunciation</string>
+    <string name="listen_us_desc">Listen: American pronunciation</string>
     <string name="opposites">Opposites</string>
     <string name="word_family">Word family</string>
     <string name="picture_of">Picture: %1$s. Tap to enlarge</string>

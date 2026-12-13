@@ -19,11 +19,18 @@ import java.util.regex.Pattern;
 final class Meaning {
     static final class Sense {
         final String pos, text, example;
+        /** How the meaning is used ("colloquial", "formal", "Austrian"…); "" for plain use. */
+        final String label;
 
         Sense(String pos, String text, String example) {
+            this(pos, text, example, "");
+        }
+
+        Sense(String pos, String text, String example, String label) {
             this.pos = pos;
             this.text = text;
             this.example = example == null ? "" : example;
+            this.label = label == null ? "" : label;
         }
     }
 
@@ -36,6 +43,12 @@ final class Meaning {
     /** Pronunciation: IPA text (may be empty) and sound file URLs (best first). */
     String ipa = "";
     final List<String> audio = new ArrayList<>();
+    /** English: the British and the American pronunciation, each with its recording ("" when there is none). */
+    String ipaUk = "", ipaUs = "", audioUk = "", audioUs = "";
+    /** Words this one is often used with ("make a decision", "ein Haus bauen"). */
+    final List<String> collocations = new ArrayList<>();
+    /** Where the word comes from, in one sentence ("" when unknown). */
+    String origin = "";
     /** Picture: a Wikimedia Commons file name (or a full URL), its caption, and where it was found. */
     String image = "", imageCaption = "", imageSource = "";
     /** A search for the picture failed (no answer): this meaning is not kept, so the next look tries again. */
@@ -148,6 +161,13 @@ final class Meaning {
                     String a = s((Map<String, Object>) po, "audio");
                     String t = s((Map<String, Object>) po, "text");
                     if (m.ipa.isEmpty() && !t.isEmpty()) m.ipa = t;
+                    if (a.contains("-uk.") && m.audioUk.isEmpty()) {
+                        m.audioUk = a;
+                        m.ipaUk = t;
+                    } else if (a.contains("-us.") && m.audioUs.isEmpty()) {
+                        m.audioUs = a;
+                        m.ipaUs = t;
+                    }
                     if (a.isEmpty() || m.audio.contains(a)) continue;
                     if (a.contains("-us.") || a.contains("-uk.")) m.audio.add(0, a);
                     else m.audio.add(a);
@@ -268,11 +288,250 @@ final class Meaning {
             for (int i = 1; i < a.length; i++) if (!a[i].contains("=") && !a[i].trim().isEmpty()) parts.add(a[i].trim());
             return parts.isEmpty() ? "" : "(" + String.join(", ", parts) + ")";
         }
-        if (name.equals("l") || name.equals("m") || name.equals("w") || name.equals("ت")) return a.length > 2 ? a[2] : a.length > 1 ? a[1] : "";
+        if (name.equals("l") || name.equals("m") || name.equals("w") || name.equals("ت") || name.equals("Ü"))
+            return a.length > 2 ? a[2] : a.length > 1 ? a[1] : "";
         // short labels such as {{ugs.}}, {{trans.}}, {{refl.|:}}
         if (name.endsWith(".") && name.length() <= 12 && !name.contains(" ")) return "(" + name + ")";
         if (name.equals("Pl.")) return "Plural:";
         return "";
+    }
+
+    /** Usage labels of German Wiktionary, in English. */
+    private static final Map<String, String> DE_LABELS = new LinkedHashMap<>();
+    static {
+        String[][] l = {{"ugs.", "colloquial"}, {"umgangssprachlich", "colloquial"}, {"salopp", "informal"}, {"derb", "vulgar"},
+                {"vulgär", "vulgar"}, {"gehoben", "formal"}, {"veraltet", "old-fashioned"}, {"veraltend", "dated"},
+                {"scherzhaft", "humorous"}, {"abwertend", "derogatory"}, {"pejorativ", "derogatory"}, {"österr.", "Austrian"},
+                {"österreichisch", "Austrian"}, {"schweiz.", "Swiss"}, {"schweizerisch", "Swiss"}, {"süddt.", "southern German"},
+                {"süddeutsch", "southern German"}, {"norddt.", "northern German"}, {"norddeutsch", "northern German"},
+                {"fachsprachlich", "technical"}, {"Jugendsprache", "youth slang"}, {"bildlich", "figurative"},
+                {"übertragen", "figurative"}, {"figurativ", "figurative"}, {"regional", "regional"}, {"selten", "rare"},
+                {"Amtssprache", "official"}, {"poetisch", "poetic"}, {"kindersprachlich", "children's language"},
+                {"Soldatensprache", "military slang"}, {"Gaunersprache", "slang"}, {"landschaftlich", "regional"}};
+        for (String[] x : l) DE_LABELS.put(x[0], x[1]);
+    }
+
+    /**
+     * The usage label at the start of a German meaning ("(ugs.): Ware …" → colloquial, "Ware …"); grammar marks
+     * such as (intrans.) stay in the text. Returns {label, text}.
+     */
+    static String[] germanLabel(String text) {
+        Matcher m = Pattern.compile("^\\(([^()]{1,60})\\):?\\s*").matcher(text);
+        if (!m.find()) return new String[]{"", text};
+        List<String> out = new ArrayList<>();
+        for (String part : m.group(1).split(",")) {
+            String en = DE_LABELS.get(part.trim());
+            if (en == null) return new String[]{"", text};          // a grammar mark or a field of knowledge: kept
+            if (!out.contains(en)) out.add(en);
+        }
+        String rest = text.substring(m.end()).trim();
+        return rest.isEmpty() ? new String[]{"", text} : new String[]{String.join(", ", out), rest};
+    }
+
+    /**
+     * Characteristic word combinations (":[1, 2] ein ''Haus'' bauen, kaufen; ein altes ''Haus''"): those with the
+     * word, short, at most 8; a long list of words for one place ends after three.
+     */
+    static List<String> germanCollocations(List<String> lines, String word) {
+        List<String> out = new ArrayList<>();
+        String w = word.toLowerCase(Locale.GERMAN);
+        for (String line : lines) {
+            String t = plain(line.replaceFirst("^:\\s*(\\[[0-9][^\\]]*\\])?", ""));
+            for (String part : t.split(";")) {
+                // "mit Adjektiv: bissiger Hund" — the heading of a group goes
+                String c = part.trim().replaceAll("[.:]$", "").replaceFirst("^(auch )?[^,;:]{1,25}:\\s*", "");
+                if (c.isEmpty() || !c.toLowerCase(Locale.GERMAN).contains(w.length() > 4 ? w.substring(0, w.length() - 1) : w)) continue;
+                String[] items = c.split(",");
+                if (items.length > 3) c = items[0].trim() + ", " + items[1].trim() + ", " + items[2].trim() + " …";
+                if (c.split(" ").length > 9 || c.length() > 80) continue;
+                if (!out.contains(c)) out.add(c);
+                if (out.size() >= 8) return out;
+            }
+        }
+        return out;
+    }
+
+    /** The first sentence of a text (not cut at "z. B." or "8. Jahrhundert"), at most about 260 letters. */
+    static String firstSentence(String t) {
+        String s = t.trim();
+        Matcher m = Pattern.compile("[.!?](\\s+)(?=[A-ZÄÖÜ„\"'(])").matcher(s);
+        while (m.find()) {
+            // the word before the full stop: a number (8. Jahrhundert) or an abbreviation (z. B., ca., bzw., Jh.)
+            String head = s.substring(0, m.start());
+            String tok = head.substring(head.lastIndexOf(' ') + 1).replace(".", "");
+            if (tok.matches("[0-9]+") || tok.length() <= 3 && !tok.isEmpty() && Character.isLowerCase(tok.charAt(0))
+                    || tok.matches("bzw|vgl|usw|etc|Jh|Jhd|lat|mhd|ahd|engl|franz|griech|germ")) continue;
+            s = s.substring(0, m.start() + 1);
+            break;
+        }
+        if (s.length() > 260) {
+            int cut = s.lastIndexOf(' ', 255);
+            s = s.substring(0, cut > 100 ? cut : 255) + " …";
+        }
+        return s;
+    }
+
+    // ------------------------------------------------------------------ English Wiktionary extras
+
+    private static final Map<String, String> LANGS = new LinkedHashMap<>();
+    static {
+        String[][] l = {{"enm", "Middle English"}, {"ang", "Old English"}, {"gem-pro", "Proto-Germanic"},
+                {"gmw-pro", "Proto-West Germanic"}, {"ine-pro", "Proto-Indo-European"}, {"fro", "Old French"},
+                {"frm", "Middle French"}, {"fr", "French"}, {"xno", "Anglo-Norman"}, {"la", "Latin"}, {"LL.", "Late Latin"},
+                {"ML.", "Medieval Latin"}, {"la-lat", "Late Latin"}, {"la-med", "Medieval Latin"}, {"la-new", "New Latin"},
+                {"grc", "Ancient Greek"}, {"el", "Greek"}, {"non", "Old Norse"}, {"dum", "Middle Dutch"}, {"nl", "Dutch"},
+                {"de", "German"}, {"goh", "Old High German"}, {"gmh", "Middle High German"}, {"osx", "Old Saxon"},
+                {"it", "Italian"}, {"es", "Spanish"}, {"pt", "Portuguese"}, {"ar", "Arabic"}, {"fa", "Persian"},
+                {"pal", "Middle Persian"}, {"peo", "Old Persian"}, {"sa", "Sanskrit"}, {"hi", "Hindi"}, {"tr", "Turkish"},
+                {"ota", "Ottoman Turkish"}, {"he", "Hebrew"}, {"ja", "Japanese"}, {"zh", "Chinese"}, {"ru", "Russian"},
+                {"en", "English"}, {"sco", "Scots"}, {"ga", "Irish"}, {"cy", "Welsh"}, {"da", "Danish"}, {"sv", "Swedish"},
+                {"no", "Norwegian"}, {"gml", "Middle Low German"}, {"nds", "Low German"}, {"yi", "Yiddish"}, {"ofs", "Old Frisian"}};
+        for (String[] x : l) LANGS.put(x[0], x[1]);
+    }
+
+    /** The English section of an English Wiktionary page, "" when there is none. */
+    static String englishSection(String wikitext) {
+        int en = wikitext.indexOf("==English==");
+        if (en < 0) return "";
+        int end = wikitext.indexOf("\n==", en + 11);
+        while (end >= 0 && wikitext.startsWith("\n===", end)) end = wikitext.indexOf("\n==", end + 3);
+        return end < 0 ? wikitext.substring(en) : wikitext.substring(en, end);
+    }
+
+    /** The first etymology of an English Wiktionary page in one sentence ("From Middle English hous, from Old English hūs …"). */
+    static String englishOrigin(String wikitext) {
+        String sec = englishSection(wikitext);
+        int i = sec.indexOf("===Etymology");
+        if (i < 0) return "";
+        int start = sec.indexOf('\n', i);
+        if (start < 0) return "";
+        int end = sec.indexOf("\n=", start + 1);
+        String body = end < 0 ? sec.substring(start) : sec.substring(start, end);
+        for (String para : body.split("\n")) {
+            String p = para.trim();
+            if (p.isEmpty() || p.startsWith("{{") && p.endsWith("}}") && !p.substring(2).contains("{{") || p.startsWith("*")) continue;
+            String t = etymologyText(p);
+            if (t.length() > 8) return firstSentence(t);
+        }
+        return "";
+    }
+
+    /** Etymology wikitext made readable: {{inh|en|enm|hous}} → "Middle English hous", {{m|ang|hūs|t=house}} → "hūs ('house')". */
+    static String etymologyText(String p) {
+        String t = REF.matcher(p).replaceAll("");
+        for (int guard = 0; guard < 6 && t.contains("{{"); guard++) {
+            Matcher m = TEMPLATE.matcher(t);
+            StringBuffer b = new StringBuffer();
+            while (m.find()) m.appendReplacement(b, Matcher.quoteReplacement(etymologyTemplate(m.group(1))));
+            m.appendTail(b);
+            if (b.toString().equals(t)) break;
+            t = b.toString();
+        }
+        t = plain(t);
+        return t.replaceAll("\\s+", " ").replaceAll(" ([,.;])", "$1").trim();
+    }
+
+    private static String etymologyTemplate(String inner) {
+        String[] a = inner.split("\\|");
+        String name = a[0].trim();
+        List<String> pos = new ArrayList<>();
+        String gloss = "";
+        for (int i = 1; i < a.length; i++) {
+            String x = a[i].trim();
+            if (x.startsWith("t=") || x.startsWith("gloss=")) gloss = x.substring(x.indexOf('=') + 1);
+            else if (!x.contains("=")) pos.add(x);
+        }
+        String g = gloss.isEmpty() ? "" : " (‘" + gloss + "’)";
+        switch (name) {
+            case "inh": case "inh+": case "der": case "der+": case "bor": case "bor+": case "lbor": case "slbor":
+            case "cal": case "calque": case "psm": case "learned borrowing": case "borrowed": case "derived": case "inherited": {
+                if (pos.size() < 2) return "";
+                String lang = LANGS.getOrDefault(pos.get(1), "");
+                String w = pos.size() > 2 ? pos.get(2) : "";
+                if (pos.size() > 4 && gloss.isEmpty()) g = " (‘" + pos.get(4) + "’)";
+                return (lang + " " + w).trim() + g;
+            }
+            case "m": case "l": case "cog": case "noncog": case "m+": case "mention": {
+                if (pos.size() < 2) return "";
+                String w = pos.get(1);
+                if (pos.size() > 3 && gloss.isEmpty()) g = " (‘" + pos.get(3) + "’)";
+                return (name.startsWith("cog") || name.startsWith("noncog") ? (LANGS.getOrDefault(pos.get(0), "") + " ").trim() + " " : "") + w + g;
+            }
+            case "af": case "affix": case "compound": case "com": case "prefix": case "pre": case "suffix": case "suf": case "confix": {
+                List<String> parts = new ArrayList<>();
+                for (int i = 1; i < pos.size(); i++) if (!pos.get(i).isEmpty()) parts.add(pos.get(i));
+                return String.join(" + ", parts);
+            }
+            case "unk": case "unknown": return "unknown origin";
+            case "onom": case "onomatopoeic": return "imitating a sound";
+            case "clipping": case "clip": return pos.size() > 1 ? "short for " + pos.get(1) : "";
+            case "blend": return pos.size() > 2 ? "a blend of " + String.join(" and ", pos.subList(1, pos.size())) : "";
+            case "doublet": return pos.size() > 1 ? "doublet of " + pos.get(1) : "";
+            default: return "";
+        }
+    }
+
+    /** Collocations of an English Wiktionary page ({{co|en|make a decision}}), at most 8. */
+    static List<String> englishCollocations(String wikitext) {
+        List<String> out = new ArrayList<>();
+        Matcher m = Pattern.compile("\\{\\{(?:co|coi|collocation)\\|en\\|((?:[^{}]|\\{\\{[^{}]*\\}\\})*)\\}\\}").matcher(englishSection(wikitext));
+        while (m.find() && out.size() < 8) {
+            String raw = m.group(1).split("\\|(?:t|tr|q|qq|lit|ref)=")[0];
+            String t = plain(raw.split("\\|")[0]);
+            if (!t.isEmpty() && t.split(" ").length <= 6 && !out.contains(t)) out.add(t);
+        }
+        return out;
+    }
+
+    /** English usage labels worth showing (not fields of knowledge such as chess or astrology). */
+    private static final Set<String> EN_LABELS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "informal", "colloquial", "slang", "formal", "dated", "archaic", "obsolete", "rare", "vulgar", "offensive",
+            "derogatory", "pejorative", "humorous", "literary", "poetic", "figurative", "figuratively", "British", "UK", "US",
+            "Australia", "Canada", "Scotland", "Ireland", "regional", "dialectal", "euphemistic", "childish", "Internet slang",
+            "chiefly British", "chiefly US", "Commonwealth", "endearing", "jocular", "nonstandard", "proscribed", "uncommon"));
+
+    /**
+     * Labels of the English meanings ("# {{lb|en|informal}} a person …"), by the meaning's first words as
+     * dictionaryapi.dev gives them (its meanings are English Wiktionary's, without the labels).
+     */
+    static Map<String, String> englishLabels(String wikitext) {
+        Map<String, String> out = new LinkedHashMap<>();
+        Matcher m = Pattern.compile("(?m)^# \\{\\{(?:lb|lbl|label)\\|en\\|([^}]*)\\}\\}\\s*(.+)$").matcher(englishSection(wikitext));
+        while (m.find()) {
+            List<String> labels = new ArrayList<>();
+            for (String x : m.group(1).split("\\|")) {
+                String l = x.trim();
+                if (l.equals("_") || l.equals("or") || l.equals("and") || l.contains("=")) continue;
+                if (l.equals("chiefly") || l.equals("now") || l.equals("especially")) continue;
+                if (l.equals("figuratively")) l = "figurative";
+                if (l.equals("UK")) l = "British";
+                if (EN_LABELS.contains(l) && !labels.contains(l)) labels.add(l);
+            }
+            if (labels.isEmpty()) continue;
+            String key = labelKey(plain(m.group(2)));
+            if (!key.isEmpty()) out.putIfAbsent(key, String.join(", ", labels));
+        }
+        return out;
+    }
+
+    /** The first words of a meaning, to match the same meaning in two sources. */
+    static String labelKey(String text) {
+        String t = text.toLowerCase(Locale.ROOT).replaceAll("[^a-z ]", " ").replaceAll("\\s+", " ").trim();
+        return t.length() > 28 ? t.substring(0, 28) : t;
+    }
+
+    /** The meanings with the labels of {@link #englishLabels} put on those that have one. */
+    static void label(Meaning m, Map<String, String> labels) {
+        if (labels.isEmpty()) return;
+        for (int i = 0; i < m.senses.size(); i++) {
+            Sense s = m.senses.get(i);
+            String k = labelKey(s.text), l = labels.get(k);
+            // the same meaning, cut shorter in one of the two (a meaning of 20 letters, the other's first 28)
+            if (l == null && k.length() >= 16)
+                for (Map.Entry<String, String> e : labels.entrySet())
+                    if (l == null && (e.getKey().startsWith(k) || k.startsWith(e.getKey()) && e.getKey().length() >= 16)) l = e.getValue();
+            if (l != null && s.label.isEmpty()) m.senses.set(i, new Sense(s.pos, s.text, s.example, l));
+        }
     }
 
     /** Lines of one "{{Name}}" block (":[1] …"), up to the next block. */
@@ -374,8 +633,11 @@ final class Meaning {
                 String text = plain(n.group(2));
                 if (text.isEmpty() || count >= 5) continue;
                 count++;
-                m.senses.add(new Sense(pos, text, examples.get(n.group(1))));
+                String[] lt = germanLabel(text);
+                m.senses.add(new Sense(pos, lt[1], examples.get(n.group(1)), lt[0]));
             }
+            if (m.collocations.isEmpty()) m.collocations.addAll(germanCollocations(block(sec, "Charakteristische Wortkombinationen"), word));
+            if (m.origin.isEmpty()) m.origin = firstSentence(plain(String.join(" ", block(sec, "Herkunft")).replaceFirst("^:\\s*(\\[[0-9][^\\]]*\\])?", "")));
             syn.addAll(linked(main(block(sec, "Synonyme")), 8));
             syn.addAll(linked(main(block(sec, "Sinnverwandte Wörter")), 8));
             ant.addAll(linked(main(block(sec, "Gegenwörter")), 6));

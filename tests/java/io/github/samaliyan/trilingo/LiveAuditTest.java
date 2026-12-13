@@ -666,6 +666,21 @@ public class LiveAuditTest {
         l = en("deny", ge("انکار کندن", dj("deny", "verb", "انکار کندن|انکار کردن|رد کردن")),
                 ge("leugnen", dj("deny", "verb", "leugnen|bestreiten")));
         eq("انکار کردن", l.result(Lang.FA).text, "deny → انکار کردن, not انکار کندن");
+        // eighth list: a German noun answered through another meaning of its English word (Lineal → ruler · حاکم):
+        // asked again with its article
+        f.answers.clear();
+        f.answers.put("sl=de&tl=en", g("ruler", dj("Lineal", "noun", "ruler")));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=das", g("خط کش", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Lineal", g("حاکم", null));
+        l = eng.translate("Lineal", Lang.DE, Services.GOOGLE, 1);
+        eq("خط کش", l.result(Lang.FA).text, "Lineal → خط کش, not حاکم");
+        // an English word of one German noun (vinegar: Essig): not asked again
+        f.answers.clear();
+        f.answers.put("sl=de&tl=en", g("vinegar", dj("Essig", "noun", "vinegar")));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=der", g("WRONG", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Essig", g("سرکه", null));
+        l = eng.translate("Essig", Lang.DE, Services.GOOGLE, 1);
+        eq("سرکه", l.result(Lang.FA).text, "Essig → سرکه, not asked again");
         f.answers.clear();
     }
 
