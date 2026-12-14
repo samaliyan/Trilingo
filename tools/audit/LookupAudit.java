@@ -176,6 +176,7 @@ final class LookupAudit {
             if (h.endsWith("wiktionary.org") || h.endsWith("wikipedia.org")) return "wikimedia";
             if (h.endsWith("dictionaryapi.dev")) return "dictionaryapi";
             if (h.endsWith("arasaac.org")) return "arasaac";
+            if (h.endsWith("pixabay.com")) return "pixabay";
             return h;
         }
 
@@ -268,8 +269,10 @@ final class LookupAudit {
 
         private static boolean pictureFile(String url) {
             String h = host(url);
+            // a stock photo search (pixabay.com/api/, api.unsplash.com) is an answer in JSON, not a picture file
+            boolean search = h.endsWith("pixabay.com") && url.contains("/api/") || h.equals("api.unsplash.com");
             return h.equals("static.arasaac.org") || h.equals("upload.wikimedia.org") || h.equals("commons.wikimedia.org")
-                    || h.endsWith("pixabay.com") || h.endsWith("unsplash.com");
+                    || !search && (h.endsWith("pixabay.com") || h.endsWith("unsplash.com"));
         }
 
         /** Waits for this service's next free slot (one per interval), and past a pause after a block. */
