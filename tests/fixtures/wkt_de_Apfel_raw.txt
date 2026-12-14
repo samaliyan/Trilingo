@@ -1,0 +1,458 @@
+{{Siehe auch|[[Äpfel]], [[apfel]], [[äpfel]]}}
+== Apfel ({{Sprache|Deutsch}}) ==
+=== {{Wortart|Substantiv|Deutsch}}, {{m}} ===
+
+{{Deutsch Substantiv Übersicht
+|Genus=m
+|Nominativ Singular=Apfel
+|Nominativ Plural=Äpfel
+|Genitiv Singular=Apfels
+|Genitiv Plural=Äpfel
+|Dativ Singular=Apfel
+|Dativ Plural=Äpfeln
+|Akkusativ Singular=Apfel
+|Akkusativ Plural=Äpfel
+|Bild=Fuji apple.jpg|mini|1|zwei ''Äpfel''
+}}
+
+{{Worttrennung}}
+:Ap·fel, {{Pl.}} Äp·fel
+
+{{Aussprache}}
+:{{IPA}} {{Lautschrift|ˈap͡fl̩}}
+:{{Hörbeispiele}} {{Audio|De-Apfel.ogg}}, {{Audio|De-Apfel2.ogg}}
+
+{{Bedeutungen}}
+:[1] rundliche [[Frucht]] des [[Apfelbaum]]s mit [[Schale]], [[Fruchtfleisch]] und [[Kerngehäuse]]
+:[2] {{K|Kurzform|umgangssprachlich}} [[Apfelbaum]]
+:[3] {{K|poetisch|verhüllend|Plural}} die [[weiblich]]en [[Brust|Brüste]]
+:[4] {{K|selten|ft=kurz für}} [[Pferdeapfel]]
+
+{{Herkunft}}
+:Apfel ist ein gemeingermanisches Wort und bezeichnete ursprünglich wohl den [[Holzapfel]]. Das deutsche Wort bildete sich über [[w:Mittelhochdeutsche Sprache|Mittelhochdeutsch]] ''[[apfel#apfel (Mittelhochdeutsch)|apfel]]'', von [[w:Althochdeutsche Sprache|Althochdeutsch]] ''[[apful#apful (Althochdeutsch)|apful]]'', von [[w:Urgermanische Sprache|Urgermanisch]] ''[[Wiktionary:Urgermanisch/apluz|*apluz]]'', von [[w:Urindogermanische Sprache|Urindogermanisch]] ''[[Wiktionary:Urindogermanisch/ab(e)l|*ab(e)l]].'' Enge Verwandtschaften bestehen auch zu den [[keltisch]]en ([[walisisch]]: ''afal'') und [[baltoslawisch]]en ([[russisch]]: ''{{Üt|ru|яблоко}}'' und [[litauisch]]: ''[[obuolys]]'') Wörtern. {{QS Herkunft|unbelegt}}
+
+{{Verkleinerungsformen}}
+:[1] [[Äpfelchen]], [[Äpfelein]], [[Äpflein]]
+
+{{Oberbegriffe}}
+:[1] [[Kernobst]], [[Obst]]; [[Frucht]]
+:[4] [[Kot]]
+
+{{Unterbegriffe}}
+:[1] [[Augustapfel]], [[Bohnapfel]], [[Bratapfel]], [[Dörrapfel]], [[Essapfel]], [[Fallapfel]], [[Glockenapfel]], [[Holzapfel]], [[Kienapfel]], [[Klarapfel]], [[Kochapfel]], [[Kulturapfel]], [[Lagerapfel]], [[Lederapfel]], [[Matapfel]], [[Mostapfel]], [[Musapfel]], [[Paradiesapfel]], [[Pausenapfel]], [[Pflückapfel]], [[Prinzenapfel]], [[Rosenapfel]], [[Rotapfel]], [[Schlotterapfel]], [[Sommerapfel]], [[Tafelapfel]], [[Taffetapfel]], [[Tannapfel]], [[Taubenapfel]], [[Transparentapfel]], [[Wildapfel]], [[Winterapfel]], [[Wirtschaftsapfel]], [[Zimtapfel]]
+:[1] [[Kalvill]], [[Pepping]], [[Rambur]], [[Renette]]
+:[1] ''übertragen:'' [[Adamsapfel]], [[Augapfel]], [[Bisamapfel]], [[Erdapfel]], [[Gallapfel]], [[Granatapfel]], [[Kienapfel]], [[Liebesapfel]], [[Pferdeapfel]], [[Reichsapfel]], [[Rossapfel]], [[Stechapfel]], [[Zankapfel]]
+
+{{Beispiele}}
+:[1] Der ''Apfel'' ist eine Obstart.
+:[1] „Danach ging es [das Mädchen] weiter und kam zu einem Baum, der hing voll ''Äpfel'' und rief ihm zu: ‚Ach, schüttel mich, schüttel mich, wir ''Äpfel'' sind alle miteinander reif.‘ “<ref>{{Literatur | Autor= | Titel=Die Kinder- und Hausmärchen der Brüder Grimm | Verlag=Der KinderbuchVerlag| Ort= |Jahr=2003 | ISBN=978-3358000175 |Seiten=98 |Kommentar=Frau Holle}}</ref>
+:[1] „Sie erhielten den Befehl, keine unreifen ''Äpfel'' aus dem Garten zu essen, weil davon eine ganze Armee krank werden könnte.“<ref>{{Literatur | Autor=Arno Surminski | Titel=Der lange Weg. Von der Memel zur Moskwa| TitelErg=Roman | Verlag=LangenMüller | Ort= Stuttgart | Jahr=2019 |ISBN=978-3-7844-3508-4 | Seiten=110.}}</ref>
+:[2] Im Garten habe ich mehrere ''Äpfel'' stehen.
+:[2] „Sie können Pfirsiche und Nektarinen auf dieselbe Weise wie ''Äpfel'' pflanzen.“<ref>{{Literatur | Autor=Geoff Stebbings | Titel=Obst und Gemüse aus dem eigenen Garten für Dummies | Auflage= | Verlag= | Ort= | Jahr=2015 | ISBN=3527686983 | Seiten=371 }}</ref>
+:[2] „In den bunten Laubwäldern, an denen sie vorüberfuhren, wuchsen wilde ''Äpfel'', Birnen und Kirschen, wie der junge Kutscher erklärte, der in der Nachbarschaft geboren war.“<ref>{{Literatur|Titel=Fremde Heimat Kurland|Autor=Helmuth Reske|Verlag=tredition|Ort=Hamburg|Datum=2018|ISBN=978-3-7439-2391-1}}</ref>
+:[2] „Besonders gut wachsen ''Äpfel'' in eher kühleren Regionen, in denen es auch im Sommer immer wieder regnet.“<ref>{{Literatur|Titel=Biogärtnern für Selbstversorger|Autor=Christel Rupp|Verlag=Gräfe und Unzer|Seiten=162|ISBN=978-3833834691}}</ref>
+:[3] Als sie dreizehn war, konnte man von ''Äpfeln'' sprechen.
+:[3] „Er streichelte die prallen ''Äpfel'', drückte sie und wünschte sich, wenigstens einmal seine Lippen auf die steifen Knospen senken zu können, die sich so unverschämt gut anfühlten.“<ref>{{Literatur | Autor=Shayla K. Fields | Titel=Aimées Hotel | Auflage= | Verlag=Frank de la Porte | Ort=Küps | Jahr=2011 | ISBN= | Seiten= }}</ref>
+:[3] „Man beginnt mit der Brustfesselung, die ihre beiden ''Äpfel'' fest einschnürt und nur die Hälfte ihrer Rundungen freiließ.“<ref>{{Literatur|Titel=Chloe - Metamorphosen der Begierde|Autor=Isabelle Castellana|Verlag=tredition|Datum=2018|ISBN=3746913527}}</ref>
+:[4] Grüne, weiche Pferdeäpfel stammen von Tieren, die sich von frischer, grüner Nahrung ernähren, während gelb-hellbraune ''Äpfel'' von Tieren stammen, die mit Stroh, Heu und Hafer gefüttert werden.<ref>{{Internetquelle|url=http://www.chemie.de/lexikon/Pferdeapfel.html|titel=Lexikon Chemie.de, Pferdeapfel|zugriff=2015-06-11}}</ref>
+:[4] Meine 7-jährige Stute frisst seit kurzem ihre eigenen ''Äpfel'' und die von anderen Pferden, die sie bekommen kann.<ref>{{Internetquelle|url=http://www.reiterrevue.de/forum/medizin/21311-pferd-frisst-pferde%C3%A4pfel.html|titel=Reiterrevue.de|zugriff=2015-06-11}}</ref>
+:[4] „Sobald das Pferd ein paar ''Äpfel'' fallen ließ, sprang eine aparte Deutsche herbei, die an der Empfangstheke auf einem Drehstuhl saß, und schaufelte den Mist in die Wanne.“<ref>{{Literatur | Autor=Cecily von Ziegesar | Titel=gossip girl | Auflage= | Verlag=cbt - C. Bertelsmann Taschenbuch | Ort= | Jahr=2005 | ISBN=978-3-641-04108-3 | Seiten= }}</ref>
+:[4] „Damals gab es ja noch viele Pferdefuhrwerke und die Pferde hinterließen ''Äpfel''.“<ref>{{Literatur | Autor=Rüdiger Bitter | Titel=Von Knallfröschen zur Retorte | Auflage= | Verlag=novum publishing | Ort= | Jahr=2011 | ISBN=978-3-99003-850-5 | Seiten=59 }}</ref>
+:[4] „Darauf kam auch der Mist der Pferde, die ihre ''Äpfel'' gelegentlich auf der Straße fallen ließen und vor allem der Schafsmist, der die Straße übersäte, wenn der Schäfer seine Herde auf die Wiesen trieb, die das Altersheim umgaben.“<ref>{{Literatur | Autor=Walter Flemme | Titel=Telefongespräch mit Häschen | Auflage= | Verlag=epubli | Ort= | Jahr=2012 | ISBN= | Seiten=80 | Online={{GBS|X0DG0Voojg8C|PA80}}}}.</ref>
+:[4] „Offenbar kennt er dieses Phänomen, denn mit einer geübten Armbewegung setzt er die Schaufel an und versenkt Lottes ''Äpfel'' im Rhein.“<ref>{{Literatur | Autor=Stefanie Schnitzler | Titel=Land & Lotte | Auflage= | Verlag=Deutscher Taschenbuch Verlag | Ort= | Jahr=2013 | ISBN=342341927X | Seiten=12 }}</ref>
+
+{{Redewendungen}}
+:[[in den sauren Apfel beißen|in den sauren ''Apfel'' beißen]] – einen Nachteil in Kauf nehmen, eine unangenehme Aufgabe erledigen
+:[[der Apfel fällt nicht weit vom Stamm|der ''Apfel'' fällt nicht weit vom Stamm]], verballhornt: der Apfel fällt nicht weit vom Birnbaum – der Apfel fällt nicht weit vom Pferd – jüngere Abkömmlinge ähneln der älteren Generation
+:[[für einen Apfel und ein Ei|für einen ''Apfel'' und ein Ei]] – sehr billig
+:[[Apfel im Schlafrock|''Apfel'' im Schlafrock]] – Nachspeise, Dessert
+:[[kein Apfel kann zur Erde fallen|kein ''Apfel'' kann zur Erde fallen]] – bildlich: die Menschen stehen so dicht beieinander, dass kein Apfel zwischen die Leiber passt und zu Boden fallen kann
+:[[Äpfel mit Birnen vergleichen|''Äpfel'' mit Birnen vergleichen]]
+:[[Äpfel und Birnen zusammenzählen|''Äpfel'' und Birnen zusammenzählen]] – zwei unvergleichbare Dinge gegeneinander aufrechnen, wenn es logisch und mathematisch unzulässig ist (zulässig ist etwa „2 Äpfel und 3 Birnen sind 5 Früchte“)
+
+{{Charakteristische Wortkombinationen}}
+:[1] in den ''Apfel'' [[beißen]], [[faul]]er ''Apfel'', [[braten|gebratener]] ''Apfel'', [[reiben|geriebener]] ''Apfel'', [[golden]] ''Apfel'', [[sauer|saurer]] ''Apfel'', ''Apfel'' [[essen]], ''Apfel'' [[schälen]], ''Apfel'' [[pflücken]], ''Apfel'' [[anbeißen]], ''Apfel'' [[entkernen]], ''Apfel'' [[auspressen]], ''Apfel'' [[halbieren]], ''Apfel'' [[fallen]], ''Apfel'' [[reifen]]
+
+{{Wortbildungen}}
+:''Adjektiv:'' [[apfelartig]], [[apfelförmig]], [[apfelgroß]], [[apfelgrün]], [[apfellos]]
+:''Substantive:'' [[Apfelallee]], [[Apfelanbau]], [[Apfelaroma]], [[Apfeläther]], [[Apfelauflauf]], [[Apfelbäckchen]], [[Apfelbaum]], [[Apfelbeere]], [[Apfelbein]], [[Apfelblüte]], [[Apfelbohrer]], [[Apfelbranntwein]], [[Apfelbrei]], [[Apfeldiät]], [[Apfelernte]], [[Apfelessig]], [[Apfelfahrt]], [[Apfelfalber]], [[Apfelfischen]], [[Apfelfrau]], [[Apfelfrucht]], [[Apfelfuchs]], [[Apfelgehäuse]], [[Apfelgelee]], [[Apfelgeruch]], [[Apfelgewächs]], [[Apfelglühwein]], [[Apfelgriebs]], [[Apfelhain]], [[Äpfelhexe]], [[Apfelkern]], [[Apfelkinn]], [[Apfelkiste]], [[Apfelkompott]], [[Apfelkorb]], [[Apfelkorn]], [[Apfelkraut]], [[Apfelkrebs]], [[Apfelkren]], [[Apfelkreuz]], [[Apfelkuchen]], [[Apfelkur]], [[Apfelmännchen]], [[Apfelmarkt]], [[Apfelmarmelade]], [[Apfelmeerrettich]], [[Apfelmost]], [[Apfelmotte]], [[Apfelmus]], [[Apfelpfannkuchen]], [[Apfelpflaume]], [[Apfelplantage]], [[Apfelplunder]], [[Apfelquitte]], [[Apfelranzen]], [[Apfelrest]], [[Apfelrose]], [[Apfelsaft]], [[Apfelsauger]], [[Apfelsäure]], [[Äpfelsäure]], [[Apfelschale]], [[Apfelschaumwein]], [[Apfelschimmel]], [[Apfelschnaps]], [[Apfelschnecke]], [[Apfelschnitte]], [[Apfelschnitz]], [[Apfelschorf]], [[Apfelschorle]], [[Apfelschuss]], [[Apfelsine]], [[Apfelsorte]], [[Apfelstecher]], [[Apfelsticher]], [[Apfelstrudel]], [[Apfelstück]], [[Apfeltarte]], [[Apfeltasche]], [[Apfeltauchen]], [[Apfeltee]], [[Apfeltorte]], [[Apfelwein]], [[Apfelwickler]]
+:''Verb:'' [[äpfeln]], [[veräpfeln]], [[veräppeln]]
+
+==== {{Übersetzungen}} ====
+{{Ü-Tabelle|1|G=rundliche Frucht des Apfelbaums mit Schale, Fruchtfleisch und Kerngehäuse|Ü-Liste=
+*{{af}}: {{Ü|af|appel}}
+*{{akz}}: {{Ü|akz|takkólchoba}}
+*{{sq}}: {{Ü|sq|mollë}} {{f}}
+*{{grc}}: {{Polytonisch|{{Üt|grc|μῆλον}}}} {{n}}
+*{{am}}: {{Üt|am|ቱፋ|tufa}} / {{Üt|am|ቱፋሕ|tufah}} / {{Üt|am|ትፋሕ|təffah}}, ''Italianismus:'' {{Üt|am|ፖም|pom}}
+*{{ar|DMG}}:
+**{{arz}}: ''Nomen unitatis:'' {{Üxx4|ar|تفاحة|v=تُفَّاحَة|d=tuffāḥa; ''mundartnah:'' tiffāḥa<ref name="DEA">Mundartnahe Umschrift nach {{Literatur | Autor=El-Said Badawi, Martin Hinds | Titel=A Dictionary of Egyptian Arabic | TitelErg=Arabic-English | Verlag=Librairie du Liban | Ort=Beirut | Jahr=1986 }}, Stichwort »{{Arab|تفاح}}« und »{{Arab|تفاحة}}«, Seite 130.</ref>|DMG=0}} {{f}} / ''[[Kollektivum]]:'' {{Üxx4|ar|تفاح|v=تُفَّاح|d=tuffāḥ; ''mundartnah:'' tiffāḥ<ref name="DEA"/>|DMG=0}} {{m}}
+**[[w:en:Levantine Arabic|Levantinisches Arabisch]]:
+***[[w:Palästinensisch-Arabisch|Palästinensisch-Arabisch]]: ''Nomen unitatis:'' {{Üxx4|ar|تفاحة|v=تُفَّاحَة|d=tuffāḥa|DMG=0}} {{f}} / ''[[Kollektivum]]:'' {{Üxx4|ar|تفاح|v=تُفَّاح|d=tuffāḥ|DMG=0}} {{m}}<ref name="Bauer">{{Lit-Bauer: Wörterbuch der arabischen Umgangssprache|A=2}}, Stichwort »Apfel«, Seite 22.</ref>
+***[[w:Libanesisch-Arabisch|Libanesisch-Arabisch]]: ''Nomen unitatis:'' {{Üxx4|ar|تفاحة|v=تُفَّاحَة|d=tuffāḥa|DMG=0}} {{f}} / ''[[Kollektivum]]:'' {{Üxx4|ar|تفاح|v=تُفَّاح|d=tuffāḥ|DMG=0}} {{m}}<ref name="Bauer"/>
+***[[w:Syrisch-Arabisch|Syrisch-Arabisch]]: ''Nomen unitatis:'' {{Üxx4|ar|تفاحة|v=تُفَّاحَة|d=tuffāḥa; ''mundartnah:'' təffāḥa<ref name="DSA">Mundartnahe Umschrift nach {{Literatur | Herausgeber=Karl Stowasser, Moukhtar Ani | Titel=A Dictionary of Syrian Arabic | TitelErg=English–Arabic | Verlag=Georgetown University Press | Ort=Washington, D.C. | Jahr=2004 (Georgetown classics in Arabic language and linguistics) | ISBN=1-58901-105-8 }}, Stichwort »apple«, Seite 10.</ref>|DMG=0}} {{f}} / ''[[Kollektivum]]:'' {{Üxx4|ar|تفاح|v=تُفَّاح|d=tuffāḥ; ''mundartnah:'' təffāḥ<ref name="DSA"/>|DMG=0}} {{m}}
+**[[w:Irakisch-Arabisch|Irakisch-Arabisch]]: ''Nomen unitatis:'' {{Üxx4|ar|تفاحة|v=تُفَّاحَة|d=tuffāḥa; ''mundartnah:'' tiffāḥa<ref name="DIA">Mundartnahe Umschrift nach {{Literatur | Autor=D.R. Woodhead, Wayne Beene (Hrsg.); under the technical direction of Karl Stowasser, with the assistance of Majid Damah, Faisal Al-Khalaf, Husain Mustafa, Darrel Smith, Ronald G. Wolfe | Titel=A Dictionary of Iraqi Arabic | TitelErg=Arabic–English | Verlag=Georgetown University Press | Ort=Washington, D.C. | Jahr=1967 | ISBN=0-87840-281-0 }}, Stichwort »t-f-{{Arab|ح}}, tiffaa{{Arab|ح}}, tiffaa{{Arab|ح}}a«, Seite 57.</ref><ref name="DIA2">Mundartnahe Umschrift nach {{Literatur | Herausgeber=Beverly E. Clarity, Karl Stowasser, Ronald G. Wolfe, D.R. Woodhead, Wayne Beene | Titel=A Dictionary of Iraqi Arabic | TitelErg=English–Arabic Arabic–English | Verlag=Georgetown University Press | Ort=Washington, D.C. | Jahr=2003 | ISBN=0-87840-136-9 }}, Stichwort »t-f-{{Arab|ح}}, tiffaa{{Arab|ح}}, tiffaa{{Arab|ح}}a«, Seite 57 (arabisch-englischer Teil).</ref>|DMG=0}} {{f}} / ''[[Kollektivum]]:'' {{Üxx4|ar|تفاح|v=تُفَّاح|d=tuffāḥ; ''mundartnah:'' tiffāḥ<ref name="DIA"/><ref name="DIA2"/>|DMG=0}} {{m}}
+**{{MHA}}: ''Nomen unitatis:'' {{Üxx4|ar|تفاحة|v=تُفَّاحَة|d=tuffāḥa|DMG=0}} {{f}} / ''[[Kollektivum]]:'' {{Üxx4|ar|تفاح|v=تُفَّاح|d=tuffāḥ|DMG=0}} {{m}}
+*{{an}}: {{Ü|an|mazana}}
+*{{hy}}: {{Üt|hy|խնձոր}}
+*{{az}}: {{Ü|az|alma}}
+*{{as}}: {{Üt|as|আপেল|apel}}
+*{{ast}}: {{Ü|ast|mazana}}
+*{{ban}}: {{Ü|ban|apel}}
+*{{ba}}: {{Üt|ba|алма|}}
+*{{eu}}: {{Ü|eu|sagar}}
+*{{bn}}: {{Üt|bn|আপেল|āpēla}}
+*{{bh}}: {{Üt|bh|सेव|}}
+*{{my}}: {{Üt|my|ပန်းသီး|pan:si:}}
+*{{bs}}: {{Ü|bs|jabuka}}
+*{{brh}}: {{Üt|brh|سوف|sūf}}
+*{{br}}: {{Ü|br|aval}}
+*{{bg}}: {{Üt|bg|ябълка}} {{f}}
+*{{rmq}}: {{Ü|rmq|poba}}
+*{{ceb}}: {{Ü|ceb|mansanas}}
+*{{chr}}: {{Üt|chr|ᏒᎦᏔ|svgata}}
+*{{ny}}: {{Ü|ny|apulo}}
+*{{zh}}:
+**{{zh-tw}}: {{Üt|zh|蘋果|píngguǒ}}
+**{{zh-cn}}: {{Üt|zh|苹果|píngguǒ}}
+*{{quz}}: {{Ü|quz|mansana}}
+*{{da}}: {{Ü|da|æble}} {{n}}
+*{{dz}}: {{Üt|dz|ཨེ་པཱལ|e pāl}}
+*{{en}}: {{Ü|en|apple}}
+*{{myv}}: {{Ü|myv|umaŕ}}
+*{{eo}}: {{Ü|eo|pomo}}
+*{{et}}: {{Ü|et|õun}}
+*{{fo}}: {{Ü|fo|epli}}
+*{{fi}}: {{Ü|fi|omena}}
+*{{fon}}: {{Ü|fon|yovóslɔ́}}
+*{{fr}}: {{Ü|fr|pomme}} {{f}}
+*{{fur}}: {{Ü|fur|miluč}} {{m}}
+*{{gl}}: {{Ü|gl|mazá}}
+*{{ka}}: {{Üt|ka|ვაშლი|vašli}}
+*{{gez}}: {{Üt|gez|ትፋሕ|təffaḥ}}
+*{{el|iU}}: {{Üt|el|μήλο|mílo}} {{n}}
+*{{kl}}: {{Ü|kl|iipili}}
+*{{gn}}: {{Ü|gn|guavirana’a}}
+*{{gu}}: {{Üt|gu|સફરજન|sapharjan}} {{n}}, {{Üt|gu|સેબ|sēb}}, {{Üt|gu|સેપ|sēp}}
+*{{ht}}: {{Ü|ht|pòm}}
+*{{ha}}: {{Ü|ha|tuffa}}
+*{{haw}}: {{Ü|haw|kii onohi}}
+*{{he|CHA}}: {{Üxx4|he|תפוח|v=תַּפּוּחַ|d=tapūaḥ|CHA=0}} {{m}}
+*{{hi}}: {{Üt|hi|सेब|sēba}} {{m}}
+*{{io}}: {{Ü|io|pomo}}
+*{{ig}}: {{Ü|ig|apụl}}
+*{{ilo}}: {{Ü|ilo|mansanas}}
+*{{id}}: {{Ü|id|apel}}
+*{{ia}}: {{Ü|ia|pomo}}
+*{{ga}}: {{Ü|ga|úll}}
+*{{izh}}: {{Ü|izh|ommeena}}
+*{{zu}}: {{Ü|zu|ihhabhula}} ''5/6'', {{Ü|zu|i-aphula}} ''5/6''
+*{{is}}: {{Ü|is|epli}}
+*{{it}}: {{Ü|it|mela}} {{f}}, {{Ü|it|pomo}} {{m}}
+**{{vec}}: {{Ü|vec|pomo}} {{m}}
+*{{sah}}: {{Üt|sah|яблоко}}
+*{{ja}}: {{Üt|ja|林檎|りんご, ringo}} / {{Üt|ja|苹果|りんご, ringo}}, {{Üt|ja|アップル|あっぷる, appuru}}
+*{{jv}}: {{Ü|jv|apel}}
+*{{yi|YIVO}}: {{Üxx4|yi|עפּל|d=epl|YIVO=0}} {{m}}
+*{{kn}}: {{Üt|kn|ಆಪಲ್|āpal}}, {{Üt|kn|ಸೇಬು|sēbu}}
+*{{krc}}: {{Üt|krc|алма|alma}}
+*{{kyh}}: {{Ü|kyh|ápus}}
+*{{kk}}: {{Üt|kk|алма}}
+*{{csb}}: {{Ü|csb|jabkò}} {{n}}
+*{{ks}}: {{Üt|ks|ژوٗنٛٹھ|ċūnṭh}} {{m}}
+*{{ca}}: {{Ü|ca|poma}} {{f}}
+*{{km}}: {{Üt|km|ប៉ុម|pom}}
+*{{ky}}: {{Üt|ky|алма}}
+*{{kv}}: {{Üt|kv|улмӧ}}
+*{{koi}}: {{Üt|koi|яблӧк|jablök}}
+*{{ko}}: {{Üt|ko|사과|sagwa}}
+*{{kw}}: {{Ü|kw|aval}} {{m}}
+*{{co}}: {{Ü|co|mela}}
+*{{crh}}: {{Üt|crh|алма}}
+*{{hr}}: {{Ü|hr|jabuka}} {{f}}
+*{{ku}}:
+**{{ckb}}: {{Üt|ckb|سێو|sêw}}
+**{{kmr}}: {{Ü|ku|sêv}}
+*{{lad}}: {{Ü|lad|pom}}
+*{{lkt}}: {{Ü|lkt|tȟaspáŋ}}
+*{{lo}}: {{Üt|lo|ໝາກປົ່ມ|māk pom}}
+*{{la}}: {{Ü|la|malum|mālum}} {{n}}
+*{{ltg}}: {{Ü|ltg|uobeļs}}
+*{{lv}}: {{Ü|lv|ābols}} {{m}}
+*{{li}}: {{Ü|li|appel}}
+*{{lt}}: {{Ü|lt|obuolys}} {{m}}
+*{{liv}}: {{Ü|liv|umār}}
+*{{lb}}: {{Ü|lb|Apel}} {{m}}
+*{{mg}}: {{Ü|mg|pôma}}
+*{{ms}}: {{Ü|ms|epal}}
+*{{ml}}: {{Üt|ml|ആപ്പിൾ|āppiḷ}}
+*{{dv}}: {{Üt|dv|އާފަލު|āfalu}}
+*{{mt}}: {{Ü|mt|tuffieha}}
+*{{mnc}}: {{Üt|mnc|ᡦᡳᠩᡤᡠ|pinggu}}
+*{{gv}}: {{Ü|gv|ooyl}}
+*{{mi}}: {{Ü|mi|äporo}}
+*{{mr}}: {{Üt|mr|सफरचंद|sapharcanda}}
+*{{mk}}: {{Üt|mk|јаболко}} {{f}}
+*{{mdf}}: {{Üt|mdf|ма/рь}}
+*{{mn}}: {{Üt|mn|алим}}
+*{{nah}}:
+**{{nhn}}: {{Ü|nhn|xocotl}}
+*{{ne}}: {{Üt|ne|स्याउ|syāu}}
+*{{nds}}: {{Ü|nds|Appel}} {{m}}
+*{{nl}}: {{Ü|nl|appel}} {{m}}
+*{{frr}}: {{Ü?|frr|Āpel}}
+*{{se}}: {{Ü|se|ēppel}}
+*{{no}}: {{Ü|no|eple}} {{n}}
+*{{nov}}: {{Ü|nov|pome}}
+*{{oc}}: {{Ü|oc|poma}} {{f}}
+*{{or}}: {{Üt|or|ସେଓ|seo}}
+*{{om}}: {{Ü|om|appilii}}
+*{{osa}}: {{Ü|osa|hką́ące}}
+*{{os}}: {{Üt|os|фӕткъуы}}
+*{{pa}}:
+**[[w:Gurmukhi-Schrift|Gurmukhī]] <small>([[w:ISO 15919|ISO 15919]])</small>: {{Üt|pa|ਸੇਬ|sēba}} {{m}}, {{Üt|pa|ਸੇ|sē}} {{m}}
+**[[w:Shahmukhi|Shahmukhī]] <small>([[Hilfe:DMG|DMG]])</small>: {{Üxx4|pnb|سیع|d=sēʿ|DMG=0}}
+*{{pap}}: {{Ü|pap|apel}}
+*{{ps|DMG}}: {{Üxx4|ps|مڼه|d=manrha|DMG=0}}<ref name="Malakzay">{{Literatur | Autor=Akram Malakzay; unter Mitwirkung von David Neil MacKenzie | Titel=Grosses Wörterbuch Deutsch–Paschto | Verlag=Helmut Buske Verlag | Ort=Hamburg | Jahr=2009 (Lexicographia orientalis ; Band 6, {{ISSN|0940-2985}}) | ISBN=978-3-87548-516-5 }}, Stichwort »Universität«, Seite 808.</ref><ref name="Arif">{{Literatur | Autor=Mohammed Arif | Titel=Dreisprachiges Wörterbuch | TitelErg=Deutsch – Dari (Persisch) – Paschtu | Verlag=Selbstverlag | Ort=Bonn | Jahr=[2010] | ISBN=978-3-00-031296-0 }}, Stichwort »Universität«, Seite 922.</ref>, {{Üxx4|ps|سيب|d=seb|DMG=0}} {{m}}<ref>{{Literatur | Autor=H. G. [Henry George] Raverty | Titel-P=A dictionary of the Puk’hto, Pus’hto, or language of the Afghans | TitelErg=with remarks on the originality of the language, and its affinity to other oriental tongues | Band=Second edition, with considerable additions | Ort=London | Verlag=Williams and Norgate | Jahr=1867 }}, Stichwort »{{Paschto|سيب}}«, Seite 633 (Zitiert nach [http://dsalsrv02.uchicago.edu/cgi-bin/philologic/getobject.pl?c.1:1:271.raverty Digital Dictionaries of South Asia]).</ref><ref name="Malakzay"/>, {{Üxx4|ps|سیو|d=sew|DMG=0}} {{m}}<ref>{{Literatur | Autor=H. G. [Henry George] Raverty | Titel-P=A dictionary of the Puk’hto, Pus’hto, or language of the Afghans | TitelErg=with remarks on the originality of the language, and its affinity to other oriental tongues | Band=Second edition, with considerable additions | Ort=London | Verlag=Williams and Norgate | Jahr=1867 }}, Stichwort »{{Paschto|سيب}}«, Seite 637 (Zitiert nach [http://dsalsrv02.uchicago.edu/cgi-bin/philologic/getobject.pl?c.1:1:313.raverty Digital Dictionaries of South Asia]).</ref><ref name="Malakzay"/>
+*{{fa}}:
+**Farsi, {{prs|DMG}}: {{Üxx4|fa|سيب|d=sīb|DMG=0}}
+*{{pdt}}: {{Ü|pdt|Aupel}}
+*{{pl}}: {{Ü|pl|jabłko}} {{n}}
+*{{pt}}: {{Ü|pt|maçã}}
+*{{rm}}: {{Ü|rm|mail}}
+*{{ro}}: {{Ü|ro|măr}} {{n}}
+*{{ru}}: {{Üt|ru|яблоко}} {{n}}
+*{{sm}}: {{Ü|sm|'apu}}
+*{{sa}}: {{Üt|sa|सेवम|sevama}}
+*{{sc}}: {{Ü|sc|mela}} {{f}}
+*{{cjs}}: {{Üt|cjs|алма|alma}}
+*{{gd}}: {{Ü|gd|ubhal}}
+*{{sv}}: {{Ü|sv|äpple}} {{n}}
+*{{sco}}: {{Ü|sco|aiple}}
+*{{sr}}: {{Üt|sr|јабука}} {{f}}
+*{{st}}: {{Ü|st|apole}}
+*{{sn}}: {{Ü|sn|apuro}}
+*{{sd}}: {{Üt|sd|صوف|sūfu}}
+*{{si}}: {{Üt|si|ඇපල්|æpal}}
+*{{scn}}: {{Ü|scn|pumu}} {{m}}
+*{{sk}}: {{Ü|sk|jablko}} {{n}}
+*{{sl}}: {{Ü|sl|jabolko}} {{n}}
+*{{so}}: {{Ü|so|tufaax}}
+*{{wen}}:
+**{{dsb}}: {{Ü|dsb|jabłuko}} {{n}}, {{Ü|dsb|jabłonko}} {{n}}
+**{{hsb}}: {{Ü|hsb|jabłuko}} {{n}}, {{Ü|hsb|jabłonko}} {{n}}
+*{{es}}: {{Ü|es|manzana}} {{f}}
+*{{sw}}: {{Ü|sw|tufaa}}
+*{{tg}}: {{Üt|tg|себ}}
+*{{tl}}: {{Ü|tl|mansana}}
+*{{ta}}: {{Üt|ta|ஆப்பிள்|āppiḷ}}
+*{{tt}}: {{Üt|tt|алма}}
+*{{te}}: {{Üt|te|ఆపిల్|āpil}}
+*{{th}}: {{Üt|th|แอปเปิล|àep bpern}}
+*{{bo}}: {{Üt|bo|ཀུ་ཤུ|ku shu}}
+*{{ti}}: {{Üt|ti|ቱፋሕ|tufaḥ}}
+*{{tli}}: {{Ü|tli|x'áax'}}
+*{{cs}}: {{Ü|cs|jablko}} {{n}}
+*{{ce}}: {{Üt|ce|ӏаж}}
+*{{cv}}: {{Üt|cv|улма}}
+*{{tr}}: {{Ü|tr|elma}}
+*{{tk}}: {{Ü|tk|alma}}
+*{{tyv}}: {{Üt|tyv|яблоко| }}
+*{{udm}}: {{Üt|udm|яблок}}
+*{{ug}}: {{Üxx4|ug|ئالما|d=ālmā|DMG=0}}
+*{{uk}}: {{Üt|uk|яблуко}} {{n}}
+*{{hu}}: {{Ü|hu|alma}}
+*{{ur}}: {{Üxx4|ur|سیب|d=seb|DMG=0}}
+*{{uum}}: {{Üt|uum|алма|alma}}
+*{{uz}}: {{Ü|uz|olma}}
+*{{vi}}: {{Ü|vi|táo}}
+*{{vo}}: {{Ü|vo|pod}}
+*{{cy}}: {{Ü|cy|afal}}
+*{{wa}}: {{Ü|wa|peme}} {{f}}, {{Ü|wa|pun}} {{m}}
+*{{war}}: {{Ü|war|mansanas}}
+*{{be}}: {{Üt|be|яблык}} {{m}}
+*{{vep}}: {{Ü|vep|jablok}}
+*{{fy}}: {{Ü|fy|appel}}
+*{{vot}}: {{Ü|vot|õuna}}
+*{{bcl}}: {{Ü|bcl|mansana}}
+|Dialekttabelle=
+*Mitteldeutsch:
+**Berlinisch: [?] Appel
+**Hessisch: Àbbel, Ebbel
+***Kasselänisch: [?] Abbel
+**Moselfränkisch:
+***Hunsrückisch: [?] Abbel
+**{{pfl}}: {{Lautschrift|ɑbl̩}}, ''Pl.'' {{Lautschrift|ɛbl̩}}
+**Thüringisch-Obersächsisch: [?] Abbel, Appel, Äbbel, Äppel
+*Oberdeutsch:
+**{{als}}:
+***Elsässisch: [?] Àpfel, Epfel
+***Schwäbisch:<ref>Hermann Fischer, Schwäbisches Wörterbuch, Tübingen 1904, Bd. I Sp. 291 und 293</ref> Ebfl {{IPA}} {{Lautschrift|ˈebfl̩}}, sg und pl gleich, dim Ebfele {{IPA}} {{Lautschrift|ˈebfɘle}} und {{IPA}} {{Lautschrift|ˈɛbfɘle}}
+**{{bar}}: [?] Abbfe, Ebbfe, Opfl
+}}
+
+{{Ü-Tabelle|2|G=Kurzform, umgangssprachlich: Apfelbaum|Ü-Liste=
+*{{ar|DMG}}:
+**[[w:Irakisch-Arabisch|Irakisch-Arabisch]]: ''Nomen unitatis:'' {{Üxx4|ar|تفاحة|v=تُفَّاحَة|d=tuffāḥa; ''mundartnah:'' tiffāḥa<ref name="DIA">Mundartnahe Umschrift nach {{Literatur | Autor=D.R. Woodhead, Wayne Beene (Hrsg.); under the technical direction of Karl Stowasser, with the assistance of Majid Damah, Faisal Al-Khalaf, Husain Mustafa, Darrel Smith, Ronald G. Wolfe | Titel=A Dictionary of Iraqi Arabic | TitelErg=Arabic–English | Verlag=Georgetown University Press | Ort=Washington, D.C. | Jahr=1967 | ISBN=0-87840-281-0 }}, Stichwort »t-f-{{Arab|ح}}, tiffaa{{Arab|ح}}, tiffaa{{Arab|ح}}a«, Seite 57.</ref><ref name="DIA2">Mundartnahe Umschrift nach {{Literatur | Herausgeber=Beverly E. Clarity, Karl Stowasser, Ronald G. Wolfe, D.R. Woodhead, Wayne Beene | Titel=A Dictionary of Iraqi Arabic | TitelErg=English–Arabic Arabic–English | Verlag=Georgetown University Press | Ort=Washington, D.C. | Jahr=2003 | ISBN=0-87840-136-9 }}, Stichwort »t-f-{{Arab|ح}}, tiffaa{{Arab|ح}}, tiffaa{{Arab|ح}}a«, Seite 57 (arabisch-englischer Teil).</ref>|DMG=0}} {{f}} / ''[[Kollektivum]]:'' {{Üxx4|ar|تفاح|v=تُفَّاح|d=tuffāḥ; ''mundartnah:'' tiffāḥ<ref name="DIA"/><ref name="DIA2"/>|DMG=0}} {{m}}
+*{{bg}}: {{Üt|bg|ябълка}} {{f}}
+*{{da}}: {{Ü|da|æble}} {{n}}, {{Ü|da|æbletræ}} {{n}}
+*{{en}}: {{Ü|en|apple}}, {{Ü|en|apple tree}}
+*{{eo}}: {{Ü|eo|pomujo}}
+*{{fr}}: {{Ü|fr|pommier}} {{m}}
+*{{el|iU}}: {{Üt|el|μηλιά|miliá}} {{f}}
+*{{he|CHA}}: {{Üxx4|he|תפוח|v=תַּפּוּחַ|d=tapūaḥ|CHA=0}} {{m}}
+*{{ia}}: {{Ü|ia|pomiero}}
+*{{it}}: {{Ü|it|melo}} {{m}}
+**{{vec}}: {{Ü|vec|pomer}} {{m}}
+*{{ja}}: {{Üt|ja|林檎|りんご, ringo}} / {{Üt|ja|苹果|りんご, ringo}}, {{Üt|ja|アップル|あっぷる, appuru}}
+*{{ca}}: {{Ü|ca|pomera}} {{f}}, {{Ü|ca|pomer}} {{m}}
+*{{ko}} <small>([[w:Revidierte Romanisierung|RR]])</small>: {{Üt|ko|사과나무|sagwanamu}}
+*{{hr}}: {{Ü|hr|jabuka}} {{f}}
+*{{la}}: {{Ü|la|malus|mālus}} {{f}}
+*{{lv}}: {{Ü|lv|ābele}} {{f}}
+*{{lt}}: {{Ü|lt|obelis}} {{f}}
+*{{mk}}: {{Üt|mk|јаболко}} {{f}}
+*{{no}}: {{Ü|no|eple}} {{n}}, {{Ü|no|epletre}} {{n}}
+*{{pl}}: {{Ü|pl|jabłoń}} {{f}}
+*{{pt}}: {{Ü|pt|macieira}}
+*{{ro}}: {{Ü|ro|măr}} {{m}}
+*{{ru}}: {{Üt|ru|яблоня}} {{f}}
+*{{sr}}: {{Üt|sr|јабука}} {{f}}
+*{{sk}}: {{Ü|sk|jabloň}} {{f}}
+*{{sl}}: {{Ü|sl|jablana}} {{f}}
+*{{wen}}:
+**{{dsb}}: {{Ü|dsb|jabłonko}} {{n}}
+**{{hsb}}: {{Ü|hsb|jabłonko}} {{n}}
+*{{es}}: {{Ü|es|manzano}} {{m}}
+*{{cs}}: {{Ü|cs|jabloň}} {{f}}
+*{{tr}}: {{Ü|tr|elma}}
+*{{uk}}: {{Üt|uk|яблуня}} {{f}}
+*{{hu}}: {{Ü|hu|almafa}}
+*{{vi}}: {{Ü|vi|cây táo}}
+|Dialekttabelle=
+*Mitteldeutsch:
+**Berlinisch: [?] Appel
+**Hessisch: Àbbel, Ebbel
+***Kasselänisch: [?] Abbel
+**Moselfränkisch:
+***Hunsrückisch: [?] Abbel
+**{{pfl}}: {{Lautschrift|ɑbl̩}}, ''Pl.'' {{Lautschrift|ɛbl̩}}
+**Thüringisch-Obersächsisch: [?] Abbel, Appel, Äbbel, Äppel
+*Oberdeutsch:
+**{{als}}:
+***Elsässisch: [?] Àpfel, Epfel
+***Schwäbisch:<ref>Hermann Fischer, Schwäbisches Wörterbuch, Tübingen 1904, Bd. I Sp. 291 und 293</ref> Ebfl {{IPA}} {{Lautschrift|ˈebfl̩}}, sg und pl gleich, dim Ebfele {{IPA}} {{Lautschrift|ˈebfɘle}} und {{IPA}} {{Lautschrift|ˈɛbfɘle}}
+**{{bar}}: [?] Abbfe, Ebbfe, Opfl
+}}
+
+{{Ü-Tabelle|3|G=poetisch, nur im Plural, verhüllend: die weiblichen Brüste|Ü-Liste=
+*{{en}}: {{Ü|en}}
+|Dialekttabelle=
+*Mitteldeutsch:
+**Berlinisch: [?] Appel
+**Hessisch: Àbbel, Ebbel
+***Kasselänisch: [?] Abbel
+**Moselfränkisch:
+***Hunsrückisch: [?] Abbel
+**{{pfl}}: {{Lautschrift|ɑbl̩}}, ''Pl.'' {{Lautschrift|ɛbl̩}}
+**Thüringisch-Obersächsisch: [?] Abbel, Appel, Äbbel, Äppel
+*Oberdeutsch:
+**{{als}}:
+***Elsässisch: [?] Àpfel, Epfel
+***Schwäbisch:<ref>Hermann Fischer, Schwäbisches Wörterbuch, Tübingen 1904, Bd. I Sp. 291 und 293</ref> Ebfl {{IPA}} {{Lautschrift|ˈebfl̩}}, sg und pl gleich, dim Ebfele {{IPA}} {{Lautschrift|ˈebfɘle}} und {{IPA}} {{Lautschrift|ˈɛbfɘle}}
+**{{bar}}: [?] Abbfe, Ebbfe, Opfl
+}}
+
+{{Ü-Tabelle|4|G=selten, kurz für: Pferdeapfel|Ü-Liste=
+*{{en}}: {{Ü|en}}
+|Dialekttabelle=
+*Mitteldeutsch:
+**Berlinisch: [?] Appel
+**Hessisch: Àbbel, Ebbel
+***Kasselänisch: [?] Abbel
+**Moselfränkisch:
+***Hunsrückisch: [?] Abbel
+**{{pfl}}: {{Lautschrift|ɑbl̩}}, ''Pl.'' {{Lautschrift|ɛbl̩}}
+**Thüringisch-Obersächsisch: [?] Abbel, Appel, Äbbel, Äppel
+*Oberdeutsch:
+**{{als}}:
+***Elsässisch: [?] Àpfel, Epfel
+***Schwäbisch:<ref>Hermann Fischer, Schwäbisches Wörterbuch, Tübingen 1904, Bd. I Sp. 291 und 293</ref> Ebfl {{IPA}} {{Lautschrift|ˈebfl̩}}, sg und pl gleich, dim Ebfele {{IPA}} {{Lautschrift|ˈebfɘle}} und {{IPA}} {{Lautschrift|ˈɛbfɘle}}
+**{{bar}}: [?] Abbfe, Ebbfe, Opfl
+}}
+
+{{überarbeiten|Alle Angaben sollten geprüft und belegt werden, [[Benutzer:Caligari|Caligari]] [[Benutzer_Diskussion:Caligari|<span style="font-family: 'Arial Unicode MS', sans-serif;"><span class="ipa" style="padding: 0 1px; text-decoration: none;"><sup>Ɔ</sup>ɐ<sup>ƀïи</sup>Ϡ<sub>Ⴕ</sub></span></span>]] 21:30, 27. Jul. 2015 (MESZ)|Deutsch}}
+
+{{Referenzen}}
+:[1, 2] {{Wikipedia|Äpfel}}
+:[1, 3] {{Ref-Grimm|apfel}}
+:[1, 2] {{Ref-DWDS}}
+:[*] {{Ref-UniLeipzig}}
+:[1] {{Ref-FreeDictionary}}
+:[1–3] {{Ref-Duden}}
+
+{{Quellen}}
+
+=== {{Wortart|Substantiv|Deutsch}}, {{mf}}, {{Wortart|Nachname|Deutsch}} ===
+
+{{Deutsch Nachname Übersicht
+|Bild 1=Verteilung Nachname Apfel DE.png|hochkant|1|Verteilung des Nachnamens ''Apfel'' in D
+|Bild 2=Verteilung Nachname Apfel AT.png|hochkant|1|Verteilung des Nachnamens ''Apfel'' in AT
+|Bild 3=Iris Apfel at MIFF.jpg|hochkant|1|Iris ''Apfel,'' Stilikone (1921–2024)
+}}
+
+{{Alternative Schreibweisen}}
+:[[Apfl]]
+
+{{Nebenformen}}
+:[[Appel]]
+
+{{Worttrennung}}
+:Ap·fel, {{Pl.1}} Ap·fels, {{Pl.2}} Ap·fel
+
+{{Aussprache}}
+:{{IPA}} {{Lautschrift|ˈap͡fl̩}}
+:{{Hörbeispiele}} {{Audio|De-Apfel.ogg}}, {{Audio|De-Apfel2.ogg}}
+
+{{Bedeutungen}}
+:[1] [[deutschsprachig]]er [[Nachname]], [[Familienname]]
+
+{{Abkürzungen}}
+:[1] [[A.]]
+
+{{Herkunft}}
+:[[Berufsübername]] für den Obsthändler oder [[Übername]] für Liebhaber dieser Frucht<ref>{{Lit-Duden: Familiennamen|A=2008}}, Seite 80.</ref>
+
+{{Namensvarianten}}
+:[1] [[Apfelbaum]], [[Apfelt]], [[Apfler]], [[Äpfler]]/[[Aepfler]], [[Äpflert]]/[[Aepflert]], [[Äppler]]/[[Aeppler]], [[Eppler]]
+
+{{Bekannte Namensträger}}
+:{{w|Holger Apfel}}, {{w|Iris Apfel}}, {{w|Rahel Apfel}}
+
+{{Beispiele}}
+:[1] Frau ''Apfel'' backt das beste Brot der Stadt.
+:[1] Herr ''Apfel'' isst zu Mittag.
+:[1] Die ''Apfels'' fliegen heute nach Fort Lauderdale.
+
+{{Charakteristische Wortkombinationen}}
+:''mit [[Anrede]]:'' [[Herr]]/[[Frau]] ''Apfel''; ''veraltet:'' [[Fräulein]] ''Apfel''
+:''mit [[Titel]]:'' [[Doktor]]/[[Professor]]/[[Privatdozent]]/[[Universitätsprofessor]] ''Apfel''; ''Apfel'' der [[Ältere]]/der [[Jüngere]]; ''Apfel'' [[junior]]/[[senior]]; [[Direktor]]/[[Hofrat]]/[[Meister]] ''Apfel''; [[Bruder]]/[[Pfarrer]]/[[Schwester]] ''Apfel''; [[Rabbi]] ''Apfel''
+
+==== {{Übersetzungen}} ====
+{{Ü-Tabelle|1|G=deutschsprachiger Nachname, Familienname|Ü-Liste=
+*{{en}}: {{Ü|en|}}
+}}
+
+{{Referenzen}}
+:[1] {{Wikipedia}}
+:[1] {{Ref-DFD|id=8053}}
+:[1] {{Ref-Nachname}}
+:[1] {{Ref-MetaGenealogy}}
+:[*] {{Ref-UniLeipzig}}
+:[1] [http://forebears.io/surnames/Apfel Apfel bei forebears.io]
+
+{{Quellen}}
+
+{{Navigationsleiste Anthroponyme}}
+
+{{Ähnlichkeiten 1|[[Abfall]], [[Aphel]]}}

@@ -197,6 +197,21 @@ public final class LearnTest {
         ok(Meaning.wikipediaImage("{\"type\":\"standard\",\"title\":\"Triangle\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/Triangle_illustration.svg/330px-Triangle_illustration.svg.png\"}}").contains("Triangle"), "Triangle: its drawing");
         ok(Meaning.wikipediaImage("{\"type\":\"standard\",\"title\":\"Map\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/World_map_1689.jpg\"}}").contains("map"), "Map: a map");
         eq("", Meaning.wikipediaImage("{\"type\":\"standard\",\"title\":\"Water\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/H2O_2D_labelled.svg/330px-H2O_2D_labelled.svg.png\"}}"), "Water: still no formula");
+        // a Wiktionary picture is of one numbered meaning: the word's own picture is of its first meaning; for
+        // an English word, of the meaning translated so (pages as German Wiktionary has them)
+        eq("[2]", Meaning.senseNumbers("2").toString(), "meaning 2");
+        eq("[1, 2, 3]", Meaning.senseNumbers("1–3").toString(), "meanings 1 to 3");
+        eq("[1, 3]", Meaning.senseNumbers("1, 3").toString(), "meanings 1 and 3");
+        ok(Meaning.senseNumbers("Stadtbus").isEmpty(), "no number: not said");
+        Meaning linie = Meaning.parseGerman(read("wkt_de_Linie_raw.txt"), "Linie");
+        eq("", linie.image, "Linie: the bus (meaning 2, a bus line) is not its picture");
+        eq(null, linie.pictureFor("line"), "line → Linie: no bus");
+        Meaning karte = Meaning.parseGerman(read("wkt_de_Karte_raw.txt"), "Karte");
+        eq(null, karte.pictureFor("map"), "map → Karte: not the playing cards of the meaning of many things");
+        ok(karte.englishBySense.get(1).contains("card"), "Karte: meaning 1 is card");
+        Meaning apfelRaw = Meaning.parseGerman(read("wkt_de_Apfel_raw.txt"), "Apfel");
+        ok(apfelRaw.image.contains("apple"), "Apfel: its picture stays (" + apfelRaw.image + ")");
+        ok(apfelRaw.pictureFor("apple") != null, "apple → Apfel: the apple");
         ok(Meaning.namedAfter("Dreiecke%20Arten.svg", "Dreieck") && Meaning.namedAfter("KreisMittelpunktRadius.svg", "Kreis")
                 && !Meaning.namedAfter("Watermelon.jpg", "Water"), "named after the word");
         // a word that names a drawing keeps any (Molecule → PTCDA_AFM.jpg, Symbol → a stop sign, Karte → a map)

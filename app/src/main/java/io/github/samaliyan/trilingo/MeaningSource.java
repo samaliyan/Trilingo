@@ -671,7 +671,17 @@ final class MeaningSource {
         }
         // then the picture of the German translation's Wiktionary page (its first meaning: for an English
         // word the Wikipedia article above is more often the meaning meant — Bank as a bank, not a bench)
-        if (m.image.isEmpty() && de != null && l.source != Lang.DE) take(m, germanPage(m, de, net), "");
+        if (m.image.isEmpty() && de != null && l.source != Lang.DE) {
+            // the picture of the German page's meaning translated as this word (influence → Einfluss: not the
+            // river mouth of its other meaning; sweetheart → Schatz: not a treasure), none when it has none
+            Meaning g = germanPage(m, de, net);
+            if (g != null && en != null && !g.pictures.isEmpty()) {
+                Meaning.Picture p = g.pictureFor(en);
+                g.image = p == null ? "" : p.file;
+                g.imageCaption = p == null ? "" : p.caption;
+            }
+            take(m, g, "");
+        }
         if (!m.image.isEmpty()) return;
         // an activity (Couchsurfen: …Surfen): the last part's picture shows another thing (a wave)
         if (split != null && isGermanInfinitive(split.parts.get(split.parts.size() - 1).base.toLowerCase(Locale.ROOT))) split = null;

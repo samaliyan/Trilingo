@@ -1,0 +1,222 @@
+{{Siehe auch|[[karte]], [[kartě]]}}
+== Karte ({{Sprache|Deutsch}}) ==
+=== {{Wortart|Substantiv|Deutsch}}, {{f}} ===
+
+{{Deutsch Substantiv Übersicht
+|Genus=f
+|Nominativ Singular=Karte
+|Nominativ Plural=Karten
+|Genitiv Singular=Karte
+|Genitiv Plural=Karten
+|Dativ Singular=Karte
+|Dativ Plural=Karten
+|Akkusativ Singular=Karte
+|Akkusativ Plural=Karten
+|Bild=Bild-VierOber.jpg|mini|2|''Karten'' zum Spielen
+}}
+
+{{Nicht mehr gültige Schreibweisen}}
+:[[Charte]]
+
+{{Worttrennung}}
+:Kar·te, {{Pl.}} Kar·ten
+
+{{Aussprache}}
+:{{IPA}} {{Lautschrift|ˈkaʁtə}}
+:{{Hörbeispiele}} {{Audio|De-Karte.ogg}}, {{Audio|De-at-Karte.ogg|spr=at}}
+:{{Reime}} {{Reim|aʁtə|Deutsch}}
+
+{{Bedeutungen}}
+:[1] ein handlicher, planer, steifer aber nicht starrer, meist rechteckiger Gegenstand aus Karton, Pappe, Papier, Kunststoff, allenfalls Holz oder Metall
+:[2] Kurzform für viele zusammengesetzte Substantive mit ''-karte'' im Sinne von <sup>[1]</sup> als zweitem Bestandteil, wie etwa [[Eintrittskarte]], [[Fahrkarte]], [[Landkarte]], [[Postkarte]], [[Speisekarte]], [[Spielkarte]], [[Visitenkarte]]
+:[3] {{K|Sport}} ''mit vorgestelltem Farbadjektiv:'' eine ''Karte'' im Sinne von [1], mit dem [[Schiedsrichter|Schieds-]] und [[Kampfrichter]] während eines Spiels den Spielern Strafen androhen ([[gelbe Karte]]), beziehungsweise deren Verhängung signalisieren ([[rote Karte]])
+:[4] {{K|Hardware}} [[Bauteil]] für einen [[Rechner]]
+
+{{Herkunft}}
+:von [[französisch]] ''{{Ü|fr|carte}}'' „steifes [[Blatt]]“ im 14. Jahrhundert entlehnt; aus [[lateinisch]] {{Ü|la|charta}} = „Blatt des ägyptischen Papyrus“, von gleichbedeutend [[griechisch]] ''{{Üt|grc|χάρτης|chartēs}},'' vermutlich ein [[arabisches]] Lehnwort<ref>{{Lit-Duden: Herkunftswörterbuch | A=4}}, Seite 393.</ref><ref>{{Lit-Kluge: Etymologisches Wörterbuch | A=24}} Seite 473.</ref>
+
+{{Synonyme}}
+:[4] [[Steckkarte]]
+
+{{Sinnverwandte Wörter}}
+:[2] [[Schein]]
+
+{{Verkleinerungsformen}}
+:[1] [[Kärtchen]]
+
+{{Oberbegriffe}}
+:[3] [[Tadel]], [[Warnung]], [[Zeichen]]
+:[4] [[Modul]]
+
+{{Unterbegriffe}}
+:[1] ''allgemein:'' [[Dauerkarte]], [[Doppelkarte]], [[Einzelkarte]], [[Ermäßigungskarte]], [[Erwachsenenkarte]], [[Faltkarte]], [[Farbkarte]], [[Folgekarte]], [[Geldkarte]], [[Handkarte]], [[Hauptkarte]], [[Nebenkarte]], [[Portolankarte]], [[Übergangskarte]]
+:[2] [[3D-Karte]], [[Abendkarte]], [[Abholkarte]], [[Admiralitätskarte]], [[Akkreditierungskarte]], [[Aktionskarte]], [[Angelkarte]], [[Anmeldekarte]], [[Anrechtskarte]], [[Ansichtskarte]], [[Antwortkarte]], [[Arbeitskarte]], [[Arschkarte]], [[Aufbaukarte]], [[Aufgabenkarte]], [[Aufladekarte]], [[Ausweiskarte]], [[Autogrammkarte]], [[Autokarte]], [[Bäderkarte]], [[Bahnkarte]], [[Bahnsteigkarte]], [[Bankkarte]], [[Bankomatkarte]], [[Beikarte]], [[Beileidskarte]], [[Benachrichtigungskarte]], [[Berechtigungskarte]], [[Bestellkarte]], [[Besucherkarte]], [[Besuchskarte]], [[Bettkarte]], [[Bezahlkarte]], [[Bezirkskarte]], [[Bildkarte]], [[Bingokarte]], [[Blankokarte]], [[Bodenrichtwertkarte]], [[Bonuskarte]], [[Bordkarte]], [[Bordingkarte]], [[Bridgekarte]], [[Briefkarte]], [[Brotkarte]], [[Buchlaufkarte]], [[Buchstabenkarte]], [[Bürgerkarte]], [[Buskarte]], [[Butterkarte]], [[Chipkarte]], [[Cocktailkarte]], [[Computerkarte]], [[Damenkarte]], [[Debitkarte]], [[Deckungskarte]], [[Dessertkarte]], [[Detailkarte]], [[Deutschlandkarte]], [[Dienstkarte]], [[Dreitageskarte]], [[Durchwandererkarte]], [[Dutzendkarte]], [[Ehrenkarte]], [[Einladungskarte]], [[Einlasskarte]], [[Eintrittskarte]], [[Eisenbahnkarte]], [[Eiskarte]], [[Erdkarte]], [[Ereigniskarte]], [[Ergänzungskarte]], [[Erlaubniskarte]], [[Erlebniskarte]], [[Europakarte]], [[Fahrkarte]], [[Fahrradkarte]], [[Familienkarte]], [[Feldpostkarte]], [[Ferienkarte]], [[Festivalkarte]], [[Firmenkarte]], [[Fischerkarte]], [[Fischkarte]], [[Flanierkarte]], [[Fleischkarte]], [[Flugkarte]], [[Flurkarte]], [[Fragekarte]], [[Freikarte]], [[Freizeitkarte]], [[Fußballkarte]], [[Fundstellenkarte]], [[Garantiekarte]], [[Gästekarte]], [[Gebietskarte]], [[Gebirgskarte]], [[Geburtstagskarte]], [[Geländekarte]], [[Gemarkungskarte]], [[Generalkarte]], [[Generalstabskarte]], [[Genkarte]], [[Geschäftskarte]], [[Gesundheitskarte]], [[Getränkekarte]], [[Gewässergütekarte]], [[Gewässerkarte]], [[Gewerbekarte]], [[Gewinnkarte]], [[Glückskarte]], [[Glückwunschkarte]], [[Goldkarte]], [[Gratiskarte]], [[Gratulationskarte]], [[Grenzkarte]], [[Grundkarte]], [[Gruppenkarte]], [[Grußkarte]], [[Guthabenkarte]], [[Gutscheinkarte]], [[Halbjahreskarte]], [[Handykarte]], [[Handwerkskarte]], [[Hausbrandkarte]], [[Himmelskarte]], [[Hollerith-Karte]], [[Identifikationskarte]], [[Identitätskarte]], [[Intelligenzkarte]], [[Isotopenkarte]], [[Jagdkarte]], [[Jahreskarte]], [[Jugendleiterkarte]], [[Kandidatenkarte]], [[Karteikarte]], [[Kartoffelkarte]], [[Katalogkarte]], [[Katasterkarte]], [[Kaufkarte]], [[Kennkarte]], [[Kerbkarte]], [[Kinderkarte]], [[Kinokarte]], [[Klappkarte]], [[Kleiderkarte]], [[Klimakarte]], [[Klubkarte]], [[Kohlenkarte]], [[Kombikarte]], [[Kondolenzkarte]], [[Kontokarte]], [[Kontrollkarte]], [[Konzertkarte]], [[Korrespondenzkarte]], [[Krankenkassenkarte]], [[Krankenversichertenkarte]], [[Krankenversicherungskarte]], [[Kreditkarte]], [[Kreiskarte]], [[Kundenkarte]], [[Kunstkarte]], [[Kurkarte]], [[Lagekarte]], [[Landkarte]], [[Laufkarte]], [[Lebensmittelkarte]], [[Legitimationskarte]], [[Leidkarte]], [[Leihkarte]], [[Leitkarte]], [[Lesekarte]], [[Leserkarte]], [[Liegenschaftskarte]], [[Liftkarte]], [[Lochkarte]], [[Lohnsteuerkarte]], [[Lösungskarte]], [[Luftbildkarte]], [[Luftfahrtkarte]], [[Luftpostkarte]], [[Magnetkarte]], [[Mehrfachkarte]], [[Mehrfahrtenkarte]], [[Meldekarte]], [[Menükarte]], [[Metro-Karte]], [[Milchkarte]], [[Mitgliedskarte]], [[Monatskarte]], [[Mondkarte]], [[Musterkarte]], [[Nachkarte]], [[Nahrungsmittelkarte]], [[Namenskarte]], [[Navigationskarte]], [[Netzkarte]], [[Neujahrskarte]], [[Notrufkarte]], [[Nuklidkarte]], [[Nutzungskarte]], [[Opernkarte]], [[Orientierungskarte]], [[Originalkarte]], [[Paketkarte]], [[Panoramakarte]], [[Pappkarte]], [[Parkkarte]], [[Parzellarkarte]], [[Patientenkarte]], [[Paybackkarte]], [[Plastikkarte]], [[Platzkarte]], [[Postkarte]], [[Preissägekarte]], [[Premierenkarte]], [[Prepaidkarte]], [[Pressekarte]], [[Protestkarte]], [[Punktekarte]], [[Rabattkarte]], [[Radkarte]], [[Radtourenkarte]], [[Radwanderkarte]], [[Radwegekarte]], [[Rationierungskarte]], [[Raucherkarte]], [[Regenkarte]], [[Regionalkarte]], [[Registerkarte]], [[Registrierungskarte]], [[Reisegewerbekarte]], [[Reisekarte]], [[Reliefkarte]], [[Restkarte]], [[Retourkarte]], [[Rezeptkarte]], [[Rohrpostkarte]], [[Rommékarte]], [[Routenkarte]], [[Rubbelkarte]], [[Rückantwortkarte]], [[Saisonkarte]], [[Sammelkarte]], [[SAT-Karte]], [[S-Bahn-Karte]], [[Schatzkarte]], [[Scheckkarte]], [[Schiffskarte]], [[Schlafwagenkarte]], [[Schlüsselkarte]], [[Schülerkarte]], [[Schulkarte]], [[Schweizerkarte]], [[Schwerarbeiterkarte]], [[Scorekarte]], [[Sechserkarte]], [[Seekarte]], [[Segelkarte]], [[Seniorenkarte]], [[Servicekarte]], [[Sicherheitskarte]], [[Sichtkarte]], [[Signaturkarte]], [[Sitzplatzkarte]], [[Skatkarte]], [[Sonderkarte]], [[Sozialkarte]], [[Sozialversicherungskarte]], [[Speicherkarte]], [[Speisekarte]], [[Spezialkarte]], [[Spielkarte]], [[Sprachkarte]], [[Stadtkarte]], [[Standardkarte]], [[Startkarte]], [[Stechkarte]], [[Stehplatzkarte]], [[Stempelkarte]], [[Sternenkarte]], [[Sternkarte]], [[Steuerkarte]], [[Stimmkarte]], [[Straßenbahnkarte]], [[Straßenkarte]], [[Streckenkarte]], [[Streifenkarte]], [[Tageskarte]], [[Tankkarte]], [[Tanzkarte]], [[Tarockkarte]], [[Tarotkarte]], [[Teigkarte]], [[Teilkarte]], [[Teilnahmekarte]], [[Teilnehmerkarte]], [[Teilstreckenkarte]], [[Telefonkarte]], [[Theaterkarte]], [[Tischkarte]], [[Tourenkarte]], [[Touristenkarte]], [[Trauerkarte]], [[Treuekarte]], [[Tribünenkarte]], [[Trumpfkarte]], [[U-Bahn-Karte]], [[Übersichtskarte]], [[Umrisskarte]], [[Umsteigekarte]], [[Umweltkarte]], [[Umweltschutzkarte]], [[Urlaubskarte]], [[Vegetationskarte]], [[Verbundkarte]], [[Verkehrskarte]], [[Verlobungskarte]], [[Versichertenkarte]], [[Versicherungsbestätigungskarte]], [[Versicherungskarte]], [[Verzehrkarte]], [[Vesperkarte]], [[VIP-Karte]], [[Visakarte]], [[Visitenkarte]], [[Vorteilskarte]], [[Vorverkaufskarte]], [[Vorzugskarte]], [[Waffenbesitzkarte]], [[Wahlbenachrichtigungskarte]], [[Wahlberechtigungskarte]], [[Wählerkarte]], [[Wahlkarte]], [[Wanderkarte]], [[Wandkarte]], [[Wäschekarte]], [[Wasserwanderkarte]], [[Wegekarte]], [[Weihnachtskarte]], [[Weinkarte]], [[Weltkarte]], [[Wertkarte]], [[Wetterkarte]], [[Wettkarte]], [[Whistkarte]], [[Wiegekarte]], [[Wirtschaftskarte]], [[WM-Karte]], [[Wochenendkarte]], [[Wochenkarte]], [[Wortkarte]], [[Zahlenkarte]], [[Zahlkarte]], [[Zählkarte]], [[Zahlungskarte]], [[Zehnerkarte]], [[Zeitkarte]], [[Zulassungskarte]], [[Zusatzkarte]], [[Zuschlagkarte]], [[Zutrittsberechtigungskarte]], [[Zweitkarte]], [[Zwölferkarte]]
+:[3] [[Ampelkarte]], [[Gelbe Karte]], [[Gelb-Rote Karte]], [[Grüne Karte]], [[Rote Karte]]
+:[4] [[Grafikkarte]], [[Netzwerkkarte]], [[SD-Karte]], [[SIM-Karte]], [[Soundkarte]], [[Videokarte]]
+
+{{Beispiele}}
+:[1] Leg eine ''Karte'' ins Buch hinein, wo du aufhörst zu lesen.
+:[2] Und schreib mir mal eine ''Karte!''
+:[2] Du musst am Automaten eine ''Karte'' ziehen.
+:[2] Ich hab' leider meine ''Karte'' nicht dabei.
+:[2] Herr Ober, bitte die ''Karte!''
+:[2] Nach der ''Karte'' dürfte es nicht mehr weit sein.
+:[2] „Der Kellner brachte uns die ''Karte'', und wir sahen, dass es in diesem Lokal nur Altberliner Küche zu essen gab.“<ref>{{Literatur | Autor= Hanns-Josef Ortheil | Titel= Die Berlinreise | TitelErg= Roman eines Nachgeborenen | Verlag= Luchterhand | Ort= München | Jahr= 2014 | Seiten = 174 ISBN=978-3-630-87430-2}}</ref>
+:[2] „Am nächsten Morgen zeigte Papa mir beim Frühstück die ''Karte'' von der Mosel, in die er manchmal hinein schaut.“<ref>{{Literatur | Autor= Hanns-Josef Ortheil | Titel= Die Moselreise | TitelErg= Roman eines Kindes| Auflage= 1. | Verlag= btb Verlag | Ort= München | Jahr= 2012 | Seiten= 123 | ISBN= 978-3-442-74417-6}} Entstanden 1963.</ref>
+:[2] „Die ''Karte'' wurde um 1905 im Fotolichtdruckverfahren erstellt.“<ref>{{Literatur| Autor=Helmut Trümper|Titel= Grüße aus Duderstadt |TitelErg= 130 Ansichtskarten von anno dazumal|Auflage= |Verlag= Mecke |Ort = Duderstadt |Jahr= 1984| Seiten= 76. |ISBN= 3-923-453-01-9}}</ref>
+:[2] „Wer auf der Straße liegt, empfängt kaum Nachrichten oder vermag sie nicht zu deuten, weil es an Ortskenntnissen und ''Karten'' fehlt.“<ref>{{Literatur | Autor=Christian Graf von Krockow | Titel=Die Stunde der Frauen |TitelErg=Bericht aus Pommern 1944 bis 1947. Nach einer Erzählung von Libussa Fritz-Krockow | Auflage= 11.|Verlag=Deutsche Verlags-Anstalt | Ort=Stuttgart/München | Jahr=2000 | ISBN=3-421-06396-6}}, Seite 50. Erstauflage 1988.</ref>
+:[3] Der Schiedsrichter zeigte Meyer erst die gelbe ''Karte,'' weil er nochmals faulte, bekam er dann die rote ''Karte.''
+:[4] Gestern ist eine meiner ''Karten'' durchgebrannt!
+
+{{Redewendungen}}
+:[[alles auf eine Karte setzen|alles auf eine ''Karte'' setzen]]
+:[[auf die falsche Karte setzen|auf die falsche ''Karte'' setzen]]
+:[[auf die richtige Karte setzen|auf die richtige ''Karte'' setzen]]
+:[[gute Karten haben|gute ''Karten'' haben]]
+:[[mit offenen Karten spielen|mit offenen ''Karten'' spielen]]
+:[[mit verdeckten Karten spielen|mit verdeckten ''Karten'' spielen]]
+:[[schlechte Karten haben|schlechte ''Karten'' haben]]
+:[[weißer Fleck auf der Karte|weißer Fleck auf der ''Karte'']]
+:''Mit'' Karten '' im Sinne von ''[[Spielkarten]]:
+:[2] [[aus den Karten lesen|aus den ''Karten'' lesen]]
+:[2] [[die Karten auf den Tisch legen|die ''Karten'' auf den Tisch legen]]
+:[2] [[die Karten aufdecken|die ''Karten'' aufdecken]] / [[seine Karten aufdecken|seine ''Karten'' aufdecken]] = die eigenen Absichten zeigen
+:[2] [[die Karten legen|die ''Karten'' legen]]
+:[2] [[die letzte Karte ausspielen|die letzte ''Karte'' ausspielen]]
+:[2] [[eine Karte, die sticht|eine ''Karte,'' die sticht]] = etwas, das zum Sieg verhilft
+:[2] [[jemandem in die Karten spielen|jemandem in die ''Karten'' spielen]]
+:[2] [[noch eine Karte im Ärmel haben|noch eine ''Karte'' im Ärmel haben]] = andere noch überraschen, noch besiegen können
+:[2] [[seine Karten offenlegen|seine ''Karten'' offenlegen]]
+:[2] [[sich nicht in die Karten gucken lassen|sich nicht in die ''Karten'' gucken lassen]] / [[sich nicht in die Karten schauen lassen|sich nicht in die ''Karten'' schauen lassen]]
+:[2] [[sichere Karte|sichere ''Karte'']]
+
+{{Charakteristische Wortkombinationen}}
+:[1–3] eine ''Karte'' [[einstecken]], [[herausziehen]]
+:[1, 2] eine ''Karte'' [[einreißen]], [[knicken]], [[zerreißen]]
+:[2] (''Spielkarte'') Karten [[aufnehmen]], [[kloppen]], [[spielen]], [[zurückhalten]]
+:[2] (''Spielkarte'') seine ''Karten'' [[aufnehmen]], [[spielen]], [[zurückhalten]]
+:[2] (''Landkarte'') eine ''Karte'' [[auffalten]], [[einstecken]], [[herausziehen]], [[konsultieren]], [[umfalten]], [[zusammenfalten]]
+:[2] (''Landkarte'') eine ''Karte'' [[benutzen]], [[zeichnen]]
+:[2] (''Landkarte'') einer ''Karte'' [[trauen]], [[misstrauen]], [[folgen]]
+:[2] (''Landkarte'') eine ''Karte'' [[zeigen|zeigt]], [[verhehlen|verhehlt]] etwas
+:[2] (''Landkarte, Speisekarte'') in eine ''Karte'' [[hineinschauen]], etwas [[finden]] auf der Karte
+:[2] (''Chipkarte, Magnetkarte, …'') eine ''Karte'' [[einstecken]], [[einschieben]]
+:[2] (''Fahrkarte, …'') eine ''Karte'' [[herauslassen]], [[holen]], [[lösen]]
+
+{{Wortbildungen}}
+:[[kartenartig]]
+:''mit [[Substantiv]]:'' [[Jahreskartenservice]], [[Kartenausschnitt]], [[Kartenbrief]], [[Karteneinschub]], [[Kartografie]], [[Kartenhändler]], [[Kartenhaus]], [[Kartenkunde]], [[Kartenleger]], [[Kartenlesen]], [[Kartenleser]], [[Kartenmotiv]], [[Kartenpartie]], [[Kartenraum]], [[Kartenschreiber]], [[Kartenspiel]], [[Kartentelefon]], [[Kartentisch]], [[Kartentrick]], [[Kartenverkäufer]], [[Kartenverlag]], [[Kartenwerk]], [[Kartenzeichen]], [[Kartenzeichner]], [[Kartenzimmer]]
+:''mit [[Verb]]:'' [[karteln]], [[kartieren]]
+:[2] [[Kartengeber]], [[Kartenterminal]]
+
+==== {{Übersetzungen}} ====
+{{Ü-Tabelle|1|G=ein planer, steifer Gegenstand aus Karton, Pappe, Papier, Kunststoff, Holz oder Metall|Ü-Liste=
+*{{da}}: {{Ü|da|kort}} {{n}}
+*{{en}}: {{Ü|en|card}}
+*{{eo}}: {{Ü|eo|karto}}
+*{{fo}}: {{Ü|fo|kort}} {{n}}
+*{{fi}}: {{Ü|fi|kortti}}
+*{{fr}}: {{Ü|fr|carte}}
+*{{ka}}: {{Üt|ka|კარტი|karti}}
+*{{el}}: {{Üt|el|χάρτης|chártis}} {{m}}
+*{{ht}}: {{Ü|ht|kat}}
+*{{ia}}: {{Ü|ia|carta}}
+*{{is}}: {{Ü|is|kort}} {{n}}
+*{{it}}: {{Ü|it|carta}}
+*{{ja}}: {{Üt|ja|カード|kâdo}}
+*{{ca}}: {{Ü|ca|targeta}} {{f}}
+*{{nl}}: {{Ü|nl|kaart}} {{m}} {{f}}
+*{{no}}:
+**{{nb}}: {{Ü|no|kort}} {{n}}
+*{{fa}}: {{Üt|fa|وَرَق|varaq}}
+*{{pl}}: {{Ü|pl|karta}}
+*{{pt}}: {{Ü|pt|cartão}}
+*{{ro}}: {{Ü|ro|carte}}
+*{{ru}}: {{Üt|ru|карта}}
+*{{sv}}: {{Ü|sv|kort}} {{n}}
+*{{sr}}: {{Üt|sr|карта}}
+*{{es}}: {{Ü|es|tarjeta}}
+*{{cs}}: {{Ü|cs|mapa}} {{f}}, {{Ü|cs|lístek}} {{m}}
+*{{tr}}: {{Ü|tr|kart}}
+*{{hu}}: {{Ü|hu|kártya}}
+|Dialekttabelle=
+*[[Norddeutsch]]: {{Lautschrift|ˈkaːtə}}
+}}
+
+{{Ü-Tabelle|2|G=Kurzform für viele zusammengesetzte Substantive mit -karte im Sinne von [1]|Ü-Liste=
+*{{ar}}: {{Üxx5?|ar|taðkira(tun)|تَذْكِرَةٌ|تذكرة}} {{f}}
+*{{bg}}: {{Üt|bg|карта}}
+*{{da}}: {{Ü|da|kort}} {{n}}
+*{{en}}: {{Ü|en|card}}, {{Ü|no|billett}} {{m}}, {{Ü|en|chart}}, {{Ü|en|map}}, {{Ü|en|menu}}, {{Ü|en|ticket}}
+*{{eo}}: {{Ü|eo|karto}}
+*{{fo}}: {{Ü|fo|kort}} {{n}}
+*{{fi}}: {{Ü|fi|kortti}}
+*{{fr}}: {{Ü|fr|carte}}, {{Ü|fr|billet}}
+*{{el}}: {{Üt|el|κάρτα|kárta}} {{f}}
+*{{ht}}: {{Ü|ht|kat}}
+*{{ia}}: {{Ü|ia|billet}}
+*{{is}}: {{Ü|is|kort}} {{n}}
+*{{it}}: {{Ü|it|carta}}, {{Ü|it|biglietto}}, {{Ü|it|cartolina}}, {{Ü|it|listina}}, {{Ü|it|mappa}}
+*{{ca}}: {{Ü|ca|targeta}} {{f}}, {{Ü|ca|baralla}} {{f}}, {{Ü|ca|bitllet}} {{m}}, {{Ü|ca|entrada}} {{f}}, {{Ü|ca|carta}} {{f}}, {{Ü|ca|mapa}} {{m}}
+*{{la}}: {{Ü|la|charta}} {{f}}, {{Ü|la|tabula}} {{f}}
+*{{nl}}: {{Ü|nl|kaart}} {{m}} {{f}}
+*{{no}}:
+**{{nb}}: {{Ü|no|kort}} {{n}}, {{Ü|no|billett}} {{m}}, {{Ü|no|kart}} {{n}}, {{Ü|no|meny}} {{m}}
+*{{pl}}: {{Ü|pl|bilet}}, {{Ü|pl|mapa}}
+*{{pt}}: {{Ü|pt|cartão}}
+*{{ro}}: {{Ü|ro|carte}}, {{Ü|ro|cărticică}}
+*{{ru}}: {{Üt|ru|карта}}, {{Üt|ru|билет}}, {{Üt|ru|меню}}
+*{{sv}}: {{Ü|sv|kort}} {{n}}, {{Ü|sv|karta}} {{u}}
+*{{es}}: {{Ü|es|tarjeta}}, {{Ü|es|baraja}}, {{Ü|es|billete}}, {{Ü|es|carta}}, {{Ü|es|mapa}}
+*{{cs}}: {{Ü|cs|lístek}} {{m}}
+*{{tr}}: {{Ü|tr|kart}}, {{Ü|tr|bilet}}
+|Dialekttabelle=
+*[[Norddeutsch]]: {{Lautschrift|ˈkaːtə}}
+}}
+
+{{Ü-Tabelle|3|G=Sport: gelbe oder rote Karte, die von Schieds- und Kampfrichter während eines Spiels vergeben werden|Ü-Liste=
+*{{da}}: {{Ü|da|kort}} {{n}}
+*{{fi}}: {{Ü|fi|kortti}}
+*{{fr}}: {{Ü|fr|carte}}
+*{{it}}: {{Ü|it|carta}}
+*{{ca}}: {{Ü|ca|targeta}} {{f}}
+*{{no}}:
+**{{nb}}: {{Ü|no|kort}} {{n}}
+*{{pl}}: {{Ü|pl|kartka}}
+*{{pt}}: {{Ü|pt|cartão}}
+*{{ro}}: {{Ü|ro|carte}}
+*{{ru}}: {{Üt|ru|карта}}
+*{{sv}}: {{Ü|sv|kort}} {{n}}
+*{{es}}: {{Ü|es|tarjeta}}
+*{{cs}}: {{Ü|cs|karta}} {{f}}
+*{{tr}}: {{Ü|tr|kart}}
+|Dialekttabelle=
+*[[Norddeutsch]]: {{Lautschrift|ˈkaːtə}}
+}}
+
+{{Ü-Tabelle|4|G=Hardware: Bauteil für einen Rechner|Ü-Liste=
+*{{da}}: {{Ü|da|kort}} {{n}}
+*{{fi}}: {{Ü|fi|kortti}}
+*{{el}}: {{Üt|el|κάρτα|kárta}} {{f}}
+*{{no}}:
+**{{nb}}: {{Ü|no|kort}} {{n}}
+*{{pl}}: {{Ü|pl|karta}}
+*{{sv}}: {{Ü|sv|kort}} {{n}}
+*{{cs}}: {{Ü|cs|karta}} {{f}}
+*{{tr}}: {{Ü|tr|kart}}
+|Dialekttabelle=
+*[[Norddeutsch]]: {{Lautschrift|ˈkaːtə}}
+}}
+
+{{Referenzen}}
+:[2] {{Wikipedia}}
+:[1, 2] {{Ref-DWDS}}
+:[1–4] {{Ref-Duden}}
+:[*] {{Ref-UniLeipzig}}
+:[1–3] {{Ref-FreeDictionary}}
+
+{{Quellen}}
+
+{{Ähnlichkeiten 1|[[Charta]], [[Kart]], [[Kaste]], [[Kate]]|Anagramme=[[Kater]], [[Rekta]], [[taker]]|Homophone=[[karrte]]|spr=de}}
+
+[[Kategorie:Entlehnung aus dem Französischen (Deutsch)]]

@@ -647,17 +647,24 @@ final class Meaning {
             // a name's picture (Essen the city, a person) does not show the word's meaning
             String header = sec.substring(0, Math.max(0, sec.indexOf('\n')));
             boolean name = header.matches("(?s).*\\|(Toponym|Eigenname|Vorname|Nachname|Familienname|Abkürzung)\\|.*");
-            if (m.image.isEmpty() && !name) {
+            if (m.pictures.isEmpty() && !name) {
                 Matcher b = Pattern.compile("\\|Bild(?: ?[0-9]+)?=([^\\n]+)").matcher(sec);
                 while (b.find()) {
                     List<String> parts = topLevel(b.group(1));
                     String file = parts.get(0).trim(), raw = parts.size() >= 3 ? parts.get(parts.size() - 1) : "";
                     // a symbol (the alchemical sign of Luft), a logo or an icon does not show what the word means
                     if ((symbolic(file) || symbolic(raw) || diagram(file)) && !wantsDrawing(file, word)) continue;
-                    m.image = file;
-                    m.imageCaption = plain(raw);
+                    // the meanings the picture is of: the field after "mini" (|mini|2|: meaning 2; "1, 3"; "1–3")
+                    Set<Integer> of = parts.size() >= 4 ? senseNumbers(parts.get(2)) : new java.util.HashSet<>();
+                    m.pictures.add(new Picture(file, plain(raw), of));
+                }
+                if (!m.pictures.isEmpty()) m.englishBySense.putAll(englishBySense(sec));
+                // the word's own picture: one of its first meaning (Linie: the bus of meaning 2 is not "a line")
+                Picture p = m.pictureFor(null);
+                if (p != null) {
+                    m.image = p.file;
+                    m.imageCaption = p.caption;
                     m.imageSource = "Wiktionary";
-                    break;
                 }
             }
             if (m.ipa.isEmpty()) {
@@ -699,6 +706,80 @@ final class Meaning {
         if (word == null || word.trim().isEmpty()) return false;
         String w = word.trim();
         return diagram(w) || symbolic(w) || namedAfter(file, w);
+    }
+
+    /** A German Wiktionary picture with the numbers of the meanings it shows (empty: not said). */
+    static final class Picture {
+        final String file, caption;
+        final Set<Integer> senses;
+
+        Picture(String file, String caption, Set<Integer> senses) {
+            this.file = file;
+            this.caption = caption;
+            this.senses = senses;
+        }
+    }
+
+    /** The German Wiktionary pictures of the word, in the page's order. */
+    final List<Picture> pictures = new ArrayList<>();
+    /** The English translations of each numbered meaning (German Wiktionary's Ü-Tabelle). */
+    final Map<Integer, Set<String>> englishBySense = new LinkedHashMap<>();
+
+    /**
+     * The picture of the meaning wanted: for the German word itself its first meaning; for an English word
+     * looked up through it ({@code english}), the first meaning translated so (line → Linie: meaning 1, the
+     * geometric line, not the bus of meaning 2; ribbon → Band: meaning 2). A picture that does not say its
+     * meaning is taken as before. Null when no picture is of that meaning.
+     */
+    Picture pictureFor(String english) {
+        int want = 1;
+        if (english != null && !englishBySense.isEmpty()) {
+            String e = english.trim().toLowerCase(Locale.ROOT).replaceFirst("^(to|a|an|the) ", "");
+            want = -1;
+            for (Map.Entry<Integer, Set<String>> x : englishBySense.entrySet())
+                if (x.getValue().contains(e)) {
+                    // a meaning of many things (Karte [2], short for card, map, menu, ticket…): its picture shows
+                    // one of them, which unless it is the first is not this word's (map: not playing cards)
+                    if (x.getValue().size() > 3 && !x.getValue().iterator().next().equals(e)) return null;
+                    want = x.getKey();
+                    break;
+                }
+            if (want < 0) want = 1;
+        }
+        for (Picture p : pictures) if (p.senses.isEmpty() || p.senses.contains(want)) return p;
+        return null;
+    }
+
+    /** "2" → {2}; "1, 3" → {1, 3}; "1–3" → {1, 2, 3}; anything else → {} (not said). */
+    static Set<Integer> senseNumbers(String field) {
+        Set<Integer> out = new java.util.TreeSet<>();
+        String f = field == null ? "" : field.replaceAll("[\\[\\]\\s]", "");
+        if (!f.matches("[0-9]+([,–\\-][0-9]+)*")) return out;
+        for (String part : f.split(",")) {
+            String[] r = part.split("[–\\-]");
+            int a = Integer.parseInt(r[0]), b = r.length > 1 ? Integer.parseInt(r[1]) : a;
+            for (int i = a; i <= b && i - a < 20; i++) out.add(i);
+        }
+        return out;
+    }
+
+    /** The English words of each meaning's translation table ({{Ü-Tabelle|2|…  *{{en}}: {{Ü|en|line}} …). */
+    static Map<Integer, Set<String>> englishBySense(String sec) {
+        Map<Integer, Set<String>> out = new LinkedHashMap<>();
+        Matcher t = Pattern.compile("\\{\\{Ü-Tabelle\\|([0-9]+)").matcher(sec);
+        List<int[]> at = new ArrayList<>();
+        while (t.find()) at.add(new int[]{t.start(), Integer.parseInt(t.group(1))});
+        for (int i = 0; i < at.size(); i++) {
+            String block = sec.substring(at.get(i)[0], i + 1 < at.size() ? at.get(i + 1)[0] : sec.length());
+            Set<String> en = new LinkedHashSet<>();
+            Matcher line = Pattern.compile("(?m)^\\*\\{\\{en\\}\\}:(.*)$").matcher(block);
+            if (line.find()) {
+                Matcher u = Pattern.compile("\\{\\{Ü\\|en\\|([^}|]+)").matcher(line.group(1));
+                while (u.find()) en.add(u.group(1).trim().toLowerCase(Locale.ROOT));
+            }
+            out.put(at.get(i)[1], en);
+        }
+        return out;
     }
 
     /** The file's name holds the word as a word of its own (Triangle_illustration.svg for Triangle; not H2O_2D for Water). */
