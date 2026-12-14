@@ -47,11 +47,29 @@ final class WordOfDay {
      */
     static String today(Levels lv, Dict dict, String level, long now, Predicate<String> skip) {
         if (lv == null) return null;
+        return pick(words(lv, dict, level), Progress.day(now), skip);
+    }
+
+    /** The last list made: the home page asks each time it is shown, the list is made once. */
+    private static Object[] cache;
+
+    /** The words of a level that may be the word of the day (no inflected forms, no small function words, nothing vulgar). */
+    static synchronized List<String> words(Levels lv, Dict dict, String level) {
+        Object[] c = cache;
+        if (c != null && c[0] == lv && c[1] == dict && level.equals(c[2])) {
+            @SuppressWarnings("unchecked") List<String> l = (List<String>) c[3];
+            return l;
+        }
         List<String> words = lv.words(level);
-        if (words.isEmpty()) words = lv.words("A2");
-        // only words of their own (no inflected forms, no small function words, nothing vulgar)
-        if (dict != null) words.removeIf(w -> !dict.dailyWord(w) || formOfEasier(lv, w, dict.lang, level));
-        return pick(words, Progress.day(now), skip);
+        String lvl = level;
+        if (words.isEmpty()) {
+            words = lv.words("A2");
+            lvl = "A2";
+        }
+        String used = lvl;
+        if (dict != null) words.removeIf(w -> !dict.dailyWord(w) || formOfEasier(lv, w, dict.lang, used));
+        cache = new Object[]{lv, dict, level, words};
+        return words;
     }
 
     /**
