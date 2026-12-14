@@ -191,6 +191,42 @@ final class Dict {
         return s == null || s.isEmpty() ? "" : s.get(0).pos;
     }
 
+    private static final java.util.Set<String> CONTENT = new java.util.HashSet<>(java.util.Arrays.asList(
+            "noun", "verb", "adjective", "adverb"));
+
+    /**
+     * Whether a word of a level list suits the word of the day: a word of its own in this dictionary (not only a
+     * form of another, as faced, liebst or geht are), a noun, verb, adjective or adverb (not ab, an or dieses),
+     * and not a vulgar word.
+     */
+    boolean dailyWord(String word) {
+        String w = Text.clean(word);
+        if (w.isEmpty()) return false;
+        Entry e = find(w);
+        if (e == null || !e.word.equalsIgnoreCase(w) || offensive(e) || vulgar(e)) return false;
+        return CONTENT.contains(firstKind(e));
+    }
+
+    /** Swear words: fine to look up, not to be offered unasked. */
+    private static final java.util.Set<String> VULGAR = new java.util.HashSet<>(java.util.Arrays.asList(
+            "asshole", "arsehole", "shit", "fuck", "fucking", "bitch", "dick", "cock", "pussy", "bastard", "wanker",
+            "bollocks", "piss", "crap", "arschloch", "scheiße", "scheisse", "ficken", "wichser", "miststück"));
+
+    /**
+     * Whether an entry is a swear word: by its own word, or when every word of its first meaning in another
+     * language is one (Arschloch: asshole, arsehole). Hahn (cock, rooster) has a meaning that is not.
+     */
+    private boolean vulgar(Entry e) {
+        if (VULGAR.contains(e.word.toLowerCase(Locale.ROOT))) return true;
+        for (List<Lookup.Sense> ss : e.targets.values()) {
+            if (ss.isEmpty()) continue;
+            boolean all = true;
+            for (String t : ss.get(0).terms) all &= VULGAR.contains(t.toLowerCase(Locale.ROOT));
+            if (all) return true;
+        }
+        return false;
+    }
+
     boolean has(String word) {
         return find(word) != null;
     }

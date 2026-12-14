@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.57 — 2026-12-14
+
+- **A better word of the day**: only words of their own (not a form of another: faced, liebst, geht, said, gestorben), nouns, verbs, adjectives and adverbs (not ab, an, dieses), and no swear words. Day after day the word jumps far through the level's list, so the next day's word is not its neighbour in the alphabet (reinvent, then reuniting), and no word comes back before every other word of the level has had its day.
+
 ## 1.56 — 2026-12-14
 
 - **A German Wiktionary picture only for the meaning it shows**: the word's own picture is of its first meaning, and for an English word of the meaning translated so (line → Linie: not a city bus; sweetheart → Schatz: not a treasure; map → Karte: not playing cards). A word only written like a compound does not take its last part's picture (influence → Einfluss: not a river, Fluss; apparatus → Gerät): only a word that is a kind of its last part does (Tischlampe, a table lamp: a lamp).

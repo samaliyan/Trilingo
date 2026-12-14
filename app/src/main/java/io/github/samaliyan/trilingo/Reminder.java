@@ -67,7 +67,7 @@ public final class Reminder extends BroadcastReceiver {
         // and today's word, as on the home page
         Notebook nb = Store.notebook(c);
         Lexicon.await(5_000);
-        String w = WordOfDay.today(Lexicon.levels(learning), store.myLevel(learning), now, x -> nb.isSaved(learning, x));
+        String w = WordOfDay.today(Lexicon.levels(learning), Lexicon.dict(learning), store.myLevel(learning), now, x -> nb.isSaved(learning, x));
         if (w != null) text = text + " · " + c.getString(R.string.word_of_day_short, learning == Lang.DE ? Lexicon.germanCase(w) : w);
         Notification n = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_tile)

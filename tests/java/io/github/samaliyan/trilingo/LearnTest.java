@@ -94,6 +94,30 @@ public final class LearnTest {
         ok(other != null && !other.equals(first), "word of the day: a saved word is skipped");
         ok(WordOfDay.pick(ws, 5, x -> true) == null, "word of the day: none when all are saved");
         ok(WordOfDay.pick(new java.util.ArrayList<>(), 5, x -> false) == null, "word of the day: empty list");
+        // every word has its day before one comes back, and the next day's word is far away in the list
+        java.util.List<String> many = new java.util.ArrayList<>();
+        for (int i = 0; i < 1000; i++) many.add(String.format("w%04d", i));
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        int near = 0;
+        for (long d = 20000; d < 21000; d++) {
+            String w = WordOfDay.pick(many, d, x -> false);
+            seen.add(w);
+            int gap = Math.abs(Integer.parseInt(w.substring(1)) - Integer.parseInt(WordOfDay.pick(many, d + 1, x -> false).substring(1)));
+            if (Math.min(gap, 1000 - gap) < 100) near++;
+        }
+        eq(seen.size(), 1000, "word of the day: no word twice in 1000 days of 1000 words");
+        eq(near, 0, "word of the day: the next day's word is not a neighbour in the alphabet");
+        Dict dd = new Dict(Lang.DE, java.util.Arrays.asList(
+                "Zucker\ten=noun:sugar\tfa=noun:شکر",
+                "ab\ten=preposition:from\tfa=preposition:از",
+                "schnell\ten=adjective:fast\tfa=adjective:سریع",
+                "Arschloch\ten=noun:asshole,arsehole\tfa=noun:احمق",
+                "Hahn\ten=noun:cock,rooster;noun:tap\tfa=noun:خروس"));
+        ok(dd.dailyWord("hahn"), "word of the day: Hahn (cock, rooster) is no swear word");
+        ok(dd.dailyWord("zucker") && dd.dailyWord("schnell"), "word of the day: nouns and adjectives");
+        ok(!dd.dailyWord("ab"), "word of the day: no small function word");
+        ok(!dd.dailyWord("geht"), "word of the day: no form that is not a word of its own");
+        ok(!dd.dailyWord("arschloch"), "word of the day: nothing vulgar");
     }
 
     public static void main(String[] args) throws IOException {

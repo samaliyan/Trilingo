@@ -1726,7 +1726,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private View wordOfDayCard() {
         Lang learning = store.learning();
         Notebook nb = Store.notebook(this);
-        String w = WordOfDay.today(Lexicon.levels(learning), store.myLevel(learning), System.currentTimeMillis(), x -> nb.isSaved(learning, x)
+        String w = WordOfDay.today(Lexicon.levels(learning), Lexicon.dict(learning), store.myLevel(learning), System.currentTimeMillis(), x -> nb.isSaved(learning, x)
                 || learning == Lang.DE && nb.isSaved(learning, Lexicon.germanCase(x)));
         if (w == null) return null;
         String word = learning == Lang.DE ? Lexicon.germanCase(w) : w;
