@@ -193,6 +193,15 @@ public final class LearnTest {
         eq("", Meaning.wikipediaImage("{\"type\":\"standard\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/Germany_location_map.jpg\"}}"), "no map");
         ok(Meaning.diagram("Water_cycle_diagram.jpg") && Meaning.diagram("Ethanol-3D-balls.png") && Meaning.diagram("Herz Schema.png")
                 && !Meaning.diagram("Apple.jpg") && !Meaning.diagram("Speisekarte.jpg") && !Meaning.diagram("Mapple_tree.jpg"), "diagrams by file name");
+        // a word that is itself about a drawing keeps it: the file is named after the word
+        ok(Meaning.wikipediaImage("{\"type\":\"standard\",\"title\":\"Triangle\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/Triangle_illustration.svg/330px-Triangle_illustration.svg.png\"}}").contains("Triangle"), "Triangle: its drawing");
+        ok(Meaning.wikipediaImage("{\"type\":\"standard\",\"title\":\"Map\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/World_map_1689.jpg\"}}").contains("map"), "Map: a map");
+        eq("", Meaning.wikipediaImage("{\"type\":\"standard\",\"title\":\"Water\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/H2O_2D_labelled.svg/330px-H2O_2D_labelled.svg.png\"}}"), "Water: still no formula");
+        ok(Meaning.namedAfter("Dreiecke%20Arten.svg", "Dreieck") && Meaning.namedAfter("KreisMittelpunktRadius.svg", "Kreis")
+                && !Meaning.namedAfter("Watermelon.jpg", "Water"), "named after the word");
+        // a word that names a drawing keeps any (Molecule → PTCDA_AFM.jpg, Symbol → a stop sign, Karte → a map)
+        ok(Meaning.wantsDrawing("PTCDA_structure.svg", "Molecule") && Meaning.wantsDrawing("Europe_map.png", "Karte")
+                && Meaning.wantsDrawing("Stop_sign.svg", "Symbol") && !Meaning.wantsDrawing("H2O_2D_labelled.svg", "Water"), "words that name a drawing");
         eq("https://commons.wikimedia.org/wiki/Special:FilePath/Color_icon_red.svg?width=330", Meaning.fileUrl("Color icon red.svg", 330), "file url");
         ok(Meaning.wiktionaryUrl("de", "schön").endsWith("page=sch%C3%B6n"), "page name encoded");
         eq("Ein Tisch (Möbel) – groß", Meaning.plain("Ein [[Tisch]] {{K|Möbel}} – ''groß''<ref>x</ref>"), "plain text");

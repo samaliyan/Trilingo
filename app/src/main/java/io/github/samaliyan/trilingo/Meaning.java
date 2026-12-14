@@ -653,7 +653,7 @@ final class Meaning {
                     List<String> parts = topLevel(b.group(1));
                     String file = parts.get(0).trim(), raw = parts.size() >= 3 ? parts.get(parts.size() - 1) : "";
                     // a symbol (the alchemical sign of Luft), a logo or an icon does not show what the word means
-                    if (symbolic(file) || symbolic(raw) || diagram(file)) continue;
+                    if ((symbolic(file) || symbolic(raw) || diagram(file)) && !wantsDrawing(file, word)) continue;
                     m.image = file;
                     m.imageCaption = plain(raw);
                     m.imageSource = "Wiktionary";
@@ -688,6 +688,35 @@ final class Meaning {
         if (file == null) return false;
         String f = file.toLowerCase(Locale.ROOT).replaceAll("[_\\-+%.()/]", " ");
         return DIAGRAM.matcher(" " + f + " ").find();
+    }
+
+    /**
+     * A drawing (diagram, formula, molecule, map, symbol, logo) is the picture of the word itself: the word names
+     * such a drawing (Map, Karte, Molecule, Diagramm, Symbol, Logo, Formel), or the file is named after the word
+     * (Triangle → Triangle_illustration.svg; Dreieck → Dreiecke Arten.svg). Not for Water → H2O_2D_labelled.svg.
+     */
+    static boolean wantsDrawing(String file, String word) {
+        if (word == null || word.trim().isEmpty()) return false;
+        String w = word.trim();
+        return diagram(w) || symbolic(w) || namedAfter(file, w);
+    }
+
+    /** The file's name holds the word as a word of its own (Triangle_illustration.svg for Triangle; not H2O_2D for Water). */
+    static boolean namedAfter(String file, String word) {
+        if (file == null || word == null) return false;
+        String w = word.toLowerCase(Locale.ROOT).replaceAll("[_\\-]", " ").trim();
+        if (w.length() < 3) return false;
+        String name;
+        try {
+            name = java.net.URLDecoder.decode(file.replace("+", "%2B"), "UTF-8");   // the Charset form needs Android 13
+        } catch (java.io.UnsupportedEncodingException | IllegalArgumentException e) {
+            name = file;
+        }
+        // words run together with capitals (KreisMittelpunktRadius) as words of their own
+        name = name.replaceAll("(\\p{Ll})(\\p{Lu})", "$1 $2");
+        String f = " " + name.toLowerCase(Locale.ROOT).replaceAll("[_\\-+%.()/,]", " ").replaceAll("\\s+", " ") + " ";
+        // the word, or its plural (Triangles), as a word of the name
+        return f.contains(" " + w + " ") || f.contains(" " + w + "s ") || f.contains(" " + w + "e ");
     }
 
     private static final Pattern DIAGRAM = Pattern.compile(
@@ -900,7 +929,10 @@ final class Meaning {
             // the subject; it does not show the thing, so another source's photo is looked for
             String file = src.replaceFirst("\\?.*$", "");
             file = file.substring(file.lastIndexOf('/') + 1);
-            if (src.toLowerCase(Locale.ROOT).contains(".svg") || diagram(file) || symbolic(file)) return "";
+            // unless the file is named after the article's own word: then the drawing is of the thing itself
+            // (Triangle → Triangle_illustration.svg, Map → World_map.jpg, Diagram → …diagram…)
+            boolean drawing = src.toLowerCase(Locale.ROOT).contains(".svg") || diagram(file) || symbolic(file);
+            if (drawing && !wantsDrawing(file, s(m, "title"))) return "";
             return src;
         } catch (RuntimeException e) {
             return "";

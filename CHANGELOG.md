@@ -3,7 +3,7 @@
 ## 1.55 — 2026-12-14
 
 - **The UK and US buttons (and every recording) play again**: the app downloads the recording itself first (following a server's redirect from one protocol to the other, which the phone's player does not), then plays it from the phone; when it still cannot, the phone's voice says the word instead of "Could not play the sound".
-- **Clearer pictures for things**: a photo tagged with the word itself comes first (Snow, Computer, Air: before Wikipedia's first picture, which more often explains the subject than shows the thing: a train in the snow, the ENIAC of 1946). A Wikipedia picture drawn as a diagram, a formula or a map is not taken at all (Water → the H₂O formula).
+- **Clearer pictures for things**: a photo tagged with the word itself comes first (Snow, Computer, Air: before Wikipedia's first picture, which more often explains the subject than shows the thing: a train in the snow, the ENIAC of 1946). A Wikipedia picture drawn as a diagram, a formula or a map is not taken (Water → the H₂O formula), unless the word itself is about such a drawing (map, molecule, symbol, triangle, Kreis) or the file is named after it.
 
 ## 1.54 — 2026-12-13
 
