@@ -328,6 +328,26 @@ public final class ResolveTest {
         ok(m.incomplete, "Pixabay 429: tried again");
         StockPhotos.key = "";
 
+        // a thing: a photo tagged with the word comes before Wikipedia's first picture (Snow → a train in the snow)
+        StockPhotos.key = "k";
+        Lookup snow = new Lookup("snow", Lang.EN, java.util.Arrays.asList(
+                new Lookup.Result(Lang.DE, "Schnee", new ArrayList<>(java.util.List.of(new Lookup.Sense("noun", new ArrayList<>(java.util.List.of("Schnee")))))),
+                new Lookup.Result(Lang.FA, "برف", new ArrayList<>(java.util.List.of(new Lookup.Sense("noun", new ArrayList<>(java.util.List.of("برف"))))))), "Google", 0);
+        MeaningSource.Fetch pix = url -> url.contains("pixabay.com")
+                ? "{\"hits\":[{\"webformatURL\":\"https://cdn.pixabay.com/snow.jpg\",\"tags\":\"snow, winter, tree\"}]}" : "";
+        m = new Meaning(Lang.EN, "snow");
+        m.image = "https://upload.wikimedia.org/train.jpg";
+        m.imageSource = "Wikipedia";
+        MeaningSource.picture(m, snow, pix, null, r);
+        eq("https://cdn.pixabay.com/snow.jpg", m.image, "snow: the tagged photo, not Wikipedia's train");
+        // no photo tagged so: Wikipedia's picture stays
+        m = new Meaning(Lang.EN, "snow");
+        m.image = "https://upload.wikimedia.org/train.jpg";
+        m.imageSource = "Wikipedia";
+        MeaningSource.picture(m, snow, url -> url.contains("pixabay.com") ? "{\"hits\":[]}" : "", null, r);
+        eq("https://upload.wikimedia.org/train.jpg", m.image, "snow: no photo found, Wikipedia's stays");
+        StockPhotos.key = "";
+
         // a Pixabay picture's address lasts a day: a kept meaning with one expires after 20 hours
         m = new Meaning(Lang.DE, "fleißig");
         m.imageSource = StockPhotos.SOURCE;

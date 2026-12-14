@@ -188,6 +188,11 @@ public final class LearnTest {
         // Wikipedia picture; URLs
         ok(Meaning.wikipediaImage(read("wp_en_Apple.json")).contains("330px"), "Wikipedia thumbnail");
         eq("", Meaning.wikipediaImage("{\"type\":\"disambiguation\",\"thumbnail\":{\"source\":\"x\"}}"), "no picture for a list of meanings");
+        // a drawing that explains instead of showing (Water → the H2O formula), a diagram or a map: none
+        eq("", Meaning.wikipediaImage("{\"type\":\"standard\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/H2O_2D_labelled.svg/330px-H2O_2D_labelled.svg.png?utm_source=x\"}}"), "Water: no H2O formula");
+        eq("", Meaning.wikipediaImage("{\"type\":\"standard\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/Germany_location_map.jpg\"}}"), "no map");
+        ok(Meaning.diagram("Water_cycle_diagram.jpg") && Meaning.diagram("Ethanol-3D-balls.png") && Meaning.diagram("Herz Schema.png")
+                && !Meaning.diagram("Apple.jpg") && !Meaning.diagram("Speisekarte.jpg") && !Meaning.diagram("Mapple_tree.jpg"), "diagrams by file name");
         eq("https://commons.wikimedia.org/wiki/Special:FilePath/Color_icon_red.svg?width=330", Meaning.fileUrl("Color icon red.svg", 330), "file url");
         ok(Meaning.wiktionaryUrl("de", "schön").endsWith("page=sch%C3%B6n"), "page name encoded");
         eq("Ein Tisch (Möbel) – groß", Meaning.plain("Ein [[Tisch]] {{K|Möbel}} – ''groß''<ref>x</ref>"), "plain text");

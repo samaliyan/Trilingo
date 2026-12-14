@@ -653,7 +653,7 @@ final class Meaning {
                     List<String> parts = topLevel(b.group(1));
                     String file = parts.get(0).trim(), raw = parts.size() >= 3 ? parts.get(parts.size() - 1) : "";
                     // a symbol (the alchemical sign of Luft), a logo or an icon does not show what the word means
-                    if (symbolic(file) || symbolic(raw)) continue;
+                    if (symbolic(file) || symbolic(raw) || diagram(file)) continue;
                     m.image = file;
                     m.imageCaption = plain(raw);
                     m.imageSource = "Wiktionary";
@@ -679,6 +679,21 @@ final class Meaning {
         m.family.addAll(limit(fam, 12));
         return m;
     }
+
+    /**
+     * A file that explains rather than shows: a diagram, a formula or structure, a map, a chart (H2O_2D_labelled,
+     * Water_cycle_diagram, Europe_location_map). Spaces, underscores and hyphens count as word breaks.
+     */
+    static boolean diagram(String file) {
+        if (file == null) return false;
+        String f = file.toLowerCase(Locale.ROOT).replaceAll("[_\\-+%.()/]", " ");
+        return DIAGRAM.matcher(" " + f + " ").find();
+    }
+
+    private static final Pattern DIAGRAM = Pattern.compile(
+            " (diagram|diagramm|schema|scheme|schematic|chart|graph|formula|formel|structure|struktur|structural|"
+                    + "molecule|molek[üu]l|labelled|labeled|beschriftet|2d|3d|ball and stick|spacefill|skeletal|lewis|"
+                    + "map|karte|locator|location|lage|orthographic|projection|equation|kreislauf) ");
 
     private static final Pattern SYMBOLIC = Pattern.compile(
             "(?i).*(symbol|zeichen|\\bsign\\b|icon|logo|piktogramm|pictogram|alchem|fixed width|emblem|wappen|coat of arms).*");
@@ -880,7 +895,13 @@ final class Meaning {
             Map<String, Object> m = (Map<String, Object>) o;
             if (!"standard".equals(s(m, "type"))) return "";
             Object th = m.get("thumbnail");
-            return th instanceof Map ? s((Map<String, Object>) th, "source") : "";
+            String src = th instanceof Map ? s((Map<String, Object>) th, "source") : "";
+            // a drawing made as SVG (a formula, a map, a logo: Water → H2O_2D_labelled.svg) or a diagram explains
+            // the subject; it does not show the thing, so another source's photo is looked for
+            String file = src.replaceFirst("\\?.*$", "");
+            file = file.substring(file.lastIndexOf('/') + 1);
+            if (src.toLowerCase(Locale.ROOT).contains(".svg") || diagram(file) || symbolic(file)) return "";
+            return src;
         } catch (RuntimeException e) {
             return "";
         }

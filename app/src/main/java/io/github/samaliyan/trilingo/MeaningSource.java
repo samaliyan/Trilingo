@@ -538,6 +538,21 @@ final class MeaningSource {
             if (m.image.isEmpty()) stockPhoto(m, l, de, net, opposites(m, r));
             return;
         }
+        // a thing: first a clear photo tagged with the word (one of its first three tags). A Wikipedia article's
+        // first picture explains the subject more often than it shows the thing (Snow → a train in the snow,
+        // Computer → the ENIAC of 1946, Air → the top of the atmosphere); a dictionary page's own picture, chosen
+        // for the word, stays
+        if (isNounLookup(m, l) && (m.image.isEmpty() || m.imageSource.startsWith("Wikipedia"))) {
+            String img = m.image, cap = m.imageCaption, src = m.imageSource;
+            m.image = "";
+            m.imageCaption = "";
+            m.imageSource = "";
+            stockPhoto(m, l, de, net, opposites(m, r));
+            if (!m.image.isEmpty()) return;
+            m.image = img;
+            m.imageCaption = cap;
+            m.imageSource = src;
+        }
         if (m.image.isEmpty()) photo(m, l, net, de, r);
         // a thing with no photo anywhere (a word of everyday life): its drawing
         if (m.image.isEmpty() && isNounLookup(m, l)) pictogram(m, l, Pictograms.NOUN, net, r);
