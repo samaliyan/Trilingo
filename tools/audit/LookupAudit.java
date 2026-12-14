@@ -675,7 +675,8 @@ final class LookupAudit {
             urls.add(url);
             String h = Web.host(url);
             boolean stock = h.endsWith("pixabay.com") || h.endsWith("unsplash.com");
-            if (!live || stock) return h.endsWith("arasaac.org") ? "[]" : "";
+            // stock photos only searched with a key of the run's own (--pictures search and PIXABAY_KEY set)
+            if (!live || stock && !StockPhotos.enabled()) return h.endsWith("arasaac.org") ? "[]" : "";
             String b = web.get(url);
             bodies.put(url, b);
             return b;
@@ -721,6 +722,10 @@ final class LookupAudit {
                 p.keyword = wikipediaTitle(m.image, rec.bodies);
                 if (p.keyword.isEmpty() && !text.image.isEmpty() && text.image.equals(m.image)) p.keyword = fileName(m.image);
                 p.keywordFrom = "article title";
+            } else if (StockPhotos.SOURCE.equals(m.imageSource)) {
+                // a Pixabay file name says nothing: the photo's tags, from the search answer that listed it
+                p.keyword = stockTags(m.image, rec.bodies);
+                p.keywordFrom = "photo tags";
             } else {
                 p.keyword = (fileName(m.image) + " " + m.imageCaption).trim();
                 p.keywordFrom = "file name and caption";
@@ -753,6 +758,23 @@ final class LookupAudit {
         f = decode(f);
         int dot = f.lastIndexOf('.');
         return (dot > 0 ? f.substring(0, dot) : f).replace('_', ' ');
+    }
+
+    /** The tags of the Pixabay photo chosen (from the search answer that listed it). */
+    static String stockTags(String image, Map<String, String> bodies) {
+        for (String b : bodies.values()) {
+            try {
+                List<Object> hits = Json.arr(Json.obj(Json.parse(b)), "hits");
+                if (hits == null) continue;
+                for (Object o : hits) {
+                    Map<String, Object> h = Json.obj(o);
+                    if (h != null && image.equals(Json.str(h, "webformatURL"))) return String.valueOf(Json.str(h, "tags"));
+                }
+            } catch (RuntimeException e) {
+                // not a Pixabay answer
+            }
+        }
+        return "";
     }
 
     /** The keywords of the drawing chosen (from the search answer that listed it). */
@@ -1141,6 +1163,9 @@ final class LookupAudit {
         audit.pictures = o.getOrDefault("pictures", "dry");
         if (!audit.pictures.equals("dry") && !audit.pictures.equals("search"))
             throw new IllegalArgumentException("--pictures dry|search");
+        // the stock photo key of the run (a secret of the repository; never written anywhere)
+        String pk = System.getenv("PIXABAY_KEY");
+        if (audit.pictures.equals("search") && pk != null && !pk.trim().isEmpty()) StockPhotos.key = pk.trim();
 
         List<String> list = readWords(words);
         if (list.size() > limit) list = list.subList(0, limit);

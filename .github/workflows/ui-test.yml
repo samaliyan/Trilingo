@@ -21,6 +21,11 @@ on:
         description: 'Audit only: word list (one per line, optional de:/en:/fa: prefix)'
         type: string
         default: tools/audit/words.txt
+      pictures:
+        description: 'Audit only: dry (list the picture searches) or search (make them, Pixabay with the repository key)'
+        type: choice
+        options: [dry, search]
+        default: dry
   push:
     branches: [ui-test]
 
@@ -119,10 +124,12 @@ jobs:
       - name: Look the words up (live, about one request a second per service)
         env:
           WORDS: ${{ inputs.words }}
+          PICTURES: ${{ inputs.pictures }}
+          PIXABAY_KEY: ${{ inputs.pictures == 'search' && secrets.PIXABAY_KEY || '' }}
         run: |
           W="${WORDS:-tools/audit/words.txt}"
           [ -f "$W" ] || { echo "no word list $W"; exit 1; }
-          bash tools/audit/run_audit.sh "$RUNNER_TEMP/audit" --words "$W" --max-minutes 48
+          bash tools/audit/run_audit.sh "$RUNNER_TEMP/audit" --words "$W" --max-minutes 48 --pictures "${PICTURES:-dry}"
 
       - name: Publish results to branch audit-results
         if: always()
