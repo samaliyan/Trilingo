@@ -2,7 +2,7 @@
 
 ## 1.56 — 2026-12-14
 
-- **A German Wiktionary picture only for the meaning it shows**: the word's own picture is of its first meaning, and for an English word of the meaning translated so (line → Linie: not a city bus; sweetheart → Schatz: not a treasure; map → Karte: not playing cards).
+- **A German Wiktionary picture only for the meaning it shows**: the word's own picture is of its first meaning, and for an English word of the meaning translated so (line → Linie: not a city bus; sweetheart → Schatz: not a treasure; map → Karte: not playing cards). A word only written like a compound does not take its last part's picture (influence → Einfluss: not a river, Fluss; apparatus → Gerät): only a word that is a kind of its last part does (Tischlampe, a table lamp: a lamp).
 - **UK and US sound from a second source**: when the dictionary's recording cannot be played, Wiktionary's British or American recording (from Wikimedia, like the pictures); when neither can, the phone's voice with a British or an American accent, so the two buttons never sound alike.
 
 ## 1.55 — 2026-12-14

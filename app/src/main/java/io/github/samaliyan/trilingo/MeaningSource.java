@@ -688,6 +688,10 @@ final class MeaningSource {
         if (!m.image.isEmpty()) return;
         // an activity (Couchsurfen: …Surfen): the last part's picture shows another thing (a wave)
         if (split != null && isGermanInfinitive(split.parts.get(split.parts.size() - 1).base.toLowerCase(Locale.ROOT))) split = null;
+        // the last part's picture only when the word is a kind of it: its English names the part's English
+        // (Tischlampe · table lamp: Lampe · lamp). A word only written like a compound means something else
+        // (Einfluss · influence is no Fluss, a river; Gerät, Lordschaft)
+        if (split != null && !kindOfLastPart(en, split.parts.get(split.parts.size() - 1).base, r)) split = null;
         if (split != null) {
             String last = split.parts.get(split.parts.size() - 1).base;
             take(m, germanPage(m, last, net), last);
@@ -716,6 +720,19 @@ final class MeaningSource {
                 }
             }
         }
+    }
+
+    /** The English {@code en} of a compound names its last part's English (table lamp · Lampe → lamp; lamps). */
+    static boolean kindOfLastPart(String en, String last, Resolver r) {
+        if (en == null || en.trim().isEmpty() || r == null || r.compounds == null) return false;
+        String[] tr = r.compounds.translate(last);
+        if (tr == null || tr[0] == null) return false;
+        String part = tr[0].toLowerCase(Locale.ROOT).replaceFirst("^(to|a|an|the) ", "").trim();
+        if (part.isEmpty()) return false;
+        String head = part.contains(" ") ? part.substring(part.lastIndexOf(' ') + 1) : part;
+        for (String w : en.toLowerCase(Locale.ROOT).split("[^a-z]+"))
+            if (w.equals(head) || w.equals(head + "s") || w.equals(head + "es") || head.length() >= 4 && w.endsWith(head)) return true;
+        return false;
     }
 
     /**

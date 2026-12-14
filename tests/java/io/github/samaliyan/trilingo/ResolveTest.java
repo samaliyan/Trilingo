@@ -328,6 +328,11 @@ public final class ResolveTest {
         ok(m.incomplete, "Pixabay 429: tried again");
         StockPhotos.key = "";
 
+        // a compound's last part's picture only when the word is a kind of it (Einfluss · influence: no river)
+        ok(MeaningSource.kindOfLastPart("table lamp", "Lampe", r), "Tischlampe · table lamp: a lamp");
+        ok(MeaningSource.kindOfLastPart("front doors", "Tür", r), "Haustüren · front doors: doors");
+        ok(!MeaningSource.kindOfLastPart("influence", "Fluss", r), "Einfluss · influence: not a river");
+        ok(!MeaningSource.kindOfLastPart(null, "Lampe", r), "no English: no last part's picture");
         // a thing: a photo tagged with the word comes before Wikipedia's first picture (Snow → a train in the snow)
         StockPhotos.key = "k";
         Lookup snow = new Lookup("snow", Lang.EN, java.util.Arrays.asList(
