@@ -140,6 +140,11 @@ final class Speech {
      * before. The rate is for this text only: the next one is said at the normal rate again.
      */
     static void speak(Context c, String text, Lang l, float rate) {
+        speak(c, text, l, rate, null);
+    }
+
+    /** As above, with an accent of the language when the phone has a voice for it (Locale.UK, Locale.US). */
+    static void speak(Context c, String text, Lang l, float rate, Locale accent) {
         if (text == null || l == null) return;
         String t = text.trim();
         if (t.isEmpty()) return;
@@ -152,7 +157,7 @@ final class Speech {
         }
         if (!ready) {
             final String said = t;
-            pending = () -> speak(app, said, l, rate);
+            pending = () -> speak(app, said, l, rate, accent);
             return;
         }
         if (!available.contains(l)) {
@@ -164,7 +169,8 @@ final class Speech {
         // and that rate (not 1) is set back afterwards
         float normal = otherRate ? systemRate(app) : 1f;
         try {
-            tts.setLanguage(locale(l));
+            Locale use = accent != null && tts.isLanguageAvailable(accent) >= TextToSpeech.LANG_COUNTRY_AVAILABLE ? accent : locale(l);
+            tts.setLanguage(use);
             // the engine takes the rate with the text when it is queued, so it is set back right after
             if (otherRate) tts.setSpeechRate(rate * normal);
             tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "trilingo-speech");

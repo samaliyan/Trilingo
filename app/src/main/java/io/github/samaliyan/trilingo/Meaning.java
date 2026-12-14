@@ -45,6 +45,8 @@ final class Meaning {
     final List<String> audio = new ArrayList<>();
     /** English: the British and the American pronunciation, each with its recording ("" when there is none). */
     String ipaUk = "", ipaUs = "", audioUk = "", audioUs = "";
+    /** Wiktionary's British and American recordings (Wikimedia Commons), when the dictionary's cannot be played. */
+    String audioUkAlt = "", audioUsAlt = "";
     /** Words this one is often used with ("make a decision", "ein Haus bauen"). */
     final List<String> collocations = new ArrayList<>();
     /** Where the word comes from, in one sentence ("" when unknown). */
@@ -468,6 +470,32 @@ final class Meaning {
             case "blend": return pos.size() > 2 ? "a blend of " + String.join(" and ", pos.subList(1, pos.size())) : "";
             case "doublet": return pos.size() > 1 ? "doublet of " + pos.get(1) : "";
             default: return "";
+        }
+    }
+
+    /**
+     * The British and American recordings of an English Wiktionary page ({{audio|en|En-uk-water.ogg|Audio (UK)}},
+     * {{audio|en|en-us-water.ogg|Audio (US)}}): as the word's own when the dictionary has none, else as the
+     * second choice of each button.
+     */
+    static void englishAudio(Meaning m, String wikitext) {
+        Matcher a = Pattern.compile("\\{\\{audio\\|en\\|([^|}]+\\.(?:ogg|oga|mp3|wav|flac))\\|?([^}]*)\\}\\}", Pattern.CASE_INSENSITIVE)
+                .matcher(englishSection(wikitext));
+        String uk = "", us = "";
+        while (a.find()) {
+            String f = a.group(1).trim(), what = (f + " " + a.group(2)).toLowerCase(Locale.ROOT);
+            boolean isUk = what.matches(".*(\\buk\\b|-uk-|\\bgb\\b|british|\\brp\\b|received pronunciation|southern england).*");
+            boolean isUs = what.matches(".*(\\bus\\b|-us-|gen am|general american|american).*");
+            if (isUk && !isUs && uk.isEmpty()) uk = fileUrl(f, 0);
+            else if (isUs && !isUk && us.isEmpty()) us = fileUrl(f, 0);
+        }
+        if (!uk.isEmpty()) {
+            if (m.audioUk.isEmpty()) m.audioUk = uk;
+            else if (!m.audioUk.equals(uk)) m.audioUkAlt = uk;
+        }
+        if (!us.isEmpty()) {
+            if (m.audioUs.isEmpty()) m.audioUs = us;
+            else if (!m.audioUs.equals(us)) m.audioUsAlt = us;
         }
     }
 

@@ -197,6 +197,17 @@ public final class LearnTest {
         ok(Meaning.wikipediaImage("{\"type\":\"standard\",\"title\":\"Triangle\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/Triangle_illustration.svg/330px-Triangle_illustration.svg.png\"}}").contains("Triangle"), "Triangle: its drawing");
         ok(Meaning.wikipediaImage("{\"type\":\"standard\",\"title\":\"Map\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/World_map_1689.jpg\"}}").contains("map"), "Map: a map");
         eq("", Meaning.wikipediaImage("{\"type\":\"standard\",\"title\":\"Water\",\"thumbnail\":{\"source\":\"https://upload.wikimedia.org/x/H2O_2D_labelled.svg/330px-H2O_2D_labelled.svg.png\"}}"), "Water: still no formula");
+        // Wiktionary's British and American recordings: the second choice of the UK and US buttons
+        String wt = "==English==\n===Pronunciation===\n* {{a|UK}} {{IPA|en|/ˈwɔːtə/}}\n* {{audio|en|En-uk-water.ogg|a=UK}}\n"
+                + "* {{a|US}} {{IPA|en|/ˈwɔtɚ/}}\n* {{audio|en|en-us-water.ogg|a=US}}\n* {{audio|en|LL-Q1860 (eng)-Vealhurl-water.wav}}\n";
+        Meaning wa = new Meaning(Lang.EN, "water");
+        wa.audioUk = "https://api.dictionaryapi.dev/media/pronunciations/en/water-uk.mp3";
+        wa.audioUs = "https://api.dictionaryapi.dev/media/pronunciations/en/water-us.mp3";
+        Meaning.englishAudio(wa, wt);
+        ok(wa.audioUkAlt.contains("En-uk-water.ogg") && wa.audioUsAlt.contains("en-us-water.ogg"), "water: Wiktionary's UK and US recordings second (" + wa.audioUkAlt + ")");
+        Meaning wb = new Meaning(Lang.EN, "water");
+        Meaning.englishAudio(wb, wt);
+        ok(wb.audioUk.contains("En-uk") && wb.audioUs.contains("en-us") && wb.audioUkAlt.isEmpty(), "no dictionary recording: Wiktionary's are the word's own");
         // a Wiktionary picture is of one numbered meaning: the word's own picture is of its first meaning; for
         // an English word, of the meaning translated so (pages as German Wiktionary has them)
         eq("[2]", Meaning.senseNumbers("2").toString(), "meaning 2");

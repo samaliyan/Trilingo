@@ -593,11 +593,14 @@ final class MeaningView {
             // British and American recordings, each its own button
             LinearLayout uk = ui.actionTile(Icons.Kind.SPEAK, act.getString(R.string.listen_uk));
             uk.setContentDescription(act.getString(R.string.listen_uk_desc));
-            uk.setOnClickListener(v -> voice.play(m.audioUk, () -> host.speak(m.word, l.source)));
+            // the dictionary's recording, else Wiktionary's, else the phone's voice with that accent
+            uk.setOnClickListener(v -> voice.play(m.audioUk, () -> voice.play(m.audioUkAlt,
+                    () -> Speech.speak(act, m.word, Lang.EN, 1f, java.util.Locale.UK))));
             row.addView(uk, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             LinearLayout us = ui.actionTile(Icons.Kind.SPEAK, act.getString(R.string.listen_us));
             us.setContentDescription(act.getString(R.string.listen_us_desc));
-            us.setOnClickListener(v -> voice.play(m.audioUs, () -> host.speak(m.word, l.source)));
+            us.setOnClickListener(v -> voice.play(m.audioUs, () -> voice.play(m.audioUsAlt,
+                    () -> Speech.speak(act, m.word, Lang.EN, 1f, java.util.Locale.US))));
             LinearLayout.LayoutParams up = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             up.leftMargin = ui.dp(8);
             row.addView(us, up);

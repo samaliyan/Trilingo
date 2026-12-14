@@ -406,6 +406,7 @@ final class MeaningSource {
                     own.collocations.addAll(Meaning.englishCollocations(wt));
                     own.origin = Meaning.englishOrigin(wt);
                     Meaning.label(own, Meaning.englishLabels(wt));
+                    Meaning.englishAudio(own, wt);
                 } catch (IOException e) {
                     // the family is extra; the meanings are enough
                 }
@@ -432,6 +433,8 @@ final class MeaningSource {
         if (other.audioUk.isEmpty() && other.audioUs.isEmpty()) {
             other.audioUk = first.audioUk;
             other.audioUs = first.audioUs;
+            other.audioUkAlt = first.audioUkAlt;
+            other.audioUsAlt = first.audioUsAlt;
             other.ipaUk = first.ipaUk;
             other.ipaUs = first.ipaUs;
         }
