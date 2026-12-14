@@ -113,6 +113,34 @@ final class Net {
         return c;
     }
 
+    /**
+     * GET as bytes, following redirects from one protocol to the other too (http ↔ https, which
+     * HttpURLConnection does not); a link without a protocol (//host/…) as https. At most {@code max} bytes.
+     */
+    static byte[] bytes(String url, int max) throws IOException {
+        String u = url.startsWith("//") ? "https:" + url : url;
+        for (int hop = 0; hop < 5; hop++) {
+            HttpURLConnection c = open(u);
+            c.setInstanceFollowRedirects(false);
+            try {
+                int code = c.getResponseCode();
+                if (code / 100 == 3) {
+                    String to = c.getHeaderField("Location");
+                    if (to == null || to.isEmpty()) throw new IOException("HTTP " + code + " without a place");
+                    u = new URL(new URL(u), to).toString();
+                    continue;
+                }
+                if (code / 100 != 2) throw new IOException("HTTP " + code);
+                byte[] b = read(c.getInputStream());
+                if (b.length == 0 || b.length > max) throw new IOException("size " + b.length);
+                return b;
+            } finally {
+                c.disconnect();
+            }
+        }
+        throw new IOException("too many redirects");
+    }
+
     /** GET as text; "" for a missing page (404). */
     static String get(String url) throws IOException {
         HttpURLConnection c = open(url);

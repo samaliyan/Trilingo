@@ -593,11 +593,11 @@ final class MeaningView {
             // British and American recordings, each its own button
             LinearLayout uk = ui.actionTile(Icons.Kind.SPEAK, act.getString(R.string.listen_uk));
             uk.setContentDescription(act.getString(R.string.listen_uk_desc));
-            uk.setOnClickListener(v -> voice.play(m.audioUk));
+            uk.setOnClickListener(v -> voice.play(m.audioUk, () -> host.speak(m.word, l.source)));
             row.addView(uk, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             LinearLayout us = ui.actionTile(Icons.Kind.SPEAK, act.getString(R.string.listen_us));
             us.setContentDescription(act.getString(R.string.listen_us_desc));
-            us.setOnClickListener(v -> voice.play(m.audioUs));
+            us.setOnClickListener(v -> voice.play(m.audioUs, () -> host.speak(m.word, l.source)));
             LinearLayout.LayoutParams up = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             up.leftMargin = ui.dp(8);
             row.addView(us, up);
@@ -605,7 +605,7 @@ final class MeaningView {
             LinearLayout listen = ui.actionTile(Icons.Kind.SPEAK, act.getString(R.string.listen));
             listen.setContentDescription(act.getString(real ? R.string.listen_real : R.string.listen_tts, l.source.label));
             listen.setOnClickListener(v -> {
-                if (real) voice.play(m.audio.get(0));
+                if (real) voice.play(m.audio.get(0), any ? () -> host.speak(m.word, l.source) : null);
                 else host.speak(m.word, l.source);
             });
             listen.setEnabled(any);

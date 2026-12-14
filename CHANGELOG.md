@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.55 — 2026-12-14
+
+- **The UK and US buttons (and every recording) play again**: the app downloads the recording itself first (following a server's redirect from one protocol to the other, which the phone's player does not), then plays it from the phone; when it still cannot, the phone's voice says the word instead of "Could not play the sound".
+
 ## 1.54 — 2026-12-13
 
 - **An English word the German gives as a noun shown in Persian as a verb** (doings → Taten · انجام می دهد; usefulness → Nützlichkeit · مفید بودن): the German noun asked into Persian (کارها; سودمندی). When the German noun is answered with a verb too (hits → Treffer · ضربه بزنید; strikes → Streiks · اعتصاب می کند): the first word of the service's own Persian noun group (اصابت; اعتصاب).

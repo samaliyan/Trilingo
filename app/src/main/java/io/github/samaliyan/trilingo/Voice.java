@@ -77,25 +77,76 @@ final class Voice {
         mine.delete();
     }
 
+    /** Plays a recording: a file, or a link (downloaded first); a toast when it cannot be played. */
     void play(String url) {
+        play(url, null);
+    }
+
+    /**
+     * Plays the recording at {@code url}. A link is downloaded by the app itself first (a server that answers the
+     * phone's player with a redirect to another protocol or a refusal still answers the app), then played from
+     * the cache; when that fails, {@code otherwise} runs (the phone's voice), else a toast says so.
+     */
+    void play(String url, Runnable otherwise) {
+        if (url == null || url.isEmpty()) {
+            failed(otherwise);
+            return;
+        }
+        if (!url.startsWith("http") && !url.startsWith("//")) {
+            playFile(url, otherwise);
+            return;
+        }
+        stopPlaying();
+        final int ask = ++asked;
+        File f = new File(act.getCacheDir(), "sound_" + Integer.toHexString(url.hashCode()) + ".mp3");
+        if (f.length() > 0) {
+            playFile(f.getAbsolutePath(), otherwise);
+            return;
+        }
+        Net.run(() -> {
+            byte[] b = Net.bytes(url, 4 * 1024 * 1024);
+            File tmp = new File(f.getPath() + ".part");
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(tmp)) {
+                o.write(b);
+            }
+            if (!tmp.renameTo(f)) throw new IOException("not saved");
+            return f;
+        }, (file, e) -> {
+            if (ask != asked || act.isFinishing()) return;      // another sound was asked for meanwhile
+            if (file == null) failed(otherwise);
+            else playFile(file.getAbsolutePath(), otherwise);
+        });
+    }
+
+    /** The number of the last sound asked for: a download that ends after another was asked is not played. */
+    private int asked;
+
+    private void failed(Runnable otherwise) {
+        if (otherwise != null) otherwise.run();
+        else Toast.makeText(act, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+    }
+
+    private void playFile(String path, Runnable otherwise) {
         stopPlaying();
         MediaPlayer p = new MediaPlayer();
         player = p;
         try {
             p.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
-            p.setDataSource(url);
+            p.setDataSource(path);
             p.setOnPreparedListener(MediaPlayer::start);
             p.setOnCompletionListener(mp -> stopPlaying());
             p.setOnErrorListener((mp, what, extra) -> {
                 stopPlaying();
-                Toast.makeText(act, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+                // a file that cannot be played is not kept
+                if (path.contains("/sound_")) new File(path).delete();
+                failed(otherwise);
                 return true;
             });
             p.prepareAsync();
         } catch (IOException | RuntimeException e) {
             stopPlaying();
-            Toast.makeText(act, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+            failed(otherwise);
         }
     }
 
