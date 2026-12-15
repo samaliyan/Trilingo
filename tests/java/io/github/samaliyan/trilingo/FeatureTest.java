@@ -617,7 +617,23 @@ public class FeatureTest {
                 {"Die Kündigungsfrist endet am 31.03.2027, das Mietverhältnis am 30.06.2027.", O, ""},
                 {"Die Miete ist am 03.03.2027 fällig und am 01.04.2027 die nächste Erhöhung.", O, ""},
                 {"Bitte zahlen Sie bis zum 15.03.2027, am 16.03.2027 beginnt das Mahnverfahren.", O, ""},
-                {"Am 10.03.2027 um 9 Uhr ist der Zugang zur Wohnung zu gewähren.", A, "9:00"}};
+                {"Am 10.03.2027 um 9 Uhr ist der Zugang zur Wohnung zu gewähren.", A, "9:00"},
+                // review 17: adjectives are no verbs, stative passives no past facts, setting passives stay deadlines
+                {"Ihr nächster Gesprächstermin beim Jobcenter, Raum 3.14, ist am 10.03.2027.", A, ""},
+                {"Bitte zahlen Sie die Miete und die anteiligen Nebenkosten am 03.03.2027.", D, ""},
+                {"Der Termin, den Sie telefonisch vereinbart haben, ist am 10.03.2027.", A, ""},
+                {"Am 10.03.2027 um 19 Uhr sind Sie herzlich zum Elternabend eingeladen.", A, "19:00"},
+                {"Für den 10.03.2027 um 10 Uhr ist eine Besichtigung der Wohnung geplant.", A, "10:00"},
+                {"Am 10.03.2027 haben Sie Ihren Termin wie vereinbart.", A, ""},
+                {"Die angeforderten Unterlagen wurden bis zum 01.03.2027 nicht vorgelegt.", O, ""},
+                {"Ihre Aufenthaltserlaubnis wurde bis zum 31.03.2027 erteilt.", D, ""},
+                {"Am 10.03.2027 sind im Bürgeramt längere Wartezeiten zu befürchten.", O, ""},
+                {"Die Nachzahlung ist am 15.03.2027 fällig, nicht zu verwechseln mit der monatlichen Rate.", D, ""},
+                {"Am 15.03.2027 schicken wir Ihnen ein Merkblatt, wie die Unterlagen einzureichen sind.", O, ""},
+                {"Am 15.03.2027 erklären wir Ihnen, wie der Restbetrag zu zahlen ist.", O, ""},
+                {"Nach Ihrem abgeschlossenen Integrationskurs findet am 10.03.2027 der Abschlusstest statt.", A, ""},
+                {"Finanzamt Köln-Süd, Fristenstelle, Köln, den 15.12.2026", O, ""},
+                {"Ihr Widerspruch, per E-Mail eingegangen am 01.03.2027, wird geprüft.", O, ""}};
         eq(Letters.Date.OTHER, l.analyze("Ihre Unterlagen sind am 01.12.2026 bei uns eingegangen, Ihr Termin ist am 10.03.2027 um 9 Uhr.").dates.get(0).kind,
                 "a past arrival is no deadline");
         for (String chain : new String[]{"Die Raten sind am 15.03.2027 und am 15.04.2027 fällig.",
