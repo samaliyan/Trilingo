@@ -340,6 +340,22 @@ public class FeatureTest {
                 "Hiermit lehnen wir Ihren Antrag ab\nRechtsbehelfsbelehrung"})
             ok(!l.analyze(le).kinds.isEmpty(), "a line end before a new sentence: " + le);
         ok(l.analyze("Bitte lehnen Sie das Angebot nicht ab.").kinds.stream().noneMatch(e -> e.label.contains("Ablehnung")), "bitte lehnen Sie … nicht ab");
+        String[] appts = {"Bitte kommen Sie am 12.03.2027 zum vereinbarten Gespräch um 9 Uhr.",
+                "Wir bitten Sie, am 12.03.2027 im Jobcenter um 9:30 Uhr vorzusprechen.",
+                "Die Verhandlung findet am 12.03.2027, Saal 2.14, um 10:30 Uhr statt.",
+                "Die Ablesung der Heizkostenverteiler erfolgt am 12.03.2027 in der Zeit von 8:00 bis 12:00 Uhr.",
+                "Am 12.03.2027 wird zwischen 8 und 14 Uhr das Wasser abgestellt.", "Wir erwarten Sie am 12.03.2027 bereits um 8:45 Uhr.",
+                "Integrationskurs ab 01.04.2027, montags bis freitags 8:30 Uhr",
+                "Die Maßnahme findet vom 01.04.2027 bis 30.06.2027 statt, jeweils von 8:00 bis 12:00 Uhr.",
+                "Kurs vom 01.04.2027 bis 30.06.2027, Beginn: 8:30 Uhr", "Seminar vom 12.03.2027 bis 14.03.2027 jeweils 8:30 Uhr"};
+        for (String ap2 : appts)
+            for (Letters.Date d : l.analyze(ap2).dates) eq(Letters.Date.APPOINTMENT, d.kind, "an appointment with its time further on: " + ap2 + " " + d.date);
+        eq("9:30", l.analyze("Ihr Termin am 12.03.2027 (Donnerstag) um 9:30 Uhr").dates.get(0).time, "a weekday in brackets");
+        Letters.Report dz = l.analyze("Datum: 12.03.2027 Zeit: 9:30 Uhr");
+        eq("9:30", dz.dates.get(0).time, "Zeit:");
+        Letters.Report ef = l.analyze("Einspruchsfrist: Vom 01.03.2027 bis 31.03.2027");
+        eq(Letters.Date.DEADLINE, ef.dates.get(1).kind, "a deadline period after a heading");
+        eq("4711", Letters.firstNumber("4711 01.03.2027 0815 2 3 4 5 6 7 8 9 10 11"), "a date is no part of a number");
         eq("12 150785 M 123 4567", Letters.firstNumber("12 150785 M 123 4567 8901 2345 6789 0123"), "a pension number with spaces");
         eq("21 815 08150 0301", Letters.firstNumber("21 815 08150 0301 4711 4711 4711 4711"), "a tax number with spaces");
         for (String per2 : new String[]{"Zahlbar innerhalb von 14 Tagen, Zeitraum 01.12.2026 bis 31.12.2026",
