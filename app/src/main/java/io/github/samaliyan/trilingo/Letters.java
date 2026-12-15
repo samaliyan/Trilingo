@@ -149,12 +149,19 @@ final class Letters {
                     + "\\s*:?\\s*(?:(?:am|vom)\\s+)?(?:\\p{L}+\\.?,?\\s+)?" + RANGE_START,
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** "Frist: 1. März bis 15. März 2027": a deadline given as a period (the word right before its start). */
+    // (only small words between: "Die Einspruchsfrist läuft vom …", not "Frist für Unterlagen aus dem Zeitraum …",
+    // whose capitalised nouns say the period is what the papers are about)
     private static final Pattern RANGE_DEADLINE = Pattern.compile(
-            "(frist\\p{L}*|spätestens|fällig\\p{L}*)\\s*:?\\s*(?:(?:am|vom|zwischen)\\s+)?" + RANGE_START,
+            "(\\p{L}*frist\\p{L}*|spätestens|fällig\\p{L}*|einzureichen|nachzureichen|vorzulegen|endet)\\s*:?"
+                    + "(?:\\s+(?-i:\\p{Ll}+)){0,4}\\s*" + RANGE_START,
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-    /** A date at the end of the text before it: the end of a period, skipped when looking for the first date's time. */
-    private static final Pattern RANGE_TO = Pattern.compile(TO + "$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-    private static final Pattern HOURS = Pattern.compile("(öffnungs|sprech|service|geschäfts)zeit|\\bMo\\.?\\s*-",
+    /**
+     * What may stand between a date and its time: "um", "ab", "von", "gegen", "zwischen", "bis" (a deadline's
+     * hour), "Beginn:", "Uhrzeit:", "jeweils", a comma, dash or ";". Anything else (office hours, a room, a
+     * phone number, another sentence part) and the time is not this date's: better none than a wrong one.
+     */
+    private static final Pattern TIME_GAP = Pattern.compile(
+            "^[\\s,;:–\\-]*(?:(?:jeweils|Beginn|Uhrzeit|um|ab|von|gegen|zwischen|bis)\\s*:?[\\s,]*)*$",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A sentence's end: a line break, "! ", "? ", or ". " after a word (not a short abbreviation), a year, ")", "€" or a quote. */
     private static final Pattern SENTENCE_END = Pattern.compile(
@@ -266,24 +273,15 @@ final class Letters {
                     : RANGE_DEADLINE.matcher(near).find() ? Date.DEADLINE : Date.OTHER)
                     : dl > ap ? Date.DEADLINE : ap >= 0 ? Date.APPOINTMENT : Date.OTHER;
             // the time of an appointment: just after the date in its sentence ("am 12.03.2027 um 9:30 Uhr")
-            // up to the next date (a time after it is that date's), but not the end of this date's period
-            // ("vom 01.04. bis 05.04.2027 jeweils von 8:30 Uhr") nor a date in brackets ("(statt 03.03.2027) um 9 Uhr")
+            // (in its sentence, before the next date; a span's start: "von 9:00 bis 11:00 Uhr" is 9:00)
             String after = t.substring(d.end(), Math.min(t.length(), d.end() + 80));
             int end = sentenceEnd(after);
             Matcher next = DATE.matcher(after);
-            while (next.find() && next.start() < end) {
-                String pre = after.substring(0, next.start());
-                boolean inBrackets = pre.lastIndexOf('(') > pre.lastIndexOf(')');
-                if (!inBrackets && !RANGE_TO.matcher(pre).find()) {
-                    end = next.start();
-                    break;
-                }
-            }
+            if (next.find()) end = Math.min(end, next.start());
             after = after.substring(0, end);
             Matcher tm = TIME.matcher(after);
             String time = "";
-            // the first time of day after the date; none after opening hours ("Sprechzeiten Mo-Fr 8 - 12 Uhr")
-            boolean found = tm.find() && !HOURS.matcher(after.substring(0, tm.start())).find();
+            boolean found = tm.find() && TIME_GAP.matcher(after.substring(0, tm.start())).matches();
             if (found) {
                 int h = Integer.parseInt(tm.group(1) != null ? tm.group(1) : tm.group(3)), min = tm.group(1) != null ? Integer.parseInt(tm.group(2)) : 0;
                 // only a real time of day ("25 Uhr" is none)
@@ -313,16 +311,21 @@ final class Letters {
         return m.find() ? m.start() : s.length();
     }
 
+    /**
+     * The number at the start of {@code num}, which ran into other numbers: groups up to 20 characters, ended
+     * after a long group (6 characters or more) unless a court's or a pension number's letters follow
+     * ("S 12 AS 345/26", "12 150785 M 123").
+     */
     static String firstNumber(String num) {
         StringBuilder b = new StringBuilder();
         String[] tokens = num.split(" ");
         for (int i = 0; i < tokens.length; i++) {
             String tk = tokens[i];
+            if (b.length() + 1 + tk.length() > 20 && b.length() > 0) break;
             if (b.length() > 0) b.append(' ');
             b.append(tk);
-            boolean digits = tk.matches(".*\\d.*");
-            // after a group with digits, on only to a court's letters ("AS") and their number
-            if (digits && (i + 1 >= tokens.length || !tokens[i + 1].matches("[A-Z]{1,4}"))) break;
+            boolean longGroup = tk.length() >= 6 && tk.matches(".*\\d.*");
+            if (longGroup && (i + 1 >= tokens.length || !tokens[i + 1].matches("[A-Z]{1,4}"))) break;
         }
         return b.toString();
     }

@@ -260,7 +260,8 @@ public class FeatureTest {
         eq(Letters.Date.OTHER, l.analyze("Bitte bringen Sie zum Termin die Kontoauszüge vom 01.01.2027 bis 31.03.2027 mit.").dates.get(1).kind,
                 "statements for a period are no appointment");
         ok(!l.analyze("Hiermit lehnen wir Ihren Antrag vom 01.02.2027 ab\nBegründung: fehlt").kinds.isEmpty(), "a refusal at a line end");
-        eq("9:30", l.analyze("Ihr Termin: Mittwoch, 10.03.2027 bzgl. Ihrer Arbeitsuche um 9:30 Uhr").dates.get(0).time, "bzgl. is no sentence end");
+        eq(Letters.Date.APPOINTMENT, l.analyze("Ihr Termin: Mittwoch, 10.03.2027 bzgl. Ihrer Arbeitsuche um 9:30 Uhr").dates.get(0).kind,
+                "an appointment with words between it and its time (shown without a time: better none than a wrong one)");
         eq(Arrays.asList("Kundennummer: 4711 0815"), l.analyze("Kundennummer: 4711 0815 TEL 030 12345678").references, "a reference before TEL");
         ok(l.analyze("Aktenzeichen: S 12 AS 345/26 4711 4711 4711 4711 4711 4711 4711").references.get(0).startsWith("Aktenzeichen: S 12 AS 345/26"),
                 "a too long number keeps its start");
@@ -303,14 +304,44 @@ public class FeatureTest {
                 {"Mittwoch, 10.03.2027 um 9:00 Uhr - Raum 2.14", "9:00"},
                 {"Bitte reichen Sie die Unterlagen spätestens am 31.03.2027 bis 12:00 Uhr ein.", "12:00"},
                 {"Ihr Termin: 10.03.2027; Uhrzeit: 9:30 Uhr", "9:30"},
-                {"Termin am 10.03.2027 (statt 03.03.2027) um 9 Uhr", "9:00"},
+                {"Termin am 10.03.2027 (statt 03.03.2027) um 9 Uhr", ""},
                 {"Hauptverhandlung am 10.03.2027 von 9.00 Uhr an im Saal 101.", "9:00"},
-                {"Der Kurs findet vom 01.04.2027 bis 05.04.2027 jeweils von 8:30 Uhr bis 15:00 Uhr statt.", "8:30"},
+
                 {"zwischen 8 und 12 Uhr am 10.03.2027", ""}};
         for (String[] tt : times) eq(tt[1], l.analyze(tt[0]).dates.get(0).time, "time: " + tt[0]);
         eq(Letters.Date.APPOINTMENT, l.analyze("Mittwoch, 10.03.2027 um 9:00 Uhr - Raum 2.14").dates.get(0).kind, "a time makes an appointment");
-        eq(Letters.Date.APPOINTMENT, l.analyze("Der Kurs findet vom 01.04.2027 bis 05.04.2027 jeweils von 8:30 Uhr bis 15:00 Uhr statt.").dates.get(1).kind,
-                "a course over days");
+        Letters.Report course = l.analyze("Der Kurs findet vom 01.04.2027 bis 05.04.2027 jeweils von 8:30 Uhr bis 15:00 Uhr statt.");
+        eq(Letters.Date.APPOINTMENT, course.dates.get(1).kind, "a course over days");
+        eq("8:30", course.dates.get(1).time, "a course's daily time");
+        String[] notThisTime = {"Für Rückfragen zu unserem Schreiben vom 01.03.2027 sind wir montags bis freitags von 8 bis 16 Uhr erreichbar.",
+                "Bei Fragen zu Ihrem Bescheid vom 01.03.2027 erreichen Sie uns telefonisch Mo. bis Fr. 8 - 12 Uhr.",
+                "Datum: 01.03.2027 Telefon: 030 123 (Mo.–Fr. 8–12 Uhr)",
+                "Ihr Termin am 10.03.2027; bitte rufen Sie uns bei Verhinderung von 8 bis 12 Uhr an.",
+                "Bitte zahlen Sie den Betrag bis zum 15.03.2027; Rückfragen Mo–Fr 8–16 Uhr",
+                "Zu Ihrem Antrag vom 05.01.2027 haben Sie bis zum 15.03.2027, 12 Uhr, Gelegenheit zur Stellungnahme.",
+                "Wir haben Ihren Widerspruch vom 05.01.2027 erhalten und bitten Sie, bis 15.03.2027 um 12 Uhr fehlende Unterlagen vorzulegen.",
+                "1. Termin: 10.03.2027 (2. Termin: 17.03.2027, 14 Uhr)",
+                "Termin: 10.03.2027, Raum 3 - 9:30 Uhr", "Behandlungstermin 10.03.2027, Zimmer 12 – 10 Uhr",
+                "Termin am 10.03.2027 in Raum 1.05 – 10:00 Uhr"};
+        for (String nt : notThisTime) {
+            Letters.Date first = l.analyze(nt).dates.get(0);
+            eq("", first.time, "no time that is not the date's: " + nt);
+        }
+        eq("12:00", l.analyze("Zu Ihrem Antrag vom 05.01.2027 haben Sie bis zum 15.03.2027, 12 Uhr, Gelegenheit zur Stellungnahme.").dates.get(1).time,
+                "the deadline keeps its hour");
+        eq(Letters.Date.OTHER, l.analyze("Zu Ihrem Antrag vom 05.01.2027 reichen Sie bitte bis 15.03.2027, 12:00 Uhr, die Kontoauszüge ein.").dates.get(0).kind,
+                "the application's date stays a date");
+        for (String fr : new String[]{"Die Einspruchsfrist läuft vom 01.03.2027 bis 01.04.2027.", "Die Unterlagen sind einzureichen vom 01.03.2027 bis 15.03.2027."}) {
+            Letters.Report pr = l.analyze(fr);
+            eq(Letters.Date.DEADLINE, pr.dates.get(pr.dates.size() - 1).kind, "a deadline period's end: " + fr);
+        }
+        for (String le : new String[]{"Wir laden Sie zu einem Gespräch ein\nBitte bringen Sie den Ausweis mit.",
+                "Wir lehnen die Kostenübernahme ab\nGegen diesen Bescheid können Sie Widerspruch einlegen.",
+                "Hiermit lehnen wir Ihren Antrag ab\nRechtsbehelfsbelehrung"})
+            ok(!l.analyze(le).kinds.isEmpty(), "a line end before a new sentence: " + le);
+        ok(l.analyze("Bitte lehnen Sie das Angebot nicht ab.").kinds.stream().noneMatch(e -> e.label.contains("Ablehnung")), "bitte lehnen Sie … nicht ab");
+        eq("12 150785 M 123 4567", Letters.firstNumber("12 150785 M 123 4567 8901 2345 6789 0123"), "a pension number with spaces");
+        eq("21 815 08150 0301", Letters.firstNumber("21 815 08150 0301 4711 4711 4711 4711"), "a tax number with spaces");
         for (String per2 : new String[]{"Zahlbar innerhalb von 14 Tagen, Zeitraum 01.12.2026 bis 31.12.2026",
                 "Der Betrag ist fällig für den Zeitraum 01.01.2027 bis 31.03.2027.", "Nachzureichen sind Kontoauszüge vom 01.10.2026 bis 31.12.2026.",
                 "Vorzulegen sind die Kontoauszüge vom 01.10.2026 bis zum 31.12.2026.", "Fälligkeit: Leistungszeitraum 01.12.2026 - 31.12.2026",
