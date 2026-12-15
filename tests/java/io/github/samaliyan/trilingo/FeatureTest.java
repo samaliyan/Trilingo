@@ -417,6 +417,35 @@ public class FeatureTest {
         Letters.Report lg = l.analyze("Der Lehrgang findet vom 10.03.2027, 9:00 Uhr, bis 14.03.2027, 16:00 Uhr statt.");
         eq(Letters.Date.APPOINTMENT, lg.dates.get(1).kind, "a period's end after the first day's time");
         eq("", lg.dates.get(1).time, "the end's time is when it ends, not when to come");
+        // review 10: a deadline before the appointment is no period's end; "zum" with a time; -datum stems; hours after the time
+        for (String dl2 : new String[]{"Bitte bestätigen Sie Ihren Termin am 20.03.2027 um 10:00 Uhr bis zum 15.03.2027.",
+                "Bitte sagen Sie den Termin am 20.03.2027 um 9 Uhr bis zum 18.03.2027 ab, falls Sie verhindert sind.",
+                "Bitte melden Sie sich für den Kurs am 20.03.2027 um 9 Uhr bis 15.03.2027 an."}) {
+            Letters.Report rr = l.analyze(dl2);
+            eq(Letters.Date.APPOINTMENT, rr.dates.get(0).kind, "the appointment: " + dl2);
+            eq(Letters.Date.DEADLINE, rr.dates.get(1).kind, "the deadline before it: " + dl2);
+        }
+        String[][] zumTimes = {{"Bitte finden Sie sich zum 10.03.2027 um 9 Uhr in Zimmer 12 ein.", "9:00"},
+                {"Wir bitten Sie, sich zum 10.03.2027 um 9:00 Uhr in Zimmer 12 einzufinden.", "9:00"},
+                {"Bitte stellen Sie sich zum 10.03.2027 um 9 Uhr bei Frau Meyer vor.", "9:00"},
+                {"Sie sind zum 10.03.2027 um 9:00 Uhr in unser Büro geladen.", "9:00"},
+                {"Der Umzug erfolgt zum 31.03.2027 um 8 Uhr.", "8:00"},
+                {"Startdatum: 10.03.2027, 8:30 Uhr", "8:30"}, {"Ihr Kurs: Startdatum 10.03.2027 um 8:30 Uhr", "8:30"},
+                {"Abholdatum: 10.03.2027, 10:00 Uhr", "10:00"}, {"Prüfdatum: 10.03.2027 um 9 Uhr", "9:00"},
+                {"Kursstartdatum: 10.03.2027 um 9 Uhr", "9:00"}, {"Ihr Termin: Vorstellungsgesprächsdatum 10.03.2027 um 9 Uhr", "9:00"}};
+        for (String[] zt : zumTimes) {
+            Letters.Date d0 = l.analyze(zt[0]).dates.get(0);
+            eq(Letters.Date.APPOINTMENT, d0.kind, "an appointment: " + zt[0]);
+            eq(zt[1], d0.time, "its time: " + zt[0]);
+        }
+        eq(Letters.Date.OTHER, l.analyze("Kündigung zum 31.03.2027 um 12 Uhr").dates.get(0).kind, "a notice's date");
+        for (String ap4 : new String[]{"Ihr Praktikum beginnt am 01.04.2027 und findet montags bis freitags von 8 bis 16 Uhr statt.",
+                "Am 10.03.2027 findet in Raum 3 um 9 Uhr Ihr Beratungsgespräch statt; Sie erreichen uns unter 0800.",
+                "Ihre Maßnahme beginnt am 01.04.2027 im Bildungszentrum um 8 Uhr, das Sie mit der Linie 5 erreichen.",
+                "Der Strom wird am 10.03.2027 nur von 9 bis 11 Uhr abgeschaltet."})
+            eq(Letters.Date.APPOINTMENT, l.analyze(ap4).dates.get(0).kind, "still an appointment: " + ap4);
+        Letters.Report perNoYear = l.analyze("Die Maßnahme findet vom 10.03. bis 14.03.2027 statt.");
+        eq(Letters.Date.APPOINTMENT, perNoYear.dates.get(perNoYear.dates.size() - 1).kind, "a period without the start's year");
         ok(l.analyze("Der Antrag muss am 31.03.2027 bis 24 Uhr bei uns eingegangen sein.").dates.get(0).kind != Letters.Date.APPOINTMENT,
                 "bis 24 Uhr is no appointment");
         Letters.Report dz = l.analyze("Datum: 12.03.2027 Zeit: 9:30 Uhr");
