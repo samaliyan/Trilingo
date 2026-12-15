@@ -372,6 +372,23 @@ public class FeatureTest {
             for (Letters.Date d : l.analyze(pl).dates)
                 ok(d.kind != Letters.Date.APPOINTMENT || d.date.equals("12.03.2027"), "a plain date is no appointment: " + pl + " " + d.date);
         eq("9:00", l.analyze("Ihr Termin zum 10.03.2027 um 9 Uhr").dates.get(0).time, "Termin zum keeps its time");
+        String[][] withTime = {{"Termindatum: 10.03.2027 Uhrzeit: 09:00 Uhr", "9:00"}, {"Prüfungsdatum: 10.03.2027 um 9:00 Uhr", "9:00"},
+                {"Verhandlungsdatum: 10.03.2027, 10:00 Uhr, Saal 12", "10:00"},
+                {"Bitte kommen Sie zum 10.03.2027 um 9:00 Uhr in unser Büro.", "9:00"},
+                {"Die Wohnungsübergabe erfolgt zum 31.03.2027 um 10 Uhr.", "10:00"},
+                {"Der Lehrgang findet vom 10.03.2027, 9:00 Uhr, bis 14.03.2027, 16:00 Uhr statt.", "9:00"}};
+        for (String[] wt : withTime) {
+            Letters.Date d0 = l.analyze(wt[0]).dates.get(0);
+            eq(Letters.Date.APPOINTMENT, d0.kind, "an appointment: " + wt[0]);
+            eq(wt[1], d0.time, "its time: " + wt[0]);
+        }
+        for (String ap3 : new String[]{"Bitte melden Sie sich am 10.03.2027 im Jobcenter, Raum 2.14, um 9:30 Uhr.",
+                "Am 10.03.2027 werden die Rauchmelder in Ihrer Wohnung zwischen 8 und 12 Uhr gewartet.",
+                "Die Anhörung am 10.03.2027 im Amtsgericht wird um 9 Uhr eröffnet.",
+                "Anschließend findet am 10.03.2027 in Raum 2 um 9 Uhr ein Gespräch statt.",
+                "Um Ihre Ziele zu erreichen, nehmen Sie am 10.03.2027 im Raum 3 um 9 Uhr an der Maßnahme teil.",
+                "Sehr geehrter Herr Ali, am 10.03.2027 findet in Raum 3 um 9 Uhr Ihr Beratungsgespräch statt."})
+            eq(Letters.Date.APPOINTMENT, l.analyze(ap3).dates.get(0).kind, "an appointment with words between: " + ap3);
         ok(l.analyze("Der Antrag muss am 31.03.2027 bis 24 Uhr bei uns eingegangen sein.").dates.get(0).kind != Letters.Date.APPOINTMENT,
                 "bis 24 Uhr is no appointment");
         Letters.Report dz = l.analyze("Datum: 12.03.2027 Zeit: 9:30 Uhr");
