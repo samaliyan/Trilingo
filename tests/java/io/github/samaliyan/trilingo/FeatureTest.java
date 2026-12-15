@@ -527,7 +527,7 @@ public class FeatureTest {
                 {"Ihren elektronischen Aufenthaltstitel erhalten Sie am 10.03.2027 um 10 Uhr in Zimmer 3.", A, "10:00"},
                 {"Die Schlüssel sind zum 31.03.2027 zurückzugeben.", D, ""}, {"Die Wohnung muss zum 31.03.2027 besenrein übergeben werden.", D, ""},
                 {"Die Anmeldung zum Kurs ist zum 15.03.2027, 12 Uhr, abzuschließen.", D, "12:00"},
-                {"Wir erwarten Ihre Zahlung zum 15.03.2027.", O, ""},
+                {"Wir erwarten Ihre Zahlung zum 15.03.2027.", D, ""},
                 {"Die Kündigung Ihres Kurses wird zum 31.03.2027 um 12 Uhr wirksam.", O, ""},
                 {"Am 10.03.2027 findet Ihr Termin statt.", A, ""}, {"Ihr Seminar findet am 10.03.2027 statt.", A, ""},
                 {"Am 10.03.2027 findet in Raum 3 um 9 Uhr Ihr Beratungsgespräch statt, bei Fragen rufen Sie uns an.", A, ""},
@@ -536,7 +536,29 @@ public class FeatureTest {
                 {"Die Unterlagen hätten bis zum 01.12.2026 vorliegen müssen.", O, ""}, {"Die Zahlung war fällig am 01.12.2026.", O, ""},
                 {"Bitte teilen Sie uns Ihren Zählerstand zum 31.12.2026 bis 15.01.2027 mit.", D, ""},
                 {"Der Betrag ist bis spätestens 15.03.2027 zu zahlen, sonst kommt der Gerichtsvollzieher am 20.03.2027 um 9 Uhr.", A, "9:00"},
-                {"Ihr Kind ist am 23.12.2026 spätestens um 12 Uhr abzuholen.", D, "12:00"}};
+                {"Ihr Kind ist am 23.12.2026 spätestens um 12 Uhr abzuholen.", D, "12:00"},
+                // review 14
+                {"Wir bitten Sie, am 10.03.2027 um 9 Uhr im Jobcenter vorbeizukommen.", A, "9:00"},
+                {"Sie müssen am 10.03.2027 um 9 Uhr persönlich anwesend sein.", A, "9:00"},
+                {"Bitte legen Sie am 10.03.2027 um 9 Uhr Ihren Ausweis vor.", A, "9:00"},
+                {"Am 10.03.2027 müssen Sie nicht persönlich anwesend sein.", O, ""},
+                {"Am 15.03.2027 werden Verzugszinsen in Höhe von 5 % berechnet.", O, ""},
+                {"Die Untersuchungsgebühr ist am 15.03.2027 fällig.", D, ""}, {"Die Gerichtskosten für die Verhandlung sind zum 15.03.2027 zu zahlen.", D, ""},
+                {"Die Frist wurde bis zum 31.03.2027 verlängert.", D, ""}, {"Ihr Antrag wurde bewilligt und die erste Rate ist am 15.01.2027 fällig.", D, ""},
+                {"Die Unterlagen sind am 15.03.2027, einem Montag, einzureichen.", D, ""},
+                {"Die Unterlagen sind am 15.03.2027 bis 12 Uhr, persönlich oder per Post, einzureichen.", D, "12:00"},
+                {"Bitte reichen Sie die Unterlagen am 15.03.2027, spätestens um 12 Uhr, ein.", D, "12:00"},
+                {"Am 10.03.2027 erhalten Sie die Ergebnisse der Prüfung.", O, ""}, {"Am 05.03.2027 bekommen Sie Ihren Termin per Post.", O, ""},
+                {"Die Bescheide vom 01.12.2026, 05.12.2026 und 10.12.2026 sind vorzulegen.", O, ""},
+                {"Falls Sie bis heute nicht gezahlt haben, kommt der Gerichtsvollzieher am 20.03.2027 um 9 Uhr.", A, "9:00"},
+                {"Der Termin am 10.03.2027 um 9 Uhr wird abgesagt.", O, ""}, {"Die Sprechstunde am 10.03.2027 um 9 Uhr fällt aus.", O, ""},
+                {"Zahlungstermin: 15.03.2027", D, ""}, {"Am 15.03.2027 endet die Widerspruchsfrist.", D, ""},
+                {"Die Anmeldung zum Kurs muss zum 15.03.2027 um 12 Uhr erfolgt sein.", D, "12:00"},
+                {"Ihre Unterlagen sind am 01.12.2026 bei uns eingegangen, Ihr Termin ist am 10.03.2027 um 9 Uhr.", A, "9:00"},
+                {"Die Kurse finden am 10.03.2027 und 17.03.2027 statt.", A, ""},
+                {"Am 24.12.2026 kommen Sie zu uns von 9 bis 12 Uhr, bitte beachten Sie die geänderten Öffnungszeiten.", O, ""}};
+        eq(Letters.Date.OTHER, l.analyze("Ihre Unterlagen sind am 01.12.2026 bei uns eingegangen, Ihr Termin ist am 10.03.2027 um 9 Uhr.").dates.get(0).kind,
+                "a past arrival is no deadline");
         for (String chain : new String[]{"Die Raten sind am 15.03.2027 und am 15.04.2027 fällig.",
                 "Die Vorauszahlungen sind am 10.03.2027, 10.06.2027, 10.09.2027 und 10.12.2027 zu entrichten."})
             for (Letters.Date d : l.analyze(chain).dates) eq(Letters.Date.DEADLINE, d.kind, "each date of a chain: " + chain + " " + d.date);
