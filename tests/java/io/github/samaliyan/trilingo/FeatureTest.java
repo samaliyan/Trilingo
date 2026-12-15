@@ -251,6 +251,20 @@ public class FeatureTest {
         ok(!l.analyze("Die Vermieterin teilt mit").senders.isEmpty(), "Vermieterin");
         ok(!l.analyze("Wir laden Sie hiermit zu einem Termin in unserem Jobcenter ein.").kinds.isEmpty(), "a long invitation");
         ok(!l.analyze("Hiermit lehnen wir Ihren Antrag ab").kinds.isEmpty(), "a refusal at the end of the text");
+        for (String app : new String[]{"Ihre Rechnung können Sie online einsehen. Laden Sie dazu unsere App herunter und loggen Sie sich mit Ihrer Kundennummer ein.",
+                "Laden Sie das Formular auf unserer Internetseite herunter und reichen Sie es bei uns ein.",
+                "Laden Sie die Nachweise im Portal hoch, wir sehen sie uns dann ein."})
+            ok(l.analyze(app).kinds.stream().noneMatch(e -> e.label.contains("Einladung")), "a download is no invitation: " + app);
+        eq(Letters.Date.OTHER, l.analyze("Leistungen werden für die Zeit vom 1. Januar 2027 bis 30. Juni 2027 bewilligt.").dates.get(1).kind,
+                "a period with month names");
+        eq(Letters.Date.OTHER, l.analyze("Bitte bringen Sie zum Termin die Kontoauszüge vom 01.01.2027 bis 31.03.2027 mit.").dates.get(1).kind,
+                "statements for a period are no appointment");
+        ok(!l.analyze("Hiermit lehnen wir Ihren Antrag vom 01.02.2027 ab\nBegründung: fehlt").kinds.isEmpty(), "a refusal at a line end");
+        eq("9:30", l.analyze("Ihr Termin: Mittwoch, 10.03.2027 bzgl. Ihrer Arbeitsuche um 9:30 Uhr").dates.get(0).time, "bzgl. is no sentence end");
+        eq(Arrays.asList("Kundennummer: 4711 0815"), l.analyze("Kundennummer: 4711 0815 TEL 030 12345678").references, "a reference before TEL");
+        eq(Arrays.asList("Aktenzeichen: S 12"), l.analyze("Aktenzeichen: S 12 AS 345/26 4711 4711 4711 4711 4711 4711 4711").references.size() == 1
+                && l.analyze("Aktenzeichen: S 12 AS 345/26 4711 4711 4711 4711 4711 4711 4711").references.get(0).startsWith("Aktenzeichen: S 12")
+                ? Arrays.asList("Aktenzeichen: S 12") : null, "a too long number keeps its start");
         // kinds that must not match ordinary words
         Letters.Report plain = l.analyze("Ich lade Sie herzlich ein, die Dokumente liegen bei. Die Abteilung ist zuständig.");
         eq(0, plain.kinds.size(), "no kind in a plain sentence: " + plain.kinds.stream().map(e -> e.label).reduce("", (x, y) -> x + y));
