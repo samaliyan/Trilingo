@@ -509,7 +509,39 @@ public class FeatureTest {
                 {"Bitte bringen Sie Ihr Kind zum 10.03.2027 um 8 Uhr in die Kita.", A, "8:00"},
                 {"Ihre Anhörung am 10.03.2027 beginnt um 9 Uhr, Fragen können Sie vorab stellen.", A, ""},
                 {"Termin: Montag, 10.03.2027 von 9 Uhr bis Mittwoch, 12.03.2027", A, ""},
-                {"Seminar: 10.03.2027 von 9 Uhr bis 12.03.2027 16 Uhr", A, ""}};
+                {"Seminar: 10.03.2027 von 9 Uhr bis 12.03.2027 16 Uhr", A, ""},
+                // review 13
+                {"Bitte reichen Sie die Unterlagen zum 15.03.2027 ein.", D, ""}, {"Bitte legen Sie die Kontoauszüge zum 15.03.2027 vor.", D, ""},
+                {"Zu Ihrem Termin am 10.03.2027 um 9 Uhr sind folgende Unterlagen vorzulegen: Pass, Mietvertrag.", A, "9:00"},
+                {"Der Gerichtsvollzieher kommt am 12.03.2027 um 9 Uhr, um die Wohnung zu räumen.", A, "9:00"},
+                {"Bitte erscheinen Sie am 10.03.2027 um 9 Uhr, um Ihre Unterlagen einzureichen.", A, "9:00"},
+                {"Bitte kommen Sie am 10.03.2027 um 9 Uhr und reichen Sie dort die Unterlagen ein.", A, "9:00"},
+                {"Die Rechnung vom 01.12.2026 ist sofort fällig.", O, ""}, {"Ab dem 01.04.2027 ist ein monatlicher Abschlag von 85 € zu zahlen.", O, ""},
+                {"Gemäß Bescheid vom 10.12.2026 ist der Betrag sofort zu zahlen.", O, ""}, {"Seit dem 01.01.2027 ist der Beitrag monatlich zu zahlen.", O, ""},
+                {"Der Strom ist am 10.03.2027 bis 14 Uhr abgeschaltet.", O, ""}, {"Die Straße ist am 10.03.2027 bis 16 Uhr gesperrt.", O, ""},
+                {"Die Kita betreut Ihr Kind am 23.12.2026 bis 12 Uhr.", O, ""},
+                {"Ihr Antrag wurde bewilligt; die erste Rate ist am 15.01.2027 fällig.", D, ""},
+                {"Wie bereits mitgeteilt wurde, ist der Restbetrag am 15.01.2027 fällig.", D, ""},
+                {"Nachdem wir Ihren Antrag erhalten haben, findet am 10.03.2027 um 9 Uhr das Gespräch statt.", A, "9:00"},
+                {"Da Ihr Ausweis abgelaufen war, kommen Sie bitte am 10.03.2027 um 9 Uhr zu uns.", A, "9:00"},
+                {"Ihren elektronischen Aufenthaltstitel erhalten Sie am 10.03.2027 um 10 Uhr in Zimmer 3.", A, "10:00"},
+                {"Die Schlüssel sind zum 31.03.2027 zurückzugeben.", D, ""}, {"Die Wohnung muss zum 31.03.2027 besenrein übergeben werden.", D, ""},
+                {"Die Anmeldung zum Kurs ist zum 15.03.2027, 12 Uhr, abzuschließen.", D, "12:00"},
+                {"Wir erwarten Ihre Zahlung zum 15.03.2027.", O, ""},
+                {"Die Kündigung Ihres Kurses wird zum 31.03.2027 um 12 Uhr wirksam.", O, ""},
+                {"Am 10.03.2027 findet Ihr Termin statt.", A, ""}, {"Ihr Seminar findet am 10.03.2027 statt.", A, ""},
+                {"Am 10.03.2027 findet in Raum 3 um 9 Uhr Ihr Beratungsgespräch statt, bei Fragen rufen Sie uns an.", A, ""},
+                {"Am 24.12.2026 kommen Sie bitte nur von 9 bis 12 Uhr, da wir danach geschlossen haben.", O, ""},
+                {"Am 24.12.2026 findet die Beratung nur von 9 bis 12 Uhr statt, danach ist das Büro geschlossen.", O, ""},
+                {"Die Unterlagen hätten bis zum 01.12.2026 vorliegen müssen.", O, ""}, {"Die Zahlung war fällig am 01.12.2026.", O, ""},
+                {"Bitte teilen Sie uns Ihren Zählerstand zum 31.12.2026 bis 15.01.2027 mit.", D, ""},
+                {"Der Betrag ist bis spätestens 15.03.2027 zu zahlen, sonst kommt der Gerichtsvollzieher am 20.03.2027 um 9 Uhr.", A, "9:00"},
+                {"Ihr Kind ist am 23.12.2026 spätestens um 12 Uhr abzuholen.", D, "12:00"}};
+        for (String chain : new String[]{"Die Raten sind am 15.03.2027 und am 15.04.2027 fällig.",
+                "Die Vorauszahlungen sind am 10.03.2027, 10.06.2027, 10.09.2027 und 10.12.2027 zu entrichten."})
+            for (Letters.Date d : l.analyze(chain).dates) eq(Letters.Date.DEADLINE, d.kind, "each date of a chain: " + chain + " " + d.date);
+        // digits outside 0-9 (a font's bold digits) must not crash the analysis
+        l.analyze("Termin am \uD835\uDFCF\uD835\uDFCE.\uD835\uDFCE\uD835\uDFD1.2027 um \uD835\uDFD7 Uhr, am ١٠.٠٣.٢٠٢٧ um ٩ Uhr");
         for (String[] c : clauses) {
             Letters.Report cr = l.analyze(c[0]);
             Letters.Date dl = cr.dates.get(cr.dates.size() - 1);
