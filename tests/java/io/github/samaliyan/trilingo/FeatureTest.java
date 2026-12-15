@@ -446,6 +446,41 @@ public class FeatureTest {
             eq(Letters.Date.APPOINTMENT, l.analyze(ap4).dates.get(0).kind, "still an appointment: " + ap4);
         Letters.Report perNoYear = l.analyze("Die Maßnahme findet vom 10.03. bis 14.03.2027 statt.");
         eq(Letters.Date.APPOINTMENT, perNoYear.dates.get(perNoYear.dates.size() - 1).kind, "a period without the start's year");
+        // review 11: New Year periods, zum deadlines, validity words, hours after the time, "können Sie", weekly hours
+        for (String ny : new String[]{"Bewilligungszeitraum vom 01.12. bis 31.05.2027.", "Ihr Bewilligungszeitraum: 1. Dezember bis 31. Mai 2027.",
+                "Der Kurs findet vom 28.12. bis 08.01.2027 statt.", "Die Maßnahme läuft vom 15.11. bis 15.02.2027, jeweils von 8 bis 12 Uhr.",
+                "Schulferien vom 23.12. bis 06.01.2027.", "vom 00.13. bis 01.03.2027",
+                "Der Betrag ist zum 15.03.2027 um 12 Uhr fällig.", "Ihre Wohnung ist zum 31.03.2027 um 12 Uhr zu räumen.",
+                "Die Unterlagen müssen zum 15.03.2027, 12:00 Uhr, bei uns vorliegen.", "Bitte reichen Sie die Unterlagen zum 15.03.2027, 12 Uhr ein.",
+                "Die Zahlung wird zum 15.03.2027 um 10 Uhr abgebucht."})
+            for (Letters.Date d : l.analyze(ny).dates)
+                ok(d.kind != Letters.Date.DEADLINE || ny.contains("fällig"), "no false deadline: " + ny + " " + d.date);
+        for (String za : new String[]{"Der Betrag ist zum 15.03.2027 um 12 Uhr fällig.", "Ihre Wohnung ist zum 31.03.2027 um 12 Uhr zu räumen.",
+                "Die Unterlagen müssen zum 15.03.2027, 12:00 Uhr, bei uns vorliegen.", "Bitte reichen Sie die Unterlagen zum 15.03.2027, 12 Uhr ein.",
+                "Die Zahlung wird zum 15.03.2027 um 10 Uhr abgebucht.", "Lastschrifteinzugsdatum: 01.04.2027 um 10 Uhr",
+                "Leistungsbeginndatum 01.04.2027, Beginn 8 Uhr",
+                "Am 10.03.2027 ist unser Büro wegen eines Seminars nur von 8 bis 12 Uhr geöffnet.",
+                "Am 10.03.2027 ist unser Büro nur von 8 bis 12 Uhr geöffnet; Termine entfallen.",
+                "Wegen Wartungsarbeiten ist das Kundenportal am 10.03.2027 in der Zeit von 8 bis 12 Uhr nicht erreichbar.",
+                "Am 24.12.2026 findet keine Beratung statt, das Büro ist nur von 9 bis 12 Uhr geöffnet.",
+                "Ab Montag, den 04.01.2027, vergeben wir Termine montags bis freitags von 8 bis 16 Uhr.",
+                "Am 04.01.2027 eröffnet unser neues Büro, Termine montags bis freitags von 8 bis 16 Uhr."})
+            ok(l.analyze(za).dates.get(0).kind != Letters.Date.APPOINTMENT, "no false appointment: " + za);
+        String[][] keep = {{"Bitte kommen Sie zum 10.03.2027, Beginn 9 Uhr, in unser Büro.", "9:00"},
+                {"Die Wohnungsübergabe erfolgt zum 31.03.2027 um 10 Uhr, da das Mietverhältnis endet.", "10:00"},
+                {"Bitte kommen Sie zum 10.03.2027 um 9 Uhr zur Beratung über Ihre Krankenversicherung.", "9:00"},
+                {"Bitte kommen Sie zum 10.03.2027 um 9 Uhr zur Vertragsunterzeichnung.", "9:00"},
+                {"Im Rahmen Ihres Arbeitsvertrags bitten wir Sie, zum 10.03.2027 um 9 Uhr zu kommen.", "9:00"},
+                {"Bitte melden Sie sich zum 10.03.2027 um 9 Uhr, damit Ihre Leistung weiter gilt.", "9:00"},
+                {"Zur Besichtigung am 10.03.2027 können Sie ab 9 Uhr kommen.", ""},
+                {"Die Maßnahme läuft vom 15.11. bis 15.02.2027, jeweils von 8 bis 12 Uhr.", "8:00"}};
+        for (String[] kp : keep) {
+            Letters.Report kr = l.analyze(kp[0]);
+            Letters.Date d0 = kr.dates.get(kr.dates.size() - 1);
+            eq(Letters.Date.APPOINTMENT, d0.kind, "keeps the appointment: " + kp[0]);
+            eq(kp[1], d0.time, "keeps its time: " + kp[0]);
+        }
+        eq(Letters.Date.APPOINTMENT, l.analyze("Am 10.03.2027 können Sie um 9 Uhr an der Anhörung teilnehmen.").dates.get(0).kind, "können Sie with an event");
         ok(l.analyze("Der Antrag muss am 31.03.2027 bis 24 Uhr bei uns eingegangen sein.").dates.get(0).kind != Letters.Date.APPOINTMENT,
                 "bis 24 Uhr is no appointment");
         Letters.Report dz = l.analyze("Datum: 12.03.2027 Zeit: 9:30 Uhr");
