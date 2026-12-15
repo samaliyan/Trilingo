@@ -687,6 +687,12 @@ final class Meaning {
                     m.pictures.add(new Picture(file, plain(raw), of));
                 }
                 if (!m.pictures.isEmpty()) m.englishBySense.putAll(englishBySense(sec));
+                // only a picture whose caption or file name names the word (or its English): a painting's title
+                // (Seite: "Meisje met de parel"), a telephone's model (Gerät: "Ericsson Taxen") or a wrench's
+                // English name (Engländer) does not say what the picture shows of the word
+                java.util.Set<String> english = new java.util.HashSet<>();
+                for (Set<String> es : m.englishBySense.values()) english.addAll(es);
+                m.pictures.removeIf(p -> !names(p, word, english));
                 // the word's own picture: one of its first meaning (Linie: the bus of meaning 2 is not "a line")
                 Picture p = m.pictureFor(null);
                 if (p != null) {
@@ -811,6 +817,37 @@ final class Meaning {
     }
 
     /** The file's name holds the word as a word of its own (Triangle_illustration.svg for Triangle; not H2O_2D for Water). */
+    /**
+     * Whether a picture's caption or file name names the German word (Bockwürste for Würstchen, Fässer for Fass,
+     * Plastikboxen for Box: its stem inside a word) or one of its English words as a word (title for Titel).
+     */
+    static boolean names(Picture p, String word, java.util.Collection<String> english) {
+        String file;
+        try {
+            file = java.net.URLDecoder.decode(p.file.replace("+", "%2B"), "UTF-8");
+        } catch (java.io.UnsupportedEncodingException | IllegalArgumentException e) {
+            file = p.file;
+        }
+        String text = fold(p.caption + " " + file.replaceAll("(\\p{Ll})(\\p{Lu})", "$1 $2"));
+        if (text.contains(stem(word))) return true;
+        for (String e : english) if (e.length() >= 3 && namedAfter(text.replace(' ', '_'), e)) return true;
+        return false;
+    }
+
+    /** Lower case without accents and umlauts (Würste → wurste), ß as ss. */
+    static String fold(String s) {
+        String n = java.text.Normalizer.normalize(s.toLowerCase(Locale.GERMAN).replace("ß", "ss"), java.text.Normalizer.Form.NFD);
+        return n.replaceAll("\\p{M}", "");
+    }
+
+    /** A German word without its ending (Würstchen → wurst, Säcke → sack, Titel → titel), folded. */
+    static String stem(String word) {
+        String w = fold(Text.clean(word));
+        for (String end : new String[]{"chen", "lein", "en", "er", "e", "n", "s"})
+            if (w.endsWith(end) && w.length() - end.length() >= 3) return w.substring(0, w.length() - end.length());
+        return w;
+    }
+
     static boolean namedAfter(String file, String word) {
         if (file == null || word == null) return false;
         String w = word.toLowerCase(Locale.ROOT).replaceAll("[_\\-]", " ").trim();

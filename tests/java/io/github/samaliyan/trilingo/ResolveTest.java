@@ -330,6 +330,13 @@ public final class ResolveTest {
 
         // a compound's last part's picture only when the word is a kind of it (Einfluss · influence: no river)
         ok(MeaningSource.kindOfLastPart("table lamp", "Lampe", r), "Tischlampe · table lamp: a lamp");
+        java.util.List<Lookup.Sense> noSenses = new java.util.ArrayList<>();
+        ok(MeaningSource.sensitive(new Lookup("Selbstmord", Lang.DE, java.util.Arrays.asList(new Lookup.Result(Lang.EN, "suicide", noSenses)), "t", 0, "", "")),
+                "Selbstmord · suicide: no picture");
+        ok(MeaningSource.sensitive(new Lookup("corpses", Lang.EN, new java.util.ArrayList<>(), "t", 0, "", "")), "corpses: no picture");
+        ok(!MeaningSource.sensitive(new Lookup("Hahn", Lang.DE, java.util.Arrays.asList(new Lookup.Result(Lang.EN, "rooster", noSenses)), "t", 0, "", "")),
+                "Hahn · rooster: a picture");
+        ok(!MeaningSource.sensitive(new Lookup("house", Lang.EN, new java.util.ArrayList<>(), "t", 0, "", "")), "house: a picture");
         ok(MeaningSource.kindOfLastPart("front doors", "Tür", r), "Haustüren · front doors: doors");
         ok(!MeaningSource.kindOfLastPart("influence", "Fluss", r), "Einfluss · influence: not a river");
         ok(!MeaningSource.kindOfLastPart(null, "Lampe", r), "no English: no last part's picture");

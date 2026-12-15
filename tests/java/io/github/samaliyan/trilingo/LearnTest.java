@@ -249,6 +249,14 @@ public final class LearnTest {
         ok(apfelRaw.pictureFor("apple") != null, "apple → Apfel: the apple");
         ok(Meaning.namedAfter("Dreiecke%20Arten.svg", "Dreieck") && Meaning.namedAfter("KreisMittelpunktRadius.svg", "Kreis")
                 && !Meaning.namedAfter("Watermelon.jpg", "Water"), "named after the word");
+        java.util.Set<Integer> none0 = new java.util.HashSet<>();
+        java.util.List<String> noEn = new java.util.ArrayList<>();
+        ok(Meaning.names(new Meaning.Picture("Bockwurst.jpg", "Bockwürste", none0), "Würstchen", noEn), "Würstchen: Bockwürste names it");
+        ok(Meaning.names(new Meaning.Picture("Coffee Stacked Bags.jpg", "gestapelte Säcke mit Kaffeebohnen", none0), "Sack", noEn), "Sack: Säcke");
+        ok(Meaning.names(new Meaning.Picture("x.jpg", "Plastikboxen", none0), "Box", noEn), "Box: Plastikboxen");
+        ok(Meaning.names(new Meaning.Picture("Origin_of_Species_title_page.jpg", "", none0), "Titel", java.util.Arrays.asList("title")), "Titel: its English in the file name");
+        ok(!Meaning.names(new Meaning.Picture("Meisje met de parel.jpg", "", none0), "Seite", java.util.Arrays.asList("side", "page")), "Seite: a painting's title does not name it");
+        ok(!Meaning.names(new Meaning.Picture("Ericsson Taxen (2).jpg", "", none0), "Gerät", java.util.Arrays.asList("device", "apparatus")), "Gerät: a telephone's model");
         // a word that names a drawing keeps any (Molecule → PTCDA_AFM.jpg, Symbol → a stop sign, Karte → a map)
         ok(Meaning.wantsDrawing("PTCDA_structure.svg", "Molecule") && Meaning.wantsDrawing("Europe_map.png", "Karte")
                 && Meaning.wantsDrawing("Stop_sign.svg", "Symbol") && !Meaning.wantsDrawing("H2O_2D_labelled.svg", "Water"), "words that name a drawing");

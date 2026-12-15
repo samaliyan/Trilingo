@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.58 — 2026-12-15
+
+- **No picture for death, violence, harm or a vulgar word** (suicide, corpse, rapist, Selbstmord): a photo or a drawing of it is no way to learn the word.
+- **A Wiktionary picture only when its caption or file name names the word** (Bockwürste for Würstchen, Säcke for Sack) or its English (title for Titel): a painting's title (Seite: "Meisje met de parel"), a telephone's model (Gerät) or a wrench named in English (Engländer) does not show what the word means.
+
 ## 1.57 — 2026-12-14
 
 - **A better word of the day**: only words of their own (not a form of another: faced, liebst, geht, said, gestorben), nouns, verbs, adjectives and adverbs (not ab, an, dieses), and no swear words. Day after day the word jumps far through the level's list, so the next day's word is not its neighbour in the alphabet (reinvent, then reuniting), and no word comes back before every other word of the level has had its day.

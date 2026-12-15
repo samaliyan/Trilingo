@@ -47,6 +47,35 @@ final class MeaningSource {
         return w;
     }
 
+    /** English words whose picture would show death, violence, harm, or something vulgar. */
+    private static final java.util.Set<String> SENSITIVE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "suicide", "corpse", "cadaver", "carcass", "murder", "murderer", "homicide", "manslaughter", "rape",
+            "rapist", "torture", "massacre", "genocide", "execution", "executioner", "beheading", "lynching",
+            "slaughter", "abuse", "molestation", "molester", "self-harm", "overdose", "killing", "killer",
+            "assassination", "assassin", "bloodbath", "atrocity", "mutilation", "hanging", "gallows", "corpses",
+            "asshole", "arsehole", "shit", "fuck", "cunt", "twat", "wanker", "bollocks", "whore", "slut",
+            "pornography", "porn"));
+
+    /**
+     * Whether the word (an English word, or the English of a German one: Selbstmord → suicide, Leichnam →
+     * corpse, Vergewaltiger → rapist) is about death, violence, harm, or vulgar: then no picture is shown.
+     * The main English word only, so a word with such a rarer meaning keeps its picture.
+     */
+    static boolean sensitive(Lookup l) {
+        java.util.List<String> words = new java.util.ArrayList<>();
+        String en = englishWord(l);
+        if (en != null) words.add(en);
+        for (Lookup.Result x : l.results)
+            if (x.lang == Lang.EN && !x.senses.isEmpty() && !x.senses.get(0).terms.isEmpty()) words.add(x.senses.get(0).terms.get(0));
+        for (String w : words) {
+            String low = w.toLowerCase(Locale.ROOT).trim();
+            if (SENSITIVE.contains(low) || low.endsWith("s") && SENSITIVE.contains(low.substring(0, low.length() - 1))) return true;
+            for (String t : low.split("[ ]+"))
+                if (SENSITIVE.contains(t) || t.endsWith("s") && SENSITIVE.contains(t.substring(0, t.length() - 1))) return true;
+        }
+        return false;
+    }
+
     static String englishWord(Lookup l) {
         if (l.source == Lang.EN) return Text.clean(l.query);
         for (Lookup.Result r : l.results) if (r.lang == Lang.EN) return Text.clean(r.text);
@@ -500,6 +529,14 @@ final class MeaningSource {
         Topics topics = Topics.get();
         if (topics != null && topics.drawn(l) != null) {
             m.image = "";                       // also a dictionary page's own picture (Mittwoch: Odin)
+            m.imageCaption = "";
+            m.imageSource = "";
+            return;
+        }
+        // death, violence, harm or a vulgar word: no picture at all (a photo of a corpse or a war crime is not
+        // a way to learn "corpse"; a drawing of it is not either)
+        if (sensitive(l)) {
+            m.image = "";
             m.imageCaption = "";
             m.imageSource = "";
             return;
