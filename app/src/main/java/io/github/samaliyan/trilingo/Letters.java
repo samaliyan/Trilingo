@@ -169,7 +169,7 @@ final class Letters {
             + "\\bgeladen|vorgeladen|vorladung|anwesend|angesetzt|vereinbart|\\bbitten\\s+(?:wir\\s+)?sie\\b|\\bbringen\\s+sie\\b|\\bsprechen\\s+sie\\b|"
             + "(?<!zahlungs|abgabe|fälligkeits|einreichungs|einsende|vorlage)termin|einladung|eingeladen|erscheinen|vorsprache|vor(?:zu)?sprech|gespräch|\\bkomm(?:en|t)\\b|übergabe|besichtigung|"
                     + "ein(?:zu)?find|\\bfinden\\s+sie\\s+sich|vor(?:zu)?stell|\\bstellen\\s+sie\\s+sich|\\bmelden|umzug|ablesung|anhörung|beratung|"
-                    + "teil(?:zu)?nehm|\\bteil\\b|untersuchung|impfung|abholung|abholen|kurs|seminar|schulung|lehrgang|prüfung|verhandlung",
+                    + "teil(?:zu)?nehm|untersucht|besichtigt|geimpft|operiert|\\bteil\\b|untersuchung|impfung|abholung|abholen|kurs|seminar|schulung|lehrgang|prüfung|verhandlung",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** Words before "zum DATE" that make it the day something starts or stops being valid ("Der Vertrag beginnt zum …"). */
     private static final Pattern VALIDITY = Pattern.compile(
@@ -191,7 +191,7 @@ final class Letters {
                     + "zurückzusenden|zurückzuschicken|auszugleichen|überwiesen\\s+sein|"
                     + "\\bzu\\s+(?:zahlen|überweisen|begleichen|räumen|übergeben|entrichten|leisten|beantragen)\\b|"
                     // "… sind zurückzugeben", "… ist beizubringen", "… abzuschließen"
-                    + "\\bendet\\s+(?:die|ihre)\\s+\\p{L}*frist|(?:zahlungs|abgabe|fälligkeits|einreichungs|einsende|vorlage)termin|\\bbei\\s+uns\\s+sein\\b",
+                    + "\\bendet\\s+(?:die|ihre)\\s+\\p{L}*frist|\\b(?:ist|sind)\\s+(?:(?:ihr|ihre|der|die)\\s+)?\\p{L}*(?:zahlungs|abgabe|fälligkeits|einreichungs|einsende|vorlage)termin|\\bbei\\s+uns\\s+sein\\b",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A deadline's verb split around the date: "Bitte reichen Sie die Unterlagen zum 15.03.2027 ein." */
     private static final Pattern SEPARABLE_VERB = Pattern.compile("\\b(?:reichen|legen|senden|schicken|geben)\\s+sie\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
@@ -199,22 +199,32 @@ final class Letters {
     /** "muss … übergeben werden", "muss … erfolgt sein": an obligation by a date. */
     private static final Pattern MUST = Pattern.compile("\\b(?:muss|müssen)\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A past participle: "gezahlt", "bezahlt", "beglichen", "überwiesen", "unterschrieben", "erledigt", "storniert" (not "bereit", "dort"). */
-    private static final String PARTICIPLE = "(?:\\p{L}*ge\\p{L}+|\\p{L}+(?:iert|folgt)|(?!bereit\\b)(?:be|er|ent|ver|zer|über|unter|miss|wider|voll)\\p{L}{2,}(?:t|en))";
+    private static final String PARTICIPLE = "(?:\\p{L}*ge\\p{L}+|\\p{L}+(?:iert|folgt))";
+    // (with an inseparable prefix only when the thing to be done stands before the date: "Die Rechnung muss am … beglichen werden",
+    // not "Am … muss der Beitragssatz erhöht werden", which tells what the office does)
+    private static final String PARTICIPLE_PREFIXED = "(?!bereit\\b)(?:be|er|ent|ver|zer|über|unter|miss|wider|voll)\\p{L}{2,}(?:t|en)";
+    private static final Pattern MUST_DONE_PREFIXED = Pattern.compile("\\b" + PARTICIPLE_PREFIXED + "(?:\\s+worden)?\\s+sein\\s*[.!]?\\s*$",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    private static final Pattern MUST_END_PREFIXED = Pattern.compile("\\b" + PARTICIPLE_PREFIXED + "\\s+(?:werden|sein)\\s*[.!]?\\s*$",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern MUST_DONE = Pattern.compile("\\b" + PARTICIPLE + "(?:\\s+worden)?\\s+sein\\s*[.!]?\\s*$",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern MUST_END = Pattern.compile("\\b" + PARTICIPLE + "\\s+(?:werden|sein)\\s*[.!]?\\s*$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** "… sind zurückzugeben", "… ist beizubringen": sein + a zu-infinitive (lowercase: a verb, not "Zuzahlungen"). */
     private static final Pattern SEIN_ZU = Pattern.compile("\\b(?:ist|sind)\\b");
-    // (a separable verb's "zu": "zurückzugeben", "beizubringen", not "unzureichend"; a plain "zu …": only what the reader does, not "zu rechnen", "zu erreichen")
+    // (a lowercase verb: not "Zuzahlungen", "unzureichend"; not what may happen: "ist mit … zu rechnen", "ist … zu erreichen")
     private static final Pattern ZU_INFINITIVE = Pattern.compile(
-            "(?<![\\p{L}])(?:ab|an|auf|aus|bei|ein|mit|nach|vor|weg|zurück|zusammen|fest|frei|her|hin|heraus|herein|dar|los|teil|vorbei|weiter|um|durch|nach|wieder|zu)zu\\p{Ll}{3,}en(?![\\p{L}])"
-                    + "|\\bzu\\s+(?:zahlen|bezahlen|begleichen|entrichten|leisten|melden|räumen|unterschreiben|überweisen|erledigen|erbringen|beantragen|übergeben|"
-                    + "erstatten|beantworten|bestätigen|kündigen|übermitteln|vervollständigen|ergänzen|belegen|erneuern|verlängern)\\s*[.!]?\\s*$");
+            "(?<![\\p{L}])(?!un)\\p{Ll}{2,}zu\\p{Ll}{3,}en(?![\\p{L}])"
+                    + "|\\bzu\\s+(?!rechnen\\b|erreichen\\b|erwarten\\b|besuchen\\b|sehen\\b|finden\\b|beachten\\b|hören\\b|lesen\\b|entnehmen\\b|erkennen\\b|"
+                    + "beobachten\\b|haben\\b|sein\\b|bekommen\\b|erhalten\\b|sprechen\\b)\\p{Ll}+en\\s*[.!]?\\s*$");
+    /** "nicht (mehr) einzureichen", "nicht zu zahlen", "nicht zu befahren": the duty itself denied. */
+    private static final Pattern NEGATED_DUTY = Pattern.compile("\\b(?:nicht|keinesfalls)\\s+(?:mehr\\s+)?(?:zu\\s+\\p{L}+|\\p{L}+zu\\p{L}+en|fällig)\\b",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern NEGATED = Pattern.compile("\\bnicht\\b(?!\\s+nur\\b)|\\bkeine?[nmrs]?\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** Where a sentence part with its own subject and verb starts: the predicate of the date's clause stops before it. */
     private static final Pattern NEW_CLAUSE = Pattern.compile(
             ";|,\\s*(?:da|weil|damit|wenn|falls|sonst|dass|um|ohne|statt|nachdem|sofern|soweit|bitte|wir|ich|sie|es|er|bei\\s+(?:rück)?fragen|für\\s+rückfragen)\\b"
-                    + "|,\\s*(?:\\p{L}+\\s+){1,4}(?:ist|sind|wird|werden|muss|müssen|kann|können|hat|haben)\\b"
+                    + "|,\\s*(?!wie\\b|als\\b|anders\\b|soweit\\b|sofern\\b)(?:\\p{L}+\\s+){1,4}(?:ist|sind|wird|werden|muss|müssen|kann|können|hat|haben)\\b"
                     + "|,\\s*(?:\\p{L}+\\s+)?(?:der|die|das|dem|den|denen|deren|dessen|welche\\p{L}*)\\s+(?:sie|wir)\\b"
                     + "|\\b(?:und|oder|aber)\\s+(?:sie|wir|bitte|\\p{L}+\\s+sie)\\b|\\b(?:um|ohne|statt)\\s+(?![0-9])\\p{L}+[^.;]*\\bzu\\b",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
@@ -232,10 +242,11 @@ final class Letters {
             "\\bfinde[nt]\\b.*\\bstatt\\b|\\b(?:ist|beginnt)\\s+(?:ihr|ihre|der|die|das)\\s+" + EVENT_NOUN + "\\b"
                     + "|\\b(?:ihr|ihre|der|die|das)\\s+" + EVENT_NOUN + "\\s+(?:ist|beginnt|findet)\\b"
                     // "Am … haben Sie Ihren Termin", "Am … wird die Verhandlung fortgesetzt"
-                    + "|\\bhaben\\s+sie\\s+(?:ihr|ihre|ihren|einen|eine)\\s+" + EVENT_NOUN + "\\b"
+                    // (not the perfect tense: "Am … haben Sie Ihren Termin versäumt")
+                    + "|\\bhaben\\s+sie\\s+(?:ihr|ihre|ihren|einen|eine)\\s+" + EVENT_NOUN + "\\b(?![^.;]*\\s(?-i:\\p{Ll}{3,}(?:t|en))\\s*[.!]?\\s*$)"
                     // "Wir erwarten Sie am … zum Gespräch", "Kommen Sie am … zur Vorsprache" (not "die Einladung zum Gespräch")
-                    + "|(?<!ung\\s)\\bzu(?:m|r)\\s+(?:\\p{L}+\\s+)?(?:\\p{L}*gespräch|vorsprache|untersuchung|anhörung|besichtigung|impfung|beratung|vorstellung)\\b"
-                    + "|\\berwarten\\s+(?:wir\\s+)?(?:sie|ihren\\s+besuch)\\b"
+                    + "|\\b(?:kommen|erwarten|erwartet|erscheinen|einfinden|laden|bitten|melden)\\b[^.;,]*\\bzu(?:m|r)\\s+(?:(?-i:\\p{Ll}+)\\s+)?(?:\\p{L}*gespräch|vorsprache|untersuchung|anhörung|besichtigung|impfung|beratung|vorstellung)\\b"
+                    + "|(?:^\\s*|\\b(?:wir|und)\\s+)erwarten\\s+(?:wir\\s+)?(?:sie|ihren\\s+besuch)\\b|\\berwarten\\s+wir\\s+(?:sie|ihren\\s+besuch)\\b|\\berwartet\\s+sie\\b"
                     + "|\\b(?:wird|werden)\\s+(?:ihr|ihre|der|die|das)\\s+" + EVENT_NOUN + "\\b[^.;]*\\b(?:fortgesetzt|durchgeführt|abgehalten|stattfinden)\\b",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** An appointment noun as a whole word (its last part), right in the date's clause: "Termin am", "Ihr Gespräch:". */
@@ -248,7 +259,8 @@ final class Letters {
             "\\bentfällt\\b|\\bentfallen\\b|\\babgesagt\\b|\\bnicht\\s+statt\\b|\\bfällt\\b(?![^.;]*\\bnicht\\b)[^.;]*\\baus\\b|\\bstorniert\\b|\\baufgehoben\\b",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A cancelled or denied event: "entfällt", "wird abgesagt", "findet keine Beratung statt". */
-    private static final Pattern CANCELLED = Pattern.compile("\\bkeine?\\b|\\bnicht\\b|entfällt|abgesagt|\\bfällt\\b.*\\baus\\b",
+    // (or over: "Ihr Integrationskurs ist am … beendet", "… ist am … zu Ende")
+    private static final Pattern CANCELLED = Pattern.compile("\\bkeine?\\b|\\bnicht\\b|entfällt|abgesagt|\\bfällt\\b.*\\baus\\b|\\bbeendet\\b|\\bzu\\s+ende\\b|\\bendet\\b|abgeschlossen|ausgelaufen",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A date of something that happened: "Sie wurden am … geblitzt", "Wir haben Ihre E-Mail am … erhalten", "abgebucht". */
     private static final Pattern FACT = Pattern.compile(
@@ -430,27 +442,41 @@ final class Letters {
             while (oc.find()) ownStart = oc.end();
             String ownClause = own.substring(ownStart);
             int dl = last(BEFORE_DEADLINE, ownClause), ap = last(BEFORE_APPOINTMENT, ownClause);
-            // a comma or "und" inside one clause ("Ihr Termin beim Jobcenter, Zimmer 214, am …", "Bitte zahlen Sie A und B am …"):
-            // with no word in the last part, the whole part counts, unless a subordinate clause stands in it ("Falls Sie …, kommt …")
-            // (the whole sentence before the date: its start may lie beyond the 70 characters of "before")
-            String sentence = sentenceBefore(t, d.start());
-            Matcher prevW = DATE.matcher(sentence);
-            int prevWEnd = -1;
-            while (prevW.find()) prevWEnd = prevW.end();
-            if (prevWEnd >= 0) {
-                Matcher nc = NEAR_CUT.matcher(sentence);
-                sentence = nc.find(prevWEnd) ? sentence.substring(nc.end()) : sentence.substring(prevWEnd);
-            }
-            Matcher salW = SALUTATION.matcher(sentence);
-            int salWEnd = 0;
-            while (salW.find()) salWEnd = salW.end();
-            sentence = sentence.substring(salWEnd);
-            // the words of the date's whole clause: the last part, or the whole part when no subordinate clause stands in it
-            boolean subordinate = SUBORDINATE.matcher(sentence).find();
-            String ownAll = ownStart > 0 && !subordinate ? sentence : ownClause;
-            if (dl < 0 && ap < 0 && ownStart > 0 && !subordinate) {
-                dl = last(BEFORE_DEADLINE, sentence);
-                ap = last(BEFORE_APPOINTMENT, sentence);
+            // a comma or "und" inside one clause ("Ihr Termin beim Jobcenter, Zimmer 214, am …", "Bitte zahlen Sie A und B am …",
+            // "Ihre Frist zur Stellungnahme, gemäß § 24 SGB X, läuft am …"): when one side of the cut has no verb of its own, the whole
+            // part counts; not across two clauses ("Die Frist ist abgelaufen, wir haben am …"), a participle phrase ("Ihr Antrag, eingegangen
+            // am …"), a subordinate clause ("Falls Sie …, kommt …"), a letter's place ("Berlin, 15.12.2026") or a date from which something holds
+            String ownAll = ownClause;
+            if (ownStart > 0 && ANY_LETTER.matcher(ownClause).find() && !FROM_ON.matcher(near).find()
+                    && !(refPre(near) && !near.matches("(?is).*\\bzum\\s*$"))) {
+                // (the whole sentence before the date: its start may lie beyond the 70 characters of "before")
+                String sentence = sentenceBefore(t, d.start());
+                Matcher prevW = DATE.matcher(sentence);
+                int prevWEnd = -1;
+                while (prevW.find()) prevWEnd = prevW.end();
+                if (prevWEnd >= 0) {
+                    Matcher nc = NEAR_CUT.matcher(sentence);
+                    sentence = nc.find(prevWEnd) ? sentence.substring(nc.end()) : sentence.substring(prevWEnd);
+                }
+                Matcher salW = SALUTATION.matcher(sentence);
+                int salWEnd = 0;
+                while (salW.find()) salWEnd = salW.end();
+                sentence = sentence.substring(salWEnd);
+                Matcher ocW = OWN_CUT.matcher(sentence);
+                int cutW = -1, cutWEnd = 0;
+                while (ocW.find()) { cutW = ocW.start(); cutWEnd = ocW.end(); }
+                // (not after an earlier date: "… ist am 03.03. fällig und am 01.04. die nächste Erhöhung" is that date's predicate)
+                if (cutW >= 0 && prevWEnd < 0 && !SUBORDINATE.matcher(sentence).find()) {
+                    String lastPart = sentence.substring(cutWEnd), earlier = sentence.substring(0, cutW);
+                    boolean lastVerb = hasVerb(lastPart), earlierVerb = hasVerb(earlier);
+                    if (!lastVerb || !earlierVerb && verbFirst(lastPart)) {
+                        ownAll = sentence;
+                        if (dl < 0 && ap < 0) {
+                            dl = last(BEFORE_DEADLINE, sentence);
+                            ap = last(BEFORE_APPOINTMENT, sentence);
+                        }
+                    }
+                }
             }
             // the end of a period ("vom 01.01. bis 30.06.2027"; "Termin: 10.03. - 12.03.2027" stays an appointment)
             // ("Frist: 1. März bis 15. März 2027" is a deadline: a deadline word before the period's start)
@@ -473,14 +499,16 @@ final class Letters {
             Matcher tm = TIME.matcher(after);
             String time = "";
             // the date's own clause decides, in this order: a deadline, a fact, office hours, an appointment
-            Matcher cc = CLAUSE_CUT.matcher(after);
-            String clause = cc.find() ? after.substring(0, cc.start()) : after;
+            // (an aside is skipped: "am 15.03.2027, wie bereits mitgeteilt, zu zahlen")
+            String main = ASIDE.matcher(after).replaceAll(" ");
+            Matcher cc = CLAUSE_CUT.matcher(main);
+            String clause = cc.find() ? main.substring(0, cc.start()) : main;
             // dates joined by "und" or a comma share what follows the last one: "Die Raten sind am 15.03. und am 15.04.2027 fällig"
             String shared = chainTail(t, d.end());
             if (shared != null) clause = clause + " " + shared;
             // the predicate of the date's clause may stand after an inserted phrase ("am 15.03.2027, einem Montag, einzureichen")
-            Matcher nw = NEW_CLAUSE.matcher(after);
-            String wide = nw.find() ? after.substring(0, nw.start()) : after;
+            Matcher nw = NEW_CLAUSE.matcher(main);
+            String wide = nw.find() ? main.substring(0, nw.start()) : main;
             if (shared != null) wide = wide + " " + shared;
             // (past tense before the date: "Da Ihr Ausweis abgelaufen war, kommen Sie bitte am …" is the other clause's)
             boolean past = PAST.matcher(ownClause).find();
@@ -498,12 +526,14 @@ final class Letters {
             boolean due = DEADLINE_AFTER.matcher(wide).find() && !ZUM_HINT.matcher(wide).find();
             boolean mustZu = !comeAt && SEIN_ZU.matcher(both).find() && ZU_INFINITIVE.matcher(wide).find() && !ZUM_HINT.matcher(wide).find();
             // "muss … erfolgt sein", "muss … vorgelegt worden sein": done by then, a deadline whatever else the clause says
-            boolean doneBy = MUST.matcher(both).find() && MUST_DONE.matcher(wide).find();
+            boolean mustBefore = MUST.matcher(ownClause).find();
+            boolean doneBy = MUST.matcher(both).find() && MUST_DONE.matcher(wide).find() || mustBefore && MUST_DONE_PREFIXED.matcher(wide).find();
             boolean obliged = due || mustZu || doneBy
                     || !comeAt && SEPARABLE_VERB.matcher(ownAll).find() && SEPARABLE_PARTICLE.matcher(wide).find()
-                    || !comeAt && MUST.matcher(both).find() && MUST_END.matcher(wide).find() && !ZUM_HINT.matcher(both).find();
+                    || !comeAt && (MUST.matcher(both).find() && MUST_END.matcher(wide).find() || mustBefore && MUST_END_PREFIXED.matcher(wide).find())
+                    && !ZUM_HINT.matcher(both).find();
             // (only a negation of the date's own clause: not "…, andernfalls können wir … nicht", "…, keinesfalls später")
-            if (NEGATED.matcher(clause).find() && !due) obliged = false;
+            if (NEGATED.matcher(clause).find() && !due || NEGATED_DUTY.matcher(wide).find()) obliged = false;
             if (!range && !past && !anchored && obliged)
                 kind = Date.DEADLINE;
             // "DATE bis 12 Uhr" is a deadline with its hour when something is asked of the reader (not "Die Straße ist bis 16 Uhr gesperrt")
@@ -514,9 +544,10 @@ final class Letters {
             // ("Die Frist wurde bis zum 31.03.2027 verlängert" still is: a passive sets it)
             // ("Die Miete wurde bis zum … nicht gezahlt", "Die Leistungen wurden bis zum … gezahlt" are no deadlines either)
             if (kind == Date.DEADLINE && !range && (PAST_STATE.matcher(ownClause).find() || PAST_STATE.matcher(clause).find()
-                    || (past || PAST.matcher(clause).find()) && !DEADLINE_SET.matcher(ownClause + " " + clause).find())) kind = Date.OTHER;
+                    || (past || PAST.matcher(clause).find()) && DONE.matcher(ownClause + " " + wide).find()
+                    && !DEADLINE_SET.matcher(ownClause + " " + clause).find())) kind = Date.OTHER;
             if (anchored && kind != Date.APPOINTMENT) anchoredEnd = d.end();
-            boolean fact = kind == Date.OTHER && (FACT.matcher(ownClause).find() || FACT.matcher(clause).find());
+            boolean fact = kind == Date.OTHER && (FACT.matcher(ownClause).find() || FACT.matcher(clause).find() || PERFECT.matcher(wide).find());
             // an appointment named after its date: "Am 10.03.2027 findet Ihr Termin statt."
             if (kind == Date.OTHER && !fact && !past && APPOINTMENT_AFTER.matcher(ownClause + " " + clause).find() && !CANCELLED.matcher(ownClause + " " + clause).find()
                     && !HOURS.matcher(hoursPart(after)).find() && !HOURS.matcher(ownClause).find() && !REFERENCE_DATE.matcher(near).find()
@@ -552,7 +583,8 @@ final class Letters {
             if (kind == Date.OTHER && time.isEmpty() && !reference && !fact && laterTime(t, d.end(), near)) kind = Date.APPOINTMENT;
             // a date joined to an appointment's date is one too: "Die Kurse finden am 10.03.2027 und 17.03.2027 statt"
             if (kind == Date.OTHER && !reference && !fact && (lastKind == Date.APPOINTMENT || lastKind == Date.DEADLINE) && lastEnd >= 0 && lastEnd <= d.start()
-                    && d.start() - lastEnd <= 30 && CHAIN_GAP.matcher(t.substring(lastEnd, d.start())).matches())
+                    && d.start() - lastEnd <= 30 && CHAIN_GAP.matcher(t.substring(lastEnd, d.start())).matches()
+                    && (lastKind == Date.APPOINTMENT || shared != null || !LETTER.matcher(after).find()))
                 kind = lastKind;
             // an elliptical date after one of the same sentence ("… ist am 15.03. zu zahlen und am 15.04.2027 der nächste")
             // takes its kind: it has no verb of its own
@@ -572,6 +604,44 @@ final class Letters {
             for (Date x : r.dates) if (x.date.equals(date) && x.kind == kind) seen = true;
             if (!seen) r.dates.add(new Date(date, time, context, kind));
         }
+    }
+
+    /** A word other than a function word: the part has words of its own ("Zimmer 214, am" has, ", am" after "Berlin" has not). */
+    private static final Pattern LETTER = Pattern.compile("\\p{L}{2,}(?<!\\bam|\\bzum|\\bbis|\\bvom)(?!\\p{L})");
+    /** Words that are no verb: articles, pronouns, prepositions, conjunctions and particles. */
+    private static final java.util.Set<String> FUNCTION_WORDS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "am", "im", "um", "an", "auf", "aus", "bei", "beim", "mit", "nach", "von", "vom", "zum", "zur", "zu", "für", "gegen", "ohne",
+            "durch", "über", "unter", "vor", "in", "ins", "seit", "ab", "bis", "der", "die", "das", "den", "dem", "des", "ein", "eine",
+            "einen", "einem", "einer", "eines", "und", "oder", "sowie", "bzw", "zwar", "also", "ihr", "ihre", "ihren", "ihrem", "ihrer",
+            "ihres", "unser", "unsere", "unseren", "unserem", "unserer", "gemäß", "laut", "wie", "hiermit", "bitte", "sehr", "zuzüglich",
+            "inklusive", "abzüglich", "zzgl", "inkl", "nr", "abs", "nicht", "noch", "auch", "nur", "spätestens", "jeweils", "ca", "etwa",
+            "dass", "diese", "dieser", "diesem", "diesen", "dieses", "alle", "allen", "aller", "sowohl", "als", "insbesondere", "folgende",
+            "folgenden", "persönlichen", "persönlich", "neuen", "neue", "neuer", "neues", "schriftlich", "telefonisch", "weitere", "weiteren"));
+    /** Whether {@code s} has a verb: a lowercase word other than a function word (German nouns are capitalised), or a subject pronoun. */
+    private static boolean hasVerb(String s) {
+        if (SUBJECT.matcher(s).find()) return true;
+        Matcher w = WORD.matcher(s);
+        while (w.find()) {
+            String x = w.group();
+            if (Character.isLowerCase(x.charAt(0)) && !FUNCTION_WORDS.contains(x)) return true;
+        }
+        return false;
+    }
+    private static final Pattern WORD = Pattern.compile("\\p{L}{2,}");
+    private static final Pattern ANY_LETTER = Pattern.compile("\\p{L}");
+    /** A part that opens with its verb ("…, läuft am …", "…, kommen Sie bitte am …"): the words before it are its own. */
+    private static boolean verbFirst(String s) {
+        Matcher w = WORD.matcher(s);
+        if (!w.find()) return false;
+        String x = w.group();
+        return Character.isLowerCase(x.charAt(0)) && !FUNCTION_WORDS.contains(x) && !PARTICIPLE_PHRASE.matcher(s).find();
+    }
+    private static final Pattern SUBJECT = Pattern.compile("\\b(?:Sie|wir|Wir|ich|Ich|er|es|man)\\b");
+    /** A participle phrase put in ("Ihr Antrag, eingegangen am …, …"): a past participle without a finite verb. */
+    private static final Pattern PARTICIPLE_PHRASE = Pattern.compile("^\\s*(?:\\p{Ll}+\\s+)?(?:\\p{Ll}*ge\\p{Ll}+(?:t|en)|\\p{Ll}+iert)\\b");
+
+    private static boolean refPre(String near) {
+        return REFERENCE_DATE.matcher(near).find();
     }
 
     /** The text of the sentence before {@code at}, up to 300 characters back. */
@@ -676,13 +746,24 @@ final class Letters {
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A past tense that sets a deadline rather than telling what was done: "Die Frist wurde bis … verlängert". */
     private static final Pattern DEADLINE_SET = Pattern.compile(
-            "verlängert|gesetzt|gestundet|festgesetzt|verschoben|festgelegt|eingeräumt|gewährt|bestimmt|\\p{L}*frist",
+            "verlängert|\\bgesetzt|gestundet|festgesetzt|verschoben|festgelegt|eingeräumt|gewährt|bestimmt|\\p{L}*frist",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** The perfect tense of the date's clause: "Am … haben Sie Ihren Termin ohne Grund versäumt". */
+    private static final Pattern PERFECT = Pattern.compile(
+            "\\b(?:haben|hat|sind|ist)\\b[^.;]*(?<!\\bzu)\\s(?-i:\\p{Ll}*(?:ge\\p{Ll}{2,}(?:t|en)|versäumt|verpasst|abgebrochen|erschienen|vergessen))\\s*[.!]?\\s*$",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** What a past passive reports as done ("wurde … gezahlt", "wurden … eingestellt"), unlike what it sets ("wurde … erteilt"). */
+    private static final Pattern DONE = Pattern.compile(
+            "\\b\\p{L}*(?:gezahlt|bezahlt|überwiesen|eingestellt|befreit|erstattet|ausgesetzt|beglichen|geleistet|erbracht|abgebucht|eingezogen|abgelehnt|eingegangen)\\b",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** An aside between commas: ", wie bereits mitgeteilt,", ", soweit nichts anderes vereinbart wurde,". */
+    private static final Pattern ASIDE = Pattern.compile(",\\s*(?:wie|anders\\s+als|soweit|sofern|sowie\\s+bereits)\\b[^,.;]{0,60},",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** "… und am DATE", "…, die zweite am DATE": a date that continues a list without a verb of its own. */
-    private static final Pattern ELLIPSIS_GAP = Pattern.compile("(?:,|\\bund|\\bsowie)\\s+(?:(?:der|die|das|den)\\s+\\p{L}+\\s+)?(?:am|zum|bis\\s+zum|bis)\\s*$",
+    private static final Pattern ELLIPSIS_GAP = Pattern.compile("(?:,|\\bund|\\bsowie)\\s+(?:(?:der|die|das|den)\\s+(?:nächste|zweite|dritte|vierte|fünfte|letzte|weitere|übrige|folgende)\\p{L}*\\s+|den\\s+rest\\s+)?(?:am|zum|bis\\s+zum|bis)\\s*$",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern ELLIPSIS_TAIL = Pattern.compile(
-            "\\s*(?:(?:der|die|das|den)\\s+)?(?:\\p{L}*(?:nächste|zweite|dritte|vierte|letzte|weitere|übrige|folgende|rest)\\p{L}*(?:\\s+\\p{L}+)?)?\\s*[.!]?\\s*",
+            "\\s*(?:(?:der|die|das|den)\\s+(?:(?:nächste|zweite|dritte|vierte|fünfte|letzte|weitere|übrige|folgende)\\p{L}*|rest))?\\s*[.!]?\\s*",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern CHAIN_GAP = Pattern.compile("^\\s*(?:,|und|sowie|oder|bzw\\.)?\\s*(?:am|zum|bis\\s+zum)?\\s*$",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
