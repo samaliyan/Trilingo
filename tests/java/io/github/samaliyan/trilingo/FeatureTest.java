@@ -351,6 +351,29 @@ public class FeatureTest {
         for (String ap2 : appts)
             for (Letters.Date d : l.analyze(ap2).dates) eq(Letters.Date.APPOINTMENT, d.kind, "an appointment with its time further on: " + ap2 + " " + d.date);
         eq("9:30", l.analyze("Ihr Termin am 12.03.2027 (Donnerstag) um 9:30 Uhr").dates.get(0).time, "a weekday in brackets");
+        String[] plainDates = {"Sie haben den mit Schreiben vom 20.11.2026 vereinbarten Termin um 9:00 Uhr ohne wichtigen Grund nicht wahrgenommen.",
+                "Mit Schreiben vom 01.12.2026 wurden Sie für den heutigen Tag um 9:00 Uhr eingeladen.",
+                "Sie sind der Einladung vom 01.12.2026 zum Gespräch um 9:00 Uhr nicht gefolgt.",
+                "Bescheid vom 01.12.2026 Bitte melden Sie sich um 8 Uhr an der Information.",
+                "Ihr Antrag vom 01.12.2026 ist am Montag um 10:15 Uhr bei uns eingegangen.",
+                "Ihr Mietvertrag vom 01.03.2020; die Wohnungsübergabe findet um 10 Uhr statt.",
+                "Ihr Kind Max, geboren am 03.05.2020, wird zur Schuleingangsuntersuchung am Montag um 9 Uhr eingeladen.",
+                "Herr Max Mustermann, geb. 01.01.1990, Termin: morgen 9:30 Uhr",
+                "Berlin, 15.12.2026 Sehr geehrter Herr Ali, bitte kommen Sie um 9 Uhr.",
+                "Kündigung zum 31.03.2027 - Die Schlüsselübergabe erfolgt am selben Tag um 10 Uhr.",
+                "Rechnungsdatum 01.12.2026 Lieferzeit 10 Uhr", "Tattag: 12.11.2026 Tatzeit: 14:35 Uhr",
+                "Ab dem 05.01.2027 ist unser Büro montags bis freitags von 8 bis 12 Uhr geöffnet.",
+                "Ab dem 01.02.2027 ändern sich unsere Sprechstunden: montags 8 bis 12 Uhr.",
+                "Ab 05.01.2027 erreichen Sie uns Mo-Fr von 8 bis 16 Uhr.", "Ab dem 04.01.2027 sind wir wieder ab 8 Uhr für Sie da.",
+                "Die Kasse ist vom 23.12.2026 bis 02.01.2027 geschlossen, danach wieder ab 8 Uhr geöffnet.",
+                "Am 24.12.2026 und 31.12.2026 schließen wir bereits um 12 Uhr.",
+                "Ihre Nachricht vom 10.12.2026 (Donnerstag) 14:32 Uhr"};
+        for (String pl : plainDates)
+            for (Letters.Date d : l.analyze(pl).dates)
+                ok(d.kind != Letters.Date.APPOINTMENT || d.date.equals("12.03.2027"), "a plain date is no appointment: " + pl + " " + d.date);
+        eq("9:00", l.analyze("Ihr Termin zum 10.03.2027 um 9 Uhr").dates.get(0).time, "Termin zum keeps its time");
+        ok(l.analyze("Der Antrag muss am 31.03.2027 bis 24 Uhr bei uns eingegangen sein.").dates.get(0).kind != Letters.Date.APPOINTMENT,
+                "bis 24 Uhr is no appointment");
         Letters.Report dz = l.analyze("Datum: 12.03.2027 Zeit: 9:30 Uhr");
         eq("9:30", dz.dates.get(0).time, "Zeit:");
         Letters.Report ef = l.analyze("Einspruchsfrist: Vom 01.03.2027 bis 31.03.2027");

@@ -141,11 +141,24 @@ final class Letters {
     private static final String TO = "\\s*(?:bis(?:\\s+einschließlich|\\s+einschl\\.)?|-|–)\\s*(?:zum\\s*)?";
     private static final String WEEKDAY_NAME = "(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)";
     private static final String WEEKDAY = "(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag|Mo|Di|Mi|Do|Fr|Sa|So)\\.?,?\\s*";
+    /**
+     * A date that names an earlier paper or a fact, not an appointment: "Schreiben vom 20.11.2026", "geb.
+     * 01.01.1990", "Kündigung zum 31.03.2027", "Rechnungsdatum 01.12.2026", "seit dem …".
+     */
+    private static final Pattern REFERENCE_DATE = Pattern.compile(
+            "(\\bvom|\\bgeb\\.|\\bgeboren(?:\\s+am)?|\\bzum|\\p{L}+datum\\s*:?|\\btattag\\s*:?|\\bseit(?:\\s+dem)?)\\s*$",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** Words that say a time later in the sentence is an appointment's (not a letter's or a shop's hours). */
+    private static final Pattern APPOINTMENT_HINT = Pattern.compile(
+            "termin|einladung|eingeladen|erscheinen|vorsprache|vorzusprechen|vorsprechen|gespräch|findet|statt\\b|erfolgt|erwarten|"
+                    + "kurs|seminar|maßnahme|training|lehrgang|unterricht|verhandlung|ablesung|beginn|abgestellt|abgeschaltet|untersuchung",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** Only "bis" (or a dash) between two dates: the second ends the first one's period. */
     private static final Pattern ONLY_TO = Pattern.compile("^" + TO + "$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** Office or phone hours: their time makes no appointment. */
     private static final Pattern HOURS = Pattern.compile(
-            "(öffnungs|sprech|service|geschäfts|telefon)zeit|erreichbar|telefon|rückfrage|fragen|verhinderung|\\brufen|anrufen",
+            "(öffnungs|sprech|service|geschäfts|telefon)zeit|sprechstunde|erreichbar|erreichen|telefon|rückfrage|fragen|verhinderung|"
+                    + "\\brufen|anrufen|geöffnet|geschlossen|schließen|für sie da|sehr geehrte",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A period's start up to the end date: "01.01.2027 bis", "1. Januar bis zum", "Mo., 10.03.2027 bis Mi., ". */
     private static final String RANGE_START = "(?:" + DAY_PART + TO + "|" + WEEKDAY + DAY_PART + TO + WEEKDAY + ")$";
@@ -172,7 +185,7 @@ final class Letters {
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A sentence's end: a line break, "! ", "? ", or ". " after a word (not a short abbreviation), a year, ")", "€" or a quote. */
     private static final Pattern SENTENCE_END = Pattern.compile(
-            "\\n|[!?] |(?<!\\b(?i:einschl|inkl|zzgl|bzw|bzgl|ggf|evtl|vgl|usw|abs|str|gem|tel|std|ziff|anl|nr))(?<=\\p{L}{3}|\\d{4}|[)€\"“”])\\. ");
+            "\\n|[!?] |(?<!\\b(?i:einschl|inkl|zzgl|bzw|bzgl|ggf|evtl|vgl|usw|abs|str|gem|tel|std|ziff|anl|nr|geb|gest|verh|zzt|ehem))(?<=\\p{L}{3}|\\d{4}|[)€\"“”])\\. ");
     private static final Pattern SENTENCE_END_FIRST = Pattern.compile("^\\.(\\s|$)|" + SENTENCE_END.pattern());
     private static final Pattern BEFORE_APPOINTMENT = Pattern.compile(
             "(termin|einladung|laden\\s+sie|eingeladen|erscheinen|vorsprache|gespräch|uhrzeit)\\p{L}*",
@@ -288,7 +301,14 @@ final class Letters {
             after = after.substring(0, end);
             Matcher tm = TIME.matcher(after);
             String time = "";
-            boolean found = tm.find() && TIME_GAP.matcher(after.substring(0, tm.start())).matches();
+            // a date that names a paper or a fact ("Schreiben vom …", "geb. …") gets no time (unless it starts a period)
+            Matcher refm = REFERENCE_DATE.matcher(near);
+            // ("Termin zum 10.03.2027" stays an appointment: "zum" names a fact only for a plain date)
+            boolean reference = kind != Date.DEADLINE && refm.find() && !rangeStart(t, d.end())
+                    && (kind == Date.OTHER || !refm.group(1).equalsIgnoreCase("zum"));
+            // "Einladung vom 01.12.2026": the date of the invitation letter, not the appointment
+            if (reference) kind = Date.OTHER;
+            boolean found = !reference && tm.find() && TIME_GAP.matcher(after.substring(0, tm.start())).matches();
             if (found) {
                 int h = Integer.parseInt(tm.group(1) != null ? tm.group(1) : tm.group(3)), min = tm.group(1) != null ? Integer.parseInt(tm.group(2)) : 0;
                 // only a real time of day ("25 Uhr" is none)
@@ -299,7 +319,7 @@ final class Letters {
             }
             // a date with a time later in its sentence is an appointment even when the time is not shown
             // ("am 12.03.2027 im Jobcenter um 9:30 Uhr vorzusprechen"; "vom 01.04. bis 30.06.2027, jeweils von 8 Uhr")
-            if (kind == Date.OTHER && time.isEmpty() && laterTime(t, d.end())) kind = Date.APPOINTMENT;
+            if (kind == Date.OTHER && time.isEmpty() && !reference && laterTime(t, d.end(), near)) kind = Date.APPOINTMENT;
             String context = (before + d.group() + after).replaceAll("\\s+", " ").trim();
             boolean seen = false;
             for (Date x : r.dates) if (x.date.equals(date) && x.kind == kind) seen = true;
@@ -345,7 +365,7 @@ final class Letters {
      * Whether a time of day follows the date ending at {@code from} in its sentence: before another date (but
      * over the end of the date's own period, "bis 30.06.2027"), and not office or phone hours.
      */
-    private static boolean laterTime(String t, int from) {
+    private static boolean laterTime(String t, int from, String near) {
         String after = t.substring(from, Math.min(t.length(), from + 120));
         after = after.substring(0, sentenceEnd(after));
         Matcher next = DATE.matcher(after);
@@ -358,7 +378,18 @@ final class Letters {
         }
         String part = after.substring(0, end);
         Matcher tm = TIME.matcher(part);
-        return tm.find() && !HOURS.matcher(part).find();
+        if (!tm.find() || HOURS.matcher(part).find() || HOURS.matcher(near).find()) return false;
+        // a real hour, not a deadline's ("bis 24 Uhr"), and a word that makes it an appointment
+        int h = Integer.parseInt(tm.group(1) != null ? tm.group(1) : tm.group(3));
+        if (h >= 24 || part.substring(0, tm.start()).matches("(?is).*\\bbis\\s*$")) return false;
+        return APPOINTMENT_HINT.matcher(near).find() || APPOINTMENT_HINT.matcher(part).find();
+    }
+
+    /** Whether the date ending at {@code from} starts a period ("01.04.2027 bis 30.06.2027"). */
+    private static boolean rangeStart(String t, int from) {
+        String after = t.substring(from, Math.min(t.length(), from + 40));
+        Matcher next = DATE.matcher(after);
+        return next.find() && ONLY_TO.matcher(after.substring(0, next.start())).matches();
     }
 
     /** Where the last match of {@code p} in {@code s} starts, or -1. */
