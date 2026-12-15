@@ -454,7 +454,7 @@ public class FeatureTest {
                 "Die Unterlagen müssen zum 15.03.2027, 12:00 Uhr, bei uns vorliegen.", "Bitte reichen Sie die Unterlagen zum 15.03.2027, 12 Uhr ein.",
                 "Die Zahlung wird zum 15.03.2027 um 10 Uhr abgebucht."})
             for (Letters.Date d : l.analyze(ny).dates)
-                ok(d.kind != Letters.Date.DEADLINE || ny.contains("fällig"), "no false deadline: " + ny + " " + d.date);
+                ok(d.kind != Letters.Date.DEADLINE || ny.matches(".*(fällig|räumen|vorliegen|reichen).*"), "no false deadline: " + ny + " " + d.date);
         for (String za : new String[]{"Der Betrag ist zum 15.03.2027 um 12 Uhr fällig.", "Ihre Wohnung ist zum 31.03.2027 um 12 Uhr zu räumen.",
                 "Die Unterlagen müssen zum 15.03.2027, 12:00 Uhr, bei uns vorliegen.", "Bitte reichen Sie die Unterlagen zum 15.03.2027, 12 Uhr ein.",
                 "Die Zahlung wird zum 15.03.2027 um 10 Uhr abgebucht.", "Lastschrifteinzugsdatum: 01.04.2027 um 10 Uhr",
@@ -481,6 +481,41 @@ public class FeatureTest {
             eq(kp[1], d0.time, "keeps its time: " + kp[0]);
         }
         eq(Letters.Date.APPOINTMENT, l.analyze("Am 10.03.2027 können Sie um 9 Uhr an der Anhörung teilnehmen.").dates.get(0).kind, "können Sie with an event");
+        // review 12: each date judged by its own clause: a deadline, then a fact, then office hours, then an appointment
+        String A = "A", D = "D", O = "O";
+        String[][] clauses = {
+                {"Die Wohnung ist zum 31.03.2027 bis 12 Uhr geräumt zu übergeben.", D, "12:00"},
+                {"Bitte räumen Sie die Wohnung zum 31.03.2027 bis 10 Uhr.", D, "10:00"},
+                {"Die Anmeldung muss zum 15.01.2027 bis 12 Uhr vorliegen.", D, "12:00"},
+                {"Der Betrag ist am 15.03.2027 um 12 Uhr fällig.", D, "12:00"}, {"Die Miete ist am 03.04.2027 fällig.", D, ""},
+                {"Die Kursgebühr ist zum 15.03.2027 um 12 Uhr fällig.", D, "12:00"},
+                {"Die Miete ist zum 01.04.2027 um 12 Uhr zu zahlen, bei Fragen kommen Sie zu uns.", D, "12:00"},
+                {"Bitte zahlen Sie den Betrag zum 15.03.2027 um 12 Uhr, damit wir den Termin nicht absagen müssen.", D, "12:00"},
+                {"Der Betrag von 84,50 € war am 01.12.2026 fällig.", O, ""},
+                {"Die Zahlung wird am 15.03.2027 um 10 Uhr abgebucht.", O, ""}, {"Wir haben Ihre E-Mail am 10.03.2027 um 9:12 Uhr erhalten.", O, ""},
+                {"Der Unfall ereignete sich am 10.12.2026 gegen 17 Uhr.", O, ""}, {"Sie wurden am 10.12.2026 um 14:30 Uhr geblitzt.", O, ""},
+                {"Die Kontrolle erfolgte am 10.12.2026 um 14:30 Uhr.", O, ""}, {"Tatzeit: 10.12.2026, 14:30 Uhr", O, ""},
+                {"Am 24.12.2026 können Sie von 9 bis 12 Uhr zu uns kommen, danach ist das Büro geschlossen.", O, ""},
+                {"Die Beratung findet ab dem 04.01.2027 montags von 8 bis 12 Uhr statt.", O, ""},
+                {"Am 24.12.2026 nehmen alle Mitarbeiter an einer Schulung teil, das Bürgerbüro ist von 8 bis 10 Uhr besetzt.", O, ""},
+                {"Bitte bestätigen Sie den Termin am 20.03. um 10 Uhr bis zum 15.03.2027.", D, ""},
+                {"Die Unterlagen zum Kurs am 20.03. bis 15.03.2027 einreichen.", D, ""},
+                {"Bitte sprechen Sie zum 10.03.2027 um 9 Uhr in Zimmer 12 vor.", A, "9:00"},
+                {"Wir erwarten Sie zum 10.03.2027 um 9 Uhr in Zimmer 12.", A, "9:00"},
+                {"Sie werden zum 10.03.2027 um 9 Uhr vorgeladen.", A, "9:00"},
+                {"Die Mitgliederversammlung findet zum 12.03.2027 um 19 Uhr statt.", A, "19:00"},
+                {"Der Handwerker kommt zum 12.03.2027 zwischen 8 und 12 Uhr.", A, "8:00"},
+                {"Bitte seien Sie zum 12.03.2027 um 9 Uhr anwesend.", A, "9:00"},
+                {"Bitte bringen Sie Ihr Kind zum 10.03.2027 um 8 Uhr in die Kita.", A, "8:00"},
+                {"Ihre Anhörung am 10.03.2027 beginnt um 9 Uhr, Fragen können Sie vorab stellen.", A, ""},
+                {"Termin: Montag, 10.03.2027 von 9 Uhr bis Mittwoch, 12.03.2027", A, ""},
+                {"Seminar: 10.03.2027 von 9 Uhr bis 12.03.2027 16 Uhr", A, ""}};
+        for (String[] c : clauses) {
+            Letters.Report cr = l.analyze(c[0]);
+            Letters.Date dl = cr.dates.get(cr.dates.size() - 1);
+            String got = dl.kind == Letters.Date.APPOINTMENT ? A : dl.kind == Letters.Date.DEADLINE ? D : O;
+            eq(c[1] + " " + c[2], got + " " + dl.time, "clause rule: " + c[0]);
+        }
         ok(l.analyze("Der Antrag muss am 31.03.2027 bis 24 Uhr bei uns eingegangen sein.").dates.get(0).kind != Letters.Date.APPOINTMENT,
                 "bis 24 Uhr is no appointment");
         Letters.Report dz = l.analyze("Datum: 12.03.2027 Zeit: 9:30 Uhr");
