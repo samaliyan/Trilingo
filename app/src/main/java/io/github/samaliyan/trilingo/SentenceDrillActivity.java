@@ -45,6 +45,8 @@ public final class SentenceDrillActivity extends Activity {
     private int at, right;
     /** The answer shown, recorded for the progress page when the next sentence comes ("My order is right too" may change it). */
     private Boolean unrecorded;
+    /** The sentence (its place in the round) whose wrong answer is already recorded. */
+    private int recordedWrong = -1;
     private long seed;
     /** Word order: the tiles' words, and the indices of the tiles placed so far. */
     private List<String> tiles = new ArrayList<>();
@@ -133,13 +135,14 @@ public final class SentenceDrillActivity extends Activity {
     }
 
     @Override protected void onPause() {
-        // when leaving for good; otherwise the answer is still open ("My order is right too" may change it)
-        if (isFinishing()) record();
+        // (the answer counts now: the app may be closed from the recents; "My order is right too" adds to it)
+        record();
         super.onPause();
     }
 
     private void record() {
         if (unrecorded == null) return;
+        if (!unrecorded) recordedWrong = at;
         Store.notebook(this).practiced(unrecorded, System.currentTimeMillis());
         unrecorded = null;
     }
@@ -311,7 +314,8 @@ public final class SentenceDrillActivity extends Activity {
                 right++;
                 again.remove(l);
                 if (queue.lastIndexOf(l) > at) queue.remove(queue.lastIndexOf(l));
-                unrecorded = true;
+                if (unrecorded != null) unrecorded = true;
+                else if (recordedWrong == at) Store.notebook(this).rightAfterAll(System.currentTimeMillis());
                 next();
             });
             LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);

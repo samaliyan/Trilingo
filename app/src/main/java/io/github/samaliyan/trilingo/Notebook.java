@@ -112,7 +112,10 @@ final class Notebook {
     /** Saves (or updates) a word with its translation summary in a folder ("" = no folder). */
     Card save(Lang l, String word, String back, String folder, long now) {
         Card before = get(l, word);
-        if (before == null || !before.saved) progress.add(now, Progress.SAVED, 1);
+        if (before == null || !before.saved) {
+            progress.add(now, Progress.SAVED, 1);
+            savedOn.put(Card.key(l, word), Progress.day(now));
+        }
         Card c = cardFor(l, word, back, now);
         c.word = Text.clean(word);                     // the spelling chosen now ("Tisch", not an earlier "tisch")
         c.saved = true;
@@ -122,13 +125,24 @@ final class Notebook {
         return c;
     }
 
+    /** The day each word was saved on in this run of the app (counted as a new word that day). */
+    private final java.util.Map<String, Long> savedOn = new java.util.HashMap<>();
+
+    /** A word answered wrong in a drill that counts as right after all ("My order is right too"). */
+    void rightAfterAll(long now) {
+        progress.add(now, Progress.PRACTICE_RIGHT, 1);
+        save();
+    }
+
     void unsave(Lang l, String word) {
         Card c = get(l, word);
         if (c == null) return;
         // a word saved today and taken back is no new word of today (a star tapped twice counts once at most)
         long now = System.currentTimeMillis();
-        if (c.saved && c.reps == 0 && Progress.day(c.added) == Progress.day(now) && progress.on(Progress.day(now), Progress.SAVED) > 0)
-            progress.add(now, Progress.SAVED, -1);
+        long today = Progress.day(now);
+        Long on = savedOn.remove(c.key());
+        boolean countedToday = on != null ? on == today : c.reps == 0 && Progress.day(c.added) == today;
+        if (c.saved && countedToday && progress.on(today, Progress.SAVED) > 0) progress.add(now, Progress.SAVED, -1);
         c.saved = false;
         if (c.reps == 0) cards.remove(c.key());
         save();

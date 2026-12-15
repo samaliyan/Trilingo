@@ -230,6 +230,27 @@ public class FeatureTest {
         eq("10:00", t.dates.get(0).time, "appointment hour");
         eq("[1985, 5, 12]", Arrays.toString(Letters.ymd(l.analyze("geboren am 12.05.85").dates.get(0).date)), "two-digit year 85");
         eq("[2027, 5, 12]", Arrays.toString(Letters.ymd(l.analyze("am 12.05.27 fällig").dates.get(0).date)), "two-digit year 27");
+        eq(Letters.Date.DEADLINE, l.analyze("Bitte zahlen Sie bis 15.03.2027: danach Mahngebühr.").dates.get(0).kind, "a date before a colon");
+        eq(Letters.Date.APPOINTMENT, l.analyze("Ihr Termin am 10.03.2027: Bitte bringen Sie den Ausweis.").dates.get(0).kind, "an appointment before a colon");
+        eq(Letters.Date.DEADLINE, l.analyze("Fälligkeitsdatum: 15.03.2027").dates.get(0).kind, "Fälligkeitsdatum");
+        eq(Letters.Date.DEADLINE, l.analyze("Fälligkeit: 15.03.2027").dates.get(0).kind, "Fälligkeit");
+        eq(Letters.Date.DEADLINE, l.analyze("Bitte senden Sie die Anlage 3 bis zum 15.03.2027 zurück.").dates.get(0).kind, "a number before bis is no period");
+        eq(Letters.Date.DEADLINE, l.analyze("Bitte zahlen Sie die Miete für März 2027 bis zum 03.03.2027.").dates.get(0).kind, "a year before bis is no period");
+        Letters.Report per = l.analyze("Bewilligt für die Zeit vom 01.01.2027 bis einschließlich 30.06.2027.");
+        eq(Letters.Date.OTHER, per.dates.get(per.dates.size() - 1).kind, "the end of a period with einschließlich");
+        Letters.Report two = l.analyze("Termin: 10.03.2027 - 12.03.2027");
+        eq(Letters.Date.APPOINTMENT, two.dates.get(1).kind, "an appointment over two days");
+        eq(Letters.Date.OTHER, l.analyze("Bitte zahlen Sie bis Monatsende (siehe Anlage 2). Am 15.03.2027 kommt der Techniker.").dates.get(0).kind,
+                "a sentence that ends with a bracket");
+        eq(Letters.Date.OTHER, l.analyze("Bitte zahlen Sie bis Monatsende 84,50 €. Am 05.03.2027 kommt der Techniker.").dates.get(0).kind,
+                "a sentence that ends with €");
+        eq(Letters.Date.DEADLINE, l.analyze("Zahlbar bis einschl. 15.03.2027.").dates.get(0).kind, "einschl. is no sentence end");
+        eq(Arrays.asList("Kassenzeichen: 1234567"), l.analyze("Kassenzeichen: 1234567 IBAN DE89 3704 0044 0532 0130 00").references, "reference before an IBAN");
+        eq(Arrays.asList("Kundennummer: 123456"), l.analyze("Kundennummer 123456 EUR 84,50").references, "reference before an amount");
+        ok(!l.analyze("Zahlungsaufforderung über 120 €").kinds.isEmpty(), "Zahlungsaufforderung");
+        ok(!l.analyze("Die Vermieterin teilt mit").senders.isEmpty(), "Vermieterin");
+        ok(!l.analyze("Wir laden Sie hiermit zu einem Termin in unserem Jobcenter ein.").kinds.isEmpty(), "a long invitation");
+        ok(!l.analyze("Hiermit lehnen wir Ihren Antrag ab").kinds.isEmpty(), "a refusal at the end of the text");
         // kinds that must not match ordinary words
         Letters.Report plain = l.analyze("Ich lade Sie herzlich ein, die Dokumente liegen bei. Die Abteilung ist zuständig.");
         eq(0, plain.kinds.size(), "no kind in a plain sentence: " + plain.kinds.stream().map(e -> e.label).reduce("", (x, y) -> x + y));
@@ -303,6 +324,13 @@ public class FeatureTest {
         eq(1, nb.progress.on(today, Progress.SAVED), "a star tapped on and off counts one new word");
         nb.unsave(Lang.DE, "Tisch");
         eq(0, nb.progress.on(today, Progress.SAVED), "and none when taken back");
+        nb.save(Lang.DE, "Haus", "house", "", t);
+        nb.get(Lang.DE, "Haus").reps = 3;                  // a word learned before: its card stays when unsaved
+        for (int i = 0; i < 5; i++) {
+            nb.unsave(Lang.DE, "Haus");
+            nb.save(Lang.DE, "Haus", "house", "", t);
+        }
+        eq(1, nb.progress.on(today, Progress.SAVED), "a learned word's star on and off counts once");
         f.delete();
         // 2027-01-04 is a Monday: day 20 822
         eq(20_822L, WeekGoal.monday(20_822), "Monday");

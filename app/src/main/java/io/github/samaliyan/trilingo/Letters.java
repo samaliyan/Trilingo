@@ -123,16 +123,23 @@ final class Letters {
     private static final String MONTHS = "Januar|Jänner|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember";
     private static final Pattern DATE = Pattern.compile(
             // a year of four digits (after a space too) or of two right after the dot; not "15.03. 10:00 Uhr"
-            "\\b(\\d{1,2})\\.\\s?(\\d{1,2})\\.(\\s?(?:19|20)\\d{2}|\\d{2})(?![\\d:])|"
+            "\\b(\\d{1,2})\\.\\s?(\\d{1,2})\\.(\\s?(?:19|20)\\d{2}(?!\\d)|\\d{2}(?![\\d:]))|"
                     + "\\b(\\d{1,2})\\.\\s?(" + MONTHS + ")\\s+((?:19|20)\\d{2})\\b",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern TIME = Pattern.compile("\\b(\\d{1,2})[:.](\\d{2})\\s*Uhr\\b|\\b(\\d{1,2})\\s*Uhr\\b",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern BEFORE_DEADLINE = Pattern.compile(
-            "\\b(bis|spätestens|frist\\p{L}*|\\p{L}*frist|fällig|zahlbar|einzureichen|nachzureichen|vorzulegen|"
+            "\\b(bis|spätestens|frist\\p{L}*|\\p{L}*frist|fällig\\p{L}*|zahlbar|einzureichen|nachzureichen|vorzulegen|"
                     + "eingehen|überweisen|zu zahlen|endet)\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-    /** "vom 01.01.2027 bis 30.06.2027": the end of a period, not a deadline. */
-    private static final Pattern RANGE = Pattern.compile("\\d\\.?\\s*(bis|-|–)\\s*(zum\\s*)?$", Pattern.CASE_INSENSITIVE);
+    /** "vom 01.01.2027 bis 30.06.2027": the end of a period that starts with a date, not a deadline. */
+    private static final Pattern RANGE = Pattern.compile(
+            "\\d{1,2}\\.\\s?\\d{1,2}\\.(?:\\s?\\d{2,4})?\\s*(bis(\\s+einschließlich|\\s+einschl\\.)?|-|–)\\s*(zum\\s*)?$",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    private static final Pattern BIS = Pattern.compile("\\bbis\\b", Pattern.CASE_INSENSITIVE);
+    /** A sentence's end: a line break, "! ", "? ", or ". " after a word (not a short abbreviation), a year, ")", "€" or a quote. */
+    private static final Pattern SENTENCE_END = Pattern.compile(
+            "\\n|[!?] |(?<!einschl|inkl|zzgl|bzw|ggf|evtl|vgl|usw|Abs|Str)(?<=\\p{L}{3}|\\d{4}|[)€\"“”])\\. ");
+    private static final Pattern SENTENCE_END_FIRST = Pattern.compile("^\\.(\\s|$)|" + SENTENCE_END.pattern());
     private static final Pattern BEFORE_APPOINTMENT = Pattern.compile(
             "(termin|einladung|laden\\s+sie|eingeladen|erscheinen|vorsprache|gespräch|uhrzeit)\\p{L}*",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
@@ -144,13 +151,15 @@ final class Letters {
     private static final String NUM = "(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2}|,-)?|\\d{1,9}(?:,\\d{1,2}|,-)?)";
     private static final Pattern AMOUNT = Pattern.compile(
             "(?<![\\d.,])(?:(?:€|EUR\\b)\\s?" + NUM + "|" + NUM + "\\s?(?:€|EUR\\b|Euro\\b))", Pattern.CASE_INSENSITIVE);
+    /** A court's letters in a file number ("S 12 AS 345/26"), not a word that starts the next field. */
+    private static final String CAPS = "(?!(?:IBAN|BIC|EUR|DE)\\b)[A-Z]{1,4}";
     private static final Pattern REFERENCE = Pattern.compile(
             "\\b(Aktenzeichen|Az\\.|Geschäftszeichen|Kundennummer|Kunden-Nr\\.?|BG-Nummer|Nummer der Bedarfsgemeinschaft|"
                     + "Steuernummer|Steuer-ID|Identifikationsnummer|Vorgangsnummer|Rechnungsnummer|Beitragsnummer|"
                     + "Versicherungsnummer|Mitgliedsnummer|Vertragsnummer|Kassenzeichen)\\s*:?\\s*"
                     // the number: groups with a digit each, one space between ("4711 0815"), not the words after it
                     // (capitals only: "S 12 AS 345/26", not "12345 bitte")
-                    + "(?-i:((?:[A-Z]{1,4} )*[A-Z]*\\d[A-Z0-9/\\-.]*(?: (?:[A-Z]{1,4} )*[A-Z]*\\d[A-Z0-9/\\-.]*)*))",
+                    + "(?-i:((?:" + CAPS + " )*[A-Z]*\\d[A-Z0-9/\\-.]*(?: (?:" + CAPS + " )*(?!(?:DE|EUR)\\d)[A-Z]*\\d[A-Z0-9/\\-.]*)*))",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern IBAN = Pattern.compile("\\bDE\\d{2}(?:\\s?\\d{4}){4}\\s?\\d{2}\\b");
 
@@ -190,6 +199,8 @@ final class Letters {
         Matcher ref = REFERENCE.matcher(t);
         while (ref.find()) {
             String num = ref.group(2).replaceAll("[.\\-/]+$", "");
+            // too long: the number ran into what follows; its first group is the number
+            if (num.length() > 34) num = num.substring(0, num.indexOf(' ') > 0 ? num.indexOf(' ') : num.length());
             if (num.length() < 3 || num.length() > 34) continue;
             String s = ref.group(1) + ": " + num;
             if (!r.references.contains(s)) r.references.add(s);
@@ -227,7 +238,9 @@ final class Letters {
             String near = before.substring(cut);
             // the word nearest the date decides: "Montag bis Freitag; Ihr Termin: 10.03.2027" is an appointment
             int dl = last(BEFORE_DEADLINE, near), ap = last(BEFORE_APPOINTMENT, near);
-            int kind = RANGE.matcher(near).find() && dl == last(Pattern.compile("\\bbis\\b", Pattern.CASE_INSENSITIVE), near) ? Date.OTHER
+            // the end of a period ("vom 01.01. bis 30.06.2027"; "Termin: 10.03. - 12.03.2027" stays an appointment)
+            boolean range = RANGE.matcher(near).find();
+            int kind = range && (dl < 0 || dl == last(BIS, near)) ? (ap >= 0 ? Date.APPOINTMENT : Date.OTHER)
                     : dl > ap ? Date.DEADLINE : ap >= 0 ? Date.APPOINTMENT : Date.OTHER;
             // the time of an appointment: just after the date in its sentence ("am 12.03.2027 um 9:30 Uhr")
             String after = t.substring(d.end(), Math.min(t.length(), d.end() + 30));
@@ -252,7 +265,7 @@ final class Letters {
 
     /** Where the last sentence of {@code s} starts: after a line break, "! ", "? " or ". " after a word of 3+ letters. */
     private static int sentenceStart(String s) {
-        Matcher m = Pattern.compile("\\n|[!?] |(?<=\\p{L}{3}|\\d{4})\\. ").matcher(s);
+        Matcher m = SENTENCE_END.matcher(s);
         int at = 0;
         while (m.find()) at = m.end();
         return at;
@@ -260,7 +273,7 @@ final class Letters {
 
     /** Where the first sentence of {@code s} ends (the same marks), or its length. */
     private static int sentenceEnd(String s) {
-        Matcher m = Pattern.compile("^\\.(\\s|$)|\\n|[!?] |(?<=\\p{L}{3}|\\d{4})\\. ").matcher(s);
+        Matcher m = SENTENCE_END_FIRST.matcher(s);
         return m.find() ? m.start() : s.length();
     }
 
