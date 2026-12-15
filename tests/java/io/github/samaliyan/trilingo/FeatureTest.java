@@ -389,6 +389,34 @@ public class FeatureTest {
                 "Um Ihre Ziele zu erreichen, nehmen Sie am 10.03.2027 im Raum 3 um 9 Uhr an der Maßnahme teil.",
                 "Sehr geehrter Herr Ali, am 10.03.2027 findet in Raum 3 um 9 Uhr Ihr Beratungsgespräch statt."})
             eq(Letters.Date.APPOINTMENT, l.analyze(ap3).dates.get(0).kind, "an appointment with words between: " + ap3);
+        // review 9: two salutations, event dates, "zum" with a deadline hour or midnight, weekly hours, a period's end
+        eq(Letters.Date.APPOINTMENT, l.analyze("Sehr geehrte Frau Ali, sehr geehrter Herr Ali, am 10.03.2027 findet um 9 Uhr Ihr Termin statt.").dates.get(0).kind, "two salutations");
+        eq(Letters.Date.APPOINTMENT, l.analyze("Sehr geehrte Frau Ali, sehr geehrter Herr Ali, Ihr Termin ist am 10.03.2027.").dates.get(0).kind, "two salutations, a Termin");
+        eq(Letters.Date.DEADLINE, l.analyze("Sehr geehrte Frau Ali, sehr geehrter Herr Ali, bitte zahlen Sie bis 10.03.2027.").dates.get(0).kind, "two salutations, a deadline");
+        eq(Letters.Date.DEADLINE, l.analyze("Sehr geehrter Herr Ali bitte zahlen Sie bis 10.03.2027 den Betrag.").dates.get(0).kind, "a salutation without its comma");
+        eq(Letters.Date.APPOINTMENT, l.analyze("Sehr geehrte Damen und Herren Ihr Termin am 10.03.2027 im Jobcenter.").dates.get(0).kind, "Damen und Herren without a comma");
+        StringBuilder many = new StringBuilder();
+        for (int i = 0; i < 300; i++) many.append(i % 7 == 0 ? "Sehr geehrte Frau A, sehr geehrter Herr B, " : "am 10.03.2027 um 9 Uhr Termin. ");
+        l.analyze(many.toString());
+        String[] notAppointment = {"Bestelldatum: 01.12.2026, 14:32 Uhr", "Auftragsdatum: 01.12.2026 14:32 Uhr",
+                "Behandlungsdatum: 01.12.2026, 10:30 Uhr", "Aufnahmedatum: 01.12.2026 um 08:15 Uhr", "Zustellungsdatum: 01.12.2026, 10:30 Uhr",
+                "Die Anmeldung muss zum 15.01.2027 bis 12 Uhr vorliegen.", "Bitte räumen Sie die Wohnung zum 31.03.2027 bis 10 Uhr.",
+                "Die Wohnung ist zum 31.03.2027 bis 12 Uhr geräumt zu übergeben.",
+                "Der Versicherungsschutz beginnt zum 01.04.2027, 0:00 Uhr.", "Der Vertrag beginnt zum 01.04.2027 um 0 Uhr.",
+                "Der Stromliefervertrag beginnt zum 01.04.2027 um 0:00 Uhr.", "Das Mietverhältnis beginnt zum 01.04.2027, 12:00 Uhr.",
+                "Ab dem 04.01.2027 können Sie wieder montags bis freitags von 8 bis 16 Uhr zu uns kommen.",
+                "Am 24.12.2026 und am 31.12.2026 können Sie nur von 8 bis 12 Uhr zu uns kommen.",
+                "Ab dem 01.02.2027 können Sie sich montags bis freitags zwischen 9 und 12 Uhr in der Eingangszone melden.",
+                "Ab dem 01.01.2027 melden Sie Störungen bitte montags bis freitags von 7 bis 18 Uhr unter 0800 123456.",
+                "Ab dem 01.01.2027 können Sie Ihre Ansprechpartnerin ohne Termin montags von 8 bis 12 Uhr erreichen."};
+        for (String na : notAppointment)
+            for (Letters.Date d : l.analyze(na).dates) {
+                ok(d.kind != Letters.Date.APPOINTMENT, "no appointment: " + na + " " + d.date);
+                ok(d.time.isEmpty() || d.kind == Letters.Date.DEADLINE, "no time: " + na + " " + d.date);
+            }
+        Letters.Report lg = l.analyze("Der Lehrgang findet vom 10.03.2027, 9:00 Uhr, bis 14.03.2027, 16:00 Uhr statt.");
+        eq(Letters.Date.APPOINTMENT, lg.dates.get(1).kind, "a period's end after the first day's time");
+        eq("", lg.dates.get(1).time, "the end's time is when it ends, not when to come");
         ok(l.analyze("Der Antrag muss am 31.03.2027 bis 24 Uhr bei uns eingegangen sein.").dates.get(0).kind != Letters.Date.APPOINTMENT,
                 "bis 24 Uhr is no appointment");
         Letters.Report dz = l.analyze("Datum: 12.03.2027 Zeit: 9:30 Uhr");
