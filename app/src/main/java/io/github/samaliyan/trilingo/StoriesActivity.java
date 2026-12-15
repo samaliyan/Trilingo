@@ -3,11 +3,6 @@ package io.github.samaliyan.trilingo;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.TextPaint;
-import android.text.method.LinkMovementMethod;
-import android.text.style.ClickableSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -41,6 +36,9 @@ public final class StoriesActivity extends Activity {
     /** The answer chosen for each question of the story being read (-1 none yet). */
     private int[] answers = new int[0];
     private String restore;
+    private int[] restoreAnswers;
+    /** Whether the story was read before it was opened: its questions answered again do not count twice. */
+    private boolean readBefore;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -50,6 +48,7 @@ public final class StoriesActivity extends Activity {
         lang = store.learning();
         page = new Page(this, ui, getString(R.string.stories));
         restore = saved == null ? null : saved.getString(STATE_STORY);
+        restoreAnswers = saved == null ? null : saved.getIntArray("answers");
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
@@ -58,14 +57,22 @@ public final class StoriesActivity extends Activity {
         Lexicon.load(this, () -> runOnUiThread(() -> Content.load(this, () -> {
             if (isDestroyed()) return;
             if (restore != null) for (Stories.Story s : Content.stories(lang)) if (s.key().equals(restore)) story = s;
-            if (story != null) open(story);
-            else list();
+            if (story != null) {
+                open(story);
+                if (restoreAnswers != null && restoreAnswers.length == answers.length) {
+                    answers = restoreAnswers;
+                    render();
+                }
+            } else list();
         })));
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
-        if (story != null) out.putString(STATE_STORY, story.key());
+        if (story != null) {
+            out.putString(STATE_STORY, story.key());
+            out.putIntArray("answers", answers);
+        }
     }
 
     @Override protected void onStop() {
@@ -133,6 +140,7 @@ public final class StoriesActivity extends Activity {
             r.setOnClickListener(Ui.once(v -> open(s)));
             c.addView(r, Page.full(0, ui.dp(8)));
         }
+        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
     }
 
     /** The story's key with its language: the same title may be a German and an English story. */
@@ -155,6 +163,7 @@ public final class StoriesActivity extends Activity {
         story = s;
         answers = new int[s.questions.size()];
         java.util.Arrays.fill(answers, -1);
+        readBefore = store.storiesRead().contains(readKey(s));
         if (s.questions.isEmpty()) store.setStoryRead(readKey(s));
         page.title.setText(s.title);
         clearActions();
@@ -285,9 +294,7 @@ public final class StoriesActivity extends Activity {
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
         TextView t = ui.text(18, ui.text, Ui.REGULAR);
-        t.setText(tappable(l.text));
-        t.setMovementMethod(LinkMovementMethod.getInstance());
-        t.setHighlightColor(ui.accentSoft);
+        WordSheet.words(this, ui, t, l.text, lang, getString(R.string.stories));
         t.setLineSpacing(0, 1.25f);
         top.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         ImageButton speak = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_short, lang.label));
@@ -309,29 +316,6 @@ public final class StoriesActivity extends Activity {
         return card;
     }
 
-    /** The sentence with each word a link to its meaning. */
-    private CharSequence tappable(String text) {
-        SpannableString s = new SpannableString(text);
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*").matcher(text);
-        while (m.find()) {
-            String w = m.group();
-            if (w.matches("\\d+")) continue;
-            s.setSpan(new ClickableSpan() {
-                @Override public void onClick(View v) {
-                    // the tap is a word's, not the sentence's (the TextView's own click would hide the translation)
-                    v.cancelPendingInputEvents();
-                    WordSheet.show(StoriesActivity.this, ui, w.replace('’', '\''), lang, getString(R.string.stories));
-                }
-
-                @Override public void updateDrawState(TextPaint p) {
-                    p.setColor(ui.text);
-                    p.setUnderlineText(false);
-                }
-            }, m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        return s;
-    }
-
     /** A question with its answers in an order of its own (the right one is not always first). */
     private View question(int qi) {
         Stories.Question q = story.questions.get(qi);
@@ -348,15 +332,16 @@ public final class StoriesActivity extends Activity {
         int chosen = answers[qi];
         for (int i : order) {
             TextView a = ui.text(15, ui.text, Ui.REGULAR);
-            a.setText(q.answers.get(i));
-            a.setMinHeight(ui.dp(44));
+            a.setMinHeight(ui.dp(48));
             a.setGravity(Gravity.CENTER_VERTICAL);
             a.setPadding(ui.dp(14), ui.dp(6), ui.dp(14), ui.dp(6));
             if (chosen < 0) {
                 a.setBackground(ui.ripple(ui.outline(ui.bg, ui.line, 12), 12));
+                a.setText(q.answers.get(i));
                 a.setOnClickListener(v -> {
                     answers[qi] = i;
-                    Store.notebook(this).practiced(i == 0, System.currentTimeMillis());
+                    // a story read again: practice, but not counted again for the progress page
+                    if (!readBefore) Store.notebook(this).practiced(i == 0, System.currentTimeMillis());
                     boolean all = true;
                     for (int x : answers) all &= x >= 0;
                     if (all) store.setStoryRead(readKey(story));
@@ -366,6 +351,8 @@ public final class StoriesActivity extends Activity {
                 });
             } else {
                 boolean right = i == 0, picked = i == chosen;
+                // marked, not only coloured (for colour blindness)
+                a.setText((right ? "✓  " : picked ? "✗  " : "") + q.answers.get(i));
                 a.setBackground(right ? ui.outline(ui.accentSoft, ui.accent, 12)
                         : picked ? ui.outline(ui.bg, ui.danger, 12) : ui.outline(ui.bg, ui.line, 12));
                 if (picked && !right) a.setTextColor(ui.danger);

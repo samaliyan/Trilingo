@@ -67,9 +67,10 @@ final class Letters {
             if (l.equals("[sender]")) to = out.senders;
             else if (l.equals("[kind]")) to = out.kinds;
             else if (l.equals("[term]")) to = out.terms;
+            else if (l.startsWith("[") && l.endsWith("]")) to = null;          // a section the app does not know
             else if (to != null) {
                 String[] c = raw.split("\t");
-                if (c.length < 3) continue;
+                if (c.length < 3 || c[0].trim().isEmpty() || c[1].trim().isEmpty() || c[2].trim().isEmpty()) continue;
                 try {
                     to.add(new Entry(c[0].trim(), c[1].trim(), c[2].trim(), c.length > 3 ? c[3].trim() : "",
                             c.length > 4 ? c[4].trim() : ""));
@@ -121,27 +122,35 @@ final class Letters {
 
     private static final String MONTHS = "Januar|Jänner|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember";
     private static final Pattern DATE = Pattern.compile(
-            "\\b(\\d{1,2})\\.\\s?(\\d{1,2})\\.\\s?((?:19|20)?\\d{2})\\b|\\b(\\d{1,2})\\.\\s?(" + MONTHS + ")\\s+((?:19|20)\\d{2})\\b",
+            // a year of four digits (after a space too) or of two right after the dot; not "15.03. 10:00 Uhr"
+            "\\b(\\d{1,2})\\.\\s?(\\d{1,2})\\.(\\s?(?:19|20)\\d{2}|\\d{2})(?![\\d:])|"
+                    + "\\b(\\d{1,2})\\.\\s?(" + MONTHS + ")\\s+((?:19|20)\\d{2})\\b",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern TIME = Pattern.compile("\\b(\\d{1,2})[:.](\\d{2})\\s*Uhr\\b|\\b(\\d{1,2})\\s*Uhr\\b",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern BEFORE_DEADLINE = Pattern.compile(
-            "(bis\\s+(zum|spätestens|einschließlich)?|spätestens|frist|fällig|zahlbar|einzureichen|nachzureichen|vorzulegen|"
-                    + "eingehen|überweisen|zu zahlen|endet)", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+            "\\b(bis|spätestens|frist\\p{L}*|\\p{L}*frist|fällig|zahlbar|einzureichen|nachzureichen|vorzulegen|"
+                    + "eingehen|überweisen|zu zahlen|endet)\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** "vom 01.01.2027 bis 30.06.2027": the end of a period, not a deadline. */
+    private static final Pattern RANGE = Pattern.compile("\\d\\.?\\s*(bis|-|–)\\s*(zum\\s*)?$", Pattern.CASE_INSENSITIVE);
     private static final Pattern BEFORE_APPOINTMENT = Pattern.compile(
-            "(termin|einladung|laden\\s+sie|eingeladen|erscheinen|vorsprache|gespräch|uhrzeit)",
+            "(termin|einladung|laden\\s+sie|eingeladen|erscheinen|vorsprache|gespräch|uhrzeit)\\p{L}*",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern PERIOD = Pattern.compile(
             "\\b(innerhalb|binnen)\\s+(von\\s+)?(eines|einem|einer|zwei|drei|vier|sechs|acht|zehn|vierzehn|\\d{1,2})\\s+"
                     + "(Monats|Monat|Monaten|Woche|Wochen|Tage|Tagen|Werktage|Werktagen)\\b[^.]{0,60}",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** A sum: 1.234,56 or 84,50 or 50,- or 120; thousands only with a dot (a space would join "Seite 2 100 €"). */
+    private static final String NUM = "(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2}|,-)?|\\d{1,9}(?:,\\d{1,2}|,-)?)";
     private static final Pattern AMOUNT = Pattern.compile(
-            "(?:€\\s?(\\d{1,3}(?:[.\\s]\\d{3})*(?:,\\d{2})?|\\d+(?:,\\d{2})?))|(?:(\\d{1,3}(?:[.\\s]\\d{3})*(?:,\\d{2})?|\\d+(?:,\\d{2})?)\\s?(?:€|EUR\\b|Euro\\b))",
-            Pattern.CASE_INSENSITIVE);
+            "(?<![\\d.,])(?:(?:€|EUR\\b)\\s?" + NUM + "|" + NUM + "\\s?(?:€|EUR\\b|Euro\\b))", Pattern.CASE_INSENSITIVE);
     private static final Pattern REFERENCE = Pattern.compile(
             "\\b(Aktenzeichen|Az\\.|Geschäftszeichen|Kundennummer|Kunden-Nr\\.?|BG-Nummer|Nummer der Bedarfsgemeinschaft|"
                     + "Steuernummer|Steuer-ID|Identifikationsnummer|Vorgangsnummer|Rechnungsnummer|Beitragsnummer|"
-                    + "Versicherungsnummer|Mitgliedsnummer|Vertragsnummer|Kassenzeichen)\\s*:?\\s*([A-Z0-9][A-Z0-9/\\-. ]{2,28}[A-Z0-9])",
+                    + "Versicherungsnummer|Mitgliedsnummer|Vertragsnummer|Kassenzeichen)\\s*:?\\s*"
+                    // the number: groups with a digit each, one space between ("4711 0815"), not the words after it
+                    // (capitals only: "S 12 AS 345/26", not "12345 bitte")
+                    + "(?-i:((?:[A-Z]{1,4} )*[A-Z]*\\d[A-Z0-9/\\-.]*(?: (?:[A-Z]{1,4} )*[A-Z]*\\d[A-Z0-9/\\-.]*)*))",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern IBAN = Pattern.compile("\\bDE\\d{2}(?:\\s?\\d{4}){4}\\s?\\d{2}\\b");
 
@@ -160,9 +169,11 @@ final class Letters {
             r.senderNames.add(m.group().trim());
         }
         for (Entry e : kinds) if (e.pattern.matcher(t).find()) r.kinds.add(e);
+        java.util.Set<String> seen = new java.util.HashSet<>();
         for (Entry e : terms) {
             Matcher m = e.pattern.matcher(t);
-            if (m.find() && !r.terms.containsKey(m.group().toLowerCase(Locale.GERMAN))) r.terms.put(m.group(), e);
+            // the first explanation of a word stays (two patterns may find the same word)
+            if (m.find() && seen.add(m.group().toLowerCase(Locale.GERMAN))) r.terms.put(m.group(), e);
         }
         dates(t, r);
         Matcher p = PERIOD.matcher(t);
@@ -178,7 +189,9 @@ final class Letters {
         }
         Matcher ref = REFERENCE.matcher(t);
         while (ref.find()) {
-            String s = ref.group(1) + ": " + ref.group(2).trim();
+            String num = ref.group(2).replaceAll("[.\\-/]+$", "");
+            if (num.length() < 3 || num.length() > 34) continue;
+            String s = ref.group(1) + ": " + num;
             if (!r.references.contains(s)) r.references.add(s);
         }
         Matcher iban = IBAN.matcher(t);
@@ -195,8 +208,9 @@ final class Letters {
             String date;
             if (d.group(1) != null) {
                 int day = Integer.parseInt(d.group(1)), month = Integer.parseInt(d.group(2));
-                String y = d.group(3);
-                if (y.length() == 2) y = "20" + y;
+                String y = d.group(3).trim();
+                // "12.05.85" is 1985, "12.05.27" 2027
+                if (y.length() == 2) y = (Integer.parseInt(y) >= 60 ? "19" : "20") + y;
                 if (month < 1 || month > 12 || day < 1 || day > java.time.YearMonth.of(Integer.parseInt(y), month).lengthOfMonth())
                     continue;
                 date = String.format(Locale.ROOT, "%02d.%02d.%s", day, month, y);
@@ -208,23 +222,54 @@ final class Letters {
             int from = Math.max(0, d.start() - 70);
             String before = t.substring(from, d.start());
             // only within the date's own sentence (or line): "bis" of the sentence before is not this date's
-            int cut = Math.max(before.lastIndexOf('\n'), Math.max(before.lastIndexOf(". "), before.lastIndexOf("! ")));
-            String near = cut >= 0 ? before.substring(cut + 1) : before;
-            int kind = BEFORE_DEADLINE.matcher(near).find() ? Date.DEADLINE
-                    : BEFORE_APPOINTMENT.matcher(near).find() ? Date.APPOINTMENT : Date.OTHER;
-            // the time of an appointment: just after the date ("am 12.03.2027 um 9:30 Uhr")
+            // (a dot after a short word is an abbreviation: "bis Mo. 10.03.2027")
+            int cut = sentenceStart(before);
+            String near = before.substring(cut);
+            // the word nearest the date decides: "Montag bis Freitag; Ihr Termin: 10.03.2027" is an appointment
+            int dl = last(BEFORE_DEADLINE, near), ap = last(BEFORE_APPOINTMENT, near);
+            int kind = RANGE.matcher(near).find() && dl == last(Pattern.compile("\\bbis\\b", Pattern.CASE_INSENSITIVE), near) ? Date.OTHER
+                    : dl > ap ? Date.DEADLINE : ap >= 0 ? Date.APPOINTMENT : Date.OTHER;
+            // the time of an appointment: just after the date in its sentence ("am 12.03.2027 um 9:30 Uhr")
             String after = t.substring(d.end(), Math.min(t.length(), d.end() + 30));
+            int end = sentenceEnd(after);
+            after = after.substring(0, end);
             Matcher tm = TIME.matcher(after);
             String time = "";
             if (tm.find()) {
-                time = tm.group(1) != null ? tm.group(1) + ":" + tm.group(2) : tm.group(3) + ":00";
-                if (kind == Date.OTHER) kind = Date.APPOINTMENT;
+                int h = Integer.parseInt(tm.group(1) != null ? tm.group(1) : tm.group(3)), min = tm.group(1) != null ? Integer.parseInt(tm.group(2)) : 0;
+                // only a real time of day ("25 Uhr" is none)
+                if (h < 24 && min < 60) {
+                    time = h + ":" + (min < 10 ? "0" : "") + min;
+                    if (kind == Date.OTHER) kind = Date.APPOINTMENT;
+                }
             }
             String context = (before + d.group() + after).replaceAll("\\s+", " ").trim();
             boolean seen = false;
             for (Date x : r.dates) if (x.date.equals(date) && x.kind == kind) seen = true;
             if (!seen) r.dates.add(new Date(date, time, context, kind));
         }
+    }
+
+    /** Where the last sentence of {@code s} starts: after a line break, "! ", "? " or ". " after a word of 3+ letters. */
+    private static int sentenceStart(String s) {
+        Matcher m = Pattern.compile("\\n|[!?] |(?<=\\p{L}{3}|\\d{4})\\. ").matcher(s);
+        int at = 0;
+        while (m.find()) at = m.end();
+        return at;
+    }
+
+    /** Where the first sentence of {@code s} ends (the same marks), or its length. */
+    private static int sentenceEnd(String s) {
+        Matcher m = Pattern.compile("^\\.(\\s|$)|\\n|[!?] |(?<=\\p{L}{3}|\\d{4})\\. ").matcher(s);
+        return m.find() ? m.start() : s.length();
+    }
+
+    /** Where the last match of {@code p} in {@code s} starts, or -1. */
+    private static int last(Pattern p, String s) {
+        Matcher m = p.matcher(s);
+        int at = -1;
+        while (m.find()) at = m.start();
+        return at;
     }
 
     /** {year, month, day} of a date as the report writes it ("05.03.2027", "20. Januar 2027"); null if none. */
@@ -253,7 +298,11 @@ final class Letters {
      */
     boolean looksOfficial(String text) {
         if (text == null || text.length() < 80) return false;
-        Report r = analyze(text);
-        return !r.senders.isEmpty() || !r.kinds.isEmpty() || r.terms.size() >= 2;
+        String t = text.length() > 20000 ? text.substring(0, 20000) : text;
+        for (Entry e : senders) if (e.pattern.matcher(t).find()) return true;
+        for (Entry e : kinds) if (e.pattern.matcher(t).find()) return true;
+        int n = 0;
+        for (Entry e : terms) if (e.pattern.matcher(t).find() && ++n >= 2) return true;
+        return false;
     }
 }

@@ -1,5 +1,5 @@
 // Graded stories for learners of English. Columns: English	Persian	German.
-# A busy morning | A1 | یک صبح شلوغ | Ein voller Morgen
+# A busy morning | A1 | یک صبح شلوغ | Ein hektischer Morgen
 Tom wakes up at seven o'clock.	تام ساعت هفت بیدار می‌شود.	Tom wacht um sieben Uhr auf.
 He takes a shower and gets dressed.	دوش می‌گیرد و لباس می‌پوشد.	Er duscht und zieht sich an.
 His sister is still in the kitchen.	خواهرش هنوز در آشپزخانه است.	Seine Schwester ist noch in der Küche.
@@ -7,13 +7,13 @@ They eat bread with cheese and drink coffee.	آن‌ها نان و پنیر می
 Tom looks at the clock.	تام به ساعت نگاه می‌کند.	Tom schaut auf die Uhr.
 It is already half past seven!	ساعت هفت و نیم شده است!	Es ist schon halb acht!
 He runs to the bus stop.	به سمت ایستگاه اتوبوس می‌دود.	Er rennt zur Bushaltestelle.
-The bus is late too, so he is lucky.	اتوبوس هم دیر کرده است، پس او شانس آورده است.	Der Bus ist auch spät, also hat er Glück.
+The bus is late too, so he is lucky.	اتوبوس هم دیر کرده است، پس او شانس آورده است.	Der Bus hat auch Verspätung, also hat er Glück.
 ? What time does Tom wake up?	At seven o'clock	At eight o'clock	At half past seven
 ? Why is Tom lucky?	The bus is late too	His sister drives him	He has no work today
 
 # At the café | A1 | در کافه | Im Café
 Anna and Ben meet at a small café.	آنا و بن در یک کافه‌ی کوچک همدیگر را می‌بینند.	Anna und Ben treffen sich in einem kleinen Café.
-The waiter asks, "What would you like?"	گارسون می‌پرسد: «چه میل دارید؟»	Der Kellner fragt: „Was möchten Sie?"
+The waiter asks, "What would you like?"	گارسون می‌پرسد: «چه میل دارید؟»	Der Kellner fragt: „Was möchten Sie?“
 Anna wants a cup of tea.	آنا یک فنجان چای می‌خواهد.	Anna möchte eine Tasse Tee.
 Ben orders a coffee and a piece of cake.	بن یک قهوه و یک تکه کیک سفارش می‌دهد.	Ben bestellt einen Kaffee und ein Stück Kuchen.
 The cake is very sweet.	کیک خیلی شیرین است.	Der Kuchen ist sehr süß.
@@ -25,7 +25,7 @@ After an hour, Ben pays the bill.	بعد از یک ساعت، بن صورت‌ح
 # My new neighbour | A1 | همسایه‌ی جدید من | Meine neue Nachbarin
 I have a new neighbour.	من یک همسایه‌ی جدید دارم.	Ich habe eine neue Nachbarin.
 Her name is Mina and she is from Shiraz.	اسمش میناست و اهل شیراز است.	Sie heißt Mina und kommt aus Schiras.
-She is a nurse at the city hospital.	او پرستار بیمارستان شهر است.	Sie ist Krankenschwester im Stadtkrankenhaus.
+She is a nurse at the city hospital.	او پرستار بیمارستان شهر است.	Sie ist Pflegefachfrau im Stadtkrankenhaus.
 She has a small dog called Max.	او یک سگ کوچک به اسم مکس دارد.	Sie hat einen kleinen Hund namens Max.
 Every evening she walks with Max in the park.	هر عصر با مکس در پارک قدم می‌زند.	Jeden Abend geht sie mit Max im Park spazieren.
 Yesterday she gave me some Persian sweets.	دیروز چند شیرینی ایرانی به من داد.	Gestern hat sie mir persische Süßigkeiten geschenkt.
@@ -36,7 +36,7 @@ I think we can be good friends.	فکر می‌کنم می‌توانیم دوس�
 # Looking for a job | A2 | دنبال کار | Auf Jobsuche
 Omid finished his English course last month.	امید ماه پیش کلاس انگلیسی‌اش را تمام کرد.	Omid hat letzten Monat seinen Englischkurs beendet.
 Now he is looking for a job in a hotel.	حالا دنبال کار در یک هتل است.	Jetzt sucht er eine Stelle in einem Hotel.
-He has written his CV and a short letter.	رزومه و یک نامه‌ی کوتاه نوشته است.	Er hat seinen Lebenslauf und ein kurzes Anschreiben geschrieben.
+He wrote his CV and a cover letter.	رزومه و یک نامه‌ی همراه (کاور لتر) نوشت.	Er hat seinen Lebenslauf und ein kurzes Anschreiben geschrieben.
 On Monday he sent them to five hotels.	دوشنبه آن‌ها را برای پنج هتل فرستاد.	Am Montag hat er sie an fünf Hotels geschickt.
 Two days later, a manager called him.	دو روز بعد، یک مدیر به او زنگ زد.	Zwei Tage später hat ihn ein Manager angerufen.
 She invited him to an interview on Friday.	او را برای جمعه به مصاحبه دعوت کرد.	Sie hat ihn für Freitag zu einem Vorstellungsgespräch eingeladen.
@@ -52,27 +52,27 @@ The weather was sunny but a little windy.	هوا آفتابی اما کمی با
 They walked along the beach and collected shells.	در کنار ساحل قدم زدند و صدف جمع کردند.	Sie sind am Strand entlanggelaufen und haben Muscheln gesammelt.
 For lunch they had fish and chips.	ناهار ماهی و سیب‌زمینی سرخ‌کرده خوردند.	Zum Mittagessen gab es Fisch mit Pommes.
 In the afternoon it started to rain.	بعدازظهر باران شروع شد.	Am Nachmittag hat es angefangen zu regnen.
-They waited in a museum until the rain stopped.	در یک موزه منتظر ماندند تا باران بند آمد.	Sie haben in einem Museum gewartet, bis der Regen aufgehört hat.
+They waited in a museum until the rain stopped.	در یک موزه منتظر ماندند تا باران بند بیاید.	Sie haben in einem Museum gewartet, bis der Regen aufgehört hat.
 It was a tiring but wonderful day.	روزی خسته‌کننده اما فوق‌العاده بود.	Es war ein anstrengender, aber wunderbarer Tag.
 ? How did they travel to the sea?	By train	By car	By bus
 ? What did they do when it rained?	They waited in a museum	They went home	They swam in the sea
 
 # The lost phone | A2 | گوشی گم‌شده | Das verlorene Handy
 Yesterday Arash lost his phone on the way home.	دیروز آرش در راه خانه گوشی‌اش را گم کرد.	Gestern hat Arash auf dem Heimweg sein Handy verloren.
-He looked in his bag and in his pockets, but it wasn't there.	در کیف و جیب‌هایش را گشت، اما آنجا نبود.	Er hat in seiner Tasche und in seinen Taschen gesucht, aber es war nicht da.
+He looked in his bag and in his pockets, but it wasn't there.	در کیف و جیب‌هایش را گشت، اما آنجا نبود.	Er hat in seiner Tasche und in seinen Hosentaschen gesucht, aber es war nicht da.
 He remembered that he had used it on the bus.	یادش آمد که در اتوبوس از آن استفاده کرده بود.	Er hat sich erinnert, dass er es im Bus benutzt hatte.
 He called the bus company from his friend's phone.	با گوشی دوستش به شرکت اتوبوسرانی زنگ زد.	Er hat mit dem Handy seines Freundes bei der Busgesellschaft angerufen.
 A woman told him to come to the lost property office.	خانمی به او گفت که به دفتر اشیای گم‌شده بیاید.	Eine Frau hat ihm gesagt, er soll zum Fundbüro kommen.
 The next morning he went there with his ID card.	صبح روز بعد با کارت شناسایی‌اش به آنجا رفت.	Am nächsten Morgen ist er mit seinem Ausweis dorthin gegangen.
-His phone was there, and the battery was almost empty.	گوشی‌اش آنجا بود و باتری‌اش تقریباً خالی بود.	Sein Handy war dort, und der Akku war fast leer.
-? Where did Arash lose his phone?	On the bus	In the park	At work
-? What did he need at the lost property office?	His ID card	His bank card	A letter
+His phone was there, and the battery was almost dead.	گوشی‌اش آنجا بود و باتری‌اش تقریباً خالی بود.	Sein Handy war dort, und der Akku war fast leer.
+? Where was his phone?	At the lost property office	In the park	At work
+? What did he take to the lost property office?	His ID card	His bank card	A letter
 
 # Working from home | B1 | دورکاری | Arbeiten von zu Hause
 Since last year, Farah has been working from home three days a week.	از سال گذشته، فرح هفته‌ای سه روز از خانه کار می‌کند.	Seit letztem Jahr arbeitet Farah drei Tage pro Woche von zu Hause.
 At first she enjoyed not having to travel to the office.	اول از اینکه لازم نبود به دفتر برود لذت می‌برد.	Am Anfang hat sie es genossen, nicht ins Büro fahren zu müssen.
 However, she soon noticed that she was working longer hours.	اما خیلی زود متوجه شد که ساعت‌های بیشتری کار می‌کند.	Sie hat jedoch bald gemerkt, dass sie länger arbeitete.
-She often answered emails late in the evening.	او اغلب دیر وقت در شب به ایمیل‌ها جواب می‌داد.	Sie hat oft spät am Abend E-Mails beantwortet.
+She often answered emails late in the evening.	او اغلب تا دیروقت شب به ایمیل‌ها جواب می‌داد.	Sie hat oft spät am Abend E-Mails beantwortet.
 Her friend suggested setting clear working hours.	دوستش پیشنهاد کرد ساعت کاری مشخصی تعیین کند.	Ihre Freundin hat vorgeschlagen, feste Arbeitszeiten festzulegen.
 Now she starts at eight and switches off her laptop at five.	حالا ساعت هشت شروع می‌کند و ساعت پنج لپ‌تاپش را خاموش می‌کند.	Jetzt fängt sie um acht an und schaltet ihren Laptop um fünf aus.
 She also goes for a short walk at lunchtime.	وقت ناهار هم کمی پیاده‌روی می‌کند.	Mittags geht sie außerdem kurz spazieren.
@@ -86,7 +86,7 @@ In fact, adults have some important advantages.	در واقع، بزرگسالا
 They can understand grammar rules and use good learning strategies.	آن‌ها می‌توانند قواعد دستوری را بفهمند و از روش‌های خوب یادگیری استفاده کنند.	Sie können Grammatikregeln verstehen und gute Lernstrategien nutzen.
 The most important thing is to practise a little every day.	مهم‌ترین چیز این است که هر روز کمی تمرین کنید.	Das Wichtigste ist, jeden Tag ein bisschen zu üben.
 Reading short stories helps you learn words in context.	خواندن داستان‌های کوتاه کمک می‌کند کلمات را در متن یاد بگیرید.	Kurze Geschichten zu lesen hilft, Wörter im Zusammenhang zu lernen.
-Speaking with other people is also essential, even if you make mistakes.	صحبت کردن با دیگران هم ضروری است، حتی اگر اشتباه کنید.	Mit anderen Menschen zu sprechen ist auch wichtig, auch wenn man Fehler macht.
+Speaking with other people is also essential, even if you make mistakes.	صحبت کردن با دیگران هم ضروری است، حتی اگر اشتباه کنید.	Mit anderen Menschen zu sprechen ist ebenfalls wichtig, selbst wenn man Fehler macht.
 If you keep going, you will be surprised by your progress.	اگر ادامه دهید، از پیشرفت خودتان شگفت‌زده می‌شوید.	Wenn man dranbleibt, wird man von seinen Fortschritten überrascht sein.
 ? According to the text, what is most important?	Practising a little every day	Studying for many hours once a week	Learning only grammar
 ? Why should you read short stories?	To learn words in context	To avoid speaking	To learn faster than children

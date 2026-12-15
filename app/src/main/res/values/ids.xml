@@ -5,9 +5,7 @@
     <item name="check_text" type="id" />
     <item name="notebook_search" type="id" />
     <item name="text_words_input" type="id" />
-    <item name="phrases_search" type="id" />
     <item name="letter_input" type="id" />
-    <item name="plural_input" type="id" />
     <item name="bubble_input" type="id" />
     <item name="action_save" type="id" />
     <item name="action_remove" type="id" />

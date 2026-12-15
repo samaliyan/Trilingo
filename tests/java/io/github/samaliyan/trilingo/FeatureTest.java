@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -88,6 +89,16 @@ public class FeatureTest {
         }
         eq(SentenceDrills.shuffled(s, 5), SentenceDrills.shuffled(s, 5), "same seed same order");
         eq(Arrays.asList("Ja"), SentenceDrills.shuffled("Ja!", 1), "one word");
+        for (long seed = 0; seed < 100; seed++)
+            ok(!SentenceDrills.inOrder(SentenceDrills.shuffled("Das ist das Haus.", seed), "Das ist das Haus."), "never already right " + seed);
+        List<Stories.Line> twins = new ArrayList<>();
+        for (int i = 0; i < 4; i++) twins.add(new Stories.Line("S" + i, "م" + i, "Meaning " + i));
+        twins.add(new Stories.Line("S9", "م9", "meaning 1"));
+        for (long seed = 0; seed < 30; seed++) {
+            Set<String> low = new HashSet<>();
+            for (String o : SentenceDrills.listening(twins, 0, Lang.EN, seed).options) low.add(o.toLowerCase(Locale.ROOT));
+            eq(4, low.size(), "no two options that differ only in capitals " + seed);
+        }
         ok(SentenceDrills.inOrder(Arrays.asList("am", "Abend", "koche", "ich", "Reis", "mit", "Gemüse"), s), "in order, small first letter");
         ok(!SentenceDrills.inOrder(Arrays.asList("Am", "Abend", "ich", "koche", "Reis", "mit", "Gemüse"), s), "wrong order");
         ok(!SentenceDrills.inOrder(Arrays.asList("Am", "Abend"), s), "not all words");
@@ -195,8 +206,37 @@ public class FeatureTest {
         eq(null, Letters.ymd("31. Februar 2027"), "no 31 February");
         eq(null, Letters.ymd("morgen"), "no date");
         for (Letters.Date d : l.analyze(bill).dates) ok(Letters.ymd(d.date) != null, "found dates parse: " + d.date);
+        eq(Arrays.asList("Kassenzeichen: 4711 0815"), l.analyze("Kassenzeichen: 4711 0815 bitte bei Zahlung angeben.").references,
+                "reference without the words after it");
+        eq(Arrays.asList("Az.: S 12 AS 345/26"), l.analyze("Az.: S 12 AS 345/26. Sehr geehrte").references.size() == 1
+                ? l.analyze("Az.: S 12 AS 345/26. Sehr geehrte").references : null, "court file number");
+        eq("", l.analyze("Termin am 05.05.2027 um 25 Uhr").dates.get(0).time, "no 25 o'clock");
+        eq("9:05", l.analyze("Termin am 05.05.2027 um 9.05 Uhr").dates.get(0).time, "9.05 Uhr");
         Letters bad = Letters.parse(Arrays.asList("[term]", "((\tx\ty", "ok\tخوب\tgood"));
         eq(1, bad.terms.size(), "bad pattern left out");
+        eq(0, Letters.parse(Arrays.asList("[future]", "x\tب\tc")).terms.size(), "unknown section read as nothing");
+        eq(0, Letters.parse(Arrays.asList("[term]", "x\t\tc")).terms.size(), "empty explanation left out");
+        // amounts
+        eq(Arrays.asList("100 €"), l.analyze("Seite 1 von 2 100 € offen").amounts, "page number is no amount");
+        eq(Arrays.asList("1.234,50 €"), l.analyze("Summe 1.234,50 € bitte").amounts, "thousands");
+        eq(Arrays.asList("120,00 €"), l.analyze("Betrag EUR 120,00 zahlen").amounts, "EUR before");
+        ok(!l.analyze("Betrag 50,- € zahlen").amounts.isEmpty(), "50,- €");
+        // deadlines and appointments
+        eq(Letters.Date.DEADLINE, l.analyze("Bitte antworten Sie bis Mo. 10.03.2027.").dates.get(0).kind, "abbreviated weekday");
+        eq(Letters.Date.DEADLINE, l.analyze("Reichen Sie die Unterlagen bis zum 10.03.2027 ein.").dates.get(0).kind, "bis zum");
+        eq(Letters.Date.OTHER, l.analyze("Gesendet am 10.03.2027.").dates.get(0).kind, "sent date");
+        Letters.Report t = l.analyze("Sprechzeiten Montag bis Freitag. Ihr Termin: 15.03.2027 um 10:00 Uhr, Zimmer 3.");
+        eq(Letters.Date.APPOINTMENT, t.dates.get(0).kind, "office hours with bis do not make a deadline");
+        eq("10:00", t.dates.get(0).time, "appointment hour");
+        eq("[1985, 5, 12]", Arrays.toString(Letters.ymd(l.analyze("geboren am 12.05.85").dates.get(0).date)), "two-digit year 85");
+        eq("[2027, 5, 12]", Arrays.toString(Letters.ymd(l.analyze("am 12.05.27 fällig").dates.get(0).date)), "two-digit year 27");
+        // kinds that must not match ordinary words
+        Letters.Report plain = l.analyze("Ich lade Sie herzlich ein, die Dokumente liegen bei. Die Abteilung ist zuständig.");
+        eq(0, plain.kinds.size(), "no kind in a plain sentence: " + plain.kinds.stream().map(e -> e.label).reduce("", (x, y) -> x + y));
+        eq(0, l.analyze("Der Vermieterverband informiert.").senders.size(), "Vermieterverband is no landlord");
+        ok(l.analyze("Oberlandesgericht Hamm").senders.size() == 1, "higher court");
+        ok(Letters.Date.class != null && !l.looksOfficial("Hallo Anna, wie geht es dir?"), "a private message is not official");
+        ok(l.looksOfficial("Jobcenter Köln, Einladung zum Termin. Bitte bringen Sie Ihren Ausweis und den letzten Bescheid zu dem Termin mit."), "Jobcenter letter is official");
     }
 
     static void plurals() throws IOException {
@@ -225,7 +265,8 @@ public class FeatureTest {
                 {"Frau", "Frauen", "" + PluralDrill.EN, "false"}, {"Lampe", "Lampen", "" + PluralDrill.EN, "false"},
                 {"Lehrerin", "Lehrerinnen", "" + PluralDrill.EN, "false"}, {"Auto", "Autos", "" + PluralDrill.S, "false"},
                 {"Lehrer", "Lehrer", "" + PluralDrill.NONE, "false"}, {"Vater", "Väter", "" + PluralDrill.NONE, "true"},
-                {"Museum", "Museen", "" + PluralDrill.OTHER, "false"}};
+                {"Museum", "Museen", "" + PluralDrill.OTHER, "false"}, {"Bus", "Busse", "" + PluralDrill.E, "false"},
+                {"Ergebnis", "Ergebnisse", "" + PluralDrill.E, "false"}, {"Termin", "Termine", "" + PluralDrill.E, "false"}};
         for (String[] e : endings) {
             PluralDrill.Item i = new PluralDrill.Item(e[0], "der", e[1]);
             eq(Integer.parseInt(e[2]), PluralDrill.ending(i), "ending " + e[0]);
@@ -236,9 +277,33 @@ public class FeatureTest {
         ok(PluralDrill.rule(new PluralDrill.Item("Frau", "die", "Frauen"), Lang.EN).startsWith("+en"), "+en");
         ok(PluralDrill.rule(new PluralDrill.Item("Lampe", "die", "Lampen"), Lang.EN).startsWith("+n"), "+n");
         ok(PluralDrill.rule(new PluralDrill.Item("Haus", "das", "Häuser"), Lang.EN).startsWith("+er and an umlaut"), "+er umlaut");
+        ok(PluralDrill.rule(new PluralDrill.Item("Bus", "der", "Busse"), Lang.EN).startsWith("+se."), "+se");
+        PluralDrill.Item vater = new PluralDrill.Item("Vater", "der", "Väter");
+        eq(PluralDrill.WRONG, PluralDrill.check("Vater", vater), "the singular is no answer");
+        eq(PluralDrill.WRONG, PluralDrill.check("die vater", vater), "the singular in small letters is no answer");
+        eq(PluralDrill.ALMOST, PluralDrill.check("Vaeter", vater), "ae for ä");
+        PluralDrill.Item ab = new PluralDrill.Item("Abenteuer", "das", "Abenteuer");
+        eq(PluralDrill.RIGHT, PluralDrill.check("Abenteuer", ab), "a word with ue stays right");
+        eq(PluralDrill.ALMOST, PluralDrill.check("abenteuer", ab), "a word with ue in small letters");
+        PluralDrill.Item lehrer = new PluralDrill.Item("Lehrer", "der", "Lehrer");
+        eq(PluralDrill.RIGHT, PluralDrill.check("Lehrer", lehrer), "same form is right where the plural is the same");
+        ok(PluralDrill.rule(new PluralDrill.Item("Mutter", "die", "Mütter"), Lang.EN).contains("Mutter"), "feminine with only an umlaut explained");
     }
 
-    static void week() {
+    static void week() throws IOException {
+        java.io.File f = java.io.File.createTempFile("notebook", ".json");
+        f.delete();
+        Notebook nb = new Notebook(f);
+        long t = System.currentTimeMillis(), today = Progress.day(t);
+        for (int i = 0; i < 5; i++) {
+            nb.save(Lang.DE, "Tisch", "table", "", t);
+            nb.unsave(Lang.DE, "Tisch");
+        }
+        nb.save(Lang.DE, "Tisch", "table", "", t);
+        eq(1, nb.progress.on(today, Progress.SAVED), "a star tapped on and off counts one new word");
+        nb.unsave(Lang.DE, "Tisch");
+        eq(0, nb.progress.on(today, Progress.SAVED), "and none when taken back");
+        f.delete();
         // 2027-01-04 is a Monday: day 20 822
         eq(20_822L, WeekGoal.monday(20_822), "Monday");
         eq(20_822L, WeekGoal.monday(20_828), "Sunday");

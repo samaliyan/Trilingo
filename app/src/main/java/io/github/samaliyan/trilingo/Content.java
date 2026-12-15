@@ -45,26 +45,34 @@ final class Content {
         List<Stories.Story> de = Collections.emptyList(), en = Collections.emptyList();
         List<Phrases.Situation> ph = Collections.emptyList();
         Letters le = new Letters();
-        try (InputStream in = am.open("stories_de.txt")) {
-            de = Stories.read(in);
-        } catch (IOException | RuntimeException ignored) {
-            // none: the screen says there are no stories
+        try {
+            try (InputStream in = am.open("stories_de.txt")) {
+                de = Stories.read(in);
+            } catch (IOException | RuntimeException ignored) {
+                // none: the screen says there are no stories
+            }
+            try (InputStream in = am.open("stories_en.txt")) {
+                en = Stories.read(in);
+            } catch (IOException | RuntimeException ignored) {
+                // none
+            }
+            try (InputStream in = am.open("phrases.txt")) {
+                ph = Phrases.read(in);
+            } catch (IOException | RuntimeException ignored) {
+                // none
+            }
+            try (InputStream in = am.open("letters.txt")) {
+                le = Letters.read(in);
+            } catch (IOException | RuntimeException ignored) {
+                // none: a letter is explained without office words
+            }
+        } finally {
+            // whatever happened (even running out of memory), the screens stop waiting
+            publish(de, en, ph, le);
         }
-        try (InputStream in = am.open("stories_en.txt")) {
-            en = Stories.read(in);
-        } catch (IOException | RuntimeException ignored) {
-            // none
-        }
-        try (InputStream in = am.open("phrases.txt")) {
-            ph = Phrases.read(in);
-        } catch (IOException | RuntimeException ignored) {
-            // none
-        }
-        try (InputStream in = am.open("letters.txt")) {
-            le = Letters.read(in);
-        } catch (IOException | RuntimeException ignored) {
-            // none: a letter is explained without office words
-        }
+    }
+
+    private static void publish(List<Stories.Story> de, List<Stories.Story> en, List<Phrases.Situation> ph, Letters le) {
         List<Runnable> run;
         synchronized (Content.class) {
             storiesDe = de;

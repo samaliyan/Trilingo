@@ -882,7 +882,9 @@ shot 03z14b_stories 1
 tap "Mein Tag" "^Mein Tag$"
 wait_for "story sentence" "^Ich heiße Sara\.$" 10
 # a word of the sentence (the second, "heiße"): its meaning from the built-in dictionary
-p=$(dump; python3 find_node.py "$OUT/.ui.xml" "" "^Ich heiße Sara\.$" left:130)
+# (the sentence card comes first: 14 dp padding, then "Ich " about 30 dp wide at 18 sp; "heiße" is about 30 to 80 dp in)
+DPI=$(adb shell wm density | sed -n 's/.*: *\([0-9]*\).*/\1/p' | tail -1)
+p=$(dump; python3 find_node.py "$OUT/.ui.xml" "" "^Ich heiße Sara\.$" left:$(( 72 * ${DPI:-420} / 160 )))
 if [ -n "$p" ]; then adb shell input tap $p; sleep 1.5; fi
 shot 03z14c_story_word 0.5
 wait_for "word sheet" "^Open in Translate$" 8
@@ -890,12 +892,14 @@ wait_for "word sheet" "^Open in Translate$" 8
 back                     # the sheet closes
 scroll_to "story questions" "^Did you understand\?$"
 scroll_to "a question" "^Wo wohnt Sara\?$"
+scroll_to "the answer" "^In Berlin$"
 tap "an answer" "^In Berlin$"
 sleep 1
 expect "answer marked right" "^In Berlin\. right answer$"
 shot 03z14d_story_question 0.5
 back                     # the story → the list
-expect "back to the list" "^Mein Tag$"
+expect "back to the list" "^Stories$"
+expect "the list's stories" "^Mein Tag$"
 back                     # → Practice
 scroll_to "Word order" "^Word order$"
 tap "Word order" "^Word order$"
@@ -917,14 +921,14 @@ back                     # → Practice
 scroll_to "Explain a letter" "^Explain a letter$"
 tap "Explain a letter" "^Explain a letter$"
 wait_for "letter screen" "^Explain$" 10
-tap "letter field" "^The letter’s text$"
+tap "letter field" "^The text of the letter$"
 type_text "Jobcenter%sEinladung:%sbitte%skommen%sSie%sam%s15.03.2027%sum%s9:30%sUhr."
-if keyboard_up 2; then back; fi   # the keyboard goes
+scroll_to "Explain" "^Explain$"   # (the keyboard may cover it; Explain hides it)
 tap "Explain" "^Explain$"
 sleep 1.5
 wait_for "sender explained" "^From$" 10
 scroll_to "appointment found" "^Appointment: 15\.03\.2027, 9:30$"
-expect "to the calendar" "^Add to calendar$"
+scroll_to "to the calendar" "^Add to calendar$"
 shot 03z14g_letter 1
 back
 scroll_top
@@ -934,6 +938,7 @@ wait_for "plural task" "^Write the plural:$" 20
 shot 03z14h_plurals 1
 tap "Show" "^Show$"
 sleep 1
+expect "shown: not quite" "^Not quite\.$"
 expect "plural shown" "^die .+$"
 expect "next noun" "^Next$"
 back
@@ -982,7 +987,7 @@ expect "answers this week" "^answers$"
 expect "streak counts words and grammar" "^Best: \d+ · A day with words or grammar counts\.$"
 expect "mistakes to practise" "^Mistakes to practise$"
 # --- phase34 end
-expect "weekly goal" "^Weekly goal: \d+ of 20 new words$"
+scroll_to "weekly goal" "^Weekly goal: \d+ of 20 new words$"
 shot 03z15e_progress 1
 # --- phase34 begin: the parts Words, Grammar and Certificates
 scroll_to "Words part" "^Words$" && log "ok: sees 'Words part'"

@@ -26,13 +26,13 @@ final class SentenceDrills {
      */
     static List<String> shuffled(String sentence, long seed) {
         List<String> p = new ArrayList<>(pieces(sentence));
-        List<String> original = new ArrayList<>(p);
         Random r = new Random(seed);
+        // never an order that already counts as right (capitals do not count there either: "Das ist das")
         for (int i = 0; i < 20; i++) {
             Collections.shuffle(p, r);
-            if (!p.equals(original)) return p;
+            if (!inOrder(p, sentence)) return p;
         }
-        if (p.size() > 1 && new java.util.HashSet<>(p).size() > 1) Collections.reverse(p);
+        Collections.reverse(p);
         return p;
     }
 
@@ -71,9 +71,11 @@ final class SentenceDrills {
         Stories.Line line = pool.get(index);
         String right = line.meaning(explain);
         List<String> others = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
         for (Stories.Line l : pool) {
             String m = l.meaning(explain);
-            if (l == line || m.equalsIgnoreCase(right) || others.contains(m)) continue;
+            if (l == line || key(m).equals(key(right)) || seen.contains(key(m))) continue;
+            seen.add(key(m));
             others.add(m);
         }
         if (others.size() < 3) return null;

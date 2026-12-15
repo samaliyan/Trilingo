@@ -446,12 +446,20 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             nw.getLayoutParams().height = ui.dp(46);
         }
         // a German official letter: explained (sender, deadlines, what to do)
-        if (Content.loaded() && Content.letters().looksOfficial(allText)) {
+        // (the word lists may still be loading right after the app starts: the button comes when they are there)
+        LinearLayout letterBox = new LinearLayout(this);
+        c.addView(letterBox, Page.full());
+        String scanned = allText;
+        Content.load(this, () -> {
+            if (isDestroyed() || letterBox.getParent() == null || !Content.letters().looksOfficial(scanned)) return;
             TextView lt = ui.pill(getString(R.string.letter_explain_scan), true);
-            lt.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, LetterActivity.class).putExtra(LetterActivity.EXTRA_TEXT, text()))));
-            c.addView(lt, Page.full(0, ui.dp(16)));
-            lt.getLayoutParams().height = ui.dp(46);
-        }
+            lt.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, LetterActivity.class)
+                    .putExtra(LetterActivity.EXTRA_TEXT, text())
+                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP))));
+            letterBox.addView(lt, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(46)));
+            ((LinearLayout.LayoutParams) letterBox.getLayoutParams()).bottomMargin = ui.dp(16);
+            letterBox.requestLayout();
+        });
     }
 
     private String text() {

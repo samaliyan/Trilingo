@@ -31,7 +31,7 @@ final class Store {
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_DICTATION = "dictationLang";
     /** Keys that describe this phone, not the user's choices: not part of a backup. */
     private static final String K_HISTORY_CODE = "historyCode", K_STALE = "staleLookups";
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported"));
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince"));
 
     private static History history;
 
@@ -357,11 +357,6 @@ final class Store {
         p.edit().putInt(K_SORT, s).apply();
     }
 
-    /**
-     * Grammar lessons opened before 1.27 (their ids). Only read now: since 1.27 the lessons' progress is in
-     * {@link GrammarProgress}, and this list is what the one-time migration counts as done (nothing is added
-     * to it any more, so a lost progress file does not turn every lesson opened since into a done one).
-     */
     /** The graded stories read to the end (their {@link Stories.Story#key()} with the language: "de:A1:Mein Tag"). */
     java.util.Set<String> storiesRead() {
         return new java.util.HashSet<>(p.getStringSet("storiesRead", new java.util.HashSet<>()));
@@ -387,11 +382,27 @@ final class Store {
         return Backup.settingOk("weekGoal", g) ? g : 20;
     }
 
-    void setWeekGoal(int goal) {
-        p.edit().putInt("weekGoal", goal).apply();
+    /**
+     * Sets the goal from this week on ({@code monday}: this week's): the weeks before keep the goal they had,
+     * so last week is judged by last week's goal.
+     */
+    void setWeekGoal(int goal, long monday) {
+        android.content.SharedPreferences.Editor e = p.edit();
+        if (p.getLong("weekGoalSince", 0) != monday) {
+            e.putInt("weekGoalPrev", weekGoal());
+            e.putLong("weekGoalSince", monday);
+        }
+        e.putInt("weekGoal", goal).apply();
     }
 
-    /** The Monday (day number) whose last-week report the reminder already showed. */
+    /** The goal of the week of {@code monday}: the goal before the last change for a week before it. */
+    int weekGoalFor(long monday) {
+        if (monday >= p.getLong("weekGoalSince", 0)) return weekGoal();
+        int g = p.getInt("weekGoalPrev", 20);
+        return Backup.settingOk("weekGoal", g) ? g : 20;
+    }
+
+    /** The Monday (day number) of the week whose first reminder already showed last week's report. */
     long weekReported() {
         return p.getLong("weekReported", 0);
     }
@@ -400,6 +411,11 @@ final class Store {
         p.edit().putLong("weekReported", monday).apply();
     }
 
+    /**
+     * Grammar lessons opened before 1.27 (their ids). Only read now: since 1.27 the lessons' progress is in
+     * {@link GrammarProgress}, and this list is what the one-time migration counts as done (nothing is added
+     * to it any more, so a lost progress file does not turn every lesson opened since into a done one).
+     */
     java.util.Set<String> readLessons() {
         return new java.util.HashSet<>(p.getStringSet("readLessons", new java.util.HashSet<>()));
     }

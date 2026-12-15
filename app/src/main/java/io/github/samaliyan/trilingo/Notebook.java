@@ -125,6 +125,10 @@ final class Notebook {
     void unsave(Lang l, String word) {
         Card c = get(l, word);
         if (c == null) return;
+        // a word saved today and taken back is no new word of today (a star tapped twice counts once at most)
+        long now = System.currentTimeMillis();
+        if (c.saved && c.reps == 0 && Progress.day(c.added) == Progress.day(now) && progress.on(Progress.day(now), Progress.SAVED) > 0)
+            progress.add(now, Progress.SAVED, -1);
         c.saved = false;
         if (c.reps == 0) cards.remove(c.key());
         save();

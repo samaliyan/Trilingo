@@ -139,7 +139,6 @@ public final class PluralActivity extends Activity {
         }
 
         input = new EditText(this);
-        input.setId(R.id.plural_input);
         input.setHint(R.string.plurals_hint);
         input.setHintTextColor(ui.sub);
         input.setTextColor(ui.text);

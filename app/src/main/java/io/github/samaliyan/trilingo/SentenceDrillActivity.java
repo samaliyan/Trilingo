@@ -68,7 +68,7 @@ public final class SentenceDrillActivity extends Activity {
         Lexicon.load(this, () -> runOnUiThread(() -> Content.load(this, () -> {
             if (isDestroyed()) return;
             build();
-            start();
+            if (saved == null || !restore(saved)) start();
         })));
     }
 
@@ -85,6 +85,46 @@ public final class SentenceDrillActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putLong("seed", seed);
+        if (queue.isEmpty()) return;
+        // the round (by place in the sentence list, which is built again the same way)
+        out.putIntArray("queue", indices(queue));
+        out.putIntArray("again", indices(new ArrayList<>(again)));
+        out.putInt("at", at);
+        out.putInt("right", right);
+        out.putInt("unrecorded", unrecorded == null ? -1 : unrecorded ? 1 : 0);
+        out.putBoolean("answered", answered);
+    }
+
+    private int[] indices(List<Stories.Line> lines) {
+        int[] out = new int[lines.size()];
+        for (int i = 0; i < out.length; i++) out[i] = pool.indexOf(lines.get(i));
+        return out;
+    }
+
+    /** The round as it was before Android closed the app in the background; false when it cannot be. */
+    private boolean restore(Bundle in) {
+        int[] q = in.getIntArray("queue"), a = in.getIntArray("again");
+        if (q == null || a == null) return false;
+        List<Stories.Line> lines = new ArrayList<>();
+        for (int i : q) {
+            if (i < 0 || i >= pool.size()) return false;
+            lines.add(pool.get(i));
+        }
+        queue.clear();
+        queue.addAll(lines);
+        again.clear();
+        for (int i : a) if (i >= 0 && i < pool.size()) again.add(pool.get(i));
+        at = Math.max(0, Math.min(in.getInt("at"), queue.size()));
+        right = in.getInt("right");
+        int u = in.getInt("unrecorded", -1);
+        unrecorded = u < 0 ? null : u == 1;
+        // an answered sentence is not asked again (it would count twice): on to the next one
+        if (in.getBoolean("answered") && at < queue.size()) {
+            record();
+            at++;
+        }
+        show();
+        return true;
     }
 
     @Override protected void onStop() {
@@ -93,7 +133,8 @@ public final class SentenceDrillActivity extends Activity {
     }
 
     @Override protected void onPause() {
-        record();
+        // when leaving for good; otherwise the answer is still open ("My order is right too" may change it)
+        if (isFinishing()) record();
         super.onPause();
     }
 
@@ -263,7 +304,7 @@ public final class SentenceDrillActivity extends Activity {
         TextView next = ui.pill(getString(R.string.next), true);
         next.setOnClickListener(v -> next());
         row.addView(next);
-        if (!ok && !placed.isEmpty()) {
+        if (!ok && !placed.isEmpty() && queue.indexOf(l) == at) {
             // another right order (German often allows one: "Heute gehe ich …" and "Ich gehe heute …")
             TextView mine = ui.pill(getString(R.string.order_mine_right), false);
             mine.setOnClickListener(v -> {
@@ -290,8 +331,8 @@ public final class SentenceDrillActivity extends Activity {
         TextView t = ui.text(17, ui.text, Ui.MEDIUM);
         t.setText(word);
         t.setGravity(Gravity.CENTER);
-        t.setMinHeight(ui.dp(44));
-        t.setMinWidth(ui.dp(44));
+        t.setMinHeight(ui.dp(48));
+        t.setMinWidth(ui.dp(48));
         t.setPadding(ui.dp(14), ui.dp(6), ui.dp(14), ui.dp(6));
         t.setBackground(ui.ripple(ui.outline(placedTile ? ui.accentSoft : ui.surface, ui.line, 12), 12));
         t.setClickable(true);
@@ -336,7 +377,14 @@ public final class SentenceDrillActivity extends Activity {
             t.setText(l.text);
             c.addView(t, Page.full(0, ui.dp(14)));
         }
-        if (choice == null) return;
+        if (choice == null) {
+            // too few sentences for four meanings: the sentence and its meaning, then on
+            c.addView(answer(l), Page.full(ui.dp(6), ui.dp(12)));
+            TextView next = ui.pill(getString(R.string.next), true);
+            next.setOnClickListener(v -> next());
+            c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            return;
+        }
         for (int i = 0; i < choice.options.size(); i++) {
             TextView o = ui.text(16, ui.text, Ui.REGULAR);
             o.setText(choice.options.get(i));

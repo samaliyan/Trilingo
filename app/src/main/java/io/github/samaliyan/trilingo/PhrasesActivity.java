@@ -7,12 +7,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
-import android.text.SpannableString;
-import android.text.Spanned;
-import android.text.TextPaint;
 import android.text.TextWatcher;
-import android.text.method.LinkMovementMethod;
-import android.text.style.ClickableSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -43,6 +38,8 @@ public final class PhrasesActivity extends Activity {
     private EditText search;
     private LinearLayout results;
     private String restore;
+    /** The search typed, kept while a situation is open and when Android closes the app in the background. */
+    private String query = "";
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -54,6 +51,7 @@ public final class PhrasesActivity extends Activity {
                 | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
         page = new Page(this, ui, getString(R.string.phrases));
         restore = saved == null ? null : saved.getString(STATE_SITUATION);
+        if (saved != null) query = saved.getString("query", "");
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
@@ -69,6 +67,7 @@ public final class PhrasesActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         if (situation != null) out.putString(STATE_SITUATION, situation.name);
+        out.putString("query", search != null && situation == null ? search.getText().toString() : query);
     }
 
     @Override protected void onStop() {
@@ -105,7 +104,6 @@ public final class PhrasesActivity extends Activity {
             return;
         }
         search = new EditText(this);
-        search.setId(R.id.phrases_search);
         search.setHint(R.string.phrases_search);
         search.setHintTextColor(ui.sub);
         search.setTextColor(ui.text);
@@ -116,6 +114,7 @@ public final class PhrasesActivity extends Activity {
         search.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
         search.setMinHeight(ui.dp(48));
         Ui.bidi(search);
+        search.setText(query);
         c.addView(search, Page.full(0, ui.dp(10)));
         results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
@@ -184,6 +183,11 @@ public final class PhrasesActivity extends Activity {
     // ------------------------------------------------------------------ one situation
 
     private void open(Phrases.Situation s) {
+        if (search != null) {
+            query = search.getText().toString();
+            android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (imm != null) imm.hideSoftInputFromWindow(search.getWindowToken(), 0);
+        }
         situation = s;
         Lang explain = explain();
         page.title.setText(explain == Lang.FA ? s.nameFa : s.name);
@@ -219,9 +223,7 @@ public final class PhrasesActivity extends Activity {
         card.setBackground(ui.round(ui.surface, 16));
         card.setPadding(ui.dp(14), ui.dp(8), ui.dp(4), ui.dp(4));
         TextView t = ui.text(17, ui.text, Ui.MEDIUM);
-        t.setText(tappable(text, s));
-        t.setMovementMethod(LinkMovementMethod.getInstance());
-        t.setHighlightColor(ui.accentSoft);
+        WordSheet.words(this, ui, t, text, lang, s.name);
         t.setPadding(0, 0, ui.dp(10), 0);
         card.addView(t, Page.full());
         TextView m = ui.text(15, ui.sub, Ui.REGULAR);
@@ -251,31 +253,12 @@ public final class PhrasesActivity extends Activity {
         copy.setOnClickListener(v -> {
             ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
             if (cm != null) cm.setPrimaryClip(ClipData.newPlainText(text, text));
-            Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show();
+            // Android 13 and later show their own note of a copy
+            if (android.os.Build.VERSION.SDK_INT < 33) Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show();
         });
         actions.addView(copy, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         card.addView(actions, Page.full());
         card.setContentDescription(text + ". " + meaning);
         return card;
-    }
-
-    private CharSequence tappable(String text, Phrases.Situation s) {
-        SpannableString sp = new SpannableString(text);
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*").matcher(text);
-        while (m.find()) {
-            String w = m.group();
-            if (w.matches("\\d+")) continue;
-            sp.setSpan(new ClickableSpan() {
-                @Override public void onClick(View v) {
-                    WordSheet.show(PhrasesActivity.this, ui, w.replace('’', '\''), lang, s.name);
-                }
-
-                @Override public void updateDrawState(TextPaint p) {
-                    p.setColor(ui.text);
-                    p.setUnderlineText(false);
-                }
-            }, m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        return sp;
     }
 }

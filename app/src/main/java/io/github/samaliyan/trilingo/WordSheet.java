@@ -2,6 +2,15 @@ package io.github.samaliyan.trilingo;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.text.Layout;
+import android.text.Selection;
+import android.text.Spannable;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -87,6 +96,58 @@ final class WordSheet {
         hs.addView(actions);
         s.body.addView(hs, Page.full());
         s.show();
+    }
+
+    /**
+     * Shows {@code text} in {@code t} with each word a tap to its meaning (this sheet). A tap beside the words
+     * (after the end of a line, below the last one) is not a word's: it goes to the view's own click.
+     */
+    static void words(Activity a, Ui ui, TextView t, String text, Lang lang, String folder) {
+        SpannableString s = new SpannableString(text);
+        java.util.regex.Matcher m = WORD.matcher(text);
+        while (m.find()) {
+            String w = m.group();
+            if (w.matches("\\d+")) continue;
+            s.setSpan(new ClickableSpan() {
+                @Override public void onClick(View v) {
+                    // the tap is a word's, not the sentence's (the view's own click, like showing a translation)
+                    v.cancelPendingInputEvents();
+                    show(a, ui, w.replace('’', '\''), lang, folder);
+                }
+
+                @Override public void updateDrawState(TextPaint p) {
+                    p.setColor(ui.text);
+                    p.setUnderlineText(false);
+                }
+            }, m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        t.setText(s);
+        t.setMovementMethod(Taps.INSTANCE);
+        t.setHighlightColor(ui.accentSoft);
+    }
+
+    private static final java.util.regex.Pattern WORD = java.util.regex.Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*");
+
+    /** Link taps only on the text itself: Android's own takes a tap after a line's end for its last word. */
+    private static final class Taps extends LinkMovementMethod {
+        static final Taps INSTANCE = new Taps();
+
+        @Override public boolean onTouchEvent(TextView w, Spannable buf, MotionEvent e) {
+            int action = e.getActionMasked();
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_UP) {
+                Layout l = w.getLayout();
+                if (l != null) {
+                    float x = e.getX() - w.getTotalPaddingLeft() + w.getScrollX();
+                    int y = (int) e.getY() - w.getTotalPaddingTop() + w.getScrollY();
+                    int line = l.getLineForVertical(y);
+                    if (y < 0 || y > l.getHeight() || x < l.getLineLeft(line) || x > l.getLineRight(line)) {
+                        Selection.removeSelection(buf);
+                        return false;
+                    }
+                }
+            }
+            return super.onTouchEvent(w, buf, e);
+        }
     }
 
     private static LinearLayout.LayoutParams gap(Ui ui) {

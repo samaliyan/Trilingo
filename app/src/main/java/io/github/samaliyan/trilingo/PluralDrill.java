@@ -57,8 +57,12 @@ final class PluralDrill {
         if (a.toLowerCase(Locale.GERMAN).startsWith("die ")) a = a.substring(4).trim();
         if (a.isEmpty()) return WRONG;
         if (a.equals(item.plural)) return RIGHT;
+        // the singular again is no answer, even where the plural only adds an umlaut (Vater → Väter)
+        if (!item.plural.equals(item.noun) && fold(a).equals(fold(item.noun))) return WRONG;
         if (a.equalsIgnoreCase(item.plural)) return ALMOST;
-        if (fold(a).equals(fold(item.plural))) return ALMOST;
+        // a keyboard without umlauts: "Haeuser" for Häuser (only in the answer: a word like Abenteuer keeps its ue)
+        String typed = a.replace("ae", "ä").replace("oe", "ö").replace("ue", "ü").replace("Ae", "Ä").replace("Oe", "Ö").replace("Ue", "Ü");
+        if (fold(a).equals(fold(item.plural)) || fold(typed).equals(fold(item.plural))) return ALMOST;
         return WRONG;
     }
 
@@ -71,7 +75,10 @@ final class PluralDrill {
         String base = umlautFree(p);
         if (p.equals(n) || base.equals(n) && !p.equals(n)) return NONE;
         if (!p.startsWith(n) && !base.startsWith(n)) return OTHER;
-        String rest = p.length() >= n.length() ? p.substring(n.length()) : "";
+        String rest = rest(item);
+        // a doubled last consonant: der Bus → die Busse, das Ergebnis → die Ergebnisse
+        if (rest.length() == 2 && rest.charAt(1) == 'e' && !n.isEmpty() && rest.charAt(0) == n.charAt(n.length() - 1)) return E;
+        if (rest.length() == 3 && rest.endsWith("er") && !n.isEmpty() && rest.charAt(0) == n.charAt(n.length() - 1)) return ER;
         switch (rest) {
             case "e":
                 return E;
@@ -86,6 +93,12 @@ final class PluralDrill {
             default:
                 return OTHER;
         }
+    }
+
+    /** What the plural adds to the noun (after an umlaut is taken back): "er" for Haus → Häuser. */
+    private static String rest(Item item) {
+        String n = item.noun, p = item.plural;
+        return p.length() >= n.length() ? p.substring(n.length()) : "";
     }
 
     /** Whether the plural puts an umlaut on a vowel of the noun (der Vater → die Väter). */
@@ -112,18 +125,18 @@ final class PluralDrill {
         switch (ending(item)) {
             case NONE:
                 what = u ? (fa ? "بدون پسوند، فقط با اومْلاوت" : "no ending, only an umlaut") : (fa ? "بدون تغییر" : "no change");
-                return what + (fa ? ". اسم‌های مذکر و خنثی که به ‎-er، ‎-el، ‎-en، ‎-chen یا ‎-lein ختم می‌شوند جمعشان معمولاً همین شکل است (der Lehrer → die Lehrer، das Mädchen → die Mädchen)؛ گاهی با اومْلاوت (der Vater → die Väter)."
-                        : ". Masculine and neuter nouns ending in -er, -el, -en, -chen or -lein usually keep their form (der Lehrer → die Lehrer, das Mädchen → die Mädchen), sometimes with an umlaut (der Vater → die Väter).");
+                return what + (fa ? ". اسم‌های مذکر و خنثی که به ‎-er، ‎-el، ‎-en، ‎-chen یا ‎-lein ختم می‌شوند جمعشان معمولاً همین شکل است (der Lehrer → die Lehrer، das Mädchen → die Mädchen)؛ گاهی با اومْلاوت (der Vater → die Väter). دو اسم مؤنث هم فقط اومْلاوت می‌گیرند: die Mutter → die Mütter، die Tochter → die Töchter."
+                        : ". Masculine and neuter nouns ending in -er, -el, -en, -chen or -lein usually keep their form (der Lehrer → die Lehrer, das Mädchen → die Mädchen), sometimes with an umlaut (der Vater → die Väter). Two feminine nouns only add an umlaut: die Mutter → die Mütter, die Tochter → die Töchter.");
             case E:
-                what = u ? "+e " + (fa ? "و اومْلاوت" : "and an umlaut") : "+e";
+                what = "+" + rest(item) + (u ? (fa ? " و اومْلاوت" : " and an umlaut") : "");
                 return what + (fa ? ". بسیاری از اسم‌های مذکر و خنثی این‌طورند (der Tag → die Tage، das Jahr → die Jahre)؛ اسم‌های مذکر اغلب اومْلاوت هم می‌گیرند (der Stuhl → die Stühle)."
                         : ". Many masculine and neuter nouns work like this (der Tag → die Tage, das Jahr → die Jahre); masculine ones often add an umlaut (der Stuhl → die Stühle).");
             case ER:
-                what = u ? "+er " + (fa ? "و اومْلاوت" : "and an umlaut") : "+er";
+                what = "+" + rest(item) + (u ? (fa ? " و اومْلاوت" : " and an umlaut") : "");
                 return what + (fa ? ". بیشتر اسم‌های خنثی یک‌هجایی این‌طورند و هر جا بشود اومْلاوت می‌گیرند (das Kind → die Kinder، das Haus → die Häuser)."
                         : ". Most one-syllable neuter nouns work like this, with an umlaut wherever possible (das Kind → die Kinder, das Haus → die Häuser).");
             case EN:
-                what = item.plural.endsWith("nen") && item.noun.endsWith("in") ? "+nen" : item.plural.endsWith("en") && !item.noun.endsWith("e") ? "+en" : "+n";
+                what = "+" + rest(item);
                 return what + (fa ? ". بیشتر اسم‌های مؤنث این‌طورند (die Frau → die Frauen، die Lampe → die Lampen)، همین‌طور اسم‌های مذکر که به ‎-e ختم می‌شوند (der Junge → die Jungen)؛ ‎-in می‌شود ‎-innen (die Lehrerin → die Lehrerinnen)."
                         : ". Most feminine nouns work like this (die Frau → die Frauen, die Lampe → die Lampen), and masculine nouns ending in -e (der Junge → die Jungen); -in becomes -innen (die Lehrerin → die Lehrerinnen).");
             case S:
@@ -137,6 +150,6 @@ final class PluralDrill {
 
     private static String fold(String s) {
         return s.toLowerCase(Locale.GERMAN).replace("ä", "a").replace("ö", "o").replace("ü", "u")
-                .replace("ae", "a").replace("oe", "o").replace("ue", "u").replace("ß", "ss");
+                .replace("ß", "ss");
     }
 }

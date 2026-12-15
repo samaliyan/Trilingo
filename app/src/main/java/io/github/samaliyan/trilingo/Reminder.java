@@ -69,17 +69,17 @@ public final class Reminder extends BroadcastReceiver {
         Lexicon.await(5_000);
         String w = WordOfDay.today(Lexicon.levels(learning), Lexicon.dict(learning), store.myLevel(learning), now, x -> nb.isSaved(learning, x));
         if (w != null) text = text + " · " + c.getString(R.string.word_of_day_short, learning == Lang.DE ? Lexicon.germanCase(w) : w);
-        // on Monday, last week's report (once): words saved, answers, days, the goal
+        // last week's report (once a week): words saved, answers, days, the goal
         long today = Progress.day(now);
-        if (WeekGoal.monday(today) == today && store.weekReported() != today) {
-            WeekGoal.Report last = WeekGoal.report(nb.progress, now, 1, store.weekGoal());
+        // (on the week's first reminder: Monday, or the first day the reminder comes when Monday was done early)
+        long monday = WeekGoal.monday(today);
+        boolean report = false;
+        if (store.weekReported() < monday) {
+            WeekGoal.Report last = WeekGoal.report(nb.progress, now, 1, store.weekGoalFor(monday - 7));
             if (!last.isEmpty()) {
-                int acc = last.accuracy();
-                text = c.getString(R.string.goal_report, last.saved, last.answers, acc < 0 ? "–" : acc + "%", last.days)
-                        + (last.goal > 0 ? " · " + c.getString(last.reached() ? R.string.goal_was_reached : R.string.goal_not_reached, last.goal) : "")
-                        + "\n" + text;
+                text = ProgressActivity.lastWeek(c, last) + "\n" + text;
+                report = true;
             }
-            store.setWeekReported(today);
         }
         Notification n = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_tile)
@@ -91,6 +91,7 @@ public final class Reminder extends BroadcastReceiver {
                 .build();
         try {
             nm.notify(41, n);
+            if (report) store.setWeekReported(monday);
         } catch (SecurityException e) {
             // notifications not allowed
         }

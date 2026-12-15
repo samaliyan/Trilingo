@@ -134,14 +134,46 @@ public final class LetterActivity extends Activity {
         String text = clip(input.getText().toString());
         LinearLayout c = report;
         c.removeAllViews();
-        if (text.trim().isEmpty()) return;
+        if (text.trim().isEmpty()) {
+            generation++;
+            return;
+        }
         if (!Content.loaded()) {
             TextView t = ui.text(15, ui.sub, Ui.REGULAR);
             t.setText(R.string.loading);
             c.addView(t);
             return;
         }
-        Letters.Report r = Content.letters().analyze(text);
+        TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
+        wait.setText(R.string.loading);
+        c.addView(wait);
+        // A long scanned letter takes a moment: looked at away from the screen, and only the newest one shown.
+        int run = ++generation;
+        Letters letters = Content.letters();
+        new Thread(() -> {
+            Letters.Report r;
+            try {
+                r = letters.analyze(text);
+            } catch (RuntimeException e) {
+                r = null;
+            }
+            Letters.Report done = r;
+            runOnUiThread(() -> {
+                if (run != generation || isDestroyed()) return;
+                if (done == null) {
+                    c.removeAllViews();
+                    disclaimer(c, text);
+                } else show(text, done);
+            });
+        }, "letter").start();
+    }
+
+    /** Counts the letters looked at, so that an older result coming late is not shown over a newer one. */
+    private int generation;
+
+    private void show(String text, Letters.Report r) {
+        LinearLayout c = report;
+        c.removeAllViews();
         if (r.isEmpty()) {
             TextView t = ui.text(15, ui.sub, Ui.REGULAR);
             t.setText(R.string.letter_nothing);

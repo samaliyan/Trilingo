@@ -910,7 +910,7 @@
     <string name="phrases_search">Search in German, English or Persian</string>
     <string name="letter_title">Explain a letter</string>
     <string name="letter_intro">Paste or scan a German official letter (Jobcenter, tax office, landlord …). It is explained on your phone: who sent it, what to do, deadlines, appointments and the office words. Nothing is sent anywhere.</string>
-    <string name="letter_hint">The letter’s text</string>
+    <string name="letter_hint">The text of the letter</string>
     <string name="letter_explain">Explain</string>
     <string name="letter_explain_scan">Explain this letter</string>
     <string name="paste_empty">Nothing to paste.</string>
@@ -955,5 +955,4 @@
         <item quantity="one">%1$d new word a week</item>
         <item quantity="other">%1$d new words a week</item>
     </plurals>
-    <string name="goal_report">Last week: %1$d new words, %2$d answers, %3$s right, %4$d days</string>
 </resources>
