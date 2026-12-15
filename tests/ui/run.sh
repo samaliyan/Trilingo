@@ -1314,7 +1314,7 @@ if scroll_to "Add widget to home screen" "" quiet; then
       if scroll_to "A tap on the widget opens" "" quiet; then
         tap "A tap on the widget opens"; sleep 1
         tap "Trilingo option" "^Trilingo$"; sleep 1
-        expect "widget opens the app (setting)" "^Trilingo$"
+        wait_for "widget opens the app (setting)" "^Trilingo$" 8
         adb shell input keyevent KEYCODE_HOME; sleep 2
         if [ -z "$(nfind "Translate" "^Translate$")" ]; then adb shell input swipe 900 1200 150 1200 300; sleep 2; fi
         if tap "Translate" "^Translate$"; then
