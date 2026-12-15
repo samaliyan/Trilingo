@@ -200,8 +200,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         Lexicon.load(this, () -> handler.post(() -> {
             if (isDestroyed() || input == null) return;
             // a lookup kept from before under a wrong language ("put on" as German) is not shown again
-            if (history.dropMisdetected(Lexicon.words(Lang.EN), Lexicon.words(Lang.DE)) > 0 && shown == null
-                    && Text.clean(input.getText().toString()).isEmpty()) showRecent();
+            history.dropMisdetected(Lexicon.words(Lang.EN), Lexicon.words(Lang.DE));
+            // the home page drawn before the lists were there (opened from the widget or the tile, the app not
+            // yet running) is drawn again with what needs them: the word of the day, the recent words' levels
+            if (shown == null && Text.clean(input.getText().toString()).isEmpty()) showRecent();
             if (shown != null) showLookup(shown, forced == null, shownCorrected);
             if (input.hasFocus()) updateSuggestions();
         }));

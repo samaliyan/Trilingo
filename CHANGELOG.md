@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.59 — 2026-12-15
+
+- **The word of the day when the app is opened from the widget or the tile**: the home page drawn before the word lists were loaded is drawn again once they are, so the word of the day is there at once, not only after going to Learn and back.
+
 ## 1.58 — 2026-12-15
 
 - **No picture for death, violence, harm or a vulgar word** (suicide, corpse, rapist, Selbstmord): a photo or a drawing of it is no way to learn the word.
