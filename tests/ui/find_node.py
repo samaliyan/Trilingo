@@ -1,5 +1,6 @@
-"""find_node.py UI.xml LABEL [REGEX] [first]
-Prints "x y" (centre) of the first node whose text or content-desc equals LABEL (or matches REGEX)."""
+"""find_node.py UI.xml LABEL [REGEX] [left:N]
+Prints "x y" (centre) of the first node whose text or content-desc equals LABEL (or matches REGEX);
+with left:N, N pixels right of the node's left edge instead of its centre (a word at the start of a text)."""
 import re, sys, xml.etree.ElementTree as ET
 
 def main():
@@ -17,7 +18,9 @@ def main():
             if m:
                 x1, y1, x2, y2 = map(int, m.groups())
                 if x2 > x1 and y2 > y1:
-                    print((x1 + x2) // 2, (y1 + y2) // 2)
+                    left = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4].startswith('left:') else None
+                    x = min(x2 - 1, x1 + int(left[5:])) if left else (x1 + x2) // 2
+                    print(x, (y1 + y2) // 2)
                     return
 
 main()

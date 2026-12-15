@@ -15,7 +15,8 @@ import java.util.List;
 
 /**
  * The Practice tab: every way to practise in one list — review of the saved words, listening and writing,
- * the word drills of the plan, the grammar drills, Find the mistake, Check a sentence, My mistakes, and the
+ * the word drills of the plan (and German plurals), graded stories with the word-order and listening drills,
+ * situation phrases and the official-letter explainer, the grammar drills, Find the mistake, Check a sentence, My mistakes, and the
  * grammar reference. Practices that have a language start in the language being learned (the profile).
  */
 public final class PracticeHubActivity extends Activity {
@@ -80,12 +81,40 @@ public final class PracticeHubActivity extends Activity {
             articles.setOnClickListener(Ui.once(v -> drill(Course.ARTICLE)));
             add(c, articles);
         }
+        if (lang == Lang.DE) {
+            LinearLayout plurals = row(Icons.Kind.CARDS, getString(R.string.plurals), getString(R.string.hub_plurals_note));
+            plurals.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, PluralActivity.class))));
+            add(c, plurals);
+        }
         LinearLayout verbs = row(Icons.Kind.PEN, getString(R.string.practice_verbs), getString(R.string.learn_drill_verbs));
         verbs.setOnClickListener(Ui.once(v -> drill(Course.FORM)));
         add(c, verbs);
         LinearLayout say = row(Icons.Kind.MIC, getString(R.string.practice_say), getString(R.string.learn_drill_speaking));
         say.setOnClickListener(Ui.once(v -> drill(Course.SPEAKING)));
         add(c, say);
+
+        // reading and listening: graded stories, and drills on their sentences and the phrases
+        c.addView(header(getString(R.string.hub_reading)), Page.full(ui.dp(14), ui.dp(6)));
+        LinearLayout stories = row(Icons.Kind.BOOK, getString(R.string.stories), getString(R.string.hub_stories_note, lang.label));
+        stories.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, StoriesActivity.class))));
+        add(c, stories);
+        LinearLayout order = row(Icons.Kind.LIST, getString(R.string.word_order), getString(R.string.hub_order_note));
+        order.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, SentenceDrillActivity.class)
+                .putExtra(SentenceDrillActivity.EXTRA_MODE, SentenceDrillActivity.MODE_ORDER))));
+        add(c, order);
+        LinearLayout hear = row(Icons.Kind.EAR, getString(R.string.listening), getString(R.string.hub_listening_note));
+        hear.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, SentenceDrillActivity.class)
+                .putExtra(SentenceDrillActivity.EXTRA_MODE, SentenceDrillActivity.MODE_LISTEN))));
+        add(c, hear);
+
+        // everyday life: ready sentences for situations, and official letters explained
+        c.addView(header(getString(R.string.hub_everyday)), Page.full(ui.dp(14), ui.dp(6)));
+        LinearLayout phrases = row(Icons.Kind.BUBBLE, getString(R.string.phrases), getString(R.string.hub_phrases_note));
+        phrases.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, PhrasesActivity.class))));
+        add(c, phrases);
+        LinearLayout letter = row(Icons.Kind.EXAMPLES, getString(R.string.letter_title), getString(R.string.hub_letter_note));
+        letter.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, LetterActivity.class))));
+        add(c, letter);
 
         // grammar (the same screens the Grammar reference opens, in the language being learned)
         c.addView(header(getString(R.string.hub_grammar)), Page.full(ui.dp(14), ui.dp(6)));

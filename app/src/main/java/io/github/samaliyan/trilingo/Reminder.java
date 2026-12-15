@@ -69,10 +69,23 @@ public final class Reminder extends BroadcastReceiver {
         Lexicon.await(5_000);
         String w = WordOfDay.today(Lexicon.levels(learning), Lexicon.dict(learning), store.myLevel(learning), now, x -> nb.isSaved(learning, x));
         if (w != null) text = text + " · " + c.getString(R.string.word_of_day_short, learning == Lang.DE ? Lexicon.germanCase(w) : w);
+        // on Monday, last week's report (once): words saved, answers, days, the goal
+        long today = Progress.day(now);
+        if (WeekGoal.monday(today) == today && store.weekReported() != today) {
+            WeekGoal.Report last = WeekGoal.report(nb.progress, now, 1, store.weekGoal());
+            if (!last.isEmpty()) {
+                int acc = last.accuracy();
+                text = c.getString(R.string.goal_report, last.saved, last.answers, acc < 0 ? "–" : acc + "%", last.days)
+                        + (last.goal > 0 ? " · " + c.getString(last.reached() ? R.string.goal_was_reached : R.string.goal_not_reached, last.goal) : "")
+                        + "\n" + text;
+            }
+            store.setWeekReported(today);
+        }
         Notification n = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_tile)
                 .setContentTitle(c.getString(R.string.learn_reminder_title, learning.label))
                 .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(pi)
                 .setAutoCancel(true)
                 .build();

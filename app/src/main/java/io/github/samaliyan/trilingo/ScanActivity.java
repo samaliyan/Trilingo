@@ -89,6 +89,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         engine = new Engine(Engine.NET);
         page = new Page(this, ui, getString(R.string.scan_text));
         Lexicon.load(this, null);
+        Content.load(this, null);            // "Explain this letter" for official mail
         try {
             tts = new TextToSpeech(getApplicationContext(), this);
         } catch (RuntimeException e) {
@@ -443,6 +444,13 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             nw.setOnClickListener(v -> startActivity(new Intent(this, TextWordsActivity.class).putExtra(TextWordsActivity.EXTRA_TEXT, text())));
             c.addView(nw, Page.full(ui.dp(10), ui.dp(16)));
             nw.getLayoutParams().height = ui.dp(46);
+        }
+        // a German official letter: explained (sender, deadlines, what to do)
+        if (Content.loaded() && Content.letters().looksOfficial(allText)) {
+            TextView lt = ui.pill(getString(R.string.letter_explain_scan), true);
+            lt.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, LetterActivity.class).putExtra(LetterActivity.EXTRA_TEXT, text()))));
+            c.addView(lt, Page.full(0, ui.dp(16)));
+            lt.getLayoutParams().height = ui.dp(46);
         }
     }
 

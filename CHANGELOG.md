@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.60 — 2026-12-15
+
+- **Graded stories** (Practice → Stories): 8 short German and 8 English stories from A1 to B1, sentence by sentence. A tap on a word gives its dictionary form and meaning (trinke → trinken) with Save and Open in Translate; a tap on a sentence shows its translation (Persian, or English / German), or all at once; each sentence and the whole story are read aloud, normally or slowly; questions at the end check the story was understood, and read stories are marked.
+- **Word order**: the meaning is shown, the sentence's words are tiles to tap in order (a tap takes one back). A sentence put wrong comes back at the end of the round, and "My order is right too" counts another right order.
+- **Listening**: a sentence is said (again or slowly with a tap), four meanings to choose from, the sentence shown after the answer. Without a voice on the phone the sentence is read instead.
+- **Phrases for everyday situations**: at the doctor's, an office, the bank, looking for a flat, a job interview, shopping, bus and train, school and nursery, emergencies, talking to people; each sentence with its meaning, a speaker, Save (to a folder of the situation), Copy, and a search in German, English or Persian. Each situation can be practised with word order and listening.
+- **Explain a letter**: a German official letter pasted or scanned is explained on the phone (nothing is sent): who sent it, what kind of letter it is and what to do, deadlines and appointments (each to the calendar with a tap), the time to answer, amounts, reference numbers and the IBAN to copy, and 60 office words (Widerspruch, Frist, Bescheid, Mitwirkungspflicht …) explained. Scan offers it when a scanned text looks like official mail. It says plainly that it is no legal advice.
+- **German plurals**: das Haus → die …: your saved nouns first, then your level's; after each answer the rule behind the plural with examples (most feminine nouns take -(e)n …); a missing umlaut is almost right; only plurals people use (no "Milche").
+- **A weekly goal** of new words (Progress): how far this week is, what is left and the days left, last week's numbers; on Monday the reminder brings last week's report.
+
 ## 1.59 — 2026-12-15
 
 - **The word of the day when the app is opened from the widget or the tile**: the home page drawn before the word lists were loaded is drawn again once they are, so the word of the day is there at once, not only after going to Learn and back.

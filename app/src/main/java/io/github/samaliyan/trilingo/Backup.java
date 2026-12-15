@@ -30,6 +30,7 @@ final class Backup {
             case "service": return n == Services.GOOGLE || n == Services.MYMEMORY;
             case "notebookSort": return n >= Notebook.SORT_NEWEST && n <= Notebook.SORT_DUE;
             case "reminder": return n >= -1 && n < 24 * 60;                     // minutes after midnight, -1 off
+            case "weekGoal": for (int g : WeekGoal.GOALS) if (g == n) return true; return false;
             default: return false;
         }
     }

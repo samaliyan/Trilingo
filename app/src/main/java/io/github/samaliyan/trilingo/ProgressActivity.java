@@ -89,6 +89,9 @@ public final class ProgressActivity extends Activity {
         int wordMistakes = Store.course(this).weak(lang).size(), grammarMistakes = gp.mistakeCount();
         c.addView(mistakesRow(wordMistakes, grammarMistakes), Page.full(0, ui.dp(4)));
 
+        // weekly goal (Monday to Sunday) and last week's report
+        c.addView(goalCard(p, now), Page.full(ui.dp(8), ui.dp(4)));
+
         // ---------------------------------------------------------------- words
         c.addView(header(getString(R.string.progress_words)), Page.full(ui.dp(18), ui.dp(8)));
         TextView total = ui.text(14, ui.sub, Ui.REGULAR);
@@ -276,6 +279,77 @@ public final class ProgressActivity extends Activity {
         r.addView(texts, tp);
         r.setContentDescription(t.getText() + ". " + d.getText());
         return r;
+    }
+
+    /**
+     * The weekly goal of new words: how far this week is (a bar), what is left and the days left; last week's
+     * numbers to compare; a tap changes the goal.
+     */
+    private View goalCard(Progress p, long now) {
+        Store store = new Store(this);
+        int goal = store.weekGoal();
+        WeekGoal.Report week = WeekGoal.report(p, now, 0, goal), last = WeekGoal.report(p, now, 1, goal);
+        LinearLayout b = box();
+        b.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
+        TextView t = ui.text(16, ui.text, Ui.MEDIUM);
+        String head = goal > 0 ? getString(R.string.goal_progress, week.saved, goal) : getString(R.string.goal_none);
+        t.setText(head);
+        b.addView(t);
+        String note;
+        if (goal > 0) {
+            View bar = new View(this) {
+                @Override protected void onDraw(Canvas cv) {
+                    Paint pt = new Paint(Paint.ANTI_ALIAS_FLAG);
+                    float h = getHeight(), w = getWidth();
+                    pt.setColor(ui.line);
+                    cv.drawRoundRect(new RectF(0, 0, w, h), h / 2, h / 2, pt);
+                    pt.setColor(ui.accent);
+                    float f = week.percent() / 100f;
+                    if (f > 0) cv.drawRoundRect(new RectF(0, 0, Math.max(h, w * f), h), h / 2, h / 2, pt);
+                }
+            };
+            bar.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(8));
+            bp.topMargin = ui.dp(10);
+            bp.bottomMargin = ui.dp(8);
+            b.addView(bar, bp);
+            long daysLeft = WeekGoal.monday(Progress.day(now)) + 6 - Progress.day(now);
+            note = week.reached() ? getString(R.string.goal_reached)
+                    : getResources().getQuantityString(R.plurals.goal_left, (int) daysLeft + 1, goal - week.saved, (int) daysLeft + 1);
+        } else {
+            note = getString(R.string.goal_set_hint);
+        }
+        TextView n = ui.text(13, ui.sub, Ui.REGULAR);
+        n.setText(note);
+        b.addView(n);
+        if (!last.isEmpty()) {
+            TextView l = ui.text(13, ui.sub, Ui.REGULAR);
+            int acc = last.accuracy();
+            l.setText(getString(R.string.goal_last_week, last.saved, last.answers, acc < 0 ? "–" : acc + "%", last.days)
+                    + (last.goal > 0 && last.reached() ? " · " + getString(R.string.goal_was_reached) : ""));
+            l.setLineSpacing(0, 1.2f);
+            b.addView(l, Page.full(ui.dp(6), 0));
+        }
+        b.setContentDescription(head + ". " + note + ". " + getString(R.string.goal_change));
+        b.setOnClickListener(v -> {
+            String[] names = new String[WeekGoal.GOALS.length];
+            int sel = 0;
+            for (int i = 0; i < names.length; i++) {
+                int g = WeekGoal.GOALS[i];
+                names[i] = g == 0 ? getString(R.string.goal_off) : getResources().getQuantityString(R.plurals.goal_words, g, g);
+                if (g == goal) sel = i;
+            }
+            new android.app.AlertDialog.Builder(this, ui.dialogTheme())
+                    .setTitle(R.string.goal_title)
+                    .setSingleChoiceItems(names, sel, (d, i) -> {
+                        store.setWeekGoal(WeekGoal.GOALS[i]);
+                        d.dismiss();
+                        fill();
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        });
+        return b;
     }
 
     private LinearLayout box() {

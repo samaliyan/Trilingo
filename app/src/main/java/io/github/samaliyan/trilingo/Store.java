@@ -31,7 +31,7 @@ final class Store {
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_DICTATION = "dictationLang";
     /** Keys that describe this phone, not the user's choices: not part of a backup. */
     private static final String K_HISTORY_CODE = "historyCode", K_STALE = "staleLookups";
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE));
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported"));
 
     private static History history;
 
@@ -362,6 +362,44 @@ final class Store {
      * {@link GrammarProgress}, and this list is what the one-time migration counts as done (nothing is added
      * to it any more, so a lost progress file does not turn every lesson opened since into a done one).
      */
+    /** The graded stories read to the end (their {@link Stories.Story#key()} with the language: "de:A1:Mein Tag"). */
+    java.util.Set<String> storiesRead() {
+        return new java.util.HashSet<>(p.getStringSet("storiesRead", new java.util.HashSet<>()));
+    }
+
+    void setStoryRead(String key) {
+        java.util.Set<String> s = storiesRead();
+        if (s.add(key)) p.edit().putStringSet("storiesRead", s).apply();
+    }
+
+    /** Whether a story shows each sentence's translation under it (else a tap on the sentence shows it). */
+    boolean storyTranslations() {
+        return p.getBoolean("storyTranslations", false);
+    }
+
+    void setStoryTranslations(boolean on) {
+        p.edit().putBoolean("storyTranslations", on).apply();
+    }
+
+    /** New words a week the learner wants to save (one of {@link WeekGoal#GOALS}; 0 = no goal). */
+    int weekGoal() {
+        int g = p.getInt("weekGoal", 20);
+        return Backup.settingOk("weekGoal", g) ? g : 20;
+    }
+
+    void setWeekGoal(int goal) {
+        p.edit().putInt("weekGoal", goal).apply();
+    }
+
+    /** The Monday (day number) whose last-week report the reminder already showed. */
+    long weekReported() {
+        return p.getLong("weekReported", 0);
+    }
+
+    void setWeekReported(long monday) {
+        p.edit().putLong("weekReported", monday).apply();
+    }
+
     java.util.Set<String> readLessons() {
         return new java.util.HashSet<>(p.getStringSet("readLessons", new java.util.HashSet<>()));
     }
@@ -448,13 +486,14 @@ final class Store {
     static char kind(String key) {
         switch (key) {
             case K_SAVE_HISTORY: case K_AUTO_UPD: case K_MEANING_FIRST: case K_REVIEW_RECENT: case K_HAPTICS:
-            case K_ONBOARDED:
+            case K_ONBOARDED: case "storyTranslations":
                 return 'b';
             case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
+            case "weekGoal":
                 return 'i';
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
                 return 's';
-            case "readLessons":
+            case "readLessons": case "storiesRead":
                 return 'S';
             default:
                 return key.startsWith(K_MY_LEVEL) ? 's' : 0;

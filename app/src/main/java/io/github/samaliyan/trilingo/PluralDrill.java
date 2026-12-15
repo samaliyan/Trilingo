@@ -1,0 +1,142 @@
+package io.github.samaliyan.trilingo;
+
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+/**
+ * The plural of German nouns: "das Haus → die …" (Häuser). The nouns are the learner's saved German nouns
+ * first, then nouns of their level. A missing umlaut or a small first letter is "almost". Pure Java.
+ */
+final class PluralDrill {
+    static final int RIGHT = 0, ALMOST = 1, WRONG = 2;
+
+    static final class Item {
+        final String noun, article, plural;
+
+        Item(String noun, String article, String plural) {
+            this.noun = noun;
+            this.article = article;
+            this.plural = plural;
+        }
+    }
+
+    private PluralDrill() {
+    }
+
+    /**
+     * Questions from {@code words} (in this order, each noun once): nouns with one article and a plural of
+     * their own (not plural-only nouns like Leute, not nouns without a plural) that people use: the plural is
+     * in {@code used}, the list of German words in use (so no "die Milche", which a dictionary lists but
+     * nobody says).
+     */
+    static List<Item> items(List<String> words, Nouns nouns, Words used, int max) {
+        List<Item> out = new ArrayList<>();
+        Set<String> seen = new LinkedHashSet<>();
+        if (nouns == null) return out;
+        for (String w : words) {
+            if (out.size() >= max) break;
+            if (w == null) continue;
+            String clean = Text.clean(w);
+            for (String a : new String[]{"der ", "die ", "das "}) if (clean.startsWith(a)) clean = clean.substring(4);
+            if (clean.isEmpty() || clean.contains(" ") || !Character.isUpperCase(clean.charAt(0))) continue;
+            Nouns.Info info = nouns.exact(clean);
+            if (info == null || info.pluralOnly || info.genders.size() != 1 || !info.noun.equals(clean)) continue;
+            String plural = info.plural();
+            if (plural.isEmpty() || plural.contains(" ") || used != null && !used.known(plural) || !seen.add(clean)) continue;
+            out.add(new Item(clean, info.articles(), plural));
+        }
+        return out;
+    }
+
+    /** RIGHT, ALMOST (a missing umlaut or capital) or WRONG; "die" before the answer may be written or not. */
+    static int check(String answer, Item item) {
+        String a = Text.clean(answer == null ? "" : answer);
+        if (a.toLowerCase(Locale.GERMAN).startsWith("die ")) a = a.substring(4).trim();
+        if (a.isEmpty()) return WRONG;
+        if (a.equals(item.plural)) return RIGHT;
+        if (a.equalsIgnoreCase(item.plural)) return ALMOST;
+        if (fold(a).equals(fold(item.plural))) return ALMOST;
+        return WRONG;
+    }
+
+    /** How a plural is made: the ending added and whether a vowel took an umlaut. */
+    static final int NONE = 0, E = 1, ER = 2, EN = 3, S = 4, OTHER = 5;
+
+    /** The ending of {@code item}'s plural: NONE, E, ER, EN (also -n, -nen), S or OTHER (das Museum → Museen). */
+    static int ending(Item item) {
+        String n = item.noun, p = item.plural;
+        String base = umlautFree(p);
+        if (p.equals(n) || base.equals(n) && !p.equals(n)) return NONE;
+        if (!p.startsWith(n) && !base.startsWith(n)) return OTHER;
+        String rest = p.length() >= n.length() ? p.substring(n.length()) : "";
+        switch (rest) {
+            case "e":
+                return E;
+            case "er":
+                return ER;
+            case "n":
+            case "en":
+            case "nen":
+                return EN;
+            case "s":
+                return S;
+            default:
+                return OTHER;
+        }
+    }
+
+    /** Whether the plural puts an umlaut on a vowel of the noun (der Vater → die Väter). */
+    static boolean umlaut(Item item) {
+        return !item.plural.startsWith(item.noun) && umlautFree(item.plural).startsWith(item.noun);
+    }
+
+    /** The plural with its last umlaut taken back (Häuser → Hauser): to compare it with the singular. */
+    private static String umlautFree(String p) {
+        for (int i = p.length() - 1; i >= 0; i--) {
+            char c = p.charAt(i), b = c == 'ä' ? 'a' : c == 'ö' ? 'o' : c == 'ü' ? 'u' : c == 'Ä' ? 'A' : c == 'Ö' ? 'O' : c == 'Ü' ? 'U' : 0;
+            if (b != 0) return p.substring(0, i) + b + p.substring(i + 1);
+        }
+        return p;
+    }
+
+    /**
+     * The rule behind the plural, in {@code explain} (Persian or English): what was added, then the general
+     * rule for nouns of that kind with two examples, so the next noun can be guessed.
+     */
+    static String rule(Item item, Lang explain) {
+        boolean fa = explain == Lang.FA, u = umlaut(item);
+        String what;
+        switch (ending(item)) {
+            case NONE:
+                what = u ? (fa ? "بدون پسوند، فقط با اومْلاوت" : "no ending, only an umlaut") : (fa ? "بدون تغییر" : "no change");
+                return what + (fa ? ". اسم‌های مذکر و خنثی که به ‎-er، ‎-el، ‎-en، ‎-chen یا ‎-lein ختم می‌شوند جمعشان معمولاً همین شکل است (der Lehrer → die Lehrer، das Mädchen → die Mädchen)؛ گاهی با اومْلاوت (der Vater → die Väter)."
+                        : ". Masculine and neuter nouns ending in -er, -el, -en, -chen or -lein usually keep their form (der Lehrer → die Lehrer, das Mädchen → die Mädchen), sometimes with an umlaut (der Vater → die Väter).");
+            case E:
+                what = u ? "+e " + (fa ? "و اومْلاوت" : "and an umlaut") : "+e";
+                return what + (fa ? ". بسیاری از اسم‌های مذکر و خنثی این‌طورند (der Tag → die Tage، das Jahr → die Jahre)؛ اسم‌های مذکر اغلب اومْلاوت هم می‌گیرند (der Stuhl → die Stühle)."
+                        : ". Many masculine and neuter nouns work like this (der Tag → die Tage, das Jahr → die Jahre); masculine ones often add an umlaut (der Stuhl → die Stühle).");
+            case ER:
+                what = u ? "+er " + (fa ? "و اومْلاوت" : "and an umlaut") : "+er";
+                return what + (fa ? ". بیشتر اسم‌های خنثی یک‌هجایی این‌طورند و هر جا بشود اومْلاوت می‌گیرند (das Kind → die Kinder، das Haus → die Häuser)."
+                        : ". Most one-syllable neuter nouns work like this, with an umlaut wherever possible (das Kind → die Kinder, das Haus → die Häuser).");
+            case EN:
+                what = item.plural.endsWith("nen") && item.noun.endsWith("in") ? "+nen" : item.plural.endsWith("en") && !item.noun.endsWith("e") ? "+en" : "+n";
+                return what + (fa ? ". بیشتر اسم‌های مؤنث این‌طورند (die Frau → die Frauen، die Lampe → die Lampen)، همین‌طور اسم‌های مذکر که به ‎-e ختم می‌شوند (der Junge → die Jungen)؛ ‎-in می‌شود ‎-innen (die Lehrerin → die Lehrerinnen)."
+                        : ". Most feminine nouns work like this (die Frau → die Frauen, die Lampe → die Lampen), and masculine nouns ending in -e (der Junge → die Jungen); -in becomes -innen (die Lehrerin → die Lehrerinnen).");
+            case S:
+                return "+s" + (fa ? ". واژه‌های قرضی و اسم‌هایی که به مصوتی جز ‎-e ختم می‌شوند (das Auto → die Autos، das Hotel → die Hotels)."
+                        : ". Loan words and nouns ending in a vowel other than -e (das Auto → die Autos, das Hotel → die Hotels).");
+            default:
+                return fa ? "جمع بی‌قاعده؛ باید آن را حفظ کرد (das Museum → die Museen، das Thema → die Themen)."
+                        : "An irregular plural to learn by heart (das Museum → die Museen, das Thema → die Themen).";
+        }
+    }
+
+    private static String fold(String s) {
+        return s.toLowerCase(Locale.GERMAN).replace("ä", "a").replace("ö", "o").replace("ü", "u")
+                .replace("ae", "a").replace("oe", "o").replace("ue", "u").replace("ß", "ss");
+    }
+}

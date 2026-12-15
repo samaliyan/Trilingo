@@ -1,0 +1,319 @@
+package io.github.samaliyan.trilingo;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.CalendarContract;
+import android.text.InputType;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.util.Calendar;
+import java.util.Map;
+
+/**
+ * "Explain a letter": a German official letter (pasted, or from Scan) explained on the phone, the way an
+ * advice centre would start: who sent it, what kind of letter it is and what to do, the deadlines and
+ * appointments (each one to the calendar with a tap), the time to answer, sums of money, reference numbers
+ * and the IBAN (to copy), and the office words in it with their meaning. Nothing leaves the phone. It says
+ * plainly that it is no legal advice and where to get help.
+ */
+public final class LetterActivity extends Activity {
+    static final String EXTRA_TEXT = "text";
+    /** The longest letter looked at (several pages scanned); more would make the screen slow. */
+    private static final int MAX = 20000;
+
+    private Ui ui;
+    private Store store;
+    private Page page;
+    private EditText input;
+    private LinearLayout report;
+    private Lang explain;
+
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        ui = Ui.of(this);
+        ui.applyWindow(this);
+        store = new Store(this);
+        explain = store.explainLang() == Lang.FA ? Lang.FA : Lang.EN;
+        getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
+        page = new Page(this, ui, getString(R.string.letter_title));
+        LinearLayout c = page.content;
+
+        TextView intro = ui.text(14, ui.sub, Ui.REGULAR);
+        intro.setText(R.string.letter_intro);
+        intro.setLineSpacing(0, 1.25f);
+        c.addView(intro, Page.full(0, ui.dp(10)));
+
+        input = new EditText(this);
+        input.setId(R.id.letter_input);
+        input.setHint(R.string.letter_hint);
+        input.setHintTextColor(ui.sub);
+        input.setTextColor(ui.text);
+        ui.textSize(input, 15);
+        input.setGravity(Gravity.TOP | Gravity.START);
+        input.setMinLines(5);
+        input.setMaxLines(12);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        input.setBackground(ui.outline(ui.surface, ui.line, 14));
+        input.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        c.addView(input, Page.full());
+
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView go = ui.pill(getString(R.string.letter_explain), true);
+        go.setOnClickListener(v -> explain());
+        row.addView(go);
+        View paste = ui.actionPill(Icons.Kind.PASTE, getString(R.string.paste));
+        paste.setOnClickListener(v -> paste());
+        row.addView(paste, gap());
+        View scan = ui.actionPill(Icons.Kind.CAMERA, getString(R.string.scan));
+        scan.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ScanActivity.class))));
+        row.addView(scan, gap());
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.addView(row);
+        c.addView(hs, Page.full(ui.dp(10), ui.dp(6)));
+
+        report = new LinearLayout(this);
+        report.setOrientation(LinearLayout.VERTICAL);
+        c.addView(report, Page.full());
+
+        String text = getIntent().getStringExtra(EXTRA_TEXT);
+        if (saved == null && text != null && !text.trim().isEmpty()) input.setText(clip(text));
+        Content.load(this, () -> {
+            if (!isDestroyed() && input.getText().toString().trim().length() > 0) explain();
+        });
+    }
+
+    @Override protected void onNewIntent(Intent it) {
+        super.onNewIntent(it);
+        String text = it.getStringExtra(EXTRA_TEXT);
+        if (text == null || text.trim().isEmpty()) return;
+        input.setText(clip(text));
+        if (Content.loaded()) explain();
+    }
+
+    private static String clip(String t) {
+        return t.length() > MAX ? t.substring(0, MAX) : t;
+    }
+
+    private LinearLayout.LayoutParams gap() {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        p.leftMargin = ui.dp(8);
+        return p;
+    }
+
+    private void paste() {
+        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        ClipData clip = cm == null ? null : cm.getPrimaryClip();
+        CharSequence t = clip == null || clip.getItemCount() == 0 ? null : clip.getItemAt(0).coerceToText(this);
+        if (t == null || t.toString().trim().isEmpty()) {
+            Toast.makeText(this, R.string.paste_empty, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        input.setText(clip(t.toString()));
+        explain();
+    }
+
+    private void explain() {
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null) imm.hideSoftInputFromWindow(input.getWindowToken(), 0);
+        String text = clip(input.getText().toString());
+        LinearLayout c = report;
+        c.removeAllViews();
+        if (text.trim().isEmpty()) return;
+        if (!Content.loaded()) {
+            TextView t = ui.text(15, ui.sub, Ui.REGULAR);
+            t.setText(R.string.loading);
+            c.addView(t);
+            return;
+        }
+        Letters.Report r = Content.letters().analyze(text);
+        if (r.isEmpty()) {
+            TextView t = ui.text(15, ui.sub, Ui.REGULAR);
+            t.setText(R.string.letter_nothing);
+            c.addView(t, Page.full(ui.dp(8), 0));
+            disclaimer(c, text);
+            return;
+        }
+        if (!r.senders.isEmpty()) {
+            LinearLayout box = section(c, getString(R.string.letter_from));
+            for (Letters.Entry e : r.senders) box.addView(para(e.explain(explain), 15, ui.text), Page.full(0, ui.dp(6)));
+        }
+        if (!r.kinds.isEmpty()) {
+            LinearLayout box = section(c, getString(R.string.letter_kind));
+            for (Letters.Entry e : r.kinds) {
+                box.addView(para(e.explain(explain), 15, ui.text), Page.full(0, ui.dp(4)));
+                String todo = e.todo(explain);
+                if (!todo.isEmpty()) {
+                    TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+                    h.setText(R.string.letter_todo);
+                    box.addView(h, Page.full(ui.dp(4), ui.dp(2)));
+                    box.addView(para(todo, 15, ui.text), Page.full(0, ui.dp(10)));
+                }
+            }
+        }
+        if (!r.dates.isEmpty() || !r.periods.isEmpty()) {
+            LinearLayout box = section(c, getString(R.string.letter_dates));
+            for (Letters.Date d : r.dates) box.addView(date(d, r), Page.full(0, ui.dp(8)));
+            for (String p : r.periods) {
+                box.addView(para(getString(R.string.letter_period, p), 15, ui.text), Page.full(0, ui.dp(2)));
+                box.addView(para(getString(R.string.letter_period_note), 13, ui.sub), Page.full(0, ui.dp(8)));
+            }
+        }
+        if (!r.amounts.isEmpty()) {
+            LinearLayout box = section(c, getString(R.string.letter_amounts));
+            box.addView(para(String.join("   ·   ", r.amounts), 16, ui.text), Page.full());
+        }
+        if (!r.references.isEmpty() || !r.ibans.isEmpty()) {
+            LinearLayout box = section(c, getString(R.string.letter_numbers));
+            TextView note = para(getString(R.string.letter_numbers_note), 13, ui.sub);
+            box.addView(note, Page.full(0, ui.dp(6)));
+            for (String ref : r.references) box.addView(copyRow(ref, ref.substring(ref.indexOf(": ") + 2)), Page.full());
+            for (String iban : r.ibans) box.addView(copyRow("IBAN: " + spaced(iban), iban), Page.full());
+        }
+        if (!r.terms.isEmpty()) {
+            LinearLayout box = section(c, getString(R.string.letter_words));
+            for (Map.Entry<String, Letters.Entry> e : r.terms.entrySet()) {
+                TextView w = ui.text(15, ui.text, Ui.MEDIUM);
+                w.setText(e.getKey());
+                box.addView(w, Page.full());
+                box.addView(para(e.getValue().explain(explain), 14, ui.sub), Page.full(0, ui.dp(8)));
+            }
+        }
+        disclaimer(c, text);
+    }
+
+    private static String spaced(String iban) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < iban.length(); i++) {
+            if (i > 0 && i % 4 == 0) b.append(' ');
+            b.append(iban.charAt(i));
+        }
+        return b.toString();
+    }
+
+    private LinearLayout section(LinearLayout c, String title) {
+        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        h.setText(title);
+        h.setPadding(ui.dp(4), 0, 0, 0);
+        c.addView(h, Page.full(ui.dp(14), ui.dp(6)));
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(ui.round(ui.surface, 16));
+        box.setPadding(ui.dp(16), ui.dp(12), ui.dp(12), ui.dp(8));
+        c.addView(box, Page.full());
+        return box;
+    }
+
+    private TextView para(String text, float sp, int color) {
+        TextView t = ui.text(sp, color, Ui.REGULAR);
+        t.setText(text);
+        t.setLineSpacing(0, 1.25f);
+        t.setTextIsSelectable(true);
+        Ui.bidi(t);
+        return t;
+    }
+
+    /** A date: what it is, the date (and time), the words around it, and "Add to calendar". */
+    private View date(Letters.Date d, Letters.Report r) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        TextView t = ui.text(16, d.kind == Letters.Date.DEADLINE ? ui.danger : ui.text, Ui.MEDIUM);
+        int label = d.kind == Letters.Date.DEADLINE ? R.string.letter_deadline
+                : d.kind == Letters.Date.APPOINTMENT ? R.string.letter_appointment : R.string.letter_date;
+        t.setText(getString(label) + ": " + d.date + (d.time.isEmpty() ? "" : ", " + d.time));
+        box.addView(t, Page.full());
+        TextView ctx = ui.text(13, ui.sub, Ui.REGULAR);
+        ctx.setText("… " + d.context + " …");
+        box.addView(ctx, Page.full(ui.dp(2), ui.dp(4)));
+        int[] ymd = Letters.ymd(d.date);
+        if (d.kind != Letters.Date.OTHER && ymd != null) {
+            View add = ui.actionPill(Icons.Kind.PLUS, getString(R.string.letter_calendar));
+            add.setOnClickListener(v -> calendar(d, ymd, r));
+            box.addView(add, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        return box;
+    }
+
+    /** The phone's calendar app with a new event filled in: a deadline all day, an appointment at its time. */
+    private void calendar(Letters.Date d, int[] ymd, Letters.Report r) {
+        Calendar cal = Calendar.getInstance();
+        cal.clear();
+        cal.set(ymd[0], ymd[1] - 1, ymd[2], 9, 0);
+        boolean allDay = d.time.isEmpty();
+        if (!allDay) {
+            String[] hm = d.time.split(":");
+            cal.set(Calendar.HOUR_OF_DAY, Integer.parseInt(hm[0]));
+            cal.set(Calendar.MINUTE, Integer.parseInt(hm[1]));
+        }
+        String from = r.senderNames.isEmpty() ? "" : r.senderNames.get(0);
+        String title = getString(d.kind == Letters.Date.DEADLINE ? R.string.letter_deadline : R.string.letter_appointment)
+                + (from.isEmpty() ? "" : " · " + from);
+        StringBuilder desc = new StringBuilder(d.context);
+        for (String ref : r.references) desc.append('\n').append(ref);
+        Intent it = new Intent(Intent.ACTION_INSERT).setData(CalendarContract.Events.CONTENT_URI)
+                .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, cal.getTimeInMillis())
+                .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, cal.getTimeInMillis() + (allDay ? 86_400_000L : 3_600_000L))
+                .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, allDay)
+                .putExtra(CalendarContract.Events.TITLE, title)
+                .putExtra(CalendarContract.Events.DESCRIPTION, desc.toString());
+        try {
+            startActivity(it);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            Toast.makeText(this, R.string.letter_no_calendar, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private View copyRow(String shown, String copied) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView t = ui.text(15, ui.text, Ui.REGULAR);
+        t.setText(shown);
+        t.setTextIsSelectable(true);
+        row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        ImageButton copy = ui.iconButton(Icons.Kind.COPY, ui.accent, getString(R.string.copy) + " " + shown);
+        copy.setOnClickListener(v -> {
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            if (cm != null) cm.setPrimaryClip(ClipData.newPlainText(shown, copied));
+            if (Build.VERSION.SDK_INT < 33) Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show();
+        });
+        row.addView(copy, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        return row;
+    }
+
+    /** No legal advice, where to get help, and the whole letter translated or its new words. */
+    private void disclaimer(LinearLayout c, String text) {
+        LinearLayout row = new LinearLayout(this);
+        View tr = ui.actionPill(Icons.Kind.GLOBE, getString(R.string.letter_translate));
+        tr.setOnClickListener(Ui.once(v -> startActivity(MainActivity.internal(this)
+                .putExtra(MainActivity.EXTRA_TEXT, text.length() > 4500 ? text.substring(0, 4500) : text)
+                .putExtra(MainActivity.EXTRA_LANG, Lang.DE.code)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP))));
+        row.addView(tr);
+        View words = ui.actionPill(Icons.Kind.LIST, getString(R.string.find_new_words));
+        words.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, TextWordsActivity.class)
+                .putExtra(TextWordsActivity.EXTRA_TEXT, text))));
+        row.addView(words, gap());
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.addView(row);
+        c.addView(hs, Page.full(ui.dp(16), ui.dp(12)));
+        TextView d = para(getString(R.string.letter_disclaimer), 13, ui.sub);
+        d.setTextIsSelectable(false);
+        c.addView(d, Page.full());
+    }
+}

@@ -1,0 +1,438 @@
+package io.github.samaliyan.trilingo;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Two drills on whole sentences of the graded stories and the situation phrases, eight at a time:
+ * <ul>
+ * <li>Word order: the meaning is shown, the sentence's words are tiles to tap in order (a tap on a placed
+ * tile takes it back). German puts the verb second or at the end, which Persian does not: this is where it is
+ * learned. A sentence put wrong comes back at the end of the round; and since a sentence can often be said in
+ * another right order (the most common complaint about such drills), "My order is right too" counts it.</li>
+ * <li>Listening: the sentence is said (again, or slowly, with a tap), four meanings to choose from; the
+ * sentence is shown after the answer.</li>
+ * </ul>
+ * The sentences of one story or one situation, or of all stories up to the learner's level and all phrases.
+ */
+public final class SentenceDrillActivity extends Activity {
+    static final String EXTRA_MODE = "mode", EXTRA_STORY = "story", EXTRA_SITUATION = "situation";
+    static final String MODE_ORDER = "order", MODE_LISTEN = "listen";
+    private static final int N = 8;
+
+    private Ui ui;
+    private Store store;
+    private Page page;
+    private Lang lang, explain;
+    private boolean order;
+    /** Sentences to ask, in order; one answered wrong is added again at the end (once). */
+    private final List<Stories.Line> queue = new ArrayList<>();
+    private final Set<Stories.Line> again = new HashSet<>();
+    /** Other sentences, for the wrong meanings of the listening drill. */
+    private final List<Stories.Line> others = new ArrayList<>();
+    private List<Stories.Line> pool = new ArrayList<>();
+    private int at, right;
+    /** The answer shown, recorded for the progress page when the next sentence comes ("My order is right too" may change it). */
+    private Boolean unrecorded;
+    private long seed;
+    /** Word order: the tiles' words, and the indices of the tiles placed so far. */
+    private List<String> tiles = new ArrayList<>();
+    private final List<Integer> placed = new ArrayList<>();
+    private boolean answered, voiceAnswered;
+
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        ui = Ui.of(this);
+        ui.applyWindow(this);
+        store = new Store(this);
+        lang = store.learning();
+        explain = store.explainLang() == Lang.FA ? Lang.FA : lang == Lang.DE ? Lang.EN : Lang.DE;
+        order = !MODE_LISTEN.equals(getIntent().getStringExtra(EXTRA_MODE));
+        page = new Page(this, ui, getString(order ? R.string.word_order : R.string.listening));
+        seed = saved == null ? System.nanoTime() : saved.getLong("seed");
+        TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
+        wait.setText(R.string.loading);
+        page.content.addView(wait);
+        Speech.whenReady(this, voiceReady);
+        Lexicon.load(this, () -> runOnUiThread(() -> Content.load(this, () -> {
+            if (isDestroyed()) return;
+            build();
+            start();
+        })));
+    }
+
+    private final Runnable voiceReady = () -> {
+        if (isDestroyed()) return;
+        voiceAnswered = true;
+        // the listening drill waits for the voice: it is said as soon as there is one
+        if (!order && Content.loaded() && !queue.isEmpty() && !answered) {
+            render();
+            say(false);
+        }
+    };
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putLong("seed", seed);
+    }
+
+    @Override protected void onStop() {
+        Speech.stop();
+        super.onStop();
+    }
+
+    @Override protected void onPause() {
+        record();
+        super.onPause();
+    }
+
+    private void record() {
+        if (unrecorded == null) return;
+        Store.notebook(this).practiced(unrecorded, System.currentTimeMillis());
+        unrecorded = null;
+    }
+
+    @Override protected void onDestroy() {
+        Speech.cancel(voiceReady);
+        super.onDestroy();
+    }
+
+    /** The sentences to practise and the sentences for wrong meanings. */
+    private void build() {
+        String storyKey = getIntent().getStringExtra(EXTRA_STORY), situation = getIntent().getStringExtra(EXTRA_SITUATION);
+        List<Stories.Story> stories = Content.stories(lang);
+        List<Stories.Line> chosen = new ArrayList<>(), all = new ArrayList<>();
+        String level = store.myLevel(lang);
+        all.addAll(Stories.sentences(stories, level, 2, 14));
+        all.addAll(Phrases.lines(Content.phrases(), lang));
+        if (storyKey != null) {
+            for (Stories.Story s : stories) if (s.key().equals(storyKey)) chosen.addAll(s.lines);
+        } else if (situation != null) {
+            for (Phrases.Situation s : Content.phrases())
+                if (s.name.equals(situation)) for (Phrases.Phrase p : s.phrases) chosen.add(p.asLine(lang));
+        } else {
+            chosen.addAll(all);
+        }
+        // a sentence of 3 to 12 words: shorter is no drill, longer too many tiles for a phone
+        pool = new ArrayList<>();
+        for (Stories.Line l : chosen) {
+            int n = l.words();
+            if (n >= 3 && n <= 12) pool.add(l);
+        }
+        others.clear();
+        others.addAll(all);
+        for (Stories.Story s : stories) others.addAll(s.lines);
+    }
+
+    private void start() {
+        queue.clear();
+        again.clear();
+        for (int i : SentenceDrills.round(pool.size(), N, seed)) queue.add(pool.get(i));
+        at = 0;
+        right = 0;
+        show();
+    }
+
+    private void show() {
+        answered = false;
+        placed.clear();
+        if (at < queue.size()) {
+            Stories.Line l = queue.get(at);
+            tiles = SentenceDrills.shuffled(l.text, seed + at);
+        }
+        render();
+        if (!order && at < queue.size()) say(false);
+    }
+
+    private void say(boolean slow) {
+        if (at >= queue.size() || !voiceAnswered || !Speech.has(lang)) return;
+        Speech.speak(this, queue.get(at).text, lang, slow ? Ui.SLOW_RATE : 1f);
+    }
+
+    private void render() {
+        LinearLayout c = page.content;
+        c.removeAllViews();
+        if (pool.isEmpty()) {
+            TextView t = ui.text(15, ui.sub, Ui.REGULAR);
+            t.setText(R.string.drill_no_sentences);
+            c.addView(t);
+            return;
+        }
+        if (at >= queue.size()) {
+            done(c);
+            return;
+        }
+        TextView count = ui.text(13, ui.sub, Ui.REGULAR);
+        count.setText(getString(R.string.n_of_m, Math.min(at + 1, queue.size()), queue.size()));
+        c.addView(count, Page.full(0, ui.dp(8)));
+        if (order) renderOrder(c);
+        else renderListen(c);
+    }
+
+    // ------------------------------------------------------------------ word order
+
+    private void renderOrder(LinearLayout c) {
+        Stories.Line l = queue.get(at);
+        TextView task = ui.text(14, ui.sub, Ui.REGULAR);
+        task.setText(R.string.order_task);
+        c.addView(task, Page.full(0, ui.dp(4)));
+        TextView meaning = ui.text(19, ui.text, Ui.MEDIUM);
+        meaning.setText(l.meaning(explain));
+        meaning.setLineSpacing(0, 1.2f);
+        Ui.bidi(meaning);
+        c.addView(meaning, Page.full(0, ui.dp(12)));
+
+        // the sentence being built
+        PracticeActivity.Flow built = new PracticeActivity.Flow(this, ui.dp(8));
+        built.setMinimumHeight(ui.dp(52));
+        built.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
+        built.setBackground(ui.outline(ui.bg, answered ? (orderRight() ? ui.accent : ui.danger) : ui.line, 14));
+        for (int k = 0; k < placed.size(); k++) {
+            int idx = placed.get(k);
+            TextView t = tile(tiles.get(idx), true);
+            if (!answered) {
+                int pos = k;
+                t.setOnClickListener(v -> {
+                    placed.remove(pos);
+                    render();
+                });
+                t.setContentDescription(tiles.get(idx) + ". " + getString(R.string.tile_remove));
+            }
+            built.addView(t);
+        }
+        c.addView(built, Page.full(0, ui.dp(14)));
+
+        if (!answered) {
+            PracticeActivity.Flow bank = new PracticeActivity.Flow(this, ui.dp(8));
+            for (int i = 0; i < tiles.size(); i++) {
+                if (placed.contains(i)) continue;
+                int idx = i;
+                TextView t = tile(tiles.get(i), false);
+                t.setOnClickListener(v -> {
+                    placed.add(idx);
+                    render();
+                });
+                bank.addView(t);
+            }
+            c.addView(bank, Page.full(0, ui.dp(16)));
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            TextView check = ui.pill(getString(R.string.check), true);
+            boolean full = placed.size() == tiles.size();
+            check.setEnabled(full);
+            check.setAlpha(full ? 1f : 0.4f);
+            check.setOnClickListener(v -> {
+                answered = true;
+                boolean ok = orderRight();
+                count(ok);
+                render();
+                if (voiceAnswered && Speech.has(lang)) say(false);
+            });
+            row.addView(check);
+            TextView skip = ui.pill(getString(R.string.skip), false);
+            skip.setOnClickListener(v -> {
+                answered = true;
+                placed.clear();
+                count(false);
+                render();
+            });
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sp.leftMargin = ui.dp(8);
+            row.addView(skip, sp);
+            c.addView(row, Page.full());
+            return;
+        }
+        boolean ok = orderRight();
+        TextView verdict = ui.text(17, ok ? ui.accent : ui.danger, Ui.MEDIUM);
+        verdict.setText(ok ? R.string.correct : R.string.wrong);
+        c.addView(verdict, Page.full(0, ui.dp(6)));
+        c.addView(answer(l), Page.full(0, ui.dp(12)));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView next = ui.pill(getString(R.string.next), true);
+        next.setOnClickListener(v -> next());
+        row.addView(next);
+        if (!ok && !placed.isEmpty()) {
+            // another right order (German often allows one: "Heute gehe ich …" and "Ich gehe heute …")
+            TextView mine = ui.pill(getString(R.string.order_mine_right), false);
+            mine.setOnClickListener(v -> {
+                right++;
+                again.remove(l);
+                if (queue.lastIndexOf(l) > at) queue.remove(queue.lastIndexOf(l));
+                unrecorded = true;
+                next();
+            });
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sp.leftMargin = ui.dp(8);
+            row.addView(mine, sp);
+        }
+        c.addView(row, Page.full());
+    }
+
+    private boolean orderRight() {
+        List<String> chosen = new ArrayList<>();
+        for (int i : placed) chosen.add(tiles.get(i));
+        return SentenceDrills.inOrder(chosen, queue.get(at).text);
+    }
+
+    private TextView tile(String word, boolean placedTile) {
+        TextView t = ui.text(17, ui.text, Ui.MEDIUM);
+        t.setText(word);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(ui.dp(44));
+        t.setMinWidth(ui.dp(44));
+        t.setPadding(ui.dp(14), ui.dp(6), ui.dp(14), ui.dp(6));
+        t.setBackground(ui.ripple(ui.outline(placedTile ? ui.accentSoft : ui.surface, ui.line, 12), 12));
+        t.setClickable(true);
+        t.setFocusable(true);
+        return t;
+    }
+
+    // ------------------------------------------------------------------ listening
+
+    private SentenceDrills.Choice choice;
+    private int picked = -1;
+
+    private void renderListen(LinearLayout c) {
+        Stories.Line l = queue.get(at);
+        if (!answered || choice == null || choice.line != l) {
+            // the sentence first in the list, then the others for the wrong meanings
+            List<Stories.Line> list = new ArrayList<>();
+            list.add(l);
+            for (Stories.Line o : others) if (o != l) list.add(o);
+            choice = SentenceDrills.listening(list, 0, explain, seed + at);
+            picked = -1;
+        }
+        boolean voice = voiceAnswered && Speech.has(lang);
+        TextView task = ui.text(14, ui.sub, Ui.REGULAR);
+        task.setText(voice ? R.string.listen_task : voiceAnswered ? R.string.listen_no_voice : R.string.loading);
+        c.addView(task, Page.full(0, ui.dp(8)));
+        if (voice) {
+            LinearLayout row = new LinearLayout(this);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            View play = ui.actionPill(Icons.Kind.PLAY, getString(R.string.listen_again));
+            play.setOnClickListener(v -> say(false));
+            row.addView(play);
+            View slowly = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.slow));
+            slowly.setOnClickListener(v -> say(true));
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sp.leftMargin = ui.dp(8);
+            row.addView(slowly, sp);
+            c.addView(row, Page.full(0, ui.dp(14)));
+        } else if (voiceAnswered) {
+            // no voice for the language: the sentence is read instead of heard
+            TextView t = ui.text(19, ui.text, Ui.MEDIUM);
+            t.setText(l.text);
+            c.addView(t, Page.full(0, ui.dp(14)));
+        }
+        if (choice == null) return;
+        for (int i = 0; i < choice.options.size(); i++) {
+            TextView o = ui.text(16, ui.text, Ui.REGULAR);
+            o.setText(choice.options.get(i));
+            Ui.bidi(o);
+            o.setMinHeight(ui.dp(52));
+            o.setGravity(Gravity.CENTER_VERTICAL);
+            o.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
+            int idx = i;
+            if (!answered) {
+                o.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 14), 14));
+                o.setOnClickListener(v -> {
+                    answered = true;
+                    picked = idx;
+                    count(idx == choice.answer);
+                    render();
+                });
+            } else {
+                boolean isRight = i == choice.answer, isPicked = i == picked;
+                o.setBackground(isRight ? ui.outline(ui.accentSoft, ui.accent, 14)
+                        : isPicked ? ui.outline(ui.surface, ui.danger, 14) : ui.outline(ui.surface, ui.line, 14));
+                if (isPicked && !isRight) o.setTextColor(ui.danger);
+                o.setContentDescription(choice.options.get(i) + (isRight ? ". " + getString(R.string.right_answer)
+                        : isPicked ? ". " + getString(R.string.wrong) : ""));
+            }
+            c.addView(o, Page.full(0, ui.dp(8)));
+        }
+        if (!answered) return;
+        c.addView(answer(l), Page.full(ui.dp(6), ui.dp(12)));
+        TextView next = ui.pill(getString(R.string.next), true);
+        next.setOnClickListener(v -> next());
+        c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    // ------------------------------------------------------------------ both
+
+    /** The sentence (its words tap to their meaning) with a speaker. */
+    private View answer(Stories.Line l) {
+        LinearLayout box = new LinearLayout(this);
+        box.setGravity(Gravity.CENTER_VERTICAL);
+        box.setBackground(ui.round(ui.surface, 14));
+        box.setPadding(ui.dp(14), ui.dp(6), ui.dp(4), ui.dp(6));
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView t = ui.text(17, ui.text, Ui.MEDIUM);
+        t.setText(l.text);
+        t.setTextIsSelectable(true);
+        texts.addView(t);
+        TextView m = ui.text(14, ui.sub, Ui.REGULAR);
+        m.setText(l.meaning(explain));
+        Ui.bidi(m);
+        texts.addView(m, Page.full());
+        box.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        ImageButton speak = ui.speakButton(l.text, lang);
+        box.addView(speak, ui.speakParams());
+        return box;
+    }
+
+    /** An answer: counted for the progress page; a wrong one is asked again at the end of the round (once). */
+    private void count(boolean ok) {
+        record();
+        Stories.Line l = queue.get(at);
+        if (ok) {
+            if (!again.contains(l)) right++;
+        } else if (again.add(l)) {
+            queue.add(l);
+        }
+        unrecorded = ok;
+    }
+
+    private void next() {
+        record();
+        at++;
+        show();
+        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+    }
+
+    private void done(LinearLayout c) {
+        int first = queue.size() - again.size();
+        TextView t = ui.text(20, ui.text, Ui.MEDIUM);
+        t.setText(getString(R.string.score, right, first));
+        c.addView(t, Page.full(ui.dp(8), ui.dp(6)));
+        TextView n = ui.text(14, ui.sub, Ui.REGULAR);
+        n.setText(again.isEmpty() ? getString(R.string.drill_all_right) : getString(R.string.drill_repeated, again.size()));
+        c.addView(n, Page.full(0, ui.dp(16)));
+        LinearLayout row = new LinearLayout(this);
+        TextView more = ui.pill(getString(R.string.drill_more), true);
+        more.setOnClickListener(v -> {
+            seed++;
+            start();
+        });
+        row.addView(more);
+        TextView close = ui.pill(getString(R.string.done), false);
+        close.setOnClickListener(v -> finish());
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sp.leftMargin = ui.dp(8);
+        row.addView(close, sp);
+        c.addView(row, Page.full());
+    }
+}

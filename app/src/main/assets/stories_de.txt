@@ -1,0 +1,109 @@
+// Graded stories for learners of German. Columns: German	Persian	English.
+
+# Mein Tag | A1 | روز من | My day
+Ich heiße Sara.	اسم من سارا است.	My name is Sara.
+Ich wohne in Berlin.	من در برلین زندگی می‌کنم.	I live in Berlin.
+Am Morgen trinke ich Tee.	صبح چای می‌نوشم.	In the morning I drink tea.
+Dann fahre ich mit dem Bus zur Arbeit.	بعد با اتوبوس سر کار می‌روم.	Then I take the bus to work.
+Ich arbeite in einem Büro.	من در یک دفتر کار می‌کنم.	I work in an office.
+Um zwölf Uhr esse ich mit meinen Kollegen.	ساعت دوازده با همکارانم غذا می‌خورم.	At twelve o'clock I eat with my colleagues.
+Am Abend koche ich Reis mit Gemüse.	عصر برنج با سبزیجات می‌پزم.	In the evening I cook rice with vegetables.
+Danach lese ich ein Buch.	بعد از آن یک کتاب می‌خوانم.	After that I read a book.
+Um elf Uhr gehe ich ins Bett.	ساعت یازده به رختخواب می‌روم.	At eleven o'clock I go to bed.
+
+? Wo wohnt Sara?	In Berlin	In Hamburg	In Wien
+? Wie fährt Sara zur Arbeit?	Mit dem Bus	Mit dem Fahrrad	Mit dem Auto
+
+# Im Supermarkt | A1 | در سوپرمارکت | At the supermarket
+Heute ist Samstag.	امروز شنبه است.	Today is Saturday.
+Ali geht in den Supermarkt.	علی به سوپرمارکت می‌رود.	Ali goes to the supermarket.
+Er braucht Brot, Milch und Eier.	او نان، شیر و تخم‌مرغ لازم دارد.	He needs bread, milk and eggs.
+Die Äpfel sind heute billig.	سیب‌ها امروز ارزان هستند.	The apples are cheap today.
+Er kauft ein Kilo Äpfel.	او یک کیلو سیب می‌خرد.	He buys a kilo of apples.
+An der Kasse wartet er fünf Minuten.	دم صندوق پنج دقیقه منتظر می‌ماند.	He waits five minutes at the checkout.
+Alles kostet zwölf Euro.	همه‌چیز دوازده یورو می‌شود.	Everything costs twelve euros.
+Ali bezahlt mit Karte.	علی با کارت پرداخت می‌کند.	Ali pays by card.
+Dann geht er nach Hause.	بعد به خانه می‌رود.	Then he goes home.
+
+? Was ist heute billig?	Die Äpfel	Das Brot	Die Milch
+? Wie bezahlt Ali?	Mit Karte	Bar	Mit dem Handy
+
+# Meine Familie | A1 | خانواده‌ی من | My family
+Das ist meine Familie.	این خانواده‌ی من است.	This is my family.
+Mein Vater ist Lehrer.	پدرم معلم است.	My father is a teacher.
+Meine Mutter arbeitet im Krankenhaus.	مادرم در بیمارستان کار می‌کند.	My mother works at the hospital.
+Ich habe einen Bruder und eine Schwester.	من یک برادر و یک خواهر دارم.	I have a brother and a sister.
+Mein Bruder ist zehn Jahre alt.	برادرم ده سال دارد.	My brother is ten years old.
+Meine Schwester studiert Medizin.	خواهرم پزشکی می‌خواند.	My sister studies medicine.
+Wir haben auch eine Katze.	ما یک گربه هم داریم.	We also have a cat.
+Am Sonntag essen wir zusammen.	یکشنبه‌ها با هم غذا می‌خوریم.	On Sundays we eat together.
+
+? Was ist der Vater von Beruf?	Lehrer	Arzt	Koch
+? Wann isst die Familie zusammen?	Am Sonntag	Am Montag	Jeden Morgen
+
+# Eine neue Wohnung | A2 | یک خانه‌ی جدید | A new flat
+Maryam sucht seit drei Monaten eine Wohnung.	مریم سه ماه است دنبال خانه می‌گردد.	Maryam has been looking for a flat for three months.
+Ihre alte Wohnung ist zu klein und zu teuer.	خانه‌ی قدیمی‌اش خیلی کوچک و خیلی گران است.	Her old flat is too small and too expensive.
+Gestern hat sie eine Anzeige im Internet gefunden.	دیروز یک آگهی در اینترنت پیدا کرد.	Yesterday she found an ad on the internet.
+Die Wohnung hat zwei Zimmer, eine Küche und einen Balkon.	خانه دو اتاق، یک آشپزخانه و یک بالکن دارد.	The flat has two rooms, a kitchen and a balcony.
+Sie hat den Vermieter sofort angerufen.	او فوراً به صاحب‌خانه زنگ زد.	She called the landlord at once.
+Heute Nachmittag besichtigt sie die Wohnung.	امروز بعدازظهر خانه را می‌بیند.	This afternoon she is viewing the flat.
+Die Zimmer sind hell und die Miete ist nicht zu hoch.	اتاق‌ها روشن هستند و اجاره خیلی بالا نیست.	The rooms are bright and the rent is not too high.
+Der Vermieter möchte eine Kopie ihres Arbeitsvertrags sehen.	صاحب‌خانه می‌خواهد یک کپی از قرارداد کارش را ببیند.	The landlord wants to see a copy of her employment contract.
+Maryam hofft, dass sie die Wohnung bekommt.	مریم امیدوار است که خانه را بگیرد.	Maryam hopes that she gets the flat.
+
+? Warum sucht Maryam eine neue Wohnung?	Die alte ist zu klein und zu teuer	Sie hat einen neuen Job	Die alte ist zu laut
+? Was möchte der Vermieter sehen?	Ihren Arbeitsvertrag	Ihren Pass	Ihr Zeugnis
+
+# Beim Arzt | A2 | پیش دکتر | At the doctor's
+Seit gestern hat Reza Halsschmerzen und Fieber.	رضا از دیروز گلودرد و تب دارد.	Since yesterday Reza has had a sore throat and a fever.
+Am Morgen ruft er in der Praxis an.	صبح به مطب زنگ می‌زند.	In the morning he calls the practice.
+Er bekommt einen Termin um halb zehn.	برای ساعت نه و نیم وقت می‌گیرد.	He gets an appointment at half past nine.
+Im Wartezimmer sitzen schon viele Leute.	در اتاق انتظار از قبل آدم‌های زیادی نشسته‌اند.	Many people are already sitting in the waiting room.
+Die Ärztin untersucht ihn und schaut in seinen Hals.	خانم دکتر او را معاینه می‌کند و به گلویش نگاه می‌کند.	The doctor examines him and looks into his throat.
+Sie sagt, dass er eine Erkältung hat.	او می‌گوید که سرما خورده است.	She says that he has a cold.
+Er soll viel trinken und drei Tage zu Hause bleiben.	او باید زیاد مایعات بنوشد و سه روز در خانه بماند.	He should drink a lot and stay at home for three days.
+Für seinen Arbeitgeber bekommt er eine Krankmeldung.	برای کارفرمایش یک گواهی استعلاجی می‌گیرد.	He gets a sick note for his employer.
+In der Apotheke kauft er Tabletten gegen die Schmerzen.	در داروخانه قرص مسکن می‌خرد.	At the pharmacy he buys tablets for the pain.
+
+? Was hat Reza?	Eine Erkältung	Eine Grippe	Zahnschmerzen
+? Wie lange soll Reza zu Hause bleiben?	Drei Tage	Eine Woche	Einen Tag
+
+# Der erste Arbeitstag | A2 | اولین روز کاری | The first day at work
+Heute ist Leilas erster Arbeitstag in einer Bäckerei.	امروز اولین روز کاری لیلا در یک نانوایی است.	Today is Leila's first day at work in a bakery.
+Sie ist um fünf Uhr aufgestanden.	او ساعت پنج بیدار شده است.	She got up at five o'clock.
+Ihr Chef zeigt ihr die Küche und den Laden.	رئیسش آشپزخانه و مغازه را به او نشان می‌دهد.	Her boss shows her the kitchen and the shop.
+Zuerst backt sie mit einer Kollegin Brötchen.	اول با یک همکار نان‌های کوچک می‌پزد.	First she bakes rolls with a colleague.
+Später verkauft sie Kuchen an der Theke.	بعدتر پشت پیشخوان کیک می‌فروشد.	Later she sells cake at the counter.
+Viele Kunden sind freundlich und geduldig.	بسیاری از مشتری‌ها مهربان و صبور هستند.	Many customers are friendly and patient.
+Einmal versteht sie ein Wort nicht und fragt nach.	یک بار کلمه‌ای را نمی‌فهمد و دوباره می‌پرسد.	Once she does not understand a word and asks.
+Am Nachmittag ist sie müde, aber glücklich.	بعدازظهر خسته اما خوشحال است.	In the afternoon she is tired but happy.
+
+? Wo arbeitet Leila?	In einer Bäckerei	In einem Supermarkt	In einem Café
+? Was macht Leila, wenn sie ein Wort nicht versteht?	Sie fragt nach	Sie geht nach Hause	Sie sagt nichts
+
+# Ein Brief vom Amt | B1 | نامه‌ای از اداره | A letter from the office
+Als Hamid nach Hause kam, lag ein Brief vom Jobcenter im Briefkasten.	وقتی حمید به خانه آمد، نامه‌ای از جاب‌سنتر در صندوق پست بود.	When Hamid came home, there was a letter from the job centre in the letterbox.
+Der Brief war lang und voller schwieriger Wörter.	نامه طولانی و پر از کلمات سخت بود.	The letter was long and full of difficult words.
+Er verstand nur, dass er bis zum Monatsende Unterlagen einreichen musste.	او فقط فهمید که باید تا آخر ماه مدارکی را تحویل دهد.	He only understood that he had to hand in documents by the end of the month.
+Deshalb bat er seine Nachbarin um Hilfe.	برای همین از همسایه‌اش کمک خواست.	So he asked his neighbour for help.
+Sie erklärte ihm, dass das Amt seine Kontoauszüge sehen wollte.	او برایش توضیح داد که اداره می‌خواهد صورت‌حساب‌های بانکی‌اش را ببیند.	She explained that the office wanted to see his bank statements.
+Ohne diese Unterlagen könnte das Geld später kommen.	بدون این مدارک ممکن است پول دیرتر برسد.	Without these documents the money might come later.
+Am nächsten Tag druckte Hamid alles aus und schickte es ab.	روز بعد حمید همه‌چیز را چاپ کرد و فرستاد.	The next day Hamid printed everything out and sent it off.
+Seitdem liest er jeden Brief sofort und markiert die Fristen im Kalender.	از آن به بعد هر نامه را فوراً می‌خواند و مهلت‌ها را در تقویم علامت می‌زند.	Since then he reads every letter at once and marks the deadlines in his calendar.
+
+? Was musste Hamid einreichen?	Seine Kontoauszüge	Seinen Mietvertrag	Ein Foto
+? Was macht Hamid seitdem?	Er markiert die Fristen im Kalender	Er wirft die Briefe weg	Er ruft jeden Tag das Amt an
+
+# Der Sprachkurs | B1 | کلاس زبان | The language course
+Nach zwei Jahren in Deutschland wollte Nasrin endlich besser Deutsch sprechen.	نسرین پس از دو سال در آلمان می‌خواست بالاخره بهتر آلمانی صحبت کند.	After two years in Germany Nasrin finally wanted to speak better German.
+Sie meldete sich für einen Abendkurs an der Volkshochschule an.	او در یک کلاس شبانه در آموزشگاه بزرگسالان ثبت‌نام کرد.	She signed up for an evening course at the adult education centre.
+In ihrer Gruppe waren Menschen aus zwölf verschiedenen Ländern.	در گروهش آدم‌هایی از دوازده کشور مختلف بودند.	In her group there were people from twelve different countries.
+Am Anfang hatte sie Angst, im Unterricht Fehler zu machen.	اول می‌ترسید سر کلاس اشتباه کند.	At first she was afraid of making mistakes in class.
+Die Lehrerin sagte aber, dass Fehler zum Lernen gehören.	اما معلم گفت که اشتباه جزئی از یادگیری است.	But the teacher said that mistakes are part of learning.
+Jeden Abend schrieb Nasrin zehn neue Wörter in ihr Heft.	نسرین هر شب ده کلمه‌ی جدید در دفترش می‌نوشت.	Every evening Nasrin wrote ten new words in her notebook.
+Nach einem halben Jahr konnte sie ohne Hilfe mit ihrem Vermieter telefonieren.	بعد از شش ماه می‌توانست بدون کمک با صاحب‌خانه‌اش تلفنی صحبت کند.	After half a year she could talk to her landlord on the phone without help.
+Im Sommer möchte sie die B1-Prüfung machen.	تابستان می‌خواهد امتحان B1 را بدهد.	In the summer she wants to take the B1 exam.
+
+? Wo macht Nasrin den Kurs?	An der Volkshochschule	An der Universität	Online
+? Was hat die Lehrerin über Fehler gesagt?	Sie gehören zum Lernen	Man darf keine machen	Sie sind peinlich

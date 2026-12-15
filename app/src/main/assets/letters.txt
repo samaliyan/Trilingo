@@ -1,0 +1,105 @@
+// Official German letters. Columns: pattern, Persian, English; a kind adds what to do in Persian and in English.
+[sender]
+\bJobcenter\b	جاب‌سنتر: اداره‌ای که کمک‌هزینه‌ی شهروندی (Bürgergeld) و هزینه‌ی خانه را می‌پردازد و در کاریابی کمک می‌کند.	Job centre: pays citizen's income (Bürgergeld) and housing costs, and helps you find work.
+Agentur für Arbeit|Arbeitsagentur	اداره‌ی کار: بیمه‌ی بیکاری (Arbeitslosengeld I)، مشاوره‌ی شغلی و کاریابی.	Employment agency: unemployment benefit (Arbeitslosengeld I), career advice and job placement.
+Finanzamt	اداره‌ی مالیات: اظهارنامه‌ی مالیاتی، شماره‌ی مالیاتی و بازپرداخت یا مطالبه‌ی مالیات.	Tax office: tax returns, tax numbers, tax refunds or tax demands.
+Ausländerbehörde|Ausländeramt|Landesamt für Einwanderung|Einwanderungsbehörde	اداره‌ی اتباع خارجی: اجازه‌ی اقامت، تمدید ویزا و اقامت دائم.	Foreigners' office: residence permits, visa extensions and settlement permits.
+Bürgeramt|Bürgerbüro|Einwohnermeldeamt|Bürgerservice	دفتر خدمات شهروندی: ثبت آدرس، کارت شناسایی و گذرنامه.	Citizens' office: address registration, ID cards and passports.
+Familienkasse	صندوق خانواده: کمک‌هزینه‌ی فرزند (Kindergeld).	Family benefits office: child benefit (Kindergeld).
+Elterngeldstelle	اداره‌ی کمک‌هزینه‌ی والدین (Elterngeld).	Parental allowance office (Elterngeld).
+Krankenkasse|\bAOK\b|Techniker Krankenkasse|\bTK\b|\bBarmer\b|\bDAK\b|\bIKK\b|Betriebskrankenkasse	صندوق بیمه‌ی درمانی: بیمه‌ی سلامت، حق بیمه و کارت بیمه.	Health insurance fund: health cover, contributions and the insurance card.
+Beitragsservice|ARD ZDF Deutschlandradio|Rundfunkbeitrag	مرکز دریافت عوارض رادیو و تلویزیون: هر خانه ماهانه یک عوارض می‌پردازد.	Broadcasting fee service: every household pays a monthly fee.
+Deutsche Rentenversicherung|Rentenversicherung	بیمه‌ی بازنشستگی آلمان.	German pension insurance.
+Wohngeldstelle|Wohngeldbehörde	اداره‌ی کمک‌هزینه‌ی مسکن (Wohngeld).	Housing benefit office (Wohngeld).
+Sozialamt	اداره‌ی امور اجتماعی: کمک‌های اجتماعی برای کسانی که از جاب‌سنتر کمک نمی‌گیرند.	Social welfare office: support for people not covered by the job centre.
+Jugendamt	اداره‌ی امور کودکان و نوجوانان.	Youth welfare office.
+Standesamt	اداره‌ی ثبت احوال: ازدواج، تولد و فوت.	Registry office: marriages, births and deaths.
+Hausverwaltung|Vermieter|Wohnungsbaugesellschaft|Wohnungsgenossenschaft|Vonovia|Deutsche Wohnen|LEG Immobilien	صاحب‌خانه یا شرکت مدیریت ساختمان.	Landlord or property management.
+\b(Amts|Land|Sozial|Verwaltungs|Arbeits|Finanz|Familien)?gericht\b	دادگاه. نامه‌ی دادگاه را جدی بگیرید و مهلت‌هایش را از دست ندهید.	A court. Take court letters seriously and do not miss their deadlines.
+Staatsanwaltschaft|Polizei	پلیس یا دادستانی.	Police or public prosecutor.
+Inkasso	شرکت وصول مطالبات: از طرف یک شرکت دیگر بدهی را مطالبه می‌کند.	Debt collection agency: claims a debt on behalf of another company.
+Stadtwerke|Energieversorger|Stromanbieter|Vattenfall|\bE\.ON\b|\bEnBW\b	شرکت برق، گاز یا آب.	Electricity, gas or water supplier.
+BAMF|Bundesamt für Migration	اداره‌ی فدرال مهاجرت و پناهندگی: پناهندگی و کلاس‌های ادغام.	Federal Office for Migration and Refugees: asylum and integration courses.
+\b(Grund|Gesamt|Real|Haupt|Ober)?schule\b|\bGymnasium\b	مدرسه.	A school.
+Bußgeldstelle	اداره‌ی جریمه‌ها (مثلاً جریمه‌ی رانندگی).	Fines office (for example traffic fines).
+
+[kind]
+\bMahnung|Zahlungserinnerung	یادآوری پرداخت: پولی را که باید می‌پرداختید هنوز نپرداخته‌اید.	Payment reminder: you have not yet paid money that was due.	مبلغ و مهلت را بررسی کنید. اگر درست است، پرداخت کنید. اگر درست نیست، کتبی و پیش از پایان مهلت اعتراض کنید. بی‌توجهی می‌تواند هزینه‌ی اضافه یا شکایت در پی داشته باشد.	Check the amount and the deadline. If it is right, pay it. If not, object in writing before the deadline. Ignoring it can bring extra fees or court action.
+\bRechnung\b	صورت‌حساب: مبلغی که باید بپردازید.	An invoice: an amount you have to pay.	مبلغ، شماره‌ی حساب (IBAN) و موضوع پرداخت (Verwendungszweck) را دقیق وارد کنید و تا مهلت بپردازید.	Pay by the deadline, entering the amount, the IBAN and the payment reference exactly.
+Bewilligungsbescheid|bewilligt|wird bewilligt	حکم پذیرش: درخواست شما قبول شده است.	Approval: your application has been granted.	مبلغ‌ها و دوره‌ی زمانی را بررسی کنید. اگر اشتباهی هست، در مهلت اعتراض (معمولاً یک ماه) Widerspruch بدهید.	Check the amounts and the period. If something is wrong, appeal (Widerspruch) within the appeal period, usually one month.
+Ablehnungsbescheid|abgelehnt|wird abgelehnt|lehnen .{0,40}ab	حکم رد: درخواست شما قبول نشده است.	Refusal: your application has been turned down.	دلیل رد را بخوانید. اگر موافق نیستید، در مهلت ذکرشده (معمولاً یک ماه) کتبی Widerspruch بدهید. می‌توانید از مراکز مشاوره کمک بگیرید.	Read the reason. If you disagree, appeal in writing (Widerspruch) within the stated period, usually one month. Advice centres can help.
+\w+bescheid\b|\b(dies(er|en|em)|den|der|Ihr(em|en)?|unser(em|en)?|gegen\s+den)\s+Bescheid\b|\bBescheid\s+(vom|über)\b	حکم اداری: تصمیم رسمی یک اداره درباره‌ی شما.	An official decision about you.	تصمیم و مهلت اعتراض را (در بخش Rechtsbehelfsbelehrung) بخوانید.	Read the decision and the appeal period (in the Rechtsbehelfsbelehrung section).
+Einladung|laden Sie .{0,30}ein|Meldeaufforderung	دعوت‌نامه: باید در زمان مشخص به اداره بروید.	An invitation: you must come to the office at a set time.	در روز و ساعت ذکرشده حاضر شوید و مدارک خواسته‌شده را ببرید. اگر نمی‌توانید، پیش از آن زمان خبر دهید و دلیل بیاورید؛ نرفتن بدون دلیل ممکن است به کم شدن کمک‌هزینه منجر شود.	Go on the day and at the time given, with the documents asked for. If you cannot, tell them beforehand with a reason; missing it without one can cut your benefit.
+Anhörung	استماع: اداره قبل از تصمیم‌گیری نظر شما را می‌خواهد.	A hearing: the office wants your side before it decides.	تا مهلت ذکرشده کتبی توضیح دهید. این فرصت شماست تا از تصمیم بد جلوگیری کنید.	Explain in writing by the deadline. This is your chance to prevent a bad decision.
+Kündigung|kündigen .{0,40}(Mietverhältnis|Arbeitsverhältnis|Vertrag)|gekündigt	فسخ قرارداد: قرارداد (اجاره، کار یا اشتراک) فسخ شده است.	Notice of termination: a contract (rent, work or subscription) is being ended.	تاریخ پایان را بررسی کنید. در فسخ قرارداد کار، برای شکایت فقط سه هفته وقت دارید و باید فوراً به اداره‌ی کار خبر دهید. در فسخ اجاره، از مشاوره‌ی مستأجران (Mieterverein) کمک بگیرید.	Check the end date. Against a dismissal you have only three weeks to go to court, and you must tell the employment agency at once. For a tenancy, ask a tenants' association (Mieterverein).
+Aufforderung zur Mitwirkung|Mitwirkungspflicht|fehlende Unterlagen|reichen Sie .{0,60}ein|Bitte senden Sie uns	درخواست مدارک: اداره مدارکی از شما می‌خواهد.	A request for documents: the office needs papers from you.	مدارک خواسته‌شده را تا مهلت بفرستید یا ببرید و از هر چیز کپی نگه دارید. اگر دیر شود، ممکن است پرداخت متوقف شود.	Send or bring the documents by the deadline and keep copies. If they are late, payments can be stopped.
+Rückforderung|Erstattung .{0,40}(verlangen|fordern)|zu viel gezahlt|überzahlt	مطالبه‌ی بازپرداخت: اداره می‌گوید پول بیشتری به شما داده و آن را پس می‌خواهد.	A claim for repayment: the office says it paid you too much and wants it back.	محاسبه را بررسی کنید. اگر موافق نیستید، Widerspruch بدهید. اگر موافقید اما نمی‌توانید یکجا بپردازید، درخواست پرداخت قسطی (Ratenzahlung) کنید.	Check the calculation. If you disagree, appeal. If you agree but cannot pay at once, ask to pay in instalments (Ratenzahlung).
+Steuerbescheid|Einkommensteuerbescheid	برگه‌ی تشخیص مالیات: نتیجه‌ی اظهارنامه‌ی مالیاتی شما.	Tax assessment: the result of your tax return.	مبلغ بازپرداخت یا بدهی را ببینید. اعتراض (Einspruch) ظرف یک ماه ممکن است.	See the refund or the amount owed. You can object (Einspruch) within one month.
+Nebenkostenabrechnung|Betriebskostenabrechnung	صورت‌حساب هزینه‌های جانبی سالانه‌ی خانه.	The yearly statement of utility costs for the flat.	مبلغ اضافه یا برگشتی را بررسی کنید. حق دارید رسیدها را ببینید؛ ایرادها را حداکثر تا دوازده ماه بعد از دریافت اعلام کنید.	Check the extra payment or refund. You may see the receipts; raise objections within twelve months of receiving it.
+Mieterhöhung	افزایش اجاره.	A rent increase.	فوراً قبول نکنید. معمولاً تا پایان ماه دوم بعد از دریافت برای پاسخ وقت دارید. از مشاوره‌ی مستأجران کمک بگیرید.	Do not agree at once. You usually have until the end of the second month after receiving it to answer. A tenants' association can help.
+Bußgeldbescheid|Verwarnungsgeld	حکم جریمه (مثلاً تخلف رانندگی).	A fine (for example for a traffic offence).	اگر قبول دارید، تا مهلت بپردازید. اعتراض (Einspruch) ظرف دو هفته ممکن است.	If you accept it, pay by the deadline. You can object (Einspruch) within two weeks.
+Vorladung	احضاریه: باید به دادگاه یا پلیس بروید.	A summons: you must go to a court or the police.	این نامه مهم است. حتماً حاضر شوید یا با یک وکیل مشورت کنید.	This letter is important. Go, or talk to a lawyer.
+Zahlungsaufforderung|Vollstreckung|Pfändung|Gerichtsvollzieher	مطالبه یا اجرای اجباری بدهی.	A demand for payment or enforcement of a debt.	این جدی است. فوراً با فرستنده تماس بگیرید یا از مشاوره‌ی بدهی (Schuldnerberatung) رایگان کمک بگیرید.	This is serious. Contact the sender at once or get free help from a debt advice service (Schuldnerberatung).
+\bTermin\b	وقت ملاقات.	An appointment.	تاریخ و ساعت را در تقویم ثبت کنید.	Put the date and time in your calendar.
+
+[term]
+Widerspruch\w*	اعتراض رسمی به تصمیم اداره. باید کتبی و در مهلت (معمولاً یک ماه) باشد.	A formal appeal against an office's decision; in writing and within the deadline, usually one month.
+Einspruch\w*	اعتراض رسمی (مثلاً به برگه‌ی مالیات یا جریمه).	A formal objection (for example to a tax assessment or a fine).
+Rechtsbehelfsbelehrung	بخشی از نامه که می‌گوید چطور و تا کی می‌توانید اعتراض کنید.	The part of the letter that says how and by when you can appeal.
+Frist\w*	مهلت؛ تاریخی که تا آن باید کاری انجام دهید.	Deadline; the date by which you must act.
+fristgerecht	در مهلت مقرر.	In time, within the deadline.
+unverzüglich	فوراً، بدون تأخیر.	Without delay.
+spätestens	حداکثر تا.	At the latest.
+binnen	ظرف (مدت).	Within (a period).
+Antrag\w*	درخواست رسمی.	An application.
+Unterlagen	مدارک.	Documents.
+Nachweis\w*	مدرک اثبات (مثلاً فیش حقوقی یا قرارداد).	Proof (for example a payslip or a contract).
+Kontoauszüge?	صورت‌حساب بانکی.	Bank statement(s).
+Bescheinigung	گواهی.	A certificate.
+Aktenzeichen	شماره‌ی پرونده؛ در هر نامه و تماس آن را بنویسید.	File number; write it on every letter and use it on every call.
+Kundennummer	شماره‌ی مشتری.	Customer number.
+Bedarfsgemeinschaft	خانوار مشمول کمک (افرادی که با هم زندگی می‌کنند و با هم حساب می‌شوند).	The household counted together for benefits.
+Leistungen	کمک‌هزینه‌ها و پرداخت‌ها.	Benefits, payments.
+Regelbedarf	مبلغ پایه‌ی ماهانه برای مخارج زندگی.	The basic monthly amount for living costs.
+Kosten der Unterkunft|KdU	هزینه‌ی مسکن (اجاره و گرمایش) که اداره می‌پردازد.	Housing costs (rent and heating) paid by the office.
+Mitwirkungspflicht	وظیفه‌ی همکاری: باید اطلاعات و مدارک لازم را بدهید.	Duty to cooperate: you must give the information and papers needed.
+Sanktion|Leistungsminderung|Minderung	کم شدن کمک‌هزینه به عنوان جریمه.	A cut in benefits as a penalty.
+Weiterbewilligungsantrag|Weiterbewilligung	درخواست ادامه‌ی کمک‌هزینه برای دوره‌ی بعد.	Application to continue benefits for the next period.
+Bewilligungszeitraum	دوره‌ای که کمک‌هزینه برای آن تأیید شده است.	The period for which benefits are granted.
+Aufenthaltstitel|Aufenthaltserlaubnis	اجازه‌ی اقامت.	Residence permit.
+Niederlassungserlaubnis	اقامت دائم.	Settlement permit (permanent residence).
+Fiktionsbescheinigung	گواهی موقت که تا تصمیم درباره‌ی اقامت، اقامت شما را معتبر نشان می‌دهد.	A temporary certificate that keeps your stay legal until your permit is decided.
+Duldung	تعلیق موقت اخراج؛ اجازه‌ی اقامت نیست.	A temporary suspension of deportation; not a residence permit.
+Meldebescheinigung	گواهی ثبت آدرس.	Certificate of registration (of your address).
+Wohnungsgeberbestätigung	تأییدیه‌ی صاحب‌خانه برای ثبت آدرس.	The landlord's confirmation for registering your address.
+Steuer-?ID|Steueridentifikationsnummer|Identifikationsnummer	شناسه‌ی مالیاتی شخصی (یازده رقمی).	Personal tax ID (eleven digits).
+Steuernummer	شماره‌ی مالیاتی (برای اظهارنامه).	Tax number (for tax returns).
+Säumniszuschlag|Mahngebühr\w*|Verzugszinsen	جریمه‌ی دیرکرد یا هزینه‌ی یادآوری.	A late fee or reminder charge.
+Ratenzahlung	پرداخت قسطی.	Payment in instalments.
+Lastschrift\w*|SEPA-Lastschriftmandat	برداشت مستقیم از حساب بانکی شما با اجازه‌ی شما.	Direct debit from your bank account, with your permission.
+Überweisung	حواله‌ی بانکی.	Bank transfer.
+Verwendungszweck	موضوع پرداخت؛ هنگام پرداخت دقیقاً همین را بنویسید.	Payment reference; write exactly this when you pay.
+\bfällig\b	سررسید شده؛ باید پرداخت شود.	Due, to be paid.
+Betrag	مبلغ.	Amount.
+Gesamtbetrag	مبلغ کل.	Total amount.
+Kaution	ودیعه‌ی اجاره.	Rent deposit.
+Kaltmiete	اجاره‌ی بدون هزینه‌های جانبی.	Rent without utilities.
+Warmmiete	اجاره همراه با هزینه‌های جانبی و گرمایش.	Rent including utilities and heating.
+Nebenkosten|Betriebskosten	هزینه‌های جانبی (آب، زباله، نظافت ساختمان…).	Utility costs (water, rubbish, cleaning …).
+Nachzahlung	پرداخت اضافه (بدهی پس از محاسبه).	Extra payment owed after a statement.
+Guthaben	مبلغ برگشتی به نفع شما.	A credit in your favour.
+Unterschrift|unterschreiben|unterschrieben	امضا.	Signature.
+beigefügt|anbei|\bAnlagen?\b	پیوست؛ همراه نامه آمده است.	Enclosed, attached.
+Vollmacht	وکالت‌نامه؛ اجازه به کسی دیگر برای کار از طرف شما.	Power of attorney; permission for someone to act for you.
+Eingliederungsvereinbarung|Kooperationsplan	برنامه‌ی همکاری با جاب‌سنتر (وظایف شما و اداره).	The cooperation plan with the job centre (your duties and theirs).
+Arbeitsunfähigkeitsbescheinigung|Krankmeldung|AU-Bescheinigung	گواهی استعلاجی.	Sick note.
+Kindergeld	کمک‌هزینه‌ی فرزند.	Child benefit.
+Elterngeld	کمک‌هزینه‌ی والدین پس از تولد فرزند.	Parental allowance after a child's birth.
+Wohngeld	کمک‌هزینه‌ی مسکن.	Housing benefit.
+Bürgergeld	کمک‌هزینه‌ی شهروندی (کمک پایه برای افراد بدون درآمد کافی).	Citizen's income (basic support for people without enough income).
+Arbeitslosengeld	بیمه‌ی بیکاری.	Unemployment benefit.
+Integrationskurs	کلاس ادغام (زبان و آشنایی با آلمان).	Integration course (language and orientation).
+Rundfunkbeitrag	عوارض رادیو و تلویزیون (برای هر خانه).	Broadcasting fee (per household).
+Zustellung|zugestellt	تحویل رسمی نامه؛ مهلت‌ها اغلب از این روز حساب می‌شوند.	Official delivery; deadlines often count from this day.
+Rechtsanwalt|Rechtsanwältin|Anwalt	وکیل.	Lawyer.
+Beratungsstelle|Migrationsberatung	مرکز مشاوره (اغلب رایگان).	Advice centre (often free of charge).

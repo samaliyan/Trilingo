@@ -1,0 +1,274 @@
+package io.github.samaliyan.trilingo;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Graded stories, the sentence drills, situation phrases, the official-letter explainer, the plural drill and
+ * the weekly goal, with the app's own data files. No network.
+ */
+public class FeatureTest {
+    static int checks, failures;
+
+    static void eq(Object exp, Object got, String what) {
+        checks++;
+        if (exp == null ? got != null : !exp.equals(got)) {
+            failures++;
+            System.out.println("FAIL " + what + ": expected <" + exp + "> got <" + got + ">");
+        }
+    }
+
+    static void ok(boolean c, String what) {
+        eq(true, c, what);
+    }
+
+    static final String A = "app/src/main/assets/";
+
+    public static void main(String[] args) throws IOException {
+        stories();
+        drills();
+        phrases();
+        letters();
+        plurals();
+        week();
+        System.out.println(checks + " checks, " + failures + " failures");
+        if (failures > 0) System.exit(1);
+    }
+
+    static void stories() throws IOException {
+        for (String f : new String[]{"stories_de.txt", "stories_en.txt"}) {
+            List<Stories.Story> all = Stories.read(new FileInputStream(A + f));
+            ok(all.size() >= 8, f + " has stories");
+            Set<String> keys = new HashSet<>();
+            for (Stories.Story s : all) {
+                ok(keys.add(s.key()), f + " unique " + s.key());
+                ok(s.lines.size() >= 6, f + " " + s.title + " long enough");
+                ok(s.questions.size() >= 2, f + " " + s.title + " has questions");
+                ok(!s.titleFa.equals(s.title) && !s.titleOther.isEmpty(), f + " " + s.title + " titles");
+                for (Stories.Line l : s.lines) {
+                    ok(!l.fa.isEmpty() && !l.other.isEmpty(), f + " translations: " + l.text);
+                    ok(l.fa.matches(".*[\\u0600-\\u06FF].*"), f + " Persian is Persian: " + l.fa);
+                    ok(!l.text.matches(".*[\\u0600-\\u06FF].*"), f + " text has no Persian: " + l.text);
+                }
+                for (Stories.Question q : s.questions)
+                    ok(q.answers.size() >= 3 && new HashSet<>(q.answers).size() == q.answers.size(), f + " answers " + q.question);
+            }
+            ok(Stories.upTo(all, "A1").stream().allMatch(s -> s.level.equals("A1")), f + " upTo A1");
+            List<Stories.Story> b1 = Stories.upTo(all, "B1");
+            eq(all.size(), b1.size(), f + " upTo B1 all");
+            ok(b1.get(0).level.equals("A1") && b1.get(b1.size() - 1).level.equals("B1"), f + " easiest first");
+            ok(Stories.sentences(all, "A2", 4, 9).size() >= 30, f + " drill sentences");
+        }
+        List<Stories.Story> p = Stories.parse(Arrays.asList("// c", "# T | b2 | ت | X", "Hallo Welt.\tسلام\tHello",
+                "kaputt", "? Wer?\tA\tB", "? Leer?\tA", "# Leer | A1 | ل | E"));
+        eq(1, p.size(), "story without lines left out");
+        eq("B2", p.get(0).level, "level read");
+        eq(1, p.get(0).lines.size(), "damaged line left out");
+        eq(1, p.get(0).questions.size(), "question with one answer left out");
+        eq(Arrays.asList("Er", "geht's", "E-Mail", "3"), Stories.words("Er geht's, E-Mail: 3!"), "words");
+        eq("Hello", p.get(0).lines.get(0).meaning(Lang.EN), "meaning en");
+        eq("سلام", p.get(0).lines.get(0).meaning(Lang.FA), "meaning fa");
+        eq("A1", Stories.parse(Arrays.asList("# T | Z9", "a\tب")).get(0).level, "bad level is A1");
+    }
+
+    static void drills() {
+        String s = "Am Abend koche ich Reis mit Gemüse.";
+        for (long seed = 0; seed < 200; seed++) {
+            List<String> sh = SentenceDrills.shuffled(s, seed);
+            ok(!sh.equals(SentenceDrills.pieces(s)), "shuffled differs " + seed);
+            List<String> a = new ArrayList<>(sh), b = new ArrayList<>(SentenceDrills.pieces(s));
+            a.sort(null);
+            b.sort(null);
+            eq(b, a, "same words " + seed);
+        }
+        eq(SentenceDrills.shuffled(s, 5), SentenceDrills.shuffled(s, 5), "same seed same order");
+        eq(Arrays.asList("Ja"), SentenceDrills.shuffled("Ja!", 1), "one word");
+        ok(SentenceDrills.inOrder(Arrays.asList("am", "Abend", "koche", "ich", "Reis", "mit", "Gemüse"), s), "in order, small first letter");
+        ok(!SentenceDrills.inOrder(Arrays.asList("Am", "Abend", "ich", "koche", "Reis", "mit", "Gemüse"), s), "wrong order");
+        ok(!SentenceDrills.inOrder(Arrays.asList("Am", "Abend"), s), "not all words");
+        List<Stories.Line> pool = new ArrayList<>();
+        for (int i = 0; i < 10; i++) pool.add(new Stories.Line("Satz " + i, "جمله " + "ی".repeat(i), "sentence " + "x".repeat(i)));
+        pool.add(new Stories.Line("Gleich", "جمله ", "same as 0"));
+        for (long seed = 0; seed < 50; seed++) {
+            SentenceDrills.Choice c = SentenceDrills.listening(pool, 0, Lang.FA, seed);
+            eq(4, c.options.size(), "4 options");
+            eq("جمله ", c.options.get(c.answer), "right answer at its place");
+            eq(4, new HashSet<>(c.options).size(), "no same meaning twice");
+        }
+        SentenceDrills.Choice c = SentenceDrills.listening(pool, 5, Lang.EN, 1);
+        for (String o : c.options) ok(Math.abs(o.length() - "sentence xxxxx".length()) <= 2, "close in length: " + o);
+        eq(null, SentenceDrills.listening(pool.subList(0, 3), 0, Lang.FA, 1), "pool too small");
+        eq(null, SentenceDrills.listening(pool, 99, Lang.FA, 1), "index out of the pool");
+        List<Integer> r = SentenceDrills.round(20, 8, 3);
+        eq(8, r.size(), "round size");
+        eq(8, new HashSet<>(r).size(), "round no repeats");
+        eq(5, SentenceDrills.round(5, 8, 3).size(), "round of a small pool");
+    }
+
+    static void phrases() throws IOException {
+        List<Phrases.Situation> all = Phrases.read(new FileInputStream(A + "phrases.txt"));
+        ok(all.size() >= 10, "situations");
+        Set<String> names = new HashSet<>();
+        for (Phrases.Situation s : all) {
+            ok(names.add(s.name), "unique " + s.name);
+            ok(s.phrases.size() >= 7, s.name + " phrases");
+            ok(s.nameFa.matches(".*[\\u0600-\\u06FF].*"), s.name + " Persian name");
+            for (Phrases.Phrase p : s.phrases) {
+                ok(p.fa.matches(".*[\\u0600-\\u06FF].*") && !p.de.matches(".*[\\u0600-\\u06FF].*")
+                        && !p.en.matches(".*[\\u0600-\\u06FF].*"), "languages in their columns: " + p.de);
+                ok(p.de.matches(".*[.?!]$") && p.en.matches(".*[.?!]$"), "sentence ends: " + p.de + " / " + p.en);
+            }
+        }
+        Phrases.Phrase p = all.get(0).phrases.get(0);
+        eq(p.de, p.asLine(Lang.DE).text, "as German line");
+        eq(p.en, p.asLine(Lang.DE).other, "German line's other is English");
+        eq(p.de, p.asLine(Lang.EN).other, "English line's other is German");
+        int n = 0;
+        for (Phrases.Situation s : all) n += s.phrases.size();
+        eq(n, Phrases.lines(all, Lang.EN).size(), "all lines");
+    }
+
+    static void letters() throws IOException {
+        Letters l = Letters.read(new FileInputStream(A + "letters.txt"));
+        ok(l.senders.size() >= 20 && l.kinds.size() >= 15 && l.terms.size() >= 50, "letter lists: " + l.senders.size() + "/"
+                + l.kinds.size() + "/" + l.terms.size());
+        for (Letters.Entry e : l.kinds) ok(!e.doFa.isEmpty() && !e.doEn.isEmpty(), "what to do: " + e.label);
+        for (List<Letters.Entry> list : Arrays.asList(l.senders, l.kinds, l.terms))
+            for (Letters.Entry e : list) ok(!e.fa.isEmpty() && !e.en.isEmpty() && e.fa.matches(".*[\\u0600-\\u06FF].*"), "explained: " + e.label);
+        String job = "Jobcenter Berlin Mitte\nBerlin, 03.02.2027\nAktenzeichen: 123D45678\n\nEinladung\n\n"
+                + "Sehr geehrte Frau Ahmadi,\nbitte kommen Sie am 15.03.2027 um 9:30 Uhr in das Jobcenter, Zimmer 204.\n"
+                + "Bitte reichen Sie bis zum 10.03.2027 Ihre Kontoauszüge der letzten drei Monate ein. "
+                + "Kommen Sie ohne wichtigen Grund nicht, kann Ihr Bürgergeld gemindert werden (Leistungsminderung).\n"
+                + "Geben Sie uns bitte Bescheid, wenn Sie den Termin nicht wahrnehmen können.";
+        Letters.Report r = l.analyze(job);
+        ok(r.senders.size() == 1 && r.senders.get(0).label.contains("Jobcenter"), "sender Jobcenter");
+        ok(r.kinds.stream().anyMatch(e -> e.label.startsWith("Einladung")), "kind invitation");
+        eq(Arrays.asList("Jobcenter"), r.senderNames, "sender as written");
+        eq(Arrays.asList("Amtsgericht"), l.analyze("Amtsgericht Köln, Beschluss").senderNames, "court as written");
+        ok(r.kinds.stream().noneMatch(e -> e.label.contains("bescheid")), "'Bescheid geben' is no decision");
+        ok(r.senders.stream().noneMatch(e -> e.label.contains("gericht")), "no court");
+        eq(3, r.dates.size(), "dates");
+        eq("03.02.2027", r.dates.get(0).date, "letter date");
+        eq(Letters.Date.OTHER, r.dates.get(0).kind, "letter date is other");
+        eq(Letters.Date.APPOINTMENT, r.dates.get(1).kind, "appointment");
+        eq("9:30", r.dates.get(1).time, "appointment time");
+        eq(Letters.Date.DEADLINE, r.dates.get(2).kind, "deadline");
+        ok(r.hasDeadline(), "has deadline");
+        eq(Arrays.asList("Aktenzeichen: 123D45678"), r.references, "reference");
+        ok(r.terms.containsKey("Kontoauszüge") && r.terms.containsKey("Bürgergeld"), "terms " + r.terms.keySet());
+        String bill = "Stadtwerke München\nMahnung\nRechnungsnummer: 2027-55-118\nDer Betrag von 84,50 € war am 01.12.2026 fällig. "
+                + "Bitte überweisen Sie 89,50 EUR bis spätestens 20. Januar 2027 auf das Konto IBAN DE89 3704 0044 0532 0130 00. "
+                + "Gegen diesen Bescheid können Sie innerhalb eines Monats nach Zugang Widerspruch einlegen.";
+        r = l.analyze(bill);
+        eq(Arrays.asList("84,50 €", "89,50 €"), r.amounts, "amounts");
+        eq(Arrays.asList("DE89370400440532013000"), r.ibans, "iban");
+        eq("20. Januar 2027", r.dates.get(1).date, "month name date");
+        eq(Letters.Date.DEADLINE, r.dates.get(1).kind, "deadline with month name");
+        eq(Letters.Date.OTHER, r.dates.get(0).kind, "a date that 'was due' is past, no deadline");
+        eq(Letters.Date.DEADLINE, l.analyze("Der Betrag ist fällig am 01.12.2026.").dates.get(0).kind, "fällig am is a deadline");
+        eq(1, r.periods.size(), "period");
+        ok(r.periods.get(0).startsWith("innerhalb eines Monats"), "period text " + r.periods);
+        ok(r.kinds.stream().anyMatch(e -> e.label.contains("Mahnung")), "reminder");
+        ok(r.kinds.stream().anyMatch(e -> e.label.contains("bescheid")), "'diesen Bescheid' is a decision");
+        ok(r.kinds.stream().noneMatch(e -> e.label.equals("\\bRechnung\\b")), "Rechnungsnummer is no invoice");
+        ok(l.looksOfficial(job) && l.looksOfficial(bill), "official");
+        ok(!l.looksOfficial("Hallo Tom, wie geht es dir? Wir sehen uns am Samstag im Park, ich bringe Kuchen mit. Bis bald, deine Anna!"),
+                "a friend's note is not official");
+        ok(!l.looksOfficial(null) && l.analyze(null).isEmpty(), "null");
+        ok(l.analyze("Der Brief ist an Sie gerichtet.").senders.isEmpty(), "'gerichtet' is no court");
+        eq(0, l.analyze("am 31.02.2027 und 40.13.2027").dates.size(), "impossible days left out");
+        eq(1, l.analyze("am 29.02.2028").dates.size(), "leap day");
+        eq(Letters.Date.OTHER, l.analyze("Bitte zahlen Sie bis morgen. Am 05.05.2027 ist Feiertag.").dates.get(0).kind,
+                "'bis' of the sentence before does not count");
+        eq("[2027, 3, 5]", Arrays.toString(Letters.ymd("05.03.2027")), "ymd digits");
+        eq("[2027, 1, 20]", Arrays.toString(Letters.ymd("20. Januar 2027")), "ymd January");
+        eq("[2027, 1, 20]", Arrays.toString(Letters.ymd("20. Jänner 2027")), "ymd Jänner");
+        eq("[2027, 3, 2]", Arrays.toString(Letters.ymd("2. März 2027")), "ymd März");
+        eq("[2027, 3, 2]", Arrays.toString(Letters.ymd("2. Maerz 2027")), "ymd Maerz");
+        eq("[2027, 12, 31]", Arrays.toString(Letters.ymd("31. Dezember 2027")), "ymd December");
+        eq("[2027, 4, 1]", Arrays.toString(Letters.ymd("1. april 2027")), "ymd small letter");
+        eq(null, Letters.ymd("31. Februar 2027"), "no 31 February");
+        eq(null, Letters.ymd("morgen"), "no date");
+        for (Letters.Date d : l.analyze(bill).dates) ok(Letters.ymd(d.date) != null, "found dates parse: " + d.date);
+        Letters bad = Letters.parse(Arrays.asList("[term]", "((\tx\ty", "ok\tخوب\tgood"));
+        eq(1, bad.terms.size(), "bad pattern left out");
+    }
+
+    static void plurals() throws IOException {
+        Nouns nouns = Nouns.read(new FileInputStream(A + "de_nouns.txt"));
+        Words used = Words.read(Lang.DE, new FileInputStream(A + "words_de.txt"));
+        List<PluralDrill.Item> items = PluralDrill.items(Arrays.asList("das Haus", "Haus", "Leute", "Milch", "die Frau", "schnell",
+                "der Tisch", "Kind", "Auto", "Lehrer", "Vater", "Lehrerin", "Museum"), nouns, used, 100);
+        List<String> got = new ArrayList<>();
+        for (PluralDrill.Item i : items) got.add(i.article + " " + i.noun + " → " + i.plural);
+        ok(got.contains("das Haus → Häuser") && got.contains("die Frau → Frauen") && got.contains("der Tisch → Tische"), "items " + got);
+        ok(got.stream().noneMatch(x -> x.contains("Leute") || x.contains("Milch") || x.contains("schnell")), "no plural-only, uncountable, adjective");
+        eq(1L, got.stream().filter(x -> x.contains(" Haus ")).count(), "each noun once");
+        eq(0, PluralDrill.items(Arrays.asList("Milch"), nouns, null, 9).size() - 1, "without the list, the dictionary plural Milche comes");
+        eq(2, PluralDrill.items(Arrays.asList("Haus", "Frau", "Tisch"), nouns, used, 2).size(), "max");
+        PluralDrill.Item haus = new PluralDrill.Item("Haus", "das", "Häuser");
+        eq(PluralDrill.RIGHT, PluralDrill.check("Häuser", haus), "right");
+        eq(PluralDrill.RIGHT, PluralDrill.check(" die Häuser ", haus), "with die");
+        eq(PluralDrill.ALMOST, PluralDrill.check("häuser", haus), "small letter");
+        eq(PluralDrill.ALMOST, PluralDrill.check("Hauser", haus), "no umlaut");
+        eq(PluralDrill.ALMOST, PluralDrill.check("Haeuser", haus), "ae");
+        eq(PluralDrill.WRONG, PluralDrill.check("Hause", haus), "wrong");
+        eq(PluralDrill.WRONG, PluralDrill.check("", haus), "empty");
+        eq(PluralDrill.WRONG, PluralDrill.check(null, haus), "null");
+        String[][] endings = {{"Haus", "Häuser", "" + PluralDrill.ER, "true"}, {"Kind", "Kinder", "" + PluralDrill.ER, "false"},
+                {"Tag", "Tage", "" + PluralDrill.E, "false"}, {"Stuhl", "Stühle", "" + PluralDrill.E, "true"},
+                {"Frau", "Frauen", "" + PluralDrill.EN, "false"}, {"Lampe", "Lampen", "" + PluralDrill.EN, "false"},
+                {"Lehrerin", "Lehrerinnen", "" + PluralDrill.EN, "false"}, {"Auto", "Autos", "" + PluralDrill.S, "false"},
+                {"Lehrer", "Lehrer", "" + PluralDrill.NONE, "false"}, {"Vater", "Väter", "" + PluralDrill.NONE, "true"},
+                {"Museum", "Museen", "" + PluralDrill.OTHER, "false"}};
+        for (String[] e : endings) {
+            PluralDrill.Item i = new PluralDrill.Item(e[0], "der", e[1]);
+            eq(Integer.parseInt(e[2]), PluralDrill.ending(i), "ending " + e[0]);
+            eq(Boolean.parseBoolean(e[3]), PluralDrill.umlaut(i), "umlaut " + e[0]);
+            ok(PluralDrill.rule(i, Lang.FA).matches(".*[\\u0600-\\u06FF].*") && !PluralDrill.rule(i, Lang.EN).isEmpty(), "rule " + e[0]);
+        }
+        ok(PluralDrill.rule(new PluralDrill.Item("Lehrerin", "die", "Lehrerinnen"), Lang.EN).startsWith("+nen"), "+nen");
+        ok(PluralDrill.rule(new PluralDrill.Item("Frau", "die", "Frauen"), Lang.EN).startsWith("+en"), "+en");
+        ok(PluralDrill.rule(new PluralDrill.Item("Lampe", "die", "Lampen"), Lang.EN).startsWith("+n"), "+n");
+        ok(PluralDrill.rule(new PluralDrill.Item("Haus", "das", "Häuser"), Lang.EN).startsWith("+er and an umlaut"), "+er umlaut");
+    }
+
+    static void week() {
+        // 2027-01-04 is a Monday: day 20 822
+        eq(20_822L, WeekGoal.monday(20_822), "Monday");
+        eq(20_822L, WeekGoal.monday(20_828), "Sunday");
+        eq(20_829L, WeekGoal.monday(20_829), "next Monday");
+        eq(4L, WeekGoal.monday(4), "1970-01-05 is a Monday");
+        eq(-3L, WeekGoal.monday(0), "1970-01-01 (a Thursday) is in the week of 1969-12-29");
+        Progress p = new Progress();
+        long mon = 20_822L * Progress.DAY + 12 * 3_600_000L - java.util.TimeZone.getDefault().getOffset(20_822L * Progress.DAY);
+        p.add(mon, Progress.SAVED, 6);
+        p.add(mon, Progress.REVIEWS, 10);
+        p.add(mon, Progress.REVIEWS_RIGHT, 8);
+        p.add(mon + 2 * Progress.DAY, Progress.SAVED, 5);
+        p.add(mon + 2 * Progress.DAY, Progress.PRACTICE, 10);
+        p.add(mon + 2 * Progress.DAY, Progress.PRACTICE_RIGHT, 9);
+        p.add(mon + 3 * Progress.DAY, Progress.SPOKEN, 1);
+        p.add(mon - Progress.DAY, Progress.SAVED, 100); // Sunday of the week before
+        WeekGoal.Report r = WeekGoal.report(p, mon + 6 * Progress.DAY, 0, 10);
+        eq(11, r.saved, "saved this week");
+        eq(20, r.answers, "answers");
+        eq(85, r.accuracy(), "accuracy");
+        eq(3, r.days, "days");
+        ok(r.reached(), "goal reached");
+        eq(100, r.percent(), "percent capped");
+        WeekGoal.Report last = WeekGoal.report(p, mon + 6 * Progress.DAY, 1, 10);
+        eq(100, last.saved, "last week");
+        WeekGoal.Report part = WeekGoal.report(p, mon + 1 * Progress.DAY, 0, 20);
+        eq(6, part.saved, "Monday to today");
+        eq(30, part.percent(), "percent");
+        ok(!part.reached(), "not reached");
+        WeekGoal.Report none = WeekGoal.report(new Progress(), mon, 0, 0);
+        ok(none.isEmpty() && none.accuracy() == -1 && !none.reached() && none.percent() == 100, "empty, no goal");
+    }
+}
