@@ -293,6 +293,44 @@ public class FeatureTest {
                 "Wir laden Sie zu einem Bewerbungstraining vom 01.04.2027 bis 05.04.2027 ein.", "Termin: Mo., 10.03.2027 bis Mi., 12.03.2027"})
             eq(Letters.Date.APPOINTMENT, l.analyze(multi).dates.get(1).kind, "an appointment over days: " + multi);
         eq(Letters.Date.DEADLINE, l.analyze("Frist: 1. März bis 15. März 2027").dates.get(0).kind, "a deadline given as a period");
+        String[][] times = {{"Ihr Termin am 10.03.2027 ab 9 Uhr im Jobcenter.", "9:00"},
+                {"Wir laden Sie am 10.03.2027 von 9:00 Uhr bis 11:00 Uhr ein.", "9:00"},
+                {"Termin am 10.03.2027 um 9:30 Uhr - 10:00 Uhr.", "9:30"},
+                {"Termin: Mittwoch, 10.03.2027, 9:00 - 10:00 Uhr", "9:00"},
+                {"Termin am 10.03.2027, Beginn 9:00 Uhr bis ca. 12:00 Uhr", "9:00"},
+                {"Ihr Termin: 10.03.2027 um 9:00 bis voraussichtlich 11:00 Uhr", "9:00"},
+                {"Arzttermin: 10.03.2027 - 9:30 Uhr", "9:30"},
+                {"Mittwoch, 10.03.2027 um 9:00 Uhr - Raum 2.14", "9:00"},
+                {"Bitte reichen Sie die Unterlagen spätestens am 31.03.2027 bis 12:00 Uhr ein.", "12:00"},
+                {"Ihr Termin: 10.03.2027; Uhrzeit: 9:30 Uhr", "9:30"},
+                {"Termin am 10.03.2027 (statt 03.03.2027) um 9 Uhr", "9:00"},
+                {"Hauptverhandlung am 10.03.2027 von 9.00 Uhr an im Saal 101.", "9:00"},
+                {"Der Kurs findet vom 01.04.2027 bis 05.04.2027 jeweils von 8:30 Uhr bis 15:00 Uhr statt.", "8:30"},
+                {"zwischen 8 und 12 Uhr am 10.03.2027", ""}};
+        for (String[] tt : times) eq(tt[1], l.analyze(tt[0]).dates.get(0).time, "time: " + tt[0]);
+        eq(Letters.Date.APPOINTMENT, l.analyze("Mittwoch, 10.03.2027 um 9:00 Uhr - Raum 2.14").dates.get(0).kind, "a time makes an appointment");
+        eq(Letters.Date.APPOINTMENT, l.analyze("Der Kurs findet vom 01.04.2027 bis 05.04.2027 jeweils von 8:30 Uhr bis 15:00 Uhr statt.").dates.get(1).kind,
+                "a course over days");
+        for (String per2 : new String[]{"Zahlbar innerhalb von 14 Tagen, Zeitraum 01.12.2026 bis 31.12.2026",
+                "Der Betrag ist fällig für den Zeitraum 01.01.2027 bis 31.03.2027.", "Nachzureichen sind Kontoauszüge vom 01.10.2026 bis 31.12.2026.",
+                "Vorzulegen sind die Kontoauszüge vom 01.10.2026 bis zum 31.12.2026.", "Fälligkeit: Leistungszeitraum 01.12.2026 - 31.12.2026",
+                "Die Frist für Unterlagen aus dem Zeitraum 01.10.2026 bis 31.12.2026 beachten."}) {
+            Letters.Report pr = l.analyze(per2);
+            eq(Letters.Date.OTHER, pr.dates.get(pr.dates.size() - 1).kind, "the end of a period is no deadline: " + per2);
+        }
+        for (String dl2 : new String[]{"Bitte reichen Sie die Unterlagen zu Ihrem Antrag vom 05.01.2027 bis spätestens 15.03.2027 ein.",
+                "Bitte reichen Sie die Unterlagen zu Ihrem Antrag vom 05.01.2027 bis Freitag, 15.03.2027 ein.",
+                "Gegen den Bescheid vom 01.02.2027 bis spätestens 01.03.2027 Widerspruch einlegen."}) {
+            Letters.Report pr = l.analyze(dl2);
+            eq(Letters.Date.DEADLINE, pr.dates.get(pr.dates.size() - 1).kind, "a deadline after another date: " + dl2);
+        }
+        for (String lineEnd : new String[]{"Wir lehnen Ihren Antrag ab\nund weisen darauf hin, dass", "Hiermit laden wir Sie zu einem Gespräch ein\nam Mittwoch.",
+                "Wir laden Sie zum Termin ein\n– bitte pünktlich", "Bitte reichen Sie den Nachweis ein\nz. B. per Post", "Wir lehnen Sie als Mieter ab.",
+                "Wir lehnen Ihren Antrag ab\nMit freundlichen Grüßen"})
+            ok(!l.analyze(lineEnd).kinds.isEmpty(), "a kind at a line end: " + lineEnd);
+        eq("123D456789", Letters.firstNumber("123D456789 0815 4711 1234 5678 9012 3456"), "a number run into others");
+        eq("2 C 345/26", Letters.firstNumber("2 C 345/26 4711 4711 4711 4711 4711"), "a court number with a digit first");
+        eq(0, l.analyze("Rechnungsnummer: 2026-000123456789012345678901234567890").references.size(), "one group too long is left out");
         // kinds that must not match ordinary words
         Letters.Report plain = l.analyze("Ich lade Sie herzlich ein, die Dokumente liegen bei. Die Abteilung ist zuständig.");
         eq(0, plain.kinds.size(), "no kind in a plain sentence: " + plain.kinds.stream().map(e -> e.label).reduce("", (x, y) -> x + y));
