@@ -133,16 +133,23 @@ final class Letters {
                     + "eingehen|überweisen|zu zahlen|endet)\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** "vom 01.01.2027 bis 30.06.2027": the end of a period that starts with a date, not a deadline. */
     private static final String RANGE_START = "\\d{1,2}\\.\\s?(?:\\d{1,2}\\.(?:\\s?\\d{2,4})?|(?:" + MONTHS + ")(?:\\s+\\d{4})?)"
-            + "\\s*(?:bis(?:\\s+einschließlich|\\s+einschl\\.)?|-|–)\\s*(?:zum\\s*)?$";
+            + "\\s*(?:bis(?:\\s+einschließlich|\\s+einschl\\.)?|-|–)\\s*(?:zum\\s*)?(?:\\p{L}{2,10}\\.?,?\\s*)?$";
     private static final Pattern RANGE = Pattern.compile(RANGE_START, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** "Termin: 10.03. - 12.03.2027": an appointment over days (the word right before the first date). */
     private static final Pattern RANGE_APPOINTMENT = Pattern.compile(
-            "(termin|gespräch|vorsprache|einladung)\\p{L}*\\s*:?\\s*(?:(?:am|vom)\\s+)?(?:\\p{L}+,?\\s+)?" + RANGE_START,
+            "(termin\\p{L}*(?:\\s+findet)?|gespräch|vorsprache|einladung\\p{L}*|\\p{L}*(?:seminar|training|kurs|lehrgang|maßnahme)\\p{L}*)"
+                    + "\\s*:?\\s*(?:(?:am|vom)\\s+)?(?:\\p{L}+\\.?,?\\s+)?" + RANGE_START,
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-    private static final Pattern BIS = Pattern.compile("\\bbis\\b", Pattern.CASE_INSENSITIVE);
+    private static final Pattern BEFORE_DEADLINE_NOT_BIS = Pattern.compile(
+            "\\b(spätestens|frist\\p{L}*|\\p{L}*frist|fällig\\p{L}*|zahlbar|einzureichen|nachzureichen|vorzulegen|"
+                    + "eingehen|überweisen|zu zahlen|endet)\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    private static final Pattern SPAN_BEFORE = Pattern.compile("(?:-|–|\\bbis|\\bvon|\\bab)\\s*$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern SPAN_AFTER = Pattern.compile("^\\s*(?:Uhr\\s*)?(?:-|–|bis\\b)", Pattern.CASE_INSENSITIVE);
+    private static final Pattern HOURS = Pattern.compile("(öffnungs|sprech|service|geschäfts)zeit|\\bMo\\.?\\s*-",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A sentence's end: a line break, "! ", "? ", or ". " after a word (not a short abbreviation), a year, ")", "€" or a quote. */
     private static final Pattern SENTENCE_END = Pattern.compile(
-            "\\n|[!?] |(?<!(?i:einschl|inkl|zzgl|bzw|bzgl|ggf|evtl|vgl|usw|abs|str|gem|tel|std|ziff|anl|nr))(?<=\\p{L}{3}|\\d{4}|[)€\"“”])\\. ");
+            "\\n|[!?] |(?<!\\b(?i:einschl|inkl|zzgl|bzw|bzgl|ggf|evtl|vgl|usw|abs|str|gem|tel|std|ziff|anl|nr))(?<=\\p{L}{3}|\\d{4}|[)€\"“”])\\. ");
     private static final Pattern SENTENCE_END_FIRST = Pattern.compile("^\\.(\\s|$)|" + SENTENCE_END.pattern());
     private static final Pattern BEFORE_APPOINTMENT = Pattern.compile(
             "(termin|einladung|laden\\s+sie|eingeladen|erscheinen|vorsprache|gespräch|uhrzeit)\\p{L}*",
@@ -205,8 +212,9 @@ final class Letters {
             String num = ref.group(2).replaceAll("[.\\-/]+$", "");
             // too long: the number ran into what follows; its first group is the number
             if (num.length() > 34) {
-                Matcher first = Pattern.compile("^(?:[A-Z]{1,4} )*\\S*\\d\\S*").matcher(num);
-                num = first.find() ? first.group() : num;
+                // the groups that fit
+                int cutAt = num.lastIndexOf(' ', 34);
+                num = cutAt > 0 ? num.substring(0, cutAt) : num.substring(0, 34);
             }
             if (num.length() < 3 || num.length() > 34) continue;
             String s = ref.group(1) + ": " + num;
@@ -246,16 +254,29 @@ final class Letters {
             // the word nearest the date decides: "Montag bis Freitag; Ihr Termin: 10.03.2027" is an appointment
             int dl = last(BEFORE_DEADLINE, near), ap = last(BEFORE_APPOINTMENT, near);
             // the end of a period ("vom 01.01. bis 30.06.2027"; "Termin: 10.03. - 12.03.2027" stays an appointment)
-            boolean range = RANGE.matcher(near).find();
-            int kind = range && (dl < 0 || dl == last(BIS, near)) ? (RANGE_APPOINTMENT.matcher(near).find() ? Date.APPOINTMENT : Date.OTHER)
+            // ("Frist: 1. März bis 15. März 2027" is a deadline: a deadline word before the period's start)
+            Matcher rg = RANGE.matcher(near);
+            boolean range = rg.find() && last(BEFORE_DEADLINE_NOT_BIS, near.substring(0, rg.start())) < 0;
+            int kind = range ? (RANGE_APPOINTMENT.matcher(near).find() ? Date.APPOINTMENT : Date.OTHER)
                     : dl > ap ? Date.DEADLINE : ap >= 0 ? Date.APPOINTMENT : Date.OTHER;
             // the time of an appointment: just after the date in its sentence ("am 12.03.2027 um 9:30 Uhr")
+            // up to the next date, a ";" or a line (the time after them is another date's or office hours)
             String after = t.substring(d.end(), Math.min(t.length(), d.end() + 60));
             int end = sentenceEnd(after);
+            Matcher next = DATE.matcher(after);
+            if (next.find()) end = Math.min(end, next.start());
+            int semi = after.indexOf(';');
+            if (semi >= 0) end = Math.min(end, semi);
             after = after.substring(0, end);
             Matcher tm = TIME.matcher(after);
             String time = "";
-            if (tm.find()) {
+            boolean found = false;
+            while (!found && tm.find()) {
+                // not a span ("8:00 - 12:00 Uhr", "von 8 bis 10 Uhr") nor opening hours: an appointment has one time
+                String pre = after.substring(0, tm.start()), post = after.substring(tm.end());
+                found = !SPAN_BEFORE.matcher(pre).find() && !SPAN_AFTER.matcher(post).find() && !HOURS.matcher(pre).find();
+            }
+            if (found) {
                 int h = Integer.parseInt(tm.group(1) != null ? tm.group(1) : tm.group(3)), min = tm.group(1) != null ? Integer.parseInt(tm.group(2)) : 0;
                 // only a real time of day ("25 Uhr" is none)
                 if (h < 24 && min < 60) {

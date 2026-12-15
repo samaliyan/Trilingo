@@ -262,9 +262,37 @@ public class FeatureTest {
         ok(!l.analyze("Hiermit lehnen wir Ihren Antrag vom 01.02.2027 ab\nBegründung: fehlt").kinds.isEmpty(), "a refusal at a line end");
         eq("9:30", l.analyze("Ihr Termin: Mittwoch, 10.03.2027 bzgl. Ihrer Arbeitsuche um 9:30 Uhr").dates.get(0).time, "bzgl. is no sentence end");
         eq(Arrays.asList("Kundennummer: 4711 0815"), l.analyze("Kundennummer: 4711 0815 TEL 030 12345678").references, "a reference before TEL");
-        eq(Arrays.asList("Aktenzeichen: S 12"), l.analyze("Aktenzeichen: S 12 AS 345/26 4711 4711 4711 4711 4711 4711 4711").references.size() == 1
-                && l.analyze("Aktenzeichen: S 12 AS 345/26 4711 4711 4711 4711 4711 4711 4711").references.get(0).startsWith("Aktenzeichen: S 12")
-                ? Arrays.asList("Aktenzeichen: S 12") : null, "a too long number keeps its start");
+        ok(l.analyze("Aktenzeichen: S 12 AS 345/26 4711 4711 4711 4711 4711 4711 4711").references.get(0).startsWith("Aktenzeichen: S 12 AS 345/26"),
+                "a too long number keeps its start");
+        ok(!l.analyze("Aktenzeichen: 2 C 345/26 4711 4711 4711 4711 4711 4711 4711").references.isEmpty(), "a too long number with a digit first");
+        String[][] noTime = {{"Bitte bringen Sie den Bescheid vom 01.02.2027 zum Termin am 10.03.2027 um 9 Uhr mit.", "01.02.2027"},
+                {"Bezug: Ihr Antrag vom 05.01.2027 auf Bürgergeld; Termin am 10.03.2027 um 9:30 Uhr", "05.01.2027"},
+                {"Geburtsdatum 01.01.1990 Termin: Mittwoch, 10.03.2027 um 9:30 Uhr", "01.01.1990"},
+                {"Rechnung vom 15.12.2026 für die Reparatur am 10.12.2026 von 8 bis 10 Uhr", "15.12.2026"},
+                {"Berlin, 15.12.2026 Öffnungszeiten: Montag bis Freitag 8:00 - 12:00 Uhr", "15.12.2026"}};
+        for (String[] nt : noTime)
+            for (Letters.Date d : l.analyze(nt[0]).dates)
+                if (d.date.equals(nt[1])) {
+                    eq("", d.time, "no other date's time: " + nt[0]);
+                    eq(Letters.Date.OTHER, d.kind, "still other: " + nt[0]);
+                }
+        Letters.Report later = l.analyze("Bitte bringen Sie den Bescheid vom 01.02.2027 zum Termin am 10.03.2027 um 9 Uhr mit.");
+        eq("9:00", later.dates.get(1).time, "the appointment keeps its time");
+        eq("", l.analyze("Zahlbar bis 31.01.2027 ohne Abzug; Servicezeiten Mo-Fr 8 Uhr").dates.get(0).time, "service hours are no time");
+        for (String sent : new String[]{"Die Frist gilt auch für Rechtsmittel. Ihr Antrag vom 10.03.2027 wird geprüft.",
+                "Fällig wird ein Drittel. Bescheid vom 10.03.2027", "Ihr Termin ist im Hotel. Am 10.03.2027 erhalten Sie den Bescheid."})
+            eq(Letters.Date.OTHER, l.analyze(sent).dates.get(0).kind, "a word ending in -tel ends a sentence: " + sent);
+        ok(!l.analyze("Bitte reichen Sie die Unterlagen, die Sie noch nicht vorgelegt haben, bis zum 31.03.2027 ein.").kinds.isEmpty(), "a relative clause with Sie");
+        ok(l.analyze("Wir laden Sie zu dem Termin, den Sie telefonisch vereinbart haben, ein.").kinds.stream().anyMatch(e -> e.label.contains("Einladung")),
+                "an invitation with a relative clause");
+        ok(l.analyze("Laden Sie im Portal bitte ein\naktuelles biometrisches Foto hoch.").kinds.stream().noneMatch(e -> e.label.contains("Einladung")),
+                "ein at a line end before a small word");
+        ok(l.analyze("Lehnen Sie eine zumutbare Arbeit ohne wichtigen Grund ab, kann Ihr Bürgergeld gemindert werden.").kinds.stream()
+                .noneMatch(e -> e.label.contains("Ablehnung")), "lehnen Sie is a condition, no refusal");
+        for (String multi : new String[]{"Ihr Termin findet vom 10.03.2027 bis 12.03.2027 statt.",
+                "Wir laden Sie zu einem Bewerbungstraining vom 01.04.2027 bis 05.04.2027 ein.", "Termin: Mo., 10.03.2027 bis Mi., 12.03.2027"})
+            eq(Letters.Date.APPOINTMENT, l.analyze(multi).dates.get(1).kind, "an appointment over days: " + multi);
+        eq(Letters.Date.DEADLINE, l.analyze("Frist: 1. März bis 15. März 2027").dates.get(0).kind, "a deadline given as a period");
         // kinds that must not match ordinary words
         Letters.Report plain = l.analyze("Ich lade Sie herzlich ein, die Dokumente liegen bei. Die Abteilung ist zuständig.");
         eq(0, plain.kinds.size(), "no kind in a plain sentence: " + plain.kinds.stream().map(e -> e.label).reduce("", (x, y) -> x + y));
