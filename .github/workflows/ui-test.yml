@@ -13,10 +13,14 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: 'What to run: ui (emulator test) or audit (live lookup audit)'
+        description: 'What to run: ui (emulator test), audit (live lookup audit) or check (sentences through LanguageTool)'
         type: choice
-        options: [ui, audit]
+        options: [ui, audit, check]
         default: ui
+      sentences:
+        description: 'Check only: sentence set (lang, sentence, correction, kind; tab-separated)'
+        type: string
+        default: tools/check/sentences.txt
       words:
         description: 'Audit only: word list (one per line, optional de:/en:/fa: prefix)'
         type: string
@@ -147,3 +151,42 @@ jobs:
           git add -A
           git commit -qm "Lookup audit results, run ${{ github.run_number }}"
           git push -f origin "HEAD:refs/heads/audit-results"
+
+  check:
+    # The sentences of a set through LanguageTool, as "Check a sentence" sends them; the answers are pushed to the
+    # branch check-results (lt.jsonl) and measured offline with the app's own rules (tools/check/CheckEval.java).
+    if: github.event_name == 'workflow_dispatch' && inputs.job == 'check'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Send the sentences to LanguageTool (live, one every 3.5 seconds)
+        env:
+          SENTENCES: ${{ inputs.sentences }}
+        run: |
+          S=app/src/main/java/io/github/samaliyan/trilingo
+          mkdir -p "$RUNNER_TEMP/c" "$RUNNER_TEMP/out"
+          javac -encoding UTF-8 -d "$RUNNER_TEMP/c" $(grep -L "^import android" "$S"/*.java) tools/check/LtFetch.java
+          java -cp "$RUNNER_TEMP/c" io.github.samaliyan.trilingo.LtFetch "${SENTENCES:-tools/check/sentences.txt}" "$RUNNER_TEMP/out/lt.jsonl"
+
+      - name: Publish the answers to branch check-results
+        if: always()
+        run: |
+          OUT="$RUNNER_TEMP/out"
+          [ -f "$OUT/lt.jsonl" ] || exit 0
+          cp "${{ inputs.sentences }}" "$OUT/" 2>/dev/null || true
+          git config user.name "ui-test"
+          git config user.email "ui-test@users.noreply.github.com"
+          git checkout --orphan check-results
+          git rm -rq --cached . > /dev/null
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r "$OUT/." .
+          git add -A
+          git commit -qm "LanguageTool answers, run ${{ github.run_number }}"
+          git push -f origin "HEAD:refs/heads/check-results"
