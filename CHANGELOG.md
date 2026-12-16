@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.62 — 2026-12-16
+
+- **Stories: one person, one name**: a name belongs to one story (or one series) only, so a father in one story is no longer the 24-year-old of another; 50 people renamed, in the story, its translations and its questions.
+- **Stories: the same typography everywhere**: apostrophes and quotation marks in English are typographic (’ “ ” ‘ ’) in every story, as in German („ “); stories read before keep their progress.
+- **Stories: two facts put right**: an accountant needs no recognition in Germany, she has her degree evaluated (Zeugnisbewertung); a sick note is as long as the hand must rest (two weeks).
+
 ## 1.61 — 2026-12-16
 
 - **Stories 2.0**: 30 German and 30 English stories from A1 to B2 (8 A1, 8 A2, 8 B1, 6 B2), from about 150 to more than 650 words; the longer ones in two or three parts, each with its own questions. Six German and six English stories are a series ("Neu in Berlin", "New in Manchester"), read in order.

@@ -159,7 +159,8 @@ final class Stories {
 
         /** A stable name for remembering that the story was read. */
         String key() {
-            return level + ":" + title;
+            // the same key whichever apostrophe the title is written with (progress saved before stays)
+            return level + ":" + title.replace('\u2019', '\'');
         }
 
         String title(Lang explain) {
