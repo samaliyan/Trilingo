@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.61 — 2026-12-16
+
+- **Stories 2.0**: 30 German and 30 English stories from A1 to B2 (8 A1, 8 A2, 8 B1, 6 B2), from about 150 to more than 650 words; the longer ones in two or three parts, each with its own questions. Six German and six English stories are a series ("Neu in Berlin", "New in Manchester"), read in order.
+- **A new reader**: the story in paragraphs, like a book; the key words (with their meanings) before it starts; the translations on or off (sentence under sentence); four text sizes; read aloud with the sentence being said marked and kept in view, normally or slowly, from the start or from a tapped word ("Play from here").
+- **A tap on a word** gives its meaning, the translation of its sentence, Save and Open in Translate; the words looked up are listed at the end, all saved to the Notebook with one tap.
+- **Where you were**: a story opens where it was left, its answers kept between sittings; the list shows how far each story is, a Continue card for the last one, and the series' next episode. At the end: the score, word order and listening from the story, and the next story.
+
 ## 1.60 — 2026-12-15
 
 - **Graded stories** (Practice → Stories): 8 short German and 8 English stories from A1 to B1, sentence by sentence. A tap on a word gives its dictionary form and meaning (trinke → trinken) with Save and Open in Translate; a tap on a sentence shows its translation (Persian, or English / German), or all at once; each sentence and the whole story are read aloud, normally or slowly; questions at the end check the story was understood, and read stories are marked.
