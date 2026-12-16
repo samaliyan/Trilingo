@@ -1,0 +1,91 @@
+# Learner mistakes and correct sentences for measuring "Check a sentence" (tools/check/CheckAudit.java).
+# lang <TAB> sentence <TAB> the corrected sentence (empty: the sentence is right) <TAB> kind
+de	Ich möchte dich nicht täusch.	Ich möchte dich nicht täuschen.	modal
+de	Ich kann sehr gut schwimme.	Ich kann sehr gut schwimmen.	modal
+de	Er will morgen nach Berlin fährt.	Er will morgen nach Berlin fahren.	modal
+de	Du sollst mehr Wasser trinkst.	Du sollst mehr Wasser trinken.	modal
+de	Sie darf heute nicht draußen spielt.	Sie darf heute nicht draußen spielen.	modal
+de	Ich möchte einen Kaffee bestelle.	Ich möchte einen Kaffee bestellen.	modal
+de	Ich habe keine Lust, heute zu arbeite.	Ich habe keine Lust, heute zu arbeiten.	modal
+de	Kannst du mir morgen helfst?	Kannst du mir morgen helfen?	modal
+de	Ich lerne Deutsch, weil ich will in Deutschland arbeiten.	Ich lerne Deutsch, weil ich in Deutschland arbeiten will.	verb-last
+de	Ich bleibe zu Hause, weil ich habe keine Zeit.	Ich bleibe zu Hause, weil ich keine Zeit habe.	verb-last
+de	Ich weiß, dass er ist krank.	Ich weiß, dass er krank ist.	verb-last
+de	Ich komme nicht, wenn es regnet morgen.	Ich komme nicht, wenn es morgen regnet.	verb-last
+de	Er fragt, ob du kommst heute.	Er fragt, ob du heute kommst.	verb-last
+de	Ich bin müde, weil ich habe schlecht geschlafen.	Ich bin müde, weil ich schlecht geschlafen habe.	verb-last
+de	Er sagt, dass er steht jeden Tag früh auf.	Er sagt, dass er jeden Tag früh aufsteht.	verb-last
+de	Obwohl es ist kalt, gehen wir spazieren.	Obwohl es kalt ist, gehen wir spazieren.	verb-last
+de	Heute ich gehe ins Kino.	Heute gehe ich ins Kino.	verb-second
+de	Morgen wir fahren nach Hamburg.	Morgen fahren wir nach Hamburg.	verb-second
+de	Am Wochenende ich besuche meine Eltern.	Am Wochenende besuche ich meine Eltern.	verb-second
+de	Dann er hat das Buch gelesen.	Dann hat er das Buch gelesen.	verb-second
+de	Gestern ich war krank.	Gestern war ich krank.	verb-second
+de	Ich habe nach Hause gegangen.	Ich bin nach Hause gegangen.	perfect
+de	Er hat gestern sehr spät gekommen.	Er ist gestern sehr spät gekommen.	perfect
+de	Wir haben lange im Bett geblieben.	Wir sind lange im Bett geblieben.	perfect
+de	Ich bin eine Pizza gegessen.	Ich habe eine Pizza gegessen.	perfect
+de	Sie hat um sieben Uhr aufgestanden.	Sie ist um sieben Uhr aufgestanden.	perfect
+de	Ich habe gestern ein neues Auto kaufen.	Ich habe gestern ein neues Auto gekauft.	perfect
+de	Ich bin gestern ins Kino gegeht.	Ich bin gestern ins Kino gegangen.	participle
+de	Er hat mir einen langen Brief geschreibt.	Er hat mir einen langen Brief geschrieben.	participle
+de	Wir haben viel Wasser getrinkt.	Wir haben viel Wasser getrunken.	participle
+de	Ich anrufe dich morgen.	Ich rufe dich morgen an.	separable
+de	Er aufsteht jeden Tag um sechs.	Er steht jeden Tag um sechs auf.	separable
+de	Wir einkaufen am Samstag.	Wir kaufen am Samstag ein.	separable
+de	Der Zug abfährt um acht Uhr.	Der Zug fährt um acht Uhr ab.	separable
+de	Ich gehst jetzt nach Hause.	Ich gehe jetzt nach Hause.	agreement
+de	Du spielt sehr gut Gitarre.	Du spielst sehr gut Gitarre.	agreement
+de	Er wohnen seit zwei Jahren in Berlin.	Er wohnt seit zwei Jahren in Berlin.	agreement
+de	Wir arbeitet zusammen.	Wir arbeiten zusammen.	agreement
+de	Ihr kommst zu spät.	Ihr kommt zu spät.	agreement
+de	Die Kinder spielt im Garten.	Die Kinder spielen im Garten.	agreement
+de	Ich sehe der Mann.	Ich sehe den Mann.	case
+de	Das ist ein schöne Haus.	Das ist ein schönes Haus.	case
+de	Ich gebe die Frau das Buch.	Ich gebe der Frau das Buch.	case
+de	Ich wohne in die Stadt.	Ich wohne in der Stadt.	case
+de	Er fährt mit der Bus zur Arbeit.	Er fährt mit dem Bus zur Arbeit.	case
+de	Ich habe ein Hund.	Ich habe einen Hund.	case
+de	Ich trinke gern kaffee.	Ich trinke gern Kaffee.	spelling
+de	Ich weiß, dass du müde bist.		right
+de	Weil ich keine Zeit habe, komme ich nicht.		right
+de	Morgen fahre ich nach München.		right
+de	Ich bin gestern nach Hause gegangen.		right
+de	Ich habe das Auto in die Garage gefahren.		right
+de	Er muss heute lange arbeiten.		right
+de	Ich rufe dich morgen an.		right
+de	Sie steht jeden Morgen früh auf.		right
+de	Das Fenster ist geschlossen.		right
+de	Ich bin seit zwei Jahren verheiratet.		right
+de	Wir treffen uns um acht Uhr.		right
+de	Er wird morgen kommen.		right
+de	Das Haus wird gerade gebaut.		right
+de	Kannst du mir bitte helfen?		right
+de	Heute Abend gehen wir ins Kino.		right
+de	Ich hoffe, dass er morgen kommen kann.		right
+de	Mein Bruder und ich spielen Fußball.		right
+de	Ich habe keine Lust, heute zu arbeiten.		right
+de	Er fragt, ob wir morgen Zeit haben.		right
+de	Als ich klein war, wohnten wir in Köln.		right
+de	Ich möchte, dass du kommst.		right
+de	Ich habe heute keine Zeit.		right
+de	Wir sind gestern ins Kino gegangen.		right
+de	Am Montag habe ich einen Termin.		right
+en	He go to school every day.	He goes to school every day.	agreement
+en	She don't like coffee.	She doesn't like coffee.	agreement
+en	People is very friendly here.	People are very friendly here.	agreement
+en	I didn't went to the party.	I didn't go to the party.	verb-form
+en	He can speaks English very well.	He can speak English very well.	verb-form
+en	I want to going home.	I want to go home.	verb-form
+en	He has went home.	He has gone home.	verb-form
+en	Does she likes tea?	Does she like tea?	verb-form
+en	I am agree with you.	I agree with you.	verb-form
+en	She is more taller than me.	She is taller than me.	comparative
+en	I have a apple.	I have an apple.	article
+en	Do you can help me?	Can you help me?	word-order
+en	I have seen him yesterday.	I saw him yesterday.	tense
+en	She doesn't like coffee.		right
+en	He can speak English very well.		right
+en	I went to the cinema yesterday.		right
+en	I have lived here since 2010.		right
+en	I am looking forward to meeting you.		right
