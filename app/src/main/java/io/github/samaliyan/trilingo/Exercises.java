@@ -1214,13 +1214,22 @@ final class Exercises {
         final String message;
         final List<String> replacements;
         final String rule;
+        /** The explanation in Persian, when the app has one (its own rules, LanguageTool's common ones). */
+        final String persian;
+        /** LanguageTool's category of the rule (TYPOS, GRAMMAR, CASING …), or "". */
+        String category = "";
 
         Issue(int offset, int length, String message, List<String> replacements, String rule) {
+            this(offset, length, message, replacements, rule, "");
+        }
+
+        Issue(int offset, int length, String message, List<String> replacements, String rule, String persian) {
             this.offset = offset;
             this.length = length;
             this.message = message;
             this.replacements = replacements;
             this.rule = rule;
+            this.persian = persian == null ? "" : persian;
         }
     }
 
@@ -1259,8 +1268,11 @@ final class Exercises {
             }
             Map<String, Object> rule = Json.obj(x, "rule");
             String msg = Json.str(x, "message");
-            out.add(new Issue((int) Json.num(x, "offset", 0), (int) Json.num(x, "length", 0), msg == null ? "" : msg, rep,
-                    rule == null || Json.str(rule, "id") == null ? "" : Json.str(rule, "id")));
+            Issue is = new Issue((int) Json.num(x, "offset", 0), (int) Json.num(x, "length", 0), msg == null ? "" : msg, rep,
+                    rule == null || Json.str(rule, "id") == null ? "" : Json.str(rule, "id"));
+            Map<String, Object> cat = rule == null ? null : Json.obj(rule, "category");
+            if (cat != null && Json.str(cat, "id") != null) is.category = Json.str(cat, "id");
+            out.add(is);
         }
         return out;
     }

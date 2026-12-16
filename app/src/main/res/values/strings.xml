@@ -334,7 +334,8 @@
         <item quantity="other">%d possible mistakes</item>
     </plurals>
     <string name="use_fix">Use %1$s</string>
-    <string name="check_source">Checked by LanguageTool</string>
+    <string name="check_source">Checked by LanguageTool and Trilingo\'s own rules</string>
+    <string name="sentence_check_partial">Offline: only the app\'s own rules were checked. Connect to the internet for a full check.</string>
 
     <!-- Scan text -->
     <string name="scan_text">Scan text</string>

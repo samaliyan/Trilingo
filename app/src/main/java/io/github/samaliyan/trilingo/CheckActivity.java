@@ -129,15 +129,51 @@ public final class CheckActivity extends Activity {
         ProgressBar p = new ProgressBar(this);
         p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
         results.addView(p, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
-        Net.run(() -> Exercises.parseCheck(Net.post(Exercises.checkUrl(), Exercises.checkBody(s, l))), (issues, err) -> {
+        android.content.Context app = getApplicationContext();
+        Net.run(() -> {
+            List<Exercises.Issue> lt;
+            try {
+                lt = Exercises.parseCheck(Net.post(Exercises.checkUrl(), Exercises.checkBody(s, l)));
+            } catch (java.io.IOException | RuntimeException e) {
+                lt = null;
+            }
+            // the app's own rules for the mistakes learners make most (they need the built-in dictionary)
+            LearnerCheck.Words w = null;
+            if (l == Lang.DE) {
+                java.util.concurrent.CountDownLatch loaded = new java.util.concurrent.CountDownLatch(1);
+                Lexicon.load(app, loaded::countDown);
+                try {
+                    loaded.await(20, java.util.concurrent.TimeUnit.SECONDS);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+                if (Lexicon.dict(Lang.DE) != null) w = LearnerCheck.words(Lexicon.dict(Lang.DE), Lexicon.nouns());
+            }
+            List<Exercises.Issue> ours = LearnerCheck.check(s, l, w);
+            if (lt == null) return ours.isEmpty() ? null : new Checked(ours, true);
+            return new Checked(LearnerCheck.merge(s, lt, ours, l, w), false);
+        }, (checked, err) -> {
             if (gen != generation || isDestroyed()) return;
             results.removeAllViews();
-            if (issues == null) {
+            if (checked == null) {
                 note(getString(R.string.sentence_check_failed), ui.danger);
                 return;
             }
-            show(s, l, issues);
+            show(s, l, checked.issues);
+            // offline: only what the app itself found; the sentence may have more
+            if (checked.partial) note(getString(R.string.sentence_check_partial), ui.sub);
         });
+    }
+
+    /** What the check found; {@code partial}: LanguageTool could not be reached, only the app's own rules. */
+    private static final class Checked {
+        final List<Exercises.Issue> issues;
+        final boolean partial;
+
+        Checked(List<Exercises.Issue> issues, boolean partial) {
+            this.issues = issues;
+            this.partial = partial;
+        }
     }
 
     private void note(String msg, int color) {
@@ -155,7 +191,7 @@ public final class CheckActivity extends Activity {
         Grammar g = Lexicon.grammar();
         if (g == null) return;
         for (Exercises.Issue i : issues) {
-            String id = Exercises.lessonFor(i, l);
+            String id = i.rule.startsWith(LearnerCheck.PREFIX) ? LearnerCheck.lesson(i.rule) : Exercises.lessonFor(i, l);
             if (id != null && g.get(id) != null) {
                 String key = l.code + "|" + i.rule + "|" + i.offset + "|" + Integer.toHexString(s.hashCode());
                 Store.grammarProgress(this).suggest(id, key, System.currentTimeMillis());
@@ -220,6 +256,14 @@ public final class CheckActivity extends Activity {
             m.setLineSpacing(0, 1.2f);
             GrammarViews.direction(m, l == Lang.FA ? Lang.FA : Lang.EN);
             c.addView(m, Page.full(ui.dp(4), 0));
+            String fa = !i.persian.isEmpty() ? i.persian : CheckMessages.persian(i);
+            if (fa != null && !fa.isEmpty() && l != Lang.FA) {
+                TextView p = ui.text(15, ui.sub, Ui.REGULAR);
+                p.setText(fa);
+                p.setLineSpacing(0, 1.25f);
+                GrammarViews.direction(p, Lang.FA);
+                c.addView(p, Page.full(ui.dp(4), 0));
+            }
             if (!i.replacements.isEmpty()) {
                 PracticeActivity.Flow fixes = new PracticeActivity.Flow(this, ui.dp(8));
                 for (String r : i.replacements) {
@@ -241,7 +285,7 @@ public final class CheckActivity extends Activity {
                 }
                 c.addView(fixes, Page.full(ui.dp(8), 0));
             }
-            String lessonId = Exercises.lessonFor(i, l);
+            String lessonId = i.rule.startsWith(LearnerCheck.PREFIX) ? LearnerCheck.lesson(i.rule) : Exercises.lessonFor(i, l);
             Grammar g = Lexicon.grammar();
             if (lessonId != null && g != null && g.get(lessonId) != null) {
                 Grammar.Lesson lesson = g.get(lessonId);

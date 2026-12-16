@@ -1,0 +1,297 @@
+package io.github.samaliyan.trilingo;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+/**
+ * The article and adjective of a German noun in the case the sentence needs, the mistakes LanguageTool misses
+ * most (Ich sehe der Mann, mit der Bus, Ich habe ein Hund, ein schöne Haus). A noun phrase is an article, up to
+ * two adjectives and a noun whose gender the built-in noun list knows (one gender only). Its case comes from
+ * what is sure:
+ * <ul>
+ * <li>a preposition with one case (mit dem, für den), or in, an, auf … with a verb of being somewhere (wohnen in der);</li>
+ * <li>the object of a common verb with an accusative object (sehen, haben, kaufen) or a dative one (helfen,
+ * danken); with geben, zeigen … two objects: the person dative, the thing accusative;</li>
+ * <li>else only the adjective's ending after its article (ein schönes Haus).</li>
+ * </ul>
+ * Pure Java (tested).
+ */
+final class GermanCase {
+    private GermanCase() { }
+
+    private static final int NOM = 0, ACC = 1, DAT = 2;
+    private static final String[] CASE_EN = {"nominative", "accusative", "dative"};
+    private static final String[] CASE_FA = {"نومیناتیو (Nominativ)", "آکوزاتیو (Akkusativ)", "دات‌یو (Dativ)"};
+
+    /** [gender m f n pl][case] */
+    private static final String[][] DEF = {{"der", "den", "dem"}, {"die", "die", "der"}, {"das", "das", "dem"}, {"die", "die", "den"}};
+    private static final String[][] EIN_END = {{"", "en", "em"}, {"e", "e", "er"}, {"", "", "em"}, {"e", "e", "en"}};
+    private static final String[] EIN_STEMS = {"ein", "kein", "mein", "dein", "sein", "ihr", "unser", "euer"};
+
+    private static final Set<String> DAT_PREPS = LearnerCheck.set("mit", "bei", "von", "aus", "nach", "seit", "gegenüber", "außer", "zu");
+    private static final Set<String> ACC_PREPS = LearnerCheck.set("für", "durch", "ohne", "gegen", "um");
+    private static final Set<String> TWO_WAY = LearnerCheck.set("in", "an", "auf", "über", "unter", "vor", "hinter", "neben", "zwischen");
+    /** Verbs of being somewhere: in, an, auf … take the dative (Ich wohne in der Stadt). */
+    private static final Set<String> STATIC = LearnerCheck.set("wohnen", "leben", "sein", "bleiben", "arbeiten", "liegen", "stehen",
+            "sitzen", "schlafen", "studieren", "übernachten", "frühstücken", "parken", "lernen", "spielen");
+    /** Helping verbs: the verb that decides the case is the other one (Ich habe der Frau geholfen: helfen). */
+    private static final Set<String> HELPERS = LearnerCheck.set("haben", "sein", "werden", "können", "müssen", "wollen", "sollen",
+            "dürfen", "mögen", "möchten");
+    /** Verbs whose object is in the accusative. */
+    private static final Set<String> ACC_VERBS = LearnerCheck.set("haben", "sehen", "kaufen", "brauchen", "besuchen", "suchen", "finden",
+            "lieben", "kennen", "nehmen", "essen", "trinken", "lesen", "schreiben", "fragen", "bekommen", "mögen", "hören", "machen",
+            "bauen", "treffen", "verstehen", "vergessen", "bestellen", "bezahlen", "öffnen", "schließen", "putzen", "waschen", "tragen",
+            "verlieren", "gewinnen", "anrufen", "holen", "benutzen", "lernen", "kochen", "malen", "rufen", "fangen", "werfen",
+            "möchten", "reparieren", "mieten", "verkaufen", "einladen", "abholen", "fotografieren", "besitzen", "füttern", "begrüßen");
+    /** Verbs whose object is in the dative. */
+    private static final Set<String> DAT_VERBS = LearnerCheck.set("helfen", "danken", "antworten", "folgen", "gratulieren", "vertrauen",
+            "zuhören", "begegnen", "widersprechen", "zustimmen");
+    /** Verbs with a person (dative) and a thing (accusative). */
+    private static final Set<String> TWO_OBJECTS = LearnerCheck.set("geben", "schenken", "zeigen", "bringen", "schicken", "erklären",
+            "empfehlen", "leihen", "erzählen", "anbieten", "senden");
+
+    /** A noun phrase in the clause: article, adjectives, noun. */
+    static final class Np {
+        int art, noun;
+        int gender;                 // 0 m, 1 f, 2 n, 3 plural
+        boolean definite;
+        String stem = "", ending = "";
+
+        int end() {
+            return noun;
+        }
+    }
+
+    /** The noun phrase starting at {@code i}, or null. */
+    static Np np(List<LearnerCheck.Tok> cl, int i, LearnerCheck.Words w) {
+        if (i >= cl.size()) return null;
+        LearnerCheck.Tok a = cl.get(i);
+        Np n = new Np();
+        n.art = i;
+        String low = a.low;
+        if (low.matches("der|die|das|den|dem")) n.definite = true;
+        else if (!einWord(low, n)) return null;
+        int j = i + 1;
+        while (j < cl.size() && j <= i + 2 && cl.get(j).text.equals(cl.get(j).low)) {
+            if (!adjective(cl.get(j).low)) return null;
+            j++;
+        }
+        if (j >= cl.size()) return null;
+        LearnerCheck.Tok noun = cl.get(j);
+        Nouns.Info info = w.noun(noun.text);
+        if (info == null || info.pluralOnly || info.genders.size() != 1) return null;
+        boolean singular = noun.text.equals(info.noun), plural = info.plurals.contains(noun.text);
+        if (!singular && !plural) return null;
+        int g = "mfn".indexOf(info.genders.get(0).charAt(0));
+        // der Schlüssel / die Schlüssel: the same word; the article tells (die with a masculine noun: plural)
+        if (singular && plural) plural = g != 1 && (low.equals("die") || n.ending.equals("e") && !n.definite);
+        n.gender = plural ? 3 : g;
+        if (n.gender < 0) return null;
+        n.noun = j;
+        return n;
+    }
+
+    private static boolean einWord(String low, Np n) {
+        for (String st : EIN_STEMS) {
+            String[] stems = st.equals("euer") ? new String[]{"euer", "eur"} : new String[]{st};
+            for (String s : stems) {
+                if (!low.startsWith(s)) continue;
+                String end = low.substring(s.length());
+                if (end.matches("|e|en|em|er|es") && !(s.equals("eur") && end.isEmpty())) {
+                    if (st.equals("ein") && end.equals("es")) return false;      // eines: genitive, not handled
+                    n.stem = st;
+                    n.ending = end;
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean adjective(String low) {
+        return low.length() > 3 && low.matches(".*(e|en|em|er|es)") && !low.matches("sehr|viele|wenige|alle|beide|einige|andere");
+    }
+
+    /** The article for a gender and case, of the same kind as written (ein → einen, der → den, mein → meinem). */
+    private static String article(Np n, int c) {
+        if (n.definite) return DEF[n.gender][c];
+        if (n.stem.equals("ein") && n.gender == 3) return null;             // ein has no plural
+        String end = EIN_END[n.gender][c];
+        String stem = n.stem.equals("euer") && !end.isEmpty() ? "eur" : n.stem;
+        return stem + end;
+    }
+
+    /** The adjective's ending after an article (mixed or weak declension). */
+    private static String adjEnding(Np n, int c) {
+        boolean bare = !n.definite && EIN_END[n.gender][c].isEmpty();
+        if (bare) return n.gender == 0 ? "er" : "es";            // ein guter Mann, ein schönes Haus
+        if (n.gender == 3) return "en";
+        if (c == NOM) return "e";
+        if (c == ACC && n.gender != 0) return "e";
+        return "en";
+    }
+
+    /** The case the article as written shows for the noun's gender (den Mann: accusative), or -1. */
+    private static int caseOf(Np n, String written) {
+        for (int c = 0; c < 3; c++) if (written.equals(article(n, c))) return c;
+        return -1;
+    }
+
+    private static String adjStem(String low) {
+        for (String e : new String[]{"en", "em", "er", "es", "e"}) if (low.endsWith(e)) return low.substring(0, low.length() - e.length());
+        return low;
+    }
+
+    /** The noun phrase as it should be in case {@code c}, or null when it is right. */
+    private static String fixed(String s, List<LearnerCheck.Tok> cl, Np n, int c) {
+        String art = article(n, c);
+        if (art == null) return null;
+        LearnerCheck.Tok a = cl.get(n.art);
+        StringBuilder b = new StringBuilder(Character.isUpperCase(a.text.charAt(0)) ? Character.toUpperCase(art.charAt(0)) + art.substring(1) : art);
+        String end = adjEnding(n, c);
+        for (int j = n.art + 1; j < n.noun; j++) b.append(' ').append(adjStem(cl.get(j).low)).append(end);
+        String noun = cl.get(n.noun).text;
+        if (c == DAT && n.gender == 3 && !noun.endsWith("n") && !noun.endsWith("s")) noun = noun + "n";     // den Kindern
+        b.append(' ').append(noun);
+        String was = s.substring(a.start, cl.get(n.noun).end).replaceAll("\\s+", " ");
+        return b.toString().equals(was) ? null : b.toString();
+    }
+
+    private static Exercises.Issue issue(List<LearnerCheck.Tok> cl, Np n, String fix, String rule, String en, String fa) {
+        return LearnerCheck.issue(cl.get(n.art), cl.get(n.noun), fix, rule, en, fa);
+    }
+
+    static List<Exercises.Issue> check(String s, List<LearnerCheck.Tok> cl, LearnerCheck.Words w) {
+        List<Exercises.Issue> out = new ArrayList<>();
+        // the verbs of the clause (finite, infinitive or participle)
+        List<String> verbs = new ArrayList<>();
+        int finite = -1;
+        String finiteLemma = null;
+        for (int i = 0; i < cl.size(); i++) {
+            LearnerCheck.Tok t = cl.get(i);
+            if (!t.text.equals(t.low) && i > 0) continue;
+            String l = LearnerCheck.lemma(t.low, w);
+            if (l == null) continue;
+            verbs.add(l);
+            if (finite < 0 && LearnerCheck.anyFinite(t.low, l)) {
+                finite = i;
+                finiteLemma = t.low.startsWith("möcht") ? "möchten" : l;
+            }
+        }
+        boolean[] done = new boolean[cl.size()];
+        // prepositions
+        for (int i = 0; i + 1 < cl.size(); i++) {
+            String p = cl.get(i).low;
+            int c = DAT_PREPS.contains(p) ? DAT : ACC_PREPS.contains(p) ? ACC : -1;
+            boolean place = false;
+            if (c < 0 && TWO_WAY.contains(p)) {
+                // only when every verb of the clause (but the helping ones) is one of being somewhere:
+                // Ich bin in die Stadt gegangen is right (gehen), Ich wohne in die Stadt is not
+                boolean still = false, moving = false;
+                for (String v : verbs) {
+                    if (STATIC.contains(v)) still = true;
+                    else if (!HELPERS.contains(v)) moving = true;
+                }
+                if (!still || moving) continue;
+                c = DAT;
+                place = true;
+            }
+            if (c < 0) continue;
+            Np n = np(cl, i + 1, w);
+            if (n == null) continue;
+            String fix = fixed(s, cl, n, c);
+            mark(done, n);
+            if (fix == null) continue;
+            String still = null;
+            for (String v : verbs) if (STATIC.contains(v)) still = v;
+            if (place)
+                out.add(issue(cl, n, fix, "CASE_PLACE",
+                        "„" + p + "“ for where something is (" + still + ") takes the dative: „" + fix + "“.",
+                        "„" + p + "“ وقتی جای بودن را می‌گوید (" + still + ") با حالت " + CASE_FA[DAT] + " می‌آید: „" + fix + "“."));
+            else
+                out.add(issue(cl, n, fix, c == DAT ? "CASE_PREP_DATIVE" : "CASE_PREP_ACCUSATIVE",
+                        "„" + p + "“ always takes the " + CASE_EN[c] + ": „" + fix + "“.",
+                        "„" + p + "“ همیشه با حالت " + CASE_FA[c] + " می‌آید: „" + fix + "“."));
+        }
+        // objects of the finite verb: right after it (and after a subject pronoun that follows it)
+        if (finite >= 0 && finiteLemma != null) {
+            int at = finite + 1;
+            if (at < cl.size() && LearnerCheck.persons(cl.get(at), false) != 0) at++;
+            if (at < cl.size() && cl.get(at).low.matches("heute|morgen|gestern|jetzt|gern|gerne|oft|immer|auch|nur|schon|bald")) at++;
+            Np first = at < cl.size() && !done[at] ? np(cl, at, w) : null;
+            if (first != null && finite > 0 && !subjectBefore(cl, finite)) first = null;
+            if (first != null) {
+                Np second = np(cl, first.noun + 1, w);
+                String v = finiteLemma;
+                // a helping verb: the other verb decides (habe … geholfen: helfen)
+                if (HELPERS.contains(v)) for (String o : verbs) if (!HELPERS.contains(o)) v = o;
+                int c = -1;
+                String rule = null;
+                if (TWO_OBJECTS.contains(v) && second != null) {
+                    c = DAT;
+                    rule = "CASE_TWO_OBJECTS";
+                } else if (DAT_VERBS.contains(v)) {
+                    c = DAT;
+                    rule = "CASE_DATIVE_VERB";
+                } else if (ACC_VERBS.contains(v) || TWO_OBJECTS.contains(v)) {
+                    c = ACC;
+                    rule = "CASE_OBJECT";
+                }
+                // an accusative object written as a dative may be a person (Ich kaufe der Mutter Blumen): only a
+                // nominative is surely wrong (Ich sehe der Mann, Ich habe ein Hund)
+                if (c == ACC && caseOf(first, cl.get(first.art).low) != NOM) c = -1;
+                if (c >= 0) {
+                    mark(done, first);
+                    String fix = fixed(s, cl, first, c);
+                    if (fix != null) {
+                        String en, fa;
+                        if (rule.equals("CASE_TWO_OBJECTS")) {
+                            en = "With „" + v + "“ the person is in the dative („" + fix + "“), the thing in the accusative.";
+                            fa = "با „" + v + "“ شخص در حالت دات‌یو می‌آید („" + fix + "“) و چیز در حالت آکوزاتیو.";
+                        } else if (c == DAT) {
+                            en = "„" + v + "“ takes the dative: „" + fix + "“.";
+                            fa = "„" + v + "“ با حالت " + CASE_FA[DAT] + " می‌آید: „" + fix + "“.";
+                        } else {
+                            en = "The object of „" + v + "“ is in the accusative: „" + fix + "“.";
+                            fa = "مفعول „" + v + "“ در حالت " + CASE_FA[ACC] + " می‌آید: „" + fix + "“.";
+                        }
+                        out.add(issue(cl, first, fix, rule, en, fa));
+                    }
+                }
+            }
+        }
+        // any other noun phrase: the adjective's ending after its article (ein schöne Haus → ein schönes Haus)
+        for (int i = 0; i < cl.size(); i++) {
+            if (done[i]) continue;
+            Np n = np(cl, i, w);
+            if (n == null || n.noun == n.art + 1) continue;
+            int c = caseOf(n, cl.get(n.art).low);
+            if (c < 0) continue;
+            mark(done, n);
+            String fix = fixed(s, cl, n, c);
+            if (fix == null) continue;
+            String art = cl.get(n.art).text, g = n.gender == 3 ? "plural" : new String[]{"masculine", "feminine", "neuter"}[n.gender];
+            String gfa = n.gender == 3 ? "جمع" : new String[]{"مذکر", "مؤنث", "خنثی"}[n.gender];
+            out.add(issue(cl, n, fix, "ADJECTIVE_ENDING",
+                    "After „" + art + "“ with a " + g + " noun the adjective ends in -" + adjEnding(n, c) + ": „" + fix + "“.",
+                    "بعد از „" + art + "“ با اسم " + gfa + " صفت با ‎-" + adjEnding(n, c) + " تمام می‌شود: „" + fix + "“."));
+        }
+        return out;
+    }
+
+    /** A subject before the finite verb at {@code v} (a pronoun or noun at the clause start), so what follows is an object. */
+    private static boolean subjectBefore(List<LearnerCheck.Tok> cl, int v) {
+        return LearnerCheck.persons(cl.get(0), false) != 0 || v >= 1 && Character.isUpperCase(cl.get(v - 1).text.charAt(0))
+                || cl.get(v - 1).low.matches("heute|morgen|gestern|jetzt|dann|hier|dort|oft|zuerst|danach");
+    }
+
+    private static void mark(boolean[] done, Np n) {
+        for (int j = n.art; j <= n.noun; j++) done[j] = true;
+    }
+
+    static String lower(String s) {
+        return s.toLowerCase(Locale.GERMAN);
+    }
+}

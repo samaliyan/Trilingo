@@ -40,6 +40,7 @@ public class FeatureTest {
         plurals();
         week();
         meanings();
+        learnerCheck();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -1060,5 +1061,113 @@ public class FeatureTest {
         ok(Examples.hasVerb(Examples.lemmas("نکردم", Lang.FA), "کردن"), "a negative past to its verb");
         ok(!Examples.hasVerb(Examples.lemmas("کار را تمام کردم", Lang.FA), "ملاقات کردن"), "a compound needs its own noun");
         ok(Examples.hasVerb(Examples.lemmas("کار را تمام کردم", Lang.FA), "تمام کردن"), "a compound verb in the past");
+    }
+
+    static String fixed(String s, LearnerCheck.Words w) {
+        List<Exercises.Issue> is = LearnerCheck.check(s, Lang.DE, w);
+        List<Exercises.Issue> sorted = new ArrayList<>(is);
+        sorted.sort((x, y) -> Integer.compare(y.offset, x.offset));
+        String out = s;
+        for (Exercises.Issue i : sorted) out = out.substring(0, i.offset) + i.replacements.get(0) + out.substring(i.offset + i.length);
+        return out;
+    }
+
+    /** The app's own sentence check: the mistakes learners make most, each with its whole correction. */
+    static void learnerCheck() throws IOException {
+        LearnerCheck.Words w = LearnerCheck.words(Dict.read(Lang.DE, new FileInputStream(A + "dict_de.txt")),
+                Nouns.read(new FileInputStream(A + "de_nouns.txt")));
+        String[][] fix = {
+                {"Ich möchte dich nicht täusch.", "Ich möchte dich nicht täuschen."},
+                {"Wir müssen morgen früh aufsteht.", "Wir müssen morgen früh aufstehen."},
+                {"Ich habe vergessen, dich anzurufe.", "Ich habe vergessen, dich anzurufe."},       // not a form it knows: left alone
+                {"Er hat keine Zeit, das Buch zu liest.", "Er hat keine Zeit, das Buch zu lesen."},
+                {"Ich glaube, dass sie hat recht.", "Ich glaube, dass sie recht hat."},
+                {"Ich weiß nicht, ob ich kann kommen.", "Ich weiß nicht, ob ich kommen kann."},
+                {"Wenn du kommst morgen, kochen wir.", "Wenn du morgen kommst, kochen wir."},
+                {"Ich frage, ob er fängt bald an.", "Ich frage, ob er bald anfängt."},
+                {"Jetzt wir essen.", "Jetzt essen wir."},
+                {"Im Sommer wir fahren ans Meer.", "Im Sommer fahren wir ans Meer."},
+                {"Sie ist nach Paris geflogen.", "Sie ist nach Paris geflogen."},
+                {"Du hast spät eingeschlafen.", "Du bist spät eingeschlafen."},
+                {"Wir sind viel gelernt.", "Wir haben viel gelernt."},
+                {"Ich habe ein Buch gelest.", "Ich habe ein Buch gelesen."},
+                {"Er fernsieht jeden Abend.", "Er sieht jeden Abend fern."},
+                {"Du gehe nach Hause.", "Du gehst nach Hause."},
+                {"Ich fahrt morgen.", "Ich fahre morgen."},
+        };
+        for (String[] f : fix) eq(f[1], fixed(f[0], w), "fixed: " + f[0]);
+        String[] right = {"Er hat das Auto in die Garage gefahren.", "Das Essen ist gekocht.", "Ich bin verheiratet.",
+                "Das Haus wird gebaut.", "Er muss gehen.", "Ich habe ihn kommen sehen.", "Morgen fahre ich.",
+                "Weil ich müde bin, schlafe ich.", "Dass er kommt, freut mich.", "Ich möchte, dass du bleibst.",
+                "Meine Schwester und ich wohnen hier.", "Sie hat Hunger.", "Ich bin einkaufen.", "Heute Abend kochen wir.",
+                "Er sagt, dass wir das machen können.", "Ich rufe dich an.", "Wir kaufen ein.", "Ich habe nichts zu essen.",
+                "Das ist schwer zu verstehen.", "Als ich jung war, spielte ich Fußball.", "Ich habe gut geschlafen.",
+                "Gestern war ich krank.", "Er wird müde.", "Ich habe Kochen gelernt.", "Du kannst gut kochen."};
+        for (String r : right) eq(0, LearnerCheck.check(r, Lang.DE, w).size(), "right: " + r);
+
+        // every finding has its rule, its explanation in English and Persian, and a lesson
+        List<Exercises.Issue> is = LearnerCheck.check("Ich weiß, dass er ist krank.", Lang.DE, w);
+        eq(1, is.size(), "one mistake");
+        ok(is.get(0).message.contains("dass") && is.get(0).persian.contains("dass"), "explained in English and Persian");
+        eq("de-weil-dass", LearnerCheck.lesson(is.get(0).rule), "its lesson");
+        eq(0, LearnerCheck.check("I go home.", Lang.EN, w).size(), "German rules only for German");
+
+        // with LanguageTool: the app's finding over LanguageTool's for the same word; a verb cut short gets its form first
+        List<Exercises.Issue> lt = new ArrayList<>();
+        lt.add(new Exercises.Issue(23, 6, "Möglicher Tippfehler gefunden.", Arrays.asList("keusch", "Zeug"), "GERMAN_SPELLER_RULE"));
+        List<Exercises.Issue> both = LearnerCheck.merge("Ich möchte dich nicht täusch.", lt,
+                LearnerCheck.check("Ich möchte dich nicht täusch.", Lang.DE, w), Lang.DE, w);
+        eq(1, both.size(), "one mark for täusch");
+        eq("täuschen", both.get(0).replacements.get(0), "the app's correction");
+        lt.clear();
+        lt.add(new Exercises.Issue(4, 6, "Möglicher Tippfehler gefunden.", Arrays.asList("keusch"), "GERMAN_SPELLER_RULE"));
+        both = LearnerCheck.merge("Ich täusch mich.", lt, new ArrayList<>(), Lang.DE, w);
+        eq(Arrays.asList("täusche", "keusch"), both.get(0).replacements, "the verb's form for ich first");
+
+        // case: the article and adjective the sentence needs
+        String[][] cases = {
+                {"Ich fahre mit die Straßenbahn.", "Ich fahre mit der Straßenbahn."},
+                {"Das Geschenk ist für der Vater.", "Das Geschenk ist für den Vater."},
+                {"Wir sitzen in die Küche.", "Wir sitzen in der Küche."},
+                {"Ich habe der Schlüssel.", "Ich habe den Schlüssel."},
+                {"Er hilft die Nachbarin.", "Er hilft der Nachbarin."},
+                {"Sie zeigt die Touristin das Museum.", "Sie zeigt der Touristin das Museum."},
+                {"Das ist ein interessante Buch.", "Das ist ein interessantes Buch."},
+                {"Ich spiele mit die Kinder.", "Ich spiele mit den Kindern."},
+                {"Die Kinder spielt im Hof.", "Die Kinder spielen im Hof."},
+        };
+        for (String[] f : cases) eq(f[1], fixed(f[0], w), "case: " + f[0]);
+        String[] caseRight = {"Ich lege das Buch auf den Tisch.", "Das Buch liegt auf dem Tisch.", "Ich kaufe meiner Mutter Blumen.",
+                "Ich bin in die Stadt gegangen.", "Ich habe der Frau geholfen.", "Ich warte auf den Bus.", "Der Mann sieht den Hund.",
+                "Den Mann sehe ich nicht.", "Ich gehe in den Park.", "Er ist ein guter Lehrer."};
+        for (String r : caseRight) eq(0, LearnerCheck.check(r, Lang.DE, w).size(), "case right: " + r);
+        is = LearnerCheck.check("Er fährt mit der Bus.", Lang.DE, w);
+        eq("de-prep-dative", LearnerCheck.lesson(is.get(0).rule), "the dative prepositions' lesson");
+        ok(is.get(0).persian.contains("دات‌یو"), "the case named in Persian");
+
+        // English: the two mistakes LanguageTool lets pass
+        eq("I saw him yesterday.", fixedEn("I have seen him yesterday."), "past with a finished time");
+        eq("People are nice.", fixedEn("People is nice."), "people is plural");
+        eq(0, EnglishCheck.check("I have lived here since 2010.").size(), "since: the perfect is right");
+        eq(0, EnglishCheck.check("A person is nice.").size(), "a singular noun");
+
+        // LanguageTool's findings explained in Persian: by rule, else by category
+        Exercises.Issue sp = new Exercises.Issue(0, 3, "Möglicher Tippfehler gefunden.", new ArrayList<>(), "GERMAN_SPELLER_RULE");
+        eq("احتمالاً غلط املایی است.", CheckMessages.persian(sp), "spelling");
+        Exercises.Issue g = new Exercises.Issue(0, 3, "x", new ArrayList<>(), "SOME_NEW_RULE");
+        eq(null, CheckMessages.persian(g), "an unknown rule without a category");
+        g.category = "GRAMMAR";
+        eq("احتمالاً غلط دستوری است.", CheckMessages.persian(g), "an unknown grammar rule");
+        List<Exercises.Issue> parsed = Exercises.parseCheck("{\"matches\":[{\"offset\":0,\"length\":3,\"message\":\"m\",\"replacements\":[],"
+                + "\"rule\":{\"id\":\"DE_CASE\",\"category\":{\"id\":\"CASING\"}}}]}");
+        eq("CASING", parsed.get(0).category, "the category read");
+    }
+
+    static String fixedEn(String s) {
+        String out = s;
+        List<Exercises.Issue> is = new ArrayList<>(EnglishCheck.check(s));
+        is.sort((x, y) -> Integer.compare(y.offset, x.offset));
+        for (Exercises.Issue i : is) out = out.substring(0, i.offset) + i.replacements.get(0) + out.substring(i.offset + i.length);
+        return out;
     }
 }
