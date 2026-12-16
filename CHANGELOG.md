@@ -6,7 +6,7 @@
 - **A new reader**: the story in paragraphs, like a book; the key words (with their meanings) before it starts; the translations on or off (sentence under sentence); four text sizes; read aloud with the sentence being said marked and kept in view, normally or slowly, from the start or from a tapped word ("Play from here").
 - **A tap on a word** gives its meaning, the translation of its sentence, Save and Open in Translate; the words looked up are listed at the end, all saved to the Notebook with one tap.
 - **Where you were**: a story opens where it was left, its answers kept between sittings; the list shows how far each story is, a Continue card for the last one, and the series' next episode. At the end: the score, word order and listening from the story, and the next story.
-- **A new folder from the Save list**: saving a word (the star, words from a text, moving a word) offers "+ New folder…", which asks for the folder's name; each folder shows its number of words.
+- **A new folder from the Save list**: saving a word (the star, words from a text, moving a word) offers "+ New folder…", which asks for the folder's name; each folder shows its number of words, and "No folder" is now "Without a folder" (it was easily read as "New folder").
 
 ## 1.60 — 2026-12-15
 

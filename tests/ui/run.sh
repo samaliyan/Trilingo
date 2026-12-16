@@ -1055,7 +1055,7 @@ shot 03z18_text_words_folder 0.5
 # the list offers each folder with its number of words, and a new folder asked by name
 expect "a folder with its words" "^Class  ·  \d+ words?$"
 expect "new folder option" "^\+ New folder…$"
-tap "No folder"
+tap "Without a folder"
 sleep 1.5
 expect "No new words at this level"
 back

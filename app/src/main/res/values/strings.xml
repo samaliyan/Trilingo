@@ -253,8 +253,8 @@
     <string name="word_saved">Saved</string>
     <string name="word_unsaved">Removed from saved words</string>
     <string name="save_to">Save to</string>
-    <string name="no_folder">No folder</string>
-    <string name="no_folder_n">No folder  %1$d</string>
+    <string name="no_folder">Without a folder</string>
+    <string name="no_folder_n">Without a folder  %1$d</string>
     <string name="saved_words">Saved words</string>
     <string name="all_words">All  %1$d</string>
     <string name="new_folder">+ New folder</string>
