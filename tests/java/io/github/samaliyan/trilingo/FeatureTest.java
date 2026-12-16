@@ -1097,7 +1097,7 @@ public class FeatureTest {
                 {"Ich fahrt morgen.", "Ich fahre morgen."},
         };
         for (String[] f : fix) eq(f[1], fixed(f[0], w), "fixed: " + f[0]);
-        String[] right = {"Er hat das Auto in die Garage gefahren.", "Das Essen ist gekocht.", "Ich bin verheiratet.",
+        String[] right = {"Hat dir der Film gefallen?", "Ich habe einen Brief bekommen.", "Er ist vom Baum gefallen.", "Er hat das Auto in die Garage gefahren.", "Das Essen ist gekocht.", "Ich bin verheiratet.",
                 "Das Haus wird gebaut.", "Er muss gehen.", "Ich habe ihn kommen sehen.", "Morgen fahre ich.",
                 "Weil ich müde bin, schlafe ich.", "Dass er kommt, freut mich.", "Ich möchte, dass du bleibst.",
                 "Meine Schwester und ich wohnen hier.", "Sie hat Hunger.", "Ich bin einkaufen.", "Heute Abend kochen wir.",

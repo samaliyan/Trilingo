@@ -501,21 +501,26 @@ final class LearnerCheck {
     // Ich habe nach Hause gegangen → bin; Ich bin eine Pizza gegessen → habe
     private static Exercises.Issue perfectAux(String s, List<Tok> cl, Words w) {
         Tok last = cl.get(cl.size() - 1);
+        // the participle of every verb it can come from: gefallen is of gefallen (haben) as well as of fallen (sein)
         String l = null;
-        for (String c : GermanVerbs.lemmas(last.low)) if (w.verb(c) && last.low.equals(participle(c))) {
-            l = c;
-            break;
+        boolean allSein = true, allHaben = true;
+        List<String> from = new ArrayList<>(GermanVerbs.lemmas(last.low));
+        if (!from.contains(last.low)) from.add(last.low);
+        for (String c : from) if (w.verb(c) && last.low.equals(participle(c))) {
+            if (l == null) l = c;
+            allSein &= seinVerb(c) && !SEIN_OR_HABEN.contains(c);
+            allHaben &= ALWAYS_HABEN.contains(c);
         }
         if (l == null) return null;
         for (int k = 0; k < cl.size() - 1; k++) {
             Tok a = cl.get(k);
-            if (haben(a.low) && seinVerb(l) && !SEIN_OR_HABEN.contains(l)) {
+            if (haben(a.low) && allSein) {
                 String to = swap(a.low, HABEN_PRES, HABEN_PAST, SEIN_PRES, SEIN_PAST);
                 return issue(a, a, caseLike(a.text, to), "PERFECT_SEIN",
                         "„" + l + "“ forms the perfect with „sein“ (a change of place or state): „" + to + " … " + last.low + "“.",
                         "„" + l + "“ در زمان کامل با „sein“ می‌آید (حرکت یا تغییر حالت): „" + to + " … " + last.low + "“.");
             }
-            if (sein(a.low) && ALWAYS_HABEN.contains(l) && personSubject(cl, k)) {
+            if (sein(a.low) && allHaben && personSubject(cl, k)) {
                 String to = swap(a.low, SEIN_PRES, SEIN_PAST, HABEN_PRES, HABEN_PAST);
                 return issue(a, a, caseLike(a.text, to), "PERFECT_HABEN",
                         "„" + l + "“ forms the perfect with „haben“: „" + to + " … " + last.low + "“.",
@@ -568,7 +573,7 @@ final class LearnerCheck {
             if (aux < 0 || aux > 2 || !last.text.equals(last.low) || !w.verb(last.low) || MODAL_INF.contains(last.low)) return out;
             if (ERSATZ.contains(last.low) && lemma(before.low, w) != null) return out;
             String pp = participle(last.low);
-            if (pp == null) return out;
+            if (pp == null || pp.equals(last.low)) return out;   // gefallen, bekommen: already the participle
             out.add(issue(last, last, pp, "PERFECT_PARTICIPLE",
                     "With „" + cl.get(aux).low + "“ the perfect needs the participle: „" + pp + "“.",
                     "با „" + cl.get(aux).low + "“ برای زمان کامل اسم مفعول (Partizip II) لازم است: „" + pp + "“."));
