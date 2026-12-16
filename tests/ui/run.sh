@@ -1019,11 +1019,15 @@ back
 # 3z15f. Which meaning (1.13): put on as wear, not as put
 open_app
 type_text "put%son"
-wait_for "meanings" "^Which meaning\?$" 25
+# the translation first; the meanings under it (1.63), seen once the keyboard is closed
+wait_for "put on translated" "^From English" 25
+if keyboard_up 1; then back; fi
+scroll_to "meanings" "^Which meaning\?$"
 expect "wear" "^wear$"
 tap "wear" "^wear$"
+sleep 3
+scroll_top
 wait_for "wear in Persian" "^پوشیدن$" 25
-back
 scroll_to "German follows" "(?i)^(tragen|anziehen|anhaben)$"
 shot 03z15f_put_on_wear 1
 # its meaning has a drawing of that meaning (a person dressing), not a photo of another one
@@ -1040,12 +1044,16 @@ sleep 0.6
 # 3z15h. Meanings of one kind (1.63): Schloss is a castle or a lock; choosing the lock changes the English
 open_app
 type_text "Schloss"
-wait_for "meanings of one kind" "^Which meaning\?$" 25
+wait_for "Schloss translated" "^ENGLISH$" 25
+# the translation stays at the top: the meanings sit under the first translation
+if keyboard_up 1; then back; fi
+scroll_to "meanings of one kind" "^Which meaning\?$"
 expect "the castle" "^قلعه$"
 expect "the lock" "^قفل$"
 tap "the lock" "^قفل$"
+sleep 3
+scroll_top
 wait_for "lock in English" "(?i)^(the )?lock$" 25
-back
 shot 03z15h_schloss_lock 1
 
 # 3z16. Words from a text (shared text → the new words at your level → save them)

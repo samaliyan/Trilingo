@@ -287,8 +287,14 @@ final class Examples {
                 Set<String> exp = expected == null ? null : expected.get(targets[k]);
                 if (exp != null) {
                     Set<String> tw = wordSet(tr);
+                    Set<String> forms = null;
                     for (String e : exp) {
-                        if (has(tw, e) || (e.contains(" ") && tr.toLowerCase(Locale.ROOT).contains(e))) {
+                        boolean hit = has(tw, e) || (e.contains(" ") && tr.toLowerCase(Locale.ROOT).contains(e));
+                        if (!hit) {
+                            if (forms == null) forms = lemmas(tr, targets[k]);
+                            hit = hasVerb(forms, e);
+                        }
+                        if (hit) {
                             s += 2;
                             of = true;
                             break;
@@ -340,6 +346,43 @@ final class Examples {
         if (e.contains(" ") || e.length() < 4) return false;
         for (String w : words) if (w.startsWith(e) && w.length() - e.length() <= 3) return true;
         return false;
+    }
+
+    /**
+     * A sentence's words with the base forms of its verbs, for {@link #hasVerb}: hits → hit, met → meet,
+     * trifft/getroffen → treffen, می‌زند/زد/نزدم → زدن, کنند → کردن. Persian is unified, the rest lower case.
+     */
+    static Set<String> lemmas(String text, Lang lang) {
+        Set<String> out = new HashSet<>();
+        String t = lang == Lang.FA ? Text.unifyPersian(text) : text.toLowerCase(Locale.ROOT);
+        for (String w : t.split("[^\\p{L}\\p{M}\\u200c]+")) {
+            String x = w.replace("\u200c", "");
+            if (x.isEmpty()) continue;
+            out.add(x);
+            if (lang == Lang.EN) {
+                String b = EnglishVerbs.lemma(x);
+                if (b != null) out.add(b);
+            } else if (lang == Lang.DE) {
+                for (String b : GermanVerbs.lemmas(x)) out.add(b.toLowerCase(Locale.ROOT));
+            } else {
+                String b = PersianVerbs.infinitiveOf(w);
+                if (b == null) b = PersianVerbs.infinitiveOfBare(w);
+                if (b != null) out.add(Text.unifyPersian(b));
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Whether a sentence ({@code forms}: its {@link #lemmas}) has the expected word in any form of a verb: hit in
+     * "He hits the ball", زدن in «او توپ را می‌زند», ملاقات کردن in «دیروز او را ملاقات کردم» (each word of a
+     * compound verb, its verb in any form).
+     */
+    static boolean hasVerb(Set<String> forms, String e) {
+        String x = Text.hasPersian(e) ? Text.unifyPersian(e).replace("\u200c", "") : e.toLowerCase(Locale.ROOT);
+        if (x.isEmpty()) return false;
+        for (String w : x.split(" ")) if (!w.isEmpty() && !forms.contains(w)) return false;
+        return true;
     }
 
     /**

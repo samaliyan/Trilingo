@@ -999,7 +999,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         View nounRow = typedNounRow(l);
         if (nounRow != null) content.addView(nounRow);
         View senseRow = senseRow(l);
-        if (senseRow != null) content.addView(senseRow);
+        boolean meaningFirst = MeaningView.shows(l) && store.meaningFirst();
+        // the meanings to choose from: above the picture when the meaning comes first, else under the first
+        // translation, so that the answer stays at the top on a small screen with the keyboard up
+        if (senseRow != null && meaningFirst) content.addView(senseRow);
         if (corrected) content.addView(correctedRow(l.query));
         else if (suggestion != null) content.addView(suggestionRow(suggestion));
         if (suggestionCard) {
@@ -1051,7 +1054,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             for (Lookup.Result r : l.shownIn(store.shownTranslations())) {
                 first.addView(card(l, r));
                 if (falseFriend != null && falseFriend.getParent() == null) first.addView(falseFriend);
+                if (senseRow != null && senseRow.getParent() == null) first.addView(senseRow);
             }
+            if (senseRow != null && senseRow.getParent() == null) first.addView(senseRow);
             if (falseFriend != null && falseFriend.getParent() == null) first.addView(falseFriend);
             first.addView(familyCard(l));
             if (actions != null) first.addView(actions);

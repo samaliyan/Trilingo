@@ -1029,5 +1029,36 @@ public class FeatureTest {
         eq(2, ex.size(), "only the bench sentences");
         for (Examples.Example e : ex) ok(!e.text.contains("zu"), "not the bank's: " + e.text);
         eq(3, Examples.select(cs, Lang.DE, exp, 5, false).size(), "without a chosen meaning: all, ranked");
+
+        // a verb's meaning: its sentences have it in any form (hits, met, می‌زند, ملاقات کردم)
+        cs = new ArrayList<>();
+        String[][] tr = {
+                {"Er trifft den Ball.", "He hits the ball.", "او به توپ ضربه می\u200cزند."},
+                {"Der Pfeil traf das Ziel.", "The arrow struck the target.", "تیر به هدف زد."},
+                {"Ich habe ihn gestern getroffen.", "I met him yesterday.", "دیروز او را ملاقات کردم."},
+                {"Wir treffen uns morgen.", "We will see each other tomorrow.", "فردا همدیگر را می\u200cبینیم."}};
+        for (String[] x : tr) {
+            Map<Lang, String> t = new java.util.EnumMap<>(Lang.class);
+            t.put(Lang.EN, x[1]);
+            t.put(Lang.FA, x[2]);
+            cs.add(new Examples.Candidate(new Examples.Example(x[0], t), new boolean[]{true, true}));
+        }
+        rs = new ArrayList<>();
+        rs.add(res(Lang.EN, "hit", "verb", "hit"));
+        rs.add(res(Lang.FA, "زدن", "verb", "زدن"));
+        ex = Examples.select(cs, Lang.DE, Examples.expected(new Lookup("treffen", Lang.DE, rs, "t", 1, "", "", "hit")), 5, true);
+        eq(2, ex.size(), "treffen as زدن: hits, زد " + ex.size());
+        for (Examples.Example e : ex) ok(!e.text.contains("getroffen") && !e.text.contains("morgen"), "not the meeting: " + e.text);
+        rs = new ArrayList<>();
+        rs.add(res(Lang.EN, "meet", "verb", "meet"));
+        rs.add(res(Lang.FA, "ملاقات کردن", "verb", "ملاقات کردن"));
+        ex = Examples.select(cs, Lang.DE, Examples.expected(new Lookup("treffen", Lang.DE, rs, "t", 1, "", "", "meet")), 5, true);
+        eq(1, ex.size(), "treffen as ملاقات کردن: met, ملاقات کردم");
+        eq("Ich habe ihn gestern getroffen.", ex.isEmpty() ? "" : ex.get(0).text, "the meeting sentence");
+        Set<String> f = Examples.lemmas("Er hat ihn getroffen und traf sie.", Lang.DE);
+        ok(f.contains("treffen"), "German forms to the verb " + f);
+        ok(Examples.hasVerb(Examples.lemmas("نکردم", Lang.FA), "کردن"), "a negative past to its verb");
+        ok(!Examples.hasVerb(Examples.lemmas("کار را تمام کردم", Lang.FA), "ملاقات کردن"), "a compound needs its own noun");
+        ok(Examples.hasVerb(Examples.lemmas("کار را تمام کردم", Lang.FA), "تمام کردن"), "a compound verb in the past");
     }
 }
