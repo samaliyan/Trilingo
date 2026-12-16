@@ -312,12 +312,12 @@ Die Party ist sehr schön.	جشن خیلی خوب است.	The party is lovely.
 Die Gäste essen, trinken und tanzen.	مهمان‌ها می‌خورند، می‌نوشند و می‌رقصند.	The guests eat, drink and dance.
 Um zehn Uhr bringt Parisa den Kuchen mit Kerzen.	ساعت ده پریسا کیک را با شمع می‌آورد.	At ten o'clock Parisa brings in the cake with candles.
 Alle singen für Lena.	همه برای لنا آواز تولد می‌خوانند.	Everyone sings for Lena.
-Der Kuchen schmeckt allen sehr gut.	کیک به دهان همه خیلی خوش‌مزه است.	Everyone loves the cake.
+Der Kuchen schmeckt allen sehr gut.	همه کیک را خیلی دوست دارند.	Everyone loves the cake.
 Ein Mann fragt: „Ist das Safran? Kannst du mir das Rezept geben?“	مردی می‌پرسد: «این زعفران است؟ دستورش را به من می‌دهی؟»	A man asks: “Is that saffron? Can you give me the recipe?”
 
 Um eins geht Parisa nach Hause.	ساعت یک پریسا به خانه برمی‌گردد.	At one o'clock Parisa goes home.
 Sie ist müde, aber glücklich.	خسته است، اما خوشحال.	She is tired but happy.
-Jetzt kennt sie viele nette Leute im Haus.	حالا آدم‌های خوب زیادی را در ساختمان می‌شناسد.	Now she knows lots of nice people in the building.
+Jetzt kennt sie viele nette Leute.	حالا آدم‌های خوب زیادی را می‌شناسد.	Now she knows lots of nice people.
 
 ? Wo findet Parisa die Einladung?	Im Briefkasten	An der Tür	Im Büro
 ? Warum ist Lena gestresst?	Das Essen ist nicht fertig	Sie hat kein Geschenk	Die Gäste kommen nicht
@@ -365,7 +365,7 @@ Im Zug sprechen sie viel, und die Fahrt ist schnell vorbei.	در قطار زیا
 
 In Münster wartet Wahid schon am Gleis.	در مونستر وحید از قبل روی سکو منتظر است.	In Münster Wahid is already waiting on the platform.
 „Na, wie war die Fahrt?“	«خب، سفر چطور بود؟»	“So, how was the journey?”
-Farid lacht: „Der Zug war zu spät, aber die Fahrt war sehr schön.“	فرید می‌خندد: «قطار دیر کرد، ولی سفر خیلی خوب بود.»	Farid laughs: “The train was late, but the journey was really nice.”
+Farid lacht: „Der Zug hatte Verspätung, aber die Fahrt war sehr schön.“	فرید می‌خندد: «قطار دیر کرد، ولی سفر خیلی خوب بود.»	Farid laughs: “The train was late, but the journey was really nice.”
 
 ? Warum geht Farid zum Schalter?	Der Automat nimmt seine Karte nicht	Er möchte Kaffee kaufen	Er sucht seinen Cousin
 ? Wie viel Verspätung hat der Zug?	Dreißig Minuten	Zehn Minuten	Eine Stunde
@@ -398,18 +398,18 @@ Maryam hat den Vermieter sofort angerufen.	مریم فوراً به صاحب‌�
 Heute Nachmittag besichtigt sie die Wohnung.	امروز بعدازظهر خانه را می‌بیند.	This afternoon she is viewing the flat.
 Vor dem Haus warten schon sechs andere Leute.	جلوی ساختمان از قبل شش نفر دیگر منتظرند.	Six other people are already waiting in front of the building.
 Maryam ist nervös, weil sie diese Wohnung wirklich möchte.	مریم مضطرب است، چون واقعاً این خانه را می‌خواهد.	Maryam is nervous because she really wants this flat.
-Der Vermieter heißt Herr Schulz und ist etwa sechzig Jahre alt.	اسم صاحب‌خانه آقای شولتس است و حدود شصت سال دارد.	The landlord is called Mr Schulz and is about sixty years old.
+Der Vermieter heißt Herr Krüger und ist etwa sechzig Jahre alt.	اسم صاحب‌خانه آقای کروگر است و حدود شصت سال دارد.	The landlord is called Mr Krüger and is about sixty years old.
 Er zeigt allen die Zimmer, das Bad und den Keller.	او اتاق‌ها، حمام و انباری زیرزمین را به همه نشان می‌دهد.	He shows everyone the rooms, the bathroom and the cellar.
 
 Die Zimmer sind hell und die Miete ist nicht zu hoch.	اتاق‌ها روشن هستند و اجاره هم زیاد بالا نیست.	The rooms are bright and the rent is not too high.
 Die Kaution beträgt zwei Monatsmieten.	ودیعه به اندازه‌ی اجاره‌ی دو ماه است.	The deposit is two months' rent.
 Maryam stellt viele Fragen, zum Beispiel nach den Nebenkosten.	مریم سؤال‌های زیادی می‌پرسد، مثلاً درباره‌ی هزینه‌های جانبی.	Maryam asks lots of questions, for example about the service charges.
-Herr Schulz antwortet geduldig und freundlich.	آقای شولتس با حوصله و مهربانی جواب می‌دهد.	Mr Schulz answers patiently and kindly.
+Herr Krüger antwortet geduldig und freundlich.	آقای کروگر با حوصله و مهربانی جواب می‌دهد.	Mr Krüger answers patiently and kindly.
 
-Nach der Besichtigung spricht Maryam kurz mit Herrn Schulz.	بعد از بازدید، مریم کمی با آقای شولتس حرف می‌زند.	After the viewing Maryam talks briefly to Mr Schulz.
+Nach der Besichtigung spricht Maryam kurz mit Herrn Krüger.	بعد از بازدید، مریم کمی با آقای کروگر حرف می‌زند.	After the viewing Maryam talks briefly to Mr Krüger.
 „Ich arbeite seit fünf Jahren als Krankenpflegerin“, sagt sie.	می‌گوید: «پنج سال است که پرستارم.»	"I have been working as a nurse for five years," she says.
 „Meine Tochter und ich sind ruhig und zuverlässig.“	«من و دخترم آدم‌های آرام و قابل اعتمادی هستیم.»	"My daughter and I are quiet and reliable."
-Herr Schulz lächelt und sagt: „Schicken Sie mir bitte Ihre Unterlagen.“	آقای شولتس لبخند می‌زند و می‌گوید: «لطفاً مدارکتان را برایم بفرستید.»	Mr Schulz smiles and says, "Please send me your documents."
+Herr Krüger lächelt und sagt: „Schicken Sie mir bitte Ihre Unterlagen.“	آقای کروگر لبخند می‌زند و می‌گوید: «لطفاً مدارکتان را برایم بفرستید.»	Mr Krüger smiles and says, "Please send me your documents."
 Er möchte ihren Arbeitsvertrag und die letzten drei Gehaltsabrechnungen sehen.	او می‌خواهد قرارداد کار و سه فیش حقوقی آخرش را ببیند.	He wants to see her employment contract and her last three payslips.
 
 Am Abend schickt Maryam alle Dokumente per E-Mail.	شب، مریم همه‌ی مدارک را ایمیل می‌کند.	In the evening Maryam sends all the documents by email.
@@ -419,7 +419,7 @@ Sara fragt immer wieder: „Mama, bekommen wir die Wohnung?“	سارا مدام
 „Ich weiß es noch nicht“, antwortet Maryam.	مریم جواب می‌دهد: «هنوز نمی‌دانم.»	"I don't know yet," Maryam answers.
 
 Am Donnerstag klingelt endlich ihr Handy.	پنجشنبه بالاخره گوشی‌اش زنگ می‌خورد.	On Thursday her phone finally rings.
-„Frau Rahimi, Sie bekommen die Wohnung“, sagt Herr Schulz.	آقای شولتس می‌گوید: «خانم رحیمی، خانه مال شماست.»	"Ms Rahimi, the flat is yours," says Mr Schulz.
+„Frau Rahimi, Sie bekommen die Wohnung“, sagt Herr Krüger.	آقای کروگر می‌گوید: «خانم رحیمی، خانه مال شماست.»	"Ms Rahimi, the flat is yours," says Mr Krüger.
 Maryam kann es kaum glauben und ruft sofort ihre Schwester an.	مریم باورش نمی‌شود و فوراً به خواهرش زنگ می‌زند.	Maryam can hardly believe it and rings her sister at once.
 Eine Woche später unterschreibt sie den Mietvertrag.	یک هفته بعد قرارداد اجاره را امضا می‌کند.	A week later she signs the tenancy agreement.
 
@@ -429,7 +429,7 @@ Am ersten Abend essen die beiden zusammen auf dem Balkon.	شب اول، آن د�
 „Hier sind wir zu Hause“, sagt Sara und lacht.	سارا می‌خندد و می‌گوید: «این‌جا خانه‌ی ماست.»	"This is our home," says Sara, laughing.
 
 ? Warum sucht Maryam eine neue Wohnung?	Die alte ist zu klein und zu teuer	Sie hat einen neuen Job	Sara geht auf eine neue Schule
-? Was möchte Herr Schulz sehen?	Arbeitsvertrag und Gehaltsabrechnungen	Ihren Pass und ihr Visum	Ein Foto von ihrer Tochter
+? Was möchte Herr Krüger sehen?	Arbeitsvertrag und Gehaltsabrechnungen	Ihren Pass und ihr Visum	Ein Foto von ihrer Tochter
 ? Wann ziehen Maryam und Sara ein?	Im Juni	Im Mai	Im August
 
 # Beim Arzt | A2 | پیش دکتر | At the doctor's
@@ -446,7 +446,7 @@ Seit gestern hat er Halsschmerzen und Fieber.	از دیروز گلودرد و ت
 In der Nacht hat er schlecht geschlafen, weil er so stark gehustet hat.	شب بد خوابید، چون خیلی سرفه کرد.	He slept badly last night because he was coughing so much.
 Am Morgen fühlt er sich sehr schwach.	صبح احساس ضعف شدیدی می‌کند.	In the morning he feels very weak.
 
-Er misst das Fieber: achtunddreißig Komma fünf.	تبش را اندازه می‌گیرد: سی و هشت و نیم.	He takes his temperature: thirty-eight point five.
+Er misst Fieber: achtunddreißig Komma fünf.	تبش را اندازه می‌گیرد: سی و هشت و نیم.	He takes his temperature: thirty-eight point five.
 Seine Frau Shirin macht ihm einen heißen Tee mit Honig.	همسرش شیرین برایش یک چای داغ با عسل درست می‌کند.	His wife Shirin makes him a hot tea with honey.
 Er möchte nicht zur Arbeit gehen, aber er braucht eine Krankmeldung.	نمی‌خواهد سر کار برود، اما گواهی استعلاجی لازم دارد.	He doesn't want to go to work, but he needs a sick note.
 
@@ -468,9 +468,9 @@ Sein Kopf tut weh, und ihm ist kalt.	سرش درد می‌کند و سردش ا�
 
 Endlich ruft ihn die Ärztin auf.	بالاخره خانم دکتر اسمش را صدا می‌زند.	At last the doctor calls him in.
 Sie untersucht ihn und schaut in seinen Hals.	او را معاینه می‌کند و به گلویش نگاه می‌کند.	She examines him and looks into his throat.
-Dann hört sie seine Lunge ab und misst das Fieber.	بعد صدای ریه‌اش را گوش می‌دهد و تبش را اندازه می‌گیرد.	Then she listens to his lungs and takes his temperature.
+Dann hört sie seine Lunge ab und misst Fieber.	بعد صدای ریه‌اش را گوش می‌دهد و تبش را اندازه می‌گیرد.	Then she listens to his lungs and takes his temperature.
 „Sie haben eine starke Erkältung, aber keine Grippe“, sagt sie.	می‌گوید: «سرماخوردگی شدیدی دارید، اما آنفولانزا نیست.»	"You have a bad cold, but not flu," she says.
-„Sie sollen viel trinken und drei Tage im Bett bleiben.“	«باید زیاد مایعات بنوشید و سه روز در رختخواب بمانید.»	"You should drink a lot and stay in bed for three days."
+„Sie sollten viel trinken und drei Tage im Bett bleiben.“	«باید زیاد مایعات بنوشید و سه روز در رختخواب بمانید.»	"You should drink a lot and stay in bed for three days."
 
 Reza fragt: „Brauche ich Antibiotika?“	رضا می‌پرسد: «آنتی‌بیوتیک لازم دارم؟»	Reza asks, "Do I need antibiotics?"
 „Nein, die helfen bei einer Erkältung nicht“, erklärt die Ärztin geduldig.	خانم دکتر با حوصله توضیح می‌دهد: «نه، آنتی‌بیوتیک برای سرماخوردگی فایده ندارد.»	"No, they don't help with a cold," the doctor explains patiently.
@@ -516,7 +516,7 @@ Sie erklärt alles langsam und lacht viel.	همه‌چیز را آرام توض�
 Um sechs Uhr öffnet der Laden.	ساعت شش مغازه باز می‌شود.	At six o'clock the shop opens.
 Jetzt steht Leila an der Theke und verkauft Brot und Kuchen.	حالا لیلا پشت پیشخوان ایستاده و نان و کیک می‌فروشد.	Now Leila stands at the counter and sells bread and cake.
 Viele Kunden sind freundlich und geduldig.	بیشتر مشتری‌ها مهربان و صبور هستند.	Many customers are friendly and patient.
-Ein Mann bestellt jeden Morgen dasselbe: zwei Brötchen und einen Kaffee.	مردی هر روز صبح همان سفارش را می‌دهد: دو نان کوچک و یک قهوه.	One man orders the same thing every morning: two rolls and a coffee.
+Anja sagt: „Dieser Mann bestellt jeden Morgen dasselbe: zwei Brötchen und einen Kaffee.“	آنیا می‌گوید: «این آقا هر روز صبح همین را سفارش می‌دهد: دو نان کوچک و یک قهوه.»	Anja says, "This man orders the same thing every morning: two rolls and a coffee."
 
 Eine Frau möchte „ein halbes Mischbrot, bitte“.	خانمی «نصف یک نان میش‌بروت» می‌خواهد.	A woman would like "half a mixed rye loaf, please".
 Leila versteht das Wort nicht und wird ein bisschen rot.	لیلا این کلمه را نمی‌فهمد و کمی سرخ می‌شود.	Leila doesn't understand the word and blushes a little.
@@ -542,7 +542,7 @@ Leila zählt das Geld jetzt immer zweimal.	لیلا حالا پول را همی�
 
 Um zwölf Uhr ist Leilas Schicht zu Ende.	ساعت دوازده شیفت لیلا تمام می‌شود.	At twelve o'clock Leila's shift is over.
 Herr Hoffmann fragt: „Na, wie war Ihr erster Tag?“	آقای هافمن می‌پرسد: «خب، روز اولتان چطور بود؟»	Mr Hoffmann asks, "So, how was your first day?"
-„Anstrengend, aber schön“, antwortet Leila.	لیلا جواب می‌دهد: «خسته‌کننده، اما خوب.»	"Tiring, but lovely," Leila answers.
+„Anstrengend, aber schön“, antwortet Leila.	لیلا جواب می‌دهد: «سخت بود، اما خوب بود.»	"Tiring, but lovely," Leila answers.
 „Sie haben gut gearbeitet. Bis morgen!“, sagt er.	می‌گوید: «خوب کار کردید. تا فردا!»	"You worked well. See you tomorrow!" he says.
 
 Leila nimmt zwei Brötchen für ihre Kinder mit nach Hause.	لیلا دو نان کوچک برای بچه‌هایش به خانه می‌برد.	Leila takes two rolls home for her children.
@@ -566,7 +566,7 @@ Navid wohnt jetzt seit vier Wochen in Berlin.	نوید حالا چهار هفت�
 Er hat schon seine Meldebescheinigung und geht jeden Tag zum Integrationskurs.	گواهی ثبت نشانی‌اش را گرفته و هر روز به کلاس ادغام می‌رود.	He already has his registration certificate and goes to the integration course every day.
 Aber ein Problem hat er noch: Er hat kein deutsches Konto.	اما هنوز یک مشکل دارد: حساب بانکی آلمانی ندارد.	But he still has one problem: he has no German bank account.
 Jonas hat gesagt: „Mach schnell einen Termin, das dauert manchmal.“	یوناس گفته: «زود وقت بگیر، گاهی طول می‌کشد.»	Jonas told him, "Make an appointment quickly, it sometimes takes a while."
-Für einen Job und für die Miete braucht er aber ein Konto.	ولی برای کار و پرداخت اجاره به حساب بانکی نیاز دارد.	But he needs an account for a job and for the rent.
+Für einen Job und für die Miete braucht er ein Konto.	برای کار و پرداخت اجاره به حساب بانکی نیاز دارد.	He needs an account for a job and for the rent.
 Deshalb hat er online einen Termin bei einer Bank gemacht.	برای همین آنلاین از یک بانک وقت گرفته است.	So he has made an appointment at a bank online.
 
 Am Dienstag geht er mit seinem Reisepass und der Meldebescheinigung zur Bank.	سه‌شنبه با گذرنامه و گواهی ثبت نشانی‌اش به بانک می‌رود.	On Tuesday he goes to the bank with his passport and his registration certificate.
@@ -644,17 +644,17 @@ Dann soll er drei Kaffees an einen Tisch am Fenster bringen.	بعد باید س�
 
 Das Tablett ist schwer und der Weg ist eng.	سینی سنگین است و راه باریک.	The tray is heavy and the way is narrow.
 Plötzlich läuft ein kleiner Junge vor ihm durch den Raum.	ناگهان پسربچه‌ای جلوی او از وسط سالن می‌دود.	Suddenly a little boy runs across the room in front of him.
-Navid bleibt schnell stehen, und eine Tasse fällt um.	نوید یک‌دفعه می‌ایستد و یکی از فنجان‌ها واژگون می‌شود.	Navid stops suddenly, and a cup falls over.
+Navid bleibt sofort stehen, und eine Tasse fällt um.	نوید یک‌دفعه می‌ایستد و یکی از فنجان‌ها واژگون می‌شود.	Navid stops suddenly, and a cup falls over.
 Der Kaffee läuft über das Tablett und auf seine Schuhe.	قهوه روی سینی و روی کفش‌هایش می‌ریزد.	The coffee runs over the tray and onto his shoes.
 
-Alle Gäste schauen ihn an.	همه‌ی مهمان‌ها به او نگاه می‌کنند.	All the customers look at him.
+Alle Gäste schauen ihn an.	همه‌ی مشتری‌ها به او نگاه می‌کنند.	All the customers look at him.
 Navid wird rot und möchte am liebsten nach Hause gehen.	نوید سرخ می‌شود و دلش می‌خواهد همان لحظه به خانه برود.	Navid goes red and would really like to go home.
 Aber Frau Yilmaz kommt mit einem Tuch und lacht.	اما خانم ییلماز با یک دستمال می‌آید و می‌خندد.	But Ms Yilmaz comes over with a cloth and laughs.
 
 „Das ist nicht schlimm“, sagt sie.	می‌گوید: «چیزی نشده.»	"It's not a problem," she says.
 „An meinem ersten Tag habe ich einen ganzen Kuchen fallen lassen!“	«من روز اول کارم یک کیک کامل را انداختم زمین!»	"On my first day I dropped a whole cake!"
 Sie macht schnell einen neuen Kaffee, und Navid bringt ihn zum Tisch.	او سریع یک قهوه‌ی تازه درست می‌کند و نوید آن را سر میز می‌برد.	She quickly makes a new coffee, and Navid takes it to the table.
-Die Gäste am Fenster sind freundlich und geben ihm sogar Trinkgeld.	مهمان‌های کنار پنجره مهربان هستند و حتی به او انعام می‌دهند.	The customers by the window are friendly and even give him a tip.
+Die Gäste am Fenster sind freundlich und geben ihm sogar Trinkgeld.	مشتری‌های کنار پنجره مهربان هستند و حتی به او انعام می‌دهند.	The customers by the window are friendly and even give him a tip.
 
 Am Abend ist Navid müde, aber zufrieden.	شب نوید خسته اما راضی است.	In the evening Navid is tired but content.
 Er zählt sein Trinkgeld: sieben Euro und fünfzig Cent.	انعامش را می‌شمارد: هفت یورو و پنجاه سنت.	He counts his tips: seven euros fifty.
@@ -663,7 +663,7 @@ Navid sagt sofort ja.	نوید فوراً قبول می‌کند.	Navid says yes
 
 Zu Hause erzählt er Jonas alles.	در خانه همه‌چیز را برای یوناس تعریف می‌کند.	At home he tells Jonas everything.
 „Ein Ingenieur, der Kaffee verschüttet“, lacht Jonas.	یوناس می‌خندد: «مهندسی که قهوه می‌ریزد!»	"An engineer who spills coffee," laughs Jonas.
-„Ja“, sagt Navid, „aber nächsten Samstag bin ich ein besserer Kellner.“	نوید می‌گوید: «آره، اما شنبه‌ی بعد گارسون بهتری هستم.»	"Yes," says Navid, "but next Saturday I'll be a better waiter."
+„Ja“, sagt Navid, „aber nächsten Samstag bin ich ein besserer Kellner.“	نوید می‌گوید: «آره، اما شنبه‌ی بعد گارسون بهتری می‌شوم.»	"Yes," says Navid, "but next Saturday I'll be a better waiter."
 
 ? Wo findet Navid einen Job?	In einem Café an der Ecke	In einem Restaurant am Bahnhof	In einer Bäckerei in Neukölln
 ? Was passiert bei der ersten Schicht?	Eine Tasse Kaffee fällt um	Navid kommt zu spät	Ein Gast ist unfreundlich
@@ -711,7 +711,7 @@ Jonas kommt aus einem kleinen Dorf in Bayern.	یوناس اهل یک روستا�
 „Am Anfang war Berlin auch für mich sehr groß“, sagt er.	می‌گوید: «اولش برلین برای من هم خیلی بزرگ بود.»	"At first Berlin felt very big to me too," he says.
 
 Navid denkt an seine Ankunft am Hauptbahnhof zurück.	نوید به روز رسیدنش به ایستگاه مرکزی قطار فکر می‌کند.	Navid thinks back to his arrival at the main station.
-Damals hatte er nur einen Koffer und viel Angst.	آن موقع فقط یک چمدان داشت و کلی ترس.	Back then he had only a suitcase and a lot of fear.
+Damals hatte er nur zwei Koffer und viel Angst.	آن موقع فقط دو چمدان داشت و کلی ترس.	Back then he had only two suitcases and a lot of fear.
 Er hat oft Heimweh gehabt, besonders am Abend.	اغلب دلتنگ وطن می‌شد، مخصوصاً شب‌ها.	He was often homesick, especially in the evenings.
 „Und jetzt?“, fragt Mina.	مینا می‌پرسد: «و حالا چی؟»	"And now?" asks Mina.
 
@@ -760,7 +760,7 @@ Vor der Tür steht eine ältere Dame mit grauen Haaren.	پشت در خانم م�
 
 Zahra gibt ihr das Paket, aber es ist sehr schwer.	زهرا بسته را به او می‌دهد، اما بسته خیلی سنگین است.	Zahra gives her the parcel, but it is very heavy.
 Frau Lehmann wohnt im dritten Stock, und es gibt keinen Aufzug.	خانم لمان طبقه‌ی سوم زندگی می‌کند و ساختمان آسانسور ندارد.	Mrs Lehmann lives on the third floor, and there is no lift.
-„Ich trage es Ihnen nach oben“, sagt Zahra.	زهرا می‌گوید: «من برایتان بالا می‌آورمش.»	"I'll carry it upstairs for you," says Zahra.
+„Ich trage es Ihnen nach oben“, sagt Zahra.	زهرا می‌گوید: «من برایتان می‌برمش بالا.»	"I'll carry it upstairs for you," says Zahra.
 
 In der Wohnung lädt Frau Lehmann sie zu einem Tee ein.	در خانه، خانم لمان او را به یک چای دعوت می‌کند.	In the flat Mrs Lehmann invites her for a cup of tea.
 Im Paket ist ein neues Tablet von ihrem Enkel.	توی بسته یک تبلت نو است که نوه‌اش فرستاده.	In the parcel is a new tablet from her grandson.
@@ -797,7 +797,7 @@ Im Treppenhaus sagen sie jetzt nicht mehr nur „Hallo“.	حالا دیگر ت�
 * die Einverständniserklärung	رضایت‌نامه	consent form
 * der Mut	جرئت	courage
 * sich trauen	جرئت کردن	to dare
-Hamids Tochter Ayda geht in die dritte Klasse.	آیدا، دختر حمید، کلاس سوم است.	Hamid's daughter Ayda is in Year 3.
+Hamids Tochter Ayda geht in die dritte Klasse.	آیدا، دختر حمید، کلاس سوم است.	Hamid's daughter Ayda is in third grade.
 Heute bringt sie einen Brief aus der Schule mit.	امروز یک نامه از مدرسه با خودش می‌آورد.	Today she brings home a letter from school.
 Am Donnerstag um neunzehn Uhr ist Elternabend.	پنجشنبه ساعت هفت شب جلسه‌ی اولیا و مربیان است.	On Thursday at seven p.m. there is a parents' evening.
 Hamid war noch nie bei einem Elternabend in Deutschland.	حمید تا حالا هیچ‌وقت در آلمان به جلسه‌ی اولیا نرفته است.	Hamid has never been to a parents' evening in Germany.
@@ -820,7 +820,7 @@ Hamid nimmt seinen Mut zusammen und hebt die Hand.	حمید جرئتش را جم
 Die Klasse fährt im Mai für drei Tage an die Ostsee.	کلاس در ماه مه برای سه روز به دریای بالتیک می‌رود.	In May the class is going to the Baltic coast for three days.
 Die Kinder übernachten in einer Jugendherberge.	بچه‌ها شب‌ها در یک مهمان‌سرای جوانان می‌مانند.	The children will stay in a youth hostel.
 
-Eine Lehrerin und zwei Eltern fahren auch mit.	یک معلم و دو نفر از والدین هم همراه بچه‌ها می‌روند.	A teacher and two parents are going too.
+Frau Neumann und zwei Eltern fahren auch mit.	خانم نویمان و دو نفر از والدین هم همراه بچه‌ها می‌روند.	Mrs Neumann and two parents are going too.
 Die Fahrt kostet hundertzwanzig Euro.	هزینه‌ی سفر صد و بیست یورو است.	The trip costs a hundred and twenty euros.
 „Wenn das Geld ein Problem ist, sprechen Sie mich bitte an“, sagt sie.	می‌گوید: «اگر هزینه مشکلی است، لطفاً با من صحبت کنید.»	"If money is a problem, please talk to me," she says.
 „Familien mit wenig Geld können Hilfe vom Jobcenter bekommen.“	«خانواده‌های کم‌درآمد می‌توانند از جاب‌سنتر کمک بگیرند.»	"Families on a low income can get help from the Jobcenter."
@@ -987,7 +987,7 @@ Der Vermieter stellte ein paar Fragen, und sie verstand fast alles.	صاحب‌�
 Einmal musste sie nachfragen, aber das war kein Problem.	یک بار مجبور شد دوباره بپرسد، اما مشکلی پیش نیامد.	Once she had to ask again, but that was no problem.
 Am Nachmittag kam ein Handwerker und reparierte die Heizung.	بعدازظهر یک تعمیرکار آمد و شوفاژ را درست کرد.	In the afternoon a repairman came and fixed the heating.
 
-Am nächsten Kursabend erzählte Nasrin der Gruppe von dem Telefonat.	شب بعدِ کلاس، نسرین ماجرای تلفن را برای گروه تعریف کرد.	On the next course evening Nasrin told the group about the phone call.
+Am nächsten Kursabend erzählte Nasrin der Gruppe von dem Telefonat.	در جلسه‌ی بعدی کلاس، نسرین ماجرای تلفن را برای گروه تعریف کرد.	On the next course evening Nasrin told the group about the phone call.
 Alle klatschten, und Herr Rahimi sagte: „Jetzt sind Sie unsere Expertin für Vermieter.“	همه دست زدند و آقای رحیمی گفت: «حالا شما متخصص ما در امور صاحب‌خانه‌ها هستید.»	Everyone clapped, and Mr Rahimi said: "Now you are our expert on landlords."
 Frau Wagner lächelte und fragte, ob Nasrin nicht die B1-Prüfung machen wolle.	خانم واگنر لبخند زد و پرسید آیا نسرین نمی‌خواهد امتحان B1 را بدهد.	Mrs Wagner smiled and asked whether Nasrin didn't want to take the B1 exam.
 Nasrin zögerte zuerst, weil sie an den schwierigen Hörteil dachte.	نسرین اول مردد بود، چون به بخش سخت شنیداری فکر می‌کرد.	At first Nasrin hesitated, because she was thinking about the difficult listening part.
@@ -1023,7 +1023,7 @@ Eine Woche später ging Nasrin allein zum Elternabend ihrer Tochter, ohne Hilfe 
 * der Mietvertrag	قرارداد اجاره	tenancy agreement
 * die Kaution	ودیعه	deposit
 Seit acht Monaten suchten Farid und Sara eine größere Wohnung in Frankfurt.	فرید و سارا هشت ماه بود که در فرانکفورت دنبال آپارتمان بزرگ‌تری می‌گشتند.	Farid and Sara had been looking for a bigger flat in Frankfurt for eight months.
-Ihre Tochter Yasmin war jetzt zwei Jahre alt, und die kleine Einzimmerwohnung war längst zu eng.	دخترشان یاسمین حالا دو ساله بود و آپارتمان کوچک یک‌خوابه مدت‌ها بود که برایشان تنگ شده بود.	Their daughter Yasmin was now two years old, and the small one-room flat had long been too cramped.
+Ihre Tochter Yasmin war jetzt zwei Jahre alt, und die kleine Einzimmerwohnung war längst zu eng.	دخترشان یاسمین حالا دو ساله بود و آپارتمان کوچک یک‌اتاقه مدت‌ها بود که برایشان تنگ شده بود.	Their daughter Yasmin was now two years old, and the small one-room flat had long been too cramped.
 Fast jeden Abend schrieb Sara Nachrichten an Vermieter und Makler.	سارا تقریباً هر شب برای صاحب‌خانه‌ها و بنگاه‌ها پیام می‌فرستاد.	Almost every evening Sara wrote messages to landlords and estate agents.
 Meistens bekam sie keine Antwort, manchmal nur eine kurze Absage.	بیشتر وقت‌ها جوابی نمی‌گرفت، گاهی هم فقط یک جواب رد کوتاه.	Mostly she got no answer, sometimes just a short rejection.
 Dann kam endlich eine Einladung zu einer Besichtigung: drei Zimmer, Balkon, bezahlbare Miete.	بالاخره یک دعوت‌نامه برای بازدید رسید: سه اتاق، بالکن، اجاره‌ی مناسب.	Then at last an invitation to a viewing arrived: three rooms, a balcony, affordable rent.
@@ -1247,7 +1247,7 @@ So würde es im nächsten Jahr keine Nachzahlung mehr geben.	این‌طوری �
 Karim war einverstanden und überwies die 120 Euro noch am selben Tag.	کریم موافقت کرد و ۱۲۰ یورو را همان روز واریز کرد.	Karim agreed and transferred the 120 euros that same day.
 
 Am Abend klingelte Mona bei Herrn Lehmann und brachte ihm einen Teller mit Reis und Hähnchen.	شب مونا زنگ خانه‌ی آقای لمان را زد و یک بشقاب برنج و مرغ برایش برد.	In the evening Mona rang Mr Lehmann's bell and brought him a plate of rice and chicken.
-„Sie haben uns 720 Euro gespart“, sagte sie lachend.	با خنده گفت: «شما ۷۲۰ یورو برای ما صرفه‌جویی کردید.»	"You saved us 720 euros," she said, laughing.
+„Sie haben uns 720 Euro gespart“, sagte sie lachend.	با خنده گفت: «شما باعث شدید ۷۲۰ یورو کمتر بپردازیم.»	"You saved us 720 euros," she said, laughing.
 Herr Lehmann winkte ab und meinte: „Sie haben den Fehler gefunden, nicht ich.“	آقای لمان دستش را تکان داد و گفت: «اشتباه را شما پیدا کردید، نه من.»	Mr Lehmann waved this away and said: "You found the mistake, not me."
 Seitdem legt Mona jede Abrechnung neben den Mietvertrag, bevor sie etwas bezahlt.	از آن به بعد مونا هر صورت‌حسابی را قبل از پرداخت کنار قرارداد اجاره می‌گذارد.	Since then Mona puts every statement next to the tenancy agreement before she pays anything.
 
@@ -1312,7 +1312,7 @@ Der Arzt untersuchte ihre Hand und schickte sie zum Röntgen.	دکتر دستش 
 Zahra bekam eine Schiene und eine Krankschreibung für eine Woche.	زهرا یک آتل و یک گواهی استعلاجی یک‌هفته‌ای گرفت.	Zahra got a splint and a sick note for one week.
 Die Kosten übernahm die Berufsgenossenschaft, die Unfallversicherung ihres Arbeitgebers.	هزینه‌ها را بیمه‌ی حوادث کار، یعنی بیمه‌ی حوادث کارفرمایش، پرداخت کرد.	The costs were covered by the statutory accident insurance of her employer.
 
-Zu Hause legte Zahra die Hand hoch und dachte über den Tag nach.	زهرا در خانه دستش را بالا گذاشت و به اتفاقات آن روز فکر کرد.	At home Zahra put her hand up and thought about the day.
+Zu Hause legte Zahra die Hand hoch und dachte über den Tag nach.	زهرا در خانه دستش را بالا گذاشت و به اتفاقات آن روز فکر کرد.	At home Zahra rested her hand in a raised position and thought about the day.
 Sie war noch ein bisschen erschrocken, aber vor allem dankbar.	هنوز کمی ترسیده بود، اما بیشتر از همه احساس قدردانی می‌کرد.	She was still a little shaken, but above all grateful.
 So viele fremde Menschen hatten ihr ohne Zögern geholfen.	آدم‌های غریبه‌ی زیادی بی‌درنگ کمکش کرده بودند.	So many strangers had helped her without hesitating.
 
@@ -1355,45 +1355,45 @@ Außerdem brauchte er einen Sehtest, einen Erste-Hilfe-Kurs und eine Übersetzun
 Er meldete sich bei einer Fahrschule in seiner Nähe an.	در یک آموزشگاه رانندگی نزدیک خانه‌اش ثبت‌نام کرد.	He signed up at a driving school near where he lived.
 Billig war das nicht: Lernmaterial, Fahrstunden und Prüfungsgebühren kosteten zusammen weit über tausend Euro.	ارزان نبود: کتاب و برنامه‌ی آموزشی، جلسه‌های رانندگی و هزینه‌ی امتحان روی هم خیلی بیشتر از هزار یورو می‌شد.	It wasn't cheap: learning materials, driving lessons and test fees together cost well over a thousand euros.
 Deshalb machte Amir zwei Monate lang in seiner Firma Überstunden.	برای همین امیر دو ماه در شرکتش اضافه‌کاری کرد.	So Amir worked overtime at his company for two months.
-Der Fahrlehrer, Herr Schulz, war ein ruhiger Mann mit grauen Haaren.	مربی، آقای شولتس، مردی آرام با موهای خاکستری بود.	The instructor, Mr Schulz, was a calm man with grey hair.
+Der Fahrlehrer, Herr Brandt, war ein ruhiger Mann mit grauen Haaren.	مربی، آقای برانت، مردی آرام با موهای خاکستری بود.	The instructor, Mr Brandt, was a calm man with grey hair.
 Er erklärte Amir, dass die Theorieprüfung in mehreren Sprachen angeboten wird, aber nicht auf Persisch.	به امیر توضیح داد که امتحان تئوری به چند زبان برگزار می‌شود، اما نه به فارسی.	He explained to Amir that the theory test is offered in several languages, but not in Persian.
 Amir entschied sich für Deutsch, weil er die Verkehrsschilder ohnehin auf Deutsch verstehen musste.	امیر آلمانی را انتخاب کرد، چون در هر صورت باید تابلوهای راهنمایی را به آلمانی می‌فهمید.	Amir chose German, because he had to understand the road signs in German anyway.
 
 Die Theorie war schwerer, als er gedacht hatte.	تئوری از آن‌چه فکر می‌کرد سخت‌تر بود.	The theory was harder than he had thought.
 Es gab über tausend Fragen, und viele waren kompliziert formuliert.	بیش از هزار سؤال وجود داشت و خیلی‌هایشان پیچیده نوشته شده بودند.	There were over a thousand questions, and many were worded in a complicated way.
 Jeden Abend übte er mit einer App auf dem Handy und schrieb unbekannte Wörter auf.	هر شب با یک برنامه روی گوشی تمرین می‌کرد و کلمه‌های ناآشنا را یادداشت می‌کرد.	Every evening he practised with an app on his phone and wrote down unknown words.
-Wörter wie „Vorfahrt“, „Überholverbot“ und „Gefahrenbremsung“ kannte er bald im Schlaf.	کلمه‌هایی مثل «حق تقدم»، «سبقت ممنوع» و «ترمز اضطراری» را خیلی زود از بر شد.	He soon knew words like "right of way", "no overtaking" and "emergency braking" in his sleep.
+Wörter wie „Vorfahrt“, „Überholverbot“ und „Gefahrenbremsung“ kannte er bald im Schlaf.	کلمه‌هایی مثل «حق تقدم»، «سبقت ممنوع» و «ترمز اضطراری» را خیلی زود چنان از بر کرد که در خواب هم می‌دانست.	He soon knew words like "right of way", "no overtaking" and "emergency braking" in his sleep.
 Shirin lachte, weil er sogar beim Abendessen über Verkehrsschilder sprach.	شیرین می‌خندید، چون حتی سر شام هم از تابلوهای راهنمایی حرف می‌زد.	Shirin laughed because he even talked about road signs over dinner.
 Manchmal lernte er mit seinem Sohn Kian, der die Bilder der Verkehrsschilder sehr lustig fand.	گاهی با پسرش کیان درس می‌خواند که تصویر تابلوهای راهنمایی به نظرش خیلی بامزه بود.	Sometimes he studied with his son Kian, who found the pictures of the road signs very funny.
 
 Nach zwei Monaten machte er die Theorieprüfung bei der Prüfstelle.	بعد از دو ماه امتحان تئوری را در مرکز آزمون داد.	After two months he took the theory test at the test centre.
 Er las jede Frage zweimal, besonders die Fragen mit dem Wort „nicht“.	هر سؤال را دو بار خواند، به‌خصوص سؤال‌هایی را که کلمه‌ی «نه» داشتند.	He read every question twice, especially the questions with the word "not".
 Am Ende hatte er nur drei Fehlerpunkte und hatte bestanden.	در پایان فقط سه امتیاز منفی داشت و قبول شده بود.	In the end he had only three penalty points and had passed.
-Herr Schulz gratulierte ihm und sagte: „Jetzt kommt der praktische Teil.“	آقای شولتس به او تبریک گفت و گفت: «حالا نوبت بخش عملی است.»	Mr Schulz congratulated him and said: "Now comes the practical part."
+Herr Brandt gratulierte ihm und sagte: „Jetzt kommt der praktische Teil.“	آقای برانت به او تبریک گفت و گفت: «حالا نوبت بخش عملی است.»	Mr Brandt congratulated him and said: "Now comes the practical part."
 „Der ist für Sie bestimmt viel einfacher.“	«این یکی حتماً برایتان خیلی ساده‌تر است.»	"That will certainly be much easier for you."
 
 ? Warum musste Amir eine Prüfung machen?	Sein Führerschein war nicht mehr gültig	Er hatte einen Unfall	Er wollte Lkw fahren
 ? In welcher Sprache machte Amir die Theorieprüfung?	Auf Deutsch	Auf Persisch	Auf Englisch
 ? Wie viele Fehlerpunkte hatte Amir?	Drei	Keinen	Zehn
 ==
-Doch Herr Schulz hatte sich geirrt.	اما آقای شولتس اشتباه کرده بود.	But Mr Schulz was wrong.
+Doch Herr Brandt hatte sich geirrt.	اما آقای برانت اشتباه کرده بود.	But Mr Brandt was wrong.
 In den Fahrstunden merkte Amir, dass er viele alte Gewohnheiten hatte.	امیر در جلسه‌های رانندگی متوجه شد که عادت‌های قدیمی زیادی دارد.	In his driving lessons Amir noticed that he had many old habits.
 Er fuhr zu nah an andere Autos heran und schaute zu selten in den Spiegel.	زیادی به ماشین‌های دیگر نزدیک می‌شد و کم در آینه نگاه می‌کرد.	He drove too close to other cars and didn't look in the mirror often enough.
 Vor allem vergaß er manchmal die Regel „rechts vor links“.	مهم‌تر از همه، گاهی قانون «حق تقدم با سمت راست» را فراموش می‌کرد.	Above all, he sometimes forgot the rule "right before left".
 „In Isfahan gewinnt, wer zuerst fährt“, erklärte er lachend.	با خنده توضیح داد: «در اصفهان هر کس اول برود، برنده است.»	"In Isfahan, whoever goes first wins," he explained with a laugh.
-„Hier nicht“, antwortete Herr Schulz trocken.	آقای شولتس خشک جواب داد: «این‌جا نه.»	"Not here," Mr Schulz replied drily.
+„Hier nicht“, antwortete Herr Brandt trocken.	آقای برانت خشک جواب داد: «این‌جا نه.»	"Not here," Mr Brandt replied drily.
 
-Nach zehn Fahrstunden kam der Tag der praktischen Prüfung.	بعد از ده جلسه رانندگی، روز امتحان عملی رسید.	After ten driving lessons the day of the practical test came.
-Der Prüfer saß hinten, und Herr Schulz saß neben Amir.	ممتحن عقب نشسته بود و آقای شولتس کنار امیر.	The examiner sat in the back, and Mr Schulz sat next to Amir.
+Nach zehn Fahrstunden kam der Tag der praktischen Prüfung.	بعد از ده جلسه‌ی رانندگی، روز امتحان عملی رسید.	After ten driving lessons the day of the practical test came.
+Der Prüfer saß hinten, und Herr Brandt saß neben Amir.	ممتحن عقب نشسته بود و آقای برانت کنار امیر.	The examiner sat in the back, and Mr Brandt sat next to Amir.
 Die ersten zwanzig Minuten liefen gut: Amir parkte rückwärts ein und fuhr sicher über eine große Kreuzung.	بیست دقیقه‌ی اول خوب پیش رفت: امیر دنده‌عقب پارک کرد و با اطمینان از یک چهارراه بزرگ گذشت.	The first twenty minutes went well: Amir reversed into a parking space and drove safely across a big junction.
 Dann kamen sie in ein ruhiges Wohngebiet ohne Verkehrsschilder.	بعد به یک محله‌ی مسکونی آرام بدون تابلو رسیدند.	Then they came into a quiet residential area without road signs.
 Von rechts kam langsam ein Radfahrer, und Amir fuhr einfach weiter.	یک دوچرخه‌سوار آهسته از سمت راست آمد و امیر همین‌طور به راهش ادامه داد.	A cyclist came slowly from the right, and Amir simply drove on.
-Herr Schulz musste bremsen, und die Prüfung war sofort vorbei.	آقای شولتس مجبور شد ترمز کند و امتحان همان‌جا تمام شد.	Mr Schulz had to brake, and the test was over immediately.
+Herr Brandt musste bremsen, und die Prüfung war sofort vorbei.	آقای برانت مجبور شد ترمز کند و امتحان همان‌جا تمام شد.	Mr Brandt had to brake, and the test was over immediately.
 
 Amir war durchgefallen und wütend auf sich selbst.	امیر رد شده بود و از دست خودش عصبانی بود.	Amir had failed and was angry with himself.
 Zu Hause sagte er zuerst kein Wort.	در خانه اول هیچ حرفی نزد.	At home at first he didn't say a word.
 Doch Shirin setzte sich zu ihm und sagte: „Du kannst Auto fahren, du musst nur anders fahren.“	اما شیرین کنارش نشست و گفت: «تو رانندگی بلدی، فقط باید جور دیگری رانندگی کنی.»	But Shirin sat down next to him and said: "You can drive, you just have to drive differently."
-Am nächsten Tag rief er Herrn Schulz an und buchte noch fünf Fahrstunden.	روز بعد به آقای شولتس زنگ زد و پنج جلسه‌ی دیگر رزرو کرد.	The next day he called Mr Schulz and booked five more driving lessons.
+Am nächsten Tag rief er Herrn Brandt an und buchte noch fünf Fahrstunden.	روز بعد به آقای برانت زنگ زد و پنج جلسه‌ی دیگر رزرو کرد.	The next day he called Mr Brandt and booked five more driving lessons.
 Diesmal übten sie fast nur in Wohngebieten.	این بار تقریباً فقط در محله‌های مسکونی تمرین کردند.	This time they practised almost only in residential areas.
 
 Drei Wochen später durfte er die Prüfung wiederholen.	سه هفته بعد اجازه داشت امتحان را تکرار کند.	Three weeks later he was allowed to retake the test.
@@ -1488,7 +1488,7 @@ Danach kaufte er für alle ein großes Eis, auch für sich selbst.	بعد برا
 Tara aß ihr Eis auf Fatemehs Schoß und wollte sie gar nicht mehr loslassen.	تارا بستنی‌اش را روی پای فاطمه خورد و اصلاً نمی‌خواست از او جدا شود.	Tara ate her ice cream on Fatemeh's lap and didn't want to let go of her at all.
 Aria baute die Sandburg allein fertig und schrieb mit einem Stock „TARA“ daneben.	آریا قلعه‌ی شنی را تنهایی تمام کرد و با یک چوب کنارش نوشت «تارا».	Aria finished the sandcastle on his own and wrote "TARA" next to it with a stick.
 
-Bevor sie zum Strandkorb zurückgingen, zeigte Fatemeh den Kindern die Nummer auf ihrem Strandkorb.	قبل از این‌که به جایشان برگردند، فاطمه شماره‌ی روی صندلی ساحلی‌شان را به بچه‌ها نشان داد.	Before they went back, Fatemeh showed the children the number on their beach chair.
+Als sie zum Strandkorb zurückkamen, zeigte Fatemeh den Kindern die Nummer darauf.	وقتی به صندلی ساحلی‌شان برگشتند، فاطمه شماره‌ی رویش را به بچه‌ها نشان داد.	When they got back to the beach chair, Fatemeh showed the children the number on it.
 „Wenn ihr uns verliert, geht ihr sofort zum nächsten Turm“, erklärte sie.	توضیح داد: «اگر ما را گم کردید، فوراً بروید به نزدیک‌ترین برج.»	"If you lose us, go straight to the nearest tower," she explained.
 Im Zug sagte Tara müde: „Das war das beste Wochenende, aber nächstes Mal bleibe ich bei euch.“	در قطار تارا خسته گفت: «این بهترین آخر هفته بود، اما دفعه‌ی بعد پیش شما می‌مانم.»	On the train Tara said sleepily: "That was the best weekend, but next time I'll stay with you."
 
@@ -1560,7 +1560,7 @@ Kurz vor Weihnachten lag endlich der Bescheid im Briefkasten.	کمی پیش از
 Babak öffnete ihn am Küchentisch mit zitternden Händen.	بابک آن را پشت میز آشپزخانه با دست‌های لرزان باز کرد.	Babak opened it at the kitchen table with trembling hands.
 Das Ergebnis war weder ein klares Ja noch ein Nein: Sein Abschluss war teilweise gleichwertig.	نتیجه نه یک «بله»ی روشن بود و نه یک «نه»: مدرکش تا حدی هم‌ارز شناخته شده بود.	The result was neither a clear yes nor a no: his degree was partially equivalent.
 In Mathematik und Statik gab es keine Bedenken, aber im deutschen Baurecht fehlten ihm wichtige Kenntnisse.	در ریاضیات و محاسبات سازه ایرادی نبود، اما در قوانین ساختمانی آلمان دانش مهمی کم داشت.	There were no concerns about mathematics and structural analysis, but he lacked important knowledge of German building law.
-Um diese Lücke zu schließen, konnte er eine Ausgleichsmaßnahme machen: einen Anpassungslehrgang oder eine Kenntnisprüfung.	برای پر کردن این کمبود می‌توانست یک دوره‌ی جبرانی بگذراند: یک دوره‌ی تطبیقی یا یک آزمون سنجش دانش.	To close this gap, he could do a compensatory measure: an adaptation period or an aptitude test.
+Um diese Lücke zu schließen, konnte er eine Ausgleichsmaßnahme machen: einen Anpassungslehrgang oder eine Eignungsprüfung.	برای پر کردن این کمبود می‌توانست یک دوره‌ی جبرانی بگذراند: یک دوره‌ی تطبیقی یا یک آزمون شایستگی.	To close this gap, he could do a compensatory measure: an adaptation period or an aptitude test.
 
 Im ersten Moment war Babak bitter enttäuscht.	در لحظه‌ی اول بابک به‌شدت ناامید شد.	At first Babak was bitterly disappointed.
 „Zwölf Jahre Erfahrung, und es reicht trotzdem nicht“, sagte er leise.	آهسته گفت: «دوازده سال تجربه، و باز هم کافی نیست.»	"Twelve years of experience, and it's still not enough," he said quietly.
@@ -1797,7 +1797,7 @@ Mahtab war überrascht, wie anstrengend schon die Übungen waren.	مهتاب ت�
 ==
 Ihr erster Einsatz war an einem regnerischen Dienstag.	اولین مأموریتش در یک سه‌شنبه‌ی بارانی بود.	Her first assignment was on a rainy Tuesday.
 Eine junge Frau aus Herat, Zahra, saß mit einem Baby auf dem Schoß vor dem Schreibtisch der Beraterin.	زن جوانی اهل هرات به نام زهرا، با نوزادی در آغوش، روبه‌روی میز مشاور نشسته بود.	A young woman from Herat, Zahra, sat in front of the adviser's desk with a baby on her lap.
-Sie hielt einen Brief der Familienkasse in der Hand, den sie seit Wochen nicht verstand.	نامه‌ای از صندوق خانواده در دست داشت که هفته‌ها بود سر از آن درنمی‌آورد.	She was holding a letter from the family benefits office that she hadn't understood for weeks.
+Sie hielt einen Brief der Familienkasse in der Hand, den sie seit Wochen nicht verstand.	نامه‌ای از فامیلین‌کاسه (اداره‌ی کمک‌هزینه‌ی فرزند) در دست داشت که هفته‌ها بود سر از آن درنمی‌آورد.	She was holding a letter from the family benefits office that she hadn't understood for weeks.
 Die Beraterin, Frau Kaya, erklärte, dass für den Kindergeldantrag noch die Geburtsurkunde und die Steuer-Identifikationsnummer des Babys fehlten.	مشاور، خانم کایا، توضیح داد که برای درخواست کمک‌هزینه‌ی فرزند هنوز شناسنامه و شماره‌ی شناسایی مالیاتی نوزاد کم است.	The adviser, Ms Kaya, explained that the birth certificate and the baby's tax identification number were still missing for the child benefit application.
 Mahtab übersetzte Satz für Satz, und langsam verschwand die Angst aus Zahras Gesicht.	مهتاب جمله به جمله ترجمه کرد و کم‌کم ترس از چهره‌ی زهرا محو شد.	Mahtab translated sentence by sentence, and slowly the fear disappeared from Zahra's face.
 
@@ -1927,7 +1927,7 @@ Leyla hörte aus dem Wohnzimmer zu und tat so, als würde sie lesen.	لیلا ا
 Auch mit der Großmutter fand Yasi einen eigenen Weg.	یاسی با مادربزرگ هم راه خودش را پیدا کرد.	Yasi also found her own way with her grandmother.
 Statt nur sonntags zu telefonieren, schickte sie ihr Sprachnachrichten, wann immer sie Zeit und Mut hatte.	به‌جای اینکه فقط یکشنبه‌ها تلفنی حرف بزند، هر وقت وقت و جرئتش را داشت برایش پیام صوتی می‌فرستاد.	Instead of only phoning on Sundays, she sent her voice messages whenever she had the time and the courage.
 Oma Pari korrigierte sie nie, sondern wiederholte in ihrer Antwort einfach liebevoll das richtige Wort.	مامان‌بزرگ پری هیچ‌وقت غلطش را نمی‌گرفت، فقط در جوابش با مهربانی کلمه‌ی درست را تکرار می‌کرد.	Grandma Pari never corrected her, but simply repeated the right word lovingly in her reply.
-Im Gegenzug brachte Yasi ihr jede Woche ein deutsches Wort bei, und am Ende jedes Anrufs sagte die Großmutter stolz „Tschüss“.	در عوض یاسی هر هفته یک کلمه‌ی آلمانی به او یاد می‌داد و مادربزرگ آخر هر تماس با افتخار می‌گفت: «چوس!»	In return Yasi taught her a German word every week, and at the end of every call her grandmother proudly said "Tschüss".
+Im Gegenzug brachte Yasi ihr jede Woche ein deutsches Wort bei, und am Ende jedes Anrufs sagte die Großmutter stolz „Tschüss“.	در عوض یاسی هر هفته یک کلمه‌ی آلمانی به او یاد می‌داد و مادربزرگ آخر هر تماس با افتخار به آلمانی می‌گفت: «Tschüss» (خداحافظ)!	In return Yasi taught her a German word every week, and at the end of every call her grandmother proudly said "Tschüss".
 
 Zu Nouruz, dem persischen Neujahrsfest, las Yasi vor der ganzen Familie ein kurzes Gedicht vor, mit Fehlern und mit zitternder Stimme.	در نوروز، یاسی جلوی همه‌ی خانواده یک شعر کوتاه خواند، با چند غلط و با صدایی لرزان.	At Nowruz, the Persian New Year, Yasi read a short poem aloud in front of the whole family, with mistakes and in a trembling voice.
 Niemand lachte, und auf dem Bildschirm wischte sich Oma Pari die Augen.	هیچ‌کس نخندید و روی صفحه‌ی نمایش، مامان‌بزرگ پری اشک‌هایش را پاک کرد.	Nobody laughed, and on the screen Grandma Pari wiped her eyes.
@@ -1957,7 +1957,7 @@ Zweimal hatte sie sich intern auf eine Leitungsstelle beworben, und zweimal hatt
 Die Bewerbung in München war eigentlich ein Versuch gewesen, sich selbst zu beweisen, dass sie mehr konnte.	درخواست کار در مونیخ در واقع تلاشی بود برای اینکه به خودش ثابت کند بیشتر از این‌ها از دستش برمی‌آید.	The application in Munich had really been an attempt to prove to herself that she was capable of more.
 
 Am Abend saß sie lange auf ihrem kleinen Balkon in Ehrenfeld und sah über die Dächer.	عصر مدت زیادی روی بالکن کوچکش در محله‌ی ارنفلد نشست و به بام‌ها نگاه کرد.	In the evening she sat for a long time on her small balcony in Ehrenfeld, looking out over the rooftops.
-Unten auf der Straße lachten Leute vor einer Kneipe, und irgendwo spielte jemand Gitarre.	پایین در خیابان، جلوی یک میخانه آدم‌ها می‌خندیدند و جایی کسی گیتار می‌زد.	Down in the street people were laughing outside a pub, and somewhere someone was playing the guitar.
+Unten auf der Straße lachten Leute vor einer Kneipe, und irgendwo spielte jemand Gitarre.	پایین در خیابان، جلوی یک بار آدم‌ها می‌خندیدند و جایی کسی گیتار می‌زد.	Down in the street people were laughing outside a pub, and somewhere someone was playing the guitar.
 Sie war mit vierzehn nach Köln gekommen und kannte hier jede Straßenbahnlinie.	چهارده‌ساله بود که به کلن آمده بود و اینجا همه‌ی خط‌های تراموا را می‌شناخت.	She had come to Cologne at fourteen and knew every tram line here.
 Ihre Mutter wohnte zehn Minuten entfernt, ihre Schwester Mahsa hatte gerade ein Baby bekommen, und donnerstags sang sie in einem Chor.	مادرش ده دقیقه آن‌طرف‌تر زندگی می‌کرد، خواهرش مهسا تازه بچه‌دار شده بود و خودش پنجشنبه‌ها در یک گروه کر آواز می‌خواند.	Her mother lived ten minutes away, her sister Mahsa had just had a baby, and on Thursdays she sang in a choir.
 Seit dem Tod ihres Vaters vor zwei Jahren kümmerte sie sich außerdem um vieles, was ihre Mutter allein nicht schaffte.	از زمان فوت پدرش در دو سال پیش، به خیلی از کارهایی هم رسیدگی می‌کرد که مادرش به‌تنهایی از پسشان برنمی‌آمد.	Since her father's death two years earlier she had also been taking care of many things her mother couldn't manage alone.
@@ -1987,7 +1987,7 @@ Ganz anders reagierte ihre beste Freundin Jana bei einem Spaziergang am Rhein.	�
 Jana kannte sie seit der Schulzeit und hatte noch nie ein Blatt vor den Mund genommen.	یانا او را از دوران مدرسه می‌شناخت و هیچ‌وقت حرفش را در لفافه نمی‌زد.	Jana had known her since their school days and had never minced her words.
 „Darf ich ehrlich sein? Seit drei Jahren beschwerst du dich über deinen Job.“	«می‌شود رک باشم؟ سه سال است که از کارت شکایت می‌کنی.»	"Can I be honest? You've been complaining about your job for three years."
 „Und jetzt, wo sich eine Tür öffnet, suchst du nach Gründen, nicht hindurchzugehen.“	«و حالا که دری باز شده، دنبال دلیل می‌گردی که از آن رد نشوی.»	"And now that a door is opening, you're looking for reasons not to walk through it."
-Elham wollte widersprechen, aber die Worte trafen sie mehr, als sie zugeben wollte.	الهام خواست مخالفت کند، اما این حرف‌ها بیشتر از آنچه حاضر بود اعتراف کند به دلش نشست.	Elham wanted to object, but the words hit her harder than she wanted to admit.
+Elham wollte widersprechen, aber die Worte trafen sie mehr, als sie zugeben wollte.	الهام خواست مخالفت کند، اما این حرف‌ها بیشتر از آنچه حاضر بود اعتراف کند او را تکان داد.	Elham wanted to object, but the words hit her harder than she wanted to admit.
 
 ? Wie reagierte Elhams Mutter auf das Angebot?	Sie sagte, Elham solle frei entscheiden	Sie weinte lange	Sie wurde wütend
 ? Was warf Jana Elham vor?	Sie suche Gründe, nicht zu gehen	Sie arbeite zu viel	Sie denke nur ans Geld
