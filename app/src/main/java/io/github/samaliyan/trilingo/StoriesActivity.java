@@ -104,7 +104,11 @@ public final class StoriesActivity extends Activity {
         Lexicon.load(this, () -> runOnUiThread(() -> Content.load(this, () -> {
             if (isDestroyed()) return;
             Stories.Story s = restore == null ? null : find(restore);
-            if (s != null) restore(s, restoreState);
+            Bundle state = restoreState;
+            // used once: back on the list, a later turn of the screen does not bring this story back
+            restore = null;
+            restoreState = null;
+            if (s != null) restore(s, state);
             else list();
         })));
     }
@@ -145,7 +149,13 @@ public final class StoriesActivity extends Activity {
         super.onSaveInstanceState(out);
         out.putBoolean("slow", slow);
         // turned before the stories were loaded: the story asked for is opened after all
-        if (story == null && restore != null && restoreState != null) out.putAll(restoreState);
+        if (story == null && restore != null && restoreState != null) {
+            out.putString(STATE_STORY, restore);
+            for (String k : new String[]{"part", "pos", "selected"}) out.putInt(k, restoreState.getInt(k, k.equals("selected") ? -1 : 0));
+            for (String k : new String[]{"keywords", "readBefore"}) out.putBoolean(k, restoreState.getBoolean(k));
+            out.putIntArray("answers", restoreState.getIntArray("answers"));
+            out.putStringArrayList("looked", restoreState.getStringArrayList("looked"));
+        }
         if (story != null) {
             out.putString(STATE_STORY, story.key());
             out.putIntArray("answers", answers);
@@ -436,7 +446,7 @@ public final class StoriesActivity extends Activity {
         StoryProgress.Entry e = progress.get(readKey(s));
         pos = e != null && !e.done ? Math.min(e.sentence, s.lines.size() - 1) : 0;
         // the questions of the parts read in an earlier sitting stay answered
-        int[] before = e == null ? null : e.answers(answers.length);
+        int[] before = e == null || e.done ? null : e.answers(answers.length);
         if (before != null) for (int i = 0; i < answers.length; i++)
             answers[i] = before[i] >= -1 && before[i] < s.questions.get(i).answers.size() ? before[i] : -1;
         part = s.lines.get(pos).part;
@@ -555,7 +565,9 @@ public final class StoriesActivity extends Activity {
         if (playing && reading >= 0) markLine(reading, false);
         updateBar();
         // a part that fits on the screen is read without scrolling
-        page.scroll.post(() -> scrolled(page.scroll.getScrollY()));
+        page.scroll.post(() -> {
+            if (story != null && page.content.getHeight() <= page.scroll.getHeight()) scrolled(0);
+        });
     }
 
     /** Shows the story again where it was (after a setting changed). */
@@ -753,6 +765,7 @@ public final class StoriesActivity extends Activity {
                     if (finished) {
                         pos = end - 1;
                         updateBar();
+                        if (end == s.lines.size()) reachedEnd();
                     }
                 }
                 setFab();
@@ -819,6 +832,15 @@ public final class StoriesActivity extends Activity {
             pos = at;
             updateBar();
         }
+        if (at == story.lines.size() - 1) reachedEnd();
+    }
+
+    /** The end of the story was reached (scrolled to or heard): a story without questions is read then. */
+    private void reachedEnd() {
+        if (story == null || !story.questions.isEmpty() || store.storiesRead().contains(readKey(story))) return;
+        store.setStoryRead(readKey(story));
+        progress.finished(readKey(story), 0, 0, System.currentTimeMillis());
+        store.setStoryProgress(progress);
     }
 
     private void updateBar() {
@@ -839,12 +861,6 @@ public final class StoriesActivity extends Activity {
             if (a < 0) continue;
             done++;
             if (a == 0) right++;
-        }
-        if (answers.length == 0 && !store.storiesRead().contains(readKey(s))) {
-            // a story without questions is read once its end is reached
-            store.setStoryRead(readKey(s));
-            progress.finished(readKey(s), 0, 0, System.currentTimeMillis());
-            store.setStoryProgress(progress);
         }
         if (done == answers.length) {
             LinearLayout card = new LinearLayout(this);

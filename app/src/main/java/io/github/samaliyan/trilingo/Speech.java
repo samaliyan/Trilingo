@@ -337,6 +337,11 @@ final class Speech {
                         == TextToSpeech.ERROR) {
                     // the engine lost its service: nothing will be said, nor reported
                     Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+                    try {
+                        tts.stop();   // the lines queued before it are not said on their own
+                    } catch (RuntimeException ignored) {
+                        // engine gone
+                    }
                     if (run == mine) endRun(false);
                     break;
                 }
