@@ -76,6 +76,18 @@ final class MeaningSource {
         return false;
     }
 
+    /**
+     * The English of the meaning shown: for an English word with a chosen meaning that meaning's English (watch
+     * as ساعت: clock), else {@link #englishWord}.
+     */
+    static String meantEnglish(Lookup l) {
+        if (l.source == Lang.EN && !l.sense.isEmpty()) {
+            String s = Text.clean(l.sense.replaceAll("\\(.*?\\)", " ").split("[,;/]")[0]);
+            if (!s.isEmpty()) return s;
+        }
+        return englishWord(l);
+    }
+
     static String englishWord(Lookup l) {
         if (l.source == Lang.EN) return Text.clean(l.query);
         for (Lookup.Result r : l.results) if (r.lang == Lang.EN) return Text.clean(r.text);
@@ -194,18 +206,16 @@ final class MeaningSource {
         // the picture of the word explained: an inflected form explained as the form of gleich is drawn as
         // gleich (not looked for as the verb gleichen the service may have named)
         l = withLemma(l, text, r);
-        if (word(l) != null) picture(p, l, timed, german, r);
-        if (!l.sense.isEmpty() && l.source == Lang.EN) {
-            // the picture of the chosen meaning (anziehen for "put on" as wear), not of the word's first one
-            Meaning s = new Meaning(p.lang, p.word);
-            picture(s, l, timed, german, r);
-            if (s.incomplete) p.incomplete = true;
-            if (!s.image.isEmpty()) {
-                p.image = s.image;
-                p.imageCaption = s.imageCaption;
-                p.imageSource = s.imageSource;
-            }
+        if (!l.sense.isEmpty()) {
+            // a chosen meaning (Bank as نیمکت, put on as wear): the page's own picture only when it is said to be
+            // of that meaning (Bank [1]: Sitzbank); else the picture is looked for with the meaning's words, never
+            // the picture of another meaning
+            Meaning.Picture own = text.pictures.isEmpty() ? null : text.pictureOfMeaning(senseWords(l));
+            p.image = own == null ? "" : own.file;
+            p.imageCaption = own == null ? "" : own.caption;
+            p.imageSource = own == null ? "" : "Wiktionary";
         }
+        if (word(l) != null) picture(p, l, timed, german, r);
         Meaning out = new Meaning(text.lang, text.word);
         out.image = p.image;
         out.imageCaption = p.imageCaption;
@@ -232,8 +242,8 @@ final class MeaningSource {
      * A meaning was chosen ("put on" as wear): its explanations first. When the dictionary has none for it,
      * the explanation of the meaning's own word (wear) is shown instead, saying so.
      */
-    private static void forSense(Meaning m, String sense, Fetch net, java.util.function.UnaryOperator<String> german,
-                                 Words enWords) {
+    private static void forSense(Meaning m, String sense, boolean phrasal, Fetch net,
+                                 java.util.function.UnaryOperator<String> german, Words enWords) {
         List<Meaning.Sense> yes = new ArrayList<>(), no = new ArrayList<>();
         for (Meaning.Sense x : m.senses) (Senses.matches(x.text, sense) ? yes : no).add(x);
         if (!yes.isEmpty()) {
@@ -242,6 +252,9 @@ final class MeaningSource {
             m.senses.addAll(no);
             return;
         }
+        // only a phrasal verb's meaning is a word of its own to explain (put on as wear); a word's other meaning
+        // (watch as a clock) is not explained as another word
+        if (!phrasal) return;
         String head = Text.clean(sense.replaceAll("\\(.*?\\)", " "));
         try {
             Meaning x = own(Lang.EN, head, net, german, enWords);
@@ -354,13 +367,70 @@ final class MeaningSource {
         // a sentence (or a word with no entry of its own): the meanings of its words, in its own language
         if (m.isEmpty() && r != null) words(m, l, net, german, enWords, r, err);
         // never the meaning of a translation: the meaning section is only in the word's own language
-        if (!l.sense.isEmpty() && l.source == Lang.EN) {
+        if (!l.sense.isEmpty()) {
             // the word's picture is looked for with its explanations in the dictionary's order
             m.pictureSenses = new ArrayList<>(m.senses);
-            forSense(m, l.sense, net, german, enWords);
+            if (l.source == Lang.EN) forSense(m, l.sense, phrasalVerb(l), net, german, enWords);
+            else if (l.source == Lang.DE) first(m, x -> !java.util.Collections.disjoint(x.english, senseWords(l)));
+            else {
+                java.util.Set<String> same = persianWords(l, r);
+                first(m, x -> mentions(x.text, same));
+            }
             mainKindFirst(m, l);
         }
         return m;
+    }
+
+    /** The explanations that are of the chosen meaning first, the others after them in their order. */
+    static void first(Meaning m, java.util.function.Predicate<Meaning.Sense> chosen) {
+        List<Meaning.Sense> yes = new ArrayList<>(), no = new ArrayList<>();
+        for (Meaning.Sense x : m.senses) (chosen.test(x) ? yes : no).add(x);
+        if (yes.isEmpty() || no.isEmpty()) return;
+        m.senses.clear();
+        m.senses.addAll(yes);
+        m.senses.addAll(no);
+    }
+
+    /**
+     * The chosen meaning's English words, as German Wiktionary lists them for each meaning: the meaning kept
+     * with the word ("bench"; "racket, club") and the English translation shown, without "to", "a", "the".
+     */
+    static java.util.Set<String> senseWords(Lookup l) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        List<String> all = new ArrayList<>(java.util.Arrays.asList(l.sense.replaceAll("\\(.*?\\)", " ").split("[,;/]")));
+        Lookup.Result en = l.result(Lang.EN);
+        if (en != null && l.source != Lang.EN) all.add(en.text);
+        for (String w : all) {
+            String k = Text.clean(w).toLowerCase(Locale.ROOT).replaceFirst("^(to|a|an|the) ", "");
+            if (!k.isEmpty()) out.add(k);
+        }
+        return out;
+    }
+
+    /**
+     * Persian words of the chosen meaning other than the word itself (شیر as "lion": its other Persian words in
+     * the dictionaries), to find its explanation among a Persian word's.
+     */
+    static java.util.Set<String> persianWords(Lookup l, Resolver r) {
+        java.util.Set<String> out = new java.util.LinkedHashSet<>();
+        if (r == null) return out;
+        Senses.Lex lex = Senses.lex(r.enDict, r.deDict);
+        for (String e : senseWords(l)) out.addAll(lex.of(Lang.EN, e, Lang.FA));
+        Lookup.Result de = l.result(Lang.DE);
+        if (de != null) out.addAll(lex.of(Lang.DE, de.text, Lang.FA));
+        out.remove(Text.clean(l.query));
+        out.removeIf(w -> Text.clean(w).length() < 2);
+        return out;
+    }
+
+    /** Whether a Persian text has one of the words as a word of its own (not inside a longer word). */
+    static boolean mentions(String text, java.util.Set<String> words) {
+        String t = " " + text.replaceAll("[\\p{P}\\s]+", " ") + " ";
+        for (String w : words) {
+            String c = Text.clean(w);
+            if (!c.isEmpty() && t.contains(" " + c + " ")) return true;
+        }
+        return false;
     }
 
     /** A source did not answer: nothing to show at all is a failure (try again), else the meaning is incomplete. */
@@ -639,11 +709,17 @@ final class MeaningSource {
         // the third when the photo is tagged with the translation too.
         boolean thing = isNounLookup(m, l) || l.source == Lang.DE && !own.isEmpty() && Character.isUpperCase(own.charAt(0));
         int tags = thing ? 3 : 2;
-        if (StockPhotos.searchable(l.source) && !own.isEmpty() && own.split(" ").length <= 2) tries.add(new Object[]{l.source, own});
+        // a chosen meaning: its translations, not the word itself (a photo of "Bank" is a bank, not a bench),
+        // the word only when there is nothing else to search with
+        boolean meant = !l.sense.isEmpty();
+        Object[] ownTry = StockPhotos.searchable(l.source) && !own.isEmpty() && own.split(" ").length <= 2 ? new Object[]{l.source, own} : null;
+        if (ownTry != null && !meant) tries.add(ownTry);
         if (l.source != Lang.DE && de != null && !de.isEmpty() && de.split(" ").length <= 2) tries.add(new Object[]{Lang.DE, de});
-        String en = englishWord(l);
+        String en = meantEnglish(l);
         if (en != null) en = en.replaceFirst("(?i)^(to|a|an|the) ", "");
-        if (l.source != Lang.EN && en != null && !en.isEmpty() && en.split(" ").length <= 2) tries.add(new Object[]{Lang.EN, en});
+        if (en != null && !en.isEmpty() && en.split(" ").length <= 2 && (l.source != Lang.EN || meant && !en.equalsIgnoreCase(own)))
+            tries.add(new Object[]{Lang.EN, en});
+        if (ownTry != null && meant && tries.isEmpty()) tries.add(ownTry);
         for (Object[] t : StockPhotos.enabled() ? tries : new ArrayList<Object[]>()) {
             String url;
             try {
@@ -692,7 +768,7 @@ final class MeaningSource {
 
     /** A thing's photo: its Wikipedia article, the German Wiktionary page, a compound's last part. */
     private static void photo(Meaning m, Lookup l, Fetch net, String de, Resolver r) {
-        String en = englishWord(l);
+        String en = meantEnglish(l);
         // "the pants" (Hose), "to wear": the word itself (Pants → the article on trousers)
         if (en != null) en = en.replaceFirst("(?i)^(to|the|a|an) ", "");
         List<String[]> tries = new ArrayList<>();                       // {wikipedia language, title}

@@ -39,6 +39,7 @@ public class FeatureTest {
         letters();
         plurals();
         week();
+        meanings();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -889,5 +890,144 @@ public class FeatureTest {
         ok(!part.reached(), "not reached");
         WeekGoal.Report none = WeekGoal.report(new Progress(), mon, 0, 0);
         ok(none.isEmpty() && none.accuracy() == -1 && !none.reached() && none.percent() == 100, "empty, no goal");
+    }
+
+    static Lookup.Result res(Lang l, String main, String pos, String... terms) {
+        List<Lookup.Sense> ss = new ArrayList<>();
+        if (terms.length > 0) ss.add(new Lookup.Sense(pos, java.util.Arrays.asList(terms)));
+        return new Lookup.Result(l, main, ss);
+    }
+
+    static List<String> labels(List<Senses.Option> os) {
+        List<String> out = new ArrayList<>();
+        for (Senses.Option o : os) out.add(o.label);
+        return out;
+    }
+
+    /** The meanings of a word: several of one kind, and everything on the screen following the one chosen. */
+    static void meanings() throws IOException {
+        Dict en = Dict.read(Lang.EN, new FileInputStream(A + "dict_en.txt"));
+        Dict de = Dict.read(Lang.DE, new FileInputStream(A + "dict_de.txt"));
+        Senses.Lex lex = Senses.lex(en, de);
+        Set<String> nouns = new HashSet<>(java.util.Arrays.asList("noun"));
+
+        // Bank: a bank and a bench, both nouns
+        List<Lookup.Result> rs = new ArrayList<>();
+        rs.add(res(Lang.EN, "bank", "noun", "bank", "bench"));
+        rs.add(res(Lang.FA, "بانک", "noun", "بانک", "نیمکت"));
+        Lookup bank = new Lookup("Bank", Lang.DE, rs, "t", 1);
+        List<Senses.Option> o = Senses.of(bank, null, nouns, de.find("Bank").targets, lex);
+        eq(java.util.Arrays.asList("بانک", "نیمکت"), labels(o), "Bank: two meanings of one kind");
+        eq("bench", o.get(1).known.get(Lang.EN), "the bench's English from the dictionaries");
+        eq("bench", o.get(1).english, "the meaning in English");
+        eq(0, Senses.of(bank, null, nouns).size(), "without the dictionaries: one per kind, as before");
+
+        // Schloss: castle, lock, palace
+        rs = new ArrayList<>();
+        rs.add(res(Lang.EN, "castle", "noun", "castle", "lock", "palace"));
+        rs.add(res(Lang.FA, "قلعه", "noun", "قلعه", "قفل", "کاخ"));
+        o = Senses.of(new Lookup("Schloss", Lang.DE, rs, "t", 1), null, nouns, de.find("Schloss").targets, lex);
+        ok(labels(o).contains("قفل") && labels(o).contains("قلعه"), "Schloss: the lock and the castle " + labels(o));
+
+        // Grund: دلیل and علت are one meaning (reason), زمین another
+        rs = new ArrayList<>();
+        rs.add(res(Lang.EN, "reason", "noun", "reason", "ground"));
+        rs.add(res(Lang.FA, "دلیل", "noun", "دلیل", "علت", "زمین"));
+        o = Senses.of(new Lookup("Grund", Lang.DE, rs, "t", 1), null, nouns, de.find("Grund").targets, lex);
+        ok(labels(o).contains("دلیل") && labels(o).contains("زمین") && !labels(o).contains("علت"),
+                "the same meaning said differently is one meaning " + labels(o));
+
+        // spring (English): the season and the source of water
+        rs = new ArrayList<>();
+        rs.add(res(Lang.DE, "Frühling", "noun", "Frühling", "Quelle"));
+        rs.add(res(Lang.FA, "بهار", "noun", "بهار", "چشمه"));
+        Lookup spring = new Lookup("spring", Lang.EN, rs, "t", 1);
+        o = Senses.of(spring, null, nouns, en.find("spring").targets, lex);
+        ok(labels(o).contains("بهار") && labels(o).contains("چشمه"), "spring: season and well " + labels(o));
+        eq("بهار", o.get(0).label, "the translation shown first");
+
+        // a word the dictionaries pair with nothing is not a meaning of its own; the first must be paired
+        Senses.Lex fake = (from, w, to) -> "b".equals(w) ? java.util.Arrays.asList("ب") : "c".equals(w)
+                ? java.util.Arrays.asList("پ") : new ArrayList<>();
+        List<Senses.Group> g = Senses.groups(java.util.Arrays.asList("ب", "ت", "پ"), java.util.Arrays.asList("b", "c"), Lang.FA, Lang.EN, fake);
+        eq(2, g.size(), "two meanings");
+        eq(java.util.Arrays.asList("ب"), g.get(0).words, "an unpaired word is left out");
+        eq(null, Senses.groups(java.util.Arrays.asList("ت", "ب"), java.util.Arrays.asList("b"), Lang.FA, Lang.EN, fake),
+                "the first word unpaired: no grouping");
+
+        // prepositions are not split into meanings
+        rs = new ArrayList<>();
+        rs.add(res(Lang.EN, "on", "preposition", "on", "to"));
+        rs.add(res(Lang.FA, "روی", "preposition", "روی", "به"));
+        eq(0, Senses.of(new Lookup("auf", Lang.DE, rs, "t", 1), null, new HashSet<>(java.util.Arrays.asList("preposition")),
+                de.find("auf").targets, lex).size(), "auf: no meanings to choose");
+
+        // choosing: the chosen meaning's kind is taken as the word's (light as روشن کردن: a verb)
+        rs = new ArrayList<>();
+        List<Lookup.Sense> fa = new ArrayList<>();
+        fa.add(new Lookup.Sense("noun", java.util.Arrays.asList("نور", "روشنایی")));
+        fa.add(new Lookup.Sense("verb", java.util.Arrays.asList("روشن کردن")));
+        rs.add(new Lookup.Result(Lang.FA, "نور", fa));
+        rs.add(new Lookup.Result(Lang.DE, "Licht", new ArrayList<>()));
+        Lookup light = new Lookup("light", Lang.EN, rs, "t", 1);
+        Map<Lang, String> by = new java.util.EnumMap<>(Lang.class);
+        by.put(Lang.DE, "anzünden");
+        Lookup lit = Senses.choose(light, new Senses.Option("روشن کردن", Lang.FA, false, "verb"), by, "to light");
+        eq("verb", MeaningSource.mainKind(lit), "the chosen meaning's kind");
+        eq("Verb", Senses.shownKind(lit), "the word kinds row marks it");
+        eq("Noun", Senses.shownKind(light), "before choosing: the noun");
+
+        // the explanation of a German word: the chosen meaning's first (Wiktionary's English of each meaning)
+        Meaning m = new Meaning(Lang.DE, "Bank");
+        Meaning.Sense s1 = new Meaning.Sense("Noun", "Sitzgelegenheit für mehrere Personen", "");
+        s1.english.add("bench");
+        Meaning.Sense s2 = new Meaning.Sense("Noun", "Geldinstitut", "");
+        s2.english.add("bank");
+        m.senses.add(s1);
+        m.senses.add(s2);
+        rs = new ArrayList<>();
+        rs.add(res(Lang.EN, "bank", "noun", "bench"));
+        rs.add(res(Lang.FA, "بانک", "noun", "نیمکت"));
+        Lookup money = new Lookup("Bank", Lang.DE, rs, "t", 1, "", "", "bank");
+        MeaningSource.first(m, x -> !java.util.Collections.disjoint(x.english, MeaningSource.senseWords(money)));
+        eq("Geldinstitut", m.senses.get(0).text, "the bank's explanation first");
+        eq("Sitzgelegenheit für mehrere Personen", m.senses.get(1).text, "the bench's after it");
+
+        // its picture: only one said to be of that meaning
+        m.englishBySense.put(1, new HashSet<>(java.util.Arrays.asList("bench")));
+        m.englishBySense.put(2, new HashSet<>(java.util.Arrays.asList("bank")));
+        m.pictures.add(new Meaning.Picture("Bench.jpg", "", new HashSet<>(java.util.Arrays.asList(1))));
+        eq(null, m.pictureOfMeaning(MeaningSource.senseWords(money)), "the bench is not the bank's picture");
+        eq("Bench.jpg", m.pictureOfMeaning(new HashSet<>(java.util.Arrays.asList("bench"))).file, "the bench's picture");
+
+        // a Persian word: its explanation that names another word of the meaning first
+        Set<String> same = new HashSet<>(java.util.Arrays.asList("درنده"));
+        ok(MeaningSource.mentions("جانوری درنده از خانواده گربه‌سانان", same), "a word of its own");
+        ok(!MeaningSource.mentions("درندگی", same), "not inside another word");
+
+        // examples: only sentences of the chosen meaning
+        List<Examples.Candidate> cs = new ArrayList<>();
+        Map<Lang, String> t1 = new java.util.EnumMap<>(Lang.class);
+        t1.put(Lang.EN, "I sit on the bench.");
+        t1.put(Lang.FA, "روی نیمکت می‌نشینم.");
+        Map<Lang, String> t2 = new java.util.EnumMap<>(Lang.class);
+        t2.put(Lang.EN, "The bank is closed.");
+        t2.put(Lang.FA, "بانک بسته است.");
+        Map<Lang, String> t3 = new java.util.EnumMap<>(Lang.class);
+        t3.put(Lang.EN, "There are two benches here.");
+        t3.put(Lang.FA, "اینجا دو تا هست.");
+        cs.add(new Examples.Candidate(new Examples.Example("Die Bank ist zu.", t2), new boolean[]{true, true}));
+        cs.add(new Examples.Candidate(new Examples.Example("Ich sitze auf der Bank.", t1), new boolean[]{true, true}));
+        cs.add(new Examples.Candidate(new Examples.Example("Hier sind zwei Bänke.", t3), new boolean[]{true, true}));
+        rs = new ArrayList<>();
+        rs.add(res(Lang.EN, "bench", "noun", "bank"));
+        rs.add(res(Lang.FA, "نیمکت", "noun", "بانک"));
+        Lookup bench = new Lookup("Bank", Lang.DE, rs, "t", 1, "", "", "bench");
+        Map<Lang, Set<String>> exp = Examples.expected(bench);
+        ok(!exp.get(Lang.EN).contains("bank"), "the other meaning's words are not expected");
+        List<Examples.Example> ex = Examples.select(cs, Lang.DE, exp, 5, true);
+        eq(2, ex.size(), "only the bench sentences");
+        for (Examples.Example e : ex) ok(!e.text.contains("zu"), "not the bank's: " + e.text);
+        eq(3, Examples.select(cs, Lang.DE, exp, 5, false).size(), "without a chosen meaning: all, ranked");
     }
 }

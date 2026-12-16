@@ -21,6 +21,8 @@ final class Meaning {
         final String pos, text, example;
         /** How the meaning is used ("colloquial", "formal", "Austrian"…); "" for plain use. */
         final String label;
+        /** The English words of this meaning (German Wiktionary's translation table: Bank [1] bench); may be empty. */
+        final Set<String> english = new LinkedHashSet<>();
 
         Sense(String pos, String text, String example) {
             this(pos, text, example, "");
@@ -558,7 +560,11 @@ final class Meaning {
             if (l == null && k.length() >= 16)
                 for (Map.Entry<String, String> e : labels.entrySet())
                     if (l == null && (e.getKey().startsWith(k) || k.startsWith(e.getKey()) && e.getKey().length() >= 16)) l = e.getValue();
-            if (l != null && s.label.isEmpty()) m.senses.set(i, new Sense(s.pos, s.text, s.example, l));
+            if (l != null && s.label.isEmpty()) {
+                Sense x = new Sense(s.pos, s.text, s.example, l);
+                x.english.addAll(s.english);
+                m.senses.set(i, x);
+            }
         }
     }
 
@@ -655,6 +661,7 @@ final class Meaning {
                 if (ex.length() > 4 && ex.length() < 140) examples.put(n.group(1), ex);
             }
             int count = 0;
+            Map<Integer, Set<String>> bySense = englishBySense(sec);
             for (String line : defs) {
                 Matcher n = NUM.matcher(line);
                 if (!n.find()) continue;
@@ -662,7 +669,10 @@ final class Meaning {
                 if (text.isEmpty() || count >= 5) continue;
                 count++;
                 String[] lt = germanLabel(text);
-                m.senses.add(new Sense(pos, lt[1], examples.get(n.group(1)), lt[0]));
+                Sense x = new Sense(pos, lt[1], examples.get(n.group(1)), lt[0]);
+                Set<String> en = bySense.get(Integer.parseInt(n.group(1)));
+                if (en != null) x.english.addAll(en);
+                m.senses.add(x);
             }
             if (m.collocations.isEmpty()) m.collocations.addAll(germanCollocations(block(sec, "Charakteristische Wortkombinationen"), word));
             if (m.origin.isEmpty()) m.origin = firstSentence(plain(String.join(" ", block(sec, "Herkunft")).replaceFirst("^:\\s*(\\[[0-9][^\\]]*\\])?", "")));
@@ -686,7 +696,7 @@ final class Meaning {
                     Set<Integer> of = parts.size() >= 4 ? senseNumbers(parts.get(2)) : new java.util.HashSet<>();
                     m.pictures.add(new Picture(file, plain(raw), of));
                 }
-                if (!m.pictures.isEmpty()) m.englishBySense.putAll(englishBySense(sec));
+                if (!m.pictures.isEmpty()) m.englishBySense.putAll(bySense);
                 // only a picture whose caption or file name names the word (or its English): a painting's title
                 // (Seite: "Meisje met de parel"), a telephone's model (Gerät: "Ericsson Taxen") or a wrench's
                 // English name (Engländer) does not say what the picture shows of the word
@@ -781,6 +791,21 @@ final class Meaning {
             if (want < 0) want = 1;
         }
         for (Picture p : pictures) if (p.senses.isEmpty() || p.senses.contains(want)) return p;
+        return null;
+    }
+
+    /**
+     * The picture of the meaning translated with one of the English words {@code english} (Bank as bench: the
+     * picture said to be of meaning 1, Sitzbank); null when no meaning is translated so or none of the pictures
+     * is of it. A picture that does not say its meaning counts only for the first meaning.
+     */
+    Picture pictureOfMeaning(Set<String> english) {
+        for (Map.Entry<Integer, Set<String>> x : englishBySense.entrySet()) {
+            if (java.util.Collections.disjoint(x.getValue(), english)) continue;
+            for (Picture p : pictures) if (p.senses.contains(x.getKey())) return p;
+            if (x.getKey() == 1) for (Picture p : pictures) if (p.senses.isEmpty()) return p;
+            return null;
+        }
         return null;
     }
 

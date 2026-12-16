@@ -1037,6 +1037,17 @@ scroll_to "Translation tab" "^Translation$"
 tap "Translation tab" "^Translation$"
 sleep 0.6
 
+# 3z15h. Meanings of one kind (1.63): Schloss is a castle or a lock; choosing the lock changes the English
+open_app
+type_text "Schloss"
+wait_for "meanings of one kind" "^Which meaning\?$" 25
+expect "the castle" "^قلعه$"
+expect "the lock" "^قفل$"
+tap "the lock" "^قفل$"
+wait_for "lock in English" "(?i)^(the )?lock$" 25
+back
+shot 03z15h_schloss_lock 1
+
 # 3z16. Words from a text (shared text → the new words at your level → save them)
 adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Die Verwaltung hat die Genehmigung verweigert, obwohl die Anwohner sich beschwert hatten.' -n $PKG/.TextWordsActivity" > /dev/null
 sleep 3

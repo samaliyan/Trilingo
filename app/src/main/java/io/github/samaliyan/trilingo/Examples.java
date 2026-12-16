@@ -264,6 +264,14 @@ final class Examples {
      * The candidates' order (quality filter, then relevance) breaks ties.
      */
     static List<Example> select(List<Candidate> all, Lang src, Map<Lang, Set<String>> expected, int max) {
+        return select(all, src, expected, max, false);
+    }
+
+    /**
+     * As above; {@code only}: a meaning was chosen (Bank as نیمکت), so only sentences whose translation has
+     * one of its words (bench, نیمکت) are shown — a sentence about the other meaning (money in the bank) is not.
+     */
+    static List<Example> select(List<Candidate> all, Lang src, Map<Lang, Set<String>> expected, int max, boolean only) {
         Lang[] targets = src.targets();
         List<Candidate> scored = new ArrayList<>();
         Set<String> seen = new HashSet<>();
@@ -271,6 +279,7 @@ final class Examples {
             String t = c.example.text;
             if (!seen.add(Text.key(t).replaceAll("[.!?]+$", ""))) continue;
             double s = 0;
+            boolean of = false;
             for (int k = 0; k < 2; k++) {
                 String tr = c.example.translations.get(targets[k]);
                 if (tr == null) continue;
@@ -279,13 +288,15 @@ final class Examples {
                 if (exp != null) {
                     Set<String> tw = wordSet(tr);
                     for (String e : exp) {
-                        if (tw.contains(e) || (e.contains(" ") && tr.toLowerCase(Locale.ROOT).contains(e))) {
+                        if (has(tw, e) || (e.contains(" ") && tr.toLowerCase(Locale.ROOT).contains(e))) {
                             s += 2;
+                            of = true;
                             break;
                         }
                     }
                 }
             }
+            if (only && !of) continue;
             Set<String> ws = wordSet(t);
             int words = t.split(" ").length;
             if (words >= 4 && words <= 9) s += 1;
@@ -320,7 +331,21 @@ final class Examples {
         return out;
     }
 
-    /** Words of the lookup's translations, by language, for {@link #select}. */
+    /**
+     * A sentence's word is the expected word or a form of it: the word with an ending (bench → benches; Bank →
+     * Bänke is not found, which only costs a sentence).
+     */
+    static boolean has(Set<String> words, String e) {
+        if (words.contains(e)) return true;
+        if (e.contains(" ") || e.length() < 4) return false;
+        for (String w : words) if (w.startsWith(e) && w.length() - e.length() <= 3) return true;
+        return false;
+    }
+
+    /**
+     * Words of the lookup's translations, by language, for {@link #select}. With a chosen meaning only its
+     * own words (Bank as نیمکت: bench, نیمکت), not the other meanings' still listed after them.
+     */
     static Map<Lang, Set<String>> expected(Lookup l) {
         Map<Lang, Set<String>> m = new java.util.EnumMap<>(Lang.class);
         if (l == null) return m;
@@ -328,6 +353,10 @@ final class Examples {
             Set<String> s = new HashSet<>();
             String main = r.text.toLowerCase(Locale.ROOT);
             if (main.split(" ").length <= 3) s.add(main.startsWith("to ") ? main.substring(3) : main);
+            if (!l.sense.isEmpty()) {
+                m.put(r.lang, s);
+                continue;
+            }
             for (Lookup.Sense sense : r.senses) for (String t : sense.terms) {
                 String x = t.toLowerCase(Locale.ROOT);
                 s.add(x.startsWith("to ") ? x.substring(3) : x);

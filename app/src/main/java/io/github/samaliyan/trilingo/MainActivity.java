@@ -2009,7 +2009,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             List<Lookup.Sense> ss = de.targets.get(l.source == Lang.FA ? Lang.EN : Lang.FA);
             if (ss != null) for (Lookup.Sense x : ss) if (x.pos != null) kinds.add(x.pos.toLowerCase(Locale.ROOT));
         }
-        List<Senses.Option> options = Senses.of(l, phrasal, kinds);
+        // a Persian word has no entry of its own: every kind, but only meanings the dictionaries confirm
+        List<Senses.Option> options = Senses.of(l, phrasal, l.source == Lang.FA ? null : kinds,
+                de == null ? null : de.targets, Senses.lex(Lexicon.dict(Lang.EN), Lexicon.dict(Lang.DE)));
         if (options.isEmpty()) return null;
         LinearLayout box = column();
         box.setPadding(0, 0, 0, ui.dp(12));
@@ -2085,8 +2087,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
             java.util.Map<Lang, String> by = new java.util.EnumMap<>(Lang.class);
             for (Lookup.Result r : res.results) by.put(r.lang, r.text);
-            // the meaning in English: the chip itself (wear), or the English of a Persian chip (پوشیدن → wear)
-            String sense = o.lang == Lang.EN ? Senses.gloss(o) : by.containsKey(Lang.EN) ? by.get(Lang.EN) : q;
+            // the word the dictionaries pair with the meaning (Bank as نیمکت: bench), over the service's
+            // translation of the chip alone
+            by.putAll(o.known);
+            // the meaning in English: the chip itself (wear), the English paired with it (bench, clock), or the
+            // English of a Persian chip (پوشیدن → wear)
+            String sense = o.lang == Lang.EN ? Senses.gloss(o) : !o.english.isEmpty() ? o.english
+                    : by.containsKey(Lang.EN) ? by.get(Lang.EN) : q;
             Lookup chosen = Senses.choose(l, o, by, sense);
             if (store.saveHistory()) history.add(chosen);       // not kept when recent words are turned off
             WidgetProvider.updateAll(this);

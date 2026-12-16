@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.63 — 2026-12-16
+
+- **Every meaning of a word to choose from**: "Which meaning?" now offers the different meanings of one word kind too, not only one per kind: Bank as بانک or نیمکت (bench), Schloss as قلعه, قفل or کاخ, spring as بهار or چشمه. Words that say one meaning differently (دلیل, علت) stay one choice; a meaning is offered only when the built-in dictionaries pair it with its own word in the third language. Persian words get the choice too. Prepositions are not split up.
+- **Everything follows the meaning chosen**: the translations (the third language from the dictionaries, so چوب is not "wood"), the word kind, the explanation (for a German word the meaning chosen comes first, by German Wiktionary's English of each meaning; for a Persian word the one that names it), the picture (a page's picture only when it is of that meaning, else one looked for with the meaning's words, never one of another meaning) and the examples (only sentences whose translation has the meaning's word).
+
 ## 1.62 — 2026-12-16
 
 - **Stories: one person, one name**: a name belongs to one story (or one series) only, so a father in one story is no longer the 24-year-old of another; 50 people renamed, in the story, its translations and its questions.

@@ -140,11 +140,14 @@ final class DetailSheets {
         sheet.top.removeAllViews();
         if (langs.size() > 1) sheet.top.addView(tabBar(langs, ws, index, i -> selectExampleTab(sheet, l, langs, ws, i)));
         sheet.scroll.scrollTo(0, 0);
-        loadExamples(sheet, ws.get(index), langs.get(index), expectedFor(l, langs.get(index)));
+        // the typed word with a chosen meaning (Bank as نیمکت): only sentences of that meaning
+        boolean only = !l.sense.isEmpty() && langs.get(index) == l.source;
+        loadExamples(sheet, ws.get(index), langs.get(index), expectedFor(l, langs.get(index)), only ? l.sense : "");
     }
 
-    private void loadExamples(Sheet sheet, String word, Lang src, Map<Lang, java.util.Set<String>> expected) {
-        String key = src.code + "|" + Text.key(word);
+    private void loadExamples(Sheet sheet, String word, Lang src, Map<Lang, java.util.Set<String>> expected, String sense) {
+        boolean only = !sense.isEmpty();
+        String key = src.code + "|" + Text.key(word) + "|" + sense;
         sheet.token = key;
         List<Examples.Example> cached = cache.get(key);
         if (cached != null) {
@@ -188,9 +191,9 @@ final class DetailSheets {
                     last = e;
                     failed = true;
                 }
-                if (Examples.select(all, src, expected, Examples.MAX).size() >= Examples.MAX) break;
+                if (Examples.select(all, src, expected, Examples.MAX, only).size() >= Examples.MAX) break;
             }
-            List<Examples.Example> chosen = ok > 0 ? Examples.select(all, src, expected, Examples.MAX) : null;
+            List<Examples.Example> chosen = ok > 0 ? Examples.select(all, src, expected, Examples.MAX, only) : null;
             // nothing found while a level did not answer: not "no examples", but the failure (try again)
             if (chosen != null && chosen.isEmpty() && failed) chosen = null;
             if (chosen != null) list = fillMissing(chosen, src);
@@ -203,7 +206,7 @@ final class DetailSheets {
                 if (act.isFinishing() || act.isDestroyed() || !sheet.isShowing() || !key.equals(sheet.token)) return;
                 if (res == null) {
                     sheet.message(act.getString(off ? R.string.error_offline : R.string.examples_failed), null,
-                            act.getString(R.string.retry), v -> loadExamples(sheet, word, src, expected));
+                            act.getString(R.string.retry), v -> loadExamples(sheet, word, src, expected, sense));
                     return;
                 }
                 if (keep) cache.put(key, res);
