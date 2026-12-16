@@ -386,7 +386,7 @@ final class Store {
     }
 
     /** The text size of a story being read: an index of {@link #STORY_SIZES}. */
-    static final float[] STORY_SIZES = {16, 18, 21, 24};
+    static final float[] STORY_SIZES = Backup.STORY_SIZES;
 
     int storyTextSize() {
         int i = p.getInt("storyTextSize", 1);
@@ -556,7 +556,12 @@ final class Store {
                         if (Backup.settingOk(e.getKey(), n)) ed.putInt(e.getKey(), n);
                         break;
                     }
-                    case 's': ed.putString(e.getKey(), x); break;
+                    case 's':
+                        // story progress is merged (the newest of each story kept), not replaced by an older backup's
+                        if (e.getKey().equals("storyProgress"))
+                            x = StoryProgress.read(p.getString("storyProgress", "")).merge(StoryProgress.read(x)).write();
+                        ed.putString(e.getKey(), x);
+                        break;
                     case 'S': {
                         java.util.Set<String> set = new java.util.HashSet<>();
                         java.util.List<Object> a = Json.arr(Json.parse(x));

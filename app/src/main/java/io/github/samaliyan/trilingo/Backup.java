@@ -15,6 +15,9 @@ final class Backup {
     /** Text sizes inside the app ({@link Store#SCALES}); the setting "textScale" is an index into it. */
     static final float[] TEXT_SCALES = {0.9f, 1f, 1.15f, 1.3f};
 
+    /** Text sizes of a story being read ({@link Store#storyTextSize} is an index into it). */
+    static final float[] STORY_SIZES = {16, 18, 21, 24};
+
     private Backup() { }
 
     /**
@@ -30,6 +33,7 @@ final class Backup {
             case "service": return n == Services.GOOGLE || n == Services.MYMEMORY;
             case "notebookSort": return n >= Notebook.SORT_NEWEST && n <= Notebook.SORT_DUE;
             case "reminder": return n >= -1 && n < 24 * 60;                     // minutes after midnight, -1 off
+            case "storyTextSize": return n >= 0 && n < STORY_SIZES.length;
             case "weekGoal": for (int g : WeekGoal.GOALS) if (g == n) return true; return false;
             default: return false;
         }

@@ -275,8 +275,15 @@ final class Speech {
             return;
         }
         if (r != run) return;
-        if (error) endRun(false);
-        else if (!ended) progress.onLine(i);
+        if (error) {
+            // the lines queued after it are not said either: the reading ends here
+            try {
+                tts.stop();
+            } catch (RuntimeException ignored) {
+                // engine gone
+            }
+            endRun(false);
+        } else if (!ended) progress.onLine(i);
         else if (i == runLines - 1) endRun(true);
     }
 
@@ -299,7 +306,14 @@ final class Speech {
             return;
         }
         if (!ready) {
-            pending = () -> speakAll(app, lines, l, rate, p);
+            // the listener is told if the reading is stopped or replaced before the engine is ready
+            progress = p;
+            int waitingRun = run;
+            pending = () -> {
+                if (run != waitingRun || progress != p) return;
+                progress = null;
+                speakAll(app, lines, l, rate, p);
+            };
             return;
         }
         if (!available.contains(l)) {
@@ -319,7 +333,13 @@ final class Speech {
                 String t = lines.get(i) == null ? "" : lines.get(i).trim();
                 if (t.isEmpty()) t = " ";
                 if (t.length() > 3900) t = t.substring(0, 3900);
-                tts.speak(t, i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, RUN + mine + ":" + i);
+                if (tts.speak(t, i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, RUN + mine + ":" + i)
+                        == TextToSpeech.ERROR) {
+                    // the engine lost its service: nothing will be said, nor reported
+                    Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+                    if (run == mine) endRun(false);
+                    break;
+                }
             }
         } catch (RuntimeException e) {
             Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();

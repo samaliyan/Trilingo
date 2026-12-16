@@ -95,6 +95,7 @@ public final class StoriesActivity extends Activity {
         frame();
         restore = saved == null ? null : saved.getString(STATE_STORY);
         restoreState = saved;
+        slow = saved != null && saved.getBoolean("slow");
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
@@ -142,6 +143,9 @@ public final class StoriesActivity extends Activity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
+        out.putBoolean("slow", slow);
+        // turned before the stories were loaded: the story asked for is opened after all
+        if (story == null && restore != null && restoreState != null) out.putAll(restoreState);
         if (story != null) {
             out.putString(STATE_STORY, story.key());
             out.putIntArray("answers", answers);
@@ -172,6 +176,12 @@ public final class StoriesActivity extends Activity {
         }
         render();
         scrollToSentence(pos);
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        // a backup restored meanwhile (Settings) is not overwritten by the progress read when the screen opened
+        progress = store.storyProgress();
     }
 
     @Override protected void onStop() {
@@ -425,6 +435,10 @@ public final class StoriesActivity extends Activity {
         keywordsOpen = !readBefore;
         StoryProgress.Entry e = progress.get(readKey(s));
         pos = e != null && !e.done ? Math.min(e.sentence, s.lines.size() - 1) : 0;
+        // the questions of the parts read in an earlier sitting stay answered
+        int[] before = e == null ? null : e.answers(answers.length);
+        if (before != null) for (int i = 0; i < answers.length; i++)
+            answers[i] = before[i] >= -1 && before[i] < s.questions.get(i).answers.size() ? before[i] : -1;
         part = s.lines.get(pos).part;
         page.title.setText(s.title);
         clearActions();
@@ -447,7 +461,8 @@ public final class StoriesActivity extends Activity {
         if (story == null) return;
         String key = readKey(story);
         StoryProgress.Entry e = progress.get(key);
-        // a finished story read again keeps its result; where the learner is still counts for the next opening
+        // a finished story read again keeps its result (it opens at its start again); one not finished keeps where
+        // the learner is
         if (e == null || !e.done || pos > 0) progress.reached(key, pos, System.currentTimeMillis());
         store.setStoryProgress(progress);
     }
@@ -539,6 +554,8 @@ public final class StoriesActivity extends Activity {
 
         if (playing && reading >= 0) markLine(reading, false);
         updateBar();
+        // a part that fits on the screen is read without scrolling
+        page.scroll.post(() -> scrolled(page.scroll.getScrollY()));
     }
 
     /** Shows the story again where it was (after a setting changed). */
@@ -582,7 +599,8 @@ public final class StoriesActivity extends Activity {
         h.setGravity(Gravity.CENTER_VERTICAL);
         h.setPadding(ui.dp(14), 0, ui.dp(14), 0);
         h.setBackground(ui.ripple(null, 0));
-        h.setContentDescription(getString(R.string.story_keywords, story.keywords.size()) + ", " + getString(keywordsOpen ? R.string.on : R.string.off));
+        h.setContentDescription(getString(R.string.story_keywords, story.keywords.size()) + ", "
+                + getString(keywordsOpen ? R.string.story_expanded : R.string.story_collapsed));
         h.setOnClickListener(v -> {
             keywordsOpen = !keywordsOpen;
             rerender();
@@ -822,6 +840,12 @@ public final class StoriesActivity extends Activity {
             done++;
             if (a == 0) right++;
         }
+        if (answers.length == 0 && !store.storiesRead().contains(readKey(s))) {
+            // a story without questions is read once its end is reached
+            store.setStoryRead(readKey(s));
+            progress.finished(readKey(s), 0, 0, System.currentTimeMillis());
+            store.setStoryProgress(progress);
+        }
         if (done == answers.length) {
             LinearLayout card = new LinearLayout(this);
             card.setOrientation(LinearLayout.VERTICAL);
@@ -981,8 +1005,8 @@ public final class StoriesActivity extends Activity {
         if (all) {
             store.setStoryRead(readKey(story));
             progress.finished(readKey(story), right, answers.length, System.currentTimeMillis());
-            store.setStoryProgress(progress);
-        }
+        } else progress.answered(readKey(story), pos, answers, System.currentTimeMillis());
+        store.setStoryProgress(progress);
         rerender();
     }
 

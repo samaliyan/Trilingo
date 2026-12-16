@@ -880,6 +880,8 @@ tap "Stories" "^Stories$"
 wait_for "stories list" "^Mein Tag$" 20
 shot 03z14b_stories 1
 tap "Mein Tag" "^Mein Tag$"
+sleep 1
+scroll_top              # (a second run on the same phone opens it where it was left)
 wait_for "story key words" "Key words \([0-9]+\)" 10
 expect "read aloud button" "^Read aloud$"
 # the story in paragraphs: the first starts "Ich heiße Sara. Ich wohne in Berlin."

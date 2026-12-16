@@ -882,13 +882,12 @@
     <string name="stories_intro">Stories in %1$s, easiest first, some told in a series. Tap a word for its meaning; ▶ reads the story aloud. Questions after each part check you understood.</string>
     <string name="stories_none">No stories here.</string>
     <string name="story_read">read ✓</string>
-    <string name="story_play_all">Read the whole story aloud</string>
     <string name="story_translations">Translations</string>
-    <string name="story_hint">Tap a word for its meaning, a sentence for its translation.</string>
-    <string name="story_hint_words">Tap a word for its meaning; tap a sentence to hide its translation.</string>
     <string name="story_questions">Did you understand?</string>
     <string name="story_practise">Practise these sentences</string>
     <string name="story_next">Next story: %1$s</string>
+    <string name="story_expanded">expanded</string>
+    <string name="story_collapsed">collapsed</string>
     <string name="story_play_from_here">Play from here</string>
     <string name="story_continue_reading">Continue reading</string>
     <string name="story_part">Part %1$d of %2$d</string>
@@ -917,7 +916,6 @@
     <string name="story_percent">%1$d%%</string>
     <string name="story_read_percent">%1$d%% read</string>
     <string name="story_tap_hint">Tap a word for its meaning and its sentence\'s translation. ▶ reads the story aloud.</string>
-    <string name="story_more">More stories</string>
     <plurals name="n_sentences">
         <item quantity="one">%1$d sentence</item>
         <item quantity="other">%1$d sentences</item>

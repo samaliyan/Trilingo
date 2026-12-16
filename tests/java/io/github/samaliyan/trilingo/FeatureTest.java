@@ -155,6 +155,27 @@ public class FeatureTest {
         eq(StoryProgress.MAX, many.all().size(), "kept to the most recent");
         eq(null, many.get("k0"), "oldest left out");
         eq(2, new StoryProgress.Entry("k", 1, 5, 2, false, 0).right, "right not more than the questions");
+        // answers kept between sittings, cleared once the story is finished
+        StoryProgress ans = new StoryProgress();
+        ans.answered("s", 12, new int[]{0, 2, -1, -1}, 10);
+        StoryProgress back = StoryProgress.read(ans.write());
+        eq(Arrays.toString(new int[]{0, 2, -1, -1}), Arrays.toString(back.get("s").answers(4)), "answers read back");
+        eq(12, back.get("s").sentence, "sentence with the answers");
+        eq(null, back.get("s").answers(3), "answers of another story length ignored");
+        back.reached("s", 20, 11);
+        eq(Arrays.toString(new int[]{0, 2, -1, -1}), Arrays.toString(back.get("s").answers(4)), "answers kept while reading on");
+        back.finished("s", 3, 4, 12);
+        eq(null, back.get("s").answers(4), "answers cleared when finished");
+        eq(null, new StoryProgress.Entry("k", 0, 0, 0, false, 0, "x,1").answers(2), "damaged answers ignored");
+        eq(5L, StoryProgress.read("k\t1\t0\t0\t0\t5").get("k").time, "a line of the older format");
+        // a backup restored: the newer of each story kept
+        StoryProgress here = new StoryProgress(), backup = new StoryProgress();
+        here.reached("a", 9, 100);
+        backup.reached("a", 2, 50);
+        backup.reached("b", 3, 60);
+        here.merge(backup);
+        eq(9, here.get("a").sentence, "newer kept");
+        eq(3, here.get("b").sentence, "missing added");
     }
 
     static void drills() {
