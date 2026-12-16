@@ -41,6 +41,7 @@ public class FeatureTest {
         week();
         meanings();
         learnerCheck();
+        reviewScope();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -1169,5 +1170,22 @@ public class FeatureTest {
         is.sort((x, y) -> Integer.compare(y.offset, x.offset));
         for (Exercises.Issue i : is) out = out.substring(0, i.offset) + i.replacements.get(0) + out.substring(i.offset + i.length);
         return out;
+    }
+
+    /** Review: every due word counted (not 99 at most), and one language or one folder to choose. */
+    static void reviewScope() throws IOException {
+        java.io.File f = java.io.File.createTempFile("review", ".json");
+        f.delete();
+        Notebook nb = new Notebook(f);
+        nb.addFolder("Class");
+        long now = 1_000_000L;
+        for (int i = 0; i < 70; i++) nb.save(Lang.DE, "Wort" + i, "word " + i, i < 30 ? "Class" : "", now);
+        for (int i = 0; i < 50; i++) nb.save(Lang.EN, "word" + i, "واژه " + i, "", now);
+        eq(120, nb.due(null, null, now + 1, Integer.MAX_VALUE).size(), "all 120 due, not 99");
+        eq(70, nb.due(null, Lang.DE, null, now + 1, Integer.MAX_VALUE).size(), "German only");
+        eq(50, nb.due(null, Lang.EN, null, now + 1, Integer.MAX_VALUE).size(), "English only");
+        eq(30, nb.due("Class", null, null, now + 1, Integer.MAX_VALUE).size(), "one folder");
+        for (Notebook.Card c : nb.due(null, Lang.EN, null, now + 1, 20)) ok(c.lang == Lang.EN, "an English card");
+        f.delete();
     }
 }

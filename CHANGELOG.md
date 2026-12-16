@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.64 — 2026-12-16
+
+- **Check a sentence finds the mistakes learners make**: besides LanguageTool, Trilingo's own rules for German now look for the verb in the wrong place (after weil and dass, second in a main clause, a separable verb not split), a verb that does not fit its subject, a missing infinitive after a modal or zu, haben or sein in the perfect, a wrong participle (gegeht), and case: the article after a preposition (mit der Freund → mit dem Freund), in a place (in der Park / in den Park), for an object and with dative verbs (helfen, danken), and adjective endings. In English: a past time with the present perfect (I have seen him yesterday) and people/children with is. Each mistake comes with a right form first and a short explanation in Persian, and a lesson to open.
+- **Better suggestions**: for a verb written wrong (täusch) the verb's forms come first (täuschen), not words that only look alike.
+- **Without the internet**: the sentence is still checked by Trilingo's own rules, with a note that LanguageTool could not be reached.
+- **Review: the real number**: Review shows how many words are due, however many (120, not 99).
+- **Review: what to review**: a row at the top of Review chooses All, German, English or one folder, each with how many words are due; the choice is kept for next time.
+
 ## 1.63 — 2026-12-16
 
 - **Every meaning of a word to choose from**: "Which meaning?" now offers the different meanings of one word kind too, not only one per kind: Bank as بانک or نیمکت (bench), Schloss as قلعه, قفل or کاخ, spring as بهار or چشمه. Words that say one meaning differently (دلیل, علت) stay one choice; a meaning is offered only when the built-in dictionaries pair it with its own word in the third language. Persian words get the choice too. Prepositions are not split up.

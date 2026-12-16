@@ -301,6 +301,9 @@
         <item quantity="other">%d words learned so far</item>
     </plurals>
     <string name="review_anyway">Practise anyway</string>
+    <string name="review_all">All · %1$d</string>
+    <string name="review_scope">Review %1$s</string>
+    <string name="review_scope_on">Reviewing %1$s, selected</string>
     <string name="review_empty_hint">Look up words or save them with the star; they come back here to review.</string>
     <string name="review_recent">Review looked-up words</string>
     <string name="review_recent_hint">Words you look up also come back for review, not only saved ones</string>

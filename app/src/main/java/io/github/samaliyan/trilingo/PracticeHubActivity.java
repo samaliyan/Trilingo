@@ -144,7 +144,7 @@ public final class PracticeHubActivity extends Activity {
         // the recent words count once the word lists are loaded (to tell words from sentences)
         List<Lookup> recent = store.reviewRecent() && Lexicon.dict(Lang.DE) != null
                 ? Notebook.reviewable(Store.history(this).items(), Lexicon.resolver()::isWord) : null;
-        return nb.due(null, recent, System.currentTimeMillis(), 99).size();
+        return nb.due(null, recent, System.currentTimeMillis(), Integer.MAX_VALUE).size();
     }
 
     /** A word drill of the plan (Learn) in the language being learned: articles, verb forms or saying. */

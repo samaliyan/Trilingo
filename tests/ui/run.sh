@@ -748,6 +748,11 @@ tab Practice
 tap "Review tile" "^Review( \(\d+\))?$"
 sleep 1
 shot 03z7_review_front 1
+if [ -n "$(nfind "All" "^All · [0-9]+$")" ]; then
+  log "ok: review scope row shown"
+  tap "review scope All" "^All · [0-9]+$"
+  sleep 2
+fi
 if [ -n "$(nfind "Show answer")" ]; then
   tap "Show answer"
   shot 03z8_review_back 1
@@ -796,6 +801,24 @@ tap "Check" "^Check$"
 wait_for "result" "^(\d+ possible mistakes?|No mistakes found\.|Could not check.*)$" 30
 shot 03z11_check 1
 expect "possible mistake" "^\d+ possible mistakes?$"
+# 1.64: the app's own rules: haben → bin for gehen, explained in Persian; the fix taken, the sentence is right
+expect "the app's fix" "^bin$"
+scroll_to "explained in Persian" ".*با „sein“ می‌آید.*"
+tap "the app's fix" "^bin$"
+wait_for "right after the fix" "^No mistakes found\.$" 30
+back
+# a verb cut short after a modal verb: the infinitive, not a word that only looks alike (keusch)
+scroll_to "Check a sentence"
+tap "Check a sentence"
+sleep 1
+tap "Write a sentence…"
+type_text "Ich%smöchte%sdich%snicht%stäusch."
+back
+tap "Check" "^Check$"
+wait_for "result" "^(\d+ possible mistakes?|No mistakes found\.|Could not check.*)$" 30
+expect "the infinitive" "^täuschen$"
+expect_not "a look-alike word" "^keusch$"
+shot 03z11a_check_modal 1
 back
 back
 # 1.27: a mistake that a lesson explains is suggested on the Grammar screen (when LanguageTool names the rule)

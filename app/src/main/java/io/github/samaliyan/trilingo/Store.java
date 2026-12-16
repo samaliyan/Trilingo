@@ -311,6 +311,15 @@ final class Store {
         p.edit().putBoolean(K_REVIEW_RECENT, b).apply();
     }
 
+    /** What Review starts with: "" all words, "lang:de" one language, "folder:<name>" one folder. */
+    String reviewScope() {
+        return p.getString("reviewScope", "");
+    }
+
+    void setReviewScope(String scope) {
+        p.edit().putString("reviewScope", scope).apply();
+    }
+
     /** A short vibration on right and wrong answers. */
     boolean haptics() {
         return p.getBoolean(K_HAPTICS, true);

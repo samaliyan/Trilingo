@@ -56,15 +56,89 @@ public final class ReviewActivity extends Activity {
         super.onDestroy();
     }
 
+    /** Opened from Practice (not from a folder of Saved words): the words to review can be chosen. */
+    private boolean fromHome() {
+        return getIntent().getStringExtra(EXTRA_FOLDER) == null;
+    }
+
+    /** The chosen scope ("" all, "lang:de", "folder:Class"), from Practice only. */
+    private String scope() {
+        if (!fromHome()) return "";
+        String sc = new Store(this).reviewScope();
+        // a folder deleted since: all words again
+        if (sc.startsWith("folder:") && !nb.folders().contains(sc.substring(7))) return "";
+        return sc;
+    }
+
     private String folder() {
+        String sc = scope();
+        if (sc.startsWith("folder:")) return sc.substring(7);
         String f = getIntent().getStringExtra(EXTRA_FOLDER);
         return ALL_SAVED.equals(f) ? null : f;
     }
 
+    private Lang lang() {
+        String sc = scope();
+        return sc.startsWith("lang:") ? Lang.of(sc.substring(5)) : null;
+    }
+
     private List<Lookup> recent() {
-        boolean fromHome = getIntent().getStringExtra(EXTRA_FOLDER) == null;
-        return fromHome && new Store(this).reviewRecent()
+        // one folder: only its saved words
+        return fromHome() && !scope().startsWith("folder:") && new Store(this).reviewRecent()
                 ? Notebook.reviewable(Store.history(this).items(), Lexicon.resolver()::isWord) : null;
+    }
+
+    private List<Lookup> allRecent() {
+        return fromHome() && new Store(this).reviewRecent()
+                ? Notebook.reviewable(Store.history(this).items(), Lexicon.resolver()::isWord) : null;
+    }
+
+    /**
+     * Which words to review, above the card: All, German, English and each folder, with the words due in each
+     * (as Anki's decks). Shown from Practice when there is a choice; the choice is kept for next time.
+     */
+    private View scopeRow() {
+        if (!fromHome()) return null;
+        long now = System.currentTimeMillis();
+        List<Lookup> rec = allRecent();
+        List<String[]> opts = new ArrayList<>();       // scope, label
+        opts.add(new String[]{"", getString(R.string.review_all, nb.due(null, null, rec, now, Integer.MAX_VALUE).size())});
+        int langs = 0;
+        for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
+            int n = nb.due(null, l, rec, now, Integer.MAX_VALUE).size();
+            if (n > 0) langs++;
+            if (n > 0 || scope().equals("lang:" + l.code)) opts.add(new String[]{"lang:" + l.code, l.label + " · " + n});
+        }
+        int folders = 0;
+        for (String f : nb.folders()) {
+            int n = nb.due(f, null, null, now, Integer.MAX_VALUE).size();
+            if (n > 0) folders++;
+            if (n > 0 || scope().equals("folder:" + f)) opts.add(new String[]{"folder:" + f, f + " · " + n});
+        }
+        if (langs < 2 && folders == 0 && scope().isEmpty()) return null;      // nothing to choose
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        String cur = scope();
+        for (String[] o : opts) {
+            boolean on = o[0].equals(cur);
+            TextView chip = ui.pill(o[1], on);
+            chip.setAllCaps(false);
+            chip.setSelected(on);
+            Ui.bidi(chip);
+            chip.setContentDescription(getString(on ? R.string.review_scope_on : R.string.review_scope, o[1]));
+            chip.setOnClickListener(v -> {
+                if (o[0].equals(scope())) return;
+                new Store(this).setReviewScope(o[0]);
+                Feel.tick(v);
+                start(false);
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+            lp.rightMargin = ui.dp(8);
+            row.addView(chip, lp);
+        }
+        hs.addView(row);
+        return hs;
     }
 
     /** Fills the queue with the cards due now; {@code anyway}: the oldest cards even if not due. */
@@ -72,7 +146,7 @@ public final class ReviewActivity extends Activity {
         queue.clear();
         done = 0;
         long now = System.currentTimeMillis();
-        queue.addAll(nb.due(folder(), recent(), anyway ? Long.MAX_VALUE : now, SESSION));
+        queue.addAll(nb.due(folder(), lang(), recent(), anyway ? Long.MAX_VALUE : now, SESSION));
         for (Notebook.Card c : queue) dueHere.put(c.key(), c.due);
         if (anyway) Collections.shuffle(queue);
         total = queue.size();
@@ -84,6 +158,8 @@ public final class ReviewActivity extends Activity {
         LinearLayout c = page.content;
         c.removeAllViews();
         page.title.setText(R.string.review);
+        View scopes = scopeRow();
+        if (scopes != null) c.addView(scopes, Page.full(0, ui.dp(4)));
         TextView t = ui.text(20, ui.text, Ui.MEDIUM);
         t.setText(done > 0 ? getResources().getQuantityString(R.plurals.reviewed_n, done, done) : getString(R.string.review_nothing));
         t.setGravity(Gravity.CENTER);
@@ -96,7 +172,7 @@ public final class ReviewActivity extends Activity {
         c.addView(h, Page.full());
         View grammar = grammarCard();
         if (grammar != null) c.addView(grammar, Page.full(ui.dp(24), 0));
-        if (nb.due(folder(), recent(), Long.MAX_VALUE, 1).isEmpty()) {
+        if (nb.due(folder(), lang(), recent(), Long.MAX_VALUE, 1).isEmpty()) {
             TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
             hint.setText(R.string.review_empty_hint);
             hint.setGravity(Gravity.CENTER);
@@ -124,7 +200,8 @@ public final class ReviewActivity extends Activity {
      * yet (only in the review of all words, not of one folder). Null otherwise.
      */
     private View grammarCard() {
-        if (getIntent().getStringExtra(EXTRA_FOLDER) != null && !ALL_SAVED.equals(getIntent().getStringExtra(EXTRA_FOLDER))) return null;
+        if (getIntent().getStringExtra(EXTRA_FOLDER) != null && !ALL_SAVED.equals(getIntent().getStringExtra(EXTRA_FOLDER))
+                || !scope().isEmpty()) return null;
         int n = GrammarReviewActivity.plan(this).size();
         if (n == 0) return null;
         LinearLayout b = new LinearLayout(this);
@@ -190,6 +267,9 @@ public final class ReviewActivity extends Activity {
         Notebook.Card c = queue.get(0);
         LinearLayout content = page.content;
         content.removeAllViews();
+        // the choice of words before the first card of a session
+        View scopes = done == 0 ? scopeRow() : null;
+        if (scopes != null) content.addView(scopes, Page.full(0, ui.dp(4)));
         View front = card(c);
         content.addView(front, Page.full(ui.dp(8), 0));
         Feel.appear(front);

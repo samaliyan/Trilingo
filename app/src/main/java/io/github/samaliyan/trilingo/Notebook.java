@@ -299,6 +299,11 @@ final class Notebook {
      * {@code recent} is given — recently looked-up words too (they get a card the first time).
      */
     List<Card> due(String folder, List<Lookup> recent, long now, int max) {
+        return due(folder, null, recent, now, max);
+    }
+
+    /** As above, only the words of one language when {@code lang} is given (German words only). */
+    List<Card> due(String folder, Lang lang, List<Lookup> recent, long now, int max) {
         List<Card> out = new ArrayList<>();
         java.util.Set<String> recentKeys = new java.util.HashSet<>();
         if (recent != null) {
@@ -313,14 +318,14 @@ final class Notebook {
                 c.folder = "";
                 c.added = l.time;
                 c.due = l.time;
-                if (c.due <= now && !c.back.isEmpty()) out.add(c);
+                if (c.due <= now && !c.back.isEmpty() && (lang == null || c.lang == lang)) out.add(c);
             }
         }
         for (Card c : cards.values()) {
             // saved words (of the folder); with recent words also those already reviewed and still in Recent
             boolean inScope = c.saved ? (recent != null || folder == null || folder.equals(c.folder))
                     : recent != null && recentKeys.contains(c.key());
-            if (inScope && c.due <= now && !c.back.isEmpty()) out.add(c);
+            if (inScope && c.due <= now && !c.back.isEmpty() && (lang == null || c.lang == lang)) out.add(c);
         }
         out.sort((a, b) -> Long.compare(a.due, b.due));
         return out.size() > max ? new ArrayList<>(out.subList(0, max)) : out;
