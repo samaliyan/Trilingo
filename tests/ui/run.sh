@@ -1070,9 +1070,10 @@ wait_for "Schloss translated" "^ENGLISH$" 25
 # the translation stays at the top: the meanings sit under the first translation
 if keyboard_up 1; then back; fi
 scroll_to "meanings of one kind" "^Which meaning\?$"
-expect "the castle" "^قلعه$"
-expect "the lock" "^قفل$"
-tap "the lock" "^قفل$"
+expect "the castle" "^\\u2068?قلعه(\\u2069 · .*)?$"
+# each meaning with its English word beside it (1.65)
+expect "the lock with its English" "(?i)^\\u2068?قفل\\u2069? · \\u2068?(the )?lock\\u2069?$"
+tap "the lock" "(?i)^\\u2068?قفل\\u2069? · \\u2068?(the )?lock\\u2069?$"
 sleep 3
 scroll_top
 wait_for "lock in English" "(?i)^(the )?lock$" 25

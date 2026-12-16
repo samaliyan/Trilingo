@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.65 — 2026-12-16
+
+- **Each meaning with its word**: under "Which meaning?" each meaning shows its word in the other language beside it: for German Bank „بانک · bank“ and „نیمکت · bench“, for Schloss „قفل · lock“; for English spring „چشمه · Quelle“. The choice is plainer, and the word is learnt with it. Screen readers say both.
+
 ## 1.64 — 2026-12-16
 
 - **Check a sentence finds the mistakes learners make**: besides LanguageTool, Trilingo's own rules for German now look for the verb in the wrong place (after weil and dass, second in a main clause, a separable verb not split), a verb that does not fit its subject, a missing infinitive after a modal or zu, haben or sein in the perfect, a wrong participle (gegeht), and case: the article after a preposition (mit der Freund → mit dem Freund), in a place (in der Park / in den Park), for an object and with dative verbs (helfen, danken), and adjective endings. In English: a past time with the present perfect (I have seen him yesterday) and people/children with is. Each mistake comes with a right form first and a short explanation in Persian, and a lesson to open.
