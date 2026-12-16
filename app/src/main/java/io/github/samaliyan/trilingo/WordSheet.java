@@ -49,35 +49,83 @@ final class WordSheet {
         return cap;
     }
 
+    /** What a story adds to a tapped word: its sentence's translation, the story's own key words, Play from here. */
+    static final class Extra {
+        /** The translation of the word's sentence (shown under the meaning), or null. */
+        String translation;
+        /** The story's key words: the word in lower case (without an article) → its meaning. */
+        java.util.Map<String, String> glossary = java.util.Collections.emptyMap();
+        /** Reads the story aloud from the word's sentence, or null. */
+        Runnable playFrom;
+        /** Told the word shown and its meaning when the sheet opens with a meaning (the words looked up). */
+        java.util.function.BiConsumer<String, String> onLookup;
+    }
+
     static void show(Activity a, Ui ui, String word, Lang lang, String folder) {
+        show(a, ui, word, lang, folder, null);
+    }
+
+    static void show(Activity a, Ui ui, String word, Lang lang, String folder, Extra extra) {
         long now = System.currentTimeMillis();
         Lookup l = find(word, lang, now);
         String base = l == null ? word : l.query;
         if (lang == Lang.DE && l != null) base = Lexicon.germanCase(base);
+        String meaning = l == null ? "" : Notebook.summary(l);
+        if (meaning.isEmpty() && extra != null) {
+            // not in the dictionary: the story's own key word (a name of a place, a word of the series)
+            String g = extra.glossary.get(Stories.glossaryKey(word));
+            if (g == null && l != null) g = extra.glossary.get(Stories.glossaryKey(l.query));
+            if (g == null) for (String b : Lexicon.resolver().bases(word, lang)) {
+                g = extra.glossary.get(Stories.glossaryKey(b));
+                if (g != null) break;
+            }
+            if (g != null) meaning = g;
+        }
         String shown = base;
         String subtitle = base.equalsIgnoreCase(word) ? lang.label : a.getString(R.string.form_of, word, lang.label);
         Sheet s = new Sheet(a, ui, shown, subtitle);
-        String meaning = l == null ? "" : Notebook.summary(l);
+        if (extra != null && extra.onLookup != null && !meaning.isEmpty()) extra.onLookup.accept(shown, meaning);
         TextView m = ui.text(17, meaning.isEmpty() ? ui.sub : ui.text, Ui.REGULAR);
         m.setText(meaning.isEmpty() ? a.getString(R.string.word_no_offline) : meaning);
         m.setLineSpacing(0, 1.2f);
         Ui.bidi(m);
         m.setPadding(ui.dp(22), ui.dp(4), ui.dp(22), ui.dp(12));
         s.body.addView(m, Page.full());
+        if (extra != null && extra.translation != null && !extra.translation.isEmpty()) {
+            TextView tr = ui.text(15, ui.sub, Ui.REGULAR);
+            tr.setText(extra.translation);
+            tr.setLineSpacing(0, 1.2f);
+            Ui.bidi(tr);
+            tr.setBackground(ui.round(ui.surface, 14));
+            tr.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+            LinearLayout.LayoutParams tp = Page.full(0, ui.dp(14));
+            tp.leftMargin = ui.dp(16);
+            tp.rightMargin = ui.dp(16);
+            s.body.addView(tr, tp);
+        }
 
         LinearLayout actions = new LinearLayout(a);
         actions.setPadding(ui.dp(16), 0, ui.dp(16), ui.dp(16));
         View listen = ui.actionPill(Icons.Kind.SPEAK, a.getString(R.string.listen));
         listen.setOnClickListener(v -> Speech.speak(a, shown, lang));
         actions.addView(listen, gap(ui));
+        if (extra != null && extra.playFrom != null) {
+            View play = ui.actionPill(Icons.Kind.PLAY, a.getString(R.string.story_play_from_here));
+            play.setOnClickListener(v -> {
+                s.dismiss();
+                extra.playFrom.run();
+            });
+            actions.addView(play, gap(ui));
+        }
         Notebook nb = Store.notebook(a);
+        String meant = meaning;
         if (!meaning.isEmpty()) {
             boolean saved = nb.isSaved(lang, shown);
             LinearLayout save = ui.actionPill(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR,
                     a.getString(saved ? R.string.saved_word : R.string.save_word));
             save.setOnClickListener(v -> {
                 if (nb.isSaved(lang, shown)) return;
-                nb.save(lang, shown, meaning, folder, System.currentTimeMillis());
+                nb.save(lang, shown, meant, folder, System.currentTimeMillis());
                 Toast.makeText(a, folder.isEmpty() ? a.getString(R.string.saved_word)
                         : a.getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();
                 s.dismiss();
@@ -103,16 +151,27 @@ final class WordSheet {
      * (after the end of a line, below the last one) is not a word's: it goes to the view's own click.
      */
     static void words(Activity a, Ui ui, TextView t, String text, Lang lang, String folder) {
+        words(a, ui, t, text, lang, (w, at) -> show(a, ui, w, lang, folder));
+    }
+
+    /** A word tapped in a text, with where it starts in the text. */
+    interface OnWord {
+        void tapped(String word, int at);
+    }
+
+    /** As above, a tapped word going to {@code onWord} (with its place, e.g. to know its sentence). */
+    static void words(Activity a, Ui ui, TextView t, String text, Lang lang, OnWord onWord) {
         SpannableString s = new SpannableString(text);
         java.util.regex.Matcher m = WORD.matcher(text);
         while (m.find()) {
             String w = m.group();
             if (w.matches("\\d+")) continue;
+            int at = m.start();
             s.setSpan(new ClickableSpan() {
                 @Override public void onClick(View v) {
                     // the tap is a word's, not the sentence's (the view's own click, like showing a translation)
                     v.cancelPendingInputEvents();
-                    show(a, ui, w.replace('’', '\''), lang, folder);
+                    onWord.tapped(w.replace('’', '\''), at);
                 }
 
                 @Override public void updateDrawState(TextPaint p) {
@@ -121,7 +180,7 @@ final class WordSheet {
                 }
             }, m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
-        t.setText(s);
+        t.setText(s, TextView.BufferType.SPANNABLE);
         t.setMovementMethod(Taps.INSTANCE);
         t.setHighlightColor(ui.accentSoft);
     }

@@ -95,6 +95,7 @@ final class Speech {
         } else {
             ready = true;
             findVoices();
+            listen();
         }
         List<Runnable> told = new ArrayList<>(waiting);
         waiting.clear();
@@ -145,6 +146,7 @@ final class Speech {
 
     /** As above, with an accent of the language when the phone has a voice for it (Locale.UK, Locale.US). */
     static void speak(Context c, String text, Lang l, float rate, Locale accent) {
+        endRun(false);
         if (text == null || l == null) return;
         String t = text.trim();
         if (t.isEmpty()) return;
@@ -201,11 +203,140 @@ final class Speech {
     /** Stops what is being said (e.g. when a screen closes). */
     static void stop() {
         pending = null;
+        endRun(false);
         if (tts == null || !ready) return;
         try {
             tts.stop();
         } catch (RuntimeException ignored) {
             // engine gone
         }
+    }
+
+    /** Told, on the screen thread, which line of {@link #speakAll} is being said and when it has ended. */
+    interface Progress {
+        void onLine(int index);
+
+        /** {@code finished}: the last line was said; false when it was stopped or failed. */
+        void onDone(boolean finished);
+    }
+
+    /** The reading of {@link #speakAll} going on (its number, lines and listener); a newer one replaces it. */
+    private static int run;
+    private static int runLines;
+    private static Progress progress;
+    private static final String RUN = "trilingo-run:";
+
+    /** Ends the reading going on, telling its listener (when it has one) that it did not finish. */
+    private static void endRun(boolean finished) {
+        Progress p = progress;
+        progress = null;
+        run++;
+        if (p != null) p.onDone(finished);
+    }
+
+    private static void listen() {
+        try {
+            tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                @Override
+                public void onStart(String id) {
+                    MAIN.post(() -> heard(id, false, false));
+                }
+
+                @Override
+                public void onDone(String id) {
+                    MAIN.post(() -> heard(id, true, false));
+                }
+
+                @Override
+                @SuppressWarnings("deprecation")
+                public void onError(String id) {
+                    MAIN.post(() -> heard(id, true, true));
+                }
+
+                @Override
+                public void onError(String id, int code) {
+                    MAIN.post(() -> heard(id, true, true));
+                }
+            });
+        } catch (RuntimeException ignored) {
+            // engine without progress: lines are still said, without following them
+        }
+    }
+
+    /** An utterance of a reading started or ended; one of an older reading is ignored. */
+    private static void heard(String id, boolean ended, boolean error) {
+        if (id == null || !id.startsWith(RUN) || progress == null) return;
+        String[] c = id.substring(RUN.length()).split(":");
+        int r, i;
+        try {
+            r = Integer.parseInt(c[0]);
+            i = Integer.parseInt(c[1]);
+        } catch (RuntimeException e) {
+            return;
+        }
+        if (r != run) return;
+        if (error) endRun(false);
+        else if (!ended) progress.onLine(i);
+        else if (i == runLines - 1) endRun(true);
+    }
+
+    /**
+     * Reads {@code lines} aloud one after another in {@code l} at {@code rate} (stopping anything said before),
+     * telling {@code p} which line is being said and when the reading ends. Another call to speak or
+     * {@link #stop} ends it (p is told {@code onDone(false)}).
+     */
+    static void speakAll(Context c, List<String> lines, Lang l, float rate, Progress p) {
+        endRun(false);
+        Context app = c.getApplicationContext();
+        if (lines == null || lines.isEmpty() || l == null) {
+            if (p != null) p.onDone(false);
+            return;
+        }
+        init(app);
+        if (failed || tts == null) {
+            Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+            if (p != null) p.onDone(false);
+            return;
+        }
+        if (!ready) {
+            pending = () -> speakAll(app, lines, l, rate, p);
+            return;
+        }
+        if (!available.contains(l)) {
+            Toast.makeText(app, app.getString(R.string.speak_no_voice, l.label), Toast.LENGTH_SHORT).show();
+            if (p != null) p.onDone(false);
+            return;
+        }
+        boolean otherRate = rate != 1f;
+        float normal = otherRate ? systemRate(app) : 1f;
+        int mine = run;
+        progress = p;
+        runLines = lines.size();
+        try {
+            tts.setLanguage(locale(l));
+            if (otherRate) tts.setSpeechRate(rate * normal);
+            for (int i = 0; i < lines.size(); i++) {
+                String t = lines.get(i) == null ? "" : lines.get(i).trim();
+                if (t.isEmpty()) t = " ";
+                if (t.length() > 3900) t = t.substring(0, 3900);
+                tts.speak(t, i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, RUN + mine + ":" + i);
+            }
+        } catch (RuntimeException e) {
+            Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+            if (run == mine) endRun(false);
+        } finally {
+            if (otherRate) {
+                try {
+                    tts.setSpeechRate(normal);
+                } catch (RuntimeException ignored) {
+                    // engine gone
+                }
+            }
+        }
+    }
+
+    /** Whether a reading of {@link #speakAll} is going on. */
+    static boolean reading() {
+        return progress != null;
     }
 }

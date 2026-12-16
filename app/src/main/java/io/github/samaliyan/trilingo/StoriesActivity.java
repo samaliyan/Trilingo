@@ -1,27 +1,41 @@
 package io.github.samaliyan.trilingo;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.os.Bundle;
+import android.text.Layout;
+import android.text.Spannable;
+import android.text.Spanned;
+import android.text.style.BackgroundColorSpan;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
 /**
- * Graded stories in the language being learned, A1 to B1, as in the reading apps learners like (LingQ,
- * Beelinguapp, Duolingo Stories): sentence by sentence, each with a speaker (normal or slow); a tap on a word
- * gives its meaning from the built-in dictionary with Save and Open in Translate; a tap on a sentence shows its
- * translation (or all translations at once); questions at the end check the story was understood; then
- * the story's sentences can be put in order or heard in the sentence drills.
+ * Graded stories in the language being learned, A1 to B2, as in the reading apps learners like (LingQ,
+ * Beelinguapp, Duolingo Stories): the list (Continue reading, the series with their episodes, the stories of each
+ * level with how far each was read); the reader (the story in paragraphs, or each sentence with its translation;
+ * a tap on a word gives its meaning and its sentence's translation; ▶ reads the part aloud, the sentence being
+ * said marked as it goes; questions after each part); and its end (the score, the words looked up to save, the
+ * sentence drills, the next story).
  */
 public final class StoriesActivity extends Activity {
     private static final String STATE_STORY = "story";
@@ -32,13 +46,43 @@ public final class StoriesActivity extends Activity {
     private Lang lang;
     /** The story being read, or null for the list. */
     private Stories.Story story;
+    /** The part of the story shown. */
+    private int part;
+    /** The sentence the learner is at (from reading aloud, a tapped word, scrolling). */
+    private int pos;
     private boolean slow;
     /** The answer chosen for each question of the story being read (-1 none yet). */
     private int[] answers = new int[0];
-    private String restore;
-    private int[] restoreAnswers;
     /** Whether the story was read before it was opened: its questions answered again do not count twice. */
     private boolean readBefore;
+    /** The words looked up in this story, with their meanings (for "Save all"). */
+    private final LinkedHashMap<String, String> looked = new LinkedHashMap<>();
+    /** The sentence whose word was tapped: its translation is shown under its paragraph (-1 none). */
+    private int selected = -1;
+    private boolean keywordsOpen;
+    private StoryProgress progress;
+
+    // reading aloud
+    private boolean playing;
+    /** The reading going on: callbacks of an older one are ignored. */
+    private int playRun;
+    /** The sentence being said (-1 none). */
+    private int reading = -1;
+
+    // the sentences shown: their view and where each is in its view's text
+    private final Map<Integer, TextView> lineView = new HashMap<>();
+    private final Map<Integer, int[]> lineRange = new HashMap<>();
+    /** The first sentence of each paragraph shown, with its view (for where the learner is when scrolling). */
+    private final List<int[]> paragraphFirst = new ArrayList<>();
+    private final List<View> paragraphView = new ArrayList<>();
+    private BackgroundColorSpan mark;
+    private Spannable marked;
+
+    private Bar bar;
+    private ImageButton fab;
+
+    private String restore;
+    private Bundle restoreState;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -46,9 +90,11 @@ public final class StoriesActivity extends Activity {
         ui.applyWindow(this);
         store = new Store(this);
         lang = store.learning();
+        progress = store.storyProgress();
         page = new Page(this, ui, getString(R.string.stories));
+        frame();
         restore = saved == null ? null : saved.getString(STATE_STORY);
-        restoreAnswers = saved == null ? null : saved.getIntArray("answers");
+        restoreState = saved;
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
@@ -56,15 +102,42 @@ public final class StoriesActivity extends Activity {
         // the dictionary (a tapped word's meaning) and the stories
         Lexicon.load(this, () -> runOnUiThread(() -> Content.load(this, () -> {
             if (isDestroyed()) return;
-            if (restore != null) for (Stories.Story s : Content.stories(lang)) if (s.key().equals(restore)) story = s;
-            if (story != null) {
-                open(story);
-                if (restoreAnswers != null && restoreAnswers.length == answers.length) {
-                    answers = restoreAnswers;
-                    render();
-                }
-            } else list();
+            Stories.Story s = restore == null ? null : find(restore);
+            if (s != null) restore(s, restoreState);
+            else list();
         })));
+    }
+
+    /** The reading bar under the top bar, and the ▶ button over the content. */
+    private void frame() {
+        LinearLayout root = page.root;
+        bar = new Bar(this);
+        bar.setVisibility(View.GONE);
+        root.addView(bar, 1, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(3)));
+        root.removeView(page.scroll);
+        FrameLayout f = new FrameLayout(this);
+        f.addView(page.scroll, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        fab = new ImageButton(this);
+        fab.setBackground(ui.ripple(ui.round(ui.accent, 28), 28));
+        fab.setElevation(ui.dp(6));
+        fab.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
+        fab.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), ui.dp(16));
+        fab.setVisibility(View.GONE);
+        fab.setOnClickListener(v -> {
+            if (playing) Speech.stop();
+            else play(startOfPlay());
+        });
+        FrameLayout.LayoutParams fp = new FrameLayout.LayoutParams(ui.dp(56), ui.dp(56), Gravity.BOTTOM | Gravity.END);
+        fp.setMargins(0, 0, ui.dp(20), ui.dp(20));
+        f.addView(fab, fp);
+        root.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        page.scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> scrolled(y));
+        setFab();
+    }
+
+    private Stories.Story find(String key) {
+        for (Stories.Story s : Content.stories(lang)) if (s.key().equals(key)) return s;
+        return null;
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
@@ -72,11 +145,38 @@ public final class StoriesActivity extends Activity {
         if (story != null) {
             out.putString(STATE_STORY, story.key());
             out.putIntArray("answers", answers);
+            out.putInt("part", part);
+            out.putInt("pos", pos);
+            out.putInt("selected", selected);
+            out.putBoolean("keywords", keywordsOpen);
+            out.putBoolean("readBefore", readBefore);
+            ArrayList<String> w = new ArrayList<>();
+            for (Map.Entry<String, String> e : looked.entrySet()) w.add(e.getKey() + "\t" + e.getValue());
+            out.putStringArrayList("looked", w);
         }
+    }
+
+    private void restore(Stories.Story s, Bundle in) {
+        open(s);
+        int[] a = in.getIntArray("answers");
+        if (a != null && a.length == answers.length) answers = a;
+        part = Math.max(0, Math.min(s.parts - 1, in.getInt("part", 0)));
+        pos = Math.max(0, Math.min(s.lines.size() - 1, in.getInt("pos", 0)));
+        selected = in.getInt("selected", -1);
+        keywordsOpen = in.getBoolean("keywords", keywordsOpen);
+        readBefore = in.getBoolean("readBefore", readBefore);
+        ArrayList<String> w = in.getStringArrayList("looked");
+        if (w != null) for (String x : w) {
+            int t = x.indexOf('\t');
+            if (t > 0) looked.put(x.substring(0, t), x.substring(t + 1));
+        }
+        render();
+        scrollToSentence(pos);
     }
 
     @Override protected void onStop() {
         Speech.stop();
+        saveProgress();
         super.onStop();
     }
 
@@ -84,6 +184,7 @@ public final class StoriesActivity extends Activity {
     @Override public void onBackPressed() {
         if (story != null) {
             Speech.stop();
+            saveProgress();
             story = null;
             list();
             return;
@@ -96,6 +197,11 @@ public final class StoriesActivity extends Activity {
     private void list() {
         page.title.setText(R.string.stories);
         clearActions();
+        bar.setVisibility(View.GONE);
+        setFab();
+        lineView.clear();
+        paragraphFirst.clear();
+        paragraphView.clear();
         LinearLayout c = page.content;
         c.removeAllViews();
         List<Stories.Story> all = Stories.upTo(Content.stories(lang), "C2");
@@ -108,39 +214,187 @@ public final class StoriesActivity extends Activity {
         TextView intro = ui.text(14, ui.sub, Ui.REGULAR);
         intro.setText(getString(R.string.stories_intro, lang.label));
         intro.setLineSpacing(0, 1.2f);
-        c.addView(intro, Page.full(0, ui.dp(8)));
-        Set<String> read = store.storiesRead();
-        String mine = store.myLevel(lang), level = null;
+        c.addView(intro, Page.full(0, ui.dp(10)));
         Lang explain = explain();
+
+        StoryProgress.Entry go = progress.toContinue(k -> keyStory(k, all) != null);
+        if (go != null) c.addView(continueCard(keyStory(go.key, all), go), Page.full(0, ui.dp(8)));
+
+        Map<Stories.Series, List<Stories.Story>> series = Stories.series(all);
+        if (!series.isEmpty()) {
+            c.addView(header(getString(R.string.story_series)), Page.full(ui.dp(12), ui.dp(6)));
+            for (Map.Entry<Stories.Series, List<Stories.Story>> e : series.entrySet())
+                c.addView(seriesCard(e.getKey(), e.getValue(), explain), Page.full(0, ui.dp(8)));
+        }
+
+        String mine = store.myLevel(lang), level = null;
         for (Stories.Story s : all) {
+            if (s.series != null) continue;
             if (!s.level.equals(level)) {
                 level = s.level;
-                TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
-                h.setText(level + " · " + Grammar.levelName(level, Lang.EN)
-                        + (level.equals(mine) ? " · " + getString(R.string.your_level) : ""));
-                h.setPadding(ui.dp(4), 0, 0, 0);
-                c.addView(h, Page.full(ui.dp(12), ui.dp(6)));
+                c.addView(header(level + " · " + Grammar.levelName(level, Lang.EN)
+                        + (level.equals(mine) ? " · " + getString(R.string.your_level) : "")), Page.full(ui.dp(12), ui.dp(6)));
             }
-            boolean done = read.contains(readKey(s));
-            LinearLayout r = new LinearLayout(this);
-            r.setOrientation(LinearLayout.VERTICAL);
-            r.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
-            r.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
-            r.setMinimumHeight(ui.dp(60));
-            TextView t = ui.line(16, ui.text, Ui.MEDIUM);
-            t.setText(s.title);
-            r.addView(t);
-            TextView n = ui.text(13, ui.sub, Ui.REGULAR);
-            String note = s.title(explain) + "  ·  " + getResources().getQuantityString(R.plurals.n_sentences, s.lines.size(), s.lines.size())
-                    + (done ? "  ·  " + getString(R.string.story_read) : "");
-            n.setText(note);
-            Ui.bidi(n);
-            r.addView(n);
-            r.setContentDescription(s.title + ". " + note);
-            r.setOnClickListener(Ui.once(v -> open(s)));
-            c.addView(r, Page.full(0, ui.dp(8)));
+            c.addView(storyCard(s, explain), Page.full(0, ui.dp(8)));
         }
         page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+    }
+
+    private Stories.Story keyStory(String key, List<Stories.Story> all) {
+        for (Stories.Story s : all) if (readKey(s).equals(key)) return s;
+        return null;
+    }
+
+    private TextView header(String text) {
+        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        h.setText(text);
+        h.setPadding(ui.dp(4), 0, 0, 0);
+        return h;
+    }
+
+    /** The story read last and not finished: its title, where the learner is and how long is left. */
+    private View continueCard(Stories.Story s, StoryProgress.Entry e) {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.VERTICAL);
+        r.setBackground(ui.ripple(ui.round(ui.accent, 20), 20));
+        r.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(16));
+        TextView k = ui.line(12, ui.onAccent, Ui.MEDIUM);
+        k.setText(getString(R.string.story_continue_reading).toUpperCase(java.util.Locale.ROOT));
+        k.setAlpha(0.8f);
+        r.addView(k, Page.full(0, ui.dp(4)));
+        TextView t = ui.line(19, ui.onAccent, Ui.MEDIUM);
+        t.setText(s.title);
+        r.addView(t);
+        int at = Math.min(e.sentence, s.lines.size() - 1);
+        StringBuilder note = new StringBuilder(s.level);
+        if (s.parts > 1) note.append(" · ").append(getString(R.string.story_part, s.lines.get(at).part + 1, s.parts));
+        note.append(" · ").append(getString(R.string.story_min_left, minutesLeft(s, at)));
+        TextView n = ui.line(13, ui.onAccent, Ui.REGULAR);
+        n.setText(note);
+        n.setAlpha(0.9f);
+        r.addView(n, Page.full(ui.dp(2), ui.dp(10)));
+        Bar b = new Bar(this);
+        b.track = ui.dark ? 0x33000000 : 0x40FFFFFF;
+        b.fill = ui.onAccent;
+        b.fraction = e.percent(s.lines.size()) / 100f;
+        r.addView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(5)));
+        r.setContentDescription(getString(R.string.story_continue_reading) + ": " + s.title + ". " + note + ". "
+                + getString(R.string.story_read_percent, e.percent(s.lines.size())));
+        r.setOnClickListener(Ui.once(v -> open(s)));
+        return r;
+    }
+
+    private int minutesLeft(Stories.Story s, int from) {
+        int w = 0;
+        for (int i = Math.max(0, from); i < s.lines.size(); i++) w += s.lines.get(i).words();
+        return Math.max(1, Math.round(w / 100f));
+    }
+
+    /** A series: its name, its episodes as chips (read ✓, the next one marked), and the next episode to read. */
+    private View seriesCard(Stories.Series se, List<Stories.Story> eps, Lang explain) {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.VERTICAL);
+        r.setBackground(ui.round(ui.surface, 18));
+        r.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
+        TextView t = ui.line(17, ui.text, Ui.MEDIUM);
+        t.setText(se.name);
+        r.addView(t);
+        String levels = eps.get(0).level.equals(eps.get(eps.size() - 1).level) ? eps.get(0).level
+                : eps.get(0).level + "–" + eps.get(eps.size() - 1).level;
+        TextView n = ui.text(13, ui.sub, Ui.REGULAR);
+        n.setText(se.title(explain) + "  ·  " + getString(R.string.story_episodes, eps.size(), levels));
+        Ui.bidi(n);
+        r.addView(n, Page.full(ui.dp(2), ui.dp(10)));
+        Set<String> read = store.storiesRead();
+        Stories.Story next = null;
+        for (Stories.Story s : eps) if (!read.contains(readKey(s))) {
+            next = s;
+            break;
+        }
+        LinearLayout chips = new LinearLayout(this);
+        for (Stories.Story s : eps) {
+            boolean done = read.contains(readKey(s)), isNext = s == next;
+            TextView chip = ui.text(14, done ? ui.good : isNext ? ui.onAccent : ui.text, Ui.MEDIUM);
+            chip.setText(done ? "✓ " + s.episode : String.valueOf(s.episode));
+            chip.setGravity(Gravity.CENTER);
+            chip.setMinWidth(ui.dp(48));
+            chip.setMinHeight(ui.dp(40));
+            chip.setPadding(ui.dp(12), 0, ui.dp(12), 0);
+            chip.setBackground(ui.ripple(done ? ui.round(ui.goodSoft, 20) : isNext ? ui.round(ui.accent, 20)
+                    : ui.outline(ui.surface, ui.line, 20), 20));
+            chip.setContentDescription(getString(R.string.story_episode, s.episode, s.title)
+                    + (done ? ", " + getString(R.string.story_read) : ""));
+            chip.setOnClickListener(Ui.once(v -> open(s)));
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            cp.rightMargin = ui.dp(8);
+            chips.addView(chip, cp);
+        }
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        hs.addView(chips);
+        r.addView(hs, Page.full());
+        if (next != null) {
+            Stories.Story go = next;
+            TextView nx = ui.text(14, ui.accent, Ui.MEDIUM);
+            nx.setText(getString(R.string.story_next_episode, go.episode, go.title) + "  ›");
+            nx.setMinHeight(ui.dp(44));
+            nx.setGravity(Gravity.CENTER_VERTICAL);
+            nx.setPadding(ui.dp(4), 0, ui.dp(4), 0);
+            nx.setBackground(ui.ripple(null, 0));
+            nx.setOnClickListener(Ui.once(v -> open(go)));
+            r.addView(nx, Page.full(ui.dp(6), 0));
+        }
+        return r;
+    }
+
+    /** A story of the list: its title, translated title and length, and how far it was read. */
+    private View storyCard(Stories.Story s, Lang explain) {
+        StoryProgress.Entry e = progress.get(readKey(s));
+        boolean done = store.storiesRead().contains(readKey(s)) || e != null && e.done;
+        boolean started = !done && e != null && e.sentence > 0;
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.VERTICAL);
+        r.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
+        r.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
+        r.setMinimumHeight(ui.dp(60));
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView t = ui.line(16, ui.text, Ui.MEDIUM);
+        t.setText(s.title);
+        texts.addView(t);
+        TextView n = ui.text(13, ui.sub, Ui.REGULAR);
+        String note = s.title(explain) + "  ·  " + getString(R.string.story_minutes, s.minutes())
+                + (s.parts > 1 ? "  ·  " + getString(R.string.story_parts, s.parts) : "");
+        n.setText(note);
+        Ui.bidi(n);
+        texts.addView(n, Page.full(ui.dp(2), 0));
+        row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        String badgeText = null;
+        if (done) badgeText = e != null && e.questions > 0 ? "✓ " + e.right + "/" + e.questions : "✓";
+        else if (started) badgeText = getString(R.string.story_percent, e.percent(s.lines.size()));
+        if (badgeText != null) {
+            TextView badge = ui.text(13, done ? ui.good : ui.accent, Ui.MEDIUM);
+            badge.setText(badgeText);
+            badge.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4));
+            badge.setBackground(ui.round(done ? ui.goodSoft : ui.accentSoft, 12));
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            bp.leftMargin = ui.dp(8);
+            row.addView(badge, bp);
+        }
+        r.addView(row, Page.full());
+        if (started) {
+            Bar b = new Bar(this);
+            b.fraction = e.percent(s.lines.size()) / 100f;
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(4));
+            bp.topMargin = ui.dp(10);
+            r.addView(b, bp);
+        }
+        r.setContentDescription(s.title + ". " + note + (done ? ". " + getString(R.string.story_read)
+                : started ? ". " + getString(R.string.story_read_percent, e.percent(s.lines.size())) : ""));
+        r.setOnClickListener(Ui.once(v -> open(s)));
+        return r;
     }
 
     /** The story's key with its language: the same title may be a German and an English story. */
@@ -160,42 +414,77 @@ public final class StoriesActivity extends Activity {
     // ------------------------------------------------------------------ reading
 
     private void open(Stories.Story s) {
+        Speech.stop();
+        if (story != null) saveProgress();
         story = s;
         answers = new int[s.questions.size()];
         java.util.Arrays.fill(answers, -1);
         readBefore = store.storiesRead().contains(readKey(s));
-        if (s.questions.isEmpty()) store.setStoryRead(readKey(s));
+        looked.clear();
+        selected = -1;
+        keywordsOpen = !readBefore;
+        StoryProgress.Entry e = progress.get(readKey(s));
+        pos = e != null && !e.done ? Math.min(e.sentence, s.lines.size() - 1) : 0;
+        part = s.lines.get(pos).part;
         page.title.setText(s.title);
         clearActions();
-        ImageButton all = ui.iconButton(Icons.Kind.PLAY, ui.text, getString(R.string.story_play_all));
-        all.setOnClickListener(v -> say(s.text()));
-        page.action(all);
+        if (s.parts > 1) {
+            TextView badge = ui.text(13, ui.accent, Ui.MEDIUM);
+            badge.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4));
+            badge.setBackground(ui.round(ui.accentSoft, 12));
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            bp.rightMargin = ui.dp(6);
+            badge.setTag("part");
+            page.bar.addView(badge, bp);
+        }
+        bar.setVisibility(View.VISIBLE);
         render();
-        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+        if (pos > s.partStart(part)) scrollToSentence(pos);
+        else page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+    }
+
+    private void saveProgress() {
+        if (story == null) return;
+        String key = readKey(story);
+        StoryProgress.Entry e = progress.get(key);
+        // a finished story read again keeps its result; where the learner is still counts for the next opening
+        if (e == null || !e.done || pos > 0) progress.reached(key, pos, System.currentTimeMillis());
+        store.setStoryProgress(progress);
     }
 
     private void render() {
         Stories.Story s = story;
         LinearLayout c = page.content;
         c.removeAllViews();
+        lineView.clear();
+        lineRange.clear();
+        paragraphFirst.clear();
+        paragraphView.clear();
+        marked = null;
         Lang explain = explain();
-        boolean showAll = store.storyTranslations();
+        boolean bilingual = store.storyTranslations();
+        float size = Store.STORY_SIZES[store.storyTextSize()];
+
+        View badge = page.bar.findViewWithTag("part");
+        if (badge instanceof TextView) {
+            ((TextView) badge).setText(getString(R.string.story_part_short, part + 1, s.parts));
+            badge.setContentDescription(getString(R.string.story_part, part + 1, s.parts));
+        }
 
         TextView sub = ui.text(14, ui.sub, Ui.REGULAR);
-        sub.setText(s.level + " · " + s.title(explain));
+        sub.setText(s.level + "  ·  " + s.title(explain) + "  ·  " + getString(R.string.story_minutes, s.minutes())
+                + "  ·  " + getString(R.string.story_words, s.words()));
         Ui.bidi(sub);
         c.addView(sub, Page.full(0, ui.dp(8)));
 
         LinearLayout controls = new LinearLayout(this);
         controls.setGravity(Gravity.CENTER_VERTICAL);
-        TextView tr = ui.pill(getString(R.string.story_translations), showAll);
+        TextView tr = ui.pill(getString(R.string.story_translations), bilingual);
         tr.setOnClickListener(v -> {
             store.setStoryTranslations(!store.storyTranslations());
-            int y = page.scroll.getScrollY();
-            render();
-            page.scroll.post(() -> page.scroll.scrollTo(0, y));
+            rerender();
         });
-        tr.setContentDescription(getString(R.string.story_translations) + ", " + getString(showAll ? R.string.on : R.string.off));
+        tr.setContentDescription(getString(R.string.story_translations) + ", " + getString(bilingual ? R.string.on : R.string.off));
         controls.addView(tr);
         TextView sl = ui.pill(getString(R.string.slow), slow);
         sl.setOnClickListener(v -> {
@@ -203,41 +492,402 @@ public final class StoriesActivity extends Activity {
             sl.setTextColor(slow ? ui.onAccent : ui.accent);
             sl.setBackground(ui.ripple(ui.round(slow ? ui.accent : ui.accentSoft, 20), 20));
             sl.setContentDescription(getString(R.string.slow) + ", " + getString(slow ? R.string.on : R.string.off));
+            // the reading going on goes on at the new speed
+            if (playing) play(reading >= 0 ? reading : startOfPlay());
         });
         sl.setContentDescription(getString(R.string.slow) + ", " + getString(slow ? R.string.on : R.string.off));
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        sp.leftMargin = ui.dp(8);
-        controls.addView(sl, sp);
-        c.addView(controls, Page.full(0, ui.dp(6)));
+        controls.addView(sl, sp(ui.dp(8)));
+        TextView aa = ui.pill("Aa", false);
+        aa.setContentDescription(getString(R.string.story_text_size) + ", " + Math.round(size));
+        aa.setOnClickListener(v -> {
+            store.setStoryTextSize((store.storyTextSize() + 1) % Store.STORY_SIZES.length);
+            rerender();
+        });
+        controls.addView(aa, sp(ui.dp(8)));
+        android.widget.HorizontalScrollView chs = new android.widget.HorizontalScrollView(this);
+        chs.setHorizontalScrollBarEnabled(false);
+        chs.addView(controls);
+        c.addView(chs, Page.full(0, ui.dp(6)));
         TextView hint = ui.text(13, ui.sub, Ui.REGULAR);
-        hint.setText(showAll ? R.string.story_hint_words : R.string.story_hint);
+        hint.setText(R.string.story_tap_hint);
+        hint.setLineSpacing(0, 1.15f);
         c.addView(hint, Page.full(0, ui.dp(10)));
 
-        for (Stories.Line l : s.lines) c.addView(sentence(l, explain, showAll), Page.full(0, ui.dp(8)));
+        if (part > 0) {
+            TextView back = ui.pill("‹  " + getString(R.string.story_previous_part, part), false);
+            back.setOnClickListener(v -> goPart(part - 1));
+            c.addView(back, wrap(0, ui.dp(10)));
+        }
+        if (part == 0 && !s.keywords.isEmpty()) c.addView(keywords(explain), Page.full(0, ui.dp(12)));
 
-        if (!s.questions.isEmpty()) {
-            TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
-            h.setText(R.string.story_questions);
-            h.setPadding(ui.dp(4), 0, 0, 0);
-            c.addView(h, Page.full(ui.dp(14), ui.dp(6)));
-            for (int i = 0; i < s.questions.size(); i++) c.addView(question(i), Page.full(0, ui.dp(10)));
-            int done = 0, right = 0;
-            for (int i = 0; i < answers.length; i++) {
-                if (answers[i] < 0) continue;
-                done++;
-                if (answers[i] == 0) right++;
+        int start = s.partStart(part), end = s.partStart(part + 1);
+        if (bilingual) bilingual(start, end, explain, size);
+        else paragraphs(start, end, explain, size);
+
+        List<Integer> qs = s.questionsOf(part);
+        if (!qs.isEmpty()) {
+            c.addView(header(getString(R.string.story_questions)), Page.full(ui.dp(14), ui.dp(6)));
+            for (int qi : qs) c.addView(question(qi), Page.full(0, ui.dp(10)));
+        }
+        if (part < s.parts - 1) {
+            TextView go = ui.pill(getString(R.string.story_continue_part, part + 2) + "  ›", true);
+            go.setOnClickListener(v -> goPart(part + 1));
+            c.addView(go, Page.full(ui.dp(6), 0));
+        } else end(explain);
+        // room under the last line for the ▶ button
+        c.addView(new View(this), new LinearLayout.LayoutParams(1, ui.dp(72)));
+
+        if (playing && reading >= 0) markLine(reading, false);
+        updateBar();
+    }
+
+    /** Shows the story again where it was (after a setting changed). */
+    private void rerender() {
+        int y = page.scroll.getScrollY();
+        render();
+        page.scroll.post(() -> page.scroll.scrollTo(0, y));
+    }
+
+    private void goPart(int p) {
+        Speech.stop();
+        part = p;
+        pos = story.partStart(p);
+        selected = -1;
+        saveProgress();
+        render();
+        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+    }
+
+    private LinearLayout.LayoutParams sp(int left) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        p.leftMargin = left;
+        return p;
+    }
+
+    private static LinearLayout.LayoutParams wrap(int top, int bottom) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        p.topMargin = top;
+        p.bottomMargin = bottom;
+        return p;
+    }
+
+    /** The story's key words before it, with their meanings; folds away. */
+    private View keywords(Lang explain) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(ui.round(ui.surface, 16));
+        TextView h = ui.text(15, ui.text, Ui.MEDIUM);
+        h.setText((keywordsOpen ? "▾  " : "▸  ") + getString(R.string.story_keywords, story.keywords.size()));
+        h.setMinHeight(ui.dp(48));
+        h.setGravity(Gravity.CENTER_VERTICAL);
+        h.setPadding(ui.dp(14), 0, ui.dp(14), 0);
+        h.setBackground(ui.ripple(null, 0));
+        h.setContentDescription(getString(R.string.story_keywords, story.keywords.size()) + ", " + getString(keywordsOpen ? R.string.on : R.string.off));
+        h.setOnClickListener(v -> {
+            keywordsOpen = !keywordsOpen;
+            rerender();
+        });
+        box.addView(h, Page.full());
+        if (keywordsOpen) for (Stories.Keyword k : story.keywords) {
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setPadding(ui.dp(14), ui.dp(4), ui.dp(14), ui.dp(8));
+            TextView w = ui.text(16, ui.text, Ui.MEDIUM);
+            w.setText(k.word);
+            row.addView(ui.withSpeaker(w, k.word, lang), Page.full());
+            TextView m = ui.text(14, ui.sub, Ui.REGULAR);
+            m.setText(k.meaning(explain));
+            Ui.bidi(m);
+            row.addView(m, Page.full());
+            box.addView(row, Page.full());
+        }
+        return box;
+    }
+
+    /** The part in paragraphs: the sentences of each run on; a tapped word's sentence with its translation under it. */
+    private void paragraphs(int start, int end, Lang explain, float size) {
+        int i = start;
+        while (i < end) {
+            int first = i;
+            StringBuilder text = new StringBuilder();
+            List<int[]> ranges = new ArrayList<>();
+            do {
+                if (text.length() > 0) text.append(' ');
+                int a = text.length();
+                text.append(story.lines.get(i).text);
+                ranges.add(new int[]{i, a, text.length()});
+                i++;
+            } while (i < end && !story.lines.get(i).paragraph);
+            LinearLayout para = new LinearLayout(this);
+            para.setOrientation(LinearLayout.VERTICAL);
+            TextView t = ui.text(size, ui.text, Ui.REGULAR);
+            t.setLineSpacing(0, 1.4f);
+            String all = text.toString();
+            WordSheet.words(this, ui, t, all, lang, (w, at) -> {
+                for (int[] r : ranges) if (at >= r[1] && at < r[2]) tapped(w, r[0]);
+            });
+            for (int[] r : ranges) {
+                lineView.put(r[0], t);
+                lineRange.put(r[0], new int[]{r[1], r[2]});
             }
-            if (done == answers.length) {
-                TextView score = ui.text(15, ui.text, Ui.MEDIUM);
-                score.setText(getString(R.string.score, right, answers.length));
-                c.addView(score, Page.full(0, ui.dp(8)));
+            para.addView(t, Page.full());
+            int sel = selected;
+            if (sel >= first && sel < i) {
+                ((Spannable) t.getText()).setSpan(new BackgroundColorSpan(ui.accentSoft), lineRange.get(sel)[0], lineRange.get(sel)[1],
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                TextView m = ui.text(15, ui.sub, Ui.REGULAR);
+                m.setText(story.lines.get(sel).meaning(explain));
+                m.setLineSpacing(0, 1.2f);
+                Ui.bidi(m);
+                m.setBackground(ui.ripple(ui.round(ui.surface, 14), 14));
+                m.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+                m.setOnClickListener(v -> {
+                    selected = -1;
+                    rerender();
+                });
+                para.addView(m, Page.full(ui.dp(8), 0));
             }
+            paragraphFirst.add(new int[]{first});
+            paragraphView.add(para);
+            page.content.addView(para, Page.full(0, ui.dp(16)));
+        }
+    }
+
+    /** The part sentence by sentence, each with its translation under it. */
+    private void bilingual(int start, int end, Lang explain, float size) {
+        for (int i = start; i < end; i++) {
+            Stories.Line l = story.lines.get(i);
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.VERTICAL);
+            TextView t = ui.text(size, ui.text, Ui.REGULAR);
+            t.setLineSpacing(0, 1.3f);
+            int at = i;
+            WordSheet.words(this, ui, t, l.text, lang, (w, x) -> tapped(w, at));
+            lineView.put(i, t);
+            lineRange.put(i, new int[]{0, l.text.length()});
+            row.addView(t, Page.full());
+            TextView m = ui.text(Math.max(14, size - 3), ui.sub, Ui.REGULAR);
+            m.setText(l.meaning(explain));
+            m.setLineSpacing(0, 1.2f);
+            Ui.bidi(m);
+            row.addView(m, Page.full(ui.dp(2), 0));
+            paragraphFirst.add(new int[]{i});
+            paragraphView.add(row);
+            page.content.addView(row, Page.full(l.paragraph && i > start ? ui.dp(14) : 0, ui.dp(10)));
+        }
+    }
+
+    /** A word tapped in sentence {@code line}: its meaning, with its sentence's translation and Play from here. */
+    private void tapped(String word, int line) {
+        pos = line;
+        updateBar();
+        WordSheet.Extra x = new WordSheet.Extra();
+        Lang explain = explain();
+        x.translation = story.lines.get(line).meaning(explain);
+        Map<String, String> g = new HashMap<>();
+        for (Stories.Keyword k : story.keywords) g.put(Stories.glossaryKey(k.word), k.meaning(explain));
+        x.glossary = g;
+        x.playFrom = () -> play(line);
+        x.onLookup = (w, m) -> {
+            if (!looked.containsKey(w)) looked.put(w, m);
+        };
+        if (!store.storyTranslations() && selected != line) {
+            selected = line;
+            rerender();
+        }
+        WordSheet.show(this, ui, word, lang, getString(R.string.stories), x);
+    }
+
+    // ------------------------------------------------------------------ reading aloud
+
+    /** Where ▶ starts: the sentence the learner is at in this part, or the part's start once it was heard to its end. */
+    private int startOfPlay() {
+        int a = story.partStart(part), b = story.partStart(part + 1);
+        return pos >= a && pos < b - 1 ? pos : a;
+    }
+
+    /** Reads the part aloud from sentence {@code from} to its end, marking each sentence as it is said. */
+    private void play(int from) {
+        Stories.Story s = story;
+        if (s == null) return;
+        int end = s.partStart(part + 1);
+        if (from < s.partStart(part) || from >= end) from = s.partStart(part);
+        List<String> lines = new ArrayList<>();
+        for (int i = from; i < end; i++) lines.add(s.lines.get(i).text);
+        int first = from, run = ++playRun;
+        playing = true;
+        setFab();
+        Speech.speakAll(this, lines, lang, slow ? Ui.SLOW_RATE : 1f, new Speech.Progress() {
+            @Override public void onLine(int i) {
+                if (run != playRun || story != s) return;
+                reading = first + i;
+                pos = reading;
+                markLine(reading, true);
+                updateBar();
+            }
+
+            @Override public void onDone(boolean finished) {
+                if (run != playRun) return;
+                playing = false;
+                reading = -1;
+                if (story == s) {
+                    markLine(-1, false);
+                    if (finished) {
+                        pos = end - 1;
+                        updateBar();
+                    }
+                }
+                setFab();
+            }
+        });
+    }
+
+    private void setFab() {
+        boolean show = story != null;
+        fab.setVisibility(show ? View.VISIBLE : View.GONE);
+        fab.setImageDrawable(Icons.of(playing ? Icons.Kind.PAUSE : Icons.Kind.PLAY, ui.onAccent));
+        String d = getString(playing ? R.string.story_pause : R.string.story_play);
+        fab.setContentDescription(d);
+        fab.setTooltipText(d);
+    }
+
+    /** Marks sentence {@code i} as the one being said (-1: none), scrolling it into view when asked. */
+    private void markLine(int i, boolean scroll) {
+        if (marked != null && mark != null) marked.removeSpan(mark);
+        marked = null;
+        TextView t = lineView.get(i);
+        int[] r = lineRange.get(i);
+        if (i < 0 || t == null || r == null || !(t.getText() instanceof Spannable)) return;
+        if (mark == null) mark = new BackgroundColorSpan(ui.highlight);
+        marked = (Spannable) t.getText();
+        marked.setSpan(mark, r[0], r[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        if (scroll) t.post(() -> {
+            Layout l = t.getLayout();
+            if (l == null) return;
+            int top = topIn(t) + l.getLineTop(l.getLineForOffset(r[0])), bottom = topIn(t) + l.getLineBottom(l.getLineForOffset(r[1]));
+            int y = page.scroll.getScrollY(), h = page.scroll.getHeight();
+            if (top < y + ui.dp(24) || bottom > y + h - ui.dp(96)) page.scroll.smoothScrollTo(0, Math.max(0, top - h / 3));
+        });
+    }
+
+    /** Where {@code v} is in the content, from its top. */
+    private int topIn(View v) {
+        int y = 0;
+        View x = v;
+        while (x != null && x != page.content) {
+            y += x.getTop();
+            x = x.getParent() instanceof View ? (View) x.getParent() : null;
+        }
+        return y;
+    }
+
+    private void scrollToSentence(int i) {
+        page.scroll.post(() -> {
+            TextView t = lineView.get(i);
+            if (t == null) return;
+            page.scroll.scrollTo(0, Math.max(0, topIn(t) - ui.dp(16)));
+        });
+    }
+
+    /** Scrolling: the learner is at the paragraph at the top third of the screen (not while it is read aloud). */
+    private void scrolled(int y) {
+        if (story == null || playing || paragraphView.isEmpty()) return;
+        int at = -1, h = page.scroll.getHeight();
+        for (int k = 0; k < paragraphView.size(); k++) if (topIn(paragraphView.get(k)) <= y + h / 3) at = paragraphFirst.get(k)[0];
+        View last = paragraphView.get(paragraphView.size() - 1);
+        // the end of the part in view: the part was read
+        if (topIn(last) + last.getHeight() <= y + h) at = story.partStart(part + 1) - 1;
+        if (at >= 0 && at != pos) {
+            pos = at;
+            updateBar();
+        }
+    }
+
+    private void updateBar() {
+        if (story == null) return;
+        bar.fraction = story.lines.isEmpty() ? 0 : (pos + 1f) / story.lines.size();
+        bar.invalidate();
+        bar.setContentDescription(getString(R.string.story_sentence_of, pos + 1, story.lines.size()));
+    }
+
+    // ------------------------------------------------------------------ the end
+
+    /** After the last part: the score, the words looked up, practice, the next story. */
+    private void end(Lang explain) {
+        Stories.Story s = story;
+        LinearLayout c = page.content;
+        int done = 0, right = 0;
+        for (int a : answers) {
+            if (a < 0) continue;
+            done++;
+            if (a == 0) right++;
+        }
+        if (done == answers.length) {
+            LinearLayout card = new LinearLayout(this);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setGravity(Gravity.CENTER_HORIZONTAL);
+            card.setBackground(ui.round(ui.surface, 18));
+            card.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), ui.dp(16));
+            if (answers.length > 0) {
+                TextView big = ui.text(30, right == answers.length ? ui.good : ui.accent, Ui.MEDIUM);
+                big.setText(right + " / " + answers.length);
+                card.addView(big);
+                TextView d = ui.text(13, ui.sub, Ui.REGULAR);
+                d.setText(getString(R.string.story_score_detail, s.minutes(), s.words()));
+                d.setGravity(Gravity.CENTER);
+                card.addView(d, wrap(ui.dp(4), 0));
+                card.setContentDescription(getString(R.string.score, right, answers.length));
+            } else {
+                TextView d = ui.text(15, ui.text, Ui.MEDIUM);
+                d.setText(getString(R.string.story_finished, s.minutes(), s.words()));
+                card.addView(d);
+            }
+            c.addView(card, Page.full(ui.dp(10), ui.dp(8)));
         }
 
-        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
-        h.setText(R.string.story_practise);
-        h.setPadding(ui.dp(4), 0, 0, 0);
-        c.addView(h, Page.full(ui.dp(14), ui.dp(6)));
+        if (!looked.isEmpty()) {
+            c.addView(header(getString(R.string.story_looked_up, looked.size())), Page.full(ui.dp(12), ui.dp(6)));
+            LinearLayout box = new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setBackground(ui.round(ui.surface, 16));
+            box.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(10));
+            Notebook nb = Store.notebook(this);
+            int unsaved = 0;
+            for (Map.Entry<String, String> e : looked.entrySet()) {
+                boolean saved = nb.isSaved(lang, e.getKey());
+                if (!saved) unsaved++;
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.VERTICAL);
+                row.setPadding(0, ui.dp(4), 0, ui.dp(4));
+                TextView w = ui.text(16, ui.text, Ui.MEDIUM);
+                w.setText(e.getKey() + (saved ? "  ★" : ""));
+                row.addView(w);
+                TextView m = ui.text(14, ui.sub, Ui.REGULAR);
+                m.setText(e.getValue());
+                m.setMaxLines(2);
+                m.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                Ui.bidi(m);
+                row.addView(m);
+                box.addView(row, Page.full());
+            }
+            TextView save = ui.pill(unsaved == 0 ? getString(R.string.story_all_saved) : getString(R.string.story_save_all), unsaved > 0);
+            save.setEnabled(unsaved > 0);
+            save.setOnClickListener(v -> {
+                long now = System.currentTimeMillis();
+                int n = 0;
+                for (Map.Entry<String, String> e : looked.entrySet())
+                    if (!nb.isSaved(lang, e.getKey())) {
+                        nb.save(lang, e.getKey(), e.getValue(), getString(R.string.stories), now);
+                        n++;
+                    }
+                Toast.makeText(this, getString(R.string.story_saved_all, n), Toast.LENGTH_SHORT).show();
+                rerender();
+            });
+            box.addView(save, wrap(ui.dp(8), 0));
+            c.addView(box, Page.full(0, ui.dp(8)));
+        }
+
+        c.addView(header(getString(R.string.story_practise)), Page.full(ui.dp(12), ui.dp(6)));
         LinearLayout row = new LinearLayout(this);
         View order = ui.actionPill(Icons.Kind.PEN, getString(R.string.word_order));
         order.setOnClickListener(Ui.once(v -> drill(SentenceDrillActivity.MODE_ORDER)));
@@ -258,17 +908,15 @@ public final class StoriesActivity extends Activity {
         }
     }
 
-    private LinearLayout.LayoutParams sp(int left) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        p.leftMargin = left;
-        return p;
-    }
-
-    /** The next story to read: the next one of the list not read yet, else the next one. */
+    /** The next story to read: the series' next episode, else the next one of the list not read yet, else the next one. */
     private Stories.Story next(Stories.Story s) {
         List<Stories.Story> all = Stories.upTo(Content.stories(lang), "C2");
-        int at = all.indexOf(s);
         Set<String> read = store.storiesRead();
+        if (s.series != null) {
+            List<Stories.Story> eps = Stories.series(all).get(s.series);
+            if (eps != null) for (Stories.Story x : eps) if (x.episode > s.episode) return x;
+        }
+        int at = all.indexOf(s);
         for (int i = 1; i < all.size(); i++) {
             Stories.Story x = all.get((at + i) % all.size());
             if (!read.contains(readKey(x))) return x;
@@ -279,41 +927,6 @@ public final class StoriesActivity extends Activity {
     private void drill(String mode) {
         startActivity(new Intent(this, SentenceDrillActivity.class).putExtra(SentenceDrillActivity.EXTRA_MODE, mode)
                 .putExtra(SentenceDrillActivity.EXTRA_STORY, story.key()));
-    }
-
-    private void say(String text) {
-        Speech.speak(this, text, lang, slow ? Ui.SLOW_RATE : 1f);
-    }
-
-    /** A sentence: its words to tap, a speaker, and its translation (shown, or shown on a tap). */
-    private View sentence(Stories.Line l, Lang explain, boolean showAll) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(ui.ripple(ui.round(ui.surface, 16), 16));
-        card.setPadding(ui.dp(14), ui.dp(6), ui.dp(4), ui.dp(10));
-        LinearLayout top = new LinearLayout(this);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView t = ui.text(18, ui.text, Ui.REGULAR);
-        WordSheet.words(this, ui, t, l.text, lang, getString(R.string.stories));
-        t.setLineSpacing(0, 1.25f);
-        top.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        ImageButton speak = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_short, lang.label));
-        speak.setOnClickListener(v -> say(l.text));
-        top.addView(speak, ui.speakParams());
-        card.addView(top, Page.full());
-        TextView m = ui.text(15, ui.sub, Ui.REGULAR);
-        m.setText(l.meaning(explain));
-        m.setLineSpacing(0, 1.2f);
-        Ui.bidi(m);
-        m.setPadding(0, 0, ui.dp(10), 0);
-        m.setVisibility(showAll ? View.VISIBLE : View.GONE);
-        card.addView(m, Page.full());
-        // a tap on the sentence (not on a word) shows or hides its translation
-        View.OnClickListener toggle = v -> m.setVisibility(m.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
-        card.setOnClickListener(toggle);
-        t.setOnClickListener(toggle);
-        card.setContentDescription(l.text);
-        return card;
     }
 
     /** A question with its answers in an order of its own (the right one is not always first). */
@@ -338,28 +951,63 @@ public final class StoriesActivity extends Activity {
             if (chosen < 0) {
                 a.setBackground(ui.ripple(ui.outline(ui.bg, ui.line, 12), 12));
                 a.setText(q.answers.get(i));
-                a.setOnClickListener(v -> {
-                    answers[qi] = i;
-                    // a story read again: practice, but not counted again for the progress page
-                    if (!readBefore) Store.notebook(this).practiced(i == 0, System.currentTimeMillis());
-                    boolean all = true;
-                    for (int x : answers) all &= x >= 0;
-                    if (all) store.setStoryRead(readKey(story));
-                    int y = page.scroll.getScrollY();
-                    render();
-                    page.scroll.post(() -> page.scroll.scrollTo(0, y));
-                });
+                a.setOnClickListener(v -> answer(qi, i));
             } else {
                 boolean right = i == 0, picked = i == chosen;
                 // marked, not only coloured (for colour blindness)
                 a.setText((right ? "✓  " : picked ? "✗  " : "") + q.answers.get(i));
-                a.setBackground(right ? ui.outline(ui.accentSoft, ui.accent, 12)
+                a.setBackground(right ? ui.outline(ui.goodSoft, ui.good, 12)
                         : picked ? ui.outline(ui.bg, ui.danger, 12) : ui.outline(ui.bg, ui.line, 12));
+                if (right) a.setTextColor(ui.good);
                 if (picked && !right) a.setTextColor(ui.danger);
                 a.setContentDescription(q.answers.get(i) + (right ? ". " + getString(R.string.right_answer) : picked ? ". " + getString(R.string.wrong) : ""));
             }
             box.addView(a, Page.full(0, ui.dp(6)));
         }
         return box;
+    }
+
+    private void answer(int qi, int i) {
+        if (answers[qi] >= 0) return;
+        answers[qi] = i;
+        // a story read again: practice, but not counted again for the progress page
+        if (!readBefore) Store.notebook(this).practiced(i == 0, System.currentTimeMillis());
+        boolean all = true;
+        int right = 0;
+        for (int x : answers) {
+            all &= x >= 0;
+            if (x == 0) right++;
+        }
+        if (all) {
+            store.setStoryRead(readKey(story));
+            progress.finished(readKey(story), right, answers.length, System.currentTimeMillis());
+            store.setStoryProgress(progress);
+        }
+        rerender();
+    }
+
+    /** A thin progress bar, rounded. */
+    private final class Bar extends View {
+        float fraction;
+        int track = ui.line, fill = ui.accent;
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF r = new RectF();
+
+        Bar(Context c) {
+            super(c);
+            setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
+        }
+
+        @Override protected void onDraw(Canvas c) {
+            float h = getHeight(), w = getWidth(), rad = h / 2;
+            paint.setColor(track);
+            r.set(0, 0, w, h);
+            c.drawRoundRect(r, rad, rad, paint);
+            float f = Math.max(0, Math.min(1, fraction));
+            if (f <= 0) return;
+            paint.setColor(fill);
+            r.set(0, 0, Math.max(h, w * f), h);
+            c.drawRoundRect(r, rad, rad, paint);
+        }
     }
 }

@@ -4,9 +4,11 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -44,12 +46,31 @@ public class FeatureTest {
     static void stories() throws IOException {
         for (String f : new String[]{"stories_de.txt", "stories_en.txt"}) {
             List<Stories.Story> all = Stories.read(new FileInputStream(A + f));
-            ok(all.size() >= 8, f + " has stories");
+            ok(all.size() >= 30, f + " has stories");
+            Map<String, Integer> perLevel = new HashMap<>();
+            for (Stories.Story s : all) perLevel.merge(s.level, 1, Integer::sum);
+            for (String lv : new String[]{"A1", "A2", "B1", "B2"}) ok(perLevel.getOrDefault(lv, 0) >= 6, f + " stories of " + lv);
             Set<String> keys = new HashSet<>();
             for (Stories.Story s : all) {
                 ok(keys.add(s.key()), f + " unique " + s.key());
                 ok(s.lines.size() >= 6, f + " " + s.title + " long enough");
                 ok(s.questions.size() >= 2, f + " " + s.title + " has questions");
+                // long enough for its level (the writers' targets, with room), parts with sentences and questions
+                int[] min = {"A1".equals(s.level) ? 150 : "A2".equals(s.level) ? 280 : "B1".equals(s.level) ? 480 : 650};
+                ok(s.words() >= min[0], f + " " + s.title + " long enough for " + s.level + ": " + s.words());
+                ok(s.keywords.size() >= 5, f + " " + s.title + " key words");
+                for (Stories.Keyword k : s.keywords) ok(k.fa.matches(".*[\\u0600-\\u06FF].*") && !k.other.isEmpty(), f + " key word " + k.word);
+                for (int part = 0; part < s.parts; part++) {
+                    ok(s.partStart(part + 1) - s.partStart(part) >= 4, f + " " + s.title + " part " + part + " has sentences");
+                    ok(s.questionsOf(part).size() >= 2, f + " " + s.title + " part " + part + " has questions");
+                }
+                ok(s.lines.get(0).paragraph, f + " " + s.title + " starts a paragraph");
+                int sentences = 0, longest = 0;
+                for (Stories.Line l : s.lines) {
+                    sentences = l.paragraph ? 1 : sentences + 1;
+                    longest = Math.max(longest, sentences);
+                }
+                ok(longest <= 9, f + " " + s.title + " paragraphs not too long: " + longest);
                 ok(!s.titleFa.equals(s.title) && !s.titleOther.isEmpty(), f + " " + s.title + " titles");
                 for (Stories.Line l : s.lines) {
                     ok(!l.fa.isEmpty() && !l.other.isEmpty(), f + " translations: " + l.text);
@@ -60,9 +81,16 @@ public class FeatureTest {
                     ok(q.answers.size() >= 3 && new HashSet<>(q.answers).size() == q.answers.size(), f + " answers " + q.question);
             }
             ok(Stories.upTo(all, "A1").stream().allMatch(s -> s.level.equals("A1")), f + " upTo A1");
-            List<Stories.Story> b1 = Stories.upTo(all, "B1");
-            eq(all.size(), b1.size(), f + " upTo B1 all");
-            ok(b1.get(0).level.equals("A1") && b1.get(b1.size() - 1).level.equals("B1"), f + " easiest first");
+            List<Stories.Story> b2 = Stories.upTo(all, null);
+            eq(all.size(), b2.size(), f + " upTo B2 all");
+            ok(b2.get(0).level.equals("A1") && b2.get(b2.size() - 1).level.equals("B2"), f + " easiest first");
+            Map<Stories.Series, List<Stories.Story>> series = Stories.series(all);
+            eq(1, series.size(), f + " one series");
+            for (Map.Entry<Stories.Series, List<Stories.Story>> e : series.entrySet()) {
+                ok(e.getKey().fa.matches(".*[\\u0600-\\u06FF].*") && !e.getKey().other.isEmpty(), f + " series titles " + e.getKey().name);
+                eq(6, e.getValue().size(), f + " six episodes");
+                for (int i = 0; i < e.getValue().size(); i++) eq(i + 1, e.getValue().get(i).episode, f + " episode " + (i + 1));
+            }
             ok(Stories.sentences(all, "A2", 4, 9).size() >= 30, f + " drill sentences");
         }
         List<Stories.Story> p = Stories.parse(Arrays.asList("// c", "# T | b2 | ت | X", "Hallo Welt.\tسلام\tHello",
@@ -75,6 +103,58 @@ public class FeatureTest {
         eq("Hello", p.get(0).lines.get(0).meaning(Lang.EN), "meaning en");
         eq("سلام", p.get(0).lines.get(0).meaning(Lang.FA), "meaning fa");
         eq("A1", Stories.parse(Arrays.asList("# T | Z9", "a\tب")).get(0).level, "bad level is A1");
+        // parts, paragraphs, key words, series
+        List<Stories.Story> q = Stories.parse(Arrays.asList("@series Neu | نو | New", "# E2 | A1 | ت | T | Neu | 2", "* das Haus\tخانه\thouse",
+                "* kaputt", "==", "Eins.\tیک\tOne", "Zwei.\tدو\tTwo", "", "Drei.\tسه\tThree", "? F1?\tA\tB\tC", "==", "==",
+                "Vier eins.\tچهار\tFour", "? F2?\tA\tB", "# E1 | A1 | ت | T | Neu | 1", "Null.\tصفر\tZero", "# X | A2 | ت | T | Neu | x", "Y.\tی\tY"));
+        Stories.Story e2 = q.get(0);
+        eq(1, e2.keywords.size(), "damaged key word left out");
+        eq("خانه", e2.keywords.get(0).meaning(Lang.FA), "key word meaning");
+        eq("house", e2.keywords.get(0).meaning(Lang.EN), "key word meaning other");
+        eq(2, e2.parts, "== before sentences and twice in a row: one break");
+        ok(e2.lines.get(0).paragraph && !e2.lines.get(1).paragraph && e2.lines.get(2).paragraph && e2.lines.get(3).paragraph, "paragraphs");
+        eq(Arrays.asList(0, 0, 0, 1), Arrays.asList(e2.lines.get(0).part, e2.lines.get(1).part, e2.lines.get(2).part, e2.lines.get(3).part), "parts");
+        eq(3, e2.partStart(1), "part start");
+        eq(4, e2.partStart(2), "after the last part");
+        eq(Arrays.asList(0), e2.questionsOf(0), "question of part 1");
+        eq(Arrays.asList(1), e2.questionsOf(1), "question of part 2");
+        eq(5, e2.words(), "words");
+        eq(1, e2.minutes(), "at least a minute");
+        eq("نو", e2.series.title(Lang.FA), "series named");
+        eq(2, e2.episode, "episode");
+        eq(null, q.get(2).series, "bad episode: no series");
+        Map<Stories.Series, List<Stories.Story>> sq = Stories.series(q);
+        eq(1, sq.size(), "one series");
+        eq("E1", sq.values().iterator().next().get(0).title, "episodes in order");
+        eq("haus", Stories.glossaryKey("das Haus"), "glossary key");
+        eq("melden", Stories.glossaryKey("sich melden"), "glossary key sich");
+        eq("deposit", Stories.glossaryKey("the deposit"), "glossary key en");
+        storyProgress();
+    }
+
+    static void storyProgress() {
+        StoryProgress p = new StoryProgress();
+        p.reached("de:A1:A", 5, 100);
+        p.reached("de:A1:B", 3, 200);
+        p.finished("de:A1:C", 2, 3, 300);
+        eq("de:A1:B", p.toContinue(k -> true).key, "continue the last read");
+        eq("de:A1:A", p.toContinue(k -> !k.endsWith("B")).key, "a story no longer in the app is not continued");
+        StoryProgress r = StoryProgress.read(p.write() + "\nbroken\tx\n\tl");
+        eq(3, r.all().size(), "read back, damaged lines left out");
+        eq(5, r.get("de:A1:A").sentence, "sentence read back");
+        ok(r.get("de:A1:C").done && r.get("de:A1:C").right == 2 && r.get("de:A1:C").questions == 3, "result read back");
+        eq(100, r.get("de:A1:C").percent(10), "done is 100%");
+        eq(50, r.get("de:A1:A").percent(10), "half");
+        eq(99, new StoryProgress.Entry("k", 10, 0, 0, false, 0).percent(10), "not 100% before it is finished");
+        r.reached("de:A1:C", 4, 400);
+        ok(r.get("de:A1:C").done, "read again: still finished");
+        eq(null, r.toContinue(k -> k.endsWith("C")), "a finished story is not continued");
+        eq("de:A1:C", r.recent().get(0).key, "most recent first");
+        StoryProgress many = new StoryProgress();
+        for (int i = 0; i < StoryProgress.MAX + 5; i++) many.reached("k" + i, 1, i);
+        eq(StoryProgress.MAX, many.all().size(), "kept to the most recent");
+        eq(null, many.get("k0"), "oldest left out");
+        eq(2, new StoryProgress.Entry("k", 1, 5, 2, false, 0).right, "right not more than the questions");
     }
 
     static void drills() {

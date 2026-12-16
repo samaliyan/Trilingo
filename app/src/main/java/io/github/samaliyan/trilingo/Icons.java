@@ -15,7 +15,7 @@ import android.graphics.drawable.Drawable;
 final class Icons {
     private Icons() { }
 
-    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE }
+    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE }
 
     static Drawable of(Kind kind, int color) {
         return new IconDrawable(kind, color);
@@ -180,6 +180,12 @@ final class Icons {
                     path.lineTo(8, 19);
                     path.close();
                     c.drawPath(path, fill);
+                    break;
+                case PAUSE:
+                    r.set(7, 5, 10.5f, 19);
+                    c.drawRoundRect(r, 1, 1, fill);
+                    r.set(13.5f, 5, 17, 19);
+                    c.drawRoundRect(r, 1, 1, fill);
                     break;
                 case STAR:
                 case STAR_ON:

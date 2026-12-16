@@ -376,6 +376,27 @@ final class Store {
         p.edit().putBoolean("storyTranslations", on).apply();
     }
 
+    /** Where the learner is in each story ({@link StoryProgress}). */
+    StoryProgress storyProgress() {
+        return StoryProgress.read(p.getString("storyProgress", ""));
+    }
+
+    void setStoryProgress(StoryProgress sp) {
+        p.edit().putString("storyProgress", sp.write()).apply();
+    }
+
+    /** The text size of a story being read: an index of {@link #STORY_SIZES}. */
+    static final float[] STORY_SIZES = {16, 18, 21, 24};
+
+    int storyTextSize() {
+        int i = p.getInt("storyTextSize", 1);
+        return i >= 0 && i < STORY_SIZES.length ? i : 1;
+    }
+
+    void setStoryTextSize(int i) {
+        p.edit().putInt("storyTextSize", i).apply();
+    }
+
     /** New words a week the learner wants to save (one of {@link WeekGoal#GOALS}; 0 = no goal). */
     int weekGoal() {
         int g = p.getInt("weekGoal", 20);
@@ -505,9 +526,10 @@ final class Store {
             case K_ONBOARDED: case "storyTranslations":
                 return 'b';
             case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
-            case "weekGoal":
+            case "weekGoal": case "storyTextSize":
                 return 'i';
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
+            case "storyProgress":
                 return 's';
             case "readLessons": case "storiesRead":
                 return 'S';

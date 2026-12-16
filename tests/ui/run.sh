@@ -880,15 +880,19 @@ tap "Stories" "^Stories$"
 wait_for "stories list" "^Mein Tag$" 20
 shot 03z14b_stories 1
 tap "Mein Tag" "^Mein Tag$"
-wait_for "story sentence" "^Ich heiße Sara\.$" 10
-# a word of the sentence (the second, "heiße"): its meaning from the built-in dictionary
-# (the sentence card comes first: 14 dp padding, then "Ich " about 30 dp wide at 18 sp; "heiße" is about 30 to 80 dp in)
+wait_for "story key words" "Key words \([0-9]+\)" 10
+expect "read aloud button" "^Read aloud$"
+# the story in paragraphs: the first starts "Ich heiße Sara. Ich wohne in Berlin."
+scroll_to "story paragraph" "^Ich heiße Sara\. Ich wohne in Berlin\."
+# a word of the first sentence (the second, "heiße"): its meaning from the built-in dictionary
+# ("Ich " is about 30 dp wide at 18 sp; "heiße" is about 32 to 75 dp in)
 DPI=$(adb shell wm density | sed -n 's/.*: *\([0-9]*\).*/\1/p' | tail -1)
-p=$(dump; python3 find_node.py "$OUT/.ui.xml" "" "^Ich heiße Sara\.$" left:$(( 72 * ${DPI:-420} / 160 )))
+p=$(dump; python3 find_node.py "$OUT/.ui.xml" "" "^Ich heiße Sara\. Ich wohne in Berlin\." left:$(( 52 * ${DPI:-420} / 160 )) top:$(( 12 * ${DPI:-420} / 160 )))
 if [ -n "$p" ]; then adb shell input tap $p; sleep 1.5; fi
 shot 03z14c_story_word 0.5
 wait_for "word sheet" "^Open in Translate$" 8
 [ -n "$(nfind "form" "^Form of “heiße” · German$")" ] && log "ok: heiße → heißen" || log "note: the tap hit another word"
+expect "play from here" "^Play from here$"
 back                     # the sheet closes
 scroll_to "story questions" "^Did you understand\?$"
 scroll_to "a question" "^Wo wohnt Sara\?$"

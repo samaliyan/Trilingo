@@ -25,6 +25,8 @@ final class Ui {
     /** Text size factor chosen in Settings. */
     final float scale;
     final int bg, surface, text, sub, line, accent, accentSoft, onAccent, danger;
+    /** The sentence being read aloud (a soft yellow), and right / done (green on a soft green). */
+    final int highlight, good, goodSoft;
     /**
      * The tab bar: a soft blue-grey tint, so it stands apart from the white or grey keyboard under it and from
      * the screen above it, with its own top line, the chosen tab's pill and the other tabs' icons and labels.
@@ -46,12 +48,14 @@ final class Ui {
             bg = 0xFF0C111A; surface = 0xFF151C28; text = 0xFFECEFF4; sub = 0xFF9AA3AF; line = 0xFF243042;
             accent = 0xFF7AB0FF; accentSoft = 0xFF1B2A42; onAccent = 0xFF0B1220;
             danger = 0xFFF0605A;
+            highlight = 0xFF5C4A0E; good = 0xFF4ADE80; goodSoft = 0xFF14301F;
             navBg = 0xFF16223A; navLine = 0xFF2A3C5C; navPill = 0xFF2B4877; navIcon = 0xFF96A4BC;
             en = 0xFF7AA9FF; de = 0xFFF0B44C; fa = 0xFF4FD1BE;
         } else {
             bg = 0xFFF4F6F9; surface = 0xFFFFFFFF; text = 0xFF12161C; sub = 0xFF66707D; line = 0xFFE3E7ED;
             accent = 0xFF2563EB; accentSoft = 0xFFE7EEFD; onAccent = 0xFFFFFFFF;
             danger = 0xFFDC3B33;
+            highlight = 0xFFFDE68A; good = 0xFF15803D; goodSoft = 0xFFDCFCE7;
             navBg = 0xFFE0E9FA; navLine = 0xFFC7D5EE; navPill = 0xFFC4D7F9; navIcon = 0xFF4A5A76;
             en = 0xFF2F63D8; de = 0xFFB4740A; fa = 0xFF0E8A7E;
         }
