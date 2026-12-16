@@ -462,6 +462,8 @@ public final class StoriesActivity extends Activity {
             page.bar.addView(badge, bp);
         }
         bar.setVisibility(View.VISIBLE);
+        playing = false;
+        setFab();
         render();
         if (pos > s.partStart(part)) scrollToSentence(pos);
         else page.scroll.post(() -> page.scroll.scrollTo(0, 0));

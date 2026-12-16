@@ -12,6 +12,7 @@ import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -104,7 +105,8 @@ final class WordSheet {
             s.body.addView(tr, tp);
         }
 
-        LinearLayout actions = new LinearLayout(a);
+        // the actions wrap onto a second row on a narrow screen (none hidden off the side)
+        PracticeActivity.Flow actions = new PracticeActivity.Flow(a, ui.dp(8));
         actions.setPadding(ui.dp(16), 0, ui.dp(16), ui.dp(16));
         View listen = ui.actionPill(Icons.Kind.SPEAK, a.getString(R.string.listen));
         listen.setOnClickListener(v -> Speech.speak(a, shown, lang));
@@ -138,11 +140,8 @@ final class WordSheet {
             a.startActivity(MainActivity.internal(a).putExtra(MainActivity.EXTRA_TEXT, shown)
                     .putExtra(MainActivity.EXTRA_LANG, lang.code).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
         });
-        actions.addView(open);
-        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(a);
-        hs.setHorizontalScrollBarEnabled(false);
-        hs.addView(actions);
-        s.body.addView(hs, Page.full());
+        actions.addView(open, gap(ui));
+        s.body.addView(actions, Page.full());
         s.show();
     }
 
@@ -209,10 +208,7 @@ final class WordSheet {
         }
     }
 
-    private static LinearLayout.LayoutParams gap(Ui ui) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        p.rightMargin = ui.dp(8);
-        return p;
+    private static ViewGroup.LayoutParams gap(Ui ui) {
+        return new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 }
