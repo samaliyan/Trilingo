@@ -1,0 +1,119 @@
+# Format: lang<TAB>sentence<TAB>corrected sentence (empty if already correct)<TAB>kind ; lang = de|en ; kind = modal, verb-last, verb-second, perfect, participle, separable, agreement, case, other, tense, verb-form, article, word-order, right
+de	Ich kann leider nicht schwimme.	Ich kann leider nicht schwimmen.	modal
+de	Er muss morgen früh das Auto repariert.	Er muss morgen früh das Auto reparieren.	modal
+de	Du sollst mehr Gemüse isst.	Du sollst mehr Gemüse essen.	modal
+de	Darf ich hier rauche?	Darf ich hier rauchen?	modal
+de	Meine Schwester möchte Ärztin wird.	Meine Schwester möchte Ärztin werden.	modal
+de	Könnt ihr mir bitte die Tasche tragt?	Könnt ihr mir bitte die Tasche tragen?	modal
+de	Es ist schwer, eine Wohnung in Berlin zu findet.	Es ist schwer, eine Wohnung in Berlin zu finden.	modal
+de	Sie hat vergessen, die Rechnung zu bezahlt.	Sie hat vergessen, die Rechnung zu bezahlen.	modal
+de	Ich lerne Deutsch, weil ich will in Deutschland studieren.	Ich lerne Deutsch, weil ich in Deutschland studieren will.	verb-last
+de	Er sagt, dass er hat keine Zeit.	Er sagt, dass er keine Zeit hat.	verb-last
+de	Wenn es regnet morgen, bleiben wir zu Hause.	Wenn es morgen regnet, bleiben wir zu Hause.	verb-last
+de	Ich weiß nicht, ob der Laden hat heute geöffnet.	Ich weiß nicht, ob der Laden heute geöffnet hat.	verb-last
+de	Obwohl er ist müde, geht er ins Kino.	Obwohl er müde ist, geht er ins Kino.	verb-last
+de	Als ich war ein Kind, hatte ich Angst vor Katzen.	Als ich ein Kind war, hatte ich Angst vor Katzen.	verb-last
+de	Kannst du mir sagen, wo ist der Bahnhof?	Kannst du mir sagen, wo der Bahnhof ist?	verb-last
+de	Das ist der Nachbar, der hat einen großen Hund.	Das ist der Nachbar, der einen großen Hund hat.	verb-last
+de	Morgen ich gehe zum Arzt.	Morgen gehe ich zum Arzt.	verb-second
+de	Am Wochenende wir besuchen unsere Großeltern.	Am Wochenende besuchen wir unsere Großeltern.	verb-second
+de	Gestern meine Mutter hat einen Kuchen gebacken.	Gestern hat meine Mutter einen Kuchen gebacken.	verb-second
+de	Heute Abend du kannst mein Fahrrad benutzen.	Heute Abend kannst du mein Fahrrad benutzen.	verb-second
+de	Im Winter es schneit hier oft.	Im Winter schneit es hier oft.	verb-second
+de	Leider ich habe meinen Schlüssel verloren.	Leider habe ich meinen Schlüssel verloren.	verb-second
+de	Nach dem Unterricht die Kinder spielen im Park.	Nach dem Unterricht spielen die Kinder im Park.	verb-second
+de	Deshalb ich lerne jeden Tag Vokabeln.	Deshalb lerne ich jeden Tag Vokabeln.	verb-second
+de	Wo du wohnst?	Wo wohnst du?	verb-second
+de	Ich habe nach Hamburg gefahren.	Ich bin nach Hamburg gefahren.	perfect
+de	Wir sind den ganzen Tag gearbeitet.	Wir haben den ganzen Tag gearbeitet.	perfect
+de	Sie hat um sieben Uhr aufgestanden.	Sie ist um sieben Uhr aufgestanden.	perfect
+de	Ich habe einen Brief schreiben.	Ich habe einen Brief geschrieben.	perfect
+de	Hast du schon die Hausaufgaben machen?	Hast du schon die Hausaufgaben gemacht?	perfect
+de	Mein Bruder hat letztes Jahr nach Kanada geflogen.	Mein Bruder ist letztes Jahr nach Kanada geflogen.	perfect
+de	Mein Opa hat letzte Woche gestorben.	Mein Opa ist letzte Woche gestorben.	perfect
+de	Wir haben im Hotel übernachten.	Wir haben im Hotel übernachtet.	perfect
+de	Sie hat ein schönes Lied gesingt.	Sie hat ein schönes Lied gesungen.	participle
+de	Ich habe ihn gestern im Supermarkt getreffen.	Ich habe ihn gestern im Supermarkt getroffen.	participle
+de	Wir haben viel Kaffee getrinkt.	Wir haben viel Kaffee getrunken.	participle
+de	Er ist sehr spät nach Hause gekommt.	Er ist sehr spät nach Hause gekommen.	participle
+de	Hast du meine Brille gefindet?	Hast du meine Brille gefunden?	participle
+de	Der Zug ist pünktlich abgefahrt.	Der Zug ist pünktlich abgefahren.	participle
+de	Ich habe dir Blumen gebringt.	Ich habe dir Blumen gebracht.	participle
+de	Wir haben lange im Garten gesitzt.	Wir haben lange im Garten gesessen.	participle
+de	Ich anrufe dich morgen.	Ich rufe dich morgen an.	separable
+de	Der Film anfängt um acht Uhr.	Der Film fängt um acht Uhr an.	separable
+de	Wir einkaufen am Samstag.	Wir kaufen am Samstag ein.	separable
+de	Sie aufräumt jeden Tag ihr Zimmer.	Sie räumt jeden Tag ihr Zimmer auf.	separable
+de	Mein Vater fernsieht jeden Abend.	Mein Vater sieht jeden Abend fern.	separable
+de	Ich mitbringe einen Salat.	Ich bringe einen Salat mit.	separable
+de	Bitte ausschalten Sie das Handy.	Bitte schalten Sie das Handy aus.	separable
+de	Ich vorbereite mich auf die Prüfung.	Ich bereite mich auf die Prüfung vor.	separable
+de	Er schlafen immer bis zehn Uhr.	Er schläft immer bis zehn Uhr.	agreement
+de	Ich tanzt gern Salsa.	Ich tanze gern Salsa.	agreement
+de	Meine Eltern lebt im Iran.	Meine Eltern leben im Iran.	agreement
+de	Du redet zu viel.	Du redest zu viel.	agreement
+de	Der Lehrer erklären die Grammatik sehr gut.	Der Lehrer erklärt die Grammatik sehr gut.	agreement
+de	Was kochst ihr heute?	Was kocht ihr heute?	agreement
+de	Die Kinder ist schon im Bett.	Die Kinder sind schon im Bett.	agreement
+de	Sie sprecht drei Sprachen.	Sie spricht drei Sprachen.	agreement
+de	Ich fahre mit der Bus zur Arbeit.	Ich fahre mit dem Bus zur Arbeit.	case
+de	Ich helfe dich gern.	Ich helfe dir gern.	case
+de	Er gibt seine Freundin ein Geschenk.	Er gibt seiner Freundin ein Geschenk.	case
+de	Ich habe ein neuen Computer gekauft.	Ich habe einen neuen Computer gekauft.	case
+de	Wir wohnen in eine kleine Wohnung.	Wir wohnen in einer kleinen Wohnung.	case
+de	Sie zeigt die Gäste das Zimmer.	Sie zeigt den Gästen das Zimmer.	case
+de	Das Geschenk ist für meinem Vater.	Das Geschenk ist für meinen Vater.	case
+de	Ich habe einen kleiner Bruder.	Ich habe einen kleinen Bruder.	case
+de	Ich mag nicht Fisch.	Ich mag keinen Fisch.	other
+de	Ich bleibe heute nach Hause.	Ich bleibe heute zu Hause.	other
+de	Wir warten für den Zug.	Wir warten auf den Zug.	other
+de	Die Mädchen ist sehr nett.	Das Mädchen ist sehr nett.	other
+de	Er hat nicht das Buch gelesen.	Er hat das Buch nicht gelesen.	other
+de	Ich freue mich für das Wochenende.	Ich freue mich auf das Wochenende.	other
+de	Die Wetter ist heute schön.	Das Wetter ist heute schön.	other
+de	Sie reist nach die Schweiz.	Sie reist in die Schweiz.	other
+de	Die Tür ist geschlossen.		right
+de	Das Geschäft ist am Sonntag geöffnet.		right
+de	Das Fenster wird um acht Uhr geöffnet.		right
+de	Ich habe ihn nicht kommen sehen.		right
+de	Wir haben das nicht machen müssen.		right
+de	Ich bin einkaufen.		right
+de	Ich habe das Auto in die Garage gefahren.		right
+de	Ich lege das Buch auf den Tisch.		right
+de	Das Buch liegt auf dem Tisch.		right
+de	Ich kaufe meiner Mutter Blumen.		right
+de	Er sagt, dass er morgen nicht kommen kann.		right
+de	Meine Frau und ich wohnen seit drei Jahren in Köln.		right
+de	Wohnst du schon lange hier?		right
+de	Ruf mich bitte heute Abend an!		right
+de	Den Film habe ich schon zweimal gesehen.		right
+de	Sie kommen aus Spanien, oder?		right
+de	Sie spricht sehr gut Deutsch.		right
+de	Morgen fahren wir ans Meer.		right
+de	Ich weiß nicht, wann der Zug ankommt.		right
+de	Er ist zwei Stunden geschwommen.		right
+de	Ich habe keine Zeit, weil ich arbeiten muss.		right
+de	Heute Abend gehe ich mit meinen Freunden essen.		right
+de	Hat dir der Film gefallen?		right
+de	Sie hat ihrem Bruder beim Umzug geholfen.		right
+de	Die Leute, die hier wohnen, sind sehr freundlich.		right
+de	Gestern bin ich zu Hause geblieben.		right
+en	He go to school every day.	He goes to school every day.	agreement
+en	She don't like coffee.	She doesn't like coffee.	agreement
+en	My friends was at the party.	My friends were at the party.	agreement
+en	I have seen him yesterday.	I saw him yesterday.	tense
+en	I am living here since 2019.	I have been living here since 2019.	tense
+en	Can you to help me?	Can you help me?	verb-form
+en	I am agree with you.	I agree with you.	verb-form
+en	She has went home.	She has gone home.	verb-form
+en	He is a engineer.	He is an engineer.	article
+en	I play the football on Saturdays.	I play football on Saturdays.	article
+en	Where you are going?	Where are you going?	word-order
+en	I like very much chocolate.	I like chocolate very much.	word-order
+en	I am interested on art.	I am interested in art.	other
+en	The news is good today.		right
+en	Neither of them likes tea.		right
+en	I have lived here since 2019.		right
+en	Had I known, I would have called you.		right
+en	The police are investigating the case.		right
+en	She made him wait outside.		right
