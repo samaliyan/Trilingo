@@ -1052,6 +1052,9 @@ scroll_to "save" "^Save \d+ words?$"
 tap "save" "^Save \d+ words?$"
 sleep 1
 shot 03z18_text_words_folder 0.5
+# the list offers each folder with its number of words, and a new folder asked by name
+expect "a folder with its words" "^Class  ·  \d+ words?$"
+expect "new folder option" "^\+ New folder…$"
 tap "No folder"
 sleep 1.5
 expect "No new words at this level"

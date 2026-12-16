@@ -1485,18 +1485,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 Feel.pop(star);
                 return;
             }
-            String[] items = new String[folders.size() + 1];
-            items[0] = getString(R.string.no_folder);
-            for (int i = 0; i < folders.size(); i++) items[i + 1] = folders.get(i);
-            new AlertDialog.Builder(this, ui.dialogTheme())
-                    .setTitle(R.string.save_to)
-                    .setItems(items, (d, i) -> {
-                        nb.save(l.source, word, Notebook.summary(l), i == 0 ? "" : folders.get(i - 1), System.currentTimeMillis());
-                        Toast.makeText(this, R.string.word_saved, Toast.LENGTH_SHORT).show();
-                        update.run();
-                        Feel.pop(star);
-                    })
-                    .show();
+            FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> {
+                nb.save(l.source, word, Notebook.summary(l), f, System.currentTimeMillis());
+                Toast.makeText(this, f.isEmpty() ? getString(R.string.word_saved) : getString(R.string.saved_to, f),
+                        Toast.LENGTH_SHORT).show();
+                update.run();
+                Feel.pop(star);
+            });
         });
         return star;
     }

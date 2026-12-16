@@ -347,17 +347,10 @@ public final class NotebookActivity extends Activity {
                         });
                         return;
                     }
-                    List<String> fs = nb.folders();
-                    String[] names = new String[fs.size() + 1];
-                    names[0] = getString(R.string.no_folder);
-                    for (int k = 0; k < fs.size(); k++) names[k + 1] = fs.get(k);
-                    new AlertDialog.Builder(this, ui.dialogTheme())
-                            .setTitle(R.string.move_to_folder)
-                            .setItems(names, (d2, k) -> {
-                                nb.save(w.lang, w.word, w.back, k == 0 ? "" : fs.get(k - 1), w.added);
-                                render();
-                            })
-                            .show();
+                    FolderPicker.choose(this, ui, nb, getString(R.string.move_to_folder), "", f -> {
+                        nb.save(w.lang, w.word, w.back, f, w.added);
+                        render();
+                    });
                 })
                 .show();
     }
@@ -398,31 +391,7 @@ public final class NotebookActivity extends Activity {
     }
 
     private void ask(String title, String value, Answer answer) {
-        EditText e = new EditText(this);
-        e.setText(value);
-        // the app's colours, not the system theme's (dark text on the app's dark dialog could not be read)
-        e.setTextColor(ui.text);
-        e.setHintTextColor(ui.sub);
-        e.setSingleLine(true);
-        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        e.setSelection(value.length());
-        LinearLayout box = new LinearLayout(this);
-        box.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), 0);
-        box.addView(e, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        // the keyboard goes with the dialog (else it stays up over the list)
-        Runnable hide = () -> {
-            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-            if (im != null) im.hideSoftInputFromWindow(e.getWindowToken(), 0);
-        };
-        new AlertDialog.Builder(this, ui.dialogTheme())
-                .setTitle(title)
-                .setView(box)
-                .setOnDismissListener(d -> hide.run())
-                .setPositiveButton(android.R.string.ok, (d, w) -> {
-                    if (!Text.clean(e.getText().toString()).isEmpty()) answer.text(e.getText().toString());
-                })
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        FolderPicker.ask(this, ui, title, value, R.string.folder_name_hint, answer::text);
     }
 
     // ------------------------------------------------------------------ export for Anki

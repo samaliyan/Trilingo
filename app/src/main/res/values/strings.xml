@@ -258,6 +258,13 @@
     <string name="saved_words">Saved words</string>
     <string name="all_words">All  %1$d</string>
     <string name="new_folder">+ New folder</string>
+    <string name="new_folder_ask">+ New folder…</string>
+    <string name="new_folder_title">New folder</string>
+    <string name="folder_name_hint">Folder name</string>
+    <plurals name="words_n">
+        <item quantity="one">%1$d word</item>
+        <item quantity="other">%1$d words</item>
+    </plurals>
     <string name="folder_exists">A folder with this name already exists</string>
     <string name="rename">Rename</string>
     <string name="delete_folder">Delete folder</string>
@@ -427,7 +434,6 @@
         <item quantity="other">%d words saved</item>
     </plurals>
     <string name="text_folder_name">Text %1$s</string>
-    <string name="new_folder_named">New folder “%1$s”</string>
 
     <!-- Quick-translate bubble -->
     <string name="section_quick">Over other apps</string>

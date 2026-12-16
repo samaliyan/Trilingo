@@ -1,7 +1,6 @@
 package io.github.samaliyan.trilingo;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
@@ -336,17 +335,8 @@ public final class TextWordsActivity extends Activity {
     private void chooseFolder() {
         if (chosen.isEmpty()) return;
         Notebook nb = Store.notebook(this);
-        List<String> folders = nb.folders();
         String suggested = getString(R.string.text_folder_name, DateFormat.getDateInstance(DateFormat.MEDIUM).format(new Date()));
-        String[] items = new String[folders.size() + 2];
-        items[0] = getString(R.string.new_folder_named, suggested);
-        items[1] = getString(R.string.no_folder);
-        for (int i = 0; i < folders.size(); i++) items[i + 2] = folders.get(i);
-        new AlertDialog.Builder(this, ui.dialogTheme())
-                .setTitle(R.string.save_to)
-                .setItems(items, (d, i) -> save(i == 0 ? suggested : i == 1 ? "" : folders.get(i - 2)))
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        FolderPicker.choose(this, ui, nb, getString(R.string.save_to), suggested, this::save);
     }
 
     private void save(String folder) {

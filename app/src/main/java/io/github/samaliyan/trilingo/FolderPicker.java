@@ -1,0 +1,110 @@
+package io.github.samaliyan.trilingo;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Context;
+import android.text.InputType;
+import android.view.ViewGroup;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+
+import java.util.List;
+
+/**
+ * The one "Save to" / "Move to folder" list of the app: no folder, each folder with its number of words, and
+ * "+ New folder…" last, which asks for the new folder's name (so a folder is never made under a name nobody typed).
+ */
+final class FolderPicker {
+    private FolderPicker() {}
+
+    interface Chosen {
+        /** The folder chosen ("" for none). */
+        void folder(String name);
+    }
+
+    interface Answer {
+        void text(String s);
+    }
+
+    /**
+     * Shows the list titled {@code title}; {@code suggested} is the name offered for a new folder ("" for none).
+     */
+    static void choose(Activity a, Ui ui, Notebook nb, String title, String suggested, Chosen done) {
+        List<String> folders = nb.folders();
+        String[] items = new String[folders.size() + 2];
+        items[0] = a.getString(R.string.no_folder);
+        for (int i = 0; i < folders.size(); i++) {
+            int n = nb.count(folders.get(i));
+            items[i + 1] = folders.get(i) + "  ·  " + a.getResources().getQuantityString(R.plurals.words_n, n, n);
+        }
+        items[items.length - 1] = a.getString(R.string.new_folder_ask);
+        new AlertDialog.Builder(a, ui.dialogTheme())
+                .setTitle(title)
+                .setItems(items, (d, i) -> {
+                    if (i == 0) done.folder("");
+                    else if (i <= folders.size()) done.folder(folders.get(i - 1));
+                    else ask(a, ui, a.getString(R.string.new_folder_title), suggested, R.string.folder_name_hint,
+                            name -> done.folder(make(nb, name)));
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Makes the folder {@code name}, or finds the one already of that name (in any case); its name. */
+    static String make(Notebook nb, String name) {
+        String n = Text.clean(name);
+        for (String f : nb.folders()) if (f.equalsIgnoreCase(n)) return f;
+        nb.addFolder(n);
+        return n;
+    }
+
+    /** Asks for a line of text (a folder's name); {@code answer} gets it only when it is not empty. */
+    static void ask(Activity a, Ui ui, String title, String value, int hint, Answer answer) {
+        EditText e = new EditText(a);
+        e.setText(value);
+        if (hint != 0) e.setHint(hint);
+        // the app's colours, not the system theme's (dark text on the app's dark dialog could not be read)
+        e.setTextColor(ui.text);
+        e.setHintTextColor(ui.sub);
+        e.setSingleLine(true);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        e.setImeOptions(EditorInfo.IME_ACTION_DONE);
+        e.setSelectAllOnFocus(!value.isEmpty());
+        LinearLayout box = new LinearLayout(a);
+        box.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), 0);
+        box.addView(e, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        // the keyboard goes with the dialog (else it stays up over the list)
+        Runnable hide = () -> {
+            InputMethodManager im = (InputMethodManager) a.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (im != null) im.hideSoftInputFromWindow(e.getWindowToken(), 0);
+        };
+        AlertDialog d = new AlertDialog.Builder(a, ui.dialogTheme())
+                .setTitle(title)
+                .setView(box)
+                .setOnDismissListener(x -> hide.run())
+                .setPositiveButton(android.R.string.ok, (x, w) -> {
+                    if (!Text.clean(e.getText().toString()).isEmpty()) answer.text(e.getText().toString());
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        e.setOnEditorActionListener((v, id, ev) -> {
+            if (id != EditorInfo.IME_ACTION_DONE) return false;
+            d.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            return true;
+        });
+        // the keyboard comes up with the dialog: the name is typed at once
+        if (d.getWindow() != null) d.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        d.show();
+        e.requestFocus();
+        // OK only once there is a name
+        Runnable okState = () -> d.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(!Text.clean(e.getText().toString()).isEmpty());
+        okState.run();
+        e.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int st, int c, int af) {}
+            @Override public void onTextChanged(CharSequence s, int st, int b, int c) {}
+            @Override public void afterTextChanged(android.text.Editable s) { okState.run(); }
+        });
+    }
+}
