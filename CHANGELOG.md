@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.68 — 2026-12-17
+
+- **A drawing for a meaning with none of its own name**: when no drawing under the word itself is of the meaning shown, one found by a translation on the screen is taken, if its words in every other language on the screen agree. treffen as "meet" now shows two people meeting (not hitting, and not ملاقات کردن's other sense, a visit).
+
 ## 1.67 — 2026-12-17
 
 - **A drawing only of the meaning shown**: a drawing must be confirmed by a translation on the screen, not only by another meaning of the word. treffen as "meet" no longer shows a ball hitting a target (treffen as "hit"); with no drawing of that meaning, none is shown.

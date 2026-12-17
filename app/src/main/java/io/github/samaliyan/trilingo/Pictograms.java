@@ -42,6 +42,37 @@ final class Pictograms {
         }
     }
 
+    /** One drawing with its words in {@code lang}. */
+    static String drawingUrl(Lang lang, int id) {
+        return "https://api.arasaac.org/api/pictograms/" + lang.code + "/" + id;
+    }
+
+    /**
+     * Whether a drawing's words in one language (the answer of {@link #drawingUrl}) agree with the words shown
+     * in that language: one of them is a word shown (or "… again"), or it has no words there. False when the
+     * answer is not a drawing, or the drawing is of a topic to avoid.
+     */
+    static boolean agrees(String json, List<String> shown) {
+        Map<String, Object> p;
+        try {
+            p = Json.obj(Json.parse(json));
+        } catch (RuntimeException e) {
+            return false;
+        }
+        if (p == null || Json.num(p, "_id", -1) < 0) return false;
+        if (Boolean.TRUE.equals(p.get("sex")) || Boolean.TRUE.equals(p.get("violence"))) return false;
+        List<String> topics = new ArrayList<>(strings(Json.arr(p, "categories")));
+        topics.addAll(strings(Json.arr(p, "tags")));
+        for (String c : topics) if (AVOID.contains(norm(c))) return false;
+        List<Object> kws = Json.arr(p, "keywords");
+        if (kws == null || kws.isEmpty()) return true;
+        for (Object k : kws) {
+            String w = norm(Json.str(Json.obj(k), "keyword"));
+            for (String t : shown) if (same(w, t) || same(w, t + " again")) return true;
+        }
+        return false;
+    }
+
     static String imageUrl(int id) {
         return "https://static.arasaac.org/pictograms/" + id + "/" + id + "_500.png";
     }
@@ -90,7 +121,9 @@ final class Pictograms {
         if (kws == null) return -1;
         for (Object k : kws) {
             Map<String, Object> kw = Json.obj(k);
-            if (same(norm(Json.str(kw, "keyword")), t) && (int) Json.num(kw, "type", -1) == kind) return id;
+            String w = norm(Json.str(kw, "keyword"));
+            // "meet again" is a drawing of meeting: the same act, once more
+            if ((same(w, t) || same(w, t + " again")) && (int) Json.num(kw, "type", -1) == kind) return id;
         }
         return -1;
     }

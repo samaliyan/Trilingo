@@ -1024,6 +1024,32 @@ public class FeatureTest {
         Meaning dm = new Meaning(Lang.DE, "treffen");
         ok(!MeaningSource.pictogram(dm, new Lookup("treffen", Lang.DE, meet, "t", 1), Pictograms.VERB, drawings),
                 "treffen as meet: not the drawing of hitting");
+        // …but a drawing a translation shown finds, whose words in the other language shown agree: "meet again"
+        // (two people meeting) in English, no Persian words; not ملاقات کردن's drawing of a visit ("visit")
+        String visit = "[{\"_id\":4772,\"keywords\":[{\"keyword\":\"ملاقات کردن\",\"type\":3},"
+                + "{\"keyword\":\"دیدن\",\"type\":3}],\"categories\":[\"verb\"]}]";
+        String again = "[{\"_id\":39520,\"keywords\":[{\"keyword\":\"meet again\",\"type\":3}],\"categories\":[\"verb\"]}]";
+        MeaningSource.Fetch meeting = url -> {
+            if (url.contains("/search/treffen") || url.contains("/search/hit") || url.contains("%D8%B2%D8%AF%D9%86")) return hitDrawing;
+            if (url.contains("/search/meet")) return again;
+            if (url.contains("/search/%D9%85%D9%84%D8%A7%D9%82%D8%A7%D8%AA") || url.contains("/search/%D8%AF%DB%8C%D8%AF%D9%86")) return visit;
+            if (url.endsWith("/en/4772")) return "{\"_id\":4772,\"keywords\":[{\"keyword\":\"visit\",\"type\":3}]}";
+            if (url.endsWith("/fa/4772")) return "{\"_id\":4772,\"keywords\":[{\"keyword\":\"ملاقات کردن\",\"type\":3}]}";
+            if (url.endsWith("/en/39520")) return "{\"_id\":39520,\"keywords\":[{\"keyword\":\"meet again\",\"type\":3}]}";
+            if (url.endsWith("/fa/39520")) return "{\"_id\":39520,\"keywords\":[]}";
+            return "[]";
+        };
+        dm = new Meaning(Lang.DE, "treffen");
+        ok(MeaningSource.pictogram(dm, new Lookup("treffen", Lang.DE, meet, "t", 1), Pictograms.VERB, meeting),
+                "treffen as meet: a drawing of meeting");
+        eq(Pictograms.imageUrl(39520), dm.image, "two people meeting, not a visit, not hitting");
+        List<Lookup.Result> visitOnly = new ArrayList<>();
+        visitOnly.add(res(Lang.EN, "meet", "verb", "meet"));
+        visitOnly.add(res(Lang.FA, "ملاقات کردن", "verb", "ملاقات کردن"));
+        MeaningSource.Fetch noAgain = url -> url.contains("/search/meet") ? "[]" : meeting.get(url);
+        dm = new Meaning(Lang.DE, "treffen");
+        ok(!MeaningSource.pictogram(dm, new Lookup("treffen", Lang.DE, visitOnly, "t", 1), Pictograms.VERB, noAgain),
+                "only a drawing of a visit: none");
         List<Lookup.Result> hit = new ArrayList<>();
         hit.add(res(Lang.EN, "hit", "verb", "hit", "meet"));
         hit.add(res(Lang.FA, "زدن", "verb", "زدن", "ملاقات کردن"));

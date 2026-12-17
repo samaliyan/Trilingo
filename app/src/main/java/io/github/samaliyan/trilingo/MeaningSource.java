@@ -870,9 +870,14 @@ final class MeaningSource {
         // meaning (2), another meaning the service lists (1). A drawing needs 2: one weak meaning ("tighten"
         // for anziehen, "take off" of a plane) is not enough.
         List<Pictograms.Check> checks = new ArrayList<>();
+        Map<Lang, List<String>> onScreen = new java.util.EnumMap<>(Lang.class);   // the translations shown
         for (Lookup.Result x : l.results) {
             if (x.lang == l.source) continue;
-            for (String t : Pictograms.terms("", Pictograms.strip(x.text))) checks.add(new Pictograms.Check(x.lang, t, 3));
+            for (String t : Pictograms.terms("", Pictograms.strip(x.text))) {
+                checks.add(new Pictograms.Check(x.lang, t, 3));
+                if (!onScreen.containsKey(x.lang)) onScreen.put(x.lang, new ArrayList<>());
+                onScreen.get(x.lang).add(t);
+            }
             if (!x.senses.isEmpty()) {
                 int n = 0;
                 for (String w : x.senses.get(0).terms) {
@@ -935,10 +940,10 @@ final class MeaningSource {
             // not shown with a ball hitting a target, which the dictionary's other meaning, "hit", confirms).
             // An English meaning chosen ("put on" as wear) is looked for by its own word, which is of it already
             if (anyShown && sense.trim().isEmpty()) allowed.retainAll(shown);
-            if (allowed.isEmpty()) return false;
             String hint = Pictograms.hint(sense);
             String own = l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query);
             List<String> terms = l.source == Lang.EN ? Pictograms.terms(sense, own) : Pictograms.terms("", own);
+            if (allowed.isEmpty()) terms = new ArrayList<>();
             for (String t : terms) {
                 String body;
                 try {
@@ -955,8 +960,43 @@ final class MeaningSource {
                     return true;
                 }
             }
+            // none under the word's own name (treffen as "meet": its own drawings are of hitting, of scoring,
+            // of running into someone): a drawing found by a translation shown, if its words in every other
+            // language shown agree too — ملاقات کردن also names drawings of a visit, which in English is "visit",
+            // not "meet"; "meet again" is two people meeting
+            return byTranslation(m, shown, score, onScreen, net);
         } catch (RuntimeException e) {
             return false;
+        }
+    }
+
+    /** The best drawing of {@code shown} whose words agree with the translations on screen in each language. */
+    private static boolean byTranslation(Meaning m, java.util.Set<Integer> shown, Map<Integer, Integer> score,
+                                         Map<Lang, List<String>> onScreen, Fetch net) {
+        if (shown.isEmpty() || onScreen.size() < 2) return false;
+        List<Integer> ids = new ArrayList<>(shown);
+        java.util.Collections.sort(ids, (a, b) -> {
+            int c = Integer.compare(score.get(b), score.get(a));     // the most confirmed first
+            return c != 0 ? c : Integer.compare(a, b);
+        });
+        for (int i = 0; i < ids.size() && i < 4; i++) {
+            int id = ids.get(i);
+            boolean ok = true;
+            for (Map.Entry<Lang, List<String>> e : onScreen.entrySet()) {
+                try {
+                    if (!Pictograms.agrees(net.get(Pictograms.drawingUrl(e.getKey(), id)), e.getValue())) ok = false;
+                } catch (IOException x) {
+                    if (temporary(x)) m.incomplete = true;
+                    ok = false;
+                }
+                if (!ok) break;
+            }
+            if (ok) {
+                m.image = Pictograms.imageUrl(id);
+                m.imageCaption = "";
+                m.imageSource = Pictograms.SOURCE;
+                return true;
+            }
         }
         return false;
     }
