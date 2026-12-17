@@ -1010,6 +1010,28 @@ public class FeatureTest {
         eq(null, m.pictureOfMeaning(MeaningSource.senseWords(plain)), "so not the bench's picture");
         ok(!m.namesMeaning(new HashSet<>(java.util.Arrays.asList("seat"))), "a translation of no meaning: the page's picture stays");
 
+        // a drawing only of the meaning shown: treffen as "meet" is not drawn as a ball hitting a target, which
+        // the service's other meaning (hit · زدن) confirms
+        String hitDrawing = "[{\"_id\":24084,\"keywords\":[{\"keyword\":\"treffen\",\"type\":3},{\"keyword\":\"hit\",\"type\":3},"
+                + "{\"keyword\":\"زدن\",\"type\":3}],\"categories\":[\"verb\"]}]";
+        String meetDrawing = "[{\"_id\":27126,\"keywords\":[{\"keyword\":\"ملاقات کردن\",\"type\":3}],\"categories\":[\"verb\"]}]";
+        MeaningSource.Fetch drawings = url -> url.contains("/search/treffen") || url.contains("/search/hit")
+                || url.contains("%D8%B2%D8%AF%D9%86") ? hitDrawing
+                : url.contains("%D9%85%D9%84%D8%A7%D9%82%D8%A7%D8%AA") ? meetDrawing : "[]";
+        List<Lookup.Result> meet = new ArrayList<>();
+        meet.add(res(Lang.EN, "meet", "verb", "meet", "hit"));
+        meet.add(res(Lang.FA, "ملاقات کردن", "verb", "ملاقات کردن", "زدن"));
+        Meaning dm = new Meaning(Lang.DE, "treffen");
+        ok(!MeaningSource.pictogram(dm, new Lookup("treffen", Lang.DE, meet, "t", 1), Pictograms.VERB, drawings),
+                "treffen as meet: not the drawing of hitting");
+        List<Lookup.Result> hit = new ArrayList<>();
+        hit.add(res(Lang.EN, "hit", "verb", "hit", "meet"));
+        hit.add(res(Lang.FA, "زدن", "verb", "زدن", "ملاقات کردن"));
+        dm = new Meaning(Lang.DE, "treffen");
+        ok(MeaningSource.pictogram(dm, new Lookup("treffen", Lang.DE, hit, "t", 1), Pictograms.VERB, drawings),
+                "treffen as hit: the drawing of hitting");
+        eq(Pictograms.imageUrl(24084), dm.image, "that drawing");
+
         // a Persian word: its explanation that names another word of the meaning first
         Set<String> same = new HashSet<>(java.util.Arrays.asList("درنده"));
         ok(MeaningSource.mentions("جانوری درنده از خانواده گربه‌سانان", same), "a word of its own");

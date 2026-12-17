@@ -1077,6 +1077,28 @@ sleep 3
 scroll_top
 wait_for "lock in English" "(?i)^(the )?lock$" 25
 shot 03z15h_schloss_lock 1
+# 1.67: when the meaning comes first, the meanings (written in Persian, the translation) wait behind
+# "Show translation" with it; a meaning chosen then keeps the translation shown
+scroll_to "Meaning tab" "^Meaning$"
+tap "Meaning tab" "^Meaning$"
+sleep 2
+scroll_top
+expect_not "meanings hidden" "^Which meaning\?$"
+expect_not "the lock hidden" "^قفل$"
+scroll_to "Show translation"
+tap "Show translation"
+sleep 1
+scroll_to "meanings shown" "^Which meaning\?$"
+expect "the castle" "^قلعه$"
+tap "the castle" "^قلعه$"
+sleep 4
+scroll_top
+scroll_to "castle in English, still shown" "(?i)^(the )?castle$"
+expect_not "no second tap" "^Show translation$"
+shot 03z15i_schloss_meaning_first 1
+scroll_to "Translation tab" "^Translation$"
+tap "Translation tab" "^Translation$"
+sleep 0.6
 
 # 3z16. Words from a text (shared text → the new words at your level → save them)
 adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Die Verwaltung hat die Genehmigung verweigert, obwohl die Anwohner sich beschwert hatten.' -n $PKG/.TextWordsActivity" > /dev/null

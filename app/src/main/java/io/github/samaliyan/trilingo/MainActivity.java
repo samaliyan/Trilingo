@@ -999,10 +999,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         View nounRow = typedNounRow(l);
         if (nounRow != null) content.addView(nounRow);
         View senseRow = senseRow(l);
-        boolean meaningFirst = MeaningView.shows(l) && store.meaningFirst();
-        // the meanings to choose from: above the picture when the meaning comes first, else under the first
-        // translation, so that the answer stays at the top on a small screen with the keyboard up
-        if (senseRow != null && meaningFirst) content.addView(senseRow);
+        // the meanings to choose from: under the first translation, so that the answer stays at the top on a
+        // small screen with the keyboard up. When the meaning comes first they are written in the translation's
+        // language (قفل · قلعه), so they wait with it behind "Show translation"
         if (corrected) content.addView(correctedRow(l.query));
         else if (suggestion != null) content.addView(suggestionRow(suggestion));
         if (suggestionCard) {
@@ -1033,11 +1032,20 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             first.addView(picture);
             first.addView(meaningBox);
             LinearLayout hidden = column();
-            hidden.setVisibility(View.GONE);
-            for (Lookup.Result r : l.shownIn(store.shownTranslations())) hidden.addView(card(l, r));
+            // shown already for this word (a meaning chosen after it was shown: it stays shown)
+            String word = l.source + ":" + Text.clean(l.query).toLowerCase(Locale.ROOT);
+            boolean open = word.equals(revealedWord);
+            hidden.setVisibility(open ? View.VISIBLE : View.GONE);
+            for (Lookup.Result r : l.shownIn(store.shownTranslations())) {
+                hidden.addView(card(l, r));
+                if (senseRow != null && senseRow.getParent() == null) hidden.addView(senseRow);
+            }
+            if (senseRow != null && senseRow.getParent() == null) hidden.addView(senseRow);
             View fam = familyCard(l);
             TextView reveal = ui.pill(getString(R.string.show_translation), true);
+            if (open) reveal.setVisibility(View.GONE);
             reveal.setOnClickListener(v -> {
+                revealedWord = word;
                 reveal.setVisibility(View.GONE);
                 hidden.setVisibility(View.VISIBLE);
                 Feel.appear(hidden);
@@ -1078,6 +1086,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     private String animatedKey = "";
+    /** The word whose translation was shown with "Show translation" (when the meaning comes first). */
+    private String revealedWord = "";
 
     // ------------------------------------------------------------------ voice search
 

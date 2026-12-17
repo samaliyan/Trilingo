@@ -910,6 +910,8 @@ final class MeaningSource {
         if (checks.isEmpty()) return false;
         try {
             Map<Integer, Integer> score = new java.util.HashMap<>();
+            java.util.Set<Integer> shown = new java.util.HashSet<>();   // drawings of a translation shown
+            boolean anyShown = false;
             for (Pictograms.Check c : checks) {
                 // one search that fails (slow answer, server error) costs only its own word, not the drawing
                 String body;
@@ -919,13 +921,18 @@ final class MeaningSource {
                     if (temporary(e)) m.incomplete = true;
                     continue;
                 }
+                if (c.weight >= 3) anyShown = true;
                 for (int id : Pictograms.ids(body, c.word, kind)) {
                     Integer s0 = score.get(id);
                     score.put(id, (s0 == null ? 0 : s0) + c.weight);
+                    if (c.weight >= 3) shown.add(id);
                 }
             }
             // confirmed at all; how strongly is weighed when the drawing is chosen (see Pictograms.best)
             java.util.Set<Integer> allowed = new java.util.HashSet<>(score.keySet());
+            // only a drawing of the meaning shown (treffen as "meet" is not shown
+            // with a ball hitting a target, which the dictionary's first meaning, "hit", would confirm)
+            if (anyShown) allowed.retainAll(shown);
             if (allowed.isEmpty()) return false;
             String sense = l.source == Lang.EN ? l.sense : "";
             String hint = Pictograms.hint(sense);

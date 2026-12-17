@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.67 — 2026-12-17
+
+- **A drawing only of the meaning shown**: a drawing must be confirmed by a translation on the screen, not only by another meaning of the word. treffen as "meet" no longer shows a ball hitting a target (treffen as "hit"); with no drawing of that meaning, none is shown.
+- **"Which meaning?" no longer gives away the hidden translation**: when the meaning comes first, the meanings (written in Persian, like the translation) wait behind "Show translation" with it. A meaning chosen then keeps the translation shown.
+
 ## 1.66 — 2026-12-17
 
 - **"Which meaning?" shows the meaning only again**: the word in the other language beside each meaning (1.65) is taken off. Under the English translation it only said the translation again, and with the meaning shown first it gave away the translation kept hidden.
