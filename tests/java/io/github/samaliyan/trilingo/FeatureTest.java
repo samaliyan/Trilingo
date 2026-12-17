@@ -1031,6 +1031,19 @@ public class FeatureTest {
         ok(MeaningSource.pictogram(dm, new Lookup("treffen", Lang.DE, hit, "t", 1), Pictograms.VERB, drawings),
                 "treffen as hit: the drawing of hitting");
         eq(Pictograms.imageUrl(24084), dm.image, "that drawing");
+        // an English meaning chosen ("put on" as wear) is looked for by its own word: its drawing stays even when
+        // the German shown (tragen) has none of its own
+        String dress = "[{\"_id\":6627,\"keywords\":[{\"keyword\":\"wear\",\"type\":3},{\"keyword\":\"anziehen\",\"type\":3},"
+                + "{\"keyword\":\"لباس پوشیدن\",\"type\":3}],\"categories\":[\"usual verbs\"]}]";
+        MeaningSource.Fetch clothes = url -> url.contains("/search/wear") || url.contains("/search/anziehen")
+                || url.contains("%D9%84%D8%A8%D8%A7%D8%B3") ? dress : "[]";
+        List<Lookup.Result> wear = new ArrayList<>();
+        wear.add(res(Lang.DE, "tragen", "verb", "tragen", "anziehen"));
+        wear.add(res(Lang.FA, "پوشیدن", "verb", "پوشیدن", "لباس پوشیدن"));
+        dm = new Meaning(Lang.EN, "put on");
+        ok(MeaningSource.pictogram(dm, new Lookup("put on", Lang.EN, wear, "t", 1, "", "", "wear"), Pictograms.VERB, clothes),
+                "put on as wear: the drawing of dressing");
+        eq(Pictograms.imageUrl(6627), dm.image, "that drawing");
 
         // a Persian word: its explanation that names another word of the meaning first
         Set<String> same = new HashSet<>(java.util.Arrays.asList("درنده"));

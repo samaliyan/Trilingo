@@ -1089,7 +1089,7 @@ scroll_to "Show translation"
 tap "Show translation"
 sleep 1
 scroll_to "meanings shown" "^Which meaning\?$"
-expect "the castle" "^قلعه$"
+scroll_to "the castle" "^قلعه$"
 tap "the castle" "^قلعه$"
 sleep 4
 scroll_top

@@ -930,11 +930,12 @@ final class MeaningSource {
             }
             // confirmed at all; how strongly is weighed when the drawing is chosen (see Pictograms.best)
             java.util.Set<Integer> allowed = new java.util.HashSet<>(score.keySet());
-            // only a drawing of the meaning shown (treffen as "meet" is not shown
-            // with a ball hitting a target, which the dictionary's first meaning, "hit", would confirm)
-            if (anyShown) allowed.retainAll(shown);
-            if (allowed.isEmpty()) return false;
             String sense = l.source == Lang.EN ? l.sense : "";
+            // only a drawing of the meaning shown: one a translation on screen confirms (treffen as "meet" is
+            // not shown with a ball hitting a target, which the dictionary's other meaning, "hit", confirms).
+            // An English meaning chosen ("put on" as wear) is looked for by its own word, which is of it already
+            if (anyShown && sense.trim().isEmpty()) allowed.retainAll(shown);
+            if (allowed.isEmpty()) return false;
             String hint = Pictograms.hint(sense);
             String own = l.baseForm != null && !l.baseForm.isEmpty() ? l.baseForm : Text.clean(l.query);
             List<String> terms = l.source == Lang.EN ? Pictograms.terms(sense, own) : Pictograms.terms("", own);
