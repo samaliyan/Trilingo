@@ -1096,6 +1096,7 @@ scroll_top
 scroll_to "castle in English, still shown" "(?i)^(the )?castle$"
 expect_not "no second tap" "^Show translation$"
 shot 03z15i_schloss_meaning_first 1
+scroll_top
 scroll_to "Translation tab" "^Translation$"
 tap "Translation tab" "^Translation$"
 sleep 0.6
