@@ -922,8 +922,6 @@ public class FeatureTest {
         eq(java.util.Arrays.asList("بانک", "نیمکت"), labels(o), "Bank: two meanings of one kind");
         eq("bench", o.get(1).known.get(Lang.EN), "the bench's English from the dictionaries");
         eq("bench", o.get(1).english, "the meaning in English");
-        eq("\u2068نیمکت\u2069 · \u2068bench\u2069", Senses.chip(o.get(1)), "the chip: the meaning and its English");
-        eq("bank", o.get(0).hint, "the bank's English beside it");
         eq(0, Senses.of(bank, null, nouns).size(), "without the dictionaries: one per kind, as before");
 
         // Schloss: castle, lock, palace
@@ -949,7 +947,6 @@ public class FeatureTest {
         o = Senses.of(spring, null, nouns, en.find("spring").targets, lex);
         ok(labels(o).contains("بهار") && labels(o).contains("چشمه"), "spring: season and well " + labels(o));
         eq("بهار", o.get(0).label, "the translation shown first");
-        for (Senses.Option x : o) if (x.label.equals("چشمه")) eq("Quelle", x.hint, "an English word's meaning with its German");
 
         // a word the dictionaries pair with nothing is not a meaning of its own; the first must be paired
         Senses.Lex fake = (from, w, to) -> "b".equals(w) ? java.util.Arrays.asList("ب") : "c".equals(w)
@@ -1004,6 +1001,14 @@ public class FeatureTest {
         m.pictures.add(new Meaning.Picture("Bench.jpg", "", new HashSet<>(java.util.Arrays.asList(1))));
         eq(null, m.pictureOfMeaning(MeaningSource.senseWords(money)), "the bench is not the bank's picture");
         eq("Bench.jpg", m.pictureOfMeaning(new HashSet<>(java.util.Arrays.asList("bench"))).file, "the bench's picture");
+        // no meaning chosen: the translation shown names one of the page's meanings, so the bench is not taken
+        rs = new ArrayList<>();
+        rs.add(res(Lang.EN, "bank", "noun", "bank"));
+        rs.add(res(Lang.FA, "بانک", "noun", "بانک"));
+        Lookup plain = new Lookup("Bank", Lang.DE, rs, "t", 1);
+        ok(m.namesMeaning(MeaningSource.senseWords(plain)), "the bank shown is one of the page's meanings");
+        eq(null, m.pictureOfMeaning(MeaningSource.senseWords(plain)), "so not the bench's picture");
+        ok(!m.namesMeaning(new HashSet<>(java.util.Arrays.asList("seat"))), "a translation of no meaning: the page's picture stays");
 
         // a Persian word: its explanation that names another word of the meaning first
         Set<String> same = new HashSet<>(java.util.Arrays.asList("درنده"));

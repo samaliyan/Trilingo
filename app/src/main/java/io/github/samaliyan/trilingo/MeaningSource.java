@@ -206,10 +206,11 @@ final class MeaningSource {
         // the picture of the word explained: an inflected form explained as the form of gleich is drawn as
         // gleich (not looked for as the verb gleichen the service may have named)
         l = withLemma(l, text, r);
-        if (!l.sense.isEmpty()) {
-            // a chosen meaning (Bank as نیمکت, put on as wear): the page's own picture only when it is said to be
-            // of that meaning (Bank [1]: Sitzbank); else the picture is looked for with the meaning's words, never
-            // the picture of another meaning
+        if (!l.sense.isEmpty() || !text.pictures.isEmpty() && text.namesMeaning(senseWords(l))) {
+            // a chosen meaning (Bank as نیمکت, put on as wear), or none chosen but the translation shown names one
+            // of the page's meanings (Bank as "bank": not the page's picture of a bench): the page's own picture
+            // only when it is said to be of that meaning (Bank [1]: Sitzbank); else the picture is looked for with
+            // the meaning's words, never the picture of another meaning
             Meaning.Picture own = text.pictures.isEmpty() ? null : text.pictureOfMeaning(senseWords(l));
             p.image = own == null ? "" : own.file;
             p.imageCaption = own == null ? "" : own.caption;

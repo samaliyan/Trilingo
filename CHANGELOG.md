@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.66 — 2026-12-17
+
+- **"Which meaning?" shows the meaning only again**: the word in the other language beside each meaning (1.65) is taken off. Under the English translation it only said the translation again, and with the meaning shown first it gave away the translation kept hidden.
+- **The picture of the meaning shown**: with no meaning chosen, a dictionary page's own picture is shown only when it is of the meaning translated; Bank translated as "bank" no longer shows the page's picture of a bench, and Schloss as "castle" not its picture of a lock. Choosing another meaning then shows that meaning's picture.
+
 ## 1.65 — 2026-12-16
 
 - **Each meaning with its word**: under "Which meaning?" each meaning shows its word in the other language beside it: for German Bank „بانک · bank“ and „نیمکت · bench“, for Schloss „قفل · lock“; for English spring „چشمه · Quelle“. The choice is plainer, and the word is learnt with it. Screen readers say both.

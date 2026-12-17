@@ -2033,14 +2033,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             // meanings are not chosen until tapped: "put on" first shows قرار دادن, which is none of them)
             boolean on = !l.sense.isEmpty() && o.label.equalsIgnoreCase(l.sense) || isChosen(l, o);
             TextView c = ui.line(15, on ? ui.onAccent : ui.text, Ui.MEDIUM);
-            c.setText(Senses.chip(o));
-            c.setTextDirection(View.TEXT_DIRECTION_LTR);
+            c.setText(o.label);
             c.setGravity(Gravity.CENTER);
             c.setMinHeight(ui.dp(44));
             c.setPadding(ui.dp(16), 0, ui.dp(16), 0);
             c.setBackground(on ? ui.ripple(ui.round(ui.accent, 22), 22) : ui.ripple(ui.outline(ui.bg, ui.line, 22), 22));
-            c.setContentDescription(getString(on ? R.string.meaning_chosen_desc : R.string.meaning_choose_desc,
-                    Senses.chip(o).replaceAll("[\u2068\u2069]", "")));
+            c.setContentDescription(getString(on ? R.string.meaning_chosen_desc : R.string.meaning_choose_desc, o.label));
             c.setSelected(on);
             if (!on) c.setOnClickListener(v -> chooseSense(l, o, c));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);

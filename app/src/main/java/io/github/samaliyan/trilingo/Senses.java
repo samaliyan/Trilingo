@@ -32,11 +32,6 @@ final class Senses {
         final java.util.Map<Lang, String> known = new java.util.EnumMap<>(Lang.class);
         /** The meaning in English other than the word itself (watch as ساعت: clock), or "". */
         String english = "";
-        /**
-         * The meaning's word in the third language, shown beside the label (Bank: نیمکت · bench), so the choice
-         * is plain and the word is learnt with it; "" when not known.
-         */
-        String hint = "";
 
         Option(String label, Lang lang) {
             this(label, lang, false);
@@ -136,11 +131,7 @@ final class Senses {
                     if (confirmOnly && groups == null) continue;
                     // the first word of the kind (as before: the translation's own order)
                     String first = r == null ? "" : firstTerm(r.senses, k);
-                    Option o = new Option(first.isEmpty() ? cs.get(0) : first, own, false, k);
-                    // the third language's first word of the kind: the translation's, else the dictionary's
-                    String h = rt == null ? "" : firstTerm(rt.senses, k);
-                    o.hint = h.isEmpty() && !ts.isEmpty() ? ts.get(0) : h;
-                    add(out, o);
+                    add(out, new Option(first.isEmpty() ? cs.get(0) : first, own, false, k));
                     continue;
                 }
                 int n = 0;
@@ -151,7 +142,6 @@ final class Senses {
                     Option o = new Option(label, own, false, k);
                     String t = g.third.get(0);
                     o.known.put(third, t);
-                    o.hint = t;
                     o.english = english(l, own, third, o.label, t, lex);
                     add(out, o);
                 }
@@ -188,16 +178,6 @@ final class Senses {
             }
         }
         return out;
-    }
-
-    /**
-     * What a chip shows: the meaning, then its word in the third language (نیمکت · bench). Each part is kept
-     * apart from the other's writing direction, so a Persian label and a Latin word stay in this order.
-     */
-    static String chip(Option o) {
-        String h = o.hint == null ? "" : Text.clean(o.hint);
-        if (h.isEmpty() || h.equalsIgnoreCase(o.label) || h.length() > 30) return o.label;
-        return "\u2068" + o.label + "\u2069 \u00b7 \u2068" + h + "\u2069";
     }
 
     private static String firstTerm(List<Lookup.Sense> senses, String k) {

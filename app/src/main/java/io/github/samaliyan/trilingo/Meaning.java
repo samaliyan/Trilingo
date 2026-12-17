@@ -799,6 +799,16 @@ final class Meaning {
      * picture said to be of meaning 1, Sitzbank); null when no meaning is translated so or none of the pictures
      * is of it. A picture that does not say its meaning counts only for the first meaning.
      */
+    /**
+     * The page tells its meanings apart by their English (more than one) and one of them is named by
+     * {@code english}: a picture can then be told to be of that meaning or of another.
+     */
+    boolean namesMeaning(Set<String> english) {
+        if (englishBySense.size() < 2) return false;
+        for (Set<String> es : englishBySense.values()) if (!java.util.Collections.disjoint(es, english)) return true;
+        return false;
+    }
+
     Picture pictureOfMeaning(Set<String> english) {
         for (Map.Entry<Integer, Set<String>> x : englishBySense.entrySet()) {
             if (java.util.Collections.disjoint(x.getValue(), english)) continue;
