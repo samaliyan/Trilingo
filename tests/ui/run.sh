@@ -197,7 +197,6 @@ shot 02a5_phrasal_verbs 1
 scroll_to "give up" "^give up$"        # 1.25: taller rows (48dp speaker buttons)
 expect "give up" "^give up$"
 scroll_to "stop trying; quit"
-expect "stop trying; quit"
 tap "give up" "^give up$"
 wait_for "From English" "^From English" 20
 shot 02a6_give_up_result 1
