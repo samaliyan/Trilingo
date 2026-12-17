@@ -613,6 +613,44 @@ final class Meaning {
         return out;
     }
 
+    private static final Pattern INLINE_FILE = Pattern.compile("(?m)^\\[\\[\\s*(?:Datei|File|Bild|Image)\\s*:");
+    private static final Pattern SENSE_MARK = Pattern.compile("^\\[([0-9][0-9,\\s\u2013\\-]*)\\]\\s*");
+
+    /**
+     * The pictures placed in a page's text, each with the meanings its caption names first ("[1] …"); a picture
+     * that names none, a video, a symbol or a diagram is left out. At most twelve.
+     */
+    static List<Picture> inlinePictures(String sec, String word) {
+        List<Picture> out = new ArrayList<>();
+        Matcher f = INLINE_FILE.matcher(sec);
+        while (f.find() && out.size() < 12) {
+            int depth = 0, end = -1;
+            for (int i = f.start(); i + 1 < sec.length(); i++) {
+                char c = sec.charAt(i);
+                if (c == '[' && sec.charAt(i + 1) == '[') { depth++; i++; }
+                else if (c == ']' && sec.charAt(i + 1) == ']') {
+                    depth--;
+                    i++;
+                    if (depth == 0) { end = i - 1; break; }
+                }
+                else if (c == '\n') break;
+            }
+            if (end < 0) continue;
+            List<String> parts = topLevel(sec.substring(f.end(), end));
+            String file = parts.get(0).trim();
+            if (!file.matches("(?i).+\\.(jpe?g|png|svg|gif|webp|tiff?)")) continue;
+            String raw = parts.size() >= 2 ? parts.get(parts.size() - 1).trim() : "";
+            Matcher n = SENSE_MARK.matcher(raw);
+            if (!n.find()) continue;
+            Set<Integer> of = senseNumbers(n.group(1).replaceAll("\\s", ""));
+            if (of.isEmpty()) continue;
+            String cap = raw.substring(n.end());
+            if ((symbolic(file) || symbolic(cap) || diagram(file)) && !wantsDrawing(file, word)) continue;
+            out.add(new Picture(file, plain(cap), of));
+        }
+        return out;
+    }
+
     /** Words linked in a block ("[[laufen]], [[rennen]]"), without duplicates. */
     private static List<String> linked(List<String> lines, int max) {
         Set<String> out = new LinkedHashSet<>();
@@ -696,6 +734,9 @@ final class Meaning {
                     Set<Integer> of = parts.size() >= 4 ? senseNumbers(parts.get(2)) : new java.util.HashSet<>();
                     m.pictures.add(new Picture(file, plain(raw), of));
                 }
+                // a verb's page shows its meanings with pictures in the text, each saying its meaning
+                // ([[File:…|miniatur|[1] Kinder ziehen an einem Seil]]): only those that say it
+                if (m.pictures.isEmpty()) m.pictures.addAll(inlinePictures(sec, word));
                 if (!m.pictures.isEmpty()) m.englishBySense.putAll(bySense);
                 // only a picture whose caption or file name names the word (or its English): a painting's title
                 // (Seite: "Meisje met de parel"), a telephone's model (Gerät: "Ericsson Taxen") or a wrench's

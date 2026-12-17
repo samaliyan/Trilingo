@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.69 — 2026-12-17
+
+- **Pictures for ziehen and kennenlernen**:
+  - A verb's dictionary page with its pictures in the text, each saying which meaning it shows, now gives them too. ziehen as "pull" shows children pulling a rope in a tug of war.
+  - "get to know" is drawn as knowing a person. For a word of one meaning, the dictionary's own words for it also confirm a drawing (kennenlernen: شناختن). For a word of several meanings they do not, so ziehen as "pull" is never drawn as drawing a picture.
+
 ## 1.68 — 2026-12-17
 
 - **A drawing for a meaning with none of its own name**: when no drawing under the word itself is of the meaning shown, one found by a translation on the screen is taken, if its words in every other language on the screen agree. treffen as "meet" now shows two people meeting (not hitting, and not ملاقات کردن's other sense, a visit).

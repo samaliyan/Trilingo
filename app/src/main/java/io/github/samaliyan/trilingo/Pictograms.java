@@ -252,6 +252,8 @@ final class Pictograms {
         }
         String en = english == null ? "" : norm(english);
         add(out, en);
+        // "get to know" is coming to know: its drawing is of knowing (a person)
+        if (en.matches("get to [a-z]+")) add(out, en.substring(7));
         // پوشیدن comes back as "wearing", رانندگی as "driving": the verb itself (wear, drive, run)
         if (en.endsWith("ing") && en.length() > 5 && !en.contains(" ")) {
             String stem = en.substring(0, en.length() - 3);

@@ -889,6 +889,7 @@ final class MeaningSource {
                 }
             }
         }
+        boolean oneMeaning = false;   // the dictionary gives the word one meaning (kennenlernen: get to know)
         if (r != null) {
             String sense = l.source == Lang.EN ? l.sense : "";
             String w = sense != null && !sense.trim().isEmpty() ? sense.replaceAll("\\(.*?\\)", " ").trim() : Text.clean(l.query);
@@ -904,6 +905,10 @@ final class MeaningSource {
                     e = d == null ? null : d.find(w);
                 }
                 if (e != null && e.word.equalsIgnoreCase(w)) {
+                    // one word in the other European language: the word has one meaning, so the dictionary's
+                    // Persian words are all of it (ziehen: pull · draw is two, کشیدن also drawing a picture)
+                    List<Lookup.Sense> other = e.targets.get(l.source == Lang.DE ? Lang.EN : Lang.DE);
+                    oneMeaning = other != null && other.size() == 1 && other.get(0).terms.size() == 1;
                     for (Map.Entry<Lang, List<Lookup.Sense>> t : e.targets.entrySet()) {
                         if (t.getValue().isEmpty()) continue;
                         List<String> ts = t.getValue().get(0).terms;
@@ -964,7 +969,14 @@ final class MeaningSource {
             // of running into someone): a drawing found by a translation shown, if its words in every other
             // language shown agree too — ملاقات کردن also names drawings of a visit, which in English is "visit",
             // not "meet"; "meet again" is two people meeting
-            return byTranslation(m, shown, score, onScreen, net);
+            // what agrees in a language: a translation shown, or, for a word of one meaning, the dictionary's
+            // words for it (kennenlernen: آشنا شدن · شناختن); not of a word of several (ziehen as pull is not
+            // drawn as drawing a picture, its "draw")
+            Map<Lang, List<String>> agree = new java.util.EnumMap<>(Lang.class);
+            for (Map.Entry<Lang, List<String>> e : onScreen.entrySet()) agree.put(e.getKey(), new ArrayList<>(e.getValue()));
+            if (oneMeaning) for (Pictograms.Check c : checks)
+                if (c.weight == 2 && agree.containsKey(c.lang) && !agree.get(c.lang).contains(c.word)) agree.get(c.lang).add(c.word);
+            return byTranslation(m, shown, score, agree, net);
         } catch (RuntimeException e) {
             return false;
         }

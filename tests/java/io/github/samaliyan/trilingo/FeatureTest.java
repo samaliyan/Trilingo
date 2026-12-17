@@ -1050,6 +1050,60 @@ public class FeatureTest {
         dm = new Meaning(Lang.DE, "treffen");
         ok(!MeaningSource.pictogram(dm, new Lookup("treffen", Lang.DE, visitOnly, "t", 1), Pictograms.VERB, noAgain),
                 "only a drawing of a visit: none");
+        // kennenlernen (one meaning: get to know): "get to know" is drawn as knowing a person, whose Persian
+        // (شناختن) the dictionary gives for the word; ziehen as pull is not drawn as drawing a picture (کشیدن,
+        // "draw"), though the dictionary gives ziehen "draw" too: it has several meanings
+        Dict kDe = new Dict(Lang.DE, java.util.Arrays.asList(
+                "kennenlernen\ten=verb:get to know\tfa=verb:آشنا شدن,شناختن",
+                "ziehen\ten=verb:pull,draw,move\tfa=verb:کشیدن,نقل مکان کردن"));
+        Resolver kr = new Resolver(null, null, null, null, kDe);
+        String know = "[{\"_id\":6993,\"keywords\":[{\"keyword\":\"know\",\"type\":3}],\"categories\":[\"verb\"]}]";
+        String drawPic = "[{\"_id\":8088,\"keywords\":[{\"keyword\":\"کشیدن\",\"type\":3},{\"keyword\":\"رسم کردن\",\"type\":3}],\"categories\":[\"verb\"]}]";
+        MeaningSource.Fetch acquaint = url -> {
+            if (url.contains("/en/search/know") || url.contains("/fa/search/%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%D9%86")) return know;
+            if (url.endsWith("/en/6993")) return "{\"_id\":6993,\"keywords\":[{\"keyword\":\"know\",\"type\":3}]}";
+            if (url.endsWith("/fa/6993")) return "{\"_id\":6993,\"keywords\":[{\"keyword\":\"شناختن\",\"type\":3}]}";
+            if (url.contains("/fa/search/%DA%A9%D8%B4%DB%8C%D8%AF%D9%86") || url.contains("/en/search/draw")) return drawPic;
+            if (url.endsWith("/en/8088")) return "{\"_id\":8088,\"keywords\":[{\"keyword\":\"draw\",\"type\":3}]}";
+            if (url.endsWith("/fa/8088")) return "{\"_id\":8088,\"keywords\":[{\"keyword\":\"کشیدن\",\"type\":3}]}";
+            return "[]";
+        };
+        List<Lookup.Result> getToKnow = new ArrayList<>();
+        getToKnow.add(res(Lang.EN, "get to know", "verb", "get to know"));
+        getToKnow.add(res(Lang.FA, "آشنا شدن", "verb", "آشنا شدن"));
+        dm = new Meaning(Lang.DE, "kennenlernen");
+        ok(MeaningSource.pictogram(dm, new Lookup("kennenlernen", Lang.DE, getToKnow, "t", 1), Pictograms.VERB, acquaint, kr),
+                "kennenlernen: a drawing of knowing a person");
+        eq(Pictograms.imageUrl(6993), dm.image, "that drawing");
+        dm = new Meaning(Lang.DE, "kennenlernen");
+        ok(!MeaningSource.pictogram(dm, new Lookup("kennenlernen", Lang.DE, getToKnow, "t", 1), Pictograms.VERB, acquaint),
+                "without the dictionary, شناختن is not of the meaning shown");
+        List<Lookup.Result> pull = new ArrayList<>();
+        pull.add(res(Lang.EN, "pull", "verb", "pull"));
+        pull.add(res(Lang.FA, "کشیدن", "verb", "کشیدن"));
+        dm = new Meaning(Lang.DE, "ziehen");
+        ok(!MeaningSource.pictogram(dm, new Lookup("ziehen", Lang.DE, pull, "t", 1), Pictograms.VERB, acquaint, kr),
+                "ziehen as pull: not the drawing of drawing a picture");
+        List<Lookup.Result> drawing = new ArrayList<>();
+        drawing.add(res(Lang.EN, "draw", "verb", "draw"));
+        drawing.add(res(Lang.FA, "کشیدن", "verb", "کشیدن"));
+        dm = new Meaning(Lang.DE, "ziehen");
+        ok(MeaningSource.pictogram(dm, new Lookup("ziehen", Lang.DE, drawing, "t", 1), Pictograms.VERB, acquaint, kr),
+                "ziehen as draw: that drawing");
+        eq(Pictograms.imageUrl(8088), dm.image, "of drawing a picture");
+        eq("[get to know, know]", Pictograms.terms("", "get to know").toString(), "get to know is drawn as know");
+
+        // a verb page's pictures in its text, each of the meaning its caption names first
+        String zpage = "=== {{Wortart|Verb|Deutsch}} ===\n"
+                + "[[File: Tug of war.jpg|miniatur|[1] [[Tauziehen]]: [[Kind]]er ''ziehen'' an einem [[Seil]].]]\n"
+                + "[[File:Rowing.webm|miniatur|[1] an den Riemen ''ziehen'']]\n"
+                + "[[File:Geese.jpg|miniatur|[7] Gänse ''ziehen'' in ihr Winterquartier.]]\n"
+                + "[[File:No meaning.jpg|miniatur|Ein Bild]]\n";
+        List<Meaning.Picture> zp = Meaning.inlinePictures(zpage, "ziehen");
+        eq(2, zp.size(), "two pictures that say their meaning (no video, none without a meaning)");
+        eq("Tug of war.jpg", zp.get(0).file, "the first: tug of war");
+        ok(zp.get(0).senses.contains(1) && zp.get(1).senses.contains(7), "each with its meaning");
+        ok(zp.get(0).caption.startsWith("Tauziehen"), "its caption without the meaning's number");
         List<Lookup.Result> hit = new ArrayList<>();
         hit.add(res(Lang.EN, "hit", "verb", "hit", "meet"));
         hit.add(res(Lang.FA, "زدن", "verb", "زدن", "ملاقات کردن"));
