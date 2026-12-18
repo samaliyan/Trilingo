@@ -320,6 +320,15 @@ final class Store {
         p.edit().putString("reviewScope", scope).apply();
     }
 
+    /** Offline translation models are downloaded only over Wi-Fi (about 60 MB). */
+    boolean offlineWifiOnly() {
+        return p.getBoolean("offlineWifiOnly", true);
+    }
+
+    void setOfflineWifiOnly(boolean b) {
+        p.edit().putBoolean("offlineWifiOnly", b).apply();
+    }
+
     /** A short vibration on right and wrong answers. */
     boolean haptics() {
         return p.getBoolean(K_HAPTICS, true);

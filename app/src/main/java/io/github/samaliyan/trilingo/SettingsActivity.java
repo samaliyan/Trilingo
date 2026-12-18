@@ -287,6 +287,8 @@ public final class SettingsActivity extends Activity {
         item(getString(R.string.shown_translations), shownLabel() + "\n" + getString(R.string.shown_translations_hint),
                 v -> chooseShown());
 
+        offlineSection();
+
         section(R.string.section_quick);
         toggle(getString(R.string.bubble), getString(R.string.bubble_hint), store.bubble() && BubbleService.canDraw(this), this::bubbleSwitch);
 
@@ -371,6 +373,56 @@ public final class SettingsActivity extends Activity {
                 Toast.makeText(this, R.string.no_browser, Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    // ------------------------------------------------------------------ offline translation
+
+    /** Translation on the phone (see {@link OnDevice}): download on request, its size first, delete to free it. */
+    private void offlineSection() {
+        section(R.string.section_offline);
+        int mb = OnDevice.MB_EACH * OnDevice.MODELS.length;
+        java.util.Set<Lang> have = OnDevice.known();
+        boolean ready = have != null && have.containsAll(java.util.Arrays.asList(OnDevice.MODELS));
+        String state = OnDevice.downloading ? getString(R.string.offline_downloading)
+                : have == null ? getString(R.string.loading)
+                : ready ? getString(R.string.offline_ready, mb) : getString(R.string.offline_not_yet, mb);
+        item(getString(R.string.offline_translation), state + "\n" + getString(R.string.offline_hint), v -> {
+            if (OnDevice.downloading || have == null) return;
+            if (ready) confirmOfflineDelete(mb);
+            else confirmOfflineDownload(mb);
+        });
+        toggle(getString(R.string.offline_wifi), getString(R.string.offline_wifi_hint), store.offlineWifiOnly(), store::setOfflineWifiOnly);
+        if (have == null) OnDevice.refresh(() -> {
+            if (!isFinishing() && !isDestroyed() && OnDevice.known() != null) build();
+        });
+    }
+
+    private void confirmOfflineDownload(int mb) {
+        new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.offline_translation)
+                .setMessage(getString(R.string.offline_download_message, mb)
+                        + (store.offlineWifiOnly() ? "\n\n" + getString(R.string.offline_wifi_note) : ""))
+                .setPositiveButton(R.string.offline_download, (d, w) -> {
+                    OnDevice.download(store.offlineWifiOnly(), (ok, e) -> {
+                        Toast.makeText(getApplicationContext(), ok ? R.string.offline_done : R.string.offline_failed, Toast.LENGTH_LONG).show();
+                        if (!isFinishing() && !isDestroyed()) build();
+                    });
+                    build();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void confirmOfflineDelete(int mb) {
+        new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.offline_translation)
+                .setMessage(getString(R.string.offline_delete_message, mb))
+                .setPositiveButton(R.string.offline_delete, (d, w) -> OnDevice.delete((ok, e) -> {
+                    if (!ok) Toast.makeText(getApplicationContext(), R.string.offline_failed, Toast.LENGTH_SHORT).show();
+                    if (!isFinishing() && !isDestroyed()) build();
+                }))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     /** "English · German" — the languages shown as translations. */

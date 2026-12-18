@@ -87,6 +87,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         store = new Store(this);
         nb = Store.notebook(this);
         engine = new Engine(Engine.NET);
+        engine.fallback = OnDevice::translate;      // no service answers: translated on the phone, if its models are there
         page = new Page(this, ui, getString(R.string.scan_text));
         Lexicon.load(this, null);
         Content.load(this, null);            // "Explain this letter" for official mail
@@ -508,6 +509,11 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
                 return;
             }
             for (Lookup.Result r : l.results) into.addView(resultCard(r), Page.full(ui.dp(8), 0));
+            if (OnDevice.SERVICE.equals(l.service)) {
+                TextView via = ui.text(12, ui.sub, Ui.REGULAR);
+                via.setText(R.string.via_on_device);
+                into.addView(via, Page.full(ui.dp(6), 0));
+            }
         });
     }
 
@@ -633,6 +639,8 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         panel.addView(card, Page.full());
         Net.run(() -> engine.translate(word, src, store.service(), System.currentTimeMillis()), (l, err) -> {
             if (gen != generation || isDestroyed()) return;
+            // translated on the phone: the built-in dictionary's entry, when there is one, is richer
+            if (l != null && OnDevice.SERVICE.equals(l.service) && Lexicon.dictionary(word, src, true, 0) != null) l = null;
             if (l == null) {
                 Lookup d = Lexicon.dictionary(word, src, true, System.currentTimeMillis());
                 if (d == null) {

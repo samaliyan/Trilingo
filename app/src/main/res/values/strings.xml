@@ -63,6 +63,23 @@
     <!-- Settings -->
     <string name="back">Back</string>
     <string name="section_translation">Translation</string>
+    <string name="section_offline">Without internet</string>
+    <string name="offline_translation">Translate without internet</string>
+    <string name="offline_hint">Used only when Google and MyMemory cannot be reached. Plainer than the online translation: one translation, no meanings.</string>
+    <string name="offline_not_yet">Not on this phone · German and Persian, about %1$d MB</string>
+    <string name="offline_ready">On this phone · about %1$d MB · tap to delete</string>
+    <string name="offline_downloading">Downloading…</string>
+    <string name="offline_download">Download</string>
+    <string name="offline_delete">Delete</string>
+    <string name="offline_download_message">Downloads Google\'s translation models for German and Persian (about %1$d MB, once). English needs no download. Every translation uses both, because they are translated through English.\n\nThey are then used whenever there is no internet.</string>
+    <string name="offline_wifi_note">The download waits for Wi-Fi (see the switch below).</string>
+    <string name="offline_delete_message">Delete the offline translation models? This frees about %1$d MB. You can download them again at any time.</string>
+    <string name="offline_done">Offline translation is ready.</string>
+    <string name="offline_failed">The download did not finish. Try again later, or turn off "Wi-Fi only".</string>
+    <string name="offline_wifi">Download on Wi-Fi only</string>
+    <string name="offline_wifi_hint">The models are about 60 MB.</string>
+    <string name="offline_tip">Tip: download offline translation in Settings to translate without internet.</string>
+    <string name="via_on_device">Translated on the phone (offline). The online translation replaces it when you are back online.</string>
     <string name="section_display">Display</string>
     <string name="section_history">History</string>
     <string name="section_widget">Widget</string>

@@ -145,6 +145,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         scaleAtStart = store.textScale();
         history = Store.history(this);
         engine = new Engine(Engine.NET);
+        engine.fallback = OnDevice::translate;      // no service answers: translated on the phone, if its models are there
+        OnDevice.refresh(null);                      // which offline models are there (for the no-internet hint)
         updater = new Updater(this, ui);
         sheets = new DetailSheets(this, ui, this);
         Net.POOL.execute(() -> Net.init(this));          // disk work, off the screen thread
@@ -708,6 +710,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             shownFor = Text.key(q);
             scheduleSave(offline, now);
             boolean refresh = Dict.SERVICE.equals(offline.service) || Compounds.SERVICE.equals(offline.service)
+                    // translated on the phone without internet: the service's answer replaces it when online
+                    || OnDevice.SERVICE.equals(offline.service)
                     // saved by an older version (an answer since corrected): asked again, the saved one shown meanwhile
                     || offline == cached && cached.sense.isEmpty() && store.stale(query);
             if (!refresh || !online()) return;
@@ -788,6 +792,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
             // given up for a newer lookup: nothing to show (and no failure)
             if (g != generation || (fail != null && fail.cancelled)) return;
+            // translated on the phone: only when nothing better is known. The built-in dictionary's answer (on
+            // screen already, or for the closest word) is richer, and a word the phone only repeats is a typo.
+            if (r0IsOnDevice(res) && (instant != null || echoes(res) || Lexicon.resolver().offline(prep, true, 0) != null)) res = null;
             // Without an answer (no internet) a misspelt word is not lost: the built-in dictionary's entry
             // for the closest word, shown as "Showing results for".
             Lookup nearOffline = null;
@@ -830,8 +837,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                     // no connection, or a network without working internet (a sign-in page, no answer)
                     boolean offlineNow = (x != null && x.offline) || !online()
                             || (x != null && x.unreachable && !validated());
-                    showMessage(getString(offlineNow ? R.string.error_offline : R.string.error_service),
-                            getString(offlineNow ? R.string.error_offline_hint : R.string.error_service_hint), true);
+                    String hint = getString(offlineNow ? R.string.error_offline_hint : R.string.error_service_hint);
+                    // no offline translation on the phone yet: where to get it
+                    Set<Lang> have = OnDevice.known();
+                    if (have == null || !have.containsAll(java.util.Arrays.asList(OnDevice.MODELS)))
+                        hint += "\n\n" + getString(R.string.offline_tip);
+                    showMessage(getString(offlineNow ? R.string.error_offline : R.string.error_service), hint, true);
                 }
             });
         }, "lookup").start();
@@ -1072,10 +1083,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (meaning) second.addView(meaningBox);
         }
 
-        boolean fromDict = Dict.SERVICE.equals(l.service);
-        if (Services.NAMES[Services.MYMEMORY].equals(l.service) || fromDict) {
+        boolean fromDict = Dict.SERVICE.equals(l.service), onPhone = OnDevice.SERVICE.equals(l.service);
+        if (Services.NAMES[Services.MYMEMORY].equals(l.service) || fromDict || onPhone) {
             TextView via = ui.text(12, ui.sub, Ui.REGULAR);
-            via.setText(fromDict ? getString(R.string.via_dictionary) : getString(R.string.via_service, l.service));
+            via.setText(fromDict ? getString(R.string.via_dictionary) : onPhone ? getString(R.string.via_on_device)
+                    : getString(R.string.via_service, l.service));
             via.setPadding(ui.dp(6), ui.dp(4), 0, 0);
             content.addView(via);
         }
@@ -1083,6 +1095,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         scroll.scrollTo(0, 0);
         if (!l.key().equals(animatedKey)) Feel.appear(content);      // a new word fades in; a refresh does not
         animatedKey = l.key();
+    }
+
+    private static boolean r0IsOnDevice(Lookup l) {
+        return l != null && OnDevice.SERVICE.equals(l.service);
     }
 
     private String animatedKey = "";

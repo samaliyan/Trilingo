@@ -1,0 +1,170 @@
+package io.github.samaliyan.trilingo;
+
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import com.google.mlkit.common.model.DownloadConditions;
+import com.google.mlkit.common.model.RemoteModelManager;
+import com.google.mlkit.nl.translate.TranslateRemoteModel;
+import com.google.mlkit.nl.translate.Translation;
+import com.google.mlkit.nl.translate.Translator;
+import com.google.mlkit.nl.translate.TranslatorOptions;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+
+/**
+ * Translation on the phone, without internet (Google ML Kit), used only when neither service answers.
+ *
+ * Nothing is downloaded unless the user asks in Settings. ML Kit translates through English, so every lookup
+ * (German, English or Persian, into the other two) needs both the German and the Persian model, about 30 MB
+ * each; English needs none. The models come from Google's servers once and are then kept on the phone.
+ *
+ * Its translations are plainer than the services' (one translation, no meanings), so a lookup made here is
+ * marked "translated on the phone" and asked again from the service when the phone is back online.
+ */
+final class OnDevice {
+    static final String SERVICE = "On-device translation";
+    /** The languages that have a model (English is built into every model). */
+    static final Lang[] MODELS = {Lang.DE, Lang.FA};
+    /** Rough size of one model, for the Settings text. */
+    static final int MB_EACH = 30;
+
+    private OnDevice() {}
+
+    /** Languages whose model is on the phone; null until first asked (see {@link #refresh}). */
+    private static volatile Set<Lang> have;
+    /** A download running now. */
+    static volatile boolean downloading;
+    private static final Map<String, Translator> OPEN = new HashMap<>();
+
+    /** Every model needed is on the phone: lookups can be translated offline. */
+    static boolean ready() {
+        Set<Lang> h = have;
+        if (h == null) h = refreshNow();
+        return h != null && h.containsAll(java.util.Arrays.asList(MODELS));
+    }
+
+    /** Known state without asking ML Kit (for the Settings text); null when not asked yet. */
+    static Set<Lang> known() {
+        return have;
+    }
+
+    /** Asks ML Kit which models are on the phone; blocks (a background thread only). */
+    static Set<Lang> refreshNow() {
+        try {
+            Set<TranslateRemoteModel> ms = Tasks.await(RemoteModelManager.getInstance().getDownloadedModels(TranslateRemoteModel.class), 5, TimeUnit.SECONDS);
+            Set<Lang> out = EnumSet.noneOf(Lang.class);
+            if (ms != null) for (TranslateRemoteModel m : ms) {
+                Lang l = Lang.of(m.getLanguage());
+                if (l != null && l != Lang.EN) out.add(l);
+            }
+            have = out;
+            return out;
+        } catch (Exception | LinkageError e) {
+            return null;
+        }
+    }
+
+    /** As above, then {@code done} on the main thread. */
+    static void refresh(Runnable done) {
+        Net.POOL.execute(() -> {
+            refreshNow();
+            if (done != null) Net.MAIN.post(done);
+        });
+    }
+
+    interface Done {
+        void on(boolean ok, Exception e);
+    }
+
+    /** Downloads every model that is missing; {@code done} on the main thread. */
+    static void download(boolean wifiOnly, Done done) {
+        if (downloading) return;
+        downloading = true;
+        Net.POOL.execute(() -> {
+            Exception err = null;
+            try {
+                DownloadConditions.Builder b = new DownloadConditions.Builder();
+                if (wifiOnly) b.requireWifi();
+                DownloadConditions cond = b.build();
+                Set<Lang> h = refreshNow();
+                List<Task<Void>> tasks = new ArrayList<>();
+                for (Lang l : MODELS)
+                    if (h == null || !h.contains(l))
+                        tasks.add(RemoteModelManager.getInstance().download(model(l), cond));
+                // ~60 MB over a slow line: up to half an hour before it counts as failed
+                for (Task<Void> t : tasks) Tasks.await(t, 30, TimeUnit.MINUTES);
+            } catch (Exception | LinkageError e) {
+                err = e instanceof Exception ? (Exception) e : new IOException(e);
+            }
+            refreshNow();
+            final Exception x = err;
+            Net.MAIN.post(() -> {
+                downloading = false;
+                done.on(x == null && ready(), x);
+            });
+        });
+    }
+
+    /** Removes the models (frees the space); {@code done} on the main thread. */
+    static void delete(Done done) {
+        Net.POOL.execute(() -> {
+            Exception err = null;
+            synchronized (OPEN) {
+                for (Translator t : OPEN.values()) t.close();
+                OPEN.clear();
+            }
+            try {
+                for (Lang l : MODELS) Tasks.await(RemoteModelManager.getInstance().deleteDownloadedModel(model(l)), 20, TimeUnit.SECONDS);
+            } catch (Exception | LinkageError e) {
+                err = e instanceof Exception ? (Exception) e : new IOException(e);
+            }
+            refreshNow();
+            final Exception x = err;
+            Net.MAIN.post(() -> done.on(x == null, x));
+        });
+    }
+
+    private static TranslateRemoteModel model(Lang l) {
+        return new TranslateRemoteModel.Builder(l.code).build();
+    }
+
+    private static Translator translator(Lang from, Lang to) {
+        String k = from.code + ">" + to.code;
+        synchronized (OPEN) {
+            Translator t = OPEN.get(k);
+            if (t == null) {
+                t = Translation.getClient(new TranslatorOptions.Builder()
+                        .setSourceLanguage(from.code).setTargetLanguage(to.code).build());
+                OPEN.put(k, t);
+            }
+            return t;
+        }
+    }
+
+    /**
+     * The text translated into the other two languages on the phone. Blocks (a background thread only);
+     * an IOException when the models are missing or ML Kit fails.
+     */
+    static Lookup translate(String q, Lang src, long now) throws IOException {
+        if (!ready()) throw new IOException("no offline models");
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lang t : src.targets()) {
+            String out;
+            try {
+                out = Tasks.await(translator(src, t).translate(q), 8, TimeUnit.SECONDS);
+            } catch (Exception | LinkageError e) {
+                throw new IOException("offline translation failed", e);
+            }
+            if (out == null || out.trim().isEmpty()) throw new IOException("empty answer");
+            rs.add(new Lookup.Result(t, out.trim(), new ArrayList<>()));
+        }
+        return new Lookup(Text.clean(q), src, rs, SERVICE, now);
+    }
+}

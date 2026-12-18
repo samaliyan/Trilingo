@@ -92,6 +92,14 @@ final class Engine {
         this.http = http;
     }
 
+    /** Translates without the network (see {@link OnDevice}), when neither service answered. */
+    interface Fallback {
+        Lookup translate(String q, Lang src, long now) throws IOException;
+    }
+
+    /** Set on screens that show a lookup (not on background work that saves answers): null = none. */
+    Fallback fallback;
+
     void shutdown() {
         pool.shutdownNow();
     }
@@ -128,6 +136,16 @@ final class Engine {
             if (e instanceof Cancelled || !wanted.getAsBoolean()) throw new Failure(false, false, true, e);
             Failure f = new Failure(isOffline(first) && isOffline(e), isUnreachable(first) && isUnreachable(e), false, first);
             f.addSuppressed(e);                 // the second service's reason too (see Failure.emptyAnswer)
+            // neither service could be reached (not one that answered "nothing"): translated on the phone
+            Fallback fb = fallback;
+            if (fb != null && !f.emptyAnswer() && wanted.getAsBoolean()) {
+                Lang src = forced != null ? forced : Text.hasPersian(q) ? Lang.FA : Text.guessLatin(q);
+                try {
+                    if (src != null) return fb.translate(q, src, now);
+                } catch (IOException | RuntimeException x) {
+                    f.addSuppressed(x);
+                }
+            }
             throw f;
         }
     }

@@ -42,6 +42,7 @@ public class FeatureTest {
         meanings();
         learnerCheck();
         reviewScope();
+        offlineFallback();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -1310,5 +1311,49 @@ public class FeatureTest {
         eq(30, nb.due("Class", null, null, now + 1, Integer.MAX_VALUE).size(), "one folder");
         for (Notebook.Card c : nb.due(null, Lang.EN, null, now + 1, 20)) ok(c.lang == Lang.EN, "an English card");
         f.delete();
+    }
+
+    /** 1.70: no service reachable → the on-device translation; a service that answered "nothing" → none. */
+    static void offlineFallback() {
+        Engine down = new Engine((url, t) -> { throw new java.net.UnknownHostException("no network"); });
+        down.total = 400;
+        down.backupMin = 200;
+        List<Lang> asked = new java.util.ArrayList<>();
+        down.fallback = (q, src, now) -> {
+            asked.add(src);
+            List<Lookup.Result> rs = new java.util.ArrayList<>();
+            for (Lang t : src.targets()) rs.add(new Lookup.Result(t, "x-" + t.code, new java.util.ArrayList<>()));
+            return new Lookup(q, src, rs, "On-device translation", now);
+        };
+        try {
+            Lookup l = down.translate("Haus", Lang.DE, Services.GOOGLE, 5);
+            eq("On-device translation", l.service, "offline: translated on the phone");
+            eq("x-fa", l.result(Lang.FA).text, "offline: the phone's Persian");
+            eq("[DE]", asked.toString(), "offline: the chosen language is passed");
+            down.translate("خانه", null, Services.GOOGLE, 5);
+            eq(Lang.FA, asked.get(1), "offline: Persian letters say Persian");
+        } catch (Engine.Failure e) {
+            ok(false, "offline: fallback used " + e);
+        }
+        Engine none = new Engine((url, t) -> { throw new java.net.UnknownHostException("no network"); });
+        none.total = 400;
+        none.backupMin = 200;
+        try {
+            none.translate("Haus", Lang.DE, Services.GOOGLE, 5);
+            ok(false, "offline: no fallback → failure");
+        } catch (Engine.Failure e) {
+            ok(e.offline, "offline: no fallback → offline failure");
+        }
+        // the phone's translation failing too keeps the services' failure
+        Engine both = new Engine((url, t) -> { throw new java.net.UnknownHostException("no network"); });
+        both.total = 400;
+        both.backupMin = 200;
+        both.fallback = (q, src, now) -> { throw new IOException("no offline models"); };
+        try {
+            both.translate("Haus", Lang.DE, Services.GOOGLE, 5);
+            ok(false, "offline: failing fallback → failure");
+        } catch (Engine.Failure e) {
+            ok(e.offline, "offline: failing fallback → still offline");
+        }
     }
 }

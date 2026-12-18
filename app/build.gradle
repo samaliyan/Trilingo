@@ -69,7 +69,9 @@ android {
         disable 'GradleDependency', 'OldTargetApi', 'AndroidGradlePluginVersion'
     }
 }
-// One library: Google ML Kit text recognition for "Scan text" (works on the phone, without internet).
+// Google ML Kit: text recognition for "Scan text" and offline translation (both run on the phone).
 dependencies {
     implementation 'com.google.mlkit:text-recognition:16.0.1'
+    // Offline translation (Settings → Without internet): the models are downloaded only on request.
+    implementation 'com.google.mlkit:translate:17.0.3'
 }

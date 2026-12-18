@@ -58,6 +58,7 @@ public final class BubbleActivity extends Activity {
         store = new Store(this);
         history = Store.history(this);
         engine = new Engine(Engine.NET);
+        engine.fallback = OnDevice::translate;      // no service answers: translated on the phone, if its models are there
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
         Lexicon.load(this, null);
 
@@ -245,6 +246,7 @@ public final class BubbleActivity extends Activity {
         if (instant == null) instant = Lexicon.resolver().offline(prep, false, System.currentTimeMillis());
         if (instant != null) show(instant);
         if (instant != null && !Dict.SERVICE.equals(instant.service) && !Compounds.SERVICE.equals(instant.service)
+                && !OnDevice.SERVICE.equals(instant.service)          // translated on the phone: asked again
                 && !(instant.sense.isEmpty() && store.stale(q))) {
             busy.setVisibility(View.INVISIBLE);
             if (save) keep(instant);
@@ -264,7 +266,9 @@ public final class BubbleActivity extends Activity {
             handler.post(() -> {
                 if (g != generation || isFinishing()) return;
                 busy.setVisibility(View.INVISIBLE);
-                if (res != null && !MainActivity.echoes(res)) {
+                // translated on the phone: only when nothing richer (saved, dictionary) is on screen already
+                boolean phone = res != null && OnDevice.SERVICE.equals(res.service);
+                if (res != null && !MainActivity.echoes(res) && !(phone && first != null)) {
                     show(res);
                     store.fresh(q);
                     if (save) keep(res);            // not while the word is still being typed

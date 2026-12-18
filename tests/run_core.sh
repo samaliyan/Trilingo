@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 OUT="$(mktemp -d)"
 S=app/src/main/java/io/github/samaliyan/trilingo
 # all plain-Java classes of the app (those that use nothing from Android)
-javac -encoding UTF-8 -Xlint:all -Werror -d "$OUT" $(grep -L "^import android" "$S"/*.java) \
+javac -encoding UTF-8 -Xlint:all -Werror -d "$OUT" $(grep -L -e "^import android" -e "^import com.google" "$S"/*.java) \
   tests/java/io/github/samaliyan/trilingo/CoreTest.java tests/java/io/github/samaliyan/trilingo/VerbTest.java tests/java/io/github/samaliyan/trilingo/WordsTest.java \
   tests/java/io/github/samaliyan/trilingo/GrammarTest.java tests/java/io/github/samaliyan/trilingo/LearnTest.java \
   tests/java/io/github/samaliyan/trilingo/StudyTest.java tests/java/io/github/samaliyan/trilingo/ResolveTest.java \
