@@ -47,6 +47,7 @@ public class FeatureTest {
         reviewModes();
         reading();
         usage();
+        shadowing();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -1461,6 +1462,38 @@ public class FeatureTest {
     }
 
     /** 1.70: the reader — web pages, EPUB books, pages, known share, the library. */
+    static void shadowing() {
+        List<String> g = java.util.Arrays.asList("ich gehe heute in die Stadt", "ich gehe heute in die statt");
+        Shadowing.Result r = Shadowing.score("Ich gehe heute in die Stadt.", g, Lang.DE);
+        eq(100, r.percent, "shadowing: all heard");
+        eq("ich gehe heute in die Stadt", r.heard, "shadowing: the best guess");
+        r = Shadowing.score("Ich gehe heute in die Stadt.", java.util.Collections.singletonList("ich gehe in die Stadt"), Lang.DE);
+        eq(Shadowing.MISSED, r.marks[2], "shadowing: a word left out is missed");
+        eq(83, r.percent, "shadowing: 5 of 6");
+        r = Shadowing.score("Wir wohnen in der Bahnhofstraße.", java.util.Collections.singletonList("wir wohnen in der Bahnhof Strasse"), Lang.DE);
+        eq(100, r.percent, "shadowing: a compound heard as two words, ß as ss");
+        r = Shadowing.score("Der Zug kommt um 7 Uhr.", java.util.Collections.singletonList("der Zug kommt um sieben Uhr"), Lang.DE);
+        eq(100, r.percent, "shadowing: a number written as a word");
+        r = Shadowing.score("Der Zug kommt um sieben Uhr.", java.util.Collections.singletonList("der Zug kommt um 7 Uhr"), Lang.DE);
+        eq(100, r.percent, "shadowing: a word written as a number");
+        r = Shadowing.score("I'm going to the supermarket.", java.util.Collections.singletonList("I'm going to the supermarkets"), Lang.EN);
+        eq(Shadowing.CLOSE, r.marks[4], "shadowing: a long word a sound off is close");
+        eq(90, r.percent, "shadowing: close counts half");
+        r = Shadowing.score("Das Haus ist groß.", java.util.Collections.singletonList("das Hans ist groß"), Lang.DE);
+        eq(Shadowing.MISSED, r.marks[1], "shadowing: a short word a sound off is another word");
+        r = Shadowing.score("Das ist gut.", java.util.Collections.singletonList("gut das ist"), Lang.DE);
+        ok(r.percent < 100 && r.percent >= 60, "shadowing: words in another order count once " + r.percent);
+        r = Shadowing.score("Das ist gut.", new ArrayList<>(), Lang.DE);
+        eq(0, r.percent, "shadowing: nothing heard");
+        eq(3, r.marks.length, "shadowing: every word marked");
+        r = Shadowing.score("Das ist gut.", java.util.Collections.singletonList("also das ist wirklich gut ja"), Lang.DE);
+        eq(100, r.percent, "shadowing: words around it do not count against");
+        eq(3, Shadowing.band(95), "band");
+        eq(2, Shadowing.band(70), "band");
+        eq(1, Shadowing.band(45), "band");
+        eq(0, Shadowing.band(10), "band");
+    }
+
     static void usage() {
         List<List<String>> auf = Usage.verbForms(Conjugation.of(Lang.DE, "aufstehen"));
         ok(auf.contains(java.util.Arrays.asList("stehe", "auf")), "usage: aufstehen has stehe … auf " + auf);

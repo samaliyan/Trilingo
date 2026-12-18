@@ -126,6 +126,20 @@ final class WordSheet {
             });
             actions.addView(play, gap(ui));
         }
+        if (extra != null && extra.sentence != null && (lang == Lang.DE || lang == Lang.EN)
+                && Stories.words(extra.sentence).size() >= 2 && Stories.words(extra.sentence).size() <= 25) {
+            // say the sentence after the voice, scored word by word
+            View shadow = ui.actionPill(Icons.Kind.MIC, a.getString(R.string.shadow_this));
+            String sentence = extra.sentence, tr = extra.translation;
+            shadow.setOnClickListener(v -> {
+                s.dismiss();
+                a.startActivity(new android.content.Intent(a, ShadowingActivity.class)
+                        .putExtra(ShadowingActivity.EXTRA_SENTENCE, sentence)
+                        .putExtra(ShadowingActivity.EXTRA_MEANING, tr == null ? "" : tr)
+                        .putExtra(ShadowingActivity.EXTRA_LANG, lang.code));
+            });
+            actions.addView(shadow, gap(ui));
+        }
         Notebook nb = Store.notebook(a);
         String meant = meaning;
         if (!meaning.isEmpty()) {
@@ -136,7 +150,7 @@ final class WordSheet {
                 if (nb.isSaved(lang, shown)) return;
                 nb.save(lang, shown, meant, folder, System.currentTimeMillis());
                 if (extra != null && extra.sentence != null && !extra.sentence.isEmpty())
-                    nb.setExample(nb.get(lang, shown), extra.sentence, null);
+                    nb.setExample(nb.get(lang, shown), extra.sentence, extra.translation);
                 if (extra != null && extra.onChange != null) extra.onChange.run();
                 Toast.makeText(a, folder.isEmpty() ? a.getString(R.string.saved_word)
                         : a.getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();

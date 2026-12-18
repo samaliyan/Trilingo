@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.70 — 2026-12-18
+
+- **Offline translation** (Settings → Without internet): Google's translation on the phone (ML Kit), for when there is no internet or Google Translate cannot be reached. Downloaded only when you ask: one bundle of about 60 MB (German, Persian and English, since it always translates through English), over Wi-Fi only unless you turn that off, and deleted with one tap. Online translation stays first; the phone's translation is used when both services fail, and says so under the result.
+- **Smarter review (FSRS)**: saved words come back by the FSRS method (as in Anki), which learns how well you know each word, so you review fewer words for the same memory. Words saved before keep their progress. A new word answered Easy now comes back in about two weeks.
+- **Five ways to review**: Flashcards, Meaning first (from the meaning to the word), Type it (articles checked: Hund without der is accepted, die Hund is marked), Listen (type what you hear), In a sentence (fill the word into a real sentence), or Mixed.
+- **Reader**: paste a text, open a web page (only its article, not menus) or a book or document (EPUB, PDF, TXT, HTML), or share a page to Trilingo ("Read in Trilingo"). Every word is coloured as in LingQ: blue new, yellow being learned; how much of the text you know, and whether it suits your level; a tap for the meaning, saved with its sentence; "I know all these blue words" for a page. Texts are kept on the phone (30 at most).
+- **Examples in every form**: a verb's examples are found in all its forms, also split (ich stehe um sieben auf, she gave it up) and reflexive; a noun's in its plural too. Both parts of a split verb are marked, and the translation's words. Up to nine sentences, the first three shown.
+- **Shadowing** (Practice → Shadowing, or "Shadow this sentence" on a word in a story or the reader): hear a sentence, normal or slowly, say it after the voice, and the phone's speech recognition shows which words were understood (green), nearly (amber) or not (red: tap one to hear it slowly), with a score. The text can be hidden to repeat from the ear only; the best try of each sentence counts.
+
 ## 1.69 — 2026-12-17
 
 - **Pictures for ziehen and kennenlernen**:

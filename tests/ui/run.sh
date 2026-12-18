@@ -832,6 +832,24 @@ back
 wait_for "your texts" "^Your texts$" 5
 back
 
+# 3z10d. Shadowing (1.70): a sentence to say after the voice; the text can be hidden; on to the next
+open_app
+back
+tab Practice
+scroll_to "Shadowing" "^Shadowing$"
+tap "Shadowing" "^Shadowing$"
+wait_for "shadow task" "^Listen, then say the sentence just like the voice.*" 15
+expect "say or note" "^(Say it|Speech recognition is not available.*)$"
+expect "1 of 8" "^1 of [0-9]+$"
+shot 03z10d_shadowing 1
+tap "hide" "^Hide the text$"
+wait_for "hidden" "^The text is hidden: listen and repeat what you hear\.$" 5
+tap "show" "^Show the text$"
+sleep 1
+tap "skip" "^(Skip|Next)$"
+wait_for "2 of 8" "^2 of [0-9]+$" 5
+back
+
 # 3z11. Check a sentence (LanguageTool)
 open_app
 back

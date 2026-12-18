@@ -716,6 +716,7 @@ public final class StoriesActivity extends Activity {
         WordSheet.Extra x = new WordSheet.Extra();
         Lang explain = explain();
         x.translation = story.lines.get(line).meaning(explain);
+        x.sentence = story.lines.get(line).text;
         Map<String, String> g = new HashMap<>();
         for (Stories.Keyword k : story.keywords) g.put(Stories.glossaryKey(k.word), k.meaning(explain));
         x.glossary = g;

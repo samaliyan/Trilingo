@@ -8,19 +8,25 @@ and choosing "English to Persian" or "German to English" every time.
 - **German articles** — der / die / das in colour, with the plural, for every German noun.
 - **Suggestions while typing** — dicti → dictionary; German words typed without ä/ö/ü/ß are understood (mude → müde).
 - **All meanings** — not only one translation: the different meanings, grouped by word type (noun, verb…).
-- **Examples** — simple real sentences with the word (from [Tatoeba](https://tatoeba.org)), translated into the other two languages.
+- **Examples** — real sentences with the word in all its forms (split verbs like *stehe … auf*, *give it up*, plurals),
+  from [Tatoeba](https://tatoeba.org), translated into the other two languages.
 - **Meaning first** — what a word means in its own language (like a monolingual dictionary), with a picture, examples, synonyms, opposites and word family; the translation can stay hidden until you want it.
-- **Pronunciation practice** — a real recording of the word, record yourself and compare.
+- **Pronunciation practice** — a real recording of the word, record yourself and compare; **shadowing**: say a
+  sentence after the voice and see which words were understood, with a score.
 - **Word levels** — A1 … C2 next to English and German words.
 - **Voice search** — say a word you heard but cannot spell.
-- **Saved words and review** — star words into folders, review them as flashcards with spaced repetition, export to Anki.
+- **Saved words and review** — star words into folders, review them with spaced repetition (FSRS) as flashcards,
+  the other way round, by typing, by ear or in a sentence; export to Anki.
+- **Reader** — paste a text, open a web page or a book (EPUB, PDF, TXT): new words in blue, words being learned in
+  yellow, how much of it you know, a tap for the meaning.
 - **Scan text** — photo or shared picture → tap any word to translate it (text recognition on the phone).
 - **Check a sentence** and **grammar exercises** — practice questions, "find the mistake", five at a time with new sets on demand.
 - **Grammar** — English and German grammar from A1 to C1 (109 lessons), explained in Persian, English or German, with tables and examples. Search by topic in any of the three languages or by a word (fernsehen → separable verbs); a looked-up word shows its grammar lessons too.
 - **Conjugation** — for verbs, the conjugation in German, English and Persian, built in (works offline).
 - **Widgets** — a search bar on the home screen that opens a small translate window right there, with buttons to speak a word, review saved words and scan text; make it taller to see your recent words and the word of the day. A second widget, *Word card*, reviews saved words on the home screen.
 - **From any app** — select a word and choose *Trilingo* in the text menu, share text to it, or use the Quick Settings tile.
-- **Works offline** — a built-in dictionary of about 14,000 common English and German words (and Persian through them), and every looked-up word is saved (can be turned off).
+- **Works offline** — optional offline translation of whole sentences (Google ML Kit, about 60 MB, downloaded only
+  when you ask), a built-in dictionary of about 14,000 common English and German words (and Persian through them), and every looked-up word is saved (can be turned off).
 - **Quick-translate bubble** — an optional button over other apps: copy text, tap it, read the translation.
 - **Learning** — saved words with folders, search and sort; review with spaced repetition; listen & write; words from a text at your level; grammar practice; backup and restore.
 - **Listen and copy** — speaker button when the phone's text-to-speech has the language; one-tap copy.
@@ -52,6 +58,9 @@ backup file only when you make one). What leaves the phone, and to whom:
   Tatoeba (`api.tatoeba.org`), ARASAAC (`api.arasaac.org`, `static.arasaac.org`), and Pixabay (`pixabay.com`)
   and Unsplash (`api.unsplash.com`) when the build has their keys.
 - **A sentence you check** in Check: LanguageTool (`api.languagetool.org`).
+- **A page you open in the reader**: the page's own site; the book or file you open stays on the phone.
+- **Offline translation**, only when you download it in Settings: its language files come from Google (ML Kit);
+  translating with it then happens on the phone.
 - **Updates**: the latest release is read from GitHub (`api.github.com`, `github.com`) and downloaded only when
   you agree.
 

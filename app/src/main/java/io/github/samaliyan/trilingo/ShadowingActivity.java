@@ -1,0 +1,388 @@
+package io.github.samaliyan.trilingo;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Bundle;
+import android.speech.RecognizerIntent;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
+import android.text.style.UnderlineSpan;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Shadowing, as speaking coaches teach it: a sentence is said by the voice (also slowly), the learner says it
+ * right after, the phone's speech recognition writes what it understood and every word of the sentence is
+ * marked: understood (green), nearly (amber) or not understood (red, with a tap to hear it alone). Each
+ * sentence can be tried again; its best try counts. The text can be hidden, to repeat from the ear only.
+ * Eight sentences of the graded stories and the situation phrases up to the learner's level, or the one
+ * sentence it was opened with ({@link #EXTRA_SENTENCE}).
+ */
+public final class ShadowingActivity extends Activity {
+    static final String EXTRA_SENTENCE = "sentence", EXTRA_MEANING = "meaning", EXTRA_LANG = "lang";
+    private static final int N = 8, SPEECH = 52;
+
+    private Ui ui;
+    private Store store;
+    private Page page;
+    private Lang lang, explain;
+    private List<Stories.Line> pool = new ArrayList<>();
+    private final List<Stories.Line> queue = new ArrayList<>();
+    private int at;
+    /** The best score of each sentence of the round (-1: not tried). */
+    private int[] best = new int[0];
+    /** The last try of the sentence shown (null: none yet). */
+    private Shadowing.Result last;
+    private boolean hideText, voiceAnswered, recorded;
+    private long seed;
+
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        ui = Ui.of(this);
+        ui.applyWindow(this);
+        store = new Store(this);
+        Lang asked = Lang.of(getIntent().getStringExtra(EXTRA_LANG));
+        lang = asked == Lang.DE || asked == Lang.EN ? asked : store.learning();
+        explain = store.explainLang() == Lang.FA ? Lang.FA : lang == Lang.DE ? Lang.EN : Lang.DE;
+        page = new Page(this, ui, getString(R.string.shadow_title));
+        seed = saved == null ? System.nanoTime() : saved.getLong("seed");
+        hideText = getPreferences(MODE_PRIVATE).getBoolean("hide", false);
+        TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
+        wait.setText(R.string.loading);
+        page.content.addView(wait);
+        Speech.whenReady(this, voiceReady);
+        Lexicon.load(this, () -> runOnUiThread(() -> Content.load(this, () -> {
+            if (isDestroyed()) return;
+            build();
+            start(saved);
+        })));
+    }
+
+    private final Runnable voiceReady = () -> {
+        if (isDestroyed()) return;
+        boolean first = !voiceAnswered;
+        voiceAnswered = true;
+        if (first && at < queue.size() && last == null) {
+            render();
+            say(false);
+        }
+    };
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putLong("seed", seed);
+        out.putInt("at", at);
+        out.putIntArray("best", best);
+    }
+
+    @Override protected void onStop() {
+        Speech.stop();
+        super.onStop();
+    }
+
+    @Override protected void onDestroy() {
+        Speech.cancel(voiceReady);
+        super.onDestroy();
+    }
+
+    private void build() {
+        String one = getIntent().getStringExtra(EXTRA_SENTENCE);
+        pool = new ArrayList<>();
+        if (one != null && !Text.clean(one).isEmpty()) {
+            String meaning = getIntent().getStringExtra(EXTRA_MEANING);
+            pool.add(new Stories.Line(Text.clean(one), meaning == null ? "" : meaning, ""));
+            return;
+        }
+        List<Stories.Line> all = new ArrayList<>(Stories.sentences(Content.stories(lang), store.myLevel(lang), 3, 12));
+        for (Stories.Line l : Phrases.lines(Content.phrases(), lang)) if (l.words() >= 3 && l.words() <= 12) all.add(l);
+        pool = all;
+    }
+
+    private void start(Bundle saved) {
+        queue.clear();
+        for (int i : SentenceDrills.round(pool.size(), Math.min(N, pool.size()), seed)) queue.add(pool.get(i));
+        best = new int[queue.size()];
+        java.util.Arrays.fill(best, -1);
+        at = 0;
+        if (saved != null) {
+            int[] b = saved.getIntArray("best");
+            if (b != null && b.length == best.length) best = b;
+            at = Math.max(0, Math.min(saved.getInt("at"), queue.size()));
+        }
+        last = null;
+        recorded = false;
+        render();
+        if (saved == null) say(false);
+    }
+
+    private void say(boolean slow) {
+        if (at >= queue.size() || !voiceAnswered || !Speech.has(lang)) return;
+        Speech.speak(this, queue.get(at).text, lang, slow ? Ui.SLOW_RATE : 1f);
+    }
+
+    private boolean canListen() {
+        return new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).resolveActivity(getPackageManager()) != null;
+    }
+
+    @SuppressWarnings("deprecation")
+    private void listen() {
+        Speech.stop();
+        String tag = lang == Lang.DE ? "de-DE" : "en-US";
+        Intent it = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        it.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        it.putExtra(RecognizerIntent.EXTRA_LANGUAGE, tag);
+        it.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, tag);
+        it.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        it.putExtra(RecognizerIntent.EXTRA_PROMPT, hideText ? getString(R.string.shadow_prompt_hidden) : queue.get(at).text);
+        try {
+            startActivityForResult(it, SPEECH);
+        } catch (RuntimeException e) {
+            android.widget.Toast.makeText(this, R.string.voice_unavailable, android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != SPEECH || result != RESULT_OK || data == null || at >= queue.size()) return;
+        List<String> heard = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+        if (heard == null) heard = new ArrayList<>();
+        heard(heard);
+    }
+
+    /** The recogniser's guesses for the sentence shown. */
+    void heard(List<String> guesses) {
+        last = Shadowing.score(queue.get(at).text, guesses, lang);
+        best[at] = Math.max(best[at], last.percent);
+        if (last.percent >= Shadowing.GOOD) Feel.right(page.content);
+        render();
+        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+    }
+
+    private void next() {
+        record();
+        at++;
+        last = null;
+        recorded = false;
+        render();
+        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+        say(false);
+    }
+
+    /** A sentence tried counts once on the progress page: said well when its best try was good. */
+    private void record() {
+        if (recorded || at >= queue.size() || best[at] < 0) return;
+        recorded = true;
+        Store.notebook(this).practiced(best[at] >= Shadowing.GOOD, System.currentTimeMillis());
+    }
+
+    @Override protected void onPause() {
+        record();
+        super.onPause();
+    }
+
+    private void render() {
+        LinearLayout c = page.content;
+        c.removeAllViews();
+        if (pool.isEmpty()) {
+            TextView t = ui.text(15, ui.sub, Ui.REGULAR);
+            t.setText(R.string.drill_no_sentences);
+            c.addView(t);
+            return;
+        }
+        if (at >= queue.size()) {
+            done(c);
+            return;
+        }
+        Stories.Line l = queue.get(at);
+        if (queue.size() > 1) {
+            TextView count = ui.text(13, ui.sub, Ui.REGULAR);
+            count.setText(getString(R.string.n_of_m, at + 1, queue.size()));
+            c.addView(count, Page.full(0, ui.dp(8)));
+        }
+        TextView task = ui.text(14, ui.sub, Ui.REGULAR);
+        task.setText(R.string.shadow_task);
+        c.addView(task, Page.full(0, ui.dp(10)));
+
+        // the sentence: marked after a try; hidden (until a try) when the learner repeats from the ear
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
+        card.setBackground(ui.outline(ui.surface, ui.line, 16));
+        TextView sentence = ui.text(21, ui.text, Ui.MEDIUM);
+        sentence.setLineSpacing(0, 1.25f);
+        if (last != null) {
+            sentence.setText(marked(last));
+            sentence.setMovementMethod(LinkMovementMethod.getInstance());
+            sentence.setHighlightColor(0);
+        } else if (hideText) {
+            sentence.setText(R.string.shadow_hidden);
+            sentence.setTextColor(ui.sub);
+            sentence.setTextSize(16);
+        } else {
+            sentence.setText(l.text);
+        }
+        card.addView(sentence, Page.full());
+        String meaning = l.meaning(explain);
+        if (meaning != null && !meaning.isEmpty() && (!hideText || last != null)) {
+            TextView m = ui.text(14, ui.sub, Ui.REGULAR);
+            m.setText(meaning);
+            Ui.bidi(m);
+            card.addView(m, Page.full(ui.dp(6), 0));
+        }
+        c.addView(card, Page.full(0, ui.dp(12)));
+
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        boolean voice = voiceAnswered && Speech.has(lang);
+        if (voice) {
+            View play = ui.actionPill(Icons.Kind.PLAY, getString(R.string.listen_again));
+            play.setOnClickListener(v -> say(false));
+            row.addView(play);
+            View slowly = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.slow));
+            slowly.setOnClickListener(v -> say(true));
+            row.addView(slowly, gap());
+        }
+        TextView hide = ui.pill(getString(hideText ? R.string.shadow_show : R.string.shadow_hide), false);
+        hide.setOnClickListener(v -> {
+            hideText = !hideText;
+            getPreferences(MODE_PRIVATE).edit().putBoolean("hide", hideText).apply();
+            render();
+        });
+        row.addView(hide, voice ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        android.widget.HorizontalScrollView rowScroll = new android.widget.HorizontalScrollView(this);
+        rowScroll.setHorizontalScrollBarEnabled(false);
+        rowScroll.addView(row);
+        c.addView(rowScroll, Page.full(0, ui.dp(16)));
+        if (voiceAnswered && !voice) {
+            TextView t = ui.text(13, ui.sub, Ui.REGULAR);
+            t.setText(R.string.listen_no_voice);
+            c.addView(t, Page.full(0, ui.dp(12)));
+        }
+
+        if (last != null) result(c);
+
+        boolean canListen = canListen();
+        if (!canListen) {
+            TextView t = ui.text(14, ui.sub, Ui.REGULAR);
+            t.setText(R.string.shadow_no_recognizer);
+            c.addView(t, Page.full(0, ui.dp(12)));
+        }
+        LinearLayout actions = new LinearLayout(this);
+        actions.setGravity(Gravity.CENTER_VERTICAL);
+        if (canListen) {
+            LinearLayout mic = ui.actionPill(Icons.Kind.MIC, getString(last == null ? R.string.practice_say : R.string.shadow_again));
+            if (last == null || last.percent < Shadowing.GOOD) mic.setBackground(ui.ripple(ui.outline(ui.accentSoft, ui.accent, 24), 24));
+            mic.setOnClickListener(v -> listen());
+            actions.addView(mic);
+        }
+        boolean lastOne = at == queue.size() - 1;
+        TextView next = ui.pill(getString(last == null && canListen ? R.string.skip : lastOne ? R.string.done : R.string.next),
+                last != null && last.percent >= Shadowing.GOOD || !canListen);
+        next.setOnClickListener(v -> next());
+        actions.addView(next, canListen ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        c.addView(actions, Page.full(0, ui.dp(8)));
+    }
+
+    private LinearLayout.LayoutParams gap() {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        p.leftMargin = ui.dp(8);
+        return p;
+    }
+
+    private int close() {
+        return ui.dark ? 0xFFE6B450 : 0xFFA86A00;
+    }
+
+    /** The score, its verdict, what was heard and the colours' meaning. */
+    private void result(LinearLayout c) {
+        int band = Shadowing.band(last.percent);
+        int[] verdicts = {R.string.shadow_v0, R.string.shadow_v1, R.string.shadow_v2, R.string.shadow_v3};
+        TextView score = ui.text(22, band >= 2 ? ui.good : band == 1 ? close() : ui.danger, Ui.MEDIUM);
+        score.setText(getString(R.string.shadow_score, last.percent, getString(verdicts[band])));
+        c.addView(score, Page.full(0, ui.dp(4)));
+        if (best[at] > last.percent) {
+            TextView b = ui.text(13, ui.sub, Ui.REGULAR);
+            b.setText(getString(R.string.shadow_best, best[at]));
+            c.addView(b, Page.full(0, ui.dp(4)));
+        }
+        TextView heard = ui.text(14, ui.sub, Ui.REGULAR);
+        heard.setText(last.heard.isEmpty() ? getString(R.string.shadow_nothing) : getString(R.string.shadow_heard, last.heard));
+        c.addView(heard, Page.full(0, ui.dp(6)));
+        if (last.count(Shadowing.RIGHT) < last.words.size()) {
+            TextView legend = ui.text(13, ui.sub, Ui.REGULAR);
+            legend.setText(R.string.shadow_legend);
+            c.addView(legend, Page.full(0, ui.dp(14)));
+        }
+    }
+
+    /** The sentence with each word in its colour; a word not said right can be tapped to hear it alone. */
+    private CharSequence marked(Shadowing.Result r) {
+        String text = queue.get(at).text;
+        SpannableStringBuilder b = new SpannableStringBuilder(text);
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*").matcher(text);
+        int i = 0;
+        while (m.find() && i < r.marks.length) {
+            int mark = r.marks[i++];
+            int colour = mark == Shadowing.RIGHT ? ui.good : mark == Shadowing.CLOSE ? close() : ui.danger;
+            b.setSpan(new ForegroundColorSpan(colour), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            if (mark == Shadowing.RIGHT) continue;
+            String word = m.group();
+            b.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            b.setSpan(new UnderlineSpan(), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            b.setSpan(new ClickableSpan() {
+                @Override public void onClick(View v) {
+                    if (Speech.has(lang)) Speech.speak(ShadowingActivity.this, word, lang, Ui.SLOW_RATE);
+                }
+
+                @Override public void updateDrawState(TextPaint ds) {
+                    ds.setColor(colour);
+                    ds.setUnderlineText(true);
+                }
+            }, m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return b;
+    }
+
+    private void done(LinearLayout c) {
+        int tried = 0, sum = 0, well = 0;
+        for (int b : best)
+            if (b >= 0) {
+                tried++;
+                sum += b;
+                if (b >= Shadowing.GOOD) well++;
+            }
+        TextView t = ui.text(20, ui.text, Ui.MEDIUM);
+        t.setText(tried == 0 ? getString(R.string.shadow_none_tried) : getString(R.string.shadow_average, Math.round(sum / (float) tried)));
+        c.addView(t, Page.full(ui.dp(8), ui.dp(6)));
+        if (tried > 0) {
+            TextView n = ui.text(14, ui.sub, Ui.REGULAR);
+            n.setText(getString(R.string.shadow_well, well, tried));
+            c.addView(n, Page.full(0, ui.dp(16)));
+        }
+        LinearLayout row = new LinearLayout(this);
+        if (pool.size() > 1) {
+            TextView more = ui.pill(getString(R.string.drill_more), true);
+            more.setOnClickListener(v -> {
+                seed++;
+                start(null);
+            });
+            row.addView(more);
+        }
+        TextView close = ui.pill(getString(R.string.done), pool.size() <= 1);
+        close.setOnClickListener(v -> finish());
+        row.addView(close, pool.size() > 1 ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        c.addView(row, Page.full());
+    }
+}
