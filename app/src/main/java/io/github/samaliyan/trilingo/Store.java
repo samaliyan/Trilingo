@@ -329,6 +329,16 @@ final class Store {
         p.edit().putBoolean("offlineWifiOnly", b).apply();
     }
 
+    /** How words are reviewed (see {@link ReviewModes}): flashcards by default. */
+    int reviewMode() {
+        int m = p.getInt("reviewMode", ReviewModes.FLASH);
+        return m < 0 || m >= ReviewModes.COUNT ? ReviewModes.FLASH : m;
+    }
+
+    void setReviewMode(int m) {
+        p.edit().putInt("reviewMode", m).apply();
+    }
+
     /** A short vibration on right and wrong answers. */
     boolean haptics() {
         return p.getBoolean(K_HAPTICS, true);

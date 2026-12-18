@@ -63,6 +63,23 @@
     <!-- Settings -->
     <string name="back">Back</string>
     <string name="section_translation">Translation</string>
+    <string name="rm_flash">Flashcards</string>
+    <string name="rm_reverse">Meaning first</string>
+    <string name="rm_type">Type it</string>
+    <string name="rm_listen">Listen</string>
+    <string name="rm_sentence">In a sentence</string>
+    <string name="rm_mixed">Mixed</string>
+    <string name="rm_which_word">Which word is it? Think, then look.</string>
+    <string name="rm_word_in">The %1$s word for</string>
+    <string name="rm_listen_hint">Listen and write the %1$s word</string>
+    <string name="rm_fill_gap">The missing %1$s word</string>
+    <string name="rm_finding_sentence">Finding a sentence with this word…</string>
+    <string name="rm_type_word">Type the word</string>
+    <string name="rm_dont_know">I don\'t know – show me</string>
+    <string name="rm_you_typed">Not quite – you typed “%1$s”</string>
+    <string name="rm_now_you_know">Here it is – it comes back soon</string>
+    <string name="rm_note_article">the article is “%1$s”</string>
+    <string name="rm_note_form">the sentence needs another form of the word</string>
     <string name="section_offline">Without internet</string>
     <string name="offline_translation">Translate without internet</string>
     <string name="offline_hint">Used only when Google and MyMemory cannot be reached. Plainer than the online translation: one translation, no meanings.</string>

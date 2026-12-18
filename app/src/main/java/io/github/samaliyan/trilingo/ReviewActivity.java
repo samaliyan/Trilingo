@@ -263,30 +263,305 @@ public final class ReviewActivity extends Activity {
         Speech.speak(this, c.word, c.lang);
     }
 
+    // ------------------------------------------------------------------ review modes
+
+    /** The chosen way to review (see {@link ReviewModes}). */
+    private int mode() {
+        return new Store(this).reviewMode();
+    }
+
+    /**
+     * How to review, under the words to review: flashcards, meaning first, type the word, listen and type,
+     * a word in a sentence, or mixed. Kept for next time.
+     */
+    private View modeRow() {
+        int[] names = {R.string.rm_flash, R.string.rm_reverse, R.string.rm_type, R.string.rm_listen, R.string.rm_sentence, R.string.rm_mixed};
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        int cur = mode();
+        for (int i = 0; i < ReviewModes.COUNT; i++) {
+            final int m = i;
+            boolean on = m == cur;
+            TextView chip = ui.pill(getString(names[i]), on);
+            chip.setAllCaps(false);
+            chip.setSelected(on);
+            chip.setContentDescription(getString(on ? R.string.review_scope_on : R.string.review_scope, getString(names[i])));
+            chip.setOnClickListener(v -> {
+                if (m == mode()) return;
+                new Store(this).setReviewMode(m);
+                Feel.tick(v);
+                front();
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+            lp.rightMargin = ui.dp(8);
+            row.addView(chip, lp);
+        }
+        hs.addView(row);
+        if (cur >= 3) hs.post(() -> hs.scrollTo(row.getChildAt(cur).getLeft() - ui.dp(16), 0));
+        return hs;
+    }
+
+    /** Cards for which no sentence was found this session (not asked again). */
+    private final java.util.Set<String> noSentence = new java.util.HashSet<>();
+
+    private ReviewModes.Cloze cloze(Notebook.Card c) {
+        return c.example.isEmpty() ? null : ReviewModes.cloze(c.example, c.word, c.lang);
+    }
+
+    private boolean online() {
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        android.net.Network n = cm == null ? null : cm.getActiveNetwork();
+        return n != null;
+    }
+
     private void front() {
+        if (queue.isEmpty()) return;
         Notebook.Card c = queue.get(0);
         LinearLayout content = page.content;
         content.removeAllViews();
-        // the choice of words before the first card of a session
+        // the choice of words and of the way to review, before the first card of a session
         View scopes = done == 0 ? scopeRow() : null;
         if (scopes != null) content.addView(scopes, Page.full(0, ui.dp(4)));
-        View front = card(c);
+        if (done == 0) content.addView(modeRow(), Page.full(ui.dp(4), ui.dp(4)));
+        boolean sentence = cloze(c) != null || (!noSentence.contains(c.key()) && online() && c.lang != Lang.FA);
+        int m = ReviewModes.forCard(mode(), c, Speech.has(c.lang), sentence);
+        if (m == ReviewModes.SENTENCE && cloze(c) == null) {
+            findSentence(c);
+            return;
+        }
+        View front;
+        if (m == ReviewModes.FLASH) front = card(c);
+        else if (m == ReviewModes.LISTEN) front = listenCard(c);
+        else if (m == ReviewModes.SENTENCE) front = sentenceCard(c, cloze(c));
+        else front = meaningCard(c);
         content.addView(front, Page.full(ui.dp(8), 0));
         Feel.appear(front);
+        if (ReviewModes.typed(m)) {
+            ReviewModes.Cloze z = m == ReviewModes.SENTENCE ? cloze(c) : null;
+            content.addView(answerRow(c, z == null ? c.word : z.answer, z == null ? null : c.word),
+                    Page.full(ui.dp(16), 0));
+            if (m == ReviewModes.LISTEN) speak(c);
+            return;
+        }
         TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
-        hint.setText(R.string.review_think);
+        hint.setText(m == ReviewModes.REVERSE ? R.string.rm_which_word : R.string.review_think);
         hint.setGravity(Gravity.CENTER);
         content.addView(hint, Page.full(ui.dp(16), 0));
         TextView show = ui.pill(getString(R.string.show_answer), true);
-        show.setOnClickListener(v -> back());
+        show.setOnClickListener(v -> back(Notebook.GOOD, null, 0));
         content.addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
         ((LinearLayout.LayoutParams) show.getLayoutParams()).topMargin = ui.dp(20);
     }
 
-    private void back() {
+    /** A real sentence with the word, from Tatoeba, kept on the card; without one the card is typed instead. */
+    private void findSentence(Notebook.Card c) {
+        LinearLayout content = page.content;
+        TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
+        wait.setText(R.string.rm_finding_sentence);
+        wait.setGravity(Gravity.CENTER);
+        content.addView(wait, Page.full(ui.dp(48), 0));
+        final String key = c.key();
+        Net.run(() -> {
+            for (String f : new String[]{Examples.FILTERS[1], Examples.FILTERS[2]}) {
+                List<Examples.Candidate> all = Examples.parse(Engine.NET.get(Examples.url(c.word, c.lang, f), Engine.TIMEOUT), c.lang);
+                for (Examples.Example e : Examples.select(all, c.lang, null, 6)) {
+                    if (ReviewModes.cloze(e.text, c.word, c.lang) == null) continue;
+                    String tr = e.translations.get(Lang.FA);
+                    if (tr == null) tr = e.translations.get(c.lang == Lang.EN ? Lang.DE : Lang.EN);
+                    return new String[]{e.text, tr == null ? "" : tr};
+                }
+            }
+            return null;
+        }, (found, err) -> {
+            if (isDestroyed() || queue.isEmpty() || !queue.get(0).key().equals(key)) return;
+            if (found != null) nb.setExample(c, found[0], found[1]);
+            else noSentence.add(key);
+            front();
+        });
+    }
+
+    /** The meaning, to recall the word from (meaning first, type the word). */
+    private LinearLayout meaningCard(Notebook.Card c) {
+        page.title.setText(getString(R.string.review_progress, done + 1, total));
+        LinearLayout box = frontBox();
+        TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
+        meta.setText(getString(R.string.rm_word_in, c.lang.label));
+        box.addView(meta);
+        String[] lines = c.back.split("\n");
+        for (int i = 0; i < lines.length && i < 3; i++) {
+            TextView t = ui.text(i == 0 ? 24 : 18, i == 0 ? ui.text : ui.sub, i == 0 ? Ui.MEDIUM : Ui.REGULAR);
+            t.setText(lines[i]);
+            t.setGravity(Gravity.CENTER);
+            Ui.bidi(t);
+            t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+            box.addView(t, Page.full(ui.dp(i == 0 ? 14 : 6), 0));
+        }
+        return box;
+    }
+
+    /** A speaker to hear the word again (listen and type). */
+    private LinearLayout listenCard(Notebook.Card c) {
+        page.title.setText(getString(R.string.review_progress, done + 1, total));
+        LinearLayout box = frontBox();
+        TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
+        meta.setText(getString(R.string.rm_listen_hint, c.lang.label));
+        box.addView(meta);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER);
+        LinearLayout play = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.listen));
+        play.setOnClickListener(v -> speak(c));
+        row.addView(play);
+        LinearLayout slow = ui.actionPill(Icons.Kind.PLAY, getString(R.string.slowly));
+        slow.setOnClickListener(v -> Speech.speak(this, c.word, c.lang, 0.6f));
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sp.leftMargin = ui.dp(10);
+        row.addView(slow, sp);
+        box.addView(row, Page.full(ui.dp(18), 0));
+        return box;
+    }
+
+    /** The sentence with a gap, and its translation as the hint. */
+    private LinearLayout sentenceCard(Notebook.Card c, ReviewModes.Cloze z) {
+        page.title.setText(getString(R.string.review_progress, done + 1, total));
+        LinearLayout box = frontBox();
+        TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
+        meta.setText(getString(R.string.rm_fill_gap, c.lang.label));
+        box.addView(meta);
+        TextView t = ui.text(21, ui.text, Ui.REGULAR);
+        t.setText(z.gapped());
+        t.setLineSpacing(0, 1.25f);
+        t.setGravity(Gravity.CENTER);
+        t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        box.addView(t, Page.full(ui.dp(14), 0));
+        String hint = c.exampleTr.isEmpty() ? c.back.split("\n")[0] : c.exampleTr;
+        TextView h = ui.text(15, ui.sub, Ui.REGULAR);
+        h.setText(hint);
+        Ui.bidi(h);
+        h.setGravity(Gravity.CENTER);
+        h.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        h.setLineSpacing(0, 1.2f);
+        box.addView(h, Page.full(ui.dp(10), 0));
+        return box;
+    }
+
+    private LinearLayout frontBox() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+        box.setBackground(ui.round(ui.surface, 22));
+        box.setPadding(ui.dp(20), ui.dp(28), ui.dp(20), ui.dp(24));
+        box.setMinimumHeight(ui.dp(200));
+        return box;
+    }
+
+    /** The field to type the word in, with Check; "I don't know" shows the answer as wrong. */
+    private View answerRow(Notebook.Card c, String expected, String base) {
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.EditText in = new android.widget.EditText(this);
+        in.setHint(R.string.rm_type_word);
+        in.setHintTextColor(ui.sub);
+        in.setTextColor(ui.text);
+        ui.textSize(in, 18);
+        in.setSingleLine(true);
+        in.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        in.setBackground(ui.outline(ui.bg, ui.line, 12));
+        in.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        in.setContentDescription(getString(R.string.rm_type_word));
+        row.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView check = ui.pill(getString(R.string.check), true);
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        cp.leftMargin = ui.dp(10);
+        row.addView(check, cp);
+        col.addView(row, Page.full());
+        TextView skip = ui.text(14, ui.accent, Ui.MEDIUM);
+        skip.setText(R.string.rm_dont_know);
+        skip.setPadding(ui.dp(4), ui.dp(14), ui.dp(4), ui.dp(8));
+        skip.setGravity(Gravity.CENTER);
+        col.addView(skip, Page.full());
+        boolean[] went = {false};
+        Runnable run = () -> {
+            if (went[0]) return;
+            String typed = in.getText().toString();
+            if (Text.clean(typed).isEmpty()) {
+                in.requestFocus();
+                Feel.wrong(in);
+                return;
+            }
+            went[0] = true;
+            hideKeyboard(in);
+            Dictation.Result r = ReviewModes.check(expected, base, typed, c.lang, Lexicon.nouns());
+            boolean ok = r.grade == Dictation.Grade.RIGHT;
+            if (ok) Feel.right(col);
+            else Feel.wrong(col);
+            CharSequence msg = ok ? getString(R.string.correct)
+                    : r.grade == Dictation.Grade.ALMOST ? getString(R.string.almost, note(r.note))
+                    : getString(R.string.rm_you_typed, typed.trim());
+            int color = ok ? green() : r.grade == Dictation.Grade.ALMOST ? ui.accent : ui.danger;
+            back(ReviewModes.suggested(r.grade), msg, color);
+        };
+        check.setOnClickListener(v -> run.run());
+        in.setOnEditorActionListener((v, id, ev) -> {
+            run.run();
+            return true;
+        });
+        skip.setOnClickListener(v -> {
+            if (went[0]) return;
+            went[0] = true;
+            hideKeyboard(in);
+            back(Notebook.AGAIN, getString(R.string.rm_now_you_know), ui.sub);
+        });
+        in.requestFocus();
+        in.postDelayed(() -> {
+            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (im != null && !isDestroyed()) im.showSoftInput(in, 0);
+        }, 200);
+        return col;
+    }
+
+    private void hideKeyboard(View v) {
+        android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (im != null) im.hideSoftInputFromWindow(v.getWindowToken(), 0);
+    }
+
+    private int green() {
+        return ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
+    }
+
+    private String note(String n) {
+        switch (n) {
+            case Dictation.NOTE_CAPITAL: return getString(R.string.note_capital);
+            case Dictation.NOTE_UMLAUT: return getString(R.string.note_umlaut);
+            case Dictation.NOTE_TYPO: return getString(R.string.note_typo);
+            case "article": return getString(R.string.note_article);
+            case ReviewModes.NOTE_FORM: return getString(R.string.rm_note_form);
+            default:
+                if (n.startsWith(ReviewModes.NOTE_ARTICLE)) return getString(R.string.rm_note_article, n.substring(ReviewModes.NOTE_ARTICLE.length()));
+                return n;
+        }
+    }
+
+    /**
+     * The whole card: the word (with its article and voice), its meaning and the sentence it was asked in.
+     * {@code suggested}: the answer button shown as the main one (what a typed answer earned);
+     * {@code result}: how the typed answer was judged, above the card (null for flashcards).
+     */
+    private void back(int suggested, CharSequence result, int resultColor) {
         Notebook.Card c = queue.get(0);
         LinearLayout content = page.content;
         content.removeAllViews();
+        if (result != null) {
+            TextView r = ui.text(16, resultColor, Ui.MEDIUM);
+            r.setText(result);
+            r.setGravity(Gravity.CENTER);
+            Ui.bidi(r);
+            r.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+            content.addView(r, Page.full(ui.dp(8), ui.dp(4)));
+        }
         LinearLayout box = card(c);
         View sep = new View(this);
         sep.setBackgroundColor(ui.line);
@@ -300,6 +575,28 @@ public final class ReviewActivity extends Activity {
             t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             box.addView(t, Page.full(ui.dp(12), 0));
         }
+        ReviewModes.Cloze z = cloze(c);
+        if (z != null) {
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(z.before);
+            int at = sb.length();
+            sb.append(z.answer);
+            sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at, sb.length(), 0);
+            sb.append(z.after);
+            TextView ex = ui.text(15, ui.sub, Ui.REGULAR);
+            ex.setText(sb);
+            ex.setLineSpacing(0, 1.2f);
+            ex.setGravity(Gravity.CENTER);
+            ex.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+            box.addView(ex, Page.full(ui.dp(16), 0));
+            if (!c.exampleTr.isEmpty()) {
+                TextView tr = ui.text(14, ui.sub, Ui.REGULAR);
+                tr.setText(c.exampleTr);
+                Ui.bidi(tr);
+                tr.setGravity(Gravity.CENTER);
+                tr.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+                box.addView(tr, Page.full(ui.dp(4), 0));
+            }
+        }
         content.addView(box, Page.full(ui.dp(8), 0));
         flip(box);
         if (Speech.has(c.lang)) speak(c);       // said by itself only when there is a voice
@@ -308,7 +605,7 @@ public final class ReviewActivity extends Activity {
         q.setText(R.string.review_how);
         q.setGravity(Gravity.CENTER);
         content.addView(q, Page.full(ui.dp(18), ui.dp(8)));
-        String[] when = Notebook.preview(c);
+        String[] when = Notebook.preview(c, System.currentTimeMillis());
         int[] names = {R.string.again, R.string.good, R.string.easy};
         LinearLayout row = new LinearLayout(this);
         for (int i = 0; i < 3; i++) {
@@ -317,7 +614,7 @@ public final class ReviewActivity extends Activity {
             b.setOrientation(LinearLayout.VERTICAL);
             b.setGravity(Gravity.CENTER);
             b.setMinimumHeight(ui.dp(64));
-            boolean main = i == 1;
+            boolean main = i == suggested;
             b.setBackground(ui.ripple(main ? ui.round(ui.accent, 18) : ui.outline(ui.surface, ui.line, 18), 18));
             TextView n = ui.text(16, main ? ui.onAccent : i == 0 ? ui.danger : ui.text, Ui.MEDIUM);
             n.setText(names[i]);

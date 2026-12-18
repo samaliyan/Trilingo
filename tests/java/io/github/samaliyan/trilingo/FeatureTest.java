@@ -43,6 +43,8 @@ public class FeatureTest {
         learnerCheck();
         reviewScope();
         offlineFallback();
+        fsrs();
+        reviewModes();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -1355,5 +1357,104 @@ public class FeatureTest {
         } catch (Engine.Failure e) {
             ok(e.offline, "offline: failing fallback → still offline");
         }
+    }
+
+    /** 1.70: FSRS scheduling; older cards keep their progress. */
+    static void fsrs() {
+        long day = Notebook.DAY, t0 = 1_000_000_000_000L;
+        // recall falls with time, 90% after one stability
+        ok(Math.abs(Fsrs.recall(10, 10) - 0.9) < 0.001, "fsrs: 90% after S days");
+        eq(10.0, Fsrs.interval(10), "fsrs: interval = stability at 90%");
+        ok(Fsrs.initDifficulty(Fsrs.AGAIN) > Fsrs.initDifficulty(Fsrs.EASY), "fsrs: again → harder");
+        // a word always known grows faster than a word often forgotten
+        Notebook.Card easy = card(), hard = card();
+        long t = t0;
+        Notebook.grade(easy, Notebook.GOOD, t);
+        Notebook.grade(hard, Notebook.AGAIN, t);
+        Notebook.grade(hard, Notebook.GOOD, t + 10 * Notebook.MINUTE);
+        for (int i = 0; i < 4; i++) {
+            Notebook.grade(easy, Notebook.GOOD, easy.due);
+            Notebook.grade(hard, Notebook.GOOD, hard.due);
+        }
+        ok(easy.interval > hard.interval, "fsrs: known word further than a forgotten one: " + easy.interval + " > " + hard.interval);
+        ok(easy.difficulty < hard.difficulty, "fsrs: difficulty follows the lapses");
+        ok(easy.interval <= Fsrs.MAX_DAYS, "fsrs: capped");
+        // remembered after a long time (late) → pushed out further than on time
+        Notebook.Card a = card(), b = card();
+        Notebook.grade(a, Notebook.GOOD, t0);
+        Notebook.grade(b, Notebook.GOOD, t0);
+        Notebook.grade(a, Notebook.GOOD, t0 + day);
+        Notebook.grade(b, Notebook.GOOD, t0 + day);
+        Notebook.grade(a, Notebook.GOOD, a.due);
+        Notebook.grade(b, Notebook.GOOD, b.due + 20 * day);
+        ok(b.stability > a.stability, "fsrs: a late success counts more");
+        // an older card (×2.5 intervals) keeps its progress: about its interval again
+        Notebook.Card old = card();
+        old.reps = 4;
+        old.interval = 15;
+        old.due = t0;
+        Notebook.migrate(old);
+        eq(t0 - 15 * day, old.last, "fsrs: older card's last review");
+        Notebook.grade(old, Notebook.GOOD, t0);
+        ok(old.interval > 15 && old.interval < 80, "fsrs: older card goes on from its interval: " + old.interval);
+        // saved and read back
+        java.io.File f;
+        try {
+            f = java.io.File.createTempFile("fsrs", ".json");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        f.delete();
+        Notebook n = new Notebook(f);
+        n.save(Lang.DE, "Haus", "house", "", t0);
+        Notebook.Card c = n.get(Lang.DE, "Haus");
+        n.answer(c, Notebook.GOOD, t0);
+        n.answer(c, Notebook.GOOD, t0 + day);
+        Notebook.Card r = new Notebook(f).get(Lang.DE, "Haus");
+        ok(r != null && Math.abs(r.stability - c.stability) < 0.001 && r.last == c.last
+                && Math.abs(r.difficulty - c.difficulty) < 0.001, "fsrs: state kept in the file");
+        f.delete();
+    }
+
+    static Notebook.Card card() {
+        Notebook.Card c = new Notebook.Card();
+        c.lang = Lang.DE;
+        c.word = "x";
+        c.back = "y";
+        return c;
+    }
+
+    /** 1.70: review modes — typed answers and sentences with a gap. */
+    static void reviewModes() {
+        ReviewModes.Cloze z = ReviewModes.cloze("Ich gehe nach Hause.", "gehen", Lang.DE);
+        ok(z != null && z.answer.equals("gehe") && z.gapped().equals("Ich _____ nach Hause."), "cloze: a form of the verb");
+        z = ReviewModes.cloze("Das Haus ist alt.", "das Haus", Lang.DE);
+        ok(z != null && z.answer.equals("Haus"), "cloze: the noun without its article");
+        z = ReviewModes.cloze("She likes houses.", "house", Lang.EN);
+        ok(z != null && z.answer.equals("houses"), "cloze: English plural");
+        eq(null, ReviewModes.cloze("Er schläft.", "Haus", Lang.DE), "cloze: word not there");
+        z = ReviewModes.cloze("I want to give up.", "to give up", Lang.EN);
+        eq(null, z, "cloze: phrases are not gapped");
+        eq(Dictation.Grade.RIGHT, ReviewModes.check("Haus", null, "das Haus", Lang.DE, null).grade, "type: article may be typed");
+        eq(Dictation.Grade.RIGHT, ReviewModes.check("Haus", null, "Haus", Lang.DE, null).grade, "type: or left out");
+        eq(Dictation.Grade.ALMOST, ReviewModes.check("Haus", null, "haus", Lang.DE, null).grade, "type: German capital");
+        eq(Dictation.Grade.ALMOST, ReviewModes.check("gehe", "gehen", "gehen", Lang.DE, null).grade, "sentence: the dictionary form is almost");
+        eq(ReviewModes.NOTE_FORM, ReviewModes.check("gehe", "gehen", "gehen", Lang.DE, null).note, "sentence: told why");
+        eq(Dictation.Grade.WRONG, ReviewModes.check("Haus", null, "Hund", Lang.DE, null).grade, "type: wrong word");
+        eq(Notebook.AGAIN, ReviewModes.suggested(Dictation.Grade.WRONG), "wrong → again");
+        eq(Notebook.GOOD, ReviewModes.suggested(Dictation.Grade.ALMOST), "almost → good");
+        Notebook.Card c = card();
+        eq(ReviewModes.FLASH, ReviewModes.forCard(ReviewModes.MIXED, c, true, true), "mixed: a new word as a flashcard");
+        c.reps = 3;
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
+        for (int i = 0; i < 10; i++) {
+            c.reps = 3 + i;
+            int m = ReviewModes.forCard(ReviewModes.MIXED, c, false, false);
+            ok(m != ReviewModes.LISTEN && m != ReviewModes.SENTENCE, "mixed: no listening without a voice, no sentence without one");
+            seen.add(ReviewModes.forCard(ReviewModes.MIXED, c, true, true));
+        }
+        ok(seen.size() >= 4, "mixed: the modes change " + seen);
+        eq(ReviewModes.TYPE, ReviewModes.forCard(ReviewModes.LISTEN, c, false, true), "listen without a voice → type");
+        eq(ReviewModes.TYPE, ReviewModes.forCard(ReviewModes.SENTENCE, c, true, false), "sentence without one → type");
     }
 }

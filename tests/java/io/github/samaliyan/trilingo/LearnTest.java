@@ -559,17 +559,21 @@ public final class LearnTest {
         List<Notebook.Card> due = m.due(null, null, now + 10, 20);
         eq(2, due.size(), "new words are due");
         Notebook.Card c = due.get(0);
-        String[] p = Notebook.preview(c);
+        String[] p = Notebook.preview(c, now);
         eq("10 min", p[0], "again → 10 min");
-        eq("1 day", p[1], "good → 1 day");
-        eq("4 days", p[2], "easy → 4 days");
+        eq("1 day", p[1], "good → 1 day (a new word's first step)");
+        eq("16 days", p[2], "easy → FSRS's first stability for easy");
         m.answer(c, Notebook.GOOD, now);
         eq(1, m.due(null, null, now + 10, 20).size(), "answered word not due");
         eq(2, m.due(null, null, now + Notebook.DAY + 1, 20).size(), "due again after a day");
-        m.answer(c, Notebook.GOOD, now);
-        eq("2.500", String.format(java.util.Locale.ROOT, "%.3f", c.interval), "interval grows (×2.5)");
-        m.answer(c, Notebook.AGAIN, now);
+        m.answer(c, Notebook.GOOD, now + Notebook.DAY);
+        ok(c.interval >= 4 && c.interval <= 8, "interval grows after a day: " + c.interval);
+        double good = c.interval;
+        String[] q = Notebook.preview(c, now + Notebook.DAY + Math.round(good * Notebook.DAY));
+        ok(days(q[2]) > days(q[1]) && days(q[1]) > good, "easy > good > the last interval: " + java.util.Arrays.toString(q));
+        m.answer(c, Notebook.AGAIN, now + 2 * Notebook.DAY);
         eq(0.0, c.interval, "again resets");
+        ok(c.stability > 0 && c.stability < 3, "forgotten: low stability " + c.stability);
         eq(1, c.lapses, "lapse counted");
         // recent lookups join the review without being saved
         Lookup l = new Lookup("Haus", Lang.DE, Arrays.asList(new Lookup.Result(Lang.EN, "house", Collections.emptyList())), "Google", now);
@@ -944,5 +948,12 @@ public final class LearnTest {
         StringBuilder b = new StringBuilder();
         for (String[] x : l) b.append(x[0]).append(" / ");
         return b.toString();
+    }
+
+    /** "6 days" → 6, "2 months" → 60. */
+    static double days(String when) {
+        String[] w = when.split(" ");
+        double n = Double.parseDouble(w[0]);
+        return w[1].startsWith("min") ? n / 1440 : w[1].startsWith("day") ? n : w[1].startsWith("month") ? n * 30 : n * 365;
     }
 }

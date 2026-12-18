@@ -752,6 +752,28 @@ if [ -n "$(nfind "All" "^All · [0-9]+$")" ]; then
   tap "review scope All" "^All · [0-9]+$"
   sleep 2
 fi
+# 1.70: ways to review — type the word from its meaning, judged, with the answer buttons after it
+if [ -n "$(nfind "Type it" "^Type it$")" ]; then
+  log "ok: review modes shown"
+  tap "Type it mode" "^Type it$"
+  sleep 1
+  wait_for "type field" "^Type the word$" 5
+  shot 03z7b_review_type 1
+  type_text "qqzz"
+  tap "Check" "^Check$"
+  sleep 1
+  wait_for "judged wrong" "^Not quite.*" 5
+  expect "Again suggested" "^Again, .*"
+  shot 03z7c_review_typed 1
+  tap "Again" "^Again, .*"
+  sleep 1
+  # back to flashcards (the choice is kept for next time)
+  scroll_top
+  tap "Flashcards mode" "^Flashcards$"
+  sleep 1
+else
+  fail "no review modes"
+fi
 if [ -n "$(nfind "Show answer")" ]; then
   tap "Show answer"
   shot 03z8_review_back 1

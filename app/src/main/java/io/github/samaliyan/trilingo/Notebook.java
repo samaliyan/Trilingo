@@ -18,8 +18,8 @@ import java.util.Map;
  * Saved words (with folders) and the spaced-repetition state of every word that was reviewed.
  * One JSON file. Pure Java; used on the UI thread.
  *
- * Review: "Again" shows the word again in a few minutes, "Good" doubles (×2.5) the interval,
- * "Easy" stretches it more. A new word starts with 1 day after "Good" and 4 days after "Easy".
+ * Review: "Again" shows the word again in a few minutes; "Good" and "Easy" set the next review with FSRS
+ * (see {@link Fsrs}): when the chance of still knowing the word falls to 90%.
  */
 final class Notebook {
     static final long MINUTE = 60_000L, DAY = 24 * 60 * MINUTE;
@@ -33,6 +33,11 @@ final class Notebook {
         long added, due;
         double interval;          // days
         int reps, lapses;
+        /** FSRS memory state (see {@link Fsrs}): days until recall falls to 90%, 1…10, last answer's time. */
+        double stability, difficulty;
+        long last;
+        /** A real sentence with the word (from the text it was saved from, or from Tatoeba) and its translation. */
+        String example = "", exampleTr = "";
 
         String key() {
             return key(lang, word);
@@ -239,6 +244,14 @@ final class Notebook {
         save();
     }
 
+    /** A sentence with the word (from Tatoeba, or the text it was saved from) and its translation, kept. */
+    void setExample(Card c, String sentence, String translation) {
+        if (c == null || sentence == null || sentence.trim().isEmpty()) return;
+        c.example = sentence.trim();
+        c.exampleTr = translation == null ? "" : translation.trim();
+        if (cards.get(c.key()) == c) save();            // a recent word's card is kept once it is answered
+    }
+
     /** Saved words that still have no translation. */
     List<Card> withoutBack() {
         List<Card> out = new ArrayList<>();
@@ -274,6 +287,9 @@ final class Notebook {
                 c.interval = o.interval;
                 c.reps = o.reps;
                 c.lapses = o.lapses;
+                c.stability = o.stability;
+                c.difficulty = o.difficulty;
+                c.last = o.last;
             }
             if (o.saved && !c.saved) {
                 added++;
@@ -281,6 +297,10 @@ final class Notebook {
                 c.folder = o.folder;
             }
             if (c.back.isEmpty()) c.back = o.back;
+            if (c.example.isEmpty()) {
+                c.example = o.example;
+                c.exampleTr = o.exampleTr;
+            }
             if (c.folder.isEmpty() && c.saved) c.folder = o.folder;
             if (o.added > 0 && (c.added == 0 || o.added < c.added)) c.added = o.added;
         }
@@ -389,13 +409,13 @@ final class Notebook {
         save();
     }
 
-    /** When the card would come back for each answer ("10 min", "1 day", "4 days"), for the buttons. */
-    static String[] preview(Card c) {
+    /** When the card would come back for each answer ("10 min", "1 day", "16 days"), for the buttons. */
+    static String[] preview(Card c, long now) {
         String[] out = new String[3];
         for (int g = 0; g < 3; g++) {
             Card x = copy(c);
-            grade(x, g, 0);
-            out[g] = when(x.due);
+            grade(x, g, now);
+            out[g] = when(x.due - now);
         }
         return out;
     }
@@ -405,6 +425,10 @@ final class Notebook {
         x.interval = c.interval;
         x.reps = c.reps;
         x.lapses = c.lapses;
+        x.stability = c.stability;
+        x.difficulty = c.difficulty;
+        x.last = c.last;
+        x.due = c.due;
         return x;
     }
 
@@ -412,22 +436,52 @@ final class Notebook {
         if (ms < DAY) return Math.max(1, ms / MINUTE) + " min";
         long d = Math.round((double) ms / DAY);
         if (d < 31) return d + (d == 1 ? " day" : " days");
-        long m = Math.round(d / 30.0);
-        return m + (m == 1 ? " month" : " months");
+        if (d < 365) {
+            long m = Math.round(d / 30.0);
+            return m + (m == 1 ? " month" : " months");
+        }
+        double y = Math.round(d / 36.5) / 10.0;
+        return (y == Math.rint(y) ? String.valueOf((long) y) : String.valueOf(y)) + (y == 1 ? " year" : " years");
     }
 
-    /** Applies an answer: sets the next due time. */
+    /**
+     * A card reviewed with an older version (×2.5 intervals) gets an FSRS state from what it had: its interval
+     * as the stability, a difficulty that grows with its lapses, and the last review where its interval began.
+     */
+    static void migrate(Card c) {
+        if (c.stability > 0 || c.reps == 0) return;
+        c.stability = Math.max(0.5, c.interval);
+        c.difficulty = Math.min(10, Fsrs.initDifficulty(Fsrs.GOOD) + 0.8 * c.lapses);
+        c.last = c.interval > 0 ? c.due - Math.round(c.interval * DAY) : c.due - 10 * MINUTE;
+    }
+
+    /**
+     * Applies an answer: updates the card's memory state (FSRS) and sets the next due time. "Again" brings the
+     * word back in 10 minutes; a new word answered "Good" comes back the next day (a first step, as in Anki);
+     * after that the next review is when the chance of still knowing it falls to 90%.
+     */
     static void grade(Card c, int answer, long now) {
-        if (answer == AGAIN) {
+        int g = answer == AGAIN ? Fsrs.AGAIN : answer == EASY ? Fsrs.EASY : Fsrs.GOOD;
+        boolean fresh = c.reps == 0;
+        migrate(c);
+        if (fresh || c.stability <= 0) {
+            c.stability = Fsrs.initStability(g);
+            c.difficulty = Fsrs.initDifficulty(g);
+        } else {
+            double days = c.last > 0 ? Math.max(0, (now - c.last) / (double) DAY) : c.interval;
+            c.stability = c.last > 0 && days < 1 ? Fsrs.sameDayStability(c.stability, g)
+                    : Fsrs.nextStability(c.difficulty, c.stability, days, g);
+            c.difficulty = Fsrs.nextDifficulty(c.difficulty, g);
+        }
+        c.last = now;
+        if (g == Fsrs.AGAIN) {
             c.lapses++;
             c.interval = 0;
             c.due = now + 10 * MINUTE;
         } else {
-            double next;
-            if (c.interval < 1) next = answer == EASY ? 4 : 1;
-            else next = c.interval * (answer == EASY ? 3.5 : 2.5);
-            c.interval = Math.min(365, next);
-            c.due = now + Math.round(c.interval * DAY);
+            double days = fresh && g == Fsrs.GOOD ? 1 : Fsrs.interval(c.stability);
+            c.interval = days;
+            c.due = now + Math.round(days * DAY);
         }
         c.reps++;
     }
@@ -561,6 +615,12 @@ final class Notebook {
                 c.interval = Json.num(x, "i", 0);
                 c.reps = (int) Json.num(x, "r", 0);
                 c.lapses = (int) Json.num(x, "x", 0);
+                c.stability = Json.num(x, "st", 0);
+                c.difficulty = Json.num(x, "df", 0);
+                c.last = (long) Json.num(x, "lr", 0);
+                c.example = orEmpty(Json.str(x, "e"));
+                c.exampleTr = orEmpty(Json.str(x, "et"));
+                migrate(c);                                       // reviewed with an older version
                 if (!c.saved && c.reps == 0) continue;           // a recent word never reviewed (older versions kept these)
                 cards.put(c.key(), c);
             }
@@ -591,7 +651,14 @@ final class Notebook {
                     .append(",\"b\":").append(Json.quote(c.back)).append(",\"f\":").append(Json.quote(c.folder))
                     .append(",\"s\":").append(c.saved ? 1 : 0).append(",\"a\":").append(c.added).append(",\"d\":").append(c.due)
                     .append(",\"i\":").append(String.format(Locale.ROOT, "%.3f", c.interval)).append(",\"r\":").append(c.reps)
-                    .append(",\"x\":").append(c.lapses).append('}');
+                    .append(",\"x\":").append(c.lapses);
+            if (c.stability > 0)
+                b.append(",\"st\":").append(String.format(Locale.ROOT, "%.4f", c.stability))
+                        .append(",\"df\":").append(String.format(Locale.ROOT, "%.4f", c.difficulty))
+                        .append(",\"lr\":").append(c.last);
+            if (!c.example.isEmpty())
+                b.append(",\"e\":").append(Json.quote(c.example)).append(",\"et\":").append(Json.quote(c.exampleTr));
+            b.append('}');
         }
         b.append("],\"log\":").append(progress.toJson(System.currentTimeMillis())).append('}');
         return b.toString();
