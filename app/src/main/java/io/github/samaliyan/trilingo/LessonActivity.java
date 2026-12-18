@@ -365,7 +365,8 @@ public final class LessonActivity extends Activity {
             case LessonCards.EXPLAIN: explainCard(box, card, ex); break;
             case LessonCards.TABLE:
                 box.addView(label(getString(R.string.grammar_table)));
-                box.addView(table(true), Page.full(ui.dp(14), 0));
+                for (int t = 0; t < lesson.tables.size(); t++)
+                    box.addView(table(t, true, Integer.MAX_VALUE), Page.full(ui.dp(14), 0));
                 break;
             case LessonCards.EXAMPLES:
                 box.addView(label(getString(R.string.examples)));
@@ -1433,7 +1434,11 @@ public final class LessonActivity extends Activity {
         // table
         if (!lesson.table.isEmpty()) {
             section(getString(R.string.grammar_table));
-            content.addView(table(false));
+            for (int t = 0; t < lesson.tables.size(); t++) {
+                View v = table(t, false, Integer.MAX_VALUE);
+                if (t > 0) ((LinearLayout.LayoutParams) v.getLayoutParams()).topMargin = ui.dp(12);
+                content.addView(v);
+            }
         }
 
         // examples
@@ -1491,19 +1496,20 @@ public final class LessonActivity extends Activity {
      * width and its cells wrap ({@link LessonCards#tableWidths}), so the other columns always have room.
      * Header row tinted, rows separated by thin lines; "*key parts*" of the cells highlighted.
      */
-    private View table(boolean inCard) {
-        return table(inCard, Integer.MAX_VALUE);
+    private View table(boolean inCard, int most) {
+        return table(0, inCard, most);
     }
 
-    /** The table's first {@code most} rows (the header counts). */
-    private View table(boolean inCard, int most) {
-        int cols = lesson.table.get(0).length;
-        int rows = Math.min(most, lesson.table.size());
+    /** Table {@code which} of the lesson (0 = the first), its first {@code most} rows (the header counts). */
+    private View table(int which, boolean inCard, int most) {
+        List<String[]> rowsOf = lesson.tables.get(which), markedOf = lesson.markedTables.get(which);
+        int cols = rowsOf.get(0).length;
+        int rows = Math.min(most, rowsOf.size());
         TextView[][] cells = new TextView[rows][cols];
         int[] natural = new int[cols], word = new int[cols];
         for (int r = 0; r < rows; r++) {
-            String[] row = lesson.table.get(r);
-            String[] marked = r < lesson.markedTable.size() ? lesson.markedTable.get(r) : row;
+            String[] row = rowsOf.get(r);
+            String[] marked = r < markedOf.size() ? markedOf.get(r) : row;
             for (int c = 0; c < cols; c++) {
                 TextView cell = ui.text(15, ui.text, r == 0 || c == 0 ? Ui.MEDIUM : Ui.REGULAR);
                 String text = c < row.length ? row[c] : "";

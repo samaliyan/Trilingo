@@ -639,7 +639,7 @@ title.en: The genitive case: des Mannes, der Frau
 title.de: Der Genitiv
 keys: Genitiv, genitive, ملکی, اضافه, des, eines, -s, -es, wessen, von, whose, of, Genitiv Endung, Peters, Klaus', apostrophe, کسره اضافه, حالت ملکی در آلمانی چیست, کی des بگویم, s آخر اسم برای مالکیت, Genitiv یا von
 words: des, eines, wessen, wegen, trotz, während, statt
-see: de-dative, de-prep-genitive, de-relative-clauses
+see: de-dative, de-article-declension, de-prep-genitive, de-relative-clauses
 --- fa
 Genitiv مالکیت را نشان می‌دهد (مثل کسره‌ی اضافه در فارسی: ماشینِ پدر): das Auto des Vaters.
 

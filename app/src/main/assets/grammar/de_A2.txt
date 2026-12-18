@@ -232,7 +232,7 @@ title.en: The dative case
 title.de: Der Dativ
 keys: Dativ, dative, مفعول غیرمستقیم, به کسی, dem, der, einem, einer, den -n, wem, Dativ Plural, meinem, meiner, keinem, indirektes Objekt, حالت دتیو چیست, کی از dem استفاده کنم, wem یا wen, چرا جمع دتیو n می‌گیرد
 words: dem, einem, einer, meinem, meiner, ihm, ihr, ihnen, keinem, meinen
-see: de-nominative-accusative, de-prep-dative, de-dative-verbs, de-pronouns-cases, de-object-order, de-n-declension
+see: de-nominative-accusative, de-article-declension, de-prep-dative, de-dative-verbs, de-pronouns-cases, de-object-order, de-n-declension
 --- fa
 Dativ معمولاً برای «به کسی» است: کسی که چیزی را دریافت می‌کند. سؤالش Wem? (به چه کسی؟) است: Ich gebe dem Kind einen Apfel (یک سیب به بچه می‌دهم).
 
@@ -321,10 +321,15 @@ Hinweis: Schwache Maskulina bekommen auch im Dativ -n/-en: dem Jungen, dem Stude
 • Auch nach Dativpräpositionen, Dativverben und Wechselpräpositionen auf Wo?: mit dem Auto, im Haus.
 • Keine Präposition für "zu jemandem": Ich gebe dem Mann das Buch.
 --- table
- | maskulin | feminin | neutral | Plural
-Nominativ | der / ein | die / eine | das / ein | die
-Akkusativ | den / einen | die / eine | das / ein | die
-Dativ | dem / einem | der / einer | dem / einem | den …n
+der / die / das | maskulin | feminin | neutral | Plural
+Nominativ | der | die | das | die
+Akkusativ | *den* | die | das | die
+Dativ | *dem* | *der* | *dem* | *den* …n
+--- table
+ein / eine | maskulin | feminin | neutral | Plural
+Nominativ | ein | eine | ein | –
+Akkusativ | *einen* | eine | ein | –
+Dativ | *einem* | *einer* | *einem* | –
 --- examples
 Ich schenke *meiner Mutter* Blumen. | به مادرم گل هدیه می‌دهم. | I'm giving my mother flowers.
 Er hilft *dem Mann*. | او به آن مرد کمک می‌کند. | He is helping the man.
@@ -336,6 +341,106 @@ Der Kellner bringt *dem Gast* die Suppe. | گارسون سوپ را برای م�
 Wir fahren *mit dem Zug* nach Köln. | با قطار به کلن می‌رویم. | We're going to Cologne by train.
 Ich habe *meinen Eltern* alles erzählt. | همه‌چیز را به پدر و مادرم گفتم. | I told my parents everything.
 Gib *dem Hund* bitte Wasser! | لطفاً به سگ آب بده! | Please give the dog some water!
+
+=== de-article-declension
+level: A2
+cat: articles
+title.fa: جدول کامل حرف تعریف‌ها در چهار حالت: der، ein، kein، mein
+title.en: All articles in all four cases: der, ein, kein, mein
+title.de: Alle Artikel in allen vier Fällen: der, ein, kein, mein
+keys: Deklination, Artikeldeklination, article table, declension, جدول حرف تعریف, صرف حرف تعریف, حرف تعریف معین, حرف تعریف نامعین, der die das den dem des, ein eine einen einem einer eines, kein keine keinen keinem, mein meine meinen meinem, Nominativ Akkusativ Dativ Genitiv, چهار حالت, حالت‌های آلمانی, Kasus, cases table
+words: des, eines, keines, keinen, keinem, keiner, meines
+see: de-gender-articles, de-nominative-accusative, de-dative, de-genitive, de-negation, de-possessive
+--- fa
+حرف تعریف آلمانی با سه چیز عوض می‌شود: جنس اسم (مذکر، مؤنث، خنثی)، مفرد یا جمع بودن، و حالت (Kasus): Nominativ برای فاعل، Akkusativ برای مفعول مستقیم، Dativ برای مفعول غیرمستقیم و بعد از بعضی حرف اضافه‌ها، Genitiv برای مالکیت.
+
+این درس همه‌ی شکل‌ها را در سه جدول کنار هم می‌گذارد: حرف تعریف معین (der)، نامعین (ein) و kein / mein که درست مثل ein صرف می‌شوند ولی جمع هم دارند.
+
+• بیشترین تغییر مال مذکر است: der → den → dem → des.
+• مؤنث و جمع در Nominativ و Akkusativ یکی‌اند: die / die.
+• خنثی در Nominativ و Akkusativ یکی است: das / das، ein / ein.
+• Dativ جمع همیشه den است و خود اسم هم ‎-n‎ می‌گیرد: mit den Kindern.
+• در Genitiv مذکر و خنثی، خود اسم ‎-s‎ یا ‎-es‎ می‌گیرد: des Mannes، eines Kindes.
+
+راه حفظ کردن: آخرِ حرف تعریف‌ها در هر سه جدول یکی است: ‎-en‎ در Akkusativ مذکر (den، einen، keinen)، ‎-em‎ در Dativ مذکر و خنثی (dem، einem، meinem)، ‎-er‎ در Dativ و Genitiv مؤنث (der، einer، meiner). فقط در سه خانه ein هیچ پایانی ندارد: Nominativ مذکر و Nominativ و Akkusativ خنثی.
+
+اشتباه رایج: ein برای جمع. ein جمع ندارد؛ جمعِ «یک کتاب» فقط Bücher است: ein Bücher → Bücher. ولی kein و mein جمع دارند: keine Bücher، meine Bücher.
+
+نکته: Genitiv بیشتر در نوشته است. در گفتار معمولاً von + Dativ می‌گویند: das Auto meines Vaters → das Auto von meinem Vater.
+--- en
+A German article changes with three things: the noun's gender (masculine, feminine, neuter), singular or plural, and the case: nominative for the subject, accusative for the direct object, dative for the indirect object and after some prepositions, genitive for possession.
+
+This lesson puts all forms side by side in three tables: the definite article (der), the indefinite article (ein), and kein / mein, which change exactly like ein but also have a plural.
+
+• The masculine changes most: der → den → dem → des.
+• Feminine and plural are the same in nominative and accusative: die / die.
+• Neuter is the same in nominative and accusative: das / das, ein / ein.
+• The dative plural is always den, and the noun adds -n: mit den Kindern.
+• In the masculine and neuter genitive the noun adds -s or -es: des Mannes, eines Kindes.
+
+A way to remember: the endings are the same in all three tables: -en in the masculine accusative (den, einen, keinen), -em in the masculine and neuter dative (dem, einem, meinem), -er in the feminine dative and genitive (der, einer, meiner). Only in three places does ein have no ending: masculine nominative, and neuter nominative and accusative.
+
+Common mistake: ein in the plural. ein has no plural; the plural of "a book" is just Bücher: ein Bücher → Bücher. But kein and mein do have a plural: keine Bücher, meine Bücher.
+
+Note: the genitive is mostly written. In speech people usually say von + dative: das Auto meines Vaters → das Auto von meinem Vater.
+--- de
+Der Artikel richtet sich nach Genus (maskulin, feminin, neutral), Numerus (Singular, Plural) und Kasus (Nominativ, Akkusativ, Dativ, Genitiv).
+
+Die drei Tabellen zeigen den bestimmten Artikel (der), den unbestimmten Artikel (ein) und kein / mein, die wie ein dekliniert werden, aber auch einen Plural haben.
+
+• Das Maskulinum ändert sich am meisten: der → den → dem → des.
+• Femininum und Plural: Nominativ = Akkusativ (die / die). Neutrum: Nominativ = Akkusativ (das / das).
+• Dativ Plural: den + -n am Nomen (mit den Kindern). Genitiv maskulin und neutral: -s/-es am Nomen (des Mannes).
+
+Merkhilfe: Die Endungen sind in allen Tabellen gleich: -en (Akkusativ maskulin), -em (Dativ maskulin/neutral), -er (Dativ/Genitiv feminin). Nur ein hat an drei Stellen keine Endung.
+
+Typischer Fehler: ein im Plural: ein Bücher → Bücher. Aber: keine Bücher, meine Bücher.
+
+Hinweis: Der Genitiv ist vor allem schriftlich; mündlich oft von + Dativ: das Auto von meinem Vater.
+--- summary.fa
+• حرف تعریف با جنس، مفرد/جمع و حالت (Nominativ، Akkusativ، Dativ، Genitiv) عوض می‌شود.
+• مذکر بیشترین تغییر را دارد: der → den → dem → des؛ ein → einen → einem → eines.
+• kein و mein مثل ein صرف می‌شوند و جمع هم دارند: keine Bücher، meinen Eltern.
+• Dativ جمع: den + n (mit den Kindern)؛ Genitiv مذکر و خنثی: ‎-s‎ روی اسم (des Mannes).
+--- summary.en
+• An article changes with gender, singular/plural and case (nominative, accusative, dative, genitive).
+• The masculine changes most: der → den → dem → des; ein → einen → einem → eines.
+• kein and mein change like ein and also have a plural: keine Bücher, meinen Eltern.
+• Dative plural: den + -n (mit den Kindern); masculine and neuter genitive: -s on the noun (des Mannes).
+--- summary.de
+• Der Artikel richtet sich nach Genus, Numerus und Kasus.
+• Das Maskulinum ändert sich am meisten: der → den → dem → des; ein → einen → einem → eines.
+• kein und mein wie ein, mit Plural: keine Bücher, meinen Eltern.
+• Dativ Plural: den + -n (mit den Kindern); Genitiv maskulin/neutral: -s am Nomen (des Mannes).
+--- table
+der / die / das | maskulin | feminin | neutral | Plural
+Nominativ | der | die | das | die
+Akkusativ | *den* | die | das | die
+Dativ | *dem* | *der* | *dem* | *den* …n
+Genitiv | *des* …s | *der* | *des* …s | *der*
+--- table
+ein / eine | maskulin | feminin | neutral | Plural
+Nominativ | ein | eine | ein | –
+Akkusativ | *einen* | eine | ein | –
+Dativ | *einem* | *einer* | *einem* | –
+Genitiv | *eines* …s | *einer* | *eines* …s | –
+--- table
+kein / mein | maskulin | feminin | neutral | Plural
+Nominativ | kein | keine | kein | keine
+Akkusativ | *keinen* | keine | kein | keine
+Dativ | *keinem* | *keiner* | *keinem* | *keinen* …n
+Genitiv | *keines* …s | *keiner* | *keines* …s | *keiner*
+--- examples
+*Der* Mann liest *die* Zeitung. | آن مرد روزنامه را می‌خواند. | The man is reading the newspaper.
+Ich sehe *den* Mann. | آن مرد را می‌بینم. | I see the man.
+Ich gebe *dem* Mann *das* Buch. | کتاب را به آن مرد می‌دهم. | I give the man the book.
+Das ist das Auto *des* Mannes. | این ماشینِ آن مرد است. | That is the man's car.
+Ich habe *einen* Bruder und *eine* Schwester. | یک برادر و یک خواهر دارم. | I have a brother and a sister.
+Sie wohnt bei *einer* Freundin. | پیش یک دوست زندگی می‌کند. | She is staying with a friend.
+Wir haben *keine* Kinder. | ما بچه نداریم. | We have no children.
+Ich helfe *meinem* Vater. | به پدرم کمک می‌کنم. | I'm helping my father.
+Er spielt mit *den* Kindern. | با بچه‌ها بازی می‌کند. | He is playing with the children.
+Das ist das Haus *meiner* Eltern. | این خانه‌ی پدر و مادرم است. | That is my parents' house.
 
 === de-pronouns-cases
 level: A2

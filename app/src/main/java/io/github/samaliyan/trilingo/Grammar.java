@@ -31,7 +31,8 @@ import java.util.Set;
  * tags: de-sep-verb               word kinds that link to this lesson (see {@link #tagsFor})
  * see: de-word-order              related lessons
  * --- fa | --- en | --- de        explanation: paragraphs (blank line between), "• " bullets
- * --- table                       rows "a | b | c", the first row is the header
+ * --- table                       rows "a | b | c", the first row is the header; a lesson may have several
+ *                                 tables (another "--- table"): the first is the one exercises use
  * --- examples                    rows "sentence | Persian | English (German lessons) or German (English lessons)"
  *                                 the sentence may mark its key part with asterisks: "Ich sehe heute *fern*."
  * --- summary.fa | .en | .de      the lesson in short: 2–4 lines, each starting with "• " (optional)
@@ -65,6 +66,8 @@ final class Grammar {
         final List<String> marked = new ArrayList<>();
         /** Each table row as written, with its "*key part*" marks ({@link #table} has them taken out). */
         final List<String[]> markedTable = new ArrayList<>();
+        /** Every table of the lesson in order, plain and as written: the first is {@link #table} / {@link #markedTable}. */
+        final List<List<String[]>> tables = new ArrayList<>(), markedTables = new ArrayList<>();
         int order;                                     // position in its file (lessons keep the author's order)
 
         String title(Lang l) {
@@ -152,6 +155,15 @@ final class Grammar {
             if (line.startsWith("--- ")) {
                 flush(cur, section, para);
                 section = line.substring(4).trim();
+                if (section.equals("table")) {
+                    if (cur.tables.isEmpty()) {
+                        cur.tables.add(cur.table);
+                        cur.markedTables.add(cur.markedTable);
+                    } else if (!cur.tables.get(cur.tables.size() - 1).isEmpty()) {
+                        cur.tables.add(new ArrayList<>());
+                        cur.markedTables.add(new ArrayList<>());
+                    }
+                }
                 continue;
             }
             if (section == null) {
@@ -185,9 +197,13 @@ final class Grammar {
                 case "table":
                     if (!line.trim().isEmpty()) {
                         String[] c = cells(line);
-                        cur.markedTable.add(c.clone());
+                        if (cur.tables.isEmpty()) {          // rows before any "--- table" line cannot happen; be safe
+                            cur.tables.add(cur.table);
+                            cur.markedTables.add(cur.markedTable);
+                        }
+                        cur.markedTables.get(cur.markedTables.size() - 1).add(c.clone());
                         for (int i = 0; i < c.length; i++) c[i] = stripMarks(c[i]);
-                        cur.table.add(c);
+                        cur.tables.get(cur.tables.size() - 1).add(c);
                     }
                     break;
                 case "examples":
@@ -249,9 +265,13 @@ final class Grammar {
             for (String[] ex : l.examples) if (ex.length != 3 || ex[0].isEmpty() || ex[1].isEmpty() || ex[2].isEmpty())
                 p.add(l.id + ": example needs 3 parts: " + String.join(" | ", ex));
             for (String m : l.marked) if (!marksOk(m)) p.add(l.id + ": unpaired * in example: " + m);
-            for (String[] row : l.markedTable) for (String m : row) if (!marksOk(m)) p.add(l.id + ": unpaired * in table: " + m);
-            int cols = l.table.isEmpty() ? 0 : l.table.get(0).length;
-            for (String[] row : l.table) if (row.length != cols) p.add(l.id + ": table row has " + row.length + " cells, header " + cols);
+            for (List<String[]> mt : l.markedTables)
+                for (String[] row : mt) for (String m : row) if (!marksOk(m)) p.add(l.id + ": unpaired * in table: " + m);
+            for (List<String[]> t : l.tables) {
+                if (t.size() < 2) p.add(l.id + ": a table needs a header and a row");
+                int cols = t.isEmpty() ? 0 : t.get(0).length;
+                for (String[] row : t) if (row.length != cols) p.add(l.id + ": table row has " + row.length + " cells, header " + cols);
+            }
             for (String s : l.see) if (!byId.containsKey(s)) p.add(l.id + ": see unknown lesson " + s);
             if (!l.summary.isEmpty()) for (Lang e : EXPLAIN) {
                 List<String> sum = l.summary.get(e);
