@@ -232,7 +232,7 @@ public final class ReaderActivity extends Activity {
         e.setHintTextColor(ui.sub);
         e.setTextColor(ui.text);
         ui.textSize(e, 16);
-        e.setInputType(multi ? InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
+        e.setInputType(multi ? InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                 : InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         if (multi) {
             e.setMinLines(5);

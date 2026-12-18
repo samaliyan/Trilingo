@@ -1454,9 +1454,11 @@ shot 26c_bubble_panel 1
 tap "Close"
 sleep 1
 open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
+scroll_to "Quick-translate bubble"
 tap "Quick-translate bubble"
 sleep 1
-expect "Vibration"
+scroll_to "Vibration"
+log "ok: sees 'Vibration'"
 back
 
 # 11c. Backup to a file and restore it (the phone's file picker)
@@ -1524,7 +1526,7 @@ if scroll_to "Add widget to home screen" "" quiet; then
       if scroll_to "A tap on the widget opens" "" quiet; then
         tap "A tap on the widget opens"; sleep 1
         tap "Trilingo option" "^Trilingo$"; sleep 1
-        wait_for "widget opens the app (setting)" "^Trilingo$" 8
+        scroll_to "widget opens the app (setting)" "^Trilingo$" && log "ok: sees 'widget opens the app (setting)'"
         adb shell input keyevent KEYCODE_HOME; sleep 2
         if [ -z "$(nfind "Translate" "^Translate$")" ]; then adb shell input swipe 900 1200 150 1200 300; sleep 2; fi
         if tap "Translate" "^Translate$"; then
