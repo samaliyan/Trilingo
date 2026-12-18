@@ -188,7 +188,8 @@ public final class ShadowingActivity extends Activity {
     }
 
     @Override protected void onPause() {
-        record();
+        // not when the speech recogniser opens over this screen: a better try may still come
+        if (isFinishing()) record();
         super.onPause();
     }
 

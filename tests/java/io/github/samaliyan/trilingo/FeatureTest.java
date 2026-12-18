@@ -1436,6 +1436,8 @@ public class FeatureTest {
         z = ReviewModes.cloze("She likes houses.", "house", Lang.EN);
         ok(z != null && z.answer.equals("houses"), "cloze: English plural");
         eq(null, ReviewModes.cloze("Er schläft.", "Haus", Lang.DE), "cloze: word not there");
+        eq(null, ReviewModes.cloze("Das ist ein Geheimnis und geheim.", "gehen", Lang.DE), "cloze: geheim is not a form of gehen");
+        eq("walked", ReviewModes.cloze("We walked home.", "walk", Lang.EN).answer, "cloze: walked for walk");
         z = ReviewModes.cloze("I want to give up.", "to give up", Lang.EN);
         eq(null, z, "cloze: phrases are not gapped");
         eq(Dictation.Grade.RIGHT, ReviewModes.check("Haus", null, "das Haus", Lang.DE, null).grade, "type: article may be typed");
@@ -1530,6 +1532,15 @@ public class FeatureTest {
         eq("Der Wald im Herbst", r[0], "html: og:title");
         eq("Der Wald\n\nIm Herbst werden die Blätter gelb und fallen von den Bäumen.\n\nDie Tiere sammeln Futter für den langen Winter.",
                 r[1], "html: the article's sentences, not menus, scripts or footers");
+        StringBuilder big = new StringBuilder("<html><body><nav><p>Menu one two three four five six</p>");
+        for (int i = 0; i < 40000; i++) big.append("<p>Das ist der Satz Nummer ").append(i).append(" in diesem langen Text.\n<li>x");
+        long t0 = System.nanoTime();
+        String[] bigR = Reading.fromHtml(big.toString());
+        ok((System.nanoTime() - t0) / 1_000_000 < 3000, "html: unclosed <p> and <nav> on a 2 MB page read fast");
+        ok(bigR[1].startsWith("Menu one two three four five six\n\nDas ist der Satz Nummer 0 in diesem langen Text."), "html: an unclosed <nav> hides nothing, an unclosed <p> ends at the next");
+        eq("Erster Absatz hat genug Wörter hier drin.\nZweiter Absatz hat auch genug Wörter drin.",
+                Reading.fromHtml("<div>Erster Absatz hat genug Wörter hier drin.<!-- <p>no comment here at all please</p> --><div>Zweiter Absatz hat auch genug Wörter drin.</div></div>")[1],
+                "html: a page without paragraphs, comments left out");
         eq("a & b — “c”", Reading.entities("a &amp; b &mdash; &#x201C;c&#8221;"), "html: entities");
         eq("Ü".getBytes(java.nio.charset.StandardCharsets.UTF_8).length, 2, "utf8");
         eq("Größe", Reading.decode("<meta charset=\"iso-8859-1\">Größe".getBytes(java.nio.charset.StandardCharsets.ISO_8859_1)).replaceAll("^<[^>]+>", ""), "decode: Latin-1 page");

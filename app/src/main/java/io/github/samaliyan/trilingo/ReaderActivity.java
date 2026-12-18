@@ -44,6 +44,8 @@ public final class ReaderActivity extends Activity {
     private static final int PICK_FILE = 41;
     /** The largest file opened (a book of a few MB; a PDF is read page by page). */
     private static final int MAX_FILE = 40 << 20;
+    /** A text or web page file: more than the reader keeps ({@link Reading#MAX_CHARS}) is not read. */
+    private static final int MAX_TEXT = 2 << 20, MAX_HTML = 8 << 20;
     /** Pages of a PDF read at most (text recognition takes about a second a page). */
     private static final int MAX_PDF_PAGES = 60;
 
@@ -61,6 +63,9 @@ public final class ReaderActivity extends Activity {
     private Reading.Stats stats;
     /** Bumped when another text opens: late work for the old one is dropped. */
     private int gen;
+    /** The dictionary is loaded (languages can be told); a file picked before that waits in {@link #pendingPick}. */
+    private boolean ready;
+    private Uri pendingPick;
 
     private static Library shared;
 
@@ -85,6 +90,12 @@ public final class ReaderActivity extends Activity {
             if (open != null && lib.get(open) != null) open(lib.get(open), openAt);
             else if (saved == null && Intent.ACTION_SEND.equals(in.getAction())) shared(in);
             else home();
+            ready = true;
+            if (pendingPick != null) {
+                Uri u = pendingPick;
+                pendingPick = null;
+                readFile(u);
+            }
         }));
     }
 
@@ -298,6 +309,11 @@ public final class ReaderActivity extends Activity {
             Toast.makeText(this, R.string.reader_bad_link, Toast.LENGTH_SHORT).show();
             return;
         }
+        String host = Uri.parse(url).getHost();
+        if (host == null || localHost(host)) {
+            Toast.makeText(this, R.string.reader_bad_link, Toast.LENGTH_SHORT).show();
+            return;
+        }
         final String u = url;
         final int g = ++gen;
         busy(R.string.reader_loading_page);
@@ -315,6 +331,14 @@ public final class ReaderActivity extends Activity {
         });
     }
 
+    /** A host on the phone or the home network: not fetched (a link shared by another app cannot reach it). */
+    static boolean localHost(String host) {
+        String h = host.toLowerCase(java.util.Locale.ROOT);
+        return h.equals("localhost") || h.endsWith(".local") || h.endsWith(".lan") || h.endsWith(".home") || h.endsWith(".internal")
+                || h.startsWith("[")                                          // an IPv6 address
+                || h.matches("(127|10|0)\\..*|192\\.168\\..*|169\\.254\\..*|172\\.(1[6-9]|2\\d|3[01])\\..*");
+    }
+
     private void pickFile() {
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
                 .putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/epub+zip", "application/pdf", "text/plain", "text/html"});
@@ -328,7 +352,16 @@ public final class ReaderActivity extends Activity {
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req != PICK_FILE || res != RESULT_OK || data == null || data.getData() == null) return;
-        Uri uri = data.getData();
+        if (!ready) {
+            // the screen was made again (Android closed the app meanwhile): read once the dictionary is there
+            pendingPick = data.getData();
+            return;
+        }
+        readFile(data.getData());
+    }
+
+    /** A file picked: read (in the background) and kept. */
+    private void readFile(Uri uri) {
         String name = displayName(uri);
         String type = getContentResolver().getType(uri);
         String low = name.toLowerCase(java.util.Locale.ROOT);
@@ -343,7 +376,7 @@ public final class ReaderActivity extends Activity {
             try (InputStream in = getContentResolver().openInputStream(uri)) {
                 if (in == null) throw new IOException("cannot open");
                 if (epub) return Reading.fromEpub(in);
-                byte[] b = Reading.readAll(in, MAX_FILE);
+                byte[] b = Reading.readAll(in, html ? MAX_HTML : MAX_TEXT);
                 if (html) return Reading.fromHtml(Reading.decode(b));
                 return new String[]{title, Reading.decode(b)};
             }
@@ -464,6 +497,9 @@ public final class ReaderActivity extends Activity {
 
     private void open(Library.Item i, int startAt) {
         item = i;
+        // the old text's pages are not this one's (its place is not kept for this one while it loads)
+        pages = new ArrayList<>();
+        stats = null;
         final int g = ++gen;
         busy(R.string.loading);
         page.title.setText(i.title);
@@ -490,6 +526,13 @@ public final class ReaderActivity extends Activity {
             }
             @SuppressWarnings("unchecked") List<String> ps = (List<String>) r[0];
             @SuppressWarnings("unchecked") Map<String, Reading.Status> st = (Map<String, Reading.Status>) r[1];
+            if (ps.isEmpty()) {
+                // its file is gone or empty: back to the list
+                lib.remove(i);
+                home();
+                Toast.makeText(this, R.string.reader_file_failed, Toast.LENGTH_SHORT).show();
+                return;
+            }
             pages = ps;
             status.clear();
             status.putAll(st);
@@ -684,7 +727,10 @@ public final class ReaderActivity extends Activity {
         WordSheet.Extra x = new WordSheet.Extra();
         x.sentence = Reading.sentenceAt(text, pos);
         Reading.Status st = status.get(word);
-        x.known = st == Reading.Status.KNOWN;
+        // "Not known yet" only undoes the learner's own mark (a word known by its level or reviews stays known)
+        Lookup dict = WordSheet.find(word, lang, 0);
+        boolean marked = lib.isKnown(lang, word) || dict != null && lib.isKnown(lang, dict.query.replaceFirst("^(der|die|das|to) ", ""));
+        x.known = st == Reading.Status.KNOWN && !marked ? null : (Boolean) (st == Reading.Status.KNOWN);
         Library.Item it = item;
         x.setKnown = k -> {
             lib.setKnown(lang, word, k);

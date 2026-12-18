@@ -67,6 +67,8 @@ final class OnDevice {
             have = out;
             return out;
         } catch (Exception | LinkageError e) {
+            // ML Kit did not answer: taken as no models (Settings offers the download; a lookup does not wait again)
+            if (have == null) have = EnumSet.noneOf(Lang.class);
             return null;
         }
     }

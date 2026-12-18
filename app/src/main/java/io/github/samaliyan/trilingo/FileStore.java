@@ -46,6 +46,7 @@ final class FileStore {
         if (file == null) return null;
         synchronized (PENDING) {
             String waiting = PENDING.get(file.getPath());          // a save not yet written is the newest text
+            if (waiting == null) waiting = WRITING.get(file.getPath());   // or one being written now
             if (waiting != null) return waiting;
         }
         File f = file.isFile() ? file : new File(file.getPath() + ".tmp");
@@ -129,8 +130,16 @@ final class FileStore {
             String t;
             synchronized (PENDING) {
                 t = PENDING.remove(path);
+                if (t != null) WRITING.put(path, t);
             }
-            if (t != null) saveNow(file, t);
+            if (t == null) return;
+            try {
+                saveNow(file, t);
+            } finally {
+                synchronized (PENDING) {
+                    if (WRITING.get(path) == t) WRITING.remove(path);
+                }
+            }
         });
         return true;
     }
@@ -138,6 +147,8 @@ final class FileStore {
     /** True in the app (see {@link #save}); the tests write at once. */
     private static volatile boolean background;
     private static final java.util.Map<String, String> PENDING = new java.util.HashMap<>();
+    /** The text being written by the writer thread now (read as the newest until it is on disk). */
+    private static final java.util.Map<String, String> WRITING = new java.util.HashMap<>();
     private static final java.util.concurrent.ExecutorService WRITER = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "filestore");
         t.setDaemon(true);

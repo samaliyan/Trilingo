@@ -68,7 +68,11 @@ final class Library {
         return null;
     }
 
-    /** Keeps a new text and returns its entry (the oldest one goes when there are too many). */
+    /**
+     * Keeps a new text and returns its entry, or null when it could not be written. When there are too many, a
+     * text never read goes first (the oldest of them), else the oldest: texts sent by other apps cannot push
+     * out the ones being read.
+     */
     synchronized Item add(String title, String source, Lang lang, String text, long now) {
         Item i = new Item();
         i.id = Long.toString(now, 36) + Integer.toString((int) (Math.random() * 1296), 36);
@@ -77,10 +81,16 @@ final class Library {
         i.lang = lang;
         i.opened = now;
         dir.mkdirs();
-        FileStore.write(textFile(i.id), text);
+        if (!FileStore.write(textFile(i.id), text)) return null;
         items.add(0, i);
         while (items.size() > MAX_TEXTS) {
-            Item old = items.remove(items.size() - 1);
+            int drop = items.size() - 1;
+            for (int k = items.size() - 1; k > 0; k--)
+                if (items.get(k).pages == 0) {
+                    drop = k;
+                    break;
+                }
+            Item old = items.remove(drop);
             //noinspection ResultOfMethodCallIgnored
             textFile(old.id).delete();
         }
@@ -99,6 +109,7 @@ final class Library {
 
     /** The page reached and how much of the text is known; the text moves to the top. */
     synchronized void update(Item i, int page, int pages, int percent, long now) {
+        if (!items.contains(i)) return;     // removed meanwhile (on another screen): not put back
         i.page = page;
         i.pages = pages;
         i.percent = percent;

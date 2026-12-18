@@ -109,6 +109,9 @@ final class ReviewModes {
      * The word taken out of the sentence: the word itself, or (German and English) a form of it that starts the
      * same (Häuser for Haus is not found; gehst for gehen, houses for house are). Null when it is not there.
      */
+    /** What may follow the stem in a form of the word (gehst, gehen, houses, walked), not another word (geheim, Gehalt). */
+    private static final java.util.regex.Pattern INFLECTION = java.util.regex.Pattern.compile("|e|en|end|er|ern|es|et|em|n|s|st|est|t|te|ten|tet|test|ed|d|es|ing|ies|ied");
+
     static Cloze cloze(String sentence, String word, Lang lang) {
         if (sentence == null || word == null) return null;
         String w = Text.clean(word);
@@ -128,7 +131,7 @@ final class ReviewModes {
         while (m.find()) {
             String tok = m.group();
             String low = tok.toLowerCase(Locale.ROOT);
-            if (low.startsWith(stem) && low.length() <= w.length() + 3)
+            if (low.startsWith(stem) && INFLECTION.matcher(low.substring(stem.length())).matches())
                 return new Cloze(sentence.substring(0, m.start()), tok, sentence.substring(m.end()));
         }
         return null;

@@ -305,8 +305,25 @@ public final class ReviewActivity extends Activity {
     /** Cards for which no sentence was found this session (not asked again). */
     private final java.util.Set<String> noSentence = new java.util.HashSet<>();
 
+    /**
+     * Sentences found this session for cards whose own sentence does not show the word as it is written (a word
+     * saved from "Er ging nach Hause"): the card keeps its own sentence, this one is only used here.
+     */
+    private final java.util.Map<String, String[]> found = new java.util.HashMap<>();
+
+    /** The card's sentence with the word to fill in: its own, else one found this session; null when none. */
     private ReviewModes.Cloze cloze(Notebook.Card c) {
-        return c.example.isEmpty() ? null : ReviewModes.cloze(c.example, c.word, c.lang);
+        ReviewModes.Cloze z = c.example.isEmpty() ? null : ReviewModes.cloze(c.example, c.word, c.lang);
+        if (z != null) return z;
+        String[] f = found.get(c.key());
+        return f == null ? null : ReviewModes.cloze(f[0], c.word, c.lang);
+    }
+
+    /** The translation of the sentence {@link #cloze} gives. */
+    private String clozeTr(Notebook.Card c) {
+        if (!c.example.isEmpty() && ReviewModes.cloze(c.example, c.word, c.lang) != null) return c.exampleTr;
+        String[] f = found.get(c.key());
+        return f != null ? f[1] : "";
     }
 
     private boolean online() {
@@ -373,10 +390,11 @@ public final class ReviewActivity extends Activity {
                 }
             }
             return null;
-        }, (found, err) -> {
+        }, (sentence, err) -> {
             if (isDestroyed() || queue.isEmpty() || !queue.get(0).key().equals(key)) return;
-            if (found != null) nb.setExample(c, found[0], found[1]);
-            else noSentence.add(key);
+            if (sentence == null) noSentence.add(key);
+            else if (c.example.isEmpty()) nb.setExample(c, sentence[0], sentence[1]);
+            else found.put(key, sentence);      // the learner's own sentence stays on the card
             front();
         });
     }
@@ -434,7 +452,8 @@ public final class ReviewActivity extends Activity {
         t.setGravity(Gravity.CENTER);
         t.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         box.addView(t, Page.full(ui.dp(14), 0));
-        String hint = c.exampleTr.isEmpty() ? c.back.split("\n")[0] : c.exampleTr;
+        String tr = clozeTr(c);
+        String hint = tr.isEmpty() ? c.back.split("\n")[0] : tr;
         TextView h = ui.text(15, ui.sub, Ui.REGULAR);
         h.setText(hint);
         Ui.bidi(h);
@@ -576,21 +595,25 @@ public final class ReviewActivity extends Activity {
             box.addView(t, Page.full(ui.dp(12), 0));
         }
         ReviewModes.Cloze z = cloze(c);
-        if (z != null) {
-            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(z.before);
-            int at = sb.length();
-            sb.append(z.answer);
-            sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at, sb.length(), 0);
-            sb.append(z.after);
+        if (z != null || !c.example.isEmpty()) {
+            // the sentence, the word in it in bold (the card's own sentence also when the word is not found in it)
+            android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder(z == null ? c.example : z.before);
+            if (z != null) {
+                int at = sb.length();
+                sb.append(z.answer);
+                sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at, sb.length(), 0);
+                sb.append(z.after);
+            }
             TextView ex = ui.text(15, ui.sub, Ui.REGULAR);
             ex.setText(sb);
             ex.setLineSpacing(0, 1.2f);
             ex.setGravity(Gravity.CENTER);
             ex.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             box.addView(ex, Page.full(ui.dp(16), 0));
-            if (!c.exampleTr.isEmpty()) {
+            String sTr = z == null ? c.exampleTr : clozeTr(c);
+            if (!sTr.isEmpty()) {
                 TextView tr = ui.text(14, ui.sub, Ui.REGULAR);
-                tr.setText(c.exampleTr);
+                tr.setText(sTr);
                 Ui.bidi(tr);
                 tr.setGravity(Gravity.CENTER);
                 tr.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);

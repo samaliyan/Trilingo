@@ -40,26 +40,121 @@ final class Reading {
         if (t.find()) title = clean(t.group(1));
         Matcher og = Pattern.compile("(?is)<meta[^>]+property=[\"']og:title[\"'][^>]+content=[\"']([^\"']+)[\"']").matcher(html);
         if (og.find()) title = clean(og.group(1));
-        String h = html.replaceAll("(?is)<(script|style|noscript|svg|nav|header|footer|aside|form|figure|button|select|iframe|template)\\b.*?</\\1\\s*>", " ")
-                .replaceAll("(?s)<!--.*?-->", " ");
-        // the article, when the page marks it
-        Matcher a = Pattern.compile("(?is)<article\\b[^>]*>(.*)</article>").matcher(h);
-        String body = a.find() ? a.group(1) : h;
-        Matcher m = Pattern.compile("(?is)<(p|h1|h2|h3|li|blockquote)\\b[^>]*>(.*?)</\\1\\s*>").matcher(body);
-        StringBuilder out = new StringBuilder();
-        while (m.find()) {
-            String p = clean(m.group(2));
-            if (p.isEmpty()) continue;
-            // a list item or a short line (a menu, a button) is kept only when it reads as a sentence
-            boolean sentence = p.split(" ").length >= 6 || m.group(1).toLowerCase(Locale.ROOT).startsWith("h") && p.split(" ").length >= 2;
-            if (!sentence) continue;
-            if (out.length() > 0) out.append("\n\n");
-            out.append(p);
-            if (out.length() > MAX_CHARS) break;
+        // one pass over the tags (no backtracking regex: a page with unclosed <p> or <li> stays fast)
+        String body = html;
+        String low = lower(html);
+        int as = low.indexOf("<article"), ae = low.lastIndexOf("</article");
+        if (as >= 0 && ae > as) {
+            int open = low.indexOf('>', as);
+            if (open > 0 && open < ae) {
+                body = html.substring(open + 1, ae);
+                low = low.substring(open + 1, ae);
+            }
         }
-        if (out.length() == 0) out.append(clean(body.replaceAll("(?i)<br\\s*/?>|</div>", "\n")));
+        StringBuilder out = new StringBuilder();
+        StringBuilder rest = new StringBuilder();     // the text outside the skipped parts, when there are no paragraphs
+        Matcher tag = TAG.matcher(body);
+        String block = null;
+        int blockStart = 0, pos = 0;
+        Map<String, Integer> lastClose = new HashMap<>();
+        while (pos < body.length() && tag.find(pos)) {
+            int ts = tag.start();
+            if (tag.group(1) != null) {                  // a comment
+                if (rest.length() < MAX_CHARS) rest.append(body, pos, ts);
+                int e = body.indexOf("-->", tag.end());
+                pos = e < 0 ? body.length() : e + 3;
+                continue;
+            }
+            boolean close = !tag.group(2).isEmpty();
+            String name = tag.group(3).toLowerCase(Locale.ROOT);
+            if (rest.length() < MAX_CHARS) rest.append(body, pos, ts).append(name.equals("br") || name.equals("div") || name.equals("p") ? "\n" : " ");
+            pos = tag.end();
+            if (!close && SKIP.contains(name)) {
+                // skipped to its end tag, when it has one (an unclosed <nav> does not hide the rest of the page)
+                Integer last = lastClose.get(name);
+                if (last == null) lastClose.put(name, last = low.lastIndexOf("</" + name));
+                int end = last < pos ? -1 : skipEnd(low, name, pos);
+                if (end >= 0) {
+                    if (block != null) {
+                        paragraph(out, block, body.substring(blockStart, ts));
+                        block = null;
+                    }
+                    pos = end;
+                }
+                continue;
+            }
+            if (BLOCKS.contains(name) || BREAKS.contains(name)) {
+                if (block != null) {
+                    paragraph(out, block, body.substring(blockStart, ts));
+                    block = null;
+                    if (out.length() > MAX_CHARS) break;
+                }
+                if (!close && BLOCKS.contains(name)) {
+                    block = name;
+                    blockStart = pos;
+                }
+            }
+        }
+        if (block != null && out.length() <= MAX_CHARS) paragraph(out, block, body.substring(blockStart, Math.min(body.length(), blockStart + MAX_CHARS)));
+        if (pos < body.length() && rest.length() < MAX_CHARS) rest.append(body, pos, Math.min(body.length(), pos + MAX_CHARS));
+        if (out.length() == 0) out.append(clean(rest.toString()));
         return new String[]{title, cut(out.toString())};
     }
+
+    private static final Pattern TAG = Pattern.compile("<(!--)|<(/?)([a-zA-Z][a-zA-Z0-9]*)[^>]*>");
+    private static final java.util.Set<String> SKIP = new java.util.HashSet<>(java.util.Arrays.asList("script", "style",
+            "noscript", "svg", "nav", "header", "footer", "aside", "form", "figure", "button", "select", "iframe", "template"));
+    /** The tags whose text is a paragraph, and the others that end one (a paragraph's end tag may be left out). */
+    private static final java.util.Set<String> BLOCKS = new java.util.HashSet<>(java.util.Arrays.asList("p", "h1", "h2", "h3", "li", "blockquote"));
+    private static final java.util.Set<String> BREAKS = new java.util.HashSet<>(java.util.Arrays.asList("div", "ul", "ol",
+            "table", "tr", "td", "section", "article", "main", "h4", "h5", "h6", "dl", "dt", "dd", "pre", "hr", "body", "html"));
+
+    /** Where a skipped element ends (after its end tag, nested ones of its kind counted), or -1 when it is not closed. */
+    private static int skipEnd(String low, String name, int from) {
+        if (name.equals("script") || name.equals("style") || name.equals("template")) {
+            int e = low.indexOf("</" + name, from);
+            if (e < 0) return -1;
+            int gt = low.indexOf('>', e);
+            return gt < 0 ? low.length() : gt + 1;
+        }
+        int depth = 1, at = from;
+        while (depth > 0) {
+            int o = low.indexOf("<" + name, at), c = low.indexOf("</" + name, at);
+            if (c < 0) return -1;
+            if (o >= 0 && o < c) {
+                if (boundary(low, o + 1 + name.length())) depth++;
+                at = o + 1 + name.length();
+            } else {
+                if (boundary(low, c + 2 + name.length())) depth--;
+                at = c + 2 + name.length();
+            }
+        }
+        int gt = low.indexOf('>', at);
+        return gt < 0 ? low.length() : gt + 1;
+    }
+
+    /** Small letters, one char for one (so places in it are places in the page). */
+    private static String lower(String s) {
+        char[] c = s.toCharArray();
+        for (int i = 0; i < c.length; i++) c[i] = Character.toLowerCase(c[i]);
+        return new String(c);
+    }
+
+    private static boolean boundary(String s, int i) {
+        return i >= s.length() || !Character.isLetterOrDigit(s.charAt(i));
+    }
+
+    /** A block's text, kept when it reads as a sentence (a menu item or a button does not). */
+    private static void paragraph(StringBuilder out, String name, String html) {
+        String p = clean(html);
+        if (p.isEmpty()) return;
+        int words = p.split(" ").length;
+        boolean sentence = words >= 6 || name.startsWith("h") && words >= 2;
+        if (!sentence) return;
+        if (out.length() > 0) out.append("\n\n");
+        out.append(p);
+    }
+
 
     /** Tags taken out, entities decoded, white space tidied. */
     static String clean(String html) {
@@ -283,7 +378,8 @@ final class Reading {
             if (p.isEmpty()) continue;
             int n = count(p);
             if (n > PAGE_WORDS * 3 / 2) {
-                // a very long paragraph: split at sentence ends
+                // a very long paragraph: split at sentence ends (starting a paragraph of its own)
+                boolean first = true;
                 for (String sent : p.split("(?<=[.!?…])\\s+")) {
                     int k = count(sent);
                     if (words > 0 && words + k > PAGE_WORDS) {
@@ -291,7 +387,8 @@ final class Reading {
                         page.setLength(0);
                         words = 0;
                     }
-                    page.append(page.length() == 0 ? "" : words == 0 ? "" : " ").append(sent);
+                    page.append(page.length() == 0 ? "" : first ? "\n\n" : " ").append(sent);
+                    first = false;
                     words += k;
                 }
                 continue;
