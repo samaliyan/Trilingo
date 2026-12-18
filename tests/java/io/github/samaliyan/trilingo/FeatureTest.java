@@ -46,6 +46,7 @@ public class FeatureTest {
         fsrs();
         reviewModes();
         reading();
+        usage();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -1460,6 +1461,33 @@ public class FeatureTest {
     }
 
     /** 1.70: the reader — web pages, EPUB books, pages, known share, the library. */
+    static void usage() {
+        List<List<String>> auf = Usage.verbForms(Conjugation.of(Lang.DE, "aufstehen"));
+        ok(auf.contains(java.util.Arrays.asList("stehe", "auf")), "usage: aufstehen has stehe … auf " + auf);
+        ok(auf.contains(java.util.Collections.singletonList("aufgestanden")), "usage: aufstehen has aufgestanden");
+        ok(auf.contains(java.util.Collections.singletonList("aufzustehen")), "usage: aufstehen has aufzustehen");
+        for (List<String> f : auf) ok(!f.contains("bin") && !f.contains("ist") && !f.contains("sie"), "usage: no auxiliaries " + f);
+        eq(2, Usage.find("Ich stehe jeden Tag um sieben Uhr auf.", auf).size(), "usage: a split verb is found in both parts");
+        eq(0, Usage.find("Ich stehe hier, auf dem Platz.", auf).size(), "usage: not across a comma");
+        eq(1, Usage.find("Er ist früh aufgestanden.", auf).size(), "usage: the participle");
+        String q = Usage.query(auf);
+        ok(q.contains("=aufgestanden") && q.matches(".*\\(\\(=[^()]*=stehe[^()]*\\) =auf\\).*"), "usage: query groups the split forms: " + q);
+        List<List<String>> freuen = Usage.verbForms(Conjugation.of(Lang.DE, "sich freuen"));
+        for (List<String> f : freuen) ok(!f.contains("mich") && !f.contains("sich"), "usage: no reflexive pronoun " + f);
+        ok(Usage.find("Wir freuen uns sehr.", freuen).size() == 1, "usage: a reflexive verb");
+        List<List<String>> up = Usage.verbForms(Conjugation.of(Lang.EN, "give up"));
+        ok(up.contains(java.util.Arrays.asList("gave", "up")), "usage: give up has gave up " + up);
+        eq(2, Usage.find("She never gave it up.", up).size(), "usage: a phrasal verb with its object between");
+        eq(0, Usage.find("He gave me a cup.", up).size(), "usage: give alone is not give up");
+        List<List<String>> haus = Usage.germanNounForms("das Haus", java.util.Collections.singletonList("Häuser"));
+        ok(Usage.flat(haus).containsAll(java.util.Arrays.asList("Haus", "Hauses", "Häuser", "Häusern")), "usage: noun forms " + haus);
+        eq(1, Usage.find("In den Häusern ist es warm.", haus).size(), "usage: dative plural");
+        List<List<String>> city = Usage.englishNounForms("city");
+        ok(Usage.flat(city).contains("cities"), "usage: English plural");
+        int[] s = Usage.find("Big cities are loud.", city).get(0);
+        eq("cities", "Big cities are loud.".substring(s[0], s[1]), "usage: the span");
+    }
+
     static void reading() {
         String html = "<html><head><title>Ignored</title><meta property=\"og:title\" content=\"Der Wald im Herbst\">"
                 + "<script>var x = '<p>no</p>';</script><style>p{}</style></head><body><nav><p>Home News Sport Weather Contact us now please</p></nav>"

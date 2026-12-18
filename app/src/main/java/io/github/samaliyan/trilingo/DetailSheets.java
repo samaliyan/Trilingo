@@ -142,16 +142,56 @@ final class DetailSheets {
         sheet.scroll.scrollTo(0, 0);
         // the typed word with a chosen meaning (Bank as نیمکت): only sentences of that meaning
         boolean only = !l.sense.isEmpty() && langs.get(index) == l.source;
-        loadExamples(sheet, ws.get(index), langs.get(index), expectedFor(l, langs.get(index)), only ? l.sense : "");
+        Lang tab = langs.get(index);
+        loadExamples(sheet, ws.get(index), tab, expectedFor(l, tab), only ? l.sense : "", formsOf(l, ws.get(index), tab));
     }
 
-    private void loadExamples(Sheet sheet, String word, Lang src, Map<Lang, java.util.Set<String>> expected, String sense) {
+    /** Sentences found with the word in any of its forms (see {@link Usage}): up to this many, a few shown first. */
+    static final int MORE = 9;
+
+    /**
+     * The forms a word is searched in: a verb's (conjugated, split: stehe … auf, gave … up, freue mich), a noun's
+     * (Haus, Häuser, Hauses); null for other words (searched as written).
+     */
+    static List<List<String>> formsOf(Lookup l, String word, Lang lang) {
+        String w = Text.clean(word);
+        if (lang == Lang.FA || w.isEmpty()) return null;
+        String v = Verbs.of(l).get(lang);
+        String bare = w.replaceFirst("(?i)^to ", "");
+        if (v != null && Text.clean(v).replaceFirst("(?i)^to ", "").equalsIgnoreCase(bare)) {
+            Conjugation c = Conjugation.of(lang, v);
+            if (c != null) return Usage.verbForms(c);
+        }
+        if (w.contains(" ")) return null;
+        if (lang == Lang.DE && Character.isUpperCase(w.charAt(0))) {
+            Nouns n = Lexicon.nouns();
+            Nouns.Info i = n == null ? null : n.lookup(w);
+            if (i != null && !i.pluralOnly) return Usage.germanNounForms(i.noun, i.plurals);
+        }
+        if (lang == Lang.EN && isNoun(l, lang)) return Usage.englishNounForms(w);
+        return null;
+    }
+
+    /** The word's first meaning in {@code lang} is a noun (house, not the verb "to house"). */
+    private static boolean isNoun(Lookup l, Lang lang) {
+        if (l.source == lang) {
+            for (Lookup.Result r : l.results)
+                if (!r.senses.isEmpty()) return r.senses.get(0).pos != null && r.senses.get(0).pos.toLowerCase(Locale.ROOT).startsWith("noun");
+            return false;
+        }
+        Lookup.Result r = l.result(lang);
+        return r != null && !r.senses.isEmpty() && r.senses.get(0).pos != null && r.senses.get(0).pos.toLowerCase(Locale.ROOT).startsWith("noun");
+    }
+
+    private void loadExamples(Sheet sheet, String word, Lang src, Map<Lang, java.util.Set<String>> expected, String sense,
+                              List<List<String>> forms) {
         boolean only = !sense.isEmpty();
-        String key = src.code + "|" + Text.key(word) + "|" + sense;
+        int want = forms == null ? Examples.MAX : MORE;
+        String key = src.code + "|" + Text.key(word) + "|" + sense + (forms == null ? "" : "|forms");
         sheet.token = key;
         List<Examples.Example> cached = cache.get(key);
         if (cached != null) {
-            renderExamples(sheet, word, src, cached);
+            renderExamples(sheet, word, src, cached, forms, expected);
             return;
         }
         sheet.loading(act.getString(R.string.examples_loading));
@@ -168,7 +208,8 @@ final class DetailSheets {
                 String body = null;
                 for (int attempt = 0; attempt < 2 && body == null; attempt++) {
                     try {
-                        body = Engine.NET.get(Examples.url(word, src, f), Engine.TIMEOUT);
+                        body = Engine.NET.get(forms == null ? Examples.url(word, src, f)
+                                : Examples.queryUrl(Usage.query(forms), src, f), Engine.TIMEOUT);
                     } catch (IOException e) {
                         last = e;
                         if (e instanceof java.net.UnknownHostException) break;
@@ -185,15 +226,17 @@ final class DetailSheets {
                     continue;
                 }
                 try {
-                    all.addAll(Examples.parse(body, src));
+                    for (Examples.Candidate c : Examples.parse(body, src))
+                        // only sentences that really have a form of the word (the search also finds the parts apart)
+                        if (forms == null || !Usage.find(c.example.text, forms).isEmpty()) all.add(c);
                     ok++;
                 } catch (IOException e) {
                     last = e;
                     failed = true;
                 }
-                if (Examples.select(all, src, expected, Examples.MAX, only).size() >= Examples.MAX) break;
+                if (Examples.select(all, src, expected, want, only).size() >= want) break;
             }
-            List<Examples.Example> chosen = ok > 0 ? Examples.select(all, src, expected, Examples.MAX, only) : null;
+            List<Examples.Example> chosen = ok > 0 ? Examples.select(all, src, expected, want, only) : null;
             // nothing found while a level did not answer: not "no examples", but the failure (try again)
             if (chosen != null && chosen.isEmpty() && failed) chosen = null;
             if (chosen != null) list = fillMissing(chosen, src);
@@ -206,11 +249,11 @@ final class DetailSheets {
                 if (act.isFinishing() || act.isDestroyed() || !sheet.isShowing() || !key.equals(sheet.token)) return;
                 if (res == null) {
                     sheet.message(act.getString(off ? R.string.error_offline : R.string.examples_failed), null,
-                            act.getString(R.string.retry), v -> loadExamples(sheet, word, src, expected, sense));
+                            act.getString(R.string.retry), v -> loadExamples(sheet, word, src, expected, sense, forms));
                     return;
                 }
                 if (keep) cache.put(key, res);
-                renderExamples(sheet, word, src, res);
+                renderExamples(sheet, word, src, res, forms, expected);
             });
         }, "examples").start();
     }
@@ -238,22 +281,48 @@ final class DetailSheets {
         return out;
     }
 
-    private void renderExamples(Sheet sheet, String word, Lang src, List<Examples.Example> list) {
+    private void renderExamples(Sheet sheet, String word, Lang src, List<Examples.Example> list, List<List<String>> forms,
+                                Map<Lang, java.util.Set<String>> expected) {
         if (list.isEmpty()) {
             sheet.message(act.getString(R.string.examples_none), act.getString(R.string.examples_none_hint), null, null);
             return;
         }
-        renderExamples(sheet, java.util.Collections.singletonList(word), src, list, R.string.examples_none);
+        // in the translations, the words the sentence's word is translated with (in their forms too)
+        Map<Lang, List<String>> marks = new java.util.HashMap<>();
+        if (expected != null) for (Map.Entry<Lang, java.util.Set<String>> e : expected.entrySet()) {
+            java.util.Set<String> ws = new java.util.LinkedHashSet<>();
+            for (String x : e.getValue()) {
+                String t = Text.clean(x).replaceFirst("(?i)^to ", "");
+                if (t.isEmpty()) continue;
+                ws.add(t);
+                Conjugation c = e.getKey() == Lang.FA || t.contains(" ") ? null : Conjugation.of(e.getKey(), t);
+                if (c != null) for (List<String> f : Usage.verbForms(c)) if (f.size() == 1) ws.add(f.get(0));
+            }
+            marks.put(e.getKey(), new ArrayList<>(ws));
+        }
+        renderExamples(sheet, java.util.Collections.singletonList(word), src, list, R.string.examples_none, forms, marks);
     }
 
     /** Sentences with their translations; the given words in bold. */
     private void renderExamples(Sheet sheet, List<String> words, Lang src, List<Examples.Example> list, int none) {
+        renderExamples(sheet, words, src, list, none, null, null);
+    }
+
+    /**
+     * As above; {@code forms}: the word's forms, marked wherever they stand (both parts of a split verb);
+     * {@code marks}: words to mark in each translation. More than {@link Examples#MAX} sentences: the first ones,
+     * and "More sentences" for the rest.
+     */
+    private void renderExamples(Sheet sheet, List<String> words, Lang src, List<Examples.Example> list, int none,
+                                List<List<String>> forms, Map<Lang, List<String>> marks) {
         if (list.isEmpty()) {
             sheet.message(act.getString(none), null, null, null);
             return;
         }
         sheet.body.removeAllViews();
-        for (Examples.Example e : list) {
+        List<View> hidden = new ArrayList<>();
+        for (int n = 0; n < list.size(); n++) {
+            Examples.Example e = list.get(n);
             LinearLayout card = new LinearLayout(act);
             card.setOrientation(LinearLayout.VERTICAL);
             card.setBackground(ui.round(ui.surface, 18));
@@ -262,7 +331,8 @@ final class DetailSheets {
             LinearLayout row = new LinearLayout(act);
             row.setGravity(Gravity.TOP);
             TextView s = ui.text(17, ui.text, Ui.REGULAR);
-            s.setText(highlight(e.text, words));
+            List<int[]> spans = forms == null ? null : Usage.find(e.text, forms);
+            s.setText(spans != null && !spans.isEmpty() ? highlight(e.text, spans, true) : highlight(e.text, words));
             s.setLineSpacing(0, 1.2f);
             s.setTextIsSelectable(true);
             Ui.bidi(s);
@@ -289,7 +359,8 @@ final class DetailSheets {
                 tp.rightMargin = ui.dp(10);
                 card.addView(tag, tp);
                 TextView tv = ui.text(15, ui.sub, Ui.REGULAR);
-                tv.setText(t);
+                List<String> mk = marks == null ? null : marks.get(l);
+                tv.setText(mk == null || mk.isEmpty() ? t : highlight(t, mk));
                 tv.setLineSpacing(0, 1.2f);
                 tv.setTextIsSelectable(true);
                 Ui.bidi(tv);
@@ -301,11 +372,38 @@ final class DetailSheets {
             LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             cp.bottomMargin = ui.dp(12);
             sheet.body.addView(card, cp);
+            if (n >= Examples.MAX) {
+                card.setVisibility(View.GONE);
+                hidden.add(card);
+            }
+        }
+        if (!hidden.isEmpty()) {
+            TextView more = ui.pill(act.getResources().getQuantityString(R.plurals.examples_more, hidden.size(), hidden.size()), false);
+            more.setAllCaps(false);
+            more.setOnClickListener(v -> {
+                for (View h : hidden) h.setVisibility(View.VISIBLE);
+                v.setVisibility(View.GONE);
+            });
+            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44));
+            mp.gravity = Gravity.CENTER_HORIZONTAL;
+            mp.bottomMargin = ui.dp(12);
+            sheet.body.addView(more, mp);
         }
         TextView src2 = ui.text(12, ui.sub, Ui.REGULAR);
         src2.setText(R.string.examples_source);
         src2.setGravity(Gravity.CENTER);
         sheet.body.addView(src2, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+    }
+
+    /** The given places in bold. */
+    private CharSequence highlight(String text, List<int[]> spans, boolean places) {
+        SpannableString sp = new SpannableString(text);
+        for (int[] r : spans) {
+            if (r[1] > text.length()) continue;
+            sp.setSpan(new StyleSpan(Typeface.BOLD), r[0], r[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sp.setSpan(new ForegroundColorSpan(ui.accent), r[0], r[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return sp;
     }
 
     private CharSequence highlight(String text, List<String> words) {

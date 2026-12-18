@@ -63,6 +63,10 @@
     <!-- Settings -->
     <string name="back">Back</string>
     <string name="section_translation">Translation</string>
+    <plurals name="examples_more">
+        <item quantity="one">%1$d more sentence</item>
+        <item quantity="other">%1$d more sentences</item>
+    </plurals>
     <string name="reader">Read</string>
     <string name="reader_tile">Read your own texts</string>
     <string name="reader_tile_note">An article, a web page, a book (EPUB, PDF): new words in blue, a tap for the meaning</string>
