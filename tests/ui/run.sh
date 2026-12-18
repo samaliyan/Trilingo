@@ -49,7 +49,8 @@ open_app() { adb shell am start -a io.github.samaliyan.trilingo.OPEN -f 0x140000
 # type_text TEXT (spaces as %s) → types into the focused field, then reads the field back: the emulator
 # keyboard sometimes drops or swaps letters (Calss for Class). A wrong field is emptied and typed again.
 type_text() {
-  local want="${1//%s/ }" got n
+  local want="${1//%s/ }" got n before c
+  dump; before=$(python3 focused_text.py "$OUT/.ui.xml")
   for try in 1 2 3; do
     adb shell input text "$1"
     # a slow emulator may still be typing: read the field until it shows the text or stops changing
@@ -64,10 +65,17 @@ type_text() {
       prev="$got"
     done
     log "typed '$want' but the field shows '$got' — typing it again"
+    # nothing typed reached the field (it still shows what it showed before): the keyboard lost its link to
+    # the field (a tap on a button next to it); a tap on the field links it again
+    if [ "$got" = "$before" ]; then
+      c=$(python3 focused_text.py "$OUT/.ui.xml" --center)
+      [ "$c" != "__NONE__" ] && adb shell input tap $c && sleep 0.5
+    fi
     n=${#got}
     adb shell input keyevent KEYCODE_MOVE_END
     [ "$n" -gt 0 ] && adb shell input keyevent $(for i in $(seq 1 "$n"); do printf 'KEYCODE_DEL '; done)
     sleep 0.3
+    dump; before=$(python3 focused_text.py "$OUT/.ui.xml")
   done
   fail "could not type '$want' (the field shows '$got')"
 }
