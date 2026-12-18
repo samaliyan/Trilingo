@@ -105,14 +105,15 @@ final class Reading {
             }
         }
         if (pos < html.length() && rest.length() < MAX_CHARS) rest.append(html, pos, Math.min(html.length(), pos + MAX_CHARS));
-        // the page's article, when it marks one (the longest: teasers of other articles are short)
+        // the page's article, when it marks one that holds most of its text (not a teaser or a comment)
         StringBuilder out = all;
-        for (StringBuilder a : articles) if (a.length() > 0 && (out == all || a.length() > out.length())) out = a;
+        for (StringBuilder a : articles) if (a.length() * 2 >= all.length() && (out == all || a.length() > out.length())) out = a;
         if (out.length() == 0) out.append(clean(rest.toString()));
         return new String[]{title, cut(out.toString())};
     }
 
-    private static final Pattern TAG = Pattern.compile("<(!--)|<(/?)([a-zA-Z][a-zA-Z0-9]*)[^>]*>");
+    // [^<>]: a "<a " never closed stops at the next tag (not searched for to the page's end again and again)
+    private static final Pattern TAG = Pattern.compile("<(!--)|<(/?)([a-zA-Z][a-zA-Z0-9]*)[^<>]*>");
     private static final java.util.Set<String> SKIP = new java.util.HashSet<>(java.util.Arrays.asList("script", "style",
             "noscript", "svg", "nav", "header", "footer", "aside", "form", "figure", "button", "select", "iframe", "template"));
     /** Their content is not HTML: it ends at their own end tag only. */
@@ -133,6 +134,7 @@ final class Reading {
     private static Map<Integer, Integer> skipped(String html, String low) {
         Map<Integer, Integer> out = new HashMap<>();
         Map<String, java.util.ArrayDeque<Integer>> open = new HashMap<>();
+        java.util.Set<String> noClose = new java.util.HashSet<>();
         Matcher tag = TAG.matcher(html);
         int pos = 0;
         while (pos < html.length() && tag.find(pos)) {
@@ -146,9 +148,12 @@ final class Reading {
             if (!SKIP.contains(name)) continue;
             boolean close = !tag.group(2).isEmpty();
             if (RAW.contains(name)) {
-                if (close) continue;
+                if (close || noClose.contains(name)) continue;
                 int e = low.indexOf("</" + name, pos);
-                if (e < 0) continue;            // never closed: its text is read as text
+                if (e < 0) {
+                    noClose.add(name);          // never closed: its text is read as text (and not looked for again)
+                    continue;
+                }
                 int gt = low.indexOf('>', e);
                 int end = gt < 0 ? html.length() : gt + 1;
                 out.put(tag.start(), end);

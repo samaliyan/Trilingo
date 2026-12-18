@@ -45,6 +45,8 @@ public final class ShadowingActivity extends Activity {
     /** The last try of the sentence shown (null: none yet). */
     private Shadowing.Result last;
     private boolean hideText, voiceAnswered, recorded;
+    /** The speech recogniser is open over this screen (a try is under way: not recorded yet). */
+    private boolean listening;
     private long seed;
 
     @Override protected void onCreate(Bundle saved) {
@@ -88,7 +90,7 @@ public final class ShadowingActivity extends Activity {
 
     @Override protected void onStop() {
         // left for another app (it may be closed in the background): the tries so far count
-        if (!isChangingConfigurations()) record();
+        if (!isChangingConfigurations() && !listening) record();
         Speech.stop();
         super.onStop();
     }
@@ -149,6 +151,7 @@ public final class ShadowingActivity extends Activity {
         it.putExtra(RecognizerIntent.EXTRA_PROMPT, hideText ? getString(R.string.shadow_prompt_hidden) : queue.get(at).text);
         try {
             startActivityForResult(it, SPEECH);
+            listening = true;
         } catch (RuntimeException e) {
             android.widget.Toast.makeText(this, R.string.voice_unavailable, android.widget.Toast.LENGTH_LONG).show();
         }
@@ -157,6 +160,7 @@ public final class ShadowingActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == SPEECH) listening = false;
         if (request != SPEECH || result != RESULT_OK || data == null || at >= queue.size()) return;
         List<String> heard = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
         if (heard == null) heard = new ArrayList<>();

@@ -398,7 +398,12 @@ public final class ReaderActivity extends Activity {
                 if (epub) return Reading.fromEpub(in);
                 // a longer file is cut (its last letter may be cut in two: dropped)
                 byte[] b = Reading.readUpTo(in, html ? MAX_HTML : MAX_TEXT);
-                String text = Reading.decode(b).replaceFirst("\uFFFD+$", "");
+                String text = Reading.decode(b);
+                if (b.length == (html ? MAX_HTML : MAX_TEXT)) {
+                    int e = text.length();
+                    while (e > 0 && text.charAt(e - 1) == '\uFFFD') e--;
+                    text = text.substring(0, e);
+                }
                 if (html) return Reading.fromHtml(text);
                 return new String[]{title, text};
             }

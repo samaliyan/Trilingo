@@ -1560,6 +1560,15 @@ public class FeatureTest {
         long t1 = System.nanoTime();
         Reading.fromHtml(bad.toString());
         ok((System.nanoTime() - t1) / 1_000_000 < 3000, "html: many unclosed buttons and forms read fast");
+        StringBuilder raw = new StringBuilder("<p>Ein guter Satz mit genug Wörtern steht hier.</p>");
+        for (int i = 0; i < 100000; i++) raw.append("<script>x<style>y<a ");
+        long t2 = System.nanoTime();
+        Reading.fromHtml(raw.toString());
+        ok((System.nanoTime() - t2) / 1_000_000 < 3000, "html: unclosed scripts, styles and tags read fast");
+        eq("Ein Kommentar mit genug Wörtern steht hier eins.\n\nDer Haupttext hat genug Wörter im ersten Absatz.\n\nDer Haupttext hat genug Wörter im zweiten Absatz.\n\nEin Kommentar mit genug Wörtern steht hier zwei.",
+                Reading.fromHtml("<article><p>Ein Kommentar mit genug Wörtern steht hier eins.</p></article><div><p>Der Haupttext hat genug Wörter im ersten Absatz.</p>"
+                        + "<p>Der Haupttext hat genug Wörter im zweiten Absatz.</p></div><article><p>Ein Kommentar mit genug Wörtern steht hier zwei.</p></article>")[1],
+                "html: short articles (comments) do not replace the page's text");
         eq("a & b — “c”", Reading.entities("a &amp; b &mdash; &#x201C;c&#8221;"), "html: entities");
         eq("Ü".getBytes(java.nio.charset.StandardCharsets.UTF_8).length, 2, "utf8");
         eq("Größe", Reading.decode("<meta charset=\"iso-8859-1\">Größe".getBytes(java.nio.charset.StandardCharsets.ISO_8859_1)).replaceAll("^<[^>]+>", ""), "decode: Latin-1 page");
