@@ -3,6 +3,7 @@
 ## 1.71 — 2026-12-18
 
 - **Offline translation download says why it failed**: when the 60 MB download does not finish, a message now says why — Google's servers refused it (Google blocks these downloads in some countries, such as Iran; a VPN helps), no connection to Google's download servers, waiting for Wi-Fi, or not enough space — with the technical error in small print to send to the developer.
+- **Article tables**: der/die/das and ein/eine are now two separate tables in the lessons on the accusative and the dative, and a new A2 lesson shows all articles in all four cases (der, ein, kein/mein, with the genitive).
 
 ## 1.70 — 2026-12-18
 
