@@ -388,7 +388,7 @@ public final class GrammarTest {
                     List<Integer> all = new ArrayList<>();
                     for (int i = 0; i < l.examples.size(); i++) all.add(i);
                     eq(all, examples, l.id + ": every example on a card, once");
-                    eq(l.table.isEmpty() ? 0 : 1, tables, l.id + ": the table (all of it) on a card");
+                    eq(l.table.isEmpty() ? 0 : 1, tables, l.id + ": the tables (all of them) on one card");
                     eq(qn, questions.size(), l.id + ": question cards");
                     eq(LessonCards.EXPLAIN, cards.get(0).type, l.id + ": starts with the explanation");
                     eq(LessonCards.DONE, cards.get(cards.size() - 1).type, l.id + ": ends with the result");

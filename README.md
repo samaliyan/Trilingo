@@ -21,7 +21,7 @@ and choosing "English to Persian" or "German to English" every time.
   yellow, how much of it you know, a tap for the meaning.
 - **Scan text** — photo or shared picture → tap any word to translate it (text recognition on the phone).
 - **Check a sentence** and **grammar exercises** — practice questions, "find the mistake", five at a time with new sets on demand.
-- **Grammar** — English and German grammar from A1 to C1 (109 lessons), explained in Persian, English or German, with tables and examples. Search by topic in any of the three languages or by a word (fernsehen → separable verbs); a looked-up word shows its grammar lessons too.
+- **Grammar** — English and German grammar from A1 to C1 (187 lessons), explained in Persian, English or German, with tables and examples. **Cheat sheets**: each topic on one page (30 sheets: all the tables and the key rules), linked to the full lessons. Search by topic in any of the three languages or by a word (fernsehen → separable verbs); a looked-up word shows its grammar lessons too.
 - **Conjugation** — for verbs, the conjugation in German, English and Persian, built in (works offline).
 - **Widgets** — a search bar on the home screen that opens a small translate window right there, with buttons to speak a word, review saved words and scan text; make it taller to see your recent words and the word of the day. A second widget, *Word card*, reviews saved words on the home screen.
 - **From any app** — select a word and choose *Trilingo* in the text menu, share text to it, or use the Quick Settings tile.

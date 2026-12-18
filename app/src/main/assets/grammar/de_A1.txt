@@ -68,17 +68,17 @@ Typischer Fehler: Das persische „او“ bedeutet er und sie. Im Deutschen mus
 Hinweis: Bei Beruf und Nationalität steht nach sein meist kein Artikel: Ich bin Lehrerin. Er ist Iraner. Weibliche Berufsbezeichnungen enden oft auf -in: Lehrer → Lehrerin, Arzt → Ärztin.
 --- summary.fa
 • ضمیرها: ich, du, er/sie/es, wir, ihr, sie, Sie
-• du برای دوست و خانواده، Sie (همیشه با حرف بزرگ) برای ناآشنا و محیط کار: Kommen Sie aus Iran?
+• du برای دوست و خانواده، Sie (همیشه با حرف بزرگ) برای ناآشنا و محیط کار: Kommen Sie aus dem Iran?
 • sein برای اسم، شغل، حال و مکان: Ich bin müde.
 • haben برای داشتن و برای گرسنگی، تشنگی و وقت: Ich habe Hunger.
 --- summary.en
 • Pronouns: ich, du, er/sie/es, wir, ihr, sie, Sie
-• du for friends and family, Sie (always capital S) for strangers and at work: Kommen Sie aus Iran?
+• du for friends and family, Sie (always capital S) for strangers and at work: Kommen Sie aus dem Iran?
 • sein for names, jobs, states and places: Ich bin müde.
 • haben for owning things and for hunger, thirst and time: Ich habe Hunger.
 --- summary.de
 • Pronomen: ich, du, er/sie/es, wir, ihr, sie, Sie
-• du für Freunde und Familie, Sie (immer groß) für Fremde und im Beruf: Kommen Sie aus Iran?
+• du für Freunde und Familie, Sie (immer groß) für Fremde und im Beruf: Kommen Sie aus dem Iran?
 • sein für Name, Beruf, Zustand und Ort: Ich bin müde.
 • haben für Besitz und bei Hunger, Durst und Zeit: Ich habe Hunger.
 --- table
@@ -169,8 +169,8 @@ Typischer Fehler: das zusätzliche e nach -t und -d fehlt: du arbeitst → du ar
 
 Hinweis: haben, sein und werden sind unregelmäßig (du hast, er hat; du wirst, er wird). Auch wissen hat besondere Formen im Singular: ich weiß, du weißt, er weiß.
 --- summary.fa
-• حال ساده = ستاک فعل + پسوند شخص: ich mache, du machst, er macht, wir machen.
-• اگر ستاک به t یا d ختم شود، یک e اضافه می‌شود: du arbeitest, er findet.
+• زمان حال = ریشه‌ی فعل (مصدر بدون ‎-en‎) + پسوند شخص: ich mache, du machst, er macht, wir machen.
+• اگر ریشه به t یا d تمام شود، یک e اضافه می‌شود: du arbeitest, er findet.
 • یک شکل هم برای «می‌کنم» است هم برای «دارم می‌کنم»، بدون sein: Ich lerne gerade.
 • sein، haben و wissen بی‌قاعده‌اند: ich weiß, du weißt, er weiß.
 --- summary.en
@@ -410,7 +410,7 @@ title.en: Questions: yes/no questions and W-questions
 title.de: Fragen: Ja/Nein-Fragen und W-Fragen
 keys: Frage, question, سؤال, W-Frage, wer, was, wo, wann, wie, warum, woher, wohin, welche, Doch, wie viele, wie spät, Fragewort, کلمه‌ی پرسشی, intonation, چطور سؤال بپرسم, فرق wo و wohin, سؤال بله و نه در آلمانی, جواب سؤال منفی, کی Doch بگویم
 words: wer, was, wo, wann, wie, warum, wieso, woher, wohin, welcher, welche, welches, wie viel, wie viele
-see: de-word-order-v2, de-indirect-questions, de-welcher-was-fuer
+see: de-word-order-v2, de-indirect-questions, de-welcher-was-fuer, de-place-prepositions
 --- fa
 سؤال بله/خیر: فعل صرف‌شده اول جمله می‌آید و بعد فاعل: Kommst du morgen? جواب: Ja / Nein. اگر سؤال منفی باشد و جواب مثبت، به جای Ja می‌گوییم Doch.
 
@@ -454,7 +454,7 @@ Ja/Nein-Frage: Das Verb steht auf Position 1 (Kommst du morgen?). Antwort auf ei
 
 W-Frage: Fragewort auf Position 1, Verb auf Position 2 (Wo wohnst du?).
 
-Das Fragewort steht immer auf Position 1, direkt danach das Verb: Wo wohnst du?
+Im Persischen kann das Fragewort in der Satzmitte stehen, im Deutschen steht es immer vorn, direkt danach das Verb: Wo wohnst du?
 
 • wo (Ort), woher (Herkunft), wohin (Richtung): Wo bist du? Woher kommst du? Wohin fährst du?
 • wer fragt nach Personen, was nach Sachen.
@@ -825,7 +825,7 @@ see: de-gender-articles, de-word-order-v2, de-article-declension
 --- fa
 آلمانی دو کلمه‌ی اصلی برای منفی کردن دارد:
 
-• kein برای اسمی که بدون حرف تعریف یا با ein/eine می‌آید. یعنی «هیچ… / یک … نه»: Ich habe ein Auto → Ich habe kein Auto. kein مثل ein صرف می‌شود: keine، keinen، keinem.
+• kein برای اسمی که بدون حرف تعریف یا با ein/eine می‌آید. در فارسی معمولاً با «ندارم» یا «نیست» ترجمه می‌شود: Ich habe ein Auto → Ich habe kein Auto. kein مثل ein صرف می‌شود: keine، keinen، keinem.
 • nicht برای بقیه‌ی موارد: فعل، صفت، قید، اسم با der/die/das، و اسم خاص: Ich komme nicht. Das ist nicht der Bus.
 
 جای nicht: اگر کل جمله منفی است، معمولاً نزدیک آخر جمله می‌آید، ولی قبل از قسمت دوم فعل، قبل از صفت و قبل از حرف اضافه: Ich kann heute nicht kommen. اگر فقط یک بخش منفی است، nicht درست قبل از همان بخش می‌آید.
@@ -889,6 +889,14 @@ Hinweis: Eine Korrektur folgt mit sondern: Das ist nicht mein Auto, sondern sein
 • nicht bei Verben, Adjektiven, Adverbien und Nomen mit der/die/das: Das ist nicht der Bus.
 • nicht steht nach dem konjugierten Verb, nie davor: Ich komme heute nicht.
 • Nur ein Negationswort pro Aussage; nichts heißt „keine Sache“, nie heißt „zu keiner Zeit“: Ich verstehe nichts.
+--- table
+Satz | verneint | Regel
+Ich habe ein Auto. | Ich habe *kein* Auto. | ein → kein
+Ich habe Zeit. | Ich habe *keine* Zeit. | ohne Artikel → kein
+Ich habe Kinder. | Ich habe *keine* Kinder. | Plural → keine
+Ich komme. | Ich komme *nicht*. | Verb → nicht
+Das ist der Bus. | Das ist *nicht* der Bus. | der/die/das → nicht
+Das ist teuer. | Das ist *nicht* teuer. | Adjektiv → nicht
 --- examples
 Ich habe *keine* Zeit. | وقت ندارم. | I have no time.
 Das ist *kein* Problem. | مشکلی نیست. | That's no problem.
@@ -909,7 +917,7 @@ title.en: Possessive articles: mein, dein, sein …
 title.de: Possessivartikel: mein, dein, sein …
 keys: Possessiv, possessive, ملکی, mein, dein, sein, ihr, unser, euer, my, your, ـش, his, her, their, our, مال, von, ezafe, اضافه, فرق sein و ihr, ـش به آلمانی, مال من به آلمانی, کی meine بگویم, کتابم به آلمانی
 words: mein, meine, dein, deine, sein, seine, ihr, ihre, unser, unsere, euer, eure
-see: de-pronouns-sein-haben, de-nominative-accusative, de-article-declension
+see: de-pronouns-sein-haben, de-nominative-accusative, de-article-declension, de-possessive-pronouns
 --- fa
 ضمیر ملکی مال بودن را نشان می‌دهد و مثل ein صرف می‌شود (با اسم مؤنث و جمع ‎-e‎ می‌گیرد، با مذکر در Akkusativ ‎-en‎).
 
@@ -1118,7 +1126,7 @@ see: de-word-order-v2, de-separable-verbs, de-konjunktiv-polite, de-gern-moegen
 • sollen: قرار بودن / باید (به خواست دیگری)
 • mögen: دوست داشتن
 
-نکته: برای ich و er/sie/es پسوند نمی‌گیرند و در مفرد اغلب حرف صدادارشان عوض می‌شود: ich kann، er kann. منفیِ müssen یعنی «لازم نیست»: Du musst nicht kommen. «نباید» با nicht dürfen گفته می‌شود: Du darfst hier nicht rauchen.
+نکته: برای ich و er/sie/es پسوند نمی‌گیرند و در مفرد اغلب حرف صدادارشان عوض می‌شود: können → ich kann، er kann؛ müssen → ich muss؛ wollen → er will. منفیِ müssen یعنی «لازم نیست»: Du musst nicht kommen. «نباید» با nicht dürfen گفته می‌شود: Du darfst hier nicht rauchen.
 
 • möchten در اصل شکل مؤدبانه‌ی mögen است و برای خواسته و سفارش دادن خیلی رایج است. با اسم هم بدون فعل دوم می‌آید: Ich möchte einen Kaffee.
 • mögen بیشتر با اسم می‌آید: Ich mag Pizza. برای «دوست دارم کاری بکنم» معمولاً gern به کار می‌رود: Ich schwimme gern.
@@ -1134,7 +1142,7 @@ Modal verbs express ability, necessity, wishes etc. The modal is conjugated and 
 
 Meanings: können (can, be able to), müssen (must, have to), wollen (want to), möchten (would like to), dürfen (may, be allowed to), sollen (should, be supposed to), mögen (like).
 
-Note: ich and er/sie/es have no ending and the vowel often changes in the singular: ich kann, er kann. Careful: nicht müssen means "don't have to" (Du musst nicht kommen); "must not" is nicht dürfen (Du darfst hier nicht rauchen).
+Note: ich and er/sie/es have no ending, and the vowel often changes in the singular: können → ich kann, er kann; müssen → ich muss; wollen → er will. Careful: nicht müssen means "don't have to" (Du musst nicht kommen); "must not" is nicht dürfen (Du darfst hier nicht rauchen).
 
 • möchten is originally the polite form of mögen and is very common for wishes and ordering. It can stand with a noun and no second verb: Ich möchte einen Kaffee.
 • mögen is mostly used with a noun: Ich mag Pizza. For "I like doing something" German usually uses gern: Ich schwimme gern.
@@ -1146,7 +1154,7 @@ Common mistake: putting the infinitive right after the modal instead of at the e
 
 Note: sollen does not change its vowel in the singular (ich soll, du sollst), and möchten has the ending -e with ich and er (ich möchte, er möchte). When the meaning is clear, the second verb is sometimes left out: Ich muss jetzt nach Hause.
 --- de
-Modalverben stehen auf Position 2, der Infinitiv des Vollverbs steht am Satzende (Satzklammer). In der 1. und 3. Person Singular haben sie keine Endung und oft einen anderen Vokal: ich kann, er will. nicht müssen = nicht nötig; nicht dürfen = verboten.
+Modalverben stehen auf Position 2, der Infinitiv des Vollverbs steht am Satzende (Satzklammer). In der 1. und 3. Person Singular haben sie keine Endung und oft einen anderen Vokal: können → ich kann, wollen → er will. nicht müssen = nicht nötig; nicht dürfen = verboten.
 
 • möchten ist eigentlich die höfliche Form von mögen und dient für Wünsche und Bestellungen, auch ohne zweites Verb: Ich möchte einen Kaffee.
 • mögen steht meist mit einem Nomen (Ich mag Pizza). Für Tätigkeiten sagt man eher gern: Ich schwimme gern.
@@ -1180,6 +1188,14 @@ er / sie / es | kann | muss | will | darf | möchte
 wir | können | müssen | wollen | dürfen | möchten
 ihr | könnt | müsst | wollt | dürft | möchtet
 sie / Sie | können | müssen | wollen | dürfen | möchten
+--- table
+Person | sollen | mögen
+ich | soll | mag
+du | sollst | magst
+er / sie / es | soll | mag
+wir | sollen | mögen
+ihr | sollt | mögt
+sie / Sie | sollen | mögen
 --- examples
 Ich *kann* gut *kochen*. | من خوب آشپزی بلدم. | I can cook well.
 Du *musst* heute nicht *arbeiten*. | امروز لازم نیست کار کنی. | You don't have to work today.
@@ -1252,7 +1268,7 @@ Typischer Fehler: Sie fehlt: Warten bitte! → Warten Sie bitte!
 
 Hinweis: Ohne bitte klingt der Imperativ oft unhöflich. Höflicher ist eine Frage: Können Sie bitte das Fenster schließen?
 --- summary.fa
-• برای du: ستاک فعل بدون du و بدون st: Komm! Nimm! Lies!
+• برای du: ریشه‌ی فعل، بدون du و بدون ‎-st‎: Komm! Nimm! Lies!
 • برای ihr: شکل زمان حال بدون ihr: Kommt! Macht!
 • برای Sie: فعل + Sie: Warten Sie bitte!
 • پیشوند جداشدنی به آخر می‌رود و bitte لحن را مؤدب می‌کند: Mach bitte die Tür auf!
@@ -1266,6 +1282,15 @@ Hinweis: Ohne bitte klingt der Imperativ oft unhöflich. Höflicher ist eine Fra
 • ihr: Präsensform ohne ihr: Kommt! Macht!
 • Sie: Verb + Sie: Warten Sie bitte!
 • Das trennbare Präfix steht am Ende, bitte macht es höflich: Mach bitte die Tür auf!
+--- table
+Infinitiv | du | ihr | Sie
+kommen | Komm! | Kommt! | Kommen Sie!
+warten | Warte! | Wartet! | Warten Sie!
+nehmen | Nimm! | Nehmt! | Nehmen Sie!
+lesen | Lies! | Lest! | Lesen Sie!
+fahren | Fahr! | Fahrt! | Fahren Sie!
+anrufen | Ruf an! | Ruft an! | Rufen Sie an!
+sein | Sei! | Seid! | Seien Sie!
 --- examples
 *Komm* bitte her! | لطفاً بیا اینجا! | Please come here!
 *Gib* mir das Buch! | کتاب را به من بده! | Give me the book!
@@ -1286,7 +1311,7 @@ title.en: Time prepositions: am, um, im
 title.de: Temporale Präpositionen: am, um, im
 keys: Zeit, time, زمان, ساعت, روز, ماه, am, um, im, von bis, ab, vor, nach, Uhrzeit, seit, ab, gegen, ago, since, from, پیش, از … تا حالا, دیگر, فرق am و um, ساعت هشت به آلمانی, در ماه مه به آلمانی, فرق seit و vor, دو سال پیش به آلمانی
 words: am, um, im, ab, vor, nach, seit
-see: de-prep-dative, de-prep-accusative, de-time-date
+see: de-prep-dative, de-prep-accusative, de-time-date, de-place-prepositions
 --- fa
 برای گفتن زمان در آلمانی این قاعده‌ها کافی است:
 
@@ -1358,6 +1383,16 @@ Hinweis: vor + Dativ = „… ago“ (vor einem Jahr); in + Zeitraum = Zukunft (
 • am für Tage und Tageszeiten: am Montag, am Abend.
 • im für Monate und Jahreszeiten: im Mai, im Sommer.
 • seit + Präsens für etwas, das noch andauert: Ich wohne seit zwei Jahren hier.
+--- table
+Präposition | wofür? | Beispiel
+um | Uhrzeit · ساعت | *um* 8 Uhr
+am | Tag, Tageszeit, Datum · روز، بخش روز، تاریخ | *am* Montag, *am* Abend
+im | Monat, Jahreszeit · ماه، فصل | *im* Mai, *im* Sommer
+von … bis | Anfang und Ende · از … تا | *von* 9 *bis* 17 Uhr
+ab | Beginn (Zukunft) · از … به بعد | *ab* Montag
+seit | Beginn (Vergangenheit), dauert noch · از … تا حالا | *seit* zwei Jahren
+vor | Vergangenheit · … پیش | *vor* einem Jahr
+in | Zukunft · … دیگر | *in* zehn Minuten
 --- examples
 Der Kurs beginnt *um neun Uhr*. | کلاس ساعت نه شروع می‌شود. | The course starts at nine o'clock.
 *Am Samstag* gehen wir ins Kino. | شنبه به سینما می‌رویم. | On Saturday we're going to the cinema.
@@ -1369,6 +1404,121 @@ Ich wohne *seit zwei Jahren* in Hamburg. | دو سال است که در هامب
 Wir treffen uns *am Abend*. | عصر همدیگر را می‌بینیم. | We're meeting in the evening.
 *Im Mai* habe ich Geburtstag. | تولدم در ماه مه است. | My birthday is in May.
 Ich komme *in zehn Minuten*. | ده دقیقه‌ی دیگر می‌آیم. | I'll come in ten minutes.
+
+=== de-place-prepositions
+level: A1
+cat: prepositions
+title.fa: از کجا، کجا، به کجا: aus، in، nach، zu، bei
+title.en: Places: Woher? Wo? Wohin? – aus, in, nach, zu, bei
+title.de: Orte: Woher? Wo? Wohin? – aus, in, nach, zu, bei
+keys: Präposition, preposition, Ort, place, مکان, حرف اضافه مکان, woher, wo, wohin, aus, in, nach, zu, bei, von, zu Hause, nach Hause, Stadt, Land, شهر, کشور, خانه, from, to, at home, go home, اهل کجایی به آلمانی, به برلین می‌روم به آلمانی, فرق zu Hause و nach Hause, فرق nach و zu, فرق in و nach, aus یا von, پیش مادرم به آلمانی
+words: aus, nach, bei, woher, wohin
+see: de-questions, de-time-prepositions, de-prep-dative, de-two-way-prepositions
+--- fa
+برای مکان سه سؤال داریم و هر سؤال حرف اضافه‌ی خودش را دارد. برای شهر و کشور:
+• Woher? (از کجا؟) ← aus: Ich komme aus Teheran.
+• Wo? (کجا؟ جای ثابت) ← in: Ich wohne in Berlin.
+• Wohin? (به کجا؟ مقصد) ← nach: Ich fahre nach Hamburg.
+
+برای آدم‌ها:
+• Woher? → von: Ich komme von meiner Schwester.
+• Wo? → bei (پیشِ، خانه‌ی کسی): Ich bin bei meiner Schwester.
+• Wohin? → zu: Ich gehe zu meiner Schwester.
+
+zu برای جاهایی مثل دکتر، کار و بانک هم به کار می‌رود: zum Arzt، zur Arbeit، zur Bank. شکل‌های کوتاه را حفظ کن: zu + dem = zum، zu + der = zur، bei + dem = beim، in + dem = im، in + das = ins.
+
+خانه دو شکل ثابت دارد: zu Hause یعنی «در خانه» (Wo?) و nach Hause یعنی «به خانه» (Wohin?): Ich bin zu Hause. Ich gehe nach Hause.
+
+بیشتر کشورها حرف تعریف ندارند: aus Deutschland، in Deutschland، nach Deutschland. چند کشور حرف تعریف دارند، مثل der Iran، die Türkei، die Schweiz و die USA. با این‌ها به جای nach از in استفاده می‌شود و حرف تعریف عوض می‌شود: aus dem Iran، im Iran، in den Iran؛ in der Türkei، in die Türkei.
+
+برای ساختمان‌ها و جاهای داخل شهر: Wo? → im Kino، Wohin? → ins Kino. قاعده‌ی کامل این‌ها در درس حرف اضافه‌های دوحالته (A2) می‌آید.
+
+اشتباه رایج: در فارسی «به» برای همه‌ی مقصدهاست، پس برای شهر zu می‌گذارند: Ich fahre zu Berlin → Ich fahre nach Berlin.
+
+اشتباه رایج: قاطی کردن zu Hause و nach Hause: Ich gehe zu Hause → Ich gehe nach Hause. Ich bin nach Hause → Ich bin zu Hause.
+
+اشتباه رایج: von برای اهلیت، چون در فارسی «از» است: Ich komme von Iran → Ich komme aus dem Iran.
+
+نکته: aus، bei، nach، von و zu همیشه Dativ می‌خواهند: aus dem Haus، bei meinem Bruder، zu meiner Mutter. در A1 کافی است zum، zur و beim را مثل یک کلمه یاد بگیری.
+--- en
+For places there are three questions, and each has its own preposition. For cities and countries:
+• Woher? (where from?) → aus: Ich komme aus Teheran.
+• Wo? (where? – a fixed place) → in: Ich wohne in Berlin.
+• Wohin? (where to? – a destination) → nach: Ich fahre nach Hamburg.
+
+For people:
+• Woher? → von: Ich komme von meiner Schwester.
+• Wo? → bei (at someone's place): Ich bin bei meiner Schwester.
+• Wohin? → zu: Ich gehe zu meiner Schwester.
+
+zu is also used for places like the doctor, work and the bank: zum Arzt, zur Arbeit, zur Bank. Learn the short forms: zu + dem = zum, zu + der = zur, bei + dem = beim, in + dem = im, in + das = ins.
+
+Home has two fixed forms: zu Hause means "at home" (Wo?) and nach Hause means "home, to home" (Wohin?): Ich bin zu Hause. Ich gehe nach Hause.
+
+Most countries have no article: aus Deutschland, in Deutschland, nach Deutschland. A few countries have one, like der Iran, die Türkei, die Schweiz and die USA. With these, in replaces nach and the article changes: aus dem Iran, im Iran, in den Iran; in der Türkei, in die Türkei.
+
+For buildings and places in town: Wo? → im Kino, Wohin? → ins Kino. The full rule comes in the lesson on two-way prepositions (A2).
+
+Common mistake: Persian uses one word "be" (to) for every destination, so learners use zu for cities: Ich fahre zu Berlin → Ich fahre nach Berlin.
+
+Common mistake: mixing up zu Hause and nach Hause: Ich gehe zu Hause → Ich gehe nach Hause. Ich bin nach Hause → Ich bin zu Hause.
+
+Common mistake: von for where you come from, because Persian says "az": Ich komme von Iran → Ich komme aus dem Iran.
+
+Note: aus, bei, nach, von and zu always take the dative: aus dem Haus, bei meinem Bruder, zu meiner Mutter. At A1 it is enough to learn zum, zur and beim like single words.
+--- de
+Für Orte gibt es drei Fragen mit eigenen Präpositionen. Städte und Länder: Woher? → aus (aus Teheran), Wo? → in (in Berlin), Wohin? → nach (nach Hamburg). Personen: Woher? → von, Wo? → bei, Wohin? → zu (von / bei / zu meiner Schwester).
+
+zu auch bei Orten wie Arzt, Arbeit, Bank: zum Arzt, zur Arbeit. Kurzformen: zum, zur, beim, im, ins.
+
+Zu Hause und nach Hause: Ich bin zu Hause (Wo?). Ich gehe nach Hause (Wohin?).
+
+Länder mit Artikel (der Iran, die Türkei, die Schweiz, die USA) stehen mit in statt nach: aus dem Iran, im Iran, in den Iran; in der Türkei, in die Türkei. Gebäude: im Kino (Wo?), ins Kino (Wohin?); mehr dazu bei den Wechselpräpositionen.
+
+Typischer Fehler: zu bei Städten, weil das Persische nur ein Wort für die Richtung hat: Ich fahre zu Berlin → Ich fahre nach Berlin.
+
+Typischer Fehler: zu Hause und nach Hause verwechseln: Ich gehe zu Hause → Ich gehe nach Hause. Ich bin nach Hause → Ich bin zu Hause.
+
+Typischer Fehler: von bei der Herkunft: Ich komme von Iran → Ich komme aus dem Iran.
+
+Hinweis: aus, bei, nach, von und zu stehen immer mit Dativ: bei meinem Bruder.
+--- summary.fa
+• Woher? → aus، Wo? → in، Wohin? → nach (برای شهر و کشور): Ich fahre nach Berlin.
+• برای آدم‌ها: von (از پیشِ)، bei (پیشِ)، zu (به پیشِ): Ich gehe zu meiner Mutter.
+• zu Hause یعنی «در خانه»، nach Hause یعنی «به خانه»: Ich gehe nach Hause.
+• کشورهای با حرف تعریف با in می‌آیند: aus dem Iran، in die Türkei.
+--- summary.en
+• Woher? → aus, Wo? → in, Wohin? → nach (cities and countries): Ich fahre nach Berlin.
+• For people: von (from), bei (at someone's), zu (to): Ich gehe zu meiner Mutter.
+• zu Hause = at home, nach Hause = (to) home: Ich gehe nach Hause.
+• Countries with an article take in: aus dem Iran, in die Türkei.
+--- summary.de
+• Woher? → aus, Wo? → in, Wohin? → nach (Städte und Länder): Ich fahre nach Berlin.
+• Personen: von, bei, zu: Ich gehe zu meiner Mutter.
+• zu Hause = Ort, nach Hause = Richtung: Ich gehe nach Hause.
+• Länder mit Artikel stehen mit in: aus dem Iran, in die Türkei.
+--- table
+Frage | Stadt, Land | Person | Haus
+Woher? | *aus* Berlin | *von* Anna | *von* zu Hause
+Wo? | *in* Berlin | *bei* Anna | *zu* Hause
+Wohin? | *nach* Berlin | *zu* Anna | *nach* Hause
+--- table
+Land | Woher? | Wo? | Wohin?
+Deutschland | aus Deutschland | in Deutschland | nach Deutschland
+der Iran | aus *dem* Iran | *im* Iran | *in den* Iran
+die Türkei | aus *der* Türkei | in *der* Türkei | *in die* Türkei
+die USA | aus *den* USA | in *den* USA | *in die* USA
+--- examples
+Ich komme *aus dem Iran*. | من اهل ایران هستم. | I'm from Iran.
+Sie wohnt *in Köln*. | او در کلن زندگی می‌کند. | She lives in Cologne.
+Morgen fahren wir *nach Hamburg*. | فردا به هامبورگ می‌رویم. | Tomorrow we're going to Hamburg.
+Heute Abend bin ich *bei meinen Eltern*. | امشب پیش پدر و مادرم هستم. | Tonight I'm at my parents'.
+Ich gehe jetzt *zu meiner Freundin*. | الان پیش دوستم می‌روم. | I'm going to my friend's now.
+Wann gehst du *nach Hause*? | کی به خانه می‌روی؟ | When are you going home?
+Bist du heute *zu Hause*? | امروز خانه هستی؟ | Are you at home today?
+Er muss morgen *zum Arzt*. | فردا باید پیش دکتر برود. | He has to go to the doctor tomorrow.
+Im Sommer fliegen wir *in die Türkei*. | تابستان به ترکیه پرواز می‌کنیم. | In summer we're flying to Turkey.
+Ich komme gerade *von der Arbeit*. | الان از سر کار می‌آیم. | I'm just coming from work.
 
 === de-es-gibt-man
 level: A1
@@ -1434,6 +1584,12 @@ Hinweis: Was gibt es heute zum Essen? Umgangssprachlich: Was gibt's? (= Was ist 
 • In Fragen oder wenn etwas anderes vorne steht, folgt es nach gibt: Gibt es hier ein Café?
 • man steht für Menschen allgemein und hat die Verbform von er: Man spricht hier Deutsch.
 • man schreibt man klein, und es ist nicht dasselbe wie Mann.
+--- table
+Ausdruck | Bedeutung | Beispiel
+es gibt | there is, there are · هست، وجود دارد | *Es gibt* einen Park.
+gibt es …? | is there …? · … هست؟ | *Gibt es* hier ein Café?
+es gab | there was · بود | Gestern *gab es* Fisch.
+man + er-Form | one, people · آدم، مردم | *Man spricht* hier Deutsch.
 --- examples
 *Es gibt* hier viele Restaurants. | اینجا رستوران زیادی هست. | There are many restaurants here.
 *Gibt es* noch Brot? | هنوز نان هست؟ | Is there any bread left?

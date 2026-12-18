@@ -8,7 +8,7 @@ title.en: Past simple: worked, went, did
 title.de: Past simple: worked, went, did
 keys: past simple, simple past, گذشته ساده, ماضی, -ed, did, didn't, yesterday, ago, last, Vergangenheit, spelling -ed, pronunciation -ed, wasn't, weren't, did not, گذشته ساده انگلیسی, ago or before, گذشته در انگلیسی چطور ساخته می‌شود, بعد از didn't چه فعلی بیاید, کی did بگذارم, ed را چطور اضافه کنم
 tags: en-verb, en-irregular-verb
-see: en-irregular-verbs, en-past-continuous, en-present-perfect, en-be
+see: en-irregular-verbs, en-past-continuous, en-present-perfect, en-was-were
 --- fa
 گذشته‌ی ساده برای کاری است که در زمان مشخصی در گذشته تمام شده: yesterday، last week، in 2010، two days ago.
 
@@ -290,6 +290,10 @@ Hinweis: Zustandsverben wie know, want, like, believe stehen normalerweise nicht
 • Für eine Handlung, die zu einem Zeitpunkt in der Vergangenheit im Gange war: At 8 I was eating.
 • Lange Handlung in der Verlaufsform, kurze Unterbrechung im past simple: I was cooking when he called.
 • while vor der langen, when vor der kurzen Handlung: While I was walking, I met Sara.
+--- table
+ | positive | negative | question
+I / he / she / it | she was working | she wasn't working | *Was* she *working*?
+you / we / they | they were working | they weren't working | *Were* they *working*?
 --- examples
 I *was sleeping* when you called. | وقتی زنگ زدی خواب بودم. | Ich habe geschlafen, als du angerufen hast.
 What *were* you *doing* at ten last night? | دیشب ساعت ده داشتی چه کار می‌کردی؟ | Was hast du gestern um zehn Uhr gemacht?
@@ -375,6 +379,16 @@ Hinweis: Nach when, if, as soon as, before und after steht für die Zukunft kein
 • will für spontane Entscheidungen, Versprechen und Vermutungen: I'll help you.
 • Present continuous für feste Verabredungen: I'm meeting Ali tomorrow.
 • will + Grundform ohne to: I will call you.
+--- table
+ | positive | negative | question
+will | I'll go | I won't go | *Will* you *go*?
+going to | I'm going to go | I'm not going to go | *Are* you *going to go*?
+--- table
+form | use | example
+will | decision now, promise, prediction | *I'll* call you.
+be going to | plan, sign you can see | *I'm going to* study.
+present continuous | fixed arrangement | *I'm meeting* Ali at five.
+present simple | timetable | The train *leaves* at six.
 --- examples
 I'm *going to learn* German next year. | سال آینده می‌خواهم آلمانی یاد بگیرم. | Nächstes Jahr werde ich Deutsch lernen.
 *I'll help* you with your bags. | در بردن کیف‌ها کمکت می‌کنم. | Ich helfe dir mit den Taschen.
@@ -404,7 +418,7 @@ present perfect = have / has + اسم مفعول (شکل سوم فعل). این 
 • با just، already، yet: I've just arrived. Have you finished yet?
 • کاری که از گذشته شروع شده و هنوز ادامه دارد، با for (مدت) و since (از زمانِ): I've lived here for five years / since 2020.
 
-مهم: اگر زمان مشخص گذشته گفته شود (yesterday، in 2019، ago)، باید گذشته‌ی ساده به کار برد: I saw him yesterday (نه I have seen him yesterday). این فرق بزرگی با Perfekt آلمانی است.
+مهم: اگر زمان مشخص گذشته گفته شود (yesterday، in 2019، ago)، باید گذشته‌ی ساده به کار برد: I saw him yesterday (نه I have seen him yesterday). در این مورد انگلیسی با فارسی و با Perfekt آلمانی فرق دارد.
 
 ساخت: I / you / we / they + have ('ve) و he / she / it + has ('s) + شکل سوم فعل. منفی: haven't / hasn't. سؤال: Have you …? Has she …?
 
@@ -466,6 +480,16 @@ Hinweis: Im amerikanischen Alltagsenglisch hört man mit just, already und yet m
 • Für Erfahrungen, Ergebnisse in der Gegenwart und Andauerndes (for + Zeitraum, since + Anfangspunkt): I have lived here for five years.
 • Mit ever, never, just, already und yet: I haven't eaten yet.
 • Nicht mit abgeschlossenen Zeitangaben wie yesterday oder ago: I saw him yesterday.
+--- table
+ | positive | negative | question
+I / you / we / they | I've worked | I haven't worked | *Have* you *worked*?
+he / she / it | she's worked | she hasn't worked | *Has* she *worked*?
+--- table
+for + a period | since + a starting point
+*for* two hours | *since* 9 o'clock
+*for* three days | *since* Monday
+*for* ten years | *since* 2015
+*for* a long time | *since* I was a child
 --- examples
 *I've been* to Germany three times. | سه بار آلمان رفته‌ام. | Ich war schon dreimal in Deutschland.
 She *has* just *left*. | همین الان رفت. | Sie ist gerade gegangen.
@@ -647,6 +671,19 @@ Hinweis: Längere Angaben wie every day, once a week, twice a year, three times 
 • Sie stehen vor dem Vollverb: I always get up early.
 • Sie stehen nach be und nach dem ersten Hilfsverb: She is always late. I have never seen it.
 • never ist schon verneint, also kein not: I never go.
+--- table
+adverb | how often
+always | 100%
+usually | 90%
+often | 70%
+sometimes | 50%
+rarely | 10%
+never | 0%
+--- table
+position | example
+before the main verb | I *always* get up early.
+after be | She *is always* late.
+after the first auxiliary | I *have never* been there.
 --- examples
 I *always* drink tea in the morning. | همیشه صبح‌ها چای می‌خورم. | Ich trinke morgens immer Tee.
 He is *never* late. | او هیچ‌وقت دیر نمی‌کند. | Er kommt nie zu spät.
@@ -677,7 +714,7 @@ see: en-comparatives, en-adverbs-frequency
 
 بعد از فعل‌هایی مثل be، look، feel، sound، taste صفت می‌آید نه قید: You look tired. It sounds good.
 
-در آلمانی صفت و قید معمولاً یک شکل‌اند (schnell)، ولی در انگلیسی فرق دارند.
+در فارسی یک کلمه هم صفت است هم قید («غذای خوب»، «خوب حرف می‌زند»)، ولی در انگلیسی معمولاً دو شکل جدا داریم: a good cook، He cooks well.
 
 قواعد املایی: صفت مختوم به y بعد از صامت → ily (happy → happily)؛ مختوم به le → ly (terrible → terribly، gentle → gently)؛ مختوم به l فقط ly می‌گیرد و دو l می‌شود (careful → carefully، real → really)؛ مختوم به ic → ically (automatic → automatically).
 
@@ -738,6 +775,15 @@ Hinweis: well ist auch ein Adjektiv mit der Bedeutung „gesund“: I don't feel
 • Adjektive beschreiben Nomen, Adverbien beschreiben Verben: She is a good singer. She sings well.
 • Unregelmäßig: good → well; fast, hard und late bleiben gleich: He works hard.
 • Nach look, feel und sound steht ein Adjektiv: You look tired.
+--- table
+adjective | adverb
+quick | quickly
+careful | carefully
+easy | easily
+terrible | terribly
+good | well
+fast | fast
+hard | hard
 --- examples
 Please drive *carefully*. | لطفاً با احتیاط رانندگی کن. | Bitte fahr vorsichtig.
 She speaks English very *well*. | او خیلی خوب انگلیسی صحبت می‌کند. | Sie spricht sehr gut Englisch.
@@ -765,7 +811,7 @@ see: en-can, en-modals-advice, en-modals-deduction
 • mustn't = نباید (ممنوع است): You mustn't smoke here.
 • don't have to = لازم نیست: You don't have to come.
 
-این همان تله‌ی آلمانی است: «Du musst nicht» یعنی لازم نیست (don't have to)، نه mustn't.
+دقت کن: mustn't یعنی «نباید، اجازه نیست» و don't have to یعنی «لازم نیست، اختیاری است». این دو را با هم قاطی نکن. (اگر آلمانی هم می‌خوانی: Du musst nicht = don't have to، نه mustn't.)
 
 ساخت: must برای همه‌ی شخص‌ها یکی است و بعدش فعل ساده بدون to می‌آید: He must go. ولی have to صرف می‌شود: I have to، she has to، they don't have to، Does he have to …?
 
@@ -782,7 +828,7 @@ see: en-can, en-modals-advice, en-modals-deduction
 • must and have to both mean necessity. must often comes from the speaker or written rules; have to from outside. In speech have to is more common. Past: had to.
 • mustn't = it's not allowed; don't have to = it isn't necessary.
 
-German learners: du musst nicht = you don't have to, NOT you mustn't.
+Be careful: mustn't means "it is not allowed", but don't have to means "it is not necessary, you can choose". (For learners of German: du musst nicht = you don't have to, NOT you mustn't.)
 
 Form: must is the same for all persons and is followed by the base verb without to: He must go. have to changes: I have to, she has to, they don't have to, Does he have to …?
 
@@ -824,6 +870,12 @@ Hinweis: Im britischen Alltagsenglisch bedeutet have got to dasselbe wie have to
 • Die Vergangenheit von beiden ist had to: I had to wait.
 • mustn't = nicht dürfen (Verbot): You mustn't smoke here.
 • don't have to = nicht müssen: You don't have to come.
+--- table
+form | meaning | example
+must / have to | it is necessary | I *have to* work today.
+mustn't | it is not allowed | You *mustn't* smoke here.
+don't have to | it is not necessary | You *don't have to* come.
+had to | past of must / have to | I *had to* wait.
 --- examples
 I *have to* get up early tomorrow. | فردا باید زود بیدار شوم. | Ich muss morgen früh aufstehen.
 You *must* wear a seatbelt. | باید کمربند ببندید. | Man muss sich anschnallen.
@@ -910,12 +962,18 @@ Hinweis: shouldn't wird im Persischen oft mit „نباید“ übersetzt, ist a
 • Die Verneinung ist shouldn't: You shouldn't eat so much sugar.
 • ought to ist etwas formeller: You ought to see a doctor.
 • had better für dringenden Rat mit Warnung: You'd better go now.
+--- table
+form | meaning | example
+should | advice | You *should* rest.
+shouldn't | advice (negative) | You *shouldn't* smoke.
+ought to | advice (more formal) | You *ought to* rest.
+had better | strong advice, a warning | You'd *better* go now.
 --- examples
 You *should* drink more water. | بهتر است آب بیشتری بخوری. | Du solltest mehr Wasser trinken.
-You *shouldn't* work so much. | نباید این‌قدر کار کنی. | Du solltest nicht so viel arbeiten.
+You *shouldn't* work so much. | بهتر است این‌قدر کار نکنی. | Du solltest nicht so viel arbeiten.
 What *should* I wear to the interview? | برای مصاحبه چه بپوشم؟ | Was soll ich zum Vorstellungsgespräch anziehen?
 *We'd better* leave now – it's getting dark. | بهتر است الان برویم – دارد تاریک می‌شود. | Wir sollten jetzt gehen – es wird dunkel.
-You *ought to* apologise. | باید عذرخواهی کنی. | Du solltest dich entschuldigen.
+You *ought to* apologise. | بهتر است عذرخواهی کنی. | Du solltest dich entschuldigen.
 I don't think you *should* buy that car. | به نظرم بهتر است آن ماشین را نخری. | Ich finde, du solltest das Auto nicht kaufen.
 You'd *better not* be late again. | بهتر است دوباره دیر نکنی. | Komm besser nicht wieder zu spät.
 *Should* we *take* an umbrella? | چتر ببریم؟ | Sollen wir einen Regenschirm mitnehmen?
@@ -936,7 +994,7 @@ see: en-pronouns-possessive
 
 همچنین برای تأکید: I made it myself (خودم ساختمش). و by myself = تنهایی: She lives by herself.
 
-برخلاف آلمانی، خیلی از فعل‌ها در انگلیسی بازتابی نیستند: sich freuen → be happy، sich erinnern → remember، sich setzen → sit down، sich waschen → wash (معمولاً بدون myself).
+خیلی از فعل‌ها در انگلیسی ضمیر انعکاسی نمی‌گیرند، حتی اگر در فارسی «خود» دارند یا در آلمانی بازتابی‌اند: remember (به یاد آوردن)، sit down (نشستن)، relax (استراحت کردن)، feel (حس کردن)، wash و get dressed (معمولاً بدون myself).
 
 each other = همدیگر (دو نفر یا بیشتر، کار متقابل): They love each other (نه themselves).
 
@@ -954,7 +1012,7 @@ each other = همدیگر (دو نفر یا بیشتر، کار متقابل): T
 --- en
 Use reflexive pronouns when subject and object are the same person: I cut myself. Enjoy yourselves! Also for emphasis (I made it myself) and by myself = alone.
 
-Many German reflexive verbs are not reflexive in English: sich freuen = be happy, sich erinnern = remember, sich setzen = sit down. each other = mutual action: They love each other.
+Many verbs that are reflexive in other languages are not reflexive in English: remember, sit down, relax, feel, wash, get dressed (usually without myself). each other = mutual action: They love each other.
 
 Forms: myself, yourself (one person), himself, herself, itself, ourselves, yourselves (more than one), themselves. The plural ends in -selves, not -self.
 
@@ -996,8 +1054,18 @@ Hinweis: Nach Ortspräpositionen steht meist ein normales Pronomen: She put the 
 • Singular -self, Plural -selves: myself, yourself, ourselves, themselves
 • by + Reflexivpronomen = allein, ohne Hilfe: I did it by myself.
 • each other = einander: They love each other.
+--- table
+subject | reflexive pronoun
+I | myself
+you (one person) | yourself
+he | himself
+she | herself
+it | itself
+we | ourselves
+you (more people) | yourselves
+they | themselves
 --- examples
-Did you hurt *yourself*? | جاییت آسیب دید؟ | Hast du dich verletzt?
+Did you hurt *yourself*? | به خودت صدمه زدی؟ | Hast du dich verletzt?
 I painted the room *myself*. | اتاق را خودم رنگ کردم. | Ich habe das Zimmer selbst gestrichen.
 She lives *by herself*. | او تنها زندگی می‌کند. | Sie lebt allein.
 We met *each other* at university. | در دانشگاه با هم آشنا شدیم. | Wir haben uns an der Uni kennengelernt.
@@ -1023,7 +1091,7 @@ see: en-linking-contrast, en-conditionals-0-1
 • because (چون): علت: I took a taxi because it was late.
 • when، before، after، until: زمان.
 
-مهم: در انگلیسی ترتیب کلمات در جمله‌ی دوم عوض نمی‌شود (برخلاف آلمانی که با weil فعل به آخر می‌رود): because I am tired.
+مهم: بعد از این کلمه‌ها ترتیب عادی جمله حفظ می‌شود: فاعل + فعل: because I am tired. (برخلاف آلمانی که بعد از weil فعل به آخر جمله می‌رود.)
 
 در جمله‌های زمانی برای آینده از زمان حال استفاده می‌شود: I'll call you when I arrive (نه when I will arrive).
 
@@ -1078,6 +1146,14 @@ Hinweis: because of + Nomen, aber because + Satz: We stayed at home because of t
 • Die Wortstellung ändert sich nicht: because I am tired (≠ weil ich müde bin)
 • because und so nicht im selben Satz: It was late, so I took a taxi.
 • although und but nicht zusammen: Although I was tired, I went out.
+--- table
+word | meaning | example
+and | adds | tea *and* coffee
+but | contrast | small *but* nice
+or | choice | tea *or* coffee?
+so | result | It was late, *so* I left.
+because | reason | I left *because* it was late.
+when | time | Call me *when* you arrive.
 --- examples
 I like tea, *but* my wife prefers coffee. | من چای دوست دارم ولی همسرم قهوه را ترجیح می‌دهد. | Ich mag Tee, aber meine Frau trinkt lieber Kaffee.
 It was raining, *so* we stayed at home. | باران می‌آمد، برای همین خانه ماندیم. | Es regnete, also blieben wir zu Hause.
@@ -1167,6 +1243,12 @@ Hinweis: Nach stop, remember, forget und try ändern -ing und to die Bedeutung (
 • -ing nach enjoy, finish, mind, stop: I enjoy swimming.
 • Beides nach like, love, start: I like swimming / to swim.
 • Nach Präpositionen immer -ing: I'm interested in learning.
+--- table
+after | form | example
+enjoy, finish, mind, avoid | verb + -ing | I enjoy *swimming*.
+want, need, hope, decide | to + verb | I want *to go*.
+like, love, hate, start | both | I like *swimming* / *to swim*.
+a preposition | verb + -ing | I'm interested in *learning*.
 --- examples
 I *enjoy cooking* for my friends. | از آشپزی برای دوستانم لذت می‌برم. | Ich koche gern für meine Freunde.
 We *want to buy* a house. | می‌خواهیم خانه بخریم. | Wir wollen ein Haus kaufen.
@@ -1488,16 +1570,16 @@ adjective + enough | She's *old enough*. | as much as needed
 enough + noun | We have *enough time*. | as much as needed
 too much / too many + noun | There are *too many cars*. | more than OK, a problem
 --- examples
-This T-shirt is *too small* for me. | این تی‌شرت برایم خیلی کوچک است. | Dieses T-Shirt ist mir zu klein.
+This T-shirt is *too small* for me. | این تی‌شرت برایم زیادی کوچک است. | Dieses T-Shirt ist mir zu klein.
 Are you *old enough* to vote? | سنت به رأی دادن می‌رسد؟ | Bist du alt genug zum Wählen?
 We don't have *enough money* for a holiday. | پول کافی برای سفر نداریم. | Wir haben nicht genug Geld für einen Urlaub.
 There's *too much salt* in this soup. | این سوپ نمکش زیادی است. | In dieser Suppe ist zu viel Salz.
-There were *too many people* at the party. | در مهمانی آدم خیلی زیادی بود. | Auf der Party waren zu viele Leute.
+There were *too many people* at the party. | مهمانی بیش از حد شلوغ بود. | Auf der Party waren zu viele Leute.
 The box is *too heavy* for me to carry. | جعبه سنگین‌تر از آن است که بتوانم بلندش کنم. | Die Kiste ist mir zu schwer zum Tragen.
 He didn't study *hard enough*. | به اندازه‌ی کافی درس نخواند. | Er hat nicht genug gelernt.
-It's *too late* to call her now. | الان برای زنگ زدن به او خیلی دیر است. | Es ist jetzt zu spät, um sie anzurufen.
+It's *too late* to call her now. | دیگر برای زنگ زدن به او دیر است. | Es ist jetzt zu spät, um sie anzurufen.
 Is the room *warm enough* for you? | اتاق به اندازه‌ی کافی برایت گرم است؟ | Ist dir das Zimmer warm genug?
-You're walking *too fast*! | خیلی تند راه می‌روی! | Du gehst zu schnell!
+You're walking *too fast*! | زیادی تند راه می‌روی! | Du gehst zu schnell!
 
 === en-so-such
 level: A2
@@ -2225,3 +2307,115 @@ There's *nothing* in the fridge. | چیزی در یخچال نیست. | Im Kühl
 Would you like *something* to eat? | چیزی میل دارید؟ | Möchtest du etwas essen?
 I've looked *everywhere* for my glasses. | همه‌جا دنبال عینکم گشته‌ام. | Ich habe überall nach meiner Brille gesucht.
 Is there *anything else* I can do? | کار دیگری هست که بتوانم انجام بدهم؟ | Kann ich sonst noch etwas tun?
+
+=== en-prepositions-movement
+level: A2
+cat: prepositions
+title.fa: حرف اضافه‌های حرکت و جهت: into، out of، across، through، along
+title.en: Prepositions of movement: into, out of, across, through, along
+title.de: Präpositionen der Bewegung: into, out of, across, through, along
+keys: prepositions of movement, direction, directions, حرکت, جهت, مسیر, آدرس دادن, into, out of, onto, off, across, through, along, up, down, past, over, around, towards, داخل, بیرون, از وسط, در امتداد, به سمت, Richtung, Bewegung, Wegbeschreibung, hinein, durch, entlang, vorbei, فرق across و through, فرق in و into, آدرس دادن به انگلیسی, مسیر را چطور بگویم, پیاده شدن از اتوبوس به انگلیسی
+words: into, onto, across, through, along, past, towards, toward, around
+see: en-prepositions-place, en-prepositions-time-place, en-imperative
+--- fa
+این حرف‌های اضافه حرکت از جایی به جای دیگر را نشان می‌دهند. بیشتر بعد از فعل‌هایی مثل go، come، walk، run، drive و get می‌آیند و برای آدرس دادن خیلی لازم‌اند.
+
+• to / from = به / از: I go to work by bus. She comes from Shiraz.
+• into / out of = به داخلِ / به بیرونِ: He went into the room. Get out of the car.
+• onto / off = روی / از روی: The cat jumped onto the table. Get off the bus.
+• up / down = بالا / پایین: walk up the hill، go down the stairs
+• across = از این طرف به آن طرف یک سطح (خیابان، رودخانه، پل): walk across the street
+• through = از وسط و از داخل چیزی (تونل، جنگل، پارک، در): drive through the tunnel
+• along = در امتداد، به موازات: walk along the river
+• past = از کنار یا جلوی چیزی رد شدن: Go past the bank and turn left.
+• over / under = از روی / از زیر: jump over the wall، go under the bridge
+• around = دورِ چیزی: walk around the lake
+• towards = به سمتِ: He ran towards me.
+
+in و on جا را نشان می‌دهند و into و onto حرکت به آن جا را: He is in the room (جا). He went into the room (حرکت).
+
+ماشین و تاکسی: get in / get out of. اتوبوس، قطار و هواپیما: get on / get off: Get in the car. Get off the bus at the next stop.
+
+اشتباه رایج:
+• to بعد از go و come قبل از home: go to home → go home.
+• arrive با to، چون در فارسی «به تهران رسیدیم» می‌گوییم: We arrived to Tehran → We arrived in Tehran. (برای شهر و کشور in، برای یک ساختمان یا محل at: arrive at the airport)
+• across و through را قاطی کردن: We walked across the forest → We walked through the forest. (جنگل دور ما را گرفته، پس through)
+
+نکته: «از» فارسی همیشه from نیست: از خیابان رد شدم = I walked across the street. از پارک گذشتیم = We went through the park. از پله‌ها بالا رفت = He went up the stairs.
+--- en
+These prepositions show movement from one place to another. They usually follow verbs like go, come, walk, run, drive and get, and they are essential for giving directions.
+
+• to / from: I go to work by bus. She comes from Shiraz.
+• into / out of: He went into the room. Get out of the car.
+• onto / off: The cat jumped onto the table. Get off the bus.
+• up / down: walk up the hill, go down the stairs
+• across = from one side of a surface to the other (a street, a river, a bridge): walk across the street
+• through = from one end to the other, inside something (a tunnel, a forest, a park, a door): drive through the tunnel
+• along = following a line: walk along the river
+• past = going by something: Go past the bank and turn left.
+• over / under: jump over the wall, go under the bridge
+• around = in a circle: walk around the lake
+• towards = in the direction of: He ran towards me.
+
+in and on show a place, into and onto show movement to it: He is in the room (place). He went into the room (movement).
+
+Cars and taxis: get in / get out of. Buses, trains and planes: get on / get off: Get in the car. Get off the bus at the next stop.
+
+Common mistake:
+• to before home after go and come: go to home → go home.
+• arrive with to, from the Persian «به تهران رسیدیم»: We arrived to Tehran → We arrived in Tehran. (in for cities and countries, at for a building or place: arrive at the airport)
+• mixing up across and through: We walked across the forest → We walked through the forest (the forest is all around us).
+
+Note: Persian «از» is not always from: I walked across the street. We went through the park. He went up the stairs.
+--- de
+Diese Präpositionen zeigen eine Bewegung von einem Ort zum anderen. Sie stehen meist nach go, come, walk, run, drive, get und sind wichtig für Wegbeschreibungen.
+
+• to / from = zu, nach / von, aus; into / out of = in … hinein / aus … heraus; onto / off = auf … hinauf / von … herunter
+• up / down = hinauf / hinunter; across = über (von einer Seite zur anderen); through = durch; along = entlang; past = vorbei an; over / under = über / unter … hindurch; around = um … herum; towards = auf … zu
+
+in und on zeigen einen Ort, into und onto eine Bewegung dorthin: He is in the room. He went into the room. Anders als im Deutschen zeigt nicht der Kasus (Dativ/Akkusativ), sondern die Präposition die Bewegung.
+
+Auto, Taxi: get in / get out of. Bus, Zug, Flugzeug: get on / get off.
+
+Typischer Fehler:
+• go to home → go home.
+• arrive to → arrive in (Stadt, Land) / arrive at (Gebäude, Ort): We arrived in Tehran.
+• across statt through: We walked through the forest.
+
+Hinweis: Persisch „از“ (von) entspricht hier oft nicht from: I walked across the street. We went through the park.
+--- summary.fa
+• into و out of برای داخل و بیرون رفتن: He went into the room. Get out of the car.
+• across از این طرف به آن طرف، through از وسط چیزی، along در امتداد: walk across the street
+• in و on برای جا، into و onto برای حرکت.
+• go home (بدون to)، arrive in / at (نه arrive to).
+--- summary.en
+• into and out of for going in and out: He went into the room. Get out of the car.
+• across = side to side, through = inside from end to end, along = following a line: walk across the street
+• in and on for a place, into and onto for movement.
+• go home (no to), arrive in / at (not arrive to).
+--- summary.de
+• into und out of für hinein und heraus: He went into the room. Get out of the car.
+• across = von Seite zu Seite, through = durch, along = entlang: walk across the street
+• in und on für den Ort, into und onto für die Bewegung.
+• go home (ohne to), arrive in / at (nicht arrive to).
+--- table
+preposition | example
+into | go *into* the room
+out of | get *out of* the car
+across | walk *across* the street
+through | drive *through* the tunnel
+along | walk *along* the river
+past | go *past* the bank
+up | run *up* the stairs
+towards | run *towards* the door
+--- examples
+She walked *into* the kitchen. | او وارد آشپزخانه شد. | Sie ging in die Küche.
+Please get *out of* the car. | لطفاً از ماشین پیاده شو. | Steig bitte aus dem Auto aus.
+Be careful when you walk *across* the street. | وقتی از خیابان رد می‌شوی مراقب باش. | Sei vorsichtig, wenn du über die Straße gehst.
+The train goes *through* a long tunnel. | قطار از یک تونل طولانی می‌گذرد. | Der Zug fährt durch einen langen Tunnel.
+We walked *along* the river after dinner. | بعد از شام کنار رودخانه قدم زدیم. | Nach dem Abendessen sind wir am Fluss entlanggegangen.
+Go *past* the mosque and turn right. | از جلوی مسجد رد شو و به راست بپیچ. | Geh an der Moschee vorbei und bieg rechts ab.
+He ran *up* the stairs. | از پله‌ها بالا دوید. | Er rannte die Treppe hinauf.
+The dog jumped *over* the wall. | سگ از روی دیوار پرید. | Der Hund sprang über die Mauer.
+We arrived *in* Tehran at midnight. | نیمه‌شب به تهران رسیدیم. | Wir sind um Mitternacht in Teheran angekommen.
+I get *off* the bus at the next stop. | ایستگاه بعدی از اتوبوس پیاده می‌شوم. | Ich steige an der nächsten Haltestelle aus dem Bus aus.

@@ -26,7 +26,7 @@ haben یا sein؟ بیشتر فعل‌ها با haben می‌آیند. فعل‌
 
 • با haben: essen → gegessen، trinken → getrunken، schreiben → geschrieben، lesen → gelesen، finden → gefunden، nehmen → genommen
 
-• با sein: kommen → gekommen، fliegen → geflogen، bleiben → geblieben، sein → gewesen، werden → geworden، passieren → passiert
+• با sein: kommen → gekommen، fliegen → geflogen، bleiben → geblieben، sein → gewesen، werden → geworden، laufen → gelaufen
 
 • فعل‌های مختلط: ریشه عوض می‌شود ولی پسوند ‎-t‎ است: bringen → gebracht، denken → gedacht، wissen → gewusst، kennen → gekannt
 
@@ -58,7 +58,7 @@ Learn common irregular verbs together with their auxiliary:
 
 • with haben: essen → gegessen, trinken → getrunken, schreiben → geschrieben, lesen → gelesen, finden → gefunden, nehmen → genommen
 
-• with sein: kommen → gekommen, fliegen → geflogen, bleiben → geblieben, sein → gewesen, werden → geworden, passieren → passiert
+• with sein: kommen → gekommen, fliegen → geflogen, bleiben → geblieben, sein → gewesen, werden → geworden, laufen → gelaufen
 
 • mixed verbs: the stem changes but the ending is -t: bringen → gebracht, denken → gedacht, wissen → gewusst, kennen → gekannt
 
@@ -82,7 +82,7 @@ Wichtige unregelmäßige Verben mit Hilfsverb:
 
 • mit haben: gegessen, getrunken, geschrieben, gelesen, gefunden, genommen
 
-• mit sein: gekommen, geflogen, geblieben, gewesen, geworden, passiert
+• mit sein: gekommen, geflogen, geblieben, gewesen, geworden, gelaufen
 
 • Mischverben (Vokalwechsel + -t): gebracht, gedacht, gewusst, gekannt
 
@@ -532,7 +532,7 @@ sie / Sie | sie / Sie | ihnen / Ihnen
 Ich liebe *dich*. | دوستت دارم. | I love you.
 Kannst du *mir* helfen? | می‌توانی کمکم کنی؟ | Can you help me?
 Ich rufe *ihn* morgen an. | فردا به او زنگ می‌زنم. | I'll call him tomorrow.
-Das Kleid gefällt *ihr*. | لباس را دوست دارد (به نظرش قشنگ است). | She likes the dress.
+Das Kleid gefällt *ihr*. | از این لباس خوشش می‌آید. | She likes the dress.
 Wie geht es *Ihnen*? | حالتان چطور است؟ | How are you? (formal)
 Wir besuchen *euch* am Sonntag. | یکشنبه به دیدنتان می‌آییم. | We'll visit you on Sunday.
 Der Pullover? Ich habe *ihn* gestern gekauft. | پلیور؟ دیروز خریدمش. | The jumper? I bought it yesterday.
@@ -650,7 +650,7 @@ title.en: Indefinite pronouns: jemand, niemand, etwas, nichts, einer, keiner
 title.de: Indefinitpronomen: jemand, niemand, etwas, nichts, einer, keiner
 keys: Indefinitpronomen, indefinite pronoun, ضمیر مبهم, کسی, هیچ‌کس, چیزی, هیچ‌چیز, یکی, someone, nobody, something, nothing, everything, one, jemand, niemand, etwas, nichts, alles, einer, keiner, welche, کسی و هیچ‌کس در آلمانی, چیزی و هیچ‌چیز در آلمانی, eins یا ein, نفی دوتایی در آلمانی
 words: jemand, jemanden, jemandem, niemand, niemanden, niemandem, etwas, nichts, alles, einer, eins, keiner, keins, welche
-see: de-negation, de-pronouns-cases, de-es-gibt-man, de-welcher-was-fuer
+see: de-negation, de-pronouns-cases, de-es-gibt-man, de-welcher-was-fuer, de-possessive-pronouns
 --- fa
 برای آدم‌ها: jemand (کسی، یک نفر) و niemand (هیچ‌کس). برای چیزها: etwas (چیزی) و nichts (هیچ‌چیز). alles یعنی «همه‌چیز».
 
@@ -751,6 +751,116 @@ Gibt es *etwas Neues*? | خبر تازه‌ای هست؟ | Is there any news?
 *Alles* ist gut. | همه‌چیز خوب است. | Everything is fine.
 Kann mir *jemand* helfen? | کسی می‌تواند کمکم کند؟ | Can someone help me?
 
+=== de-possessive-pronouns
+level: A2
+cat: pronouns
+title.fa: ضمیر ملکی بدون اسم: meiner، meine، meins (مال من)
+title.en: Possessive pronouns without a noun: meiner, meine, meins (mine)
+title.de: Possessivpronomen: meiner, meine, meins
+keys: Possessivpronomen, possessive pronoun, mine, yours, his, hers, ours, theirs, مال من, مال تو, مال او, مال ما, meins, deins, seins, meiner, deiner, seiner, ihrer, unserer, eurer, Wem gehört, ضمیر ملکی بدون اسم, مال من است به آلمانی, فرق mein و meiner, meins یا mein, این مال کیست به آلمانی
+words: meiner, meins, deiner, deins, seiner, seins, unserer, eurer
+see: de-possessive, de-indefinite-pronouns, de-demonstratives, de-article-declension
+--- fa
+وقتی اسم را تکرار نمی‌کنیم، ضمیر ملکی تنها می‌آید و معنی «مال من، مال تو …» می‌دهد: Ist das dein Schlüssel? – Ja, das ist meiner. (آره، مال من است.)
+
+جنس و حالت را اسمی تعیین می‌کند که جایش نشسته، نه صاحب:
+• der Schlüssel → meiner
+• die Tasche → meine
+• das Handy → meins
+• جمع، die Schuhe → meine
+
+چون بعدش اسمی نیست، ضمیر خودش پسوند کامل می‌گیرد، مثل dieser. فرق با mein + اسم فقط در سه جاست: Nominativ مذکر (mein Schlüssel → meiner) و Nominativ و Akkusativ خنثی (mein Handy → meins). بقیه‌ی شکل‌ها همان‌اند: meinen، meine، meinem، meiner.
+
+همه‌ی ملکی‌ها همین الگو را دارند: deiner، seiner، ihrer، unserer، eurer، Ihrer. در euer، e دوم می‌افتد: eurer، eure، eures.
+
+برای خنثی در گفتار meins، deins و seins رایج‌اند و meines، deines و seines بیشتر در نوشته. برای ihr، unser و euer معمولاً ihres، unseres و eures گفته می‌شود.
+
+برای پرسیدن صاحب: Wem gehört …? (… مال کیست؟). جواب با gehören + Dativ یا با ضمیر ملکی: Das gehört mir. = Das ist meins.
+
+اشتباه رایج: در فارسی «مال من» یک شکل دارد، پس mein را بدون پسوند می‌گذارند: Der Schlüssel? Das ist mein → Das ist meiner. Das Handy? Das ist mein → Das ist meins.
+
+اشتباه رایج: پسوند را از روی صاحب انتخاب می‌کنند، نه از روی اسم: Das Auto von Ali? Das ist seiner → Das ist seins.
+
+اشتباه رایج: در Akkusativ مذکر ‎-en‎ را جا می‌اندازند: Ich habe meinen Stift vergessen. Hast du deiner? → Hast du deinen?
+
+نکته: در جمع Dativ، ضمیر ‎-en‎ می‌گیرد: Unsere Kinder spielen mit euren. ضمیر ملکی بعد از als و wie هم زیاد می‌آید: Dein Zimmer ist größer als meins.
+--- en
+When the noun is not repeated, the possessive stands alone and means "mine, yours …": Ist das dein Schlüssel? – Ja, das ist meiner. (Yes, it's mine.)
+
+The noun it replaces decides gender and case, not the owner:
+• der Schlüssel → meiner
+• die Tasche → meine
+• das Handy → meins
+• plural, die Schuhe → meine
+
+Because no noun follows, the pronoun takes full endings itself, like dieser. It differs from mein + noun in only three places: masculine nominative (mein Schlüssel → meiner) and neuter nominative and accusative (mein Handy → meins). All other forms are the same: meinen, meine, meinem, meiner.
+
+All possessives follow this pattern: deiner, seiner, ihrer, unserer, eurer, Ihrer. euer drops its second e: eurer, eure, eures.
+
+For the neuter, speech prefers meins, deins and seins; meines, deines and seines are more written. With ihr, unser and euer people usually say ihres, unseres and eures.
+
+To ask about the owner: Wem gehört …? (Whose is …?). Answer with gehören + dative or with a possessive pronoun: Das gehört mir. = Das ist meins.
+
+Common mistake: Persian "mâl-e man" (mine) never changes, so learners use mein without an ending: Der Schlüssel? Das ist mein → Das ist meiner. Das Handy? Das ist mein → Das ist meins.
+
+Common mistake: choosing the ending by the owner instead of the noun: Das Auto von Ali? Das ist seiner → Das ist seins.
+
+Common mistake: dropping -en in the masculine accusative: Ich habe meinen Stift vergessen. Hast du deiner? → Hast du deinen?
+
+Note: in the dative plural the pronoun ends in -en: Unsere Kinder spielen mit euren. Possessive pronouns are common after als and wie: Dein Zimmer ist größer als meins.
+--- de
+Steht der Possessivartikel ohne Nomen, ist er ein Pronomen: Ist das dein Schlüssel? – Ja, das ist meiner. Genus und Kasus richten sich nach dem ersetzten Nomen, nicht nach dem Besitzer: der Schlüssel → meiner, die Tasche → meine, das Handy → meins, die Schuhe → meine.
+
+Das Pronomen hat die vollen Endungen wie dieser. Anders als beim Artikel sind nur der Nominativ maskulin (meiner) und Nominativ/Akkusativ neutral (meins/meines). Sonst gleich: meinen, meine, meinem, meiner. Ebenso deiner, seiner, ihrer, unserer, eurer, Ihrer.
+
+Im Neutrum sagt man mündlich meist meins, deins, seins; bei ihr, unser, euer: ihres, unseres, eures. Frage nach dem Besitzer: Wem gehört das? – Das gehört mir. / Das ist meins.
+
+Typischer Fehler: Pronomen ohne Endung, weil das persische „mâl-e man“ unveränderlich ist: Das ist mein → Das ist meiner / meins.
+
+Typischer Fehler: die Endung nach dem Besitzer: Das Auto von Ali? Das ist seiner → Das ist seins. Akkusativ ohne -en: Hast du deiner? → Hast du deinen?
+
+Hinweis: Dativ Plural: mit euren. Oft nach als oder wie: größer als meins.
+--- summary.fa
+• ضمیر ملکی بدون اسم یعنی «مال من، مال تو …»: Das ist meiner. / Das ist meins.
+• جنس را اسمِ حذف‌شده تعیین می‌کند: der → meiner، die → meine، das → meins، جمع → meine.
+• پسوندها کامل‌اند، مثل dieser: Hast du deinen? – mit meinem
+• Wem gehört das? – Das gehört mir. = Das ist meins.
+--- summary.en
+• A possessive without a noun means "mine, yours …": Das ist meiner. / Das ist meins.
+• The missing noun decides the gender: der → meiner, die → meine, das → meins, plural → meine.
+• It takes full endings, like dieser: Hast du deinen? – mit meinem.
+• Wem gehört das? – Das gehört mir. = Das ist meins.
+--- summary.de
+• Possessivpronomen ohne Nomen: Das ist meiner. / Das ist meins.
+• Das ersetzte Nomen bestimmt das Genus: der → meiner, die → meine, das → meins, Plural → meine.
+• Volle Endungen wie bei dieser: Hast du deinen? – mit meinem.
+• Wem gehört das? – Das gehört mir. = Das ist meins.
+--- table
+ohne Nomen | maskulin | feminin | neutral | Plural
+Nominativ | *meiner* | meine | *meins* | meine
+Akkusativ | meinen | meine | *meins* | meine
+Dativ | meinem | meiner | meinem | meinen
+--- table
+Person | maskulin | feminin | neutral | Plural
+ich | meiner | meine | meins | meine
+du | deiner | deine | deins | deine
+er / es | seiner | seine | seins | seine
+sie | ihrer | ihre | ihres | ihre
+wir | unserer | unsere | unseres | unsere
+ihr | eurer | eure | eures | eure
+sie / Sie | ihrer / Ihrer | ihre / Ihre | ihres / Ihres | ihre / Ihre
+--- examples
+Ist das dein Schlüssel? – Ja, das ist *meiner*. | این کلید توست؟ – آره، مال من است. | Is this your key? – Yes, it's mine.
+Wem gehört das Handy? – Das ist *meins*. | این گوشی مال کیست؟ – مال من است. | Whose phone is this? – It's mine.
+Mein Auto ist kaputt. Kann ich *deins* nehmen? | ماشینم خراب است. می‌توانم ماشین تو را ببرم؟ | My car is broken. Can I take yours?
+Das ist nicht meine Tasche, das ist *ihre*. | این کیف من نیست، مال اوست. | That's not my bag, it's hers.
+Ich habe meinen Stift vergessen. Hast du *deinen* dabei? | خودکارم را جا گذاشتم. خودکارت همراهت است؟ | I've forgotten my pen. Have you got yours?
+Sein Zimmer ist größer als *meins*. | اتاق او از اتاق من بزرگ‌تر است. | His room is bigger than mine.
+Die Jacke? Das ist *seine*. | کاپشن؟ مال اوست. | The jacket? It's his.
+Mit welchem Auto fahren wir? – Mit *meinem*. | با کدام ماشین برویم؟ – با ماشین من. | Which car are we taking? – Mine.
+Unsere Kinder spielen gern mit *euren*. | بچه‌های ما دوست دارند با بچه‌های شما بازی کنند. | Our children like playing with yours.
+Sind das *Ihre* Schuhe? – Nein, *meine* sind schwarz. | این‌ها کفش‌های شماست؟ – نه، کفش‌های من مشکی است. | Are these your shoes? – No, mine are black.
+
 === de-prep-accusative
 level: A2
 cat: prepositions
@@ -830,6 +940,14 @@ Hinweis: Umgangssprachlich verschmelzen sie mit das: durchs, fürs, ums.
 • Immer mit Akkusativ: durch, für, gegen, ohne, um, bis, entlang (Merkwort: DOGFU).
 • Maskuline Artikel ändern sich, Pronomen stehen auch im Akkusativ: für den Vater, ohne meinen Bruder, für mich.
 • um für die genaue, gegen für die ungefähre Uhrzeit: um acht, gegen acht.
+--- table
+Präposition | Bedeutung | Beispiel
+durch | through · از میانِ | *durch* den Park
+für | for · برای | *für* meinen Vater
+gegen | against, around · علیه، حدودِ | *gegen* acht Uhr
+ohne | without · بدون | *ohne* Zucker
+um | around, at · دورِ، ساعتِ | *um* den Tisch
+bis | until · تا | *bis* Montag
 --- examples
 Das Geschenk ist *für dich*. | هدیه برای توست. | The present is for you.
 Wir gehen *durch den Park*. | از وسط پارک می‌رویم. | We're walking through the park.
@@ -850,7 +968,7 @@ title.en: Prepositions with the dative
 title.de: Präpositionen mit Dativ
 keys: Dativ Präposition, aus, bei, mit, nach, seit, von, zu, gegenüber, حرف اضافه, zum, zur, beim, vom, aus oder von, bei oder mit, ab, nach Hause, zu Hause, with, from, حروف اضافه‌ی دتیو, aus یا von, bei یا mit, zu یا nach, seit با چه زمانی
 words: aus, bei, mit, nach, seit, von, zu, zum, zur, beim, vom, gegenüber, ab
-see: de-dative, de-prep-accusative, de-two-way-prepositions, de-time-prepositions
+see: de-dative, de-prep-accusative, de-two-way-prepositions, de-time-prepositions, de-place-prepositions
 --- fa
 بعد از این حرف اضافه‌ها همیشه Dativ می‌آید: aus (از / اهلِ)، bei (نزدِ، پیشِ)، mit (با)، nach (بعد از، به سمتِ شهر و کشور)، seit (از … تا حالا)، von (از / مالِ)، zu (به سمتِ آدم یا مکان)، gegenüber (روبه‌روی).
 
@@ -940,6 +1058,16 @@ Hinweis: Länder mit Artikel stehen mit in + Akkusativ: Ich fahre in die Türkei
 • Kurzformen: zum, zur, beim, vom.
 • aus = aus dem Inneren / Herkunft, von = Person / Ausgangspunkt; bei = bei einer Person, mit = Begleitung / Mittel: Ich wohne bei meinen Eltern.
 • seit + Präsens für Handlungen, die noch andauern: Ich wohne seit zwei Jahren hier.
+--- table
+Präposition | Bedeutung | Beispiel
+aus | out of, from · از (داخلِ)، اهلِ | *aus* dem Haus
+bei | at someone's · پیشِ، نزدِ | *bei* meinen Eltern
+mit | with, by · با | *mit* dem Bus
+nach | after, to · بعد از، به (شهر/کشور) | *nach* dem Essen, *nach* Berlin
+seit | since, for · از … تا حالا | *seit* einem Jahr
+von | from, of · از، مالِ | *von* meiner Schwester
+zu | to · به (پیشِ کسی یا جایی) | *zum* Arzt, *zur* Arbeit
+gegenüber | opposite · روبه‌رویِ | *gegenüber* dem Bahnhof
 --- examples
 Ich komme *aus dem Iran*. | من اهل ایران هستم. | I'm from Iran.
 Sie fährt *mit dem Bus* *zur Arbeit*. | او با اتوبوس سر کار می‌رود. | She goes to work by bus.
@@ -1049,8 +1177,8 @@ Die Flasche steht *im Kühlschrank*. | Ich stelle die Flasche *in den Kühlschra
 Ich bin *im Kino*. | Ich gehe *ins Kino*.
 Das Bild hängt *an der Wand*. | Ich hänge das Bild *an die Wand*.
 --- examples
-Die Katze schläft *unter dem Bett*. | گربه زیر تخت خوابیده. | The cat is sleeping under the bed.
-Die Katze läuft *unter das Bett*. | گربه می‌دود زیر تخت. | The cat runs under the bed.
+Die Katze schläft *unter dem Bett*. | گربه زیر تخت خوابیده است. | The cat is sleeping under the bed.
+Die Katze läuft *unter das Bett*. | گربه به زیر تخت می‌دود. | The cat runs under the bed.
 Wir gehen heute Abend *ins Theater*. | امشب به تئاتر می‌رویم. | We're going to the theatre tonight.
 Stell die Milch bitte *in den Kühlschrank*! | لطفاً شیر را بگذار توی یخچال! | Please put the milk in the fridge!
 Das Auto steht *vor dem Haus*. | ماشین جلوی خانه پارک است. | The car is in front of the house.
@@ -1128,6 +1256,15 @@ Hinweis: fragen und anrufen haben ein Akkusativobjekt: Ich frage dich. Ich rufe 
 • Bei gefallen, schmecken, fehlen steht die Person im Dativ, die Sache ist Subjekt: Der Film gefällt mir.
 • Auch in unpersönlichen Ausdrücken steht die Person im Dativ: Mir ist kalt. / Es geht mir gut.
 • fragen und anrufen haben ein Akkusativobjekt: Ich frage dich.
+--- table
+Dativverb | Bedeutung | Beispiel
+helfen | help · کمک کردن به | Ich helfe *dir*.
+danken | thank · تشکر کردن از | Ich danke *Ihnen*.
+gehören | belong to · مالِ … بودن | Das Buch gehört *mir*.
+gefallen | please, like · خوش آمدن | Der Film gefällt *mir*.
+schmecken | taste good · خوشمزه بودن | Die Suppe schmeckt *mir*.
+passen | fit · اندازه بودن | Die Hose passt *mir*.
+fehlen | be missing, miss · کم بودن، دلتنگ بودن | Du fehlst *mir*.
 --- examples
 Kann ich *Ihnen* *helfen*? | می‌توانم کمکتان کنم؟ | Can I help you?
 Das Buch *gehört* *meinem Bruder*. | کتاب مال برادرم است. | The book belongs to my brother.
@@ -1428,6 +1565,13 @@ Hinweis: Partizip II und 3. Person Präsens sind oft gleich (er bezahlt / er hat
 • Sie werden nie abgetrennt und sind unbetont: Ich verstehe das nicht.
 • Partizip II ohne ge-: besucht, verstanden, erklärt.
 • bekommen heißt nicht "become": Ich bekomme einen Brief.
+--- table
+Präfix | Infinitiv | Präsens | Perfekt
+be- | besuchen | Ich *besuche* sie. | Ich habe sie *besucht*.
+ver- | verstehen | Ich *verstehe* dich. | Ich habe dich *verstanden*.
+er- | erklären | Er *erklärt* es. | Er hat es *erklärt*.
+emp- | empfehlen | Sie *empfiehlt* das Café. | Sie hat das Café *empfohlen*.
+ent- | entscheiden | Wir *entscheiden* heute. | Wir haben heute *entschieden*.
 --- examples
 Ich *besuche* morgen meine Oma. | فردا به مادربزرگم سر می‌زنم. | I'm visiting my grandma tomorrow.
 *Verstehen* Sie mich? | حرفم را می‌فهمید؟ | Do you understand me?
@@ -1448,7 +1592,7 @@ title.en: Coordinating conjunctions: und, aber, oder, denn, sondern
 title.de: Konjunktionen: und, aber, oder, denn, sondern
 keys: Konjunktion, conjunction, حرف ربط, und, aber, oder, denn, sondern, ADUSO, Position 0, aber oder sondern, denn oder weil, ولی, یا, بلکه, چون, فرق denn و weil, aber یا sondern, حروف ربط آلمانی, بعد از denn فعل کجاست
 words: und, aber, oder, denn, sondern
-see: de-weil-dass, de-word-order-v2, de-nicht-position
+see: de-weil-dass, de-word-order-v2, de-nicht-position, de-deshalb-trotzdem
 --- fa
 این پنج حرف ربط دو جمله‌ی اصلی را به هم وصل می‌کنند و ترتیب کلمات را عوض نمی‌کنند (در «جایگاه صفر» هستند): aber، denn، und، sondern، oder (برای حفظ کردن: ADUSO).
 
@@ -1520,6 +1664,13 @@ Hinweis: Als Antwort auf eine Warum-Frage steht weil, nicht denn: Warum kommst d
 • Danach normale Wortstellung, Verb auf Position 2: …, denn ich habe keine Zeit.
 • sondern nur nach Negation, es ersetzt das Verneinte: nicht Tee, sondern Kaffee.
 • Komma vor aber, denn und sondern.
+--- table
+Konjunktion | Bedeutung | Beispiel
+und | and · و | Ich lese *und* er kocht.
+aber | but · ولی | Das Hotel ist schön, *aber* teuer.
+oder | or · یا | Tee *oder* Kaffee?
+denn | because · چون | …, *denn* ich *habe* keine Zeit.
+sondern | but rather · بلکه | nicht Tee, *sondern* Kaffee
 --- examples
 Ich trinke Tee *und* meine Frau trinkt Kaffee. | من چای می‌خورم و همسرم قهوه. | I drink tea and my wife drinks coffee.
 Das Hotel ist schön, *aber* teuer. | هتل قشنگ است، ولی گران. | The hotel is nice but expensive.
@@ -1532,6 +1683,128 @@ Er trinkt keinen Kaffee, *sondern* Tee. | او قهوه نمی‌خورد، بل
 Ich nehme ein Taxi, *denn* es regnet. | تاکسی می‌گیرم، چون باران می‌آید. | I'm taking a taxi because it's raining.
 Sie steht auf *und* trinkt einen Kaffee. | بلند می‌شود و یک قهوه می‌خورد. | She gets up and drinks a coffee.
 
+=== de-deshalb-trotzdem
+level: A2
+cat: sentences
+title.fa: قیدهای ربط: deshalb، trotzdem، dann، sonst — فعل بلافاصله بعدشان می‌آید
+title.en: Linking adverbs: deshalb, trotzdem, dann, sonst – the verb comes right after
+title.de: Verbindungsadverbien: deshalb, trotzdem, dann, sonst
+keys: deshalb, deswegen, darum, trotzdem, dann, danach, außerdem, sonst, zuerst, später, zum Schluss, Konnektor, Adverb, Position 1, therefore, so, that's why, nevertheless, still, then, afterwards, besides, otherwise, به همین دلیل, برای همین, با این حال, باز هم, بعد, بعدش, علاوه بر این, وگرنه, فرق deshalb و weil, فرق trotzdem و obwohl, بعد از deshalb فعل کجاست, وگرنه به آلمانی, برای همین به آلمانی, ترتیب کارها به آلمانی
+words: deshalb, deswegen, darum, trotzdem, dann, danach, außerdem, sonst, zuerst, später
+see: de-conjunctions, de-weil-dass, de-word-order-v2, de-causal-connectors, de-concessive
+--- fa
+بعضی کلمه‌ها دو جمله را از نظر معنی به هم وصل می‌کنند، ولی خودشان یک بخش از جمله‌اند و جایگاه اول را می‌گیرند. پس فعل صرف‌شده بلافاصله بعد از آن‌ها می‌آید و فاعل بعد از فعل: Ich bin krank. Deshalb bleibe ich zu Hause.
+
+مهم‌ترین‌ها:
+• deshalb (یا deswegen، darum): به همین دلیل، برای همین. نتیجه را می‌گوید: Es regnet, deshalb nehme ich den Bus.
+• trotzdem: با این حال، باز هم. برخلاف انتظار: Ich bin müde, trotzdem gehe ich zum Sport.
+• dann و danach: بعد، بعدش. ترتیب کارها: Zuerst frühstücke ich, dann gehe ich zur Arbeit.
+• außerdem: علاوه بر این، تازه: Die Wohnung ist groß, außerdem ist sie billig.
+• sonst: وگرنه: Beeil dich, sonst verpasst du den Bus.
+
+برای تعریف کردن ترتیب کارها: zuerst (اول)، dann (بعد)، danach (بعد از آن)، später (بعداً)، zum Schluss (در آخر).
+
+فرق با und، aber و denn: آن‌ها جایگاه صفرند و ترتیب را عوض نمی‌کنند: …, denn ich bin krank. ولی deshalb و trotzdem جایگاه اول‌اند و فعل بعدشان می‌آید: …, deshalb bin ich zu Hause.
+
+فرق با weil و obwohl: weil و obwohl جمله‌ی وابسته می‌سازند و فعل به آخر می‌رود. deshalb و trotzdem جمله‌ی اصلی می‌سازند و فعل در جایگاه دوم است:
+• Ich bleibe zu Hause, weil ich krank bin. (weil = علت)
+• Ich bin krank, deshalb bleibe ich zu Hause. (deshalb = نتیجه)
+• Obwohl ich müde bin, gehe ich zum Sport. = Ich bin müde, trotzdem gehe ich zum Sport.
+
+این کلمه‌ها وسط جمله هم می‌آیند؛ آن‌وقت ترتیب عادی است: Ich bleibe deshalb zu Hause.
+
+اشتباه رایج: مثل فارسی («برای همین من خانه می‌مانم») فاعل را قبل از فعل می‌گذارند: Deshalb ich bleibe zu Hause. → Deshalb bleibe ich zu Hause.
+
+اشتباه رایج: weil و deshalb را جابه‌جا می‌کنند. weil علت را می‌گوید و deshalb نتیجه را: Ich bin krank, weil ich bleibe zu Hause. → Ich bin krank, deshalb bleibe ich zu Hause.
+
+اشتباه رایج: بعد از deshalb فعل را مثل بعد از weil به آخر می‌برند: …, deshalb ich zu Hause bleibe. → …, deshalb bleibe ich zu Hause.
+
+نکته: قبل از deshalb، trotzdem و sonst ویرگول یا نقطه می‌آید. اگر und قبلشان بیاید، باز هم فعل درست بعد از خودِ deshalb است: …, und deshalb bleibe ich zu Hause.
+--- en
+Some words link two sentences in meaning, but they are themselves a part of the sentence and take position 1. So the conjugated verb comes right after them, and the subject after the verb: Ich bin krank. Deshalb bleibe ich zu Hause.
+
+The most important ones:
+• deshalb (also deswegen, darum): therefore, that's why – a result: Es regnet, deshalb nehme ich den Bus.
+• trotzdem: still, nevertheless – against expectation: Ich bin müde, trotzdem gehe ich zum Sport.
+• dann and danach: then, afterwards – the order of actions: Zuerst frühstücke ich, dann gehe ich zur Arbeit.
+• außerdem: besides, also: Die Wohnung ist groß, außerdem ist sie billig.
+• sonst: otherwise, or else: Beeil dich, sonst verpasst du den Bus.
+
+For telling the order of events: zuerst (first), dann (then), danach (after that), später (later), zum Schluss (finally).
+
+Difference from und, aber and denn: those are in position 0 and do not change the order: …, denn ich bin krank. deshalb and trotzdem are in position 1, so the verb follows: …, deshalb bin ich zu Hause.
+
+Difference from weil and obwohl: weil and obwohl start a subordinate clause with the verb at the end. deshalb and trotzdem start a main clause with the verb in position 2:
+• Ich bleibe zu Hause, weil ich krank bin. (weil = cause)
+• Ich bin krank, deshalb bleibe ich zu Hause. (deshalb = result)
+• Obwohl ich müde bin, gehe ich zum Sport. = Ich bin müde, trotzdem gehe ich zum Sport.
+
+These words can also stand in the middle of the sentence; then the order is normal: Ich bleibe deshalb zu Hause.
+
+Common mistake: keeping the subject before the verb, as in Persian or English ("that's why I stay at home"): Deshalb ich bleibe zu Hause. → Deshalb bleibe ich zu Hause.
+
+Common mistake: swapping weil and deshalb. weil gives the cause, deshalb the result: Ich bin krank, weil ich bleibe zu Hause. → Ich bin krank, deshalb bleibe ich zu Hause.
+
+Common mistake: moving the verb to the end after deshalb, as after weil: …, deshalb ich zu Hause bleibe. → …, deshalb bleibe ich zu Hause.
+
+Note: put a comma or a full stop before deshalb, trotzdem and sonst. If und comes before them, the verb still follows deshalb itself: …, und deshalb bleibe ich zu Hause.
+--- de
+Verbindungsadverbien wie deshalb, trotzdem, dann, außerdem und sonst verbinden zwei Sätze inhaltlich, sind aber selbst ein Satzglied auf Position 1. Danach folgt direkt das Verb, dann das Subjekt: Ich bin krank. Deshalb bleibe ich zu Hause.
+
+• deshalb / deswegen / darum: Folge (Es regnet, deshalb nehme ich den Bus.)
+• trotzdem: Gegensatz zur Erwartung (Ich bin müde, trotzdem gehe ich zum Sport.)
+• dann / danach: zeitliche Reihenfolge (Zuerst frühstücke ich, dann gehe ich zur Arbeit.)
+• außerdem: Ergänzung (Die Wohnung ist groß, außerdem ist sie billig.)
+• sonst: Alternative, Warnung (Beeil dich, sonst verpasst du den Bus.)
+
+Unterschied zu und, aber, denn: Diese stehen auf Position 0 (…, denn ich bin krank). Unterschied zu weil und obwohl: Diese leiten einen Nebensatz mit Verb am Ende ein. weil nennt den Grund, deshalb die Folge: Ich bleibe zu Hause, weil ich krank bin. / Ich bin krank, deshalb bleibe ich zu Hause.
+
+Die Adverbien können auch im Mittelfeld stehen: Ich bleibe deshalb zu Hause.
+
+Typischer Fehler: Subjekt vor dem Verb wie im Persischen oder Englischen: Deshalb ich bleibe zu Hause. → Deshalb bleibe ich zu Hause.
+
+Typischer Fehler: weil und deshalb vertauscht: Ich bin krank, weil ich bleibe zu Hause. → Ich bin krank, deshalb bleibe ich zu Hause. Oder Verb am Ende wie nach weil: …, deshalb ich zu Hause bleibe. → …, deshalb bleibe ich zu Hause.
+
+Hinweis: Auch nach und steht das Verb direkt nach dem Adverb: …, und deshalb bleibe ich zu Hause.
+--- summary.fa
+• deshalb، trotzdem، dann، außerdem و sonst جایگاه اول‌اند و فعل بلافاصله بعدشان می‌آید: Deshalb bleibe ich zu Hause.
+• deshalb = به همین دلیل (نتیجه)، trotzdem = با این حال، dann = بعد، sonst = وگرنه.
+• weil علت را می‌گوید و فعل را به آخر می‌برد؛ deshalb نتیجه را می‌گوید و فعل در جایگاه دوم است.
+• und، aber و denn برخلاف این‌ها ترتیب را عوض نمی‌کنند.
+--- summary.en
+• deshalb, trotzdem, dann, außerdem and sonst take position 1, so the verb comes right after: Deshalb bleibe ich zu Hause.
+• deshalb = therefore (result), trotzdem = still, dann = then, sonst = otherwise.
+• weil gives the cause and sends the verb to the end; deshalb gives the result and keeps the verb in position 2.
+• Unlike these, und, aber and denn do not change the word order.
+--- summary.de
+• deshalb, trotzdem, dann, außerdem und sonst stehen auf Position 1, das Verb folgt direkt: Deshalb bleibe ich zu Hause.
+• deshalb = Folge, trotzdem = Gegensatz, dann = Reihenfolge, sonst = Alternative.
+• weil nennt den Grund (Verb am Ende), deshalb die Folge (Verb auf Position 2).
+• und, aber und denn ändern die Wortstellung nicht.
+--- table
+Wort | Bedeutung | Beispiel
+deshalb | therefore · به همین دلیل | *Deshalb* *bleibe* ich zu Hause.
+trotzdem | still · با این حال | *Trotzdem* *gehe* ich zum Sport.
+dann | then · بعد | *Dann* *gehe* ich zur Arbeit.
+danach | afterwards · بعد از آن | *Danach* *trinken* wir Kaffee.
+außerdem | besides · علاوه بر این | *Außerdem* *ist* sie billig.
+sonst | otherwise · وگرنه | *Sonst* *verpasst* du den Bus.
+--- table
+Satz 1 | weil (Verb am Ende) | deshalb (Verb auf Position 2)
+Ich bin krank. | Ich bleibe zu Hause, *weil* ich krank *bin*. | Ich bin krank, *deshalb* *bleibe* ich zu Hause.
+Es regnet. | Ich nehme den Bus, *weil* es *regnet*. | Es regnet, *deshalb* *nehme* ich den Bus.
+--- examples
+Ich habe Hunger, *deshalb* *koche* ich jetzt. | گرسنه‌ام، برای همین الان آشپزی می‌کنم. | I'm hungry, so I'm cooking now.
+Es regnet. *Trotzdem* *gehen* wir spazieren. | باران می‌آید. با این حال قدم می‌زنیم. | It's raining. We're still going for a walk.
+Zuerst dusche ich, *dann* *frühstücke* ich. | اول دوش می‌گیرم، بعد صبحانه می‌خورم. | First I shower, then I have breakfast.
+Wir gehen ins Kino. *Danach* *essen* wir eine Pizza. | به سینما می‌رویم. بعدش پیتزا می‌خوریم. | We're going to the cinema. Afterwards we'll have a pizza.
+Nimm einen Schirm mit, *sonst* *wirst* du nass. | چتر با خودت ببر، وگرنه خیس می‌شوی. | Take an umbrella, otherwise you'll get wet.
+Die Wohnung ist hell. *Außerdem* *hat* sie einen Balkon. | آپارتمان روشن است. علاوه بر این بالکن هم دارد. | The flat is bright. Besides, it has a balcony.
+Der Bus kommt nicht, *deshalb* *nehmen* wir ein Taxi. | اتوبوس نمی‌آید، برای همین تاکسی می‌گیریم. | The bus isn't coming, so we're taking a taxi.
+Er war krank, *trotzdem* *ist* er zur Arbeit gegangen. | مریض بود، با این حال سر کار رفت. | He was ill, but he still went to work.
+Ich lerne viel, *denn* ich *habe* bald eine Prüfung. | زیاد درس می‌خوانم، چون به‌زودی امتحان دارم. | I'm studying a lot because I have an exam soon.
+Ich habe bald eine Prüfung, *deshalb* *lerne* ich viel. | به‌زودی امتحان دارم، برای همین زیاد درس می‌خوانم. | I have an exam soon, so I'm studying a lot.
+
 === de-weil-dass
 level: A2
 cat: sentences
@@ -1540,7 +1813,7 @@ title.en: Subordinate clauses: weil, dass, wenn, ob – the verb goes to the end
 title.de: Nebensätze mit weil, dass, wenn, ob – Verb am Ende
 keys: Nebensatz, subordinate clause, جمله وابسته, weil, dass, wenn, obwohl, فعل آخر جمله, Verb am Ende, because, that, if, ob, whether, چون, که, اگر, comma, بعد از weil فعل کجا می‌رود, جمله‌ی وابسته در آلمانی, ترتیب کلمات بعد از dass, چرا فعل آخر جمله می‌آید
 words: weil, dass, wenn, obwohl, ob, damit, als, bevor, nachdem, während
-see: de-conjunctions, de-temporal-clauses, de-indirect-questions, de-word-order-v2, de-wenn-ob
+see: de-conjunctions, de-temporal-clauses, de-indirect-questions, de-word-order-v2, de-wenn-ob, de-deshalb-trotzdem
 --- fa
 حرف ربط‌هایی مثل weil (چون)، dass (که)، wenn (اگر / وقتی)، obwohl (با اینکه) یک «جمله‌ی وابسته» می‌سازند. در جمله‌ی وابسته، فعل صرف‌شده به آخر جمله می‌رود: …, weil ich krank bin.
 
@@ -1902,6 +2175,7 @@ nach der/die/das | maskulin | feminin | neutral | Plural
 Nominativ | der gute Wein | die gute Milch | das gute Brot | die guten Äpfel
 Akkusativ | den guten Wein | die gute Milch | das gute Brot | die guten Äpfel
 Dativ | dem guten Wein | der guten Milch | dem guten Brot | den guten Äpfeln
+--- table
 nach ein/kein | maskulin | feminin | neutral | Plural (keine)
 Nominativ | ein guter Wein | eine gute Milch | ein gutes Brot | keine guten Äpfel
 Akkusativ | einen guten Wein | eine gute Milch | ein gutes Brot | keine guten Äpfel
@@ -2256,6 +2530,14 @@ Hinweis: Bei sein, haben und Modalverben nimmt man meist die eigene Form statt w
 • Beim Bestellen statt ich will: Ich hätte gern einen Kaffee.
 • Vorschläge und Ratschläge: Wir könnten ins Kino gehen. / An deiner Stelle würde ich zum Arzt gehen.
 • könnte (mit Umlaut) ist höflich, konnte ist Vergangenheit.
+--- table
+Person | würde | könnte | hätte | wäre
+ich | würde | könnte | hätte | wäre
+du | würdest | könntest | hättest | wärst
+er / sie / es | würde | könnte | hätte | wäre
+wir | würden | könnten | hätten | wären
+ihr | würdet | könntet | hättet | wärt
+sie / Sie | würden | könnten | hätten | wären
 --- examples
 *Könnten* Sie das bitte wiederholen? | ممکن است لطفاً دوباره بگویید؟ | Could you repeat that, please?
 Ich *hätte gern* einen Kaffee. | یک قهوه می‌خواستم. | I'd like a coffee.
@@ -2345,7 +2627,7 @@ Hinweis: Für Pläne ist das Präsens üblicher: Nächste Woche besuche ich mein
 • Für Pläne meist Präsens + Zeitangabe: Morgen fahre ich nach Berlin.
 • Futur I = werden auf Position 2 + Infinitiv am Ende: Ich werde dir helfen.
 • Für Versprechen, Prognosen und Vermutungen: Das wird bestimmt teuer sein.
-• ich will bedeutet "ich möchte", nicht Zukunft.
+• ich will kommt von wollen (Wunsch) und ist keine Zukunft.
 --- table
 Person | werden
 ich | werde

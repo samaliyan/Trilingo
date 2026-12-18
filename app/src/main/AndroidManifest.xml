@@ -86,6 +86,8 @@
             android:name=".LessonActivity"
             android:exported="false" />
 
+        <activity android:name=".CheatSheetActivity" android:exported="false" />
+
         <activity android:name=".NotebookActivity" android:exported="false" />
         <!-- turning the phone keeps the listening practice, the review and the practice running (as in Learn) -->
         <activity android:name=".DictationActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden"

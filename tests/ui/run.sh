@@ -561,6 +561,17 @@ tab Practice
 scroll_to "Grammar reference"
 tap "Grammar reference"
 sleep 1.5
+# 1.71: Cheat sheets — the list, then one sheet with its tables and its full lessons
+scroll_to "Cheat sheets row" "^Cheat sheets$"
+tap "Cheat sheets" "^Cheat sheets$"
+wait_for "cheat sheet list" "^[A-C][12].* tables?$" 10
+shot 03q5b_cheat_sheets 1
+p=$(nfind "first sheet" "^[A-C][12].* tables?$"); [ -n "$p" ] && { adb shell input tap $p; sleep 1.5; }
+wait_for "a sheet" "^(A1|A2|B1|B2|C1).* · (German|English)$" 10
+shot 03q5c_cheat_sheet 1
+scroll_to "full lessons" "^Full lessons$"
+back
+back
 # --- one course end
 scroll_to "My mistakes row" "^My mistakes$"
 tap "My mistakes" "^My mistakes$"

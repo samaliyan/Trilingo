@@ -218,6 +218,8 @@ public final class GrammarActivity extends Activity {
                 getResources().getQuantityString(R.plurals.gx_daily_questions, daily, daily), getString(R.string.gx_daily_note),
                 v -> startActivity(new android.content.Intent(this, GrammarReviewActivity.class))), Page.full(ui.dp(10), 0));
         list.addView(exerciseTiles());
+        list.addView(smallRow(Icons.of(Icons.Kind.TABLE, ui.accent), getString(R.string.cheat_title), getString(R.string.cheat_row_note),
+                v -> startActivity(new android.content.Intent(this, CheatSheetActivity.class))), Page.full(ui.dp(8), 0));
         int mistakes = p.mistakeCount();
         list.addView(smallRow(Icons.of(Icons.Kind.PEN, ui.danger), getString(R.string.gx_mistakes),
                 mistakes == 0 ? getString(R.string.gx_mistakes_none_short)

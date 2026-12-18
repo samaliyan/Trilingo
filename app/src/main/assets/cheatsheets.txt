@@ -1,0 +1,1839 @@
+# Cheat sheets: format in CheatSheets.java. German first, then English; each from basic to advanced.
+
+# German cheat sheets, basic → advanced
+
+=== de-articles-cases
+level: A1–B1
+title.fa: حرف تعریف در چهار حالت
+title.en: Articles in the four cases
+title.de: Artikel in den vier Fällen
+see: de-gender-articles, de-nominative-accusative, de-dative, de-article-declension, de-genitive
+--- table
+caption.fa: حرف تعریف معین
+caption.en: Definite article
+caption.de: Bestimmter Artikel
+der / die / das | m | f | n | Pl
+Nom | der | die | das | die
+Akk | *den* | die | das | die
+Dat | *dem* | *der* | *dem* | *den* …-n
+Gen | *des* …-s | *der* | *des* …-s | *der*
+--- table
+caption.fa: حرف تعریف نامعین
+caption.en: Indefinite article
+caption.de: Unbestimmter Artikel
+ein / eine | m | f | n
+Nom | ein | eine | ein
+Akk | *einen* | eine | ein
+Dat | *einem* | *einer* | *einem*
+Gen | *eines* …-s | *einer* | *eines* …-s
+--- table
+caption.fa: kein و ملکی‌ها (mein, dein, sein …)
+caption.en: kein and possessives (mein, dein, sein …)
+caption.de: kein und Possessivartikel (mein, dein, sein …)
+kein / mein | m | f | n | Pl
+Nom | kein | keine | kein | keine
+Akk | *keinen* | keine | kein | keine
+Dat | *keinem* | *keiner* | *keinem* | *keinen* …-n
+Gen | *keines* …-s | *keiner* | *keines* …-s | *keiner*
+--- table
+caption.fa: کدام حالت؟
+caption.en: Which case?
+caption.de: Welcher Fall?
+Fall | Frage | Beispiel
+Nom (فاعل) | Wer? Was? | *Der Mann* schläft.
+Akk (مفعول مستقیم) | Wen? Was? | Ich sehe *den Mann*.
+Dat (مفعول غیرمستقیم) | Wem? | Ich helfe *dem Mann*.
+Gen (مالکیت) | Wessen? | das Auto *des Mannes*
+--- tip
+fa: در Akkusativ فقط مذکر عوض می‌شود: der → den، ein → einen. مؤنث، خنثی و جمع مثل Nominativ می‌مانند.
+en: In the accusative only the masculine changes: der → den, ein → einen. Feminine, neuter and plural stay as in the nominative.
+de: Im Akkusativ ändert sich nur das Maskulinum: der → den, ein → einen. Feminin, Neutrum und Plural bleiben wie im Nominativ.
+--- tip
+fa: در Dativ جمع، خود اسم هم ‎-n‎ می‌گیرد: mit den Kindern (مگر جمع‌هایی که به ‎-s‎ یا ‎-n‎ تمام می‌شوند: mit den Autos).
+en: In the dative plural the noun itself also gets -n: mit den Kindern (except plurals ending in -s or -n: mit den Autos).
+de: Im Dativ Plural bekommt auch das Nomen ein -n: mit den Kindern (außer Plural auf -s oder -n: mit den Autos).
+--- tip
+fa: ein جمع ندارد (Ich habe Kinder.)، ولی kein و ملکی‌ها جمع دارند: keine Kinder، meine Kinder.
+en: ein has no plural (Ich habe Kinder.), but kein and the possessives do: keine Kinder, meine Kinder.
+de: ein hat keinen Plural (Ich habe Kinder.), kein und die Possessivartikel schon: keine Kinder, meine Kinder.
+
+=== de-pronouns
+level: A1–A2
+title.fa: ضمیرها: شخصی، ملکی، انعکاسی
+title.en: Pronouns: personal, possessive, reflexive
+title.de: Pronomen: Personal-, Possessiv-, Reflexivpronomen
+see: de-pronouns-sein-haben, de-pronouns-cases, de-possessive, de-reflexive-verbs, de-reflexive-dative
+--- table
+caption.fa: ضمیر شخصی
+caption.en: Personal pronouns
+caption.de: Personalpronomen
+Nom | Akk | Dat | فارسی
+ich | mich | mir | من
+du | dich | dir | تو
+er | *ihn* | *ihm* | او (مذکر)
+sie | sie | *ihr* | او (مؤنث)
+es | es | *ihm* | آن / او (خنثی)
+wir | uns | uns | ما
+ihr | euch | euch | شما (جمع، خودمانی)
+sie | sie | *ihnen* | آن‌ها
+Sie | Sie | *Ihnen* | شما (رسمی)
+--- table
+caption.fa: ضمیر ملکی (پایانه مثل kein)
+caption.en: Possessive articles (endings like kein)
+caption.de: Possessivartikel (Endungen wie kein)
+Person | Possessiv | Beispiel
+ich | mein | *mein* Bruder, *meine* Mutter
+du | dein | *dein* Auto, *deine* Tasche
+er / es | sein | *sein* Vater, *seine* Frau
+sie | ihr | *ihr* Vater, *ihre* Schwester
+wir | unser | *unser* Haus, *unsere* Stadt
+ihr | euer | *euer* Haus, *eure* Stadt
+sie | ihr | *ihr* Sohn, *ihre* Kinder
+Sie | Ihr | *Ihr* Name, *Ihre* Adresse
+--- table
+caption.fa: ضمیر انعکاسی
+caption.en: Reflexive pronouns
+caption.de: Reflexivpronomen
+Person | Akk | Dat
+ich | mich | mir
+du | dich | dir
+er / sie / es | *sich* | *sich*
+wir | uns | uns
+ihr | euch | euch
+sie / Sie | *sich* | *sich*
+--- table
+caption.fa: انعکاسی: Akk یا Dat؟
+caption.en: Reflexive: Akk or Dat?
+caption.de: Reflexiv: Akk oder Dat?
+Fall | Beispiel
+Akk | Ich wasche *mich*.
+Dat (+ مفعول دیگر) | Ich wasche *mir* die Hände.
+--- tip
+fa: سوم شخص انعکاسی همیشه sich است (Er wäscht sich)؛ ihn یعنی شخص دیگر: Er wäscht ihn.
+en: The 3rd-person reflexive is always sich (Er wäscht sich); ihn means someone else: Er wäscht ihn.
+de: In der 3. Person heißt das Reflexivpronomen immer sich (Er wäscht sich); ihn ist eine andere Person: Er wäscht ihn.
+--- tip
+fa: «ـش» در فارسی جنسیت ندارد، ولی آلمانی دارد: مال مرد → sein، مال زن → ihr: seine Mutter (مادرِ او، مرد)، ihre Mutter (مادرِ او، زن).
+en: Persian "-ash" has no gender, German does: his → sein, her → ihr: seine Mutter (his mother), ihre Mutter (her mother).
+de: Das Persische unterscheidet hier kein Geschlecht: sein für einen Mann, ihr für eine Frau: seine Mutter, ihre Mutter.
+--- tip
+fa: Sie / Ihnen / Ihr رسمی همیشه با حرف بزرگ نوشته می‌شوند.
+en: Formal Sie / Ihnen / Ihr are always written with a capital letter.
+de: Das höfliche Sie / Ihnen / Ihr schreibt man immer groß.
+
+=== de-present
+level: A1
+title.fa: زمان حال (Präsens)
+title.en: Present tense (Präsens)
+title.de: Präsens
+see: de-present-regular, de-pronouns-sein-haben, de-present-stem-change, de-separable-verbs
+--- table
+caption.fa: پایانه‌های باقاعده
+caption.en: Regular endings
+caption.de: Regelmäßige Endungen
+Person | Endung | machen | arbeiten
+ich | -e | mach*e* | arbeit*e*
+du | -st | mach*st* | arbeit*est*
+er / sie / es | -t | mach*t* | arbeit*et*
+wir | -en | mach*en* | arbeit*en*
+ihr | -t | mach*t* | arbeit*et*
+sie / Sie | -en | mach*en* | arbeit*en*
+--- table
+caption.fa: فعل‌های مهم بی‌قاعده
+caption.en: Key irregular verbs
+caption.de: Wichtige unregelmäßige Verben
+Person | sein | haben | werden | wissen
+ich | bin | habe | werde | weiß
+du | bist | *hast* | *wirst* | weißt
+er / sie / es | ist | *hat* | *wird* | weiß
+wir | sind | haben | werden | wissen
+ihr | seid | habt | werdet | wisst
+sie / Sie | sind | haben | werden | wissen
+--- table
+caption.fa: تغییر حرف صدادار (فقط du و er/sie/es)
+caption.en: Vowel change (only du and er/sie/es)
+caption.de: Vokalwechsel (nur du und er/sie/es)
+Wechsel | Infinitiv | du | er / sie / es
+e → i | sprechen | spr*i*chst | spr*i*cht
+e → i | geben | g*i*bst | g*i*bt
+e → i | nehmen | n*imm*st | n*imm*t
+e → i | essen | *isst* | *isst*
+e → i | helfen | h*i*lfst | h*i*lft
+e → ie | lesen | l*ie*st | l*ie*st
+e → ie | sehen | s*ie*hst | s*ie*ht
+a → ä | fahren | f*ä*hrst | f*ä*hrt
+a → ä | schlafen | schl*ä*fst | schl*ä*ft
+au → äu | laufen | l*äu*fst | l*äu*ft
+--- table
+caption.fa: فعل‌های جداشدنی
+caption.en: Separable verbs
+caption.de: Trennbare Verben
+Infinitiv | Präsens
+anrufen | Ich *rufe* dich morgen *an*.
+aufstehen | Er *steht* um 7 Uhr *auf*.
+einkaufen | Wir *kaufen* heute *ein*.
+mitkommen | *Kommst* du *mit*?
+fernsehen | Sie *sieht* abends *fern*.
+--- tip
+fa: ریشه‌ای که به ‎-t‎ یا ‎-d‎ تمام شود یک e می‌گیرد (du arbeitest، er findet)؛ ریشه‌ی ‎-s، -ß، -z‎ برای du فقط ‎-t‎ می‌گیرد: du heißt، du tanzt.
+en: Stems ending in -t or -d add an e (du arbeitest, er findet); stems ending in -s, -ß, -z add only -t for du: du heißt, du tanzt.
+de: Stämme auf -t oder -d bekommen ein e (du arbeitest, er findet); Stämme auf -s, -ß, -z bekommen bei du nur -t: du heißt, du tanzt.
+--- tip
+fa: پیشوندهای جداشدنی: ab، an، auf، aus، ein، mit، nach، vor، zu، zurück، weg. پیشوندهای be-، ge-، er-، ver-، zer-، ent-، emp-، miss- هرگز جدا نمی‌شوند: Ich verstehe.
+en: Separable prefixes: ab, an, auf, aus, ein, mit, nach, vor, zu, zurück, weg. The prefixes be-, ge-, er-, ver-, zer-, ent-, emp-, miss- never separate: Ich verstehe.
+de: Trennbare Präfixe: ab, an, auf, aus, ein, mit, nach, vor, zu, zurück, weg. be-, ge-, er-, ver-, zer-, ent-, emp-, miss- trennt man nie: Ich verstehe.
+--- tip
+fa: Präsens برای آینده هم به کار می‌رود: Morgen fahre ich nach Berlin.
+en: The present is also used for the future: Morgen fahre ich nach Berlin.
+de: Das Präsens steht auch für die Zukunft: Morgen fahre ich nach Berlin.
+
+=== de-questions-negation
+level: A1–A2
+title.fa: سؤال و منفی (nicht / kein)
+title.en: Questions and negation (nicht / kein)
+title.de: Fragen und Negation (nicht / kein)
+see: de-questions, de-welcher-was-fuer, de-negation, de-nicht-position
+--- table
+caption.fa: کلمه‌های پرسشی
+caption.en: Question words
+caption.de: W-Wörter
+W-Wort | فارسی | Beispiel
+wer | چه کسی | *Wer* ist das?
+wen / wem | چه کسی را / به چه کسی | *Wen* siehst du? *Wem* hilfst du?
+was | چه چیزی | *Was* machst du?
+wo | کجا | *Wo* wohnst du?
+woher | از کجا | *Woher* kommst du?
+wohin | به کجا | *Wohin* gehst du?
+wann | کی، چه وقت | *Wann* beginnt der Kurs?
+wie | چطور | *Wie* heißt du?
+wie viel / wie viele | چقدر / چند تا | *Wie viele* Kinder hast du?
+warum | چرا | *Warum* lernst du Deutsch?
+welcher / welche / welches | کدام | *Welches* Buch liest du?
+was für ein | چه جور | *Was für ein* Auto hast du?
+--- table
+caption.fa: جای فعل در سؤال
+caption.en: Verb position in questions
+caption.de: Verbstellung in Fragen
+Frage | Verb | Beispiel
+W-Frage | Position 2 | Wo *wohnst* du?
+Ja/Nein-Frage | Position 1 | *Wohnst* du in Berlin?
+--- table
+caption.fa: nicht یا kein؟
+caption.en: nicht or kein?
+caption.de: nicht oder kein?
+Wort | wann? | Beispiel
+kein | به جای ein یا بدون حرف تعریف | Ich habe *kein* Auto. Ich habe *keine* Zeit.
+nicht | فعل، صفت، قید | Ich arbeite *nicht*. Das ist *nicht* gut.
+nicht | با der/die/das، ملکی، اسم خاص | Das ist *nicht* mein Auto.
+--- table
+caption.fa: جفت‌های مثبت و منفی
+caption.en: Positive and negative pairs
+caption.de: Positiv und negativ
+positiv | negativ
+etwas | *nichts*
+jemand | *niemand*
+immer | *nie*
+schon | *noch nicht*
+noch | *nicht mehr*
+irgendwo | *nirgendwo*
+ja | nein / *doch*
+--- tip
+fa: جواب «بله» به سؤال منفی doch است: Kommst du nicht? – Doch! (یعنی می‌آیم.)
+en: "Yes" to a negative question is doch: Kommst du nicht? – Doch! (I am coming.)
+de: Auf eine negative Frage antwortet man mit doch, wenn man widerspricht: Kommst du nicht? – Doch!
+--- tip
+fa: nicht معمولاً آخر جمله می‌آید، ولی قبل از صفت، مکان، حرف اضافه و بخش دوم فعل: Ich bin nicht müde. Ich habe ihn nicht gesehen.
+en: nicht usually goes at the end, but before an adjective, a place, a prepositional phrase and the second verb part: Ich bin nicht müde. Ich habe ihn nicht gesehen.
+de: nicht steht meist am Ende, aber vor Adjektiv, Ort, Präpositionalgruppe und zweitem Verbteil: Ich bin nicht müde. Ich habe ihn nicht gesehen.
+--- tip
+fa: دو منفی با هم نیاید: Ich habe nicht kein Geld ✗ → Ich habe kein Geld.
+en: Don't use two negatives together: Ich habe nicht kein Geld ✗ → Ich habe kein Geld.
+de: Keine doppelte Verneinung: Ich habe nicht kein Geld ✗ → Ich habe kein Geld.
+
+=== de-time
+level: A1–A2
+title.fa: زمان: um / am / im، روزها، ماه‌ها، ساعت
+title.en: Time: um / am / im, days, months, clock
+title.de: Zeit: um / am / im, Tage, Monate, Uhrzeit
+see: de-time-prepositions, de-time-date, de-numbers
+--- table
+caption.fa: حرف اضافه‌ی زمان
+caption.en: Time prepositions
+caption.de: Temporale Präpositionen
+Präposition | wofür | Beispiel
+um | ساعت | *um* 8 Uhr
+am | روز، بخش روز، تاریخ | *am* Montag, *am* Abend, *am* 3. Mai, *am* Wochenende
+in der | شب | *in der* Nacht
+im | ماه، فصل | *im* Mai, *im* Sommer
+– | سال | 2025 / *im Jahr* 2025
+von … bis | از … تا | *von* 9 *bis* 17 Uhr
+seit + Dat | از (تا حالا) | *seit* zwei Jahren
+vor + Dat | … پیش | *vor* drei Tagen
+in + Dat | … بعد | *in* einer Woche
+ab | از (به بعد) | *ab* Montag
+--- table
+caption.fa: روزها و ماه‌ها (همه مذکر: der)
+caption.en: Days and months (all masculine: der)
+caption.de: Tage und Monate (alle maskulin: der)
+Gruppe | Namen
+Wochentage | Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag
+Frühling | März, April, Mai
+Sommer | Juni, Juli, August
+Herbst | September, Oktober, November
+Winter | Dezember, Januar, Februar
+--- table
+caption.fa: ساعت
+caption.en: Telling the time
+caption.de: Uhrzeit
+Zeit | offiziell | Alltag
+8:00 | acht Uhr | acht
+8:10 | acht Uhr zehn | zehn *nach* acht
+8:15 | acht Uhr fünfzehn | Viertel *nach* acht
+8:30 | acht Uhr dreißig | *halb neun*
+8:45 | acht Uhr fünfundvierzig | Viertel *vor* neun
+8:50 | acht Uhr fünfzig | zehn *vor* neun
+20:00 | zwanzig Uhr | acht (abends)
+--- table
+caption.fa: تاریخ (عدد ترتیبی)
+caption.en: Dates (ordinal numbers)
+caption.de: Datum (Ordnungszahlen)
+Frage / Zahl | Antwort / Form
+Der Wievielte ist heute? | Heute ist *der dritte* Mai.
+Wann? | *Am dritten* Mai.
+1. / 3. / 7. | erste / *dritte* / *siebte*
+2.–19. | zwei*te*, vier*te*, zehn*te*
+ab 20. | zwanzig*ste*, einunddreißig*ste*
+--- tip
+fa: halb neun یعنی ۸:۳۰ (نیم ساعت مانده به نُه)، نه ۹:۳۰!
+en: halb neun means 8:30 (half way to nine), not 9:30!
+de: halb neun ist 8:30 Uhr, nicht 9:30 Uhr.
+--- tip
+fa: برای سال حرف اضافه نگذار: in 2025 ✗ → 2025 یا im Jahr 2025.
+en: No preposition before a year: in 2025 ✗ → 2025 or im Jahr 2025.
+de: Vor einer Jahreszahl steht keine Präposition: in 2025 ✗ → 2025 oder im Jahr 2025.
+--- tip
+fa: ‎-s‎ آخر روز یعنی «هر»: montags = هر دوشنبه، abends = عصرها (هر عصر).
+en: An -s on a day or time of day means "every": montags = every Monday, abends = in the evenings.
+de: Mit -s bedeutet es „immer“: montags = jeden Montag, abends = jeden Abend.
+
+=== de-modal-verbs
+level: A1–A2
+title.fa: فعل‌های وجهی (können، müssen …)
+title.en: Modal verbs (können, müssen …)
+title.de: Modalverben (können, müssen …)
+see: de-modal-verbs, de-gern-moegen, de-konjunktiv-polite
+--- table
+caption.fa: صرف (۱)
+caption.en: Forms (1)
+caption.de: Formen (1)
+Person | können | müssen | dürfen
+ich | *kann* | *muss* | *darf*
+du | kannst | musst | darfst
+er / sie / es | *kann* | *muss* | *darf*
+wir | können | müssen | dürfen
+ihr | könnt | müsst | dürft
+sie / Sie | können | müssen | dürfen
+--- table
+caption.fa: صرف (۲)
+caption.en: Forms (2)
+caption.de: Formen (2)
+Person | wollen | sollen | mögen | möchten
+ich | *will* | soll | *mag* | möchte
+du | willst | sollst | magst | möchtest
+er / sie / es | *will* | soll | *mag* | möchte
+wir | wollen | sollen | mögen | möchten
+ihr | wollt | sollt | mögt | möchtet
+sie / Sie | wollen | sollen | mögen | möchten
+--- table
+caption.fa: معنی
+caption.en: Meaning
+caption.de: Bedeutung
+Modalverb | فارسی | Beispiel
+können | توانستن، بلد بودن | Ich *kann* schwimmen.
+müssen | باید (لازم است) | Ich *muss* arbeiten.
+dürfen | اجازه داشتن | Hier *darf* man parken.
+nicht dürfen | ممنوع بودن | Hier *darf* man *nicht* rauchen.
+wollen | خواستن (قصد) | Ich *will* Arzt werden.
+sollen | باید (به خواست دیگری) | Der Arzt sagt, ich *soll* mehr schlafen.
+mögen | دوست داشتن | Ich *mag* Kaffee.
+möchten | میل داشتن (مؤدبانه) | Ich *möchte* ein Wasser.
+--- tip
+fa: فعل وجهی در جایگاه ۲ و مصدر در آخر جمله: Ich kann heute nicht kommen.
+en: The modal is in position 2 and the infinitive goes to the end: Ich kann heute nicht kommen.
+de: Das Modalverb steht auf Position 2, der Infinitiv am Ende: Ich kann heute nicht kommen.
+--- tip
+fa: ich و er/sie/es یک شکل دارند و پایانه نمی‌گیرند: ich kann، er kann (نه er kannt).
+en: ich and er/sie/es have the same form, with no ending: ich kann, er kann (not er kannt).
+de: ich und er/sie/es haben dieselbe Form ohne Endung: ich kann, er kann.
+--- tip
+fa: nicht müssen یعنی «لازم نیست»، نه «نباید»: Du musst nicht kommen = لازم نیست بیایی. «نباید» = nicht dürfen.
+en: nicht müssen means "don't have to", not "must not": Du musst nicht kommen. "Must not" = nicht dürfen.
+de: nicht müssen = nicht nötig; ein Verbot ist nicht dürfen: Du musst nicht kommen. / Du darfst nicht kommen.
+
+=== de-word-order
+level: A1–B1
+title.fa: ترتیب کلمات و حروف ربط
+title.en: Word order and connectors
+title.de: Satzstellung und Konnektoren
+see: de-word-order-v2, de-conjunctions, de-deshalb-trotzdem, de-weil-dass, de-wenn-ob, de-word-order-tekamolo
+--- table
+caption.fa: جمله‌ی اصلی: فعل در جایگاه ۲
+caption.en: Main clause: verb in position 2
+caption.de: Hauptsatz: Verb auf Position 2
+Position 1 | Verb | Mitte | Ende
+Ich | *gehe* | heute ins Kino. | –
+Heute | *gehe* | ich ins Kino. | –
+Ich | *will* | heute ins Kino | *gehen*.
+Ich | *habe* | gestern Fußball | *gespielt*.
+Ich | *rufe* | dich morgen | *an*.
+--- table
+caption.fa: جمله‌ی پیرو: فعل در آخر
+caption.en: Subordinate clause: verb at the end
+caption.de: Nebensatz: Verb am Ende
+Konnektor | Mitte | Verb
+…, weil | ich krank | *bin*.
+…, dass | er morgen | *kommt*.
+…, wenn | du Zeit | *hast*.
+…, ob | sie heute arbeiten | *muss*.
+…, weil | ich früh | *aufstehe*.
+…, weil | ich gestern | *gearbeitet habe*.
+--- table
+caption.fa: حروف ربط و جای فعل
+caption.en: Connectors and verb position
+caption.de: Konnektoren und Verbstellung
+Typ | Wörter | Beispiel
+Position 0 (ohne Einfluss) | und, aber, oder, denn, sondern | …, *denn* ich *bin* krank.
+Nebensatz (Verb am Ende) | weil, dass, wenn, ob, als, obwohl, damit, bevor, nachdem, während, bis, seit(dem), falls | …, *weil* ich krank *bin*.
+Position 1 (Verb danach) | deshalb, deswegen, darum, trotzdem, dann, danach, außerdem, sonst, also | …, *deshalb bleibe* ich zu Hause.
+--- table
+caption.fa: اول جمله‌ی پیرو، بعد جمله‌ی اصلی
+caption.en: Subordinate clause first
+caption.de: Nebensatz zuerst
+Nebensatz | Hauptsatz
+Weil ich krank *bin*, | *bleibe* ich zu Hause.
+Wenn du Zeit *hast*, | *komm* vorbei!
+--- tip
+fa: حتی وقتی کلمه‌ی دیگری اول جمله است، فعل در جایگاه ۲ می‌ماند و فاعل بعد از آن می‌آید: Heute ich gehe ✗ → Heute gehe ich.
+en: Even when another word comes first, the verb stays in position 2 and the subject follows it: Heute ich gehe ✗ → Heute gehe ich.
+de: Auch wenn ein anderes Wort vorne steht, bleibt das Verb auf Position 2: Heute ich gehe ✗ → Heute gehe ich.
+--- tip
+fa: ADUSO (aber، denn، und، sondern، oder) جای فعل را عوض نمی‌کنند.
+en: ADUSO (aber, denn, und, sondern, oder) don't change the word order.
+de: ADUSO (aber, denn, und, sondern, oder) ändern die Wortstellung nicht.
+--- tip
+fa: ترتیب وسط جمله معمولاً TeKaMoLo است: زمان، علت، حالت، مکان: Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.
+en: The middle of the sentence usually follows TeKaMoLo: time, reason, manner, place: Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.
+de: Im Mittelfeld gilt meist TeKaMoLo: temporal, kausal, modal, lokal: Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.
+
+=== de-perfekt
+level: A2
+title.fa: ماضی نقلی (Perfekt)
+title.en: Perfect tense (Perfekt)
+title.de: Perfekt
+see: de-perfekt, de-insep-verbs
+--- table
+caption.fa: ساختار
+caption.en: Structure
+caption.de: Bildung
+Subjekt | haben / sein | Mitte | Partizip II
+Ich | *habe* | gestern Pizza | *gegessen*.
+Wir | *sind* | nach Berlin | *gefahren*.
+--- table
+caption.fa: ساخت Partizip II
+caption.en: Forming Partizip II
+caption.de: Partizip II bilden
+Typ | Muster | Beispiel
+regelmäßig | ge- … -t | machen → *ge*mach*t*
+Stamm auf -t / -d | ge- … -et | arbeiten → *ge*arbeit*et*
+unregelmäßig | ge- … -en (oft neuer Vokal) | schreiben → *ge*schrieb*en*
+trennbar | Präfix + ge + … | einkaufen → ein*ge*kauft
+untrennbar (be-, ver-, er- …) | ohne ge- | besuchen → besucht
+-ieren | ohne ge- | studieren → studiert
+--- table
+caption.fa: haben یا sein؟
+caption.en: haben or sein?
+caption.de: haben oder sein?
+Hilfsverb | wann? | Beispiele
+sein | حرکت از جایی به جایی | gehen, kommen, fahren, fliegen, laufen
+sein | تغییر حالت | aufstehen, einschlafen, werden, sterben
+sein | این چند فعل | sein, bleiben, passieren
+haben | بقیه‌ی فعل‌ها (همه‌ی انعکاسی‌ها هم) | machen, essen, sich waschen
+--- table
+caption.fa: پرکاربردها با sein
+caption.en: Common verbs with sein
+caption.de: Häufige Verben mit sein
+Infinitiv | Perfekt
+sein | ist *gewesen*
+werden | ist *geworden*
+bleiben | ist *geblieben*
+gehen | ist *gegangen*
+kommen | ist *gekommen*
+fahren | ist *gefahren*
+fliegen | ist *geflogen*
+laufen | ist *gelaufen*
+aufstehen | ist *aufgestanden*
+passieren | ist *passiert*
+--- table
+caption.fa: پرکاربردها با haben
+caption.en: Common verbs with haben
+caption.de: Häufige Verben mit haben
+Infinitiv | Perfekt
+haben | hat *gehabt*
+essen | hat *gegessen*
+trinken | hat *getrunken*
+sehen | hat *gesehen*
+lesen | hat *gelesen*
+schreiben | hat *geschrieben*
+sprechen | hat *gesprochen*
+nehmen | hat *genommen*
+geben | hat *gegeben*
+finden | hat *gefunden*
+schlafen | hat *geschlafen*
+helfen | hat *geholfen*
+treffen | hat *getroffen*
+bringen | hat *gebracht*
+denken | hat *gedacht*
+wissen | hat *gewusst*
+kennen | hat *gekannt*
+verstehen | hat *verstanden*
+vergessen | hat *vergessen*
+anrufen | hat *angerufen*
+--- tip
+fa: haben/sein در جایگاه ۲ صرف می‌شود و Partizip II در آخر جمله می‌آید.
+en: haben/sein is conjugated in position 2 and the Partizip II goes to the end.
+de: haben/sein steht konjugiert auf Position 2, das Partizip II am Ende.
+--- tip
+fa: در گفتار برای گذشته بیشتر Perfekt به کار می‌رود؛ فقط sein، haben و فعل‌های وجهی را بیشتر در Präteritum می‌گویند: Ich war krank.
+en: In speech the past is mostly the Perfekt; only sein, haben and the modals are usually said in the Präteritum: Ich war krank.
+de: Mündlich benutzt man meist das Perfekt; nur sein, haben und Modalverben meist im Präteritum: Ich war krank.
+
+=== de-prepositions
+level: A1–B1
+title.fa: حرف اضافه‌ها بر اساس حالت
+title.en: Prepositions by case
+title.de: Präpositionen nach Kasus
+see: de-prep-accusative, de-prep-dative, de-two-way-prepositions, de-prep-genitive
+--- table
+caption.fa: کدام حرف اضافه، کدام حالت
+caption.en: Which preposition takes which case
+caption.de: Welche Präposition, welcher Kasus
+Kasus | Präpositionen | Beispiel
+Akk | durch, für, gegen, ohne, um, bis | *für* den Freund
+Dat | aus, bei, mit, nach, seit, von, zu, gegenüber, ab, außer | *mit* dem Bus
+Akk oder Dat | an, auf, hinter, in, neben, über, unter, vor, zwischen | *in* den / dem Park
+Gen | wegen, trotz, während, (an)statt, innerhalb, außerhalb | *wegen* des Wetters
+--- table
+caption.fa: حرف اضافه‌ی دوحالته: Wohin یا Wo؟
+caption.en: Two-way prepositions: Wohin or Wo?
+caption.de: Wechselpräpositionen: Wohin oder Wo?
+Wohin? → Akk | Wo? → Dat
+Ich gehe in *den* Park. | Ich bin in *dem* (im) Park.
+Ich lege das Buch auf *den* Tisch. | Das Buch liegt auf *dem* Tisch.
+Ich stelle die Flasche in *den* Kühlschrank. | Die Flasche steht in *dem* Kühlschrank.
+Ich hänge das Bild an *die* Wand. | Das Bild hängt an *der* Wand.
+--- table
+caption.fa: شکل‌های ادغامی
+caption.en: Contractions
+caption.de: Verschmelzungen
+Kurzform | = | Beispiel
+im | in dem | *im* Kino
+ins | in das | *ins* Kino
+am | an dem | *am* Fenster
+ans | an das | *ans* Meer
+beim | bei dem | *beim* Arzt
+vom | von dem | *vom* Bahnhof
+zum | zu dem | *zum* Bahnhof
+zur | zu der | *zur* Schule
+--- table
+caption.fa: کجا می‌روی؟ nach / in / zu
+caption.en: Where to? nach / in / zu
+caption.de: Wohin? nach / in / zu
+Ziel | Präposition | Beispiel
+شهر، کشور بدون حرف تعریف | nach | *nach* Berlin, *nach* Deutschland
+کشور با حرف تعریف | in + Akk | *in die* Türkei, *in den* Iran
+آدم، مغازه، مکان | zu + Dat | *zu* Maria, *zum* Arzt
+خانه | nach / zu | *nach* Hause (به خانه), *zu* Hause (در خانه)
+--- tip
+fa: حرف اضافه‌های Dativ را با هم حفظ کن: aus, bei, mit, nach, seit, von, zu. Akkusativ: durch, für, gegen, ohne, um.
+en: Learn the dative ones as a chain: aus, bei, mit, nach, seit, von, zu. Accusative: durch, für, gegen, ohne, um.
+de: Dativ: aus, bei, mit, nach, seit, von, zu. Akkusativ: durch, für, gegen, ohne, um.
+--- tip
+fa: حرکت به سمت جایی (wohin?) → Akk؛ بودن در جایی (wo?) → Dat. legen/stellen/setzen/hängen + Akk، liegen/stehen/sitzen/hängen + Dat.
+en: Movement to a place (wohin?) → Akk; being in a place (wo?) → Dat. legen/stellen/setzen/hängen + Akk, liegen/stehen/sitzen/hängen + Dat.
+de: Richtung (wohin?) → Akk; Ort (wo?) → Dat. legen/stellen/setzen/hängen + Akk, liegen/stehen/sitzen/hängen + Dat.
+--- tip
+fa: در گفتار بعد از wegen، trotz و während اغلب Dativ هم شنیده می‌شود، ولی در نوشتار Genitiv درست است.
+en: In speech you often hear the dative after wegen, trotz and während, but in writing the genitive is correct.
+de: Mündlich hört man nach wegen, trotz, während oft den Dativ; schriftlich ist der Genitiv richtig.
+
+=== de-comparison
+level: A2
+title.fa: مقایسه‌ی صفت‌ها
+title.en: Comparison of adjectives
+title.de: Komparativ und Superlativ
+see: de-comparison
+--- table
+caption.fa: باقاعده
+caption.en: Regular
+caption.de: Regelmäßig
+Grundform | Komparativ | Superlativ
+klein | klein*er* | am klein*sten*
+schnell | schnell*er* | am schnell*sten*
+alt | *ä*lt*er* | am *ä*lt*esten*
+jung | j*ü*ng*er* | am j*ü*ng*sten*
+groß | gr*ö*ß*er* | am gr*ö*ß*ten*
+kalt | k*ä*lt*er* | am k*ä*lt*esten*
+lang | l*ä*ng*er* | am l*ä*ng*sten*
+kurz | k*ü*rz*er* | am k*ü*rz*esten*
+teuer | teur*er* | am teuer*sten*
+dunkel | dunkl*er* | am dunkel*sten*
+--- table
+caption.fa: بی‌قاعده
+caption.en: Irregular
+caption.de: Unregelmäßig
+Grundform | Komparativ | Superlativ
+gut | *besser* | am *besten*
+viel | *mehr* | am *meisten*
+gern | *lieber* | am *liebsten*
+hoch | *höher* | am *höchsten*
+nah | *näher* | am *nächsten*
+--- table
+caption.fa: جمله‌ی مقایسه‌ای
+caption.en: Comparison sentences
+caption.de: Vergleichssätze
+Vergleich | Beispiel
+gleich: so … wie | Tom ist *so* groß *wie* Max.
+ungleich: -er als | Tom ist größ*er als* Max.
+Superlativ (Verb) | Tom ist *am* größ*ten*.
+Superlativ (vor Nomen) | Tom ist *der* größ*te* Schüler.
+--- tip
+fa: بعد از Komparativ همیشه als می‌آید، نه wie: größer wie ✗ → größer als.
+en: After a comparative always use als, not wie: größer wie ✗ → größer als.
+de: Nach dem Komparativ steht als, nicht wie: größer wie ✗ → größer als.
+--- tip
+fa: بیشتر صفت‌های یک‌هجایی با a، o، u اوملاوت می‌گیرند (alt → älter). بعد از ‎-t، -d، -s، -ß، -z، -sch‎ در Superlativ یک e اضافه می‌شود: am ältesten، am kürzesten (ولی am größten).
+en: Most one-syllable adjectives with a, o, u take an umlaut (alt → älter). After -t, -d, -s, -ß, -z, -sch the superlative adds an e: am ältesten, am kürzesten (but am größten).
+de: Viele einsilbige Adjektive mit a, o, u bekommen Umlaut (alt → älter). Nach -t, -d, -s, -ß, -z, -sch: am ältesten, am kürzesten (aber am größten).
+--- tip
+fa: جلوی اسم، Komparativ و Superlativ هم پایانه‌ی صفت می‌گیرند: ein schnelleres Auto، das schnellste Auto.
+en: Before a noun, comparatives and superlatives take adjective endings too: ein schnelleres Auto, das schnellste Auto.
+de: Vor einem Nomen bekommen Komparativ und Superlativ Adjektivendungen: ein schnelleres Auto, das schnellste Auto.
+
+=== de-praeteritum
+level: A2–B1
+title.fa: گذشته‌ی ساده (Präteritum)
+title.en: Simple past (Präteritum)
+title.de: Präteritum
+see: de-praeteritum-basic, de-praeteritum
+--- table
+caption.fa: پایانه‌ها
+caption.en: Endings
+caption.de: Endungen
+Person | regelmäßig | machen | unregelmäßig | gehen
+ich | -te | mach*te* | – | *ging*
+du | -test | mach*test* | -st | ging*st*
+er / sie / es | -te | mach*te* | – | *ging*
+wir | -ten | mach*ten* | -en | ging*en*
+ihr | -tet | mach*tet* | -t | ging*t*
+sie / Sie | -ten | mach*ten* | -en | ging*en*
+--- table
+caption.fa: sein، haben، werden
+caption.en: sein, haben, werden
+caption.de: sein, haben, werden
+Person | sein | haben | werden
+ich | *war* | *hatte* | *wurde*
+du | warst | hattest | wurdest
+er / sie / es | *war* | *hatte* | *wurde*
+wir | waren | hatten | wurden
+ihr | wart | hattet | wurdet
+sie / Sie | waren | hatten | wurden
+--- table
+caption.fa: فعل‌های وجهی (بدون اوملاوت)
+caption.en: Modal verbs (no umlaut)
+caption.de: Modalverben (ohne Umlaut)
+Infinitiv | ich / er
+können | *konnte*
+müssen | *musste*
+dürfen | *durfte*
+wollen | *wollte*
+sollen | *sollte*
+mögen | *mochte*
+--- table
+caption.fa: فعل‌های بی‌قاعده‌ی پرکاربرد
+caption.en: Common irregular verbs
+caption.de: Häufige unregelmäßige Verben
+Infinitiv | Präteritum | Perfekt
+gehen | *ging* | ist gegangen
+kommen | *kam* | ist gekommen
+fahren | *fuhr* | ist gefahren
+fliegen | *flog* | ist geflogen
+bleiben | *blieb* | ist geblieben
+laufen | *lief* | ist gelaufen
+sehen | *sah* | hat gesehen
+geben | *gab* | hat gegeben
+nehmen | *nahm* | hat genommen
+sprechen | *sprach* | hat gesprochen
+essen | *aß* | hat gegessen
+trinken | *trank* | hat getrunken
+lesen | *las* | hat gelesen
+schreiben | *schrieb* | hat geschrieben
+finden | *fand* | hat gefunden
+helfen | *half* | hat geholfen
+treffen | *traf* | hat getroffen
+beginnen | *begann* | hat begonnen
+schlafen | *schlief* | hat geschlafen
+stehen | *stand* | hat gestanden
+sitzen | *saß* | hat gesessen
+liegen | *lag* | hat gelegen
+tun | *tat* | hat getan
+denken | *dachte* | hat gedacht
+bringen | *brachte* | hat gebracht
+wissen | *wusste* | hat gewusst
+kennen | *kannte* | hat gekannt
+--- tip
+fa: در Präteritum شکل ich و er/sie/es همیشه یکی است: ich war، er war؛ ich ging، er ging.
+en: In the Präteritum ich and er/sie/es always have the same form: ich war, er war; ich ging, er ging.
+de: Im Präteritum sind ich- und er-Form immer gleich: ich war, er war; ich ging, er ging.
+--- tip
+fa: Präteritum زمان نوشتار و داستان است؛ در گفتار بیشتر Perfekt، به جز war، hatte، فعل‌های وجهی و es gab.
+en: The Präteritum is the tense of writing and stories; in speech the Perfekt is more common, except war, hatte, the modals and es gab.
+de: Das Präteritum ist die Zeit der Schriftsprache und Erzählungen; mündlich meist Perfekt, außer war, hatte, Modalverben und es gab.
+--- tip
+fa: denken، bringen، wissen، kennen مخلوط‌اند: ریشه عوض می‌شود ولی پایانه‌ی ‎-te‎ می‌گیرند: dachte، brachte.
+en: denken, bringen, wissen, kennen are mixed: the stem changes but they take -te: dachte, brachte.
+de: denken, bringen, wissen, kennen sind gemischt: Stammwechsel, aber Endung -te: dachte, brachte.
+
+=== de-adjective-endings
+level: A2–B1
+title.fa: پایانه‌ی صفت‌ها
+title.en: Adjective endings
+title.de: Adjektivendungen
+see: de-adjective-endings, de-adj-endings-weak, de-adj-endings-mixed, de-adj-endings-strong
+--- table
+caption.fa: بعد از der / die / das (و dieser، jeder، welcher)
+caption.en: After der / die / das (and dieser, jeder, welcher)
+caption.de: Nach der / die / das (und dieser, jeder, welcher)
+der … | m | f | n | Pl
+Nom | der alt*e* | die alt*e* | das alt*e* | die alt*en*
+Akk | den alt*en* | die alt*e* | das alt*e* | die alt*en*
+Dat | dem alt*en* | der alt*en* | dem alt*en* | den alt*en*
+Gen | des alt*en* | der alt*en* | des alt*en* | der alt*en*
+--- table
+caption.fa: بعد از ein / kein / mein
+caption.en: After ein / kein / mein
+caption.de: Nach ein / kein / mein
+ein … | m | f | n | Pl
+Nom | ein alt*er* | eine alt*e* | ein alt*es* | keine alt*en*
+Akk | einen alt*en* | eine alt*e* | ein alt*es* | keine alt*en*
+Dat | einem alt*en* | einer alt*en* | einem alt*en* | keinen alt*en*
+Gen | eines alt*en* | einer alt*en* | eines alt*en* | keiner alt*en*
+--- table
+caption.fa: بدون حرف تعریف
+caption.en: Without an article
+caption.de: Ohne Artikel
+– | m | f | n | Pl
+Nom | gut*er* Wein | gut*e* Milch | gut*es* Brot | gut*e* Äpfel
+Akk | gut*en* Wein | gut*e* Milch | gut*es* Brot | gut*e* Äpfel
+Dat | gut*em* Wein | gut*er* Milch | gut*em* Brot | gut*en* Äpfeln
+Gen | gut*en* Wein(e)s | gut*er* Milch | gut*en* Brot(e)s | gut*er* Äpfel
+--- tip
+fa: بعد از der/die/das فقط دو پایانه هست: ‎-e‎ در پنج خانه‌ی Nom مفرد و Akk مؤنث/خنثی، بقیه همه ‎-en‎.
+en: After der/die/das there are only two endings: -e in the five cells nominative singular and accusative f/n, -en everywhere else.
+de: Nach der/die/das gibt es nur zwei Endungen: -e im Nominativ Singular und im Akkusativ f/n, sonst überall -en.
+--- tip
+fa: قاعده‌ی طلایی: اگر حرف تعریف جنسیت را نشان ندهد، صفت نشانش می‌دهد: ein alter Mann (‎-er‎ مثل der)، ein altes Haus (‎-es‎ مثل das).
+en: Golden rule: if the article doesn't show the gender, the adjective does: ein alter Mann (-er like der), ein altes Haus (-es like das).
+de: Goldene Regel: Zeigt der Artikel das Genus nicht, zeigt es das Adjektiv: ein alter Mann (-er wie der), ein altes Haus (-es wie das).
+--- tip
+fa: صفت بعد از فعل (sein، werden، bleiben) پایانه نمی‌گیرد: Der Mann ist alt.
+en: An adjective after the verb (sein, werden, bleiben) has no ending: Der Mann ist alt.
+de: Nach sein, werden, bleiben hat das Adjektiv keine Endung: Der Mann ist alt.
+
+=== de-konjunktiv2
+level: A2–B1
+title.fa: Konjunktiv II و درخواست مؤدبانه
+title.en: Konjunktiv II and polite requests
+title.de: Konjunktiv II und höfliche Bitten
+see: de-konjunktiv-polite, de-konjunktiv2, de-konjunktiv2-forms
+--- table
+caption.fa: شکل‌ها
+caption.en: Forms
+caption.de: Formen
+Person | würde | wäre | hätte | könnte
+ich | würde | wäre | hätte | könnte
+du | würdest | wär(e)st | hättest | könntest
+er / sie / es | würde | wäre | hätte | könnte
+wir | würden | wären | hätten | könnten
+ihr | würdet | wär(e)t | hättet | könntet
+sie / Sie | würden | wären | hätten | könnten
+--- table
+caption.fa: شکل‌های خاص پرکاربرد
+caption.en: Common own forms
+caption.de: Häufige eigene Formen
+Infinitiv | Präteritum | Konjunktiv II
+sein | war | *wäre*
+haben | hatte | *hätte*
+werden | wurde | *würde*
+können | konnte | *könnte*
+müssen | musste | *müsste*
+dürfen | durfte | *dürfte*
+sollen | sollte | *sollte*
+wollen | wollte | *wollte*
+wissen | wusste | *wüsste*
+geben | gab | *gäbe*
+--- table
+caption.fa: کاربردها
+caption.en: Uses
+caption.de: Verwendung
+Verwendung | Beispiel
+höfliche Bitte | *Könnten* Sie mir helfen? *Würden* Sie das Fenster öffnen?
+höflicher Wunsch | Ich *hätte* gern einen Kaffee. Ich *möchte* zahlen.
+Wunsch | Ich *würde* gern reisen. Wenn ich doch Zeit *hätte*!
+Rat | Du *solltest* zum Arzt gehen. An deiner Stelle *würde* ich …
+irreale Bedingung | Wenn ich Zeit *hätte*, *würde* ich kommen.
+Vergangenheit | Wenn ich Zeit gehabt *hätte*, *wäre* ich gekommen.
+--- table
+caption.fa: از مستقیم تا خیلی مؤدبانه
+caption.en: From direct to very polite
+caption.de: Von direkt bis sehr höflich
+Stufe | Beispiel
+direkt | Gib mir das Salz!
+freundlich | *Kannst* du mir bitte das Salz geben?
+höflich | *Könntest* du mir bitte das Salz geben?
+sehr höflich | *Würden* Sie mir bitte das Salz geben?
+--- tip
+fa: بیشتر فعل‌ها: würde + مصدر. ولی sein، haben و فعل‌های وجهی شکل خودشان را دارند: ich wäre (نه ich würde sein).
+en: Most verbs: würde + infinitive. But sein, haben and the modals use their own form: ich wäre (not ich würde sein).
+de: Die meisten Verben: würde + Infinitiv. sein, haben und Modalverben haben eigene Formen: ich wäre (nicht ich würde sein).
+--- tip
+fa: Konjunktiv II از Präteritum + اوملاوت ساخته می‌شود: war → wäre، konnte → könnte. sollte و wollte اوملاوت نمی‌گیرند.
+en: Konjunktiv II comes from the Präteritum + umlaut: war → wäre, konnte → könnte. sollte and wollte take no umlaut.
+de: Konjunktiv II = Präteritum + Umlaut: war → wäre, konnte → könnte. sollte und wollte ohne Umlaut.
+--- tip
+fa: در جمله‌ی شرطی غیرواقعی، هر دو بخش Konjunktiv II است: Wenn ich reich wäre, würde ich reisen.
+en: In an unreal condition both parts are Konjunktiv II: Wenn ich reich wäre, würde ich reisen.
+de: Im irrealen Bedingungssatz stehen beide Teile im Konjunktiv II: Wenn ich reich wäre, würde ich reisen.
+
+=== de-verbs-prepositions
+level: B1
+title.fa: فعل‌های با حرف اضافه‌ی ثابت
+title.en: Verbs with prepositions
+title.de: Verben mit Präpositionen
+see: de-verbs-prepositions, de-reflexive-verbs, de-adjective-prepositions
+--- table
+caption.fa: با Akkusativ
+caption.en: With the accusative
+caption.de: Mit Akkusativ
+Verb | + Akk | فارسی
+warten | auf | منتظر … بودن
+sich freuen | auf | منتظر چیزی خوب (آینده) بودن
+sich freuen | über | از … خوشحال بودن
+sich vorbereiten | auf | برای … آماده شدن
+achten / aufpassen | auf | مراقب … بودن
+denken | an | به … فکر کردن
+sich erinnern | an | … را به یاد آوردن
+sich gewöhnen | an | به … عادت کردن
+glauben | an | به … باور داشتن
+sich interessieren | für | به … علاقه داشتن
+sich bedanken | für | بابت … تشکر کردن
+sprechen | über | درباره‌ی … صحبت کردن
+sich ärgern | über | از … عصبانی شدن
+sich beschweren | über | از … شکایت کردن
+nachdenken | über | درباره‌ی … فکر کردن
+sich kümmern | um | از … مراقبت کردن
+bitten | um | … را خواهش کردن
+sich bewerben | um | برای … درخواست دادن
+sich verlieben | in | عاشق … شدن
+--- table
+caption.fa: با Dativ
+caption.en: With the dative
+caption.de: Mit Dativ
+Verb | + Dat | فارسی
+Angst haben | vor | از … ترسیدن
+träumen | von | خواب … را دیدن
+erzählen | von | از … تعریف کردن
+abhängen | von | به … بستگی داشتن
+sich verabschieden | von | از … خداحافظی کردن
+teilnehmen | an | در … شرکت کردن
+arbeiten | an | روی … کار کردن
+fragen | nach | درباره‌ی … پرسیدن
+suchen | nach | دنبال … گشتن
+sich beschäftigen | mit | با … مشغول بودن
+anfangen / aufhören | mit | … را شروع / تمام کردن
+sprechen / telefonieren | mit | با … صحبت کردن
+gratulieren | zu | به … تبریک گفتن
+einladen | zu | به … دعوت کردن
+--- table
+caption.fa: سؤال و جواب: چیز یا آدم؟
+caption.en: Question and answer: thing or person?
+caption.de: Frage und Antwort: Sache oder Person?
+– | Sache | Person
+Frage | *Wo*rauf wartest du? | Auf *wen* wartest du?
+Antwort | Ich warte *dar*auf. | Ich warte auf *ihn*.
+Frage | *Wo*mit fährst du? | Mit *wem* fährst du?
+Antwort | Ich fahre *da*mit. | Ich fahre mit *ihr*.
+--- tip
+fa: حرف اضافه را از فارسی ترجمه نکن؛ با فعل حفظش کن: Ich warte für den Bus ✗ → auf den Bus. Angst von ✗ → Angst vor.
+en: Don't translate the preposition from Persian; learn it with the verb: Ich warte für den Bus ✗ → auf den Bus. Angst von ✗ → Angst vor.
+de: Die Präposition nicht aus der Muttersprache übersetzen, sondern mit dem Verb lernen: Ich warte für den Bus ✗ → auf den Bus.
+--- tip
+fa: اگر حرف اضافه با حرف صدادار شروع شود، r اضافه می‌شود: darauf، woran، darüber؛ ولی damit، dafür، wovon.
+en: If the preposition starts with a vowel, add r: darauf, woran, darüber; but damit, dafür, wovon.
+de: Beginnt die Präposition mit einem Vokal, kommt ein r dazu: darauf, woran, darüber; aber damit, dafür, wovon.
+--- tip
+fa: da-/wo- فقط برای چیزهاست؛ برای آدم: حرف اضافه + ضمیر: Ich denke an sie (نه daran).
+en: da-/wo- words are only for things; for people use preposition + pronoun: Ich denke an sie (not daran).
+de: da-/wo-Wörter nur für Sachen; bei Personen Präposition + Pronomen: Ich denke an sie (nicht daran).
+
+=== de-passive
+level: B1
+title.fa: مجهول (Passiv)
+title.en: Passive voice
+title.de: Passiv
+see: de-passive, de-modal-perfect-passive, de-werden-uses
+--- table
+caption.fa: شکل‌ها در زمان‌های مختلف
+caption.en: Forms by tense
+caption.de: Formen nach Zeitform
+Zeitform | Bildung | Beispiel
+Präsens | werden + Partizip II | Das Haus *wird* gebaut.
+Präteritum | wurde + Partizip II | Das Haus *wurde* gebaut.
+Perfekt | sein + Partizip II + worden | Das Haus *ist* gebaut *worden*.
+Plusquamperfekt | war + Partizip II + worden | Das Haus *war* gebaut *worden*.
+Futur | werden + Partizip II + werden | Das Haus *wird* gebaut *werden*.
+mit Modalverb | Modal + Partizip II + werden | Das Haus *muss* gebaut *werden*.
+--- table
+caption.fa: معلوم ← مجهول
+caption.en: Active → passive
+caption.de: Aktiv → Passiv
+Aktiv | Passiv
+Der Mechaniker repariert *das Auto*. | *Das Auto* wird (vom Mechaniker) repariert.
+Man spricht hier Deutsch. | Hier wird Deutsch gesprochen.
+Jemand hilft *mir*. | *Mir* wird geholfen.
+--- table
+caption.fa: werden یا sein؟
+caption.en: werden or sein?
+caption.de: werden oder sein?
+Passiv | Bedeutung | Beispiel
+Vorgangspassiv (werden) | کار در حال انجام | Die Tür *wird* geöffnet.
+Zustandspassiv (sein) | نتیجه، حالت | Die Tür *ist* geöffnet.
+--- tip
+fa: مفعول Akkusativ معلوم، فاعل (Nominativ) مجهول می‌شود: den Brief → der Brief. کننده‌ی کار با von + Dat (وسیله با durch + Akk) و اغلب اصلاً نمی‌آید.
+en: The active accusative object becomes the passive subject: den Brief → der Brief. The doer comes with von + Dat (a means with durch + Akk), and is often left out.
+de: Das Akkusativobjekt wird zum Subjekt: den Brief → der Brief. Der Handelnde mit von + Dat (Mittel mit durch + Akk), oft gar nicht genannt.
+--- tip
+fa: در Perfekt مجهول، worden می‌آید نه geworden: Das Auto ist repariert worden.
+en: In the passive Perfekt use worden, not geworden: Das Auto ist repariert worden.
+de: Im Passiv Perfekt heißt es worden, nicht geworden: Das Auto ist repariert worden.
+--- tip
+fa: Dativ در مجهول Dativ می‌ماند و فاعل ندارد: Mir wird geholfen (نه Ich werde geholfen).
+en: A dative stays dative in the passive, with no subject: Mir wird geholfen (not Ich werde geholfen).
+de: Der Dativ bleibt im Passiv erhalten, es gibt kein Subjekt: Mir wird geholfen (nicht Ich werde geholfen).
+
+=== de-relative-pronouns
+level: B1
+title.fa: ضمیرهای موصولی (der، die، das …)
+title.en: Relative pronouns (der, die, das …)
+title.de: Relativpronomen (der, die, das …)
+see: de-relative-clauses
+--- table
+caption.fa: جدول ضمیر موصولی
+caption.en: Relative pronoun table
+caption.de: Tabelle der Relativpronomen
+Kasus | m | f | n | Pl
+Nom | der | die | das | die
+Akk | den | die | das | die
+Dat | dem | der | dem | *denen*
+Gen | *dessen* | *deren* | *dessen* | *deren*
+--- table
+caption.fa: مثال‌ها
+caption.en: Examples
+caption.de: Beispiele
+Kasus | Beispiel
+Nom | Der Mann, *der* dort steht, ist mein Lehrer.
+Akk | Der Mann, *den* ich kenne, ist Arzt.
+Dat | Der Mann, *dem* ich helfe, ist alt.
+Präp + Dat | Der Mann, *mit dem* ich spreche, ist nett.
+Gen | Der Mann, *dessen* Auto rot ist, wohnt hier.
+Dat Pl | Die Kinder, *denen* ich helfe, sind klein.
+--- table
+caption.fa: was و wo
+caption.en: was and wo
+caption.de: was und wo
+nach … | Relativwort | Beispiel
+alles, etwas, nichts, das | was | Das ist alles, *was* ich weiß.
+ganzer Satz | was | Er kommt nicht, *was* mich ärgert.
+Ort | wo / in + Dat | Die Stadt, *wo* (*in der*) ich wohne, ist schön.
+--- tip
+fa: جنس و شمار ضمیر از اسم قبلی می‌آید، حالتش از نقش آن در جمله‌ی موصولی: der Mann → den (Akk، چون ich kenne ihn).
+en: Gender and number come from the noun before; the case comes from its role in the relative clause: der Mann → den (Akk, because ich kenne ihn).
+de: Genus und Numerus kommen vom Bezugswort, der Kasus von der Funktion im Relativsatz: der Mann → den (ich kenne ihn).
+--- tip
+fa: «که» فارسی هیچ‌وقت عوض نمی‌شود، ولی ضمیر موصولی آلمانی صرف می‌شود. جمله‌ی موصولی با ویرگول جدا می‌شود و فعلش آخر است.
+en: Persian "ke" never changes, but the German relative pronoun is declined. The relative clause is set off by commas and its verb goes to the end.
+de: Das persische „ke“ bleibt immer gleich, das deutsche Relativpronomen wird dekliniert. Der Relativsatz steht in Kommas, das Verb am Ende.
+--- tip
+fa: جدول مثل حرف تعریف معین است، به جز پنج خانه: denen، dessen، deren.
+en: The table is the same as the definite article except for five cells: denen, dessen, deren.
+de: Die Formen sind wie der bestimmte Artikel, außer denen, dessen, deren.
+
+# English cheat sheets (British English), from basic to advanced
+
+=== en-be-have-do
+level: A1–A2
+title.fa: be، have و do
+title.en: be, have and do
+title.de: be, have und do
+see: en-be, en-have-got, en-questions-do, en-past-simple, en-make-do
+--- table
+caption.fa: be — حال
+caption.en: be — present
+caption.de: be — Gegenwart
+be | + | − | ?
+I | I *am* (I'm) | I'm not | Am I?
+he / she / it | she *is* (she's) | she isn't | Is she?
+you / we / they | they *are* (they're) | they aren't | Are they?
+--- table
+caption.fa: be — گذشته
+caption.en: be — past
+caption.de: be — Vergangenheit
+be | + | − | ?
+I / he / she / it | he *was* | he wasn't | Was he?
+you / we / they | we *were* | we weren't | Were we?
+--- table
+caption.fa: have — داشتن
+caption.en: have — possession
+caption.de: have — besitzen
+have | + | − | ?
+I / you / we / they | I *have* | I don't have | Do you have?
+he / she / it | she *has* | she doesn't have | Does she have?
+past (all) | I *had* | I didn't have | Did you have?
+have got (BrE) | I've *got* / she's *got* | I haven't got | Have you got?
+--- table
+caption.fa: do — فعل کمکی برای منفی و سؤال
+caption.en: do — helper for negatives and questions
+caption.de: do — Hilfsverb für Verneinung und Frage
+do | − | ?
+I / you / we / they | I *don't* work. | *Do* you work?
+he / she / it | She *doesn't* work. | *Does* she work?
+past (all) | He *didn't* work. | *Did* he work?
+--- tip
+fa: بعد از does و did فعل اصلی ساده می‌آید: Does she work? (نه works) و Did you go? (نه went).
+en: After does and did the main verb is in the base form: Does she work? (not works), Did you go? (not went).
+de: Nach does und did steht das Hauptverb in der Grundform: Does she work? (nicht works), Did you go? (nicht went).
+--- tip
+fa: جمله‌ی انگلیسی بدون فعل نمی‌شود؛ be را جا نینداز: She is happy (نه She happy).
+en: An English sentence needs a verb, so don't drop be: She is happy (not She happy).
+de: Ein englischer Satz braucht ein Verb – be nicht weglassen: She is happy (nicht She happy).
+--- tip
+fa: be و can و have got خودشان منفی و سؤالی می‌شوند و do نمی‌خواهند: Are you ready? نه Do you be ready?
+en: be, can and have got make negatives and questions on their own, without do: Are you ready? (not Do you be ready?)
+de: be, can und have got bilden Verneinung und Frage selbst, ohne do: Are you ready? (nicht Do you be ready?)
+--- tip
+fa: have برای کارها (have breakfast، have a shower) مثل فعل معمولی است و استمراری هم می‌شود: I'm having lunch. با have got این کار را نکن.
+en: have for actions (have breakfast, have a shower) is a normal verb and can be continuous: I'm having lunch. Don't use have got for actions.
+de: have für Handlungen (have breakfast, have a shower) ist ein normales Verb, auch in der Verlaufsform: I'm having lunch. Dafür nie have got.
+
+=== en-pronouns
+level: A1–A2
+title.fa: ضمیرها
+title.en: Pronouns
+title.de: Pronomen
+see: en-pronouns-possessive, en-reflexive, en-possessive-s, en-indefinite-pronouns
+--- table
+subject | object | possessive adj. | possessive pron. | reflexive
+I | me | my | mine | myself
+you | you | your | yours | yourself
+he | him | his | his | himself
+she | her | her | hers | herself
+it | it | its | — | itself
+we | us | our | ours | ourselves
+you (plural) | you | your | yours | yourselves
+they | them | their | theirs | themselves
+--- table
+caption.fa: هر ضمیر کجا می‌آید؟
+caption.en: Where each one goes
+caption.de: Wo steht welches Pronomen?
+kind | example
+subject (before the verb) | *She* lives here.
+object (after verb / preposition) | I know *her*. Come with *us*.
+possessive adj. (+ noun) | It's *her* car.
+possessive pron. (alone) | The car is *hers*.
+reflexive (same person) | She hurt *herself*.
+by + reflexive (= alone) | I did it *by myself*.
+each other (= one another) | They love *each other*.
+--- tip
+fa: فارسی برای مرد و زن فقط «او» دارد؛ در انگلیسی برای مرد he و برای زن she بگو و برای چیزها و حیوان‌ها it.
+en: Persian has one word (او) for he and she; in English use he for a man, she for a woman and it for things and animals.
+de: Persisch hat ein Wort (او) für er und sie; im Englischen he für Männer, she für Frauen, it für Dinge und Tiere.
+--- tip
+fa: its یعنی «مال آن» و it's یعنی it is. ضمیرهای ملکی آپاستروف ندارند: yours، hers، ours، theirs.
+en: its = belonging to it, it's = it is. Possessive pronouns have no apostrophe: yours, hers, ours, theirs.
+de: its = sein/ihr (von it), it's = it is. Possessivpronomen haben keinen Apostroph: yours, hers, ours, theirs.
+--- tip
+fa: قبل از my و your و … حرف تعریف نمی‌آید: my book (نه the my book). برای مالکیت اسم‌ها از ’s استفاده کن: Sara's bag.
+en: No article before my, your etc.: my book (not the my book). For people's names use 's: Sara's bag.
+de: Kein Artikel vor my, your usw.: my book (nicht the my book). Bei Namen 's: Sara's bag.
+
+=== en-articles-quantifiers
+level: A1–B1
+title.fa: حروف تعریف و کمیت‌نماها
+title.en: Articles and quantifiers
+title.de: Artikel und Mengenwörter
+see: en-articles, en-articles-places, en-countable, en-quantifiers, en-plural, en-both-either-neither
+--- table
+caption.fa: a / an / the / بدون حرف تعریف
+caption.en: a / an / the / no article
+caption.de: a / an / the / kein Artikel
+article | when | example
+*a* | one (singular), consonant sound | a book, a university
+*an* | one (singular), vowel sound | an apple, an hour
+*the* | known, specific | Close the door, please.
+*the* | only one exists | the sun, the internet
+*the* | mentioned before | I saw a dog. The dog was big.
+*—* | general: plural / uncountable | I like cats. Water is life.
+*—* | names, most countries, meals, languages | Iran, Tehran, lunch, English
+*the* | some names | the UK, the USA, the Nile, the Alps
+--- table
+caption.fa: کمیت‌نماها
+caption.en: Quantifiers
+caption.de: Mengenwörter
+word | with | example
+*some* | plural + uncountable, positive, offers | some apples, some water
+*any* | plural + uncountable, − and ? | Is there any milk?
+*much* | uncountable, − and ? | I haven't got much time.
+*many* | plural | How many people came?
+*a lot of* | both, mostly positive | a lot of books, a lot of money
+*a few* | plural = some, enough | I have a few friends here.
+*a little* | uncountable = some, enough | a little sugar, please
+*few* / *little* | = almost none | Few people came.
+*no* | both = not any | There's no bread.
+--- tip
+fa: اسم مفرد قابل شمارش تنها نمی‌آید؛ a یا the یا my لازم است: I have a car (نه I have car).
+en: A singular countable noun never stands alone; it needs a, the, my etc.: I have a car (not I have car).
+de: Ein zählbares Nomen im Singular steht nie allein; es braucht a, the, my usw.: I have a car (nicht I have car).
+--- tip
+fa: این اسم‌ها غیرقابل شمارش‌اند (بدون a و بدون s): information، advice، news، money، furniture، bread. برای شمردن: a piece of advice.
+en: These are uncountable (no a, no -s): information, advice, news, money, furniture, bread. To count: a piece of advice.
+de: Unzählbar (kein a, kein -s): information, advice, news, money, furniture, bread. Zum Zählen: a piece of advice.
+--- tip
+fa: در پیشنهاد و درخواست، در سؤال هم some می‌آید: Would you like some tea? Can I have some water?
+en: Use some, not any, in offers and requests: Would you like some tea? Can I have some water?
+de: In Angeboten und Bitten steht some, nicht any: Would you like some tea? Can I have some water?
+--- tip
+fa: بدون the: at home، go to bed، go to school/work، by bus. ولی برای ساز the لازم است: play the piano (ورزش بدون the: play football).
+en: No the: at home, go to bed, go to school/work, by bus. Instruments take the: play the piano (sports don't: play football).
+de: Ohne the: at home, go to bed, go to school/work, by bus. Instrumente mit the: play the piano (Sport ohne: play football).
+
+=== en-prepositions
+level: A1–A2
+title.fa: حروف اضافه‌ی زمان و مکان (in / on / at)
+title.en: Prepositions of time and place (in / on / at)
+title.de: Präpositionen der Zeit und des Ortes (in / on / at)
+see: en-prepositions-time-place, en-present-perfect, en-adjective-prepositions
+--- table
+caption.fa: زمان
+caption.en: Time
+caption.de: Zeit
+prep. | for | example
+*at* | clock times, night, the weekend, festivals | at 7 o'clock, at night, at the weekend, at Nowruz
+*on* | days, dates, a special day | on Monday, on 5 May, on my birthday
+*in* | months, seasons, years, parts of the day | in June, in winter, in 2025, in the morning
+*—* | next, last, this, every, today, tomorrow | next week, every day, this morning
+--- table
+caption.fa: کلمه‌های دیگر زمان
+caption.en: Other time words
+caption.de: Weitere Zeitwörter
+word | meaning | example
+*for* | how long (a period) | for two hours
+*since* | from a starting point | since 2020, since Monday
+*ago* | back from now | two days ago
+*until* | up to a time | I'll wait until six.
+*by* | not later than | Finish it by Friday.
+*during* | in the time of | during the film
+--- table
+caption.fa: مکان
+caption.en: Place
+caption.de: Ort
+prep. | for | example
+*at* | a point, a place for an activity | at the door, at the bus stop, at home, at work
+*on* | a surface, a line, a floor | on the table, on the wall, on the second floor
+*in* | inside, an area, a city, a country | in the box, in the room, in Tehran, in Iran
+--- table
+caption.fa: موقعیت و وسیله‌ی نقلیه
+caption.en: Position and transport
+caption.de: Lage und Verkehrsmittel
+preposition | example | فارسی
+*next to* | next to the bank | کنار
+*between* | between the two shops | بین
+*opposite* | opposite the park | روبه‌روی
+*in front of* | in front of the house | جلوی
+*behind* | behind the door | پشت
+*above* / *under* | above the bed / under the bed | بالای / زیر
+*on* the bus / train / plane | I'm on the bus. | در اتوبوس / قطار / هواپیما
+*in* a car / taxi | She's in a taxi. | در ماشین / تاکسی
+*by* + transport | by bus, by car (but on foot) | با اتوبوس، با ماشین (ولی پیاده)
+--- tip
+fa: «در» فارسی گاهی in، گاهی on و گاهی at است؛ با گروه‌های جدول یاد بگیر: in the morning ولی at night و on Monday morning.
+en: Persian در can be in, on or at, so learn them by group: in the morning, but at night and on Monday morning.
+de: Persisch در kann in, on oder at sein – lerne nach Gruppen: in the morning, aber at night und on Monday morning.
+--- tip
+fa: قبل از next، last، this و every حرف اضافه نمی‌آید: I'll see you next week (نه in next week).
+en: No preposition before next, last, this and every: I'll see you next week (not in next week).
+de: Keine Präposition vor next, last, this und every: I'll see you next week (nicht in next week).
+--- tip
+fa: arrive in برای شهر و کشور، arrive at برای ساختمان و جای کوچک؛ arrive to غلط است. go home بدون to.
+en: arrive in a city or country, arrive at a building or small place; never arrive to. Say go home, without to.
+de: arrive in bei Stadt und Land, arrive at bei Gebäuden und kleinen Orten; nie arrive to. go home ohne to.
+
+=== en-questions
+level: A1–B1
+title.fa: ساخت سؤال و question tag
+title.en: Questions and question tags
+title.de: Fragen und Question Tags
+see: en-questions-do, en-question-words, en-question-tags, en-indirect-questions
+--- table
+caption.fa: ترتیب کلمه‌ها در سؤال
+caption.en: Word order in questions
+caption.de: Wortstellung in Fragen
+question word | helper | subject | verb + rest
+Where | *do* | you | live?
+What | *did* | she | buy yesterday?
+Why | *are* | they | laughing?
+How long | *have* | you | lived here?
+— | *Can* | you | swim?
+— | *Is* | he | a doctor?
+--- table
+caption.fa: کلمه‌های پرسشی
+caption.en: Question words
+caption.de: Fragewörter
+word | asks about | example
+*what* | thing | What's your name?
+*who* | person | Who is she?
+*where* | place | Where are you from?
+*when* / *what time* | time | When does it start?
+*why* | reason | Why are you late?
+*how* | way, condition | How are you?
+*which* | choice | Which bus goes to the centre?
+*whose* | owner | Whose bag is this?
+*how much* / *how many* | amount (uncountable / plural) | How many brothers have you got?
+*how often* / *how long* | frequency / duration | How long does it take?
+--- table
+caption.fa: سؤال درباره‌ی فاعل (بدون do)
+caption.en: Subject questions (no do)
+caption.de: Subjektfragen (ohne do)
+object question | subject question
+Who *did* you call? | Who *called* you?
+What *did* he see? | What *happened*?
+--- table
+caption.fa: question tag (…، نه؟)
+caption.en: Question tags
+caption.de: Question Tags („…, oder?“)
+sentence | tag
+It's cold, | *isn't it?*
+You don't smoke, | *do you?*
+She lives here, | *doesn't she?*
+They went home, | *didn't they?*
+He can swim, | *can't he?*
+You've finished, | *haven't you?*
+I'm right, | *aren't I?*
+There's a problem, | *isn't there?*
+Let's go, | *shall we?*
+Nobody called, | *did they?*
+--- tip
+fa: سؤال غیرمستقیم ترتیب جمله‌ی خبری دارد و do نمی‌خواهد: Do you know where the station is? (نه where is the station).
+en: Indirect questions keep statement order and drop do: Do you know where the station is? (not where is the station).
+de: Indirekte Fragen haben Aussagesatz-Stellung, ohne do: Do you know where the station is? (nicht where is the station).
+--- tip
+fa: tag مثبت ↔ منفی است و همان فعل کمکی جمله را تکرار می‌کند (یا do/does/did)؛ فارسی همیشه «نه؟» می‌گوید.
+en: A positive sentence takes a negative tag and the other way round, repeating the helper verb (or do/does/did).
+de: Bejahter Satz → verneinter Tag und umgekehrt; der Tag wiederholt das Hilfsverb (oder do/does/did).
+--- tip
+fa: در tag همیشه ضمیر می‌آید، نه اسم: Ali is here, isn't he? جواب کوتاه با فعل کمکی است: Yes, I do. / No, I can't.
+en: The tag always uses a pronoun, not a noun: Ali is here, isn't he? Short answers use the helper: Yes, I do. / No, I can't.
+de: Im Tag steht immer ein Pronomen: Ali is here, isn't he? Kurzantworten mit Hilfsverb: Yes, I do. / No, I can't.
+
+=== en-tenses
+level: A1–B2
+title.fa: همه‌ی زمان‌های انگلیسی در یک نگاه
+title.en: All English tenses at a glance
+title.de: Alle englischen Zeiten auf einen Blick
+see: en-present-simple, en-present-continuous, en-simple-vs-continuous, en-past-simple, en-past-continuous, en-present-perfect, en-past-simple-vs-present-perfect, en-present-perfect-continuous, en-past-perfect, en-future, en-future-continuous-perfect
+--- table
+caption.fa: حال
+caption.en: Present
+caption.de: Gegenwart
+tense | form | use | example
+present simple | V / V+s (he, she, it) | habits, facts | She *works* in a bank.
+present continuous | am/is/are + V-ing | now, temporary, plans | I'm *reading* now.
+present perfect | have/has + V3 | past with a link to now, experience | I've *lost* my keys.
+present perfect continuous | have/has been + V-ing | activity up to now (how long) | I've *been waiting* for an hour.
+--- table
+caption.fa: گذشته
+caption.en: Past
+caption.de: Vergangenheit
+tense | form | use | example
+past simple | V2 (+ did in − and ?) | finished past action | I *saw* him yesterday.
+past continuous | was/were + V-ing | in progress at a past time | I *was cooking* when he called.
+past perfect | had + V3 | before another past action | The film *had started* when we arrived.
+past perfect continuous | had been + V-ing | how long, before a past time | She was tired; she *had been running*.
+--- table
+caption.fa: آینده
+caption.en: Future
+caption.de: Zukunft
+tense | form | use | example
+future simple | will + V | decision now, promise, prediction | I*'ll help* you.
+future continuous | will be + V-ing | in progress at a future time | This time tomorrow I*'ll be flying*.
+future perfect | will have + V3 | finished before a future time | By June I*'ll have finished*.
+future perfect continuous | will have been + V-ing | how long, up to a future time | In May I*'ll have been working* here for ten years.
+be going to | am/is/are going to + V | plan, clear sign | It's *going to* rain.
+present continuous | am/is/are + V-ing | fixed arrangement | I'm *meeting* Ali tomorrow.
+--- table
+caption.fa: منفی و سؤال
+caption.en: Negatives and questions
+caption.de: Verneinung und Frage
+tense | − | ?
+present simple | She *doesn't* work. | *Does* she work?
+past simple | She *didn't* work. | *Did* she work?
+continuous | She *isn't* working. | *Is* she working?
+perfect | She *hasn't* worked. | *Has* she worked?
+future | She *won't* work. | *Will* she work?
+--- table
+caption.fa: کلمه‌های نشانه
+caption.en: Signal words
+caption.de: Signalwörter
+tense | typical words
+present simple | always, usually, often, every day
+present continuous | now, at the moment, today, these days
+present perfect | ever, never, just, already, yet, for, since
+past simple | yesterday, ago, last week, in 2010
+past continuous | while, when, at 8 pm yesterday
+past perfect | before, after, by the time, already
+--- tip
+fa: V2 یعنی شکل گذشته (went) و V3 یعنی اسم مفعول (gone). فعل‌های حالتی مثل know، like، want و believe معمولاً استمراری نمی‌شوند: I know (نه I'm knowing).
+en: V2 = past form (went), V3 = past participle (gone). State verbs such as know, like, want and believe are not usually continuous: I know (not I'm knowing).
+de: V2 = Vergangenheitsform (went), V3 = Partizip (gone). Zustandsverben wie know, like, want, believe stehen meist nicht in der Verlaufsform: I know (nicht I'm knowing).
+--- tip
+fa: present perfect با زمانِ تمام‌شده نمی‌آید: I saw him yesterday (نه I have seen him yesterday).
+en: Never use the present perfect with a finished time: I saw him yesterday (not I have seen him yesterday).
+de: Kein present perfect mit abgeschlossener Zeitangabe: I saw him yesterday (nicht I have seen him yesterday).
+--- tip
+fa: «پنج سال است اینجا زندگی می‌کنم» در انگلیسی حال ساده نیست: I've lived / I've been living here for five years.
+en: For something that started in the past and still continues, English uses the present perfect, not the present: I've lived here for five years.
+de: Für etwas, das in der Vergangenheit begann und noch andauert, steht das present perfect: I've lived here for five years (nicht I live here since …).
+
+=== en-irregular-verbs
+level: A1–B1
+title.fa: فعل‌های بی‌قاعده‌ی پرکاربرد
+title.en: Common irregular verbs
+title.de: Häufige unregelmäßige Verben
+see: en-irregular-verbs, en-past-simple, en-present-perfect, en-passive
+--- table
+caption.fa: هر سه شکل یکی
+caption.en: All three forms the same
+caption.de: Alle drei Formen gleich
+base | past (V2) | participle (V3) | فارسی
+cost | cost | cost | قیمت داشتن
+cut | cut | cut | بریدن
+hit | hit | hit | زدن
+hurt | hurt | hurt | آسیب زدن، درد کردن
+let | let | let | اجازه دادن
+put | put | put | گذاشتن
+read | read | read | خواندن
+set | set | set | تنظیم کردن، گذاشتن
+shut | shut | shut | بستن
+--- table
+caption.fa: شکل دوم و سوم یکی
+caption.en: Past = participle
+caption.de: Vergangenheit = Partizip
+base | past (V2) | participle (V3) | فارسی
+bring | brought | brought | آوردن
+build | built | built | ساختن (بنا)
+buy | bought | bought | خریدن
+catch | caught | caught | گرفتن
+feel | felt | felt | احساس کردن
+find | found | found | پیدا کردن
+get | got | got | گرفتن، شدن، رسیدن
+have | had | had | داشتن
+hear | heard | heard | شنیدن
+hold | held | held | در دست گرفتن
+keep | kept | kept | نگه داشتن
+learn | learnt / learned | learnt / learned | یاد گرفتن
+leave | left | left | ترک کردن، رفتن
+lend | lent | lent | قرض دادن
+lose | lost | lost | گم کردن، باختن
+make | made | made | درست کردن
+mean | meant | meant | معنی دادن
+meet | met | met | ملاقات کردن
+pay | paid | paid | پرداختن
+say | said | said | گفتن
+sell | sold | sold | فروختن
+send | sent | sent | فرستادن
+sit | sat | sat | نشستن
+sleep | slept | slept | خوابیدن
+spend | spent | spent | خرج کردن، گذراندن
+stand | stood | stood | ایستادن
+teach | taught | taught | درس دادن
+tell | told | told | گفتن (به کسی)
+think | thought | thought | فکر کردن
+understand | understood | understood | فهمیدن
+win | won | won | بردن، برنده شدن
+--- table
+caption.fa: شکل سوم مثل شکل اول
+caption.en: Participle = base
+caption.de: Partizip = Grundform
+base | past (V2) | participle (V3) | فارسی
+become | became | become | شدن
+come | came | come | آمدن
+run | ran | run | دویدن
+--- table
+caption.fa: هر سه متفاوت
+caption.en: All three different
+caption.de: Alle drei verschieden
+base | past (V2) | participle (V3) | فارسی
+be | was / were | been | بودن
+begin | began | begun | شروع کردن
+break | broke | broken | شکستن
+choose | chose | chosen | انتخاب کردن
+do | did | done | انجام دادن
+draw | drew | drawn | کشیدن (نقاشی)
+drink | drank | drunk | نوشیدن
+drive | drove | driven | رانندگی کردن
+eat | ate | eaten | خوردن
+fall | fell | fallen | افتادن
+fly | flew | flown | پرواز کردن
+forget | forgot | forgotten | فراموش کردن
+give | gave | given | دادن
+go | went | gone | رفتن
+grow | grew | grown | رشد کردن، کاشتن
+know | knew | known | دانستن، شناختن
+ride | rode | ridden | سوار شدن (دوچرخه، اسب)
+ring | rang | rung | زنگ زدن
+see | saw | seen | دیدن
+show | showed | shown | نشان دادن
+sing | sang | sung | آواز خواندن
+speak | spoke | spoken | صحبت کردن
+steal | stole | stolen | دزدیدن
+swim | swam | swum | شنا کردن
+take | took | taken | برداشتن، بردن
+throw | threw | thrown | پرت کردن
+wake | woke | woken | بیدار شدن
+wear | wore | worn | پوشیدن
+write | wrote | written | نوشتن
+--- tip
+fa: شکل دوم فقط در جمله‌ی مثبتِ گذشته‌ی ساده می‌آید؛ شکل سوم همیشه بعد از have یا be: I went / I have gone (نه I have went).
+en: V2 is only for the positive past simple; V3 always follows have or be: I went / I have gone (not I have went).
+de: V2 nur im bejahten past simple; V3 immer nach have oder be: I went / I have gone (nicht I have went).
+--- tip
+fa: read در هر سه شکل یکی نوشته می‌شود، ولی گذشته و شکل سوم «رِد» تلفظ می‌شوند.
+en: read is spelt the same in all three forms, but the past and participle sound like "red".
+de: read wird immer gleich geschrieben, aber V2 und V3 klingen wie „red“.
+--- tip
+fa: در انگلیسی بریتانیایی learnt و got رایج‌اند؛ در آمریکایی learned و gotten.
+en: British English often uses learnt and got; American English prefers learned and gotten.
+de: Britisch oft learnt und got, amerikanisch eher learned und gotten.
+
+=== en-comparatives
+level: A2–B1
+title.fa: صفت تفضیلی و عالی
+title.en: Comparatives and superlatives
+title.de: Komparativ und Superlativ
+see: en-comparatives, en-adverbs
+--- table
+caption.fa: قاعده‌ها
+caption.en: Rules
+caption.de: Regeln
+adjective | comparative | superlative
+one syllable: tall | tall*er* | the tall*est*
+ends in -e: nice | nic*er* | the nic*est*
+short vowel + consonant: big | bi*gger* | the bi*ggest*
+consonant + y: happy | happ*ier* | the happ*iest*
+two or more syllables: expensive | *more* expensive | the *most* expensive
+--- table
+caption.fa: بی‌قاعده
+caption.en: Irregular
+caption.de: Unregelmäßig
+adjective | comparative | superlative
+good / well | *better* | the *best*
+bad / badly | *worse* | the *worst*
+far | *further* / *farther* | the *furthest* / *farthest*
+much / many | *more* | the *most*
+little | *less* | the *least*
+--- table
+caption.fa: ساختارهای مقایسه
+caption.en: Comparison patterns
+caption.de: Vergleichsmuster
+pattern | example
+-er / more … *than* | Ali is taller than me.
+*as* … *as* (the same) | She's as tall as her mother.
+*not as* … *as* | This one isn't as good as that one.
+*less* … *than* | It's less expensive than I thought.
+*much* / *a bit* + comparative | much bigger, a bit cheaper
+*the* -est *in* + place / group | the best student in the class
+*the* -est *of* + number | the oldest of the three
+*the* … , *the* … | The more you read, the better you write.
+comparative *and* comparative | It's getting colder and colder.
+--- tip
+fa: more و -er را با هم نیاور: better (نه more better)، bigger (نه more bigger).
+en: Never use more and -er together: better (not more better), bigger (not more bigger).
+de: Nie more und -er zusammen: better (nicht more better), bigger (nicht more bigger).
+--- tip
+fa: بعد از than در محاوره ضمیر مفعولی می‌آید: taller than me؛ رسمی‌تر: taller than I am.
+en: After than, everyday English uses an object pronoun: taller than me; more formal: taller than I am.
+de: Nach than steht umgangssprachlich das Objektpronomen: taller than me; formeller: taller than I am.
+--- tip
+fa: قیدهای -ly با more ساخته می‌شوند: more carefully؛ ولی fast → faster و hard → harder.
+en: Adverbs ending in -ly use more: more carefully; but fast → faster, hard → harder.
+de: Adverbien auf -ly mit more: more carefully; aber fast → faster, hard → harder.
+
+=== en-modals
+level: A2–B2
+title.fa: فعل‌های وجهی (can، must، should …)
+title.en: Modal verbs (can, must, should …)
+title.de: Modalverben (can, must, should …)
+see: en-can, en-modals-obligation, en-modals-advice, en-modals-possibility, en-modals-deduction, en-modals-past
+--- table
+caption.fa: توانایی، اجازه، درخواست
+caption.en: Ability, permission, requests
+caption.de: Fähigkeit, Erlaubnis, Bitten
+modal | meaning | example | past
+*can* | ability, permission | I can swim. Can I sit here? | could
+*could* | past ability, polite request | Could you help me? | could have + V3
+*be able to* | ability in any tense | I'll be able to come. | was able to
+*may* | formal permission | May I come in? | —
+*would* | polite request, offer | Would you like some tea? | —
+*shall* (I / we) | offer, suggestion | Shall I open the window? | —
+--- table
+caption.fa: اجبار و توصیه
+caption.en: Obligation and advice
+caption.de: Pflicht und Rat
+modal | meaning | example | past
+*must* | strong need (my opinion) | I must call my mum. | had to
+*have to* | need (rule, from outside) | I have to wear a uniform. | had to
+*mustn't* | not allowed | You mustn't park here. | wasn't allowed to
+*don't have to* | not necessary | You don't have to pay. | didn't have to
+*needn't* | not necessary | You needn't hurry. | needn't have + V3
+*should* / *ought to* | advice | You should see a doctor. | should have + V3
+*had better* | strong advice, warning | You'd better hurry. | —
+--- table
+caption.fa: حدس و اطمینان
+caption.en: Certainty and possibility
+caption.de: Sicherheit und Möglichkeit
+how sure? | now | past
+almost sure: yes | She *must* be at home. | She *must have* left.
+maybe | He *may* / *might* / *could* be ill. | He *might have* missed the bus.
+almost sure: no | That *can't* be true. | She *can't have* seen us.
+--- tip
+fa: بعد از modal فعل ساده بدون to می‌آید و s سوم‌شخص هم ندارد: She can swim (نه cans، نه can to swim). استثنا: have to، ought to، be able to.
+en: A modal takes the base verb without to, and no -s: She can swim (not cans, not can to swim). Exceptions: have to, ought to, be able to.
+de: Nach einem Modalverb: Grundform ohne to, kein -s: She can swim (nicht cans, nicht can to swim). Ausnahmen: have to, ought to, be able to.
+--- tip
+fa: «نباید» دو معنا دارد: mustn't یعنی ممنوع، ولی don't have to یعنی لازم نیست. You don't have to come = لازم نیست بیایی.
+en: mustn't = it is not allowed; don't have to = it is not necessary. You don't have to come = you can stay at home if you like.
+de: mustn't = nicht erlaubt (nicht dürfen); don't have to = nicht nötig (nicht müssen). Achtung: mustn't ≠ „muss nicht“.
+--- tip
+fa: برای «حتماً نیست» از can't استفاده کن نه mustn't: That can't be true.
+en: The opposite of must (sure) is can't, not mustn't: That can't be true.
+de: Das Gegenteil von must (sicher) ist can't, nicht mustn't: That can't be true.
+
+=== en-gerund-infinitive
+level: A2–B2
+title.fa: ‎-ing یا to + فعل
+title.en: Gerund or infinitive (-ing or to)
+title.de: Gerundium oder Infinitiv (-ing oder to)
+see: en-gerund-infinitive-basic, en-gerund-infinitive, en-gerund-after-prepositions
+--- table
+caption.fa: فعل‌هایی که ‎-ing می‌گیرند
+caption.en: Verbs + -ing
+caption.de: Verben + -ing
+verb | example
+*enjoy* | I enjoy reading.
+*finish* | She finished cooking.
+*mind* | Do you mind waiting?
+*avoid* | Avoid eating late.
+*suggest* | He suggested going out.
+*keep* | Keep trying!
+*practise* | I practise speaking every day.
+*miss* | I miss seeing my friends.
+*imagine* | Imagine living by the sea.
+*consider* | We're considering moving.
+*give up* | He gave up smoking.
+*can't stand* | I can't stand waiting.
+*look forward to* | I look forward to seeing you.
+--- table
+caption.fa: فعل‌هایی که to + فعل می‌گیرند
+caption.en: Verbs + to + base verb
+caption.de: Verben + to + Grundform
+verb | example
+*want* | I want to leave.
+*would like* | I'd like to go.
+*decide* | We decided to stay.
+*hope* | I hope to see you soon.
+*plan* | They plan to marry.
+*agree* | She agreed to help.
+*refuse* | He refused to pay.
+*promise* | I promise to call.
+*learn* | I'm learning to drive.
+*offer* | He offered to carry it.
+*manage* | I managed to finish.
+*afford* | We can't afford to buy it.
+*need* | You need to rest.
+*seem* | He seems to be tired.
+--- table
+caption.fa: هر دو، با معنای متفاوت
+caption.en: Both, with a different meaning
+caption.de: Beides, mit anderer Bedeutung
+verb | + -ing | + to
+*stop* | stopped smoking (quit) | stopped to smoke (paused in order to)
+*remember* | remember meeting him (a memory) | remember to lock the door (a task)
+*forget* | never forget seeing it (a memory) | Don't forget to call. (a task)
+*try* | try restarting it (test a way) | try to open it (make an effort)
+*regret* | regret saying it (sorry for the past) | regret to tell you (formal bad news)
+--- table
+caption.fa: قاعده‌های دیگر
+caption.en: Other rules
+caption.de: Weitere Regeln
+where | form | example
+after a preposition | -ing | interested in learning, before leaving
+as the subject | -ing | Swimming is good for you.
+for a purpose (why) | to | I came to help.
+after an adjective | to | It's easy to learn.
+verb + person + to | to | She asked me to wait.
+after make / let | base verb | She made me laugh. Let me go.
+like, love, hate, start, begin | -ing or to | It started raining / to rain.
+--- tip
+fa: «برای یاد گرفتن» یعنی to learn، نه for learn و نه for to learn: I came here to learn English.
+en: For a purpose use to, not for: I came here to learn English (not for learn / for to learn).
+de: Für einen Zweck steht to, nicht for: I came here to learn English (nicht for learn / for to learn).
+--- tip
+fa: در look forward to، to حرف اضافه است، پس ‎-ing می‌آید: I look forward to hearing from you.
+en: In look forward to, to is a preposition, so -ing follows: I look forward to hearing from you.
+de: In look forward to ist to eine Präposition, darum folgt -ing: I look forward to hearing from you.
+--- tip
+fa: بعد از want و would like شخص + to می‌آید، نه that: I want you to come (نه I want that you come).
+en: want and would like take person + to, not that: I want you to come (not I want that you come).
+de: Nach want und would like: Person + to, kein that: I want you to come (nicht I want that you come).
+
+=== en-conditionals
+level: A2–B2
+title.fa: جمله‌های شرطی
+title.en: Conditionals
+title.de: Bedingungssätze
+see: en-conditionals-0-1, en-future-time-clauses, en-conditional-2, en-conditional-3-mixed, en-wish
+--- table
+caption.fa: ساختار
+caption.en: Form
+caption.de: Form
+type | if-part | main part
+zero | if + present simple | present simple
+first | if + present simple | will + V
+second | if + past simple | would + V
+third | if + past perfect | would have + V3
+mixed (past → now) | if + past perfect | would + V
+mixed (always → past) | if + past simple | would have + V3
+--- table
+caption.fa: کاربرد و مثال
+caption.en: Use and example
+caption.de: Gebrauch und Beispiel
+type | use | example
+zero | always true | If you *heat* ice, it *melts*.
+first | real future possibility | If it *rains*, I*'ll stay* at home.
+second | unreal now / unlikely future | If I *had* time, I *would help* you.
+third | unreal past (didn't happen) | If I *had studied*, I *would have passed*.
+mixed (past → now) | past cause, present result | If I *had taken* the job, I*'d be* rich now.
+mixed (always → past) | general fact, past result | If I *spoke* French, I *would have understood* him.
+--- table
+caption.fa: کلمه‌ها و شکل‌های دیگر
+caption.en: Other words and forms
+caption.de: Andere Wörter und Formen
+form | example
+*unless* = if not | Unless you hurry, you'll be late.
+*when* (sure to happen) | When I get home, I'll call you.
+*as long as* / *provided that* | You can go as long as you're back by ten.
+*If I were you* (advice) | If I were you, I'd take it.
+*could* / *might* for would | If you asked him, he might help.
+inversion (formal) | Had I known, I would have come.
+*I wish* / *If only* + past | I wish I had more time.
+--- tip
+fa: در بخش if از will و would استفاده نکن: If he comes, I'll tell him (نه If he will come).
+en: No will or would in the if-part: If he comes, I'll tell him (not If he will come).
+de: Kein will oder would im if-Teil: If he comes, I'll tell him (nicht If he will come).
+--- tip
+fa: «اگه می‌دونستم» در فارسی هم برای حال است هم گذشته؛ در انگلیسی برای گذشته If I had known و برای حال If I knew.
+en: Persian uses one form (اگه می‌دونستم) for now and the past; English separates them: If I knew (now) / If I had known (past).
+de: Persisch hat eine Form (اگه می‌دونستم) für jetzt und früher; Englisch trennt: If I knew (jetzt) / If I had known (früher).
+--- tip
+fa: اگر if اول بیاید، بعد از آن ویرگول می‌گذاریم؛ اگر وسط بیاید، ویرگول لازم نیست: I'll call you if I can.
+en: Use a comma when the if-part comes first; no comma when it comes second: I'll call you if I can.
+de: Komma, wenn der if-Teil vorne steht; kein Komma, wenn er hinten steht: I'll call you if I can.
+
+=== en-passive
+level: B1–B2
+title.fa: مجهول در همه‌ی زمان‌ها
+title.en: The passive in every tense
+title.de: Das Passiv in allen Zeiten
+see: en-passive, en-passive-advanced, en-causative, en-passive-reporting
+--- table
+caption.fa: ساختار: be + V3
+caption.en: Form: be + V3
+caption.de: Form: be + V3
+tense | passive form | example
+present simple | am/is/are + V3 | English *is spoken* here.
+present continuous | am/is/are being + V3 | The road *is being repaired*.
+past simple | was/were + V3 | The house *was built* in 1990.
+past continuous | was/were being + V3 | The car *was being washed*.
+present perfect | has/have been + V3 | My bike *has been stolen*.
+past perfect | had been + V3 | The tickets *had been sold*.
+future (will) | will be + V3 | The results *will be announced* tomorrow.
+be going to | am/is/are going to be + V3 | It's *going to be opened* next year.
+modal | modal + be + V3 | It *must be done* today.
+modal + past | modal + have been + V3 | It *should have been checked*.
+infinitive / -ing | to be + V3 / being + V3 | I hate *being interrupted*.
+--- table
+caption.fa: از معلوم به مجهول
+caption.en: Active → passive
+caption.de: Aktiv → Passiv
+active | passive
+They *clean* the room every day. | The room *is cleaned* every day.
+Someone *has stolen* my phone. | My phone *has been stolen*.
+Hedayat *wrote* this book. | This book *was written* by Hedayat.
+They *gave* me a prize. | I *was given* a prize.
+--- table
+caption.fa: ساختارهای مرتبط
+caption.en: Related patterns
+caption.de: Verwandte Muster
+pattern | example
+get + V3 (informal) | He *got hurt* in the match.
+have something + V3 (someone else does it) | I *had my hair cut* yesterday.
+It is said that … | It *is said* that he is rich.
+sb is said to … | He *is said to* be rich.
+--- tip
+fa: فقط be زمان را نشان می‌دهد و V3 همیشه ثابت است. فعل‌های بدون مفعول (happen، arrive، die) مجهول ندارند: It happened (نه It was happened).
+en: Only be shows the tense; V3 never changes. Verbs without an object (happen, arrive, die) have no passive: It happened (not It was happened).
+de: Nur be zeigt die Zeit, V3 bleibt gleich. Verben ohne Objekt (happen, arrive, die) haben kein Passiv: It happened (nicht It was happened).
+--- tip
+fa: «ساخته شد» یعنی was built، نه became built. by + کننده را فقط وقتی بیاور که مهم است.
+en: Use be, not become, for the passive: was built (not became built). Add by + doer only when it matters.
+de: Passiv mit be, nicht become: was built (nicht became built). by + Handelnder nur, wenn wichtig.
+
+=== en-relative-clauses
+level: B1–B2
+title.fa: جمله‌های موصولی (who، which، that …)
+title.en: Relative clauses (who, which, that …)
+title.de: Relativsätze (who, which, that …)
+see: en-relative-clauses, en-relative-non-defining
+--- table
+caption.fa: ضمیرهای موصولی
+caption.en: Relative words
+caption.de: Relativwörter
+word | for | example
+*who* | people | The woman *who* lives next door is a nurse.
+*which* | things, animals | The bus *which* goes to the centre is late.
+*that* | people and things (no commas) | The film *that* we saw was great.
+*whose* | owner (= his / her / their) | That's the man *whose* car was stolen.
+*where* | places | This is the café *where* we met.
+*when* | times | I remember the day *when* we met.
+*why* | reasons (after the reason) | That's the reason *why* I left.
+*whom* | people as object (formal) | the man to *whom* I spoke
+--- table
+caption.fa: تعریفی و غیرتعریفی
+caption.en: Defining and non-defining
+caption.de: Notwendig und nicht notwendig
+feature | defining | non-defining
+job | says which one | adds extra information
+commas | no | yes
+that allowed? | yes | no
+leave out the object pronoun? | yes | no
+example | The students *who* passed got a prize. | My sister, *who* lives in Leeds, is a doctor.
+--- table
+caption.fa: حذف ضمیر و جای حرف اضافه
+caption.en: Leaving out the pronoun, prepositions
+caption.de: Pronomen weglassen, Präpositionen
+case | example
+object: can leave it out | the man (who) I met
+subject: must stay | the man who called me
+preposition at the end (normal) | the house (that) I live in
+preposition first (formal) | the house in which I live
+which = the whole sentence | He passed, which surprised everyone.
+--- tip
+fa: ضمیر را بعد از who/which/that تکرار نکن (در فارسی «کتابی که خواندمش» داریم): the book that I read (نه the book that I read it).
+en: Don't repeat the object after who/which/that: the book that I read (not the book that I read it).
+de: Das Objekt nach who/which/that nicht wiederholen: the book that I read (nicht the book that I read it).
+--- tip
+fa: ویرگول معنا را عوض می‌کند: My brother, who lives in London, … یعنی فقط یک برادر دارم.
+en: Commas change the meaning: My brother, who lives in London, … means I have only one brother.
+de: Kommas ändern die Bedeutung: My brother, who lives in London, … heißt: Ich habe nur einen Bruder.
+--- tip
+fa: what یعنی «چیزی که» و بعد از اسم نمی‌آید: What I need is sleep. ولی the thing that I need (نه the thing what).
+en: what = the thing that, and never follows a noun: What I need is sleep, but the thing that I need (not the thing what).
+de: what = das, was; nie nach einem Nomen: What I need is sleep, aber the thing that I need (nicht the thing what).
+
+=== en-reported-speech
+level: B1–B2
+title.fa: نقل قول غیرمستقیم
+title.en: Reported speech
+title.de: Indirekte Rede
+see: en-reported-speech, en-reported-questions-commands, en-say-tell, en-indirect-questions
+--- table
+caption.fa: یک زمان به عقب
+caption.en: Tenses move one step back
+caption.de: Die Zeit geht einen Schritt zurück
+direct | reported
+present simple: "I *am* tired." | He said he *was* tired.
+present continuous: "I*'m working*." | She said she *was working*.
+present perfect: "I*'ve finished*." | He said he *had finished*.
+past simple: "I *saw* it." | She said she *had seen* it.
+will: "I*'ll* call." | He said he *would* call.
+can: "I *can* swim." | She said she *could* swim.
+may: "It *may* rain." | He said it *might* rain.
+must: "I *must* go." | She said she *had to* go.
+past perfect, would, could, should, might | no change
+--- table
+caption.fa: زمان و مکان
+caption.en: Time and place words
+caption.de: Zeit- und Ortsangaben
+direct | reported
+now | then
+today / tonight | that day / that night
+yesterday | the day before / the previous day
+tomorrow | the next day / the following day
+last week | the week before / the previous week
+next week | the week after / the following week
+ago | before
+here | there
+this / these | that / those
+--- table
+caption.fa: سؤال و دستور
+caption.en: Questions and commands
+caption.de: Fragen und Aufforderungen
+direct | reported
+"Where do you live?" | She asked me where I *lived*.
+"Are you hungry?" | He asked *if* / *whether* I was hungry.
+"What did you buy?" | She asked what I *had bought*.
+"Sit down." | He told me *to sit* down.
+"Don't be late." | She told us *not to be* late.
+"Please help me." | She asked me *to help* her.
+--- table
+caption.fa: فعل‌های گزارشی
+caption.en: Reporting verbs
+caption.de: Redeeinleitende Verben
+verb | pattern | example
+*say* | (to sb) that … | He said (that) he was busy.
+*tell* | sb that … | He told me (that) he was busy.
+*advise* / *warn* | sb (not) to | She warned us not to touch it.
+*promise* / *offer* / *refuse* | to + V | He promised to call.
+*suggest* | -ing / that … | He suggested going home.
+*apologise* | for -ing | I apologised for being late.
+*deny* / *admit* | -ing | She denied taking the money.
+--- tip
+fa: فارسی زمان را عوض نمی‌کند («گفت خسته است»)، ولی انگلیسی معمولاً یک قدم عقب می‌برد: He said he was tired.
+en: Persian keeps the original tense (گفت خسته است), but English usually moves it back: He said he was tired.
+de: Persisch behält die Zeit (گفت خسته است), Englisch verschiebt sie meist zurück: He said he was tired.
+--- tip
+fa: اگر فعل گزارشی حال باشد (says) یا حرف هنوز درست باشد، لازم نیست زمان عوض شود: She says she's tired.
+en: No backshift is needed after a present reporting verb or when it is still true: She says she's tired.
+de: Keine Rückverschiebung nach says oder wenn es noch stimmt: She says she's tired.
+--- tip
+fa: سؤال گزارشی ترتیب جمله‌ی خبری دارد، do و علامت سؤال ندارد: She asked where I lived (نه where did I live?).
+en: Reported questions have statement order, no do and no question mark: She asked where I lived (not where did I live?).
+de: Indirekte Fragen: Aussagesatz-Stellung, kein do, kein Fragezeichen: She asked where I lived (nicht where did I live?).

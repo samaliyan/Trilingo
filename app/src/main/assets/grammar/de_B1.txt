@@ -229,7 +229,7 @@ title.en: Relative clauses: der Mann, der … / das Buch, das …
 title.de: Relativsätze
 keys: Relativsatz, relative clause, جمله موصولی, که, der die das, dem, den, dessen, deren, who, which, wo, was, Relativpronomen, wo, worüber, whose, ضمیر موصولی, جمله موصولی در آلمانی چطور ساخته می‌شود, «که» در آلمانی چه می‌شود, der یا den در جمله موصولی, فرق dessen و deren
 words: dessen, deren, denen, welcher
-see: de-weil-dass, de-dative, de-genitive
+see: de-weil-dass, de-dative, de-genitive, de-relative-wer-was
 --- fa
 جمله‌ی موصولی یک اسم را توصیف می‌کند (مثل «که» در فارسی): Der Mann, der dort steht, ist mein Lehrer.
 
@@ -339,7 +339,7 @@ title.en: Infinitive with zu
 title.de: Infinitiv mit zu
 keys: zu Infinitiv, infinitive, مصدر, zu, anzufangen, Lust haben, versuchen, vergessen, es ist wichtig, ohne zu, statt zu, anstatt zu, brauchen zu, haben zu, کردن, کی zu قبل از مصدر بگذارم, مصدر با zu یا بدون zu, anzufangen یعنی چه, zu در فعل جداشدنی کجا می‌آید
 words: ohne, anstatt
-see: de-um-zu-damit, de-separable-verbs, de-modal-verbs
+see: de-um-zu-damit, de-separable-verbs, de-modal-verbs, de-infinitive-perfect
 --- fa
 بعد از بسیاری از فعل‌ها، اسم‌ها و عبارت‌ها، فعل دوم به صورت zu + مصدر در آخر جمله می‌آید: Ich versuche, pünktlich zu sein.
 
@@ -422,6 +422,15 @@ Hinweis: nicht/nur brauchen + zu (Du brauchst nicht zu kommen) und haben + zu im
 • zu steht direkt vor dem Infinitiv am Satzende: Es ist wichtig, Deutsch zu lernen.
 • Bei trennbaren Verben steht zu in der Mitte: anfangen → anzufangen
 • Nach Modalverben steht kein zu: Ich kann schwimmen.
+--- table
+Verb | mit zu
+lernen | zu lernen
+helfen | zu helfen
+anrufen | anzurufen
+abschließen | abzuschließen
+verstehen | zu verstehen
+ohne … zu | ohne ein Wort zu sagen
+(an)statt … zu | statt zu lernen
 --- examples
 Ich habe keine Lust, heute *zu kochen*. | امروز حوصله‌ی آشپزی ندارم. | I don't feel like cooking today.
 Es ist wichtig, jeden Tag *zu üben*. | مهم است که هر روز تمرین کنیم. | It's important to practise every day.
@@ -510,6 +519,12 @@ Hinweis: Kurz geht es auch mit für + Nomen oder zum + Infinitiv: Ich brauche ei
 • um … zu drückt einen Zweck aus, wenn beide Teile dasselbe Subjekt haben: Ich lerne Deutsch, um in Berlin zu arbeiten.
 • damit bei verschiedenen Subjekten: Ich erkläre es, damit du es verstehst.
 • Im damit-Satz steht das konjugierte Verb am Ende, bei um … zu der Infinitiv mit zu.
+--- table
+Form | Subjekt | Verb | Beispiel
+um … zu | gleiches Subjekt | zu + Infinitiv am Ende | *um* ein Auto *zu kaufen*
+damit | anderes (auch gleiches) Subjekt | konjugiertes Verb am Ende | *damit* du es *verstehst*
+zum + Nomen | – | kein Verb | eine Brille *zum Lesen*
+für + Nomen | – | kein Verb | Geld *für den Urlaub*
 --- examples
 Ich spare Geld, *um* ein Auto *zu kaufen*. | پول جمع می‌کنم تا ماشین بخرم. | I'm saving money to buy a car.
 Er steht früh auf, *um* den Bus nicht *zu verpassen*. | زود بیدار می‌شود تا اتوبوس را از دست ندهد. | He gets up early so as not to miss the bus.
@@ -825,6 +840,15 @@ Hinweis: meinetwegen, deinetwegen, seinetwegen; umgangssprachlich heißt meinetw
 • wegen nennt einen Grund, trotz einen Gegengrund: trotz des Wetters
 • wegen und trotz stehen vor einem Nomen, weil und obwohl leiten einen Nebensatz ein: Obwohl es regnet, …
 • Mündlich steht wegen manchmal mit Dativ: wegen dem Regen
+--- table
+Präposition | Bedeutung | Beispiel
+wegen | because of · به خاطرِ | wegen des Regens
+trotz | despite · با وجودِ | trotz des Regens
+während | during · در طولِ | während des Essens
+(an)statt | instead of · به جای | statt eines Autos
+innerhalb | within · ظرفِ، داخلِ | innerhalb einer Woche
+außerhalb | outside · بیرونِ | außerhalb der Stadt
+aufgrund | due to · به دلیلِ | aufgrund des Wetters
 --- examples
 *Wegen des Streiks* fahren heute keine Züge. | به خاطر اعتصاب امروز قطاری حرکت نمی‌کند. | Because of the strike no trains are running today.
 *Trotz des schlechten Wetters* sind wir gewandert. | با وجود هوای بد، پیاده‌روی کردیم. | Despite the bad weather we went hiking.
@@ -845,7 +869,7 @@ title.en: Unreal conditions and wishes (Konjunktiv II): wenn ich … wäre
 title.de: Konjunktiv II: irreale Bedingungen und Wünsche
 keys: Konjunktiv II, conditional, شرطی, آرزو, wish, if I were, würde, wäre, hätte, wenn, irreal, Ratschlag, wenn ich Zeit hätte, an deiner Stelle, ich wünschte, اگر … بودم, کاش, «اگر … بودم» در آلمانی, «کاش» در آلمانی چه می‌شود, کی از würde استفاده کنم, درخواست مؤدبانه در آلمانی, جمله شرطی غیرواقعی
 words: wäre, hätte, würde, könnte, müsste, sollte, dürfte
-see: de-konjunktiv-polite, de-konjunktiv2-past, de-weil-dass, de-konjunktiv2-forms
+see: de-konjunktiv-polite, de-konjunktiv2-past, de-weil-dass, de-konjunktiv2-forms, de-conditional-clauses
 --- fa
 Konjunktiv II برای چیزهای غیرواقعی یا خیالی به کار می‌رود (مثل «اگر … بودم» در فارسی).
 
@@ -1036,6 +1060,13 @@ Hinweis: ob … oder nicht: Ich weiß nicht, ob er kommt oder nicht.
 • Ja/Nein-Fragen werden mit ob indirekt: Ich weiß nicht, ob er kommt.
 • W-Fragen behalten das Fragewort: Können Sie mir sagen, wo der Bahnhof ist?
 • Das konjugierte Verb steht am Ende; diese Form ist höflicher.
+--- table
+direkte Frage | indirekte Frage
+Wo ist der Bahnhof? | Wissen Sie, *wo* der Bahnhof *ist*?
+Kommt er morgen? | Ich weiß nicht, *ob* er morgen *kommt*.
+Wann fängt der Kurs an? | Weißt du, *wann* der Kurs *anfängt*?
+Wie viel kostet das? | Können Sie mir sagen, *wie viel* das *kostet*?
+Hat sie Zeit? | Ich frage mich, *ob* sie Zeit *hat*.
 --- examples
 Wissen Sie, *wann* der Zug *abfährt*? | می‌دانید قطار کی حرکت می‌کند؟ | Do you know when the train leaves?
 Ich weiß nicht, *ob* ich morgen Zeit *habe*. | نمی‌دانم فردا وقت دارم یا نه. | I don't know if I'll have time tomorrow.
@@ -1290,7 +1321,7 @@ see: de-conjunctions, de-comparison
 • weder … noch = نه … نه: Ich trinke weder Kaffee noch Tee.
 • entweder … oder = یا … یا: Entweder kommst du mit oder du bleibst hier.
 • zwar … aber = درست است که … ولی: Das Auto ist zwar alt, aber es fährt gut.
-• je … desto/umso = هرچه … بیشتر: Je mehr ich lerne, desto besser spreche ich. (بعد از je فعل آخر می‌آید، بعد از desto فعل بلافاصله)
+• je … desto/umso = هرچه … ، … ‌تر: Je mehr ich lerne, desto besser spreche ich. (بعد از je فعل آخر می‌آید، بعد از desto فعل بلافاصله)
 
 • einerseits … andererseits = از یک طرف … از طرف دیگر: Einerseits ist die Stadt schön, andererseits ist sie sehr teuer.
 
@@ -1357,6 +1388,15 @@ Hinweis: je … umso = je … desto. Vor sondern steht ein Komma.
 • entweder … oder = Alternative, nicht nur … sondern auch = Steigerung
 • zwar … aber und einerseits … andererseits wägen zwei Seiten ab: Die Wohnung ist zwar klein, aber gemütlich.
 • je + Komparativ (Verb am Ende), desto + Komparativ (Verb direkt danach): Je mehr ich lerne, desto besser spreche ich.
+--- table
+Konnektor | Bedeutung | Beispiel
+sowohl … als auch | both … and · هم … هم | *sowohl* Tee *als auch* Kaffee
+weder … noch | neither … nor · نه … نه | *weder* Zeit *noch* Geld
+entweder … oder | either … or · یا … یا | *entweder* heute *oder* morgen
+nicht nur … sondern auch | not only … but also · نه تنها … بلکه | *nicht nur* klug, *sondern auch* nett
+zwar … aber | admittedly … but · درست است که … ولی | *zwar* klein, *aber* gemütlich
+einerseits … andererseits | on the one hand … on the other · از یک طرف … از طرف دیگر | *Einerseits* …, *andererseits* …
+je … desto | the more … the more · هرچه … ، … ‌تر | *je* mehr, *desto* besser
 --- examples
 Ich spreche *sowohl* Persisch *als auch* Deutsch. | هم فارسی صحبت می‌کنم هم آلمانی. | I speak both Persian and German.
 Er hat *weder* Zeit *noch* Geld. | نه وقت دارد نه پول. | He has neither time nor money.
@@ -1400,7 +1440,7 @@ Herr در مفرد ‎-n‎ و در جمع ‎-en‎ می‌گیرد: Ich habe m
 
 اشتباه رایج: ‎-n‎ در Nominativ مفرد: Der Kollegen ist nett. → Der Kollege ist nett.
 
-نکته: همه‌ی اسم‌های مذکر با ‎-e‎ این‌طور نیستند؛ فقط آن‌هایی که آدم یا حیوان‌اند. der Käse چیز است، پس: mit dem Käse. das Herz هم استثناست: des Herzens، dem Herzen.
+نکته: همه‌ی اسم‌های مذکر با ‎-e‎ این‌طور نیستند؛ تقریباً فقط آن‌هایی که آدم یا حیوان‌اند. der Käse چیز است، پس: mit dem Käse. چند اسم غیرانسانی استثنا هستند و در Genitiv ‎-ns‎ می‌گیرند: der Name، der Gedanke، der Glaube، der Buchstabe (des Namens). das Herz هم استثناست: des Herzens، dem Herzen.
 --- en
 Some masculine nouns add -n or -en in every case except the nominative singular: der Kollege → den Kollegen, dem Kollegen, des Kollegen.
 
@@ -1418,7 +1458,7 @@ Common mistake: -s in the genitive as with other nouns: das Buch des Students �
 
 Common mistake: -n in the nominative singular: Der Kollegen ist nett. → Der Kollege ist nett.
 
-Note: not every masculine noun in -e belongs here – only people and animals. der Käse is a thing: mit dem Käse. das Herz is irregular: des Herzens, dem Herzen.
+Note: not every masculine noun in -e belongs here – almost only people and animals. der Käse is a thing: mit dem Käse. A few nouns for things are exceptions and take -ns in the genitive: der Name, der Gedanke, der Glaube, der Buchstabe (des Namens). das Herz is irregular: des Herzens, dem Herzen.
 --- de
 N-Deklination: maskuline Nomen auf -e (Personen, Tiere), Fremdwörter auf -ent, -ant, -ist, -at, -oge sowie Mensch, Herr, Nachbar. Sie haben in allen Kasus außer Nominativ Singular die Endung -(e)n.
 
@@ -1430,19 +1470,19 @@ Typischer Fehler: -s im Genitiv: des Students → des Studenten.
 
 Typischer Fehler: -n im Nominativ: Der Kollegen ist nett. → Der Kollege ist nett.
 
-Hinweis: Nur maskuline Nomen auf -e für Personen und Tiere gehören dazu (nicht der Käse). Sonderfall: das Herz, des Herzens, dem Herzen.
+Hinweis: Von den Maskulina auf -e gehören fast nur Personen und Tiere dazu (nicht der Käse). Ausnahmen mit Genitiv auf -ns: der Name, der Gedanke, der Glaube, der Buchstabe. Sonderfall: das Herz, des Herzens, dem Herzen.
 --- summary.fa
 • بعضی اسم‌های مذکر در همه‌ی حالت‌ها جز Nominativ مفرد -n یا -en می‌گیرند: Ich kenne den Kollegen.
-• بیشتر مذکرهای مختوم به -e و بعضی اسم‌های آدم و حیوان: der Junge, der Student, der Mensch
-• Herr در مفرد Herrn می‌شود: Ich sehe Herrn Müller.
+• کدام اسم‌ها: مذکرهای ‎-e‎ برای آدم و حیوان، مذکرهای خارجی با ‎-ent، ‎-ist، ‎-at و چند اسم دیگر: der Junge, der Student, der Mensch
+• در Genitiv هم ‎-n‎ می‌گیرند، نه ‎-s: des Kollegen. Herr در مفرد Herrn می‌شود: Ich sehe Herrn Müller.
 --- summary.en
 • Some masculine nouns add -n or -en in every case except nominative singular: Ich kenne den Kollegen.
-• Mostly masculine nouns ending in -e and some nouns for people and animals: der Junge, der Student, der Mensch
-• Herr becomes Herrn in the singular: Ich sehe Herrn Müller.
+• Which nouns: masculine nouns in -e for people and animals, foreign masculine nouns in -ent, -ist, -at, and a few others: der Junge, der Student, der Mensch
+• The genitive also takes -n, not -s: des Kollegen. Herr becomes Herrn in the singular: Ich sehe Herrn Müller.
 --- summary.de
 • Manche maskuline Nomen bekommen außer im Nominativ Singular immer -n oder -en: Ich kenne den Kollegen.
-• Meist Maskulina auf -e und einige Personen- und Tierbezeichnungen: der Junge, der Student, der Mensch
-• Herr wird im Singular zu Herrn: Ich sehe Herrn Müller.
+• Welche Nomen: Maskulina auf -e für Personen und Tiere, Fremdwörter auf -ent, -ist, -at und einige andere: der Junge, der Student, der Mensch
+• Auch der Genitiv hat -n, nicht -s: des Kollegen. Herr wird im Singular zu Herrn: Ich sehe Herrn Müller.
 --- table
 Kasus | Singular | Plural
 Nominativ | der Kollege | die Kollegen
@@ -1551,6 +1591,21 @@ Hinweis: Im Nebensatz steht haben vor den Infinitiven: …, weil ich mein Auto h
 • lassen + Infinitiv = jemand anderen etwas machen lassen: Ich lasse mein Auto reparieren.
 • lassen allein = an einem Ort zurücklassen: Ich habe den Schlüssel zu Hause gelassen.
 • Lass uns + Infinitiv = Vorschlag: Lass uns gehen!
+--- table
+Person | Präsens | Präteritum
+ich | lasse | ließ
+du | lässt | ließt
+er / sie / es | lässt | ließ
+wir | lassen | ließen
+ihr | lasst | ließt
+sie / Sie | lassen | ließen
+--- table
+Bedeutung | Beispiel | Perfekt
+erlauben · اجازه دادن | Er *lässt* mich *gehen*. | Er hat mich gehen lassen.
+veranlassen · سپردن کار به دیگری | Ich *lasse* das Auto *reparieren*. | Ich habe das Auto reparieren lassen.
+zurücklassen · جا گذاشتن | Ich *lasse* den Schlüssel hier. | Ich habe den Schlüssel hier gelassen.
+Vorschlag · بیا … | *Lass uns* *gehen*! | –
+Möglichkeit · قابل … بودن | Das *lässt sich* *reparieren*. | Das hat sich reparieren lassen.
 --- examples
 Ich *lasse* mein Handy *reparieren*. | گوشی‌ام را می‌دهم تعمیر کنند. | I'm having my phone repaired.
 *Lass* mich bitte in Ruhe! | لطفاً راحتم بگذار! | Please leave me alone!
@@ -2270,3 +2325,118 @@ Am Wochenende besuchen wir *Verwandte*. | آخر هفته به دیدن فامی
 Das *Gute* daran ist, dass es nicht weit ist. | خوبی‌اش این است که دور نیست. | The good thing about it is that it isn't far.
 Ich habe *viel Interessantes* gelernt. | چیزهای جالب زیادی یاد گرفتم. | I learned a lot of interesting things.
 Die *Angestellten* haben heute frei. | کارمندان امروز تعطیل‌اند. | The employees have the day off today.
+
+=== de-irgend
+level: B1
+cat: pronouns
+title.fa: کلمه‌های irgend-: irgendwo، irgendwann، irgendjemand، irgendein
+title.en: irgend- words: irgendwo, irgendwann, irgendjemand, irgendein
+title.de: Indefinita mit irgend-: irgendwo, irgendwann, irgendjemand
+keys: irgend, irgendwo, irgendwann, irgendwie, irgendwer, irgendjemand, irgendwas, irgendetwas, irgendein, irgendwelche, irgendwohin, nirgendwo, nirgends, somewhere, sometime, somehow, someone, anyone, anything, any, یک جایی, یک وقتی, یک جوری, یک کسی, هیچ جا, irgendwo یعنی چه, «یک جایی» به آلمانی, «هر کدام که باشد» به آلمانی, فرق irgendwo و nirgendwo
+words: irgendwo, irgendwohin, irgendwoher, irgendwann, irgendwie, irgendwer, irgendjemand, irgendwas, irgendetwas, irgendein, irgendeine, irgendeinen, irgendeinem, irgendwelche, nirgendwo, nirgends
+see: de-indefinite-pronouns, de-questions, de-negation
+--- fa
+اگر irgend- را جلوی یک کلمه‌ی پرسشی بگذاری، معنی «یک … نامعلوم» می‌دهد: جایی، وقتی یا کسی که نمی‌دانی کدام است یا برایت فرقی نمی‌کند.
+
+• irgendwo = یک جایی؛ irgendwohin = به یک جایی؛ irgendwoher = از یک جایی
+• irgendwann = یک وقتی، یک روزی
+• irgendwie = یک جوری
+• irgendwer / irgendjemand = یک کسی، کسی
+• irgendwas / irgendetwas = یک چیزی، چیزی
+• irgendein / irgendeine = یک … (هر کدام که باشد)؛ جمع: irgendwelche
+
+irgendein مثل ein صرف می‌شود: mit irgendeinem Freund، irgendeine Idee. بدون اسم پسوند کامل می‌گیرد: irgendeiner، irgendeine، irgendeins (مثل einer در درس ضمیرهای مبهم).
+
+در سؤال، irgend- مثل any انگلیسی است و در فارسی معمولاً با «… ی» یا «هیچ» ترجمه می‌شود: Hast du irgendwelche Fragen? (سؤالی داری؟)
+
+منفی این کلمه‌ها کلمه‌ی جداگانه است، نه nicht + irgend-:
+• irgendwo → nirgendwo / nirgends (هیچ جا)
+• irgendwann → nie (هیچ وقت)
+• irgendjemand → niemand (هیچ کس)
+• irgendwas → nichts (هیچ چیز)
+• irgendein → kein
+
+اشتباه رایج: در فارسی «هیچ» با فعل منفی می‌آید («هیچ جا ندیدم»)، پس فارسی‌زبان‌ها nicht و irgend- را با هم می‌گذارند: Ich habe ihn nicht irgendwo gesehen. → Ich habe ihn nirgends gesehen.
+
+اشتباه رایج: پسوند irgendein را فراموش می‌کنند: mit irgendein Freund → mit irgendeinem Freund.
+
+اشتباه رایج: جدا نوشتن: irgend wo، irgend jemand → irgendwo، irgendjemand.
+
+نکته: در گفتار irgendwie معنی «یک جورایی، کمی» هم دارد: Das ist irgendwie komisch. (یک جورایی عجیب است.)
+--- en
+Put irgend- in front of a question word and it means "some … or other": a place, time or person you don't know or don't care about.
+
+• irgendwo = somewhere; irgendwohin = (to) somewhere; irgendwoher = from somewhere
+• irgendwann = sometime, some day
+• irgendwie = somehow
+• irgendwer / irgendjemand = someone, anyone
+• irgendwas / irgendetwas = something, anything
+• irgendein / irgendeine = some … (any one at all); plural: irgendwelche
+
+irgendein is declined like ein: mit irgendeinem Freund, irgendeine Idee. Without a noun it takes full endings: irgendeiner, irgendeine, irgendeins (like einer in the lesson on indefinite pronouns).
+
+In questions irgend- means "any": Hast du irgendwelche Fragen? (Do you have any questions?)
+
+The negative forms are separate words, not nicht + irgend-:
+• irgendwo → nirgendwo / nirgends (nowhere)
+• irgendwann → nie (never)
+• irgendjemand → niemand (nobody)
+• irgendwas → nichts (nothing)
+• irgendein → kein
+
+Common mistake: Persian uses "hich" (any) with a negative verb, so learners combine nicht and irgend-: Ich habe ihn nicht irgendwo gesehen. → Ich habe ihn nirgends gesehen.
+
+Common mistake: forgetting the ending of irgendein: mit irgendein Freund → mit irgendeinem Freund.
+
+Common mistake: writing it as two words: irgend wo, irgend jemand → irgendwo, irgendjemand.
+
+Note: in speech irgendwie also means "kind of": Das ist irgendwie komisch. (That's kind of weird.)
+--- de
+irgend- vor einem Fragewort bezeichnet etwas Unbestimmtes, das man nicht kennt oder das egal ist: irgendwo, irgendwohin, irgendwann, irgendwie, irgendwer / irgendjemand, irgendwas / irgendetwas, irgendein, irgendwelche.
+
+irgendein wird wie ein dekliniert (mit irgendeinem Freund), ohne Nomen wie einer: irgendeiner, irgendeine, irgendeins. In Fragen entspricht irgend- dem englischen any: Hast du irgendwelche Fragen?
+
+Die Verneinung ist ein eigenes Wort: nirgendwo / nirgends, nie, niemand, nichts, kein.
+
+Typischer Fehler: nicht + irgend-: Ich habe ihn nicht irgendwo gesehen. → Ich habe ihn nirgends gesehen.
+
+Typischer Fehler: fehlende Endung: mit irgendein Freund → mit irgendeinem Freund.
+
+Typischer Fehler: Getrenntschreibung: irgend wo → irgendwo.
+
+Hinweis: Umgangssprachlich heißt irgendwie auch „ein bisschen, auf eine Art“: Das ist irgendwie komisch.
+--- summary.fa
+• irgend- + کلمه‌ی پرسشی = یک … نامعلوم: irgendwo (یک جایی)، irgendwann (یک وقتی)، irgendwer (یک کسی)
+• irgendein مثل ein صرف می‌شود؛ جمعش irgendwelche: mit irgendeinem Freund
+• در سؤال مثل any انگلیسی است: Hast du irgendwelche Fragen? (سؤالی داری؟)
+• منفی‌اش کلمه‌ی جداست: nirgends، nie، niemand، nichts، kein
+--- summary.en
+• irgend- + question word = some … or other: irgendwo (somewhere), irgendwann (sometime), irgendwer (someone)
+• irgendein is declined like ein; plural irgendwelche: mit irgendeinem Freund
+• In questions it means "any": Hast du irgendwelche Fragen?
+• The negatives are separate words: nirgends, nie, niemand, nichts, kein
+--- summary.de
+• irgend- + Fragewort = etwas Unbestimmtes: irgendwo, irgendwann, irgendwer
+• irgendein wird wie ein dekliniert; Plural irgendwelche: mit irgendeinem Freund
+• In Fragen wie engl. any: Hast du irgendwelche Fragen?
+• Verneinung mit eigenen Wörtern: nirgends, nie, niemand, nichts, kein
+--- table
+Fragewort | irgend- | Bedeutung | Verneinung
+wo | irgendwo | somewhere · یک جایی | nirgendwo / nirgends
+wohin | irgendwohin | (to) somewhere · به یک جایی | nirgendwohin
+wann | irgendwann | sometime · یک وقتی | nie
+wie | irgendwie | somehow · یک جوری | –
+wer | irgendwer / irgendjemand | someone · یک کسی | niemand
+was | irgendwas / irgendetwas | something · یک چیزی | nichts
+welcher | irgendein / irgendwelche | some, any · یک … (هر کدام) | kein
+--- examples
+Ich habe meine Brille *irgendwo* liegen lassen. | عینکم را یک جایی جا گذاشته‌ام. | I've left my glasses somewhere.
+*Irgendwann* möchte ich in Japan leben. | یک روزی دلم می‌خواهد در ژاپن زندگی کنم. | Some day I'd like to live in Japan.
+Hat *irgendjemand* mein Handy gesehen? | کسی گوشی مرا ندیده؟ | Has anyone seen my phone?
+*Irgendwie* schaffen wir das schon. | یک جوری از پسش برمی‌آییم. | We'll manage somehow.
+Gib mir bitte *irgendein* Buch, egal welches. | لطفاً یک کتاب به من بده، فرقی نمی‌کند کدام. | Please give me a book, any one will do.
+Hast du noch *irgendwelche* Fragen? | باز هم سؤالی داری؟ | Do you have any more questions?
+Ich habe den Schlüssel *nirgends* gefunden. | کلید را هیچ جا پیدا نکردم. | I couldn't find the key anywhere.
+Er hat *irgendwas* von einem Problem gesagt. | یک چیزی درباره‌ی یک مشکل گفت. | He said something about a problem.
+Am Wochenende fahren wir *irgendwohin* ans Meer. | آخر هفته می‌رویم یک جایی کنار دریا. | At the weekend we're going somewhere by the sea.
+Der Film war *irgendwie* komisch. | فیلم یک جورایی عجیب بود. | The film was kind of weird.

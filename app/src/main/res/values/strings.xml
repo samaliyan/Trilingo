@@ -271,6 +271,16 @@
     <string name="grammar_nothing">No lessons found</string>
     <string name="grammar_nothing_hint">Try a topic such as “Perfekt” or “passive”, or a word such as “fernsehen”.</string>
     <string name="grammar_table">Table</string>
+    <string name="cheat_title">Cheat sheets</string>
+    <string name="cheat_row_note">All the tables on one page</string>
+    <string name="cheat_intro">Each topic on one page: the tables and the key rules, to look up fast. The full lessons are linked at the end of each sheet.</string>
+    <string name="cheat_none">No cheat sheets</string>
+    <string name="cheat_levels">%1$s · %2$s</string>
+    <string name="cheat_lessons">Full lessons</string>
+    <plurals name="cheat_tables">
+        <item quantity="one">%1$s · %2$d table</item>
+        <item quantity="other">%1$s · %2$d tables</item>
+    </plurals>
     <string name="grammar_tab_desc">%1$s grammar</string>
     <string name="grammar_related">Related lessons</string>
     <string name="grammar_for_word">Grammar for this word</string>

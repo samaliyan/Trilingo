@@ -4,6 +4,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -48,6 +49,7 @@ public class FeatureTest {
         reading();
         usage();
         shadowing();
+        cheatSheets();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -1638,5 +1640,38 @@ public class FeatureTest {
         } catch (IOException e) {
             ok(false, "library: " + e);
         }
+    }
+
+    /** 1.71: cheat sheets — the file is sound, every lesson link exists, both languages have sheets; the parser. */
+    static void cheatSheets() throws IOException {
+        java.io.File[] files = new java.io.File(A + "grammar").listFiles((d, n) -> n.endsWith(".txt"));
+        Arrays.sort(files);
+        List<Grammar.Lesson> lessons = new ArrayList<>();
+        for (int i = 0; i < files.length; i++) lessons.addAll(Grammar.parse(new FileInputStream(files[i]), i * 1000));
+        Grammar g = new Grammar(lessons);
+        List<CheatSheets.Sheet> all = CheatSheets.parse(new FileInputStream(A + "cheatsheets.txt"));
+        eq(Collections.emptyList(), CheatSheets.check(all, g), "cheat sheets sound");
+        ok(CheatSheets.of(all, Lang.DE).size() >= 10, "German cheat sheets");
+        ok(CheatSheets.of(all, Lang.EN).size() >= 10, "English cheat sheets");
+        for (CheatSheets.Sheet s : all) for (CheatSheets.Block b : s.blocks)
+            if (b.table) for (String[] r : b.rows) for (String c : r) ok(!c.contains("*"), s.id + ": marks taken out of " + c);
+        List<CheatSheets.Sheet> p = CheatSheets.parse(Arrays.asList("# note", "=== de-x", "level: A1", "title.fa: ت", "title.en: T",
+                "title.de: T", "see: de-a, de-b", "--- table", "caption.fa: ک", "caption.en: C", "caption.de: C", "der | *den*", "x | y",
+                "--- tip", "fa: نکته", "en: Tip", "--- table", "a | b | c", "=== en-y", "title.en: Y"));
+        eq(2, p.size(), "two sheets");
+        CheatSheets.Sheet x = p.get(0);
+        eq(Lang.DE, x.lang, "language from the id");
+        eq(Arrays.asList("de-a", "de-b"), x.see, "lessons");
+        eq(3, x.blocks.size(), "blocks in order");
+        eq(2, x.tables(), "tables");
+        eq("den", x.blocks.get(0).rows.get(0)[1], "marks taken out");
+        eq("*den*", x.blocks.get(0).marked.get(0)[1], "marks kept as written");
+        eq("C", x.blocks.get(0).caption(Lang.DE), "caption");
+        eq("Tip", x.blocks.get(1).tip(Lang.DE), "a tip falls back to English");
+        List<String> problems = CheatSheets.check(p, null);
+        ok(problems.contains("de-x: tip without de"), "a tip needs every language: " + problems);
+        ok(problems.contains("de-x: a table needs a header and a row"), "one-row table found");
+        ok(problems.contains("en-y: no table"), "sheet without a table found");
+        eq(Lang.EN, p.get(1).lang, "English sheet");
     }
 }

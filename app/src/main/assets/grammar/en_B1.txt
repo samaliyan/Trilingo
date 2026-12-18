@@ -72,15 +72,26 @@ Hinweis: Bei live und work ist der Unterschied klein, beide Formen sind richtig:
 • Für eine Handlung, die in der Vergangenheit begann und noch andauert, mit Betonung auf der Dauer (Deutsch: Präsens + seit): I've been working here since 2020.
 • for + Zeitraum, since + Zeitpunkt: for two years, since Monday.
 • Zustandsverben (know, like) bleiben in der einfachen Form: I've known her for years.
+--- table
+form | example
+positive | I *have been waiting* for an hour.
+he / she / it | She *has been working* all day.
+negative | I *haven't been sleeping* well.
+question | How long *have* you *been learning* English?
+--- table
+for + a period | since + a starting point
+*for* two hours | *since* 9 o'clock
+*for* three years | *since* 2020
+*for* ages | *since* I came here
 --- examples
 *I've been living* here since 2019. | از ۲۰۱۹ اینجا زندگی می‌کنم. | Ich wohne seit 2019 hier.
 How long *have* you *been waiting*? | چند وقت است منتظری؟ | Wie lange wartest du schon?
-*It's been raining* all day. | تمام روز باران آمده است. | Es regnet schon den ganzen Tag.
+*It's been raining* all day. | از صبح یک‌سره باران می‌آید. | Es regnet schon den ganzen Tag.
 She's tired because *she's been working* all night. | خسته است چون تمام شب کار کرده. | Sie ist müde, weil sie die ganze Nacht gearbeitet hat.
 *We've been learning* English for three years. | سه سال است انگلیسی یاد می‌گیریم. | Wir lernen seit drei Jahren Englisch.
-*I've been trying* to call you all morning. | تمام صبح سعی کردم به تو زنگ بزنم. | Ich versuche schon den ganzen Morgen, dich anzurufen.
+*I've been trying* to call you all morning. | از صبح دارم سعی می‌کنم به تو زنگ بزنم. | Ich versuche schon den ganzen Morgen, dich anzurufen.
 Your eyes are red. *Have* you *been crying*? | چشم‌هایت قرمز است. گریه می‌کردی؟ | Deine Augen sind rot. Hast du geweint?
-I *haven't been sleeping* well lately. | این اواخر خوب نخوابیده‌ام. | Ich schlafe in letzter Zeit nicht gut.
+I *haven't been sleeping* well lately. | این اواخر خوب نمی‌خوابم. | Ich schlafe in letzter Zeit nicht gut.
 He *has been working* here *for* ten years. | ده سال است که اینجا کار می‌کند. | Er arbeitet seit zehn Jahren hier.
 What *have* you *been doing* since I last saw you? | از آخرین باری که دیدمت چه کار می‌کردی؟ | Was hast du gemacht, seit ich dich zuletzt gesehen habe?
 
@@ -150,6 +161,16 @@ Hinweis: I'd kann I had oder I would sein; das nächste Wort entscheidet: I'd se
 • Für etwas, das vor einem anderen Zeitpunkt in der Vergangenheit geschah (Plusquamperfekt): When I arrived, the film had started.
 • Es braucht immer einen zweiten Zeitpunkt in der Vergangenheit, nicht nur „lange her“: I was born in 1990.
 • Oft mit already, just, never … before, by the time: I'd never seen snow before.
+--- table
+form | example
+positive | I *had finished* before he came.
+negative | She *hadn't seen* the sea before.
+question | *Had* you *met* him before?
+short form | *I'd finished* before he came.
+--- table
+sentence | what happened first
+When I arrived, the film *started*. | I arrived, then the film started.
+When I arrived, the film *had started*. | The film started, then I arrived.
 --- examples
 I *had* never *seen* the sea before that trip. | قبل از آن سفر هیچ‌وقت دریا ندیده بودم. | Vor dieser Reise hatte ich nie das Meer gesehen.
 When we got to the station, the train *had left*. | وقتی به ایستگاه رسیدیم، قطار رفته بود. | Als wir am Bahnhof ankamen, war der Zug abgefahren.
@@ -234,8 +255,15 @@ Hinweis: Auch nach when, as soon as, before, after und until steht für die Zuku
 • Typ 1: If + Präsens, will + Grundform, für eine reale Möglichkeit in der Zukunft: If it rains, I'll stay home.
 • Im if-Satz steht nie will: If he comes, I'll tell him.
 • when für Sicheres, if für Unsicheres (beides „wenn“); unless = wenn nicht: Unless you hurry, you'll miss the bus.
+--- table
+type | if-clause | main clause
+zero: always true | If you *heat* ice, | it *melts*.
+first: real future | If it *rains*, | we *will stay* at home.
+first + modal | If it *rains*, | we *might stay* at home.
+first + imperative | If you *see* him, | *tell* him.
+with unless | *Unless* you *hurry*, | you *will miss* the bus.
 --- examples
-*If* you *press* this button, the machine *stops*. | اگر این دکمه را فشار دهی، دستگاه می‌ایستد. | Wenn man diesen Knopf drückt, hält die Maschine an.
+*If* you *press* this button, the machine *stops*. | اگر این دکمه را فشار بدهی، دستگاه خاموش می‌شود. | Wenn man diesen Knopf drückt, hält die Maschine an.
 *If* you *study* hard, *you'll pass* the exam. | اگر خوب درس بخوانی، امتحان را قبول می‌شوی. | Wenn du fleißig lernst, bestehst du die Prüfung.
 *If* I *see* him, *I'll tell* him. | اگر ببینمش، به او می‌گویم. | Wenn ich ihn sehe, sage ich es ihm.
 *We'll miss* the bus *unless* we hurry. | اگر عجله نکنیم، به اتوبوس نمی‌رسیم. | Wir verpassen den Bus, wenn wir uns nicht beeilen.
@@ -317,6 +345,16 @@ Hinweis: Typ 2 dient auch für höfliche Bitten: Would you mind if I opened the 
 • Für unwirkliche oder gedachte Situationen jetzt oder in der Zukunft; die Vergangenheitsform bedeutet Gegenwart: If I had a car, I'd drive to work.
 • Kein would im if-Satz (anders als „würde“ im Deutschen): If I had money, I would buy it.
 • Ratschläge mit If I were you: If I were you, I'd call her.
+--- table
+use | if-clause | main clause
+imaginary now | If I *had* more money, | I *would travel* more.
+advice | If I *were* you, | I *would call* her.
+ability | If I *had* time, | I *could help* you.
+negative | If I *didn't have* to work, | I *would come*.
+--- table
+first conditional: possible | second conditional: unlikely or unreal
+If I *have* time, I *will help* you. | If I *had* time, I *would help* you.
+If it *is* sunny, we *will go* out. | If I *were* rich, I *would buy* a boat.
 --- examples
 *If* I *won* the lottery, I *would buy* a house by the sea. | اگر لاتاری می‌بردم، خانه‌ای کنار دریا می‌خریدم. | Wenn ich im Lotto gewinnen würde, würde ich ein Haus am Meer kaufen.
 *If* I *were* you, I *would talk* to her. | اگر جای تو بودم، با او صحبت می‌کردم. | An deiner Stelle würde ich mit ihr reden.
@@ -417,7 +455,7 @@ past continuous | They *were painting* the house. | The house *was being painted
 past perfect | They *had sold* the tickets. | The tickets *had been sold*.
 present continuous | They *are repairing* the road. | The road *is being repaired*.
 --- examples
-This house *was built* 100 years ago. | این خانه صد سال پیش ساخته شده است. | Dieses Haus wurde vor 100 Jahren gebaut.
+This house *was built* 100 years ago. | این خانه صد سال پیش ساخته شد. | Dieses Haus wurde vor 100 Jahren gebaut.
 German *is spoken* in Austria. | در اتریش آلمانی صحبت می‌شود. | In Österreich wird Deutsch gesprochen.
 My wallet *has been stolen*. | کیف پولم دزدیده شده است. | Mein Portemonnaie ist gestohlen worden.
 The meeting *will be held* on Monday. | جلسه دوشنبه برگزار خواهد شد. | Die Besprechung findet am Montag statt.
@@ -501,6 +539,14 @@ Hinweis: Formell kann die Präposition vor which/whom stehen (the person to whom
 • whose = dessen/deren, where = wo: the girl whose father is a doctor, the city where I was born.
 • Das Pronomen nicht wiederholen: This is the book that I bought.
 • Als Objekt kann das Relativpronomen wegfallen, die Präposition steht meist am Ende: the people I work with.
+--- table
+pronoun | used for | example
+who | people | the man *who* called
+which | things | the book *which* I read
+that | people and things | the car *that* he bought
+whose | possession | the girl *whose* father is a pilot
+where | places | the town *where* I was born
+when | times | the day *when* we met
 --- examples
 The woman *who* lives upstairs is a teacher. | خانمی که طبقه‌ی بالا زندگی می‌کند معلم است. | Die Frau, die oben wohnt, ist Lehrerin.
 Is this *the book you* were talking about? | این همان کتابی است که درباره‌اش حرف می‌زدی؟ | Ist das das Buch, von dem du gesprochen hast?
@@ -589,6 +635,25 @@ Hinweis: that kann wegfallen: He said (that) he was busy. Anders als im Deutsche
 • say ohne Person, tell immer mit Person: He said he was busy. / He told me he was busy.
 • Pronomen und Zeitangaben ändern sich auch (tomorrow → the next day): She said she would come the next day.
 • Kein Zeitenwechsel nötig nach says oder wenn die Aussage noch gilt: She says she's tired.
+--- table
+direct | reported
+"I *am* tired." | He said he *was* tired.
+"I *work* here." | She said she *worked* there.
+"I *lost* my key." | She said she *had lost* her key.
+"I *have finished*." | He said he *had finished*.
+"I *will* call you." | He said he *would* call me.
+"I *can* swim." | She said she *could* swim.
+"I *must* go." | He said he *had to* go.
+--- table
+direct | reported
+today | that day
+tomorrow | the next day
+yesterday | the day before
+next week | the following week
+two days ago | two days before
+now | then
+here | there
+this | that
 --- examples
 He *said* he *was* busy. | گفت سرش شلوغ است. | Er sagte, er sei beschäftigt.
 She *told* me she *had seen* the film. | به من گفت که فیلم را دیده است. | Sie hat mir gesagt, dass sie den Film gesehen hat.
@@ -675,12 +740,21 @@ Hinweis: need + -ing hat im britischen Englisch passive Bedeutung: The car needs
 • remember/forget + -ing = Erinnerung an Vergangenes; + to = an eine Aufgabe denken: I remember meeting him. / Remember to lock the door.
 • try + -ing = ausprobieren; try + to = sich bemühen: Try restarting it. / I tried to open it.
 • Bei like, love und start kaum Unterschied, aber would like immer mit to: I'd like to go.
+--- table
+verb | + -ing | + to
+stop | quit doing it | pause in order to do it
+remember | memory of the past | not forget a task
+forget | (never) forget a past moment | not remember a task
+try | test a method | make an effort
+regret | be sorry about the past | be sorry to say (formal)
+go on | continue the same thing | move on to something new
+mean | involve | intend
 --- examples
 He *stopped smoking* last year. | پارسال سیگار را ترک کرد. | Er hat letztes Jahr mit dem Rauchen aufgehört.
 We *stopped to buy* some water. | ایستادیم تا آب بخریم. | Wir haben angehalten, um Wasser zu kaufen.
 *Remember to call* your mother. | یادت باشد به مادرت زنگ بزنی. | Denk daran, deine Mutter anzurufen.
-I *remember visiting* this place as a child. | یادم هست بچه که بودم به اینجا آمده بودم. | Ich erinnere mich, als Kind hier gewesen zu sein.
-*Try turning* it off and on again. | امتحان کن خاموش و روشنش کنی. | Versuch mal, es aus- und wieder einzuschalten.
+I *remember visiting* this place as a child. | یادم هست بچه که بودم به اینجا آمدم. | Ich erinnere mich, als Kind hier gewesen zu sein.
+*Try turning* it off and on again. | امتحان کن: خاموشش کن و دوباره روشنش کن. | Versuch mal, es aus- und wieder einzuschalten.
 I'll never *forget seeing* the sea for the first time. | هیچ‌وقت اولین باری را که دریا را دیدم فراموش نمی‌کنم. | Ich werde nie vergessen, wie ich zum ersten Mal das Meer gesehen habe.
 Sorry, I *forgot to buy* bread. | ببخشید، یادم رفت نان بخرم. | Entschuldigung, ich habe vergessen, Brot zu kaufen.
 I *tried to lift* the box, but it was too heavy. | سعی کردم جعبه را بلند کنم، ولی خیلی سنگین بود. | Ich habe versucht, die Kiste hochzuheben, aber sie war zu schwer.
@@ -707,7 +781,7 @@ would هم برای کارهای تکراری گذشته (نه حالت‌ها) 
 • used to فقط برای گذشته است. برای عادت در حال usually می‌گوییم: I usually get up at 7.
 • used to هم برای کار تکراری (I used to swim every day) و هم برای حالت (I used to have long hair) می‌آید، ولی would فقط برای کار تکراری: نه I would have long hair.
 • در be used to و get used to کلمه‌ی to حرف اضافه است، برای همین بعدش ‎-ing‎ یا اسم می‌آید.
-• be used to در همه‌ی زمان‌ها: I wasn't used to it. / I've never been used to it.
+• be used to در همه‌ی زمان‌ها: I wasn't used to it. / I'll soon be used to it.
 • there used to be = قبلاً … بود: There used to be a cinema here.
 
 اشتباه رایج:
@@ -726,7 +800,7 @@ would also describes repeated past actions (not states): We would play in the st
 • used to is only for the past. For present habits use usually: I usually get up at 7.
 • used to is for repeated actions (I used to swim every day) and states (I used to have long hair); would only for repeated actions – not I would have long hair.
 • In be used to and get used to, to is a preposition, so -ing or a noun follows.
-• be used to works in all tenses: I wasn't used to it. I've never been used to it.
+• be used to works in all tenses: I wasn't used to it. I'll soon be used to it.
 • there used to be = there was (but not any more): There used to be a cinema here.
 
 Common mistake:
@@ -761,6 +835,13 @@ Hinweis: Für ein einmaliges Ereignis kein used to: I went to Paris in 2015.
 • be used to + -ing = an etwas gewöhnt sein: I'm used to getting up early.
 • get used to + -ing = sich an etwas gewöhnen: I'm getting used to the cold.
 • Für heutige Gewohnheiten usually, nicht used to; Verneinung: didn't use to: I usually drink tea.
+--- table
+structure | meaning | example
+used to + base verb | a past habit or state, not now | I *used to smoke*.
+didn't use to + base verb | negative | She *didn't use to like* coffee.
+be used to + -ing / noun | be accustomed to | I'm *used to getting* up early.
+get used to + -ing / noun | become accustomed to | You'll *get used to* it.
+would + base verb | repeated past actions only | We *would play* outside.
 --- examples
 I *used to live* in Isfahan. | قبلاً در اصفهان زندگی می‌کردم. | Früher habe ich in Isfahan gewohnt.
 She *didn't use to like* coffee. | قبلاً قهوه دوست نداشت. | Früher mochte sie keinen Kaffee.
@@ -843,6 +924,12 @@ Hinweis: can für allgemeine Möglichkeit ist richtig: It can be cold here in Ap
 • might, may und could, wenn etwas vielleicht stimmt: He might be at home.
 • can't (nicht mustn't), wenn etwas sicher nicht stimmt: That can't be true.
 • Für eine laufende Handlung: must/might/can't + be + -ing: She must be sleeping.
+--- table
+how sure | present | past
+almost sure: yes | She *must be* tired. | She *must have been* tired.
+possible | He *might be* at home. | He *might have been* at home.
+possibly not | He *might not know*. | He *might not have known*.
+almost sure: no | That *can't be* true. | That *can't have been* true.
 --- examples
 You *must be* hungry after the trip. | حتماً بعد از سفر گرسنه‌ای. | Nach der Reise musst du hungrig sein.
 He *might be* in a meeting. | شاید در جلسه باشد. | Er ist vielleicht in einer Besprechung.
@@ -927,6 +1014,17 @@ Hinweis: have (besitzen) bildet das Anhängsel mit do: You have a car, don't you
 • Das Anhängsel wiederholt das Hilfsverb, sonst do/does/did: She lives here, doesn't she?
 • Im Anhängsel steht immer ein Pronomen, kein Nomen: Ali is here, isn't he?
 • Die Antwort richtet sich nach den Fakten: "You don't like fish, do you?" "No, I don't."
+--- table
+sentence | tag
+It's cold, | *isn't it*?
+You don't smoke, | *do you*?
+She works here, | *doesn't she*?
+They left early, | *didn't they*?
+You can swim, | *can't you*?
+He never calls, | *does he*?
+I'm late, | *aren't I*?
+Let's go, | *shall we*?
+There's a problem, | *isn't there*?
 --- examples
 It's a beautiful day, *isn't it*? | روز قشنگی است، نه؟ | Es ist ein schöner Tag, oder?
 You're coming tomorrow, *aren't you*? | فردا می‌آیی، نه؟ | Du kommst morgen, oder?
@@ -1107,6 +1205,13 @@ Hinweis: Ist who/what das Subjekt, bleibt die Reihenfolge: Do you know who calle
 • Kein do/does/did: Could you tell me what time the bus leaves?
 • Ja/Nein-Fragen mit if oder whether (= ob): I wonder if he's coming.
 • Fragezeichen nur, wenn die Einleitung eine Frage ist: I don't know where he lives.
+--- table
+direct question | indirect question
+Where *is* the station? | Could you tell me where the station *is*?
+What time *does* it *start*? | Do you know what time it *starts*?
+Why *did* she leave? | I wonder why she *left*.
+*Is* he coming? | Do you know *if* he's coming?
+Who called? | Do you know who called?
 --- examples
 Could you tell me *where the toilets are*? | ممکن است بگویید سرویس بهداشتی کجاست؟ | Könnten Sie mir sagen, wo die Toiletten sind?
 Do you know *what time the shop closes*? | می‌دانی مغازه کی می‌بندد؟ | Weißt du, wann der Laden schließt?
@@ -1803,3 +1908,207 @@ Do we have *enough* chairs for everyone? | برای همه صندلی کافی �
 It was *such* bad weather *that* we stayed at home. | هوا آن‌قدر بد بود که خانه ماندیم. | Das Wetter war so schlecht, dass wir zu Hause geblieben sind.
 I drank *too much* coffee yesterday. | دیروز زیادی قهوه خوردم. | Ich habe gestern zu viel Kaffee getrunken.
 You're not speaking *loudly enough*. | به اندازه‌ی کافی بلند حرف نمی‌زنی. | Du sprichst nicht laut genug.
+
+=== en-purpose
+level: B1
+cat: sentences
+title.fa: بیان هدف: to، in order to، so that، for
+title.en: Purpose: to, in order to, so that, for
+title.de: Zweck ausdrücken: to, in order to, so that, for
+keys: purpose, to, in order to, so as to, so that, for, in order not to, so as not to, so I can, why, هدف, برای اینکه, تا, برای, به منظور, um zu, damit, für, Zweck, for to, for + ing, رفتم بانک تا پول بگیرم به انگلیسی, فرق to و for, فرق so that و in order to, برای اینکه به انگلیسی, تا به انگلیسی چه می‌شود
+words: in order to, so as to, so that
+see: en-gerund-infinitive-basic, en-verb-object-infinitive, en-conjunctions
+--- fa
+برای گفتن هدفِ یک کار («برای اینکه …»، «تا …») چهار راه اصلی داریم:
+• to + فعل ساده (رایج‌ترین): I went to the bank to get some money (رفتم بانک تا پول بگیرم).
+• in order to / so as to + فعل ساده: همان معنی، رسمی‌تر: We left early in order to avoid the traffic.
+• so that + جمله (فاعل + can / will / could / would): وقتی فاعل بخش دوم فرق دارد یا مُدال لازم است: I'll speak slowly so that everyone can understand.
+• for + اسم: I went to the shop for some bread. / What's this button for?
+
+منفی: to تنها برای هدف منفی کم به کار می‌رود. به جایش in order not to، so as not to یا so that + won't / wouldn't می‌آید: We walked quietly so as not to wake the baby. / I wrote it down so that I wouldn't forget.
+
+• بعد از so that برای حال و آینده can / will و برای گذشته could / would می‌آید: Speak louder so that they can hear you. / She whispered so that nobody would hear.
+• برای گفتن کاربرد یک وسیله for + ‎-ing‎ هم درست است: A corkscrew is for opening bottles.
+• in case معنای دیگری دارد: «محض احتیاط»: Take an umbrella in case it rains.
+
+اشتباه رایج:
+• for + فعل برای هدف، چون «برای» فارسی هم قبل از اسم می‌آید هم قبل از فعل: I came here for learn English / for to learn English → I came here to learn English.
+• to + جمله‌ی کامل با فاعل: I gave him my number to he can call me → I gave him my number so that he can call me.
+• ترجمه‌ی «تا»ی هدف با until؛ until فقط برای زمان است: I study hard until I pass the exam → I study hard to pass the exam.
+
+نکته: در گفتار so that اغلب کوتاه می‌شود به so: Turn on the light so I can see. در جواب کوتاه به Why? فقط to + فعل کافی است: "Why are you learning English?" "To find a better job."
+--- en
+To say why someone does something, English has four main patterns:
+• to + base verb (the most common): I went to the bank to get some money.
+• in order to / so as to + base verb: the same meaning, more formal: We left early in order to avoid the traffic.
+• so that + clause (subject + can / will / could / would): when the second part has a different subject or needs a modal: I'll speak slowly so that everyone can understand.
+• for + noun: I went to the shop for some bread. What's this button for?
+
+Negative purpose: a simple not to is rare. Use in order not to, so as not to, or so that + won't / wouldn't: We walked quietly so as not to wake the baby. I wrote it down so that I wouldn't forget.
+
+• After so that use can / will for the present and future, could / would for the past: Speak louder so that they can hear you. She whispered so that nobody would hear.
+• To say what a thing is used for, for + -ing is also correct: A corkscrew is for opening bottles.
+• in case is different – it means "as a precaution": Take an umbrella in case it rains.
+
+Common mistake:
+• for + verb for purpose, because Persian "برای" goes before both nouns and verbs: I came here for learn English / for to learn English → I came here to learn English.
+• to + a full clause with a subject: I gave him my number to he can call me → I gave him my number so that he can call me.
+• translating the Persian "تا" of purpose as until, which is only about time: I study hard until I pass the exam → I study hard to pass the exam.
+
+Note: in speech so that is often shortened to so: Turn on the light so I can see. A short answer to Why? needs only to + verb: "Why are you learning English?" "To find a better job."
+--- de
+Für den Zweck gibt es vier Hauptmuster:
+• to + Grundform (am häufigsten) = um … zu: I went to the bank to get some money.
+• in order to / so as to + Grundform: gleiche Bedeutung, formeller: We left early in order to avoid the traffic.
+• so that + Satz (Subjekt + can / will / could / would) = damit: bei anderem Subjekt oder mit Modalverb: I'll speak slowly so that everyone can understand.
+• for + Nomen = für: I went to the shop for some bread. What's this button for? (= Wofür ist …?)
+
+Verneinter Zweck: statt not to meist in order not to, so as not to oder so that + won't / wouldn't (= um nicht zu / damit nicht): We walked quietly so as not to wake the baby.
+
+Nach so that steht für Gegenwart und Zukunft can / will, für die Vergangenheit could / would. Für den Verwendungszweck eines Gegenstands auch for + -ing: A corkscrew is for opening bottles. in case bedeutet etwas anderes: für den Fall, dass (Vorsichtsmaßnahme).
+
+Typischer Fehler:
+• for + Verb (wie „für“ oder persisch „برای“): I came here for learn English / for to learn English → I came here to learn English.
+• to + ganzer Satz: I gave him my number to he can call me → I gave him my number so that he can call me.
+• until für den Zweck: I study hard until I pass the exam → I study hard to pass the exam.
+
+Hinweis: Im Gespräch wird so that oft zu so: Turn on the light so I can see. Kurze Antwort auf Why?: To find a better job (= Um eine bessere Arbeit zu finden).
+--- summary.fa
+• هدف با to + فعل ساده (نه for + فعل): I went to the bank to get some money.
+• in order to و so as to همان معنی را دارند ولی رسمی‌ترند؛ منفی‌شان in order not to و so as not to است.
+• so that + فاعل + can / could / will / would، مخصوصاً وقتی فاعل دوم فرق دارد: I'll speak slowly so that everyone can understand.
+• for + اسم (نه فعل): I went to the shop for some bread.
+--- summary.en
+• Purpose with to + base verb (not for + verb): I went to the bank to get some money.
+• in order to and so as to mean the same but are more formal; the negatives are in order not to and so as not to.
+• so that + subject + can / could / will / would, especially with a different subject: I'll speak slowly so that everyone can understand.
+• for + noun (not a verb): I went to the shop for some bread.
+--- summary.de
+• Zweck mit to + Grundform (= um … zu), nicht for + Verb: I went to the bank to get some money.
+• in order to und so as to bedeuten dasselbe, sind aber formeller; verneint: in order not to, so as not to.
+• so that + Subjekt + can / could / will / would (= damit), besonders bei anderem Subjekt: I'll speak slowly so that everyone can understand.
+• for + Nomen (kein Verb): I went to the shop for some bread.
+--- table
+form | followed by | example
+to | base verb | I went out *to buy* bread.
+in order to / so as to | base verb (formal) | We left early *in order to avoid* the traffic.
+so that | subject + can / will / could / would | I wrote it down *so that* I *wouldn't forget*.
+for | noun | I went to the shop *for* some milk.
+so as not to / in order not to | base verb (negative) | We whispered *so as not to wake* the baby.
+--- examples
+I went to the bank *to get* some money. | به بانک رفتم تا پول بگیرم. | Ich bin zur Bank gegangen, um Geld zu holen.
+She's saving money *to buy* a car. | دارد پول جمع می‌کند تا ماشین بخرد. | Sie spart Geld, um ein Auto zu kaufen.
+We left early *in order to avoid* the traffic. | زود راه افتادیم تا به ترافیک نخوریم. | Wir sind früh losgefahren, um den Stau zu vermeiden.
+I'll speak slowly *so that* everyone *can* understand. | آهسته حرف می‌زنم تا همه بفهمند. | Ich spreche langsam, damit alle es verstehen.
+I wrote her number down *so that* I *wouldn't* forget it. | شماره‌اش را یادداشت کردم تا یادم نرود. | Ich habe mir ihre Nummer aufgeschrieben, damit ich sie nicht vergesse.
+He went to the baker's *for* some bread. | برای خریدن نان به نانوایی رفت. | Er ist zum Bäcker gegangen, um Brot zu holen.
+We walked quietly *so as not to wake* the baby. | آرام راه رفتیم تا بچه بیدار نشود. | Wir gingen leise, um das Baby nicht zu wecken.
+What's this button *for*? | این دکمه برای چیست؟ | Wofür ist dieser Knopf?
+"Why are you learning English?" – "*To find* a better job." | «چرا انگلیسی یاد می‌گیری؟» – «برای اینکه کار بهتری پیدا کنم.» | „Warum lernst du Englisch?“ – „Um eine bessere Arbeit zu finden.“
+Turn on the light *so* I *can* see. | چراغ را روشن کن تا ببینم. | Mach das Licht an, damit ich etwas sehe.
+
+=== en-verb-object-infinitive
+level: B1
+cat: verbs
+title.fa: فعل + مفعول + to: I want you to come، let me go
+title.en: Verb + object + infinitive: I want you to come, let me go
+title.de: Verb + Objekt + Infinitiv: I want you to come, let me go
+keys: verb object infinitive, want someone to, would like you to, ask someone to, tell someone to, expect, allow, advise, remind, persuade, encourage, help, make someone do, let someone do, I want that you, want that, می‌خواهم که, از او خواستم, اجازه دادن, مجبور کردن, ich will, dass du, lassen, want that یا want you to, می‌خواهم که تو بیایی به انگلیسی, فرق make و let, help me to یا help me, make me to یا make me
+words: want, would like, expect, allow, persuade, encourage, let
+see: en-gerund-infinitive-basic, en-reported-questions-commands, en-causative
+--- fa
+در فارسی می‌گوییم «می‌خواهم (که) تو بیایی»، یعنی با یک جمله‌ی کامل. در انگلیسی بعد از want و چند فعل دیگر جمله‌ی that نمی‌آید. ساختار این است: فعل + مفعول (شخص) + to + فعل ساده:
+• I want you to come with me.
+• She asked me to help her.
+• My parents expect me to study medicine.
+
+فعل‌های رایج با این ساختار: want، would like، ask، tell، expect، allow، advise، remind، persuade، encourage، invite، teach، warn، need.
+شخص بعد از فعل، ضمیر مفعولی است: me، you، him، her، us، them (نه I، he یا she).
+
+سه فعل بدون to:
+• make + شخص + فعل ساده = مجبور کردن، باعث شدن: The film made me cry.
+• let + شخص + فعل ساده = اجازه دادن: Let me help you.
+• help + شخص + فعل ساده یا to + فعل: Can you help me (to) carry this?
+
+منفی: not قبل از to: I told him not to wait.
+
+اشتباه رایج:
+• that بعد از want، به ترتیب فارسی و آلمانی (ich will, dass du …): I want that you come → I want you to come.
+• ضمیر فاعلی به جای مفعولی: I want he to stay → I want him to stay.
+• to بعد از make و let: She made me to wait → She made me wait. / Let me to explain → Let me explain.
+• suggest با این ساختار: She suggested me to go → She suggested that I go / She suggested going.
+
+نکته: say این ساختار را ندارد؛ برای دستور tell یا ask می‌آید: He said me to sit down → He told me to sit down. در مجهولِ make، to برمی‌گردد: I was made to wait. let مجهول ندارد؛ به جایش be allowed to می‌آید: I was allowed to go.
+--- en
+Persian says "I want that you come", with a full clause. After want and several other verbs English does not use a that-clause. The pattern is verb + object (person) + to + base verb:
+• I want you to come with me.
+• She asked me to help her.
+• My parents expect me to study medicine.
+
+Common verbs with this pattern: want, would like, ask, tell, expect, allow, advise, remind, persuade, encourage, invite, teach, warn, need.
+The person after the verb is an object pronoun: me, you, him, her, us, them (not I, he or she).
+
+Three verbs take no to:
+• make + person + base verb = force or cause: The film made me cry.
+• let + person + base verb = allow: Let me help you.
+• help + person + base verb or to + verb: Can you help me (to) carry this?
+
+Negative: not before to: I told him not to wait.
+
+Common mistake:
+• that after want, following Persian and German word order (ich will, dass du …): I want that you come → I want you to come.
+• a subject pronoun instead of an object pronoun: I want he to stay → I want him to stay.
+• to after make and let: She made me to wait → She made me wait. Let me to explain → Let me explain.
+• suggest with this pattern: She suggested me to go → She suggested that I go / She suggested going.
+
+Note: say does not take this pattern; for orders use tell or ask: He said me to sit down → He told me to sit down. In the passive of make, to comes back: I was made to wait. let has no passive; use be allowed to: I was allowed to go.
+--- de
+Nach want und einigen anderen Verben steht im Englischen kein dass-Satz, sondern Verb + Objekt (Person) + to + Grundform: I want you to come with me (= Ich will, dass du mitkommst). She asked me to help her. My parents expect me to study medicine.
+
+Häufige Verben: want, would like, ask, tell, expect, allow, advise, remind, persuade, encourage, invite, teach, warn, need. Die Person steht als Objektpronomen: me, you, him, her, us, them.
+
+Ohne to: make + Person + Grundform (zwingen, bringen zu): The film made me cry. let + Person + Grundform (lassen, erlauben): Let me help you. help + Person + Grundform oder to: Can you help me (to) carry this? Verneinung: not to: I told him not to wait.
+
+Typischer Fehler:
+• that nach want (wie „dass“): I want that you come → I want you to come.
+• Subjektpronomen statt Objektpronomen: I want he to stay → I want him to stay.
+• to nach make und let: She made me to wait → She made me wait. Let me to explain → Let me explain.
+• suggest mit diesem Muster: She suggested me to go → She suggested that I go.
+
+Hinweis: say hat dieses Muster nicht: He said me to sit down → He told me to sit down. Im Passiv von make steht to: I was made to wait. let hat kein Passiv: I was allowed to go.
+--- summary.fa
+• want، ask، tell، expect و allow + شخص + to + فعل ساده، نه جمله‌ی that: I want you to come.
+• شخص به شکل ضمیر مفعولی می‌آید: I asked him to wait.
+• make و let بدون to می‌آیند و help با to یا بدون آن: She made me wait. / Let me help you.
+• منفی با not to: I told him not to call.
+--- summary.en
+• want, ask, tell, expect and allow + person + to + base verb, not a that-clause: I want you to come.
+• The person is an object pronoun: I asked him to wait.
+• make and let take no to, help takes either: She made me wait. / Let me help you.
+• The negative is not to: I told him not to call.
+--- summary.de
+• want, ask, tell, expect und allow + Person + to + Grundform, kein that-Satz (anders als „dass“): I want you to come.
+• Die Person steht als Objektpronomen: I asked him to wait.
+• make und let ohne to, help mit oder ohne to: She made me wait. / Let me help you.
+• Verneint mit not to: I told him not to call.
+--- table
+verb | pattern | example
+want | want + person + to + verb | I *want you to stay*.
+would like | would like + person + to + verb | I'd *like you to meet* my sister.
+ask | ask + person + to + verb | She *asked me to help*.
+expect | expect + person + to + verb | They *expect us to win*.
+allow | allow + person + to + verb | They *allowed us to leave*.
+make | make + person + verb | He *made me laugh*.
+let | let + person + verb | *Let me go*!
+help | help + person + (to) + verb | I *helped him move*.
+--- examples
+I *want you to* listen carefully. | می‌خواهم با دقت گوش بدهی. | Ich will, dass du genau zuhörst.
+My parents *want me to* become a doctor. | پدر و مادرم می‌خواهند دکتر شوم. | Meine Eltern wollen, dass ich Arzt werde.
+*I'd like you to* meet my brother. | دوست دارم با برادرم آشنا شوی. | Ich möchte dir meinen Bruder vorstellen.
+The teacher *told us not to* talk. | معلم به ما گفت حرف نزنیم. | Die Lehrerin sagte uns, wir sollten nicht reden.
+Nobody *expected him to* win. | هیچ‌کس انتظار نداشت او ببرد. | Niemand hat erwartet, dass er gewinnt.
+My boss *allowed me to* leave early. | رئیسم اجازه داد زودتر بروم. | Mein Chef hat mir erlaubt, früher zu gehen.
+I *persuaded her to* come with us. | راضی‌اش کردم با ما بیاید. | Ich habe sie überredet mitzukommen.
+That film always *makes me cry*. | آن فیلم همیشه گریه‌ام را درمی‌آورد. | Dieser Film bringt mich immer zum Weinen.
+*Let me* pay for the coffee. | بگذار من پول قهوه را بدهم. | Lass mich den Kaffee bezahlen.
+Can you *help me carry* these bags? | می‌توانی کمکم کنی این کیسه‌ها را ببرم؟ | Kannst du mir helfen, diese Taschen zu tragen?

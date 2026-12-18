@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.72 — 2026-12-18
+
+- **Cheat sheets** (Grammar reference → Cheat sheets): every grammar topic on one page — the tables and two to four short tips, in Persian, English or German — to look things up fast, with the full lessons linked at the end. 16 for German (articles in the four cases, pronouns, present, modal verbs, Perfekt, Präteritum, prepositions by case, adjective endings, word order and connectors, Konjunktiv II, passive, verbs with prepositions and more) and 14 for English (all tenses, be/have/do, 72 irregular verbs, pronouns, articles and quantifiers, modals, conditionals, passive, reported speech, relative clauses, gerund or infinitive and more).
+- **Grammar checked from A1 to C1**: every lesson read again against the Goethe and Cambridge syllabuses. Mistakes fixed (passieren is a regular verb; der Name/Gedanke/Glaube follow the n-declension; je … desto translated correctly), explanations written for Persian speakers instead of through German, many lessons got a table, and lessons can now have several tables. 187 lessons now; new ones include places (aus, in, nach, zu, bei), possessive pronouns (meiner, meins), deshalb/trotzdem, conditions without wenn (falls, sofern, es sei denn), participle clauses, was/were, would like, prepositions of place and movement, purpose (to, so that), want someone to do, past perfect continuous, alternatives to if, the more … the better and whoever/whatever.
+- **40 more stories** (now 51 German and 50 English): new graded stories from A1 to B2 — a restaurant order that goes wrong, the market, a lost key, a broken phone before a job interview, a cancelled train, a childcare place, a misunderstanding at work, Christmas with a German family, naturalisation, burnout, caring for a parent from abroad, discrimination when renting, and more.
+
 ## 1.71 — 2026-12-18
 
 - **Offline translation download says why it failed**: when the 60 MB download does not finish, a message now says why — Google's servers refused it (Google blocks these downloads in some countries, such as Iran; a VPN helps), no connection to Google's download servers, waiting for Wi-Fi, or not enough space — with the technical error in small print to send to the developer.

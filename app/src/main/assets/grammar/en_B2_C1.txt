@@ -191,17 +191,17 @@ Hinweis: Nach wish und if only steht im formellen Englisch für alle Personen we
 • آرزو درباره‌ی حال: wish + گذشته‌ی ساده: I wish I knew.
 • حسرت درباره‌ی گذشته: wish + past perfect: I wish I had studied.
 • گلایه از کار کسی و خواستن تغییر: wish + would: I wish you would stop.
-• If only قوی‌تر از wish است؛ بعد از it's time و would rather هم گذشته‌ی ساده می‌آید: It's time we left.
+• If only قوی‌تر از wish است؛ بعد از it's time و would rather + فاعل دیگر هم گذشته‌ی ساده می‌آید: It's time we left. / I'd rather you stayed.
 --- summary.en
 • A wish about the present: wish + past simple: I wish I knew.
 • Regret about the past: wish + past perfect: I wish I had studied.
 • Complaining or wanting someone to change: wish + would: I wish you would stop.
-• If only is stronger than wish; it's time and would rather are also followed by the past: It's time we left.
+• If only is stronger than wish; it's time and would rather + another subject also take the past: It's time we left. / I'd rather you stayed.
 --- summary.de
 • Wunsch zur Gegenwart: wish + past simple: I wish I knew.
 • Bedauern über die Vergangenheit: wish + past perfect: I wish I had studied.
 • Beschwerde oder Wunsch, dass jemand sich ändert: wish + would: I wish you would stop.
-• If only ist stärker als wish; nach it's time und would rather steht ebenfalls die Vergangenheit: It's time we left.
+• If only ist stärker als wish; nach it's time und would rather + anderes Subjekt steht ebenfalls die Vergangenheit: It's time we left. / I'd rather you stayed.
 --- table
 meaning | form | example
 present wish | wish + past simple | I *wish* I *had* a car.
@@ -395,7 +395,7 @@ Typischer Fehler: Zustandsverben wie know, own, believe in der Verlaufsform: Thi
 
 Hinweis: Will you be + -ing? ist höflicher als Will you …?, weil es nur nach Plänen fragt: Will you be needing anything else?
 --- summary.fa
-• آینده‌ی استمراری = will be + فعل ing، برای کاری که در لحظه‌ای از آینده در جریان است: This time tomorrow I'll be flying.
+• آینده‌ی استمراری = will be + فعل با ‎-ing‎، برای کاری که در لحظه‌ای از آینده در جریان است: This time tomorrow I'll be flying.
 • آینده‌ی کامل = will have + اسم مفعول، برای کاری که تا زمانی در آینده تمام شده: By 2030 I will have finished.
 • آینده‌ی کامل استمراری مدت کار تا آن لحظه را نشان می‌دهد: By June I'll have been working here for ten years.
 • معمولاً با by و by the time می‌آید؛ بعد از by the time حال ساده می‌آید، نه will.
@@ -520,7 +520,7 @@ I'm going to *have* my eyes *tested*. | می‌خواهم بروم چشم‌ها
 We *had* the house *painted* last summer. | تابستان گذشته خانه را دادیم رنگ کنند. | Wir haben letzten Sommer das Haus streichen lassen.
 Where do you *get* your hair *cut*? | موهایت را کجا کوتاه می‌کنی؟ | Wo lässt du dir die Haare schneiden?
 He *had* his wallet *stolen* on the train. | کیف پولش را در قطار دزدیدند. | Ihm wurde im Zug das Portemonnaie gestohlen.
-The teacher *made* us *rewrite* the essay. | معلم وادارمان کرد انشا را دوباره بنویسیم. | Die Lehrerin ließ uns den Aufsatz neu schreiben.
+The teacher *made* us *rewrite* the essay. | معلم وادارمان کرد انشا را دوباره بنویسیم. | Die Lehrerin zwang uns, den Aufsatz neu zu schreiben.
 I *got* my brother *to help* me with the move. | برادرم را راضی کردم در اسباب‌کشی کمکم کند. | Ich habe meinen Bruder dazu gebracht, mir beim Umzug zu helfen.
 We're *having* a new kitchen *fitted* next week. | هفته‌ی بعد برایمان آشپزخانه‌ی جدیدی نصب می‌کنند. | Nächste Woche lassen wir eine neue Küche einbauen.
 I'll *have* my secretary *send* you the details. | می‌گویم منشی‌ام جزئیات را برایتان بفرستد. | Ich lasse Ihnen die Einzelheiten von meiner Sekretärin schicken.
@@ -598,7 +598,7 @@ Typischer Fehler: because of oder despite mit ganzem Satz: because of it was rai
 Hinweis: while bedeutet „während“ als Gegensatz (wohingegen) und als Zeit: While I was cooking, he called.
 --- summary.fa
 • although / even though + جمله‌ی کامل: Although it rained, we went out.
-• despite / in spite of + اسم یا فعل ing، نه جمله: Despite the rain, we went out.
+• despite / in spite of + اسم یا فعل با ‎-ing‎، نه جمله: Despite the rain, we went out.
 • however و nevertheless جمله‌ی تازه را شروع می‌کنند و بعدشان کاما می‌آید: It was late. However, we stayed.
 • whereas / while دو چیز را مقایسه می‌کنند؛ because of / due to + اسم، و therefore یعنی در نتیجه.
 --- summary.en
@@ -814,7 +814,7 @@ Hinweis: be married ist ein Zustand (verheiratet sein), get married das Ereignis
 Hinweis: get + Adjektiv (get tired, get angry, get dark) ist ebenfalls eine Zustandsänderung, aber kein Passiv.
 --- summary.fa
 • get + اسم مفعول در گفتار برای اتفاق ناگهانی یا ناخواسته و تغییر حالت: My bike got stolen.
-• need + فعل ing معنای مجهول دارد (= needs to be done): The car needs washing.
+• need + فعل با ‎-ing‎ معنای مجهول دارد (= needs to be done): The car needs washing.
 • مجهول مصدر و ing: to be + اسم مفعول و being + اسم مفعول: I hate being told what to do.
 • فعل‌های لازم مثل happen، arrive و die هیچ‌وقت مجهول نمی‌شوند: The accident happened at night.
 --- summary.en
@@ -1214,6 +1214,418 @@ I haven't read the report yet, but my boss *has*. | من هنوز گزارش ر�
 Visitors were asked to leave their bags at the entrance, and most *did so*. | از بازدیدکنندگان خواسته شد کیف‌هایشان را دم در بگذارند و بیشترشان همین کار را کردند. | Die Besucher wurden gebeten, ihre Taschen am Eingang zu lassen, und die meisten taten das auch.
 These shoes are more comfortable than my old *ones*. | این کفش‌ها از کفش‌های قدیمی‌ام راحت‌ترند. | Diese Schuhe sind bequemer als meine alten.
 
+=== en-past-perfect-continuous
+level: B2
+cat: tenses
+title.fa: گذشته‌ی کامل استمراری: I had been waiting
+title.en: Past perfect continuous: I had been waiting
+title.de: Past perfect continuous: I had been waiting
+keys: past perfect continuous, past perfect progressive, had been doing, had been waiting, had been ing, for, since, how long, ماضی بعید استمراری, گذشته کامل استمراری, Plusquamperfekt, schon seit, hatte gewartet, فرق past perfect و past perfect continuous, یک ساعت بود که منتظر بودم به انگلیسی, had been چیست, مدتی بود که به انگلیسی
+words: had been
+see: en-past-perfect, en-present-perfect-continuous, en-past-continuous
+--- fa
+had been + فعل ‎-ing‎. برای کاری که پیش از یک لحظه در گذشته شروع شده بود و تا آن لحظه (یا تا کمی قبلش) ادامه داشت، با تأکید بر مدت:
+• I had been waiting for an hour when the bus finally came (یک ساعت بود که منتظر بودم که بالاخره اتوبوس آمد).
+• She was tired because she had been working all day.
+
+این همان present perfect continuous است، فقط یک قدم عقب‌تر در گذشته: I've been waiting for an hour (الان) → I'd been waiting for an hour (آن موقع).
+
+• ساخت برای همه‌ی شخص‌ها یکی است: I / she / they had been working. منفی: hadn't been + ‎-ing‎. سؤال: How long had you been waiting?
+• کاربرد دوم: علتِ چیزی که در گذشته دیده می‌شد: The ground was wet. It had been raining.
+• با for، since و How long زیاد می‌آید.
+
+فرق با past perfect ساده: ساده روی نتیجه یا تعداد تأکید دارد (She had written three letters)، استمراری روی مدت و جریان کار (She had been writing letters all morning).
+
+اشتباه رایج:
+• گذشته‌ی استمراری به جای این زمان وقتی مدتِ کار تا یک لحظه مهم است، چون فارسی «منتظر بودم» برای هر دو یکی است: I was waiting for two hours when he arrived → I had been waiting for two hours when he arrived.
+• استمراری کردن فعل‌های حالت (know، like، have به معنی داشتن): I had been knowing her for years → I had known her for years.
+• جا انداختن been: I had waiting for hours → I had been waiting for hours.
+
+نکته: در نقل قول، present perfect continuous و past continuous هم به این زمان می‌روند: "I've been working." → He said he had been working. در گفتار had کوتاه می‌شود: I'd been، she'd been.
+--- en
+had been + -ing for an action that started before a moment in the past and continued up to that moment (or until just before it), stressing duration:
+• I had been waiting for an hour when the bus finally came.
+• She was tired because she had been working all day.
+
+It is the present perfect continuous moved one step back into the past: I've been waiting for an hour (now) → I'd been waiting for an hour (then).
+
+• The form is the same for all persons: I / she / they had been working. Negative: hadn't been + -ing. Question: How long had you been waiting?
+• A second use: the cause of something you could see in the past: The ground was wet. It had been raining.
+• It often goes with for, since and How long.
+
+Simple vs continuous: the simple past perfect stresses the result or number (She had written three letters); the continuous stresses duration and activity (She had been writing letters all morning).
+
+Common mistake:
+• the past continuous when the duration up to a moment matters, because Persian uses one form for both: I was waiting for two hours when he arrived → I had been waiting for two hours when he arrived.
+• the continuous with state verbs (know, like, have meaning possess): I had been knowing her for years → I had known her for years.
+• leaving out been: I had waiting for hours → I had been waiting for hours.
+
+Note: in reported speech the present perfect continuous and the past continuous also become this tense: "I've been working." → He said he had been working. In speech had is shortened: I'd been, she'd been.
+--- de
+had been + -ing: Eine Handlung begann vor einem Zeitpunkt in der Vergangenheit und dauerte bis zu diesem Zeitpunkt an (Betonung auf der Dauer). Deutsch: Plusquamperfekt, oft mit schon: I had been waiting for an hour when the bus finally came (= Ich hatte schon eine Stunde gewartet, als …).
+
+Es ist das present perfect continuous, eine Stufe weiter in der Vergangenheit: I've been waiting (jetzt) → I'd been waiting (damals). Form für alle Personen gleich; Verneinung hadn't been + -ing; Frage: How long had you been waiting? Auch für eine sichtbare Ursache in der Vergangenheit: The ground was wet. It had been raining.
+
+Das einfache past perfect betont Ergebnis oder Anzahl (She had written three letters), die Verlaufsform die Dauer (She had been writing letters all morning).
+
+Typischer Fehler:
+• past continuous statt dieser Form: I was waiting for two hours when he arrived → I had been waiting for two hours when he arrived.
+• Zustandsverben in der Verlaufsform: I had been knowing her for years → I had known her for years.
+• been fehlt: I had waiting for hours → I had been waiting for hours.
+
+Hinweis: In der indirekten Rede wird auch das present perfect continuous zu dieser Form: He said he had been working.
+--- summary.fa
+• ساخت: had been + فعل با ‎-ing‎ برای همه‌ی شخص‌ها: I had been waiting.
+• برای کاری که قبل از یک لحظه در گذشته شروع شده بود و تا آن لحظه ادامه داشت: I had been waiting for an hour when the bus came.
+• برای علتِ چیزی که در گذشته دیده می‌شد: The ground was wet. It had been raining.
+• فعل‌های حالت (know، like) استمراری نمی‌شوند: I had known her for years.
+--- summary.en
+• Form: had been + -ing for all persons: I had been waiting.
+• For an action that started before a past moment and continued up to it: I had been waiting for an hour when the bus came.
+• For the cause of something seen in the past: The ground was wet. It had been raining.
+• State verbs (know, like) stay simple: I had known her for years.
+--- summary.de
+• Form: had been + -ing für alle Personen: I had been waiting.
+• Für eine Handlung, die vor einem Zeitpunkt in der Vergangenheit begann und bis dahin andauerte: I had been waiting for an hour when the bus came.
+• Für die Ursache von etwas, das man damals sah: The ground was wet. It had been raining.
+• Zustandsverben (know, like) bleiben einfach: I had known her for years.
+--- table
+form | example
+positive | I *had been waiting* for an hour.
+negative | She *hadn't been sleeping* well.
+question | How long *had* you *been working* there?
+short form | *They'd been running*, so they were hot.
+--- table
+now: present perfect continuous | then: past perfect continuous
+I'm tired. I *have been working* all day. | I was tired. I *had been working* all day.
+I *have been waiting* for an hour. | I *had been waiting* for an hour when he came.
+--- examples
+I *had been waiting* for an hour when the bus finally came. | یک ساعت منتظر بودم تا بالاخره اتوبوس آمد. | Ich hatte schon eine Stunde gewartet, als der Bus endlich kam.
+She was tired because she *had been working* all day. | خسته بود چون تمام روز کار کرده بود. | Sie war müde, weil sie den ganzen Tag gearbeitet hatte.
+The ground was wet. It *had been raining*. | زمین خیس بود. باران آمده بود. | Der Boden war nass. Es hatte geregnet.
+How long *had* you *been living* there before you moved? | قبل از اینکه اسباب‌کشی کنی، چند وقت آنجا زندگی کرده بودی؟ | Wie lange hattest du dort gewohnt, bevor du umgezogen bist?
+His eyes were red – he *had been crying*. | چشم‌هایش قرمز بود – گریه کرده بود. | Seine Augen waren rot – er hatte geweint.
+We *had been driving* for six hours, so we stopped for a rest. | شش ساعت رانندگی کرده بودیم، برای همین ایستادیم تا استراحت کنیم. | Wir waren sechs Stunden gefahren, deshalb machten wir eine Pause.
+I *hadn't been sleeping* well, so I went to the doctor. | مدتی بود خوب نمی‌خوابیدم، برای همین پیش دکتر رفتم. | Ich hatte länger schlecht geschlafen, deshalb ging ich zum Arzt.
+They *had been going out* for three years before they got married. | قبل از ازدواج سه سال با هم دوست بودند. | Sie waren drei Jahre zusammen gewesen, bevor sie heirateten.
+She *had been learning* German for two years before she moved to Berlin. | قبل از اینکه به برلین برود، دو سال آلمانی یاد گرفته بود. | Sie hatte zwei Jahre Deutsch gelernt, bevor sie nach Berlin zog.
+He said he *had been working* late. | گفت تا دیروقت کار می‌کرده است. | Er sagte, er habe lange gearbeitet.
+
+=== en-if-alternatives
+level: B2
+cat: conditionals
+title.fa: جایگزین‌های if: unless، as long as، provided، in case، otherwise، even if
+title.en: Alternatives to if: unless, as long as, provided that, in case, otherwise, even if
+title.de: Alternativen zu if: unless, as long as, provided that, in case, otherwise, even if
+keys: unless, as long as, so long as, provided, providing, provided that, on condition that, in case, otherwise, or else, even if, supposing, suppose, what if, assuming, به شرطی که, مگر اینکه, محض احتیاط, وگرنه, حتی اگر, فرض کن, es sei denn, solange, vorausgesetzt, falls, sonst, selbst wenn, angenommen, فرق in case و if, فرق unless و if not, مگر اینکه به انگلیسی, وگرنه به انگلیسی, به شرطی که به انگلیسی
+words: unless, provided, providing, otherwise, supposing, in case, even if
+see: en-conditionals-0-1, en-conditional-2, en-purpose, en-linking-contrast
+--- fa
+به جای if کلمه‌های دیگری هم داریم که معنی دقیق‌تری می‌دهند. قاعده‌ی زمان همان قاعده‌ی شرطی‌هاست: برای آینده بعدشان حال ساده می‌آید، نه will.
+
+• unless = مگر اینکه، اگر … نه: You won't pass unless you study (= if you don't study).
+• as long as / so long as / provided (that) / providing (that) = به شرطی که، فقط اگر: You can use my car as long as you bring it back tonight. provided رسمی‌تر است.
+• in case = محض احتیاط، اگر لازم شد (کار را از قبل انجام می‌دهیم): Take an umbrella in case it rains.
+• otherwise / or (else) = وگرنه: Hurry up, otherwise we'll be late.
+• even if = حتی اگر (نتیجه فرقی نمی‌کند): I'll go even if it rains.
+• supposing / suppose / what if = فرض کن، اگر … چه؟ (برای تصور یک موقعیت): Supposing you lost your job, what would you do? / What if he doesn't come?
+
+فرق in case و if:
+• Take an umbrella if it rains = اگر باران آمد، چتر بردار (اول باران، بعد چتر).
+• Take an umbrella in case it rains = الان چتر بردار، چون شاید باران بیاید.
+
+• on condition that خیلی رسمی است و در قرارداد و قانون می‌آید: He was released on condition that he left the country.
+• otherwise بعد از یک جمله‌ی کامل می‌آید و بعدش هر زمانی ممکن است: I wrote it down; otherwise I would have forgotten.
+
+اشتباه رایج:
+• فعل منفی بعد از unless؛ unless خودش منفی است: Unless you don't hurry, … → Unless you hurry, …
+• will بعد از این کلمه‌ها برای آینده: as long as you will be careful → as long as you are careful. / in case it will rain → in case it rains.
+• in case برای شرطِ واقعی، به جای if: We'll cancel the trip in case it rains (یعنی همین الان لغوش می‌کنیم) → We'll cancel the trip if it rains.
+
+نکته: provided و as long as برای شرطی‌اند که برای گوینده مهم است (اجازه با شرط). در نوشته‌ی رسمی but for + اسم یعنی «اگر … نبود»: But for your help, we would have failed.
+--- en
+Several words can replace if and make the meaning more exact. The tense rule is the same as in conditionals: for the future use the present simple after them, not will.
+
+• unless = except if, if … not: You won't pass unless you study (= if you don't study).
+• as long as / so long as / provided (that) / providing (that) = only if, on the condition that: You can use my car as long as you bring it back tonight. provided is more formal.
+• in case = as a precaution, because something might happen: Take an umbrella in case it rains.
+• otherwise / or (else) = if not, then …: Hurry up, otherwise we'll be late.
+• even if = it makes no difference whether: I'll go even if it rains.
+• supposing / suppose / what if = imagine that: Supposing you lost your job, what would you do? What if he doesn't come?
+
+in case vs if:
+• Take an umbrella if it rains = take one only when it starts raining.
+• Take an umbrella in case it rains = take one now, because it might rain.
+
+• on condition that is very formal, used in contracts and law: He was released on condition that he left the country.
+• otherwise follows a complete sentence, and any tense can come after it: I wrote it down; otherwise I would have forgotten.
+
+Common mistake:
+• a negative verb after unless, which is already negative: Unless you don't hurry, … → Unless you hurry, …
+• will after these words for the future: as long as you will be careful → as long as you are careful. in case it will rain → in case it rains.
+• in case for a real condition instead of if: We'll cancel the trip in case it rains (= we'll cancel it now) → We'll cancel the trip if it rains.
+
+Note: provided and as long as express a condition the speaker cares about (permission with a condition). In formal writing but for + noun means "if it hadn't been for": But for your help, we would have failed.
+--- de
+Statt if gibt es genauere Wörter. Für die Zukunft steht danach das Präsens, nicht will.
+
+• unless = es sei denn, wenn … nicht: You won't pass unless you study.
+• as long as / so long as / provided (that) / providing (that) = solange, vorausgesetzt, dass: You can use my car as long as you bring it back tonight.
+• in case = für den Fall, dass (Vorsichtsmaßnahme): Take an umbrella in case it rains.
+• otherwise / or (else) = sonst: Hurry up, otherwise we'll be late.
+• even if = selbst wenn: I'll go even if it rains.
+• supposing / suppose / what if = angenommen, was ist, wenn: What if he doesn't come?
+
+in case oder if? Take an umbrella if it rains = nimm einen Schirm, wenn es regnet (erst dann). Take an umbrella in case it rains = nimm jetzt einen Schirm mit, falls es regnet. on condition that ist sehr formell (Verträge, Gesetze).
+
+Typischer Fehler:
+• Verneinung nach unless: Unless you don't hurry, … → Unless you hurry, …
+• will nach diesen Wörtern: as long as you will be careful → as long as you are careful.
+• in case statt if für eine echte Bedingung: We'll cancel the trip in case it rains → We'll cancel the trip if it rains.
+
+Hinweis: Das deutsche „falls“ entspricht meist if, nur bei Vorsichtsmaßnahmen in case. Formell: But for your help, we would have failed (= Ohne deine Hilfe …).
+--- summary.fa
+• unless = مگر اینکه، اگر … نه؛ بعدش فعل مثبت می‌آید: I won't go unless you come.
+• as long as و provided (that) = به شرطی که: You can stay as long as you're quiet.
+• in case = محض احتیاط، کاری را از قبل انجام دادن: Take a coat in case it gets cold.
+• otherwise = وگرنه، even if = حتی اگر؛ برای آینده بعد از همه‌ی این‌ها حال ساده می‌آید، نه will.
+--- summary.en
+• unless = if … not; the verb after it is positive: I won't go unless you come.
+• as long as and provided (that) = only if: You can stay as long as you're quiet.
+• in case = as a precaution, doing something beforehand: Take a coat in case it gets cold.
+• otherwise = if not, even if = it doesn't matter whether; for the future use the present simple after all of them, not will.
+--- summary.de
+• unless = es sei denn, wenn … nicht; danach ein bejahtes Verb: I won't go unless you come.
+• as long as und provided (that) = solange, vorausgesetzt: You can stay as long as you're quiet.
+• in case = für den Fall, dass (Vorsichtsmaßnahme im Voraus): Take a coat in case it gets cold.
+• otherwise = sonst, even if = selbst wenn; für die Zukunft danach das Präsens, nicht will.
+--- table
+word | meaning | example
+unless | if … not | I won't go *unless* you come.
+as long as | only if | You can stay *as long as* you're quiet.
+provided (that) | only if (formal) | *Provided* it's sunny, we'll eat outside.
+in case | as a precaution | Take a coat *in case* it gets cold.
+otherwise | if not, then … | Hurry, *otherwise* we'll be late.
+even if | it makes no difference whether | I'll go *even if* it rains.
+supposing | imagine that | *Supposing* you lost your job?
+--- examples
+I won't go to the party *unless* you come with me. | به مهمانی نمی‌روم مگر اینکه تو هم با من بیایی. | Ich gehe nicht zur Party, es sei denn, du kommst mit.
+You can borrow my laptop *as long as* you're careful with it. | می‌توانی لپ‌تاپم را قرض بگیری، به شرطی که مراقبش باشی. | Du kannst meinen Laptop leihen, solange du vorsichtig damit bist.
+*Provided that* the weather is good, the match will start at three. | به شرط خوب بودن هوا، مسابقه ساعت سه شروع می‌شود. | Vorausgesetzt, das Wetter ist gut, beginnt das Spiel um drei.
+Take some cash *in case* the shop doesn't accept cards. | کمی پول نقد بردار، شاید مغازه کارت قبول نکند. | Nimm etwas Bargeld mit, falls der Laden keine Karten annimmt.
+I'll write down the address *in case* I forget it. | آدرس را یادداشت می‌کنم که اگر یادم رفت، داشته باشمش. | Ich schreibe mir die Adresse auf, falls ich sie vergesse.
+Hurry up, *otherwise* we'll miss the train. | عجله کن، وگرنه به قطار نمی‌رسیم. | Beeil dich, sonst verpassen wir den Zug.
+*Even if* I had the money, I wouldn't buy that car. | حتی اگر پولش را داشتم، آن ماشین را نمی‌خریدم. | Selbst wenn ich das Geld hätte, würde ich dieses Auto nicht kaufen.
+*Supposing* you won the lottery, what would you do first? | فرض کن لاتاری را می‌بردی، اول چه کار می‌کردی؟ | Angenommen, du würdest im Lotto gewinnen, was würdest du zuerst machen?
+*What if* nobody comes to the party? | اگر هیچ‌کس به مهمانی نیاید چه؟ | Was ist, wenn niemand zur Party kommt?
+*Unless* it stops raining soon, the match will be cancelled. | اگر باران زود بند نیاید، مسابقه لغو می‌شود. | Wenn es nicht bald aufhört zu regnen, wird das Spiel abgesagt.
+
+=== en-comparison-advanced
+level: B2
+cat: adjectives
+title.fa: مقایسه‌ی پیشرفته: the more … the better، twice as … as، colder and colder
+title.en: Advanced comparison: the more … the better, twice as … as, colder and colder
+title.de: Vergleiche für Fortgeschrittene: the more … the better, twice as … as, colder and colder
+keys: the more the better, the + comparative, double comparative, bigger and bigger, more and more, twice as, three times as, half as, as many as, as much as, nowhere near as, not nearly as, far, much, a lot, slightly, by far, the same as, similar to, different from, هر چه بیشتر بهتر, هرچه … بهتر, روزبه‌روز, دو برابر, سه برابر, je mehr desto, immer größer, doppelt so, mit Abstand, هرچه بیشتر به انگلیسی, دو برابر به انگلیسی, روز به روز گران‌تر به انگلیسی, the more the better یعنی چه, twice bigger یا twice as big
+words: the more, twice, by far, nowhere near
+see: en-comparatives, en-so-such-too-enough
+--- fa
+در درس «مقایسه‌ی صفت‌ها» شکل‌های پایه آمد (bigger، the best، as … as). این درس ساختارهای پیشرفته‌تر را نشان می‌دهد:
+
+• the + صفت تفضیلی …، the + صفت تفضیلی … = «هرچه …، …تر»: The more you practise, the better you get (هرچه بیشتر تمرین کنی، بهتر می‌شوی). شکل کوتاه: The sooner, the better.
+• صفت تفضیلی + and + همان صفت = «روزبه‌روز …تر»: It's getting colder and colder. با صفت بلند: more and more expensive.
+• twice / three times / half + as … as = دو برابر، سه برابر، نصف: This flat is twice as big as ours. با اسم: as much / as many … as: He earns twice as much as I do.
+• اندازه‌ی فرق: much، far، a lot = خیلی؛ slightly، a bit، a little = کمی؛ no = هیچ: far more expensive، slightly older، no better.
+• not nearly as / nowhere near as = اصلاً به اندازه‌ی … نیست: The film was nowhere near as good as the book.
+• by far + صفت عالی = با فاصله‌ی زیاد: It's by far the best restaurant in town.
+• حرف اضافه‌های ثابت: the same as، similar to، different from: My phone is the same as yours.
+
+اشتباه رایج:
+• جا انداختن the در ساختار «هرچه …»، چون فارسی کلمه‌ای جای آن ندارد: More you study, more you learn → The more you study, the more you learn.
+• very با صفت تفضیلی، چون «خیلی بزرگ‌تر» در فارسی با «خیلی» است: very bigger → much bigger / far bigger.
+• ترجمه‌ی کلمه‌به‌کلمه‌ی «دو برابر بزرگ‌تر»: twice bigger than ours → twice as big as ours.
+• like بعد از the same: the same like yours → the same as yours.
+
+نکته: less هم با همین ساختارها می‌آید: The less you worry, the happier you'll be. بعد از as … as و than در گفتار ضمیر مفعولی می‌آید (as tall as me) و در نوشته‌ی رسمی ضمیر فاعلی + فعل (as tall as I am).
+--- en
+The basic lesson on comparison covered bigger, the best and as … as. This lesson shows more advanced patterns:
+
+• the + comparative …, the + comparative … = one thing changes together with another: The more you practise, the better you get. Short form: The sooner, the better.
+• comparative + and + comparative = a continuing change: It's getting colder and colder. With long adjectives: more and more expensive.
+• twice / three times / half + as … as: This flat is twice as big as ours. With nouns: as much / as many … as: He earns twice as much as I do.
+• Size of the difference: much, far, a lot (big); slightly, a bit, a little (small); no (none): far more expensive, slightly older, no better.
+• not nearly as / nowhere near as = not at all as: The film was nowhere near as good as the book.
+• by far + superlative = clearly the most: It's by far the best restaurant in town.
+• Fixed prepositions: the same as, similar to, different from: My phone is the same as yours.
+
+Common mistake:
+• leaving out the in "the more …, the more …", because Persian has no word for it: More you study, more you learn → The more you study, the more you learn.
+• very with a comparative, because Persian uses "خیلی" for both: very bigger → much bigger / far bigger.
+• translating "twice bigger" word for word: twice bigger than ours → twice as big as ours.
+• like after the same: the same like yours → the same as yours.
+
+Note: less works in the same patterns: The less you worry, the happier you'll be. After as … as and than, speech uses object pronouns (as tall as me); formal writing uses subject + verb (as tall as I am).
+--- de
+Aufbauend auf der Steigerung (bigger, the best, as … as):
+
+• the + Komparativ …, the + Komparativ … = je …, desto …: The more you practise, the better you get. Kurz: The sooner, the better (= je früher, desto besser).
+• Komparativ + and + Komparativ = immer …: It's getting colder and colder (= immer kälter). Lange Adjektive: more and more expensive.
+• twice / three times / half + as … as = doppelt / dreimal / halb so … wie: This flat is twice as big as ours. Mit Nomen: as much / as many … as.
+• Grad des Unterschieds: much, far, a lot (viel); slightly, a bit (etwas); no (nicht): far more expensive, slightly older.
+• not nearly as / nowhere near as = bei Weitem nicht so: The film was nowhere near as good as the book.
+• by far + Superlativ = mit Abstand: It's by far the best restaurant in town.
+• Feste Präpositionen: the same as, similar to, different from.
+
+Typischer Fehler:
+• the fehlt: More you study, more you learn → The more you study, the more you learn.
+• very + Komparativ: very bigger → much bigger.
+• twice bigger than ours → twice as big as ours.
+• the same like yours → the same as yours.
+
+Hinweis: Auch mit less: The less you worry, the happier you'll be.
+--- summary.fa
+• the + صفت تفضیلی، the + صفت تفضیلی = هرچه …، …تر: The more you practise, the better you get.
+• صفت تفضیلی + and + همان صفت = روزبه‌روز …تر: It's getting colder and colder.
+• twice / three times + as … as برای چند برابر: This flat is twice as big as ours.
+• much / far / a lot برای فرق زیاد و slightly / a bit برای فرق کم، نه very: far more expensive.
+--- summary.en
+• the + comparative, the + comparative = one thing changes with another: The more you practise, the better you get.
+• comparative + and + comparative = a continuing change: It's getting colder and colder.
+• twice / three times + as … as for multiples: This flat is twice as big as ours.
+• much / far / a lot for a big difference, slightly / a bit for a small one, never very: far more expensive.
+--- summary.de
+• the + Komparativ, the + Komparativ = je …, desto …: The more you practise, the better you get.
+• Komparativ + and + Komparativ = immer …: It's getting colder and colder.
+• twice / three times + as … as = doppelt / dreimal so … wie: This flat is twice as big as ours.
+• much / far / a lot für großen, slightly / a bit für kleinen Unterschied, nie very: far more expensive.
+--- table
+structure | meaning | example
+the + -er …, the + -er … | one thing changes with another | *The more* you read, *the more* you learn.
+-er and -er | a continuing change | It's getting *colder and colder*.
+twice as … as | two times | Ours is *twice as big as* yours.
+much / far + -er | a big difference | It's *much cheaper* online.
+slightly / a bit + -er | a small difference | She's *slightly older* than me.
+nowhere near as … as | not at all as | It's *nowhere near as good as* the book.
+by far + superlative | clearly the most | It's *by far the best* café here.
+--- examples
+*The more* you practise, *the better* you get. | هرچه بیشتر تمرین کنی، بهتر می‌شوی. | Je mehr du übst, desto besser wirst du.
+*The sooner*, *the better*. | هرچه زودتر، بهتر. | Je früher, desto besser.
+English is becoming *more and more* important. | انگلیسی روزبه‌روز مهم‌تر می‌شود. | Englisch wird immer wichtiger.
+The days are getting *shorter and shorter*. | روزها هر روز کوتاه‌تر می‌شوند. | Die Tage werden immer kürzer.
+Their house is *twice as big as* ours. | خانه‌ی آن‌ها دو برابر خانه‌ی ماست. | Ihr Haus ist doppelt so groß wie unseres.
+He earns *three times as much as* I do. | سه برابر من درآمد دارد. | Er verdient dreimal so viel wie ich.
+The train is *far more* comfortable than the bus. | قطار خیلی راحت‌تر از اتوبوس است. | Der Zug ist viel bequemer als der Bus.
+The second film was *nowhere near as good as* the first. | فیلم دوم اصلاً به خوبی فیلم اول نبود. | Der zweite Film war bei Weitem nicht so gut wie der erste.
+This is *by far the most* difficult exam I've ever taken. | این با فاصله سخت‌ترین امتحانی است که تا حالا داده‌ام. | Das ist mit Abstand die schwerste Prüfung, die ich je geschrieben habe.
+*The less* you worry, *the happier* you'll be. | هرچه کمتر نگران باشی، شادتر خواهی بود. | Je weniger du dir Sorgen machst, desto glücklicher wirst du sein.
+
+=== en-wh-ever
+level: B2
+cat: pronouns
+title.fa: whoever، whatever، wherever، however و no matter: هر کس، هر چه، هر جا
+title.en: whoever, whatever, wherever, however and no matter
+title.de: whoever, whatever, wherever, however und no matter: wer auch immer, was auch immer
+keys: whoever, whatever, whichever, wherever, whenever, however, no matter what, no matter how, no matter who, no matter where, -ever, هر کس, هر چه, هر جا, هر وقت, هر قدر, هر کدام, مهم نیست, wer auch immer, was auch immer, wo auch immer, wann immer, egal, هر چه بخواهی به انگلیسی, هر جا بروی به انگلیسی, however به معنی هر قدر, فرق whatever و what, هر کاری بکنی به انگلیسی
+words: whoever, whatever, whichever, wherever, whenever, no matter
+see: en-question-words, en-relative-clauses, en-linking-contrast
+--- fa
+با اضافه کردن ‎-ever‎ به کلمه‌های پرسشی، معنای «هر … که» یا «مهم نیست چه …» ساخته می‌شود:
+• whoever = هر کس که: Whoever finishes first wins.
+• whatever = هر چه، هر چیزی که: Take whatever you need.
+• whichever = هر کدام (از چند گزینه‌ی معلوم): Choose whichever colour you like.
+• wherever = هر جا: Sit wherever you want.
+• whenever = هر وقت، هر بار که: Call me whenever you like. / Whenever I see her, she smiles.
+• however + صفت یا قید = هر قدر هم که: However hard I try, I can't remember his name.
+
+no matter + who / what / where / when / how همان معنی را دارد، با تأکید بیشتر: No matter what you say, I won't change my mind = Whatever you say, I won't change my mind.
+
+• برای آینده بعد از این کلمه‌ها حال ساده می‌آید، نه will: Whatever happens, I'll support you.
+• در نوشته‌ی رسمی گاهی may می‌آید: However difficult it may be, we must try.
+• در گفتار، Whatever. به تنهایی یعنی «فرقی نمی‌کند / هر چه» و کمی بی‌حوصله یا بی‌ادبانه است.
+
+اشتباه رایج:
+• ترتیب کلمات بعد از however؛ صفت یا قید باید بلافاصله بعدش بیاید: However I try hard, … → However hard I try, …
+• what به جای whatever برای «هر چه»: What you decide, I'll help you → Whatever you decide, I'll help you.
+• will بعد از whenever و wherever برای آینده: Call me whenever you will need me → Call me whenever you need me.
+• جا انداختن کلمه‌ی پرسشی بعد از no matter: No matter you say, … → No matter what you say, …
+
+نکته: however دو معنی دارد: «با این حال» (اول جمله و با ویرگول: However, it was too late) و «هر قدر» (با صفت و بدون ویرگول: However late it is, call me).
+--- en
+Adding -ever to question words gives the meaning "any … that" or "it doesn't matter which …":
+• whoever = any person who: Whoever finishes first wins.
+• whatever = anything that: Take whatever you need.
+• whichever = any one of a known set: Choose whichever colour you like.
+• wherever = any place: Sit wherever you want.
+• whenever = any time, every time: Call me whenever you like. Whenever I see her, she smiles.
+• however + adjective or adverb = to whatever degree: However hard I try, I can't remember his name.
+
+no matter + who / what / where / when / how means the same, with more emphasis: No matter what you say, I won't change my mind = Whatever you say, I won't change my mind.
+
+• For the future use the present simple after these words, not will: Whatever happens, I'll support you.
+• Formal writing sometimes adds may: However difficult it may be, we must try.
+• In speech, "Whatever." on its own means "I don't care" and can sound rude.
+
+Common mistake:
+• word order after however; the adjective or adverb comes straight after it: However I try hard, … → However hard I try, …
+• what instead of whatever for "anything that": What you decide, I'll help you → Whatever you decide, I'll help you.
+• will after whenever or wherever for the future: Call me whenever you will need me → Call me whenever you need me.
+• leaving out the question word after no matter: No matter you say, … → No matter what you say, …
+
+Note: however has two meanings: "but, nevertheless" (at the start, with a comma: However, it was too late) and "to whatever degree" (with an adjective, no comma: However late it is, call me).
+--- de
+-ever an einem Fragewort bedeutet „… auch immer“:
+• whoever = wer auch immer: Whoever finishes first wins.
+• whatever = was auch immer, alles, was: Take whatever you need.
+• whichever = welcher auch immer (aus einer bekannten Auswahl): Choose whichever colour you like.
+• wherever = wo / wohin auch immer: Sit wherever you want.
+• whenever = wann immer, jedes Mal wenn: Whenever I see her, she smiles.
+• however + Adjektiv/Adverb = wie … auch immer, so … auch: However hard I try, I can't remember his name.
+
+no matter + who / what / where / how = egal, wer / was / wo / wie: No matter what you say, I won't change my mind. Für die Zukunft steht danach das Präsens: Whatever happens, I'll support you.
+
+Typischer Fehler:
+• Wortstellung nach however: However I try hard → However hard I try.
+• what statt whatever: What you decide, I'll help you → Whatever you decide, I'll help you.
+• will nach whenever: whenever you will need me → whenever you need me.
+• Fragewort fehlt nach no matter: No matter you say → No matter what you say.
+
+Hinweis: however = jedoch (mit Komma am Satzanfang) oder = wie … auch (mit Adjektiv): However late it is, call me.
+--- summary.fa
+• ‎-ever‎ + کلمه‌ی پرسشی = «هر … که»: whoever (هر کس)، whatever (هر چه)، wherever (هر جا)، whenever (هر وقت): Take whatever you need.
+• however + صفت = هر قدر هم که: However hard I try, I can't do it.
+• no matter + what / who / how همان معنی را با تأکید بیشتر دارد: No matter what you say, I'm going.
+• برای آینده بعدشان حال ساده می‌آید، نه will: Whatever happens, I'll help you.
+--- summary.en
+• -ever + question word = "any … that": whoever, whatever, wherever, whenever: Take whatever you need.
+• however + adjective = to whatever degree: However hard I try, I can't do it.
+• no matter + what / who / how means the same, more strongly: No matter what you say, I'm going.
+• For the future use the present simple after them, not will: Whatever happens, I'll help you.
+--- summary.de
+• -ever + Fragewort = „… auch immer“: whoever, whatever, wherever, whenever: Take whatever you need.
+• however + Adjektiv = wie … auch immer: However hard I try, I can't do it.
+• no matter + what / who / how = egal, was / wer / wie: No matter what you say, I'm going.
+• Für die Zukunft danach das Präsens, nicht will: Whatever happens, I'll help you.
+--- table
+word | meaning | example
+whoever | any person who | *Whoever* calls, say I'm out.
+whatever | anything that | Eat *whatever* you like.
+whichever | any one of a set | Take *whichever* you want.
+wherever | any place | I'll find you *wherever* you go.
+whenever | any time, every time | Come *whenever* you're free.
+however + adjective | to any degree | *However hard* I try, I fail.
+no matter + wh- | it is not important | *No matter what* happens, stay calm.
+--- examples
+*Whoever* wins the game gets a prize. | هر کس بازی را ببرد جایزه می‌گیرد. | Wer das Spiel gewinnt, bekommt einen Preis.
+You can have *whatever* you want for your birthday. | برای تولدت هر چه بخواهی می‌توانی داشته باشی. | Du kannst zum Geburtstag haben, was du willst.
+*Whatever* happens, I'll always be your friend. | هر اتفاقی بیفتد، همیشه دوستت می‌مانم. | Was auch immer passiert, ich bleibe immer dein Freund.
+My dog follows me *wherever* I go. | سگم هر جا بروم دنبالم می‌آید. | Mein Hund folgt mir, wohin ich auch gehe.
+*Whenever* I visit my grandmother, she cooks for me. | هر وقت به مادربزرگم سر می‌زنم، برایم غذا می‌پزد. | Immer wenn ich meine Großmutter besuche, kocht sie für mich.
+There are two roads – take *whichever* is shorter. | دو راه هست – هر کدام کوتاه‌تر است برو. | Es gibt zwei Wege – nimm den, der kürzer ist.
+*However hard* I try, I can't open this jar. | هر قدر هم زور می‌زنم، نمی‌توانم در این شیشه را باز کنم. | So sehr ich mich auch anstrenge, ich bekomme dieses Glas nicht auf.
+*No matter what* you say, I'm not going. | هر چه بگویی، من نمی‌روم. | Egal, was du sagst, ich gehe nicht.
+*No matter how* tired she is, she always reads before bed. | هر قدر هم خسته باشد، همیشه قبل از خواب کتاب می‌خواند. | Egal wie müde sie ist, sie liest immer vor dem Schlafen.
+Call me *whenever* you need help. | هر وقت کمک لازم داشتی به من زنگ بزن. | Ruf mich an, wann immer du Hilfe brauchst.
+
 === en-participle-clauses
 level: C1
 cat: sentences
@@ -1289,7 +1701,7 @@ Hinweis: Ist die erste Handlung ganz vor der zweiten abgeschlossen, ist Having +
 
 Hinweis: Diese Konstruktionen sind vor allem schriftlich. Gesprochen benutzt man meist einen ganzen Nebensatz: Because I felt tired, I went to bed.
 --- summary.fa
-• ing برای کار فعال هم‌زمان یا دلیل: Feeling tired, I went to bed early.
+• ‎-ing‎ برای کار فعال هم‌زمان یا دلیل: Feeling tired, I went to bed early.
 • Having + اسم مفعول برای کاری که قبلاً تمام شده: Having finished my work, I went home.
 • اسم مفعول معنای مجهول دارد و جمله‌ی موصولی را هم کوتاه می‌کند: a book written by a child.
 • فاعل بخش کوتاه‌شده و جمله‌ی اصلی باید یکی باشد؛ وگرنه «فاعل آویزان» است.
@@ -1721,7 +2133,7 @@ Hinweis: suggest im Sinne von „darauf hindeuten“ steht mit normaler Zeitform
 
 Hinweis: Im Deutschen drückt man das meist mit dass + Indikativ oder mit sollen aus, nicht mit Konjunktiv I.
 --- summary.fa
-• بعد از suggest، insist، demand و recommend که، فعل به شکل ساده می‌آید و s نمی‌گیرد: I suggest that he go.
+• بعد از suggest، insist، demand و recommend + that فعل به شکل ساده می‌آید و ‎-s‎ نمی‌گیرد: I suggest that he go.
 • بعد از it is essential / important / vital that هم همین‌طور: It is vital that she be there.
 • منفی با not + فعل ساده، بدون do: We insisted that he not leave.
 • If I were و as if برای حالت غیرواقعی؛ در انگلیسی بریتانیایی should + فعل هم رایج است: I suggest that he should go.

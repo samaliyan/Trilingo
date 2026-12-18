@@ -8,7 +8,7 @@ title.en: The verb to be: am, is, are
 title.de: Das Verb to be: am, is, are
 keys: be, am, is, are, I'm, you're, isn't, aren't, بودن, هستم, sein, short answer, جواب کوتاه, Kurzantwort, am یا is یا are, کی از is استفاده کنم, فرق am و is و are, سن را به انگلیسی چطور بگویم
 words: be, am, is, are, isn't, aren't, i'm, you're, he's, she's, it's, we're, they're
-see: en-present-simple, en-past-simple, en-there-is
+see: en-present-simple, en-was-were, en-past-simple, en-there-is
 --- fa
 to be یعنی «بودن» و سه شکل در زمان حال دارد: I am، he/she/it is، you/we/they are.
 
@@ -100,6 +100,106 @@ My son *is* ten years old. | پسرم ده ساله است. | Mein Sohn ist zehn
 *They're* my parents. | آن‌ها پدر و مادر من هستند. | Das sind meine Eltern.
 *It's* cold outside. | بیرون سرد است. | Draußen ist es kalt.
 Where *are* my keys? | کلیدهایم کجاست؟ | Wo sind meine Schlüssel?
+
+=== en-was-were
+level: A1
+cat: verbs
+title.fa: گذشته‌ی be: was و were (بودم، بود، بودند)
+title.en: The past of be: was, were
+title.de: Die Vergangenheit von be: was, were
+keys: was, were, wasn't, weren't, past of be, گذشته be, بودم, بودی, بود, بودیم, بودند, نبودم, war, waren, Vergangenheit von sein, was born, به دنیا آمدم, فرق was و were, was یا were, بودم به انگلیسی چه می‌شود, کجا بودی را چطور بپرسم, به دنیا آمدن به انگلیسی
+words: was, were, wasn't, weren't, born
+see: en-be, en-past-simple, en-there-is
+--- fa
+گذشته‌ی be فقط دو شکل دارد: was برای I، he، she، it و were برای you، we، they: I was tired. They were at home.
+
+• منفی: wasn't / weren't: I wasn't at work yesterday.
+• سؤال: was یا were اول جمله می‌آید: Were you at home? Where was she?
+• جواب کوتاه: Was it good? – Yes, it was. / No, it wasn't.
+
+با was و were از did استفاده نمی‌شود: Were you tired? (نه Did you be tired?). I wasn't hungry (نه I didn't be hungry).
+
+کاربردش مثل am/is/are است، فقط برای گذشته: سن، حال، شغل، جا و هوا: I was ten. It was cold. My father was a teacher. We were in Shiraz last week.
+
+«به دنیا آمدن» در انگلیسی با be ساخته می‌شود: I was born in 1990 (نه I born یا I am born in 1990).
+
+گذشته‌ی there is / there are هم there was / there were است: There was a problem. There were many people.
+
+اشتباه رایج:
+• جا انداختن was / were، چون در فارسی «بودن» گاهی فقط یک پسوند کوتاه است («خسته بودم»): I tired yesterday → I was tired yesterday.
+• was با you، we، they: You was late → You were late. We was at home → We were at home.
+• did با be: Did you be at home? → Were you at home? I didn't be there → I wasn't there.
+
+نکته: you حتی برای یک نفر were می‌گیرد: Where were you, Ali? کلمه‌های زمانی رایج: yesterday، last night، last week، two days ago، in 2010.
+--- en
+The past of be has only two forms: was for I, he, she, it and were for you, we, they: I was tired. They were at home.
+
+• negative: wasn't / weren't: I wasn't at work yesterday.
+• question: put was or were first: Were you at home? Where was she?
+• short answers: Was it good? – Yes, it was. / No, it wasn't.
+
+was and were never use did: Were you tired? (not Did you be tired?). I wasn't hungry (not I didn't be hungry).
+
+We use it like am/is/are, but for the past: age, feelings, jobs, places and weather: I was ten. It was cold. My father was a teacher. We were in Shiraz last week.
+
+"To be born" uses be: I was born in 1990 (not I born or I am born in 1990).
+
+The past of there is / there are is there was / there were: There was a problem. There were many people.
+
+Common mistake:
+• leaving out was / were: I tired yesterday → I was tired yesterday.
+• was with you, we, they: You was late → You were late. We was at home → We were at home.
+• did with be: Did you be at home? → Were you at home? I didn't be there → I wasn't there.
+
+Note: you takes were even for one person: Where were you, Ali? Common time words: yesterday, last night, last week, two days ago, in 2010.
+--- de
+Die Vergangenheit von be hat nur zwei Formen: was bei I, he, she, it und were bei you, we, they: I was tired. They were at home.
+
+• Verneinung: wasn't / weren't: I wasn't at work yesterday.
+• Frage durch Umstellung: Were you at home? Where was she?
+• Kurzantwort: Was it good? – Yes, it was. / No, it wasn't.
+
+Bei was und were steht nie did: Were you tired? (nicht Did you be tired?). I wasn't hungry (nicht I didn't be hungry).
+
+Gebrauch wie am/is/are, nur in der Vergangenheit: Alter, Gefühle, Beruf, Ort und Wetter: I was ten. It was cold. We were in Shiraz last week. „Geboren sein“: I was born in 1990. Die Vergangenheit von there is/are ist there was/were.
+
+Typischer Fehler:
+• was/were fehlt: I tired yesterday → I was tired yesterday.
+• was bei you, we, they: You was late → You were late.
+• did mit be: Did you be at home? → Were you at home?
+
+Hinweis: you hat auch bei einer Person were: Where were you, Ali? Anders als im Deutschen (ich war, du warst, wir waren) gibt es nur zwei Formen.
+--- summary.fa
+• was برای I/he/she/it و were برای you/we/they: I was tired. They were late.
+• منفی wasn't / weren't و سؤال با جابه‌جایی: Were you at home?
+• با was و were از did استفاده نمی‌شود: I wasn't there (نه I didn't be there).
+• به دنیا آمدن: I was born in 1990.
+--- summary.en
+• was with I/he/she/it, were with you/we/they: I was tired. They were late.
+• Negative wasn't / weren't, question by putting it first: Were you at home?
+• No did with was and were: I wasn't there (not I didn't be there).
+• Birth: I was born in 1990.
+--- summary.de
+• was bei I/he/she/it, were bei you/we/they: I was tired. They were late.
+• Verneinung wasn't / weren't, Frage durch Umstellung: Were you at home?
+• Kein did bei was und were: I wasn't there (nicht I didn't be there).
+• Geburt: I was born in 1990.
+--- table
+Person | positive | negative | question
+I | was | wasn't | *Was* I …?
+he / she / it | was | wasn't | *Was* she …?
+you / we / they | were | weren't | *Were* you …?
+--- examples
+I *was* very tired yesterday. | دیروز خیلی خسته بودم. | Gestern war ich sehr müde.
+*Were* you at home last night? | دیشب خانه بودی؟ | Warst du gestern Abend zu Hause?
+The film *wasn't* very good. | فیلم چندان خوب نبود. | Der Film war nicht sehr gut.
+We *were* in Isfahan last week. | هفته‌ی پیش اصفهان بودیم. | Letzte Woche waren wir in Isfahan.
+I *was born* in Tabriz. | من در تبریز به دنیا آمدم. | Ich bin in Täbris geboren.
+*Was* it cold in Berlin? – Yes, it *was*. | برلین سرد بود؟ – بله، سرد بود. | War es kalt in Berlin? – Ja.
+Where *were* you, Ali? | کجا بودی، علی؟ | Wo warst du, Ali?
+My grandfather *was* a doctor. | پدربزرگم پزشک بود. | Mein Großvater war Arzt.
+The children *weren't* at school today. | بچه‌ها امروز مدرسه نبودند. | Die Kinder waren heute nicht in der Schule.
+*There was* a lot of traffic this morning. | امروز صبح ترافیک زیادی بود. | Heute Morgen war viel Verkehr.
 
 === en-have-got
 level: A1
@@ -800,6 +900,12 @@ Hinweis: a oder an richtet sich nach dem Laut des nächsten Wortes, auch bei Adj
 • the für Bestimmtes oder Bekanntes, im Singular und Plural: the station, the books.
 • Ein zählbares Nomen im Singular steht nie allein: I have a car.
 • Allgemeine Aussagen mit Plural oder Unzählbarem ohne the: Life is hard. I like music.
+--- table
+article | when | example
+a | before a consonant sound | *a* book, *a* university
+an | before a vowel sound | *an* apple, *an* hour
+the | a known or specific thing | *the* sun, *the* station
+no article | general: plural or uncountable | I like *cats*. *Water* is important.
 --- examples
 I'm reading *a* book. *The* book is about history. | دارم یک کتاب می‌خوانم. کتاب درباره‌ی تاریخ است. | Ich lese ein Buch. Das Buch handelt von Geschichte.
 She's *an* engineer. | او مهندس است. | Sie ist Ingenieurin.
@@ -908,7 +1014,7 @@ The *boxes* are in the car. | جعبه‌ها در ماشین‌اند. | Die Ki
 Brush your *teeth*! | مسواک بزن! | Putz dir die Zähne!
 I need two *tomatoes* and three *potatoes*. | دو تا گوجه و سه تا سیب‌زمینی لازم دارم. | Ich brauche zwei Tomaten und drei Kartoffeln.
 The *women* in my office are very friendly. | خانم‌های دفتر ما خیلی خوش‌برخوردند. | Die Frauen in meinem Büro sind sehr freundlich.
-These *jeans* are too long. | این شلوار جین خیلی بلند است. | Diese Jeans ist zu lang.
+These *jeans* are too long. | این شلوار جین زیادی بلند است. | Diese Jeans ist zu lang.
 We visited five *cities* in ten *days*. | در ده روز پنج شهر را دیدیم. | Wir haben in zehn Tagen fünf Städte besucht.
 How many *sheep* are there on the farm? | در مزرعه چند تا گوسفند هست؟ | Wie viele Schafe gibt es auf dem Bauernhof?
 
@@ -1126,7 +1232,7 @@ see: en-be, en-countable
 • سؤال: Is there …? Are there …?
 • گذشته: there was / there were
 
-برخلاف آلمانی (es gibt)، فعل با اسم بعدی جمع یا مفرد می‌شود.
+فعل با اسمی که بعد از آن می‌آید جور می‌شود: یک چیز → is، چند چیز → are.
 
 ترتیب جمله: there is/are + چیز + جا. در فارسی جا اول می‌آید («در اتاق دو صندلی هست»)، ولی در انگلیسی معمولاً آخر: There are two chairs in the room.
 
@@ -1187,6 +1293,12 @@ Hinweis: Im Gespräch hört man manchmal there's mit Plural; geschrieben ist the
 • Bedeutet „es gibt“, nicht mit have: There is a park in my city.
 • Frage durch Umstellung: Is there a bank near here? – Yes, there is.
 • Vergangenheit: there was / there were.
+--- table
+ | positive | negative | question
+singular | there is (there's) | there isn't | *Is there* …?
+plural | there are | there aren't | *Are there* …?
+past, singular | there was | there wasn't | *Was there* …?
+past, plural | there were | there weren't | *Were there* …?
 --- examples
 *There's* a good restaurant on this street. | در این خیابان یک رستوران خوب هست. | In dieser Straße gibt es ein gutes Restaurant.
 *There are* thirty students in my class. | در کلاس ما سی دانشجو هست. | In meiner Klasse sind dreißig Studenten.
@@ -1278,6 +1390,16 @@ Hinweis: can hat keine Zukunftsform; dafür sagt man will be able to: I will be 
 • Für Fähigkeit, Erlaubnis und Bitten: Can I open the window?
 • Verneinung und Frage ohne do: I can't come. Can you swim?
 • Could you …? ist höflicher; die Vergangenheit von can ist could.
+--- table
+ | positive | negative | question
+present | I *can* swim. | I *can't* swim. | *Can* you swim?
+past | I *could* swim. | I *couldn't* swim. | *Could* you swim?
+--- table
+use | example
+ability | I *can* drive.
+permission | *Can* I sit here?
+request | *Can* you help me? / *Could* you help me?
+possibility | You *can* buy tickets online.
 --- examples
 I *can speak* a little German. | کمی آلمانی بلدم. | Ich kann ein bisschen Deutsch.
 *Can* I open the window? | می‌توانم پنجره را باز کنم؟ | Darf ich das Fenster öffnen?
@@ -1289,6 +1411,110 @@ You *can't park* here. | اینجا نمی‌توانی پارک کنی. | Hier 
 *Can* I *have* the bill, please? | می‌شود لطفاً صورت‌حساب را بیاورید؟ | Kann ich bitte die Rechnung haben?
 My grandmother *can't use* a computer. | مادربزرگم کار با کامپیوتر بلد نیست. | Meine Großmutter kann keinen Computer benutzen.
 You *can buy* tickets online. | می‌توانی بلیت را اینترنتی بخری. | Du kannst die Tickets online kaufen.
+
+=== en-would-like
+level: A1
+cat: verbs
+title.fa: would like: I'd like a coffee (خواستن مؤدبانه و تعارف)
+title.en: would like: I'd like a coffee, Would you like …?
+title.de: would like: I'd like a coffee (höflich bitten und anbieten)
+keys: would like, I'd like, would you like, I'd love to, want, polite, مؤدبانه, درخواست, تعارف, میل دارید, می‌خواستم, سفارش دادن, möchte, hätte gern, ordering, فرق want و would like, would you like یعنی چه, do you like یا would you like, مؤدبانه درخواست کردن به انگلیسی, در رستوران چطور سفارش بدهم
+words: would, i'd, wouldn't
+see: en-can, en-gerund-infinitive-basic, en-countable
+--- fa
+would like یعنی «می‌خواهم»، ولی مؤدبانه؛ مثل «میل دارم» یا «… می‌خواستم» در فارسی. در رستوران، مغازه و با آدم‌هایی که نمی‌شناسیم از want مؤدب‌تر است. شکل کوتاه: I'd like.
+
+• would like + اسم: I'd like a coffee, please.
+• would like + to + فعل: I'd like to book a table.
+• تعارف و دعوت: Would you like some tea? Would you like to come to dinner?
+• جواب: Yes, please. / No, thank you. و برای دعوت: I'd love to!
+
+would برای همه‌ی شخص‌ها یکی است و ‎-s‎ نمی‌گیرد: She'd like a new phone. (نه She'd likes)
+
+فرق مهم:
+• Do you like …? = به‌طور کلی دوست داری؟ Do you like coffee? – Yes, I do.
+• Would you like …? = الان می‌خواهی؟ (تعارف) Would you like a coffee? – Yes, please.
+
+اشتباه رایج:
+• جا انداختن to قبل از فعل: I'd like order → I'd like to order.
+• جواب دادن به تعارف با would like: Would you like some tea? – Yes, I would like → Yes, please.
+• Do you like به جای تعارف: Do you like a coffee? → Would you like a coffee?
+
+نکته: I want … در مغازه و با غریبه‌ها کمی بی‌ادبانه به نظر می‌رسد: I want a coffee → I'd like a coffee, please. Can I have …? هم مؤدبانه است: Can I have the bill, please?
+--- en
+would like means "want", but politely. In restaurants, shops and with people we don't know, it is more polite than want. Short form: I'd like.
+
+• would like + noun: I'd like a coffee, please.
+• would like + to + verb: I'd like to book a table.
+• offers and invitations: Would you like some tea? Would you like to come to dinner?
+• answers: Yes, please. / No, thank you. For invitations: I'd love to!
+
+would is the same for all persons and never takes -s: She'd like a new phone (not She'd likes).
+
+An important difference:
+• Do you like …? = in general: Do you like coffee? – Yes, I do.
+• Would you like …? = now (an offer): Would you like a coffee? – Yes, please.
+
+Common mistake:
+• no to before a verb: I'd like order → I'd like to order.
+• answering an offer with would like: Would you like some tea? – Yes, I would like → Yes, please.
+• Do you like as an offer: Do you like a coffee? → Would you like a coffee?
+
+Note: I want … can sound rude in shops and to strangers: I want a coffee → I'd like a coffee, please. Can I have …? is polite too: Can I have the bill, please?
+--- de
+would like = möchte, hätte gern. Es ist höflicher als want, besonders im Restaurant, im Geschäft und mit Fremden. Kurzform: I'd like.
+
+• would like + Nomen: I'd like a coffee, please.
+• would like + to + Verb: I'd like to book a table.
+• Angebote und Einladungen: Would you like some tea? Would you like to come to dinner?
+• Antworten: Yes, please. / No, thank you. Auf eine Einladung: I'd love to!
+
+would ist für alle Personen gleich, ohne -s: She'd like a new phone.
+
+Unterschied: Do you like coffee? = Magst du Kaffee? (allgemein) – Would you like a coffee? = Möchtest du einen Kaffee? (jetzt, ein Angebot).
+
+Typischer Fehler:
+• to fehlt: I'd like order → I'd like to order.
+• Antwort auf ein Angebot: Yes, I would like → Yes, please.
+• Do you like a coffee? → Would you like a coffee?
+
+Hinweis: I want … klingt im Geschäft oft unhöflich, besser: I'd like …, please oder Can I have …, please?
+--- summary.fa
+• would like = خواستن مؤدبانه: I'd like a coffee, please.
+• قبل از فعل to می‌آید: I'd like to book a table.
+• Would you like …? برای تعارف و دعوت؛ جواب: Yes, please. / No, thank you.
+• Do you like …? یعنی «به‌طور کلی دوست داری؟»، نه تعارف.
+--- summary.en
+• would like = a polite want: I'd like a coffee, please.
+• Before a verb use to: I'd like to book a table.
+• Would you like …? for offers and invitations; answer: Yes, please. / No, thank you.
+• Do you like …? asks about likes in general, not an offer.
+--- summary.de
+• would like = höflich „möchte“: I'd like a coffee, please.
+• Vor einem Verb steht to: I'd like to book a table.
+• Would you like …? für Angebote und Einladungen; Antwort: Yes, please. / No, thank you.
+• Do you like …? fragt allgemein nach Vorlieben, ist kein Angebot.
+--- table
+pattern | example
+would like + noun | *I'd like* a tea, please.
+would like + to + verb | *I'd like to* pay.
+Would you like …? | *Would you like* some cake?
+answer | Yes, please. / No, thank you.
+--- table
+question | meaning | answer
+*Do you like* coffee? | in general | Yes, I do.
+*Would you like* a coffee? | now, an offer | Yes, please.
+--- examples
+*I'd like* a cup of tea, please. | لطفاً یک چای می‌خواستم. | Ich hätte gern eine Tasse Tee, bitte.
+*Would you like* something to drink? | چیزی میل دارید؟ | Möchten Sie etwas trinken?
+*I'd like to* book a room for two nights. | می‌خواستم یک اتاق برای دو شب رزرو کنم. | Ich möchte ein Zimmer für zwei Nächte buchen.
+*Would you like to* come to my party? – Yes, *I'd love to*. | دوست داری به مهمانی‌ام بیایی؟ – بله، خیلی دوست دارم. | Möchtest du zu meiner Party kommen? – Ja, sehr gern.
+*Would you like* some more rice? – No, thank you. | باز هم برنج میل دارید؟ – نه، ممنون. | Möchten Sie noch etwas Reis? – Nein, danke.
+My son *would like* a new bike. | پسرم دلش یک دوچرخه‌ی نو می‌خواهد. | Mein Sohn hätte gern ein neues Fahrrad.
+What *would you like* to eat? | چه میل دارید؟ | Was möchten Sie essen?
+*We'd like to* see the menu, please. | لطفاً منو را بیاورید. | Wir hätten gern die Speisekarte, bitte.
+*Do you like* coffee? – Yes, I do. | قهوه دوست داری؟ – بله، دوست دارم. | Magst du Kaffee? – Ja.
+*I'd like to* speak to the manager. | می‌خواستم با مدیر صحبت کنم. | Ich möchte mit dem Geschäftsführer sprechen.
 
 === en-imperative
 level: A1
@@ -1366,6 +1592,11 @@ Hinweis: Die Antwort auf einen Vorschlag mit let's ist oft: Yes, let's! Verneint
 • Verneinung mit don't: Don't worry.
 • Vorschlag mit let's + Grundform: Let's go.
 • Mit Adjektiv braucht man be: Be careful! Don't be late!
+--- table
+ | positive | negative
+verb | *Open* the door. | *Don't open* the door.
+be + adjective | *Be* quiet! | *Don't be* late!
+let's | *Let's* go. | *Let's not* go.
 --- examples
 Please *sit down*. | لطفاً بنشینید. | Bitte setzen Sie sich.
 *Don't forget* your keys! | کلیدهایت را فراموش نکن! | Vergiss deine Schlüssel nicht!
@@ -1386,10 +1617,10 @@ title.en: Prepositions of time and place: in, on, at
 title.de: Präpositionen der Zeit und des Ortes: in, on, at
 keys: in on at, preposition, حرف اضافه, time, place, زمان, مکان, Präposition, at home, on Monday, in July, next week, at night, on the bus, در, فرق in و on و at, in یا on, at یا in, برای ساعت کدام حرف اضافه, برای روز کدام حرف اضافه
 words: in, on, at
-see: en-articles, en-numbers-time
+see: en-articles, en-numbers-time, en-prepositions-place
 --- fa
 زمان:
-• at + ساعت و لحظه: at 7 o'clock، at night، at the weekend (British)
+• at + ساعت و لحظه: at 7 o'clock، at night، at the weekend (در انگلیسی بریتانیایی؛ آمریکایی: on the weekend)
 • on + روز و تاریخ: on Monday، on 5 May، on my birthday
 • in + ماه، فصل، سال و بخش‌های روز: in July، in winter، in 2025، in the morning
 
@@ -1460,6 +1691,12 @@ Hinweis: go home ohne to (nicht go to home), aber I'm at home. Deutsch „am Woc
 • Ort: at für einen Punkt, on für eine Fläche, in für drinnen, Städte und Länder: at the door, on the table, in Tehran.
 • Keine Präposition vor next, last, this, every: next week.
 • Feste Wendungen: at home, at night, on the bus, in a car.
+--- table
+ | time | place
+at | *at* 7 o'clock, *at* night | *at* home, *at* the door
+on | *on* Monday, *on* 5 May | *on* the table, *on* the wall
+in | *in* July, *in* 2025, *in* the morning | *in* the box, *in* Tehran
+no preposition | *next* week, *last* year, *this* morning | go *home*
 --- examples
 The meeting is *at* 10 o'clock *on* Monday. | جلسه دوشنبه ساعت ده است. | Das Meeting ist am Montag um 10 Uhr.
 I was born *in* 1985. | من در سال ۱۹۸۵ به دنیا آمدم. | Ich bin 1985 geboren.
@@ -1471,6 +1708,117 @@ We're travelling to Shiraz *next week*. | هفته‌ی آینده به شیرا
 The children are *at* school. | بچه‌ها مدرسه‌اند. | Die Kinder sind in der Schule.
 I usually read *in* bed *at* night. | معمولاً شب‌ها در رختخواب کتاب می‌خوانم. | Ich lese nachts meistens im Bett.
 I saw him *on* the train. | او را در قطار دیدم. | Ich habe ihn im Zug gesehen.
+
+=== en-prepositions-place
+level: A1
+cat: prepositions
+title.fa: حرف اضافه‌های مکان: next to، behind، between، under، opposite
+title.en: Prepositions of place: next to, behind, between, under, opposite
+title.de: Präpositionen des Ortes: next to, behind, between, under, opposite
+keys: prepositions of place, where is, کجاست, کنار, پشت, جلوی, بین, زیر, روی, روبه‌رو, بالای, نزدیک, next to, beside, behind, in front of, between, under, opposite, above, near, Ortspräpositionen, neben, hinter, vor, zwischen, unter, gegenüber, فرق in front of و opposite, کنار به انگلیسی چه می‌شود, جای چیزها را چطور بگویم, پشت و جلو به انگلیسی
+words: behind, between, under, opposite, above, below, beside, near
+see: en-prepositions-time-place, en-there-is, en-prepositions-movement
+--- fa
+این حرف‌های اضافه می‌گویند چیزی کجاست. معمولاً بعد از be یا در جمله‌ی there is / there are می‌آیند: The bank is next to the café. There's a cat under the table.
+
+• next to / beside = کنارِ: next to the window
+• behind = پشتِ: behind the door
+• in front of = جلویِ: in front of the house
+• between = بینِ (دو چیز): between the bank and the school
+• opposite = روبه‌رویِ (آن طرف خیابان یا میز): opposite the park
+• under = زیرِ: under the bed
+• above = بالایِ (بالاتر از چیزی، بدون تماس): above the sofa
+• near = نزدیکِ: near my house
+
+برای in، on و at درس «حرف اضافه‌های زمان و مکان» را ببین.
+
+• قبل از اسم معمولاً the، a یا my و مانند آن لازم است: under the table (نه under table).
+• between برای دو چیز با and می‌آید: between the bank and the post office.
+• بعد از حرف اضافه ضمیر مفعولی می‌آید: next to me، behind him، between us.
+
+اشتباه رایج:
+• جا انداختن of یا to: in front the house → in front of the house. next the bank → next to the bank.
+• in front of به جای opposite، وقتی خیابان یا میز بینشان است: The bank is in front of the park → The bank is opposite the park.
+• ضمیر فاعلی بعد از حرف اضافه: Sit next to I → Sit next to me.
+
+نکته: in front of یعنی «جلو، همین طرف»، ولی opposite یعنی «روبه‌رو، طرف دیگر». در آدرس دادن هم این‌ها زیاد می‌آیند: The bakery is opposite the school, next to the bank.
+--- en
+These prepositions say where something is. They usually come after be or in there is / there are: The bank is next to the café. There's a cat under the table.
+
+• next to / beside: next to the window
+• behind: behind the door
+• in front of: in front of the house
+• between (two things): between the bank and the school
+• opposite (on the other side of a street or table): opposite the park
+• under: under the bed
+• above (higher than, not touching): above the sofa
+• near: near my house
+
+For in, on and at, see the lesson on prepositions of time and place.
+
+• Before a noun we usually need the, a or my etc.: under the table (not under table).
+• between goes with and for two things: between the bank and the post office.
+• After a preposition use an object pronoun: next to me, behind him, between us.
+
+Common mistake:
+• leaving out of or to: in front the house → in front of the house. next the bank → next to the bank.
+• in front of instead of opposite, when a street or table is between: The bank is in front of the park → The bank is opposite the park.
+• a subject pronoun after a preposition: Sit next to I → Sit next to me.
+
+Note: in front of means "on the same side, before", opposite means "facing, on the other side". They are common in directions: The bakery is opposite the school, next to the bank.
+--- de
+Diese Präpositionen sagen, wo etwas ist. Sie stehen meist nach be oder mit there is / there are: The bank is next to the café. There's a cat under the table.
+
+• next to / beside = neben; behind = hinter; in front of = vor; between = zwischen; opposite = gegenüber; under = unter; above = über (ohne Berührung); near = in der Nähe von
+
+Anders als im Deutschen ändert sich nach der Präposition nichts (kein Dativ oder Akkusativ): under the table, next to me.
+
+• Vor dem Nomen steht meist ein Artikel: under the table.
+• between … and … für zwei Dinge.
+• Nach der Präposition steht ein Objektpronomen: next to me, behind him.
+
+Typischer Fehler:
+• of oder to fehlt: in front the house → in front of the house. next the bank → next to the bank.
+• in front of statt opposite (Straße dazwischen): The bank is opposite the park.
+• Subjektpronomen: next to I → next to me.
+
+Hinweis: in front of = vor (auf derselben Seite), opposite = gegenüber (auf der anderen Seite).
+--- summary.fa
+• next to کنار، behind پشت، in front of جلوی، between بین، opposite روبه‌روی، under زیر، above بالای
+• in front of با of و next to با to: in front of the house، next to the bank
+• between … and … برای دو چیز: between the bank and the school
+• بعد از حرف اضافه ضمیر مفعولی: next to me
+--- summary.en
+• next to, behind, in front of, between, opposite, under, above, near
+• in front of needs of, next to needs to: in front of the house, next to the bank
+• between … and … for two things: between the bank and the school
+• Use an object pronoun after a preposition: next to me
+--- summary.de
+• next to neben, behind hinter, in front of vor, between zwischen, opposite gegenüber, under unter, above über
+• in front of mit of, next to mit to: in front of the house, next to the bank
+• between … and … für zwei Dinge: between the bank and the school
+• Nach der Präposition ein Objektpronomen: next to me
+--- table
+preposition | example
+next to | the lamp *next to* the bed
+behind | the garden *behind* the house
+in front of | a car *in front of* the door
+between | *between* the bank and the school
+opposite | the café *opposite* the station
+under | the cat *under* the table
+above | the picture *above* the sofa
+near | a park *near* my house
+--- examples
+The bank is *next to* the post office. | بانک کنار اداره‌ی پست است. | Die Bank ist neben der Post.
+My car is *behind* the building. | ماشینم پشت ساختمان است. | Mein Auto steht hinter dem Gebäude.
+There's a bus stop *in front of* the hospital. | جلوی بیمارستان یک ایستگاه اتوبوس هست. | Vor dem Krankenhaus ist eine Bushaltestelle.
+The pharmacy is *between* the bakery and the bank. | داروخانه بین نانوایی و بانک است. | Die Apotheke liegt zwischen der Bäckerei und der Bank.
+We live *opposite* a big park. | روبه‌روی یک پارک بزرگ زندگی می‌کنیم. | Wir wohnen gegenüber einem großen Park.
+Your shoes are *under* the bed. | کفش‌هایت زیر تخت است. | Deine Schuhe sind unter dem Bett.
+There's a clock *above* the door. | بالای در یک ساعت هست. | Über der Tür hängt eine Uhr.
+Is there a supermarket *near* here? | این نزدیکی سوپرمارکت هست؟ | Gibt es hier in der Nähe einen Supermarkt?
+Come and sit *next to* me. | بیا کنار من بنشین. | Komm, setz dich neben mich.
+The keys are on the table, *behind* the lamp. | کلیدها روی میز است، پشت چراغ. | Die Schlüssel liegen auf dem Tisch, hinter der Lampe.
 
 === en-numbers-time
 level: A1
@@ -1669,6 +2017,14 @@ Hinweis: Anders als im Deutschen sind information, advice und furniture unzählb
 • many mit Plural, much mit Unzählbarem, a lot of mit beidem: many people, much time.
 • some in bejahten Sätzen, any in Verneinung und Frage: Have you got any milk?
 • Zum Zählen eine Einheit: a cup of tea, a piece of cake.
+--- table
+ | countable | uncountable
+examples | apple, chair, book | water, money, advice
+plural | apples | –
+a / an | *an* apple | – (not a water)
+positive | *some* / *a lot of* apples | *some* / *a lot of* water
+negative, question | *any* / *many* apples | *any* / *much* water
+a small amount | *a few* apples | *a little* water
 --- examples
 Could I have *some* water, please? | می‌شود لطفاً کمی آب بدهید؟ | Könnte ich bitte etwas Wasser haben?
 We don't have *any* bread. | نان نداریم. | Wir haben kein Brot.
@@ -1755,6 +2111,10 @@ Hinweis: Im Deutschen sagt man oft einfach „das“ (Das sind meine Kinder); im
 • these und those sind Plural, mit Verb im Plural: These are my children.
 • Jemanden vorstellen: This is my friend Ali.
 • In der Antwort it oder they: Is this your bag? – Yes, it is.
+--- table
+ | singular | plural
+near | *this* book | *these* books
+far | *that* book | *those* books
 --- examples
 *This* coffee is very hot. | این قهوه خیلی داغ است. | Dieser Kaffee ist sehr heiß.
 Are *these* your glasses? | این عینک مال توست؟ | Ist das deine Brille?
