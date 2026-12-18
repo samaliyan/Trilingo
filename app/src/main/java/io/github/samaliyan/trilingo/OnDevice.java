@@ -94,6 +94,33 @@ final class OnDevice {
         void on(boolean ok, Exception e);
     }
 
+    /** Why a download failed, for the message (see {@link #why}). */
+    static final int WHY_BLOCKED = 1, WHY_NETWORK = 2, WHY_WAITED = 3, WHY_SPACE = 4, WHY_OTHER = 5;
+
+    /** Sorts a failed download's error: refused by Google's servers, no connection, waited too long, no space. */
+    static int why(Throwable e, boolean wifiOnly) {
+        StringBuilder all = new StringBuilder();
+        for (Throwable t = e; t != null && all.length() < 4000; t = t.getCause() == t ? null : t.getCause())
+            all.append(t.getClass().getName()).append(' ').append(t.getMessage()).append('\n');
+        String m = all.toString().toLowerCase(java.util.Locale.ROOT);
+        if (m.contains(" 403") || m.contains("forbidden") || m.contains("country") || m.contains("region")) return WHY_BLOCKED;
+        if (m.contains("space") || m.contains("enospc")) return WHY_SPACE;
+        if (e instanceof java.util.concurrent.TimeoutException) return wifiOnly ? WHY_WAITED : WHY_NETWORK;
+        if (Engine.isUnreachable(e) || m.contains("network") || m.contains("unable to resolve") || m.contains("timeout")
+                || m.contains("timed out") || m.contains("connect")) return WHY_NETWORK;
+        return WHY_OTHER;
+    }
+
+    /** The error in one short technical line (shown small under the message, to tell the developer). */
+    static String detail(Throwable e) {
+        if (e == null) return "";
+        Throwable root = e;
+        while (root.getCause() != null && root.getCause() != root) root = root.getCause();
+        String d = root.getClass().getSimpleName() + (root.getMessage() == null ? "" : ": " + root.getMessage());
+        if (root != e && e.getMessage() != null) d = e.getClass().getSimpleName() + ": " + e.getMessage() + " / " + d;
+        return d.length() > 300 ? d.substring(0, 300) + "…" : d;
+    }
+
     /** Downloads every model that is missing; {@code done} on the main thread. */
     static void download(boolean wifiOnly, Done done) {
         if (downloading) return;

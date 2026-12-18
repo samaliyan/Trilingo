@@ -162,6 +162,13 @@
     <string name="offline_delete_message">Delete the offline translation models? This frees about %1$d MB. You can download them again at any time.</string>
     <string name="offline_done">Offline translation is ready.</string>
     <string name="offline_failed">The download did not finish. Try again later, or turn off "Wi-Fi only".</string>
+    <string name="offline_failed_title">The download did not finish</string>
+    <string name="offline_failed_blocked">Google\'s servers refused the download. Google blocks its model downloads in some countries (for example Iran). With a VPN it usually works; the models then stay on the phone.</string>
+    <string name="offline_failed_network">Google\'s download servers could not be reached. Check the connection and try again; if other Google services are blocked where you are, try with a VPN.</string>
+    <string name="offline_failed_wifi">The download waited for Wi-Fi and did not start. Connect to Wi-Fi, or turn off "Download on Wi-Fi only".</string>
+    <string name="offline_failed_space">There is not enough free space on the phone (about 60 MB is needed).</string>
+    <string name="offline_failed_incomplete">ML Kit reported no error, but the models are not on the phone.</string>
+    <string name="offline_failed_detail">Details: %1$s</string>
     <string name="offline_wifi">Download on Wi-Fi only</string>
     <string name="offline_wifi_hint">The models are about 60 MB.</string>
     <string name="offline_tip">Tip: download offline translation in Settings to translate without internet.</string>

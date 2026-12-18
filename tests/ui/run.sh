@@ -1459,6 +1459,35 @@ tap "Quick-translate bubble"
 sleep 1
 scroll_to "Vibration"
 log "ok: sees 'Vibration'"
+# 1.71: the offline translation models really download (Google's servers, ~60 MB); a failure shows its reason
+scroll_top
+if scroll_to "Translate without internet" "^Translate without internet$" quiet; then
+  if [ -n "$(nfind "not yet" "^Not on this phone.*")" ]; then
+    tap "Translate without internet" "^Translate without internet$"
+    sleep 1
+    # the emulator's network may count as mobile data: the download must not wait for Wi-Fi
+    if [ -n "$(nfind "waits for Wi-Fi" "(?s).*waits for Wi-Fi.*")" ]; then
+      tap_any "CANCEL" "Cancel"
+      tap "Wi-Fi only switch" "^Download on Wi-Fi only$"
+      sleep 1
+      tap "Translate without internet" "^Translate without internet$"
+      sleep 1
+    fi
+    tap_any "DOWNLOAD" "Download"
+    for i in $(seq 1 60); do
+      [ -n "$(nfind "ready" "^On this phone.*")" ] && break
+      [ -n "$(nfind "failed" "^The download did not finish$")" ] && break
+      sleep 5
+    done
+    if [ -n "$(nfind "ready" "^On this phone.*")" ]; then log "ok: offline models downloaded"
+    else
+      dump; log "offline download did not finish: $(python3 -c 'import re,sys; print(" | ".join(re.findall(r"text=\"([^\"]{8,})\"", open(sys.argv[1]).read()))[:600])' "$OUT/.ui.xml")"
+      shot 26c2_offline_failed 0.5
+      fail "offline models did not download"
+      tap_any "OK" > /dev/null 2>&1 || true
+    fi
+  fi
+fi
 back
 
 # 11c. Backup to a file and restore it (the phone's file picker)

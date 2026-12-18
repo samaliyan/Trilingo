@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.71 — 2026-12-18
+
+- **Offline translation download says why it failed**: when the 60 MB download does not finish, a message now says why — Google's servers refused it (Google blocks these downloads in some countries, such as Iran; a VPN helps), no connection to Google's download servers, waiting for Wi-Fi, or not enough space — with the technical error in small print to send to the developer.
+
 ## 1.70 — 2026-12-18
 
 - **Offline translation** (Settings → Without internet): Google's translation on the phone (ML Kit), for when there is no internet or Google Translate cannot be reached. Downloaded only when you ask: one bundle of about 60 MB (German, Persian and English, since it always translates through English), over Wi-Fi only unless you turn that off, and deleted with one tap. Online translation stays first; the phone's translation is used when both services fail, and says so under the result.

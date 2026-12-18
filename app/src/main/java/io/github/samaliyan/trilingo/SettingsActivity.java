@@ -403,13 +403,31 @@ public final class SettingsActivity extends Activity {
                 .setMessage(getString(R.string.offline_download_message, mb)
                         + (store.offlineWifiOnly() ? "\n\n" + getString(R.string.offline_wifi_note) : ""))
                 .setPositiveButton(R.string.offline_download, (d, w) -> {
-                    OnDevice.download(store.offlineWifiOnly(), (ok, e) -> {
-                        Toast.makeText(getApplicationContext(), ok ? R.string.offline_done : R.string.offline_failed, Toast.LENGTH_LONG).show();
-                        if (!isFinishing() && !isDestroyed()) build();
+                    boolean wifiOnly = store.offlineWifiOnly();
+                    OnDevice.download(wifiOnly, (ok, e) -> {
+                        boolean here = !isFinishing() && !isDestroyed();
+                        if (ok || !here) Toast.makeText(getApplicationContext(), ok ? R.string.offline_done : R.string.offline_failed, Toast.LENGTH_LONG).show();
+                        else offlineFailed(e, wifiOnly);
+                        if (here) build();
                     });
                     build();
                 })
                 .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Why the download failed, in plain words, with the technical error in small print (to send to the developer). */
+    private void offlineFailed(Exception e, boolean wifiOnly) {
+        int why = e == null ? OnDevice.WHY_OTHER : OnDevice.why(e, wifiOnly);
+        int text = why == OnDevice.WHY_BLOCKED ? R.string.offline_failed_blocked
+                : why == OnDevice.WHY_NETWORK ? R.string.offline_failed_network
+                : why == OnDevice.WHY_WAITED ? R.string.offline_failed_wifi
+                : why == OnDevice.WHY_SPACE ? R.string.offline_failed_space : R.string.offline_failed;
+        String detail = e == null ? getString(R.string.offline_failed_incomplete) : OnDevice.detail(e);
+        new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.offline_failed_title)
+                .setMessage(getString(text) + "\n\n" + getString(R.string.offline_failed_detail, detail))
+                .setPositiveButton(android.R.string.ok, null)
                 .show();
     }
 
