@@ -808,6 +808,30 @@ back
 back
 open_app
 
+# 3z10b. The reader (1.70): a pasted German text, its words coloured, how much of it is known
+open_app
+back
+tab Practice
+scroll_to "Read your own texts" "^Read your own texts$"
+tap "Read your own texts" "^Read your own texts$"
+wait_for "reader" "^Paste text$" 10
+shot 03z10b_reader_home 1
+tap "Paste text" "^Paste text$"
+sleep 1
+type_text "Der%sHund%sliegt%sim%sGarten.%sDie%sKatze%ssieht%sden%sVogel%sund%swartet%sgeduldig."
+if keyboard_up 1; then back; fi
+tap "Read" "^READ$|^Read$"
+wait_for "known share" "^You know [0-9]+% of the words$" 20
+shot 03z10c_reader_text 1
+if [ -n "$(nfind "all blue" "^I know all [0-9]+ blue words here$")" ]; then
+  tap "all blue" "^I know all [0-9]+ blue words here$"
+  sleep 1
+  wait_for "all known" "^You know 100% of the words$" 5
+fi
+back
+wait_for "your texts" "^Your texts$" 5
+back
+
 # 3z11. Check a sentence (LanguageTool)
 open_app
 back

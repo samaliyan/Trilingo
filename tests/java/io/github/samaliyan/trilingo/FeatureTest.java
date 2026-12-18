@@ -45,6 +45,7 @@ public class FeatureTest {
         offlineFallback();
         fsrs();
         reviewModes();
+        reading();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -1456,5 +1457,86 @@ public class FeatureTest {
         ok(seen.size() >= 4, "mixed: the modes change " + seen);
         eq(ReviewModes.TYPE, ReviewModes.forCard(ReviewModes.LISTEN, c, false, true), "listen without a voice → type");
         eq(ReviewModes.TYPE, ReviewModes.forCard(ReviewModes.SENTENCE, c, true, false), "sentence without one → type");
+    }
+
+    /** 1.70: the reader — web pages, EPUB books, pages, known share, the library. */
+    static void reading() {
+        String html = "<html><head><title>Ignored</title><meta property=\"og:title\" content=\"Der Wald im Herbst\">"
+                + "<script>var x = '<p>no</p>';</script><style>p{}</style></head><body><nav><p>Home News Sport Weather Contact us now please</p></nav>"
+                + "<article><h1>Der Wald</h1><p>Im Herbst werden die Bl&auml;tter gelb und fallen von den B&#228;umen.</p>"
+                + "<p>Menu</p><li>Die Tiere sammeln Futter f&uuml;r den langen Winter.</li></article><footer><p>Copyright by the very big company 2026</p></footer></body></html>";
+        String[] r = Reading.fromHtml(html);
+        eq("Der Wald im Herbst", r[0], "html: og:title");
+        eq("Der Wald\n\nIm Herbst werden die Blätter gelb und fallen von den Bäumen.\n\nDie Tiere sammeln Futter für den langen Winter.",
+                r[1], "html: the article's sentences, not menus, scripts or footers");
+        eq("a & b — “c”", Reading.entities("a &amp; b &mdash; &#x201C;c&#8221;"), "html: entities");
+        eq("Ü".getBytes(java.nio.charset.StandardCharsets.UTF_8).length, 2, "utf8");
+        eq("Größe", Reading.decode("<meta charset=\"iso-8859-1\">Größe".getBytes(java.nio.charset.StandardCharsets.ISO_8859_1)).replaceAll("^<[^>]+>", ""), "decode: Latin-1 page");
+        eq("Größe", Reading.decode("Größe".getBytes(java.nio.charset.StandardCharsets.UTF_8)), "decode: UTF-8");
+        eq("Der Verkehr ist dicht - sehr.", Reading.joinLines(java.util.Arrays.asList("Der Ver-", "kehr ist dicht -", "sehr.")), "pdf lines: hyphen joined, dash kept");
+        eq("OEBPS/Text/ch1.xhtml", Reading.resolve("OEBPS/content/", "../Text/ch1.xhtml#p2"), "epub: relative path");
+        // a small EPUB
+        try {
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            try (java.util.zip.ZipOutputStream z = new java.util.zip.ZipOutputStream(bo)) {
+                String[][] files = {
+                        {"mimetype", "application/epub+zip"},
+                        {"META-INF/container.xml", "<container><rootfiles><rootfile full-path=\"OEBPS/content.opf\"/></rootfiles></container>"},
+                        {"OEBPS/content.opf", "<package><metadata><dc:title>Kleines Buch</dc:title></metadata><manifest>"
+                                + "<item id=\"c2\" href=\"Text/two.xhtml\" media-type=\"application/xhtml+xml\"/>"
+                                + "<item id=\"c1\" href=\"Text/one.xhtml\" media-type=\"application/xhtml+xml\"/></manifest>"
+                                + "<spine><itemref idref=\"c1\"/><itemref idref=\"c2\"/></spine></package>"},
+                        {"OEBPS/Text/one.xhtml", "<html><body><p>Das ist der erste Satz im Buch hier.</p></body></html>"},
+                        {"OEBPS/Text/two.xhtml", "<html><body><p>Und das ist der zweite Satz danach.</p></body></html>"}};
+                for (String[] f : files) {
+                    z.putNextEntry(new java.util.zip.ZipEntry(f[0]));
+                    z.write(f[1].getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    z.closeEntry();
+                }
+            }
+            String[] b = Reading.fromEpub(new java.io.ByteArrayInputStream(bo.toByteArray()));
+            eq("Kleines Buch", b[0], "epub: title");
+            eq("Das ist der erste Satz im Buch hier.\n\nUnd das ist der zweite Satz danach.", b[1], "epub: chapters in the spine's order");
+        } catch (IOException e) {
+            ok(false, "epub: " + e);
+        }
+        // pages of about 350 words, at paragraph ends
+        StringBuilder t = new StringBuilder();
+        for (int i = 0; i < 12; i++) t.append(i > 0 ? "\n\n" : "").append("Wort ".repeat(100).trim()).append('.');
+        List<String> pages = Reading.pages(t.toString());
+        eq(4, pages.size(), "pages: 1200 words in pages of up to 350");
+        ok(pages.stream().allMatch(p -> Reading.count(p) <= 350), "pages: none too long");
+        // known share: names not counted
+        Reading.Stats st = Reading.stats("Anna sieht den Hund. Der Hund schläft.", w -> w.equals("Anna") ? Reading.Status.NAME
+                : w.equals("Hund") ? Reading.Status.NEW : w.equals("schläft") ? Reading.Status.LEARNING : Reading.Status.KNOWN);
+        eq(7, st.words, "stats: words");
+        eq(1, st.newWords, "stats: different new words");
+        eq(67, st.percent(), "stats: known or learning share without names (4 of 6)");
+        eq("Der Hund schläft.", Reading.sentenceAt("Anna sieht den Hund. Der Hund schläft. Gut!", 26), "sentence of a word");
+        java.util.Set<String> de = new java.util.HashSet<>(java.util.Arrays.asList("der", "hund", "und", "die", "katze", "ist", "gross")),
+                en = new java.util.HashSet<>(java.util.Arrays.asList("the", "dog", "and", "cat", "is", "big"));
+        eq(Lang.DE, Reading.language("Der Hund und die Katze", de::contains, en::contains), "language: German");
+        eq(Lang.EN, Reading.language("The dog and the cat is big", de::contains, en::contains), "language: English");
+        eq(Lang.FA, Reading.language("سگ و گربه", de::contains, en::contains), "language: Persian");
+        eq(null, Reading.language("Le chien et le chat", de::contains, en::contains), "language: neither");
+        // the library keeps texts and known words
+        try {
+            java.io.File dir = java.nio.file.Files.createTempDirectory("reader").toFile();
+            Library lib = new Library(dir);
+            Library.Item i = lib.add("", "https://example.org/a", Lang.DE, "Der Hund schläft im Garten unter dem Baum.", 5);
+            lib.setKnown(Lang.DE, "Hund", true);
+            lib.update(i, 2, 7, 88, 9);
+            Library back = new Library(dir);
+            eq(1, back.items().size(), "library: kept");
+            Library.Item j = back.items().get(0);
+            eq("Der Hund schläft im Garten unter dem Baum.", j.title, "library: title from the first words");
+            ok(j.page == 2 && j.pages == 7 && j.percent == 88, "library: place and share kept");
+            eq("Der Hund schläft im Garten unter dem Baum.", back.text(j), "library: text kept");
+            ok(back.isKnown(Lang.DE, "hund") && !back.isKnown(Lang.EN, "hund"), "library: known words per language");
+            for (int k = 0; k < Library.MAX_TEXTS + 3; k++) back.add("t" + k, "", Lang.EN, "Some text here.", 10 + k);
+            eq(Library.MAX_TEXTS, back.items().size(), "library: the oldest go");
+        } catch (IOException e) {
+            ok(false, "library: " + e);
+        }
     }
 }

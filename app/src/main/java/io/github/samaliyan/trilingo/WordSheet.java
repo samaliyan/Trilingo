@@ -60,6 +60,13 @@ final class WordSheet {
         Runnable playFrom;
         /** Told the word shown and its meaning when the sheet opens with a meaning (the words looked up). */
         java.util.function.BiConsumer<String, String> onLookup;
+        /** The sentence the word was tapped in: kept with the word when it is saved (review "In a sentence"). */
+        String sentence;
+        /** The reader: whether the word is marked known, and how to change that (null: no such button). */
+        Boolean known;
+        java.util.function.Consumer<Boolean> setKnown;
+        /** Told when the word was saved or marked (the reader colours it again). */
+        Runnable onChange;
     }
 
     static void show(Activity a, Ui ui, String word, Lang lang, String folder) {
@@ -128,11 +135,25 @@ final class WordSheet {
             save.setOnClickListener(v -> {
                 if (nb.isSaved(lang, shown)) return;
                 nb.save(lang, shown, meant, folder, System.currentTimeMillis());
+                if (extra != null && extra.sentence != null && !extra.sentence.isEmpty())
+                    nb.setExample(nb.get(lang, shown), extra.sentence, null);
+                if (extra != null && extra.onChange != null) extra.onChange.run();
                 Toast.makeText(a, folder.isEmpty() ? a.getString(R.string.saved_word)
                         : a.getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();
                 s.dismiss();
             });
             actions.addView(save, gap(ui));
+        }
+        if (extra != null && extra.setKnown != null && extra.known != null) {
+            boolean k = extra.known;
+            LinearLayout kn = ui.actionPill(k ? Icons.Kind.CLOSE : Icons.Kind.CHECK,
+                    a.getString(k ? R.string.reader_not_known : R.string.reader_i_know));
+            kn.setOnClickListener(v -> {
+                extra.setKnown.accept(!k);
+                if (extra.onChange != null) extra.onChange.run();
+                s.dismiss();
+            });
+            actions.addView(kn, gap(ui));
         }
         View open = ui.actionPill(Icons.Kind.SEARCH, a.getString(R.string.open_translate));
         open.setOnClickListener(v -> {

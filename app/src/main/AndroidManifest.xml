@@ -102,6 +102,19 @@
                 <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
+        <!-- 1.70: the reader (any text, a web page, a book); a page or a text shared → "Read in Trilingo" -->
+        <activity
+            android:name=".ReaderActivity"
+            android:exported="true"
+            android:label="@string/reader_share_label"
+            android:windowSoftInputMode="adjustResize|stateHidden"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
         <!-- The panel the bubble opens: its own small task, not in Recents. -->
         <activity
             android:name=".BubbleActivity"

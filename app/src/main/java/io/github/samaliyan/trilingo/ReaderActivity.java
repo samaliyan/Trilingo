@@ -1,0 +1,722 @@
+package io.github.samaliyan.trilingo;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.ParcelFileDescriptor;
+import android.text.InputType;
+import android.text.Spannable;
+import android.text.Spanned;
+import android.text.style.BackgroundColorSpan;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+
+/**
+ * Read any text — pasted, from a web link, an EPUB book, a PDF (read on the phone with text recognition) or a
+ * text file — with every word coloured by how well it is known (as in LingQ): blue new, yellow being learned,
+ * plain known. A tap shows a word's meaning; Save keeps it with its sentence (for review "In a sentence"),
+ * "I know this word" makes it plain everywhere. Above the text: how much of it the reader knows, which says
+ * whether it suits them (about 95% is comfortable reading).
+ */
+public final class ReaderActivity extends Activity {
+    private static final int PICK_FILE = 41;
+    /** The largest file opened (a book of a few MB; a PDF is read page by page). */
+    private static final int MAX_FILE = 40 << 20;
+    /** Pages of a PDF read at most (text recognition takes about a second a page). */
+    private static final int MAX_PDF_PAGES = 60;
+
+    private Ui ui;
+    private Page page;
+    private Library lib;
+    private Notebook nb;
+    private Store store;
+
+    private Library.Item item;
+    private List<String> pages = new ArrayList<>();
+    private int at;
+    /** Each different word of the text (as written) → how well it is known. */
+    private final Map<String, Reading.Status> status = new HashMap<>();
+    private Reading.Stats stats;
+    /** Bumped when another text opens: late work for the old one is dropped. */
+    private int gen;
+
+    private static Library shared;
+
+    static synchronized Library library(android.content.Context c) {
+        if (shared == null) shared = new Library(new File(c.getApplicationContext().getFilesDir(), "reader"));
+        return shared;
+    }
+
+    @Override protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        ui = Ui.of(this);
+        ui.applyWindow(this);
+        store = new Store(this);
+        nb = Store.notebook(this);
+        page = new Page(this, ui, getString(R.string.reader));
+        lib = library(this);
+        String open = saved == null ? null : saved.getString("open");
+        int openAt = saved == null ? 0 : saved.getInt("at");
+        Lexicon.load(this, () -> runOnUiThread(() -> {
+            if (isDestroyed()) return;
+            Intent in = getIntent();
+            if (open != null && lib.get(open) != null) open(lib.get(open), openAt);
+            else if (saved == null && Intent.ACTION_SEND.equals(in.getAction())) shared(in);
+            else home();
+        }));
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (item != null) {
+            out.putString("open", item.id);
+            out.putInt("at", at);
+        }
+    }
+
+    @Override protected void onPause() {
+        super.onPause();
+        keepPlace();
+        Speech.stop();
+    }
+
+    @Override public void onBackPressed() {
+        if (item != null) {
+            keepPlace();
+            item = null;
+            home();
+            return;
+        }
+        super.onBackPressed();
+    }
+
+    private void keepPlace() {
+        if (item != null && !pages.isEmpty())
+            lib.update(item, at, pages.size(), stats == null ? item.percent : stats.percent(), System.currentTimeMillis());
+    }
+
+    // ------------------------------------------------------------------ the list of texts
+
+    private void home() {
+        gen++;
+        item = null;
+        page.title.setText(R.string.reader);
+        LinearLayout c = page.content;
+        c.removeAllViews();
+        TextView intro = ui.text(15, ui.sub, Ui.REGULAR);
+        intro.setText(R.string.reader_intro);
+        intro.setLineSpacing(0, 1.25f);
+        c.addView(intro, Page.full(ui.dp(4), ui.dp(14)));
+        PracticeActivity.Flow add = new PracticeActivity.Flow(this, ui.dp(8));
+        LinearLayout paste = ui.actionPill(Icons.Kind.PASTE, getString(R.string.reader_paste));
+        paste.setOnClickListener(v -> askText());
+        add.addView(paste, wrap());
+        LinearLayout link = ui.actionPill(Icons.Kind.GLOBE, getString(R.string.reader_link));
+        link.setOnClickListener(v -> askLink());
+        add.addView(link, wrap());
+        LinearLayout file = ui.actionPill(Icons.Kind.FOLDER, getString(R.string.reader_file));
+        file.setOnClickListener(v -> pickFile());
+        add.addView(file, wrap());
+        c.addView(add, Page.full(0, ui.dp(18)));
+
+        List<Library.Item> items = lib.items();
+        if (items.isEmpty()) {
+            TextView none = ui.text(14, ui.sub, Ui.REGULAR);
+            none.setText(R.string.reader_none);
+            none.setLineSpacing(0, 1.25f);
+            c.addView(none, Page.full(ui.dp(8), 0));
+            return;
+        }
+        TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
+        h.setText(R.string.reader_your_texts);
+        c.addView(h, Page.full(ui.dp(4), ui.dp(8)));
+        for (Library.Item i : items) c.addView(row(i), Page.full(0, ui.dp(8)));
+    }
+
+    private View row(Library.Item i) {
+        LinearLayout b = new LinearLayout(this);
+        b.setOrientation(LinearLayout.VERTICAL);
+        b.setBackground(ui.ripple(ui.round(ui.surface, 16), 16));
+        b.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
+        TextView t = ui.text(16, ui.text, Ui.MEDIUM);
+        t.setText(i.title);
+        t.setMaxLines(2);
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        b.addView(t);
+        TextView s = ui.text(13, ui.sub, Ui.REGULAR);
+        StringBuilder sb = new StringBuilder(i.lang.label);
+        if (i.pages > 0) sb.append(" · ").append(getString(R.string.reader_page_of, i.page + 1, i.pages));
+        if (i.percent >= 0) sb.append(" · ").append(getString(R.string.reader_known_short, i.percent));
+        if (!i.source.isEmpty()) sb.append(" · ").append(host(i.source));
+        s.setText(sb);
+        b.addView(s, Page.full(ui.dp(4), 0));
+        b.setOnClickListener(Ui.once(v -> open(i, i.page)));
+        b.setOnLongClickListener(v -> {
+            new AlertDialog.Builder(this, ui.dialogTheme())
+                    .setMessage(getString(R.string.reader_delete, i.title))
+                    .setPositiveButton(R.string.remove, (d, w) -> {
+                        lib.remove(i);
+                        home();
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+            return true;
+        });
+        return b;
+    }
+
+    private static String host(String source) {
+        if (!source.startsWith("http")) return source;
+        try {
+            String h = Uri.parse(source).getHost();
+            return h == null ? source : h.replaceFirst("^www\\.", "");
+        } catch (RuntimeException e) {
+            return source;
+        }
+    }
+
+    private ViewGroup.LayoutParams wrap() {
+        return new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+    }
+
+    // ------------------------------------------------------------------ getting a text
+
+    private String clip() {
+        ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+        try {
+            ClipData d = cm == null ? null : cm.getPrimaryClip();
+            if (d == null || d.getItemCount() == 0) return "";
+            CharSequence t = d.getItemAt(0).coerceToText(this);
+            return t == null ? "" : t.toString();
+        } catch (RuntimeException e) {
+            return "";
+        }
+    }
+
+    private EditText field(int hint, boolean multi) {
+        EditText e = new EditText(this);
+        e.setHint(hint);
+        e.setHintTextColor(ui.sub);
+        e.setTextColor(ui.text);
+        ui.textSize(e, 16);
+        e.setInputType(multi ? InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                : InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        if (multi) {
+            e.setMinLines(5);
+            e.setMaxLines(10);
+            e.setGravity(Gravity.TOP | Gravity.START);
+        } else e.setSingleLine(true);
+        return e;
+    }
+
+    private View padded(View v) {
+        LinearLayout box = new LinearLayout(this);
+        box.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), 0);
+        box.addView(v, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        return box;
+    }
+
+    private void askText() {
+        EditText e = field(R.string.reader_paste_hint, true);
+        String c = clip();
+        if (c.trim().length() > 40 && !c.trim().matches("https?://\\S+")) e.setText(c);
+        new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.reader_paste)
+                .setView(padded(e))
+                .setPositiveButton(R.string.reader_read, (d, w) -> take("", "", e.getText().toString()))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void askLink() {
+        EditText e = field(R.string.reader_link_hint, false);
+        String c = clip().trim();
+        if (c.matches("https?://\\S+")) e.setText(c);
+        new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.reader_link)
+                .setView(padded(e))
+                .setPositiveButton(R.string.reader_read, (d, w) -> fetch(e.getText().toString().trim()))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Shared from another app: a link is fetched, text is read as it is. */
+    private void shared(Intent in) {
+        String t = in.getStringExtra(Intent.EXTRA_TEXT);
+        String subject = in.getStringExtra(Intent.EXTRA_SUBJECT);
+        if (t == null || t.trim().isEmpty()) {
+            home();
+            return;
+        }
+        String s = t.trim();
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("https?://\\S+").matcher(s);
+        // a link alone (or a title and a link, as browsers share): the page
+        if (m.find() && s.length() - m.group().length() < 160) {
+            home();
+            fetch(m.group());
+            return;
+        }
+        home();
+        take(subject == null ? "" : subject, "", s);
+    }
+
+    private void busy(int msg) {
+        LinearLayout c = page.content;
+        c.removeAllViews();
+        TextView t = ui.text(16, ui.sub, Ui.REGULAR);
+        t.setText(msg);
+        t.setTag("busy");
+        t.setGravity(Gravity.CENTER);
+        c.addView(t, Page.full(ui.dp(48), 0));
+    }
+
+    private void fetch(String url) {
+        if (!url.matches("(?i)https?://\\S+")) url = "https://" + url.replaceFirst("^/+", "");
+        if (!url.matches("(?i)https?://[^\\s/]+\\.[^\\s]+")) {
+            Toast.makeText(this, R.string.reader_bad_link, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        final String u = url;
+        final int g = ++gen;
+        busy(R.string.reader_loading_page);
+        Net.run(() -> {
+            byte[] b = Net.bytes(u, 6 << 20);
+            return Reading.fromHtml(Reading.decode(b));
+        }, (r, err) -> {
+            if (g != gen || isDestroyed()) return;
+            if (r == null || r[1].trim().isEmpty()) {
+                home();
+                Toast.makeText(this, err != null ? R.string.reader_page_failed : R.string.reader_no_text, Toast.LENGTH_LONG).show();
+                return;
+            }
+            take(r[0], u, r[1]);
+        });
+    }
+
+    private void pickFile() {
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                .putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/epub+zip", "application/pdf", "text/plain", "text/html"});
+        try {
+            startActivityForResult(i, PICK_FILE);
+        } catch (RuntimeException e) {
+            Toast.makeText(this, R.string.reader_no_files, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != PICK_FILE || res != RESULT_OK || data == null || data.getData() == null) return;
+        Uri uri = data.getData();
+        String name = displayName(uri);
+        String type = getContentResolver().getType(uri);
+        String low = name.toLowerCase(java.util.Locale.ROOT);
+        boolean pdf = "application/pdf".equals(type) || low.endsWith(".pdf");
+        boolean epub = "application/epub+zip".equals(type) || low.endsWith(".epub");
+        boolean html = "text/html".equals(type) || low.endsWith(".html") || low.endsWith(".htm");
+        final int g = ++gen;
+        busy(pdf ? R.string.reader_reading_pdf : R.string.reader_loading_file);
+        final String title = name.replaceFirst("\\.[A-Za-z0-9]{1,5}$", "");
+        Net.run(() -> {
+            if (pdf) return new String[]{title, pdfText(uri, g)};
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                if (in == null) throw new IOException("cannot open");
+                if (epub) return Reading.fromEpub(in);
+                byte[] b = Reading.readAll(in, MAX_FILE);
+                if (html) return Reading.fromHtml(Reading.decode(b));
+                return new String[]{title, Reading.decode(b)};
+            }
+        }, (r, err) -> {
+            if (g != gen || isDestroyed()) return;
+            if (r == null || r[1] == null || r[1].trim().isEmpty()) {
+                home();
+                Toast.makeText(this, pdf ? R.string.reader_pdf_failed : R.string.reader_file_failed, Toast.LENGTH_LONG).show();
+                return;
+            }
+            take(r[0].isEmpty() ? title : r[0], name, r[1]);
+        });
+    }
+
+    private String displayName(Uri uri) {
+        try (android.database.Cursor c = getContentResolver().query(uri, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                String n = c.getString(0);
+                if (n != null) return n;
+            }
+        } catch (RuntimeException e) {
+            // no name
+        }
+        String p = uri.getLastPathSegment();
+        return p == null ? "" : p;
+    }
+
+    /**
+     * A PDF's text: each page drawn as a picture and read with text recognition (on the phone; works for scanned
+     * pages too). Blocks become paragraphs; a word cut at a line's end (Ver-/kehr) is joined again.
+     */
+    private String pdfText(Uri uri, int g) throws IOException {
+        try {
+            com.google.mlkit.common.MlKit.initialize(getApplicationContext());
+        } catch (IllegalStateException alreadyStarted) {
+            // started before in this process
+        }
+        com.google.mlkit.vision.text.TextRecognizer rec = com.google.mlkit.vision.text.TextRecognition.getClient(
+                com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS);
+        StringBuilder out = new StringBuilder();
+        try (ParcelFileDescriptor fd = getContentResolver().openFileDescriptor(uri, "r");
+             android.graphics.pdf.PdfRenderer r = new android.graphics.pdf.PdfRenderer(fd)) {
+            int n = Math.min(r.getPageCount(), MAX_PDF_PAGES);
+            for (int p = 0; p < n && g == gen; p++) {
+                final int shown = p + 1, of = n;
+                runOnUiThread(() -> {
+                    View t = page.content.findViewWithTag("busy");
+                    if (t instanceof TextView && g == gen) ((TextView) t).setText(getString(R.string.reader_reading_pdf_page, shown, of));
+                });
+                Bitmap bmp;
+                try (android.graphics.pdf.PdfRenderer.Page pg = r.openPage(p)) {
+                    int w = 1600, h = Math.max(1, Math.round(w * (float) pg.getHeight() / Math.max(1, pg.getWidth())));
+                    if (h > 4000) {
+                        h = 4000;
+                        w = Math.max(1, Math.round(h * (float) pg.getWidth() / Math.max(1, pg.getHeight())));
+                    }
+                    bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+                    bmp.eraseColor(Color.WHITE);
+                    pg.render(bmp, null, null, android.graphics.pdf.PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+                }
+                com.google.mlkit.vision.text.Text text;
+                try {
+                    text = com.google.android.gms.tasks.Tasks.await(rec.process(com.google.mlkit.vision.common.InputImage.fromBitmap(bmp, 0)), 30, TimeUnit.SECONDS);
+                } catch (Exception e) {
+                    throw new IOException("text recognition failed", e);
+                } finally {
+                    bmp.recycle();
+                }
+                if (text == null) continue;
+                for (com.google.mlkit.vision.text.Text.TextBlock block : text.getTextBlocks()) {
+                    List<String> lines = new ArrayList<>();
+                    for (com.google.mlkit.vision.text.Text.Line ln : block.getLines()) lines.add(ln.getText());
+                    String para = Reading.joinLines(lines);
+                    if (Reading.count(para) < 3) continue;          // page numbers, headers
+                    if (out.length() > 0) out.append("\n\n");
+                    out.append(para);
+                }
+                if (out.length() > Reading.MAX_CHARS) break;
+            }
+        } catch (SecurityException | IllegalStateException e) {
+            throw new IOException(e);
+        } finally {
+            rec.close();
+        }
+        return out.toString();
+    }
+
+    /** A text to read: its language found, kept in the library, opened. */
+    private void take(String title, String source, String text) {
+        String t = text == null ? "" : text.replace("\r\n", "\n").trim();
+        if (t.length() > Reading.MAX_CHARS) t = t.substring(0, Reading.MAX_CHARS);
+        if (Reading.count(t) < 5) {
+            home();
+            Toast.makeText(this, R.string.reader_too_short, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Words de = Lexicon.words(Lang.DE), en = Lexicon.words(Lang.EN);
+        Lang lang = Reading.language(t, w -> de != null && de.known(w), w -> en != null && en.known(w));
+        if (lang == null || lang == Lang.FA) {
+            home();
+            Toast.makeText(this, R.string.reader_language, Toast.LENGTH_LONG).show();
+            return;
+        }
+        final String body = t;
+        final int g = ++gen;
+        busy(R.string.loading);
+        Net.run(() -> lib.add(title, source, lang, body, System.currentTimeMillis()), (i, err) -> {
+            if (g != gen || isDestroyed()) return;
+            if (i == null) {
+                home();
+                return;
+            }
+            open(i, 0);
+        });
+    }
+
+    // ------------------------------------------------------------------ reading
+
+    private void open(Library.Item i, int startAt) {
+        item = i;
+        final int g = ++gen;
+        busy(R.string.loading);
+        page.title.setText(i.title);
+        // the saved words, read here (the notebook belongs to the main thread)
+        Map<String, Double> saved = savedWords(i.lang);
+        java.util.function.Predicate<String> known = w -> lib.isKnown(i.lang, w);
+        String my = store.myLevel(i.lang);
+        Net.run(() -> {
+            String text = lib.text(i);
+            List<String> ps = Reading.pages(text);
+            Map<String, Reading.Status> st = new HashMap<>();
+            Reading.Stats s = Reading.stats(text, w -> {
+                Reading.Status x = judge(w, i.lang, saved, known, my);
+                st.put(w, x);
+                return x;
+            });
+            return new Object[]{ps, st, s};
+        }, (r, err) -> {
+            if (g != gen || isDestroyed()) return;
+            if (r == null) {
+                home();
+                Toast.makeText(this, R.string.reader_file_failed, Toast.LENGTH_SHORT).show();
+                return;
+            }
+            @SuppressWarnings("unchecked") List<String> ps = (List<String>) r[0];
+            @SuppressWarnings("unchecked") Map<String, Reading.Status> st = (Map<String, Reading.Status>) r[1];
+            pages = ps;
+            status.clear();
+            status.putAll(st);
+            stats = (Reading.Stats) r[2];
+            at = Math.max(0, Math.min(startAt, pages.size() - 1));
+            show();
+        });
+    }
+
+    private Map<String, Double> savedWords(Lang l) {
+        Map<String, Double> m = new HashMap<>();
+        for (Notebook.Card c : nb.saved(null)) if (c.lang == l) m.put(Reading.key(c.word), c.interval);
+        return m;
+    }
+
+    /**
+     * How well a word is known: marked known; saved (learned after three weeks of good reviews, else being
+     * learned), also under its dictionary form (gingen → gehen); a word of a level below the reader's (A1 for
+     * a B1 reader); a name (capital letter, no dictionary has it) is not counted. Else new.
+     */
+    private static Reading.Status judge(String w, Lang lang, Map<String, Double> saved, java.util.function.Predicate<String> known, String my) {
+        if (w.length() < 2) return Reading.Status.KNOWN;
+        String k = Reading.key(w);
+        if (known.test(k)) return Reading.Status.KNOWN;
+        Lookup l = WordSheet.find(w, lang, 0);
+        String base = l == null ? null : Reading.key(l.query.replaceFirst("^(der|die|das|to) ", ""));
+        Double iv = saved.get(k);
+        if (iv == null && base != null) iv = saved.get(base);
+        if (iv != null) return iv >= 21 ? Reading.Status.KNOWN : Reading.Status.LEARNING;
+        if (base != null && known.test(base)) return Reading.Status.KNOWN;
+        String level = Lexicon.level(l == null ? w : l.query, lang);
+        if (level != null && my != null && level.compareTo(my) < 0) return Reading.Status.KNOWN;
+        if (l == null && Character.isUpperCase(w.charAt(0)) && !Lexicon.resolver().isWord(lang, w)) return Reading.Status.NAME;
+        return Reading.Status.NEW;
+    }
+
+    private int learningColor() {
+        return ui.dark ? 0xFF4A3B12 : 0xFFFCEFC0;
+    }
+
+    private void show() {
+        if (item == null || pages.isEmpty()) return;
+        LinearLayout c = page.content;
+        c.removeAllViews();
+        page.title.setText(item.title);
+        c.addView(statsCard(), Page.full(ui.dp(4), ui.dp(12)));
+
+        String text = pages.get(at);
+        TextView t = ui.text(store.textScale() >= 2 ? 19 : 18, ui.text, Ui.REGULAR);
+        t.setLineSpacing(ui.dp(4), 1.25f);
+        t.setPadding(ui.dp(4), 0, ui.dp(4), 0);
+        WordSheet.words(this, ui, t, text, item.lang, (w, pos) -> tapped(w, text, pos));
+        colour(t, text);
+        c.addView(t, Page.full());
+
+        // the page's end: all new words known, and the next page
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        int fresh = newOnPage(text).size();
+        if (fresh > 0) {
+            TextView all = ui.pill(getString(R.string.reader_all_known, fresh), false);
+            all.setAllCaps(false);
+            all.setOnClickListener(v -> {
+                lib.addKnown(item.lang, newOnPage(text));
+                for (String w : newOnPage(text)) status.put(w, Reading.Status.KNOWN);
+                recount();
+                Feel.tick(v);
+                show();
+            });
+            c.addView(all, Page.full(ui.dp(20), 0));
+        }
+        if (at > 0) {
+            TextView prev = ui.pill(getString(R.string.reader_previous), false);
+            prev.setOnClickListener(v -> turn(-1));
+            row.addView(prev, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
+        }
+        if (at < pages.size() - 1) {
+            TextView next = ui.pill(getString(R.string.reader_next), true);
+            next.setOnClickListener(v -> turn(1));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+            if (at > 0) lp.leftMargin = ui.dp(10);
+            row.addView(next, lp);
+        }
+        if (row.getChildCount() > 0) c.addView(row, Page.full(ui.dp(12), 0));
+        TextView pg = ui.text(13, ui.sub, Ui.REGULAR);
+        pg.setText(getString(R.string.reader_page_of, at + 1, pages.size()));
+        pg.setGravity(Gravity.CENTER);
+        c.addView(pg, Page.full(ui.dp(10), ui.dp(16)));
+    }
+
+    private void turn(int by) {
+        at = Math.max(0, Math.min(pages.size() - 1, at + by));
+        keepPlace();
+        Speech.stop();
+        show();
+        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+    }
+
+    /** "You know 86% of the words · 23 new words · 5 being learned", a bar, and what the colours mean. */
+    private View statsCard() {
+        LinearLayout b = new LinearLayout(this);
+        b.setOrientation(LinearLayout.VERTICAL);
+        b.setBackground(ui.round(ui.surface, 16));
+        b.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        int p = stats.percent();
+        TextView t = ui.text(15, ui.text, Ui.MEDIUM);
+        t.setText(getString(R.string.reader_known, p));
+        b.addView(t);
+        TextView s = ui.text(13, ui.sub, Ui.REGULAR);
+        s.setText(getString(p >= 95 ? R.string.reader_fit_easy : p >= 85 ? R.string.reader_fit_good : R.string.reader_fit_hard)
+                + " · " + getResources().getQuantityString(R.plurals.reader_new_words, stats.newWords, stats.newWords));
+        s.setLineSpacing(0, 1.15f);
+        b.addView(s, Page.full(ui.dp(2), ui.dp(8)));
+        // the bar: known, learning, new
+        LinearLayout bar = new LinearLayout(this);
+        bar.setBackground(ui.round(ui.line, 4));
+        int counted = Math.max(1, stats.words - stats.names);
+        addBar(bar, stats.known, counted, ui.good);
+        addBar(bar, stats.learning, counted, ui.dark ? 0xFFE3B341 : 0xFFF2C94C);
+        addBar(bar, stats.fresh, counted, ui.accent);
+        b.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(6)));
+        LinearLayout legend = new LinearLayout(this);
+        legend.setGravity(Gravity.CENTER_VERTICAL);
+        legend.addView(chip(getString(R.string.reader_legend_new), ui.accentSoft));
+        legend.addView(chip(getString(R.string.reader_legend_learning), learningColor()));
+        LinearLayout.LayoutParams lp = Page.full(ui.dp(10), 0);
+        b.addView(legend, lp);
+        // the whole page read aloud
+        LinearLayout listen = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.listen));
+        listen.setOnClickListener(v -> Speech.speak(this, pages.get(at), item.lang));
+        if (Speech.canSpeak(item.lang)) {
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sp.leftMargin = ui.dp(4);
+            legend.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+            legend.addView(listen, sp);
+        }
+        return b;
+    }
+
+    private void addBar(LinearLayout bar, int n, int of, int color) {
+        if (n <= 0) return;
+        View v = new View(this);
+        v.setBackground(ui.round(color, 4));
+        bar.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, (float) n / of));
+    }
+
+    private TextView chip(String label, int color) {
+        TextView t = ui.text(13, ui.text, Ui.REGULAR);
+        t.setText(label);
+        t.setBackground(ui.round(color, 6));
+        t.setPadding(ui.dp(8), ui.dp(3), ui.dp(8), ui.dp(3));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.rightMargin = ui.dp(8);
+        t.setLayoutParams(lp);
+        return t;
+    }
+
+    /** New words get a blue background, words being learned a yellow one. */
+    private void colour(TextView t, String text) {
+        CharSequence cs = t.getText();
+        if (!(cs instanceof Spannable)) return;
+        Spannable sp = (Spannable) cs;
+        for (BackgroundColorSpan old : sp.getSpans(0, sp.length(), BackgroundColorSpan.class)) sp.removeSpan(old);
+        java.util.regex.Matcher m = Reading.WORD.matcher(text);
+        while (m.find()) {
+            Reading.Status st = status.get(m.group());
+            if (st == Reading.Status.NEW) sp.setSpan(new BackgroundColorSpan(ui.accentSoft), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            else if (st == Reading.Status.LEARNING) sp.setSpan(new BackgroundColorSpan(learningColor()), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+    }
+
+    private List<String> newOnPage(String text) {
+        List<String> out = new ArrayList<>();
+        java.util.regex.Matcher m = Reading.WORD.matcher(text);
+        while (m.find()) if (status.get(m.group()) == Reading.Status.NEW && !out.contains(m.group())) out.add(m.group());
+        return out;
+    }
+
+    /** The counts again from the words' states (after a word was saved or marked). */
+    private void recount() {
+        StringBuilder all = new StringBuilder();
+        for (String p : pages) all.append(p).append("\n\n");
+        stats = Reading.stats(all.toString(), w -> {
+            Reading.Status s = status.get(w);
+            return s == null ? Reading.Status.NEW : s;
+        });
+    }
+
+    private void tapped(String word, String text, int pos) {
+        if (item == null) return;
+        Lang lang = item.lang;
+        WordSheet.Extra x = new WordSheet.Extra();
+        x.sentence = Reading.sentenceAt(text, pos);
+        Reading.Status st = status.get(word);
+        x.known = st == Reading.Status.KNOWN;
+        Library.Item it = item;
+        x.setKnown = k -> {
+            lib.setKnown(lang, word, k);
+            Lookup l = WordSheet.find(word, lang, 0);
+            if (l != null && !k) lib.setKnown(lang, l.query, false);
+        };
+        x.onChange = () -> {
+            if (item != it) return;
+            // the word's state again (all its forms on the page)
+            Map<String, Double> saved = savedWords(lang);
+            java.util.function.Predicate<String> known = w -> lib.isKnown(lang, w);
+            String my = store.myLevel(lang);
+            Lookup l = WordSheet.find(word, lang, 0);
+            String base = l == null ? null : Reading.key(l.query);
+            // the word as written anywhere in the text, and its other forms on this page (geht, ging for gehen)
+            Set<String> here = new HashSet<>();
+            java.util.regex.Matcher m = Reading.WORD.matcher(pages.get(at));
+            while (m.find()) here.add(m.group());
+            for (String w : new ArrayList<>(status.keySet())) {
+                boolean same = Reading.key(w).equals(Reading.key(word));
+                if (!same && (base == null || !here.contains(w))) continue;
+                if (!same) {
+                    Lookup lw = WordSheet.find(w, lang, 0);
+                    if (lw == null || !Reading.key(lw.query).equals(base)) continue;
+                }
+                status.put(w, judge(w, lang, saved, known, my));
+            }
+            recount();
+            int y = page.scroll.getScrollY();
+            show();
+            page.scroll.post(() -> page.scroll.scrollTo(0, y));
+        };
+        WordSheet.show(this, ui, word, lang, getString(R.string.reader), x);
+    }
+}

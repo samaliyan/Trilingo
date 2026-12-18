@@ -98,6 +98,9 @@ public final class PracticeHubActivity extends Activity {
         LinearLayout stories = row(Icons.Kind.BOOK, getString(R.string.stories), getString(R.string.hub_stories_note, lang.label));
         stories.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, StoriesActivity.class))));
         add(c, stories);
+        LinearLayout reader = row(Icons.Kind.GLOBE, getString(R.string.reader_tile), getString(R.string.reader_tile_note));
+        reader.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ReaderActivity.class))));
+        add(c, reader);
         LinearLayout order = row(Icons.Kind.LIST, getString(R.string.word_order), getString(R.string.hub_order_note));
         order.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, SentenceDrillActivity.class)
                 .putExtra(SentenceDrillActivity.EXTRA_MODE, SentenceDrillActivity.MODE_ORDER))));
