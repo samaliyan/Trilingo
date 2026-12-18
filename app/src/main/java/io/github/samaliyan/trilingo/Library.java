@@ -98,12 +98,13 @@ final class Library {
         return i;
     }
 
+    /** A text: "" when its file is gone, null when it could not be read now. */
     synchronized String text(Item i) {
         try {
             String t = FileStore.read(textFile(i.id));
             return t == null ? "" : t;
         } catch (IOException e) {
-            return "";
+            return null;
         }
     }
 

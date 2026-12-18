@@ -318,7 +318,7 @@ public final class ReaderActivity extends Activity {
         final int g = ++gen;
         busy(R.string.reader_loading_page);
         Net.run(() -> {
-            byte[] b = Net.bytes(u, 6 << 20);
+            byte[] b = Net.bytes(u, 6 << 20, ReaderActivity::publicHost);
             return Reading.fromHtml(Reading.decode(b));
         }, (r, err) -> {
             if (g != gen || isDestroyed()) return;
@@ -329,6 +329,26 @@ public final class ReaderActivity extends Activity {
             }
             take(r[0], u, r[1]);
         });
+    }
+
+    /**
+     * Whether a host is on the internet (checked for every redirect too): not the phone, not the home
+     * network, by any of its addresses (a name that leads to 192.168.… included).
+     */
+    static boolean publicHost(String host) {
+        if (host == null || host.isEmpty() || localHost(host)) return false;
+        try {
+            for (java.net.InetAddress a : java.net.InetAddress.getAllByName(host)) {
+                if (a.isLoopbackAddress() || a.isSiteLocalAddress() || a.isLinkLocalAddress() || a.isAnyLocalAddress()
+                        || a.isMulticastAddress()) return false;
+                byte[] b = a.getAddress();
+                if (b.length == 16 && (b[0] & 0xFE) == 0xFC) return false;                       // IPv6 private
+                if (b.length == 4 && (b[0] & 0xFF) == 100 && (b[1] & 0xC0) == 64) return false;  // carrier network
+            }
+            return true;
+        } catch (java.io.IOException | SecurityException e) {
+            return false;
+        }
     }
 
     /** A host on the phone or the home network: not fetched (a link shared by another app cannot reach it). */
@@ -376,9 +396,11 @@ public final class ReaderActivity extends Activity {
             try (InputStream in = getContentResolver().openInputStream(uri)) {
                 if (in == null) throw new IOException("cannot open");
                 if (epub) return Reading.fromEpub(in);
-                byte[] b = Reading.readAll(in, html ? MAX_HTML : MAX_TEXT);
-                if (html) return Reading.fromHtml(Reading.decode(b));
-                return new String[]{title, Reading.decode(b)};
+                // a longer file is cut (its last letter may be cut in two: dropped)
+                byte[] b = Reading.readUpTo(in, html ? MAX_HTML : MAX_TEXT);
+                String text = Reading.decode(b).replaceFirst("\uFFFD+$", "");
+                if (html) return Reading.fromHtml(text);
+                return new String[]{title, text};
             }
         }, (r, err) -> {
             if (g != gen || isDestroyed()) return;
@@ -509,6 +531,7 @@ public final class ReaderActivity extends Activity {
         String my = store.myLevel(i.lang);
         Net.run(() -> {
             String text = lib.text(i);
+            if (text == null) throw new java.io.IOException("cannot read");    // not removed: it may read next time
             List<String> ps = Reading.pages(text);
             Map<String, Reading.Status> st = new HashMap<>();
             Reading.Stats s = Reading.stats(text, w -> {
@@ -735,7 +758,7 @@ public final class ReaderActivity extends Activity {
         x.setKnown = k -> {
             lib.setKnown(lang, word, k);
             Lookup l = WordSheet.find(word, lang, 0);
-            if (l != null && !k) lib.setKnown(lang, l.query, false);
+            if (l != null && !k) lib.setKnown(lang, l.query.replaceFirst("^(der|die|das|to) ", ""), false);
         };
         x.onChange = () -> {
             if (item != it) return;

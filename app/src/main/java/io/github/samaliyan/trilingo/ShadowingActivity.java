@@ -87,6 +87,8 @@ public final class ShadowingActivity extends Activity {
     }
 
     @Override protected void onStop() {
+        // left for another app (it may be closed in the background): the tries so far count
+        if (!isChangingConfigurations()) record();
         Speech.stop();
         super.onStop();
     }

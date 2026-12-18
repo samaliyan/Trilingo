@@ -1438,6 +1438,9 @@ public class FeatureTest {
         eq(null, ReviewModes.cloze("Er schläft.", "Haus", Lang.DE), "cloze: word not there");
         eq(null, ReviewModes.cloze("Das ist ein Geheimnis und geheim.", "gehen", Lang.DE), "cloze: geheim is not a form of gehen");
         eq("walked", ReviewModes.cloze("We walked home.", "walk", Lang.EN).answer, "cloze: walked for walk");
+        eq("arbeitete", ReviewModes.cloze("Er arbeitete lange.", "arbeiten", Lang.DE).answer, "cloze: arbeitete");
+        eq("stopped", ReviewModes.cloze("The bus stopped here.", "stop", Lang.EN).answer, "cloze: stopped");
+        eq("planned", ReviewModes.cloze("We planned it.", "plan", Lang.EN).answer, "cloze: planned");
         z = ReviewModes.cloze("I want to give up.", "to give up", Lang.EN);
         eq(null, z, "cloze: phrases are not gapped");
         eq(Dictation.Grade.RIGHT, ReviewModes.check("Haus", null, "das Haus", Lang.DE, null).grade, "type: article may be typed");
@@ -1541,6 +1544,22 @@ public class FeatureTest {
         eq("Erster Absatz hat genug Wörter hier drin.\nZweiter Absatz hat auch genug Wörter drin.",
                 Reading.fromHtml("<div>Erster Absatz hat genug Wörter hier drin.<!-- <p>no comment here at all please</p> --><div>Zweiter Absatz hat auch genug Wörter drin.</div></div>")[1],
                 "html: a page without paragraphs, comments left out");
+        eq("Das ist der Haupttext der Seite mit genug Wörtern.", Reading.fromHtml("<main><p>Das ist der Haupttext der Seite mit genug Wörtern.</p></main>"
+                + "<aside><article><p>Teaser text that is long enough to count yes.</p></article></aside><script>var a='<article><p>no no no no no no</p></article>';</script>")[1],
+                "html: an article in an aside or a script is not the page's article");
+        eq("This is a long sentence with more than six words here.\n\nShort words make a sentence of six words too.",
+                Reading.fromHtml("<blockquote><div>This is a long sentence with more than six words here.</div></blockquote><ul><li><span>Short</span> <div>words make a sentence of six words too.</div></li></ul>")[1],
+                "html: a div inside a quotation or a list item is part of it");
+        eq("Klicken Sie hier und lesen Sie dann bitte weiter.", Reading.fromHtml("<p>Klicken Sie hier <button>OK</button> und lesen Sie dann bitte weiter.</p>")[1],
+                "html: a button inside a sentence is cut out of it");
+        eq("Ein Satz mit einem Kommentar darin und genug Wörtern.", Reading.fromHtml("<p>Ein Satz mit einem <!-- a > b --> Kommentar darin und genug Wörtern.</p>")[1],
+                "html: a comment with > inside");
+        StringBuilder bad = new StringBuilder("<p>Ein guter Satz mit genug Wörtern steht hier.</p>");
+        for (int i = 0; i < 20000; i++) bad.append("<button>x<form>y");
+        bad.append("</button></form>");
+        long t1 = System.nanoTime();
+        Reading.fromHtml(bad.toString());
+        ok((System.nanoTime() - t1) / 1_000_000 < 3000, "html: many unclosed buttons and forms read fast");
         eq("a & b — “c”", Reading.entities("a &amp; b &mdash; &#x201C;c&#8221;"), "html: entities");
         eq("Ü".getBytes(java.nio.charset.StandardCharsets.UTF_8).length, 2, "utf8");
         eq("Größe", Reading.decode("<meta charset=\"iso-8859-1\">Größe".getBytes(java.nio.charset.StandardCharsets.ISO_8859_1)).replaceAll("^<[^>]+>", ""), "decode: Latin-1 page");

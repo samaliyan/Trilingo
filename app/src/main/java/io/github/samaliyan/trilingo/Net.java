@@ -118,8 +118,14 @@ final class Net {
      * HttpURLConnection does not); a link without a protocol (//host/…) as https. At most {@code max} bytes.
      */
     static byte[] bytes(String url, int max) throws IOException {
+        return bytes(url, max, null);
+    }
+
+    /** As {@link #bytes(String, int)}, each place (also after a redirect) first allowed by {@code hostOk}. */
+    static byte[] bytes(String url, int max, java.util.function.Predicate<String> hostOk) throws IOException {
         String u = url.startsWith("//") ? "https:" + url : url;
         for (int hop = 0; hop < 5; hop++) {
+            if (hostOk != null && !hostOk.test(new URL(u).getHost())) throw new IOException("not a public host");
             HttpURLConnection c = open(u);
             c.setInstanceFollowRedirects(false);
             try {

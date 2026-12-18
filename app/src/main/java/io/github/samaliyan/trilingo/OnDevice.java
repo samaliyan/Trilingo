@@ -46,14 +46,23 @@ final class OnDevice {
     /** Every model needed is on the phone: lookups can be translated offline. */
     static boolean ready() {
         Set<Lang> h = have;
-        if (h == null) h = refreshNow();
+        // asked again after a minute when ML Kit did not answer (Play services slow to start)
+        if (h == null && android.os.SystemClock.elapsedRealtime() - failedAt > RETRY_MS) h = refreshNow();
         return h != null && h.containsAll(java.util.Arrays.asList(MODELS));
     }
 
-    /** Known state without asking ML Kit (for the Settings text); null when not asked yet. */
+    /**
+     * Known state without asking ML Kit (for the Settings text); null when not asked yet. When ML Kit did not
+     * answer, none (Settings then offers the download, which also tells which models are there).
+     */
     static Set<Lang> known() {
-        return have;
+        Set<Lang> h = have;
+        return h == null && failedAt != -RETRY_MS ? EnumSet.noneOf(Lang.class) : h;
     }
+
+    private static final long RETRY_MS = 60_000;
+    /** When ML Kit last did not answer (elapsed time). */
+    private static volatile long failedAt = -RETRY_MS;
 
     /** Asks ML Kit which models are on the phone; blocks (a background thread only). */
     static Set<Lang> refreshNow() {
@@ -67,8 +76,8 @@ final class OnDevice {
             have = out;
             return out;
         } catch (Exception | LinkageError e) {
-            // ML Kit did not answer: taken as no models (Settings offers the download; a lookup does not wait again)
-            if (have == null) have = EnumSet.noneOf(Lang.class);
+            // ML Kit did not answer: not asked again for a minute (a lookup does not wait each time)
+            failedAt = android.os.SystemClock.elapsedRealtime();
             return null;
         }
     }

@@ -110,7 +110,16 @@ final class ReviewModes {
      * same (Häuser for Haus is not found; gehst for gehen, houses for house are). Null when it is not there.
      */
     /** What may follow the stem in a form of the word (gehst, gehen, houses, walked), not another word (geheim, Gehalt). */
-    private static final java.util.regex.Pattern INFLECTION = java.util.regex.Pattern.compile("|e|en|end|er|ern|es|et|em|n|s|st|est|t|te|ten|tet|test|ed|d|es|ing|ies|ied");
+    private static final java.util.regex.Pattern INFLECTION = java.util.regex.Pattern.compile(
+            "|e|en|end|ende|er|ern|es|et|em|n|s|st|est|t|te|ten|tet|test|ete|eten|etet|etest|ste|sten|ster|stes|stem|ed|d|ing|ies|ied");
+
+    /** An ending of a form, also after the stem's last letter doubled (stopped, planned, running). */
+    private static boolean inflection(String stem, String ending) {
+        if (INFLECTION.matcher(ending).matches()) return true;
+        char last = stem.charAt(stem.length() - 1);
+        return ending.length() > 1 && ending.charAt(0) == last && "bdgklmnprtz".indexOf(last) >= 0
+                && ending.substring(1).matches("ed|ing|er|ers|est");
+    }
 
     static Cloze cloze(String sentence, String word, Lang lang) {
         if (sentence == null || word == null) return null;
@@ -131,7 +140,7 @@ final class ReviewModes {
         while (m.find()) {
             String tok = m.group();
             String low = tok.toLowerCase(Locale.ROOT);
-            if (low.startsWith(stem) && INFLECTION.matcher(low.substring(stem.length())).matches())
+            if (low.startsWith(stem) && inflection(stem, low.substring(stem.length())))
                 return new Cloze(sentence.substring(0, m.start()), tok, sentence.substring(m.end()));
         }
         return null;
