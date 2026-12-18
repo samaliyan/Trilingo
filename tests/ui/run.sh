@@ -1470,7 +1470,10 @@ tap "Quick-translate bubble"
 sleep 1
 scroll_to "Vibration"
 log "ok: sees 'Vibration'"
-# 1.71: the offline translation models really download (Google's servers, ~60 MB); a failure shows its reason
+# 1.71: the offline translation models really download (Google's servers, ~60 MB); a failure shows its reason.
+# 1.73: in a freshly started app (no Scan before it), as on a phone: ML Kit must start without another screen
+adb shell am force-stop "$PKG"; sleep 1
+open_app; tab Me; scroll_to "Settings"; tap "Settings"
 scroll_top
 if scroll_to "Translate without internet" "^Translate without internet$" quiet; then
   if [ -n "$(nfind "not yet" "^Not on this phone.*")" ]; then

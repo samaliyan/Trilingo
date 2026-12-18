@@ -37,6 +37,12 @@ final class OnDevice {
 
     private OnDevice() {}
 
+    /** ML Kit started before any call to it (the app does not start it when the process starts). */
+    private static void start() {
+        android.content.Context c = TrilingoApp.context();
+        if (c != null) MlKitStart.ensure(c);
+    }
+
     /** Languages whose model is on the phone; null until first asked (see {@link #refresh}). */
     private static volatile Set<Lang> have;
     /** A download running now. */
@@ -67,6 +73,7 @@ final class OnDevice {
     /** Asks ML Kit which models are on the phone; blocks (a background thread only). */
     static Set<Lang> refreshNow() {
         try {
+            start();
             Set<TranslateRemoteModel> ms = Tasks.await(RemoteModelManager.getInstance().getDownloadedModels(TranslateRemoteModel.class), 5, TimeUnit.SECONDS);
             Set<Lang> out = EnumSet.noneOf(Lang.class);
             if (ms != null) for (TranslateRemoteModel m : ms) {
@@ -128,6 +135,7 @@ final class OnDevice {
         Net.POOL.execute(() -> {
             Exception err = null;
             try {
+                start();
                 DownloadConditions.Builder b = new DownloadConditions.Builder();
                 if (wifiOnly) b.requireWifi();
                 DownloadConditions cond = b.build();
@@ -159,6 +167,7 @@ final class OnDevice {
                 OPEN.clear();
             }
             try {
+                start();
                 for (Lang l : MODELS) Tasks.await(RemoteModelManager.getInstance().deleteDownloadedModel(model(l)), 20, TimeUnit.SECONDS);
             } catch (Exception | LinkageError e) {
                 err = e instanceof Exception ? (Exception) e : new IOException(e);
@@ -178,6 +187,7 @@ final class OnDevice {
         synchronized (OPEN) {
             Translator t = OPEN.get(k);
             if (t == null) {
+                start();
                 t = Translation.getClient(new TranslatorOptions.Builder()
                         .setSourceLanguage(from.code).setTargetLanguage(to.code).build());
                 OPEN.put(k, t);

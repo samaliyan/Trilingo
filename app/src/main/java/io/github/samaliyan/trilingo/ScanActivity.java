@@ -318,11 +318,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     }
 
     private void recognise(Bitmap bmp) {
-        try {
-            com.google.mlkit.common.MlKit.initialize(getApplicationContext());
-        } catch (IllegalStateException alreadyStarted) {
-            // started before in this process
-        }
+        MlKitStart.ensure(this);
         TextRecognizer r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
         r.process(InputImage.fromBitmap(bmp, 0))
                 .addOnSuccessListener(text -> {

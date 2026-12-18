@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.73 — 2026-12-18
+
+- **Offline translation download fixed**: the download always failed with "MlKitContext has not been initialized" unless Scan text had been used first in the same session. ML Kit is now started by whichever part of the app needs it first (offline translation, Scan text, PDF pages), and a test checks that every part that uses ML Kit starts it.
+
 ## 1.72 — 2026-12-18
 
 - **Cheat sheets** (Grammar reference → Cheat sheets): every grammar topic on one page — the tables and two to four short tips, in Persian, English or German — to look things up fast, with the full lessons linked at the end. 16 for German (articles in the four cases, pronouns, present, modal verbs, Perfekt, Präteritum, prepositions by case, adjective endings, word order and connectors, Konjunktiv II, passive, verbs with prepositions and more) and 14 for English (all tenses, be/have/do, 72 irregular verbs, pronouns, articles and quantifiers, modals, conditionals, passive, reported speech, relative clauses, gerund or infinitive and more).

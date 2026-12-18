@@ -50,6 +50,7 @@ public class FeatureTest {
         usage();
         shadowing();
         cheatSheets();
+        mlKitStarted();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -1643,6 +1644,28 @@ public class FeatureTest {
     }
 
     /** 1.71: cheat sheets — the file is sound, every lesson link exists, both languages have sheets; the parser. */
+    /**
+     * ML Kit does not start itself (the manifest removes its provider, for a faster app start): every source file
+     * that calls ML Kit must start it through MlKitStart first. Without it, a feature works only after another one
+     * happened to start ML Kit (1.70: offline download failed with "MlKitContext has not been initialized").
+     */
+    static void mlKitStarted() throws IOException {
+        java.io.File dir = new java.io.File(A).getParentFile();
+        java.io.File src = new java.io.File(dir, "java/io/github/samaliyan/trilingo");
+        String manifest = new String(java.nio.file.Files.readAllBytes(new java.io.File(dir, "AndroidManifest.xml").toPath()), "UTF-8");
+        boolean removed = manifest.matches("(?s).*MlKitInitProvider\"[^>]*tools:node=\"remove\".*");
+        int users = 0;
+        for (java.io.File f : src.listFiles((d, n) -> n.endsWith(".java"))) {
+            if (f.getName().equals("MlKitStart.java")) continue;
+            String code = new String(java.nio.file.Files.readAllBytes(f.toPath()), "UTF-8");
+            if (!code.matches("(?s).*(RemoteModelManager|Translation\\.getClient|TextRecognition\\.getClient|com\\.google\\.mlkit\\.vision).*")) continue;
+            users++;
+            ok(!removed || code.contains("MlKitStart.ensure("), f.getName() + " starts ML Kit before using it");
+            ok(!code.contains("MlKit.initialize("), f.getName() + " starts ML Kit only through MlKitStart");
+        }
+        ok(users >= 3, "ML Kit users found (" + users + ")");
+    }
+
     static void cheatSheets() throws IOException {
         java.io.File[] files = new java.io.File(A + "grammar").listFiles((d, n) -> n.endsWith(".txt"));
         Arrays.sort(files);

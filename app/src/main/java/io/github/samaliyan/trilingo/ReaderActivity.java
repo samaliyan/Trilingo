@@ -436,11 +436,7 @@ public final class ReaderActivity extends Activity {
      * pages too). Blocks become paragraphs; a word cut at a line's end (Ver-/kehr) is joined again.
      */
     private String pdfText(Uri uri, int g) throws IOException {
-        try {
-            com.google.mlkit.common.MlKit.initialize(getApplicationContext());
-        } catch (IllegalStateException alreadyStarted) {
-            // started before in this process
-        }
+        MlKitStart.ensure(this);
         com.google.mlkit.vision.text.TextRecognizer rec = com.google.mlkit.vision.text.TextRecognition.getClient(
                 com.google.mlkit.vision.text.latin.TextRecognizerOptions.DEFAULT_OPTIONS);
         StringBuilder out = new StringBuilder();
