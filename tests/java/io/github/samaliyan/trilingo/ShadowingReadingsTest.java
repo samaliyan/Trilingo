@@ -1,0 +1,213 @@
+package io.github.samaliyan.trilingo;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Shadowing (1.76): things written one way and said another — abbreviations, times, percent, money, decimals,
+ * German ordinals with a dot, years. The heard texts are what a phone's speech recognition really writes: often
+ * digits and symbols ("7:30 Uhr", "50 %", "3,50 €", "Dr."), sometimes the words ("halb acht", "fünfzig Prozent").
+ * Both must count as right; what the app cannot be sure how to say is left out of the score, never counted wrong.
+ * No network, no Android.
+ */
+public class ShadowingReadingsTest {
+    static int checks, failures;
+
+    static void eq(Object exp, Object got, String what) {
+        checks++;
+        if (exp == null ? got != null : !exp.equals(got)) {
+            failures++;
+            System.out.println("FAIL " + what + ": expected <" + exp + "> got <" + got + ">");
+        }
+    }
+
+    static void ok(boolean c, String what) {
+        eq(true, c, what);
+    }
+
+    public static void main(String[] args) {
+        abbreviations();
+        times();
+        percent();
+        money();
+        decimals();
+        ordinals();
+        years();
+        unsure();
+        unchanged();
+        System.out.println(checks + " checks, " + failures + " failures");
+        if (failures > 0) System.exit(1);
+    }
+
+    static Shadowing.Result score(String sentence, String heard, Lang l) {
+        return Shadowing.score(sentence, Collections.singletonList(heard), l);
+    }
+
+    /** Each of the heard texts counts as the whole sentence said right; the marks stay one per written word. */
+    static void right(String sentence, Lang l, String... heard) {
+        for (String h : heard) {
+            Shadowing.Result r = score(sentence, h, l);
+            eq(100, r.percent, "\"" + sentence + "\" heard \"" + h + "\"");
+            eq(Stories.words(sentence).size(), r.marks.length, "one mark per written word: " + sentence);
+        }
+    }
+
+    /** The written word {@code word} (its first appearance) is not right when {@code heard} is heard. */
+    static void notRight(String sentence, String word, Lang l, String heard) {
+        Shadowing.Result r = score(sentence, heard, l);
+        int i = Stories.words(sentence).indexOf(word);
+        ok(i >= 0 && r.marks[i] != Shadowing.RIGHT && r.marks[i] != Shadowing.SKIPPED,
+                "\"" + word + "\" in \"" + sentence + "\" is wrong when heard \"" + heard + "\" " + Arrays.toString(r.marks));
+        ok(r.percent < 100, "not all right: " + sentence + " / " + heard);
+    }
+
+    static void abbreviations() {
+        right("Ich mag Obst, z. B. Äpfel.", Lang.DE, "ich mag Obst zum Beispiel Äpfel", "Ich mag Obst z.B. Äpfel", "ich mag Obst z. B. Äpfel");
+        right("Ich mag Obst, z.B. Äpfel.", Lang.DE, "Ich mag Obst zum Beispiel Äpfel");
+        right("Wir kaufen Brot, Milch usw.", Lang.DE, "wir kaufen Brot Milch und so weiter", "wir kaufen Brot Milch usw.");
+        notRight("Wir kaufen Brot, Milch usw.", "usw", Lang.DE, "wir kaufen Brot Milch");
+        right("Das ist zu teuer, d. h. wir warten.", Lang.DE, "das ist zu teuer das heißt wir warten", "das ist zu teuer d.h. wir warten");
+        right("Es dauert ca. zehn Minuten.", Lang.DE, "es dauert circa zehn Minuten", "es dauert ca. 10 Minuten", "es dauert zirka zehn Minuten");
+        right("Dr. Weber wohnt in Haus Nr. 5.", Lang.DE, "Doktor Weber wohnt in Haus Nummer 5", "Dr. Weber wohnt in Haus Nr. 5",
+                "Doktor Weber wohnt in Haus Nummer fünf");
+        right("Wir kommen morgen bzw. übermorgen.", Lang.DE, "wir kommen morgen beziehungsweise übermorgen", "wir kommen morgen bzw. übermorgen");
+        notRight("Wir kommen morgen bzw. übermorgen.", "bzw", Lang.DE, "wir kommen morgen oder übermorgen");
+
+        right("Mr. Smith and Mrs. Brown are here.", Lang.EN, "mister Smith and missus Brown are here",
+                "Mr. Smith and Mrs. Brown are here", "Mr Smith and Mrs Brown are here");
+        right("Mr Smith is late.", Lang.EN, "Mister Smith is late", "Mr. Smith is late");
+        right("Dr. Lee is busy today.", Lang.EN, "doctor Lee is busy today", "Dr. Lee is busy today");
+        right("Bring some fruit, e.g. apples.", Lang.EN, "bring some fruit for example apples", "bring some fruit e.g. apples");
+        right("It is free, i.e. you pay nothing.", Lang.EN, "it is free that is you pay nothing", "it is free i.e. you pay nothing");
+        right("We need pens, paper, etc.", Lang.EN, "we need pens paper et cetera", "we need pens paper etc.", "we need pens paper etcetera");
+        right("Tonight it is cats vs. dogs.", Lang.EN, "tonight it is cats versus dogs", "tonight it is cats vs. dogs");
+        notRight("Dr. Lee is busy today.", "Dr", Lang.EN, "Lee is busy today");
+    }
+
+    static void times() {
+        right("Der Kurs beginnt um 7:30 Uhr.", Lang.DE, "der Kurs beginnt um 7:30 Uhr", "der Kurs beginnt um halb acht",
+                "der Kurs beginnt um sieben Uhr dreißig", "der Kurs beginnt um 7 Uhr 30");
+        notRight("Der Kurs beginnt um 7:30 Uhr.", "7", Lang.DE, "der Kurs beginnt um acht Uhr");
+        right("Wir essen um 19.30 Uhr.", Lang.DE, "wir essen um 19:30 Uhr", "wir essen um halb acht", "wir essen um neunzehn Uhr dreißig",
+                "wir essen um 19.30 Uhr");
+        right("Der Bus kommt um 8:15.", Lang.DE, "der Bus kommt um Viertel nach acht", "der Bus kommt um 8:15", "der Bus kommt um acht Uhr fünfzehn");
+        right("Der Laden schließt um 18:45 Uhr.", Lang.DE, "der Laden schließt um Viertel vor sieben", "der Laden schließt um 18:45 Uhr");
+        right("Wir treffen uns um halb acht.", Lang.DE, "wir treffen uns um 7:30", "wir treffen uns um halb acht");
+        right("Der Film beginnt um 20:00 Uhr.", Lang.DE, "der Film beginnt um 20 Uhr", "der Film beginnt um zwanzig Uhr", "der Film beginnt um 20:00 Uhr");
+
+        right("The train leaves at 7:30.", Lang.EN, "the train leaves at 7:30", "the train leaves at seven thirty",
+                "the train leaves at half past seven");
+        notRight("The train leaves at 7:30.", "7", Lang.EN, "the train leaves at eight");
+        right("We meet at 9:00 a.m.", Lang.EN, "we meet at 9 a.m.", "we meet at 9:00 AM", "we meet at nine a.m.");
+        right("The shop opens at 8:45.", Lang.EN, "the shop opens at quarter to nine", "the shop opens at 8:45", "the shop opens at eight forty-five");
+        right("The class starts at 10:05.", Lang.EN, "the class starts at ten oh five", "the class starts at 10:05");
+        right("We have dinner at 6 pm.", Lang.EN, "we have dinner at 6 p.m.", "we have dinner at six pm", "we have dinner at 6 PM");
+    }
+
+    static void percent() {
+        right("Der Preis steigt um 50 %.", Lang.DE, "der Preis steigt um 50 Prozent", "der Preis steigt um 50 %", "der Preis steigt um fünfzig Prozent",
+                "der Preis steigt um 50%");
+        notRight("Der Preis steigt um 50 %.", "50", Lang.DE, "der Preis steigt um 50");
+        right("Nur 3,5 % sind krank.", Lang.DE, "nur 3,5 Prozent sind krank", "nur drei Komma fünf Prozent sind krank", "nur 3,5 % sind krank");
+        right("Prices rose by 50%.", Lang.EN, "prices rose by 50 percent", "prices rose by 50%", "prices rose by fifty per cent");
+        right("Only 2.5% of people know it.", Lang.EN, "only 2.5% of people know it", "only two point five percent of people know it");
+    }
+
+    static void money() {
+        right("Das Brot kostet 3,50 €.", Lang.DE, "das Brot kostet 3,50 €", "das Brot kostet 3,50 Euro", "das Brot kostet drei Euro fünfzig",
+                "das Brot kostet 3 € 50", "das Brot kostet drei fünfzig", "das Brot kostet 3,50 €.");
+        notRight("Das Brot kostet 3,50 €.", "3", Lang.DE, "das Brot kostet vier Euro");
+        right("Das kostet 5 €.", Lang.DE, "das kostet 5 Euro", "das kostet fünf Euro", "das kostet 5 €");
+        right("Das kostet 5€.", Lang.DE, "das kostet fünf Euro");
+        right("Der Kaffee kostet 2,50 Euro.", Lang.DE, "der Kaffee kostet zwei Euro fünfzig", "der Kaffee kostet 2,50 €");
+
+        right("The ticket costs $5.", Lang.EN, "the ticket costs $5", "the ticket costs 5 dollars", "the ticket costs five dollars");
+        right("It costs $3.50.", Lang.EN, "it costs $3.50", "it costs three fifty", "it costs three dollars fifty",
+                "it costs three dollars and fifty cents", "it costs 3 dollars 50");
+        notRight("It costs $3.50.", "3", Lang.EN, "it costs four dollars");
+        right("Lunch is €12.", Lang.EN, "lunch is 12 euros", "lunch is twelve euros", "lunch is €12");
+        right("A coffee is £2.", Lang.EN, "a coffee is two pounds", "a coffee is £2");
+    }
+
+    static void decimals() {
+        right("Das Kind wiegt 3,5 Kilo.", Lang.DE, "das Kind wiegt 3,5 Kilo", "das Kind wiegt drei Komma fünf Kilo");
+        notRight("Das Kind wiegt 3,5 Kilo.", "3", Lang.DE, "das Kind wiegt vier Kilo");
+        right("The baby weighs 3.5 kilos.", Lang.EN, "the baby weighs 3.5 kilos", "the baby weighs three point five kilos");
+        right("Die Stadt hat 2.500 Einwohner.", Lang.DE, "die Stadt hat 2500 Einwohner", "die Stadt hat zweitausendfünfhundert Einwohner",
+                "die Stadt hat 2.500 Einwohner");
+        right("The town has 2,500 people.", Lang.EN, "the town has 2500 people", "the town has two thousand five hundred people",
+                "the town has 2,500 people");
+    }
+
+    static void ordinals() {
+        right("Ich habe am 3. Oktober Geburtstag.", Lang.DE, "ich habe am 3. Oktober Geburtstag", "ich habe am dritten Oktober Geburtstag",
+                "ich habe am dritte Oktober Geburtstag");
+        notRight("Ich habe am 3. Oktober Geburtstag.", "3", Lang.DE, "ich habe am drei Oktober Geburtstag");
+        right("Der 1. Mai ist frei.", Lang.DE, "der erste Mai ist frei", "der 1. Mai ist frei");
+        right("Wir wohnen im 2. Stock.", Lang.DE, "wir wohnen im zweiten Stock", "wir wohnen im 2. Stock");
+        right("Am 3.5. bin ich weg.", Lang.DE, "am dritten fünften bin ich weg", "am 3.5. bin ich weg", "am dritten Mai bin ich weg");
+        right("Mein Sohn ist 3.", Lang.DE, "mein Sohn ist drei", "mein Sohn ist 3");
+
+        right("My birthday is on the 3rd of May.", Lang.EN, "my birthday is on the third of May", "my birthday is on the 3rd of May");
+        right("We live on the 21st floor.", Lang.EN, "we live on the twenty-first floor", "we live on the 21st floor");
+        right("My birthday is May 3.", Lang.EN, "my birthday is May third", "my birthday is May 3rd", "my birthday is May three");
+        notRight("My birthday is on the 3rd of May.", "3rd", Lang.EN, "my birthday is on the three of May");
+    }
+
+    static void years() {
+        right("Ich bin 1999 geboren.", Lang.DE, "ich bin 1999 geboren", "ich bin neunzehnhundertneunundneunzig geboren",
+                "ich bin eintausendneunhundertneunundneunzig geboren", "ich bin neunzehnhundert neunundneunzig geboren");
+        right("Im Jahr 2024 ziehen wir um.", Lang.DE, "im Jahr 2024 ziehen wir um", "im Jahr zweitausendvierundzwanzig ziehen wir um",
+                "im Jahr zwanzig vierundzwanzig ziehen wir um");
+        notRight("Ich bin 1999 geboren.", "1999", Lang.DE, "ich bin 1998 geboren");
+
+        right("I was born in 1999.", Lang.EN, "I was born in 1999", "I was born in nineteen ninety-nine",
+                "I was born in one thousand nine hundred ninety-nine");
+        right("We moved in 2024.", Lang.EN, "we moved in 2024", "we moved in twenty twenty-four", "we moved in two thousand twenty-four",
+                "we moved in two thousand and twenty-four");
+        right("The house was built in 1905.", Lang.EN, "the house was built in nineteen oh five", "the house was built in 1905");
+        right("She left in 2005.", Lang.EN, "she left in two thousand five", "she left in two thousand and five", "she left in 2005");
+    }
+
+    /** What the app cannot be sure how to say: never wrong, left out of the score (right if heard as written). */
+    static void unsure() {
+        Shadowing.Result r = score("Ich lerne für B2 im Kurs 3a.", "ich lerne für be zwei im Kurs drei a", Lang.DE);
+        List<String> w = Stories.words("Ich lerne für B2 im Kurs 3a.");
+        eq(Shadowing.SKIPPED, r.marks[w.indexOf("B2")], "B2: left out");
+        eq(Shadowing.SKIPPED, r.marks[w.indexOf("3a")], "3a: left out");
+        eq(100, r.percent, "the rest all right");
+        r = score("Ich lerne für B2 im Kurs 3a.", "ich lerne für B2 im Kurs 3a", Lang.DE);
+        eq(Shadowing.RIGHT, r.marks[w.indexOf("B2")], "B2 heard as written: right");
+        r = score("Ich lerne für B2 im Kurs 3a.", "ich lerne für im Kurs", Lang.DE);
+        eq(100, r.percent, "unsure words not heard: not wrong");
+
+        right("Das Spiel endet 2:1.", Lang.DE, "das Spiel endet zwei zu eins", "das Spiel endet 2:1");
+        right("The score was 2:1.", Lang.EN, "the score was two to one", "the score was 2-1");
+        right("Room 4b is on the left.", Lang.EN, "room four b is on the left", "room 4b is on the left");
+        right("Ruf 030 1234 an.", Lang.DE, "ruf null drei null zwölf vierunddreißig an");
+
+        r = Shadowing.score("Room 4b is on the left.", Collections.<String>emptyList(), Lang.EN);
+        eq(0, r.percent, "nothing heard: 0");
+        eq(Shadowing.SKIPPED, r.marks[1], "nothing heard: the unsure word still left out");
+        eq(Shadowing.MISSED, r.marks[0], "nothing heard: the others missed");
+        eq(5, r.count(Shadowing.MISSED), "count");
+    }
+
+    /** Plain sentences score as before. */
+    static void unchanged() {
+        right("Der Zug kommt um 7 Uhr.", Lang.DE, "der Zug kommt um sieben Uhr", "der Zug kommt um 7 Uhr");
+        right("Ich habe 23 Bücher.", Lang.DE, "ich habe dreiundzwanzig Bücher", "ich habe 23 Bücher");
+        right("Ich habe 1 Buch.", Lang.DE, "ich habe ein Buch", "ich habe 1 Buch");
+        right("I have 125 books.", Lang.EN, "I have one hundred twenty-five books", "I have 125 books");
+        Shadowing.Result r = score("Ich gehe heute in die Stadt.", "ich gehe in die Stadt", Lang.DE);
+        eq(Shadowing.MISSED, r.marks[2], "a word left out is missed");
+        eq(83, r.percent, "5 of 6");
+        r = score("Das Haus ist groß.", "das Hans ist groß", Lang.DE);
+        eq(Shadowing.MISSED, r.marks[1], "a short word a sound off is another word");
+        r = score("I'm going to the supermarket.", "I'm going to the supermarkets", Lang.EN);
+        eq(Shadowing.CLOSE, r.marks[4], "a long word a sound off is close");
+        r = score("Er hat am Montag Zeit.", "er hat am Montag Zeit", Lang.DE);
+        eq(100, r.percent, "the German word am is not a time");
+    }
+}

@@ -328,7 +328,8 @@ public final class ShadowingActivity extends Activity {
         TextView heard = ui.text(14, ui.sub, Ui.REGULAR);
         heard.setText(last.heard.isEmpty() ? getString(R.string.shadow_nothing) : getString(R.string.shadow_heard, last.heard));
         c.addView(heard, Page.full(0, ui.dp(6)));
-        if (last.count(Shadowing.RIGHT) < last.words.size()) {
+        // a word left out of the score (the app is not sure how it is said) needs no legend
+        if (last.count(Shadowing.RIGHT) + last.count(Shadowing.SKIPPED) < last.words.size()) {
             TextView legend = ui.text(13, ui.sub, Ui.REGULAR);
             legend.setText(R.string.shadow_legend);
             c.addView(legend, Page.full(0, ui.dp(14)));
@@ -343,6 +344,8 @@ public final class ShadowingActivity extends Activity {
         int i = 0;
         while (m.find() && i < r.marks.length) {
             int mark = r.marks[i++];
+            // not scored: left in the text's own colour, neither right nor wrong
+            if (mark == Shadowing.SKIPPED) continue;
             int colour = mark == Shadowing.RIGHT ? ui.good : mark == Shadowing.CLOSE ? close() : ui.danger;
             b.setSpan(new ForegroundColorSpan(colour), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
             if (mark == Shadowing.RIGHT) continue;
