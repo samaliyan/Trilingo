@@ -20,7 +20,8 @@ import android.widget.TextView;
 /**
  * Panel that slides up from the bottom of the screen (like the system share sheet): a handle, a title row
  * with a close button, and scrolling content. Closes with the close button, Back, a tap outside it,
- * or by dragging the handle down.
+ * or by dragging the handle down; and by itself when its screen shows something new or closes
+ * ({@link #closeAll}).
  */
 final class Sheet {
     final Dialog dialog;
@@ -32,9 +33,13 @@ final class Sheet {
     /** Identifies the content being loaded, so a late answer for an older tab is not shown. */
     Object token;
     private final Ui ui;
+    private final Activity owner;
+    /** The sheets on screen, of every screen (used on the main thread only). */
+    private static final java.util.List<Sheet> OPEN = new java.util.ArrayList<>();
 
     Sheet(Activity a, Ui ui, String title, String subtitle) {
         this.ui = ui;
+        owner = a;
         dialog = new Dialog(a);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
@@ -91,6 +96,7 @@ final class Sheet {
 
         dialog.setContentView(root);
         dialog.setCanceledOnTouchOutside(true);
+        dialog.setOnDismissListener(d -> OPEN.remove(this));
         Window w = dialog.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new ColorDrawable(0));
@@ -104,6 +110,24 @@ final class Sheet {
 
     void show() {
         dialog.show();
+        if (!OPEN.contains(this)) OPEN.add(this);
+    }
+
+    /**
+     * Closes the sheets of {@code a}: when the screen shows a new result (a word shared from another app while
+     * a sheet of the old one was open would stay over it), and when the screen is closed or made anew on a turn
+     * (a sheet left open there is a leaked window, and its late answers would fill a dead screen).
+     */
+    static void closeAll(Activity a) {
+        for (Sheet s : new java.util.ArrayList<>(OPEN)) {
+            if (s.owner != a) continue;
+            OPEN.remove(s);
+            try {
+                s.dialog.dismiss();
+            } catch (RuntimeException ignored) {
+                // its window is already gone
+            }
+        }
     }
 
     void dismiss() {

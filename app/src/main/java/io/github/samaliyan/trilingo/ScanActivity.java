@@ -228,7 +228,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (result != RESULT_OK) return;
+        if (result != RESULT_OK || (request != CAMERA && request != PICK)) return;
         if (request == CAMERA) {
             // the photo must have been written by this camera visit (the old one was deleted before it)
             java.io.File f = PhotoProvider.file(this);
@@ -237,9 +237,18 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
                 return;
             }
         }
-        Uri uri = request == CAMERA ? Uri.fromFile(PhotoProvider.file(this))
-                : data != null && foreignContent(data.getData(), getPackageName()) ? data.getData() : null;
-        if (uri != null) read(uri, 0);
+        Uri uri = request == CAMERA ? Uri.fromFile(PhotoProvider.file(this)) : picked(data);
+        if (uri != null && (request == CAMERA || foreignContent(uri, getPackageName()))) read(uri, 0);
+        // the gallery said "done" without a picture (or with one of this app's own files): said, not silence
+        else Toast.makeText(this, R.string.scan_failed, Toast.LENGTH_LONG).show();
+    }
+
+    /** The picture a gallery chose: in the answer's data, or (some galleries) only in its clip. */
+    private static Uri picked(Intent data) {
+        if (data == null) return null;
+        if (data.getData() != null) return data.getData();
+        ClipData c = data.getClipData();
+        return c != null && c.getItemCount() > 0 ? c.getItemAt(0).getUri() : null;
     }
 
     /** Reads the picture at {@code uri}, turned {@code quarterTurns} times to the right. */

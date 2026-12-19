@@ -72,6 +72,17 @@ final class Updater {
      * the download then still ends there, and only leaving this screen stops it.
      */
     private static volatile Updater downloader;
+    /**
+     * How far the running download is, in percent (-1: its size is not known yet). Kept for the whole app: a
+     * screen made anew on a turn shows its own progress window from here (the old screen's went with it).
+     */
+    private static volatile int percent = -1;
+    /** The download has ended and its end is on the way to the screen: no progress window is opened any more. */
+    private static volatile boolean ended;
+    /** This screen's progress window while a download runs (null: none shown here). Main thread only. */
+    private AlertDialog progress;
+    private ProgressBar progressBar;
+    private TextView progressText;
     /** The old downloaded APK is looked at once per process (see {@link #cleanCache}). */
     private static volatile boolean cacheChecked;
     private BroadcastReceiver receiver;
@@ -85,6 +96,10 @@ final class Updater {
         this.ui = ui;
         current = this;
         if (downloading && downloader == null) downloader = this;      // the turned screen goes on with it
+        // a download under way (this screen was turned): its progress and its Cancel button are shown again
+        if (downloading) a.getWindow().getDecorView().post(() -> {
+            if (downloading && !ended && !cancelled && alive()) showProgress();
+        });
         if (!cacheChecked) {
             cacheChecked = true;
             new Thread(this::cleanCache, "update-clean").start();
@@ -258,26 +273,9 @@ final class Updater {
         cancelled = false;
         downloader = this;
 
-        LinearLayout box = new LinearLayout(act);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(ui.dp(24), ui.dp(8), ui.dp(24), 0);
-        final ProgressBar bar = new ProgressBar(act, null, android.R.attr.progressBarStyleHorizontal);
-        bar.setMax(100);
-        bar.setIndeterminate(true);
-        bar.setProgressTintList(ColorStateList.valueOf(ui.accent));
-        bar.setIndeterminateTintList(ColorStateList.valueOf(ui.accent));
-        final TextView pct = ui.text(14, ui.sub, Ui.REGULAR);
-        pct.setText(R.string.downloading);
-        box.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = ui.dp(8);
-        box.addView(pct, lp);
-        final AlertDialog dlg = new AlertDialog.Builder(act, ui.dialogTheme())
-                .setTitle(R.string.update_title)
-                .setView(box)
-                .setCancelable(false)
-                .setNegativeButton(android.R.string.cancel, (d, w) -> cancelled = true)
-                .show();
+        percent = -1;
+        ended = false;
+        showProgress();
 
         new Thread(() -> {
             File dir = new File(act.getCacheDir(), "update");
@@ -305,10 +303,12 @@ final class Updater {
                             final int p = (int) (total * 100L / len);
                             if (p != last) {
                                 last = p;
-                                ui(() -> {
-                                    bar.setIndeterminate(false);
-                                    bar.setProgress(p);
-                                    pct.setText(act.getString(R.string.downloading_pct, p));
+                                percent = p;
+                                // to the screens showing it now (the one that started may have been turned)
+                                Net.MAIN.post(() -> {
+                                    Updater cu = current, du = downloader;
+                                    if (cu != null) cu.setProgress(p);
+                                    if (du != null && du != cu) du.setProgress(p);
                                 });
                             }
                         }
@@ -326,8 +326,9 @@ final class Updater {
                 // installed by the screen on view now (this one may have been turned meanwhile); with none,
                 // by the next one opened
                 readyApk = apk;
+                ended = true;
                 Net.MAIN.post(() -> {
-                    dismiss(dlg);
+                    closeProgress();
                     downloader = null;
                     Updater u = target();
                     if (u != null && readyApk == apk) {
@@ -339,8 +340,9 @@ final class Updater {
                 //noinspection ResultOfMethodCallIgnored
                 tmp.delete();
                 final boolean byUser = cancelled;
+                ended = true;
                 Net.MAIN.post(() -> {
-                    dismiss(dlg);
+                    closeProgress();
                     Updater u = target();
                     downloader = null;
                     if (!byUser && u != null)
@@ -350,6 +352,53 @@ final class Updater {
                 downloading = false;
             }
         }, "update-download").start();
+    }
+
+    /** The progress window with a Cancel button, on this screen (once). */
+    private void showProgress() {
+        if (progress != null) return;
+        LinearLayout box = new LinearLayout(act);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(ui.dp(24), ui.dp(8), ui.dp(24), 0);
+        progressBar = new ProgressBar(act, null, android.R.attr.progressBarStyleHorizontal);
+        progressBar.setMax(100);
+        progressBar.setIndeterminate(true);
+        progressBar.setProgressTintList(ColorStateList.valueOf(ui.accent));
+        progressBar.setIndeterminateTintList(ColorStateList.valueOf(ui.accent));
+        progressText = ui.text(14, ui.sub, Ui.REGULAR);
+        progressText.setText(R.string.downloading);
+        box.addView(progressBar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = ui.dp(8);
+        box.addView(progressText, lp);
+        progress = new AlertDialog.Builder(act, ui.dialogTheme())
+                .setTitle(R.string.update_title)
+                .setView(box)
+                .setCancelable(false)
+                .setNegativeButton(android.R.string.cancel, (d, w) -> cancelled = true)
+                .show();
+        if (percent >= 0) setProgress(percent);
+    }
+
+    private void setProgress(int p) {
+        if (progressBar == null) return;
+        progressBar.setIndeterminate(false);
+        progressBar.setProgress(p);
+        progressText.setText(act.getString(R.string.downloading_pct, p));
+    }
+
+    /** The download ended: its progress window goes from every screen that shows one. */
+    private static void closeProgress() {
+        Updater c = current, d = downloader;
+        if (c != null) c.hideProgress();
+        if (d != null && d != c) d.hideProgress();
+    }
+
+    private void hideProgress() {
+        if (progress != null) dismiss(progress);
+        progress = null;
+        progressBar = null;
+        progressText = null;
     }
 
     // ------------------------------------------------------------------ install
@@ -484,6 +533,7 @@ final class Updater {
         // turning the phone makes the screen anew: the download goes on and the new screen installs it;
         // leaving the screen stops it
         if (current == this) current = null;
+        hideProgress();                             // not left as a leaked window (a turned screen shows its own)
         if (downloader == this) {
             if (act.isFinishing()) cancelled = true;
             else downloader = null;                 // turned: the screen made anew takes the download over

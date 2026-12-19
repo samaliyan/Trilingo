@@ -326,8 +326,9 @@ public final class ReaderActivity extends Activity {
         final int g = ++gen;
         busy(R.string.reader_loading_page);
         Net.run(() -> {
-            byte[] b = Net.bytes(u, 6 << 20, ReaderActivity::publicHost);
-            return Reading.fromHtml(Reading.decode(b));
+            // the server's header may be the only place that names the page's charset (an older page in windows-1252)
+            Net.Body b = Net.page(u, 6 << 20, ReaderActivity::publicHost);
+            return Reading.fromHtml(Reading.decode(b.bytes, b.type));
         }, (r, err) -> {
             if (g != gen || isDestroyed()) return;
             if (r == null || r[1].trim().isEmpty()) {

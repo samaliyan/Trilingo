@@ -1278,6 +1278,29 @@ final class Exercises {
         return out;
     }
 
+    /**
+     * Whether the text in the field is no longer the sentence that was checked ({@code checked}, trimmed as it
+     * was sent; null: nothing checked). Spaces around it do not count: they were never sent.
+     */
+    static boolean stale(String current, String checked) {
+        return checked != null && !current.trim().equals(checked);
+    }
+
+    /**
+     * The field's text with a suggested correction {@code r} put in place of the mistake at {@code offset},
+     * {@code length} of the checked sentence; null when the text was changed after the check, because the
+     * mistake's place would then be another word's. The numbers come from the service: out of range they are
+     * kept inside the sentence (in long, so a huge length does not wrap round and insert instead of replace).
+     */
+    static String applyFix(String current, String checked, int offset, int length, String r) {
+        if (checked == null || stale(current, checked)) return null;
+        int start = current.indexOf(checked);
+        int from = Math.max(0, Math.min(checked.length(), offset));
+        int to = (int) Math.max(from, Math.min(checked.length(), (long) offset + length));
+        String fixed = checked.substring(0, from) + r + checked.substring(to);
+        return current.substring(0, start) + fixed + current.substring(start + checked.length());
+    }
+
     /** A grammar lesson that fits a LanguageTool rule (by its id and message), or null. */
     static String lessonFor(Issue i, Lang lang) {
         String r = (i.rule + " " + i.message).toUpperCase(Locale.ROOT);

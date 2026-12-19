@@ -59,6 +59,8 @@ final class MeaningView {
     private final Ui ui;
     private final Host host;
     private final Voice voice;
+    /** The word whose Record button was drawn last ({@code source:word}); null: none yet. */
+    private String voiceFor;
 
     MeaningView(Activity act, Ui ui, Host host, Voice voice) {
         this.act = act;
@@ -586,7 +588,11 @@ final class MeaningView {
         LinearLayout.LayoutParams rp = full();
         rp.topMargin = ui.dp(10);
         row.setLayoutParams(rp);
-        voice.clear();
+        String key = l.source + ":" + m.word;
+        // only another word forgets the recording: the same word drawn again (the result refreshed when the
+        // phone's voices are known, a cached meaning shown anew) must not cut off a recording under way
+        if (!key.equals(voiceFor)) voice.clear();
+        voiceFor = key;
         boolean real = !m.audio.isEmpty();
         boolean any = real || host.canSpeak(l.source);
         if (!m.audioUk.isEmpty() && !m.audioUs.isEmpty()) {
@@ -630,7 +636,7 @@ final class MeaningView {
             mine.setEnabled(voice.hasRecording());
             mine.setAlpha(voice.hasRecording() ? 1f : 0.4f);
         };
-        voice.setListener(update::run, l.source + ":" + m.word);
+        voice.setListener(update::run, key);
         update.run();
         rec.setOnClickListener(v -> voice.toggleRecording());
         mine.setOnClickListener(v -> voice.playMine());

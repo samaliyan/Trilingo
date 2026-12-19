@@ -7,7 +7,8 @@ import android.content.Context;
  * Starts reading the app's data files (recent words, saved words, the course, grammar progress) on a background
  * thread as soon as the process starts, before any screen, widget or reminder needs them: the main thread then
  * finds them in memory instead of reading and parsing a file (which on a slow phone can stall it). Also checks
- * whether an automatic backup is due ({@link AutoBackupWriter}).
+ * whether an automatic backup is due ({@link AutoBackupWriter}), and closes the bottom sheets of a screen that
+ * closes ({@link Sheet#closeAll}).
  */
 public final class TrilingoApp extends Application {
     private static volatile Context app;
@@ -25,6 +26,24 @@ public final class TrilingoApp extends Application {
         // the last automatic backup from before the damage stays in the folder (the next ones hold emptied data)
         FileStore.onDamaged = name -> new Store(this).keepAutoBackupBeforeDamage();
         Store.preload(this);
+        // a sheet still open when its screen closes or is turned (made anew) is closed with it, not leaked
+        registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
+            @Override public void onActivityDestroyed(android.app.Activity a) {
+                Sheet.closeAll(a);
+            }
+
+            @Override public void onActivityCreated(android.app.Activity a, android.os.Bundle saved) { }
+
+            @Override public void onActivityStarted(android.app.Activity a) { }
+
+            @Override public void onActivityResumed(android.app.Activity a) { }
+
+            @Override public void onActivityPaused(android.app.Activity a) { }
+
+            @Override public void onActivityStopped(android.app.Activity a) { }
+
+            @Override public void onActivitySaveInstanceState(android.app.Activity a, android.os.Bundle out) { }
+        });
         AutoBackupWriter.checkSoon(this);                // in the background, a little after the start
         // the daily reminder is set at every start: after data was restored from another phone or the app was
         // stopped by hand there is no alarm, and a changed clock moves it
