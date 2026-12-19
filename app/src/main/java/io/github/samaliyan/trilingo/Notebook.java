@@ -221,6 +221,14 @@ final class Notebook {
 
     /** Saves several words at once (one file write); words already saved keep their folder. Returns how many are new. */
     int saveAll(Lang l, List<String> words, java.util.function.Function<String, String> back, String folder, long now) {
+        int added = saveAll(l, words, back, folder, now, false);
+        save();
+        return added;
+    }
+
+    /** As {@link #saveAll(Lang, List, java.util.function.Function, String, long)}; the file is written only if {@code write}. */
+    int saveAll(Lang l, List<String> words, java.util.function.Function<String, String> back, String folder, long now,
+                boolean write) {
         int added = 0;
         for (int i = 0; i < words.size(); i++) {
             String w = words.get(i);
@@ -235,7 +243,7 @@ final class Notebook {
             added++;
         }
         if (folder != null && !folder.isEmpty() && !folders.contains(folder)) folders.add(folder);
-        save();
+        if (write) save();
         return added;
     }
 
@@ -598,8 +606,10 @@ final class Notebook {
         StringBuilder b = new StringBuilder("#separator:tab\n#html:false\n#columns:Front\tBack\tTags\n");
         for (Card c : saved(folder)) {
             b.append(clean(c.word)).append('\t').append(clean(c.back.replace('\n', ';'))).append('\t')
-                    .append("trilingo ").append(c.lang.code)
-                    .append(c.folder.isEmpty() ? "" : " " + c.folder.replace(' ', '_')).append('\n');
+                    // tags that keep their meaning in any order (Anki sorts a note's tags and may add its own),
+                    // so an import can give each word its language and folder back (WordImport)
+                    .append("trilingo::").append(c.lang.code)
+                    .append(c.folder.isEmpty() ? "" : " trilingo::folder::" + c.folder.replace(' ', '_')).append('\n');
         }
         return b.toString();
     }
@@ -625,7 +635,10 @@ final class Notebook {
     }
 
     private static String clean(String s) {
-        return s.replace('\t', ' ').replace('\n', ' ').replace("\r", "");
+        String t = s.replace('\t', ' ').replace('\n', ' ').replace("\r", "");
+        // a cell that starts with a quote is read as a quoted cell (by Anki, and by WordImport): quote it,
+        // and one that starts with # would be read as a comment line
+        return t.startsWith("\"") || t.startsWith("#") ? "\"" + t.replace("\"", "\"\"") + "\"" : t;
     }
 
     // ------------------------------------------------------------------ file

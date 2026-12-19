@@ -585,7 +585,7 @@ public final class LearnTest {
         // export
         String tsv = m.ankiExport(null);
         ok(tsv.startsWith("#separator:tab"), "Anki header");
-        ok(tsv.contains("Tisch\ttable · میز\ttrilingo de Class"), "Anki row: " + tsv);
+        ok(tsv.contains("Tisch\ttable · میز\ttrilingo::de trilingo::folder::Class"), "Anki row: " + tsv);
         ok(!m.ankiExport("Class").contains("distinguish"), "export one folder");
         m.renameFolder("Class", "German class");
         eq("German class", m.get(Lang.DE, "Tisch").folder, "rename moves words");

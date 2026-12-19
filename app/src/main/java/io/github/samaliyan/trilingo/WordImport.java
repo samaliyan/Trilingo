@@ -1,0 +1,618 @@
+package io.github.samaliyan.trilingo;
+
+import java.nio.ByteBuffer;
+import java.nio.charset.CharacterCodingException;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * Reads a word list from a file (a spreadsheet saved as CSV, a tab-separated list, an Anki export) into
+ * word / meaning rows, and saves them in the notebook.
+ *
+ * <p>People bring lists from many places, so the reading is forgiving where it can be (the separator is
+ * guessed, quotes and Anki's header lines are understood, simple HTML is removed) and strict where a guess
+ * would save broken words: a file that is not UTF-8 or UTF-16 with a byte-order mark is refused with a
+ * reason, never read with the wrong letters. Every row left out is listed with its reason, so the preview
+ * can say how many were skipped and why.
+ *
+ * <p>The app's own Anki export reads back as it was written: its "trilingo de Folder_Name" tag gives each
+ * row its language and folder, and the ";" the export puts in place of a line break turns back into one.
+ */
+final class WordImport {
+    private WordImport() {
+    }
+
+    /** Larger files are refused before they are read (a word list of 5,000 rows is far smaller). */
+    static final int MAX_BYTES = 2 * 1024 * 1024;
+    static final int MAX_ROWS = 5000;
+    static final int MAX_WORD = 80;
+    static final int MAX_MEANING = 300;
+    /** A meaning written by our own export (the notebook does not cap it): read back up to this. */
+    static final int MAX_OWN_MEANING = 4000;
+    /** How many skipped rows are kept with their line (the count goes on beyond it). */
+    static final int MAX_SKIPPED_KEPT = 1000;
+
+    // why the whole file was refused
+    static final int NONE = 0;
+    static final int TOO_BIG = 1;
+    static final int ENCODING = 2;
+    static final int NOT_TEXT = 3;
+
+    // why a row was skipped
+    static final int EMPTY = 1;
+    static final int NO_MEANING = 2;
+    static final int TOO_LONG = 3;
+    static final int DUPLICATE = 4;
+
+    /** One word to save. {@link #lang} and {@link #folder} are null unless the file names them (our own tag). */
+    static final class Row {
+        final String word, meaning, tag;
+        final Lang lang;
+        final String folder;
+        final int line;
+
+        Row(String word, String meaning, String tag, Lang lang, String folder, int line) {
+            this.word = word;
+            this.meaning = meaning;
+            this.tag = tag;
+            this.lang = lang;
+            this.folder = folder;
+            this.line = line;
+        }
+    }
+
+    /** A row left out: the line it starts on (from 1) and why. */
+    static final class Skip {
+        final int line, reason;
+
+        Skip(int line, int reason) {
+            this.line = line;
+            this.reason = reason;
+        }
+    }
+
+    /** What a file holds. When {@link #error} is not {@link #NONE} there are no rows. */
+    static final class Result {
+        final List<Row> rows = new ArrayList<>();
+        /** The first {@link #MAX_SKIPPED_KEPT} skipped rows; {@link #skippedCount} counts them all. */
+        final List<Skip> skipped = new ArrayList<>();
+        int skippedCount;
+        /** More rows than {@link #MAX_ROWS}: the rest were not read. */
+        boolean truncated;
+        char separator = '\t';
+        int error = NONE;
+
+        void skip(int line, int reason) {
+            skippedCount++;
+            if (skipped.size() < MAX_SKIPPED_KEPT) skipped.add(new Skip(line, reason));
+        }
+    }
+
+    // ------------------------------------------------------------------ bytes to text
+
+    static Result parse(byte[] data) {
+        return parse(data, false);
+    }
+
+    /** Reads the file's bytes; {@code swap}: the meaning is in the first column and the word in the second. */
+    static Result parse(byte[] data, boolean swap) {
+        Result r = new Result();
+        if (data.length > MAX_BYTES) {
+            r.error = TOO_BIG;
+            return r;
+        }
+        String text;
+        if (startsWith(data, 0xEF, 0xBB, 0xBF)) {
+            text = decode(data, 3, StandardCharsets.UTF_8);
+        } else if (startsWith(data, 0xFF, 0xFE)) {
+            text = decode(data, 2, StandardCharsets.UTF_16LE);
+        } else if (startsWith(data, 0xFE, 0xFF)) {
+            text = decode(data, 2, StandardCharsets.UTF_16BE);
+        } else {
+            // a zero byte never stands in UTF-8 text: a picture, a spreadsheet's .xlsx, or UTF-16 without a mark
+            for (byte b : data) {
+                if (b == 0) {
+                    r.error = NOT_TEXT;
+                    return r;
+                }
+            }
+            text = decode(data, 0, StandardCharsets.UTF_8);
+        }
+        if (text == null) {
+            r.error = ENCODING;
+            return r;
+        }
+        if (!looksLikeText(text)) {
+            r.error = NOT_TEXT;
+            return r;
+        }
+        return parse(text, swap);
+    }
+
+    private static boolean startsWith(byte[] d, int... mark) {
+        if (d.length < mark.length) return false;
+        for (int i = 0; i < mark.length; i++) if ((d[i] & 0xFF) != mark[i]) return false;
+        return true;
+    }
+
+    /** Strict decoding: null on any malformed byte, so no word is saved with broken letters. */
+    private static String decode(byte[] d, int from, java.nio.charset.Charset cs) {
+        try {
+            return cs.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(CodingErrorAction.REPORT)
+                    .decode(ByteBuffer.wrap(d, from, d.length - from)).toString();
+        } catch (CharacterCodingException e) {
+            return null;
+        }
+    }
+
+    /** Control characters other than tab and line breaks: a binary file that happens to decode. */
+    private static boolean looksLikeText(String t) {
+        int bad = 0;
+        for (int i = 0; i < t.length(); i++) {
+            char c = t.charAt(i);
+            if (c < 0x20 && c != '\t' && c != '\n' && c != '\r' && c != '\f') bad++;
+        }
+        return bad <= t.length() / 100;
+    }
+
+    // ------------------------------------------------------------------ text to rows
+
+    static Result parse(String text) {
+        return parse(text, false);
+    }
+
+    static Result parse(String text, boolean swap) {
+        Result r = new Result();
+        if (text == null) return r;
+        if (text.startsWith("\uFEFF")) text = text.substring(1);
+        boolean html = true;
+        Character chosen = null;
+        // Anki's "Notes in plain text" can put the note's id, type and deck in their own columns first
+        Set<Integer> notData = new HashSet<>();
+        int tagColumn = -1;
+        // Anki's header lines come first ("#separator:tab", "#html:false", ...); they also say how to read
+        for (String line : text.split("\r\n|\r|\n", 50)) {
+            if (line.trim().isEmpty()) continue;
+            if (!line.startsWith("#")) break;              // the header lines end at the first word
+            String l = line.substring(1).trim();
+            int colon = l.indexOf(':');
+            if (colon < 0) continue;
+            String key = l.substring(0, colon).trim().toLowerCase(Locale.ROOT);
+            String value = l.substring(colon + 1).trim();
+            if (key.equals("separator")) chosen = separatorNamed(value);
+            else if (key.equals("html")) html = !value.equalsIgnoreCase("false");
+            else if (key.endsWith(" column")) {
+                int col;
+                try {
+                    col = Integer.parseInt(value) - 1;
+                } catch (NumberFormatException e) {
+                    continue;
+                }
+                if (col < 0 || col > 50) continue;
+                if (key.equals("tags column")) tagColumn = col;
+                notData.add(col);
+            }
+        }
+        r.separator = chosen != null ? chosen : guessSeparator(text);
+        // the word, the meaning and the tag: the first columns that are none of Anki's own
+        int[] use = new int[3];
+        for (int k = 0, col = 0; k < 3; col++) if (!notData.contains(col)) use[k++] = col;
+        if (tagColumn >= 0) use[2] = tagColumn;
+
+        Set<String> seen = new HashSet<>();
+        Reader in = new Reader(text, r.separator);
+        boolean first = true;
+        List<String> cells;
+        while ((cells = in.next()) != null) {
+            int line = in.startLine;
+            if (in.blank) continue;
+            // header and comment lines come before the words; later, "#hashtag" is a word
+            if (first && !in.quotedFirst && cells.get(0).startsWith("#")) continue;
+            if (first) {
+                first = false;
+                if (isHeader(cells)) continue;
+            }
+            if (r.rows.size() >= MAX_ROWS) {
+                r.truncated = true;
+                break;
+            }
+            String a = cell(cells, use[0]), b = cell(cells, use[1]);
+            String tag = cell(cells, use[2]).trim();
+            Lang lang = null;
+            String folder = null;
+            Matcher old = OLD_TAG.matcher(tag);
+            if (old.matches() && Lang.of(old.group(1)) != null) {
+                // our export before 1.77, its tag cell as written ("trilingo de Folder_Name")
+                lang = Lang.of(old.group(1));
+                folder = old.group(2) == null ? "" : old.group(2).replace('_', ' ');
+            } else {
+                // since 1.77: "trilingo::de" and "trilingo::folder::Folder_Name", in any order among other tags
+                String f = "";
+                for (String k : tag.split("\\s+")) {
+                    String low = k.toLowerCase(Locale.ROOT);
+                    if (low.startsWith("trilingo::folder::") && k.length() > 18) f = k.substring(18).replace('_', ' ');
+                    else if (low.startsWith("trilingo::") && k.length() == 12 && Lang.of(k.substring(10)) != null) {
+                        lang = Lang.of(k.substring(10));
+                    }
+                }
+                if (lang != null) folder = f;
+            }
+            if (html) {
+                a = stripHtml(a);
+                b = stripHtml(b);
+            } else {
+                a = noSound(a);
+                b = noSound(b);
+            }
+            boolean own = lang != null;
+            // our export's ";" stands for a line break of the meaning (after the entities: "&amp;" has one too)
+            if (own) b = b.replace(';', '\n');
+            // swapped, the word column is the meaning's language: the tag's language does not fit it
+            if (swap) lang = null;
+            String word = oneLine(swap ? b : a);
+            String meaning = lines(swap ? a : b);
+            if (word.isEmpty()) {
+                r.skip(line, EMPTY);
+                continue;
+            }
+            if (meaning.isEmpty()) {
+                r.skip(line, NO_MEANING);
+                continue;
+            }
+            // a word saved in Trilingo comes back even when longer than a list's word (the notebook allows it)
+            int maxWord = own ? Text.MAX_LEN : MAX_WORD, maxMeaning = own ? MAX_OWN_MEANING : MAX_MEANING;
+            if (word.length() > maxWord || meaning.length() > maxMeaning) {
+                r.skip(line, TOO_LONG);
+                continue;
+            }
+            String key = (lang == null ? "" : lang.code) + "|" + Text.key(word);
+            if (!seen.add(key)) {
+                r.skip(line, DUPLICATE);
+                continue;
+            }
+            r.rows.add(new Row(word, meaning, tag, lang, folder, line));
+        }
+        return r;
+    }
+
+    /** The longest quoted cell looked for; a quote that does not close within it is text. */
+    private static final int MAX_QUOTED = 10000;
+
+    /**
+     * True when the quote at {@code open} is closed like a cell's quote: by a quote (not a doubled "") that is
+     * followed, after spaces, by the separator, a line break or the end. Else the quote is text ("Hallo, a typo
+     * or 5" Bildschirm), and does not swallow the lines after it. {@code sep} '\n': any of tab, ; and , (the
+     * separator is not known yet).
+     */
+    static boolean closes(String s, int open, char sep) {
+        int n = s.length(), end = Math.min(n, open + MAX_QUOTED);
+        for (int j = open + 1; j < end; j++) {
+            if (s.charAt(j) != '"') continue;
+            if (j + 1 < n && s.charAt(j + 1) == '"') {
+                j++;
+                continue;
+            }
+            int k = j + 1;
+            while (k < n && s.charAt(k) == ' ') k++;
+            if (k >= n) return true;
+            char c = s.charAt(k);
+            return c == '\n' || c == '\r' || c == sep || (sep == '\n' && (c == '\t' || c == ';' || c == ','));
+        }
+        return false;
+    }
+
+    private static final Pattern OLD_TAG = Pattern.compile("trilingo ([a-z]{2})(?: (\\S+))?");
+
+    private static String cell(List<String> cells, int i) {
+        return i < cells.size() ? cells.get(i) : "";
+    }
+
+    private static Character separatorNamed(String v) {
+        switch (v.toLowerCase(Locale.ROOT)) {
+            case "tab": return '\t';
+            case "comma": return ',';
+            case "semicolon": return ';';
+            case "space": return ' ';
+            case "pipe": return '|';
+            case "colon": return ':';
+            default: return v.length() == 1 ? v.charAt(0) : null;
+        }
+    }
+
+    /**
+     * The separator found (outside quotes) on the most of the first lines; on a tie, tab before ";" before
+     * ",", because a meaning often holds commas ("to go, to walk") and rarely a tab.
+     */
+    static char guessSeparator(String text) {
+        char[] options = {'\t', ';', ','};
+        int[] lines = new int[options.length];
+        int looked = 0;
+        int i = 0, n = text.length();
+        while (i < n && looked < 20) {
+            boolean[] found = new boolean[options.length];
+            boolean quoted = false, any = false, comment = false;
+            int start = i;
+            char before = '\n';                       // the last character outside spaces, before this one
+            for (; i < n; i++) {
+                char c = text.charAt(i);
+                // as the reader: a quote opens a cell only at its start (5" Bildschirm is text); "" inside stays
+                if (c == '"') {
+                    if (quoted) {
+                        if (i + 1 < n && text.charAt(i + 1) == '"') i++;
+                        else quoted = false;
+                        continue;
+                    } else if ((before == '\n' || before == '\t' || before == ';' || before == ',') && closes(text, i, '\n')) {
+                        quoted = true;
+                        continue;
+                    }
+                }
+                if (c != ' ') before = c;
+                if (!quoted && (c == '\n' || c == '\r')) break;
+                if (i == start && c == '#') comment = true;
+                if (!Character.isWhitespace(c)) any = true;
+                if (!quoted) for (int k = 0; k < options.length; k++) if (c == options[k]) found[k] = true;
+            }
+            while (i < n && (text.charAt(i) == '\n' || text.charAt(i) == '\r')) i++;
+            if (!any || comment) continue;
+            looked++;
+            for (int k = 0; k < options.length; k++) if (found[k]) lines[k]++;
+        }
+        int best = 0;
+        for (int k = 1; k < options.length; k++) if (lines[k] > lines[best]) best = k;
+        return options[best];
+    }
+
+    private static final Set<String> WORD_HEADS = new HashSet<>(java.util.Arrays.asList(
+            "front", "word", "words", "term", "vocabulary", "vocab", "wort", "wörter", "vokabel", "begriff",
+            "german", "english", "persian", "deutsch", "englisch", "واژه", "کلمه", "لغت"));
+    private static final Set<String> MEANING_HEADS = new HashSet<>(java.util.Arrays.asList(
+            "back", "meaning", "translation", "definition", "bedeutung", "übersetzung", "معنی", "معنا", "ترجمه",
+            "german", "english", "persian", "deutsch", "englisch", "persisch", "فارسی"));
+
+    /** "Front / Back", "word; meaning", "Wort, Bedeutung": a spreadsheet's column titles, not a word. */
+    private static boolean isHeader(List<String> cells) {
+        if (cells.size() < 2) return false;
+        String a = cells.get(0).trim().toLowerCase(Locale.ROOT), b = cells.get(1).trim().toLowerCase(Locale.ROOT);
+        return WORD_HEADS.contains(a) && MEANING_HEADS.contains(b) && !a.equals(b);
+    }
+
+    // ------------------------------------------------------------------ cells
+
+    /** Reads one record (one line, or more when a quoted cell holds line breaks) at a time. */
+    private static final class Reader {
+        private final String s;
+        private final char sep;
+        private int i, line = 1;
+        int startLine;
+        boolean blank, quotedFirst;
+
+        Reader(String s, char sep) {
+            this.s = s;
+            this.sep = sep;
+        }
+
+        List<String> next() {
+            if (i >= s.length()) return null;
+            startLine = line;
+            List<String> cells = new ArrayList<>();
+            StringBuilder cell = new StringBuilder();
+            boolean quoted = false, atStart = true, wasQuoted = false;
+            quotedFirst = false;
+            int n = s.length();
+            while (i < n) {
+                char c = s.charAt(i++);
+                if (quoted) {
+                    if (c == '"') {
+                        if (i < n && s.charAt(i) == '"') {
+                            cell.append('"');
+                            i++;
+                        } else {
+                            quoted = false;
+                        }
+                    } else {
+                        if (c == '\n' || (c == '\r' && (i >= n || s.charAt(i) != '\n'))) line++;
+                        if (c != '\r') cell.append(c);
+                        else if (i >= n || s.charAt(i) != '\n') cell.append('\n');
+                    }
+                    continue;
+                }
+                if (c == '"' && atStart && closes(s, i - 1, sep)) {
+                    quoted = true;
+                    wasQuoted = true;
+                    if (cells.isEmpty()) quotedFirst = true;
+                    cell.setLength(0);                  // spaces before the quote do not count
+                    atStart = false;
+                    continue;
+                }
+                if (c == sep) {
+                    cells.add(finish(cell, wasQuoted));
+                    cell.setLength(0);
+                    atStart = true;
+                    wasQuoted = false;
+                    continue;
+                }
+                if (c == '\n' || c == '\r') {
+                    if (c == '\r' && i < n && s.charAt(i) == '\n') i++;
+                    line++;
+                    break;
+                }
+                if (atStart && c == ' ' && sep != ' ') {
+                    cell.append(c);                     // kept for now: dropped if a quote follows
+                    continue;
+                }
+                atStart = false;
+                cell.append(c);
+            }
+            cells.add(finish(cell, wasQuoted));
+            blank = true;
+            for (String x : cells) if (!x.trim().isEmpty()) blank = false;
+            return cells;
+        }
+
+        private static String finish(CharSequence cell, boolean quoted) {
+            return quoted ? cell.toString() : cell.toString().trim();
+        }
+    }
+
+    /** The tags Anki's editor writes; anything else in angle brackets ("man <Pl. Männer>") is text. */
+    private static final Pattern TAG = Pattern.compile(
+            // a tag is just its name, or has attributes (name="..."): "<a lot>" and "<b and c>" are text
+            "<(/?)(b|i|u|s|em|strong|sup|sub|strike|del|ins|small|big|tt|code|br|div|p|span|font|img|li|ul|ol|hr|a)"
+                    + "(?:\\s*/?|\\s+[^<>=]*=[^<>]*)>", Pattern.CASE_INSENSITIVE);
+    private static final Pattern SOUND = Pattern.compile("\\[sound:[^\\]\\n]*\\]");
+    private static final Pattern ENTITY = Pattern.compile("&(#[0-9]{1,7}|#[xX][0-9a-fA-F]{1,6}|[a-zA-Z]{2,8});");
+    private static final Map<String, String> NAMED = new HashMap<>();
+
+    static {
+        NAMED.put("nbsp", " ");
+        NAMED.put("amp", "&");
+        NAMED.put("lt", "<");
+        NAMED.put("gt", ">");
+        NAMED.put("quot", "\"");
+        NAMED.put("apos", "'");
+        NAMED.put("zwnj", "\u200C");
+        String[][] more = {{"auml", "ä"}, {"ouml", "ö"}, {"uuml", "ü"}, {"Auml", "Ä"}, {"Ouml", "Ö"}, {"Uuml", "Ü"},
+                {"szlig", "ß"}, {"eacute", "é"}, {"egrave", "è"}, {"Eacute", "É"}, {"agrave", "à"}, {"aacute", "á"},
+                {"ccedil", "ç"}, {"hellip", "…"}, {"ndash", "–"}, {"mdash", "—"}, {"laquo", "«"}, {"raquo", "»"},
+                {"bdquo", "„"}, {"ldquo", "“"}, {"rdquo", "”"}, {"lsquo", "‘"}, {"rsquo", "’"}, {"sbquo", "‚"},
+                {"middot", "·"}, {"deg", "°"}, {"euro", "€"}, {"zwj", "\u200D"}};
+        for (String[] m : more) NAMED.put(m[0], m[1]);
+    }
+
+    /** Anki's simple HTML: line-break tags become line breaks, other tags go, entities become letters. */
+    /** Anki's sound files ("[sound:hund.mp3]"): not text. */
+    static String noSound(String s) {
+        return s.indexOf('[') >= 0 ? SOUND.matcher(s).replaceAll("") : s;
+    }
+
+    static String stripHtml(String s) {
+        s = noSound(s);
+        if (s.indexOf('<') < 0 && s.indexOf('&') < 0) return s;
+        StringBuilder b = new StringBuilder();
+        Matcher m = TAG.matcher(s);
+        int last = 0;
+        while (m.find()) {
+            b.append(s, last, m.start());
+            String name = m.group(2).toLowerCase(Locale.ROOT);
+            boolean closing = !m.group(1).isEmpty();
+            if (name.equals("br") || (closing && (name.equals("div") || name.equals("p") || name.equals("li")))) b.append('\n');
+            last = m.end();
+        }
+        b.append(s.substring(last));
+        String t = b.toString();
+        Matcher e = ENTITY.matcher(t);
+        StringBuilder out = new StringBuilder();
+        last = 0;
+        while (e.find()) {
+            out.append(t, last, e.start());
+            String g = e.group(1), rep = null;
+            try {
+                if (g.startsWith("#x") || g.startsWith("#X")) rep = codePoint(Integer.parseInt(g.substring(2), 16));
+                else if (g.startsWith("#")) rep = codePoint(Integer.parseInt(g.substring(1)));
+                else rep = NAMED.containsKey(g) ? NAMED.get(g) : NAMED.get(g.toLowerCase(Locale.ROOT));
+            } catch (NumberFormatException ignored) {
+                rep = null;
+            }
+            out.append(rep != null ? rep : e.group());
+            last = e.end();
+        }
+        out.append(t.substring(last));
+        return out.toString();
+    }
+
+    private static String codePoint(int c) {
+        if (c <= 0 || c > 0x10FFFF || (c >= 0xD800 && c <= 0xDFFF) || (c < 0x20 && c != '\t' && c != '\n')) return null;
+        return new String(Character.toChars(c));
+    }
+
+    /** A word: one line, spaces collapsed ("der Hund" stays as written). */
+    private static String oneLine(String s) {
+        return s.replaceAll("[\\s\\u00A0]+", " ").trim();
+    }
+
+    /** A meaning: its lines kept (the back of a card may have several), each cleaned, empty ones dropped. */
+    private static String lines(String s) {
+        StringBuilder b = new StringBuilder();
+        for (String l : s.split("\n")) {
+            String c = oneLine(l);
+            if (c.isEmpty()) continue;
+            if (b.length() > 0) b.append('\n');
+            b.append(c);
+        }
+        return b.toString();
+    }
+
+    // ------------------------------------------------------------------ into the notebook
+
+    /**
+     * How many of the rows will not be added: already saved (in their own language, or in {@code lang}), or the
+     * same word as an earlier row once {@code lang} is known ("Hund" tagged German and "Hund" untagged).
+     */
+    static int alreadySaved(List<Row> rows, Notebook nb, Lang lang) {
+        int n = 0;
+        Set<String> seen = new HashSet<>();
+        for (Row r : rows) {
+            Lang l = r.lang != null ? r.lang : lang;
+            if (!seen.add(Notebook.Card.key(l, r.word)) || nb.isSaved(l, r.word)) n++;
+        }
+        return n;
+    }
+
+    /**
+     * Saves the rows: each in its own language and folder when the file names them, else in {@code lang} and
+     * {@code folder}. Words already saved are left as they are (never overwritten). Returns how many were added.
+     */
+    static int importInto(Notebook nb, List<Row> rows, Lang lang, String folder, long now) {
+        // one save per language and folder, in the file's order
+        Map<String, List<Row>> groups = new LinkedHashMap<>();
+        Map<String, Lang> langs = new HashMap<>();
+        Map<String, String> folders = new HashMap<>();
+        // the file's folders by name in any case: "tiere" and "Tiere" become one, as addFolder would have it
+        Map<String, String> named = new HashMap<>();
+        for (Row r : rows) {
+            Lang l = r.lang != null ? r.lang : lang;
+            String f = folder;
+            if (r.folder != null) {
+                String found = existingFolder(nb, r.folder);
+                f = named.computeIfAbsent(found.replace(' ', '_').toLowerCase(Locale.ROOT), k -> found);
+            }
+            String g = l.code + "\u0000" + f;
+            groups.computeIfAbsent(g, k -> new ArrayList<>()).add(r);
+            langs.put(g, l);
+            folders.put(g, f);
+        }
+        int added = 0;
+        long t = now;
+        for (Map.Entry<String, List<Row>> e : groups.entrySet()) {
+            List<String> words = new ArrayList<>();
+            Map<String, String> backs = new HashMap<>();
+            for (Row r : e.getValue()) {
+                words.add(r.word);
+                backs.putIfAbsent(Text.key(r.word), r.meaning);
+            }
+            added += nb.saveAll(langs.get(e.getKey()), words, w -> backs.getOrDefault(Text.key(w), ""),
+                    folders.get(e.getKey()), t, false);
+            t -= words.size();                         // keeps the file's order among "newest first"
+        }
+        nb.save();                                     // one write for the whole file
+        return added;
+    }
+
+    /** "Tiere Haus" from a tag: the folder "Tiere_Haus" if there is one (the tag cannot tell _ from a space). */
+    private static String existingFolder(Notebook nb, String f) {
+        String tagged = f.replace(' ', '_');
+        for (String g : nb.folders()) if (g.replace(' ', '_').equalsIgnoreCase(tagged)) return g;
+        return Text.clean(f);
+    }
+}

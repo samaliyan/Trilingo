@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.77 — 2026-12-19
+
+Bring your own word lists.
+
+- **Import words**: in Saved words, the Import or export button now also offers "Import words…". Choose a word list saved from a spreadsheet as CSV, a tab-separated text file or a file exported from Anki: each line holds a word and its meaning, and a third column is read as a tag. Trilingo finds the separator itself (tab, semicolon or comma), understands quoted cells and Anki's header lines and columns, skips a title row such as "Word, Meaning" and removes simple formatting such as bold text and Anki's sound references.
+- **A preview before anything is saved**: you see how many words were found, how many are already saved and how many lines were skipped, with the first five words. Choose the language and the folder, or swap the columns when the meaning comes first. Words you already saved keep their meaning and folder; imported words are new words of the day, as if you had saved them one by one.
+- **Your own export comes back whole**: a file exported from Trilingo for Anki imports with each word's language, folder and meaning as they were. Its tags are now trilingo::de (the language) and trilingo::folder::Name, which Anki shows grouped under "trilingo" and which still work after Anki sorts them or adds its own; files exported by earlier versions import too.
+- **Clear refusals**: a file that is not saved as UTF-8 (or Unicode text), is not a text file, or is larger than 2 MB is refused with a message that says what to do, instead of saving words with broken letters. Up to 5,000 words are read from one file; longer words (over 80 letters) and meanings (over 300) are skipped.
+- **Long lists stay quick**: Saved words shows 300 words at a time, with a "Show more" button below them.
+- **Export for Anki**: a word or meaning that starts with a quotation mark or # is now written so Anki reads it as it is.
+
 ## 1.76 — 2026-12-19
 
 Review that knows your hard words, a voice that recovers, fairer shadowing, and many small fixes.

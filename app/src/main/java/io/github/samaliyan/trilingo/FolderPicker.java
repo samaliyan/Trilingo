@@ -30,8 +30,9 @@ final class FolderPicker {
 
     /**
      * Shows the list titled {@code title}; {@code suggested} is the name offered for a new folder ("" for none).
+     * Returns the list, so a screen that closes can close it too.
      */
-    static void choose(Activity a, Ui ui, Notebook nb, String title, String suggested, Chosen done) {
+    static AlertDialog choose(Activity a, Ui ui, Notebook nb, String title, String suggested, Chosen done) {
         List<String> folders = nb.folders();
         String[] items = new String[folders.size() + 2];
         items[0] = a.getString(R.string.no_folder);
@@ -40,7 +41,7 @@ final class FolderPicker {
             items[i + 1] = folders.get(i) + "  ·  " + a.getResources().getQuantityString(R.plurals.words_n, n, n);
         }
         items[items.length - 1] = a.getString(R.string.new_folder_ask);
-        new AlertDialog.Builder(a, ui.dialogTheme())
+        return new AlertDialog.Builder(a, ui.dialogTheme())
                 .setTitle(title)
                 .setItems(items, (d, i) -> {
                     if (i == 0) done.folder("");

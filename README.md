@@ -16,7 +16,7 @@ and choosing "English to Persian" or "German to English" every time.
 - **Word levels** — A1 … C2 next to English and German words.
 - **Voice search** — say a word you heard but cannot spell.
 - **Saved words and review** — star words into folders, review them with spaced repetition (FSRS) as flashcards,
-  the other way round, by typing, by ear or in a sentence; export to Anki.
+  the other way round, by typing, by ear or in a sentence; export to Anki, and import word lists (CSV, tab-separated or Anki files).
 - **Reader** — paste a text, open a web page or a book (EPUB, PDF, TXT): new words in blue, words being learned in
   yellow, how much of it you know, a tap for the meaning.
 - **Scan text** — photo or shared picture → tap any word to translate it (text recognition on the phone).

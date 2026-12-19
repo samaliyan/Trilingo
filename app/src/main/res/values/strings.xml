@@ -310,7 +310,6 @@
     <string name="word_of_day">Word of the day · %1$s</string>
     <string name="word_of_day_short">Word of the day: %1$s</string>
     <string name="print_list">Print or save as PDF</string>
-    <string name="export_choose">Export</string>
     <string name="print_failed">Could not print</string>
     <string name="synonyms">Synonyms</string>
     <string name="collocations">Often used with</string>
@@ -338,6 +337,30 @@
     <plurals name="exported_n">
         <item quantity="one">%d word exported. In Anki: File, Import.</item>
         <item quantity="other">%d words exported. In Anki: File, Import.</item>
+    </plurals>
+    <string name="import_words">Import words…</string>
+    <string name="show_more_words">Show %1$d more</string>
+    <string name="import_export">Import or export</string>
+    <string name="import_title">Import words</string>
+    <string name="import_found">New words: %1$d · already saved: %2$d · lines skipped: %3$d</string>
+    <string name="import_truncated">Only the first 5,000 words of the file are read.</string>
+    <string name="import_language">Words are in: %1$s</string>
+    <string name="import_language_title">The words are in</string>
+    <string name="import_language_own">Language of the words: as in the file</string>
+    <string name="import_folder">Folder: %1$s</string>
+    <string name="import_folder_own">Folder: as in the file</string>
+    <string name="import_swap">Swap columns</string>
+    <string name="import_do">Import</string>
+    <string name="import_reading">Reading the file…</string>
+    <string name="import_failed">Could not read this file</string>
+    <string name="import_too_big">This file is larger than 2 MB. A word list is much smaller: check that you chose the right file.</string>
+    <string name="import_encoding">This file is not saved as UTF-8, so its letters would come out wrong. In your spreadsheet, save it again as “CSV UTF-8” (or as Unicode text) and import that.</string>
+    <string name="import_not_text">This is not a text file. Choose a .csv or .txt file: in a spreadsheet, use Save as, CSV.</string>
+    <string name="import_none">No words found. Each line needs a word and its meaning, separated by a tab, a semicolon or a comma.</string>
+    <string name="import_nothing_new">All these words are already saved.</string>
+    <plurals name="import_done">
+        <item quantity="one">%d word imported</item>
+        <item quantity="other">%d words imported</item>
     </plurals>
     <string name="pixabay_credit">Picture: Pixabay</string>
     <string name="photo_credit">Photo: %1$s</string>

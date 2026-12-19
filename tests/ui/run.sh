@@ -753,7 +753,7 @@ tap "Saved words"
 sleep 1
 shot 03z5_saved_words 1
 expect "Tisch" "^Tisch$"
-expect "Export for Anki"
+expect "Import or export"
 tap "+ New folder"
 type_text "Class"
 tap_any "OK" "Ok"
@@ -1748,6 +1748,39 @@ wait_for "streak" "^days? in a row$" 10
 scroll_to "forecast" "^Today \d+ · Tomorrow \d+ · Next 7 days \d+$" && log "ok: sees 'forecast'"
 shot 15b_forecast 0.5
 back
+
+# 15c. Import words (1.77): a CSV with a header row, a quoted meaning, a word already saved (Tisch) and a line
+# without a meaning. The file is pushed to Download and chosen in the system's file picker; the picker's look
+# differs between Android versions: if the file is not offered, the step fails and is checked by hand.
+adb push tests/fixtures/import_words.csv /sdcard/Download/import_words.csv > /dev/null 2>&1
+adb shell content call --uri content://media --method scan_volume --arg external_primary > /dev/null 2>&1 || true
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/import_words.csv > /dev/null 2>&1
+open_app; back; tab Me
+tap "Saved words"
+sleep 1
+tap "Import or export"
+tap "Import words" "^Import words…$"
+sleep 2.5
+if [ -z "$(nfind "the file" "^import_words\.csv$")" ]; then
+  # not in Recent: the list of places (only "Show roots", never the overflow menu), then Downloads
+  p=$(nfind "Show roots"); [ -n "$p" ] && { adb shell input tap $p; sleep 1; }
+  p=$(nfind "Downloads" "^Downloads?$"); [ -n "$p" ] && { adb shell input tap $p; sleep 1.5; }
+fi
+tap "the file" "^import_words\.csv$"
+wait_for "import preview" "^New words: [0-9]+ · already saved: [1-9][0-9]* · lines skipped: 1$" 10
+expect "quoted meaning kept whole" "^laufen  —  to run, to walk$"
+expect "article kept" "^der Apfel  —  apple$"
+expect "language" "^Words are in: German$"
+shot 15c_import_preview 0.5
+tap "Import" "^(Import|IMPORT)$"
+sleep 1.5
+tap "Search saved words"
+type_text "apfel"
+sleep 1
+expect "imported word" "^(der )?Apfel$"
+shot 15c2_imported 0.5
+back
+[ -n "$(nfind "Search saved words")" ] && back
 
 # 16. Crash check
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null

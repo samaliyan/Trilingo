@@ -22,6 +22,7 @@ import java.util.List;
 /** Saved words: folders, the words in them, review a folder, export for Anki. */
 public final class NotebookActivity extends Activity {
     private static final int EXPORT = 61;
+    private static final int IMPORT = 62;
 
     private Ui ui;
     private Notebook nb;
@@ -47,6 +48,17 @@ public final class NotebookActivity extends Activity {
         nb = Store.notebook(this);
         if (saved != null && saved.containsKey("folder")) folder = saved.getString("folder");
         if (saved != null) hard = saved.getBoolean("hard");
+        if (saved != null && saved.getInt("importProblem") != 0) {
+            int problem = saved.getInt("importProblem");
+            showProblem(problem);
+        }
+        if (saved != null && saved.getString("importUri") != null) {
+            // the preview was open (or being read) when the screen turned: read the file again and show it
+            importUri = android.net.Uri.parse(saved.getString("importUri"));
+            importSwap = saved.getBoolean("importSwap");
+            importLang = Lang.of(saved.getString("importLang"));
+            importFolder = saved.getString("importFolder", "");
+        }
         store = new Store(this);
         getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
                 | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
@@ -54,7 +66,7 @@ public final class NotebookActivity extends Activity {
         ImageButton sort = ui.iconButton(Icons.Kind.SORT, ui.text, getString(R.string.sort));
         sort.setOnClickListener(v -> chooseSort());
         page.action(sort);
-        ImageButton export = ui.iconButton(Icons.Kind.SHARE, ui.text, getString(R.string.export_anki));
+        ImageButton export = ui.iconButton(Icons.Kind.SHARE, ui.text, getString(R.string.import_export));
         export.setOnClickListener(v -> exportMenu());
         page.action(export);
 
@@ -163,6 +175,9 @@ public final class NotebookActivity extends Activity {
 
     @Override protected void onDestroy() {
         if (undoBar != null) undoBar.removeCallbacks(hideUndo);
+        importGen++;                                   // a read still running finds no screen to show
+        if (importDialog != null) importDialog.dismiss();
+        if (importSub != null) importSub.dismiss();
         super.onDestroy();
     }
 
@@ -184,11 +199,19 @@ public final class NotebookActivity extends Activity {
         super.onSaveInstanceState(out);
         if (folder != null) out.putString("folder", folder);
         out.putBoolean("hard", hard);
+        if (importProblem != 0) out.putInt("importProblem", importProblem);
+        if (importUri != null) {
+            out.putString("importUri", importUri.toString());
+            out.putBoolean("importSwap", importSwap);
+            if (importLang != null) out.putString("importLang", importLang.code);
+            out.putString("importFolder", importFolder);
+        }
     }
 
     @Override protected void onResume() {
         super.onResume();
         render();
+        if (importUri != null && importDialog == null && !importReading) readImport();
     }
 
     private void render() {
@@ -280,12 +303,28 @@ public final class NotebookActivity extends Activity {
         LinearLayout list = new LinearLayout(this);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setBackground(ui.round(ui.surface, 18));
-        for (Notebook.Card w : words) list.addView(wordRow(w));
+        // a long list (an imported file can bring thousands) is built a page at a time: every row is a view
+        int upTo = Math.min(words.size(), shown);
+        for (int i = 0; i < upTo; i++) list.addView(wordRow(words.get(i)));
         c.addView(list, Page.full(ui.dp(12), 0));
+        if (upTo < words.size()) {
+            int more = Math.min(PAGE, words.size() - upTo);
+            TextView m = ui.pill(getString(R.string.show_more_words, more), false);
+            m.setOnClickListener(v -> {
+                shown += PAGE;
+                render();
+            });
+            c.addView(m, Page.full(ui.dp(12), 0));
+        }
     }
+
+    /** Rows built at once in the list; "Show more" adds another page. */
+    private static final int PAGE = 300;
+    private int shown = PAGE;
 
     private void select(String f) {
         folder = f;
+        shown = PAGE;
         render();
     }
 
@@ -424,15 +463,13 @@ public final class NotebookActivity extends Activity {
 
     /** Export: a file for Anki, or a page to print / save as PDF. */
     private void exportMenu() {
-        if (nb.count(folder) == 0) {
-            Toast.makeText(this, R.string.saved_empty, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        String[] items = {getString(R.string.export_anki), getString(R.string.print_list)};
+        String[] items = {getString(R.string.export_anki), getString(R.string.print_list), getString(R.string.import_words)};
         new android.app.AlertDialog.Builder(this, ui.dialogTheme())
-                .setTitle(R.string.export_choose)
+                .setTitle(R.string.import_export)
                 .setItems(items, (d, i) -> {
-                    if (i == 0) export();
+                    if (i == 2) pickImport();
+                    else if (nb.count(folder) == 0) Toast.makeText(this, R.string.saved_empty, Toast.LENGTH_SHORT).show();
+                    else if (i == 0) export();
                     else print();
                 })
                 .show();
@@ -498,6 +535,15 @@ public final class NotebookActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == IMPORT) {
+            if (result != RESULT_OK || data == null || data.getData() == null) return;
+            importUri = data.getData();
+            importSwap = false;
+            importLang = null;
+            importFolder = folder == null ? "" : folder;
+            readImport();
+            return;
+        }
         if (request != EXPORT || result != RESULT_OK || data == null || data.getData() == null) return;
         try (OutputStream o = openForWriting(getContentResolver(), data.getData())) {
             if (o == null) throw new java.io.IOException("no stream");
@@ -507,5 +553,258 @@ public final class NotebookActivity extends Activity {
         } catch (java.io.IOException | RuntimeException e) {
             Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
         }
+    }
+
+    // ------------------------------------------------------------------ import a word list
+
+    /** The file being imported (kept across a turn of the screen); null when no import is open. */
+    private android.net.Uri importUri;
+    private boolean importSwap;
+    /** The language chosen for rows the file does not mark (null: not chosen yet, the learning language). */
+    private Lang importLang;
+    private String importFolder = "";
+    private WordImport.Result importResult;
+    private AlertDialog importDialog;
+    /** The language or folder list opened from the preview, closed with the screen (it would leak its window). */
+    private AlertDialog importSub;
+    /** A refusal shown (its message), kept so a turn of the screen shows it again. */
+    private int importProblem;
+    /** Each read gets the next number; a read that finishes after a newer one started (or the screen closed) is dropped. */
+    private int importGen;
+    private boolean importReading;
+
+    @SuppressWarnings("deprecation")
+    private void pickImport() {
+        Intent it = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("*/*")
+                .putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"text/*", "application/csv", "application/vnd.ms-excel",
+                        "application/octet-stream"});
+        try {
+            startActivityForResult(it, IMPORT);
+        } catch (RuntimeException e) {
+            Toast.makeText(this, R.string.import_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Reads and parses the file away from the screen's thread (5,000 rows must not stop the screen). */
+    private void readImport() {
+        android.net.Uri uri = importUri;
+        boolean swap = importSwap;
+        int g = ++importGen;
+        importReading = true;
+        if (importDialog != null) {
+            importDialog.dismiss();
+            importDialog = null;
+        }
+        Toast.makeText(this, R.string.import_reading, Toast.LENGTH_SHORT).show();
+        android.content.ContentResolver cr = getContentResolver();
+        new Thread(() -> {
+            WordImport.Result r;
+            try {
+                r = WordImport.parse(readAtMost(cr, uri, WordImport.MAX_BYTES + 1), swap);
+            } catch (java.io.IOException | RuntimeException e) {
+                r = null;
+            }
+            WordImport.Result done = r;
+            runOnUiThread(() -> {
+                if (g != importGen || isFinishing() || isDestroyed()) return;
+                importReading = false;
+                imported(done);
+            });
+        }, "word-import").start();
+    }
+
+    /** The file's bytes, at most {@code max} of them (one more than allowed tells that it is too big). */
+    private static byte[] readAtMost(android.content.ContentResolver cr, android.net.Uri uri, int max) throws java.io.IOException {
+        try (java.io.InputStream in = cr.openInputStream(uri)) {
+            if (in == null) throw new java.io.IOException("no stream");
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            byte[] buf = new byte[16384];
+            int n;
+            while (out.size() < max && (n = in.read(buf, 0, Math.min(buf.length, max - out.size()))) > 0) out.write(buf, 0, n);
+            return out.toByteArray();
+        }
+    }
+
+    private void imported(WordImport.Result r) {
+        int problem = r == null ? R.string.import_failed
+                : r.error == WordImport.TOO_BIG ? R.string.import_too_big
+                : r.error == WordImport.ENCODING ? R.string.import_encoding
+                : r.error == WordImport.NOT_TEXT ? R.string.import_not_text
+                : r.rows.isEmpty() ? R.string.import_none : 0;
+        if (problem != 0) {
+            importUri = null;
+            showProblem(problem);
+            return;
+        }
+        importResult = r;
+        showImport();
+    }
+
+    private void showProblem(int problem) {
+        importProblem = problem;
+        importDialog = new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.import_title)
+                .setMessage(problem)
+                .setPositiveButton(android.R.string.ok, null)
+                .create();
+        // closed by the person (not by a turn of the screen): not shown again
+        importDialog.setOnDismissListener(d -> {
+            if (!isChangingConfigurations()) importProblem = 0;
+        });
+        importDialog.show();
+    }
+
+    /** True when every row names its own language (our own export): the language choice does not apply. */
+    private static boolean allOwnLang(List<WordImport.Row> rows) {
+        for (WordImport.Row x : rows) if (x.lang == null) return false;
+        return true;
+    }
+
+    private static boolean allOwnFolder(List<WordImport.Row> rows) {
+        for (WordImport.Row x : rows) if (x.folder == null) return false;
+        return true;
+    }
+
+    /** The preview: how many words, the first five, the language and folder to save them in, and Import. */
+    private void showImport() {
+        WordImport.Result r = importResult;
+        Lang lang = importLang != null ? importLang : store.learning();
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = ui.dp(22);
+        box.setPadding(pad, ui.dp(8), pad, 0);
+        TextView count = ui.text(15, ui.text, android.graphics.Typeface.DEFAULT_BOLD);
+        int already = WordImport.alreadySaved(r.rows, nb, lang);
+        count.setText(getString(R.string.import_found, r.rows.size() - already, already, r.skippedCount));
+        box.addView(count);
+        if (r.truncated) {
+            TextView t = ui.text(14, ui.sub, android.graphics.Typeface.DEFAULT);
+            t.setText(R.string.import_truncated);
+            t.setPadding(0, ui.dp(6), 0, 0);
+            box.addView(t);
+        }
+        for (int i = 0; i < Math.min(5, r.rows.size()); i++) {
+            WordImport.Row x = r.rows.get(i);
+            TextView t = ui.line(15, ui.text, android.graphics.Typeface.DEFAULT);
+            int nl = x.meaning.indexOf('\n');
+            t.setText(x.word + "  —  " + (nl < 0 ? x.meaning : x.meaning.substring(0, nl) + " …"));
+            Ui.bidi(t);
+            t.setPadding(0, ui.dp(i == 0 ? 12 : 6), 0, 0);
+            box.addView(t);
+        }
+        if (!allOwnLang(r.rows)) {
+            TextView t = choiceRow(getString(R.string.import_language, lang.label));
+            t.setOnClickListener(v -> chooseImportLang());
+            box.addView(t);
+        } else {
+            TextView t = ui.text(14, ui.sub, android.graphics.Typeface.DEFAULT);
+            t.setText(R.string.import_language_own);
+            t.setPadding(0, ui.dp(14), 0, 0);
+            box.addView(t);
+        }
+        if (!allOwnFolder(r.rows)) {
+            TextView t = choiceRow(getString(R.string.import_folder,
+                    importFolder.isEmpty() ? getString(R.string.no_folder) : importFolder));
+            t.setOnClickListener(v -> importSub = FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> {
+                importSub = null;
+                if (isFinishing() || isDestroyed() || importResult == null) return;
+                importFolder = f;
+                reshowImport();
+            }));
+            box.addView(t);
+        } else {
+            TextView t = ui.text(14, ui.sub, android.graphics.Typeface.DEFAULT);
+            t.setText(R.string.import_folder_own);
+            t.setPadding(0, ui.dp(8), 0, 0);
+            box.addView(t);
+        }
+        android.widget.ScrollView sv = new android.widget.ScrollView(this);
+        sv.addView(box);
+        importDialog = new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.import_title)
+                .setView(sv)
+                .setPositiveButton(R.string.import_do, null)
+                .setNeutralButton(R.string.import_swap, null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        // a dialog closed by Cancel, Back or a tap outside ends the import; one closed by the code does not
+        importDialog.setOnCancelListener(d -> endImport());
+        importDialog.show();
+        importDialog.getButton(AlertDialog.BUTTON_NEGATIVE).setOnClickListener(v -> {
+            endImport();
+            importDialog.dismiss();
+            importDialog = null;
+        });
+        importDialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
+            importSwap = !importSwap;
+            readImport();                                  // read again: limits and duplicates follow the new word column
+        });
+        importDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(Ui.once(v -> doImport()));
+    }
+
+    private TextView choiceRow(String label) {
+        TextView t = ui.line(15, ui.accent, android.graphics.Typeface.DEFAULT_BOLD);
+        t.setText(label);
+        t.setPadding(0, ui.dp(14), 0, ui.dp(4));
+        t.setMinHeight(ui.dp(40));
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        return t;
+    }
+
+    private void reshowImport() {
+        if (importDialog != null) {
+            importDialog.dismiss();
+            importDialog = null;
+        }
+        showImport();
+    }
+
+    private void chooseImportLang() {
+        Lang[] all = Lang.values();
+        String[] names = new String[all.length];
+        for (int i = 0; i < all.length; i++) names[i] = all[i].label;
+        Lang now = importLang != null ? importLang : store.learning();
+        importSub = new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.import_language_title)
+                .setSingleChoiceItems(names, now.ordinal(), (d, i) -> {
+                    d.dismiss();
+                    importSub = null;
+                    if (isFinishing() || isDestroyed() || importResult == null) return;
+                    importLang = all[i];
+                    reshowImport();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void endImport() {
+        importUri = null;
+        importResult = null;
+        importGen++;
+    }
+
+    private void doImport() {
+        WordImport.Result r = importResult;
+        if (r == null) return;
+        Lang lang = importLang != null ? importLang : store.learning();
+        String into = importFolder;
+        int added = WordImport.importInto(nb, r.rows, lang, into, System.currentTimeMillis());
+        if (importDialog != null) importDialog.dismiss();
+        importDialog = null;
+        endImport();
+        if (added == 0) {
+            Toast.makeText(this, R.string.import_nothing_new, Toast.LENGTH_LONG).show();
+        } else {
+            Toast.makeText(this, getResources().getQuantityString(R.plurals.import_done, added, added), Toast.LENGTH_LONG).show();
+        }
+        // show the words where they went: their folder (or all, when the file chose the folders)
+        folder = allOwnFolder(r.rows) || into.isEmpty() ? null : into;
+        hard = false;
+        shown = PAGE;
+        // a search typed before would hide the new words (clearing it shows the list again)
+        if (search.length() > 0) search.setText("");
+        else render();
     }
 }
