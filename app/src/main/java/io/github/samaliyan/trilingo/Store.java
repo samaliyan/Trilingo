@@ -38,10 +38,10 @@ final class Store {
      */
     static final String K_AUTO = "autoBackup", K_AUTO_TREE = "autoBackupTree", K_AUTO_LAST = "autoBackupLast",
             K_AUTO_HASH = "autoBackupHash", K_AUTO_FAILED = "autoBackupFailed", K_AUTO_TOLD = "autoBackupFailTold",
-            K_AUTO_CHECKED = "autoBackupChecked", K_AUTO_KEPT = "autoBackupKept";
+            K_AUTO_CHECKED = "autoBackupChecked", K_AUTO_KEPT = "autoBackupKept", K_AUTO_LAST_NAME = "autoBackupLastName";
     private static final String AUTO_FILE = "autobackup";
     private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince",
-            K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT));
+            K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT, K_AUTO_LAST_NAME));
 
     private static History history;
 
@@ -571,7 +571,7 @@ final class Store {
             case K_AUTO_LAST: case K_AUTO_CHECKED:
                 return 'l';
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
-            case "storyProgress": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT:
+            case "storyProgress": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
                 return 's';
             case "readLessons": case "storiesRead":
                 return 'S';
@@ -642,10 +642,13 @@ final class Store {
         return auto().getString(K_AUTO_TREE, null);
     }
 
-    /** A new folder: what was said about the old one (last time, failure) no longer holds. */
+    /**
+     * A new folder: what was said about the old one (last time, failure) no longer holds. The backups kept from
+     * before a damage stay kept: the same folder may be chosen again, and they are only the app's own names.
+     */
     void setAutoBackupTree(String uri) {
-        auto().edit().putString(K_AUTO_TREE, uri).remove(K_AUTO_LAST).remove(K_AUTO_HASH).remove(K_AUTO_CHECKED)
-                .remove(K_AUTO_KEPT).putBoolean(K_AUTO_FAILED, false).apply();
+        auto().edit().putString(K_AUTO_TREE, uri).remove(K_AUTO_LAST).remove(K_AUTO_LAST_NAME).remove(K_AUTO_HASH).remove(K_AUTO_CHECKED)
+                .putBoolean(K_AUTO_FAILED, false).apply();
     }
 
     /** When the last automatic backup was written (0: never). */
@@ -687,8 +690,9 @@ final class Store {
     private void keepBeforeDamage() {
         SharedPreferences a = auto();
         long last = a.getLong(K_AUTO_LAST, 0);
-        if (last <= 0) return;
-        a.edit().putString(K_AUTO_KEPT, AutoBackup.keepAlso(a.getString(K_AUTO_KEPT, ""), AutoBackup.name(last))).commit();
+        String name = a.getString(K_AUTO_LAST_NAME, null);        // the name it was written under
+        if (last <= 0 || name == null) return;
+        a.edit().putString(K_AUTO_KEPT, AutoBackup.keepAlso(a.getString(K_AUTO_KEPT, ""), name)).commit();
     }
 
     /** The automatic backups kept since damages ({@link #keepAutoBackupBeforeDamage}), the newest last. */
@@ -696,8 +700,8 @@ final class Store {
         return AutoBackup.split(auto().getString(K_AUTO_KEPT, ""));
     }
 
-    void autoBackupWritten(long now, String hash) {
-        auto().edit().putLong(K_AUTO_LAST, now).putString(K_AUTO_HASH, hash).remove(K_AUTO_CHECKED)
+    void autoBackupWritten(long now, String hash, String name) {
+        auto().edit().putLong(K_AUTO_LAST, now).putString(K_AUTO_LAST_NAME, name).putString(K_AUTO_HASH, hash).remove(K_AUTO_CHECKED)
                 .putBoolean(K_AUTO_FAILED, false).commit();
     }
 

@@ -147,15 +147,17 @@ final class AutoBackupWriter {
         try {
             FileStore.flush(8000);                      // what was saved just before is in the files
             String text = text(app, parts, now);
-            // found damaged while the text was made (the reader's files are read here for the first time)
-            if (!force && !FileStore.peekDamaged().isEmpty()) return false;
+            // found damaged (before, or while the text was made: the reader's files are read here first): its
+            // emptied data is not written, not even when asked from Settings
+            if (!FileStore.peekDamaged().isEmpty()) return false;
             String hash = AutoBackup.hash(text);
             if (!force && !AutoBackup.due(s.autoBackupLast(), now, s.autoBackup(), s.autoBackupHash(), hash)) {
                 s.setAutoBackupChecked(now);            // nothing changed: looked at again in some hours
                 return false;
             }
-            write(app.getContentResolver(), Uri.parse(tree), AutoBackup.name(now), text, s.autoBackupKept());
-            s.autoBackupWritten(now, hash);
+            String name = AutoBackup.name(now);
+            write(app.getContentResolver(), Uri.parse(tree), name, text, s.autoBackupKept());
+            s.autoBackupWritten(now, hash, name);
             return true;
         } catch (Exception | OutOfMemoryError e) {
             // the folder deleted or not allowed any more, storage full, a slow cloud folder that gave up …
@@ -172,6 +174,8 @@ final class AutoBackupWriter {
      * the new one always among them. A file that did not arrive whole is deleted.
      */
     static void write(ContentResolver cr, Uri tree, String name, String text, List<String> kept) throws IOException {
+        // a backup kept from before a damage is never replaced (the clock set back to its day)
+        if (kept.contains(name)) throw new IOException(name + " is kept");
         String treeDoc = DocumentsContract.getTreeDocumentId(tree);
         Uri folder = DocumentsContract.buildDocumentUriUsingTree(tree, treeDoc);
         Map<String, String> kids = children(cr, tree, treeDoc);
