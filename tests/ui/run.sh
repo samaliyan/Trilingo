@@ -1833,6 +1833,33 @@ expect "summary" "^(You said all your lines\. Well done!|Your lines: [0-9]+% on 
 shot 15e_dialogue_summary 0.5
 back; back
 
+# 15f. Sound pairs (1.80): the German groups; in a group, "Hear the difference", three answers (the first word
+# each time), the marked answer and "Next". An emulator without a German voice shows the closed screen instead.
+open_app; back; tab Practice
+scroll_to "Sound pairs" "^Sound pairs$"
+tap "Sound pairs" "^Sound pairs$"
+wait_for "sounds or no voice" "^(u and ü|No German voice on this phone)$" 10
+if [ -n "$(nfind "no voice" "^No German voice on this phone$")" ]; then
+  expect "install voice" "^(Install voice|INSTALL VOICE)$"
+  shot 15f_sounds_no_voice 0.5
+  log "note: no German voice on this emulator; the drill itself was not run"
+  back
+else
+  shot 15f_sounds_list 0.5
+  tap "u and ü" "^u and ü$"
+  wait_for "group" "^(Hear the difference|HEAR THE DIFFERENCE)$" 5
+  tap "Hear the difference" "^(Hear the difference|HEAR THE DIFFERENCE)$"
+  for i in 1 2 3; do
+    wait_for "question $i" "^Which word did you hear\?$" 5
+    tap "a choice" $'^[^\n]+\n[\u0600-\u06FF]'
+    expect "marked" "^(Right!|Not quite\. Listen to both:)$"
+    [ "$i" -eq 1 ] && shot 15f_sounds_answered 0.5
+    tap "Next" "^(Next|NEXT)$"
+  done
+  expect "fourth question" "^Word 4 of [0-9]+"
+  back; back; back
+fi
+
 # 16. Crash check
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi

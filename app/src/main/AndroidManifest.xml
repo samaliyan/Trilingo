@@ -168,6 +168,9 @@
         <activity
             android:name=".DialogueActivity"
             android:exported="false" />
+        <activity
+            android:name=".SoundPairsActivity"
+            android:exported="false" />
         <!-- Share a picture (e.g. a screenshot) → "Scan text": tap its words to translate them. -->
         <activity
             android:name=".ScanActivity"

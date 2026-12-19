@@ -22,6 +22,7 @@ and choosing "English to Persian" or "German to English" every time.
 - **Scan text** — photo or shared picture → tap any word to translate it (text recognition on the phone).
 - **Check a sentence** and **grammar exercises** — practice questions, "find the mistake", five at a time with new sets on demand.
 - **Conversations** — twelve everyday conversations (doctor, pharmacy, offices, bank, flat viewing, job interview, restaurant, train, a phone call, school, returning goods): listen to one, then play a role and say your lines, scored word by word.
+- **Sound pairs** — pairs of words that differ in one sound that is easy to miss (u/ü, o/ö, ch/sch, th/s, w/v, ship/sheep…): hear one, pick which it was, then hear both; say them and see what the phone's recogniser heard.
 - **Writing practice** — exam-style tasks in German and English (A2–B2): emails, formal letters, opinions and short notes, with useful phrases, a word counter, an optional timer, a check of mistakes, points and form, and a model text.
 - **Grammar** — English and German grammar from A1 to C1 (187 lessons), explained in Persian, English or German, with tables and examples. **Cheat sheets**: each topic on one page (30 sheets: all the tables and the key rules), linked to the full lessons. Search by topic in any of the three languages or by a word (fernsehen → separable verbs); a looked-up word shows its grammar lessons too.
 - **Conjugation** — for verbs, the conjugation in German, English and Persian, built in (works offline).
@@ -67,7 +68,7 @@ folder, if you choose one, is synced by its own app). What leaves the phone, and
 - **Updates**: the latest release is read from GitHub (`api.github.com`, `github.com`) and downloaded only when
   you agree.
 
-Voice search, shadowing and the conversations use the phone's own speech recognition; text recognition (Scan text) runs on the phone (ML Kit).
+Voice search, shadowing, the conversations and "Say it" in Sound pairs use the phone's own speech recognition; text recognition (Scan text) runs on the phone (ML Kit).
 
 ## Install
 

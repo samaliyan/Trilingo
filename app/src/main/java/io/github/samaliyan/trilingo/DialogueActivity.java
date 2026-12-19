@@ -29,7 +29,7 @@ import java.util.List;
  * conversation, role and language is kept ({@link DialogueBest}).
  */
 public final class DialogueActivity extends Activity {
-    static final String EXTRA_ID = "dialogue", EXTRA_SITUATION = "situation";
+    static final String EXTRA_ID = "dialogue", EXTRA_SITUATION = "situation", EXTRA_LANG = "lang";
     private static final int SPEECH = 53;
     /** Not tried, and said without a score (no speech recognition, or "I said it"). */
     private static final int NONE = -1, SAID = -2;
@@ -114,6 +114,9 @@ public final class DialogueActivity extends Activity {
         ui.applyWindow(this);
         store = new Store(this);
         lang = store.learning() == Lang.EN ? Lang.EN : Lang.DE;
+        // opened from the list: in the language chosen there (not the one being learned)
+        Lang asked = Lang.of(getIntent().getStringExtra(EXTRA_LANG));
+        if (asked == Lang.DE || asked == Lang.EN) lang = asked;
         if (saved != null) {
             if (Lang.of(saved.getString("lang")) != null) lang = Lang.of(saved.getString("lang"));
             mode = saved.getInt("mode", CHOOSE);
@@ -274,8 +277,17 @@ public final class DialogueActivity extends Activity {
         Ui.bidi(sub);
         sub.setPadding(0, ui.dp(3), 0, 0);
         row.addView(sub);
+        // its first line in the language chosen above: the conversation is played in that language
+        if (!d.turns.isEmpty()) {
+            TextView first = ui.text(14, ui.text, Ui.REGULAR);
+            first.setText("“" + d.turns.get(0).in(lang) + "”");
+            first.setMaxLines(1);
+            first.setEllipsize(android.text.TextUtils.TruncateAt.END);
+            first.setPadding(0, ui.dp(4), 0, 0);
+            row.addView(first);
+        }
         row.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, DialogueActivity.class)
-                .putExtra(EXTRA_ID, d.id))));
+                .putExtra(EXTRA_ID, d.id).putExtra(EXTRA_LANG, lang.code))));
         return row;
     }
 

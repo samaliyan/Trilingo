@@ -444,6 +444,15 @@ final class Store {
         p.edit().putString("dialogueBest", d.write()).apply();
     }
 
+    /** How each group of sound pairs went, answers right of answers given ({@link SoundPairs.Stats}). */
+    SoundPairs.Stats soundStats() {
+        return SoundPairs.Stats.read(p.getString("soundStats", ""));
+    }
+
+    void setSoundStats(SoundPairs.Stats s) {
+        p.edit().putString("soundStats", s.write()).apply();
+    }
+
     /** The text size of a story being read: an index of {@link #STORY_SIZES}. */
     static final float[] STORY_SIZES = Backup.STORY_SIZES;
 
@@ -591,7 +600,7 @@ final class Store {
             case K_AUTO_LAST: case K_AUTO_CHECKED:
                 return 'l';
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
-            case "storyProgress": case "dialogueBest": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
+            case "storyProgress": case "dialogueBest": case "soundStats": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
                 return 's';
             case "readLessons": case "storiesRead":
                 return 'S';
@@ -625,6 +634,9 @@ final class Store {
                         // the best scores of conversations: the better of each kept
                         if (e.getKey().equals("dialogueBest"))
                             x = DialogueBest.read(p.getString("dialogueBest", "")).merge(DialogueBest.read(x)).write();
+                        // the scores of the sound pairs: for each group, the record with more answers kept
+                        if (e.getKey().equals("soundStats"))
+                            x = SoundPairs.Stats.read(p.getString("soundStats", "")).merge(SoundPairs.Stats.read(x)).write();
                         ed.putString(e.getKey(), x);
                         break;
                     case 'S': {

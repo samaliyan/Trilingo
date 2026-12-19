@@ -9,7 +9,7 @@ en	duck	de	verb:sich ducken,sich schnell bücken,ducken,untertauchen;noun:Ente	n
 en	chase	fa	verb:یوختن,یوزیدن	verb:تعقیب کردن,دنبال کردن;noun:تعقیب	یوختن/یوزیدن are not usable Persian
 en	chase	de	noun:Jagdgebiet,Jagdgrund,Verfolgung;verb:jagen,verfolgen	verb:verfolgen,jagen;noun:Verfolgung,Jagd	Jagdgebiet first was a rare sense
 en	awesome	fa	adjective:زور	adjective:عالی,فوق‌العاده,محشر,ترسناک	زور is wrong
-en	consider	fa	verb:سگالیدن	verb:در نظر گرفتن,فکر کردن,بررسی کردن,سگالیدن	archaic purist word was the only term
+en	consider	fa	verb:سگالیدن	verb:در نظر گرفتن,فکر کردن,بررسی کردن	archaic purist word was the only term
 en	study	fa	verb:درآموختن;noun:مطالعه,بررسی,تحصیل	verb:درس خواندن,مطالعه کردن,تحصیل کردن;noun:مطالعه,بررسی,تحصیل	درآموختن is archaic
 en	grandma	fa	noun:آجه	noun:مادربزرگ,مامان‌بزرگ	آجه is dialectal
 en	notice	fa	noun:ملاحظه;verb:متوجه شدن	noun:اطلاعیه,اخطار,توجه;verb:متوجه شدن	ملاحظه is a different sense
@@ -220,3 +220,1035 @@ de	Stift	en	noun:pin,pivot,spike,stem	noun:pen,pencil,pin,peg	most common sense 
 de	Stift	fa	noun:سنجاق	noun:خودکار,مداد,سنجاق,میخ چوبی	پین/سنجاق is a rare sense; خودکار/مداد missing
 en	pen	de	noun:Zwinger,Pferch,Stift,Feder;verb:einsperren,einpferchen,verfassen,niederschreiben	noun:Stift,Kugelschreiber,Füller,Feder,Pferch;verb:schreiben,verfassen,einpferchen	writing pen first (Zwinger/Pferch = animal pen are rare)
 en	pen	fa	noun:قلم,زاغد,خودکار	noun:قلم,خودکار,خودنویس	زاغد is not usable Persian
+de	haben	en	verb:have,stand on ceremony,be available	verb:have,own,possess	"stand on ceremony" is a rare idiom, not a gloss
+de	ihr	fa	pronoun:شما,مال او	pronoun:شما,مال او,مال آن‌ها	missing "their"
+de	schon	fa	adverb:قبلاً,دیگر,همین حالا	adverb:قبلاً,دیگر,تا حالا	"همین حالا" (right now) is wrong for schon
+de	etwas	en	pronoun:some,anything	pronoun:something,some,a little	main sense "something" missing
+de	los	en	adjective:loose	interjection:go,come on;adjective:loose,off	main use "Los!" / "was ist los" missing
+de	los	fa	adjective:رها,شل;interjection:زود باش,بریم	interjection:زود باش,بریم;adjective:رها,شل	interjection is the main use, order
+de	müssen	fa	verb:مجبور بودن,بایستن	verb:باید,مجبور بودن	"بایستن" is archaic
+de	sollen	fa	verb:قرار بودن,بایستن	verb:باید,قرار بودن	"بایستن" is archaic; should = باید
+de	wollen	en	verb:want,wish;adjective:woollen woolen	verb:want,wish;adjective:woollen	garbled "woollen woolen"
+de	bis	en	particle:through,to,up to;conjunction:until	preposition:until,to,up to;conjunction:until	wrong kind particle; main sense "until"
+de	Macht	en	noun:might,power,sway	noun:power,might	"might" first is misleading (modal verb)
+de	zwei	en	number:two,two year old	number:two	"two year old" is not a gloss
+de	Leute	en	noun:persons,people	noun:people,persons	"people" is the common sense
+de	Sir	fa	noun:آقا,خان	noun:قربان,آقا	"خان" is wrong for Sir; قربان is the usual address
+de	natürlich	en	adjective:natural,normal;adverb:naturally,course	adjective:natural,normal;adverb:of course,naturally	"course" should be "of course"
+de	glauben	en	verb:believe in,believe	verb:believe,believe in	plain "believe" first
+de	Moment	fa	noun:لحظه,موقع,آن	noun:لحظه;interjection:یک لحظه,صبر کن	"آن" is literary/ambiguous; interjection missing
+de	Augenblick	fa	noun:لحظه,موقع,آن	noun:لحظه,دم	"آن" is literary and ambiguous with "that"
+de	Herr	en	noun:gentleman,mister,master,Lord	noun:Mr.,sir,gentleman,lord	most common use is "Mr./sir"
+de	allein	fa	adjective:تنها,جدا,یکه	adjective:تنها;adverb:به تنهایی	"یکه" archaic, "جدا" wrong
+de	alleine	fa	adjective:تنها,جدا,یکه	adjective:تنها;adverb:به تنهایی	"یکه" archaic, "جدا" wrong
+de	beide	en	number:both,two	pronoun:both	"number:two" is wrong kind/sense
+de	vergessen	en	adjective:forgotten;verb:forget,forget oneself	verb:forget;adjective:forgotten	verb is the main kind
+de	anders	en	adverb:differently,otherwise,else;pronoun:other,eminently,curious	adverb:differently,otherwise;adjective:different	"eminently,curious" are wrong
+de	bloß	en	adjective:bare,just	adverb:only,just;adjective:bare,naked	main adverb sense "only" missing
+de	Platz	fa	noun:میدان,جا,صندلی	noun:جا,میدان,صندلی	"place/space" is the main sense, not "square"
+de	hierher	en	adverb:hither	adverb:here,over here	"hither" is archaic
+de	schaffen	en	verb:make,create,shape,complete	verb:manage,make it,create	colloquial main sense "manage" missing
+de	erinnern	fa	verb:یادآوری کردن,به یاد آوردن	verb:به یاد آوردن,یادآوری کردن	"remember" is the main sense (sich erinnern)
+de	verlieren	fa	verb:گم کردن	verb:از دست دادن,گم کردن,باختن	"lose a game/loved one" senses missing
+de	Mist	en	noun:dung,manure,crap,waste	interjection:damn,crap;noun:crap,dung,manure	"Mist!" (damn) is the main use; dung first misleading
+de	Mist	fa	noun:کود;interjection:لعنتی	interjection:لعنتی,اَه;noun:آشغال,کود	interjection first; "crap" sense missing
+de	weh	en	adjective:woeful,woebegone,woesome,painful;interjection:alas,woe,alas and alack / alack and alas	adjective:sore,painful;interjection:ouch,alas	woeful/woebegone/woesome are archaic English
+de	verletzt	en	adjective:offended,hurt	adjective:injured,hurt,offended	main sense is physical "injured/hurt"
+de	stolz	fa	adjective:مغرور,مفتخر	adjective:مفتخر,سربلند,مغرور	"مغرور" (arrogant) first is misleading for "proud"
+de	Idiot	fa	noun:احمق,ابله,خرفت,هالو	noun:احمق,ابله	"خرفت" means senile; "هالو" dialectal
+de	komisch	en	adjective:comic,funny	adjective:strange,weird,funny	main sense is "strange"
+de	ehe	en	conjunction:before,ere	conjunction:before	"ere" is archaic
+de	Kontrolle	fa	noun:بازرسی,بازدید,بازبینی,کنترل	noun:کنترل,بازرسی	"control" is the main sense; too many items
+de	Lady	fa	noun:بانو,خانم,خاتون	noun:خانم,بانو	"خاتون" is archaic
+de	weise	fa	adjective:دانا,دانشمند,هوشمند	adjective:دانا,خردمند,عاقل	"دانشمند" means scientist in modern Persian
+de	zumindest	fa	adverb:اقلا	adverb:حداقل,دست‌کم	missing tanvin "اقلا"; use common words
+de	kraft	fa	preposition:توسط,طی,از طریق,به واسطه	preposition:به موجب,به واسطه‌ی	"طی" and "توسط" are wrong
+de	verschwunden	en	adjective:lost	adjective:disappeared,missing,gone	"lost" is imprecise
+de	nämlich	en	adverb:namely,that is,because;adjective:same;conjunction:wit,namely,viz.,because	adverb:namely,that is,because	"same","wit","viz." are archaic/rare
+de	nämlich	fa	adverb:یعنی,آخه;adjective:یکسان	adverb:یعنی,آخه,چون	archaic adjective sense removed
+de	übrigens	fa	adverb:ضمنا,از قضا	adverb:راستی,در ضمن,ضمناً	"از قضا" means "by chance", wrong
+de	Gesellschaft	fa	noun:جامعه	noun:جامعه,شرکت,همراهی	"company" senses missing
+de	Rat	fa	noun:نصیحت,پند,مصلحت	noun:نصیحت,توصیه,شورا	"مصلحت" wrong; council missing
+de	zerstören	fa	verb:از بین بردن,برباد دادن,خراب کردن	verb:نابود کردن,خراب کردن,از بین بردن	"برباد دادن" is literary
+de	ungefähr	en	adjective:about,some,around;adverb:approximately,roughly	adverb:approximately,about,roughly;adjective:approximate	adverb is the main kind
+de	dauern	fa	verb:دوام آوردن,طول کشیدن	verb:طول کشیدن,دوام آوردن	"take time" is the main sense
+de	verhalten	en	adjective:suppressed,restrained,subdued;verb:behave	verb:behave;adjective:restrained,subdued	verb is the main kind
+de	Maschine	fa	noun:ماشین,دستگاه,موتور	noun:دستگاه,ماشین,موتور	"ماشین" first reads as "car" in Persian
+de	Gelegenheit	fa	noun:شانس,فرصت,مجال	noun:فرصت,موقعیت	"شانس" (luck) first is misleading
+de	Geheimnis	fa	noun:راز,سر	noun:راز	"سر" reads as "head" without tashdid
+de	glücklich	en	adjective:lucky,happy,fortunate	adjective:happy,lucky,fortunate	"happy" is the main sense
+de	wunderbar	en	adjective:miraculous,wonderful	adjective:wonderful,marvelous	"miraculous" first is rare
+de	verliebt	en	adjective:fond,in love,enamoured	adjective:in love,fond	"in love" is the main sense
+de	jemals	fa	adverb:هرگز,تا حالا	adverb:تا حالا,تا به حال	"هرگز" means "never" in modern Persian
+de	je	fa	adverb:هرگز,تا حالا;preposition:هر,به ازای	adverb:تا حالا,بسته به;preposition:هر,به ازای	"هرگز" means "never" in modern Persian
+de	verantwortlich	fa	adjective:مسئول,مقصر,مسئولانه	adjective:مسئول,مقصر	"مسئولانه" is an adverb (responsibly)
+de	ja	en	particle:yes;interjection:yes !	particle:yes;interjection:yes	stray "!" in gloss
+de	Wart	en	noun:supervisor	noun:attendant,keeper,warden	"supervisor" is not the sense; Wart = attendant/keeper (Torwart, Hauswart)
+de	vorhin	en	adverb:recently,a little while ago	adverb:a little while ago,earlier,just now	vorhin = earlier today/a moment ago, not "recently"
+de	vorhin	fa	adverb:اخیرا,به تازگی	adverb:چند دقیقه پیش,همین الان,قبلاً	اخیراً = recently, wrong sense
+de	Weiße	fa	noun:سفیدی	noun:سفیدی,سفیدپوست	missing "white person" sense given in en
+de	seitdem	en	adverb:since,since then,since that time	adverb:since then,ever since;conjunction:since	conjunction use missing; adverb meaning is "since then"
+de	seitdem	fa	adverb:از وقتی که;conjunction:از وقتی که	adverb:از آن موقع,از آن به بعد;conjunction:از وقتی که	adverb gloss was the conjunction meaning
+de	Fick	fa	noun:گائیدن	noun:سکس,گاییدن	گائیدن is a verb and misspelled (گاییدن)
+de	My	en	noun:mu	noun:mu,tiny bit	ein My = a tiny bit
+de	My	fa	noun:مو	noun:میو,ذره	مو means "hair" in Persian; Greek letter is میو
+de	Rechte	fa	noun:حق	noun:حقوق,دست راست,جناح راست	missing right hand / political right; plural = rights
+de	durcheinander	fa	adverb:مشوش	adverb:به‌هم‌ریخته,درهم,گیج	مشوش is literary; main sense is messed up/confused
+de	zweimal	en	number:twice	adverb:twice	kind mismatch: fa is adverb, twice is an adverb
+de	lauter	en	adjective:pure,sincere	adjective:louder,pure,sincere;adverb:nothing but,only	most common: comparative of laut (louder) and "nothing but"
+de	lauter	fa	adjective:محض,پاک,صرف,صمیمی	adjective:بلندتر,خالص,صادق;adverb:فقط,سراسر	add main senses louder / nothing but
+de	selbstverständlich	en	adjective:of course,self-evident,natural	adverb:of course,naturally;adjective:self-evident,obvious	mainly used as adverb "of course"
+de	selbstverständlich	fa	adjective:بدیهی,البته,طبیعی	adverb:البته,معلوم است;adjective:بدیهی,طبیعی	mainly used as adverb "of course"
+de	Trage	en	noun:litter,stretcher	noun:stretcher,litter	stretcher is the common sense
+de	dennoch	en	adverb:however,anyhow,nevertheless	adverb:nevertheless,still,yet	anyhow is wrong; dennoch = nevertheless
+de	vergeben	en	adjective:taken;verb:forgive,award,assign	verb:forgive,award,assign;adjective:taken	verb is the main kind
+de	vergeben	fa	verb:بخشیدن,واگذار کردن,اعطا کردن	verb:بخشیدن,واگذار کردن,اعطا کردن;adjective:گرفته‌شده,رزروشده	add adjective kind to match en
+de	Grab	fa	noun:گور,قبر,لحد	noun:قبر,گور	لحد archaic; قبر most common
+de	Pistole	fa	noun:تپانچه,طپانچه	noun:تپانچه,کلت	طپانچه is an obsolete spelling duplicate
+de	Pistole	en	noun:pistol,pistole	noun:pistol,handgun	pistole (old coin) is not the sense
+de	derjenige	fa	pronoun:آن	pronoun:آن کسی که,همان	bare آن does not convey "the one (who)"
+de	möglicherweise	fa	adverb:شاید,گویا,احیانا	adverb:شاید,احتمالاً,ممکن است	گویا means "apparently", احیانا dated
+de	definitiv	en	adjective:definitely,definite	adverb:definitely,for sure;adjective:definite,final	mostly used as adverb
+de	definitiv	fa	adjective:قطعاً,قطعی	adverb:قطعاً,حتماً;adjective:قطعی,نهایی	mostly used as adverb
+de	Absicht	fa	noun:نیت,مقصود,صدد,منظور	noun:نیت,قصد,منظور	صدد is not used alone
+de	Leichter	en	noun:lighter	noun:barge,lighter (barge)	Leichter is a barge; cigarette lighter is Feuerzeug
+de	Leichter	fa	noun:فندک	noun:بارج,دوبه	فندک is wrong: lighter = Feuerzeug
+de	inzwischen	fa	adverb:ضمنا,در این فاصله,در همین حال	adverb:در این فاصله,تا حالا,در همین حال	ضمناً = by the way, wrong
+de	Prozess	fa	noun:دادگاه,محاکمه,روند	noun:محاکمه,روند,فرایند	دادگاه = court, not trial
+de	extra	fa	adverb:عمداً,اضافه,جداگانه	adverb:اضافه,عمداً,جداگانه	first item should match en "extra"
+de	Gebiet	fa	noun:منطقه,ناحیه,عرصه,قصبه	noun:منطقه,ناحیه,حوزه,قلمرو	قصبه (small town) is wrong
+de	Jacke	fa	noun:کاپشن,ژاکت	noun:کاپشن,کت	ژاکت in Persian = sweater/cardigan, misleading
+de	Gift	fa	noun:سم,زهر,شرنگ	noun:سم,زهر	شرنگ archaic
+de	rechten	en	verb:argue,dispute	adjective:right;verb:argue,dispute	almost always the inflected adjective (der rechten Hand); verb is rare
+de	rechten	fa	verb:بحث کردن,مجادله کردن	adjective:راست,درست;verb:بحث کردن,مجادله کردن	almost always the inflected adjective
+de	praktisch	fa	adjective:عملی,کاربردی,به درد بخور	adjective:عملی,کاربردی,به درد بخور;adverb:عملاً,تقریباً	adverb kind missing (en has it)
+de	Minister	fa	noun:وزیر,منشی	noun:وزیر	منشی (secretary/clerk) is wrong
+de	Melde	en	noun:message,orach	noun:orache	Melde is the plant orache; "message" is Meldung
+de	Melde	fa	noun:پیغام,سرمه	noun:سلمه‌تره	سرمه (kohl) and پیغام are wrong
+de	Gas	fa	noun:گاز,شتابگر	noun:گاز,پدال گاز	شتابگر is not used
+de	null	en	adjective:zero,null;number:zero,nil,nought	number:zero,nil;adjective:null,void	number is the main kind (fa has only number)
+de	Wut	fa	noun:خشم,عصبانیت,قهر,غضب	noun:خشم,عصبانیت,غضب	قهر means sulking, wrong
+de	angeblich	en	adjective:allegedly,supposedly,alleged	adverb:allegedly,supposedly;adjective:alleged,supposed	mainly adverb
+de	angeblich	fa	adjective:ظاهراً,به اصطلاح	adverb:ظاهراً,به ادعای خودش;adjective:به اصطلاح,ادعایی	mainly adverb
+de	verdächtigen	fa	verb:مظنون بودن,مشکوک بودن	verb:مظنون شدن به,به کسی شک کردن	مشکوک بودن = "be suspicious", wrong direction
+de	momentan	en	adjective:currently,at the moment,current	adverb:currently,at the moment;adjective:current,momentary	mainly adverb
+de	momentan	fa	adjective:فعلاً,فعلی	adverb:فعلاً,در حال حاضر;adjective:فعلی,موقت	mainly adverb
+de	Westen	fa	noun:غرب,باختر	noun:غرب	باختر is purist/archaic
+de	West	fa	noun:غرب,باختر	noun:غرب	باختر is purist/archaic
+de	Serie	fa	noun:سری,رشته	noun:سریال,سری,مجموعه	TV series = سریال, most common sense
+de	Dienstag	fa	noun:سه شنبه	noun:سه‌شنبه	missing ZWNJ
+de	Wirklichkeit	fa	noun:واقعیت,حق	noun:واقعیت,حقیقت	حق (right/truth) is wrong
+de	linken	en	verb:cheat,con	adjective:left;verb:cheat,con	almost always the inflected adjective (der linken Seite); verb is slang/rare
+de	linken	fa	verb:کلاه گذاشتن,فریب دادن	adjective:چپ;verb:کلاه گذاشتن,فریب دادن	almost always the inflected adjective
+de	irgend	fa	adverb:کمی	adverb:هر,اصلاً,یک	کمی (a little) is wrong
+de	Bauer	fa	noun:کشاورز,دهقان,برزگر	noun:کشاورز,دهقان,روستایی	برزگر archaic
+de	Kindheit	fa	noun:بچگی,کودکی,صبا	noun:کودکی,بچگی	صبا is archaic/wrong
+de	gewollt	fa	adjective:منوی,مراد	adjective:عمدی,خواسته,ساختگی	منوی/مراد archaic Arabic
+de	Fabrik	en	noun:plant,factory	noun:factory,plant	factory is the meaning
+de	Fabrik	fa	noun:گیاه,نبات,کارخانه	noun:کارخانه	گیاه/نبات = plant (botany), wrong
+de	angenehm	fa	adjective:خرم,خوشایند,دلپذیر,روحانی	adjective:خوشایند,دلپذیر,مطبوع;interjection:از آشنایی‌تان خوشوقتم	خرم literary, روحانی wrong; interjection missing
+de	Geruch	fa	noun:بوی,بو,رایحه	noun:بو,رایحه	بوی is a duplicate/ezafe form
+de	erstens	fa	adverb:اول,ابتداء	adverb:اولاً,اول	ابتداء wrong spelling/meaning
+de	Abmachung	fa	noun:توافق,عقل,خرد,فهم	noun:توافق,قرار,قرارداد	عقل/خرد/فهم wrong
+de	Fan	fa	noun:فن,پنکه,بادبزن	noun:طرفدار,هوادار	پنکه/بادبزن = electric fan, wrong
+de	Verkauf	fa	noun:حراج,تخفیف	noun:فروش	حراج/تخفیف = sale discount, wrong sense
+de	betreten	en	adjective:embarrassed;verb:enter,step onto	verb:enter,step onto;adjective:embarrassed	verb is the main kind
+de	betreten	fa	verb:وارد شدن,پا گذاشتن	verb:وارد شدن,پا گذاشتن;adjective:شرمنده,خجالت‌زده	adjective kind missing
+de	Aufnahme	en	noun:start,reception,adoption,intake	noun:recording,admission,reception,photo	"start" is not a common sense
+de	Aufnahme	fa	noun:آغاز,استارت,استقبال,اخذ	noun:ضبط,پذیرش,عکس,استقبال	آغاز/استارت wrong
+de	befreundet	fa	adjective:نزدیک	adjective:دوست,صمیمی	نزدیک alone is vague
+de	ausgerechnet	en	adjective:calculated;adverb:just,even	adverb:of all things,just,precisely;adjective:calculated	main use is adverb "of all (people/things)"
+de	ausgerechnet	fa	adverb:تازه,فقط,ذره,حتی	adverb:درست,از قضا,آن هم;adjective:حساب‌شده	ذره wrong; main sense "of all things"
+de	Ex	fa	noun:ایکس,کوئیز	noun:همسر سابق,دوست سابق,اکس	ایکس (letter X) wrong
+de	Garage	fa	noun:گاراژ,پمپ بنزین	noun:گاراژ,پارکینگ	پمپ بنزین (gas station) wrong
+de	Gepäck	fa	noun:زاد,اسباب,چمدان	noun:بار,چمدان,اثاثیه	زاد (provisions, archaic) first
+de	Jugend	fa	noun:جوانان,نوجوانی	noun:جوانی,نوجوانی,جوانان	youth (period) should come first
+de	Feier	en	noun:party,ceremony	noun:celebration,party,ceremony	celebration is the core sense
+de	Feier	fa	noun:پارتی,حزب,مهمانی,مراسم	noun:جشن,مهمانی,مراسم	حزب = political party, wrong
+de	Nix	en	noun:neck	pronoun:nothing;noun:nix,water sprite	nix = nothing (colloquial); "neck" was mistranslated
+de	Nix	fa	noun:گردن,جزگ	pronoun:هیچی,هیچ;noun:پری آبی	گردن (neck) wrong, جزگ not a word
+de	erneut	en	adjective:again,anew	adverb:again,anew;adjective:renewed	mainly adverb
+de	erneut	fa	adjective:دوباره,باز,دگربار	adverb:دوباره,مجدداً;adjective:مجدد	mainly adverb; دگربار archaic
+de	Schluck	en	noun:drop,sip,swallow	noun:sip,gulp,swallow	drop is wrong
+de	Schluck	fa	noun:قطره,افت,چکه,جرعه	noun:جرعه,قلپ	قطره/افت/چکه wrong
+de	Böses	fa	noun:شر,سوء,شرارت	noun:شر,بدی,شرارت	سوء not used alone
+de	Dummkopf	fa	noun:احمق,ابله,خرفت	noun:احمق,ابله,کودن	خرفت = senile
+de	Anzeige	en	noun:announcement,advertisement,offence report,display	noun:advertisement,report,display,announcement	ad is the main sense; offence report shortened
+de	Anzeige	fa	noun:اعلام,جار,آگهی,تبلیغ	noun:آگهی,شکایت,نمایشگر	جار archaic; report-to-police sense missing
+de	Eile	fa	noun:عجله,ازدحام	noun:عجله,شتاب	ازدحام (crowd) wrong
+de	innen	fa	adverb:درون	adverb:داخل,درون	داخل is the common word
+de	Gentleman	fa	noun:آقا,چلبی	noun:جنتلمن,آقا	چلبی archaic
+de	Gemeinde	en	noun:municipality	noun:community,municipality,parish	community is the main sense
+de	Gemeinde	fa	noun:شهرداری	noun:جامعه,شهرداری,محله	add community sense
+de	diamanten	fa	adjective:الماس,خشت	adjective:الماسی,الماس‌نشان	adjective needs الماسی; خشت wrong
+de	Seil	fa	noun:طناب,ریسمان,ارغمچین	noun:طناب,ریسمان	ارغمچین archaic
+de	Bär	en	noun:bear,teddy bear,Bear,Venus's bush	noun:bear,teddy bear	"Bear, Venus's bush" junk
+de	Ware	en	noun:wares,article	noun:goods,merchandise,product	wares/article dated
+de	Ware	fa	noun:مقاله,کالا,شیء	noun:کالا,جنس	مقاله (article = essay) wrong
+de	Figur	en	noun:figure,piece	noun:figure,character,piece	character sense missing
+de	Figur	fa	noun:قامت,چهره,پیکر,تکه	noun:هیکل,اندام,شخصیت,مهره	چهره/تکه wrong
+de	Material	fa	noun:ماده,افزار	noun:ماده,مواد,مصالح	افزار wrong
+de	Satz	en	noun:period,sentence,set,settlings	noun:sentence,set,leap,rate	"period" first is wrong; sentence is the main sense
+de	Satz	fa	noun:زمان,مدت,دوره,جمله	noun:جمله,ست,جهش,نرخ	زمان/مدت/دوره wrong
+de	Kommissar	en	noun:commissioner,superintendent	noun:inspector,detective,commissioner	police inspector is the common sense
+de	Kommissar	fa	noun:سرکار,متولی	noun:کارآگاه,بازرس,کمیسر	سرکار/متولی wrong
+de	Exzellenz	en	noun:excellence,Excellency	noun:Excellency	title, not "excellence"
+de	Exzellenz	fa	noun:کمال,فضل,جودت,جناب	noun:عالیجناب,جناب	کمال/فضل/جودت wrong
+de	womöglich	fa	adverb:احیانا	adverb:شاید,احتمالاً	احیانا dated
+de	Schütze	en	noun:shot,shooter,marksman,Sagittarius	noun:shooter,marksman,rifleman,Sagittarius	"shot" wrong
+de	Schütze	fa	noun:پرتاب,پیک,شوت	noun:تیرانداز,تک‌تیرانداز,برج قوس	پرتاب/پیک/شوت wrong
+de	Palast	fa	noun:کاخ,دربار,بارگه	noun:کاخ,قصر	بارگه archaic
+de	Kette	fa	noun:بند,زنجیر,سلسله,گردنبند	noun:زنجیر,گردنبند,زنجیره	بند first is odd
+de	Lärm	fa	noun:بانگ,غوغا,هیاهو	noun:سر و صدا,هیاهو,شلوغی	بانگ literary
+de	Arbeiter	fa	noun:کارگر,عمله	noun:کارگر	عمله dated/pejorative
+de	Humor	fa	noun:شوخی,گش	noun:شوخ‌طبعی,طنز	گش not a word
+de	Organisation	fa	noun:تشکیلات,سازماندهی,ساماندهی,سازمان	noun:سازمان,تشکیلات,سازماندهی	سازمان is the main sense
+de	Revolution	fa	noun:گردش,انقلاب	noun:انقلاب	گردش wrong
+de	Mädel	fa	noun:دختر,دوشیزه,بنت,خدمتکار	noun:دختر,دخترک	بنت archaic, خدمتکار wrong
+de	Wäsche	fa	noun:رخت	noun:لباس‌های شستنی,رخت,لباس زیر	رخت alone dated; laundry sense
+de	Rätsel	fa	noun:معما,پازل,رمز,غربال	noun:معما,چیستان,پازل	غربال wrong
+de	Bibel	fa	noun:انجیل	noun:کتاب مقدس,انجیل	Bible = کتاب مقدس; انجیل = Gospel
+de	Höhe	en	noun:height,elevation,hight altitude	noun:height,altitude,level	typo "hight altitude"
+de	Toter	fa	noun:جسد,لاش,مردار	noun:مرده,جسد,کشته	مردار = carrion, لاش wrong for people
+de	Narr	fa	noun:احمق,ابله,خرفت,تکان	noun:احمق,دلقک,دیوانه	خرفت/تکان wrong
+de	höchstens	fa	adverb:منتها	adverb:حداکثر,دست بالا	منتها (however) wrong
+de	außen	fa	adverb:بدر	adverb:بیرون,خارج	بدر archaic
+de	einzig	fa	adjective:یگانه,یکتا,تک	adjective:تنها,یگانه,تک	تنها most common
+de	derselbe	fa	pronoun:یکسان,یکی,شبیه	pronoun:همان,همان یکی	یکسان/شبیه = similar, wrong
+de	Konto	fa	noun:حساب,بابت,گزارش	noun:حساب,حساب بانکی	بابت/گزارش wrong
+de	Sünde	fa	noun:گناه,ویناس	noun:گناه	ویناس archaic
+de	Militär	fa	noun:ارتش,سپاه,لشکر	noun:ارتش,نظامیان	سپاه/لشکر misleading
+de	gefasst	en	adjective:cool,calm,composed	adjective:composed,calm,prepared	"cool" mistranslated
+de	gefasst	fa	adjective:باحال,زور,خنک,آرام	adjective:آرام,خونسرد,آماده	باحال/زور/خنک wrong
+de	Tipp	en	noun:clue,hint,pick	noun:tip,hint,advice	clue/pick not main
+de	Tipp	fa	noun:سرنخ,سررشته,اشاره	noun:نکته,توصیه,راهنمایی	سرنخ/سررشته not main
+de	genial	fa	adjective:شید,لیان,بامی	adjective:عالی,نبوغ‌آمیز,هوشمندانه	شید/لیان/بامی nonsense/archaic
+de	Kram	fa	noun:مایه	noun:خرت و پرت,وسایل	مایه wrong
+de	zunächst	fa	adverb:اول,اولا,ابتداء	adverb:اول,ابتدا,فعلاً	ابتداء wrong spelling
+de	ruinieren	fa	verb:خراب کردن,برباد دادن	verb:خراب کردن,نابود کردن,به باد دادن	برباد دادن misspelled
+de	Universität	fa	noun:دانشگاه,دانشکده,اونیورسیته	noun:دانشگاه	اونیورسیته archaic, دانشکده = faculty
+de	Mai	fa	noun:مه	noun:ماه مه,مه	مه alone = fog, ambiguous
+de	Koch	fa	noun:آشپز,باورچی	noun:آشپز	باورچی archaic
+de	Katastrophe	fa	noun:حادثه	noun:فاجعه,مصیبت	حادثه (incident) too weak
+de	Prüfung	en	noun:check,checking,audit,validation	noun:exam,examination,test,check	exam is the main sense
+de	Prüfung	fa	noun:چک,بررسی,کیش	noun:امتحان,آزمون,بررسی	چک/کیش wrong
+de	Meeting	fa	noun:ملاقات,جلسه,انجمن	noun:جلسه,نشست	ملاقات/انجمن not main
+en	the	de	article:der,den,dieser;adverb:umso	article:der,die,das;adverb:umso	"den, dieser" are not the basic article forms
+en	the	fa	article:این	article:(حرف تعریف معین),این	Persian has no article; bare "این" (this) is misleading
+en	to	de	particle:zu;conjunction:um … zu;preposition:zu,in,dem,hoch	preposition:zu,nach,an;particle:zu;conjunction:um … zu	preposition is main kind; "dem","hoch" wrong
+en	it	fa	pronoun:این,او,او را	pronoun:آن,این,او	"it" is آن; "او را" is object form
+en	that	de	conjunction:damit,sodass,dass;determiner:jener,jene,jenes;pronoun:jener,jene,jenes,der	pronoun:das,der,die,jener;determiner:der,die,das,jener;conjunction:dass,sodass,damit	"damit" first is wrong; pronoun/determiner main
+en	that	fa	conjunction:که;determiner:آن;pronoun:آن,اون,که	pronoun:آن,که;determiner:آن;conjunction:که	reorder: pronoun main; drop colloquial اون
+en	me	fa	pronoun:منو,مرا	pronoun:مرا,من,به من	colloquial "منو" shown first
+en	for	fa	conjunction:برای,برای اینکه;preposition:برای	preposition:برای;conjunction:چون,زیرا	preposition must come first; conj. "for" = because
+en	his	de	determiner:sein,seine,n;pronoun:sein,seiner,seines	determiner:sein,seine;pronoun:seiner,seine,seins	garbage item "n"
+en	their	de	determiner:ihr,ihre,sier	determiner:ihr,ihre	garbage item "sier"
+en	her	fa	determiner:مال او	determiner:مال او;pronoun:او را,به او	object pronoun kind missing
+en	at	de	preposition:zu,nach,bei,an	preposition:an,bei,um,in	"zu","nach" first is misleading for "at"
+en	now	fa	adverb:حالا,تازه,حاضر	adverb:حالا,الان,اکنون	"حاضر" wrong
+en	will	fa	verb:خواستن;noun:اراده,خواسته,وصیت‌نامه	verb:(فعل کمکی آینده),خواستن;noun:اراده,وصیت‌نامه,خواسته	"will" is mainly future auxiliary
+en	as	fa	adverb:به,مانند;preposition:به عنوان	preposition:به عنوان,مانند,مثل;adverb:به همان اندازه	"به" first is wrong
+en	who	fa	pronoun:کی,که	pronoun:چه کسی,کی,که	colloquial/ambiguous کی first
+en	us	de	pronoun:mir,mich,uns	pronoun:uns	"mir,mich" (me) shown first - wrong
+en	would	fa	verb:می‌خواست,(فعل کمکی شرطی)	verb:(فعل کمکی شرطی),می‌خواست	"می‌خواست" (wanted) misleading as main
+en	need	de	noun:Bedarf,Bedürfnis,Notwendigkeit,Not;verb:brauchen,benötigen,müssen	verb:brauchen,benötigen,müssen;noun:Bedarf,Bedürfnis,Not	verb is main kind
+en	need	fa	noun:نیاز,احتیاج,ضرورت;verb:احتیاج داشتن,لازم داشتن,نیاز داشتن	verb:نیاز داشتن,احتیاج داشتن,لازم داشتن;noun:نیاز,احتیاج,ضرورت	verb is main kind
+en	down	de	adverb:runter,herunter,hinunter,geradeaus;preposition:ab;adjective:unten,down	adverb:runter,nach unten,herunter,hinunter;preposition:hinunter,entlang;adjective:unten,niedergeschlagen	"geradeaus" wrong
+en	only	de	adjective:einzigartig,geschwisterlos,einzig;adverb:nur,allein,lediglich,erst	adverb:nur,erst,lediglich;adjective:einzig	"einzigartig" (unique)/"geschwisterlos" first wrong; adverb main
+en	only	fa	adjective:تنها;adverb:فقط	adverb:فقط,تنها;adjective:تنها,یگانه	adverb is main kind
+en	little	de	adjective:wenig,klein,lütt;adverb:wenig,kaum;determiner:wenig	adjective:klein,wenig;adverb:wenig,kaum;determiner:wenig	"lütt" dialect
+en	love	de	noun:Liebe,Zuneigung,Minne,Liebling;verb:lieben,lieb haben,gern haben,lechzen	noun:Liebe,Zuneigung,Liebling;verb:lieben,lieb haben,gern haben	"Minne" archaic, "lechzen" wrong
+en	should	de	verb:dürfen,sollen	verb:sollen,sollte	"dürfen" first is wrong
+en	two	de	number:zwei,zwo,zween	number:zwei,zwo	"zween" archaic
+en	sure	fa	adjective:مطمئن	adjective:مطمئن;interjection:حتماً,البته	very common interjection missing
+en	god	de	noun:Gott,Göttin,Idol	noun:Gott,Göttin	"Idol" misleading
+en	god	fa	noun:خدا,اله,یزدان,بت	noun:خدا,خداوند	"بت" = idol; "اله" archaic
+en	again	fa	adverb:دوباره,باز,دگربار	adverb:دوباره,باز,باز هم	"دگربار" literary
+en	call	fa	verb:صدا زدن,تلفن کردن,خواندن;noun:صدا,دعوت,ندا	verb:صدا زدن,تلفن کردن,زنگ زدن,نامیدن;noun:تماس,تماس تلفنی,صدا	main noun sense "phone call" missing; "ندا" literary
+en	after	de	adverb:darauf,hinterher;preposition:wegen,trotz,hinter,nach;conjunction:nachdem	preposition:nach,hinter;conjunction:nachdem;adverb:danach,hinterher	"wegen,trotz" first wrong; preposition main
+en	after	fa	adverb:پس از;preposition:بعد از,پس از,بعد	preposition:بعد از,پس از;conjunction:بعد از اینکه;adverb:بعد,بعداً	preposition main kind
+en	home	fa	noun:خانه,میهن;adverb:منزل,در منزل	noun:خانه,میهن;adverb:خانه,به خانه,در خانه	adverb "منزل" stilted
+en	long	fa	adjective:دراز,طولانی,دیرند;adverb:طولانی	adjective:طولانی,دراز,بلند;adverb:مدت زیادی,طولانی	"دیرند" purist
+en	ever	fa	adverb:هرگز,تا حالا,همیشه	adverb:تا حالا,هیچ‌وقت,همیشه	"هرگز" (never) first is misleading
+en	fine	de	adjective:gut,in Ordnung,fein;adverb:gut;verb:sieben,klären,filtern,mit einer Geldstrafe belegen	adjective:gut,in Ordnung,fein;adverb:gut;noun:Geldstrafe,Bußgeld;verb:mit einer Geldstrafe belegen	"sieben,klären" rare; noun missing
+en	fine	fa	adjective:خوب,عالی,ظریف;noun:جریمه,جرمانه	adjective:خوب,عالی,ظریف;noun:جریمه	"جرمانه" purist
+en	coming	fa	noun:رسیدن,درآمدن	noun:آمدن,ورود,رسیدن	"درآمدن" wrong
+en	hear	fa	verb:شنیدن,شنفتن	verb:شنیدن	"شنفتن" colloquial/archaic
+en	ask	fa	verb:پرسیدن,درخواستن,سؤال کردن	verb:پرسیدن,سؤال کردن,خواستن,درخواست کردن	"درخواستن" archaic
+en	care	fa	noun:مراقبت,توجه,نگرانی	noun:مراقبت,توجه,نگرانی;verb:اهمیت دادن,مراقبت کردن	verb (care about) missing
+en	son	fa	noun:پسر,پور,فرزند	noun:پسر,فرزند	"پور" archaic
+en	dead	de	adjective:leblos,bewegungslos,reglos,aus;adverb:ganz,genau,total;noun:Mitte,Tiefe	adjective:tot,verstorben,leblos;adverb:völlig,total;noun:Mitte,Tiefe	"tot" missing
+en	mind	de	noun:Bewusstsein,Gedächtnis,Aufmerksamkeit,Genie;verb:aufpassen,dagegen haben	noun:Verstand,Geist,Kopf,Meinung;verb:aufpassen,etwas dagegen haben	"Bewusstsein" first, "Genie" odd
+en	mind	fa	noun:ذهن,عقل	noun:ذهن,عقل,فکر;verb:اهمیت دادن,ناراحت شدن,مراقب بودن	verb (do you mind) missing
+en	hell	de	proper noun:Hölle,Brand,Fegefeuer;noun:Hölle;interjection:zur Hölle!,Himmel!,Teufel!	noun:Hölle;interjection:verdammt!,zum Teufel!	"proper noun" kind first; "Brand,Fegefeuer" wrong
+en	hell	fa	proper noun:جهنم,دوزخ;noun:جهنم,دوزخ	noun:جهنم,دوزخ;interjection:لعنتی	"proper noun" kind first; interjection missing
+en	ready	fa	adjective:آماده,تیار,رو به راه;verb:آماده کردن	adjective:آماده,حاضر;verb:آماده کردن	"تیار" dialectal/archaic
+en	haven	fa	noun:گریزگاه	noun:پناهگاه,بندرگاه	"گریزگاه" (escape route) wrong
+en	while	de	noun:Weile,Zeitspanne,Weilchen n diminutive;conjunction:während,solange,obwohl;verb:vertrödeln,unterhalten	conjunction:während,solange,obwohl;noun:Weile	garbage "Weilchen n diminutive"; conj. main
+en	while	fa	noun:برهه,حین;conjunction:هنگامی که,مادامی که	conjunction:در حالی که,وقتی که,در حین;noun:مدتی,مدت	conj. main; "برهه" literary
+en	matter	fa	noun:موضوع,مسئله,ماده;verb:فرق کردن	noun:موضوع,مسئله,ماده;verb:مهم بودن,اهمیت داشتن,فرق کردن	"it doesn't matter" = مهم نیست
+en	school	fa	noun:مدرسه,دبستان,مکتب	noun:مدرسه,آموزشگاه	"دبستان" = primary school only; "مکتب" old
+en	play	de	verb:spielen,abspielen,täuschen,vorspielen;noun:Zug,Spielzug,Bühnenstück,Spiel	verb:spielen,abspielen,vorspielen;noun:Spiel,Theaterstück,Zug	noun "Zug" first; "täuschen" odd
+en	play	fa	verb:بازی کردن,نواختن;noun:نمایشنامه,بازی	verb:بازی کردن,نواختن;noun:بازی,نمایشنامه	main noun "بازی" should be first
+en	hope	fa	verb:امیدوار بودن;noun:امید,امل,آرمان	verb:امیدوار بودن;noun:امید,آرزو	"امل" archaic
+en	police	fa	noun:پلیس,شهربانی	noun:پلیس	"شهربانی" obsolete institution
+en	true	fa	adjective:درست,صحیح,راستین	adjective:درست,واقعی,صحیح	"راستین" literary
+en	heart	fa	noun:قلب,دل,مهر	noun:قلب,دل	"مهر" wrong
+en	death	fa	noun:مرگ,درگذشت,موت	noun:مرگ,درگذشت	"موت" archaic Arabic
+en	forget	fa	verb:از یاد بردن,فراموش کردن	verb:فراموش کردن,از یاد بردن	common word should be first
+en	drink	de	verb:trinken,saufen	verb:trinken,saufen;noun:Getränk,Drink	noun missing
+en	drink	fa	verb:نوشیدن,آشامیدن	verb:نوشیدن,خوردن;noun:نوشیدنی	noun missing; "آشامیدن" literary
+en	check	fa	noun:بررسی,چک,صورت‌حساب;verb:بررسی کردن,بررسیدن	noun:بررسی,چک,صورت‌حساب;verb:بررسی کردن,چک کردن,کنترل کردن	"بررسیدن" purist
+en	mine	fa	pronoun:مال من;noun:معدن,مین,کان,کانسار	pronoun:مال من;noun:معدن,مین	"کان,کانسار" archaic/technical
+en	rest	fa	noun:استراحت,آرامش,بقیه,سایر;verb:آسودن,استراحت کردن	noun:استراحت,بقیه,آرامش;verb:استراحت کردن	"آسودن" literary; "سایر" wrong
+en	read	fa	verb:خواندن,خوندن	verb:خواندن,مطالعه کردن	colloquial "خوندن"
+en	city	fa	noun:شهر,شارستان	noun:شهر	"شارستان" purist
+en	walk	fa	verb:راه رفتن,پیاده رفتن	verb:راه رفتن,پیاده رفتن,قدم زدن;noun:پیاده‌روی,قدم زدن	noun missing
+en	light	de	noun:Licht,Lampe	noun:Licht,Lampe;adjective:leicht,hell;verb:anzünden	adjective/verb missing
+en	lord	fa	noun:لرد,ارباب,کدخدا,سرور	noun:ارباب,سرور,خداوند,لرد	"کدخدا" = village headman
+en	earth	fa	noun:زمین,خاک,لانه,گیتی;verb:زمین کردن,ارت کردن,خاکسپاری	noun:زمین,خاک,دنیا;verb:ارت کردن	"لانه","خاکسپاری" wrong
+en	murder	de	noun:Mord;verb:massakrieren,umbringen,ermorden	noun:Mord;verb:ermorden,umbringen	"massakrieren" first
+en	murder	fa	noun:قتل,کشتگی;verb:کشتن,خون کردن	noun:قتل,آدم‌کشی;verb:کشتن,به قتل رساندن	"کشتگی","خون کردن" wrong
+en	seem	de	verb:scheinen,vorkommen,dünken	verb:scheinen,wirken,aussehen	"dünken" archaic
+en	hospital	fa	noun:بیمارستان,بیمارخانه,شفاخانه	noun:بیمارستان	"بیمارخانه,شفاخانه" archaic/Afghan
+en	hang	de	verb:hängen,hängte,aufhängen,herumlungern	verb:hängen,aufhängen,herumhängen	"hängte" is a past form
+en	lie	de	verb:liegen,lügen,täuschen;noun:Kindslage,Lüge	verb:lügen,liegen;noun:Lüge	noun "Kindslage" first; lie=lügen
+en	sign	de	noun:Zeichen,Schild;verb:unterschreiben,unterzeichnen,unterschriften,gebärden	noun:Zeichen,Schild;verb:unterschreiben,unterzeichnen	typo "unterschriften"
+en	quiet	de	adjective:ruhig,still,leise;verb:ruhen	adjective:ruhig,still,leise;verb:beruhigen	"ruhen" wrong
+en	coffee	fa	noun:قهوه,کافه;adjective:قهوه‌ای	noun:قهوه;adjective:قهوه‌ای	"کافه" = café
+en	worth	de	adjective:Wert,verdienen;noun:Wert	adjective:wert;noun:Wert	"Wert,verdienen" are not adjectives
+en	strong	fa	adjective:قوی,زورمند	adjective:قوی,نیرومند	"زورمند" literary
+en	report	fa	noun:گزارش	noun:گزارش;verb:گزارش دادن	verb missing
+en	choice	fa	noun:گزینه,گزینش,اختیار;adjective:ممتاز	noun:انتخاب,گزینه,اختیار;adjective:ممتاز	main word "انتخاب" missing
+en	chief	de	noun:Häuptling,Oberhaupt,Chef,Schildhaupt;adjective:hauptsächlich,primär	noun:Chef,Oberhaupt,Häuptling;adjective:hauptsächlich	"Häuptling" first
+en	chief	fa	noun:رئیس,سردسته,سرگروه,فرنشین;adjective:عمده	noun:رئیس,سردسته,سرپرست;adjective:عمده,اصلی	"فرنشین" purist
+en	wedding	fa	noun:عروسی,زفاف	noun:عروسی,جشن عروسی	"زفاف" = consummation
+en	pass	fa	verb:گذشتن,درگذشتن;noun:پاس,گذرگاه	verb:رد شدن,گذشتن,قبول شدن,دادن;noun:پاس,مجوز,گذرگاه	"درگذشتن" = to die
+en	mistake	de	verb:verwechseln,fehlen;noun:Fehler	noun:Fehler,Irrtum;verb:verwechseln	noun is main kind
+en	age	de	noun:Alter,Zeitalter;verb:but see altern lassen,alt machen,altern	noun:Alter,Zeitalter;verb:altern,alt machen	garbage "but see"
+en	ship	fa	noun:کشتی,سفینه,ناو;verb:ترابار کردن	noun:کشتی,ناو;verb:ارسال کردن,حمل کردن	"ترابار کردن" purist; "سفینه" space-ship
+en	birthday	de	noun:Geburtsdatum,Geburtstag	noun:Geburtstag	"Geburtsdatum" first
+en	information	fa	noun:آگاهی,خبر,اطلاعات	noun:اطلاعات,خبر,آگاهی	main word should be first
+en	sing	fa	verb:آواز خواندن,سرودن	verb:آواز خواندن,خواندن	"سرودن" = compose poetry
+en	bag	de	noun:Tüte,Sackerl,Beutel	noun:Tasche,Tüte,Beutel	"Tasche" missing; "Sackerl" Austrian
+en	history	fa	noun:تاریخ,تاریخچه,تأریخ,سابقه	noun:تاریخ,تاریخچه,سابقه	"تأریخ" variant spelling
+en	blue	de	adjective:traurig,niedergeschlagen,depressiv,blau;noun:Blau;verb:bläuen,blau werden	adjective:blau,traurig;noun:Blau	"traurig" first; "blau" must lead
+en	near	de	adjective:nah;adverb:nah;preposition:neben	adjective:nah;adverb:nah,in der Nähe;preposition:nahe,in der Nähe von	"neben" = next to
+en	buddy	de	pronoun:Kumpel,Kollege	noun:Kumpel,Kollege	wrong kind "pronoun"
+en	buddy	fa	pronoun:رفیق	noun:رفیق	wrong kind "pronoun"
+en	sun	de	proper noun:Sonne;noun:Sonne	noun:Sonne	"proper noun" kind duplicate
+en	sun	fa	proper noun:خورشید,آفتاب,خور;noun:خور,آفتاب,شمس,خورشید	noun:خورشید,آفتاب	"خور" archaic first; "proper noun" kind duplicate
+en	test	fa	noun:آزمایش,تست,آزمون;verb:آزمودن	noun:آزمایش,آزمون,تست;verb:آزمایش کردن,امتحان کردن	"آزمودن" literary
+en	single	fa	adjective:مجرد,تنها,یک;noun:تکآهنگ,سینگل	adjective:مجرد,تنها,یک;noun:تک‌آهنگ,سینگل	ZWNJ missing in تک‌آهنگ
+en	join	de	verb:verbinden,anschließen,vereinigen,zusammenkommen;noun:Verbindung	verb:beitreten,sich anschließen,mitmachen,verbinden;noun:Verbindung	main sense is joining a group
+en	fear	de	noun:Angst,Furcht,Ehrfurcht;verb:fürchten,Angst haben vor,Angst haben um,but see leider	noun:Angst,Furcht;verb:fürchten,Angst haben vor	garbage "but see leider"
+en	peace	de	noun:Ruhe,Frieden	noun:Frieden,Ruhe	"Frieden" should be first
+en	crime	fa	noun:جرم,جنایت,گنه	noun:جرم,جنایت	"گنه" poetic
+en	horse	fa	noun:اسب,اسپ	noun:اسب	"اسپ" dialectal
+en	count	de	verb:zählen;noun:zählen,Anzahl,Zählung,Graf	verb:zählen;noun:Zählung,Anzahl,Graf	verb repeated as noun
+en	area	de	noun:Oberfläche,Flächeninhalt,Gebiet,Bereich	noun:Gebiet,Bereich,Gegend,Fläche	"Oberfläche" first is wrong
+en	lunch	fa	noun:ناهار,چاش	noun:ناهار	"چاش" dialectal
+en	surprise	fa	noun:سورپرایز,غافلگیری,تعجب;verb:غافلگیر کردن	noun:غافلگیری,سورپرایز,تعجب;verb:غافلگیر کردن	loanword first
+en	key	fa	noun:کلید,راهنما,مرحله کلیدی;verb:قفل کردن;adjective:کلیدی	noun:کلید,راهنما;adjective:کلیدی,اصلی	verb "قفل کردن" wrong; "مرحله کلیدی" odd
+en	gold	fa	noun:طلا,زر,زرین,نشان زرین	noun:طلا,زر,مدال طلا	"زرین" is adjective
+en	government	de	noun:Regierung,Rektion	noun:Regierung	"Rektion" is a grammar term
+en	cover	fa	noun:پوشش,جلد,رو پوشانی;verb:پوشیدن,پوشاندن,پوشش دادن	noun:پوشش,جلد,روکش;verb:پوشاندن,پوشش دادن	"رو پوشانی" garbage; "پوشیدن" = wear
+en	certain	fa	adjective:مطمئن,معین,یقین;determiner:بعض	adjective:مطمئن,معین,یقین;determiner:برخی,بعضی	"بعض" archaic
+en	sea	fa	noun:دریا,زو,بحر	noun:دریا	"زو" bizarre, "بحر" Arabic
+en	major	fa	adjective:ماژور,بزرگ,مهم,عمده;noun:سرگرد	adjective:مهم,عمده,بزرگ,اصلی;noun:سرگرد,رشته اصلی	music term "ماژور" first
+en	stick	fa	noun:عصا,چوب,چیله;verb:چسبیدن	noun:چوب,عصا,چوبدستی;verb:چسبیدن,چسباندن	"چیله" obscure
+en	offer	fa	verb:تقدیم کردن,پیشنهاد کردن;noun:پیشنهاد	verb:پیشنهاد دادن,پیشنهاد کردن,تقدیم کردن;noun:پیشنهاد	"تقدیم کردن" first is formal
+en	forward	de	adjective:erwartet,berechnet,vorhergesagt,frühreif;adverb:weiter,vorwärts,ab;verb:weiterhelfen,befördern,fördern,nachsenden	adverb:vorwärts,nach vorne,weiter;adjective:vordere,vorlaut;verb:weiterleiten,nachsenden	"erwartet,berechnet" wrong; adverb main
+en	forward	fa	adjective:جلو;adverb:جلو;noun:نوک حمله	adverb:به جلو,جلو;adjective:جلویی;noun:نوک حمله;verb:فرستادن,فوروارد کردن	adverb main; verb missing
+en	rich	fa	adjective:ثروتمند,غنی,رایومند	adjective:ثروتمند,پولدار,غنی	"رایومند" purist
+en	ice	fa	noun:یخ,هسر,هسیر	noun:یخ	"هسر,هسیر" obscure
+en	share	fa	noun:سهم,بهر,نصیب;verb:تقسیم کردن,به اشتراک گذاشتن	noun:سهم,بخش;verb:تقسیم کردن,به اشتراک گذاشتن	"بهر" archaic
+en	card	fa	noun:کارت;verb:بخیدن,واخیدن	noun:کارت	verbs "بخیدن,واخیدن" obscure
+en	smell	fa	noun:بوی,بو;verb:بوییدن,بو دادن	noun:بو;verb:بو کردن,بوییدن,بو دادن	"بوی" ezafe form; main verb missing
+en	relationship	fa	noun:رابطه,صله	noun:رابطه,ارتباط	"صله" wrong
+en	private	fa	adjective:مخصوص,خصوصی;noun:سرباز,سرباز وظیفه	adjective:خصوصی,شخصی;noun:سرباز,سرباز صفر	"مخصوص" first wrong
+en	wall	fa	noun:دیوار,بارو,مانع;verb:دور ... دیوار کشیدن	noun:دیوار,مانع;verb:دیوار کشیدن	"بارو" archaic; "..." in verb
+en	position	fa	noun:موقعیت,جایگاه,مقام;verb:برپا کردن	noun:موقعیت,جایگاه,مقام;verb:قرار دادن,مستقر کردن	"برپا کردن" wrong
+en	college	de	noun:Fachhochschule,Berufsfachschule,Berufskolleg,Hochschule	noun:Hochschule,College,Universität	"Fachhochschule" first too specific
+en	college	fa	noun:دانشکده	noun:دانشگاه,دانشکده,کالج	college (US) = university
+en	jail	fa	noun:زندان,حبسخانه,بندیخانه	noun:زندان	"حبسخانه,بندیخانه" archaic
+en	doubt	fa	noun:شک,اشکال,تردید;verb:شک داشتن	noun:شک,تردید;verb:شک داشتن	"اشکال" wrong
+en	village	fa	noun:ده,روستا,آبادی	noun:روستا,ده,آبادی	"ده" first is confusable with "ten"
+en	wine	de	noun:Wein,Woi,weinrot;verb:mit Wein traktieren,Wein trinken	noun:Wein	"Woi" dialect, "weinrot" colour
+en	south	de	noun:Süden,Sied;adjective:südlich;adverb:den Bach runter,auf dem absteigen Ast	noun:Süden;adjective:südlich	garbage "Sied", odd adverbs
+en	south	fa	noun:جنوب	noun:جنوب;adjective:جنوبی	adjective missing
+en	slow	fa	adjective:آهسته	adjective:آهسته,کند	main word "کند" missing
+en	beginning	fa	noun:شروع,آغاز,فاتحه	noun:شروع,آغاز,ابتدا	"فاتحه" = funeral prayer
+en	north	fa	noun:شمال,اپاختر;adjective:شمالی	noun:شمال;adjective:شمالی	"اپاختر" purist
+en	beer	fa	noun:آبجو,بخسم,بگنی	noun:آبجو	"بخسم,بگنی" obscure
+en	partner	de	noun:Gesellschafter,Gesellschafterin,Partner	noun:Partner,Partnerin,Gesellschafter	"Gesellschafter" first
+en	reach	fa	verb:رسیدن;noun:مد,دسترس	verb:رسیدن,دست دراز کردن;noun:دسترس,دسترسی	"مد" wrong
+en	experience	fa	noun:تجربه,آزمودگی;verb:چشیدن	noun:تجربه;verb:تجربه کردن	"چشیدن" first; "آزمودگی" archaic
+en	victim	fa	noun:قربانی,شهید	noun:قربانی	"شهید" = martyr
+en	planet	de	noun:Planet,Wandelstern,planed	noun:Planet	"Wandelstern" archaic, "planed" garbage
+en	planet	fa	noun:سیاره,اباختر,هرباسپ	noun:سیاره	"اباختر,هرباسپ" obscure
+en	jump	fa	verb:پریدن,جستن,جهیدن,پایین پریدن;noun:بپر	verb:پریدن,جهیدن;noun:پرش	noun "بپر" is an imperative
+en	river	fa	noun:رودخانه,رود,دریا	noun:رودخانه,رود	"دریا" = sea
+en	aunt	fa	noun:خاله	noun:خاله,عمه,زن‌عمو,زن‌دایی	"عمه" missing
+en	patient	fa	adjective:صبور,شکیبنده,شکیبا;noun:مریضی	adjective:صبور,شکیبا;noun:بیمار,مریض	"مریضی" = illness; "شکیبنده" literary
+en	summer	fa	noun:تابستان,تابستون	noun:تابستان	colloquial "تابستون"
+en	everywhere	fa	adverb:هرجا,همهجا	adverb:همه‌جا,هر جا	missing ZWNJ/space
+en	arms	de	noun:Wappen	noun:Waffen,Arme,Wappen	only heraldic "Wappen"
+en	arms	fa	noun:اسلحه,آغوش,قور	noun:اسلحه,آغوش,بازوها	"قور" obscure
+en	address	de	noun:Ansprache,Art,Adresse,Speicheradresse;verb:sich vorbereiten,ansprechen,adressieren	noun:Adresse,Ansprache,Rede;verb:ansprechen,adressieren,sich befassen mit	"sich vorbereiten" wrong; "Art" odd
+en	address	fa	noun:آدرس,خطاب;verb:مورد ملاحظه قرار دادن,خواستگاری کردن,آماده کردن	noun:آدرس,نشانی,خطاب;verb:خطاب کردن,پرداختن به	"خواستگاری کردن" (propose marriage) wrong
+en	match	de	noun:Spiel,Wettkampf,Partie,ebenbürtig;verb:passen,übereinstimmen,ebenbürtig sein,matchen	noun:Spiel,Streichholz,Wettkampf;verb:passen,übereinstimmen	"Streichholz" missing; "ebenbürtig" not a noun
+en	nervous	fa	adjective:دستپاچه,عصبانی	adjective:مضطرب,نگران,عصبی,دستپاچه	"عصبانی" = angry
+en	heaven	fa	noun:بهشت,مینو,آسمان,جنت	noun:بهشت,آسمان	"مینو" literary
+en	race	fa	noun:نژاد,مسابقه	noun:مسابقه,نژاد	race (contest) more common
+en	action	fa	noun:عمل,کنش,ژیرش	noun:عمل,اقدام,کنش,اکشن	"ژیرش" purist/obscure
+en	price	fa	noun:قیمت,بها,فی	noun:قیمت,بها	"فی" technical
+en	otherwise	fa	adverb:وگرنه,دگرسان,در غیر این صورت	adverb:وگرنه,در غیر این صورت	"دگرسان" purist
+en	smoke	de	noun:Rauch,Qualm	noun:Rauch,Qualm;verb:rauchen	verb missing
+en	smoke	fa	noun:دود,سیگار	noun:دود,سیگار;verb:سیگار کشیدن,دود کردن	verb missing
+en	awesome	de	adjective:schrecklich,fürchterlich,beängstigend,großartig	adjective:großartig,toll,genial,beeindruckend	"schrecklich" first wrong today
+en	smile	fa	noun:لبخند,تبسم,پوزخند;verb:لبخند زدن,تبسم کردن	noun:لبخند,تبسم;verb:لبخند زدن,تبسم کردن	"پوزخند" = smirk
+en	innocent	fa	adjective:بیگناه	adjective:بی‌گناه,بی‌تقصیر	ZWNJ missing
+en	enemy	fa	noun:دشمن,خصم,عدو,دشمنی	noun:دشمن,خصم	"دشمنی" = hostility, "عدو" archaic
+en	gay	fa	adjective:خوشحال,همجنسگرا;noun:گی,همجنسگرا	adjective:همجنس‌گرا,گی,شاد;noun:همجنس‌گرا,گی	dated sense "خوشحال" first; ZWNJ
+en	department	fa	noun:دپارتمان	noun:بخش,اداره,دپارتمان,گروه	only loanword
+en	west	fa	noun:غرب,باختر;adjective:غربی,خوروران	noun:غرب;adjective:غربی	"باختر,خوروران" literary/obscure
+en	bunch	fa	noun:خوشه,دسته,سپریغ	noun:دسته,خوشه,یک عالمه	"سپریغ" obscure
+en	low	de	adjective:niedergeschlagen,tief,leise,niedrig;noun:Tief,Tiefdruckgebiet;adverb:tief,leise	adjective:niedrig,tief,leise,niedergeschlagen;noun:Tief,Tiefpunkt;adverb:tief,leise	"niedergeschlagen" first
+en	low	fa	adjective:کوتاه,پست	adjective:پایین,کم,کوتاه,آهسته	main sense missing; "پست" pejorative
+en	admit	de	verb:zulassen,einlassen,zugeben,erlauben	verb:zugeben,eingestehen,zulassen,einlassen	main sense "zugeben"
+en	admit	fa	verb:پذیرفتن	verb:اعتراف کردن,پذیرفتن,راه دادن	main sense "اعتراف کردن" missing
+en	upstairs	fa	adjective:طبقه بالا	adverb:طبقه بالا,بالا	wrong kind (adjective)
+en	kick	de	verb:schießen,herauswerfen,sich in den Hintern beißen,treten;noun:Kick,Tritt,Fußtritt	verb:treten,kicken,schießen;noun:Tritt,Kick	"schießen" first
+en	twice	fa	adverb:دوبار	adverb:دو بار	missing space
+en	cross	fa	noun:صلیب,چلیپا,خاج	noun:صلیب,علامت ضربدر;verb:عبور کردن,رد شدن;adjective:عصبانی,دلخور	verb missing; "چلیپا,خاج" archaic
+en	indeed	fa	adverb:راستی,یقینا,هرآینه	adverb:واقعاً,در واقع,البته	"هرآینه" archaic
+en	gas	fa	noun:گاز	noun:گاز,بنزین	US "gas" = petrol
+en	pregnant	de	adjective:bedeutungsvoll,schwanger	adjective:schwanger,bedeutungsvoll	"bedeutungsvoll" first
+en	waste	fa	noun:پرت,تلف,اتلاف	noun:اتلاف,هدر,زباله;verb:هدر دادن,تلف کردن	"پرت" first; verb missing
+en	fired	fa	adjective:برکنار	adjective:اخراج,اخراج‌شده,برکنار	common word missing
+en	mention	fa	noun:ذکر;verb:اشاریدن	noun:ذکر,اشاره;verb:اشاره کردن,نام بردن,ذکر کردن	"اشاریدن" purist
+en	track	fa	noun:رد,پی,سررشته	noun:رد,مسیر,ریل,ترک;verb:ردیابی کردن	common senses missing
+en	lock	fa	noun:قفل,خم,لاخ;verb:قفل کردن	noun:قفل;verb:قفل کردن	"خم,لاخ" obscure
+en	leg	fa	noun:پا,لنگ,پوژه	noun:پا,ساق,لنگ	"پوژه" obscure
+en	complete	fa	verb:تمام کردن,کامل کردن;adjective:کامل,سپری	verb:تمام کردن,کامل کردن;adjective:کامل,تمام	"سپری" wrong
+en	however	de	adverb:egal wie,wie auch immer	adverb:jedoch,allerdings,wie auch immer	main sense "jedoch" missing
+en	reading	fa	noun:خوانی,خواندن	noun:خواندن,مطالعه,قرائت	"خوانی" is a fragment
+en	interest	de	noun:Zinsen,Interesse;verb:interessieren	noun:Interesse,Zinsen;verb:interessieren	"Zinsen" first
+en	ray	fa	noun:پرتو,فروغ,برازه,نیمخط	noun:پرتو,اشعه	"برازه,نیمخط" obscure/technical
+en	excited	fa	adjective:هیجان زده,سرحال	adjective:هیجان‌زده,ذوق‌زده	ZWNJ missing; "سرحال" wrong
+en	client	fa	noun:موکل	noun:مشتری,موکل	main word "مشتری" missing
+en	neck	fa	noun:گردن,گری	noun:گردن	"گری" obscure
+en	suspect	fa	noun:مظنون;adjective:مشکوک	verb:مشکوک بودن,گمان کردن;noun:مظنون;adjective:مشکوک	verb missing
+en	warm	de	adjective:fürsorglich,warmherzig,warm;verb:wärmen	adjective:warm,herzlich;verb:wärmen,aufwärmen	"fürsorglich" first
+en	warm	fa	adjective:گرم;verb:تافتن,فردمایدن,گرم کردن,مهربان شدن	adjective:گرم,صمیمی;verb:گرم کردن,گرم شدن	"تافتن,فردمایدن" obscure
+en	heavy	de	adjective:ernst,dunkel,finster,stark	adjective:schwer,stark,heftig,ernst	"schwer" missing
+en	wild	fa	adjective:وحشی,دد	adjective:وحشی	"دد" archaic
+en	day	fa	noun:روز,یوم,شبانه‌روز	noun:روز,شبانه‌روز	"یوم" archaic Arabic
+en	sir	de	noun:Herr,mein Herr;verb:Siezen	noun:Herr,mein Herr	verb "Siezen" wrong
+en	tomorrow	de	adverb:morgen,murgen;noun:Morgen	adverb:morgen;noun:Morgen	"murgen" garbage
+en	pretty	fa	adjective:خوشگل,زیبا,قشنگ	adjective:خوشگل,زیبا,قشنگ;adverb:نسبتاً,تقریباً	adverb (pretty good) missing
+en	anyone	de	pronoun:wer,jemand,irgendjemand	pronoun:jemand,irgendjemand,jeder	colloquial "wer" first
+en	anybody	de	pronoun:wer,jemand	pronoun:jemand,irgendjemand,jeder	colloquial "wer" first
+en	somebody	de	pronoun:wer,einer,jemand	pronoun:jemand,irgendjemand	colloquial "wer" first
+en	medical	fa	adjective:طبی	adjective:پزشکی,طبی	missing common پزشکی
+en	bird	de	noun:Braut,Perle,Schnitte,Stinkefinger	noun:Vogel	first item Braut is slang; Vogel missing
+en	bird	fa	noun:پرنده,زید,دوستدختر,جیگر	noun:پرنده,مرغ	slang زید/جیگر/دوست‌دختر misleading
+en	majesty	fa	noun:شکوه	noun:اعلیحضرت,شکوه,عظمت	Your Majesty = اعلیحضرت missing
+en	famous	de	adjective:bekannt,berühmt	adjective:berühmt,bekannt	berühmt is the direct equivalent
+en	driver	fa	noun:راننده,موتروار	noun:راننده	موتروار is Afghan Dari
+en	rain	fa	noun:باران,بارون,مطر;verb:باریدن,باران آمدن	noun:باران;verb:باریدن,باران آمدن	مطر Arabic, بارون colloquial
+en	awful	de	adjective:schrecklich,furchtbar,hervorragend,erfurchterregend	adjective:schrecklich,furchtbar,scheußlich	hervorragend is wrong; erfurchterregend misspelt
+en	large	de	adjective:weit,groß	adjective:groß,umfangreich	weit as first is wrong
+en	deserve	fa	verb:سزاوار بودن	verb:لیاقت داشتن,مستحق بودن,سزاوار بودن	سزاوار بودن literary; common forms missing
+en	stone	de	noun:Stein,Schdää,Kern,Edelstein;adjective:steinern;verb:steinigen,entkernen,sich berauschen	noun:Stein,Kern,Edelstein;adjective:steinern;verb:steinigen,entkernen	Schdää dialect; sich berauschen wrong
+en	stone	fa	noun:سنگ,برد,هسته,گوهر;adjective:سنگی;verb:سنگسار کردن	noun:سنگ,هسته,گوهر;adjective:سنگی;verb:سنگسار کردن	برد is wrong
+en	grace	de	noun:Tischgebet,Anmut,Aufschub,Gnade;verb:schmücken,zieren	noun:Anmut,Gnade,Tischgebet,Aufschub;verb:zieren	Tischgebet is a minor sense, not first
+en	grace	fa	noun:منت,ناز	noun:لطف,رحمت,وقار,ظرافت	منت/ناز wrong
+en	lay	fa	verb:تخم گذاردن	verb:گذاشتن,قرار دادن,خواباندن,تخم گذاشتن	only egg-laying sense
+en	plenty	fa	noun:وفور,وفور نعمت	noun:فراوانی,مقدار زیاد,وفور	وفور نعمت odd; common sense missing
+en	sweetheart	fa	noun:دلبر,یار,دلدار	noun:عزیزم,عزیز دل,معشوق	دلبر/دلدار literary; address form missing
+en	skin	fa	noun:پوست,چرم,مشک,پوسته;verb:خراشیدن,شخودن,پوست کندن	noun:پوست,پوسته,چرم;verb:پوست کندن,خراشیدن	مشک, شخودن archaic
+en	asshole	fa	noun:سوراخ کون,کسکش	noun:عوضی,آشغال,مقعد	main sense is insult, not literal
+en	beg	fa	verb:التماس کردن;noun:بیگ	verb:التماس کردن,گدایی کردن	noun بیگ is wrong
+en	responsible	fa	adjective:مسئول,ذمهدار,جوابدار	adjective:مسئول,پاسخگو,وظیفه‌شناس	ذمهدار (no ZWNJ), جوابدار archaic
+en	bottom	de	noun:Grund,Boden,Unterseite,passiv	noun:Boden,Unterseite,Grund,Hintern	passiv junk
+en	bottom	fa	noun:بن,ته	noun:ته,پایین,کف,باسن	بن archaic as first
+en	cook	fa	noun:آشپز,پزنده;verb:پختن	noun:آشپز;verb:پختن,آشپزی کردن	پزنده unnatural
+en	justice	fa	noun:داد,انصاف,عدل	noun:عدالت,انصاف,عدل	عدالت missing; داد literary
+en	drug	fa	noun:دارو,دوا	noun:دارو,مواد مخدر,دوا	narcotics sense missing
+en	knife	fa	noun:چاقو,کارد,پچق,خنجر	noun:چاقو,کارد,خنجر	پچق not standard
+en	necessary	fa	adjective:لازم,ضروری,بایسته	adjective:لازم,ضروری	بایسته purist
+en	although	de	conjunction:obwohl,trotzdem	conjunction:obwohl,obgleich	trotzdem is an adverb, not although
+en	princess	fa	noun:شاهدخت	noun:شاهزاده خانم,پرنسس,شاهدخت	شاهدخت alone is formal/purist
+en	dick	de	noun:Schwanz,Schlange,Penis,Schnüffler	noun:Schwanz,Penis,Arschloch,Schnüffler	Schlange wrong; insult sense missing
+en	rose	de	noun:Rose,Rosengewächs,rosa,Brause;adjective:rosa,pink,rosarot	noun:Rose;adjective:rosa	noun list contains rosa, Brause, Rosengewächs
+en	rose	fa	noun:رز,گل,گلی	noun:گل رز,رز,گل	گلی wrong
+en	code	de	noun:Kodex,Gesetzbuch,Code;verb:programmieren,verschlüsseln,crap	noun:Code,Kodex,Gesetzbuch;verb:programmieren,verschlüsseln	Code should be first; verb crap junk
+en	fellow	de	noun:Kamerad,Gefährte,Paar	noun:Kerl,Typ,Kamerad,Gefährte	Paar wrong; common sense Kerl missing
+en	fellow	fa	noun:قرین	noun:یارو,رفیق,همراه,هم‌قطار	قرین archaic
+en	leader	de	noun:Kopf,Chef,Anführer,Leittier	noun:Anführer,Führer,Leiter,Chef	Kopf first is figurative
+en	leader	fa	noun:سر,رهبر,سالار	noun:رهبر,رئیس,سرکرده	سر first is wrong
+en	restaurant	fa	noun:رستوران,رستورانت	noun:رستوران	رستورانت not standard
+en	blind	fa	adjective:کور,نابینا,مکفوفالبصر;noun:پرده کرکره	adjective:کور,نابینا;noun:پرده کرکره	مکفوفالبصر archaic Arabic
+en	cup	fa	noun:جام,فنجان,پنگان,پیمانه	noun:فنجان,لیوان,جام	جام (trophy) first; پنگان archaic
+en	speed	fa	noun:سرعت;verb:پوییدن	noun:سرعت;verb:سرعت گرفتن,با سرعت رفتن	پوییدن archaic
+en	advice	fa	noun:نصیحت,پند,مصلحت	noun:توصیه,نصیحت,پند,مشورت	توصیه missing; مصلحت wrong
+en	beyond	fa	preposition:فرا	preposition:فراتر از,آن سوی,بیش از	فرا is a prefix
+en	possibly	de	adverb:vielleicht,unmöglich,möglicherweise	adverb:möglicherweise,vielleicht,eventuell	unmöglich is wrong
+en	possibly	fa	adverb:احیانا	adverb:احتمالاً,شاید,احیاناً	احتمالاً missing
+en	cousin	de	noun:entfernter Verwandter,entfernte Verwandte,Cousin	noun:Cousin,Cousine,Vetter	entfernter Verwandter first is wrong
+en	emergency	fa	noun:اضطراری,اورژانس,فوریت	noun:اورژانس,وضعیت اضطراری,فوریت	اضطراری is an adjective
+en	hearing	de	adjective:hörend;noun:Hören,Gehör,Hörvermögen,Anhörung	noun:Gehör,Anhörung,Hören;adjective:hörend	noun is the main kind
+en	hearing	fa	adjective:شنوا;noun:شنوایی,سامعه	noun:شنوایی,جلسه رسیدگی;adjective:شنوا	noun main kind; court-hearing sense missing
+en	tape	de	noun:Band;verb:tapen	noun:Band,Klebeband,Kassette;verb:aufnehmen,kleben	adhesive/recording senses missing
+en	tape	fa	noun:کاست	noun:نوار,نوار چسب,کاست	only کاست
+en	pardon	fa	noun:عذر,معذرت;verb:عفو کردن;interjection:ببخشید,معذرت میخواهم	noun:عفو,بخشش;verb:عفو کردن;interjection:ببخشید,معذرت می‌خواهم	missing ZWNJ; عذر odd
+en	minister	de	noun:Priester,Pfarrer,Dienstamtsträger,Minister;verb:sorgen,sich kümmern	noun:Minister,Pfarrer,Priester	Priester first; Minister is main
+en	natural	fa	adjective:طبیعی;noun:بکار	adjective:طبیعی,ذاتی;noun:استعداد ذاتی	noun بکار is wrong
+en	dancing	fa	noun:رقص,وشتن	noun:رقص,رقصیدن	وشتن archaic
+en	copy	fa	noun:نسخه,کپی,رونوشت;verb:کپی کردن,رونویسی,کریزدن	noun:نسخه,کپی,رونوشت;verb:کپی کردن,رونویسی کردن,تقلید کردن	کریزدن junk; رونویسی is a noun
+en	breath	de	noun:Atmen,Atmung,Atemzug,Atem	noun:Atem,Atemzug,Atmung	Atem should be first
+en	breath	fa	noun:دم,نفس,آن	noun:نفس,دم	آن wrong; نفس should be first
+en	operation	fa	noun:عملیات	noun:عملیات,عمل جراحی,کارکرد	surgery sense missing
+en	crew	fa	noun:گروه	noun:خدمه,گروه,کارکنان	خدمه missing
+en	student	de	noun:Student,Studentin,Lernender m Lernende,Lernender	noun:Student,Studentin,Schüler	junk "Lernender m Lernende"
+en	student	fa	noun:شاگرد,طالب,دانشجو	noun:دانشجو,دانش‌آموز,شاگرد	طالب archaic; دانش‌آموز missing
+en	strength	fa	noun:زور,قوت	noun:قدرت,زور,نیرو,قوت	قدرت missing
+en	color	fa	noun:رنگ,گون;verb:رنگ کردن	noun:رنگ;verb:رنگ کردن	گون archaic
+en	sight	de	noun:Gesicht,Sehenswürdigkeit,Visier;verb:anvisieren,sehen	noun:Anblick,Sicht,Sehvermögen,Sehenswürdigkeit;verb:sichten	Gesicht (archaic 'sight') first
+en	sight	fa	noun:بینش,رؤیت,نظر	noun:منظره,دید,بینایی	بینش (insight) first is wrong
+en	bridge	de	noun:Nasenrücken,Brücke,Steg,Bridge;verb:überbrücken,überwechseln	noun:Brücke,Steg,Nasenrücken,Bridge;verb:überbrücken	Nasenrücken first
+en	dressed	de	adjective:gekleidet,bekleidet\	adjective:gekleidet,angezogen	stray backslash; angezogen missing
+en	dressed	fa	adjective:ملبوس	adjective:لباس‌پوشیده,پوشیده	ملبوس archaic
+en	horrible	fa	adjective:وحشتناک,فجیع,انر	adjective:وحشتناک,افتضاح,فجیع	انر junk
+en	coach	de	noun:Kutsche,Wagen,Trainer,Reisebus;verb:trainieren,ausbilden	noun:Trainer,Reisebus,Kutsche;verb:trainieren,coachen	Kutsche first is outdated
+en	coach	fa	noun:مربی	noun:مربی,اتوبوس,کالسکه;verb:مربیگری کردن	verb and bus sense missing
+en	fantastic	fa	adjective:شگرف,فوق‌العاده	adjective:فوق‌العاده,عالی,خیالی	شگرف literary first
+en	serve	fa	verb:سرو کردن;noun:سرویس	verb:خدمت کردن,سرو کردن,ارائه دادن;noun:سرویس	main sense خدمت کردن missing
+en	center	de	noun:Mitte,Zentrum,Mittelpunkt,Drehpunkt;verb:zenterieren,ansammeln,zentrieren,konzenterieren	noun:Zentrum,Mitte,Mittelpunkt;verb:zentrieren	misspelt verbs zenterieren/konzenterieren
+en	pack	fa	noun:بار	noun:بسته,کوله‌پشتی,گله;verb:بستن,بسته‌بندی کردن,جمع کردن	بار wrong; verb missing
+en	project	fa	noun:پروژه;verb:پیشبینی کردن	noun:پروژه,طرح;verb:پیش‌بینی کردن,نمایش دادن	missing ZWNJ
+en	training	fa	noun:تربیت,پرورش,تحصیل	noun:آموزش,تمرین,تربیت	تربیت (upbringing) first
+en	trick	de	noun:Falle,Trick,List,übler Scherz;verb:verarschen,überlisten,austricksen	noun:Trick,Kunststück,List,Falle;verb:austricksen,reinlegen	Falle first; verarschen vulgar
+en	science	de	noun:Wissen,Erfahrung,Kenntnis,Wissenschaft	noun:Wissenschaft,Naturwissenschaft	Wissen/Erfahrung first is wrong
+en	science	fa	noun:علم,معرفت,دانش,عرفان	noun:علم,دانش	عرفان (mysticism) wrong
+en	honestly	fa	adverb:والله	adverb:راستش,صادقانه,واقعاً	والله colloquial/religious only
+en	bro	de	noun:Bratan	noun:Bruder,Bro,Alter	Bratan is Russian slang
+en	survive	fa	verb:برزیستن,جان بدر بردن,جان سالم به در بردن	verb:زنده ماندن,جان سالم به در بردن	برزیستن purist
+en	nurse	de	noun:Kindermädchen,Kinderfrau,Krankenschwester;verb:stillen,pflegen,hätscheln,saugen	noun:Krankenschwester,Krankenpfleger,Kindermädchen;verb:pflegen,stillen	Kindermädchen first
+en	nurse	fa	noun:پرستار,دایه,دادا	noun:پرستار,دایه;verb:پرستاری کردن,شیر دادن	دادا dialect; verb missing
+en	fake	de	adjective:gefälscht,unecht;noun:Trug,Illusion,Schwindel;verb:fälschen,imitieren,vortäuschen	noun:Fälschung,Schwindel;adjective:gefälscht,unecht;verb:fälschen,vortäuschen	Trug/Illusion odd; Fälschung missing
+en	fake	fa	adjective:جعلی;noun:جعل,ماخ;verb:ادا درآوردن,جا زدن	adjective:جعلی,تقلبی,قلابی;noun:جعل,تقلب;verb:جعل کردن,وانمود کردن	ماخ junk
+en	suicide	de	noun:Selbstmörder,Selbstmörderin,Suizidant,Suizid	noun:Selbstmord,Suizid,Selbstmörder	Selbstmörder (person) first
+en	belong	de	verb:hingehören,dazugehören,gehören zu,ist Element von	verb:gehören,hingehören,dazugehören	gehören missing; 'ist Element von' junk
+en	forgotten	fa	adjective:فراموش	adjective:فراموش‌شده	فراموش alone is not an adjective
+en	remain	fa	verb:ماندن,بازماندن,پایداشتن	verb:ماندن,باقی ماندن	بازماندن, پایداشتن archaic
+en	original	fa	adjective:اصلی,اریژینال;noun:اصل	adjective:اصلی,اولیه,اورجینال;noun:اصل,نسخه اصلی	اریژینال misspelt
+en	credit	de	verb:annehmen,für bare Münze nehmen,gutschreiben,anrechnen;noun:Glauben,Vertrauen,Ehre,Beachtung	noun:Anerkennung,Kredit,Guthaben,Ehre;verb:gutschreiben,anrechnen	verb first; Kredit missing
+en	credit	fa	noun:اعتبار,کردیت	noun:اعتبار,اعتبار مالی,امتیاز	کردیت not Persian
+en	research	fa	noun:مطالعه,بررسی,تحقیق;verb:پژوهیدن	noun:تحقیق,پژوهش,مطالعه;verb:تحقیق کردن,پژوهش کردن	پژوهیدن purist
+en	chair	de	noun:Stuhl,Sessel,Lehrstuhl;verb:Vorsitz m führen	noun:Stuhl,Sessel,Lehrstuhl,Vorsitz;verb:leiten	verb 'Vorsitz m führen' junk
+en	strike	de	verb:streichen,schlagen,prägen,scheinen;noun:Strike,Streik,Schlag	verb:schlagen,treffen,streiken,auffallen;noun:Streik,Schlag,Angriff	streichen first is wrong
+en	condition	fa	noun:حال,حالت,جور	noun:وضعیت,حالت,شرط,حال	شرط missing; جور wrong
+en	mountain	de	noun:Haufen,Berg	noun:Berg,Haufen	Haufen first
+en	mountain	fa	noun:کوه,جبل	noun:کوه	جبل Arabic
+en	nowhere	fa	adverb:هیچجا,هیچکجا,تورقوزآباد	adverb:هیچ‌جا,هیچ کجا	missing ZWNJ; تورقوزآباد slang
+en	brown	de	noun:Braun;adjective:braun;verb:bräunen,anbräunen	adjective:braun;noun:Braun;verb:bräunen,anbraten	adjective is main kind
+en	brown	fa	adjective:قهوه‌ای;verb:قهوهای شدن	adjective:قهوه‌ای;verb:قهوه‌ای شدن,سرخ کردن	missing ZWNJ
+en	audience	fa	noun:مخاطب	noun:مخاطبان,تماشاگران,حضار	تماشاگران missing
+en	jealous	fa	adjective:رشکین	adjective:حسود,حسادت‌آمیز	رشکین purist
+en	pretend	fa	verb:ادا درآوردن,وانمود کردن,جلوه دادن	verb:وانمود کردن,تظاهر کردن,ادا درآوردن	وانمود کردن should be first
+en	society	fa	noun:هازمان	noun:جامعه,انجمن	هازمان purist; جامعه missing
+en	shirt	fa	noun:شوی,پیراهن,قمیص	noun:پیراهن,بلوز	شوی wrong
+en	guest	fa	noun:مهمان,ایرمان,سپنج	noun:مهمان	ایرمان, سپنج archaic
+en	dry	fa	adjective:خشک;verb:خشکاندن	adjective:خشک;verb:خشک کردن,خشک شدن	خشکاندن less common
+en	female	fa	adjective:ماده;noun:ماده	adjective:مؤنث,زن,ماده;noun:زن,ماده	ماده only for animals
+en	release	fa	noun:رهاسازی;verb:رها کردن	noun:انتشار,آزادی,رهاسازی;verb:آزاد کردن,رها کردن,منتشر کردن	main senses missing
+en	pray	fa	verb:دعا کردن,عبادت کردن,نیایش	verb:دعا کردن,عبادت کردن,نماز خواندن	نیایش is a noun
+en	prepare	fa	verb:آماده کردن,تیار کردن,آمودن,پختن	verb:آماده کردن,آماده شدن,تهیه کردن	تیار کردن Afghan; آمودن archaic
+en	opinion	de	noun:Meinung,Ansicht,Anschauung,Schlussanträge	noun:Meinung,Ansicht,Anschauung	Schlussanträge junk
+en	opinion	fa	noun:گمان,رأی,ظن	noun:نظر,عقیده,رأی	نظر missing; گمان/ظن wrong
+en	soldier	fa	noun:نفر,سرباز,سپاهی	noun:سرباز,نظامی	نفر first wrong
+en	wash	fa	verb:شستن,فرسودن,خودشویی	verb:شستن,شستشو دادن;noun:شستشو	فرسودن, خودشویی wrong
+en	program	fa	noun:پروگرام	noun:برنامه;verb:برنامه‌ریزی کردن	پروگرام archaic
+en	heat	fa	noun:گرما,داغی,گرمی;verb:تافتن,داغ کردن,داغیدن	noun:گرما,حرارت,گرمی;verb:گرم کردن,داغ کردن	تافتن, داغیدن archaic/junk
+en	stolen	fa	adjective:دزدیده	adjective:دزدیده‌شده,سرقتی	incomplete form
+en	male	fa	adjective:نر;noun:نر,مرد	adjective:مذکر,مرد,نر;noun:مرد,نر	نر only for animals
+en	lift	de	verb:stehlen,klauen,heben;noun:Aufzug,Fahrstuhl,Lift,Auftrieb	verb:heben,hochheben,aufheben,klauen;noun:Aufzug,Fahrstuhl,Mitfahrgelegenheit	stehlen first is wrong
+en	lift	fa	verb:افراشتن;noun:آسانسور,بالابر	verb:بلند کردن,برداشتن;noun:آسانسور,بالابر,سواری	افراشتن literary
+en	command	de	noun:Meisterschaft,Beherrschung,Befehl;verb:befehlen,kommandieren,beherrschen	noun:Befehl,Kommando,Beherrschung;verb:befehlen,kommandieren	Meisterschaft first
+en	command	fa	noun:تکاوری;verb:فرمودن	noun:فرمان,دستور,فرماندهی;verb:فرمان دادن,دستور دادن	تکاوری wrong; فرمودن archaic
+en	create	de	verb:entwerfen,kreieren	verb:schaffen,erstellen,erschaffen,kreieren	schaffen/erstellen missing
+en	total	fa	noun:کل	noun:کل,مجموع;adjective:کامل,کلی	adjective missing
+en	noise	fa	noun:بانگ,غوغا,هیاهو;verb:نوفیدن	noun:سروصدا,صدا,هیاهو	بانگ archaic; نوفیدن purist
+en	social	de	adjective:gesellig,umgänglich,kontaktfreudig,sozial	adjective:sozial,gesellschaftlich,gesellig	gesellig first
+en	brilliant	fa	adjective:لیان,درخشان,تابان;noun:برلیان	adjective:درخشان,فوق‌العاده,باهوش;noun:برلیان	لیان junk
+en	tie	de	noun:Unentschieden,Remis;verb:binden	noun:Krawatte,Unentschieden,Band,Verbindung;verb:binden,festbinden	Krawatte missing
+en	tie	fa	noun:بند,کراوات,گره;verb:بستن	noun:کراوات,گره,بند,تساوی;verb:بستن,گره زدن	کراوات should be first
+en	ugly	fa	adjective:زشت,بیریخت,بدقیافه	adjective:زشت,بی‌ریخت,بدقیافه	missing ZWNJ
+en	exist	fa	verb:وجود داشتن,زیستن,هستادن	verb:وجود داشتن,زیستن	هستادن purist
+en	draw	de	verb:zurückziehen,spannen,ziehen,schöpfen;noun:Anziehungskraft,Kassenmagnet,Ziehung,Wadi	verb:zeichnen,ziehen,anziehen;noun:Unentschieden,Ziehung,Anziehungskraft	zeichnen missing; Wadi junk
+en	purpose	fa	noun:نیت,مقصود,صدد	noun:هدف,منظور,مقصود,نیت	هدف missing; صدد wrong
+en	opening	fa	noun:شروع,گشایش,دهان	noun:افتتاح,گشایش,شروع,دهانه	دهان (mouth) wrong
+en	bullet	de	noun:Ball,Kugel,Projektil,Aufzählungszeichen	noun:Kugel,Patrone,Geschoss,Aufzählungszeichen	Ball first wrong
+en	bullet	fa	noun:گلوله,تیر,مرمی	noun:گلوله,تیر	مرمی Arabic
+en	season	fa	noun:زمان,فصل,اوان	noun:فصل,موسم	زمان first wrong
+en	suggest	de	verb:behaupten,suggerieren,vorschlagen	verb:vorschlagen,andeuten,nahelegen	behaupten wrong
+en	responsibility	fa	noun:عهده,مسئولیت,تکلیف	noun:مسئولیت,وظیفه,عهده	عهده first odd
+en	whenever	fa	conjunction:وقتی	conjunction:هر وقت,هر زمان,هرگاه	وقتی = when
+en	issue	de	noun:Nachkomme,Abkömmling,Heft,Kernpunkt;verb:ausgeben,erlassen	noun:Problem,Frage,Thema,Ausgabe;verb:ausgeben,erlassen,herausgeben	Nachkomme first
+en	issue	fa	noun:شماره;verb:صادر کردن	noun:مسئله,موضوع,مشکل,شماره;verb:صادر کردن,منتشر کردن	شماره first wrong
+en	shower	de	noun:Fälle,Schauer,Dusche,Brause;verb:besprühen,einsprühen,duschen	noun:Dusche,Schauer,Regenschauer;verb:duschen,überschütten	Fälle junk first
+en	lonely	fa	adjective:تنها,بیکس	adjective:تنها,بی‌کس,منزوی	missing ZWNJ
+en	happiness	fa	noun:خوشی,بخت,خوشبختی	noun:شادی,خوشبختی,خوشحالی	بخت wrong
+en	desk	fa	noun:میز,پیشتخته	noun:میز,میز تحریر,پیشخوان	پیشتخته junk
+en	pool	de	noun:Becken,Lache,Fundus	noun:Pool,Schwimmbecken,Becken,Lache	swimming pool missing
+en	pool	fa	noun:برکه,مخزن	noun:استخر,برکه,مخزن	استخر missing
+en	settle	de	verb:siedeln	verb:regeln,beilegen,sich niederlassen,klären	only siedeln
+en	settle	fa	verb:نشستن	verb:حل و فصل کردن,ساکن شدن,آرام گرفتن,توافق کردن	نشستن misleading
+en	gang	fa	noun:گروه,دسته	noun:باند,دار و دسته,گروه	باند missing
+en	handsome	de	adjective:schmuck,ansehnlich,gutaussehend,stattlich	adjective:gutaussehend,attraktiv,stattlich	schmuck old-fashioned first
+en	handsome	fa	adjective:خوشتیپ	adjective:خوش‌قیافه,خوشتیپ,جذاب	خوش‌قیافه missing
+en	staff	de	noun:Stab,Notenlinien,Belegschaft	noun:Personal,Belegschaft,Mitarbeiter,Stab	Stab first; Personal missing
+en	staff	fa	noun:پرسنل,عصا	noun:کارکنان,پرسنل,کارمندان,عصا	کارکنان missing
+en	unit	fa	noun:واحد,یکا	noun:واحد,یگان	یکا purist
+en	gentleman	fa	noun:آقا,چلبی	noun:آقا,جنتلمن,مرد محترم	چلبی archaic
+en	split	fa	verb:بشکلیدن,چاکیدن,چاکزدن,شکافتن;noun:شق	verb:تقسیم کردن,جدا شدن,شکافتن,شکستن;noun:شکاف,انشعاب	بشکلیدن/چاکیدن junk
+en	add	fa	verb:افزودن	verb:اضافه کردن,افزودن	اضافه کردن missing
+en	ordered	fa	adjective:مأمور,منظم,مرتب	adjective:منظم,مرتب,سفارش‌داده‌شده	مأمور first wrong
+en	enter	de	verb:eingeben,reingehen	verb:betreten,eintreten,hineingehen,eingeben	eingeben (data) first
+en	enter	fa	verb:درآمدن,وارد کردن	verb:وارد شدن,وارد کردن,داخل شدن	درآمدن wrong; وارد شدن missing
+en	garden	de	noun:Garten,Gestrüpp;verb:gärtnern	noun:Garten;verb:gärtnern	Gestrüpp wrong
+en	garden	fa	noun:بوستان,پردیس,پارک,باغچه;verb:باغبانی کردن	noun:باغ,باغچه,حیاط;verb:باغبانی کردن	بوستان/پردیس first; باغ missing
+en	brave	fa	adjective:شجاع,دلیر,نیو;noun:دلاور	adjective:شجاع,دلیر,نترس;noun:دلاور	نیو archaic
+en	pig	fa	noun:خوک,خوگ	noun:خوک	خوگ archaic
+en	model	fa	noun:نمونه,پیکر	noun:مدل,نمونه,الگو;verb:مدل‌سازی کردن	مدل missing; پیکر wrong
+en	finger	fa	noun:انگشت,انگشد	noun:انگشت	انگشد junk
+en	screw	fa	noun:پیچ	noun:پیچ;verb:پیچاندن,سفت کردن,خراب کردن	verb missing
+en	path	fa	noun:سبیل,مسلک	noun:مسیر,راه,کوره‌راه	سبیل/مسلک archaic/wrong
+en	harm	fa	noun:آسیب;verb:گزاییدن	noun:آسیب,صدمه,ضرر;verb:آسیب زدن,صدمه زدن	گزاییدن archaic
+en	style	de	noun:Griffel,Stil	noun:Stil,Art,Mode	Griffel first
+en	community	fa	noun:عموم,جامعه,اجتماع	noun:جامعه,اجتماع,انجمن	عموم first wrong
+en	signal	fa	noun:اشاره;verb:اشاره کردن	noun:علامت,سیگنال,اشاره;verb:علامت دادن,اشاره کردن	اشاره alone misleading
+en	spare	de	adjective:überflüssig,überschüssig,frei,spärlich;verb:sparen	adjective:übrig,frei,überschüssig;verb:verschonen,erübrigen	spärlich/überflüssig and sparen wrong
+en	spare	fa	adjective:اضافه,زاپاس	adjective:اضافه,یدکی,زاپاس;verb:دریغ کردن,امان دادن,وقت گذاشتن	verb missing
+en	speech	de	noun:Sprache,Rede	noun:Rede,Ansprache,Sprache	Rede should be first
+en	speech	fa	noun:صحبت,سخنرانی,کلام	noun:سخنرانی,گفتار,صحبت	سخنرانی should be first
+en	covered	fa	adjective:پنهان,مستور	adjective:پوشیده,پوشانده‌شده,تحت پوشش	پنهان/مستور misleading
+en	shake	fa	verb:تکاندن;noun:تکان	verb:تکان دادن,لرزیدن,تکاندن;noun:تکان,شیک	تکان دادن missing
+en	loose	de	verb:lösen,lockern,loslassen;adjective:locker,lose,entspannt,indiskret	adjective:locker,lose,frei;verb:lösen,loslassen	adjective is main kind
+en	loose	fa	verb:درباختن,واگذاشتن,رهانیدن,شل بستن;adjective:لق,شل,هرز,گشاد	adjective:شل,گشاد,لق,آزاد;verb:رها کردن,شل کردن	adjective main; درباختن/رهانیدن archaic
+en	lake	fa	noun:دریاچه,دریاژه,دریااک	noun:دریاچه	دریاژه/دریااک junk
+en	roof	fa	noun:سقف,بان,بام	noun:سقف,بام,پشت‌بام	بان archaic
+en	paint	fa	verb:رنگ زدن,نگار کردن,نگاشتن	noun:رنگ;verb:رنگ کردن,نقاشی کردن,رنگ زدن	noun missing; نگار کردن archaic
+en	post	de	noun:Pfosten,Post,Beitrag,Posten;verb:anbringen,anprangern,schicken,posten;adverb:geschwind,schnurstracks,postwendend,per Post	noun:Post,Pfosten,Beitrag,Posten;verb:posten,schicken,aufstellen	adverb junk; anprangern wrong
+en	post	fa	noun:پست,ستون,برید;verb:پست کردن	noun:پست,ستون,تیر;verb:پست کردن,ارسال کردن	برید archaic
+en	damage	fa	noun:خسارت,آسیب,ضرر;verb:گزاییدن	noun:خسارت,آسیب,ضرر;verb:آسیب زدن,خسارت زدن	گزاییدن archaic
+en	manage	fa	verb:اداره کردن,مدیریت کردن,دبریدن,کیاستن	verb:مدیریت کردن,اداره کردن,از پس برآمدن,موفق شدن	دبریدن/کیاستن junk; 'manage to' missing
+en	safety	fa	noun:امان,ایمنی	noun:ایمنی,امنیت,سلامت	امان first archaic
+en	block	fa	noun:بلوک	noun:بلوک,مانع;verb:مسدود کردن,بستن,جلوگیری کردن	verb missing
+en	fancy	de	noun:Fantasie,Vorstellungskraft,Einbildungskraft,Vorstellung;adjective:schick,ausgefallen,schrill,edel;verb:sich vorstellen	adjective:schick,ausgefallen,edel;noun:Vorliebe,Fantasie;verb:mögen,sich vorstellen	adjective is main
+en	fancy	fa	noun:خیالبافی,خیال	adjective:شیک,مجلل,فانتزی;noun:خیال,هوس;verb:خوش آمدن از,دوست داشتن	adjective missing
+en	chest	de	noun:Koffer,Truhe,Kasse,Kommode	noun:Brust,Brustkorb,Truhe,Kiste	Brust missing; Koffer first
+en	chest	fa	noun:بر,سینه,صندوق	noun:سینه,قفسه سینه,صندوق	بر first wrong
+en	trade	fa	noun:تجارت,کسب,بازرگانی	noun:تجارت,بازرگانی,حرفه;verb:معامله کردن,عوض کردن,مبادله کردن	verb missing
+en	journey	fa	noun:روی,مسافرت	noun:سفر,مسافرت	روی junk; سفر missing
+en	funeral	fa	noun:جنازه	noun:مراسم تدفین,تشییع جنازه,مراسم خاکسپاری	جنازه means corpse
+en	football	fa	noun:توپ فوتبال,فوتبال پایگوی	noun:فوتبال,توپ فوتبال	ball first; پایگوی purist
+en	reality	fa	noun:واقعیت,حق	noun:واقعیت,حقیقت	حق wrong
+en	gate	fa	noun:دروازه,درب,قاپو	noun:دروازه,در,گیت	قاپو archaic Turkic
+en	spread	fa	verb:افشاندن;noun:رواج	verb:پخش کردن,گسترش دادن,پهن کردن,مالیدن;noun:گسترش,شیوع	افشاندن literary
+en	coat	fa	noun:کت,کاپشن,جامه	noun:پالتو,کت,روکش,لایه	پالتو missing; جامه archaic
+en	spring	de	noun:Quelle,Sprungfeder,Frühling	noun:Frühling,Feder,Quelle,Sprung;verb:springen	Quelle first; season main
+en	spring	fa	noun:بهار,چشمه,فنر,خانی	noun:بهار,چشمه,فنر	خانی junk
+en	page	fa	noun:صفحه,رویه	noun:صفحه	رویه wrong
+en	castle	fa	noun:قلعه,تجر	noun:قلعه,کاخ,دژ	تجر junk
+en	hidden	fa	adjective:نهان	adjective:پنهان,مخفی	نهان literary
+en	hill	fa	noun:تپه,تل,لو	noun:تپه,تل	لو junk
+en	barely	fa	adverb:بسختی,بزحمت	adverb:به‌سختی,به‌زحمت,به‌زور	missing ZWNJ
+en	regret	fa	verb:افسوس خوردن,پشیمان شدن,افسوسیدن;noun:افسوس	verb:پشیمان شدن,افسوس خوردن;noun:پشیمانی,تأسف,افسوس	افسوسیدن junk
+en	lesson	fa	noun:آموزه;verb:آموزانیدن	noun:درس,آموزه	درس missing; آموزانیدن junk
+en	subject	de	adjective:ausgesetzt,unterliegend,abhängig,untertan;noun:Subjekt,Satzgegenstand,Thema,Fach;verb:aussetzen,unterziehen,unterwerfen	noun:Thema,Fach,Subjekt,Untertan;adjective:unterworfen,ausgesetzt;verb:unterwerfen,aussetzen	adjective first; noun is main
+en	subject	fa	noun:موضوع,باره,مطلب	noun:موضوع,درس,فاعل,مطلب	باره junk
+en	ill	fa	adjective:مریض,بیمار;noun:دردمند	adjective:مریض,بیمار;noun:بدی,آسیب	noun دردمند wrong
+en	owner	fa	noun:صاحب,خداوند,مالک	noun:صاحب,مالک	خداوند misleading
+en	dating	de	noun:Stelldichein,Partnersuche,Dating,Datierung	noun:Dating,Partnersuche,Datierung	Stelldichein archaic
+en	dating	fa	noun:سنیابی,کیجیدن	noun:دوستی,قرار گذاشتن,تاریخ‌گذاری	سنیابی/کیجیدن junk
+en	assistant	de	adjective:hilfreich,helfend;noun:Mitarbeiter,Assistent,Helfer	noun:Assistent,Assistentin,Helfer,Mitarbeiter	adjective first; noun main
+en	assistant	fa	noun:معاون,دستیار,یاور	noun:دستیار,معاون,کمک	دستیار should be first
+en	rush	de	noun:Vorwärtsstürmen,Eile,Rausch,Binse;verb:hetzen,eilen,flitzen,rauschen	noun:Eile,Ansturm,Hektik;verb:eilen,hetzen,stürzen	Vorwärtsstürmen first
+en	rush	fa	noun:ازدحام	noun:عجله,هجوم,ازدحام;verb:عجله کردن,شتافتن	عجله missing
+en	foreign	fa	adjective:بیگانه,غریب	adjective:خارجی,بیگانه,غریبه	خارجی missing
+en	obvious	fa	adjective:مشخص,واضح,فاش	adjective:واضح,آشکار,بدیهی,معلوم	فاش wrong
+en	professional	de	noun:professionell,Fachkraft,Profi;adjective:professionell,berufsmäßig	adjective:professionell,beruflich;noun:Profi,Fachkraft	adjective main; noun list contains an adjective
+en	professional	fa	noun:خبره;adjective:حرفهای	adjective:حرفه‌ای,تخصصی;noun:متخصص,حرفه‌ای	missing ZWNJ; kind order
+en	genius	fa	noun:نبوغ,ژنی	noun:نابغه,نبوغ	person sense نابغه missing
+en	ruin	fa	noun:خراب,خرابه,ویرانه;verb:خراب کردن,برباد دادن	noun:ویرانه,خرابه,نابودی;verb:خراب کردن,نابود کردن	noun خراب wrong; برباد دادن archaic
+en	tongue	fa	noun:زبان,لسان	noun:زبان	لسان Arabic
+en	cancer	fa	noun:سرطان,خرچنگ,چنگار	noun:سرطان,خرچنگ	چنگار junk
+en	ocean	fa	noun:دریا,اقیانوس,زراه	noun:اقیانوس,دریا	اقیانوس should be first; زراه junk
+en	smith	fa	noun:پتکدار,مدکش	noun:آهنگر	پتکدار/مدکش junk
+en	boring	fa	adjective:کسلکننده,ملالآور,کسالتبار	adjective:خسته‌کننده,کسل‌کننده,ملال‌آور	missing ZWNJ; most common word missing
+en	plant	de	noun:Pflanze,Gewächs,Maulwurf,Kombination;verb:pflanzen,säen,aussäen,platzieren	noun:Pflanze,Anlage,Werk,Gewächs;verb:pflanzen,platzieren	Maulwurf/Kombination junk; factory sense missing
+en	plant	fa	noun:گیاه;verb:کاشتن	noun:گیاه,کارخانه;verb:کاشتن,گذاشتن	factory sense missing
+en	warning	fa	noun:هشدار,اخطار,تنبیه	noun:هشدار,اخطار	تنبیه (punishment) wrong
+en	crash	fa	noun:تصادف;verb:هنگ کردن,غش کردن	noun:تصادف,سقوط,برخورد;verb:تصادف کردن,سقوط کردن,خرد شدن,هنگ کردن	غش کردن wrong; main verbs missing
+en	bedroom	fa	noun:خوابگاه,اتاق خواب,شبستان	noun:اتاق خواب	خوابگاه (dormitory) first
+en	lower	fa	adjective:پائین;verb:کشیدن	adjective:پایین‌تر,پایینی;verb:پایین آوردن,کاهش دادن	پائین old spelling; کشیدن wrong
+en	silver	fa	noun:نقره,سیم,نقره‌ای;adjective:سیمین,نقره‌ای,نقره ای	noun:نقره;adjective:نقره‌ای	سیم/سیمین literary; duplicates
+en	toilet	de	noun:Scheißladen,Ankleidezimmer,Toilette	noun:Toilette,Klo,WC	Scheißladen first!
+en	toilet	fa	noun:توالت,محل کثیف,آرایش,اتاق آرایش	noun:توالت,دستشویی	محل کثیف/آرایش misleading
+en	shape	de	noun:Zustand,Form;verb:formen	noun:Form,Gestalt,Zustand;verb:formen,gestalten	Zustand first
+en	priest	fa	noun:کندا	noun:کشیش,روحانی	کندا junk
+en	royal	fa	adjective:شاهانه,سلطنتی,شایگان	adjective:سلطنتی,شاهانه	شایگان archaic
+en	invite	fa	verb:دعوت کردن,فراخواندن,خواهش کردن	verb:دعوت کردن	خواهش کردن wrong
+en	avoid	de	verb:meiden,fernbleiben,entkräften,ausweichen	verb:vermeiden,meiden,ausweichen	vermeiden missing; entkräften wrong
+en	avoid	fa	verb:پرهیزیدن	verb:اجتناب کردن,دوری کردن,پرهیز کردن	پرهیزیدن archaic
+en	telephone	fa	noun:تلفن;verb:تلفن کردن,تلفن زدن,دورواژیدن	noun:تلفن;verb:تلفن کردن,زنگ زدن	دورواژیدن purist junk
+en	filled	fa	adjective:مملو,انبارده	adjective:پر,پرشده,مملو	انبارده junk
+en	giant	fa	noun:غول	noun:غول;adjective:غول‌پیکر,عظیم	adjective missing
+en	period	de	noun:Punkt,Stunde,System,Zeitraum;interjection:Punkt. Aus. Ende,basta,und damit basta	noun:Zeitraum,Periode,Zeit,Unterrichtsstunde;interjection:Punkt	Punkt first misleading
+en	period	fa	noun:زمان,مدت,دوره;interjection:والسلام	noun:دوره,مدت,زمان;interjection:والسلام	دوره should be first
+en	repeat	fa	verb:تکرار کردن,بازگفتن,بازکردن	verb:تکرار کردن	بازکردن wrong
+en	statement	fa	noun:گفته,بیان,اظهار	noun:بیانیه,اظهارات,گفته	بیانیه missing
+en	suck	de	noun:Saugen,Memme,kleiner Schluck,Blasen;verb:saugen,nippeln,säugen,einsaugen	verb:saugen,lutschen,scheiße sein;noun:Saugen	verb is main; noun Memme odd
+en	suck	fa	noun:مک,میک;verb:مکیدن	verb:مکیدن,افتضاح بودن;noun:مک	verb main; میک junk; 'it sucks' sense missing
+en	delicious	fa	adjective:لذیذ,گوارا,خوشگوار	adjective:خوشمزه,لذیذ	خوشمزه missing
+en	particular	fa	adjective:مختص,خاص	adjective:خاص,مشخص,ویژه	مختص first
+en	proper	de	adjective:richtig,angemessen,passend,Eigenname	adjective:richtig,angemessen,ordentlich	Eigenname junk
+en	proper	fa	adjective:خود	adjective:مناسب,درست,شایسته	خود wrong
+en	bath	fa	noun:حمام,آبزن,گرمابه	noun:حمام,وان	آبزن/گرمابه archaic
+en	site	fa	noun:محل,جایگاه,گاه,جا	noun:محل,مکان,سایت	گاه junk
+en	map	de	noun:Plan,Karte,Landkarte,Abbildung;verb:abbilden	noun:Karte,Landkarte,Stadtplan;verb:kartieren	Plan first; Abbildung math sense
+en	map	fa	noun:نقشه,خریطه,نگاشت	noun:نقشه	خریطه archaic; نگاشت technical
+en	horn	fa	noun:شاخ,بوق,هورن,برغو	noun:شاخ,بوق	برغو archaic
+en	ashamed	fa	adjective:شرمنده,سرافکنده,خجالتزده	adjective:شرمنده,خجالت‌زده,سرافکنده	missing ZWNJ
+en	rise	fa	verb:برخاستن,برخیزیدن,افزودن;noun:افزایش,خیزش	verb:بالا رفتن,افزایش یافتن,طلوع کردن,بلند شدن;noun:افزایش,ظهور,خیزش	برخیزیدن junk; افزودن wrong
+en	fixed	de	adjective:kastriert,sterilisiert,verschnitten,fixiert	adjective:fest,festgelegt,repariert,kastriert	kastriert first wrong
+en	request	fa	verb:درخواست کردن,درخواستن,طلب کردن;noun:خواهش,درخواست,خواسته	verb:درخواست کردن,خواستن;noun:درخواست,خواهش,خواسته	درخواستن junk
+en	data	fa	noun:اطلاعات,معلومات,دادهها	noun:داده‌ها,اطلاعات	missing ZWNJ
+en	location	de	noun:Ortung,Ortsbestimmung,Ortsermittlung,Lage	noun:Ort,Standort,Lage	Ortung first
+en	useless	fa	adjective:بی فایده	adjective:بی‌فایده,بی‌مصرف,بیهوده	missing ZWNJ
+en	grant	fa	verb:بخشیدن,مرحمت کردن,التفات فرمودن	verb:اعطا کردن,دادن,برآورده کردن	مرحمت کردن/التفات فرمودن archaic-polite
+en	saving	fa	noun:نجات	noun:پس‌انداز,صرفه‌جویی,نجات	savings sense missing (de has it)
+en	deliver	de	verb:befreien,erlösen,gebären,liefern	verb:liefern,ausliefern,zustellen,halten	befreien first
+en	deliver	fa	verb:رساندن	verb:تحویل دادن,رساندن,زایمان کردن	تحویل دادن missing
+en	temple	fa	noun:گیجگاه	noun:معبد,شقیقه	only گیجگاه; معبد missing
+en	regular	fa	adjective:باقاعده;noun:نماز	adjective:معمولی,منظم,عادی,باقاعده;noun:مشتری همیشگی	noun نماز wrong
+en	jacket	fa	noun:ژاکت,کاپشن	noun:کت,کاپشن,ژاکت	ژاکت = sweater in Persian
+en	switch	fa	noun:کلید,سویچ	noun:کلید,سوئیچ;verb:عوض کردن,تغییر دادن,جابه‌جا کردن	verb missing
+en	odd	fa	adjective:تاق	adjective:عجیب,غریب,فرد	تاق archaic
+en	tall	fa	adjective:بلند,الدنگ	adjective:بلند,قدبلند	الدنگ slang/insult
+en	confused	fa	adjective:مشنگ	adjective:گیج,سردرگم,مغشوش	مشنگ wrong
+en	affair	de	noun:Angelegenheit,Scharmützel,Ding,Beziehung	noun:Angelegenheit,Affäre,Sache	Scharmützel wrong
+en	affair	fa	noun:قضیه,ماجرا,امر	noun:ماجرا,قضیه,رابطه عاشقانه,امر	love-affair sense missing
+en	television	fa	noun:دورنمار	noun:تلویزیون	دورنمار purist
+en	image	fa	noun:انگاره	noun:تصویر,عکس,وجهه	انگاره purist
+en	golden	fa	adjective:زرین,طلایی	adjective:طلایی,زرین	زرین literary first
+en	plate	fa	noun:پلاک,بشقاب,قاب;verb:اندودن	noun:بشقاب,پلاک,صفحه;verb:آبکاری کردن	پلاک first; اندودن archaic
+en	appear	fa	verb:پدیدار شدن,ظاهر شدن,نمایادن,آشکارادن	verb:ظاهر شدن,به نظر رسیدن,پدیدار شدن	نمایادن/آشکارادن junk; 'seem' sense missing
+en	trap	fa	noun:تله,دام,نژنک;verb:گیر انداختن	noun:تله,دام;verb:به دام انداختن,گیر انداختن	نژنک junk
+en	yellow	de	noun:Gelb;adjective:feige,gelb;verb:gilben,vergilben	adjective:gelb,feige;noun:Gelb;verb:vergilben	feige first
+en	soup	fa	noun:سوپ,یخنی	noun:سوپ,آش	یخنی (stew) wrong
+en	wound	fa	noun:آسیب,زخم,ریش;verb:مجروح کردن	noun:زخم,جراحت;verb:زخمی کردن,مجروح کردن	آسیب first; ریش archaic
+en	traffic	fa	noun:ترافیک,تکاپو	noun:ترافیک,رفت و آمد,قاچاق	تکاپو wrong
+en	disease	fa	noun:آزار,مریضی,مرض	noun:بیماری,مرض	آزار wrong; بیماری missing
+en	crack	fa	noun:ترک	noun:ترک,شکاف,کراک;verb:ترک برداشتن,شکستن	verb missing
+en	nation	de	noun:Staat,Nation,Volk	noun:Nation,Volk,Staat	Staat first
+en	source	fa	noun:بنخان	noun:منبع,سرچشمه,مأخذ	بنخان junk
+en	healthy	fa	adjective:تندرست,درواخ	adjective:سالم,تندرست	درواخ junk; سالم missing
+en	disgusting	fa	adjective:افتضاح,حال بهم زن	adjective:چندش‌آور,حال‌به‌هم‌زن,نفرت‌انگیز	افتضاح first; ZWNJ
+en	march	fa	noun:راهپیمایی,تظاهر,آذار	noun:راهپیمایی,رژه;verb:رژه رفتن,راهپیمایی کردن	آذار is the month March
+en	jerk	de	noun:Zuckung,Trottel,Ruck,Arsch;verb:zucken,rucken,dörren	noun:Idiot,Trottel,Arsch,Ruck;verb:zucken,rucken	insult is main sense
+en	jerk	fa	noun:تکان	noun:عوضی,احمق,تکان;verb:تکان دادن	insult sense missing
+en	mail	fa	noun:چاپار	noun:پست,نامه,ایمیل;verb:پست کردن,فرستادن	چاپار archaic
+en	dawn	de	verb:tagen,grauen,dämmern;noun:Morgengrauen,Dämmerung,Morgendämmerung	noun:Morgengrauen,Morgendämmerung,Anbruch;verb:dämmern,tagen	noun is main
+en	vacation	de	noun:Urlaub,Ferien,Preisgabe,Annullierung;verb:Urlaub machen,Ferien machen	noun:Urlaub,Ferien;verb:Urlaub machen	Preisgabe/Annullierung wrong
+en	vacation	fa	noun:تعطیل,تعطیلات	noun:تعطیلات,مرخصی	تعطیل (closed) first
+en	violence	fa	noun:زور,خشونت,اشتلم	noun:خشونت	زور first; اشتلم archaic
+en	grandmother	fa	noun:مادربزرگ,نانی,آجه	noun:مادربزرگ	نانی/آجه dialect
+en	modern	fa	adjective:مدرن,امروزی,زمانوی	adjective:مدرن,امروزی,جدید	زمانوی junk
+en	prime	fa	adjective:بهترین;noun:عنفوان	adjective:اصلی,اول,بهترین;noun:اوج,عنفوان	عنفوان alone literary
+en	concern	fa	noun:نگرانی,تعلق,خصوص	noun:نگرانی,دغدغه,موضوع;verb:مربوط بودن,نگران کردن	تعلق/خصوص wrong; verb missing
+en	available	fa	adjective:مهیا,در دسترس	adjective:در دسترس,موجود,آزاد	مهیا first
+en	union	fa	noun:وصل,اتحاد,اتحادیه	noun:اتحادیه,اتحاد,وصلت	وصل first
+en	mirror	fa	noun:آیینه,آبگینه,مرآت	noun:آینه	آبگینه/مرآت archaic
+en	iron	de	noun:Eisen	noun:Eisen,Bügeleisen;verb:bügeln	clothes iron missing
+en	iron	fa	noun:آهن	noun:آهن,اتو;verb:اتو کردن	clothes iron missing
+en	desire	fa	verb:آرزو کردن,خواستن;noun:آرزو,کام,خواهش,یاسه	verb:خواستن,آرزو کردن;noun:میل,آرزو,خواسته,تمایل	کام/یاسه archaic
+en	rob	de	verb:rauben	verb:ausrauben,berauben,rauben	ausrauben missing
+en	rob	fa	verb:ربودن	verb:دزدیدن,سرقت کردن,لخت کردن	ربودن = kidnap
+en	monkey	fa	noun:میمون,شادی,کپی	noun:میمون	شادی/کپی dialect
+en	swim	fa	verb:شنا کردن,شناییدن;noun:شنا	verb:شنا کردن;noun:شنا	شناییدن junk
+en	Christian	fa	noun:مسیحی,نصرانی,عیسوی;adjective:مسیحی,نصرانی,عیسوی	noun:مسیحی;adjective:مسیحی	نصرانی/عیسوی archaic
+en	protection	fa	noun:محافظت,حراست,پاد	noun:محافظت,حفاظت,حمایت	پاد junk
+en	carter	de	noun:Fuhrmann m Wagner	noun:Fuhrmann	junk 'Fuhrmann m Wagner'
+en	carter	fa	noun:چرخچی	noun:گاریچی	چرخچی wrong
+en	extremely	fa	adverb:سخت	adverb:بسیار,فوق‌العاده,به‌شدت	سخت misleading
+en	treasure	fa	noun:گنج,گنجینه,کان	noun:گنج,گنجینه;verb:گرامی داشتن	کان wrong
+en	passing	de	adjective:vorübergehend,verrinnend,hervorragend,flüchtig;adverb:außergewöhnlich,vortrefflich;noun:Ableben,Hinscheiden,Passieren,Freigabe	noun:Tod,Ableben,Vorbeigehen;adjective:vorübergehend,flüchtig	hervorragend/außergewöhnlich wrong
+en	chatter	fa	noun:پچ پچ	noun:وراجی,پرحرفی,پچ‌پچ;verb:وراجی کردن	ZWNJ; verb missing
+en	suffering	de	adjective:leidend;noun:Leiden	noun:Leiden;adjective:leidend	noun is main
+en	suffering	fa	adjective:مبتلا,آزاری;noun:عذاب	noun:رنج,عذاب;adjective:رنجور	noun main; آزاری junk
+en	governor	fa	noun:فرماندار,بان,حکمران	noun:فرماندار,استاندار,حاکم	بان junk
+en	text	fa	noun:کتاب,نوشتار	noun:متن,پیامک;verb:پیامک دادن,پیام دادن	کتاب wrong; متن missing
+en	literally	fa	adverb:لفظا	adverb:واقعاً,به معنای واقعی کلمه,عیناً	لفظا rare
+en	remove	de	verb:beseitigen,verdrängen,umziehen,entfernen	verb:entfernen,beseitigen,abnehmen,ausziehen	umziehen wrong; entfernen should be first
+en	remove	fa	verb:برداشتن	verb:برداشتن,حذف کردن,پاک کردن,درآوردن	too narrow
+en	performance	fa	noun:اجرا	noun:اجرا,عملکرد,کارایی	عملکرد missing
+en	scream	fa	noun:جیغ;verb:فریاد زدن	noun:جیغ;verb:جیغ زدن,فریاد زدن	verb جیغ زدن missing
+en	desert	fa	noun:صحرا,بیابان;adjective:صحرایی	noun:صحرا,بیابان;adjective:بیابانی;verb:ترک کردن,رها کردن,فرار کردن	verb missing
+en	candy	fa	noun:آبنبات	noun:آب‌نبات,شکلات,شیرینی	ZWNJ; too narrow
+en	bone	fa	noun:استخوان,است,استخون	noun:استخوان	است/استخون junk
+en	edge	fa	noun:کنار,ضلع,یال	noun:لبه,کنار,برتری	لبه missing; یال wrong
+en	boom	de	verb:blühen,florieren,boomen,dröhnen;noun:Dröhnen,Boom,Aufschwung,Baum;interjection:Bumm	noun:Knall,Dröhnen,Boom,Aufschwung;verb:dröhnen,boomen;interjection:bumm	Baum wrong; noun first
+en	boom	fa	noun:رونق	noun:غرش,رونق;interjection:بوم	sound sense missing
+en	former	de	noun:alt,früher,ehemalig,ersterer	adjective:ehemalig,früher,vorherig;noun:Ersterer	kind should be adjective; alt wrong
+en	former	fa	noun:سابق,قدیم,اسبق,اولی	adjective:سابق,قبلی,پیشین;noun:اولی	kind should be adjective; قدیم/اسبق odd
+en	holiday	fa	noun:تعطیل	noun:تعطیلات,تعطیلی,عید	تعطیل alone; vacation sense
+en	arrive	fa	verb:رسیدن,آمدن,درآمدن	verb:رسیدن,وارد شدن	درآمدن wrong
+en	decent	fa	adjective:پاکیزه	adjective:آبرومند,مناسب,محترم,نجیب	پاکیزه wrong
+en	fail	fa	verb:خراب شدن,تصورکردن,موفق نشدن	verb:شکست خوردن,موفق نشدن,رد شدن	تصورکردن wrong; خراب شدن first
+en	bride	fa	noun:عروس,دغد	noun:عروس	دغد junk
+en	claim	fa	noun:دعوا,دعوی;verb:ادعا کردن	noun:ادعا,مطالبه;verb:ادعا کردن,مطالبه کردن	دعوا means fight
+en	flower	fa	noun:گل,اسپرغم	noun:گل,شکوفه;verb:گل دادن,شکوفه دادن	اسپرغم archaic
+en	refuse	de	noun:Müll,Abfall;verb:sich weigern	verb:sich weigern,ablehnen,verweigern;noun:Müll,Abfall	verb is main
+en	refuse	fa	verb:رد کردن	verb:رد کردن,امتناع کردن,قبول نکردن	ok but امتناع missing
+en	loving	fa	adjective:عاشق,محب	adjective:مهربان,بامحبت,عاشق	محب archaic
+en	properly	fa	adverb:اوکی	adverb:درست,به‌درستی,به طور صحیح	اوکی wrong
+en	directly	fa	adverb:صاف,رأسا	adverb:مستقیماً,مستقیم,بی‌واسطه	صاف/رأسا first
+en	cast	fa	verb:انداختن	verb:انداختن,پرتاب کردن;noun:بازیگران,گچ	noun missing
+en	junior	fa	adjective:کهتر	adjective:کوچک‌تر,جوان‌تر,رده‌پایین	کهتر archaic
+en	hunting	de	noun:Jagd,Aalen	noun:Jagd,Jagen	Aalen wrong
+en	hunting	fa	noun:شکار,صید,نخچیر	noun:شکار,صید	نخچیر archaic
+en	silent	de	adjective:still,schweigen,schweigsam,stumm	adjective:still,stumm,schweigsam,lautlos	schweigen is a verb
+en	silent	fa	adjective:خاموش,آرام,بیصدا,ناکار;noun:خاموش	adjective:ساکت,بی‌صدا,خاموش,آرام	ناکار junk; noun junk; ZWNJ
+en	punch	fa	noun:سنبه,مشت	noun:مشت,ضربه;verb:مشت زدن	سنبه first; verb missing
+en	intelligence	de	noun:intelligentes Leben,Geheimdienst,Intelligenz,Geheimdienstinformationen	noun:Intelligenz,Geheimdienst,Informationen	'intelligentes Leben' first
+en	intelligence	fa	noun:شعور,خبر,رای	noun:هوش,اطلاعات,سازمان اطلاعات	هوش missing; خبر/رای wrong
+en	witch	fa	noun:ساحره,عجوز	noun:جادوگر,ساحره	عجوز wrong
+en	champagne	de	noun:Sekt,Schaumwein,Champagner	noun:Champagner,Sekt,Schaumwein	Champagner should be first
+en	dust	fa	noun:گرد,غبار,خاک	noun:گرد و خاک,غبار,خاک;verb:گردگیری کردن	گرد alone ambiguous; verb missing
+en	stranger	fa	noun:غریبه,اجنبی,خارجی	noun:غریبه,ناآشنا	اجنبی/خارجی = foreigner
+en	therefore	fa	adverb:بدلیل آن	adverb:بنابراین,از این رو,پس	بدلیل آن wrong
+en	toast	fa	noun:نان تست;verb:برشتن	noun:نان تست,به سلامتی;verb:برشته کردن,به سلامتی نوشیدن	drinking toast missing; برشتن literary
+en	wise	fa	adjective:دانا,خردمند,زنیر	adjective:عاقل,دانا,خردمند	زنیر junk
+en	wolf	de	noun:Wolf,Meister Graubein;verb:herunterschlingen	noun:Wolf;verb:verschlingen	Meister Graubein junk
+en	precious	fa	adjective:گرانبها	adjective:ارزشمند,گران‌بها,عزیز	ZWNJ
+en	coast	fa	noun:بار,ساحل	noun:ساحل,کرانه	بار first wrong
+en	material	de	adjective:materiell;noun:Material,Rohstoff,Stoff	noun:Material,Stoff,Rohstoff;adjective:materiell	noun is main
+en	material	fa	adjective:مادی;noun:ماده,افزار	noun:مواد,ماده,پارچه,مطالب;adjective:مادی	noun main; افزار wrong
+en	uniform	de	adjective:gleichmäßig,gleichförmig,einheitlich;noun:Uniform,Dienstkleidung;verb:uniformieren	noun:Uniform,Dienstkleidung;adjective:einheitlich,gleichmäßig;verb:uniformieren	noun is main
+en	uniform	fa	adjective:یکنواخت	noun:لباس فرم,یونیفرم;adjective:یکنواخت,یکسان	noun missing
+en	exchange	fa	noun:بورس;verb:عوض کردن	noun:تبادل,مبادله,معاوضه;verb:عوض کردن,مبادله کردن	بورس first wrong
+en	beast	fa	noun:بهیمه	noun:جانور,حیوان,هیولا,وحشی	بهیمه archaic
+en	cow	fa	noun:گاو,گو,ماده‌گاو	noun:گاو,ماده‌گاو	گو dialect
+en	drag	fa	noun:درگ;verb:کشیدن	noun:کشش,دردسر;verb:کشیدن,کشاندن	درگ not Persian
+en	creature	fa	noun:آفریده,مخلوق,آفرینش	noun:موجود,مخلوق,آفریده	موجود missing; آفرینش wrong
+en	separate	fa	verb:جدایدن;adjective:جدا	verb:جدا کردن,جدا شدن;adjective:جدا,جداگانه	جدایدن junk
+en	shift	fa	noun:شیفت;verb:جابهجا کردن,جابهجا شدن,انداختن	noun:شیفت,تغییر,نوبت کاری;verb:جابه‌جا کردن,جابه‌جا شدن,تغییر دادن	ZWNJ; انداختن wrong
+en	goal	fa	noun:گل,آرمان,هدف;verb:گل کردن	noun:هدف,گل,دروازه	گل کردن = to bloom; هدف main
+en	expert	de	adjective:fachmännisch;noun:Experte,Fachmann,Fachfrau	noun:Experte,Fachmann,Fachfrau;adjective:fachmännisch,sachkundig	noun is main
+en	expert	fa	adjective:استاد;noun:خبره,متخصص,کارشناس	noun:متخصص,کارشناس,خبره;adjective:ماهر,متخصص	noun main; استاد odd
+en	direct	fa	adjective:راست,مستقیم;verb:اداره کردن,رایانیدن,هدایت کردن	adjective:مستقیم,رک;verb:هدایت کردن,کارگردانی کردن,راهنمایی کردن	راست first; رایانیدن junk
+en	score	de	noun:Spielstand,Spielergebnis,Punktzahl,Partitur;verb:anritzen,treffen	noun:Spielstand,Punktzahl,Ergebnis,Partitur;verb:erzielen,treffen,punkten	anritzen first
+en	score	fa	noun:نمره	noun:امتیاز,نمره,نتیجه;verb:امتیاز گرفتن,گل زدن	امتیاز missing; verb missing
+en	row	fa	noun:رده,راسته,سطر	noun:ردیف,سطر,دعوا;verb:پارو زدن	ردیف missing; رده/راسته odd
+en	pilot	de	noun:Lotse,Pilot;verb:führen,lotsen	noun:Pilot,Pilotin,Lotse;verb:steuern,lotsen	Lotse first
+en	sale	de	noun:Verkauf,im Sonderangebot haben,Auktion	noun:Verkauf,Ausverkauf,Schlussverkauf	'im Sonderangebot haben' junk
+en	sale	fa	noun:حراج,تخفیف	noun:فروش,حراج	فروش missing
+en	armed	fa	adjective:مسلح,زیناوند,افزارمند	adjective:مسلح	زیناوند/افزارمند purist
+en	grade	fa	noun:نمره	noun:نمره,پایه,کلاس,درجه	school-grade sense missing
+en	juice	fa	noun:شیره,افشره,ماء	noun:آبمیوه,آب,شیره	آبمیوه missing; ماء Arabic
+en	schedule	de	noun:Termin,Programm,Zeitplan,Prozess-Scheduler;verb:planen	noun:Zeitplan,Terminplan,Fahrplan,Programm;verb:planen,ansetzen	Prozess-Scheduler junk
+en	schedule	fa	verb:زمانبندی کردن	noun:برنامه,برنامه زمانی,جدول زمانی;verb:برنامه‌ریزی کردن,زمان‌بندی کردن	noun missing; ZWNJ
+en	cigarette	fa	noun:سیگار,سیگارت	noun:سیگار	سیگارت archaic
+en	fruit	de	noun:Obst,Frucht,Spross,Schwuler;verb:fruchten	noun:Obst,Frucht;verb:Früchte tragen	Schwuler offensive/misleading
+en	range	de	noun:Gebirge,Gebirgskette,Gebirgszug,Herd	noun:Bereich,Reichweite,Spektrum,Gebirgskette	Gebirge first
+en	range	fa	noun:توسعه,دامنه	noun:محدوده,دامنه,برد,رشته‌کوه	توسعه wrong
+en	button	fa	noun:دگمه,پیکسل,تکمه	noun:دکمه,کلید	دگمه old spelling; پیکسل wrong
+en	pie	de	noun:Torte,Pastete,but see Kuchen;verb:torten	noun:Kuchen,Pastete,Torte	'but see Kuchen' junk
+en	youth	fa	noun:جوان,نوجوان,برنا	noun:جوانی,جوانان,نوجوان	جوانی (the period) missing
+en	pot	de	noun:Einsatz,Topf,Gras,Marihuana;verb:etwas in einen Topf werfen,lochen	noun:Topf,Kanne,Gras,Einsatz	Einsatz first
+en	pot	fa	noun:دیگ,قابلمه	noun:قابلمه,دیگ,گلدان,ماری‌جوانا	flowerpot/weed senses missing
+en	garage	fa	noun:گاراژ,پمپ بنزین	noun:گاراژ,پارکینگ,تعمیرگاه	پمپ بنزین wrong
+en	sin	fa	noun:گناه,خطا;verb:گناه ورزیدن	noun:گناه,خطا;verb:گناه کردن	گناه ورزیدن literary
+en	progress	fa	noun:روی,پیشرفت,ترقی	noun:پیشرفت,ترقی	روی junk first
+en	stairs	fa	noun:پلکان	noun:پله‌ها,پلکان	پله‌ها missing
+en	campaign	de	noun:Einsatz,Kampagne,Feldzug	noun:Kampagne,Feldzug,Wahlkampf	Einsatz first
+en	campaign	fa	noun:کمپین,نهضت	noun:کمپین,مبارزه انتخاباتی,لشکرکشی	نهضت wrong
+en	vision	de	noun:Sicht,Augenlicht,Sehkraft,Trugbild	noun:Vision,Sehkraft,Sicht	Vision missing
+en	vision	fa	noun:بینایی,بینش,چشمانداز	noun:بینایی,چشم‌انداز,رؤیا	ZWNJ
+en	trace	de	noun:verfolgen,aufspüren,aufzeichnen,Spur;verb:abpausen	noun:Spur,Hauch;verb:verfolgen,aufspüren,nachzeichnen	verbs under noun
+en	trace	fa	noun:اثر,رد	noun:ردپا,اثر,رد;verb:ردیابی کردن,پیدا کردن	verb missing
+en	rude	fa	adjective:گستاخ,پررو,بیادب	adjective:بی‌ادب,گستاخ,پررو	بی‌ادب first; ZWNJ
+en	freeze	fa	verb:فسردن	verb:یخ زدن,منجمد کردن,خشکش زدن;noun:یخبندان,توقف	فسردن archaic
+en	emperor	fa	noun:امپراطور,امپراتور	noun:امپراتور	duplicate spelling
+en	actor	de	noun:Handelnder,Schauspieler	noun:Schauspieler,Schauspielerin,Akteur	Handelnder first
+en	actor	fa	noun:بازیگر,آکتور	noun:بازیگر,هنرپیشه	آکتور archaic
+en	newspaper	de	noun:Zeitungspapier,Zeitung	noun:Zeitung,Zeitungspapier	Zeitungspapier first
+en	newspaper	fa	noun:کاغذ روزنامه	noun:روزنامه,کاغذ روزنامه	روزنامه missing
+en	sentence	de	noun:Urteil,Verurteilung,Strafe,Satz;verb:verurteilen	noun:Satz,Urteil,Strafe;verb:verurteilen	grammar sense first for learners
+en	sentence	fa	noun:جمله,قضا,حکم;verb:محکوم کردن	noun:جمله,حکم,مجازات;verb:محکوم کردن	قضا archaic
+en	leading	fa	noun:هدایت	adjective:پیشرو,برجسته,اصلی;noun:هدایت	adjective main missing
+en	engaged	fa	adjective:سرگرم	adjective:نامزد,مشغول,درگیر	نامزد missing
+en	charming	fa	adjective:دلفریب,دلربا,دلکش	adjective:جذاب,دلربا,دوست‌داشتنی	دلفریب/دلکش literary
+en	anger	fa	noun:خشم,غضب;verb:آزغیدن,ارغدن,خشمیدن	noun:خشم,عصبانیت;verb:عصبانی کردن,خشمگین کردن	verbs junk
+en	learning	de	noun:Kenntnis,Gelehrsamkeit,Lernen	noun:Lernen,Gelehrsamkeit,Wissen	Kenntnis first
+en	spy	fa	noun:جاسوس,خبردار	noun:جاسوس;verb:جاسوسی کردن	خبردار wrong
+en	elevator	de	noun:Höhenruder	noun:Aufzug,Fahrstuhl,Lift	only Höhenruder (aircraft part)
+en	shoulder	fa	noun:دوش,کول,شانه	noun:شانه,دوش,کتف	شانه should be first
+en	wave	de	verb:winken,wellen,ondulieren,wedeln;noun:Welle,Woge,Wink	noun:Welle,Woge;verb:winken,wedeln	noun main; ondulieren rare
+en	wave	fa	noun:موج,لهر	noun:موج;verb:دست تکان دادن,تکان دادن	لهر junk; verb missing
+en	fishing	fa	noun:صید	noun:ماهیگیری,صید	ماهیگیری missing
+en	attitude	fa	noun:عقیده,دیدگاه,نگرش	noun:نگرش,رفتار,طرز برخورد	عقیده first
+en	screen	de	noun:Schirm,Paravent,Sichtschutz,Insektengitter	noun:Bildschirm,Leinwand,Schirm,Sichtschutz	Bildschirm missing
+en	understanding	fa	noun:عقل,خرد,فهم;adjective:معقول	noun:درک,فهم,تفاهم;adjective:فهمیده,با درک	عقل first; معقول wrong
+en	chain	fa	noun:بند,زنجیر,سلسله	noun:زنجیر,زنجیره,سلسله	بند first
+en	collect	fa	verb:جمع کردن,فراهمیدن,جمعیدن	verb:جمع کردن,جمع‌آوری کردن,برداشتن	فراهمیدن/جمعیدن junk
+en	passion	fa	noun:عشق,هوس,هوی	noun:شور,اشتیاق,عشق,هوس	هوی archaic
+en	hug	fa	verb:بغل کردن,در آغوش گرفتن	noun:آغوش,بغل;verb:بغل کردن,در آغوش گرفتن	noun missing
+en	movement	fa	noun:سیر,جنبش,نهضت	noun:حرکت,جنبش,نهضت	حرکت missing; سیر first
+en	thunder	de	noun:Donner,Dunner,Donnern;verb:donnern	noun:Donner;verb:donnern	Dunner dialect
+en	object	fa	noun:شیء,مورد,مفعول	noun:شیء,چیز,هدف,مفعول;verb:اعتراض کردن,مخالفت کردن	verb missing; مورد odd
+en	despite	fa	preposition:علیرغم,بهرغم,باوجود	preposition:با وجود,علی‌رغم,به‌رغم	ZWNJ
+en	provide	de	verb:vorsehen,voraussetzen,sorgen,versehen	verb:bereitstellen,liefern,sorgen für,versorgen	vorsehen/voraussetzen first
+en	provide	fa	verb:تأمین کردن	verb:فراهم کردن,تأمین کردن,ارائه دادن	too narrow
+en	seek	fa	verb:جستن,جستجو کردن	verb:جستجو کردن,دنبال چیزی گشتن,طلب کردن	جستن literary
+en	trash	fa	noun:زباله,خاکروبه,آشغال	noun:آشغال,زباله;verb:خراب کردن,دور انداختن	خاکروبه archaic; verb missing
+en	valley	fa	noun:کند,دره	noun:دره	کند junk
+en	prize	de	noun:Beute,Preis	noun:Preis,Gewinn,Beute	Beute first
+en	circle	fa	noun:جرگه	noun:دایره,حلقه;verb:دور زدن,چرخیدن	جرگه wrong
+en	stock	de	noun:Lager,Vorrat,Vorratslager,Vorratsstapel;adjective:verfügbar,vorrätig	noun:Vorrat,Lagerbestand,Aktie,Brühe;adjective:vorrätig	Aktie missing
+en	stock	fa	noun:قنداق,شببوی	noun:سهام,موجودی,انبار,ذخیره	قنداق/شب‌بو wrong first
+en	tail	fa	noun:دم,دنب	noun:دم;verb:تعقیب کردن	دنب junk
+en	rape	fa	noun:تجاوز,کلزا;verb:تجاوز کردن	noun:تجاوز,تجاوز جنسی;verb:تجاوز کردن	کلزا (plant) confusing
+en	authority	fa	noun:قدرت,نفوذ,مقام	noun:اختیار,مقامات,قدرت,مرجع	authorities sense missing
+en	current	de	noun:Strömung,Strom;adjective:aktuell,gegenwärtig	adjective:aktuell,gegenwärtig;noun:Strömung,Strom	adjective is main
+en	current	fa	noun:مسیر;adjective:حالی,فعلی,رایج	adjective:فعلی,کنونی,جاری;noun:جریان	noun مسیر and adj حالی wrong
+en	failure	de	noun:Versager,Niete,Versagerin,Pleite	noun:Misserfolg,Versagen,Scheitern,Versager	Versager (person) first
+en	failure	fa	noun:ناکامی	noun:شکست,ناکامی,خرابی	شکست missing
+en	glory	fa	noun:رای,جلوه,شوکت	noun:افتخار,شکوه,جلال	رای wrong
+en	agency	de	noun:Wille,Agency,Agentur,Behörde	noun:Agentur,Behörde,Amt	Wille first
+en	apple	de	noun:Apfel,Àpfel	noun:Apfel	Àpfel junk
+en	rope	fa	noun:طناب,ریسمان,ارغمچین	noun:طناب,ریسمان	ارغمچین archaic
+en	reputation	fa	noun:عرض,شهرت,حیثیت	noun:شهرت,آبرو,حیثیت,اعتبار	عرض first
+en	beloved	fa	adjective:محبوب,عزیز,معشوقه;noun:محبوب	adjective:محبوب,عزیز,دوست‌داشتنی;noun:معشوق,محبوب	معشوقه is a noun
+en	setting	de	noun:Richtung,Stellung,Einstellung;verb:Kontext,Einstellung,Vertonung;adjective:untergehend	noun:Umgebung,Schauplatz,Einstellung,Rahmen	Richtung wrong; verb with nouns
+en	setting	fa	noun:تنظیم	noun:تنظیم,محیط,صحنه,زمینه	too narrow
+en	theater	fa	noun:تماشاخانه	noun:تئاتر,سالن نمایش,سینما	تماشاخانه literary
+en	commit	de	verb:anvertrauen,einsperren,begehen,verpflichten	verb:begehen,verüben,sich verpflichten,einweisen	anvertrauen first
+en	entirely	fa	adverb:کاملا,کمپلت	adverb:کاملاً,به‌کلی	کمپلت colloquial
+en	extraordinary	fa	adjective:فوق العاده	adjective:فوق‌العاده,خارق‌العاده	missing ZWNJ
+en	opposite	de	adjective:andere,gegenüberliegend,entgegengesetzt;noun:Gegenteil,Gegensatz;adverb:gegenüber	adjective:gegenüberliegend,entgegengesetzt;noun:Gegenteil,Gegensatz;adverb:gegenüber	andere wrong first
+en	opposite	fa	adjective:ضد;preposition:درمقابل	adjective:مقابل,مخالف,روبه‌رو;noun:عکس,ضد;preposition:روبه‌روی,مقابل	ضد only; ZWNJ
+en	mummy	de	noun:Mumie,Mama,Mami,Mutti	noun:Mama,Mami,Mumie	British 'mummy' = mother mainly
+en	mummy	fa	noun:مومیا,مامان	noun:مامان,مومیایی	مومیا wrong
+en	bay	fa	noun:خلیج;adjective:کرند	noun:خلیج;adjective:کهر	کرند archaic
+en	slip	fa	verb:سر خوردن,سریدن,لغزیدن	verb:لیز خوردن,سر خوردن,لغزیدن;noun:لغزش,اشتباه,زیرپوش	سریدن archaic; noun missing
+en	disappointed	fa	adjective:محروم	adjective:ناامید,دلسرد,مأیوس	محروم wrong
+en	alert	fa	adjective:بیدار;noun:هوشیار,انتباه	adjective:هوشیار,گوش به زنگ;noun:هشدار,آماده‌باش;verb:آگاه کردن,هشدار دادن	noun هوشیار wrong; انتباه rare
+en	detail	fa	noun:جزئیات,جیک	noun:جزئیات,جزء	جیک junk
+en	accepted	fa	adjective:مستجاب,مقبول	adjective:پذیرفته‌شده,قبول‌شده,مقبول	مستجاب wrong
+en	background	fa	noun:پسزمینه	noun:پس‌زمینه,سابقه	missing ZWNJ
+en	panic	fa	noun:ترس,سهم,بیم	noun:وحشت,هراس;verb:وحشت کردن,هول کردن	سهم/بیم wrong; verb missing
+en	saint	fa	noun:مقدس,سن,قدیس	noun:قدیس,مقدس	سن junk
+en	intend	fa	verb:آهنگ داشتن,بر آن بودن,قصد داشتن	verb:قصد داشتن,در نظر داشتن,خواستن	آهنگ داشتن archaic
+en	custody	fa	noun:حفاظت,رعایت	noun:حضانت,بازداشت,نگهداری	main senses missing
+en	ignore	fa	verb:نادیده گرفتن,چشمپوشی کردن	verb:نادیده گرفتن,چشم‌پوشی کردن	missing ZWNJ
+en	attempt	fa	verb:کوشش کردن;noun:سعی,کوشش	verb:سعی کردن,تلاش کردن;noun:تلاش,سعی,اقدام	کوشش کردن literary
+en	gather	de	verb:zusammenfinden,sammeln	verb:sammeln,versammeln,sich versammeln	zusammenfinden first
+en	gather	fa	verb:جمع کردن	verb:جمع کردن,جمع شدن,گردآوری کردن	intransitive sense missing
+en	policy	fa	noun:تدبیر,سیاست	noun:سیاست,خط‌مشی,بیمه‌نامه	تدبیر first
+en	violent	fa	adjective:شدید,زوش	adjective:خشن,شدید,خشونت‌آمیز	زوش junk; خشن missing
+en	childhood	fa	noun:بچگی,کودکی,صبا	noun:کودکی,بچگی	صبا archaic
+en	chick	de	noun:Hühnchen,Küken,Biberl,Schnecke	noun:Küken,Tussi,Mieze	Hühnchen first; Biberl dialect
+en	revolution	fa	noun:گردش,انقلاب,چرخش	noun:انقلاب,گردش,چرخش	گردش first
+en	virgin	fa	noun:دوشیزه,باکره,بکر;adjective:دست نخورده	noun:باکره,دختر باکره;adjective:باکره,دست‌نخورده,بکر	دوشیزه literary; ZWNJ
+en	delivery	fa	noun:تولد,زایمان	noun:تحویل,ارسال,زایمان	تحویل missing; تولد wrong
+en	advance	de	verb:erheben,erhöhen,befördern,vorantreiben;noun:Fortschritt,Vorschuss	verb:vorrücken,voranbringen,fortschreiten;noun:Fortschritt,Vorschuss	erheben/erhöhen first
+en	advance	fa	verb:پیش رفتن,پیشرفت کردن	verb:پیش رفتن,پیشروی کردن,پیشرفت کردن;noun:پیشرفت,پیش‌پرداخت	noun missing
+en	hunter	de	noun:Jagdhund,Jäger	noun:Jäger,Jägerin	Jagdhund first
+en	swing	fa	noun:تاب,گاز	verb:تاب خوردن,چرخاندن,نوسان کردن;noun:تاب,نوسان	گاز wrong; verb missing
+en	capital	de	noun:Kapital,Kapitell,Säulenkopf;adjective:großartig	noun:Hauptstadt,Kapital,Großbuchstabe;adjective:großartig	Hauptstadt missing
+en	capital	fa	noun:سر ستون	noun:پایتخت,سرمایه,حرف بزرگ	only سر ستون
+en	whistle	fa	noun:سوت;verb:سوت زدن,شپلیدن	noun:سوت;verb:سوت زدن	شپلیدن junk
+en	unique	fa	adjective:یکتا,تک,بیمانند,منحصربفرد	adjective:منحصربه‌فرد,بی‌نظیر,یکتا	ZWNJ
+en	billion	de	number:Milliarde,Billion	number:Milliarde	Billion = 10^12 in German
+en	billion	fa	number:میلیارد,بیلیون,تریلیون	number:میلیارد	بیلیون/تریلیون wrong
+en	production	fa	noun:تولید,فرآورده,صنع	noun:تولید,ساخت	صنع archaic
+en	cruel	fa	adjective:ظالم,ظالمانه,بی رحم	adjective:بی‌رحم,ظالم,سنگدل	ZWNJ
+en	bury	fa	verb:دفن کردن,نگندن	verb:دفن کردن,خاک کردن	نگندن junk
+en	pathetic	de	adjective:rührend,mitleiderregend,bemitleidenswert,erbärmlich	adjective:erbärmlich,armselig,jämmerlich	rührend first misleading
+en	pathetic	fa	adjective:رقتانگیز	adjective:رقت‌انگیز,اسف‌بار,بدبخت	ZWNJ
+en	species	fa	noun:گون	noun:گونه,نوع	گون archaic
+en	loan	fa	noun:قرض,دین,وام	noun:وام,قرض;verb:قرض دادن	وام should be first; verb missing
+en	struggle	fa	noun:چالش,کشمکش,تکاپو;verb:چخیدن	noun:مبارزه,کشمکش,تقلا;verb:تقلا کردن,مبارزه کردن,دست و پنجه نرم کردن	چخیدن junk
+en	dish	fa	noun:ظرف,بشقاب,قاب	noun:ظرف,بشقاب,غذا	قاب odd; food sense missing
+en	channel	de	noun:Straße,Kanal,Meeresstraße,Kannelierung;verb:leiten,lenken,kanalisieren,nachmachen	noun:Kanal,Sender,Meeresstraße;verb:leiten,lenken,kanalisieren	Straße first
+en	basement	de	noun:Grundgebirge,Keller	noun:Keller,Untergeschoss	Grundgebirge first
+en	guide	fa	noun:رهبر,راهنما,پیشوا	noun:راهنما,راهنمای تور;verb:راهنمایی کردن,هدایت کردن	رهبر/پیشوا first; verb missing
+en	transfer	fa	noun:انتقال,حواله	verb:منتقل کردن,انتقال دادن;noun:انتقال,حواله	verb missing (de has verb first)
+en	greater	fa	adjective:اعظم,اکبر,مهین	adjective:بزرگ‌تر,بیشتر	اعظم/اکبر/مهین archaic
+en	cheer	fa	noun:هلهله	noun:تشویق,هلهله;verb:تشویق کردن,شاد کردن	verb missing
+en	shoe	fa	noun:پاچیله	noun:کفش	پاچیله junk
+en	title	de	noun:Überschrift,Eigentumsrecht,Titel	noun:Titel,Überschrift	Titel should be first
+en	flash	fa	verb:تکزنگ زدن;noun:برق,فلاش	noun:فلاش,برق,جرقه;verb:چشمک زدن,برق زدن	تک‌زنگ junk as main verb
+en	bowl	fa	noun:کاسه,پنگان	noun:کاسه,ظرف	پنگان archaic
+en	tone	fa	noun:پرده,لحن,تن	noun:لحن,تن,آهنگ	پرده first
+en	cheating	fa	noun:دغا	noun:تقلب,خیانت,کلاهبرداری	دغا archaic
+en	confess	fa	verb:خستو شدن	verb:اعتراف کردن,اقرار کردن	خستو شدن purist
+en	demand	fa	noun:خواسته,تقاضا;verb:اقتضا کردن,طلبیدن	noun:خواسته,تقاضا;verb:مطالبه کردن,درخواست کردن,خواستار شدن	اقتضا/طلبیدن archaic
+en	unknown	fa	adjective:مجهول	adjective:ناشناخته,ناشناس,نامعلوم	مجهول only
+en	adult	fa	noun:بالغ,بزرگسال,کلانسال;adjective:بالغ	noun:بزرگسال,بالغ;adjective:بالغ,بزرگسال	کلانسال junk
+en	steady	fa	adjective:استوار	adjective:ثابت,پیوسته,استوار	استوار alone
+en	particularly	fa	adverb:خصوص,بخصوص,خصوصا	adverb:به‌خصوص,مخصوصاً,خصوصاً	خصوص wrong
+en	package	fa	noun:بسته,تنگ	noun:بسته,پکیج	تنگ junk
+en	miserable	fa	adjective:شقی,خاک بر سر,کم‌بخت	adjective:بدبخت,غمگین,افتضاح	شقی wrong
+en	lion	fa	noun:شیر,شیردل	noun:شیر	شیردل wrong
+en	shine	fa	verb:درخشیدن;noun:شید	verb:درخشیدن,برق زدن;noun:درخشش,برق	شید archaic
+en	assault	fa	noun:تعرض	noun:حمله,ضرب و جرح,تعرض;verb:حمله کردن	too narrow
+en	argue	fa	verb:دعوا کردن	verb:بحث کردن,دعوا کردن,استدلال کردن	بحث missing
+en	trail	de	verb:folgen,verfolgen,nachstellen,zurücklassen;noun:Spur,Pfad,Nachlauf	noun:Spur,Pfad,Weg;verb:verfolgen,hinterherhinken	noun is main
+en	trail	fa	noun:گذر,مالرو	noun:رد,ردپا,مسیر;verb:دنبال کردن,عقب بودن	گذر/مالرو odd
+en	option	fa	noun:اختیار,انتخاب,گزینه	noun:گزینه,انتخاب,اختیار	اختیار first
+en	mighty	fa	adjective:هزبر	adjective:قدرتمند,نیرومند,عظیم	هزبر junk
+en	collection	fa	noun:مجموعه,کلکسیون,گردایه	noun:مجموعه,کلکسیون	گردایه purist
+en	accent	de	noun:Betonung,diakritisches Zeichen,Akzent	noun:Akzent,Betonung	Akzent should be first
+en	accent	fa	noun:لهجه,لبظ,لوظ	noun:لهجه,تأکید	لبظ/لوظ junk
+en	flag	fa	noun:علم,پرچم,رایت	noun:پرچم;verb:علامت‌گذاری کردن	علم first; رایت archaic
+en	balance	de	noun:Ausgewogenheit,Bilanz,Saldo,Rest;verb:ausgleichen,balancieren,bilanzieren	noun:Gleichgewicht,Balance,Saldo,Bilanz;verb:ausgleichen,balancieren	Gleichgewicht missing
+en	balance	fa	noun:میزان,تعادل,توازن	noun:تعادل,توازن,موجودی;verb:متعادل کردن	میزان first; verb missing
+en	shout	fa	noun:فریاد;verb:فریاد کردن	noun:فریاد,داد;verb:فریاد زدن,داد زدن	فریاد کردن unnatural
+en	impression	fa	noun:مهر,تأثیر	noun:تأثیر,برداشت,اثر	مهر first
+en	reaction	fa	noun:واکنش,رآکسیون	noun:واکنش	رآکسیون archaic
+en	gear	fa	noun:دنده	noun:وسایل,تجهیزات,دنده	equipment sense missing
+en	lane	fa	noun:کوچه	noun:لاین,خط,کوچه,باند	traffic-lane sense missing
+en	league	fa	noun:فرسخ	noun:لیگ,اتحادیه,فرسنگ	فرسخ first wrong
+en	orange	de	noun:Apfelsinenbaum,Orangenbaum,Apfelsine,Orange;adjective:orange	noun:Orange,Apfelsine;adjective:orange	Apfelsinenbaum first
+en	orange	fa	noun:پرتقال,نارنج,نارنجی;adjective:نارنجی	noun:پرتقال;adjective:نارنجی	نارنج (bitter orange) and colour in noun list
+en	fifth	fa	adjective:پنجم;noun:پنجیک	adjective:پنجم;noun:یک‌پنجم	پنجیک junk
+en	term	de	noun:Haftstrafe,Amtszeit,Gefängnisstrafe,Frist	noun:Begriff,Ausdruck,Amtszeit,Frist,Semester	Haftstrafe first; Begriff missing
+en	term	fa	noun:واژه,اصطلاح,جمله	noun:اصطلاح,واژه,دوره,شرط	جمله wrong
+en	rip	fa	verb:فتردن	verb:پاره کردن,جر دادن	فتردن junk
+en	entrance	fa	noun:ورود,درگاه,مدخل	noun:ورودی,ورود,در ورودی	ورودی missing; درگاه archaic
+en	aboard	fa	adverb:روی یا داخل	adverb:سوار,روی عرشه	'روی یا داخل' junk
+en	bust	fa	noun:رکود	noun:مجسمه نیم‌تنه,شکست,بازداشت;verb:خراب کردن,دستگیر کردن	رکود wrong
+en	comfort	fa	noun:راحت,آسایش	noun:راحتی,آسایش,دلداری;verb:دلداری دادن,تسلی دادن	راحت is an adjective; verb missing
+en	stress	de	noun:Spannung,Stress,Betonung;verb:beanspruchen,stressen,betonen	noun:Stress,Belastung,Betonung,Spannung	Spannung first
+en	cave	fa	noun:غار,مغاره,اشکفت	noun:غار	مغاره/اشکفت archaic
+en	arrange	fa	verb:چیدن	verb:ترتیب دادن,مرتب کردن,چیدن,هماهنگ کردن	too narrow
+en	comrade	fa	noun:برادر	noun:رفیق,همرزم,هم‌قطار	برادر wrong
+en	noble	de	noun:Edle,Edler,Edelmann,Nobel;adjective:großzügig,nobel,edel,adlig	adjective:edel,adlig,nobel,großzügig;noun:Adliger,Edelmann	adjective is main
+en	noble	fa	noun:نجیبزاده;adjective:نجیب,شریف,عظیم,اصیل	adjective:نجیب,شریف,اصیل,اشرافی;noun:نجیب‌زاده,اشراف‌زاده	عظیم wrong; ZWNJ
+en	launch	fa	verb:راه انداختن,رونمایی کردن;noun:لنج,بارکاس	verb:راه‌اندازی کردن,پرتاب کردن,به راه انداختن;noun:راه‌اندازی,پرتاب	noun لنج misleading
+en	legend	fa	noun:افسانه,سمر	noun:افسانه,اسطوره	سمر archaic
+en	mix	fa	verb:آمیختن;noun:مخلوط,آمیزه,میکساژ	verb:مخلوط کردن,قاطی کردن,ترکیب کردن;noun:مخلوط,ترکیب	آمیختن literary
+en	fox	de	noun:Fuchspelz,Fuchs;verb:austricksen,reinlegen,verwirren,verschlagen handeln	noun:Fuchs;verb:austricksen,reinlegen	Fuchspelz first
+en	fox	fa	noun:روباه,فریبکار,نیرنگباز,دلکش	noun:روباه,آدم حیله‌گر	دلکش wrong
+en	kissing	fa	noun:بوسی	noun:بوسیدن,بوسه	بوسی junk
+en	tax	fa	noun:باژ	noun:مالیات;verb:مالیات بستن	باژ archaic
+en	selfish	fa	adjective:خودخواه,خودپسند,برتن	adjective:خودخواه,خودپسند	برتن junk
+en	champion	de	noun:Beschützer,Fürsprecher,Vorkämpfer,Sieger;verb:eintreten für	noun:Meister,Champion,Sieger,Verfechter;verb:eintreten für	Beschützer first
+en	champion	fa	noun:قهرمان,مبارز,بهادر	noun:قهرمان,مدافع	بهادر archaic

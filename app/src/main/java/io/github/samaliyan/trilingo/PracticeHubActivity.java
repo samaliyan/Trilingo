@@ -122,6 +122,9 @@ public final class PracticeHubActivity extends Activity {
         hear.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, SentenceDrillActivity.class)
                 .putExtra(SentenceDrillActivity.EXTRA_MODE, SentenceDrillActivity.MODE_LISTEN))));
         add(c, hear);
+        LinearLayout sounds = row(Icons.Kind.EAR, getString(R.string.sounds_title), getString(R.string.hub_sounds_note));
+        sounds.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, SoundPairsActivity.class))));
+        add(c, sounds);
 
         // everyday life: ready sentences for situations, and official letters explained
         c.addView(header(getString(R.string.hub_everyday)), Page.full(ui.dp(14), ui.dp(6)));

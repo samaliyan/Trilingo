@@ -372,9 +372,9 @@ public class LiveAuditTest {
         eq("برف می بارد", l.result(Lang.FA).text, "schneit: a fitting verb form stays");
         l = de("regnen", g("rain", dj("regnen", "verb", "rain")), g("باران", null));
         eq("باران باریدن", l.result(Lang.FA).text, "regnen → باران باریدن, not باران");
-        // the same for any verb the built-in dictionary lacks: the English dictionary's Persian verb (smell → بوییدن)
+        // the same for any verb the built-in dictionary lacks: the English dictionary's Persian verb (smell → بو کردن)
         l = de("riechen", g("smell", dj("riechen", "verb", "smell|stink")), g("بو", null));
-        eq("بوییدن", l.result(Lang.FA).text, "riechen → بوییدن, not بو (the noun)");
+        eq("بو کردن", l.result(Lang.FA).text, "riechen → بو کردن, not بو (the noun)");
         eq("verb", kinds(l.result(Lang.FA)).get(0), "riechen: listed as a verb");
         // the service's own Persian verb first when it lists one
         l = de("riechen", g("smell", dj("riechen", "verb", "smell")), g("بو", dj("riechen", "verb", "بو کردن|بوییدن", "noun", "بو")));
@@ -831,11 +831,11 @@ public class LiveAuditTest {
         l = en("interested", ge("علاقه مند است", dj("interested", "adjective", "علاقمند|ذینفع")),
                 ge("interessiert", dj("interested", "adjective", "interessiert|beteiligt")));
         eq("علاقه مند", l.result(Lang.FA).text, "interested → علاقه مند, not علاقه مند است");
-        // the answer alone in its group, the dictionary's word in the next (excited → ناراحت · هیجان زده)
+        // the answer alone in its group, the dictionary's word in the next (excited → ناراحت · هیجان‌زده)
         l = en("excited", ge("ناراحت", dj("excited", "adjective", "ناراحت", "adjective", "هیجان زده|برانگیخته|پر هیجان")),
                 ge("aufgeregt", dj("excited", "adjective", "erregt|aufgeregt")));
-        eq("هیجان زده", l.result(Lang.FA).text, "excited → هیجان زده, not ناراحت");
-        // a synonym in the same group stays (disappointed → ناامید, the dictionary's محروم)
+        eq("هیجان‌زده", l.result(Lang.FA).text, "excited → هیجان‌زده, not ناراحت");
+        // a synonym in the same group stays (disappointed → ناامید)
         l = en("disappointed", ge("ناامید", dj("disappointed", "adjective", "ناامید|مایوس|ناکام")),
                 ge("enttäuscht", dj("disappointed", "adjective", "enttäuscht")));
         eq("ناامید", l.result(Lang.FA).text, "disappointed → ناامید unchanged");

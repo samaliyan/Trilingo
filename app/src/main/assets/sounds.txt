@@ -1,0 +1,196 @@
+// Sound pairs: minimal pairs for the listening drill. The app says one word of a pair; the learner picks the word heard.
+// ## lang | id | English name | Persian name | how to make the difference (Persian)
+// word1<TAB>word2<TAB>Persian meaning of word1<TAB>Persian meaning of word2
+
+## de | u-ue | u and ü | u و ü | در ü زبان مثل «ای» جلو و بالا می‌ماند، ولی لب‌ها مثل «او» گرد و جلو می‌آیند. در u زبان عقب می‌رود و لب‌ها گرد است.
+Mutter	Mütter	مادر	مادرها
+Bruder	Brüder	برادر	برادرها
+gute	Güte	خوب	مهربانی
+wurde	würde	شد	می‌شد
+musste	müsste	مجبور بود	مجبور می‌شد
+durfte	dürfte	اجازه داشت	اجازه می‌داشت
+wusste	wüsste	می‌دانست	اگر می‌دانست
+fuhren	führen	(با ماشین) رفتند	هدایت کردن
+drucken	drücken	چاپ کردن	فشار دادن
+Nutzen	nützen	سود	به‌درد خوردن
+kluger	klüger	باهوش	باهوش‌تر
+junger	jünger	جوان	جوان‌تر
+
+## de | o-oe | o and ö | o و ö | o مثل «اُ» در «گُل» است و زبان عقب می‌ماند؛ گاهی کشیده (Ofen) و گاهی کوتاه و کمی بازتر (konnte). برای ö زبان را جای «اِ» نگه دارید و لب‌ها را مثل «اُ» گرد کنید.
+schon	schön	قبلاً	زیبا
+Ofen	Öfen	اجاق	اجاق‌ها
+Bogen	Bögen	کمان	کمان‌ها
+Vogel	Vögel	پرنده	پرنده‌ها
+Boden	Böden	کف	کف‌ها
+konnte	könnte	توانست	می‌توانست
+große	Größe	بزرگ	اندازه
+hohe	Höhe	بلند	ارتفاع
+hohle	Höhle	توخالی	غار
+fordern	fördern	مطالبه کردن	حمایت کردن
+lose	löse	شل	حل می‌کنم
+
+## de | i-ue | i and ü | i و ü | i همان «ای» فارسی است با لب‌های کشیده. برای ü همان «ای» را بگویید، اما لب‌ها را گرد و جلو بیاورید و زبان را تکان ندهید.
+vier	für	چهار	برای
+Kiste	Küste	جعبه	ساحل
+Tier	Tür	حیوان	در
+Kissen	küssen	بالش	بوسیدن
+liegen	lügen	دراز کشیدن	دروغ گفتن
+spielen	spülen	بازی کردن	آب کشیدن
+Biene	Bühne	زنبور عسل	صحنه
+Gericht	Gerücht	دادگاه؛ غذا	شایعه
+Ziege	Züge	بز	قطارها
+Fliege	Flüge	مگس	پروازها
+Minze	Münze	نعناع	سکه
+dienen	Dünen	خدمت کردن	تپه‌های شنی
+Haustier	Haustür	حیوان خانگی	در ورودی
+
+## de | short-long | short and long vowels | مصوت کوتاه و بلند | مصوت کوتاه را تند و کوتاه بگویید و همخوان بعدش را محکم؛ مصوت بلند را کشیده بگویید. حرف دوتایی مثل tt یا ll بعد از مصوت معمولاً نشانهٔ مصوت کوتاه است. مصوت کوتاه کمی بازتر و شل‌تر هم هست (Bett در برابر Beet).
+Stadt	Staat	شهر	کشور
+Miete	Mitte	اجاره	وسط
+Hüte	Hütte	کلاه‌ها	کلبه
+Ofen	offen	اجاق	باز
+Beet	Bett	باغچه	تخت
+bieten	bitten	پیشنهاد دادن	خواهش کردن
+Höhle	Hölle	غار	جهنم
+Rate	Ratte	قسط	موش صحرایی
+kam	Kamm	آمد	شانه
+Schal	Schall	شال‌گردن	صدا
+fühlen	füllen	حس کردن	پر کردن
+Stahl	Stall	فولاد	طویله
+
+## de | ch-sch | ch and sch | ch و sch | sch همان «ش» فارسی است با لب‌های گرد و جلو. ch بعد از a، o، u و au مثل «خ» است و بعد از i، e، ü، ö و همخوان‌ها نفسی نرم است: زبان را مثل «ی» بالا ببرید، هوا را بی‌صدا بیرون بدهید و لب‌ها را گرد نکنید.
+Kirche	Kirsche	کلیسا	گیلاس
+mich	misch	مرا	مخلوط کن
+Gewicht	gewischt	وزن	پاک‌شده
+Herrchen	herrschen	صاحب سگ	حکومت کردن
+flache	Flasche	صاف	بطری
+tauchen	tauschen	شیرجه زدن	عوض کردن
+rauchen	rauschen	سیگار کشیدن	خش‌خش کردن
+Rauch	Rausch	دود	مستی
+wachen	waschen	بیدار ماندن	شستن
+Rache	rasche	انتقام	سریع
+mache	Masche	درست می‌کنم	ترفند
+
+## de | z-s | z and s | z و s | z آلمانی مثل «تس» است: نوک زبان اول راه هوا را می‌بندد و بعد «س» می‌آید. s پیش از مصوت مثل «ز» فارسی است و زبان راه هوا را نمی‌بندد.
+Zeit	seit	زمان	از (زمانِ)
+Zoll	soll	گمرک	باید
+Zahl	Saal	عدد	سالن
+Zinn	Sinn	قلع	معنا
+Zeh	See	انگشت پا	دریاچه
+zieht	sieht	می‌کشد	می‌بیند
+Zeile	Seile	سطر	طناب‌ها
+Zauber	sauber	جادو	تمیز
+Zucht	Sucht	پرورش	اعتیاد
+zünden	Sünden	آتش زدن	گناهان
+Ziege	Siege	بز	پیروزی‌ها
+Zoo	so	باغ‌وحش	این‌طور
+
+## de | h | h at the start | h در آغاز کلمه | h آلمانی فقط نفسی آرام و بی‌صداست، مثل «ه» در «هوا» و نه «خ». کلمه‌ای که با مصوت شروع می‌شود بی‌نفس و یک‌باره شروع می‌شود.
+Hund	und	سگ	و
+hier	ihr	اینجا	شما
+Haus	aus	خانه	از
+hart	Art	سخت	نوع
+Hecke	Ecke	پرچین	گوشه
+heben	eben	بلند کردن	صاف
+halt	alt	ایست	پیر
+heiß	Eis	داغ	یخ
+hin	in	به آنجا	در
+Hecht	echt	اردک‌ماهی	واقعی
+hoffen	offen	امیدوار بودن	باز
+heilen	eilen	درمان کردن	عجله کردن
+
+## en | th-s | th and s | th و s | برای th نوک زبان را آرام میان دندان‌های بالا و پایین بگذارید و هوا را بی‌صدا بیرون بدهید. در s زبان پشت دندان‌ها می‌ماند و دیده نمی‌شود.
+think	sink	فکر کردن	غرق شدن
+thick	sick	کلفت	بیمار
+thing	sing	چیز	آواز خواندن
+thin	sin	نازک	گناه
+thank	sank	تشکر کردن	غرق شد
+theme	seem	موضوع	به نظر رسیدن
+thumb	sum	انگشت شست	جمع
+math	mass	ریاضی	جرم
+path	pass	مسیر	گذشتن
+mouth	mouse	دهان	موش
+faith	face	ایمان	صورت
+worth	worse	ارزش	بدتر
+
+## en | th-t | th and t | th و t | در th زبان میان دندان‌هاست و هوا پیوسته بیرون می‌رود. در t زبان پشت دندان‌های بالا راه هوا را می‌بندد و یک‌باره باز می‌کند.
+three	tree	سه	درخت
+thin	tin	نازک	قلع
+thank	tank	تشکر کردن	مخزن
+thought	taught	فکر	یاد داد
+through	true	از میان	درست
+thick	tick	کلفت	تیک
+thigh	tie	ران	کراوات
+thread	tread	نخ	پا گذاشتن
+thorn	torn	خار	پاره
+both	boat	هر دو	قایق
+tenth	tent	دهم	چادر
+death	debt	مرگ	بدهی
+
+## en | th-d | voiced th and d or z | th واک‌دار و d یا z | در این کلمه‌ها th با صداست: زبان میان دندان‌هاست و گلو می‌لرزد. در d زبان پشت دندان‌ها راه هوا را می‌بندد و در z پشت دندان‌ها می‌ماند.
+then	den	سپس	لانه
+they	day	آن‌ها	روز
+those	doze	آن‌ها (اشاره)	چرت زدن
+though	dough	هرچند	خمیر
+there	dare	آنجا	جرئت کردن
+breathe	breeze	نفس کشیدن	نسیم
+worthy	wordy	شایسته	پرگو
+clothing	closing	پوشاک	بستن
+loathe	load	بیزار بودن	بار
+soothe	sued	آرام کردن	شکایت کرد
+
+## en | w-v | w and v | w و v | برای w لب‌ها را گرد و غنچه کنید، مثل «او»ی کوتاه، و دندان‌ها به لب نخورند. برای v دندان‌های بالا روی لب پایین می‌نشینند، مثل «و» فارسی.
+wine	vine	شراب	تاک
+west	vest	غرب	جلیقه
+wet	vet	خیس	دامپزشک
+wail	veil	شیون	نقاب
+while	vile	در حالی که	پست
+worse	verse	بدتر	بیت
+wiper	viper	برف‌پاک‌کن	افعی
+went	vent	رفت	دریچه
+wow	vow	وای	پیمان
+wheel	veal	چرخ	گوشت گوساله
+wane	vain	کم شدن	بیهوده
+wiser	visor	داناتر	آفتاب‌گیر
+
+## en | i-ee | short i and long ee | i کوتاه و ee بلند | i کوتاه (ship) کوتاه و شل است، صدایی میان «ای» و «اِ». ee بلند (sheep) «ای» کشیده است با لب‌های کشیده.
+ship	sheep	کشتی	گوسفند
+sit	seat	نشستن	صندلی
+fill	feel	پر کردن	حس کردن
+hit	heat	زدن	گرما
+bit	beat	تکه	کوبیدن
+chip	cheap	تراشه	ارزان
+slip	sleep	لیز خوردن	خوابیدن
+still	steal	هنوز	دزدیدن
+fit	feet	اندازه بودن	پاها
+rich	reach	ثروتمند	رسیدن
+hill	heel	تپه	پاشنه
+dip	deep	فرو بردن	عمیق
+
+## en | e-a | e and a (bed, bad) | e و a | e در bed مثل «اِ» فارسی است. a در bad نزدیک «اَ» فارسی است: دهان را بازتر کنید و فک را پایین بیاورید.
+bed	bad	تخت	بد
+men	man	مردها	مرد
+pen	pan	خودکار	ماهیتابه
+set	sat	مجموعه	نشست
+met	mat	ملاقات کرد	پادری
+said	sad	گفت	غمگین
+head	had	سر	داشت
+beg	bag	التماس کردن	کیف
+guess	gas	حدس زدن	گاز
+pet	pat	حیوان خانگی	نوازش کردن
+send	sand	فرستادن	شن
+lend	land	قرض دادن	زمین
+
+## en | clusters | s + consonant at the start | s در آغاز خوشهٔ همخوان | در انگلیسی s آغاز کلمه مستقیم به همخوان بعدی می‌چسبد و پیش از آن «اِ» نمی‌آید: school را «اِسکول» نگویید. گوش کنید که کلمه با «س» شروع می‌شود یا نه.
+spot	pot	لکه	قابلمه
+stop	top	ایستادن	بالا
+school	cool	مدرسه	خنک
+sneeze	knees	عطسه	زانوها
+smile	mile	لبخند	مایل (واحد طول)
+spark	park	جرقه	پارک
+skill	kill	مهارت	کشتن
+snail	nail	حلزون	ناخن
+spin	pin	چرخیدن	سنجاق
+scare	care	ترساندن	مراقبت
+slow	low	آهسته	پایین
+steam	team	بخار	تیم

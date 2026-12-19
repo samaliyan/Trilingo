@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.80 — 2026-12-19
+
+Hear the sounds apart.
+
+- **Sound pairs** (Practice → Sound pairs): pairs of words that differ in one sound a Persian speaker easily misses. In German: u and ü (Mutter, Mütter), o and ö, i and ü, short and long vowels, ch and sch, z and s, and h at the start of a word. In English: th and s, th and t, the voiced th, w and v, ship and sheep, bed and bad, and an s before a consonant at the start (school, cool). Each group explains in Persian how the sounds are made.
+- **Hear the difference**: the phone says one word of a pair and you pick which one it was. Then hear both, one after the other, also slowly. A pair you got wrong comes back a few words later. Your score for each sound is kept and goes into the backup.
+- **Say it**: on a phone with speech recognition, say each word and see what the recogniser heard. This is only the phone's impression, not a mark for your pronunciation, and the screen says so.
+- **Needs the phone's voice**: without a voice for the language the practice stays closed and shows how to install one.
+- **Conversations in the language you choose**: choosing German or English above the list of conversations now shows each conversation's first line in that language and opens it in that language. Before, the choice was lost when a conversation was opened.
+- **Better first translations of common words**: the first meanings of about 2,000 common German and 2,000 common English words were checked, and over a thousand were corrected. For example, "pass" no longer shows "to die" in Persian, "beginning" no longer shows a prayer for the dead, "toilet" no longer starts with a rude German word, "bird" is Vogel, "elevator" is Aufzug, "billion" is Milliarde (میلیارد), "river" is no longer "sea", and old or made-up Persian words have been replaced with the words people use today.
+
 ## 1.79 — 2026-12-19
 
 Conversations with roles.
