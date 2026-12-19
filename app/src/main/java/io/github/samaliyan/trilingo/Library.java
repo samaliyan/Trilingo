@@ -161,7 +161,7 @@ final class Library {
                 items.add(i);
             }
         } catch (IOException | RuntimeException e) {
-            // a broken list starts empty (the texts' files stay)
+            FileStore.keepDamaged(list);     // a broken list starts empty (the texts' files stay), kept aside first
         }
         try {
             String s = FileStore.read(knownFile);
@@ -171,7 +171,7 @@ final class Library {
                 if (ws != null) for (Object o : ws) if (o instanceof String) known(l).add((String) o);
             }
         } catch (IOException | RuntimeException e) {
-            // none known
+            FileStore.keepDamaged(knownFile);        // none known; the broken file is kept aside first
         }
     }
 

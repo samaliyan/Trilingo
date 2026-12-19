@@ -132,7 +132,8 @@ final class OnDevice {
     static void download(boolean wifiOnly, Done done) {
         if (downloading) return;
         downloading = true;
-        Net.POOL.execute(() -> {
+        // its own thread: up to half an hour, not on the few shared ones (pictures, lookups)
+        new Thread(() -> {
             Exception err = null;
             try {
                 start();
@@ -155,7 +156,7 @@ final class OnDevice {
                 downloading = false;
                 done.on(x == null && ready(), x);
             });
-        });
+        }, "offline-models").start();
     }
 
     /** Removes the models (frees the space); {@code done} on the main thread. */

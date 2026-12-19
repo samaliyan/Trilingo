@@ -6,3 +6,4 @@ local.properties
 tests/ui/out/
 tests/ui/old.apk
 __pycache__/
+audit-out/

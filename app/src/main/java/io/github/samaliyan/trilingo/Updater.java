@@ -188,7 +188,10 @@ final class Updater {
                     m = CODE.matcher(body);
                     if (!m.find()) throw new java.io.IOException("no build number");
                 }
-                int code = Integer.parseInt(m.group(1));
+                // the last such line (the build server writes it at the end; the notes above may quote one)
+                String last = m.group(1);
+                while (m.find()) last = m.group(1);
+                int code = Integer.parseInt(last);
                 final String notes = CODE.matcher(body).replaceAll("").trim();
                 final String ver = version;
                 ui(() -> {
@@ -379,6 +382,13 @@ final class Updater {
                     s.commit(PendingIntent.getBroadcast(act.getApplicationContext(), id, it, flags).getIntentSender());
                 }
             } catch (Exception e) {
+                // no result will come: the receiver goes, and a session made is given up
+                unregister();
+                try {
+                    if (sessionId >= 0) act.getPackageManager().getPackageInstaller().abandonSession(sessionId);
+                } catch (Exception ignored) {
+                    // already gone
+                }
                 ui(() -> Toast.makeText(act, R.string.install_failed, Toast.LENGTH_LONG).show());
             }
         }, "update-install").start();

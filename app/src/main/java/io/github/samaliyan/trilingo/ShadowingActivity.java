@@ -169,6 +169,7 @@ public final class ShadowingActivity extends Activity {
 
     /** The recogniser's guesses for the sentence shown. */
     void heard(List<String> guesses) {
+        if (guesses == null || guesses.isEmpty()) return;       // nothing heard is no try (not a 0%)
         last = Shadowing.score(queue.get(at).text, guesses, lang);
         best[at] = Math.max(best[at], last.percent);
         if (last.percent >= Shadowing.GOOD) Feel.right(page.content);

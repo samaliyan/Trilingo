@@ -51,6 +51,7 @@ public class FeatureTest {
         shadowing();
         cheatSheets();
         mlKitStarted();
+        auditFixes();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -1696,5 +1697,73 @@ public class FeatureTest {
         ok(problems.contains("de-x: a table needs a header and a row"), "one-row table found");
         ok(problems.contains("en-y: no table"), "sheet without a table found");
         eq(Lang.EN, p.get(1).lang, "English sheet");
+    }
+
+    /** Faults found by the full review: each stays fixed. */
+    static void auditFixes() throws IOException {
+        // words saved together count as new words of the day, as a word saved alone
+        java.io.File f = java.io.File.createTempFile("notebook", ".json");
+        f.delete();
+        Notebook nb = new Notebook(f);
+        long t = System.currentTimeMillis(), today = Progress.day(t);
+        eq(3, nb.saveAll(Lang.DE, Arrays.asList("Haus", "Baum", "Tisch"), w -> "x", "", t), "three saved together");
+        eq(3, nb.progress.on(today, Progress.SAVED), "each counts for the day");
+        nb.save(Lang.DE, "Hund", "dog", "", t);
+        nb.unsave(Lang.DE, "Baum");
+        eq(3, nb.progress.on(today, Progress.SAVED), "one taken back: the others still count");
+        eq(0, nb.saveAll(Lang.DE, Arrays.asList("Haus"), w -> "x", "", t), "saved already: not new");
+        eq(3, nb.progress.on(today, Progress.SAVED), "and not counted again");
+
+        // a review days ahead is due from the start of its day
+        long evening = Progress.dayStart(t) + 20 * 3_600_000L + 15 * 60_000L;
+        Notebook.Card c = nb.get(Lang.DE, "Haus");
+        nb.answer(c, Fsrs.GOOD, evening);
+        ok(c.due > evening && c.due <= evening + Notebook.DAY, "due the next day");
+        eq(Progress.dayStart(c.due), c.due, "from the start of that day");
+        eq("1 day", Notebook.preview(nb.get(Lang.DE, "Tisch"), evening)[1], "the button still says 1 day");
+
+        // a number too big for JSON is refused (it was read as Infinity and written back as a bare word)
+        for (String bad : new String[]{"1e999", "-1e999", "{\"a\":1e400}", "\"\\u-123\"", "\"\\u+123\""}) {
+            boolean thrown = false;
+            try {
+                Json.parse(bad);
+            } catch (IllegalArgumentException e) {
+                thrown = true;
+            }
+            ok(thrown, "refused: " + bad);
+        }
+        eq(1e300, Json.parse("1e300"), "a big finite number is read");
+
+        // a backup's grammar progress never lowers a lesson's best result
+        GrammarProgress mine = new GrammarProgress(null), theirs = new GrammarProgress(null);
+        mine.finish("l", 10, 10, t);
+        theirs.finish("l", 5, 10, t - 40 * GrammarProgress.DAY);
+        theirs.finish("l", 5, 10, t - 30 * GrammarProgress.DAY);      // a review passed: it got further
+        ok(theirs.get("l").rank() > mine.get("l").rank(), "the backup's copy got further");
+        mine.merge(theirs.toJson());
+        eq(10, mine.get("l").best, "the better result is kept");
+        eq(3, mine.stars("l"), "stars do not go down");
+        eq(t - 40 * GrammarProgress.DAY, mine.get("l").completed, "the first finish is kept");
+        mine.merge("[]");
+        mine.merge("{\"lessons\":5");
+        eq(10, mine.get("l").best, "a damaged section changes nothing");
+
+        // a page that never closes its tags is read fast
+        StringBuilder page = new StringBuilder();
+        for (int i = 0; i < 60_000; i++) page.append("<title>");
+        long start = System.nanoTime();
+        Reading.fromHtml(page.toString());
+        StringBuilder tag = new StringBuilder("<p>text</p><");
+        for (int i = 0; i < 300_000; i++) tag.append('a');
+        Reading.fromHtml(tag.toString());
+        StringBuilder open = new StringBuilder("<p>");
+        for (int i = 0; i < 100_000; i++) open.append("a <");
+        Reading.fromHtml(open.append("</p>").toString());
+        ok((System.nanoTime() - start) / 1_000_000 < 4000, "unclosed tags: " + (System.nanoTime() - start) / 1_000_000 + " ms");
+        eq("Der Titel", Reading.fromHtml("<html><head><TITLE lang=de>Der  Titel</TITLE></head><body><p>x</p></body></html>")[0], "the title is still found");
+        eq("", Reading.fromHtml("<title>never closed<p>text</p>")[0], "no end: no title");
+
+        // a template of bars only
+        ok(Meaning.plain("x {{|}} y {{||}} z").contains("x"), "bars only: no failure");
     }
 }

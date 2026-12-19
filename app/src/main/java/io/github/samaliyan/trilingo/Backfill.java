@@ -64,10 +64,16 @@ final class Backfill {
                         // a word the services have nothing for stays tried; one that failed for now does not
                         if (!e.emptyAnswer()) retry.add(c.key());
                         continue;
+                    } catch (RuntimeException e) {
+                        continue;       // an answer that could not be handled: this word stays as it is
                     }
                     if (MainActivity.echoes(l)) continue;
                     String back = Notebook.summary(l);
-                    main.post(() -> nb.setBack(c.lang, c.word, back));
+                    main.post(() -> {
+                        // a meaning given meanwhile (the word saved again with one) is not replaced
+                        Notebook.Card now = nb.get(c.lang, c.word);
+                        if (now != null && now.back.isEmpty()) nb.setBack(c.lang, c.word, back);
+                    });
                     try {
                         Thread.sleep(400);                   // gentle on the free service
                     } catch (InterruptedException e) {

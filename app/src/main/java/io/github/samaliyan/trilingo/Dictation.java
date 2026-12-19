@@ -56,7 +56,9 @@ final class Dictation {
     /** Without punctuation and extra spaces, apostrophes unified. */
     static String plain(String s) {
         String x = Normalizer.normalize(s == null ? "" : s, Normalizer.Form.NFC).replace('’', '\'').replace('‘', '\'');
-        x = x.replaceAll("[\\p{Punct}&&[^'-]]|[„“”«»…–—]", " ");
+        // Persian typed on an Arabic keyboard (ي ك) or without the half-space is the same text
+        x = Text.unifyPersian(x).replace("\u200C", "");
+        x = x.replaceAll("[\\p{Punct}&&[^'-]]|[„“”«»…–—،؛؟]", " ");
         return x.replaceAll("\\s+", " ").trim();
     }
 

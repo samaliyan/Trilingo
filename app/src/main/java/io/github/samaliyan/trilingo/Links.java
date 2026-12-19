@@ -24,6 +24,28 @@ final class Links {
         return new Store(c).learning();
     }
 
+    /**
+     * Makes the intent of a screen open to other apps safe to read. Another app can put an object of a class
+     * this app does not have in the extras: reading any extra then throws. Such an intent is taken as empty.
+     */
+    static Intent safe(Intent it) {
+        if (it == null) return new Intent();
+        try {
+            android.os.Bundle b = it.getExtras();
+            if (b != null) b.size();        // unpacks every extra now
+            return it;
+        } catch (RuntimeException e) {
+            return new Intent();
+        }
+    }
+
+    /** As {@link #safe(Intent)}, for the intent the screen was started with. */
+    static void safe(android.app.Activity a) {
+        Intent it = a.getIntent();
+        Intent s = safe(it);
+        if (s != it) a.setIntent(s);
+    }
+
     /** Opens Learn on the drill of the weak words. */
     static Intent drillWeakWords(Context c) {
         return new Intent(c, LearnActivity.class).putExtra(EXTRA_DRILL, DRILL_WEAK);

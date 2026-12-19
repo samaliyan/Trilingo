@@ -272,7 +272,7 @@ final class DetailSheets {
                         Lookup.Result r = t.result(l);
                         if (!x.translations.containsKey(l) && r != null) x = x.with(l, r.text);
                     }
-                } catch (Engine.Failure ignored) {
+                } catch (Engine.Failure | RuntimeException ignored) {
                     // show the sentence with the translations it has
                 }
             }
@@ -660,7 +660,7 @@ final class DetailSheets {
                     if (v == null) v = Verbs.infinitive(r.lang, r.text);
                     if (v != null) found.put(r.lang, v);
                 }
-            } catch (Engine.Failure e) {
+            } catch (Engine.Failure | RuntimeException e) {
                 return;
             }
             act.runOnUiThread(() -> {

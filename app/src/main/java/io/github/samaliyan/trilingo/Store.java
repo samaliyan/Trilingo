@@ -168,7 +168,8 @@ final class Store {
         }
         // nothing saved yet (a new install): nothing to mark, and nothing written
         if (h.items().isEmpty() || p.getLong(K_HISTORY_CODE, -1) == code) return;
-        java.util.Set<String> s = new java.util.HashSet<>(p.getStringSet(K_STALE, new java.util.HashSet<>()));
+        // the words of the history now (not added to the earlier set: words gone from the history would stay for ever)
+        java.util.Set<String> s = new java.util.HashSet<>();
         for (Lookup l : h.items()) s.add(Text.key(l.query));
         p.edit().putLong(K_HISTORY_CODE, code).putStringSet(K_STALE, s).apply();
     }
@@ -551,13 +552,13 @@ final class Store {
     static char kind(String key) {
         switch (key) {
             case K_SAVE_HISTORY: case K_AUTO_UPD: case K_MEANING_FIRST: case K_REVIEW_RECENT: case K_HAPTICS:
-            case K_ONBOARDED: case "storyTranslations":
+            case K_ONBOARDED: case "storyTranslations": case "offlineWifiOnly": case K_FAMILY_OPEN:
                 return 'b';
             case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
-            case "weekGoal": case "storyTextSize":
+            case "weekGoal": case "storyTextSize": case "reviewMode":
                 return 'i';
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
-            case "storyProgress":
+            case "storyProgress": case "reviewScope":
                 return 's';
             case "readLessons": case "storiesRead":
                 return 'S';

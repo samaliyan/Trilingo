@@ -241,7 +241,13 @@ public final class SettingsActivity extends Activity {
                     if (b.courseJson != null) Store.course(this).merge(b.courseJson);
                     if (b.grammarJson != null) Store.grammarProgress(this).merge(b.grammarJson);
                     else Store.grammarProgress(this).markRead(Backup.readLessons(b), System.currentTimeMillis());
-                    warnIfNotSaved();
+                    // the files are written in the background: asked once they are (storage full is said, not hidden)
+                    new Thread(() -> {
+                        FileStore.flush(8000);
+                        runOnUiThread(() -> {
+                            if (!isDestroyed()) warnIfNotSaved();
+                        });
+                    }, "restore-flush").start();
                     Reminder.schedule(this);            // a reminder time from the backup is set at once
                     WidgetProvider.updateAll(this);
                     Toast.makeText(this, getResources().getQuantityString(R.plurals.restored_n, added, added), Toast.LENGTH_LONG).show();

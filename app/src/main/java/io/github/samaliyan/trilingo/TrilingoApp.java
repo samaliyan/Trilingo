@@ -20,5 +20,14 @@ public final class TrilingoApp extends Application {
         super.onCreate();
         app = this;
         Store.preload(this);
+        // the daily reminder is set at every start: after data was restored from another phone or the app was
+        // stopped by hand there is no alarm, and a changed clock moves it
+        new Thread(() -> {
+            try {
+                Reminder.schedule(this);
+            } catch (RuntimeException ignored) {
+                // set at the next start
+            }
+        }, "reminder-set").start();
     }
 }

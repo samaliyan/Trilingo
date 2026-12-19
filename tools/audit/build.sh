@@ -7,6 +7,6 @@ cd "$(dirname "$0")/../.."
 OUT="${1:-$(mktemp -d)}"
 mkdir -p "$OUT"
 S=app/src/main/java/io/github/samaliyan/trilingo
-javac -encoding UTF-8 -Xlint:all -Werror -d "$OUT" $(grep -L "^import android" "$S"/*.java) \
+javac -encoding UTF-8 -Xlint:all -Werror -d "$OUT" $(grep -L -e "^import android" -e "^import com.google" "$S"/*.java) \
   tools/audit/LookupAudit.java tools/audit/AuditFlags.java tools/audit/AuditTest.java
 echo "$OUT"

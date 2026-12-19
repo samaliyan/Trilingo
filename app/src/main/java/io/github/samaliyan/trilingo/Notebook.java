@@ -229,6 +229,9 @@ final class Notebook {
             c.word = Text.clean(w);
             c.saved = true;
             c.folder = folder == null ? "" : folder;
+            // each is a new word of today, as a word saved alone (the streak and the week's goal count it)
+            progress.add(now, Progress.SAVED, 1);
+            savedOn.put(c.key(), Progress.day(now));
             added++;
         }
         if (folder != null && !folder.isEmpty() && !folders.contains(folder)) folders.add(folder);
@@ -415,7 +418,8 @@ final class Notebook {
         for (int g = 0; g < 3; g++) {
             Card x = copy(c);
             grade(x, g, now);
-            out[g] = when(x.due - now);
+            // days ahead: the days themselves (the card is due from the start of that day, some hours less)
+            out[g] = when(x.interval >= 1 ? Math.round(x.interval * DAY) : x.due - now);
         }
         return out;
     }
@@ -482,6 +486,7 @@ final class Notebook {
             double days = fresh && g == Fsrs.GOOD ? 1 : Fsrs.interval(c.stability);
             c.interval = days;
             c.due = now + Math.round(days * DAY);
+            if (days >= 1) c.due = Progress.dayStart(c.due);
         }
         c.reps++;
     }

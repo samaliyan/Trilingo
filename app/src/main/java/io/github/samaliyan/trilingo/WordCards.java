@@ -54,7 +54,7 @@ final class WordCards {
         if (list.isEmpty()) return null;
         // the saved list is newest first: sort by word so that the order does not change with each save
         list.sort((a, b) -> a.word.compareToIgnoreCase(b.word));
-        long day = Math.floorDiv(now + 3 * 3_600_000L, Notebook.DAY);
+        long day = Progress.day(now);       // changes at the phone's midnight, as the word of the day
         return list.get((int) Math.floorMod(day * 7919L, (long) list.size()));
     }
 

@@ -90,7 +90,22 @@ jobs:
           java-version: '17'
 
       - name: Unit tests (parsing, language detection, history)
-        run: bash tests/run_core.sh 2>&1 | tee "$RUNNER_TEMP/build.log"; exit ${PIPESTATUS[0]}
+        run: |
+          set -o pipefail
+          bash tests/run_core.sh 2>&1 | tee "$RUNNER_TEMP/build.log"
+          # the lookup audit's own tests (no network): they also prove the audit tools still compile
+          bash tools/audit/run_audit_tests.sh 2>&1 | tee -a "$RUNNER_TEMP/build.log"
+
+      - name: Check signing secret (published APKs must use the app key)
+        env:
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [ -z "$SIGNING_PASSWORD" ]; then
+            echo "::error::Repository secret SIGNING_PASSWORD is missing. See signing/README.md."
+            exit 1
+          fi
+          keytool -list -storetype pkcs12 -keystore signing/trilingo.p12 -storepass "$SIGNING_PASSWORD" > /dev/null \
+            || { echo "::error::SIGNING_PASSWORD does not open signing/trilingo.p12"; exit 1; }
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -109,17 +124,6 @@ jobs:
           R=app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt
           if [ -f "$R" ]; then echo "===== lint report ====="; cat "$R"; cat "$R" >> "$RUNNER_TEMP/build.log"; fi
           [ -z "${FAILED:-}" ]
-
-      - name: Check signing secret (published APKs must use the app key)
-        env:
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
-        run: |
-          if [ -z "$SIGNING_PASSWORD" ]; then
-            echo "::error::Repository secret SIGNING_PASSWORD is missing. See signing/README.md."
-            exit 1
-          fi
-          keytool -list -storetype pkcs12 -keystore signing/trilingo.p12 -storepass "$SIGNING_PASSWORD" > /dev/null \
-            || { echo "::error::SIGNING_PASSWORD does not open signing/trilingo.p12"; exit 1; }
 
       - name: Verify the APK is signed with the app key
         run: |

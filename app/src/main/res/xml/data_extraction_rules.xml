@@ -7,6 +7,7 @@
         <exclude domain="file" path="notebook.json.tmp" />
         <exclude domain="file" path="history.json.tmp" />
         <exclude domain="file" path="course.json.tmp" />
+        <exclude domain="file" path="grammar.json.tmp" />
         <exclude domain="file" path="notebook.json.bad" />
         <exclude domain="file" path="history.json.bad" />
         <exclude domain="file" path="course.json.bad" />
@@ -19,6 +20,7 @@
         <exclude domain="file" path="notebook.json.tmp" />
         <exclude domain="file" path="history.json.tmp" />
         <exclude domain="file" path="course.json.tmp" />
+        <exclude domain="file" path="grammar.json.tmp" />
         <exclude domain="file" path="notebook.json.bad" />
         <exclude domain="file" path="history.json.bad" />
         <exclude domain="file" path="course.json.bad" />

@@ -36,8 +36,7 @@ final class Reading {
     static String[] fromHtml(String html) {
         if (html == null) return new String[]{"", ""};
         String title = "";
-        Matcher t = Pattern.compile("(?is)<title[^>]*>(.*?)</title>").matcher(html);
-        if (t.find()) title = clean(t.group(1));
+        title = clean(titleOf(html));
         Matcher og = Pattern.compile("(?is)<meta[^>]+property=[\"']og:title[\"'][^>]+content=[\"']([^\"']+)[\"']").matcher(html);
         if (og.find()) title = clean(og.group(1));
         // two passes over the tags, each straight through (no backtracking regex: a page with unclosed <p>,
@@ -112,8 +111,20 @@ final class Reading {
         return new String[]{title, cut(out.toString())};
     }
 
+    /**
+     * What is between the first title tag and its end, found by plain search: a pattern looking for the end
+     * from every "title" of a page that never closes one takes minutes on a big page.
+     */
+    static String titleOf(String html) {
+        Matcher t = Pattern.compile("(?i)<title\\b[^<>]{0,300}>").matcher(html);
+        if (!t.find()) return "";
+        int from = t.end(), limit = Math.min(html.length(), from + 600);
+        int end = html.substring(from, limit).toLowerCase(java.util.Locale.ROOT).indexOf("</title");
+        return end < 0 ? "" : html.substring(from, from + end);
+    }
+
     // [^<>]: a "<a " never closed stops at the next tag (not searched for to the page's end again and again)
-    private static final Pattern TAG = Pattern.compile("<(!--)|<(/?)([a-zA-Z][a-zA-Z0-9]*)[^<>]*>");
+    private static final Pattern TAG = Pattern.compile("<(!--)|<(/?)([a-zA-Z][a-zA-Z0-9]{0,30}+)[^<>]*+>");
     private static final java.util.Set<String> SKIP = new java.util.HashSet<>(java.util.Arrays.asList("script", "style",
             "noscript", "svg", "nav", "header", "footer", "aside", "form", "figure", "button", "select", "iframe", "template"));
     /** Their content is not HTML: it ends at their own end tag only. */
@@ -203,7 +214,7 @@ final class Reading {
 
     /** Tags taken out, entities decoded, white space tidied. */
     static String clean(String html) {
-        String s = html.replaceAll("(?s)<!--.*?(-->|$)", " ").replaceAll("(?s)<[^>]*>", " ");
+        String s = html.replaceAll("(?s)<!--.*?(-->|$)", " ").replaceAll("<[^<>]*+>", " ");
         s = entities(s);
         return s.replaceAll("[\\t\\x0B\\f\\r ]+", " ").replaceAll(" *\\n *", "\n").replaceAll("\\n{3,}", "\n\n").trim();
     }
@@ -284,7 +295,13 @@ final class Reading {
         while (sm.find() && out.length() < MAX_CHARS) {
             String href = manifest.get(sm.group(1));
             if (href == null) continue;
-            byte[] page = files.get(resolve(dir, java.net.URLDecoder.decode(href.replace("+", "%2B"), "UTF-8")));
+            String name = href;
+            try {
+                name = java.net.URLDecoder.decode(href.replace("+", "%2B"), "UTF-8");
+            } catch (IllegalArgumentException e) {
+                // a bare % in the name ("100%.xhtml"): the name as written
+            }
+            byte[] page = files.get(resolve(dir, name));
             if (page == null) continue;
             String text = fromHtml(utf8(page))[1];
             if (text.isEmpty()) continue;
@@ -434,7 +451,7 @@ final class Reading {
             if (n > PAGE_WORDS * 3 / 2) {
                 // a very long paragraph: split at sentence ends (starting a paragraph of its own)
                 boolean first = true;
-                for (String sent : p.split("(?<=[.!?…])\\s+")) {
+                for (String sent : pieces(p)) {
                     int k = count(sent);
                     if (words > 0 && words + k > PAGE_WORDS) {
                         out.add(page.toString());
@@ -457,6 +474,41 @@ final class Reading {
             words += n;
         }
         if (page.length() > 0) out.add(page.toString());
+        return out;
+    }
+
+    /**
+     * A long paragraph in pieces for the pages: its sentences; a "sentence" longer than a page (a word list,
+     * a table, a text without full stops) at its line ends, and then every page's worth of words. No page can
+     * hold a whole book.
+     */
+    static List<String> pieces(String para) {
+        List<String> out = new ArrayList<>();
+        for (String sent : para.split("(?<=[.!?…])\\s+")) {
+            if (count(sent) <= PAGE_WORDS) {
+                out.add(sent);
+                continue;
+            }
+            for (String line : sent.split("\\s*\\n\\s*")) {
+                if (count(line) <= PAGE_WORDS) {
+                    if (!line.isEmpty()) out.add(line);
+                    continue;
+                }
+                StringBuilder b = new StringBuilder();
+                int n = 0;
+                for (String w : line.split("\\s+")) {
+                    if (w.isEmpty()) continue;
+                    if (b.length() > 0) b.append(' ');
+                    b.append(w);
+                    if (++n >= PAGE_WORDS) {
+                        out.add(b.toString());
+                        b.setLength(0);
+                        n = 0;
+                    }
+                }
+                if (b.length() > 0) out.add(b.toString());
+            }
+        }
         return out;
     }
 

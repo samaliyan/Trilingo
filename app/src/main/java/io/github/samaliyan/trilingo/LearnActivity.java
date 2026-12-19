@@ -1056,6 +1056,8 @@ public final class LearnActivity extends Activity {
         }
         WordQuiz.Question q = new WordQuiz.Question(WordQuiz.WRITE, w.lang, "", "", rightOne, ok, new ArrayList<>(), w.word);
         int v = WordQuiz.check(q, typed);
+        // a verb form: one letter off is another form ("macht" for "machst"), not a typing slip
+        if (v == WordQuiz.ALMOST && e.kind == Course.FORM_Q && WordQuiz.isForm(w.lang, w.word.toLowerCase(java.util.Locale.ROOT), WordQuiz.norm(w.lang, typed))) v = WordQuiz.WRONG;
         // a noun without its article: the word is right, the article is part of learning it
         if (v == WordQuiz.WRONG && e.kind == Course.WRITE && w.noun) {
             WordQuiz.Question bare = new WordQuiz.Question(WordQuiz.WRITE, w.lang, "", "", w.word,

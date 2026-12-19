@@ -62,7 +62,7 @@ public final class ReaderActivity extends Activity {
     private final Map<String, Reading.Status> status = new HashMap<>();
     private Reading.Stats stats;
     /** Bumped when another text opens: late work for the old one is dropped. */
-    private int gen;
+    private volatile int gen;
     /** The dictionary is loaded (languages can be told); a file picked before that waits in {@link #pendingPick}. */
     private boolean ready;
     private Uri pendingPick;
@@ -76,6 +76,7 @@ public final class ReaderActivity extends Activity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Links.safe(this);
         ui = Ui.of(this);
         ui.applyWindow(this);
         store = new Store(this);
@@ -105,6 +106,11 @@ public final class ReaderActivity extends Activity {
             out.putString("open", item.id);
             out.putInt("at", at);
         }
+    }
+
+    @Override protected void onDestroy() {
+        gen++;              // a page or PDF still being read in the background stops
+        super.onDestroy();
     }
 
     @Override protected void onPause() {
@@ -305,6 +311,8 @@ public final class ReaderActivity extends Activity {
 
     private void fetch(String url) {
         if (!url.matches("(?i)https?://\\S+")) url = "https://" + url.replaceFirst("^/+", "");
+        // the app makes no unencrypted connection: an http link is tried as https
+        if (url.regionMatches(true, 0, "http://", 0, 7)) url = "https://" + url.substring(7);
         if (!url.matches("(?i)https?://[^\\s/]+\\.[^\\s]+")) {
             Toast.makeText(this, R.string.reader_bad_link, Toast.LENGTH_SHORT).show();
             return;
@@ -621,6 +629,11 @@ public final class ReaderActivity extends Activity {
             all.setAllCaps(false);
             all.setOnClickListener(v -> {
                 lib.addKnown(item.lang, newOnPage(text));
+                java.util.Set<String> now = new java.util.HashSet<>();
+                for (String w : newOnPage(text)) now.add(Reading.key(w));
+                // the same word written otherwise on another page ("Haus", "haus") is known too
+                for (java.util.Map.Entry<String, Reading.Status> s : status.entrySet())
+                    if (s.getValue() == Reading.Status.NEW && now.contains(Reading.key(s.getKey()))) s.setValue(Reading.Status.KNOWN);
                 for (String w : newOnPage(text)) status.put(w, Reading.Status.KNOWN);
                 recount();
                 Feel.tick(v);

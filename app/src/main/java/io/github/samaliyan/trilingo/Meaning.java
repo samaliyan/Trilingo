@@ -286,6 +286,7 @@ final class Meaning {
 
     private static String template(String inner) {
         String[] a = inner.split("\\|");
+        if (a.length == 0) return "";           // only bars ("{{|}}")
         String name = a[0].trim();
         if (name.equals("K")) {
             List<String> parts = new ArrayList<>();
@@ -437,6 +438,7 @@ final class Meaning {
 
     private static String etymologyTemplate(String inner) {
         String[] a = inner.split("\\|");
+        if (a.length == 0) return "";           // only bars ("{{|}}")
         String name = a[0].trim();
         List<String> pos = new ArrayList<>();
         String gloss = "";
@@ -507,7 +509,7 @@ final class Meaning {
         Matcher m = Pattern.compile("\\{\\{(?:co|coi|collocation)\\|en\\|((?:[^{}]|\\{\\{[^{}]*\\}\\})*)\\}\\}").matcher(englishSection(wikitext));
         while (m.find() && out.size() < 8) {
             String raw = m.group(1).split("\\|(?:t|tr|q|qq|lit|ref)=")[0];
-            String t = plain(raw.split("\\|")[0]);
+            String t = plain(raw.split("\\|", -1)[0]);
             if (!t.isEmpty() && t.split(" ").length <= 6 && !out.contains(t)) out.add(t);
         }
         return out;

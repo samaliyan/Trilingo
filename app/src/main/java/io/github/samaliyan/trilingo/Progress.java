@@ -24,6 +24,14 @@ final class Progress {
         return Math.floorDiv(now + TimeZone.getDefault().getOffset(now), DAY);
     }
 
+    /**
+     * The start of the local day {@code t} is in. A review planned days ahead is due from the start of its
+     * day, not at the minute of the last answer (a word answered at 20:15 is there the next day at 20:00 too).
+     */
+    static long dayStart(long t) {
+        return t - Math.floorMod(t + TimeZone.getDefault().getOffset(t), DAY);
+    }
+
     void add(long now, int field, int n) {
         days.computeIfAbsent(day(now), d -> new int[FIELDS])[field] += n;
     }

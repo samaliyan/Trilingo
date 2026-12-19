@@ -51,12 +51,34 @@ final class PluralDrill {
         return out;
     }
 
+    /** Nouns with a second plural in use: both are right (the word list keeps one). */
+    static final java.util.Map<String, String[]> ALSO = new java.util.HashMap<>();
+
+    static {
+        String[][] two = {{"Wort", "Wörter", "Worte"}, {"Risiko", "Risiken", "Risikos"}, {"Pizza", "Pizzen", "Pizzas"},
+                {"Ski", "Skier", "Ski"}, {"Tunnel", "Tunnel", "Tunnels"}, {"Bonus", "Boni", "Bonusse"}, {"Taxi", "Taxis", "Taxen"},
+                {"Ballon", "Ballons", "Ballone"}, {"Atlas", "Atlanten", "Atlasse"}, {"Konto", "Konten", "Kontos"},
+                {"Komma", "Kommas", "Kommata"}, {"Thema", "Themen", "Themata"}, {"Globus", "Globen", "Globusse"},
+                {"Kaktus", "Kakteen", "Kaktusse"}, {"Lexikon", "Lexika", "Lexiken"}, {"Bank", "Bänke", "Banken"},
+                {"Balkon", "Balkone", "Balkons"}, {"Park", "Parks", "Parke"}, {"Test", "Tests", "Teste"},
+                {"Saldo", "Salden", "Saldos"}, {"Espresso", "Espressos", "Espressi"}, {"Cello", "Cellos", "Celli"},
+                {"Klima", "Klimas", "Klimata"}, {"Zirkus", "Zirkusse"}, {"Mechanismus", "Mechanismen"}};
+        for (String[] t : two) ALSO.put(t[0], java.util.Arrays.copyOfRange(t, 1, t.length));
+    }
+
     /** RIGHT, ALMOST (a missing umlaut or capital) or WRONG; "die" before the answer may be written or not. */
     static int check(String answer, Item item) {
         String a = Text.clean(answer == null ? "" : answer);
         if (a.toLowerCase(Locale.GERMAN).startsWith("die ")) a = a.substring(4).trim();
+        a = a.replaceAll("[.,!?;:]+$", "").trim();          // "Häuser." is Häuser
         if (a.isEmpty()) return WRONG;
         if (a.equals(item.plural)) return RIGHT;
+        // a second plural the dictionaries give too (Worte, Risiken)
+        String[] also = ALSO.get(item.noun);
+        if (also != null) for (String p : also) {
+            if (a.equals(p)) return RIGHT;
+            if (a.equalsIgnoreCase(p)) return ALMOST;
+        }
         // the singular again is no answer, even where the plural only adds an umlaut (Vater → Väter)
         if (!item.plural.equals(item.noun) && fold(a).equals(fold(item.noun))) return WRONG;
         if (a.equalsIgnoreCase(item.plural)) return ALMOST;

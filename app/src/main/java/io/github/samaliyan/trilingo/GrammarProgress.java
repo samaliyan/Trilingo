@@ -162,13 +162,13 @@ final class GrammarProgress {
             s.done = true;
             s.completed = now;
             s.stage = 0;
-            s.next = now + REVIEW_DAYS[0] * DAY;
+            s.next = Progress.dayStart(now + REVIEW_DAYS[0] * DAY);
         } else if (review) {
             s.reviewed = now;
             if (of > 0 && right * 2 >= of) s.stage++;
-            s.next = s.stage >= REVIEW_DAYS.length ? 0 : now + REVIEW_DAYS[s.stage] * DAY;
+            s.next = s.stage >= REVIEW_DAYS.length ? 0 : Progress.dayStart(now + REVIEW_DAYS[s.stage] * DAY);
         } else if (s.next == 0 && s.stage < REVIEW_DAYS.length) {
-            s.next = now + REVIEW_DAYS[s.stage] * DAY;     // read in an earlier version, now done here: reviews start
+            s.next = Progress.dayStart(now + REVIEW_DAYS[s.stage] * DAY);     // read in an earlier version, now done here: reviews start
         }
         if (of > 0 && (s.best < 0 || s.of <= 0 || right * s.of > s.best * of)) {
             s.best = right;
@@ -392,7 +392,7 @@ final class GrammarProgress {
         if (s != null && s.done && s.next > 0 && now >= s.next && of > 0) {
             s.reviewed = now;
             if (right * 2 >= of) s.stage++;
-            s.next = s.stage >= REVIEW_DAYS.length ? 0 : now + REVIEW_DAYS[s.stage] * DAY;
+            s.next = s.stage >= REVIEW_DAYS.length ? 0 : Progress.dayStart(now + REVIEW_DAYS[s.stage] * DAY);
         }
         save();
     }
@@ -643,7 +643,7 @@ final class GrammarProgress {
 
     private void read(String json) {
         Map<String, Object> m = Json.obj(Json.parse(json));
-        if (m == null) return;
+        if (m == null) throw new IllegalArgumentException("not grammar progress");     // kept aside as a damaged file
         migrated = Boolean.TRUE.equals(m.get("migrated"));
         Map<String, Object> sg = Json.obj(m.get("suggest"));
         if (sg != null && Json.str(sg, "id") != null) {
@@ -702,13 +702,26 @@ final class GrammarProgress {
      */
     void merge(String json) {
         GrammarProgress other = new GrammarProgress(null);
-        other.read(json);
+        try {
+            other.read(json);
+        } catch (RuntimeException e) {
+            return;         // damaged progress in the backup: this phone's progress stays as it is
+        }
         for (Map.Entry<String, State> e : other.lessons.entrySet()) {
             State mine = lessons.get(e.getKey()), theirs = e.getValue();
-            if (mine == null || theirs.rank() > mine.rank()) {
-                if (mine != null && mine.opened > theirs.opened) theirs.opened = mine.opened;
+            if (mine == null) {
                 lessons.put(e.getKey(), theirs);
+                continue;
             }
+            State win = theirs.rank() > mine.rank() ? theirs : mine, lose = win == theirs ? mine : theirs;
+            // the better result and the first finish are kept, whichever copy got further (stars never go down)
+            if (lose.best >= 0 && (win.best < 0 || (long) lose.best * Math.max(1, win.of) > (long) win.best * Math.max(1, lose.of))) {
+                win.best = lose.best;
+                win.of = lose.of;
+            }
+            if (lose.completed > 0 && (win.completed == 0 || lose.completed < win.completed)) win.completed = lose.completed;
+            if (lose.opened > win.opened) win.opened = lose.opened;
+            lessons.put(e.getKey(), win);
         }
         if (other.migrated) migrated = true;
         if (suggestId == null && other.suggestId != null) {

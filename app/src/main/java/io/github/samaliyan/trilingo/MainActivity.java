@@ -131,6 +131,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Links.safe(this);
         token(this);                                   // before any intent is read: see internal()
         store = new Store(this);
         // First start of a new install: a short introduction. (Updated installs already know the app.)
@@ -210,7 +211,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (input.hasFocus()) updateSuggestions();
         }));
         // After a rotation the restored text triggers onTextChanged by itself (shown again from the history).
-        if (saved == null) {
+        // Opened again from the recent apps after Back: the first intent comes once more. What it asked (a shared
+        // text to look up, the microphone) was done then and is not done again.
+        boolean again = (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
+        if (saved == null && !again) {
             wantKeyboard = typeNow;
             handleIntent(getIntent());
         }
@@ -237,6 +241,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
+        intent = Links.safe(intent);
         setIntent(intent);
         // brought to the front by the tab bar (or a widget): from now on this screen is the Translate tab
         if (!tabRoot && (TabBar.fromTabBar(intent) || (intent.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0)) {
@@ -273,10 +278,25 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         super.onSaveInstanceState(out);
         if (forced != null) out.putString("forced", forced.code);
         out.putBoolean("forcedOnce", forcedOnce);
+        out.putBoolean("fromOutside", fromOutside);
         out.putBoolean("afterIntro", afterIntro);
         if (voiceLang != null) out.putString("voiceLang", voiceLang.code);
         out.putBoolean("voicePermission", voice.waitingForPermission());
         if (voice.askedFor() != null) out.putString("voicePermissionFor", voice.askedFor());
+    }
+
+    /**
+     * The field gets its text back here, which counts as typing: the language an opened word was looked up as
+     * (Gift as German) and "came from another app" would be dropped, and the word shown as another language.
+     */
+    @Override protected void onRestoreInstanceState(Bundle saved) {
+        Lang f = forced;
+        boolean once = forcedOnce;
+        super.onRestoreInstanceState(saved);
+        forced = f;
+        forcedOnce = once;
+        fromOutside = saved.getBoolean("fromOutside");
+        updateChips();
     }
 
     @Override protected void onStop() {
@@ -623,8 +643,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         handler.removeCallbacks(typeTask);
         String q = Text.clean(input.getText().toString());
         if (q.equals(lastQuery) && shown != null) return;
+        generation++;           // an answer still on its way is for the text before: not shown under this one
+        // (the text looked up last is then the one on screen: typing back to the given-up one asks for it again)
+        lastQuery = shown != null ? Text.clean(shown.query) : "";
+        busy.setVisibility(View.INVISIBLE);
         if (q.isEmpty()) {
-            generation++;
             lastQuery = "";
             busy.setVisibility(View.INVISIBLE);
             saveNow();
@@ -2107,6 +2130,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         Feel.tick(chip);
         busy.setVisibility(View.VISIBLE);
+        saveNow();              // the lookup itself first: saved later, it would take the chosen meaning's place
         int gen = ++generation;
         String q = Senses.query(o);
         Net.run(() -> engine.translate(q, o.lang, store.service(), System.currentTimeMillis()), (res, err) -> {

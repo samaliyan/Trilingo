@@ -7,5 +7,5 @@ S=app/src/main/java/io/github/samaliyan/trilingo
 OUT=build/coverage
 rm -rf "$OUT" && mkdir -p "$OUT"
 # the app's plain-Java classes (those that use nothing from Android)
-javac -encoding UTF-8 -nowarn -d "$OUT" $(grep -L "^import android" $S/*.java) tools/coverage/Coverage.java
+javac -encoding UTF-8 -nowarn -d "$OUT" $(grep -L -e "^import android" -e "^import com.google" $S/*.java) tools/coverage/Coverage.java
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.Coverage "${1:-tools/coverage/queries.txt}"

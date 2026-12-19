@@ -194,8 +194,13 @@ public final class StoriesActivity extends Activity {
         progress = store.storyProgress();
     }
 
-    @Override protected void onStop() {
+    @Override protected void onPause() {
+        // here, not in onStop: that runs after the next screen (Listen, Shadowing) has begun to speak
         Speech.stop();
+        super.onPause();
+    }
+
+    @Override protected void onStop() {
         saveProgress();
         super.onStop();
     }

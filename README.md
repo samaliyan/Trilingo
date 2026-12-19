@@ -73,7 +73,9 @@ Android 8.0 or newer.
 
 ## Build
 
-Requires JDK 17 and the Android SDK (API 34). The only library is Google ML Kit text recognition (for *Scan text*).
+Requires JDK 17, Gradle 8.7 or newer (the build server uses 8.9; there is no wrapper in the repository) and the
+Android SDK (API 34). The only libraries are Google ML Kit text recognition (for *Scan text*) and ML Kit translation
+(for translating without internet).
 
 ```
 gradle assembleRelease

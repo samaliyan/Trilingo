@@ -172,15 +172,18 @@ jobs:
         run: |
           S=app/src/main/java/io/github/samaliyan/trilingo
           mkdir -p "$RUNNER_TEMP/c" "$RUNNER_TEMP/out"
-          javac -encoding UTF-8 -d "$RUNNER_TEMP/c" $(grep -L "^import android" "$S"/*.java) tools/check/LtFetch.java
+          javac -encoding UTF-8 -d "$RUNNER_TEMP/c" $(grep -L -e "^import android" -e "^import com.google" "$S"/*.java) tools/check/LtFetch.java
           java -cp "$RUNNER_TEMP/c" io.github.samaliyan.trilingo.LtFetch "${SENTENCES:-tools/check/sentences.txt}" "$RUNNER_TEMP/out/lt.jsonl"
 
       - name: Publish the answers to branch check-results
         if: always()
+        env:
+          SENTENCES: ${{ inputs.sentences }}
         run: |
           OUT="$RUNNER_TEMP/out"
           [ -f "$OUT/lt.jsonl" ] || exit 0
-          cp "${{ inputs.sentences }}" "$OUT/" 2>/dev/null || true
+          # only a sentence file of the repository is published (never another file of the runner)
+          case "$SENTENCES" in tools/check/*.txt) case "$SENTENCES" in *..*) ;; *) cp "$SENTENCES" "$OUT/" 2>/dev/null || true ;; esac ;; esac
           git config user.name "ui-test"
           git config user.email "ui-test@users.noreply.github.com"
           git checkout --orphan check-results

@@ -167,11 +167,23 @@ final class WordQuiz {
         if (t.isEmpty()) return WRONG;
         for (String a : q.accepted) if (norm(q.lang, a).equals(t)) return RIGHT;
         if (q.kind == ARTICLE) return WRONG;
+        // another form of the verb ("macht" for "machst") is one letter off too, and no typing slip
+        if (q.kind == VERB && isForm(q.lang, q.word, t)) return WRONG;
         for (String a : q.accepted) {
             String n = norm(q.lang, a);
             if (n.length() >= 4 && Spelling.distance(q.lang, t, n, 1.0) <= 1.0) return ALMOST;
         }
         return WRONG;
+    }
+
+    /** True when the text (as {@link #norm} leaves it) is one of the verb's own forms, in any tense or person. */
+    static boolean isForm(Lang l, String verb, String normed) {
+        Conjugation c = verb == null ? null : Conjugation.of(l, verb);
+        if (c == null) return false;
+        for (Conjugation.Tense t : c.tenses)
+            for (String f : t.forms)
+                if (f != null) for (String one : f.split(" / ")) if (norm(l, one).equals(normed)) return true;
+        return false;
     }
 
     /**
@@ -195,7 +207,8 @@ final class WordQuiz {
 
     /** Case, punctuation and extra spaces do not count; ae/oe/ue/ss are as good as ä/ö/ü/ß. */
     static String norm(Lang l, String s) {
-        String x = Text.clean(s == null ? "" : s).toLowerCase(Locale.ROOT).replaceAll("[.,!?;:\"„“”«»()]", "").trim();
+        String x = Text.clean(s == null ? "" : s).toLowerCase(Locale.ROOT).replace('’', '\'').replace('‘', '\'')
+                .replaceAll("[.,!?;:\"„“”«»()]", "").trim();
         if (l == Lang.DE) x = x.replace("ä", "ae").replace("ö", "oe").replace("ü", "ue").replace("ß", "ss");
         return x.replaceAll("\\s+", " ");
     }

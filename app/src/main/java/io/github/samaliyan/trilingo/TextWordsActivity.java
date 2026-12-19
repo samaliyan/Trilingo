@@ -56,6 +56,7 @@ public final class TextWordsActivity extends Activity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Links.safe(this);
         ui = Ui.of(this);
         ui.applyWindow(this);
         store = new Store(this);

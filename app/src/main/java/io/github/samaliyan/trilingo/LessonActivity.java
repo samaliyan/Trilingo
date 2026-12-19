@@ -1292,7 +1292,7 @@ public final class LessonActivity extends Activity {
         // when it comes back
         GrammarProgress.State s = progress.get(lesson.id);
         TextView when = ui.text(14, ui.sub, Ui.REGULAR);
-        long days = s == null || s.next <= 0 ? -1 : Math.max(1, Math.round((s.next - System.currentTimeMillis()) / (double) GrammarProgress.DAY));
+        long days = s == null || s.next <= 0 ? -1 : Math.max(1, Progress.day(s.next) - Progress.day(System.currentTimeMillis()));
         when.setText(days < 0 ? getString(R.string.lesson_no_more_reviews) : days <= 1 ? getString(R.string.lesson_comes_back)
                 : getString(R.string.lesson_next_review, (int) days));
         when.setGravity(Gravity.CENTER);

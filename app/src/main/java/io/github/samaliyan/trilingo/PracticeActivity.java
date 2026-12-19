@@ -28,6 +28,11 @@ public final class PracticeActivity extends Activity {
     private int answered, right;
     private final List<Exercises.Question> current = new ArrayList<>();
 
+    @Override protected void onPause() {
+        Speech.stop();          // the sentence being read does not go on behind the next screen
+        super.onPause();
+    }
+
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         // a wrong grammar answer goes into "My mistakes"

@@ -49,7 +49,7 @@ public final class BubbleActivity extends Activity {
     static final String EXTRA_TYPE = "type";
     /** From a word on the widget: its translation right here, over the home screen. */
     static final String EXTRA_WORD = "word";
-    private int generation;
+    private volatile int generation;
     private final Runnable typed = () -> translate(false);
 
     @Override protected void onCreate(Bundle saved) {
@@ -108,6 +108,7 @@ public final class BubbleActivity extends Activity {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
             @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
             @Override public void afterTextChanged(Editable s) {
+                generation++;       // an answer still on its way is for the text before
                 handler.removeCallbacks(typed);
                 handler.postDelayed(typed, 450);
             }
@@ -153,6 +154,7 @@ public final class BubbleActivity extends Activity {
         setContentView(scrim);
         Feel.appear(card);
         if (saved == null) showWord(getIntent());
+        else readClipboard = true;      // turned: what was typed stays, the clipboard is not read over it
 
         Speech.whenReady(this, voiceReady);
     }
@@ -258,7 +260,8 @@ public final class BubbleActivity extends Activity {
         Net.POOL.execute(() -> {
             Lookup r = null;
             try {
-                r = engine.translate(q, prep.source != null ? prep.source : Lexicon.guessLatin(q), service, System.currentTimeMillis());
+                r = engine.translate(q, prep.source != null ? prep.source : Lexicon.guessLatin(q), service, System.currentTimeMillis(),
+                        () -> g == generation);        // typed on meanwhile: given up, the thread is free for the new text
             } catch (Engine.Failure | RuntimeException ignored) {
                 // shown below
             }

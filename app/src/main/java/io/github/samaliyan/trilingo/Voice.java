@@ -112,7 +112,7 @@ final class Voice {
             if (!tmp.renameTo(f)) throw new IOException("not saved");
             return f;
         }, (file, e) -> {
-            if (ask != asked || act.isFinishing()) return;      // another sound was asked for meanwhile
+            if (ask != asked || act.isFinishing() || act.isDestroyed()) return;      // another sound was asked for meanwhile
             if (file == null) failed(otherwise);
             else playFile(file.getAbsolutePath(), otherwise);
         });

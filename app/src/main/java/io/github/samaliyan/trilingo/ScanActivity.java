@@ -82,6 +82,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     @SuppressWarnings("deprecation")
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Links.safe(this);
         ui = Ui.of(this);
         ui.applyWindow(this);
         store = new Store(this);
@@ -112,7 +113,9 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         else if (saved == null && shared != null) read(shared, 0);
         else {
             start();
-            if (saved == null && getIntent().getBooleanExtra(EXTRA_CAMERA, false)) camera();
+            // (not when opened again from the recent apps: the camera was opened the first time)
+            if (saved == null && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0
+                    && getIntent().getBooleanExtra(EXTRA_CAMERA, false)) camera();
         }
     }
 
@@ -133,8 +136,12 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         if (it == null) return null;
         Uri u = null;
         if (Intent.ACTION_SEND.equals(it.getAction())) {
-            Object o = it.getParcelableExtra(Intent.EXTRA_STREAM);
-            if (o instanceof Uri) u = (Uri) o;
+            try {
+                Object o = it.getParcelableExtra(Intent.EXTRA_STREAM);
+                if (o instanceof Uri) u = (Uri) o;
+            } catch (RuntimeException e) {
+                // an object of a class this app does not have: no picture
+            }
         }
         if (u == null && (Intent.ACTION_SEND.equals(it.getAction()) || Intent.ACTION_VIEW.equals(it.getAction()))) u = it.getData();
         return foreignContent(u, pkg) ? u : null;
@@ -145,9 +152,11 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
      * address or one of this app's own provider could make it open the app's private files: refused.
      */
     static boolean foreignContent(Uri u, String pkg) {
-        return u != null && android.content.ContentResolver.SCHEME_CONTENT.equals(u.getScheme())
-                && u.getAuthority() != null && !u.getAuthority().equals(PhotoProvider.AUTHORITY)
-                && !u.getAuthority().startsWith(pkg + ".");
+        if (u == null || !android.content.ContentResolver.SCHEME_CONTENT.equals(u.getScheme()) || u.getAuthority() == null) return false;
+        // "0@authority" names the same provider (the part before @ is the user): compared without it
+        String a = u.getAuthority();
+        a = a.substring(a.lastIndexOf('@') + 1);
+        return !a.equals(PhotoProvider.AUTHORITY) && !a.equals(pkg) && !a.startsWith(pkg + ".");
     }
 
     @Override protected void onDestroy() {
@@ -244,7 +253,13 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         turns = quarterTurns;
         int gen = ++readGeneration;
         loading();
-        Net.run(() -> turned(load(uri), quarterTurns), (bmp, err) -> {
+        Net.run(() -> {
+            try {
+                return turned(load(uri), quarterTurns);
+            } catch (OutOfMemoryError e) {
+                return null;            // a picture too big for this phone: "could not read", not a crash
+            }
+        }, (bmp, err) -> {
             if (isDestroyed() || gen != readGeneration) return;
             if (bmp == null) {
                 source = null;
@@ -262,7 +277,9 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         if (b == null || quarterTurns % 4 == 0) return b;
         Matrix m = new Matrix();
         m.postRotate(90 * (quarterTurns % 4));
-        return Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+        Bitmap t = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+        if (t != b) b.recycle();
+        return t;
     }
 
     private void loading() {
@@ -287,7 +304,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             BitmapFactory.decodeStream(in, null, o);
         }
         int sample = 1;
-        while (Math.max(o.outWidth, o.outHeight) / (sample * 2) >= 2000) sample *= 2;
+        while (Math.max(o.outWidth, o.outHeight) / sample > 2000) sample *= 2;
         BitmapFactory.Options d = new BitmapFactory.Options();
         d.inSampleSize = sample;
         Bitmap b;
@@ -306,7 +323,9 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         if (deg != 0) {
             Matrix m = new Matrix();
             m.postRotate(deg);
-            b = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+            Bitmap up = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+            if (up != b) b.recycle();
+            b = up;
         }
         return b;
     }

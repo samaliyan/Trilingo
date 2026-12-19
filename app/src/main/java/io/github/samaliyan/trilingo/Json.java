@@ -233,6 +233,7 @@ final class Json {
                 case 't': b.append('\t'); break;
                 case 'u':
                     if (i + 4 > s.length()) throw err("bad \\u");
+                    for (int k = i; k < i + 4; k++) if (Character.digit(s.charAt(k), 16) < 0) throw err("bad \\u");     // no sign
                     try {
                         b.append((char) Integer.parseInt(s.substring(i, i + 4), 16));
                     } catch (NumberFormatException x) {
@@ -254,7 +255,10 @@ final class Json {
             else break;
         }
         try {
-            return Double.parseDouble(s.substring(st, i));
+            double d = Double.parseDouble(s.substring(st, i));
+            // 1e999 is read as Infinity, which cannot be written back as JSON
+            if (Double.isInfinite(d) || Double.isNaN(d)) throw err("bad number");
+            return d;
         } catch (NumberFormatException x) {
             throw err("bad number");
         }

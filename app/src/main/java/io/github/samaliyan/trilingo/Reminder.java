@@ -39,7 +39,18 @@ public final class Reminder extends BroadcastReceiver {
 
     @Override public void onReceive(Context c, Intent intent) {
         // the course and the saved words are read in the background first (no file read on the main thread)
-        Store.afterLoad(goAsync(), c, () -> remind(c));
+        final PendingResult done = goAsync();
+        final Context app = c.getApplicationContext();
+        new Thread(() -> {
+            // the word lists too, for today's word: waited for here, never on the main thread
+            try {
+                Lexicon.load(app, null);
+                Lexicon.await(4_000);
+            } catch (RuntimeException ignored) {
+                // no word of the day then
+            }
+            Store.afterLoad(done, app, () -> remind(app));
+        }, "reminder-load").start();
     }
 
     private static void remind(Context c) {
@@ -51,7 +62,7 @@ public final class Reminder extends BroadcastReceiver {
         Course.Track t = course.track(learning);
         if (t.day == Progress.day(now) && t.lessonsToday > 0) return;          // done today
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm == null) return;
+        if (nm == null || !nm.areNotificationsEnabled()) return;     // not shown: the week's report waits too
         if (nm.getNotificationChannel(CHANNEL) == null) {
             nm.createNotificationChannel(new NotificationChannel(CHANNEL, c.getString(R.string.learn_reminder),
                     NotificationManager.IMPORTANCE_DEFAULT));
@@ -66,7 +77,6 @@ public final class Reminder extends BroadcastReceiver {
                 : c.getString(R.string.learn_reminder_text, due);
         // and today's word, as on the home page
         Notebook nb = Store.notebook(c);
-        Lexicon.await(5_000);
         String w = WordOfDay.today(Lexicon.levels(learning), Lexicon.dict(learning), store.myLevel(learning), now, x -> nb.isSaved(learning, x));
         if (w != null) text = text + " · " + c.getString(R.string.word_of_day_short, learning == Lang.DE ? Lexicon.germanCase(w) : w);
         // last week's report (once a week): words saved, answers, days, the goal

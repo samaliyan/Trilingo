@@ -70,9 +70,10 @@ public final class PhrasesActivity extends Activity {
         out.putString("query", search != null && situation == null ? search.getText().toString() : query);
     }
 
-    @Override protected void onStop() {
+    @Override protected void onPause() {
+        // here, not in onStop: that runs after the next screen (Listen) has begun to speak
         Speech.stop();
-        super.onStop();
+        super.onPause();
     }
 
     @SuppressWarnings("deprecation")

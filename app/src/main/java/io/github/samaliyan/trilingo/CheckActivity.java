@@ -246,7 +246,10 @@ public final class CheckActivity extends Activity {
             c.setOrientation(LinearLayout.VERTICAL);
             c.setBackground(ui.round(ui.surface, 18));
             c.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(14));
-            String wrong = s.substring(Math.max(0, Math.min(s.length(), i.offset)), Math.max(0, Math.min(s.length(), i.offset + i.length)));
+            // (numbers from the service: a negative or huge one must not end the app)
+            int wa = Math.max(0, Math.min(s.length(), i.offset));
+            int wb = Math.max(wa, (int) Math.min(s.length(), (long) i.offset + i.length));
+            String wrong = s.substring(wa, wb);
             TextView w = ui.text(16, ui.danger, Ui.MEDIUM);
             w.setText(wrong);
             GrammarViews.direction(w, l);

@@ -407,6 +407,8 @@ final class Course {
                 if (out.size() >= 4) break;
                 if (pass == 0 && e.noun != s.noun) continue;                  // like with like first
                 if (out.contains(e.display) || e.word.equalsIgnoreCase(s.word)) continue;
+                // a word with the very meaning shown (die Oma for die Großmutter) would be right too: not offered
+                if (WordQuiz.shown(e.back).equals(meaning(s))) continue;
                 out.add(e.display);
             }
         }
@@ -567,7 +569,11 @@ final class Course {
      */
     void merge(String json) {
         Course other = new Course(null);
-        other.read(json);
+        try {
+            other.read(json);
+        } catch (RuntimeException e) {
+            return;         // a damaged plan in the backup: this phone's plan stays as it is
+        }
         boolean fresh = words.isEmpty();
         for (WordState o : other.words.values()) {
             WordState s = words.get(o.key());
@@ -586,7 +592,7 @@ final class Course {
 
     private void read(String json) {
         Map<String, Object> m = Json.obj(Json.parse(json));
-        if (m == null) return;
+        if (m == null) throw new IllegalArgumentException("not a course");     // kept aside as a damaged file
         Lang l = Lang.of(Json.str(m, "learning"));
         if (l != null && l != Lang.FA) learning = l;
         Map<String, Object> ts = Json.obj(m.get("tracks"));
