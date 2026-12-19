@@ -88,7 +88,7 @@ public final class VerbTest {
                 {"antworten", "antworte, antwortest, antwortet | antwortete | hat geantwortet | antworte"},
                 {"angeln", "angle, angelst, angelt | angelte | hat geangelt | angle"},
                 {"ankern", "ankere, ankerst, ankert | ankerte | hat geankert | ankere"},
-                {"einigen", "einige, einigst, einigt | einigte | hat geeinigt | einig"},
+                {"einigen", "einige, einigst, einigt | einigte | hat geeinigt | einige"},   // -igen keeps the e (1.76)
                 {"herrschen", "herrsche, herrschst, herrscht | herrschte | hat geherrscht | herrsch"},
                 {"abonnieren", "abonniere, abonnierst, abonniert | abonnierte | hat abonniert | abonnier"},
                 {"beinhalten", "beinhalte, beinhaltest, beinhaltet | beinhaltete | hat beinhaltet | beinhalte"},
@@ -125,8 +125,8 @@ public final class VerbTest {
                 // two prefixes, more strong verbs
                 {"missverstehen", "missverstehe, missverstehst, missversteht | missverstand | hat missverstanden | missversteh"},
                 {"misslingen", "misslinge, misslingst, misslingt | misslang | ist misslungen | missling"},
-                {"gebären", "gebäre, gebärst, gebärt | gebar | hat geboren | gebär"},
-                {"genesen", "genese, genest, genest | genas | ist genesen | genes"},
+                {"gebären", "gebäre, gebärst, gebärt | gebar | hat geboren | gebäre"},    // Duden: gebäre! (1.76)
+                {"genesen", "genese, genest, genest | genas | ist genesen | genese"},     // Duden: genese! (1.76)
                 // -ern, -eln imperative
                 {"ändern", "ändere, änderst, ändert | änderte | hat geändert | ändere"},
                 {"wandern", "wandere, wanderst, wandert | wanderte | ist gewandert | wandere"},

@@ -272,8 +272,14 @@ final class LearnerCheck {
             }
             out.addAll(infinitive(s, cl, w));
             out.addAll(GermanCase.check(s, cl, w));
-            if ((i = perfectAux(s, cl, w)) != null) out.add(i);
-            out.addAll(participles(s, cl, w));
+            List<Exercises.Issue> pp = participles(s, cl, w);
+            // the helping verb is judged by the participle as corrected: "Er hat gekommt" is "Er ist gekommen",
+            // not "Er hat gekommen"
+            Tok last = cl.get(cl.size() - 1);
+            String lastPp = last.low;
+            for (Exercises.Issue x : pp) if (x.offset == last.start) lastPp = x.replacements.get(0);
+            if ((i = perfectAux(cl, w, lastPp)) != null) out.add(i);
+            out.addAll(pp);
         }
         // one mistake for a word: the first rule's
         List<Exercises.Issue> kept = new ArrayList<>();
@@ -502,15 +508,15 @@ final class LearnerCheck {
         return p != null && !p.sep.isEmpty() && SEIN_BASES.contains(p.base) && p.insep.isEmpty();
     }
 
-    // Ich habe nach Hause gegangen → bin; Ich bin eine Pizza gegessen → habe
-    private static Exercises.Issue perfectAux(String s, List<Tok> cl, Words w) {
-        Tok last = cl.get(cl.size() - 1);
+    // Ich habe nach Hause gegangen → bin; Ich bin eine Pizza gegessen → habe. {@code last}: the clause's last word,
+    // or the participle it is corrected to
+    private static Exercises.Issue perfectAux(List<Tok> cl, Words w, String last) {
         // the participle of every verb it can come from: gefallen is of gefallen (haben) as well as of fallen (sein)
         String l = null;
         boolean allSein = true, allHaben = true;
-        List<String> from = new ArrayList<>(GermanVerbs.lemmas(last.low));
-        if (!from.contains(last.low)) from.add(last.low);
-        for (String c : from) if (w.verb(c) && last.low.equals(participle(c))) {
+        List<String> from = new ArrayList<>(GermanVerbs.lemmas(last));
+        if (!from.contains(last)) from.add(last);
+        for (String c : from) if (w.verb(c) && last.equals(participle(c))) {
             if (l == null) l = c;
             allSein &= seinVerb(c) && !SEIN_OR_HABEN.contains(c);
             allHaben &= ALWAYS_HABEN.contains(c);
@@ -521,14 +527,14 @@ final class LearnerCheck {
             if (haben(a.low) && allSein) {
                 String to = swap(a.low, HABEN_PRES, HABEN_PAST, SEIN_PRES, SEIN_PAST);
                 return issue(a, a, caseLike(a.text, to), "PERFECT_SEIN",
-                        "„" + l + "“ forms the perfect with „sein“ (a change of place or state): „" + to + " … " + last.low + "“.",
-                        "„" + l + "“ در زمان کامل با „sein“ می‌آید (حرکت یا تغییر حالت): „" + to + " … " + last.low + "“.");
+                        "„" + l + "“ forms the perfect with „sein“ (a change of place or state): „" + to + " … " + last + "“.",
+                        "„" + l + "“ در زمان کامل با „sein“ می‌آید (حرکت یا تغییر حالت): „" + to + " … " + last + "“.");
             }
             if (sein(a.low) && allHaben && personSubject(cl, k)) {
                 String to = swap(a.low, SEIN_PRES, SEIN_PAST, HABEN_PRES, HABEN_PAST);
                 return issue(a, a, caseLike(a.text, to), "PERFECT_HABEN",
-                        "„" + l + "“ forms the perfect with „haben“: „" + to + " … " + last.low + "“.",
-                        "„" + l + "“ در زمان کامل با „haben“ می‌آید: „" + to + " … " + last.low + "“.");
+                        "„" + l + "“ forms the perfect with „haben“: „" + to + " … " + last + "“.",
+                        "„" + l + "“ در زمان کامل با „haben“ می‌آید: „" + to + " … " + last + "“.");
             }
         }
         return null;
@@ -645,7 +651,7 @@ final class LearnerCheck {
             case "CASE_PLACE": return "de-two-way-prepositions";
             case "CASE_OBJECT": return "de-nominative-accusative";
             case "CASE_DATIVE_VERB": return "de-dative-verbs";
-            case "CASE_TWO_OBJECTS": return "de-dative";
+            case "CASE_TWO_OBJECTS": case "WEAK_NOUN": return "de-dative";     // the dative lesson explains weak nouns
             case "ADJECTIVE_ENDING": return "de-adjective-endings";
             case "EN_PAST_TIME": return "en-past-simple-vs-present-perfect";
             case "EN_PLURAL_SUBJECT": return "en-plural";

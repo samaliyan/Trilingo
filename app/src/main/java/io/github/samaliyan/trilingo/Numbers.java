@@ -281,23 +281,61 @@ final class Numbers {
      * "one hundred and five"); else -1.
      */
     static long ofEnglish(String text) {
-        String t = Text.clean(text).toLowerCase(Locale.ROOT);
+        String t = Text.clean(text).toLowerCase(Locale.ROOT).trim();
         if (t.isEmpty()) return -1;
-        long total = 0, cur = 0;
-        boolean any = false;
-        for (String tok : t.split("[ -]+")) {
+        String[] toks = t.split("[ -]+");
+        if (toks.length == 1 && toks[0].equals("zero")) return 0;
+        // The words must follow the order of a written number, or any sequence of number words would add up to
+        // something ("one two" was 3, "hundred hundred" 10000): per group of three digits [a|1-99] hundred,
+        // then tens and ones, then a larger scale word than the one before.
+        long total = 0, cur = 0, lastScale = Long.MAX_VALUE;
+        boolean hundreds = false, tens = false, ones = false, article = false, and = false;
+        String prev = "";
+        for (String tok : toks) {
             int v = java.util.Arrays.asList(EN_ONES).indexOf(tok);
-            int tens = java.util.Arrays.asList(EN_TENS).indexOf(tok);
-            if (tok.equals("and") || tok.equals("a")) continue;       // a hundred, one hundred and five
-            if (v >= 0 && !tok.isEmpty()) cur += v;
-            else if (tens > 0) cur += tens * 10L;
-            else if (tok.equals("hundred")) cur = (cur == 0 ? 1 : cur) * 100;
-            else if (tok.equals("thousand")) { total += (cur == 0 ? 1 : cur) * 1000; cur = 0; }
-            else if (tok.equals("million")) { total += (cur == 0 ? 1 : cur) * 1_000_000; cur = 0; }
-            else return -1;
-            any = true;
+            int ten = java.util.Arrays.asList(EN_TENS).indexOf(tok);
+            long scale = tok.equals("thousand") ? 1000 : tok.equals("million") ? 1_000_000 : 0;
+            if (tok.equals("a")) {                                    // a hundred, a thousand: only to open a group
+                if (article || hundreds || tens || ones || and) return -1;
+                article = true;
+            } else if (tok.equals("and")) {                           // one hundred and five, one thousand and five
+                if (!prev.equals("hundred") && !prev.equals("thousand") && !prev.equals("million")) return -1;
+                and = true;
+            } else if (v >= 1 && v <= 9) {                            // twenty-one, one hundred five, five
+                if (ones || article) return -1;
+                cur += v;
+                ones = true;
+                and = false;
+            } else if (v >= 10) {                                     // eleven, one hundred twelve
+                if (ones || tens || article) return -1;
+                cur += v;
+                ones = true;
+                and = false;
+            } else if (ten > 1) {
+                if (ones || tens || article) return -1;
+                cur += ten * 10L;
+                tens = true;
+                and = false;
+            } else if (tok.equals("hundred")) {                       // nineteen hundred, a hundred, hundred
+                if (hundreds || and) return -1;
+                cur = (cur == 0 ? 1 : cur) * 100;
+                hundreds = true;
+                tens = ones = article = false;
+            } else if (scale > 0) {
+                // a group of 1-999 before it (thousand alone, a thousand), each scale smaller than the last
+                boolean empty = cur == 0;
+                if (scale >= lastScale || and || empty && !article && total > 0 || cur > 999) return -1;
+                total += (empty ? 1 : cur) * scale;
+                lastScale = scale;
+                cur = 0;
+                hundreds = tens = ones = article = false;
+            } else {
+                return -1;                                            // a word that is no number word, or zero
+            }
+            prev = tok;
         }
-        return any ? total + cur : -1;
+        if (article || and) return -1;                                // "a", "five and": unfinished
+        return total + cur;
     }
 
     /** The value of a number lookup: its words in any language up to 1000, or the English words of any size. */

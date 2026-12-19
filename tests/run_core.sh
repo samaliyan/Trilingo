@@ -17,7 +17,8 @@ javac -encoding UTF-8 -Xlint:all -Werror -d "$OUT" $(grep -L -e "^import android
   tests/java/io/github/samaliyan/trilingo/ReviewPlanTest.java \
   tests/java/io/github/samaliyan/trilingo/SpeechRetryTest.java \
   tests/java/io/github/samaliyan/trilingo/SmallFixTest.java \
-  tests/java/io/github/samaliyan/trilingo/ShadowingReadingsTest.java
+  tests/java/io/github/samaliyan/trilingo/ShadowingReadingsTest.java \
+  tests/java/io/github/samaliyan/trilingo/EngineFixTest.java
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.CoreTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.VerbTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.WordsTest
@@ -35,3 +36,4 @@ java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samal
 java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.SpeechRetryTest
 java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.SmallFixTest
 java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.ShadowingReadingsTest
+java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.EngineFixTest

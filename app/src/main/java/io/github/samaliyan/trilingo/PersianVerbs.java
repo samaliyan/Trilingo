@@ -319,6 +319,25 @@ final class PersianVerbs {
     /** Light verbs: after their noun or adjective they take no ب (کار کنم، تمام شود، تبدیل گردد). */
     private static final java.util.Set<String> LIGHT = new java.util.HashSet<>(java.util.Arrays.asList(
             "کردن", "شدن", "نمودن", "گردیدن"));
+    /**
+     * Formal light verbs: گشتن for شدن and ساختن for کردن after an adjective or a verbal noun take no ب either
+     * (تبدیل گردد، آزاد سازد). As full verbs they do: دنبال چیزی بگردم (search), ول بگردم (wander), خانه / فیلم
+     * بسازم (build, make), so those words keep ب.
+     */
+    private static final java.util.Set<String> FORMAL_LIGHT = new java.util.HashSet<>(java.util.Arrays.asList(
+            "گشتن", "ساختن"));
+    private static final java.util.Set<String> NOT_LIGHT_BEFORE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "دنبال", "ول", "دور", "خانه", "فیلم", "ساختمان", "بنا", "پل", "جاده", "آهنگ", "مدل", "لانه", "کشتی",
+            "مجسمه", "ماشین", "دیوار", "شهر", "غذا", "چیزی", "فیلمی"));
+
+    /** Whether the verb is light after the words before it (کار کردن, تبدیل گشتن; not دنبال چیزی گشتن). */
+    private static boolean light(String before, String verb) {
+        if (before.trim().isEmpty()) return false;
+        if (LIGHT.contains(verb)) return true;
+        if (!FORMAL_LIGHT.contains(verb)) return false;
+        for (String w : before.trim().split("[ \u200c]+")) if (NOT_LIGHT_BEFORE.contains(w)) return false;
+        return true;
+    }
     /** Verbs that take ب after the preverb در: دربیایم، دربیاورم، دربروم، دربیفتم. */
     private static final java.util.Set<String> DAR_BE = new java.util.HashSet<>(java.util.Arrays.asList(
             "آمدن", "آوردن", "رفتن", "افتادن"));
@@ -349,8 +368,8 @@ final class PersianVerbs {
         boolean budan = p.verb.equals("بودن") && p.preverb.isEmpty();        // هستم, also in آماده بودن
         boolean dashtan = p.verb.equals("داشتن") && p.preverb.isEmpty() && !apart;   // دارم (no می), also in دوست داشتن
         // ب- in the subjunctive and the imperative: بروم, حرف بزنم, یاد بگیر. Not after a light verb's noun
-        // (کار کنم, تمام شود) and not after a preverb (برگردم), but درآمدن is دربیایم.
-        boolean light = !p.before.isEmpty() && LIGHT.contains(p.verb);
+        // (کار کنم, تمام شود, تبدیل گردد) and not after a preverb (برگردم), but درآمدن is دربیایم.
+        boolean light = light(p.before, p.verb);
         boolean be = p.preverb.isEmpty() ? !light && !apart : p.preverb.equals("در") && DAR_BE.contains(p.verb);
 
         List<Conjugation.Tense> tenses = new ArrayList<>();
