@@ -104,6 +104,38 @@ final class Numbers {
         }
     }
 
+    /**
+     * The other ways a year is said, besides the number itself: 1999 → nineteen ninety-nine /
+     * neunzehnhundertneunundneunzig, 2024 → twenty twenty-four, two thousand and twenty-four / zwanzig
+     * vierundzwanzig, 1905 → nineteen oh five. Only for 1100 to 2099 (and only English and German); else none.
+     */
+    static java.util.List<String> yearWords(long n, Lang l) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        if (n < 1100 || n > 2099 || l == Lang.FA) return out;
+        long hi = n / 100, lo = n % 100;
+        if (l == Lang.DE) {
+            if (n < 2000) out.add(german(hi) + "hundert" + (lo == 0 ? "" : german(lo)));
+            else if (lo >= 10) out.add("zwanzig " + german(lo));
+            return out;
+        }
+        if (n >= 2000 && n < 2010) {
+            if (lo > 0) {
+                out.add("two thousand and " + english(lo));
+                out.add("twenty oh " + english(lo));
+            }
+            return out;
+        }
+        if (lo == 0) out.add(english(hi) + " hundred");
+        else if (lo < 10) out.add(english(hi) + " oh " + english(lo));
+        else out.add(english(hi) + " " + english(lo));
+        // "two thousand and twenty-four", "one thousand nine hundred and ninety-nine": the British "and"
+        if (lo > 0) {
+            String plain = english(n), tail = english(lo);
+            out.add(plain.substring(0, plain.length() - tail.length()) + "and " + tail);
+        }
+        return out;
+    }
+
     /** The ordinal: eighth / achte / هشتم. */
     static String ordinal(long n, Lang l) {
         if (n < 0 || n > MAX) return "";
