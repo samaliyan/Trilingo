@@ -87,6 +87,7 @@
     <string name="shadow_average">Your average: %1$d%%</string>
     <string name="shadow_well">%1$d of %2$d sentences said well</string>
     <string name="shadow_none_tried">No sentence was tried this time.</string>
+    <string name="shadow_none_judged">The sentences you tried could not be scored.</string>
     <string name="shadow_this">Shadow this sentence</string>
     <string name="reader_tile">Read your own texts</string>
     <string name="reader_tile_note">An article, a web page, a book (EPUB, PDF): new words in blue, a tap for the meaning</string>

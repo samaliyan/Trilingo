@@ -52,6 +52,16 @@ public class ShadowingReadingsTest {
         oClock();
         safeFallback();
         speed();
+        joinersDoNotGlue();
+        codesBeforeNumbers();
+        stillRight();
+        leadingHalfOrQuarter();
+        moneyWithoutCentsHeardWithCents();
+        moreThanTheNumber();
+        consumedWhole();
+        newReadings();
+        closeOnlyForAnotherNumber();
+        repeatedNumber();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -165,8 +175,10 @@ public class ShadowingReadingsTest {
     }
 
     static void ordinals() {
-        right("Ich habe am 3. Oktober Geburtstag.", Lang.DE, "ich habe am 3. Oktober Geburtstag", "ich habe am dritten Oktober Geburtstag",
-                "ich habe am dritte Oktober Geburtstag");
+        right("Ich habe am 3. Oktober Geburtstag.", Lang.DE, "ich habe am 3. Oktober Geburtstag", "ich habe am dritten Oktober Geburtstag");
+        // after "am" the ending is -en: "dritte" is the same day said with another ending, close (as written "dritten" heard "dritte")
+        sameMark("Ich habe am 3. Oktober Geburtstag.", "3", "Ich habe am dritten Oktober Geburtstag.", "dritten", Lang.DE,
+                "ich habe am dritte Oktober Geburtstag", Shadowing.CLOSE);
         notRight("Ich habe am 3. Oktober Geburtstag.", "3", Lang.DE, "ich habe am drei Oktober Geburtstag");
         right("Der 1. Mai ist frei.", Lang.DE, "der erste Mai ist frei", "der 1. Mai ist frei");
         right("Wir wohnen im 2. Stock.", Lang.DE, "wir wohnen im zweiten Stock", "wir wohnen im 2. Stock");
@@ -207,11 +219,16 @@ public class ShadowingReadingsTest {
         eq(100, r.percent, "unsure words not heard: not wrong");
 
         // heard another way: left out (the rest is all right); heard as written: right
-        sure("Das Spiel endet 2:1.", "2", Lang.DE, "das Spiel endet zwei zu eins", Shadowing.SKIPPED);
+        // a number in it heard by itself in words is right (as before the readings); "zu" between is extra
+        sure("Das Spiel endet 2:1.", "2", Lang.DE, "das Spiel endet zwei zu eins", Shadowing.RIGHT);
+        sure("Das Spiel endet 2:1.", "1", Lang.DE, "das Spiel endet zwei zu drei", Shadowing.SKIPPED);
         sure("Das Spiel endet 2:1.", "2", Lang.DE, "das Spiel endet 2:1", Shadowing.RIGHT);
         sure("Das Spiel endet 2:1.", "1", Lang.DE, "das Spiel endet 2:1", Shadowing.RIGHT);
         sure("The score was 2:1.", "1", Lang.EN, "the score was 2-1", Shadowing.RIGHT);
-        sure("The score was 2:1.", "2", Lang.EN, "the score was two to one", Shadowing.SKIPPED);
+        sure("The score was 2:1.", "2", Lang.EN, "the score was two to one", Shadowing.RIGHT);
+        sure("We moved in 2002 2014.", "2002", Lang.EN, "we moved in twenty oh two two thousand fourteen", Shadowing.RIGHT);
+        right("Ich habe 65 18,76 € gezahlt.", Lang.DE, "ich habe fünfundsechzig achtzehn Euro und sechsundsiebzig Cent gezahlt");
+        right("I have 11 $5.75.", Lang.EN, "I have 11 five dollars and seventy-five cents");
         sure("Room 4b is on the left.", "4b", Lang.EN, "room four b is on the left", Shadowing.SKIPPED);
         sure("Room 4b is on the left.", "4b", Lang.EN, "room 4b is on the left", Shadowing.RIGHT);
         sure("Room 4b is on the left.", "4b", Lang.EN, "room 4 b is on the left", Shadowing.RIGHT);
@@ -397,7 +414,8 @@ public class ShadowingReadingsTest {
     static void nothingToJudge() {
         Shadowing.Result r = score("B2 C1 3a.", "xyz", Lang.DE);
         eq(false, r.judged, "garbage heard for only unsure words: not judged");
-        ok(r.percent < Shadowing.GOOD, "not judged is no pass (" + r.percent + ")");
+        eq(0, r.percent, "not judged: no score");
+        eq("[-1, -1, -1]", Arrays.toString(r.marks), "not judged: every word left out");
         r = score("B2 C1 3a.", "B2 C1 3a", Lang.DE);
         eq(true, r.judged, "heard as written: judged");
         eq(100, r.percent, "heard as written: 100");
@@ -439,7 +457,11 @@ public class ShadowingReadingsTest {
                 "am 4.5.2024 um 8:30 Uhr zahlte er 4,50 €", "am 3.5.2023 um 7:31 Uhr zahlt er 3,51 €", "am 1 3.5.2024 1 um 7:30 Uhr 1 zahlt er 3,50 Dollar");
         Shadowing.score(s, g, Lang.DE);
         long t = System.nanoTime();
-        for (int i = 0; i < 5; i++) Shadowing.score(s, g, Lang.DE);
+        Shadowing.Result best = null;
+        for (int i = 0; i < 5; i++) best = Shadowing.score(s, g, Lang.DE);
+        // the first guess: all right but "zahlt" for "zahlte" (close); the extra ones are free
+        eq(g.get(0), best.heard, "worst case: the best guess found");
+        eq("[2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2]", Arrays.toString(best.marks), "worst case: its marks");
         long ms = (System.nanoTime() - t) / 5_000_000;
         System.out.println("shadowing worst case: " + ms + " ms");
         // the bound is loose so that a slow build machine does not fail it; the time is printed above
@@ -452,5 +474,175 @@ public class ShadowingReadingsTest {
         ms = (System.nanoTime() - t) / 1_000_000;
         eq(100, r.percent, "a long heard text: the sentence in it found");
         ok(ms < 2000, "a long heard text: bounded work (" + ms + " ms)");
+    }
+
+    /** The written word {@code word} gets {@code mark}, and the sentence as a whole the same score as {@code other} with {@code otherWord}. */
+    static void sameMark(String sentence, String word, String other, String otherWord, Lang l, String heard, int mark) {
+        Shadowing.Result r = score(sentence, heard, l), o = score(other, heard, l);
+        eq(mark, r.marks[Stories.words(sentence).indexOf(word)], "\"" + word + "\" in \"" + sentence + "\" heard \"" + heard + "\" " + Arrays.toString(r.marks));
+        eq(mark, o.marks[Stories.words(other).indexOf(otherWord)], "\"" + otherWord + "\" in \"" + other + "\" heard \"" + heard + "\" " + Arrays.toString(o.marks));
+        eq(o.percent, r.percent, "the same score: \"" + sentence + "\" and \"" + other + "\" heard \"" + heard + "\"");
+    }
+
+    /** Only the written words listed are not right ({@code missed}); every other word is right. */
+    static void onlyMissed(String sentence, Lang l, String heard, String... missed) {
+        Shadowing.Result r = score(sentence, heard, l);
+        List<String> w = Stories.words(sentence), m = Arrays.asList(missed);
+        for (int i = 0; i < w.size(); i++)
+            eq(m.contains(w.get(i)) ? Shadowing.MISSED : Shadowing.RIGHT, r.marks[i],
+                    "\"" + w.get(i) + "\" in \"" + sentence + "\" heard \"" + heard + "\" " + Arrays.toString(r.marks));
+    }
+
+    /**
+     * A word such as "to", "and", "nach" between two numbers does not make them one number: only "till", "or",
+     * "bis" (said another way) is missed, the numbers themselves are right.
+     */
+    static void joinersDoNotGlue() {
+        onlyMissed("I work from 8 till 9.", Lang.EN, "I work from eight to nine", "till");
+        onlyMissed("Ich arbeite von 8 bis 9 Uhr.", Lang.DE, "ich arbeite von acht vor neun Uhr", "bis");
+        onlyMissed("I need 2 or 3.", Lang.EN, "I need two and three", "or");
+        onlyMissed("I need 2 or 3.", Lang.EN, "I need two to three", "or");
+        onlyMissed("Ich brauche 2 oder 3.", Lang.DE, "ich brauche zwei nach drei", "oder");
+        onlyMissed("Wait 5 minutes or 10.", Lang.EN, "wait five oh ten", "minutes", "or");
+        onlyMissed("I'll be there in 2 or 3 minutes.", Lang.EN, "I'll be there in two three minutes", "or");
+    }
+
+    /** A code read letter by letter ("B two") before a number: the number after it is its own. */
+    static void codesBeforeNumbers() {
+        right("I passed B2 and 3 more exams.", Lang.EN, "I passed B two and three more exams", "I passed B2 and three more exams");
+        right("Nimm die U2 nach 3 Stationen.", Lang.DE, "nimm die U zwei nach drei Stationen", "nimm die U2 nach drei Stationen");
+        right("Take the M5 to 3 stops.", Lang.EN, "take the M five to three stops");
+        right("Gate B12 to 3.", Lang.EN, "gate B twelve to three");
+        right("The score was 2:1, 3 times.", Lang.EN, "the score was two one three times");
+        right("Er hat B1 und die erste Prüfung.", Lang.DE, "er hat B eins und die erste Prüfung");
+    }
+
+    /** Sentences said right stay right (the list of the reviews). */
+    static void stillRight() {
+        right("Ich habe 2 Kinder und 3 Katzen.", Lang.DE, "ich habe zwei Kinder und drei Katzen", "ich habe 2 Kinder und 3 Katzen");
+        right("Ich habe 2 oder 3 Äpfel.", Lang.DE, "ich habe zwei oder drei Äpfel");
+        right("Ich habe zwei oder drei Äpfel.", Lang.DE, "ich habe zwei oder drei Äpfel");
+        right("I want 1 or 2.", Lang.EN, "I want one or two");
+        right("I want one or two.", Lang.EN, "I want one or two");
+        right("Seite 12, Zeile 3.", Lang.DE, "Seite zwölf Zeile drei", "Seite 12 Zeile 3");
+        right("Ich arbeite 7 Tage die Woche.", Lang.DE, "ich arbeite sieben Tage die Woche");
+        right("Am 3. und 4. Mai.", Lang.DE, "am dritten und vierten Mai", "am 3. und 4. Mai");
+        right("Between 5 and 10.", Lang.EN, "between five and ten", "between 5 and 10");
+        right("I work from 9 to 5.", Lang.EN, "I work from nine to five", "I work from 9 to 5");
+        right("Ich komme um 8 oder 9 Uhr.", Lang.DE, "ich komme um acht oder neun Uhr", "ich komme um 8 oder 9 Uhr");
+        right("Bus 7 um 7:30.", Lang.DE, "Bus sieben um sieben Uhr dreißig", "Bus 7 um 7:30");
+        right("Der Bus 7 kommt um 7:30.", Lang.DE, "der Bus sieben kommt um halb acht");
+        right("Zimmer 12 im 3. Stock.", Lang.DE, "Zimmer zwölf im dritten Stock");
+        right("Nummer 1.", Lang.DE, "Nummer eins");
+        right("Nummer eins.", Lang.DE, "Nummer eins");
+        right("Das erste Mal.", Lang.DE, "das erste Mal");
+        right("Einer von beiden.", Lang.DE, "einer von beiden");
+        right("Ein Mann kommt.", Lang.DE, "ein Mann kommt");
+        right("One of them.", Lang.EN, "one of them");
+        right("An apple.", Lang.EN, "an apple");
+        right("Es ist 7:30 Uhr.", Lang.DE, "es ist halb acht");
+        right("Der Bus kommt um 8:15 Uhr.", Lang.DE, "der Bus kommt um Viertel nach acht Uhr");
+        right("He has 2 and a half dogs.", Lang.EN, "he has two and a half dogs");
+        right("Es ist halb 8.", Lang.DE, "es ist halb acht", "es ist 7:30");
+        right("It's quarter to 8.", Lang.EN, "it's quarter to eight", "it's 7:45");
+        right("Um 7:30 Uhr 2 Mal.", Lang.DE, "um halb acht zwei Mal");
+        right("From 7 to 7:30.", Lang.EN, "from seven to half past seven", "from 7 to 7:30");
+        right("It is 7:30.", Lang.EN, "it is 7:30 7:30");
+        right("Halb so viel.", Lang.DE, "halb so viel");
+    }
+
+    /** Halb, Viertel, half past, quarter to before a number make it another time: not the hour written. */
+    static void leadingHalfOrQuarter() {
+        notRight("Wir treffen uns um 7.", "7", Lang.DE, "wir treffen uns um halb sieben");
+        notRight("Wir treffen uns um 7 Uhr.", "7", Lang.DE, "wir treffen uns um halb sieben Uhr");
+        notRight("Wir treffen uns um 7 Uhr.", "7", Lang.DE, "wir treffen uns um viertel vor sieben");
+        notRight("Wir treffen uns um 8:00.", "8", Lang.DE, "wir treffen uns um halb acht");
+        notRight("Wir treffen uns um 8:00.", "8", Lang.DE, "wir treffen uns um Viertel nach acht");
+        notRight("Wir treffen uns um 8:00.", "8", Lang.DE, "wir treffen uns um dreiviertel acht");
+        notRight("We meet at 7.", "7", Lang.EN, "we meet at half past seven");
+        notRight("We meet at 7.", "7", Lang.EN, "we meet at quarter to seven");
+        notRight("We meet at 7:00.", "7", Lang.EN, "we meet at quarter past seven");
+    }
+
+    /** A sum written without cents, heard with a number after the currency: another sum. */
+    static void moneyWithoutCentsHeardWithCents() {
+        notRight("Es kostet 3 €.", "3", Lang.DE, "es kostet drei Euro fünfzig");
+        notRight("Es kostet 3 €.", "3", Lang.DE, "es kostet drei Euro und fünfzig Cent");
+        notRight("It costs $3.", "3", Lang.EN, "it costs three dollars fifty");
+        notRight("It costs $3.", "3", Lang.EN, "it costs three dollars and fifty cents");
+        // "and" with nothing after it adds nothing
+        right("It costs $3.", Lang.EN, "it costs three dollars and");
+        right("Es kostet 3 €.", Lang.DE, "es kostet drei Euro und");
+    }
+
+    /** A half, a compound said in two words, a minus: more than the number written. */
+    static void moreThanTheNumber() {
+        notRight("It takes 3 hours.", "3", Lang.EN, "it takes three and a half hours");
+        notRight("Es dauert 3 Stunden.", "3", Lang.DE, "es dauert drei einhalb Stunden");
+        notRight("Ich habe 2 Kinder.", "2", Lang.DE, "ich habe zwei und zwanzig Kinder");
+        notRight("Ich habe 2 Kinder.", "2", Lang.DE, "ich habe zwei hundert Kinder");
+        notRight("I have 2 kids.", "2", Lang.EN, "I have two hundred kids");
+        notRight("Es ist 3 Grad.", "3", Lang.DE, "es ist minus drei Grad");
+        notRight("It is 3 degrees.", "3", Lang.EN, "it is minus three degrees");
+        notRight("I have 1 book.", "1", Lang.EN, "I have twenty one books");
+        notRight("My birthday is on the 1st of May.", "1st", Lang.EN, "my birthday is on the twenty first of May");
+    }
+
+    /** A time, a sum, a decimal written: the one heard must be that one as a whole. */
+    static void consumedWhole() {
+        notRight("The baby weighs 2.5 kilos.", "5", Lang.EN, "the baby weighs two point five five kilos");
+        notRight("Das Kind wiegt 2,5 Kilo.", "5", Lang.DE, "das Kind wiegt zwei Komma fünf fünf Kilo");
+        notRight("It costs $3.50.", "50", Lang.EN, "it costs three dollars fifty five");
+        notRight("It costs $3.50.", "50", Lang.EN, "it costs three fifty five");
+        notRight("Der Kurs beginnt um 7:30 Uhr.", "30", Lang.DE, "der Kurs beginnt um sieben Uhr fünfunddreißig");
+        right("Das Brot kostet 3,50 €.", Lang.DE, "das Brot kostet 3 € 50");
+    }
+
+    /** More ways to say a number: hundert, a hundred, a dollar, ein Meter achtzig, digits for number words. */
+    static void newReadings() {
+        right("Er hat 1000 Euro.", Lang.DE, "er hat tausend Euro", "er hat eintausend Euro", "er hat 1000 Euro");
+        right("Ich habe 105 Bücher.", Lang.DE, "ich habe hundertfünf Bücher", "ich habe einhundertfünf Bücher");
+        right("I have 102 books.", Lang.EN, "I have a hundred and two books", "I have one hundred and two books", "I have a hundred two books");
+        right("He has 1000 dollars.", Lang.EN, "he has a thousand dollars", "he has one thousand dollars");
+        right("Er ist 1,80 m groß.", Lang.DE, "er ist ein Meter achtzig groß", "er ist eins achtzig groß", "er ist 1,80 m groß");
+        right("I'm 1.80 m tall.", Lang.EN, "I'm one eighty tall", "I'm one meter eighty tall", "I'm 1.80 m tall");
+        right("It costs $1.50.", Lang.EN, "it costs a dollar fifty", "it costs one dollar fifty");
+        right("It costs $1.", Lang.EN, "it costs a dollar");
+        right("Eins, zwei, drei, los!", Lang.DE, "1 2 3 los", "eins zwei drei los");
+        notRight("Er hat 1000 Euro.", "1000", Lang.DE, "er hat zehntausend Euro");
+        notRight("I have 102 books.", "102", Lang.EN, "I have a hundred and three books");
+        notRight("Er ist 1,80 m groß.", "80", Lang.DE, "er ist ein Meter siebzig groß");
+    }
+
+    /**
+     * Never close only for a number heard as another number. The same number with another ending is close, and
+     * a word that is no number in the sentence is close as any word ("achten" the verb, "seconds", "Tausende").
+     */
+    static void closeOnlyForAnotherNumber() {
+        sure2("Wir achten auf die Kinder.", "achten", Lang.DE, "wir achtet auf die Kinder", Shadowing.CLOSE);
+        sure2("Wait a second.", "second", Lang.EN, "wait a seconds", Shadowing.CLOSE);
+        sure2("Tausende Menschen.", "Tausende", Lang.DE, "tausend Menschen", Shadowing.CLOSE);
+        sure2("Hundreds of people.", "Hundreds", Lang.EN, "hundred of people", Shadowing.CLOSE);
+        sure2("Erste Hilfe.", "Erste", Lang.DE, "ersten Hilfe", Shadowing.CLOSE);
+        sure2("Der erste Tag.", "erste", Lang.DE, "der erster Tag", Shadowing.CLOSE);
+        sameMark("Am 3. Mai.", "3", "Am dritten Mai.", "dritten", Lang.DE, "am dritte Mai", Shadowing.CLOSE);
+        sure2("Am 3. Mai.", "3", Lang.DE, "am dreizehnten Mai", Shadowing.MISSED);
+        sure2("Am dritten Mai.", "dritten", Lang.DE, "am dreizehnten Mai", Shadowing.MISSED);
+    }
+
+    /** The written word {@code word} gets {@code mark}; the others are right. */
+    static void sure2(String sentence, String word, Lang l, String heard, int mark) {
+        Shadowing.Result r = score(sentence, heard, l);
+        List<String> w = Stories.words(sentence);
+        for (int i = 0; i < w.size(); i++)
+            eq(w.get(i).equals(word) ? mark : Shadowing.RIGHT, r.marks[i],
+                    "\"" + w.get(i) + "\" in \"" + sentence + "\" heard \"" + heard + "\" " + Arrays.toString(r.marks));
+    }
+
+    /** A number said twice costs nothing. */
+    static void repeatedNumber() {
+        right("Ich habe 2 Kinder.", Lang.DE, "ich habe zwei zwei Kinder");
+        right("I have 2 cats.", Lang.EN, "I have 2 2 cats", "I have two cats two");
+        right("I have 3 cats.", Lang.EN, "I have three three cats");
     }
 }

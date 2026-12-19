@@ -25,7 +25,8 @@ import java.util.List;
  * Shadowing, as speaking coaches teach it: a sentence is said by the voice (also slowly), the learner says it
  * right after, the phone's speech recognition writes what it understood and every word of the sentence is
  * marked: understood (green), nearly (amber) or not understood (red, with a tap to hear it alone). Each
- * sentence can be tried again; its best try counts. The text can be hidden, to repeat from the ear only.
+ * sentence can be tried again; its best try counts, also one scored after the learner moved on. The text can be
+ * hidden, to repeat from the ear only.
  * Eight sentences of the graded stories and the situation phrases up to the learner's level, or the one
  * sentence it was opened with ({@link #EXTRA_SENTENCE}).
  */
@@ -42,8 +43,15 @@ public final class ShadowingActivity extends Activity {
     private int at;
     /** The best score of each sentence of the round (-1: not tried, or only tries the app could not judge). */
     private int[] best = new int[0];
-    /** Each sentence of the round counted on the progress page already (once each). */
-    private boolean[] recorded = new boolean[0];
+    /**
+     * How each sentence of the round counts on the progress page: {@link #NOT_YET}, {@link #SAID_BADLY} or
+     * {@link #SAID_WELL}. A sentence counts once; a better try scored after that (it was still on the way, or the
+     * learner came back to the screen) turns "said badly" into "said well", never the other way.
+     */
+    private int[] recorded = new int[0];
+    private static final int NOT_YET = 0, SAID_BADLY = 1, SAID_WELL = 2;
+    /** Each sentence of the round with a try scored, also one the app could not judge (it was tried all the same). */
+    private boolean[] tried = new boolean[0];
     /** The last try of the sentence shown (null: none yet). */
     private Shadowing.Result last;
     private boolean hideText, voiceAnswered;
@@ -92,6 +100,9 @@ public final class ShadowingActivity extends Activity {
         out.putLong("seed", seed);
         out.putInt("at", at);
         out.putIntArray("best", best);
+        // what counts already: a screen made again (turned, or the app reopened) must not count a sentence twice
+        out.putIntArray("recorded", recorded);
+        out.putBooleanArray("tried", tried);
     }
 
     @Override protected void onStop() {
@@ -125,12 +136,16 @@ public final class ShadowingActivity extends Activity {
         queue.clear();
         for (int i : SentenceDrills.round(pool.size(), Math.min(N, pool.size()), seed)) queue.add(pool.get(i));
         best = new int[queue.size()];
-        recorded = new boolean[queue.size()];
+        recorded = new int[queue.size()];
+        tried = new boolean[queue.size()];
         java.util.Arrays.fill(best, -1);
         at = 0;
         if (saved != null) {
-            int[] b = saved.getIntArray("best");
+            int[] b = saved.getIntArray("best"), r = saved.getIntArray("recorded");
+            boolean[] t = saved.getBooleanArray("tried");
             if (b != null && b.length == best.length) best = b;
+            if (r != null && r.length == recorded.length) recorded = r;
+            if (t != null && t.length == tried.length) tried = t;
             at = Math.max(0, Math.min(saved.getInt("at"), queue.size()));
         }
         last = null;
@@ -188,26 +203,32 @@ public final class ShadowingActivity extends Activity {
         List<String> g = new ArrayList<>(guesses);
         new Thread(() -> {
             Shadowing.Result r = scoreSafely(text, g, l);
-            runOnUiThread(() -> scored(r, ticket, ofRound, sentence));
+            if (r != null) runOnUiThread(() -> scored(r, ticket, ofRound, sentence));
         }, "shadowing").start();
     }
 
     /**
-     * The score of a try, never an exception: one thrown here, on its own thread, would close the app. Should
-     * scoring by readings fail (it should not), the words are compared as written; should that fail too, the try
-     * shows every word missed rather than nothing.
+     * The score of a try, never an exception: anything thrown here, on its own thread, would close the app
+     * (an error as much as an exception, hence Throwable). Should scoring by readings fail (it should not), the
+     * words are compared as written; should that fail too, the try shows every word missed; should even that
+     * fail, null: no try, as when nothing was heard.
      */
     private static Shadowing.Result scoreSafely(String text, List<String> guesses, Lang l) {
         try {
             return Shadowing.score(text, guesses, l);
-        } catch (RuntimeException | StackOverflowError | OutOfMemoryError e) {
+        } catch (Throwable e) {
             System.err.println("Trilingo: shadowing scoring failed: " + e);
         }
         try {
             return Shadowing.plain(text, guesses, l);
-        } catch (RuntimeException e) {
+        } catch (Throwable e) {
             System.err.println("Trilingo: shadowing plain scoring failed: " + e);
+        }
+        try {
             return Shadowing.plain(text, null, l);
+        } catch (Throwable e) {
+            System.err.println("Trilingo: shadowing could not be scored at all: " + e);
+            return null;
         }
     }
 
@@ -216,18 +237,27 @@ public final class ShadowingActivity extends Activity {
         if (ofRound != round || sentence >= best.length) return;               // a new round: no sentence of it
         if (!isFinishing() && !isDestroyed() && ticket == scoring && sentence == at) {
             last = r;
+            tried[at] = true;
             // a try the app cannot judge (nothing in the sentence it can score) is shown, but neither passes nor fails
             if (r.judged) best[at] = Math.max(best[at], r.percent);
             if (r.judged && r.percent >= Shadowing.GOOD) Feel.right(page.content);
+            // counted already (the learner left the app and came back): a good try now counts as said well
+            better(at);
             render();
             page.scroll.post(() -> page.scroll.scrollTo(0, 0));
             return;
         }
         // turned: the new screen keeps the best scores saved before this try, and counts its own
-        if (isChangingConfigurations() || !r.judged) return;
+        if (isChangingConfigurations()) return;
         // the learner moved on (Next, or left the screen) while it was scored: the try still counts for its sentence
-        best[sentence] = Math.max(best[sentence], r.percent);
-        if (sentence != at || isFinishing() || isDestroyed()) record(sentence);
+        tried[sentence] = true;
+        if (r.judged) best[sentence] = Math.max(best[sentence], r.percent);
+        if (sentence != at || isFinishing() || isDestroyed()) {
+            record(sentence);
+            better(sentence);
+        }
+        // the round's summary is on the screen already: it shows this try too
+        if (at >= queue.size() && !isFinishing() && !isDestroyed()) render();
     }
 
     private void next() {
@@ -250,9 +280,20 @@ public final class ShadowingActivity extends Activity {
      * the app could not judge does not count: it was neither said well nor badly.
      */
     private void record(int sentence) {
-        if (sentence >= queue.size() || sentence >= best.length || recorded[sentence] || best[sentence] < 0) return;
-        recorded[sentence] = true;
-        Store.notebook(this).practiced(best[sentence] >= Shadowing.GOOD, System.currentTimeMillis());
+        if (sentence >= queue.size() || sentence >= best.length || recorded[sentence] != NOT_YET || best[sentence] < 0) return;
+        boolean well = best[sentence] >= Shadowing.GOOD;
+        recorded[sentence] = well ? SAID_WELL : SAID_BADLY;
+        Store.notebook(this).practiced(well, System.currentTimeMillis());
+    }
+
+    /**
+     * A sentence counted as said badly whose best try is good now: it counts as said well instead (still once).
+     * Its tries are not counted again: only the verdict changes, as a word answered wrong that was right after all.
+     */
+    private void better(int sentence) {
+        if (sentence >= recorded.length || recorded[sentence] != SAID_BADLY || best[sentence] < Shadowing.GOOD) return;
+        recorded[sentence] = SAID_WELL;
+        Store.notebook(this).rightAfterAll(System.currentTimeMillis());
     }
 
     @Override protected void onPause() {
@@ -434,20 +475,27 @@ public final class ShadowingActivity extends Activity {
         return b;
     }
 
+    /**
+     * The round's summary: the average of the sentences the app could judge, and how many of the sentences tried
+     * were said well. A sentence whose tries could not be judged was tried all the same (it counts among the
+     * tried, never as said well), but has no score to average.
+     */
     private void done(LinearLayout c) {
-        int tried = 0, sum = 0, well = 0;
-        for (int b : best)
-            if (b >= 0) {
-                tried++;
-                sum += b;
-                if (b >= Shadowing.GOOD) well++;
-            }
+        int count = 0, judged = 0, sum = 0, well = 0;
+        for (int i = 0; i < best.length; i++) {
+            if (best[i] >= 0 || i < tried.length && tried[i]) count++;
+            if (best[i] < 0) continue;
+            judged++;
+            sum += best[i];
+            if (best[i] >= Shadowing.GOOD) well++;
+        }
         TextView t = ui.text(20, ui.text, Ui.MEDIUM);
-        t.setText(tried == 0 ? getString(R.string.shadow_none_tried) : getString(R.string.shadow_average, Math.round(sum / (float) tried)));
+        t.setText(count == 0 ? getString(R.string.shadow_none_tried) : judged == 0 ? getString(R.string.shadow_none_judged)
+                : getString(R.string.shadow_average, Math.round(sum / (float) judged)));
         c.addView(t, Page.full(ui.dp(8), ui.dp(6)));
-        if (tried > 0) {
+        if (count > 0) {
             TextView n = ui.text(14, ui.sub, Ui.REGULAR);
-            n.setText(getString(R.string.shadow_well, well, tried));
+            n.setText(getString(R.string.shadow_well, well, count));
             c.addView(n, Page.full(0, ui.dp(16)));
         }
         LinearLayout row = new LinearLayout(this);
