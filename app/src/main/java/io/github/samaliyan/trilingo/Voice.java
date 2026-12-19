@@ -169,8 +169,11 @@ final class Voice {
         startRecording();
     }
 
-    /** From the activity's onRequestPermissionsResult. */
-    void permissionResult(boolean granted) {
+    /**
+     * From the activity's onRequestPermissionsResult. {@code answered}: false when the question was cancelled
+     * (Android gives no answer then); a refusal that Android will not ask again offers the app's settings.
+     */
+    void permissionResult(boolean granted, boolean answered) {
         boolean wanted = recordAfterPermission;
         recordAfterPermission = false;
         if (granted && wanted && recorder == null) {
@@ -178,7 +181,11 @@ final class Voice {
                 if (askedFor != null && askedFor.equals(shownFor)) startRecording();
             }
             else recordWhenShownUntil = android.os.SystemClock.uptimeMillis() + 10_000;     // the screen is still being made
-        } else if (!granted) Toast.makeText(act, R.string.mic_denied, Toast.LENGTH_LONG).show();
+        } else if (!granted) {
+            // a cancelled question says nothing about "don't ask again": only the short note then
+            if (answered) Permissions.refused(act, Manifest.permission.RECORD_AUDIO, R.string.mic_denied, R.string.mic_denied_forever);
+            else if (!act.isFinishing()) Toast.makeText(act, R.string.mic_denied, Toast.LENGTH_LONG).show();
+        }
     }
 
     /** True while the microphone question is open (for the screen's saved state). */

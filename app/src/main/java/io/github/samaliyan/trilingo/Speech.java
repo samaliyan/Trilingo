@@ -1,11 +1,15 @@
 package io.github.samaliyan.trilingo;
 
+import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
 import android.widget.Toast;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
@@ -16,6 +20,12 @@ import java.util.Set;
  * One text-to-speech voice for the whole app, made the first time something is read aloud and kept for
  * the life of the process (so the many small speaker buttons do not each start the engine). All calls
  * come from the screen thread.
+ * <p>
+ * The engine can also stop working after it started (its service crashed, was updated or was killed to free
+ * memory): then every request is refused and the app would stay silent. A refused text is therefore said once
+ * more with a fresh engine, and if that fails too, the screen that asked shows a message with a button to the
+ * phone's voice settings ({@link SpeechRetry} decides which, and that the message is not repeated on every
+ * tap). The screen is the context the caller passed; it is only held weakly while the engine restarts.
  */
 final class Speech {
     private static TextToSpeech tts;
@@ -146,20 +156,31 @@ final class Speech {
 
     /** As above, with an accent of the language when the phone has a voice for it (Locale.UK, Locale.US). */
     static void speak(Context c, String text, Lang l, float rate, Locale accent) {
+        speak(c.getApplicationContext(), screenOf(c), text, l, rate, accent, false);
+    }
+
+    /**
+     * {@code app}: the application context (kept by the waiting request, which may outlive a screen);
+     * {@code screen}: the screen that asked, for the message when the engine keeps failing (null: none);
+     * {@code secondTry}: this is the one new attempt with a fresh engine after a refusal.
+     */
+    private static void speak(Context app, WeakReference<Activity> screen, String text, Lang l, float rate, Locale accent,
+                              boolean secondTry) {
         endRun(false);
         if (text == null || l == null) return;
         String t = text.trim();
         if (t.isEmpty()) return;
         if (t.length() > 3900) t = t.substring(0, 3900);   // longer than the engine accepts
-        Context app = c.getApplicationContext();
+        final String said = t;
         init(app);
         if (failed || tts == null) {
-            Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+            // the fresh engine did not even start: the voice is broken, not just this text
+            if (secondTry) failedToSay(app, screen, true, null);
+            else Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
             return;
         }
         if (!ready) {
-            final String said = t;
-            pending = () -> speak(app, said, l, rate, accent);
+            pending = () -> speak(app, screen, said, l, rate, accent, secondTry);
             return;
         }
         if (!available.contains(l)) {
@@ -170,14 +191,15 @@ final class Speech {
         // setSpeechRate replaces the rate chosen in the phone's settings: the rate asked for is relative to it,
         // and that rate (not 1) is set back afterwards
         float normal = otherRate ? systemRate(app) : 1f;
+        int queued;
         try {
             Locale use = accent != null && tts.isLanguageAvailable(accent) >= TextToSpeech.LANG_COUNTRY_AVAILABLE ? accent : locale(l);
             tts.setLanguage(use);
             // the engine takes the rate with the text when it is queued, so it is set back right after
             if (otherRate) tts.setSpeechRate(rate * normal);
-            tts.speak(t, TextToSpeech.QUEUE_FLUSH, null, "trilingo-speech");
+            queued = tts.speak(said, TextToSpeech.QUEUE_FLUSH, null, "trilingo-speech");
         } catch (RuntimeException e) {
-            Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+            queued = TextToSpeech.ERROR;
         } finally {
             if (otherRate) {
                 try {
@@ -186,6 +208,87 @@ final class Speech {
                     // engine gone
                 }
             }
+        }
+        // ERROR here means the engine lost its service: nothing is said, and no listener would ever be told
+        if (queued == TextToSpeech.ERROR)
+            failedToSay(app, screen, secondTry, () -> speak(app, screen, said, l, rate, accent, true));
+    }
+
+    /** The screen behind {@code c} (weakly: a restart that never answers must not keep a closed screen). */
+    private static WeakReference<Activity> screenOf(Context c) {
+        return c instanceof Activity ? new WeakReference<>((Activity) c) : null;
+    }
+
+    /** Decides, for the whole app, whether a failure is tried again or reported (see {@link SpeechRetry}). */
+    private static final SpeechRetry retry = new SpeechRetry();
+
+    /**
+     * Reading a text failed on an engine that had started. The first time, the engine is replaced and
+     * {@code again} (the same text, marked as the second try) runs once the new one is ready; a second
+     * failure shows the message, at most once in a while.
+     */
+    private static void failedToSay(Context app, WeakReference<Activity> screen, boolean secondTry, Runnable again) {
+        SpeechRetry.Step step = retry.failed(secondTry, android.os.SystemClock.elapsedRealtime());
+        if (step == SpeechRetry.Step.RETRY && again != null) {
+            restart(app);
+            // a new engine that could not even be made answers nothing: the second try runs (and fails) at once
+            if (tts == null) again.run();
+            else pending = again;
+        } else if (step == SpeechRetry.Step.TELL) {
+            tellBroken(app, screen == null ? null : screen.get());
+        }
+    }
+
+    /** Drops the engine that stopped working and starts a new one (its answer comes to {@link #onInit}). */
+    private static void restart(Context app) {
+        TextToSpeech old = tts;
+        tts = null;
+        ready = false;
+        failed = false;
+        if (old != null) {
+            try {
+                old.shutdown();
+            } catch (RuntimeException ignored) {
+                // its service is already gone
+            }
+        }
+        init(app);
+    }
+
+    /**
+     * Says that the phone's voice does not work, with a button to its settings (where the engine can be
+     * chosen, updated or its voice data installed). Only a screen that is still open can show that; otherwise
+     * (the text was asked for without a screen, or it closed meanwhile) a toast says where to look.
+     */
+    private static void tellBroken(Context app, Activity a) {
+        if (a != null && !a.isFinishing() && !a.isDestroyed()) {
+            try {
+                new AlertDialog.Builder(a, Ui.of(a).dialogTheme())
+                        .setTitle(R.string.speak_broken_title)
+                        .setMessage(R.string.speak_broken)
+                        .setPositiveButton(R.string.speak_voice_settings, (d, w) -> openVoiceSettings(a))
+                        .setNegativeButton(R.string.close, null)
+                        .show();
+                return;
+            } catch (RuntimeException ignored) {
+                // the screen's window went away between the check and the dialog: the toast below says it
+            }
+        }
+        Toast.makeText(app, R.string.speak_broken_toast, Toast.LENGTH_LONG).show();
+    }
+
+    /** Opens the phone's text-to-speech settings; some phones have no such page, then the main settings. */
+    private static void openVoiceSettings(Activity a) {
+        try {
+            a.startActivity(new Intent("com.android.settings.TTS_SETTINGS"));
+            return;
+        } catch (RuntimeException ignored) {
+            // no text-to-speech page on this phone (ActivityNotFoundException) or it is not allowed
+        }
+        try {
+            a.startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS));
+        } catch (RuntimeException e) {
+            Toast.makeText(a, R.string.speak_broken_toast, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -293,27 +396,29 @@ final class Speech {
      * {@link #stop} ends it (p is told {@code onDone(false)}).
      */
     static void speakAll(Context c, List<String> lines, Lang l, float rate, Progress p) {
+        speakAll(c.getApplicationContext(), screenOf(c), lines, l, rate, p, false);
+    }
+
+    /**
+     * As above; {@code screen} as for {@link #speak(Context, WeakReference, String, Lang, float, Locale, boolean)},
+     * {@code secondTry}: this is the one new attempt with a fresh engine (see {@link #failedToSay}).
+     */
+    private static void speakAll(Context app, WeakReference<Activity> screen, List<String> lines, Lang l, float rate,
+                                 Progress p, boolean secondTry) {
         endRun(false);
-        Context app = c.getApplicationContext();
         if (lines == null || lines.isEmpty() || l == null) {
             if (p != null) p.onDone(false);
             return;
         }
         init(app);
         if (failed || tts == null) {
-            Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
+            if (secondTry) failedToSay(app, screen, true, null);
+            else Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
             if (p != null) p.onDone(false);
             return;
         }
         if (!ready) {
-            // the listener is told if the reading is stopped or replaced before the engine is ready
-            progress = p;
-            int waitingRun = run;
-            pending = () -> {
-                if (run != waitingRun || progress != p) return;
-                progress = null;
-                speakAll(app, lines, l, rate, p);
-            };
+            waitThenRead(app, screen, lines, l, rate, p, secondTry);
             return;
         }
         if (!available.contains(l)) {
@@ -326,6 +431,8 @@ final class Speech {
         int mine = run;
         progress = p;
         runLines = lines.size();
+        // the engine refused a line or threw: it is replaced and the reading tried once more
+        boolean refused = false;
         try {
             tts.setLanguage(locale(l));
             if (otherRate) tts.setSpeechRate(rate * normal);
@@ -336,19 +443,12 @@ final class Speech {
                 if (tts.speak(t, i == 0 ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, RUN + mine + ":" + i)
                         == TextToSpeech.ERROR) {
                     // the engine lost its service: nothing will be said, nor reported
-                    Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
-                    try {
-                        tts.stop();   // the lines queued before it are not said on their own
-                    } catch (RuntimeException ignored) {
-                        // engine gone
-                    }
-                    if (run == mine) endRun(false);
+                    refused = true;
                     break;
                 }
             }
         } catch (RuntimeException e) {
-            Toast.makeText(app, R.string.speak_failed, Toast.LENGTH_SHORT).show();
-            if (run == mine) endRun(false);
+            refused = true;
         } finally {
             if (otherRate) {
                 try {
@@ -358,6 +458,37 @@ final class Speech {
                 }
             }
         }
+        if (!refused || run != mine) return;
+        // the lines queued before the refused one went to the same dying engine and may never be said: the
+        // fresh engine reads the text from its start
+        SpeechRetry.Step step = retry.failed(secondTry, android.os.SystemClock.elapsedRealtime());
+        if (step == SpeechRetry.Step.RETRY) {
+            restart(app);
+            if (tts != null) {
+                waitThenRead(app, screen, lines, l, rate, p, true);
+                return;
+            }
+            step = retry.failed(true, android.os.SystemClock.elapsedRealtime());
+        }
+        if (step == SpeechRetry.Step.TELL) tellBroken(app, screen == null ? null : screen.get());
+        endRun(false);
+    }
+
+    /**
+     * Keeps the reading {@code p} waiting for the engine to answer, then reads {@code lines}. The
+     * listener is told if the reading is stopped or replaced meanwhile. A new reading number is taken so that
+     * late callbacks of an engine that was just dropped cannot end this reading.
+     */
+    private static void waitThenRead(Context app, WeakReference<Activity> screen, List<String> lines, Lang l, float rate,
+                                     Progress p, boolean secondTry) {
+        run++;
+        progress = p;
+        int waitingRun = run;
+        pending = () -> {
+            if (run != waitingRun || progress != p) return;
+            progress = null;
+            speakAll(app, screen, lines, l, rate, p, secondTry);
+        };
     }
 
     /** Whether a reading of {@link #speakAll} is going on. */
