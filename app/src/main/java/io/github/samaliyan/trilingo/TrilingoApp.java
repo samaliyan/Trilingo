@@ -24,7 +24,8 @@ public final class TrilingoApp extends Application {
         // stopped by hand there is no alarm, and a changed clock moves it
         new Thread(() -> {
             try {
-                Reminder.schedule(this);
+                // only when there is none: an alarm still waiting (they are not exact) is not put off to tomorrow
+                if (!Reminder.isSet(this)) Reminder.schedule(this);
             } catch (RuntimeException ignored) {
                 // set at the next start
             }

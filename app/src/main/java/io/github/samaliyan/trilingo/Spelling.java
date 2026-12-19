@@ -45,6 +45,10 @@ final class Spelling {
         }
         if (w.lang == Lang.EN) {
             for (String us : american(t.toLowerCase(Locale.ROOT))) if (w.known(us)) return true;
+            // British words no rule gives (grey, learnt, tyre), also with -s: right as written. (Only here: they are
+            // not looked up as the American word, which may be another word too: storey is no story.)
+            String low = t.toLowerCase(Locale.ROOT);
+            if (BRITISH_WORDS.containsKey(low) || low.endsWith("s") && BRITISH_WORDS.containsKey(low.substring(0, low.length() - 1))) return true;
         }
         return false;
     }
@@ -77,6 +81,22 @@ final class Spelling {
                 out.add(stem.substring(0, stem.length() - 4) + "ense" + suffix);
         }
         return out;
+    }
+
+    /** British spellings and forms that are right as they are (each followed by the American word, for the reader). */
+    private static final java.util.Map<String, String> BRITISH_WORDS = new java.util.HashMap<>();
+
+    static {
+        String[] pairs = {"grey", "gray", "cheque", "check", "learnt", "learned", "dreamt", "dreamed", "spelt", "spelled",
+                "burnt", "burned", "leapt", "leaped", "spilt", "spilled", "spoilt", "spoiled", "smelt", "smelled",
+                "amongst", "among", "whilst", "while", "plough", "plow", "kerb", "curb", "tyre", "tire", "storey", "story",
+                "pyjamas", "pajamas", "aluminium", "aluminum", "jewellery", "jewelry", "cosy", "cozy", "mould", "mold",
+                "moustache", "mustache", "sceptical", "skeptical", "practise", "practice", "draught", "draft",
+                "doughnut", "donut", "sulphur", "sulfur", "aeroplane", "airplane", "mum", "mom", "maths", "math",
+                "fulfil", "fulfill", "skilful", "skillful", "enrol", "enroll", "woollen", "woolen",
+                "marvellous", "marvelous", "counsellor", "counselor", "towards", "toward", "ageing", "aging",
+                "judgement", "judgment", "sceptic", "skeptic", "tonne", "ton", "ploughed", "plowed", "practised", "practiced"};
+        for (int i = 0; i + 1 < pairs.length; i += 2) BRITISH_WORDS.put(pairs[i], pairs[i + 1]);
     }
 
     /** British words in -re whose American spelling ends in -er (centre → center). */

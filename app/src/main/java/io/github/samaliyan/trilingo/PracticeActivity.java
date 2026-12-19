@@ -29,7 +29,8 @@ public final class PracticeActivity extends Activity {
     private final List<Exercises.Question> current = new ArrayList<>();
 
     @Override protected void onPause() {
-        Speech.stop();          // the sentence being read does not go on behind the next screen
+        // (beside another app on a split screen, Android 8 and 9 pause the one not touched: it goes on reading)
+        if (!isInMultiWindowMode() || isFinishing()) Speech.stop();          // the sentence being read does not go on behind the next screen
         super.onPause();
     }
 

@@ -296,7 +296,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         page.content.addView(t, Page.full(ui.dp(12), 0));
     }
 
-    /** The picture, at most 2000 px, turned upright. */
+    /** The picture, at most 3000 px, turned upright. */
     private Bitmap load(Uri uri) throws IOException {
         BitmapFactory.Options o = new BitmapFactory.Options();
         o.inJustDecodeBounds = true;
@@ -304,7 +304,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             BitmapFactory.decodeStream(in, null, o);
         }
         int sample = 1;
-        while (Math.max(o.outWidth, o.outHeight) / sample > 2000) sample *= 2;
+        while (Math.max(o.outWidth, o.outHeight) / (sample * 2) >= 1500) sample *= 2;      // 1500 to 3000 px: enough to read small print
         BitmapFactory.Options d = new BitmapFactory.Options();
         d.inSampleSize = sample;
         Bitmap b;

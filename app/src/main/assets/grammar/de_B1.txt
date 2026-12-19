@@ -1492,7 +1492,7 @@ Genitiv | des Kollegen | der Kollegen
 --- examples
 Ich frage meinen *Kollegen*. | از همکارم می‌پرسم. | I'll ask my colleague.
 Kennst du den neuen *Studenten*? | دانشجوی جدید را می‌شناسی؟ | Do you know the new student?
-Sehr geehrter *Herr* Müller, … | آقای مولر عزیز، … | Dear Mr Müller, …
+Sehr geehrter *Herr* Müller, … | جناب آقای مولر، … | Dear Mr Müller, …
 Ich habe mit dem *Nachbarn* gesprochen. | با همسایه صحبت کردم. | I spoke to the neighbour.
 Der Polizist hat dem *Touristen* geholfen. | پلیس به گردشگر کمک کرد. | The policeman helped the tourist.
 Kannst du *dem Jungen* helfen? | می‌توانی به آن پسر کمک کنی؟ | Can you help the boy?

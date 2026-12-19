@@ -143,6 +143,8 @@ public final class DictationActivity extends Activity {
                     if (l.levelIndex() > 3) continue;
                     for (String[] ex : l.examples) {
                         if (ex.length < 3 || ex[0].length() > 70 || ex[0].length() < 8) continue;
+                        // a number is heard as a word and may be written either way: not for a dictation
+                        if (ex[0].matches(".*\\d.*")) continue;
                         pool.put(ex[0], ex[2] + "\n" + ex[1]);
                     }
                 }

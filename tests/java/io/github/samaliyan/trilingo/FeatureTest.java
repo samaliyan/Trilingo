@@ -1238,6 +1238,26 @@ public class FeatureTest {
                 "Das ist schwer zu verstehen.", "Als ich jung war, spielte ich Fußball.", "Ich habe gut geschlafen.",
                 "Gestern war ich krank.", "Er wird müde.", "Ich habe Kochen gelernt.", "Du kannst gut kochen."};
         for (String r : right) eq(0, LearnerCheck.check(r, Lang.DE, w).size(), "right: " + r);
+        // the subject after the verb, an object first, a weak noun in the dative: right as written (found by the review)
+        String[] alsoRight = {"Was macht der Vater?", "Wann fängt der Film an?", "Heute kocht der Vater.", "Jetzt liest der Lehrer.",
+                "Morgen bezahlt der Chef.", "Wen sucht der Polizist?", "Wo kauft der Mann das Brot?", "Das Brot kauft der Mann.",
+                "Den Brief schreibt der Chef.", "Gestern hat der Mann angerufen.", "Er gibt dem Studenten das Buch.",
+                "Ich helfe dem Jungen.", "Sie antwortet dem Kunden.", "Ich gebe dem Touristen die Karte.",
+                "Die Zeitung lese ich jeden Morgen.", "Kommt der Mann heute?", "Sieht der Mann den Hund?",
+                "Am Montag kommt der Chef.", "Welchen Film sieht der Mann?", "Die Suppe kocht der Vater."};
+        for (String r : alsoRight) eq(0, LearnerCheck.check(r, Lang.DE, w).size(), "right: " + r);
+        // and the mistakes these rules are for are still found
+        String[][] caseFix = {{"Ich sehe der Mann.", "Ich sehe den Mann."}, {"Heute sehe ich der Mann.", "Heute sehe ich den Mann."},
+                {"Der Hund sieht der Mann.", "Der Hund sieht den Mann."}, {"Ich habe ein Hund.", "Ich habe einen Hund."},
+                {"Peter kauft der Tisch.", "Peter kauft den Tisch."}, {"Ich helfe der Mann.", "Ich helfe dem Mann."},
+                {"Die Kinder spielt im Garten.", "Die Kinder spielen im Garten."},
+                {"Die Frau hat ein Hund.", "Die Frau hat einen Hund."}, {"Das Kind isst ein Apfel.", "Das Kind isst einen Apfel."},
+                {"Meine Schwester hat ein Freund.", "Meine Schwester hat einen Freund."},
+                {"Die Kinder haben ein Hund.", "Die Kinder haben einen Hund."}, {"Meine Eltern haben ein Garten.", "Meine Eltern haben einen Garten."},
+                {"Herr Müller kauft ein Tisch.", "Herr Müller kauft einen Tisch."}, {"Frau Müller hat ein Hund.", "Frau Müller hat einen Hund."},
+                {"Ich und meine Frau haben ein Sohn.", "Ich und meine Frau haben einen Sohn."},
+                {"Maria hat ein Hund.", "Maria hat einen Hund."}, {"Viele Leute haben ein Hund.", "Viele Leute haben einen Hund."}};
+        for (String[] c : caseFix) eq(c[1], fixed(c[0], w), "fixed: " + c[0]);
 
         // every finding has its rule, its explanation in English and Persian, and a lesson
         List<Exercises.Issue> is = LearnerCheck.check("Ich weiß, dass er ist krank.", Lang.DE, w);
@@ -1719,7 +1739,10 @@ public class FeatureTest {
         Notebook.Card c = nb.get(Lang.DE, "Haus");
         nb.answer(c, Fsrs.GOOD, evening);
         ok(c.due > evening && c.due <= evening + Notebook.DAY, "due the next day");
-        eq(Progress.dayStart(c.due), c.due, "from the start of that day");
+        ok(c.due >= evening + 8 * 3_600_000L && c.due < Progress.dayStart(evening) + Notebook.DAY + 6 * 3_600_000L, "early that day, some hours after the answer");
+        Notebook.Card late = nb.get(Lang.DE, "Hund");
+        nb.answer(late, Fsrs.GOOD, Progress.dayStart(t) + 23 * 3_600_000L + 50 * 60_000L);
+        ok(late.due >= Progress.dayStart(t) + Notebook.DAY + 7 * 3_600_000L, "answered just before midnight: not there again at once");
         eq("1 day", Notebook.preview(nb.get(Lang.DE, "Tisch"), evening)[1], "the button still says 1 day");
 
         // a number too big for JSON is refused (it was read as Infinity and written back as a bare word)
@@ -1762,6 +1785,60 @@ public class FeatureTest {
         ok((System.nanoTime() - start) / 1_000_000 < 4000, "unclosed tags: " + (System.nanoTime() - start) / 1_000_000 + " ms");
         eq("Der Titel", Reading.fromHtml("<html><head><TITLE lang=de>Der  Titel</TITLE></head><body><p>x</p></body></html>")[0], "the title is still found");
         eq("", Reading.fromHtml("<title>never closed<p>text</p>")[0], "no end: no title");
+
+        // numbers: "ein" inside a bigger number, the zeros after the point in Persian
+        eq("einhunderteintausend", Numbers.words(101_000, Lang.DE), "101 000");
+        eq("zweihunderteintausendeins", Numbers.words(201_001, Lang.DE), "201 001");
+        eq(101_000L, Numbers.valueOf("einhunderteintausend"), "and read back");
+        eq(21_000L, Numbers.valueOf("einundzwanzigtausend"), "21 000 read");
+        eq("einundzwanzig Millionen", Numbers.words(21_000_000, Lang.DE), "21 000 000");
+        eq("eintausendeins", Numbers.words(1001, Lang.DE), "1001");
+        eq("elftausend", Numbers.words(11_000, Lang.DE), "11 000");
+        eq("سه ممیز صفر پنج", Numbers.decimalWords("3.05", Lang.FA), "3.05 in Persian");
+        eq("سه ممیز پنج", Numbers.decimalWords("3.5", Lang.FA), "3.5 in Persian");
+        eq("صفر ممیز صفر پنج", Numbers.decimalWords("0,05", Lang.FA), "0,05 in Persian");
+
+        // dictation: a letter whose lower case is longer, Persian typed with Arabic letters
+        ok(Dictation.check("İstanbul ist groß.", "Istanbul ist gros", Lang.DE) != null, "no failure on İ");
+        eq(Dictation.Grade.RIGHT, Dictation.check("کتاب خوبی است؟", "كتاب خوبي است", Lang.FA).grade, "Arabic keyboard, Persian text");
+        eq(Dictation.Grade.RIGHT, Dictation.check("می‌روم", "میروم", Lang.FA).grade, "the half-space does not count");
+
+        // a verb form: another form of the verb is wrong, a typing slip is still "almost"
+        WordQuiz.Question du = new WordQuiz.Question(WordQuiz.VERB, Lang.DE, "du ___", "machen · Present", "machst",
+                Collections.singletonList("machst"), Collections.emptyList(), "machen");
+        eq(WordQuiz.WRONG, WordQuiz.check(du, "macht"), "another person's form");
+        eq(WordQuiz.WRONG, WordQuiz.check(du, "mache"), "another person's form");
+        eq(WordQuiz.ALMOST, WordQuiz.check(du, "machsst"), "a typing slip");
+        eq(WordQuiz.RIGHT, WordQuiz.check(du, "Machst"), "the form itself");
+        WordQuiz.Question its = new WordQuiz.Question(WordQuiz.WRITE, Lang.EN, "", "", "it's", Collections.singletonList("it's"),
+                Collections.emptyList(), "it's");
+        eq(WordQuiz.RIGHT, WordQuiz.check(its, "it’s"), "the curly apostrophe");
+
+        // plurals: a second plural in use is right, a full stop does not count
+        PluralDrill.Item wort = new PluralDrill.Item("Wort", "das", "Wörter");
+        eq(PluralDrill.RIGHT, PluralDrill.check("Worte", wort), "Worte");
+        eq(PluralDrill.RIGHT, PluralDrill.check("die Wörter.", wort), "a full stop");
+        eq(PluralDrill.WRONG, PluralDrill.check("Worts", wort), "still wrong");
+
+        // the reader: a text without full stops is cut into pages all the same
+        StringBuilder list = new StringBuilder();
+        for (int i = 0; i < 20_000; i++) list.append("wort").append(i % 7 == 0 ? "\n" : " ");
+        List<String> pages = Reading.pages(list.toString());
+        ok(pages.size() >= 20_000 / (Reading.PAGE_WORDS * 2), "pages: " + pages.size());
+        for (String p : pages) ok(Reading.count(p) <= Reading.PAGE_WORDS * 2, "no page holds the book: " + Reading.count(p));
+        ok(pages.get(0).contains("\n"), "the lines stay lines");
+
+        // British spellings are no mistakes
+        Words en = Words.read(Lang.EN, new FileInputStream(A + "words_en.txt"));
+        for (String b : new String[]{"grey", "cheque", "learnt", "dreamt", "tyre", "tyres", "storey", "amongst", "kerb", "plough"})
+            ok(Spelling.known(en, b), "British: " + b);
+        ok(!Spelling.known(en, "greyy") && !Spelling.known(en, "lernt"), "a typo is still one");
+
+        // Persian written with the ezafe on ه, vowel signs or Arabic letter forms is the same word
+        Words fa = Words.read(Lang.FA, new FileInputStream(A + "words_fa.txt"));
+        ok(fa.known("خانه") && fa.known("کتاب") && fa.known("ایران"), "the plain words are in the list");
+        for (String p : new String[]{"خانۀ", "خانهٔ", "خانه‌ی", "کِتاب", "إيران", "كتاب"}) ok(Spelling.known(fa, p), "Persian: " + p);
+        ok(!Spelling.known(fa, "کتابپ"), "a typo is still one");
 
         // a template of bars only
         ok(Meaning.plain("x {{|}} y {{||}} z").contains("x"), "bars only: no failure");

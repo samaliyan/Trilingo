@@ -85,6 +85,9 @@ final class GermanCase {
         boolean singular = noun.text.equals(info.noun), plural = info.plurals.contains(noun.text);
         if (!singular && !plural) return null;
         int g = "mfn".indexOf(info.genders.get(0).charAt(0));
+        // dem Studenten, einem Kunden, des Jungen: one of them (the weak masculine nouns take -n in every case
+        // but the nominative), not the plural, which no "dem" or "einem" stands before
+        if (!singular && g == 0 && (low.equals("dem") || low.equals("des") || n.ending.equals("em") || n.ending.equals("es"))) return null;
         // der Schlüssel / die Schlüssel: the same word; the article tells (die with a masculine noun: plural)
         if (singular && plural) plural = g != 1 && (low.equals("die") || n.ending.equals("e") && !n.definite);
         n.gender = plural ? 3 : g;
@@ -218,10 +221,14 @@ final class GermanCase {
         // objects of the finite verb: right after it (and after a subject pronoun that follows it)
         if (finite >= 0 && finiteLemma != null) {
             int at = finite + 1;
-            if (at < cl.size() && LearnerCheck.persons(cl.get(at), false) != 0) at++;
+            // the subject after the verb (Heute sehe ich …): what follows it is an object
+            boolean subjectAfter = at < cl.size() && LearnerCheck.persons(cl.get(at), false) != 0;
+            if (subjectAfter) at++;
             if (at < cl.size() && cl.get(at).low.matches("heute|morgen|gestern|jetzt|gern|gerne|oft|immer|auch|nur|schon|bald")) at++;
             Np first = at < cl.size() && !done[at] ? np(cl, at, w) : null;
-            if (first != null && finite > 0 && !subjectBefore(cl, finite)) first = null;
+            // no subject found before the verb: the noun after it is the subject itself (Was macht der Vater?
+            // Heute kocht der Vater. Kommt der Mann? Den Brief schreibt der Chef.) and stays as it is
+            if (first != null && !subjectAfter && !subjectBefore(cl, finite, w, first)) first = null;
             if (first != null) {
                 Np second = np(cl, first.noun + 1, w);
                 String v = finiteLemma;
@@ -281,10 +288,37 @@ final class GermanCase {
         return out;
     }
 
-    /** A subject before the finite verb at {@code v} (a pronoun or noun at the clause start), so what follows is an object. */
-    private static boolean subjectBefore(List<LearnerCheck.Tok> cl, int v) {
-        return LearnerCheck.persons(cl.get(0), false) != 0 || v >= 1 && Character.isUpperCase(cl.get(v - 1).text.charAt(0))
-                || cl.get(v - 1).low.matches("heute|morgen|gestern|jetzt|dann|hier|dort|oft|zuerst|danach");
+    /** Words a sentence starts with that are not its subject: the subject then follows the verb. */
+    private static final String NO_SUBJECT = "was|wen|wem|wessen|wann|wo|wie|warum|wieso|weshalb|wohin|woher|heute|morgen|gestern"
+            + "|jetzt|dann|hier|dort|da|oft|zuerst|danach|später|manchmal|vielleicht|natürlich|leider|deshalb|darum|trotzdem"
+            + "|außerdem|morgens|abends|mittags|nachmittags|nachts|nun|bald|immer|endlich|plötzlich|gleich|also|so|dort|übermorgen"
+            + "|vorgestern|montags|dienstags|mittwochs|donnerstags|freitags|samstags|sonntags|hoffentlich|normalerweise|meistens";
+
+    private static final String PREPOSITIONS = "am|im|in|ins|an|ans|auf|mit|nach|bei|beim|von|vom|zu|zum|zur|für|ohne|um|aus|seit"
+            + "|vor|über|unter|durch|gegen|wegen|trotz|während|ab|bis|neben|zwischen|hinter";
+
+    /**
+     * A subject before the finite verb at {@code v}, so that the noun phrase {@code after} the verb is an object.
+     * Not one: a question word, an adverb or a phrase with a preposition (Was macht der Vater? Heute kocht der
+     * Vater. Am Montag kommt der Chef.) and a phrase in the accusative or dative (Den Brief schreibt der Chef.).
+     * Surely one: a pronoun, a name, a masculine phrase in the nominative (Der Mann, Mein Bruder). A feminine,
+     * neuter or plural phrase may be either: the subject when what follows is "ein …" (Die Frau hat ein Hund),
+     * left alone before "der …", where it may be the object put first (Das Brot kauft der Mann).
+     */
+    private static boolean subjectBefore(List<LearnerCheck.Tok> cl, int v, LearnerCheck.Words w, Np after) {
+        if (v <= 0) return false;
+        LearnerCheck.Tok t0 = cl.get(0);
+        if (LearnerCheck.persons(t0, false) != 0 || t0.low.equals("wer")) return true;
+        if (t0.low.matches(NO_SUBJECT) || t0.low.matches(PREPOSITIONS) || t0.low.startsWith("welch")) return false;
+        if (t0.low.matches("den|dem|einen|einem|keinen|keinem|meinen|meinem|deinen|deinem|seinen|seinem|ihren|ihrem|unseren|unserem")) return false;
+        Np n = np(cl, 0, w);
+        if (n != null && n.noun == v - 1) {
+            int c = caseOf(n, t0.low);
+            if (n.gender == 0) return c == NOM;
+            return c == NOM && !after.definite;
+        }
+        // no phrase the noun list knows (Herr Müller, Anna, Viele Leute): a word with a capital before the verb
+        return Character.isUpperCase(cl.get(v - 1).text.charAt(0)) && (v > 1 || !t0.low.matches("der|die|das"));
     }
 
     private static void mark(boolean[] done, Np n) {

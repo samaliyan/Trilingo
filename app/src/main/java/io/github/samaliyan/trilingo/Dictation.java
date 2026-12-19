@@ -84,13 +84,20 @@ final class Dictation {
         return prev[b.length()];
     }
 
+    private static String lowerEach(String s) {
+        char[] c = s.toCharArray();
+        for (int i = 0; i < c.length; i++) c[i] = Character.toLowerCase(c[i]);
+        return new String(c);
+    }
+
     /**
      * Letters of {@code expected} that {@code typed} does not have in the same place (by the longest common
      * subsequence, ignoring case). Punctuation and spaces are never marked.
      */
     static boolean[] missed(String expected, String typed) {
         String a = expected == null ? "" : expected, b = typed == null ? "" : typed;
-        String la = a.toLowerCase(Locale.ROOT), lb = b.toLowerCase(Locale.ROOT);
+        // letter by letter: lower-casing the whole text can change its length (İ), and the places are the text's own
+        String la = lowerEach(a), lb = lowerEach(b);
         int n = la.length(), m = lb.length();
         int[][] l = new int[n + 1][m + 1];
         for (int i = n - 1; i >= 0; i--)

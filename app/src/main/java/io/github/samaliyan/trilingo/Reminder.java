@@ -37,6 +37,12 @@ public final class Reminder extends BroadcastReceiver {
         am.setInexactRepeating(AlarmManager.RTC_WAKEUP, at.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
     }
 
+    /** Whether the daily alarm is there. */
+    static boolean isSet(Context c) {
+        return PendingIntent.getBroadcast(c, 0, new Intent(c, Reminder.class),
+                PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE) != null;
+    }
+
     @Override public void onReceive(Context c, Intent intent) {
         // the course and the saved words are read in the background first (no file read on the main thread)
         final PendingResult done = goAsync();

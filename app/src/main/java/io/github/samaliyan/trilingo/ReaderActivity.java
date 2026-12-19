@@ -530,6 +530,7 @@ public final class ReaderActivity extends Activity {
         item = i;
         // the old text's pages are not this one's (its place is not kept for this one while it loads)
         pages = new ArrayList<>();
+        at = Math.max(0, startAt);
         stats = null;
         final int g = ++gen;
         busy(R.string.loading);

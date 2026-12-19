@@ -162,13 +162,13 @@ final class GrammarProgress {
             s.done = true;
             s.completed = now;
             s.stage = 0;
-            s.next = Progress.dayStart(now + REVIEW_DAYS[0] * DAY);
+            s.next = Progress.dueFrom(now, now + REVIEW_DAYS[0] * DAY);
         } else if (review) {
             s.reviewed = now;
             if (of > 0 && right * 2 >= of) s.stage++;
-            s.next = s.stage >= REVIEW_DAYS.length ? 0 : Progress.dayStart(now + REVIEW_DAYS[s.stage] * DAY);
+            s.next = s.stage >= REVIEW_DAYS.length ? 0 : Progress.dueFrom(now, now + REVIEW_DAYS[s.stage] * DAY);
         } else if (s.next == 0 && s.stage < REVIEW_DAYS.length) {
-            s.next = Progress.dayStart(now + REVIEW_DAYS[s.stage] * DAY);     // read in an earlier version, now done here: reviews start
+            s.next = Progress.dueFrom(now, now + REVIEW_DAYS[s.stage] * DAY);     // read in an earlier version, now done here: reviews start
         }
         if (of > 0 && (s.best < 0 || s.of <= 0 || right * s.of > s.best * of)) {
             s.best = right;
@@ -392,7 +392,7 @@ final class GrammarProgress {
         if (s != null && s.done && s.next > 0 && now >= s.next && of > 0) {
             s.reviewed = now;
             if (right * 2 >= of) s.stage++;
-            s.next = s.stage >= REVIEW_DAYS.length ? 0 : Progress.dayStart(now + REVIEW_DAYS[s.stage] * DAY);
+            s.next = s.stage >= REVIEW_DAYS.length ? 0 : Progress.dueFrom(now, now + REVIEW_DAYS[s.stage] * DAY);
         }
         save();
     }

@@ -72,7 +72,8 @@ public final class PhrasesActivity extends Activity {
 
     @Override protected void onPause() {
         // here, not in onStop: that runs after the next screen (Listen) has begun to speak
-        Speech.stop();
+        // (beside another app on a split screen, Android 8 and 9 pause the one not touched: it goes on reading)
+        if (!isInMultiWindowMode() || isFinishing()) Speech.stop();
         super.onPause();
     }
 

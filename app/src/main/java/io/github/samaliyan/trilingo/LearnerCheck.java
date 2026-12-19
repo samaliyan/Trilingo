@@ -459,6 +459,10 @@ final class LearnerCheck {
         if (p == 0 || subj.low.equals("sie") || !x.text.equals(x.low)) return null;
         String l = lemma(x.low, w);
         if (l == null || !anyFinite(x.low, l) || isFinite(x.low, l, p)) return null;
+        // the object first and the subject after the verb (Die Zeitung lese ich jeden Morgen): the verb is right
+        int at = cl.indexOf(x) + 1;
+        int after = at < cl.size() ? persons(cl.get(at), false) : 0;
+        if (after != 0 && isFinite(x.low, l, after)) return null;
         String right = formFor(x.low, l, p);
         if (right == null || right.equals(x.low)) return null;
         return issue(x, x, right, "AGREEMENT",

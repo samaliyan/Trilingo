@@ -28,6 +28,14 @@ final class Progress {
      * The start of the local day {@code t} is in. A review planned days ahead is due from the start of its
      * day, not at the minute of the last answer (a word answered at 20:15 is there the next day at 20:00 too).
      */
+    /**
+     * When a review planned for {@code due} (days after {@code now}) comes: from the start of its day, but some
+     * hours after the answer at least (answered at 23:50, it is not there again at 00:05).
+     */
+    static long dueFrom(long now, long due) {
+        return Math.max(dayStart(due), now + 8 * 3_600_000L);
+    }
+
     static long dayStart(long t) {
         return t - Math.floorMod(t + TimeZone.getDefault().getOffset(t), DAY);
     }

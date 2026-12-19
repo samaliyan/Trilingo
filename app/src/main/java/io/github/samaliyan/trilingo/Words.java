@@ -69,12 +69,28 @@ final class Words {
         return s;
     }
 
+    /** Persian without vowel signs and the lengthening line, the ezafe on ه taken off, Arabic letter forms as Persian ones. */
+    static String loosePersian(String w) {
+        String s = Text.unifyPersian(w).replaceAll("[\\u064B-\\u0652\\u0670\\u0640]", "");
+        s = s.replace("\u06C0", "\u0647").replace("\u0647\u0654", "\u0647").replace("\u0654", "");
+        s = s.replaceAll("\u0647\u200C\u06CC$", "\u0647");                 // خانه‌ی → خانه
+        return s.replace('\u0629', '\u0647').replace('\u0623', '\u0627').replace('\u0625', '\u0627').replace('\u0624', '\u0648');
+    }
+
     /** Rank of the word (any case), or -1 when it is not in the list. */
     int rank(String w) {
         Integer r = rank.get(w.toLowerCase(Locale.ROOT));
         if (r == null && lang == Lang.FA) r = rank.get(Text.unifyPersian(w));
         // Persian with or without half-spaces is the same word (می‌گویم = میگویم, کتاب‌ها = کتابها)
         if (r == null && lang == Lang.FA) r = rank.get(fold(lang, w));
+        // written with vowel signs, the ezafe on ه (خانهٔ، خانۀ، خانه‌ی) or Arabic letter forms: the same word
+        if (r == null && lang == Lang.FA) {
+            String loose = loosePersian(w);
+            if (!loose.equals(w)) {
+                r = rank.get(loose);
+                if (r == null) r = rank.get(fold(lang, loose));
+            }
+        }
         return r == null ? -1 : r;
     }
 

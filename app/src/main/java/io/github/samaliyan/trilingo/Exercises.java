@@ -598,7 +598,8 @@ final class Exercises {
 
     private Question auxQuestion(String lesson) {
         String v = any(verbsFor("all"));
-        if (v == null) return null;
+        // verbs both helping verbs are used with (ich habe gelegen; in the south: ich bin gelegen) are not asked
+        if (v == null || v.matches("liegen|stehen|sitzen|schwimmen|hängen|knien")) return null;
         Conjugation c = GermanVerbs.conjugate(v);
         String perf = c.tense("Perfect").forms[0];          // "habe gemacht"
         String aux = perf.split(" ")[0];

@@ -603,8 +603,8 @@ public final class GrammarTest {
         p.finish(id, 2, 3, t0);
         ok(p.done(id) && !p.get(id).inProgress(), "finished");
         eq(2, p.stars(id), "2 of 3: two stars");
-        // due from the start of the next local day (not 24 hours to the minute after the answer)
-        ok(!p.due(id, Progress.dayStart(t0 + day) - 1) && p.due(id, Progress.dayStart(t0 + day)) && p.due(id, t0 + day), "review after 1 day");
+        // due the next day from its start (not 24 hours to the minute after the answer), some hours later at least
+        ok(!p.due(id, t0 + 8 * 3_600_000L - 1) && p.due(id, t0 + day), "review after 1 day");
         p.finish(id, 3, 3, t0 + day);
         eq(3, p.stars(id), "better result kept");
         ok(!p.due(id, t0 + day + 2 * day) && p.due(id, t0 + day + 3 * day), "then after 3 days");

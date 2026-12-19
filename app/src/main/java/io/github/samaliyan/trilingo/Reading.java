@@ -458,7 +458,10 @@ final class Reading {
                         page.setLength(0);
                         words = 0;
                     }
-                    page.append(page.length() == 0 ? "" : first ? "\n\n" : " ").append(sent);
+                    // a piece cut at a line's end keeps its line
+                    boolean line = sent.startsWith("\n");
+                    if (line) sent = sent.substring(1);
+                    page.append(page.length() == 0 ? "" : first ? "\n\n" : line ? "\n" : " ").append(sent);
                     first = false;
                     words += k;
                 }
@@ -480,7 +483,7 @@ final class Reading {
     /**
      * A long paragraph in pieces for the pages: its sentences; a "sentence" longer than a page (a word list,
      * a table, a text without full stops) at its line ends, and then every page's worth of words. No page can
-     * hold a whole book.
+     * hold a whole book. A piece cut at a line's end begins with a line break.
      */
     static List<String> pieces(String para) {
         List<String> out = new ArrayList<>();
@@ -491,7 +494,7 @@ final class Reading {
             }
             for (String line : sent.split("\\s*\\n\\s*")) {
                 if (count(line) <= PAGE_WORDS) {
-                    if (!line.isEmpty()) out.add(line);
+                    if (!line.isEmpty()) out.add("\n" + line);
                     continue;
                 }
                 StringBuilder b = new StringBuilder();
@@ -501,12 +504,12 @@ final class Reading {
                     if (b.length() > 0) b.append(' ');
                     b.append(w);
                     if (++n >= PAGE_WORDS) {
-                        out.add(b.toString());
+                        out.add("\n" + b);
                         b.setLength(0);
                         n = 0;
                     }
                 }
-                if (b.length() > 0) out.add(b.toString());
+                if (b.length() > 0) out.add("\n" + b);
             }
         }
         return out;

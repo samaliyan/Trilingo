@@ -486,7 +486,7 @@ final class Notebook {
             double days = fresh && g == Fsrs.GOOD ? 1 : Fsrs.interval(c.stability);
             c.interval = days;
             c.due = now + Math.round(days * DAY);
-            if (days >= 1) c.due = Progress.dayStart(c.due);
+            if (days >= 1) c.due = Progress.dueFrom(now, c.due);
         }
         c.reps++;
     }

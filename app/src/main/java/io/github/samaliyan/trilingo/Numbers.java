@@ -76,7 +76,16 @@ final class Numbers {
                 return b.toString();
             }
             case FA:
-                return persian(whole) + " ممیز " + persian(Long.parseLong(frac));
+            {
+                // the zeros after the point are said (3.05 is not 3.5): سه ممیز صفر پنج
+                StringBuilder b = new StringBuilder(persian(whole)).append(" ممیز");
+                int z = 0;
+                while (z < frac.length() - 1 && frac.charAt(z) == '0') {
+                    b.append(" صفر");
+                    z++;
+                }
+                return b.append(' ').append(persian(Long.parseLong(frac.substring(z)))).toString();
+            }
             default: {
                 StringBuilder b = new StringBuilder(english(whole)).append(" point");
                 for (char c : frac.toCharArray()) b.append(' ').append(english(c - '0'));
@@ -179,7 +188,9 @@ final class Numbers {
 
     /** "ein" instead of "eins" before hundert / tausend. */
     private static String germanPrefix(long n) {
-        return n == 1 ? "ein" : german(n);
+        if (n == 1) return "ein";
+        String g = german(n);
+        return n % 100 == 1 ? g.substring(0, g.length() - 1) : g;      // 101 000: einhunderteintausend
     }
 
     private static final String[] FA_ONES = {"صفر", "یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه", "ده",
@@ -221,6 +232,7 @@ final class Numbers {
         if (t < 0) return germanSmall(k);
         String head = k.substring(0, t), tail = k.substring(t + "tausend".length());
         long h = head.isEmpty() || head.equals("ein") ? 1 : germanSmall(head);
+        if (h < 0 && head.endsWith("ein")) h = germanSmall(head + "s");        // einhunderteintausend: 101 thousand
         long r = tail.isEmpty() ? 0 : germanSmall(tail);
         return h < 1 || r < 0 ? -1 : h * 1000 + r;
     }
