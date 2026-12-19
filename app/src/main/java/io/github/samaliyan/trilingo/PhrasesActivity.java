@@ -204,6 +204,20 @@ public final class PhrasesActivity extends Activity {
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         sp.leftMargin = ui.dp(8);
         row.addView(listen, sp);
+        // a conversation on the same subject: played with roles (read in the background the first time)
+        DialogueActivity.load(this, () -> {
+            if (isFinishing() || isDestroyed() || situation != s) return;
+            List<Dialogues.Dialogue> about = Dialogues.about(DialogueActivity.loaded(), s.name);
+            if (about.isEmpty()) return;
+            View talk = ui.actionPill(Icons.Kind.BUBBLE, getString(R.string.dialogue_from_phrases));
+            Intent it = new Intent(this, DialogueActivity.class);
+            if (about.size() == 1) it.putExtra(DialogueActivity.EXTRA_ID, about.get(0).id);
+            else it.putExtra(DialogueActivity.EXTRA_SITUATION, s.name);
+            talk.setOnClickListener(Ui.once(v -> startActivity(it)));
+            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            tp.leftMargin = ui.dp(8);
+            row.addView(talk, tp);
+        });
         android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         hs.addView(row);

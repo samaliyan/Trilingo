@@ -179,6 +179,29 @@ public final class ResolveTest {
         // a last part in -in that is a word of its own (der Termin) is no female form
         s = c.split("Arzttermin", true);
         ok(s != null && s.male.isEmpty(), "Arzttermin has no male form" + (s == null ? "" : ": " + s.male));
+        // a typo that only looks like a compound of a word form and a rare noun is not that compound: bestalen
+        // (meant bestellen) is not best + Alen, whose meaning (an old measure) was shown as the typed word's
+        for (String[] t : new String[][]{{"bestalen", "bestellen"}, {"Bestalen", "bestellen"},
+                {"dareber", "darüber"}}) {
+            eq(null, c.split(t[0]), t[0] + " is no compound");
+            eq(null, c.split(t[0], true), t[0] + " is no compound, also for its meaning");
+            Resolver.Prepared p = r.prepare(t[0], Lang.DE, null);
+            eq(null, p.split, t[0] + ": no parts");
+            eq(t[0], p.text, t[0] + ": not silently replaced");
+            ok(!p.corrected, t[0] + ": not shown as a sure correction");
+            eq(t[1], p.hint, t[0] + ": Did you mean");
+            eq(t[1], r.prepare(t[0], null, null).hint, t[0] + ": Did you mean, automatic");
+        }
+        ok(!r.bases("bestalen", Lang.DE).contains("Alen"), "bestalen is not explained as Alen: " + r.bases("bestalen", Lang.DE));
+        // compounds of weak parts that are no typo still split; strong ones are not checked
+        ok(c.split("Marketingassistentin") != null, "Marketingassistentin still splits");
+        eq(null, c.typoOf("Marketingassistentin"), "a real compound is no typo");
+        eq(null, c.typoOf("Bundesregierung"), "a known word is no typo");
+        // inflected forms of known words and of compounds of common words are no typos (1.79 review)
+        for (String w : new String[]{"Zeitungsartikeln", "Quadratmetern", "Fahrgästen", "Fachleuten", "übersetzte",
+                "eintrugen", "zurückkamen", "kennzeichnet", "vorkamen", "Sprachstunde", "Fahrgarten"}) {
+            eq(null, c.typoOf(w), w + " is no typo");
+        }
     }
 
     static void prepare() {

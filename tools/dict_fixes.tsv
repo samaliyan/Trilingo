@@ -216,3 +216,7 @@ en	skate	fa	noun:اسکیت بورد سواری;verb:اسکیت کردن	noun:ا
 
 en	glow	fa	noun:تاب	verb:درخشیدن,تابیدن;noun:درخشش,تابش	the verb was the noun تاب
 en	upload	fa	noun:بارگذاری	verb:بارگذاری کردن,آپلود کردن;noun:بارگذاری	the German is the verb hochladen first; the Persian had only the noun
+de	Stift	en	noun:pin,pivot,spike,stem	noun:pen,pencil,pin,peg	most common sense (pen, pencil) first
+de	Stift	fa	noun:سنجاق	noun:خودکار,مداد,سنجاق,میخ چوبی	پین/سنجاق is a rare sense; خودکار/مداد missing
+en	pen	de	noun:Zwinger,Pferch,Stift,Feder;verb:einsperren,einpferchen,verfassen,niederschreiben	noun:Stift,Kugelschreiber,Füller,Feder,Pferch;verb:schreiben,verfassen,einpferchen	writing pen first (Zwinger/Pferch = animal pen are rare)
+en	pen	fa	noun:قلم,زاغد,خودکار	noun:قلم,خودکار,خودنویس	زاغد is not usable Persian

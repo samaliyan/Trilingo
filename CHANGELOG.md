@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.79 — 2026-12-19
+
+Conversations with roles.
+
+- **Conversations** (Practice → Conversations): twelve everyday conversations between two people, from A1 to B1: an appointment by phone, the pharmacy, extending a residence permit, registering an address, opening a bank account, viewing a flat, a job interview, a restaurant, a train ticket, a call to a garage, a talk with the teacher and returning goods. Every line is in German, English and Persian, so they work for both languages you can learn.
+- **Listen**: the whole conversation is read aloud, the line being said is lit, and a tap on a line shows its meaning.
+- **Play a role**: choose a role; the phone says the other person's lines and you say yours. Each word is marked as in shadowing, and "Hide my lines" shows only their meaning so you say them from memory. On a phone without speech recognition, say your line and tap "I said it". At the end you see your average and the lines to say again; your best score for each conversation and role is kept and goes into the backup.
+- **From the phrases**: a situation in Phrases that has a conversation on the same subject offers "Practise it as a conversation".
+- **Fewer false alarms in German**: "Die Bremsen machen …" (the plural of die Bremse) is no longer marked as needing a singular verb.
+- **A typo is no longer read as a compound**: a misspelled word such as "bestalen" was taken as "best" + "Alen" and showed the meaning of Alen, an old measure of length, as if it were the word typed. Now it asks "Did you mean bestellen?" instead.
+- **Better first translations**: "Stift" now comes first as pen and pencil (خودکار، مداد), not as pin, and "pen" as Stift and Kugelschreiber, not as an animal pen.
+
 ## 1.78 — 2026-12-19
 
 Writing practice for exams.

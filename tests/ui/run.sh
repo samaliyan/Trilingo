@@ -1810,6 +1810,29 @@ wait_for "task again" "^Write about:$" 8
 scroll_to "draft kept" "Hallo Karim, kannst du mir am Samstag helfen" && log "ok: sees 'draft kept'"
 back; back
 
+# 15e. Conversations (1.79): a conversation's lines, Listen, then the patient's role without scoring ("I said it"
+# on each of the learner's lines, "Next" on the others) to the summary. Scoring by voice is checked by hand.
+open_app; back; tab Practice
+scroll_to "Conversations" "^Conversations$"
+tap "Conversations" "^Conversations$"
+wait_for "conversation list" "^Making an appointment by phone$" 10
+tap "Making an appointment by phone" "^Making an appointment by phone$"
+wait_for "conversation" "^Tap a line to see its meaning\.$" 8
+tap "Listen to all" "^(Listen to all|LISTEN TO ALL)$"
+sleep 2
+tap_any "Stop" "STOP"
+scroll_to "role" "^Be the Patient"
+tap "Be the Patient" "^Be the Patient"
+for i in $(seq 1 16); do
+  sleep 1.2
+  [ -n "$(nfind "summary" "^(You said all your lines\. Well done!|Your lines: [0-9]+% on average)$")" ] && break
+  p=$(nfind "I said it" "^(I said it|I SAID IT)$"); if [ -n "$p" ]; then adb shell input tap $p; continue; fi
+  p=$(nfind "Next" "^(Next|NEXT)$"); [ -n "$p" ] && adb shell input tap $p
+done
+expect "summary" "^(You said all your lines\. Well done!|Your lines: [0-9]+% on average)$"
+shot 15e_dialogue_summary 0.5
+back; back
+
 # 16. Crash check
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi

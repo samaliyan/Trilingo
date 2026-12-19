@@ -229,7 +229,7 @@ public final class ShadowingActivity extends Activity {
      * words are compared as written; should that fail too, the try shows every word missed; should even that
      * fail, null: no try, as when nothing was heard.
      */
-    private static Shadowing.Result scoreSafely(String text, List<String> guesses, Lang l) {
+    static Shadowing.Result scoreSafely(String text, List<String> guesses, Lang l) {
         try {
             return Shadowing.score(text, guesses, l);
         } catch (Throwable e) {

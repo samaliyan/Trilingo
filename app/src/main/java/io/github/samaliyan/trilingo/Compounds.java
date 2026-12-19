@@ -70,6 +70,8 @@ final class Compounds {
         String low = w.toLowerCase(Locale.GERMAN);
         if (!known && isKnownWhole(low)) return null;
         List<Part> best = parts(low, 3);
+        // a typo of a known word that only looks like a compound (bestalen: best + Alen, meant bestellen)
+        if (best != null && !isKnownWhole(low) && weak(best) && !inflected(low) && typo(low) != null) return null;
         boolean corrected = false;
         if (best == null && !isKnownWhole(low)) {
             best = fuzzy(low);
@@ -89,6 +91,85 @@ final class Compounds {
         boolean noun = Character.isUpperCase(last.base.charAt(0));
         String whole = noun ? capital(word.toString()) : word.toString();
         return new Split(best, whole, corrected, noun ? male(whole, last.base) : "");
+    }
+
+    /**
+     * The known word a typed word is a typo of, when it only looks like a compound of weak parts (bestalen is
+     * bestellen, not best + Alen); else null. "Did you mean" offers it.
+     */
+    String typoOf(String typed) {
+        String w = Text.clean(typed);
+        if (w.length() < 7 || w.contains(" ") || !w.matches("[A-Za-zÄÖÜäöüß]+") || de == null) return null;
+        String low = w.toLowerCase(Locale.GERMAN);
+        if (isKnownWhole(low)) return null;
+        List<Part> p = parts(low, 3);
+        return p != null && weak(p) && !inflected(low) ? typo(low) : null;
+    }
+
+    /**
+     * A split that a typo may also give: its last part (the word's head) is a noun the word list does not have or
+     * has only among its rarest words (Alen, an old measure: best + Alen). Real compounds end in a common word
+     * (Haus + Tür, Zeitung + Artikel), and a split ending in a verb form is left as it was.
+     */
+    private boolean weak(List<Part> parts) {
+        String low = parts.get(parts.size() - 1).base.toLowerCase(Locale.GERMAN);
+        int r = de.rank(low);
+        return strength(low) >= 2 && (r < 0 || r >= RARE);
+    }
+
+    /** From this rank on a word of the word list counts as rare. */
+    private static final int RARE = 25000;
+    /** Endings of an inflected form: Zeitungsartikeln, Fahrgästen, übersetzte are no typos of their base. */
+    private static final String[] ENDINGS = {"n", "en", "s", "es", "e", "er", "ern", "em", "t", "te", "ten", "st"};
+
+    /** Every part is a dictionary word or a noun, not only a word form (best, from beste). */
+    private boolean words(List<Part> parts) {
+        for (Part p : parts) if (strength(p.base) < 2) return false;
+        return true;
+    }
+
+    /** An inflected form of a known word or of a compound of common words (Quadratmetern, vorkamen). */
+    private boolean inflected(String low) {
+        if (GermanVerbs.isKnownForm(low)) return true;
+        for (String e : ENDINGS) {
+            if (low.length() - e.length() < 4 || !low.endsWith(e)) continue;
+            String stem = low.substring(0, low.length() - e.length());
+            if (isKnownWhole(stem)) return true;
+            List<Part> p = parts(stem, 3);
+            if (p != null && !weak(p) && words(p)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Words checked by {@link #typo} and their answers ("" for none), for all instances (the check reads the
+     * whole word list; a text's words are checked by a new instance each).
+     */
+    private static final java.util.Map<String, String> TYPOS = java.util.Collections.synchronizedMap(
+            new java.util.LinkedHashMap<String, String>(64, 0.75f, true) {
+                @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, String> e) {
+                    return size() > 256;
+                }
+            });
+
+    /**
+     * The known word close to {@code low} (one or two typical mistakes: bestalen → bestellen), or null. Real
+     * compounds the list lacks are almost never this close to a known word.
+     */
+    private String typo(String low) {
+        String known = TYPOS.get(low);
+        if (known != null) return known.isEmpty() ? null : known;
+        List<Spelling.Candidate> c = Spelling.candidates(de, low, 1);
+        String fix = !c.isEmpty() && c.get(0).cost < 1.5 ? c.get(0).word : null;
+        // the same word with another ending is an inflected form, not a typo
+        if (fix != null) {
+            String f = fix.toLowerCase(Locale.GERMAN);
+            int same = 0;
+            while (same < f.length() && same < low.length() && f.charAt(same) == low.charAt(same)) same++;
+            if (same >= Math.min(f.length(), low.length()) - 1) fix = null;
+        }
+        TYPOS.put(low, fix == null ? "" : fix);
+        return fix;
     }
 
     /** The word itself is known (Kühlschrank, Freundschaft): it needs no splitting. */

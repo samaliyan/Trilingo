@@ -1771,7 +1771,7 @@ movement	de=noun:Bewegung,Satz	fa=noun:سیر,جنبش,نهضت
 thunder	de=noun:Donner,Dunner,Donnern;verb:donnern	fa=noun:رعد,تندر
 object	de=noun:Sache,Ding,Objekt,Gegenstand;verb:dagegen sein,Einwände haben,einwenden	fa=noun:شیء,مورد,مفعول
 loser	de=noun:Verlierer,Verliererin,Verlierertyp	fa=noun:بازنده
-pen	de=noun:Zwinger,Pferch,Stift,Feder;verb:einsperren,einpferchen,verfassen,niederschreiben	fa=noun:قلم,زاغد,خودکار
+pen	de=noun:Stift,Kugelschreiber,Füller,Feder,Pferch;verb:schreiben,verfassen,einpferchen	fa=noun:قلم,خودکار,خودنویس
 despite	de=preposition:trotz	fa=preposition:علیرغم,بهرغم,باوجود
 alcohol	de=noun:Alkohol,Weingeist	fa=noun:الکل,شراب
 climb	de=verb:steigen,klettern,aufsteigen	fa=verb:بالا رفتن

@@ -2310,7 +2310,7 @@ online	en=adjective:online	fa=adjective:آنلاین,مجازی
 Bete	en=noun:beet	fa=noun:چغندر,پازو
 Verdächtige	en=noun:suspect	fa=noun:مظنون
 Enkel	en=noun:grandson,grandchild,descendant	fa=noun:نوه
-Stift	en=noun:pin,pivot,spike,stem	fa=noun:سنجاق
+Stift	en=noun:pen,pencil,pin,peg	fa=noun:خودکار,مداد,سنجاق,میخ چوبی
 Interview	en=noun:interview	fa=noun:مصاحبه
 süßen	en=verb:sweeten	fa=verb:شیرین کردن
 Aussicht	en=noun:view,outlook	fa=noun:چشمانداز

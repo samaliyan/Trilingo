@@ -102,6 +102,9 @@ public final class PracticeHubActivity extends Activity {
         LinearLayout shadow = row(Icons.Kind.EAR, getString(R.string.shadow_title), getString(R.string.shadow_tile_note));
         shadow.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ShadowingActivity.class))));
         add(c, shadow);
+        LinearLayout talk = row(Icons.Kind.BUBBLE, getString(R.string.dialogue_title), getString(R.string.hub_dialogue_note));
+        talk.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, DialogueActivity.class))));
+        add(c, talk);
 
         // reading and listening: graded stories, and drills on their sentences and the phrases
         c.addView(header(getString(R.string.hub_reading)), Page.full(ui.dp(14), ui.dp(6)));

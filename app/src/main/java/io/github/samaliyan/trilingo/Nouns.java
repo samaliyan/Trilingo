@@ -143,6 +143,12 @@ final class Nouns {
         return pluralOnly ? new Info(shownAs, g, p, true) : null;
     }
 
+    /** The noun whose plural is spelled {@code form} (die Bremsen → Bremse), or null when it is no plural. */
+    Info pluralOf(String form) {
+        int j = Arrays.binarySearch(plurals, form);
+        return j >= 0 ? info(pluralOf[j], lemmas[pluralOf[j]]) : null;
+    }
+
     /** The noun exactly as written (singular or plural form), without guessing compounds; null if unknown. */
     Info exact(String noun) {
         int i = Arrays.binarySearch(lemmas, noun);

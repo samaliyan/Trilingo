@@ -127,6 +127,9 @@ final class Resolver {
                     p.text = s.word;
                     p.corrected = true;
                 }
+            } else if (p.hint == null) {
+                // only looks like a compound (bestalen: best + Alen): "Did you mean bestellen?"
+                p.hint = compounds.typoOf(p.text);
             }
         }
         // a German noun typed small that the service reads as another word: the word list writes it only with its

@@ -435,6 +435,15 @@ final class Store {
         p.edit().putString("storyProgress", sp.write()).apply();
     }
 
+    /** The best score of each conversation, role and language played ({@link DialogueBest}). */
+    DialogueBest dialogueBest() {
+        return DialogueBest.read(p.getString("dialogueBest", ""));
+    }
+
+    void setDialogueBest(DialogueBest d) {
+        p.edit().putString("dialogueBest", d.write()).apply();
+    }
+
     /** The text size of a story being read: an index of {@link #STORY_SIZES}. */
     static final float[] STORY_SIZES = Backup.STORY_SIZES;
 
@@ -582,7 +591,7 @@ final class Store {
             case K_AUTO_LAST: case K_AUTO_CHECKED:
                 return 'l';
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
-            case "storyProgress": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
+            case "storyProgress": case "dialogueBest": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
                 return 's';
             case "readLessons": case "storiesRead":
                 return 'S';
@@ -613,6 +622,9 @@ final class Store {
                         // story progress is merged (the newest of each story kept), not replaced by an older backup's
                         if (e.getKey().equals("storyProgress"))
                             x = StoryProgress.read(p.getString("storyProgress", "")).merge(StoryProgress.read(x)).write();
+                        // the best scores of conversations: the better of each kept
+                        if (e.getKey().equals("dialogueBest"))
+                            x = DialogueBest.read(p.getString("dialogueBest", "")).merge(DialogueBest.read(x)).write();
                         ed.putString(e.getKey(), x);
                         break;
                     case 'S': {

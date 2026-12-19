@@ -165,6 +165,9 @@
             android:name=".WritingActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize|stateHidden" />
+        <activity
+            android:name=".DialogueActivity"
+            android:exported="false" />
         <!-- Share a picture (e.g. a screenshot) → "Scan text": tap its words to translate them. -->
         <activity
             android:name=".ScanActivity"

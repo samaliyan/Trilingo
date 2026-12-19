@@ -122,6 +122,11 @@ final class LearnerCheck {
         default Nouns.Info noun(String word) {
             return null;
         }
+
+        /** The noun whose plural is spelled {@code word}, or null. */
+        default Nouns.Info pluralNoun(String word) {
+            return null;
+        }
     }
 
     static Words words(Dict de) {
@@ -130,6 +135,10 @@ final class LearnerCheck {
 
     static Words words(Dict de, Nouns nouns) {
         return new Words() {
+            @Override public Nouns.Info pluralNoun(String word) {
+                return nouns == null || word.isEmpty() ? null : nouns.pluralOf(word);
+            }
+
             @Override public Nouns.Info noun(String word) {
                 return nouns == null || word.isEmpty() || !Character.isUpperCase(word.charAt(0)) ? null : nouns.exact(word);
             }
@@ -470,6 +479,11 @@ final class LearnerCheck {
             Nouns.Info n = w.noun(cl.get(1).text);
             if (n == null || n.pluralOnly) return null;
             boolean one = cl.get(1).text.equals(n.noun), many = n.plurals.contains(cl.get(1).text);
+            // a singular that is not feminine, spelled as the plural of another noun, after an article of the
+            // plural: the plural is meant (die Bremsen: of die Bremse, not das Bremsen), so nothing is said; a
+            // feminine singular stays one (die Ecke, not the plural of das Eck)
+            if (one && !many && subj.low.matches("die|meine|deine|seine|ihre|unsere|eure|diese|keine")
+                    && !n.genders.contains("f") && w.pluralNoun(cl.get(1).text) != null) return null;
             if (one == many) return null;
             // Der + a weak noun's -(e)n form starting the sentence (Der Studenten ist krank): the singular with a
             // wrong ending, which GermanCase explains (Der Student); not a plural whose verb is wrong
