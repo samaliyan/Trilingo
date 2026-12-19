@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.78 — 2026-12-19
+
+Writing practice for exams.
+
+- **Writing practice** (Practice → Writing practice): 26 tasks of the kinds written in exams, 16 in German and 10 in English, from A2 to B2: an email to a friend, a formal letter, an opinion in a discussion, a short note. Each has its situation, the points to write about (with Persian), useful phrases to open and hear, and a model text. The tasks are written for Trilingo, not taken from any exam.
+- **Write and check**: a word counter shows the length the task asks for, and an optional timer says when the suggested time is over without stopping you. Check marks the language mistakes as the sentence check does, with explanations in Persian and the grammar lesson; shows which points are probably in your text (found by their key words, not marked for how well); and checks the greeting and closing a letter of that kind needs, du or Sie throughout, and the length. No made-up exam mark is given.
+- **A model answer after your own try**: the model text opens once you have checked your text.
+- **Your drafts are kept** as you type, also when the phone turns or the app closes, and they are part of the backup. Tasks you have done are marked in the list.
+- **Check in English**: "I have seen him" is no longer marked wrong because "yesterday" or "last week" appears in another sentence of the text.
+- **Fewer false alarms in German**: a new paragraph now ends a sentence for the check; "Eingriff in die …", "auf … angewiesen", "stolz auf …" and "über das Handy" (by phone) are no longer marked as wrong cases.
+
 ## 1.77 — 2026-12-19
 
 Bring your own word lists.

@@ -1232,6 +1232,13 @@ final class Exercises {
             this.rule = rule;
             this.persian = persian == null ? "" : persian;
         }
+
+        /** The same mistake at another place (a part of a long text checked alone, put back in the whole). */
+        Issue at(int newOffset) {
+            Issue i = new Issue(newOffset, length, message, replacements, rule, persian);
+            i.category = category;
+            return i;
+        }
     }
 
     static String checkUrl() {

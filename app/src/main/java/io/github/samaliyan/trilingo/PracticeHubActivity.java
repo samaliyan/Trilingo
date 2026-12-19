@@ -142,6 +142,9 @@ public final class PracticeHubActivity extends Activity {
         LinearLayout check = row(Icons.Kind.TABLE, getString(R.string.check_sentence), getString(R.string.hub_check_note));
         check.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, CheckActivity.class))));
         add(c, check);
+        LinearLayout writing = row(Icons.Kind.PEN, getString(R.string.writing_title), getString(R.string.hub_writing_note));
+        writing.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, WritingActivity.class))));
+        add(c, writing);
         LinearLayout mistakes = row(Icons.Kind.LIST, getString(R.string.gx_mistakes), getString(R.string.hub_mistakes_note));
         mistakes.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, MistakesActivity.class))));
         add(c, mistakes);

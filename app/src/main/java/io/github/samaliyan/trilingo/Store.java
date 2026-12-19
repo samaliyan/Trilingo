@@ -229,6 +229,17 @@ final class Store {
         }
     }
 
+    private static final Object WRITING_LOCK = new Object();
+    private static WritingLog writing;
+
+    /** The writing practice's drafts and marks, one per app, kept in writing.json. */
+    static WritingLog writing(Context c) {
+        synchronized (WRITING_LOCK) {
+            if (writing == null) writing = new WritingLog(new File(c.getApplicationContext().getFilesDir(), "writing.json"));
+            return writing;
+        }
+    }
+
     /** Saved words and review progress, one object per process. */
     static Notebook notebook(Context c) {
         synchronized (NOTEBOOK_LOCK) {

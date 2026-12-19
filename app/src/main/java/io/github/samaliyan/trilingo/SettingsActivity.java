@@ -304,6 +304,11 @@ public final class SettingsActivity extends Activity {
                     if (b.courseJson != null) Store.course(this).merge(b.courseJson);
                     if (b.grammarJson != null) Store.grammarProgress(this).merge(b.grammarJson);
                     else Store.grammarProgress(this).markRead(Backup.readLessons(b), System.currentTimeMillis());
+                    if (b.writingJson != null) {
+                        WritingLog drafts = Store.writing(this);
+                        drafts.merge(b.writingJson);
+                        drafts.save();
+                    }
                     // the reader's texts are files: written in the background, with the reader's own instance
                     // (the one the reader screen uses: a second one on the same folder would overwrite it)
                     final String reader = b.readerJson;

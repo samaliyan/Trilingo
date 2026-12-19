@@ -21,6 +21,7 @@ and choosing "English to Persian" or "German to English" every time.
   yellow, how much of it you know, a tap for the meaning.
 - **Scan text** — photo or shared picture → tap any word to translate it (text recognition on the phone).
 - **Check a sentence** and **grammar exercises** — practice questions, "find the mistake", five at a time with new sets on demand.
+- **Writing practice** — exam-style tasks in German and English (A2–B2): emails, formal letters, opinions and short notes, with useful phrases, a word counter, an optional timer, a check of mistakes, points and form, and a model text.
 - **Grammar** — English and German grammar from A1 to C1 (187 lessons), explained in Persian, English or German, with tables and examples. **Cheat sheets**: each topic on one page (30 sheets: all the tables and the key rules), linked to the full lessons. Search by topic in any of the three languages or by a word (fernsehen → separable verbs); a looked-up word shows its grammar lessons too.
 - **Conjugation** — for verbs, the conjugation in German, English and Persian, built in (works offline).
 - **Widgets** — a search bar on the home screen that opens a small translate window right there, with buttons to speak a word, review saved words and scan text; make it taller to see your recent words and the word of the day. A second widget, *Word card*, reviews saved words on the home screen.
@@ -58,7 +59,7 @@ folder, if you choose one, is synced by its own app). What leaves the phone, and
   `*.wikipedia.org`, pictures from `commons.wikimedia.org`), the Free Dictionary API (`api.dictionaryapi.dev`),
   Tatoeba (`api.tatoeba.org`), ARASAAC (`api.arasaac.org`, `static.arasaac.org`), and Pixabay (`pixabay.com`)
   and Unsplash (`api.unsplash.com`) when the build has their keys.
-- **A sentence you check** in Check: LanguageTool (`api.languagetool.org`).
+- **A sentence you check** in Check, and **a text you check** in Writing practice: LanguageTool (`api.languagetool.org`). A long text is sent in parts; drafts stay on the phone (and in your backup).
 - **A page you open in the reader**: the page's own site; the book or file you open stays on the phone.
 - **Offline translation**, only when you download it in Settings: its language files come from Google (ML Kit);
   translating with it then happens on the phone.

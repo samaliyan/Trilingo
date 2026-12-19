@@ -49,15 +49,17 @@ final class AutoBackupWriter {
     /** The parts of a backup that live in objects of the main thread, taken there ({@link #parts}). */
     static final class Parts {
         final Map<String, String> settings;
-        final String notebook, history, course, grammar;
+        final String notebook, history, course, grammar, writing;
         final int savedWords;
 
-        Parts(Map<String, String> settings, String notebook, String history, String course, String grammar, int savedWords) {
+        Parts(Map<String, String> settings, String notebook, String history, String course, String grammar, String writing,
+              int savedWords) {
             this.settings = settings;
             this.notebook = notebook;
             this.history = history;
             this.course = course;
             this.grammar = grammar;
+            this.writing = writing;
             this.savedWords = savedWords;
         }
     }
@@ -66,7 +68,7 @@ final class AutoBackupWriter {
     static Parts parts(Context c) {
         Notebook nb = Store.notebook(c);
         return new Parts(new Store(c).exportSettings(), nb.toJson(), Store.history(c).toJson(), Store.course(c).toJson(),
-                Store.grammarProgress(c).toJson(), nb.count(null));
+                Store.grammarProgress(c).toJson(), Store.writing(c).toJson(), nb.count(null));
     }
 
     /** The whole backup's text: the parts and the reader's data (its texts are files: not on the main thread). */
@@ -77,7 +79,7 @@ final class AutoBackupWriter {
         } catch (RuntimeException | OutOfMemoryError ignored) {
             // the rest is backed up all the same
         }
-        return Backup.create(p.settings, p.notebook, p.history, p.course, p.grammar, reader, now, versionName(c));
+        return Backup.create(p.settings, p.notebook, p.history, p.course, p.grammar, reader, p.writing, now, versionName(c));
     }
 
     static String versionName(Context c) {
@@ -103,6 +105,7 @@ final class AutoBackupWriter {
                 Store.history(app);
                 Store.course(app);
                 Store.grammarProgress(app);
+                Store.writing(app);
                 new Handler(Looper.getMainLooper()).post(() -> {
                     final Parts p;
                     try {

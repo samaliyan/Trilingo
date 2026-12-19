@@ -1,0 +1,558 @@
+# de-a2-umzug | de | A2 | message | 15 | 30 | Help with the move | کمک برای اسباب‌کشی
+> Sie ziehen am Samstag in eine neue Wohnung. Ihr Freund Karim hat ein Auto.
+> Schreiben Sie Karim eine kurze Nachricht.
+- Bitten Sie um Hilfe.	کمک بخواهید.	helfen|Hilfe|bitte|können
+- Sagen Sie, wann und wo Sie sich treffen.	بگویید کی و کجا همدیگر را می‌بینید.	Uhr|treffen|morgens|vor dem Haus|Adresse|Straße
+- Fragen Sie nach dem Auto.	درباره‌ی ماشین بپرسید.	Auto|fahren|Kisten|Möbel|transportieren
+- Sagen Sie, wie Sie sich bedanken möchten.	بگویید چطور می‌خواهید تشکر کنید.	Pizza|Essen|einladen|danke|kochen|Abendessen
++ Kannst du mir bitte helfen?	می‌توانی لطفاً کمکم کنی؟	Can you please help me?
++ Hast du am Samstag Zeit?	شنبه وقت داری؟	Are you free on Saturday?
++ Wir treffen uns um … Uhr.	ساعت … همدیگر را می‌بینیم.	We'll meet at … o'clock.
++ Danach lade ich dich zum Essen ein.	بعدش برای غذا مهمانت می‌کنم.	Afterwards I'll treat you to a meal.
+= Hallo Karim,
+= ich ziehe am Samstag um. Kannst du mir bitte helfen? Wir treffen uns um 9 Uhr vor meinem Haus. Kannst du mit deinem Auto kommen? Wir müssen viele Kisten transportieren. Danach lade ich dich zum Essen ein!
+= Viele Grüße
+= Reza
+
+# de-a2-sprachkurs | de | A2 | message | 15 | 30 | Missing the language class | غیبت در کلاس زبان
+> Sie können morgen nicht zum Deutschkurs kommen. Ihre Kurskollegin heißt Elena.
+> Schreiben Sie Elena eine Nachricht.
+- Sagen Sie, warum Sie nicht kommen.	بگویید چرا نمی‌آیید.	krank|Fieber|Erkältung|Arzt|Kopfschmerzen|Termin|Grippe|arbeiten
+- Bitten Sie Elena, der Lehrerin Bescheid zu sagen.	از النا بخواهید به معلم خبر بدهد.	Lehrerin|Lehrer|Bescheid|informieren|entschuldigen
+- Bitten Sie um die Hausaufgaben.	تکلیف‌ها را بخواهید.	Hausaufgaben|Hausaufgabe|schicken|Foto|Aufgaben|Arbeitsblatt
++ Leider kann ich morgen nicht kommen.	متأسفانه فردا نمی‌توانم بیایم.	Unfortunately I can't come tomorrow.
++ Ich habe Fieber.	تب دارم.	I have a temperature.
++ Kannst du der Lehrerin Bescheid sagen?	می‌توانی به معلم خبر بدهی؟	Can you let the teacher know?
++ Kannst du mir die Hausaufgaben schicken?	می‌توانی تکلیف‌ها را برایم بفرستی؟	Can you send me the homework?
+= Hallo Elena,
+= leider kann ich morgen nicht zum Kurs kommen. Ich habe Fieber und gehe zum Arzt. Kannst du bitte der Lehrerin Bescheid sagen? Und kannst du mir die Hausaufgaben schicken? Ein Foto ist super. Danke!
+= Liebe Grüße
+= Mina
+
+# de-a2-geburtstag | de | A2 | informal | 20 | 40 | A birthday invitation | دعوت به جشن تولد
+> Sie haben bald Geburtstag und machen eine kleine Party. Schreiben Sie Ihrer Freundin Julia eine E-Mail.
+- Wann und wo ist die Party?	جشن کی و کجاست؟	Samstag|Freitag|Sonntag|Uhr|Wohnung|Garten|Park|bei mir
+- Wen laden Sie noch ein?	چه کسان دیگری را دعوت می‌کنید؟	Freunde|Freundinnen|Kollegen|Familie|Nachbarn|Kurs|Bruder|Schwester
+- Was soll Julia mitbringen?	جولیا چه چیزی با خودش بیاورد؟	mitbringen|Salat|Kuchen|Getränke|Musik|Spiel
+- Bitten Sie um eine Antwort.	بخواهید جواب بدهد.	antworten|Antwort|Bescheid|zusagen|absagen
++ Ich lade dich zu meiner Geburtstagsparty ein.	تو را به جشن تولدم دعوت می‌کنم.	I'm inviting you to my birthday party.
++ Die Party beginnt um … Uhr.	جشن ساعت … شروع می‌شود.	The party starts at … o'clock.
++ Kannst du … mitbringen?	می‌توانی … با خودت بیاوری؟	Can you bring …?
++ Gib mir bitte Bescheid, ob du kommst.	لطفاً خبرم کن که می‌آیی یا نه.	Please let me know if you're coming.
++ Ich freue mich auf dich!	منتظر دیدنت هستم!	I'm looking forward to seeing you!
+= Liebe Julia,
+= am Samstag habe ich Geburtstag. Ich mache um 19 Uhr eine Party in meiner Wohnung. Ich lade auch meine Freunde aus dem Deutschkurs und meine Nachbarn ein. Kannst du bitte einen Salat mitbringen? Getränke und Kuchen kaufe ich. Bitte gib mir bis Mittwoch Bescheid, ob du kommst. Ich freue mich auf dich!
+= Liebe Grüße
+= Sara
+
+# de-a2-ausflug | de | A2 | informal | 20 | 40 | A weekend trip | گردش آخر هفته
+> Sie haben am Wochenende einen Ausflug gemacht. Schreiben Sie Ihrem Freund Daniel eine E-Mail.
+- Wohin sind Sie gefahren und mit wem?	کجا رفتید و با چه کسی؟	fahren|See|Berge|Stadt|Zug|Bus|Familie|Freunde
+- Was haben Sie dort gemacht?	آنجا چه کار کردید؟	wandern|schwimmen|besichtigen|essen|spazieren|fotografieren|Picknick
+- Wie war das Wetter?	هوا چطور بود؟	Wetter|Sonne|sonnig|Regen|regnen|warm|kalt|windig
+- Machen Sie einen Vorschlag für das nächste Mal.	برای دفعه‌ی بعد پیشنهادی بدهید.	zusammen|mitkommen|nächstes Mal|Lust|nächste Woche
++ Am Sonntag bin ich nach … gefahren.	یکشنبه به … رفتم.	On Sunday I went to …
++ Wir haben ein Picknick gemacht.	پیک‌نیک کردیم.	We had a picnic.
++ Das Wetter war sonnig und warm.	هوا آفتابی و گرم بود.	The weather was sunny and warm.
++ Willst du nächstes Mal mitkommen?	می‌خواهی دفعه‌ی بعد با ما بیایی؟	Do you want to come along next time?
+= Lieber Daniel,
+= am Sonntag bin ich mit meiner Familie mit dem Zug an den Bodensee gefahren. Wir sind am Wasser spazieren gegangen und haben ein Picknick gemacht. Das Wetter war sonnig und warm. Am Nachmittag sind die Kinder geschwommen. Das war toll! Willst du nächstes Mal mitkommen?
+= Viele Grüße
+= Ali
+
+# de-b1-neue-wohnung | de | B1 | informal | 25 | 80 | My new flat | خانه‌ی جدید من
+> Sie sind vor zwei Wochen in eine Wohnung in einer anderen Stadt gezogen. Ihre Freundin Lena wohnt noch in Ihrer alten Stadt.
+> Schreiben Sie Lena eine E-Mail.
+- Beschreiben Sie die Wohnung.	خانه را توصیف کنید.	Zimmer|Balkon|Küche|hell|groß|Quadratmeter|Bad|Miete
+- Wie sind die Nachbarn?	همسایه‌ها چطورند؟	Nachbar|Nachbarin|Nachbarinnen|nett|freundlich|kennenlernen|laut|ruhig
+- Was ist noch schwierig?	چه چیزی هنوز سخت است؟	schwierig|Problem|fehlen|vermissen|Möbel|Internet|Kisten|Ämter
+- Laden Sie Lena ein.	لنا را دعوت کنید.	einladen|besuchen|Besuch|vorbeikommen|übernachten|Gästezimmer|Sofa
++ Ich wohne jetzt seit … in …	الان … است که در … زندگی می‌کنم.	I've been living in … for …
++ Die Wohnung hat zwei Zimmer und einen Balkon.	خانه دو اتاق و یک بالکن دارد.	The flat has two rooms and a balcony.
++ Leider habe ich noch kein Internet.	متأسفانه هنوز اینترنت ندارم.	Unfortunately I don't have internet yet.
++ Hättest du Lust, mich zu besuchen?	دوست داری به دیدنم بیایی؟	Would you like to visit me?
++ Du kannst gern bei mir übernachten.	می‌توانی راحت شب پیش من بمانی.	You're welcome to stay the night at my place.
+= Liebe Lena,
+= wie geht es dir? Ich wohne jetzt seit zwei Wochen in Leipzig, und es gefällt mir sehr gut. Die Wohnung hat zwei Zimmer, eine kleine Küche und einen Balkon. Sie ist hell und nicht so teuer wie meine alte Wohnung.
+=
+= Meine Nachbarn sind sehr freundlich. Gestern hat mir die Frau von gegenüber sogar einen Kuchen gebracht.
+=
+= Leider habe ich noch kein Internet, weil der Techniker erst nächste Woche kommt. Außerdem fehlen mir noch ein paar Möbel.
+=
+= Hättest du Lust, mich bald zu besuchen? Du kannst gern bei mir übernachten, denn das Sofa ist sehr bequem.
+=
+= Liebe Grüße
+= Samira
+
+# de-b1-sportverein | de | B1 | informal | 25 | 80 | Joining a sports club | عضویت در باشگاه ورزشی
+> Ihr Freund Jonas möchte mehr Sport machen, weiß aber nicht, wie. Sie sind seit einigen Monaten Mitglied in einem Sportverein.
+> Schreiben Sie Jonas eine E-Mail.
+- Welchen Sport machen Sie und wie oft?	چه ورزشی می‌کنید و چند وقت یک بار؟	Fußball|Volleyball|Basketball|schwimmen|Badminton|laufen|trainieren|Training|pro Woche
+- Was gefällt Ihnen am Verein?	چه چیزی را در باشگاه دوست دارید؟	gefallen|Leute|Trainer|Trainerin|Mannschaft|Spaß|Freunde|nett
+- Was kostet die Mitgliedschaft?	هزینه‌ی عضویت چقدر است؟	kosten|Euro|Beitrag|Monat|günstig|billig|teuer
+- Schlagen Sie Jonas ein Probetraining vor.	به یوناس یک جلسه‌ی آزمایشی پیشنهاد دهید.	Probetraining|mitkommen|ausprobieren|zusammen|kostenlos|nächste Woche
++ Das finde ich super!	به نظرم عالی است!	I think that's great!
++ Wir trainieren zweimal pro Woche.	هفته‌ای دو بار تمرین می‌کنیم.	We train twice a week.
++ Am meisten gefällt mir, dass …	بیشتر از همه این را دوست دارم که …	What I like most is that …
++ Der Beitrag kostet … Euro im Monat.	حق عضویت ماهی … یورو است.	The fee is … euros a month.
++ Wenn du willst, kannst du mitkommen.	اگر بخواهی، می‌توانی با من بیایی.	If you like, you can come along.
+= Lieber Jonas,
+= du hast geschrieben, dass du mehr Sport machen möchtest. Das finde ich super! Ich spiele seit März Volleyball in einem Verein bei mir in der Nähe. Wir trainieren zweimal pro Woche, dienstags und donnerstags.
+=
+= Am meisten gefällt mir, dass die Leute so nett sind. Nach dem Training gehen wir oft noch zusammen etwas trinken. So habe ich schon viele neue Freunde gefunden und spreche viel mehr Deutsch als früher.
+=
+= Der Beitrag kostet nur 15 Euro im Monat, das ist wirklich günstig.
+=
+= Wenn du willst, kannst du nächsten Dienstag zu einem Probetraining mitkommen. Das ist kostenlos.
+=
+= Bis bald
+= Hamid
+
+# de-b1-praktikum | de | B1 | informal | 25 | 80 | My new internship | کارآموزی جدید من
+> Sie machen seit einem Monat ein Praktikum. Ihre Freundin Anna aus dem Deutschkurs möchte wissen, wie es Ihnen geht.
+> Schreiben Sie Anna eine E-Mail.
+- Wo machen Sie das Praktikum und was sind Ihre Aufgaben?	کجا کارآموزی می‌کنید و وظایفتان چیست؟	Firma|Büro|Hotel|Praxis|Werkstatt|Kunden|Patienten|Termin|helfen|Aufgaben
+- Wie sind die Kollegen?	همکاران چطورند؟	Kollegen|Kollegin|Kolleginnen|Chef|Chefin|Team|nett|hilfsbereit
+- Was ist schwierig für Sie?	چه چیزی برایتان سخت است؟	schwierig|schwer|Problem|Dialekt|Telefon|telefonieren|aufstehen|verstehen
+- Was möchten Sie nach dem Praktikum machen?	بعد از کارآموزی می‌خواهید چه کار کنید؟	Ausbildung|Stelle|Job|bewerben|bleiben|übernehmen|Zukunft|studieren
++ Danke für deine Nachricht!	ممنون از پیامت!	Thanks for your message!
++ Ich mache mein Praktikum in …	کارآموزی‌ام را در … انجام می‌دهم.	I'm doing my internship at …
++ Meine Kollegen sind sehr hilfsbereit.	همکارانم خیلی اهل کمک هستند.	My colleagues are very helpful.
++ Schwierig ist für mich vor allem …	برای من بیشتر از همه … سخت است.	What I find difficult above all is …
++ Nach dem Praktikum möchte ich gern …	بعد از کارآموزی دلم می‌خواهد …	After the internship I would like to …
+= Liebe Anna,
+= danke für deine Nachricht! Mir geht es gut, aber ich bin abends oft müde. Ich mache mein Praktikum in einer Zahnarztpraxis. Dort empfange ich die Patienten, vereinbare Termine und helfe bei der Organisation.
+=
+= Meine Kolleginnen sind sehr hilfsbereit und erklären mir alles geduldig. Die Chefin ist streng, aber fair.
+=
+= Schwierig ist für mich vor allem das Telefonieren, weil viele Patienten sehr schnell sprechen. Manchmal verstehe ich die Namen nicht.
+=
+= Nach dem Praktikum möchte ich gern eine Ausbildung in diesem Bereich machen. Vielleicht kann ich sogar in der Praxis bleiben.
+=
+= Liebe Grüße
+= Narges
+
+# de-b1-reklamation | de | B1 | formal | 25 | 60 | Complaint about an online order | شکایت از خرید اینترنتی
+> Sie haben bei einem Online-Shop einen Wasserkocher bestellt. Das Gerät ist kaputt angekommen.
+> Schreiben Sie an den Kundenservice.
+- Was haben Sie wann bestellt?	چه چیزی را کی سفارش دادید؟	Bestellnummer|bestellen|Bestellung|Datum|März|April|letzte Woche
+- Beschreiben Sie das Problem.	مشکل را شرح دهید.	funktionieren|Deckel|Riss|beschädigt|Schalter|Kabel|Karton|defekt
+- Was soll die Firma tun?	شرکت چه کاری باید انجام دهد؟	Ersatz|ersetzen|umtauschen|Umtausch|Geld|zurückzahlen|erstatten|neues Gerät
+- Fragen Sie, wer die Rücksendung bezahlt.	بپرسید هزینه‌ی ارسال برگشتی را چه کسی می‌پردازد.	Kosten|kostenlos|kostenlosen|Rücksendeschein|Versandkosten|Porto|bezahlen|übernehmen
++ Am … habe ich bei Ihnen … bestellt.	در تاریخ … از شما … سفارش دادم.	On … I ordered … from you.
++ Leider ist das Gerät beschädigt angekommen.	متأسفانه دستگاه آسیب‌دیده به دستم رسید.	Unfortunately the device arrived damaged.
++ Ich möchte den Artikel umtauschen.	می‌خواهم کالا را عوض کنم.	I would like to exchange the item.
++ Könnten Sie mir einen Rücksendeschein schicken?	ممکن است یک برگه‌ی ارسال برگشتی برایم بفرستید؟	Could you send me a returns label?
++ Falls das nicht möglich ist, …	اگر این ممکن نیست، …	If that is not possible, …
+= Sehr geehrte Damen und Herren,
+= am 3. März habe ich bei Ihnen einen Wasserkocher bestellt (Bestellnummer 48213). Leider ist das Gerät beschädigt angekommen: Der Deckel hat einen Riss, und der Schalter funktioniert nicht.
+=
+= Ich möchte den Wasserkocher deshalb umtauschen. Falls das nicht möglich ist, bitte ich Sie, mir das Geld zurückzuzahlen.
+=
+= Könnten Sie mir außerdem einen kostenlosen Rücksendeschein schicken? Die Versandkosten möchte ich nicht selbst bezahlen.
+=
+= Mit freundlichen Grüßen
+= Parisa Ahmadi
+
+# de-b1-buergeramt | de | B1 | formal | 20 | 60 | Moving an appointment | جابه‌جا کردن نوبت اداره
+> Sie haben einen Termin beim Bürgeramt, um Ihre neue Wohnung anzumelden. Sie können aber an diesem Tag nicht kommen.
+> Schreiben Sie an das Bürgeramt.
+- Nennen Sie Ihren Termin.	نوبت خود را ذکر کنید.	Uhr|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Datum|Vorgangsnummer|Buchungsnummer
+- Erklären Sie, warum Sie nicht kommen können.	توضیح دهید چرا نمی‌توانید بیایید.	Prüfung|Arbeit|arbeiten|Schicht|krank|Operation|Reise|Vorstellungsgespräch
+- Bitten Sie um einen neuen Termin.	نوبت جدیدی درخواست کنید.	neuen Termin|verschieben|Ersatztermin|nächsten Woche|vormittags|Vormittag|nachmittags|passen
+- Fragen Sie, welche Unterlagen Sie mitbringen müssen.	بپرسید چه مدارکی باید با خود بیاورید.	Unterlagen|Dokumente|Mietvertrag|Wohnungsgeberbestätigung|Pass|Reisepass|mitbringen
++ Ich habe am … um … Uhr einen Termin.	روز … ساعت … نوبت دارم.	I have an appointment on … at …
++ Leider kann ich an diesem Tag nicht kommen, weil …	متأسفانه آن روز نمی‌توانم بیایم، چون …	Unfortunately I can't come on that day because …
++ Könnten Sie mir bitte einen neuen Termin geben?	ممکن است لطفاً یک نوبت جدید به من بدهید؟	Could you please give me a new appointment?
++ Welche Unterlagen muss ich mitbringen?	چه مدارکی باید با خودم بیاورم؟	Which documents do I need to bring?
+= Sehr geehrte Damen und Herren,
+= ich habe am Dienstag, dem 14. Mai, um 10:30 Uhr einen Termin für die Wohnungsanmeldung. Weil ich an diesem Tag eine Prüfung im Deutschkurs habe, kann ich leider nicht kommen.
+=
+= Könnten Sie mir bitte einen neuen Termin geben? Mir würde jeder Vormittag in der nächsten Woche passen.
+=
+= Außerdem habe ich noch eine Frage: Welche Unterlagen muss ich mitbringen? Reichen mein Pass und der Mietvertrag?
+=
+= Mit freundlichen Grüßen
+= Omid Karimi
+
+# de-b1-heizung | de | B1 | formal | 25 | 60 | The heating is broken | خرابی شوفاژ
+> In Ihrer Wohnung funktioniert die Heizung seit einigen Tagen nicht. Sie haben schon beim Hausmeister angerufen, aber nichts ist passiert.
+> Schreiben Sie an Ihre Hausverwaltung.
+- Beschreiben Sie das Problem genau.	مشکل را دقیق شرح دهید.	kalt|Grad|Heizkörper|Wohnzimmer|Schlafzimmer|warmes Wasser|Zimmer
+- Seit wann gibt es das Problem und wem haben Sie es schon gemeldet?	از کی این مشکل وجود دارد و به چه کسی خبر داده‌اید؟	Montag|Dienstag|Mittwoch|Woche|zweimal|dreimal|mehrmals|melden
+- Warum ist die Sache dringend?	چرا موضوع فوری است؟	dringend|Kind|Kinder|Baby|erkältet|Winter|Gesundheit|krank
+- Was soll die Hausverwaltung tun?	مدیریت ساختمان چه کاری باید بکند؟	reparieren|Reparatur|Techniker|Handwerker|schicken|Heizlüfter|so schnell wie möglich
++ Seit … funktioniert die Heizung nicht mehr.	از … شوفاژ دیگر کار نمی‌کند.	Since … the heating hasn't been working.
++ Ich habe das schon dem Hausmeister gemeldet.	این را قبلاً به سرایدار خبر داده‌ام.	I have already reported it to the caretaker.
++ Die Sache ist dringend, weil …	موضوع فوری است، چون …	The matter is urgent because …
++ Bitte schicken Sie so schnell wie möglich einen Techniker.	لطفاً هر چه زودتر یک تعمیرکار بفرستید.	Please send a technician as soon as possible.
+= Sehr geehrte Damen und Herren,
+= seit Montag funktioniert die Heizung in meiner Wohnung (Lindenstraße 12, 3. Stock) nicht mehr. Die Heizkörper bleiben kalt, und im Wohnzimmer sind es nur noch 15 Grad. Ich habe das schon zweimal dem Hausmeister gemeldet, aber bis jetzt ist niemand gekommen.
+=
+= Die Sache ist dringend, weil ich ein kleines Kind habe, das schon erkältet ist.
+=
+= Bitte schicken Sie so schnell wie möglich einen Techniker, der die Heizung repariert.
+=
+= Mit freundlichen Grüßen
+= Leila Hosseini
+
+# de-b1-homeoffice | de | B1 | opinion | 25 | 80 | Working from home | دورکاری
+> In einem Online-Forum wird über das Thema „Homeoffice“ diskutiert: Arbeitet man besser zu Hause oder im Büro?
+> Schreiben Sie Ihre Meinung.
+- Ihre Erfahrung mit Homeoffice	تجربه‌ی شما با دورکاری	Erfahrung|Firma|Kollegen|Tag|pro Woche|Arbeitgeber|Chef
+- Vorteile	مزایا	Vorteil|Fahrzeit|Fahrt|sparen|ruhig|konzentrieren|flexibel|Familie
+- Nachteile	معایب	Nachteil|allein|einsam|Kontakt|fehlen|Ablenkung|Feierabend|Pause
+- Ihre Meinung: Was ist die beste Lösung?	نظر شما: بهترین راه‌حل چیست؟	Mischung|Kombination|meiner Meinung nach|beides|beidem|ideal|am besten|Lösung
++ Für mich hat das große Vorteile.	برای من این مزایای زیادی دارد.	For me this has big advantages.
++ Es gibt aber auch Nachteile.	اما معایبی هم دارد.	But there are also disadvantages.
++ Außerdem fällt es mir schwer, …	علاوه بر این، برایم سخت است که …	Besides, I find it hard to …
++ Meiner Meinung nach ist … die beste Lösung.	به نظر من … بهترین راه‌حل است.	In my opinion … is the best solution.
+= Ich arbeite seit zwei Jahren bei einer Versicherung und darf zwei Tage pro Woche zu Hause arbeiten. Für mich hat das große Vorteile. Ich spare jeden Tag fast zwei Stunden Fahrzeit, und zu Hause kann ich mich besser konzentrieren, weil es ruhiger ist.
+=
+= Es gibt aber auch Nachteile. Wenn ich die ganze Woche allein am Schreibtisch sitzen würde, würden mir meine Kollegen fehlen. Außerdem fällt es mir manchmal schwer, pünktlich Feierabend zu machen.
+=
+= Meiner Meinung nach ist eine Mischung die beste Lösung: ein paar Tage im Büro und ein paar Tage zu Hause. So hat man die Vorteile von beidem.
+
+# de-b1-social-media | de | B1 | opinion | 25 | 80 | Children and social media | کودکان و شبکه‌های اجتماعی
+> Auf einer Internetseite für Eltern wird diskutiert: Ab welchem Alter sollten Kinder soziale Medien benutzen?
+> Schreiben Sie Ihre Meinung im Forum.
+- Wie ist die Situation in Ihrer Familie?	وضعیت در خانواده‌ی شما چطور است؟	Sohn|Tochter|Neffe|Nichte|Handy|Smartphone|Familie|Geschwister
+- Welche Gefahren gibt es?	چه خطرهایی وجود دارد؟	Gefahr|gefährlich|Mobbing|Fremde|Daten|süchtig|Sucht|Fotos
+- Was ist positiv?	چه چیزی مثبت است؟	positiv|positive|Kontakt|Freunde|lernen|Verwandte|Vorteil|Ausland
+- Ab welchem Alter? Begründen Sie Ihre Meinung.	از چه سنی؟ نظرتان را توضیح دهید.	Jahre|Jahren|zwölf|vierzehn|sechzehn|12|13|14|16
++ Ich sehe darin einige Gefahren.	من در این کار چند خطر می‌بینم.	I see some dangers in it.
++ Es gibt aber auch positive Seiten.	اما جنبه‌های مثبتی هم دارد.	But there are also positive sides.
++ Außerdem …	علاوه بر این …	Besides, …
++ Ich finde, dass Kinder ab … Jahren …	به نظرم بچه‌ها از … سالگی …	I think children from the age of … should …
+= Meine Tochter ist elf und wünscht sich schon lange ein eigenes Instagram-Konto, weil alle ihre Freundinnen eins haben. Bisher haben wir immer Nein gesagt.
+=
+= Ich sehe in sozialen Medien einige Gefahren. Kinder verbringen oft zu viel Zeit am Handy und können süchtig werden. Außerdem gibt es Mobbing, und viele Kinder verstehen nicht, was mit ihren Fotos und Daten passiert.
+=
+= Es gibt aber auch positive Seiten. Ein Teil unserer Familie lebt im Iran, und durch Videoanrufe bleibt meine Tochter mit ihren Cousinen in Kontakt.
+=
+= Ich finde, dass Kinder ab 14 Jahren soziale Medien benutzen dürfen, weil sie dann die Risiken besser verstehen. Am Anfang brauchen sie aber klare Regeln.
+
+# de-b2-sprachschule | de | B2 | formal | 40 | 150 | Complaint to a language school | شکایت از آموزشگاه زبان
+> Sie haben bei einer privaten Sprachschule einen Intensivkurs B2 gebucht und 600 Euro bezahlt. Der Kurs entspricht nicht der Beschreibung auf der Internetseite der Schule.
+> Schreiben Sie eine Beschwerde an die Leitung der Sprachschule.
+- Was wurde Ihnen versprochen?	چه قولی به شما داده شده بود؟	versprechen|ankündigen|Internetseite|Website|Teilnehmer|Teilnehmende|höchstens|maximal|Prüfungsvorbereitung
+- Welche Probleme gibt es im Kurs?	چه مشکلاتی در کلاس وجود دارد؟	Lehrkraft|Lehrer|Kursleiter|Kursleiterin|wechseln|ausfallen|Raum|Material|Personen
+- Welche Folgen hat das für Sie?	این برای شما چه پیامدهایی دارد؟	Prüfung|vorbereitet|Folgen|Urlaub|Anerkennung|Job|enttäuscht|Zeit
+- Was erwarten Sie von der Sprachschule?	از آموزشگاه چه انتظاری دارید؟	erstatten|Erstattung|zurückzahlen|Gutschein|kostenlos|kostenlose|Folgekurs|Ermäßigung|Antwort
++ Ich wende mich an Sie, weil …	به شما مراجعه می‌کنم، چون …	I am contacting you because …
++ Laut Ihrer Internetseite …	طبق وب‌سایت شما …	According to your website …
++ Tatsächlich … jedoch …	اما در واقع …	In fact, however, …
++ Hinzu kommt, dass …	به این اضافه می‌شود که …	On top of that, …
++ Ich bitte Sie daher, …	بنابراین از شما درخواست می‌کنم که …	I therefore ask you to …
++ Über eine Antwort bis zum … würde ich mich freuen.	خوشحال می‌شوم تا … پاسخ بدهید.	I would appreciate a reply by …
+= Sehr geehrte Damen und Herren,
+= im Februar habe ich bei Ihnen den Intensivkurs B2 gebucht und die Kursgebühr von 600 Euro vollständig bezahlt. Ich wende mich heute an Sie, weil der Kurs in mehreren Punkten nicht dem entspricht, was angekündigt wurde.
+=
+= Laut Ihrer Internetseite lernen in jeder Gruppe höchstens zwölf Personen, und der Unterricht soll gezielt auf die Prüfung vorbereiten. Tatsächlich sitzen in unserem Kurs jedoch 19 Personen in einem viel zu kleinen Raum. Hinzu kommt, dass die Lehrkraft bereits dreimal gewechselt wurde und in der vergangenen Woche zwei Unterrichtstage ersatzlos ausgefallen sind. Prüfungsaufgaben wurden bisher kein einziges Mal geübt.
+=
+= Für mich hat das ernste Folgen: Ich habe mir für diesen Kurs extra Urlaub genommen, weil ich das Zertifikat für die Anerkennung meines Berufsabschlusses brauche. Unter diesen Bedingungen fühle ich mich jedoch nicht ausreichend vorbereitet.
+=
+= Ich bitte Sie daher, mir die Kosten für die ausgefallenen Stunden zu erstatten oder mir die kostenlose Teilnahme an einem Folgekurs zu ermöglichen. Über eine Antwort bis zum 15. März würde ich mich freuen.
+=
+= Mit freundlichen Grüßen
+= Farhad Rahimi
+
+# de-b2-bewerbung | de | B2 | formal | 40 | 150 | Applying for an internship | درخواست کارآموزی
+> Sie haben im Internet eine Anzeige gesehen: Eine Firma für Softwareentwicklung in Ihrer Stadt sucht Praktikantinnen und Praktikanten für sechs Monate.
+> Schreiben Sie eine Bewerbung an Frau Schulz aus der Personalabteilung.
+- Ihre Ausbildung und Berufserfahrung	تحصیلات و سابقه‌ی کاری شما	studieren|Studium|Informatik|Abschluss|Universität|Bachelor|Berufserfahrung|arbeiten
+- Warum interessieren Sie sich für diese Stelle?	چرا به این موقعیت علاقه دارید؟	interessieren|Interesse|reizen|begeistern|Projekte|Bereich|kennenlernen
+- Welche Kenntnisse bringen Sie mit?	چه مهارت‌هایی دارید؟	Kenntnisse|Programmiersprache|Python|Java|Englisch|Persisch|beherrschen|Team
+- Wann können Sie anfangen? Bitten Sie um ein Gespräch.	از کی می‌توانید شروع کنید؟ درخواست مصاحبه کنید.	anfangen|beginnen|zur Verfügung|Vorstellungsgespräch|Gespräch|persönlich|Einladung
++ Mit großem Interesse habe ich Ihre Anzeige gelesen.	آگهی شما را با علاقه‌ی زیاد خواندم.	I read your advertisement with great interest.
++ Hiermit bewerbe ich mich um …	بدین‌وسیله برای … درخواست می‌دهم.	I hereby apply for …
++ Ich verfüge über gute Kenntnisse in …	در … دانش خوبی دارم.	I have a good knowledge of …
++ Ab dem … stehe ich Ihnen zur Verfügung.	از تاریخ … در اختیار شما هستم.	I am available from …
++ Über die Einladung zu einem persönlichen Gespräch würde ich mich sehr freuen.	از دعوت به یک مصاحبه‌ی حضوری بسیار خوشحال می‌شوم.	I would be very pleased to be invited to an interview.
+= Sehr geehrte Frau Schulz,
+= mit großem Interesse habe ich Ihre Anzeige gelesen, in der Sie ein sechsmonatiges Praktikum in der Softwareentwicklung anbieten. Hiermit bewerbe ich mich um diese Stelle.
+=
+= In Teheran habe ich Informatik studiert und anschließend drei Jahre als Webentwicklerin in einem kleinen Unternehmen gearbeitet. Seit meinem Umzug nach Deutschland vor anderthalb Jahren habe ich intensiv Deutsch gelernt und vor Kurzem eine Prüfung auf dem Niveau B2 bestanden.
+=
+= Ihre Firma reizt mich besonders, weil Sie Anwendungen für das Gesundheitswesen entwickeln. Gerade in diesem Bereich möchte ich meine Erfahrungen einbringen und den deutschen Arbeitsmarkt besser kennenlernen.
+=
+= Ich verfüge über gute Kenntnisse in Python und JavaScript und arbeite gern im Team. Neben Deutsch spreche ich fließend Englisch und Persisch. Meinen Lebenslauf und meine Zeugnisse finden Sie im Anhang.
+=
+= Ab dem 1. September stehe ich Ihnen zur Verfügung. Über die Einladung zu einem persönlichen Gespräch würde ich mich sehr freuen.
+=
+= Mit freundlichen Grüßen
+= Maryam Saberi
+
+# de-b2-muelltrennung | de | B2 | opinion | 40 | 150 | Separating rubbish | تفکیک زباله
+> In der Online-Diskussion einer Lokalzeitung geht es um die Frage: Sollte die Stadt kontrollieren, ob die Bewohner ihren Müll richtig trennen, und bei Fehlern Bußgelder verlangen?
+> Schreiben Sie einen Beitrag, in dem Sie Ihre Meinung begründen.
+- Wie wird bei Ihnen der Müll getrennt, und wie gut klappt das?	در محل شما زباله چطور تفکیک می‌شود و چقدر خوب انجام می‌شود؟	Tonne|Biomüll|Papier|Restmüll|Glas|Gelber Sack|Gelben Sack|Verpackungen|Hof
+- Argumente für Kontrollen	دلایل موافق کنترل	Umwelt|Recycling|Kosten|Nebenkosten|Wirkung|abschreckend|abschrecken|Regeln
+- Argumente gegen Kontrollen	دلایل مخالف کنترل	Datenschutz|Privatsphäre|Überwachung|überwachen|ungerecht|feststellen|Bürokratie|problematisch
+- Ihre Meinung und ein Vorschlag	نظر شما و یک پیشنهاد	Vorschlag|vorschlagen|sinnvoller|Aufklärung|mehrsprachig|mehrsprachige|Hinweise|Informationsabende
++ Insofern kann ich verstehen, dass …	از این جهت می‌فهمم که …	In this respect I can understand that …
++ Andererseits halte ich es für problematisch, wenn …	از طرف دیگر، به نظرم مشکل‌ساز است اگر …	On the other hand, I think it is problematic if …
++ Damit würde man in die Privatsphäre eingreifen.	با این کار در حریم خصوصی دخالت می‌شود.	That would interfere with people's privacy.
++ Meines Erachtens wäre es sinnvoller, …	به عقیده‌ی من معقول‌تر است که …	In my view it would make more sense to …
++ … würde vermutlich mehr bewirken als …	… احتمالاً بیشتر از … اثر دارد.	… would probably achieve more than …
+= In unserem Mehrfamilienhaus stehen im Hof Tonnen für Restmüll, Biomüll, Papier und Verpackungen. Trotzdem landen regelmäßig Plastiktüten im Biomüll und Kartons im Restmüll, obwohl an jeder Tonne ein Schild hängt. Die Folge: Die Entsorgung wird teurer, und das bezahlen am Ende alle Mieter über die Nebenkosten.
+=
+= Insofern kann ich verstehen, dass viele Leute strengere Kontrollen fordern. Bußgelder hätten sicherlich eine abschreckende Wirkung, und die Umwelt würde von einer höheren Recyclingquote profitieren.
+=
+= Andererseits halte ich es für problematisch, wenn Mitarbeiter der Stadt in fremden Mülltonnen nach Fehlern suchen. Damit würde man in die Privatsphäre der Bewohner eingreifen. Außerdem ließe sich in einem großen Haus kaum feststellen, wer den Fehler gemacht hat. Am Ende würden womöglich die Falschen bestraft.
+=
+= Meines Erachtens wäre es sinnvoller, zunächst auf Aufklärung zu setzen. Viele Menschen, die neu in Deutschland sind, kennen das System schlicht nicht. Mehrsprachige Hinweise an den Tonnen und Informationsabende würden vermutlich mehr bewirken als Strafen.
+
+# de-b2-digitale-aemter | de | B2 | opinion | 40 | 150 | Public offices online | اداره‌ها به‌صورت آنلاین
+> In einem Forum wird diskutiert: Sollten alle Behördengänge in Deutschland in Zukunft nur noch online möglich sein?
+> Schreiben Sie einen Beitrag, in dem Sie Ihre Meinung begründen.
+- Ihre Erfahrungen mit Ämtern	تجربه‌های شما با اداره‌ها	Termin|warten|Wartezeit|Formular|Ausländerbehörde|Bürgeramt|Erfahrung|Amt
+- Vorteile digitaler Verwaltung	مزایای اداره‌ی دیجیتال	Zeit|sparen|schneller|bequem|rund um die Uhr|jederzeit|Vorteil|hochladen
+- Nachteile oder Risiken	معایب یا خطرها	ältere|Senioren|Datenschutz|Internetzugang|Technik|Nachteil|Beratung|überfordert
+- Ihre Meinung	نظر شما	meines Erachtens|meiner Meinung nach|meiner Ansicht nach|halte|überzeugt|Kompromiss|Standard
++ Deshalb begrüße ich es grundsätzlich, dass …	به همین دلیل اصولاً از این استقبال می‌کنم که …	That is why I welcome in principle the fact that …
++ Dennoch halte ich es für falsch, …	با این حال به نظرم اشتباه است که …	Nevertheless I think it is wrong to …
++ Viele Menschen brauchen weiterhin eine persönliche Beratung.	بسیاری از مردم همچنان به مشاوره‌ی حضوری نیاز دارند.	Many people still need personal advice.
++ Hinzu kommen Bedenken beim Datenschutz.	نگرانی‌هایی درباره‌ی حفاظت از داده‌ها هم وجود دارد.	There are also concerns about data protection.
++ Meiner Ansicht nach sollte …	به نظر من باید …	In my view … should …
+= Als ich vor drei Jahren nach Deutschland kam, musste ich für fast jedes Anliegen persönlich zum Amt gehen. Auf einen Termin bei der Ausländerbehörde habe ich damals über zwei Monate gewartet, und für die Wohnungsanmeldung musste ich ein Formular ausdrucken, ausfüllen und persönlich abgeben.
+=
+= Deshalb begrüße ich es grundsätzlich, dass immer mehr Anträge online gestellt werden können. Dadurch spart man Zeit und kann Unterlagen jederzeit hochladen, auch am Wochenende. Für Berufstätige und Eltern mit kleinen Kindern ist das ein großer Vorteil.
+=
+= Dennoch halte ich es für falsch, Behördengänge ausschließlich digital anzubieten. Viele ältere Menschen besitzen keinen Computer oder fühlen sich von der Technik überfordert. Auch Neuankömmlinge, die die Sprache noch nicht gut beherrschen, brauchen weiterhin eine persönliche Beratung. Hinzu kommen Bedenken beim Datenschutz, denn bei Behörden geht es oft um sehr persönliche Daten.
+=
+= Meiner Ansicht nach sollte der Online-Weg zum Standard werden, aber niemand sollte gezwungen werden, ihn zu nutzen. Wer Hilfe braucht, muss weiterhin mit einem Menschen sprechen können.
+
+// English writing tasks: our own tasks, A2 to B2. Columns in - and + lines are separated by " || " here and become TABs.
+# en-a2-weekend-note | en | A2 | message | 15 | 35 | A note for your flatmate | یادداشتی برای هم‌خانه‌ات
+> You are going away for the weekend. Your flatmate, Tom, is staying at home.
+> Write a short note to Tom and leave it on the kitchen table.
+- Say where you are going.	بگو کجا می‌روی.	visit|parents|family|friend|aunt|uncle|cousin|train|trip
+- Ask Tom to do something for you.	از تام بخواه کاری برایت انجام دهد.	water|plant|feed|cat|bin|rubbish|post|please
+- Say when you will be back.	بگو کی برمی‌گردی.	Sunday|Monday|evening|night|back|return|late
++ I'm going to visit my parents.	می‌خواهم به دیدن پدر و مادرم بروم.	I'm going to visit my parents.
++ Could you please water the plants?	لطفاً می‌شود به گلدان‌ها آب بدهی؟	Could you please water the plants?
++ I'll be back on Sunday evening.	یکشنبه عصر برمی‌گردم.	I'll be back on Sunday evening.
++ Thanks a lot!	خیلی ممنون!	Thanks a lot!
+= Hi Tom,
+=
+= I'm going to visit my parents in Hamburg this weekend. My train leaves on Friday afternoon.
+= Could you please water the plants in the kitchen? And please put the bins out on Saturday morning.
+= I'll be back on Sunday evening at about eight.
+= Thanks a lot!
+= Sara
+
+# en-a2-english-course | en | A2 | informal | 20 | 40 | Your new English course | کلاس انگلیسیِ جدیدت
+> You have just started an English course in your new city.
+> Write an email to your friend Ali about it.
+- Say when and where the lessons are.	بگو کلاس‌ها کی و کجا برگزار می‌شود.	Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|evening|morning|school|centre|near
+- Describe your teacher or your classmates.	معلم یا هم‌کلاسی‌هایت را توصیف کن.	teacher|classmate|student|friendly|nice|funny|patient|country
+- Say what you like about the course.	بگو چه چیزی را در این کلاس دوست داری.	like|love|enjoy|interesting|fun|favourite|game|laugh
++ I've just started an English course.	تازه یک کلاس انگلیسی را شروع کرده‌ام.	I've just started an English course.
++ The lessons are on Tuesday and Thursday evenings.	کلاس‌ها سه‌شنبه‌ها و پنج‌شنبه‌ها عصر برگزار می‌شود.	The lessons are on Tuesday and Thursday evenings.
++ My teacher is very friendly.	معلمم خیلی مهربان است.	My teacher is very friendly.
++ What I like most is ...	چیزی که بیشتر از همه دوست دارم ... است.	What I like most is ...
++ Write back soon!	زود جواب بده!	Write back soon!
+= Hi Ali,
+=
+= How are you? I've just started an English course here in Leipzig. The lessons are on Tuesday and Thursday evenings at a school near my flat.
+= My teacher, Emma, is very friendly and patient. The students in my class come from eight different countries.
+= I really like the speaking games because we laugh a lot!
+=
+= Best wishes,
+= Neda
+
+# en-a2-library-change | en | A2 | message | 15 | 35 | Changing a study session | تغییر قرارِ درس خواندن
+> You and your classmate Lena planned to study together at the library tomorrow afternoon, but now you can't come.
+> Write a message to Lena.
+- Say sorry and explain why you can't come.	عذرخواهی کن و توضیح بده چرا نمی‌توانی بیایی.	sorry|doctor|dentist|appointment|work|shift|ill|sick
+- Suggest another day and time.	روز و ساعت دیگری پیشنهاد کن.	Monday|Thursday|Friday|Saturday|morning|evening|instead|how about
+- Say what you will bring.	بگو چه چیزی با خودت می‌آوری.	bring|notes|book|laptop|dictionary|snack|biscuit|cake
++ I'm really sorry, but I can't come.	واقعاً متأسفم، ولی نمی‌توانم بیایم.	I'm really sorry, but I can't come.
++ I have to work tomorrow.	فردا باید کار کنم.	I have to work tomorrow.
++ Can we meet on Friday instead?	می‌شود به‌جایش جمعه همدیگر را ببینیم؟	Can we meet on Friday instead?
++ I'll bring my notes.	یادداشت‌هایم را می‌آورم.	I'll bring my notes.
+= Hi Lena,
+= I'm really sorry, but I can't come to the library tomorrow. I have to work an extra shift at the supermarket.
+= Can we meet on Friday morning instead? The library opens at nine.
+= I'll bring my notes from the grammar class and some biscuits.
+= See you soon,
+= Reza
+
+# en-b1-cafe-job | en | B1 | informal | 30 | 100 | Your new part-time job | کار پاره‌وقتِ جدیدت
+> Your friend Sam has written to you:
+> "I heard you've got a part-time job! What exactly do you do? Is it fun? And how do you find time for your studies?"
+> Write an email to Sam.
+- Describe what you do in your job.	توضیح بده در کارت چه کارهایی می‌کنی.	serve|customer|coffee|café|cafe|shop|clean|till|shelf|shelves|kitchen
+- Say what you enjoy and what you don't like.	بگو از چه چیزی لذت می‌بری و چه چیزی را دوست نداری.	like|enjoy|love|hate|boring|tiring|colleague|friendly|stressful
+- Explain how you organise your week.	توضیح بده هفته‌ات را چطور برنامه‌ریزی می‌کنی.	weekend|Saturday|Sunday|evening|hour|plan|organise|lecture|exam|tired
+- Invite Sam to come and see you at work.	سام را دعوت کن که سر کار به دیدنت بیاید.	come|visit|drop by|invite|meet|why don't you
++ Thanks for your email!	ممنون از ایمیلت!	Thanks for your email!
++ I mostly serve customers.	بیشتر وقت‌ها از مشتری‌ها پذیرایی می‌کنم.	I mostly serve customers.
++ The only thing I don't like is ...	تنها چیزی که دوست ندارم ... است.	The only thing I don't like is ...
++ That way I don't miss any lectures.	این‌طوری هیچ کلاسی را از دست نمی‌دهم.	That way I don't miss any lectures.
++ Why don't you come by one Saturday?	چرا یکی از شنبه‌ها سری نمی‌زنی؟	Why don't you come by one Saturday?
+= Hi Sam,
+=
+= Thanks for your email! Yes, I started working at a small café near the university three weeks ago. I mostly serve customers and make coffee, and at the end of the day I help to clean the kitchen.
+=
+= I really enjoy it because my colleagues are friendly and I can practise my English with the customers. The only thing I don't like is the early start on Saturdays. I have to get up at six!
+=
+= I work about twelve hours a week, on Saturdays and Wednesday evenings. That way I don't miss any lectures, and I can still prepare for my exams on Sundays. Sometimes I'm tired, but the extra money really helps.
+=
+= Why don't you come by one Saturday? I'll make you my best cappuccino!
+=
+= Take care,
+= Mina
+
+# en-b1-damaged-lamp | en | B1 | formal | 30 | 100 | A damaged online order | سفارشِ اینترنتیِ آسیب‌دیده
+> You ordered a desk lamp from an online shop. When the parcel arrived, there was a problem with it.
+> Write an email to the shop's customer service.
+- Give details of your purchase.	جزئیات خریدت را بنویس.	number|date|price|pay|website|credit card|euro
+- Explain what was wrong.	توضیح بده چه ایرادی داشت.	broken|crack|damage|missing|scratch|glass|switch on|work
+- Say what you want the shop to do.	بگو از فروشگاه چه می‌خواهی.	refund|replace|replacement|money back|new one|exchange
+- Ask how to return the item.	بپرس کالا را چطور پس بفرستی.	return|send back|label|post office|postage|pick up|collect
++ I am writing about a lamp I bought from your website.	درباره‌ی چراغی می‌نویسم که از وب‌سایت شما خریدم.	I am writing about a lamp I bought from your website.
++ Unfortunately, the glass was broken.	متأسفانه شیشه‌اش شکسته بود.	Unfortunately, the glass was broken.
++ I would be grateful if you could send me a replacement.	ممنون می‌شوم اگر یک کالای جایگزین برایم بفرستید.	I would be grateful if you could send me a replacement.
++ I would like a full refund.	می‌خواهم کل پولم را پس بگیرم.	I would like a full refund.
++ Could you tell me how I should return it?	ممکن است بگویید چطور باید آن را پس بفرستم؟	Could you tell me how I should return it?
+= Dear Sir or Madam,
+=
+= I am writing about a desk lamp that I bought from your website on 3 March (order number 48213). I paid €45.90 by credit card.
+=
+= Unfortunately, when I opened the parcel yesterday, the glass shade was broken into several pieces. The lamp also does not switch on, so I think it was damaged during delivery.
+=
+= I would be grateful if you could send me a replacement as soon as possible. If this lamp is no longer available, I would like a full refund instead.
+=
+= Could you also tell me how I should return the broken lamp? I would prefer not to pay the postage myself, as the damage was not my fault.
+=
+= Yours faithfully,
+= Arash Karimi
+
+# en-b1-apps-or-teacher | en | B1 | opinion | 30 | 100 | Language apps or a teacher? | اپلیکیشنِ زبان یا معلم؟
+> On a website for language learners, someone has written: "Nobody needs a language teacher any more. Everything you need is on your phone."
+> Write a post for the website giving your opinion.
+- Say whether you agree or disagree.	بگو موافقی یا مخالف.	agree|disagree|opinion|think|believe|in my view
+- Give an advantage of learning with apps.	یک مزیتِ یادگیری با اپلیکیشن را بگو.	app|free|cheap|anywhere|flexible|bus|minute|practise|game
+- Give an advantage of a class with a teacher.	یک مزیتِ کلاس با معلم را بگو.	correct|mistake|explain|conversation|feedback|classmate|motivate|class
+- Give an example from your own experience.	مثالی از تجربه‌ی خودت بزن.	example|experience|myself|remember|personally|when I
++ I partly agree with this idea.	تا حدی با این نظر موافقم.	I partly agree with this idea.
++ On the one hand, ... On the other hand, ...	از یک طرف، ... از طرف دیگر، ...	On the one hand, ... On the other hand, ...
++ For example, ...	برای مثال، ...	For example, ...
++ In my opinion, the best solution is ...	به نظر من، بهترین راه‌حل ... است.	In my opinion, the best solution is ...
+= I partly agree with this idea, but I don't think apps can completely replace a teacher.
+=
+= On the one hand, apps are very useful. They are cheap or even free, and you can practise for ten minutes on the bus or in a queue. The games also make learning new words fun.
+=
+= On the other hand, an app cannot really have a conversation with you. In a class, the teacher corrects your mistakes and explains why something is wrong. You also speak with your classmates, and that is the best way to lose your fear of speaking.
+=
+= For example, I used an app every day for a whole year before I moved to Germany. I knew a lot of words, but in my first real conversations I could hardly say a complete sentence.
+=
+= In my opinion, the best solution is to use both.
+
+# en-b1-moving-advice | en | B1 | informal | 30 | 100 | Advice for a friend who is moving | توصیه به دوستی که به شهرت می‌آید
+> Your friend Leyla is going to move to your city next month for a new job. She writes:
+> "I'm so excited, but also a bit nervous! Which part of the city would you choose? How do people get around? And is there anything important I should do when I arrive?"
+> Write an email to Leyla.
+- Recommend an area and say why.	یک محله پیشنهاد کن و بگو چرا.	area|neighbourhood|district|quiet|cheap|rent|park|flat|north|south
+- Give advice about getting around the city.	درباره‌ی رفت‌وآمد در شهر توصیه کن.	bus|tram|underground|bike|ticket|cycle|metro|station|car
+- Tell her what she should do first.	بگو اول باید چه کارهایی بکند.	register|bank account|SIM card|town hall|appointment|insurance|first week
+- Offer to help her.	پیشنهاد بده که کمکش کنی.	help|show|pick up|meet|carry|stay with
++ That's great news!	چه خبر خوبی!	That's great news!
++ I think you should look for a flat in ...	فکر می‌کنم بهتر است در ... دنبال آپارتمان بگردی.	I think you should look for a flat in ...
++ You won't need a car.	ماشین لازم نداری.	You won't need a car.
++ Remember to register at the town hall.	یادت باشد در شهرداری ثبت‌نام کنی.	Remember to register at the town hall.
++ If you like, I can meet you at the station.	اگر بخواهی، می‌توانم در ایستگاه به استقبالت بیایم.	If you like, I can meet you at the station.
+= Hi Leyla,
+=
+= That's great news! I'm so happy you're coming to live here.
+=
+= I think you should look for a flat in the north of the city. It's quiet and green, and the rents are lower than in the centre. There's also a lovely park by the river.
+=
+= You won't need a car. The trams and buses are frequent, and a monthly ticket isn't too expensive. Lots of people cycle, too, so you could buy a second-hand bike.
+=
+= In your first week, remember to register at the town hall. You need to book an appointment online, so do it early. After that, you can open a bank account.
+=
+= If you like, I can meet you at the station and help you with your bags.
+=
+= See you soon,
+= Parisa
+
+# en-b2-working-from-home | en | B2 | opinion | 40 | 160 | Working from home | دورکاری
+> An online magazine for young professionals is collecting readers' views on this question:
+> "Should employees be allowed to work from home whenever they want?"
+> Write an essay for the magazine giving your opinion and supporting it with reasons.
+- Benefits for employees.	مزایا برای کارمندان.	commute|travel|flexible|family|children|quiet|concentrate|save
+- Disadvantages or risks.	معایب یا خطرها.	lonely|isolate|isolation|distract|teamwork|colleague|switch off|disadvantage
+- The employer's point of view.	دیدگاهِ کارفرما.	employer|manager|productivity|productive|trust|office space|company
+- Your conclusion.	نتیجه‌گیری‌ات.	on the whole|overall|in conclusion|to sum up|balance|compromise|hybrid
++ In my view, ...	به نظر من، ...	In my view, ...
++ The advantages are obvious.	مزایایش آشکار است.	The advantages are obvious.
++ On the other hand, ...	از طرف دیگر، ...	On the other hand, ...
++ Employers have mixed feelings about ...	کارفرماها درباره‌ی ... احساس دوگانه‌ای دارند.	Employers have mixed feelings about ...
++ On the whole, I believe ... is the best compromise.	در مجموع، فکر می‌کنم ... بهترین راه میانه است.	On the whole, I believe ... is the best compromise.
+= Since the pandemic, working from home has become normal in many jobs. In my view, it is a great opportunity, but letting employees stay at home whenever they want could also cause problems.
+=
+= For employees, the advantages are obvious. They do not have to commute, which can save them an hour or more every day. They can also organise their day more flexibly, for example around their children's school times, and many people find it easier to concentrate without the noise of an open-plan office.
+=
+= On the other hand, working alone every day can be lonely. Young employees in particular miss the chance to learn from experienced colleagues, and it is often difficult to switch off when your desk is in your bedroom.
+=
+= Employers have mixed feelings about it. Many have found that productivity does not fall, and they can save money on office space. However, managers worry that teamwork suffers when people rarely meet face to face.
+=
+= On the whole, I believe a hybrid model is the best compromise. If each team agrees on two or three fixed office days a week, employees keep most of the benefits while the company stays connected.
+
+# en-b2-bus-timetable | en | B2 | formal | 40 | 160 | Cuts to a bus service | کاهشِ خدماتِ اتوبوس
+> The city's transport company has announced that from next month, the bus route that serves your street will run only every 30 minutes, and the final bus will leave the centre at 10 p.m.
+> Write a letter to the transport company. Explain how the changes will affect you and other passengers, and say what the company could do instead.
+- Explain how the changes affect you personally.	توضیح بده این تغییرات چه اثری بر خودت دارد.	shift|late|wait|taxi|walk|dark|night|finish
+- Explain how they affect other groups of people.	توضیح بده چه اثری بر گروه‌های دیگر دارد.	student|elderly|older|resident|pensioner|parent|nurse|disabled
+- Propose an alternative.	یک راهِ جایگزین پیشنهاد کن.	propose|suggest|smaller|minibus|survey|alternative|reduce|recommend
+- Ask the company to reconsider and reply.	از شرکت بخواه تصمیمش را دوباره بررسی کند و پاسخ دهد.	reconsider|reply|response|respond|look forward|hear from
++ I am writing about the changes to ...	درباره‌ی تغییراتِ ... می‌نویسم.	I am writing about the changes to ...
++ As a regular passenger, I am seriously concerned about ...	به‌عنوان مسافرِ همیشگی، به‌شدت نگرانِ ... هستم.	As a regular passenger, I am seriously concerned about ...
++ I am not the only one affected.	فقط من نیستم که با این مشکل روبه‌رو می‌شوم.	I am not the only one affected.
++ I would like to propose an alternative.	می‌خواهم یک راهِ جایگزین پیشنهاد کنم.	I would like to propose an alternative.
++ I would therefore ask you to reconsider your decision.	بنابراین از شما خواهش می‌کنم در تصمیمتان تجدیدنظر کنید.	I would therefore ask you to reconsider your decision.
++ I look forward to hearing from you.	منتظرِ پاسخِ شما هستم.	I look forward to hearing from you.
+= Dear Sir or Madam,
+=
+= I am writing about the changes to bus route 12 that you announced on your website recently. As a regular passenger, I am seriously concerned about the new timetable.
+=
+= I work late shifts at a hospital and usually finish at 10.30 p.m. Under the new timetable, I would have to take a taxi or walk home for forty minutes, often in the dark. I simply cannot afford a taxi several times a week.
+=
+= I am not the only one affected. Many students at the evening language school use this route, and older residents depend on it to get to the doctor or the shops. If buses come only twice an hour, some of them will simply stay at home.
+=
+= I understand that the company needs to save money. However, I would like to propose an alternative. Instead of cutting the service, you could use smaller buses in the evening, when there are fewer passengers. You could also ask passengers in a short online survey which times matter most to them.
+=
+= I would therefore ask you to reconsider your decision. I look forward to hearing from you.
+=
+= Yours faithfully,
+= Hamid Rostami
+
+# en-b2-study-abroad | en | B2 | informal | 45 | 160 | Advice on studying abroad | توصیه‌هایی درباره‌ی تحصیل در خارج از کشور
+> Your cousin Kian is thinking about doing a master's degree abroad. He knows that you moved to Germany to study two years ago, so he has asked you for advice.
+> Write an email to Kian.
+- How to choose a university and a programme.	چطور دانشگاه و رشته را انتخاب کند.	university|ranking|module|professor|tuition|fee|cost|rent|city
+- Practical preparations before leaving.	آماده‌سازی‌های عملی پیش از رفتن.	visa|embassy|document|translation|translate|insurance|blocked account|paperwork|accommodation
+- The difficult parts of the first months.	سختی‌های ماه‌های اول.	homesick|lonely|difficult|hard|bureaucracy|weather|winter|culture shock|miss
+- Encourage him and offer your help.	به او دلگرمی بده و پیشنهاد کمک کن.	worth|recommend|help|call|regret|decision|apply|application
++ It was lovely to hear from you.	خیلی خوشحال شدم که برایم نوشتی.	It was lovely to hear from you.
++ First of all, don't choose ... only because of ...	اول از همه، ... را فقط به خاطرِ ... انتخاب نکن.	First of all, don't choose ... only because of ...
++ It's also worth comparing ...	ارزشش را دارد که ... را هم مقایسه کنی.	It's also worth comparing ...
++ To be honest, ... was harder than I expected.	راستش، ... سخت‌تر از چیزی بود که انتظار داشتم.	To be honest, ... was harder than I expected.
++ I'd definitely recommend it.	حتماً توصیه‌اش می‌کنم.	I'd definitely recommend it.
+= Dear Kian,
+=
+= It was lovely to hear from you, and I'm really glad you're thinking about studying abroad. Here's what I've learnt over the past two years.
+=
+= First of all, don't choose a university only because of its ranking. Look carefully at the modules of each programme and check whether the courses are taught in English or German. It's also worth comparing living costs, because rent in Munich is almost twice as high as in Leipzig.
+=
+= Secondly, start the paperwork early. Getting a visa appointment at the embassy can take months, and you'll need certified translations of all your documents. You'll probably also have to open a blocked account to show that you can support yourself.
+=
+= To be honest, the first few months were harder than I expected. I was often homesick, and the dark winter afternoons didn't help. What saved me was joining a university sports club, where I made my first real friends.
+=
+= Still, moving here was the best decision I've ever made, and I'd definitely recommend it. Call me whenever you like – I'm happy to help you with your applications.
+=
+= Love,
+= Shirin

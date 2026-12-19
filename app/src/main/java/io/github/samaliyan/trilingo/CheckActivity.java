@@ -4,10 +4,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.BackgroundColorSpan;
-import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
@@ -16,7 +12,6 @@ import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
-import java.util.List;
 
 /**
  * Check a sentence you wrote (German, English or Persian): mistakes are marked, with a short explanation,
@@ -147,171 +142,22 @@ public final class CheckActivity extends Activity {
         p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
         results.addView(p, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
         android.content.Context app = getApplicationContext();
-        Net.run(() -> {
-            List<Exercises.Issue> lt;
-            try {
-                lt = Exercises.parseCheck(Net.post(Exercises.checkUrl(), Exercises.checkBody(s, l)));
-            } catch (java.io.IOException | RuntimeException e) {
-                lt = null;
-            }
-            // the app's own rules for the mistakes learners make most (they need the built-in dictionary)
-            LearnerCheck.Words w = null;
-            if (l == Lang.DE) {
-                java.util.concurrent.CountDownLatch loaded = new java.util.concurrent.CountDownLatch(1);
-                Lexicon.load(app, loaded::countDown);
-                try {
-                    loaded.await(20, java.util.concurrent.TimeUnit.SECONDS);
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-                if (Lexicon.dict(Lang.DE) != null) w = LearnerCheck.words(Lexicon.dict(Lang.DE), Lexicon.nouns());
-            }
-            List<Exercises.Issue> ours = LearnerCheck.check(s, l, w);
-            if (lt == null) return ours.isEmpty() ? null : new Checked(ours, true);
-            return new Checked(LearnerCheck.merge(s, lt, ours, l, w), false);
-        }, (checked, err) -> {
+        Net.run(() -> SentenceCheck.run(app, s, l), (checked, err) -> {
             if (gen != generation || isDestroyed()) return;
             results.removeAllViews();
             if (checked == null) {
-                note(getString(R.string.sentence_check_failed), ui.danger);
+                SentenceCheck.note(this, ui, results, getString(R.string.sentence_check_failed), ui.danger);
                 return;
             }
-            show(s, l, checked.issues);
+            SentenceCheck.show(this, ui, results, s, l, checked.issues, (i, r) -> {
+                String fixed = Exercises.applyFix(text.getText().toString(), s, i.offset, i.length, r);
+                if (fixed == null) return;           // changed since (the results go then, see onCreate)
+                text.setText(fixed);
+                text.setSelection(text.getText().length());
+                check();
+            }, () -> gen == generation);
             // offline: only what the app itself found; the sentence may have more
-            if (checked.partial) note(getString(R.string.sentence_check_partial), ui.sub);
+            if (checked.partial) SentenceCheck.note(this, ui, results, getString(R.string.sentence_check_partial), ui.sub);
         });
-    }
-
-    /** What the check found; {@code partial}: LanguageTool could not be reached, only the app's own rules. */
-    private static final class Checked {
-        final List<Exercises.Issue> issues;
-        final boolean partial;
-
-        Checked(List<Exercises.Issue> issues, boolean partial) {
-            this.issues = issues;
-            this.partial = partial;
-        }
-    }
-
-    private void note(String msg, int color) {
-        TextView t = ui.text(16, color, Ui.MEDIUM);
-        t.setText(msg);
-        t.setLineSpacing(0, 1.2f);
-        results.addView(t, Page.full(ui.dp(4), 0));
-    }
-
-    /**
-     * Suggests the lesson of the first mistake that has one. A mistake counts once: checking the same sentence
-     * again (or after taking a fix for another mistake) does not count it twice.
-     */
-    private void suggest(String s, Lang l, List<Exercises.Issue> issues) {
-        Grammar g = Lexicon.grammar();
-        if (g == null) return;
-        for (Exercises.Issue i : issues) {
-            String id = i.rule.startsWith(LearnerCheck.PREFIX) ? LearnerCheck.lesson(i.rule) : Exercises.lessonFor(i, l);
-            if (id != null && g.get(id) != null) {
-                String key = l.code + "|" + i.rule + "|" + i.offset + "|" + Integer.toHexString(s.hashCode());
-                Store.grammarProgress(this).suggest(id, key, System.currentTimeMillis());
-                break;
-            }
-        }
-    }
-
-    private void show(String s, Lang l, List<Exercises.Issue> issues) {
-        int green = ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
-        if (issues.isEmpty()) {
-            note(getString(R.string.check_ok), green);
-            // the sentence, right as it is: hear how it sounds
-            if (Speech.canSpeak(l)) {
-                TextView said = ui.text(16, ui.text, Ui.REGULAR);
-                said.setText(s);
-                said.setLineSpacing(0, 1.2f);
-                GrammarViews.direction(said, l);
-                results.addView(ui.withSpeaker(said, s, l), Page.full(ui.dp(8), 0));
-            }
-            return;
-        }
-        // the sentence with the mistakes marked
-        SpannableStringBuilder b = new SpannableStringBuilder(s);
-        for (Exercises.Issue i : issues) {
-            int a = Math.max(0, Math.min(s.length(), i.offset)), e = Math.max(a, Math.min(s.length(), i.offset + i.length));
-            b.setSpan(new BackgroundColorSpan(ui.dark ? 0x55F0605A : 0x33DC3B33), a, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            b.setSpan(new ForegroundColorSpan(ui.danger), a, e, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        TextView marked = ui.text(18, ui.text, Ui.REGULAR);
-        marked.setText(b);
-        marked.setLineSpacing(0, 1.3f);
-        GrammarViews.direction(marked, l);
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(ui.round(ui.surface, 18));
-        card.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
-        card.addView(ui.withSpeaker(marked, s, l));
-        results.addView(card, Page.full(0, ui.dp(12)));
-        note(getResources().getQuantityString(R.plurals.mistakes_found, issues.size(), issues.size()), ui.text);
-        // the lesson for the first mistake that has one is suggested on the Grammar screen (once the lessons are read)
-        if (Lexicon.grammar() != null) suggest(s, l, issues);
-        else {
-            int gen = generation;
-            Lexicon.load(this, () -> runOnUiThread(() -> {
-                if (gen == generation && !isDestroyed()) suggest(s, l, issues);
-            }));
-        }
-
-        for (Exercises.Issue i : issues) {
-            LinearLayout c = new LinearLayout(this);
-            c.setOrientation(LinearLayout.VERTICAL);
-            c.setBackground(ui.round(ui.surface, 18));
-            c.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(14));
-            // (numbers from the service: a negative or huge one must not end the app)
-            int wa = Math.max(0, Math.min(s.length(), i.offset));
-            int wb = Math.max(wa, (int) Math.min(s.length(), (long) i.offset + i.length));
-            String wrong = s.substring(wa, wb);
-            TextView w = ui.text(16, ui.danger, Ui.MEDIUM);
-            w.setText(wrong);
-            GrammarViews.direction(w, l);
-            c.addView(w);
-            TextView m = ui.text(15, ui.text, Ui.REGULAR);
-            m.setText(i.message);
-            m.setLineSpacing(0, 1.2f);
-            GrammarViews.direction(m, l == Lang.FA ? Lang.FA : Lang.EN);
-            c.addView(m, Page.full(ui.dp(4), 0));
-            String fa = !i.persian.isEmpty() ? i.persian : CheckMessages.persian(i);
-            if (fa != null && !fa.isEmpty() && l != Lang.FA) {
-                TextView p = ui.text(15, ui.sub, Ui.REGULAR);
-                p.setText(fa);
-                p.setLineSpacing(0, 1.25f);
-                GrammarViews.direction(p, Lang.FA);
-                c.addView(p, Page.full(ui.dp(4), 0));
-            }
-            if (!i.replacements.isEmpty()) {
-                PracticeActivity.Flow fixes = new PracticeActivity.Flow(this, ui.dp(8));
-                for (String r : i.replacements) {
-                    TextView chip = ui.pill(r, false);
-                    chip.setAllCaps(false);
-                    chip.setContentDescription(getString(R.string.use_fix, r));
-                    chip.setOnClickListener(v -> {
-                        String fixed = Exercises.applyFix(text.getText().toString(), s, i.offset, i.length, r);
-                        if (fixed == null) return;           // changed since (the results go then, see onCreate)
-                        text.setText(fixed);
-                        text.setSelection(text.getText().length());
-                        check();
-                    });
-                    fixes.addView(chip);
-                }
-                c.addView(fixes, Page.full(ui.dp(8), 0));
-            }
-            String lessonId = i.rule.startsWith(LearnerCheck.PREFIX) ? LearnerCheck.lesson(i.rule) : Exercises.lessonFor(i, l);
-            Grammar g = Lexicon.grammar();
-            if (lessonId != null && g != null && g.get(lessonId) != null) {
-                Grammar.Lesson lesson = g.get(lessonId);
-                TextView open = ui.text(14, ui.accent, Ui.MEDIUM);
-                open.setText(getString(R.string.open_lesson, lesson.title(Lang.EN)));
-                open.setPadding(0, ui.dp(10), 0, 0);
-                open.setOnClickListener(v -> GrammarViews.open(this, lesson));
-                c.addView(open, Page.full());
-            }
-            results.addView(c, Page.full(ui.dp(4), ui.dp(8)));
-        }
     }
 }

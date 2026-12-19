@@ -309,7 +309,7 @@ final class LearnerCheck {
         while (m.find()) {
             Tok t = new Tok(m.group(), m.start());
             String between = prevEnd < 0 ? "" : s.substring(prevEnd, m.start());
-            t.clauseStart = prevEnd < 0 || between.matches(".*[,;:.!?()\"„“”–—].*");
+            t.clauseStart = prevEnd < 0 || between.matches("(?s).*[,;:.!?()\"„“”–—].*");
             out.add(t);
             prevEnd = m.end();
         }

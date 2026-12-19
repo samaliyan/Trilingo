@@ -298,6 +298,9 @@ final class GermanCase {
                     else if (!HELPERS.contains(v)) moving = true;
                 }
                 if (!still || moving) continue;
+                // the preposition belongs to a noun or adjective with its own case, not to the place of sein:
+                // "ein Eingriff in die Privatsphäre", "Viele sind auf eine Beratung angewiesen"
+                if (governed(cl, i, p)) continue;
                 c = DAT;
                 place = true;
             }
@@ -473,5 +476,45 @@ final class GermanCase {
 
     static String lower(String s) {
         return s.toLowerCase(Locale.GERMAN);
+    }
+
+    /** Nouns that take a two-way preposition with the accusative ("Eingriff in", "Antwort auf"), by preposition. */
+    private static final java.util.Map<String, Set<String>> NOUN_PREP = new java.util.HashMap<>();
+    /** Adjectives and participles with "sein" whose preposition takes the accusative ("angewiesen auf"). */
+    private static final java.util.Map<String, Set<String>> ADJ_PREP = new java.util.HashMap<>();
+
+    static {
+        NOUN_PREP.put("in", LearnerCheck.set("eingriff", "einblick", "einstieg", "vertrauen", "einführung", "einladung"));
+        NOUN_PREP.put("auf", LearnerCheck.set("antwort", "lust", "anspruch", "recht", "blick", "rücksicht", "einfluss",
+                "wirkung", "auswirkung", "auswirkungen", "hinweis", "bezug", "verzicht", "hoffnung", "anrecht", "reaktion", "freude"));
+        NOUN_PREP.put("über", LearnerCheck.set("information", "informationen", "artikel", "bericht", "diskussion", "gespräch",
+                "freude", "ärger", "überblick", "meinung"));
+        ADJ_PREP.put("auf", LearnerCheck.set("angewiesen", "stolz", "gespannt", "sauer", "wütend", "böse", "neidisch",
+                "eifersüchtig", "neugierig", "gefasst", "aufmerksam", "scharf", "vorbereitet", "spezialisiert", "fixiert"));
+        ADJ_PREP.put("in", LearnerCheck.set("verliebt", "vertieft", "verwickelt"));
+        ADJ_PREP.put("über", LearnerCheck.set("froh", "glücklich", "traurig", "enttäuscht", "überrascht", "verärgert",
+                "informiert", "erstaunt", "empört", "besorgt", "erfreut", "sauer", "wütend", "böse"));
+    }
+
+    /** "über" meaning "by way of" takes the accusative even with a place verb: "über das Handy in Kontakt bleiben". */
+    private static final Set<String> MEDIA = LearnerCheck.set("handy", "telefon", "internet", "netz", "e-mail", "mail",
+            "app", "video", "videoanruf", "videoanrufe", "chat", "plattform", "webseite", "internetseite");
+
+    /** True when the preposition at {@code i} depends on the noun before it or on an adjective next to it. */
+    private static boolean governed(List<LearnerCheck.Tok> cl, int i, String p) {
+        if (p.equals("über")) for (int k = i + 1; k < Math.min(cl.size(), i + 4); k++) if (MEDIA.contains(cl.get(k).low)) return true;
+        Set<String> nouns = NOUN_PREP.get(p), adjs = ADJ_PREP.get(p);
+        if (nouns != null && i > 0 && nouns.contains(cl.get(i - 1).low)) return true;
+        // the adjective just before ("stolz auf") or after the preposition ("auf … angewiesen"), not anywhere
+        // in the clause: "stolz auf meine Familie und lebe auf das Land" still has a mistake
+        if (adjs != null) {
+            if (i > 0 && adjs.contains(cl.get(i - 1).low)) return true;
+            for (int k = i + 1; k < cl.size(); k++) {
+                if (adjs.contains(cl.get(k).low)) return true;
+                String w = cl.get(k).low;
+                if (DAT_PREPS.contains(w) || ACC_PREPS.contains(w) || TWO_WAY.contains(w)) break;
+            }
+        }
+        return false;
     }
 }

@@ -8,7 +8,7 @@ import java.util.TreeMap;
  * The backup file: saved words with their review progress, recent words, settings, the learning plan, grammar
  * progress and the reader's data ({@link Library#toJson}), in one JSON file ("trilingo-backup-2026-11-25.json").
  * Restoring adds to what is on the phone; nothing is deleted. Parts added in later versions are optional keys
- * ("course", "grammar", "reader"): an older version skips a key it does not know, so {@link #FORMAT} stays 1 and
+ * ("course", "grammar", "reader", "writing"): an older version skips a key it does not know, so {@link #FORMAT} stays 1 and
  * backups go both ways between versions. Pure Java.
  */
 final class Backup {
@@ -64,6 +64,12 @@ final class Backup {
     /** As above, with the reader's data ({@code readerJson}, may be null). */
     static String create(Map<String, String> settings, String notebookJson, String historyJson, String courseJson,
                          String grammarJson, String readerJson, long now, String version) {
+        return create(settings, notebookJson, historyJson, courseJson, grammarJson, readerJson, null, now, version);
+    }
+
+    /** As above, with the writing practice's drafts ({@code writingJson}, {@link WritingLog}; may be null). */
+    static String create(Map<String, String> settings, String notebookJson, String historyJson, String courseJson,
+                         String grammarJson, String readerJson, String writingJson, long now, String version) {
         StringBuilder b = new StringBuilder();
         b.append("{\"kind\":").append(Json.quote(KIND))
                 .append(",\"format\":").append(FORMAT)
@@ -81,6 +87,7 @@ final class Backup {
         if (courseJson != null) b.append(",\n\"course\":").append(courseJson);
         if (grammarJson != null) b.append(",\n\"grammar\":").append(grammarJson);
         if (readerJson != null) b.append(",\n\"reader\":").append(readerJson);
+        if (writingJson != null) b.append(",\n\"writing\":").append(writingJson);
         b.append("}\n");
         return b.toString();
     }
@@ -98,6 +105,8 @@ final class Backup {
         String grammarJson;
         /** The reader's known words and texts ({@link Library#merge}), or null (none in a backup before 1.75). */
         String readerJson;
+        /** The writing practice's drafts ({@link WritingLog#merge}), or null (none in a backup before 1.78). */
+        String writingJson;
 
         Contents(long created, String notebookJson, List<Object> history, int savedWords) {
             this.created = created;
@@ -140,6 +149,8 @@ final class Backup {
         if (grammar != null) c.grammarJson = Json.write(grammar);
         Map<String, Object> reader = Json.obj(m.get("reader"));
         if (reader != null) c.readerJson = Json.write(reader);
+        Map<String, Object> writing = Json.obj(m.get("writing"));
+        if (writing != null) c.writingJson = Json.write(writing);
         Map<String, Object> s = Json.obj(m.get("settings"));
         if (s != null) for (Map.Entry<String, Object> e : s.entrySet()) if (e.getValue() instanceof String) c.settings.put(e.getKey(), (String) e.getValue());
         return c;

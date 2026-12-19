@@ -36,10 +36,25 @@ final class EnglishCheck {
                             "„" + n.text + "“ جمع است: „" + n.text + " " + to + "“."));
                 }
         }
-        // I have seen him yesterday → I saw him yesterday
+        // I have seen him yesterday → I saw him yesterday; sentence by sentence (in a longer text, "last year"
+        // in one sentence says nothing of the tense of the next)
+        java.util.regex.Matcher ends = java.util.regex.Pattern.compile("(?<!\\b(?:Dr|Mr|Mrs|Ms|St|Prof|Jr|Sr|vs|etc|e\\.g|i\\.e))[.!?]+(?=\\s|$)|\\n").matcher(s);
+        int from = 0;
+        while (from < s.length()) {
+            int to = ends.find() ? ends.end() : s.length();
+            perfect(s.substring(from, to), from, out);
+            from = to;
+        }
+        return out;
+    }
+
+    /** The present perfect with a finished time in one sentence ({@code at}: where it starts in the text). */
+    private static void perfect(String sentence, int at, List<Exercises.Issue> out) {
+        List<LearnerCheck.Tok> toks = new ArrayList<>();
+        for (LearnerCheck.Tok t : tokens(sentence)) toks.add(new LearnerCheck.Tok(t.text, t.start + at));
         boolean finished = false;
         for (LearnerCheck.Tok t : toks) if (FINISHED.contains(t.low)) finished = true;
-        if (finished && !s.toLowerCase(Locale.ROOT).matches(".*\\b(since|for|ever|never|already|yet|just)\\b.*")) {
+        if (finished && !sentence.toLowerCase(Locale.ROOT).matches("(?s).*\\b(since|for|ever|never|already|yet|just)\\b.*")) {
             for (int i = 0; i + 1 < toks.size(); i++) {
                 LearnerCheck.Tok h = toks.get(i);
                 if (!h.low.matches("have|has|'ve|'s")) continue;
@@ -56,7 +71,6 @@ final class EnglishCheck {
                 break;
             }
         }
-        return out;
     }
 
     private static List<LearnerCheck.Tok> tokens(String s) {

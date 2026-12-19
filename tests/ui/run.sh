@@ -1782,6 +1782,34 @@ shot 15c2_imported 0.5
 back
 [ -n "$(nfind "Search saved words")" ] && back
 
+# 15d. Writing practice (1.78): a German task, two sentences, Check; the points and the length are marked, the
+# model answer opens only after the check, and the draft is still there when the task is opened again.
+open_app; back; tab Practice
+scroll_to "Writing practice" "^Writing practice$"
+tap "Writing practice" "^Writing practice$"
+wait_for "writing tasks" "^Help with the move$" 10
+tap "Help with the move" "^Help with the move$"
+wait_for "task" "^Write about:$" 8
+expect_not "no model before a check" "^Show a model answer$"
+tap "Write your text here"
+type_text "Hallo Karim, kannst du mir am Samstag helfen? Wir treffen uns um 9 Uhr."
+back                     # the keyboard
+scroll_to "Check" "^(Check|CHECK)$"
+tap "Check" "^(Check|CHECK)$"
+sleep 2
+scroll_to "length" "^Length: [0-9]+ words; aim for 30–45\.$" && log "ok: sees 'length'"
+scroll_to "a point found" "^Probably written about: Bitten Sie um Hilfe\.$" && log "ok: sees 'a point found'"
+scroll_to "model button" "^Show a model answer$"
+tap "Show a model answer" "^Show a model answer$"
+scroll_to "model text" "^One way to write it\." && log "ok: sees 'model text'"
+shot 15d_writing 0.5
+back
+wait_for "task list again" "^Help with the move$" 8
+tap "Help with the move" "^Help with the move$"
+wait_for "task again" "^Write about:$" 8
+scroll_to "draft kept" "Hallo Karim, kannst du mir am Samstag helfen" && log "ok: sees 'draft kept'"
+back; back
+
 # 16. Crash check
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi
