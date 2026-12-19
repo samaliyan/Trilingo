@@ -1739,6 +1739,16 @@ scroll_to "Automatic backup" "^Automatic backup$"
 expect "option still there" "^Automatic backup$"
 back
 
+# 15b. Review plan (1.76): the reviews coming, on Progress. A hard word needs four lapses (days of reviews):
+# the badge, the Hard words filter and the help line under "Again" are checked by hand.
+open_app; back; tab Me
+scroll_to "Progress" "^Progress$"
+tap "Progress" "^Progress$"
+wait_for "streak" "^days? in a row$" 10
+scroll_to "forecast" "^Today \d+ · Tomorrow \d+ · Next 7 days \d+$" && log "ok: sees 'forecast'"
+shot 15b_forecast 0.5
+back
+
 # 16. Crash check
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi
