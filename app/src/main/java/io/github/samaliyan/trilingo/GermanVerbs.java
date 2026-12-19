@@ -31,6 +31,7 @@ final class GermanVerbs {
             "brechen|brichst|bricht|brach|gebrochen|h", "brennen|||brannte|gebrannt|h",
             "bringen|||brachte|gebracht|h", "denken|||dachte|gedacht|h", "dringen|||drang|gedrungen|s",
             "dürfen|||durfte|gedurft|h", "empfehlen|empfiehlst|empfiehlt|empfahl|empfohlen|h",
+            "entrinnen|||entrann|entronnen|s",
             "essen|isst|isst|aß|gegessen|h", "fahren|fährst|fährt|fuhr|gefahren|s",
             "fallen|fällst|fällt|fiel|gefallen|s", "fangen|fängst|fängt|fing|gefangen|h",
             "finden|||fand|gefunden|h", "fliegen|||flog|geflogen|s", "fliehen|||floh|geflohen|s",
@@ -242,7 +243,7 @@ final class GermanVerbs {
             "missraten", "entfallen", "entlaufen", "entweichen", "entgleisen", "versinken", "erfrieren",
             "verwelken", "erröten", "erblinden", "verstummen", "erstarren", "marschieren", "kentern", "abhauen", "auferstehen", "verbleiben", "heimkehren", "wiederkehren",
             "einkehren", "entschwinden", "entgleiten", "entspringen", "entsteigen", "entfliegen", "entwachsen",
-            "enteilen", "entschweben"));
+            "enteilen", "entschweben", "entwischen"));
 
     // ------------------------------------------------------------------ analysis
 
@@ -789,6 +790,8 @@ final class GermanVerbs {
             return out;
         }
         if (w.contains(" ")) return out;
+        // bewusst, unbewusst, selbstbewusst: adjectives, not a guessed weak verb (bewussen)
+        if (w.endsWith("bewusst")) return out;
         String known = knownLemma(w);
         if (known != null) {
             out.add(known);

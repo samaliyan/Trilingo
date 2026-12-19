@@ -33,6 +33,7 @@ public class EngineFixTest {
         englishNumbers();
         persianCompounds();
         reviewOfFixes();
+        secondReview();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -287,5 +288,92 @@ public class EngineFixTest {
                 {"ناپدید گشتن", "ناپدید گردد / ناپدید گرد"}, {"فراهم ساختن", "فراهم سازد / فراهم ساز"},
                 {"مکشوف ساختن", "مکشوف سازد / مکشوف ساز"}, {"پیدا گشتن", "پیدا گردد / پیدا گرد"}};
         for (String[] f : light) eq(f[1], fa(f[0]), "formal compound: " + f[0]);
+    }
+
+    // ------------------------------------------------------------------ second review of these fixes
+
+    static void secondReview() throws IOException {
+        LearnerCheck.Words w = LearnerCheck.words(Dict.read(Lang.DE, new FileInputStream(A + "dict_de.txt")),
+                Nouns.read(new FileInputStream(A + "de_nouns.txt")));
+        // der / einer / meiner + the -(e)n form of a weak noun where something governs it: not a genitive plural
+        String[][] fix = {
+                {"Ich gehe mit der Kollegen.", "Ich gehe mit dem Kollegen."},
+                {"Ich helfe der Studenten.", "Ich helfe dem Studenten."},
+                {"Ich sehe der Studenten.", "Ich sehe den Studenten."},
+                {"Ich gebe der Kunden das Buch.", "Ich gebe dem Kunden das Buch."},
+                {"Ich kaufe das für der Kunden.", "Ich kaufe das für den Kunden."},
+                {"Ich wohne bei der Nachbarn.", "Ich wohne bei dem Nachbarn."},
+                {"Er spricht mit der Präsidenten.", "Er spricht mit dem Präsidenten."},
+                {"Ich gehe mit einer Kollegen.", "Ich gehe mit einem Kollegen."},
+                {"Ich spreche mit meiner Kollegen.", "Ich spreche mit meinem Kollegen."},
+                {"Der Studenten ist krank.", "Der Student ist krank."},
+                {"Der Kollegen kommt heute.", "Der Kollege kommt heute."},
+                {"Ich glaube, die Kinder spielt.", "Ich glaube, die Kinder spielen."},
+                {"Ich habe nach Hause gegangen.", "Ich bin nach Hause gegangen."},
+                {"Ich habe nach Hause zurückgefahren.", "Ich bin nach Hause zurückgefahren."},
+        };
+        for (String[] f : fix) eq(f[1], fixed(f[0], w), "fixed: " + f[0]);
+        String[] right = {"Die Zahl der Studenten steigt.", "Einer der Studenten ist krank.",
+                "Wegen der Studenten bleiben wir zu Hause.", "Die Rechte der jungen Studenten sind wichtig.",
+                "Das ist der Lehrer, der Studenten unterrichtet.", "Ich gebe die Bücher der Studenten zurück.",
+                "Die Hilfe meiner Kollegen ist wichtig.", "Das Auto der Nachbarn ist neu.",
+                "Ich spreche mit den Eltern der Studenten.", "Die Meinung der Kunden zählt.",
+                // a feminine or plural relative pronoun after a comma
+                "Ich kenne die Frau, die Kinder hat.", "Das ist die Lehrerin, die Studenten unterrichtet.",
+                "Das ist die Frau, die Bücher schreibt.",
+                // umfahren, umlaufen: separable (knock over) and inseparable (go round), both with haben
+                "Der Fahrer hat ein Verkehrsschild umgefahren.", "Er hat das Schild umgefahren.",
+                "Wir haben den Stau umfahren.", "Er hat die Vase umgelaufen.", "Wir haben den See umlaufen.",
+                "Er hat das Auto zurückgefahren."};
+        for (String r : right) eq("[]", String.valueOf(LearnerCheck.check(r, Lang.DE, w)), "right: " + r);
+
+        // entwischen and entrinnen take sein; entrinnen is strong
+        eq("ist entwischt", tense("entwischen", "Perfect", 2), "entwischen with sein");
+        eq("entrann", tense("entrinnen", "Simple past", 2), "entrinnen past");
+        eq("ist entronnen", tense("entrinnen", "Perfect", 2), "entrinnen perfect");
+        // bewusst is an adjective: no verb guessed
+        for (String a : new String[]{"bewusst", "unbewusst", "selbstbewusst", "unterbewusst"})
+            eq(null, GermanVerbs.lemma(a), "lemma: " + a);
+        eq("wissen", GermanVerbs.lemma("gewusst"), "gewusst still wissen");
+
+        // Persian ساختن / گشتن after an adjective, participle or verbal noun: the formal compound, no ب
+        String[] sakhtan = {"خارج", "وارد", "نابود", "ویران", "مطرح", "متحول", "آشنا", "محدود", "پنهان", "جدا", "همراه",
+                "بیدار", "زنده", "غافل", "عملی", "آلوده", "مسدود", "ممنوع", "بی\u200cنیاز", "آزاد", "روشن", "آماده",
+                "منتشر", "مکشوف", "بیجرات", "مجبور", "خوار", "برآورده", "مأیوس"};
+        for (String x : sakhtan) {
+            eq(x + " سازد / " + x + " ساز", fa(x + " ساختن"), "formal compound: " + x + " ساختن");
+            eq("او را " + x + " سازد / او را " + x + " ساز", fa("او را " + x + " ساختن"), "with an object: " + x + " ساختن");
+            eq(x + " می\u200cسازد", Conjugation.of(Lang.FA, x + " ساختن").tense("Present").form(2), "present: " + x + " ساختن");
+        }
+        String[] gashtan = {"نزدیک", "بیمار", "خسته", "کشته", "زنده", "غرق", "آغاز", "تمام", "ثبت", "اجرا", "تکرار",
+                "منتشر", "مبتلا", "گرفتار", "روشن", "آماده", "عاشق", "ویران", "نابود", "پیروز", "مشغول", "وارد", "خارج",
+                "جاری", "موفق", "پدید", "دور", "تبدیل", "ناامید", "پیدا"};
+        for (String x : gashtan) {
+            eq(x + " گردد / " + x + " گرد", fa(x + " گشتن"), "formal compound: " + x + " گشتن");
+            eq(x + " می\u200cگردد", Conjugation.of(Lang.FA, x + " گشتن").tense("Present").form(2), "present: " + x + " گشتن");
+        }
+        eq("به خانه آماده گردد / به خانه آماده گرد", fa("به خانه آماده گشتن"), "a phrase with به before the compound");
+        eq("خانه را آماده سازد / خانه را آماده ساز", fa("خانه را آماده ساختن"), "خانه را آماده سازد");
+        // the full verb (build, make, get along; search, wander) keeps ب
+        String[] full = {"ساختن", "گشتن", "اتاق را گشتن", "آینده را ساختن", "خانه را ساختن", "دنبال گشتن",
+                "دنبالش گشتن", "دنبالم گشتن", "دنبال کسی گشتن", "دنبال چیزی گشتن", "به دنبال کار گشتن", "پی کار گشتن",
+                "با هم ساختن", "با او ساختن", "با زندگی ساختن", "با دوستانش گشتن", "دور دنیا گشتن", "در بازار گشتن",
+                "در شهر گشتن", "توی خیابان گشتن", "سد ساختن", "مدرسه ساختن", "خانه ساختن", "کیک ساختن", "ویدیو ساختن",
+                "برنامه ساختن", "فیلم ساختن", "آهنگ ساختن", "پل ساختن", "یک خانه ساختن", "یک خانه\u200cی بزرگ ساختن",
+                "خانه\u200cای ساختن", "چیزی ساختن", "خوب گشتن", "خوب ساختن", "بیشتر گشتن", "کمتر ساختن", "همه جا گشتن",
+                "ول گشتن", "دوباره ساختن", "از نو ساختن", "خیلی گشتن", "حسابی گشتن"};
+        for (String f : full) {
+            Conjugation c = Conjugation.of(Lang.FA, f);
+            String subj = c == null ? "" : c.tense("Subjunctive").form(2), imp = c == null ? "" : c.tense("Imperative").form(0);
+            String verb = f.endsWith("ساختن") ? "بساز" : "بگرد";
+            ok(subj.endsWith(" " + verb + "د") || subj.equals(verb + "د"), "full verb with ب: " + f + " → " + subj);
+            ok(imp.endsWith(" " + verb) || imp.equals(verb), "full verb imperative with ب: " + f + " → " + imp);
+        }
+        // a preverb written apart is the last word before the verb: به خانه باز گردد
+        eq("به خانه باز گردد / به خانه باز گرد", fa("به خانه باز گشتن"), "به خانه باز گردد");
+        eq("باز گردد / باز گرد", fa("باز گشتن"), "باز گردد");
+        eq("در بر دارد", Conjugation.of(Lang.FA, "در بر داشتن").tense("Present").form(2), "در بر داشتن unchanged");
+        eq("به خانه باز گرداند / به خانه باز گردان", fa("به خانه باز گرداندن"), "به خانه باز گرداند");
+        eq("در را باز بگذارد / در را باز بگذار", fa("در را باز گذاشتن"), "باز گذاشتن keeps ب");
     }
 }

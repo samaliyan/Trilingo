@@ -320,37 +320,63 @@ final class PersianVerbs {
     private static final java.util.Set<String> LIGHT = new java.util.HashSet<>(java.util.Arrays.asList(
             "کردن", "شدن", "نمودن", "گردیدن"));
     /**
-     * Formal light verbs: گشتن for شدن and ساختن for کردن take no ب after a word they form a formal compound with
-     * (تبدیل گردد، آزاد سازد). Everywhere else they are full verbs and keep it: search, wander (اتاق را بگردد،
-     * دنبالش بگردد، خوب بگردد), build, make, get along (سد بسازد، کیک بسازد، با هم بسازند). So the compound is
-     * known only after the words below; a wrong ب in a rare compound is a smaller mistake than a missing one in
-     * the everyday verb.
+     * Formal light verbs: گشتن for شدن and ساختن for کردن. After a bare adjective, participle or verbal noun they
+     * are the verb of a formal compound and take no ب (تبدیل گردد، خارج سازد، نابود گردد، او را آزاد سازد): in
+     * written Persian that is what a single free word right before them nearly always is, since the full verbs
+     * (search, wander; build, make, get along) mark what they work on. So the compound is the default and the
+     * full verb, with ب, is known by those marks: nothing before it, را right before it (اتاق را بگردد، آینده را
+     * بسازد), دنبال or پی (دنبالش بگردد), a phrase with در، با، توی، دور … (در بازار بگردد، با هم بسازند), an
+     * indefinite thing (یک خانه، خانه‌ای، چیزی), or a word of {@link #FULL_BEFORE}.
      */
-    private static final java.util.Map<String, java.util.Set<String>> FORMAL_LIGHT = new java.util.HashMap<>();
-    static {
-        FORMAL_LIGHT.put("گشتن", new java.util.HashSet<>(java.util.Arrays.asList(
-                "تبدیل", "مبدل", "آزاد", "منحرف", "ناامید", "نومید", "مأیوس", "مایوس", "پدیدار", "ناپدید", "پیدا",
-                "نمایان", "آشکار", "ظاهر", "منجر", "منتهی", "موجب", "باعث", "سبب", "پشیمان", "نائل", "نایل",
-                "رهسپار", "محروم", "متوجه", "مشخص", "معلوم", "حاصل", "واقع", "برقرار", "دگرگون", "سرازیر",
-                "متولد", "شکوفا", "خشنود", "غمگین", "مطلع", "آگاه", "فراهم", "میسر", "برطرف", "مستقر", "مکشوف")));
-        FORMAL_LIGHT.put("ساختن", new java.util.HashSet<>(java.util.Arrays.asList(
-                "آزاد", "مبدل", "منحرف", "ناامید", "نومید", "مأیوس", "مایوس", "پدیدار", "ناپدید", "نمایان",
-                "آشکار", "روشن", "مشخص", "معلوم", "آگاه", "مطلع", "فراهم", "برآورده", "محروم", "مجبور", "وادار",
-                "ناگزیر", "قادر", "متوجه", "آماده", "خاطرنشان", "متقاعد", "منتشر", "مستقر", "برقرار", "برطرف",
-                "میسر", "ممکن", "دگرگون", "خشنود", "غمگین", "رها", "مسلح", "مجهز", "متمایز", "سرگرم", "مشغول",
-                "مکشوف", "بیجرات", "بی\u200cجرات", "بی\u200cجرأت")));
-    }
+    private static final java.util.Set<String> FORMAL_LIGHT = new java.util.HashSet<>(java.util.Arrays.asList(
+            "گشتن", "ساختن"));
+    /**
+     * Words after which گشتن and ساختن are full verbs: things one builds or makes (سد بسازد، کیک بسازد), adverbs
+     * and quantifiers (خوب بگردد، بیشتر، همه جا، ول بگردد، دوباره بسازد), pronouns. None of them forms a compound
+     * with either verb, so one list serves both; words that do (کم، زیاد، آرام، دقیق: کم گردد، دقیق سازد) are not
+     * here.
+     */
+    private static final java.util.Set<String> FULL_BEFORE = new java.util.HashSet<>(java.util.Arrays.asList(
+            // built or made things
+            "سد", "مدرسه", "خانه", "کیک", "ویدیو", "ویدئو", "برنامه", "فیلم", "آهنگ", "ساختمان", "بنا", "پل", "جاده",
+            "مدل", "لانه", "کشتی", "مجسمه", "ماشین", "دیوار", "شهر", "غذا", "بازی", "سایت", "وب‌سایت", "اپلیکیشن",
+            "کلیپ", "موسیقی", "شعر", "داستان", "جمله", "کلمه", "تونل", "برج", "بیمارستان", "مسجد", "کارخانه",
+            "خیابان", "راه", "میز", "صندلی", "کمد", "عروسک", "ربات", "موشک", "هواپیما", "خودرو", "نرم‌افزار",
+            "ابزار", "وسیله", "تیم", "شرکت", "زندگی", "آینده", "خانواده", "سریال", "انیمیشن", "نقاشی", "کاردستی",
+            "قلعه", "کلبه", "آپارتمان", "ویلا", "باغ", "استخر", "فرودگاه", "ایستگاه", "دانشگاه", "کتابخانه",
+            "چیزی", "کسی", "جایی", "چیز",
+            // adverbs and quantifiers
+            "خوب", "بیشتر", "کمتر", "خیلی", "حسابی", "ول", "الکی", "جا", "همه‌جا", "اینجا", "آنجا", "هرجا",
+            "دوباره", "سریع", "زود", "باهم", "بیهوده", "هم",
+            // pronouns
+            "من", "تو", "او", "ما", "شما", "آنها", "آن‌ها", "ایشان", "خودم", "خودت", "خودش", "خودمان",
+            "خودتان", "خودشان"));
+    /**
+     * Words that put a phrase before گشتن or ساختن: the word after them is no compound's (در بازار بگردد، با هم
+     * بسازند، یک خانه بسازد، از نو بسازد). Not به, whose phrase stands before compounds (به بخار تبدیل گردد).
+     */
+    private static final java.util.Set<String> PHRASE_BEFORE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "در", "با", "توی", "تو", "دور", "میان", "لای", "یک", "یه", "چند", "از"));
 
     /**
-     * Whether the verb is light after the words before it (کار کردن, تبدیل گشتن; not اتاق را گشتن). For گشتن and
-     * ساختن the word right before the verb decides: را there makes it the object of the full verb.
+     * Whether the verb is light after the words before it (کار کردن، تبدیل گشتن، خارج ساختن; not اتاق را گشتن،
+     * سد ساختن، با هم ساختن).
      */
     private static boolean light(String before, String verb) {
         String b = before.trim();
         if (b.isEmpty()) return false;
         if (LIGHT.contains(verb)) return true;
-        java.util.Set<String> words = FORMAL_LIGHT.get(verb);
-        return words != null && words.contains(b.substring(b.lastIndexOf(' ') + 1));
+        if (!FORMAL_LIGHT.contains(verb)) return false;
+        String[] words = b.split(" +");
+        String last = words[words.length - 1];
+        if (last.equals("را") || FULL_BEFORE.contains(last) || last.endsWith("\u200cای")) return false;
+        if (words.length > 1 && PHRASE_BEFORE.contains(words[words.length - 2])) return false;
+        // دنبال or پی anywhere: دنبال کسی بگردد، دنبالش بگردد، به دنبال کار بگردد، پی کار بگردد
+        for (String w : words) if (w.matches("دنبال(ش|م|ت|مان|تان|شان)?|پی")) return false;
+        // یک خانه‌ی بزرگ: an indefinite thing with an adjective (not یک بار آزاد سازد)
+        for (int i = 0; i + 1 < words.length; i++)
+            if (words[i].matches("یک|یه|چند") && words[i + 1].endsWith("\u200cی")) return false;
+        return true;
     }
     /** Verbs that take ب after the preverb در: دربیایم، دربیاورم، دربروم، دربیفتم. */
     private static final java.util.Set<String> DAR_BE = new java.util.HashSet<>(java.util.Arrays.asList(
@@ -375,10 +401,12 @@ final class PersianVerbs {
         String full = p.before + p.preverb + p.verb;
         String pastStem = p.verb.substring(0, p.verb.length() - 1);
         String pre = p.before + p.preverb;
-        // a word that is a preverb, written apart: بر گشتن, ور داشتن, باز گشتن (but باز گذاشتن: to leave open)
-        String word = p.before.trim();
+        // a word that is a preverb, written apart: بر گشتن, ور داشتن, باز گشتن (but باز گذاشتن: to leave open). باز
+        // as the last word, so also after a phrase (به خانه باز گردد); بر and ور only alone, since در بر داشتن is
+        // still داشتن (در بر دارد)
+        String word = p.before.trim(), lastWord = word.substring(word.lastIndexOf(' ') + 1);
         boolean apart = p.preverb.isEmpty() && (word.equals("بر") || word.equals("ور")
-                || word.equals("باز") && (p.verb.equals("گشتن") || p.verb.equals("گرداندن")));
+                || lastWord.equals("باز") && (p.verb.equals("گشتن") || p.verb.equals("گرداندن")));
         boolean budan = p.verb.equals("بودن") && p.preverb.isEmpty();        // هستم, also in آماده بودن
         boolean dashtan = p.verb.equals("داشتن") && p.preverb.isEmpty() && !apart;   // دارم (no می), also in دوست داشتن
         // ب- in the subjunctive and the imperative: بروم, حرف بزنم, یاد بگیر. Not after a light verb's noun

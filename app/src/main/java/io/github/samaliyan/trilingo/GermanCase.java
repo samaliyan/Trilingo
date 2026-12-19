@@ -64,6 +64,11 @@ final class GermanCase {
         String weak, base;
         /** den Touristen, meinen Kollegen: an accusative singular or a dative plural, both right. */
         boolean either;
+        /**
+         * der Studenten, einer Kollegen: maybe a genitive plural (Die Zahl der Studenten), so judged only where
+         * something governs it (mit der Kollegen → dem Kollegen) or it is the subject (Der Studenten ist krank).
+         */
+        boolean genitive;
 
         int end() {
             return noun;
@@ -98,10 +103,12 @@ final class GermanCase {
         if (singular && plural) plural = g != 1 && (low.equals("die") || n.ending.equals("e") && !n.definite);
         n.weak = weakForm(info);
         n.base = info.noun;
-        // der Studenten, einer der Kollegen, unserer Kunden: the genitive plural (Die Zahl der Studenten), or a
-        // relative pronoun before a plural (der Lehrer, der Studenten unterrichtet); never the nominative singular,
-        // so left alone
-        if (n.weak != null && noun.text.equals(n.weak) && (low.equals("der") || n.ending.equals("er"))) return null;
+        // der Studenten, unserer Kunden: the genitive plural (Die Zahl der Studenten) or a relative pronoun before a
+        // plural (der Lehrer, der Studenten unterrichtet), both right where nothing governs the phrase; after mit,
+        // in a verb's object (Ich helfe der Studenten) it is the singular with a wrong article
+        n.genitive = n.weak != null && noun.text.equals(n.weak) && (low.equals("der") || n.ending.equals("er"));
+        // mit der Studenten Hilfe: a genitive before its noun, right after any preposition
+        if (n.genitive && j + 1 < cl.size() && Character.isUpperCase(cl.get(j + 1).text.charAt(0))) return null;
         if (n.weak != null && noun.text.equals(n.weak)) {
             // Touristen is also the singular outside the nominative: plural only after die, meine, keine …;
             // after den, meinen … it may be either (den Touristen: accusative singular or dative plural)
@@ -313,6 +320,8 @@ final class GermanCase {
             if (first != null && !subjectAfter && !subjectBefore(cl, finite, w, first)) first = null;
             if (first != null) {
                 Np second = np(cl, first.noun + 1, w);
+                // die Bücher der Studenten: a genitive after the object, not a second object
+                if (second != null && second.genitive) second = null;
                 String v = finiteLemma;
                 // a helping verb: the other verb decides (habe … geholfen: helfen)
                 if (HELPERS.contains(v)) for (String o : verbs) if (!HELPERS.contains(o)) v = o;
@@ -356,6 +365,14 @@ final class GermanCase {
         for (int i = 0; i < cl.size(); i++) {
             if (done[i]) continue;
             Np n = np(cl, i, w);
+            if (n != null && n.genitive) {
+                // nothing governs it: a genitive plural (Die Zahl der Studenten) unless it starts the sentence
+                // before a verb in the singular, the subject (Der Studenten ist krank → Der Student)
+                Exercises.Issue subject = genitiveSubject(s, cl, n, w);
+                if (subject != null) out.add(subject);
+                mark(done, n);
+                continue;
+            }
             if (n == null || n.noun == n.art + 1 && (n.weak == null || n.gender != 0)) continue;
             int c = caseOf(n, cl.get(n.art).low);
             if (c < 0) continue;
@@ -369,6 +386,27 @@ final class GermanCase {
                     "بعد از „" + art + "“ با اسم " + gfa + " صفت با ‎-" + adjEnding(n, c) + " تمام می‌شود: „" + fix + "“."));
         }
         return out;
+    }
+
+    /**
+     * Der Studenten ist krank: der and a weak noun's -(e)n form at the start of the sentence, right before a verb
+     * in the third person singular, can only be the subject, in the nominative singular (Der Student). A
+     * relative pronoun (der Lehrer, der Studenten unterrichtet) is written small and is no sentence start.
+     */
+    private static Exercises.Issue genitiveSubject(String s, List<LearnerCheck.Tok> cl, Np n, LearnerCheck.Words w) {
+        LearnerCheck.Tok a = cl.get(n.art);
+        if (n.art != 0 || !a.low.equals("der") || !Character.isUpperCase(a.text.charAt(0)) || n.noun + 1 >= cl.size()) return null;
+        if (!s.substring(0, a.start).trim().isEmpty() && !s.substring(0, a.start).trim().matches("(?s).*[.!?]")) return null;
+        LearnerCheck.Tok v = cl.get(n.noun + 1);
+        if (!v.text.equals(v.low)) return null;
+        String l = LearnerCheck.lemma(v.low, w);
+        if (l == null || !LearnerCheck.isFinite(v.low, l, 1 << 2) || LearnerCheck.isFinite(v.low, l, 1 << 5)) return null;
+        String fix = a.text + " " + n.base;
+        return issue(cl, n, fix, "WEAK_NOUN",
+                "„" + n.base + "“ is a weak noun: as the subject (nominative singular) it has no -" + n.weak.substring(n.base.length())
+                        + ": „" + fix + " " + v.text + "“.",
+                "„" + n.base + "“ اسم مذکر ضعیف است و در نقش فاعل (نومیناتیو مفرد) ‎-" + n.weak.substring(n.base.length())
+                        + " نمی‌گیرد: „" + fix + " " + v.text + "“.");
     }
 
     /** Words a sentence starts with that are not its subject: the subject then follows the verb. */
