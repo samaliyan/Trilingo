@@ -1142,4 +1142,11 @@
         <item quantity="one">%1$d new word a week</item>
         <item quantity="other">%1$d new words a week</item>
     </plurals>
+    <string name="speak_broken_title">The phone\'s voice stopped working</string>
+    <string name="speak_broken">Reading aloud failed again after the voice was restarted. In the phone\'s text-to-speech settings you can choose, update or install the voice engine, then try again.</string>
+    <string name="speak_voice_settings">Voice settings</string>
+    <string name="speak_broken_toast">The phone\'s voice stopped working. Open the phone\'s Settings, search for “Text-to-speech” and check the engine there.</string>
+    <string name="permission_off_title">Permission turned off</string>
+    <string name="mic_denied_forever">Recording yourself needs the microphone, and the phone will not ask again. Allow Microphone in Trilingo\'s app settings, then tap Record again.</string>
+    <string name="open_settings">Open settings</string>
 </resources>

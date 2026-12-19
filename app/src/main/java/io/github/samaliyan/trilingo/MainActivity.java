@@ -1200,7 +1200,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
         if (request == Voice.PERMISSION_REQUEST)
-            voice.permissionResult(results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED);
+            voice.permissionResult(results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED,
+                    results.length > 0);
     }
 
     /** The first other word the recognizer heard that is a known word of the language looked up in, or null. */
