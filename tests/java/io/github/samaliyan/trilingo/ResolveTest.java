@@ -182,7 +182,7 @@ public final class ResolveTest {
         // a typo that only looks like a compound of a word form and a rare noun is not that compound: bestalen
         // (meant bestellen) is not best + Alen, whose meaning (an old measure) was shown as the typed word's
         for (String[] t : new String[][]{{"bestalen", "bestellen"}, {"Bestalen", "bestellen"},
-                {"dareber", "darüber"}}) {
+                {"dareber", "darüber"}, {"unsaren", "unseren"}}) {
             eq(null, c.split(t[0]), t[0] + " is no compound");
             eq(null, c.split(t[0], true), t[0] + " is no compound, also for its meaning");
             Resolver.Prepared p = r.prepare(t[0], Lang.DE, null);
@@ -197,6 +197,11 @@ public final class ResolveTest {
         ok(c.split("Marketingassistentin") != null, "Marketingassistentin still splits");
         eq(null, c.typoOf("Marketingassistentin"), "a real compound is no typo");
         eq(null, c.typoOf("Bundesregierung"), "a known word is no typo");
+        // a pronoun in front makes a split doubtful (uns + Aren), but words that really start so stay as they are
+        for (String w : new String[]{"meinerseits", "unsererseits", "Wirgefühl", "Ichform", "Ihresgleichen",
+                "unsrigen", "Undankbarkeit", "Dieselmotor", "Esszimmerstuhl", "Meinetwegen"}) {
+            eq(null, c.typoOf(w), w + " is no typo");
+        }
         // inflected forms of known words and of compounds of common words are no typos (1.79 review)
         for (String w : new String[]{"Zeitungsartikeln", "Quadratmetern", "Fahrgästen", "Fachleuten", "übersetzte",
                 "eintrugen", "zurückkamen", "kennzeichnet", "vorkamen", "Sprachstunde", "Fahrgarten"}) {
@@ -738,11 +743,31 @@ public final class ResolveTest {
         Meaning m = Meaning.parseGerman(page, "Essen");
         eq("", m.image, "the picture of the city Essen is not the picture of das Essen");
         ok(!m.senses.isEmpty(), "the meanings are kept");
+        // two nouns of one spelling: das Stift (foundation) is another word than der Stift (pen)
+        String stift = "== Stift ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Substantiv|Deutsch}}, {{m}} ===\n"
+                + "{{Bedeutungen}}\n:[1] Gerät zum Schreiben\n:[2] kleiner Nagel\n{{Wortbildungen}}\n:[[Bleistift]]\n\n"
+                + "=== {{Wortart|Substantiv|Deutsch}}, {{n}} ===\n{{Bedeutungen}}\n:[1] Stiftung\n:[2] Kloster\n:[3] Altersheim\n"
+                + "{{Synonyme}}\n:[1] [[Stiftung]]\n{{Wortbildungen}}\n:[[Stiftskirche]]\n\n"
+                + "=== {{Wortart|Nachname|Deutsch}} ===\n{{Bedeutungen}}\n:[1] ein Familienname\n";
+        m = Meaning.parseGerman(stift, "Stift");
+        eq(5, m.senses.size(), "der Stift's two meanings, the name, then two of das Stift");
+        eq("das Stift", m.senses.get(4).label, "das Stift last");
+        eq("Gerät zum Schreiben", m.senses.get(0).text, "der Stift first");
+        eq("", m.senses.get(0).label, "der Stift: no label");
+        eq("das Stift", m.senses.get(3).label, "das Stift named with its article");
+        ok(m.family.contains("Bleistift") && !m.family.contains("Stiftskirche"), "the family of der Stift only: " + m.family);
+        ok(!m.synonyms.contains("Stiftung"), "no synonyms of das Stift: " + m.synonyms);
+        eq(null, Meaning.nounGender("=== {{Wortart|Substantiv|Deutsch}}, {{m}}, {{n}} ===\n"), "der/das Liter: one word");
         Compounds.Split s = r.compounds.split("Marketingassistent", true);
         ok(s != null && s.parts.size() == 2 && s.parts.get(1).base.equals("Assistent"), "Assistent, not Assi + Stent");
     }
 
-    static void spelling(Words en, Words de, Words fa) {
+    static void spelling(Words en, Words de, Words fa) throws IOException {
+        // English short forms: their own entry, also with a curly apostrophe; never the answer to a Persian word
+        Dict enD = Dict.read(Lang.EN, new FileInputStream(A + "dict_en.txt"));
+        for (String w : new String[]{"don't", "Don't", "don’t", "I’m", "can't"}) ok(enD.own(w, null) != null, w + ": its own entry");
+        for (String p : new String[]{"بیا", "نکن", "هست", "نمی‌کند"})
+            for (Dict.Entry e : enD.fromPersian(p)) ok(e.word.indexOf('\'') < 0, p + " is not " + e.word);
         String[][] cases = {
                 // two mistakes, swapped letters, doubled letters, silent letters, sound-alikes
                 {"en", "hous", "house"}, {"en", "beautifull", "beautiful"}, {"en", "definately", "definitely"},

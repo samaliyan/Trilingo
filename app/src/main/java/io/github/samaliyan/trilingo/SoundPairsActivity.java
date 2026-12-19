@@ -109,6 +109,11 @@ public final class SoundPairsActivity extends Activity {
         return all;
     }
 
+    /** The last read of the file failed. */
+    private static synchronized boolean failed() {
+        return readFailed;
+    }
+
     // ------------------------------------------------------------------ screen
 
     @Override protected void onCreate(Bundle saved) {
@@ -322,8 +327,19 @@ public final class SoundPairsActivity extends Activity {
         List<SoundPairs.Group> list = SoundPairs.of(groupsHere, lang);
         if (list.isEmpty()) {
             TextView none = ui.text(16, ui.text, Ui.MEDIUM);
-            none.setText(R.string.sounds_none);
+            boolean failed = failed();
+            none.setText(failed ? R.string.sounds_read_failed : R.string.sounds_none);
+            none.setLineSpacing(0, 1.2f);
             c.addView(none, Page.full(ui.dp(24), 0));
+            if (failed) {
+                TextView retry = ui.pill(getString(R.string.sounds_try_again), true);
+                retry.setOnClickListener(Ui.once(v -> load(this, () -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    groupsHere = groups();
+                    render();
+                })));
+                c.addView(retry, Page.full(ui.dp(12), 0));
+            }
             return;
         }
         SoundPairs.Stats stats = store.soundStats();

@@ -685,6 +685,10 @@ final class Meaning {
         }
         Set<String> syn = new LinkedHashSet<>(), ant = new LinkedHashSet<>(), fam = new LinkedHashSet<>();
         int blocks = 0;
+        // the gender of the first noun: a noun of another gender is another word (der Stift: pen; das Stift:
+        // foundation, seminary), shown last and named with its article, without its family, synonyms or pictures
+        String firstGender = null;
+        List<Sense> others = new ArrayList<>();
         for (int k = 0; k < starts.size() && blocks < 3; k++) {
             int s = starts.get(k)[0], e = k + 1 < starts.size() ? starts.get(k + 1)[0] : german.length();
             String sec = german.substring(s, e);
@@ -692,6 +696,12 @@ final class Meaning {
             List<String> defs = block(sec, "Bedeutungen");
             if (defs.isEmpty()) continue;
             blocks++;
+            String gender = nounGender(sec);
+            if (firstGender == null && gender != null) firstGender = gender;
+            if (gender != null && !gender.equals(firstGender)) {
+                otherGender(others, defs, pos, ARTICLE.get(gender) + " " + word);
+                continue;
+            }
             Map<String, String> examples = new LinkedHashMap<>();
             for (String line : block(sec, "Beispiele")) {
                 Matcher n = NUM.matcher(line);
@@ -766,12 +776,48 @@ final class Meaning {
                 }
             }
         }
+        m.senses.addAll(others);              // the other word last
         syn.remove(word);
         m.synonyms.addAll(limit(syn, 8));
         m.antonyms.addAll(limit(ant, 6));
         fam.remove(word);
         m.family.addAll(limit(fam, 12));
         return m;
+    }
+
+    private static final Map<String, String> ARTICLE = new java.util.HashMap<>();
+
+    static {
+        ARTICLE.put("m", "der");
+        ARTICLE.put("f", "die");
+        ARTICLE.put("n", "das");
+    }
+
+    /** The gender of a noun section ("=== {{Wortart|Substantiv|Deutsch}}, {{n}} ==="): m, f or n; null if none or several. */
+    static String nounGender(String section) {
+        String header = section.substring(0, Math.max(0, section.indexOf('\n') < 0 ? section.length() : section.indexOf('\n')));
+        if (!header.contains("|Substantiv|")) return null;
+        Matcher g = Pattern.compile("\\{\\{([mfn])\\}\\}").matcher(header);
+        String found = null;
+        while (g.find()) {
+            if (found != null && !found.equals(g.group(1))) return null;      // der/das Liter: one word
+            found = g.group(1);
+        }
+        return found;
+    }
+
+    /** The meanings of a noun of another gender (das Stift), each named with its article; at most two. */
+    private static void otherGender(List<Sense> out, List<String> defs, String pos, String name) {
+        int count = 0;
+        for (String line : defs) {
+            Matcher n = NUM.matcher(line);
+            if (!n.find() || count >= 2) continue;
+            String text = plain(n.group(2));
+            if (text.isEmpty()) continue;
+            count++;
+            String[] lt = germanLabel(text);
+            out.add(new Sense(pos, lt[1], null, lt[0].isEmpty() ? name : name + ", " + lt[0]));
+        }
     }
 
     /**

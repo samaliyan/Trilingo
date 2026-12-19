@@ -373,6 +373,8 @@
     <string name="hub_sounds_note">Hear apart sounds like u and ü, th and s</string>
     <string name="sounds_intro">Pairs of words that differ in one sound that is easy to miss. The phone says one word; you pick which one it was.</string>
     <string name="sounds_none">No sound pairs here yet.</string>
+    <string name="sounds_read_failed">The sound pairs could not be read. Close the app and open it again, or try once more.</string>
+    <string name="sounds_try_again">Try again</string>
     <string name="sounds_pairs">%1$d pairs</string>
     <string name="sounds_score">%1$d%% right of %2$d</string>
     <string name="sounds_no_voice">This practice needs the phone\'s text-to-speech voice for the language. Install the voice data, or choose a voice in the phone\'s voice settings, then come back.</string>

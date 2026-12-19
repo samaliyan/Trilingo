@@ -1281,10 +1281,12 @@ final class Polish {
         String main = Text.clean(fa.text);
         if (main.isEmpty() || !Text.hasPersian(main) || persianVerb(main)) return null;
         // only when the English word stands for other German nouns too (track: Spur; ruler: Herrscher), so it has
-        // other meanings, and the Persian is none the dictionary gives that word (vinegar: Essig alone, not asked)
+        // other meanings, and the Persian is not the first word of one of the word's kinds in the dictionary
+        // (vinegar: Essig alone, not asked; can: قوطی leads the noun, not asked; ruler: خط‌کش leads, so حاکم, listed
+        // after it, is asked about)
         Dict.Entry e = enDict == null ? null : enDict.own(Text.clean(en.text).toLowerCase(Locale.ROOT), null);
         List<Lookup.Sense> efa = e == null ? null : e.targets.get(Lang.FA), ede = e == null ? null : e.targets.get(Lang.DE);
-        if (ede == null || efa != null && listed(efa, main)) return null;
+        if (ede == null || leads(efa, main)) return null;
         boolean others = false;
         for (Lookup.Sense x : ede)
             if (MeaningSource.coarse(x.pos).equals("noun")) for (String t : x.terms) others |= !same(t, q) && Character.isUpperCase(t.charAt(0));
@@ -2492,6 +2494,13 @@ final class Polish {
             if (kind(s).equals(kind)) continue;
             for (String t : s.terms) if (same(t, term)) return true;
         }
+        return false;
+    }
+
+    /** The term is the first word of one of the senses (each kind's main word). */
+    private static boolean leads(List<Lookup.Sense> senses, String term) {
+        if (senses == null) return false;
+        for (Lookup.Sense s : senses) if (!s.terms.isEmpty() && same(s.terms.get(0), term)) return true;
         return false;
     }
 

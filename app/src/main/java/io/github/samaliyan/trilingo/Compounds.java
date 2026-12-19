@@ -109,12 +109,23 @@ final class Compounds {
     /**
      * A split that a typo may also give: its last part (the word's head) is a noun the word list does not have or
      * has only among its rarest words (Alen, an old measure: best + Alen). Real compounds end in a common word
-     * (Haus + Tür, Zeitung + Artikel), and a split ending in a verb form is left as it was.
+     * (Haus + Tür, Zeitung + Artikel), and a split ending in a verb form is left as it was. Also a split that
+     * starts with a pronoun or an article (unsaren: uns + Aren, meant unseren): German compounds do not.
      */
     private boolean weak(List<Part> parts) {
+        if (pronounFront(parts)) return true;
         String low = parts.get(parts.size() - 1).base.toLowerCase(Locale.GERMAN);
         int r = de.rank(low);
         return strength(low) >= 2 && (r < 0 || r >= RARE);
+    }
+
+    /** Word kinds no compound starts with. */
+    private static final java.util.Set<String> NO_FRONT = new java.util.HashSet<>(java.util.Arrays.asList(
+            "pronoun", "article", "determiner", "conjunction"));
+
+    /** The first part is only a pronoun, article or conjunction in the dictionary (uns, dein, und). */
+    private boolean pronounFront(List<Part> parts) {
+        return dict != null && parts.size() > 1 && dict.only(parts.get(0).base, NO_FRONT);
     }
 
     /** From this rank on a word of the word list counts as rare. */
@@ -136,7 +147,7 @@ final class Compounds {
             String stem = low.substring(0, low.length() - e.length());
             if (isKnownWhole(stem)) return true;
             List<Part> p = parts(stem, 3);
-            if (p != null && !weak(p) && words(p)) return true;
+            if (p != null && !weak(p) && words(p)) return true;         // weak: also a pronoun in front
         }
         return false;
     }

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.81 — 2026-12-19
+
+Better meanings.
+
+- **"Did you mean …?" for more typos**: a misspelled word that starts with a pronoun, such as "unsaren", is no longer taken as a compound of "uns" and "Aren". The app now asks "Did you mean unseren?".
+- **Two words with one spelling**: when a German noun has two genders with different meanings, such as der Stift (pen, pencil) and das Stift (foundation, seminary), the meanings of the second are now shown last and named with their article ("das Stift"). Its word family and synonyms are no longer mixed into the first word's.
+- **don't, can't, I'm and other short forms**: 28 common English short forms now have their own meaning, also offline. For example, "don't" shows "= do not" and "can't" shows "kann nicht", "نمی‌توانم". A curly apostrophe (don’t) works the same.
+- **Sound pairs**: if the sound pairs cannot be read, the screen now says so and offers "Try again", instead of saying there are none.
+- **Better first translations of less common words**: the first meanings of the next 3,000 German and 3,000 English words were checked, and about 3,500 were corrected. For example, "Löwe" is no longer also a tiger, "Cousine" is a female cousin (دخترعمو، دخترخاله…), "Erkältung" is a cold you catch (سرماخوردگی), "Mieter" is a tenant (مستأجر), "Hauptstadt" is a capital city, not money, "Datei" is a file on a computer, "kostenlos" is free (رایگان), and old or made-up Persian words were replaced with the words used today.
+
 ## 1.80 — 2026-12-19
 
 Hear the sounds apart.

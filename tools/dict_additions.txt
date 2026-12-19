@@ -75,3 +75,31 @@ de	tauen	en=verb:thaw	fa=verb:آب شدن,ذوب شدن
 de	nieseln	en=verb:drizzle	fa=verb:نم‌نم باریدن
 de	dämmern	en=verb:dawn,grow dark	fa=verb:سپیده زدن,هوا گرگ‌ومیش شدن
 de	gefrieren	en=verb:freeze	fa=verb:یخ زدن
+en	don't	de=verb:nicht,tu nicht,= do not	fa=verb:نکن,نمی‌کنم,= do not
+en	doesn't	de=verb:nicht,= does not	fa=verb:نمی‌کند,= does not
+en	didn't	de=verb:nicht (Vergangenheit),= did not	fa=verb:نکرد,= did not
+en	isn't	de=verb:ist nicht,= is not	fa=verb:نیست,= is not
+en	aren't	de=verb:sind nicht,seid nicht,= are not	fa=verb:نیستند,نیستید,نیستیم,= are not
+en	wasn't	de=verb:war nicht,= was not	fa=verb:نبود,= was not
+en	weren't	de=verb:waren nicht,wart nicht,= were not	fa=verb:نبودند,نبودید,نبودیم,= were not
+en	haven't	de=verb:habe nicht,haben nicht,= have not	fa=verb:ندارم,نکرده‌ام,= have not
+en	hasn't	de=verb:hat nicht,= has not	fa=verb:ندارد,نکرده است,= has not
+en	hadn't	de=verb:hatte nicht,= had not	fa=verb:نداشت,نکرده بود,= had not
+en	won't	de=verb:wird nicht,werde nicht,= will not	fa=verb:نخواهد,نمی‌خواهد,= will not
+en	wouldn't	de=verb:würde nicht,= would not	fa=verb:نمی‌کرد,نمی‌خواست,= would not
+en	can't	de=verb:kann nicht,können nicht,= cannot	fa=verb:نمی‌توانم,نمی‌تواند,= cannot
+en	couldn't	de=verb:konnte nicht,könnte nicht,= could not	fa=verb:نمی‌توانست,نتوانست,= could not
+en	shouldn't	de=verb:sollte nicht,= should not	fa=verb:نباید,= should not
+en	mustn't	de=verb:darf nicht,= must not	fa=verb:نباید,= must not
+en	I'm	de=verb:ich bin,= I am	fa=verb:من هستم,= I am
+en	I've	de=verb:ich habe,= I have	fa=verb:من دارم,= I have
+en	I'll	de=verb:ich werde,= I will	fa=verb:من … خواهم کرد,= I will
+en	you're	de=verb:du bist,ihr seid,Sie sind,= you are	fa=verb:تو هستی,شما هستید,= you are
+en	we're	de=verb:wir sind,= we are	fa=verb:ما هستیم,= we are
+en	they're	de=verb:sie sind,= they are	fa=verb:آن‌ها هستند,= they are
+en	he's	de=verb:er ist,= he is	fa=verb:او هست,= he is
+en	she's	de=verb:sie ist,= she is	fa=verb:او هست,= she is
+en	it's	de=verb:es ist,= it is	fa=verb:این است,آن است,= it is
+en	that's	de=verb:das ist,= that is	fa=verb:این است,آن است,= that is
+en	there's	de=verb:es gibt,da ist,= there is	fa=verb:هست,وجود دارد,= there is
+en	let's	de=verb:lass uns,lasst uns,= let us	fa=verb:بیا,بیایید,= let us

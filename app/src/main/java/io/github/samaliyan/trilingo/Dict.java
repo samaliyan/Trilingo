@@ -113,7 +113,7 @@ final class Dict {
     }
 
     Entry find(String word) {
-        String w = Text.clean(word);
+        String w = clean(word);
         if (lang == Lang.EN && w.toLowerCase(Locale.ROOT).startsWith("to ")) w = w.substring(3);
         List<Entry> es = byKey.get(w.toLowerCase(Locale.ROOT));
         if (es == null || es.isEmpty()) return null;
@@ -136,7 +136,7 @@ final class Dict {
      * kind (Oder: "or") is the word's.
      */
     Entry own(String query, Words deWords) {
-        String q = Text.clean(query);
+        String q = clean(query);
         Entry e = q.isEmpty() ? null : find(q);
         if (e == null || !e.word.equalsIgnoreCase(q)) return null;
         if (lang == Lang.DE && !e.word.equals(q) && Character.isUpperCase(e.word.charAt(0)) && Character.isLowerCase(q.charAt(0))
@@ -153,10 +153,15 @@ final class Dict {
 
     /** The entry spelled exactly so (case counts: "Morgen" the noun, "morgen" the adverb), or null. */
     Entry exact(String word) {
-        String w = Text.clean(word);
+        String w = clean(word);
         List<Entry> es = byKey.get(w.toLowerCase(Locale.ROOT));
         if (es != null) for (Entry e : es) if (e.word.equals(w)) return e;
         return null;
+    }
+
+    /** A word as typed, its curly apostrophe as the dictionary writes it (don’t → don't). */
+    private static String clean(String word) {
+        return Text.clean(word).replace('\u2019', '\'');
     }
 
     private static Entry lowerCase(List<Entry> es) {
@@ -319,6 +324,14 @@ final class Dict {
         return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, first ? b.word : l.baseForm, l.sense);
     }
 
+    /** The word is in the dictionary and every kind it has is one of {@code kinds} (uns: only a pronoun). */
+    boolean only(String word, java.util.Set<String> kinds) {
+        Entry e = find(word);
+        if (e == null) return false;
+        java.util.Set<String> k = kinds(e);
+        return !k.isEmpty() && kinds.containsAll(k);
+    }
+
     private static java.util.Set<String> kinds(Entry e) {
         java.util.Set<String> out = new java.util.HashSet<>();
         for (List<Lookup.Sense> ss : e.targets.values()) for (Lookup.Sense s : ss) out.add(s.pos);
@@ -404,7 +417,8 @@ final class Dict {
         for (int i = 0; i < entries.size(); i++) {
             Entry e = entries.get(i);
             List<Lookup.Sense> fa = e.targets.get(Lang.FA);
-            if (fa == null || offensive(e)) continue;
+            // a short form (don't, let's) is no answer to a Persian word (نکن, بیا): only looked up itself
+            if (fa == null || offensive(e) || e.word.indexOf('\'') >= 0) continue;
             for (int s = 0; s < fa.size(); s++) {
                 List<String> terms = fa.get(s).terms;
                 for (int t = 0; t < terms.size(); t++) {
