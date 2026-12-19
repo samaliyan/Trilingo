@@ -81,5 +81,19 @@ public class SpeechRetryTest {
         // refused before, and Android will not ask again: ticked "don't ask again", the second refusal on 11+,
         // or Android answered at once without showing anything (the Record button seemed dead)
         ok(PermissionAsk.blocked(true, false), "refused for good: the settings dialog");
+        // sequences, with what is remembered between them
+        boolean before = false;
+        // dismissed twice (11+): the hint stays false, nothing is remembered, never the dialog
+        for (int i = 0; i < 2; i++) {
+            ok(!PermissionAsk.blocked(before, false), "dismissed, time " + (i + 1) + ": no dialog");
+            before = PermissionAsk.remember(before, false);
+        }
+        ok(!before, "a dismissal is not remembered as a refusal");
+        // refused, then refused again (11+: Android stops asking after the second)
+        ok(!PermissionAsk.blocked(before, true), "first real refusal: no dialog");
+        before = PermissionAsk.remember(before, true);
+        ok(before, "a real refusal is remembered");
+        ok(PermissionAsk.blocked(before, false), "second refusal, Android will not ask again: the dialog");
+        ok(PermissionAsk.remember(before, false), "stays remembered");
     }
 }

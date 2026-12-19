@@ -176,6 +176,7 @@ final class Voice {
     void permissionResult(boolean granted, boolean answered) {
         boolean wanted = recordAfterPermission;
         recordAfterPermission = false;
+        if (granted) Permissions.granted(act, Manifest.permission.RECORD_AUDIO);
         if (granted && wanted && recorder == null) {
             if (listener != null) {
                 if (askedFor != null && askedFor.equals(shownFor)) startRecording();

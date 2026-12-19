@@ -21,4 +21,13 @@ final class PermissionAsk {
         // after a first answer means the question was only dismissed
         return refusedBefore && !willAskAgain;
     }
+
+    /**
+     * Whether to remember, after this refusal, that the permission was refused. Only a refusal after which
+     * Android would still ask counts: a question only dismissed (Back, a tap outside; Android 11+) also leaves
+     * the hint false, and counting it would make a second dismissal look like "refused for good".
+     */
+    static boolean remember(boolean refusedBefore, boolean willAskAgain) {
+        return refusedBefore || willAskAgain;
+    }
 }

@@ -33,14 +33,15 @@ final class Permissions {
     static void refused(Activity a, String permission, int toast, int message) {
         android.content.SharedPreferences p = a.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
         boolean refusedBefore = p.getBoolean(permission, false);
-        if (!refusedBefore) p.edit().putBoolean(permission, true).apply();
-        if (a.isFinishing() || a.isDestroyed()) return;
         boolean willAskAgain;
         try {
             willAskAgain = a.shouldShowRequestPermissionRationale(permission);
         } catch (RuntimeException e) {
             willAskAgain = true;     // unknown: the old toast, never a wrong "go to settings"
         }
+        if (PermissionAsk.remember(refusedBefore, willAskAgain) != refusedBefore)
+            p.edit().putBoolean(permission, true).apply();
+        if (a.isFinishing() || a.isDestroyed()) return;
         if (!PermissionAsk.blocked(refusedBefore, willAskAgain)) {
             Toast.makeText(a, toast, Toast.LENGTH_LONG).show();
             return;
@@ -56,6 +57,15 @@ final class Permissions {
             // the screen's window went away meanwhile
             Toast.makeText(a.getApplicationContext(), toast, Toast.LENGTH_LONG).show();
         }
+    }
+
+    /**
+     * {@code permission} was allowed: what was remembered of earlier refusals no longer holds (after a later
+     * revoke in Settings, or Android's reset of unused permissions, the first refusal is a first one again).
+     */
+    static void granted(Context c, String permission) {
+        android.content.SharedPreferences p = c.getApplicationContext().getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        if (p.contains(permission)) p.edit().remove(permission).apply();
     }
 
     /** Opens this app's page in the phone's settings (permissions are one tap further); a toast if it cannot. */
