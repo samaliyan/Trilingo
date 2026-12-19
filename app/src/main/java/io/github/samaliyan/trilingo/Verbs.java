@@ -39,8 +39,9 @@ final class Verbs {
                 return w != null && w.split(" ").length <= 3 ? w : null;
             }
             default: {
-                String w = Text.unifyPersian(t);
-                if (w.split(" ").length > 3) return null;
+                // a half-space typed after the word is not part of it ("آمدن" + ZWNJ)
+                String w = Text.unifyPersian(t).replaceAll("^[\\u200c ]+|[\\u200c ]+$", "");
+                if (w.isEmpty() || w.split(" ").length > 3) return null;
                 return PersianVerbs.analyze(w) != null ? w : null;
             }
         }

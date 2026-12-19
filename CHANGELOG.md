@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.74 — 2026-12-19
+
+A full review of the whole app. No new features; the things that were wrong are fixed.
+
+- **Review**: a word is now due from the start of its day (and never sooner than eight hours after the answer), so a word answered in the evening no longer comes back a few minutes late the next evening and slips a day. "Save all" counts in the daily numbers. A backup from another phone merges the grammar progress instead of losing the better result.
+- **Sentence check**: fewer correct sentences marked as wrong (the object before the verb, questions, verb before the subject, der Student → dem Studenten), and "Die Frau hat ein Hund" is still caught.
+- **Verb tables**: German: rechnen, zeichnen, verbs with a separable prefix before an unknown verb, ge- after an inseparable prefix (vergehen: vergangen), about twenty more strong verbs. English: decided is read as decide (not "decid"), overtake/undo/rebuild and their kind follow the irregular verb inside, sixteen more irregular verbs, quizzed, travelled. Persian: nouns such as بدن, گردن, متن are no longer conjugated as verbs, compound verbs take ب (حرف بزن, یاد بگیر), می‌رفتم is recognised, causatives (رساندن) and 54 rarer verbs get their present tense.
+- **Practice**: another real form of the verb is marked wrong instead of "almost"; a second correct plural is accepted (Worte, Risiken); dictation ignores Persian punctuation and the two spellings of ی and ک; no "sein or haben" question for verbs that take both (stehen, liegen, sitzen).
+- **Numbers**: Persian decimals keep their zeros (۳٫۰۵: سه ممیز صفر پنج); einhunderteintausend is written and read correctly.
+- **Reader**: a page is no longer one endless block when a text has no full stops; line breaks are kept; "I know all these words" also covers the other spellings; web pages always open over https; very large pages no longer stall the reader.
+- **Scan text**: large photos no longer run out of memory; a photo shared from another app is checked before it is opened.
+- **Reminder**: comes at the right time after a change of time zone or clock, and is not shown when notifications are off; starting the app no longer waits for it.
+- **Stability**: a crafted share from another app cannot crash Trilingo; a damaged data file is kept aside instead of being overwritten; a failed update installs cleanly the next time; the voice stops when you leave a story, a phrase list or a practice; an old answer can no longer replace a newer one in the bubble and the search.
+- **Lookup**: British spellings (grey, cheque, learnt, tyre) and Persian words written with other marks (ۀ, أ, ة) are found.
+- **Build**: the tests of the audit tool run on every build and a failing test stops the release.
+
 ## 1.73 — 2026-12-18
 
 - **Offline translation download fixed**: the download always failed with "MlKitContext has not been initialized" unless Scan text had been used first in the same session. ML Kit is now started by whichever part of the app needs it first (offline translation, Scan text, PDF pages), and a test checks that every part that uses ML Kit starts it.

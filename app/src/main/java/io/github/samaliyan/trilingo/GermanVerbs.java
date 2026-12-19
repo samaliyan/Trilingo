@@ -80,6 +80,17 @@ final class GermanVerbs {
             "wollen|||wollte|gewollt|h", "ziehen|||zog|gezogen|h", "zwingen|||zwang|gezwungen|h",
     };
 
+    /**
+     * More strong verbs, for the conjugation only: their forms are not looked up backwards (weiche, geboren
+     * are mostly other words) and they are not exercise verbs. Same columns as {@link #DATA}.
+     */
+    private static final String[] MORE = {
+            "gebären|||gebar|geboren|h", "gedeihen|||gedieh|gediehen|s", "genesen|||genas|genesen|s",
+            "hauen|||haute|gehauen|h",
+            "misslingen|||misslang|misslungen|s", "weichen|||wich|gewichen|s",
+    };
+    private static final Map<String, String[]> EXTRA = new HashMap<>();
+
     /** Verbs whose present tense does not follow any rule. */
     private static final Map<String, String[]> PRESENT = new HashMap<>();
     private static final Map<String, String> IMPERATIVE_DU = new HashMap<>();
@@ -90,6 +101,10 @@ final class GermanVerbs {
         for (String row : DATA) {
             String[] f = row.split("\\|", -1);
             TABLE.put(f[0], f);
+        }
+        for (String row : MORE) {
+            String[] f = row.split("\\|", -1);
+            EXTRA.put(f[0], f);
         }
         PRESENT.put("sein", new String[]{"bin", "bist", "ist", "sind", "seid", "sind"});
         PRESENT.put("haben", new String[]{"habe", "hast", "hat", "haben", "habt", "haben"});
@@ -109,10 +124,15 @@ final class GermanVerbs {
         IMPERATIVE_DU.put("tun", "tu");
     }
 
-    /** Longest first, so "zurück" is found before "zu". */
+    /** Longest first (sorted below), so "zurück" is found before "zu". */
     private static final String[] SEPARABLE = {"zusammen", "vorbei", "zurück", "herein", "heraus", "hinein",
             "nieder", "weiter", "wieder", "kennen", "durch", "unter", "statt", "fern", "fest", "fort", "teil", "über",
-            "voll", "auf", "aus", "bei", "ein", "her", "hin", "los", "mit", "nach", "vor", "weg", "ab", "an", "um", "zu"};
+            "voll", "auf", "aus", "bei", "ein", "her", "hin", "los", "mit", "nach", "vor", "weg", "ab", "an", "um", "zu",
+            "dar", "hoch", "heim", "empor", "herunter", "hinunter", "herüber", "hinüber", "vorüber", "gegenüber",
+            "überein", "entgegen", "hinterher", "wiedergut", "bevor", "auseinander", "durcheinander", "zurecht", "dabei", "dazu", "davon"};
+    static {
+        Arrays.sort(SEPARABLE, (a, b) -> b.length() != a.length() ? b.length() - a.length() : a.compareTo(b));
+    }
     private static final String[] INSEPARABLE = {"hinter", "wider", "miss", "zer", "emp", "ent", "ver", "be", "er", "ge"};
     /** Prefixes that are separable in some verbs (umziehen, unterbringen) and inseparable in others. */
     private static final String[] BOTH = {"wieder", "durch", "unter", "über", "voll", "um"};
@@ -124,8 +144,40 @@ final class GermanVerbs {
     /** durch-/um-/wieder-/voll- verbs that do not separate it (durchsuchen → durchsucht, wiederholen → wiederholt). */
     private static final Set<String> INSEPARABLE_VERBS = new HashSet<>(Arrays.asList(
             "durchsuchen", "durchqueren", "durchschauen", "durchdenken", "durchleben", "durchdringen",
+            "durchlöchern", "durchforsten", "durchkreuzen",
             "umarmen", "umgeben", "umfassen", "umringen", "umrunden", "umzingeln", "umkreisen", "umschreiben",
-            "wiederholen", "vollenden", "vollziehen", "vollbringen"));
+            "umhüllen", "umklammern", "umrahmen", "umsorgen",
+            "wiederholen", "vollenden", "vollziehen", "vollbringen", "vollstrecken"));
+
+    /**
+     * Whole verbs that only look as if they began with a separable prefix (an|tworten, ein|igen), and verbs of
+     * be- that look like bei- (be|inhalten).
+     */
+    private static final Set<String> NOT_SEPARABLE = new HashSet<>(Arrays.asList(
+            "antworten", "angeln", "ankern", "einigen", "festigen", "herbergen", "herrschen", "hindern", "hinken",
+            "beichten", "beinhalten", "beirren", "beizen", "zucken", "zuckern", "zupfen", "abonnieren",
+            "absolvieren", "absorbieren", "abstrahieren", "analysieren", "animieren", "annullieren", "annektieren",
+            "annoncieren", "antizipieren", "bevorzugen", "bevormunden", "bevorraten"));
+    /** hinzu- verbs; other words in hinzu… are "hin zu gehen". */
+    private static final Set<String> HINZU = new HashSet<>(Arrays.asList(
+            "hinzufügen", "hinzukommen", "hinzuziehen", "hinzurechnen", "hinzuzählen", "hinzunehmen", "hinzutreten"));
+    /** Whole verbs that only look as if they began with an inseparable prefix (be|ichten, ge|istern). */
+    private static final Set<String> NOT_PREFIXED = new HashSet<>(Arrays.asList(
+            "beichten", "geistern", "geifern"));
+    /**
+     * Regular verbs whose base looks like a strong verb: be|gleiten is not gleiten (begleitete, begleitet),
+     * ein|weichen is "to soak" (weichte ein).
+     */
+    private static final Set<String> WEAK_VERBS = new HashSet<>(Arrays.asList(
+            "begleiten", "bereiten", "verleiden", "behängen", "erhängen", "verhängen", "einweichen", "aufweichen",
+            "erweichen", "durchweichen"));
+    /** Old one-word spellings of two words: spazierengehen → ich gehe spazieren, bin spazieren gegangen. */
+    private static final Map<String, String> TWO_WORDS = new HashMap<>();
+    static {
+        TWO_WORDS.put("spazierengehen", "spazieren");
+        TWO_WORDS.put("spazierenfahren", "spazieren");
+        TWO_WORDS.put("radfahren", "Rad");
+    }
 
     /** True if this verb keeps its prefix from {@link #BOTH} (übertreffen, durchsuchen; not umziehen, untergehen). */
     private static boolean inseparable(String verb, String pre) {
@@ -142,13 +194,44 @@ final class GermanVerbs {
             "danken", "fragen", "reisen", "sagen", "schalten", "stimmen", "tauchen", "üben", "wecken", "brauchen",
             "nutzen", "atmen", "trocknen", "regen", "richten", "rechnen", "lösen", "zeigen", "bilden"));
 
+    /**
+     * More regular verbs that take separable prefixes (ablehnen, ausruhen, mitarbeiten). Not exercise verbs.
+     * With these {@link #analyze} names a separable prefix; a conjugation is separated before any verb.
+     */
+    private static final Set<String> WEAK_BASES = new HashSet<>(Arrays.asList(
+            "arbeiten", "baden", "bellen", "beten", "blicken", "bluten", "blühen", "bohren", "borgen", "bremsen",
+            "brüllen", "buchen", "dauern", "deuten", "dienen", "drängen", "drohen", "drucken", "duschen", "falten",
+            "feiern", "feuern", "flüchten", "flüstern", "folgen", "fordern", "forschen", "fügen", "fühlen",
+            "füttern", "gucken", "handeln", "heilen", "heiraten", "heuern", "horchen", "hungern", "irren", "jagen",
+            "kippen", "klagen", "klappen", "kleben", "kleiden", "klettern", "klicken", "klingeln", "klopfen",
+            "klären", "knallen", "kratzen", "kreuzen", "kriegen", "kühlen", "kündigen", "kürzen", "lachen", "lagern",
+            "landen", "langen", "lauern", "leben", "leeren", "lehnen", "leiten", "lenken", "leuchten", "liefern",
+            "locken", "lächeln", "läuten", "löschen", "malen", "merken", "mieten", "mischen", "neigen", "nähen",
+            "opfern", "ordnen", "parken", "pflanzen", "planen", "prüfen", "pumpen", "putzen", "quälen", "rauben",
+            "rauchen", "reden", "regeln", "reichen", "reinigen", "retten", "rollen", "rudern", "ruhen", "rutschen",
+            "rücken", "rühren", "sammeln", "saugen", "schaffen", "schenken", "schicken", "schimpfen", "schleppen",
+            "schlucken", "schmecken", "schnallen", "schnappen", "schrauben", "schüchtern", "schätzen", "schütteln", "segeln",
+            "senden", "senken", "sichern", "spannen", "sparen", "sperren", "spitzen", "sprengen", "spritzen",
+            "spucken", "spülen", "spüren", "starren", "starten", "stecken", "steigern", "stopfen", "stoppen",
+            "strahlen", "streben", "streifen", "strengen", "strömen", "stärken", "stürmen", "stürzen", "stützen",
+            "tanken", "tanzen", "tauschen", "testen", "tippen", "trauen", "trennen", "täuschen", "töten", "wahren",
+            "wandeln", "wandern", "wechseln", "wehren", "werten", "wickeln", "winken", "wirken", "wärmen", "wöhnen",
+            "zielen", "zucken", "zweifeln", "zählen", "zögern", "zünden", "ändern", "kassieren", "kopieren",
+            "markieren", "montieren", "radieren", "rasieren", "sortieren", "studieren", "trainieren"));
+
     /** Verbs that form the perfect with "sein" although their base verb (or the rule) says "haben". */
     private static final Set<String> SEIN = new HashSet<>(Arrays.asList(
             "aufstehen", "einschlafen", "aufwachen", "erwachen", "umziehen", "einziehen", "ausziehen", "entkommen",
             "entstehen", "erscheinen", "ertrinken", "vergehen", "verfallen", "zerfallen", "entfliehen", "verunglücken",
             "begegnen", "reisen", "wandern", "folgen", "passieren", "landen", "klettern", "stolpern", "joggen",
             "rudern", "segeln", "starten", "stürzen", "abstürzen", "auswandern", "einwandern", "zurückkehren",
-            "umkehren", "aufwachsen", "abreisen", "verreisen", "explodieren"));
+            "umkehren", "aufwachsen", "abreisen", "verreisen", "explodieren",
+            "abbiegen", "einbiegen", "eintreten", "auftreten", "austreten", "zurücktreten", "eintreffen",
+            "auftauchen", "untertauchen", "scheitern", "flüchten", "platzen", "rutschen", "rasen", "eilen",
+            "erkranken", "verhungern", "verkommen", "verdursten", "entgehen", "zergehen", "geraten", "gelangen",
+            "missraten", "entfallen", "entlaufen", "entweichen", "entgleisen", "versinken", "erfrieren",
+            "verwelken", "erröten", "erblinden", "verstummen", "erstarren", "marschieren", "kentern", "abhauen", "auferstehen", "verbleiben", "heimkehren", "wiederkehren",
+            "einkehren"));
 
     // ------------------------------------------------------------------ analysis
 
@@ -170,7 +253,16 @@ final class GermanVerbs {
         return MODALS.contains(v);
     }
 
+    /**
+     * The verb's parts. A separable prefix is named only before a verb this class knows (ankommen, ablehnen,
+     * vorbereiten), because other words begin like that too (anderen, zufrieden).
+     */
     static Parts analyze(String input) {
+        return analyze(input, false);
+    }
+
+    /** @param anyVerb take a separable prefix off before any infinitive: the word is known to be a verb */
+    private static Parts analyze(String input, boolean anyVerb) {
         if (input == null) return null;
         String s = Text.clean(input).toLowerCase(Locale.GERMAN);
         Parts p = new Parts();
@@ -180,38 +272,96 @@ final class GermanVerbs {
         }
         if (!isInfinitive(s)) return null;
         p.full = s;
-        p.base = s;
-        if (TABLE.containsKey(s)) return p;
-        for (String pre : BOTH) {
-            if (s.length() > pre.length() + 2 && s.startsWith(pre) && inseparable(s, pre)
-                    && isInfinitive(s.substring(pre.length()))) {
-                p.insep = pre;
-                p.base = s.substring(pre.length());
-                return p;
-            }
+        String two = TWO_WORDS.get(s);
+        if (two != null) {
+            p.sep = two;
+            p.base = s.substring(two.length());
+            return p;
         }
-        for (String pre : SEPARABLE) {
-            if (s.length() > pre.length() + 2 && s.startsWith(pre)) {
-                String rest = s.substring(pre.length());
-                if (MOSTLY_INSEPARABLE.contains(pre) && !SEPARABLE_VERBS.contains(s)) continue;
-                if (TABLE.containsKey(rest) || COMMON_WEAK.contains(rest)) {
-                    p.sep = pre;
-                    p.base = rest;
-                    return p;
-                }
-            }
+        p.sep = separable(s, anyVerb);
+        String v = s.substring(p.sep.length());                 // the verb without its separable prefix
+        p.base = v;
+        if (!p.sep.isEmpty() || WEAK_VERBS.contains(s)) return p;  // vor|bereiten, an|erkennen: the base keeps be-, er-
+        String pre = row(v) == null ? insepPrefix(v) : null;
+        if (pre == null) return p;
+        p.insep = pre;
+        p.base = v.substring(pre.length());
+        // two of them before a strong verb: miss|ver|stehen
+        String in = p.insep, b = p.base;
+        while (row(b) == null && (pre = insepPrefix(b)) != null) {
+            in += pre;
+            b = b.substring(pre.length());
         }
-        for (String pre : INSEPARABLE) {
-            if (s.startsWith(pre)) {
-                String rest = s.substring(pre.length());
-                if (TABLE.containsKey(rest) || (rest.length() >= 5 && isInfinitive(rest))) {
-                    p.insep = pre;
-                    p.base = rest;
-                    return p;
-                }
-            }
+        if (row(b) != null) {
+            p.insep = in;
+            p.base = b;
         }
         return p;
+    }
+
+    /** The row of a strong or irregular verb, or null. */
+    private static String[] row(String verb) {
+        String[] e = TABLE.get(verb);
+        return e != null ? e : EXTRA.get(verb);
+    }
+
+    /**
+     * The separable prefix of the verb, or "": an|kommen, vor|bereiten, also two of them (vor|an|kommen →
+     * "voran"). With anyVerb any infinitive may follow it, so whole verbs that only look prefixed are listed
+     * in {@link #NOT_SEPARABLE}; else only a known verb.
+     */
+    private static String separable(String s, boolean anyVerb) {
+        if (row(s) != null || NOT_SEPARABLE.contains(s)) return "";
+        for (String pre : BOTH) if (insepBoth(s, pre)) return "";
+        for (String pre : SEPARABLE) {
+            if (s.length() <= pre.length() + 2 || !s.startsWith(pre)) continue;
+            if (MOSTLY_INSEPARABLE.contains(pre) && !SEPARABLE_VERBS.contains(s)) continue;
+            if (pre.equals("hin") && s.startsWith("hinter")) continue;         // hinter|lassen
+            String rest = s.substring(pre.length());
+            if (participles().containsKey(rest) && row(rest) == null) return "";  // abgefahren is no verb ab|gefahren
+            String inner = separable(rest, anyVerb);
+            if (inner.isEmpty() && !knownVerb(rest) && !(anyVerb && likeVerb(rest))) continue;
+            // abzugeben is "ab zu geben", not ab|zu|geben; but hin|zu|fügen
+            if (inner.startsWith("zu") && !HINZU.contains(s)) return "";
+            return pre + inner;
+        }
+        return "";
+    }
+
+    /** A verb of the tables and lists, also with inseparable prefixes: kommen, bekommen, lehnen, bereiten. */
+    private static boolean knownVerb(String v) {
+        if (row(v) != null || COMMON_WEAK.contains(v) || WEAK_BASES.contains(v) || WEAK_VERBS.contains(v)) return true;
+        String pre = insepPrefix(v);
+        return pre != null && knownVerb(v.substring(pre.length()));
+    }
+
+    /** An infinitive whose stem has a vowel: bereiten, ehren, ändern; not "tworten" → see NOT_SEPARABLE, not "cken". */
+    private static boolean likeVerb(String rest) {
+        if (rest.length() < 4 || !isInfinitive(rest)) return false;
+        String st = rest.endsWith("eln") || rest.endsWith("ern") ? rest.substring(0, rest.length() - 3)
+                : rest.substring(0, rest.length() - 2);
+        if (st.equals("ig") || st.equals("ier")) return false;                 // ein|igen, rad|ieren
+        // a German verb stem does not begin with two equal consonants or such clusters
+        if (st.length() >= 2 && st.charAt(0) == st.charAt(1) && "aeiouäöü".indexOf(st.charAt(0)) < 0) return false;
+        return hasVowel(st);
+    }
+
+    private static boolean insepBoth(String s, String pre) {
+        return s.length() > pre.length() + 2 && s.startsWith(pre) && inseparable(s, pre)
+                && isInfinitive(s.substring(pre.length()));
+    }
+
+    /** The inseparable prefix of a verb that has no separable one and is not in the table; null if none. */
+    private static String insepPrefix(String s) {
+        if (NOT_PREFIXED.contains(s)) return null;
+        for (String pre : BOTH) if (insepBoth(s, pre)) return pre;
+        for (String pre : INSEPARABLE) {
+            if (!s.startsWith(pre)) continue;
+            String rest = s.substring(pre.length());
+            int min = pre.equals("emp") ? 4 : 5;                               // emp|ören
+            if (row(rest) != null || (rest.length() >= min && likeVerb(rest))) return pre;
+        }
+        return null;
     }
 
     static boolean isInfinitive(String s) {
@@ -239,6 +389,7 @@ final class GermanVerbs {
         if (last == 't' || last == 'd') return true;
         if ((last == 'm' || last == 'n') && stem.length() >= 2) {
             char before = stem.charAt(stem.length() - 2);
+            if (before == 'h' && stem.length() >= 3 && stem.charAt(stem.length() - 3) == 'c') return true;  // rechn-, zeichn-
             return "lrhmnaeiouäöüy".indexOf(before) < 0;
         }
         return false;
@@ -248,10 +399,9 @@ final class GermanVerbs {
         return s.endsWith("s") || s.endsWith("ß") || s.endsWith("z") || s.endsWith("x");
     }
 
-    private static String[] present(String base) {
+    private static String[] present(String base, String[] e) {
         String[] fixed = PRESENT.get(base);
         if (fixed != null) return fixed.clone();
-        String[] e = TABLE.get(base);
         String st = stem(base);
         String ich = base.endsWith("eln") ? st.substring(0, st.length() - 2) + "le" : st + "e";
         String t = needsE(st) ? "et" : "t";
@@ -260,9 +410,8 @@ final class GermanVerbs {
         return new String[]{ich, du, er, base, st + t, base};
     }
 
-    private static String[] past(String base) {
+    private static String[] past(String base, String[] e) {
         if (base.equals("sein")) return new String[]{"war", "warst", "war", "waren", "wart", "waren"};
-        String[] e = TABLE.get(base);
         String st = stem(base);
         String p = e != null ? e[3] : st + (needsE(st) ? "ete" : "te");
         if (p.endsWith("te")) return new String[]{p, p + "st", p, p + "n", p + "t", p + "n"};
@@ -273,21 +422,29 @@ final class GermanVerbs {
         return new String[]{p, du, p, wir, ihr, wir};
     }
 
+    /** Participle II of a built-in irregular verb or, by the rule, of a regular one without a prefix. */
     private static String participle(String base) {
-        String[] e = TABLE.get(base);
+        return participle(base, TABLE.get(base));
+    }
+
+    private static String participle(String base, String[] e) {
         if (e != null) return e[4];
         String st = stem(base);
         String t = needsE(st) ? "et" : "t";
-        if (base.endsWith("ieren")) return st + t;
+        if (foreign(base)) return st + t;
         return "ge" + st + t;
     }
 
+    /** studieren, probieren: no ge- in the participle; schmieren, zieren are not such verbs. */
+    private static boolean foreign(String base) {
+        return base.endsWith("ieren") && hasVowel(base.substring(0, base.length() - 5));
+    }
+
     /** du-imperative of the base verb; null for modal verbs (they have none). */
-    private static String imperativeDu(String base) {
+    private static String imperativeDu(String base, String[] e) {
         if (MODALS.contains(base)) return null;
         String fixed = IMPERATIVE_DU.get(base);
         if (fixed != null) return fixed;
-        String[] e = TABLE.get(base);
         String st = stem(base);
         if (e != null && !e[1].isEmpty()) {
             String du = e[1];
@@ -300,48 +457,74 @@ final class GermanVerbs {
             }
         }
         if (base.endsWith("eln")) return st.substring(0, st.length() - 2) + "le";
+        if (base.endsWith("ern")) return st + "e";      // ändere, wandere
         if (needsE(st)) return st + "e";
         return st;
     }
 
-    private static String aux(Parts p) {
-        if (p.reflexive) return "haben";
-        String name = p.sep + p.insep + p.base;
-        if (SEIN.contains(name)) return "sein";
-        if (!p.insep.isEmpty()) return "haben";
-        String[] e = TABLE.get(p.base);
-        if (e != null) return e[5].equals("s") ? "sein" : "haben";
-        return SEIN.contains(p.base) ? "sein" : "haben";
+    /** The forms of a verb without its separable prefix. */
+    private static final class Core {
+        String[] pres, past;
+        String pp, impDu;
+        /** The participle begins with the ge- that an inseparable prefix replaces (gegangen; not gewonnen). */
+        boolean ge;
+        boolean irregular, sein;
+    }
+
+    /** Strong verbs that begin with "ge" themselves and still take ge-: gegangen, gegeben, gegolten. */
+    private static final Set<String> GE_STEMS = new HashSet<>(Arrays.asList("gehen", "geben", "gelten"));
+
+    /**
+     * @param verb the verb without its separable prefix: gehen, verstehen, missverstehen, bereiten
+     * @param weak conjugate by the rule although the base is a strong verb (begleiten, einweichen)
+     */
+    private static Core core(String verb, boolean weak) {
+        Core c = new Core();
+        String[] e = weak ? null : row(verb);
+        String pre = e == null ? insepPrefix(verb) : null;
+        if (pre != null) {
+            c = core(verb.substring(pre.length()), weak || WEAK_VERBS.contains(verb));
+            for (int i = 0; i < 6; i++) {
+                c.pres[i] = pre + c.pres[i];
+                c.past[i] = pre + c.past[i];
+            }
+            c.pp = pre + (c.ge ? c.pp.substring(2) : c.pp);
+            c.ge = false;
+            if (c.impDu != null) c.impDu = pre + c.impDu;
+            c.sein = SEIN.contains(verb);
+            return c;
+        }
+        c.pres = present(verb, e);
+        c.past = past(verb, e);
+        c.pp = participle(verb, e);
+        c.impDu = imperativeDu(verb, e);
+        c.irregular = e != null;
+        c.ge = c.pp.startsWith("ge") && (e == null ? !foreign(verb) : !verb.startsWith("ge") || GE_STEMS.contains(verb));
+        c.sein = e != null ? e[5].equals("s") : SEIN.contains(verb);
+        return c;
     }
 
     // ------------------------------------------------------------------ table
 
     static Conjugation conjugate(String input) {
-        Parts p = analyze(input);
+        Parts p = analyze(input, true);
         if (p == null) return null;
-        String[] pres = present(p.base), pst = past(p.base);
-        String pp = participle(p.base);
-        String impDu = imperativeDu(p.base);
-        String[] presIhr = pres;
-
-        // prefixes and "sich"
-        if (!p.insep.isEmpty()) {
-            for (int i = 0; i < 6; i++) {
-                pres[i] = p.insep + pres[i];
-                pst[i] = p.insep + pst[i];
-            }
-            pp = p.insep + (pp.startsWith("ge") && !p.base.startsWith("ge") || pp.startsWith("gege") ? pp.substring(2) : pp);
-            if (impDu != null) impDu = p.insep + impDu;
-        } else if (!p.sep.isEmpty()) {
-            pp = p.sep + pp;
-        }
-        String inf = p.full;
+        String verb = p.insep + p.base;                         // without the separable prefix
+        Core core = core(verb, WEAK_VERBS.contains(p.full));
+        String[] pres = core.pres, pst = core.past;
+        boolean twoWords = TWO_WORDS.containsKey(p.full);
+        String pp = p.sep + (twoWords ? " " : "") + core.pp;
+        String impDu = core.impDu;
+        boolean sein = !p.reflexive && (SEIN.contains(p.full) || SEIN.contains(verb) || core.sein);
+        String aux = sein ? "sein" : "haben";
+        String inf = twoWords ? p.sep + " " + p.base : p.full;
+        String sepWord = p.sep.equals("wiedergut") ? "wieder gut" : p.sep;   // ich mache es wieder gut
         String[] presF = new String[6], pstF = new String[6], perf = new String[6], fut = new String[6];
-        String[] auxP = PRESENT.get(aux(p));
+        String[] auxP = PRESENT.get(aux);
         String[] werden = PRESENT.get("werden");
         for (int i = 0; i < 6; i++) {
             String r = p.reflexive ? " " + REFL[i] : "";
-            String s = p.sep.isEmpty() ? "" : " " + p.sep;
+            String s = p.sep.isEmpty() ? "" : " " + sepWord;
             presF[i] = pres[i] + r + s;
             pstF[i] = pst[i] + r + s;
             perf[i] = auxP[i] + r + " " + pp;
@@ -353,9 +536,9 @@ final class GermanVerbs {
         tenses.add(new Conjugation.Tense("Perfect", "Perfekt", PERSONS, perf));
         tenses.add(new Conjugation.Tense("Future", "Futur I", PERSONS, fut));
         if (impDu != null) {
-            String s = p.sep.isEmpty() ? "" : " " + p.sep;
-            String ihrForm = p.base.equals("sein") ? "seid" : presIhr[4];
-            String sieForm = p.base.equals("sein") ? "seien" : (p.insep + p.base);
+            String s = p.sep.isEmpty() ? "" : " " + sepWord;
+            String ihrForm = verb.equals("sein") ? "seid" : pres[4];
+            String sieForm = verb.equals("sein") ? "seien" : verb;
             String[] imp = {
                     impDu + (p.reflexive ? " dich" : "") + s,
                     ihrForm + (p.reflexive ? " euch" : "") + s,
@@ -363,11 +546,11 @@ final class GermanVerbs {
             tenses.add(new Conjugation.Tense("Imperative", "Imperativ", IMP_PERSONS, imp));
         }
         List<Conjugation.Info> info = new ArrayList<>();
-        info.add(new Conjugation.Info("Type", isIrregular(p.base) ? "Irregular" : "Regular"));
-        info.add(new Conjugation.Info("Perfect with", aux(p)));
+        info.add(new Conjugation.Info("Type", core.irregular ? "Irregular" : "Regular"));
+        info.add(new Conjugation.Info("Perfect with", aux));
         info.add(new Conjugation.Info("Participle", pp));
         if (!p.sep.isEmpty()) info.add(new Conjugation.Info("Separable prefix", p.sep));
-        return new Conjugation(Lang.DE, (p.reflexive ? "sich " : "") + inf, info, tenses);
+        return new Conjugation(Lang.DE, (p.reflexive ? "sich " : "") + p.full, info, tenses);
     }
 
     // ------------------------------------------------------------------ form → infinitive
@@ -520,6 +703,7 @@ final class GermanVerbs {
     static String knownLemma(String word) {
         String w = Text.clean(word).toLowerCase(Locale.GERMAN);
         if (w.isEmpty() || w.contains(" ")) return null;
+        if (GE_INFINITIVES.contains(w)) return w;
         String known = reverse().get(w);
         if (known != null) return known;
         String odd = ODD_PARTICIPLES.get(w);
@@ -528,6 +712,9 @@ final class GermanVerbs {
         String strong = strongParticiple(w);
         return strong;
     }
+
+    /** Verbs that are spelled like the participle of their base verb: gefallen (es gefällt mir), geraten. */
+    private static final Set<String> GE_INFINITIVES = new HashSet<>(Arrays.asList("gefallen", "geraten"));
 
     /** A prefix and a form of a built-in irregular verb: verlässt → verlassen, bekam → bekommen; else null. */
     private static String prefixedForm(String w) {
@@ -638,7 +825,13 @@ final class GermanVerbs {
     /** Stem → infinitive: sammel → sammeln, wander → wandern; spiel → spielen, verlier → verlieren. */
     private static String infinitiveOf(String rest) {
         boolean shortE = (rest.endsWith("el") || rest.endsWith("er")) && !rest.endsWith("iel") && !rest.endsWith("ier");
-        return shortE ? rest + "n" : rest + "en";
+        if (shortE) return rest + "n";
+        // sammle, handle, wechsle: the ich-form of -eln drops the e of the stem
+        int n = rest.length();
+        if (n >= 4 && rest.charAt(n - 1) == 'l'
+                && ("aeiouäöüylhr".indexOf(rest.charAt(n - 2)) < 0 || rest.startsWith("ch", n - 3)))  // lächle; not fühle
+            return rest.substring(0, n - 1) + "eln";
+        return rest + "en";
     }
 
     private static boolean hasVowel(String s) {

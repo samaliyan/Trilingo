@@ -27,6 +27,7 @@ public final class VerbTest {
     public static void main(String[] args) throws Exception {
         german();
         prefixes();
+        reviewed();
         english();
         persian();
         lemmas();
@@ -34,6 +35,144 @@ public final class VerbTest {
         examples();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
+    }
+
+    /** Present (ich, du, er), past (ich), perfect (er), du-imperative: the forms a review found wrong. */
+    static String row(String verb) {
+        Conjugation c = Conjugation.of(Lang.DE, verb);
+        if (c == null) return null;
+        Conjugation.Tense p = c.tense("Present"), i = c.tense("Imperative");
+        return p.form(0) + ", " + p.form(1) + ", " + p.form(2) + " | " + c.tense("Simple past").form(0) + " | "
+                + c.tense("Perfect").form(2) + " | " + (i == null ? "-" : i.form(0));
+    }
+
+    static void reviewed() {
+        String[][] rows = {
+                // a stem in -chn keeps its e
+                {"rechnen", "rechne, rechnest, rechnet | rechnete | hat gerechnet | rechne"},
+                {"zeichnen", "zeichne, zeichnest, zeichnet | zeichnete | hat gezeichnet | zeichne"},
+                {"berechnen", "berechne, berechnest, berechnet | berechnete | hat berechnet | berechne"},
+                {"wohnen", "wohne, wohnst, wohnt | wohnte | hat gewohnt | wohn"},
+                // a separable prefix before any verb, also one with an inseparable prefix (no ge-)
+                {"vorbereiten", "bereite vor, bereitest vor, bereitet vor | bereitete vor | hat vorbereitet | bereite vor"},
+                {"zubereiten", "bereite zu, bereitest zu, bereitet zu | bereitete zu | hat zubereitet | bereite zu"},
+                {"mitarbeiten", "arbeite mit, arbeitest mit, arbeitet mit | arbeitete mit | hat mitgearbeitet | arbeite mit"},
+                {"zusammenarbeiten", "arbeite zusammen, arbeitest zusammen, arbeitet zusammen | arbeitete zusammen | hat zusammengearbeitet | arbeite zusammen"},
+                {"ausruhen", "ruhe aus, ruhst aus, ruht aus | ruhte aus | hat ausgeruht | ruh aus"},
+                {"ablehnen", "lehne ab, lehnst ab, lehnt ab | lehnte ab | hat abgelehnt | lehn ab"},
+                {"umtauschen", "tausche um, tauschst um, tauscht um | tauschte um | hat umgetauscht | tausch um"},
+                {"aufbewahren", "bewahre auf, bewahrst auf, bewahrt auf | bewahrte auf | hat aufbewahrt | bewahr auf"},
+                {"einwandern", "wandere ein, wanderst ein, wandert ein | wanderte ein | ist eingewandert | wandere ein"},
+                {"volltanken", "tanke voll, tankst voll, tankt voll | tankte voll | hat vollgetankt | tank voll"},
+                {"ausweichen", "weiche aus, weichst aus, weicht aus | wich aus | ist ausgewichen | weich aus"},
+                {"einweichen", "weiche ein, weichst ein, weicht ein | weichte ein | hat eingeweicht | weich ein"},
+                {"anerkennen", "erkenne an, erkennst an, erkennt an | erkannte an | hat anerkannt | erkenn an"},
+                {"einbeziehen", "beziehe ein, beziehst ein, bezieht ein | bezog ein | hat einbezogen | bezieh ein"},
+                {"anklicken", "klicke an, klickst an, klickt an | klickte an | hat angeklickt | klick an"},
+                {"ausdrucken", "drucke aus, druckst aus, druckt aus | druckte aus | hat ausgedruckt | druck aus"},
+                {"abschicken", "schicke ab, schickst ab, schickt ab | schickte ab | hat abgeschickt | schick ab"},
+                {"aufwärmen", "wärme auf, wärmst auf, wärmt auf | wärmte auf | hat aufgewärmt | wärm auf"},
+                {"weiterleiten", "leite weiter, leitest weiter, leitet weiter | leitete weiter | hat weitergeleitet | leite weiter"},
+                {"ausrutschen", "rutsche aus, rutschst aus, rutscht aus | rutschte aus | ist ausgerutscht | rutsch aus"},
+                {"darstellen", "stelle dar, stellst dar, stellt dar | stellte dar | hat dargestellt | stell dar"},
+                {"herunterladen", "lade herunter, lädst herunter, lädt herunter | lud herunter | hat heruntergeladen | lade herunter"},
+                {"hochladen", "lade hoch, lädst hoch, lädt hoch | lud hoch | hat hochgeladen | lade hoch"},
+                {"vorankommen", "komme voran, kommst voran, kommt voran | kam voran | ist vorangekommen | komm voran"},
+                {"hinzufügen", "füge hinzu, fügst hinzu, fügt hinzu | fügte hinzu | hat hinzugefügt | füg hinzu"},
+                {"angehören", "gehöre an, gehörst an, gehört an | gehörte an | hat angehört | gehör an"},
+                {"zurückgewinnen", "gewinne zurück, gewinnst zurück, gewinnt zurück | gewann zurück | hat zurückgewonnen | gewinn zurück"},
+                {"anschnallen", "schnalle an, schnallst an, schnallt an | schnallte an | hat angeschnallt | schnall an"},
+                {"abhauen", "haue ab, haust ab, haut ab | haute ab | ist abgehauen | hau ab"},
+                {"bevorstehen", "stehe bevor, stehst bevor, steht bevor | stand bevor | hat bevorgestanden | steh bevor"},
+                // whole verbs that only look prefixed
+                {"antworten", "antworte, antwortest, antwortet | antwortete | hat geantwortet | antworte"},
+                {"angeln", "angle, angelst, angelt | angelte | hat geangelt | angle"},
+                {"ankern", "ankere, ankerst, ankert | ankerte | hat geankert | ankere"},
+                {"einigen", "einige, einigst, einigt | einigte | hat geeinigt | einig"},
+                {"herrschen", "herrsche, herrschst, herrscht | herrschte | hat geherrscht | herrsch"},
+                {"abonnieren", "abonniere, abonnierst, abonniert | abonnierte | hat abonniert | abonnier"},
+                {"beinhalten", "beinhalte, beinhaltest, beinhaltet | beinhaltete | hat beinhaltet | beinhalte"},
+                {"bevorzugen", "bevorzuge, bevorzugst, bevorzugt | bevorzugte | hat bevorzugt | bevorzug"},
+                {"veranlassen", "veranlasse, veranlasst, veranlasst | veranlasste | hat veranlasst | veranlass"},
+                {"beantragen", "beantrage, beantragst, beantragt | beantragte | hat beantragt | beantrag"},
+                {"hinterlassen", "hinterlasse, hinterlässt, hinterlässt | hinterließ | hat hinterlassen | hinterlass"},
+                // an inseparable prefix replaces the ge- of gegangen, gegeben; gewonnen and gefallen keep theirs
+                {"vergehen", "vergehe, vergehst, vergeht | verging | ist vergangen | vergeh"},
+                {"begehen", "begehe, begehst, begeht | beging | hat begangen | begeh"},
+                {"entgehen", "entgehe, entgehst, entgeht | entging | ist entgangen | entgeh"},
+                {"zergehen", "zergehe, zergehst, zergeht | zerging | ist zergangen | zergeh"},
+                {"übergehen", "übergehe, übergehst, übergeht | überging | hat übergangen | übergeh"},
+                {"hintergehen", "hintergehe, hintergehst, hintergeht | hinterging | hat hintergangen | hintergeh"},
+                {"vergeben", "vergebe, vergibst, vergibt | vergab | hat vergeben | vergib"},
+                {"ergeben", "ergebe, ergibst, ergibt | ergab | hat ergeben | ergib"},
+                {"begeben", "begebe, begibst, begibt | begab | hat begeben | begib"},
+                {"gewinnen", "gewinne, gewinnst, gewinnt | gewann | hat gewonnen | gewinn"},
+                {"gefallen", "gefalle, gefällst, gefällt | gefiel | hat gefallen | gefall"},
+                {"geraten", "gerate, gerätst, gerät | geriet | ist geraten | gerate"},
+                // not a prefix and a strong verb
+                {"begleiten", "begleite, begleitest, begleitet | begleitete | hat begleitet | begleite"},
+                {"bereiten", "bereite, bereitest, bereitet | bereitete | hat bereitet | bereite"},
+                {"verhängen", "verhänge, verhängst, verhängt | verhängte | hat verhängt | verhäng"},
+                {"betteln", "bettle, bettelst, bettelt | bettelte | hat gebettelt | bettle"},
+                {"bessern", "bessere, besserst, bessert | besserte | hat gebessert | bessere"},
+                {"beichten", "beichte, beichtest, beichtet | beichtete | hat gebeichtet | beichte"},
+                {"beten", "bete, betest, betet | betete | hat gebetet | bete"},
+                {"begegnen", "begegne, begegnest, begegnet | begegnete | ist begegnet | begegne"},
+                {"erinnern", "erinnere, erinnerst, erinnert | erinnerte | hat erinnert | erinnere"},
+                {"empören", "empöre, empörst, empört | empörte | hat empört | empör"},
+                {"schmieren", "schmiere, schmierst, schmiert | schmierte | hat geschmiert | schmier"},
+                {"studieren", "studiere, studierst, studiert | studierte | hat studiert | studier"},
+                // two prefixes, more strong verbs
+                {"missverstehen", "missverstehe, missverstehst, missversteht | missverstand | hat missverstanden | missversteh"},
+                {"misslingen", "misslinge, misslingst, misslingt | misslang | ist misslungen | missling"},
+                {"gebären", "gebäre, gebärst, gebärt | gebar | hat geboren | gebär"},
+                {"genesen", "genese, genest, genest | genas | ist genesen | genes"},
+                // -ern, -eln imperative
+                {"ändern", "ändere, änderst, ändert | änderte | hat geändert | ändere"},
+                {"wandern", "wandere, wanderst, wandert | wanderte | ist gewandert | wandere"},
+                {"sammeln", "sammle, sammelst, sammelt | sammelte | hat gesammelt | sammle"},
+                // old one-word spellings
+                {"spazierengehen", "gehe spazieren, gehst spazieren, geht spazieren | ging spazieren | ist spazieren gegangen | geh spazieren"},
+                {"radfahren", "fahre Rad, fährst Rad, fährt Rad | fuhr Rad | ist Rad gefahren | fahr Rad"},
+                {"sich vorbereiten", "bereite mich vor, bereitest dich vor, bereitet sich vor | bereitete mich vor | hat sich vorbereitet | bereite dich vor"},
+                // still as before
+                {"einkaufen", "kaufe ein, kaufst ein, kauft ein | kaufte ein | hat eingekauft | kauf ein"},
+                {"kennenlernen", "lerne kennen, lernst kennen, lernt kennen | lernte kennen | hat kennengelernt | lern kennen"},
+                {"verstehen", "verstehe, verstehst, versteht | verstand | hat verstanden | versteh"},
+                {"umarmen", "umarme, umarmst, umarmt | umarmte | hat umarmt | umarm"},
+                {"durchsuchen", "durchsuche, durchsuchst, durchsucht | durchsuchte | hat durchsucht | durchsuch"},
+                {"öffnen", "öffne, öffnest, öffnet | öffnete | hat geöffnet | öffne"}};
+        for (String[] r : rows) eq(r[1], row(r[0]), r[0]);
+        // perfect with sein
+        for (String v : new String[]{"abbiegen", "eintreten", "eintreffen", "auftauchen", "scheitern", "flüchten", "platzen",
+                "rutschen", "ausrutschen", "rasen", "eilen", "erkranken", "verhungern", "verkommen", "aufstehen", "umziehen",
+                "einschlafen", "verreisen", "heimkehren", "verbleiben"})
+            eq("sein", info(Conjugation.of(Lang.DE, v), "Perfect with"), v + " with sein");
+        for (String v : new String[]{"bekommen", "begehen", "anfangen", "sich flüchten", "abholen", "vorbereiten"})
+            eq("haben", info(Conjugation.of(Lang.DE, v), "Perfect with"), v + " with haben");
+        eq("Irregular", info(Conjugation.of(Lang.DE, "anerkennen"), "Type"), "anerkennen: irregular like kennen");
+        eq("Regular", info(Conjugation.of(Lang.DE, "begleiten"), "Type"), "begleiten: regular");
+        eq("vor", info(Conjugation.of(Lang.DE, "vorbereiten"), "Separable prefix"), "vorbereiten: prefix");
+        eq("werde Rad fahren", Conjugation.of(Lang.DE, "radfahren").tense("Future").form(0), "radfahren future");
+        eq("gehen Sie spazieren", Conjugation.of(Lang.DE, "spazierengehen").tense("Imperative").form(2), "spazierengehen Sie");
+        eq("mache wieder gut", Conjugation.of(Lang.DE, "wiedergutmachen").tense("Present").form(0), "wiedergutmachen");
+        // the parts other classes use: a separable prefix only before a known verb
+        GermanVerbs.Parts p = GermanVerbs.analyze("vorbereiten");
+        eq("vor|bereiten", p.sep + "|" + p.insep + p.base, "vorbereiten parts");
+        p = GermanVerbs.analyze("ablehnen");
+        eq("ab|lehnen", p.sep + "|" + p.base, "ablehnen parts");
+        p = GermanVerbs.analyze("missverstehen");
+        eq("missver|stehen", p.insep + "|" + p.base, "missverstehen parts");
+        for (String w : new String[]{"anderen", "zufrieden", "zusammen", "aufgaben", "vorhanden", "abgefahren", "abzugeben",
+                "aufzustehen", "hinzugehen", "einverstanden", "antworten", "begleiten"})
+            eq("", GermanVerbs.analyze(w).sep + GermanVerbs.analyze(w).insep, w + ": no prefix");
+        // form → infinitive
+        String[][] back = {{"rechnet", "rechnen"}, {"gerechnet", "rechnen"}, {"zeichnet", "zeichnen"}, {"gezeichnet", "zeichnen"},
+                {"berechnet", "berechnen"}, {"ausgerechnet", "ausrechnen"}, {"sammle", "sammeln"}, {"lächle", "lächeln"},
+                {"handle", "handeln"}, {"wechsle", "wechseln"}, {"gefallen", "gefallen"}, {"geraten", "geraten"},
+                {"gefällt", "gefallen"}, {"gelesen", "lesen"}, {"gegangen", "gehen"}, {"spiele", "spielen"},
+                {"fühle", "fühlen"}, {"wohnt", "wohnen"}, {"lernt", "lernen"}, {"vorbereitet", "vorbereiten"}};
+        for (String[] x : back) eq(x[1], GermanVerbs.lemma(x[0]), "lemma " + x[0] + " " + GermanVerbs.lemmas(x[0]));
     }
 
     /** Base forms the endings used to get wrong (audit of the frequency lists). */
