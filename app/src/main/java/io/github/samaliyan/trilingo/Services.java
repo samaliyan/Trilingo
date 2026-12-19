@@ -168,7 +168,11 @@ final class Services {
             spell = Json.str(Json.at(Json.arr(Json.at(a, 7)), 1));
         }
         String t = text.toString().trim();
-        if (t.isEmpty() && senses.isEmpty()) throw new IOException("empty answer");
+        // Nothing in it: the service read the text and has nothing for it ("empty answer": a name, a typo; not asked
+        // again) only when the answer is a real one, which always names the language it read. Without that it is
+        // an answer of 200 that is no translation ({}, an error object, an empty list): a failure for now, so
+        // the word is asked again later and the phone's own translation is tried meanwhile.
+        if (t.isEmpty() && senses.isEmpty()) throw new IOException(src != null && !src.isEmpty() ? "empty answer" : "bad answer");
         if (t.isEmpty()) t = senses.get(0).terms.get(0);
         // The base form of the group the translation itself is in: "gleiche" translated as "same" is a form of
         // the adjective gleich, not of the verb gleichen ("ich gleiche"), though the verb's group names one

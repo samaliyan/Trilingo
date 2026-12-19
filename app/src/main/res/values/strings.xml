@@ -40,7 +40,6 @@
     <string name="phrasal_title">Phrasal verbs</string>
     <string name="family_hint_en">Verb + small word, with a new meaning. Tap one to translate it.</string>
     <string name="family_hint_de">German has no phrasal verbs; prefix verbs do the same job (kommen → ankommen). Tap one to translate it.</string>
-    <string name="examples_tab">%1$s examples: %2$s</string>
     <string name="conjugation_tab">%1$s: %2$s</string>
     <string name="close">Close</string>
     <string name="clipboard_empty">Nothing to paste</string>
@@ -52,7 +51,6 @@
     <string name="retry">Try again</string>
     <string name="recent">Recent</string>
     <string name="recent_tip">Tip: select a word in any app and choose Trilingo from the menu.</string>
-    <string name="remove_word">Remove \"%1$s\" from history?</string>
     <string name="remove">Remove</string>
     <string name="history_off_title">Looked-up words are not being saved</string>
     <string name="history_off_body">"Save looked-up words" is off in Settings, so your recent words are hidden and new ones are not kept.</string>
@@ -192,10 +190,6 @@
     <string name="clear_history_short">Clear</string>
     <string name="clear_history_confirm">Remove all saved words?</string>
     <string name="history_empty">History is already empty</string>
-    <plurals name="words_saved">
-        <item quantity="one">%d word saved</item>
-        <item quantity="other">%d words saved</item>
-    </plurals>
     <string name="widget_add_home">Add widget to home screen</string>
     <string name="widget_add_hint">A search bar on your home screen with voice, review and scan. Translations open in a small window right there. Make it taller to see your recent words.</string>
     <string name="widget_card_add">Add Word card to home screen</string>
@@ -397,7 +391,6 @@
         <item quantity="other">Review these %d words</item>
     </plurals>
     <string name="export_anki">Export for Anki</string>
-    <string name="exported">%1$d words exported. In Anki: File, Import.</string>
     <string name="export_failed">Could not export</string>
 
     <!-- Review -->
@@ -472,7 +465,6 @@
     <string name="scan_again">New photo</string>
     <string name="copy_all_text">Copy all text</string>
     <string name="scan_photo_desc">Photo with %1$d words. Tap a word to translate it</string>
-    <string name="open_word">More</string>
     <string name="no_camera">No camera app found</string>
     <string name="no_picker">No app to choose pictures found</string>
 
@@ -704,7 +696,6 @@
     <string name="tense_examples_none">No sentences found with this tense yet.</string>
 
     <!-- 1.12: practice words, say it, progress -->
-    <string name="practice_write">Write the word</string>
     <string name="practice_article">der · die · das</string>
     <string name="practice_verbs">Verb forms</string>
     <string name="practice_say">Say it</string>
@@ -912,7 +903,6 @@
     </plurals>
     <string name="gx_daily_note">Review</string>
     <string name="gx_daily_review_note">A few questions from grammar lessons that are due for review.</string>
-    <string name="gx_daily_review_note_short">From lessons due for review</string>
     <string name="gx_daily_start">Start the grammar questions</string>
     <string name="gx_daily_sub">From lessons due for review. A wrong answer goes to My mistakes.</string>
     <string name="gx_daily_progress">Grammar %1$d of %2$d</string>
@@ -940,7 +930,6 @@
         <item quantity="one">%1$d question you answered wrong. Answer it right twice in Practice and it leaves the list.</item>
         <item quantity="other">%1$d questions you answered wrong. Answer one right twice in Practice and it leaves the list.</item>
     </plurals>
-    <string name="gx_mistakes_empty">No mistakes yet</string>
     <string name="gx_mistakes_empty_hint">Grammar questions you answer wrong (in lessons and reviews) are kept here to practise again.</string>
     <string name="gx_practice_these">Practice these</string>
     <string name="gx_practice_progress">Practice %1$d of %2$d</string>

@@ -380,6 +380,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     private void handleIntent(Intent it) {
         String text = incomingText(it);
+        // something new is shown: a sheet of the old result (examples, conjugation …) does not stay over it
+        if (text != null || (it != null && ((ACTION_VOICE.equals(it.getAction()) && fromApp(it)) || ACTION_OPEN.equals(it.getAction()))))
+            Sheet.closeAll(this);
         if (text != null) {
             // a word of a known language (a saved word, a word of a text): looked up as that language
             Lang l = fromApp(it) && it.hasExtra(EXTRA_LANG) ? Lang.of(it.getStringExtra(EXTRA_LANG)) : null;

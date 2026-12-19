@@ -123,6 +123,22 @@ final class Net {
 
     /** As {@link #bytes(String, int)}, each place (also after a redirect) first allowed by {@code hostOk}. */
     static byte[] bytes(String url, int max, java.util.function.Predicate<String> hostOk) throws IOException {
+        return page(url, max, hostOk).bytes;
+    }
+
+    /** What a server sent: the bytes, and its Content-Type header (null: none), which may name the charset. */
+    static final class Body {
+        final byte[] bytes;
+        final String type;
+
+        Body(byte[] bytes, String type) {
+            this.bytes = bytes;
+            this.type = type;
+        }
+    }
+
+    /** As {@link #bytes(String, int, java.util.function.Predicate)}, with the answer's Content-Type. */
+    static Body page(String url, int max, java.util.function.Predicate<String> hostOk) throws IOException {
         String u = url.startsWith("//") ? "https:" + url : url;
         for (int hop = 0; hop < 5; hop++) {
             if (hostOk != null && !hostOk.test(new URL(u).getHost())) throw new IOException("not a public host");
@@ -139,7 +155,7 @@ final class Net {
                 if (code / 100 != 2) throw new IOException("HTTP " + code);
                 byte[] b = read(c.getInputStream());
                 if (b.length == 0 || b.length > max) throw new IOException("size " + b.length);
-                return b;
+                return new Body(b, c.getContentType());
             } finally {
                 c.disconnect();
             }

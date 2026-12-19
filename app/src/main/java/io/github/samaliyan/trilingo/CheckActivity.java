@@ -31,6 +31,8 @@ public final class CheckActivity extends Activity {
     private final TextView[] langChips = new TextView[3];
     private static final Lang[] LANGS = {Lang.DE, Lang.EN, Lang.FA};
     private int generation;
+    /** The sentence the results on screen (or the check under way) are for; null: none. */
+    private String checked;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -76,6 +78,20 @@ public final class CheckActivity extends Activity {
         text.setBackground(ui.outline(ui.surface, ui.line, 16));
         text.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         Ui.bidi(text);
+        // the results (and their corrections) belong to the sentence as it was checked: once it is changed they
+        // go, and a check still under way is not shown - its corrections would point at other words now
+        text.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence t, int start, int count, int after) { }
+
+            @Override public void onTextChanged(CharSequence t, int start, int before, int count) { }
+
+            @Override public void afterTextChanged(android.text.Editable e) {
+                if (!Exercises.stale(e.toString(), checked)) return;
+                checked = null;
+                generation++;
+                results.removeAllViews();
+            }
+        });
         c.addView(text, Page.full());
 
         TextView check = ui.pill(getString(R.string.check), true);
@@ -124,6 +140,7 @@ public final class CheckActivity extends Activity {
         InputMethodManager im = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
         if (im != null) im.hideSoftInputFromWindow(text.getWindowToken(), 0);
         int gen = ++generation;
+        checked = s;
         Lang l = lang;
         results.removeAllViews();
         ProgressBar p = new ProgressBar(this);
@@ -274,15 +291,11 @@ public final class CheckActivity extends Activity {
                     chip.setAllCaps(false);
                     chip.setContentDescription(getString(R.string.use_fix, r));
                     chip.setOnClickListener(v -> {
-                        String cur = text.getText().toString();
-                        if (cur.trim().equals(s)) {
-                            int start = cur.indexOf(s);
-                            int from = Math.max(0, Math.min(s.length(), i.offset));
-                            String fixed = s.substring(0, from) + r + s.substring(Math.max(from, Math.min(s.length(), i.offset + i.length)));
-                            text.setText(cur.substring(0, start) + fixed + cur.substring(start + s.length()));
-                            text.setSelection(text.getText().length());
-                            check();
-                        }
+                        String fixed = Exercises.applyFix(text.getText().toString(), s, i.offset, i.length, r);
+                        if (fixed == null) return;           // changed since (the results go then, see onCreate)
+                        text.setText(fixed);
+                        text.setSelection(text.getText().length());
+                        check();
                     });
                     fixes.addView(chip);
                 }

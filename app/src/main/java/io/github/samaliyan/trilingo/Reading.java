@@ -356,11 +356,29 @@ final class Reading {
 
     /** Bytes of a page or a file as text: UTF-8, or the charset the page names (an older page in Latin-1). */
     static String decode(byte[] b) {
+        return decode(b, null);
+    }
+
+    /**
+     * As {@link #decode(byte[])} for a page from the web, whose server may name its charset only in the
+     * Content-Type header ({@code contentType}; null: none): a byte order mark first, then the header, then the
+     * page's own {@code <meta>}, else UTF-8 (the order browsers use). Without the header a page in
+     * windows-1252 with no {@code <meta>} showed ü and ß as broken signs.
+     */
+    static String decode(byte[] b, String contentType) {
+        if (b.length >= 3 && (b[0] & 0xFF) == 0xEF && (b[1] & 0xFF) == 0xBB && (b[2] & 0xFF) == 0xBF)
+            return new String(b, 3, b.length - 3, StandardCharsets.UTF_8);
+        String named = charset(contentType);
+        if (named != null) {
+            try {
+                return new String(b, java.nio.charset.Charset.forName(named));
+            } catch (RuntimeException e) {
+                // a name Java does not know: the page's own, else UTF-8
+            }
+        }
         int head = Math.min(b.length, 4096);
         String start = new String(b, 0, head, StandardCharsets.ISO_8859_1).toLowerCase(Locale.ROOT);
         Matcher m = Pattern.compile("charset=[\"']?([a-z0-9_\\-]+)").matcher(start);
-        if (b.length >= 3 && (b[0] & 0xFF) == 0xEF && (b[1] & 0xFF) == 0xBB && (b[2] & 0xFF) == 0xBF)
-            return new String(b, 3, b.length - 3, StandardCharsets.UTF_8);
         if (m.find() && !m.group(1).startsWith("utf")) {
             try {
                 return new String(b, java.nio.charset.Charset.forName(m.group(1)));
@@ -369,6 +387,15 @@ final class Reading {
             }
         }
         return new String(b, StandardCharsets.UTF_8);
+    }
+
+    private static final Pattern HEADER_CHARSET = Pattern.compile("(?i);\\s*charset\\s*=\\s*[\"']?([^\"';\\s]+)");
+
+    /** The charset a Content-Type header names ("text/html; charset=windows-1252"), lower case; null: none. */
+    static String charset(String contentType) {
+        if (contentType == null) return null;
+        Matcher m = HEADER_CHARSET.matcher(contentType);
+        return m.find() ? m.group(1).toLowerCase(Locale.ROOT) : null;
     }
 
     /** Lines of a block read from a picture, as one paragraph: a word cut at a line's end (Ver-/kehr) joined. */
