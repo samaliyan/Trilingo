@@ -1,0 +1,205 @@
+package io.github.samaliyan.trilingo;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Small engine fixes of 1.76 (left over from the 1.74 review): the sentence check (sein in the perfect after a
+ * wrong participle, weak masculine nouns), German verbs (imperative of -igen verbs, of genesen and gebären,
+ * missing strong verbs, anerkannt back to anerkennen), English number words, Persian formal compound verbs.
+ */
+public class EngineFixTest {
+    static int checks, failures;
+
+    static void eq(Object exp, Object got, String what) {
+        checks++;
+        if (exp == null ? got != null : !exp.equals(got)) {
+            failures++;
+            System.out.println("FAIL " + what + ": expected <" + exp + "> got <" + got + ">");
+        }
+    }
+
+    static void ok(boolean c, String what) {
+        eq(true, c, what);
+    }
+
+    static final String A = "app/src/main/assets/";
+
+    public static void main(String[] args) throws IOException {
+        learnerCheck();
+        germanVerbs();
+        englishNumbers();
+        persianCompounds();
+        System.out.println(checks + " checks, " + failures + " failures");
+        if (failures > 0) System.exit(1);
+    }
+
+    // ------------------------------------------------------------------ sentence check
+
+    /** The sentence with every finding's first suggestion applied. */
+    static String fixed(String s, LearnerCheck.Words w) {
+        List<Exercises.Issue> is = new ArrayList<>(LearnerCheck.check(s, Lang.DE, w));
+        is.sort((x, y) -> Integer.compare(y.offset, x.offset));
+        String out = s;
+        for (Exercises.Issue i : is) out = out.substring(0, i.offset) + i.replacements.get(0) + out.substring(i.offset + i.length);
+        return out;
+    }
+
+    static void learnerCheck() throws IOException {
+        LearnerCheck.Words w = LearnerCheck.words(Dict.read(Lang.DE, new FileInputStream(A + "dict_de.txt")),
+                Nouns.read(new FileInputStream(A + "de_nouns.txt")));
+        // a wrong participle of a verb with sein: the helping verb is fixed too (not "hat gekommen")
+        String[][] fix = {
+                {"Er hat gekommt.", "Er ist gekommen."},
+                {"Ich habe nach Hause gegeht.", "Ich bin nach Hause gegangen."},
+                {"Wir haben gestern gebleibt.", "Wir sind gestern geblieben."},
+                {"Er ist gekommt.", "Er ist gekommen."},
+                {"Ich habe ein Buch gelest.", "Ich habe ein Buch gelesen."},
+                // weak masculine nouns (n-declension) take -(e)n outside the nominative singular
+                {"Ich helfe dem Tourist.", "Ich helfe dem Touristen."},
+                {"Ich spreche mit dem Tourist.", "Ich spreche mit dem Touristen."},
+                {"Ich sehe den Tourist.", "Ich sehe den Touristen."},
+                {"Ich gebe dem Student das Buch.", "Ich gebe dem Studenten das Buch."},
+                {"Ich kenne der Kollege.", "Ich kenne den Kollegen."},
+                {"Das Geschenk ist für den Junge.", "Das Geschenk ist für den Jungen."},
+                {"Ich spreche mit die Touristen.", "Ich spreche mit den Touristen."},
+        };
+        for (String[] f : fix) eq(f[1], fixed(f[0], w), "fixed: " + f[0]);
+        String[] right = {"Ich helfe dem Touristen.", "Ich helfe den Touristen.", "Der Tourist ist hier.",
+                "Die Touristen sind hier.", "Ich spreche mit den Touristen.", "Ich sehe den Touristen.",
+                "Ich sehe die Touristen.", "Der Kollege kommt.", "Ich helfe dem Mann.", "Ich wohne in dem Staat.",
+                "Er ist gekommen.", "Er hat das Auto gefahren."};
+        for (String r : right) eq(0, LearnerCheck.check(r, Lang.DE, w).size(), "right: " + r);
+        List<Exercises.Issue> is = LearnerCheck.check("Ich helfe dem Tourist.", Lang.DE, w);
+        eq(1, is.size(), "one finding for dem Tourist");
+        ok(!is.isEmpty() && is.get(0).message.contains("Touristen") && is.get(0).persian.contains("Touristen"),
+                "explained in English and Persian");
+        eq("de-dative", is.isEmpty() ? null : LearnerCheck.lesson(is.get(0).rule), "weak nouns are in the dative lesson");
+        is = LearnerCheck.check("Er hat gekommt.", Lang.DE, w);
+        eq(2, is.size(), "helping verb and participle both marked");
+    }
+
+    // ------------------------------------------------------------------ German verbs
+
+    static String tense(String inf, String tense, int person) {
+        Conjugation c = Conjugation.of(Lang.DE, inf);
+        if (c == null || c.tense(tense) == null) return null;
+        return c.tense(tense).form(person);
+    }
+
+    static String info(String inf, String label) {
+        Conjugation c = Conjugation.of(Lang.DE, inf);
+        if (c == null) return null;
+        for (Conjugation.Info i : c.info) if (i.label.equals(label)) return i.value;
+        return null;
+    }
+
+    static void germanVerbs() {
+        // the du-imperative of verbs in -igen and -ern keeps its e (Duden): entschuldige!, ändere!
+        eq("entschuldige", tense("entschuldigen", "Imperative", 0), "entschuldigen imperative");
+        eq("erledige", tense("erledigen", "Imperative", 0), "erledigen imperative");
+        eq("beruhige dich", tense("sich beruhigen", "Imperative", 0), "sich beruhigen imperative");
+        eq("wandere", tense("wandern", "Imperative", 0), "wandern imperative");
+        eq("erinnere dich", tense("sich erinnern", "Imperative", 0), "sich erinnern imperative");
+        // unchanged: -eigen verbs and plain stems
+        eq("zeig", tense("zeigen", "Imperative", 0), "zeigen imperative unchanged");
+        eq("steig", tense("steigen", "Imperative", 0), "steigen imperative unchanged");
+        eq("sammle", tense("sammeln", "Imperative", 0), "sammeln imperative unchanged");
+
+        // erschrecken (intransitive, the common use): erschrak, ist erschrocken, erschrick!
+        eq("erschrickt", tense("erschrecken", "Present", 2), "er erschrickt");
+        eq("erschrak", tense("erschrecken", "Simple past", 2), "er erschrak");
+        eq("bin erschrocken", tense("erschrecken", "Perfect", 0), "ich bin erschrocken");
+        eq("erschrick", tense("erschrecken", "Imperative", 0), "erschrick!");
+        // other strong verbs that were conjugated as weak
+        eq("schwang", tense("schwingen", "Simple past", 0), "schwingen past");
+        eq("geschwungen", info("schwingen", "Participle"), "schwingen participle");
+        eq("schwand", tense("schwinden", "Simple past", 0), "schwinden past");
+        eq("verschlang", tense("verschlingen", "Simple past", 0), "verschlingen past");
+        eq("schwillt an", tense("anschwellen", "Present", 2), "anschwellen present");
+        eq("ist angeschwollen", tense("anschwellen", "Perfect", 2), "anschwellen perfect");
+        eq("erlischt", tense("erlöschen", "Present", 2), "erlöschen present");
+        eq("kniff", tense("kneifen", "Simple past", 0), "kneifen past");
+        eq("drosch", tense("dreschen", "Simple past", 0), "dreschen past");
+        eq("flicht", tense("flechten", "Present", 2), "flechten present");
+        eq("focht an", tense("anfechten", "Simple past", 0), "anfechten past");
+        // left weak where a strong past would take over another word: schalten is not of schelten
+        eq("schalten", GermanVerbs.lemma("schaltet"), "schaltet → schalten");
+        eq("entspannen", GermanVerbs.lemma("entspannt"), "entspannt → entspannen");
+        // genesen and gebären: strong, with their own imperative (genese!, gebäre!)
+        eq("genas", tense("genesen", "Simple past", 0), "genesen past");
+        eq("bin genesen", tense("genesen", "Perfect", 0), "genesen with sein");
+        eq("genese", tense("genesen", "Imperative", 0), "genese!");
+        eq("gebar", tense("gebären", "Simple past", 2), "gebären past");
+        eq("hat geboren", tense("gebären", "Perfect", 2), "gebären perfect");
+        eq("gebärt", tense("gebären", "Present", 2), "sie gebärt");
+        eq("gebäre", tense("gebären", "Imperative", 0), "gebäre!");
+
+        // a separable and an inseparable prefix: anerkennen → erkennt an, anerkannt
+        eq("anerkannt", info("anerkennen", "Participle"), "anerkennen participle");
+        eq("erkennt an", tense("anerkennen", "Present", 2), "anerkennen present");
+        eq("erkannte an", tense("anerkennen", "Simple past", 0), "anerkennen past");
+        eq("haben", info("anerkennen", "Perfect with"), "anerkennen with haben");
+        eq("anerkennen", GermanVerbs.lemma("anerkannt"), "anerkannt → anerkennen");
+        eq("anerkennen", GermanVerbs.knownLemma("anerkannt"), "anerkannt is known");
+        eq("zurückbekommen", GermanVerbs.lemma("zurückbekommen"), "zurückbekommen infinitive");
+        eq("zurückbekommen", info("zurückbekommen", "Participle"), "zurückbekommen participle");
+        eq("bekam zurück", tense("zurückbekommen", "Simple past", 0), "zurückbekommen past");
+        eq("wiedererkannt", info("wiedererkennen", "Participle"), "wiedererkennen participle");
+        eq("bin auferstanden", tense("auferstehen", "Perfect", 0), "auferstehen with sein");
+        eq(null, GermanVerbs.knownLemma("einverstanden"), "einverstanden is no participle of a verb");
+        // unchanged: single prefixes
+        eq("angekommen", info("ankommen", "Participle"), "ankommen participle unchanged");
+        eq("verstanden", info("verstehen", "Participle"), "verstehen participle unchanged");
+        eq("annehmen", GermanVerbs.lemma("angenommen"), "angenommen unchanged");
+    }
+
+    // ------------------------------------------------------------------ English numbers
+
+    static void englishNumbers() {
+        // nonsense is no number
+        String[] no = {"one two", "hundred hundred", "one one one", "five a", "million thousand", "twenty twenty",
+                "ten one", "twenty ten", "zero one", "one zero", "and five", "five and", "a and a", "a five",
+                "one hundred two hundred", "two thousand one thousand", "a", "and", "nineteen ninety", "thousand thousand"};
+        for (String s : no) eq(-1L, Numbers.ofEnglish(s), "not a number: " + s);
+        eq(-1L, Numbers.valueOf("one two"), "valueOf: not a number");
+        // still read: every number as the app writes it, and the usual other ways
+        for (long n = 0; n <= 2000; n++) eq(n, Numbers.ofEnglish(Numbers.words(n, Lang.EN)), "round trip " + n);
+        for (long n : new long[]{10_000, 99_999, 100_001, 123_456, 1_000_000, 1_000_001, 12_345_678, 999_999_999})
+            eq(n, Numbers.ofEnglish(Numbers.words(n, Lang.EN)), "round trip " + n);
+        eq(100L, Numbers.ofEnglish("hundred"), "hundred");
+        eq(1000L, Numbers.ofEnglish("thousand"), "thousand");
+        eq(100L, Numbers.ofEnglish("a hundred"), "a hundred");
+        eq(1000L, Numbers.ofEnglish("a thousand"), "a thousand");
+        eq(105L, Numbers.ofEnglish("one hundred and five"), "with and");
+        eq(1005L, Numbers.ofEnglish("one thousand and five"), "thousand and five");
+        eq(21L, Numbers.ofEnglish("twenty one"), "twenty one");
+        eq(1900L, Numbers.ofEnglish("nineteen hundred"), "nineteen hundred");
+        eq(2_300_000L, Numbers.ofEnglish("two million three hundred thousand"), "millions");
+        eq(100_000L, Numbers.ofEnglish("a hundred thousand"), "a hundred thousand");
+    }
+
+    // ------------------------------------------------------------------ Persian
+
+    static void persianCompounds() {
+        // گشتن and ساختن as the verb of a formal compound take no ب (تبدیل گردد, آزاد سازد); alone they do
+        Conjugation c = Conjugation.of(Lang.FA, "تبدیل گشتن");
+        eq("تبدیل گردد", c.tense("Subjunctive").form(2), "تبدیل گردد");
+        eq("تبدیل گرد", c.tense("Imperative").form(0), "تبدیل گرد");
+        c = Conjugation.of(Lang.FA, "آزاد ساختن");
+        eq("آزاد سازد", c.tense("Subjunctive").form(2), "آزاد سازد");
+        eq("آزاد سازید", c.tense("Imperative").form(1), "آزاد سازید");
+        eq("بگردد", Conjugation.of(Lang.FA, "گشتن").tense("Subjunctive").form(2), "گشتن alone: بگردد");
+        eq("بسازد", Conjugation.of(Lang.FA, "ساختن").tense("Subjunctive").form(2), "ساختن alone: بسازد");
+        // as full verbs (search, wander, build) they keep ب
+        eq("دنبال چیزی بگردد", Conjugation.of(Lang.FA, "دنبال چیزی گشتن").tense("Subjunctive").form(2), "دنبال چیزی بگردد");
+        eq("ول بگردد", Conjugation.of(Lang.FA, "ول گشتن").tense("Subjunctive").form(2), "ول بگردد");
+        eq("خانه بسازد", Conjugation.of(Lang.FA, "خانه ساختن").tense("Subjunctive").form(2), "خانه بسازد");
+        eq("کار کند", Conjugation.of(Lang.FA, "کار کردن").tense("Subjunctive").form(2), "کار کند unchanged");
+        eq("حرف بزند", Conjugation.of(Lang.FA, "حرف زدن").tense("Subjunctive").form(2), "حرف بزند unchanged");
+        ok(Examples.hasVerb(Examples.lemmas("آب باید به بخار تبدیل گردد", Lang.FA), "تبدیل گشتن"), "تبدیل گردد found");
+        ok(Examples.hasVerb(Examples.lemmas("باید او را آزاد سازد", Lang.FA), "آزاد ساختن"), "آزاد سازد found");
+    }
+}

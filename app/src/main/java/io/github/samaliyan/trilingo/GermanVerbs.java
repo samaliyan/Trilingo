@@ -88,6 +88,13 @@ final class GermanVerbs {
             "gebären|||gebar|geboren|h", "gedeihen|||gedieh|gediehen|s", "genesen|||genas|genesen|s",
             "hauen|||haute|gehauen|h",
             "misslingen|||misslang|misslungen|s", "weichen|||wich|gewichen|s",
+            // strong verbs the rules made weak (schwingte, geschwingt). erschrecken is the intransitive verb, the
+            // common use (ich erschrak, bin erschrocken); "jemanden erschrecken" is weak (erschreckte, hat erschreckt)
+            "erschrecken|erschrickst|erschrickt|erschrak|erschrocken|s", "schwingen|||schwang|geschwungen|h",
+            "schwinden|||schwand|geschwunden|s", "schlingen|||schlang|geschlungen|h",
+            "schwellen|schwillst|schwillt|schwoll|geschwollen|s", "erlöschen|erlischst|erlischt|erlosch|erloschen|s",
+            "kneifen|||kniff|gekniffen|h", "dreschen|drischst|drischt|drosch|gedroschen|h",
+            "flechten|flichtst|flicht|flocht|geflochten|h", "fechten|fichtst|ficht|focht|gefochten|h",
     };
     private static final Map<String, String[]> EXTRA = new HashMap<>();
 
@@ -122,6 +129,9 @@ final class GermanVerbs {
         IMPERATIVE_DU.put("werden", "werde");
         IMPERATIVE_DU.put("wissen", "wisse");
         IMPERATIVE_DU.put("tun", "tu");
+        // the bare stems genes!, gebär! are not said (Duden: genese!, gebäre!; gebier! is older)
+        IMPERATIVE_DU.put("genesen", "genese");
+        IMPERATIVE_DU.put("gebären", "gebäre");
     }
 
     /** Longest first (sorted below), so "zurück" is found before "zu". */
@@ -458,6 +468,8 @@ final class GermanVerbs {
         }
         if (base.endsWith("eln")) return st.substring(0, st.length() - 2) + "le";
         if (base.endsWith("ern")) return st + "e";      // ändere, wandere
+        // -igen keeps the e too (Duden: entschuldige!, erledige!); not -eigen, whose e is optional (zeig!, steig!)
+        if (base.endsWith("igen") && !base.endsWith("eigen")) return st + "e";
         if (needsE(st)) return st + "e";
         return st;
     }
@@ -637,6 +649,22 @@ final class GermanVerbs {
      */
     static String strongParticiple(String w) {
         Map<String, String> pp = participles();
+        // a separable and an inseparable prefix, no ge: anerkannt → anerkennen, zurückbekommen. Only where that
+        // verb's participle is the word (einverstanden is an adjective: there is no einverstehen).
+        if (!NOT_PARTICIPLES.contains(w)) {
+            for (String pre : SEPARABLE) {
+                if (!w.startsWith(pre)) continue;
+                String rest = w.substring(pre.length());
+                for (String in : INSEPARABLE) {
+                    if (in.equals("ge") || !rest.startsWith(in) || rest.length() <= in.length() + 3) continue;
+                    String inf = pp.get("ge" + rest.substring(in.length()));
+                    if (inf == null || inf.startsWith("ge")) continue;
+                    Conjugation c = conjugate(pre + in + inf);
+                    if (c == null) continue;
+                    for (Conjugation.Info i : c.info) if (i.label.equals("Participle") && i.value.equals(w)) return pre + in + inf;
+                }
+            }
+        }
         for (String pre : SEPARABLE) {
             if (!w.startsWith(pre) || w.length() <= pre.length() + 4) continue;
             String rest = w.substring(pre.length());
@@ -658,6 +686,9 @@ final class GermanVerbs {
         }
         return null;
     }
+
+    /** Adjectives that look like a participle with two prefixes (ein|ver|standen). */
+    private static final Set<String> NOT_PARTICIPLES = new HashSet<>(Arrays.asList("einverstanden"));
 
     /** Participles the rules get wrong: erwogen is from erwägen, not wiegen; hineingeraten from geraten. */
     private static final Map<String, String> ODD_PARTICIPLES = new HashMap<>();

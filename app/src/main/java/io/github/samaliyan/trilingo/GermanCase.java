@@ -16,6 +16,8 @@ import java.util.Set;
  * danken); with geben, zeigen … two objects: the person dative, the thing accusative;</li>
  * <li>else only the adjective's ending after its article (ein schönes Haus).</li>
  * </ul>
+ * A weak masculine noun (n-declension: der Tourist, der Kollege) takes -(e)n in every case but the nominative
+ * singular: dem Touristen, den Kollegen.
  * Pure Java (tested).
  */
 final class GermanCase {
@@ -58,6 +60,10 @@ final class GermanCase {
         int gender;                 // 0 m, 1 f, 2 n, 3 plural
         boolean definite;
         String stem = "", ending = "";
+        /** A weak masculine noun: its form outside the nominative singular (Touristen) and its lemma (Tourist). */
+        String weak, base;
+        /** den Touristen, meinen Kollegen: an accusative singular or a dative plural, both right. */
+        boolean either;
 
         int end() {
             return noun;
@@ -90,10 +96,38 @@ final class GermanCase {
         if (!singular && g == 0 && (low.equals("dem") || low.equals("des") || n.ending.equals("em") || n.ending.equals("es"))) return null;
         // der Schlüssel / die Schlüssel: the same word; the article tells (die with a masculine noun: plural)
         if (singular && plural) plural = g != 1 && (low.equals("die") || n.ending.equals("e") && !n.definite);
+        n.weak = weakForm(info);
+        n.base = info.noun;
+        if (n.weak != null && noun.text.equals(n.weak)) {
+            // Touristen is also the singular outside the nominative: plural only after die, meine, keine …;
+            // after den, meinen … it may be either (den Touristen: accusative singular or dative plural)
+            plural = low.equals("die") || !n.definite && n.ending.equals("e");
+            n.either = !plural && (low.equals("den") || !n.definite && n.ending.equals("en"));
+        }
         n.gender = plural ? 3 : g;
         if (n.gender < 0) return null;
         n.noun = j;
         return n;
+    }
+
+    /** Endings of weak masculine nouns (der Tourist, Student, Elefant, Soldat, Planet, Biologe, Fotograf …). */
+    private static final String[] WEAK_ENDINGS = {"ist", "ent", "ant", "at", "et", "oge", "graf", "graph", "nom",
+            "soph", "krat", "naut", "mensch", "nachbar", "bauer", "held", "bär", "prinz", "fürst", "kamerad", "narr",
+            "hirt", "pilot", "architekt", "chirurg", "idiot", "patriot", "bandit", "satellit", "favorit"};
+
+    /**
+     * The form of a weak masculine noun outside the nominative singular (Tourist → Touristen, Kollege → Kollegen),
+     * or null. Only where the plural is the noun and -(e)n and its ending is one of weak nouns: der Staat, dem
+     * Staat and der Professor, dem Professor have such a plural too, but are not weak.
+     */
+    static String weakForm(Nouns.Info info) {
+        if (info.genders.size() != 1 || !info.genders.get(0).equals("m")) return null;
+        String n = info.noun, pl = info.plural(), low = lower(n);
+        if (!pl.equals(n + "n") && !pl.equals(n + "en")) return null;
+        if (low.endsWith("staat") || low.endsWith("magnet")) return null;      // dem Staat; dem Magnet or Magneten
+        if (low.endsWith("e")) return pl;                                       // der Kollege, Junge, Name
+        for (String e : WEAK_ENDINGS) if (low.endsWith(e)) return pl;
+        return null;
     }
 
     private static boolean einWord(String low, Np n) {
@@ -149,6 +183,21 @@ final class GermanCase {
 
     /** The noun phrase as it should be in case {@code c}, or null when it is right. */
     private static String fixed(String s, List<LearnerCheck.Tok> cl, Np n, int c) {
+        if (n.either) {
+            // den Touristen: right if it is right as a plural (mit den Touristen) or as a singular (für den Touristen)
+            Np pl = new Np();
+            pl.art = n.art;
+            pl.noun = n.noun;
+            pl.gender = 3;
+            pl.definite = n.definite;
+            pl.stem = n.stem;
+            pl.ending = n.ending;
+            if (fixedAs(s, cl, pl, c) == null) return null;
+        }
+        return fixedAs(s, cl, n, c);
+    }
+
+    private static String fixedAs(String s, List<LearnerCheck.Tok> cl, Np n, int c) {
         String art = article(n, c);
         if (art == null) return null;
         LearnerCheck.Tok a = cl.get(n.art);
@@ -157,6 +206,7 @@ final class GermanCase {
         for (int j = n.art + 1; j < n.noun; j++) b.append(' ').append(adjStem(cl.get(j).low)).append(end);
         String noun = cl.get(n.noun).text;
         if (c == DAT && n.gender == 3 && !noun.endsWith("n") && !noun.endsWith("s")) noun = noun + "n";     // den Kindern
+        if (n.weak != null && n.gender == 0) noun = c == NOM ? n.base : n.weak;                            // dem Touristen
         b.append(' ').append(noun);
         String was = s.substring(a.start, cl.get(n.noun).end).replaceAll("\\s+", " ");
         return b.toString().equals(was) ? null : b.toString();
@@ -164,6 +214,24 @@ final class GermanCase {
 
     private static Exercises.Issue issue(List<LearnerCheck.Tok> cl, Np n, String fix, String rule, String en, String fa) {
         return LearnerCheck.issue(cl.get(n.art), cl.get(n.noun), fix, rule, en, fa);
+    }
+
+    /**
+     * The finding for a noun phrase: where only a weak noun's ending is wrong (dem Tourist → dem Touristen) that
+     * ending is explained, not the case the article already has right.
+     */
+    private static Exercises.Issue caseIssue(String s, List<LearnerCheck.Tok> cl, Np n, String fix, String rule, String en, String fa) {
+        if (n.weak != null && n.gender == 0) {
+            String was = s.substring(cl.get(n.art).start, cl.get(n.noun).end).replaceAll("\\s+", " ");
+            int a = was.lastIndexOf(' '), b = fix.lastIndexOf(' ');
+            if (a > 0 && b > 0 && was.substring(0, a).equals(fix.substring(0, b))) {
+                String end = n.weak.substring(n.base.length());
+                return issue(cl, n, fix, "WEAK_NOUN",
+                        "„" + n.base + "“ is a weak noun: outside the nominative singular it ends in -" + end + ": „" + fix + "“.",
+                        "„" + n.base + "“ اسم مذکر ضعیف است و جز در حالت نومیناتیو مفرد ‎-" + end + " می‌گیرد: „" + fix + "“.");
+            }
+        }
+        return issue(cl, n, fix, rule, en, fa);
     }
 
     static List<Exercises.Issue> check(String s, List<LearnerCheck.Tok> cl, LearnerCheck.Words w) {
@@ -210,11 +278,11 @@ final class GermanCase {
             String still = null;
             for (String v : verbs) if (STATIC.contains(v)) still = v;
             if (place)
-                out.add(issue(cl, n, fix, "CASE_PLACE",
+                out.add(caseIssue(s, cl, n, fix, "CASE_PLACE",
                         "„" + p + "“ for where something is (" + still + ") takes the dative: „" + fix + "“.",
                         "„" + p + "“ وقتی جای بودن را می‌گوید (" + still + ") با حالت " + CASE_FA[DAT] + " می‌آید: „" + fix + "“."));
             else
-                out.add(issue(cl, n, fix, c == DAT ? "CASE_PREP_DATIVE" : "CASE_PREP_ACCUSATIVE",
+                out.add(caseIssue(s, cl, n, fix, c == DAT ? "CASE_PREP_DATIVE" : "CASE_PREP_ACCUSATIVE",
                         "„" + p + "“ always takes the " + CASE_EN[c] + ": „" + fix + "“.",
                         "„" + p + "“ همیشه با حالت " + CASE_FA[c] + " می‌آید: „" + fix + "“."));
         }
@@ -264,16 +332,17 @@ final class GermanCase {
                             en = "The object of „" + v + "“ is in the accusative: „" + fix + "“.";
                             fa = "مفعول „" + v + "“ در حالت " + CASE_FA[ACC] + " می‌آید: „" + fix + "“.";
                         }
-                        out.add(issue(cl, first, fix, rule, en, fa));
+                        out.add(caseIssue(s, cl, first, fix, rule, en, fa));
                     }
                 }
             }
         }
-        // any other noun phrase: the adjective's ending after its article (ein schöne Haus → ein schönes Haus)
+        // any other noun phrase: the adjective's ending after its article (ein schöne Haus → ein schönes Haus), and
+        // a weak noun's ending after its article (Ich sehe den Tourist → den Touristen)
         for (int i = 0; i < cl.size(); i++) {
             if (done[i]) continue;
             Np n = np(cl, i, w);
-            if (n == null || n.noun == n.art + 1) continue;
+            if (n == null || n.noun == n.art + 1 && (n.weak == null || n.gender != 0)) continue;
             int c = caseOf(n, cl.get(n.art).low);
             if (c < 0) continue;
             mark(done, n);
@@ -281,7 +350,7 @@ final class GermanCase {
             if (fix == null) continue;
             String art = cl.get(n.art).text, g = n.gender == 3 ? "plural" : new String[]{"masculine", "feminine", "neuter"}[n.gender];
             String gfa = n.gender == 3 ? "جمع" : new String[]{"مذکر", "مؤنث", "خنثی"}[n.gender];
-            out.add(issue(cl, n, fix, "ADJECTIVE_ENDING",
+            out.add(caseIssue(s, cl, n, fix, "ADJECTIVE_ENDING",
                     "After „" + art + "“ with a " + g + " noun the adjective ends in -" + adjEnding(n, c) + ": „" + fix + "“.",
                     "بعد از „" + art + "“ با اسم " + gfa + " صفت با ‎-" + adjEnding(n, c) + " تمام می‌شود: „" + fix + "“."));
         }
