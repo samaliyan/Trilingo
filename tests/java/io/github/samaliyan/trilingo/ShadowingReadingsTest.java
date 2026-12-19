@@ -36,6 +36,16 @@ public class ShadowingReadingsTest {
         years();
         unsure();
         unchanged();
+        sentenceEnd();
+        timeOrDate();
+        manyReadingsHeard();
+        germanOne();
+        partlyHeard();
+        unsureNeverWrong();
+        abbreviationsWithoutDot();
+        nothingToScore();
+        ordinalHeardWithoutDot();
+        speed();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -60,6 +70,14 @@ public class ShadowingReadingsTest {
         ok(i >= 0 && r.marks[i] != Shadowing.RIGHT && r.marks[i] != Shadowing.SKIPPED,
                 "\"" + word + "\" in \"" + sentence + "\" is wrong when heard \"" + heard + "\" " + Arrays.toString(r.marks));
         ok(r.percent < 100, "not all right: " + sentence + " / " + heard);
+    }
+
+    /** The written word {@code word} (its first appearance) gets {@code mark}; any other word heard is right. */
+    static void sure(String sentence, String word, Lang l, String heard, int mark) {
+        Shadowing.Result r = score(sentence, heard, l);
+        int i = Stories.words(sentence).indexOf(word);
+        eq(mark, i < 0 ? null : r.marks[i], "\"" + word + "\" in \"" + sentence + "\" heard \"" + heard + "\" " + Arrays.toString(r.marks));
+        eq(100, r.percent, "the rest right: \"" + sentence + "\" heard \"" + heard + "\"");
     }
 
     static void abbreviations() {
@@ -182,10 +200,18 @@ public class ShadowingReadingsTest {
         r = score("Ich lerne für B2 im Kurs 3a.", "ich lerne für im Kurs", Lang.DE);
         eq(100, r.percent, "unsure words not heard: not wrong");
 
-        right("Das Spiel endet 2:1.", Lang.DE, "das Spiel endet zwei zu eins", "das Spiel endet 2:1");
-        right("The score was 2:1.", Lang.EN, "the score was two to one", "the score was 2-1");
-        right("Room 4b is on the left.", Lang.EN, "room four b is on the left", "room 4b is on the left");
-        right("Ruf 030 1234 an.", Lang.DE, "ruf null drei null zwölf vierunddreißig an");
+        // heard another way: left out (the rest is all right); heard as written: right
+        sure("Das Spiel endet 2:1.", "2", Lang.DE, "das Spiel endet zwei zu eins", Shadowing.SKIPPED);
+        sure("Das Spiel endet 2:1.", "2", Lang.DE, "das Spiel endet 2:1", Shadowing.RIGHT);
+        sure("Das Spiel endet 2:1.", "1", Lang.DE, "das Spiel endet 2:1", Shadowing.RIGHT);
+        sure("The score was 2:1.", "1", Lang.EN, "the score was 2-1", Shadowing.RIGHT);
+        sure("The score was 2:1.", "2", Lang.EN, "the score was two to one", Shadowing.SKIPPED);
+        sure("Room 4b is on the left.", "4b", Lang.EN, "room four b is on the left", Shadowing.SKIPPED);
+        sure("Room 4b is on the left.", "4b", Lang.EN, "room 4b is on the left", Shadowing.RIGHT);
+        sure("Room 4b is on the left.", "4b", Lang.EN, "room 4 b is on the left", Shadowing.RIGHT);
+        sure("Ruf 030 1234 an.", "030", Lang.DE, "ruf null drei null zwölf vierunddreißig an", Shadowing.SKIPPED);
+        sure("Ruf 030 1234 an.", "1234", Lang.DE, "ruf 030 1234 an", Shadowing.RIGHT);
+        eq(0, score("Room 4b is on the left.", "the room is on the right", Lang.EN).percent < 100 ? 0 : 1, "the sure words still count");
 
         r = Shadowing.score("Room 4b is on the left.", Collections.<String>emptyList(), Lang.EN);
         eq(0, r.percent, "nothing heard: 0");
@@ -209,5 +235,109 @@ public class ShadowingReadingsTest {
         eq(Shadowing.CLOSE, r.marks[4], "a long word a sound off is close");
         r = score("Er hat am Montag Zeit.", "er hat am Montag Zeit", Lang.DE);
         eq(100, r.percent, "the German word am is not a time");
+    }
+    /** At the end of a sentence "3." is the number (the dot ends the sentence), whatever word stands before it. */
+    static void sentenceEnd() {
+        right("Ich wohne hier seit 2010.", Lang.DE, "ich wohne hier seit 2010", "ich wohne hier seit zweitausendzehn", "ich wohne hier seit 2010.");
+        right("Ich zähle bis 3.", Lang.DE, "ich zähle bis drei", "ich zähle bis 3", "ich zähle bis 3.");
+        right("Kinder ab 6.", Lang.DE, "Kinder ab sechs", "Kinder ab 6");
+        right("Das Büro ist offen ab dem 3.", Lang.DE, "das Büro ist offen ab dem dritten", "das Büro ist offen ab dem 3.");
+        notRight("Ich zähle bis 3.", "3", Lang.DE, "ich zähle bis vier");
+    }
+
+    /** "8.10." after "um" is a time at the end of a sentence (also a date after "ab", "bis"). */
+    static void timeOrDate() {
+        right("Wir treffen uns um 8.10.", Lang.DE, "wir treffen uns um 8:10", "wir treffen uns um acht Uhr zehn",
+                "wir treffen uns um zehn nach acht", "wir treffen uns um 8.10.");
+        right("Das Büro ist zu bis 1.10.", Lang.DE, "das Büro ist zu bis ersten Oktober", "das Büro ist zu bis 1:10");
+        right("Am 3.5. bin ich weg.", Lang.DE, "am dritten Mai bin ich weg");
+        notRight("Wir treffen uns um 8.10.", "8", Lang.DE, "wir treffen uns um neun Uhr zehn");
+    }
+
+    /** Many numbers heard: every way of each is still tried (no cap that drops later ones to their first way). */
+    static void manyReadingsHeard() {
+        right("Er hat 1 Hund und kommt am dritten Mai.", Lang.DE, "er hat 1 Hund und kommt am 3.5.");
+        right("Ich kaufe 1 Brot, 1 Ei, 1 Apfel und komme um halb acht.", Lang.DE, "ich kaufe 1 Brot 1 Ei 1 Apfel und komme um 7:30");
+        right("Ich kaufe ein Brot, ein Ei, einen Apfel, eine Uhr und komme um Viertel nach sieben.", Lang.DE,
+                "ich kaufe 1 Brot 1 Ei 1 Apfel 1 Uhr und komme um 7:15");
+    }
+
+    /** German 1 in money and times: ein, eine, einen as it fits; both ways round. */
+    static void germanOne() {
+        right("Es kostet 1,50 €.", Lang.DE, "es kostet einen Euro fünfzig", "es kostet ein Euro fünfzig", "es kostet eins fünfzig", "es kostet 1,50 €");
+        right("Es kostet 1,00 €.", Lang.DE, "es kostet einen Euro", "es kostet 1 €", "es kostet ein Euro");
+        right("Es kostet 1 €.", Lang.DE, "es kostet einen Euro");
+        right("Es ist 1:30 Uhr.", Lang.DE, "es ist ein Uhr dreißig", "es ist 1:30 Uhr", "es ist halb zwei");
+        right("Wir kommen um 1:00 Uhr.", Lang.DE, "wir kommen um ein Uhr", "wir kommen um 1 Uhr", "wir kommen um 1:00 Uhr");
+        right("Es kostet einen Euro fünfzig.", Lang.DE, "es kostet 1,50 €", "es kostet 1,50 Euro");
+        right("Wir kommen um ein Uhr.", Lang.DE, "wir kommen um 1:00 Uhr", "wir kommen um 1 Uhr");
+        notRight("Es kostet 1,50 €.", "1", Lang.DE, "es kostet zwei Euro fünfzig");
+    }
+
+    /** A reading said in part: the words heard are right, the others not. */
+    static void partlyHeard() {
+        Shadowing.Result r = score("Es ist 7:30 Uhr.", "es ist sieben Uhr", Lang.DE);
+        List<String> w = Stories.words("Es ist 7:30 Uhr.");
+        eq(Shadowing.RIGHT, r.marks[w.indexOf("Uhr")], "Uhr heard: right " + Arrays.toString(r.marks));
+        eq(Shadowing.RIGHT, r.marks[w.indexOf("7")], "7 heard: right " + Arrays.toString(r.marks));
+        eq(Shadowing.MISSED, r.marks[w.indexOf("30")], "30 not heard: missed " + Arrays.toString(r.marks));
+        r = score("Es ist 7:30 Uhr.", "es ist halb neun", Lang.DE);
+        eq(Shadowing.MISSED, r.marks[w.indexOf("7")], "another time: 7 wrong " + Arrays.toString(r.marks));
+    }
+
+    /** A word the app is not sure how to say is right or left out, never close or wrong. */
+    static void unsureNeverWrong() {
+        sure("Das Modell XR250 ist neu.", "XR250", Lang.DE, "das Modell XR251 ist neu", Shadowing.SKIPPED);
+        sure("Das Modell XR250 ist neu.", "XR250", Lang.DE, "das Modell XR250 ist neu", Shadowing.RIGHT);
+        // a number a digit off is not close
+        notRight("Er kam 2010.", "2010", Lang.DE, "er kam 2011");
+        Shadowing.Result r = score("Ich habe 12345 Euro.", "ich habe 12346 Euro", Lang.DE);
+        eq(Shadowing.MISSED, r.marks[2], "12345 heard 12346: wrong, not close");
+    }
+
+    /** The recogniser may write an abbreviation without its dots. */
+    static void abbreviationsWithoutDot() {
+        right("Bob vs. Alice.", Lang.EN, "Bob vs Alice", "Bob versus Alice");
+        right("Wir kaufen Brot, Milch usw.", Lang.DE, "wir kaufen Brot Milch usw");
+        right("Ich mag Obst, z. B. Äpfel.", Lang.DE, "ich mag Obst zB Äpfel", "ich mag Obst z B Äpfel");
+        right("Es dauert ca. zehn Minuten.", Lang.DE, "es dauert ca zehn Minuten");
+        notRight("Bob vs. Alice.", "vs", Lang.EN, "Bob and Alice");
+    }
+
+    /** Nothing that can be scored: something heard is no failure (100 %), nothing heard is 0 %. */
+    static void nothingToScore() {
+        Shadowing.Result r = score("B2.", "be zwei", Lang.DE);
+        eq(Shadowing.SKIPPED, r.marks[0], "B2 left out");
+        eq(100, r.percent, "only unsure words, something heard: not a failure");
+        r = Shadowing.score("B2.", Collections.<String>emptyList(), Lang.DE);
+        eq(0, r.percent, "only unsure words, nothing heard: 0");
+    }
+
+    /** "am 3." heard "am 3" (the recogniser left out the dot): right; heard "am drei": not. */
+    static void ordinalHeardWithoutDot() {
+        right("Er kam am 3. an.", Lang.DE, "er kam am 3 an", "er kam am dritten an", "er kam am 3. an");
+        notRight("Er kam am 3. an.", "3", Lang.DE, "er kam am drei an");
+        right("Ich habe am 3. Oktober Geburtstag.", Lang.DE, "ich habe am 3 Oktober Geburtstag");
+    }
+
+    /** Scoring runs when the recogniser answers: the worst case of many readings and five guesses stays quick. */
+    static void speed() {
+        String s = "Am 3.5.2024 um 7:30 Uhr zahlte er 3,50 €.";
+        List<String> g = Arrays.asList("am 3.5.2024 um 7:30 Uhr zahlt er 1 1 1 3,50 € 1 1", "am 3.5.2024 um 7:30 Uhr zahlt 1 er 1 1 2 3,50 €",
+                "am 4.5.2024 um 8:30 Uhr zahlte er 4,50 €", "am 3.5.2023 um 7:31 Uhr zahlt er 3,51 €", "am 1 3.5.2024 1 um 7:30 Uhr 1 zahlt er 3,50 Dollar");
+        Shadowing.score(s, g, Lang.DE);
+        long t = System.nanoTime();
+        for (int i = 0; i < 5; i++) Shadowing.score(s, g, Lang.DE);
+        long ms = (System.nanoTime() - t) / 5_000_000;
+        System.out.println("shadowing worst case: " + ms + " ms");
+        ok(ms < 100, "worst case under 100 ms (" + ms + ")");
+        // a heard text far longer than the sentence, full of numbers: read its usual way, still scored, still quick
+        StringBuilder h = new StringBuilder("am 3.5.2024 um 7:30 Uhr zahlte er 3,50 €");
+        for (int i = 0; i < 150; i++) h.append(" 1 3.5.2024 7:30 1,50 €");
+        t = System.nanoTime();
+        Shadowing.Result r = score(s, h.toString(), Lang.DE);
+        ms = (System.nanoTime() - t) / 1_000_000;
+        eq(100, r.percent, "a long heard text: the sentence in it found");
+        ok(ms < 2000, "a long heard text: bounded work (" + ms + " ms)");
     }
 }

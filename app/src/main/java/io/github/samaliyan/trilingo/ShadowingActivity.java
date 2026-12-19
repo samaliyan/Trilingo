@@ -48,6 +48,8 @@ public final class ShadowingActivity extends Activity {
     /** The speech recogniser is open over this screen (a try is under way: not recorded yet). */
     private boolean listening;
     private long seed;
+    /** Counts the tries scored: a score that comes back after another try, or another sentence, is dropped. */
+    private int scoring;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -114,6 +116,7 @@ public final class ShadowingActivity extends Activity {
     }
 
     private void start(Bundle saved) {
+        scoring++;
         queue.clear();
         for (int i : SentenceDrills.round(pool.size(), Math.min(N, pool.size()), seed)) queue.add(pool.get(i));
         best = new int[queue.size()];
@@ -167,18 +170,34 @@ public final class ShadowingActivity extends Activity {
         heard(heard);
     }
 
-    /** The recogniser's guesses for the sentence shown. */
+    /**
+     * The recogniser's guesses for the sentence shown. Scored away from the screen's thread: five guesses of a
+     * sentence full of numbers take a few milliseconds once the code is compiled, but far longer the first
+     * time on a slow phone, and the screen must not stall meanwhile.
+     */
     void heard(List<String> guesses) {
         if (guesses == null || guesses.isEmpty()) return;       // nothing heard is no try (not a 0%)
-        last = Shadowing.score(queue.get(at).text, guesses, lang);
-        best[at] = Math.max(best[at], last.percent);
-        if (last.percent >= Shadowing.GOOD) Feel.right(page.content);
-        render();
-        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+        int ticket = ++scoring, sentence = at;
+        String text = queue.get(at).text;
+        Lang l = lang;
+        List<String> g = new ArrayList<>(guesses);
+        new Thread(() -> {
+            Shadowing.Result r = Shadowing.score(text, g, l);
+            runOnUiThread(() -> {
+                // the screen closed (or turned: the new one keeps the best scores, not this try's marks), or moved on
+                if (isFinishing() || isDestroyed() || ticket != scoring || sentence != at || at >= queue.size()) return;
+                last = r;
+                best[at] = Math.max(best[at], last.percent);
+                if (last.percent >= Shadowing.GOOD) Feel.right(page.content);
+                render();
+                page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+            });
+        }, "shadowing").start();
     }
 
     private void next() {
         record();
+        scoring++;
         at++;
         last = null;
         recorded = false;

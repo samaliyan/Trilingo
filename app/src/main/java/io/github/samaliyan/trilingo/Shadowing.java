@@ -35,7 +35,10 @@ final class Shadowing {
         final int[] marks;
         /** The recogniser's guess that fitted best. */
         final String heard;
-        /** 0 to 100: a right word counts whole, a close one half; a skipped word does not count at all. */
+        /**
+         * 0 to 100: a right word counts whole, a close one half; a skipped word does not count at all. With no
+         * word to count (all skipped), 100 when something was heard, 0 when nothing was.
+         */
         final int percent;
 
         Result(List<String> words, int[] marks, String heard) {
@@ -48,7 +51,8 @@ final class Shadowing {
                     points += m;
                     counted++;
                 }
-            this.percent = counted == 0 ? 0 : Math.round(points * 50f / counted);
+            // nothing the app can judge (only words it is not sure how to say): something heard is no failure
+            this.percent = counted == 0 ? (heard.isEmpty() ? 0 : 100) : Math.round(points * 50f / counted);
         }
 
         int count(int mark) {
@@ -60,16 +64,45 @@ final class Shadowing {
 
     /** The best score of the guesses (nothing heard, 0 %, when there are none). */
     static Result score(String sentence, List<String> guesses, Lang lang) {
-        Result best = null;
+        List<String> words = Stories.words(sentence);
+        List<Reading> want = readings(sentence, lang);
+        Tokens ids = new Tokens();
+        Lattice a = new Lattice(want, false, ids);
+        // only the sentence's own tokens are ever compared with heard ones: they get the first ids
+        int wantIds = ids.size();
+        List<String> heard = new ArrayList<>();
+        List<Lattice> rows = new ArrayList<>();
         if (guesses != null)
             for (String g : guesses) {
                 if (g == null) continue;
-                Result r = scoreOne(sentence, g, lang);
-                if (best == null || r.percent > best.percent) best = r;
-                if (best.percent == 100) break;      // none can do better
+                String h = g.trim();
+                List<Reading> got = readings(h, lang);
+                Lattice b = new Lattice(got, false, ids);
+                // a long text full of numbers: each reading said its usual way only, to bound the work
+                if ((long) a.nodes * b.nodes > MAX_CELLS) b = new Lattice(got, true, ids);
+                heard.add(h);
+                rows.add(b);
             }
         // scored against nothing, so that what cannot be read is still left out rather than missed
-        return best != null ? best : scoreOne(sentence, "", lang);
+        if (heard.isEmpty()) {
+            heard.add("");
+            rows.add(new Lattice(new ArrayList<>(), false, ids));
+        }
+        a.pairs(ids, ids.size());
+        Aligner al = new Aligner(a, want, words.size(), ids, wantIds, lang);
+        Result best = null;
+        for (int k = 0; k < rows.size(); k++) {
+            Lattice b = rows.get(k);
+            b.pairs(ids, wantIds);
+            Result r = new Result(words, al.align(b), heard.get(k));
+            if (best == null || r.percent > best.percent) best = r;
+            if (best.percent == 100) break;      // none can do better
+        }
+        return best;
+    }
+
+    static Result scoreOne(String sentence, String heard, Lang lang) {
+        return score(sentence, java.util.Collections.singletonList(heard == null ? "" : heard), lang);
     }
 
     /** Above this a sentence counts as said right (for the progress page and the round's summary). */
@@ -80,46 +113,12 @@ final class Shadowing {
         return percent >= 90 ? 3 : percent >= GOOD ? 2 : percent >= 40 ? 1 : 0;
     }
 
-    /** At most this many ways to read what was heard are tried (each choice of its readings is one way). */
-    private static final int HEARD_WAYS = 64;
-
-    static Result scoreOne(String sentence, String heard, Lang lang) {
-        List<String> words = Stories.words(sentence);
-        List<Reading> want = readings(sentence, lang);
-        String h = heard == null ? "" : heard.trim();
-        int[] bestMarks = null;
-        int bestPercent = -1;
-        // the same pair of tokens comes up again and again across the ways; comparing them is the slow part
-        java.util.Map<String, Integer> memo = new java.util.HashMap<>();
-        for (List<String> got : ways(readings(h, lang))) {
-            int[] marks = align(want, words.size(), got, lang, memo);
-            int p = new Result(words, marks, h).percent;
-            if (p > bestPercent) {
-                bestPercent = p;
-                bestMarks = marks;
-            }
-            if (bestPercent == 100) break;
-        }
-        return new Result(words, bestMarks, h);
-    }
-
-    /** The token rows of what was heard: each reading said one of its ways (the first way once there are too many). */
-    private static List<List<String>> ways(List<Reading> heard) {
-        List<List<String>> rows = new ArrayList<>();
-        rows.add(new ArrayList<>());
-        for (Reading r : heard) {
-            boolean all = rows.size() * r.ways.size() <= HEARD_WAYS;
-            List<List<String>> next = new ArrayList<>();
-            for (List<String> row : rows)
-                for (List<String> way : all ? r.ways : r.ways.subList(0, 1)) {
-                    List<String> n = new ArrayList<>(row);
-                    n.addAll(way);
-                    next.add(n);
-                }
-            rows = next;
-        }
-        return new ArrayList<>(new java.util.LinkedHashSet<>(rows));
-    }
+    /**
+     * Above this many cells (sentence nodes times heard nodes) a heard text is read its usual way only. A
+     * sentence of twelve words with a date, a time and a sum has some 200 nodes; a heard text as long has as
+     * many: 40 000. Only a heard text far longer than anything said in one breath comes near the limit.
+     */
+    private static final int MAX_CELLS = 400_000;
 
     /** Points of a right and of a close token; a written token not heard costs 1, so the shorter fitting way wins. */
     private static final int POINT = 1000;
@@ -128,93 +127,363 @@ final class Shadowing {
         return mark * POINT;
     }
 
-    /**
-     * The marks of the written words: the best alignment of the sentence's readings, each said one of its
-     * ways, with the heard tokens. A token right gets 2, close 1; a compound may be heard as two words
-     * (Bahnhofstraße → Bahnhof Strasse) and two written tokens as one (twenty five → twenty-five).
-     */
-    private static int[] align(List<Reading> want, int wordCount, List<String> got, Lang lang, java.util.Map<String, Integer> memo) {
-        int k = want.size(), m = got.size();
-        int[][] best = new int[k + 1][m + 1];
-        // table[u][a][p][j]: the most points from token p of way a of reading u, at heard token j, to the end
-        int[][][][] table = new int[k][][][];
-        for (int u = k - 1; u >= 0; u--) {
-            Reading r = want.get(u);
-            table[u] = new int[r.ways.size()][][];
-            Arrays.fill(best[u], Integer.MIN_VALUE);
-            for (int a = 0; a < r.ways.size(); a++) {
-                List<String> t = r.ways.get(a);
-                int len = t.size();
-                int[][] f = new int[len + 1][];
-                f[len] = best[u + 1];
-                for (int p = len - 1; p >= 0; p--) {
-                    f[p] = new int[m + 1];
-                    for (int j = m; j >= 0; j--) {
-                        int v = f[p + 1][j] - 1;
-                        if (j < m) {
-                            v = Math.max(v, f[p][j + 1]);
-                            int s = same(t.get(p), got.get(j), lang, memo);
-                            if (s > 0) v = Math.max(v, value(s) + f[p + 1][j + 1]);
-                            if (j + 1 < m && t.get(p).equals(got.get(j) + got.get(j + 1))) v = Math.max(v, value(RIGHT) + f[p + 1][j + 2]);
-                            if (p + 1 < len && got.get(j).equals(t.get(p) + t.get(p + 1))) v = Math.max(v, 2 * value(RIGHT) + f[p + 2][j + 1]);
-                        }
-                        f[p][j] = v;
-                    }
-                }
-                table[u][a] = f;
-                for (int j = 0; j <= m; j++) best[u][j] = Math.max(best[u][j], f[0][j]);
+    /** Each different token as a number, so that comparing two is comparing numbers (and their likeness is looked up once). */
+    private static final class Tokens {
+        final java.util.Map<String, Integer> ids = new java.util.HashMap<>();
+        final List<String> all = new ArrayList<>();
+
+        int id(String t) {
+            Integer i = ids.get(t);
+            if (i == null) {
+                ids.put(t, i = all.size());
+                all.add(t);
             }
+            return i;
         }
-        // follow the best path; a word is as good as the worst token of the way its reading was said
-        int[] marks = new int[wordCount];
-        int j = 0;
-        for (int u = 0; u < k; u++) {
-            Reading r = want.get(u);
-            int a = 0;
-            while (table[u][a][0][j] != best[u][j]) a++;
-            List<String> t = r.ways.get(a);
-            int[][] f = table[u][a];
-            int len = t.size(), mark = RIGHT, p = 0;
-            while (p < len) {
-                int s = j < m ? same(t.get(p), got.get(j), lang, memo) : MISSED;
-                if (j + 1 < m && t.get(p).equals(got.get(j) + got.get(j + 1)) && f[p][j] == value(RIGHT) + f[p + 1][j + 2]) {
-                    p++;
-                    j += 2;
-                } else if (p + 1 < len && j < m && got.get(j).equals(t.get(p) + t.get(p + 1)) && f[p][j] == 2 * value(RIGHT) + f[p + 2][j + 1]) {
-                    p += 2;
-                    j++;
-                } else if (s > 0 && f[p][j] == value(s) + f[p + 1][j + 1]) {
-                    mark = Math.min(mark, s);
-                    p++;
-                    j++;
-                } else if (f[p][j] == f[p + 1][j] - 1) {
-                    mark = MISSED;
-                    p++;
-                } else {
-                    j++;
-                }
-            }
-            if (r.unsure && mark == MISSED) mark = SKIPPED;
-            for (int w = r.from; w < r.to && w < wordCount; w++) marks[w] = mark;
+
+        int find(String t) {
+            Integer i = ids.get(t);
+            return i == null ? -1 : i;
         }
-        return marks;
+
+        int size() {
+            return all.size();
+        }
     }
 
-    private static int same(String want, String got, Lang lang, java.util.Map<String, Integer> memo) {
-        if (want.equals(got)) return RIGHT;
-        String key = want + '\n' + got;
-        Integer s = memo.get(key);
-        if (s == null) memo.put(key, s = same(want, got, lang));
-        return s;
+    /**
+     * The readings of a text as one graph: from a node a token leads to the next; each way of a reading is a
+     * path from the node before it to the node after it (ways that start alike share their start). So every
+     * choice of ways of all readings is a path, and no choice needs to be listed: 1 Brot, 1 Ei, 1 Apfel heard
+     * (six ways each) is 18 paths side by side, not 216 texts. Nodes are numbered so that a token always leads
+     * to a higher one; node 0 is the start, the last node the end.
+     */
+    private static final class Lattice {
+        int nodes = 1, edges, start;
+        int[] to = new int[16], tok = new int[16], owner = new int[16], reading = new int[16];
+        int[][] out;
+        /** For each node, the two tokens in a row whose joined form is a known token: that token, the end node, the two edges. */
+        int[][] pairTok, pairEnd, pairFirst, pairSecond;
+
+        Lattice(List<Reading> readings, boolean firstOnly, Tokens ids) {
+            int[] from = new int[16];
+            for (int u = 0; u < readings.size(); u++) {
+                Reading r = readings.get(u);
+                int s = nodes - 1, firstEdge = edges;
+                java.util.Map<Long, Integer> next = new java.util.HashMap<>();
+                Set<Long> last = new HashSet<>();
+                for (int w = 0; w < (firstOnly ? 1 : r.ways.size()); w++) {
+                    List<String> t = r.ways.get(w);
+                    int[] o = r.owners.get(w);
+                    int at = s;
+                    for (int p = 0; p < t.size(); p++) {
+                        int id = ids.id(t.get(p)), own = o == null ? -1 : o[p];
+                        long key = ((long) at << 42) | ((long) id << 21) | (own + 1);
+                        boolean end = p == t.size() - 1;
+                        Integer n = end ? null : next.get(key);
+                        if (end && !last.add(key)) break;                     // the same way twice
+                        if (n == null) {
+                            if (edges == to.length) {
+                                int c = edges * 2;
+                                from = Arrays.copyOf(from, c);
+                                to = Arrays.copyOf(to, c);
+                                tok = Arrays.copyOf(tok, c);
+                                owner = Arrays.copyOf(owner, c);
+                                reading = Arrays.copyOf(reading, c);
+                            }
+                            from[edges] = at;
+                            to[edges] = end ? -1 : nodes;            // -1: the reading's end, numbered once all its ways are in
+                            tok[edges] = id;
+                            owner[edges] = own;
+                            reading[edges] = u;
+                            edges++;
+                            if (!end) next.put(key, n = nodes++);
+                        }
+                        if (!end) at = n;
+                    }
+                }
+                int e = nodes++;
+                for (int d = firstEdge; d < edges; d++) if (to[d] == -1) to[d] = e;
+            }
+            outEdges(from);
+            merge();
+        }
+
+        private void outEdges(int[] from) {
+            int[] count = new int[nodes];
+            for (int d = 0; d < edges; d++) count[from[d]]++;
+            out = new int[nodes][];
+            for (int x = 0; x < nodes; x++) out[x] = new int[count[x]];
+            Arrays.fill(count, 0);
+            for (int d = 0; d < edges; d++) out[from[d]][count[from[d]]++] = d;
+        }
+
+        /**
+         * Nodes from which the same tokens lead on alike become one: a date's 5 ways of the day times 6 of the
+         * month times 4 of the year are 15 tokens side by side, not 120 paths. Each node is merged into the
+         * highest of its kind, so a token still leads to a higher node.
+         */
+        private void merge() {
+            int[] same = new int[nodes];
+            java.util.Map<String, Integer> kinds = new java.util.HashMap<>();
+            StringBuilder b = new StringBuilder();
+            for (int x = nodes - 1; x >= 0; x--) {
+                long[] keys = new long[out[x].length];
+                for (int q = 0; q < keys.length; q++) {
+                    int d = out[x][q];
+                    keys[q] = ((long) same[to[d]] << 42) | ((long) tok[d] << 21) | (owner[d] + 1);
+                }
+                Arrays.sort(keys);
+                b.setLength(0);
+                for (long k : keys) b.append(k).append(' ');
+                // the reading too: its tokens' marks go to its words
+                if (keys.length > 0) b.append('r').append(reading[out[x][0]]);
+                Integer n = kinds.get(b.toString());
+                if (n == null) kinds.put(b.toString(), n = x);
+                same[x] = n;
+            }
+            int[] number = new int[nodes];
+            int kept = 0;
+            for (int x = 0; x < nodes; x++) if (same[x] == x) number[x] = kept++;
+            int[] from = new int[edges], oldTo = to.clone(), oldTok = tok.clone(), oldOwner = owner.clone(), oldReading = reading.clone();
+            int e = 0;
+            for (int x = 0; x < nodes; x++) {
+                if (same[x] != x) continue;
+                // two tokens alike from here that now lead to the same node are one
+                Set<Long> seen = new HashSet<>();
+                for (int d : out[x]) {
+                    if (!seen.add(((long) same[oldTo[d]] << 42) | ((long) oldTok[d] << 21) | (oldOwner[d] + 1))) continue;
+                    from[e] = number[x];
+                    to[e] = number[same[oldTo[d]]];
+                    tok[e] = oldTok[d];
+                    owner[e] = oldOwner[d];
+                    reading[e] = oldReading[d];
+                    e++;
+                }
+            }
+            start = number[same[0]];
+            nodes = kept;
+            edges = e;
+            outEdges(from);
+        }
+
+        /** Finds the pairs of tokens in a row whose joined form is a token with an id below {@code limit}. */
+        void pairs(Tokens ids, int limit) {
+            pairTok = new int[nodes][];
+            pairEnd = new int[nodes][];
+            pairFirst = new int[nodes][];
+            pairSecond = new int[nodes][];
+            int[] t = new int[8], e = new int[8], f = new int[8], g = new int[8];
+            for (int x = 0; x < nodes; x++) {
+                int n = 0;
+                for (int d1 : out[x])
+                    for (int d2 : out[to[d1]]) {
+                        int id = ids.find(ids.all.get(tok[d1]) + ids.all.get(tok[d2]));
+                        if (id < 0 || id >= limit) continue;
+                        if (n == t.length) {
+                            t = Arrays.copyOf(t, n * 2);
+                            e = Arrays.copyOf(e, n * 2);
+                            f = Arrays.copyOf(f, n * 2);
+                            g = Arrays.copyOf(g, n * 2);
+                        }
+                        t[n] = id;
+                        e[n] = to[d2];
+                        f[n] = d1;
+                        g[n] = d2;
+                        n++;
+                    }
+                pairTok[x] = Arrays.copyOf(t, n);
+                pairEnd[x] = Arrays.copyOf(e, n);
+                pairFirst[x] = Arrays.copyOf(f, n);
+                pairSecond[x] = Arrays.copyOf(g, n);
+            }
+        }
     }
+
+    /**
+     * The marks of the written words: the best path through the sentence's graph alongside a path through
+     * what was heard. A token right gets 2, close 1, a written token not heard costs a little, a heard one not
+     * written nothing; a compound may be heard as two words (Bahnhofstraße → Bahnhof Strasse) and two written
+     * tokens as one (twenty five → twenty-five, z B → zB).
+     */
+    private static final class Aligner {
+        final Lattice a;
+        final List<Reading> want;
+        final int wordCount, wantIds;
+        final Tokens ids;
+        final Lang lang;
+        /** How alike a sentence token and a heard one are (MISSED, CLOSE, RIGHT), plus 1; 0 not yet known. */
+        final byte[] alike;
+        int[] f = new int[0];
+
+        Aligner(Lattice a, List<Reading> want, int wordCount, Tokens ids, int wantIds, Lang lang) {
+            this.a = a;
+            this.want = want;
+            this.wordCount = wordCount;
+            this.ids = ids;
+            this.wantIds = wantIds;
+            this.lang = lang;
+            alike = new byte[wantIds * ids.size()];
+        }
+
+        int same(int w, int g) {
+            if (w == g) return RIGHT;
+            int k = w * ids.size() + g;
+            if (alike[k] == 0) alike[k] = (byte) (Shadowing.same(ids.all.get(w), ids.all.get(g), lang) + 1);
+            return alike[k] - 1;
+        }
+
+        int[] align(Lattice b) {
+            int na = a.nodes, nb = b.nodes;
+            if (f.length < na * nb) f = new int[na * nb];
+            int[] f = this.f;
+            for (int x = na - 1; x >= 0; x--)
+                for (int y = nb - 1; y >= 0; y--) {
+                    int v = x == na - 1 && y == nb - 1 ? 0 : Integer.MIN_VALUE;
+                    int[] bo = b.out[y];
+                    for (int e : bo) v = Math.max(v, f[x * nb + b.to[e]]);
+                    for (int d : a.out[x]) {
+                        int xd = a.to[d] * nb, ta = a.tok[d];
+                        v = Math.max(v, f[xd + y] - 1);
+                        for (int e : bo) {
+                            int s = same(ta, b.tok[e]);
+                            if (s > 0) v = Math.max(v, value(s) + f[xd + b.to[e]]);
+                        }
+                        int[] pt = b.pairTok[y];
+                        for (int q = 0; q < pt.length; q++) if (pt[q] == ta) v = Math.max(v, value(RIGHT) + f[xd + b.pairEnd[y][q]]);
+                    }
+                    int[] pt = a.pairTok[x];
+                    for (int q = 0; q < pt.length; q++)
+                        for (int e : bo) if (b.tok[e] == pt[q]) v = Math.max(v, 2 * value(RIGHT) + f[a.pairEnd[x][q] * nb + b.to[e]]);
+                    f[x * nb + y] = v;
+                }
+            // follow the best path, noting how each sentence token on it was heard
+            int[] ownMin = new int[wordCount], sharedMin = new int[want.size()], allMin = new int[want.size()];
+            Arrays.fill(ownMin, NONE);
+            Arrays.fill(sharedMin, NONE);
+            Arrays.fill(allMin, NONE);
+            int x = a.start, y = b.start;
+            while (x != na - 1 || y != nb - 1) {
+                int v = f[x * nb + y];
+                int[] bo = b.out[y];
+                step:
+                {
+                    int[] pt = a.pairTok[x];
+                    for (int q = 0; q < pt.length; q++)
+                        for (int e : bo)
+                            if (b.tok[e] == pt[q] && v == 2 * value(RIGHT) + f[a.pairEnd[x][q] * nb + b.to[e]]) {
+                                note(a.pairFirst[x][q], RIGHT, ownMin, sharedMin, allMin);
+                                note(a.pairSecond[x][q], RIGHT, ownMin, sharedMin, allMin);
+                                x = a.pairEnd[x][q];
+                                y = b.to[e];
+                                break step;
+                            }
+                    for (int d : a.out[x]) {
+                        int xd = a.to[d] * nb, ta = a.tok[d];
+                        int[] bp = b.pairTok[y];
+                        for (int q = 0; q < bp.length; q++)
+                            if (bp[q] == ta && v == value(RIGHT) + f[xd + b.pairEnd[y][q]]) {
+                                note(d, RIGHT, ownMin, sharedMin, allMin);
+                                x = a.to[d];
+                                y = b.pairEnd[y][q];
+                                break step;
+                            }
+                        for (int e : bo) {
+                            int s = same(ta, b.tok[e]);
+                            if (s > 0 && v == value(s) + f[xd + b.to[e]]) {
+                                note(d, s, ownMin, sharedMin, allMin);
+                                x = a.to[d];
+                                y = b.to[e];
+                                break step;
+                            }
+                        }
+                    }
+                    for (int d : a.out[x])
+                        if (v == f[a.to[d] * nb + y] - 1) {
+                            note(d, MISSED, ownMin, sharedMin, allMin);
+                            x = a.to[d];
+                            break step;
+                        }
+                    for (int e : bo)
+                        if (v == f[x * nb + b.to[e]]) {
+                            y = b.to[e];
+                            break step;
+                        }
+                    throw new IllegalStateException("no step");
+                }
+            }
+            // a word is as good as the worst token said for it (its own, or the reading's as a whole)
+            int[] marks = new int[wordCount];
+            for (int u = 0; u < want.size(); u++) {
+                Reading r = want.get(u);
+                for (int w = r.from; w < r.to && w < wordCount; w++) {
+                    int m = Math.min(ownMin[w], sharedMin[u]);
+                    if (m == NONE) m = allMin[u] == NONE ? MISSED : allMin[u];
+                    // the app is not sure how it is said: right if heard as written, else left out
+                    if (r.unsure && m != RIGHT) m = SKIPPED;
+                    marks[w] = m;
+                }
+            }
+            return marks;
+        }
+
+        private void note(int d, int mark, int[] ownMin, int[] sharedMin, int[] allMin) {
+            int u = a.reading[d], o = a.owner[d];
+            allMin[u] = Math.min(allMin[u], mark);
+            if (o < 0) sharedMin[u] = Math.min(sharedMin[u], mark);
+            else if (o < ownMin.length) ownMin[o] = Math.min(ownMin[o], mark);
+        }
+    }
+
+    /** No token said for a word yet (above every mark). */
+    private static final int NONE = 9;
 
     /** RIGHT, CLOSE or MISSED for two tokens. */
     private static int same(String want, String got, Lang lang) {
         if (want.equals(got)) return RIGHT;
         // only a longer word may be heard a sound off: short ones differ by a sound from other words (Haus, Hans)
         if (want.length() < 5 || got.length() < 4) return MISSED;
+        // a number (or a code like XR250) a digit off is another number, not nearly the same
+        if (hasDigit(want) || hasDigit(got)) return MISSED;
         double limit = want.length() <= 6 ? 1.0 : 1.6;
+        if (!nearEnough(want, got, limit)) return MISSED;
         return Spelling.distance(lang, got, want, limit) <= limit ? CLOSE : MISSED;
+    }
+
+    /**
+     * A quick test that rules out most pairs before the spelling distance (the slow part of scoring): in
+     * {@link Spelling#distance} a letter left out or added costs at least 0.4 and a letter changed at least
+     * 0.3; a change settles one letter that one word has more of than the other on each side, a letter left
+     * out or added one on one side, a swap none. So those counts give a cost the distance cannot be below.
+     */
+    private static boolean nearEnough(String a, String b, double limit) {
+        if (Math.abs(a.length() - b.length()) * 0.4 > limit) return false;
+        int[] count = new int[128];
+        int other = 0;
+        for (int i = 0; i < a.length(); i++) {
+            char c = a.charAt(i);
+            if (c < 128) count[c]++;
+            else other++;
+        }
+        for (int i = 0; i < b.length(); i++) {
+            char c = b.charAt(i);
+            if (c < 128) count[c]--;
+            else other--;
+        }
+        int more = 0, fewer = 0;
+        for (int k : count)
+            if (k > 0) more += k;
+            else fewer -= k;
+        // letters past ASCII are only counted together: a bound that is never too high
+        if (other > 0) more += other;
+        else fewer -= other;
+        // a changed letter settles one on each side (0.3 at least), one left out or added one side (0.4)
+        return Math.min(more, fewer) * 0.3 + Math.abs(more - fewer) * 0.4 <= limit;
+    }
+
+    private static boolean hasDigit(String s) {
+        for (int i = 0; i < s.length(); i++) if (Character.isDigit(s.charAt(i))) return true;
+        return false;
     }
 
     /** A word as the tokens it is said as: small letters, ä as ae, a number as its words. */
@@ -246,19 +515,104 @@ final class Shadowing {
 
     /**
      * One or a few written words (from, to: their places in {@link Stories#words}) and the ways they may be
-     * said, each a row of tokens; the first is the usual one. Unsure: the app does not know how they are said,
-     * so its one way is the words as written, and not hearing them is not counted.
+     * said, each a row of tokens; the first is the usual one. Owners: for each way, the written word each token
+     * says ("sieben Uhr dreißig": 7, Uhr, 30), so that a time said in part is marked in part; null, or -1 for
+     * a token, where the tokens say the words together ("halb acht"). Unsure: the app does not know how they
+     * are said, so its one way is the words as written, and not hearing them is not counted.
      */
     static final class Reading {
         final int from, to;
         final List<List<String>> ways;
+        final List<int[]> owners;
         final boolean unsure;
 
-        Reading(int from, int to, List<List<String>> ways, boolean unsure) {
+        Reading(int from, int to, Ways ways, boolean unsure) {
             this.from = from;
             this.to = to;
-            this.ways = ways;
+            this.ways = ways.tokens;
+            this.owners = ways.owners;
             this.unsure = unsure;
+        }
+    }
+
+    /** Ways to say something, each with the written word of each token (null: the words together). */
+    static final class Ways {
+        final List<List<String>> tokens = new ArrayList<>();
+        final List<int[]> owners = new ArrayList<>();
+
+        Ways() {}
+
+        Ways(List<List<String>> plain) {
+            for (List<String> t : plain) add(t, null);
+        }
+
+        Ways add(List<String> t, int[] o) {
+            tokens.add(t);
+            owners.add(o);
+            return this;
+        }
+
+        Ways add(List<String> t) {
+            return add(t, null);
+        }
+
+        /** Tokens all said for one written word. */
+        Ways add(List<String> t, int word) {
+            int[] o = new int[t.size()];
+            Arrays.fill(o, word);
+            return add(t, o);
+        }
+
+        Ways addAll(Ways w) {
+            for (int i = 0; i < w.tokens.size(); i++) add(w.tokens.get(i), w.owners.get(i));
+            return this;
+        }
+
+        Ways addAll(List<List<String>> plain) {
+            for (List<String> t : plain) add(t, null);
+            return this;
+        }
+
+        /** Each way of this followed by each way of {@code b}. */
+        Ways then(Ways b) {
+            Ways out = new Ways();
+            for (int i = 0; i < tokens.size(); i++)
+                for (int j = 0; j < b.tokens.size(); j++) {
+                    int[] x = owners.get(i), y = b.owners.get(j);
+                    int[] o = null;
+                    if (x != null || y != null) {
+                        o = new int[tokens.get(i).size() + b.tokens.get(j).size()];
+                        Arrays.fill(o, -1);
+                        if (x != null) System.arraycopy(x, 0, o, 0, x.length);
+                        if (y != null) System.arraycopy(y, 0, o, tokens.get(i).size(), y.length);
+                    }
+                    out.add(join(tokens.get(i), b.tokens.get(j)), o);
+                }
+            return out;
+        }
+    }
+
+    /** Tokens of a way put together part by part, each part said for one written word (-1: for the words together). */
+    private static final class Said {
+        final List<String> tokens = new ArrayList<>();
+        final List<Integer> owners = new ArrayList<>();
+
+        Said put(List<String> t, int word) {
+            for (String x : t) {
+                tokens.add(x);
+                owners.add(word);
+            }
+            return this;
+        }
+
+        Said put(String phrase, int word) {
+            return put(said(phrase), word);
+        }
+
+        void into(Ways w) {
+            int[] o = new int[owners.size()];
+            for (int i = 0; i < o.length; i++) o[i] = owners.get(i);
+            w.add(tokens, o);
         }
     }
 
@@ -358,25 +712,36 @@ final class Shadowing {
             return i + 1 < size() && after(i).trim().isEmpty() && !after(i).isEmpty();
         }
 
-        void add(int from, int to, List<List<String>> ways, boolean unsure) {
-            List<List<String>> clean = new ArrayList<>();
-            for (List<String> w : ways) if (!w.isEmpty() && !clean.contains(w)) clean.add(w);
-            if (clean.isEmpty()) {
+        void add(int from, int to, Ways ways, boolean unsure) {
+            Ways clean = new Ways();
+            Set<String> seen = new HashSet<>();
+            for (int i = 0; i < ways.tokens.size(); i++) {
+                List<String> w = ways.tokens.get(i);
+                int[] o = ways.owners.get(i);
+                if (!w.isEmpty() && seen.add(w + Arrays.toString(o))) clean.add(w, o);
+            }
+            if (clean.tokens.isEmpty()) {
                 unsure(from, to);
                 return;
             }
             out.add(new Reading(from, to, clean, unsure));
         }
 
-        void add(int from, int to, List<List<String>> ways) {
+        void add(int from, int to, Ways ways) {
             add(from, to, ways, false);
         }
 
-        /** The words as written, scored only if heard so. */
+        void add(int from, int to, List<List<String>> ways) {
+            add(from, to, new Ways(ways), false);
+        }
+
+        /** The words as written, scored only if heard so; each its own token, so that one heard is right. */
         void unsure(int from, int to) {
-            List<String> literal = new ArrayList<>();
-            for (int i = from; i < to; i++) literal.add(fold(word(i).replaceAll("['’\\-]", "")));
-            out.add(new Reading(from, to, one(literal), true));
+            Said literal = new Said();
+            for (int i = from; i < to; i++) literal.put(Arrays.asList(fold(word(i).replaceAll("['’\\-]", ""))), i);
+            Ways w = new Ways();
+            literal.into(w);
+            out.add(new Reading(from, to, w, true));
         }
 
         // ---- abbreviations
@@ -397,6 +762,8 @@ final class Shadowing {
                 if (!dot && !(lang == Lang.EN && parts.length == 1 && NO_DOT_EN.contains(a[0]))) continue;
                 List<List<String>> ways = new ArrayList<>();
                 for (String s : a[1].split("\\|")) ways.add(said(s));
+                // the recogniser may write the letters without their dots: "usw", "vs", "z B" (or "zB", one token)
+                ways.add(Arrays.asList(parts));
                 add(i, last + 1, ways);
                 return parts.length;
             }
@@ -460,7 +827,7 @@ final class Shadowing {
                     String next = word(last + 1);
                     boolean sure = BEFORE_TIME.contains(word(i - 1)) || next.equals("uhr") || next.equals("am") || next.equals("pm")
                             || ((next.equals("a") || next.equals("p")) && after(last + 1).startsWith("."));
-                    return time(i, (int) w, Integer.parseInt(frac), sure ? null : decimal(w, frac, sep));
+                    return time(i, (int) w, Integer.parseInt(frac), sure ? null : new Ways(decimal(w, frac, sep)));
                 }
                 // a comma in English is not a decimal point: "3,5" is not sure
                 if (lang == Lang.EN && sep == ',') return glued(i, last);
@@ -478,6 +845,7 @@ final class Shadowing {
             // "May 3" is said "May third" as often as "May three"
             if (lang == Lang.EN && MONTHS_EN.contains(word(i - 1)) && w >= 1 && w <= 31 && before(i).trim().isEmpty())
                 ways.add(said(Numbers.ordinal(w, Lang.EN)));
+            ways.add(digitsAsWritten(i));
             add(i, i + 1, ways);
             return 1;
         }
@@ -500,17 +868,30 @@ final class Shadowing {
             return k + 1 - i;
         }
 
-        /** German "3." is "dritte(n)": sure after "am", "der", before a month or a small word; at the end "3" itself. */
+        /**
+         * German "3." is "dritte(n)": sure after "am", "der", before a month or a small word. At the end of the
+         * sentence the dot may only end it: "Er ist 3.", "seit 2010.", "bis 3." are the number; after "am", "der"
+         * the ordinal too ("ab dem 3."). The digits as written also count: the recogniser may leave out the dot.
+         */
         int germanOrdinal(int i, long n) {
             List<List<String>> ways = germanOrdinals(n);
             boolean end = i + 1 >= size();
             String next = words.get(Math.min(i + 1, size() - 1));
             boolean sure = BEFORE_ORDINAL.contains(word(i - 1))
                     || (!end && (MONTHS_DE.contains(fold(word(i + 1))) || Character.isLowerCase(next.charAt(0))));
-            if (end && !BEFORE_ORDINAL.contains(word(i - 1))) ways = numbers(n, true);   // "Er ist 3." — the sentence ends
-            else if (!sure) ways.addAll(numbers(n, true));                                // either reading is right
+            if (end) {
+                List<List<String>> ordinals = ways;
+                ways = numbers(n, true);
+                if (BEFORE_ORDINAL.contains(word(i - 1))) ways.addAll(ordinals);
+            } else if (!sure) ways.addAll(numbers(n, true));                                // either reading is right
+            ways.add(digitsAsWritten(i));
             add(i, i + 1, ways);
             return 1;
+        }
+
+        /** Digits as one token as written ("3"): heard so, they are the same number however it is said. */
+        List<String> digitsAsWritten(int i) {
+            return Arrays.asList(words.get(i));
         }
 
         List<List<String>> germanOrdinals(long n) {
@@ -527,40 +908,51 @@ final class Shadowing {
                     || words.get(i + 1).length() > 2 || !after(i + 1).startsWith(".")) return 0;
             int d = num(i), mo = num(i + 1);
             if (d < 1 || d > 31 || mo < 1 || mo > 12) return 0;
-            List<List<String>> months = germanOrdinals(mo);
-            months.add(said(MONTHS_DE.get(mo - 1)));
-            List<List<String>> ways = cross(germanOrdinals(d), months);
+            Ways days = new Ways(), months = new Ways();
+            for (List<String> t : germanOrdinals(d)) days.add(t, i);
+            for (List<String> t : germanOrdinals(mo)) months.add(t, i + 1);
+            months.add(said(MONTHS_DE.get(mo - 1)), i + 1);
+            Ways ways = days.then(months);
             int to = i + 2;
             if (digits(i + 2) && after(i + 1).matches("\\.\\s?") && (words.get(i + 2).length() == 4 || words.get(i + 2).length() == 2)) {
                 long y = num(i + 2);
-                List<List<String>> years = numbers(y, true);
-                if (y < 100) years.add(said(Numbers.words(2000 + y, Lang.DE)));
-                ways = cross(ways, years);
+                Ways years = new Ways();
+                for (List<String> t : numbers(y, true)) years.add(t, i + 2);
+                if (y < 100) years.add(said(Numbers.words(2000 + y, Lang.DE)), i + 2);
+                ways = ways.then(years);
                 to = i + 3;
-            }
+            } else if (words.get(i + 1).length() == 2 && d <= 24 && BEFORE_TIME.contains(word(i - 1)))
+                // "um 8.10." at the end of a sentence: the dot ends it, and 8.10 is a time (after "ab", "bis" either)
+                return time(i, d, mo, ways);
             add(i, to, ways);
             return to - i;
         }
 
-        /** The ways of hour:minute, with the word "Uhr" after it; {@code others}: other readings that are also right. */
-        int time(int i, int h, int m, List<List<String>> others) {
+        /**
+         * The ways of hour:minute, with the word "Uhr" after it; {@code others}: other readings that are also
+         * right. Hour, minute and "Uhr" said one by one are each the token of its written word, so "sieben Uhr"
+         * for "7:30 Uhr" is 7 and Uhr right, 30 missed; "halb acht" says them together.
+         */
+        int time(int i, int h, int m, Ways others) {
             int to = i + 2;
             boolean uhr = lang == Lang.DE && word(i + 2).equals("uhr") && spaceAfter(i + 1);
             if (uhr) to++;
-            List<List<String>> ways = new ArrayList<>();
+            int hw = i, mw = i + 1, uw = uhr ? i + 2 : -1;
+            Ways ways = new Ways();
             int h12 = h % 12 == 0 ? 12 : h % 12, next = (h + 1) % 12 == 0 ? 12 : (h + 1) % 12;
             List<Integer> hours = new ArrayList<>(Arrays.asList(h));
             if (h12 != h) hours.add(h12);
             if (lang == Lang.DE) {
-                for (int hh : hours) {
-                    if (m == 0) {
-                        ways.add(said(Numbers.words(hh, lang) + " uhr"));
-                        if (!uhr) ways.add(said(Numbers.words(hh, lang)));
-                    } else {
-                        ways.add(said(Numbers.words(hh, lang) + " uhr " + Numbers.words(m, lang)));
-                        ways.add(said(Numbers.words(hh, lang) + " " + Numbers.words(m, lang)));
+                for (int hh : hours)
+                    for (String c : hourWords(hh)) {
+                        if (m == 0) {
+                            new Said().put(c, hw).put("uhr", uw).into(ways);
+                            if (!uhr) new Said().put(c, hw).into(ways);
+                        } else {
+                            new Said().put(c, hw).put("uhr", uw).put(Numbers.words(m, lang), mw).into(ways);
+                            new Said().put(c, hw).put(Numbers.words(m, lang), mw).into(ways);
+                        }
                     }
-                }
                 String n = Numbers.words(next, lang), c = Numbers.words(h12, lang);
                 switch (m) {
                     case 0: break;
@@ -577,12 +969,12 @@ final class Shadowing {
                 for (int hh : hours) {
                     String c = Numbers.words(hh, lang);
                     if (m == 0) {
-                        ways.add(said(c + " o'clock"));
-                        ways.add(said(c));
+                        new Said().put(c, hw).put("o'clock", -1).into(ways);
+                        new Said().put(c, hw).into(ways);
                     } else if (m < 10) {
-                        ways.add(said(c + " oh " + Numbers.words(m, lang)));
-                        ways.add(said(c + " zero " + Numbers.words(m, lang)));
-                    } else ways.add(said(c + " " + Numbers.words(m, lang)));
+                        new Said().put(c, hw).put("oh " + Numbers.words(m, lang), mw).into(ways);
+                        new Said().put(c, hw).put("zero " + Numbers.words(m, lang), mw).into(ways);
+                    } else new Said().put(c, hw).put(Numbers.words(m, lang), mw).into(ways);
                 }
                 String n = Numbers.words(next, lang), c = Numbers.words(h12, lang);
                 switch (m) {
@@ -598,6 +990,22 @@ final class Shadowing {
             if (others != null) ways.addAll(others);
             add(i, to, ways);
             return to - i;
+        }
+
+        /** An hour as said before "Uhr": "ein Uhr", not "eins Uhr" (both are heard). */
+        List<String> hourWords(int h) {
+            List<String> out = new ArrayList<>();
+            out.add(Numbers.words(h, lang));
+            if (lang == Lang.DE && h == 1) out.add("ein");
+            return out;
+        }
+
+        /** A whole number before a unit ("Euro", "Komma"): German 1 also "ein", "eine", "einen". */
+        List<List<String>> cardinals(long n) {
+            List<List<String>> out = new ArrayList<>();
+            out.add(said(Numbers.words(n, lang)));
+            if (lang == Lang.DE && n == 1) for (String e : new String[]{"ein", "eine", "einen"}) out.add(said(e));
+            return out;
         }
 
         /** A whole number: its words; a year also as a year (1999 → nineteen ninety-nine); German 1 also "ein". */
@@ -617,10 +1025,12 @@ final class Shadowing {
             List<String> digits = new ArrayList<>();
             for (char c : frac.toCharArray()) digits.addAll(said(Numbers.words(c - '0', lang)));
             if (lang == Lang.DE) {
-                ways.add(join(whole, join(said("komma"), digits)));
-                if (sep == '.') ways.add(join(whole, join(said("punkt"), digits)));
-                // "3,25" is also said "drei Komma fünfundzwanzig"
-                if (frac.length() == 2 && frac.charAt(0) != '0') ways.add(join(whole, join(said("komma"), said(Numbers.words(Integer.parseInt(frac), lang)))));
+                for (List<String> wh : cardinals(w)) {
+                    ways.add(join(wh, join(said("komma"), digits)));
+                    if (sep == '.') ways.add(join(wh, join(said("punkt"), digits)));
+                    // "3,25" is also said "drei Komma fünfundzwanzig"
+                    if (frac.length() == 2 && frac.charAt(0) != '0') ways.add(join(wh, join(said("komma"), said(Numbers.words(Integer.parseInt(frac), lang)))));
+                }
             } else {
                 ways.add(join(whole, join(said("point"), digits)));
                 if (w == 0) ways.add(join(said("point"), digits));
@@ -649,13 +1059,15 @@ final class Shadowing {
             if (frac.length() == 2) {
                 int c = Integer.parseInt(frac);
                 List<String> cw = said(Numbers.words(c, lang));
-                for (String n : names) {
-                    if (c == 0) ways.add(join(whole, said(n)));
-                    else {
-                        ways.add(join(whole, join(said(n), cw)));
-                        for (String ct : cents) ways.add(join(whole, join(said(n + " " + and), join(cw, said(ct)))));
+                // "1,50 €": "einen Euro fünfzig", "ein Euro fünfzig", "eins fünfzig"
+                for (List<String> wh : cardinals(w))
+                    for (String n : names) {
+                        if (c == 0) ways.add(join(wh, said(n)));
+                        else {
+                            ways.add(join(wh, join(said(n), cw)));
+                            for (String ct : cents) ways.add(join(wh, join(said(n + " " + and), join(cw, said(ct)))));
+                        }
                     }
-                }
                 if (c > 0) ways.add(join(whole, cw));
                 if (w == 0 && c > 0) for (String ct : cents) ways.add(join(cw, said(ct)));
             }
@@ -703,12 +1115,6 @@ final class Shadowing {
     private static List<String> join(List<String> a, List<String> b) {
         List<String> out = new ArrayList<>(a);
         out.addAll(b);
-        return out;
-    }
-
-    private static List<List<String>> cross(List<List<String>> a, List<List<String>> b) {
-        List<List<String>> out = new ArrayList<>();
-        for (List<String> x : a) for (List<String> y : b) out.add(join(x, y));
         return out;
     }
 }
