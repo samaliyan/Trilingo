@@ -98,6 +98,10 @@ final class GermanCase {
         if (singular && plural) plural = g != 1 && (low.equals("die") || n.ending.equals("e") && !n.definite);
         n.weak = weakForm(info);
         n.base = info.noun;
+        // der Studenten, einer der Kollegen, unserer Kunden: the genitive plural (Die Zahl der Studenten), or a
+        // relative pronoun before a plural (der Lehrer, der Studenten unterrichtet); never the nominative singular,
+        // so left alone
+        if (n.weak != null && noun.text.equals(n.weak) && (low.equals("der") || n.ending.equals("er"))) return null;
         if (n.weak != null && noun.text.equals(n.weak)) {
             // Touristen is also the singular outside the nominative: plural only after die, meine, keine …;
             // after den, meinen … it may be either (den Touristen: accusative singular or dative plural)
@@ -116,15 +120,25 @@ final class GermanCase {
             "hirt", "pilot", "architekt", "chirurg", "idiot", "patriot", "bandit", "satellit", "favorit"};
 
     /**
+     * Masculine nouns of the noun list with a weak noun's ending and plural that are not weak (der Spant, des
+     * Spants) or are listed with the wrong gender (die Elbe, die Spaßbremse): a false finding is worse than a
+     * missed one.
+     */
+    private static final Set<String> NOT_WEAK = LearnerCheck.set("spant", "live", "elbe", "pinotage", "spassbremse",
+            "zelte", "torrente");
+
+    /**
      * The form of a weak masculine noun outside the nominative singular (Tourist → Touristen, Kollege → Kollegen),
      * or null. Only where the plural is the noun and -(e)n and its ending is one of weak nouns: der Staat, dem
-     * Staat and der Professor, dem Professor have such a plural too, but are not weak.
+     * Staat and der Professor, dem Professor have such a plural too, but are not weak. Not der See and its
+     * compounds (dem Stausee, im Baggersee): strong in the singular, though their plural is Seen.
      */
     static String weakForm(Nouns.Info info) {
         if (info.genders.size() != 1 || !info.genders.get(0).equals("m")) return null;
         String n = info.noun, pl = info.plural(), low = lower(n);
         if (!pl.equals(n + "n") && !pl.equals(n + "en")) return null;
         if (low.endsWith("staat") || low.endsWith("magnet")) return null;      // dem Staat; dem Magnet or Magneten
+        if (low.endsWith("ee") || NOT_WEAK.contains(low)) return null;          // dem Stausee
         if (low.endsWith("e")) return pl;                                       // der Kollege, Junge, Name
         for (String e : WEAK_ENDINGS) if (low.endsWith(e)) return pl;
         return null;

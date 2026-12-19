@@ -458,6 +458,9 @@ final class LearnerCheck {
             if (n == null || n.pluralOnly) return null;
             boolean one = cl.get(1).text.equals(n.noun), many = n.plurals.contains(cl.get(1).text);
             if (one == many) return null;
+            // der, dieser … with a plural is no subject: a genitive (Die Zahl der Kinder) or a relative pronoun
+            // before the object (der Lehrer, der Studenten unterrichtet)
+            if (many && !subj.low.matches("die|meine|deine|seine|ihre|unsere|eure|diese")) return null;
             p = many ? 1 << 5 : 1 << 2;
             who = subj.text + " " + cl.get(1).text;
             x = cl.get(2);

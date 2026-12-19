@@ -32,6 +32,7 @@ public class EngineFixTest {
         germanVerbs();
         englishNumbers();
         persianCompounds();
+        reviewOfFixes();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -199,7 +200,92 @@ public class EngineFixTest {
         eq("خانه بسازد", Conjugation.of(Lang.FA, "خانه ساختن").tense("Subjunctive").form(2), "خانه بسازد");
         eq("کار کند", Conjugation.of(Lang.FA, "کار کردن").tense("Subjunctive").form(2), "کار کند unchanged");
         eq("حرف بزند", Conjugation.of(Lang.FA, "حرف زدن").tense("Subjunctive").form(2), "حرف بزند unchanged");
-        ok(Examples.hasVerb(Examples.lemmas("آب باید به بخار تبدیل گردد", Lang.FA), "تبدیل گشتن"), "تبدیل گردد found");
-        ok(Examples.hasVerb(Examples.lemmas("باید او را آزاد سازد", Lang.FA), "آزاد ساختن"), "آزاد سازد found");
+        // the light forms through the conjugation itself, with words before the compound (به بخار, او را)
+        c = Conjugation.of(Lang.FA, "به بخار تبدیل گشتن");
+        eq("به بخار تبدیل گردد", c.tense("Subjunctive").form(2), "به بخار تبدیل گردد");
+        eq("به بخار تبدیل گردم", c.tense("Subjunctive").form(0), "به بخار تبدیل گردم");
+        c = Conjugation.of(Lang.FA, "او را آزاد ساختن");
+        eq("او را آزاد سازد", c.tense("Subjunctive").form(2), "او را آزاد سازد");
+        eq("او را آزاد ساز", c.tense("Imperative").form(0), "او را آزاد ساز");
+    }
+
+    // ------------------------------------------------------------------ review of these fixes
+
+    /** Subjunctive (3rd person singular) and du-imperative of a Persian verb phrase. */
+    static String fa(String inf) {
+        Conjugation c = Conjugation.of(Lang.FA, inf);
+        return c == null ? null : c.tense("Subjunctive").form(2) + " / " + c.tense("Imperative").form(0);
+    }
+
+    static void reviewOfFixes() throws IOException {
+        LearnerCheck.Words w = LearnerCheck.words(Dict.read(Lang.DE, new FileInputStream(A + "dict_de.txt")),
+                Nouns.read(new FileInputStream(A + "de_nouns.txt")));
+        // der + the -(e)n form of a weak noun is the genitive plural (or a relative pronoun before a plural): right
+        String[] right = {"Die Zahl der Studenten steigt.", "Die Koffer der Touristen sind schwer.",
+                "Die Wünsche der Kunden sind wichtig.", "Einer der Studenten ist krank.", "Keiner der Kollegen kommt.",
+                "Die Rechte der Menschen sind wichtig.", "Die Kinder der Nachbarn spielen.",
+                "Ich kenne die Namen der Kollegen.", "Die Hälfte der Patienten ist geheilt.",
+                "Die Rechte der jungen Studenten sind wichtig.", "Das ist der Lehrer, der Studenten unterrichtet.",
+                "Das ist der Lehrer, der Kinder unterrichtet.",
+                "Die Meinung unserer Kollegen ist wichtig.", "Die Arbeit der Polizisten ist schwer.",
+                // compounds of der See are not weak nouns
+                "Wir schwimmen in dem Stausee.", "Wir schwimmen im Baggersee.", "Ich wohne an dem Bergsee.",
+                "Wir baden in dem Badesee.", "Ich sehe den Salzsee.", "Wir wohnen an dem Binnensee."};
+        for (String r : right) eq("[]", String.valueOf(LearnerCheck.check(r, Lang.DE, w)), "right: " + r);
+        eq("Die Kinder spielen.", fixed("Die Kinder spielt.", w), "plural subject agreement still checked");
+        // still found: the weak noun's ending where the case is sure
+        eq("Ich helfe dem Studenten.", fixed("Ich helfe dem Student.", w), "dem Student still fixed");
+        eq("Ich sehe den Kollegen.", fixed("Ich sehe den Kollege.", w), "den Kollege still fixed");
+        // weak-noun detection: no -see compound, no word of the noun list that is not one
+        for (String n : new String[]{"Stausee", "Baggersee", "Bergsee", "Badesee", "Salzsee", "Binnensee", "Live",
+                "Elbe", "Pinotage", "Spassbremse", "Spant", "Staat", "Professor"}) {
+            Nouns.Info i = w.noun(n);
+            eq(null, i == null ? null : GermanCase.weakForm(i), "not weak: " + n);
+        }
+        for (String n : new String[]{"Tourist", "Kollege", "Student", "Name", "Junge", "Biologe", "Kunde", "Nachbar"}) {
+            Nouns.Info i = w.noun(n);
+            ok(i != null && GermanCase.weakForm(i) != null, "weak: " + n);
+        }
+
+        // adjectives that look like a participle of a prefixed wissen: there is no bewissen or unterbewissen
+        for (String a : new String[]{"bewusst", "unterbewusst", "unbewusst", "selbstbewusst"}) {
+            eq(null, GermanVerbs.knownLemma(a), "no verb: " + a);
+            eq(null, GermanVerbs.strongParticiple(a), "no participle: " + a);
+        }
+        eq("wissen", GermanVerbs.lemma("gewusst"), "gewusst → wissen");
+        eq("bekennen", GermanVerbs.knownLemma("bekannt"), "bekannt: participle of bekennen");
+        eq("verschwinden", GermanVerbs.knownLemma("verschwunden"), "verschwunden → verschwinden");
+        eq("einschlafen", GermanVerbs.lemma("eingeschlafen"), "eingeschlafen unchanged");
+        eq("[]", String.valueOf(LearnerCheck.check("Das ist mir bewusst.", Lang.DE, w)), "right: Das ist mir bewusst.");
+        // ent- verbs of motion take sein
+        eq("ist entschwunden", tense("entschwinden", "Perfect", 2), "entschwinden with sein");
+        eq("ist verschwunden", tense("verschwinden", "Perfect", 2), "verschwinden with sein");
+        eq("ist entsprungen", tense("entspringen", "Perfect", 2), "entspringen with sein");
+        eq("ist entglitten", tense("entgleiten", "Perfect", 2), "entgleiten with sein");
+        // umschlingen is inseparable: umschlang, umschlungen
+        eq("umschlang", tense("umschlingen", "Simple past", 2), "umschlingen past");
+        eq("umschlungen", info("umschlingen", "Participle"), "umschlingen participle");
+        eq("umwarb", tense("umwerben", "Simple past", 2), "umwerben past");
+        eq("umgezogen", info("umziehen", "Participle"), "umziehen still separable");
+
+        // Persian گشتن / ساختن: the full verb (with ب) unless the word before forms a formal compound with it
+        String[][] full = {
+                {"اتاق را گشتن", "اتاق را بگردد / اتاق را بگرد"}, {"دنیا را گشتن", "دنیا را بگردد / دنیا را بگرد"},
+                {"دنبالش گشتن", "دنبالش بگردد / دنبالش بگرد"}, {"خوب گشتن", "خوب بگردد / خوب بگرد"},
+                {"بیشتر گشتن", "بیشتر بگردد / بیشتر بگرد"}, {"همه جا گشتن", "همه جا بگردد / همه جا بگرد"},
+                {"در شهر گشتن", "در شهر بگردد / در شهر بگرد"}, {"جیب‌هایش را گشتن", "جیب‌هایش را بگردد / جیب‌هایش را بگرد"},
+                {"با هم ساختن", "با هم بسازد / با هم بساز"}, {"با او ساختن", "با او بسازد / با او بساز"},
+                {"سد ساختن", "سد بسازد / سد بساز"}, {"مدرسه ساختن", "مدرسه بسازد / مدرسه بساز"},
+                {"کیک ساختن", "کیک بسازد / کیک بساز"}, {"ویدیو ساختن", "ویدیو بسازد / ویدیو بساز"},
+                {"برنامه ساختن", "برنامه بسازد / برنامه بساز"}, {"آینده را ساختن", "آینده را بسازد / آینده را بساز"},
+                {"یک خانه ساختن", "یک خانه بسازد / یک خانه بساز"}, {"گشتن", "بگردد / بگرد"}, {"ساختن", "بسازد / بساز"}};
+        for (String[] f : full) eq(f[1], fa(f[0]), "full verb: " + f[0]);
+        String[][] light = {
+                {"تبدیل گشتن", "تبدیل گردد / تبدیل گرد"}, {"ناامید گشتن", "ناامید گردد / ناامید گرد"},
+                {"پدیدار گشتن", "پدیدار گردد / پدیدار گرد"}, {"منحرف ساختن", "منحرف سازد / منحرف ساز"},
+                {"آزاد ساختن", "آزاد سازد / آزاد ساز"}, {"روشن ساختن", "روشن سازد / روشن ساز"},
+                {"ناپدید گشتن", "ناپدید گردد / ناپدید گرد"}, {"فراهم ساختن", "فراهم سازد / فراهم ساز"},
+                {"مکشوف ساختن", "مکشوف سازد / مکشوف ساز"}, {"پیدا گشتن", "پیدا گردد / پیدا گرد"}};
+        for (String[] f : light) eq(f[1], fa(f[0]), "formal compound: " + f[0]);
     }
 }

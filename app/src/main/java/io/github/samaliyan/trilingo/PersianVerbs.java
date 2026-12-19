@@ -320,23 +320,37 @@ final class PersianVerbs {
     private static final java.util.Set<String> LIGHT = new java.util.HashSet<>(java.util.Arrays.asList(
             "کردن", "شدن", "نمودن", "گردیدن"));
     /**
-     * Formal light verbs: گشتن for شدن and ساختن for کردن after an adjective or a verbal noun take no ب either
-     * (تبدیل گردد، آزاد سازد). As full verbs they do: دنبال چیزی بگردم (search), ول بگردم (wander), خانه / فیلم
-     * بسازم (build, make), so those words keep ب.
+     * Formal light verbs: گشتن for شدن and ساختن for کردن take no ب after a word they form a formal compound with
+     * (تبدیل گردد، آزاد سازد). Everywhere else they are full verbs and keep it: search, wander (اتاق را بگردد،
+     * دنبالش بگردد، خوب بگردد), build, make, get along (سد بسازد، کیک بسازد، با هم بسازند). So the compound is
+     * known only after the words below; a wrong ب in a rare compound is a smaller mistake than a missing one in
+     * the everyday verb.
      */
-    private static final java.util.Set<String> FORMAL_LIGHT = new java.util.HashSet<>(java.util.Arrays.asList(
-            "گشتن", "ساختن"));
-    private static final java.util.Set<String> NOT_LIGHT_BEFORE = new java.util.HashSet<>(java.util.Arrays.asList(
-            "دنبال", "ول", "دور", "خانه", "فیلم", "ساختمان", "بنا", "پل", "جاده", "آهنگ", "مدل", "لانه", "کشتی",
-            "مجسمه", "ماشین", "دیوار", "شهر", "غذا", "چیزی", "فیلمی"));
+    private static final java.util.Map<String, java.util.Set<String>> FORMAL_LIGHT = new java.util.HashMap<>();
+    static {
+        FORMAL_LIGHT.put("گشتن", new java.util.HashSet<>(java.util.Arrays.asList(
+                "تبدیل", "مبدل", "آزاد", "منحرف", "ناامید", "نومید", "مأیوس", "مایوس", "پدیدار", "ناپدید", "پیدا",
+                "نمایان", "آشکار", "ظاهر", "منجر", "منتهی", "موجب", "باعث", "سبب", "پشیمان", "نائل", "نایل",
+                "رهسپار", "محروم", "متوجه", "مشخص", "معلوم", "حاصل", "واقع", "برقرار", "دگرگون", "سرازیر",
+                "متولد", "شکوفا", "خشنود", "غمگین", "مطلع", "آگاه", "فراهم", "میسر", "برطرف", "مستقر", "مکشوف")));
+        FORMAL_LIGHT.put("ساختن", new java.util.HashSet<>(java.util.Arrays.asList(
+                "آزاد", "مبدل", "منحرف", "ناامید", "نومید", "مأیوس", "مایوس", "پدیدار", "ناپدید", "نمایان",
+                "آشکار", "روشن", "مشخص", "معلوم", "آگاه", "مطلع", "فراهم", "برآورده", "محروم", "مجبور", "وادار",
+                "ناگزیر", "قادر", "متوجه", "آماده", "خاطرنشان", "متقاعد", "منتشر", "مستقر", "برقرار", "برطرف",
+                "میسر", "ممکن", "دگرگون", "خشنود", "غمگین", "رها", "مسلح", "مجهز", "متمایز", "سرگرم", "مشغول",
+                "مکشوف", "بیجرات", "بی\u200cجرات", "بی\u200cجرأت")));
+    }
 
-    /** Whether the verb is light after the words before it (کار کردن, تبدیل گشتن; not دنبال چیزی گشتن). */
+    /**
+     * Whether the verb is light after the words before it (کار کردن, تبدیل گشتن; not اتاق را گشتن). For گشتن and
+     * ساختن the word right before the verb decides: را there makes it the object of the full verb.
+     */
     private static boolean light(String before, String verb) {
-        if (before.trim().isEmpty()) return false;
+        String b = before.trim();
+        if (b.isEmpty()) return false;
         if (LIGHT.contains(verb)) return true;
-        if (!FORMAL_LIGHT.contains(verb)) return false;
-        for (String w : before.trim().split("[ \u200c]+")) if (NOT_LIGHT_BEFORE.contains(w)) return false;
-        return true;
+        java.util.Set<String> words = FORMAL_LIGHT.get(verb);
+        return words != null && words.contains(b.substring(b.lastIndexOf(' ') + 1));
     }
     /** Verbs that take ب after the preverb در: دربیایم، دربیاورم، دربروم، دربیفتم. */
     private static final java.util.Set<String> DAR_BE = new java.util.HashSet<>(java.util.Arrays.asList(

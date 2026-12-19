@@ -156,7 +156,7 @@ final class GermanVerbs {
             "durchsuchen", "durchqueren", "durchschauen", "durchdenken", "durchleben", "durchdringen",
             "durchlöchern", "durchforsten", "durchkreuzen",
             "umarmen", "umgeben", "umfassen", "umringen", "umrunden", "umzingeln", "umkreisen", "umschreiben",
-            "umhüllen", "umklammern", "umrahmen", "umsorgen",
+            "umhüllen", "umklammern", "umrahmen", "umsorgen", "umschlingen", "umwerben", "umgarnen", "umfangen",
             "wiederholen", "vollenden", "vollziehen", "vollbringen", "vollstrecken"));
 
     /**
@@ -241,7 +241,8 @@ final class GermanVerbs {
             "erkranken", "verhungern", "verkommen", "verdursten", "entgehen", "zergehen", "geraten", "gelangen",
             "missraten", "entfallen", "entlaufen", "entweichen", "entgleisen", "versinken", "erfrieren",
             "verwelken", "erröten", "erblinden", "verstummen", "erstarren", "marschieren", "kentern", "abhauen", "auferstehen", "verbleiben", "heimkehren", "wiederkehren",
-            "einkehren"));
+            "einkehren", "entschwinden", "entgleiten", "entspringen", "entsteigen", "entfliegen", "entwachsen",
+            "enteilen", "entschweben"));
 
     // ------------------------------------------------------------------ analysis
 
@@ -658,7 +659,7 @@ final class GermanVerbs {
                 for (String in : INSEPARABLE) {
                     if (in.equals("ge") || !rest.startsWith(in) || rest.length() <= in.length() + 3) continue;
                     String inf = pp.get("ge" + rest.substring(in.length()));
-                    if (inf == null || inf.startsWith("ge")) continue;
+                    if (inf == null || inf.startsWith("ge") || NO_INSEPARABLE.contains(inf)) continue;
                     Conjugation c = conjugate(pre + in + inf);
                     if (c == null) continue;
                     for (Conjugation.Info i : c.info) if (i.label.equals("Participle") && i.value.equals(w)) return pre + in + inf;
@@ -677,7 +678,7 @@ final class GermanVerbs {
                 String rest = w.substring(pre.length());
                 if (rest.startsWith("ge") || pre.equals("ge")) continue;
                 String inf = pp.get("ge" + rest);
-                if (inf == null) continue;
+                if (inf == null || NO_INSEPARABLE.contains(inf)) continue;
                 if (inf.startsWith("ge") && !participle(inf).startsWith("gege")) continue; // gelingen: miss|lungen
                 if (group == BOTH && !inseparable(pre + inf, pre)) continue;
                 if (!isInfinitive(pre + inf)) continue;                                // verwesen is not ver|sein
@@ -686,6 +687,12 @@ final class GermanVerbs {
         }
         return null;
     }
+
+    /**
+     * Strong verbs with no inseparable-prefix verb: bewusst and unterbewusst are adjectives, not participles of a
+     * bewissen or unterbewissen.
+     */
+    private static final Set<String> NO_INSEPARABLE = new HashSet<>(Arrays.asList("wissen"));
 
     /** Adjectives that look like a participle with two prefixes (ein|ver|standen). */
     private static final Set<String> NOT_PARTICIPLES = new HashSet<>(Arrays.asList("einverstanden"));
