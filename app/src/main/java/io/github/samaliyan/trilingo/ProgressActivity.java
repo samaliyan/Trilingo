@@ -100,8 +100,7 @@ public final class ProgressActivity extends Activity {
         c.addView(total, Page.full(0, ui.dp(12)));
         // what is coming: the same day boundaries as the review itself
         int[] ahead = nb.forecast(now, 7);
-        int week = 0;
-        for (int v : ahead) week += v;
+        int week = Notebook.total(ahead);
         TextView coming = ui.text(14, ui.sub, Ui.REGULAR);
         coming.setText(getString(R.string.progress_forecast, ahead[0], ahead[1], week));
         c.addView(coming, Page.full(0, ui.dp(12)));

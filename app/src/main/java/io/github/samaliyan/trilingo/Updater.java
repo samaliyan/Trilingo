@@ -95,9 +95,12 @@ final class Updater {
         act = a;
         this.ui = ui;
         current = this;
-        if (downloading && downloader == null) downloader = this;      // the turned screen goes on with it
+        // the turned screen goes on with the download; another screen of the app opened meanwhile (text shared
+        // from another app) does not take it, and gets no progress window it could only close with Cancel
+        boolean takesOver = downloading && downloader == null;
+        if (takesOver) downloader = this;
         // a download under way (this screen was turned): its progress and its Cancel button are shown again
-        if (downloading) a.getWindow().getDecorView().post(() -> {
+        if (takesOver) a.getWindow().getDecorView().post(() -> {
             if (downloading && !ended && !cancelled && alive()) showProgress();
         });
         if (!cacheChecked) {

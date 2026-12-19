@@ -23,6 +23,7 @@ public class ReviewPlanTest {
         TimeZone.setDefault(TimeZone.getTimeZone("Europe/Berlin"));
         hardWords();
         hardDue();
+        lapsesCountForgetting();
         forecast();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
@@ -55,6 +56,28 @@ public class ReviewPlanTest {
         c.lapses = 4;
         c.due = NOON - 2 * HOUR;
         eq("Hund", nb.hardDue(null, NOON, 10).get(0).word, "a new hard word, the oldest due first");
+    }
+
+    /** A lapse is a learned word forgotten, not every "Again" (a new word, or the same word twice in a session). */
+    static void lapsesCountForgetting() {
+        Notebook nb = new Notebook(null);
+        Notebook.Card w = nb.save(Lang.DE, "neu", "new", "", NOON);
+        long t = NOON;
+        for (int i = 0; i < 5; i++) {
+            nb.answer(w, Notebook.AGAIN, t);
+            t = w.due + 1;
+        }
+        eq(0, w.lapses, "a new word answered Again five times: no lapse");
+        ok(!Notebook.hard(w), "and not hard on its first day");
+        nb.answer(w, Notebook.GOOD, t);
+        t = w.due + 1;
+        nb.answer(w, Notebook.AGAIN, t);
+        eq(1, w.lapses, "learned, then forgotten: one lapse");
+        long due = w.due;
+        t = w.due + 1;
+        nb.answer(w, Notebook.AGAIN, t);
+        eq(1, w.lapses, "Again once more in the same session: still one");
+        ok(w.due > due, "the schedule itself still moves on");
     }
 
     static void hardWords() {
@@ -135,7 +158,11 @@ public class ReviewPlanTest {
         eq(1, f[3], "in three days");
         int week = 0;
         for (int i = 1; i < 8; i++) week += f[i];
-        eq(2, week, "the next seven days");
+        eq(2, week, "tomorrow and the six days after it");
+        // "Next 7 days" on Progress: today (overdue included) and the six days after it, the chart's seven bars
+        int[] f7 = nb.forecast(NOON, 7);
+        eq(f[0] + f[1] + f[2] + f[3] + f[4] + f[5] + f[6], Notebook.total(f7), "Next 7 days counts today and six more");
+        eq(0, Notebook.total(new int[0]), "no days: none");
         // a card without a translation is not reviewed, so not forecast either
         c[1].back = "";
         eq(2, nb.forecast(NOON, 8)[0], "no translation: not due");

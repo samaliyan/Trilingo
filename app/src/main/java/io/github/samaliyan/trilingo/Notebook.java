@@ -349,6 +349,13 @@ final class Notebook {
         return out.size() > max ? new ArrayList<>(out.subList(0, Math.max(0, max))) : out;
     }
 
+    /** The sum of a {@link #forecast} ("Next 7 days" on Progress: today and the six days after it). */
+    static int total(int[] forecast) {
+        int n = 0;
+        for (int v : forecast) n += v;
+        return n;
+    }
+
     /**
      * How many saved words come up for review on each of the next {@code days} days: [0] is today (until the
      * end of the day, overdue words included), [1] tomorrow and so on, by the phone's days ({@link Progress#day})
@@ -516,6 +523,9 @@ final class Notebook {
     static void grade(Card c, int answer, long now) {
         int g = answer == AGAIN ? Fsrs.AGAIN : answer == EASY ? Fsrs.EASY : Fsrs.GOOD;
         boolean fresh = c.reps == 0;
+        // a lapse is a learned word forgotten (as Anki's leeches count): not a new word's "Again", nor the same
+        // word answered "Again" once more in the session it was forgotten in (its interval is 0 then)
+        boolean learned = !fresh && c.interval > 0;
         migrate(c);
         if (fresh || c.stability <= 0) {
             c.stability = Fsrs.initStability(g);
@@ -528,7 +538,7 @@ final class Notebook {
         }
         c.last = now;
         if (g == Fsrs.AGAIN) {
-            c.lapses++;
+            if (learned) c.lapses++;
             c.interval = 0;
             c.due = now + 10 * MINUTE;
         } else {

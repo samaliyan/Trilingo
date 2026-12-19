@@ -365,10 +365,25 @@ final class Reading {
      * page's own {@code <meta>}, else UTF-8 (the order browsers use). Without the header a page in
      * windows-1252 with no {@code <meta>} showed ü and ß as broken signs.
      */
+    /**
+     * The charset a browser really uses for a name: latin1 and ascii labels mean windows-1252 (the WHATWG
+     * Encoding standard), so – ’ “ ” € of such pages are not lost as control signs.
+     */
+    static String browserCharset(String name) {
+        if (name == null) return null;
+        switch (name.toLowerCase(Locale.ROOT)) {
+            case "iso-8859-1": case "iso8859-1": case "latin1": case "l1": case "us-ascii": case "ascii":
+            case "iso_8859-1": case "cp819": case "ibm819":
+                return "windows-1252";
+            default:
+                return name;
+        }
+    }
+
     static String decode(byte[] b, String contentType) {
         if (b.length >= 3 && (b[0] & 0xFF) == 0xEF && (b[1] & 0xFF) == 0xBB && (b[2] & 0xFF) == 0xBF)
             return new String(b, 3, b.length - 3, StandardCharsets.UTF_8);
-        String named = charset(contentType);
+        String named = browserCharset(charset(contentType));
         if (named != null) {
             try {
                 return new String(b, java.nio.charset.Charset.forName(named));
@@ -381,7 +396,7 @@ final class Reading {
         Matcher m = Pattern.compile("charset=[\"']?([a-z0-9_\\-]+)").matcher(start);
         if (m.find() && !m.group(1).startsWith("utf")) {
             try {
-                return new String(b, java.nio.charset.Charset.forName(m.group(1)));
+                return new String(b, java.nio.charset.Charset.forName(browserCharset(m.group(1))));
             } catch (RuntimeException e) {
                 // an unknown name: UTF-8
             }

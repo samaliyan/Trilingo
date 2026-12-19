@@ -302,8 +302,10 @@ public final class StudyTest {
         lv.put("müde", "A2");
         Notebook.sort(s, Notebook.SORT_LEVEL, c -> lv.get(c.word));
         eq(Arrays.asList("apple", "müde", "Tisch"), Arrays.asList(s.get(0).word, s.get(1).word, s.get(2).word), "by level, unknown last");
-        nb.answer(nb.get(Lang.EN, "apple"), Notebook.AGAIN, 0);
-        nb.answer(nb.get(Lang.EN, "apple"), Notebook.AGAIN, 0);
+        // a lapse is a learned word forgotten (1.76): learned first, then forgotten
+        Notebook.Card ap = nb.get(Lang.EN, "apple");
+        nb.answer(ap, Notebook.GOOD, 0);
+        nb.answer(ap, Notebook.AGAIN, ap.due + 1);
         Notebook.sort(s, Notebook.SORT_HARDEST, c -> null);
         eq("apple", s.get(0).word, "hardest first");
 
