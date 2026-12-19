@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.76 — 2026-12-19
+
+Review that knows your hard words, a voice that recovers, fairer shadowing, and many small fixes.
+
+- **Hard words**: a word you learned and then forgot four times is marked Hard in Saved words. A "Hard words" filter shows only those, and its review button reviews only them. When you answer "Again" to a hard word, a line offers its own page with examples, picture and word family (once per word in a session). The review schedule itself does not change.
+- **Reviews coming**: Progress shows how many words are due today, tomorrow and in the next seven days, with a bar for each day.
+- **The voice recovers on its own**: if the phone's text-to-speech stops working while you use the app, Trilingo restarts it and reads the text again. If it still cannot, a message offers a button to the phone's voice settings, without repeating itself on every tap.
+- **Recording after "Don't ask again"**: if the microphone is turned off for Trilingo for good, tapping Record now says so and opens the app's settings, instead of seemingly doing nothing.
+- **Shadowing understands numbers, times and abbreviations**: sentences with "z. B.", "Dr.", "7:30 Uhr", "50 %", "3,50 €", "am 3. Oktober" or a year like 1999 are scored fairly — the written form and the usual spoken ways ("halb acht", "drei Euro fünfzig", "a hundred and two", "two and a half", "a quarter after eight", "nineteen ninety-nine") all count, and so do "it's" and other short forms the phone writes. A number must be the right number: 22 for 2, 7:35 for 7:30 or "drei Euro fünfzig" for 3 € count as wrong, and numbers that only sound alike are never "nearly right". Words that can be said in too many ways, like "B2", are no longer marked wrong; a sentence with nothing the app can judge gets no score. Scoring no longer holds up the screen.
+- **Sentence check**: a wrong participle of a verb like kommen now gets the right helping verb too ("Er hat gekommt" → "Er ist gekommen"). Nouns like der Tourist, der Kollege or der Junge take -en outside the nominative singular, so "dem Tourist" is corrected to "dem Touristen", while genitives such as "die Zahl der Studenten" are left alone. Fewer correct sentences are marked wrong: relative clauses ("die Frau, die Kinder hat") and verbs like umfahren with an object ("Er hat das Schild umgefahren"). After you change a checked sentence, the old results and suggestions disappear instead of doing nothing when tapped.
+- **Verb tables**: German imperatives of verbs in -igen keep their e (entschuldige!), genesen and gebären have genese! and gebäre!, strong verbs such as erschrecken and schwingen have their real past forms, and "anerkannt" is found under anerkennen. Persian formal compounds with گشتن and ساختن no longer take ب (تبدیل گردد، آزاد سازد).
+- **Numbers in English**: words in an order no number is written in, such as "one two", are no longer read as a number.
+- **Translations**: when the translation service answers with something unreadable, the word is no longer stored as having no translation; it is asked again later and the phone's own translation is used meanwhile.
+- **Reader**: web pages in older character sets (Western European pages that name their charset only to the browser) now show umlauts, ß and quotation marks correctly.
+- **Small fixes**: a recording is no longer cut off when the word's result refreshes while you speak; panels such as Examples or Conjugation close when a new word arrives and when you turn the phone; turning the phone during an update download keeps the progress window and its Cancel button; Scan says so when the gallery returns no usable picture.
+
 ## 1.75 — 2026-12-19
 
 Your data is safer: a full backup, an automatic one, and warnings you cannot miss.

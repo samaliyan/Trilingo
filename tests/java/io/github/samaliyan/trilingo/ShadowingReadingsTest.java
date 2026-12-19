@@ -62,6 +62,13 @@ public class ShadowingReadingsTest {
         newReadings();
         closeOnlyForAnotherNumber();
         repeatedNumber();
+        andAHalf();
+        usClock();
+        extraNumberWithoutTime();
+        unsureNotHeard();
+        minorReadings();
+        contractions();
+        activityCounts();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -215,8 +222,10 @@ public class ShadowingReadingsTest {
         eq(100, r.percent, "the rest all right");
         r = score("Ich lerne für B2 im Kurs 3a.", "ich lerne für B2 im Kurs 3a", Lang.DE);
         eq(Shadowing.RIGHT, r.marks[w.indexOf("B2")], "B2 heard as written: right");
+        // nothing heard where they stand: missed (heard another way they would be left out)
         r = score("Ich lerne für B2 im Kurs 3a.", "ich lerne für im Kurs", Lang.DE);
-        eq(100, r.percent, "unsure words not heard: not wrong");
+        eq(Shadowing.MISSED, r.marks[w.indexOf("B2")], "B2 not heard at all: missed");
+        eq(Shadowing.MISSED, r.marks[w.indexOf("3a")], "3a not heard at all: missed");
 
         // heard another way: left out (the rest is all right); heard as written: right
         // a number in it heard by itself in words is right (as before the readings); "zu" between is extra
@@ -644,5 +653,158 @@ public class ShadowingReadingsTest {
         right("Ich habe 2 Kinder.", Lang.DE, "ich habe zwei zwei Kinder");
         right("I have 2 cats.", Lang.EN, "I have 2 2 cats", "I have two cats two");
         right("I have 3 cats.", Lang.EN, "I have three three cats");
+    }
+
+    /** x.5 said "x and a half", "zweieinhalb", "anderthalb"; a whole number said so is still another number. */
+    static void andAHalf() {
+        right("I need 2.5 hours.", Lang.EN, "I need two and a half hours", "I need 2 and a half hours", "I need 2 and 1/2 hours", "I need 2.5 hours");
+        right("The drive takes 1.5 hours.", Lang.EN, "the drive takes one and a half hours", "the drive takes an hour and a half",
+                "the drive takes 1 and a half hours", "the drive takes 1.5 hours");
+        right("He is 3.5 years old.", Lang.EN, "he is three and a half years old");
+        right("It weighs 2.5 pounds.", Lang.EN, "it weighs two and a half pounds");
+        right("Add 1.5 cups of flour.", Lang.EN, "add 1 1/2 cups of flour", "add one and a half cups of flour");
+        right("I waited two and a half hours.", Lang.EN, "I waited 2.5 hours", "I waited two and a half hours");
+        right("Ich brauche 2,5 Stunden.", Lang.DE, "ich brauche zweieinhalb Stunden", "ich brauche zwei einhalb Stunden",
+                "ich brauche zwei Komma fünf Stunden", "ich brauche 2 1/2 Stunden");
+        right("Es dauert 1,5 Stunden.", Lang.DE, "es dauert anderthalb Stunden", "es dauert eineinhalb Stunden", "es dauert 1,5 Stunden");
+        right("Ich habe 2,5 Stunden gewartet.", Lang.DE, "ich habe 2 einhalb Stunden gewartet");
+        notRight("It takes 3 hours.", "3", Lang.EN, "it takes three and a half hours");
+        notRight("It takes 3 hours.", "3", Lang.EN, "it takes 3 1/2 hours");
+        notRight("Es dauert 3 Stunden.", "3", Lang.DE, "es dauert drei einhalb Stunden");
+        notRight("Es dauert 3 Stunden.", "3", Lang.DE, "es dauert dreieinhalb Stunden");
+        notRight("I need 2.5 hours.", "2", Lang.EN, "I need three and a half hours");
+        notRight("The drive takes 1.5 hours.", "1", Lang.EN, "the drive takes two hours and a half");
+        notRight("Es dauert 1,5 Stunden.", "1", Lang.DE, "es dauert zweieinhalb Stunden");
+        // the hour said wrong in "an hour and a half" is the hour, not the number
+        Shadowing.Result r = score("The drive takes 1.5 hours.", "the drive takes 1.5 days", Lang.EN);
+        List<String> w = Stories.words("The drive takes 1.5 hours.");
+        eq(Shadowing.RIGHT, r.marks[w.indexOf("1")], "1.5 right, hours wrong: 1 right " + Arrays.toString(r.marks));
+        eq(Shadowing.MISSED, r.marks[w.indexOf("hours")], "1.5 right, hours wrong: hours missed " + Arrays.toString(r.marks));
+    }
+
+    /** The recogniser is en-US: "a quarter after eight", "twenty after seven", "ten of eight", "quarter till nine". */
+    static void usClock() {
+        right("It is 8:15.", Lang.EN, "it is a quarter after 8", "it is quarter after eight", "it is a quarter past eight");
+        right("It is 7:20.", Lang.EN, "it is twenty after seven", "it is twenty past seven");
+        right("It is 8:45.", Lang.EN, "it is a quarter of nine", "it is quarter till nine", "it is a quarter to nine");
+        right("It is 7:50.", Lang.EN, "it is ten of eight", "it is ten till eight", "it is ten to eight");
+        right("The class starts at 7:20 today.", Lang.EN, "the class starts at 20 after 7 today");
+        notRight("It is 8:15.", "8", Lang.EN, "it is a quarter after nine");
+        notRight("It is 7:50.", "7", Lang.EN, "it is ten of seven");
+        notRight("It is 7:20.", "7", Lang.EN, "it is twenty after eight");
+        notRight("We meet at 8.", "8", Lang.EN, "we meet at a quarter after eight");
+        notRight("We meet at 9.", "9", Lang.EN, "we meet at a quarter of nine");
+        notRight("We meet at 9.", "9", Lang.EN, "we meet at quarter till nine");
+    }
+
+    /**
+     * A number written alone, heard with another number right after it (minutes, a decimal, a fraction, the ones
+     * of a number said apart): another number, also where nothing is written as a time.
+     */
+    static void extraNumberWithoutTime() {
+        notRight("We meet at 7.", "7", Lang.EN, "we meet at seven thirty");
+        notRight("We meet at 7.", "7", Lang.EN, "we meet at seven fifteen");
+        notRight("We meet at 7 tomorrow.", "7", Lang.EN, "we meet at 7 30 tomorrow");
+        notRight("We meet at 7 pm.", "7", Lang.EN, "we meet at seven thirty pm");
+        notRight("We meet at seven.", "seven", Lang.EN, "we meet at seven thirty");
+        notRight("Wir treffen uns um 7.", "7", Lang.DE, "wir treffen uns um sieben dreißig");
+        notRight("Zimmer 12 ist frei.", "12", Lang.DE, "Zimmer zwölf zwanzig ist frei");
+        notRight("Room 12 is free.", "12", Lang.EN, "room twelve oh five is free");
+        notRight("Ich habe 20 Kinder.", "20", Lang.DE, "ich habe zwanzig fünf Kinder");
+        notRight("I have 25 kids.", "25", Lang.EN, "I have twenty and five kids");
+        notRight("I have 25 kids.", "25", Lang.EN, "I have 2 5 kids");
+        notRight("Ich habe 25 Kinder.", "25", Lang.DE, "ich habe 2 5 Kinder");
+        notRight("I have 2 kids.", "2", Lang.EN, "I have two point five kids");
+        notRight("Ich habe 2 Kinder.", "2", Lang.DE, "ich habe 2 1/2 Kinder");
+        notRight("I have 7 kids.", "7", Lang.EN, "I have seven eight kids");
+        // numbers side by side that are each written stay right; a number said twice costs nothing
+        right("Seite 12, Zeile 3.", Lang.DE, "Seite zwölf Zeile drei", "Seite 12 Zeile 3");
+        right("Ich habe 2 Kinder und 3 Katzen.", Lang.DE, "ich habe zwei Kinder und drei Katzen");
+        right("Ich habe zwei oder drei Äpfel.", Lang.DE, "ich habe zwei oder drei Äpfel");
+        right("Am 3. und 4. Mai.", Lang.DE, "am dritten und vierten Mai");
+        right("Bus 7 um 7:30.", Lang.DE, "Bus sieben um sieben Uhr dreißig", "Bus 7 um 7:30");
+        right("I work from 9 to 5.", Lang.EN, "I work from nine to five");
+        right("Between 5 and 10.", Lang.EN, "between five and ten");
+        right("I passed B2 and 3 more exams.", Lang.EN, "I passed B two and three more exams");
+        right("Nimm die U2 nach 3 Stationen.", Lang.DE, "nimm die U zwei nach drei Stationen");
+        right("The score was 2:1, 3 times.", Lang.EN, "the score was two one three times");
+        right("I have 2 kids.", Lang.EN, "I have 2 2 kids", "I have two two kids");
+        right("Eins, zwei, drei, los!", Lang.DE, "1 2 3 los", "eins zwei drei los");
+        right("I need 20 and 5.", Lang.EN, "I need twenty and five");
+        right("I have 25 kids.", Lang.EN, "I have twenty five kids", "I have twenty-five kids", "I have 25 kids");
+        right("Ich habe 25 Kinder.", Lang.DE, "ich habe fünfundzwanzig Kinder", "ich habe 25 Kinder");
+        right("He was born in 1990.", Lang.EN, "he was born in nineteen ninety", "he was born in 1990");
+        right("He was born on May 3, 1990.", Lang.EN, "he was born on May third nineteen ninety", "he was born on May 3rd 1990");
+        right("It is 7:30.", Lang.EN, "it is 7:30 7:30", "it is seven thirty");
+        right("I'll be there in 2 or 3 minutes.", Lang.EN, "I'll be there in 2 or 3 minutes");
+        onlyMissed("I'll be there in 2 or 3 minutes.", Lang.EN, "I'll be there in two three minutes", "or");
+    }
+
+    /**
+     * A word the app is not sure how to say, with nothing heard where it stands, is missed: left out only when
+     * something heard there may be it said another way. Digits heard for digits written must be the same digits.
+     */
+    static void unsureNotHeard() {
+        notRight("Call 555-1234.", "555-1234", Lang.EN, "call");
+        notRight("It is -5 degrees.", "5", Lang.EN, "it is degrees");
+        notRight("My number is 555-1234.", "555-1234", Lang.EN, "my number is");
+        notRight("My number is 555-1234.", "555-1234", Lang.EN, "my number is 555-1243");
+        notRight("Die Vorwahl ist +49.", "49", Lang.DE, "die Vorwahl ist plus 43");
+        // the other way round: one of the two is not where it was heard
+        ok(score("Das Spiel endete 2:1.", "das Spiel endete eins zu zwei", Lang.DE).percent < 100, "2:1 heard \"eins zu zwei\": not all right");
+        notRight("The game ended 2:1.", "1", Lang.EN, "the game ended 2:2");
+        right("My number is 555-1234.", Lang.EN, "my number is 555-1234", "my number is 555 1234");
+        sure("My number is 555-1234.", "555-1234", Lang.EN, "my number is 555 one two three four", Shadowing.SKIPPED);
+        sure("Ich lerne für B2.", "B2", Lang.DE, "ich lerne für be zwei", Shadowing.SKIPPED);
+        sure("It is -5 degrees.", "5", Lang.EN, "it is minus five degrees", Shadowing.SKIPPED);
+        sure("Das Spiel endet 2:1.", "1", Lang.DE, "das Spiel endet zwei zu drei", Shadowing.SKIPPED);
+    }
+
+    /** Smaller readings: 12,5 € for 12,50 €, "two point oh", "one thousand and five hundred", "123" counted. */
+    static void minorReadings() {
+        right("Das Buch kostet 12,50 Euro.", Lang.DE, "das Buch kostet 12,5 €", "das Buch kostet 12,50 €");
+        right("Version 2.0 is out.", Lang.EN, "version two point oh is out", "version two point zero is out");
+        right("The book costs $1,500.", Lang.EN, "the book costs one thousand and five hundred dollars", "the book costs fifteen hundred dollars");
+        right("One, two, three, go!", Lang.EN, "123 go", "one two three go");
+        notRight("Das Buch kostet 12,50 Euro.", "50", Lang.DE, "das Buch kostet 12,6 €");
+        notRight("I want 1 or 2.", "1", Lang.EN, "I want 12");
+    }
+
+    /** The en-US recogniser writes "it's", "don't": the same as the two words, and the other way round. */
+    static void contractions() {
+        right("It is cold.", Lang.EN, "it's cold", "it is cold");
+        right("It's cold.", Lang.EN, "it is cold", "it's cold", "it’s cold");
+        right("I am tired and I do not know.", Lang.EN, "I'm tired and I don't know");
+        right("We are late, they are not.", Lang.EN, "we're late they aren't");
+        right("I will go, I have been, I would say.", Lang.EN, "I'll go I've been I'd say");
+        right("Let us go, you can not stay.", Lang.EN, "let's go you can't stay");
+        right("He won't come.", Lang.EN, "he will not come", "he won't come");
+        right("That is it, there is more, she is here, he is not.", Lang.EN, "that's it there's more she's here he isn't");
+        right("You are here.", Lang.EN, "you're here");
+        notRight("It is cold.", "is", Lang.EN, "it was cold");
+        notRight("We are here.", "are", Lang.EN, "we were here");
+    }
+
+    /**
+     * The progress page (ShadowingActivity): a screen saved on Android 8 (state saved before onStop) holds the
+     * sentence counted, and a try scored after the learner left with Home counts too.
+     */
+    static void activityCounts() {
+        String code;
+        try {
+            code = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(
+                    "app/src/main/java/io/github/samaliyan/trilingo/ShadowingActivity.java")), java.nio.charset.StandardCharsets.UTF_8);
+        } catch (java.io.IOException e) {
+            ok(false, "ShadowingActivity.java readable: " + e);
+            return;
+        }
+        String save = code.substring(code.indexOf("protected void onSaveInstanceState"), code.indexOf("protected void onStop"));
+        int rec = save.indexOf("record()"), put = save.indexOf("putIntArray(\"recorded\"");
+        ok(rec >= 0 && put > rec && save.contains("isChangingConfigurations()") && save.contains("!listening"),
+                "onSaveInstanceState counts the sentence (not when turned or listening) before saving what counts");
+        String scored = code.substring(code.indexOf("private void scored("), code.indexOf("private void next()"));
+        ok(scored.contains("if (stopped) record(at)"), "a try scored after Home (the screen stopped) counts its sentence");
+        ok(scored.contains("|| stopped) record(sentence)"), "an older try scored after Home counts its sentence too");
+        ok(code.contains("stopped = true") && code.contains("stopped = false"), "stopped set in onStop, cleared in onStart");
     }
 }

@@ -57,6 +57,11 @@ public final class ShadowingActivity extends Activity {
     private boolean hideText, voiceAnswered;
     /** The speech recogniser is open over this screen (a try is under way: not recorded yet). */
     private boolean listening;
+    /**
+     * The learner left the screen for another app (Home): it may be closed in the background without another
+     * call, so a try scored meanwhile counts its sentence at once.
+     */
+    private boolean stopped;
     private long seed;
     /** Counts the tries scored: a score that comes back after another try, or another sentence, is not shown. */
     private int scoring;
@@ -96,6 +101,9 @@ public final class ShadowingActivity extends Activity {
     };
 
     @Override protected void onSaveInstanceState(Bundle out) {
+        // before Android 9 this runs before onStop: the sentence counted there would be saved as not counted yet,
+        // and the screen made again would count it a second time. Not when turned, nor while listening (as onStop)
+        if (!isChangingConfigurations() && !listening) record();
         super.onSaveInstanceState(out);
         out.putLong("seed", seed);
         out.putInt("at", at);
@@ -105,9 +113,17 @@ public final class ShadowingActivity extends Activity {
         out.putBooleanArray("tried", tried);
     }
 
+    @Override protected void onStart() {
+        super.onStart();
+        stopped = false;
+    }
+
     @Override protected void onStop() {
         // left for another app (it may be closed in the background): the tries so far count
-        if (!isChangingConfigurations() && !listening) record();
+        if (!isChangingConfigurations() && !listening) {
+            record();
+            stopped = true;
+        }
         Speech.stop();
         super.onStop();
     }
@@ -241,6 +257,8 @@ public final class ShadowingActivity extends Activity {
             // a try the app cannot judge (nothing in the sentence it can score) is shown, but neither passes nor fails
             if (r.judged) best[at] = Math.max(best[at], r.percent);
             if (r.judged && r.percent >= Shadowing.GOOD) Feel.right(page.content);
+            // scored after the learner left with Home: it counts now, as the tries before it did in onStop
+            if (stopped) record(at);
             // counted already (the learner left the app and came back): a good try now counts as said well
             better(at);
             render();
@@ -252,10 +270,10 @@ public final class ShadowingActivity extends Activity {
         // the learner moved on (Next, or left the screen) while it was scored: the try still counts for its sentence
         tried[sentence] = true;
         if (r.judged) best[sentence] = Math.max(best[sentence], r.percent);
-        if (sentence != at || isFinishing() || isDestroyed()) {
-            record(sentence);
-            better(sentence);
-        }
+        // it counts now if the screen will not count it: another sentence is shown, or the screen is gone or
+        // stopped (Home: it may be closed in the background); the verdict of one counted already improves
+        if (sentence != at || isFinishing() || isDestroyed() || stopped) record(sentence);
+        better(sentence);
         // the round's summary is on the screen already: it shows this try too
         if (at >= queue.size() && !isFinishing() && !isDestroyed()) render();
     }
