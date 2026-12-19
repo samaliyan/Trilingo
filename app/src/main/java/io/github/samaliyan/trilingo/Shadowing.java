@@ -21,7 +21,9 @@ import java.util.regex.Pattern;
  * result that matches any of the ways counts as right. The recogniser does the same in reverse (it may write
  * "7:30" for "halb acht"), so what it wrote is read the same way. Where the app cannot be sure how something
  * is said ("B2", "3a", "2:1", a phone number) the words are left out of the score unless heard as written:
- * never counted wrong for a reading the app does not know. Pure Java.
+ * never counted wrong for a reading the app does not know. A number heard must be heard whole: "22" or "twenty
+ * two" said for "2", "7:35" for "halb acht" is another number, not the right one with a word more; and a number
+ * word a sound off is another number (21, 29), never close. Pure Java.
  */
 final class Shadowing {
     private Shadowing() {}
@@ -37,9 +39,14 @@ final class Shadowing {
         final String heard;
         /**
          * 0 to 100: a right word counts whole, a close one half; a skipped word does not count at all. With no
-         * word to count (all skipped), 100 when something was heard, 0 when nothing was.
+         * word to count (all skipped) 0, and the try is not {@link #judged}.
          */
         final int percent;
+        /**
+         * Whether any word was scored. A sentence the app cannot judge ("B2 C1 3a." heard another way) neither
+         * passes nor fails: "xyz" heard must not be 100 %, "be zwei ce eins" (said right) must not be 0 %.
+         */
+        final boolean judged;
 
         Result(List<String> words, int[] marks, String heard) {
             this.words = words;
@@ -51,8 +58,13 @@ final class Shadowing {
                     points += m;
                     counted++;
                 }
-            // nothing the app can judge (only words it is not sure how to say): something heard is no failure
-            this.percent = counted == 0 ? (heard.isEmpty() ? 0 : 100) : Math.round(points * 50f / counted);
+            this.judged = counted > 0;
+            this.percent = counted == 0 ? 0 : Math.round(points * 50f / counted);
+        }
+
+        /** A guess judged beats one not judged; then the higher score. */
+        boolean beats(Result o) {
+            return judged != o.judged ? judged : percent > o.percent;
         }
 
         int count(int mark) {
@@ -67,7 +79,7 @@ final class Shadowing {
         List<String> words = Stories.words(sentence);
         List<Reading> want = readings(sentence, lang);
         Tokens ids = new Tokens();
-        Lattice a = new Lattice(want, false, ids);
+        Lattice a = new Lattice(want, false, ids, lang);
         // only the sentence's own tokens are ever compared with heard ones: they get the first ids
         int wantIds = ids.size();
         List<String> heard = new ArrayList<>();
@@ -77,16 +89,16 @@ final class Shadowing {
                 if (g == null) continue;
                 String h = g.trim();
                 List<Reading> got = readings(h, lang);
-                Lattice b = new Lattice(got, false, ids);
+                Lattice b = new Lattice(got, false, ids, lang);
                 // a long text full of numbers: each reading said its usual way only, to bound the work
-                if ((long) a.nodes * b.nodes > MAX_CELLS) b = new Lattice(got, true, ids);
+                if ((long) a.nodes * b.nodes > MAX_CELLS) b = new Lattice(got, true, ids, lang);
                 heard.add(h);
                 rows.add(b);
             }
         // scored against nothing, so that what cannot be read is still left out rather than missed
         if (heard.isEmpty()) {
             heard.add("");
-            rows.add(new Lattice(new ArrayList<>(), false, ids));
+            rows.add(new Lattice(new ArrayList<>(), false, ids, lang));
         }
         a.pairs(ids, ids.size());
         Aligner al = new Aligner(a, want, words.size(), ids, wantIds, lang);
@@ -95,14 +107,34 @@ final class Shadowing {
             Lattice b = rows.get(k);
             b.pairs(ids, wantIds);
             Result r = new Result(words, al.align(b), heard.get(k));
-            if (best == null || r.percent > best.percent) best = r;
-            if (best.percent == 100) break;      // none can do better
+            if (best == null || r.beats(best)) best = r;
+            if (best.judged && best.percent == 100) break;      // none can do better
         }
         return best;
     }
 
     static Result scoreOne(String sentence, String heard, Lang lang) {
         return score(sentence, java.util.Collections.singletonList(heard == null ? "" : heard), lang);
+    }
+
+    /**
+     * Each written word right when a guess has it as written, else missed: what the screen shows should
+     * {@link #score} ever fail (it should not), so that a try is never lost to a crash.
+     */
+    static Result plain(String sentence, List<String> guesses, Lang lang) {
+        List<String> words = Stories.words(sentence == null ? "" : sentence);
+        Result best = null;
+        if (guesses != null)
+            for (String g : guesses) {
+                if (g == null) continue;
+                Set<String> got = new HashSet<>();
+                for (String w : Stories.words(g)) got.add(fold(w.toLowerCase(Locale.ROOT)));
+                int[] marks = new int[words.size()];
+                for (int i = 0; i < marks.length; i++) marks[i] = got.contains(fold(words.get(i).toLowerCase(Locale.ROOT))) ? RIGHT : MISSED;
+                Result r = new Result(words, marks, g.trim());
+                if (best == null || r.beats(best)) best = r;
+            }
+        return best != null ? best : new Result(words, new int[words.size()], "");
     }
 
     /** Above this a sentence counts as said right (for the progress page and the round's summary). */
@@ -149,7 +181,76 @@ final class Shadowing {
         int size() {
             return all.size();
         }
+
+        /** 1: the token is a number word or digits, 2: it is not; 0: not yet known. */
+        private byte[] number = new byte[16];
+
+        boolean number(int id, Lang lang) {
+            if (id >= number.length) number = Arrays.copyOf(number, Math.max(id + 1, number.length * 2));
+            if (number[id] == 0) number[id] = (byte) (numberWord(all.get(id), lang) ? 1 : 2);
+            return number[id] == 1;
+        }
     }
+
+    /** Number words of 0 … 99 (and their ordinals) as tokens, per language: built once (larger ones are made of them). */
+    private static final java.util.Map<Lang, Set<String>> NUMBER_WORDS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * Whether a token is a number: digits, a number word ("acht", "twenty", "hundred", "zweitausendvier") or an
+     * ordinal ("dritten", "twenty-first" → first). Such a token said a sound off is another number, and one
+     * heard next to a number is part of it.
+     */
+    static boolean numberWord(String t, Lang lang) {
+        if (t.isEmpty()) return false;
+        if (t.chars().allMatch(Character::isDigit)) return true;
+        Set<String> known = NUMBER_WORDS.get(lang);
+        if (known == null) {
+            known = new HashSet<>();
+            for (long n = 0; n < 100; n++) {
+                List<String> c = said(Numbers.words(n, lang)), o = n > 0 ? said(Numbers.ordinal(n, lang)) : new ArrayList<>();
+                known.addAll(c);
+                known.addAll(o);
+                // "twenty-one" heard as one word is one token: twentyone, twentyfirst
+                known.add(String.join("", c));
+                if (!o.isEmpty()) known.add(String.join("", o));
+                if (lang == Lang.DE) for (String x : o) for (String end : new String[]{"n", "r", "s", "m"}) known.add(x + end);
+            }
+            known.addAll(Arrays.asList("hundred", "thousand", "million", "hundredth", "thousandth", "millionth", "hundert", "tausend",
+                    "millionen"));
+            NUMBER_WORDS.put(lang, known);
+        }
+        if (known.contains(t)) return true;
+        if (lang != Lang.DE || t.length() < 6) return false;
+        // longer German words, one token: dreihundert, zweitausendvierundzwanzig, zweitausendvierundzwanzigsten
+        if (germanThousands(t, known)) return true;
+        for (String end : new String[]{"stem", "sten", "ster", "stes", "ste"})
+            if (t.endsWith(end) && germanThousands(t.substring(0, t.length() - end.length()), known)) return true;
+        return false;
+    }
+
+    /** [x]tausend[y], x and y each a German number below 1000 (or ein / nothing). Built from the words below 100. */
+    private static boolean germanThousands(String t, Set<String> small) {
+        int k = t.indexOf("tausend");
+        if (k < 0) return germanHundreds(t, small);
+        String head = t.substring(0, k), tail = t.substring(k + "tausend".length());
+        return (head.isEmpty() || head.equals("ein") || germanHundreds(head, small)) && (tail.isEmpty() || germanHundreds(tail, small));
+    }
+
+    /** [x]hundert[y] (neunzehnhundert, hundertdritten) or a word below 100. */
+    private static boolean germanHundreds(String t, Set<String> small) {
+        if (small.contains(t)) return true;
+        int k = t.indexOf("hundert");
+        if (k < 0) return false;
+        String head = t.substring(0, k), tail = t.substring(k + "hundert".length());
+        return (head.isEmpty() || head.equals("ein") || small.contains(head)) && (tail.isEmpty() || small.contains(tail));
+    }
+
+    /**
+     * Words that join numbers into one ("fünf nach halb acht", "drei Komma fünf", "sieben Uhr dreißig", "one
+     * hundred and two", "ten oh five"): part of a number only between number words.
+     */
+    private static final Set<String> JOINERS = new HashSet<>(Arrays.asList("halb", "viertel", "dreiviertel", "nach", "vor", "komma",
+            "punkt", "uhr", "half", "quarter", "past", "to", "point", "oh", "and", "oclock"));
 
     /**
      * The readings of a text as one graph: from a node a token leads to the next; each way of a reading is a
@@ -162,14 +263,28 @@ final class Shadowing {
         int nodes = 1, edges, start;
         int[] to = new int[16], tok = new int[16], owner = new int[16], reading = new int[16];
         int[][] out;
+        /**
+         * A heard number is heard whole or not at all: its tokens are not skipped one by one (22 is not 2 with an
+         * extra "twenty", 7:35 not "halb acht" with an extra "fünf nach"); {@link #jump} skips it all at once.
+         * Per edge: whether it is in such a number.
+         */
+        boolean[] whole;
+        /** Per node: where a heard number that starts here ends (-1: none starts here). */
+        int[] jump;
+        /** Per edge: whether its token says a number (a number reading, or a number word): never close. */
+        boolean[] numeric;
+        /** Node numbers before merging → after. */
+        private int[] renumber;
         /** For each node, the two tokens in a row whose joined form is a known token: that token, the end node, the two edges. */
         int[][] pairTok, pairEnd, pairFirst, pairSecond;
 
-        Lattice(List<Reading> readings, boolean firstOnly, Tokens ids) {
+        Lattice(List<Reading> readings, boolean firstOnly, Tokens ids, Lang lang) {
             int[] from = new int[16];
+            int[] starts = new int[readings.size()], ends = new int[readings.size()];
             for (int u = 0; u < readings.size(); u++) {
                 Reading r = readings.get(u);
                 int s = nodes - 1, firstEdge = edges;
+                starts[u] = s;
                 java.util.Map<Long, Integer> next = new java.util.HashMap<>();
                 Set<Long> last = new HashSet<>();
                 for (int w = 0; w < (firstOnly ? 1 : r.ways.size()); w++) {
@@ -203,10 +318,58 @@ final class Shadowing {
                     }
                 }
                 int e = nodes++;
+                ends[u] = e;
                 for (int d = firstEdge; d < edges; d++) if (to[d] == -1) to[d] = e;
             }
             outEdges(from);
             merge();
+            wholes(readings, starts, ends, ids, lang);
+        }
+
+        /**
+         * Finds the numbers: readings of digits ("22", "7:35", "3,55 €") and number words in a row, joined by
+         * words such as "nach", "Komma", "and" ("fünf nach halb acht", "one hundred and two"); marks their edges
+         * whole and lets {@link #jump} skip each. Also marks the edges that say a number.
+         */
+        private void wholes(List<Reading> readings, int[] starts, int[] ends, Tokens ids, Lang lang) {
+            int n = readings.size();
+            // 2: a number, 1: a joiner, 0: other
+            int[] kind = new int[n];
+            boolean[] inDigits = new boolean[n];
+            for (int u = 0; u < n; u++) {
+                Reading r = readings.get(u);
+                boolean digit = false, words = !r.unsure;
+                for (List<String> way : r.ways)
+                    for (String t : way) {
+                        if (hasDigit(t)) digit = true;
+                        if (!ids.number(ids.id(t), lang)) words = false;
+                    }
+                List<String> first = r.ways.get(0);
+                inDigits[u] = r.number || digit;
+                kind[u] = r.number || digit || words ? 2 : !r.unsure && first.size() == 1 && JOINERS.contains(first.get(0)) ? 1 : 0;
+            }
+            whole = new boolean[edges];
+            numeric = new boolean[edges];
+            jump = new int[nodes];
+            Arrays.fill(jump, -1);
+            boolean[] inNumber = new boolean[n];
+            for (int u = 0; u < n; ) {
+                if (kind[u] != 2) {
+                    u++;
+                    continue;
+                }
+                // from a number on through numbers and joiners, back to the last number; two numbers written in
+                // digits side by side are two ("um 7:30 3,50 €": each complete as written)
+                int last = u;
+                for (int k = u + 1; k < n && kind[k] > 0 && !(inDigits[k] && inDigits[k - 1]); k++) if (kind[k] == 2) last = k;
+                for (int k = u; k <= last; k++) inNumber[k] = true;
+                jump[renumber[starts[u]]] = renumber[ends[last]];
+                u = last + 1;
+            }
+            for (int d = 0; d < edges; d++) {
+                whole[d] = inNumber[reading[d]];
+                numeric[d] = kind[reading[d]] == 2;
+            }
         }
 
         private void outEdges(int[] from) {
@@ -262,6 +425,8 @@ final class Shadowing {
                 }
             }
             start = number[same[0]];
+            renumber = new int[nodes];
+            for (int x = 0; x < nodes; x++) renumber[x] = number[same[x]];
             nodes = kept;
             edges = e;
             outEdges(from);
@@ -329,8 +494,19 @@ final class Shadowing {
         int same(int w, int g) {
             if (w == g) return RIGHT;
             int k = w * ids.size() + g;
-            if (alike[k] == 0) alike[k] = (byte) (Shadowing.same(ids.all.get(w), ids.all.get(g), lang) + 1);
+            if (alike[k] == 0) {
+                int s = Shadowing.same(ids.all.get(w), ids.all.get(g), lang);
+                // a number word a sound off is another number: 21 is not nearly 29, eight not nearly eighty
+                if (s == CLOSE && (ids.number(w, lang) || ids.number(g, lang))) s = MISSED;
+                alike[k] = (byte) (s + 1);
+            }
             return alike[k] - 1;
+        }
+
+        /** How written edge d and heard token g compare: a token of a number is right or missed, never close. */
+        int same(int d, int ta, int g) {
+            int s = same(ta, g);
+            return s == CLOSE && a.numeric[d] ? MISSED : s;
         }
 
         int[] align(Lattice b) {
@@ -339,14 +515,16 @@ final class Shadowing {
             int[] f = this.f;
             for (int x = na - 1; x >= 0; x--)
                 for (int y = nb - 1; y >= 0; y--) {
-                    int v = x == na - 1 && y == nb - 1 ? 0 : Integer.MIN_VALUE;
+                    int v = x == na - 1 && y == nb - 1 ? 0 : NEG;
                     int[] bo = b.out[y];
-                    for (int e : bo) v = Math.max(v, f[x * nb + b.to[e]]);
+                    // a heard token not written costs nothing, but a heard number is skipped only whole
+                    for (int e : bo) if (!b.whole[e]) v = Math.max(v, f[x * nb + b.to[e]]);
+                    if (b.jump[y] >= 0) v = Math.max(v, f[x * nb + b.jump[y]]);
                     for (int d : a.out[x]) {
                         int xd = a.to[d] * nb, ta = a.tok[d];
                         v = Math.max(v, f[xd + y] - 1);
                         for (int e : bo) {
-                            int s = same(ta, b.tok[e]);
+                            int s = same(d, ta, b.tok[e]);
                             if (s > 0) v = Math.max(v, value(s) + f[xd + b.to[e]]);
                         }
                         int[] pt = b.pairTok[y];
@@ -355,7 +533,8 @@ final class Shadowing {
                     int[] pt = a.pairTok[x];
                     for (int q = 0; q < pt.length; q++)
                         for (int e : bo) if (b.tok[e] == pt[q]) v = Math.max(v, 2 * value(RIGHT) + f[a.pairEnd[x][q] * nb + b.to[e]]);
-                    f[x * nb + y] = v;
+                    // inside a heard number with nothing left to match it: no way on from here
+                    f[x * nb + y] = v < NEG / 2 ? NEG : v;
                 }
             // follow the best path, noting how each sentence token on it was heard
             int[] ownMin = new int[wordCount], sharedMin = new int[want.size()], allMin = new int[want.size()];
@@ -389,7 +568,7 @@ final class Shadowing {
                                 break step;
                             }
                         for (int e : bo) {
-                            int s = same(ta, b.tok[e]);
+                            int s = same(d, ta, b.tok[e]);
                             if (s > 0 && v == value(s) + f[xd + b.to[e]]) {
                                 note(d, s, ownMin, sharedMin, allMin);
                                 x = a.to[d];
@@ -405,10 +584,14 @@ final class Shadowing {
                             break step;
                         }
                     for (int e : bo)
-                        if (v == f[x * nb + b.to[e]]) {
+                        if (!b.whole[e] && v == f[x * nb + b.to[e]]) {
                             y = b.to[e];
                             break step;
                         }
+                    if (b.jump[y] >= 0 && v == f[x * nb + b.jump[y]]) {
+                        y = b.jump[y];
+                        break step;
+                    }
                     throw new IllegalStateException("no step");
                 }
             }
@@ -437,6 +620,8 @@ final class Shadowing {
 
     /** No token said for a word yet (above every mark). */
     private static final int NONE = 9;
+    /** The score of a place in the alignment from which the end cannot be reached (far below any real one). */
+    private static final int NEG = -(1 << 29);
 
     /** RIGHT, CLOSE or MISSED for two tokens. */
     private static int same(String want, String got, Lang lang) {
@@ -525,6 +710,8 @@ final class Shadowing {
         final List<List<String>> ways;
         final List<int[]> owners;
         final boolean unsure;
+        /** Read from digits (a number, time, date, sum, percent): set by the reader once it is cut. */
+        boolean number;
 
         Reading(int from, int to, Ways ways, boolean unsure) {
             this.from = from;
@@ -667,9 +854,11 @@ final class Shadowing {
         List<Reading> read() {
             int i = 0;
             while (i < words.size()) {
-                int n = abbreviation(i);
+                int n = abbreviation(i), before = out.size();
                 if (n == 0 && digits(i)) n = number(i);
                 if (n == 0) n = englishOrdinal(i);
+                if (n > 0 && out.size() > before && !out.get(before).unsure && Character.isDigit(words.get(i).charAt(0)))
+                    for (int k = before; k < out.size(); k++) out.get(k).number = true;
                 if (n == 0) {
                     if (word(i).matches(".*\\p{N}.*")) unsure(i, i + 1);
                     else add(i, i + 1, one(tokens(words.get(i), lang)));
@@ -937,7 +1126,8 @@ final class Shadowing {
             int to = i + 2;
             boolean uhr = lang == Lang.DE && word(i + 2).equals("uhr") && spaceAfter(i + 1);
             if (uhr) to++;
-            int hw = i, mw = i + 1, uw = uhr ? i + 2 : -1;
+            // with no word "Uhr" written, "Uhr" (or "o'clock") said goes with the hour: alone it says no minute
+            int hw = i, mw = i + 1, uw = uhr ? i + 2 : hw;
             Ways ways = new Ways();
             int h12 = h % 12 == 0 ? 12 : h % 12, next = (h + 1) % 12 == 0 ? 12 : (h + 1) % 12;
             List<Integer> hours = new ArrayList<>(Arrays.asList(h));
@@ -969,7 +1159,7 @@ final class Shadowing {
                 for (int hh : hours) {
                     String c = Numbers.words(hh, lang);
                     if (m == 0) {
-                        new Said().put(c, hw).put("o'clock", -1).into(ways);
+                        new Said().put(c, hw).put("o'clock", hw).into(ways);
                         new Said().put(c, hw).into(ways);
                     } else if (m < 10) {
                         new Said().put(c, hw).put("oh " + Numbers.words(m, lang), mw).into(ways);
@@ -1004,6 +1194,8 @@ final class Shadowing {
         List<List<String>> cardinals(long n) {
             List<List<String>> out = new ArrayList<>();
             out.add(said(Numbers.words(n, lang)));
+            List<String> and = englishAnd(n);
+            if (and != null) out.add(and);
             if (lang == Lang.DE && n == 1) for (String e : new String[]{"ein", "eine", "einen"}) out.add(said(e));
             return out;
         }
@@ -1012,10 +1204,23 @@ final class Shadowing {
         List<List<String>> numbers(long n, boolean year) {
             List<List<String>> ways = new ArrayList<>();
             ways.add(said(Numbers.words(n, lang)));
+            List<String> and = englishAnd(n);
+            if (and != null) ways.add(and);
             if (year && n >= 1000 && n <= 9999) for (String y : Numbers.yearWords(n, lang)) ways.add(said(y));
             // "1 Buch" is said "ein Buch"
             if (lang == Lang.DE && n == 1) for (String e : new String[]{"ein", "eine", "einen", "einem", "einer"}) ways.add(said(e));
             return ways;
+        }
+
+        /**
+         * The British "and" before the last part: 102 → one hundred and two, 1005 → one thousand and five (a
+         * heard number must be heard whole, so the "and" is part of it); null when there is none.
+         */
+        List<String> englishAnd(long n) {
+            if (lang != Lang.EN || n < 100 || n % 100 == 0) return null;
+            String plain = Numbers.words(n, lang), tail = Numbers.words(n % 100, lang);
+            if (!plain.endsWith(" " + tail)) return null;
+            return said(plain.substring(0, plain.length() - tail.length()) + "and " + tail);
         }
 
         /** 3,5 → drei Komma fünf; 3.5 → three point five (a German "3.5" also "drei Punkt fünf"). */
@@ -1060,15 +1265,20 @@ final class Shadowing {
                 int c = Integer.parseInt(frac);
                 List<String> cw = said(Numbers.words(c, lang));
                 // "1,50 €": "einen Euro fünfzig", "ein Euro fünfzig", "eins fünfzig"
+                // drei Euro fünfzig, drei Euro und fünfzig (Cent), three dollars (and) fifty (cents)
                 for (List<String> wh : cardinals(w))
                     for (String n : names) {
                         if (c == 0) ways.add(join(wh, said(n)));
-                        else {
-                            ways.add(join(wh, join(said(n), cw)));
-                            for (String ct : cents) ways.add(join(wh, join(said(n + " " + and), join(cw, said(ct)))));
-                        }
+                        else
+                            for (String unit : new String[]{n, n + " " + and}) {
+                                List<String> head = join(wh, said(unit));
+                                ways.add(join(head, cw));
+                                for (String ct : cents) ways.add(join(head, join(cw, said(ct))));
+                            }
                     }
                 if (c > 0) ways.add(join(whole, cw));
+                // $1.05: "one oh five"
+                if (lang == Lang.EN && c > 0 && c < 10) ways.add(join(whole, join(said("oh"), cw)));
                 if (w == 0 && c > 0) for (String ct : cents) ways.add(join(cw, said(ct)));
             }
             for (List<String> d : decimal(w, frac, lang == Lang.DE ? ',' : '.')) for (String n : names) ways.add(join(d, said(n)));
@@ -1076,6 +1286,8 @@ final class Shadowing {
         }
 
         String currencyBefore(int i) {
+            // "3 € 50": the sign goes with the number before it
+            if (digits(i - 1) && currencyAfter(i - 1) != null) return null;
             String b = before(i).trim();
             return b.isEmpty() ? null : symbol(b.charAt(b.length() - 1));
         }
