@@ -4,6 +4,7 @@
     <cloud-backup>
         <exclude domain="sharedpref" path="bubble.xml" />
         <exclude domain="sharedpref" path="word_card.xml" />
+        <exclude domain="sharedpref" path="autobackup.xml" />
         <exclude domain="file" path="notebook.json.tmp" />
         <exclude domain="file" path="history.json.tmp" />
         <exclude domain="file" path="course.json.tmp" />
@@ -12,11 +13,15 @@
         <exclude domain="file" path="history.json.bad" />
         <exclude domain="file" path="course.json.bad" />
         <exclude domain="file" path="damaged" />
+        <exclude domain="file" path="reader/library.json.tmp" />
+        <exclude domain="file" path="reader/known.json.tmp" />
+        <exclude domain="file" path="reader/damaged" />
         <exclude domain="root" path="cache/update" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="bubble.xml" />
         <exclude domain="sharedpref" path="word_card.xml" />
+        <exclude domain="sharedpref" path="autobackup.xml" />
         <exclude domain="file" path="notebook.json.tmp" />
         <exclude domain="file" path="history.json.tmp" />
         <exclude domain="file" path="course.json.tmp" />
@@ -25,6 +30,9 @@
         <exclude domain="file" path="history.json.bad" />
         <exclude domain="file" path="course.json.bad" />
         <exclude domain="file" path="damaged" />
+        <exclude domain="file" path="reader/library.json.tmp" />
+        <exclude domain="file" path="reader/known.json.tmp" />
+        <exclude domain="file" path="reader/damaged" />
         <exclude domain="root" path="cache/update" />
     </device-transfer>
 </data-extraction-rules>

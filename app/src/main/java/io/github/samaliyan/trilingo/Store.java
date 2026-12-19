@@ -31,7 +31,17 @@ final class Store {
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_DICTATION = "dictationLang";
     /** Keys that describe this phone, not the user's choices: not part of a backup. */
     private static final String K_HISTORY_CODE = "historyCode", K_STALE = "staleLookups";
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince"));
+    /**
+     * The automatic backup ({@link AutoBackupWriter}): the folder belongs to this phone (its permission does not
+     * move to another one), so these live in their own file ({@link #AUTO_FILE}), left out of Android's backup
+     * (res/xml) and of the app's own backup.
+     */
+    static final String K_AUTO = "autoBackup", K_AUTO_TREE = "autoBackupTree", K_AUTO_LAST = "autoBackupLast",
+            K_AUTO_HASH = "autoBackupHash", K_AUTO_FAILED = "autoBackupFailed", K_AUTO_TOLD = "autoBackupFailTold",
+            K_AUTO_CHECKED = "autoBackupChecked", K_AUTO_KEPT = "autoBackupKept";
+    private static final String AUTO_FILE = "autobackup";
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince",
+            K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT));
 
     private static History history;
 
@@ -553,12 +563,15 @@ final class Store {
         switch (key) {
             case K_SAVE_HISTORY: case K_AUTO_UPD: case K_MEANING_FIRST: case K_REVIEW_RECENT: case K_HAPTICS:
             case K_ONBOARDED: case "storyTranslations": case "offlineWifiOnly": case K_FAMILY_OPEN:
+            case K_AUTO_FAILED: case K_AUTO_TOLD:
                 return 'b';
             case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
-            case "weekGoal": case "storyTextSize": case "reviewMode":
+            case "weekGoal": case "storyTextSize": case "reviewMode": case K_AUTO:
                 return 'i';
+            case K_AUTO_LAST: case K_AUTO_CHECKED:
+                return 'l';
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
-            case "storyProgress": case "reviewScope":
+            case "storyProgress": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT:
                 return 's';
             case "readLessons": case "storiesRead":
                 return 'S';
@@ -606,6 +619,107 @@ final class Store {
             }
         }
         ed.apply();
+    }
+
+    // ------------------------------------------------------------------ automatic backup (this phone only)
+
+    private SharedPreferences auto() {
+        return app.getSharedPreferences(AUTO_FILE, Context.MODE_PRIVATE);
+    }
+
+    /** {@link AutoBackup#OFF}, {@link AutoBackup#WEEKLY} or {@link AutoBackup#DAILY}. */
+    int autoBackup() {
+        int m = auto().getInt(K_AUTO, AutoBackup.OFF);
+        return Backup.settingOk(K_AUTO, m) ? m : AutoBackup.OFF;
+    }
+
+    void setAutoBackup(int mode) {
+        auto().edit().putInt(K_AUTO, mode).apply();
+    }
+
+    /** The chosen folder (a document tree Uri), or null. */
+    String autoBackupTree() {
+        return auto().getString(K_AUTO_TREE, null);
+    }
+
+    /** A new folder: what was said about the old one (last time, failure) no longer holds. */
+    void setAutoBackupTree(String uri) {
+        auto().edit().putString(K_AUTO_TREE, uri).remove(K_AUTO_LAST).remove(K_AUTO_HASH).remove(K_AUTO_CHECKED)
+                .remove(K_AUTO_KEPT).putBoolean(K_AUTO_FAILED, false).apply();
+    }
+
+    /** When the last automatic backup was written (0: never). */
+    long autoBackupLast() {
+        return auto().getLong(K_AUTO_LAST, 0);
+    }
+
+    String autoBackupHash() {
+        return auto().getString(K_AUTO_HASH, null);
+    }
+
+    /** When the data was last found unchanged, or the last try failed (not tried again for some hours). */
+    long autoBackupChecked() {
+        return auto().getLong(K_AUTO_CHECKED, 0);
+    }
+
+    void setAutoBackupChecked(long t) {
+        auto().edit().putLong(K_AUTO_CHECKED, t).commit();
+    }
+
+    /** The last try failed (the folder deleted, the permission taken back, storage full). */
+    boolean autoBackupFailed() {
+        return auto().getBoolean(K_AUTO_FAILED, false);
+    }
+
+    /**
+     * A data file was found damaged: the last automatic backup before it ({@link AutoBackup#name} of its time)
+     * is kept in the folder from now on and offered first for a restore (later ones hold the emptied data). The
+     * ones kept at earlier damages stay too (up to {@link AutoBackup#MAX_KEPT}): which one is whole is not known.
+     */
+    void keepAutoBackupBeforeDamage() {
+        synchronized (AUTO_LOCK) {
+            keepBeforeDamage();
+        }
+    }
+
+    private static final Object AUTO_LOCK = new Object();
+
+    private void keepBeforeDamage() {
+        SharedPreferences a = auto();
+        long last = a.getLong(K_AUTO_LAST, 0);
+        if (last <= 0) return;
+        a.edit().putString(K_AUTO_KEPT, AutoBackup.keepAlso(a.getString(K_AUTO_KEPT, ""), AutoBackup.name(last))).commit();
+    }
+
+    /** The automatic backups kept since damages ({@link #keepAutoBackupBeforeDamage}), the newest last. */
+    List<String> autoBackupKept() {
+        return AutoBackup.split(auto().getString(K_AUTO_KEPT, ""));
+    }
+
+    void autoBackupWritten(long now, String hash) {
+        auto().edit().putLong(K_AUTO_LAST, now).putString(K_AUTO_HASH, hash).remove(K_AUTO_CHECKED)
+                .putBoolean(K_AUTO_FAILED, false).commit();
+    }
+
+    void autoBackupFailed(long now) {
+        SharedPreferences.Editor e = auto().edit().putBoolean(K_AUTO_FAILED, true).putLong(K_AUTO_CHECKED, now);
+        // told once per failure, not again at every retry while the folder stays broken
+        if (!autoBackupFailed()) e.putBoolean(K_AUTO_TOLD, false);
+        e.commit();
+    }
+
+    /** A failure not yet told on the main screens ({@link DataNotice}); told once it is closed there. */
+    boolean autoBackupFailureToTell() {
+        SharedPreferences a = auto();
+        return a.getBoolean(K_AUTO_FAILED, false) && !a.getBoolean(K_AUTO_TOLD, false);
+    }
+
+    /** True once per failure: the main screens say it once ({@link DataNotice}); Settings says it always. */
+    boolean takeAutoBackupFailure() {
+        SharedPreferences a = auto();
+        if (!a.getBoolean(K_AUTO_FAILED, false) || a.getBoolean(K_AUTO_TOLD, false)) return false;
+        a.edit().putBoolean(K_AUTO_TOLD, true).apply();
+        return true;
     }
 
     int theme() {

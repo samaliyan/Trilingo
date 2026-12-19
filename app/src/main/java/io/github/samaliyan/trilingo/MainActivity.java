@@ -258,6 +258,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             return;
         }
         if (Text.clean(input.getText().toString()).isEmpty()) showRecent();   // history may have been cleared in Settings
+        DataNotice.onResume(this, ui);
     }
 
     @Override public void onWindowFocusChanged(boolean hasFocus) {
@@ -1174,6 +1175,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (DataNotice.onActivityResult(this, request, result, data)) return;
         if (request != VOICE_REQUEST || result != RESULT_OK || data == null) return;
         java.util.ArrayList<String> heard = data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
         if (heard == null || heard.isEmpty()) return;

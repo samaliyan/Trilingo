@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.75 — 2026-12-19
+
+Your data is safer: a full backup, an automatic one, and warnings you cannot miss.
+
+- **Full backup**: the backup file now also holds the reader — the words you marked "I know this" and the texts you opened, with the page you reached. Very long texts (whole books) keep their place but not their text, so the file stays small enough to restore. Restoring adds to what is on the phone and never deletes; restoring the same file twice changes nothing. Backups of 1.74 still restore, and a 1.75 backup restores in 1.74 (without the reader part).
+- **Automatic backup** (Settings → Backup): choose a folder once, and Trilingo writes a backup there weekly or daily, only when something changed since the last one. The newest four are kept; other files in that folder are never touched. Settings shows when the last one was written, and if it failed (for example, the folder was deleted), it says so and asks you to choose the folder again.
+- **Warnings you can see**: when your changes cannot be saved (the phone's storage is full), a red bar stays at the top of the main screens until saving works again. When a data file was damaged and could not be read, the app says which data it was and offers to restore a backup (the newest automatic one, if there is one) or to save a copy of the damaged file. Nothing is restored without asking.
+- **Reminder after a restore**: on Android 13 and later, a restored daily reminder asks for permission to show notifications, as it does when you set it yourself.
+- **Backup in the background**: making a backup no longer holds up the screen.
+
 ## 1.74 — 2026-12-19
 
 A full review of the whole app. No new features; the things that were wrong are fixed.

@@ -12,6 +12,10 @@ import java.util.Set;
  * The reader's own data (pure Java): the words the learner marked "I know this" in each language, and the texts
  * opened in the reader with the page reached, the newest first (at most {@link #MAX_TEXTS}; each text is its own
  * file, the list one small JSON file).
+ *
+ * <p>In a backup ({@link #toJson}, {@link #merge}) the reader is
+ * {@code {"known":{"de":[...],"en":[...]},"texts":[{"id","title","source","lang","page","pages","percent","opened","body"}]}};
+ * a text too large for the backup comes without its body.
  */
 final class Library {
     static final int MAX_TEXTS = 30;
@@ -83,6 +87,13 @@ final class Library {
         dir.mkdirs();
         if (!FileStore.write(textFile(i.id), text)) return null;
         items.add(0, i);
+        trim();
+        saveList();
+        return i;
+    }
+
+    /** Too many texts: a text never read goes first (the oldest of them), else the oldest. */
+    private void trim() {
         while (items.size() > MAX_TEXTS) {
             int drop = items.size() - 1;
             for (int k = items.size() - 1; k > 0; k--)
@@ -94,8 +105,182 @@ final class Library {
             //noinspection ResultOfMethodCallIgnored
             textFile(old.id).delete();
         }
-        saveList();
-        return i;
+    }
+
+    // ------------------------------------------------------------------ backup
+
+    /** The ids this class makes ({@link #add}): only these name a file, so a crafted backup cannot write elsewhere. */
+    private static final java.util.regex.Pattern ID = java.util.regex.Pattern.compile("[0-9a-z]{1,24}");
+    /** A known "word" longer than this is not a word (a damaged or crafted backup). */
+    private static final int MAX_WORD = 100;
+    /** Limits on what a backup brings in: known words per language, a title, a source, one text, a page. */
+    private static final int MAX_KNOWN = 200_000, MAX_TITLE = 300, MAX_SOURCE = 2_000, MAX_BODY = 2_000_000, MAX_PAGE = 100_000;
+
+    /**
+     * The reader's data for a backup (see the class comment). A text's body comes along when it is shorter than
+     * {@code maxTextChars} and the bodies so far (the newest texts first) stay within {@code maxTotalChars}: a
+     * whole book would make the backup too large to read back. Reads the texts' files: not on the main thread.
+     */
+    String toJson(int maxTextChars, int maxTotalChars) {
+        // taken under the lock, the texts' files read outside it: the reader screen is not held up meanwhile
+        List<Item> list;
+        List<java.util.TreeSet<String>> words = new ArrayList<>();
+        synchronized (this) {
+            list = new ArrayList<>();
+            for (Item i : items) list.add(copy(i));
+            for (Lang l : new Lang[]{Lang.DE, Lang.EN}) words.add(new java.util.TreeSet<>(known(l)));   // sorted: same data, same text
+        }
+        StringBuilder b = new StringBuilder("{\"known\":{");
+        Lang[] langs = {Lang.DE, Lang.EN};
+        for (int k = 0; k < langs.length; k++) {
+            if (k > 0) b.append(',');
+            b.append(Json.quote(langs[k].code)).append(":[");
+            boolean f2 = true;
+            for (String w : words.get(k)) {
+                if (!f2) b.append(',');
+                f2 = false;
+                b.append(Json.quote(w));
+            }
+            b.append(']');
+        }
+        b.append("},\"texts\":[");
+        long total = 0;
+        for (int k = 0; k < list.size(); k++) {
+            Item i = list.get(k);
+            if (k > 0) b.append(',');
+            b.append("{\"id\":").append(Json.quote(i.id)).append(",\"title\":").append(Json.quote(i.title))
+                    .append(",\"source\":").append(Json.quote(i.source)).append(",\"lang\":").append(Json.quote(i.lang.code))
+                    .append(",\"page\":").append(i.page).append(",\"pages\":").append(i.pages)
+                    .append(",\"percent\":").append(i.percent).append(",\"opened\":").append(i.opened);
+            // a file of more bytes than four per character allowed cannot fit: not read at all (a book)
+            String body = textFile(i.id).length() >= 4L * maxTextChars ? null : readText(i.id);
+            if (body != null && !body.isEmpty() && body.length() < maxTextChars && total + body.length() <= maxTotalChars) {
+                total += body.length();
+                b.append(",\"body\":").append(Json.quote(body));
+            }
+            b.append('}');
+        }
+        return b.append("]}").toString();
+    }
+
+    private static Item copy(Item i) {
+        Item c = new Item();
+        c.id = i.id;
+        c.title = i.title;
+        c.source = i.source;
+        c.lang = i.lang;
+        c.page = i.page;
+        c.pages = i.pages;
+        c.percent = i.percent;
+        c.opened = i.opened;
+        return c;
+    }
+
+    /** A text's file, or null when it cannot be read (removed meanwhile, or damaged). */
+    private String readText(String id) {
+        try {
+            return FileStore.read(textFile(id));
+        } catch (IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Adds the reader's data of a backup ({@link #toJson}): the known words are joined; a text not on the
+     * phone is added when it has its body and there is room ({@link #MAX_TEXTS}: the backup's newest first); for
+     * a text already here the page further on and the later "opened" stay. Nothing on the phone is removed, and
+     * merging the same backup twice changes nothing. Values out of range (a damaged or crafted file) are capped.
+     * Writes files: not on the main thread.
+     *
+     * @return how many known words were new
+     * @throws IllegalArgumentException when {@code json} is not a JSON object
+     */
+    synchronized int merge(String json) {
+        Map<String, Object> m;
+        try {
+            m = Json.obj(Json.parse(json == null ? "" : json));
+        } catch (RuntimeException e) {
+            throw new IllegalArgumentException("damaged reader data", e);
+        }
+        if (m == null) throw new IllegalArgumentException("reader data is not an object");
+        int added = 0;
+        Map<String, Object> known = Json.obj(m.get("known"));
+        if (known != null) for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
+            Object ws = known.get(l.code);
+            if (!(ws instanceof List)) continue;
+            for (Object o : (List<?>) ws) {
+                String w = o instanceof String ? ((String) o).trim() : "";
+                if (known(l).size() >= MAX_KNOWN) break;
+                if (!w.isEmpty() && w.length() <= MAX_WORD && known(l).add(Reading.key(w))) added++;
+            }
+        }
+        if (added > 0) saveKnown();
+        boolean changed = false;
+        List<Item> fresh = new ArrayList<>();
+        List<String> bodies = new ArrayList<>();
+        Object ts = m.get("texts");
+        if (ts instanceof List) for (Object o : (List<?>) ts) {
+            Map<String, Object> x = Json.obj(o);
+            String id = x == null ? null : Json.str(x, "id");
+            Lang lang = x == null ? null : Lang.of(Json.str(x, "lang"));
+            if (id == null || !ID.matcher(id).matches() || (lang != Lang.DE && lang != Lang.EN)) continue;
+            int pages = Math.max(0, Math.min(MAX_PAGE, (int) Json.num(x, "pages", 0)));
+            int page = Math.max(0, Math.min(pages > 0 ? pages - 1 : MAX_PAGE, (int) Json.num(x, "page", 0)));
+            int percent = Math.max(-1, Math.min(100, (int) Json.num(x, "percent", -1)));
+            // a time far in the future (a wrong clock, a crafted file) would keep the text on top for ever: not taken
+            long opened = (long) Json.num(x, "opened", 0);
+            if (opened < 0 || opened > System.currentTimeMillis() + 86_400_000L) opened = 0;
+            Item have = get(id);
+            if (have != null) {
+                if (page > have.page) {
+                    have.page = page;
+                    if (pages > 0) have.pages = pages;
+                    if (percent >= 0) have.percent = percent;
+                    changed = true;
+                }
+                if (opened > have.opened) {
+                    have.opened = opened;
+                    changed = true;
+                }
+                continue;
+            }
+            String body = Json.str(x, "body");
+            if (body == null || body.isEmpty() || body.length() > MAX_BODY) continue;   // no text to read: nothing to add
+            boolean twice = false;
+            for (Item n : fresh) twice |= n.id.equals(id);
+            if (twice) continue;
+            Item i = new Item();
+            i.id = id;
+            String title = Json.str(x, "title");
+            i.title = title == null || title.trim().isEmpty() ? firstWords(body) : title.trim();
+            if (i.title.length() > MAX_TITLE) i.title = i.title.substring(0, MAX_TITLE);
+            String source = Json.str(x, "source");
+            i.source = source == null || source.length() > MAX_SOURCE ? "" : source;
+            i.lang = lang;
+            i.page = page;
+            i.pages = pages;
+            i.percent = percent;
+            i.opened = opened;
+            fresh.add(i);
+            bodies.add(body);
+        }
+        // new texts only where there is room: a restore never pushes out a text on the phone (one being read,
+        // one shared but not yet opened); the backup's newest come first
+        Integer[] order = new Integer[fresh.size()];
+        for (int k = 0; k < order.length; k++) order[k] = k;
+        java.util.Arrays.sort(order, (p, q) -> Long.compare(fresh.get(q).opened, fresh.get(p).opened));
+        for (int k : order) {
+            if (items.size() >= MAX_TEXTS) break;
+            dir.mkdirs();
+            if (!FileStore.write(textFile(fresh.get(k).id), bodies.get(k))) continue;   // storage full: the rest may still fit
+            items.add(fresh.get(k));
+            changed = true;
+        }
+        if (changed) {
+            items.sort((p, q) -> Long.compare(q.opened, p.opened));  // the list is newest first
+            saveList();
+        }
+        return added;
     }
 
     /** A text: "" when its file is gone, null when it could not be read now. */

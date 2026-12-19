@@ -49,6 +49,13 @@ public final class PracticeHubActivity extends Activity {
             return;
         }
         build();                    // the counts may have changed (a review done, the profile changed in Me)
+        DataNotice.onResume(this, ui);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override protected void onActivityResult(int request, int result, android.content.Intent data) {
+        super.onActivityResult(request, result, data);
+        DataNotice.onActivityResult(this, request, result, data);
     }
 
     @SuppressWarnings("deprecation")

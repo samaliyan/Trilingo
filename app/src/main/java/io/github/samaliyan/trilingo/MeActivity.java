@@ -41,6 +41,13 @@ public final class MeActivity extends Activity {
             return;
         }
         build();                    // the level may have changed in Learn, the saved words elsewhere
+        DataNotice.onResume(this, ui);
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override protected void onActivityResult(int request, int result, android.content.Intent data) {
+        super.onActivityResult(request, result, data);
+        DataNotice.onActivityResult(this, request, result, data);
     }
 
     @SuppressWarnings("deprecation")

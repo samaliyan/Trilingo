@@ -86,6 +86,13 @@ final class FileStore {
         } catch (IOException | RuntimeException ignored) {
             // nothing more can be done
         }
+        noteDamaged(file);
+        java.util.function.Consumer<String> told = onDamaged;
+        if (told != null) try {
+            told.accept(file.getName());
+        } catch (RuntimeException ignored) {
+            // only a helper: the copy and the notice are there
+        }
         // older copies beyond the newest few go
         File[] copies = dir.listFiles((d, n) -> n.startsWith(prefix) && stamp(n.substring(prefix.length())) >= 0);
         if (copies == null || copies.length <= KEEP_DAMAGED) return;
@@ -94,6 +101,116 @@ final class FileStore {
         for (int i = KEEP_DAMAGED; i < copies.length; i++) {
             //noinspection ResultOfMethodCallIgnored
             copies[i].delete();
+        }
+    }
+
+    /** The newest damaged copy of {@code file} ({@link #keepDamaged}), or null when there is none. */
+    static File damagedCopy(File file) {
+        File dir = file == null ? null : damagedDir(file);
+        String prefix = file == null ? "" : file.getName() + ".bad-";
+        File[] copies = dir == null ? null : dir.listFiles((d, n) -> n.startsWith(prefix) && stamp(n.substring(prefix.length())) >= 0);
+        File best = null;
+        if (copies != null) for (File c : copies)
+            if (best == null || stamp(c.getName().substring(prefix.length())) > stamp(best.getName().substring(prefix.length()))) best = c;
+        return best;
+    }
+
+    // ------------------------------------------------------------------ damaged files, to be told
+
+    /**
+     * The folder of the notice "these files were damaged" ({@link #takeDamaged}), set by the app at start (the
+     * "damaged" folder next to the data files). A file there, not memory: a file found damaged while no screen
+     * was open (a widget, the reminder) is still told when the app is opened, even after a restart.
+     */
+    private static volatile File noticeDir;
+    private static final String NOTICE = "unseen.txt";
+    private static final Object NOTICE_LOCK = new Object();
+
+    /** Where the notice of damaged files is kept; null: none kept (the tests' default). */
+    static void noticeIn(File dir) {
+        noticeDir = dir;
+    }
+
+    /** Told (on the thread that read the file) when a damaged file is noted; set by the app, may be null. */
+    static volatile java.util.function.Consumer<String> onDamaged;
+
+    /** Adds {@code file} (as a path under the data folder: "notebook.json", "reader/known.json") to the notice. */
+    private static void noteDamaged(File file) {
+        File dir = noticeDir;
+        if (dir == null) return;
+        String name = relative(dir, file);
+        synchronized (NOTICE_LOCK) {
+            try {
+                if (!dir.isDirectory() && !dir.mkdirs()) return;
+                File n = new File(dir, NOTICE);
+                java.util.List<String> have = n.isFile() ? Files.readAllLines(n.toPath(), StandardCharsets.UTF_8) : new java.util.ArrayList<>();
+                if (have.contains(name)) return;
+                have.add(name);
+                write(n, String.join("\n", have) + "\n");
+            } catch (IOException | RuntimeException ignored) {
+                // not told then; the copy is kept all the same
+            }
+        }
+    }
+
+    private static String relative(File dir, File file) {
+        File base = dir.getAbsoluteFile().getParentFile();
+        String f = file.getAbsolutePath();
+        if (base != null && f.startsWith(base.getAbsolutePath() + File.separator))
+            return f.substring(base.getAbsolutePath().length() + 1).replace(File.separatorChar, '/');
+        return file.getName();
+    }
+
+    /**
+     * The data files found damaged since the last call (paths under the data folder, such as "notebook.json"),
+     * each once: the notice is removed when taken. Empty when none.
+     */
+    static java.util.List<String> takeDamaged() {
+        synchronized (NOTICE_LOCK) {
+            java.util.List<String> out = peekDamaged();
+            File dir = noticeDir;
+            //noinspection ResultOfMethodCallIgnored
+            if (dir != null) new File(dir, NOTICE).delete();
+            return out;
+        }
+    }
+
+    /**
+     * The damaged files not yet answered, without taking them: the question stays until the user answers it
+     * ({@link #forgetDamaged}), even if the app is stopped while it is on the screen.
+     */
+    static java.util.List<String> peekDamaged() {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        File dir = noticeDir;
+        if (dir == null) return out;
+        synchronized (NOTICE_LOCK) {
+            File n = new File(dir, NOTICE);
+            if (!n.isFile()) return out;
+            try {
+                for (String l : Files.readAllLines(n.toPath(), StandardCharsets.UTF_8))
+                    if (!l.trim().isEmpty() && !out.contains(l.trim())) out.add(l.trim());
+            } catch (IOException | RuntimeException e) {
+                //noinspection ResultOfMethodCallIgnored
+                n.delete();                 // a notice that cannot be read: not asked about at every start
+            }
+        }
+        return out;
+    }
+
+    /** {@code path} was answered: no longer in the notice. */
+    static void forgetDamaged(String path) {
+        File dir = noticeDir;
+        if (dir == null) return;
+        synchronized (NOTICE_LOCK) {
+            java.util.List<String> have = peekDamaged();
+            if (!have.remove(path)) return;
+            File n = new File(dir, NOTICE);
+            if (have.isEmpty()) {
+                //noinspection ResultOfMethodCallIgnored
+                n.delete();
+            } else {
+                write(n, String.join("\n", have) + "\n");
+            }
         }
     }
 

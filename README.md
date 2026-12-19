@@ -28,7 +28,7 @@ and choosing "English to Persian" or "German to English" every time.
 - **Works offline** — optional offline translation of whole sentences (Google ML Kit, about 60 MB, downloaded only
   when you ask), a built-in dictionary of about 14,000 common English and German words (and Persian through them), and every looked-up word is saved (can be turned off).
 - **Quick-translate bubble** — an optional button over other apps: copy text, tap it, read the translation.
-- **Learning** — saved words with folders, search and sort; review with spaced repetition; listen & write; words from a text at your level; grammar practice; backup and restore.
+- **Learning** — saved words with folders, search and sort; review with spaced repetition; listen & write; words from a text at your level; grammar practice; backup and restore, also automatic into a folder you choose.
 - **Listen and copy** — speaker button when the phone's text-to-speech has the language; one-tap copy.
 - **Two services** — Google Translate (default, with dictionary meanings) and MyMemory as backup; if one does not answer, the other is used.
 - **Updates itself** from this repository's Releases (asks first; Android shows its own install confirmation).
@@ -46,8 +46,9 @@ Wiktionary translation tables (CC BY-SA) via [wiktextract / kaikki.org](https://
 
 ## Privacy
 
-No account, no analytics, no ads. Your saved words, history, course and settings stay on the phone (and in a
-backup file only when you make one). What leaves the phone, and to whom:
+No account, no analytics, no ads. Your saved words, history, course, reader texts and settings stay on the phone
+(and in a backup file only when you make one, or in the folder you choose for the automatic backup — a cloud
+folder, if you choose one, is synced by its own app). What leaves the phone, and to whom:
 
 - **Text you translate** — typed, shared or selected in another app, or copied and opened with the bubble —
   goes to Google Translate (`translate.googleapis.com`), or to MyMemory (`api.mymemory.translated.net`) when

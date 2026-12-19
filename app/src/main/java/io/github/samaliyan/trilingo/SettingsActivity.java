@@ -31,7 +31,10 @@ public final class SettingsActivity extends Activity {
         ui.applyWindow(this);
         themeAtStart = store.theme();
         // sent to allow "display over other apps" and made anew meanwhile: the bubble is still wanted
-        if (saved != null) wantBubble = saved.getBoolean("wantBubble");
+        if (saved != null) {
+            wantBubble = saved.getBoolean("wantBubble");
+            wantAutoMode = saved.getInt("wantAutoMode", AutoBackup.OFF);
+        }
         live = new java.lang.ref.WeakReference<>(this);
         updater = new Updater(this, ui);
 
@@ -57,9 +60,14 @@ public final class SettingsActivity extends Activity {
         sv.addView(content);
         root.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         setContentView(root);
+        // sent from the notice of a damaged file: a backup is offered at once (the newest automatic one if any)
+        if (saved == null && getIntent().getBooleanExtra(EXTRA_RESTORE, false)) restoreFromNotice();
     }
 
-    private static final int BACKUP = 71, RESTORE = 72, NOTIFY = 73;
+    /** Opened to restore a backup ({@link DataNotice}: a data file was damaged). */
+    static final String EXTRA_RESTORE = "restore";
+
+    private static final int BACKUP = 71, RESTORE = 72, NOTIFY = 73, AUTO_TREE = 74;
     /** The bubble was switched on and the user was sent to allow "display over other apps". */
     private boolean wantBubble;
 
@@ -77,6 +85,14 @@ public final class SettingsActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putBoolean("wantBubble", wantBubble);
+        out.putInt("wantAutoMode", wantAutoMode);
+    }
+
+    @Override public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(request, permissions, results);
+        // the reminder of a restored backup needs notifications: refused, it could never be seen — said
+        if (request == Profile.NOTIFICATIONS && results.length > 0 && results[0] != android.content.pm.PackageManager.PERMISSION_GRANTED)
+            Toast.makeText(this, R.string.learn_reminder_no_notifications, Toast.LENGTH_LONG).show();
     }
 
     /** Saved words, history or the course could not be written (storage full): said once, not lost silently. */
@@ -141,6 +157,14 @@ public final class SettingsActivity extends Activity {
     private void restore() {
         Intent it = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
                 .putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/json", "text/plain", "application/octet-stream"});
+        String tree = store.autoBackupTree();            // the picker opens in the automatic backups' folder
+        if (tree != null) try {
+            Uri t = Uri.parse(tree);
+            it.putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,
+                    android.provider.DocumentsContract.buildDocumentUriUsingTree(t, android.provider.DocumentsContract.getTreeDocumentId(t)));
+        } catch (RuntimeException ignored) {
+            // the picker opens where it likes
+        }
         try {
             startActivityForResult(it, RESTORE);
         } catch (RuntimeException e) {
@@ -151,40 +175,79 @@ public final class SettingsActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (request == AUTO_TREE) {
+            int mode = wantAutoMode;
+            wantAutoMode = AutoBackup.OFF;
+            if (result == RESULT_OK && data != null && data.getData() != null) folderChosen(data, mode);
+            return;
+        }
         if (result != RESULT_OK || data == null || data.getData() == null) return;
         Uri uri = data.getData();
         if (request == BACKUP) {
-            Notebook nb = Store.notebook(this);
-            String text = Backup.create(store.exportSettings(), nb.toJson(), Store.history(this).toJson(),
-                    Store.course(this).toJson(), Store.grammarProgress(this).toJson(), System.currentTimeMillis(),
-                    updater.versionName());
-            try (java.io.OutputStream o = NotebookActivity.openForWriting(getContentResolver(), uri)) {
-                if (o == null) throw new java.io.IOException("no stream");
-                o.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-                int n = nb.count(null);
-                Toast.makeText(this, getResources().getQuantityString(R.plurals.backup_done, n, n), Toast.LENGTH_LONG).show();
-            } catch (java.io.IOException | RuntimeException e) {
-                Toast.makeText(this, R.string.backup_failed, Toast.LENGTH_LONG).show();
-            }
-        } else if (request == RESTORE) {
-            // a backup can be large: read and checked in the background, restored here after the question
-            // The answer is kept outside this screen: made anew meanwhile (dark mode, rotation…), the new
-            // screen asks the question.
+            // the data in memory taken here; the reader's texts read and the file written in the background
+            final AutoBackupWriter.Parts parts = AutoBackupWriter.parts(this);
             final android.content.ContentResolver cr = getContentResolver();
             final android.content.Context app = getApplicationContext();
-            final int gen = ++restoreGen;
-            Net.run(() -> readBackup(cr, uri), (b, error) -> {
-                if (gen != restoreGen) return;   // Settings was left meanwhile: no question later
-                if (b == null) {
-                    Toast.makeText(app, R.string.restore_not_backup, Toast.LENGTH_LONG).show();
-                    return;
+            Net.run(AutoBackupWriter.POOL, null, () -> {
+                FileStore.flush(8000);
+                try {
+                    String text = AutoBackupWriter.text(app, parts, System.currentTimeMillis());
+                    try (java.io.OutputStream o = NotebookActivity.openForWriting(cr, uri)) {
+                        if (o == null) throw new java.io.IOException("no stream");
+                        o.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                    }
+                } catch (OutOfMemoryError e) {
+                    throw new java.io.IOException("too big for memory");   // said, not a crash
                 }
-                pendingRestore = b;
-                pendingRestoreAt = android.os.SystemClock.elapsedRealtime();
-                SettingsActivity a = live.get();
-                if (a != null && !a.isFinishing() && !a.isDestroyed()) a.takePendingRestore();
+                return parts.savedWords;
+            }, (n, e) -> {
+                if (n == null) Toast.makeText(app, R.string.backup_failed, Toast.LENGTH_LONG).show();
+                else Toast.makeText(app, app.getResources().getQuantityString(R.plurals.backup_done, n, n), Toast.LENGTH_LONG).show();
             });
+        } else if (request == RESTORE) {
+            readAndAsk(uri, true);
         }
+    }
+
+    /**
+     * Reads and checks a backup in the background (it can be large), then asks "Restore?". The answer is kept
+     * outside this screen: made anew meanwhile (dark mode, rotation…), the new screen asks the question.
+     */
+    private void readAndAsk(Uri uri, boolean sayIfNot) {
+        final android.content.ContentResolver cr = getContentResolver();
+        final android.content.Context app = getApplicationContext();
+        final int gen = ++restoreGen;
+        Net.run(() -> readBackup(cr, uri), (b, error) -> {
+            if (gen != restoreGen) return;   // Settings was left meanwhile: no question later
+            if (b == null) {
+                if (sayIfNot) Toast.makeText(app, R.string.restore_not_backup, Toast.LENGTH_LONG).show();
+                else {
+                    SettingsActivity a = live.get();     // the automatic one cannot be read: the user picks a file
+                    if (a != null && !a.isFinishing() && !a.isDestroyed()) a.restore();
+                }
+                return;
+            }
+            pendingRestore = b;
+            pendingRestoreAt = android.os.SystemClock.elapsedRealtime();
+            SettingsActivity a = live.get();
+            if (a != null && !a.isFinishing() && !a.isDestroyed()) a.takePendingRestore();
+        });
+    }
+
+    /** "Restore a backup" from the notice of a damaged file: the newest automatic backup, else a file picked. */
+    private void restoreFromNotice() {
+        if (store.autoBackupTree() == null) {
+            restore();
+            return;
+        }
+        final android.content.Context app = getApplicationContext();
+        final int gen = ++restoreGen;
+        Net.run(AutoBackupWriter.POOL, null, () -> AutoBackupWriter.newest(app), (uri, e) -> {
+            SettingsActivity a = live.get();    // the screen now (made anew meanwhile: a rotation)
+            if (gen != restoreGen || a == null || a.isFinishing() || a.isDestroyed()) return;
+            if (uri != null) a.readAndAsk(uri, false);
+            else a.restore();
+        });
     }
 
     /** A backup read and checked, waiting for the question "Restore?" (kept over a recreation of the screen). */
@@ -241,14 +304,31 @@ public final class SettingsActivity extends Activity {
                     if (b.courseJson != null) Store.course(this).merge(b.courseJson);
                     if (b.grammarJson != null) Store.grammarProgress(this).merge(b.grammarJson);
                     else Store.grammarProgress(this).markRead(Backup.readLessons(b), System.currentTimeMillis());
+                    // the reader's texts are files: written in the background, with the reader's own instance
+                    // (the one the reader screen uses: a second one on the same folder would overwrite it)
+                    final String reader = b.readerJson;
+                    final android.content.Context app = getApplicationContext();
                     // the files are written in the background: asked once they are (storage full is said, not hidden)
                     new Thread(() -> {
+                        boolean readerOk = true;
+                        if (reader != null) try {
+                            ReaderActivity.library(app).merge(reader);
+                        } catch (RuntimeException | OutOfMemoryError e) {
+                            readerOk = false;           // a damaged part: the rest is restored all the same
+                        }
                         FileStore.flush(8000);
-                        runOnUiThread(() -> {
-                            if (!isDestroyed()) warnIfNotSaved();
+                        final boolean ok = readerOk;
+                        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                            if (!ok) Toast.makeText(app, R.string.restore_reader_failed, Toast.LENGTH_LONG).show();
+                            SettingsActivity a = live.get();
+                            if (a != null && !a.isDestroyed()) a.warnIfNotSaved();
                         });
                     }, "restore-flush").start();
                     Reminder.schedule(this);            // a reminder time from the backup is set at once
+                    // Android 13+: the restored reminder needs notifications, asked as when it is set in Learn
+                    if (store.reminder() >= 0 && android.os.Build.VERSION.SDK_INT >= 33
+                            && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
+                        requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, Profile.NOTIFICATIONS);
                     WidgetProvider.updateAll(this);
                     Toast.makeText(this, getResources().getQuantityString(R.plurals.restored_n, added, added), Toast.LENGTH_LONG).show();
                     if (store.theme() != theme || store.textScale() != scale) recreate();
@@ -341,6 +421,7 @@ public final class SettingsActivity extends Activity {
         section(R.string.section_backup);
         item(getString(R.string.backup_now), getString(R.string.backup_hint), v -> backup());
         item(getString(R.string.restore), getString(R.string.restore_hint), v -> restore());
+        autoBackupItems();
 
         section(R.string.section_widget);
         String[] wthemes = {getString(R.string.phone_setting), getString(R.string.theme_light), getString(R.string.theme_dark)};
@@ -378,6 +459,77 @@ public final class SettingsActivity extends Activity {
             } catch (Exception e) {
                 Toast.makeText(this, R.string.no_browser, Toast.LENGTH_SHORT).show();
             }
+        });
+    }
+
+    // ------------------------------------------------------------------ automatic backup
+
+    /** The mode chosen while the folder picker is open (applied when a folder was chosen). */
+    private int wantAutoMode;
+
+    private void autoBackupItems() {
+        String[] modes = {getString(R.string.auto_backup_off), getString(R.string.auto_backup_weekly), getString(R.string.auto_backup_daily)};
+        int mode = store.autoBackup();
+        String tree = store.autoBackupTree();
+        long last = store.autoBackupLast();
+        String state = mode == AutoBackup.OFF ? null
+                : store.autoBackupFailed() ? getString(R.string.auto_backup_failed)
+                : last > 0 ? getString(R.string.auto_backup_last, java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM,
+                java.text.DateFormat.SHORT).format(new java.util.Date(last)))
+                : getString(R.string.auto_backup_never);
+        item(getString(R.string.auto_backup), modes[mode] + (state == null ? "" : "\n" + state) + "\n" + getString(R.string.auto_backup_hint),
+                v -> choose(R.string.auto_backup, modes, store.autoBackup(), i -> {
+                    if (i != AutoBackup.OFF && store.autoBackupTree() == null) {
+                        chooseFolder(i);                // on needs a folder first
+                        return;
+                    }
+                    store.setAutoBackup(i);
+                    build();
+                }));
+        String label = AutoBackupWriter.folderLabel(tree);
+        item(getString(R.string.auto_backup_folder), label == null ? getString(R.string.auto_backup_no_folder) : label,
+                v -> chooseFolder(store.autoBackup() == AutoBackup.OFF ? AutoBackup.WEEKLY : store.autoBackup()));
+    }
+
+    @SuppressWarnings("deprecation")
+    private void chooseFolder(int mode) {
+        wantAutoMode = mode;
+        Intent it = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+        try {
+            startActivityForResult(it, AUTO_TREE);
+        } catch (RuntimeException e) {
+            wantAutoMode = AutoBackup.OFF;
+            Toast.makeText(this, R.string.restore_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** A folder was chosen: kept with a lasting permission, and a first backup written there at once. */
+    private void folderChosen(Intent data, int mode) {
+        Uri tree = data.getData();
+        int flags = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;
+        try {
+            getContentResolver().takePersistableUriPermission(tree, flags);
+        } catch (RuntimeException e) {
+            Toast.makeText(this, R.string.auto_backup_folder_failed, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String old = store.autoBackupTree();
+        if (old != null && !old.equals(tree.toString())) try {
+            getContentResolver().releasePersistableUriPermission(Uri.parse(old), flags);   // the old folder is not kept open
+        } catch (RuntimeException ignored) {
+            // already gone
+        }
+        store.setAutoBackupTree(tree.toString());
+        store.setAutoBackup(mode == AutoBackup.OFF ? AutoBackup.WEEKLY : mode);
+        build();
+        final AutoBackupWriter.Parts parts = AutoBackupWriter.parts(this);
+        final android.content.Context app = getApplicationContext();
+        Net.run(AutoBackupWriter.POOL, null, () -> AutoBackupWriter.run(app, parts, true), (ok, e) -> {
+            Toast.makeText(app, Boolean.TRUE.equals(ok) ? R.string.auto_backup_written : R.string.auto_backup_not_written,
+                    Toast.LENGTH_LONG).show();
+            SettingsActivity a = live.get();    // the screen now (made anew meanwhile: a rotation)
+            if (a != null && !a.isFinishing() && !a.isDestroyed()) a.build();
         });
     }
 

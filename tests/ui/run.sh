@@ -1710,6 +1710,35 @@ else
   log "self-update test skipped (no signing secret)"
 fi
 
+# 15a. Data safety (1.75): the automatic backup's options in Settings, and the app still starts after a stop.
+# Choosing a folder goes through the system's own picker, which differs between Android versions: only opened and
+# left here (cancelled: the option stays off). A damaged data file cannot be made here (a release build allows
+# no run-as): checked by hand.
+open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
+scroll_to "Automatic backup" "^Automatic backup$"
+expect "Automatic backup" "^Automatic backup$"
+scroll_to "Folder" "^Folder$"            # the next row, under the option's three lines
+expect "folder option" "^Folder$"
+expect "no folder yet" "^Not chosen yet$"
+shot 15a_auto_backup 0.5
+tap "Automatic backup" "^Automatic backup$"
+sleep 1
+tap "Weekly" "^Weekly$" && {
+  sleep 3
+  shot 15a_folder_picker 0.5
+  back; sleep 1.5
+  [ -n "$(nfind "Automatic backup" "^Automatic backup$")" ] || { back; sleep 1.5; }
+  scroll_to "Automatic backup" "^Automatic backup$"
+  expect "still off after the picker was left" "^Off\nA backup file"
+}
+adb shell am force-stop "$PKG"; sleep 1
+open_app; back
+expect "the app starts after a stop" "^Translate$"
+tab Me; scroll_to "Settings"; tap "Settings"
+scroll_to "Automatic backup" "^Automatic backup$"
+expect "option still there" "^Automatic backup$"
+back
+
 # 16. Crash check
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi

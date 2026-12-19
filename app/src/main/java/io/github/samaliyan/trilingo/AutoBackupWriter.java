@@ -1,0 +1,304 @@
+package io.github.samaliyan.trilingo;
+
+import android.content.ContentResolver;
+import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.DocumentsContract;
+
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Writes the backup file: the one made in Settings and the automatic one into a folder the user chose once
+ * (rules in {@link AutoBackup}). No alarm and no service: when the app starts, a background thread checks whether
+ * one is due ({@link #checkSoon}); someone who does not open the app has nothing new to back up. The folder is
+ * reached through the Storage Access Framework with the permission the user gave when choosing it (no storage
+ * permission, no AndroidX). A failure is remembered ({@link Store#autoBackupFailed}) and said on the screens; it
+ * never stops the app.
+ */
+final class AutoBackupWriter {
+    private AutoBackupWriter() { }
+
+    /** Largest text of one reader's text kept in a backup, and of all of them together (the file is read back whole). */
+    static final int READER_TEXT_MAX = 300_000, READER_TOTAL_MAX = 4_000_000;
+    /** After the data was found unchanged (or a try failed), the next check waits this long. */
+    private static final long RECHECK_MS = 6 * 3_600_000L;
+    /** The check waits a little after the start, so the first screen is not slowed down. */
+    private static final long START_DELAY_MS = 15_000;
+    /** The name a backup is written under before it takes its own (never one of the app's own names). */
+    static final String TEMP_NAME = "trilingo-auto-writing.tmp";
+
+    /**
+     * The folder's work runs here, not on {@link Net#POOL}: a cloud folder that does not answer (offline) must
+     * not hold up the lookups that share that pool, and (a thread each) not a backup to a file or a restore.
+     */
+    static final java.util.concurrent.ExecutorService POOL = java.util.concurrent.Executors.newCachedThreadPool(r -> {
+        Thread t = new Thread(r, "backup-folder");
+        t.setDaemon(true);
+        return t;
+    });
+
+    /** The parts of a backup that live in objects of the main thread, taken there ({@link #parts}). */
+    static final class Parts {
+        final Map<String, String> settings;
+        final String notebook, history, course, grammar;
+        final int savedWords;
+
+        Parts(Map<String, String> settings, String notebook, String history, String course, String grammar, int savedWords) {
+            this.settings = settings;
+            this.notebook = notebook;
+            this.history = history;
+            this.course = course;
+            this.grammar = grammar;
+            this.savedWords = savedWords;
+        }
+    }
+
+    /** The data in memory as text. On the main thread: the data's objects are used there only. */
+    static Parts parts(Context c) {
+        Notebook nb = Store.notebook(c);
+        return new Parts(new Store(c).exportSettings(), nb.toJson(), Store.history(c).toJson(), Store.course(c).toJson(),
+                Store.grammarProgress(c).toJson(), nb.count(null));
+    }
+
+    /** The whole backup's text: the parts and the reader's data (its texts are files: not on the main thread). */
+    static String text(Context c, Parts p, long now) {
+        String reader = null;
+        try {
+            reader = ReaderActivity.library(c).toJson(READER_TEXT_MAX, READER_TOTAL_MAX);
+        } catch (RuntimeException | OutOfMemoryError ignored) {
+            // the rest is backed up all the same
+        }
+        return Backup.create(p.settings, p.notebook, p.history, p.course, p.grammar, reader, now, versionName(c));
+    }
+
+    static String versionName(Context c) {
+        try {
+            String n = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName;
+            return n != null ? n : "?";
+        } catch (Exception e) {
+            return "?";
+        }
+    }
+
+    // ------------------------------------------------------------------ the automatic backup
+
+    /** Called at the start of the app: checks in the background, after a short wait, whether a backup is due. */
+    static void checkSoon(Context c) {
+        final Context app = c.getApplicationContext();
+        Thread t = new Thread(() -> {
+            try {
+                Thread.sleep(START_DELAY_MS);
+                if (!worthChecking(app, System.currentTimeMillis())) return;
+                // the data files are read here (in the background), then taken as text on the main thread
+                Store.notebook(app);
+                Store.history(app);
+                Store.course(app);
+                Store.grammarProgress(app);
+                new Handler(Looper.getMainLooper()).post(() -> {
+                    final Parts p;
+                    try {
+                        p = parts(app);
+                    } catch (RuntimeException e) {
+                        return;                                  // tried again at the next start
+                    }
+                    new Thread(() -> run(app, p, false), "auto-backup").start();
+                });
+            } catch (InterruptedException | RuntimeException ignored) {
+                // tried again at the next start
+            }
+        }, "auto-backup-check");
+        t.setPriority(Thread.MIN_PRIORITY);
+        t.setDaemon(true);
+        t.start();
+    }
+
+    /** Cheap first look (no data read): on, a folder, the time come, not checked lately. */
+    private static boolean worthChecking(Context app, long now) {
+        Store s = new Store(app);
+        int mode = s.autoBackup();
+        if (mode == AutoBackup.OFF || s.autoBackupTree() == null) return false;
+        // a data file was found damaged and started empty: until the user has answered, no automatic backup
+        // (it would hold the empty data and push the good backups out of the folder)
+        if (!FileStore.peekDamaged().isEmpty()) return false;
+        if (!AutoBackup.timeDue(s.autoBackupLast(), now, mode)) return false;
+        long checked = s.autoBackupChecked();
+        return checked <= 0 || now < checked || now - checked >= RECHECK_MS;
+    }
+
+    /**
+     * Writes an automatic backup when one is due ({@code force}: now, whatever the time; after the folder was
+     * chosen). One at a time: a second start meanwhile finds the new "last" and does nothing. Not on the main
+     * thread. True when a file was written.
+     */
+    static synchronized boolean run(Context app, Parts parts, boolean force) {
+        Store s = new Store(app);
+        String tree = s.autoBackupTree();
+        long now = System.currentTimeMillis();
+        if (tree == null || !force && !worthChecking(app, now)) return false;
+        try {
+            FileStore.flush(8000);                      // what was saved just before is in the files
+            String text = text(app, parts, now);
+            // found damaged while the text was made (the reader's files are read here for the first time)
+            if (!force && !FileStore.peekDamaged().isEmpty()) return false;
+            String hash = AutoBackup.hash(text);
+            if (!force && !AutoBackup.due(s.autoBackupLast(), now, s.autoBackup(), s.autoBackupHash(), hash)) {
+                s.setAutoBackupChecked(now);            // nothing changed: looked at again in some hours
+                return false;
+            }
+            write(app.getContentResolver(), Uri.parse(tree), AutoBackup.name(now), text, s.autoBackupKept());
+            s.autoBackupWritten(now, hash);
+            return true;
+        } catch (Exception | OutOfMemoryError e) {
+            // the folder deleted or not allowed any more, storage full, a slow cloud folder that gave up …
+            s.autoBackupFailed(now);
+            if (force) s.takeAutoBackupFailure();       // said where it was asked for (Settings), not again on the tabs
+            return false;
+        }
+    }
+
+    /**
+     * Writes {@code text} as {@code name} into the folder {@code tree}: first under {@link #TEMP_NAME}, checked,
+     * and only then put in place of a file of that name from the same day (so a failed write never costs the
+     * backup already there). Afterwards only the newest {@link AutoBackup#KEEP} of the app's own files stay,
+     * the new one always among them. A file that did not arrive whole is deleted.
+     */
+    static void write(ContentResolver cr, Uri tree, String name, String text, List<String> kept) throws IOException {
+        String treeDoc = DocumentsContract.getTreeDocumentId(tree);
+        Uri folder = DocumentsContract.buildDocumentUriUsingTree(tree, treeDoc);
+        Map<String, String> kids = children(cr, tree, treeDoc);
+        String left = kids.get(TEMP_NAME);                   // the app was stopped while writing last time
+        if (left != null) delete(cr, DocumentsContract.buildDocumentUriUsingTree(tree, left));
+        Uri tmp = DocumentsContract.createDocument(cr, folder, "application/octet-stream", TEMP_NAME);
+        if (tmp == null) throw new IOException("could not create a file in the folder");
+        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+        try {
+            try (OutputStream o = NotebookActivity.openForWriting(cr, tmp)) {
+                if (o == null) throw new IOException("no stream");
+                o.write(bytes);
+            }
+            // some cloud folders say 0 (or nothing) until they have synced: only a known shorter file is cut off
+            long size = size(cr, tmp);
+            if (size > 0 && size < bytes.length) throw new IOException("incomplete: " + size + " of " + bytes.length);
+        } catch (IOException | RuntimeException e) {
+            delete(cr, tmp);                                  // half a backup is worse than none: it looks whole
+            throw e;
+        }
+        // the new file is whole: today's older one goes, the new one takes the name. If the old one cannot go,
+        // the new one would get another name ("… (1).json") that is never found again: given up (tried later)
+        String old = kids.get(name);
+        if (old != null && !delete(cr, DocumentsContract.buildDocumentUriUsingTree(tree, old))) {
+            delete(cr, tmp);
+            throw new IOException("could not replace " + name);
+        }
+        Uri named = null;
+        try {
+            named = DocumentsContract.renameDocument(cr, tmp, name);
+        } catch (Exception ignored) {
+            // a folder that cannot rename: written under the name below
+        }
+        // a provider that renamed and then failed to answer (a cloud folder): the file has its name already
+        if (named == null && children(cr, tree, treeDoc).containsKey(name)) named = tmp;
+        if (named == null) {
+            Uri doc = DocumentsContract.createDocument(cr, folder, "application/json", name);
+            if (doc == null) throw new IOException("could not create " + name);
+            try (OutputStream o = NotebookActivity.openForWriting(cr, doc)) {
+                if (o == null) throw new IOException("no stream");
+                o.write(bytes);
+            } catch (IOException | RuntimeException e) {
+                delete(cr, doc);
+                throw e;
+            }
+            delete(cr, tmp);
+        }
+        // the oldest of the app's own files go; nothing else in the folder is touched
+        try {
+            Map<String, String> now = children(cr, tree, treeDoc);
+            for (String gone : AutoBackup.toDelete(new ArrayList<>(now.keySet()), AutoBackup.KEEP, name, kept))
+                delete(cr, DocumentsContract.buildDocumentUriUsingTree(tree, now.get(gone)));
+        } catch (IOException | RuntimeException ignored) {
+            // the new backup is written; the old ones go next time
+        }
+    }
+
+    /** False when it could not be deleted (gone already, or not allowed). */
+    private static boolean delete(ContentResolver cr, Uri doc) {
+        try {
+            return DocumentsContract.deleteDocument(cr, doc);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** The files in the folder: name → document id. */
+    private static Map<String, String> children(ContentResolver cr, Uri tree, String treeDoc) throws IOException {
+        Uri kids = DocumentsContract.buildChildDocumentsUriUsingTree(tree, treeDoc);
+        Map<String, String> out = new LinkedHashMap<>();
+        try (Cursor c = cr.query(kids, new String[]{DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                DocumentsContract.Document.COLUMN_DISPLAY_NAME}, null, null, null)) {
+            if (c == null) throw new IOException("folder cannot be listed");
+            while (c.moveToNext()) {
+                String id = c.getString(0), name = c.getString(1);
+                if (id != null && name != null && !out.containsKey(name)) out.put(name, id);
+            }
+        }
+        return out;
+    }
+
+    /** The size of a document, or -1 when the folder's app does not say. */
+    private static long size(ContentResolver cr, Uri doc) {
+        try (Cursor c = cr.query(doc, new String[]{DocumentsContract.Document.COLUMN_SIZE}, null, null, null)) {
+            if (c != null && c.moveToFirst() && !c.isNull(0)) return c.getLong(0);
+        } catch (RuntimeException ignored) {
+            // unknown
+        }
+        return -1;
+    }
+
+    /**
+     * The automatic backup to offer after a damage: the newest one kept from before a damage if it is still
+     * there (the later ones hold the emptied data), else the newest; null when there is none or the folder cannot
+     * be read. Not on the main thread.
+     */
+    static Uri newest(Context c) {
+        Store store = new Store(c);
+        List<String> kept = store.autoBackupKept();
+        String tree = store.autoBackupTree();
+        if (tree == null) return null;
+        try {
+            Uri t = Uri.parse(tree);
+            String treeDoc = DocumentsContract.getTreeDocumentId(t);
+            Map<String, String> kids = children(c.getContentResolver(), t, treeDoc);
+            List<String> own = new ArrayList<>();
+            for (int k = kept.size() - 1; k >= 0; k--)
+                if (kids.containsKey(kept.get(k))) return DocumentsContract.buildDocumentUriUsingTree(t, kids.get(kept.get(k)));
+            for (String n : kids.keySet()) if (AutoBackup.own(n)) own.add(n);
+            if (own.isEmpty()) return null;
+            java.util.Collections.sort(own);
+            return DocumentsContract.buildDocumentUriUsingTree(t, kids.get(own.get(own.size() - 1)));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** The folder's name for Settings ("Download/Trilingo"), from its Uri; null when there is none. */
+    static String folderLabel(String tree) {
+        if (tree == null) return null;
+        try {
+            String id = DocumentsContract.getTreeDocumentId(Uri.parse(tree));
+            int colon = id.indexOf(':');
+            String path = colon >= 0 ? id.substring(colon + 1) : id;
+            return path.isEmpty() ? id.substring(0, Math.max(0, colon)) : path;
+        } catch (RuntimeException e) {
+            return "?";
+        }
+    }
+}

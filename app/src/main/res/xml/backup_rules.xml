@@ -2,9 +2,11 @@
 <!-- Android's own backup (Android 6 to 11): everything except this phone's own state and leftovers.
      Android 12+ reads data_extraction_rules.xml instead; keep the two lists the same. -->
 <full-backup-content>
-    <!-- where the bubble sits on this screen, and which word each home-screen Word card shows -->
+    <!-- where the bubble sits on this screen, which word each home-screen Word card shows, and the automatic
+         backup's folder (its permission belongs to this phone) -->
     <exclude domain="sharedpref" path="bubble.xml" />
     <exclude domain="sharedpref" path="word_card.xml" />
+    <exclude domain="sharedpref" path="autobackup.xml" />
     <!-- unfinished saves and copies of damaged files (FileStore) -->
     <exclude domain="file" path="notebook.json.tmp" />
     <exclude domain="file" path="history.json.tmp" />
@@ -14,6 +16,9 @@
     <exclude domain="file" path="history.json.bad" />
     <exclude domain="file" path="course.json.bad" />
     <exclude domain="file" path="damaged" />
+    <exclude domain="file" path="reader/library.json.tmp" />
+    <exclude domain="file" path="reader/known.json.tmp" />
+    <exclude domain="file" path="reader/damaged" />
     <!-- a downloaded update (the cache is not backed up anyway) -->
     <exclude domain="root" path="cache/update" />
 </full-backup-content>

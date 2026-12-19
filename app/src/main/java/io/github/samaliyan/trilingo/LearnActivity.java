@@ -264,6 +264,7 @@ public final class LearnActivity extends Activity {
             recreate();             // changed in Settings (Me tab) meanwhile; a running lesson is kept
             return;
         }
+        DataNotice.onResume(this, ui);
         if (drillOnly != NO_DRILL) return;
         // back from another app: the plan is drawn again, but the summary of a lesson just done stays
         // (not while a saved lesson is still to be restored: the plan would flash up before it)
@@ -1223,6 +1224,7 @@ public final class LearnActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        if (DataNotice.onActivityResult(this, request, result, data)) return;
         if (request != SPEECH || lesson == null || at >= lesson.size() || answered) return;
         if (result != RESULT_OK || data == null) return;
         List<String> heard = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
