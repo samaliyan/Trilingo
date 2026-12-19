@@ -107,8 +107,10 @@ final class GermanCase {
         // plural (der Lehrer, der Studenten unterrichtet), both right where nothing governs the phrase; after mit,
         // in a verb's object (Ich helfe der Studenten) it is the singular with a wrong article
         n.genitive = n.weak != null && noun.text.equals(n.weak) && (low.equals("der") || n.ending.equals("er"));
-        // mit der Studenten Hilfe: a genitive before its noun, right after any preposition
-        if (n.genitive && j + 1 < cl.size() && Character.isUpperCase(cl.get(j + 1).text.charAt(0))) return null;
+        // Mit der Studenten Hilfe schaffen wir das: a genitive before its noun, known by the finite verb right after
+        // that noun (the whole phrase comes first). Not before an object (mit der Kollegen Kaffee getrunken: dem)
+        if (n.genitive && j + 2 < cl.size() && Character.isUpperCase(cl.get(j + 1).text.charAt(0))
+                && finiteVerb(cl.get(j + 2), w)) return null;
         if (n.weak != null && noun.text.equals(n.weak)) {
             // Touristen is also the singular outside the nominative: plural only after die, meine, keine …;
             // after den, meinen … it may be either (den Touristen: accusative singular or dative plural)
@@ -119,6 +121,13 @@ final class GermanCase {
         if (n.gender < 0) return null;
         n.noun = j;
         return n;
+    }
+
+    /** A finite verb written small (schaffen, ist). */
+    private static boolean finiteVerb(LearnerCheck.Tok t, LearnerCheck.Words w) {
+        if (!t.text.equals(t.low)) return false;
+        String l = LearnerCheck.lemma(t.low, w);
+        return l != null && LearnerCheck.anyFinite(t.low, l);
     }
 
     /** Endings of weak masculine nouns (der Tourist, Student, Elefant, Soldat, Planet, Biologe, Fotograf …). */
@@ -265,6 +274,8 @@ final class GermanCase {
             LearnerCheck.Tok t = cl.get(i);
             if (!t.text.equals(t.low) && i > 0) continue;
             String l = LearnerCheck.lemma(t.low, w);
+            // danke is also the word of thanks, which the dictionary knows: after ich the verb (Ich danke dir)
+            if (l == null && t.low.equals("danke") && i > 0 && cl.get(i - 1).low.equals("ich")) l = "danken";
             if (l == null) continue;
             verbs.add(l);
             if (finite < 0 && LearnerCheck.anyFinite(t.low, l)) {
@@ -327,7 +338,11 @@ final class GermanCase {
                 if (HELPERS.contains(v)) for (String o : verbs) if (!HELPERS.contains(o)) v = o;
                 int c = -1;
                 String rule = null;
-                if (TWO_OBJECTS.contains(v) && second != null) {
+                // Ich gebe der Kollegen Bücher: der + a weak noun's -en form, then a noun without an article; no
+                // genitive plural (that would follow its noun), the person of geben in a wrong article
+                boolean bare = first.genitive && first.noun + 1 < cl.size()
+                        && Character.isUpperCase(cl.get(first.noun + 1).text.charAt(0)) && w.noun(cl.get(first.noun + 1).text) != null;
+                if (TWO_OBJECTS.contains(v) && (second != null || bare)) {
                     c = DAT;
                     rule = "CASE_TWO_OBJECTS";
                 } else if (DAT_VERBS.contains(v)) {
@@ -396,11 +411,15 @@ final class GermanCase {
     private static Exercises.Issue genitiveSubject(String s, List<LearnerCheck.Tok> cl, Np n, LearnerCheck.Words w) {
         LearnerCheck.Tok a = cl.get(n.art);
         if (n.art != 0 || !a.low.equals("der") || !Character.isUpperCase(a.text.charAt(0)) || n.noun + 1 >= cl.size()) return null;
-        if (!s.substring(0, a.start).trim().isEmpty() && !s.substring(0, a.start).trim().matches("(?s).*[.!?]")) return null;
+        // at the start of the text or of a sentence, also after an opening quote ("Der Studenten ist krank", sagt er)
+        String before = s.substring(0, a.start).trim().replaceAll("[\"„“”‚‘'«»]+$", "").trim();
+        if (!before.isEmpty() && !before.matches("(?s).*[.!?]")) return null;
         LearnerCheck.Tok v = cl.get(n.noun + 1);
         if (!v.text.equals(v.low)) return null;
         String l = LearnerCheck.lemma(v.low, w);
         if (l == null || !LearnerCheck.isFinite(v.low, l, 1 << 2) || LearnerCheck.isFinite(v.low, l, 1 << 5)) return null;
+        // Der Helden gedenkt das Volk: gedenken and bedürfen take a genitive, which may come first
+        if (l.equals("gedenken") || l.equals("bedürfen")) return null;
         String fix = a.text + " " + n.base;
         return issue(cl, n, fix, "WEAK_NOUN",
                 "„" + n.base + "“ is a weak noun: as the subject (nominative singular) it has no -" + n.weak.substring(n.base.length())

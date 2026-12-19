@@ -8,7 +8,8 @@ import java.util.List;
 /**
  * Small engine fixes of 1.76 (left over from the 1.74 review): the sentence check (sein in the perfect after a
  * wrong participle, weak masculine nouns), German verbs (imperative of -igen verbs, of genesen and gebären,
- * missing strong verbs, anerkannt back to anerkennen), English number words, Persian formal compound verbs.
+ * missing strong verbs, anerkannt back to anerkennen), English number words, Persian formal compound verbs. The
+ * third review holds them to the checker before these fixes: nothing it found may be missed now.
  */
 public class EngineFixTest {
     static int checks, failures;
@@ -34,6 +35,7 @@ public class EngineFixTest {
         persianCompounds();
         reviewOfFixes();
         secondReview();
+        thirdReview();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -375,5 +377,118 @@ public class EngineFixTest {
         eq("در بر دارد", Conjugation.of(Lang.FA, "در بر داشتن").tense("Present").form(2), "در بر داشتن unchanged");
         eq("به خانه باز گرداند / به خانه باز گردان", fa("به خانه باز گرداندن"), "به خانه باز گرداند");
         eq("در را باز بگذارد / در را باز بگذار", fa("در را باز گذاشتن"), "باز گذاشتن keeps ب");
+    }
+
+    // ------------------------------------------------------------------ third review: nothing lost against 1.75
+
+    static void thirdReview() throws IOException {
+        LearnerCheck.Words w = LearnerCheck.words(Dict.read(Lang.DE, new FileInputStream(A + "dict_de.txt")),
+                Nouns.read(new FileInputStream(A + "de_nouns.txt")));
+        // haben + the infinitive of a separable verb: still the participle, even where um, durch, über … can be
+        // inseparable with another base (only the verbs that really are inseparable keep their infinitive); a verb
+        // with sein gets its helping verb fixed too
+        String[][] fix = {
+                {"Ich habe das Buch durchlesen.", "Ich habe das Buch durchgelesen."},
+                {"Ich habe es durchlesen.", "Ich habe es durchgelesen."},
+                {"Ich habe umfallen.", "Ich bin umgefallen."},
+                {"Ich habe die Prüfung durchfallen.", "Ich bin die Prüfung durchgefallen."},
+                {"Ich habe unterkommen.", "Ich bin untergekommen."},
+                {"Er hat sich umsehen.", "Er hat sich umgesehen."},
+                {"Er hat das Glas umstoßen.", "Er hat das Glas umgestoßen."},
+                {"Er hat die Seite umschlagen.", "Er hat die Seite umgeschlagen."},
+                {"Ich habe die Koffer umladen.", "Ich habe die Koffer umgeladen."},
+                {"Ich habe es umgraben.", "Ich habe es umgegraben."},
+                {"Er hat die Nacht durchschlafen.", "Er hat die Nacht durchgeschlafen."},
+                {"Er hat den Wagen durchwaschen.", "Er hat den Wagen durchgewaschen."},
+                {"Er hat durchfahren.", "Er ist durchgefahren."},
+                // sein: no accusative object right after the helping verb (a phrase with a preposition, a way or a
+                // time, a dative pronoun, or a verb that takes no object)
+                {"Ich habe in die Stadt zurückgefahren.", "Ich bin in die Stadt zurückgefahren."},
+                {"Wir haben über die Brücke weitergefahren.", "Wir sind über die Brücke weitergefahren."},
+                {"Er hat durch das Tor zurückgelaufen.", "Er ist durch das Tor zurückgelaufen."},
+                {"Ich habe für die Prüfung weggefahren.", "Ich bin für die Prüfung weggefahren."},
+                {"Wir haben den Weg zurückgelaufen.", "Wir sind den Weg zurückgelaufen."},
+                {"Er hat den ganzen Weg zurückgefahren.", "Er ist den ganzen Weg zurückgefahren."},
+                {"Er hat die Treppe hinuntergelaufen.", "Er ist die Treppe hinuntergelaufen."},
+                {"Er hat den Weg weitergefahren.", "Er ist den Weg weitergefahren."},
+                {"Wir haben das Wochenende weggefahren.", "Wir sind das Wochenende weggefahren."},
+                {"Ich habe die ganze Nacht durchgefahren.", "Ich bin die ganze Nacht durchgefahren."},
+                {"Ich habe die Stadt durchgefahren.", "Ich bin die Stadt durchgefahren."},
+                {"Er hat uns entgegengefahren.", "Er ist uns entgegengefahren."},
+                {"Sie hat euch nachgelaufen.", "Sie ist euch nachgelaufen."},
+                {"Er hat mich davongelaufen.", "Er ist mich davongelaufen."},
+                // a main clause after a comma: die … is its subject, not a relative pronoun
+                {"Er kommt aus Berlin, die Kinder spielt im Park.", "Er kommt aus Berlin, die Kinder spielen im Park."},
+                {"Ich habe Hunger, die Kinder hat auch Hunger.", "Ich habe Hunger, die Kinder haben auch Hunger."},
+                {"Ich habe Zeit, die Kinder ist krank.", "Ich habe Zeit, die Kinder sind krank."},
+                // der + a weak noun's -en form after a preposition or as an object: no genitive before a noun
+                {"Ich habe mit der Kollegen Kaffee getrunken.", "Ich habe mit dem Kollegen Kaffee getrunken."},
+                {"Ich danke unserer Kunden.", "Ich danke unserem Kunden."},
+                {"Ich danke der Kollegen.", "Ich danke dem Kollegen."},
+                {"Ich gebe der Kollegen Bücher.", "Ich gebe dem Kollegen Bücher."},
+                // der, das, dieser with a plural before a verb: flagged as before 1.76; Der + a weak noun's -en form
+                // is the singular (Der Student), also after a quote
+                {"Der Kinder spielt.", "Der Kinder spielen."},
+                {"Er sagt, der Kinder ist krank.", "Er sagt, der Kinder sind krank."},
+                {"Er sagt, der Studenten ist krank.", "Er sagt, der Studenten sind krank."},
+                {"\"Der Studenten ist krank\", sagt er.", "\"Der Student ist krank\", sagt er."},
+                {"Er kommt aus Berlin, die Kinder spielt und lacht.", "Er kommt aus Berlin, die Kinder spielen und lacht."},
+        };
+        for (String[] f : fix) eq(f[1], fixed(f[0], w), "fixed: " + f[0]);
+        String[] right = {
+                // inseparable verbs whose participle is the infinitive
+                "Wir haben den Stau umfahren.", "Wir haben die Stadt umfahren.", "Er hat mir den Brief übergeben.",
+                "Er hat den Fußgänger überfahren.", "Ich habe das Schild übersehen.", "Wir haben uns lange unterhalten.",
+                "Er hat eine Nachricht hinterlassen.", "Ich habe ihm die Entscheidung überlassen.",
+                "Die Bank wurde überfallen.", "Sie haben die Bank überfallen.", "Er hat die Aussage widerrufen.",
+                "Er hat das Spiel übertragen.", "Wir haben den See umlaufen.", "Er hat die Ausbildung durchlaufen.",
+                // compounds of fahren, laufen with an accusative object: haben
+                "Er hat das Schild umgefahren.", "Er hat das Auto zurückgefahren.", "Ich habe dich heimgefahren.",
+                "Er hat den Baum umgefahren.", "Er hat einen Radfahrer umgefahren.", "Er hat die Vase umgelaufen.",
+                "Er hat den Wagen in die Garage zurückgefahren.", "Gestern hat er das Auto zurückgefahren.",
+                "Er hat einen Fußgänger angefahren.", "Er hat das Auto weggefahren.",
+                // relative clauses with the verb last
+                "Ich kenne die Frau, die Kinder hat.", "Das ist die Lehrerin, die Studenten unterrichtet.",
+                "Das ist die Frau, die Bücher schreibt.", "Das ist der Mann, der Kinder hat.",
+                // a genitive before its noun at the start; gedenken takes the genitive
+                "Mit der Studenten Hilfe schaffen wir das.", "Der Helden gedenkt das Volk.",
+                "Ich danke unseren Kunden.", "Ich danke dir.", "Danke der Nachfrage.",
+                // ablaufen: the way or the shoes are its object
+                "Ich habe die Strecke abgelaufen.", "Ich habe die Schuhe abgelaufen.",
+                // a relative clause going on after und
+                "Ich kenne die Frau, die Kinder hat und in Berlin wohnt."};
+        for (String r : right) eq("[]", String.valueOf(LearnerCheck.check(r, Lang.DE, w)), "right: " + r);
+
+        // Persian ساختن / گشتن: the formal compound (no ب) only after a word of the list of compound words
+        String[] compound = {"تبدیل", "آزاد", "منحرف", "ناامید", "پدیدار", "ناپدید", "پیدا", "باعث", "روشن", "فراهم",
+                "وادار", "مکشوف", "بیجرات", "خارج", "وارد", "نابود", "ویران", "مطرح", "متحول", "آشنا", "محدود", "پنهان",
+                "جدا", "همراه", "بیدار", "زنده", "غافل", "عملی", "آلوده", "مسدود", "ممنوع", "بی\u200cنیاز", "نزدیک",
+                "بیمار", "خسته", "کشته", "غرق", "آغاز", "تمام", "ثبت", "اجرا", "تکرار", "منتشر", "مبتلا", "گرفتار",
+                "آماده", "عاشق", "پیروز", "مشغول", "جاری", "موفق", "پدید", "مجبور", "خوار", "برآورده", "مأیوس", "مایوس",
+                "بی\u200cجرات", "بی\u200cجرأت", "دور"};
+        for (String x : compound) {
+            eq(x + " سازد / " + x + " ساز", fa(x + " ساختن"), "formal compound: " + x + " ساختن");
+            eq(x + " گردد / " + x + " گرد", fa(x + " گشتن"), "formal compound: " + x + " گشتن");
+        }
+        String[][] keep = {
+                {"تبدیل گشتن", "تبدیل گردد / تبدیل گرد"}, {"آزاد ساختن", "آزاد سازد / آزاد ساز"},
+                {"او را آزاد ساختن", "او را آزاد سازد / او را آزاد ساز"}, {"اتاق را گشتن", "اتاق را بگردد / اتاق را بگرد"},
+                {"با هم ساختن", "با هم بسازد / با هم بساز"}, {"سد ساختن", "سد بسازد / سد بساز"},
+                {"دنبالش گشتن", "دنبالش بگردد / دنبالش بگرد"}, {"به خانه باز گشتن", "به خانه باز گردد / به خانه باز گرد"},
+                {"ول گشتن", "ول بگردد / ول بگرد"}, {"به بخار تبدیل گشتن", "به بخار تبدیل گردد / به بخار تبدیل گرد"}};
+        for (String[] f : keep) eq(f[1], fa(f[0]), "kept: " + f[0]);
+        // the full verb, with ب, everywhere else: things made, places searched, adverbs, phrases
+        String[] full = {"لباس ساختن", "کفش ساختن", "دارو ساختن", "بمب ساختن", "ماکت ساختن", "جعبه ساختن",
+                "قایق ساختن", "ظرف ساختن", "اسباب\u200cبازی ساختن", "وسایل ساختن", "مستند ساختن", "عکس ساختن",
+                "چیزهای جدید ساختن", "برای بچه\u200cها اسباب\u200cبازی ساختن", "بازار گشتن", "پارک گشتن",
+                "یک خانه بزرگ ساختن", "یه کیک خوشمزه ساختن", "چند خانه کوچک ساختن", "یک چیز جدید ساختن",
+                "یک خندق عمیق ساختن", "در به در گشتن", "کوچه به کوچه گشتن", "هر روز گشتن", "با این وضع ساختن",
+                "با وضع موجود ساختن", "زیر تخت گشتن", "پشت در گشتن", "کنار دریا گشتن", "اتاق را دقیق گشتن",
+                "خانه را کامل گشتن", "کیفش را آرام گشتن", "یک\u200cجا ساختن", "یکجا ساختن", "در خارج گشتن",
+                "دنبال کار آماده گشتن", "یک\u200cجا گشتن", "خانه\u200cها ساختن", "شهر را تنهایی گشتن"};
+        for (String f : full) {
+            String got = fa(f), verb = f.endsWith("ساختن") ? "بساز" : "بگرد";
+            ok(got != null && got.contains(verb + "د / ") && got.endsWith(verb), "full verb with ب: " + f + " → " + got);
+        }
     }
 }

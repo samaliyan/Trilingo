@@ -320,40 +320,29 @@ final class PersianVerbs {
     private static final java.util.Set<String> LIGHT = new java.util.HashSet<>(java.util.Arrays.asList(
             "کردن", "شدن", "نمودن", "گردیدن"));
     /**
-     * Formal light verbs: گشتن for شدن and ساختن for کردن. After a bare adjective, participle or verbal noun they
-     * are the verb of a formal compound and take no ب (تبدیل گردد، خارج سازد، نابود گردد، او را آزاد سازد): in
-     * written Persian that is what a single free word right before them nearly always is, since the full verbs
-     * (search, wander; build, make, get along) mark what they work on. So the compound is the default and the
-     * full verb, with ب, is known by those marks: nothing before it, را right before it (اتاق را بگردد، آینده را
-     * بسازد), دنبال or پی (دنبالش بگردد), a phrase with در، با، توی، دور … (در بازار بگردد، با هم بسازند), an
-     * indefinite thing (یک خانه، خانه‌ای، چیزی), or a word of {@link #FULL_BEFORE}.
+     * Formal light verbs: گشتن for شدن and ساختن for کردن. After an adjective, participle or verbal noun of
+     * {@link #FORMAL_COMPOUND} they are the verb of a formal compound and take no ب (تبدیل گردد، خارج سازد، او را
+     * آزاد سازد). Everywhere else they are the full verbs (search, wander; build, make, get along) with ب (لباس
+     * بسازد، بازار بگردد، با هم بسازند): a list of the compounds, since the things one builds or the places one
+     * searches have no end.
      */
     private static final java.util.Set<String> FORMAL_LIGHT = new java.util.HashSet<>(java.util.Arrays.asList(
             "گشتن", "ساختن"));
     /**
-     * Words after which گشتن and ساختن are full verbs: things one builds or makes (سد بسازد، کیک بسازد), adverbs
-     * and quantifiers (خوب بگردد، بیشتر، همه جا، ول بگردد، دوباره بسازد), pronouns. None of them forms a compound
-     * with either verb, so one list serves both; words that do (کم، زیاد، آرام، دقیق: کم گردد، دقیق سازد) are not
-     * here.
+     * Words that form a formal compound with گشتن or ساختن (one list for both: نابود گردد، نابود سازد). Not the
+     * adverbs that are also compounds' words (کم، زیاد، آرام، دقیق، کامل، بهتر): کم گردد but خانه را کامل بگردد.
      */
-    private static final java.util.Set<String> FULL_BEFORE = new java.util.HashSet<>(java.util.Arrays.asList(
-            // built or made things
-            "سد", "مدرسه", "خانه", "کیک", "ویدیو", "ویدئو", "برنامه", "فیلم", "آهنگ", "ساختمان", "بنا", "پل", "جاده",
-            "مدل", "لانه", "کشتی", "مجسمه", "ماشین", "دیوار", "شهر", "غذا", "بازی", "سایت", "وب‌سایت", "اپلیکیشن",
-            "کلیپ", "موسیقی", "شعر", "داستان", "جمله", "کلمه", "تونل", "برج", "بیمارستان", "مسجد", "کارخانه",
-            "خیابان", "راه", "میز", "صندلی", "کمد", "عروسک", "ربات", "موشک", "هواپیما", "خودرو", "نرم‌افزار",
-            "ابزار", "وسیله", "تیم", "شرکت", "زندگی", "آینده", "خانواده", "سریال", "انیمیشن", "نقاشی", "کاردستی",
-            "قلعه", "کلبه", "آپارتمان", "ویلا", "باغ", "استخر", "فرودگاه", "ایستگاه", "دانشگاه", "کتابخانه",
-            "چیزی", "کسی", "جایی", "چیز",
-            // adverbs and quantifiers
-            "خوب", "بیشتر", "کمتر", "خیلی", "حسابی", "ول", "الکی", "جا", "همه‌جا", "اینجا", "آنجا", "هرجا",
-            "دوباره", "سریع", "زود", "باهم", "بیهوده", "هم",
-            // pronouns
-            "من", "تو", "او", "ما", "شما", "آنها", "آن‌ها", "ایشان", "خودم", "خودت", "خودش", "خودمان",
-            "خودتان", "خودشان"));
+    private static final java.util.Set<String> FORMAL_COMPOUND = new java.util.HashSet<>(java.util.Arrays.asList(
+            "تبدیل", "آزاد", "منحرف", "ناامید", "پدیدار", "ناپدید", "پیدا", "باعث", "روشن", "فراهم", "وادار", "مکشوف",
+            "بیجرات", "خارج", "وارد", "نابود", "ویران", "مطرح", "متحول", "آشنا", "محدود", "پنهان", "جدا", "همراه",
+            "بیدار", "زنده", "غافل", "عملی", "آلوده", "مسدود", "ممنوع", "بی\u200cنیاز", "نزدیک", "بیمار", "خسته",
+            "کشته", "غرق", "آغاز", "تمام", "ثبت", "اجرا", "تکرار", "منتشر", "مبتلا", "گرفتار", "آماده", "عاشق",
+            "پیروز", "مشغول", "جاری", "موفق", "پدید", "مجبور", "خوار", "برآورده", "مأیوس", "مایوس", "بی\u200cجرات", "بی\u200cجرأت", "بیجرأت", "دور", "نمایان", "آشکار",
+            "ظاهر", "متوجه", "متقاعد", "مستقر", "منصرف", "رها", "دچار", "مواجه", "ملحق", "حاضر", "مطلع", "آگاه",
+            "سرازیر", "مستولی", "منحل", "معلوم", "مشخص", "متمایل", "مسلط", "مجهز", "مسلح", "شکوفا"));
     /**
-     * Words that put a phrase before گشتن or ساختن: the word after them is no compound's (در بازار بگردد، با هم
-     * بسازند، یک خانه بسازد، از نو بسازد). Not به, whose phrase stands before compounds (به بخار تبدیل گردد).
+     * Words that put a phrase before گشتن or ساختن: the word after them is no compound's even when it is one of
+     * the list (در خارج بگردد). Not به, whose phrase stands before compounds (به بخار تبدیل گردد).
      */
     private static final java.util.Set<String> PHRASE_BEFORE = new java.util.HashSet<>(java.util.Arrays.asList(
             "در", "با", "توی", "تو", "دور", "میان", "لای", "یک", "یه", "چند", "از"));
@@ -368,14 +357,10 @@ final class PersianVerbs {
         if (LIGHT.contains(verb)) return true;
         if (!FORMAL_LIGHT.contains(verb)) return false;
         String[] words = b.split(" +");
-        String last = words[words.length - 1];
-        if (last.equals("را") || FULL_BEFORE.contains(last) || last.endsWith("\u200cای")) return false;
+        if (!FORMAL_COMPOUND.contains(words[words.length - 1])) return false;
         if (words.length > 1 && PHRASE_BEFORE.contains(words[words.length - 2])) return false;
-        // دنبال or پی anywhere: دنبال کسی بگردد، دنبالش بگردد، به دنبال کار بگردد، پی کار بگردد
+        // دنبال or پی anywhere: the verb searches (دنبال کار آماده بگردد)
         for (String w : words) if (w.matches("دنبال(ش|م|ت|مان|تان|شان)?|پی")) return false;
-        // یک خانه‌ی بزرگ: an indefinite thing with an adjective (not یک بار آزاد سازد)
-        for (int i = 0; i + 1 < words.length; i++)
-            if (words[i].matches("یک|یه|چند") && words[i + 1].endsWith("\u200cی")) return false;
         return true;
     }
     /** Verbs that take ب after the preverb در: دربیایم، دربیاورم، دربروم، دربیفتم. */

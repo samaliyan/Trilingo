@@ -458,12 +458,14 @@ final class LearnerCheck {
             if (n == null || n.pluralOnly) return null;
             boolean one = cl.get(1).text.equals(n.noun), many = n.plurals.contains(cl.get(1).text);
             if (one == many) return null;
-            // der, dieser … with a plural is no subject: a genitive (Die Zahl der Kinder) or a relative pronoun
-            // before the object (der Lehrer, der Studenten unterrichtet)
-            if (many && !subj.low.matches("die|meine|deine|seine|ihre|unsere|eure|diese")) return null;
-            // die, der, das written small after a comma and a noun: a relative pronoun, and the noun after it its
-            // object (die Frau, die Kinder hat): the verb agrees with the noun before the comma
-            if (relative(s, subj)) return null;
+            // Der + a weak noun's -(e)n form starting the sentence (Der Studenten ist krank): the singular with a
+            // wrong ending, which GermanCase explains (Der Student); not a plural whose verb is wrong
+            if (many && !subj.low.matches("die|meine|deine|seine|ihre|unsere|eure|diese|keine")
+                    && Character.isUpperCase(subj.text.charAt(0)) && cl.get(1).text.equals(GermanCase.weakForm(n))) return null;
+            // die, der, das written small after a comma and a noun, the verb last: a relative pronoun, and the noun
+            // after it its object (die Frau, die Kinder hat, der Lehrer, der Studenten unterrichtet): the verb
+            // agrees with the noun before the comma. Anywhere else der Kinder spielt is a mistake, as before
+            if (relative(s, subj, cl.get(2), w)) return null;
             p = many ? 1 << 5 : 1 << 2;
             who = subj.text + " " + cl.get(1).text;
             x = cl.get(2);
@@ -471,6 +473,8 @@ final class LearnerCheck {
         if (p == 0 || subj.low.equals("sie") || !x.text.equals(x.low)) return null;
         String l = lemma(x.low, w);
         if (l == null || !anyFinite(x.low, l) || isFinite(x.low, l, p)) return null;
+        // Der Helden gedenkt das Volk: gedenken and bedürfen take a genitive, which may come first
+        if (l.equals("gedenken") || l.equals("bedürfen")) return null;
         // the object first and the subject after the verb (Die Zeitung lese ich jeden Morgen): the verb is right
         int at = cl.indexOf(x) + 1;
         int after = at < cl.size() ? persons(cl.get(at), false) : 0;
@@ -482,11 +486,33 @@ final class LearnerCheck {
                 "با „" + who + "“ فعل „" + right + "“ می‌شود.");
     }
 
-    /** der, die, das right after a comma that follows a noun (die Frau, die …): a relative pronoun. */
-    private static boolean relative(String s, Tok t) {
+    /**
+     * der, die, das right after a comma that follows a noun, with the verb {@code verb} last in its clause (die
+     * Frau, die Kinder hat) or before und and a second clause with its verb last (die Kinder hat und in Berlin
+     * wohnt): a relative pronoun. With more after the verb it starts a main clause of its own (Er kommt aus
+     * Berlin, die Kinder spielt im Park), whose verb agrees with it.
+     */
+    private static boolean relative(String s, Tok t, Tok verb, Words w) {
         if (!t.low.matches("der|die|das") || !t.text.equals(t.low)) return false;
         String before = s.substring(0, t.start).trim();
-        if (!before.endsWith(",")) return false;
+        if (!before.endsWith(",") || !nounBefore(before)) return false;
+        String after = s.substring(verb.end).trim();
+        if (after.startsWith("und ") || after.startsWith("oder ")) {
+            // und in Berlin wohnt: more than one word, the first no verb, the last a finite verb
+            int end = after.length();
+            for (int i = 0; i < after.length(); i++) if (",.;:!?".indexOf(after.charAt(i)) >= 0) { end = i; break; }
+            List<Tok> more = tokens(after.substring(after.indexOf(' ') + 1, end));
+            if (more.size() < 2) return false;
+            Tok first = more.get(0), last = more.get(more.size() - 1);
+            String fl = lemma(first.low, w), ll = lemma(last.low, w);
+            return (fl == null || !anyFinite(first.low, fl)) && last.text.equals(last.low) && ll != null
+                    && anyFinite(last.low, ll);
+        }
+        return after.isEmpty() || ",.;:!?".indexOf(after.charAt(0)) >= 0;
+    }
+
+    /** A noun (a word with a capital, not the first) right before the comma that ends {@code before}. */
+    private static boolean nounBefore(String before) {
         List<Tok> prev = tokens(before);
         if (prev.size() < 2) return false;
         Tok noun = prev.get(prev.size() - 1);
@@ -541,7 +567,7 @@ final class LearnerCheck {
         if (l == null) return null;
         for (int k = 0; k < cl.size() - 1; k++) {
             Tok a = cl.get(k);
-            if (haben(a.low) && allSein && !(withObject(from, last) && object(cl, k))) {
+            if (haben(a.low) && allSein && !(withObject(from, last) && object(cl, k, from.contains("ablaufen")))) {
                 String to = swap(a.low, HABEN_PRES, HABEN_PAST, SEIN_PRES, SEIN_PAST);
                 return issue(a, a, caseLike(a.text, to), "PERFECT_SEIN",
                         "„" + l + "“ forms the perfect with „sein“ (a change of place or state): „" + to + " … " + last + "“.",
@@ -561,24 +587,56 @@ final class LearnerCheck {
     private static final Set<String> OBJECT_WORDS = set("den", "das", "die", "ein", "eine", "einen", "keinen", "kein",
             "keine", "meinen", "deinen", "seinen", "ihren", "unseren", "euren", "diesen", "dieses", "diese", "mich",
             "dich", "ihn", "uns", "euch", "es");
-
+    /** Of those, the pronouns: no noun follows them. */
+    private static final Set<String> OBJECT_PRONOUNS = set("mich", "dich", "ihn", "uns", "euch", "es");
     /**
-     * Whether a compound of fahren, laufen … (the verbs with sein or, with an object, haben) is the participle:
-     * umfahren, zurückfahren, umlaufen are also said with an object and haben (Er hat das Schild umgefahren, Er
-     * hat das Auto zurückgefahren). The verbs of {@link #ALWAYS_SEIN} keep sein.
+     * Compounds of fahren, laufen, fliegen that are also said with an accusative object and haben: knock over
+     * (umfahren, umlaufen, anfahren), drive or fly someone or something somewhere (das Auto zurückfahren, dich
+     * heimfahren, Verletzte ausfliegen). A list, since most such compounds take no object (davonlaufen,
+     * entgegenfahren: the pronoun there is a dative, Er ist uns entgegengefahren). ablaufen: wear out, walk along
+     * (Ich habe die Schuhe abgelaufen, Ich habe die Strecke abgelaufen).
      */
+    private static final Set<String> WITH_OBJECT = set("umfahren", "umlaufen", "anfahren", "ablaufen", "zurückfahren", "heimfahren",
+            "hinfahren", "herfahren", "wegfahren", "rausfahren", "herausfahren", "reinfahren", "hineinfahren", "vorfahren",
+            "einfahren", "kaputtfahren", "totfahren", "zurückfliegen", "ausfliegen", "einfliegen");
+    /**
+     * Nouns of a way or a time: in the accusative they say how far or how long, and the verb keeps sein (Wir sind
+     * den ganzen Weg zurückgelaufen, Wir sind das Wochenende weggefahren).
+     */
+    private static final Set<String> WAY_OR_TIME = set("Weg", "Wege", "Strecke", "Treppe", "Straße", "Berg", "Hügel",
+            "Runde", "Umweg", "Kilometer", "Meter", "Stadt", "Tag", "Tage", "Nacht", "Woche", "Wochen", "Wochenende",
+            "Stunde", "Stunden", "Minute", "Minuten", "Jahr", "Jahre", "Monat", "Monate", "Abend", "Morgen", "Vormittag",
+            "Nachmittag", "Zeit", "Rest");
+    /** Words that may stand between the helping verb and its object (Gestern hat er das Auto zurückgefahren). */
+    private static final Set<String> BEFORE_OBJECT = set("ich", "du", "er", "sie", "wir", "ihr", "man", "schon", "noch",
+            "gerade", "eben", "kurz", "schnell");
+
+    /** Whether the participle {@code last} is of a verb of {@link #WITH_OBJECT}. */
     private static boolean withObject(List<String> from, String last) {
-        for (String c : from) {
-            if (ALWAYS_SEIN.contains(c) || !last.equals(participle(c))) continue;
-            GermanVerbs.Parts p = GermanVerbs.analyze(c);
-            if (p != null && SEIN_OR_HABEN.contains(p.base)) return true;
-        }
+        for (String c : from) if (WITH_OBJECT.contains(c) && last.equals(participle(c))) return true;
         return false;
     }
 
-    /** An accusative object after the helping verb at {@code k}: then haben is right (Er hat das Auto zurückgefahren). */
-    private static boolean object(List<Tok> cl, int k) {
-        for (int j = k + 1; j < cl.size() - 1; j++) if (OBJECT_WORDS.contains(cl.get(j).low)) return true;
+    /**
+     * An accusative object right after the helping verb at {@code k} (after a subject pronoun or a short adverb at
+     * most): then haben is right (Er hat das Auto zurückgefahren). Not a phrase with a preposition (Ich bin in die
+     * Stadt zurückgefahren) and not a way or a time (Er ist den ganzen Weg zurückgefahren) unless the way is
+     * what the verb works on ({@code way}: Ich habe die Strecke abgelaufen).
+     */
+    private static boolean object(List<Tok> cl, int k, boolean way) {
+        int j = k + 1;
+        for (int skip = 0; skip < 2 && j < cl.size() - 1; skip++) {
+            String x = cl.get(j).low;
+            if (!BEFORE_OBJECT.contains(x) && !ADVERBS.contains(x)) break;
+            j++;
+        }
+        if (j >= cl.size() - 1 || !OBJECT_WORDS.contains(cl.get(j).low)) return false;
+        if (OBJECT_PRONOUNS.contains(cl.get(j).low)) return true;
+        // the phrase's noun: the first word with a capital after the article (den ganzen Weg)
+        for (int n = j + 1; n < cl.size() - 1; n++) {
+            Tok t = cl.get(n);
+            if (Character.isUpperCase(t.text.charAt(0))) return way || !WAY_OR_TIME.contains(t.text);
+        }
         return false;
     }
 
@@ -634,20 +692,21 @@ final class LearnerCheck {
         return out;
     }
 
-    /** Prefixes that make an inseparable verb of some bases (umfahren: to drive round, übergeben, unterlaufen). */
-    private static final String[] INSEP_BOTH = {"um", "über", "unter", "durch", "wider", "hinter", "voll"};
-
     /**
-     * Whether the word is also the participle of an inseparable verb: um + fahren whose participle is ge + fahren
-     * (umfahren, umfahren; übergeben, übergeben), so the infinitive is the participle too.
+     * Inseparable verbs whose participle is their infinitive (umfahren: to drive round, umfahren; übergeben,
+     * übergeben). Only a list: um, durch, über, unter make separable verbs of the same bases too (umfallen,
+     * durchlesen, unterkommen: umgefallen, durchgelesen, untergekommen), and there "habe … durchlesen" is the
+     * learner's mistake. Not durchfahren or durchschlafen, whose inseparable use is rare next to the separable
+     * one (Er ist durchgefahren, Er hat durchgeschlafen).
      */
+    private static final Set<String> INSEP_SAME = set("umfahren", "umlaufen", "umgeben", "umfangen", "übergeben",
+            "überfahren", "überfallen", "übersehen", "überlassen", "übertragen", "überschlagen", "überladen", "übertreten",
+            "überkommen", "überlesen", "überschlafen", "unterhalten", "unterlassen", "untergraben", "unterschlagen",
+            "unterlaufen", "hinterlassen", "widerfahren", "widerrufen", "durchlaufen");
+
+    /** Whether the word is also the participle of an inseparable verb (Wir haben den Stau umfahren). */
     private static boolean inseparableParticiple(String low) {
-        for (String pre : INSEP_BOTH) {
-            if (!low.startsWith(pre) || low.length() < pre.length() + 4) continue;
-            String rest = low.substring(pre.length());
-            if (("ge" + rest).equals(participle(rest))) return true;
-        }
-        return false;
+        return INSEP_SAME.contains(low);
     }
 
     // ------------------------------------------------------------------ with LanguageTool
