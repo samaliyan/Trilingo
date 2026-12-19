@@ -28,6 +28,8 @@ public final class NotebookActivity extends Activity {
     private Page page;
     /** null = all words, "" = words without a folder, else a folder name. */
     private String folder;
+    /** Only the hard words of the folder ({@link Notebook#hard}). */
+    private boolean hard;
     private Store store;
     private EditText search;
     private LinearLayout body;
@@ -44,6 +46,7 @@ public final class NotebookActivity extends Activity {
         ui.applyWindow(this);
         nb = Store.notebook(this);
         if (saved != null && saved.containsKey("folder")) folder = saved.getString("folder");
+        if (saved != null) hard = saved.getBoolean("hard");
         store = new Store(this);
         getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
                 | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
@@ -180,6 +183,7 @@ public final class NotebookActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         if (folder != null) out.putString("folder", folder);
+        out.putBoolean("hard", hard);
     }
 
     @Override protected void onResume() {
@@ -200,6 +204,16 @@ public final class NotebookActivity extends Activity {
         row.addView(chip(getString(R.string.all_words, nb.count(null)), folder == null, v -> select(null), null));
         if (nb.count("") > 0 && !nb.folders().isEmpty())
             row.addView(chip(getString(R.string.no_folder_n, nb.count("")), "".equals(folder), v -> select(""), null));
+        // the hard words of the folder chosen: a filter on top of the folder, not a folder of its own
+        int hardCount = nb.hardWords(folder).size();
+        if (hardCount == 0) hard = false;     // a folder without hard words: its words, not an empty list
+        if (hardCount > 0) {
+            TextView h = chip(getString(R.string.hard_words_n, hardCount), hard, v -> {
+                hard = !hard;
+                render();
+            }, null);
+            row.addView(h, 1);
+        }
         for (String f : nb.folders()) row.addView(chip(f + "  " + nb.count(f), f.equals(folder), v -> select(f), v -> {
             folderMenu(f);
             return true;
@@ -210,7 +224,7 @@ public final class NotebookActivity extends Activity {
         hs.addView(row);
         c.addView(hs);
 
-        List<Notebook.Card> words = nb.saved(folder);
+        List<Notebook.Card> words = hard ? nb.hardWords(folder) : nb.saved(folder);
         String query = search.getText().toString();
         boolean searching = !Text.clean(query).isEmpty();
         if (searching && !words.isEmpty()) {
@@ -224,7 +238,8 @@ public final class NotebookActivity extends Activity {
                 return;
             }
         }
-        Notebook.sort(words, store.notebookSort(), w -> Lexicon.level(w.word, w.lang));
+        // the hard words stay hardest first: that is the point of the filter
+        if (!hard) Notebook.sort(words, store.notebookSort(), w -> Lexicon.level(w.word, w.lang));
         if (words.isEmpty()) {
             TextView t = ui.text(16, ui.text, Ui.MEDIUM);
             t.setText(R.string.saved_empty);
@@ -242,7 +257,8 @@ public final class NotebookActivity extends Activity {
         if (!searching) {
             // as many as Review will show: the cards due now, or — none due — the folder's cards anyway.
             // One pass: the first cards by due time, those due by now counted (not on every search keystroke).
-            List<Notebook.Card> first = nb.due(folder, null, Long.MAX_VALUE, ReviewActivity.SESSION);
+            List<Notebook.Card> first = hard ? nb.hardDue(folder, Long.MAX_VALUE, ReviewActivity.SESSION)
+                    : nb.due(folder, null, Long.MAX_VALUE, ReviewActivity.SESSION);
             long now = System.currentTimeMillis();
             int due = 0;
             for (Notebook.Card card : first) if (card.due <= now) due++;
@@ -251,7 +267,8 @@ public final class NotebookActivity extends Activity {
             TextView review = ui.pill(getResources().getQuantityString(R.plurals.review_these, toReview, toReview), true);
             review.setOnClickListener(v -> startActivity(new Intent(this, ReviewActivity.class)
                     .putExtra(ReviewActivity.EXTRA_FOLDER, folder == null ? ReviewActivity.ALL_SAVED : folder)
-                    .putExtra(ReviewActivity.EXTRA_ANYWAY, anyway)));
+                    .putExtra(ReviewActivity.EXTRA_ANYWAY, anyway)
+                    .putExtra(ReviewActivity.EXTRA_HARD, hard)));
             if (toReview > 0) c.addView(review, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
         } else {
             TextView n = ui.line(13, ui.sub, Ui.MEDIUM);
@@ -304,6 +321,15 @@ public final class NotebookActivity extends Activity {
         String level = Lexicon.level(w.word, w.lang);
         meta.setText(w.lang.label + (level == null ? "" : " · " + level) + (folder == null && !w.folder.isEmpty() ? " · " + w.folder : ""));
         top.addView(meta);
+        if (Notebook.hard(w)) {
+            TextView badge = ui.line(11, ui.danger, Ui.MEDIUM);
+            badge.setText(R.string.hard_badge);
+            badge.setPadding(ui.dp(6), ui.dp(1), ui.dp(6), ui.dp(1));
+            badge.setBackground(ui.outline(ui.surface, ui.danger, 8));
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            bp.leftMargin = ui.dp(6);
+            top.addView(badge, bp);
+        }
         if (Speech.canSpeak(w.lang)) {
             LinearLayout.LayoutParams sp = ui.speakParams();
             sp.leftMargin = ui.dp(4);
@@ -323,7 +349,7 @@ public final class NotebookActivity extends Activity {
             wordMenu(w);
             return true;
         });
-        row.setContentDescription(w.word + ". " + w.back);
+        row.setContentDescription(w.word + ". " + w.back + (Notebook.hard(w) ? ". " + getString(R.string.hard_badge) : ""));
         return row;
     }
 

@@ -23,6 +23,8 @@ public final class ReviewActivity extends Activity {
     static final String ALL_SAVED = "\u0001all";
     /** True: the cards of the folder even if none is due ("Review these words" in Saved words). */
     static final String EXTRA_ANYWAY = "anyway";
+    /** True: only the hard words of the folder ({@link Notebook#hard}), from the Hard words filter. */
+    static final String EXTRA_HARD = "hard";
     /** Cards in one session at most. */
     static final int SESSION = 20;
 
@@ -68,6 +70,10 @@ public final class ReviewActivity extends Activity {
         // a folder deleted since: all words again
         if (sc.startsWith("folder:") && !nb.folders().contains(sc.substring(7))) return "";
         return sc;
+    }
+
+    private boolean hardOnly() {
+        return !fromHome() && getIntent().getBooleanExtra(EXTRA_HARD, false);
     }
 
     private String folder() {
@@ -146,7 +152,8 @@ public final class ReviewActivity extends Activity {
         queue.clear();
         done = 0;
         long now = System.currentTimeMillis();
-        queue.addAll(nb.due(folder(), lang(), recent(), anyway ? Long.MAX_VALUE : now, SESSION));
+        queue.addAll(hardOnly() ? nb.hardDue(folder(), anyway ? Long.MAX_VALUE : now, SESSION)
+                : nb.due(folder(), lang(), recent(), anyway ? Long.MAX_VALUE : now, SESSION));
         for (Notebook.Card c : queue) dueHere.put(c.key(), c.due);
         if (anyway) Collections.shuffle(queue);
         total = queue.size();
@@ -172,7 +179,8 @@ public final class ReviewActivity extends Activity {
         c.addView(h, Page.full());
         View grammar = grammarCard();
         if (grammar != null) c.addView(grammar, Page.full(ui.dp(24), 0));
-        if (nb.due(folder(), lang(), recent(), Long.MAX_VALUE, 1).isEmpty()) {
+        if (hardOnly() ? nb.hardDue(folder(), Long.MAX_VALUE, 1).isEmpty()
+                : nb.due(folder(), lang(), recent(), Long.MAX_VALUE, 1).isEmpty()) {
             TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
             hint.setText(R.string.review_empty_hint);
             hint.setGravity(Gravity.CENTER);
@@ -201,7 +209,7 @@ public final class ReviewActivity extends Activity {
      */
     private View grammarCard() {
         if (getIntent().getStringExtra(EXTRA_FOLDER) != null && !ALL_SAVED.equals(getIntent().getStringExtra(EXTRA_FOLDER))
-                || !scope().isEmpty()) return null;
+                || !scope().isEmpty() || hardOnly()) return null;
         int n = GrammarReviewActivity.plan(this).size();
         if (n == 0) return null;
         LinearLayout b = new LinearLayout(this);
@@ -660,6 +668,43 @@ public final class ReviewActivity extends Activity {
             row.addView(b, lp);
         }
         content.addView(row, Page.full());
+        answerRow = row;
+    }
+
+    /** The row of answer buttons of the card on the screen. */
+    private View answerRow;
+    /** Hard words already helped with in this session (the line comes once per word). */
+    private final java.util.Set<String> helped = new java.util.HashSet<>();
+
+    /**
+     * A hard word ({@link Notebook#hard}) answered "Again": instead of going on at once, a line under the answer
+     * offers the word's own page (examples, picture, word family): seeing it in sentences helps more than one more
+     * card. Its schedule is not changed.
+     */
+    private void hardHelp(Notebook.Card c) {
+        if (answerRow != null) page.content.removeView(answerRow);
+        TextView help = ui.text(15, ui.accent, Ui.MEDIUM);
+        help.setText(R.string.review_hard_help);
+        help.setGravity(Gravity.CENTER);
+        help.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
+        help.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 18), 18));
+        help.setOnClickListener(Ui.once(v -> startActivity(MainActivity.internal(this)
+                .putExtra(MainActivity.EXTRA_TEXT, c.word).putExtra(MainActivity.EXTRA_LANG, c.lang.code))));
+        // no CLEAR_TOP: a Translate screen under this one would close the review; Back comes back to it
+        page.content.addView(help, Page.full(ui.dp(4), ui.dp(10)));
+        TextView next = ui.text(16, ui.onAccent, Ui.MEDIUM);
+        next.setText(R.string.next);
+        next.setGravity(Gravity.CENTER);
+        next.setMinHeight(ui.dp(56));
+        next.setBackground(ui.ripple(ui.round(ui.accent, 18), 18));
+        next.setOnClickListener(Ui.once(v -> goOn()));
+        page.content.addView(next, Page.full());
+        answerRow = null;
+    }
+
+    private void goOn() {
+        if (queue.isEmpty()) empty();
+        else front();
     }
 
     /** The card turns over to its back. */
@@ -683,7 +728,10 @@ public final class ReviewActivity extends Activity {
         dueHere.put(c.key(), c.due);
         if (a == Notebook.AGAIN) queue.add(c);         // once more in this session
         else done++;
-        if (queue.isEmpty()) empty();
-        else front();
+        if (a == Notebook.AGAIN && Notebook.hard(c) && helped.add(c.key())) {
+            hardHelp(c);
+            return;
+        }
+        goOn();
     }
 }

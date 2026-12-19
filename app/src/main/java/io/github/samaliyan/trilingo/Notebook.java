@@ -317,6 +317,55 @@ final class Notebook {
 
     // ------------------------------------------------------------------ review
 
+    // ------------------------------------------------------------------ hard words, forecast
+
+    /**
+     * A saved word answered "Again" this many times is a hard word (a "leech" in Anki): it keeps slipping, and
+     * seeing it in sentences helps more than one more card. Its schedule stays as it is; it is only shown.
+     */
+    static final int HARD_LAPSES = 4;
+
+    /** A saved word that keeps slipping ({@link #HARD_LAPSES}). */
+    static boolean hard(Card c) {
+        return c != null && c.saved && c.lapses >= HARD_LAPSES;
+    }
+
+    /** The hard words of a folder ({@code null}: all, "": without a folder), the hardest first. */
+    List<Card> hardWords(String folder) {
+        List<Card> out = new ArrayList<>();
+        for (Card c : saved(folder)) if (hard(c)) out.add(c);
+        out.sort((a, b) -> a.lapses != b.lapses ? Integer.compare(b.lapses, a.lapses) : a.word.compareToIgnoreCase(b.word));
+        return out;
+    }
+
+    /**
+     * The review of hard words only: those due by {@code now} ({@code Long.MAX_VALUE}: all of them), oldest due
+     * first, at most {@code max}. Words without a translation are left out, as in {@link #due}: they have no back.
+     */
+    List<Card> hardDue(String folder, long now, int max) {
+        List<Card> out = new ArrayList<>();
+        for (Card c : hardWords(folder)) if (c.due <= now && !c.back.isEmpty()) out.add(c);
+        out.sort((a, b) -> Long.compare(a.due, b.due));
+        return out.size() > max ? new ArrayList<>(out.subList(0, Math.max(0, max))) : out;
+    }
+
+    /**
+     * How many saved words come up for review on each of the next {@code days} days: [0] is today (until the
+     * end of the day, overdue words included), [1] tomorrow and so on, by the phone's days ({@link Progress#day})
+     * as the review itself counts them. Words without a translation are never reviewed, so not counted.
+     */
+    int[] forecast(long now, int days) {
+        int[] out = new int[Math.max(0, days)];
+        if (out.length == 0) return out;
+        long today = Progress.day(now);
+        for (Card c : cards.values()) {
+            if (!c.saved || c.back == null || c.back.isEmpty()) continue;
+            long d = Math.max(0, Progress.day(c.due) - today);
+            if (d < out.length) out[(int) d]++;
+        }
+        return out;
+    }
+
     /**
      * Cards to review now, most overdue first: saved words (of a folder, or all), and — when
      * {@code recent} is given — recently looked-up words too (they get a card the first time).

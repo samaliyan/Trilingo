@@ -1142,4 +1142,13 @@
         <item quantity="one">%1$d new word a week</item>
         <item quantity="other">%1$d new words a week</item>
     </plurals>
+    <!-- 1.76: hard words and the review forecast -->
+    <string name="review_hard_help">This word keeps slipping — see it in sentences</string>
+    <string name="hard_words_n">Hard words  %1$d</string>
+    <string name="hard_badge">Hard</string>
+    <string name="progress_forecast">Today %1$d · Tomorrow %2$d · Next 7 days %3$d</string>
+    <string name="progress_chart_forecast">Words to review, the next 7 days</string>
+    <string name="progress_today">Today</string>
+    <string name="progress_in_7_days">In 6 days</string>
+    <string name="progress_days_first_today">today first</string>
 </resources>

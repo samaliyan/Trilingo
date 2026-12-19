@@ -26,7 +26,7 @@ import java.util.function.LongPredicate;
  * Progress, in four parts. This week: the streak (days in a row with words or grammar, {@link Streak}) and the
  * last seven days as dots, this week's numbers, and the mistakes to practise (words and grammar, opening My
  * mistakes). Words: words learned and saved, words learned per level, and two charts of the last eight weeks —
- * words learned, and answers given. Grammar: the lessons done of the learning language, stars, lessons
+ * words learned, and answers given — and the reviews coming in the next seven days. Grammar: the lessons done of the learning language, stars, lessons
  * mastered, grammar mistakes. Certificates: each level finished, with its date.
  */
 public final class ProgressActivity extends Activity {
@@ -98,12 +98,25 @@ public final class ProgressActivity extends Activity {
         total.setText(getString(R.string.progress_total, nb.learned(), nb.saved(null).size()));
         total.setLineSpacing(0, 1.25f);
         c.addView(total, Page.full(0, ui.dp(12)));
+        // what is coming: the same day boundaries as the review itself
+        int[] ahead = nb.forecast(now, 7);
+        int week = 0;
+        for (int v : ahead) week += v;
+        TextView coming = ui.text(14, ui.sub, Ui.REGULAR);
+        coming.setText(getString(R.string.progress_forecast, ahead[0], ahead[1], week));
+        c.addView(coming, Page.full(0, ui.dp(12)));
         c.addView(byLevel(lang), Page.full(0, ui.dp(12)));
         c.addView(chart(getString(R.string.progress_chart_learned), p.weeks(now, Progress.LEARNED, 8), now), Page.full(0, ui.dp(12)));
         List<Integer> answers = p.weeks(now, Progress.REVIEWS, 8);
         List<Integer> practice = p.weeks(now, Progress.PRACTICE, 8);
         for (int i = 0; i < answers.size(); i++) answers.set(i, answers.get(i) + practice.get(i));
         c.addView(chart(getString(R.string.progress_chart_answers), answers, now), Page.full(0, ui.dp(12)));
+        if (week > 0) {
+            List<Integer> days = new java.util.ArrayList<>();
+            for (int v : ahead) days.add(v);
+            c.addView(chart(getString(R.string.progress_chart_forecast), days, 0, getString(R.string.progress_today),
+                    getString(R.string.progress_in_7_days), getString(R.string.progress_days_first_today)), Page.full(0, ui.dp(12)));
+        }
         if (p.isEmpty()) {
             TextView none = ui.text(14, ui.sub, Ui.REGULAR);
             none.setText(R.string.progress_empty);
@@ -396,36 +409,44 @@ public final class ProgressActivity extends Activity {
     }
 
     private View chart(String title, List<Integer> values, long now) {
+        return chart(title, values, values.size() - 1, getString(R.string.progress_8_weeks_ago),
+                getString(R.string.progress_this_week), getString(R.string.progress_weeks_oldest_first));
+    }
+
+    /** Bars of {@code values}, the one at {@code mark} in the accent colour, labelled at both ends. */
+    private View chart(String title, List<Integer> values, int mark, String first, String last, String order) {
         LinearLayout b = box();
         TextView t = ui.line(14, ui.text, Ui.MEDIUM);
         t.setText(title);
         b.addView(t);
-        Bars bars = new Bars(this, values);
+        Bars bars = new Bars(this, values, mark);
         b.addView(bars, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(150)));
         StringBuilder desc = new StringBuilder(title);
         for (int i = 0; i < values.size(); i++)
             desc.append(i == 0 ? ": " : ", ").append(values.get(i));
-        b.setContentDescription(desc.append(" (").append(getString(R.string.progress_weeks_oldest_first)).append(')'));
+        b.setContentDescription(desc.append(" (").append(order).append(')'));
         LinearLayout labels = new LinearLayout(this);
         TextView a = ui.line(11, ui.sub, Ui.REGULAR);
-        a.setText(R.string.progress_8_weeks_ago);
+        a.setText(first);
         labels.addView(a, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView z = ui.line(11, ui.sub, Ui.REGULAR);
-        z.setText(R.string.progress_this_week);
+        z.setText(last);
         labels.addView(z);
         b.addView(labels, Page.full(ui.dp(4), 0));
         return b;
     }
 
-    /** Bars with their numbers above; the last one (this week) in the accent colour. */
+    /** Bars with their numbers above; the marked one (this week, or today) in the accent colour. */
     private final class Bars extends View {
         private final List<Integer> values;
+        private final int mark;
         private final Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG), num = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final RectF r = new RectF();
 
-        Bars(Context c, List<Integer> values) {
+        Bars(Context c, List<Integer> values, int mark) {
             super(c);
             this.values = values;
+            this.mark = mark;
             num.setTextAlign(Paint.Align.CENTER);
             num.setTextSize(ui.dp(11));
             num.setColor(ui.sub);
@@ -443,7 +464,7 @@ public final class ProgressActivity extends Activity {
                 int v = values.get(i);
                 float cx = slot * i + slot / 2;
                 float bh = v == 0 ? ui.dp(2) : Math.max(ui.dp(4), (bottom - top) * v / max);
-                bar.setColor(i == n - 1 ? ui.accent : ui.accentSoft);
+                bar.setColor(i == mark ? ui.accent : ui.accentSoft);
                 r.set(cx - bw / 2, bottom - bh, cx + bw / 2, bottom);
                 c.drawRoundRect(r, ui.dp(6), ui.dp(6), bar);
                 if (v > 0) c.drawText(String.valueOf(v), cx, bottom - bh - ui.dp(4), num);
