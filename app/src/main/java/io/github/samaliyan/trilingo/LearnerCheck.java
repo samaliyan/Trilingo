@@ -321,6 +321,19 @@ final class LearnerCheck {
         return before.isEmpty() || before.matches(".*[.!?:]\\s*[\"„“]?$");
     }
 
+    /**
+     * Whether the word at {@code at} opens a sentence: at the start of the text, after . ! ? : ; (Er sagt: Der
+     * Student …) or after an opening quote (Er rief „Der Student …“), also both ("Hallo." Der …). The one test for
+     * Der + a weak noun as a subject, in {@link #agreement} and in GermanCase, so the two never disagree on it.
+     */
+    static boolean opensSentence(String s, int at) {
+        String raw = s.substring(0, at).trim();
+        if (raw.isEmpty() || raw.matches("(?s).*[.!?:;][\"„“”‚‘'«»]*")) return true;
+        // an opening quote: „ ‚ » always, " ' “ after a space or alone (Er rief "Der …), not after a word
+        if (raw.endsWith("„") || raw.endsWith("‚") || raw.endsWith("»")) return true;
+        return raw.matches("(?s)(.*\\s)?[\"'“]");
+    }
+
     /** The clauses: split at punctuation and at und, oder, aber … (left out). */
     static List<List<Tok>> clauses(List<Tok> toks) {
         List<List<Tok>> out = new ArrayList<>();
@@ -461,7 +474,7 @@ final class LearnerCheck {
             // Der + a weak noun's -(e)n form starting the sentence (Der Studenten ist krank): the singular with a
             // wrong ending, which GermanCase explains (Der Student); not a plural whose verb is wrong
             if (many && !subj.low.matches("die|meine|deine|seine|ihre|unsere|eure|diese|keine")
-                    && Character.isUpperCase(subj.text.charAt(0)) && cl.get(1).text.equals(GermanCase.weakForm(n))) return null;
+                    && opensSentence(s, subj.start) && cl.get(1).text.equals(GermanCase.weakForm(n))) return null;
             // die, der, das written small after a comma and a noun, the verb last: a relative pronoun, and the noun
             // after it its object (die Frau, die Kinder hat, der Lehrer, der Studenten unterrichtet): the verb
             // agrees with the noun before the comma. Anywhere else der Kinder spielt is a mistake, as before
@@ -487,36 +500,57 @@ final class LearnerCheck {
     }
 
     /**
-     * der, die, das right after a comma that follows a noun, with the verb {@code verb} last in its clause (die
-     * Frau, die Kinder hat) or before und and a second clause with its verb last (die Kinder hat und in Berlin
-     * wohnt): a relative pronoun. With more after the verb it starts a main clause of its own (Er kommt aus
-     * Berlin, die Kinder spielt im Park), whose verb agrees with it.
+     * der, die, das right after a comma that follows a noun it agrees with (die Frau, die …; der Lehrer, der …; die
+     * Kinder, die …), with the verb {@code verb} last in its clause (die Frau, die Kinder hat) or before und and a
+     * second verb or a second clause with its verb last (die Kinder liebt und kocht, die Kinder hat und in Berlin
+     * wohnt): a relative pronoun. And a clause with a verb before the comma, unless the relative clause is closed by
+     * a comma (Die Frau, die Kinder hat, wohnt hier). Anything else starts a main clause of its own (Er kommt aus
+     * Berlin, die Kinder spielt; Im Sommer, die Kinder spielt), whose verb agrees with it.
      */
     private static boolean relative(String s, Tok t, Tok verb, Words w) {
         if (!t.low.matches("der|die|das") || !t.text.equals(t.low)) return false;
         String before = s.substring(0, t.start).trim();
-        if (!before.endsWith(",") || !nounBefore(before)) return false;
+        if (!before.endsWith(",")) return false;
+        List<Tok> prev = tokens(before.substring(Math.max(0, lastIndexOfAny(before, ".!?;:") + 1)));
+        if (prev.size() < 2 || !Character.isUpperCase(prev.get(prev.size() - 1).text.charAt(0))) return false;
+        if (!agrees(t.low, prev.get(prev.size() - 1).text, w)) return false;
+        boolean verbBefore = false;
+        for (int i = 0; i < prev.size() - 1; i++) {
+            Tok p = prev.get(i);
+            if (i > 0 && !p.text.equals(p.low)) continue;          // Essen, Leben: nouns, not verbs
+            String l = lemma(p.low, w);
+            if (l != null && anyFinite(p.low, l)) verbBefore = true;
+        }
         String after = s.substring(verb.end).trim();
         if (after.startsWith("und ") || after.startsWith("oder ")) {
-            // und in Berlin wohnt: more than one word, the first no verb, the last a finite verb
             int end = after.length();
             for (int i = 0; i < after.length(); i++) if (",.;:!?".indexOf(after.charAt(i)) >= 0) { end = i; break; }
             List<Tok> more = tokens(after.substring(after.indexOf(' ') + 1, end));
-            if (more.size() < 2) return false;
+            if (more.isEmpty()) return false;
             Tok first = more.get(0), last = more.get(more.size() - 1);
             String fl = lemma(first.low, w), ll = lemma(last.low, w);
-            return (fl == null || !anyFinite(first.low, fl)) && last.text.equals(last.low) && ll != null
-                    && anyFinite(last.low, ll);
+            boolean lastVerb = last.text.equals(last.low) && ll != null && anyFinite(last.low, ll);
+            // und kocht: one more verb; und in Berlin wohnt: more words, the first no verb, the last a verb
+            if (!lastVerb || more.size() > 1 && fl != null && anyFinite(first.low, fl)) return false;
+            return verbBefore || end < after.length() && after.charAt(end) == ',';
         }
-        return after.isEmpty() || ",.;:!?".indexOf(after.charAt(0)) >= 0;
+        if (after.startsWith(",")) return true;
+        return verbBefore && (after.isEmpty() || ".;:!?".indexOf(after.charAt(0)) >= 0);
     }
 
-    /** A noun (a word with a capital, not the first) right before the comma that ends {@code before}. */
-    private static boolean nounBefore(String before) {
-        List<Tok> prev = tokens(before);
-        if (prev.size() < 2) return false;
-        Tok noun = prev.get(prev.size() - 1);
-        return Character.isUpperCase(noun.text.charAt(0));
+    /** Where the last of {@code chars} is in {@code s}, or -1. */
+    private static int lastIndexOfAny(String s, String chars) {
+        for (int i = s.length() - 1; i >= 0; i--) if (chars.indexOf(s.charAt(i)) >= 0) return i;
+        return -1;
+    }
+
+    /** Whether der, die or das can refer to the noun: die to a feminine or a plural, der to a masculine, das to a neuter. */
+    private static boolean agrees(String pronoun, String noun, Words w) {
+        Nouns.Info n = w.noun(noun);
+        if (n == null) return false;
+        boolean plural = n.plurals.contains(noun) && !noun.equals(n.noun);
+        if (pronoun.equals("die")) return plural || n.pluralOnly || n.genders.contains("f");
+        return !plural && n.genders.contains(pronoun.equals("der") ? "m" : "n");
     }
 
     // Ich möchte dich nicht täusch → täuschen; heute zu arbeite → arbeiten
@@ -606,7 +640,10 @@ final class LearnerCheck {
     private static final Set<String> WAY_OR_TIME = set("Weg", "Wege", "Strecke", "Treppe", "Straße", "Berg", "Hügel",
             "Runde", "Umweg", "Kilometer", "Meter", "Stadt", "Tag", "Tage", "Nacht", "Woche", "Wochen", "Wochenende",
             "Stunde", "Stunden", "Minute", "Minuten", "Jahr", "Jahre", "Monat", "Monate", "Abend", "Morgen", "Vormittag",
-            "Nachmittag", "Zeit", "Rest");
+            "Nachmittag", "Zeit", "Rest", "Sommer", "Winter", "Frühling", "Frühjahr", "Herbst", "Urlaub", "Ferien",
+            "Mittag", "Abende", "Nächte", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag",
+            "Sonnabend", "Sonntag", "Feiertag", "Feiertage", "Moment", "Augenblick", "Sekunde", "Sekunden", "Weile",
+            "Semester", "Saison", "Jahrzehnt");
     /** Words that may stand between the helping verb and its object (Gestern hat er das Auto zurückgefahren). */
     private static final Set<String> BEFORE_OBJECT = set("ich", "du", "er", "sie", "wir", "ihr", "man", "schon", "noch",
             "gerade", "eben", "kurz", "schnell");
@@ -684,7 +721,9 @@ final class LearnerCheck {
             if (ERSATZ.contains(last.low) && lemma(before.low, w) != null) return out;
             String pp = participle(last.low);
             if (pp == null || pp.equals(last.low)) return out;   // gefallen, bekommen: already the participle
-            if (inseparableParticiple(last.low)) return out;     // Wir haben den Stau umfahren (umfuhr, umfahren)
+            // Wir haben den Stau umfahren (umfuhr, umfahren): the inseparable verb has an object; without one it is
+            // the separable verb, as in Ich habe umlaufen → umgelaufen
+            if (inseparableParticiple(last.low) && hasObject(cl, aux)) return out;
             out.add(issue(last, last, pp, "PERFECT_PARTICIPLE",
                     "With „" + cl.get(aux).low + "“ the perfect needs the participle: „" + pp + "“.",
                     "با „" + cl.get(aux).low + "“ برای زمان کامل اسم مفعول (Partizip II) لازم است: „" + pp + "“."));
@@ -703,6 +742,23 @@ final class LearnerCheck {
             "überfahren", "überfallen", "übersehen", "überlassen", "übertragen", "überschlagen", "überladen", "übertreten",
             "überkommen", "überlesen", "überschlafen", "unterhalten", "unterlassen", "untergraben", "unterschlagen",
             "unterlaufen", "hinterlassen", "widerfahren", "widerrufen", "durchlaufen");
+
+    /**
+     * Whether the clause has an accusative object or a reflexive pronoun besides the helping verb at {@code aux}
+     * and the last word: after the helping verb an article, a pronoun of {@link #OBJECT_WORDS}, sich or a word with
+     * a capital (Ich habe das Haus umlaufen, Er hat sich übergeben, Er hat Geld übergeben); before it only with
+     * the subject pronoun right after it (Den Stau haben wir umfahren), since there it is mostly the subject (Die
+     * Kinder haben durchlaufen).
+     */
+    private static boolean hasObject(List<Tok> cl, int aux) {
+        for (int j = aux + 1; j < cl.size() - 1; j++) {
+            Tok t = cl.get(j);
+            if (OBJECT_WORDS.contains(t.low) || t.low.equals("sich") || !t.text.equals(t.low)) return true;
+        }
+        boolean subjectAfter = aux + 1 < cl.size() - 1 && cl.get(aux + 1).low.matches("ich|du|er|sie|wir|ihr|man");
+        if (subjectAfter) for (int j = 0; j < aux; j++) if (OBJECT_WORDS.contains(cl.get(j).low)) return true;
+        return false;
+    }
 
     /** Whether the word is also the participle of an inseparable verb (Wir haben den Stau umfahren). */
     private static boolean inseparableParticiple(String low) {

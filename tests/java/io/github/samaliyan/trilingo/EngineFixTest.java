@@ -36,6 +36,7 @@ public class EngineFixTest {
         reviewOfFixes();
         secondReview();
         thirdReview();
+        fourthReview();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -490,5 +491,78 @@ public class EngineFixTest {
             String got = fa(f), verb = f.endsWith("ساختن") ? "بساز" : "بگرد";
             ok(got != null && got.contains(verb + "د / ") && got.endsWith(verb), "full verb with ب: " + f + " → " + got);
         }
+    }
+
+    /** The rules of the findings for the sentence, as a string ("[]" when it is right). */
+    static String rules(String s, LearnerCheck.Words w) {
+        List<String> out = new ArrayList<>();
+        for (Exercises.Issue i : LearnerCheck.check(s, Lang.DE, w)) out.add(i.rule);
+        return out.toString();
+    }
+
+    /**
+     * The fourth review: the round-3 fixes went too far in places. Each finding here is held to the checker of
+     * 1.75 (nothing it caught may be missed, nothing it let pass newly flagged), except the intended fixes.
+     */
+    static void fourthReview() throws IOException {
+        LearnerCheck.Words w = LearnerCheck.words(Dict.read(Lang.DE, new FileInputStream(A + "dict_de.txt")),
+                Nouns.read(new FileInputStream(A + "de_nouns.txt")));
+        String[] wrong = {
+                // two objects: der + a weak noun's -en form and a bare noun with nothing after it is the person
+                "Ich gebe der Kollegen Bücher.",
+                // after a preposition, before an object and a participle: dem Kollegen
+                "Ich habe mit der Kollegen Kaffee getrunken.",
+                // a main clause after the comma: the pronoun does not agree with the noun before it, or no clause
+                // with a verb stands before the comma
+                "Er kommt aus Berlin, die Kinder spielt.", "Es ist Sommer, die Kinder spielt.",
+                "Heute ist Montag, die Kinder schläft.", "Wir sind im Park, die Kinder lacht.",
+                "Er arbeitet im Büro, die Kollegen arbeitet.", "Am Montag, der Kinder kommt.",
+                "Im Sommer, die Kinder spielt.", "Mama kocht Essen, die Kinder spielt.",
+                "Nach der Schule, die Kinder spielt.",
+                // the subject at the start of a sentence after a colon, a semicolon or an opening quote
+                "Er sagt: Der Studenten ist krank.", "Er sagt: \"Der Studenten ist krank.\"",
+                "Hinweis: Der Studenten kommt morgen.", "Er fragt; Der Studenten kommt.",
+                "Er rief \"Der Studenten ist krank\".", "Und Der Studenten kommt.", "Der Studenten ist krank.",
+                // an inseparable participle without an object: the separable verb's participle
+                "Ich habe umlaufen.", "Er hat durchlaufen.",
+                // a time in the accusative: the verb of motion keeps sein
+                "Wir haben den Sommer weggefahren.", "Wir haben den Winter weggefahren.",
+                "Wir haben den Urlaub weggefahren.", "Wir haben die Ferien weggefahren.",
+                "Wir haben den Montag weggefahren.", "Wir haben den Herbst weggefahren.",
+                "Wir haben den Frühling weggefahren.", "Wir haben den Abend weggefahren.",
+                "Wir haben den Moment weggefahren."};
+        for (String s : wrong) ok(!rules(s, w).equals("[]"), "flagged: " + s);
+        eq("[TRILINGO_WEAK_NOUN]", rules("Er sagt: Der Studenten ist krank.", w), "subject after a colon");
+        eq("[TRILINGO_WEAK_NOUN]", rules("Er rief \"Der Studenten ist krank\".", w), "subject after an opening quote");
+        // umlaufen without object: the separable verb, with sein as for umfallen (Ich bin umgelaufen)
+        eq("Ich bin umgelaufen.", fixed("Ich habe umlaufen.", w), "umlaufen without object");
+        ok(rules("Er hat durchlaufen.", w).contains("TRILINGO_PERFECT_PARTICIPLE"), "durchlaufen without object");
+        eq("[TRILINGO_PERFECT_SEIN]", rules("Wir haben den Sommer weggefahren.", w), "den Sommer: a time");
+        String[] right = {
+                // a genitive before its noun in the middle of the sentence
+                "Ich sehe der Kollegen Auto.", "Er nimmt der Studenten Bücher.", "Ich lese der Studenten Arbeiten.",
+                "Ich gebe der Studenten Eltern das Buch.", "Ich zeige der Kollegen Kinder den Park.",
+                "Mit der Studenten Hilfe schaffen wir das.",
+                // relative clauses: the pronoun agrees with the noun before the comma
+                "Ich kenne die Frau, die Kinder hat.", "Das ist die Lehrerin, die Studenten unterrichtet.",
+                "Das ist die Frau, die Bücher schreibt.", "Kennst du die Frau, die Kinder hat?",
+                "Ich kenne die Frau, die Kinder hat und oft in Berlin wohnt.",
+                "Das ist der Lehrer, der Studenten unterrichtet.", "Ich kenne die Frau, die Kinder liebt und kocht.",
+                "Ich kenne die Frau, die Kinder hat und arbeitet.",
+                // a genitive first in the sentence
+                "Der Studenten Zahl wächst.", "Der Menschen Würde ist unantastbar.", "Der Kollegen Auto ist rot.",
+                "Der Helden gedenkt das Volk.",
+                // inseparable participles with an object
+                "Ich habe das Haus umlaufen.", "Er hat die Stadt durchlaufen.", "Wir haben den Stau umfahren.",
+                "Er hat das Kind übergeben.", "Wir sind den Sommer weggefahren.", "Wir haben das Auto weggefahren."};
+        for (String r : right) eq("[]", rules(r, w), "right: " + r);
+
+        // Persian: a listed adjective after a noun with the ezafe describes that noun: the full verb, with ب
+        String[][] fa = {
+                {"یک خانه\u200cی روشن ساختن", "یک خانه\u200cی روشن بسازد / یک خانه\u200cی روشن بساز"},
+                {"خانه\u200cی روشن ساختن", "خانه\u200cی روشن بسازد / خانه\u200cی روشن بساز"},
+                {"او را مجبور ساختن", "او را مجبور سازد / او را مجبور ساز"},
+                {"کشتی را آماده ساختن", "کشتی را آماده سازد / کشتی را آماده ساز"}};
+        for (String[] f : fa) eq(f[1], fa(f[0]), "Persian: " + f[0]);
     }
 }

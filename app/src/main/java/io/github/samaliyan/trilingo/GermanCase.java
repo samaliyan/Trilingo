@@ -329,19 +329,27 @@ final class GermanCase {
             // no subject found before the verb: the noun after it is the subject itself (Was macht der Vater?
             // Heute kocht der Vater. Kommt der Mann? Den Brief schreibt der Chef.) and stays as it is
             if (first != null && !subjectAfter && !subjectBefore(cl, finite, w, first)) first = null;
+            String v = finiteLemma;
+            // a helping verb: the other verb decides (habe … geholfen: helfen)
+            if (HELPERS.contains(v)) for (String o : verbs) if (!HELPERS.contains(o)) v = o;
+            boolean bare = false;
+            if (first != null && first.genitive && first.noun + 1 < cl.size()
+                    && Character.isUpperCase(cl.get(first.noun + 1).text.charAt(0))) {
+                // der + a weak noun's -en form before a word with a capital: a genitive before its noun (Ich sehe
+                // der Kollegen Auto, Ich gebe der Studenten Eltern das Buch), as it was before weak nouns were
+                // judged. Only geben, zeigen … with that noun and nothing after it want the person there, in the
+                // dative (Ich gebe der Kollegen Bücher → dem Kollegen): then the noun is the thing given
+                int k = first.noun + 2;
+                bare = TWO_OBJECTS.contains(v) && w.noun(cl.get(first.noun + 1).text) != null
+                        && (k >= cl.size() || np(cl, k, w) == null && !Character.isUpperCase(cl.get(k).text.charAt(0)));
+                if (!bare) first = null;
+            }
             if (first != null) {
                 Np second = np(cl, first.noun + 1, w);
                 // die Bücher der Studenten: a genitive after the object, not a second object
                 if (second != null && second.genitive) second = null;
-                String v = finiteLemma;
-                // a helping verb: the other verb decides (habe … geholfen: helfen)
-                if (HELPERS.contains(v)) for (String o : verbs) if (!HELPERS.contains(o)) v = o;
                 int c = -1;
                 String rule = null;
-                // Ich gebe der Kollegen Bücher: der + a weak noun's -en form, then a noun without an article; no
-                // genitive plural (that would follow its noun), the person of geben in a wrong article
-                boolean bare = first.genitive && first.noun + 1 < cl.size()
-                        && Character.isUpperCase(cl.get(first.noun + 1).text.charAt(0)) && w.noun(cl.get(first.noun + 1).text) != null;
                 if (TWO_OBJECTS.contains(v) && (second != null || bare)) {
                     c = DAT;
                     rule = "CASE_TWO_OBJECTS";
@@ -411,9 +419,7 @@ final class GermanCase {
     private static Exercises.Issue genitiveSubject(String s, List<LearnerCheck.Tok> cl, Np n, LearnerCheck.Words w) {
         LearnerCheck.Tok a = cl.get(n.art);
         if (n.art != 0 || !a.low.equals("der") || !Character.isUpperCase(a.text.charAt(0)) || n.noun + 1 >= cl.size()) return null;
-        // at the start of the text or of a sentence, also after an opening quote ("Der Studenten ist krank", sagt er)
-        String before = s.substring(0, a.start).trim().replaceAll("[\"„“”‚‘'«»]+$", "").trim();
-        if (!before.isEmpty() && !before.matches("(?s).*[.!?]")) return null;
+        if (!LearnerCheck.opensSentence(s, a.start)) return null;
         LearnerCheck.Tok v = cl.get(n.noun + 1);
         if (!v.text.equals(v.low)) return null;
         String l = LearnerCheck.lemma(v.low, w);

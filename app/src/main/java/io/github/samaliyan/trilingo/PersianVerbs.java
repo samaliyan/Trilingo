@@ -359,10 +359,26 @@ final class PersianVerbs {
         String[] words = b.split(" +");
         if (!FORMAL_COMPOUND.contains(words[words.length - 1])) return false;
         if (words.length > 1 && PHRASE_BEFORE.contains(words[words.length - 2])) return false;
+        // after a noun with the ezafe the word describes that noun (یک خانه‌ی روشن بسازد: build a bright house; یک
+        // جای پنهان بسازد, خانه ی روشن, خانهٔ روشن)
+        if (words.length > 1 && ezafe(words[words.length - 2])) return false;
+        // یک خانه‌ی بزرگ روشن: an indefinite thing with its adjectives (not یک بار آزاد سازد)
+        for (int i = 0; i + 1 < words.length; i++)
+            if (words[i].matches("یک|یه|چند") && words[i + 1].endsWith("\u200cی")) return false;
         // دنبال or پی anywhere: the verb searches (دنبال کار آماده بگردد)
         for (String w : words) if (w.matches("دنبال(ش|م|ت|مان|تان|شان)?|پی")) return false;
         return true;
     }
+
+    /**
+     * Whether the word ends in the ezafe as written: ‌ی after a silent ه (خانه‌ی), ی after ا or و (جای، بوی),
+     * ی apart (خانه ی) or the hamza above ه (خانهٔ).
+     */
+    private static boolean ezafe(String word) {
+        return word.endsWith("\u200cی") || word.endsWith("\u0654") || word.equals("ی")
+                || word.length() > 2 && (word.endsWith("ای") || word.endsWith("وی"));
+    }
+
     /** Verbs that take ب after the preverb در: دربیایم، دربیاورم، دربروم، دربیفتم. */
     private static final java.util.Set<String> DAR_BE = new java.util.HashSet<>(java.util.Arrays.asList(
             "آمدن", "آوردن", "رفتن", "افتادن"));
