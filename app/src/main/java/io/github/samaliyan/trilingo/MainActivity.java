@@ -1794,13 +1794,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         dailyCard = false;
         dailyKey = "";
         String level = store.myLevel(learning);
-        String w = WordOfDay.dayWord(store.dailyWord(), day, learning, level);
-        if (w == null) {
-            w = WordOfDay.today(Lexicon.levels(learning), Lexicon.dict(learning), level, now,
-                    x -> nb.isSaved(learning, x) || learning == Lang.DE && nb.isSaved(learning, Lexicon.germanCase(x)));
-            if (w == null) return null;
-            store.setDailyWord(WordOfDay.dayRecord(day, learning, level, w));
-        }
+        String[] today = WordOfDay.forToday(store.dailyWord(), Lexicon.levels(learning), Lexicon.dict(learning), learning, level, now,
+                x -> nb.isSaved(learning, x) || learning == Lang.DE && nb.isSaved(learning, Lexicon.germanCase(x)));
+        if (today == null) return null;
+        if (today[1] != null) store.setDailyWord(today[1]);
+        String w = today[0];
         String word = learning == Lang.DE ? Lexicon.germanCase(w) : w;
         Dict dict = Lexicon.dict(learning);
         Lookup l = dict == null ? null : dict.lookup(word, now);
@@ -1834,6 +1832,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             head.addView(star, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
         }
         card.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44)));
+        scene.setTop(ui.dp(54));                         // a drawing's tile under the header's star
 
         // the text takes the whole width; once a picture is shown it keeps to the card's start
         LinearLayout body = new LinearLayout(this);
@@ -1850,11 +1849,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         TextView big = ui.text(len <= 8 ? 32 : len <= 12 ? 26 : 22, ui.text, Ui.MEDIUM);
         big.setTypeface(android.graphics.Typeface.create(big.getTypeface(), android.graphics.Typeface.BOLD));
         big.setText(shownWord);
-        // never cut: a long compound (die Geschwindigkeitsbegrenzung) breaks with a hyphen, the article
+        // a long compound (die Geschwindigkeitsbegrenzung) breaks with a hyphen instead of being cut, the article
         // on its own line if need be
         big.setTextLocale(learning == Lang.DE ? Locale.GERMAN : Locale.ENGLISH);
         big.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_FULL);
         big.setMaxLines(4);
+        big.setEllipsize(android.text.TextUtils.TruncateAt.END);   // only at a very large text size
         // the word takes the free width, the speaker always keeps its place after it
         wordRow.addView(big, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         dailySpeaker = Speech.canSpeak(learning);
@@ -1987,6 +1987,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      */
     private static String dailyLoading = "", dailyFailed = "";
     private static long dailyFailedAt;
+    /** How many times in a row the search for {@link #dailyFailed} did not get an answer from every source. */
+    private static int dailyTries;
     private static java.lang.ref.WeakReference<MainActivity> dailyHost = new java.lang.ref.WeakReference<>(null);
 
     /**
@@ -2021,9 +2023,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 Meaning text = MeaningSource.loadText(l, Net::get, Lexicon.resolver());
                 Meaning p = text == null ? null : MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME);
                 if (p == null || p.image.isEmpty()) {
-                    // every source answered and none had a picture: not asked again today
+                    // every source answered and none had a picture: not asked again today; else (a source did
+                    // not answer) asked again later, a few times
                     boolean sure = text != null && !text.incomplete && p != null && !p.incomplete;
-                    return new Object[]{null, sure ? WordOfDay.NONE : null, ""};
+                    return new Object[]{null, sure ? WordOfDay.NONE : null, "partial"};
                 }
                 url = Meaning.fileUrl(p.image, 400);
                 if (url.startsWith("http://")) url = "https://" + url.substring(7);
@@ -2040,10 +2043,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
         }, (r, err) -> {
             if (key.equals(dailyLoading)) dailyLoading = "";
-            if (r == null || r[1] == null) {               // no internet, or a source did not answer
+            boolean partly = r != null && r[1] == null;    // answered, but a source did not
+            if (r == null || partly) {                     // no internet, or a source did not answer
+                dailyTries = key.equals(dailyFailed) ? dailyTries + 1 : 1;
                 dailyFailed = key;
                 dailyFailedAt = android.os.SystemClock.elapsedRealtime();
-                return;
+                // asked three times with a source that keeps failing: no picture today
+                if (!partly || dailyTries < 3 || !prefs.dailyPictures()) return;
+                r = new Object[]{null, WordOfDay.NONE, ""};
             }
             String url = (String) r[1];
             MainActivity host = dailyHost.get();

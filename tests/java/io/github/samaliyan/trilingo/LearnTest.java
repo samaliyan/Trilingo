@@ -105,6 +105,10 @@ public final class LearnTest {
         ok(WordOfDay.dayWord("x\tde\tB1\tBerg", 1, Lang.DE, "B1") == null, "day word: damaged day");
         ok(WordOfDay.dayWord("1\tde\tB1", 1, Lang.DE, "B1") == null, "day word: damaged record");
         ok(WordOfDay.dayWord(null, 1, Lang.DE, "B1") == null, "day word: none kept");
+        long noon = System.currentTimeMillis();
+        String[] t = WordOfDay.forToday(WordOfDay.dayRecord(Progress.day(noon), Lang.DE, "B1", "Berg"), null, null, Lang.DE, "B1", noon, x -> true);
+        ok(t != null && t[0].equals("Berg") && t[1] == null, "day word: the kept one, also when it is saved now");
+        ok(WordOfDay.forToday("", null, null, Lang.DE, "B1", noon, x -> false) == null, "day word: none without a word list");
         // the day's picture, kept for the day, the word and the language only
         String rec = WordOfDay.pictureRecord(20_000, Lang.DE, "Berg", "https://example.org/berg.jpg", "Pixabay");
         String[] pic = WordOfDay.picture(rec, 20_000, Lang.DE, "Berg");

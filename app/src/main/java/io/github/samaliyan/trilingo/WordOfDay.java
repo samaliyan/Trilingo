@@ -96,6 +96,19 @@ final class WordOfDay {
         return day + "\t" + lang.code + "\t" + level + "\t" + word;
     }
 
+    /**
+     * Today's word for the home page and the reminder alike: the one kept for today ({@code record}), else
+     * picked anew ({@link #today}, skipping the words {@code saved} says are saved). Returns {word, record to
+     * keep} (the record null when nothing new is to be kept), or null when there is no word.
+     */
+    static String[] forToday(String record, Levels lv, Dict dict, Lang lang, String level, long now, Predicate<String> saved) {
+        long day = Progress.day(now);
+        String kept = dayWord(record, day, lang, level);
+        if (kept != null) return new String[]{kept, null};
+        String w = today(lv, dict, level, now, saved);
+        return w == null ? null : new String[]{w, dayRecord(day, lang, level, w)};
+    }
+
     /** The kept word when it is today's, for this language and level; null otherwise. */
     static String dayWord(String record, long day, Lang lang, String level) {
         if (record == null || record.isEmpty() || lang == null || level == null) return null;
@@ -136,6 +149,6 @@ final class WordOfDay {
         return new String[]{f[3], f[4]};
     }
 
-    /** "none" kept for today's word: no picture was found, the drawing is shown and nothing is looked for again. */
+    /** "none" kept for today's word: no picture fits it; the card shows none and nothing is looked for again today. */
     static final String NONE = "none";
 }

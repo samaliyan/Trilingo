@@ -83,7 +83,11 @@ public final class Reminder extends BroadcastReceiver {
                 : c.getString(R.string.learn_reminder_text, due);
         // and today's word, as on the home page
         Notebook nb = Store.notebook(c);
-        String w = WordOfDay.today(Lexicon.levels(learning), Lexicon.dict(learning), store.myLevel(learning), now, x -> nb.isSaved(learning, x));
+        // the same word as the home page's card (kept for the day), not another once that one is saved
+        String[] day = WordOfDay.forToday(store.dailyWord(), Lexicon.levels(learning), Lexicon.dict(learning), learning,
+                store.myLevel(learning), now, x -> nb.isSaved(learning, x) || learning == Lang.DE && nb.isSaved(learning, Lexicon.germanCase(x)));
+        String w = day == null ? null : day[0];
+        if (day != null && day[1] != null) store.setDailyWord(day[1]);
         if (w != null) text = text + " · " + c.getString(R.string.word_of_day_short, learning == Lang.DE ? Lexicon.germanCase(w) : w);
         // last week's report (once a week): words saved, answers, days, the goal
         long today = Progress.day(now);

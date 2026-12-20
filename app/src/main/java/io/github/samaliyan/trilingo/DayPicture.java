@@ -32,6 +32,8 @@ final class DayPicture extends Drawable {
     /** The sky and the fade, made again only when the size changes (not on each frame of a touch ripple). */
     private Shader sky, fade;
     private int alpha = 255;
+    /** Where a drawing's tile may start: under the card's header (its star). */
+    private float topPx;
     private Bitmap picture;
     private boolean drawing;
 
@@ -78,6 +80,12 @@ final class DayPicture extends Drawable {
         c.restore();
     }
 
+    /** A drawing's tile starts no higher than {@code px} from the card's top (below its header). */
+    void setTop(float px) {
+        topPx = Math.max(0, px);
+        invalidateSelf();
+    }
+
     /** Shows {@code b}, the word's picture (null: none); {@code drawing}: a pictogram, shown whole. */
     void setPicture(Bitmap b, boolean drawing) {
         picture = b;
@@ -102,8 +110,9 @@ final class DayPicture extends Drawable {
     /** A drawing whole on a white tile at the card's end, never under the text. */
     private void tile(Canvas c, float w, float h) {
         float room = w * (1 - TEXT_TO);
-        float side = Math.min(h * 0.8f, room * 0.88f), m = Math.min((h - side) / 2f, room * 0.06f);
-        float top = (h - side) / 2f;
+        float free = Math.max(1, h - topPx);
+        float side = Math.min(free * 0.9f, room * 0.88f), m = room * 0.06f;
+        float top = topPx + (free - side) / 2f;
         rect.set(w - m - side, top, w - m, top + side);
         paint.setColor(0xFFFFFFFF);
         paint.setAlpha(alpha);
