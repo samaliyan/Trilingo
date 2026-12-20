@@ -1,5 +1,6 @@
 package io.github.samaliyan.trilingo;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -151,4 +152,142 @@ final class WordOfDay {
 
     /** "none" kept for today's word: no picture fits it; the card shows none and nothing is looked for again today. */
     static final String NONE = "none";
+
+    // ------------------------------------------------------------------ the day's example
+
+    /** Words an example sentence has: long enough to show the word in use, short enough to read at a glance. */
+    static final int EXAMPLE_MIN = 4, EXAMPLE_MAX = 12;
+
+    /**
+     * An example sentence for {@code word} from the app's own sentences ({@code sources}, the best kind first:
+     * the situation phrases, the conversations, the stories): one with the word as it stands (a lower-case word
+     * also at a sentence's start: "Manchmal …"; a German noun only with its capital), of
+     * {@link #EXAMPLE_MIN}–{@link #EXAMPLE_MAX} words and with a translation. Of a source, the one nearest to
+     * seven words, the first of those; a later source only when an earlier has none. Null when none has one.
+     */
+    static Stories.Line example(String word, List<List<Stories.Line>> sources) {
+        return example(java.util.Collections.singletonList(word), sources);
+    }
+
+    /**
+     * As above, for any of {@code forms}: the word first, then its other forms (ging, gegangen; die Berge), a
+     * sentence with the word itself first when two are as good.
+     */
+    static Stories.Line example(List<String> forms, List<List<Stories.Line>> sources) {
+        if (forms == null || forms.isEmpty() || forms.get(0) == null || forms.get(0).trim().isEmpty() || sources == null) return null;
+        String word = forms.get(0);
+        for (List<Stories.Line> lines : sources) {
+            if (lines == null) continue;
+            Stories.Line best = null;
+            int bestScore = Integer.MAX_VALUE;
+            for (Stories.Line l : lines) {
+                if (l == null || l.fa.isEmpty() && l.other.isEmpty()) continue;
+                int n = Stories.words(l.text).size();
+                if (n < EXAMPLE_MIN || n > EXAMPLE_MAX) continue;
+                int score;
+                if (place(l.text, word) != null) score = 2 * Math.abs(n - 7);
+                else if (place(l.text, forms) != null) score = 2 * Math.abs(n - 7) + 1;
+                else continue;
+                if (score < bestScore) {
+                    best = l;
+                    bestScore = score;
+                }
+            }
+            if (best != null) return best;
+        }
+        return null;
+    }
+
+    /** Where the first of {@code forms} that is in {@code sentence} stands there ({@link #place(String, String)}), or null. */
+    static int[] place(String sentence, List<String> forms) {
+        if (forms == null) return null;
+        for (String f : forms) {
+            int[] at = place(sentence, f);
+            if (at != null) return at;
+        }
+        return null;
+    }
+
+    /** A word of a sentence, as {@link Stories#words} reads them. */
+    private static final java.util.regex.Pattern WORD = java.util.regex.Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*");
+
+    /** Words before a name: a noun after one is someone's name (Dr. Berg). */
+    private static final java.util.Set<String> TITLES = new java.util.HashSet<>(java.util.Arrays.asList(
+            "Dr", "Herr", "Herrn", "Frau", "Prof", "Mr", "Mrs", "Ms", "Miss", "Doctor"));
+
+    /** Words that only help to make a tense (bin gegangen, has gone, will go): the form is the other word. */
+    private static final java.util.Set<String> HELPERS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "bin", "bist", "ist", "sind", "seid", "habe", "hast", "hat", "haben", "habt", "werde", "wirst", "wird",
+            "werden", "werdet", "am", "are", "is", "have", "has", "will"));
+
+    /**
+     * The forms of a verb to find in a sentence, from its table: each form of one word (geht, ging, went), and
+     * of a form made with a helping verb the other word (gegangen, gone, going). A form of two words that are
+     * both the verb's (stehe auf) is left out: "stehe" alone is another verb, and so are a reflexive verb's
+     * (freue mich), which then has none. The infinitive is not among them. A form may also be another word
+     * (weiß of wissen is also the colour): an example is a help to read, not a proof of the meaning.
+     */
+    static List<String> verbForms(Conjugation c) {
+        List<String> out = new ArrayList<>();
+        if (c == null) return out;
+        for (Conjugation.Tense t : c.tenses) {
+            for (String f : t.forms) {
+                if (f == null) continue;
+                String[] w = f.trim().split("\\s+");
+                String form = w.length == 1 ? w[0] : w.length == 2 && HELPERS.contains(w[0].toLowerCase(java.util.Locale.ROOT)) ? w[1] : null;
+                if (form != null && !form.isEmpty() && !form.equals(c.verb) && !out.contains(form)) out.add(form);
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Where {@code word} (one word or several) stands in {@code sentence} as whole words: {start, end} of its
+     * first place, or null. A word written with a capital (a German noun: "Berg") is found only so; one in
+     * small letters also with a capital where a sentence starts ("Manchmal …", "… gut. Manchmal …").
+     */
+    static int[] place(String sentence, String word) {
+        if (sentence == null || word == null) return null;
+        String w = word.trim();
+        if (w.isEmpty()) return null;
+        List<int[]> at = new ArrayList<>();                 // each word of the sentence: {start, end}
+        java.util.regex.Matcher m = WORD.matcher(sentence);
+        while (m.find()) at.add(new int[]{m.start(), m.end()});
+        List<String> want = Stories.words(w);
+        if (want.isEmpty()) return null;
+        boolean exact = Character.isUpperCase(want.get(0).codePointAt(0));
+        for (int i = 0; i + want.size() <= at.size(); i++) {
+            boolean all = true;
+            for (int k = 0; k < want.size() && all; k++) {
+                String got = sentence.substring(at.get(i + k)[0], at.get(i + k)[1]);
+                String x = want.get(k);
+                // a word in small letters with a capital only where a sentence starts: essen is not "Essen"
+                // (the food) in the middle of a sentence
+                all = got.equals(x) || !exact && got.equalsIgnoreCase(x) && (k > 0 || startsSentence(sentence, at.get(i)[0]));
+            }
+            // a name, not the word: Dr. Berg, Frau Koch, Mr Black
+            if (all && exact && i > 0 && TITLES.contains(sentence.substring(at.get(i - 1)[0], at.get(i - 1)[1]))) all = false;
+            if (all) return new int[]{at.get(i)[0], at.get(i + want.size() - 1)[1]};
+        }
+        return null;
+    }
+
+    /** Whether the word at {@code at} starts a sentence: nothing but quotes or spaces before it since the last . ! or ? */
+    private static boolean startsSentence(String sentence, int at) {
+        for (int i = at - 1; i >= 0; i--) {
+            char c = sentence.charAt(i);
+            if (Character.isWhitespace(c) || "„“\"«»‚‘'(–-".indexOf(c) >= 0) continue;
+            // not after a colon (a capital there is mostly a noun: "Er sagt: Essen ist fertig") nor after a
+            // number's dot ("am 3. Morgen")
+            return ".!?".indexOf(c) >= 0 && !(c == '.' && i > 0 && Character.isDigit(sentence.charAt(i - 1)));
+        }
+        return true;
+    }
+
+    /** A regular English plural (city → cities, box → boxes, dog → dogs); an irregular one is not found. */
+    static String englishPlural(String w) {
+        if (w.length() > 1 && w.endsWith("y") && "aeiou".indexOf(w.charAt(w.length() - 2)) < 0) return w.substring(0, w.length() - 1) + "ies";
+        if (w.endsWith("s") || w.endsWith("x") || w.endsWith("z") || w.endsWith("ch") || w.endsWith("sh")) return w + "es";
+        return w + "s";
+    }
 }

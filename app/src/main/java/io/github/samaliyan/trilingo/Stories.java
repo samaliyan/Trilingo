@@ -308,10 +308,12 @@ final class Stories {
         return out;
     }
 
+    private static final java.util.regex.Pattern WORD = java.util.regex.Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*");
+
     /** The words of a sentence as they stand (letters, digits, apostrophes and hyphens inside a word). */
     static List<String> words(String sentence) {
         List<String> out = new ArrayList<>();
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*").matcher(sentence);
+        java.util.regex.Matcher m = WORD.matcher(sentence);
         while (m.find()) out.add(m.group());
         return out;
     }

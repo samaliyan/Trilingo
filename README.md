@@ -95,6 +95,8 @@ gradle assembleRelease
 | Core logic (JSON, both services' answers, language detection, history, fallback between services) | `bash tests/run_core.sh` (runs on every build) |
 | Full app on Android 8.0 and 14 emulators with real internet: every screen, widget on the home screen, offline mode, in-app update; screenshots go to the `ui-results-26` / `ui-results-34` branches | *Actions → UI test (emulator) → Run workflow*, or push to the `ui-test` branch |
 
+Before each release, also go through the [device checklist](docs/DEVICE_CHECKLIST.md) on a real phone.
+
 ## Releases
 
 Every push to `main` (except one that changes only the README or other documentation) tests, lints and signs the APK, then publishes it as the GitHub release for the `versionName`

@@ -12,13 +12,14 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * The reading material: the graded stories (German, English), the situation phrases and the official-letter
- * word lists. Read from the app's files once per process, in the background; {@link #load} runs its callback
+ * The reading material: the graded stories (German, English), the situation phrases, the conversations and
+ * the official-letter word lists. Read from the app's files once per process, in the background; {@link #load} runs its callback
  * on the main thread once they are there (soon when they already are); null just starts the reading.
  */
 final class Content {
     private static List<Stories.Story> storiesDe = Collections.emptyList(), storiesEn = Collections.emptyList();
     private static List<Phrases.Situation> phrases = Collections.emptyList();
+    private static List<Dialogues.Dialogue> dialogues = Collections.emptyList();
     private static Letters letters = new Letters();
     private static boolean loaded, loading;
     private static final List<Runnable> waiting = new ArrayList<>();
@@ -44,6 +45,7 @@ final class Content {
     private static void read(AssetManager am) {
         List<Stories.Story> de = Collections.emptyList(), en = Collections.emptyList();
         List<Phrases.Situation> ph = Collections.emptyList();
+        List<Dialogues.Dialogue> di = Collections.emptyList();
         Letters le = new Letters();
         try {
             try (InputStream in = am.open("stories_de.txt")) {
@@ -61,6 +63,11 @@ final class Content {
             } catch (IOException | RuntimeException ignored) {
                 // none
             }
+            try (InputStream in = am.open("dialogues.txt")) {
+                di = Dialogues.read(in).dialogues;
+            } catch (IOException | RuntimeException ignored) {
+                // none: the word of the day has fewer example sentences
+            }
             try (InputStream in = am.open("letters.txt")) {
                 le = Letters.read(in);
             } catch (IOException | RuntimeException ignored) {
@@ -68,16 +75,18 @@ final class Content {
             }
         } finally {
             // whatever happened (even running out of memory), the screens stop waiting
-            publish(de, en, ph, le);
+            publish(de, en, ph, di, le);
         }
     }
 
-    private static void publish(List<Stories.Story> de, List<Stories.Story> en, List<Phrases.Situation> ph, Letters le) {
+    private static void publish(List<Stories.Story> de, List<Stories.Story> en, List<Phrases.Situation> ph,
+                                List<Dialogues.Dialogue> di, Letters le) {
         List<Runnable> run;
         synchronized (Content.class) {
             storiesDe = de;
             storiesEn = en;
             phrases = ph;
+            dialogues = di;
             letters = le;
             loaded = true;
             loading = false;
@@ -97,6 +106,11 @@ final class Content {
 
     static synchronized List<Phrases.Situation> phrases() {
         return phrases;
+    }
+
+    /** The conversations (the conversations screen reads its own copy). */
+    static synchronized List<Dialogues.Dialogue> dialogues() {
+        return dialogues;
     }
 
     static synchronized Letters letters() {

@@ -685,8 +685,9 @@ final class Meaning {
         }
         Set<String> syn = new LinkedHashSet<>(), ant = new LinkedHashSet<>(), fam = new LinkedHashSet<>();
         int blocks = 0;
-        // the gender of the first noun: a noun of another gender is another word (der Stift: pen; das Stift:
-        // foundation, seminary), shown last and named with its article, without its family, synonyms or pictures
+        // the gender of the first noun (or genders: der/das Virus): a noun of another gender is another word
+        // (der Stift: pen; das Stift: foundation, seminary), shown last and named with its article, without its
+        // family, synonyms or pictures
         String firstGender = null;
         List<Sense> others = new ArrayList<>();
         for (int k = 0; k < starts.size() && blocks < 3; k++) {
@@ -699,7 +700,7 @@ final class Meaning {
             String gender = nounGender(sec);
             if (firstGender == null && gender != null) firstGender = gender;
             if (gender != null && !gender.equals(firstGender)) {
-                otherGender(others, defs, pos, ARTICLE.get(gender) + " " + word);
+                otherGender(others, defs, pos, article(gender) + " " + word);
                 continue;
             }
             Map<String, String> examples = new LinkedHashMap<>();
@@ -793,17 +794,34 @@ final class Meaning {
         ARTICLE.put("n", "das");
     }
 
-    /** The gender of a noun section ("=== {{Wortart|Substantiv|Deutsch}}, {{n}} ==="): m, f or n; null if none or several. */
+    /**
+     * The gender of a noun section ("=== {{Wortart|Substantiv|Deutsch}}, {{n}} ==="): m, f or n, or, for a
+     * word of two or three genders, all of them in the order m, f, n ("mn": der/das Liter, written
+     * {{m}}, {{n}} or {{nm}}; "mf" for {{mf}}, {{fm}} or {{mf.}}); null if the section is no noun or names none.
+     */
     static String nounGender(String section) {
         String header = section.substring(0, Math.max(0, section.indexOf('\n') < 0 ? section.length() : section.indexOf('\n')));
         if (!header.contains("|Substantiv|")) return null;
-        Matcher g = Pattern.compile("\\{\\{([mfn])\\}\\}").matcher(header);
-        String found = null;
+        Matcher g = Pattern.compile("\\{\\{([mfn]{1,3})\\.?\\}\\}").matcher(header);
+        boolean m = false, f = false, n = false;
         while (g.find()) {
-            if (found != null && !found.equals(g.group(1))) return null;      // der/das Liter: one word
-            found = g.group(1);
+            String x = g.group(1);
+            m |= x.indexOf('m') >= 0;
+            f |= x.indexOf('f') >= 0;
+            n |= x.indexOf('n') >= 0;
         }
-        return found;
+        String found = (m ? "m" : "") + (f ? "f" : "") + (n ? "n" : "");
+        return found.isEmpty() ? null : found;
+    }
+
+    /** The article of a gender of {@link #nounGender}: der, die, das, or several ("der/das"). */
+    static String article(String gender) {
+        StringBuilder b = new StringBuilder();
+        for (char c : gender.toCharArray()) {
+            String a = ARTICLE.get(String.valueOf(c));
+            if (a != null) b.append(b.length() == 0 ? "" : "/").append(a);
+        }
+        return b.toString();
     }
 
     /** The meanings of a noun of another gender (das Stift), each named with its article; at most two. */

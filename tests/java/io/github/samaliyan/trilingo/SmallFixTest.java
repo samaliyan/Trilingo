@@ -29,6 +29,8 @@ public class SmallFixTest {
         pageCharset();
         unreadableAnswer();
         smallWordsNoPicture();
+        adverbDrawing();
+        dayExample();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -62,6 +64,137 @@ public class SmallFixTest {
         Meaning adv = new Meaning(Lang.DE, "manchmal");
         adv.senses.add(new Meaning.Sense("Adverb", "nicht immer", ""));
         ok(MeaningSource.unpicturable(adv, kindOf("manchmal", "", "sometimes")), "kind from the explanation");
+    }
+
+    // ------------------------------------------------------------------ an adverb's drawing
+
+    static void adverbDrawing() {
+        // ARASAAC's drawings of "manchmal" (boxes, some ticked), of the kind it gives adverbs (4)
+        String drawing = "[{\"_id\":27387,\"categories\":[\"unit of time\"],\"tags\":[],\"keywords\":["
+                + "{\"keyword\":\"%s\",\"type\":4},{\"keyword\":\"%s\",\"type\":4}]}]";
+        java.util.List<String> asked = new java.util.ArrayList<>();
+        MeaningSource.Fetch net = url -> {
+            asked.add(url);
+            if (url.contains("/pictograms/en/search/sometimes")) return String.format(drawing, "sometimes", "occasionally");
+            if (url.contains("/pictograms/de/search/manchmal")) return String.format(drawing, "manchmal", "gelegentlich");
+            if (url.contains("arasaac")) return "[]";
+            throw new java.io.IOException("not asked for in this test: " + url);
+        };
+        Meaning m = new Meaning(Lang.DE, "manchmal");
+        m.image = "Sometimes_sign.jpg";
+        m.imageSource = "Wikipedia";
+        MeaningSource.picture(m, kindOf("manchmal", "adverb", "sometimes"), net, null, null);
+        eq(Pictograms.imageUrl(27387), m.image, "manchmal: its drawing, not the photo of a sign");
+        eq(Pictograms.SOURCE, m.imageSource, "by ARASAAC");
+        for (String u : asked) ok(u.contains("arasaac"), "an adverb: only drawings are looked for: " + u);
+        // a drawing whose words are not the translation shown is not taken
+        Meaning n = new Meaning(Lang.DE, "nie");
+        MeaningSource.picture(n, kindOf("nie", "adverb", "never"), net, null, null);
+        eq("", n.image, "nie with no drawing found: no picture");
+        // a conjunction is still not looked for at all
+        asked.clear();
+        Meaning c = new Meaning(Lang.DE, "obwohl");
+        MeaningSource.picture(c, kindOf("obwohl", "conjunction", "although"), net, null, null);
+        eq("", c.image, "a conjunction has no picture");
+        ok(asked.isEmpty(), "nothing looked for a conjunction: " + asked);
+        // the dictionary page's own drawing of an adverb stays
+        Meaning own = new Meaning(Lang.DE, "unten");
+        own.image = "Unten.svg";
+        own.imageSource = "Wiktionary";
+        MeaningSource.picture(own, kindOf("unten", "adverb", "below"), net, null, null);
+        eq("Unten.svg", own.image, "Wiktionary's own picture kept");
+        ok(MeaningSource.adverb(new Meaning(Lang.DE, "x"), kindOf("wo", "interrogative adverb", "where")), "an adverb of several words");
+        ok(!MeaningSource.adverb(new Meaning(Lang.DE, "x"), kindOf("und", "conjunction", "and")), "no adverb");
+        // an adverb that is also an adjective (genau: exactly · exact): a drawing or a tagged photo, never an
+        // article's picture
+        asked.clear();
+        java.util.List<Lookup.Result> rs = new java.util.ArrayList<>();
+        java.util.List<Lookup.Sense> ss = new java.util.ArrayList<>();
+        ss.add(new Lookup.Sense("adverb", java.util.Collections.singletonList("exactly")));
+        ss.add(new Lookup.Sense("adjective", java.util.Collections.singletonList("exact")));
+        rs.add(new Lookup.Result(Lang.EN, "exactly", ss));
+        Meaning genau = new Meaning(Lang.DE, "genau");
+        MeaningSource.picture(genau, new Lookup("genau", Lang.DE, rs, "test", 0), net, null, null);
+        eq("", genau.image, "genau: no drawing here, no photo of a sign");
+        for (String u : asked) ok(!u.contains("wikipedia"), "no article looked for: " + u);
+    }
+
+    // ------------------------------------------------------------------ the word of the day's example
+
+    static Stories.Line line(String t) {
+        return new Stories.Line(t, "fa", "other");
+    }
+
+    static void dayExample() {
+        java.util.List<Stories.Line> a = java.util.Arrays.asList(line("Manchmal gehe ich am Abend ins Kino."),
+                line("Ich esse manchmal gern Pizza mit Freunden."), line("Manchmal."));
+        java.util.List<java.util.List<Stories.Line>> src = new java.util.ArrayList<>();
+        src.add(a);
+        Stories.Line e = WordOfDay.example("manchmal", src);
+        ok(e != null && e.text.startsWith("Manchmal gehe"), "a sentence of about seven words: " + (e == null ? null : e.text));
+        int[] at = WordOfDay.place("Manchmal gehe ich ins Kino.", "manchmal");
+        ok(at != null && at[0] == 0 && at[1] == 8, "found at a sentence's start");
+        ok(WordOfDay.place("Das Essen ist gut.", "essen") == null, "essen is not Essen in the middle of a sentence");
+        ok(WordOfDay.place("Wir sind satt. Essen wir später?", "essen") != null, "a small word at a second sentence's start");
+        ok(WordOfDay.place("Wir sehen den berg.", "Berg") == null, "a noun only with its capital");
+        ok(WordOfDay.place("Wir sehen den Berg.", "Berg") != null, "a noun with its capital");
+        ok(WordOfDay.place("Ich hole dich ab.", "ho") == null, "whole words only");
+        int[] two = WordOfDay.place("Ich rufe dich gleich zurück, okay?", "gleich zurück");
+        ok(two != null && "gleich zurück".equals("Ich rufe dich gleich zurück, okay?".substring(two[0], two[1])), "several words");
+        ok(WordOfDay.place("Wir waren bei Dr. Berg in der Praxis.", "Berg") == null, "Dr. Berg is a name");
+        ok(WordOfDay.place("Er sagt: Essen ist fertig.", "essen") == null, "a capital after a colon is a noun");
+        ok(WordOfDay.place("Am 3. Morgen kam er.", "morgen") == null, "a number's dot starts no sentence");
+        eq("cities", WordOfDay.englishPlural("city"), "city");
+        eq("days", WordOfDay.englishPlural("day"), "day");
+        eq("boxes", WordOfDay.englishPlural("box"), "box");
+        eq("dogs", WordOfDay.englishPlural("dog"), "dog");
+        // a verb's other forms: ging, gegangen; not "stehe" of "stehe auf"
+        java.util.List<String> gehen = WordOfDay.verbForms(Conjugation.of(Lang.DE, "gehen"));
+        ok(gehen.contains("ging") && gehen.contains("gegangen") && gehen.contains("geht") && !gehen.contains("gehen"), "forms of gehen: " + gehen);
+        java.util.List<String> auf = WordOfDay.verbForms(Conjugation.of(Lang.DE, "aufstehen"));
+        ok(auf.contains("aufgestanden") && !auf.contains("stehe") && !auf.contains("stand"), "forms of aufstehen: " + auf);
+        java.util.List<String> go = WordOfDay.verbForms(Conjugation.of(Lang.EN, "go"));
+        ok(go.contains("went") && go.contains("gone") && go.contains("going") && go.contains("goes"), "forms of go: " + go);
+        ok(WordOfDay.verbForms(null).isEmpty(), "no table: no forms");
+        java.util.List<String> f = new java.util.ArrayList<>(java.util.Arrays.asList("gehen"));
+        f.addAll(gehen);
+        java.util.List<java.util.List<Stories.Line>> s3 = new java.util.ArrayList<>();
+        s3.add(java.util.Arrays.asList(line("Gestern ging ich mit Anna ins Kino."), line("Wir gehen morgen mit Anna ins Kino.")));
+        Stories.Line g = WordOfDay.example(f, s3);
+        ok(g != null && g.text.startsWith("Wir gehen"), "the word itself before another form when as good");
+        s3.set(0, java.util.Arrays.asList(line("Gestern ging ich mit Anna ins Kino.")));
+        g = WordOfDay.example(f, s3);
+        ok(g != null && g.text.startsWith("Gestern ging"), "another form when the word itself is not there");
+        int[] gp = WordOfDay.place("Gestern ging ich mit Anna ins Kino.", f);
+        ok(gp != null && gp[0] == 8 && gp[1] == 12, "the form found is the one in bold");
+        // too short, too long, no translation: not taken; then the next source
+        java.util.List<java.util.List<Stories.Line>> s2 = new java.util.ArrayList<>();
+        s2.add(java.util.Arrays.asList(line("Manchmal."), new Stories.Line("Manchmal regnet es hier sehr lange.", "", "")));
+        s2.add(java.util.Arrays.asList(line("Manchmal regnet es den ganzen Tag.")));
+        Stories.Line e2 = WordOfDay.example("manchmal", s2);
+        ok(e2 != null && e2.text.contains("ganzen Tag"), "the next source when the first has none fit");
+        eq(null, WordOfDay.example("Fernweh", s2), "none: null");
+        eq(null, WordOfDay.example("", s2), "no word: null");
+        // the app's own sentences have one for manchmal and for immer
+        try {
+            java.util.List<java.util.List<Stories.Line>> real = new java.util.ArrayList<>();
+            String dir = "app/src/main/assets/";
+            try (java.io.InputStream in = new java.io.FileInputStream(dir + "phrases.txt")) {
+                real.add(Phrases.lines(Phrases.read(in), Lang.DE));
+            }
+            try (java.io.InputStream in = new java.io.FileInputStream(dir + "dialogues.txt")) {
+                real.add(Dialogues.lines(Dialogues.read(in).dialogues, Lang.DE));
+            }
+            try (java.io.InputStream in = new java.io.FileInputStream(dir + "stories_de.txt")) {
+                real.add(Stories.sentences(Stories.read(in), "C2", 0, 99));
+            }
+            for (String w : new String[]{"manchmal", "immer", "heute"}) {
+                Stories.Line x = WordOfDay.example(w, real);
+                ok(x != null && WordOfDay.place(x.text, w) != null && !x.fa.isEmpty(), w + ": an example with a translation: " + (x == null ? null : x.text));
+            }
+        } catch (java.io.IOException ex) {
+            ok(false, "the app's sentences: " + ex);
+        }
     }
 
     // ------------------------------------------------------------------ Check a sentence

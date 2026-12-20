@@ -576,9 +576,25 @@ public final class ReaderActivity extends Activity {
         });
     }
 
+    // the saved words of the last call, kept while the notebook has not changed: a word marked or saved in the
+    // sheet asks again, and with thousands of cards a pass over them all (and a sort) each time was slow
+    private Map<String, Double> savedMap;
+    private Lang savedLang;
+    private Notebook savedNb;
+    private int savedChanges;
+
+    /**
+     * The saved words of a language by {@link Reading#key}, with their review interval. The map is never
+     * changed once made (a read on another thread may hold it): a change in the notebook makes a new one.
+     */
     private Map<String, Double> savedWords(Lang l) {
+        if (savedMap != null && savedLang == l && savedNb == nb && savedChanges == nb.changes) return savedMap;
         Map<String, Double> m = new HashMap<>();
         for (Notebook.Card c : nb.saved(null)) if (c.lang == l) m.put(Reading.key(c.word), c.interval);
+        savedMap = m;
+        savedLang = l;
+        savedNb = nb;
+        savedChanges = nb.changes;
         return m;
     }
 

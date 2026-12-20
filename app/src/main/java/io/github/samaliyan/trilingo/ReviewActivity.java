@@ -106,26 +106,38 @@ public final class ReviewActivity extends Activity {
     private View scopeRow() {
         if (!fromHome()) return null;
         long now = System.currentTimeMillis();
-        List<Lookup> rec = allRecent();
+        String cur = scope();
+        // the words due in every scope, counted in one pass over the "All" list: a language's are its words in
+        // that list, a folder's its saved words there (a folder's review leaves Recent out, and the recent words
+        // in the list are not saved). The same numbers as one due() per chip, which with thousands of cards
+        // was a pass over the notebook (and a sort) for each folder.
+        List<Notebook.Card> dueAll = nb.due(null, null, allRecent(), now, Integer.MAX_VALUE);
+        java.util.Map<Lang, Integer> byLang = new java.util.HashMap<>();
+        java.util.Map<String, Integer> byFolder = new java.util.HashMap<>();
+        for (Notebook.Card c : dueAll) {
+            byLang.merge(c.lang, 1, Integer::sum);
+            if (c.saved) byFolder.merge(c.folder, 1, Integer::sum);
+        }
         List<String[]> opts = new ArrayList<>();       // scope, label
-        opts.add(new String[]{"", getString(R.string.review_all, nb.due(null, null, rec, now, Integer.MAX_VALUE).size())});
+        opts.add(new String[]{"", getString(R.string.review_all, dueAll.size())});
         int langs = 0;
         for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
-            int n = nb.due(null, l, rec, now, Integer.MAX_VALUE).size();
+            Integer due = byLang.get(l);
+            int n = due == null ? 0 : due;
             if (n > 0) langs++;
-            if (n > 0 || scope().equals("lang:" + l.code)) opts.add(new String[]{"lang:" + l.code, l.label + " · " + n});
+            if (n > 0 || cur.equals("lang:" + l.code)) opts.add(new String[]{"lang:" + l.code, l.label + " · " + n});
         }
         int folders = 0;
         for (String f : nb.folders()) {
-            int n = nb.due(f, null, null, now, Integer.MAX_VALUE).size();
+            Integer due = byFolder.get(f);
+            int n = due == null ? 0 : due;
             if (n > 0) folders++;
-            if (n > 0 || scope().equals("folder:" + f)) opts.add(new String[]{"folder:" + f, f + " · " + n});
+            if (n > 0 || cur.equals("folder:" + f)) opts.add(new String[]{"folder:" + f, f + " · " + n});
         }
-        if (langs < 2 && folders == 0 && scope().isEmpty()) return null;      // nothing to choose
+        if (langs < 2 && folders == 0 && cur.isEmpty()) return null;      // nothing to choose
         android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(this);
-        String cur = scope();
         for (String[] o : opts) {
             boolean on = o[0].equals(cur);
             TextView chip = ui.pill(o[1], on);
@@ -173,7 +185,8 @@ public final class ReviewActivity extends Activity {
         t.setPadding(ui.dp(16), ui.dp(48), ui.dp(16), 0);
         c.addView(t, Page.full());
         TextView h = ui.text(15, ui.sub, Ui.REGULAR);
-        h.setText(getResources().getQuantityString(R.plurals.learned_n, nb.learned(), nb.learned()));
+        int learned = nb.learned();
+        h.setText(getResources().getQuantityString(R.plurals.learned_n, learned, learned));
         h.setGravity(Gravity.CENTER);
         h.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), 0);
         c.addView(h, Page.full());

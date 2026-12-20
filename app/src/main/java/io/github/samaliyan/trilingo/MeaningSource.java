@@ -614,23 +614,37 @@ final class MeaningSource {
         }
         // a misspelt word shown with "Did you mean": the picture of the word meant (anzeihen → anziehen)
         l = spelled(l, r);
-        // a small word (manchmal, obwohl, unter, wir) has nothing to show: a photo found for it is of its
-        // letters (a shop sign saying "Sometimes"), so it gets none
+        // a small word (manchmal, obwohl, unter, wir) has no photo: a photo found for it is of its letters (a
+        // shop sign saying "Sometimes"), so it gets none
         if (!phrasalVerb(l) && !persianVerb(l) && unpicturable(m, l)) {
             // a picture the dictionary page itself chose for the word stays (German Wiktionary draws where
-            // things are for unter, auf, neben); nothing is looked for
+            // things are for unter, auf, neben)
             boolean own = !m.image.isEmpty() && (m.imageSource.isEmpty() || m.imageSource.equals("Wiktionary"));
             if (!own) {
                 m.image = "";
                 m.imageCaption = "";
                 m.imageSource = "";
+                // an adverb (manchmal, immer, nie, heute, hier) can be drawn: ARASAAC's drawing of it (a row of
+                // boxes, some ticked; a clock crossed out), confirmed by its translations as any drawing is;
+                // never a photo
+                if (adverb(m, l)) {
+                    Meaning d = new Meaning(m.lang, m.word);
+                    boolean drawn = pictogram(d, l, Pictograms.ADVERB, net, r);
+                    if (d.incomplete) m.incomplete = true;
+                    if (drawn) {
+                        m.image = d.image;
+                        m.imageSource = d.imageSource;
+                    }
+                }
             }
             return;
         }
         String de = germanWord(l);
         if (de != null && german != null) de = german.apply(de);
         boolean verb = isVerb(m, l) || (de != null && isGermanInfinitive(de)) || phrasalVerb(l);
-        int kind = verb ? Pictograms.VERB : isAdjective(m, l) ? Pictograms.ADJECTIVE : 0;
+        // an adverb that is also an adjective (schnell, genau; a pure adverb was handled above) is a quality:
+        // its drawing, else a photo tagged with it, never a Wikipedia article's picture (a sign saying "Exactly")
+        int kind = verb ? Pictograms.VERB : isAdjective(m, l) || adverb(m, l) ? Pictograms.ADJECTIVE : 0;
         if (kind != 0) {
             // An action or a quality has no photo: a Wikipedia article on "Wear" shows worn-out gears, one on
             // "Beautiful" a song. Its drawing, checked in two languages, comes first; a German word's own
@@ -794,6 +808,14 @@ final class MeaningSource {
             for (Lookup.Sense s : r.senses) if (s.pos != null && s.pos.toLowerCase(Locale.ROOT).startsWith("adj")) return false;
         for (Meaning.Sense s : m.senses) if ("Adjective".equals(s.pos)) return false;
         return true;
+    }
+
+    /** True when the word's main kind (as {@link #unpicturable} reads it) is an adverb ("adverb", "interrogative adverb"). */
+    static boolean adverb(Meaning m, Lookup l) {
+        String k = mainKind(l);
+        if (k.isEmpty() && !m.senses.isEmpty() && m.senses.get(0).pos != null) k = m.senses.get(0).pos;
+        String[] w = k.trim().toLowerCase(Locale.ROOT).split("\\s+");
+        return w[w.length - 1].equals("adverb");
     }
 
     private static boolean isNounLookup(Meaning m, Lookup l) {

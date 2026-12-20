@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -194,16 +195,21 @@ final class Notebook {
     /** Sorts saved words; {@code level} gives a word's level ("B1") or null, for {@link #SORT_LEVEL}. */
     static void sort(List<Card> list, int mode, java.util.function.Function<Card, String> level) {
         java.util.Comparator<Card> newest = (a, b) -> Long.compare(b.added, a.added);
+        // the folded spelling and the level of each word worked out once, not in every comparison (a list of
+        // thousands is compared some 60 000 times: the level lookup each time took long on a phone)
+        Map<Card, String> folded = new java.util.IdentityHashMap<>();
         java.util.Comparator<Card> az = (a, b) -> {
-            int c = fold(a.word).compareTo(fold(b.word));
+            int c = folded.computeIfAbsent(a, x -> fold(x.word)).compareTo(folded.computeIfAbsent(b, x -> fold(x.word)));
             return c != 0 ? c : a.word.compareTo(b.word);
         };
         switch (mode) {
             case SORT_OLDEST: list.sort((a, b) -> Long.compare(a.added, b.added)); break;
             case SORT_AZ: list.sort(az); break;
             case SORT_LEVEL:
+                Map<Card, String> levels = new java.util.IdentityHashMap<>();
+                for (Card c : list) levels.put(c, level.apply(c));
                 list.sort((a, b) -> {
-                    String la = level.apply(a), lb = level.apply(b);
+                    String la = levels.get(a), lb = levels.get(b);
                     int c = (la == null ? "Z" : la).compareTo(lb == null ? "Z" : lb);   // words without a level last
                     return c != 0 ? c : az.compare(a, b);
                 });
@@ -243,6 +249,7 @@ final class Notebook {
             added++;
         }
         if (folder != null && !folder.isEmpty() && !folders.contains(folder)) folders.add(folder);
+        changes++;
         if (write) save();
         return added;
     }
@@ -319,8 +326,21 @@ final class Notebook {
         return added;
     }
 
+    /** The number of saved words of a folder (as {@code saved(folder).size()}, without making and sorting the list). */
     int count(String folder) {
-        return saved(folder).size();
+        int n = 0;
+        for (Card c : cards.values()) if (c.saved && (folder == null || folder.equals(c.folder))) n++;
+        return n;
+    }
+
+    /**
+     * The number of saved words of each folder ("" = without a folder), in one pass: {@link #count} of every
+     * folder chip at once. A folder without saved words is not in the map.
+     */
+    Map<String, Integer> countsByFolder() {
+        Map<String, Integer> out = new HashMap<>();
+        for (Card c : cards.values()) if (c.saved) out.merge(c.folder, 1, Integer::sum);
+        return out;
     }
 
     // ------------------------------------------------------------------ review
@@ -652,24 +672,34 @@ final class Notebook {
             return;
         }
         if (text == null) return;
-        boolean whole;
+        Map<String, Object> whole;
         try {
-            whole = Json.obj(Json.parse(text)) != null;
+            whole = Json.obj(Json.parse(text));
         } catch (RuntimeException e) {
-            whole = false;
+            whole = null;
         }
         // a broken file starts empty, but is kept aside first (the next save would overwrite it)
-        if (!whole) {
+        if (whole == null) {
             FileStore.keepDamaged(file);
             return;
         }
-        read(text);
+        read(whole);                // the text parsed once (it was parsed twice: a big notebook took twice as long)
     }
 
     /** Reads words and folders from JSON (the file's format); damaged parts are skipped. */
     private void read(String json) {
+        Map<String, Object> m;
         try {
-            Map<String, Object> m = Json.obj(Json.parse(json));
+            m = Json.obj(Json.parse(json));
+        } catch (RuntimeException e) {
+            return;                 // a broken file starts empty
+        }
+        read(m);
+    }
+
+    /** As {@link #read(String)}, from the parsed file. */
+    private void read(Map<String, Object> m) {
+        try {
             if (m == null) return;
             List<Object> fs = Json.arr(m, "folders");
             if (fs != null) for (Object o : fs) if (o instanceof String) folders.add((String) o);
@@ -710,7 +740,15 @@ final class Notebook {
         return s == null ? "" : s;
     }
 
+    /**
+     * Goes up with every change (each change ends in {@link #save}, a bulk save without writing in
+     * {@link #saveAll}): a screen that keeps something worked out from the cards (the reader's saved words)
+     * works it out again only when this has moved.
+     */
+    int changes;
+
     void save() {
+        changes++;
         if (file == null) return;
         FileStore.save(file, toJson());           // a failure is remembered and shown once
     }
@@ -727,11 +765,11 @@ final class Notebook {
             b.append("{\"l\":").append(Json.quote(c.lang.code)).append(",\"w\":").append(Json.quote(c.word))
                     .append(",\"b\":").append(Json.quote(c.back)).append(",\"f\":").append(Json.quote(c.folder))
                     .append(",\"s\":").append(c.saved ? 1 : 0).append(",\"a\":").append(c.added).append(",\"d\":").append(c.due)
-                    .append(",\"i\":").append(String.format(Locale.ROOT, "%.3f", c.interval)).append(",\"r\":").append(c.reps)
+                    .append(",\"i\":").append(fixed(c.interval, 3)).append(",\"r\":").append(c.reps)
                     .append(",\"x\":").append(c.lapses);
             if (c.stability > 0)
-                b.append(",\"st\":").append(String.format(Locale.ROOT, "%.4f", c.stability))
-                        .append(",\"df\":").append(String.format(Locale.ROOT, "%.4f", c.difficulty))
+                b.append(",\"st\":").append(fixed(c.stability, 4))
+                        .append(",\"df\":").append(fixed(c.difficulty, 4))
                         .append(",\"lr\":").append(c.last);
             if (!c.example.isEmpty())
                 b.append(",\"e\":").append(Json.quote(c.example)).append(",\"et\":").append(Json.quote(c.exampleTr));
@@ -739,5 +777,27 @@ final class Notebook {
         }
         b.append("],\"log\":").append(progress.toJson(System.currentTimeMillis())).append('}');
         return b.toString();
+    }
+
+    /**
+     * {@code String.format(Locale.ROOT, "%." + decimals + "f", v)}, the same text, without the formatter: the
+     * file is written on every answer, and three formats per card took most of the time with thousands of
+     * cards. The usual case (zero or a positive number below ten million that is not near a half of its last
+     * place) is worked out with whole numbers; anything else (negative, -0.0, NaN, huge, a near tie where the
+     * formatter's own decimal digits decide) goes to the formatter as before.
+     */
+    static String fixed(double v, int decimals) {
+        long scale = decimals == 3 ? 1000 : decimals == 4 ? 10000 : 0;
+        if (scale == 0 || !(v >= 0) || v >= 1e7 || (v == 0 && 1 / v < 0))
+            return String.format(Locale.ROOT, "%." + decimals + "f", v);
+        double x = v * scale;
+        double fraction = x - Math.floor(x);
+        // far from a tie: any correct digits of v round the same way (v·scale is off by far less than this)
+        if (Math.abs(fraction - 0.5) < 1e-3) return String.format(Locale.ROOT, "%." + decimals + "f", v);
+        long r = (long) Math.floor(x + 0.5);
+        long whole = r / scale, part = r % scale;
+        StringBuilder b = new StringBuilder(24).append(whole).append('.');
+        for (long p = scale / 10; p > 1 && part < p; p /= 10) b.append('0');
+        return b.append(part).toString();
     }
 }

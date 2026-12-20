@@ -95,7 +95,7 @@ public final class ProgressActivity extends Activity {
         // ---------------------------------------------------------------- words
         c.addView(header(getString(R.string.progress_words)), Page.full(ui.dp(18), ui.dp(8)));
         TextView total = ui.text(14, ui.sub, Ui.REGULAR);
-        total.setText(getString(R.string.progress_total, nb.learned(), nb.saved(null).size()));
+        total.setText(getString(R.string.progress_total, nb.learned(), nb.count(null)));     // count: no list made and sorted
         total.setLineSpacing(0, 1.25f);
         c.addView(total, Page.full(0, ui.dp(12)));
         // what is coming: the same day boundaries as the review itself

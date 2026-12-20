@@ -9,9 +9,6 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
-import android.net.ConnectivityManager;
-import android.net.Network;
-import android.net.NetworkCapabilities;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -57,7 +54,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     /** With {@link #EXTRA_TEXT}: the language of the text ("de"), looked up as that language. */
     static final String EXTRA_LANG = "io.github.samaliyan.trilingo.LANG";
 
-    private static final long TYPE_DELAY = 400, SAVE_DELAY = 2000;
     private static final int RECENT_SHOWN = 100;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -65,6 +61,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private Store store;
     private History history;
     private Engine engine;
+    /** The looking up behind the screen: what to ask, the answers, saving to the history (see LookupFlow). */
+    private LookupFlow flow;
     private Updater updater;
     private DetailSheets sheets;
     private int themeAtStart, scaleAtStart;
@@ -98,18 +96,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * to automatic as soon as the user types something else. A chip the user picked stays.
      */
     private boolean forcedOnce;
-    /** Increases with every new text; answers for an older text are thrown away. Written on the screen thread. */
-    private volatile int generation;
-    private String lastQuery = "";
     private Lookup shown;
-    /** Key of the typed text the shown result answers (differs from shown.query after a spelling correction). */
-    private String shownFor = "";
     private boolean shownCorrected;
     private boolean settingText;
-
-    private Lookup pendingSave;
-    private final Runnable saveTask = this::saveNow;
-    private final Runnable typeTask = () -> lookup(false);
 
     /** Open the keyboard as soon as the window has focus (it cannot be opened before). */
     private boolean wantKeyboard;
@@ -148,6 +137,54 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         engine = new Engine(Engine.NET);
         engine.fallback = OnDevice::translate;      // no service answers: translated on the phone, if its models are there
         OnDevice.refresh(null);                      // which offline models are there (for the no-internet hint)
+        flow = new LookupFlow(this, new LookupFlow.Host() {
+            @Override public String typed() {
+                return input.getText().toString();
+            }
+
+            @Override public Lang forced() {
+                return forced;
+            }
+
+            @Override public Lookup shown() {
+                return shown;
+            }
+
+            @Override public void showLookup(Lookup l, boolean detected, boolean corrected, boolean keepScroll) {
+                if (!keepScroll) {
+                    MainActivity.this.showLookup(l, detected, corrected);
+                    return;
+                }
+                // a richer answer for the word on screen: the reader stays where they were
+                int y = scroll.getScrollY();
+                MainActivity.this.showLookup(l, detected, corrected);
+                scroll.post(() -> scroll.scrollTo(0, y));
+            }
+
+            @Override public void showMessage(String title, String hint, boolean retry) {
+                MainActivity.this.showMessage(title, hint, retry);
+            }
+
+            @Override public void showRecent() {
+                MainActivity.this.showRecent();
+            }
+
+            @Override public void setBusy(boolean on) {
+                busy.setVisibility(on ? View.VISIBLE : View.INVISIBLE);
+            }
+
+            @Override public boolean isFinishing() {
+                return MainActivity.this.isFinishing();
+            }
+
+            @Override public boolean isDestroyed() {
+                return MainActivity.this.isDestroyed();
+            }
+
+            @Override public void runOnUiThread(Runnable r) {
+                MainActivity.this.runOnUiThread(r);
+            }
+        }, handler, store, history, engine);
         updater = new Updater(this, ui);
         sheets = new DetailSheets(this, ui, this);
         Net.POOL.execute(() -> Net.init(this));          // disk work, off the screen thread
@@ -270,7 +307,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     @Override protected void onPause() {
-        saveNow();
+        flow.saveNow();
         voice.release();            // the microphone is not kept recording behind another app
         super.onPause();
     }
@@ -308,7 +345,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     @Override protected void onDestroy() {
         Speech.cancel(speechReady);
         handler.removeCallbacksAndMessages(null);
-        generation++;
+        flow.newGeneration();              // answers still on their way are not shown on a closed screen
         engine.shutdown();
         updater.destroy();
         voice.release();
@@ -390,7 +427,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             // text from another app (Share, the text menu): Back returns to that app, not to the home screen
             fromOutside = !fromApp(it);
             setInput(text);
-            lookup(true);
+            flow.lookup(true);
             hideKeyboard();
         } else if (it != null && ACTION_VOICE.equals(it.getAction()) && fromApp(it)) {
             wantKeyboard = false;
@@ -454,9 +491,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         input.setOnEditorActionListener((v, actionId, ev) -> {
             boolean enter = ev != null && ev.getKeyCode() == KeyEvent.KEYCODE_ENTER && ev.getAction() == KeyEvent.ACTION_DOWN;
             if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE || enter) {
-                handler.removeCallbacks(typeTask);
-                if (!lastQueryShown()) lookup(true);
-                saveNow();
+                flow.cancelTyping();
+                if (!flow.lastQueryShown()) flow.lookup(true);
+                flow.saveNow();
                 hideKeyboard();
                 return true;
             }
@@ -514,7 +551,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 forced = l;
                 updateChips();
                 updateSuggestions();
-                if (!Text.clean(input.getText().toString()).isEmpty()) lookup(true);
+                if (!Text.clean(input.getText().toString()).isEmpty()) flow.lookup(true);
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.rightMargin = ui.dp(8);
@@ -619,14 +656,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
         if (input != null && input.getText().length() > 0 && !fromOutside) {
-            saveNow();                              // the word stays in Recent, as when it is left by typing
+            flow.saveNow();                         // the word stays in Recent, as when it is left by typing
             setInput("");
             onTextChanged();
             hideKeyboard();
             return;
         }
         if (tabRoot) {
-            saveNow();
+            flow.saveNow();
             finishAffinity();
             return;
         }
@@ -644,21 +681,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         voiceAlternatives.clear();
         updateFieldButtons();
         updateSuggestions();
-        handler.removeCallbacks(typeTask);
-        String q = Text.clean(input.getText().toString());
-        if (q.equals(lastQuery) && shown != null) return;
-        generation++;           // an answer still on its way is for the text before: not shown under this one
-        // (the text looked up last is then the one on screen: typing back to the given-up one asks for it again)
-        lastQuery = shown != null ? Text.clean(shown.query) : "";
-        busy.setVisibility(View.INVISIBLE);
-        if (q.isEmpty()) {
-            lastQuery = "";
-            busy.setVisibility(View.INVISIBLE);
-            saveNow();
-            showRecent();
-            return;
-        }
-        handler.postDelayed(typeTask, TYPE_DELAY);
+        flow.textChanged();
     }
 
     /** Shows the words that start with what is being typed; tapping one translates it. */
@@ -676,7 +699,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             c.setOnClickListener(v -> {
                 setInput(w);
                 suggestScroll.setVisibility(View.GONE);
-                lookup(true);
+                flow.lookup(true);
                 hideKeyboard();
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -687,284 +710,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         suggestScroll.setVisibility(words.isEmpty() ? View.GONE : View.VISIBLE);
         suggestScroll.scrollTo(0, 0);
-        lastSuggestions = words;
-        handler.removeCallbacks(prefetchTask);
-        if (!words.isEmpty()) handler.postDelayed(prefetchTask, 700);
+        flow.suggestionsShown(words);
     }
 
-    private boolean lastQueryShown() {
-        return shown != null && shownFor.equals(Text.key(input.getText().toString()));
-    }
-
-    /** Looks up the current text: from the history if possible, else from the service. */
-    private void lookup(boolean now) {
-        handler.removeCallbacks(typeTask);
-        final String q = Text.clean(input.getText().toString());
-        final int g = ++generation;
-        lastQuery = q;
-        if (q.isEmpty()) {
-            showRecent();
-            return;
-        }
-        // What the text is: a number (8 → هشت), German without umlauts (mude → müde), a compound with a
-        // typo (marketingassitentin → Marketingassistentin), its language — decided without the network.
-        final Resolver.Prepared prep = Lexicon.resolver().prepare(q, forced, null);
-        if (!Text.hasLetter(prep.text)) {
-            busy.setVisibility(View.INVISIBLE);
-            showMessage(getString(R.string.no_letters), null, false);
-            return;
-        }
-        final boolean umlautFixed = prep.corrected;
-        final String umlautHint = prep.hint;
-        final String query = prep.text;
-
-        long now0 = System.currentTimeMillis();
-        // Automatic: the language our word lists see (put on is English); a lookup kept from before under
-        // another language (a wrong guess of the service) is not taken for it.
-        Lang known = forced != null ? forced : prep.source != null ? prep.source : Lexicon.guessLatin(query);
-        // the word lists are still loading: the language is not known yet, so nothing kept is taken for it
-        boolean unsure = known == null && !Text.hasPersian(query) && Lexicon.words(Lang.EN) == null;
-        Lookup cached = unsure ? null : history.find(query, known);
-        Lookup pre = cached == null && !unsure ? prefetched.get(prefetchKey(query, forced)) : null;
-        if (cached == null && pre != null) cached = pre;
-        // Shown at once: the saved lookup, or what is known without the network (dictionary, number, a
-        // compound's parts). A dictionary answer is replaced by the translation service's (richer) answer
-        // when it arrives, and stays when there is no internet; a number needs no service.
-        Lookup offline = cached != null ? cached : Lexicon.resolver().offline(prep, false, now0);
-        if (offline != null) {
-            busy.setVisibility(View.INVISIBLE);
-            showLookup(offline, forced == null && prep.number < 0 && prep.decimal == null, umlautFixed);
-            shownFor = Text.key(q);
-            scheduleSave(offline, now);
-            boolean refresh = Dict.SERVICE.equals(offline.service) || Compounds.SERVICE.equals(offline.service)
-                    // translated on the phone without internet: the service's answer replaces it when online
-                    || OnDevice.SERVICE.equals(offline.service)
-                    // saved by an older version (an answer since corrected): asked again, the saved one shown meanwhile
-                    || offline == cached && cached.sense.isEmpty() && store.stale(query);
-            if (!refresh || !online()) return;
-        }
-        final Lookup instant = offline;
-        busy.setVisibility(View.VISIBLE);
-        final Lang f = forced;
-        // Automatic: a word only German (or only English) has is decided here; the rest by the service.
-        final int service = store.service();
-        new Thread(() -> {
-            // right after the app starts the word lists may still be loading: wait a moment for them, so the
-            // language is decided by them and not guessed by the service
-            if (f == null && prep.source == null && Lexicon.words(Lang.EN) == null) Lexicon.await(4000);
-            // already typed on (or the screen closed) meanwhile: this answer would be thrown away
-            if (g != generation) return;
-            final Lang source = f != null ? f : prep.source != null ? prep.source : Lexicon.guessLatin(query);
-            // typed on meanwhile (or the screen closed): the requests of this lookup are given up, so they do
-            // not hold the threads the newer lookup needs
-            final java.util.function.BooleanSupplier wanted = () -> g == generation;
-            Lookup res = null;
-            Engine.Failure fail = null;
-            boolean corrected = false;                       // the service's word was replaced by a corrected one
-            try {
-                res = engine.translate(query, source, service, System.currentTimeMillis(), wanted);
-                // An English phrasal verb opens with its first (most common) meaning from the built-in list:
-                // "put on" as wear (پوشیدن · tragen), not the service's word-for-word قرار دادن. The others are
-                // a tap away under "Which meaning?".
-                res = firstMeaning(res, service);
-                final String serviceFix = res.suggestion;
-                // A single word no list knows, with a correction we are sure of (anzeihen → anziehen)
-                Spelling.Candidate fix = prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
-                if (fix != null && fix.cost >= 0.85) fix = null;
-                // a prefix and a known verb (anräumen): a real word the lists lack, not a typo of abräumen
-                boolean madeWord = (f == null || f == Lang.DE) && Lexicon.prefixVerb(query);
-                if (madeWord) fix = null;
-                // No correction from the service for a word it does not know: the closest word of the built-in list.
-                if (!res.hasSuggestion() && echoes(res) && !madeWord) {
-                    // automatic and one word: English and German both (Termien is German, though the
-                    // service took it for English)
-                    String near = f == null && !query.contains(" ") ? Lexicon.closestAny(query) : Lexicon.closest(query, res.source);
-                    if (near == null && res.source == Lang.DE && prep.split != null) near = prep.split.word;
-                    if (near != null) res = res.withSuggestion(near);
-                }
-                // The service "translated" a word no list knows (hous → Haus): a very likely correction is
-                // still offered, without replacing the answer.
-                if (!res.hasSuggestion() && !echoes(res) && fix != null) res = res.withSuggestion(fix.word);
-                if (!res.hasSuggestion() && umlautHint != null) res = res.withSuggestion(umlautHint);
-                // a long word with two typos (liblingsplaz): the word meant, offered as "Did you mean"
-                // (also when the service guessed a translation: it reads through typos, the dictionaries do not)
-                if (!res.hasSuggestion() && fix == null && !madeWord && prep.split == null && !query.contains(" ")) {
-                    String far = Lexicon.longFix(query, f);
-                    if (far != null) res = res.withSuggestion(far);
-                }
-                // Misspelled and the "translation" only repeats it: show the corrected word's translation instead.
-                // Also when the service left the typo as it is in English or German and only wrote it in Persian
-                // letters (anzeihen → آنزیهن), or itself suggested the same word we are sure of.
-                // Or, in automatic mode, when the service read the typo as another language than the word meant
-                // (Schmeterling as English): its "translation" is only a guess at a word that does not exist.
-                Lang fixLang = fix == null ? null : Lexicon.guessLatin(fix.word);
-                boolean sureFix = fix != null && res.hasSuggestion() && fix.word.equalsIgnoreCase(res.suggestion)
-                        && (untranslated(res) || fix.word.equalsIgnoreCase(serviceFix)
-                        || f == null && fixLang != null && fixLang != res.source);
-                if (res.hasSuggestion() && (echoes(res) || sureFix)) {
-                    try {
-                        Lookup fixed = engine.translate(res.suggestion, f != null ? f : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis(), wanted);
-                        res = fixed;
-                        corrected = true;
-                    } catch (Engine.Failure ignored) {
-                        // keep the first answer with its "Did you mean"
-                    }
-                }
-            } catch (Engine.Failure e) {
-                fail = e;
-            } catch (RuntimeException e) {
-                // an answer the tidying-up steps could not handle: a service error, not a crash of the app
-                res = null;
-                fail = new Engine.Failure(false, e);
-            }
-            // given up for a newer lookup: nothing to show (and no failure)
-            if (g != generation || (fail != null && fail.cancelled)) return;
-            // translated on the phone: only when nothing better is known. The built-in dictionary's answer (on
-            // screen already, or for the closest word) is richer, and a word the phone only repeats is a typo.
-            if (r0IsOnDevice(res) && (instant != null || echoes(res) || Lexicon.resolver().offline(prep, true, 0) != null)) res = null;
-            // Without an answer (no internet) a misspelt word is not lost: the built-in dictionary's entry
-            // for the closest word, shown as "Showing results for".
-            Lookup nearOffline = null;
-            if (res == null && instant == null && prep.number < 0 && Lexicon.resolver().offline(prep, true, 0) == null) {
-                List<Spelling.Candidate> c = Lexicon.spellings(query, f, 1);
-                if (!c.isEmpty()) nearOffline = Lexicon.dictionary(c.get(0).word, f, true, System.currentTimeMillis());
-            }
-            final Lookup near = nearOffline;
-            final Lookup r = res;
-            final Engine.Failure x = fail;
-            final boolean fixedWord = corrected;
-            runOnUiThread(() -> {
-                if (g != generation || isFinishing() || isDestroyed()) return;
-                busy.setVisibility(View.INVISIBLE);
-                if (instant != null) {
-                    // the dictionary answer is on screen: replaced only by a real translation of the same word
-                    if (r == null || echoes(r) || r.hasSuggestion() || fixedWord) return;
-                    // the backup service gives one word without meanings: the dictionary's answer is better
-                    if (service == Services.GOOGLE && Services.NAMES[Services.MYMEMORY].equals(r.service)) return;
-                    int y = scroll.getScrollY();
-                    showLookup(r, f == null, umlautFixed);
-                    scroll.post(() -> scroll.scrollTo(0, y));
-                    shownFor = Text.key(q);
-                    scheduleSave(r, now);
-                    store.fresh(query);
-                    return;
-                }
-                Lookup shownNow = r;
-                if (shownNow == null) shownNow = Lexicon.resolver().offline(prep, true, System.currentTimeMillis());
-                if (shownNow == null && near != null) {
-                    showLookup(near, f == null, true);
-                    shownFor = Text.key(q);
-                    return;
-                }
-                if (shownNow != null) {
-                    showLookup(shownNow, f == null && prep.number < 0, umlautFixed || (r != null && fixedWord));
-                    shownFor = Text.key(q);
-                    scheduleSave(shownNow, now);
-                } else {
-                    // no connection, or a network without working internet (a sign-in page, no answer)
-                    boolean offlineNow = (x != null && x.offline) || !online()
-                            || (x != null && x.unreachable && !validated());
-                    String hint = getString(offlineNow ? R.string.error_offline_hint : R.string.error_service_hint);
-                    // no offline translation on the phone yet: where to get it
-                    Set<Lang> have = OnDevice.known();
-                    if (have == null || !have.containsAll(java.util.Arrays.asList(OnDevice.MODELS)))
-                        hint += "\n\n" + getString(R.string.offline_tip);
-                    showMessage(getString(offlineNow ? R.string.error_offline : R.string.error_service), hint, true);
-                }
-            });
-        }, "lookup").start();
-    }
-
-    // ------------------------------------------------------------------ prefetching suggestions
-
-    /** Translations of the first suggestions, fetched while the user still types (tapping one is instant). */
-    private final java.util.Map<String, Lookup> prefetched = new java.util.LinkedHashMap<String, Lookup>(16, 0.75f, true) {
-        @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, Lookup> e) {
-            return size() > 40;
-        }
-    };
-    private final Set<String> prefetching = new java.util.HashSet<>();
-    private List<String> lastSuggestions = new java.util.ArrayList<>();
-    private final Runnable prefetchTask = this::prefetch;
-
-    private static String prefetchKey(String word, Lang forced) {
-        return Text.key(word) + "|" + (forced == null ? "auto" : forced.code);
-    }
-
-    private void prefetch() {
-        if (isFinishing() || lastSuggestions.isEmpty() || !online()) return;
-        final Lang f = forced;
-        final int service = store.service();
-        // Only the first suggestion, and only one the built-in dictionary does not answer already: the free
-        // service limits how often it may be asked, so nothing is fetched that is not likely to be needed.
-        for (String w : lastSuggestions.subList(0, 1)) {
-            final String key = prefetchKey(w, f);
-            if (prefetched.containsKey(key) || prefetching.contains(key) || history.find(w, f) != null
-                    || Lexicon.dictionary(w, f, false, 0) != null) continue;
-            final Lang source = f != null ? f : Lexicon.guessLatin(w);
-            if (source == null) continue;                     // language unknown: it would take three requests
-            prefetching.add(key);
-            Net.POOL.execute(() -> {
-                Lookup r = null;
-                try {
-                    r = engine.translate(w, source, service, System.currentTimeMillis());
-                } catch (Engine.Failure | RuntimeException ignored) {
-                    // the normal lookup tries again when the word is chosen
-                }
-                final Lookup res = r != null && !echoes(r) && !r.hasSuggestion() ? r : null;
-                handler.post(() -> {
-                    prefetching.remove(key);
-                    if (res != null) prefetched.put(key, res);
-                });
-            });
-        }
-    }
-
-    /** True when every result is just the typed text again (the service did not know the word). */
+    /** True when every result is just the typed text again (kept here for the bubble and the backfill). */
     static boolean echoes(Lookup l) {
-        for (Lookup.Result r : l.results) if (!Text.key(r.text).equals(Text.key(l.query))) return false;
-        return true;
-    }
-
-    /**
-     * The service left the word as it is in English or German (a typo it did not know: anzeihen → anzeihen),
-     * whatever it wrote in Persian letters (often only the same sounds: آنزیهن).
-     */
-    static boolean untranslated(Lookup l) {
-        for (Lookup.Result r : l.results)
-            if (r.lang != Lang.FA && Text.key(r.text).equals(Text.key(l.query))) return true;
-        return false;
-    }
-
-    /**
-     * The best correction of a typed word, or null: automatic, in English and German both (the service may take
-     * a German typo for English); a chosen language in that language only (an English word with a capital is
-     * taken for a name).
-     */
-    private static Spelling.Candidate likelyFix(String query, Lang f) {
-        if (f == null) return Lexicon.bestAny(query);
-        if (f == Lang.EN && Character.isUpperCase(query.charAt(0))) return null;
-        List<Spelling.Candidate> all = Lexicon.spellings(query, f, 1);
-        return all.isEmpty() ? null : all.get(0);
-    }
-
-    /** The word is saved to the history once the user has stopped typing (or copied it, pressed Enter…). */
-    private void scheduleSave(Lookup l, boolean now) {
-        handler.removeCallbacks(saveTask);
-        // A word that is probably misspelled ("Did you mean …") is not kept in the history.
-        pendingSave = l.hasSuggestion() ? null : l;
-        if (pendingSave == null) return;
-        if (now) saveNow();
-        else handler.postDelayed(saveTask, SAVE_DELAY);
-    }
-
-    private void saveNow() {
-        handler.removeCallbacks(saveTask);
-        Lookup l = pendingSave;
-        pendingSave = null;
-        if (l == null || !store.saveHistory()) return;
-        history.add(l.withTime(System.currentTimeMillis()));
-        WidgetProvider.updateAll(this);
+        return LookupFlow.echoes(l);
     }
 
     private void paste() {
@@ -977,7 +728,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             return;
         }
         setInput(t);
-        lookup(true);
+        flow.lookup(true);
         hideKeyboard();
     }
 
@@ -1124,10 +875,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         animatedKey = l.key();
     }
 
-    private static boolean r0IsOnDevice(Lookup l) {
-        return l != null && OnDevice.SERVICE.equals(l.service);
-    }
-
     private String animatedKey = "";
     /** The word whose translation was shown with "Show translation" (when the meaning comes first). */
     private String revealedWord = "";
@@ -1196,7 +943,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         voiceAlternatives = alt.size() > 1 ? alt : new java.util.ArrayList<>();
         setInput(alt.get(0));
-        lookup(true);
+        flow.lookup(true);
         hideKeyboard();
     }
 
@@ -1440,7 +1187,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             chip.setContentDescription(getString(R.string.suggestion_desc, a));
             chip.setOnClickListener(v -> {
                 setInput(a);
-                lookup(true);
+                flow.lookup(true);
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.rightMargin = ui.dp(8);
@@ -1576,7 +1323,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         row.setContentDescription(getString(R.string.did_you_mean_desc, suggestion));
         row.setOnClickListener(v -> {
             setInput(suggestion);
-            lookup(true);
+            flow.lookup(true);
             hideKeyboard();
         });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1597,7 +1344,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (examples) {
             LinearLayout b = ui.actionTile(Icons.Kind.EXAMPLES, getString(R.string.examples));
             b.setOnClickListener(Ui.once(v -> {
-                saveNow();
+                flow.saveNow();
                 sheets.showExamples(l);
             }));
             tiles.add(b);
@@ -1605,7 +1352,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (!verbs.isEmpty()) {
             LinearLayout b = ui.actionTile(Icons.Kind.TABLE, getString(R.string.conjugation));
             b.setOnClickListener(Ui.once(v -> {
-                saveNow();
+                flow.saveNow();
                 sheets.showConjugation(verbs, l.source);
             }));
             tiles.add(b);
@@ -1614,7 +1361,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             boolean english = families.containsKey(Lang.EN);
             LinearLayout b = ui.actionTile(Icons.Kind.FAMILY, getString(english ? R.string.phrasal_verbs : R.string.prefix_verbs));
             b.setOnClickListener(Ui.once(v -> {
-                saveNow();
+                flow.saveNow();
                 sheets.showFamilies(families, verbs, l.source, this::openWord);
             }));
             tiles.add(b);
@@ -1623,7 +1370,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (!lessons.isEmpty()) {
             LinearLayout b = ui.actionTile(Icons.Kind.BOOK, getString(R.string.grammar));
             b.setOnClickListener(Ui.once(v -> {
-                saveNow();
+                flow.saveNow();
                 showGrammar(l, lessons);
             }));
             tiles.add(b);
@@ -1683,7 +1430,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             updateChips();
         }
         setInput(word);
-        lookup(true);
+        flow.lookup(true);
         hideKeyboard();
     }
 
@@ -1723,7 +1470,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if ((typed.contains(" ") || typed.isEmpty()) && heard.isEmpty()) return null;
         // the search takes a moment on a slow phone: done in the background, the row appears when ready
         LinearLayout holder = column();
-        int gen = generation;
+        int gen = flow.generation();
         new Thread(() -> {
             List<String> words = new ArrayList<>();
             for (String a : heard) if (words.size() < 3) words.add(a);
@@ -1738,7 +1485,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 if (!dup && words.size() < max) words.add(c.word);
             }
             runOnUiThread(() -> {
-                if (gen != generation || isDestroyed() || words.isEmpty()) return;
+                if (gen != flow.generation() || isDestroyed() || words.isEmpty()) return;
                 holder.addView(spellingRow(words));
             });
         }, "spellings").start();
@@ -1763,7 +1510,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             c.setContentDescription(getString(R.string.suggestion_desc, w));
             c.setOnClickListener(v -> {
                 setInput(w);
-                lookup(true);
+                flow.lookup(true);
                 hideKeyboard();
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1806,8 +1553,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 : l.results.get(0).senses.get(0).pos.toLowerCase(Locale.ROOT);
         // an article and plural only for a noun (manchmal is no compound of "Mal": the dictionary says adverb)
         Nouns.Info noun = learning == Lang.DE && kind.startsWith("noun") ? germanNoun(word, true) : null;
-        // a picture only of a thing, an action or a quality: an adverb's photo is of its letters on a sign
-        boolean picturable = kind.startsWith("noun") || kind.startsWith("verb") || kind.startsWith("adj");
+        // a picture only of a thing, an action or a quality, and a drawing of an adverb (manchmal: boxes, some
+        // ticked); a pronoun's or a conjunction's photo is of its letters on a sign
+        boolean picturable = kind.startsWith("noun") || kind.startsWith("verb") || kind.startsWith("adj")
+                || kind.equals("adverb") || kind.endsWith(" adverb");
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -1933,6 +1682,17 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 said.append(". ").append(t.label).append(": ").append(m);
             }
         }
+        // a sentence with the word, from the app's own phrases, conversations and stories: shown while the
+        // card has no picture (see dailyExample)
+        LinearLayout example = new LinearLayout(this);
+        example.setOrientation(LinearLayout.VERTICAL);
+        example.setVisibility(View.GONE);
+        example.setBackground(ui.round((ui.accentSoft & 0x00FFFFFF) | 0xB3000000, 12));
+        example.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
+        LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        ep.topMargin = ui.dp(10);
+        ep.rightMargin = ui.dp(8);
+        text.addView(example, ep);
         card.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // who the picture is by, once there is one
@@ -1958,7 +1718,17 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         dailyScene = scene;
         dailyCredit = credit;
         dailyRoom = room;
+        dailyExampleBox = example;
+        dailyPictured = false;
+        dailyCardView = card;
+        dailySaid = said.toString();
         if (l != null && picturable && store.dailyPictures()) dailyPicture(l, word, day);
+        // its other forms count too (ging, gegangen; die Berge; goes, went)
+        List<String> forms = new ArrayList<>();
+        forms.add(word);
+        if (!plural.isEmpty() && !plural.equals(word)) forms.add(plural);
+        if (learning == Lang.EN && kind.startsWith("noun")) forms.add(WordOfDay.englishPlural(word));
+        dailyExample(forms, kind.startsWith("verb"), learning, level);
         return card;
     }
 
@@ -1982,6 +1752,20 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private DayPicture dailyScene;
     private TextView dailyCredit;
     private View dailyRoom;
+    /** The card's example box, whether its picture is shown (then the example is not), the card and what it reads aloud. */
+    private LinearLayout dailyExampleBox;
+    private boolean dailyPictured;
+    private View dailyCardView;
+    private String dailySaid = "";
+    /**
+     * The day's example: for which "lang|level|word" it was found (for the whole app run; null line: none
+     * fits), which is being looked for now, and the screen to show it on. Main thread only.
+     */
+    private static String dailyExampleFor = "", dailyExampleLoading = "", dailyExampleWanted = "";
+    private static java.lang.ref.WeakReference<MainActivity> dailyHostOfExample = new java.lang.ref.WeakReference<>(null);
+    private static Stories.Line dailyExampleLine;
+    /** The forms the example was looked for with (its word is shown in bold). Main thread only, as the two above. */
+    private static List<String> dailyExampleForms = new ArrayList<>();
 
     /**
      * The search for the day's picture, for the whole app run (a screen turned or opened again does not start
@@ -2069,9 +1853,96 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         });
     }
 
+    /**
+     * An example sentence for the day's word (or one of its {@code forms}, the word first), found in the app's
+     * own sentences (offline) in the background once per app run, and shown on the card unless it shows a
+     * picture.
+     */
+    private void dailyExample(List<String> forms, boolean verb, Lang learning, String level) {
+        String word = forms.get(0);
+        String key = learning.code + "|" + level + "|" + word;
+        dailyHostOfExample = new java.lang.ref.WeakReference<>(this);
+        dailyExampleWanted = key;
+        if (key.equals(dailyExampleFor)) {
+            showDailyExample(dailyExampleLine, dailyExampleForms, learning);
+            return;
+        }
+        // looked for already (the home page shown again, a turned screen): its answer comes to the card shown then
+        if (key.equals(dailyExampleLoading)) return;
+        dailyExampleLoading = key;
+        String cardKey = dailyKey;
+        Content.load(this, () -> {
+            Net.run(() -> {
+                List<List<Stories.Line>> sources = new ArrayList<>();
+                sources.add(Phrases.lines(Content.phrases(), learning));
+                sources.add(Dialogues.lines(Content.dialogues(), learning));
+                List<Stories.Story> stories = Content.stories(learning);
+                List<Stories.Story> upTo = Stories.upTo(stories, level);
+                List<Stories.Story> above = new ArrayList<>(stories);
+                above.removeAll(upTo);
+                sources.add(Stories.sentences(upTo, "C2", 0, 99));
+                sources.add(Stories.sentences(above, "C2", 0, 99));      // a harder story only when none is
+                List<String> all = new ArrayList<>(forms);
+                if (verb) all.addAll(WordOfDay.verbForms(Conjugation.of(learning, word)));
+                try {
+                    return new Object[]{WordOfDay.example(all, sources), all};
+                } catch (OutOfMemoryError | StackOverflowError e) {
+                    return null;                              // given up: looked for again next time
+                }
+            }, (r, err) -> {
+                if (key.equals(dailyExampleLoading)) dailyExampleLoading = "";
+                if (r == null) return;                        // the search failed: looked for again next time
+                // a search for another card (the level changed meanwhile): the one asked for last counts
+                if (!key.equals(dailyExampleWanted)) return;
+                dailyExampleFor = key;
+                dailyExampleLine = (Stories.Line) r[0];
+                @SuppressWarnings("unchecked") List<String> all = (List<String>) r[1];
+                dailyExampleForms = all;
+                // the screen shown now (this one, or the one it was turned into), if it still shows this word
+                MainActivity host = dailyHostOfExample.get();
+                if (host == null || host.isFinishing() || host.isDestroyed() || !cardKey.equals(host.dailyKey)) return;
+                host.showDailyExample(dailyExampleLine, all, learning);
+            });
+        });
+    }
+
+    /** The example on the card (the word in bold, its meaning below), unless there is none or a picture is shown. */
+    private void showDailyExample(Stories.Line e, List<String> forms, Lang learning) {
+        if (dailyExampleBox == null || e == null || dailyPictured) return;
+        dailyExampleBox.removeAllViews();
+        TextView s = ui.text(15, ui.text, Ui.REGULAR);
+        android.text.SpannableString t = new android.text.SpannableString(e.text);
+        int[] at = WordOfDay.place(e.text, forms);
+        if (at != null) t.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at[0], at[1], 0);
+        s.setText(t);
+        s.setTextLocale(learning == Lang.DE ? Locale.GERMAN : Locale.ENGLISH);
+        dailyExampleBox.addView(s);
+        Lang explain = store.explainLang();
+        String meaning = e.meaning(explain);
+        Lang shown = explain == Lang.FA || e.other.isEmpty() ? Lang.FA : learning == Lang.DE ? Lang.EN : Lang.DE;
+        if (meaning.isEmpty() && !e.other.isEmpty()) {             // no Persian: the third language's
+            meaning = e.other;
+            shown = learning == Lang.DE ? Lang.EN : Lang.DE;
+        }
+        if (!meaning.isEmpty()) {
+            TextView m = ui.text(13, ui.sub, Ui.REGULAR);
+            m.setText(meaning);
+            if (shown == Lang.FA) Ui.bidi(m);
+            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            mp.topMargin = ui.dp(2);
+            dailyExampleBox.addView(m, mp);
+        }
+        dailyExampleBox.setVisibility(View.VISIBLE);
+        if (dailyCardView != null) dailyCardView.setContentDescription(dailySaid + ". " + e.text + (meaning.isEmpty() ? "" : ". " + meaning));
+    }
+
     /** The picture on the card, the text kept to the card's start beside it, and who it is by. */
     private void showDailyPicture(android.graphics.Bitmap b, String source) {
         if (dailyScene == null || dailyCredit == null) return;
+        // a picture instead of the example: the card would be too tall with both
+        dailyPictured = true;
+        if (dailyExampleBox != null) dailyExampleBox.setVisibility(View.GONE);
+        if (dailyCardView != null) dailyCardView.setContentDescription(dailySaid);
         dailyScene.setPicture(b, Pictograms.SOURCE.equals(source));
         if (dailyRoom != null) {
             LinearLayout.LayoutParams rp = (LinearLayout.LayoutParams) dailyRoom.getLayoutParams();
@@ -2310,7 +2181,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             chip.setContentDescription(getString(R.string.word_part_desc, p.base, meaning));
             chip.setOnClickListener(v -> {
                 setInput(p.base);
-                lookup(true);
+                flow.lookup(true);
             });
             row.addView(chip);
         }
@@ -2378,24 +2249,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return box;
     }
 
-    /** For an English phrasal verb with listed meanings: the lookup with the first one chosen (network). */
-    private Lookup firstMeaning(Lookup res, int service) {
-        if (res == null || res.source != Lang.EN || !res.sense.isEmpty()) return res;
-        Phrasal ph = Lexicon.phrasal();
-        String m = ph == null ? null : ph.meaning(Text.clean(res.query).toLowerCase(Locale.ROOT));
-        List<Senses.Option> options = m == null ? java.util.Collections.emptyList() : Senses.of(res, m);
-        if (options.isEmpty() || !options.get(0).verb) return res;
-        Senses.Option o = options.get(0);
-        try {
-            Lookup t = engine.translate(Senses.query(o), Lang.EN, service, System.currentTimeMillis());
-            java.util.Map<Lang, String> by = new java.util.EnumMap<>(Lang.class);
-            for (Lookup.Result r : t.results) by.put(r.lang, r.text);
-            return Senses.choose(res, o, by, Senses.gloss(o));
-        } catch (Engine.Failure e) {
-            return res;
-        }
-    }
-
     /** A Persian (or English) chip is the chosen meaning when its word is the translation shown now. */
     private static boolean isChosen(Lookup l, Senses.Option o) {
         Lookup.Result r = l.result(o.lang);
@@ -2403,17 +2256,17 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     private void chooseSense(Lookup l, Senses.Option o, View chip) {
-        if (!online()) {
+        if (!flow.online()) {
             Toast.makeText(this, R.string.error_offline, Toast.LENGTH_SHORT).show();
             return;
         }
         Feel.tick(chip);
         busy.setVisibility(View.VISIBLE);
-        saveNow();              // the lookup itself first: saved later, it would take the chosen meaning's place
-        int gen = ++generation;
+        flow.saveNow();         // the lookup itself first: saved later, it would take the chosen meaning's place
+        int gen = flow.newGeneration();
         String q = Senses.query(o);
         Net.run(() -> engine.translate(q, o.lang, store.service(), System.currentTimeMillis()), (res, err) -> {
-            if (gen != generation || isDestroyed()) return;
+            if (gen != flow.generation() || isDestroyed()) return;
             busy.setVisibility(View.INVISIBLE);
             if (res == null) {
                 Toast.makeText(this, R.string.error_service, Toast.LENGTH_SHORT).show();
@@ -2469,7 +2322,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             p.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
             Ui.bidi(p);             // a Persian name with "see all": in the order of the Persian
             p.setOnClickListener(Ui.once(v -> {
-                saveNow();
+                flow.saveNow();
                 TopicSheet.show(this, ui, h.topic, h.word, lang, this::openWord);
             }));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -2498,7 +2351,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             final String said = noun != null ? spokenNoun(noun, r.text) : r.text;
             say.setOnClickListener(v -> {
                 speak(said, r.lang);
-                saveNow();
+                flow.saveNow();
             });
             head.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
         }
@@ -2576,7 +2429,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         if (retry) {
             TextView b = ui.pill(getString(R.string.retry), true);
-            b.setOnClickListener(v -> lookup(true));
+            b.setOnClickListener(v -> flow.lookup(true));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.topMargin = ui.dp(14);
             box.addView(b, lp);
@@ -2670,11 +2523,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         row.addView(s, lp);
         row.setOnClickListener(v -> {
             setInput(l.query);
-            lastQuery = Text.clean(l.query);
-            generation++;
-            showLookup(l, true, false);
-            shownFor = Text.key(l.query);
-            scheduleSave(l, true);
+            flow.showSaved(l);
             hideKeyboard();
         });
 
@@ -2887,40 +2736,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 .show();
     }
 
-    /**
-     * True when the phone has a network that may reach the internet. Requests are still tried on a network
-     * Android has not validated (its check can be blocked where the services answer, e.g. behind some VPNs);
-     * {@link #validated} only decides how a failure is explained.
-     */
-    private boolean online() {
-        return network() != NET_NONE;
-    }
-
-    /**
-     * True when Android found working internet on the network (not a hotel or train sign-in page, not a
-     * network without a way out). Unknown counts as validated: "no internet" is not claimed without reason.
-     */
-    private boolean validated() {
-        int n = network();
-        return n == NET_VALIDATED || n == NET_UNKNOWN;
-    }
-
-    private static final int NET_UNKNOWN = -1, NET_NONE = 0, NET_UNVALIDATED = 1, NET_VALIDATED = 2;
-
-    /** What the active network offers: none, internet not (yet) validated, validated internet, or unknown. */
-    private int network() {
-        try {
-            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
-            if (cm == null) return NET_UNKNOWN;
-            Network n = cm.getActiveNetwork();
-            NetworkCapabilities nc = n != null ? cm.getNetworkCapabilities(n) : null;
-            if (nc == null || !nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)) return NET_NONE;
-            return nc.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) ? NET_VALIDATED : NET_UNVALIDATED;
-        } catch (RuntimeException e) {
-            return NET_UNKNOWN;      // unknown: do not claim "no internet"
-        }
-    }
-
     // ------------------------------------------------------------------ widget pinning (also used by Settings)
 
     static boolean canPinWidget(Context c) {
@@ -2952,7 +2767,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         cm.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), text));
         // Android 13+ shows its own confirmation.
         if (Build.VERSION.SDK_INT < 33) Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show();
-        saveNow();
+        flow.saveNow();
     }
 
     static Locale locale(Lang l) {

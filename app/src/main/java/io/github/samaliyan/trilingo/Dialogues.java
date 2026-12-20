@@ -31,7 +31,7 @@ final class Dialogues {
     static final String A = "A", B = "B";
     static final List<String> LEVELS = Collections.unmodifiableList(Arrays.asList("A1", "A2", "B1"));
     /** Lines a conversation has: enough to be one, few enough to play in a few minutes. */
-    static final int MIN_TURNS = 8, MAX_TURNS = 14;
+    static final int MIN_TURNS = 8, MAX_TURNS = 24;
 
     /** One line of a conversation: who says it, in each language. */
     static final class Turn {
@@ -46,6 +46,11 @@ final class Dialogues {
 
         String in(Lang l) {
             return l == Lang.DE ? de : l == Lang.EN ? en : fa;
+        }
+
+        /** The line as a story sentence in {@code learning}: Persian and the third language as its meanings. */
+        Stories.Line asLine(Lang learning) {
+            return new Stories.Line(in(learning), fa, learning == Lang.DE ? en : de);
         }
     }
 
@@ -167,6 +172,13 @@ final class Dialogues {
         List<Dialogue> out = new ArrayList<>();
         if (situation == null || situation.isEmpty()) return out;
         for (Dialogue d : all) if (d.situation.equalsIgnoreCase(situation)) out.add(d);
+        return out;
+    }
+
+    /** Every line of {@code all} as a sentence in {@code learning}, for the word of the day's example. */
+    static List<Stories.Line> lines(List<Dialogue> all, Lang learning) {
+        List<Stories.Line> out = new ArrayList<>();
+        for (Dialogue d : all) for (Turn t : d.turns) out.add(t.asLine(learning));
         return out;
     }
 

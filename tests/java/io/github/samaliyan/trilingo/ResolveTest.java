@@ -757,7 +757,27 @@ public final class ResolveTest {
         eq("das Stift", m.senses.get(3).label, "das Stift named with its article");
         ok(m.family.contains("Bleistift") && !m.family.contains("Stiftskirche"), "the family of der Stift only: " + m.family);
         ok(!m.synonyms.contains("Stiftung"), "no synonyms of das Stift: " + m.synonyms);
-        eq(null, Meaning.nounGender("=== {{Wortart|Substantiv|Deutsch}}, {{m}}, {{n}} ===\n"), "der/das Liter: one word");
+        eq("mn", Meaning.nounGender("=== {{Wortart|Substantiv|Deutsch}}, {{m}}, {{n}} ===\n"), "der/das Liter: one word of two genders");
+        eq("mn", Meaning.nounGender("=== {{Wortart|Substantiv|Deutsch}}, {{nm}} ===\n"), "{{nm}}: der/das Virus");
+        eq("mf", Meaning.nounGender("=== {{Wortart|Substantiv|Deutsch}}, {{mf}} ===\n"), "{{mf}}");
+        eq("mn", Meaning.nounGender("=== {{Wortart|Substantiv|Deutsch}}, {{mn.}} ===\n"), "{{mn.}}");
+        eq("mfn", Meaning.nounGender("=== {{Wortart|Substantiv|Deutsch}}, {{m}}, {{f}}, {{n}} ===\n"), "der/die/das Joghurt");
+        eq(null, Meaning.nounGender("=== {{Wortart|Adjektiv|Deutsch}} ===\n"), "no noun");
+        eq("der/das", Meaning.article("mn"), "the articles of two genders");
+        // der/das Keks (a biscuit) and der Keks (slang: the head) are two words: the second is named with its article
+        String keks = "== Keks ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Substantiv|Deutsch}}, {{m}}, {{n}}, ''Gebäck'' ===\n"
+                + "{{Bedeutungen}}\n:[1] ein kleines Gebäck\n\n"
+                + "=== {{Wortart|Substantiv|Deutsch}}, {{m}}, ''Kopf'' ===\n{{Bedeutungen}}\n:[1] umgangssprachlich: Kopf\n";
+        m = Meaning.parseGerman(keks, "Keks");
+        eq(2, m.senses.size(), "Keks: both meanings");
+        eq("", m.senses.get(0).label, "the biscuit first, no label");
+        eq("der Keks", m.senses.get(1).label.replaceFirst(",.*", ""), "the head named der Keks");
+        // a word of two genders throughout (der/das Virus in every section) stays one word
+        String virus = "== Virus ({{Sprache|Deutsch}}) ==\n=== {{Wortart|Substantiv|Deutsch}}, {{nm}} ===\n"
+                + "{{Bedeutungen}}\n:[1] Krankheitserreger\n:[2] Computerprogramm\n";
+        m = Meaning.parseGerman(virus, "Virus");
+        eq(2, m.senses.size(), "Virus: two meanings");
+        eq("", m.senses.get(1).label, "Virus: no other word");
         Compounds.Split s = r.compounds.split("Marketingassistent", true);
         ok(s != null && s.parts.size() == 2 && s.parts.get(1).base.equals("Assistent"), "Assistent, not Assi + Stent");
     }

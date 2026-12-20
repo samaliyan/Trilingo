@@ -8,8 +8,10 @@ import android.os.Looper;
 import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import java.io.InputStream;
@@ -60,6 +62,15 @@ public final class SoundPairsActivity extends Activity {
     /** The two choice buttons of the question now (lit while said). */
     private final TextView[] choices = new TextView[2];
     private String savedGroup, savedRound;
+    /** A new read of the file, asked for by "Try again", has not answered yet (the list shows it is loading). */
+    private boolean retrying;
+    /**
+     * Counts the reads asked for by "Try again": only the answer to the last one is drawn. Defensive: a second
+     * retry cannot start while one runs, so the closed screen's check is the one that usually counts.
+     */
+    private int readGen;
+    /** The page of before a rotation (a group, a round), kept while the file could not be read; -1 none. */
+    private int savedMode = -1;
 
     // ------------------------------------------------------------------ the groups (read once per process)
 
@@ -165,6 +176,16 @@ public final class SoundPairsActivity extends Activity {
             mode = LIST;
             return;
         }
+        if (groupsHere.isEmpty()) {
+            // the file could not be read: the group stays kept, for a "Try again" that reads it
+            if (savedMode < 0) savedMode = mode;
+            mode = LIST;
+            return;
+        }
+        if (savedMode >= 0) {
+            mode = savedMode;
+            savedMode = -1;
+        }
         group = byId(savedGroup);
         savedGroup = null;
         if (group == null) {
@@ -197,7 +218,7 @@ public final class SoundPairsActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putString("lang", lang.code);
-        out.putInt("mode", mode);
+        out.putInt("mode", savedMode >= 0 ? savedMode : mode);      // a page kept while the file could not be read
         // read again before the groups are there: what was saved is kept as it was
         String g = group != null ? group.lang.code + "/" + group.id : savedGroup;
         out.putString("group", g);
@@ -309,6 +330,10 @@ public final class SoundPairsActivity extends Activity {
             t.setBackground(ui.ripple(on ? ui.round(ui.accent, 20) : ui.outline(ui.surface, ui.line, 20), 20));
             t.setOnClickListener(v -> {
                 lang = l;
+                // another language chosen: the page of before a rotation is no longer wanted
+                savedGroup = null;
+                savedRound = null;
+                savedMode = -1;
                 render();
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
@@ -316,32 +341,48 @@ public final class SoundPairsActivity extends Activity {
             chips.addView(t, lp);
         }
         c.addView(chips, Page.full(ui.dp(4), ui.dp(8)));
-        if (!canSpeak()) {
-            noVoice(c);
-            return;
-        }
-        TextView intro = ui.text(14, ui.sub, Ui.REGULAR);
-        intro.setText(R.string.sounds_intro);
-        intro.setLineSpacing(0, 1.2f);
-        c.addView(intro, Page.full(0, ui.dp(10)));
+        // the voice notice and a failed read are told apart: neither hides the other
+        boolean voice = canSpeak();
+        if (!voice) noVoice(c);
         List<SoundPairs.Group> list = SoundPairs.of(groupsHere, lang);
+        if (voice) {
+            TextView intro = ui.text(14, ui.sub, Ui.REGULAR);
+            intro.setText(R.string.sounds_intro);
+            intro.setLineSpacing(0, 1.2f);
+            c.addView(intro, Page.full(0, ui.dp(10)));
+        }
         if (list.isEmpty()) {
-            TextView none = ui.text(16, ui.text, Ui.MEDIUM);
             boolean failed = failed();
-            none.setText(failed ? R.string.sounds_read_failed : R.string.sounds_none);
+            // without a voice the list could not be used anyway: "none yet" adds nothing then, a failure does
+            if (!voice && !failed && !retrying) return;
+            TextView none = ui.text(16, ui.text, Ui.MEDIUM);
+            none.setText(retrying ? R.string.loading : failed ? R.string.sounds_read_failed : R.string.sounds_none);
             none.setLineSpacing(0, 1.2f);
-            c.addView(none, Page.full(ui.dp(24), 0));
-            if (failed) {
+            // TalkBack says "Loading…", and then the failure, as they come
+            none.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            // the voice notice already says "Loading…" while the voice has not answered: not twice
+            if (!(retrying && !voice && !voiceAnswered)) c.addView(none, Page.full(ui.dp(24), 0));
+            if (retrying) {
+                ProgressBar p = new ProgressBar(this);
+                p.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);   // the text says it
+                p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32));
+                lp.topMargin = ui.dp(12);
+                c.addView(p, lp);
+            }
+            if (failed || retrying) {
                 TextView retry = ui.pill(getString(R.string.sounds_try_again), true);
-                retry.setOnClickListener(Ui.once(v -> load(this, () -> {
-                    if (isFinishing() || isDestroyed()) return;
-                    groupsHere = groups();
-                    render();
-                })));
+                if (retrying) {
+                    retry.setEnabled(false);    // one read at a time: a second tap would only wait for the same
+                    retry.setAlpha(0.5f);
+                } else {
+                    retry.setOnClickListener(Ui.once(v -> retry()));
+                }
                 c.addView(retry, Page.full(ui.dp(12), 0));
             }
             return;
         }
+        if (!voice) return;
         SoundPairs.Stats stats = store.soundStats();
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -372,6 +413,21 @@ public final class SoundPairsActivity extends Activity {
             box.addView(row);
         }
         c.addView(box, Page.full());
+    }
+
+    /** Reads the file once more after a failed read; the list says "Loading…" until the answer is there. */
+    private void retry() {
+        if (retrying) return;
+        retrying = true;
+        int gen = ++readGen;
+        render();
+        load(this, () -> {
+            if (gen != readGen || isFinishing() || isDestroyed()) return;
+            retrying = false;
+            groupsHere = groups();
+            restore();              // the group open before a rotation, now that the file could be read
+            render();
+        });
     }
 
     /** No voice for the language (or the voice has not answered yet): the drill stays closed. */

@@ -18,8 +18,11 @@ import java.util.Set;
  * picture. Drawings by Sergio Palao for ARASAAC, Government of Aragón, licence CC BY-NC-SA.
  */
 final class Pictograms {
-    /** Kinds, as ARASAAC numbers them. */
-    static final int NOUN = 2, VERB = 3, ADJECTIVE = 4;
+    /**
+     * Kinds, as ARASAAC numbers them. It files adverbs (manchmal, immer, hier) with the adjectives as
+     * "descriptive" words: {@link #ADVERB} is the same kind, named for what is asked.
+     */
+    static final int NOUN = 2, VERB = 3, ADJECTIVE = 4, ADVERB = 4;
     static final String SOURCE = "ARASAAC";
 
     /** Topics a learner's word should not open with (a word like "take off" also has such drawings). */

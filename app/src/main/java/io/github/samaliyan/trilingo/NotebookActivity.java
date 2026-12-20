@@ -17,6 +17,7 @@ import android.widget.Toast;
 
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Saved words: folders, the words in them, review a folder, export for Anki. */
@@ -100,7 +101,12 @@ public final class NotebookActivity extends Activity {
             @Override public void onTextChanged(CharSequence a, int b, int c, int d) { }
             @Override public void afterTextChanged(android.text.Editable e) {
                 clear.setVisibility(e.length() == 0 ? View.GONE : View.VISIBLE);
-                render();
+                // a list of thousands is filtered and its rows rebuilt: once typing pauses, not on every key
+                // (an emptied field shows the whole list at once, worked out afresh: an import empties it after
+                // changing the folder and the words)
+                typing.removeCallbacks(searchRender);
+                if (e.length() == 0) render(false);
+                else typing.postDelayed(searchRender, SEARCH_DELAY_MS);
             }
         });
         search.setOnEditorActionListener((v, id, ev) -> {
@@ -175,6 +181,7 @@ public final class NotebookActivity extends Activity {
 
     @Override protected void onDestroy() {
         if (undoBar != null) undoBar.removeCallbacks(hideUndo);
+        typing.removeCallbacks(searchRender);
         importGen++;                                   // a read still running finds no screen to show
         if (importDialog != null) importDialog.dismiss();
         if (importSub != null) importSub.dismiss();
@@ -214,22 +221,63 @@ public final class NotebookActivity extends Activity {
         if (importUri != null && importDialog == null && !importReading) readImport();
     }
 
+    /** How long typing must pause before the list is searched again. */
+    private static final long SEARCH_DELAY_MS = 250;
+    private final android.os.Handler typing = new android.os.Handler(android.os.Looper.getMainLooper());
+    /** The list again for the search text, from what the last full render worked out. */
+    private final Runnable searchRender = () -> {
+        if (isFinishing() || isDestroyed()) return;
+        render(true);
+    };
+
+    // What the last full render worked out that a new search text does not change: the folder counts, the
+    // words of the folder (before the search) and the words' levels. Only a search reuses them; anything
+    // else (a word removed or moved, another folder, the sort, coming back to the screen) works them out again.
+    private java.util.Map<String, Integer> counts;
+    private int hardCount;
+    private List<Notebook.Card> folderWords;
+    private final java.util.Map<Notebook.Card, String> levels = new java.util.IdentityHashMap<>();
+
     private void render() {
+        render(false);
+    }
+
+    /** The word's level ({@link Lexicon#level}), looked up once per word between full renders. */
+    private String level(Notebook.Card w) {
+        if (levels.containsKey(w)) return levels.get(w);
+        String l = Lexicon.level(w.word, w.lang);
+        // none while the word lists still load: asked again next time; none once they are there: none
+        if (l != null || Lexicon.levels(w.lang) != null) levels.put(w, l);
+        return l;
+    }
+
+    /** @param searchOnly only the search text changed: the counts and the folder's words of the last render stay */
+    private void render(boolean searchOnly) {
+        typing.removeCallbacks(searchRender);         // this render reads the search text as it is now
         LinearLayout c = body;
         c.removeAllViews();
         if (folder != null && !folder.isEmpty() && !nb.folders().contains(folder)) folder = null;
+        if (!searchOnly || counts == null || folderWords == null) {
+            counts = nb.countsByFolder();
+            hardCount = nb.hardWords(folder).size();
+            if (hardCount == 0) hard = false;     // a folder without hard words: its words, not an empty list
+            folderWords = hard ? nb.hardWords(folder) : nb.saved(folder);
+            levels.clear();
+        }
+        int all = 0;
+        for (int n : counts.values()) all += n;
+        Integer none = counts.get("");
+        int noFolder = none == null ? 0 : none;
 
         // folders
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(this);
         row.setPadding(0, ui.dp(4), 0, ui.dp(8));
-        row.addView(chip(getString(R.string.all_words, nb.count(null)), folder == null, v -> select(null), null));
-        if (nb.count("") > 0 && !nb.folders().isEmpty())
-            row.addView(chip(getString(R.string.no_folder_n, nb.count("")), "".equals(folder), v -> select(""), null));
+        row.addView(chip(getString(R.string.all_words, all), folder == null, v -> select(null), null));
+        if (noFolder > 0 && !nb.folders().isEmpty())
+            row.addView(chip(getString(R.string.no_folder_n, noFolder), "".equals(folder), v -> select(""), null));
         // the hard words of the folder chosen: a filter on top of the folder, not a folder of its own
-        int hardCount = nb.hardWords(folder).size();
-        if (hardCount == 0) hard = false;     // a folder without hard words: its words, not an empty list
         if (hardCount > 0) {
             TextView h = chip(getString(R.string.hard_words_n, hardCount), hard, v -> {
                 hard = !hard;
@@ -237,7 +285,7 @@ public final class NotebookActivity extends Activity {
             }, null);
             row.addView(h, 1);
         }
-        for (String f : nb.folders()) row.addView(chip(f + "  " + nb.count(f), f.equals(folder), v -> select(f), v -> {
+        for (String f : nb.folders()) row.addView(chip(f + "  " + count(f), f.equals(folder), v -> select(f), v -> {
             folderMenu(f);
             return true;
         }));
@@ -247,7 +295,7 @@ public final class NotebookActivity extends Activity {
         hs.addView(row);
         c.addView(hs);
 
-        List<Notebook.Card> words = hard ? nb.hardWords(folder) : nb.saved(folder);
+        List<Notebook.Card> words = new ArrayList<>(folderWords);   // a copy: the sort below works in place
         String query = search.getText().toString();
         boolean searching = !Text.clean(query).isEmpty();
         if (searching && !words.isEmpty()) {
@@ -262,7 +310,7 @@ public final class NotebookActivity extends Activity {
             }
         }
         // the hard words stay hardest first: that is the point of the filter
-        if (!hard) Notebook.sort(words, store.notebookSort(), w -> Lexicon.level(w.word, w.lang));
+        if (!hard) Notebook.sort(words, store.notebookSort(), this::level);
         if (words.isEmpty()) {
             TextView t = ui.text(16, ui.text, Ui.MEDIUM);
             t.setText(R.string.saved_empty);
@@ -322,6 +370,12 @@ public final class NotebookActivity extends Activity {
     private static final int PAGE = 300;
     private int shown = PAGE;
 
+    /** The saved words of a folder, from the counts of the last full render ({@link Notebook#count}). */
+    private int count(String f) {
+        Integer n = counts.get(f);
+        return n == null ? 0 : n;
+    }
+
     private void select(String f) {
         folder = f;
         shown = PAGE;
@@ -357,7 +411,7 @@ public final class NotebookActivity extends Activity {
         Ui.bidi(word);
         top.addView(word, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView meta = ui.line(12, ui.sub, Ui.MEDIUM);
-        String level = Lexicon.level(w.word, w.lang);
+        String level = level(w);
         meta.setText(w.lang.label + (level == null ? "" : " · " + level) + (folder == null && !w.folder.isEmpty() ? " · " + w.folder : ""));
         top.addView(meta);
         if (Notebook.hard(w)) {

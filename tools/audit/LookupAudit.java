@@ -392,7 +392,7 @@ final class LookupAudit {
         }
     }
 
-    // ================================================================== one word, as MainActivity.lookup does it
+    // ================================================================== one word, as LookupFlow.lookup does it
 
     /** What happened for one word. */
     static final class Record {
@@ -457,7 +457,7 @@ final class LookupAudit {
         return r;
     }
 
-    /** The translation part: what MainActivity.lookup puts on screen (a fresh install: no history, no prefetch). */
+    /** The translation part: what LookupFlow.lookup puts on screen (a fresh install: no history, no prefetch). */
     Record translate(String line) {
         long t0 = System.currentTimeMillis();
         Record rec = parseLine(line);
@@ -540,7 +540,7 @@ final class LookupAudit {
                 List<Spelling.Candidate> c = spellings(query, f, 1);
                 if (!c.isEmpty()) near = Dict.choose(c.get(0).word, f, true, System.currentTimeMillis(), d.enDict, d.deDict, d.en, d.de);
             }
-            // the screen (runOnUiThread part of MainActivity.lookup)
+            // the screen (runOnUiThread part of LookupFlow.lookup)
             if (offline != null) {
                 boolean keep = r == null || echoes(r) || r.hasSuggestion() || corrected
                         || Services.NAMES[Services.MYMEMORY].equals(r.service);
@@ -829,7 +829,7 @@ final class LookupAudit {
     // ------------------------------------------------------------------ MainActivity's and Lexicon's helpers
     // (copied from the Android classes, which this pure-Java harness cannot compile)
 
-    /** MainActivity.firstMeaning: an English phrasal verb opens with its first listed meaning. */
+    /** LookupFlow.firstMeaning: an English phrasal verb opens with its first listed meaning. */
     private Lookup firstMeaning(Lookup res) {
         if (res == null || res.source != Lang.EN || !res.sense.isEmpty()) return res;
         String m = d.phrasal == null ? null : d.phrasal.meaning(Text.clean(res.query).toLowerCase(Locale.ROOT));

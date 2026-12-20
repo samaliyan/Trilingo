@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.85 — 2026-12-20
+
+More conversations, example sentences and a faster notebook.
+
+- **Many more conversations**: there are now 44 conversations instead of 12, and the old ones are longer. New ones cover the supermarket, bakery, café, bus, taxi, asking the way, hotel, hairdresser, clothes shop, the post office, the doctor and the dentist, an emergency call, a language course, the gym, neighbours, a birthday party, calling in sick, a colleague's call, a late train, a theft report at the police, the first day at nursery, a phone repair, a mobile contract, planning a holiday, a car accident and others. They come in A1, A2 and B1, with up to 21 lines each.
+- **Drawings for adverbs**: words such as "manchmal", "immer", "nie" and "heute" now get a drawing that shows what they mean (for "manchmal", a row of boxes with only some ticked), on the word-of-the-day card and on the meaning page. They never get a photo. A drawing is shown only when it agrees with the word's translations.
+- **An example sentence on the word-of-the-day card**: when the card has no picture, it shows a short sentence with the word in it, in bold, and the sentence's meaning below. The sentences come from the app's own phrases, conversations and stories, so this also works offline. Other forms of a verb are found too ("ging" and "gegangen" for "gehen").
+- **Nouns with two genders**: a German noun with two genders, such as der/das Virus or der/das Liter, is now read correctly from the dictionary page. When a word has another meaning with one gender only, such as der Keks for "head", that meaning is shown last, named with its article.
+- **Sound pairs**: when the sound pairs could not be read and you tap "Try again", the screen now shows that it is loading, and the button cannot be tapped twice. The error is now shown even when there is no voice for the language.
+- **Faster with many saved words**: with thousands of saved words, the notebook's search no longer rebuilds the whole list after every letter typed. The folder counts, the sorting by level, the review screen's counts, the reader and saving after each answer are all faster.
+
 ## 1.84 — 2026-12-20
 
 - **The speaker stays next to the word**: on the word-of-the-day card the speaker button now sits right after the word, with a picture or without one. It no longer jumps to the middle of the card when the picture comes in. A long word goes on to the next line, and the speaker stays beside it.
