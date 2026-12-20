@@ -28,8 +28,40 @@ public class SmallFixTest {
         checkFixes();
         pageCharset();
         unreadableAnswer();
+        smallWordsNoPicture();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
+    }
+
+    // ------------------------------------------------------------------ no picture for small words
+
+    static Lookup kindOf(String word, String pos, String en) {
+        java.util.List<Lookup.Result> rs = new java.util.ArrayList<>();
+        rs.add(new Lookup.Result(Lang.EN, en, java.util.Collections.singletonList(new Lookup.Sense(pos, java.util.Collections.singletonList(en)))));
+        return new Lookup(word, Lang.DE, rs, "test", 0);
+    }
+
+    static void smallWordsNoPicture() {
+        Meaning m = new Meaning(Lang.DE, "x");
+        ok(MeaningSource.unpicturable(m, kindOf("manchmal", "adverb", "sometimes")), "an adverb has no picture");
+        ok(MeaningSource.unpicturable(m, kindOf("obwohl", "conjunction", "although")), "a conjunction has no picture");
+        ok(MeaningSource.unpicturable(m, kindOf("unter", "preposition", "under")), "a preposition has no picture");
+        ok(!MeaningSource.unpicturable(m, kindOf("Hund", "noun", "dog")), "a noun may have one");
+        ok(!MeaningSource.unpicturable(m, kindOf("gehen", "verb", "go")), "a verb may have one");
+        ok(!MeaningSource.unpicturable(m, kindOf("müde", "adjective", "tired")), "an adjective may have one");
+        ok(MeaningSource.unpicturable(m, kindOf("wir", "personal pronoun", "we")), "a kind of several words: its last");
+        ok(MeaningSource.unpicturable(m, kindOf("manchmal", "Adverb", "sometimes")), "a kind in capitals (a service's)");
+        // schnell translated by a service as "quickly" (an adverb), also an adjective among the translations
+        java.util.List<Lookup.Result> rs = new java.util.ArrayList<>();
+        java.util.List<Lookup.Sense> ss = new java.util.ArrayList<>();
+        ss.add(new Lookup.Sense("adverb", java.util.Collections.singletonList("quickly")));
+        ss.add(new Lookup.Sense("adjective", java.util.Collections.singletonList("fast")));
+        rs.add(new Lookup.Result(Lang.EN, "quickly", ss));
+        ok(!MeaningSource.unpicturable(m, new Lookup("schnell", Lang.DE, rs, "test", 0)), "also an adjective: may have one");
+        // no kind from the lookup: the explanation's first kind decides
+        Meaning adv = new Meaning(Lang.DE, "manchmal");
+        adv.senses.add(new Meaning.Sense("Adverb", "nicht immer", ""));
+        ok(MeaningSource.unpicturable(adv, kindOf("manchmal", "", "sometimes")), "kind from the explanation");
     }
 
     // ------------------------------------------------------------------ Check a sentence

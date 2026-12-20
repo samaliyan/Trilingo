@@ -614,6 +614,19 @@ final class MeaningSource {
         }
         // a misspelt word shown with "Did you mean": the picture of the word meant (anzeihen → anziehen)
         l = spelled(l, r);
+        // a small word (manchmal, obwohl, unter, wir) has nothing to show: a photo found for it is of its
+        // letters (a shop sign saying "Sometimes"), so it gets none
+        if (!phrasalVerb(l) && !persianVerb(l) && unpicturable(m, l)) {
+            // a picture the dictionary page itself chose for the word stays (German Wiktionary draws where
+            // things are for unter, auf, neben); nothing is looked for
+            boolean own = !m.image.isEmpty() && (m.imageSource.isEmpty() || m.imageSource.equals("Wiktionary"));
+            if (!own) {
+                m.image = "";
+                m.imageCaption = "";
+                m.imageSource = "";
+            }
+            return;
+        }
         String de = germanWord(l);
         if (de != null && german != null) de = german.apply(de);
         boolean verb = isVerb(m, l) || (de != null && isGermanInfinitive(de)) || phrasalVerb(l);
@@ -759,6 +772,28 @@ final class MeaningSource {
                 return;
             }
         }
+    }
+
+    /** Word kinds that have no picture: what they mean is not a thing, an action or a quality. */
+    private static final java.util.Set<String> NO_PICTURE = new java.util.HashSet<>(java.util.Arrays.asList(
+            "adverb", "pronoun", "preposition", "conjunction", "determiner", "article", "particle", "interjection"));
+
+    /**
+     * True when the word's main kind is one of {@link #NO_PICTURE} (from the lookup, else the meaning's first),
+     * and it is not also an adjective.
+     */
+    static boolean unpicturable(Meaning m, Lookup l) {
+        String k = mainKind(l);
+        if (k.isEmpty() && !m.senses.isEmpty() && m.senses.get(0).pos != null) k = m.senses.get(0).pos.toLowerCase(Locale.ROOT);
+        // "personal pronoun", "interrogative adverb": the last word is the kind
+        String[] w = k.trim().toLowerCase(Locale.ROOT).split("\\s+");
+        if (!NO_PICTURE.contains(w[w.length - 1])) return false;
+        // a quality the service files under its adverb ("quickly" for schnell): an adjective among the
+        // translations or explanations keeps the picture search
+        for (Lookup.Result r : l.results)
+            for (Lookup.Sense s : r.senses) if (s.pos != null && s.pos.toLowerCase(Locale.ROOT).startsWith("adj")) return false;
+        for (Meaning.Sense s : m.senses) if ("Adjective".equals(s.pos)) return false;
+        return true;
     }
 
     private static boolean isNounLookup(Meaning m, Lookup l) {

@@ -5,7 +5,7 @@
 Word-of-the-day fixes.
 
 - **No article for words that are not nouns**: "manchmal" was shown as "das manchmal" with a made-up plural. Only nouns now get an article and a plural.
-- **No picture for small words**: an adverb such as "manchmal" got a photo of a shop sign with the word "Sometimes" on it. Now only nouns, verbs and adjectives get a picture.
+- **No picture for small words**: an adverb such as "manchmal" got a photo of a shop sign with the word "Sometimes" on it. Adverbs, pronouns, prepositions, conjunctions and other small words now get no picture, on the word-of-the-day card and on the meaning page. A drawing the German Wiktionary page itself has for a word (for "unter", "neben") is still shown, and phrasal verbs such as "hold on" keep their drawings.
 - **A long plural is no longer cut** with "…"; it goes on to the next line.
 - **The photo's edge no longer shows** in the middle of the card in the dark theme.
 
