@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.84 — 2026-12-20
+
+- **The speaker stays next to the word**: on the word-of-the-day card the speaker button now sits right after the word, with a picture or without one. It no longer jumps to the middle of the card when the picture comes in. A long word goes on to the next line, and the speaker stays beside it.
+
 ## 1.83 — 2026-12-20
 
 Word-of-the-day fixes.

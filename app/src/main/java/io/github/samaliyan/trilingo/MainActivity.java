@@ -1847,7 +1847,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         View room = new View(this);
         body.addView(room, new LinearLayout.LayoutParams(0, 1, 0));
 
-        LinearLayout wordRow = new LinearLayout(this);
+        WordRow wordRow = new WordRow(this);
         wordRow.setGravity(Gravity.CENTER_VERTICAL);
         CharSequence shownWord = noun != null ? withArticle(noun, word) : word;
         int len = word.length();
@@ -1860,8 +1860,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         big.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_FULL);
         big.setMaxLines(4);
         big.setEllipsize(android.text.TextUtils.TruncateAt.END);   // only at a very large text size
-        // the word takes the free width, the speaker always keeps its place after it
-        wordRow.addView(big, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        // the speaker right after the word, in the same place with a picture or without (see WordRow)
+        wordRow.addView(big, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         dailySpeaker = Speech.canSpeak(learning);
         if (dailySpeaker) {
             ImageButton say = ui.speakButton(noun != null ? spokenNoun(noun, word) : word, learning);
