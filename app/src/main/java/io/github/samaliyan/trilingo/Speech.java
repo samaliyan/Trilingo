@@ -57,7 +57,7 @@ final class Speech {
     static void whenReady(Context c, Runnable r) {
         init(c);
         if (ready || failed) r.run();
-        else waiting.add(r);
+        else if (!waiting.contains(r)) waiting.add(r);       // asked again (see recheck): told once
     }
 
     /** The engine has answered and has a voice for this language. */
@@ -70,29 +70,47 @@ final class Speech {
         waiting.remove(r);
     }
 
-    /** When the engine last failed to start; it is tried again on a later call after {@link #RETRY_MS}. */
+    /**
+     * When the engine last failed to start; it is tried again on a later call after
+     * {@link SpeechRetry#START_RETRY_MS}, or at once when the learner comes back to a screen ({@link #recheck}).
+     */
     private static long failedAt;
-    private static final long RETRY_MS = 30_000;
+    /** Counts the engine's starts: the answer (or time-out) of an engine dropped meanwhile is ignored. */
+    private static int starts;
 
     private static void init(Context c) {
+        init(c, false);
+    }
+
+    /** {@code userBack}: see {@link SpeechRetry#startAgain}. */
+    private static void init(Context c, boolean userBack) {
         if (tts != null) return;
         if (failed) {
             // a voice installed or an engine updated meanwhile: tried once more, not on every tap
-            if (android.os.SystemClock.elapsedRealtime() - failedAt < RETRY_MS) return;
+            if (!SpeechRetry.startAgain(failedAt, android.os.SystemClock.elapsedRealtime(), userBack)) return;
             failed = false;
             ready = false;
         }
+        final int mine = ++starts;
         try {
-            tts = new TextToSpeech(c.getApplicationContext(), status -> MAIN.post(() -> onInit(status)));
+            tts = new TextToSpeech(c.getApplicationContext(), status -> MAIN.post(() -> onInit(mine, status)));
         } catch (RuntimeException e) {
             tts = null;
             failed = true;
             failedAt = android.os.SystemClock.elapsedRealtime();
+            return;
         }
+        // an engine whose service never answers (its bind hangs) would keep every screen that waits for it on
+        // "Loading…": after a while it counts as failed, and is tried again later
+        MAIN.postDelayed(() -> {
+            if (mine == starts && tts != null && !ready && !failed) onInit(mine, TextToSpeech.ERROR);
+        }, SpeechRetry.START_TIMEOUT_MS);
     }
 
-    private static void onInit(int status) {
-        if (tts == null) return;
+    /** The engine of start {@code mine} answered (or timed out: ERROR). */
+    private static void onInit(int mine, int status) {
+        // an engine replaced or given up meanwhile: its late answer is not this engine's
+        if (tts == null || mine != starts || ready || failed) return;
         if (status != TextToSpeech.SUCCESS) {
             failed = true;
             failedAt = android.os.SystemClock.elapsedRealtime();
@@ -130,10 +148,19 @@ final class Speech {
 
     /**
      * Asks the engine again which languages it has (a voice may have been installed meanwhile, e.g. from
-     * "Install voice"). Does nothing before the engine has answered.
+     * "Install voice"), for a screen the learner came back to. An engine that failed to start (no engine, or
+     * one that never answered) is started again at once: the learner may have installed or updated it. Returns
+     * true when it is being started: its answer comes as for {@link #whenReady}, which the screen calls again.
+     * Does nothing while the engine is still starting.
      */
-    static void recheck() {
-        if (tts != null && ready) findVoices();
+    static boolean recheck(Context c) {
+        if (tts != null && ready) {
+            findVoices();
+            return false;
+        }
+        if (tts != null || !failed) return false;
+        init(c, true);
+        return tts != null && !ready;
     }
 
     /** False only once the engine has answered and has no voice for this language. */

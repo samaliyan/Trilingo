@@ -162,8 +162,17 @@ public final class WidgetProvider extends AppWidgetProvider {
      * there shows everything about it).
      */
     static PendingIntent quick(Context c, String word, int requestCode) {
+        return quick(c, word, requestCode, null);
+    }
+
+    /**
+     * As above; {@code address} (not null): an intent address of its own, so taps of different widgets never
+     * share one PendingIntent whatever their request codes (see {@link WidgetTaps#address}).
+     */
+    static PendingIntent quick(Context c, String word, int requestCode, String address) {
         Intent it = new Intent(c, BubbleActivity.class).putExtra(BubbleActivity.EXTRA_WORD, word)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (address != null) it.setData(android.net.Uri.parse(address));
         return PendingIntent.getActivity(c, 100 + requestCode, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
@@ -174,8 +183,14 @@ public final class WidgetProvider extends AppWidgetProvider {
 
     /** As above, the word looked up as {@code lang} (a saved word's language) when given. */
     static PendingIntent open(Context c, String text, Lang lang, int requestCode) {
+        return open(c, text, lang, requestCode, null);
+    }
+
+    /** As above, with an intent address of its own when {@code address} is not null (see {@link #quick}). */
+    static PendingIntent open(Context c, String text, Lang lang, int requestCode, String address) {
         Intent it = MainActivity.internal(c).setAction(MainActivity.ACTION_OPEN)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (address != null) it.setData(android.net.Uri.parse(address));
         if (text != null) it.putExtra(MainActivity.EXTRA_TEXT, text);
         if (text != null && lang != null) it.putExtra(MainActivity.EXTRA_LANG, lang.code);
         return PendingIntent.getActivity(c, requestCode, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);

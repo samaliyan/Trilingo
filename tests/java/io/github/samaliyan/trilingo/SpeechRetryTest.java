@@ -28,6 +28,7 @@ public class SpeechRetryTest {
         retryNeverCountsAsTold();
         earlyClock();
         micRefusedForGood();
+        startAgainRule();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -95,5 +96,17 @@ public class SpeechRetryTest {
         ok(before, "a real refusal is remembered");
         ok(PermissionAsk.blocked(before, false), "second refusal, Android will not ask again: the dialog");
         ok(PermissionAsk.remember(before, false), "stays remembered");
+    }
+
+    /**
+     * fix-r6: an engine that failed to start (or never answered: it then counts as failed after the time-out)
+     * is started again on a later call after 30 s, but at once when the learner comes back to a screen (from
+     * installing a voice), so that "no voice" does not stay after the voice was installed.
+     */
+    static void startAgainRule() {
+        ok(!SpeechRetry.startAgain(10_000, 10_000 + SpeechRetry.START_RETRY_MS - 1, false), "not on every tap");
+        ok(SpeechRetry.startAgain(10_000, 10_000 + SpeechRetry.START_RETRY_MS, false), "after the wait");
+        ok(SpeechRetry.startAgain(10_000, 10_001, true), "at once when the learner comes back");
+        ok(SpeechRetry.START_TIMEOUT_MS >= 15_000 && SpeechRetry.START_TIMEOUT_MS <= 30_000, "a start answers within 15-30 s (a slow phone is not given up)");
     }
 }

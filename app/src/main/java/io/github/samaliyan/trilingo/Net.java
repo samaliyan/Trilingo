@@ -52,6 +52,26 @@ final class Net {
         }
     }
 
+    /**
+     * Empties the HTTP disk cache, which holds the looked-up words' requests and answers: with "Clear
+     * history" no trace of past lookups stays on the phone. Off the screen thread; the cache is set up again.
+     */
+    static void clearCache() {
+        POOL.execute(() -> {
+            synchronized (Net.class) {
+                HttpResponseCache cache = HttpResponseCache.getInstalled();
+                if (cache == null) return;
+                try {
+                    cache.delete();                 // also uninstalls it
+                } catch (IOException ignored) {
+                    // nothing more to do: the files go when Android clears the cache folder
+                }
+                android.content.Context c = TrilingoApp.context();
+                if (c != null) init(c);
+            }
+        });
+    }
+
     interface Done<T> {
         void done(T result, Exception error);
     }

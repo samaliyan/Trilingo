@@ -22,6 +22,8 @@ public final class WordWidget extends AppWidgetProvider {
     static final String ACTION_GOOD = "io.github.samaliyan.trilingo.CARD_GOOD";
     static final String ACTION_NEXT = "io.github.samaliyan.trilingo.CARD_NEXT";
     private static final String PREFS = "word_card", K_KEY = "key", K_SHOWN = "shown";
+    /** The card a button was drawn for (see {@link WidgetTaps}). */
+    private static final String EXTRA_KEY = "io.github.samaliyan.trilingo.CARD_KEY";
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         // the saved words are read in the background first (no file read on the main thread)
@@ -49,6 +51,12 @@ public final class WordWidget extends AppWidgetProvider {
         if (m == null) return;
         SharedPreferences p = prefs(c);
         String key = p.getString(K_KEY + id, null);
+        // a tap on a card no longer on view (the second tap of a quick double tap on Got it, made before the
+        // widget was drawn anew): it must not answer, or turn over, the next card, not seen yet
+        if (!WidgetTaps.forCardOnView(it.getStringExtra(EXTRA_KEY), key, it.hasExtra(EXTRA_KEY))) {
+            update(c, m, id, false);
+            return;
+        }
         if (ACTION_SHOW.equals(a)) {
             p.edit().putBoolean(K_SHOWN + id, true).apply();
             update(c, m, id, false);
@@ -108,7 +116,7 @@ public final class WordWidget extends AppWidgetProvider {
             v.setTextViewText(R.id.card_word, c.getString(R.string.widget_card_open));
             v.setTextViewText(R.id.card_back, c.getString(R.string.widget_card_empty));
             v.setViewVisibility(R.id.card_back, View.VISIBLE);
-            v.setOnClickPendingIntent(R.id.card_word, WidgetProvider.open(c, null, 200 + id));
+            v.setOnClickPendingIntent(R.id.card_word, WidgetProvider.open(c, null, null, 200, WidgetTaps.address(id, "open", null)));
             buttons(v, false, false, false);
             colors(c, v);
             return v;
@@ -121,11 +129,14 @@ public final class WordWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.card_back, shown ? card.back : "");
         v.setViewVisibility(R.id.card_back, View.VISIBLE);
         v.setContentDescription(R.id.card_word, card.word + ", " + card.lang.label);
+        // (each widget's own address: request codes alone made two widgets share one and show each other's word)
         v.setOnClickPendingIntent(R.id.card_word, new Store(c).widgetOpens() == Store.WIDGET_APP
-                ? WidgetProvider.open(c, card.word, card.lang, 300 + id) : WidgetProvider.quick(c, card.word, 300 + id));
-        v.setOnClickPendingIntent(R.id.card_show, action(c, ACTION_SHOW, id));
-        v.setOnClickPendingIntent(R.id.card_again, action(c, ACTION_AGAIN, id));
-        v.setOnClickPendingIntent(R.id.card_good, action(c, pick.mode == WordCards.DUE ? ACTION_GOOD : ACTION_NEXT, id));
+                ? WidgetProvider.open(c, card.word, card.lang, 300, WidgetTaps.address(id, "word", null))
+                : WidgetProvider.quick(c, card.word, 300, WidgetTaps.address(id, "quick", null)));
+        String key = card.key();
+        v.setOnClickPendingIntent(R.id.card_show, action(c, ACTION_SHOW, id, key));
+        v.setOnClickPendingIntent(R.id.card_again, action(c, ACTION_AGAIN, id, key));
+        v.setOnClickPendingIntent(R.id.card_good, action(c, pick.mode == WordCards.DUE ? ACTION_GOOD : ACTION_NEXT, id, key));
         v.setTextViewText(R.id.card_good, c.getString(pick.mode == WordCards.DUE ? R.string.widget_card_good : R.string.widget_card_next));
         buttons(v, !shown, shown && pick.mode == WordCards.DUE, shown);
         colors(c, v);
@@ -139,8 +150,13 @@ public final class WordWidget extends AppWidgetProvider {
         v.setViewVisibility(R.id.card_good, good ? View.VISIBLE : View.GONE);
     }
 
-    private static PendingIntent action(Context c, String action, int id) {
-        Intent it = new Intent(c, WordCardReceiver.class).setAction(action).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+    /**
+     * A button of the card {@code key}. Its address names the card too: with one address for every card, the
+     * next card's key would overwrite the one in a tap still on its way (FLAG_UPDATE_CURRENT).
+     */
+    private static PendingIntent action(Context c, String action, int id, String key) {
+        Intent it = new Intent(c, WordCardReceiver.class).setAction(action).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+                .putExtra(EXTRA_KEY, key).setData(android.net.Uri.parse(WidgetTaps.address(id, action, key)));
         int code = id * 8 + (ACTION_SHOW.equals(action) ? 1 : ACTION_AGAIN.equals(action) ? 2 : ACTION_GOOD.equals(action) ? 3 : 4);
         return PendingIntent.getBroadcast(c, code, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }

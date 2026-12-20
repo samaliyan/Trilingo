@@ -18,6 +18,8 @@ import android.widget.TextView;
  * suggested corrections (tap to apply) and the grammar lesson that explains the rule. Uses LanguageTool.
  */
 public final class CheckActivity extends Activity {
+    /** The language to check in (a Lang code), e.g. the grammar tab's; else the language being learned. */
+    static final String EXTRA_LANG = "lang";
     private Ui ui;
     private Page page;
     private EditText text;
@@ -34,6 +36,8 @@ public final class CheckActivity extends Activity {
         ui = Ui.of(this);
         ui.applyWindow(this);
         lang = new Store(this).learning();       // starts on the language being learned (the chips change it)
+        Lang asked = Lang.of(getIntent().getStringExtra(EXTRA_LANG));
+        if (asked != null) lang = asked;
         if (saved != null && Lang.of(saved.getString("lang")) != null) lang = Lang.of(saved.getString("lang"));
         page = new Page(this, ui, getString(R.string.check_sentence));
         LinearLayout c = page.content;
@@ -44,7 +48,7 @@ public final class CheckActivity extends Activity {
             TextView t = ui.text(14, ui.text, Ui.MEDIUM);
             t.setText(l.label);
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(ui.dp(40));
+            t.setMinHeight(ui.dp(48));
             t.setClickable(true);
             t.setFocusable(true);
             t.setOnClickListener(v -> {
@@ -117,6 +121,15 @@ public final class CheckActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putString("lang", lang.code);
+        // the sentence checked (or being checked): after a rotation its check is run again, so the results (or
+        // the check under way) are not lost; the text itself the EditText keeps
+        if (checked != null) out.putString("checked", checked);
+    }
+
+    @Override protected void onRestoreInstanceState(Bundle saved) {
+        super.onRestoreInstanceState(saved);              // puts the text back (its change clears the old results)
+        String was = saved.getString("checked");
+        if (was != null && was.equals(text.getText().toString().trim())) check();
     }
 
     private void chips() {
@@ -143,7 +156,7 @@ public final class CheckActivity extends Activity {
         results.addView(p, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
         android.content.Context app = getApplicationContext();
         Net.run(() -> SentenceCheck.run(app, s, l), (checked, err) -> {
-            if (gen != generation || isDestroyed()) return;
+            if (gen != generation || isFinishing() || isDestroyed()) return;
             results.removeAllViews();
             if (checked == null) {
                 SentenceCheck.note(this, ui, results, getString(R.string.sentence_check_failed), ui.danger);

@@ -66,6 +66,10 @@ public final class ReaderActivity extends Activity {
     /** The dictionary is loaded (languages can be told); a file picked before that waits in {@link #pendingPick}. */
     private boolean ready;
     private Uri pendingPick;
+    /** The page is being read aloud (its Listen button is then a Stop button); a newer reading has a new number. */
+    private boolean listening;
+    private int listenRun;
+    private LinearLayout listenPill;
 
     private static Library shared;
 
@@ -120,8 +124,14 @@ public final class ReaderActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
+        // a page, file or PDF being fetched: Back cancels it and shows the list, the Reader stays open
+        if (item == null && page.content.findViewWithTag("busy") != null) {
+            home();
+            return;
+        }
         if (item != null) {
             keepPlace();
+            Speech.stop();                            // the page read aloud stops with it
             item = null;
             home();
             return;
@@ -191,17 +201,30 @@ public final class ReaderActivity extends Activity {
         b.addView(s, Page.full(ui.dp(4), 0));
         b.setOnClickListener(Ui.once(v -> open(i, i.page)));
         b.setOnLongClickListener(v -> {
-            new AlertDialog.Builder(this, ui.dialogTheme())
-                    .setMessage(getString(R.string.reader_delete, i.title))
-                    .setPositiveButton(R.string.remove, (d, w) -> {
-                        lib.remove(i);
-                        home();
-                    })
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show();
+            askRemove(i);
             return true;
         });
-        return b;
+        // removing a text was only a long press, which nobody finds: a visible ✕ beside it too
+        LinearLayout r = new LinearLayout(this);
+        r.setGravity(Gravity.CENTER_VERTICAL);
+        r.addView(b, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        android.widget.ImageButton x = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.reader_remove_desc, i.title));
+        x.setOnClickListener(v -> askRemove(i));
+        LinearLayout.LayoutParams xp = new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48));
+        xp.leftMargin = ui.dp(4);
+        r.addView(x, xp);
+        return r;
+    }
+
+    private void askRemove(Library.Item i) {
+        new AlertDialog.Builder(this, ui.dialogTheme())
+                .setMessage(getString(R.string.reader_delete, i.title))
+                .setPositiveButton(R.string.remove, (d, w) -> {
+                    lib.remove(i);
+                    home();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
     }
 
     private static String host(String source) {
@@ -281,7 +304,8 @@ public final class ReaderActivity extends Activity {
 
     /** Shared from another app: a link is fetched, text is read as it is. */
     private void shared(Intent in) {
-        String t = in.getStringExtra(Intent.EXTRA_TEXT);
+        CharSequence shared = in.getCharSequenceExtra(Intent.EXTRA_TEXT);    // styled text from some apps
+        String t = shared == null ? null : shared.toString();
         String subject = in.getStringExtra(Intent.EXTRA_SUBJECT);
         if (t == null || t.trim().isEmpty()) {
             home();
@@ -716,8 +740,9 @@ public final class ReaderActivity extends Activity {
         LinearLayout.LayoutParams lp = Page.full(ui.dp(10), 0);
         b.addView(legend, lp);
         // the whole page read aloud
-        LinearLayout listen = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.listen));
-        listen.setOnClickListener(v -> Speech.speak(this, pages.get(at), item.lang));
+        LinearLayout listen = ui.actionPill(listening ? Icons.Kind.PAUSE : Icons.Kind.SPEAK, getString(listening ? R.string.stop : R.string.listen));
+        listenPill = listen;
+        listen.setOnClickListener(v -> listen());
         if (Speech.canSpeak(item.lang)) {
             LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             sp.leftMargin = ui.dp(4);
@@ -725,6 +750,41 @@ public final class ReaderActivity extends Activity {
             legend.addView(listen, sp);
         }
         return b;
+    }
+
+    /**
+     * Reads the page aloud, or stops it when it is being read. The page goes in pieces: the engine takes
+     * about 4000 characters at a time and a longer page was cut off.
+     */
+    private void listen() {
+        if (listening) {
+            Speech.stop();                            // onDone below turns the button back
+            return;
+        }
+        if (item == null || pages.isEmpty()) return;
+        final int run = ++listenRun;
+        listening = true;
+        setListen();
+        Speech.speakAll(this, Reading.speechChunks(pages.get(at), 1500), item.lang, 1f, new Speech.Progress() {
+            @Override public void onLine(int index) {
+            }
+
+            @Override public void onDone(boolean finished) {
+                if (run != listenRun) return;
+                listening = false;
+                if (!isFinishing() && !isDestroyed()) setListen();
+            }
+        });
+    }
+
+    /** The Listen button shows Stop while the page is read. */
+    private void setListen() {
+        LinearLayout b = listenPill;
+        if (b == null || b.getChildCount() < 2) return;
+        ((android.widget.ImageView) b.getChildAt(0)).setImageDrawable(Icons.of(listening ? Icons.Kind.PAUSE : Icons.Kind.SPEAK, ui.accent));
+        String label = getString(listening ? R.string.stop : R.string.listen);
+        ((TextView) b.getChildAt(1)).setText(label);
+        b.setContentDescription(label);
     }
 
     private void addBar(LinearLayout bar, int n, int of, int color) {

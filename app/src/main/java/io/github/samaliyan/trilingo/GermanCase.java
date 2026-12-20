@@ -86,11 +86,13 @@ final class GermanCase {
         else if (!einWord(low, n)) return null;
         int j = i + 1;
         while (j < cl.size() && j <= i + 2 && cl.get(j).text.equals(cl.get(j).low)) {
-            if (!adjective(cl.get(j).low)) return null;
+            if (!adjective(cl.get(j))) return null;
             j++;
         }
         if (j >= cl.size()) return null;
         LearnerCheck.Tok noun = cl.get(j);
+        // a number between (bei dem 33 Fragen gestellt werden: a relative pronoun; die 200 Euro): no phrase
+        for (int k = i + 1; k <= j; k++) if (cl.get(k).afterNumber) return null;
         Nouns.Info info = w.noun(noun.text);
         if (info == null || info.pluralOnly || info.genders.size() != 1) return null;
         boolean singular = noun.text.equals(info.noun), plural = info.plurals.contains(noun.text);
@@ -100,7 +102,8 @@ final class GermanCase {
         // but the nominative), not the plural, which no "dem" or "einem" stands before
         if (!singular && g == 0 && (low.equals("dem") || low.equals("des") || n.ending.equals("em") || n.ending.equals("es"))) return null;
         // der Schlüssel / die Schlüssel: the same word; the article tells (die with a masculine noun: plural)
-        if (singular && plural) plural = g != 1 && (low.equals("die") || n.ending.equals("e") && !n.definite);
+        boolean same = singular && plural;
+        if (same) plural = g != 1 && (low.equals("die") || n.ending.equals("e") && !n.definite);
         n.weak = weakForm(info);
         n.base = info.noun;
         // der Studenten, unserer Kunden: the genitive plural (Die Zahl der Studenten) or a relative pronoun before a
@@ -117,6 +120,10 @@ final class GermanCase {
             plural = low.equals("die") || !n.definite && n.ending.equals("e");
             n.either = !plural && (low.equals("den") || !n.definite && n.ending.equals("en"));
         }
+        // den Namen, meinen Wagen: a masculine noun whose plural is spelled the same is after den an accusative
+        // singular or a dative plural (mit den Namen), both right
+        if (same && g == 0 && !plural && noun.text.endsWith("n") && (low.equals("den") || !n.definite && n.ending.equals("en")))
+            n.either = true;
         n.gender = plural ? 3 : g;
         if (n.gender < 0) return null;
         n.noun = j;
@@ -177,8 +184,18 @@ final class GermanCase {
         return false;
     }
 
-    private static boolean adjective(String low) {
-        return low.length() > 3 && low.matches(".*(e|en|em|er|es)") && !low.matches("sehr|viele|wenige|alle|beide|einige|andere");
+    /**
+     * A word that may be an adjective between an article and its noun: not another article or possessive (ihr
+     * einen Apfel, der eine Rolle spielt, ihr euer Leben), not one of the words that only look like one (ein
+     * bisschen, die beiden, der immer …, ihr gegenüber).
+     */
+    private static boolean adjective(LearnerCheck.Tok t) {
+        String low = t.low;
+        if (low.length() <= 3 || !low.matches(".*(e|en|em|er|es)")) return false;
+        if (low.matches("sehr|viele|wenige|alle|beide|einige|andere|beiden|bisschen|immer|wieder|gegenüber|aber|oder"
+                + "|einer|eines|keiner|jeder|jedes|jedem|jeden|jener|dieser|dieses|diesem|diesen|selber|manche|manchen"
+                + "|lauter|weder|über|unter|hinter|außer|sondern|später|früher")) return false;
+        return !LearnerCheck.articleWord(low);
     }
 
     /** The article for a gender and case, of the same kind as written (ein → einen, der → den, mein → meinem). */
@@ -268,6 +285,8 @@ final class GermanCase {
         List<Exercises.Issue> out = new ArrayList<>();
         // the verbs of the clause (finite, infinitive or participle)
         List<String> verbs = new ArrayList<>();
+        // the verbs after zu (Darauf war ein Fleck zu sehen): their object is no object of the helping verb
+        List<String> afterZu = new ArrayList<>();
         int finite = -1;
         String finiteLemma = null;
         for (int i = 0; i < cl.size(); i++) {
@@ -278,6 +297,7 @@ final class GermanCase {
             if (l == null && t.low.equals("danke") && i > 0 && cl.get(i - 1).low.equals("ich")) l = "danken";
             if (l == null) continue;
             verbs.add(l);
+            if (i > 0 && cl.get(i - 1).low.equals("zu")) afterZu.add(l);
             if (finite < 0 && LearnerCheck.anyFinite(t.low, l)) {
                 finite = i;
                 finiteLemma = t.low.startsWith("möcht") ? "möchten" : l;
@@ -307,6 +327,11 @@ final class GermanCase {
             if (c < 0) continue;
             Np n = np(cl, i + 1, w);
             if (n == null) continue;
+            // um ein Uhr: the time of day, not die Uhr (the clock)
+            if (p.equals("um") && cl.get(n.noun).text.equals("Uhr") && cl.get(n.art).low.equals("ein")) {
+                mark(done, n);
+                continue;
+            }
             String fix = fixed(s, cl, n, c);
             mark(done, n);
             if (fix == null) continue;
@@ -325,8 +350,13 @@ final class GermanCase {
         if (finite >= 0 && finiteLemma != null) {
             int at = finite + 1;
             // the subject after the verb (Heute sehe ich …): what follows it is an object
-            boolean subjectAfter = at < cl.size() && LearnerCheck.persons(cl.get(at), false) != 0;
+            // ihr only when the verb agrees with it: in "Ich gebe ihr die Adresse" ihr is the dative, no subject
+            boolean subjectAfter = at < cl.size() && LearnerCheck.persons(cl.get(at), false) != 0
+                    && (!cl.get(at).low.equals("ihr") || LearnerCheck.isFinite(cl.get(finite).low, finiteLemma, 1 << 4));
             if (subjectAfter) at++;
+            // a dative pronoun first (Er gibt ihr einen Apfel, Ich zeige dir das Foto): the phrase after it is the thing
+            boolean dativeGiven = at < cl.size() && cl.get(at).low.matches("mir|dir|ihm|ihr|uns|euch|ihnen");
+            if (dativeGiven) at++;
             if (at < cl.size() && cl.get(at).low.matches("heute|morgen|gestern|jetzt|gern|gerne|oft|immer|auch|nur|schon|bald")) at++;
             Np first = at < cl.size() && !done[at] ? np(cl, at, w) : null;
             // no subject found before the verb: the noun after it is the subject itself (Was macht der Vater?
@@ -334,7 +364,7 @@ final class GermanCase {
             if (first != null && !subjectAfter && !subjectBefore(cl, finite, w, first)) first = null;
             String v = finiteLemma;
             // a helping verb: the other verb decides (habe … geholfen: helfen)
-            if (HELPERS.contains(v)) for (String o : verbs) if (!HELPERS.contains(o)) v = o;
+            if (HELPERS.contains(v)) for (String o : verbs) if (!HELPERS.contains(o) && !afterZu.contains(o)) v = o;
             boolean bare = false;
             if (first != null && first.genitive && first.noun + 1 < cl.size()
                     && Character.isUpperCase(cl.get(first.noun + 1).text.charAt(0))) {
@@ -351,9 +381,13 @@ final class GermanCase {
                 Np second = np(cl, first.noun + 1, w);
                 // die Bücher der Studenten: a genitive after the object, not a second object
                 if (second != null && second.genitive) second = null;
+                // das Buch der Frau, den Brief seinem Vater, eine Kopie der ersten Seite, das Ende der Geschichte: a
+                // dative or a genitive second, so the first is the thing (accusative), as it is
+                if (second != null && caseOf(second, cl.get(second.art).low) != NOM && caseOf(second, cl.get(second.art).low) != ACC)
+                    second = null;
                 int c = -1;
                 String rule = null;
-                if (TWO_OBJECTS.contains(v) && (second != null || bare)) {
+                if (TWO_OBJECTS.contains(v) && (second != null || bare) && !dativeGiven) {
                     c = DAT;
                     rule = "CASE_TWO_OBJECTS";
                 } else if (DAT_VERBS.contains(v)) {
@@ -400,6 +434,10 @@ final class GermanCase {
                 continue;
             }
             if (n == null || n.noun == n.art + 1 && (n.weak == null || n.gender != 0)) continue;
+            // der, die, das written small at the start of a clause after a comma: a relative pronoun, and what
+            // follows a phrase of its own without an article (die Frau, die schöne Bilder malt)
+            LearnerCheck.Tok a0 = cl.get(n.art);
+            if (n.art == 0 && a0.clauseStart && a0.text.equals(a0.low) && a0.low.matches("der|die|das")) continue;
             int c = caseOf(n, cl.get(n.art).low);
             if (c < 0) continue;
             mark(done, n);

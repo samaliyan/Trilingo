@@ -73,7 +73,8 @@ final class Compounds {
         // a typo of a known word that only looks like a compound (bestalen: best + Alen, meant bestellen)
         if (best != null && !isKnownWhole(low) && weak(best) && !inflected(low) && typo(low) != null) return null;
         boolean corrected = false;
-        if (best == null && !isKnownWhole(low)) {
+        // a typo is only looked for in a word of normal length: its checks grow with the cube of the length
+        if (best == null && low.length() <= Words.MAX_TYPO_LEN && !isKnownWhole(low)) {
             best = fuzzy(low);
             corrected = best != null;
         }
@@ -246,6 +247,7 @@ final class Compounds {
 
     /** One typing mistake in one part: the other part known exactly, the misspelled one one letter away. */
     private List<Part> fuzzy(String low) {
+        if (low.length() > Words.MAX_TYPO_LEN) return null;
         // one typo in a whole known word (Schmeterling → Schmetterling) is a spelling mistake, not a compound
         if (de.closest(low) != null) return null;
         // ae/oe/ue typed for ä/ö/ü (Duesseldorf, not Dussel + Dorf): left to the umlaut fix

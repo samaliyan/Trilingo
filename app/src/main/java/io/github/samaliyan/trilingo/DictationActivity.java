@@ -59,6 +59,16 @@ public final class DictationActivity extends Activity {
     }
 
     private final List<Item> items = new ArrayList<>();
+    /** What was typed for each item, and whether it was checked: kept so a screen made anew shows them again. */
+    private String[] typed = new String[0];
+    private boolean[] done = new boolean[0];
+    /**
+     * The word lists have been read (also when some could not be): {@link Lexicon#grammar()} stays null when the
+     * loading failed before it, and the page must not wait for it forever.
+     */
+    private boolean lexiconLoaded;
+    /** The round of before the screen was made anew (dark mode, process death); null: none. */
+    private Bundle savedRound;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -68,6 +78,11 @@ public final class DictationActivity extends Activity {
         // opened anew, the language being learned; the language chosen here is kept while the screen is open
         lang = saved == null ? store.learning() : store.dictationLang();
         if (saved == null) store.setDictationLang(lang);
+        if (saved != null && saved.getStringArray("texts") != null) {
+            savedRound = saved;
+            String src = saved.getString("source");
+            for (String k : SOURCES) if (k.equals(src)) source = k;
+        }
         page = new Page(this, ui, getString(R.string.listen_write));
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
@@ -75,7 +90,9 @@ public final class DictationActivity extends Activity {
         // the app-wide voice; once it has answered, the page shows the questions or "Install voice"
         Speech.whenReady(this, voiceReady);
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) next();
+            if (isFinishing() || isDestroyed()) return;
+            lexiconLoaded = true;
+            if (!restore()) next();
         }));
     }
 
@@ -83,8 +100,54 @@ public final class DictationActivity extends Activity {
     private final Runnable voiceReady = () -> {
         if (isDestroyed()) return;
         voiceAnswered = true;
-        if (Lexicon.grammar() != null) render();
+        if (lexiconLoaded) render();
     };
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (!lexiconLoaded) {
+            // made anew again before the lists were read: the round of before is kept as it was
+            if (savedRound != null) out.putAll(savedRound);
+            return;
+        }
+        String[] texts = new String[items.size()], meanings = new String[items.size()];
+        for (int i = 0; i < items.size(); i++) {
+            texts[i] = items.get(i).text;
+            meanings[i] = items.get(i).meaning == null ? "" : items.get(i).meaning;
+        }
+        out.putString("source", source);
+        out.putStringArray("texts", texts);
+        out.putStringArray("meanings", meanings);
+        out.putStringArray("typed", typed);
+        out.putBooleanArray("done", done);
+    }
+
+    /**
+     * The round of before the screen was made anew (a switch to dark mode, or the app closed in the background):
+     * the same items, with what was typed and checked. False when there is none (or it does not fit).
+     */
+    private boolean restore() {
+        Bundle b = savedRound;
+        savedRound = null;
+        if (b == null) return false;
+        String[] texts = b.getStringArray("texts"), meanings = b.getStringArray("meanings"), t = b.getStringArray("typed");
+        boolean[] d = b.getBooleanArray("done");
+        if (texts == null || meanings == null || t == null || d == null || meanings.length != texts.length
+                || t.length != texts.length || d.length != texts.length) return false;
+        items.clear();
+        for (int i = 0; i < texts.length; i++) items.add(new Item(texts[i], meanings[i]));
+        typed = t;
+        done = d;
+        checked = 0;
+        right = 0;
+        for (int i = 0; i < items.size(); i++) {
+            if (!done[i]) continue;
+            checked++;
+            if (grade(items.get(i).text, typed[i] == null ? "" : typed[i]).grade == Dictation.Grade.RIGHT) right++;
+        }
+        render();
+        return true;
+    }
 
     private boolean resumedOnce;
 
@@ -93,8 +156,9 @@ public final class DictationActivity extends Activity {
         // back from "Install voice": the voice may have the language now
         if (resumedOnce && voiceAnswered) {
             boolean had = canSpeak();
-            Speech.recheck();
-            if (had != canSpeak() && Lexicon.grammar() != null) render();
+            // a voice that had failed to start is started again: the page is drawn again when it answers
+            if (Speech.recheck(this)) Speech.whenReady(this, voiceReady);
+            else if (had != canSpeak() && lexiconLoaded) render();
         }
         resumedOnce = true;
     }
@@ -125,6 +189,9 @@ public final class DictationActivity extends Activity {
         for (Item i : pick()) items.add(i);
         for (Item i : items) recent.add(i.text);
         if (recent.size() > 300) recent.clear();
+        typed = new String[items.size()];
+        java.util.Arrays.fill(typed, "");
+        done = new boolean[items.size()];
         checked = 0;
         right = 0;
         render();
@@ -234,6 +301,11 @@ public final class DictationActivity extends Activity {
         score.setGravity(Gravity.CENTER);
         score.setTag("score");
         score.setVisibility(View.GONE);
+        if (checked == items.size()) {
+            // all checked before the page was drawn again
+            score.setText(getString(R.string.score, right, items.size()));
+            score.setVisibility(View.VISIBLE);
+        }
         c.addView(score, Page.full(ui.dp(8), ui.dp(8)));
         TextView more = ui.pill(getString(R.string.five_new), true);
         more.setOnClickListener(v -> {
@@ -258,9 +330,9 @@ public final class DictationActivity extends Activity {
             TextView t = ui.text(14, on ? ui.onAccent : ui.text, Ui.MEDIUM);
             t.setText(names[i]);
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(ui.dp(38));
+            t.setMinHeight(ui.dp(48));
             t.setPadding(ui.dp(16), 0, ui.dp(16), 0);
-            t.setBackground(ui.ripple(on ? ui.round(ui.accent, 19) : ui.outline(ui.surface, ui.line, 19), 19));
+            t.setBackground(ui.ripple(on ? ui.round(ui.accent, 24) : ui.outline(ui.surface, ui.line, 24), 24));
             t.setSelected(on);
             t.setOnClickListener(v -> {
                 if (k != selected) pick.on(k);
@@ -293,10 +365,11 @@ public final class DictationActivity extends Activity {
         b.addView(num);
 
         LinearLayout buttons = new LinearLayout(this);
-        LinearLayout play = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.listen));
+        // the same icons as Shadowing and the listening drill: play to listen, the speaker to hear it slowly
+        LinearLayout play = ui.actionPill(Icons.Kind.PLAY, getString(R.string.listen));
         play.setOnClickListener(v -> say(item.text, false));
         buttons.addView(play);
-        LinearLayout slow = ui.actionPill(Icons.Kind.PLAY, getString(R.string.slowly));
+        LinearLayout slow = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.slowly));
         slow.setOnClickListener(v -> say(item.text, true));
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         sp.leftMargin = ui.dp(10);
@@ -318,7 +391,7 @@ public final class DictationActivity extends Activity {
         in.setContentDescription(getString(R.string.answer_n, index + 1));
         inputRow.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView check = ui.pill(getString(R.string.check), true);
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
         cp.leftMargin = ui.dp(10);
         inputRow.addView(check, cp);
         b.addView(inputRow, Page.full(ui.dp(12), 0));
@@ -336,17 +409,9 @@ public final class DictationActivity extends Activity {
         Ui.bidi(meaning);
         b.addView(meaning, Page.full(ui.dp(6), 0));
 
-        boolean[] done = {false};
-        Runnable run = () -> {
-            if (done[0]) return;
-            String typed = in.getText().toString();
-            if (Text.clean(typed).isEmpty()) {
-                in.requestFocus();
-                Feel.wrong(in);
-                return;
-            }
-            done[0] = true;
-            Dictation.Result r = grade(item.text, typed);
+        // the answer shown under the question; true when it was right
+        java.util.function.BooleanSupplier reveal = () -> {
+            Dictation.Result r = grade(item.text, typed[index] == null ? "" : typed[index]);
             in.setEnabled(false);
             check.setVisibility(View.GONE);
             boolean ok = r.grade == Dictation.Grade.RIGHT;
@@ -360,6 +425,33 @@ public final class DictationActivity extends Activity {
                 meaning.setText(item.meaning);
                 meaning.setVisibility(View.VISIBLE);
             }
+            return ok;
+        };
+        in.setText(typed[index]);
+        in.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence t, int a, int b2, int n) {
+            }
+
+            @Override public void onTextChanged(CharSequence t, int a, int b2, int n) {
+            }
+
+            @Override public void afterTextChanged(android.text.Editable e) {
+                if (!done[index]) typed[index] = e.toString();
+            }
+        });
+        // checked before the page was drawn again (dark mode, a voice that answered late): shown as it was
+        if (done[index]) reveal.getAsBoolean();
+        Runnable run = () -> {
+            if (done[index]) return;
+            String t = in.getText().toString();
+            if (Text.clean(t).isEmpty()) {
+                in.requestFocus();
+                Feel.wrong(in);
+                return;
+            }
+            typed[index] = t;
+            done[index] = true;
+            boolean ok = reveal.getAsBoolean();
             if (ok) {
                 right++;
                 Feel.right(b);

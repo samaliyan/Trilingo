@@ -111,9 +111,11 @@ final class MeaningSource {
      * 1. the word's own entry (English: dictionaryapi.dev; German, Persian: Wiktionary in that language);
      * 2. else the entry of its dictionary form (ging → gehen, Assistentin → Assistent, a compound's last part);
      * 3. else the Wikipedia article in the word's language (names, places, new words);
-     * 4. else the meaning of its English translation;
-     * 5. a sentence or longer phrase: its words with their translations;
-     * 6. at the very last, its translations, said as such.
+     * 4. a number without an entry (twenty-one): its value and its ordinal, worked out by the app;
+     * 5. a sentence or phrase of several words: the meanings of its words, each from its own language's
+     *    dictionary (as in 1).
+     * Never the meaning of a translation: the section stays in the word's own language, and a single word
+     * no dictionary has is left without an explanation ("No dictionary entry").
      * The same as {@link #loadText} followed by {@link #loadPicture}; the screen calls them one by one, so the
      * explanation is shown while the picture is still being looked for.
      */
@@ -365,8 +367,10 @@ final class MeaningSource {
         // the translation's kind first, in German too (sondern: the conjunction "but", before the rare verb trennen)
         // and in Persian (آبی translated "blue": the adjective before the noun آبو)
         mainKindFirst(m, l);
-        // a sentence (or a word with no entry of its own): the meanings of its words, in its own language
-        if (m.isEmpty() && r != null) words(m, l, net, german, enWords, r, err);
+        // a sentence or phrase: the meanings of its words, in its own language. Not for a single word: its own
+        // entry was asked for above (up to four more requests for the same word, shown as "word: …" under
+        // "The words of this text", would say nothing new)
+        if (m.isEmpty() && r != null && severalWords(l)) words(m, l, net, german, enWords, r, err);
         // never the meaning of a translation: the meaning section is only in the word's own language
         if (!l.sense.isEmpty()) {
             // the word's picture is looked for with its explanations in the dictionary's order
@@ -434,6 +438,22 @@ final class MeaningSource {
         return false;
     }
 
+    /** The lookup is a sentence or a phrase of several words (not one word, which has its own entry or none). */
+    static boolean severalWords(Lookup l) {
+        int n = 0;
+        for (String t : Text.clean(l.query).split("[\\s,.;:!?()\"„“”«»]+")) if (!t.isEmpty() && ++n > 1) return true;
+        return false;
+    }
+
+    /**
+     * A meaning to show as "could not be loaded" with Retry, not as a card: none at all, or no explanation while
+     * a source did not answer (a picture found does not make "No dictionary entry" true when the dictionary
+     * itself did not answer).
+     */
+    static boolean failedToLoad(Meaning m) {
+        return m == null || m.isEmpty() && m.incomplete;
+    }
+
     /** A source did not answer: nothing to show at all is a failure (try again), else the meaning is incomplete. */
     private static void failed(Meaning m, IOException e) throws IOException {
         if (e == null) return;
@@ -475,9 +495,10 @@ final class MeaningSource {
     private static void number(Meaning m, Lookup l) {
         long n = Numbers.valueOfLookup(l);
         if (n < 0) return;
-        m.senses.add(new Meaning.Sense("number", Numbers.digits(n, l.source)
+        // the kinds written as the dictionaries' are shown (Noun, Verb)
+        m.senses.add(new Meaning.Sense("Number", Numbers.digits(n, l.source)
                 + (l.source == Lang.FA ? " (" + n + ")" : ""), ""));
-        m.senses.add(new Meaning.Sense("ordinal", Numbers.ordinal(n, l.source), ""));
+        m.senses.add(new Meaning.Sense("Ordinal", Numbers.ordinal(n, l.source), ""));
         m.note = Meaning.NOTE_NUMBER;
         m.noteWord = String.valueOf(n);
     }
@@ -521,13 +542,18 @@ final class MeaningSource {
         }
     }
 
-    /** The other entry, with the first entry's picture and sound when it had them. */
-    private static Meaning keepPicture(Meaning first, Meaning other) {
+    /**
+     * The other entry, with the first entry's picture when it had one; its sound and pronunciation too, but only
+     * when both entries are of the same word (Hund for hund). Another word's entry (lass explained as lassen)
+     * keeps its own or none: the card shows lassen, and Listen must not say "lass".
+     */
+    static Meaning keepPicture(Meaning first, Meaning other) {
         if (other.image.isEmpty() && !first.image.isEmpty()) {
             other.image = first.image;
             other.imageCaption = first.imageCaption;
             other.imageSource = first.imageSource;
         }
+        if (!Text.clean(first.word).equalsIgnoreCase(Text.clean(other.word))) return other;
         if (other.audio.isEmpty()) other.audio.addAll(first.audio);
         if (other.ipa.isEmpty()) other.ipa = first.ipa;
         if (other.audioUk.isEmpty() && other.audioUs.isEmpty()) {

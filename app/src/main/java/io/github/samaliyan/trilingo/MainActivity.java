@@ -244,7 +244,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             // the home page drawn before the lists were there (opened from the widget or the tile, the app not
             // yet running) is drawn again with what needs them: the word of the day, the recent words' levels
             if (shown == null && Text.clean(input.getText().toString()).isEmpty()) showRecent();
-            if (shown != null) showLookup(shown, forced == null, shownCorrected);
+            if (shown != null) redrawShown();
             if (input.hasFocus()) updateSuggestions();
         }));
         // After a rotation the restored text triggers onTextChanged by itself (shown again from the history).
@@ -296,6 +296,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         if (Text.clean(input.getText().toString()).isEmpty()) showRecent();   // history may have been cleared in Settings
         DataNotice.onResume(this, ui);
+        if (updater != null) updater.resume();      // an install question that came while away
     }
 
     @Override public void onWindowFocusChanged(boolean hasFocus) {
@@ -424,6 +425,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             // a word of a known language (a saved word, a word of a text): looked up as that language
             Lang l = fromApp(it) && it.hasExtra(EXTRA_LANG) ? Lang.of(it.getStringExtra(EXTRA_LANG)) : null;
             if (l != null) forceOnce(l);
+            else {
+                // any other text (shared, a recent word of the widget or the bubble) is detected afresh: a
+                // Persian chip left from before would translate "Haus" from Persian (as openWord does)
+                forced = null;
+                forcedOnce = false;
+                updateChips();
+            }
             // text from another app (Share, the text menu): Back returns to that app, not to the home screen
             fromOutside = !fromApp(it);
             setInput(text);
@@ -479,7 +487,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         input.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
         input.setHorizontallyScrolling(false);      // long text wraps (up to 4 lines) but Enter still means "search"
         input.setMaxLines(4);
-        input.setContentDescription(getString(R.string.input_hint));
+        // no content description: TalkBack would read it in place of the typed text (the hint says it when empty)
         Ui.bidi(input);
         input.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
@@ -533,14 +541,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(this);
-        row.setPadding(ui.dp(12), ui.dp(6), ui.dp(12), ui.dp(6));
+        row.setPadding(ui.dp(12), 0, ui.dp(12), 0);
         String[] labels = {getString(R.string.auto), Lang.EN.label, Lang.DE.label, Lang.FA.label};
         for (int k = 0; k < 4; k++) {
             final Lang l = k == 0 ? null : Lang.values()[k - 1];
             TextView c = ui.text(14, ui.text, Ui.MEDIUM);
             c.setText(labels[k]);
             c.setGravity(Gravity.CENTER);
-            c.setMinHeight(ui.dp(36));
+            c.setMinHeight(ui.dp(48));                  // tall enough to tap; the chip drawn 36dp (updateChips)
             c.setPadding(ui.dp(16), 0, ui.dp(16), 0);
             c.setClickable(true);
             c.setFocusable(true);
@@ -623,7 +631,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         for (int k = 0; k < 4; k++) {
             boolean on = (k == 0 && forced == null) || (k > 0 && forced == Lang.values()[k - 1]);
             chips[k].setTextColor(on ? ui.onAccent : ui.text);
-            chips[k].setBackground(ui.ripple(on ? ui.round(ui.accent, 18) : ui.outline(ui.surface, ui.line, 18), 18));
+            chips[k].setBackground(ui.touchInset(ui.ripple(on ? ui.round(ui.accent, 18) : ui.outline(ui.surface, ui.line, 18), 18), 6));
             chips[k].setSelected(on);
         }
     }
@@ -692,9 +700,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             TextView c = ui.text(15, ui.text, Ui.REGULAR);
             c.setText(w);
             c.setGravity(Gravity.CENTER);
-            c.setMinHeight(ui.dp(36));
+            c.setMinHeight(ui.dp(48));                  // tall enough to tap; the chip itself drawn 36dp
             c.setPadding(ui.dp(14), 0, ui.dp(14), 0);
-            c.setBackground(ui.ripple(ui.round(ui.accentSoft, 18), 18));
+            c.setBackground(ui.touchInset(ui.ripple(ui.round(ui.accentSoft, 18), 18), 6));
             c.setContentDescription(getString(R.string.suggestion_desc, w));
             c.setOnClickListener(v -> {
                 setInput(w);
@@ -704,8 +712,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.rightMargin = ui.dp(8);
-            lp.topMargin = ui.dp(4);
-            lp.bottomMargin = ui.dp(4);
             suggestRow.addView(c, lp);
         }
         suggestScroll.setVisibility(words.isEmpty() ? View.GONE : View.VISIBLE);
@@ -803,7 +809,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (meaning) content.addView(modeSwitch(l, detected, corrected));
         // Tablet or sideways: the two parts side by side; on a phone one below the other.
         LinearLayout first = content, second = content;
-        if (ui.wide()) {
+        // (without a meaning everything is in the first part: two columns would leave the right half empty)
+        if (ui.wide() && meaning) {
             LinearLayout cols = new LinearLayout(this);
             first = column();
             second = column();
@@ -937,10 +944,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (!c.isEmpty() && !dup) alt.add(c);
         }
         if (alt.isEmpty()) return;
-        if (voiceLang != null) {
-            forced = voiceLang;
-            updateChips();
-        }
+        // the spoken language is for this word only (as a word opened from a panel): typing goes back to
+        // automatic, unless the user's own chip said this language already
+        if (voiceLang != null) forceOnce(voiceLang);
         voiceAlternatives = alt.size() > 1 ? alt : new java.util.ArrayList<>();
         setInput(alt.get(0));
         flow.lookup(true);
@@ -1238,7 +1244,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     /** "Translation | Meaning": which comes first. The choice is remembered. */
     private View modeSwitch(Lookup l, boolean detected, boolean corrected) {
         LinearLayout row = new LinearLayout(this);
-        row.setPadding(0, 0, 0, ui.dp(10));
+        row.setPadding(0, 0, 0, ui.dp(3));
         String[] names = {getString(R.string.mode_translation), getString(R.string.mode_meaning)};
         for (int i = 0; i < 2; i++) {
             boolean meaningMode = i == 1;
@@ -1246,8 +1252,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             TextView t = ui.text(13, on ? ui.onAccent : ui.text, Ui.MEDIUM);
             t.setText(names[i]);
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(ui.dp(34));
-            t.setBackground(ui.ripple(on ? ui.round(ui.accent, 17) : ui.outline(ui.surface, ui.line, 17), 17));
+            t.setMinHeight(ui.dp(48));                  // tall enough to tap; the switch itself drawn 34dp
+            t.setBackground(ui.touchInset(ui.ripple(on ? ui.round(ui.accent, 17) : ui.outline(ui.surface, ui.line, 17), 17), 7));
             t.setSelected(on);
             t.setContentDescription(getString(meaningMode ? R.string.mode_meaning_desc : R.string.mode_translation_desc));
             t.setOnClickListener(v -> {
@@ -1564,7 +1570,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         card.setBackground(ui.ripple(scene, 20));
         // the photo is cut to the card's rounded corners (the background's outline, see DayPicture)
         card.setClipToOutline(true);
-        card.setPadding(ui.dp(18), ui.dp(10), ui.dp(10), ui.dp(8));
+        card.setPadding(ui.dp(18), ui.dp(8), ui.dp(6), ui.dp(8));
         card.setMinimumHeight(ui.dp(190));
 
         // Word of the day · B1                                    ☆
@@ -1580,13 +1586,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         head.addView(h, hp);
         if (l != null) {
             ImageButton star = starButton(l);
-            star.setBackground(ui.ripple(ui.round(ui.dark ? 0x40101828 : 0xD9FFFFFF, 20), 20));
-            int sp = ui.dp(10);
+            // 48dp to tap, the round drawn 40dp as before (and the star 20dp)
+            star.setBackground(ui.touchInset(ui.ripple(ui.round(ui.dark ? 0x40101828 : 0xD9FFFFFF, 20), 20), 4, 4));
+            int sp = ui.dp(14);
             star.setPadding(sp, sp, sp, sp);
-            head.addView(star, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
+            head.addView(star, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         }
-        card.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44)));
-        scene.setTop(ui.dp(54));                         // a drawing's tile under the header's star
+        card.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
+        scene.setTop(ui.dp(56));                         // a drawing's tile under the header's star
 
         // the text takes the whole width; once a picture is shown it keeps to the card's start
         LinearLayout body = new LinearLayout(this);
@@ -1618,9 +1625,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                     new android.graphics.drawable.Drawable[]{Icons.of(Icons.Kind.SPEAK, ui.accent)});
             ic.setLayerSize(0, ui.dp(20), ui.dp(20));
             say.setImageDrawable(ic);
-            say.setBackground(ui.ripple(ui.round(ui.accentSoft, 20), 20));
-            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40));
-            sp.leftMargin = ui.dp(10);
+            // 48dp to tap, the round drawn 40dp as before
+            say.setBackground(ui.touchInset(ui.ripple(ui.round(ui.accentSoft, 20), 20), 4, 4));
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48));
+            sp.leftMargin = ui.dp(6);
             wordRow.addView(say, sp);
         }
         LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -1734,7 +1742,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** "DE", "EN", "FA" on the language's colour, before a line in that language. */
     private TextView langChip(Lang l) {
-        TextView c = ui.line(10, 0xFFFFFFFF, Ui.MEDIUM);
+        // the letters in white or black, whichever reads better on the colour (the dark theme's light
+        // amber, blue and teal need dark letters; white on them is under 2.5:1)
+        TextView c = ui.line(10, Ui.onColor(ui.langColor(l)), Ui.MEDIUM);
         c.setText(l.code.toUpperCase(Locale.ROOT));
         c.setTypeface(android.graphics.Typeface.create(c.getTypeface(), android.graphics.Typeface.BOLD));
         c.setGravity(Gravity.CENTER);
@@ -2265,11 +2275,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         flow.saveNow();         // the lookup itself first: saved later, it would take the chosen meaning's place
         int gen = flow.newGeneration();
         String q = Senses.query(o);
-        Net.run(() -> engine.translate(q, o.lang, store.service(), System.currentTimeMillis()), (res, err) -> {
-            if (gen != flow.generation() || isDestroyed()) return;
+        java.util.function.BooleanSupplier wanted = () -> gen == flow.generation();
+        Net.run(() -> engine.translate(q, o.lang, store.service(), System.currentTimeMillis(), wanted), (res, err) -> {
+            if (gen != flow.generation() || isFinishing() || isDestroyed()) return;
             busy.setVisibility(View.INVISIBLE);
             if (res == null) {
-                Toast.makeText(this, R.string.error_service, Toast.LENGTH_SHORT).show();
+                // the connection lost on the way (or a sign-in page): said as such, as a lookup does
+                Toast.makeText(this, flow.noInternet(err) ? R.string.error_offline : R.string.error_service, Toast.LENGTH_SHORT).show();
                 return;
             }
             java.util.Map<Lang, String> by = new java.util.EnumMap<>(Lang.class);
@@ -2463,14 +2475,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.setPadding(ui.dp(6), ui.dp(8), 0, ui.dp(4));
+        head.setPadding(ui.dp(6), ui.dp(4), 0, 0);
         TextView t = ui.line(13, ui.accent, Ui.MEDIUM);
         t.setText(R.string.recent);
         head.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView clear = ui.text(14, ui.sub, Ui.MEDIUM);
         clear.setText(R.string.clear_history_short);
         clear.setGravity(Gravity.CENTER);
-        clear.setMinHeight(ui.dp(40));
+        clear.setMinHeight(ui.dp(48));
         clear.setPadding(ui.dp(12), 0, ui.dp(12), 0);
         clear.setBackground(ui.ripple(null, 0));
         clear.setOnClickListener(v -> confirmClear());
@@ -2728,6 +2740,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 .setMessage(R.string.clear_history_body)
                 .setPositiveButton(R.string.clear_history_short, (d, w) -> {
                     history.clear();
+                    Net.clearCache();
                     Store.notebook(this).forgetAllRecent();
                     WidgetProvider.updateAll(this);
                     showRecent();
@@ -2779,6 +2792,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     private void onSpeechReady() {
         if (isDestroyed()) return;
+        Set<Lang> before = EnumSet.noneOf(Lang.class);
+        before.addAll(speakable);
         speakable.clear();
         for (Lang l : Lang.values()) if (Speech.has(l)) speakable.add(l);
         // the home page was drawn before the voices were ready: its word of the day gets (or loses) its speaker
@@ -2789,7 +2804,15 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             scroll.post(() -> scroll.scrollTo(0, y));             // where the page had been scrolled to
             return;
         }
-        if (shown != null && !speakable.isEmpty() && input != null) showLookup(shown, forced == null, shownCorrected);
+        // the result gets its speakers, drawn again only when the voices changed and where it was scrolled to
+        if (shown != null && !speakable.equals(before) && input != null) redrawShown();
+    }
+
+    /** The result on screen drawn again (word lists or voices now ready), the page staying where it was. */
+    private void redrawShown() {
+        int y = scroll.getScrollY();
+        showLookup(shown, forced == null, shownCorrected);
+        scroll.post(() -> scroll.scrollTo(0, y));
     }
 
     @Override public void speak(String text, Lang l) {

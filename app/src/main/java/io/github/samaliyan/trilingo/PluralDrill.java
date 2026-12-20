@@ -51,6 +51,55 @@ final class PluralDrill {
         return out;
     }
 
+    /**
+     * A round as text, for the screen's saved state: one noun a line (noun, article, plural), "+" after a noun
+     * answered wrong (it is asked again at the end: the same item stands twice in {@code queue}).
+     */
+    static String save(List<Item> queue, Set<Item> again) {
+        StringBuilder b = new StringBuilder();
+        java.util.Set<Item> seen = new java.util.HashSet<>();
+        for (Item i : queue) {
+            b.append(i.noun).append('\t').append(i.article).append('\t').append(i.plural);
+            // the second time it stands there it is the one asked again
+            if (!seen.add(i)) b.append("\t+");
+            b.append('\n');
+        }
+        return b.toString();
+    }
+
+    /**
+     * The round of {@link #save} into {@code queue} and {@code again} (emptied first); false (both left empty)
+     * when the text does not fit, then a new round is made.
+     */
+    static boolean restore(String saved, List<Item> queue, Set<Item> again) {
+        queue.clear();
+        again.clear();
+        if (saved == null || saved.isEmpty()) return false;
+        java.util.Map<String, Item> byNoun = new java.util.HashMap<>();
+        for (String line : saved.split("\n")) {
+            String[] f = line.split("\t");
+            if (f.length < 3 || f[0].isEmpty() || f[2].isEmpty()) {
+                queue.clear();
+                again.clear();
+                return false;
+            }
+            boolean repeat = f.length > 3 && "+".equals(f[3]);
+            Item i = byNoun.get(f[0]);
+            if (repeat && i != null && again.add(i)) {
+                queue.add(i);
+            } else if (!repeat && i == null) {
+                i = new Item(f[0], f[1], f[2]);
+                byNoun.put(f[0], i);
+                queue.add(i);
+            } else {
+                queue.clear();
+                again.clear();
+                return false;
+            }
+        }
+        return !queue.isEmpty();
+    }
+
     /** Nouns with a second plural in use: both are right (the word list keeps one). */
     static final java.util.Map<String, String[]> ALSO = new java.util.HashMap<>();
 

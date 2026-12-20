@@ -21,7 +21,7 @@ and choosing "English to Persian" or "German to English" every time.
   yellow, how much of it you know, a tap for the meaning.
 - **Scan text** — photo or shared picture → tap any word to translate it (text recognition on the phone).
 - **Check a sentence** and **grammar exercises** — practice questions, "find the mistake", five at a time with new sets on demand.
-- **Conversations** — twelve everyday conversations (doctor, pharmacy, offices, bank, flat viewing, job interview, restaurant, train, a phone call, school, returning goods): listen to one, then play a role and say your lines, scored word by word.
+- **Conversations** — 44 everyday conversations at levels A1, A2 and B1 (doctor and dentist, pharmacy, offices, bank, flat, work, shops, café and restaurant, bus, train and taxi, hotel, post office, an emergency call, school and nursery, neighbours and friends…): listen to one, then play a role and say your lines, scored word by word.
 - **Sound pairs** — pairs of words that differ in one sound that is easy to miss (u/ü, o/ö, ch/sch, th/s, w/v, ship/sheep…): hear one, pick which it was, then hear both; say them and see what the phone's recogniser heard.
 - **Writing practice** — exam-style tasks in German and English (A2–B2): emails, formal letters, opinions and short notes, with useful phrases, a word counter, an optional timer, a check of mistakes, points and form, and a model text.
 - **Grammar** — English and German grammar from A1 to C1 (187 lessons), explained in Persian, English or German, with tables and examples. **Cheat sheets**: each topic on one page (30 sheets: all the tables and the key rules), linked to the full lessons. Search by topic in any of the three languages or by a word (fernsehen → separable verbs); a looked-up word shows its grammar lessons too.
@@ -45,13 +45,20 @@ and the [Free Dictionary API](https://dictionaryapi.dev); pictures from Wikimedi
 [Words-CEFR-Dataset](https://github.com/Maximax67/Words-CEFR-Dataset) (MIT, based on CEFR-J) and
 [german-cefr-wordlist](https://github.com/ph98/german-cefr-wordlist) (MIT) — `tools/build_levels.py`;
 sentence checks by [LanguageTool](https://languagetool.org); text recognition by Google ML Kit; the offline dictionary from
-Wiktionary translation tables (CC BY-SA) via [wiktextract / kaikki.org](https://kaikki.org) — `tools/build_dict.py`. `tools/build_data.py` rebuilds `app/src/main/assets`.
+Wiktionary translation tables (CC BY-SA) via [wiktextract / kaikki.org](https://kaikki.org) — `tools/build_dict.py`. `tools/build_data.py` rebuilds the word lists (`words_*.txt`) and the German nouns (`de_nouns.txt`) in `app/src/main/assets`.
 
 ## Privacy
 
-No account, no analytics, no ads. Your saved words, history, course, reader texts and settings stay on the phone
-(and in a backup file only when you make one, or in the folder you choose for the automatic backup — a cloud
-folder, if you choose one, is synced by its own app). What leaves the phone, and to whom:
+No account, no analytics, no ads. Your saved words, history, course, reader texts and settings are kept on the
+phone, and the app itself sends them nowhere. Copies of them exist only:
+
+- in a backup file when you make one, or in the folder you choose for the automatic backup (a cloud folder, if
+  you choose one, is synced by its own app);
+- in Android's own backup to your Google account, if it is turned on on the phone: Android may then copy the
+  app's data there and bring it back on a new phone. You turn this on or off in the phone's settings (Backup,
+  under Google or System).
+
+What leaves the phone, and to whom:
 
 - **Text you translate** — typed, shared or selected in another app, or copied and opened with the bubble —
   goes to Google Translate (`translate.googleapis.com`), or to MyMemory (`api.mymemory.translated.net`) when
@@ -60,7 +67,8 @@ folder, if you choose one, is synced by its own app). What leaves the phone, and
 - **The word you look up**, for meanings, pictures and examples: Wiktionary and Wikipedia (`*.wiktionary.org`,
   `*.wikipedia.org`, pictures from `commons.wikimedia.org`), the Free Dictionary API (`api.dictionaryapi.dev`),
   Tatoeba (`api.tatoeba.org`), ARASAAC (`api.arasaac.org`, `static.arasaac.org`), and Pixabay (`pixabay.com`)
-  and Unsplash (`api.unsplash.com`) when the build has their keys.
+  and Unsplash (`api.unsplash.com`) when the build has their keys. The pictures themselves are then downloaded
+  from where these services keep them (`upload.wikimedia.org`, `pixabay.com`, `images.unsplash.com`).
 - **The word of the day**, to the same sites, for a picture of it (looked for once a day; the picture found is
   downloaded again when the app starts afresh); turn this off in Settings
   (Picture for the word of the day).
@@ -68,10 +76,13 @@ folder, if you choose one, is synced by its own app). What leaves the phone, and
 - **A page you open in the reader**: the page's own site; the book or file you open stays on the phone.
 - **Offline translation**, only when you download it in Settings: its language files come from Google (ML Kit);
   translating with it then happens on the phone.
+- **Google ML Kit** (Scan text and offline translation): the text and pictures stay on the phone, but ML Kit
+  may send Google usage and diagnostic data about itself (for example how long recognition took).
+- **Speech**: voice search, shadowing, the conversations and "Say it" in Sound pairs use the phone's speech
+  recogniser (usually Google's app). The app gets only the recognised text; the recogniser may send your voice
+  to its provider, as that app's own settings and privacy terms say.
 - **Updates**: the latest release is read from GitHub (`api.github.com`, `github.com`) and downloaded only when
-  you agree.
-
-Voice search, shadowing, the conversations and "Say it" in Sound pairs use the phone's own speech recognition; text recognition (Scan text) runs on the phone (ML Kit).
+  you agree (the download comes from `github.com` and GitHub's file hosts, `*.githubusercontent.com`).
 
 ## Install
 
@@ -93,11 +104,15 @@ gradle assembleRelease
 | What | How |
 | --- | --- |
 | Core logic (JSON, both services' answers, language detection, history, fallback between services) | `bash tests/run_core.sh` (runs on every build) |
-| Full app on Android 8.0 and 14 emulators with real internet: every screen, widget on the home screen, offline mode, in-app update; screenshots go to the `ui-results-26` / `ui-results-34` branches | *Actions → UI test (emulator) → Run workflow*, or push to the `ui-test` branch |
+| Full app on Android 8.0 and 14 emulators with real internet: the main screens and flows (lookup, meaning page, saved words and review, practice drills, grammar, reader, scan of a shared picture, settings, backup and restore, import), the home-screen widget, offline mode, a crash check, and the in-app update from the published release (Android 14 only, with the signing secret). Not covered: the camera, the microphone, speech scoring and real speakers — see the device checklist. Screenshots go to the `ui-results-26` / `ui-results-34` branches | *Actions → UI test (emulator) → Run workflow*, or push to the `ui-test` branch |
 
 Before each release, also go through the [device checklist](docs/DEVICE_CHECKLIST.md) on a real phone.
 
 ## Releases
 
-Every push to `main` (except one that changes only the README or other documentation) tests, lints and signs the APK, then publishes it as the GitHub release for the `versionName`
+Every push to `main` tests, lints and signs the APK, then publishes it as the GitHub release for the `versionName`
 in `app/build.gradle`, with notes from `CHANGELOG.md`. The repository secret `SIGNING_PASSWORD` is required.
+A push that changes only documentation (`*.md` files other than `CHANGELOG.md`, `docs/`), the UI test
+(`tests/ui/`) or its workflow (`.github/workflows/ui-test.yml`) starts no build. A push whose changes since the
+published version are only `CHANGELOG.md` (with those other files) updates that release's notes without a new
+build, so phones are not offered an update that changes nothing.

@@ -2,6 +2,7 @@ package io.github.samaliyan.trilingo;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -40,6 +41,11 @@ final class TextWords {
     private final Nouns nouns;
     /** The built-in dictionary: its headwords are dictionary forms ("leider" stays, "schönen" becomes "schön"). */
     private final Dict dict;
+    /** Made once, when the first capitalised unknown word needs it (not once per such word). */
+    private Compounds compounds;
+    /** A long text repeats its words: each spelling (and place) is looked up once. */
+    private final Map<String, String> bases = new HashMap<>();
+    private static final String NONE = "\u0000";
 
     TextWords(Lang lang, Levels levels, Words words, Nouns nouns, Dict dict) {
         this.lang = lang;
@@ -89,7 +95,7 @@ final class TextWords {
             }
             boolean first = sentenceStart;
             sentenceStart = false;
-            String base = base(t, first);
+            String base = cachedBase(t, first);
             if (base == null) continue;
             String key = base.toLowerCase(Locale.ROOT);
             Item have = found.get(key);
@@ -113,6 +119,22 @@ final class TextWords {
             return Integer.compare(a.rank, b.rank);
         });
         return out;
+    }
+
+    /**
+     * {@link #base} once per spelling: the start of a sentence matters only for a word with a capital, so
+     * "Haus" mid-sentence and at the start are kept apart, small words are not.
+     */
+    private String cachedBase(String token, boolean sentenceStart) {
+        boolean start = sentenceStart && Character.isUpperCase(token.charAt(0));
+        String key = (start ? "^" : "") + token;
+        String b = bases.get(key);
+        if (b == null) {
+            b = base(token, start);
+            bases.put(key, b == null ? NONE : b);
+            return b;
+        }
+        return NONE.equals(b) ? null : b;
     }
 
     /** Dictionary form of a word of the text, or null to leave it out (name, abbreviation, unknown). */
@@ -156,7 +178,8 @@ final class TextWords {
             // a compound guessed from its last part ("Kowalski" → …Ski) must be a known word itself
             if (n != null && (headword(n.noun) || leveled(n.noun) || (words != null && words.known(n.noun)))) return n.noun;
             // a compound of known parts (Marketingassistentin): a real word, even though no list has it
-            Compounds.Split cs = words == null ? null : new Compounds(words, nouns, dict).split(t, true);
+            if (compounds == null && words != null) compounds = new Compounds(words, nouns, dict);
+            Compounds.Split cs = compounds == null ? null : compounds.split(t, true);
             if (cs != null && !cs.corrected) return cs.word;
             if (!sentenceStart) return null;                                         // a name
         }

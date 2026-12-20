@@ -212,7 +212,7 @@ final class WritingCheck {
         boolean de = task.lang == Lang.DE;
         boolean formal = task.kind.equals(WritingTasks.FORMAL), informal = task.kind.equals(WritingTasks.INFORMAL);
         if (formal || informal) {
-            String first = low(firstLine(t));
+            String first = low(openingLine(t));
             Pattern open = de ? (formal ? DE_FORMAL_OPEN : DE_INFORMAL_OPEN) : (formal ? EN_FORMAL_OPEN : EN_INFORMAL_OPEN);
             out.add(new Check(OPENING, open.matcher(first).find(), de
                     ? (formal ? "Sehr geehrte Frau …, / Sehr geehrter Herr …, / Sehr geehrte Damen und Herren," : "Liebe …, / Lieber …, / Hallo …,")
@@ -234,8 +234,25 @@ final class WritingCheck {
         return out;
     }
 
-    private static String firstLine(String t) {
-        for (String l : t.split("\n")) if (!l.trim().isEmpty()) return l.trim();
+    /** A subject line (Betreff: …, Subject: …) a letter may start with, before its greeting. */
+    private static final Pattern SUBJECT_LINE = Pattern.compile("(?i)^(betreff|betr\\.|subject|re|aw|fwd?)\\s*:.*");
+    private static final String MONTH = "(jan|feb|mär|mar|apr|mai|may|jun|jul|aug|sep|okt|oct|nov|dez|dec)\\p{L}*\\.?";
+    /** A date line (Berlin, 03.02.2027; 3. März 2027; March 3, 2027; 2027-03-03), short. */
+    private static final Pattern DATE_LINE = Pattern.compile("(?i).*(\\d{1,2}\\.\\s*\\d{1,2}\\.\\s*\\d{2,4}"
+            + "|\\d{1,2}(\\.|st|nd|rd|th)?\\s+" + MONTH + ",?\\s+\\d{4}|" + MONTH + "\\s+\\d{1,2}(st|nd|rd|th)?,?\\s+\\d{4}"
+            + "|\\d{4}-\\d{2}-\\d{2}).*");
+
+    /**
+     * The line with the letter's greeting: the first one, after a subject line or a date line at the top if
+     * there are (Betreff: Kündigung, then Sehr geehrte Damen und Herren,).
+     */
+    static String openingLine(String t) {
+        for (String l : t.split("\n")) {
+            String x = l.trim();
+            if (x.isEmpty()) continue;
+            if (SUBJECT_LINE.matcher(x).matches() || x.length() <= 40 && DATE_LINE.matcher(x).matches()) continue;
+            return x;
+        }
         return "";
     }
 

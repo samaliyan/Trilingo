@@ -47,7 +47,12 @@ public final class ReviewActivity extends Activity {
         nb = Store.notebook(this);
         page = new Page(this, ui, getString(R.string.review));
         Speech.warmUp(this);        // the app-wide voice (one engine, so voices of two screens do not overlap)
-        // the word lists decide which recent words are real words: loaded first (at once when already loaded)
+        // the word lists decide which recent words are real words: loaded first (at once when already loaded);
+        // meanwhile a word that something is coming, not a blank page (start() clears it)
+        TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
+        wait.setText(R.string.loading);
+        wait.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        page.content.addView(wait);
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (!isDestroyed()) start(getIntent().getBooleanExtra(EXTRA_ANYWAY, false));
         }));
@@ -262,7 +267,7 @@ public final class ReviewActivity extends Activity {
         word.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         box.addView(word, Page.full(ui.dp(14), 0));
         Nouns n = Lexicon.nouns();
-        if (c.lang == Lang.DE && n != null && Character.isUpperCase(c.word.charAt(0))) {
+        if (c.lang == Lang.DE && n != null && !c.word.isEmpty() && Character.isUpperCase(c.word.charAt(0))) {
             Nouns.Info info = n.lookup(c.word);
             if (info != null && info.genders.size() == 1) {
                 TextView art = ui.text(16, ui.sub, Ui.MEDIUM);

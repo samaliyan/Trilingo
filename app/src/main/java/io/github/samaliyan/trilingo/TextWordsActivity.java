@@ -33,8 +33,8 @@ import java.util.Set;
 public final class TextWordsActivity extends Activity {
     static final String EXTRA_TEXT = "text";
     /**
-     * The longest text looked at (a long article): another app may share megabytes, and the words are found on
-     * the main thread, which must not stall (an ANR).
+     * The longest text looked at (a long article): another app may share megabytes, and a longer list of
+     * words would be slow to find and to show.
      */
     static final int MAX_TEXT = 20000;
     private static final String[] LEVELS = {"A1", "A2", "B1", "B2", "C1"};
@@ -47,6 +47,11 @@ public final class TextWordsActivity extends Activity {
     private Lang lang;
     private final Set<String> chosen = new LinkedHashSet<>();
     private List<TextWords.Item> found = new ArrayList<>();
+    /** The newest analysis: an older one still running in the background is dropped when it ends. */
+    private int gen;
+    /** The ticked words before a rotation: put back once the words are found again (null: tick all). */
+    private ArrayList<String> restoreTicks;
+    private static final String K_TICKS = "ticks";
 
     /** Answers and saved words change what the Word card widget shows. */
     @Override protected void onPause() {
@@ -92,9 +97,11 @@ public final class TextWordsActivity extends Activity {
         buttons.addView(paste);
         LinearLayout clear = ui.actionPill(Icons.Kind.CLOSE, getString(R.string.clear));
         clear.setOnClickListener(v -> {
+            gen++;                                    // an analysis still running is not shown
             input.setText("");
             found.clear();
             chosen.clear();
+            restoreTicks = null;
             results.removeAllViews();
         });
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -103,7 +110,7 @@ public final class TextWordsActivity extends Activity {
         buttons.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
         TextView find = ui.pill(getString(R.string.find_words), true);
         find.setOnClickListener(v -> analyse(true));
-        buttons.addView(find, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44)));
+        buttons.addView(find, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
         c.addView(buttons, Page.full(ui.dp(10), ui.dp(6)));
 
         results = new LinearLayout(this);
@@ -117,9 +124,24 @@ public final class TextWordsActivity extends Activity {
         }
         if (given != null && given.length() > MAX_TEXT) given = given.substring(0, MAX_TEXT);   // see MAX_TEXT
         if (given != null && saved == null) input.setText(given);
-        Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed() && !Text.clean(input.getText().toString()).isEmpty()) analyse(false);
+        if (saved != null) restoreTicks = saved.getStringArrayList(K_TICKS);
+        // posted: when the lists are already loaded the callback runs at once, and after a rotation the
+        // typed text is put back into the box only after onCreate (onRestoreInstanceState)
+        Lexicon.load(this, () -> input.post(() -> {
+            if (!isFinishing() && !isDestroyed() && !Text.clean(input.getText().toString()).isEmpty()) analyse(false);
         }));
+    }
+
+    /** The ticks survive a rotation (the text itself is kept by the box). */
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (!found.isEmpty()) out.putStringArrayList(K_TICKS, new ArrayList<>(chosen));
+        else if (restoreTicks != null) out.putStringArrayList(K_TICKS, restoreTicks);
+    }
+
+    @Override protected void onDestroy() {
+        gen++;                                        // an analysis still running is not shown
+        super.onDestroy();
     }
 
     private void paste() {
@@ -141,12 +163,16 @@ public final class TextWordsActivity extends Activity {
     }
 
     private void analyse(boolean user) {
-        String text = input.getText().toString();
-        if (text.length() > MAX_TEXT) text = text.substring(0, MAX_TEXT);
+        String raw = input.getText().toString();
+        final String text = raw.length() > MAX_TEXT ? raw.substring(0, MAX_TEXT) : raw;
+        final int g = ++gen;
         results.removeAllViews();
         chosen.clear();
         found = new ArrayList<>();
-        if (user) hideKeyboard();
+        if (user) {
+            hideKeyboard();
+            restoreTicks = null;                      // a new search ticks all its words
+        }
         if (Text.clean(text).isEmpty()) {
             if (user) Toast.makeText(this, R.string.text_words_empty, Toast.LENGTH_SHORT).show();
             return;
@@ -155,17 +181,32 @@ public final class TextWordsActivity extends Activity {
             message(getString(R.string.loading), null);
             return;
         }
-        lang = TextWords.detect(text, Lexicon.words(Lang.EN), Lexicon.words(Lang.DE));
-        if (lang == null) {
-            message(getString(R.string.text_words_language), getString(R.string.text_words_language_hint));
-            return;
-        }
-        String my = store.myLevel(lang);
-        Notebook nb = Store.notebook(this);
-        TextWords tw = new TextWords(lang, Lexicon.levels(lang), Lexicon.words(lang), Lexicon.nouns(), Lexicon.dict(lang));
-        found = tw.find(text, my, w -> nb.isSaved(lang, w));
-        for (TextWords.Item i : found) chosen.add(i.word);
-        render(my);
+        message(getString(R.string.loading), null);
+        final String enLevel = store.myLevel(Lang.EN), deLevel = store.myLevel(Lang.DE);
+        // a long text has thousands of words, each looked up in several lists: not on the main thread (an ANR)
+        new Thread(() -> {
+            Lang l = TextWords.detect(text, Lexicon.words(Lang.EN), Lexicon.words(Lang.DE));
+            String my = l == Lang.DE ? deLevel : enLevel;
+            List<TextWords.Item> all = l == null ? null
+                    : new TextWords(l, Lexicon.levels(l), Lexicon.words(l), Lexicon.nouns(), Lexicon.dict(l)).find(text, my, null);
+            runOnUiThread(() -> {
+                if (g != gen || isFinishing() || isDestroyed()) return;
+                results.removeAllViews();
+                lang = l;
+                if (l == null) {
+                    message(getString(R.string.text_words_language), getString(R.string.text_words_language_hint));
+                    return;
+                }
+                // saved words are left out here, on the main thread, where the notebook is changed
+                Notebook nb = Store.notebook(this);
+                List<TextWords.Item> fresh = new ArrayList<>();
+                for (TextWords.Item i : all) if (!nb.isSaved(l, i.word)) fresh.add(i);
+                found = fresh;
+                for (TextWords.Item i : found) if (restoreTicks == null || restoreTicks.contains(i.word)) chosen.add(i.word);
+                restoreTicks = null;
+                render(my);
+            });
+        }, "text-words").start();
     }
 
     private void message(String title, String hint) {
@@ -199,7 +240,7 @@ public final class TextWordsActivity extends Activity {
             TextView t = ui.text(14, on ? ui.onAccent : ui.text, Ui.MEDIUM);
             t.setText(lv);
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(ui.dp(38));
+            t.setMinHeight(ui.dp(48));                // a finger-sized target
             t.setMinWidth(ui.dp(52));
             t.setBackground(ui.ripple(on ? ui.round(ui.accent, 19) : ui.outline(ui.surface, ui.line, 19), 19));
             t.setSelected(on);
@@ -226,7 +267,7 @@ public final class TextWordsActivity extends Activity {
         bar.addView(count, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView all = ui.text(14, ui.accent, Ui.MEDIUM);
         all.setGravity(Gravity.CENTER);
-        all.setMinHeight(ui.dp(40));
+        all.setMinHeight(ui.dp(48));
         all.setPadding(ui.dp(12), 0, ui.dp(4), 0);
         all.setBackground(ui.ripple(null, 0));
         bar.addView(all);
@@ -299,7 +340,10 @@ public final class TextWordsActivity extends Activity {
                 r.setPadding(ui.dp(8), ui.dp(8), ui.dp(4), ui.dp(8));
                 r.addView(ui.speakButton(item.word, lang), ui.speakParams());
             }
-            r.setContentDescription(item.word + (item.level == null ? "" : ", " + item.level) + (meaning.isEmpty() ? "" : ". " + meaning));
+            String desc = item.word + (item.level == null ? "" : ", " + item.level) + (meaning.isEmpty() ? "" : ". " + meaning);
+            r.setContentDescription(desc);
+            // TalkBack hears the row as a check box, ticked or not (the box itself is hidden from it)
+            r.setAccessibilityDelegate(checkable(cb));
             r.setOnClickListener(v -> {
                 if (!chosen.remove(item.word)) chosen.add(item.word);
                 cb.setChecked(chosen.contains(item.word));
@@ -331,6 +375,24 @@ public final class TextWordsActivity extends Activity {
         results.addView(save, Page.full(ui.dp(14), 0));
         save.getLayoutParams().height = ui.dp(52);
         update.run();
+    }
+
+    /** A row that TalkBack reads as a check box with the state of {@code cb}. */
+    private static View.AccessibilityDelegate checkable(CheckBox cb) {
+        return new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setClassName(CheckBox.class.getName());
+                info.setCheckable(true);
+                info.setChecked(cb.isChecked());
+            }
+
+            @Override public void onInitializeAccessibilityEvent(View host, android.view.accessibility.AccessibilityEvent event) {
+                super.onInitializeAccessibilityEvent(host, event);
+                event.setClassName(CheckBox.class.getName());     // a tap is announced as "checked" / "not checked"
+                event.setChecked(cb.isChecked());
+            }
+        };
     }
 
     private void chooseFolder() {

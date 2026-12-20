@@ -376,6 +376,33 @@ final class Dict {
 
     /** Persian comparison key: Arabic letter forms unified, no half-spaces or vowel marks. */
     static String persianKey(String s) {
+        if (s == null) return "";
+        // One pass without regular expressions: the index makes a key for every Persian term of both
+        // dictionaries (a long freeze on a phone otherwise). Text that needs more than that (longer than
+        // Text.MAX_LEN, control characters) takes the slow way, which gives the same key.
+        int n = s.length();
+        if (n > Text.MAX_LEN) return persianKeySlow(s);
+        StringBuilder b = new StringBuilder(n);
+        boolean space = false;
+        for (int i = 0; i < n; i++) {
+            char c = s.charAt(i);
+            if (c == ' ' || c == '\t' || c == '\n' || c == 0x0B || c == '\f' || c == '\r' || c == 0x00A0 || c == 0x200C) {
+                space = true;
+                continue;
+            }
+            if (c < ' ') return persianKeySlow(s);
+            if ((c >= 0x064B && c <= 0x065F) || c == 0x0670 || c == 0x0640) continue;
+            if (c == 0x064A || c == 0x0649) c = 0x06CC;
+            else if (c == 0x0643) c = 0x06A9;
+            if (space && b.length() > 0) b.append(' ');
+            space = false;
+            b.append(c);
+        }
+        return b.toString();
+    }
+
+    /** {@link #persianKey} the plain way (kept for unusual text; the fast way must give the same). */
+    static String persianKeySlow(String s) {
         StringBuilder b = new StringBuilder();
         for (char c : Text.unifyPersian(Text.clean(s)).toCharArray()) {
             if (c == 0x200C) b.append(' ');
@@ -410,6 +437,14 @@ final class Dict {
     /** Persian terms that are the main translation of some entry (not only a rare, later meaning). */
     private java.util.Set<String> persianMain;
 
+    /**
+     * Builds the Persian index now (the loading thread does, so that the first Persian word typed does not
+     * freeze the screen while it is built).
+     */
+    void warmPersian() {
+        persianIndex();
+    }
+
     private synchronized Map<String, List<Entry>> persianIndex() {
         if (persian != null) return persian;
         Map<String, List<long[]>> scored = new HashMap<>(), compact = new HashMap<>();
@@ -443,10 +478,12 @@ final class Dict {
         for (Map.Entry<String, List<long[]>> m : scored.entrySet()) {
             List<long[]> v = m.getValue();
             v.sort((a, b) -> Long.compare(a[0], b[0]));
-            List<Entry> es = new ArrayList<>();
+            List<Entry> es = new ArrayList<>(v.size());
+            // an entry once (its best place): by its index, not List.contains (slow for common terms)
+            java.util.Set<Integer> seen = v.size() > 1 ? new java.util.HashSet<>() : null;
             for (long[] x : v) {
-                Entry e = entries.get((int) x[1]);
-                if (!es.contains(e)) es.add(e);
+                int i = (int) x[1];
+                if (seen == null || seen.add(i)) es.add(entries.get(i));
             }
             out.put(m.getKey(), es);
         }

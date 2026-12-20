@@ -44,73 +44,102 @@ final class Lexicon {
         }
     }
 
-    /** Starts loading (once); {@code done} runs on the loading thread when everything is there. */
-    static synchronized void load(Context c, Runnable done) {
-        if (grammar != null || finished) {             // set last: everything is loaded (or all that could be)
-            if (done != null) done.run();
-            return;
+    /**
+     * True once the loading thread is done, with or without every list (a damaged or missing asset leaves
+     * its part empty): a screen that waits for the lists can stop waiting and show what there is.
+     */
+    static boolean loaded() {
+        return finished;
+    }
+
+    /**
+     * Starts loading (once). {@code done} runs on the loading thread when everything is there; when it is
+     * there already, at once on the calling thread (outside the lock, so it may call back into Lexicon).
+     */
+    static void load(Context c, Runnable done) {
+        synchronized (Lexicon.class) {
+            if (!finished) {
+                if (done != null) waiting.add(done);
+                if (started) return;
+                started = true;
+                start(c.getApplicationContext());
+                return;
+            }
         }
-        if (done != null) waiting.add(done);
-        if (started) return;
-        started = true;
-        AssetManager am = c.getApplicationContext().getAssets();
-        final Context app = c.getApplicationContext();
+        if (done != null) done.run();                 // loaded (or all that could be): not under the lock
+    }
+
+    /** The loading thread. Each asset is read on its own: a damaged one leaves only its own part empty. */
+    private static void start(Context app) {
+        AssetManager am = app.getAssets();
         new Thread(() -> {
             try {
-                if (learning == null) learning = new Store(app).learning();
-            } catch (RuntimeException e) {
-                // not known: a word both languages have is left to the service
-            }
-            try {
-                en = Words.read(Lang.EN, am.open("words_en.txt"));
-                de = Words.read(Lang.DE, am.open("words_de.txt"));
-                fa = Words.read(Lang.FA, am.open("words_fa.txt"));
-                phrasal = Phrasal.read(am.open("phrasal_en.txt"));
-                nouns = Nouns.read(am.open("de_nouns.txt"));
-            } catch (IOException | RuntimeException e) {
-                // without the lists the app works as before (no suggestions, no articles)
-            }
-            try {
-                FalseFriends.set(FalseFriends.read(am.open("false_friends.txt")));
-            } catch (IOException | RuntimeException e) {
-                // no false-friend notes shown
-            }
-            try {
-                Topics.set(Topics.read(am.open("topics.txt")));
-            } catch (IOException | RuntimeException e) {
-                // no word groups shown
-            }
-            try {
-                enLevels = Levels.read(am.open("levels_en.txt"));
-                deLevels = Levels.read(am.open("levels_de.txt"));
-            } catch (IOException | RuntimeException e) {
-                // no levels shown
-            }
-            try {
-                enDict = Dict.read(Lang.EN, am.open("dict_en.txt"));
-                deDict = Dict.read(Lang.DE, am.open("dict_de.txt"));
-            } catch (IOException | RuntimeException e) {
-                // no offline dictionary: answers come from the translation service only
-            }
-            try {
-                Resolver r = new Resolver(en, de, nouns, enDict, deDict);
-                r.learning = learning;
-                resolver = r;
-                Polish.persianWords = fa;
-                Engine.polish = new Polish(enDict, deDict, en, de, nouns);
+                try {
+                    if (learning == null) learning = new Store(app).learning();
+                } catch (RuntimeException e) {
+                    // not known: a word both languages have is left to the service
+                }
+                // without a list the app works as before (no suggestions, no articles)
+                en = read(() -> Words.read(Lang.EN, am.open("words_en.txt")));
+                de = read(() -> Words.read(Lang.DE, am.open("words_de.txt")));
+                fa = read(() -> Words.read(Lang.FA, am.open("words_fa.txt")));
+                phrasal = read(() -> Phrasal.read(am.open("phrasal_en.txt")));
+                nouns = read(() -> Nouns.read(am.open("de_nouns.txt")));
+                // no false-friend notes / word groups / levels shown without theirs
+                FalseFriends ff = read(() -> FalseFriends.read(am.open("false_friends.txt")));
+                if (ff != null) FalseFriends.set(ff);
+                Topics topics = read(() -> Topics.read(am.open("topics.txt")));
+                if (topics != null) Topics.set(topics);
+                enLevels = read(() -> Levels.read(am.open("levels_en.txt")));
+                deLevels = read(() -> Levels.read(am.open("levels_de.txt")));
+                // no offline dictionary: answers come from the translation service only. The Persian index is
+                // built here, before the dictionary is published, so the first Persian word typed does not
+                // freeze the screen while it is built (a second or two on a phone).
+                enDict = read(() -> warm(Dict.read(Lang.EN, am.open("dict_en.txt"))));
+                deDict = read(() -> warm(Dict.read(Lang.DE, am.open("dict_de.txt"))));
+                try {
+                    Resolver r = new Resolver(en, de, nouns, enDict, deDict);
+                    r.learning = learning;
+                    resolver = r;
+                    Polish.persianWords = fa;
+                    Engine.polish = new Polish(enDict, deDict, en, de, nouns);
+                } catch (RuntimeException e) {
+                    // a damaged list: the app goes on without it, and no screen waits for it forever
+                }
                 grammar = readGrammar(am);
-            } catch (RuntimeException e) {
-                // a damaged list: the app goes on without it, and no screen waits for it forever
+            } catch (OutOfMemoryError e) {
+                // too little memory for the lists: the app goes on without what was not loaded yet
+            } finally {
+                // whatever happened, no screen (and no worker in await) waits for the lists forever
+                LOADED.countDown();
+                List<Runnable> run;
+                synchronized (Lexicon.class) {
+                    finished = true;
+                    run = new ArrayList<>(waiting);
+                    waiting.clear();
+                }
+                for (Runnable r : run) r.run();
             }
-            LOADED.countDown();
-            List<Runnable> run;
-            synchronized (Lexicon.class) {
-                finished = true;
-                run = new ArrayList<>(waiting);
-                waiting.clear();
-            }
-            for (Runnable r : run) r.run();
         }, "lexicon").start();
+    }
+
+    /** Reads one asset; null when it is missing or damaged. */
+    private static <T> T read(Asset<T> a) {
+        try {
+            return a.read();
+        } catch (IOException | RuntimeException e) {
+            return null;
+        }
+    }
+
+    /** One asset's reading. */
+    private interface Asset<T> {
+        T read() throws IOException;
+    }
+
+    private static Dict warm(Dict d) {
+        d.warmPersian();
+        return d;
     }
 
     static Words words(Lang l) {
@@ -187,17 +216,28 @@ final class Lexicon {
 
     private static Grammar readGrammar(AssetManager am) {
         List<Grammar.Lesson> all = new ArrayList<>();
+        String[] files;
         try {
-            String[] files = am.list("grammar");
-            if (files != null) {
-                java.util.Arrays.sort(files);
-                for (int i = 0; i < files.length; i++)
-                    if (files[i].endsWith(".txt")) all.addAll(Grammar.parse(am.open("grammar/" + files[i]), i * 1000));
-            }
+            files = am.list("grammar");
         } catch (IOException | RuntimeException e) {
-            // no lessons: the Grammar screen says so
+            files = null;                             // no lessons: the Grammar screen says so
         }
-        return new Grammar(all);
+        if (files != null) {
+            java.util.Arrays.sort(files);
+            for (int i = 0; i < files.length; i++) {
+                if (!files[i].endsWith(".txt")) continue;
+                final String name = "grammar/" + files[i];
+                final int base = i * 1000;
+                // a damaged lesson file is left out; the others are still read
+                List<Grammar.Lesson> one = read(() -> Grammar.parse(am.open(name), base));
+                if (one != null) all.addAll(one);
+            }
+        }
+        try {
+            return new Grammar(all);
+        } catch (RuntimeException e) {
+            return new Grammar(new ArrayList<>());
+        }
     }
 
     /** Lessons for a looked-up word (empty while loading). */

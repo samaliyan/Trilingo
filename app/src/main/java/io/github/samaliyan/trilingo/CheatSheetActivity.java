@@ -65,7 +65,7 @@ public final class CheatSheetActivity extends Activity {
             t.setText(names[i]);
             t.setContentDescription(getString(R.string.grammar_tab_desc, names[i]));
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(ui.dp(40));
+            t.setMinHeight(ui.dp(48));
             t.setClickable(true);
             t.setFocusable(true);
             t.setOnClickListener(v -> {

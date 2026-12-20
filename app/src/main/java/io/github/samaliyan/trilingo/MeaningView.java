@@ -117,17 +117,20 @@ final class MeaningView {
         // not started at all when another word is shown by the time its turn comes (words looked up quickly)
         Net.run(Net.MEANINGS, () -> k.equals(shownKey), () -> MeaningSource.loadText(l, Net::get, Lexicon.resolver()), (m, err) -> {
             loadingText.remove(k);
-            if (act.isDestroyed()) return;
+            // kept for this session, unless a source did not answer: then the next look tries again. Kept first,
+            // also when the screen is gone by now (turned: the new screen shows it at once, not loaded again)
+            if (m != null && !m.incomplete) TEXTS.put(k, m);
+            if (act.isFinishing() || act.isDestroyed()) return;
             if (err instanceof java.util.concurrent.CancellationException) {
                 // skipped, but the word is on screen again: loaded now
                 if (k.equals(shownKey)) fill(l, shownPicture, shownMeaning);
                 return;
             }
-            // kept for this session, unless a source did not answer: then the next look tries again
-            if (m != null && !m.incomplete) TEXTS.put(k, m);
             if (!k.equals(shownKey)) return;
             LinearLayout pb = shownPicture, mb = shownMeaning;
-            if (m == null) {
+            // nothing, or no explanation because a dictionary did not answer (only a picture found): the
+            // failure with Retry, not "No dictionary entry"
+            if (MeaningSource.failedToLoad(m)) {
                 mb.removeAllViews();
                 mb.addView(note(act.getString(R.string.meaning_failed), true, () -> fill(l, pb, mb)));
                 return;
@@ -146,7 +149,7 @@ final class MeaningView {
             cached = null;
         }
         if (cached != null) {
-            showPicture(l, cached, shownPicture);
+            showPicture(l, k, cached, shownPicture);
             return;
         }
         if (loadingPicture.contains(k)) return;
@@ -155,14 +158,15 @@ final class MeaningView {
                 () -> MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME,
                         () -> k.equals(shownKey)), (p, err) -> {
             loadingPicture.remove(k);
-            if (act.isDestroyed()) return;
             if (err instanceof java.util.concurrent.CancellationException) {
-                if (k.equals(shownKey)) loadPicture(l, k, text);
+                if (k.equals(shownKey) && !act.isDestroyed()) loadPicture(l, k, text);
                 return;
             }
+            // kept first, also when the screen is gone by now (turned: not looked for again)
             keepPicture(k, text, p);
+            if (act.isFinishing() || act.isDestroyed()) return;
             if (p == null || !k.equals(shownKey)) return;
-            showPicture(l, p, shownPicture);
+            showPicture(l, k, p, shownPicture);
             if (p.incomplete && p.image.isEmpty()) retryPicture(l, k, text);
         });
     }
@@ -192,8 +196,8 @@ final class MeaningView {
                 loadingPicture.remove(k);
                 if (p == null || p.image.isEmpty()) return;
                 keepPicture(k, text, p);
-                if (!k.equals(shownKey) || act.isDestroyed()) return;
-                showPicture(l, p, shownPicture);
+                if (!k.equals(shownKey) || act.isFinishing() || act.isDestroyed()) return;
+                showPicture(l, k, p, shownPicture);
             });
         }, 4000);
     }
@@ -211,10 +215,13 @@ final class MeaningView {
         host.meaningShown(l, m);
     }
 
-    /** The picture found ({@code p}: see MeaningSource.loadPicture), or the app's own drawing of a number, day … */
-    private void showPicture(Lookup l, Meaning p, LinearLayout pictureBox) {
+    /**
+     * The picture found ({@code p}: see MeaningSource.loadPicture, kept under {@code k}), or the app's own
+     * drawing of a number, day …
+     */
+    private void showPicture(Lookup l, String k, Meaning p, LinearLayout pictureBox) {
         pictureBox.removeAllViews();
-        if (!p.image.isEmpty()) picture(p, pictureBox);
+        if (!p.image.isEmpty()) picture(k, p, pictureBox);
         else if (Resolver.NUMBER.equals(l.service)) numberPicture(l, pictureBox);
         else {
             Topics topics = Topics.get();
@@ -225,7 +232,7 @@ final class MeaningView {
 
     // ------------------------------------------------------------------ picture
 
-    private void picture(Meaning m, LinearLayout box) {
+    private void picture(String k, Meaning m, LinearLayout box) {
         String url = Meaning.fileUrl(m.image, 400);
         LinearLayout card = new LinearLayout(act);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -260,7 +267,13 @@ final class MeaningView {
             card.setVisibility(View.VISIBLE);
         } else {
             Net.run(() -> Net.bitmap(url, 700), (b, err) -> {
-                if (b == null || act.isDestroyed()) return;            // no picture: nothing is shown
+                if (b == null) {
+                    // no picture: nothing is shown, and the choice is forgotten, so the next look searches again
+                    // (else a picture that did not download stayed missing for up to 20 hours)
+                    if (PICTURES.get(k) == m) PICTURES.remove(k);
+                    return;
+                }
+                if (act.isFinishing() || act.isDestroyed()) return;
                 img.setImageBitmap(b);
                 card.setVisibility(View.VISIBLE);
             });
@@ -413,8 +426,22 @@ final class MeaningView {
 
     private void zoom(String url) {
         Bitmap b = Net.cachedBitmap(url);
-        if (b == null) return;
+        if (b == null || act.isFinishing() || act.isDestroyed()) return;
         Dialog d = new Dialog(act, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        // closed with its screen (turned, or closed while the picture is shown): a dialog left open on a
+        // destroyed screen is a leaked window
+        android.app.Application.ActivityLifecycleCallbacks closer = new LifecycleAdapter() {
+            @Override public void onActivityDestroyed(Activity a) {
+                if (a != act) return;
+                try {
+                    d.dismiss();
+                } catch (RuntimeException ignored) {
+                    // its window is already gone
+                }
+            }
+        };
+        act.getApplication().registerActivityLifecycleCallbacks(closer);
+        d.setOnDismissListener(x -> act.getApplication().unregisterActivityLifecycleCallbacks(closer));
         ImageView big = new ImageView(act);
         big.setImageBitmap(b);
         big.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -424,6 +451,23 @@ final class MeaningView {
         d.requestWindowFeature(Window.FEATURE_NO_TITLE);
         d.setContentView(big);
         d.show();
+    }
+
+    /** Activity lifecycle callbacks that do nothing, for one that needs only a single event. */
+    private abstract static class LifecycleAdapter implements android.app.Application.ActivityLifecycleCallbacks {
+        @Override public void onActivityCreated(Activity a, android.os.Bundle b) { }
+
+        @Override public void onActivityStarted(Activity a) { }
+
+        @Override public void onActivityResumed(Activity a) { }
+
+        @Override public void onActivityPaused(Activity a) { }
+
+        @Override public void onActivityStopped(Activity a) { }
+
+        @Override public void onActivitySaveInstanceState(Activity a, android.os.Bundle b) { }
+
+        @Override public void onActivityDestroyed(Activity a) { }
     }
 
     // ------------------------------------------------------------------ meaning
@@ -505,9 +549,13 @@ final class MeaningView {
         }
 
         TextView src = ui.text(11, ui.sub, Ui.REGULAR);
-        if (Meaning.NOTE_WIKIPEDIA.equals(m.note)) src.setText(R.string.meaning_source_wikipedia);
-        else if (Meaning.NOTE_WORDS.equals(m.note) || Meaning.NOTE_TRANSLATION.equals(m.note)) src.setText(R.string.meaning_source_dictionary);
-        else src.setText(l.source == Lang.EN || Meaning.NOTE_ENGLISH.equals(m.note) ? R.string.meaning_source_en : R.string.meaning_source_wiktionary);
+        // where the explanations really come from (the words of a text too: each from the online dictionaries)
+        switch (Meaning.sourceOf(m.note, l.source)) {
+            case Meaning.SOURCE_WIKIPEDIA: src.setText(R.string.meaning_source_wikipedia); break;
+            case Meaning.SOURCE_APP: src.setText(R.string.meaning_source_app); break;
+            case Meaning.SOURCE_EN: src.setText(R.string.meaning_source_en); break;
+            default: src.setText(R.string.meaning_source_wiktionary);
+        }
         LinearLayout.LayoutParams sp = full();
         sp.topMargin = ui.dp(12);
         card.addView(src, sp);
@@ -580,6 +628,7 @@ final class MeaningView {
         }
         if (hidden > 0) {
             TextView more = ui.pill(act.getResources().getQuantityString(R.plurals.more_meanings, hidden, hidden), false);
+            more.setMinHeight(ui.dp(48));
             more.setOnClickListener(v -> renderSenses(box, lang, m, true));
             LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             mp.topMargin = ui.dp(12);
@@ -677,7 +726,7 @@ final class MeaningView {
                 TextView c = ui.line(15, ui.text, Ui.MEDIUM);
                 c.setText(w);
                 c.setGravity(Gravity.CENTER);
-                c.setMinHeight(ui.dp(40));
+                c.setMinHeight(ui.dp(48));                      // the smallest reliable touch target
                 c.setPadding(ui.dp(14), 0, ui.dp(14), 0);
                 c.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 20), 20));
                 c.setContentDescription(act.getString(R.string.suggestion_desc, w));
@@ -708,7 +757,8 @@ final class MeaningView {
             b.append(w);
             b.setSpan(new ClickableSpan() {
                 @Override public void onClick(View v) {
-                    host.openWord(w);
+                    // a shortened list of combinations: its first phrase, not the whole list
+                    host.openWord(Meaning.lookupOf(w));
                 }
 
                 @Override public void updateDrawState(TextPaint ds) {
@@ -755,6 +805,7 @@ final class MeaningView {
         row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         if (retry) {
             TextView b = ui.pill(act.getString(R.string.retry), false);
+            b.setMinHeight(ui.dp(48));
             b.setOnClickListener(v -> again.run());
             row.addView(b);
         }

@@ -70,8 +70,39 @@ final class Meaning {
      */
     String note = "", noteWord = "";
     static final String NOTE_NUMBER = "number";
+    // NOTE_ENGLISH and NOTE_TRANSLATION are not made by MeaningSource now (the meaning section stays in the
+    // word's own language); the screen still knows how to show them.
     static final String NOTE_BASE = "base", NOTE_WIKIPEDIA = "wikipedia", NOTE_ENGLISH = "english", NOTE_WORDS = "words",
             NOTE_TRANSLATION = "translation";
+
+    /** Where the explanations shown come from, for the line under them: see {@link #sourceOf}. */
+    static final String SOURCE_EN = "en", SOURCE_WIKTIONARY = "wiktionary", SOURCE_WIKIPEDIA = "wikipedia",
+            SOURCE_APP = "app";
+
+    /**
+     * The source of a meaning with {@code note} for a word of {@code lang}: Wikipedia's article; a number the app
+     * worked out itself; else the dictionaries. The words of a text are each explained from the same online
+     * dictionaries as a single word (English: Free Dictionary API and Wiktionary; German, Persian: Wiktionary),
+     * not from the app's own dictionary, and are credited so (CC BY-SA).
+     */
+    static String sourceOf(String note, Lang lang) {
+        if (NOTE_WIKIPEDIA.equals(note)) return SOURCE_WIKIPEDIA;
+        if (NOTE_NUMBER.equals(note)) return SOURCE_APP;
+        return lang == Lang.EN || NOTE_ENGLISH.equals(note) ? SOURCE_EN : SOURCE_WIKTIONARY;
+    }
+
+    /**
+     * What a tapped word combination looks up: the combination itself, or for one that lists several
+     * ("ein Haus bauen, kaufen, mieten …", shortened by {@link #germanCollocations}) its first phrase, which
+     * is a real phrase; the whole list would be a lookup of nothing.
+     */
+    static String lookupOf(String chip) {
+        String c = Text.clean(chip);
+        if (c.endsWith("…")) c = c.substring(0, c.length() - 1).trim();
+        int comma = c.indexOf(',');
+        if (comma > 0) c = c.substring(0, comma).trim();
+        return c.isEmpty() ? Text.clean(chip) : c;
+    }
 
     Meaning(Lang lang, String word) {
         this.lang = lang;
@@ -1203,6 +1234,13 @@ final class Meaning {
         }
     }
 
+    /** A picture address of Wikimedia Commons (free to show with credit); not one of a single Wikipedia's own files. */
+    static boolean commonsFile(String url) {
+        String u = url == null ? "" : url.toLowerCase(Locale.ROOT);
+        if (!u.contains("upload.wikimedia.org/wikipedia/")) return !u.isEmpty();
+        return u.contains("upload.wikimedia.org/wikipedia/commons/");
+    }
+
     /** The thumbnail of a Wikipedia article, or "" (no article, a list of meanings, or no picture). */
     @SuppressWarnings("unchecked")
     static String wikipediaImage(String body) {
@@ -1220,6 +1258,9 @@ final class Meaning {
             // unless the file is named after the article's own word: then the drawing is of the thing itself
             // (Triangle → Triangle_illustration.svg, Map → World_map.jpg, Diagram → …diagram…)
             boolean drawing = src.toLowerCase(Locale.ROOT).contains(".svg") || diagram(file) || symbolic(file);
+            // only a free file of Wikimedia Commons (…/wikipedia/commons/…): a file kept by one Wikipedia
+            // alone (…/wikipedia/en/…) may be non-free (a logo, a film poster) and is not shown in the app
+            if (!commonsFile(src)) return "";
             if (drawing && !wantsDrawing(file, s(m, "title"))) return "";
             return src;
         } catch (RuntimeException e) {

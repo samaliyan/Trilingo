@@ -42,6 +42,13 @@ public class DataSafetyTest {
         autoBackupHash();
         damagedNotice();
         saveFailing();
+        tmpRecovered();
+        damagedHeld();
+        undoRemove();
+        folderScope();
+        mergeFolderCase();
+        emptyWord();
+        backupProblems();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -374,5 +381,147 @@ public class DataSafetyTest {
         new File(dir, "missing-folder").mkdirs();
         FileStore.save(bad, "{}");
         ok(!FileStore.saveFailing(), "a good save clears it");
+    }
+
+    // ------------------------------------------------------------------ fixes of round 3
+
+    static String text(File f) throws IOException {
+        return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
+    }
+
+    /** The main file missing, the newest text only in .tmp: read takes it, the next write puts it in place first. */
+    static void tmpRecovered() throws IOException {
+        File dir = temp("tmp");
+        File f = new File(dir, "notebook.json"), tmp = new File(dir, "notebook.json.tmp");
+        Files.write(tmp.toPath(), "newest".getBytes(StandardCharsets.UTF_8));
+        eq("newest", FileStore.read(f), "read takes the .tmp of an unfinished save");
+        ok(FileStore.write(f, "next"), "the next write works");
+        eq("next", text(f), "the main file has the next text");
+        ok(!tmp.exists(), "no .tmp left");
+        // a write that cannot put its file in place leaves the old file as it is (it was deleted before)
+        File d = new File(dir, "busy.json");
+        ok(d.mkdirs() && new File(d, "inside").createNewFile(), "a target that cannot be replaced");
+        ok(!FileStore.write(d, "x"), "the write fails");
+        ok(new File(d, "inside").isFile(), "the old one is untouched");
+        String[] left = dir.list((x, n) -> n.startsWith("busy.json.tmp"));
+        eq(0, left == null ? -1 : left.length, "no temporary file left behind");
+        // a damaged .tmp (the only text) is kept aside too
+        File g = new File(dir, "history.json");
+        Files.write(new File(dir, "history.json.tmp").toPath(), "{ bad".getBytes(StandardCharsets.UTF_8));
+        FileStore.keepDamaged(g, T0);
+        ok(FileStore.damagedCopy(g) != null && "{ bad".equals(text(FileStore.damagedCopy(g))), "the damaged .tmp is kept");
+    }
+
+    /** A damaged file that cannot be kept aside is not overwritten by the next save until it can be. */
+    static void damagedHeld() throws IOException {
+        File dir = temp("held");
+        File f = new File(dir, "notebook.json");
+        Files.write(f.toPath(), "{ broken".getBytes(StandardCharsets.UTF_8));
+        File block = new File(dir, FileStore.DAMAGED_DIR);
+        ok(block.createNewFile(), "no room for the damaged folder (a file in its place)");
+        Notebook nb = new Notebook(f);
+        ok(FileStore.held(f), "kept from being overwritten");
+        nb.save(Lang.DE, "Haus", "house", "", T0);
+        eq("{ broken", text(f), "the save does not destroy the damaged file");
+        ok(FileStore.saveFailing(), "the save is told as failed (the bar of the screens)");
+        ok(block.delete(), "room again");
+        nb.save(Lang.DE, "Tisch", "table", "", T0);
+        ok(!FileStore.held(f), "kept aside now, no longer held");
+        File copy = FileStore.damagedCopy(f);
+        ok(copy != null && "{ broken".equals(text(copy)), "the damaged text is in the damaged folder");
+        ok(new Notebook(f).isSaved(Lang.DE, "Haus") && new Notebook(f).isSaved(Lang.DE, "Tisch"), "then the words are saved");
+        ok(!FileStore.saveFailing(), "saving works again");
+    }
+
+
+    /** Undo of Remove puts the word back without counting it as a new word again. */
+    static void undoRemove() throws IOException {
+        File f = new File(temp("undo"), "notebook.json");
+        long now = System.currentTimeMillis(), old = now - 10 * DAY;
+        long oldDay = Progress.day(old), today = Progress.day(now);
+        Notebook a = new Notebook(f);
+        a.save(Lang.DE, "Haus", "house", "Home", old);
+        Notebook.Card c = a.get(Lang.DE, "Haus");
+        c.reps = 3;
+        c.stability = 12;
+        a.save();
+        Notebook nb = new Notebook(f);                      // a later run of the app
+        eq(1, nb.progress.on(oldDay, Progress.SAVED), "counted on its day");
+        Notebook.Removed r = nb.remove(Lang.DE, "Haus", now);
+        ok(!nb.isSaved(Lang.DE, "Haus"), "removed");
+        nb.undoRemove(r);
+        ok(nb.isSaved(Lang.DE, "Haus"), "back");
+        eq(1, nb.progress.on(oldDay, Progress.SAVED), "not counted again on its old day");
+        eq(0, nb.progress.on(today, Progress.SAVED), "nor today");
+        eq("Home", nb.get(Lang.DE, "Haus").folder, "its folder");
+        eq(3, nb.get(Lang.DE, "Haus").reps, "its review progress");
+        eq(old, nb.get(Lang.DE, "Haus").added, "its date");
+        // a new word of today: removing takes it from today's count, Undo gives it back
+        nb.save(Lang.DE, "Tisch", "table", "", now);
+        eq(1, nb.progress.on(today, Progress.SAVED), "a new word today");
+        Notebook.Removed r2 = nb.remove(Lang.DE, "Tisch", now);
+        eq(0, nb.progress.on(today, Progress.SAVED), "taken back");
+        ok(nb.get(Lang.DE, "Tisch") == null, "a new card without reviews goes");
+        nb.undoRemove(r2);
+        eq(1, nb.progress.on(today, Progress.SAVED), "counted once after Undo");
+        ok(nb.isSaved(Lang.DE, "Tisch"), "back after Undo");
+        eq(now, nb.get(Lang.DE, "Tisch").added, "with its date");
+        ok(new Notebook(f).isSaved(Lang.DE, "Tisch"), "saved to the file");
+    }
+
+    static void folderScope() {
+        eq("folder:Job", Notebook.scopeAfterRename("folder:Work", "Work", "Job"), "the chosen folder follows its name");
+        eq("folder:Work", Notebook.scopeAfterRename("folder:work", "Home", "Work"), "merged into the folder of the scope");
+        eq("folder:Other", Notebook.scopeAfterRename("folder:Other", "Work", "Job"), "another folder stays");
+        eq("lang:de", Notebook.scopeAfterRename("lang:de", "Work", "Job"), "a language stays");
+        eq("", Notebook.scopeAfterDelete("folder:Work", "Work"), "deleted: all words");
+        eq("folder:Other", Notebook.scopeAfterDelete("folder:Other", "Work"), "another folder stays after a delete");
+        Notebook nb = new Notebook(null);
+        nb.addFolder("Work");
+        eq("Job", nb.renameFolder("Work", "Job"), "the new name");
+        eq(null, nb.renameFolder("Job", "Job"), "nothing changed");
+    }
+
+    /** A backup's "work" goes into the "Work" here, with its words. */
+    static void mergeFolderCase() {
+        Notebook from = new Notebook(null);
+        from.save(Lang.DE, "Stift", "pen", "work", T0);
+        from.save(Lang.DE, "Buch", "book", "School", T0);
+        Notebook nb = new Notebook(null);
+        nb.addFolder("Work");
+        nb.save(Lang.DE, "Tisch", "table", "Work", T0);
+        nb.merge(from.toJson());
+        eq(Arrays.asList("Work", "School"), nb.folders(), "one folder of each name");
+        eq("Work", nb.get(Lang.DE, "Stift").folder, "the backup's word in the folder here");
+        eq(2, nb.count("Work"), "both words in it");
+        eq(0, nb.count("work"), "none left under the other case");
+    }
+
+    static void emptyWord() {
+        Notebook nb = new Notebook(null);
+        nb.merge("{\"folders\":[],\"cards\":[{\"l\":\"de\",\"w\":\"\",\"s\":1},{\"l\":\"de\",\"w\":\"  \",\"s\":1},"
+                + "{\"l\":\"de\",\"w\":\"Haus\",\"s\":1}]}");
+        eq(1, nb.count(null), "a card without a word is not read");
+    }
+
+    static void backupProblems() {
+        String newer = "{\"kind\":\"" + Backup.KIND + "\",\"format\":" + (Backup.FORMAT + 1) + "}";
+        Throwable e = null;
+        try {
+            Backup.read(newer);
+        } catch (RuntimeException x) {
+            e = x;
+        }
+        eq(Backup.NEWER, Backup.problem(e), "a newer version's backup");
+        e = null;
+        try {
+            Backup.read("hello");
+        } catch (RuntimeException x) {
+            e = x;
+        }
+        eq(Backup.NOT_BACKUP, Backup.problem(e), "not a backup");
+        eq(Backup.TOO_BIG, Backup.problem(new Backup.TooBig(false)), "too big");
+        eq(Backup.NO_MEMORY, Backup.problem(new Backup.TooBig(true)), "not in memory");
+        eq(Backup.UNREADABLE, Backup.problem(new IOException("offline")), "could not be read");
     }
 }

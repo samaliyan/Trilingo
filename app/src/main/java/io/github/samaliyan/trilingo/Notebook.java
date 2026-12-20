@@ -79,10 +79,11 @@ final class Notebook {
         return true;
     }
 
-    void renameFolder(String from, String to) {
+    /** Renames a folder; returns the name it has now (null: nothing changed). */
+    String renameFolder(String from, String to) {
         String n = Text.clean(to);
         int i = folders.indexOf(from);
-        if (i < 0 || n.isEmpty() || n.equals(from)) return;
+        if (i < 0 || n.isEmpty() || n.equals(from)) return null;
         // to the name of another folder (in any case, as addFolder sees it): the two become one, under the
         // name typed now; only the case of this folder's own name changed ("work" → "Work"): renamed
         int j = -1;
@@ -97,6 +98,23 @@ final class Notebook {
         }
         for (Card c : cards.values()) if (from.equals(c.folder)) c.folder = n;
         save();
+        return n;
+    }
+
+    /**
+     * Review's chosen scope ("folder:<name>", see Store.reviewScope) after the folder {@code from} was renamed
+     * to {@code to}: the folder's new name, also when it was the other folder that the two became one under;
+     * any other scope stays.
+     */
+    static String scopeAfterRename(String scope, String from, String to) {
+        if (scope == null || to == null || !scope.startsWith("folder:")) return scope;
+        String f = scope.substring(7);
+        return f.equals(from) || f.equalsIgnoreCase(to) ? "folder:" + to : scope;
+    }
+
+    /** Review's scope after the folder {@code name} was deleted: all words when it was that folder. */
+    static String scopeAfterDelete(String scope, String name) {
+        return scope != null && scope.equals("folder:" + name) ? "" : scope;
     }
 
     /** Removes the folder; its words stay saved, without a folder. */
@@ -141,16 +159,72 @@ final class Notebook {
     }
 
     void unsave(Lang l, String word) {
+        remove(l, word, System.currentTimeMillis());
+    }
+
+    /**
+     * What {@link #remove} did to one word, so that Undo ({@link #undoRemove}) puts back exactly that: the same
+     * card (its review progress, date, folder) and the day's count only if it was taken from it.
+     */
+    static final class Removed {
+        final Card card;
+        final boolean wasSaved, uncounted, dropped;
+        final String folder;
+        final Long savedOnDay;
+        final long at;
+
+        Removed(Card card, boolean wasSaved, boolean uncounted, boolean dropped, Long savedOnDay, long at) {
+            this.card = card;
+            this.wasSaved = wasSaved;
+            this.uncounted = uncounted;
+            this.dropped = dropped;
+            this.folder = card.folder;
+            this.savedOnDay = savedOnDay;
+            this.at = at;
+        }
+    }
+
+    /** As {@link #unsave}; returns what was done (null: the word was not there), for {@link #undoRemove}. */
+    Removed remove(Lang l, String word, long now) {
         Card c = get(l, word);
-        if (c == null) return;
+        if (c == null) return null;
         // a word saved today and taken back is no new word of today (a star tapped twice counts once at most)
-        long now = System.currentTimeMillis();
         long today = Progress.day(now);
         Long on = savedOn.remove(c.key());
         boolean countedToday = on != null ? on == today : c.reps == 0 && Progress.day(c.added) == today;
-        if (c.saved && countedToday && progress.on(today, Progress.SAVED) > 0) progress.add(now, Progress.SAVED, -1);
+        boolean uncounted = c.saved && countedToday && progress.on(today, Progress.SAVED) > 0;
+        if (uncounted) progress.add(now, Progress.SAVED, -1);
+        Removed r = new Removed(c, c.saved, uncounted, c.reps == 0, on, now);
         c.saved = false;
         if (c.reps == 0) cards.remove(c.key());
+        save();
+        return r;
+    }
+
+    /**
+     * Undoes {@link #remove}: the word is saved again as it was, without counting it as a new word a second
+     * time (an old word was never taken from today's count; a word of today gets back the one taken).
+     */
+    void undoRemove(Removed r) {
+        if (r == null) return;
+        Card c = r.card;
+        Card now = cards.get(c.key());
+        // saved again meanwhile (another screen, an import): that save stands and was counted itself
+        if (now != null && now.saved) return;
+        if (now != null && now != c) {
+            if (r.wasSaved) {
+                now.saved = true;
+                now.folder = r.folder;
+            }
+        } else {
+            if (now == null) cards.put(c.key(), c);
+            c.saved = r.wasSaved;
+            c.folder = r.folder;
+            now = c;
+        }
+        if (now.saved && !now.folder.isEmpty() && !folders.contains(now.folder)) folders.add(now.folder);
+        if (r.uncounted) progress.add(r.at, Progress.SAVED, 1);
+        if (r.savedOnDay != null) savedOn.put(c.key(), r.savedOnDay);
         save();
     }
 
@@ -291,9 +365,18 @@ final class Notebook {
         Notebook other = new Notebook(null);
         other.read(json);
         int added = 0;
-        for (String f : other.folders) if (!folders.contains(f)) folders.add(f);
+        // folders as addFolder sees them, whatever the case: "work" of the backup goes into the "Work" here
+        Map<String, String> sameFolder = new HashMap<>();
+        for (String f : other.folders) {
+            String have = folderNamed(f);
+            if (have == null) folders.add(f);
+            else if (!have.equals(f)) sameFolder.put(f, have);
+        }
         progress.merge(other.progress);             // the days learned (streak, charts)
         for (Card o : other.cards.values()) {
+            String mapped = sameFolder.get(o.folder);
+            if (mapped == null && !o.folder.isEmpty() && !folders.contains(o.folder)) mapped = folderNamed(o.folder);
+            if (mapped != null) o.folder = mapped;
             Card c = cards.get(o.key());
             if (c == null) {
                 cards.put(o.key(), o);
@@ -324,6 +407,12 @@ final class Notebook {
         }
         save();
         return added;
+    }
+
+    /** The folder of this name in any case ("work" finds "Work"); null when there is none. */
+    private String folderNamed(String name) {
+        for (String f : folders) if (f.equalsIgnoreCase(name)) return f;
+        return null;
     }
 
     /** The number of saved words of a folder (as {@code saved(folder).size()}, without making and sorting the list). */
@@ -710,7 +799,7 @@ final class Notebook {
                 Map<String, Object> x = Json.obj(o);
                 Lang l = x == null ? null : Lang.of(Json.str(x, "l"));
                 String w = x == null ? null : Json.str(x, "w");
-                if (l == null || w == null) continue;
+                if (l == null || w == null || w.trim().isEmpty()) continue;   // no word: nothing to show or review
                 Card c = new Card();
                 c.lang = l;
                 c.word = w;

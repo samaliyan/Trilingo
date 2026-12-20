@@ -3,6 +3,7 @@ package io.github.samaliyan.trilingo;
 import android.app.Activity;
 import android.text.InputType;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
@@ -107,9 +108,13 @@ final class GrammarQuiz {
         b.addView(field, Page.full(ui.dp(10), 0));
         TextView check = ui.pill(a.getString(R.string.gq_check), true);
         TextView result = result(a, ui);
+        // answered once: a hardware Enter sends the editor action on key down and on key up, a quick second tap
+        // on Check comes before it is hidden
+        boolean[] answered = {false};
         Runnable go = () -> {
             String given = field.getText().toString().trim();
-            if (given.isEmpty()) return;
+            if (given.isEmpty() || answered[0]) return;
+            answered[0] = true;
             boolean ok = Exercises.foldAnswer(given, false).equals(Exercises.foldAnswer(correct, false));
             field.setEnabled(false);
             check.setEnabled(false);
@@ -125,10 +130,10 @@ final class GrammarQuiz {
         };
         check.setOnClickListener(v -> go.run());
         field.setOnEditorActionListener((v, id, ev) -> {
-            go.run();
+            if (ev == null || ev.getAction() == KeyEvent.ACTION_DOWN) go.run();
             return true;
         });
-        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
         cp.topMargin = ui.dp(10);
         b.addView(check, cp);
         b.addView(result, Page.full(ui.dp(10), 0));

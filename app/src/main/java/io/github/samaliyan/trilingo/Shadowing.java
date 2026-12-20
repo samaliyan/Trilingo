@@ -41,6 +41,22 @@ final class Shadowing {
     /** How a written word was heard. SKIPPED: the app is not sure how it is said, so it is not scored. */
     static final int MISSED = 0, CLOSE = 1, RIGHT = 2, SKIPPED = -1;
 
+    /** A word of a sentence as the shadowing screen marks it: one mark of {@link Result#marks} each, in order. */
+    static final Pattern MARKED_WORD = Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*");
+
+    /**
+     * The words of {@code text} marked {@code mark} in {@code marks} (as the screen colours them), in order: said
+     * in words for TalkBack, which does not see the colours.
+     */
+    static List<String> wordsMarked(String text, int[] marks, int mark) {
+        List<String> out = new ArrayList<>();
+        if (text == null || marks == null) return out;
+        Matcher m = MARKED_WORD.matcher(text);
+        int i = 0;
+        while (m.find() && i < marks.length) if (marks[i++] == mark) out.add(m.group());
+        return out;
+    }
+
     static final class Result {
         /** The words of the sentence as they stand ({@link Stories#words}), and how each was heard. */
         final List<String> words;

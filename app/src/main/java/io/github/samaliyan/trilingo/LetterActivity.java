@@ -19,7 +19,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.util.Calendar;
 import java.util.Map;
 
 /**
@@ -283,23 +282,16 @@ public final class LetterActivity extends Activity {
 
     /** The phone's calendar app with a new event filled in: a deadline all day, an appointment at its time. */
     private void calendar(Letters.Date d, int[] ymd, Letters.Report r) {
-        Calendar cal = Calendar.getInstance();
-        cal.clear();
-        cal.set(ymd[0], ymd[1] - 1, ymd[2], 9, 0);
         boolean allDay = d.time.isEmpty();
-        if (!allDay) {
-            String[] hm = d.time.split(":");
-            cal.set(Calendar.HOUR_OF_DAY, Integer.parseInt(hm[0]));
-            cal.set(Calendar.MINUTE, Integer.parseInt(hm[1]));
-        }
+        long[] when = Letters.eventTimes(ymd, d.time, java.util.TimeZone.getDefault());
         String from = r.senderNames.isEmpty() ? "" : r.senderNames.get(0);
         String title = getString(d.kind == Letters.Date.DEADLINE ? R.string.letter_deadline : R.string.letter_appointment)
                 + (from.isEmpty() ? "" : " · " + from);
         StringBuilder desc = new StringBuilder(d.context);
         for (String ref : r.references) desc.append('\n').append(ref);
         Intent it = new Intent(Intent.ACTION_INSERT).setData(CalendarContract.Events.CONTENT_URI)
-                .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, cal.getTimeInMillis())
-                .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, cal.getTimeInMillis() + (allDay ? 86_400_000L : 3_600_000L))
+                .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, when[0])
+                .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, when[1])
                 .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, allDay)
                 .putExtra(CalendarContract.Events.TITLE, title)
                 .putExtra(CalendarContract.Events.DESCRIPTION, desc.toString());

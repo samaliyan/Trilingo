@@ -37,6 +37,37 @@ final class Examples {
         }
     }
 
+    /**
+     * {@code f} applied to every example, up to {@code threads} at a time, the results in the list's order: the
+     * sentences missing a translation are translated together, not one after the other (nine sentences one by
+     * one kept the panel waiting for many seconds). An example whose {@code f} fails, or is not reached because
+     * the thread was interrupted, stays as it is.
+     */
+    static List<Example> eachAtOnce(List<Example> list, int threads, java.util.function.UnaryOperator<Example> f) {
+        List<Example> out = new ArrayList<>(list);
+        if (list.isEmpty()) return out;
+        java.util.concurrent.ExecutorService pool =
+                java.util.concurrent.Executors.newFixedThreadPool(Math.max(1, Math.min(threads, list.size())));
+        try {
+            List<java.util.concurrent.Future<Example>> done = new ArrayList<>();
+            for (Example e : list) done.add(pool.submit(() -> f.apply(e)));
+            for (int i = 0; i < done.size(); i++) {
+                try {
+                    Example x = done.get(i).get();
+                    if (x != null) out.set(i, x);
+                } catch (java.util.concurrent.ExecutionException e) {
+                    // this sentence with the translations it has
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
+            }
+        } finally {
+            pool.shutdownNow();
+        }
+        return out;
+    }
+
     static String code(Lang l) {
         switch (l) {
             case EN: return "eng";

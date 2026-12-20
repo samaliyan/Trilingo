@@ -866,6 +866,32 @@ final class Letters {
         return at;
     }
 
+    /**
+     * {begin, end} in milliseconds of a calendar event on {@code ymd}: at {@code time} ("14:30") for an hour in
+     * {@code zone}, or, with no time, the whole day. Calendars store an all-day event from midnight UTC to
+     * the next midnight UTC (an event starting at 9:00 local time showed on the wrong day or over two days).
+     */
+    static long[] eventTimes(int[] ymd, String time, java.util.TimeZone zone) {
+        boolean allDay = time == null || time.isEmpty();
+        java.util.Calendar cal = java.util.Calendar.getInstance(allDay ? java.util.TimeZone.getTimeZone("UTC") : zone);
+        cal.clear();
+        cal.set(ymd[0], ymd[1] - 1, ymd[2], 0, 0, 0);
+        if (allDay) {
+            long begin = cal.getTimeInMillis();
+            cal.add(java.util.Calendar.DAY_OF_MONTH, 1);
+            return new long[]{begin, cal.getTimeInMillis()};
+        }
+        String[] hm = time.split(":");
+        try {
+            cal.set(java.util.Calendar.HOUR_OF_DAY, Integer.parseInt(hm[0].trim()));
+            cal.set(java.util.Calendar.MINUTE, hm.length > 1 ? Integer.parseInt(hm[1].trim()) : 0);
+        } catch (NumberFormatException e) {
+            cal.set(java.util.Calendar.HOUR_OF_DAY, 9);        // a time that cannot be read: the morning
+        }
+        long begin = cal.getTimeInMillis();
+        return new long[]{begin, begin + 3_600_000L};
+    }
+
     /** {year, month, day} of a date as the report writes it ("05.03.2027", "20. Januar 2027"); null if none. */
     static int[] ymd(String date) {
         if (date == null) return null;

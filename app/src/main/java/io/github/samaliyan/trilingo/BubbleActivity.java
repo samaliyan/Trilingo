@@ -85,10 +85,12 @@ public final class BubbleActivity extends Activity {
             if (t.isEmpty()) Toast.makeText(this, R.string.clipboard_empty, Toast.LENGTH_SHORT).show();
             else setText(t);
         });
-        head.addView(paste, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        paste.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+        head.addView(paste, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         ImageButton close = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.close));
         close.setOnClickListener(v -> finish());
-        head.addView(close, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        close.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+        head.addView(close, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         card.addView(head);
 
         input = new EditText(this);
@@ -335,7 +337,8 @@ public final class BubbleActivity extends Activity {
             if (voiceAnswered && Speech.has(r.lang)) {
                 ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, r.lang.label));
                 say.setOnClickListener(v -> Speech.speak(this, r.text, r.lang));
-                row.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+                say.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+                row.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
             }
             ImageButton copy = ui.iconButton(Icons.Kind.COPY, ui.sub, getString(R.string.copy_lang, r.lang.label));
             copy.setOnClickListener(v -> {
@@ -343,7 +346,8 @@ public final class BubbleActivity extends Activity {
                 if (cm != null) cm.setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), r.text));
                 if (Build.VERSION.SDK_INT < 33) Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show();
             });
-            row.addView(copy, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+            copy.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+            row.addView(copy, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
             LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             rp.topMargin = ui.dp(10);
             results.addView(row, rp);

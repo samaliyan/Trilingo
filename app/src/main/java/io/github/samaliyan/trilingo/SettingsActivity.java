@@ -73,6 +73,7 @@ public final class SettingsActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (updater != null) updater.resume();
         if (wantBubble) {
             wantBubble = false;
             if (BubbleService.canDraw(this)) enableBubble();
@@ -217,10 +218,12 @@ public final class SettingsActivity extends Activity {
         final android.content.ContentResolver cr = getContentResolver();
         final android.content.Context app = getApplicationContext();
         final int gen = ++restoreGen;
-        Net.run(() -> readBackup(cr, uri), (b, error) -> {
+        // on the backup's own threads, not the lookups' pool: a cloud file that does not answer (offline) must
+        // not hold up looking up words
+        Net.run(AutoBackupWriter.POOL, null, () -> readBackup(cr, uri), (b, error) -> {
             if (gen != restoreGen) return;   // Settings was left meanwhile: no question later
             if (b == null) {
-                if (sayIfNot) Toast.makeText(app, R.string.restore_not_backup, Toast.LENGTH_LONG).show();
+                if (sayIfNot) Toast.makeText(app, restoreProblem(error), Toast.LENGTH_LONG).show();
                 else {
                     SettingsActivity a = live.get();     // the automatic one cannot be read: the user picks a file
                     if (a != null && !a.isFinishing() && !a.isDestroyed()) a.restore();
@@ -279,12 +282,23 @@ public final class SettingsActivity extends Activity {
             int n, total = 0;
             while ((n = in.read(buf)) > 0) {
                 total += n;
-                if (total > 30 * 1024 * 1024) throw new java.io.IOException("too big");
+                if (total > Backup.MAX_BYTES) throw new Backup.TooBig(false);
                 bo.write(buf, 0, n);
             }
             return Backup.read(bo.toString("UTF-8"));
         } catch (OutOfMemoryError e) {
-            throw new java.io.IOException("too big for memory");
+            throw new Backup.TooBig(true);
+        }
+    }
+
+    /** The message for a backup that could not be read ({@link Backup#problem}). */
+    private static int restoreProblem(Throwable e) {
+        switch (Backup.problem(e)) {
+            case Backup.NEWER: return R.string.restore_newer_version;
+            case Backup.TOO_BIG: return R.string.restore_too_big;
+            case Backup.NO_MEMORY: return R.string.restore_no_memory;
+            case Backup.UNREADABLE: return R.string.restore_unreadable;
+            default: return R.string.restore_not_backup;
         }
     }
 
@@ -415,6 +429,7 @@ public final class SettingsActivity extends Activity {
                     .setMessage(R.string.clear_history_body)
                     .setPositiveButton(R.string.clear_history_short, (d, w) -> {
                         Store.history(this).clear();
+                        Net.clearCache();
                         Store.notebook(this).forgetAllRecent();
                         WidgetProvider.updateAll(this);
                         build();

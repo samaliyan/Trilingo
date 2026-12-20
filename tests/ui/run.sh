@@ -1683,33 +1683,6 @@ tap "Check for updates now"
 shot 26_update_check 0.6
 back
 
-# 15. Self-update from GitHub: an old build (same key) must find the latest release, download and install it
-if [ -f old.apk ] && [ "$API" -lt 30 ]; then
-  log "self-update test skipped on API $API: the published APK has ARM code only (text recognition), and this x86 emulator cannot run ARM code"
-elif [ -f old.apk ]; then
-  adb uninstall "$PKG" > /dev/null
-  adb install old.apk > /dev/null && log "old build installed"
-  adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow
-  adb shell am start -n "$PKG/.MainActivity" > /dev/null
-  sleep 4
-  [ -n "$(nfind "Skip" "^Skip$")" ] && tap "Skip" "^Skip$"          # a new install shows the introduction first
-  wait_for "Update available" "" 90
-  shot 27_update_offered 1
-  tap_any "Update" "UPDATE"
-  for i in $(seq 1 75); do
-    sleep 2
-    p=$(nfind "Update" '^(Update|UPDATE|Install|INSTALL)$')
-    if [ -n "$p" ] && [ -z "$(nfind "Update available")" ]; then break; fi
-  done
-  shot 28_install_confirm 0.5
-  tap_any "Update" "UPDATE" "Install" "INSTALL"
-  sleep 8
-  CODE=$(adb shell dumpsys package "$PKG" | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -n1)
-  if [ -n "$CODE" ] && [ "$CODE" -gt 1 ]; then log "ok: updated in-app to build $CODE"; else fail "in-app update did not install (versionCode=$CODE)"; fi
-else
-  log "self-update test skipped (no signing secret)"
-fi
-
 # 15a. Data safety (1.75): the automatic backup's options in Settings, and the app still starts after a stop.
 # Choosing a folder goes through the system's own picker, which differs between Android versions: only opened and
 # left here (cancelled: the option stays off). A damaged data file cannot be made here (a release build allows
@@ -1823,7 +1796,7 @@ sleep 2
 tap_any "Stop" "STOP"
 scroll_to "role" "^Be the Patient"
 tap "Be the Patient" "^Be the Patient"
-for i in $(seq 1 16); do
+for i in $(seq 1 30); do        # 16 lines now (doctor-appointment); slack for a line tapped twice
   sleep 1.2
   [ -n "$(nfind "summary" "^(You said all your lines\. Well done!|Your lines: [0-9]+% on average)$")" ] && break
   p=$(nfind "I said it" "^(I said it|I SAID IT)$"); if [ -n "$p" ]; then adb shell input tap $p; continue; fi
@@ -1864,6 +1837,36 @@ fi
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi
 adb logcat -d | grep -iE "AndroidRuntime|$PKG" | tail -200 > "$OUT/logcat.txt"
+
+# 17. Self-update from GitHub: an old build (same key) must find the latest release, download and install it.
+# Last on purpose: it uninstalls the build under test (its data goes with it) and ends on the published release,
+# so every other section and the crash check above must run before it.
+if [ -f old.apk ] && [ "$API" -lt 30 ]; then
+  log "self-update test skipped on API $API: the published APK has ARM code only (text recognition), and this x86 emulator cannot run ARM code"
+elif [ -f old.apk ]; then
+  adb uninstall "$PKG" > /dev/null
+  adb install old.apk > /dev/null && log "old build installed"
+  adb shell appops set "$PKG" REQUEST_INSTALL_PACKAGES allow
+  adb shell am start -n "$PKG/.MainActivity" > /dev/null
+  sleep 4
+  [ -n "$(nfind "Skip" "^Skip$")" ] && tap "Skip" "^Skip$"          # a new install shows the introduction first
+  wait_for "Update available" "" 90
+  shot 27_update_offered 1
+  tap_any "Update" "UPDATE"
+  for i in $(seq 1 75); do
+    sleep 2
+    p=$(nfind "Update" '^(Update|UPDATE|Install|INSTALL)$')
+    if [ -n "$p" ] && [ -z "$(nfind "Update available")" ]; then break; fi
+  done
+  shot 28_install_confirm 0.5
+  tap_any "Update" "UPDATE" "Install" "INSTALL"
+  sleep 8
+  CODE=$(adb shell dumpsys package "$PKG" | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -n1)
+  if [ -n "$CODE" ] && [ "$CODE" -gt 1 ]; then log "ok: updated in-app to build $CODE"; else fail "in-app update did not install (versionCode=$CODE)"; fi
+else
+  log "self-update test skipped (no signing secret)"
+fi
+
 rm -f "$OUT/.ui.xml"
 
 log "failures: $FAILS"

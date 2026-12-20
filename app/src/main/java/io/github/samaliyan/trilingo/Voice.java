@@ -93,6 +93,7 @@ final class Voice {
             return;
         }
         if (!url.startsWith("http") && !url.startsWith("//")) {
+            asked++;            // a download still on its way is not played over this file
             playFile(url, otherwise);
             return;
         }
@@ -208,6 +209,9 @@ final class Voice {
     @SuppressWarnings("deprecation")
     private void startRecording() {
         stopPlaying();
+        // a dictionary sound still downloading must not start over the recording, nor the phone's voice be recorded
+        asked++;
+        Speech.stop();
         mine.delete();
         MediaRecorder r = android.os.Build.VERSION.SDK_INT >= 31 ? new MediaRecorder(act) : new MediaRecorder();
         try {
@@ -257,6 +261,7 @@ final class Voice {
     }
 
     void release() {
+        asked++;            // the screen is closing: a download that ends later plays nothing
         stopRecording();
         stopPlaying();
     }

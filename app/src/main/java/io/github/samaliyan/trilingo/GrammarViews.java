@@ -92,7 +92,7 @@ final class GrammarViews {
     /** Pill in the top bar that shows and changes the explanation language. */
     static TextView explainButton(Activity a, Ui ui, Store store, Runnable changed) {
         TextView b = ui.pill(explainName(store.explainLang()), false);
-        b.setMinHeight(ui.dp(36));
+        b.setMinHeight(ui.dp(48));
         b.setContentDescription(a.getString(R.string.explain_in_desc, explainName(store.explainLang())));
         b.setOnClickListener(v -> {
             int cur = store.explainLang() == Lang.FA ? 0 : store.explainLang() == Lang.EN ? 1 : 2;

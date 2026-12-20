@@ -67,6 +67,15 @@ public final class ShadowingActivity extends Activity {
     private int scoring;
     /** Counts the rounds: a score that comes back after a new round began belongs to no sentence of it. */
     private int round;
+    /** The sentences have been read and the round set up ({@link #start}). */
+    private boolean loaded;
+    /**
+     * The recogniser's guesses that came back before the sentences were read again (the screen was made anew
+     * while it was open: dark mode, or the app closed in the background): scored once they are there.
+     */
+    private ArrayList<String> heardEarly;
+    /** The state of before the screen was made anew, kept as it was while the sentences are read again. */
+    private Bundle savedBefore;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -79,6 +88,10 @@ public final class ShadowingActivity extends Activity {
         page = new Page(this, ui, getString(R.string.shadow_title));
         seed = saved == null ? System.nanoTime() : saved.getLong("seed");
         hideText = getPreferences(MODE_PRIVATE).getBoolean("hide", false);
+        savedBefore = saved;
+        // made anew while the recogniser was open: its answer comes to this screen
+        listening = saved != null && saved.getBoolean("listening");
+        if (saved != null) heardEarly = saved.getStringArrayList("heardEarly");
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
@@ -87,6 +100,13 @@ public final class ShadowingActivity extends Activity {
             if (isDestroyed()) return;
             build();
             start(saved);
+            savedBefore = null;
+            loaded = true;
+            if (heardEarly != null) {
+                List<String> h = heardEarly;
+                heardEarly = null;
+                if (at < queue.size()) heard(h);
+            }
         })));
     }
 
@@ -105,6 +125,20 @@ public final class ShadowingActivity extends Activity {
         // and the screen made again would count it a second time. Not when turned, nor while listening (as onStop)
         if (!isChangingConfigurations() && !listening) record();
         super.onSaveInstanceState(out);
+        out.putBoolean("listening", listening);
+        if (!loaded) {
+            // made anew again before the sentences were read: what was saved before is kept as it was
+            if (savedBefore != null) out.putAll(savedBefore);
+            out.putBoolean("listening", listening);
+            out.putStringArrayList("heardEarly", heardEarly);
+            return;
+        }
+        // the try shown, so a screen made anew shows it again
+        if (last != null && at < queue.size()) {
+            out.putStringArrayList("lastWords", new ArrayList<>(last.words));
+            out.putIntArray("lastMarks", last.marks);
+            out.putString("lastHeard", last.heard);
+        }
         out.putLong("seed", seed);
         out.putInt("at", at);
         out.putIntArray("best", best);
@@ -165,6 +199,12 @@ public final class ShadowingActivity extends Activity {
             at = Math.max(0, Math.min(saved.getInt("at"), queue.size()));
         }
         last = null;
+        if (saved != null && at < queue.size()) {
+            ArrayList<String> w = saved.getStringArrayList("lastWords");
+            int[] m = saved.getIntArray("lastMarks");
+            String h = saved.getString("lastHeard");
+            if (w != null && m != null && h != null && m.length == w.size()) last = new Shadowing.Result(w, m, h);
+        }
         render();
         if (saved == null) say(false);
     }
@@ -180,6 +220,8 @@ public final class ShadowingActivity extends Activity {
 
     @SuppressWarnings("deprecation")
     private void listen() {
+        // a second tap while the recogniser opens would open another one and count the sentence twice
+        if (listening || at >= queue.size()) return;
         Speech.stop();
         String tag = lang == Lang.DE ? "de-DE" : "en-US";
         Intent it = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
@@ -187,7 +229,7 @@ public final class ShadowingActivity extends Activity {
         it.putExtra(RecognizerIntent.EXTRA_LANGUAGE, tag);
         it.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, tag);
         it.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
-        it.putExtra(RecognizerIntent.EXTRA_PROMPT, hideText ? getString(R.string.shadow_prompt_hidden) : queue.get(at).text);
+        it.putExtra(RecognizerIntent.EXTRA_PROMPT, hidden() ? getString(R.string.shadow_prompt_hidden) : queue.get(at).text);
         try {
             startActivityForResult(it, SPEECH);
             listening = true;
@@ -200,9 +242,15 @@ public final class ShadowingActivity extends Activity {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request == SPEECH) listening = false;
-        if (request != SPEECH || result != RESULT_OK || data == null || at >= queue.size()) return;
-        List<String> heard = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+        if (request != SPEECH || result != RESULT_OK || data == null) return;
+        ArrayList<String> heard = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
         if (heard == null) heard = new ArrayList<>();
+        // the screen was made anew while the recogniser was open: scored once the sentences are read again
+        if (!loaded) {
+            heardEarly = heard;
+            return;
+        }
+        if (at >= queue.size()) return;
         heard(heard);
     }
 
@@ -320,6 +368,16 @@ public final class ShadowingActivity extends Activity {
         super.onPause();
     }
 
+    /** The phone has no voice for the language: the sentence cannot be heard, only read. */
+    private boolean noVoice() {
+        return voiceAnswered && !Speech.has(lang);
+    }
+
+    /** The text is hidden: the learner repeats from the ear (never without a voice to hear it from). */
+    private boolean hidden() {
+        return hideText && !noVoice();
+    }
+
     private void render() {
         LinearLayout c = page.content;
         c.removeAllViews();
@@ -354,7 +412,7 @@ public final class ShadowingActivity extends Activity {
             sentence.setText(marked(last));
             sentence.setMovementMethod(LinkMovementMethod.getInstance());
             sentence.setHighlightColor(0);
-        } else if (hideText) {
+        } else if (hidden()) {
             sentence.setText(R.string.shadow_hidden);
             sentence.setTextColor(ui.sub);
             sentence.setTextSize(16);
@@ -363,7 +421,7 @@ public final class ShadowingActivity extends Activity {
         }
         card.addView(sentence, Page.full());
         String meaning = l.meaning(explain);
-        if (meaning != null && !meaning.isEmpty() && (!hideText || last != null)) {
+        if (meaning != null && !meaning.isEmpty() && (!hidden() || last != null)) {
             TextView m = ui.text(14, ui.sub, Ui.REGULAR);
             m.setText(meaning);
             Ui.bidi(m);
@@ -382,20 +440,25 @@ public final class ShadowingActivity extends Activity {
             slowly.setOnClickListener(v -> say(true));
             row.addView(slowly, gap());
         }
-        TextView hide = ui.pill(getString(hideText ? R.string.shadow_show : R.string.shadow_hide), false);
-        hide.setOnClickListener(v -> {
-            hideText = !hideText;
-            getPreferences(MODE_PRIVATE).edit().putBoolean("hide", hideText).apply();
-            render();
-        });
-        row.addView(hide, voice ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        android.widget.HorizontalScrollView rowScroll = new android.widget.HorizontalScrollView(this);
-        rowScroll.setHorizontalScrollBarEnabled(false);
-        rowScroll.addView(row);
-        c.addView(rowScroll, Page.full(0, ui.dp(16)));
-        if (voiceAnswered && !voice) {
+        // without a voice the text cannot be hidden: there would be nothing to repeat
+        if (!noVoice()) {
+            TextView hide = ui.pill(getString(hideText ? R.string.shadow_show : R.string.shadow_hide), false);
+            hide.setOnClickListener(v -> {
+                hideText = !hideText;
+                getPreferences(MODE_PRIVATE).edit().putBoolean("hide", hideText).apply();
+                render();
+            });
+            row.addView(hide, voice ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        if (row.getChildCount() > 0) {
+            android.widget.HorizontalScrollView rowScroll = new android.widget.HorizontalScrollView(this);
+            rowScroll.setHorizontalScrollBarEnabled(false);
+            rowScroll.addView(row);
+            c.addView(rowScroll, Page.full(0, ui.dp(16)));
+        }
+        if (noVoice()) {
             TextView t = ui.text(13, ui.sub, Ui.REGULAR);
-            t.setText(R.string.listen_no_voice);
+            t.setText(R.string.shadow_no_voice);
             c.addView(t, Page.full(0, ui.dp(12)));
         }
 
@@ -412,7 +475,7 @@ public final class ShadowingActivity extends Activity {
         if (canListen) {
             LinearLayout mic = ui.actionPill(Icons.Kind.MIC, getString(last == null ? R.string.practice_say : R.string.shadow_again));
             if (last == null || last.judged && last.percent < Shadowing.GOOD) mic.setBackground(ui.ripple(ui.outline(ui.accentSoft, ui.accent, 24), 24));
-            mic.setOnClickListener(v -> listen());
+            mic.setOnClickListener(Ui.once(v -> listen()));
             actions.addView(mic);
         }
         boolean lastOne = at == queue.size() - 1;
@@ -446,6 +509,7 @@ public final class ShadowingActivity extends Activity {
         int[] verdicts = {R.string.shadow_v0, R.string.shadow_v1, R.string.shadow_v2, R.string.shadow_v3};
         TextView score = ui.text(22, band >= 2 ? ui.good : band == 1 ? close() : ui.danger, Ui.MEDIUM);
         score.setText(getString(R.string.shadow_score, last.percent, getString(verdicts[band])));
+        score.setContentDescription(score.getText() + ". " + described(queue.get(at).text, last));
         c.addView(score, Page.full(0, ui.dp(4)));
         if (best[at] > last.percent) {
             TextView b = ui.text(13, ui.sub, Ui.REGULAR);
@@ -463,11 +527,25 @@ public final class ShadowingActivity extends Activity {
         }
     }
 
+    /**
+     * The words the sentence's colours mark, said in words for TalkBack (which does not see the colours). On the
+     * score, not the sentence: the sentence keeps its taps on the words not said right.
+     */
+    private String described(String text, Shadowing.Result r) {
+        StringBuilder d = new StringBuilder();
+        List<String> missed = Shadowing.wordsMarked(text, r.marks, Shadowing.MISSED);
+        List<String> close = Shadowing.wordsMarked(text, r.marks, Shadowing.CLOSE);
+        if (!missed.isEmpty()) d.append(' ').append(getString(R.string.shadow_desc_missed, android.text.TextUtils.join(", ", missed)));
+        if (!close.isEmpty()) d.append(' ').append(getString(R.string.shadow_desc_close, android.text.TextUtils.join(", ", close)));
+        if (missed.isEmpty() && close.isEmpty()) d.append(' ').append(getString(R.string.shadow_desc_all));
+        return d.toString().trim();
+    }
+
     /** The sentence with each word in its colour; a word not said right can be tapped to hear it alone. */
     private CharSequence marked(Shadowing.Result r) {
         String text = queue.get(at).text;
         SpannableStringBuilder b = new SpannableStringBuilder(text);
-        java.util.regex.Matcher m = java.util.regex.Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*").matcher(text);
+        java.util.regex.Matcher m = Shadowing.MARKED_WORD.matcher(text);
         int i = 0;
         while (m.find() && i < r.marks.length) {
             int mark = r.marks[i++];

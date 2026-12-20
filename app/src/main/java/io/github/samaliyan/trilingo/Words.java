@@ -112,7 +112,7 @@ final class Words {
     List<String> complete(String typed, int max) {
         List<String> out = new ArrayList<>();
         String p = fold(lang, Text.clean(typed));
-        if (p.isEmpty()) return out;
+        if (p.isEmpty() || max <= 0) return out;           // no room asked for: nothing (not an exception)
         int lo = lowerBound(p);
         // keep the max most frequent of the matching range
         int[] best = new int[max];
@@ -196,6 +196,9 @@ final class Words {
     private static final String GERMAN = LATIN + "äöüß";
     private static final String PERSIAN = "آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیئ";
 
+    /** Longest word {@link #closest} looks at (longer real words are rare, and slow to check). */
+    static final int MAX_TYPO_LEN = 40;
+
     /**
      * The most frequent known word one typing mistake away (a letter missing, extra, wrong or two letters
      * swapped), for words of 4+ letters; null if the word is known or nothing is close.
@@ -203,7 +206,9 @@ final class Words {
     String closest(String typed) {
         String w = Text.clean(typed).toLowerCase(Locale.ROOT);
         if (lang == Lang.FA) w = Text.unifyPersian(w);
-        if (w.length() < 4 || w.contains(" ") || known(w)) return null;
+        // a very long "word" (pasted text without spaces) has no one-letter fix, and its edits grow with the
+        // cube of its length (a long freeze for 450 letters)
+        if (w.length() < 4 || w.length() > MAX_TYPO_LEN || w.contains(" ") || known(w)) return null;
         String alphabet = lang == Lang.FA ? PERSIAN : lang == Lang.DE ? GERMAN : LATIN;
         int bestRank = Integer.MAX_VALUE;
         for (String c : edits(w, alphabet)) {

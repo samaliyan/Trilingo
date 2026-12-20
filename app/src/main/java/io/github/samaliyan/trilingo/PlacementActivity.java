@@ -48,13 +48,46 @@ public final class PlacementActivity extends Activity {
         explain = store.explainLang();
         Lang l = Lang.of(getIntent().getStringExtra(EXTRA_LANG));
         lang = l == Lang.EN ? Lang.EN : l == Lang.DE ? Lang.DE : store.grammarLang();
+        // made anew (a rotation, dark mode): the language chosen and the test so far stay
+        Lang was = saved == null ? null : Lang.of(saved.getString("lang"));
+        if (was == Lang.EN || was == Lang.DE) lang = was;
+        Placement kept = saved == null ? null : Placement.restore(saved.getIntArray("test"));
+        if (kept != null) {
+            ArrayList<String> ids = saved.getStringArrayList("asked");
+            if (ids != null) asked.addAll(ids);
+            levelSet = saved.getBoolean("levelSet");
+        }
         page = new Page(this, ui, getString(R.string.gx_find_level));
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) intro();
+            if (isDestroyed()) return;
+            if (kept != null && Lexicon.grammar() != null) resume(kept);
+            else intro();
         }));
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putString("lang", lang.code);
+        if (test == null) return;
+        out.putIntArray("test", test.save());
+        out.putStringArrayList("asked", new ArrayList<>(asked));
+        out.putBoolean("levelSet", levelSet);
+    }
+
+    /** Goes on with a kept test: the result when it is over, else a question of its level (the answers count). */
+    private void resume(Placement kept) {
+        exercises = newExercises(Lexicon.grammar());
+        test = kept;
+        next();
+    }
+
+    /** The exercises of the test: tap answers only (GrammarQuiz), no typing, listening or transform cards. */
+    private Exercises newExercises(Grammar g) {
+        return new Exercises(g, Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), random)
+                .allow(Exercises.Question.CHOICE, Exercises.Question.ORDER, Exercises.Question.ARTICLE);
     }
 
     private List<Grammar.Lesson> all() {
@@ -87,7 +120,7 @@ public final class PlacementActivity extends Activity {
             TextView chip = ui.line(15, on ? ui.onAccent : ui.text, Ui.MEDIUM);
             chip.setText(name);
             chip.setGravity(Gravity.CENTER);
-            chip.setMinHeight(ui.dp(44));
+            chip.setMinHeight(ui.dp(48));
             chip.setPadding(ui.dp(18), 0, ui.dp(18), 0);
             chip.setBackground(on ? ui.ripple(ui.round(ui.accent, 22), 22) : ui.ripple(ui.outline(ui.bg, ui.line, 22), 22));
             chip.setContentDescription(getString(R.string.grammar_tab_desc, name));
@@ -111,9 +144,7 @@ public final class PlacementActivity extends Activity {
     private void begin() {
         Grammar g = Lexicon.grammar();
         if (g == null) return;
-        exercises = new Exercises(g, Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), random)
-                    // this screen shows tap answers only (GrammarQuiz): no typing, listening or transform cards
-                    .allow(Exercises.Question.CHOICE, Exercises.Question.ORDER, Exercises.Question.ARTICLE);
+        exercises = newExercises(g);
         test = new Placement();
         asked.clear();
         levelSet = false;
@@ -168,14 +199,19 @@ public final class PlacementActivity extends Activity {
         c.addView(lv, Page.full(0, ui.dp(10)));
         TextView next = ui.pill(getString(R.string.gx_next), true);
         next.setVisibility(View.GONE);
+        boolean[] counted = {false};
         LinearLayout card = GrammarQuiz.card(this, ui, q, getString(R.string.question_n, n), null, explain, (ok, given, correct) -> {
+            if (counted[0]) return;
+            counted[0] = true;
             test.answer(ok);
             next.setVisibility(View.VISIBLE);
             page.scroll.post(() -> page.scroll.smoothScrollTo(0, Math.max(0, next.getBottom() + ui.dp(16) - page.scroll.getHeight())));
         });
         c.addView(card, Page.full(0, ui.dp(14)));
         Feel.appear(card);
-        next.setOnClickListener(v -> next());
+        next.setOnClickListener(v -> {
+            if (counted[0] && page.content.indexOfChild(next) >= 0) next();     // once: a second tap would skip one
+        });
         c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
     }
 

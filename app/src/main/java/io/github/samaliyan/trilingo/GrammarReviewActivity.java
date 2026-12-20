@@ -109,7 +109,7 @@ public final class GrammarReviewActivity extends Activity {
         c.addView(t, Page.full());
         TextView back = ui.pill(getString(R.string.gx_back_to_path), false);
         back.setOnClickListener(v -> finish());
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
         lp.gravity = Gravity.CENTER_HORIZONTAL;
         lp.topMargin = ui.dp(24);
         c.addView(back, lp);

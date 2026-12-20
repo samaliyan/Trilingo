@@ -180,11 +180,20 @@ final class Exercises {
             take(classic, out, now, n, fresh);
         }
         for (Question q : out) seen.add(key(q));
-        if (out.size() < n) out.addAll(mistakes(l.lang, l, n - out.size()));
-        if (out.size() < n && allowed.contains(Question.ORDER)) out.addAll(order(l, n - out.size()));
+        // filled up (asked before or not), but never a question twice in one set
+        if (out.size() < n) addNew(mistakes(l.lang, l, n), out, now, n);              // spares for those in the set
+        if (out.size() < n && allowed.contains(Question.ORDER)) addNew(order(l, n), out, now, n);
         Collections.shuffle(out, rnd);
         tapFirst(out, l);
         return out;
+    }
+
+    /** Adds the questions of {@code from} not in the set yet ({@code now}: their keys), until it has {@code n}. */
+    private void addNew(List<Question> from, List<Question> out, Set<String> now, int n) {
+        for (Question q : from) {
+            if (out.size() >= n) return;
+            if (allowed.contains(q.type) && now.add(key(q))) out.add(q);
+        }
     }
 
     /** Moves questions from {@code from} to {@code out} until it has {@code upTo}; false when none was taken. */
@@ -213,13 +222,17 @@ final class Exercises {
             Collections.swap(out, 0, i);
             return;
         }
-        List<Question> tap = mistakes(l.lang, l, 1);
-        if (tap.isEmpty()) tap = order(l, 1);
+        // one to tap that is not in the set already (it would be asked twice)
+        Set<String> in = new HashSet<>();
+        for (int i = 1; i < out.size(); i++) in.add(key(out.get(i)));
+        List<Question> tap = new ArrayList<>();
+        for (Question q : mistakes(l.lang, l, 3)) if (!in.contains(key(q))) tap.add(q);
+        if (tap.isEmpty()) for (Question q : order(l, 3)) if (!in.contains(key(q))) tap.add(q);
         if (tap.isEmpty()) {
-            for (Question q : listenQuestions(l)) if (allowed.contains(q.type)) { tap.add(q); break; }
+            for (Question q : listenQuestions(l)) if (allowed.contains(q.type) && !in.contains(key(q))) { tap.add(q); break; }
         }
         if (tap.isEmpty()) return;
-        out.set(out.size() - 1, out.get(0));
+        if (out.size() > 1) out.set(out.size() - 1, out.get(0));
         out.set(0, tap.get(0));
     }
 

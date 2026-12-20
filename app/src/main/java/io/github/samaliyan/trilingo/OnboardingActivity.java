@@ -107,6 +107,16 @@ public final class OnboardingActivity extends Activity {
         show(index, true);
     }
 
+    /** Back on a later page goes to the page before (on the first page it leaves, as Skip). */
+    @SuppressWarnings("deprecation")
+    @Override public void onBackPressed() {
+        if (index > 0) {
+            show(index - 1, false);
+            return;
+        }
+        super.onBackPressed();
+    }
+
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt("page", index);
@@ -180,8 +190,8 @@ public final class OnboardingActivity extends Activity {
         l.setText(label);
         l.setGravity(Gravity.CENTER);
         box.addView(l, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER);
+        // the chips wrap onto more rows (large text, a narrow phone) instead of being cut off at the edge
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8), true);
         TextView[] chips = new TextView[names.length];
         Runnable paint = () -> {
             int cur = current.getAsInt();
@@ -206,9 +216,7 @@ public final class OnboardingActivity extends Activity {
                 pick.accept(pos);
                 paint.run();
             });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (k > 0) lp.leftMargin = ui.dp(8);
-            row.addView(c, lp);
+            row.addView(c, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             chips[k] = c;
         }
         paint.run();

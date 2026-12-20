@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.86 — 2026-12-20
+
+A full check of every screen, with many fixes.
+
+- **Correct sentences are no longer "corrected"**: the sentence check marked some correct German as wrong and offered fixes that made it worse ("Er gibt ihr einen Apfel", "Der Film ist zu Ende", "Ich gebe das Buch der Frau", "um ein Uhr", "Es sind viele Leute hier"). Over 2,300 correct sentences from the app's own stories and conversations now get no false correction, and real learner mistakes are still found. A case mistake after "ihm" or "mir" ("Ich gebe ihm der Ball") is now found too. In English, "the last book I have read" and "At last" are no longer marked.
+- **Learn keeps your own words**: "Got it" on a new word no longer moves a word you saved yourself into the course folder or replaces the translation you wrote. Learn now always finds your due words in the language you learn, even with many saved words in other languages. Opening Learn alone no longer counts words as met.
+- **Lesson results are real**: a grammar lesson is no longer marked done just by swiping to its end, and its stars always match what is shown and saved. A lesson with no questions is no longer scheduled for review.
+- **No more freezes**: the first Persian search, opening a big level in Learn, the practice page, very long words and finding the words of a long text no longer stop the screen for a moment.
+- **A wrong article is not a typo**: "den Tisch" for "der Tisch" now counts as wrong, not as almost right.
+- **Double taps**: a fast second tap no longer skips an exercise, counts an answer twice, answers a word-card on the home screen you did not see yet, or opens a screen twice.
+- **Turning the phone keeps your place**: practice, the placement test, mistakes, the lesson summary, dictation, plurals, shadowing, the sentence check, writing and the words of a text now keep what you did when the phone is turned.
+- **Undo after removing a word** now puts the word back exactly as it was, without counting it as a new word a second time.
+- **Safer saving**: a save can no longer lose the only copy of a file, and a damaged file is always kept aside before anything is written over it. Restoring a backup now says why it failed (from a newer version, too big, not readable).
+- **Clearer errors**: no internet is shown as no internet, not as "no dictionary entry", also for a chosen meaning. A meaning that failed to load offers "Try again".
+- **Reader**: Listen can now be stopped and reads long pages to the end. One Persian word in a German or English text no longer turns the text away. Back while a page is loading goes back to the list, and each text has a visible remove button.
+- **Voice**: a voice that never starts no longer leaves a screen loading for ever; coming back to dictation or sound pairs tries the voice again. Recording now stops the voice first, and a downloaded dictionary sound no longer plays over your recording.
+- **Privacy**: offline translation (ML Kit) is no longer started each time the app opens when no offline model was downloaded. "Clear history" now also empties the stored web answers of looked-up words. The scan photo is deleted when you leave Scan. The privacy notes in the README now name every picture and update host, Android's own backup, ML Kit's usage data and the phone's speech recogniser.
+- **Updates**: an install question that could not open while the app was in the background is asked again when you come back.
+- **Easier to tap and to hear**: many small buttons and chips are now at least 48dp; the language chips' letters have enough contrast; TalkBack now reads ticks, answers in sound pairs and the words of a shadowing try.
+- **Calendar**: a letter's deadline is now added as a real all-day event.
+
 ## 1.85 — 2026-12-20
 
 More conversations, example sentences and a faster notebook.

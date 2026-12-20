@@ -18,6 +18,24 @@ final class SpeechRetry {
         QUIET
     }
 
+    /**
+     * How long the engine may take to answer its start (ms). A text-to-speech service that never answers (its
+     * bind hangs) would otherwise leave every screen that waits for it on "Loading…": after this it counts as
+     * failed, and a later call (or {@link Speech#recheck}) starts it again (see {@link #startAgain}).
+     */
+    static final long START_TIMEOUT_MS = 20_000;     // long enough for a slow phone's first start
+    /** After a failed start, the engine is tried again on a later call only after this long (not on every tap). */
+    static final long START_RETRY_MS = 30_000;
+
+    /**
+     * Whether a start of the engine that failed at {@code failedAt} is tried again at {@code now} (uptime ms).
+     * {@code userBack}: the learner came back to a screen (e.g. from installing a voice or the voice settings),
+     * a deliberate moment that is tried at once, whatever the time since the failure.
+     */
+    static boolean startAgain(long failedAt, long now, boolean userBack) {
+        return userBack || now - failedAt >= START_RETRY_MS;
+    }
+
     /** The shortest time between two messages (ms of the phone's uptime clock). */
     static final long TELL_EVERY_MS = 30_000;
 

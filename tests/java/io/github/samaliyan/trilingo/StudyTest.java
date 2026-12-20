@@ -245,6 +245,27 @@ public final class StudyTest {
         List<String> ew = words(e.find("The committee postponed the decision because the evidence was ambiguous. Peter agreed.", "A2", w -> false));
         ok((ew.contains("postpone") || ew.contains("postponed")) && ew.contains("ambiguous") && ew.contains("decision"), "harder English words: " + ew);
         ok(!ew.contains("the") && !ew.contains("because") && !ew.contains("Peter") && !ew.contains("peter"), "easy words and names out: " + ew);
+
+        // each spelling is looked up once (a cache): the same words as a fresh look-up, also when a word
+        // comes both at the start of a sentence and in its middle; a long text is quick
+        String mixed = "Verwaltung ist streng. Die Verwaltung hat Kowalski geschrieben. Kowalski antwortete. " + text;
+        TextWords g2 = new TextWords(Lang.DE, deLv, de, nouns, deDict);
+        List<String> first = words(g2.find(mixed, "A1", w -> false));
+        eq(first, words(g2.find(mixed, "A1", w -> false)), "the cache gives the same words a second time");
+        eq(first, words(new TextWords(Lang.DE, deLv, de, nouns, deDict).find(mixed, "A1", w -> false)), "and as a fresh one");
+        ok(!first.contains("Kowalski"), "a name mid-sentence stays out though it also starts one: " + first);
+        StringBuilder big = new StringBuilder();
+        while (big.length() < TextWordsLong.MAX) big.append(text).append(' ').append("Marketingassistentinnen bewerben sich. ");
+        long t0 = System.nanoTime();
+        List<TextWords.Item> bigFound = new TextWords(Lang.DE, deLv, de, nouns, deDict).find(big.toString(), "A1", w -> false);
+        long ms = (System.nanoTime() - t0) / 1_000_000;
+        ok(ms < 3000, "20,000 characters in " + ms + " ms");
+        for (TextWords.Item i : bigFound) if (i.word.equals("Verwaltung")) ok(i.count > 50, "counted in a long text: " + i.count);
+    }
+
+    /** The longest text the "Words from a text" screen looks at (TextWordsActivity.MAX_TEXT, an Android class). */
+    static final class TextWordsLong {
+        static final int MAX = 20000;
     }
 
     static void dictation() {

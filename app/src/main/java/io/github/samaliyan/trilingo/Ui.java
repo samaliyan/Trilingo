@@ -141,6 +141,34 @@ final class Ui {
     }
 
     /**
+     * White or black, whichever has the higher contrast on {@code background} (WCAG's formula): letters on a
+     * coloured chip stay readable on the dark theme's light colours as on the light theme's deep ones.
+     */
+    static int onColor(int background) {
+        double l = android.graphics.Color.luminance(background);
+        return 1.05 / (l + 0.05) >= (l + 0.05) / 0.05 ? 0xFFFFFFFF : 0xFF000000;
+    }
+
+    /**
+     * {@code d} drawn {@code insetDp} in from the top and the bottom: a chip looks as small as before while the
+     * view around it is tall enough to tap (48dp). Gives no padding, so the view keeps its own.
+     */
+    Drawable touchInset(Drawable d, float insetDp) {
+        return touchInset(d, 0, insetDp);
+    }
+
+    /** {@link #touchInset(Drawable, float)} also in from the sides (a round button in a 48dp box). */
+    Drawable touchInset(Drawable d, float sideDp, float insetDp) {
+        int h = dp(sideDp), v = dp(insetDp);
+        return new android.graphics.drawable.InsetDrawable(d, h, v, h, v) {
+            @Override public boolean getPadding(android.graphics.Rect padding) {
+                padding.set(0, 0, 0, 0);
+                return false;
+            }
+        };
+    }
+
+    /**
      * A card of one language: the surface with a thin band of the language's colour along its start edge (left,
      * or right in a right-to-left layout), in the card's own rounded shape.
      */
@@ -235,7 +263,7 @@ final class Ui {
         android.widget.LinearLayout b = new android.widget.LinearLayout(ctx);
         b.setGravity(Gravity.CENTER);
         b.setPadding(dp(12), 0, dp(14), 0);
-        b.setMinimumHeight(dp(44));
+        b.setMinimumHeight(dp(48));
         android.widget.ImageView icon = new android.widget.ImageView(ctx);
         icon.setImageDrawable(Icons.of(kind, accent));
         icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -268,6 +296,8 @@ final class Ui {
         TextView t = text(13, text, MEDIUM);
         t.setText(label);
         t.setMaxLines(1);
+        // a label too long for a large font ends in "…" instead of being cut off (the tile reads it whole)
+        t.setEllipsize(android.text.TextUtils.TruncateAt.END);
         t.setGravity(Gravity.CENTER);
         android.widget.LinearLayout.LayoutParams tp = new android.widget.LinearLayout.LayoutParams(
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -285,7 +315,7 @@ final class Ui {
         TextView b = text(14, filled ? onAccent : accent, MEDIUM);
         b.setText(label);
         b.setGravity(Gravity.CENTER);
-        b.setMinHeight(dp(40));
+        b.setMinHeight(dp(48));                 // the smallest height that is easy to tap
         b.setMinWidth(dp(64));
         b.setPadding(dp(16), 0, dp(16), 0);
         b.setBackground(ripple(round(filled ? accent : accentSoft, 20), 20));

@@ -24,6 +24,10 @@ public final class PracticeHubActivity extends Activity {
     private Page page;
     private Store store;
     private int themeAtStart, scaleAtStart;
+    /** Saved words due ({@link #countDue}); -1 while not known yet. */
+    private int dueCount = -1;
+    /** Counts the counts asked for: only the newest one's answer is shown. */
+    private int dueGen;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -35,10 +39,10 @@ public final class PracticeHubActivity extends Activity {
         page = new Page(this, ui, getString(R.string.tab_practice));
         page.showBack(false);
         page.root.addView(new TabBar(this, ui, TabBar.PRACTICE));
-        build();
-        // the number of saved words due needs the word lists (loaded once per process)
+        // (drawn in onResume, which follows) the number of saved words due needs the word lists, loaded once
+        // per process: counted again once they are
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) build();
+            if (!isDestroyed()) countDue();
         }));
     }
 
@@ -48,7 +52,8 @@ public final class PracticeHubActivity extends Activity {
             recreate();
             return;
         }
-        build();                    // the counts may have changed (a review done, the profile changed in Me)
+        build();                    // the profile may have changed in Me
+        countDue();                 // and the count (a review done): counted once each time the tab comes back
         DataNotice.onResume(this, ui);
     }
 
@@ -75,7 +80,7 @@ public final class PracticeHubActivity extends Activity {
 
         // words
         c.addView(header(getString(R.string.hub_words)), Page.full(ui.dp(4), ui.dp(6)));
-        int due = due();
+        int due = Math.max(0, dueCount);
         LinearLayout review = row(Icons.Kind.CARDS, due > 0 ? getString(R.string.review_n, due) : getString(R.string.review),
                 getString(due > 0 ? R.string.hub_review_note : R.string.hub_review_none));
         review.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ReviewActivity.class))));
@@ -160,13 +165,23 @@ public final class PracticeHubActivity extends Activity {
         page.scroll.post(() -> page.scroll.scrollTo(0, scrollY));
     }
 
-    /** Saved words due now (and recent words, when Review takes them too), as on the Review screen. */
-    private int due() {
-        Notebook nb = Store.notebook(this);
-        // the recent words count once the word lists are loaded (to tell words from sentences)
-        List<Lookup> recent = store.reviewRecent() && Lexicon.dict(Lang.DE) != null
-                ? Notebook.reviewable(Store.history(this).items(), Lexicon.resolver()::isWord) : null;
-        return nb.due(null, recent, System.currentTimeMillis(), Integer.MAX_VALUE).size();
+    /**
+     * Counts the saved words due now (and recent words, when Review takes them too), as on the Review screen,
+     * and draws the tab again when the count changed. Telling the recent words from sentences (word lists, for
+     * hundreds of lookups) is done in the background; the count itself on the main thread, where the notebook
+     * is changed.
+     */
+    private void countDue() {
+        int gen = ++dueGen;
+        boolean withRecent = store.reviewRecent() && Lexicon.dict(Lang.DE) != null;
+        List<Lookup> history = withRecent ? new java.util.ArrayList<>(Store.history(this).items()) : null;
+        Net.run(() -> history == null ? null : Notebook.reviewable(history, Lexicon.resolver()::isWord), (recent, err) -> {
+            if (isFinishing() || isDestroyed() || gen != dueGen) return;
+            int n = Store.notebook(this).due(null, err != null ? null : recent, System.currentTimeMillis(), Integer.MAX_VALUE).size();
+            if (n == dueCount) return;
+            dueCount = n;
+            build();
+        });
     }
 
     /** A word drill of the plan (Learn) in the language being learned: articles, verb forms or saying. */
@@ -178,7 +193,7 @@ public final class PracticeHubActivity extends Activity {
     private void grammarDrills(Lang lang) {
         String[] levels = new String[Grammar.LEVELS.length];
         for (int j = 0; j < levels.length; j++)
-            levels[j] = getString(R.string.up_to_level, Grammar.LEVELS[j]) + "  ·  " + Grammar.levelName(Grammar.LEVELS[j], Lang.EN);
+            levels[j] = getString(R.string.up_to_level, Grammar.LEVELS[j]) + "  ·  " + Grammar.levelName(Grammar.LEVELS[j], store.explainLang());
         new AlertDialog.Builder(this, ui.dialogTheme())
                 .setTitle(R.string.practice_which)
                 .setItems(levels, (d, j) -> startActivity(new Intent(this, PracticeActivity.class)

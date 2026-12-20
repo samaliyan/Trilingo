@@ -106,7 +106,7 @@ public final class GrammarActivity extends Activity {
         field.addView(search, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         clear = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.clear));
         clear.setOnClickListener(v -> search.setText(""));
-        field.addView(clear, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        field.addView(clear, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         fp.leftMargin = ui.dp(16);
         fp.rightMargin = ui.dp(16);
@@ -123,7 +123,7 @@ public final class GrammarActivity extends Activity {
             t.setText(names[i]);
             t.setContentDescription(getString(R.string.grammar_tab_desc, names[i]));
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(ui.dp(40));
+            t.setMinHeight(ui.dp(48));
             t.setClickable(true);
             t.setFocusable(true);
             t.setOnClickListener(v -> {
@@ -315,7 +315,7 @@ public final class GrammarActivity extends Activity {
             p.dropSuggestion();
             render();
         });
-        c.addView(hide, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        c.addView(hide, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         c.setOnClickListener(Ui.once(v -> GrammarViews.open(this, l)));
         return c;
     }
@@ -599,7 +599,8 @@ public final class GrammarActivity extends Activity {
         for (int i = 0; i < 3; i++) {
             LinearLayout t = ui.actionTile(icons[i], labels[i]);
             final int k = i;
-            t.setOnClickListener(v -> {
+            // once: a quick double tap opened two screens
+            t.setOnClickListener(Ui.once(v -> {
                 if (k == 0) {
                     String[] levels = new String[Grammar.LEVELS.length];
                     for (int j = 0; j < levels.length; j++) levels[j] = getString(R.string.up_to_level, Grammar.LEVELS[j]) + "  ·  " + Grammar.levelName(Grammar.LEVELS[j], Lang.EN);
@@ -615,9 +616,10 @@ public final class GrammarActivity extends Activity {
                             .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_MISTAKES)
                             .putExtra(PracticeActivity.EXTRA_LANG, lang.code));
                 } else {
-                    startActivity(new android.content.Intent(this, CheckActivity.class));
+                    // in the tab's language, as the tiles say
+                    startActivity(new android.content.Intent(this, CheckActivity.class).putExtra(CheckActivity.EXTRA_LANG, lang.code));
                 }
-            });
+            }));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             if (i > 0) lp.leftMargin = ui.dp(8);
             row.addView(t, lp);

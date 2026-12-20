@@ -96,14 +96,19 @@ public final class LearnActivity extends Activity {
         // made anew (dark mode, language, text size switched, or the app closed by Android meanwhile):
         // the lesson running goes on where it was
         Bundle running = saved == null ? null : saved.getBundle("lesson");
-        restorePending = running != null;
+        // the summary of a lesson just done stays on the screen too (it is not counted again)
+        Bundle summary = saved == null ? null : saved.getBundle("summary");
+        restorePending = running != null || summary != null;
         Lexicon.load(this, () -> runOnUiThread(() -> {
             restorePending = false;
             if (isDestroyed()) return;
-            if (running == null || lesson != null || !restoreLesson(running)) {
-                if (drillOnly == NO_DRILL) home();
-                else if (!drill(drillOnly)) finish();        // nothing to drill: said in a message
-            }
+            if (running != null && lesson == null && restoreLesson(running)) return;
+            if (summary != null && lesson == null && restoreSummary(summary)) return;
+            if (lesson != null) return;
+            if (drillOnly == NO_DRILL) home();
+            else withEntries(() -> {
+                if (lesson == null && !onSummary && !drill(drillOnly)) finish();   // nothing to drill: said in a message
+            });
         }));
     }
 
@@ -126,6 +131,7 @@ public final class LearnActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         if (lesson != null) out.putBundle("lesson", saveLesson());
+        else if (onSummary && summaryState != null) out.putBundle("summary", summaryState);
     }
 
     // ------------------------------------------------------------------ keeping a lesson over a recreation
@@ -138,6 +144,7 @@ public final class LearnActivity extends Activity {
         b.putInt("right", right);
         b.putInt("answeredCount", answeredCount);
         b.putBoolean("noSpeaking", noSpeaking);
+        b.putBoolean("weakRun", weakRun);
         b.putStringArrayList("movedOn", new ArrayList<>(movedOn));
         ArrayList<Bundle> ex = new ArrayList<>();
         for (Course.Exercise e : lesson) {
@@ -239,6 +246,7 @@ public final class LearnActivity extends Activity {
             right = b.getInt("right");
             answeredCount = b.getInt("answeredCount");
             noSpeaking = b.getBoolean("noSpeaking");
+            weakRun = b.getBoolean("weakRun");
             movedOn.clear();
             ArrayList<String> moved = b.getStringArrayList("movedOn");
             if (moved != null) movedOn.addAll(moved);
@@ -327,15 +335,55 @@ public final class LearnActivity extends Activity {
         return Profile.level(this, lang());
     }
 
+    /** The level's words once worked out ({@link #withEntries}); empty before. */
     private List<Course.Entry> entries() {
-        String k = lang().code + level();
-        List<Course.Entry> e = ENTRIES.get(k);
-        if (e == null) {
-            e = Course.entries(lang(), level(), Lexicon.levels(lang()), Lexicon.words(lang()), Lexicon.dict(lang()),
-                    Lexicon.nouns(), Lexicon::mainlyVerb);
-            ENTRIES.put(k, e);
+        List<Course.Entry> e = ENTRIES.get(lang().code + level());
+        return e == null ? new ArrayList<>() : e;
+    }
+
+    /** The level whose words are being worked out in the background, and what runs once they are. */
+    private String entriesPending;
+    private Runnable entriesThen;
+    /** Counts the requests: only the newest one's {@code then} runs (the level may have changed meanwhile). */
+    private int entriesGen;
+
+    /**
+     * Runs {@code then} once the level's words are known ({@link #entries}). The first time for a level they are
+     * worked out in the background (a dictionary lookup for each of up to some 5700 words): "Loading" meanwhile.
+     */
+    private void withEntries(Runnable then) {
+        Lang l = lang();
+        String lv = level(), k = l.code + lv;
+        if (ENTRIES.containsKey(k)) {
+            entriesThen = null;                          // a level still loading in the background no longer draws
+            entriesPending = null;
+            entriesGen++;
+            then.run();
+            return;
         }
-        return e;
+        entriesThen = then;
+        if (k.equals(entriesPending)) return;            // already on its way: only the newest then runs
+        entriesPending = k;
+        int gen = ++entriesGen;
+        loading();
+        Levels levels = Lexicon.levels(l);
+        Words words = Lexicon.words(l);
+        Dict dict = Lexicon.dict(l);
+        Nouns nouns = Lexicon.nouns();
+        Net.run(() -> {
+            try {
+                return Course.entries(l, lv, levels, words, dict, nouns, Lexicon::mainlyVerb);
+            } catch (OutOfMemoryError | StackOverflowError x) {
+                return null;                             // the answer must still come, or "Loading" stays
+            }
+        }, (e, err) -> {
+            if (k.equals(entriesPending)) entriesPending = null;
+            if (e != null) ENTRIES.put(k, e);           // right for its level, whichever request it was
+            if (isFinishing() || isDestroyed() || gen != entriesGen) return;
+            Runnable r = entriesThen;
+            entriesThen = null;
+            if (r != null) r.run();                      // a failure shows the plan without words (tried again next time)
+        });
     }
 
     // ------------------------------------------------------------------ the plan
@@ -354,9 +402,17 @@ public final class LearnActivity extends Activity {
     private void home() {
         lesson = null;
         onSummary = false;
+        summaryState = null;
         weakRun = false;
         page.title.setText(R.string.learn);
         chrome();
+        withEntries(() -> {
+            if (lesson == null && !onSummary) plan();      // not if a lesson was started meanwhile
+        });
+    }
+
+    /** Draws the plan (see {@link #home}); the level's words are known. */
+    private void plan() {
         LinearLayout c = page.content;
         c.removeAllViews();
         long now = System.currentTimeMillis();
@@ -418,7 +474,8 @@ public final class LearnActivity extends Activity {
                     text = s.done ? getString(R.string.learn_step_weak_done) : getString(R.string.learn_step_weak, weak);
             }
             final int k = s.kind;
-            box.addView(stepRow(text, s.done, i == open, v -> openStep(k, units, cur, due, all, nextGrammar)), Page.full(0, ui.dp(2)));
+            // the grammar step opens its lesson: the next one, or the one done today (ticked)
+            box.addView(stepRow(text, s.done, i == open, v -> openStep(k, units, cur, due, all, stepLesson)), Page.full(0, ui.dp(2)));
         }
         boolean any = newLeft + due.size() + weak > 0;
         TextView start = ui.pill(getString(allDone ? R.string.learn_more : LearnPath.anyDone(steps) ? R.string.learn_continue
@@ -447,7 +504,7 @@ public final class LearnActivity extends Activity {
         lv.addView(lvt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView change = ui.pill(getString(R.string.learn_change_level), false);
         change.setOnClickListener(v -> Profile.chooseLevel(this, ui, this::home));
-        lv.addView(change, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
+        lv.addView(change, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
         c.addView(lv, Page.full(ui.dp(4), ui.dp(6)));
         ProgressBar pb = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         pb.setMax(Math.max(1, all.size()));
@@ -500,8 +557,10 @@ public final class LearnActivity extends Activity {
      */
     private void openStep(int kind, List<List<Course.Entry>> units, int cur, List<Course.WordState> due,
                           List<Course.Entry> all, Grammar.Lesson grammar) {
-        if (kind == LearnPath.LESSON && grammar != null) {
-            GrammarViews.open(this, grammar);
+        if (kind == LearnPath.LESSON) {
+            // (no lesson to name: the level's lessons are all done) the grammar lessons, not a word lesson
+            if (grammar != null) GrammarViews.open(this, grammar);
+            else startActivity(new Intent(this, GrammarActivity.class));
             return;
         }
         if (kind == LearnPath.REVIEW && due.isEmpty()) {
@@ -525,7 +584,7 @@ public final class LearnActivity extends Activity {
     private View stepRow(String text, boolean done, boolean next, View.OnClickListener click) {
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setMinimumHeight(ui.dp(40));
+        r.setMinimumHeight(ui.dp(48));
         r.setBackground(ui.ripple(ui.round(ui.accentSoft, 12), 12));
         r.setPadding(0, ui.dp(4), ui.dp(4), ui.dp(4));
         TextView tick = ui.line(13, ui.onAccent, Ui.MEDIUM);
@@ -564,7 +623,7 @@ public final class LearnActivity extends Activity {
         texts.addView(n, Page.full(ui.dp(2), 0));
         c.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView go = ui.pill(getString(R.string.gx_find_level), true);
-        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
         gp.leftMargin = ui.dp(10);
         c.addView(go, gp);
         View.OnClickListener open = Ui.once(v -> Profile.findLevel(this));
@@ -774,12 +833,15 @@ public final class LearnActivity extends Activity {
         return false;
     }
 
-    /** Due saved words of this language (the course's and the learner's own), as course words. */
+    /**
+     * Due saved words of this language (the course's and the learner's own), as course words. An own word
+     * joins the course only when it is answered in a lesson ({@link Course#candidate}).
+     */
     private List<Course.WordState> due(long now) {
         List<Course.WordState> out = new ArrayList<>();
         Dict d = Lexicon.dict(lang());
-        for (Notebook.Card card : nb.due(null, null, now, 100)) {
-            if (card.lang != lang()) continue;
+        // only this language's words (the first 100 of all languages could all be another language's)
+        for (Notebook.Card card : nb.due(null, lang(), null, now, 100)) {
             Course.WordState s = course.state(lang(), card.word);
             if (s == null) {
                 Dict.Entry e = d == null ? null : d.find(card.word);
@@ -787,7 +849,7 @@ public final class LearnActivity extends Activity {
                         ? Lexicon.nouns().exact(card.word) : null;
                 boolean noun = n != null && n.genders.size() == 1;
                 boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Lexicon.mainlyVerb(lang(), card.word);
-                s = course.adopt(lang(), card.word, noun ? n.articles() + " " + n.noun : card.word, card.back, noun, verb);
+                s = course.candidate(lang(), card.word, noun ? n.articles() + " " + n.noun : card.word, card.back, noun, verb);
             }
             out.add(s);
         }
@@ -844,6 +906,10 @@ public final class LearnActivity extends Activity {
         }
         answered = false;
         Course.Exercise e = lesson.get(at);
+        // the buttons below move on from this very step only: a second tap (queued before the next step was
+        // drawn) would skip a step
+        final List<Course.Exercise> thisLesson = lesson;
+        final int step = at;
         LinearLayout c = page.content;
         c.removeAllViews();
         bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -915,10 +981,16 @@ public final class LearnActivity extends Activity {
             case Course.INTRO: {
                 TextView ok = ui.pill(getString(R.string.learn_got_it), true);
                 ok.setOnClickListener(v -> {
+                    if (lesson != thisLesson || at != step) return;
                     course.met(w, System.currentTimeMillis());
                     newWords.add(w);
-                    // it joins the saved words (folder of the level), so Review and the widget bring it back
-                    nb.save(w.lang, w.word, w.back, getString(R.string.learn_folder, w.lang.label, level()), System.currentTimeMillis());
+                    // it joins the saved words (folder of the level), so Review and the widget bring it back; a word
+                    // saved already keeps its folder and the translation the learner may have edited (an unsaved one takes the
+                    // course's, with the line it teaches)
+                    Notebook.Card had = nb.get(w.lang, w.word);
+                    if (had == null || !had.saved)
+                        nb.save(w.lang, w.word, w.back,
+                                getString(R.string.learn_folder, w.lang.label, level()), System.currentTimeMillis());
                     at++;
                     show();
                 });
@@ -941,9 +1013,10 @@ public final class LearnActivity extends Activity {
                     b.setOnClickListener(v -> {
                         if (answered) return;
                         boolean ok = choice.equals(rightOne);
+                        // white on darker green and red (at least 4.5:1); the feedback line says it in words too
                         for (TextView x : buttons) {
-                            if (x.getText().toString().equals(rightOne)) x.setBackground(ui.round(green(), 20));
-                            else if (x == b) x.setBackground(ui.round(ui.danger, 20));
+                            if (x.getText().toString().equals(rightOne)) x.setBackground(ui.round(GREEN_FILL, 20));
+                            else if (x == b) x.setBackground(ui.round(RED_FILL, 20));
                             x.setTextColor(x.getText().toString().equals(rightOne) || x == b ? 0xFFFFFFFF : ui.sub);
                         }
                         answer(ok ? WordQuiz.RIGHT : WordQuiz.WRONG, choice, rightOne);
@@ -990,12 +1063,13 @@ public final class LearnActivity extends Activity {
                 c.addView(mic, Page.full(ui.dp(16), 0));
                 TextView cant = ui.pill(getString(R.string.learn_cant_speak), false);
                 cant.setOnClickListener(v -> {
+                    if (lesson != thisLesson || at != step || answered) return;
                     noSpeaking = true;
                     at++;
                     show();
                 });
                 c.addView(cant, Page.full(ui.dp(10), 0));
-                cant.getLayoutParams().height = ui.dp(46);
+                cant.getLayoutParams().height = ui.dp(48);
             }
         }
         feedback = ui.text(16, ui.text, Ui.MEDIUM);
@@ -1007,6 +1081,7 @@ public final class LearnActivity extends Activity {
         go = ui.pill(getString(R.string.learn_continue), true);
         go.setVisibility(View.GONE);
         go.setOnClickListener(v -> {
+            if (lesson != thisLesson || at != step) return;
             at++;
             show();
         });
@@ -1017,6 +1092,9 @@ public final class LearnActivity extends Activity {
     private int green() {
         return ui.dark ? 0xFF22A05A : 0xFF16A34A;
     }
+
+    /** Behind white text (a choice answered): darker than {@link #green()} and {@code ui.danger}, 5:1 and 6.5:1. */
+    private static final int GREEN_FILL = 0xFF15803D, RED_FILL = 0xFFB91C1C;
 
     /** For a new word: its translations, the plural of a noun, the main forms of a verb. */
     private String introText(Course.WordState w) {
@@ -1074,6 +1152,11 @@ public final class LearnActivity extends Activity {
         if (answered) return;
         answered = true;
         Course.Exercise e = lesson.get(at);
+        // an own saved word joins the course now that it is practised (not when the plan was drawn)
+        if (e.word.introduced == 0 && course.state(e.word.lang, e.word.word) == null) {
+            Course.WordState kept = course.adopt(e.word);
+            if (kept != e.word) e = new Course.Exercise(e.kind, kept, e.choices, e.person, e.tense, e.form, e.again);
+        }
         Course.WordState w = e.word;
         long now = System.currentTimeMillis();
         boolean ok = verdict != WordQuiz.WRONG;
@@ -1126,6 +1209,51 @@ public final class LearnActivity extends Activity {
         weakRun = false;
         course.save();
         lesson = null;
+        // kept, so that the summary is drawn again as it was after a rotation (and not counted twice)
+        Bundle st = new Bundle();
+        st.putInt("right", right);
+        st.putInt("answeredCount", answeredCount);
+        st.putBoolean("easy", easy);
+        st.putParcelableArrayList("newWords", wordBundles(newWords));
+        st.putParcelableArrayList("troubles", wordBundles(troubles));
+        summaryState = st;
+        summary(easy);
+        WidgetProvider.updateAll(this);
+    }
+
+    /** The summary of the lesson just done ({@link #finish}), as kept over a recreation; null: none on the screen. */
+    private Bundle summaryState;
+
+    /** Draws a kept summary again ({@link #finish}); false when it cannot be read. */
+    @SuppressWarnings("deprecation")
+    private boolean restoreSummary(Bundle b) {
+        try {
+            right = b.getInt("right");
+            answeredCount = b.getInt("answeredCount");
+            Map<String, Course.WordState> made = new HashMap<>();
+            newWords.clear();
+            troubles.clear();
+            for (String k : new String[]{"newWords", "troubles"}) {
+                ArrayList<Bundle> ws = b.getParcelableArrayList(k);
+                if (ws == null) continue;
+                for (Bundle x : ws) {
+                    Course.WordState w = wordOf(x, made);
+                    if (w != null) ("newWords".equals(k) ? newWords : troubles).add(w);
+                }
+            }
+            lesson = null;
+            summaryState = b;
+            summary(b.getBoolean("easy"));
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    /** The summary on the screen: {@link #right} of {@link #answeredCount}, the new words, the troubles. */
+    private void summary(boolean easy) {
+        long now = System.currentTimeMillis();
+        int percent = answeredCount == 0 ? 100 : Math.round(100f * right / answeredCount);
         onSummary = true;
         chrome();
         page.title.setText(R.string.learn);
@@ -1150,7 +1278,8 @@ public final class LearnActivity extends Activity {
             }
             c.addView(summaryBox(getString(R.string.learn_practise_again), b.toString()), Page.full(0, ui.dp(10)));
         }
-        int tomorrow = nb.due(null, null, now + Progress.DAY, 500).size();
+        // the reviews of this language (all of them: no cap at a few hundred)
+        int tomorrow = nb.due(null, lang(), null, now + Progress.DAY, Integer.MAX_VALUE).size();
         Course.Track t = course.track(lang());
         c.addView(summaryBox(getString(R.string.learn_tomorrow), getString(R.string.learn_tomorrow_plan, tomorrow, t.dailyNew)),
                 Page.full(0, ui.dp(10)));
@@ -1178,7 +1307,6 @@ public final class LearnActivity extends Activity {
         });
         c.addView(back, Page.full(0, ui.dp(20)));
         back.getLayoutParams().height = ui.dp(50);
-        WidgetProvider.updateAll(this);
     }
 
     private View summaryBox(String title, String text) {

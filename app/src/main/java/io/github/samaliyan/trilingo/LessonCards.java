@@ -33,6 +33,18 @@ final class LessonCards {
     private LessonCards() { }
 
     /**
+     * Whether the result card, shown with {@code answers} ('1', '0', '-' per question), keeps the result
+     * ({@link GrammarProgress#finish}): the first time it is reached in a run, and again when questions were
+     * answered after that (so the stars shown are the stars kept). A lesson done before that has no questions has
+     * nothing to score: its review is not moved ({@code doneBefore}: done already, or a review).
+     */
+    static boolean shouldRecord(boolean finished, String finishedWith, String answers, int questions, boolean doneBefore) {
+        if (questions == 0 && doneBefore) return false;
+        if (!finished) return true;
+        return finishedWith != null && !finishedWith.equals(answers);
+    }
+
+    /**
      * The paragraphs grouped for the cards, in order: one or two paragraphs per card (more short bullets),
      * a paragraph that ends with ":" stays with what follows it. Every paragraph is in exactly one group.
      */
@@ -324,12 +336,15 @@ final class LessonCards {
         List<Integer> others = new ArrayList<>();
         for (int k = 0; k < l.examples.size(); k++)
             if (k != i && !l.examples.get(k)[1].equals(l.examples.get(i)[1])) others.add(k);
-        if (others.size() < 2) return null;
         Collections.shuffle(others, rnd);
         List<String> options = new ArrayList<>();
         options.add(l.examples.get(i)[1]);
-        options.add(l.examples.get(others.get(0))[1]);
-        options.add(l.examples.get(others.get(1))[1]);
+        // two other examples may share a translation: each wrong answer once (two equal buttons look like a bug)
+        for (int k : others) {
+            if (options.size() >= 3) break;
+            if (!options.contains(l.examples.get(k)[1])) options.add(l.examples.get(k)[1]);
+        }
+        if (options.size() < 3) return null;
         Collections.shuffle(options, rnd);
         return new Exercises.Question(l.examples.get(i)[0], "", options, options.indexOf(l.examples.get(i)[1]),
                 l.examples.get(i)[1], l.id);

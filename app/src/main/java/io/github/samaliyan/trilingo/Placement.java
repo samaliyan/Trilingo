@@ -68,6 +68,30 @@ final class Placement {
         }
     }
 
+    /** The test so far as numbers (kept over a rotation): see {@link #restore}. */
+    int[] save() {
+        int n = LEVELS.length;
+        int[] out = new int[2 * n + 2];
+        System.arraycopy(right, 0, out, 0, n);
+        System.arraycopy(wrong, 0, out, n, n);
+        out[2 * n] = level;
+        out[2 * n + 1] = over ? 1 : 0;
+        return out;
+    }
+
+    /** A test as {@link #save} kept it, or null when the numbers are not one. */
+    static Placement restore(int[] s) {
+        int n = LEVELS.length;
+        if (s == null || s.length != 2 * n + 2 || s[2 * n] < 0 || s[2 * n] > n) return null;
+        Placement p = new Placement();
+        for (int i = 0; i < 2 * n; i++) if (s[i] < 0) return null;
+        System.arraycopy(s, 0, p.right, 0, n);
+        System.arraycopy(s, n, p.wrong, 0, n);
+        p.level = s[2 * n];
+        p.over = s[2 * n + 1] == 1 || p.level >= n;
+        return p;
+    }
+
     /** Levels passed, from A1 on. */
     int passed() {
         return level;

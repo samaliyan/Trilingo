@@ -157,11 +157,11 @@ final class Course {
             ranked.add(new Object[]{e.word, back, r < 0 ? Integer.MAX_VALUE : r});
         }
         ranked.sort((a, b) -> Integer.compare((Integer) a[2], (Integer) b[2]));
-        List<String> seen = new ArrayList<>();
+        // a set: a level has thousands of words, a list's contains() made this quadratic
+        java.util.Set<String> seen = new java.util.HashSet<>();
         for (Object[] r : ranked) {
             String word = (String) r[0];
-            if (seen.contains(word.toLowerCase(Locale.ROOT))) continue;
-            seen.add(word.toLowerCase(Locale.ROOT));
+            if (!seen.add(word.toLowerCase(Locale.ROOT))) continue;
             Nouns.Info n = l == Lang.DE && nouns != null && Character.isUpperCase(word.charAt(0)) ? nouns.exact(word) : null;
             boolean noun = n != null && n.genders.size() == 1;
             String display = noun ? n.articles() + " " + n.noun : word;
@@ -439,6 +439,15 @@ final class Course {
 
     /** An own saved word practised in a lesson becomes part of the course (its mistakes are kept). */
     WordState adopt(Lang l, String word, String display, String back, boolean noun, boolean verb) {
+        return adopt(candidate(l, word, display, back, noun, verb));
+    }
+
+    /**
+     * An own saved word as a course word, without adding it to the course: the course's own state when it has
+     * one, else a new one that joins only when it is answered ({@link #adopt(WordState)}), so that opening Learn
+     * with words due does not change the course.
+     */
+    WordState candidate(Lang l, String word, String display, String back, boolean noun, boolean verb) {
         WordState s = state(l, word);
         if (s != null) return s;
         s = new WordState();
@@ -449,6 +458,13 @@ final class Course {
         s.noun = noun;
         s.verb = verb;
         s.stage = 1;
+        return s;
+    }
+
+    /** A word practised joins the course; the state kept is returned (the course's own when it had one already). */
+    WordState adopt(WordState s) {
+        WordState had = words.get(s.key());
+        if (had != null) return had;
         words.put(s.key(), s);
         return s;
     }

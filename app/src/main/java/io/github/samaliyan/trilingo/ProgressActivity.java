@@ -59,8 +59,10 @@ public final class ProgressActivity extends Activity {
         LinearLayout c = page.content;
         c.removeAllViews();
 
-        // ---------------------------------------------------------------- this week
-        c.addView(header(getString(R.string.progress_this_week)), Page.full(ui.dp(4), ui.dp(8)));
+        // ---------------------------------------------------------------- the last 7 days
+        // the dots and the numbers below are the last 7 days (today and the 6 before), not the calendar week:
+        // said so, as the weekly goal's card (Monday to today) would otherwise seem to count other words
+        c.addView(header(getString(R.string.progress_last_7_days)), Page.full(ui.dp(4), ui.dp(8)));
         LinearLayout top = box();
         int streak = Streak.combined(p, gp, now), best = Streak.bestCombined(p, gp, now);
         TextView big = ui.text(40, ui.accent, Ui.MEDIUM);
@@ -409,7 +411,7 @@ public final class ProgressActivity extends Activity {
 
     private View chart(String title, List<Integer> values, long now) {
         return chart(title, values, values.size() - 1, getString(R.string.progress_8_weeks_ago),
-                getString(R.string.progress_this_week), getString(R.string.progress_weeks_oldest_first));
+                getString(R.string.progress_last_7_days), getString(R.string.progress_weeks_oldest_first));
     }
 
     /** Bars of {@code values}, the one at {@code mark} in the accent colour, labelled at both ends. */

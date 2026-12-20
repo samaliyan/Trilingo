@@ -183,8 +183,10 @@ public final class LessonActivity extends Activity {
         out.putInt("pos", pos);
         out.putString("answers", new String(answers));
         out.putBoolean("finished", finished);
+        out.putString("finishedWith", finishedWith);
         out.putLong("seed", seed);
         out.putStringArray("typed", typed);
+        out.putStringArray("drafts", drafts);
         out.putIntegerArrayList("played", new ArrayList<>(played));
     }
 
@@ -293,14 +295,18 @@ public final class LessonActivity extends Activity {
         answers = new char[questions.size()];
         Arrays.fill(answers, '-');
         typed = new String[questions.size()];
+        drafts = new String[questions.size()];
         cards = review ? LessonCards.review(questions.size()) : LessonCards.plan(lesson, store.explainLang(), questions.size());
         if (saved != null) {
             pos = saved.getInt("pos", 0);
             finished = saved.getBoolean("finished", false);
+            finishedWith = saved.getString("finishedWith");
             String a = saved.getString("answers", "");
             if (a.length() == answers.length && saved.getLong("seed", 0) == seed) answers = a.toCharArray();
             String[] t = saved.getStringArray("typed");
             if (t != null && t.length == typed.length && saved.getLong("seed", 0) == seed) typed = t;
+            String[] d = saved.getStringArray("drafts");
+            if (d != null && d.length == drafts.length && saved.getLong("seed", 0) == seed) drafts = d;
             ArrayList<Integer> heard = saved.getIntegerArrayList("played");
             if (heard != null) played.addAll(heard);
         } else if (resume) {
@@ -344,10 +350,15 @@ public final class LessonActivity extends Activity {
         }
         LessonCards.Card card = cards.get(pos);
         boolean last = card.type == LessonCards.DONE;
-        if (last && !finished) {
-            finished = true;
+        String now = new String(answers);
+        if (last && LessonCards.shouldRecord(finished, finishedWith, now, answers.length, review || progress.done(lesson.id))) {
+            // the result card shows these answers, so these are kept: the first time the lesson is done (a question
+            // not answered counts as wrong), and again when questions were answered after it (the best result is
+            // kept, the review date stays). A done lesson without questions has no result: its review date stays.
             progress.finish(lesson.id, right(), answers.length, System.currentTimeMillis());
+            finishedWith = now;
         }
+        if (last) finished = true;
         segments.set(cards.size(), pos, last);
         segments.setContentDescription(getString(R.string.lesson_progress_desc, pos + 1, cards.size()));
         noSwipeViews.clear();
@@ -932,6 +943,10 @@ public final class LessonActivity extends Activity {
 
     /** What was typed or tapped for each question (shown under a wrong typed answer). */
     private String[] typed = new String[0];
+    /** Typed and not checked yet, for each question: kept when the card is drawn again (a rotation, Explain in). */
+    private String[] drafts = new String[0];
+    /** The answers the result was last kept with ({@link GrammarProgress#finish}); null: not kept in this run. */
+    private String finishedWith;
     /** Listening questions already played once (each plays by itself only the first time it is shown). */
     private final Set<Integer> played = new HashSet<>();
 
@@ -996,12 +1011,33 @@ public final class LessonActivity extends Activity {
         box.addView(row, Page.full(ui.dp(16), 0));
         noSwipeViews.add(in);                          // selecting text does not turn the card
         if (answers[qi] != '-') {                      // answered before: as it was
-            in.setText(qi < typed.length && typed[qi] != null ? typed[qi] : "");
+            String was = qi < typed.length ? typed[qi] : null;
+            // a lesson continued later keeps its answers but not what was typed: a right answer was the right
+            // form; a wrong one is not known (the right form is shown below), so no empty field stands there
+            if (was == null && answers[qi] == '1' && q.answer >= 0 && q.answer < q.options.size()) was = q.options.get(q.answer);
+            if (was == null || was.isEmpty()) {
+                row.setVisibility(View.GONE);
+                return;
+            }
+            in.setText(was);
             in.setEnabled(false);
             in.setTextColor(answers[qi] == '1' ? GrammarViews.green(ui) : ui.danger);
             check.setVisibility(View.GONE);
             return;
         }
+        if (qi < drafts.length && drafts[qi] != null) {
+            in.setText(drafts[qi]);
+            in.setSelection(in.getText().length());
+        }
+        in.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence t, int a, int b, int c) { }
+
+            @Override public void onTextChanged(CharSequence t, int a, int b, int c) { }
+
+            @Override public void afterTextChanged(android.text.Editable t) {
+                if (qi < drafts.length && answers[qi] == '-') drafts[qi] = t.toString();
+            }
+        });
         Runnable submit = () -> {
             String given = in.getText().toString();
             if (given.trim().isEmpty()) {
@@ -1322,7 +1358,7 @@ public final class LessonActivity extends Activity {
                 if (at >= 0) go(at, -1);
             });
             box.addView(again, Page.full(ui.dp(14), 0));
-            again.getLayoutParams().height = ui.dp(44);
+            again.getLayoutParams().height = ui.dp(48);
         }
         // practice and the whole lesson
         LinearLayout more = new LinearLayout(this);
@@ -1330,10 +1366,10 @@ public final class LessonActivity extends Activity {
         practice.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, PracticeActivity.class)
                 .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_PRACTICE)
                 .putExtra(PracticeActivity.EXTRA_LESSON, lesson.id))));
-        more.addView(practice, new LinearLayout.LayoutParams(0, ui.dp(44), 1));
+        more.addView(practice, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
         TextView all = ui.pill(getString(R.string.lesson_whole), false);
         all.setOnClickListener(Ui.once(v -> openWhole()));
-        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(0, ui.dp(44), 1);
+        LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
         ap.leftMargin = ui.dp(8);
         more.addView(all, ap);
         box.addView(more, Page.full(ui.dp(14), 0));
@@ -1521,7 +1557,7 @@ public final class LessonActivity extends Activity {
         if (canSpeak && Speech.has(lesson.lang)) {
             ImageButton sp = ui.iconButton(Icons.Kind.SPEAK, ui.accent, getString(R.string.speak_lang, lesson.lang.label));
             sp.setOnClickListener(v -> speak(e[0]));
-            top.addView(sp, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+            top.addView(sp, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         }
         c.addView(top);
         // translations: the explanation language's first

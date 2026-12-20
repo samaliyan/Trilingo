@@ -29,7 +29,8 @@ final class WordCards {
      * the right one (so the widget does not change under the user's finger); {@code next} moves on from it.
      */
     static Pick pick(Notebook nb, List<Lookup> recent, long now, String current, boolean next) {
-        List<Notebook.Card> due = nb.due(null, null, now, 500);
+        // all due words (the count on the widget is not capped at a few hundred)
+        List<Notebook.Card> due = nb.due(null, null, now, Integer.MAX_VALUE);
         if (!due.isEmpty()) {
             Notebook.Card c = due.get(0);
             if (!next && current != null) for (Notebook.Card d : due) if (d.key().equals(current)) c = d;

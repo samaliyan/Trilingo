@@ -72,6 +72,21 @@ final class OnDevice {
 
     /** Asks ML Kit which models are on the phone; blocks (a background thread only). */
     static Set<Lang> refreshNow() {
+        return refreshNow(false);
+    }
+
+    /**
+     * As above. Not {@code force}d: when no model can be there (none downloaded, see {@link ModelState}), none,
+     * without starting ML Kit, which sends usage figures to Google: the main screen asks at every start, also
+     * for users who never use offline translation or Scan text. The download and the delete always ask.
+     */
+    private static Set<Lang> refreshNow(boolean force) {
+        android.content.Context c = TrilingoApp.context();
+        if (!force && c != null && !ModelState.mustAsk(stored(c))) {
+            Set<Lang> none = EnumSet.noneOf(Lang.class);
+            have = none;
+            return none;
+        }
         try {
             start();
             Set<TranslateRemoteModel> ms = Tasks.await(RemoteModelManager.getInstance().getDownloadedModels(TranslateRemoteModel.class), 5, TimeUnit.SECONDS);
@@ -81,12 +96,24 @@ final class OnDevice {
                 if (l != null && l != Lang.EN) out.add(l);
             }
             have = out;
+            if (c != null) remember(c, ModelState.after(out.size()));
             return out;
         } catch (Exception | LinkageError e) {
             // ML Kit did not answer: not asked again for a minute (a lookup does not wait each time)
             failedAt = android.os.SystemClock.elapsedRealtime();
             return null;
         }
+    }
+
+    private static final String PREFS = "on_device", K_MODELS = "models";
+
+    /** What is remembered of the models (see {@link ModelState}). */
+    private static int stored(android.content.Context c) {
+        return c.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).getInt(K_MODELS, ModelState.UNKNOWN);
+    }
+
+    private static void remember(android.content.Context c, int state) {
+        c.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE).edit().putInt(K_MODELS, state).apply();
     }
 
     /** As above, then {@code done} on the main thread. */
@@ -136,11 +163,16 @@ final class OnDevice {
         new Thread(() -> {
             Exception err = null;
             try {
+                // from now on the models may be on the phone: asked again at the next start, also when the
+                // app is closed during the download
+                android.content.Context c = TrilingoApp.context();
+                if (c != null) remember(c, ModelState.SOME);
                 start();
                 DownloadConditions.Builder b = new DownloadConditions.Builder();
                 if (wifiOnly) b.requireWifi();
                 DownloadConditions cond = b.build();
-                Set<Lang> h = refreshNow();
+                Set<Lang> h = refreshNow(true);
+                if (c != null) remember(c, ModelState.SOME);     // that check found none yet: still "some"
                 List<Task<Void>> tasks = new ArrayList<>();
                 for (Lang l : MODELS)
                     if (h == null || !h.contains(l))
@@ -150,7 +182,10 @@ final class OnDevice {
             } catch (Exception | LinkageError e) {
                 err = e instanceof Exception ? (Exception) e : new IOException(e);
             }
-            refreshNow();
+            refreshNow(true);
+            // not finished (waiting for Wi-Fi, too slow): ML Kit may still bring the models later
+            android.content.Context app = TrilingoApp.context();
+            if (err != null && app != null) remember(app, ModelState.SOME);
             final Exception x = err;
             Net.MAIN.post(() -> {
                 downloading = false;
@@ -173,7 +208,7 @@ final class OnDevice {
             } catch (Exception | LinkageError e) {
                 err = e instanceof Exception ? (Exception) e : new IOException(e);
             }
-            refreshNow();
+            refreshNow(true);
             final Exception x = err;
             Net.MAIN.post(() -> done.on(x == null, x));
         });

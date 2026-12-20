@@ -52,11 +52,60 @@ public final class MistakesActivity extends Activity {
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
+        Bundle kept = saved == null ? null : saved.getBundle("round");
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (isDestroyed()) return;
             loaded = true;
-            list();
+            if (kept == null || !restoreRound(kept)) list();
         }));
+    }
+
+    /** The question on the screen was answered (Next is shown). */
+    private boolean answeredNow;
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (round == null) return;
+        // a practice going on is kept over a rotation: its questions, where it is, how it went
+        Bundle b = new Bundle();
+        ArrayList<String> lessons = new ArrayList<>(), questions = new ArrayList<>(), given = new ArrayList<>(),
+                correct = new ArrayList<>();
+        for (GrammarProgress.Mistake m : round) {
+            lessons.add(m.lesson);
+            questions.add(m.question);
+            given.add(m.given);
+            correct.add(m.correct);
+        }
+        b.putStringArrayList("lessons", lessons);
+        b.putStringArrayList("questions", questions);
+        b.putStringArrayList("given", given);
+        b.putStringArrayList("correct", correct);
+        b.putInt("at", answeredNow ? at + 1 : at);        // one answered counts: on with the next one
+        b.putInt("right", right);
+        b.putInt("cleared", cleared);
+        out.putBundle("round", b);
+    }
+
+    /** Goes on with a practice kept by {@link #onSaveInstanceState}; false when there is none to go on with. */
+    private boolean restoreRound(Bundle b) {
+        ArrayList<String> lessons = b.getStringArrayList("lessons"), questions = b.getStringArrayList("questions"),
+                given = b.getStringArrayList("given"), correct = b.getStringArrayList("correct");
+        if (questions == null || lessons == null || given == null || correct == null || questions.isEmpty()
+                || lessons.size() != questions.size() || given.size() != questions.size() || correct.size() != questions.size()) return false;
+        List<GrammarProgress.Mistake> r = new ArrayList<>();
+        for (int i = 0; i < questions.size(); i++) {
+            // the list's own mistake (so a right answer counts on it); one cleared meanwhile as it was
+            GrammarProgress.Mistake m = progress.mistake(questions.get(i));
+            r.add(m != null ? m : new GrammarProgress.Mistake(lessons.get(i), questions.get(i), given.get(i), correct.get(i), 0));
+        }
+        round = r;
+        at = Math.max(0, b.getInt("at"));
+        right = b.getInt("right");
+        cleared = b.getInt("cleared");
+        removed = null;
+        if (at < round.size()) ask();
+        else result();
+        return true;
     }
 
     private boolean resumed;
@@ -307,7 +356,11 @@ public final class MistakesActivity extends Activity {
         Grammar.Lesson l = lesson(m.lesson);
         TextView next = ui.pill(getString(at + 1 < round.size() ? R.string.gx_next : R.string.gx_finish), true);
         next.setVisibility(View.GONE);
+        answeredNow = false;
+        final int step = at;
         GrammarQuiz.Answered done = (ok, given, correct) -> {
+            if (answeredNow || at != step) return;            // counted once
+            answeredNow = true;
             if (ok) right++;
             if (progress.practiced(m.question, ok, given, System.currentTimeMillis())) {
                 cleared++;
@@ -326,6 +379,7 @@ public final class MistakesActivity extends Activity {
         c.addView(card, Page.full(0, ui.dp(14)));
         Feel.appear(card);
         next.setOnClickListener(v -> {
+            if (round == null || at != step) return;          // a second tap would skip a question
             at++;
             if (at < round.size()) ask();
             else result();

@@ -31,8 +31,96 @@ public class SmallFixTest {
         smallWordsNoPicture();
         adverbDrawing();
         dayExample();
+        shadowingMarksInWords();
+        pluralRoundKept();
+        noInternetMessage();
+        senseRequestCancelled();
+        readerLanguage();
+        speechChunks();
+        allDayEvent();
+        widgetTaps();
+        offlineModelsWithoutMlKit();
+        scanPhotoDeleted();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
+    }
+
+    // ------------------------------------------------------------------ "no internet" for a chosen meaning (1.86)
+
+    /** A chosen meaning that fails says "no internet" when that is the reason, as a lookup does. */
+    static void noInternetMessage() {
+        Engine.Failure offline = new Engine.Failure(true, null);
+        Engine.Failure unreachable = new Engine.Failure(false, true, false, null);
+        Engine.Failure service = new Engine.Failure(false, false, false, null);
+        ok(Engine.Failure.noInternet(offline, true, true), "could not connect: no internet");
+        ok(Engine.Failure.noInternet(service, false, true), "no network: no internet");
+        ok(Engine.Failure.noInternet(null, false, false), "no network, not a translation failure: no internet");
+        ok(Engine.Failure.noInternet(unreachable, true, false), "nothing answered on a sign-in network: no internet");
+        ok(!Engine.Failure.noInternet(unreachable, true, true), "nothing answered on working internet: a service error");
+        ok(!Engine.Failure.noInternet(service, true, false), "a service answered with an error: a service error");
+        ok(!Engine.Failure.noInternet(null, true, true), "another error while online: a service error");
+    }
+
+    /** A phrasal verb's first meaning is fetched with the lookup's "still wanted": typing on gives it up at once. */
+    static void senseRequestCancelled() {
+        CoreTest.Fake f = new CoreTest.Fake();
+        boolean cancelled = false;
+        try {
+            new Engine(f).translate("wear", Lang.EN, Services.GOOGLE, 1, () -> false);
+        } catch (Engine.Failure e) {
+            cancelled = e.cancelled;
+        }
+        ok(cancelled, "no longer wanted: given up as cancelled, not shown as a failure");
+    }
+
+    // ------------------------------------------------------------------ reader and letter fixes of 1.86
+
+    /** One Persian word in an English or German text no longer turns the text away as Persian. */
+    static void readerLanguage() {
+        java.util.Set<String> de = new java.util.HashSet<>(java.util.Arrays.asList("ich", "habe", "heute", "mit", "meinem", "freund", "gesprochen", "er", "heißt", "und", "kommt", "aus"));
+        java.util.function.Predicate<String> isDe = de::contains;
+        java.util.function.Predicate<String> isEn = w -> false;
+        eq(Lang.DE, Reading.language("Ich habe heute mit meinem Freund gesprochen. Er heißt Reza (رضا) und kommt aus Teheran.", isDe, isEn),
+                "German with one Persian word is German");
+        eq(Lang.FA, Reading.language("امروز با دوستم صحبت کردم. او اهل تهران است و Reza نام دارد.", isDe, isEn), "mostly Persian is Persian");
+    }
+
+    /** A long page is read aloud in pieces the engine takes (it cut off after 3900 characters). */
+    static void speechChunks() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 200; i++) sb.append("Das ist der Satz Nummer ").append(i).append(" auf dieser langen Seite. ");
+        String page = sb.toString().trim();
+        java.util.List<String> cs = Reading.speechChunks(page, 1500);
+        ok(cs.size() > 3, "several pieces: " + cs.size());
+        StringBuilder back = new StringBuilder();
+        for (String c : cs) {
+            ok(c.length() <= 1500, "a piece fits: " + c.length());
+            ok(c.endsWith("."), "cut at a sentence end: …" + c.substring(Math.max(0, c.length() - 20)));
+            back.append(back.length() == 0 ? "" : " ").append(c);
+        }
+        eq(page, back.toString(), "nothing lost");
+        StringBuilder one = new StringBuilder();
+        for (int i = 0; i < 600; i++) one.append("wort ");
+        for (String c : Reading.speechChunks(one.toString(), 1000)) ok(c.length() <= 1000 && !c.isEmpty(), "one long sentence is cut at spaces");
+        eq(java.util.Collections.singletonList("Kurz."), Reading.speechChunks("Kurz.", 1500), "a short page is one piece");
+        ok(Reading.speechChunks("", 1500).isEmpty(), "an empty page has none");
+    }
+
+    /** A deadline goes into the calendar as a real all-day event: midnight UTC to the next midnight UTC. */
+    static void allDayEvent() {
+        java.util.TimeZone berlin = java.util.TimeZone.getTimeZone("Europe/Berlin");
+        long[] d = Letters.eventTimes(new int[]{2027, 3, 5}, "", berlin);
+        java.util.Calendar utc = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"));
+        utc.clear();
+        utc.set(2027, 2, 5, 0, 0, 0);
+        eq(utc.getTimeInMillis(), d[0], "all day starts at midnight UTC");
+        eq(utc.getTimeInMillis() + 86_400_000L, d[1], "and ends at the next midnight UTC");
+        long[] a = Letters.eventTimes(new int[]{2027, 3, 5}, "14:30", berlin);
+        java.util.Calendar loc = java.util.Calendar.getInstance(berlin);
+        loc.clear();
+        loc.set(2027, 2, 5, 14, 30, 0);
+        eq(loc.getTimeInMillis(), a[0], "an appointment at its local time");
+        eq(loc.getTimeInMillis() + 3_600_000L, a[1], "for an hour");
     }
 
     // ------------------------------------------------------------------ no picture for small words
@@ -286,5 +374,88 @@ public class SmallFixTest {
         eq("nothing for the word", failure("{\"sentences\":[],\"src\":\"de\"}"), "object, no sentences");
         eq("nothing for the word", failure("[[[\"\",\"xq\"]],null,\"de\"]"), "list form, nothing");
         eq("no failure", failure("{\"sentences\":[{\"trans\":\"house\",\"orig\":\"Haus\"}],\"src\":\"de\"}"), "a translation");
+    }
+
+    // ------------------------------------------------------------------ voice screens (fix-r6)
+
+    /** The words the shadowing screen colours, said in words for TalkBack: the same words, in order. */
+    static void shadowingMarksInWords() {
+        String text = "Ich hab's heute nicht gewusst, oder?";
+        int[] marks = {Shadowing.RIGHT, Shadowing.MISSED, Shadowing.CLOSE, Shadowing.SKIPPED, Shadowing.MISSED, Shadowing.RIGHT};
+        eq(java.util.Arrays.asList("hab's", "gewusst"), Shadowing.wordsMarked(text, marks, Shadowing.MISSED), "missed words");
+        eq(java.util.Arrays.asList("heute"), Shadowing.wordsMarked(text, marks, Shadowing.CLOSE), "nearly");
+        eq(java.util.Arrays.asList("Ich", "oder"), Shadowing.wordsMarked(text, marks, Shadowing.RIGHT), "understood");
+        // fewer marks than words: the rest is not marked at all
+        eq(java.util.Arrays.asList("hab's"), Shadowing.wordsMarked(text, new int[]{2, 0}, Shadowing.MISSED), "short marks");
+        ok(Shadowing.wordsMarked(null, marks, 0).isEmpty() && Shadowing.wordsMarked(text, null, 0).isEmpty(), "nothing");
+        // the screen's marks come from the score of the same words
+        Shadowing.Result r = Shadowing.score("Das Haus ist alt.", java.util.Arrays.asList("das haus ist kalt"), Lang.DE);
+        eq(r.words.size(), Shadowing.wordsMarked("Das Haus ist alt.", r.marks, Shadowing.RIGHT).size()
+                + Shadowing.wordsMarked("Das Haus ist alt.", r.marks, Shadowing.CLOSE).size()
+                + Shadowing.wordsMarked("Das Haus ist alt.", r.marks, Shadowing.MISSED).size()
+                + Shadowing.wordsMarked("Das Haus ist alt.", r.marks, Shadowing.SKIPPED).size(), "a mark for every word");
+    }
+
+    /** A plural round survives the screen being made anew: the nouns, and the one answered wrong asked again. */
+    static void pluralRoundKept() {
+        java.util.List<PluralDrill.Item> q = new java.util.ArrayList<>();
+        java.util.Set<PluralDrill.Item> again = new java.util.HashSet<>();
+        PluralDrill.Item haus = new PluralDrill.Item("Haus", "das", "Häuser"), tisch = new PluralDrill.Item("Tisch", "der", "Tische");
+        q.add(haus);
+        q.add(tisch);
+        q.add(haus);            // answered wrong: asked again at the end
+        again.add(haus);
+        String saved = PluralDrill.save(q, again);
+        java.util.List<PluralDrill.Item> q2 = new java.util.ArrayList<>();
+        java.util.Set<PluralDrill.Item> again2 = new java.util.HashSet<>();
+        ok(PluralDrill.restore(saved, q2, again2), "restored");
+        eq(3, q2.size(), "three questions");
+        eq("Häuser", q2.get(0).plural, "plural kept");
+        eq("der", q2.get(1).article, "article kept");
+        ok(q2.get(0) == q2.get(2), "the noun asked again is the same item");
+        eq(1, again2.size(), "one asked again");
+        ok(again2.contains(q2.get(0)), "the right one asked again");
+        // a round without one answered wrong
+        q.remove(2);
+        again.clear();
+        ok(PluralDrill.restore(PluralDrill.save(q, again), q2, again2) && q2.size() == 2 && again2.isEmpty(), "no repeat");
+        // what does not fit is not taken: a new round is made
+        ok(!PluralDrill.restore("", q2, again2) && q2.isEmpty(), "empty");
+        ok(!PluralDrill.restore("Haus\tdas", q2, again2) && q2.isEmpty(), "a field missing");
+        ok(!PluralDrill.restore("Haus\tdas\tHäuser\t+\n", q2, again2) && q2.isEmpty(), "a repeat before the noun");
+        ok(!PluralDrill.restore("Haus\tdas\tHäuser\nHaus\tdas\tHäuser\n", q2, again2) && q2.isEmpty(), "a noun twice");
+    }
+
+    // ------------------------------------------------------------------ Word card taps, ML Kit, scan photo
+
+    static void widgetTaps() {
+        // a double tap on Got it: the second tap was made on the card just answered, the next one is stored now
+        ok(!WidgetTaps.forCardOnView("de:Hund", "de:Katze", true), "a tap on the card before does not answer the next");
+        ok(WidgetTaps.forCardOnView("de:Hund", "de:Hund", true), "a tap on the card on view counts");
+        ok(WidgetTaps.forCardOnView(null, "de:Hund", false), "a tap drawn by the version before counts as before");
+        ok(!WidgetTaps.forCardOnView(null, "de:Hund", true), "a tap for no card does not answer a card");
+        // two widgets whose ids differ by 100 shared one PendingIntent (request codes 200 + id and 300 + id)
+        java.util.Set<String> all = new java.util.HashSet<>();
+        for (int id : new int[]{5, 105, 205}) for (String purpose : new String[]{"open", "word", "quick", "io.github.samaliyan.trilingo.CARD_GOOD"})
+            ok(all.add(WidgetTaps.address(id, purpose, null)), "one address per widget and purpose: " + id + " " + purpose);
+        ok(!WidgetTaps.address(5, "io.github.samaliyan.trilingo.CARD_GOOD", "de:Hund").equals(WidgetTaps.address(5, "io.github.samaliyan.trilingo.CARD_GOOD", "de:Katze")),
+                "each card's buttons have their own address");
+        ok(!WidgetTaps.address(1, "x", "a&k=b").equals(WidgetTaps.address(1, "x", "a")), "a key with URL marks stays apart");
+        ok(WidgetTaps.address(7, "x", "fa:کتاب").startsWith("trilingo-card://7/x?k="), "a Persian key, encoded");
+    }
+
+    static void offlineModelsWithoutMlKit() {
+        ok(!ModelState.mustAsk(ModelState.NONE), "none downloaded: ML Kit is not started");
+        ok(ModelState.mustAsk(ModelState.SOME), "a download was started: asked");
+        ok(ModelState.mustAsk(ModelState.UNKNOWN), "not known yet: asked once, so earlier models are not missed");
+        eq(ModelState.NONE, ModelState.after(0), "no models found: none remembered");
+        eq(ModelState.SOME, ModelState.after(2), "models found: some remembered");
+    }
+
+    static void scanPhotoDeleted() {
+        ok(ScanText.scanPhotoMayGo(0, 0), "no camera opened in this process: the old photo goes");
+        ok(ScanText.scanPhotoMayGo(1000, 1000), "this screen took the last photo: it goes when the screen closes");
+        ok(!ScanText.scanPhotoMayGo(2000, 1000), "another screen opened the camera since: its photo stays");
+        ok(!ScanText.scanPhotoMayGo(2000, 0), "a screen without a photo does not delete another's");
     }
 }

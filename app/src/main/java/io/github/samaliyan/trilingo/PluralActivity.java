@@ -43,6 +43,10 @@ public final class PluralActivity extends Activity {
     private String typed = "";
     private EditText input;
     private final Random random = new Random();
+    /** The round has been set up (the word lists were read). */
+    private boolean loaded;
+    /** The round of before the screen was made anew (dark mode, process death); null: none. */
+    private Bundle savedRound;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -56,9 +60,45 @@ public final class PluralActivity extends Activity {
         wait.setText(R.string.loading);
         page.content.addView(wait);
         Speech.warmUp(this);
+        savedRound = saved != null && saved.getString("queue") != null ? saved : null;
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) start();
+            if (isFinishing() || isDestroyed()) return;
+            loaded = true;
+            if (!restore()) start();
         }));
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (!loaded) {
+            // made anew again before the lists were read: the round of before is kept as it was
+            if (savedRound != null) out.putAll(savedRound);
+            return;
+        }
+        out.putString("queue", PluralDrill.save(queue, again));
+        out.putInt("at", at);
+        out.putInt("right", right);
+        out.putInt("result", result);
+        // the question open: what is being typed
+        out.putString("typed", result < 0 && input != null ? input.getText().toString() : typed);
+    }
+
+    /**
+     * The round of before the screen was made anew (a switch to dark mode, or the app closed in the background):
+     * the same nouns, the place, the score and the answer typed. False when there is none (or it does not fit).
+     */
+    private boolean restore() {
+        Bundle b = savedRound;
+        savedRound = null;
+        if (b == null || !PluralDrill.restore(b.getString("queue"), queue, again)) return false;
+        at = Math.max(0, Math.min(b.getInt("at"), queue.size()));
+        right = Math.max(0, b.getInt("right"));
+        result = at < queue.size() ? b.getInt("result", -1) : -1;
+        if (result > PluralDrill.WRONG) result = -1;
+        String t = b.getString("typed");
+        typed = t == null ? "" : t;
+        render();
+        return true;
     }
 
     @Override protected void onStop() {

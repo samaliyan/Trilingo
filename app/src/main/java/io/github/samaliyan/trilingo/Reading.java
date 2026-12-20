@@ -481,6 +481,42 @@ final class Reading {
         return s;
     }
 
+    /**
+     * A page cut into pieces of at most {@code max} characters for reading aloud, at sentence ends where it
+     * can (the speech engine takes about 4000 characters at a time: a longer page was cut off unheard).
+     */
+    static List<String> speechChunks(String text, int max) {
+        List<String> out = new ArrayList<>();
+        if (text == null) return out;
+        StringBuilder cur = new StringBuilder();
+        Matcher m = Pattern.compile("[^.!?…\\n]+[.!?…]*[\\s\\n]*|[.!?…\\n]+[\\s\\n]*").matcher(text);
+        while (m.find()) {
+            String sent = m.group();
+            while (sent.length() > max) {               // one sentence longer than a piece: cut at a space
+                int cut = sent.lastIndexOf(' ', max);
+                if (cut <= 0) cut = max;
+                if (cur.length() > 0) {
+                    addChunk(out, cur.toString());
+                    cur.setLength(0);
+                }
+                addChunk(out, sent.substring(0, cut));
+                sent = sent.substring(cut);
+            }
+            if (cur.length() + sent.length() > max) {
+                addChunk(out, cur.toString());
+                cur.setLength(0);
+            }
+            cur.append(sent);
+        }
+        addChunk(out, cur.toString());
+        return out;
+    }
+
+    private static void addChunk(List<String> out, String s) {
+        String t = s.trim();
+        if (!t.isEmpty()) out.add(t);
+    }
+
     /** The text cut into pages of about {@link #PAGE_WORDS} words, at paragraph (or sentence) ends. */
     static List<String> pages(String text) {
         List<String> out = new ArrayList<>();
@@ -577,7 +613,15 @@ final class Reading {
 
     /** The text's language: German or English, by which word list knows more of its words (null: neither). */
     static Lang language(String text, java.util.function.Predicate<String> german, java.util.function.Predicate<String> english) {
-        if (Text.hasPersian(text)) return Lang.FA;
+        // Persian only when most letters are Persian: one Persian word (a name, a quote) in an English or
+        // German article does not turn the whole text away
+        int persian = 0, latin = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= 0x0600 && c <= 0x06FF) persian++;
+            else if (Character.isLetter(c)) latin++;
+        }
+        if (persian > latin) return Lang.FA;
         int de = 0, en = 0, n = 0;
         Matcher m = WORD.matcher(text);
         while (m.find() && n < 400) {

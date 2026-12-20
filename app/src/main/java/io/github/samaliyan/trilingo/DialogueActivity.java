@@ -191,6 +191,26 @@ public final class DialogueActivity extends Activity {
         else if (dialogue != null && mode == LISTEN) light(saying);
     }
 
+    /**
+     * Back (the key or the top bar's arrow) during a role or its summary: to the conversation itself, as its
+     * Done button does, not out of the screen.
+     */
+    @Override public void onBackPressed() {
+        if (dialogue != null && (mode == PLAY || mode == SUMMARY)) {
+            generation++;                             // the other role's line waiting to be said is not said
+            handler.removeCallbacksAndMessages(null);
+            Speech.stop();
+            saying = -1;
+            mode = CHOOSE;
+            role = null;
+            summarySaved = false;
+            show();
+            page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+            return;
+        }
+        super.onBackPressed();
+    }
+
     @Override protected void onDestroy() {
         generation++;
         handler.removeCallbacksAndMessages(null);
@@ -208,7 +228,7 @@ public final class DialogueActivity extends Activity {
             TextView t = ui.text(14, on ? ui.onAccent : ui.text, Ui.MEDIUM);
             t.setText(l.label);
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(ui.dp(40));
+            t.setMinHeight(ui.dp(48));
             t.setSelected(on);
             t.setBackground(ui.ripple(on ? ui.round(ui.accent, 20) : ui.outline(ui.surface, ui.line, 20), 20));
             t.setOnClickListener(v -> {
@@ -344,7 +364,7 @@ public final class DialogueActivity extends Activity {
         }
         TextView hide = ui.text(15, ui.accent, Ui.MEDIUM);
         hide.setText(hideMine ? R.string.dialogue_show_mine : R.string.dialogue_hide_mine);
-        hide.setMinHeight(ui.dp(44));
+        hide.setMinHeight(ui.dp(48));
         hide.setGravity(Gravity.CENTER_VERTICAL);
         hide.setOnClickListener(v -> {
             hideMine = !hideMine;

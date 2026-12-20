@@ -90,6 +90,11 @@ final class Updater {
     private volatile String token;
     /** The APK handed to the installer (offered again by the next screen if its question could not be shown). */
     private volatile File installing;
+    /**
+     * The newest install session of the app: only its answer may take back {@link #readyApk} (an older one
+     * given up for a new question answers "aborted" late, and must not cancel the new question).
+     */
+    private static volatile int latestSession = -1;
 
     Updater(Activity a, Ui ui) {
         act = a;
@@ -107,13 +112,29 @@ final class Updater {
             cacheChecked = true;
             new Thread(this::cleanCache, "update-clean").start();
         }
-        File ready = readyApk;
-        if (ready != null) {
+        offerReady(0);
+    }
+
+    /**
+     * The screen is on view again (call from onResume): an update whose installer question could not be
+     * opened while the app was in the background is asked again now. A short wait first lets the answer to a
+     * question that was shown (Cancel in the installer, which brings this screen back) arrive and take it back,
+     * so a cancelled question does not come straight back.
+     */
+    void resume() {
+        current = this;                             // the screen on view (one closed over it cleared this)
+        if (readyApk != null) offerReady(1000);
+    }
+
+    /** Installs {@link #readyApk} on this screen after {@code delayMs}, if it is still waiting then. */
+    private void offerReady(long delayMs) {
+        if (readyApk == null) return;
+        act.getWindow().getDecorView().postDelayed(() -> {
+            File ready = readyApk;
+            if (ready == null || !alive() || current != this) return;
             readyApk = null;
-            if (ready.isFile()) a.getWindow().getDecorView().post(() -> {
-                if (!a.isFinishing() && !a.isDestroyed()) install(ready);
-            });
-        }
+            if (ready.isFile()) install(ready);
+        }, delayMs);
     }
 
     /** A screen of this Updater that is still open. */
@@ -135,15 +156,16 @@ final class Updater {
      */
     private void cleanCache() {
         try {
-            File dir = new File(act.getCacheDir(), "update");
+            Context app = act.getApplicationContext();       // not the screen: it may close meanwhile
+            File dir = new File(app.getCacheDir(), "update");
             if (downloading || readyApk != null || !dir.isDirectory()) return;
             File tmp = new File(dir, "download.tmp"), apk = new File(dir, "Trilingo.apk");
             //noinspection ResultOfMethodCallIgnored
             tmp.delete();
             if (!apk.isFile()) return;
-            PackageInfo pi = act.getPackageManager().getPackageArchiveInfo(apk.getAbsolutePath(), 0);
+            PackageInfo pi = app.getPackageManager().getPackageArchiveInfo(apk.getAbsolutePath(), 0);
             int code = pi == null ? 0 : Build.VERSION.SDK_INT >= 28 ? (int) pi.getLongVersionCode() : versionCodeOld(pi);
-            if (code <= versionCode() && !downloading && readyApk == null) {
+            if (code <= versionCode(app) && !downloading && readyApk == null) {
                 //noinspection ResultOfMethodCallIgnored
                 apk.delete();
             }
@@ -153,8 +175,13 @@ final class Updater {
     }
 
     int versionCode() {
+        return versionCode(act);
+    }
+
+    /** The build number of the installed app ({@code c}: the application context on a background thread). */
+    static int versionCode(Context c) {
         try {
-            PackageInfo pi = act.getPackageManager().getPackageInfo(act.getPackageName(), 0);
+            PackageInfo pi = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
             return Build.VERSION.SDK_INT >= 28 ? (int) pi.getLongVersionCode() : versionCodeOld(pi);
         } catch (Exception e) {
             return 0;
@@ -280,8 +307,10 @@ final class Updater {
         ended = false;
         showProgress();
 
+        // the application context in the download thread: the screen may be turned or closed while it runs
+        final Context app = act.getApplicationContext();
         new Thread(() -> {
-            File dir = new File(act.getCacheDir(), "update");
+            File dir = new File(app.getCacheDir(), "update");
             File tmp = new File(dir, "download.tmp"), apk = new File(dir, "Trilingo.apk");
             try {
                 if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("cache");
@@ -320,10 +349,10 @@ final class Updater {
                     c.disconnect();
                 }
                 if (!zip || total < 10_000) throw new IOException("not an apk");
-                PackageInfo pi = act.getPackageManager().getPackageArchiveInfo(tmp.getAbsolutePath(), 0);
-                if (pi == null || !act.getPackageName().equals(pi.packageName)) throw new IOException("wrong package");
+                PackageInfo pi = app.getPackageManager().getPackageArchiveInfo(tmp.getAbsolutePath(), 0);
+                if (pi == null || !app.getPackageName().equals(pi.packageName)) throw new IOException("wrong package");
                 int code = Build.VERSION.SDK_INT >= 28 ? (int) pi.getLongVersionCode() : versionCodeOld(pi);
-                if (code <= versionCode()) throw new IOException("not newer");
+                if (code <= versionCode(app)) throw new IOException("not newer");
                 if (apk.exists() && !apk.delete()) throw new IOException("cache");
                 if (!tmp.renameTo(apk)) throw new IOException("rename");
                 // installed by the screen on view now (this one may have been turned meanwhile); with none,
@@ -409,14 +438,20 @@ final class Updater {
     @SuppressLint("InlinedApi")
     private void install(final File apk) {
         installing = apk;
+        final Context app = act.getApplicationContext();
         new Thread(() -> {
             try {
                 registerReceiver();
-                PackageInstaller pi = act.getPackageManager().getPackageInstaller();
+                PackageInstaller pi = app.getPackageManager().getPackageInstaller();
+                // a question asked again (its first one could not be opened in the background): the earlier
+                // sessions are given up, not left open with a copy of the APK each
                 PackageInstaller.SessionParams params = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
-                params.setAppPackageName(act.getPackageName());
+                params.setAppPackageName(app.getPackageName());
                 int id = pi.createSession(params);
                 sessionId = id;
+                latestSession = id;
+                // only now: the "aborted" answers of the sessions given up no longer match the newest one
+                abandonStale(pi, id);
                 try (PackageInstaller.Session s = pi.openSession(id)) {
                     try (OutputStream o = s.openWrite("Trilingo.apk", 0, apk.length()); InputStream in = new FileInputStream(apk)) {
                         byte[] buf = new byte[65536];
@@ -428,22 +463,38 @@ final class Updater {
                         throw e;
                     }
                     token = UUID.randomUUID().toString();
-                    Intent it = new Intent(ACTION).setPackage(act.getPackageName()).putExtra("token", token);
+                    Intent it = new Intent(ACTION).setPackage(app.getPackageName()).putExtra("token", token);
                     // Mutable: the installer adds the result to this intent. (The flag is ignored before Android 12.)
                     int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE;
-                    s.commit(PendingIntent.getBroadcast(act.getApplicationContext(), id, it, flags).getIntentSender());
+                    s.commit(PendingIntent.getBroadcast(app, id, it, flags).getIntentSender());
                 }
             } catch (Exception e) {
                 // no result will come: the receiver goes, and a session made is given up
                 unregister();
                 try {
-                    if (sessionId >= 0) act.getPackageManager().getPackageInstaller().abandonSession(sessionId);
+                    if (sessionId >= 0) app.getPackageManager().getPackageInstaller().abandonSession(sessionId);
                 } catch (Exception ignored) {
                     // already gone
                 }
                 ui(() -> Toast.makeText(act, R.string.install_failed, Toast.LENGTH_LONG).show());
             }
         }, "update-install").start();
+    }
+
+    /** Gives up the app's earlier install sessions (only one update is ever installed at a time). */
+    private static void abandonStale(PackageInstaller pi, int keep) {
+        try {
+            for (PackageInstaller.SessionInfo si : pi.getMySessions()) {
+                if (si.getSessionId() == keep) continue;
+                try {
+                    pi.abandonSession(si.getSessionId());
+                } catch (RuntimeException ignored) {
+                    // already finished or not ours to give up
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // the list could not be read: the new session is made all the same
+        }
     }
 
     /**
@@ -482,7 +533,8 @@ final class Updater {
                 } else if (st != PackageInstaller.STATUS_SUCCESS && st != PackageInstaller.STATUS_FAILURE_ABORTED) {
                     Toast.makeText(app, R.string.install_failed, Toast.LENGTH_LONG).show();
                 }
-                if (readyApk != null && readyApk.equals(installing)) readyApk = null;     // answered: not asked again
+                // answered: not asked again (unless this is an older question given up for a newer one)
+                if (readyApk != null && readyApk.equals(installing) && sessionId == latestSession) readyApk = null;
                 unregister();
             }
         };

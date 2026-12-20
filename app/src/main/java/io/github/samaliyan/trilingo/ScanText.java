@@ -105,4 +105,13 @@ final class ScanText {
         if (!t.isEmpty()) out.add(t);
         return out;
     }
+
+    /**
+     * True when a closed scan screen may delete the camera photo: no scan screen opened the camera after this
+     * one did ({@code latestCameraAt}: when any last did; 0: never), so the file is not a new photo another
+     * screen is waiting for.
+     */
+    static boolean scanPhotoMayGo(long latestCameraAt, long myCameraAt) {
+        return latestCameraAt == 0 || latestCameraAt <= myCameraAt;
+    }
 }

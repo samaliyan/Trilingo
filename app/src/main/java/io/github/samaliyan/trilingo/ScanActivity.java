@@ -78,6 +78,11 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     private long cameraAt;
     /** Counts {@link #read} calls: only the latest one's picture is shown. */
     private int readGeneration;
+    /**
+     * When any scan screen last opened the camera: a screen that is closed deletes the photo only when no
+     * other one has opened the camera since (its new photo is on the way into the same file).
+     */
+    private static volatile long latestCameraAt;
 
     @SuppressWarnings("deprecation")
     @Override protected void onCreate(Bundle saved) {
@@ -112,6 +117,8 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         if (before != null) read(before, turns, true);
         else if (saved == null && shared != null) read(shared, 0);
         else {
+            // a photo left by a scan screen the app was closed on (by Android) is not needed any more
+            if (saved == null && !getIntent().getBooleanExtra(EXTRA_CAMERA, false)) deletePhoto(cameraAt);
             start();
             // (not when opened again from the recent apps: the camera was opened the first time)
             if (saved == null && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0
@@ -159,7 +166,30 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         return !a.equals(PhotoProvider.AUTHORITY) && !a.equals(pkg) && !a.startsWith(pkg + ".");
     }
 
+    @Override protected void onResume() {
+        super.onResume();
+        // a word saved or removed meanwhile (on the main screen, opened from here): its colour on the photo
+        if (photoView != null) photoView.recolor();
+    }
+
+    /**
+     * Deletes the camera photo (a photo of a letter must not stay in the app's files), in the background.
+     * Kept while the screen is open (Turn photo and a turned screen read it again).
+     */
+    private void deletePhoto(long mine) {
+        android.content.Context app = getApplicationContext();
+        Net.POOL.execute(() -> {
+            java.io.File f = PhotoProvider.file(app);
+            if (ScanText.scanPhotoMayGo(latestCameraAt, mine) && f.exists() && !f.delete()) {
+                //noinspection ResultOfMethodCallIgnored
+                f.setLastModified(0);       // not deleted: at least never taken for a new photo
+            }
+        });
+    }
+
     @Override protected void onDestroy() {
+        // left for good (not turned): the photo goes
+        if (isFinishing()) deletePhoto(cameraAt);
         engine.shutdown();
         if (tts != null) {
             try {
@@ -204,6 +234,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         if (!gone) f.setLastModified(0);
         if (source != null && source.equals(Uri.fromFile(f))) source = null;   // that photo is gone now
         cameraAt = System.currentTimeMillis();
+        latestCameraAt = cameraAt;
         Intent it = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
         it.putExtra(android.provider.MediaStore.EXTRA_OUTPUT, PhotoProvider.URI);
         it.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -579,10 +610,12 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         head.addView(lang, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, r.lang.label));
         say.setOnClickListener(v -> speak(r.text, r.lang));
-        head.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        say.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+        head.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         ImageButton copy = ui.iconButton(Icons.Kind.COPY, ui.sub, getString(R.string.scan_copy));
         copy.setOnClickListener(v -> copy(r.text));
-        head.addView(copy, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        copy.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+        head.addView(copy, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         card.addView(head);
         TextView t = ui.text(16, ui.text, Ui.REGULAR);
         t.setText(r.text);
@@ -609,16 +642,19 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         Lang l = language(t);
         ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.read_aloud));
         say.setOnClickListener(v -> speak(t, l));
-        head.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        say.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+        head.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         ImageButton copy = ui.iconButton(Icons.Kind.COPY, ui.sub, getString(R.string.scan_copy));
         copy.setOnClickListener(v -> copy(t));
-        head.addView(copy, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        copy.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+        head.addView(copy, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         ImageButton close = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.close));
         close.setOnClickListener(v -> {
             panel.removeAllViews();
             photoView.clearSelection();
         });
-        head.addView(close, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        close.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+        head.addView(close, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         card.addView(head);
         TextView text = ui.text(16, ui.text, Ui.REGULAR);
         text.setText(t);
@@ -651,10 +687,12 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         head.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, src.label));
         say.setOnClickListener(v -> speak(word, src));
-        head.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        say.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+        head.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         ImageButton star = ui.iconButton(nb.isSaved(src, word) ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent, getString(R.string.save_word));
         star.setEnabled(false);
-        head.addView(star, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+        star.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
+        head.addView(star, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         card.addView(head);
         TextView res = ui.text(15, ui.sub, Ui.REGULAR);
         res.setText(R.string.loading);
@@ -690,7 +728,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
                 star.setImageDrawable(Icons.of(on ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent));
                 Toast.makeText(this, on ? getString(R.string.scan_saved, found.query) : getString(R.string.removed_word, found.query),
                         Toast.LENGTH_SHORT).show();
-                photoView.invalidate();
+                photoView.recolor();
                 WidgetProvider.updateAll(this);
             });
             // opens the word on the main screen: all its meanings, examples and grammar
@@ -742,6 +780,15 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             for (ScanText.Item w : words) colors.put(w, colorOf(w));
         }
 
+        /**
+         * The words' colours worked out again (a word was saved or removed), then drawn. Not on every redraw:
+         * dragging an area redraws at each finger move, and each colour looks the word up twice in the notebook.
+         */
+        void recolor() {
+            for (ScanText.Item w : words) colors.put(w, colorOf(w));
+            invalidate();
+        }
+
         void clearSelection() {
             hasArea = false;
             selected = null;
@@ -752,11 +799,6 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             int w = MeasureSpec.getSize(ws);
             k = photo == null ? 1 : (float) w / photo.getWidth();
             setMeasuredDimension(w, photo == null ? 0 : Math.round(photo.getHeight() * k));
-        }
-
-        @Override public void invalidate() {
-            if (colors != null) for (ScanText.Item w : words) colors.put(w, colorOf(w));
-            super.invalidate();
         }
 
         @Override protected void onDraw(Canvas c) {

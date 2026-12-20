@@ -26,14 +26,16 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 - [ ] German nouns show der/die/das in colour with the plural.
 - [ ] Airplane mode: a common word still translates (offline dictionary). An unknown word or a sentence gives a
       clear message, not an endless spinner.
-- [ ] Offline translation (Settings → Translate without internet): download it (respect "Wi-Fi only"), then
+- [ ] Offline translation (Settings → Translate without internet): download it (respect "Download on Wi-Fi only"), then
       translate a sentence in airplane mode. Delete it again.
 - [ ] Translation service: switch to MyMemory and back to Google, and translate a word after each switch.
 - [ ] From another app: select text → Trilingo in the text menu; share text to Trilingo; the Quick Settings
       tile opens it.
 - [ ] Quick-translate bubble: turn it on (the overlay permission is asked), copy text in another app, tap the
       bubble and see the translation. Drag the bubble to × to turn it off.
-- [ ] Voice search: say a word. The microphone permission is asked once; after "Don't ask again", Record says
+- [ ] Voice search: say a word. The phone's own recogniser opens (Trilingo asks for no permission here) and the
+      word it heard is looked up.
+- [ ] Record on the meaning page: the microphone permission is asked once; after "Don't ask again", Record says
       so and opens the app's settings.
 
 ## Meaning page
@@ -42,8 +44,9 @@ Before you start, make a backup on the phone with the **previous** release: Sett
       word family are shown. The translation can stay hidden until you tap it.
 - [ ] A picture is shown for a concrete noun, with its credit (author, source and licence) under it. A tap on
       the credit opens the source.
-- [ ] No picture for small words (an adverb such as "manchmal", a preposition): there is none, and never a
-      picture of another word. ARASAAC drawings show for actions and qualities.
+- [ ] Small words: an adverb such as "manchmal", "immer" or "heute" shows an ARASAAC drawing of what it means
+      (for "manchmal", boxes with only some ticked), never a photo. A preposition gets no picture, and there is
+      never a picture of another word. ARASAAC drawings also show for actions and qualities.
 - [ ] Verb conjugation (German, English, Persian) opens and works offline.
 - [ ] The speaker reads the word. With no text-to-speech voice for the language, the speaker is hidden or
       explains how to install one.
@@ -55,7 +58,8 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 - [ ] With a picture: the picture and its credit show, and the photo's edge does not show in the dark theme.
 - [ ] A pictogram (ARASAAC drawing) word: the drawing shows instead of a photo.
 - [ ] Without a picture (airplane mode, or "Picture for the word of the day" off in Settings): the card has no
-      empty frame and no picture of another word.
+      empty frame and no picture of another word. It shows an example sentence with the word in bold and the
+      sentence's meaning below (also in airplane mode).
 - [ ] The speaker sits right after the word, with or without a picture, and stays there when the picture
       loads. A long word wraps to the next line with the speaker beside it.
 - [ ] Star the word: it is saved, and the card keeps the same word for the rest of the day, also after
@@ -80,6 +84,8 @@ Before you start, make a backup on the phone with the **previous** release: Sett
 
 - [ ] Practice hub: each drill opens (type the word, der/die/das, plurals, verb forms, sentence drills,
       listen and write, letters, placement test).
+- [ ] Conversations: the list shows all 44 under the headings A1, A2 and B1 (with the German and with the English chip), and a
+      few from each level open.
 - [ ] Conversations: listen to one, then play a role. The other person's lines are spoken, your words are scored,
       and "Hide my lines" and "I said it" (phone without speech recognition) work. The best score is kept.
 - [ ] Stories: read one, tap a word for its meaning, save a word from it.

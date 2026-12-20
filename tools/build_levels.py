@@ -28,7 +28,7 @@ def english(src):
         if lv >= 6:            # 6 is also used for "unknown": not shown
             continue
         best[w] = min(best.get(w, 9), lv)
-    # the hand-made CEFR-J list wins where it has the word
+    # the hand-made CEFR-J list adds its words; where both lists have a word, the lower (easier) level is kept
     for r in csv.DictReader(open(os.path.join(src, "datasets", "word_list_cefr.csv"), encoding="utf-8"), delimiter=";"):
         w = r["headword"].lower()
         if r["CEFR"] in LEVELS:

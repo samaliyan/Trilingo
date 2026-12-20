@@ -204,55 +204,62 @@ final class DetailSheets {
             int ok = 0;
             boolean failed = false;             // a level that did not answer: what was found may be not all
             IOException last = null;
-            for (String f : Examples.FILTERS) {
-                String body = null;
-                for (int attempt = 0; attempt < 2 && body == null; attempt++) {
-                    try {
-                        body = Engine.NET.get(forms == null ? Examples.url(word, src, f)
-                                : Examples.queryUrl(Usage.query(forms), src, f), Engine.TIMEOUT);
-                    } catch (IOException e) {
-                        last = e;
-                        if (e instanceof java.net.UnknownHostException) break;
+            try {
+                for (String f : Examples.FILTERS) {
+                    String body = null;
+                    for (int attempt = 0; attempt < 2 && body == null; attempt++) {
                         try {
-                            Thread.sleep(1200);
-                        } catch (InterruptedException ie) {
-                            Thread.currentThread().interrupt();
-                            break;
+                            body = Engine.NET.get(forms == null ? Examples.url(word, src, f)
+                                    : Examples.queryUrl(Usage.query(forms), src, f), Engine.TIMEOUT);
+                        } catch (IOException e) {
+                            last = e;
+                            if (e instanceof java.net.UnknownHostException) break;
+                            try {
+                                Thread.sleep(1200);
+                            } catch (InterruptedException ie) {
+                                Thread.currentThread().interrupt();
+                                break;
+                            }
                         }
                     }
+                    if (body == null) {
+                        failed = true;
+                        continue;
+                    }
+                    try {
+                        for (Examples.Candidate c : Examples.parse(body, src))
+                            // only sentences that really have a form of the word (the search also finds the parts apart)
+                            if (forms == null || !Usage.find(c.example.text, forms).isEmpty()) all.add(c);
+                        ok++;
+                    } catch (IOException e) {
+                        last = e;
+                        failed = true;
+                    }
+                    if (Examples.select(all, src, expected, want, only).size() >= want) break;
                 }
-                if (body == null) {
-                    failed = true;
-                    continue;
-                }
-                try {
-                    for (Examples.Candidate c : Examples.parse(body, src))
-                        // only sentences that really have a form of the word (the search also finds the parts apart)
-                        if (forms == null || !Usage.find(c.example.text, forms).isEmpty()) all.add(c);
-                    ok++;
-                } catch (IOException e) {
-                    last = e;
-                    failed = true;
-                }
-                if (Examples.select(all, src, expected, want, only).size() >= want) break;
+                List<Examples.Example> chosen = ok > 0 ? Examples.select(all, src, expected, want, only) : null;
+                // nothing found while a level did not answer: not "no examples", but the failure (try again)
+                if (chosen != null && chosen.isEmpty() && failed) chosen = null;
+                if (chosen != null) list = fillMissing(chosen, src);
+                else offline = last instanceof java.net.UnknownHostException || last instanceof java.net.ConnectException;
+            } catch (RuntimeException e) {
+                // an answer the app cannot read (a parsing bug): the failure with Retry, not a crash of the app
+                list = null;
+                failed = true;
             }
-            List<Examples.Example> chosen = ok > 0 ? Examples.select(all, src, expected, want, only) : null;
-            // nothing found while a level did not answer: not "no examples", but the failure (try again)
-            if (chosen != null && chosen.isEmpty() && failed) chosen = null;
-            if (chosen != null) list = fillMissing(chosen, src);
-            else offline = last instanceof java.net.UnknownHostException || last instanceof java.net.ConnectException;
             final List<Examples.Example> res = list;
             final boolean off = offline;
             // kept only when complete: all levels answered, or enough sentences anyway
             final boolean keep = res != null && (!failed || res.size() >= Examples.MAX);
             act.runOnUiThread(() -> {
+                // kept even when another tab is shown by now: going back to it shows them at once
+                if (keep) cache.put(key, res);
                 if (act.isFinishing() || act.isDestroyed() || !sheet.isShowing() || !key.equals(sheet.token)) return;
                 if (res == null) {
                     sheet.message(act.getString(off ? R.string.error_offline : R.string.examples_failed), null,
                             act.getString(R.string.retry), v -> loadExamples(sheet, word, src, expected, sense, forms));
                     return;
                 }
-                if (keep) cache.put(key, res);
                 renderExamples(sheet, word, src, res, forms, expected);
             });
         }, "examples").start();
@@ -260,25 +267,23 @@ final class DetailSheets {
 
     /** Some sentences have no human translation into one of the languages: the translation service fills it in. */
     private List<Examples.Example> fillMissing(List<Examples.Example> list, Lang src) {
-        List<Examples.Example> out = new ArrayList<>();
-        for (Examples.Example e : list) {
+        // three at a time (as many as nine sentences may lack one): the panel does not wait for each in turn
+        return Examples.eachAtOnce(list, 3, e -> {
             Examples.Example x = e;
             boolean missing = false;
             for (Lang l : src.targets()) missing |= !e.translations.containsKey(l);
-            if (missing) {
-                try {
-                    Lookup t = host.engine().translate(e.text, src, host.service(), System.currentTimeMillis());
-                    for (Lang l : src.targets()) {
-                        Lookup.Result r = t.result(l);
-                        if (!x.translations.containsKey(l) && r != null) x = x.with(l, r.text);
-                    }
-                } catch (Engine.Failure | RuntimeException ignored) {
-                    // show the sentence with the translations it has
+            if (!missing) return x;
+            try {
+                Lookup t = host.engine().translate(e.text, src, host.service(), System.currentTimeMillis());
+                for (Lang l : src.targets()) {
+                    Lookup.Result r = t.result(l);
+                    if (!x.translations.containsKey(l) && r != null) x = x.with(l, r.text);
                 }
+            } catch (Engine.Failure | RuntimeException ignored) {
+                // show the sentence with the translations it has
             }
-            out.add(x);
-        }
-        return out;
+            return x;
+        });
     }
 
     private void renderExamples(Sheet sheet, String word, Lang src, List<Examples.Example> list, List<List<String>> forms,
@@ -342,7 +347,9 @@ final class DetailSheets {
             if (host.canSpeak(src)) {
                 ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, act.getString(R.string.speak_lang, src.label));
                 say.setOnClickListener(v -> host.speak(e.text, src));
-                row.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
+                // a 48 dp touch target, its icon as large as before (20 dp)
+                say.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));
+                row.addView(say, ui.speakParams());
             } else {
                 row.setPadding(0, 0, ui.dp(10), 0);
             }
@@ -384,7 +391,7 @@ final class DetailSheets {
                 for (View h : hidden) h.setVisibility(View.VISIBLE);
                 v.setVisibility(View.GONE);
             });
-            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44));
+            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
             mp.gravity = Gravity.CENTER_HORIZONTAL;
             mp.bottomMargin = ui.dp(12);
             sheet.body.addView(more, mp);
@@ -438,14 +445,25 @@ final class DetailSheets {
         for (Lang l : langs) base.add(verbs.get(l));
         Sheet sheet = new Sheet(act, ui, act.getString(langs.contains(Lang.EN) ? R.string.phrasal_title : R.string.prefix_verbs),
                 langs.size() == 1 ? base.get(0) : null);
-        selectFamilyTab(sheet, families, langs, base, 0, open);
+        // the translations of the open tab: stopped when another tab is chosen or the panel is closed (each
+        // tab asks for every verb of its list; an old tab's requests would else go on in the background)
+        java.util.concurrent.ExecutorService[] pool = new java.util.concurrent.ExecutorService[1];
+        sheet.body.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+            @Override public void onViewAttachedToWindow(View v) { }
+
+            @Override public void onViewDetachedFromWindow(View v) {
+                if (pool[0] != null) pool[0].shutdownNow();
+            }
+        });
+        selectFamilyTab(sheet, families, langs, base, 0, open, pool);
         sheet.show();
     }
 
     private void selectFamilyTab(Sheet sheet, Map<Lang, List<Phrasal.Entry>> families, List<Lang> langs, List<String> base,
-                                 int index, java.util.function.Consumer<String> open) {
+                                 int index, java.util.function.Consumer<String> open,
+                                 java.util.concurrent.ExecutorService[] pool) {
         sheet.top.removeAllViews();
-        if (langs.size() > 1) sheet.top.addView(tabBar(langs, base, index, i -> selectFamilyTab(sheet, families, langs, base, i, open)));
+        if (langs.size() > 1) sheet.top.addView(tabBar(langs, base, index, i -> selectFamilyTab(sheet, families, langs, base, i, open, pool)));
         Lang lang = langs.get(index);
         List<Phrasal.Entry> list = families.get(lang);
         sheet.token = lang;
@@ -494,7 +512,8 @@ final class DetailSheets {
         sheet.body.addView(card);
 
         // Meanings: English for German prefix verbs, Persian for all; four at a time, filled in as they arrive.
-        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(4);
+        if (pool[0] != null) pool[0].shutdownNow();          // the tab shown before: its requests not waited for
+        pool[0] = java.util.concurrent.Executors.newFixedThreadPool(4);
         for (int i = 0; i < list.size(); i++) {
             final Phrasal.Entry e = list.get(i);
             final TextView[] views = rows.get(i);
@@ -504,11 +523,12 @@ final class DetailSheets {
                 fillFamilyRow(views, cached, lang);
                 continue;
             }
-            pool.submit(() -> {
+            pool[0].submit(() -> {
+                if (Thread.currentThread().isInterrupted()) return;
                 Lookup t;
                 try {
                     t = host.engine().translate(e.verb, lang, host.service(), System.currentTimeMillis());
-                } catch (Engine.Failure x) {
+                } catch (Engine.Failure | RuntimeException x) {
                     return;
                 }
                 familyCache.put(key, t);
@@ -518,7 +538,7 @@ final class DetailSheets {
                 });
             });
         }
-        pool.shutdown();
+        pool[0].shutdown();
     }
 
     private void fillFamilyRow(TextView[] views, Lookup t, Lang lang) {
@@ -784,7 +804,7 @@ final class DetailSheets {
                 TextView ex = ui.pill(act.getString(R.string.tense_examples), false);
                 ex.setContentDescription(act.getString(R.string.tense_examples_desc, t.name, c.verb));
                 ex.setOnClickListener(v -> showTenseExamples(c, t));
-                LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+                LinearLayout.LayoutParams ep = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
                 ep.topMargin = ui.dp(8);
                 ep.gravity = rtl ? Gravity.START : Gravity.END;
                 card.addView(ex, ep);
@@ -795,9 +815,12 @@ final class DetailSheets {
         }
     }
 
-    /** A speaker in a conjugation row: a little smaller than elsewhere, so the table stays compact. */
+    /**
+     * A speaker in a conjugation row: 48 dp, the smallest box a finger hits reliably (36 dp was missed); its
+     * icon stays 20 dp, so the table looks as before, only its rows a little taller.
+     */
     private LinearLayout.LayoutParams rowSpeakParams() {
-        return new LinearLayout.LayoutParams(ui.dp(36), ui.dp(36));
+        return ui.speakParams();
     }
 
     /** Example sentences of one tense ("Perfect · gehen"): sentences with any of its forms, the forms in bold. */
@@ -819,37 +842,47 @@ final class DetailSheets {
             int ok = 0;
             boolean failed = false;
             IOException last = null;
-            for (String f : Examples.FILTERS) {
-                try {
-                    all.addAll(Examples.parse(Engine.NET.get(Examples.queryUrl(query, c.lang, f), Engine.TIMEOUT), c.lang));
-                    ok++;
-                } catch (IOException e) {
-                    last = e;
-                    failed = true;
-                    if (e instanceof java.net.UnknownHostException) break;
+            List<Examples.Example> filled = null;
+            try {
+                for (String f : Examples.FILTERS) {
+                    try {
+                        all.addAll(Examples.parse(Engine.NET.get(Examples.queryUrl(query, c.lang, f), Engine.TIMEOUT), c.lang));
+                        ok++;
+                    } catch (IOException e) {
+                        last = e;
+                        failed = true;
+                        if (e instanceof java.net.UnknownHostException) break;
+                    }
+                    // only sentences that really show this tense
+                    List<String[]> others = new ArrayList<>();
+                    String[] orders = null;
+                    for (Conjugation.Tense o : c.tenses) {
+                        if (o != t) others.add(o.forms);
+                        if (o.name.toLowerCase(java.util.Locale.ROOT).startsWith("imperative")) orders = o.forms;
+                    }
+                    boolean imperative = t.name.toLowerCase(java.util.Locale.ROOT).startsWith("imperative");
+                    // English lists no imperative: it is the plain verb ("Go there alone.")
+                    if (orders == null && c.lang == Lang.EN) orders = new String[]{c.verb.replaceFirst("^to ", "")};
+                    final String[] ord = orders;
+                    all.removeIf(x -> !Examples.showsTense(x.example.text, t.forms, others, imperative, ord));
+                    if (Examples.select(all, c.lang, null, 4).size() >= 4) break;
                 }
-                // only sentences that really show this tense
-                List<String[]> others = new ArrayList<>();
-                String[] orders = null;
-                for (Conjugation.Tense o : c.tenses) {
-                    if (o != t) others.add(o.forms);
-                    if (o.name.toLowerCase(java.util.Locale.ROOT).startsWith("imperative")) orders = o.forms;
-                }
-                boolean imperative = t.name.toLowerCase(java.util.Locale.ROOT).startsWith("imperative");
-                // English lists no imperative: it is the plain verb ("Go there alone.")
-                if (orders == null && c.lang == Lang.EN) orders = new String[]{c.verb.replaceFirst("^to ", "")};
-                final String[] ord = orders;
-                all.removeIf(x -> !Examples.showsTense(x.example.text, t.forms, others, imperative, ord));
-                if (Examples.select(all, c.lang, null, 4).size() >= 4) break;
+                List<Examples.Example> chosen = ok > 0 ? Examples.select(all, c.lang, null, 4) : null;
+                // nothing found while a search did not answer: the failure (try again), not "no examples"
+                if (chosen != null && chosen.isEmpty() && failed) chosen = null;
+                if (chosen != null) filled = fillMissing(chosen, c.lang);
+            } catch (RuntimeException e) {
+                // an answer the app cannot read (a parsing bug): the failure with Retry, not a crash of the app
+                filled = null;
+                failed = true;
             }
-            List<Examples.Example> chosen = ok > 0 ? Examples.select(all, c.lang, null, 4) : null;
-            // nothing found while a search did not answer: the failure (try again), not "no examples"
-            if (chosen != null && chosen.isEmpty() && failed) chosen = null;
-            final List<Examples.Example> res = chosen != null ? fillMissing(chosen, c.lang) : null;
+            final List<Examples.Example> res = filled;
             final boolean off = last instanceof java.net.UnknownHostException || last instanceof java.net.ConnectException;
             // kept only when complete: every search answered, or enough sentences anyway
             final boolean keep = res != null && (!failed || res.size() >= 4);
             act.runOnUiThread(() -> {
+                // kept even when the panel was closed meanwhile: opening it again shows them at once
+                if (keep) cache.put(key, res);
                 if (act.isFinishing() || act.isDestroyed() || !sheet.isShowing() || !key.equals(sheet.token)) return;
                 if (res == null) {
                     sheet.message(act.getString(off ? R.string.error_offline : R.string.examples_failed), null,
@@ -859,7 +892,6 @@ final class DetailSheets {
                             });
                     return;
                 }
-                if (keep) cache.put(key, res);
                 renderExamples(sheet, bold, c.lang, res, R.string.tense_examples_none);
             });
         }, "tense-examples").start();

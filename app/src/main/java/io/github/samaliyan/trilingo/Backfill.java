@@ -22,7 +22,34 @@ final class Backfill {
     /** Words a run asks the service for at most (many saved at once: the rest at the next run). */
     static final int MAX_WORDS = 60;
 
+    /** Meanings handed to the notebook together (one save for all of them). */
+    static final int BATCH = 8;
+
     private Backfill() { }
+
+    /** Gives the notebook these meanings on the main thread, saved once. */
+    private static void post(Handler main, Notebook nb, List<String[]> found) {
+        if (found.isEmpty()) return;
+        main.post(() -> {
+            if (apply(nb, found)) nb.save();
+        });
+    }
+
+    /**
+     * Sets the meanings of words that still have none (a meaning given meanwhile, the word saved again with
+     * one, is not replaced); true when one was set. As {@link Notebook#setBack}, without its save per word.
+     */
+    static boolean apply(Notebook nb, List<String[]> found) {
+        boolean changed = false;
+        for (String[] f : found) {
+            Lang l = Lang.of(f[0]);
+            Notebook.Card now = l == null ? null : nb.get(l, f[1]);
+            if (now == null || !now.back.isEmpty() || f[2] == null || f[2].isEmpty()) continue;
+            now.back = f[2];
+            changed = true;
+        }
+        return changed;
+    }
 
     /** Call on the main thread (the notebook lives there). */
     static synchronized void start(Context context) {
@@ -50,6 +77,8 @@ final class Backfill {
             int i = 0;
             // words that failed for now (too many requests, no answer in time): asked for again in a later run
             List<String> retry = new ArrayList<>();
+            // answers not yet handed to the notebook: language code, word, meaning
+            List<String[]> found = new ArrayList<>();
             try {
                 int failures = 0;
                 for (; i < todo.size(); i++) {
@@ -68,12 +97,12 @@ final class Backfill {
                         continue;       // an answer that could not be handled: this word stays as it is
                     }
                     if (MainActivity.echoes(l)) continue;
-                    String back = Notebook.summary(l);
-                    main.post(() -> {
-                        // a meaning given meanwhile (the word saved again with one) is not replaced
-                        Notebook.Card now = nb.get(c.lang, c.word);
-                        if (now != null && now.back.isEmpty()) nb.setBack(c.lang, c.word, back);
-                    });
+                    found.add(new String[]{c.lang.code, c.word, Notebook.summary(l)});
+                    // a few at a time: each save writes out the whole notebook on the main thread
+                    if (found.size() >= BATCH) {
+                        post(main, nb, found);
+                        found = new ArrayList<>();
+                    }
                     try {
                         Thread.sleep(400);                   // gentle on the free service
                     } catch (InterruptedException e) {
@@ -81,6 +110,7 @@ final class Backfill {
                     }
                 }
             } finally {
+                post(main, nb, found);
                 engine.shutdown();
                 synchronized (Backfill.class) {
                     // stopped early (no internet, refused): the words not answered are asked for again later

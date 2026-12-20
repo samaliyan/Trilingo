@@ -171,9 +171,31 @@ final class WordQuiz {
         if (q.kind == VERB && isForm(q.lang, q.word, t)) return WRONG;
         for (String a : q.accepted) {
             String n = norm(q.lang, a);
+            // a slip in the noun, not in its article: "den Tisch" for "der Tisch" is one letter off, and wrong
+            if (!sameArticle(q.lang, n, t)) continue;
             if (n.length() >= 4 && Spelling.distance(q.lang, t, n, 1.0) <= 1.0) return ALMOST;
         }
         return WRONG;
+    }
+
+    /** German articles (any case) an answer may start with. */
+    private static final java.util.Set<String> ARTICLE_WORDS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines"));
+
+    /**
+     * True unless the right answer {@code right} is German and starts with an article ("der Tisch",
+     * "der/die Angestellte") and {@code typed} does not start with that very article (both as {@link #norm} leaves them).
+     */
+    static boolean sameArticle(Lang l, String right, String typed) {
+        int sp = right.indexOf(' ');
+        if (l != Lang.DE) return true;
+        if (sp <= 0) return true;
+        String first = right.substring(0, sp);
+        boolean article = true;
+        for (String part : first.split("/")) article &= ARTICLE_WORDS.contains(part);
+        if (!article) return true;
+        int tsp = typed.indexOf(' ');
+        return tsp > 0 && typed.substring(0, tsp).equals(first);
     }
 
     /** True when the text (as {@link #norm} leaves it) is one of the verb's own forms, in any tense or person. */

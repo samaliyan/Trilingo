@@ -16,10 +16,13 @@ final class FileStore {
 
     /**
      * Writes {@code text} to a temporary file, makes sure it is on the disk, then puts it in place of
-     * {@code file}. False when it could not be written (the old file is then untouched).
+     * {@code file}. False when it could not be written (the old file is then untouched: it is never removed
+     * before the new one is in its place).
      */
     static boolean write(File file, String text) {
-        File tmp = new File(file.getPath() + ".tmp");
+        // a damaged file whose copy could not be kept aside is not overwritten until it is (keepDamaged)
+        if (HELD.contains(file.getPath()) && !keepAside(file, System.currentTimeMillis())) return false;
+        File tmp = tempFor(file);
         try (FileOutputStream out = new FileOutputStream(tmp)) {
             out.write(text.getBytes(StandardCharsets.UTF_8));
             out.getFD().sync();
@@ -33,15 +36,39 @@ final class FileStore {
             Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
             return true;
         } catch (IOException | RuntimeException e) {
-            // last try: the old file out of the way. If even then the new one cannot take its place, the
-            // main file is missing and read() takes the .tmp file, which holds the newest text
+            // the old file stays as it is (the newest text is still in memory and the save is told as failed);
+            // only the temporary file of this write goes
             //noinspection ResultOfMethodCallIgnored
-            file.delete();
-            return tmp.renameTo(file);
+            tmp.delete();
+            return false;
         }
     }
 
-    /** The file's text; when only the temporary file of an unfinished save is there, that one. Null: none. */
+    private static final java.util.concurrent.atomic.AtomicLong TEMPS = new java.util.concurrent.atomic.AtomicLong();
+
+    /**
+     * The temporary file for a write of {@code file}. When the main file is missing but "name.tmp" is there (an
+     * unfinished save of an older version: it holds the newest text), that one is first put in place; if it
+     * cannot be, it is the only copy, so this write uses a name of its own instead of overwriting it.
+     */
+    private static File tempFor(File file) {
+        File tmp = new File(file.getPath() + ".tmp");
+        if (file.exists() || !tmp.isFile()) return tmp;
+        if (!tmp.renameTo(file)) {
+            try {
+                Files.move(tmp.toPath(), file.toPath());
+            } catch (IOException | RuntimeException ignored) {
+                // still only in the .tmp file: kept, read() reads it
+            }
+        }
+        if (file.exists() || !tmp.isFile()) return tmp;
+        return new File(file.getPath() + ".tmp-" + System.nanoTime() + "-" + TEMPS.incrementAndGet());
+    }
+
+    /**
+     * The file's text; when only the temporary file of an unfinished save is there, that one (the next write
+     * puts it in place first, see {@link #tempFor}). Null: none.
+     */
     static String read(File file) throws IOException {
         if (file == null) return null;
         synchronized (PENDING) {
@@ -51,7 +78,13 @@ final class FileStore {
         }
         File f = file.isFile() ? file : new File(file.getPath() + ".tmp");
         if (!f.isFile()) return null;
-        return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
+        try {
+            return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
+        } catch (java.nio.file.NoSuchFileException e) {
+            if (f == file || !file.isFile()) throw e;
+            // the .tmp was just put in place by a write (tempFor): the main file holds the same text
+            return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+        }
     }
 
     /** How many damaged copies of one file are kept ("name.bad-<time>"), the newest ones. */
@@ -75,17 +108,8 @@ final class FileStore {
     }
 
     static void keepDamaged(File file, long now) {
-        if (file == null || !file.isFile()) return;
-        File dir = damagedDir(file);
-        if (dir == null || !dir.isDirectory() && !dir.mkdirs()) return;
-        String prefix = file.getName() + ".bad-";
-        try {
-            File bad = new File(dir, prefix + now);
-            for (long t = now + 1; bad.exists(); t++) bad = new File(dir, prefix + t);
-            Files.copy(file.toPath(), bad.toPath());
-        } catch (IOException | RuntimeException ignored) {
-            // nothing more can be done
-        }
+        if (file == null || source(file) == null) return;
+        if (!keepAside(file, now)) HELD.add(file.getPath());
         noteDamaged(file);
         java.util.function.Consumer<String> told = onDamaged;
         if (told != null) try {
@@ -94,6 +118,9 @@ final class FileStore {
             // only a helper: the copy and the notice are there
         }
         // older copies beyond the newest few go
+        File dir = damagedDir(file);
+        String prefix = file.getName() + ".bad-";
+        if (dir == null || !dir.isDirectory()) return;
         File[] copies = dir.listFiles((d, n) -> n.startsWith(prefix) && stamp(n.substring(prefix.length())) >= 0);
         if (copies == null || copies.length <= KEEP_DAMAGED) return;
         java.util.Arrays.sort(copies, (a, b) -> Long.compare(stamp(b.getName().substring(prefix.length())),
@@ -102,6 +129,61 @@ final class FileStore {
             //noinspection ResultOfMethodCallIgnored
             copies[i].delete();
         }
+    }
+
+    /**
+     * Damaged files whose copy could not be kept (a full storage, no "damaged" folder): not overwritten by a save
+     * until a copy is kept after all ({@link #write} tries again). Their saves fail meanwhile, which the screens
+     * tell (the bar of {@link DataNotice}), so nothing that may still be recovered is lost without a word.
+     */
+    private static final java.util.Set<String> HELD = java.util.Collections.synchronizedSet(new java.util.HashSet<>());
+
+    /** True while {@code file} is damaged and kept from being overwritten ({@link #HELD}). */
+    static boolean held(File file) {
+        return file != null && HELD.contains(file.getPath());
+    }
+
+    /**
+     * Keeps the damaged {@code file} in the "damaged" folder as a copy. True when it is kept (or no longer
+     * there to keep); then it is no longer held. When no copy can be made (no room) it stays held: not
+     * overwritten, and tried again at the next save.
+     */
+    private static boolean keepAside(File file, long now) {
+        File src = source(file);
+        // only a copy: moving the file away when there is no room for a copy would also leave no notice of it
+        // (that cannot be written either), and the data would look lost at the next start. Held until then.
+        boolean kept = src == null || copyAside(src, file.getName() + ".bad-", now);
+        if (kept) HELD.remove(file.getPath());
+        return kept;
+    }
+
+    /** The file that read() reads for {@code file}: the main file, else the .tmp of an unfinished save; or null. */
+    private static File source(File file) {
+        if (file.isFile()) return file;
+        File tmp = new File(file.getPath() + ".tmp");
+        return tmp.isFile() ? tmp : null;
+    }
+
+    /** Copies {@code src} to "damaged/prefix<time>"; false when it could not be copied. */
+    private static boolean copyAside(File src, String prefix, long now) {
+        File dir = damagedDir(src);
+        if (dir == null || !dir.isDirectory() && !dir.mkdirs()) return false;
+        File bad = null;
+        try {
+            bad = free(dir, prefix, now);
+            Files.copy(src.toPath(), bad.toPath());
+            return true;
+        } catch (IOException | RuntimeException e) {
+            //noinspection ResultOfMethodCallIgnored
+            if (bad != null) bad.delete();         // a half copy is no copy
+            return false;
+        }
+    }
+
+    private static File free(File dir, String prefix, long now) {
+        File bad = new File(dir, prefix + now);
+        for (long t = now + 1; bad.exists(); t++) bad = new File(dir, prefix + t);
+        return bad;
     }
 
     /** The newest damaged copy of {@code file} ({@link #keepDamaged}), or null when there is none. */

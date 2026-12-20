@@ -66,29 +66,40 @@
 
         </LinearLayout>
 
+        <!-- 44 x 48 dp each (the icon as before): 48 wide would leave the search bar too little room in the
+             narrowest one-row widget (250 dp); the whole 48 dp height is the touch area. -->
         <ImageView
             android:id="@+id/btn_voice"
-            android:layout_width="38dp"
+            android:layout_width="44dp"
             android:layout_height="48dp"
             android:layout_marginStart="2dp"
             android:contentDescription="@string/widget_voice"
-            android:padding="8dp"
+            android:paddingStart="11dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="11dp"
+            android:paddingBottom="8dp"
             android:src="@drawable/ic_w_mic" />
 
         <ImageView
             android:id="@+id/btn_review"
-            android:layout_width="38dp"
+            android:layout_width="44dp"
             android:layout_height="48dp"
             android:contentDescription="@string/widget_review"
-            android:padding="8dp"
+            android:paddingStart="11dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="11dp"
+            android:paddingBottom="8dp"
             android:src="@drawable/ic_w_cards" />
 
         <ImageView
             android:id="@+id/btn_scan"
-            android:layout_width="38dp"
+            android:layout_width="44dp"
             android:layout_height="48dp"
             android:contentDescription="@string/widget_scan"
-            android:padding="8dp"
+            android:paddingStart="11dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="11dp"
+            android:paddingBottom="8dp"
             android:src="@drawable/ic_w_camera" />
     </LinearLayout>
 

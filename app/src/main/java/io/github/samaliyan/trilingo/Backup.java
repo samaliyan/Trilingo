@@ -130,13 +130,51 @@ final class Backup {
         return out;
     }
 
-    /** Reads a backup file; throws IllegalArgumentException when it is not one (or damaged). */
+    /** A backup made by a newer version of the app (a format this one does not know): not "not a backup". */
+    static final class NewerVersion extends IllegalArgumentException {
+        private static final long serialVersionUID = 1L;
+
+        NewerVersion() {
+            super("made by a newer version");
+        }
+    }
+
+    /** The largest backup file read (30 MB): a bigger file is not read into memory. */
+    static final int MAX_BYTES = 30 * 1024 * 1024;
+
+    /** A backup file larger than {@link #MAX_BYTES}, or one that did not fit in memory. */
+    static final class TooBig extends java.io.IOException {
+        private static final long serialVersionUID = 1L;
+        final boolean memory;
+
+        TooBig(boolean memory) {
+            super(memory ? "too big for memory" : "too big");
+            this.memory = memory;
+        }
+    }
+
+    /** Why a backup could not be restored, to say so ({@link #problem}). */
+    static final int NOT_BACKUP = 0, NEWER = 1, TOO_BIG = 2, NO_MEMORY = 3, UNREADABLE = 4;
+
+    /**
+     * What went wrong reading a backup, from the error: a newer version's backup, a file too big (or not fitting
+     * in memory), a file that could not be opened or read (a cloud file while offline), else not a backup.
+     */
+    static int problem(Throwable e) {
+        if (e instanceof NewerVersion) return NEWER;
+        if (e instanceof TooBig) return ((TooBig) e).memory ? NO_MEMORY : TOO_BIG;
+        if (e instanceof OutOfMemoryError) return NO_MEMORY;
+        if (e instanceof java.io.IOException || e instanceof SecurityException) return UNREADABLE;
+        return NOT_BACKUP;
+    }
+
+    /** Reads a backup file; throws IllegalArgumentException when it is not one (or damaged), NewerVersion when newer. */
     static Contents read(String text) {
         String t = text == null ? "" : text.trim();
         if (t.startsWith("\uFEFF")) t = t.substring(1).trim();      // saved by an editor that adds a BOM
         Map<String, Object> m = Json.obj(Json.parse(t));
         if (m == null || !KIND.equals(Json.str(m, "kind"))) throw new IllegalArgumentException("not a Trilingo backup");
-        if (Json.num(m, "format", 0) > FORMAT) throw new IllegalArgumentException("made by a newer version");
+        if (Json.num(m, "format", 0) > FORMAT) throw new NewerVersion();
         Map<String, Object> nb = Json.obj(m.get("notebook"));
         int saved = 0;
         List<Object> cards = nb == null ? null : Json.arr(nb, "cards");

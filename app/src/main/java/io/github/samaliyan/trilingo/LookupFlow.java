@@ -208,7 +208,7 @@ final class LookupFlow {
                 // An English phrasal verb opens with its first (most common) meaning from the built-in list:
                 // "put on" as wear (پوشیدن · tragen), not the service's word-for-word قرار دادن. The others are
                 // a tap away under "Which meaning?".
-                res = firstMeaning(res, service);
+                res = firstMeaning(res, service, wanted);
                 final String serviceFix = res.suggestion;
                 // A single word no list knows, with a correction we are sure of (anzeihen → anziehen)
                 Spelling.Candidate fix = prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
@@ -302,8 +302,7 @@ final class LookupFlow {
                     scheduleSave(shownNow, now);
                 } else {
                     // no connection, or a network without working internet (a sign-in page, no answer)
-                    boolean offlineNow = (x != null && x.offline) || !online()
-                            || (x != null && x.unreachable && !validated());
+                    boolean offlineNow = noInternet(x);
                     String hint = context.getString(offlineNow ? R.string.error_offline_hint : R.string.error_service_hint);
                     // no offline translation on the phone yet: where to get it
                     Set<Lang> have = OnDevice.known();
@@ -316,7 +315,7 @@ final class LookupFlow {
     }
 
     /** For an English phrasal verb with listed meanings: the lookup with the first one chosen (network). */
-    private Lookup firstMeaning(Lookup res, int service) {
+    private Lookup firstMeaning(Lookup res, int service, java.util.function.BooleanSupplier wanted) {
         if (res == null || res.source != Lang.EN || !res.sense.isEmpty()) return res;
         Phrasal ph = Lexicon.phrasal();
         String m = ph == null ? null : ph.meaning(Text.clean(res.query).toLowerCase(Locale.ROOT));
@@ -324,7 +323,8 @@ final class LookupFlow {
         if (options.isEmpty() || !options.get(0).verb) return res;
         Senses.Option o = options.get(0);
         try {
-            Lookup t = engine.translate(Senses.query(o), Lang.EN, service, System.currentTimeMillis());
+            // given up as soon as the user types on (its requests would hold the threads the next lookup needs)
+            Lookup t = engine.translate(Senses.query(o), Lang.EN, service, System.currentTimeMillis(), wanted);
             java.util.Map<Lang, String> by = new java.util.EnumMap<>(Lang.class);
             for (Lookup.Result r : t.results) by.put(r.lang, r.text);
             return Senses.choose(res, o, by, Senses.gloss(o));
@@ -450,6 +450,11 @@ final class LookupFlow {
      */
     boolean online() {
         return network() != NET_NONE;
+    }
+
+    /** True when {@code err} (a failed translation, or null) is best shown as "no internet", not a service error. */
+    boolean noInternet(Throwable err) {
+        return Engine.Failure.noInternet(err instanceof Engine.Failure ? (Engine.Failure) err : null, online(), validated());
     }
 
     /**

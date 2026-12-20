@@ -45,6 +45,8 @@ public final class WritingActivity extends Activity {
     private LinearLayout results, model;
     private int generation;
     private String checked;
+    /** The text checked before the screen turned: checked again once the task is shown, so the results stay. */
+    private String recheck;
     /** The online check for {@code checked} is under way or done (a second tap on Check then does nothing). */
     private boolean checking;
     static final int MAX_TEXT = 20_000;
@@ -106,6 +108,7 @@ public final class WritingActivity extends Activity {
             timerEnd = saved.getLong("timerEnd");
             timeUpShown = saved.getBoolean("timeUp");
             modelShown = saved.getBoolean("model");
+            recheck = saved.getString("checked");
         }
         page = new Page(this, ui, getString(R.string.writing_title));
         String id = getIntent().getStringExtra(EXTRA_TASK);
@@ -123,6 +126,9 @@ public final class WritingActivity extends Activity {
         out.putLong("timerEnd", timerEnd);
         out.putBoolean("timeUp", timeUpShown);
         out.putBoolean("model", modelShown);
+        // the text checked (or being checked): its results would be lost with the screen
+        if (checked != null) out.putString("checked", checked);
+        else if (recheck != null) out.putString("checked", recheck);
     }
 
     @Override protected void onResume() {
@@ -156,7 +162,7 @@ public final class WritingActivity extends Activity {
             TextView t = ui.text(14, on ? ui.onAccent : ui.text, Ui.MEDIUM);
             t.setText(l.label);
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(ui.dp(40));
+            t.setMinHeight(ui.dp(48));
             t.setSelected(on);
             t.setBackground(ui.ripple(on ? ui.round(ui.accent, 20) : ui.outline(ui.surface, ui.line, 20), 20));
             t.setOnClickListener(v -> {
@@ -272,7 +278,7 @@ public final class WritingActivity extends Activity {
         // useful phrases: closed, a tap opens them
         TextView phrasesHead = ui.text(15, ui.accent, Ui.MEDIUM);
         phrasesHead.setText(getString(R.string.writing_phrases_open));
-        phrasesHead.setMinHeight(ui.dp(44));
+        phrasesHead.setMinHeight(ui.dp(48));
         phrasesHead.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout phrases = new LinearLayout(this);
         phrases.setOrientation(LinearLayout.VERTICAL);
@@ -311,7 +317,7 @@ public final class WritingActivity extends Activity {
                 tick();
             }
         });
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
         tp.gravity = Gravity.START;
         c.addView(timerView, tp);
 
@@ -379,7 +385,7 @@ public final class WritingActivity extends Activity {
             modelShown = !modelShown;
             showModel();
         });
-        LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(44));
+        LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
         mp.topMargin = ui.dp(16);
         mp.gravity = Gravity.CENTER_HORIZONTAL;
         c.addView(modelButton, mp);
@@ -388,6 +394,10 @@ public final class WritingActivity extends Activity {
         c.addView(model, Page.full(ui.dp(8), ui.dp(24)));
         showModel();
         if (timerEnd > 0) tick();
+        // back after the screen turned: the check that was shown (or under way) is run again for the same text
+        String again = recheck;
+        recheck = null;
+        if (again != null && again.equals(text.getText().toString().trim())) check();
     }
 
     private void count() {
@@ -477,7 +487,7 @@ public final class WritingActivity extends Activity {
         results.addView(mistakes, Page.full());
         android.content.Context app = getApplicationContext();
         Net.run(() -> SentenceCheck.run(app, s, l), (got, err) -> {
-            if (gen != generation || isDestroyed()) return;
+            if (gen != generation || isFinishing() || isDestroyed()) return;
             mistakes.removeView(p);
             if (got == null) {
                 checking = false;              // Check again may try once more

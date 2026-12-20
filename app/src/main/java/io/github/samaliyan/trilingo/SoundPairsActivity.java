@@ -237,8 +237,9 @@ public final class SoundPairsActivity extends Activity {
         // back from "Install voice" or the voice settings: the voice may have the language now
         if (resumedOnce && voiceAnswered) {
             boolean had = canSpeak();
-            Speech.recheck();
-            if (had != canSpeak() && groupsHere != null) render();
+            // a voice that had failed to start is started again: the page is drawn again when it answers
+            if (Speech.recheck(this)) Speech.whenReady(this, voiceReady);
+            else if (had != canSpeak() && groupsHere != null) render();
         }
         resumedOnce = true;
     }
@@ -325,9 +326,9 @@ public final class SoundPairsActivity extends Activity {
             TextView t = ui.text(14, on ? ui.onAccent : ui.text, Ui.MEDIUM);
             t.setText(l.label);
             t.setGravity(Gravity.CENTER);
-            t.setMinHeight(ui.dp(40));
+            t.setMinHeight(ui.dp(48));
             t.setSelected(on);
-            t.setBackground(ui.ripple(on ? ui.round(ui.accent, 20) : ui.outline(ui.surface, ui.line, 20), 20));
+            t.setBackground(ui.ripple(on ? ui.round(ui.accent, 24) : ui.outline(ui.surface, ui.line, 24), 24));
             t.setOnClickListener(v -> {
                 lang = l;
                 // another language chosen: the page of before a rotation is no longer wanted
@@ -602,6 +603,13 @@ public final class SoundPairsActivity extends Activity {
             stroke = ui.danger;
         }
         b.setBackground(ui.ripple(ui.outline(fill, stroke, 16), 16));
+        // the colours say which word was right: TalkBack says it in words
+        if (chosen >= 0) {
+            String said = p.word(which) + ", " + p.fa(which);
+            if (which == asked) said += ". " + getString(R.string.right_answer);
+            else if (chosen == which) said += ". " + getString(R.string.your_wrong_choice);
+            b.setContentDescription(said);
+        }
         b.setClickable(true);
         b.setFocusable(true);
         return b;

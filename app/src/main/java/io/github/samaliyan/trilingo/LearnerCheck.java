@@ -40,6 +40,8 @@ final class LearnerCheck {
         boolean clauseStart;
         /** Right after und, oder, aber … (Mein Bruder und ich: maybe one subject, not a new clause). */
         boolean afterCoord;
+        /** A number stands between this word and the one before (die 200 Euro, bei dem 33 Fragen). */
+        boolean afterNumber;
 
         Tok(String text, int start) {
             this.text = text;
@@ -274,6 +276,11 @@ final class LearnerCheck {
                 if (first && (i = verbSecond(s, cl, w)) != null) out.add(i);
                 // after und with no verb before it (Mein Bruder und ich spielen): one subject of two, its verb plural
                 boolean shared = cl.get(0).afterCoord && c > 0 && noVerb(clauses.get(c - 1), w);
+                // after und an object and an infinitive of the modal before it (Ich will Deutsch lernen und die
+                // Prüfung bestehen; Er könne … und eine Entschädigung verlangen): no subject and verb of its own
+                Tok end = cl.get(cl.size() - 1);
+                if (cl.get(0).afterCoord && c > 0 && hasModal(clauses.get(c - 1)) && end.text.equals(end.low)
+                        && w.verb(end.low)) shared = true;
                 if (!shared) {
                     if ((i = separable(s, cl, w)) != null) out.add(i);
                     else if ((i = agreement(s, cl, w)) != null) out.add(i);
@@ -301,6 +308,15 @@ final class LearnerCheck {
         return kept;
     }
 
+    /** Whether the clause has a modal verb or werden, also in the Konjunktiv (könne, müsste, würde). */
+    private static boolean hasModal(List<Tok> cl) {
+        for (Tok t : cl) {
+            if (modal(t.low)) return true;
+            for (String m : MODAL_INF) if (subjunctive(t.low, m)) return true;
+        }
+        return false;
+    }
+
     private static boolean noVerb(List<Tok> cl, Words w) {
         for (Tok t : cl) if (t.text.equals(t.low) && lemma(t.low, w) != null) return false;
         return true;
@@ -319,6 +335,7 @@ final class LearnerCheck {
             Tok t = new Tok(m.group(), m.start());
             String between = prevEnd < 0 ? "" : s.substring(prevEnd, m.start());
             t.clauseStart = prevEnd < 0 || between.matches("(?s).*[,;:.!?()\"„“”–—].*");
+            t.afterNumber = between.matches("(?s).*\\d.*");
             out.add(t);
             prevEnd = m.end();
         }
@@ -386,37 +403,142 @@ final class LearnerCheck {
         return null;
     }
 
-    // weil ich habe keine Zeit → weil ich keine Zeit habe
+    /** Words that may stand between the subject and the verb of a subordinate clause (weil ich heute …, dass er
+     *  immer …, ob sie mich noch …): adverbs, nicht, pronouns as objects. Never a verb form themselves. */
+    private static final Set<String> MIDFIELD = set("nicht", "auch", "noch", "schon", "sehr", "wirklich", "gern", "gerne",
+            "wieder", "nie", "niemals", "immer", "oft", "selten", "bestimmt", "wohl", "ja", "mich", "dich", "ihn", "uns",
+            "euch", "mir", "dir", "ihm");
+    /** Prepositions of a short phrase between subject and verb (am Wochenende, in Deutschland, zu Hause). */
+    private static final Set<String> MID_PREPS = set("am", "im", "in", "zu", "nach", "bei", "um", "vom", "zum", "zur", "aus", "an");
+    /** Prepositions and articles that start what follows a verb put too early (fahren nach Hamburg). */
+    private static final Set<String> AFTER_VERB = set("nach", "in", "ins", "im", "zu", "zum", "zur", "mit", "an", "am",
+            "auf", "aus", "bei", "für", "von", "vom", "den", "die", "das", "dem", "der", "einen", "eine", "ein", "keine",
+            "keinen", "kein");
+
+    /**
+     * Where the verb would stand after the subject at {@code from} when only adverbs, nicht, object pronouns and
+     * short phrases of place or time (am Wochenende, in Deutschland, zu Hause) come first; -1 if anything else does.
+     */
+    private static int midfieldEnd(List<Tok> cl, int from) {
+        int k = from, skipped = 0;
+        while (k < cl.size() - 1 && skipped < 5) {
+            Tok t = cl.get(k);
+            if (!t.text.equals(t.low)) return k;
+            if (ADVERBS.contains(t.low) || MIDFIELD.contains(t.low)) {
+                k++;
+                skipped++;
+                continue;
+            }
+            if (MID_PREPS.contains(t.low)) {
+                int j = k + 1;
+                if (j < cl.size() && cl.get(j).low.matches("der|die|das|dem|den") && cl.get(j).text.equals(cl.get(j).low)) j++;
+                if (j < cl.size() - 1 && Character.isUpperCase(cl.get(j).text.charAt(0))) {
+                    skipped += j + 1 - k;
+                    k = j + 1;
+                    continue;
+                }
+            }
+            return k;
+        }
+        return k;
+    }
+
+    // weil ich habe keine Zeit → weil ich keine Zeit habe; weil ich heute habe keine Zeit
     private static Exercises.Issue verbLast(String s, List<Tok> cl, Words w) {
+        // während is a preposition too (Während der Pause hat er gegessen): only with a pronoun after it is it
+        // surely the conjunction; bis der Bus kommt is one (bis as a preposition takes no der, die, das)
+        boolean prep = cl.get(0).low.equals("während");
         int[] subj = subject(cl, 1);
-        if (subj == null || cl.size() < 3 + subj[1] - 1) return null;
+        if (subj == null || cl.size() < 3 + subj[1] - 1 || prep && subj[1] != 1) return null;
         int from = 1 + subj[1];
         Tok last = cl.get(cl.size() - 1);
-        for (int k = from; k < cl.size(); k++) {
-            Tok x = cl.get(k);
-            if (x == last) return null;                       // already at the end
-            String l = lemma(x.low, w);
-            if (l == null || !isFinite(x.low, l, subj[0])) continue;
-            // already last: the finite verb ends the clause (dass wir das haben wollen: wollen)
-            String ll = lemma(last.low, w);
-            if (ll != null && isFinite(last.low, ll, subj[0])) return null;
-            // dass er hat kommen können: haben or werden before two infinitives is right
-            if ((haben(x.low) || l.equals("werden")) && ERSATZ.contains(last.low) && k + 2 < cl.size()
-                    && w.verb(cl.get(cl.size() - 2).low)) return null;
-            String rest = between(s, x, last);
-            String fix;
-            if (SEP_SET.contains(last.low) && w.verb(last.low + l)) {
-                String head = between(s, x, cl.get(cl.size() - 2));
-                fix = (head.isEmpty() ? "" : head + " ") + last.low + x.low;
-            } else {
-                fix = rest + " " + x.text;
+        // the verb right after the subject (weil ich habe keine Zeit, dass er ist krank), or after adverbs, nicht,
+        // object pronouns and short phrases (weil ich heute habe keine Zeit, weil ich am Wochenende habe …). Any
+        // other word first and nothing is said: further on, a word that looks like a verb is mostly something else
+        // (einen Hund, zwei Stunden, hinter ihrem Rücken) or a verb rightly before what follows the clause
+        int k = midfieldEnd(cl, from);
+        if (k < 0 || k >= cl.size()) return null;
+        Tok x = cl.get(k);
+        if (x == last) return null;                       // already at the end
+        if (!x.text.equals(x.low) || articleWord(x.low)) return null;     // a noun or an article (einen)
+        String l = lemma(x.low, w);
+        if (l == null || !isFinite(x.low, l, subj[0])) return null;
+        // a comparison after the verb is standard German (dass sie immer arbeitet wie eine Maschine)
+        String compared = cl.get(k + 1).low;
+        if (compared.equals("wie") || compared.equals("als")) return null;
+        if (k > from) {
+            // after other words only an unmistakable verb: haben, sein, werden, a modal; or another verb in a form
+            // that is no infinitive (vermisse, liebt), or its infinitive (wir fahren) before a preposition or an
+            // article and a noun at the end (weil wir morgen fahren nach Hamburg)
+            boolean aux = haben(x.low) || sein(x.low) || modal(x.low);
+            if (!aux) {
+                if (x.low.equals(l)) {
+                    Tok nx = cl.get(k + 1);
+                    if (!AFTER_VERB.contains(nx.low) || !nx.text.equals(nx.low)
+                            || !Character.isUpperCase(last.text.charAt(0))) return null;
+                } else if (w.noun(Character.toUpperCase(x.low.charAt(0)) + x.low.substring(1)) != null) return null;
             }
-            String conj = cl.get(0).low;
-            return issue(x, last, fix, "VERB_LAST",
-                    "After „" + conj + "“ the conjugated verb goes to the end of the clause.",
-                    "بعد از „" + conj + "“ فعل صرف‌شده به آخر جمله می‌رود.");
         }
-        return null;
+        // already last: the finite verb ends the clause (dass wir das haben wollen: wollen), also in the
+        // Konjunktiv (wenn sie kommen würden, dass sie gehen müsse)
+        String ll = last.text.equals(last.low) ? lemma(last.low, w) : null;
+        if (ll != null && (isFinite(last.low, ll, subj[0]) || subjunctive(last.low, ll))) return null;
+        // no comma after the clause (Wenn es regnet bleibe ich zu Hause): a verb and its subject pronoun right
+        // after this verb start the main clause, and the clause's verb is already last
+        Tok next = cl.get(k + 1);
+        String nl = next.text.equals(next.low) ? lemma(next.low, w) : null;
+        int after = k + 2 < cl.size() ? persons(cl.get(k + 2), false) : 0;
+        if (nl != null && after != 0 && isFinite(next.low, nl, after)) return null;
+        // dass er hat kommen können: haben or werden before two infinitives is right
+        if ((haben(x.low) || l.equals("werden")) && ERSATZ.contains(last.low) && k + 2 < cl.size()
+                && w.verb(cl.get(cl.size() - 2).low)) return null;
+        String rest = between(s, x, last);
+        String fix;
+        if (SEP_SET.contains(last.low) && w.verb(last.low + l)) {
+            String head = between(s, x, cl.get(cl.size() - 2));
+            fix = (head.isEmpty() ? "" : head + " ") + last.low + x.low;
+        } else {
+            fix = rest + " " + x.text;
+        }
+        String conj = cl.get(0).low;
+        return issue(x, last, fix, "VERB_LAST",
+                "After „" + conj + "“ the conjugated verb goes to the end of the clause.",
+                "بعد از „" + conj + "“ فعل صرف‌شده به آخر جمله می‌رود.");
+    }
+
+    /** An article or a possessive in any case (einen, meinen, dem, keine): never the verb, though einen is one too. */
+    static boolean articleWord(String low) {
+        return low.matches("(der|die|das|den|dem|des)|(ein|kein|mein|dein|sein|ihr|unser|eur|euer)(e|en|em|er|es)?");
+    }
+
+    /**
+     * Whether the word is a Konjunktiv I or II form of the verb (habe, werde, müsse, sei; hätten, würden, wäre,
+     * bräuchten, bekämen): built from the infinitive's stem and from the past with its umlaut.
+     */
+    static boolean subjunctive(String low, String inf) {
+        if (inf.equals("sein")) return low.matches("sei|seist|seien|seiet|wäre|wärest|wärst|wären|wäret|wärt");
+        // the plural of the Konjunktiv I is the infinitive (ob ich kann kommen: not a verb already last)
+        if (low.equals(inf)) return false;
+        Set<String> f = new HashSet<>();
+        String stem = inf.endsWith("en") ? inf.substring(0, inf.length() - 2) : inf.endsWith("n") ? inf.substring(0, inf.length() - 1) : null;
+        if (stem != null) f.add(stem + "e");
+        String[][] fs = forms(inf);
+        if (fs != null) {
+            String past = fs[1][0];                                    // kam, hatte, brauchte, wurde
+            if (!past.endsWith("e")) past = past + "e";
+            f.add(past);
+            int v = -1;
+            for (int i = past.length() - 2; i >= 0 && v < 0; i--) if ("aou".indexOf(past.charAt(i)) >= 0) v = i;
+            if (v >= 0) {
+                if (past.charAt(v) == 'u' && v > 0 && past.charAt(v - 1) == 'a') v--;     // brauchte → bräuchte
+                char u = past.charAt(v) == 'a' ? 'ä' : past.charAt(v) == 'o' ? 'ö' : 'ü';
+                f.add(past.substring(0, v) + u + past.substring(v + 1));
+            }
+        }
+        for (String b : f) {
+            if (low.equals(b) || low.equals(b + "n") || low.equals(b + "st") || low.equals(b + "t")) return true;
+        }
+        return false;
     }
 
     // Heute ich gehe ins Kino → Heute gehe ich ins Kino
@@ -476,6 +598,8 @@ final class LearnerCheck {
         String who = subj.text;
         // an article and a noun whose number the noun list knows: Die Kinder spielen, Der Hund bellt
         if (p == 0 && cl.size() >= 3 && DETERMINERS.contains(subj.low)) {
+            // a number between (Die 200 Euro taten weh): the noun is a plural whatever its form
+            if (cl.get(1).afterNumber) return null;
             Nouns.Info n = w.noun(cl.get(1).text);
             if (n == null || n.pluralOnly) return null;
             boolean one = cl.get(1).text.equals(n.noun), many = n.plurals.contains(cl.get(1).text);
@@ -493,6 +617,9 @@ final class LearnerCheck {
             // after it its object (die Frau, die Kinder hat, der Lehrer, der Studenten unterrichtet): the verb
             // agrees with the noun before the comma. Anywhere else der Kinder spielt is a mistake, as before
             if (relative(s, subj, cl.get(2), w)) return null;
+            // one more relative clause of a list without its pronoun (der die Mutter zum Arzt fuhr, die Rechnungen
+            // bezahlte und …): after a comma that follows a verb, the noun is the object and the verb last
+            if (afterVerbComma(s, subj, w) && cl.get(2) == cl.get(cl.size() - 1)) return null;
             p = many ? 1 << 5 : 1 << 2;
             who = subj.text + " " + cl.get(1).text;
             x = cl.get(2);
@@ -500,6 +627,12 @@ final class LearnerCheck {
         if (p == 0 || subj.low.equals("sie") || !x.text.equals(x.low)) return null;
         String l = lemma(x.low, w);
         if (l == null || !anyFinite(x.low, l) || isFinite(x.low, l, p)) return null;
+        // es as a placeholder for the subject after the verb (Es sind viele Leute hier, Es waren einmal …)
+        if (subj.low.equals("es") && isFinite(x.low, l, 1 << 5)) return null;
+        // the Konjunktiv of reported speech (er habe Pech, ein Dokument fehle, sie seien), also in a sentence of its
+        // own (Der Zeuge habe den Mann nicht gesehen; Er lebe hoch): a learner's "Er habe ein Auto" is not told
+        if (subjunctive(x.low, l) && (subjunctivePersons(x.low) & p) != 0)
+            return null;
         // Der Helden gedenkt das Volk: gedenken and bedürfen take a genitive, which may come first
         if (l.equals("gedenken") || l.equals("bedürfen")) return null;
         // the object first and the subject after the verb (Die Zeitung lese ich jeden Morgen): the verb is right
@@ -552,6 +685,32 @@ final class LearnerCheck {
         return verbBefore && (after.isEmpty() || ".;:!?".indexOf(after.charAt(0)) >= 0);
     }
 
+    /**
+     * Whether a comma right before {@code t} closes a relative or subordinate clause with its verb last (…, der die
+     * Mutter zum Arzt fuhr, die Rechnungen …): not a main clause (Ich glaube, die Kinder spielt).
+     */
+    private static boolean afterVerbComma(String s, Tok t, Words w) {
+        if (!t.low.matches("der|die|das") || !t.text.equals(t.low)) return false;
+        String before = s.substring(0, t.start).trim();
+        if (!before.endsWith(",")) return false;
+        before = before.substring(0, before.length() - 1);
+        List<Tok> prev = tokens(before.substring(lastIndexOfAny(before, ",;:.!?") + 1));
+        if (prev.size() < 3 || !prev.get(0).text.equals(prev.get(0).low)
+                || !prev.get(0).low.matches("der|die|das|dem|den") && !SUB.contains(prev.get(0).low)) return false;
+        Tok v = prev.get(prev.size() - 1);
+        String l = v.text.equals(v.low) ? lemma(v.low, w) : null;
+        return l != null && anyFinite(v.low, l);
+    }
+
+    /** The persons a Konjunktiv form can be by its ending: habe, sei (ich, er), habest, haben, habet. */
+    private static int subjunctivePersons(String low) {
+        if (low.endsWith("e") || low.equals("sei")) return 1 | 1 << 2;
+        if (low.endsWith("st")) return 1 << 1;
+        if (low.endsWith("n")) return 1 << 3 | 1 << 5;
+        if (low.endsWith("t")) return 1 << 4;
+        return 0;
+    }
+
     /** Where the last of {@code chars} is in {@code s}, or -1. */
     private static int lastIndexOfAny(String s, String chars) {
         for (int i = s.length() - 1; i >= 0; i--) if (chars.indexOf(s.charAt(i)) >= 0) return i;
@@ -575,11 +734,15 @@ final class LearnerCheck {
             Tok m = cl.get(k);
             boolean zu = m.low.equals("zu") && k + 1 == cl.size() - 1;
             if (!zu && !modal(m.low)) continue;
-            if (!last.text.equals(last.low) && !zu) continue;
+            // zu before a noun is the preposition (zu Ende, zu Besuch, von Stand zu Stand)
+            if (!last.text.equals(last.low)) continue;
             String l = lemma(last.low, w);
             if (l == null || last.low.equals(l) || MODAL_INF.contains(l)) break;
             if (last.low.equals(participle(l))) break;            // wird gebaut, muss gemacht (werden)
             if (!zu && !anyFinite(last.low, l) && w.otherWord(last.low)) break;
+            // a past form (bestellten of einer öffentlich bestellten und …): an adjective, no verb cut short
+            int[] f = finite(last.low, l);
+            if (!zu && f[1] != 0 && f[0] == 0) break;
             if (zu)
                 out.add(issue(last, last, l, "ZU_INFINITIVE",
                         "After „zu“ the verb is an infinitive: „" + l + "“.",
@@ -707,6 +870,21 @@ final class LearnerCheck {
         return Character.isUpperCase(was.charAt(0)) ? Character.toUpperCase(to.charAt(0)) + to.substring(1) : to;
     }
 
+    /**
+     * Verbs with a regular participle too, in another meaning: hängen (hang up: gehängt; be hanging: gehangen),
+     * wiegen (rock: gewiegt; weigh: gewogen), bewegen, schaffen, erschrecken, schleifen, weichen …
+     */
+    private static final Set<String> BOTH_PARTICIPLES = set("hängen", "wiegen", "wegen", "bewegen", "schaffen",
+            "schrecken", "erschrecken", "schleifen", "weichen", "schmelzen", "quellen", "löschen", "saugen", "weben",
+            "melken", "stecken", "hauen", "senden", "wenden", "gären", "schwellen", "glimmen", "sieden",
+            "scheren", "pflegen", "bleichen");
+
+    private static boolean bothParticiples(String inf, String base) {
+        if (BOTH_PARTICIPLES.contains(inf) || BOTH_PARTICIPLES.contains(base)) return true;
+        for (String b : BOTH_PARTICIPLES) if (inf.endsWith(b)) return true;
+        return false;
+    }
+
     // gegeht → gegangen; Ich habe gestern ein Auto kaufen → gekauft
     private static List<Exercises.Issue> participles(String s, List<Tok> cl, Words w) {
         List<Exercises.Issue> out = new ArrayList<>();
@@ -714,9 +892,11 @@ final class LearnerCheck {
             if (!t.text.equals(t.low) || !t.low.contains("ge") || !t.low.endsWith("t") || w.otherWord(t.low)) continue;
             for (String l : GermanVerbs.lemmas(t.low)) {
                 GermanVerbs.Parts p = GermanVerbs.analyze(l);
-                if (p == null || !GermanVerbs.isIrregular(p.base) || !w.verb(l)) continue;
+                if (p == null || !GermanVerbs.isIrregular(p.base) || !w.verb(l) || bothParticiples(l, p.base)) continue;
                 String pp = participle(l);
                 if (pp == null || pp.equals(t.low) || !pp.endsWith("en") || anyFinite(t.low, l)) continue;
+                // a separable verb written together at the end of a clause (bis die Sonne untergeht): finite
+                if (!p.sep.isEmpty() && t.low.startsWith(p.sep) && anyFinite(t.low.substring(p.sep.length()), p.base)) continue;
                 out.add(issue(t, t, pp, "PARTICIPLE",
                         "„" + l + "“ is irregular: its participle is „" + pp + "“.",
                         "„" + l + "“ بی‌قاعده است و اسم مفعولش (Partizip II) „" + pp + "“ است."));

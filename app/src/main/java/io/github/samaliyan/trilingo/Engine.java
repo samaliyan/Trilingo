@@ -51,6 +51,15 @@ final class Engine {
         }
 
         /**
+         * True when a failed request is best explained as "no internet": the phone could not connect, it has no
+         * network ({@code online} false), or nothing answered on a network Android has not found working
+         * internet on ({@code validated} false: a sign-in page). Else a service failed. {@code x} may be null.
+         */
+        static boolean noInternet(Failure x, boolean online, boolean validated) {
+            return (x != null && x.offline) || !online || (x != null && x.unreachable && !validated);
+        }
+
+        /**
          * A service answered, with nothing for the text ("empty answer": a name, a typo): asking again gives
          * the same. Not a failure that may pass (no internet, too many requests, a timeout).
          */

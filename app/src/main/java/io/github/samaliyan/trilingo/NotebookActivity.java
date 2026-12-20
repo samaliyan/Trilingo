@@ -452,16 +452,15 @@ public final class NotebookActivity extends Activity {
                 .setTitle(w.word)
                 .setItems(items, (d, i) -> {
                     if (i == 1) {
-                        // what the card had, so Undo saves it again as it was (its review progress stays
-                        // on the card when it has been reviewed; a new card is made again with its date)
-                        Lang lang = w.lang;
-                        String word = w.word, back = w.back, inFolder = w.folder;
-                        long added = w.added;
-                        nb.unsave(lang, word);
+                        // what removing did, so Undo puts back exactly that: the same card (review progress,
+                        // date, folder), and not counted again as a new word of today (an old word was never
+                        // taken from today's count)
+                        String word = w.word;
+                        Notebook.Removed removed = nb.remove(w.lang, word, System.currentTimeMillis());
                         render();
                         showUndo(getString(R.string.removed_word, word), () -> {
                             if (isFinishing() || isDestroyed()) return;
-                            nb.save(lang, word, back, inFolder, added);
+                            nb.undoRemove(removed);
                             render();
                         });
                         return;
@@ -488,7 +487,9 @@ public final class NotebookActivity extends Activity {
                 .setTitle(f)
                 .setItems(items, (d, i) -> {
                     if (i == 0) ask(getString(R.string.rename), f, name -> {
-                        nb.renameFolder(f, name);
+                        String now = nb.renameFolder(f, name);
+                        // Review's chosen folder follows the new name (else Review would fall back to all words)
+                        if (now != null) store.setReviewScope(Notebook.scopeAfterRename(store.reviewScope(), f, now));
                         folder = Text.clean(name);
                         render();
                     });
@@ -496,6 +497,7 @@ public final class NotebookActivity extends Activity {
                             .setMessage(getString(R.string.delete_folder_confirm, f))
                             .setPositiveButton(R.string.delete_folder, (d2, w) -> {
                                 nb.deleteFolder(f);
+                                store.setReviewScope(Notebook.scopeAfterDelete(store.reviewScope(), f));
                                 folder = null;
                                 render();
                             })
@@ -599,14 +601,33 @@ public final class NotebookActivity extends Activity {
             return;
         }
         if (request != EXPORT || result != RESULT_OK || data == null || data.getData() == null) return;
-        try (OutputStream o = openForWriting(getContentResolver(), data.getData())) {
-            if (o == null) throw new java.io.IOException("no stream");
-            o.write(nb.ankiExport(folder).getBytes(StandardCharsets.UTF_8));
-            int n = nb.count(folder);
-            Toast.makeText(this, getResources().getQuantityString(R.plurals.exported_n, n, n), Toast.LENGTH_LONG).show();
-        } catch (java.io.IOException | RuntimeException e) {
+        // the words taken here (the notebook is used on this thread only); the file written in the background,
+        // as the backup is: a cloud folder can be slow or not answer, and the screen must not wait for it
+        final String text;
+        final int n;
+        try {
+            text = nb.ankiExport(folder);
+            n = nb.count(folder);
+        } catch (RuntimeException e) {
             Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
+            return;
         }
+        final android.net.Uri to = data.getData();
+        final android.content.ContentResolver cr = getContentResolver();
+        final android.content.Context app = getApplicationContext();
+        Net.run(AutoBackupWriter.POOL, null, () -> {
+            try (OutputStream o = openForWriting(cr, to)) {
+                if (o == null) throw new java.io.IOException("no stream");
+                o.write(text.getBytes(StandardCharsets.UTF_8));
+            } catch (OutOfMemoryError e) {
+                throw new java.io.IOException("too big for memory");    // said, not a crash
+            }
+            return n;
+        }, (done, e) -> {
+            // told with the app's context: the file is written (or not) whether this screen is still open or not
+            if (done == null) Toast.makeText(app, R.string.export_failed, Toast.LENGTH_LONG).show();
+            else Toast.makeText(app, app.getResources().getQuantityString(R.plurals.exported_n, done, done), Toast.LENGTH_LONG).show();
+        });
     }
 
     // ------------------------------------------------------------------ import a word list

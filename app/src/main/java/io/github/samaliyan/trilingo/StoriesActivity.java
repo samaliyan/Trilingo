@@ -75,6 +75,16 @@ public final class StoriesActivity extends Activity {
     /** The first sentence of each paragraph shown, with its view (for where the learner is when scrolling). */
     private final List<int[]> paragraphFirst = new ArrayList<>();
     private final List<View> paragraphView = new ArrayList<>();
+    /**
+     * Where each paragraph starts in the content and where the last ends (null: not measured since the last
+     * layout). Measured once, not on every scroll event, which walked every paragraph's parents each pixel.
+     */
+    private int[] paragraphTops;
+    private int lastBottom;
+    /** The end of the open story was already reached (or it was read before): not looked up again per scroll. */
+    private boolean endDone;
+    /** The stories read, read once for the whole list (not from the settings once or twice per card). */
+    private Set<String> listRead;
     private BackgroundColorSpan mark;
     private Spannable marked;
 
@@ -137,6 +147,7 @@ public final class StoriesActivity extends Activity {
         f.addView(fab, fp);
         root.addView(f, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         page.scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> scrolled(y));
+        page.content.addOnLayoutChangeListener((lv, l1, t1, r1, b1, l0, t0, r0, b0) -> paragraphTops = null);
         setFab();
     }
 
@@ -228,6 +239,8 @@ public final class StoriesActivity extends Activity {
         lineView.clear();
         paragraphFirst.clear();
         paragraphView.clear();
+        paragraphTops = null;
+        listRead = store.storiesRead();
         LinearLayout c = page.content;
         c.removeAllViews();
         List<Stories.Story> all = Stories.upTo(Content.stories(lang), "C2");
@@ -331,7 +344,7 @@ public final class StoriesActivity extends Activity {
         n.setText(se.title(explain) + "  ·  " + getString(R.string.story_episodes, eps.size(), levels));
         Ui.bidi(n);
         r.addView(n, Page.full(ui.dp(2), ui.dp(10)));
-        Set<String> read = store.storiesRead();
+        Set<String> read = listRead != null ? listRead : store.storiesRead();
         Stories.Story next = null;
         for (Stories.Story s : eps) if (!read.contains(readKey(s))) {
             next = s;
@@ -344,7 +357,7 @@ public final class StoriesActivity extends Activity {
             chip.setText(done ? "✓ " + s.episode : String.valueOf(s.episode));
             chip.setGravity(Gravity.CENTER);
             chip.setMinWidth(ui.dp(48));
-            chip.setMinHeight(ui.dp(40));
+            chip.setMinHeight(ui.dp(48));
             chip.setPadding(ui.dp(12), 0, ui.dp(12), 0);
             chip.setBackground(ui.ripple(done ? ui.round(ui.goodSoft, 20) : isNext ? ui.round(ui.accent, 20)
                     : ui.outline(ui.surface, ui.line, 20), 20));
@@ -363,7 +376,7 @@ public final class StoriesActivity extends Activity {
             Stories.Story go = next;
             TextView nx = ui.text(14, ui.accent, Ui.MEDIUM);
             nx.setText(getString(R.string.story_next_episode, go.episode, go.title) + "  ›");
-            nx.setMinHeight(ui.dp(44));
+            nx.setMinHeight(ui.dp(48));
             nx.setGravity(Gravity.CENTER_VERTICAL);
             nx.setPadding(ui.dp(4), 0, ui.dp(4), 0);
             nx.setBackground(ui.ripple(null, 0));
@@ -376,7 +389,7 @@ public final class StoriesActivity extends Activity {
     /** A story of the list: its title, translated title and length, and how far it was read. */
     private View storyCard(Stories.Story s, Lang explain) {
         StoryProgress.Entry e = progress.get(readKey(s));
-        boolean done = store.storiesRead().contains(readKey(s)) || e != null && e.done;
+        boolean done = (listRead != null ? listRead : store.storiesRead()).contains(readKey(s)) || e != null && e.done;
         boolean started = !done && e != null && e.sentence > 0;
         LinearLayout r = new LinearLayout(this);
         r.setOrientation(LinearLayout.VERTICAL);
@@ -446,6 +459,8 @@ public final class StoriesActivity extends Activity {
         answers = new int[s.questions.size()];
         java.util.Arrays.fill(answers, -1);
         readBefore = store.storiesRead().contains(readKey(s));
+        endDone = readBefore;
+        listRead = null;                              // the list's copy is read again when it is shown
         looked.clear();
         selected = -1;
         keywordsOpen = !readBefore;
@@ -493,6 +508,7 @@ public final class StoriesActivity extends Activity {
         lineRange.clear();
         paragraphFirst.clear();
         paragraphView.clear();
+        paragraphTops = null;
         marked = null;
         Lang explain = explain();
         boolean bilingual = store.storyTranslations();
@@ -833,10 +849,16 @@ public final class StoriesActivity extends Activity {
     private void scrolled(int y) {
         if (story == null || playing || paragraphView.isEmpty()) return;
         int at = -1, h = page.scroll.getHeight();
-        for (int k = 0; k < paragraphView.size(); k++) if (topIn(paragraphView.get(k)) <= y + h / 3) at = paragraphFirst.get(k)[0];
-        View last = paragraphView.get(paragraphView.size() - 1);
+        if (paragraphTops == null || paragraphTops.length != paragraphView.size()) {
+            int[] tops = new int[paragraphView.size()];
+            for (int k = 0; k < tops.length; k++) tops[k] = topIn(paragraphView.get(k));
+            View last = paragraphView.get(tops.length - 1);
+            lastBottom = tops[tops.length - 1] + last.getHeight();
+            paragraphTops = tops;
+        }
+        for (int k = 0; k < paragraphTops.length; k++) if (paragraphTops[k] <= y + h / 3) at = paragraphFirst.get(k)[0];
         // the end of the part in view: the part was read
-        if (topIn(last) + last.getHeight() <= y + h) at = story.partStart(part + 1) - 1;
+        if (lastBottom <= y + h) at = story.partStart(part + 1) - 1;
         if (at >= 0 && at != pos) {
             pos = at;
             updateBar();
@@ -846,7 +868,9 @@ public final class StoriesActivity extends Activity {
 
     /** The end of the story was reached (scrolled to or heard): a story without questions is read then. */
     private void reachedEnd() {
-        if (story == null || !story.questions.isEmpty() || store.storiesRead().contains(readKey(story))) return;
+        if (story == null || endDone || !story.questions.isEmpty()) return;
+        endDone = true;
+        if (store.storiesRead().contains(readKey(story))) return;
         store.setStoryRead(readKey(story));
         progress.finished(readKey(story), 0, 0, System.currentTimeMillis());
         store.setStoryProgress(progress);
