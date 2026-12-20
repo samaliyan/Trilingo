@@ -15,7 +15,7 @@ import android.graphics.drawable.Drawable;
 final class Icons {
     private Icons() { }
 
-    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE }
+    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE, SUNRISE }
 
     static Drawable of(Kind kind, int color) {
         return new IconDrawable(kind, color);
@@ -254,6 +254,18 @@ final class Icons {
                     path.cubicTo(4.5f, 16, 8, 13.5f, 12, 13.5f);
                     path.cubicTo(16, 13.5f, 19.5f, 16, 19.5f, 20.5f);
                     c.drawPath(path, stroke);
+                    break;
+                case SUNRISE:
+                    // the sun half over the horizon, with rays: the word of the day
+                    r.set(7, 12, 17, 22);
+                    c.drawArc(r, 180, 180, false, stroke);
+                    line(c, 3, 17, 21, 17);
+                    line(c, 7, 20.5f, 17, 20.5f);
+                    line(c, 12, 4, 12, 8.5f);
+                    line(c, 5, 8, 7.5f, 10.5f);
+                    line(c, 19, 8, 16.5f, 10.5f);
+                    line(c, 2.5f, 13.5f, 4.5f, 14);
+                    line(c, 21.5f, 13.5f, 19.5f, 14);
                     break;
                 case GLOBE:
                     // a globe: languages (the Translate tab)

@@ -94,6 +94,33 @@ public final class LearnTest {
         ok(other != null && !other.equals(first), "word of the day: a saved word is skipped");
         ok(WordOfDay.pick(ws, 5, x -> true) == null, "word of the day: none when all are saved");
         ok(WordOfDay.pick(new java.util.ArrayList<>(), 5, x -> false) == null, "word of the day: empty list");
+        // the day's word, kept all day (also once it is saved from its card)
+        String dw = WordOfDay.dayRecord(20_000, Lang.DE, "B1", "Berg");
+        eq("Berg", WordOfDay.dayWord(dw, 20_000, Lang.DE, "B1"), "day word: read back");
+        ok(WordOfDay.dayWord(dw, 20_001, Lang.DE, "B1") == null, "day word: a new one tomorrow");
+        ok(WordOfDay.dayWord(dw, 20_000, Lang.EN, "B1") == null, "day word: another for the other language");
+        ok(WordOfDay.dayWord(dw, 20_000, Lang.DE, "A2") == null, "day word: another for another level");
+        eq("", WordOfDay.dayRecord(1, Lang.DE, "B1", ""), "day word: no empty word");
+        eq("", WordOfDay.dayRecord(1, Lang.DE, "B1", "a\tb"), "day word: no tab");
+        ok(WordOfDay.dayWord("x\tde\tB1\tBerg", 1, Lang.DE, "B1") == null, "day word: damaged day");
+        ok(WordOfDay.dayWord("1\tde\tB1", 1, Lang.DE, "B1") == null, "day word: damaged record");
+        ok(WordOfDay.dayWord(null, 1, Lang.DE, "B1") == null, "day word: none kept");
+        // the day's picture, kept for the day, the word and the language only
+        String rec = WordOfDay.pictureRecord(20_000, Lang.DE, "Berg", "https://example.org/berg.jpg", "Pixabay");
+        String[] pic = WordOfDay.picture(rec, 20_000, Lang.DE, "Berg");
+        ok(pic != null && pic[0].equals("https://example.org/berg.jpg") && pic[1].equals("Pixabay"), "day picture: read back");
+        ok(WordOfDay.picture(rec, 20_001, Lang.DE, "Berg") == null, "day picture: not on another day");
+        ok(WordOfDay.picture(rec, 20_000, Lang.EN, "Berg") == null, "day picture: not for another language");
+        ok(WordOfDay.picture(rec, 20_000, Lang.DE, "Tal") == null, "day picture: not for another word");
+        String noPic = WordOfDay.pictureRecord(20_000, Lang.EN, "hope", WordOfDay.NONE, "");
+        pic = WordOfDay.picture(noPic, 20_000, Lang.EN, "hope");
+        ok(pic != null && WordOfDay.NONE.equals(pic[0]), "day picture: none found is kept too");
+        eq("", WordOfDay.pictureRecord(1, Lang.DE, "Berg", "http://example.org/x.jpg", ""), "day picture: no plain http");
+        eq("", WordOfDay.pictureRecord(1, Lang.DE, "Berg", "https://example.org/x.jpg", "a\tb"), "day picture: no tab in a field");
+        eq("", WordOfDay.pictureRecord(1, Lang.DE, "", "https://example.org/x.jpg", ""), "day picture: no empty word");
+        ok(WordOfDay.picture("junk", 1, Lang.DE, "Berg") == null, "day picture: damaged record");
+        ok(WordOfDay.picture("x\tde\tBerg\thttps://a\t", 1, Lang.DE, "Berg") == null, "day picture: damaged day");
+        ok(WordOfDay.picture("", 1, Lang.DE, "Berg") == null && WordOfDay.picture(null, 1, Lang.DE, "Berg") == null, "day picture: none kept");
         // every word has its day before one comes back, and the next day's word is far away in the list
         java.util.List<String> many = new java.util.ArrayList<>();
         for (int i = 0; i < 1000; i++) many.add(String.format("w%04d", i));

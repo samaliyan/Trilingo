@@ -189,7 +189,8 @@
     <string name="save_history_hint">Shown under the search field and on the widget, and available without internet</string>
     <string name="clear_history">Clear history</string>
     <string name="clear_history_short">Clear</string>
-    <string name="clear_history_confirm">Remove all saved words?</string>
+    <string name="clear_history_confirm">Clear the history?</string>
+    <string name="clear_history_body">The list of looked-up words is removed, with the practice of words you did not save. Your saved words, their folders and review times stay.</string>
     <string name="history_empty">History is already empty</string>
     <string name="widget_add_home">Add widget to home screen</string>
     <string name="widget_add_hint">A search bar on your home screen with voice, review and scan. Translations open in a small window right there. Make it taller to see your recent words.</string>
@@ -308,6 +309,8 @@
     <string name="speak_slow_hint">Tap again or hold for slow speech</string>
     <string name="false_friend">⚠ Watch out: false friend</string>
     <string name="word_of_day">Word of the day · %1$s</string>
+    <string name="daily_pictures">Picture for the word of the day</string>
+    <string name="daily_pictures_hint">Once a day, the word is looked up on the internet for a picture of it</string>
     <string name="word_of_day_short">Word of the day: %1$s</string>
     <string name="print_list">Print or save as PDF</string>
     <string name="print_failed">Could not print</string>

@@ -39,8 +39,9 @@ final class Store {
     static final String K_AUTO = "autoBackup", K_AUTO_TREE = "autoBackupTree", K_AUTO_LAST = "autoBackupLast",
             K_AUTO_HASH = "autoBackupHash", K_AUTO_FAILED = "autoBackupFailed", K_AUTO_TOLD = "autoBackupFailTold",
             K_AUTO_CHECKED = "autoBackupChecked", K_AUTO_KEPT = "autoBackupKept", K_AUTO_LAST_NAME = "autoBackupLastName";
+    static final String K_DAILY_PICTURE = "dailyPicture", K_DAILY_WORD = "dailyWord", K_DAILY_PICTURES = "dailyPictures";
     private static final String AUTO_FILE = "autobackup";
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince",
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
             K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT, K_AUTO_LAST_NAME));
 
     private static History history;
@@ -444,6 +445,36 @@ final class Store {
         p.edit().putString("dialogueBest", d.write()).apply();
     }
 
+    /**
+     * The word of the day's picture found today (see {@link WordOfDay#pictureRecord}). Not in the app's own
+     * backup file: it is only for today.
+     */
+    String dailyPicture() {
+        return p.getString(K_DAILY_PICTURE, "");
+    }
+
+    void setDailyPicture(String record) {
+        p.edit().putString(K_DAILY_PICTURE, record).apply();
+    }
+
+    /** Today's word of the day (see {@link WordOfDay#dayRecord}), so it stays the same all day. */
+    String dailyWord() {
+        return p.getString(K_DAILY_WORD, "");
+    }
+
+    void setDailyWord(String record) {
+        p.edit().putString(K_DAILY_WORD, record).apply();
+    }
+
+    /** Whether the word of the day's card looks for a picture of the word on the internet (on by default). */
+    boolean dailyPictures() {
+        return p.getBoolean(K_DAILY_PICTURES, true);
+    }
+
+    void setDailyPictures(boolean b) {
+        p.edit().putBoolean(K_DAILY_PICTURES, b).apply();
+    }
+
     /** How each group of sound pairs went, answers right of answers given ({@link SoundPairs.Stats}). */
     SoundPairs.Stats soundStats() {
         return SoundPairs.Stats.read(p.getString("soundStats", ""));
@@ -592,7 +623,7 @@ final class Store {
         switch (key) {
             case K_SAVE_HISTORY: case K_AUTO_UPD: case K_MEANING_FIRST: case K_REVIEW_RECENT: case K_HAPTICS:
             case K_ONBOARDED: case "storyTranslations": case "offlineWifiOnly": case K_FAMILY_OPEN:
-            case K_AUTO_FAILED: case K_AUTO_TOLD:
+            case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES:
                 return 'b';
             case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
             case "weekGoal": case "storyTextSize": case "reviewMode": case K_AUTO:

@@ -1778,35 +1778,298 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return box;
     }
 
-    /** "Showing results for Schmetterling" — the typed word was misspelled and unknown. */
-    /** Today's word in the language being learned, of the learner's level; a tap looks it up. */
+    /**
+     * Today's word in the language being learned, of the learner's level, on a card with a picture: the word
+     * (a German noun with its article) with a speaker, its kind, and its meaning in the other two languages;
+     * the star saves it. The day's word is kept, so it stays the same all day, also once saved from the card.
+     * A picture of the word itself is looked for in the background (once a day, unless turned off in
+     * Settings) and shown at the card's end; when there is none, the card has no picture (never one of
+     * another word). A tap looks the word up.
+     */
     private View wordOfDayCard() {
         Lang learning = store.learning();
         Notebook nb = Store.notebook(this);
-        String w = WordOfDay.today(Lexicon.levels(learning), Lexicon.dict(learning), store.myLevel(learning), System.currentTimeMillis(), x -> nb.isSaved(learning, x)
-                || learning == Lang.DE && nb.isSaved(learning, Lexicon.germanCase(x)));
-        if (w == null) return null;
+        long now = System.currentTimeMillis();
+        long day = Progress.day(now);
+        dailyCard = false;
+        dailyKey = "";
+        String level = store.myLevel(learning);
+        String w = WordOfDay.dayWord(store.dailyWord(), day, learning, level);
+        if (w == null) {
+            w = WordOfDay.today(Lexicon.levels(learning), Lexicon.dict(learning), level, now,
+                    x -> nb.isSaved(learning, x) || learning == Lang.DE && nb.isSaved(learning, Lexicon.germanCase(x)));
+            if (w == null) return null;
+            store.setDailyWord(WordOfDay.dayRecord(day, learning, level, w));
+        }
         String word = learning == Lang.DE ? Lexicon.germanCase(w) : w;
+        Dict dict = Lexicon.dict(learning);
+        Lookup l = dict == null ? null : dict.lookup(word, now);
+        Nouns.Info noun = learning == Lang.DE ? germanNoun(word, true) : null;
+
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(ui.ripple(ui.langCard(learning, 18), 18));
-        card.setPadding(ui.dp(22), ui.dp(12), ui.dp(18), ui.dp(12));
-        TextView h = ui.line(12, ui.langColor(learning), Ui.MEDIUM);
-        h.setText(getString(R.string.word_of_day, store.myLevel(learning)).toUpperCase(java.util.Locale.ROOT));
-        h.setLetterSpacing(0.06f);
-        card.addView(h);
-        TextView t = ui.text(20, ui.text, Ui.MEDIUM);
-        t.setText(word);
-        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tp.topMargin = ui.dp(2);
-        card.addView(t, tp);
-        card.setContentDescription(getString(R.string.word_of_day, store.myLevel(learning)) + ": " + word);
+        DayPicture scene = new DayPicture(ui.dark, ui.surface, ui.dp(20));
+        card.setBackground(ui.ripple(scene, 20));
+        // the photo is cut to the card's rounded corners (the background's outline, see DayPicture)
+        card.setClipToOutline(true);
+        card.setPadding(ui.dp(18), ui.dp(10), ui.dp(10), ui.dp(8));
+        card.setMinimumHeight(ui.dp(190));
+
+        // Word of the day · B1                                    ☆
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView sun = new ImageView(this);
+        sun.setImageDrawable(Icons.of(Icons.Kind.SUNRISE, ui.accent));
+        head.addView(sun, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
+        TextView h = ui.line(15, ui.text, Ui.MEDIUM);
+        h.setText(getString(R.string.word_of_day, level));
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        hp.leftMargin = ui.dp(8);
+        head.addView(h, hp);
+        if (l != null) {
+            ImageButton star = starButton(l);
+            star.setBackground(ui.ripple(ui.round(ui.dark ? 0x40101828 : 0xD9FFFFFF, 20), 20));
+            int sp = ui.dp(10);
+            star.setPadding(sp, sp, sp, sp);
+            head.addView(star, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
+        }
+        card.addView(head, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(44)));
+
+        // the text takes the whole width; once a picture is shown it keeps to the card's start
+        LinearLayout body = new LinearLayout(this);
+        LinearLayout text = new LinearLayout(this);
+        text.setOrientation(LinearLayout.VERTICAL);
+        body.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 64));
+        View room = new View(this);
+        body.addView(room, new LinearLayout.LayoutParams(0, 1, 0));
+
+        LinearLayout wordRow = new LinearLayout(this);
+        wordRow.setGravity(Gravity.CENTER_VERTICAL);
+        CharSequence shownWord = noun != null ? withArticle(noun, word) : word;
+        int len = word.length();
+        TextView big = ui.text(len <= 8 ? 32 : len <= 12 ? 26 : 22, ui.text, Ui.MEDIUM);
+        big.setTypeface(android.graphics.Typeface.create(big.getTypeface(), android.graphics.Typeface.BOLD));
+        big.setText(shownWord);
+        // never cut: a long compound (die Geschwindigkeitsbegrenzung) breaks with a hyphen, the article
+        // on its own line if need be
+        big.setTextLocale(learning == Lang.DE ? Locale.GERMAN : Locale.ENGLISH);
+        big.setHyphenationFrequency(android.text.Layout.HYPHENATION_FREQUENCY_FULL);
+        big.setMaxLines(4);
+        // the word takes the free width, the speaker always keeps its place after it
+        wordRow.addView(big, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        dailySpeaker = Speech.canSpeak(learning);
+        if (dailySpeaker) {
+            ImageButton say = ui.speakButton(noun != null ? spokenNoun(noun, word) : word, learning);
+            android.graphics.drawable.LayerDrawable ic = new android.graphics.drawable.LayerDrawable(
+                    new android.graphics.drawable.Drawable[]{Icons.of(Icons.Kind.SPEAK, ui.accent)});
+            ic.setLayerSize(0, ui.dp(20), ui.dp(20));
+            say.setImageDrawable(ic);
+            say.setBackground(ui.ripple(ui.round(ui.accentSoft, 20), 20));
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40));
+            sp.leftMargin = ui.dp(10);
+            wordRow.addView(say, sp);
+        }
+        LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        wp.topMargin = ui.dp(4);
+        text.addView(wordRow, wp);
+
+        // DE  noun  · Plural die Berge
+        StringBuilder said = new StringBuilder(getString(R.string.word_of_day, level)).append(": ")
+                .append(noun != null ? spokenNoun(noun, word) : word);
+        LinearLayout kindRow = new LinearLayout(this);
+        kindRow.setGravity(Gravity.CENTER_VERTICAL);
+        kindRow.addView(langChip(learning));
+        String kind = l == null || l.results.isEmpty() || l.results.get(0).senses.isEmpty() ? ""
+                : l.results.get(0).senses.get(0).pos.toLowerCase(Locale.ROOT);
+        if (!kind.isEmpty()) {
+            TextView k = ui.line(12, ui.accent, Ui.MEDIUM);
+            k.setText(kind);
+            k.setBackground(ui.round(ui.accentSoft, 10));
+            k.setPadding(ui.dp(8), ui.dp(2), ui.dp(8), ui.dp(2));
+            LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            kp.leftMargin = ui.dp(8);
+            kindRow.addView(k, kp);
+            said.append(", ").append(kind);
+        }
+        String plural = noun == null || noun.pluralOnly ? "" : noun.plural();
+        if (!plural.isEmpty() && !plural.equals(word)) {
+            TextView pl = ui.line(13, ui.sub, Ui.REGULAR);
+            android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(getString(R.string.plural)).append(' ');
+            b.append(pluralArticle()).append(' ').append(plural);
+            pl.setText(b);
+            LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+            pp.leftMargin = ui.dp(8);
+            kindRow.addView(pl, pp);
+            said.append(", ").append(getString(R.string.plural)).append(' ').append(pluralArticle().toString()).append(' ').append(plural);
+        }
+        LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        kp.topMargin = ui.dp(4);
+        text.addView(kindRow, kp);
+
+        // its meaning in the other two languages, Persian last
+        if (l != null) for (Lang t : new Lang[]{learning == Lang.DE ? Lang.EN : Lang.DE, Lang.FA}) {
+            for (Lookup.Result r : l.results) {
+                if (r.lang != t) continue;
+                String m = r.summary(1);
+                if (m.isEmpty()) continue;
+                LinearLayout row = new LinearLayout(this);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.addView(langChip(t));
+                TextView v = ui.text(16, ui.text, Ui.REGULAR);
+                v.setText(m);
+                v.setMaxLines(2);
+                v.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                if (t == Lang.FA) Ui.bidi(v);
+                // as wide as the meaning: a short Persian one stays next to its label, not at the column's end
+                LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                vp.leftMargin = ui.dp(10);
+                row.addView(v, vp);
+                LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                rp.topMargin = ui.dp(8);
+                text.addView(row, rp);
+                said.append(". ").append(t.label).append(": ").append(m);
+            }
+        }
+        card.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        // who the picture is by, once there is one
+        TextView credit = ui.line(10, ui.sub, Ui.REGULAR);
+        credit.setVisibility(View.GONE);
+        // on a small backing of the card's colour, so it stays readable over any photo
+        credit.setBackground(ui.round((ui.surface & 0x00FFFFFF) | 0xE6000000, 8));
+        credit.setPadding(ui.dp(6), ui.dp(1), ui.dp(6), ui.dp(1));
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cp.gravity = Gravity.END;
+        cp.topMargin = ui.dp(4);
+        cp.rightMargin = ui.dp(6);
+        card.addView(credit, cp);
+
+        card.setContentDescription(said);
         card.setOnClickListener(v -> openWord(word, learning));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = ui.dp(10);
+        lp.bottomMargin = ui.dp(12);
         lp.topMargin = ui.dp(4);
         card.setLayoutParams(lp);
+        dailyKey = day + "|" + learning.code + "|" + word;
+        dailyCard = true;
+        dailyScene = scene;
+        dailyCredit = credit;
+        dailyRoom = room;
+        if (l != null && store.dailyPictures()) dailyPicture(l, word, day);
         return card;
+    }
+
+    /** "DE", "EN", "FA" on the language's colour, before a line in that language. */
+    private TextView langChip(Lang l) {
+        TextView c = ui.line(10, 0xFFFFFFFF, Ui.MEDIUM);
+        c.setText(l.code.toUpperCase(Locale.ROOT));
+        c.setTypeface(android.graphics.Typeface.create(c.getTypeface(), android.graphics.Typeface.BOLD));
+        c.setGravity(Gravity.CENTER);
+        c.setMinWidth(ui.dp(26));
+        c.setPadding(ui.dp(5), ui.dp(1), ui.dp(5), ui.dp(1));
+        c.setBackground(ui.round(ui.langColor(l), 5));
+        c.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        return c;
+    }
+
+    /** Whether the home page shows a word of the day, drawn with a speaker (as {@link Speech#canSpeak} said then). */
+    private boolean dailyCard, dailySpeaker;
+    /** The card on screen now ("day|lang|word"), its background, credit line and the room kept for a picture. */
+    private String dailyKey = "";
+    private DayPicture dailyScene;
+    private TextView dailyCredit;
+    private View dailyRoom;
+
+    /**
+     * The search for the day's picture, for the whole app run (a screen turned or opened again does not start
+     * a second one; its result goes to the screen shown by then): the word being looked for, the screen to
+     * show it on, and the search that last failed for want of internet and when. Used on the main thread only.
+     */
+    private static String dailyLoading = "", dailyFailed = "";
+    private static long dailyFailedAt;
+    private static java.lang.ref.WeakReference<MainActivity> dailyHost = new java.lang.ref.WeakReference<>(null);
+
+    /**
+     * The picture of today's word for its card: the one kept for today (from memory, or downloaded again),
+     * else looked for as the meaning page does (the page's own picture, a drawing, a photo tagged with exactly
+     * that word), once a day. Nothing is shown when nothing fits.
+     */
+    private void dailyPicture(Lookup l, String word, long day) {
+        String key = dailyKey;
+        dailyHost = new java.lang.ref.WeakReference<>(this);
+        String[] kept = WordOfDay.picture(store.dailyPicture(), day, l.source, word);
+        if (kept != null && WordOfDay.NONE.equals(kept[0])) return;
+        if (kept != null) {
+            android.graphics.Bitmap b = Net.cachedBitmap(kept[0]);
+            if (b != null) {
+                showDailyPicture(b, kept[1]);
+                return;
+            }
+        }
+        if (key.equals(dailyLoading)) return;
+        // no internet a moment ago: not tried again each time the home page is shown
+        if (key.equals(dailyFailed) && android.os.SystemClock.elapsedRealtime() - dailyFailedAt < 10 * 60_000L) return;
+        dailyLoading = key;
+        Store prefs = store;
+        // not on the meaning page's picture threads: the word looked up first never waits behind this one
+        Net.run(() -> {
+            String url, source;
+            if (kept != null) {
+                url = kept[0];
+                source = kept[1];
+            } else {
+                Meaning text = MeaningSource.loadText(l, Net::get, Lexicon.resolver());
+                Meaning p = text == null ? null : MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME);
+                if (p == null || p.image.isEmpty()) {
+                    // every source answered and none had a picture: not asked again today
+                    boolean sure = text != null && !text.incomplete && p != null && !p.incomplete;
+                    return new Object[]{null, sure ? WordOfDay.NONE : null, ""};
+                }
+                url = Meaning.fileUrl(p.image, 400);
+                if (url.startsWith("http://")) url = "https://" + url.substring(7);
+                source = p.imageSource;
+            }
+            try {
+                return new Object[]{Net.bitmap(url, 700), url, source};
+            } catch (java.io.IOException e) {
+                // the address answers, but not with a picture: none for today; no internet: tried again later
+                String m = String.valueOf(e.getMessage());
+                boolean gone = m.startsWith("HTTP 4") && !m.startsWith("HTTP 429");   // 429: too many asks, later
+                if (gone || m.equals("not a picture") || m.equals("too big")) return new Object[]{null, WordOfDay.NONE, ""};
+                throw e;
+            }
+        }, (r, err) -> {
+            if (key.equals(dailyLoading)) dailyLoading = "";
+            if (r == null || r[1] == null) {               // no internet, or a source did not answer
+                dailyFailed = key;
+                dailyFailedAt = android.os.SystemClock.elapsedRealtime();
+                return;
+            }
+            String url = (String) r[1];
+            MainActivity host = dailyHost.get();
+            // kept for today (the preferences need no screen), unless the card shows another word by now
+            boolean current = (host == null || key.equals(host.dailyKey)) && prefs.dailyPictures();
+            if (current) {
+                String record = WordOfDay.pictureRecord(day, l.source, word, url, (String) r[2]);
+                // an address that cannot be kept: none for today, so the search is not made again and again
+                prefs.setDailyPicture(!record.isEmpty() ? record : WordOfDay.pictureRecord(day, l.source, word, WordOfDay.NONE, ""));
+            }
+            if (r[0] == null || host == null || host.isDestroyed() || !current) return;
+            host.showDailyPicture((android.graphics.Bitmap) r[0], (String) r[2]);
+        });
+    }
+
+    /** The picture on the card, the text kept to the card's start beside it, and who it is by. */
+    private void showDailyPicture(android.graphics.Bitmap b, String source) {
+        if (dailyScene == null || dailyCredit == null) return;
+        dailyScene.setPicture(b, Pictograms.SOURCE.equals(source));
+        if (dailyRoom != null) {
+            LinearLayout.LayoutParams rp = (LinearLayout.LayoutParams) dailyRoom.getLayoutParams();
+            rp.weight = 36;
+            dailyRoom.setLayoutParams(rp);
+        }
+        dailyCredit.setText(MeaningView.credit(this, source));
+        dailyCredit.setVisibility(View.VISIBLE);
     }
 
     /** "Watch out": the word looks like one of another language but means something else (Gift: poison). */
@@ -2602,7 +2865,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     private void confirmClear() {
         new AlertDialog.Builder(this, ui.dialogTheme())
-                .setMessage(R.string.clear_history_confirm)
+                .setTitle(R.string.clear_history_confirm)
+                .setMessage(R.string.clear_history_body)
                 .setPositiveButton(R.string.clear_history_short, (d, w) -> {
                     history.clear();
                     Store.notebook(this).forgetAllRecent();
@@ -2692,6 +2956,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (isDestroyed()) return;
         speakable.clear();
         for (Lang l : Lang.values()) if (Speech.has(l)) speakable.add(l);
+        // the home page was drawn before the voices were ready: its word of the day gets (or loses) its speaker
+        if (shown == null && dailyCard && dailySpeaker != Speech.has(store.learning()) && input != null
+                && Text.clean(input.getText().toString()).isEmpty() && content.getChildCount() > 0) {
+            int y = scroll.getScrollY();
+            showRecent();
+            scroll.post(() -> scroll.scrollTo(0, y));             // where the page had been scrolled to
+            return;
+        }
         if (shown != null && !speakable.isEmpty() && input != null) showLookup(shown, forced == null, shownCorrected);
     }
 

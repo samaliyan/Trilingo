@@ -83,4 +83,59 @@ final class WordOfDay {
         String bl = lv.get(base);
         return bl != null && bl.compareTo(level) <= 0;
     }
+
+    // ------------------------------------------------------------------ the day's word, kept
+
+    /**
+     * Today's word as kept on the phone: "day\tlang\tlevel\tword", so it stays the same all day, also when it
+     * is saved from its card (a saved word is otherwise skipped) or the app is started again.
+     */
+    static String dayRecord(long day, Lang lang, String level, String word) {
+        if (lang == null || level == null || word == null || word.isEmpty()
+                || (level + word).matches("(?s).*[\\t\\n\\r].*")) return "";
+        return day + "\t" + lang.code + "\t" + level + "\t" + word;
+    }
+
+    /** The kept word when it is today's, for this language and level; null otherwise. */
+    static String dayWord(String record, long day, Lang lang, String level) {
+        if (record == null || record.isEmpty() || lang == null || level == null) return null;
+        String[] f = record.split("\t", -1);
+        if (f.length != 4 || f[3].isEmpty()) return null;
+        try {
+            if (Long.parseLong(f[0]) != day) return null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+        return lang.code.equals(f[1]) && level.equals(f[2]) ? f[3] : null;
+    }
+
+    // ------------------------------------------------------------------ the day's picture
+
+    /**
+     * The day's picture as kept on the phone: "day\tlang\tword\turl\tsource", so the card does not look for it
+     * again each time it is shown. Fields with a tab or a line break are not kept.
+     */
+    static String pictureRecord(long day, Lang lang, String word, String url, String source) {
+        String src = source == null ? "" : source;
+        if (lang == null || word == null || url == null || word.isEmpty() || !url.startsWith("https://") && !url.equals(NONE)
+                || (word + url + src).matches("(?s).*[\t\n\r].*")) return "";
+        return day + "\t" + lang.code + "\t" + word + "\t" + url + "\t" + src;
+    }
+
+    /** {url, source} of the kept picture ({@link #NONE} as url: none was found) when it is today's, of this word in this language; null otherwise. */
+    static String[] picture(String record, long day, Lang lang, String word) {
+        if (record == null || record.isEmpty() || lang == null || word == null) return null;
+        String[] f = record.split("\t", -1);
+        if (f.length != 5) return null;
+        try {
+            if (Long.parseLong(f[0]) != day) return null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+        if (!lang.code.equals(f[1]) || !word.equals(f[2]) || !f[3].startsWith("https://") && !f[3].equals(NONE)) return null;
+        return new String[]{f[3], f[4]};
+    }
+
+    /** "none" kept for today's word: no picture was found, the drawing is shown and nothing is looked for again. */
+    static final String NONE = "none";
 }

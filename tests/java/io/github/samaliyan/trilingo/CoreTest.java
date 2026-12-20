@@ -656,6 +656,13 @@ public final class CoreTest {
         ok(h.find("Haus", Lang.DE) != null, "find with forced language");
         ok(h.find("nothing", null) == null, "find missing");
 
+        // A prefix in a different language can be a complete word, not unfinished input.
+        History bilingual = new History(null);
+        bilingual.add(sample("Art", Lang.DE, 4_000_000));
+        bilingual.add(sample("artist", Lang.EN, 4_001_000));
+        eq(2, bilingual.items().size(), "keep a prefix in another language");
+        ok(bilingual.find("Art", Lang.DE) != null, "German word survives an English search");
+
         // typing "Wohn" then "Wohnung" quickly → one entry
         h.add(sample("Wohn", Lang.DE, 10_000_000));
         h.add(sample("Wohnung", Lang.DE, 10_003_000));

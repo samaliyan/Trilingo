@@ -246,10 +246,7 @@ final class MeaningView {
             card.addView(cap);
         }
         TextView credit = ui.text(11, ui.sub, Ui.REGULAR);
-        credit.setText(Pictograms.SOURCE.equals(m.imageSource) ? act.getString(R.string.pictogram_credit)
-                : StockPhotos.SOURCE.equals(m.imageSource) ? act.getString(R.string.pixabay_credit)
-                : m.imageSource.endsWith(StockPhotos.UNSPLASH) ? act.getString(R.string.photo_credit, m.imageSource)
-                : act.getString(R.string.picture_credit, m.imageSource.isEmpty() ? "Wikimedia" : m.imageSource));
+        credit.setText(credit(act, m.imageSource));
         credit.setGravity(Gravity.CENTER);
         credit.setPadding(0, ui.dp(2), 0, 0);
         card.addView(credit);
@@ -269,6 +266,15 @@ final class MeaningView {
             });
         }
         img.setOnClickListener(v -> zoom(url));
+    }
+
+    /** Who a picture from {@code source} is by, as the picture's licence asks it to be shown. */
+    static String credit(android.content.Context c, String source) {
+        String src = source == null ? "" : source;
+        return Pictograms.SOURCE.equals(src) ? c.getString(R.string.pictogram_credit)
+                : StockPhotos.SOURCE.equals(src) ? c.getString(R.string.pixabay_credit)
+                : src.endsWith(StockPhotos.UNSPLASH) ? c.getString(R.string.photo_credit, src)
+                : c.getString(R.string.picture_credit, src.isEmpty() ? "Wikimedia" : src);
     }
 
     /** A number has no photo: the digits, big, and up to 20 dots to count. */

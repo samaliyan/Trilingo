@@ -61,6 +61,9 @@ folder, if you choose one, is synced by its own app). What leaves the phone, and
   `*.wikipedia.org`, pictures from `commons.wikimedia.org`), the Free Dictionary API (`api.dictionaryapi.dev`),
   Tatoeba (`api.tatoeba.org`), ARASAAC (`api.arasaac.org`, `static.arasaac.org`), and Pixabay (`pixabay.com`)
   and Unsplash (`api.unsplash.com`) when the build has their keys.
+- **The word of the day**, to the same sites, for a picture of it (looked for once a day; the picture found is
+  downloaded again when the app starts afresh); turn this off in Settings
+  (Picture for the word of the day).
 - **A sentence you check** in Check, and **a text you check** in Writing practice: LanguageTool (`api.languagetool.org`). A long text is sent in parts; drafts stay on the phone (and in your backup).
 - **A page you open in the reader**: the page's own site; the book or file you open stays on the phone.
 - **Offline translation**, only when you download it in Settings: its language files come from Google (ML Kit);

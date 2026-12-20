@@ -56,7 +56,8 @@ final class History {
         if (!items.isEmpty()) {
             Lookup top = items.get(0);
             String a = Text.key(top.query), b = Text.key(l.query);
-            if (l.time - top.time >= 0 && l.time - top.time < MERGE_MS && !a.equals(b) && b.startsWith(a)) items.remove(0);
+            if (top.source == l.source && l.time - top.time >= 0 && l.time - top.time < MERGE_MS
+                    && !a.equals(b) && b.startsWith(a)) items.remove(0);
         }
         items.add(0, l);
         while (items.size() > MAX) items.remove(items.size() - 1);

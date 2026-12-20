@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.82 — 2026-12-20
+
+A new word of the day.
+
+- **A new word-of-the-day card**: the home page now shows today's word large, with a speaker, its kind (noun, verb …), a German noun's article and plural, and its meaning in the other two languages. The star saves it. The day's word stays the same all day, also after you save it.
+- **A picture of the word**: the card looks for a picture of today's word itself, the same kind of picture the meaning page shows. It needs the internet and looks once a day (again later if there was no connection). When no picture fits the word, the card shows none, never a picture of another word. Who the picture is by is shown on the card. You can turn this off in Settings (Picture for the word of the day).
+- **History fix**: looking up an English word that starts with a German word you just looked up, such as "artist" right after "Art", no longer removes the German word from the history.
+- **Clearer "Clear history"**: the question now says what goes and what stays. The list of looked-up words goes, with the practice of words you did not save. Your saved words, their folders and review times stay.
+
 ## 1.81 — 2026-12-19
 
 Better meanings.

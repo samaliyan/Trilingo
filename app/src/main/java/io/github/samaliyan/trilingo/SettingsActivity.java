@@ -397,6 +397,7 @@ public final class SettingsActivity extends Activity {
         }));
 
         toggle(getString(R.string.haptics), getString(R.string.haptics_hint), store.haptics(), store::setHaptics);
+        toggle(getString(R.string.daily_pictures), getString(R.string.daily_pictures_hint), store.dailyPictures(), store::setDailyPictures);
 
         section(R.string.section_history);
         toggle(getString(R.string.save_history), getString(R.string.save_history_hint), store.saveHistory(), b -> {
@@ -410,7 +411,8 @@ public final class SettingsActivity extends Activity {
                 return;
             }
             new AlertDialog.Builder(this, ui.dialogTheme())
-                    .setMessage(R.string.clear_history_confirm)
+                    .setTitle(R.string.clear_history_confirm)
+                    .setMessage(R.string.clear_history_body)
                     .setPositiveButton(R.string.clear_history_short, (d, w) -> {
                         Store.history(this).clear();
                         Store.notebook(this).forgetAllRecent();
