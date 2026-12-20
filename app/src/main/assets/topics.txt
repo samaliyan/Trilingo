@@ -196,11 +196,16 @@ leg|das Bein|پا
 knee|das Knie|زانو
 foot|der Fuß|پا
 heart|das Herz|قلب
+body|der Körper|بدن
+chest|die Brust|سینه
+lip|die Lippe|لب
+toe|der Zeh|انگشت پا
+eyebrow|die Augenbraue|ابرو
 
 @family|Family|Familie|خانواده|plain
 mother|die Mutter|مادر
 father|der Vater|پدر
-parents|die Eltern|والدین
+parents|die Eltern|والدین (جمع)
 son|der Sohn|پسر
 daughter|die Tochter|دختر
 brother|der Bruder|برادر
@@ -222,7 +227,7 @@ trousers|die Hose|شلوار
 jeans|die Jeans|شلوار جین
 skirt|der Rock|دامن
 dress|das Kleid|لباس زنانه
-jacket|die Jacke|کاپشن
+jacket|die Jacke|کت / کاپشن
 coat|der Mantel|پالتو
 sweater|der Pullover|پلیور
 shoe|der Schuh|کفش
@@ -244,7 +249,7 @@ meat|das Fleisch|گوشت
 rice|der Reis|برنج
 soup|die Suppe|سوپ
 salad|der Salat|سالاد
-pasta|die Nudeln|ماکارونی
+pasta|die Nudeln|ماکارونی (جمع)
 sugar|der Zucker|شکر
 salt|das Salz|نمک
 honey|der Honig|عسل
@@ -269,7 +274,7 @@ house|das Haus|خانه
 flat|die Wohnung|آپارتمان
 room|das Zimmer|اتاق
 kitchen|die Küche|آشپزخانه
-bathroom|das Badezimmer|حمام
+bathroom|das Badezimmer / das Bad|حمام
 bedroom|das Schlafzimmer|اتاق خواب
 living room|das Wohnzimmer|اتاق نشیمن
 door|die Tür|در
@@ -286,6 +291,17 @@ cupboard|der Schrank|کمد
 lamp|die Lampe|چراغ
 mirror|der Spiegel|آینه
 key|der Schlüssel|کلید
+hallway|der Flur|راهرو
+children's room|das Kinderzimmer|اتاق بچه
+guest room|das Gästezimmer|اتاق مهمان
+toilet|die Toilette|توالت
+balcony|der Balkon|بالکن
+garden|der Garten|باغچه
+garage|die Garage|گاراژ
+cellar|der Keller|زیرزمین
+shelf|das Regal|قفسه
+carpet|der Teppich|فرش
+furniture|die Möbel|مبلمان (جمع)
 
 @kitchen|In the kitchen|In der Küche|در آشپزخانه|plain
 plate|der Teller|بشقاب
@@ -320,24 +336,36 @@ exam|die Prüfung|امتحان
 lesson|die Unterrichtsstunde|درس
 
 @jobs|Jobs|Berufe|شغل‌ها|plain
-doctor|der Arzt|پزشک
-nurse|die Pflegekraft|پرستار
-teacher|der Lehrer|معلم
-engineer|der Ingenieur|مهندس
-cook|der Koch|آشپز
-driver|der Fahrer|راننده
-police officer|der Polizist|پلیس
-farmer|der Bauer|کشاورز
-baker|der Bäcker|نانوا
-lawyer|der Anwalt|وکیل
-salesperson|der Verkäufer|فروشنده
-waiter|der Kellner|گارسون
-mechanic|der Mechaniker|مکانیک
-hairdresser|der Friseur|آرایشگر
-programmer|der Programmierer|برنامه‌نویس
-dentist|der Zahnarzt|دندان‌پزشک
-pilot|der Pilot|خلبان
-worker|der Arbeiter|کارگر
+doctor|der Arzt / die Ärztin|پزشک
+nurse|der Krankenpfleger / die Krankenschwester / die Pflegekraft|پرستار
+teacher|der Lehrer / die Lehrerin|معلم
+engineer|der Ingenieur / die Ingenieurin|مهندس
+cook|der Koch / die Köchin|آشپز
+driver|der Fahrer / die Fahrerin|راننده
+taxi driver|der Taxifahrer / die Taxifahrerin|راننده تاکسی
+police officer|der Polizist / die Polizistin|مأمور پلیس
+farmer|der Bauer / die Bäuerin|کشاورز
+baker|der Bäcker / die Bäckerin|نانوا
+lawyer|der Anwalt / die Anwältin|وکیل
+salesperson|der Verkäufer / die Verkäuferin|فروشنده
+waiter / waitress|der Kellner / die Kellnerin|گارسون
+mechanic|der Mechaniker / die Mechanikerin|مکانیک
+car mechanic|der Automechaniker / die Automechanikerin|تعمیرکار خودرو
+hairdresser|der Friseur / die Friseurin|آرایشگر
+programmer|der Programmierer / die Programmiererin|برنامه‌نویس
+dentist|der Zahnarzt / die Zahnärztin|دندان‌پزشک
+pilot|der Pilot / die Pilotin|خلبان
+worker|der Arbeiter / die Arbeiterin|کارگر
+journalist|der Journalist / die Journalistin|روزنامه‌نگار
+actor / actress|der Schauspieler / die Schauspielerin|بازیگر
+architect|der Architekt / die Architektin|معمار
+manager|der Manager / die Managerin|مدیر
+secretary|der Sekretär / die Sekretärin|منشی
+psychologist|der Psychologe / die Psychologin|روان‌شناس
+editor|der Redakteur / die Redakteurin|ویراستار / دبیر تحریریه
+fitness trainer|der Fitnesstrainer / die Fitnesstrainerin|مربی بدنسازی
+kitchen assistant|die Küchenhilfe|کمک‌آشپز
+househusband / housewife|der Hausmann / die Hausfrau|خانه‌دار
 
 @transport|Transport|Verkehrsmittel|وسایل نقلیه|plain
 car|das Auto|ماشین
@@ -374,6 +402,17 @@ mosque|die Moschee|مسجد
 museum|das Museum|موزه
 library|die Bibliothek|کتابخانه
 cinema|das Kino|سینما
+town hall|das Rathaus|شهرداری
+market square|der Marktplatz|میدان بازار
+bus stop|die Bushaltestelle|ایستگاه اتوبوس
+taxi rank|der Taxistand|ایستگاه تاکسی
+tourist sight|die Sehenswürdigkeit|جای دیدنی
+theatre|das Theater|تئاتر
+swimming pool|das Schwimmbad|استخر
+university|die Universität|دانشگاه
+kindergarten|der Kindergarten|کودکستان
+police|die Polizei|اداره پلیس
+café|das Café|کافه
 
 @weather|Weather|Wetter|آب و هوا|plain
 sun|die Sonne|خورشید
@@ -519,7 +558,7 @@ Austria|Österreich|اتریش
 Switzerland|die Schweiz|سوئیس
 Iran|der Iran|ایران
 England|England|انگلستان
-United States|die USA|آمریکا
+United States|die USA|آمریکا (جمع)
 France|Frankreich|فرانسه
 Italy|Italien|ایتالیا
 Spain|Spanien|اسپانیا
@@ -531,13 +570,41 @@ India|Indien|هند
 Canada|Kanada|کانادا
 Afghanistan|Afghanistan|افغانستان
 Iraq|der Irak|عراق
-Netherlands|die Niederlande|هلند
+Netherlands|die Niederlande|هلند (جمع)
 Sweden|Schweden|سوئد
+Greece|Griechenland|یونان
+Poland|Polen|لهستان
+Portugal|Portugal|پرتغال
+Belgium|Belgien|بلژیک
+Denmark|Dänemark|دانمارک
+Finland|Finnland|فنلاند
+Ireland|Irland|ایرلند
+Hungary|Ungarn|مجارستان
+Czech Republic|Tschechien|جمهوری چک
+Slovakia|die Slowakei|اسلواکی
+Slovenia|Slowenien|اسلوونی
+Croatia|Kroatien|کرواسی
+Romania|Rumänien|رومانی
+Bulgaria|Bulgarien|بلغارستان
+Estonia|Estland|استونی
+Latvia|Lettland|لتونی
+Lithuania|Litauen|لیتوانی
+Luxembourg|Luxemburg|لوکزامبورگ
+Malta|Malta|مالت
+Cyprus|Zypern|قبرس
+United Kingdom|das Vereinigte Königreich|بریتانیا
+Australia|Australien|استرالیا
+Brazil|Brasilien|برزیل
+Tajikistan|Tadschikistan|تاجیکستان
+Pakistan|Pakistan|پاکستان
+Syria|Syrien|سوریه
+Egypt|Ägypten|مصر
+Ukraine|die Ukraine|اوکراین
 
 @languages|Languages|Sprachen|زبان‌ها|plain
 German|Deutsch|آلمانی
 English|Englisch|انگلیسی
-Persian|Persisch|فارسی
+Persian|Persisch / Farsi|فارسی
 French|Französisch|فرانسوی
 Spanish|Spanisch|اسپانیایی
 Italian|Italienisch|ایتالیایی
@@ -545,3 +612,279 @@ Arabic|Arabisch|عربی
 Turkish|Türkisch|ترکی
 Russian|Russisch|روسی
 Chinese|Chinesisch|چینی
+Greek|Griechisch|یونانی
+Polish|Polnisch|لهستانی
+Portuguese|Portugiesisch|پرتغالی
+Dutch|Niederländisch|هلندی
+Swedish|Schwedisch|سوئدی
+Japanese|Japanisch|ژاپنی
+Korean|Koreanisch|کره‌ای
+Hindi|Hindi|هندی
+Bengali|Bengali|بنگالی
+Urdu|Urdu|اردو
+Kurdish|Kurdisch|کردی
+Dari|Dari|دری
+Pashto|Paschtu|پشتو
+
+@capitals|Capitals|Hauptstädte|پایتخت‌ها|plain
+Berlin|Berlin|برلین
+Vienna|Wien|وین
+Bern|Bern|برن
+Tehran|Teheran|تهران
+Kabul|Kabul|کابل
+Ankara|Ankara|آنکارا
+Baghdad|Bagdad|بغداد
+Damascus|Damaskus|دمشق
+Cairo|Kairo|قاهره
+Islamabad|Islamabad|اسلام‌آباد
+Paris|Paris|پاریس
+Rome|Rom|رم
+Madrid|Madrid|مادرید
+Lisbon|Lissabon|لیسبون
+London|London|لندن
+Dublin|Dublin|دوبلین
+Brussels|Brüssel|بروکسل
+Amsterdam|Amsterdam|آمستردام
+Luxembourg|Luxemburg|لوکزامبورگ
+Copenhagen|Kopenhagen|کپنهاگ
+Stockholm|Stockholm|استکهلم
+Helsinki|Helsinki|هلسینکی
+Warsaw|Warschau|ورشو
+Prague|Prag|پراگ
+Budapest|Budapest|بوداپست
+Bratislava|Bratislava|براتیسلاوا
+Ljubljana|Ljubljana|لیوبلیانا
+Zagreb|Zagreb|زاگرب
+Bucharest|Bukarest|بخارست
+Sofia|Sofia|صوفیه
+Athens|Athen|آتن
+Nicosia|Nikosia|نیکوزیا
+Valletta|Valletta|والتا
+Tallinn|Tallinn|تالین
+Riga|Riga|ریگا
+Vilnius|Vilnius|ویلنیوس
+Moscow|Moskau|مسکو
+Beijing|Peking|پکن
+Tokyo|Tokio|توکیو
+New Delhi|Neu-Delhi|دهلی نو
+Washington|Washington|واشنگتن
+Ottawa|Ottawa|اتاوا
+Canberra|Canberra|کانبرا
+Brasília|Brasilia|برازیلیا
+
+@cities|Cities in German-speaking countries|Städte in Deutschland, Österreich und der Schweiz|شهرهای آلمانی‌زبان|plain
+Hamburg|Hamburg|هامبورگ
+Munich|München|مونیخ
+Cologne|Köln|کلن
+Frankfurt|Frankfurt|فرانکفورت
+Stuttgart|Stuttgart|اشتوتگارت
+Düsseldorf|Düsseldorf|دوسلدورف
+Leipzig|Leipzig|لایپزیگ
+Dresden|Dresden|درسدن
+Bremen|Bremen|برمن
+Hanover|Hannover|هانوفر
+Nuremberg|Nürnberg|نورنبرگ
+Potsdam|Potsdam|پوتسدام
+Salzburg|Salzburg|سالزبورگ
+Graz|Graz|گراتس
+Innsbruck|Innsbruck|اینسبروک
+Zurich|Zürich|زوریخ
+Basel|Basel|بازل
+Geneva|Genf|ژنو
+
+@townandcountry|Town and country|Stadt und Land|شهر و روستا|plain
+countryside|das Land|بیرون از شهر
+big city|die Großstadt|کلان‌شهر
+small town|die Kleinstadt|شهر کوچک
+district|der Stadtteil|محله
+centre|das Zentrum|مرکز شهر
+old town|die Altstadt|بافت قدیمی شهر
+high-rise|das Hochhaus|ساختمان بلند
+detached house|das Einfamilienhaus|خانهٔ ویلایی
+farm|der Bauernhof|مزرعه
+field|das Feld|کشتزار
+meadow|die Wiese|چمنزار
+neighbour|der Nachbar / die Nachbarin|همسایه
+traffic|der Verkehr|رفت‌وآمد خودروها
+noise|der Lärm|سروصدا
+air|die Luft|هوا
+quiet|ruhig|آرام
+noisy|laut|پرسروصدا
+beautiful|schön|زیبا
+ugly|hässlich|زشت
+boring|langweilig|کسل‌کننده
+interesting|interessant|جالب
+modern|modern|مدرن
+
+@office|Office and computer|Büro und Computer|اداره و کامپیوتر|plain
+office|das Büro|دفتر کار
+company|die Firma|شرکت
+colleague|der Kollege / die Kollegin|همکار
+boss|der Chef / die Chefin|رئیس
+desk|der Schreibtisch|میز کار
+computer|der Computer|کامپیوتر
+laptop|der Laptop|لپ‌تاپ
+printer|der Drucker|چاپگر
+screen|der Bildschirm|صفحه‌نمایش
+keyboard|die Tastatur|صفحه‌کلید
+computer mouse|die Maus|ماوس
+USB stick|der USB-Stick|فلش مموری
+software|die Software|نرم‌افزار
+file|die Datei|فایل
+password|das Passwort|رمز عبور
+e-mail|die E-Mail|ایمیل
+internet|das Internet|اینترنت
+mobile phone|das Handy|موبایل
+smartphone|das Smartphone|گوشی هوشمند
+telephone|das Telefon|تلفن
+app|die App|اپلیکیشن
+business card|die Visitenkarte|کارت ویزیت
+meeting|die Besprechung|جلسه
+appointment|der Termin|قرار ملاقات
+to print|drucken|چاپ کردن
+to send|schicken|فرستادن
+to phone|telefonieren|تلفنی صحبت کردن
+
+@routine|Daily routine|Tagesablauf|کارهای روزانه|plain
+to wake up|aufwachen|بیدار شدن
+to get up|aufstehen|از خواب بلند شدن
+to take a shower|duschen|دوش گرفتن
+to brush your teeth|Zähne putzen|مسواک زدن
+to get dressed|sich anziehen|لباس پوشیدن
+to have breakfast|frühstücken|صبحانه خوردن
+to start|anfangen|شروع کردن
+to work|arbeiten|کار کردن
+to have lunch|zu Mittag essen|ناهار خوردن
+to take a break|eine Pause machen|استراحت کردن
+to pick up|abholen|دنبال کسی رفتن
+to go shopping|einkaufen|خرید کردن
+to cook|kochen|آشپزی کردن
+to tidy up|aufräumen|مرتب کردن
+to have dinner|zu Abend essen|شام خوردن
+to watch TV|fernsehen|تلویزیون تماشا کردن
+to switch on|anmachen|روشن کردن
+to switch off|ausmachen|خاموش کردن
+to come home|nach Hause kommen|به خانه آمدن
+to go to bed|schlafen gehen|به رختخواب رفتن
+to sleep|schlafen|خوابیدن
+
+@personal|Personal details|Persönliche Angaben|مشخصات فردی|plain
+form|das Formular|فرم
+to fill in|ausfüllen|پر کردن
+name|der Name|اسم
+first name|der Vorname|نام کوچک
+surname|der Nachname / der Familienname|نام خانوادگی
+date of birth|das Geburtsdatum|تاریخ تولد
+place of birth|der Geburtsort|محل تولد
+birthday|der Geburtstag|روز تولد
+age|das Alter|سن
+address|die Adresse|نشانی
+house number|die Hausnummer|پلاک
+postcode|die Postleitzahl|کد پستی
+place of residence|der Wohnort|محل سکونت
+nationality|die Staatsangehörigkeit / die Nationalität|تابعیت / ملیت
+marital status|der Familienstand|وضعیت تأهل
+single|ledig|مجرد
+married|verheiratet|متأهل
+divorced|geschieden|طلاق‌گرفته
+occupation|der Beruf|شغل
+telephone number|die Telefonnummer|شماره تلفن
+mobile number|die Handynummer|شماره موبایل
+e-mail address|die E-Mail-Adresse|نشانی ایمیل
+signature|die Unterschrift|امضا
+to spell|buchstabieren|هجی کردن
+
+@restaurant|Restaurant and café|Restaurant und Café|رستوران و کافه|plain
+menu|die Speisekarte|منو
+guest|der Gast|مهمان
+starter|die Vorspeise|پیش‌غذا
+main course|das Hauptgericht|غذای اصلی
+dessert|die Nachspeise / der Nachtisch|دسر
+bill|die Rechnung|صورت‌حساب
+tip|das Trinkgeld|انعام
+to order|bestellen|سفارش دادن
+to pay|bezahlen|حساب کردن
+to reserve|reservieren|رزرو کردن
+Enjoy your meal|Guten Appetit|نوش جان
+espresso|der Espresso|اسپرسو
+cappuccino|der Cappuccino|کاپوچینو
+orange juice|der Orangensaft|آب پرتقال
+mineral water|das Mineralwasser|آب معدنی
+cola|die Cola|نوشابهٔ کولا
+pizza|die Pizza|پیتزا
+spaghetti|die Spaghetti|اسپاگتی (جمع)
+hamburger|der Hamburger|همبرگر
+chips|die Pommes|سیب‌زمینی سرخ‌کرده (جمع)
+steak|das Steak|استیک
+chicken|das Hähnchen|مرغ / گوشت مرغ
+fish|der Fisch|ماهی
+sausage|die Wurst|سوسیس
+
+@things|Things and the flea market|Sachen und Flohmarkt|وسایل و بازار دست‌دوم|plain
+flea market|der Flohmarkt|بازار دست‌دوم
+second-hand|gebraucht|دست‌دوم
+price|der Preis|قیمت
+to buy|kaufen|خریدن
+to sell|verkaufen|فروختن
+handbag|die Handtasche|کیف دستی
+wallet|die Geldbörse / das Portemonnaie|کیف پول
+backpack|der Rucksack|کوله‌پشتی
+suitcase|der Koffer|چمدان
+camera|der Fotoapparat / die Kamera|دوربین عکاسی
+musical instrument|das Musikinstrument|ساز
+comic|das Comicheft|کتاب کمیک
+ball|der Ball|توپ
+toy|das Spielzeug|اسباب‌بازی
+wristwatch|die Armbanduhr|ساعت مچی
+glasses|die Brille|عینک
+umbrella|der Regenschirm|چتر
+coffee machine|die Kaffeemaschine|قهوه‌ساز
+table lamp|die Tischlampe|چراغ رومیزی
+vase|die Vase|گلدان
+dishes|das Geschirr|ظرف‌ها
+
+@stay|Renting and staying|Mieten und Übernachten|اجاره و اقامت|plain
+rent|die Miete|اجاره‌بها
+to rent|mieten|اجاره کردن
+landlord / landlady|der Vermieter / die Vermieterin|صاحب‌خانه
+additional costs|die Nebenkosten|هزینه‌های جانبی (جمع)
+deposit|die Kaution|ودیعه
+square metre|der Quadratmeter|متر مربع
+furnished|möbliert|مبله
+to move in|einziehen|ساکن شدن / به خانه‌ی تازه رفتن
+shared flat|die WG|خانهٔ اشتراکی
+hotel|das Hotel|هتل
+youth hostel|die Jugendherberge|مهمان‌سرای جوانان
+guesthouse|die Pension|پانسیون
+single room|das Einzelzimmer|اتاق یک‌نفره
+double room|das Doppelzimmer|اتاق دونفره
+overnight stay|die Übernachtung|اقامت یک‌شبه
+to stay the night|übernachten|شب ماندن
+reception|die Rezeption|پذیرش
+campsite|der Campingplatz|کمپینگ
+tent|das Zelt|چادر
+
+@health|Health and illness|Gesundheit und Krankheit|سلامت و بیماری|plain
+health|die Gesundheit|سلامت
+healthy|gesund|سالم
+illness|die Krankheit|بیماری
+patient|der Patient / die Patientin|بیمار
+doctor's surgery|die Arztpraxis|مطب
+pain|der Schmerz|درد
+to hurt|wehtun|درد کردن
+headache|die Kopfschmerzen|سردرد (جمع)
+stomach ache|die Bauchschmerzen|دل‌درد (جمع)
+toothache|die Zahnschmerzen|دندان‌درد (جمع)
+fever|das Fieber|تب
+cough|der Husten|سرفه
+runny nose|der Schnupfen|آب‌ریزش بینی
+common cold|die Erkältung|سرماخوردگی
+having a cold|erkältet|سرماخورده
+flu|die Grippe|آنفلوانزا
+tablet|die Tablette|قرص
+medicine|das Medikament|دارو
+prescription|das Rezept|نسخه
+injection|die Spritze|آمپول
+plaster|das Pflaster|چسب زخم
+health insurance|die Krankenkasse|بیمهٔ درمانی
+to sign off sick|krankschreiben|استعلاجی دادن

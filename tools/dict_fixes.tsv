@@ -2003,7 +2003,7 @@ de	Profit	fa	noun:فایده,سو,سود	noun:سود,منفعت	سو junk; سو�
 de	Regie	en	noun:direction	noun:direction (film),directing	ambiguous
 de	Regie	fa	noun:سمت,جهت,هدایت	noun:کارگردانی	سمت,جهت wrong (direction as way)
 de	Pension	en	noun:pension	noun:pension,guesthouse,retirement	add main senses
-de	Pension	fa	noun:وظیفه	noun:مستمری,حقوق بازنشستگی,پانسیون	وظیفه archaic
+de	Pension	fa	noun:وظیفه	noun:پانسیون,مهمان‌پذیر,مستمری,حقوق بازنشستگی	وظیفه archaic; the guesthouse (پانسیون, مهمان‌پذیر) first, as on holiday
 de	Stab	fa	noun:پرسنل,عصا,چوب	noun:عصا,میله,چوب,ستاد	پرسنل first wrong
 de	Maler	en	noun:painter artist,painter	noun:painter,artist	merged items
 de	Ausstellung	en	noun:exhibition,exposition,issue	noun:exhibition,exposition	issue wrong
@@ -2579,7 +2579,7 @@ de	Fernbedienung	fa	noun:کنترل,کنترول	noun:کنترل از راه د�
 de	wiederum	fa	adverb:دوباره,باز,باز هم	adverb:باز هم,از طرف دیگر,در عوض	second sense missing
 de	Bereitschaft	en	noun:standby,willingness,emergency service	noun:willingness,readiness,standby	main sense first
 de	Bereitschaft	fa	noun:آماده,پاس	noun:آمادگی,تمایل,کشیک	آماده/پاس wrong
-de	Börse	fa	noun:بورس	noun:بورس,بازار سهام	clarify
+de	Börse	fa	noun:بورس	noun:بورس,بازار سهام,کیف پول	clarify; کیف پول for purse
 de	Aufsatz	fa	noun:تلفیق,بافت,سازه,مقاله	noun:انشا,مقاله,روکش	تلفیق/بافت wrong
 de	gebildet	fa	adjective:دانا,فرهیخته,باسواد,پیشرفته	adjective:تحصیل‌کرده,فرهیخته,باسواد	پیشرفته wrong
 de	Rast	fa	noun:استراحت,آرام,آسایش,وقفه	noun:استراحت,توقف	آرام odd
@@ -4780,3 +4780,33 @@ en	gibberish	fa	noun:لغو	noun:چرت و پرت,حرف بی‌معنی,یاو�
 en	ingredient	fa	noun:اجزائ	noun:ماده,جزء,مواد لازم	misspelled
 en	pry	fa	verb:سر و گوش آب دادن;noun:کنجکاو,فضول	verb:فضولی کردن,سرک کشیدن,با اهرم باز کردن	adjectives as noun
 en	clarify	fa	verb:شفافسازی کردن	verb:روشن کردن,توضیح دادن,شفاف‌سازی کردن	missing ZWNJ
+de	Land	en	noun:country,land,state	noun:country,land,state,countryside	"countryside" (auf dem Land) missing
+de	Land	fa	noun:کشور,ایالت	noun:کشور,ایالت,روستا,بیرون از شهر	"countryside" (auf dem Land) missing
+de	Kantine	fa	noun:قمقمه,کافهتریا	noun:سلف‌سرویس,غذاخوری,کافه‌تریا	قمقمه is a water bottle, not a works canteen
+de	Mikrowelle	fa	noun:ریزموج,تندپز,زودپز	noun:مایکروویو,ماکروفر,ریزموج	تندپز/زودپز are pressure cookers
+de	Zange	en	noun:pliers tongs pincers	noun:pliers,tongs,pincers	English terms were one term without commas; انبردست is the common word
+de	Zange	fa	noun:انبر	noun:انبردست,انبر	English terms were one term without commas; انبردست is the common word
+de	Disco	en	noun:nightclub,discotheque	noun:disco,nightclub,discotheque	دیسکو first; English disco
+de	Disco	fa	noun:کلاب	noun:دیسکو,کلاب	دیسکو first; English disco
+de	Kartoffel	fa	noun:سیبزمینی,کچالو	noun:سیب‌زمینی,کچالو	سیب‌زمینی with half-space
+de	Webseite	fa	noun:تارنما,وب نوشت,وبگاه	noun:وب‌سایت,صفحه‌ی وب,تارنما,وبگاه	وب نوشت is a blog; common word first
+de	Bäckerei	fa	noun:نانوائی	noun:نانوایی	spelling نانوایی
+de	Vegetarier	fa	noun:گیاهخوار,وژتارین	noun:گیاه‌خوار,وژتارین	گیاه‌خوار with half-space
+de	Mann	en	noun:man,men	noun:man,husband,men	husband missing (Persian has شوهر)
+de	wohin	en	adverb:where	adverb:where to,where	direction: به کجا
+de	wohin	fa	adverb:کجا	adverb:به کجا,کجا	direction: به کجا
+de	Kindergarten	fa	noun:کودکستان	noun:مهدکودک,کودکستان	مهدکودک is the everyday word
+de	Show	fa	noun:نمایش	noun:نمایش,برنامه,شو	a radio or TV show is a برنامه
+de	über	fa	preposition:بالای,روی,درباره,از طریق	preposition:بالای,روی,درباره,از طریق,بیش از	بیش از: über + a number (über 20 Jahre)
+de	einfach	fa	adjective:ساده,آسان;adverb:به سادگی,فقط	adjective:ساده,آسان;adverb:به سادگی,فقط,واقعاً	واقعاً: einfach as a particle (einfach super)
+de	Sonne	fa	noun:خورشید	noun:خورشید,آفتاب	آفتاب: the everyday word (in der Sonne)
+de	plus	fa	adverb:به علاوه	adverb:به علاوه,مثبت	مثبت: degrees above zero (plus 5 Grad)
+de	Salat	fa	noun:کاهو,سالاد	noun:سالاد,کاهو	سالاد first: the common meaning
+de	minus	fa	conjunction:منها	conjunction:منها,منفی	منفی: degrees below zero (minus 3 Grad)
+de	Instrument	fa	noun:ابزار,آلت,افزار	noun:ساز,ابزار,آلت,افزار	ساز: a musical instrument
+de	Stau	fa	noun:شلوغی	noun:ترافیک,راه‌بندان,شلوغی	ترافیک, راه‌بندان: a traffic jam
+de	Skript	fa	noun:دبیره	noun:متن,فیلم‌نامه,جزوه,دبیره	دبیره alone is rare; متن, فیلم‌نامه, جزوه
+de	Heft	fa	noun:دفتر,موضوع,قضیه,باره	noun:دفتر,مجله,موضوع,قضیه,باره	مجله: an issue of a magazine
+de	Flüchtling	fa	noun:پناهنده,ملتجى	noun:پناهنده,پناهجو,ملتجی	پناهجو added; ملتجی with a Persian ی
+de	Golf	en	noun:gulf,Golf,golf	noun:golf,gulf,Golf	the sport (das Golf) first, like fa
+de	Golf	fa	noun:خلیج,گلف	noun:گلف,خلیج	the sport (das Golf) first: a learner meets it far more often than der Golf (gulf)

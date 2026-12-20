@@ -2167,3 +2167,205 @@ Ich trinke gern Tee, aber *lieber* Kaffee. | چای دوست دارم، ولی �
 Ich *möchte* jetzt ein Eis. | الان یک بستنی می‌خواهم. | I'd like an ice cream now.
 Wir *hören gern* Musik. | ما دوست داریم موسیقی گوش کنیم. | We like listening to music.
 Mein Vater *mag* keinen Kaffee. | پدرم قهوه دوست ندارد. | My father doesn't like coffee.
+
+=== de-ja-nein-doch
+level: A1
+cat: questions
+title.fa: جواب دادن با Ja، Nein و Doch
+title.en: Answering with ja, nein and doch
+title.de: Antworten mit ja, nein und doch
+keys: ja, nein, doch, Antwort, answer, جواب, بله, نه, چرا, yes, no, Ja/Nein-Frage, negative Frage, negative question, سؤال منفی, جواب سؤال منفی, کی doch بگویم, فرق ja و doch, چرا در جواب به آلمانی, بله یا چرا
+words: nein
+see: de-questions, de-negation
+--- fa
+به سؤال بله/خیر (Kommst du? Hast du Zeit?) با Ja یا Nein جواب می‌دهیم. بعد از Ja یا Nein معمولاً ویرگول و یک جمله‌ی کامل می‌آید: Ja, ich komme. / Nein, ich komme nicht.
+
+وقتی سؤال منفی است (با nicht یا kein)، سه جواب داریم:
+• جواب مثبت: Doch. Kommst du nicht? – Doch, ich komme. (چرا، می‌آیم.)
+• جواب منفی: Nein. Kommst du nicht? – Nein, ich komme nicht. (نه، نمی‌آیم.)
+• Ja به سؤال منفی جواب درستی نیست، چون معلوم نیست منظور «بله، نمی‌آیم» است یا «بله، می‌آیم».
+
+خبر خوب برای فارسی‌زبان‌ها: Doch دقیقاً مثل «چرا» در جواب فارسی است. «نمی‌آیی؟ – چرا، می‌آیم.» = Kommst du nicht? – Doch, ich komme.
+
+در جواب منفی، nicht و kein را مثل همیشه به کار ببر: Hast du ein Auto? – Nein, ich habe kein Auto. / Ist das teuer? – Nein, das ist nicht teuer.
+
+Doch به یک جمله‌ی منفی هم جواب می‌دهد، وقتی می‌خواهی بگویی «نه، این‌طور نیست»: Das ist nicht richtig. – Doch, das ist richtig!
+
+اشتباه رایج: جواب دادن با Ja به سؤال منفی: Hast du keinen Hunger? – Ja, ich habe Hunger. → Doch, ich habe Hunger.
+
+اشتباه رایج: جا انداختن فعل بعد از Ja یا Nein و نوشتن ترتیب فارسی: Ja, ich morgen komme. → Ja, ich komme morgen. (Ja و Nein جایگاه جمله را نمی‌گیرند؛ فعل هنوز دوم است.)
+
+نکته: برای تأکید می‌شود Ja, gern! یا Nein, danke! گفت. Doch را با تأکید و کمی بلند می‌گویند.
+--- en
+A yes/no question (Kommst du? Hast du Zeit?) is answered with Ja or Nein. After Ja or Nein there is usually a comma and a full sentence: Ja, ich komme. / Nein, ich komme nicht.
+
+When the question is negative (with nicht or kein), there are three possible answers:
+• positive answer: Doch. Kommst du nicht? – Doch, ich komme. (Yes, I am coming.)
+• negative answer: Nein. Kommst du nicht? – Nein, ich komme nicht. (No, I'm not.)
+• Ja is not a good answer to a negative question: it is unclear whether you mean "yes, I'm not coming" or "yes, I am coming".
+
+Good news for Persian speakers: Doch works exactly like "چرا" in a Persian answer: «نمی‌آیی؟ – چرا، می‌آیم.» = Kommst du nicht? – Doch, ich komme.
+
+In a negative answer use nicht and kein as usual: Hast du ein Auto? – Nein, ich habe kein Auto. / Ist das teuer? – Nein, das ist nicht teuer.
+
+Doch also contradicts a negative statement: Das ist nicht richtig. – Doch, das ist richtig!
+
+Common mistake: answering a negative question with Ja: Hast du keinen Hunger? – Ja, ich habe Hunger. → Doch, ich habe Hunger.
+
+Common mistake: putting the verb at the end after Ja or Nein, as in Persian: Ja, ich morgen komme. → Ja, ich komme morgen. (Ja and Nein don't take a position in the sentence; the verb is still second.)
+
+Note: for emphasis say Ja, gern! or Nein, danke! Doch is said with stress and a little louder.
+--- de
+Auf eine Ja/Nein-Frage antwortet man mit Ja oder Nein, meist mit Komma und einem ganzen Satz: Ja, ich komme. / Nein, ich komme nicht.
+
+Bei einer negativen Frage (mit nicht oder kein):
+• positive Antwort: Doch. Kommst du nicht? – Doch, ich komme.
+• negative Antwort: Nein. Kommst du nicht? – Nein, ich komme nicht.
+• Ja passt hier nicht, weil die Antwort sonst unklar ist.
+
+Doch entspricht dem persischen „چرا“ in einer Antwort.
+
+In der negativen Antwort stehen nicht und kein wie immer: Nein, ich habe kein Auto. Nein, das ist nicht teuer.
+
+Doch widerspricht auch einer negativen Aussage: Das ist nicht richtig. – Doch, das ist richtig!
+
+Typischer Fehler: Ja auf eine negative Frage: Hast du keinen Hunger? – Ja, ich habe Hunger. → Doch, ich habe Hunger.
+
+Typischer Fehler: das Verb nach Ja oder Nein ans Ende stellen: Ja, ich morgen komme. → Ja, ich komme morgen. Ja und Nein zählen nicht als Position.
+
+Hinweis: Ja, gern! Nein, danke! Doch wird betont gesprochen.
+--- summary.fa
+• سؤال مثبت: Ja یا Nein. Kommst du? – Ja, ich komme.
+• سؤال منفی و جواب مثبت: Doch (مثل «چرا»). Kommst du nicht? – Doch!
+• سؤال منفی و جواب منفی: Nein + nicht/kein. Nein, ich komme nicht.
+• بعد از Ja، Nein و Doch ویرگول می‌آید و فعل هنوز دوم است: Doch, ich habe Zeit.
+--- summary.en
+• Positive question: Ja or Nein. Kommst du? – Ja, ich komme.
+• Negative question, positive answer: Doch. Kommst du nicht? – Doch!
+• Negative question, negative answer: Nein + nicht/kein. Nein, ich komme nicht.
+• Ja, Nein and Doch are followed by a comma, and the verb is still second: Doch, ich habe Zeit.
+--- summary.de
+• Positive Frage: Ja oder Nein. Kommst du? – Ja, ich komme.
+• Negative Frage, positive Antwort: Doch. Kommst du nicht? – Doch!
+• Negative Frage, negative Antwort: Nein + nicht/kein. Nein, ich komme nicht.
+• Nach Ja, Nein und Doch steht ein Komma, das Verb bleibt auf Position 2: Doch, ich habe Zeit.
+--- table
+Frage | positive Antwort | negative Antwort
+Kommst du? | *Ja*, ich komme. | *Nein*, ich komme nicht.
+Kommst du nicht? | *Doch*, ich komme. | *Nein*, ich komme nicht.
+Hast du Zeit? | *Ja*, ich habe Zeit. | *Nein*, ich habe keine Zeit.
+Hast du keine Zeit? | *Doch*, ich habe Zeit. | *Nein*, ich habe keine Zeit.
+--- examples
+Sprichst du Deutsch? – *Ja*, ein bisschen. | آلمانی صحبت می‌کنی؟ – بله، کمی. | Do you speak German? – Yes, a little.
+Bist du müde? – *Nein*, ich bin nicht müde. | خسته‌ای؟ – نه، خسته نیستم. | Are you tired? – No, I'm not tired.
+Kommst du nicht mit? – *Doch*, ich komme mit. | با ما نمی‌آیی؟ – چرا، می‌آیم. | Aren't you coming along? – Yes, I am.
+Hast du keine Kinder? – *Doch*, zwei. | بچه نداری؟ – چرا، دو تا. | Don't you have children? – Yes, two.
+Hast du keine Kinder? – *Nein*, ich habe keine Kinder. | بچه نداری؟ – نه، بچه ندارم. | Don't you have children? – No, I don't have any children.
+Ist das nicht dein Handy? – *Doch*, danke! | این گوشی تو نیست؟ – چرا، ممنون! | Isn't that your phone? – Yes, it is, thanks!
+Möchtest du einen Kaffee? – *Nein*, danke. | قهوه می‌خواهی؟ – نه، ممنون. | Would you like a coffee? – No, thanks.
+Das stimmt nicht! – *Doch*, das stimmt! | این درست نیست! – چرا، درست است! | That's not true! – Yes, it is!
+Wohnst du nicht in Berlin? – *Nein*, in Hamburg. | در برلین زندگی نمی‌کنی؟ – نه، در هامبورگ. | Don't you live in Berlin? – No, in Hamburg.
+Hast du heute Zeit? – *Ja*, gern! | امروز وقت داری؟ – بله، با کمال میل! | Do you have time today? – Yes, I'd love to!
+
+=== de-compound-nouns
+level: A1
+cat: nouns
+title.fa: اسم‌های مرکب (Komposita): جنس از کلمه‌ی آخر
+title.en: Compound nouns: the last word decides
+title.de: Komposita: das letzte Wort bestimmt
+keys: Kompositum, Komposita, compound, compound noun, zusammengesetztes Nomen, اسم مرکب, کلمه‌ی مرکب, Fugen-s, Fugenelement, Grundwort, Bestimmungswort, جنس اسم مرکب, حرف تعریف اسم مرکب, چرا die Haustür, جمع اسم مرکب, کلمه‌های بلند آلمانی
+see: de-gender-endings, de-gender-articles, de-plural
+--- fa
+آلمانی کلمه‌های زیادی را با چسباندن دو یا چند کلمه می‌سازد: das Kind + das Zimmer → das Kinderzimmer (اتاق بچه). این کلمه‌ها را Kompositum (جمع: Komposita) می‌گویند و همیشه سرهم نوشته می‌شوند.
+
+قاعده‌ی اصلی: کلمه‌ی آخر کلمه‌ی اصلی است. هم معنی اصلی، هم جنس و حرف تعریف و هم جمع را کلمه‌ی آخر تعیین می‌کند:
+• der Floh + der Markt → der Flohmarkt (بازار دست‌دوم، نوعی بازار)
+• das Haus + die Tür → die Haustür (در ورودی خانه، نوعی در)
+• die Kinder + der Garten → der Kindergarten
+• جمع فقط در کلمه‌ی آخر ساخته می‌شود: die Haustür → die Haustüren، der Flohmarkt → die Flohmärkte.
+
+کلمه‌ی اول فقط توضیح می‌دهد «چه جور» یا «برای چه»: der Schreibtisch (میز برای نوشتن)، die Bushaltestelle (ایستگاه اتوبوس). کلمه‌ی اول می‌تواند اسم، ریشه‌ی فعل (schreib-en → der Schreibtisch) یا صفت (klein → die Kleinstadt) باشد.
+
+گاهی بین دو کلمه یک حرف اتصال می‌آید، مثل ‎-s-‎ یا ‎-n-‎: der Geburtstag (Geburt + s + Tag)، die Straßenbahn (Straße + n + Bahn). این حرف‌ها را باید با خود کلمه حفظ کرد.
+
+تکیه‌ی صدا معمولاً روی کلمه‌ی اول است: KINderzimmer، FLOHmarkt.
+
+اشتباه رایج: در فارسی کلمه‌ی اصلی اول می‌آید («اتاقِ بچه»)، پس فارسی‌زبان‌ها ترتیب را برعکس می‌کنند: das Zimmerkind → das Kinderzimmer.
+
+اشتباه رایج: گرفتن جنس کلمه‌ی اول: das Haustür → die Haustür، die Tomatensalat → der Tomatensalat.
+
+نکته: اگر جنس یک اسم مرکب را نمی‌دانی، فقط حرف تعریف کلمه‌ی آخرش را به یاد بیاور: der Saft → der Apfelsaft، die Karte → die Fahrkarte.
+--- en
+German builds many words by joining two or more words: das Kind + das Zimmer → das Kinderzimmer (child's room). These words are called Komposita (singular Kompositum) and are always written as one word.
+
+The main rule: the last word is the main word. It decides the basic meaning, the gender and article, and the plural:
+• der Floh + der Markt → der Flohmarkt (flea market, a kind of market)
+• das Haus + die Tür → die Haustür (front door, a kind of door)
+• die Kinder + der Garten → der Kindergarten
+• Only the last word forms the plural: die Haustür → die Haustüren, der Flohmarkt → die Flohmärkte.
+
+The first word only says "what kind" or "for what": der Schreibtisch (a table for writing), die Bushaltestelle (bus stop). The first part can be a noun, a verb stem (schreib-en → der Schreibtisch) or an adjective (klein → die Kleinstadt).
+
+Sometimes a linking letter joins the two words, such as -s- or -n-: der Geburtstag (Geburt + s + Tag), die Straßenbahn (Straße + n + Bahn). Learn these together with the word.
+
+The stress is usually on the first word: KINderzimmer, FLOHmarkt.
+
+Common mistake: in Persian the main word comes first («اتاقِ بچه»), so learners reverse the order: das Zimmerkind → das Kinderzimmer.
+
+Common mistake: taking the gender of the first word: das Haustür → die Haustür, die Tomatensalat → der Tomatensalat.
+
+Note: if you don't know a compound's gender, just remember the article of its last word: der Saft → der Apfelsaft, die Karte → die Fahrkarte.
+--- de
+Im Deutschen verbindet man oft zwei oder mehr Wörter zu einem Wort: das Kind + das Zimmer → das Kinderzimmer. Solche Wörter heißen Komposita und werden zusammengeschrieben.
+
+Die wichtigste Regel: Das letzte Wort ist das Grundwort. Es bestimmt die Bedeutung, das Genus und den Plural:
+• der Floh + der Markt → der Flohmarkt
+• das Haus + die Tür → die Haustür
+• die Kinder + der Garten → der Kindergarten
+• Plural nur am letzten Wort: die Haustüren, die Flohmärkte.
+
+Das erste Wort beschreibt das Grundwort genauer: der Schreibtisch, die Bushaltestelle. Es kann ein Nomen, ein Verbstamm (schreiben → der Schreibtisch) oder ein Adjektiv (klein → die Kleinstadt) sein.
+
+Manchmal steht ein Fugenelement dazwischen, zum Beispiel -s- oder -n-: der Geburtstag, die Straßenbahn.
+
+Betont wird meist das erste Wort: KINderzimmer, FLOHmarkt.
+
+Typischer Fehler: die persische Reihenfolge (Hauptwort zuerst): das Zimmerkind → das Kinderzimmer.
+
+Typischer Fehler: das Genus des ersten Wortes nehmen: das Haustür → die Haustür, die Tomatensalat → der Tomatensalat.
+
+Hinweis: Unbekanntes Kompositum? Der Artikel des letzten Wortes hilft: der Saft → der Apfelsaft, die Karte → die Fahrkarte.
+--- summary.fa
+• اسم مرکب از چند کلمه‌ی سرهم ساخته می‌شود: das Kinderzimmer.
+• کلمه‌ی آخر جنس و جمع را تعیین می‌کند: das Haus + die Tür → die Haustür.
+• ترتیب برعکس فارسی است: «اتاقِ بچه» = das Kinderzimmer.
+• گاهی ‎-s-‎ یا ‎-n-‎ وسط می‌آید: der Geburtstag، die Straßenbahn.
+--- summary.en
+• A compound noun is several words written as one: das Kinderzimmer.
+• The last word decides the gender and the plural: das Haus + die Tür → die Haustür.
+• The order is the reverse of Persian: «اتاقِ بچه» = das Kinderzimmer.
+• Sometimes -s- or -n- joins the words: der Geburtstag, die Straßenbahn.
+--- summary.de
+• Ein Kompositum besteht aus mehreren Wörtern in einem Wort: das Kinderzimmer.
+• Das letzte Wort bestimmt Genus und Plural: das Haus + die Tür → die Haustür.
+• Die Reihenfolge ist umgekehrt wie im Persischen: das Kinderzimmer.
+• Manchmal steht -s- oder -n- dazwischen: der Geburtstag, die Straßenbahn.
+--- table
+erstes Wort | letztes Wort | Kompositum
+das Kind | das Zimmer | *das* Kinderzimmer
+das Haus | die Tür | *die* Haustür
+der Floh | der Markt | *der* Flohmarkt
+der Apfel | der Saft | *der* Apfelsaft
+die Geburt | der Tag | *der* Geburtstag
+schreiben | der Tisch | *der* Schreibtisch
+--- examples
+*Der* Flohmarkt ist am Samstag. | بازار دست‌دوم شنبه است. | The flea market is on Saturday.
+*Das* Kinderzimmer ist klein, aber hell. | اتاق بچه کوچک است، ولی روشن. | The children's room is small but bright.
+*Die* Haustür ist offen. | در ورودی خانه باز است. | The front door is open.
+Ich trinke gern *Apfelsaft*. | آب سیب دوست دارم. | I like drinking apple juice.
+Wann hast du *Geburtstag*? | تولدت کی است؟ | When is your birthday?
+Mein *Schreibtisch* steht am Fenster. | میز تحریرم کنار پنجره است. | My desk is by the window.
+Wo ist *die* Bushaltestelle? | ایستگاه اتوبوس کجاست؟ | Where is the bus stop?
+Ich brauche eine *Fahrkarte*. | یک بلیت لازم دارم. | I need a ticket.
+Wir fahren mit der *Straßenbahn*. | با تراموا می‌رویم. | We're going by tram.
+Auf dem Flohmarkt kaufe ich einen alten *Kleiderschrank*. | در بازار دست‌دوم یک کمد لباس قدیمی می‌خرم. | I'm buying an old wardrobe at the flea market.

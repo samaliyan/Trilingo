@@ -38,9 +38,12 @@ final class Topics {
             return text.get(l);
         }
 
-        /** The word to look up: a German noun without its article; of two ("عمو / دایی") the first. */
+        /**
+         * The word to look up: a German noun without its article, a reflexive verb without sich (sich anziehen:
+         * anziehen), without a note in brackets («سردرد (جمع)»: سردرد); of two ("عمو / دایی") the first.
+         */
         String bare(Lang l) {
-            return stripArticle(forms(in(l))[0]);
+            return core(forms(in(l))[0]);
         }
     }
 
@@ -115,9 +118,9 @@ final class Topics {
         return t;
     }
 
-    /** English names that, typed in small letters, are other words (may, march, turkey, china). */
+    /** English names that, typed in small letters, are other words (may, march, turkey, china, polish). */
     private static final java.util.Set<String> CASED = new java.util.HashSet<>(java.util.Arrays.asList(
-            "May", "March", "August", "Turkey", "China"));
+            "May", "March", "August", "Turkey", "China", "Polish"));
 
     /**
      * English words of a group that more often mean something else (a date in the calendar, the right answer,
@@ -126,11 +129,31 @@ final class Topics {
      */
     private static final java.util.Set<String> VAGUE = new java.util.HashSet<>(java.util.Arrays.asList(
             "date", "back", "kind", "spring", "fall", "light", "right", "left", "flat", "tie", "cook", "train",
-            "cool", "point", "ruler"));
+            "cool", "point", "ruler", "tip", "single", "form", "glasses", "tablet", "plaster"));
+
+    /**
+     * Persian words of a group with another common meaning, as {@link #VAGUE}: کابل (Kabul, cable), سیر (garlic,
+     * full), کره (butter, Korea), شانه (shoulder, comb), چینی (Chinese, porcelain).
+     */
+    private static final java.util.Set<String> VAGUE_FA = new java.util.HashSet<>(java.util.Arrays.asList(
+            "کابل", "سیر", "کره", "شانه", "چینی"));
 
     /** An English word of {@link #VAGUE}: its group is not shown for it by itself. */
     static boolean vague(String english) {
         return VAGUE.contains(key(Lang.EN, stripArticle(english)));
+    }
+
+    /** A word of {@link #VAGUE} (English) or {@link #VAGUE_FA} (Persian) in {@code l}. */
+    static boolean vague(Lang l, String word) {
+        if (l == Lang.EN) return vague(word);
+        return l == Lang.FA && VAGUE_FA.contains(key(Lang.FA, word));
+    }
+
+    /** {@code word} is one of the forms of the group's word {@code w} in {@code l}. */
+    private static boolean isForm(Word w, Lang l, String word) {
+        String k = key(l, core(word));
+        for (String f : forms(w.in(l))) if (key(l, core(f)).equals(k)) return true;
+        return false;
     }
 
     /** The forms of a word: "عمو / دایی" is عمو and دایی (one form for most words). */
@@ -148,7 +171,7 @@ final class Topics {
                 m.computeIfAbsent(form, x -> new ArrayList<>()).add(h);
                 continue;
             }
-            for (String k : new String[]{key(l, word), key(l, form), key(l, stripArticle(form))}) {
+            for (String k : new String[]{key(l, word), key(l, form), key(l, stripArticle(form)), key(l, core(form))}) {
                 List<Hit> hs = m.computeIfAbsent(k, x -> new ArrayList<>());
                 boolean there = false;
                 for (Hit o : hs) if (o.topic == h.topic && o.word == h.word) there = true;
@@ -167,6 +190,7 @@ final class Topics {
         if (m == null) return Collections.emptyList();
         List<Hit> hs = lang == Lang.EN && CASED.contains(word.trim()) ? m.get(word.trim()) : m.get(key(lang, word));
         if (hs == null) hs = m.get(key(lang, stripArticle(word)));
+        if (hs == null) hs = m.get(key(lang, core(word)));
         if (hs == null) return Collections.emptyList();
         List<Hit> out = new ArrayList<>();
         addNew(out, hs);
@@ -184,13 +208,14 @@ final class Topics {
 
     /**
      * The groups of a lookup: of the typed word, else of a translation shown (a Persian word typed with
-     * another spelling still finds its group through its English or German translation). An English word
-     * with other common meanings (date, light) only through a translation that is the group's word.
+     * another spelling still finds its group through its English or German translation). An English or Persian
+     * word with other common meanings (date, light, کابل) only through a translation that is the group's word;
+     * such a word shown as a translation finds no group for the lookup (Kabel → کابل is not Kabul).
      */
     List<Hit> find(Lookup l) {
         String q = Text.clean(l.query);
         boolean hasBase = l.baseForm != null && !l.baseForm.isEmpty();
-        String vagueWord = l.source != Lang.EN ? null : vague(q) ? q : hasBase && vague(l.baseForm) ? l.baseForm : null;
+        String vagueWord = vague(l.source, q) ? q : hasBase && vague(l.source, l.baseForm) ? l.baseForm : null;
         List<Hit> out = new ArrayList<>();
         if (vagueWord == null) {
             addNew(out, find(q, l.source));
@@ -198,11 +223,12 @@ final class Topics {
         }
         if (out.isEmpty()) {
             for (Lookup.Result r : l.results) {
+                String text = Text.clean(r.text);
+                if (vague(r.lang, text)) continue;     // Datum → date is not the fruit, Kabel → کابل not Kabul
                 List<Hit> hs = new ArrayList<>();
-                for (Hit h : find(Text.clean(r.text), r.lang)) {
+                for (Hit h : find(text, r.lang)) {
                     // date → Datum is not the fruit; date → Dattel is
-                    if (vagueWord != null && !key(Lang.EN, h.word.bare(Lang.EN)).equals(key(Lang.EN, stripArticle(vagueWord))))
-                        continue;
+                    if (vagueWord != null && !isForm(h.word, l.source, vagueWord)) continue;
                     hs.add(h);
                 }
                 addNew(out, hs);
@@ -223,6 +249,17 @@ final class Topics {
             if (d == null) d = h;
         }
         return d;
+    }
+
+    /**
+     * A word as it is looked up: without a note in brackets at the end («مبلمان (جمع)»), a reflexive sich
+     * (sich anziehen) and an article; the word as {@link #stripArticle} when nothing would be left.
+     */
+    static String core(String s) {
+        if (s == null) return "";
+        String c = s.trim().replaceFirst("\\s*\\([^()]*\\)$", "").replaceFirst("^(?i)sich\\s+", "");
+        c = stripArticle(c);
+        return c.isEmpty() ? stripArticle(s) : c;
     }
 
     static String stripArticle(String s) {

@@ -3049,3 +3049,95 @@ Das ist *eben* so. | همین است که هست. | That's just the way it is.
 Dann nehmen wir *halt* den nächsten Bus. | خب، با اتوبوس بعدی می‌رویم دیگر. | Then we'll just take the next bus.
 Sag *mal*, hast du morgen Zeit? | راستی، فردا وقت داری؟ | Tell me, are you free tomorrow?
 Du bist *ja* schon da! | عه، تو که اینجایی! | Oh, you're already here!
+
+=== de-genitive-names
+level: A1
+cat: cases
+title.fa: مالکیت با اسم آدم‌ها: Annas Buch
+title.en: Possession with names: Annas Buch
+title.de: Genitiv-s bei Namen: Annas Buch
+keys: Genitiv, genitive, Name, names, Namen, -s, Annas, Peters, Klaus', von, wessen, whose, possession, مالکیت, مال چه کسی, کتابِ آنا, ماشینِ پیتر, اسم خاص, آپاستروف, apostrophe, کتاب آنا به آلمانی, s آخر اسم یعنی چه, Annas یا Anna's, von Peter یا Peters
+see: de-possessive, de-genitive, de-prep-dative
+--- fa
+برای گفتن اینکه چیزی مال یک نفر است، به اسم آن آدم ‎-s‎ اضافه می‌کنیم و اسمش را قبل از آن چیز می‌گذاریم: Annas Buch (کتابِ آنا)، Peters Auto (ماشینِ پیتر).
+
+• بدون آپاستروف: Annas Buch، نه Anna's Buch.
+• قبل از این ترکیب حرف تعریف نمی‌آید: das Buch ← Annas Buch (نه das Annas Buch).
+• با کلمه‌های خانوادگی که مثل اسم به کار می‌روند هم همین‌طور است: Mamas Handy، Omas Garten.
+• اسمی که به s، ß، x یا z ختم می‌شود فقط آپاستروف می‌گیرد: Klaus' Fahrrad، Max' Zimmer.
+
+در گفتار خیلی وقت‌ها به جای ‎-s‎ از von + اسم استفاده می‌کنند: das Buch von Anna، das Auto von Peter. هر دو درست‌اند؛ von در صحبت روزمره رایج‌تر است و ‎-s‎ کوتاه‌تر است.
+
+برای پرسیدن صاحب چیزی می‌گویند: Wem gehört das? (این مال کیست؟) یا رسمی‌تر Wessen Buch ist das? جواب: Das ist Annas Buch. / Das gehört Anna.
+
+اشتباه رایج: ترتیب فارسی («کتابِ آنا») را نگه داشتن: Buch Annas → Annas Buch. در آلمانی امروزی اسم آدم قبل از آن چیز می‌آید.
+
+اشتباه رایج: گذاشتن آپاستروف مثل انگلیسی: Peter's Auto → Peters Auto. (روی بعضی تابلوها Peter's می‌بینی، ولی در نوشتن درست Peters است.)
+
+نکته: ‎-s‎ فقط با اسم خاص، یعنی اسم آدم‌ها و جاها (و چند کلمه مثل Mama و Papa)، این‌طور ساده است: Annas Buch، Deutschlands Hauptstadt، Berlins Museen. برای اسم‌های دیگر Genitiv کامل یا von لازم است: das Auto meines Vaters / das Auto von meinem Vater.
+--- en
+To say that something belongs to someone, add -s to the person's name and put the name before the thing: Annas Buch (Anna's book), Peters Auto (Peter's car).
+
+• No apostrophe: Annas Buch, not Anna's Buch.
+• No article in front: das Buch → Annas Buch (not das Annas Buch).
+• Family words used like names work the same way: Mamas Handy, Omas Garten.
+• A name ending in s, ß, x or z only takes an apostrophe: Klaus' Fahrrad, Max' Zimmer.
+
+In speech people often use von + name instead of -s: das Buch von Anna, das Auto von Peter. Both are correct; von is more common in everyday talk, -s is shorter.
+
+To ask who owns something: Wem gehört das? (Who does this belong to?) or, more formally, Wessen Buch ist das? Answer: Das ist Annas Buch. / Das gehört Anna.
+
+Common mistake: keeping the Persian order («کتابِ آنا»): Buch Annas → Annas Buch. In modern German the name comes before the thing.
+
+Common mistake: adding an apostrophe as in English: Peter's Auto → Peters Auto. (You will see Peter's on some shop signs, but the correct written form is Peters.)
+
+Note: this simple -s only works with names of people and places (and a few words like Mama and Papa): Annas Buch, Deutschlands Hauptstadt, Berlins Museen. Other nouns need the full genitive or von: das Auto meines Vaters / das Auto von meinem Vater.
+--- de
+Bei Namen zeigt ein -s den Besitzer; der Name steht vor dem Nomen: Annas Buch, Peters Auto.
+
+• Kein Apostroph: Annas Buch.
+• Kein Artikel davor: Annas Buch (nicht das Annas Buch).
+• Auch bei Mama, Papa, Oma, Opa: Mamas Handy, Omas Garten.
+• Namen auf s, ß, x, z bekommen nur einen Apostroph: Klaus' Fahrrad, Max' Zimmer.
+
+Mündlich sagt man oft von + Name: das Buch von Anna. Beides ist richtig.
+
+Fragen: Wem gehört das? / Wessen Buch ist das? – Das ist Annas Buch. / Das gehört Anna.
+
+Typischer Fehler: die persische Reihenfolge: Buch Annas → Annas Buch.
+
+Typischer Fehler: Apostroph wie im Englischen: Peter's Auto → Peters Auto.
+
+Hinweis: Das einfache -s gilt nur für Namen von Personen und Orten: Annas Buch, Deutschlands Hauptstadt, Berlins Museen. Bei anderen Nomen braucht man den Genitiv oder von: das Auto meines Vaters / das Auto von meinem Vater.
+--- summary.fa
+• اسم + ‎-s‎ قبل از آن چیز: Annas Buch، Peters Auto.
+• بدون آپاستروف و بدون حرف تعریف: Annas Buch.
+• اسم‌هایی که به s، ß، x یا z ختم می‌شوند: Klaus' Fahrrad.
+• در گفتار رایج: das Buch von Anna.
+--- summary.en
+• Name + -s before the thing: Annas Buch, Peters Auto.
+• No apostrophe and no article: Annas Buch.
+• Names ending in s, ß, x or z: Klaus' Fahrrad.
+• Common in speech: das Buch von Anna.
+--- summary.de
+• Name + -s vor dem Nomen: Annas Buch, Peters Auto.
+• Ohne Apostroph und ohne Artikel: Annas Buch.
+• Namen auf s, ß, x, z: Klaus' Fahrrad.
+• Mündlich oft: das Buch von Anna.
+--- table
+Name | mit -s | mit von
+Anna | *Annas* Buch | das Buch *von Anna*
+Peter | *Peters* Auto | das Auto *von Peter*
+Mama | *Mamas* Handy | das Handy *von Mama*
+Klaus | *Klaus'* Fahrrad | das Fahrrad *von Klaus*
+--- examples
+Das ist *Annas* Buch. | این کتابِ آناست. | This is Anna's book.
+*Peters* Auto ist rot. | ماشینِ پیتر قرمز است. | Peter's car is red.
+*Saras* Bruder wohnt in Wien. | برادرِ سارا در وین زندگی می‌کند. | Sara's brother lives in Vienna.
+Wo ist *Mamas* Handy? | گوشیِ مامان کجاست؟ | Where is Mum's phone?
+*Omas* Garten ist sehr schön. | باغچه‌ی مادربزرگ خیلی قشنگ است. | Grandma's garden is very beautiful.
+Wem gehört die Jacke? – Das ist *Leas* Jacke. | این کاپشن مال کیست؟ – کاپشنِ لئاست. | Whose jacket is this? – It's Lea's jacket.
+*Klaus'* Fahrrad steht vor der Tür. | دوچرخه‌ی کلاوس جلوی در است. | Klaus's bike is in front of the door.
+Ich fahre mit dem Auto *von Peter*. | با ماشینِ پیتر می‌روم. | I'm going in Peter's car.
+*Alis* Frau ist Ärztin. | همسرِ علی پزشک است. | Ali's wife is a doctor.
+Kennst du *Tims* Schwester? | خواهرِ تیم را می‌شناسی؟ | Do you know Tim's sister?

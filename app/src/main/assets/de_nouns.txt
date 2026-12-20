@@ -1629,7 +1629,7 @@ Angelzubehör	n:
 Angemessenheit	f:Angemessenheiten
 Anger	m:Anger
 Angesicht	n:Angesichter
-Angestellte	f:
+Angestellte	m:Angestellten;f:Angestellten
 Angestelltenrabatt	m:Angestelltenrabatte
 Angestelltenverhältnis	n:Angestelltenverhältnisse
 Angestellter	m:
@@ -3948,7 +3948,7 @@ Bapperl	n:Bapperln
 Baptist	m:Baptisten
 Baptistengemeinde	f:Baptistengemeinden
 Baptistin	f:Baptistinnen
-Bar	n:Bars
+Bar	f:Bars;n:Bar
 Bar-Mizwa	m:
 Baracke	f:Baracken
 Baratt	m:
@@ -4050,6 +4050,7 @@ Basketballer	m:Basketballer
 Basketballerin	f:Basketballerinnen
 Basketballkorb	m:Basketballkörbe
 Basketballmannschaft	f:Basketballmannschaften
+Basketballspiel	n:Basketballspiele
 Basketballspieler	m:Basketballspieler
 Basketballspielerin	f:Basketballspielerinnen
 Basketballteam	n:Basketballteams
@@ -5822,7 +5823,7 @@ Blocksatz	m:
 Blockschrift	f:
 Blockwart	m:Blockwarte
 Blockälteste	f:
-Blog	n:Blogs
+Blog	m:Blogs;n:Blogs
 Blogger	m:Blogger
 Bloggerin	f:Bloggerinnen
 Blondchen	n:Blondchen
@@ -7237,6 +7238,7 @@ Caesar	m:Caesaren
 Caesium	n:
 Cafeteria	f:Cafeterien
 Cafetier	m:Cafetiers
+Café	n:Cafés
 Caipi	m:Caipis
 Caipirinha	m:Caipirinhas
 Cajon	f:Cajons
@@ -7248,6 +7250,7 @@ Calciumchlorid	n:
 Caldera	f:Calderen
 Caliche	f:
 Call	m:Calls
+Call-Center	n:Call-Center
 Callboy	m:Callboys
 Callcenter	n:Callcenter
 Callgirl	n:Callgirls
@@ -7273,6 +7276,7 @@ Camping	n:
 Campingbus	m:Campingbusse
 Campingplatz	m:Campingplätze
 Campingstuhl	m:Campingstühle
+Campingurlaub	m:Campingurlaube
 Campingwagen	m:Campingwagen
 Campus	m:Campus
 Canaille	f:Canaillen
@@ -7725,6 +7729,7 @@ Comedian	m:Comedians
 Comedy	f:Comedys
 Comic	m:Comics
 Comic-Held	m:
+Comicheft	n:Comichefte
 Comicstrip	m:Comicstrips
 Comiczeichner	m:Comiczeichner
 Coming-out	n:Coming-outs
@@ -9607,6 +9612,7 @@ Düsterheit	f:Düsterheiten
 Düsterkeit	f:Düsterkeiten
 Düsternis	f:Düsternisse
 E-Mail	f:E-Mails
+E-Mail-Adresse	f:E-Mail-Adressen
 Eagle	n:Eagles
 Earl	m:Earls
 Ebbe	f:Ebben
@@ -11593,6 +11599,7 @@ Exotik	f:
 Expansion	f:Expansionen
 Expansionsplan	m:Expansionspläne
 Expansionspolitik	f:Expansionspolitiken
+Expat	m:Expats
 Expedient	m:Expedienten
 Expedit	n:Expedite
 Expedition	f:Expeditionen
@@ -12917,11 +12924,13 @@ Fistelstimme	f:Fistelstimmen
 Fistfucking	n:Fistfuckings
 Fitis	m:Fitisse
 Fitness	f:
-Fitness-Studio	n:
+Fitness-Studio	n:Fitness-Studios
 Fitnesscenter	n:Fitnesscenter
 Fitnessgerät	n:Fitnessgeräte
 Fitnessraum	m:Fitnessräume
 Fitnessstudio	n:Fitnessstudios
+Fitnesstrainer	m:Fitnesstrainer
+Fitnesstrainerin	f:Fitnesstrainerinnen
 Fitnesstraining	n:Fitnesstrainings
 Fitsche	f:Fitschen
 Fittich	m:Fittiche
@@ -16924,6 +16933,7 @@ Großkanzler	m:Großkanzler
 Großkatze	f:Großkatzen
 Großkotz	m:Großkotze
 Großkunde	m:Großkunden
+Großküche	f:Großküchen
 Großmacht	f:Großmächte
 Großmama	f:Großmamas
 Großmannssucht	f:
@@ -19900,6 +19910,9 @@ Hüttenkäse	m:Hüttenkäse
 Hüttenschuh	m:Hüttenschuhe
 Hüttentour	f:Hüttentouren
 Hüttenwirt	m:Hüttenwirte
+ICE	m:ICEs
+IT-Ingenieur	m:IT-Ingenieure
+IT-Ingenieurin	f:IT-Ingenieurinnen
 Iambus	m:Iamben
 Iatrik	f:
 Ibadit	m:Ibaditen
@@ -24466,6 +24479,7 @@ Kurierdienst	m:Kurierdienste
 Kurierfahrer	m:Kurierfahrer
 Kurierpost	f:Kurierposten
 Kurierreiter	m:Kurierreiter
+Kurierservice	m:Kurierservices
 Kurin	f:Kurinnen
 Kuriosität	f:Kuriositäten
 Kuriosum	n:Kuriosa
@@ -24727,6 +24741,7 @@ Küchenfenster	n:Küchenfenster
 Küchengarten	m:Küchengärten
 Küchengerät	n:Küchengeräte
 Küchenhelfer	m:Küchenhelfer
+Küchenhilfe	f:Küchenhilfen
 Küchenjunge	m:Küchenjungen
 Küchenkraut	n:Küchenkräuter
 Küchenlampe	f:Küchenlampen
@@ -26045,6 +26060,7 @@ Lieblingslied	n:Lieblingslieder
 Lieblingsmarke	f:Lieblingsmarken
 Lieblingsmelodie	f:Lieblingsmelodien
 Lieblingsmensch	m:Lieblingsmenschen
+Lieblingsmonat	m:Lieblingsmonate
 Lieblingsmotiv	n:Lieblingsmotive
 Lieblingsname	m:Lieblingsnamen
 Lieblingsnummer	f:Lieblingsnummern
@@ -26064,6 +26080,7 @@ Lieblingssohn	m:Lieblingssöhne
 Lieblingsspeise	f:Lieblingsspeisen
 Lieblingsspiel	n:Lieblingsspiele
 Lieblingsspielzeug	n:Lieblingsspielzeuge
+Lieblingssport	m:
 Lieblingsspruch	m:Lieblingssprüche
 Lieblingsstelle	f:Lieblingsstellen
 Lieblingsszene	f:Lieblingsszenen
@@ -27975,6 +27992,7 @@ Methylalkohol	m:
 Metier	n:Metiers
 Metope	f:Metopen
 Metrik	f:Metriken
+Metro	f:Metros
 Metronom	n:Metronome
 Metropole	f:Metropolen
 Metropolis	f:Metropolen
@@ -29475,7 +29493,7 @@ Münzsammler	m:Münzsammler
 Münzstätte	f:Münzstätten
 Münztelefon	n:Münztelefone
 Mürbeteig	m:Mürbeteige
-Müsli	n:Müsli
+Müsli	n:Müslis
 Müsliriegel	m:Müsliriegel
 Müslischüssel	f:Müslischüsseln
 Mütchen	n:
@@ -30461,6 +30479,7 @@ Nordostwind	m:Nordostwinde
 Nordpol	m:Nordpole
 Nordpolexpedition	f:Nordpolexpeditionen
 Nordrand	m:Nordränder
+Nordsee	f:
 Nordseeöl	n:
 Nordseite	f:Nordseiten
 Nordspitze	f:Nordspitzen
@@ -31072,6 +31091,7 @@ Onkologie	f:Onkologien
 Onkologin	f:Onkologinnen
 Online-Dating	n:
 Online-Gaming	n:
+Online-Shop	m:Online-Shops
 Online-Umfrage	f:
 Onlinebanking	n:
 Onlinedating	n:
@@ -31383,6 +31403,7 @@ Ostler	m:Ostler
 Ostmark	f:Ostmark
 Ostpreuße	m:Ostpreußen
 Ostrand	m:Ostränder
+Ostsee	f:
 Ostseeküste	f:Ostseeküsten
 Ostseeraum	m:
 Ostseite	f:Ostseiten
@@ -32684,6 +32705,7 @@ Pikte	m:Pikten
 Piktogramm	n:Piktogramme
 Pikör	m:Piköre
 Pilaster	m:Pilaster
+Pilates	n:
 Pilaw	m:
 Pile	m:Piles
 Pilger	m:Pilger
@@ -33209,6 +33231,7 @@ Polyäthylen	n:Polyäthylene
 Pomade	f:Pomaden
 Pomeranze	f:Pomeranzen
 Pommer	m:Pommer
+Pommes	p:
 Pommesbude	f:Pommesbuden
 Pomologe	m:Pomologen
 Pomp	m:
@@ -36376,6 +36399,8 @@ Rüstungsgut	n:Rüstungsgüter
 Rüstungsindustrie	f:Rüstungsindustrien
 Rüstungskonzern	m:Rüstungskonzerne
 Rüstzeug	n:Rüstzeuge
+S-Bahn	f:S-Bahnen
+SMS	f:SMS
 Saal	m:Säle
 Saalbau	m:Saalbauten
 Saalordner	m:Saalordner
@@ -38527,6 +38552,7 @@ Schweinsleder	n:Schweinsleder
 Schweinsohr	n:Schweinsohren
 Schweinswal	m:Schweinswale
 Schweinsäuglein	n:Schweinsäuglein
+Schweiz	f:
 Schweizer	m:Schweizer
 Schweizergarde	f:Schweizergarden
 Schweizerin	f:Schweizerinnen
@@ -39514,7 +39540,6 @@ Sicke	f:Sicken
 Sickergrube	f:Sickergruben
 Sideboard	n:Sideboards
 Sidecar	n:Sidecars
-Sie	f:Sie;m:Sies
 Sieb	n:Siebe
 Siebdruck	m:Siebdrucke
 Sieben	f:Siebenen
@@ -41152,6 +41177,7 @@ Stadtratswahl	f:Stadtratswahlen
 Stadtreinigung	f:Stadtreinigungen
 Stadtrichter	m:Stadtrichter
 Stadtrundfahrt	f:Stadtrundfahrten
+Stadtrundgang	m:Stadtrundgänge
 Stadträtin	f:Stadträtinnen
 Stadtschloss	n:Stadtschlösser
 Stadtschreiber	m:Stadtschreiber
@@ -42760,6 +42786,8 @@ Süßwarenfabrik	f:Süßwarenfabriken
 Süßwasser	n:Süßwasser
 Süßwasserfisch	m:Süßwasserfische
 Süßwein	m:Süßweine
+T-Shirt	n:T-Shirts
+TV-Studio	n:TV-Studios
 Tab	m:Tabs
 Tabak	m:Tabake
 Tabakbeutel	m:Tabakbeutel
@@ -43410,6 +43438,7 @@ Tennisball	m:Tennisbälle
 Tennisclub	m:Tennisclubs
 Tennisklub	m:Tennisklubs
 Tennislehrer	m:Tennislehrer
+Tennismatch	n:Tennismatchs
 Tennisplatz	m:Tennisplätze
 Tennisprofi	m:Tennisprofis
 Tennisschläger	m:Tennisschläger
@@ -43592,6 +43621,7 @@ Textverarbeitung	f:Textverarbeitungen
 Textverarbeitungsprogramm	n:Textverarbeitungsprogramme
 Textverständnis	n:
 Thai	m:Thai
+Thaiboxen	n:
 Thailänder	m:Thailänder
 Thailänderin	f:Thailänderinnen
 Thalamus	m:Thalami
@@ -44183,6 +44213,7 @@ Tourismus	m:
 Tourismusbranche	f:Tourismusbranchen
 Tourismusindustrie	f:Tourismusindustrien
 Tourist	m:Touristen
+Tourist-Information	f:Tourist-Informationen
 Touristenattraktion	f:Touristenattraktionen
 Touristenfalle	f:Touristenfallen
 Touristengruppe	f:Touristengruppen
@@ -44395,6 +44426,7 @@ Traumjob	m:Traumjobs
 Traumkleid	n:Traumkleider
 Traumlandschaft	f:Traumlandschaften
 Traummann	m:Traummänner
+Traumort	m:Traumorte
 Traumpaar	n:Traumpaare
 Traumprinz	m:Traumprinzen
 Traumschloss	n:Traumschlösser
@@ -44533,7 +44565,7 @@ Triglyphe	f:Triglyphen
 Trigonometrie	f:
 Trigraf	n:Trigrafen
 Trikolore	f:Trikoloren
-Trikot	m:Trikots
+Trikot	n:Trikots;m:Trikots
 Trilith	m:Trilithe
 Trillerpfeife	f:Trillerpfeifen
 Trilliarde	f:Trilliarden
@@ -44770,6 +44802,7 @@ Tugendhaftigkeit	f:
 Tugendwächter	m:Tugendwächter
 Tuk-Tuk	n:
 Tukan	m:Tukane
+Tuktuk	n:Tuktuks
 Tulpe	f:Tulpen
 Tulpenbaum	m:Tulpenbäume
 Tummelplatz	m:Tummelplätze
@@ -44986,6 +45019,8 @@ Tütchen	n:Tütchen
 Tüte	f:Tüten
 Tütensuppe	f:Tütensuppen
 Tütlein	n:Tütlein
+U-Bahn	f:U-Bahnen
+USB-Stick	m:USB-Sticks
 Ube	f:
 Ubier	m:Ubier
 Ubierin	f:Ubierinnen
@@ -47274,6 +47309,8 @@ Völlegefühl	n:Völlegefühle
 Völlerei	f:Völlereien
 Völva	f:Völvur
 Vöner	m:Vöner
+WC	n:WCs
+WG	f:WGs
 Waage	f:Waagen
 Waagschale	f:Waagschalen
 Waal	m:Waale
@@ -48801,6 +48838,7 @@ Wintersportler	m:Wintersportler
 Winterstiefel	m:Winterstiefel
 Wintersturm	m:Winterstürme
 Wintertag	m:Wintertage
+Wintertyp	m:Wintertypen
 Winterurlaub	m:Winterurlaube
 Winterweizen	m:Winterweizen
 Winterwetter	n:
@@ -49399,6 +49437,7 @@ Yogakurs	m:Yogakurse
 Yogalates	n:
 Yogalehrer	m:Yogalehrer
 Yogalehrerin	f:Yogalehrerinnen
+Yogastudio	n:Yogastudios
 Yogaübung	f:Yogaübungen
 Yogi	m:Yogis
 Yogin	m:Yogins

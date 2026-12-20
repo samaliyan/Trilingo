@@ -1,0 +1,779 @@
+# German A1: pronunciation (Aussprache). Format: see Grammar.java. Examples: German | Persian | English
+# In the texts the stressed syllable is written in capitals (MON-tag); ↗ = the voice goes up, ↘ = it goes down.
+
+=== de-sound-word-stress
+level: A1
+cat: other
+title.fa: تکیهٔ کلمه: کدام هجا قوی‌تر است؟
+title.en: Word stress: which syllable is strong?
+title.de: Der Wortakzent: Welche Silbe ist betont?
+keys: Aussprache, Betonung, Wortakzent, word stress, stress, pronunciation, تلفظ, تکیه, تکیهٔ کلمه, هجا, تکیه روی کدام هجاست, Silbe, AN-rufen, Kompositum Betonung, Fremdwörter Betonung, -ieren Betonung
+see: de-separable-verbs, de-compound-nouns, de-sound-melody
+--- fa
+در هر کلمهٔ آلمانی یک هجا قوی‌تر، بلندتر و کمی کشیده‌تر گفته می‌شود. به این «تکیهٔ کلمه» (Wortakzent) می‌گویند. در این درس هجای تکیه‌دار را با حروف بزرگ نشان می‌دهیم: MON-tag.
+
+قاعدهٔ اصلی: در کلمه‌های آلمانی تکیه معمولاً روی هجای اول است: MON-tag، AR-bei-ten، SCHWES-ter، MÜ-de، ZWAN-zig، DEUTSCH-land.
+
+• پیشوندهای جدانشدنی be‑، ge‑، ver‑، er‑، ent‑ و zer‑ تکیه نمی‌گیرند؛ تکیه روی هجای بعد از آن‌ها می‌آید: be-SU-chen، ver-STE-hen، be-ZAH-len، Ge-SCHENK.
+• فعل‌های جداشدنی تکیه را روی پیشوند می‌گیرند: AN-ru-fen، AUF-ste-hen، EIN-kau-fen، FERN-se-hen. پیشوندِ جداشده در آخر جمله هم تکیه دارد: Ich stehe um sieben AUF.
+• در کلمه‌های مرکب، بخش اول تکیهٔ اصلی را دارد: KÜHL-schrank، BAHN-hof، HAUS-tür، OBST-sa-lat، FUSS-ball.
+• بسیاری از کلمه‌های قرضی تکیه را روی هجای آخر یا نزدیک آخر دارند: Mu-SIK، Stu-DENT، Ho-TEL، Bü-RO، U-ni-ver-si-TÄT، In-for-ma-TION. فعل‌های ‎-ieren‎ تکیه را روی ie دارند: stu-DIE-ren، buch-sta-BIE-ren. کلمه‌های کوتاهِ قرضی با ‎-o‎ یا ‎-i‎ در آخر تکیه را اول دارند: AU-to، KI-no، TA-xi، FO-to.
+• ماه‌ها: JA-nu-ar و FE-bru-ar تکیه را اول دارند، ولی A-PRIL، Au-GUST، Sep-TEM-ber، Ok-TO-ber، No-VEM-ber و De-ZEM-ber نه. نام کشورها و شهرها را با تکیه‌شان یاد بگیرید: I-TA-li-en، die Tür-KEI، Ber-LIN، MÜN-chen.
+
+اشتباه رایج: در فارسی تکیهٔ بیشتر اسم‌ها روی هجای آخر است (کتاب، دانشجو). برای همین فارسی‌زبان‌ها کلمه‌های آلمانی را هم با تکیه روی آخر می‌گویند: mon-TAG، ar-bei-TEN. → MON-tag، AR-bei-ten.
+
+نکته: تکیهٔ هر کلمهٔ تازه را همراه خود کلمه یاد بگیرید. در دیکشنری اپ کلمه را گوش کنید و هجای قوی را با صدای بلند تکرار کنید.
+--- en
+In every German word one syllable is said stronger, louder and a little longer: the word stress (Wortakzent). In this lesson the stressed syllable is written in capitals: MON-tag.
+
+The main rule: in German words the stress is usually on the first syllable: MON-tag, AR-bei-ten, SCHWES-ter, MÜ-de, ZWAN-zig, DEUTSCH-land.
+
+• The inseparable prefixes be-, ge-, ver-, er-, ent- and zer- are never stressed; the stress goes to the next syllable: be-SU-chen, ver-STE-hen, be-ZAH-len, Ge-SCHENK.
+• Separable verbs are stressed on the prefix: AN-ru-fen, AUF-ste-hen, EIN-kau-fen, FERN-se-hen. The prefix keeps its stress at the end of the sentence: Ich stehe um sieben AUF.
+• In compound nouns the first part has the main stress: KÜHL-schrank, BAHN-hof, HAUS-tür, OBST-sa-lat, FUSS-ball.
+• Many loan words are stressed on the last syllable or near it: Mu-SIK, Stu-DENT, Ho-TEL, Bü-RO, U-ni-ver-si-TÄT, In-for-ma-TION. Verbs in -ieren are stressed on ie: stu-DIE-ren, buch-sta-BIE-ren. Short loan words ending in -o or -i are stressed at the start: AU-to, KI-no, TA-xi, FO-to.
+• Months: JA-nu-ar and FE-bru-ar are stressed at the start, but A-PRIL, Au-GUST, Sep-TEM-ber, Ok-TO-ber, No-VEM-ber and De-ZEM-ber are not. Learn countries and cities with their stress: I-TA-li-en, die Tür-KEI, Ber-LIN, MÜN-chen.
+
+Common mistake: most Persian nouns are stressed on the last syllable (ketāb, dāneshju), so Persian speakers often stress German words at the end too: mon-TAG, ar-bei-TEN. → MON-tag, AR-bei-ten.
+
+Tip: learn the stress of every new word together with the word. Listen to it in the app's dictionary and repeat the strong syllable out loud.
+--- de
+In jedem deutschen Wort ist eine Silbe stärker, lauter und etwas länger: Das ist der Wortakzent. In dieser Lektion steht die betonte Silbe in Großbuchstaben: MON-tag.
+
+Die Grundregel: Deutsche Wörter sind meistens auf der ersten Silbe betont: MON-tag, AR-bei-ten, SCHWES-ter, MÜ-de, ZWAN-zig, DEUTSCH-land.
+
+• Die untrennbaren Vorsilben be-, ge-, ver-, er-, ent- und zer- sind nie betont; der Akzent liegt auf der nächsten Silbe: be-SU-chen, ver-STE-hen, be-ZAH-len, Ge-SCHENK.
+• Trennbare Verben sind auf der Vorsilbe betont: AN-ru-fen, AUF-ste-hen, EIN-kau-fen, FERN-se-hen. Auch am Satzende bleibt die Vorsilbe betont: Ich stehe um sieben AUF.
+• In Komposita trägt das erste Wort den Hauptakzent: KÜHL-schrank, BAHN-hof, HAUS-tür, OBST-sa-lat, FUSS-ball.
+• Viele Fremdwörter sind auf der letzten oder vorletzten Silbe betont: Mu-SIK, Stu-DENT, Ho-TEL, Bü-RO, U-ni-ver-si-TÄT, In-for-ma-TION. Verben auf -ieren sind auf ie betont: stu-DIE-ren, buch-sta-BIE-ren. Kurze Fremdwörter auf -o oder -i sind vorne betont: AU-to, KI-no, TA-xi, FO-to.
+• Monate: JA-nu-ar und FE-bru-ar sind vorne betont, aber A-PRIL, Au-GUST, Sep-TEM-ber, Ok-TO-ber, No-VEM-ber und De-ZEM-ber nicht. Länder und Städte lernt man mit ihrem Akzent: I-TA-li-en, die Tür-KEI, Ber-LIN, MÜN-chen.
+
+Typischer Fehler: Im Persischen sind die meisten Nomen auf der letzten Silbe betont. Deshalb betonen Persischsprachige auch deutsche Wörter oft am Ende: mon-TAG, ar-bei-TEN. → MON-tag, AR-bei-ten.
+
+Tipp: Lernen Sie den Akzent jedes neuen Wortes mit dem Wort zusammen. Hören Sie es im Wörterbuch der App und sprechen Sie die betonte Silbe laut nach.
+--- summary.fa
+• تکیه معمولاً روی هجای اول است: MON-tag، AR-bei-ten.
+• be‑، ver‑، ge‑ تکیه ندارند (ver-STE-hen)؛ فعل جداشدنی روی پیشوند (AN-ru-fen)؛ کلمهٔ مرکب روی بخش اول (KÜHL-schrank).
+• بسیاری از کلمه‌های قرضی روی آخر: Stu-DENT، Mu-SIK، stu-DIE-ren.
+--- summary.en
+• The stress is usually on the first syllable: MON-tag, AR-bei-ten.
+• be-, ver-, ge- are unstressed (ver-STE-hen); separable verbs on the prefix (AN-ru-fen); compounds on the first part (KÜHL-schrank).
+• Many loan words at the end: Stu-DENT, Mu-SIK, stu-DIE-ren.
+--- summary.de
+• Meistens ist die erste Silbe betont: MON-tag, AR-bei-ten.
+• be-, ver-, ge- sind unbetont (ver-STE-hen); trennbare Verben auf der Vorsilbe (AN-ru-fen); Komposita auf dem ersten Teil (KÜHL-schrank).
+• Viele Fremdwörter am Ende: Stu-DENT, Mu-SIK, stu-DIE-ren.
+--- table
+Wort | Betonung | Regel
+Montag | MON-tag | erste Silbe
+arbeiten | AR-bei-ten | erste Silbe
+besuchen | be-SU-chen | be- ist unbetont
+verstehen | ver-STE-hen | ver- ist unbetont
+anrufen | AN-ru-fen | trennbares Verb
+aufstehen | AUF-ste-hen | trennbares Verb
+Kühlschrank | KÜHL-schrank | Kompositum
+Bahnhof | BAHN-hof | Kompositum
+Student | Stu-DENT | Fremdwort
+Universität | U-ni-ver-si-TÄT | Fremdwort
+studieren | stu-DIE-ren | Verb auf -ieren
+--- examples
+Am Montag besuche ich meine Schwester. | دوشنبه به خواهرم سر می‌زنم. | On Monday I visit my sister.
+Ich stehe um sieben Uhr auf. | ساعت هفت بیدار می‌شوم. | I get up at seven o'clock.
+Rufst du mich heute Abend an? | امشب به من زنگ می‌زنی؟ | Will you call me this evening?
+Der Kühlschrank ist leer. | یخچال خالی است. | The fridge is empty.
+Mein Bruder ist Student. | برادرم دانشجوست. | My brother is a student.
+Sie studiert Musik in Berlin. | او در برلین موسیقی می‌خواند. | She studies music in Berlin.
+Ich verstehe das Wort nicht. | این کلمه را نمی‌فهمم. | I don't understand the word.
+
+=== de-sound-melody
+level: A1
+cat: other
+title.fa: ملودی جمله: خبری، سؤالی و تکیهٔ جمله
+title.en: Sentence melody: statements, questions and sentence stress
+title.de: Satzmelodie: Aussage, Frage und Satzakzent
+keys: Aussprache, Satzmelodie, Intonation, melody, intonation, sentence stress, Satzakzent, لحن, آهنگ جمله, ملودی جمله, سؤال, W-Frage, Ja/Nein-Frage, صدا بالا می‌رود, صدا پایین می‌آید, rising, falling
+see: de-questions, de-sound-word-stress
+--- fa
+در پایان جمله صدای ما بالا یا پایین می‌رود. این «ملودی جمله» به شنونده می‌گوید که حرفمان تمام شده یا منتظر جواب هستیم. در این درس ↗ یعنی صدا در آخر بالا می‌رود و ↘ یعنی پایین می‌آید.
+
+• جملهٔ خبری: صدا در آخر پایین می‌آید ↘. Ich komme aus dem Iran. ↘
+• سؤال بله/نه (فعل اول جمله است): صدا در آخر بالا می‌رود ↗. Kommst du aus dem Iran? ↗ این مثل فارسی است، وقتی بدون «آیا» می‌پرسیم: «از ایران می‌آیی؟» ↗
+• سؤال‌های کوتاه که تعجب یا علاقه نشان می‌دهند یا سؤال را برمی‌گردانند همیشه بالا می‌روند: In München? ↗ Wirklich? ↗ Und Ihnen? ↗
+• دستور و خواهش پایین می‌آید: Steh bitte auf! ↘
+
+سؤال با کلمهٔ پرسشی (wer، wo، woher، wie، was، wann …) دو شکل درست دارد. در گفتار عادی و بی‌طرف صدا در آخر پایین می‌آید: Wo wohnen Sie? ↘. وقتی دوستانه، مؤدبانه یا با علاقه می‌پرسیم، صدا در آخر کمی بالا می‌رود: Wie heißt du? ↗
+
+بعضی کتاب‌های درسی سؤال با کلمهٔ پرسشی را با پایان رو به بالا نشان می‌دهند و بعضی با پایان رو به پایین؛ هر دو در آلمانی شنیده می‌شوند. اگر صدا خیلی تند پایین بیاید، سؤال ممکن است خشک یا بی‌حوصله به نظر برسد؛ برای آشنا شدن با کسی، پایانِ کمی رو به بالا گرم‌تر است. از فایل‌های صوتی کلاس خودتان تقلید کنید.
+
+تکیهٔ جمله: در هر جمله یک کلمه از همه قوی‌تر است: کلمه‌ای که خبر تازه یا مهم دارد. Wie HEISST du? – Ich heiße SA-ra. در سؤالِ برگشتی، ضمیر تکیه می‌گیرد: Und DU? Und SIE?
+
+اشتباه رایج: پایین آوردن صدا در آخر سؤال بله/نه. آن‌وقت Kommst du morgen? مثل یک دستور شنیده می‌شود. در سؤال بله/نه صدا را در آخر بالا ببرید.
+--- en
+At the end of a sentence the voice goes up or down. This sentence melody tells the listener whether you have finished or are waiting for an answer. In this lesson ↗ means the voice goes up at the end and ↘ means it goes down.
+
+• Statement: the voice goes down at the end ↘. Ich komme aus dem Iran. ↘
+• Yes/no question (the verb comes first): the voice goes up at the end ↗. Kommst du aus dem Iran? ↗ This is like a Persian question without "āyā".
+• Short questions that show surprise or interest, or turn a question back, always go up: In München? ↗ Wirklich? ↗ Und Ihnen? ↗
+• Instructions and requests go down: Steh bitte auf! ↘
+
+Questions with a question word (wer, wo, woher, wie, was, wann …) have two correct melodies. In neutral, matter-of-fact speech the voice goes down at the end: Wo wohnen Sie? ↘. When you ask in a friendly, polite or interested way, it goes up a little at the end: Wie heißt du? ↗
+
+Some course books mark question-word questions with a rising end, others with a falling end; you will hear both in German. If the voice falls very sharply, the question can sound curt or impatient; when you are getting to know someone, a slightly rising end sounds warmer. Copy the recordings of your own course.
+
+Sentence stress: in every sentence one word is the strongest – the word with new or important information. Wie HEISST du? – Ich heiße SA-ra. When you turn a question back, the pronoun is stressed: Und DU? Und SIE?
+
+Common mistake: letting the voice fall at the end of a yes/no question. Then Kommst du morgen? sounds like an order. Raise your voice at the end of a yes/no question.
+--- de
+Am Satzende geht die Stimme nach oben oder nach unten. Diese Satzmelodie zeigt dem Hörer, ob man fertig ist oder auf eine Antwort wartet. In dieser Lektion bedeutet ↗: Die Stimme geht am Ende nach oben, ↘: Sie geht nach unten.
+
+• Aussagesatz: Die Stimme fällt am Ende ↘. Ich komme aus dem Iran. ↘
+• Ja/Nein-Frage (das Verb steht vorne): Die Stimme steigt am Ende ↗. Kommst du aus dem Iran? ↗ Das ist wie im Persischen bei einer Frage ohne „āyā“.
+• Kurze Fragen, die Staunen oder Interesse zeigen oder eine Frage zurückgeben, steigen immer: In München? ↗ Wirklich? ↗ Und Ihnen? ↗
+• Aufforderungen und Bitten fallen: Steh bitte auf! ↘
+
+W-Fragen (wer, wo, woher, wie, was, wann …) haben zwei richtige Melodien. Neutral und sachlich fällt die Stimme am Ende: Wo wohnen Sie? ↘. Wenn man freundlich, höflich oder interessiert fragt, steigt sie am Ende leicht: Wie heißt du? ↗
+
+Manche Lehrwerke markieren W-Fragen mit steigendem Ende, andere mit fallendem; im Deutschen hört man beides. Fällt die Stimme sehr stark, kann die Frage kurz angebunden oder ungeduldig klingen; beim Kennenlernen klingt ein leicht steigendes Ende freundlicher. Sprechen Sie die Aufnahmen Ihres Kurses nach.
+
+Satzakzent: In jedem Satz ist ein Wort am stärksten – das Wort mit der neuen oder wichtigen Information. Wie HEISST du? – Ich heiße SA-ra. Bei der Gegenfrage ist das Pronomen betont: Und DU? Und SIE?
+
+Typischer Fehler: Die Stimme fällt am Ende einer Ja/Nein-Frage. Dann klingt Kommst du morgen? wie ein Befehl. Bei Ja/Nein-Fragen geht die Stimme am Ende nach oben.
+--- summary.fa
+• جملهٔ خبری و دستور: پایان پایین ↘.
+• سؤال بله/نه و سؤال کوتاهِ تعجب (Wirklich?): پایان بالا ↗.
+• سؤال با کلمهٔ پرسشی: بی‌طرف پایین ↘، دوستانه کمی بالا ↗؛ هر دو درست است.
+--- summary.en
+• Statements and instructions: the end goes down ↘.
+• Yes/no questions and short questions of surprise (Wirklich?): the end goes up ↗.
+• Question-word questions: neutral down ↘, friendly slightly up ↗; both are correct.
+--- summary.de
+• Aussage und Aufforderung: Die Stimme fällt am Ende ↘.
+• Ja/Nein-Frage und kurze Rückfrage (Wirklich?): Die Stimme steigt ↗.
+• W-Frage: neutral fallend ↘, freundlich leicht steigend ↗; beides ist richtig.
+--- table
+Satzart | Beispiel | Melodie am Ende
+Aussage | Ich komme aus dem Iran. | ↘
+Ja/Nein-Frage | Kommst du aus dem Iran? | ↗
+W-Frage, neutral | Wo wohnen Sie? | ↘
+W-Frage, freundlich | Wie heißt du? | ↗
+Rückfrage | In München? | ↗
+Aufforderung | Steh bitte auf! | ↘
+--- examples
+Ich komme aus dem Iran. | من اهل ایران هستم. | I come from Iran.
+Kommst du auch aus dem Iran? | تو هم اهل ایران هستی؟ | Are you from Iran too?
+Wo wohnen Sie? | کجا زندگی می‌کنید؟ | Where do you live?
+Wie heißt du? | اسمت چیست؟ | What's your name?
+Danke, gut. Und Ihnen? | ممنون، خوبم. شما چطورید؟ | Fine, thanks. And you?
+Echt? In München? | واقعاً؟ در مونیخ؟ | Really? In Munich?
+Steh bitte auf! | لطفاً بلند شو! | Please get up!
+
+=== de-sound-glottal-stop
+level: A1
+cat: other
+title.fa: شروع تازهٔ مصوت (Knacklaut): ein | Ei
+title.en: The glottal stop: a fresh start before a vowel
+title.de: Der Knacklaut: Vokalneueinsatz
+keys: Aussprache, Knacklaut, Vokalneueinsatz, glottal stop, pronunciation, همزه, تلفظ, چسباندن کلمه‌ها, ein Ei, linking words
+see: de-sound-word-stress, de-sound-vowel-length
+--- fa
+در آلمانی، کلمه یا بخشی از کلمه که با مصوت شروع می‌شود با یک بستن و باز کردنِ کوتاهِ گلو شروع می‌شود. به این Knacklaut یا «شروع تازهٔ مصوت» می‌گویند. این صدا را می‌شناسید: همان همزهٔ آغاز کلمه در فارسی است، مثل آغاز «اسب» و «امروز»، یا همزه در «سؤال».
+
+فرق در اینجاست: در فارسی معمولاً آخر کلمهٔ قبلی را به مصوت کلمهٔ بعد می‌چسبانیم («از این» ← «اَزین»). در آلمانی این کار را نمی‌کنیم و پیش از مصوت یک شروع تازه می‌آید:
+• میان کلمه‌ها: ein | Ei، am | Abend، im | Internet، einen | Apfel.
+• درون کلمه، وقتی بخش تازه با مصوت شروع می‌شود: be|antworten، er|innern، über|all.
+• پس از پیشوند فعل جداشدنی: ein|atmen، aus|atmen.
+
+اگر این شروع تازه را نگذارید، کلمه‌ها به هم می‌چسبند و شنونده ممکن است کلمهٔ دیگری بشنود: mein Essen چسبیده شبیه «mei‑nessen» می‌شود.
+
+نکته: این مکث بسیار کوتاه است، نه یک توقف کامل؛ جمله باید روان بماند. پیش از کلمه‌ای که با h شروع می‌شود این صدا نمی‌آید، چون h خودش یک نفس است: ein Haus.
+
+اشتباه رایج: چسباندن همخوانِ آخر به مصوتِ کلمهٔ بعد: einenapfel، amabend. → einen | Apfel، am | Abend، با شروع تازه برای Apfel و Abend.
+--- en
+In German a word, or a part of a word, that starts with a vowel begins with a short closing and opening of the throat. This is the glottal stop (Knacklaut), a "fresh start" of the vowel. English speakers know it from "uh-oh"; Persian has it at the start of words like "asb" (horse) and in the hamze of "so'āl".
+
+The difference: in Persian the last consonant of a word is usually joined to the vowel of the next word ("az in" → "azin"). German does not do this; before the vowel there is a fresh start:
+• between words: ein | Ei, am | Abend, im | Internet, einen | Apfel.
+• inside a word, when a new part starts with a vowel: be|antworten, er|innern, über|all.
+• after the prefix of a separable verb: ein|atmen, aus|atmen.
+
+Without this fresh start the words run together and the listener may hear another word: mein Essen joined up sounds like "mei-nessen".
+
+Note: the break is very short, not a real pause; the sentence must stay smooth. There is no glottal stop before a word starting with h, because h is a breath itself: ein Haus.
+
+Common mistake: joining the last consonant to the vowel of the next word: einenapfel, amabend. → einen | Apfel, am | Abend, with a fresh start for Apfel and Abend.
+--- de
+Ein Wort oder ein Wortteil, der mit einem Vokal beginnt, fängt im Deutschen mit einem kurzen Verschluss im Kehlkopf an. Das ist der Knacklaut oder Vokalneueinsatz. Im Persischen gibt es ihn auch: am Wortanfang (z. B. „asb“, Pferd) und als Hamze in „so'āl“.
+
+Der Unterschied: Im Persischen verbindet man den letzten Konsonanten meist mit dem Vokal des nächsten Wortes („az in“ → „azin“). Im Deutschen nicht; vor dem Vokal beginnt man neu:
+• zwischen Wörtern: ein | Ei, am | Abend, im | Internet, einen | Apfel.
+• im Wort, wenn ein neuer Teil mit einem Vokal beginnt: be|antworten, er|innern, über|all.
+• nach der Vorsilbe eines trennbaren Verbs: ein|atmen, aus|atmen.
+
+Ohne Neueinsatz laufen die Wörter zusammen und man hört vielleicht ein anderes Wort: mein Essen klingt dann wie „mei-nessen“.
+
+Hinweis: Der Neueinsatz ist sehr kurz, keine echte Pause; der Satz bleibt flüssig. Vor einem Wort mit h am Anfang gibt es keinen Knacklaut, denn h ist selbst ein Hauch: ein Haus.
+
+Typischer Fehler: Man verbindet den letzten Konsonanten mit dem Vokal des nächsten Wortes: einenapfel, amabend. → einen | Apfel, am | Abend, mit neuem Einsatz bei Apfel und Abend.
+--- summary.fa
+• کلمه یا بخشی که با مصوت شروع می‌شود، با شروع تازهٔ گلو (مثل همزه) گفته می‌شود.
+• همخوان آخر را به مصوت بعدی نچسبانید: ein | Ei، am | Abend، be|antworten.
+--- summary.en
+• A word or word part starting with a vowel begins with a fresh start in the throat (a glottal stop).
+• Do not join the last consonant to the next vowel: ein | Ei, am | Abend, be|antworten.
+--- summary.de
+• Wörter und Wortteile mit Vokal am Anfang beginnen mit einem Knacklaut.
+• Den letzten Konsonanten nicht mit dem nächsten Vokal verbinden: ein | Ei, am | Abend, be|antworten.
+--- table
+Schreibung | Aussprache (· = neuer Einsatz)
+ein Ei | ein · Ei
+am Abend | am · Abend
+im Internet | im · Internet
+einen Apfel | einen · Apfel
+beantworten | be·antworten
+erinnern | er·innern
+einatmen | ein·atmen
+--- examples
+Ich esse am Abend ein Ei. | شب یک تخم‌مرغ می‌خورم. | I eat an egg in the evening.
+Er sucht ein Hotel im Internet. | او در اینترنت دنبال هتل می‌گردد. | He is looking for a hotel on the internet.
+Bitte beantworten Sie alle Fragen. | لطفاً به همهٔ سؤال‌ها جواب بدهید. | Please answer all the questions.
+Atmen Sie tief ein und aus. | نفس عمیق بکشید و بیرون بدهید. | Breathe in and out deeply.
+Anna isst einen Apfel. | آنا یک سیب می‌خورد. | Anna is eating an apple.
+Ist alles in Ordnung? | همه چیز روبه‌راه است؟ | Is everything all right?
+Er ist abends oft allein. | او شب‌ها اغلب تنهاست. | He is often alone in the evenings.
+
+=== de-sound-vowel-length
+level: A1
+cat: other
+title.fa: مصوت بلند و کوتاه: h، حرف دوتایی و ie
+title.en: Long and short vowels: h, double letters and ie
+title.de: Lange und kurze Vokale: h, Doppelbuchstaben und ie
+keys: Aussprache, Vokallänge, langer Vokal, kurzer Vokal, Dehnungs-h, long vowel, short vowel, pronunciation, مصوت بلند, مصوت کوتاه, کشیده, تلفظ, h بعد از مصوت, Kuh, fahren, Tee, Bett
+see: de-sound-diphthongs, de-sound-glottal-stop
+--- fa
+هر مصوت آلمانی (a، e، i، o، u، ä، ö، ü) یک شکل بلند (کشیده) و یک شکل کوتاه دارد و این فرق معنا را عوض می‌کند: Staat (کشور) و Stadt (شهر)، Miete (اجاره) و Mitte (وسط). از روی نوشتار معمولاً می‌شود فهمید کدام است:
+
+• مصوت + h ← بلند. h بعد از مصوت خوانده نمی‌شود و فقط نشانهٔ کشش است: fahren، Bahn، sehr، ihr، wohnen، Uhr، Kuh، Zahl.
+• مصوت دوتایی ← بلند: Tee، See، Boot، Haar، Paar، Zoo. (فقط aa، ee و oo هست؛ ii و uu نداریم.)
+• ie ← «ای»ِ بلند: vier، Liebe، spielen، Brief.
+• مصوت در آخر هجا ← معمولاً بلند: Na-me، To-ma-te، ja، du، le-sen.
+• مصوت + همخوان دوتایی (ll، mm، nn، ss، tt، ck …) ← کوتاه: kommen، Mutter، Bett، Wasser، essen، Zucker.
+• مصوت + چند همخوان ← اغلب کوتاه: Kind، Hand، Gast، elf. استثنا هم دارد: Obst، Mond و Arzt بلندند.
+
+نکتهٔ فارسی: در فارسی «آ» و «اَ» رنگ متفاوتی دارند. a آلمانی، چه بلند چه کوتاه، یک a باز است، بین «آ» و «اَ»، بدون گرد کردن لب‌ها؛ فقط کشش آن فرق می‌کند: در Staat آن را بکشید و در Stadt همان صدا را کوتاه بگویید. a کوتاه را «اَ» نکنید: Mann را مثل «مَن» نگویید. a بلند را هم با لب‌های گرد نگویید.
+
+اشتباه رایج: خواندن h بعد از مصوت: fahren را «فاهْرِن» نگویید. h اینجا ساکت است؛ فقط «آ» را بکشید.
+--- en
+Every German vowel (a, e, i, o, u, ä, ö, ü) has a long and a short form, and the difference changes the meaning: Staat (state) and Stadt (town), Miete (rent) and Mitte (middle). The spelling usually shows which one it is:
+
+• vowel + h → long. The h after a vowel is silent; it only shows length: fahren, Bahn, sehr, ihr, wohnen, Uhr, Kuh, Zahl.
+• double vowel → long: Tee, See, Boot, Haar, Paar, Zoo. (Only aa, ee and oo exist; there is no ii or uu.)
+• ie → long "ee": vier, Liebe, spielen, Brief.
+• vowel at the end of a syllable → usually long: Na-me, To-ma-te, ja, du, le-sen.
+• vowel + double consonant (ll, mm, nn, ss, tt, ck …) → short: kommen, Mutter, Bett, Wasser, essen, Zucker.
+• vowel + several consonants → often short: Kind, Hand, Gast, elf. There are exceptions: Obst, Mond and Arzt are long.
+
+Persian speakers: Persian "ā" and "a" have different colours. German a, long or short, is an open a, between Persian "ā" and "a", said without rounding the lips; only its length changes: hold it in Staat, say the same sound short in Stadt. Do not turn the short a into Persian "a" (as in "man"): Mann is not "man". And do not round your lips for the long a.
+
+Common mistake: pronouncing the h after a vowel: do not say "fah-ren". The h is silent here; just make the a long.
+--- de
+Jeder deutsche Vokal (a, e, i, o, u, ä, ö, ü) hat eine lange und eine kurze Form, und der Unterschied ändert die Bedeutung: Staat und Stadt, Miete und Mitte. Die Schreibung zeigt meistens, welche Form es ist:
+
+• Vokal + h → lang. Das h nach einem Vokal spricht man nicht; es zeigt nur die Länge: fahren, Bahn, sehr, ihr, wohnen, Uhr, Kuh, Zahl.
+• Doppelvokal → lang: Tee, See, Boot, Haar, Paar, Zoo. (Es gibt nur aa, ee und oo, kein ii und kein uu.)
+• ie → langes i: vier, Liebe, spielen, Brief.
+• Vokal am Silbenende → meistens lang: Na-me, To-ma-te, ja, du, le-sen.
+• Vokal + Doppelkonsonant (ll, mm, nn, ss, tt, ck …) → kurz: kommen, Mutter, Bett, Wasser, essen, Zucker.
+• Vokal + mehrere Konsonanten → oft kurz: Kind, Hand, Gast, elf. Es gibt Ausnahmen: Obst, Mond und Arzt sind lang.
+
+Für Persischsprachige: Persisches „ā“ und „a“ klingen verschieden. Das deutsche a ist lang und kurz ein offenes a zwischen „ā“ und „a“, ohne runde Lippen; nur die Länge ändert sich: In Staat ist das a lang, in Stadt kurz. Das kurze a nicht wie persisches „a“ sprechen: Mann klingt nicht wie „man“ mit hellem a.
+
+Typischer Fehler: Man spricht das h nach dem Vokal: nicht „fah-ren“. Das h ist hier stumm; das a ist einfach lang.
+--- summary.fa
+• بلند: مصوت + h (fahren)، مصوت دوتایی (Tee)، ie (vier)، آخر هجا (Name).
+• کوتاه: پیش از همخوان دوتایی (Bett، kommen) و اغلب پیش از چند همخوان (Kind).
+• h بعد از مصوت ساکت است.
+--- summary.en
+• Long: vowel + h (fahren), double vowel (Tee), ie (vier), end of a syllable (Name).
+• Short: before a double consonant (Bett, kommen) and often before several consonants (Kind).
+• The h after a vowel is silent.
+--- summary.de
+• Lang: Vokal + h (fahren), Doppelvokal (Tee), ie (vier), Silbenende (Name).
+• Kurz: vor Doppelkonsonant (Bett, kommen) und oft vor mehreren Konsonanten (Kind).
+• Das h nach einem Vokal ist stumm.
+--- table
+Wort | Vokal | Regel
+fahren | lang | Vokal + h
+Uhr | lang | Vokal + h
+Tee | lang | Doppelvokal
+Boot | lang | Doppelvokal
+vier | lang | ie
+Name | lang | Silbenende
+kommen | kurz | Doppelkonsonant
+Bett | kurz | Doppelkonsonant
+Zucker | kurz | ck
+Kind | kurz | mehrere Konsonanten
+--- examples
+Wir fahren mit der Bahn. | ما با قطار می‌رویم. | We are going by train.
+Der Tee ist sehr heiß. | چای خیلی داغ است. | The tea is very hot.
+Meine Mutter trinkt Wasser. | مادرم آب می‌نوشد. | My mother is drinking water.
+Die Wohnung hat vier Zimmer. | آپارتمان چهار اتاق دارد. | The flat has four rooms.
+Das Bett ist zu kurz. | تخت زیادی کوتاه است. | The bed is too short.
+Wie viel Uhr ist es? | ساعت چند است؟ | What time is it?
+Die Kuh steht am See. | گاو کنار دریاچه ایستاده است. | The cow is standing by the lake.
+
+=== de-sound-diphthongs
+level: A1
+cat: other
+title.fa: ei، ie، au، eu و äu
+title.en: ei, ie, au, eu and äu
+title.de: ei, ie, au, eu und äu
+keys: Aussprache, Diphthong, Zwielaut, diphthong, pronunciation, ei ie, eu äu, تلفظ, ei یا ie, mein, meine, Miene, neun, nein, Häuser
+see: de-sound-vowel-length, de-sound-letters
+--- fa
+در آلمانی چند جفت حرف با هم یک صدا می‌سازند. اشتباه در خواندنشان معنا را عوض می‌کند: meine (مال من) و Miene (حالت چهره)، nein (نه) و neun (نُه).
+
+• ei (و ai) = «آی»، مثل «آی» در «چای»: mein، drei، heißen، Mai.
+• ie = «ای»ِ کشیده، مثل «ای» در «سیب»: vier، Liebe، spielen، sie. e در اینجا جدا خوانده نمی‌شود.
+• au = «آو»، مثل «آو» در «گاو»، ولی با لب‌های گرد و بی‌آنکه دندان به لب بخورد: Haus، Frau، auch، kaufen.
+• eu و äu = «اُی»، مثل «اُی» در «خوی»: neu، neun، heute، Leute، Häuser، träumen. eu و äu یک صدا دارند؛ äu وقتی نوشته می‌شود که کلمه از کلمه‌ای با au آمده است: Haus ← Häuser، Traum ← träumen.
+
+راه ساده برای خواندن: به ترتیب دو حرف نگاه کنید. ei با «آ» شروع می‌شود (mein = «ماین»)؛ ie فقط یک «ای»ِ بلند است (Biene = «بینه»).
+
+اشتباه رایج: خواندن ei مثل «اِی» در «کِی»: mein را «مِین» نگویید؛ درست «ماین» است. همچنین ie را دو صدا نخوانید: Liebe را «لی‌یِبه» نگویید؛ درست «لیبه» است.
+
+اشتباه رایج: خواندن äu مثل «آئو»: Häuser را «هائوزر» نگویید؛ درست «هُیزر» است.
+--- en
+In German some pairs of letters make one sound together. Reading them wrong changes the meaning: meine (my) and Miene (facial expression), nein (no) and neun (nine).
+
+• ei (and ai) = "eye": mein, drei, heißen, Mai.
+• ie = a long "ee": vier, Liebe, spielen, sie. The e is not said on its own.
+• au = "ow" as in "how", with rounded lips: Haus, Frau, auch, kaufen.
+• eu and äu = "oy" as in "boy": neu, neun, heute, Leute, Häuser, träumen. eu and äu sound the same; äu is written when the word comes from a word with au: Haus → Häuser, Traum → träumen.
+
+An easy way to read them: look at the order of the two letters. ei starts with an "a" sound (mein sounds like English "mine"); ie is just a long "ee" (Biene sounds like "bee-ne").
+
+Common mistake: saying ei like the "ey" of "they": mein is not "mayn"; it rhymes with English "mine". And do not split ie into two sounds: Liebe is "lee-be", not "lee-e-be".
+
+Common mistake: reading äu as "a-u": Häuser is "hoy-zer", not "ha-oo-zer".
+--- de
+Im Deutschen bilden manche Buchstabenpaare zusammen einen Laut. Wer sie falsch liest, ändert die Bedeutung: meine und Miene, nein und neun.
+
+• ei (und ai) = [ai]: mein, drei, heißen, Mai.
+• ie = langes i: vier, Liebe, spielen, sie. Das e spricht man nicht extra.
+• au = [au], mit runden Lippen: Haus, Frau, auch, kaufen.
+• eu und äu = [ɔi]: neu, neun, heute, Leute, Häuser, träumen. eu und äu klingen gleich; äu schreibt man, wenn das Wort von einem Wort mit au kommt: Haus → Häuser, Traum → träumen.
+
+Eine einfache Hilfe: Achten Sie auf die Reihenfolge der zwei Buchstaben. ei beginnt mit a (mein = [main]); ie ist nur ein langes i (Biene = [biːnə]).
+
+Typischer Fehler: ei wie [ei] sprechen: mein klingt nicht wie „mehn“, sondern [main]. Und ie nicht in zwei Laute teilen: Liebe, nicht „Li-e-be“.
+
+Typischer Fehler: äu wie „a-u“ lesen: Häuser klingt wie [hɔizɐ], nicht wie „Ha-u-ser“.
+--- summary.fa
+• ei = «آی» (mein)، ie = «ای»ِ بلند (vier).
+• au = «آو» (Haus)، eu و äu = «اُی» (neu، Häuser).
+• ei را «اِی» نخوانید و ie را دو صدا نکنید.
+--- summary.en
+• ei = "eye" (mein), ie = long "ee" (vier).
+• au = "ow" (Haus), eu and äu = "oy" (neu, Häuser).
+• Do not say ei like "ey", and do not split ie into two sounds.
+--- summary.de
+• ei = [ai] (mein), ie = langes i (vier).
+• au = [au] (Haus), eu und äu = [ɔi] (neu, Häuser).
+• ei nicht wie [ei] sprechen und ie nicht in zwei Laute teilen.
+--- table
+Buchstaben | Laut | Beispiele
+ei / ai | ai | mein, drei, Mai
+ie | langes i | vier, Liebe, spielen
+au | au | Haus, Frau, kaufen
+eu / äu | oi | neu, heute, Häuser
+--- examples
+Mein Freund heißt Leon. | دوست من اسمش لئون است. | My friend is called Leon.
+Wir spielen am Dienstag Fußball. | ما سه‌شنبه فوتبال بازی می‌کنیم. | We play football on Tuesday.
+Heute kaufe ich neue Schuhe. | امروز کفش نو می‌خرم. | Today I'm buying new shoes.
+Nein, das Kind ist neun Jahre alt. | نه، بچه نُه سال دارد. | No, the child is nine years old.
+Das Haus ist sehr teuer. | خانه خیلی گران است. | The house is very expensive.
+Die Frau liest einen Brief. | آن زن نامه‌ای می‌خواند. | The woman is reading a letter.
+
+=== de-sound-sp-st
+level: A1
+cat: other
+title.fa: sp و st در آغاز کلمه = «شپ» و «شت»
+title.en: sp and st at the start: "shp" and "sht"
+title.de: sp und st am Wortanfang: [ʃp] und [ʃt]
+keys: Aussprache, sp, st, schp, scht, pronunciation, تلفظ, اشپ, اشت, Student, Stadt, spielen, sprechen, verstehen, Frühstück, اِ پیش از دو همخوان
+see: de-sound-word-stress, de-sound-letters
+--- fa
+در آغاز کلمه یا آغاز بخشی از کلمه، sp مثل «شپ» و st مثل «شت» خوانده می‌شود: spielen، sprechen، Spaß، spät، Sport، Stadt، Straße، stehen، Student.
+
+• این قاعده در آغاز بخش دوم کلمه‌های مرکب و بعد از پیشوند هم برقرار است: ver‑stehen، auf‑stehen، Früh‑stück، Blei‑stift، Bei‑spiel.
+• در وسط یا آخر یک بخش، st و sp همان «ست» و «سپ» هستند: ist، erste، Fenster، Gast، Obst.
+• sch همیشه «ش» است: Schule، schön، Fisch. s تنها فقط پیش از p و t، و فقط در آغاز کلمه یا بخش، «ش» می‌شود.
+
+نکتهٔ فارسی: در فارسی هیچ کلمه‌ای با دو همخوان شروع نمی‌شود؛ برای همین فارسی‌زبان‌ها پیش از آن یک «اِ» می‌گذارند: «اِشپیلن»، «اِشتات». در آلمانی این «اِ» نیست: Stadt را یک‌ضرب و بدون «اِ» شروع کنید. همین برای Schnee، Spaß، Brot، Kleid و Frau هم درست است؛ میان دو همخوان هم «اِ» نگذارید: Frau را «فِراو» نگویید.
+
+اشتباه رایج: خواندن st مثل انگلیسی: Student را «استودنت» نگویید؛ درست «شتودنت» است. Stress هم «شترس» است.
+--- en
+At the start of a word or of a word part, sp is said "shp" and st is said "sht": spielen, sprechen, Spaß, spät, Sport, Stadt, Straße, stehen, Student.
+
+• The rule also works at the start of the second part of a compound and after a prefix: ver-stehen, auf-stehen, Früh-stück, Blei-stift, Bei-spiel.
+• In the middle or at the end of a part, st and sp are a plain "st" and "sp": ist, erste, Fenster, Gast, Obst.
+• sch is always "sh": Schule, schön, Fisch. A single s only becomes "sh" before p and t, and only at the start of a word or part.
+
+Persian speakers: no Persian word starts with two consonants, so Persian speakers often put an "e" in front: "e-shpielen", "e-shtadt". German has no such "e": start Stadt in one go. The same goes for Schnee, Spaß, Brot, Kleid and Frau; do not put an "e" between two consonants either: Frau is not "fe-rau".
+
+Common mistake: saying st as in English: Student is not "stoo-dent" but "shtoo-dent". Stress is "shtress" too.
+--- de
+Am Anfang eines Wortes oder Wortteils spricht man sp als [ʃp] und st als [ʃt]: spielen, sprechen, Spaß, spät, Sport, Stadt, Straße, stehen, Student.
+
+• Die Regel gilt auch am Anfang des zweiten Teils eines Kompositums und nach einer Vorsilbe: ver-stehen, auf-stehen, Früh-stück, Blei-stift, Bei-spiel.
+• In der Mitte oder am Ende eines Wortteils spricht man st und sp normal: ist, erste, Fenster, Gast, Obst.
+• sch ist immer [ʃ]: Schule, schön, Fisch. Ein einfaches s wird nur vor p und t und nur am Anfang eines Wortes oder Wortteils zu [ʃ].
+
+Für Persischsprachige: Im Persischen beginnt kein Wort mit zwei Konsonanten. Deshalb setzen Persischsprachige oft ein e davor: „e-schpielen“, „e-schtadt“. Im Deutschen gibt es dieses e nicht: Stadt beginnt direkt mit [ʃt]. Das gilt auch für Schnee, Spaß, Brot, Kleid und Frau; auch zwischen zwei Konsonanten kein e einfügen: Frau, nicht „Fe-rau“.
+
+Typischer Fehler: st wie im Englischen sprechen: Student klingt nicht wie „Stu-dent“ mit [st], sondern [ʃtuˈdɛnt]. Auch Stress spricht man mit [ʃt].
+--- summary.fa
+• sp و st در آغاز کلمه یا بخش = «شپ» و «شت»: spielen، Stadt، verstehen، Frühstück.
+• در وسط و آخر = «سپ» و «ست»: ist، Fenster.
+• پیش از دو همخوانِ آغاز کلمه «اِ» نگذارید: Stadt، نه «اِشتات».
+--- summary.en
+• sp and st at the start of a word or part = "shp", "sht": spielen, Stadt, verstehen, Frühstück.
+• In the middle and at the end = "sp", "st": ist, Fenster.
+• No "e" before two consonants at the start: Stadt, not "e-shtadt".
+--- summary.de
+• sp und st am Wort- oder Wortteilanfang = [ʃp], [ʃt]: spielen, Stadt, verstehen, Frühstück.
+• In der Mitte und am Ende = [sp], [st]: ist, Fenster.
+• Kein e vor zwei Konsonanten am Anfang: Stadt, nicht „e-schtadt“.
+--- table
+Wort | so klingt es | Regel
+Sport | schp | sp am Anfang
+spät | schp | sp am Anfang
+Stadt | scht | st am Anfang
+Student | scht | st am Anfang
+verstehen | scht | nach einer Vorsilbe
+Frühstück | scht | zweiter Wortteil
+Beispiel | schp | zweiter Wortteil
+Fenster | st | in der Mitte
+ist | st | am Ende
+--- examples
+Am Sonntag spielen die Kinder im Park. | یکشنبه بچه‌ها در پارک بازی می‌کنند. | On Sunday the children play in the park.
+Sprechen Sie bitte langsam. | لطفاً آهسته صحبت کنید. | Please speak slowly.
+Die Straße in der Stadt ist laut. | خیابانِ شهر پرسروصداست. | The street in town is noisy.
+Ich verstehe die Frage nicht. | سؤال را نمی‌فهمم. | I don't understand the question.
+Das Frühstück steht schon auf dem Tisch. | صبحانه روی میز آماده است. | Breakfast is already on the table.
+Es ist schon spät. | دیگر دیر شده است. | It's already late.
+Das Fenster ist offen. | پنجره باز است. | The window is open.
+
+=== de-sound-final-devoicing
+level: A1
+cat: other
+title.fa: b، d و g در پایان کلمه: Hund، Tag، gelb
+title.en: b, d and g at the end of a word: Hund, Tag, gelb
+title.de: Auslautverhärtung: b, d, g am Wortende
+keys: Aussprache, Auslautverhärtung, final devoicing, pronunciation, تلفظ, Hund, Tag, gelb, ab, und, Rad Rat, d یا t, g یا k, b یا p, املا, ng
+see: de-sound-ig, de-plural
+--- fa
+در پایان کلمه و پایان هجا، b، d و g سخت و بی‌واک خوانده می‌شوند: b مثل «پ»، d مثل «ت» و g مثل «ک». به این Auslautverhärtung می‌گویند.
+
+• b ← «پ»: gelb، ab، halb، lieb، Urlaub، Abfahrt.
+• d ← «ت»: Hund، und، Kind، Geld، Freund، Abend، Bild، Land.
+• g ← «ک»: Tag، Weg، Zug، genug، Flugzeug.
+• s در پایان هم همیشه «س» است، حتی اگر در شکل بلندتر «ز» باشد: Haus («س») – Häuser («ز»).
+
+وقتی کلمه پسوند یا جمع می‌گیرد و حرف به آغاز هجای بعد می‌رود، صدای نرم برمی‌گردد: Hund («ت») ← Hunde («د»)، Tag ← Tage، gelb ← gelbe. این برای نوشتن کمک می‌کند: اگر نمی‌دانید Hund با d است یا t، جمعش را بگویید: Hunde.
+
+استثنا: ‎-ig‎ در پایان مثل ‎-ich‎ خوانده می‌شود (درس ‎-ig‎). و در ng، g جدا شنیده نمی‌شود: lang، jung، Zeitung فقط با «ن»ِ تودماغی تمام می‌شوند، نه با «نگ» مثل «رنگ».
+
+نکتهٔ فارسی: در فارسی همخوانِ آخر نرم می‌ماند («بد»، «سگ»)، ولی در آلمانی Rad (چرخ) و Rat (توصیه) یکسان شنیده می‌شوند. Hund را با «د»ِ نرم نگویید؛ آخرش «ت» است.
+
+اشتباه رایج: نوشتن کلمه همان‌طور که شنیده می‌شود: Hunt، Tak، gelp. → Hund، Tag، gelb.
+--- en
+At the end of a word or a syllable, b, d and g are said hard and voiceless: b like p, d like t and g like k. This is called final devoicing (Auslautverhärtung).
+
+• b → p: gelb, ab, halb, lieb, Urlaub, Abfahrt.
+• d → t: Hund, und, Kind, Geld, Freund, Abend, Bild, Land.
+• g → k: Tag, Weg, Zug, genug, Flugzeug.
+• s at the end is always a sharp s, even when it is a "z" sound in a longer form: Haus (s) – Häuser (z).
+
+When the word gets an ending or a plural and the letter moves to the start of the next syllable, the soft sound comes back: Hund (t) → Hunde (d), Tag → Tage, gelb → gelbe. This helps with spelling: if you do not know whether Hund has d or t, say its plural: Hunde.
+
+Exceptions: -ig at the end sounds like -ich (see the -ig lesson). And in ng the g is not heard on its own: lang, jung, Zeitung end in a nasal "ng" sound, without a "g" after it.
+
+Persian speakers: in Persian a final consonant stays soft ("bad", "sag"), but in German Rad (wheel) and Rat (advice) sound the same. Do not end Hund with a soft d; it ends in t.
+
+Common mistake: writing a word as it sounds: Hunt, Tak, gelp. → Hund, Tag, gelb.
+--- de
+Am Wort- und Silbenende spricht man b, d und g hart und stimmlos: b wie p, d wie t, g wie k. Das ist die Auslautverhärtung.
+
+• b → [p]: gelb, ab, halb, lieb, Urlaub, Abfahrt.
+• d → [t]: Hund, und, Kind, Geld, Freund, Abend, Bild, Land.
+• g → [k]: Tag, Weg, Zug, genug, Flugzeug.
+• Auch s ist am Ende immer stimmlos, selbst wenn es in der längeren Form stimmhaft ist: Haus [s] – Häuser [z].
+
+Wenn das Wort eine Endung oder den Plural bekommt und der Buchstabe an den Anfang der nächsten Silbe rückt, kommt der weiche Laut zurück: Hund [t] → Hunde [d], Tag → Tage, gelb → gelbe. Das hilft beim Schreiben: Wer nicht weiß, ob Hund mit d oder t geschrieben wird, bildet den Plural: Hunde.
+
+Ausnahmen: -ig am Ende spricht man wie -ich (siehe die Lektion zu -ig). Und bei ng hört man kein eigenes g: lang, jung, Zeitung enden mit dem Nasal [ŋ], ohne [g] danach.
+
+Für Persischsprachige: Im Persischen bleibt der letzte Konsonant weich, aber im Deutschen klingen Rad und Rat gleich. Hund also nicht mit weichem d am Ende sprechen, sondern mit [t].
+
+Typischer Fehler: Man schreibt das Wort, wie man es hört: Hunt, Tak, gelp. → Hund, Tag, gelb.
+--- summary.fa
+• در پایان کلمه یا هجا: b = «پ»، d = «ت»، g = «ک»: gelb، Hund، Tag.
+• با پسوند یا جمع صدای نرم برمی‌گردد: Hunde، Tage، gelbe؛ برای املا جمع را بگویید.
+• استثنا: ‎-ig‎ = ‎-ich‎؛ در ng، g شنیده نمی‌شود.
+--- summary.en
+• At the end of a word or syllable: b = p, d = t, g = k: gelb, Hund, Tag.
+• With an ending or plural the soft sound comes back: Hunde, Tage, gelbe; say the plural to spell the word.
+• Exceptions: -ig = -ich; in ng no g is heard.
+--- summary.de
+• Am Wort- oder Silbenende: b = [p], d = [t], g = [k]: gelb, Hund, Tag.
+• Mit Endung oder Plural kommt der weiche Laut zurück: Hunde, Tage, gelbe; der Plural hilft beim Schreiben.
+• Ausnahmen: -ig = [ɪç]; bei ng hört man kein g.
+--- table
+Wort | am Ende | längere Form
+Hund | t | Hunde
+Kind | t | Kinder
+Tag | k | Tage
+Zug | k | Züge
+gelb | p | gelbe
+lieb | p | liebe
+Haus | s | Häuser
+--- examples
+Der Hund ist sehr lieb. | سگ خیلی مهربان است. | The dog is very sweet.
+Mein Kind ist acht Jahre alt. | بچه‌ام هشت سال دارد. | My child is eight years old.
+Der Zug fährt um halb acht ab. | قطار ساعت هفت و نیم حرکت می‌کند. | The train leaves at half past seven.
+Am Abend gehe ich nach Hause. | عصر به خانه می‌روم. | In the evening I go home.
+Das Auto ist gelb. | ماشین زرد است. | The car is yellow.
+Mein Freund hat heute Urlaub. | دوستم امروز مرخصی دارد. | My friend is on holiday today.
+
+=== de-sound-ig
+level: A1
+cat: other
+title.fa: ‎-ig‎ در پایان کلمه = ‎-ich‎
+title.en: -ig at the end of a word sounds like -ich
+title.de: -ig am Wortende spricht man wie -ich
+keys: Aussprache, -ig, ich-Laut, pronunciation, تلفظ, billig, richtig, zwanzig, König, ig یا lich, ch نرم
+see: de-sound-final-devoicing, de-numbers
+--- fa
+وقتی کلمه‌ای با ‎-ig‎ تمام می‌شود، در آلمانیِ معیار ‎-ig‎ مثل ‎-ich‎ خوانده می‌شود: billig، richtig، wenig، ruhig، lustig، Honig، König، zwanzig، dreißig.
+
+• پیش از همخوان هم همین است: am billigsten، der zwanzigste.
+• وقتی بعد از g یک مصوت بیاید، g دوباره «گ» است: billige، richtige، Könige، ruhiger.
+• در جنوب آلمان، اتریش و سوئیس بسیاری ‎-ig‎ را «ایک» می‌گویند. این هم شنیده می‌شود و غلط نیست، ولی در آلمانیِ معیار و در امتحان‌ها ‎-ich‎ رایج است.
+
+ch در ich چطور ساخته می‌شود؟ این صدا در فارسی نیست؛ «خ» نیست و «ش» هم نیست. زبان را مثل گفتن «ی» بالا ببرید و هوا را بی‌صدا و با کمی فشار از میان زبان و سقف دهان بیرون بدهید. لب‌ها را گرد نکنید.
+
+نکتهٔ نوشتن: ‎-ig‎ و ‎-lich‎ در پایان یک صدا دارند (richtig، freundlich). برای فهمیدن املا کلمه را بلندتر کنید: richtige («گ» شنیده می‌شود) ولی freundliche (ch می‌ماند).
+
+اشتباه رایج: خواندن ‎-ig‎ با «گ» یا با «خ»: «بیلیگ» یا «بیلیخ». درست: billig با ch نرمِ ich در آخر.
+--- en
+When a word ends in -ig, standard German says it like -ich: billig, richtig, wenig, ruhig, lustig, Honig, König, zwanzig, dreißig.
+
+• The same before a consonant: am billigsten, der zwanzigste.
+• When a vowel follows the g, it is a "g" again: billige, richtige, Könige, ruhiger.
+• In southern Germany, Austria and Switzerland many people say "-ik". You will hear this and it is not wrong, but in standard German and in exams "-ich" is usual.
+
+How to make the ch of ich: this sound does not exist in Persian or English; it is neither "kh" nor "sh". Raise your tongue as for "y" (as in "yes") and blow air out without voice between the tongue and the roof of your mouth. Do not round your lips.
+
+Spelling tip: -ig and -lich sound the same at the end (richtig, freundlich). To find the spelling, make the word longer: richtige (you hear a g), but freundliche (the ch stays).
+
+Common mistake: saying -ig with "g" or with "kh": "bil-lig" with g, or a hard "kh". Correct: billig with the soft ch of ich at the end.
+--- de
+Wenn ein Wort auf -ig endet, spricht man es in der Standardsprache wie -ich: billig, richtig, wenig, ruhig, lustig, Honig, König, zwanzig, dreißig.
+
+• Auch vor einem Konsonanten: am billigsten, der zwanzigste.
+• Folgt ein Vokal, ist das g wieder ein [g]: billige, richtige, Könige, ruhiger.
+• In Süddeutschland, Österreich und der Schweiz sagen viele [ɪk]. Das ist nicht falsch, aber in der Standardsprache und in Prüfungen ist [ɪç] üblich.
+
+So spricht man den ich-Laut: Im Persischen gibt es ihn nicht; er ist weder [x] noch [ʃ]. Die Zunge hebt sich wie beim j, und die Luft strömt stimmlos zwischen Zunge und Gaumen hinaus. Die Lippen bleiben ungerundet.
+
+Schreibtipp: -ig und -lich klingen am Ende gleich (richtig, freundlich). Mit einer Endung hört man den Unterschied: richtige (mit [g]), aber freundliche (das ch bleibt).
+
+Typischer Fehler: -ig mit [g] oder mit [x] sprechen. Richtig: billig mit dem ich-Laut am Ende.
+--- summary.fa
+• ‎-ig‎ در پایان = ‎-ich‎: billig، richtig، zwanzig.
+• پیش از مصوت g برمی‌گردد: billige، Könige.
+• ch نرم: زبان مثل «ی» بالا، هوا بی‌صدا؛ نه «خ» نه «ش».
+--- summary.en
+• -ig at the end = -ich: billig, richtig, zwanzig.
+• Before a vowel the g comes back: billige, Könige.
+• The soft ch: tongue up as for "y", air without voice; not "kh", not "sh".
+--- summary.de
+• -ig am Ende = [ɪç]: billig, richtig, zwanzig.
+• Vor einem Vokal wieder [g]: billige, Könige.
+• Der ich-Laut: Zunge wie beim j, stimmlose Luft; weder [x] noch [ʃ].
+--- table
+Wort | am Ende | mit Endung
+billig | ich | billige
+richtig | ich | richtige
+wenig | ich | wenige
+lustig | ich | lustige
+König | ich | Könige
+ruhig | ich | ruhiger
+--- examples
+Die Jacke ist sehr billig. | کاپشن خیلی ارزان است. | The jacket is very cheap.
+Ist das richtig? | این درست است؟ | Is that right?
+Ich habe heute wenig Zeit. | امروز وقت کمی دارم. | I have little time today.
+Der Kurs kostet zwanzig Euro. | کلاس بیست یورو است. | The course costs twenty euros.
+Im Dorf ist es ruhig. | در روستا آرام است. | It is quiet in the village.
+Er isst gern Brot mit Honig. | او نان و عسل دوست دارد. | He likes bread with honey.
+
+=== de-sound-endings
+level: A1
+cat: other
+title.fa: پایان‌های بی‌تکیه: ‎-en‎، ‎-er‎ و ‎-e‎
+title.en: Unstressed endings: -en, -er and -e
+title.de: Unbetonte Endungen: -en, -er und -e
+keys: Aussprache, Endung, Schwa, -en, -er, reduced e, pronunciation, تلفظ, پایان کلمه, machen, Lehrer, Mutter, r آخر, e آخر
+see: de-sound-word-stress, de-present-regular
+--- fa
+در آلمانی هجای پایانیِ بی‌تکیه خیلی کوتاه و ضعیف گفته می‌شود. تکیه روی هجای اول است و آخر کلمه آرام می‌شود؛ این ریتمِ آلمانی است.
+
+• ‎-en‎: e تقریباً شنیده نمی‌شود و n بلافاصله بعد از همخوانِ قبلی می‌آید: machen، arbeiten، treffen، reisen، Stunden، Pausen. machen را با «اِن»ِ روشن و کامل نگویید؛ نزدیک «ماخْن» است.
+• ‎-er‎ در پایان: r مثل یک همخوان خوانده نمی‌شود و به‌جایش یک «اَ»ی کوتاه و ضعیف می‌آید: Lehrer، Mutter، aber، Wasser، Zimmer، immer.
+• ‎-e‎ در پایان خوانده می‌شود، کوتاه و ضعیف، مثل «ـه» در «خانه»: Schule، bitte، habe، Tasche. مثل انگلیسی ساکت نیست.
+• ‎-el‎: e خیلی ضعیف است: Apfel، Tafel، Onkel.
+
+نکتهٔ فارسی: در فارسی همهٔ مصوت‌ها کامل و روشن گفته می‌شوند. در آلمانی هجاهای بی‌تکیه را عمداً کوتاه و ضعیف بگویید تا تکیهٔ هجای اول شنیده شود.
+
+اشتباه رایج: r آخر را با زبان غلتاندن: Lehrer را «لِرِر» نگویید. در آخر فقط یک «اَ»ی ضعیف بیاید. همین‌طور Mutter، نه «موتِر» با r غلتان.
+--- en
+In German an unstressed final syllable is said very short and weak. The stress is on the first syllable and the end of the word becomes quiet; this is the rhythm of German.
+
+• -en: the e is hardly heard and the n follows the consonant before it directly: machen, arbeiten, treffen, reisen, Stunden, Pausen. Do not say machen with a full, clear "en"; it is closer to "makh-n".
+• -er at the end: the r is not said as a consonant; instead there is a short, weak "uh": Lehrer, Mutter, aber, Wasser, Zimmer, immer.
+• -e at the end is pronounced, short and weak, like the final "e" of Persian "khāne": Schule, bitte, habe, Tasche. It is not silent as in English.
+• -el: the e is very weak: Apfel, Tafel, Onkel.
+
+Persian speakers: in Persian every vowel is said fully and clearly. In German, say unstressed syllables short and weak on purpose, so that the stress on the first syllable can be heard.
+
+Common mistake: rolling the final r: Lehrer is not "leh-rer" with a rolled r; it ends in a weak "uh". The same for Mutter.
+--- de
+Im Deutschen spricht man eine unbetonte Endsilbe sehr kurz und schwach. Der Akzent liegt vorne, das Wortende wird leise; das ist der Rhythmus des Deutschen.
+
+• -en: Das e hört man kaum, das n folgt direkt auf den Konsonanten davor: machen, arbeiten, treffen, reisen, Stunden, Pausen. machen also nicht mit vollem, klarem „en“ sprechen.
+• -er am Ende: Das r spricht man nicht als Konsonanten, sondern als kurzes, schwaches [ɐ]: Lehrer, Mutter, aber, Wasser, Zimmer, immer.
+• -e am Ende spricht man, kurz und schwach, wie das e am Ende von persisch „khāne“: Schule, bitte, habe, Tasche. Es ist nicht stumm wie im Englischen.
+• -el: Das e ist sehr schwach: Apfel, Tafel, Onkel.
+
+Für Persischsprachige: Im Persischen spricht man alle Vokale voll und deutlich. Im Deutschen spricht man unbetonte Silben bewusst kurz und schwach, damit man den Akzent vorne hört.
+
+Typischer Fehler: Das r am Ende rollen: Lehrer endet nicht mit gerolltem r, sondern mit schwachem [ɐ]. Ebenso Mutter.
+--- summary.fa
+• ‎-en‎: e تقریباً شنیده نمی‌شود: machen، arbeiten.
+• ‎-er‎ در آخر: یک «اَ»ی ضعیف، بدون r غلتان: Lehrer، Mutter.
+• ‎-e‎ در آخر کوتاه و ضعیف خوانده می‌شود: Schule، bitte.
+--- summary.en
+• -en: the e is hardly heard: machen, arbeiten.
+• Final -er: a weak "uh", no rolled r: Lehrer, Mutter.
+• Final -e is said, short and weak: Schule, bitte.
+--- summary.de
+• -en: Das e hört man kaum: machen, arbeiten.
+• -er am Ende: schwaches [ɐ], kein gerolltes r: Lehrer, Mutter.
+• -e am Ende spricht man kurz und schwach: Schule, bitte.
+--- table
+Wort | Endung | so klingt es
+machen | -en | e kaum hörbar
+arbeiten | -en | e kaum hörbar
+Stunden | -en | e kaum hörbar
+Lehrer | -er | schwaches a
+Mutter | -er | schwaches a
+Schule | -e | kurzes, schwaches e
+Apfel | -el | e kaum hörbar
+--- examples
+Wir arbeiten heute acht Stunden. | امروز هشت ساعت کار می‌کنیم. | We are working eight hours today.
+Meine Mutter ist Lehrerin. | مادرم معلم است. | My mother is a teacher.
+Wir machen eine kurze Pause. | یک استراحت کوتاه می‌کنیم. | We are taking a short break.
+Das Zimmer ist immer warm. | اتاق همیشه گرم است. | The room is always warm.
+Die Schule beginnt um acht. | مدرسه ساعت هشت شروع می‌شود. | School starts at eight.
+Wir treffen uns am Wochenende. | آخر هفته همدیگر را می‌بینیم. | We are meeting at the weekend.
+
+=== de-sound-letters
+level: A1
+cat: other
+title.fa: حرف‌هایی که جور دیگری خوانده می‌شوند: th، v، w، j، z، qu، r
+title.en: Letters that sound different: th, v, w, j, z, qu, r
+title.de: Buchstaben mit besonderer Aussprache: th, v, w, j, z, qu, r
+keys: Aussprache, Buchstaben, Alphabet, letters, pronunciation, th, ph, v, w, j, z, ß, qu, r, ä, تلفظ, حروف, الفبا, Theater, Vater, Wasser, Zeit, v یا w
+see: de-sound-diphthongs, de-sound-sp-st
+--- fa
+بعضی حرف‌های آلمانی را فارسی‌زبان‌ها، به‌ویژه آن‌هایی که انگلیسی بلدند، اشتباه می‌خوانند:
+
+• th = «ت». صدای th انگلیسی در آلمانی نیست: Theater، Thema، Apotheke، Bibliothek، Mathematik، Athen.
+• ph = «ف»: Physik، Alphabet.
+• v در کلمه‌های آلمانی = «ف»: Vater، viel، vier، von، Vogel. در بسیاری از کلمه‌های قرضی = «و»: Video، Klavier، Universität.
+• w = «و»ِ فارسی (دندان‌های بالا روی لب پایین)، نه w انگلیسی: Wasser، wohnen، Wien، zwei.
+• j = «ی»: ja، Jahr، Junge، Januar. در چند کلمهٔ قرضی «ج» است: Job، Jeans.
+• z و tz = «تس»: Zeit، zehn، Zimmer، Platz، jetzt.
+• s پیش از مصوت = «ز»: Sonne، sieben، Rose. ss و ß = «س»: Wasser، Straße، heißen.
+• qu = «ک» و پشتش «و»ِ فارسی: Quark، Qualität، bequem.
+• ä مثل «اِ» است: Käse، Mädchen، Äpfel.
+• r در آغاز هجا را آلمانی‌ها بیشتر در ته حلق می‌گویند، نزدیک به «غ»ِ نرم فارسی: rot، Brot، Frau. r غلتانِ فارسی هم فهمیده می‌شود.
+
+اشتباه رایج: Theater را با th انگلیسی یا با «ث» خواندن. در آلمانی th همیشه «ت» است: «تِ‌آتر».
+
+اشتباه رایج: v را همه‌جا «و» خواندن: Vater «فاتر» است و vier «فیر».
+--- en
+Persian speakers, especially those who know English, often read some German letters wrong:
+
+• th = t. There is no English "th" sound in German: Theater, Thema, Apotheke, Bibliothek, Mathematik, Athen.
+• ph = f: Physik, Alphabet.
+• v in German words = f: Vater, viel, vier, von, Vogel. In many loan words = v: Video, Klavier, Universität.
+• w = English v (upper teeth on the lower lip), not English w: Wasser, wohnen, Wien, zwei.
+• j = English y: ja, Jahr, Junge, Januar. In a few loan words it is "j" as in English: Job, Jeans.
+• z and tz = "ts": Zeit, zehn, Zimmer, Platz, jetzt.
+• s before a vowel = z: Sonne, sieben, Rose. ss and ß = s: Wasser, Straße, heißen.
+• qu = k + v: Quark, Qualität, bequem.
+• ä is like the e in "bed": Käse, Mädchen, Äpfel.
+• r at the start of a syllable is usually said at the back of the throat, close to a soft Persian "gh": rot, Brot, Frau. A rolled r is understood too.
+
+Common mistake: reading Theater with an English "th". In German th is always t: "te-ah-ter".
+
+Common mistake: reading v as v everywhere: Vater is "fah-ter", vier is "feer".
+--- de
+Manche deutschen Buchstaben lesen Persischsprachige, besonders mit Englischkenntnissen, oft falsch:
+
+• th = [t]. Das englische th gibt es im Deutschen nicht: Theater, Thema, Apotheke, Bibliothek, Mathematik, Athen.
+• ph = [f]: Physik, Alphabet.
+• v in deutschen Wörtern = [f]: Vater, viel, vier, von, Vogel. In vielen Fremdwörtern = [v]: Video, Klavier, Universität.
+• w = [v] (obere Zähne auf der Unterlippe), nicht wie englisches w: Wasser, wohnen, Wien, zwei.
+• j = [j]: ja, Jahr, Junge, Januar. In einigen Fremdwörtern wie im Englischen: Job, Jeans.
+• z und tz = [ts]: Zeit, zehn, Zimmer, Platz, jetzt.
+• s vor einem Vokal = [z]: Sonne, sieben, Rose. ss und ß = [s]: Wasser, Straße, heißen.
+• qu = [kv]: Quark, Qualität, bequem.
+• ä klingt wie offenes e: Käse, Mädchen, Äpfel.
+• r am Silbenanfang spricht man meistens hinten im Rachen, ähnlich wie ein weiches persisches „gh“: rot, Brot, Frau. Ein gerolltes r versteht man auch.
+
+Typischer Fehler: Theater mit englischem th sprechen. Im Deutschen ist th immer [t].
+
+Typischer Fehler: v überall als [v] lesen: Vater und vier spricht man mit [f].
+--- summary.fa
+• th = «ت» (Theater)، v = «ف» (Vater)، w = «و» (Wasser)، j = «ی» (ja).
+• z = «تس» (Zeit)، s پیش از مصوت = «ز» (Sonne)، ß = «س»، qu = «ک» + «و».
+• r آغاز هجا در ته حلق، نزدیک «غ»ِ نرم.
+--- summary.en
+• th = t (Theater), v = f (Vater), w = v (Wasser), j = y (ja).
+• z = ts (Zeit), s before a vowel = z (Sonne), ß = s, qu = kv.
+• r at the start of a syllable at the back of the throat.
+--- summary.de
+• th = [t] (Theater), v = [f] (Vater), w = [v] (Wasser), j = [j] (ja).
+• z = [ts] (Zeit), s vor Vokal = [z] (Sonne), ß = [s], qu = [kv].
+• r am Silbenanfang hinten im Rachen.
+--- table
+Buchstabe | Laut | Beispiel
+th | t | Theater
+ph | f | Physik
+v | f | Vater
+v (Fremdwort) | w | Video
+w | w | Wasser
+j | j | Jahr
+z | ts | Zeit
+ß | s | Straße
+qu | kw | Quark
+--- examples
+Wir gehen am Abend ins Theater. | عصر به تئاتر می‌رویم. | We are going to the theatre in the evening.
+Mein Vater hat vier Brüder. | پدرم چهار برادر دارد. | My father has four brothers.
+Ich wohne seit zwei Jahren in Wien. | دو سال است که در وین زندگی می‌کنم. | I have been living in Vienna for two years.
+Die Apotheke ist gleich um die Ecke. | داروخانه همین سرِ کوچه است. | The pharmacy is just around the corner.
+Ja, ich habe jetzt Zeit. | بله، الان وقت دارم. | Yes, I have time now.
+Das Klavier ist sehr alt. | پیانو خیلی قدیمی است. | The piano is very old.

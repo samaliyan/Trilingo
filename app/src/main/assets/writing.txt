@@ -1,3 +1,176 @@
+// German A1 writing tasks: one for each Lektion of the class course "My class", in the course's order (the app's own texts).
+
+# de-a1-class-vorstellen | de | A1 | message | 10 | 30 | Hello, course group | سلام به گروه کلاس
+> Sie sind neu im Deutschkurs. Der Kurs hat eine Chatgruppe. Schreiben Sie eine kurze Nachricht an die Gruppe.
+- Wie heißen Sie?	اسمتان چیست؟	heiße|Name|bin
+- Woher kommen Sie und wo wohnen Sie?	اهل کجا هستید و کجا زندگی می‌کنید؟	komme aus|wohne|Stadt
+- Welche Sprachen sprechen Sie?	به چه زبان‌هایی حرف می‌زنید؟	spreche|Persisch|Dari|Englisch|Arabisch|Türkisch|Sprachen
++ Ich heiße …	اسم من … است.	My name is …
++ Ich komme aus …	اهل … هستم.	I'm from …
++ Ich wohne in …	در … زندگی می‌کنم.	I live in …
++ Ich spreche … und ein bisschen Deutsch.	به … و کمی آلمانی حرف می‌زنم.	I speak … and a little German.
+= Hallo zusammen,
+= ich heiße Mina und bin neu im Kurs. Ich komme aus dem Iran, aus Schiras. Jetzt wohne ich in Köln. Ich spreche Persisch, Englisch und ein bisschen Deutsch. Bis morgen im Kurs!
+= Mina
+
+# de-a1-class-familie | de | A1 | informal | 15 | 30 | My family | خانواده‌ی من
+> Ihr neuer Brieffreund Jonas aus Hamburg möchte etwas über Ihre Familie wissen. Schreiben Sie ihm eine E-Mail.
+- Wer ist in Ihrer Familie?	چه کسانی در خانواده‌ی شما هستند؟	Mutter|Vater|Bruder|Schwester|Eltern|Kinder|Sohn|Tochter|Mann|Frau
+- Wie alt sind die Personen?	آن‌ها چند سال دارند؟	Jahre alt|Jahre
+- Was machen sie beruflich?	شغلشان چیست؟	Lehrer|Lehrerin|Arzt|Ärztin|arbeitet|studiert|Schüler|Schülerin|Ingenieur|Verkäufer
+- Fragen Sie Jonas nach seiner Familie.	از یوناس درباره‌ی خانواده‌اش بپرسید.	deine Familie|Geschwister|hast du
++ Ich habe einen Bruder und eine Schwester.	یک برادر و یک خواهر دارم.	I have a brother and a sister.
++ Meine Mutter ist … Jahre alt.	مادرم … سال دارد.	My mother is … years old.
++ Mein Vater arbeitet als …	پدرم … است.	My father works as a …
++ Hast du Geschwister?	خواهر یا برادر داری؟	Do you have brothers or sisters?
+= Lieber Jonas,
+= danke für deine E-Mail! Meine Familie ist nicht groß. Ich habe eine Schwester, Neda. Neda ist 19 Jahre alt und studiert Medizin. Mein Vater ist Lehrer und meine Mutter arbeitet als Ärztin. Hast du Geschwister?
+= Viele Grüße
+= Arash
+
+# de-a1-class-einkaufen | de | A1 | message | 10 | 30 | Shopping for breakfast | خرید برای صبحانه
+> Sie und Ihre Mitbewohnerin Sara machen am Sonntag ein Frühstück für Freunde. Sara geht heute einkaufen. Schreiben Sie ihr eine Nachricht.
+- Was soll Sara kaufen?	سارا چه چیزهایی بخرد؟	Brot|Brötchen|Eier|Käse|Butter|Milch|Marmelade|Tomaten|Obst|Saft
+- Wie viel brauchen Sie?	چقدر لازم دارید؟	Kilo|Gramm|Liter|Packung|Flasche|zwei|drei|sechs|zehn
+- Was haben Sie schon?	چه چیزهایی را از قبل دارید؟	schon|haben wir
+- Wann sind Sie zu Hause?	کی خانه هستید؟	zu Hause|Uhr|heute Abend
++ Kannst du bitte … kaufen?	می‌توانی لطفاً … بخری؟	Can you please buy …?
++ Wir brauchen noch …	هنوز … لازم داریم.	We still need …
++ Kaffee haben wir schon.	قهوه را از قبل داریم.	We already have coffee.
++ ein Kilo Tomaten, zwei Liter Milch	یک کیلو گوجه‌فرنگی، دو لیتر شیر	a kilo of tomatoes, two litres of milk
+= Hallo Sara,
+= kannst du bitte für Sonntag einkaufen? Wir brauchen zehn Brötchen, sechs Eier, 200 Gramm Käse und zwei Liter Milch. Kaffee und Butter haben wir schon. Ich bin um 18 Uhr zu Hause. Danke!
+= Mina
+
+# de-a1-class-tag | de | A1 | informal | 15 | 35 | My day | روز من
+> Ihre Freundin Lea möchte wissen, wie ein normaler Tag bei Ihnen aussieht. Schreiben Sie ihr eine E-Mail.
+- Wann stehen Sie auf?	کی بیدار می‌شوید؟	stehe|früh|aufstehen
+- Was machen Sie am Vormittag und am Nachmittag?	صبح و بعدازظهر چه کار می‌کنید؟	arbeite|Kurs|Deutschkurs|lerne|Büro|Arbeit|Schule|einkaufen
+- Was machen Sie am Abend?	شب‌ها چه کار می‌کنید؟	Abend|abends|koche|sehe|lese|Sport|schlafe|telefoniere
+- Fragen Sie nach Leas Tag.	درباره‌ی روز لئا بپرسید.	dein Tag|deinen Tag|und du
++ Ich stehe um … Uhr auf.	ساعت … بیدار می‌شوم.	I get up at … o'clock.
++ Von … bis … arbeite ich.	از … تا … کار می‌کنم.	I work from … to …
++ Am Abend koche ich.	شب‌ها غذا درست می‌کنم.	In the evening I cook.
++ Wie ist dein Tag?	روزت چطور می‌گذرد؟	What is your day like?
+= Liebe Lea,
+= mein Tag beginnt früh. Ich stehe um sechs Uhr auf und frühstücke. Von acht bis zwölf Uhr habe ich Deutschkurs. Am Nachmittag arbeite ich in einem Café. Am Abend koche ich und lerne noch ein bisschen. Um elf Uhr schlafe ich. Wie ist dein Tag?
+= Liebe Grüße
+= Darya
+
+# de-a1-class-wochenende | de | A1 | message | 10 | 30 | Plans for the weekend | برنامه‌ی آخر هفته
+> Ihr Freund Tom fragt: Gehen wir am Samstag zusammen schwimmen? Sie haben am Samstag keine Zeit. Schreiben Sie Tom eine Nachricht.
+- Sagen Sie, warum Sie am Samstag nicht können.	بگویید چرا شنبه نمی‌توانید.	muss|arbeiten|Arbeit|lernen|Prüfung|Besuch|helfen
+- Machen Sie einen neuen Vorschlag.	پیشنهاد تازه‌ای بدهید.	Sonntag|Freitag|Montag|nächste Woche|am Abend
+- Sagen Sie Zeit und Ort.	ساعت و جا را بگویید.	Uhr|Schwimmbad|Eingang|Bahnhof
++ Am Samstag kann ich leider nicht.	متأسفانه شنبه نمی‌توانم.	Unfortunately I can't on Saturday.
++ Ich muss …	باید …	I have to …
++ Hast du am Sonntag Zeit?	یکشنبه وقت داری؟	Are you free on Sunday?
++ Wir treffen uns um … Uhr am …	ساعت … در … همدیگر را می‌بینیم.	Let's meet at … o'clock at …
+= Hallo Tom,
+= am Samstag kann ich leider nicht. Ich muss den ganzen Tag arbeiten. Hast du am Sonntag Zeit? Wir können um zehn Uhr ins Schwimmbad gehen. Wir treffen uns am Eingang. Bis dann!
+= Reza
+
+# de-a1-class-wohnung | de | A1 | informal | 15 | 35 | My new flat | آپارتمان تازه‌ی من
+> Sie wohnen jetzt in einer neuen Wohnung. Schreiben Sie Ihrer Freundin Nina eine E-Mail.
+- Wo ist die Wohnung?	آپارتمان کجاست؟	Zentrum|Straße|Stock|ruhig|Park|Bahnhof|Nähe
+- Wie viele Zimmer hat sie und wie sind sie?	چند اتاق دارد و اتاق‌ها چطورند؟	Zimmer|Küche|Bad|Balkon|groß|klein|hell
+- Was kostet die Wohnung?	اجاره‌اش چقدر است؟	Miete|Euro|kostet|teuer|billig
+- Laden Sie Nina ein.	نینا را دعوت کنید.	besuchen|Besuch|komm|einladen
++ Meine neue Wohnung ist …	آپارتمان تازه‌ام … است.	My new flat is …
++ Die Wohnung hat zwei Zimmer, eine Küche und ein Bad.	آپارتمان دو اتاق، یک آشپزخانه و یک حمام دارد.	The flat has two rooms, a kitchen and a bathroom.
++ Die Miete ist … Euro.	اجاره … یورو است.	The rent is … euros.
++ Besuch mich doch mal!	یک سر به من بزن!	Come and visit me!
+= Liebe Nina,
+= ich habe jetzt eine neue Wohnung! Die Wohnung ist im Zentrum, aber die Straße ist ruhig. Die Wohnung hat zwei Zimmer, eine kleine Küche und ein Bad. Das Wohnzimmer ist groß und hell. Die Miete ist 650 Euro. Besuch mich doch mal am Wochenende!
+= Viele Grüße
+= Sara
+
+# de-a1-class-feier | de | A1 | informal | 15 | 35 | My birthday party | جشن تولد من
+> Sie hatten letzte Woche Geburtstag. Ihre Freundin Anna war nicht da. Schreiben Sie ihr eine E-Mail.
+- Wann und wo war die Party?	جشن کی و کجا بود؟	Samstag|Sonntag|Freitag|Park|Garten|Café|zu Hause|Restaurant
+- Wer war da?	چه کسانی آنجا بودند؟	Freunde|Familie|Eltern|Kollegen|Gäste|Schwester|Bruder
+- Wie war das Wetter?	هوا چطور بود؟	Wetter|Sonne|sonnig|warm|kalt|Regen|windig
+- Was war besonders schön?	چه چیزی خیلی خوب بود؟	Kuchen|Geschenk|Musik|lecker|toll
++ Letzte Woche hatte ich Geburtstag.	هفته‌ی پیش تولدم بود.	It was my birthday last week.
++ Die Party war am Samstag im Park.	جشن شنبه در پارک بود.	The party was on Saturday in the park.
++ Das Wetter war super, sonnig und warm.	هوا عالی بود، آفتابی و گرم.	The weather was great, sunny and warm.
++ Schade, du warst nicht da!	حیف شد که نبودی!	What a pity you weren't there!
+= Liebe Anna,
+= letzte Woche hatte ich Geburtstag. Die Party war am Samstag im Park. Meine Familie und viele Freunde waren da. Das Wetter war super, sonnig und warm. Der Kuchen von meiner Mutter war sehr lecker. Schade, du warst nicht da!
+= Herzliche Grüße
+= Mina
+
+# de-a1-class-ankunft | de | A1 | message | 10 | 25 | Pick me up at the station | دنبالم بیا ایستگاه
+> Sie besuchen am Freitag Ihren Freund Tobias in Leipzig. Sie sind schon im Zug, aber der Zug hat Verspätung. Schreiben Sie Tobias eine Nachricht.
+- Wann kommen Sie jetzt an?	حالا کی می‌رسید؟	Uhr|später|erst
+- Bitten Sie Tobias, Sie abzuholen.	از توبیاس بخواهید دنبالتان بیاید.	abholen|holst du|Bahnhof
+- Wo warten Sie?	کجا منتظر می‌مانید؟	warte|Gleis|Ausgang|Eingang|Café
++ Mein Zug hat leider eine halbe Stunde Verspätung.	متأسفانه قطارم نیم ساعت تأخیر دارد.	Unfortunately my train is half an hour late.
++ Ich komme erst um … Uhr an.	تازه ساعت … می‌رسم.	I won't arrive until … o'clock.
++ Kannst du mich am Bahnhof abholen?	می‌توانی در ایستگاه دنبالم بیایی؟	Can you pick me up at the station?
++ Ich warte am Gleis …	کنار سکوی … منتظر می‌مانم.	I'll wait at platform …
+= Hallo Tobias,
+= mein Zug hat leider eine halbe Stunde Verspätung. Ich komme erst um 18 Uhr in Leipzig an. Kannst du mich bitte am Bahnhof abholen? Ich warte am Gleis 4. Bis später!
+= Arash
+
+# de-a1-class-cafe | de | A1 | message | 10 | 25 | Coffee after class | قهوه بعد از کلاس
+> Ihre Kurskollegin Elif schreibt: Gehen wir morgen nach dem Kurs ins Café? Schreiben Sie Elif eine Antwort.
+- Sagen Sie ja oder nein.	بگویید بله یا نه.	gern|gerne|ja|leider|gute Idee
+- Schlagen Sie eine Uhrzeit vor.	یک ساعت پیشنهاد کنید.	Uhr|halb|Viertel
+- Was möchten Sie essen oder trinken?	چه می‌خواهید بخورید یا بنوشید؟	Kuchen|Apfelkuchen|Tee|Kaffee|Cappuccino|Saft|Wasser|möchte
++ Ja, gern!	بله، با کمال میل!	Yes, I'd love to!
++ Passt dir … Uhr?	ساعت … برایت مناسب است؟	Does … o'clock suit you?
++ Ich möchte einen Tee und ein Stück Kuchen.	یک چای و یک تکه کیک می‌خواهم.	I'd like a tea and a piece of cake.
++ Ich lade dich ein.	مهمان من باش.	It's my treat.
+= Hallo Elif,
+= ja, gern! Der Kurs ist um 12 Uhr zu Ende. Passt dir halb eins? Ich möchte einen Tee und ein Stück Apfelkuchen. Der Apfelkuchen dort ist sehr gut. Ich lade dich ein!
+= Lena
+
+# de-a1-class-urlaub | de | A1 | informal | 15 | 30 | Holiday greetings | سلام از سفر
+> Sie machen Urlaub am Meer. Schreiben Sie Ihrem Freund Jan eine Karte.
+- Wo sind Sie?	کجا هستید؟	Hotel|Strand|Insel|Ostsee|Nordsee|Stadt
+- Wie ist das Wetter?	هوا چطور است؟	Wetter|Sonne|warm|heiß|kalt|regnet
+- Was machen Sie jeden Tag?	هر روز چه کار می‌کنید؟	schwimme|schwimmen|wandere|wandern|lese|lesen|Fahrrad
+- Wann kommen Sie zurück?	کی برمی‌گردید؟	zurück|nächste Woche
++ Viele Grüße aus …!	سلام از …!	Greetings from …!
++ Das Wetter ist herrlich.	هوا عالی است.	The weather is wonderful.
++ Ich schwimme jeden Tag im Meer.	هر روز در دریا شنا می‌کنم.	I swim in the sea every day.
++ Am … komme ich zurück.	روز … برمی‌گردم.	I'll be back on …
+= Lieber Jan,
+= viele Grüße von der Ostsee! Ich bin mit meiner Schwester hier. Unser Hotel ist direkt am Strand. Das Wetter ist herrlich, die Sonne scheint jeden Tag. Wir schwimmen viel und fahren Fahrrad. Am Sonntag komme ich zurück.
+= Bis bald
+= Neda
+
+# de-a1-class-krank | de | A1 | formal | 15 | 30 | Ill today | امروز بیمارم
+> Sie sind krank und können heute nicht zum Deutschkurs kommen. Ihre Lehrerin heißt Frau Berger. Schreiben Sie ihr eine E-Mail.
+- Was haben Sie?	چه‌تان شده؟	Fieber|Kopfschmerzen|Halsschmerzen|Bauchschmerzen|erkältet|Erkältung|Grippe|Husten
+- Was machen Sie heute?	امروز چه کار می‌کنید؟	Arzt|Ärztin|Praxis|Bett|Termin
+- Wann kommen Sie wieder?	کی دوباره می‌آیید؟	wieder|morgen|Montag|nächste Woche
+- Fragen Sie nach den Hausaufgaben.	درباره‌ی تکلیف‌ها بپرسید.	Hausaufgaben|Aufgaben|Arbeitsblatt
++ Leider kann ich heute nicht zum Kurs kommen.	متأسفانه امروز نمی‌توانم به کلاس بیایم.	Unfortunately I can't come to class today.
++ Ich habe Fieber und Halsschmerzen.	تب و گلودرد دارم.	I have a temperature and a sore throat.
++ Ich gehe heute zum Arzt.	امروز پیش دکتر می‌روم.	I'm going to the doctor today.
++ Können Sie mir bitte die Hausaufgaben schicken?	می‌شود لطفاً تکلیف‌ها را برایم بفرستید؟	Could you please send me the homework?
+= Sehr geehrte Frau Berger,
+= leider kann ich heute nicht zum Kurs kommen. Ich habe Fieber und Halsschmerzen. Um zehn Uhr habe ich einen Termin beim Arzt. Ich komme am Montag wieder. Können Sie mir bitte die Hausaufgaben schicken?
+= Mit freundlichen Grüßen
+= Reza Ahmadi
+
+# de-a1-class-termin | de | A1 | formal | 15 | 40 | Moving an appointment | جابه‌جا کردن نوبت
+> Sie haben am Dienstag um 9 Uhr einen Termin beim Zahnarzt. Sie können nicht kommen. Schreiben Sie der Praxis eine E-Mail.
+- Sagen Sie, warum Sie nicht kommen können.	بگویید چرا نمی‌توانید بیایید.	arbeiten|Arbeit|muss|Kind|krank|Kurs|Prüfung
+- Bitten Sie um einen neuen Termin.	نوبت تازه‌ای بخواهید.	neuen Termin|anderen Termin|verschieben
+- Wann haben Sie Zeit?	کی وقت دارید؟	Mittwoch|Donnerstag|Freitag|Nachmittag|Vormittag
+- Bitten Sie um eine Antwort.	بخواهید جواب بدهند.	Antwort|antworten|anrufen|Bescheid
++ Ich habe am … einen Termin.	روز … نوبت دارم.	I have an appointment on …
++ Leider kann ich nicht kommen.	متأسفانه نمی‌توانم بیایم.	Unfortunately I can't come.
++ Kann ich bitte einen neuen Termin bekommen?	می‌شود لطفاً نوبت تازه‌ای بگیرم؟	Could I please have a new appointment?
++ Am … habe ich Zeit.	روز … وقتم آزاد است.	I'm free on …
+= Sehr geehrte Damen und Herren,
+= ich habe am Dienstag um 9 Uhr einen Termin in Ihrer Praxis. Leider kann ich nicht kommen, ich muss arbeiten. Kann ich bitte einen neuen Termin bekommen? Am Donnerstag und am Freitag habe ich ab 15 Uhr Zeit. Bitte antworten Sie mir per E-Mail.
+= Mit freundlichen Grüßen
+= Sara Moradi
+
 # de-a2-umzug | de | A2 | message | 15 | 30 | Help with the move | کمک برای اسباب‌کشی
 > Sie ziehen am Samstag in eine neue Wohnung. Ihr Freund Karim hat ein Auto.
 > Schreiben Sie Karim eine kurze Nachricht.

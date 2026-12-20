@@ -29,6 +29,8 @@ final class Store {
 
     private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_BUBBLE = "bubble";
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_DICTATION = "dictationLang";
+    /** "My class" ({@link ClassActivity}): the Lektion opened last (0: none yet), and whether Home shows its card. */
+    private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard";
     /** Keys that describe this phone, not the user's choices: not part of a backup. */
     private static final String K_HISTORY_CODE = "historyCode", K_STALE = "staleLookups";
     /**
@@ -599,6 +601,25 @@ final class Store {
         p.edit().putLong("weakDrillDay" + l.code, day).apply();
     }
 
+    /** "My class": the Lektion opened last, 0 when none was opened yet. */
+    int classLektion() {
+        int n = p.getInt(K_CLASS_LEKTION, 0);
+        return Backup.settingOk(K_CLASS_LEKTION, n) ? n : 0;
+    }
+
+    void setClassLektion(int n) {
+        if (Backup.settingOk(K_CLASS_LEKTION, n)) p.edit().putInt(K_CLASS_LEKTION, n).apply();
+    }
+
+    /** Whether Home shows the "My class" card (once a Lektion was opened); hidden from the card itself. */
+    boolean classCard() {
+        return p.getBoolean(K_CLASS_CARD, true);
+    }
+
+    void setClassCard(boolean shown) {
+        p.edit().putBoolean(K_CLASS_CARD, shown).apply();
+    }
+
     /** Language of the listening practice. */
     Lang dictationLang() {
         return Lang.EN.code.equals(p.getString(K_DICTATION, "de")) ? Lang.EN : Lang.DE;
@@ -643,10 +664,10 @@ final class Store {
         switch (key) {
             case K_SAVE_HISTORY: case K_AUTO_UPD: case K_MEANING_FIRST: case K_REVIEW_RECENT: case K_HAPTICS:
             case K_ONBOARDED: case "storyTranslations": case "offlineWifiOnly": case K_FAMILY_OPEN:
-            case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES:
+            case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES: case K_CLASS_CARD:
                 return 'b';
             case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
-            case "weekGoal": case "storyTextSize": case "reviewMode": case K_AUTO:
+            case "weekGoal": case "storyTextSize": case "reviewMode": case K_AUTO: case K_CLASS_LEKTION:
                 return 'i';
             case K_AUTO_LAST: case K_AUTO_CHECKED:
                 return 'l';

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.88 — 2026-12-20
+
+A new **My class** section follows the A1 course book Starten wir! A1, Lektion by Lektion, with the words and grammar of each Lektion and the app's own practice for them.
+
+- **My class**: all 12 Lektionen are open. Each Lektion has its grammar lessons, its words sorted by theme, "Learn these words" and "Quiz me", a short plan for before and after class, conversations, stories, word groups and a writing task. Open it from Learn or from the new card on the home screen; the card can be turned off on the My class page.
+- **The book's words**: the words each Lektion teaches, over 1,300 of them, with the app's own Persian and English meanings, articles and plurals. Starred words go to your review cards, and Undo puts a removed word back.
+- **27 new A1 grammar lessons**: first steps (Perfekt, war and hatte, möchte and würde, Dativ prepositions, pronouns in Akkusativ and Dativ, und/aber/oder/denn), everyday use (spelling, quantities, how often, jobs, times of day, weather and regions, letters and messages, suggestions, health and more) and ten lessons on German sounds.
+- **18 new conversations** at A1 level, from greetings and shopping to the doctor and the holidays.
+- **New word groups and sound pairs**: capitals and cities, the office, daily routine, forms, the restaurant, the flea market, health, jobs with their female forms and more; sound pairs for ei/ie, ei/eu, p/b, t/d and g/k.
+- **A1 writing tasks**: twelve short tasks for messages, forms and emails at A1.
+- **Clearer reasons**: a wrong article in a case now says why ("vor der Arbeit (Dativ) – die Arbeit is feminine"), table questions have only one right answer, and sound tips are in English too.
+- **Dictionary**: many new words and corrected meanings.
+
 ## 1.87 — 2026-12-20
 
 The app now does more to help you learn and remember: words come with sentences, mistakes are explained, and you are asked to remember before you see the answer.

@@ -99,6 +99,65 @@ Hecht	echt	اردک‌ماهی	واقعی
 hoffen	offen	امیدوار بودن	باز
 heilen	eilen	درمان کردن	عجله کردن
 
+## de | ei-ie | ei and ie | ei و ie | ei را «آی» بخوانید، مثل «آی» در «چای» یا «نای» (mein، drei). ie یک «ای» کشیده است، مثل «ای» در «سیب» یا «شیر» (Miene، vier). ei را «اِی» مثل «کِی» نگویید. به خاطر بسپارید: ei همیشه «آی» است و در ie حرف e فقط نشانه‌ی کشیدگیِ «ای» است (جز در پایان چند کلمه مثل Familie که «ای‌یه» خوانده می‌شود).
+meine	Miene	مال من (مؤنث/جمع)	حالت چهره
+Leid	Lied	رنج	آواز
+Reise	Riese	سفر	غول
+Weise	Wiese	روش	چمنزار
+Beine	Biene	پاها	زنبور عسل
+steil	Stiel	پرشیب	دسته؛ ساقه
+leider	Lieder	متأسفانه	آوازها
+Leib	lieb	تن	عزیز
+schreiben	schrieben	نوشتن	نوشتند
+bleiben	blieben	ماندن	ماندند
+steigen	stiegen	بالا رفتن	بالا رفتند
+Scheine	Schiene	اسکناس‌ها	ریل
+## de | ei-eu | ei and eu / äu | ei و eu / äu | ei مثل «آی» در «چای» است و لب‌ها گرد نمی‌شوند (nein، Feier). eu و äu یک صدا هستند: «اُی»، مثل «اُی» در «خوی»؛ با «اُ»ی گرد شروع کنید و به «ای» برسید (neun، Häuser). پس äu را «آی» نخوانید.
+nein	neun	نه (منفی)	نُه (عدد)
+Feier	Feuer	جشن	آتش
+Eier	euer	تخم‌مرغ‌ها	مال شما (جمع)
+Eile	Eule	عجله	جغد
+leise	Läuse	آهسته	شپش‌ها
+leiten	läuten	هدایت کردن	زنگ زدن
+Seile	Säule	طناب‌ها	ستون
+Reime	Räume	قافیه‌ها	اتاق‌ها
+Meise	Mäuse	چرخ‌ریسک (پرنده)	موش‌ها
+breite	Bräute	پهن	عروس‌ها
+Scheine	Scheune	اسکناس‌ها	انبار علوفه
+## de | p-b | p and b | p و b | فارسی هم «پ» و «ب» دارد. در آلمانی p با نفس محکم گفته می‌شود (دست را جلوی دهان بگیرید، باد را حس می‌کنید) و b نرم و بی‌نفس. در پایان کلمه یا هجا b هم «پ» خوانده می‌شود (gelb، ab، Urlaub)، پس در نوشتن شکل بلندتر کلمه را به یاد بیاورید: gelbe → gelb.
+Paar	Bar	جفت	بار (کافه)
+packen	backen	بسته‌بندی کردن	پختن (در فر)
+Pass	Bass	گذرنامه	صدای بم؛ ساز باس
+platt	Blatt	پهن و صاف	برگ
+Pier	Bier	اسکله	آبجو
+Oper	Ober	اپرا	گارسون
+Prise	Brise	یک ذره (نمک)	نسیم
+Gepäck	Gebäck	بار سفر	شیرینی (بیسکویت)
+Pein	Bein	عذاب	پا
+Paten	baten	پدرخوانده و مادرخوانده‌ها	خواهش کردند
+## de | t-d | t and d | t و d | t آلمانی با نفس محکم گفته می‌شود و d نرم و بی‌نفس. در پایان کلمه یا هجا d هم «ت» خوانده می‌شود (Hund، Rad، und)؛ Rad و Rat یکسان شنیده می‌شوند. برای نوشتن، جمع را به یاد بیاورید: Hunde → Hund با d.
+Tank	Dank	باک؛ مخزن	تشکر
+tanken	danken	بنزین زدن	تشکر کردن
+Tier	dir	حیوان	به تو
+Tick	dick	عادت عجیب	چاق
+trüben	drüben	کدر کردن	آن طرف
+Ente	Ende	اردک	پایان
+Seite	Seide	صفحه	ابریشم
+Mantel	Mandel	پالتو	بادام
+Leiter	leider	نردبان	متأسفانه
+Liter	Lieder	لیتر	آوازها
+## de | g-k | g and k | g و k | k آلمانی با نفس محکم گفته می‌شود و g نرم و بی‌نفس؛ g در کلمه‌های آلمانی «گ» است، نه «ج»؛ فقط در چند کلمه‌ی قرضی فرق می‌کند (Garage و Ingenieur با «ژ»، Manager با «ج»). در پایان کلمه یا هجا g مثل «ک» خوانده می‌شود (Tag، Weg، Zug) و ‎-ig‎ در پایان مثل ‎-ich‎ است (billig، zwanzig). برای نوشتن شکل جمع را به یاد بیاورید: Tage → Tag با g.
+Garten	Karten	باغ	کارت‌ها
+Gabel	Kabel	چنگال	کابل
+Gasse	Kasse	کوچه	صندوق
+gönnen	können	روا داشتن	توانستن
+Grippe	Krippe	آنفلوانزا	آخور
+gern	Kern	با کمال میل	هسته
+Gunst	Kunst	لطف	هنر
+Greis	Kreis	پیرمرد	دایره
+Gram	Kram	اندوه	خرت‌وپرت
+lagen	Laken	دراز کشیده بودند	ملافه
+
 ## en | th-s | th and s | th و s | برای th نوک زبان را آرام میان دندان‌های بالا و پایین بگذارید و هوا را بی‌صدا بیرون بدهید. در s زبان پشت دندان‌ها می‌ماند و دیده نمی‌شود.
 think	sink	فکر کردن	غرق شدن
 thick	sick	کلفت	بیمار

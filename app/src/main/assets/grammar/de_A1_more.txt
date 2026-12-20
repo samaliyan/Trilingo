@@ -1,0 +1,1388 @@
+# German A1, more lessons (everyday usage points of A1 courses). Format: see Grammar.java. Examples: German | Persian | English
+
+=== de-alphabet-spelling
+level: A1
+cat: other
+title.fa: الفبای آلمانی، هجی کردن و حرف بزرگ
+title.en: The alphabet, spelling and capital letters
+title.de: Das Alphabet, Buchstabieren und Großschreibung
+keys: Alphabet, ABC, alphabet, الفبا, حروف الفبا, اسم حروف, Buchstabe, Buchstaben, buchstabieren, spell, spelling, هجی, هجی کردن, Umlaut, Eszett, scharfes s, Großschreibung, Kleinschreibung, großschreiben, capital letter, capital letters, حرف بزرگ, حرف کوچک, Abkürzung, abbreviation, اختصار, Wie schreibt man das, Wie bitte, اسمم را چطور هجی کنم, حروف آلمانی چطور خوانده می‌شوند, چرا اسم‌ها با حرف بزرگ نوشته می‌شوند, کدام کلمه‌ها با حرف بزرگ
+words: buchstabieren, alphabet, buchstabe, umlaut, eszett, großschreibung
+see: de-gender-articles, de-pronouns-sein-haben, de-numbers
+--- fa
+الفبای آلمانی همان ۲۶ حرف لاتین است، به‌اضافه‌ی Ä، Ö و Ü (حرف‌های «اوملاوت‌دار») و ß. اسم حرف‌ها با انگلیسی فرق دارد؛ موقع هجی کردن، اسم آلمانی حرف‌ها را بگو.
+
+حرف‌هایی که بیشتر اشتباه گفته می‌شوند:
+• E را «اِ» (کشیده) و I را «ای» می‌گویند، نه «ای» و «آی» مثل انگلیسی.
+• J = «یُت»، V = «فاو»، W = «وه»، Z = «تْسِت»، H = «ها»، Y = «اوپسیلون».
+• Ä، Ö و Ü را «آ-اوملاوت»، «اُ-اوملاوت» و «او-اوملاوت» می‌گویند. اسم ß «اِس‌تْسِت» (Eszett) است و مثل «س» خوانده می‌شود.
+
+هجی کردن (buchstabieren) در کلاس، پشت تلفن و در اداره زیاد لازم می‌شود:
+• Wie schreibt man das? (این را چطور می‌نویسند؟) – K-A-R-I-M-I.
+• Können Sie das bitte buchstabieren? (لطفاً هجی می‌کنید؟)
+• حرف تکراری را «zwei L» یا «Doppel-L» می‌گویند: Müller = M, U-Umlaut, Doppel-L, E, R.
+• اگر نفهمیدی: Wie bitte? / Noch einmal, bitte. / Langsam, bitte.
+
+اختصارها را حرف‌به‌حرف می‌خوانند و تکیه روی حرف آخر است: die EU (اِ-او)، der ICE (ای-تسه-اِ)، BMW (به-اِم-وه).
+
+حرف بزرگ (Großschreibung): در آلمانی همه‌ی اسم‌ها (Nomen) با حرف بزرگ شروع می‌شوند، نه فقط اسم آدم‌ها و شهرها: der Tisch، die Pizza، das Wetter، Anna، Berlin. اول جمله و Sie (شمای مؤدبانه) هم بزرگ نوشته می‌شوند. فعل‌ها، صفت‌ها، ضمیرها (ich، du) و حرف‌های تعریف کوچک‌اند. ترفند: اگر بشود der، die یا das جلوی کلمه گذاشت، اسم است و با حرف بزرگ شروع می‌شود.
+
+اشتباه رایج: نوشتن اسم‌ها با حرف کوچک، مثل انگلیسی: ich trinke kaffee. → Ich trinke Kaffee.
+
+اشتباه رایج: بزرگ نوشتن ich وسط جمله، مثل I انگلیسی: Heute komme Ich. → Heute komme ich.
+
+اشتباه رایج: گفتن اسم انگلیسی حرف‌ها. هجی «جِی، اِی، وی، اِی، دی» برای آلمانی‌ها نامفهوم است؛ Javad را این‌طور هجی کن: Jot, A, Vau, A, De.
+
+نکته: اگر صفحه‌کلیدت Ä، Ö، Ü و ß ندارد، به‌جایشان ae، oe، ue و ss بنویس: Mueller، Strasse. پشت تلفن برای روشن شدن یک حرف می‌گویند: M wie Maria (M مثل ماریا).
+--- en
+The German alphabet has the 26 Latin letters plus Ä, Ö and Ü (the umlauts) and ß. The names of the letters differ from English, so use the German names when you spell.
+
+The letters that learners say wrong most often:
+• E is a long "ay" sound (as in "café") and I is "ee", not the English "ee" and "eye".
+• J = "yot", V = "fow", W = "vay", Z = "tset", H = "hah", Y = "ypsilon".
+• Ä, Ö and Ü are called A-Umlaut, O-Umlaut and U-Umlaut. ß is called Eszett ("ess-tset") and sounds like s.
+
+You need to spell (buchstabieren) in class, on the phone and at offices:
+• Wie schreibt man das? (How do you spell that?) – K-A-R-I-M-I.
+• Können Sie das bitte buchstabieren? (Could you spell that, please?)
+• A double letter is "zwei L" or "Doppel-L": Müller = M, U-Umlaut, Doppel-L, E, R.
+• If you didn't understand: Wie bitte? / Noch einmal, bitte. / Langsam, bitte.
+
+Abbreviations are read letter by letter, with the stress on the last letter: die EU, der ICE, BMW (bay-em-VAY).
+
+Capital letters (Großschreibung): in German every noun starts with a capital letter, not only names of people and towns: der Tisch, die Pizza, das Wetter, Anna, Berlin. The first word of a sentence and polite Sie are capitalised too. Verbs, adjectives, pronouns (ich, du) and articles are written in small letters. Trick: if you can put der, die or das in front of a word, it is a noun and gets a capital.
+
+Common mistake: writing nouns in small letters, as in English: ich trinke kaffee. → Ich trinke Kaffee.
+
+Common mistake: a capital ich in the middle of a sentence, like English I: Heute komme Ich. → Heute komme ich.
+
+Common mistake: using the English names of the letters. "Jay, ay, vee, ay, dee" means nothing to a German; spell Javad like this: Jot, A, Vau, A, De.
+
+Note: without Ä, Ö, Ü and ß on your keyboard write ae, oe, ue and ss: Mueller, Strasse. On the phone people make a letter clear with a word: M wie Maria (M as in Maria).
+--- de
+Das deutsche Alphabet hat 26 Buchstaben, dazu Ä, Ö und Ü (die Umlaute) und ß. Die Buchstaben heißen anders als im Englischen.
+
+Diese Buchstaben spricht man oft falsch:
+• E spricht man lang [eː], I wie [iː].
+• J = Jot, V = Vau, W = We, Z = Zett, H = Ha, Y = Ypsilon.
+• Ä, Ö und Ü heißen A-Umlaut, O-Umlaut und U-Umlaut. ß heißt Eszett und klingt wie s.
+
+Buchstabieren braucht man im Kurs, am Telefon und auf dem Amt:
+• Wie schreibt man das? – K-A-R-I-M-I.
+• Können Sie das bitte buchstabieren?
+• Doppelte Buchstaben: „zwei L“ oder „Doppel-L“: Müller = M, U-Umlaut, Doppel-L, E, R.
+• Nicht verstanden? Wie bitte? / Noch einmal, bitte. / Langsam, bitte.
+
+Abkürzungen spricht man Buchstabe für Buchstabe, betont wird der letzte: die EU, der ICE, BMW.
+
+Großschreibung: Alle Nomen schreibt man groß, nicht nur Namen: der Tisch, die Pizza, das Wetter, Anna, Berlin. Auch der Satzanfang und die Höflichkeitsform Sie sind groß. Verben, Adjektive, Pronomen (ich, du) und Artikel schreibt man klein. Tipp: Passt der, die oder das davor, ist das Wort ein Nomen.
+
+Typischer Fehler: Nomen klein wie im Englischen: ich trinke kaffee. → Ich trinke Kaffee.
+
+Typischer Fehler: ich mitten im Satz groß wie das englische I: Heute komme Ich. → Heute komme ich.
+
+Typischer Fehler: englische Buchstabennamen. Javad buchstabiert man so: Jot, A, Vau, A, De.
+
+Hinweis: Ohne Ä, Ö, Ü und ß auf der Tastatur schreibt man ae, oe, ue und ss: Mueller, Strasse. Am Telefon sagt man zur Sicherheit: M wie Maria.
+--- summary.fa
+• الفبا: ۲۶ حرف به‌اضافه‌ی Ä، Ö، Ü و ß. اسم حرف‌ها آلمانی است: J = یُت، V = فاو، W = وه، Z = تْسِت.
+• هجی کردن: Wie schreibt man das? – M, U-Umlaut, Doppel-L, E, R.
+• همه‌ی اسم‌ها با حرف بزرگ شروع می‌شوند: der Tisch، die Pizza. فعل، صفت و ich کوچک‌اند.
+• بدون Ä، Ö، Ü و ß بنویس ae، oe، ue و ss.
+--- summary.en
+• The alphabet: 26 letters plus Ä, Ö, Ü and ß. Use the German letter names: J = Jot, V = Vau, W = We, Z = Zett.
+• Spelling: Wie schreibt man das? – M, U-Umlaut, Doppel-L, E, R.
+• Every noun starts with a capital letter: der Tisch, die Pizza. Verbs, adjectives and ich are small.
+• Without Ä, Ö, Ü and ß write ae, oe, ue and ss.
+--- summary.de
+• Das Alphabet: 26 Buchstaben und Ä, Ö, Ü, ß. Deutsche Namen: J = Jot, V = Vau, W = We, Z = Zett.
+• Buchstabieren: Wie schreibt man das? – M, U-Umlaut, Doppel-L, E, R.
+• Alle Nomen schreibt man groß: der Tisch, die Pizza. Verben, Adjektive und ich schreibt man klein.
+• Ohne Ä, Ö, Ü und ß schreibt man ae, oe, ue und ss.
+--- table
+Buchstabe | Name | ≈ فارسی
+C | ce | تسه
+E | e | اِ (کشیده)
+H | ha | ها
+I | i | ای
+J | jot | یُت
+Q | ku | کو
+V | vau | فاو
+W | we | وه
+Y | ypsilon | اوپسیلون
+Z | zett | تْسِت
+Ä | a-Umlaut | اِ (باز و کشیده)
+Ö | o-Umlaut | «اِ» با لب‌های گرد
+Ü | u-Umlaut | «ای» با لب‌های گرد
+ß | eszett | اِس‌تْسِت (صدای س)
+--- table
+Wort | groß oder klein? | Beispiel
+Nomen | groß | der *Tisch*, die *Pizza*, das *Wetter*
+Namen | groß | *Anna*, *Berlin*, *Deutschland*
+Satzanfang | groß | *Heute* ist Montag.
+Sie (höflich) | groß | Kommen *Sie* mit?
+Verb | klein | *heißen*, *wohnen*
+Adjektiv | klein | *groß*, *neu*
+Pronomen, Artikel | klein | *ich*, *du*, *der*, *ein*
+--- examples
+Wie *schreibt* man das? | این را چطور می‌نویسند؟ | How do you spell that?
+Können Sie das bitte *buchstabieren*? | می‌شود لطفاً آن را هجی کنید؟ | Could you spell that, please?
+Ich heiße Sara, *S-A-R-A*. | اسمم سارا است: S-A-R-A. | My name is Sara, S-A-R-A.
+Wie bitte? *Noch einmal*, bitte. | ببخشید، چی؟ یک بار دیگر، لطفاً. | Pardon? Once more, please.
+Ich trinke gern *Kaffee* mit *Milch*. | قهوه با شیر دوست دارم. | I like coffee with milk.
+Das *Wetter* ist heute schön. | هوا امروز خوب است. | The weather is nice today.
+Kommen *Sie* aus dem Iran? | شما اهل ایران هستید؟ | Are you from Iran?
+Heute *komme* ich nicht. | امروز نمی‌آیم. | I'm not coming today.
+Der *ICE* fährt nach Berlin. | قطار سریع‌السیر ICE به برلین می‌رود. | The ICE goes to Berlin.
+Mein Name ist Müller, mit *Doppel-L*. | فامیلی‌ام مولر است، با دو تا L. | My name is Müller, with a double L.
+
+=== de-frequency
+level: A1
+cat: adverbs
+title.fa: چند وقت یک بار؟ nie، manchmal، oft، immer
+title.en: How often? nie, manchmal, oft, immer
+title.de: Wie oft? nie, manchmal, oft, immer
+keys: Häufigkeit, Häufigkeitsadverbien, frequency, frequency adverbs, how often, wie oft, چند وقت یک بار, هر چند وقت, همیشه, معمولاً, اغلب, زیاد, گاهی, گاهی وقت‌ها, به‌ندرت, هیچ‌وقت, هرگز, always, usually, often, sometimes, rarely, seldom, never, jeden Tag, هر روز, pro Woche, هفته‌ای یک بار, once a week, twice a week, einmal, zweimal, oft کجای جمله می‌آید, جای manchmal در جمله, هیچ‌وقت به آلمانی
+words: nie, selten, manchmal, oft, meistens, immer, einmal, zweimal, dreimal, wie oft
+see: de-word-order-v2, de-negation, de-gern-moegen, de-times-of-day
+--- fa
+با این قیدها می‌گوییم کاری را چند وقت یک بار انجام می‌دهیم، از همیشه تا هیچ‌وقت:
+• immer = همیشه (۱۰۰٪)
+• meistens = بیشتر وقت‌ها، معمولاً
+• oft = اغلب، زیاد
+• manchmal = گاهی
+• selten = به‌ندرت، کم
+• nie = هیچ‌وقت، هرگز (۰٪)
+
+جای این قیدها: بعد از فعل صرف‌شده؛ ولی اگر بعد از فعل، فاعل یا یک ضمیر مفعولی (dich، ihn، es …) بیاید، بعد از آن:
+• Ich trinke oft Tee.
+• Am Wochenende schlafe ich immer lange.
+• Ich rufe dich oft an.
+• با فعل جداشدنی یا فعل مُدال، قسمت دوم فعل باز هم آخر جمله می‌رود: Ich stehe immer früh auf. Ich muss oft arbeiten.
+
+manchmal، oft و meistens می‌توانند اول جمله هم بیایند. آن‌وقت فعل دوم است و فاعل بعد از فعل: Manchmal koche ich für meine Freunde.
+
+nie خودش منفی است؛ nicht یا kein لازم ندارد: Ich esse nie Fleisch. برای «نه خیلی زیاد» بگو nicht oft: Ich koche nicht oft.
+
+سؤال: Wie oft …? (چند وقت یک بار؟). جواب‌های رایج:
+• jeden Tag (هر روز)، jede Woche (هر هفته)، jedes Jahr (هر سال)
+• einmal / zweimal / dreimal pro Woche (هفته‌ای یک / دو / سه بار)؛ به‌جای pro می‌شود گفت: zweimal am Tag، einmal im Monat، dreimal in der Woche.
+
+اشتباه رایج: در فارسی «هیچ‌وقت» با فعل منفی می‌آید («هیچ‌وقت گوشت نمی‌خورم»)، برای همین دو کلمه‌ی منفی کنار هم می‌گذارند: Ich esse nie kein Fleisch. → Ich esse nie Fleisch.
+
+اشتباه رایج: گذاشتن قید قبل از فعل، مثل انگلیسی (I often drink) و فارسی: Ich oft trinke Kaffee. → Ich trinke oft Kaffee.
+
+اشتباه رایج: بعد از قید اول جمله، فاعل را جلوی فعل نگه داشتن: Manchmal ich koche. → Manchmal koche ich.
+
+نکته: einmal یعنی «یک بار» و با eins (شمردن) فرق دارد. Noch einmal, bitte! یعنی «یک بار دیگر، لطفاً!».
+--- en
+These adverbs say how often you do something, from always to never:
+• immer = always (100 %)
+• meistens = usually, most of the time
+• oft = often
+• manchmal = sometimes
+• selten = rarely, seldom
+• nie = never (0 %)
+
+Their place: after the conjugated verb; but if the subject or an object pronoun (dich, ihn, es …) comes after the verb, after that:
+• Ich trinke oft Tee.
+• Am Wochenende schlafe ich immer lange.
+• Ich rufe dich oft an.
+• With a separable or modal verb the second part still goes to the end: Ich stehe immer früh auf. Ich muss oft arbeiten.
+
+manchmal, oft and meistens can also start the sentence. Then the verb comes second and the subject after it: Manchmal koche ich für meine Freunde.
+
+nie is already negative; it needs no nicht or kein: Ich esse nie Fleisch. For "not very often" say nicht oft: Ich koche nicht oft.
+
+The question is Wie oft …? (How often …?). Common answers:
+• jeden Tag (every day), jede Woche (every week), jedes Jahr (every year)
+• einmal / zweimal / dreimal pro Woche (once / twice / three times a week); instead of pro you can say: zweimal am Tag, einmal im Monat, dreimal in der Woche.
+
+Common mistake: in Persian "never" goes with a negative verb, so learners put two negatives together: Ich esse nie kein Fleisch. → Ich esse nie Fleisch.
+
+Common mistake: putting the adverb before the verb, as in English (I often drink): Ich oft trinke Kaffee. → Ich trinke oft Kaffee.
+
+Common mistake: keeping the subject before the verb after an adverb in first place: Manchmal ich koche. → Manchmal koche ich.
+
+Note: einmal means "once" and is not eins (counting). Noch einmal, bitte! means "Once more, please!".
+--- de
+Häufigkeitsadverbien sagen, wie oft man etwas macht, von immer bis nie:
+• immer (100 %), meistens, oft, manchmal, selten, nie (0 %).
+
+Sie stehen nach dem konjugierten Verb; stehen danach das Subjekt oder ein Objektpronomen (dich, ihn, es …), dann nach diesen:
+• Ich trinke oft Tee.
+• Am Wochenende schlafe ich immer lange.
+• Ich rufe dich oft an.
+• Bei trennbaren Verben und Modalverben bleibt der zweite Teil am Ende: Ich stehe immer früh auf. Ich muss oft arbeiten.
+
+manchmal, oft und meistens können auch auf Position 1 stehen. Dann folgt das Verb und danach das Subjekt: Manchmal koche ich für meine Freunde.
+
+nie ist schon negativ und braucht kein nicht und kein kein: Ich esse nie Fleisch. „Nicht sehr oft“ heißt nicht oft: Ich koche nicht oft.
+
+Die Frage heißt Wie oft …? Antworten:
+• jeden Tag, jede Woche, jedes Jahr
+• einmal / zweimal / dreimal pro Woche; auch: zweimal am Tag, einmal im Monat, dreimal in der Woche.
+
+Typischer Fehler: doppelte Verneinung wie im Persischen: Ich esse nie kein Fleisch. → Ich esse nie Fleisch.
+
+Typischer Fehler: das Adverb vor dem Verb wie im Englischen: Ich oft trinke Kaffee. → Ich trinke oft Kaffee.
+
+Typischer Fehler: nach dem Adverb auf Position 1 das Subjekt vor dem Verb: Manchmal ich koche. → Manchmal koche ich.
+
+Hinweis: einmal heißt „ein Mal“, nicht eins. Noch einmal, bitte!
+--- summary.fa
+• immer، meistens، oft، manchmal، selten، nie: از همیشه تا هیچ‌وقت.
+• جایشان بعد از فعل صرف‌شده است (و بعد از ضمیر): Ich trinke oft Tee. Ich rufe dich oft an.
+• nie خودش منفی است: Ich esse nie Fleisch (بدون nicht یا kein).
+• Wie oft? – jeden Tag / zweimal pro Woche.
+--- summary.en
+• immer, meistens, oft, manchmal, selten, nie: from always to never.
+• They come after the conjugated verb (and after a pronoun): Ich trinke oft Tee. Ich rufe dich oft an.
+• nie is already negative: Ich esse nie Fleisch (no nicht or kein).
+• Wie oft? – jeden Tag / zweimal pro Woche.
+--- summary.de
+• immer, meistens, oft, manchmal, selten, nie: von 100 % bis 0 %.
+• Sie stehen nach dem konjugierten Verb (und nach einem Pronomen): Ich trinke oft Tee. Ich rufe dich oft an.
+• nie ist schon negativ: Ich esse nie Fleisch.
+• Wie oft? – jeden Tag / zweimal pro Woche.
+--- table
+Adverb | wie oft? | Beispiel
+immer | 100 % · همیشه | Ich frühstücke *immer*.
+meistens | ≈ 80 % · معمولاً | Ich fahre *meistens* mit dem Bus.
+oft | ≈ 60 % · اغلب | Wir kochen *oft* zusammen.
+manchmal | ≈ 30 % · گاهی | *Manchmal* trinke ich Tee.
+selten | ≈ 10 % · به‌ندرت | Er ruft *selten* an.
+nie | 0 % · هیچ‌وقت | Ich esse *nie* Fleisch.
+--- table
+Wie oft? | فارسی
+jeden Tag | هر روز
+jede Woche | هر هفته
+einmal pro Woche | هفته‌ای یک بار
+zweimal im Monat | ماهی دو بار
+dreimal am Tag | روزی سه بار
+--- examples
+Ich trinke *oft* Tee. | من اغلب چای می‌نوشم. | I often drink tea.
+Wir gehen *manchmal* ins Kino. | ما گاهی به سینما می‌رویم. | We sometimes go to the cinema.
+*Manchmal* koche ich für meine Freunde. | گاهی برای دوستانم آشپزی می‌کنم. | Sometimes I cook for my friends.
+Mein Bruder isst *nie* Fisch. | برادرم هیچ‌وقت ماهی نمی‌خورد. | My brother never eats fish.
+Ich stehe *immer* um sechs Uhr auf. | همیشه ساعت شش بیدار می‌شوم. | I always get up at six o'clock.
+Sie fährt *meistens* mit dem Fahrrad. | او معمولاً با دوچرخه می‌رود. | She usually goes by bike.
+Wir essen *selten* im Restaurant. | ما به‌ندرت بیرون غذا می‌خوریم. | We rarely eat in a restaurant.
+Wie oft machst du Sport? – *Zweimal pro Woche*. | چند وقت یک بار ورزش می‌کنی؟ – هفته‌ای دو بار. | How often do you do sport? – Twice a week.
+Ich lerne *jeden Tag* Deutsch. | هر روز آلمانی می‌خوانم. | I study German every day.
+Am Wochenende schlafe ich *immer* lange. | آخر هفته همیشه تا دیر وقت می‌خوابم. | At the weekend I always sleep late.
+
+=== de-times-of-day
+level: A1
+cat: adverbs
+title.fa: morgens یا am Morgen؟ بخش‌های روز، wie lange و seit wann
+title.en: morgens or am Morgen? Times of day, wie lange and seit wann
+title.de: morgens oder am Morgen? Tageszeiten, wie lange, seit wann
+keys: Tageszeit, Tageszeiten, times of day, part of the day, بخش‌های روز, صبح, ظهر, بعدازظهر, عصر, شب, صبح‌ها, شب‌ها, morning, afternoon, evening, night, in the morning, every morning, Morgen, Vormittag, Nachmittag, Abend, Nacht, heute Abend, morgen früh, امشب, فردا صبح, montags, دوشنبه‌ها, wie lange, how long, چه مدت, چقدر طول می‌کشد, seit wann, since when, از کی, Dauer, duration, فرق morgens و am Morgen, فرق morgen و Morgen
+words: morgens, vormittags, mittags, nachmittags, abends, nachts, montags, wie lange, seit wann
+see: de-time-prepositions, de-time-date, de-frequency, de-word-order-v2
+--- fa
+بخش‌های روز اسم‌اند و (به‌جز die Nacht) همه مذکرند: der Morgen (صبح)، der Vormittag (پیش از ظهر)، der Mittag (ظهر)، der Nachmittag (بعدازظهر)، der Abend (عصر و سرِ شب)، die Nacht (شب، وقت خواب). برای «کی؟» دو راه داریم:
+
+• am + بخش روز: am Morgen، am Nachmittag، am Abend. استثنا: in der Nacht (یک عبارت ثابت).
+• شکل قیدی با s و حرف کوچک: morgens، vormittags، mittags، nachmittags، abends، nachts. این شکل یعنی «معمولاً، هر روز در این وقت» و برای عادت‌ها به کار می‌رود: Morgens trinke ich Kaffee. (صبح‌ها قهوه می‌نوشم.)
+• روزهای هفته هم همین‌طورند: am Montag (این دوشنبه) و montags (دوشنبه‌ها، هر دوشنبه).
+
+دقت کن: morgen (با حرف کوچک) یعنی «فردا». der Morgen یعنی «صبح». پس «فردا صبح» می‌شود morgen früh، نه morgen Morgen. با heute، gestern و morgen بخش روز با حرف بزرگ و بدون am می‌آید: heute Abend (امشب)، gestern Abend، morgen Nachmittag.
+
+نکته برای فارسی‌زبان‌ها: «شب» فارسی هم Abend است و هم Nacht. Abend وقتی است که بیداریم (شام، تلویزیون، مهمانی)؛ Nacht وقت خواب است. برای همین Guten Abend! سلام است و Gute Nacht! یعنی «شب بخیر» قبل از خواب.
+
+سؤال درباره‌ی زمان:
+• Wann? (کی؟) – am Abend، um acht Uhr، morgen
+• Wie lange? (چه مدت؟) – zwei Stunden، drei Wochen، ein Jahr (بدون حرف اضافه)
+• Seit wann? (از کی؟) – seit Montag، seit zwei Jahren، seit 2023. با seit فعل در زمان حال می‌آید، چون کار هنوز ادامه دارد. قاعده‌ی seit در درس «حرف اضافه‌های زمان» آمده است.
+
+اشتباه رایج: قاطی کردن دو شکل: am morgens → morgens یا am Morgen.
+
+اشتباه رایج: am Nacht → in der Nacht (یا nachts).
+
+اشتباه رایج: ترجمه‌ی «شش ماه است که آلمانی می‌خوانم» کلمه‌به‌کلمه: Es ist sechs Monate, dass ich Deutsch lerne. → Ich lerne seit sechs Monaten Deutsch.
+
+نکته: بعد از seit اسم در Dativ می‌آید و اسم جمع در Dativ یک ‎-n‎ می‌گیرد: seit zwei Jahren، seit drei Monaten، seit zwei Tagen. اگر جمع خودش با n تمام شود، تغییری نمی‌کند: seit zwei Wochen. بعد از Wie lange? این n نمی‌آید: zwei Jahre، drei Monate.
+--- en
+The parts of the day are nouns, and all of them except die Nacht are masculine: der Morgen (morning), der Vormittag (late morning), der Mittag (midday), der Nachmittag (afternoon), der Abend (evening), die Nacht (night, when you sleep). There are two ways to say "when":
+
+• am + part of the day: am Morgen, am Nachmittag, am Abend. Exception: in der Nacht (a fixed phrase).
+• the adverb with -s, written in small letters: morgens, vormittags, mittags, nachmittags, abends, nachts. It means "usually, every day at this time" and is used for habits: Morgens trinke ich Kaffee. (In the mornings I drink coffee.)
+• Days of the week work the same way: am Montag (this Monday) and montags (on Mondays, every Monday).
+
+Careful: morgen (small m) means "tomorrow"; der Morgen means "the morning". So "tomorrow morning" is morgen früh, not morgen Morgen. After heute, gestern and morgen the part of the day comes without am and with a capital letter: heute Abend (tonight), gestern Abend, morgen Nachmittag.
+
+A tip for Persian speakers: «شب» means both Abend and Nacht. Abend is when you are awake (dinner, TV, a party); Nacht is when you sleep. That is why Guten Abend! is a greeting and Gute Nacht! is said before going to bed.
+
+Questions about time:
+• Wann? (when?) – am Abend, um acht Uhr, morgen
+• Wie lange? (how long?) – zwei Stunden, drei Wochen, ein Jahr (no preposition)
+• Seit wann? (since when?) – seit Montag, seit zwei Jahren, seit 2023. With seit the verb is in the present tense, because the action is still going on. The rule for seit is in the lesson on time prepositions.
+
+Common mistake: mixing the two forms: am morgens → morgens or am Morgen.
+
+Common mistake: am Nacht → in der Nacht (or nachts).
+
+Common mistake: translating the Persian «شش ماه است که …» word by word: Es ist sechs Monate, dass ich Deutsch lerne. → Ich lerne seit sechs Monaten Deutsch.
+
+Note: after seit the noun is in the dative, and a plural noun in the dative adds -n: seit zwei Jahren, seit drei Monaten, seit zwei Tagen. A plural that already ends in -n stays the same: seit zwei Wochen. After Wie lange? there is no -n: zwei Jahre, drei Monate.
+--- de
+Die Tageszeiten sind Nomen, alle außer die Nacht sind maskulin: der Morgen, der Vormittag, der Mittag, der Nachmittag, der Abend, die Nacht. Für „Wann?“ gibt es zwei Formen:
+
+• am + Tageszeit: am Morgen, am Nachmittag, am Abend. Ausnahme: in der Nacht.
+• das Adverb mit -s, kleingeschrieben: morgens, vormittags, mittags, nachmittags, abends, nachts. Es bedeutet „normalerweise, jeden Tag zu dieser Zeit“: Morgens trinke ich Kaffee.
+• Bei Wochentagen genauso: am Montag (an einem Montag) und montags (jeden Montag).
+
+Achtung: morgen (klein) heißt „am nächsten Tag“, der Morgen ist die Tageszeit. Also: morgen früh, nicht morgen Morgen. Nach heute, gestern und morgen steht die Tageszeit ohne am und großgeschrieben: heute Abend, gestern Abend, morgen Nachmittag.
+
+Abend und Nacht: Am Abend ist man wach (Abendessen, Fernsehen, Party), in der Nacht schläft man. Darum: Guten Abend! zur Begrüßung, Gute Nacht! vor dem Schlafen.
+
+Fragen zur Zeit:
+• Wann? – am Abend, um acht Uhr, morgen
+• Wie lange? – zwei Stunden, drei Wochen, ein Jahr (ohne Präposition)
+• Seit wann? – seit Montag, seit zwei Jahren, seit 2023. Mit seit steht das Verb im Präsens, weil die Handlung noch andauert.
+
+Typischer Fehler: beide Formen gemischt: am morgens → morgens oder am Morgen.
+
+Typischer Fehler: am Nacht → in der Nacht (oder nachts).
+
+Typischer Fehler: wörtlich aus dem Persischen: Es ist sechs Monate, dass ich Deutsch lerne. → Ich lerne seit sechs Monaten Deutsch.
+
+Hinweis: Nach seit steht der Dativ, ein Nomen im Plural bekommt dann -n: seit zwei Jahren, seit drei Monaten. Endet der Plural schon auf -n, bleibt er gleich: seit zwei Wochen. Nach Wie lange? kein -n: zwei Jahre, drei Monate.
+--- summary.fa
+• am Morgen، am Abend ولی in der Nacht.
+• morgens، abends، nachts (با حرف کوچک) = معمولاً در آن وقت: Morgens trinke ich Kaffee.
+• morgen = فردا؛ «فردا صبح» = morgen früh؛ «امشب» = heute Abend.
+• Wie lange? – zwei Wochen. Seit wann? – seit zwei Jahren (فعل در زمان حال).
+--- summary.en
+• am Morgen, am Abend, but in der Nacht.
+• morgens, abends, nachts (small letter) = usually at that time: Morgens trinke ich Kaffee.
+• morgen = tomorrow; tomorrow morning = morgen früh; tonight = heute Abend.
+• Wie lange? – zwei Wochen. Seit wann? – seit zwei Jahren (verb in the present).
+--- summary.de
+• am Morgen, am Abend, aber in der Nacht.
+• morgens, abends, nachts (klein) = regelmäßig zu dieser Zeit: Morgens trinke ich Kaffee.
+• morgen = am nächsten Tag; morgen früh, heute Abend.
+• Wie lange? – zwei Wochen. Seit wann? – seit zwei Jahren (Präsens).
+--- table
+Nomen | Wann? | regelmäßig
+der Morgen | *am* Morgen | *morgens*
+der Vormittag | *am* Vormittag | *vormittags*
+der Mittag | *am* Mittag | *mittags*
+der Nachmittag | *am* Nachmittag | *nachmittags*
+der Abend | *am* Abend | *abends*
+die Nacht | *in der* Nacht | *nachts*
+der Montag | *am* Montag | *montags*
+--- table
+Frage | fragt nach | Antwort
+Wann? | Zeitpunkt · زمان | am Abend, um acht, morgen
+Wie lange? | Dauer · مدت | zwei Stunden, drei Wochen
+Seit wann? | Beginn, dauert noch · از کی | seit Montag, seit zwei Jahren
+Wie oft? | Häufigkeit · چند بار | jeden Tag, zweimal pro Woche
+--- examples
+*Morgens* trinke ich Kaffee. | صبح‌ها قهوه می‌نوشم. | In the mornings I drink coffee.
+Ich arbeite *nachmittags* im Büro. | بعدازظهرها در دفتر کار می‌کنم. | I work in the office in the afternoons.
+*Nachts* ist es hier sehr ruhig. | شب‌ها دیروقت اینجا خیلی ساکت است. | At night it is very quiet here.
+Am *Abend* sehen wir zusammen fern. | سرِ شب با هم تلویزیون نگاه می‌کنیم. | In the evening we watch TV together.
+Wir treffen uns *heute Abend*. | امشب همدیگر را می‌بینیم. | We're meeting tonight.
+Ich rufe dich *morgen früh* an. | فردا صبح به تو زنگ می‌زنم. | I'll call you tomorrow morning.
+*Montags* habe ich Deutschkurs. | دوشنبه‌ها کلاس آلمانی دارم. | On Mondays I have my German course.
+Wie lange bleibst du in Berlin? – *Drei Tage*. | چند وقت در برلین می‌مانی؟ – سه روز. | How long are you staying in Berlin? – Three days.
+Seit wann wohnst du hier? – *Seit zwei Jahren*. | از کی اینجا زندگی می‌کنی؟ – دو سال است. | How long have you lived here? – For two years.
+Ich lerne *seit sechs Monaten* Deutsch. | شش ماه است که آلمانی می‌خوانم. | I've been learning German for six months.
+Der Kurs dauert *zwei Stunden*. | کلاس دو ساعت طول می‌کشد. | The course lasts two hours.
+
+=== de-quantities
+level: A1
+cat: articles
+title.fa: مقدار: Brot، ein Kilo Tomaten، eine Flasche Wasser
+title.en: Amounts: Brot, ein Kilo Tomaten, eine Flasche Wasser
+title.de: Mengen: Brot, ein Kilo Tomaten, eine Flasche Wasser
+keys: Menge, Mengen, Mengenangabe, amount, amounts, quantity, مقدار, اندازه, بدون حرف تعریف, no article, Nullartikel, Kilo, Gramm, Liter, Flasche, Packung, Dose, Tasse, Stück, کیلو, گرم, لیتر, بطری, بسته, قوطی, فنجان, تکه, a kilo of, a bottle of, wie viel, wie viele, how much, how many, چقدر, چند تا, خرید, einkaufen, shopping, فرق wie viel و wie viele, یک کیلو گوجه به آلمانی
+words: kilo, gramm, liter, flasche, packung, dose, tasse, stück, wie viel, wie viele
+see: de-gender-articles, de-plural, de-numbers, de-negation
+--- fa
+برای مقدار نامعلوم از خوراکی‌ها و مواد (نان، شیر، برنج، پنیر …) حرف تعریف نمی‌آید؛ مثل فارسی:
+• Ich kaufe Brot. (نان می‌خرم.) Ich trinke Wasser. Ich esse gern Käse.
+• جمع هم بدون حرف تعریف می‌آید وقتی چیز معینی منظور نیست: Wir brauchen Eier. (تخم‌مرغ لازم داریم.)
+• اما وقتی یک دانه‌ی کامل یا چیز معینی منظور است، حرف تعریف می‌آید: Ich kaufe ein Brot. (یک قرص نان) / Das Brot ist frisch. (این نان تازه است.)
+
+مقدار + اسم: بین آن‌ها von نمی‌آید و اسم هم حرف تعریف ندارد:
+• ein Kilo Tomaten، 200 Gramm Käse، ein Liter Milch، eine Flasche Wasser، eine Tasse Tee، ein Stück Kuchen، eine Packung Reis.
+• بعد از مقدار، اسمِ شمردنی جمع است (ein Kilo Tomaten، eine Packung Eier) و اسمِ نشمردنی مفرد (ein Liter Milch).
+
+Kilo، Gramm، Liter و Stück بعد از عدد جمع بسته نمی‌شوند: zwei Kilo، 500 Gramm، drei Liter، zwei Stück Kuchen (مثل drei Euro). ولی Flasche، Tasse، Dose و Packung جمع می‌شوند: zwei Flaschen Wasser، drei Tassen Kaffee.
+
+wie viel یا wie viele؟
+• Wie viel + نشمردنی: Wie viel Milch? Wie viel Zeit? و برای قیمت: Wie viel kostet das?
+• Wie viele + جمع شمردنی: Wie viele Eier? Wie viele Kinder?
+• فعل با اسم جور می‌شود: Was kostet der Käse? ولی Was kosten die Tomaten?
+
+اشتباه رایج: آوردن von مثل of انگلیسی (a kilo of): ein Kilo von Tomaten → ein Kilo Tomaten.
+
+اشتباه رایج: جمع بستن واحد بعد از عدد: zwei Kilos Äpfel → zwei Kilo Äpfel.
+
+اشتباه رایج: Wie viele Milch? → Wie viel Milch? (شیر را نمی‌شمارند.)
+
+نکته: در کافه و رستوران معمولاً می‌گویند Ein Wasser, bitte! یا Zwei Kaffee, bitte! یعنی یک لیوان یا یک فنجان.
+--- en
+An unspecified amount of food or material (bread, milk, rice, cheese …) has no article, just as in Persian:
+• Ich kaufe Brot. (I'm buying bread.) Ich trinke Wasser. Ich esse gern Käse.
+• Plurals also have no article when you don't mean particular things: Wir brauchen Eier. (We need eggs.)
+• But a whole item or a particular thing takes an article: Ich kaufe ein Brot. (a loaf) / Das Brot ist frisch. (This bread is fresh.)
+
+Amount + noun: there is no von between them and no article before the noun:
+• ein Kilo Tomaten, 200 Gramm Käse, ein Liter Milch, eine Flasche Wasser, eine Tasse Tee, ein Stück Kuchen, eine Packung Reis.
+• After the amount a countable noun is plural (ein Kilo Tomaten, eine Packung Eier), an uncountable noun singular (ein Liter Milch).
+
+Kilo, Gramm, Liter and Stück stay singular after a number: zwei Kilo, 500 Gramm, drei Liter, zwei Stück Kuchen (like drei Euro). But Flasche, Tasse, Dose and Packung take the plural: zwei Flaschen Wasser, drei Tassen Kaffee.
+
+wie viel or wie viele?
+• Wie viel + uncountable: Wie viel Milch? Wie viel Zeit? and for prices: Wie viel kostet das?
+• Wie viele + countable plural: Wie viele Eier? Wie viele Kinder?
+• The verb agrees with the noun: Was kostet der Käse? but Was kosten die Tomaten?
+
+Common mistake: adding von, like English "of": ein Kilo von Tomaten → ein Kilo Tomaten.
+
+Common mistake: a plural unit after a number: zwei Kilos Äpfel → zwei Kilo Äpfel.
+
+Common mistake: Wie viele Milch? → Wie viel Milch? (You can't count milk.)
+
+Note: in a café or restaurant people say Ein Wasser, bitte! or Zwei Kaffee, bitte!, meaning a glass or a cup.
+--- de
+Bei unbestimmten Mengen von Lebensmitteln und Stoffen steht kein Artikel (Nullartikel):
+• Ich kaufe Brot. Ich trinke Wasser. Ich esse gern Käse.
+• Auch im Plural, wenn keine bestimmten Dinge gemeint sind: Wir brauchen Eier.
+• Ein ganzes Stück oder etwas Bestimmtes hat einen Artikel: Ich kaufe ein Brot. Das Brot ist frisch.
+
+Mengenangabe + Nomen: ohne von und ohne Artikel:
+• ein Kilo Tomaten, 200 Gramm Käse, ein Liter Milch, eine Flasche Wasser, eine Tasse Tee, ein Stück Kuchen, eine Packung Reis.
+• Zählbare Nomen stehen danach im Plural (ein Kilo Tomaten), nicht zählbare im Singular (ein Liter Milch).
+
+Kilo, Gramm, Liter und Stück bleiben nach Zahlen im Singular: zwei Kilo, 500 Gramm, drei Liter, zwei Stück Kuchen. Flasche, Tasse, Dose und Packung haben einen Plural: zwei Flaschen Wasser, drei Tassen Kaffee.
+
+wie viel oder wie viele?
+• Wie viel + nicht zählbar: Wie viel Milch? Wie viel kostet das?
+• Wie viele + Plural: Wie viele Eier?
+• Das Verb passt zum Nomen: Was kostet der Käse? Was kosten die Tomaten?
+
+Typischer Fehler: von wie das englische „of“: ein Kilo von Tomaten → ein Kilo Tomaten.
+
+Typischer Fehler: Plural bei Maßeinheiten: zwei Kilos Äpfel → zwei Kilo Äpfel.
+
+Typischer Fehler: Wie viele Milch? → Wie viel Milch?
+
+Hinweis: Im Café sagt man auch: Ein Wasser, bitte! Zwei Kaffee, bitte!
+--- summary.fa
+• مقدار نامعلوم بدون حرف تعریف: Ich kaufe Brot. Wir brauchen Eier.
+• مقدار + اسم، بدون von: ein Kilo Tomaten، eine Flasche Wasser.
+• zwei Kilo، 500 Gramm (بدون جمع) ولی zwei Flaschen، drei Tassen.
+• Wie viel Milch? / Wie viele Eier?
+--- summary.en
+• An unspecified amount has no article: Ich kaufe Brot. Wir brauchen Eier.
+• Amount + noun without von: ein Kilo Tomaten, eine Flasche Wasser.
+• zwei Kilo, 500 Gramm (no plural) but zwei Flaschen, drei Tassen.
+• Wie viel Milch? / Wie viele Eier?
+--- summary.de
+• Unbestimmte Menge ohne Artikel: Ich kaufe Brot. Wir brauchen Eier.
+• Mengenangabe + Nomen ohne von: ein Kilo Tomaten, eine Flasche Wasser.
+• zwei Kilo, 500 Gramm, aber zwei Flaschen, drei Tassen.
+• Wie viel Milch? / Wie viele Eier?
+--- table
+Menge | Beispiel | فارسی
+das Kilo (kg) | zwei *Kilo* Äpfel | دو کیلو سیب
+das Gramm (g) | 200 *Gramm* Käse | دویست گرم پنیر
+der Liter (l) | ein *Liter* Milch | یک لیتر شیر
+das Stück | zwei *Stück* Kuchen | دو تکه کیک
+die Flasche | zwei *Flaschen* Wasser | دو بطری آب
+die Tasse | drei *Tassen* Tee | سه فنجان چای
+die Dose | zwei *Dosen* Cola | دو قوطی نوشابه
+die Packung | eine *Packung* Reis | یک بسته برنج
+--- examples
+Ich kaufe *Brot* und *Milch*. | نان و شیر می‌خرم. | I'm buying bread and milk.
+Wir brauchen noch *Eier*. | هنوز تخم‌مرغ لازم داریم. | We still need eggs.
+Ich möchte *ein Kilo* Tomaten, bitte. | یک کیلو گوجه‌فرنگی می‌خواهم، لطفاً. | I'd like a kilo of tomatoes, please.
+Wir brauchen *zwei Flaschen* Wasser. | دو بطری آب لازم داریم. | We need two bottles of water.
+Ich nehme *250 Gramm* Käse. | دویست و پنجاه گرم پنیر برمی‌دارم. | I'll take 250 grams of cheese.
+Wie viel kostet *ein Liter* Milch? | یک لیتر شیر چند است؟ | How much is a litre of milk?
+Wie *viele* Eier brauchst du? | چند تا تخم‌مرغ لازم داری؟ | How many eggs do you need?
+Wie *viel* Zucker nimmst du? | چقدر شکر می‌ریزی؟ | How much sugar do you take?
+Ein *Stück* Kuchen und eine *Tasse* Kaffee, bitte. | یک تکه کیک و یک فنجان قهوه، لطفاً. | A piece of cake and a cup of coffee, please.
+Was *kosten* die Äpfel? | سیب‌ها چند است؟ | How much are the apples?
+
+=== de-jobs
+level: A1
+cat: nouns
+title.fa: شغل‌ها: Ich bin Lehrerin، arbeiten als و شکل مؤنث
+title.en: Jobs: Ich bin Lehrerin, arbeiten als, female forms
+title.de: Berufe: Ich bin Lehrerin, arbeiten als, weibliche Formen
+keys: Beruf, Berufe, job, jobs, profession, شغل, شغل‌ها, کار, von Beruf, Was sind Sie von Beruf, What do you do, arbeiten als, work as, به‌عنوان, bei, Firma, company, شرکت, Lehrerin, Ärztin, Köchin, Kollegin, Hausfrau, Hausmann, weibliche Form, female form, شکل مؤنث شغل, شغل زن, Ich bin ein Lehrer, بدون حرف تعریف, شغلم را چطور بگویم, شغل خانم‌ها به آلمانی
+words: beruf, von beruf, arbeiten als, lehrerin, ärztin, köchin, kollegin, hausfrau, hausmann, verkäuferin
+see: de-gender-endings, de-pronouns-sein-haben, de-plural, de-negation, de-place-prepositions
+--- fa
+درباره‌ی شغل این‌طور می‌پرسیم: Was sind Sie von Beruf? / Was bist du von Beruf? (شغلتان / شغلت چیست؟) و این‌طور جواب می‌دهیم:
+• Ich bin Lehrer. (من معلم هستم.) بعد از sein، شغل بدون حرف تعریف می‌آید.
+• Ich arbeite als Taxifahrer. (به‌عنوان راننده‌ی تاکسی کار می‌کنم.) بعد از als هم حرف تعریف نمی‌آید.
+• Ich bin Student / Studentin. Ich studiere Medizin.
+
+کجا؟
+• bei + اسم شرکت یا اداره: Ich arbeite bei Siemens. Sie arbeitet bei der Post.
+• im / in der + محل: im Krankenhaus، im Büro، im Supermarkt، in der Schule، in der Bank.
+• zu Hause: Ich arbeite zu Hause.
+
+اگر صفت قبل از شغل بیاید، حرف تعریف لازم است: Sie ist eine gute Ärztin. وقتی کسی را نشان می‌دهی هم حرف تعریف می‌آید: Das ist ein Koch. ولی: Er ist Koch.
+
+منفی: معمولاً با kein: Ich bin kein Arzt. با als از nicht استفاده می‌شود: Ich arbeite nicht als Lehrer.
+
+شکل مؤنث: برای زن‌ها به آخر شغل in اضافه می‌شود و جمعش innen است: der Lehrer → die Lehrerin → die Lehrerinnen. چند نکته:
+• گاهی یک اوملاوت هم می‌آید: Arzt → Ärztin، Koch → Köchin.
+• e آخر می‌افتد: Kollege → Kollegin، Psychologe → Psychologin.
+• چند شغل کلمه‌ی دیگری دارند: Hausmann → Hausfrau، Kaufmann → Kauffrau.
+
+اشتباه رایج: آوردن حرف تعریف مثل انگلیسی (I am a teacher): Ich bin ein Lehrer. → Ich bin Lehrer. همین‌طور: Ich arbeite als ein Ingenieur. → Ich arbeite als Ingenieur.
+
+اشتباه رایج: فارسی جنس دستوری ندارد و برای همین خانم‌ها شکل مذکر را می‌گویند: (یک خانم) Ich bin Lehrer. → Ich bin Lehrerin.
+
+اشتباه رایج: «در زیمنس کار می‌کنم» → Ich arbeite in Siemens. → Ich arbeite bei Siemens.
+
+نکته: در آگهی‌های کار هر دو شکل را می‌نویسند: Verkäufer/in یا Verkäufer (m/w/d).
+--- en
+You ask about someone's job like this: Was sind Sie von Beruf? / Was bist du von Beruf? (What do you do?) And you answer:
+• Ich bin Lehrer. (I'm a teacher.) After sein the job has no article.
+• Ich arbeite als Taxifahrer. (I work as a taxi driver.) No article after als either.
+• Ich bin Student / Studentin. Ich studiere Medizin.
+
+Where?
+• bei + company or organisation: Ich arbeite bei Siemens. Sie arbeitet bei der Post.
+• im / in der + place: im Krankenhaus, im Büro, im Supermarkt, in der Schule, in der Bank.
+• zu Hause: Ich arbeite zu Hause.
+
+With an adjective before the job you need an article: Sie ist eine gute Ärztin. Pointing at someone also takes an article: Das ist ein Koch. But: Er ist Koch.
+
+Negative: usually with kein: Ich bin kein Arzt. With als use nicht: Ich arbeite nicht als Lehrer.
+
+Female forms add -in, plural -innen: der Lehrer → die Lehrerin → die Lehrerinnen. Some details:
+• sometimes an umlaut is added: Arzt → Ärztin, Koch → Köchin.
+• a final -e drops: Kollege → Kollegin, Psychologe → Psychologin.
+• a few jobs have another word: Hausmann → Hausfrau, Kaufmann → Kauffrau.
+
+Common mistake: an article as in English (I am a teacher): Ich bin ein Lehrer. → Ich bin Lehrer. Also: Ich arbeite als ein Ingenieur. → Ich arbeite als Ingenieur.
+
+Common mistake: Persian has no grammatical gender, so women use the male form: (a woman) Ich bin Lehrer. → Ich bin Lehrerin.
+
+Common mistake: "I work in Siemens": Ich arbeite in Siemens. → Ich arbeite bei Siemens.
+
+Note: job ads write both forms: Verkäufer/in or Verkäufer (m/w/d).
+--- de
+Nach dem Beruf fragt man: Was sind Sie von Beruf? / Was bist du von Beruf? Antworten:
+• Ich bin Lehrer. Nach sein steht der Beruf ohne Artikel.
+• Ich arbeite als Taxifahrer. Auch nach als ohne Artikel.
+• Ich bin Student / Studentin. Ich studiere Medizin.
+
+Wo?
+• bei + Firma oder Institution: Ich arbeite bei Siemens. Sie arbeitet bei der Post.
+• im / in der + Ort: im Krankenhaus, im Büro, im Supermarkt, in der Schule, in der Bank.
+• zu Hause: Ich arbeite zu Hause.
+
+Mit Adjektiv braucht man einen Artikel: Sie ist eine gute Ärztin. Auch beim Zeigen: Das ist ein Koch. Aber: Er ist Koch.
+
+Verneinung meist mit kein: Ich bin kein Arzt. Mit als: Ich arbeite nicht als Lehrer.
+
+Weibliche Formen enden auf -in, Plural -innen: der Lehrer → die Lehrerin → die Lehrerinnen.
+• manchmal mit Umlaut: Arzt → Ärztin, Koch → Köchin.
+• das -e fällt weg: Kollege → Kollegin, Psychologe → Psychologin.
+• andere Wörter: Hausmann → Hausfrau, Kaufmann → Kauffrau.
+
+Typischer Fehler: Artikel wie im Englischen: Ich bin ein Lehrer. → Ich bin Lehrer. Ich arbeite als ein Ingenieur. → Ich arbeite als Ingenieur.
+
+Typischer Fehler: Frauen benutzen die männliche Form: (eine Frau) Ich bin Lehrer. → Ich bin Lehrerin.
+
+Typischer Fehler: Ich arbeite in Siemens. → Ich arbeite bei Siemens.
+
+Hinweis: In Stellenanzeigen stehen beide Formen: Verkäufer/in oder Verkäufer (m/w/d).
+--- summary.fa
+• Ich bin Lehrerin. / Ich arbeite als Fahrer. (بدون حرف تعریف)
+• bei + شرکت: bei Siemens؛ im / in der + محل: im Krankenhaus.
+• شکل مؤنث با in، جمع innen: Lehrerin، Lehrerinnen. Arzt → Ärztin، Kollege → Kollegin.
+• منفی: Ich bin kein Arzt.
+--- summary.en
+• Ich bin Lehrerin. / Ich arbeite als Fahrer. (no article)
+• bei + company: bei Siemens; im / in der + place: im Krankenhaus.
+• Female form -in, plural -innen: Lehrerin, Lehrerinnen. Arzt → Ärztin, Kollege → Kollegin.
+• Negative: Ich bin kein Arzt.
+--- summary.de
+• Ich bin Lehrerin. / Ich arbeite als Fahrer. (ohne Artikel)
+• bei + Firma: bei Siemens; im / in der + Ort: im Krankenhaus.
+• Weiblich -in, Plural -innen: Lehrerin, Lehrerinnen. Arzt → Ärztin, Kollege → Kollegin.
+• Verneinung: Ich bin kein Arzt.
+--- table
+maskulin | feminin | Plural (feminin)
+Lehrer | Lehrer*in* | Lehrer*innen*
+Verkäufer | Verkäufer*in* | Verkäufer*innen*
+Student | Student*in* | Student*innen*
+Arzt | *Ä*rzt*in* | *Ä*rzt*innen*
+Koch | K*ö*ch*in* | K*ö*ch*innen*
+Kollege | Kolleg*in* | Kolleg*innen*
+Hausmann | Haus*frau* | Haus*frauen*
+--- table
+Muster | Beispiel
+sein + Beruf | Ich bin *Ärztin*.
+als + Beruf | Er arbeitet *als* Fahrer.
+bei + Firma | Sie arbeitet *bei* der Post.
+im / in der + Ort | Ich arbeite *im* Krankenhaus.
+Frage | Was sind Sie *von Beruf*?
+--- examples
+Was sind Sie *von Beruf*? | شغل شما چیست؟ | What do you do for a living?
+Meine Mutter ist *Ärztin*. | مادرم پزشک است. | My mother is a doctor.
+Mein Vater arbeitet *als* Taxifahrer. | پدرم راننده‌ی تاکسی است. | My father works as a taxi driver.
+Sie arbeitet *bei* der Post. | او در اداره‌ی پست کار می‌کند. | She works at the post office.
+Ich arbeite *im* Krankenhaus. | در بیمارستان کار می‌کنم. | I work in a hospital.
+Meine Schwester ist *Köchin*. | خواهرم آشپز است. | My sister is a cook.
+Das ist mein Kollege. Er ist *Ingenieur*. | این همکارم است. او مهندس است. | This is my colleague. He is an engineer.
+Ich bin *kein* Arzt, ich bin Krankenpfleger. | من پزشک نیستم، پرستارم. | I'm not a doctor, I'm a nurse.
+Sie ist *eine* sehr gute Lehrerin. | او معلم خیلی خوبی است. | She is a very good teacher.
+Die zwei *Verkäuferinnen* sind sehr nett. | آن دو خانم فروشنده خیلی مهربان‌اند. | The two shop assistants are very nice.
+
+=== de-adjectives-sein
+level: A1
+cat: adjectives
+title.fa: صفت بعد از sein، sehr و zu، و صفت‌های متضاد
+title.en: Adjectives after sein, sehr and zu, opposites
+title.de: Adjektive nach sein, sehr und zu, Gegenteile
+keys: Adjektiv, Adjektive, adjective, adjectives, صفت, صفت‌ها, Gegenteil, Gegenteile, opposite, opposites, متضاد, صفت متضاد, sehr, zu, viel zu, too, very, خیلی, زیادی, بیش از حد, ein bisschen, a bit, کمی, groß, klein, teuer, billig, alt, neu, jung, Farbe, colours, رنگ, zu teuer, zu groß, فرق sehr و zu, Wie ist, صفت بدون پایانه
+words: gegenteil, sehr, viel zu, ein bisschen
+see: de-adjective-endings, de-comparison, de-negation, de-weather-regions-born
+--- fa
+بعد از sein صفت هیچ پایانه‌ای نمی‌گیرد و برای مذکر، مؤنث، خنثی و جمع یکی است:
+• Der Tisch ist neu. Die Wohnung ist neu. Das Auto ist neu. Die Schuhe sind neu.
+• سؤال: Wie ist …? / Wie sind …? (… چطور است؟) – Die Stadt ist schön.
+• پایانه فقط وقتی می‌آید که صفت قبل از اسم باشد: ein neues Auto. این را در سطح A2 می‌خوانی.
+
+قبل از صفت می‌شود این کلمه‌ها را گذاشت:
+• sehr = خیلی: Die Jacke ist sehr schön.
+• ein bisschen = کمی: Ich bin ein bisschen müde.
+• nicht / nicht so = نه / نه چندان: Der Film ist nicht so gut.
+• zu = زیادی، بیش از اندازه (یعنی مشکل دارد): Die Jacke ist zu klein. (نمی‌توانم بپوشمش.) viel zu = خیلی زیادی: Das ist viel zu teuer.
+
+برای جاها و حال‌وهوا با es: Hier ist es ruhig. Im Zentrum ist es laut. (درس «هوا با es» را هم ببین.)
+
+صفت‌ها را جفتی، با متضادشان، یاد بگیر: groß – klein، teuer – billig، schön – hässlich، laut – ruhig، hell – dunkel، schnell – langsam، interessant – langweilig. دقت کن:
+• alt دو متضاد دارد: برای چیزها neu (نو) و برای آدم‌ها jung (جوان).
+• leicht هم «آسان» است و هم «سبک»؛ متضادش در هر دو معنی schwer است.
+
+اشتباه رایج: در فارسی «خیلی» هم یعنی «بسیار» و هم «زیادی»، برای همین sehr را به‌جای zu می‌گذارند: Die Hose ist sehr groß, ich kann sie nicht tragen. → Die Hose ist zu groß.
+
+اشتباه رایج: پایانه دادن به صفت بعد از sein: Das Haus ist großes. → Das Haus ist groß.
+
+اشتباه رایج: jung برای چیزها: Mein Handy ist jung. → Mein Handy ist neu.
+
+نکته: رنگ‌ها هم بعد از sein بی‌پایانه‌اند: Die Tomate ist rot. Der Himmel ist blau.
+--- en
+After sein an adjective has no ending, and it is the same for masculine, feminine, neuter and plural:
+• Der Tisch ist neu. Die Wohnung ist neu. Das Auto ist neu. Die Schuhe sind neu.
+• The question: Wie ist …? / Wie sind …? (What is … like?) – Die Stadt ist schön.
+• Endings only come when the adjective stands before a noun: ein neues Auto. You learn that at A2.
+
+These words can stand before the adjective:
+• sehr = very: Die Jacke ist sehr schön.
+• ein bisschen = a bit: Ich bin ein bisschen müde.
+• nicht / nicht so = not / not very: Der Film ist nicht so gut.
+• zu = too (more than is good, a problem): Die Jacke ist zu klein. (I can't wear it.) viel zu = much too: Das ist viel zu teuer.
+
+For places and the atmosphere use es: Hier ist es ruhig. Im Zentrum ist es laut. (See also the lesson on the weather with es.)
+
+Learn adjectives in pairs with their opposites: groß – klein, teuer – billig, schön – hässlich, laut – ruhig, hell – dunkel, schnell – langsam, interessant – langweilig. Careful:
+• alt has two opposites: neu for things and jung for people.
+• leicht means both "easy" and "light"; its opposite is schwer in both meanings.
+
+Common mistake: Persian «خیلی» means both "very" and "too", so learners use sehr for zu: Die Hose ist sehr groß, ich kann sie nicht tragen. → Die Hose ist zu groß.
+
+Common mistake: an ending after sein: Das Haus ist großes. → Das Haus ist groß.
+
+Common mistake: jung for things: Mein Handy ist jung. → Mein Handy ist neu.
+
+Note: colours after sein have no ending either: Die Tomate ist rot. Der Himmel ist blau.
+--- de
+Nach sein hat das Adjektiv keine Endung, für alle Genera und den Plural gleich:
+• Der Tisch ist neu. Die Wohnung ist neu. Das Auto ist neu. Die Schuhe sind neu.
+• Frage: Wie ist …? / Wie sind …? – Die Stadt ist schön.
+• Endungen gibt es nur vor einem Nomen: ein neues Auto (A2).
+
+Vor dem Adjektiv können stehen:
+• sehr: Die Jacke ist sehr schön.
+• ein bisschen: Ich bin ein bisschen müde.
+• nicht / nicht so: Der Film ist nicht so gut.
+• zu = mehr als gut ist (ein Problem): Die Jacke ist zu klein. viel zu: Das ist viel zu teuer.
+
+Für Orte mit es: Hier ist es ruhig. Im Zentrum ist es laut.
+
+Adjektive lernt man am besten mit dem Gegenteil: groß – klein, teuer – billig, schön – hässlich, laut – ruhig, hell – dunkel, schnell – langsam, interessant – langweilig.
+• alt hat zwei Gegenteile: neu (Sachen) und jung (Menschen).
+• leicht heißt „einfach“ und „nicht schwer“; das Gegenteil ist immer schwer.
+
+Typischer Fehler: sehr statt zu, weil das Persische für beides ein Wort hat: Die Hose ist sehr groß, ich kann sie nicht tragen. → Die Hose ist zu groß.
+
+Typischer Fehler: Endung nach sein: Das Haus ist großes. → Das Haus ist groß.
+
+Typischer Fehler: jung für Sachen: Mein Handy ist jung. → Mein Handy ist neu.
+
+Hinweis: Auch Farben nach sein ohne Endung: Die Tomate ist rot. Der Himmel ist blau.
+--- summary.fa
+• بعد از sein صفت پایانه ندارد: Die Wohnung ist neu. Die Schuhe sind neu.
+• sehr = خیلی؛ zu = زیادی (مشکل دارد): Die Jacke ist zu klein.
+• صفت‌ها را با متضادشان یاد بگیر: groß – klein، teuer – billig.
+• alt – neu (چیزها)، alt – jung (آدم‌ها).
+--- summary.en
+• After sein an adjective has no ending: Die Wohnung ist neu. Die Schuhe sind neu.
+• sehr = very; zu = too (a problem): Die Jacke ist zu klein.
+• Learn adjectives with their opposites: groß – klein, teuer – billig.
+• alt – neu (things), alt – jung (people).
+--- summary.de
+• Nach sein hat das Adjektiv keine Endung: Die Wohnung ist neu. Die Schuhe sind neu.
+• sehr = in hohem Maß; zu = mehr als gut ist: Die Jacke ist zu klein.
+• Adjektive mit dem Gegenteil lernen: groß – klein, teuer – billig.
+• alt – neu (Sachen), alt – jung (Menschen).
+--- table
+ | Gegenteil
+groß | klein
+teuer | billig
+alt (Sache) | neu
+alt (Mensch) | jung
+schön | hässlich
+laut | ruhig
+hell | dunkel
+schnell | langsam
+interessant | langweilig
+gesund | krank
+richtig | falsch
+warm | kalt
+--- table
+Wort | Bedeutung | Beispiel
+sehr | خیلی | Die Jacke ist *sehr* schön.
+zu | زیادی (مشکل دارد) | Die Jacke ist *zu* klein.
+viel zu | خیلی زیادی | Das ist *viel zu* teuer.
+ein bisschen | کمی | Ich bin *ein bisschen* müde.
+nicht so | نه چندان | Der Film ist *nicht so* gut.
+--- examples
+Die Wohnung ist *alt*, aber sehr *schön*. | آپارتمان قدیمی است، ولی خیلی قشنگ. | The flat is old but very nice.
+Die Schuhe sind *zu* groß. | کفش‌ها زیادی بزرگ‌اند. | The shoes are too big.
+Das Handy ist *viel zu* teuer für mich. | این گوشی برای من بیش از حد گران است. | The phone is much too expensive for me.
+Mein Opa ist *alt*, aber sehr fit. | پدربزرگم پیر است، ولی خیلی سرحال. | My grandpa is old but very fit.
+Mein Fahrrad ist *neu*. | دوچرخه‌ام نو است. | My bike is new.
+Im Zentrum ist es *laut*, hier ist es *ruhig*. | مرکز شهر پرسروصداست، اینجا آرام است. | It's noisy in the centre; here it's quiet.
+Wie ist der Film? – Ein bisschen *langweilig*. | فیلم چطور است؟ – کمی خسته‌کننده. | What's the film like? – A bit boring.
+Die Kinder sind *müde*. | بچه‌ها خسته‌اند. | The children are tired.
+Die Tomaten sind *rot* und sehr *billig*. | گوجه‌ها قرمزند و خیلی ارزان. | The tomatoes are red and very cheap.
+Deutsch ist nicht *leicht*, aber *interessant*. | آلمانی آسان نیست، ولی جالب است. | German isn't easy, but it's interesting.
+
+=== de-weather-regions-born
+level: A1
+cat: sentences
+title.fa: هوا با es، شمال و جنوب، و «کجا به دنیا آمدی؟»
+title.en: Weather with es, im Norden, and where you were born
+title.de: Wetter mit es, im Norden und geboren
+keys: Wetter, weather, هوا, آب و هوا, es regnet, es schneit, es ist kalt, regnen, schneien, Regen, Schnee, Sonne, sonnig, windig, bewölkt, Grad, rain, snow, باران, برف, آفتابی, ابری, سرد, گرم, Himmelsrichtung, Himmelsrichtungen, Norden, Süden, Osten, Westen, north, south, east, west, شمال, جنوب, شرق, غرب, im Norden, geboren, born, I was born, به دنیا آمدن, متولد, Wo bist du geboren, Wann bist du geboren, کجا به دنیا آمدی, باران می‌آید به آلمانی, چرا es در جمله‌ی هوا
+words: wetter, regnen, schneien, regnet, schneit, sonnig, windig, bewölkt, norden, süden, osten, westen, geboren
+see: de-es-gibt-man, de-adjectives-sein, de-place-prepositions, de-time-date, de-numbers
+--- fa
+در جمله‌های مربوط به هوا فاعلِ واقعی نداریم؛ فاعل همیشه es است:
+• فعل‌های هوا: Es regnet. (باران می‌آید.) Es schneit. (برف می‌آید.)
+• es + sein + صفت: Es ist kalt / warm / heiß / sonnig / windig / bewölkt.
+• Die Sonne scheint. (آفتاب است.) دما: Es sind 20 Grad. / Wie viel Grad sind es?
+• سؤال: Wie ist das Wetter? – Das Wetter ist schön / schlecht.
+• اسم و فعل و صفت را با هم یاد بگیر: der Regen – es regnet، der Schnee – es schneit، die Sonne – sonnig، der Wind – windig، die Wolke – bewölkt.
+
+es را نمی‌شود حذف کرد. اگر جمله با چیز دیگری شروع شود، es بعد از فعل می‌آید: Heute regnet es. Im Norden ist es kalt. گذشته: Gestern war es kalt.
+
+جهت‌ها: der Norden (شمال)، der Süden (جنوب)، der Osten (شرق)، der Westen (غرب). کجا؟ im Norden، im Süden … و از کجا؟ aus dem Norden، aus dem Süden:
+• Hamburg liegt im Norden von Deutschland. (هامبورگ در شمال آلمان است.)
+• Wo liegt Schiras? – Im Süden. Ich komme aus dem Süden.
+
+به دنیا آمدن: آلمانی برای این کار sein + geboren می‌گوید (زمان حال!) و geboren آخر جمله می‌آید:
+• Wo bist du geboren? – Ich bin in Tabriz geboren.
+• Wann sind Sie geboren? – Ich bin 1995 geboren. / Am 3. Mai 1995.
+• سال بدون in می‌آید: Ich bin 1995 geboren (یا im Jahr 1995).
+
+اشتباه رایج: ترجمه‌ی «هوا سرد است» با Luft. Luft هوایی است که نفس می‌کشیم (Die Luft ist hier frisch.)؛ برای آب‌وهوا بگو: Es ist kalt.
+
+اشتباه رایج: جا انداختن es بعد از فعل: Heute ist kalt. → Heute ist es kalt.
+
+اشتباه رایج: Es ist regnet. → Es regnet. (regnen خودش فعل است و ist لازم ندارد.)
+
+اشتباه رایج: گذشته‌ی «به دنیا آمدم» یا was انگلیسی: Ich war in Teheran geboren. → Ich bin in Teheran geboren. همچنین: Ich bin in 1995 geboren. → Ich bin 1995 geboren.
+--- en
+Weather sentences have no real subject; the subject is always es:
+• weather verbs: Es regnet. (It's raining.) Es schneit. (It's snowing.)
+• es + sein + adjective: Es ist kalt / warm / heiß / sonnig / windig / bewölkt.
+• Die Sonne scheint. (The sun is shining.) Temperature: Es sind 20 Grad. / Wie viel Grad sind es?
+• The question: Wie ist das Wetter? – Das Wetter ist schön / schlecht.
+• Learn the noun, verb and adjective together: der Regen – es regnet, der Schnee – es schneit, die Sonne – sonnig, der Wind – windig, die Wolke – bewölkt.
+
+es cannot be left out. If the sentence starts with something else, es comes after the verb: Heute regnet es. Im Norden ist es kalt. Past: Gestern war es kalt.
+
+The points of the compass: der Norden, der Süden, der Osten, der Westen. Where? im Norden, im Süden … From where? aus dem Norden, aus dem Süden:
+• Hamburg liegt im Norden von Deutschland. (Hamburg is in the north of Germany.)
+• Wo liegt Schiras? – Im Süden. Ich komme aus dem Süden.
+
+Being born: German says sein + geboren (present tense!), and geboren goes to the end:
+• Wo bist du geboren? – Ich bin in Tabriz geboren.
+• Wann sind Sie geboren? – Ich bin 1995 geboren. / Am 3. Mai 1995.
+• A year has no in: Ich bin 1995 geboren (or im Jahr 1995).
+
+Common mistake: translating the Persian «هوا سرد است» with Luft. Luft is the air you breathe (Die Luft ist hier frisch.); for the weather say Es ist kalt.
+
+Common mistake: leaving out es after the verb: Heute ist kalt. → Heute ist es kalt.
+
+Common mistake: Es ist regnet. → Es regnet. (regnen is already a verb and needs no ist.)
+
+Common mistake: the past tense, as in English "I was born": Ich war in Teheran geboren. → Ich bin in Teheran geboren. Also: Ich bin in 1995 geboren. → Ich bin 1995 geboren.
+--- de
+Beim Wetter gibt es kein echtes Subjekt; das Subjekt ist immer es:
+• Wetterverben: Es regnet. Es schneit.
+• es + sein + Adjektiv: Es ist kalt / warm / heiß / sonnig / windig / bewölkt.
+• Die Sonne scheint. Temperatur: Es sind 20 Grad. / Wie viel Grad sind es?
+• Frage: Wie ist das Wetter? – Das Wetter ist schön / schlecht.
+• Wortfamilien: der Regen – es regnet, der Schnee – es schneit, die Sonne – sonnig, der Wind – windig, die Wolke – bewölkt.
+
+es fällt nie weg. Beginnt der Satz mit etwas anderem, steht es nach dem Verb: Heute regnet es. Im Norden ist es kalt. Vergangenheit: Gestern war es kalt.
+
+Himmelsrichtungen: der Norden, der Süden, der Osten, der Westen. Wo? im Norden, im Süden … Woher? aus dem Norden:
+• Hamburg liegt im Norden von Deutschland.
+• Wo liegt Schiras? – Im Süden. Ich komme aus dem Süden.
+
+Geboren: sein + geboren (Präsens!), geboren steht am Ende:
+• Wo bist du geboren? – Ich bin in Tabriz geboren.
+• Wann sind Sie geboren? – Ich bin 1995 geboren. / Am 3. Mai 1995.
+• Jahreszahlen ohne in: Ich bin 1995 geboren (oder im Jahr 1995).
+
+Typischer Fehler: das persische „هوا سرد است“ mit Luft übersetzen. Luft ist die Atemluft (Die Luft ist hier frisch.); beim Wetter sagt man: Es ist kalt.
+
+Typischer Fehler: es fehlt nach dem Verb: Heute ist kalt. → Heute ist es kalt.
+
+Typischer Fehler: Es ist regnet. → Es regnet.
+
+Typischer Fehler: Präteritum wie im Englischen: Ich war in Teheran geboren. → Ich bin in Teheran geboren. Und: Ich bin in 1995 geboren. → Ich bin 1995 geboren.
+--- summary.fa
+• فاعل جمله‌های هوا es است: Es regnet. Es ist kalt.
+• es حذف نمی‌شود: Heute ist es kalt.
+• im Norden / im Süden؛ aus dem Norden.
+• Ich bin 1995 in Tabriz geboren. (با bin، سال بدون in)
+--- summary.en
+• The subject of weather sentences is es: Es regnet. Es ist kalt.
+• es is never left out: Heute ist es kalt.
+• im Norden / im Süden; aus dem Norden.
+• Ich bin 1995 in Tabriz geboren. (bin, and no in before the year)
+--- summary.de
+• Beim Wetter ist es das Subjekt: Es regnet. Es ist kalt.
+• es fällt nie weg: Heute ist es kalt.
+• im Norden / im Süden; aus dem Norden.
+• Ich bin 1995 in Tabriz geboren. (bin, Jahr ohne in)
+--- table
+Nomen | Verb / Adjektiv | Satz
+der Regen | regnen | Es *regnet*.
+der Schnee | schneien | Es *schneit*.
+die Sonne | sonnig | Es ist *sonnig*.
+der Wind | windig | Es ist *windig*.
+die Wolke | bewölkt | Es ist *bewölkt*.
+die Kälte | kalt | Es ist *kalt*.
+--- table
+Himmelsrichtung | Wo? | Woher?
+der Norden | *im* Norden | *aus dem* Norden
+der Süden | *im* Süden | *aus dem* Süden
+der Osten | *im* Osten | *aus dem* Osten
+der Westen | *im* Westen | *aus dem* Westen
+--- examples
+Heute *regnet* es. | امروز باران می‌آید. | It's raining today.
+Im Winter *schneit* es oft. | زمستان اغلب برف می‌آید. | In winter it often snows.
+Heute ist *es* sehr kalt. | امروز هوا خیلی سرد است. | It's very cold today.
+Wie ist das Wetter in Hamburg? – Es ist *bewölkt*. | هوای هامبورگ چطور است؟ – ابری است. | What's the weather like in Hamburg? – It's cloudy.
+Die Sonne *scheint*. | آفتاب می‌تابد. | The sun is shining.
+Gestern *war* es sehr heiß. | دیروز هوا خیلی گرم بود. | It was very hot yesterday.
+Hamburg liegt *im Norden* von Deutschland. | هامبورگ در شمال آلمان است. | Hamburg is in the north of Germany.
+*Im Süden* ist es heute warm und sonnig. | امروز در جنوب هوا گرم و آفتابی است. | In the south it's warm and sunny today.
+Wo *bist* du geboren? – In Isfahan. | کجا به دنیا آمدی؟ – در اصفهان. | Where were you born? – In Isfahan.
+Ich *bin* 1995 in Tabriz *geboren*. | من سال ۱۹۹۵ در تبریز به دنیا آمدم. | I was born in Tabriz in 1995.
+Meine Mutter kommt *aus dem* Norden. | مادرم اهل شمال است. | My mother is from the north.
+
+=== de-letters-messages
+level: A1
+cat: other
+title.fa: نامه و پیام: Liebe Anna، Lieber Tom، Viele Grüße
+title.en: Letters and messages: Liebe Anna, Lieber Tom, Viele Grüße
+title.de: Briefe und Nachrichten: Liebe Anna, Lieber Tom, Viele Grüße
+keys: Brief, Briefe, Nachricht, E-Mail, Mail, letter, message, email, نامه, پیام, ایمیل, Anrede, greeting, salutation, شروع نامه, Gruß, Grüße, closing, پایان نامه, Liebe, Lieber, Dear, عزیز, Viele Grüße, Liebe Grüße, Sehr geehrte, Sehr geehrter, Sehr geehrte Damen und Herren, Mit freundlichen Grüßen, formell, informell, formal, informal, رسمی, دوستانه, نامه‌ی رسمی, نامه به دوست, چطور نامه بنویسم, فرق Liebe و Lieber
+words: lieber, liebe, grüße, viele grüße, liebe grüße, sehr geehrte, sehr geehrter, mit freundlichen grüßen, anrede
+see: de-pronouns-sein-haben, de-possessive, de-alphabet-spelling, de-adj-endings-strong
+--- fa
+نامه یا پیام دوستانه (به دوست و خانواده، با du):
+• شروع: Liebe + اسم زن (Liebe Sara,)، Lieber + اسم مرد (Lieber Reza,)، برای جمع Liebe (Liebe Eltern, / Liebe Freunde,). خیلی خودمانی: Hallo Tom, / Hi Anna,
+• بعد از شروع ویرگول می‌آید و خط بعد با حرف کوچک شروع می‌شود (مگر اسم یا Sie باشد): Liebe Sara, / wie geht es dir?
+• پایان: Viele Grüße / Liebe Grüße / Bis bald! و در خط بعد اسم خودت. بعد از Grüße ویرگول نمی‌آید.
+
+نامه‌ی رسمی (به اداره، صاحب‌خانه، شرکت، با Sie):
+• شروع: Sehr geehrte Frau Roth, / Sehr geehrter Herr Klein, (با نام خانوادگی). اگر اسم کسی را نمی‌دانی: Sehr geehrte Damen und Herren,
+• پایان: Mit freundlichen Grüßen و در خط بعد نام و نام خانوادگی.
+• Sie، Ihnen و Ihr (شما، مال شما) همیشه با حرف بزرگ نوشته می‌شوند.
+• به معلم یا همکار آشنا می‌شود نیمه‌رسمی نوشت: Liebe Frau Roth, / Hallo Herr Klein, … Viele Grüße
+
+جمله‌های پرکاربرد: Vielen Dank für deine Nachricht. / Hast du am Samstag Zeit? / Leider kann ich nicht kommen. / Ich freue mich! / Bis bald!
+
+چرا Liebe و Lieber؟ lieb صفت است و پایانه‌اش با جنس آدم عوض می‌شود (درس پایانه‌ی صفت در A2). فعلاً همین را حفظ کن: زن و جمع → Liebe، مرد → Lieber.
+
+اشتباه رایج: فارسی جنس ندارد و «عزیز» برای همه یکی است: Lieber Sara → Liebe Sara، Liebe Reza → Lieber Reza.
+
+اشتباه رایج: شروع خط دوم با حرف بزرگ: Liebe Sara, Wie geht es dir? → Liebe Sara, wie geht es dir?
+
+اشتباه رایج: نامه‌ی رسمی با اسم کوچک: Sehr geehrter Ali, → Sehr geehrter Herr Karimi,
+
+نکته: در نامه‌ی دوستانه du و dein را می‌شود با حرف بزرگ هم نوشت (Du، Dein)، ولی حرف کوچک رایج‌تر است.
+--- en
+A friendly letter or message (to friends and family, with du):
+• Start: Liebe + a woman's name (Liebe Sara,), Lieber + a man's name (Lieber Reza,), Liebe for a group (Liebe Eltern, / Liebe Freunde,). Very informal: Hallo Tom, / Hi Anna,
+• A comma follows the greeting, and the next line starts with a small letter (unless it is a noun, a name or Sie): Liebe Sara, / wie geht es dir?
+• End: Viele Grüße / Liebe Grüße / Bis bald! and your name on the next line. No comma after Grüße.
+
+A formal letter (to an office, a landlord, a company, with Sie):
+• Start: Sehr geehrte Frau Roth, / Sehr geehrter Herr Klein, (with the surname). If you don't know the name: Sehr geehrte Damen und Herren,
+• End: Mit freundlichen Grüßen and your full name on the next line.
+• Sie, Ihnen and Ihr (you, your) always have a capital letter.
+• To a teacher or a colleague you know you can be semi-formal: Liebe Frau Roth, / Hallo Herr Klein, … Viele Grüße
+
+Useful sentences: Vielen Dank für deine Nachricht. / Hast du am Samstag Zeit? / Leider kann ich nicht kommen. / Ich freue mich! / Bis bald!
+
+Why Liebe and Lieber? lieb is an adjective, and its ending changes with the person's gender (see adjective endings at A2). For now just remember: a woman or a group → Liebe, a man → Lieber.
+
+Common mistake: Persian «عزیز» is the same for everyone: Lieber Sara → Liebe Sara, Liebe Reza → Lieber Reza.
+
+Common mistake: a capital letter at the start of the second line: Liebe Sara, Wie geht es dir? → Liebe Sara, wie geht es dir?
+
+Common mistake: a formal letter with the first name: Sehr geehrter Ali, → Sehr geehrter Herr Karimi,
+
+Note: in a friendly letter du and dein may also be written with a capital (Du, Dein), but small letters are more common.
+--- de
+Persönliche Briefe und Nachrichten (an Freunde und Familie, mit du):
+• Anrede: Liebe + Frauenname (Liebe Sara,), Lieber + Männername (Lieber Reza,), Liebe im Plural (Liebe Eltern,). Sehr informell: Hallo Tom, / Hi Anna,
+• Nach der Anrede steht ein Komma, die nächste Zeile beginnt klein (außer Nomen, Namen und Sie): Liebe Sara, / wie geht es dir?
+• Gruß: Viele Grüße / Liebe Grüße / Bis bald! und darunter der Name. Nach Grüße kein Komma.
+
+Formelle Briefe (an Ämter, Vermieter, Firmen, mit Sie):
+• Anrede: Sehr geehrte Frau Roth, / Sehr geehrter Herr Klein, (mit Nachnamen). Unbekannt: Sehr geehrte Damen und Herren,
+• Gruß: Mit freundlichen Grüßen und darunter Vor- und Nachname.
+• Sie, Ihnen und Ihr schreibt man immer groß.
+• Halbformell (Lehrerin, Kollege): Liebe Frau Roth, / Hallo Herr Klein, … Viele Grüße
+
+Nützliche Sätze: Vielen Dank für deine Nachricht. / Hast du am Samstag Zeit? / Leider kann ich nicht kommen. / Ich freue mich! / Bis bald!
+
+lieb ist ein Adjektiv; die Endung richtet sich nach dem Genus (Adjektivendungen, A2): Frau und Plural → Liebe, Mann → Lieber.
+
+Typischer Fehler: Lieber Sara → Liebe Sara, Liebe Reza → Lieber Reza.
+
+Typischer Fehler: Großbuchstabe nach der Anrede: Liebe Sara, Wie geht es dir? → Liebe Sara, wie geht es dir?
+
+Typischer Fehler: formelle Anrede mit Vornamen: Sehr geehrter Ali, → Sehr geehrter Herr Karimi,
+
+Hinweis: In persönlichen Briefen darf man du und dein auch großschreiben (Du, Dein); klein ist häufiger.
+--- summary.fa
+• دوستانه: Liebe Sara, / Lieber Reza, … Viele Grüße / Liebe Grüße
+• رسمی: Sehr geehrte Frau Roth, / Sehr geehrter Herr Klein, … Mit freundlichen Grüßen
+• بعد از شروع نامه ویرگول، و خط بعد با حرف کوچک: wie geht es dir?
+• Sie، Ihnen و Ihr همیشه با حرف بزرگ.
+--- summary.en
+• Friendly: Liebe Sara, / Lieber Reza, … Viele Grüße / Liebe Grüße
+• Formal: Sehr geehrte Frau Roth, / Sehr geehrter Herr Klein, … Mit freundlichen Grüßen
+• A comma after the greeting, and the next line starts small: wie geht es dir?
+• Sie, Ihnen and Ihr always have a capital letter.
+--- summary.de
+• Persönlich: Liebe Sara, / Lieber Reza, … Viele Grüße / Liebe Grüße
+• Formell: Sehr geehrte Frau Roth, / Sehr geehrter Herr Klein, … Mit freundlichen Grüßen
+• Nach der Anrede ein Komma, dann klein weiter: wie geht es dir?
+• Sie, Ihnen und Ihr immer groß.
+--- table
+an wen? | Anrede | Gruß
+eine Freundin | *Liebe* Sara, | Liebe Grüße
+ein Freund | *Lieber* Reza, | Viele Grüße
+Familie, Gruppe | *Liebe* Eltern, | Bis bald!
+eine Frau (Sie) | *Sehr geehrte* Frau Roth, | Mit freundlichen Grüßen
+ein Mann (Sie) | *Sehr geehrter* Herr Klein, | Mit freundlichen Grüßen
+unbekannt | Sehr geehrte Damen und Herren, | Mit freundlichen Grüßen
+--- examples
+*Liebe* Sara, wie geht es dir? | سارای عزیز، حالت چطور است؟ | Dear Sara, how are you?
+*Lieber* Reza, vielen Dank für deine Nachricht. | رضای عزیز، خیلی ممنون برای پیامت. | Dear Reza, thank you very much for your message.
+*Liebe* Eltern, in Berlin ist alles gut. | پدر و مادر عزیزم، در برلین همه‌چیز خوب است. | Dear Mum and Dad, everything is fine in Berlin.
+Viele *Grüße* an deine Familie! | به خانواده‌ات سلام برسان! | Best wishes to your family!
+*Hallo* Tom, kommst du heute Abend? | سلام تام، امشب می‌آیی؟ | Hi Tom, are you coming tonight?
+Leider *kann* ich am Freitag nicht kommen. | متأسفانه جمعه نمی‌توانم بیایم. | Unfortunately I can't come on Friday.
+*Sehr geehrte* Frau Roth, ich bin heute krank. | خانم رُت گرامی، من امروز بیمارم. | Dear Ms Roth, I'm ill today.
+*Sehr geehrter* Herr Klein, haben Sie am Montag Zeit? | آقای کلاین گرامی، آیا دوشنبه وقت دارید؟ | Dear Mr Klein, are you free on Monday?
+Sehr geehrte *Damen und Herren*, ich suche eine Wohnung. | با سلام و احترام، دنبال یک آپارتمان هستم. | Dear Sir or Madam, I'm looking for a flat.
+Vielen Dank für *Ihre* Hilfe. | از کمک شما خیلی ممنونم. | Thank you very much for your help.
+
+=== de-alle-viele-ich-auch
+level: A1
+cat: pronouns
+title.fa: alle، viele، wenige و «Ich auch / Mir auch»
+title.en: alle, viele, wenige, and "Ich auch / Mir auch"
+title.de: alle, viele, wenige und „Ich auch / Mir auch“
+keys: alle, viele, wenige, nur wenige, alles, viel, wenig, all, everyone, everybody, many, a lot of, few, همه, خیلی‌ها, عده‌ی کمی, بیشتر, Umfrage, survey, نظرسنجی, Ich auch, Ich auch nicht, Mir auch, Mir auch nicht, Ich nicht, me too, me neither, من هم, من هم نه, من هم همین‌طور, فرق viel و viele, فرق alle و alles, فرق Ich auch و Mir auch
+words: alle, viele, wenige, alles, ich auch, mir auch, ich auch nicht, mir auch nicht
+see: de-quantities, de-present-regular, de-gern-moegen, de-dative-verbs, de-indefinite-pronouns
+--- fa
+alle، viele و wenige برای گفتن «چند نفر» به کار می‌روند، مثلاً در نظرسنجی کلاس:
+• alle = همه (۱۰ نفر از ۱۰): Alle lernen Deutsch.
+• viele = خیلی‌ها، خیلی از آدم‌ها (مثلاً ۷ یا ۸ نفر از ۱۰): Viele spielen Fußball.
+• wenige / nur wenige = عده‌ی کمی (۲ یا ۳ نفر از ۱۰): Nur wenige kommen mit dem Auto.
+• وقتی فاعل‌اند، فعل جمع است (مثل wir و sie): Alle sprechen Englisch. Viele fahren mit dem Bus.
+• با اسم جمع هم می‌آیند: alle Kinder، viele Leute، wenige Studenten.
+
+viele یا viel؟
+• viele + اسم جمعِ شمردنی: viele Freunde، viele Bücher.
+• viel + اسم نشمردنی: viel Zeit، viel Geld، viel Wasser. همین‌طور wenige Freunde ولی wenig Zeit.
+
+alle یا alles؟ alle یعنی «همه‌ی آدم‌ها» و فعلش جمع است. alles یعنی «همه‌چیز» و فعلش مفرد است: Alles ist gut. Alles klar!
+
+موافقت و مخالفت کوتاه:
+• جمله‌ی مثبت: Ich trinke gern Kaffee. – Ich auch. (من هم.) / Ich nicht. (من نه.)
+• جمله‌ی منفی: Ich habe keine Zeit. – Ich auch nicht. (من هم نه.) / Ich schon. (ولی من دارم.)
+• اگر جمله با mir گفته شده (Mir gefällt das. / Mir geht es gut. / Mir ist kalt.)، جواب هم با mir است: Mir auch. / Mir auch nicht. / Mir nicht.
+• قاعده: همان ضمیری را بگو که در جمله‌ی اول آمده (ich → ich، mir → mir).
+
+اشتباه رایج: «من هم» فارسی برای همه‌ی جمله‌ها یکی است: Mir gefällt die Musik. – Ich auch. → Mir auch.
+
+اشتباه رایج: ترجمه‌ی «من هم نه» کلمه‌به‌کلمه: Ich auch nein. → Ich auch nicht.
+
+اشتباه رایج: viel و viele: Ich habe viel Freunde. → Ich habe viele Freunde. و Ich habe viele Zeit. → Ich habe viel Zeit.
+
+نکته: جواب Me too! انگلیسی Mich auch نیست؛ بسته به جمله Ich auch یا Mir auch می‌شود.
+--- en
+alle, viele and wenige say how many people, for example in a class survey:
+• alle = all, everyone (10 out of 10): Alle lernen Deutsch.
+• viele = many, a lot of people (say 7 or 8 out of 10): Viele spielen Fußball.
+• wenige / nur wenige = few, only a few (2 or 3 out of 10): Nur wenige kommen mit dem Auto.
+• As subjects they take a plural verb (like wir and sie): Alle sprechen Englisch. Viele fahren mit dem Bus.
+• They also go with a plural noun: alle Kinder, viele Leute, wenige Studenten.
+
+viele or viel?
+• viele + countable plural: viele Freunde, viele Bücher.
+• viel + uncountable: viel Zeit, viel Geld, viel Wasser. Likewise wenige Freunde but wenig Zeit.
+
+alle or alles? alle means "all people" and takes a plural verb. alles means "everything" and takes a singular verb: Alles ist gut. Alles klar!
+
+Short agreeing and disagreeing:
+• a positive sentence: Ich trinke gern Kaffee. – Ich auch. (Me too.) / Ich nicht. (I don't.)
+• a negative sentence: Ich habe keine Zeit. – Ich auch nicht. (Me neither.) / Ich schon. (I do.)
+• if the sentence was said with mir (Mir gefällt das. / Mir geht es gut. / Mir ist kalt.), the answer uses mir too: Mir auch. / Mir auch nicht. / Mir nicht.
+• The rule: repeat the pronoun of the first sentence (ich → ich, mir → mir).
+
+Common mistake: Persian «من هم» is the same for every sentence: Mir gefällt die Musik. – Ich auch. → Mir auch.
+
+Common mistake: translating «من هم نه» word by word: Ich auch nein. → Ich auch nicht.
+
+Common mistake: viel and viele: Ich habe viel Freunde. → Ich habe viele Freunde. And Ich habe viele Zeit. → Ich habe viel Zeit.
+
+Note: "Me too!" is not Mich auch; depending on the sentence it is Ich auch or Mir auch.
+--- de
+alle, viele und wenige sagen, wie viele Personen etwas machen, zum Beispiel in einer Umfrage im Kurs:
+• alle (10 von 10): Alle lernen Deutsch.
+• viele (7 oder 8 von 10): Viele spielen Fußball.
+• wenige / nur wenige (2 oder 3 von 10): Nur wenige kommen mit dem Auto.
+• Als Subjekt stehen sie mit dem Verb im Plural: Alle sprechen Englisch.
+• Auch mit Nomen im Plural: alle Kinder, viele Leute, wenige Studenten.
+
+viele oder viel? viele + zählbare Nomen im Plural (viele Freunde), viel + nicht zählbare Nomen (viel Zeit, viel Geld). Ebenso wenige Freunde, aber wenig Zeit.
+
+alle oder alles? alle = alle Personen (Plural), alles = jede Sache (Singular): Alles ist gut. Alles klar!
+
+Kurze Reaktionen:
+• positiver Satz: Ich trinke gern Kaffee. – Ich auch. / Ich nicht.
+• negativer Satz: Ich habe keine Zeit. – Ich auch nicht. / Ich schon.
+• Satz mit mir (Mir gefällt das. / Mir geht es gut. / Mir ist kalt.): Mir auch. / Mir auch nicht. / Mir nicht.
+• Regel: Man wiederholt das Pronomen aus dem ersten Satz (ich → ich, mir → mir).
+
+Typischer Fehler: Mir gefällt die Musik. – Ich auch. → Mir auch.
+
+Typischer Fehler: wörtlich aus dem Persischen: Ich auch nein. → Ich auch nicht.
+
+Typischer Fehler: Ich habe viel Freunde. → Ich habe viele Freunde. Ich habe viele Zeit. → Ich habe viel Zeit.
+
+Hinweis: „Me too“ heißt nicht Mich auch, sondern Ich auch oder Mir auch.
+--- summary.fa
+• alle، viele، (nur) wenige + فعل جمع: Viele spielen Fußball.
+• viele Freunde ولی viel Zeit؛ alles (همه‌چیز) + فعل مفرد.
+• Ich trinke gern Tee. – Ich auch. / Ich nicht. Ich habe keine Zeit. – Ich auch nicht.
+• جمله با mir → Mir auch. / Mir auch nicht.
+--- summary.en
+• alle, viele, (nur) wenige + plural verb: Viele spielen Fußball.
+• viele Freunde but viel Zeit; alles (everything) + singular verb.
+• Ich trinke gern Tee. – Ich auch. / Ich nicht. Ich habe keine Zeit. – Ich auch nicht.
+• A sentence with mir → Mir auch. / Mir auch nicht.
+--- summary.de
+• alle, viele, (nur) wenige + Verb im Plural: Viele spielen Fußball.
+• viele Freunde, aber viel Zeit; alles + Verb im Singular.
+• Ich trinke gern Tee. – Ich auch. / Ich nicht. Ich habe keine Zeit. – Ich auch nicht.
+• Satz mit mir → Mir auch. / Mir auch nicht.
+--- table
+Wort | wie viele? | Beispiel
+alle | 10 von 10 · همه | *Alle* sprechen Englisch.
+viele | 7–8 von 10 · خیلی‌ها | *Viele* fahren mit dem Bus.
+wenige | 2–3 von 10 · عده‌ی کمی | Nur *wenige* kommen zu Fuß.
+--- table
+Satz | ich auch | ich anders
+Ich koche gern. | Ich *auch*. | Ich *nicht*.
+Ich koche nicht gern. | Ich *auch nicht*. | Ich *schon*.
+Mir gefällt das. | *Mir* auch. | *Mir* nicht.
+Mir gefällt das nicht. | *Mir* auch nicht. | *Mir* schon.
+--- examples
+In unserem Kurs sprechen *alle* Englisch. | در کلاس ما همه انگلیسی صحبت می‌کنند. | In our course everyone speaks English.
+*Viele* spielen am Wochenende Fußball. | خیلی‌ها آخر هفته فوتبال بازی می‌کنند. | Many people play football at the weekend.
+Nur *wenige* kommen mit dem Auto. | فقط عده‌ی کمی با ماشین می‌آیند. | Only a few come by car.
+Ich habe *viele* Freunde, aber *wenig* Zeit. | دوستان زیادی دارم، ولی وقت کمی. | I have many friends but little time.
+*Alles* klar, bis morgen! | باشه، تا فردا! | All right, see you tomorrow!
+Ich trinke gern Tee. – Ich *auch*. | من چای دوست دارم. – من هم. | I like tea. – Me too.
+Ich habe heute keine Zeit. – Ich auch *nicht*. | امروز وقت ندارم. – من هم ندارم. | I don't have time today. – Me neither.
+Mir gefällt die Musik. – *Mir* auch! | از این موسیقی خوشم می‌آید. – من هم! | I like the music. – Me too!
+Mir geht es nicht so gut. – *Mir* auch nicht. | حالم خیلی خوب نیست. – من هم همین‌طور. | I'm not feeling very well. – Me neither.
+Ich esse gern Fisch. – Ich *nicht*. | من ماهی دوست دارم. – من نه. | I like fish. – I don't.
+
+=== de-suggestions
+level: A1
+cat: questions
+title.fa: پیشنهاد دادن: Wollen wir …؟ Gehen wir …؟ Hast du Lust?
+title.en: Suggestions: Wollen wir …? Gehen wir …? Hast du Lust?
+title.de: Vorschläge: Wollen wir …? Gehen wir …? Hast du Lust?
+keys: Vorschlag, Vorschläge, vorschlagen, suggestion, suggest, پیشنهاد, پیشنهاد دادن, Verabredung, verabreden, appointment, قرار, قرار گذاشتن, invite, دعوت, Wollen wir, Gehen wir, Hast du Lust, Lust, keine Lust, Hast du Zeit, Kommst du mit, Gute Idee, Ja gern, Leider nicht, let's, shall we, بریم, حوصله, حوصله ندارم, Ich habe keine Lust, جواب منفی مؤدبانه, نه گفتن مؤدبانه
+words: lust, wollen wir, gehen wir, hast du lust, keine lust, mitkommen, vorschlag
+see: de-modal-verbs, de-ja-nein-doch, de-imperative, de-negation, de-word-order-v2
+--- fa
+برای پیشنهاد دادن به دوست این سه راه رایج‌اند:
+• Wollen wir …? فعل wollen اول و مصدر آخر جمله: Wollen wir ins Kino gehen? (برویم سینما؟)
+• Gehen wir …? فعل اول و بعد wir، مثل سؤال بله/خیر: Gehen wir schwimmen? با علامت تعجب یعنی «بیا برویم!»: Komm, gehen wir!
+• Hast du Lust? (حوصله‌اش را داری؟ / پایه‌ای؟): Hast du Lust? Wir gehen ins Kino. یا با auf + اسم: Hast du Lust auf eine Pizza?
+• سؤال‌های دیگر: Hast du am Samstag Zeit? / Kommst du mit? (تو هم می‌آیی؟)
+
+جواب مثبت: Ja, gern! / Gute Idee! / Klar! / Super! / Ja, ich komme mit.
+
+جواب منفی مؤدبانه: فقط Nein نگو؛ یک «متأسفانه» و یک دلیل اضافه کن:
+• Tut mir leid, ich habe keine Zeit.
+• Heute nicht, ich muss arbeiten.
+• Leider nicht. Vielleicht am Sonntag?
+• «Ich habe keine Lust» صادقانه است، ولی بدون دلیل کمی تند به نظر می‌رسد.
+
+قرار گذاشتن: Wann treffen wir uns? – Um sieben. / Wo treffen wir uns? – Am Bahnhof.
+
+اشتباه رایج: ترجمه‌ی «بریم سینما؟» با ترتیب فارسی: Wir gehen Kino? → Gehen wir ins Kino?
+
+اشتباه رایج: مصدر وسط جمله: Wollen wir gehen ins Kino? → Wollen wir ins Kino gehen?
+
+اشتباه رایج: Lust اسم است، پس با kein منفی می‌شود: Ich habe nicht Lust. → Ich habe keine Lust.
+
+نکته: Wollen wir …? پیشنهادِ «با هم» است، نه پرسیدن خواسته‌ی طرف. برای «می‌خواهی …؟» بگو: Möchtest du …? / Willst du …?
+--- en
+Three common ways to suggest something to a friend:
+• Wollen wir …? wollen first, the infinitive at the end: Wollen wir ins Kino gehen? (Shall we go to the cinema?)
+• Gehen wir …? the verb first, then wir, like a yes/no question: Gehen wir schwimmen? With an exclamation mark it means "Let's go!": Komm, gehen wir!
+• Hast du Lust? (Do you feel like it?): Hast du Lust? Wir gehen ins Kino. Or with auf + noun: Hast du Lust auf eine Pizza?
+• Other questions: Hast du am Samstag Zeit? / Kommst du mit? (Are you coming along?)
+
+Saying yes: Ja, gern! / Gute Idee! / Klar! / Super! / Ja, ich komme mit.
+
+Saying no politely: don't just say Nein; add "sorry" and a reason:
+• Tut mir leid, ich habe keine Zeit.
+• Heute nicht, ich muss arbeiten.
+• Leider nicht. Vielleicht am Sonntag?
+• "Ich habe keine Lust" is honest, but without a reason it sounds a bit blunt.
+
+Fixing a meeting: Wann treffen wir uns? – Um sieben. / Wo treffen wir uns? – Am Bahnhof.
+
+Common mistake: translating «بریم سینما؟» in Persian word order: Wir gehen Kino? → Gehen wir ins Kino?
+
+Common mistake: the infinitive in the middle: Wollen wir gehen ins Kino? → Wollen wir ins Kino gehen?
+
+Common mistake: Lust is a noun, so it is negated with kein: Ich habe nicht Lust. → Ich habe keine Lust.
+
+Note: Wollen wir …? suggests doing something together; it does not ask what the other person wants. For "do you want …?" say Möchtest du …? / Willst du …?
+--- de
+Drei typische Vorschläge unter Freunden:
+• Wollen wir …? wollen auf Position 1, Infinitiv am Ende: Wollen wir ins Kino gehen?
+• Gehen wir …? Verb auf Position 1, dann wir: Gehen wir schwimmen? Mit Ausrufezeichen: Komm, gehen wir!
+• Hast du Lust? Hast du Lust? Wir gehen ins Kino. Oder mit auf + Nomen: Hast du Lust auf eine Pizza?
+• Weitere Fragen: Hast du am Samstag Zeit? / Kommst du mit?
+
+Zusagen: Ja, gern! / Gute Idee! / Klar! / Super! / Ja, ich komme mit.
+
+Höflich absagen: nicht nur Nein, sondern mit Bedauern und Grund:
+• Tut mir leid, ich habe keine Zeit.
+• Heute nicht, ich muss arbeiten.
+• Leider nicht. Vielleicht am Sonntag?
+• „Ich habe keine Lust“ ist ehrlich, klingt ohne Grund aber unhöflich.
+
+Treffpunkt und Zeit: Wann treffen wir uns? – Um sieben. / Wo treffen wir uns? – Am Bahnhof.
+
+Typischer Fehler: persische Wortstellung: Wir gehen Kino? → Gehen wir ins Kino?
+
+Typischer Fehler: Infinitiv in der Mitte: Wollen wir gehen ins Kino? → Wollen wir ins Kino gehen?
+
+Typischer Fehler: Lust ist ein Nomen, also kein: Ich habe nicht Lust. → Ich habe keine Lust.
+
+Hinweis: Wollen wir …? ist ein Vorschlag für beide. Nach dem Wunsch des anderen fragt man: Möchtest du …? / Willst du …?
+--- summary.fa
+• Wollen wir ins Kino gehen? (wollen اول، مصدر آخر)
+• Gehen wir schwimmen? / Hast du Lust auf eine Pizza?
+• بله: Ja, gern! / Gute Idee! نه: Tut mir leid, ich habe keine Zeit.
+• Lust اسم است، پس با kein: Ich habe keine Lust.
+--- summary.en
+• Wollen wir ins Kino gehen? (wollen first, the infinitive last)
+• Gehen wir schwimmen? / Hast du Lust auf eine Pizza?
+• Yes: Ja, gern! / Gute Idee! No: Tut mir leid, ich habe keine Zeit.
+• Lust is a noun, so use kein: Ich habe keine Lust.
+--- summary.de
+• Wollen wir ins Kino gehen? (wollen vorn, Infinitiv am Ende)
+• Gehen wir schwimmen? / Hast du Lust auf eine Pizza?
+• Ja: Ja, gern! / Gute Idee! Nein: Tut mir leid, ich habe keine Zeit.
+• Lust ist ein Nomen, also kein: Ich habe keine Lust.
+--- table
+Vorschlag | ja | nein
+Wollen wir ins Kino gehen? | Ja, gern! | Tut mir leid, ich habe keine Zeit.
+Gehen wir schwimmen? | Gute Idee! | Heute nicht, ich muss arbeiten.
+Hast du Lust auf einen Kaffee? | Klar! | Leider nicht.
+Kommst du mit? | Ja, ich komme mit. | Nein, ich habe keine Lust.
+Hast du am Samstag Zeit? | Ja, da habe ich Zeit. | Nein, am Samstag kann ich nicht.
+--- examples
+*Wollen* wir am Samstag ins Kino *gehen*? | شنبه برویم سینما؟ | Shall we go to the cinema on Saturday?
+Gehen wir zusammen *einkaufen*? | با هم برویم خرید؟ | Shall we go shopping together?
+Hast du *Lust* auf eine Pizza? | پیتزا میل داری؟ | Do you fancy a pizza?
+Ja, gern! Das ist eine *gute Idee*. | آره، حتماً! فکر خوبی است. | Yes, I'd love to! That's a good idea.
+Tut mir leid, ich habe heute *keine* Zeit. | ببخشید، امروز وقت ندارم. | Sorry, I don't have time today.
+Heute nicht, ich *muss* arbeiten. | امروز نه، باید کار کنم. | Not today, I have to work.
+Ich habe *keine* Lust auf Fußball. | حوصله‌ی فوتبال ندارم. | I don't feel like football.
+Kommst du *mit*? – Ja, klar! | تو هم می‌آیی؟ – آره، معلومه! | Are you coming along? – Yes, of course!
+*Wann* treffen wir uns? – Um sieben am Bahnhof. | کی همدیگر را ببینیم؟ – ساعت هفت، دم ایستگاه قطار. | When shall we meet? – At seven at the station.
+Hast du am Sonntag *Zeit*? | یکشنبه وقت داری؟ | Are you free on Sunday?
+
+=== de-health
+level: A1
+cat: verbs
+title.fa: درد و بیماری: Mein Kopf tut weh، Ich habe Fieber
+title.en: Aches and illness: Mein Kopf tut weh, Ich habe Fieber
+title.de: Schmerzen und Krankheit: Mein Kopf tut weh, Ich habe Fieber
+keys: Gesundheit, health, سلامتی, krank, sick, ill, بیمار, مریض, Schmerzen, Schmerz, pain, ache, درد, wehtun, tut weh, tun weh, hurt, درد کردن, Kopfschmerzen, headache, سردرد, Bauchschmerzen, دل‌درد, Zahnschmerzen, دندان‌درد, Fieber, fever, تب, Husten, cough, سرفه, Schnupfen, erkältet, cold, سرماخوردگی, سرما خوردن, Körper, Körperteile, body, بدن, اعضای بدن, Arzt, doctor, دکتر, Gute Besserung, get well soon, سرم درد می‌کند به آلمانی, فرق tut و tun weh
+words: wehtun, weh, kopfschmerzen, bauchschmerzen, zahnschmerzen, halsschmerzen, fieber, husten, schnupfen, erkältet, krank, gute besserung
+see: de-possessive, de-plural, de-compound-nouns, de-separable-verbs, de-dative-verbs
+--- fa
+برای گفتن درد، فعل wehtun (درد کردن) را به کار ببر. این فعل جداشدنی است، پس weh آخر جمله می‌رود. فاعل عضوِ بدن است و فعل با آن جور می‌شود:
+• یک عضو (مفرد) → tut: Mein Kopf tut weh. (سرم درد می‌کند.) Meine Hand tut weh.
+• چند عضو (جمع) → tun: Meine Beine tun weh. (پاهایم درد می‌کنند.) Meine Augen tun weh.
+• mein برای der و das (mein Kopf، mein Bein)؛ meine برای die و جمع (meine Hand، meine Füße).
+• سؤال: Was tut weh? / Tut das weh? / Wo tut es weh?
+
+شکل دیگر با اسم مرکب: عضو + Schmerzen (همیشه جمع و بدون حرف تعریف):
+• Ich habe Kopfschmerzen / Bauchschmerzen / Zahnschmerzen / Rückenschmerzen / Halsschmerzen.
+
+بیماری‌های ساده:
+• با haben و بدون حرف تعریف: Ich habe Fieber. Ich habe Husten. Ich habe Schnupfen.
+• با sein و صفت: Ich bin krank. Ich bin erkältet. (سرما خورده‌ام.)
+• جمله‌های مفید: Ich gehe zum Arzt. / Ich kann heute nicht kommen, ich bin krank. و به بیمار می‌گویند: Gute Besserung! (زود خوب شوی!)
+
+خیلی از عضوهای بدن در جمع اوملاوت می‌گیرند: der Fuß → die Füße، die Hand → die Hände، der Zahn → die Zähne، der Kopf → die Köpfe، der Bauch → die Bäuche. ولی نه همه: der Arm → die Arme، das Bein → die Beine.
+
+اشتباه رایج: جور نکردن فعل با عضو بدن: Meine Füße tut weh. → Meine Füße tun weh. و Mein Bein tun weh. → Mein Bein tut weh.
+
+اشتباه رایج: «سرما خورده‌ام» با haben: Ich habe erkältet. → Ich bin erkältet.
+
+اشتباه رایج: Schmerzen مفرد یا با حرف تعریف: Ich habe einen Kopfschmerz. → Ich habe Kopfschmerzen.
+
+نکته: آلمانی‌ها این را هم زیاد می‌گویند: Mir tut der Kopf weh. معنی همان است؛ ساختارش را در درس «فعل‌های با Dativ» (A2) می‌بینی.
+--- en
+To talk about pain, use wehtun (to hurt). It is a separable verb, so weh goes to the end. The body part is the subject, and the verb agrees with it:
+• one body part (singular) → tut: Mein Kopf tut weh. (My head hurts.) Meine Hand tut weh.
+• several (plural) → tun: Meine Beine tun weh. (My legs hurt.) Meine Augen tun weh.
+• mein for der and das words (mein Kopf, mein Bein); meine for die words and the plural (meine Hand, meine Füße).
+• Questions: Was tut weh? / Tut das weh? / Wo tut es weh?
+
+The other way, with a compound noun: body part + Schmerzen (always plural, no article):
+• Ich habe Kopfschmerzen / Bauchschmerzen / Zahnschmerzen / Rückenschmerzen / Halsschmerzen.
+
+Simple illnesses:
+• with haben and no article: Ich habe Fieber. Ich habe Husten. Ich habe Schnupfen.
+• with sein and an adjective: Ich bin krank. Ich bin erkältet. (I have a cold.)
+• Useful sentences: Ich gehe zum Arzt. / Ich kann heute nicht kommen, ich bin krank. And to someone who is ill: Gute Besserung! (Get well soon!)
+
+Many body parts have a plural with an umlaut: der Fuß → die Füße, die Hand → die Hände, der Zahn → die Zähne, der Kopf → die Köpfe, der Bauch → die Bäuche. But not all: der Arm → die Arme, das Bein → die Beine.
+
+Common mistake: the verb does not agree with the body part: Meine Füße tut weh. → Meine Füße tun weh. And Mein Bein tun weh. → Mein Bein tut weh.
+
+Common mistake: "I have a cold" with haben: Ich habe erkältet. → Ich bin erkältet.
+
+Common mistake: Schmerzen in the singular or with an article: Ich habe einen Kopfschmerz. → Ich habe Kopfschmerzen.
+
+Note: Germans also often say Mir tut der Kopf weh. It means the same; its structure is explained in the lesson on verbs with the dative (A2).
+--- de
+Schmerzen drückt man mit wehtun aus. Das Verb ist trennbar, weh steht am Ende. Das Subjekt ist der Körperteil, das Verb passt sich an:
+• Singular → tut: Mein Kopf tut weh. Meine Hand tut weh.
+• Plural → tun: Meine Beine tun weh. Meine Augen tun weh.
+• mein bei der und das (mein Kopf, mein Bein), meine bei die und im Plural (meine Hand, meine Füße).
+• Fragen: Was tut weh? / Tut das weh? / Wo tut es weh?
+
+Oder mit einem Kompositum: Körperteil + Schmerzen (immer Plural, ohne Artikel):
+• Ich habe Kopfschmerzen / Bauchschmerzen / Zahnschmerzen / Rückenschmerzen / Halsschmerzen.
+
+Einfache Krankheiten:
+• mit haben, ohne Artikel: Ich habe Fieber. Ich habe Husten. Ich habe Schnupfen.
+• mit sein und Adjektiv: Ich bin krank. Ich bin erkältet.
+• Nützlich: Ich gehe zum Arzt. / Ich kann heute nicht kommen, ich bin krank. Gute Besserung!
+
+Viele Körperteile haben einen Plural mit Umlaut: Fuß – Füße, Hand – Hände, Zahn – Zähne, Kopf – Köpfe, Bauch – Bäuche. Aber nicht alle: Arm – Arme, Bein – Beine.
+
+Typischer Fehler: Verb passt nicht zum Subjekt: Meine Füße tut weh. → Meine Füße tun weh. Mein Bein tun weh. → Mein Bein tut weh.
+
+Typischer Fehler: Ich habe erkältet. → Ich bin erkältet.
+
+Typischer Fehler: Ich habe einen Kopfschmerz. → Ich habe Kopfschmerzen.
+
+Hinweis: Oft hört man auch: Mir tut der Kopf weh. Das erklärt die Lektion über Verben mit Dativ (A2).
+--- summary.fa
+• یک عضو → tut، چند عضو → tun: Mein Kopf tut weh. Meine Beine tun weh.
+• Ich habe Kopfschmerzen / Fieber / Husten (بدون حرف تعریف).
+• Ich bin krank / erkältet (با sein).
+• به بیمار بگو: Gute Besserung!
+--- summary.en
+• One body part → tut, several → tun: Mein Kopf tut weh. Meine Beine tun weh.
+• Ich habe Kopfschmerzen / Fieber / Husten (no article).
+• Ich bin krank / erkältet (with sein).
+• To someone who is ill: Gute Besserung!
+--- summary.de
+• Singular → tut, Plural → tun: Mein Kopf tut weh. Meine Beine tun weh.
+• Ich habe Kopfschmerzen / Fieber / Husten (ohne Artikel).
+• Ich bin krank / erkältet (mit sein).
+• Zum Kranken sagt man: Gute Besserung!
+--- table
+Singular | Plural | Was tut weh?
+der Kopf | die Köpfe | Mein Kopf *tut* weh.
+das Bein | die Beine | Meine Beine *tun* weh.
+der Arm | die Arme | Mein Arm *tut* weh.
+die Hand | die Hände | Meine Hände *tun* weh.
+der Fuß | die Füße | Mein Fuß *tut* weh.
+das Auge | die Augen | Meine Augen *tun* weh.
+der Zahn | die Zähne | Mein Zahn *tut* weh.
+der Bauch | die Bäuche | Mein Bauch *tut* weh.
+--- table
+Ich habe … / Ich bin … | فارسی
+Ich habe Kopfschmerzen. | سردرد دارم.
+Ich habe Bauchschmerzen. | دل‌درد دارم.
+Ich habe Halsschmerzen. | گلودرد دارم.
+Ich habe Fieber. | تب دارم.
+Ich habe Husten. | سرفه می‌کنم.
+Ich bin erkältet. | سرما خورده‌ام.
+Ich bin krank. | بیمارم.
+--- examples
+Mein Kopf *tut* weh. | سرم درد می‌کند. | My head hurts.
+Meine Beine *tun* weh. | پاهایم درد می‌کنند. | My legs hurt.
+Ich habe *Kopfschmerzen*. | سردرد دارم. | I have a headache.
+Mein Sohn hat *Fieber*. | پسرم تب دارد. | My son has a temperature.
+Ich *bin* erkältet. | سرما خورده‌ام. | I have a cold.
+*Tut* dein Bauch noch weh? – Nein, es geht. | هنوز دل‌درد داری؟ – نه، بهترم. | Does your stomach still hurt? – No, it's OK.
+Ich bin krank und *bleibe* heute zu Hause. | بیمارم و امروز خانه می‌مانم. | I'm ill and I'm staying at home today.
+Gute *Besserung*! | امیدوارم زود خوب شوی! | Get well soon!
+Meine Augen *tun* weh, ich bin sehr müde. | چشم‌هایم درد می‌کنند، خیلی خسته‌ام. | My eyes hurt, I'm very tired.
+Ich habe Husten und *Schnupfen*. | سرفه می‌کنم و آبریزش بینی دارم. | I have a cough and a runny nose.
+Ich gehe heute *zum Arzt*. | امروز پیش دکتر می‌روم. | I'm going to the doctor today.

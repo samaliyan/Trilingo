@@ -2564,6 +2564,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         content.addView(toolsRow());
         View daily = wordOfDayCard();
         if (daily != null) content.addView(daily);
+        View myClass = ClassActivity.homeCard(this, ui, store);      // "My class · Lektion N — continue"
+        if (myClass != null) content.addView(myClass);
         List<Lookup> items = history.items();
         if (items.isEmpty() || !store.saveHistory()) {
             intro();

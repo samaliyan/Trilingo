@@ -96,7 +96,13 @@ public class WritingTest {
         for (String x : p) System.out.println("content: " + x);
         eq(0, p.size(), "content problems");
         List<WritingTasks.Task> all = WritingTasks.parse(lines).tasks;
-        // the plan: German 16 (A2 4; B1 8: 3 informal, 3 formal, 2 opinion; B2 4), English 10 (A2 3, B1 4, B2 3)
+        // the plan: German 28 (A1 12, one for each Lektion of "My class": 5 messages, 5 informal, 2 formal; A2 4;
+        // B1 8: 3 informal, 3 formal, 2 opinion; B2 4), English 10 (A2 3, B1 4, B2 3)
+        eq(12, count(all, Lang.DE, "A1", null), "German A1");
+        eq(5, count(all, Lang.DE, "A1", WritingTasks.MESSAGE), "German A1 messages");
+        eq(5, count(all, Lang.DE, "A1", WritingTasks.INFORMAL), "German A1 informal");
+        eq(2, count(all, Lang.DE, "A1", WritingTasks.FORMAL), "German A1 formal");
+        eq(0, count(all, Lang.EN, "A1", null), "English A1: none");
         eq(4, count(all, Lang.DE, "A2", null), "German A2");
         eq(8, count(all, Lang.DE, "B1", null), "German B1");
         eq(3, count(all, Lang.DE, "B1", WritingTasks.INFORMAL), "German B1 informal");
@@ -110,8 +116,32 @@ public class WritingTest {
         for (WritingTasks.Task t : all) {
             ok(!(t.title + t.titleFa).matches("(?i).*(goethe|telc|ielts|cambridge|toefl|ösd|dtz).*"), t.id + ": no exam name in its title");
         }
-        eq(26, WritingTasks.of(all, Lang.DE).size() + WritingTasks.of(all, Lang.EN).size(), "by language");
-        ok(!WritingTasks.of(all, Lang.DE).isEmpty() && WritingTasks.of(all, Lang.DE).get(0).level.equals("A2"), "A2 first");
+        eq(38, WritingTasks.of(all, Lang.DE).size() + WritingTasks.of(all, Lang.EN).size(), "by language");
+        ok(!WritingTasks.of(all, Lang.DE).isEmpty() && WritingTasks.of(all, Lang.DE).get(0).level.equals("A1"), "A1 first");
+        ok(!WritingTasks.of(all, Lang.EN).isEmpty() && WritingTasks.of(all, Lang.EN).get(0).level.equals("A2"),
+                "English: A2 first (no A1 tasks)");
+        // the levels in order, in each language
+        for (Lang l : new Lang[]{Lang.DE, Lang.EN}) {
+            List<WritingTasks.Task> by = WritingTasks.of(all, l);
+            for (int i = 1; i < by.size(); i++) {
+                ok(WritingTasks.LEVELS.indexOf(by.get(i - 1).level) <= WritingTasks.LEVELS.indexOf(by.get(i).level),
+                        l + ": by level at " + by.get(i).id);
+            }
+        }
+        // the A1 tasks of the class course: short, German, named de-a1-class-…, the course's order kept
+        List<String> a1 = new ArrayList<>();
+        for (WritingTasks.Task t : all) {
+            if (!t.level.equals("A1")) continue;
+            a1.add(t.id);
+            ok(t.id.startsWith("de-a1-class-"), t.id + ": id starts with de-a1-class-");
+            eq(Lang.DE, t.lang, t.id + ": German");
+            ok(t.minutes <= 20, t.id + ": short (at most 20 minutes)");
+            ok(t.minWords <= 40, t.id + ": short (at most 40 words)");
+        }
+        eq(Arrays.asList("de-a1-class-vorstellen", "de-a1-class-familie", "de-a1-class-einkaufen", "de-a1-class-tag",
+                "de-a1-class-wochenende", "de-a1-class-wohnung", "de-a1-class-feier", "de-a1-class-ankunft",
+                "de-a1-class-cafe", "de-a1-class-urlaub", "de-a1-class-krank", "de-a1-class-termin"), a1,
+                "A1: one task for each Lektion, in the course's order");
     }
 
     static int count(List<WritingTasks.Task> all, Lang l, String level, String kind) {
@@ -150,6 +180,11 @@ public class WritingTest {
         eq("de-a2-party", t.id, "id");
         eq(Lang.DE, t.lang, "lang");
         eq("A2", t.level, "level");
+        List<String> a1 = new ArrayList<>(SAMPLE.subList(1, 11));
+        a1.set(0, a1.get(0).replace("| A2 |", "| A1 |"));
+        WritingTasks.Result ra = WritingTasks.parse(a1);
+        eq(0, ra.errors.size(), "level A1 is read: " + ra.errors);
+        ok(ra.tasks.size() == 1 && ra.tasks.get(0).level.equals("A1"), "level A1");
         eq("informal", t.kind, "kind");
         eq(20, t.minutes, "minutes");
         eq(30, t.minWords, "words");
@@ -178,7 +213,7 @@ public class WritingTest {
         ok(r.errors.contains("line 5: a point needs its text, its Persian and cue words"), "line of a bad point: " + r.errors);
         ok(r.errors.contains("line 19: unknown line (starts with '?')"), "line of an unknown line");
         ok(r.errors.contains("line 20: the language is de or en"), "bad language");
-        ok(r.errors.contains("line 25: the level is A2, B1 or B2"), "bad level");
+        ok(r.errors.contains("line 25: the level is A1, A2, B1 or B2"), "bad level");
         ok(r.errors.contains("line 25: the kind is informal, formal, opinion or message"), "bad kind");
         ok(r.errors.contains("line 25: minutes and words are numbers"), "bad numbers");
         ok(r.errors.contains("line 25: both titles are needed"), "titles");

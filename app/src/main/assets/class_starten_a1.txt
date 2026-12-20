@@ -1,0 +1,1443 @@
+# "My class": a study plan that follows the order of the A1 textbook "Starten wir! A1" (12 Lektionen).
+# The book's structure is followed: each Lektion's subject, grammar points, word themes and the words the Lektion
+# teaches (with the app's own translations). Every sentence, explanation and writing task is the app's own; no
+# text, dialogue or exercise is taken from the book. Read by ClassBook.java.
+#
+# Format (lines starting with # are comments, blank lines are skipped):
+#   == number | German title | Persian subject | English subject     starts a Lektion (numbers 1, 2, 3 … in order)
+#   grammar: de-present-regular, de-questions                          lesson ids of assets/grammar/de_*.txt
+#   topics: @countries, @languages                                     word groups of topics.txt (@ is optional)
+#   dialogues: course-introductions, cafe                              conversation ids of dialogues.txt
+#   stories: Der erste Kurstag; Mein Tag                               German story titles of stories_de.txt (; between)
+#   word: der Name | اسم | name | Namen | sich vorstellen               German (nouns with der/die/das) | Persian | English
+#                                                                      [| plural ("-": none) [| theme of the Lektion]]
+#   write: Persian task | English task                                 a short writing task for homework (1 or 2)
+# The lists may be empty; a Lektion has 25 to 200 words. A Lektion with a damaged line is left out (and reported).
+
+== 1 | Super! | معرفی خود: اسم، کشور، زبان‌ها، شماره تلفن و ایمیل | Introducing yourself: name, country, languages, phone number and e-mail
+grammar: de-pronouns-sein-haben, de-present-regular, de-gern-moegen, de-gender-articles, de-word-order-v2, de-questions, de-place-prepositions, de-numbers, de-alphabet-spelling, de-sound-word-stress, de-sound-melody, de-sound-diphthongs, de-sound-letters
+topics: @countries, @languages, @numbers, @personal, @capitals, @cities
+dialogues: course-introductions
+stories: Der erste Kurstag; Ankunft
+word: heißen | نام داشتن، اسمِ کسی … بودن | to be called | | Sich vorstellen
+word: sein | بودن | to be | | Sich vorstellen
+word: buchstabieren | هجی کردن | to spell | | Sich vorstellen
+word: der Name | اسم، نام | name | Namen | Sich vorstellen
+word: der Vorname | اسم کوچک | first name | Vornamen | Sich vorstellen
+word: der Nachname | نام خانوادگی، فامیلی | surname, last name | Nachnamen | Sich vorstellen
+word: die Handynummer | شماره‌ی موبایل | mobile number | Handynummern | Sich vorstellen
+word: die Telefonnummer | شماره تلفن | phone number | Telefonnummern | Sich vorstellen
+word: die E-Mail-Adresse | آدرس ایمیل | e-mail address | E-Mail-Adressen | Sich vorstellen
+word: die Frau | خانم (پیش از نام)؛ زن | Mrs, Ms (before a name); woman | Frauen | Sich vorstellen
+word: der Herr | آقا (پیش از نام) | Mr (before a name); gentleman | Herren | Sich vorstellen
+word: wer | چه کسی؟ کی؟ | who | | Sich vorstellen
+word: wie | چطور؟ چگونه؟ | how | | Sich vorstellen
+word: wo | کجا | where | | Sich vorstellen
+word: woher | از کجا | where from | | Sich vorstellen
+word: wohnen | زندگی کردن، ساکن بودن (wohnen in: در … زندگی کردن) | to live (wohnen in: to live in) | | Sich vorstellen
+word: in | در، توی | in | | Sich vorstellen
+word: kommen | آمدن (kommen aus: اهل … بودن) | to come (kommen aus: to come from) | | Sich vorstellen
+word: aus | از (اهلِ جایی)؛ از داخلِ | from; out of | | Sich vorstellen
+word: Wie heißen Sie? | اسم شما چیست؟ (رسمی) | What is your name? (formal) | | Sich vorstellen
+word: Wie heißt du? | اسمت چیه؟ (خودمانی) | What's your name? (informal) | | Sich vorstellen
+word: ich | من | I | | Pronomen
+word: mein | مالِ من (mein Name: اسمِ من) | my | | Pronomen
+word: du | تو (خودمانی) | you (informal) | | Pronomen
+word: er | او (مذکر) | he | | Pronomen
+word: sie | او (مؤنث)؛ Sie با حرف بزرگ: شما (مؤدبانه) | she; Sie with a capital S: you (formal) | | Pronomen
+word: Guten Morgen | صبح بخیر | good morning | | Begrüßen und verabschieden
+word: Guten Tag | روز بخیر، سلام | hello, good day | | Begrüßen und verabschieden
+word: Guten Abend | عصر بخیر | good evening | | Begrüßen und verabschieden
+word: hallo | سلام | hello | | Begrüßen und verabschieden
+word: tschüss | خداحافظ (خودمانی) | bye | | Begrüßen und verabschieden
+word: die Entschuldigung | ببخشید!؛ عذرخواهی | sorry!, excuse me; apology | Entschuldigungen | Höflichkeit
+word: danke | ممنون، مرسی | thank you, thanks | | Höflichkeit
+word: bitte | لطفاً؛ خواهش می‌کنم؛ بفرمایید | please; you're welcome; here you are | | Höflichkeit
+word: Wie bitte? | ببخشید، چی فرمودید؟ | Sorry? Pardon? | | Höflichkeit
+word: der Deutschkurs | کلاس زبان آلمانی | German course | Deutschkurse | Internationale Wörter
+word: die Bluse | بلوز (زنانه) | blouse | Blusen | Internationale Wörter
+word: die Jeans | شلوار جین، شلوار لی | jeans | Jeans | Internationale Wörter
+word: die Jacke | کت، کاپشن | jacket | Jacken | Internationale Wörter
+word: der Computer | کامپیوتر، رایانه | computer | Computer | Internationale Wörter
+word: das Auto | ماشین، خودرو | car | Autos | Internationale Wörter
+word: der Bus | اتوبوس | bus | Busse | Internationale Wörter
+word: das Taxi | تاکسی | taxi | Taxis | Internationale Wörter
+word: die Musik | موسیقی | music | - | Internationale Wörter
+word: der Sport | ورزش | sport | - | Internationale Wörter
+word: hier | اینجا | here | | Kleine Wörter
+word: und | و | and | | Kleine Wörter
+word: aber | اما، ولی | but | | Kleine Wörter
+word: auch | هم، همچنین | also, too | | Kleine Wörter
+word: ein bisschen | کمی، یک ذره | a little, a bit | | Kleine Wörter
+word: gut | خوب | good, well | | Kleine Wörter
+word: super | عالی، محشر | great | | Kleine Wörter
+word: da | آنجا؛ حاضر، در دسترس (Ist Sara da? سارا هست؟) | there; here, in (Ist Sara da? Is Sara in?) | | Kleine Wörter
+word: ja | بله، آره | yes | | Kleine Wörter
+word: nein | نه، خیر | no | | Kleine Wörter
+word: der Kaffee | قهوه | coffee | Kaffees | Essen und Trinken
+word: der Tee | چای | tea | Tees | Essen und Trinken
+word: das Bier | آبجو | beer | Biere | Essen und Trinken
+word: das Müsli | موسلی (غلات صبحانه) | muesli | Müslis | Essen und Trinken
+word: die Pizza | پیتزا | pizza | Pizzas | Essen und Trinken
+word: die Tomate | گوجه‌فرنگی | tomato | Tomaten | Essen und Trinken
+word: die Sprache | زبان | language | Sprachen | Sprachen und Länder
+word: sprechen | حرف زدن، صحبت کردن | to speak | | Sprachen und Länder
+word: das Land | کشور | country | Länder | Sprachen und Länder
+word: die Stadt | شهر | city, town | Städte | Sprachen und Länder
+word: Deutschland | آلمان | Germany | | Sprachen und Länder
+word: Österreich | اتریش | Austria | | Sprachen und Länder
+word: die Schweiz | سوئیس | Switzerland | - | Sprachen und Länder
+word: Frankreich | فرانسه | France | | Sprachen und Länder
+word: Griechenland | یونان | Greece | | Sprachen und Länder
+word: England | انگلستان | England | | Sprachen und Länder
+word: Italien | ایتالیا | Italy | | Sprachen und Länder
+word: Spanien | اسپانیا | Spain | | Sprachen und Länder
+word: Polen | لهستان | Poland | | Sprachen und Länder
+word: Rom | رم (شهر) | Rome | | Sprachen und Länder
+word: Deutsch | (زبان) آلمانی | German (language) | | Sprachen und Länder
+word: Englisch | (زبان) انگلیسی | English (language) | | Sprachen und Länder
+word: Französisch | (زبان) فرانسوی | French (language) | | Sprachen und Länder
+word: Griechisch | (زبان) یونانی | Greek (language) | | Sprachen und Länder
+word: Italienisch | (زبان) ایتالیایی | Italian (language) | | Sprachen und Länder
+word: Polnisch | (زبان) لهستانی | Polish (language) | | Sprachen und Länder
+word: Russisch | (زبان) روسی | Russian (language) | | Sprachen und Länder
+word: Spanisch | (زبان) اسپانیایی | Spanish (language) | | Sprachen und Länder
+word: spielen | بازی کردن؛ (ساز) زدن | to play | | Hobbys
+word: joggen | آهسته دویدن، دویدن | to jog | | Hobbys
+word: machen | انجام دادن، کردن | to do, to make | | Hobbys
+word: lieben | خیلی دوست داشتن، عاشقِ … بودن | to love | | Hobbys
+word: gerne | با کمال میل؛ (با فعل) دوست داشتن (Ich lese gerne: دوست دارم بخوانم) | gladly; to like doing (Ich lese gerne: I like reading) | | Hobbys
+word: möchten | خواستن (مؤدبانه)، مایل بودن | would like | | Hobbys
+word: das Yoga | یوگا | yoga | - | Hobbys
+word: das Fitness-Studio | باشگاه بدنسازی | gym | Fitness-Studios | Hobbys
+word: studieren | (در دانشگاه) درس خواندن، رشته‌ای را خواندن | to study (at university) | | Studium und Beruf
+word: der Student | دانشجو (مرد) | student (male) | Studenten | Studium und Beruf
+word: die Medizin | پزشکی (رشته‌ی دانشگاهی)؛ دارو | medicine | - | Studium und Beruf
+word: die Psychologie | روان‌شناسی | psychology | - | Studium und Beruf
+word: der Taxifahrer | راننده‌ی تاکسی (مرد) | taxi driver (male) | Taxifahrer | Studium und Beruf
+word: die Taxifahrerin | راننده‌ی تاکسی (زن) | taxi driver (female) | Taxifahrerinnen | Studium und Beruf
+word: der Berliner | اهل برلین (مرد) | Berliner (male) | Berliner | Studium und Beruf
+word: der Kurs | دوره، کلاس | course, class | Kurse | Studium und Beruf
+word: das Wörterbuch | فرهنگ لغت، دیکشنری | dictionary | Wörterbücher | Studium und Beruf
+word: das Alphabet | الفبا | alphabet | | Alphabet
+word: der Buchstabe | حرف (الفبا) | letter (of the alphabet) | Buchstaben | Alphabet
+word: der Punkt | نقطه | dot, full stop | Punkte | Alphabet
+word: das Komma | ویرگول | comma | Kommas | Alphabet
+word: Alles klar | باشه، فهمیدم | all right, got it | | Alphabet
+word: null | صفر | zero | | Zahlen
+word: eins | یک | one | | Zahlen
+word: zwei | دو | two | | Zahlen
+word: drei | سه | three | | Zahlen
+word: vier | چهار | four | | Zahlen
+word: fünf | پنج | five | | Zahlen
+word: sechs | شش | six | | Zahlen
+word: sieben | هفت | seven | | Zahlen
+word: acht | هشت | eight | | Zahlen
+word: neun | نُه | nine | | Zahlen
+word: zehn | ده | ten | | Zahlen
+write: خودت را در پنج جمله معرفی کن: اسم، کشور، زبان‌ها، شهر و شغلت. | Introduce yourself in five sentences: your name, country, languages, city and job.
+write: شماره تلفن و ایمیلت را با حروف بنویس، همان‌طور که پشت تلفن می‌گویی. | Write your phone number and e-mail address in words, the way you would say them on the phone.
+
+== 2 | Menschen | حال و احوال، خداحافظی، خانواده، دوستان و سن | How are you, saying goodbye, family, friends and age
+grammar: de-present-regular, de-gender-articles, de-gender-endings, de-negation, de-possessive, de-numbers, de-a1-moechte-wuerde, de-adjectives-sein, de-sound-melody
+topics: @family, @numbers, @countries, @languages
+dialogues: greetings-goodbye, neighbours, family-photos
+stories: Meine Familie; Der Geburtstag
+word: der Mensch | انسان، آدم | person, human being | Menschen | Weitere Wörter
+word: die Studie | پژوهش، تحقیق (علمی) | study (research) | Studien | Weitere Wörter
+word: cool | باحال، خفن | cool | | Weitere Wörter
+word: sexy | جذاب، سکسی | sexy | | Weitere Wörter
+word: oder | یا | or | | Weitere Wörter
+word: doch | (برای تأکید) که، آخه (Das ist doch kein Hund! این که سگ نیست!) | (for emphasis) really, after all | | Weitere Wörter
+word: Na, was ist denn das? | خب، این دیگه چیه؟ | Well, what's that? | | Weitere Wörter
+word: das Hotel | هتل | hotel | Hotels | Weitere Wörter
+word: das Gegenteil | مخالف، متضاد | opposite | Gegenteile | Weitere Wörter
+word: die Katze | گربه | cat | Katzen | Tiere
+word: der Hund | سگ | dog | Hunde | Tiere
+word: das Pony | اسب کوچک، پونی | pony | Ponys | Tiere
+word: ein | یک (حرف تعریف نامعین) | a, an | | Artikel und Pronomen
+word: kein | هیچ … نه، نه یک (حرف نفی: kein Hund یعنی سگ نیست) | no, not a | | Artikel und Pronomen
+word: das | این، آن (Das ist … / Das sind …) | this, that (Das ist … / Das sind …) | | Artikel und Pronomen
+word: es | آن، او (ضمیر خنثی) | it | | Artikel und Pronomen
+word: sie | آن‌ها، ایشان (جمع) | they | | Artikel und Pronomen
+word: dein | مالِ تو (dein Bruder: برادرِ تو) | your (informal) | | Artikel und Pronomen
+word: sein | مالِ او، برای مرد (sein Bruder: برادرِ او) | his | | Artikel und Pronomen
+word: ihr | مالِ او، برای زن (ihr Bruder: برادرِ او) | her | | Artikel und Pronomen
+word: Auf Wiedersehen | خداحافظ (رسمی) | goodbye | | Begrüßen und verabschieden
+word: Bis bald | به امید دیدار، تا بعد | see you soon | | Begrüßen und verabschieden
+word: das Hobby | سرگرمی | hobby | Hobbys | Freizeit
+word: der Fußball | فوتبال؛ توپ فوتبال | football | Fußbälle | Freizeit
+word: der Freund | دوست (مرد)؛ دوست‌پسر | friend (male); boyfriend | Freunde | Freizeit
+word: die Freundin | دوست (زن)؛ دوست‌دختر | friend (female); girlfriend | Freundinnen | Freizeit
+word: das Yoga | یوگا | yoga | - | Freizeit
+word: die Familie | خانواده | family | Familien | Familie
+word: der Vater | پدر | father | Väter | Familie
+word: die Mutter | مادر | mother | Mütter | Familie
+word: die Eltern | پدر و مادر، والدین | parents | | Familie
+word: der Bruder | برادر | brother | Brüder | Familie
+word: die Schwester | خواهر | sister | Schwestern | Familie
+word: die Geschwister | خواهر و برادر(ها) | brothers and sisters, siblings | | Familie
+word: der Großvater | پدربزرگ | grandfather | Großväter | Familie
+word: die Großmutter | مادربزرگ | grandmother | Großmütter | Familie
+word: die Großeltern | پدربزرگ و مادربزرگ | grandparents | | Familie
+word: der Mann | مرد؛ شوهر | man; husband | Männer | Familie
+word: die Frau | زن؛ همسر | woman; wife | Frauen | Familie
+word: der Junge | پسر | boy | Jungen | Familie
+word: das Mädchen | دختر | girl | Mädchen | Familie
+word: das Baby | نوزاد، بچه | baby | Babys | Familie
+word: Wer ist das? | این کیه؟ | Who is that? | | Familie
+word: klein | کوچک؛ کوتاه‌قد | small, little; short | | Familie
+word: groß | بزرگ؛ قدبلند | big; tall | | Familie
+word: alt | پیر؛ (… ساله) | old | | Familie
+word: das Jahr | سال | year | Jahre | Familie
+word: Wie alt bist du? | چند سالته؟ | How old are you? | | Familie
+word: Wie geht's? | حالت چطوره؟ | How are you? | | Wie geht's?
+word: Wie geht es Ihnen? | حال شما چطور است؟ (رسمی) | How are you? (formal) | | Wie geht's?
+word: Und dir? | تو چطوری؟ | And you? | | Wie geht's?
+word: Und Ihnen? | شما چطورید؟ (رسمی) | And you? (formal) | | Wie geht's?
+word: Sehr gut | خیلی خوب | very well | | Wie geht's?
+word: Danke, gut | ممنون، خوبم | fine, thanks | | Wie geht's?
+word: Es geht | ای، بد نیستم | not too bad, so-so | | Wie geht's?
+word: so lala | نه خوب نه بد، ای بدک نیست | so-so | | Wie geht's?
+word: das Handy | گوشی موبایل | mobile phone | Handys | Medien
+word: das Smartphone | گوشی هوشمند | smartphone | Smartphones | Medien
+word: der Laptop | لپ‌تاپ | laptop | Laptops | Medien
+word: die App | اپلیکیشن، برنامه | app | Apps | Medien
+word: der Job | کار، شغل | job | Jobs | Arbeit
+word: arbeiten | کار کردن | to work | | Arbeit
+word: lernen | یاد گرفتن، درس خواندن | to learn, to study | | Arbeit
+word: der Friseur | آرایشگر (مرد) | hairdresser (male) | Friseure | Arbeit
+word: die Friseurin | آرایشگر (زن) | hairdresser (female) | Friseurinnen | Arbeit
+word: der Architekt | معمار (مرد) | architect (male) | Architekten | Arbeit
+word: die Architektin | معمار (زن) | architect (female) | Architektinnen | Arbeit
+word: der Kollege | همکار (مرد) | colleague (male) | Kollegen | Arbeit
+word: die Kollegin | همکار (زن) | colleague (female) | Kolleginnen | Arbeit
+word: der Chef | رئیس (مرد) | boss (male) | Chefs | Arbeit
+word: die Chefin | رئیس (زن) | boss (female) | Chefinnen | Arbeit
+word: die Studentin | دانشجو (زن) | student (female) | Studentinnen | Arbeit
+word: der Musiker | نوازنده، موسیقی‌دان (مرد) | musician (male) | Musiker | Arbeit
+word: die Musikerin | نوازنده، موسیقی‌دان (زن) | musician (female) | Musikerinnen | Arbeit
+word: der Verkäufer | فروشنده (مرد) | shop assistant (male) | Verkäufer | Arbeit
+word: die Verkäuferin | فروشنده (زن) | shop assistant (female) | Verkäuferinnen | Arbeit
+word: der Kursleiter | مدرّس، معلم کلاس (مرد) | course teacher (male) | Kursleiter | Arbeit
+word: die Kursleiterin | مدرّس، معلم کلاس (زن) | course teacher (female) | Kursleiterinnen | Arbeit
+word: elf | یازده | eleven | | Zahlen
+word: zwölf | دوازده | twelve | | Zahlen
+word: dreizehn | سیزده | thirteen | | Zahlen
+word: vierzehn | چهارده | fourteen | | Zahlen
+word: fünfzehn | پانزده | fifteen | | Zahlen
+word: sechzehn | شانزده | sixteen | | Zahlen
+word: siebzehn | هفده | seventeen | | Zahlen
+word: achtzehn | هجده | eighteen | | Zahlen
+word: neunzehn | نوزده | nineteen | | Zahlen
+word: zwanzig | بیست | twenty | | Zahlen
+word: einundzwanzig | بیست و یک | twenty-one | | Zahlen
+word: zweiundzwanzig | بیست و دو | twenty-two | | Zahlen
+word: dreißig | سی | thirty | | Zahlen
+word: einunddreißig | سی و یک | thirty-one | | Zahlen
+word: zweiunddreißig | سی و دو | thirty-two | | Zahlen
+word: vierzig | چهل | forty | | Zahlen
+word: fünfzig | پنجاه | fifty | | Zahlen
+word: sechzig | شصت | sixty | | Zahlen
+word: siebzig | هفتاد | seventy | | Zahlen
+word: achtzig | هشتاد | eighty | | Zahlen
+word: neunzig | نود | ninety | | Zahlen
+word: hundert | صد | a hundred | | Zahlen
+word: jetzt | الان، حالا | now | | Kleine Wörter
+word: okay | باشه، خوب | okay | | Kleine Wörter
+word: klar | حتماً، معلومه (Ja, klar!) | of course, sure | | Kleine Wörter
+word: genau | دقیقاً، درسته | exactly, that's right | | Kleine Wörter
+word: Viel Spaß | خوش بگذره! | have fun | | Kleine Wörter
+write: خانواده‌ات را معرفی کن: چه کسانی هستند، چند سال دارند و کجا زندگی می‌کنند؟ | Introduce your family: who they are, how old they are and where they live.
+write: یک پیام کوتاه به یک دوست بنویس: حالش را بپرس، از حال خودت بگو و خداحافظی کن. | Write a short message to a friend: ask how they are, say how you are and say goodbye.
+
+== 3 | Essen und Trinken | خوراکی‌ها و نوشیدنی‌ها، خرید، قیمت و مقدار | Food and drink, shopping, prices and quantities
+grammar: de-pronouns-sein-haben, de-present-stem-change, de-imperative, de-plural, de-word-order-v2, de-questions, de-quantities, de-frequency, de-sound-vowel-length, de-sound-ig
+topics: @food, @drinks, @fruits, @vegetables, @colors, @restaurant
+dialogues: supermarket, bakery, cafe, market-stall
+stories: Im Supermarkt; Auf dem Wochenmarkt
+word: das Obst | میوه | fruit | - | Obst und Gemüse
+word: die Banane | موز | banana | Bananen | Obst und Gemüse
+word: die Orange | پرتقال | orange | Orangen | Obst und Gemüse
+word: der Apfel | سیب | apple | Äpfel | Obst und Gemüse
+word: die Zitrone | لیمو ترش | lemon | Zitronen | Obst und Gemüse
+word: das Gemüse | سبزیجات، سبزی و صیفی | vegetables | - | Obst und Gemüse
+word: die Kartoffel | سیب‌زمینی | potato | Kartoffeln | Obst und Gemüse
+word: die Möhre | هویج | carrot | Möhren | Obst und Gemüse
+word: der Salat | سالاد؛ کاهو | salad; lettuce | Salate | Obst und Gemüse
+word: die Paprika | فلفل دلمه‌ای | pepper (vegetable) | Paprikas | Obst und Gemüse
+word: der Brokkoli | کلم بروکلی | broccoli | - | Obst und Gemüse
+word: trinken | نوشیدن، خوردن (نوشیدنی) | to drink | | Getränke
+word: das Getränk | نوشیدنی | drink | Getränke | Getränke
+word: das Wasser | آب | water | - | Getränke
+word: der Orangensaft | آب پرتقال | orange juice | Orangensäfte | Getränke
+word: der Apfelsaft | آب سیب | apple juice | Apfelsäfte | Getränke
+word: der Wein | شراب | wine | Weine | Getränke
+word: die Cola | نوشابه‌ی کولا | cola | Colas | Getränke
+word: die Milch | شیر | milk | - | Getränke
+word: der Milchkaffee | شیرقهوه | white coffee, milky coffee | Milchkaffees | Getränke
+word: das Lieblingsgetränk | نوشیدنی محبوب | favourite drink | Lieblingsgetränke | Getränke
+word: essen | خوردن، غذا خوردن | to eat | | Lebensmittel
+word: das Lebensmittel | مواد غذایی، خوراکی | food, groceries | Lebensmittel | Lebensmittel
+word: die Marmelade | مربا | jam | Marmeladen | Lebensmittel
+word: das Milchprodukt | فرآورده‌ی لبنی، لبنیات | dairy product | Milchprodukte | Lebensmittel
+word: der Käse | پنیر | cheese | - | Lebensmittel
+word: der Joghurt | ماست | yoghurt | Joghurts | Lebensmittel
+word: die Butter | کره | butter | - | Lebensmittel
+word: das Öl | روغن | oil | - | Lebensmittel
+word: der Reis | برنج | rice | - | Lebensmittel
+word: das Fleisch | گوشت | meat | - | Lebensmittel
+word: der Fisch | ماهی | fish | Fische | Lebensmittel
+word: das Hähnchen | مرغ (پخته)، جوجه | chicken | Hähnchen | Lebensmittel
+word: der Hamburger | همبرگر | hamburger | Hamburger | Lebensmittel
+word: das Brot | نان | bread | Brote | Lebensmittel
+word: die Lasagne | لازانیا | lasagne | Lasagnen | Lebensmittel
+word: das Croissant | کروسان | croissant | Croissants | Lebensmittel
+word: das Brötchen | نان گرد کوچک | bread roll | Brötchen | Lebensmittel
+word: der Toast | نان تست | toast | Toasts | Lebensmittel
+word: der Honig | عسل | honey | - | Lebensmittel
+word: das Ei | تخم‌مرغ | egg | Eier | Lebensmittel
+word: die Wurst | سوسیس، کالباس | sausage | Würste | Lebensmittel
+word: der Schinken | ژامبون | ham | - | Lebensmittel
+word: die Pommes | سیب‌زمینی سرخ‌کرده | chips, French fries | | Lebensmittel
+word: die Spaghetti | اسپاگتی | spaghetti | | Lebensmittel
+word: die Suppe | سوپ، آش | soup | Suppen | Lebensmittel
+word: der Zucker | شکر | sugar | - | Lebensmittel
+word: der Obstsalat | سالاد میوه | fruit salad | Obstsalate | Lebensmittel
+word: einkaufen | خرید کردن | to go shopping | | Einkaufen
+word: kaufen | خریدن | to buy | | Einkaufen
+word: brauchen | لازم داشتن، احتیاج داشتن | to need | | Einkaufen
+word: kosten | قیمت داشتن | to cost | | Einkaufen
+word: Was kostet das? | این چند است؟ قیمتش چنده؟ | How much is this? | | Einkaufen
+word: der Preis | قیمت | price | Preise | Einkaufen
+word: der Euro | یورو | euro | Euros | Einkaufen
+word: der Cent | سِنت | cent | Cents | Einkaufen
+word: billig | ارزان | cheap | | Einkaufen
+word: teuer | گران | expensive | | Einkaufen
+word: der Supermarkt | سوپرمارکت | supermarket | Supermärkte | Einkaufen
+word: der Markt | بازار، بازار روز | market | Märkte | Einkaufen
+word: die Einkaufsliste | فهرست خرید | shopping list | Einkaufslisten | Einkaufen
+word: das Angebot | حراج، پیشنهاد ویژه | special offer | Angebote | Einkaufen
+word: das Kilo | کیلو | kilo | | Wie viel?
+word: das Gramm | گرم | gram | Gramm | Wie viel?
+word: der Liter | لیتر | litre | Liter | Wie viel?
+word: die Flasche | بطری | bottle | Flaschen | Wie viel?
+word: das Stück | تکه، دانه، عدد | piece | Stücke | Wie viel?
+word: viel | زیاد | a lot, much | | Wie viel?
+word: wenig | کم | little, not much | | Wie viel?
+word: das Restaurant | رستوران | restaurant | Restaurants | Essen gehen
+word: der Koch | آشپز (مرد) | cook (male) | Köche | Essen gehen
+word: die Köchin | آشپز (زن) | cook (female) | Köchinnen | Essen gehen
+word: der Grill | کباب‌پز، گریل | grill | Grills | Essen gehen
+word: der Gast | مهمان | guest | Gäste | Essen gehen
+word: das Lieblingsessen | غذای محبوب | favourite food | Lieblingsessen | Essen gehen
+word: Das schmeckt mir | خوشم می‌آید (از مزه‌اش)، خوشمزه است | I like it (the taste) | | Essen gehen
+word: Was ist dein Lieblingsessen? | غذای محبوبت چیه؟ | What's your favourite food? | | Essen gehen
+word: Was noch? | دیگه چی؟ | What else? | | Essen gehen
+word: schreiben | نوشتن | to write | | Deutsch lernen
+word: Wie heißt das auf Deutsch? | این به آلمانی چی می‌شه؟ | What's that in German? | | Deutsch lernen
+word: Wie schreibt man das? | این چطور نوشته می‌شه؟ | How do you write that? | | Deutsch lernen
+word: Noch einmal, bitte | لطفاً یک بار دیگر | once more, please | | Deutsch lernen
+word: der Deutschlehrer | معلم آلمانی (مرد) | German teacher (male) | Deutschlehrer | Deutsch lernen
+word: die Deutschlehrerin | معلم آلمانی (زن) | German teacher (female) | Deutschlehrerinnen | Deutsch lernen
+word: richtig | درست، صحیح | right, correct | | Deutsch lernen
+word: nie | هرگز، هیچ‌وقت | never | | Wie oft?
+word: manchmal | گاهی، بعضی وقت‌ها | sometimes | | Wie oft?
+word: oft | اغلب، زیاد | often | | Wie oft?
+word: immer | همیشه | always | | Wie oft?
+word: frühstücken | صبحانه خوردن | to have breakfast | | Frühstück
+word: das Frühstück | صبحانه | breakfast | | Frühstück
+word: zum Frühstück | برای صبحانه، سر صبحانه | for breakfast | | Frühstück
+word: mit | با | with | | Frühstück
+word: haben | داشتن | to have | | Weitere Wörter
+word: kochen | آشپزی کردن، پختن | to cook | | Weitere Wörter
+word: sagen | گفتن | to say | | Weitere Wörter
+word: hören | شنیدن، گوش دادن | to hear, to listen | | Weitere Wörter
+word: gehen | رفتن | to go | | Weitere Wörter
+word: das Leben | زندگی | life | Leben | Weitere Wörter
+word: das Tier | حیوان | animal | Tiere | Weitere Wörter
+word: der Vegetarier | گیاه‌خوار (مرد) | vegetarian (male) | Vegetarier | Weitere Wörter
+word: die Vegetarierin | گیاه‌خوار (زن) | vegetarian (female) | Vegetarierinnen | Weitere Wörter
+word: vegetarisch | گیاهی، گیاه‌خواری | vegetarian | | Weitere Wörter
+word: gesund | سالم، مفید برای سلامتی | healthy | | Weitere Wörter
+word: typisch | معمولی، رایج؛ مخصوصِ | typical | | Weitere Wörter
+word: fit | سرحال، روی فرم | fit | | Weitere Wörter
+word: toll | عالی، فوق‌العاده | great | | Weitere Wörter
+word: wichtig | مهم | important | | Weitere Wörter
+word: der Familienvater | پدر خانواده | family man, father | Familienväter | Weitere Wörter
+word: der Tourist | گردشگر، توریست (مرد) | tourist (male) | Touristen | Weitere Wörter
+word: die Touristin | گردشگر، توریست (زن) | tourist (female) | Touristinnen | Weitere Wörter
+word: die Berlinerin | اهل برلین (زن) | Berliner (female) | Berlinerinnen | Weitere Wörter
+word: die Adresse | آدرس، نشانی | address | Adressen | Weitere Wörter
+word: die Webseite | وب‌سایت، صفحه‌ی اینترنتی | web page, website | Webseiten | Weitere Wörter
+word: der Tipp | توصیه، نکته | tip | Tipps | Weitere Wörter
+word: nur | فقط | only | | Weitere Wörter
+word: sehr | خیلی | very | | Weitere Wörter
+word: für | برای | for | | Weitere Wörter
+word: als | به‌عنوانِ (als Gast: به‌عنوان مهمان) | as | | Weitere Wörter
+word: wir | ما | we | | Weitere Wörter
+word: ihr | شما (جمع، خودمانی) | you (plural, informal) | | Weitere Wörter
+word: die Farbe | رنگ | colour | Farben | Farben
+word: die Lieblingsfarbe | رنگ محبوب | favourite colour | Lieblingsfarben | Farben
+word: der Regenbogen | رنگین‌کمان | rainbow | Regenbögen | Farben
+word: rot | قرمز | red | | Farben
+word: braun | قهوه‌ای | brown | | Farben
+word: gelb | زرد | yellow | | Farben
+word: blau | آبی | blue | | Farben
+word: schwarz | سیاه، مشکی | black | | Farben
+word: weiß | سفید | white | | Farben
+word: grün | سبز | green | | Farben
+word: lila | بنفش | purple | | Farben
+write: صبحانه‌ات را توصیف کن: چه می‌خوری و چه می‌نوشی؟ هر چند وقت یک بار؟ (immer، oft، manchmal، nie) | Describe your breakfast: what do you eat and drink, and how often? (immer, oft, manchmal, nie)
+write: یک فهرست خرید برای یک مهمانی کوچک بنویس، با مقدار هر چیز (یک کیلو، دو بطری …). | Write a shopping list for a small party, with a quantity for each item (one kilo, two bottles …).
+
+== 4 | Mein Leben | شغل، ساعت، روال روزانه و وسایل اداره | Jobs, telling the time, daily routine and office things
+grammar: de-present-stem-change, de-separable-verbs, de-es-gibt-man, de-negation, de-nominative-accusative, de-time-prepositions, de-time-date, de-numbers, de-jobs, de-prep-accusative
+topics: @jobs, @time, @office, @routine
+dialogues: first-day-at-work, making-plans, classroom-questions, jobs-working-hours
+stories: Mein Tag; Der erste Arbeitstag
+word: Was bist du von Beruf? | شغلت چیه؟ | What do you do for a living? | | Beruf
+word: der Beruf | شغل، حرفه | job, profession | Berufe | Beruf
+word: die Arbeit | کار، محل کار | work | Arbeiten | Beruf
+word: arbeiten | کار کردن | to work | | Beruf
+word: arbeitslos | بیکار | unemployed | | Beruf
+word: selbstständig | خویش‌فرما، دارای کار آزاد | self-employed | | Beruf
+word: die Firma | شرکت | company, firm | Firmen | Beruf
+word: bei | در، پیشِ (bei einer Firma: در یک شرکت) | at, for (bei einer Firma: at a company) | | Beruf
+word: die Visitenkarte | کارت ویزیت | business card | Visitenkarten | Beruf
+word: der Polizist | پلیس، مأمور پلیس (مرد) | police officer (male) | Polizisten | Beruf
+word: die Polizistin | پلیس، مأمور پلیس (زن) | police officer (female) | Polizistinnen | Beruf
+word: der Manager | مدیر (مرد) | manager (male) | Manager | Beruf
+word: die Managerin | مدیر (زن) | manager (female) | Managerinnen | Beruf
+word: der IT-Ingenieur | مهندس فناوری اطلاعات (مرد) | IT engineer (male) | IT-Ingenieure | Beruf
+word: die IT-Ingenieurin | مهندس فناوری اطلاعات (زن) | IT engineer (female) | IT-Ingenieurinnen | Beruf
+word: der Taxifahrer | راننده‌ی تاکسی (مرد) | taxi driver (male) | Taxifahrer | Beruf
+word: die Taxifahrerin | راننده‌ی تاکسی (زن) | taxi driver (female) | Taxifahrerinnen | Beruf
+word: der Rentner | بازنشسته (مرد) | pensioner (male) | Rentner | Beruf
+word: die Rentnerin | بازنشسته (زن) | pensioner (female) | Rentnerinnen | Beruf
+word: das Studium | تحصیل در دانشگاه | studies (at university) | Studien | Beruf
+word: die Kantine | سلف‌سرویس، غذاخوری محل کار | canteen | Kantinen | Beruf
+word: wann | کی؟ چه وقت؟ | when | | Termine
+word: um | ساعتِ (um acht Uhr: ساعت هشت) | at (a time: um acht Uhr) | | Termine
+word: Wie spät ist es? | ساعت چند است؟ | What time is it? | | Termine
+word: die Uhr | ساعت (وسیله)؛ ساعت … (acht Uhr: ساعت هشت) | clock, watch; o'clock | Uhren | Termine
+word: die Uhrzeit | ساعت، وقت (روز) | time (of day) | Uhrzeiten | Termine
+word: offiziell | رسمی | official | | Termine
+word: vor | قبل از، … مانده به (Viertel vor acht: یک ربع به هشت) | before, to (Viertel vor acht: quarter to eight) | | Termine
+word: nach | بعد از، … گذشته (Viertel nach acht: هشت و ربع) | after, past (Viertel nach acht: quarter past eight) | | Termine
+word: das Viertel | ربع | quarter | Viertel | Termine
+word: halb | نیم (halb acht: هفت و نیم) | half (halb acht: half past seven) | | Termine
+word: der Termin | قرار، وقت (ملاقات) | appointment | Termine | Termine
+word: der Tag | روز | day | Tage | Termine
+word: der Monat | ماه | month | Monate | Termine
+word: die Party | مهمانی، جشن | party | Partys | Termine
+word: tausend | هزار | a thousand | | Termine
+word: was | چه؟ چی؟ | what | | Nicht verstehen
+word: nicht | نه، نـ (فعل منفی) | not | | Nicht verstehen
+word: man | (ضمیر کلی) آدم، کسی، می‌… (Wie sagt man das? چطور می‌گویند؟) | one, you, people | | Nicht verstehen
+word: bedeuten | معنی دادن | to mean | | Nicht verstehen
+word: der Text | متن | text | Texte | Nicht verstehen
+word: Wie heißt das auf Deutsch? | این به آلمانی چی می‌شه؟ | What's that in German? | | Nicht verstehen
+word: Wie sagt man das auf Deutsch? | این را به آلمانی چطور می‌گویند؟ | How do you say that in German? | | Nicht verstehen
+word: Wie schreibt man das? | این چطور نوشته می‌شه؟ | How do you write that? | | Nicht verstehen
+word: Ein bisschen langsamer, bitte | لطفاً کمی آهسته‌تر | a bit slower, please | | Nicht verstehen
+word: Schau mal | ببین! نگاه کن! | look! | | Nicht verstehen
+word: die Schere | قیچی | scissors | Scheren | Dinge
+word: der Kamm | شانه (مو) | comb | Kämme | Dinge
+word: die Bürste | برس | brush | Bürsten | Dinge
+word: das T-Shirt | تی‌شرت | T-shirt | T-Shirts | Dinge
+word: die Küche | آشپزخانه | kitchen | Küchen | Dinge
+word: der Herd | اجاق گاز، اجاق | cooker, stove | Herde | Dinge
+word: der Topf | قابلمه | pot, saucepan | Töpfe | Dinge
+word: der Schraubenzieher | پیچ‌گوشتی | screwdriver | Schraubenzieher | Dinge
+word: die Zange | انبردست | pliers | Zangen | Dinge
+word: das Büro | دفتر کار، اداره | office | Büros | Im Büro
+word: der Drucker | چاپگر، پرینتر | printer | Drucker | Im Büro
+word: der USB-Stick | فلش (USB) | USB stick | USB-Sticks | Im Büro
+word: die Maus | موس (کامپیوتر)؛ موش | mouse | Mäuse | Im Büro
+word: die Software | نرم‌افزار | software | Softwares | Im Büro
+word: der Support | پشتیبانی (فنی) | (technical) support | - | Im Büro
+word: das Tablet | تبلت | tablet | Tablets | Im Büro
+word: telefonieren | تلفنی صحبت کردن | to phone, to talk on the phone | | Kommunizieren
+word: anrufen | زنگ زدن، تلفن کردن | to call, to ring | | Kommunizieren
+word: das Telefon | تلفن | telephone | Telefone | Kommunizieren
+word: das Telefongespräch | مکالمه‌ی تلفنی | phone call | Telefongespräche | Kommunizieren
+word: die SMS | پیامک، اس‌ام‌اس | text message | SMS | Kommunizieren
+word: das Internet | اینترنت | internet | - | Kommunizieren
+word: checken | چک کردن، بررسی کردن (E-Mails checken: ایمیل‌ها را چک کردن) | to check | | Kommunizieren
+word: der Chat | چت | chat | Chats | Kommunizieren
+word: der Status | وضعیت | status | | Kommunizieren
+word: der Tarif | تعرفه، طرح (تلفن) | tariff, plan | Tarife | Kommunizieren
+word: die Flatrate | بسته‌ی نامحدود | flat rate | Flatrates | Kommunizieren
+word: inklusive | شاملِ، با احتساب | included, including | | Kommunizieren
+word: ohne | بدون | without | | Kommunizieren
+word: wie viele | چند تا؟ | how many | | Kommunizieren
+word: die Show | برنامه (رادیو یا تلویزیون)، شو | show | Shows | Radio
+word: der Podcast | پادکست | podcast | Podcasts | Radio
+word: das Radio | رادیو | radio | Radios | Radio
+word: das Interview | مصاحبه | interview | Interviews | Radio
+word: der Partner | شریک؛ همسر، پارتنر (مرد) | partner (male) | Partner | Radio
+word: die Partnerin | شریک؛ همسر، پارتنر (زن) | partner (female) | Partnerinnen | Radio
+word: aufstehen | (از خواب) بیدار شدن و بلند شدن | to get up | | Alltag
+word: das Licht | چراغ، نور | light | Lichter | Alltag
+word: anmachen | روشن کردن | to switch on | | Alltag
+word: ausmachen | خاموش کردن | to switch off | | Alltag
+word: duschen | دوش گرفتن | to shower | | Alltag
+word: anziehen | پوشیدن | to put on (clothes) | | Alltag
+word: einsteigen | سوار شدن | to get on, to get in | | Alltag
+word: aussteigen | پیاده شدن | to get off, to get out | | Alltag
+word: die U-Bahn | مترو | underground, subway | U-Bahnen | Alltag
+word: nehmen | برداشتن؛ (اتوبوس و …) گرفتن، سوار شدن | to take | | Alltag
+word: anfangen | شروع کردن، شروع شدن | to start, to begin | | Alltag
+word: die Pause | استراحت، زنگ تفریح | break | Pausen | Alltag
+word: abholen | (کسی را) آوردن، دنبالِ کسی رفتن | to pick up, to collect | | Alltag
+word: der Kindergarten | مهدکودک | nursery school, kindergarten | Kindergärten | Alltag
+word: das Kind | بچه، کودک | child | Kinder | Alltag
+word: lernen | یاد گرفتن، درس خواندن | to learn, to study | | Alltag
+word: schlafen | خوابیدن | to sleep | | Alltag
+write: یک روز معمولی‌ات را از صبح تا شب با ساعت‌ها بنویس (Ich stehe um … auf). | Write about a normal day of yours from morning to night, with the times (Ich stehe um … auf).
+write: پروفایل کوتاهی برای یک سایت کاریابی بنویس: شغلت چیست، کجا کار می‌کنی و از چه ساعتی تا چه ساعتی؟ | Write a short profile of yourself for a job website: what your job is, where you work and from what time to what time.
+
+== 5 | Freizeit | سرگرمی‌ها، آخر هفته و روزهای هفته | Hobbies, the weekend and the days of the week
+grammar: de-separable-verbs, de-modal-verbs, de-word-order-v2, de-time-prepositions, de-gern-moegen, de-time-date, de-frequency, de-times-of-day, de-sound-vowel-length
+topics: @weekdays, @months, @time, @sports, @music
+dialogues: making-plans, weekend-plans
+stories: Ein Abend mit Freunden
+word: schwimmen | شنا کردن | to swim | | Sport
+word: wandern | پیاده‌روی در طبیعت، کوه‌پیمایی کردن | to hike | | Sport
+word: walken | تند راه رفتن (ورزشی) | to power-walk | | Sport
+word: snowboarden | اسنوبورد سواری کردن | to snowboard | | Sport
+word: Rad fahren | دوچرخه‌سواری کردن | to cycle, to ride a bike | | Sport
+word: das Rad | دوچرخه؛ چرخ | bike; wheel | Räder | Sport
+word: Golf spielen | گلف بازی کردن | to play golf | | Sport
+word: Tennis spielen | تنیس بازی کردن | to play tennis | | Sport
+word: das Aerobic | ایروبیک | aerobics | - | Sport
+word: der Kurs | دوره، کلاس | course, class | Kurse | Sport
+word: das Fitness-Studio | باشگاه بدنسازی | gym | Fitness-Studios | Sport
+word: der Pool | استخر | pool | Pools | Sport
+word: der Trainer | مربی (مرد) | coach, trainer (male) | Trainer | Sport
+word: wohin | به کجا؟ | where (to) | | Ausgehen
+word: gehen | رفتن | to go | | Ausgehen
+word: tanzen | رقصیدن | to dance | | Ausgehen
+word: treffen | دیدن، ملاقات کردن | to meet | | Ausgehen
+word: besuchen | دیدن کردن از، به دیدنِ کسی رفتن | to visit | | Ausgehen
+word: einladen | دعوت کردن | to invite | | Ausgehen
+word: feiern | جشن گرفتن | to celebrate, to party | | Ausgehen
+word: das Kino | سینما | cinema | Kinos | Ausgehen
+word: die Disco | دیسکو | disco | Discos | Ausgehen
+word: der Club | کلاب؛ باشگاه | club | Clubs | Ausgehen
+word: die Bar | بار، کافه | bar | Bars | Ausgehen
+word: das Konzert | کنسرت | concert | Konzerte | Ausgehen
+word: das Theater | تئاتر | theatre | Theater | Ausgehen
+word: der Film | فیلم | film | Filme | Ausgehen
+word: die Freizeit | وقت آزاد، اوقات فراغت | free time | - | Freizeit
+word: der Stress | استرس، فشار کار | stress | - | Freizeit
+word: der Spaß | لذت، شوخی | fun | Späße | Freizeit
+word: Das macht Spaß | کیف می‌دهد، خوش می‌گذرد | that's fun | | Freizeit
+word: der Park | پارک | park | Parks | Freizeit
+word: die Sauna | سونا | sauna | Saunas | Freizeit
+word: spielen | بازی کردن؛ (ساز) زدن | to play | | Freizeit
+word: das Klavier | پیانو | piano | Klaviere | Freizeit
+word: fernsehen | تلویزیون تماشا کردن | to watch TV | | Freizeit
+word: lesen | خواندن، مطالعه کردن | to read | | Freizeit
+word: chillen | لم دادن، استراحت کردن (خودمانی) | to chill (out) | | Freizeit
+word: relaxen | آرامش گرفتن، استراحت کردن | to relax | | Freizeit
+word: zu Hause | در خانه | at home | | Freizeit
+word: die Leute | مردم، آدم‌ها | people | | Freizeit
+word: das Foto | عکس | photo | Fotos | Freizeit
+word: die Idee | فکر، ایده | idea | Ideen | Freizeit
+word: das Computerspiel | بازی کامپیوتری | computer game | Computerspiele | Internet
+word: posten | پست گذاشتن (در شبکه‌های اجتماعی) | to post | | Internet
+word: surfen | (در اینترنت) گشتن؛ موج‌سواری کردن | to surf | | Internet
+word: das Programm | برنامه | programme | Programme | Internet
+word: der Montag | دوشنبه | Monday | Montage | Wochentage
+word: der Dienstag | سه‌شنبه | Tuesday | Dienstage | Wochentage
+word: der Mittwoch | چهارشنبه | Wednesday | Mittwoche | Wochentage
+word: der Donnerstag | پنجشنبه | Thursday | Donnerstage | Wochentage
+word: der Freitag | جمعه | Friday | Freitage | Wochentage
+word: der Samstag | شنبه | Saturday | Samstage | Wochentage
+word: der Sonntag | یکشنبه | Sunday | Sonntage | Wochentage
+word: am | در (am Montag: دوشنبه) | on (am Montag: on Monday) | | Wochentage
+word: der Januar | ژانویه | January | | Monate
+word: der Februar | فوریه | February | | Monate
+word: der März | مارس | March | | Monate
+word: der April | آوریل | April | | Monate
+word: der Mai | مه | May | | Monate
+word: der Juni | ژوئن | June | | Monate
+word: der Juli | ژوئیه | July | | Monate
+word: der August | اوت | August | | Monate
+word: der September | سپتامبر | September | | Monate
+word: der Oktober | اکتبر | October | | Monate
+word: der November | نوامبر | November | | Monate
+word: der Dezember | دسامبر | December | | Monate
+word: die Sekunde | ثانیه | second | Sekunden | Zeitangaben
+word: die Minute | دقیقه | minute | Minuten | Zeitangaben
+word: die Stunde | ساعت (مدت زمان) | hour | Stunden | Zeitangaben
+word: die Woche | هفته | week | Wochen | Zeitangaben
+word: das Jahr | سال | year | Jahre | Zeitangaben
+word: das Wochenende | آخر هفته | weekend | Wochenenden | Zeitangaben
+word: Was machst du am Wochenende? | آخر هفته چه کار می‌کنی؟ | What are you doing at the weekend? | | Zeitangaben
+word: rund um die Uhr | شبانه‌روزی | around the clock | | Zeitangaben
+word: öffnen | باز کردن، باز شدن | to open | | Zeitangaben
+word: schließen | بستن، بسته شدن | to close | | Zeitangaben
+word: gleich | الان، همین حالا، زود | right away, in a moment | | Zeitangaben
+word: jetzt | الان، حالا | now | | Zeitangaben
+word: morgens | صبح‌ها | in the morning | | Zeitangaben
+word: vormittags | پیش از ظهرها | in the morning (before noon) | | Zeitangaben
+word: mittags | ظهرها | at midday | | Zeitangaben
+word: nachmittags | بعدازظهرها | in the afternoon | | Zeitangaben
+word: abends | عصرها، شب‌ها | in the evening | | Zeitangaben
+word: nachts | شب‌ها (دیروقت) | at night | | Zeitangaben
+word: das Krankenhaus | بیمارستان | hospital | Krankenhäuser | Arbeiten
+word: der Arzt | پزشک، دکتر (مرد) | doctor (male) | Ärzte | Arbeiten
+word: der Doktor | دکتر | doctor | Doktoren | Arbeiten
+word: die Krankenschwester | پرستار (زن) | nurse | Krankenschwestern | Arbeiten
+word: die Tankstelle | پمپ بنزین | petrol station | Tankstellen | Arbeiten
+word: das Call-Center | مرکز تماس | call centre | Call-Center | Arbeiten
+word: der Flughafen | فرودگاه | airport | Flughäfen | Arbeiten
+word: der Airport | فرودگاه | airport | Airports | Arbeiten
+word: die Polizei | پلیس، اداره‌ی پلیس | police | - | Arbeiten
+word: das Meeting | جلسه | meeting | Meetings | Arbeiten
+word: organisieren | ترتیب دادن، سازمان دادن | to organise | | Arbeiten
+word: tanken | بنزین زدن | to fill up (with petrol) | | Arbeiten
+word: das Problem | مشکل | problem | Probleme | Arbeiten
+word: können | توانستن | can, to be able to | | Weitere Wörter
+word: müssen | مجبور بودن، باید | must, to have to | | Weitere Wörter
+word: wissen | دانستن | to know (a fact) | | Weitere Wörter
+word: kennen | شناختن | to know (a person, a place) | | Weitere Wörter
+word: aufräumen | مرتب کردن، جمع و جور کردن | to tidy up | | Weitere Wörter
+word: waschen | شستن | to wash | | Weitere Wörter
+word: die Wohnung | آپارتمان، خانه | flat, apartment | Wohnungen | Weitere Wörter
+word: noch | هنوز؛ باز هم | still; more | | Weitere Wörter
+word: noch nicht | هنوز نه | not yet | | Weitere Wörter
+word: Das stimmt | درسته | that's right | | Weitere Wörter
+word: falsch | غلط، اشتباه | wrong | | Weitere Wörter
+word: kurz | کوتاه | short | | Weitere Wörter
+word: lang | بلند، طولانی | long | | Weitere Wörter
+word: schrecklich | وحشتناک | terrible | | Weitere Wörter
+word: plus | به‌علاوه | plus | | Weitere Wörter
+word: minus | منها | minus | | Weitere Wörter
+word: die Grammatik | دستور زبان | grammar | | Weitere Wörter
+write: بنویس آخر هفته‌ها چه کارهایی دوست داری بکنی و چه کارهایی باید بکنی (gern، können، müssen). | Write what you like doing at the weekend and what you have to do (gern, können, müssen).
+write: یک دوست را برای یک برنامه دعوت کن: چه روزی، چه ساعتی و کجا؟ | Invite a friend to do something with you: which day, what time and where?
+
+== 6 | Meine Stadt, meine Wohnung | شهر و روستا، خانه، اتاق‌ها و اسباب خانه | Town and country, your flat, rooms and furniture
+grammar: de-ja-nein-doch, de-place-prepositions, de-es-gibt-man, de-a1-dativ-prep, de-adjectives-sein, de-sound-diphthongs, de-two-way-prepositions, de-dative
+topics: @home, @city, @stay, @townandcountry
+dialogues: flat-viewing, address-registration, landlord-repair, flat-for-rent
+stories: Eine neue Wohnung; Die Anmeldung; Der Hund von nebenan
+word: das Haus | خانه؛ ساختمان | house; building | Häuser | Gebäude
+word: das Geschäft | مغازه، فروشگاه | shop | Geschäfte | Gebäude
+word: die Bank | بانک | bank | Banken | Gebäude
+word: die Kirche | کلیسا | church | Kirchen | Gebäude
+word: die Schule | مدرسه | school | Schulen | Gebäude
+word: das Café | کافه | café | Cafés | Gebäude
+word: der Bahnhof | ایستگاه قطار | station | Bahnhöfe | Gebäude
+word: die Bäckerei | نانوایی | bakery | Bäckereien | Gebäude
+word: das Schloss | قصر، کاخ | castle, palace | Schlösser | Gebäude
+word: interessant | جالب | interesting | | Gebäude
+word: langweilig | خسته‌کننده، کسل‌کننده | boring | | Gebäude
+word: modern | مدرن، امروزی | modern | | Gebäude
+word: schön | زیبا، قشنگ | beautiful, nice | | Gebäude
+word: hässlich | زشت | ugly | | Gebäude
+word: neu | نو، جدید | new | | Gebäude
+word: alt | قدیمی، کهنه | old | | Gebäude
+word: wunderschön | خیلی زیبا | wonderful, very beautiful | | Gebäude
+word: praktisch | کاربردی، به‌دردبخور | practical | | Gebäude
+word: rechts | راست، سمت راست | on the right | | Wo ist das?
+word: links | چپ، سمت چپ | on the left | | Wo ist das?
+word: oben | بالا | at the top, upstairs | | Wo ist das?
+word: unten | پایین | at the bottom, downstairs | | Wo ist das?
+word: weit | دور | far | | Wo ist das?
+word: bei | نزدیکِ (شهری) | near (a town) | | Wo ist das?
+word: nach | به (شهر یا کشور: nach Berlin) | to (a town or country: nach Berlin) | | Wo ist das?
+word: suchen | دنبالِ … گشتن، جستجو کردن | to look for | | Wo ist das?
+word: das Land | روستا، بیرون از شهر (auf dem Land) | countryside (auf dem Land: in the country) | - | Orte
+word: auf dem Land | در روستا، بیرون از شهر | in the country | | Orte
+word: die Stadt | شهر | city, town | Städte | Orte
+word: das Dorf | روستا، ده | village | Dörfer | Orte
+word: das Zentrum | مرکز شهر | centre | Zentren | Orte
+word: die Straße | خیابان | street, road | Straßen | Orte
+word: die S-Bahn | قطار شهری | suburban train | S-Bahnen | Orte
+word: die U-Bahn | مترو | underground, subway | U-Bahnen | Orte
+word: der Stadtpark | پارک شهر | city park | Stadtparks | Orte
+word: die Parkbank | نیمکت پارک | park bench | Parkbänke | Orte
+word: der Baum | درخت | tree | Bäume | Orte
+word: der Lieblingsplatz | جای محبوب | favourite place | Lieblingsplätze | Orte
+word: der Traumort | جای رؤیایی | dream place | Traumorte | Orte
+word: die Hauptstadt | پایتخت | capital (city) | Hauptstädte | Orte
+word: es gibt | هست، وجود دارد | there is, there are | | Orte
+word: gratis | مجانی، رایگان | free (of charge) | | Orte
+word: grillen | کباب کردن، باربیکیو کردن | to barbecue, to grill | | Orte
+word: skaten | اسکیت‌سواری کردن | to skate | | Orte
+word: der Single | آدم مجرد | single (person) | Singles | Leute
+word: die Person | نفر، شخص | person | Personen | Leute
+word: willkommen | خوش آمدید | welcome | | Leute
+word: doch | چرا (جواب مثبت به سؤال منفی) | yes (answer to a negative question) | | Leute
+word: Sieh mal | ببین! نگاه کن! | look! | | Leute
+word: das Zimmer | اتاق | room | Zimmer | Zimmer
+word: das Wohnzimmer | اتاق نشیمن، پذیرایی | living room | Wohnzimmer | Zimmer
+word: das Schlafzimmer | اتاق خواب | bedroom | Schlafzimmer | Zimmer
+word: das Gästezimmer | اتاق مهمان | guest room | Gästezimmer | Zimmer
+word: das Bad | حمام | bathroom | Bäder | Zimmer
+word: die Küche | آشپزخانه | kitchen | Küchen | Zimmer
+word: das WC | دستشویی، توالت | toilet | WCs | Zimmer
+word: die Etage | طبقه | floor, storey | Etagen | Zimmer
+word: die Möbel | مبلمان، اسباب و اثاثیه | furniture | | Möbel
+word: der Fernseher | تلویزیون | television (set) | Fernseher | Möbel
+word: die Couch | کاناپه | couch | Couches | Möbel
+word: das Sofa | مبل، کاناپه | sofa | Sofas | Möbel
+word: der Tisch | میز | table | Tische | Möbel
+word: der Stuhl | صندلی | chair | Stühle | Möbel
+word: der Schrank | کمد | cupboard, wardrobe | Schränke | Möbel
+word: die Lampe | چراغ، لامپ | lamp | Lampen | Möbel
+word: das Bild | تصویر، تابلو | picture | Bilder | Möbel
+word: das Bett | تخت | bed | Betten | Möbel
+word: die Mikrowelle | مایکروویو | microwave | Mikrowellen | Möbel
+word: der Kühlschrank | یخچال | fridge | Kühlschränke | Möbel
+word: die Dusche | دوش (حمام) | shower | Duschen | Möbel
+word: die Wohnung | آپارتمان، خانه | flat, apartment | Wohnungen | Wohnen
+word: das Appartement | آپارتمان کوچک | small flat, studio | Appartements | Wohnen
+word: die WG | خانه‌ی اشتراکی (هم‌خانه‌ها) | flat share | WGs | Wohnen
+word: die Miete | اجاره، کرایه‌ی خانه | rent | Mieten | Wohnen
+word: der Balkon | بالکن | balcony | Balkone | Wohnen
+word: der Garten | باغچه، باغ | garden | Gärten | Wohnen
+word: die Garage | پارکینگ، گاراژ | garage | Garagen | Wohnen
+word: hell | روشن، پرنور | bright, light | | Wohnen
+word: dunkel | تاریک | dark | | Wohnen
+word: laut | پرسروصدا؛ بلند (صدا) | noisy, loud | | Wohnen
+word: ruhig | آرام، ساکت | quiet | | Wohnen
+write: خانه‌ات را توصیف کن: چند اتاق دارد، چه چیزهایی در هر اتاق هست و آن را دوست داری یا نه؟ | Describe your home: how many rooms it has, what is in each room and whether you like it.
+write: محله‌ات را معرفی کن: نزدیک خانه‌ات چه چیزهایی هست؟ (Es gibt …) | Describe your neighbourhood: what is there near your home? (Es gibt …)
+
+== 7 | Wie, wo und wann? | آب و هوا، تاریخ، تحصیلات و زندگی‌نامه | Weather, dates, education and your CV
+grammar: de-time-date, de-time-prepositions, de-place-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-weather-regions-born, de-times-of-day, de-perfekt, de-praeteritum-basic
+topics: @weather, @months, @personal
+dialogues: weather-small-talk, personal-details-phone, language-course, last-weekend
+stories: Eine Jacke für den Winter; Ein Konto eröffnen
+word: das Wetter | هوا، وضع هوا | weather | - | Wetter
+word: Wie ist das Wetter? | هوا چطور است؟ | What's the weather like? | | Wetter
+word: die Sonne | خورشید، آفتاب | sun | - | Wetter
+word: sonnig | آفتابی | sunny | | Wetter
+word: der Regen | باران | rain | - | Wetter
+word: regnen | باران آمدن | to rain | | Wetter
+word: der Schnee | برف | snow | - | Wetter
+word: schneien | برف آمدن | to snow | | Wetter
+word: die Wolke | ابر | cloud | Wolken | Wetter
+word: bewölkt | ابری | cloudy | | Wetter
+word: bei Wind und Wetter | در هر هوایی | in all weathers | | Wetter
+word: der Grad | درجه | degree | | Wetter
+word: warm | گرم | warm | | Wetter
+word: kühl | خنک | cool | | Wetter
+word: kalt | سرد | cold | | Wetter
+word: heiß | داغ، خیلی گرم | hot | | Wetter
+word: schlecht | بد | bad | | Wetter
+word: schön | خوب، قشنگ | nice, beautiful | | Wetter
+word: scheinen | تابیدن | to shine | | Wetter
+word: die Temperatur | دما | temperature | Temperaturen | Wetter
+word: die Wettervorhersage | پیش‌بینی هوا | weather forecast | Wettervorhersagen | Wetter
+word: richtig | حسابی، واقعاً | really (richtig kalt) | | Wetter
+word: über | بیش از، بالای | over, more than | | Wetter
+word: bis | تا | up to, until | | Wetter
+word: plus | مثبت، به‌علاوه | plus | | Wetter
+word: minus | منفی، منها | minus | | Wetter
+word: Stimmt! | درسته! | That's right! | | Wetter
+word: Wie war dein Wochenende? | آخر هفته‌ات چطور بود؟ | How was your weekend? | | Wetter
+word: oje | ای وای | oh dear | | Wetter
+word: zum Glück | خوشبختانه | luckily | | Wetter
+word: Ich auch. | من هم همین‌طور. | Me too. | | Wetter
+word: der Norden | شمال | north | - | Himmelsrichtungen
+word: der Süden | جنوب | south | - | Himmelsrichtungen
+word: der Westen | غرب | west | - | Himmelsrichtungen
+word: der Osten | شرق | east | - | Himmelsrichtungen
+word: der Lebenslauf | رزومه، شرح حال | CV | Lebensläufe | Über mich
+word: leben | زندگی کردن | to live | | Über mich
+word: Wann bist du geboren? | کی به دنیا آمدی؟ | When were you born? | | Über mich
+word: Wo bist du geboren? | کجا به دنیا آمدی؟ | Where were you born? | | Über mich
+word: geboren | متولد، به دنیا آمده | born | | Über mich
+word: das Geburtsdatum | تاریخ تولد | date of birth | Geburtsdaten | Über mich
+word: der Geburtstag | تولد، روز تولد | birthday | Geburtstage | Über mich
+word: erste | اول، اولین | first | | Über mich
+word: der Geburtsort | محل تولد | place of birth | Geburtsorte | Über mich
+word: der Zentimeter | سانتی‌متر | centimetre | Zentimeter | Über mich
+word: groß | بزرگ؛ قدبلند | big; tall | | Über mich
+word: der Familienstand | وضعیت تأهل | marital status | - | Über mich
+word: ledig | مجرد | single (not married) | | Über mich
+word: verheiratet | متأهل | married | | Über mich
+word: der Vorname | نام کوچک | first name | Vornamen | Über mich
+word: der Nachname | نام خانوادگی | surname | Nachnamen | Über mich
+word: die Straße | خیابان | street | Straßen | Über mich
+word: die Hausnummer | پلاک خانه | house number | Hausnummern | Über mich
+word: die Postleitzahl | کد پستی | postcode | Postleitzahlen | Über mich
+word: die Handynummer | شماره‌ی موبایل | mobile number | Handynummern | Über mich
+word: die Unterschrift | امضا | signature | Unterschriften | Über mich
+word: unterschreiben | امضا کردن | to sign | | Über mich
+word: ausfüllen | پر کردن (فرم) | to fill in | | Über mich
+word: die Großeltern | پدربزرگ و مادربزرگ | grandparents | | Über mich
+word: das Interesse | علاقه | interest | Interessen | Über mich
+word: die Fremdsprache | زبان خارجی | foreign language | Fremdsprachen | Über mich
+word: Französisch | زبان فرانسوی | French (language) | | Über mich
+word: übersetzen | ترجمه کردن | to translate | | Über mich
+word: dolmetschen | ترجمه‌ی شفاهی کردن | to interpret | | Über mich
+word: seit | از (… تا حالا) | since, for | | Über mich
+word: die Hauptstadt | پایتخت | capital (city) | Hauptstädte | Über mich
+word: das Gramm | گرم | gram | Gramm | Über mich
+word: die Schule | مدرسه | school | Schulen | Schule und Studium
+word: der Kindergarten | مهدکودک | kindergarten | Kindergärten | Schule und Studium
+word: das Gymnasium | دبیرستان | secondary school (Gymnasium) | Gymnasien | Schule und Studium
+word: das Abitur | دیپلم دبیرستان (آلمان) | school-leaving exam (Abitur) | | Schule und Studium
+word: die Matura | دیپلم دبیرستان (اتریش و سوئیس) | school-leaving exam (Austria, Switzerland) | - | Schule und Studium
+word: die Universität | دانشگاه | university | Universitäten | Schule und Studium
+word: das Studium | تحصیل در دانشگاه | university studies | Studien | Schule und Studium
+word: studieren | در دانشگاه درس خواندن | to study (at university) | | Schule und Studium
+word: besuchen | رفتن به (مدرسه)؛ دیدن کردن | to attend; to visit | | Schule und Studium
+word: lernen | یاد گرفتن، درس خواندن | to learn | | Schule und Studium
+word: machen | انجام دادن؛ (مدرک) گرفتن | to do, to make | | Schule und Studium
+word: wohnen | زندگی کردن، ساکن بودن | to live (somewhere) | | Schule und Studium
+word: der Praktikant | کارآموز | intern, trainee | Praktikanten | Schule und Studium
+word: der Morgen | صبح | morning | Morgen | Wann?
+word: der Vormittag | پیش از ظهر | (late) morning | Vormittage | Wann?
+word: der Mittag | ظهر | midday, noon | Mittage | Wann?
+word: der Nachmittag | بعدازظهر | afternoon | Nachmittage | Wann?
+word: der Abend | عصر، شب | evening | Abende | Wann?
+word: die Nacht | شب | night | Nächte | Wann?
+word: in der Nacht | شب، در شب | at night | | Wann?
+word: am Morgen | صبح، در صبح | in the morning | | Wann?
+word: am Vormittag | پیش از ظهر، قبل از ظهر | in the (late) morning | | Wann?
+word: am Abend | عصر، سرِ شب | in the evening | | Wann?
+word: die Tageszeit | وقت روز (صبح، ظهر، شب) | time of day | Tageszeiten | Wann?
+word: gestern | دیروز | yesterday | | Wann?
+word: heute | امروز | today | | Wann?
+word: das Wochenende | آخر هفته | weekend | Wochenenden | Wann?
+word: der Lieblingsmonat | ماه محبوب | favourite month | Lieblingsmonate | Wann?
+word: das Datum | تاریخ | date | Daten | Wann?
+word: das Jahr | سال | year | Jahre | Wann?
+word: die Jahreszahl | سال (به عدد) | year (as a number) | Jahreszahlen | Wann?
+word: der Kalender | تقویم | calendar | Kalender | Wann?
+word: zwischen | بین | between | | Reisen
+word: schnell | سریع، تند | fast | | Reisen
+word: langsam | آهسته | slow | | Reisen
+word: die Autobahn | بزرگراه، اتوبان | motorway | Autobahnen | Reisen
+word: der ICE | قطار سریع‌السیر آلمان (ICE) | ICE (high-speed train) | ICEs | Reisen
+word: das Hotel | هتل | hotel | Hotels | Reisen
+word: das Fahrrad | دوچرخه | bicycle | Fahrräder | Reisen
+word: das Krankenhaus | بیمارستان | hospital | Krankenhäuser | Orte
+word: der Flughafen | فرودگاه | airport | Flughäfen | Orte
+word: das Taxi | تاکسی | taxi | Taxis | Orte
+word: die U-Bahn | مترو | underground, subway | U-Bahnen | Orte
+word: die S-Bahn | قطار شهری | suburban train | S-Bahnen | Orte
+word: der Bus | اتوبوس | bus | Busse | Orte
+word: das Auto | ماشین، خودرو | car | Autos | Orte
+word: das Bett | تخت | bed | Betten | Orte
+word: die Couch | کاناپه | couch, sofa | Couchs | Orte
+word: der Baum | درخت | tree | Bäume | Orte
+word: zu Hause | در خانه | at home | | Orte
+word: der Fahrradkurier | پیک دوچرخه‌سوار | bicycle courier | Fahrradkuriere | Arbeit
+word: der Kurierservice | شرکت پیک | courier service | Kurierservices | Arbeit
+word: der Banker | کارمند بانک | banker | Banker | Arbeit
+word: der Arzt | پزشک، دکتر | doctor | Ärzte | Arbeit
+word: der Cowboy | گاوچران | cowboy | Cowboys | Arbeit
+word: die Farm | مزرعه | farm | Farmen | Arbeit
+word: kaputt | خسته و کوفته؛ خراب | worn out; broken | | Arbeit
+word: langweilig | کسل‌کننده، خسته‌کننده | boring | | Wie war es?
+word: cool | باحال | cool | | Wie war es?
+word: glücklich | خوشحال، خوشبخت | happy | | Wie war es?
+word: total | کاملاً | totally | | Wie war es?
+write: یک زندگی‌نامه‌ی کوتاه بنویس: کی و کجا به دنیا آمدی، کجا درس خواندی و چه کارهایی کرده‌ای (Perfekt). | Write a short CV: when and where you were born, where you studied and what you have done (Perfekt).
+write: بنویس دیروز هوا چطور بود و چه کار کردی (war، hatte، Perfekt). | Write what the weather was like yesterday and what you did (war, hatte, Perfekt).
+
+== 8 | Unterwegs | وسایل نقلیه، سفر با قطار و هواپیما و پرسیدن راه | Transport, travelling by train and plane, and asking the way
+grammar: de-a1-dativ-prep, de-a1-pronouns-akk-dat, de-a1-conjunctions, de-letters-messages, de-adjectives-sein, de-sound-word-stress, de-pronouns-cases, de-conjunctions, de-prep-accusative, de-prep-dative
+topics: @transport, @directions, @city, @cities
+dialogues: train-ticket, bus-ticket, taxi, directions, station-pickup, phone-call-friend
+stories: Am Bahnhof
+word: der Verkehr | ترافیک، رفت‌وآمد | traffic | - | Von A nach B
+word: der Stau | ترافیک سنگین، راه‌بندان | traffic jam | Staus | Von A nach B
+word: die Umwelt | محیط زیست | environment | - | Von A nach B
+word: das Carsharing | اشتراک خودرو | car sharing | - | Von A nach B
+word: mieten | اجاره کردن، کرایه کردن | to rent, to hire | | Von A nach B
+word: hinkommen | به جایی رسیدن | to get there | | Von A nach B
+word: zu Fuß | پیاده | on foot | | Von A nach B
+word: bequem | راحت | comfortable | | Von A nach B
+word: ideal | ایده‌آل | ideal | | Von A nach B
+word: teuer | گران | expensive | | Von A nach B
+word: billig | ارزان | cheap | | Von A nach B
+word: laut | پرسروصدا، بلند | loud, noisy | | Von A nach B
+word: weit | دور | far | | Von A nach B
+word: brauchen | لازم داشتن | to need | | Von A nach B
+word: parken | پارک کردن | to park | | Von A nach B
+word: der Stress | استرس | stress | - | Von A nach B
+word: die Stadt | شهر | town, city | Städte | Von A nach B
+word: das Land | روستا، بیرون شهر؛ کشور | the country(side); country | Länder | Von A nach B
+word: das Verkehrsmittel | وسیله‌ی نقلیه | means of transport | Verkehrsmittel | Verkehrsmittel
+word: das Auto | ماشین، خودرو | car | Autos | Verkehrsmittel
+word: das Elektroauto | خودروی برقی | electric car | Elektroautos | Verkehrsmittel
+word: elektrisch | برقی | electric | | Verkehrsmittel
+word: das Motorrad | موتورسیکلت | motorbike | Motorräder | Verkehrsmittel
+word: das Fahrrad | دوچرخه | bicycle | Fahrräder | Verkehrsmittel
+word: der Bus | اتوبوس | bus | Busse | Verkehrsmittel
+word: die Straßenbahn | تراموا | tram | Straßenbahnen | Verkehrsmittel
+word: die U-Bahn | مترو | underground, subway | U-Bahnen | Verkehrsmittel
+word: die S-Bahn | قطار شهری | suburban train | S-Bahnen | Verkehrsmittel
+word: die Metro | مترو | metro | Metros | Verkehrsmittel
+word: das Taxi | تاکسی | taxi | Taxis | Verkehrsmittel
+word: das Tuktuk | توک‌توک (سه‌چرخه‌ی موتوری) | tuk-tuk | Tuktuks | Verkehrsmittel
+word: der Zug | قطار | train | Züge | Verkehrsmittel
+word: der ICE | قطار سریع‌السیر آلمان (ICE) | ICE (high-speed train) | ICEs | Verkehrsmittel
+word: das Flugzeug | هواپیما | plane | Flugzeuge | Verkehrsmittel
+word: fliegen | پرواز کردن، با هواپیما رفتن | to fly | | Verkehrsmittel
+word: fahren | (با وسیله‌ی نقلیه) رفتن؛ راندن | to go (by vehicle); to drive | | Verkehrsmittel
+word: gehen | رفتن، پیاده رفتن | to go, to walk | | Verkehrsmittel
+word: nehmen | گرفتن؛ (اتوبوس، قطار) سوار شدن | to take | | Verkehrsmittel
+word: Rad fahren | دوچرخه‌سواری کردن | to cycle | | Verkehrsmittel
+word: der Bahnhof | ایستگاه قطار | station | Bahnhöfe | Verkehrsmittel
+word: der Südbahnhof | ایستگاه جنوبی قطار | south station | Südbahnhöfe | Verkehrsmittel
+word: das Gleis | سکوی قطار | platform, track | Gleise | Verkehrsmittel
+word: das Ticket | بلیت | ticket | Tickets | Verkehrsmittel
+word: die Durchsage | اعلام از بلندگو | announcement | Durchsagen | Verkehrsmittel
+word: Wann fährt der nächste Zug ab? | قطار بعدی کی حرکت می‌کند؟ | When does the next train leave? | | Verkehrsmittel
+word: nächste | بعدی؛ نزدیک‌ترین | next; nearest | | Verkehrsmittel
+word: die Abfahrt | حرکت | departure | Abfahrten | Verkehrsmittel
+word: abfahren | حرکت کردن، راه افتادن | to leave, to depart | | Verkehrsmittel
+word: die Ankunft | رسیدن، ورود | arrival | Ankünfte | Verkehrsmittel
+word: ankommen | رسیدن | to arrive | | Verkehrsmittel
+word: warten | منتظر ماندن، صبر کردن | to wait | | Verkehrsmittel
+word: einsteigen | سوار شدن | to get on, to get in | | Verkehrsmittel
+word: aussteigen | پیاده شدن | to get off, to get out | | Verkehrsmittel
+word: abholen | دنبال کسی رفتن | to pick up | | Verkehrsmittel
+word: es gibt | هست، وجود دارد | there is, there are | | Verkehrsmittel
+word: so | این‌قدر، آن‌قدر | so | | Verkehrsmittel
+word: zu | زیادی، بیش از حد | too | | Verkehrsmittel
+word: fit | سرحال، روی فرم | fit | | Verkehrsmittel
+word: bleiben | ماندن | to stay | | Verkehrsmittel
+word: sehen | دیدن | to see | | Verkehrsmittel
+word: die Hexe | جادوگر (زن) | witch | Hexen | Verkehrsmittel
+word: der Vampir | خون‌آشام | vampire | Vampire | Verkehrsmittel
+word: geradeaus | مستقیم | straight on | | Den Weg beschreiben
+word: links | چپ، سمت چپ | left | | Den Weg beschreiben
+word: rechts | راست، سمت راست | right | | Den Weg beschreiben
+word: über | از روی، از آن طرفِ | over, across | | Den Weg beschreiben
+word: nach Hause | به خانه | home (going home) | | Den Weg beschreiben
+word: der Platz | میدان | square | Plätze | In der Stadt
+word: der Marktplatz | میدان بازار | market square | Marktplätze | In der Stadt
+word: die Straße | خیابان | street | Straßen | In der Stadt
+word: die Hauptstraße | خیابان اصلی | main street | Hauptstraßen | In der Stadt
+word: die Gasse | کوچه | lane, alley | Gassen | In der Stadt
+word: die Bushaltestelle | ایستگاه اتوبوس | bus stop | Bushaltestellen | In der Stadt
+word: der Taxistand | ایستگاه تاکسی | taxi rank | Taxistände | In der Stadt
+word: der Treffpunkt | محل قرار | meeting point | Treffpunkte | In der Stadt
+word: das Rathaus | شهرداری | town hall | Rathäuser | In der Stadt
+word: der Supermarkt | سوپرمارکت | supermarket | Supermärkte | In der Stadt
+word: die Altstadt | بافت قدیمی شهر | old town | Altstädte | In der Stadt
+word: das Schloss | کاخ، قلعه | castle, palace | Schlösser | In der Stadt
+word: die Kirche | کلیسا | church | Kirchen | In der Stadt
+word: der Park | پارک | park | Parks | In der Stadt
+word: das Fitness-Studio | باشگاه بدنسازی | gym | Fitness-Studios | In der Stadt
+word: das Büro | دفتر کار | office | Büros | In der Stadt
+word: das Meeting | جلسه | meeting | Meetings | In der Stadt
+word: der Student | دانشجو (مرد) | student (male) | Studenten | In der Stadt
+word: der Stadtplan | نقشه‌ی شهر | city map | Stadtpläne | In der Stadt
+word: die Bustour | گشت با اتوبوس | bus tour | Bustouren | In der Stadt
+word: der Stadtrundgang | گشت پیاده در شهر | walking tour of a town | Stadtrundgänge | In der Stadt
+word: die Sehenswürdigkeit | جای دیدنی | sight, place of interest | Sehenswürdigkeiten | In der Stadt
+word: die Tourist-Information | دفتر اطلاعات گردشگری | tourist information | Tourist-Informationen | In der Stadt
+word: der Tourist | گردشگر (مرد) | tourist (male) | Touristen | In der Stadt
+word: die Touristin | گردشگر (زن) | tourist (female) | Touristinnen | In der Stadt
+word: berühmt | معروف، مشهور | famous | | In der Stadt
+word: die Million | میلیون | million | Millionen | In der Stadt
+word: der Einwohner | ساکن، (جمع:) جمعیت | inhabitant | Einwohner | In der Stadt
+word: Herzlich willkommen! | خوش آمدید! | Welcome! | | In der Stadt
+word: einfach | واقعاً، خیلی (einfach toll) | simply, really | | Meinung
+word: wunderschön | خیلی زیبا | beautiful, wonderful | | Meinung
+word: Na ja. | خب، ای… | Oh well. | | Meinung
+word: Gute Idee! | فکر خوبیه! | Good idea! | | Meinung
+word: Ja, gerne. | بله، با کمال میل. | Yes, I'd love to. | | Meinung
+word: Spaß machen | کیف دادن، لذت‌بخش بودن | to be fun | | Meinung
+word: lieben | عاشق چیزی بودن، خیلی دوست داشتن | to love | | Meinung
+word: manchmal | گاهی | sometimes | | Meinung
+word: gerade | الان، فعلاً | at the moment | | Meinung
+word: mich | مرا | me | | Akkusativ
+word: dich | تو را | you | | Akkusativ
+word: ihn | او را (مرد) | him | | Akkusativ
+word: uns | ما را | us | | Akkusativ
+word: euch | شما را (جمع، خودمانی) | you (plural) | | Akkusativ
+word: für | برای | for | | Akkusativ
+write: بنویس هر روز چطور به سر کار یا کلاس می‌روی: با چه وسیله‌ای، چقدر طول می‌کشد و کجا پیاده می‌شوی؟ | Write how you get to work or class every day: by what means, how long it takes and where you get off.
+write: راه خانه‌ات تا نزدیک‌ترین ایستگاه را برای یک دوست توضیح بده (links، rechts، geradeaus). | Explain to a friend the way from your home to the nearest stop (links, rechts, geradeaus).
+
+== 9 | Unter Freunden | قرار با دوستان، بازار دست‌دوم، رستوران و مهمانی | Meeting friends, the flea market, the restaurant and parties
+grammar: de-gern-moegen, de-modal-verbs, de-compound-nouns, de-a1-conjunctions, de-alle-viele-ich-auch, de-suggestions, de-sound-glottal-stop, de-conjunctions
+topics: @food, @drinks, @clothes, @restaurant, @things
+dialogues: flea-market, restaurant, birthday-party, party-small-talk
+stories: Im Restaurant; Ein Paket für die Nachbarin
+word: der Flohmarkt | بازار دست‌دوم | flea market | Flohmärkte | Flohmarkt
+word: der Floh | کک | flea | Flöhe | Flohmarkt
+word: der Markt | بازار | market | Märkte | Flohmarkt
+word: der Besucher | بازدیدکننده | visitor | Besucher | Flohmarkt
+word: das Musikinstrument | ساز، آلت موسیقی | musical instrument | Musikinstrumente | Flohmarkt
+word: das Instrument | ساز؛ ابزار | instrument | Instrumente | Flohmarkt
+word: die Handtasche | کیف دستی | handbag | Handtaschen | Flohmarkt
+word: die Tasche | کیف | bag | Taschen | Flohmarkt
+word: der Schuh | کفش | shoe | Schuhe | Flohmarkt
+word: die Geldbörse | کیف پول | purse, wallet | Geldbörsen | Flohmarkt
+word: das Geld | پول | money | | Flohmarkt
+word: die Börse | کیف پول؛ بورس | purse; stock exchange | Börsen | Flohmarkt
+word: das Buch | کتاب | book | Bücher | Flohmarkt
+word: das Comicheft | مجله‌ی کمیک | comic (book) | Comichefte | Flohmarkt
+word: der Comic | کمیک، داستان مصور | comic | Comics | Flohmarkt
+word: das Heft | دفتر؛ مجله | exercise book; magazine | Hefte | Flohmarkt
+word: das Glas | لیوان؛ شیشه | glass | Gläser | Flohmarkt
+word: der Fußball | توپ فوتبال؛ فوتبال | football | Fußbälle | Flohmarkt
+word: der Ball | توپ | ball | Bälle | Flohmarkt
+word: die Winterjacke | کاپشن زمستانی | winter jacket | Winterjacken | Flohmarkt
+word: die Jacke | کت، کاپشن | jacket | Jacken | Flohmarkt
+word: die Windjacke | بادگیر | windcheater | Windjacken | Flohmarkt
+word: der Fotoapparat | دوربین عکاسی | camera | Fotoapparate | Flohmarkt
+word: das Foto | عکس | photo | Fotos | Flohmarkt
+word: der Apparat | دستگاه | device | Apparate | Flohmarkt
+word: die Möbel | مبلمان، اثاثیه | furniture | | Flohmarkt
+word: der Tisch | میز | table | Tische | Flohmarkt
+word: der Stuhl | صندلی | chair | Stühle | Flohmarkt
+word: die Tischlampe | چراغ رومیزی | table lamp | Tischlampen | Flohmarkt
+word: das Computerspiel | بازی کامپیوتری | computer game | Computerspiele | Flohmarkt
+word: der Getränkemarkt | فروشگاه نوشیدنی | drinks shop | Getränkemärkte | Flohmarkt
+word: der Taxifahrer | راننده‌ی تاکسی | taxi driver | Taxifahrer | Flohmarkt
+word: die Hand | دست | hand | Hände | Flohmarkt
+word: der Fuß | پا | foot | Füße | Flohmarkt
+word: der Winter | زمستان | winter | Winter | Flohmarkt
+word: bekommen | گرفتن، دریافت کردن | to get, to receive | | Flohmarkt
+word: kaufen | خریدن | to buy | | Flohmarkt
+word: suchen | دنبال چیزی گشتن | to look for | | Flohmarkt
+word: finden | پیدا کردن | to find | | Flohmarkt
+word: fast | تقریباً | almost | | Unter Freunden
+word: etwas | چیزی | something | | Unter Freunden
+word: nichts | هیچ‌چیز | nothing | | Unter Freunden
+word: bald | به‌زودی | soon | | Unter Freunden
+word: wieder | دوباره | again | | Unter Freunden
+word: vielleicht | شاید | maybe | | Unter Freunden
+word: lange | مدت زیادی | (for) a long time | | Unter Freunden
+word: alle | همه | all, everybody | | Unter Freunden
+word: viele | خیلی‌ها، زیاد | many | | Unter Freunden
+word: wenige | کم، تعداد کمی | few | | Unter Freunden
+word: der Stern | ستاره | star | Sterne | Unter Freunden
+word: zu Hause | در خانه | at home | | Unter Freunden
+word: jobben | کار موقت کردن | to do a temporary job | | Unter Freunden
+word: genau | دقیقاً | exactly | | Unter Freunden
+word: denn | چون، زیرا | because | | Unter Freunden
+word: der Online-Shop | فروشگاه اینترنتی | online shop | Online-Shops | Unter Freunden
+word: der Kontakt | ارتباط، تماس | contact | Kontakte | Unter Freunden
+word: das Netzwerk | شبکه (شبکه‌ی اجتماعی) | (social) network | Netzwerke | Unter Freunden
+word: das Mitglied | عضو | member | Mitglieder | Unter Freunden
+word: das Baby | نوزاد | baby | Babys | Unter Freunden
+word: das Marketing | بازاریابی | marketing | - | Unter Freunden
+word: echt | واقعاً | really | | Begeisterung zeigen
+word: Wahnsinn! | محشره! | Amazing! | | Begeisterung zeigen
+word: cool | باحال | cool | | Begeisterung zeigen
+word: wirklich | واقعاً | really | | Begeisterung zeigen
+word: der Durst | تشنگی | thirst | - | Im Café
+word: Durst haben | تشنه بودن | to be thirsty | | Im Café
+word: der Hunger | گرسنگی | hunger | - | Im Café
+word: Hunger haben | گرسنه بودن | to be hungry | | Im Café
+word: geöffnet | باز | open | | Im Café
+word: mögen | دوست داشتن | to like | | Im Café
+word: die Kaffeemaschine | قهوه‌ساز | coffee machine | Kaffeemaschinen | Im Café
+word: die Maschine | دستگاه | machine | Maschinen | Im Café
+word: der Kellner | گارسون، پیشخدمت (مرد) | waiter | Kellner | Im Café
+word: die Kellnerin | گارسون، پیشخدمت (زن) | waitress | Kellnerinnen | Im Café
+word: die Nachspeise | دسر | dessert | Nachspeisen | Im Café
+word: der Espresso | اسپرسو | espresso | Espressi | Im Café
+word: Was darf's denn sein? | چه میل دارید؟ | What would you like? | | Im Café
+word: zahlen | پرداختن، حساب کردن | to pay | | Im Café
+word: der Gast | مهمان | guest | Gäste | Essen und Trinken
+word: das Restaurant | رستوران | restaurant | Restaurants | Essen und Trinken
+word: der Vegetarier | گیاه‌خوار | vegetarian | Vegetarier | Essen und Trinken
+word: der Fisch | ماهی | fish | Fische | Essen und Trinken
+word: das Fleisch | گوشت | meat | - | Essen und Trinken
+word: das Gemüse | سبزیجات | vegetables | - | Essen und Trinken
+word: die Pizza | پیتزا | pizza | Pizzas | Essen und Trinken
+word: die Spaghetti | اسپاگتی | spaghetti | | Essen und Trinken
+word: die Lasagne | لازانیا | lasagne | Lasagnen | Essen und Trinken
+word: das Ei | تخم‌مرغ | egg | Eier | Essen und Trinken
+word: der Salat | سالاد | salad | Salate | Essen und Trinken
+word: der Obstsalat | سالاد میوه | fruit salad | Obstsalate | Essen und Trinken
+word: das Steak | استیک | steak | Steaks | Essen und Trinken
+word: der Hamburger | همبرگر | hamburger | Hamburger | Essen und Trinken
+word: das Bier | آبجو | beer | Biere | Essen und Trinken
+word: das Wasser | آب | water | - | Essen und Trinken
+word: der Orangensaft | آب پرتقال | orange juice | Orangensäfte | Essen und Trinken
+word: schmecken | مزه دادن، خوشمزه بودن | to taste (good) | | Essen und Trinken
+word: gefallen | خوش آمدن، پسند آمدن | to please, to like | | Essen und Trinken
+word: das Ausland | خارج از کشور | abroad, foreign countries | - | Im Ausland
+word: der Expat | خارجیِ مقیم (برای کار) | expat | Expats | Im Ausland
+word: die Wirtschaft | اقتصاد | economy | - | Im Ausland
+word: die Firma | شرکت | company | Firmen | Im Ausland
+word: der Angestellte | کارمند (زن: die Angestellte) | employee (woman: die Angestellte) | Angestellten | Im Ausland
+word: der Flüchtling | پناهنده، پناهجو | refugee | Flüchtlinge | Im Ausland
+word: der Teilnehmer | شرکت‌کننده | participant | Teilnehmer | Im Ausland
+word: der Lieferservice | پیک غذا، سرویس ارسال | delivery service | Lieferservices | Im Ausland
+word: helfen | کمک کردن | to help | | Im Ausland
+word: wollen | خواستن | to want | | Sich verabreden
+word: Hast du Lust? | حوصله‌اش را داری؟ پایه‌ای؟ | Do you feel like it? | | Sich verabreden
+word: Hast du Zeit? | وقت داری؟ | Do you have time? | | Sich verabreden
+word: Ja, klar. | آره، حتماً. | Yes, of course. | | Sich verabreden
+word: die Lust | حوصله، میل | wish, desire | - | Sich verabreden
+word: die Zeit | وقت | time | Zeiten | Sich verabreden
+word: leider | متأسفانه | unfortunately | | Sich verabreden
+word: unternehmen | (برای تفریح) کاری کردن | to do (something fun) | | Sich verabreden
+word: der Ausflug | گردش، سفر یک‌روزه | trip, outing | Ausflüge | Sich verabreden
+word: einen Ausflug machen | به گردش رفتن | to go on a trip | | Sich verabreden
+word: Sport machen | ورزش کردن | to do sport | | Sich verabreden
+word: lange schlafen | تا دیروقت خوابیدن | to sleep in | | Sich verabreden
+word: essen gehen | بیرون غذا خوردن | to eat out | | Sich verabreden
+word: fernsehen | تلویزیون تماشا کردن | to watch TV | | Sich verabreden
+word: joggen | آهسته دویدن | to jog | | Sich verabreden
+word: tanzen | رقصیدن | to dance | | Sich verabreden
+word: grillen | کباب درست کردن (در فضای باز) | to have a barbecue | | Sich verabreden
+word: snowboarden | اسنوبرد سواری کردن | to snowboard | | Sich verabreden
+word: einladen | دعوت کردن | to invite | | Sich verabreden
+word: treffen | دیدن، ملاقات کردن | to meet | | Sich verabreden
+word: die Party | مهمانی | party | Partys | Party
+word: das Gespräch | گفتگو | conversation | Gespräche | Party
+word: das Thema | موضوع | topic | Themen | Party
+word: der Lieblingsplatz | جای محبوب | favourite place | Lieblingsplätze | Party
+word: die Idee | فکر، ایده | idea | Ideen | Party
+write: یک پیام دعوت به جشن تولدت بنویس: کی، کجا، و مهمان‌ها چه بیاورند؟ | Write an invitation to your birthday party: when, where, and what guests should bring.
+write: پنج اسم مرکب با حرف تعریفشان بساز (مثلاً der Apfel + der Saft → der Apfelsaft). | Make five compound nouns with their article (for example der Apfel + der Saft → der Apfelsaft).
+
+== 10 | Ich war noch nie … | فصل‌ها، تعطیلات، سفر و محل اقامت | Seasons, holidays, travel and places to stay
+grammar: de-welcher-was-fuer, de-time-prepositions, de-place-prepositions, de-a1-perfekt, de-a1-moechte-wuerde, de-a1-war-hatte, de-times-of-day, de-sound-sp-st, de-perfekt, de-konjunktiv-polite, de-prep-dative
+topics: @seasons, @weather, @nature, @countries, @townandcountry, @stay
+dialogues: hotel-check-in, hotel-complaint, holiday-report
+stories: Urlaub in den Bergen
+word: der Urlaub | تعطیلات، مرخصی | holiday, vacation | Urlaube | Urlaub machen
+word: Urlaub machen | به تعطیلات رفتن | to go on holiday | | Urlaub machen
+word: der Campingurlaub | تعطیلات با چادر، کمپینگ | camping holiday | Campingurlaube | Urlaub machen
+word: der Urlaubsort | محل گذراندن تعطیلات | holiday resort | Urlaubsorte | Urlaub machen
+word: der Ort | جا، مکان | place | Orte | Urlaub machen
+word: der Lieblingsort | جای محبوب | favourite place | Lieblingsorte | Urlaub machen
+word: der Berg | کوه | mountain | Berge | Urlaub machen
+word: die Insel | جزیره | island | Inseln | Urlaub machen
+word: der Strand | ساحل | beach | Strände | Urlaub machen
+word: der See | دریاچه | lake | Seen | Urlaub machen
+word: das Meer | دریا | sea | Meere | Urlaub machen
+word: die Nordsee | دریای شمال | the North Sea | | Urlaub machen
+word: die Ostsee | دریای بالتیک | the Baltic Sea | | Urlaub machen
+word: der Wald | جنگل | forest | Wälder | Urlaub machen
+word: das Museum | موزه | museum | Museen | Urlaub machen
+word: die Kirche | کلیسا | church | Kirchen | Urlaub machen
+word: die Sehenswürdigkeit | جای دیدنی | sight, place of interest | Sehenswürdigkeiten | Urlaub machen
+word: der Stadtrundgang | گشت پیاده در شهر | walking tour of a town | Stadtrundgänge | Urlaub machen
+word: der Tourist | گردشگر (مرد) | tourist (male) | Touristen | Urlaub machen
+word: das Café | کافه | café | Cafés | Urlaub machen
+word: der Club | کلوپ، باشگاه شبانه | club | Clubs | Urlaub machen
+word: besichtigen | بازدید کردن (از جای دیدنی) | to visit, to see (sights) | | Urlaub machen
+word: eine Wanderung machen | پیاده‌روی در طبیعت کردن | to go on a hike | | Urlaub machen
+word: wandern | پیاده‌روی در طبیعت کردن، کوه‌پیمایی کردن | to hike | | Urlaub machen
+word: segeln | قایق‌رانی با بادبان کردن | to sail | | Urlaub machen
+word: windsurfen | موج‌سواری با بادبان کردن | to windsurf | | Urlaub machen
+word: surfen | موج‌سواری کردن | to surf | | Urlaub machen
+word: schwimmen | شنا کردن | to swim | | Urlaub machen
+word: Ski fahren | اسکی کردن | to ski | | Urlaub machen
+word: snowboarden | اسنوبرد سواری کردن | to snowboard | | Urlaub machen
+word: Rad fahren | دوچرخه‌سواری کردن | to cycle | | Urlaub machen
+word: tanzen | رقصیدن | to dance | | Urlaub machen
+word: feiern | جشن گرفتن | to celebrate, to party | | Urlaub machen
+word: fliegen | پرواز کردن، با هواپیما رفتن | to fly | | Urlaub machen
+word: das Land | کشور | country | Länder | Urlaub machen
+word: die Stadt | شهر | town, city | Städte | Urlaub machen
+word: noch nie | تا حالا هیچ‌وقت | never (before) | | Urlaub machen
+word: Wie war's? | چطور بود؟ | How was it? | | Urlaub machen
+word: Es geht. | بد نیست. | It's OK. | | Urlaub machen
+word: Ich auch. | من هم همین‌طور. | Me too. | | Urlaub machen
+word: die Jahreszeit | فصل | season | Jahreszeiten | Jahreszeiten
+word: der Frühling | بهار | spring | Frühlinge | Jahreszeiten
+word: der Sommer | تابستان | summer | Sommer | Jahreszeiten
+word: der Herbst | پاییز | autumn | Herbste | Jahreszeiten
+word: der Winter | زمستان | winter | Winter | Jahreszeiten
+word: im Winter | در زمستان | in winter | | Jahreszeiten
+word: der Wintertyp | آدم زمستانی (کسی که زمستان را دوست دارد) | winter person | Wintertypen | Jahreszeiten
+word: der Monat | ماه | month | Monate | Jahreszeiten
+word: der Schnee | برف | snow | - | Jahreszeiten
+word: regnen | باران آمدن | to rain | | Jahreszeiten
+word: sonnig | آفتابی | sunny | | Jahreszeiten
+word: kühl | خنک | cool | | Jahreszeiten
+word: übernachten | شب ماندن | to stay overnight | | Übernachten
+word: die Übernachtung | اقامت شبانه | overnight stay | Übernachtungen | Übernachten
+word: das Einzelzimmer | اتاق یک‌نفره | single room | Einzelzimmer | Übernachten
+word: das Doppelzimmer | اتاق دونفره | double room | Doppelzimmer | Übernachten
+word: die Suite | سوئیت | suite | Suiten | Übernachten
+word: das Appartement | آپارتمان کوچک | apartment | Appartements | Übernachten
+word: die Terrasse | تراس | terrace | Terrassen | Übernachten
+word: das Frühstücksbuffet | بوفه‌ی صبحانه | breakfast buffet | Frühstücksbuffets | Übernachten
+word: die Pension | پانسیون، مهمان‌پذیر | guest house | Pensionen | Übernachten
+word: die Jugendherberge | مهمان‌سرای جوانان | youth hostel | Jugendherbergen | Übernachten
+word: der Hotelier | هتل‌دار | hotelier | Hoteliers | Übernachten
+word: der Geschäftsmann | تاجر، بازرگان | businessman | Geschäftsleute | Übernachten
+word: der Alltag | زندگی روزمره | everyday life | | Alltag
+word: jeden Tag | هر روز | every day | | Alltag
+word: der Wochentag | روز هفته | day of the week | Wochentage | Alltag
+word: früh | زود | early | | Alltag
+word: allein | تنها | alone | | Alltag
+word: der Typ | آدم؛ نوع، تیپ | guy; type | Typen | Alltag
+word: der Rap | رپ | rap | Raps | Alltag
+word: der Film | فیلم | film | Filme | Alltag
+word: der Kilometer | کیلومتر | kilometre | Kilometer | Alltag
+word: welcher | کدام | which | | Alltag
+word: wie lange | چه مدت | how long | | Alltag
+word: eigentlich | در واقع، راستش | actually | | Alltag
+word: fehlen | کم بودن؛ دلتنگ بودن (mir fehlt …) | to be missing; to be missed | | Alltag
+word: schon | تا حالا، قبلاً | already, ever | | Alltag
+word: gerade | الان | just now | | Alltag
+word: sterben | مردن | to die | | Alltag
+write: درباره‌ی آخرین سفرت بنویس: کجا رفتی، کجا ماندی و چه کارهایی کردی؟ (Perfekt با haben و sein) | Write about your last trip: where you went, where you stayed and what you did (Perfekt with haben and sein).
+write: بنویس دوست داری تابستان آینده کجا بروی و چرا (Ich würde gern …). | Write where you would like to go next summer and why (Ich würde gern …).
+
+== 11 | Bist du fit? | ورزش، بدن، سلامتی و رفتن پیش پزشک | Sport, the body, health and going to the doctor
+grammar: de-modal-verbs, de-imperative, de-possessive, de-a1-pronouns-akk-dat, de-a1-dativ-prep, de-health, de-frequency, de-alle-viele-ich-auch, de-times-of-day, de-sound-final-devoicing, de-dative-verbs, de-pronouns-cases, de-prep-dative
+topics: @body, @sports, @health
+dialogues: doctor-appointment, doctor-visit, pharmacy, gym, doctor-cold, sport-free-time
+stories: Beim Arzt
+word: der Körper | بدن | body | Körper | Körper
+word: der Körperteil | عضو بدن | part of the body | Körperteile | Körper
+word: der Kopf | سر | head | Köpfe | Körper
+word: das Haar | مو | hair | Haare | Körper
+word: das Auge | چشم | eye | Augen | Körper
+word: das Ohr | گوش | ear | Ohren | Körper
+word: die Nase | بینی | nose | Nasen | Körper
+word: der Mund | دهان | mouth | Münder | Körper
+word: der Zahn | دندان | tooth | Zähne | Körper
+word: der Arm | بازو، دست | arm | Arme | Körper
+word: die Hand | دست | hand | Hände | Körper
+word: der Finger | انگشت | finger | Finger | Körper
+word: der Bauch | شکم | belly, stomach | Bäuche | Körper
+word: das Bein | پا | leg | Beine | Körper
+word: das Knie | زانو | knee | Knie | Körper
+word: der Fuß | پا (کف و پنجه) | foot | Füße | Körper
+word: aufmachen | باز کردن | to open | | Körper
+word: zumachen | بستن | to close | | Körper
+word: einatmen | نفس را تو دادن، دم | to breathe in | | Körper
+word: ausatmen | نفس را بیرون دادن، بازدم | to breathe out | | Körper
+word: die Sportart | رشته‌ی ورزشی | (kind of) sport | Sportarten | Sportarten
+word: der Lieblingssport | ورزش محبوب | favourite sport | | Sportarten
+word: beliebt | محبوب، پرطرفدار | popular | | Sportarten
+word: der Fußball | فوتبال | football | | Sportarten
+word: der Basketball | بسکتبال | basketball | - | Sportarten
+word: das Tennis | تنیس | tennis | - | Sportarten
+word: das Golf | گلف | golf | - | Sportarten
+word: das Schwimmen | شنا | swimming | - | Sportarten
+word: das Boxen | بوکس | boxing | - | Sportarten
+word: das Thaiboxen | بوکس تایلندی | Thai boxing | - | Sportarten
+word: das Skispringen | پرش با اسکی | ski jumping | - | Sportarten
+word: das Yoga | یوگا | yoga | - | Sportarten
+word: das Pilates | پیلاتس | Pilates | - | Sportarten
+word: das Aerobic | ایروبیک | aerobics | - | Sportarten
+word: das Spiel | بازی، مسابقه | game, match | Spiele | Beim Sport
+word: das Fußballspiel | مسابقه‌ی فوتبال | football match | Fußballspiele | Beim Sport
+word: das Basketballspiel | مسابقه‌ی بسکتبال | basketball game | Basketballspiele | Beim Sport
+word: das Tennismatch | مسابقه‌ی تنیس | tennis match | Tennismatchs | Beim Sport
+word: der Spieler | بازیکن | player | Spieler | Beim Sport
+word: das Team | تیم | team | Teams | Beim Sport
+word: der Fan | طرفدار | fan | Fans | Beim Sport
+word: das Trikot | پیراهن ورزشی | (sports) shirt, jersey | Trikots | Beim Sport
+word: das Training | تمرین | training | Trainings | Beim Sport
+word: der Trainer | مربی (مرد) | coach (male) | Trainer | Beim Sport
+word: die Trainerin | مربی (زن) | coach (female) | Trainerinnen | Beim Sport
+word: der Raum | اتاق، سالن | room | Räume | Beim Sport
+word: das Fitness-Studio | باشگاه بدنسازی | gym | Fitness-Studios | Beim Sport
+word: die Sauna | سونا | sauna | Saunas | Beim Sport
+word: trainieren | تمرین کردن | to train, to work out | | Beim Sport
+word: laufen | دویدن | to run | | Beim Sport
+word: joggen | آهسته دویدن | to jog | | Beim Sport
+word: kämpfen | مبارزه کردن | to fight | | Beim Sport
+word: heben | بلند کردن | to lift | | Beim Sport
+word: legen | گذاشتن | to put, to lay | | Beim Sport
+word: relaxen | ریلکس کردن، استراحت کردن | to relax | | Beim Sport
+word: entspannen | آرامش گرفتن، استراحت کردن | to relax | | Beim Sport
+word: entspannt | آرام، ریلکس | relaxed | | Beim Sport
+word: danken | تشکر کردن | to thank | | Verben mit Dativ
+word: schenken | هدیه دادن | to give (as a present) | | Verben mit Dativ
+word: gehören | مال کسی بودن | to belong to | | Verben mit Dativ
+word: gefallen | خوش آمدن، پسند آمدن | to please, to like | | Verben mit Dativ
+word: helfen | کمک کردن | to help | | Verben mit Dativ
+word: schmecken | مزه دادن، خوشمزه بودن | to taste (good) | | Verben mit Dativ
+word: Gefällt mir. | خوشم می‌آید. | I like it. | | Meinung
+word: Mir auch. | من هم همین‌طور. | Me too. | | Meinung
+word: Mir auch nicht. | من هم نه. | Me neither. | | Meinung
+word: Stimmt! | درسته! | That's right! | | Meinung
+word: meinen | فکر کردن، منظور داشتن | to think, to mean | | Meinung
+word: glauben | فکر کردن، باور کردن | to think, to believe | | Meinung
+word: Wie oft? | هر چند وقت یک بار؟ | How often? | | Wie oft?
+word: einmal | یک بار | once | | Wie oft?
+word: zweimal | دو بار | twice | | Wie oft?
+word: pro Woche | در هفته | per week | | Wie oft?
+word: der Dialog | گفتگو | dialogue | Dialoge | Im Unterricht
+word: die Vokabel | واژه (برای یاد گرفتن) | (vocabulary) word | Vokabeln | Im Unterricht
+word: die Antwort | جواب | answer | Antworten | Im Unterricht
+word: die Nummer | شماره | number | Nummern | Im Unterricht
+word: ergänzen | کامل کردن | to complete | | Im Unterricht
+word: ankreuzen | علامت زدن (با ضربدر) | to tick, to mark with a cross | | Im Unterricht
+word: lachen | خندیدن | to laugh | | Im Unterricht
+word: reden | حرف زدن | to talk | | Im Unterricht
+word: Wie geht's dir? | حالت چطوره؟ (خودمانی) | How are you? (informal) | | Beim Arzt
+word: der Patient | بیمار (مرد) | patient (male) | Patienten | Beim Arzt
+word: die Patientin | بیمار (زن) | patient (female) | Patientinnen | Beim Arzt
+word: der Arzt | پزشک (مرد) | doctor (male) | Ärzte | Beim Arzt
+word: die Ärztin | پزشک (زن) | doctor (female) | Ärztinnen | Beim Arzt
+word: der Doktor | دکتر | doctor | Doktoren | Beim Arzt
+word: krank | بیمار، مریض | ill, sick | | Beim Arzt
+word: gesund | سالم | healthy | | Beim Arzt
+word: erkältet | سرماخورده | having a cold | | Beim Arzt
+word: der Schnupfen | آبریزش بینی، زکام | cold, runny nose | | Beim Arzt
+word: der Husten | سرفه | cough | | Beim Arzt
+word: das Fieber | تب | fever | | Beim Arzt
+word: wehtun | درد کردن | to hurt | | Beim Arzt
+word: Seit wann? | از کی؟ | Since when? | | Beim Arzt
+word: die Tablette | قرص | tablet, pill | Tabletten | Beim Arzt
+word: das Antibiotikum | آنتی‌بیوتیک | antibiotic | Antibiotika | Beim Arzt
+word: krankschreiben | گواهی استعلاجی دادن | to give a sick note | | Beim Arzt
+word: der Tipp | توصیه، راهنمایی | tip | Tipps | Beim Arzt
+word: leicht | سبک | light | | Beim Arzt
+word: schwer | سنگین | heavy | | Beim Arzt
+word: dürfen | اجازه داشتن | may, to be allowed to | | Beim Arzt
+word: verboten | ممنوع | forbidden | | Beim Arzt
+word: rauchen | سیگار کشیدن | to smoke | | Beim Arzt
+word: die Hühnersuppe | سوپ مرغ | chicken soup | Hühnersuppen | Beim Arzt
+word: Gute Besserung! | زود خوب شوی! | Get well soon! | | Beim Arzt
+word: zu | به، پیشِ | to | | Wohin?
+word: die Schule | مدرسه | school | Schulen | Wohin?
+word: die Universität | دانشگاه | university | Universitäten | Wohin?
+word: der Friseur | آرایشگر | hairdresser | Friseure | Wohin?
+word: der Flughafen | فرودگاه | airport | Flughäfen | Wohin?
+word: die Bushaltestelle | ایستگاه اتوبوس | bus stop | Bushaltestellen | Wohin?
+word: träumen | خواب دیدن، رؤیا داشتن | to dream | | Alltag
+word: tun | کردن | to do | | Alltag
+word: mit | با؛ در سنِ (mit vier Jahren) | with; at (an age) | | Alltag
+word: Kann ich dir helfen? | می‌توانم کمکت کنم؟ | Can I help you? | | Alltag
+word: das Prozent | درصد | per cent | Prozente | Alltag
+word: das Fenster | پنجره | window | Fenster | Alltag
+word: öffnen | باز کردن | to open | | Alltag
+word: aussehen | به نظر رسیدن، قیافه داشتن | to look (like) | | Alltag
+word: aha | آهان | aha, I see | | Alltag
+word: zuerst | اول | first | | Alltag
+word: dann | بعد | then | | Alltag
+word: beide | هر دو | both | | Alltag
+word: jung | جوان | young | | Alltag
+word: alt | پیر؛ قدیمی | old | | Alltag
+word: seit | از (… تا حالا) | since, for | | Alltag
+word: unser | ـمان، مالِ ما | our | | Alltag
+word: sofort | فوراً | immediately | | Alltag
+write: بنویس برای سلامتی‌ات چه کار می‌کنی و چند بار در هفته ورزش می‌کنی. | Write what you do to stay healthy and how many times a week you do sport.
+write: یک ایمیل کوتاه به معلمت بنویس: بیمار هستی، چه مشکلی داری و امروز نمی‌توانی سر کلاس بیایی. | Write a short e-mail to your teacher: you are ill, say what is wrong and that you can't come to class today.
+
+== 12 | Beruf und Leben | شغل رؤیایی، محل کار، کار و زندگی | Dream jobs, the workplace, work and life
+grammar: de-modal-verbs, de-genitive-names, de-time-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-a1-conjunctions, de-jobs, de-letters-messages, de-sound-endings, de-praeteritum-basic
+topics: @jobs, @office
+dialogues: dream-job, first-day-at-work, calling-in-sick
+stories: Ein Job im Café; Der erste Arbeitstag
+word: der Beruf | شغل، حرفه | job, profession | Berufe | Berufe
+word: von Beruf | از نظر شغل (Ich bin … von Beruf) | by profession | | Berufe
+word: arbeitslos | بیکار | unemployed | | Berufe
+word: der Journalist | روزنامه‌نگار (مرد) | journalist (male) | Journalisten | Berufe
+word: die Journalistin | روزنامه‌نگار (زن) | journalist (female) | Journalistinnen | Berufe
+word: der Pilot | خلبان (مرد) | pilot (male) | Piloten | Berufe
+word: die Pilotin | خلبان (زن) | pilot (female) | Pilotinnen | Berufe
+word: der Hausmann | مرد خانه‌دار | househusband | Hausmänner | Berufe
+word: die Hausfrau | زن خانه‌دار | housewife | Hausfrauen | Berufe
+word: der Schauspieler | بازیگر (مرد) | actor | Schauspieler | Berufe
+word: die Schauspielerin | بازیگر (زن) | actress | Schauspielerinnen | Berufe
+word: der Fitnesstrainer | مربی بدنسازی (مرد) | fitness trainer (male) | Fitnesstrainer | Berufe
+word: die Fitnesstrainerin | مربی بدنسازی (زن) | fitness trainer (female) | Fitnesstrainerinnen | Berufe
+word: der Krankenpfleger | پرستار (مرد) | nurse (male) | Krankenpfleger | Berufe
+word: die Krankenschwester | پرستار (زن) | nurse (female) | Krankenschwestern | Berufe
+word: der Automechaniker | مکانیک خودرو (مرد) | car mechanic (male) | Automechaniker | Berufe
+word: die Automechanikerin | مکانیک خودرو (زن) | car mechanic (female) | Automechanikerinnen | Berufe
+word: der Verkäufer | فروشنده (مرد) | shop assistant (male) | Verkäufer | Berufe
+word: die Verkäuferin | فروشنده (زن) | shop assistant (female) | Verkäuferinnen | Berufe
+word: der Programmierer | برنامه‌نویس (مرد) | programmer (male) | Programmierer | Berufe
+word: die Programmiererin | برنامه‌نویس (زن) | programmer (female) | Programmiererinnen | Berufe
+word: der Psychologe | روان‌شناس (مرد) | psychologist (male) | Psychologen | Berufe
+word: die Psychologin | روان‌شناس (زن) | psychologist (female) | Psychologinnen | Berufe
+word: der Redakteur | ویراستار، دبیر تحریریه (مرد) | editor (male) | Redakteure | Berufe
+word: die Redakteurin | ویراستار، دبیر تحریریه (زن) | editor (female) | Redakteurinnen | Berufe
+word: die Küchenhilfe | کمک‌آشپز | kitchen assistant | Küchenhilfen | Berufe
+word: der Koch | آشپز (مرد) | cook (male) | Köche | Berufe
+word: die Köchin | آشپز (زن) | cook (female) | Köchinnen | Berufe
+word: der Kellner | گارسون، پیشخدمت (مرد) | waiter | Kellner | Berufe
+word: der Polizist | پلیس (مرد) | police officer (male) | Polizisten | Berufe
+word: die Polizistin | پلیس (زن) | police officer (female) | Polizistinnen | Berufe
+word: der Architekt | معمار (مرد) | architect (male) | Architekten | Berufe
+word: die Architektin | معمار (زن) | architect (female) | Architektinnen | Berufe
+word: der Manager | مدیر (مرد) | manager (male) | Manager | Berufe
+word: die Managerin | مدیر (زن) | manager (female) | Managerinnen | Berufe
+word: der Chef | رئیس (مرد) | boss (male) | Chefs | Berufe
+word: die Chefin | رئیس (زن) | boss (female) | Chefinnen | Berufe
+word: der Kollege | همکار (مرد) | colleague (male) | Kollegen | Berufe
+word: die Kollegin | همکار (زن) | colleague (female) | Kolleginnen | Berufe
+word: die Arbeit | کار | work | Arbeiten | Über die Arbeit
+word: der Job | کار، شغل | job | Jobs | Über die Arbeit
+word: der Traumjob | شغل رؤیایی | dream job | Traumjobs | Über die Arbeit
+word: der Arbeitsplatz | محل کار | workplace | Arbeitsplätze | Über die Arbeit
+word: die Arbeitszeit | ساعت کاری | working hours | Arbeitszeiten | Über die Arbeit
+word: die Aufgabe | وظیفه، کار | task | Aufgaben | Über die Arbeit
+word: das Problem | مشکل | problem | Probleme | Über die Arbeit
+word: der Kunde | مشتری | customer | Kunden | Über die Arbeit
+word: die Karriere | پیشرفت شغلی | career | Karrieren | Über die Arbeit
+word: der Stress | استرس | stress | - | Über die Arbeit
+word: die Ausbildung | آموزش حرفه‌ای، دوره‌ی کارآموزی | (vocational) training | Ausbildungen | Über die Arbeit
+word: das Abitur | دیپلم دبیرستان (آلمان) | school-leaving exam (Abitur) | | Über die Arbeit
+word: die Fremdsprache | زبان خارجی | foreign language | Fremdsprachen | Über die Arbeit
+word: zusammenarbeiten | همکاری کردن | to work together | | Über die Arbeit
+word: verdienen | درآمد داشتن، پول درآوردن | to earn | | Über die Arbeit
+word: planen | برنامه‌ریزی کردن | to plan | | Über die Arbeit
+word: reisen | سفر کردن | to travel | | Über die Arbeit
+word: schälen | پوست کندن | to peel | | Über die Arbeit
+word: eine Auszeit nehmen | مدتی از کار فاصله گرفتن | to take time out | | Über die Arbeit
+word: glücklich | خوشحال، راضی | happy | | Über die Arbeit
+word: interessant | جالب | interesting | | Über die Arbeit
+word: spannend | هیجان‌انگیز | exciting | | Über die Arbeit
+word: langweilig | کسل‌کننده، خسته‌کننده | boring | | Über die Arbeit
+word: stressig | پراسترس | stressful | | Über die Arbeit
+word: müde | خسته | tired | | Über die Arbeit
+word: sicher | مطمئن؛ امن | sure; safe | | Über die Arbeit
+word: nützlich | مفید | useful | | Über die Arbeit
+word: kreativ | خلاق | creative | | Über die Arbeit
+word: international | بین‌المللی | international | | Über die Arbeit
+word: das Büro | دفتر کار | office | Büros | Arbeitsorte
+word: die Firma | شرکت | company | Firmen | Arbeitsorte
+word: das Geschäft | مغازه | shop | Geschäfte | Arbeitsorte
+word: der Supermarkt | سوپرمارکت | supermarket | Supermärkte | Arbeitsorte
+word: der Markt | بازار | market | Märkte | Arbeitsorte
+word: das Krankenhaus | بیمارستان | hospital | Krankenhäuser | Arbeitsorte
+word: die Werkstatt | کارگاه، تعمیرگاه | workshop, garage | Werkstätten | Arbeitsorte
+word: das Yogastudio | باشگاه یوگا | yoga studio | Yogastudios | Arbeitsorte
+word: die Großküche | آشپزخانه‌ی بزرگ (رستوران، اداره) | large (canteen) kitchen | Großküchen | Arbeitsorte
+word: die Forschungsstation | ایستگاه تحقیقاتی | research station | Forschungsstationen | Arbeitsorte
+word: zu Hause | در خانه | at home | | Arbeitsorte
+word: das Video | ویدیو | video | Videos | Medien
+word: der Blog | وبلاگ | blog | Blogs | Medien
+word: die Zeitung | روزنامه | newspaper | Zeitungen | Medien
+word: das TV-Studio | استودیوی تلویزیون | TV studio | TV-Studios | Medien
+word: das Programm | برنامه | programme | Programme | Medien
+word: die Information | اطلاعات | information | Informationen | Medien
+word: das Skript | متن، فیلم‌نامه | script | Skripte | Medien
+word: updaten | به‌روز کردن | to update | | Medien
+word: Viele Grüße | با بهترین آرزوها، قربانت (پایان نامه) | Best wishes | | E-Mail
+word: sich freuen | خوشحال شدن | to be glad, to look forward to | | E-Mail
+word: die Einladung | دعوت، دعوت‌نامه | invitation | Einladungen | E-Mail
+word: die Leute | مردم | people | | Alltag
+word: die Welt | دنیا | world | | Alltag
+word: das Mittagessen | ناهار | lunch | Mittagessen | Alltag
+word: das Abendessen | شام | dinner | Abendessen | Alltag
+word: die Hausaufgabe | تکلیف | homework | Hausaufgaben | Alltag
+word: die Muttersprache | زبان مادری | mother tongue | Muttersprachen | Alltag
+word: das Wort | کلمه | word | Wörter | Alltag
+word: der Besuch | دیدار؛ مهمان | visit; visitors | Besuche | Alltag
+word: vor | قبل از | before | | Alltag
+word: nach | بعد از | after | | Alltag
+word: jährlich | سالانه | yearly | | Alltag
+word: verstehen | فهمیدن | to understand | | Alltag
+word: sollen | باید، قرار بودن | should, to be supposed to | | Alltag
+word: bringen | آوردن | to bring | | Alltag
+word: schließen | بستن | to close | | Alltag
+write: شغل رؤیایی‌ات را توصیف کن: کجا کار می‌کنی، چه کارهایی می‌کنی و چرا این شغل را دوست داری؟ | Describe your dream job: where you work, what you do and why you like this job.
+write: یک ایمیل کوتاه بنویس و همکارانت را به یک جلسه یا مهمانی کوچک دعوت کن: کی، کجا و چرا؟ | Write a short e-mail inviting your colleagues to a meeting or a small party: when, where and why.

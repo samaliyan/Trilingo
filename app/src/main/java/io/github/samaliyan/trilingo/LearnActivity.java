@@ -555,6 +555,8 @@ public final class LearnActivity extends Activity {
         TextView lvp = ui.text(13, ui.sub, Ui.REGULAR);
         lvp.setText(getString(R.string.learn_level_progress, met, all.size()));
         c.addView(lvp, Page.full(ui.dp(2), ui.dp(14)));
+        // My class: the learner's course book, Lektion by Lektion (German)
+        if (lang() == Lang.DE) c.addView(classRow(), Page.full(0, ui.dp(14)));
 
         // not sure of the level: Find my level (while fewer than three things are done)
         int doneThings = 0;
@@ -643,6 +645,15 @@ public final class LearnActivity extends Activity {
         r.setClickable(true);
         r.setFocusable(true);
         r.setOnClickListener(Ui.once(click));
+        return r;
+    }
+
+    /** "My class: Starten wir! A1": the plan of the learner's course book ({@link ClassActivity}), or where they were in it. */
+    private View classRow() {
+        int last = store.classLektion();
+        LinearLayout r = row(Icons.Kind.BOOK, getString(R.string.class_entry, ClassBook.BOOK),
+                last > 0 ? getString(R.string.class_continue, last) : getString(R.string.class_entry_note));
+        r.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ClassActivity.class))));
         return r;
     }
 

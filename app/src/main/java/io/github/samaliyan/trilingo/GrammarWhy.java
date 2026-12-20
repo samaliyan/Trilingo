@@ -5,7 +5,8 @@ import java.util.regex.Pattern;
 
 /**
  * The "why" of a grammar question, shown after a wrong answer in the explanation language: the reasons that
- * {@link Exercises} gives its "Which sentence is correct?" questions (a wrong article, the verb not in second
+ * {@link Exercises} gives its "Which sentence is correct?" questions (a wrong article, with the case when the
+ * right article is not the nominative one: vor der Arbeit, Dativ; the verb not in second
  * position, the verb not at the end after weil / dass …, the wrong verb form, an irregular verb made regular,
  * a / an, he / she / it + -s, to be) and the table line of a question from the lesson's table, each put in
  * Persian, English or German. The Persian follows the wording of the sentence check ({@link LearnerCheck}) for
@@ -20,6 +21,9 @@ final class GrammarWhy {
 
     private static final Pattern PLURAL = Pattern.compile("Article: die (\\S.*) is plural");
     private static final Pattern ARTICLE = Pattern.compile("Article: (der|die|das) (\\S.*)");
+    /** "Case: vor der Arbeit (Dativ) – die Arbeit is feminine", "Case: here der Kinder (Genitiv plural) – Kinder is plural". */
+    private static final Pattern CASE = Pattern.compile("Case: (?:here )?(?:(\\S+) )?(der|die|das) (\\S+)(?: \\(([^)]+)\\))? – "
+            + "(?:(der|die|das) )?\\S+ is (masculine|feminine|neuter|plural)");
     private static final String V2 = "Word order: in a main clause the verb is in second position";
     private static final Pattern FORM = Pattern.compile("Verb form: (\\S+) (\\S+)");
     private static final Pattern LAST = Pattern.compile("Word order: after \"(\\S+)\" the verb goes to the end");
@@ -104,6 +108,7 @@ final class GrammarWhy {
                 default: return "“" + n + "” is " + gender(art, in) + ": " + art + " " + n + ". Learn every noun with its article.";
             }
         }
+        if ((m = CASE.matcher(w)).matches()) return caseReason(m, in);
         if (w.equals(V2)) {
             // the second part of the sentence, not always the second word (an adverb or a longer subject first)
             switch (in) {
@@ -168,6 +173,43 @@ final class GrammarWhy {
             }
         }
         return in == Lang.EN ? w : null;
+    }
+
+    /**
+     * A wrong article where the right one is not the nominative: the noun's gender (or plural) and the case the
+     * sentence needs, with the form it needs there (vor der Arbeit), so the nominative is not taken for the fix.
+     */
+    private static String caseReason(Matcher m, Lang in) {
+        String prep = m.group(1), art = m.group(2), n = m.group(3), kase = m.group(4), nom = m.group(5);
+        boolean plural = "plural".equals(m.group(6));
+        String form = (prep == null ? "" : prep + " ") + art + " " + n;
+        String k = kase == null ? null : kase.replace(" plural", "");
+        if (plural) {
+            switch (in) {
+                case FA: return "«" + n + "» اینجا جمع است" + (prep != null ? "؛ بعد از «" + prep + "»" : " و") + " حالت "
+                        + (k == null ? "" : k.replace(" or ", " یا ")) + " لازم است و حرف تعریف جمع در این حالت " + art + " است: " + form + ".";
+                case DE: return "„" + n + "“ ist hier Plural" + (prep != null ? "; nach „" + prep + "“ steht der " : " im ")
+                        + (k == null ? "" : k.replace(" or ", " oder ")) + ", der Artikel ist hier " + art + ": " + form + ".";
+                default: return "“" + n + "” is plural here" + (prep != null ? "; after “" + prep + "” it is in the " : ", in the ")
+                        + (k == null ? "" : k) + ", so the article is " + art + ": " + form + ".";
+            }
+        }
+        String g = nom == null ? "" : gender(nom, in);
+        String own = nom == null ? "" : " (" + nom + " " + n + ")";
+        switch (in) {
+            case FA: return "«" + n + "» " + g + " است" + own + "، اما "
+                    + (prep != null ? "بعد از «" + prep + "» " : "در این جمله ")
+                    + (k == null ? "" : prep != null ? "حالت " + k + " لازم است و " : "در حالت " + k.replace(" or ", " یا ") + " است و ")
+                    + "حرف تعریف " + art + " می‌شود: " + form + ".";
+            case DE: return "„" + n + "“ ist " + g + own + ", aber "
+                    + (prep != null ? "nach „" + prep + "“ " : "hier ")
+                    + (k == null ? "" : "steht der " + k.replace(" or ", " oder ") + " und ")
+                    + "der Artikel ist " + art + ": " + form + ".";
+            default: return "“" + n + "” is " + g + own + ", but "
+                    + (prep != null ? "after “" + prep + "” " : "here ")
+                    + (k == null ? "" : "it is in the " + k + ", so ")
+                    + "the article is " + art + ": " + form + ".";
+        }
     }
 
     /** The gender a nominative article shows, in {@code in}. */

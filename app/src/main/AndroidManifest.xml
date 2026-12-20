@@ -171,6 +171,9 @@
         <activity
             android:name=".SoundPairsActivity"
             android:exported="false" />
+        <!-- 1.88: My class (the course book's Lektionen); turning the phone keeps the page and a quiz running -->
+        <activity android:name=".ClassActivity" android:exported="false" android:windowSoftInputMode="adjustResize|stateHidden"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
         <!-- Share a picture (e.g. a screenshot) → "Scan text": tap its words to translate them. -->
         <activity
             android:name=".ScanActivity"

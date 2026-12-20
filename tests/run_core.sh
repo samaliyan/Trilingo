@@ -33,7 +33,13 @@ javac -encoding UTF-8 -Xlint:all -Werror -d "$OUT" $(grep -L -e "^import android
   tests/java/io/github/samaliyan/trilingo/GrammarLearnTest.java \
   tests/java/io/github/samaliyan/trilingo/SpeakDrillTest.java \
   tests/java/io/github/samaliyan/trilingo/LearnExtrasTest.java \
-  tests/java/io/github/samaliyan/trilingo/ReviewLearnTest.java
+  tests/java/io/github/samaliyan/trilingo/ReviewLearnTest.java \
+  tests/java/io/github/samaliyan/trilingo/ClassBookTest.java \
+  tests/java/io/github/samaliyan/trilingo/GrammarClassTest.java \
+  tests/java/io/github/samaliyan/trilingo/GrammarMoreTest.java \
+  tests/java/io/github/samaliyan/trilingo/ClassPlanTest.java \
+  tests/java/io/github/samaliyan/trilingo/ClassIntegrationTest.java \
+  tests/java/io/github/samaliyan/trilingo/ReasonFixTest.java
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.CoreTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.VerbTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.WordsTest
@@ -67,3 +73,9 @@ java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samal
 java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.SpeakDrillTest
 java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.LearnExtrasTest
 java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.ReviewLearnTest
+java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.ClassBookTest
+java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.GrammarClassTest
+java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.GrammarMoreTest
+java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.ClassPlanTest
+java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.ClassIntegrationTest
+java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.ReasonFixTest

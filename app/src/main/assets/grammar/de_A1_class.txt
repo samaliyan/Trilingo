@@ -1,0 +1,720 @@
+# German A1, first steps for points an A1 course book teaches early (the A2/B1 lessons go further).
+# Format: see Grammar.java. Examples: German | Persian | English
+
+=== de-a1-perfekt
+level: A1
+cat: tenses
+title.fa: گذشته با Perfekt، قدم اول: hat gemacht، ist gefahren
+title.en: Talking about the past, first steps: hat gemacht, ist gefahren
+title.de: Erste Schritte im Perfekt: hat gemacht, ist gefahren
+keys: Vergangenheit, past tense, گذشته, زمان گذشته, Partizip, gemacht, gegessen, gefahren, gegangen, hat oder ist, haben oder sein, ge-t, ge-en, Satzklammer, Bewegung, گذشته‌ی ساده, دیروز چه کار کردی به آلمانی, کی ist بگویم, ge کجا می‌آید, schon, noch nicht
+words: gemacht, gelernt, gewohnt, gespielt, gekocht, gekauft, gearbeitet, geregnet, studiert, besucht, gesehen, gegessen, getrunken, geschlafen, gekommen, gegangen, gefahren, geflogen
+see: de-perfekt, de-a1-war-hatte, de-word-order-v2, de-pronouns-sein-haben
+--- fa
+برای حرف زدن درباره‌ی گذشته، در صحبت روزمره بیشتر از Perfekt استفاده می‌کنیم. Perfekt دو بخش دارد: haben یا sein که صرف می‌شود و در جایگاه دوم می‌آید، و Partizip (اسم مفعول) که به آخر جمله می‌رود: Ich habe Pizza gegessen. معمولاً آن را با گذشته‌ی ساده‌ی فارسی ترجمه می‌کنیم: «پیتزا خوردم.»
+
+ساختن Partizip:
+• بیشتر فعل‌ها: ge + ریشه + t: machen → gemacht، lernen → gelernt، kaufen → gekauft، wohnen → gewohnt.
+• اگر ریشه به t یا d ختم شود (یا تلفظش سخت باشد) ‎-et‎ می‌گیرد: arbeiten → gearbeitet، regnen → geregnet.
+• فعل‌های ‎-ieren‎ و فعل‌هایی که با be- شروع می‌شوند ge نمی‌گیرند: studieren → studiert، besuchen → besucht.
+• چند فعل پرکاربرد با ge + … + en ساخته می‌شوند و گاهی حرف صدادارشان هم عوض می‌شود. این‌ها را باید حفظ کرد: sehen → gesehen، essen → gegessen، schlafen → geschlafen، trinken → getrunken، gehen → gegangen.
+
+haben یا sein؟
+• بیشتر فعل‌ها با haben می‌آیند: Ich habe Deutsch gelernt.
+• فعل‌هایی که حرکت از یک جا به جای دیگر را نشان می‌دهند (از A به B) با sein می‌آیند: kommen، gehen، fahren، fliegen. Wir sind nach Hamburg gefahren.
+• چند فعل دیگر هم با sein می‌آیند: bleiben (Ich bin zu Hause geblieben.)، sein (Ich bin in Wien gewesen.)، passieren (Was ist passiert?).
+
+ترتیب جمله مثل یک قاب است: haben یا sein در جایگاه دوم، Partizip در آخر، و بقیه‌ی کلمه‌ها بینشان: Am Samstag habe ich lange geschlafen. در سؤال بله/خیر، haben یا sein اول می‌آید: Hast du schon gegessen? – Nein, noch nicht.
+
+اشتباه رایج: گذاشتن Partizip درست بعد از haben، مثل انگلیسی: Ich habe gemacht meine Hausaufgaben. → Ich habe meine Hausaufgaben gemacht.
+
+اشتباه رایج: فعل حرکت با haben: Ich habe nach Berlin gefahren. → Ich bin nach Berlin gefahren.
+
+اشتباه رایج: ge گذاشتن برای فعل‌های ‎-ieren‎ و be-: Ich habe in Teheran gestudiert. → Ich habe in Teheran studiert.
+
+نکته: «Ich bin 1995 geboren.» (متولد ۱۹۹۵ هستم) را یک عبارت ثابت یاد بگیر: با bin، نه با war. فعل‌های جداشدنی (eingekauft) و بقیه‌ی جزئیات Perfekt در درس سطح A2 آمده‌اند.
+--- en
+In everyday speech German mostly uses the Perfekt to talk about the past. It has two parts: haben or sein, conjugated, in second position, and the participle (Partizip) at the end of the sentence: Ich habe Pizza gegessen. In English this is usually the simple past: "I ate pizza."
+
+Forming the participle:
+• Most verbs: ge + stem + t: machen → gemacht, lernen → gelernt, kaufen → gekauft, wohnen → gewohnt.
+• If the stem ends in t or d (or is hard to say), it takes -et: arbeiten → gearbeitet, regnen → geregnet.
+• Verbs in -ieren and verbs starting with be- take no ge: studieren → studiert, besuchen → besucht.
+• Some very common verbs use ge + … + en, sometimes with a vowel change. Learn them by heart: sehen → gesehen, essen → gegessen, schlafen → geschlafen, trinken → getrunken, gehen → gegangen.
+
+haben or sein?
+• Most verbs take haben: Ich habe Deutsch gelernt.
+• Verbs of moving from one place to another (from A to B) take sein: kommen, gehen, fahren, fliegen. Wir sind nach Hamburg gefahren.
+• A few other verbs also take sein: bleiben (Ich bin zu Hause geblieben.), sein (Ich bin in Wien gewesen.), passieren (Was ist passiert?).
+
+The sentence works like a frame: haben or sein in second position, the participle at the end, everything else in between: Am Samstag habe ich lange geschlafen. In a yes/no question haben or sein comes first: Hast du schon gegessen? – Nein, noch nicht.
+
+Common mistake: putting the participle right after haben, as in English: Ich habe gemacht meine Hausaufgaben. → Ich habe meine Hausaufgaben gemacht.
+
+Common mistake: a verb of movement with haben: Ich habe nach Berlin gefahren. → Ich bin nach Berlin gefahren.
+
+Common mistake: adding ge to verbs in -ieren and be-: Ich habe in Teheran gestudiert. → Ich habe in Teheran studiert.
+
+Note: learn "Ich bin 1995 geboren." (I was born in 1995) as a fixed phrase: with bin, not war. Separable verbs (eingekauft) and the other details of the Perfekt are in the A2 lesson.
+--- de
+Im Alltag spricht man über die Vergangenheit meist im Perfekt: haben oder sein auf Position 2, das Partizip am Satzende. Ich habe Pizza gegessen.
+
+Das Partizip:
+• meist ge + Stamm + t: machen → gemacht, lernen → gelernt, kaufen → gekauft.
+• Stamm auf t oder d (auch regnen): -et: arbeiten → gearbeitet, regnen → geregnet.
+• Verben auf -ieren und mit be- ohne ge: studieren → studiert, besuchen → besucht.
+• Einige wichtige Verben: ge + … + en, oft mit anderem Vokal: gesehen, gegessen, geschlafen, getrunken, gegangen.
+
+haben oder sein?
+• Die meisten Verben bilden das Perfekt mit haben: Ich habe Deutsch gelernt.
+• Bewegung von A nach B mit sein: kommen, gehen, fahren, fliegen. Wir sind nach Hamburg gefahren.
+• Auch mit sein: bleiben (Ich bin zu Hause geblieben.), sein (Ich bin in Wien gewesen.), passieren (Was ist passiert?).
+
+Satzklammer: haben/sein auf Position 2, Partizip am Ende: Am Samstag habe ich lange geschlafen. Ja/Nein-Frage: Hast du schon gegessen? – Nein, noch nicht.
+
+Typischer Fehler: das Partizip direkt nach haben: Ich habe gemacht meine Hausaufgaben. → Ich habe meine Hausaufgaben gemacht.
+
+Typischer Fehler: Bewegungsverb mit haben: Ich habe nach Berlin gefahren. → Ich bin nach Berlin gefahren.
+
+Typischer Fehler: ge bei -ieren und be-: Ich habe in Teheran gestudiert. → Ich habe in Teheran studiert.
+
+Hinweis: „Ich bin 1995 geboren.“ ist ein fester Ausdruck (mit bin, nicht war). Trennbare Verben (eingekauft) und mehr: Lektion Perfekt (A2).
+--- summary.fa
+• Perfekt = haben یا sein در جایگاه دوم + Partizip در آخر جمله: Ich habe Pizza gegessen.
+• Partizip: ge…t (gemacht)، ge…en (gegessen)، بدون ge برای ‎-ieren‎ و be- (studiert، besucht).
+• حرکت از A به B با sein: Ich bin nach Hause gegangen. بیشترِ فعل‌های دیگر با haben؛ ولی bleiben، sein (gewesen) و passieren هم با sein.
+--- summary.en
+• Perfekt = haben or sein in second position + the participle at the end: Ich habe Pizza gegessen.
+• Participle: ge…t (gemacht), ge…en (gegessen), no ge with -ieren and be- (studiert, besucht).
+• Moving from A to B takes sein: Ich bin nach Hause gegangen. Most other verbs take haben, but bleiben, sein (gewesen) and passieren also take sein.
+--- summary.de
+• Perfekt = haben oder sein auf Position 2 + Partizip am Ende: Ich habe Pizza gegessen.
+• Partizip: ge…t (gemacht), ge…en (gegessen), ohne ge bei -ieren und be- (studiert, besucht).
+• Bewegung von A nach B mit sein: Ich bin nach Hause gegangen. Die meisten anderen Verben mit haben, aber auch bleiben, sein (gewesen) und passieren mit sein.
+--- table
+Person | lernen | essen | fahren
+ich | habe gelernt | habe gegessen | bin gefahren
+du | hast gelernt | hast gegessen | bist gefahren
+er / sie / es | hat gelernt | hat gegessen | ist gefahren
+wir | haben gelernt | haben gegessen | sind gefahren
+ihr | habt gelernt | habt gegessen | seid gefahren
+sie / Sie | haben gelernt | haben gegessen | sind gefahren
+--- table
+Infinitiv | Perfekt | Regel
+machen | hat *gemacht* | ge-…-t
+kaufen | hat *gekauft* | ge-…-t
+arbeiten | hat *gearbeitet* | ge-…-et
+studieren | hat *studiert* | ohne ge-
+besuchen | hat *besucht* | ohne ge-
+sehen | hat *gesehen* | ge-…-en
+trinken | hat *getrunken* | ge-…-en
+kommen | *ist* gekommen | sein: A → B
+gehen | *ist* gegangen | sein: A → B
+fahren | *ist* gefahren | sein: A → B
+--- examples
+Ich *habe* gestern lange *gearbeitet*. | دیروز تا دیروقت کار کردم. | I worked late yesterday.
+Am Wochenende *haben* wir Fußball *gespielt*. | آخر هفته فوتبال بازی کردیم. | We played football at the weekend.
+*Hast* du schon *gegessen*? – Nein, noch nicht. | غذا خوردی؟ – نه، هنوز نه. | Have you eaten yet? – No, not yet.
+Sie *hat* in Isfahan Medizin *studiert*. | او در اصفهان پزشکی خوانده است. | She studied medicine in Isfahan.
+Wir *sind* mit dem Zug nach Wien *gefahren*. | با قطار به وین رفتیم. | We went to Vienna by train.
+Gestern *bin* ich ins Kino *gegangen*. | دیروز به سینما رفتم. | I went to the cinema yesterday.
+*Habt* ihr den Film *gesehen*? | فیلم را دیدید؟ | Did you see the film?
+Es *hat* den ganzen Tag *geregnet*. | تمام روز باران آمد. | It rained all day.
+Am Sonntag *haben* wir meine Oma *besucht*. | یکشنبه به دیدن مادربزرگم رفتیم. | On Sunday we visited my grandma.
+Mein Bruder *ist* gestern aus Hamburg *gekommen*. | برادرم دیروز از هامبورگ آمد. | My brother came from Hamburg yesterday.
+Im Urlaub *habe* ich viel *geschlafen*. | در تعطیلات خیلی خوابیدم. | I slept a lot on holiday.
+
+=== de-a1-war-hatte
+level: A1
+cat: tenses
+title.fa: گذشته‌ی sein و haben: war و hatte
+title.en: The past of sein and haben: war and hatte
+title.de: war und hatte: die Vergangenheit von sein und haben
+keys: sein und haben im Präteritum, was, were, had, بودم, بود, داشتم, داشت, Wie war's, Wie war es, früher, gestern, war oder ist, war oder hatte, ich bin geboren, گذشته‌ی بودن, گذشته‌ی داشتن, دیروز کجا بودی به آلمانی, چطور بود به آلمانی
+words: war, warst, waren, wart, hatte, hattest, hatten, hattet
+see: de-praeteritum-basic, de-a1-perfekt, de-pronouns-sein-haben
+--- fa
+برای گذشته‌ی sein (بودن) و haben (داشتن) معمولاً Perfekt به کار نمی‌بریم؛ شکل کوتاه‌تر و رایج‌تر این است:
+• sein → war: Ich war gestern im Kino. (دیروز سینما بودم.)
+• haben → hatte: Ich hatte keine Zeit. (وقت نداشتم.)
+
+war و hatte برای ich و er/sie/es پسوند ندارند: ich war، er war، ich hatte، sie hatte. بقیه‌ی شخص‌ها پسوند می‌گیرند: du warst، wir waren، ihr hattet (جدول را ببین).
+
+جای فعل مثل همیشه دوم است: Gestern war das Wetter schön. Am Montag hatten wir Deutschkurs.
+
+Wie war's? یعنی Wie war es? (چطور بود؟). این سؤال بعد از سفر، مهمانی یا آخر هفته خیلی رایج است: Wie war das Wochenende? – Super!
+
+حال و گذشته کنار هم: Heute bin ich müde, gestern war ich auch müde. / Früher hatte ich ein Auto, heute habe ich ein Fahrrad.
+
+برای فعل‌های دیگر Perfekt می‌آید: Es war kalt (war + صفت)، ولی: Es hat geregnet (regnen → Perfekt).
+
+اشتباه رایج: war برای جمع: Wir war im Park. → Wir waren im Park.
+
+اشتباه رایج: پسوند ‎-t‎ برای er/sie: Er hattet keine Zeit. → Er hatte keine Zeit.
+
+اشتباه رایج: تاریخ تولد با war: Ich war 1995 geboren. → Ich bin 1995 geboren.
+
+نکته: Ich bin … gewesen هم درست است، ولی در صحبت روزمره war کوتاه‌تر و رایج‌تر است. گذشته‌ی فعل‌های مُدال (konnte، musste) در درس سطح A2 آمده است.
+--- en
+For the past of sein (to be) and haben (to have) German usually doesn't use the Perfekt; a shorter, more common form is used:
+• sein → war: Ich war gestern im Kino. (I was at the cinema yesterday.)
+• haben → hatte: Ich hatte keine Zeit. (I didn't have time.)
+
+war and hatte have no ending with ich and er/sie/es: ich war, er war, ich hatte, sie hatte. The other persons take endings: du warst, wir waren, ihr hattet (see the table).
+
+The verb is in second position as always: Gestern war das Wetter schön. Am Montag hatten wir Deutschkurs.
+
+Wie war's? means Wie war es? (How was it?). It is a very common question after a trip, a party or the weekend: Wie war das Wochenende? – Super!
+
+Present and past side by side: Heute bin ich müde, gestern war ich auch müde. / Früher hatte ich ein Auto, heute habe ich ein Fahrrad.
+
+Other verbs use the Perfekt: Es war kalt (war + adjective), but: Es hat geregnet (regnen → Perfekt).
+
+Common mistake: war with a plural subject: Wir war im Park. → Wir waren im Park.
+
+Common mistake: a -t ending with er/sie: Er hattet keine Zeit. → Er hatte keine Zeit.
+
+Common mistake: the date of birth with war, as in English "I was born": Ich war 1995 geboren. → Ich bin 1995 geboren.
+
+Note: Ich bin … gewesen is also correct, but war is shorter and more common in everyday speech. The past of the modal verbs (konnte, musste) is in the A2 lesson.
+--- de
+Für die Vergangenheit von sein und haben benutzt man meist das Präteritum:
+• sein → war: Ich war gestern im Kino.
+• haben → hatte: Ich hatte keine Zeit.
+
+ich und er/sie/es haben keine Endung: ich war, er war, ich hatte, sie hatte. Sonst: du warst, wir waren, ihr hattet.
+
+Das Verb steht auf Position 2: Gestern war das Wetter schön. Am Montag hatten wir Deutschkurs.
+
+Wie war's? = Wie war es? Wie war das Wochenende? – Super!
+
+Jetzt und früher: Heute bin ich müde, gestern war ich auch müde. Früher hatte ich ein Auto, heute habe ich ein Fahrrad.
+
+Andere Verben im Perfekt: Es war kalt, aber: Es hat geregnet.
+
+Typischer Fehler: war im Plural: Wir war im Park. → Wir waren im Park.
+
+Typischer Fehler: -t bei er/sie: Er hattet keine Zeit. → Er hatte keine Zeit.
+
+Typischer Fehler: Ich war 1995 geboren. → Ich bin 1995 geboren.
+
+Hinweis: Ich bin … gewesen ist auch richtig, aber war ist kürzer und üblicher. Modalverben im Präteritum (konnte, musste): Lektion A2.
+--- summary.fa
+• sein → war، haben → hatte: Ich war krank. Ich hatte keine Zeit.
+• ich و er/sie/es بدون پسوند: ich war، er hatte. wir waren، ihr hattet.
+• Wie war's? = چطور بود؟ / تولد: Ich bin 1995 geboren (نه war).
+--- summary.en
+• sein → war, haben → hatte: Ich war krank. Ich hatte keine Zeit.
+• No ending with ich and er/sie/es: ich war, er hatte. wir waren, ihr hattet.
+• Wie war's? = How was it? / Birth: Ich bin 1995 geboren (not war).
+--- summary.de
+• sein → war, haben → hatte: Ich war krank. Ich hatte keine Zeit.
+• Keine Endung bei ich und er/sie/es: ich war, er hatte. wir waren, ihr hattet.
+• Wie war's? = Wie war es? / Ich bin 1995 geboren (nicht war).
+--- table
+Person | sein | haben
+ich | war | hatte
+du | warst | hattest
+er / sie / es | war | hatte
+wir | waren | hatten
+ihr | wart | hattet
+sie / Sie | waren | hatten
+--- table
+heute | gestern / früher
+Heute *bin* ich zu Hause. | Gestern *war* ich im Büro.
+Heute *ist* es warm. | Gestern *war* es kalt.
+Heute *habe* ich Zeit. | Gestern *hatte* ich keine Zeit.
+Heute *haben* wir ein Auto. | Früher *hatten* wir kein Auto.
+--- examples
+Gestern *war* ich krank. | دیروز مریض بودم. | I was ill yesterday.
+Wo *warst* du am Wochenende? | آخر هفته کجا بودی؟ | Where were you at the weekend?
+Wie *war* der Urlaub? – Super! | تعطیلات چطور بود؟ – عالی! | How was the holiday? – Great!
+Wir *waren* drei Tage in Salzburg. | سه روز در سالزبورگ بودیم. | We were in Salzburg for three days.
+Ich *hatte* heute viel Stress. | امروز خیلی استرس داشتم. | I was very stressed today.
+*Hattest* du gestern Zeit? | دیروز وقت داشتی؟ | Did you have time yesterday?
+Früher *hatten* wir einen Hund. | قبلاً یک سگ داشتیم. | We used to have a dog.
+Das Wetter *war* schön, aber kalt. | هوا خوب بود، ولی سرد. | The weather was nice, but cold.
+*Wart* ihr schon mal in Berlin? – Nein, noch nie. | تا حالا برلین بوده‌اید؟ – نه، هیچ‌وقت. | Have you ever been to Berlin? – No, never.
+Mein Vater *war* Lehrer, heute ist er Rentner. | پدرم معلم بود، حالا بازنشسته است. | My father was a teacher; now he is retired.
+Auf der Party *hatten* wir viel Spaß. | در مهمانی خیلی به ما خوش گذشت. | We had a lot of fun at the party.
+
+=== de-a1-moechte-wuerde
+level: A1
+cat: verbs
+title.fa: خواسته و آرزو: möchte و würde gern
+title.en: Wishes: möchte and würde gern
+title.de: Wünsche: möchte und würde gern
+keys: Wunsch, wish, wishes, آرزو, خواسته, would like, I'd like, ich möchte, würde gern, würde gerne, gerne mal, Konjunktiv II würde, دلم می‌خواهد, سفارش دادن, Traum, dream, رؤیا, فرق möchte و würde gern, دوست دارم یک بار بروم به آلمانی, möchtest du
+words: möchtest, möchtet, würde, würdest, würden, würdet
+see: de-modal-verbs, de-gern-moegen, de-konjunktiv-polite
+--- fa
+برای گفتن خواسته و آرزو دو ابزار ساده داریم:
+• möchte: خواسته‌ی مشخص، برای الان یا به‌زودی، مؤدبانه. برای سفارش دادن، تعارف کردن و برنامه‌ها: Ich möchte einen Tee, bitte. Möchtest du ein Stück Kuchen? Im Sommer möchte ich nach Italien fahren.
+• würde gern(e) + مصدر: آرزو یا رؤیا، چیزی که فعلاً برنامه‌اش را نداریم: Ich würde gern mal nach Japan fliegen. (دلم می‌خواهد یک بار به ژاپن بروم.)
+
+möchte هم با اسم می‌آید (Ich möchte ein Wasser) و هم با مصدر در آخر جمله (Ich möchte schlafen). würde همیشه یک مصدر در آخر جمله لازم دارد: Ich würde gern in Wien wohnen.
+
+möchte و würde برای ich و er/sie/es پسوند ندارند: ich möchte، er möchte، ich würde، sie würde. ihr möchtet، ihr würdet.
+
+جای کلمه‌ها: möchte یا würde در جایگاه دوم، gern(e) و mal معمولاً بعد از فعل و فاعل، و مصدر در آخر: Ich würde gern mal Ski fahren. در سؤال: Würdest du gern in Deutschland leben? Wohin würdest du gern reisen?
+
+سه جمله با سه معنی:
+• Ich schwimme gern. (به طور کلی شنا را دوست دارم.)
+• Ich möchte jetzt schwimmen. (الان می‌خواهم شنا کنم.)
+• Ich würde gern mal im Meer schwimmen. (آرزو دارم یک بار در دریا شنا کنم.)
+
+جواب منفی مؤدبانه به یک دعوت: Ich würde gern kommen, aber ich habe leider keine Zeit.
+
+اشتباه رایج: پسوند ‎-t‎ برای er/sie: Er möchtet einen Kaffee. → Er möchte einen Kaffee.
+
+اشتباه رایج: würde بدون مصدر: Ich würde gern einen Kaffee. → Ich möchte einen Kaffee. (یا: Ich würde gern einen Kaffee trinken.)
+
+اشتباه رایج: مصدر وسط جمله: Ich würde gern fahren nach Paris. → Ich würde gern nach Paris fahren.
+
+نکته: در فروشگاه و رستوران Ich möchte … هم کافی است و هم مؤدبانه. درخواست‌های مؤدبانه مثل Würden Sie bitte …? و Könnten Sie …? در درس سطح A2 آمده‌اند.
+--- en
+There are two simple ways to talk about wishes:
+• möchte: a concrete wish, now or soon, polite. For ordering, offering and plans: Ich möchte einen Tee, bitte. Möchtest du ein Stück Kuchen? Im Sommer möchte ich nach Italien fahren.
+• würde gern(e) + infinitive: a wish or dream, something not planned yet: Ich würde gern mal nach Japan fliegen. (I'd love to fly to Japan some day.)
+
+möchte can stand with a noun (Ich möchte ein Wasser) or with an infinitive at the end (Ich möchte schlafen). würde always needs an infinitive at the end: Ich würde gern in Wien wohnen.
+
+möchte and würde have no ending with ich and er/sie/es: ich möchte, er möchte, ich würde, sie würde. ihr möchtet, ihr würdet.
+
+Word order: möchte or würde in second position, gern(e) and mal usually after the verb and the subject, the infinitive at the end: Ich würde gern mal Ski fahren. In questions: Würdest du gern in Deutschland leben? Wohin würdest du gern reisen?
+
+Three sentences, three meanings:
+• Ich schwimme gern. (I like swimming, in general.)
+• Ich möchte jetzt schwimmen. (I want to swim now.)
+• Ich würde gern mal im Meer schwimmen. (I'd love to swim in the sea one day.)
+
+A polite no to an invitation: Ich würde gern kommen, aber ich habe leider keine Zeit.
+
+Common mistake: a -t ending with er/sie: Er möchtet einen Kaffee. → Er möchte einen Kaffee.
+
+Common mistake: würde without an infinitive: Ich würde gern einen Kaffee. → Ich möchte einen Kaffee. (Or: Ich würde gern einen Kaffee trinken.)
+
+Common mistake: the infinitive in the middle: Ich würde gern fahren nach Paris. → Ich würde gern nach Paris fahren.
+
+Note: in shops and restaurants Ich möchte … is enough and polite. Polite requests like Würden Sie bitte …? and Könnten Sie …? are in the A2 lesson.
+--- de
+Wünsche äußert man auf zwei einfache Arten:
+• möchte: ein konkreter, höflicher Wunsch, jetzt oder bald: Ich möchte einen Tee, bitte. Möchtest du ein Stück Kuchen? Im Sommer möchte ich nach Italien fahren.
+• würde gern(e) + Infinitiv: ein Wunsch oder Traum: Ich würde gern mal nach Japan fliegen.
+
+möchte steht mit einem Nomen (Ich möchte ein Wasser) oder mit Infinitiv am Ende (Ich möchte schlafen). würde braucht immer einen Infinitiv am Ende: Ich würde gern in Wien wohnen.
+
+Keine Endung bei ich und er/sie/es: ich möchte, er möchte, ich würde, sie würde. ihr möchtet, ihr würdet.
+
+Wortstellung: möchte/würde auf Position 2, gern(e) und mal nach Verb und Subjekt, Infinitiv am Ende: Ich würde gern mal Ski fahren. Würdest du gern in Deutschland leben? Wohin würdest du gern reisen?
+
+Drei Sätze, drei Bedeutungen:
+• Ich schwimme gern. (allgemein)
+• Ich möchte jetzt schwimmen. (jetzt)
+• Ich würde gern mal im Meer schwimmen. (Traum)
+
+Höflich absagen: Ich würde gern kommen, aber ich habe leider keine Zeit.
+
+Typischer Fehler: -t bei er/sie: Er möchtet einen Kaffee. → Er möchte einen Kaffee.
+
+Typischer Fehler: würde ohne Infinitiv: Ich würde gern einen Kaffee. → Ich möchte einen Kaffee.
+
+Typischer Fehler: Infinitiv in der Mitte: Ich würde gern fahren nach Paris. → Ich würde gern nach Paris fahren.
+
+Hinweis: Im Geschäft genügt Ich möchte … Höfliche Bitten (Würden Sie bitte …?): Lektion A2.
+--- summary.fa
+• möchte: خواسته‌ی مشخص و مؤدبانه، با اسم یا مصدر: Ich möchte einen Tee.
+• würde gern + مصدر در آخر: آرزو: Ich würde gern mal nach Japan fliegen.
+• ich و er بدون پسوند: ich möchte، er würde. ihr möchtet، ihr würdet.
+--- summary.en
+• möchte: a concrete, polite wish, with a noun or an infinitive: Ich möchte einen Tee.
+• würde gern + infinitive at the end: a wish or dream: Ich würde gern mal nach Japan fliegen.
+• No ending with ich and er: ich möchte, er würde. ihr möchtet, ihr würdet.
+--- summary.de
+• möchte: konkreter, höflicher Wunsch, mit Nomen oder Infinitiv: Ich möchte einen Tee.
+• würde gern + Infinitiv am Ende: Wunsch oder Traum: Ich würde gern mal nach Japan fliegen.
+• Keine Endung bei ich und er: ich möchte, er würde. ihr möchtet, ihr würdet.
+--- table
+Person | möchten | würde
+ich | möchte | würde
+du | möchtest | würdest
+er / sie / es | möchte | würde
+wir | möchten | würden
+ihr | möchtet | würdet
+sie / Sie | möchten | würden
+--- table
+Position 1 | Position 2 | Mitte | Ende
+Ich | *möchte* | einen Kaffee. | –
+Ich | *möchte* | heute lange | *schlafen*.
+Ich | *würde* | gern mal nach Japan | *fliegen*.
+Wohin | *würdest* | du gern | *reisen*?
+--- examples
+Ich *möchte* ein Glas Wasser, bitte. | یک لیوان آب می‌خواهم، لطفاً. | I'd like a glass of water, please.
+*Möchtest* du noch Tee? | باز هم چای می‌خواهی؟ | Would you like some more tea?
+Was *möchten* Sie trinken? | چه نوشیدنی‌ای میل دارید؟ | What would you like to drink?
+Am Wochenende *möchte* ich lange schlafen. | آخر هفته دلم می‌خواهد زیاد بخوابم. | At the weekend I'd like to sleep in.
+Ich *würde* gern mal nach Island fliegen. | دلم می‌خواهد یک بار به ایسلند بروم. | I'd love to fly to Iceland one day.
+Wo *würdest* du gern wohnen? | دوست داشتی کجا زندگی کنی؟ | Where would you like to live?
+Meine Schwester *würde* gern Ärztin werden. | خواهرم دلش می‌خواهد پزشک شود. | My sister would like to become a doctor.
+Wir *würden* gern kommen, aber wir haben keine Zeit. | دوست داشتیم بیاییم، ولی وقت نداریم. | We'd love to come, but we don't have time.
+*Würdet* ihr gern am Meer wohnen? | دوست دارید کنار دریا زندگی کنید؟ | Would you like to live by the sea?
+Er *möchte* heute nicht kochen. | امروز دلش نمی‌خواهد آشپزی کند. | He doesn't want to cook today.
+
+=== de-a1-dativ-prep
+level: A1
+cat: prepositions
+title.fa: حرف اضافه و Dativ، قدم اول: im، zum، beim، mit dem
+title.en: Prepositions with the dative, first steps: im, zum, beim, mit dem
+title.de: Erste Schritte: Präpositionen mit Dativ (im, zum, beim, mit dem)
+keys: Präposition mit Dativ, preposition, حرف اضافه, دتیو, Wo, Womit, im, am, zum, zur, beim, vom, in dem, zu dem, mit dem Bus, in der Stadt, auf dem Land, beim Arzt, zur Schule, nach dem Essen, vor der Arbeit, in einem Hotel, با اتوبوس به آلمانی, فرق zum و zur, کی zum و کی zur, mit dem یا mit der, dem یا der
+words: im, am, zum, zur, beim, vom
+see: de-prep-dative, de-two-way-prepositions, de-place-prepositions, de-time-prepositions, de-dative
+--- fa
+بعد از بعضی حرف‌های اضافه، حرف تعریف شکل Dativ می‌گیرد. در سطح A1 همین شکل‌ها برای مفرد کافی است:
+• der → dem، das → dem، die → der
+• ein → einem، eine → einer
+خود اسم در مفرد عوض نمی‌شود: der Park → im Park، die Stadt → in der Stadt.
+
+کجا به کار می‌روند؟
+• Wo? (کجا؟) با in و auf: Ich wohne in der Stadt. Er wohnt auf dem Land. Sie arbeitet in einem Hotel.
+• mit (با چه وسیله‌ای؟): Ich fahre mit dem Bus / mit der U-Bahn. ولی پیاده: zu Fuß، بدون mit.
+• bei (کجا؟ پیش کسی یا در جایی): Ich bin beim Arzt / bei der Ärztin.
+• zu (به کجا؟ پیش کسی یا به یک مکان): Ich gehe zum Arzt / zur Schule.
+• vor و nach برای زمان: vor dem Essen، nach der Arbeit.
+• von (از): Ich komme gerade vom Bahnhof.
+
+شکل‌های کوتاه را تقریباً همیشه به کار می‌بریم: in dem → im، an dem → am، zu dem → zum، zu der → zur، bei dem → beim، von dem → vom.
+
+روش کار: اول حرف تعریف اسم را به یاد بیاور (der، das یا die)، بعد شکل Dativ را بساز: die Schule → zur Schule، der Arzt → zum Arzt، das Kino → im Kino.
+
+Wo یا Wohin؟ برای «کجا» Dativ می‌آید: Ich bin im Kino. برای «به کجا» با in، Akkusativ: Ich gehe ins Kino. بیشتر شهرها و کشورها حرف تعریف ندارند: in Berlin (کجا)، nach Berlin (به کجا). ولی چند کشور حرف تعریف دارند: im Iran / in den Iran، in der Türkei / in die Türkei، in der Schweiz / in die Schweiz.
+
+اشتباه رایج: حرف تعریف عادی بعد از mit: Ich fahre mit der Bus. → Ich fahre mit dem Bus. (der Bus مذکر است، پس dem.)
+
+اشتباه رایج: قاطی کردن zum و zur: Ich gehe zum Schule. → Ich gehe zur Schule. (die → zur؛ der و das → zum.)
+
+اشتباه رایج: قاطی کردن Wo و Wohin: Ich bin ins Büro. → Ich bin im Büro.
+
+نکته: در جمع، Dativ حرف تعریف den دارد و اسم ‎-n‎ می‌گیرد (mit den Kindern). این و حرف‌های اضافه‌ی دیگر را در درس‌های سطح A2 می‌بینی.
+--- en
+After some prepositions the article takes its dative form. At A1 these singular forms are enough:
+• der → dem, das → dem, die → der
+• ein → einem, eine → einer
+The noun itself does not change in the singular: der Park → im Park, die Stadt → in der Stadt.
+
+Where are they used?
+• Wo? (where?) with in and auf: Ich wohne in der Stadt. Er wohnt auf dem Land. Sie arbeitet in einem Hotel.
+• mit (by what means?): Ich fahre mit dem Bus / mit der U-Bahn. But on foot: zu Fuß, without mit.
+• bei (where? at someone's or at a place): Ich bin beim Arzt / bei der Ärztin.
+• zu (where to? to a person or a place): Ich gehe zum Arzt / zur Schule.
+• vor and nach for time: vor dem Essen, nach der Arbeit.
+• von (from): Ich komme gerade vom Bahnhof.
+
+The short forms are almost always used: in dem → im, an dem → am, zu dem → zum, zu der → zur, bei dem → beim, von dem → vom.
+
+How to do it: first remember the noun's article (der, das or die), then make the dative: die Schule → zur Schule, der Arzt → zum Arzt, das Kino → im Kino.
+
+Wo or Wohin? "Where" takes the dative: Ich bin im Kino. "Where to" with in takes the accusative: Ich gehe ins Kino. Most towns and countries have no article: in Berlin (where), nach Berlin (where to). But a few countries have one: im Iran / in den Iran, in der Türkei / in die Türkei, in der Schweiz / in die Schweiz.
+
+Common mistake: the normal article after mit: Ich fahre mit der Bus. → Ich fahre mit dem Bus. (der Bus is masculine, so dem.)
+
+Common mistake: mixing up zum and zur: Ich gehe zum Schule. → Ich gehe zur Schule. (die → zur; der and das → zum.)
+
+Common mistake: mixing up Wo and Wohin: Ich bin ins Büro. → Ich bin im Büro.
+
+Note: in the plural the dative article is den and the noun takes -n (mit den Kindern). That and more prepositions are in the A2 lessons.
+--- de
+Nach einigen Präpositionen steht der Dativ. Für A1 reichen die Formen im Singular:
+• der → dem, das → dem, die → der
+• ein → einem, eine → einer
+Das Nomen bleibt im Singular gleich: im Park, in der Stadt.
+
+Wann?
+• Wo? mit in und auf: Ich wohne in der Stadt. Er wohnt auf dem Land. Sie arbeitet in einem Hotel.
+• mit: Ich fahre mit dem Bus / mit der U-Bahn. Aber: zu Fuß.
+• bei: Ich bin beim Arzt / bei der Ärztin.
+• zu: Ich gehe zum Arzt / zur Schule.
+• vor und nach (Zeit): vor dem Essen, nach der Arbeit.
+• von: Ich komme gerade vom Bahnhof.
+
+Kurzformen: im, am, zum, zur, beim, vom.
+
+Tipp: erst den Artikel des Nomens (der, das, die), dann die Dativform: die Schule → zur Schule, der Arzt → zum Arzt.
+
+Wo? → Dativ: Ich bin im Kino. Wohin? → in + Akkusativ: Ich gehe ins Kino. Die meisten Städte und Länder ohne Artikel: in Berlin, nach Berlin. Aber einige Länder mit Artikel: im Iran / in den Iran, in der Türkei / in die Türkei, in der Schweiz / in die Schweiz.
+
+Typischer Fehler: mit der Bus → mit dem Bus.
+
+Typischer Fehler: Ich gehe zum Schule. → Ich gehe zur Schule.
+
+Typischer Fehler: Ich bin ins Büro. → Ich bin im Büro.
+
+Hinweis: Dativ Plural: den + -n (mit den Kindern). Mehr in den Lektionen A2.
+--- summary.fa
+• بعد از in، auf (کجا؟)، mit، bei، zu، von، vor و nach: der/das → dem، die → der، ein → einem، eine → einer.
+• شکل‌های کوتاه: im، am، zum، zur، beim، vom.
+• اول حرف تعریف اسم: die Schule → zur Schule، der Bus → mit dem Bus.
+--- summary.en
+• After in, auf (where?), mit, bei, zu, von, vor and nach: der/das → dem, die → der, ein → einem, eine → einer.
+• Short forms: im, am, zum, zur, beim, vom.
+• First the noun's article: die Schule → zur Schule, der Bus → mit dem Bus.
+--- summary.de
+• Nach in, auf (Wo?), mit, bei, zu, von, vor, nach: der/das → dem, die → der, ein → einem, eine → einer.
+• Kurzformen: im, am, zum, zur, beim, vom.
+• Erst der Artikel: die Schule → zur Schule, der Bus → mit dem Bus.
+--- table
+Kasus | maskulin | neutral | feminin
+Nominativ | der | das | die
+Akkusativ | den | das | die
+Dativ | *dem* | *dem* | *der*
+--- table
+Präposition | der / das | die
+in | *im* Park | *in der* Stadt
+an | *am* Meer | *an der* Uni
+auf | *auf dem* Land | *auf der* Party
+mit | *mit dem* Bus | *mit der* U-Bahn
+bei | *beim* Arzt | *bei der* Ärztin
+zu | *zum* Bahnhof | *zur* Schule
+von | *vom* Kino | *von der* Arbeit
+nach | *nach dem* Kurs | *nach der* Arbeit
+--- examples
+Die Kinder spielen *im* Park. | بچه‌ها در پارک بازی می‌کنند. | The children are playing in the park.
+Ich fahre *mit dem* Bus zur Arbeit. | با اتوبوس سر کار می‌روم. | I go to work by bus.
+Wir wohnen *in der* Stadt, nicht *auf dem* Land. | ما در شهر زندگی می‌کنیم، نه در روستا. | We live in the town, not in the country.
+Morgen gehe ich *zum* Arzt. | فردا پیش دکتر می‌روم. | Tomorrow I'm going to the doctor.
+Sie ist gerade *beim* Friseur. | او الان آرایشگاه است. | She's at the hairdresser's right now.
+Wie kommst du *zur* Uni? – *Mit der* Straßenbahn. | چطور به دانشگاه می‌روی؟ – با تراموا. | How do you get to uni? – By tram.
+*Nach dem* Kurs trinken wir einen Kaffee. | بعد از کلاس یک قهوه می‌خوریم. | After the class we'll have a coffee.
+Mein Bruder arbeitet *in einem* Hotel. | برادرم در یک هتل کار می‌کند. | My brother works in a hotel.
+Er kommt gerade *vom* Bahnhof. | او همین الان از ایستگاه قطار می‌آید. | He's just coming from the station.
+Das Handy liegt *auf dem* Tisch. | گوشی روی میز است. | The phone is on the table.
+*Vor der* Arbeit gehe ich schwimmen. | قبل از کار به شنا می‌روم. | Before work I go swimming.
+
+=== de-a1-pronouns-akk-dat
+level: A1
+cat: pronouns
+title.fa: ضمیرهای مفعولی در جمله‌های روزمره: mich، dich، mir، dir
+title.en: Object pronouns in everyday phrases: mich, dich, mir, dir
+title.de: Pronomen im Alltag: mich, dich, mir, dir
+keys: Personalpronomen, pronoun, ضمیر, ضمیر مفعولی, Akkusativ Pronomen, Pronomen im Dativ, Wie geht es dir, Wie geht es Ihnen, Das gefällt mir, Mir auch, Ich rufe dich an, für mich, me, you, him, her, ihn, ihm, gefallen, schmecken, gehören, danken, دوستت دارم به آلمانی, خوشم می‌آید به آلمانی, حالت چطور است به آلمانی, mich یا mir
+words: mich, dich, ihn, uns, euch, mir, dir, ihm
+see: de-pronouns-cases, de-dative-verbs, de-nominative-accusative, de-pronouns-sein-haben
+--- fa
+در فارسی می‌گوییم «من»، «مرا» و «به من». در آلمانی خود ضمیر شکلش عوض می‌شود:
+• Akkusativ (مفعول مستقیم، معمولاً با «را»): mich، dich، ihn، sie، es، uns، euch، sie/Sie. Ich sehe dich. (تو را می‌بینم.)
+• Dativ («به» یا «برای» کسی): mir، dir، ihm، ihr، uns، euch، ihnen/Ihnen. Das gefällt mir. (از این خوشم می‌آید.)
+
+Akkusativ بعد از فعل‌هایی مثل sehen، besuchen، lieben، kennen، anrufen و abholen می‌آید، و بعد از für: Ich rufe dich morgen an. Das Geschenk ist für dich.
+
+Dativ بعد از چند فعل پرکاربرد می‌آید: gefallen، schmecken، gehören، helfen و danken. Kann ich dir helfen? Das Auto gehört ihm. Danke, das schmeckt mir!
+
+برای چیزها هم ضمیر به کار می‌رود و از جنس اسم پیروی می‌کند: der Pullover → Ich kaufe ihn. die Tasche → Ich nehme sie. das Buch → Ich lese es.
+
+عبارت‌هایی که از روز اول یاد گرفته‌ای همین ضمیرها را دارند: Wie geht es dir? – Gut, danke. Und dir? / Wie geht es Ihnen? – Danke, gut. Und Ihnen?
+
+gefallen با چیزی صرف می‌شود که از آن خوشمان می‌آید، نه با آدم: Der Film gefällt mir. Die Schuhe gefallen mir. جواب کوتاه: Mir auch! یا Mir nicht.
+
+جای ضمیر: ضمیر معمولاً زود در جمله می‌آید و nicht بعد از آن: Ich kenne ihn nicht. در فعل‌های جداشدنی ضمیر داخل قاب است: Ich hole dich ab.
+
+اشتباه رایج: ضمیر فاعلی به‌جای مفعولی: Ich liebe du. → Ich liebe dich.
+
+اشتباه رایج: Akkusativ به‌جای Dativ با gefallen و helfen: Das gefällt mich. → Das gefällt mir. / Ich helfe dich. → Ich helfe dir.
+
+اشتباه رایج: ترجمه‌ی کلمه‌به‌کلمه‌ی «من خوشم می‌آید»: Ich gefalle das Buch. → Das Buch gefällt mir.
+
+نکته: Sie و Ihnen (رسمی) همیشه با حرف بزرگ نوشته می‌شوند. ihn یعنی «او را» (مذکر)، ihm یعنی «به او» (مذکر). باقی جزئیات در درس سطح A2 آمده است.
+--- en
+In English "I" becomes "me"; German changes its pronouns in the same way, but there are two object forms:
+• Accusative (direct object): mich, dich, ihn, sie, es, uns, euch, sie/Sie. Ich sehe dich. (I see you.)
+• Dative ("to" or "for" someone): mir, dir, ihm, ihr, uns, euch, ihnen/Ihnen. Das gefällt mir. (I like that.)
+
+The accusative follows verbs like sehen, besuchen, lieben, kennen, anrufen and abholen, and the preposition für: Ich rufe dich morgen an. Das Geschenk ist für dich.
+
+The dative follows a few common verbs: gefallen, schmecken, gehören, helfen and danken. Kann ich dir helfen? Das Auto gehört ihm. Danke, das schmeckt mir!
+
+Pronouns also stand for things and follow the noun's gender: der Pullover → Ich kaufe ihn. die Tasche → Ich nehme sie. das Buch → Ich lese es.
+
+Phrases you have known from day one use these pronouns: Wie geht es dir? – Gut, danke. Und dir? / Wie geht es Ihnen? – Danke, gut. Und Ihnen?
+
+gefallen agrees with the thing you like, not with the person: Der Film gefällt mir. Die Schuhe gefallen mir. Short answers: Mir auch! or Mir nicht.
+
+Position: a pronoun usually comes early in the sentence, and nicht after it: Ich kenne ihn nicht. With separable verbs the pronoun is inside the frame: Ich hole dich ab.
+
+Common mistake: a subject pronoun instead of an object pronoun: Ich liebe du. → Ich liebe dich.
+
+Common mistake: the accusative instead of the dative with gefallen and helfen: Das gefällt mich. → Das gefällt mir. / Ich helfe dich. → Ich helfe dir.
+
+Common mistake: translating "I like" word by word: Ich gefalle das Buch. → Das Buch gefällt mir.
+
+Note: formal Sie and Ihnen always have a capital letter. ihn means "him" (direct object), ihm "to him". More details are in the A2 lesson.
+--- de
+Personalpronomen haben eigene Formen im Akkusativ und im Dativ:
+• Akkusativ: mich, dich, ihn, sie, es, uns, euch, sie/Sie. Ich sehe dich.
+• Dativ: mir, dir, ihm, ihr, uns, euch, ihnen/Ihnen. Das gefällt mir.
+
+Akkusativ nach sehen, besuchen, lieben, kennen, anrufen, abholen und nach für: Ich rufe dich morgen an. Das Geschenk ist für dich.
+
+Dativ nach gefallen, schmecken, gehören, helfen, danken: Kann ich dir helfen? Das Auto gehört ihm. Das schmeckt mir!
+
+Auch für Sachen, nach dem Genus: der Pullover → ihn, die Tasche → sie, das Buch → es.
+
+Feste Ausdrücke: Wie geht es dir? – Gut, danke. Und dir? / Wie geht es Ihnen? – Danke, gut. Und Ihnen?
+
+gefallen richtet sich nach der Sache: Der Film gefällt mir. Die Schuhe gefallen mir. Kurz: Mir auch! / Mir nicht.
+
+Position: Das Pronomen steht früh, nicht danach: Ich kenne ihn nicht. Trennbare Verben: Ich hole dich ab.
+
+Typischer Fehler: Ich liebe du. → Ich liebe dich.
+
+Typischer Fehler: Das gefällt mich. → Das gefällt mir. / Ich helfe dich. → Ich helfe dir.
+
+Typischer Fehler: Ich gefalle das Buch. → Das Buch gefällt mir.
+
+Hinweis: Sie und Ihnen immer groß. ihn = Akkusativ, ihm = Dativ. Mehr: Lektion A2.
+--- summary.fa
+• Akkusativ (را): mich، dich، ihn، sie، es، uns، euch، Sie. Ich rufe dich an.
+• Dativ (به): mir، dir، ihm، ihr، uns، euch، Ihnen. Das gefällt mir.
+• gefallen، schmecken، gehören، helfen، danken → Dativ؛ für → Akkusativ.
+--- summary.en
+• Accusative: mich, dich, ihn, sie, es, uns, euch, Sie. Ich rufe dich an.
+• Dative: mir, dir, ihm, ihr, uns, euch, Ihnen. Das gefällt mir.
+• gefallen, schmecken, gehören, helfen, danken → dative; für → accusative.
+--- summary.de
+• Akkusativ: mich, dich, ihn, sie, es, uns, euch, Sie. Ich rufe dich an.
+• Dativ: mir, dir, ihm, ihr, uns, euch, Ihnen. Das gefällt mir.
+• gefallen, schmecken, gehören, helfen, danken → Dativ; für → Akkusativ.
+--- table
+Nominativ | Akkusativ | Dativ
+ich | mich | mir
+du | dich | dir
+er | ihn | ihm
+sie (Singular) | sie | ihr
+es | es | ihm
+wir | uns | uns
+ihr | euch | euch
+sie (Plural) | sie | ihnen
+Sie | Sie | Ihnen
+--- examples
+Wie geht es *dir*? – Gut, danke. Und *dir*? | حالت چطور است؟ – خوبم، ممنون. تو چطوری؟ | How are you? – Fine, thanks. And you?
+Ich rufe *dich* heute Abend an. | امشب بهت زنگ می‌زنم. | I'll call you this evening.
+Das Kleid gefällt *mir* sehr. | از این لباس خیلی خوشم می‌آید. | I really like this dress.
+Kannst du *mir* helfen? | می‌توانی کمکم کنی؟ | Can you help me?
+Wo ist mein Schlüssel? Ich finde *ihn* nicht. | کلیدم کجاست؟ پیدایش نمی‌کنم. | Where's my key? I can't find it.
+Die Tasche gehört *ihr*. | کیف مال آن خانم است. | The bag is hers.
+Wir besuchen *euch* am Sonntag. | یکشنبه به دیدن شماها می‌آییم. | We'll visit you guys on Sunday.
+Die Blumen sind für *Sie*, Frau Weber. | این گل‌ها برای شماست، خانم وبر. | The flowers are for you, Ms Weber.
+Wie geht es *Ihnen*? – Danke, sehr gut. | حال شما چطور است؟ – ممنون، خیلی خوب. | How are you? – Very well, thank you.
+Ich liebe *dich*. – Ich *dich* auch! | دوستت دارم. – من هم دوستت دارم! | I love you. – I love you too!
+Die Musik gefällt mir. – *Mir* auch! | از این موسیقی خوشم می‌آید. – من هم! | I like this music. – Me too!
+
+=== de-a1-conjunctions
+level: A1
+cat: sentences
+title.fa: وصل کردن دو جمله: und، aber، oder، denn
+title.en: Joining two sentences: und, aber, oder, denn
+title.de: Sätze verbinden: und, aber, oder, denn
+keys: Konnektor, connector, Hauptsatz, Position 0, جایگاه صفر, و, ولی, اما, یا, چون, and, but, or, because, ویرگول قبل از aber, denn oder weil, فرق denn و weil, وصل کردن جمله‌ها, بعد از denn فعل کجاست
+words: und, aber, oder, denn
+see: de-conjunctions, de-weil-dass, de-word-order-v2
+--- fa
+und (و)، aber (ولی)، oder (یا) و denn (چون) دو جمله‌ی کامل را به هم وصل می‌کنند. این کلمه‌ها جایگاه حساب نمی‌شوند (جایگاه صفر)؛ یعنی جمله‌ی دوم با همان ترتیب معمولی می‌آید و فعلش دوم است: Ich lerne Deutsch, denn ich wohne in Wien.
+
+• und: اضافه کردن: Ich koche und mein Mann macht den Salat.
+• aber: تضاد: Die Wohnung ist schön, aber sie ist teuer.
+• oder: انتخاب: Trinkst du Tee oder möchtest du einen Kaffee?
+• denn: دلیل (جواب Warum?): Ich bleibe zu Hause, denn ich bin krank.
+
+ویرگول: قبل از aber و denn ویرگول می‌آید؛ قبل از und و oder معمولاً نه.
+
+اگر فاعل در جمله‌ی دوم همان فاعل اول باشد، بعد از und و oder می‌شود آن را نگفت: Ich studiere und (ich) arbeite. aber بین دو صفت هم می‌آید: teuer, aber gut.
+
+denn یا weil؟ هر دو یعنی «چون». بعد از denn فعل دوم است؛ بعد از weil فعل به آخر جمله می‌رود: …, denn ich habe keine Zeit. / …, weil ich keine Zeit habe. در سطح A1 با denn شروع کن؛ weil را در درس جمله‌ی وابسته (سطح A2) می‌بینی.
+
+اشتباه رایج: جابه‌جا کردن فعل و فاعل بعد از این کلمه‌ها: …, aber habe ich keine Zeit. → …, aber ich habe keine Zeit.
+
+اشتباه رایج: فعل را بعد از denn به آخر بردن، مثل weil: …, denn ich keine Zeit habe. → …, denn ich habe keine Zeit.
+
+اشتباه رایج: جواب دادن به Warum? فقط با denn: Warum lernst du Deutsch? – Denn ich wohne hier. → Ich lerne Deutsch, denn ich wohne hier. (یا: Weil ich hier wohne.)
+
+نکته: sondern («بلکه») و کلمه‌هایی مثل deshalb در درس‌های سطح A2 آمده‌اند.
+--- en
+und (and), aber (but), oder (or) and denn (because) join two full sentences. They don't count as a position (position 0), so the second sentence keeps its normal order with the verb second: Ich lerne Deutsch, denn ich wohne in Wien.
+
+• und: adding: Ich koche und mein Mann macht den Salat.
+• aber: contrast: Die Wohnung ist schön, aber sie ist teuer.
+• oder: choice: Trinkst du Tee oder möchtest du einen Kaffee?
+• denn: reason (an answer to Warum?): Ich bleibe zu Hause, denn ich bin krank.
+
+Comma: there is a comma before aber and denn, usually none before und and oder.
+
+When the second sentence has the same subject, it can be left out after und and oder: Ich studiere und (ich) arbeite. aber also joins two adjectives: teuer, aber gut.
+
+denn or weil? Both mean "because". After denn the verb is second; after weil it goes to the end: …, denn ich habe keine Zeit. / …, weil ich keine Zeit habe. At A1 start with denn; weil is in the lesson on subordinate clauses (A2).
+
+Common mistake: swapping verb and subject after these words: …, aber habe ich keine Zeit. → …, aber ich habe keine Zeit.
+
+Common mistake: moving the verb to the end after denn, as with weil: …, denn ich keine Zeit habe. → …, denn ich habe keine Zeit.
+
+Common mistake: answering Warum? with denn alone: Warum lernst du Deutsch? – Denn ich wohne hier. → Ich lerne Deutsch, denn ich wohne hier. (Or: Weil ich hier wohne.)
+
+Note: sondern ("but rather") and words like deshalb are in the A2 lessons.
+--- de
+und, aber, oder und denn verbinden zwei Hauptsätze. Sie stehen auf Position 0; im zweiten Satz steht das Verb auf Position 2: Ich lerne Deutsch, denn ich wohne in Wien.
+
+• und: Ich koche und mein Mann macht den Salat.
+• aber (Gegensatz): Die Wohnung ist schön, aber sie ist teuer.
+• oder (Alternative): Trinkst du Tee oder möchtest du einen Kaffee?
+• denn (Grund): Ich bleibe zu Hause, denn ich bin krank.
+
+Komma vor aber und denn, meist keins vor und und oder.
+
+Gleiches Subjekt nach und/oder kann wegfallen: Ich studiere und arbeite. aber auch zwischen Adjektiven: teuer, aber gut.
+
+denn oder weil? Nach denn steht das Verb auf Position 2, nach weil am Ende: …, denn ich habe keine Zeit. / …, weil ich keine Zeit habe. weil: Lektion Nebensätze (A2).
+
+Typischer Fehler: …, aber habe ich keine Zeit. → …, aber ich habe keine Zeit.
+
+Typischer Fehler: …, denn ich keine Zeit habe. → …, denn ich habe keine Zeit.
+
+Typischer Fehler: Warum? – Denn ich wohne hier. → Weil ich hier wohne.
+
+Hinweis: sondern und deshalb: Lektionen A2.
+--- summary.fa
+• und، aber، oder، denn در جایگاه صفر؛ در جمله‌ی دوم فعل دوم است.
+• قبل از aber و denn ویرگول: Ich bin müde, aber ich arbeite.
+• denn + فعل دوم: …, denn ich habe Zeit؛ weil + فعل آخر: …, weil ich Zeit habe.
+--- summary.en
+• und, aber, oder, denn stand in position 0; in the second sentence the verb is second.
+• A comma before aber and denn: Ich bin müde, aber ich arbeite.
+• denn + verb second: …, denn ich habe Zeit; weil + verb last: …, weil ich Zeit habe.
+--- summary.de
+• und, aber, oder, denn auf Position 0; im zweiten Satz Verb auf Position 2.
+• Komma vor aber und denn: Ich bin müde, aber ich arbeite.
+• denn + Verb auf Position 2; weil + Verb am Ende: …, weil ich Zeit habe.
+--- table
+Konnektor | Bedeutung | معنی
+und | and | و
+aber | but | ولی
+oder | or | یا
+denn | because | چون
+--- table
+Satz 1 | Position 0 | Position 1 | Position 2 | Rest
+Ich bin müde, | *aber* | ich | *gehe* | noch nicht ins Bett.
+Ich lerne Deutsch, | *denn* | ich | *wohne* | in Wien.
+Wir gehen ins Kino | *oder* | wir | *bleiben* | zu Hause.
+Ich koche | *und* | du | *machst* | den Salat.
+--- table
+denn: Verb auf Position 2 | weil: Verb am Ende
+…, *denn* ich *habe* keine Zeit. | …, *weil* ich keine Zeit *habe*.
+…, *denn* er *ist* krank. | …, *weil* er krank *ist*.
+--- examples
+Ich trinke Tee *und* meine Freundin trinkt Kaffee. | من چای می‌نوشم و دوستم قهوه. | I'm drinking tea and my friend is drinking coffee.
+Das Hotel ist klein, *aber* es ist sehr sauber. | هتل کوچک است، ولی خیلی تمیز است. | The hotel is small, but it's very clean.
+Kommst du mit *oder* bleibst du hier? | با ما می‌آیی یا همین‌جا می‌مانی؟ | Are you coming along or are you staying here?
+Ich lerne Deutsch, *denn* ich arbeite in Hamburg. | آلمانی یاد می‌گیرم، چون در هامبورگ کار می‌کنم. | I'm learning German because I work in Hamburg.
+Heute kann ich nicht kommen, *denn* ich habe einen Termin. | امروز نمی‌توانم بیایم، چون یک قرار دارم. | I can't come today because I have an appointment.
+Wir fahren mit dem Bus *oder* wir gehen zu Fuß. | با اتوبوس می‌رویم یا پیاده. | We'll take the bus or we'll walk.
+Er spricht Englisch, *aber* er spricht kein Deutsch. | او انگلیسی حرف می‌زند، ولی آلمانی بلد نیست. | He speaks English, but he doesn't speak German.
+Sie studiert *und* arbeitet am Wochenende. | او درس می‌خواند و آخر هفته‌ها کار می‌کند. | She studies and works at the weekend.
+Ich nehme den Zug, *denn* er ist schnell. | با قطار می‌روم، چون سریع است. | I'm taking the train because it's fast.
+Die Jacke ist schön, *aber* zu teuer. | کاپشن قشنگ است، ولی زیادی گران است. | The jacket is nice, but too expensive.

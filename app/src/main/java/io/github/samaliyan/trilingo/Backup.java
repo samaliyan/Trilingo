@@ -40,6 +40,7 @@ final class Backup {
             case "storyTextSize": return n >= 0 && n < STORY_SIZES.length;
             case "weekGoal": for (int g : WeekGoal.GOALS) if (g == n) return true; return false;
             case "autoBackup": return n >= AutoBackup.OFF && n <= AutoBackup.DAILY;
+            case "classLektion": return n >= 0 && n <= ClassPlan.MAX_LEKTION;   // My class: 0 none opened yet
             default: return false;
         }
     }

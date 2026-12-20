@@ -1400,7 +1400,7 @@ public final class ResolveTest {
                 {"gewöhnt", "gewöhnen"}, {"gehörst", "gehören"}, {"kennengelernt", "kennenlernen"},
                 {"echte", "echt"}, {"nette", "nett"}, {"schlechte", "schlecht"}, {"harte", "hart"}, {"perfekte", "perfekt"},
                 {"monate", "Monat"}, {"worte", "Wort"}, {"gleiche", "gleich"}, {"schöne", "schön"}, {"bessere", "besser"},
-                {"wahre", "wahr"}, {"jungen", "jung"}, {"roten", "rot"}, {"besten", "gut"}, {"nächsten", "nah"},
+                {"wahre", "wahr"}, {"jungen", "jung"}, {"roten", "rot"}, {"besten", "gut"}, {"nächsten", "nächste"}, {"höchsten", "hoch"}, {"näheren", "nah"},
                 {"letzten", "letzte"}, {"schönste", "schön"}, {"wichtigste", "wichtig"}, {"größer", "groß"},
                 {"größte", "groß"}, {"länger", "lang"}, {"älter", "alt"}, {"stärker", "stark"}, {"höher", "hoch"},
                 {"öfter", "oft"}, {"machten", "machen"}, {"erwarte", "erwarten"}, {"heiße", "heißen"},

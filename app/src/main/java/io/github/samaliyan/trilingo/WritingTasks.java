@@ -13,8 +13,9 @@ import java.util.Locale;
 
 /**
  * Writing tasks of the kind written in exams (an email to a friend, a formal letter, an opinion in a discussion, a
- * short note), in German and English, A2 to B2, with the points to write about, useful phrases and a model text.
- * The tasks are our own, written for the app; none copies a real exam's question. Pure Java.
+ * short note), in German and English, A1 to B2 (the German A1 tasks follow the class course "My class"), with the
+ * points to write about, useful phrases and a model text. The tasks are our own, written for the app; none copies a
+ * real exam's question. Pure Java.
  *
  * <p>Format of {@code writing.txt} (one task after another):
  * <pre>
@@ -37,7 +38,7 @@ final class WritingTasks {
     static final List<String> KINDS = Collections.unmodifiableList(Arrays.asList(INFORMAL, FORMAL, OPINION, MESSAGE));
     /** Limits a task's numbers stay within (a slip of a digit would show a task nobody can do). */
     static final int MAX_MINUTES = 120, MAX_WORDS = 1000;
-    static final List<String> LEVELS = Collections.unmodifiableList(Arrays.asList("A2", "B1", "B2"));
+    static final List<String> LEVELS = Collections.unmodifiableList(Arrays.asList("A1", "A2", "B1", "B2"));
 
     /** Something the text should say, and the words that probably show it does. */
     static final class Point {
@@ -194,7 +195,7 @@ final class WritingTasks {
             }
             if (!b.id.matches("[a-z0-9_-]+")) b.bad("line " + line + ": the id is lower-case letters, digits, - and _");
             if (b.lang != Lang.DE && b.lang != Lang.EN) b.bad("line " + line + ": the language is de or en");
-            if (!LEVELS.contains(b.level)) b.bad("line " + line + ": the level is A2, B1 or B2");
+            if (!LEVELS.contains(b.level)) b.bad("line " + line + ": the level is A1, A2, B1 or B2");
             if (!KINDS.contains(b.kind)) b.bad("line " + line + ": the kind is informal, formal, opinion or message");
             if (b.title.isEmpty() || b.titleFa.isEmpty()) b.bad("line " + line + ": both titles are needed");
             if (b.minutes <= 0 || b.minWords <= 0) b.bad("line " + line + ": minutes and words are more than 0");
@@ -234,7 +235,7 @@ final class WritingTasks {
         return b.toString().replaceAll("\n{3,}", "\n\n").trim();
     }
 
-    /** The tasks in {@code lang}, by level (A2 first) and then in the file's order. */
+    /** The tasks in {@code lang}, by level (A1 first) and then in the file's order. */
     static List<Task> of(List<Task> all, Lang lang) {
         List<Task> out = new ArrayList<>();
         for (String level : LEVELS) for (Task t : all) if (t.lang == lang && t.level.equals(level)) out.add(t);

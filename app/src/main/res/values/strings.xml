@@ -411,7 +411,7 @@
     <string name="sounds_heard_other">The phone heard the other word: %1$s</string>
     <string name="sounds_heard">The phone heard: %1$s</string>
     <string name="sounds_say_honest">This is only what the phone\'s speech recognition understood, not a judgement of your pronunciation. A recogniser often guesses the right word anyway.</string>
-    <string name="writing_intro">Tasks like those in exams: write the text, check it, then compare it with a model text.</string>
+    <string name="writing_intro">Write the text, check it, then compare it with a model text. The German A1 tasks follow your class course; the tasks from A2 on are like exam tasks.</string>
     <string name="writing_none">No writing tasks for this language yet.</string>
     <string name="writing_row">%1$s · %2$d+ words · %3$d min</string>
     <string name="writing_done">done</string>
@@ -1437,4 +1437,93 @@
     <!-- Progress: memory strength -->
     <string name="progress_memory">Remembered well (21+ days): %1$d · Fragile: %2$d · Hard words you got right this week: %3$d</string>
     <string name="progress_memory_note">How long each word stays in memory, from your reviews. Fragile words come back sooner.</string>
+    <!-- 1.88: My class (the course book "Starten wir! A1", Lektion by Lektion) -->
+    <string name="class_title">My class</string>
+    <string name="class_entry">My class: %1$s</string>
+    <string name="class_entry_note">Your course book\'s 12 Lektionen, in the book\'s order</string>
+    <string name="class_intro">The Lektionen of “%1$s”, in the book\'s order. All are open: go to the one your class is on.</string>
+    <string name="class_none">The class plan could not be read.</string>
+    <string name="class_continue">Continue with Lektion %1$d</string>
+    <string name="class_continue_button">Continue</string>
+    <string name="class_lektion">Lektion %1$d</string>
+    <string name="class_lektion_row">Lektion %1$d · %2$s</string>
+    <string name="class_row_progress">Words %1$d/%2$d · Grammar %3$d/%4$d · Writing %5$d/%6$d</string>
+    <string name="class_row_desc">Lektion %1$d, %2$s. %3$s. %4$d of %5$d words known, %6$d of %7$d grammar lessons done, %8$d of %9$d writing tasks done.</string>
+    <string name="class_progress">%1$d of %2$d words known · %3$d of %4$d grammar lessons done · %5$d of %6$d writing tasks done</string>
+    <string name="class_note">This plan follows the order of the course book “%1$s” (Hueber). The words are the ones each Lektion teaches; all translations, sentences, conversations and tasks are the app\'s own.</string>
+    <string name="class_home_show">Show “My class” on Home</string>
+    <string name="class_home_hide">Hide “My class” on Home</string>
+    <string name="class_home_title">My class · %1$s</string>
+    <string name="class_home_text">Lektion %1$d — continue</string>
+    <string name="class_home_hide_card">Hide this card</string>
+    <string name="class_home_hidden">Hidden. You can show it again at the end of My class (Learn).</string>
+    <string name="class_before">Before class</string>
+    <string name="class_after">After class</string>
+    <plurals name="class_before_words">
+        <item quantity="one">Look at the new word: %d</item>
+        <item quantity="other">Look at the new words: %d</item>
+    </plurals>
+    <string name="class_before_words_done">No new words left: all are saved or in Learn</string>
+    <string name="class_before_grammar">Read the grammar: %1$s</string>
+    <plurals name="class_after_review">
+        <item quantity="one">Review this Lektion\'s folder: %d word due</item>
+        <item quantity="other">Review this Lektion\'s folder: %d words due</item>
+    </plurals>
+    <string name="class_after_review_done">Review: nothing in this Lektion\'s folder is due now</string>
+    <string name="class_after_review_all">Review your saved words (this Lektion\'s words are in other folders)</string>
+    <string name="class_after_review_none">Review the words (add them with “Learn these words” first)</string>
+    <string name="class_after_quiz">Grammar quiz: %1$s</string>
+    <string name="class_after_writing">Do the writing task</string>
+    <string name="class_after_writing_done">Writing task checked</string>
+    <string name="class_grammar">Grammar</string>
+    <plurals name="class_words">
+        <item quantity="one">Words (%d)</item>
+        <item quantity="other">Words (%d)</item>
+    </plurals>
+    <string name="class_words_status">%1$d of %2$d known · %3$d in your saved words</string>
+    <string name="class_learn_words">Learn these words</string>
+    <string name="class_learn_words_done">All saved or in Learn</string>
+    <string name="class_quiz_me">Quiz me</string>
+    <string name="class_other_words">Other words</string>
+    <string name="class_show_all">Show all %1$d</string>
+    <string name="class_no_plural">no plural</string>
+    <string name="class_plural_desc">plural %1$s</string>
+    <string name="class_known">known</string>
+    <string name="class_save_desc">Save %1$s</string>
+    <string name="class_unsave_desc">Remove %1$s from your words</string>
+    <plurals name="class_learn_title">
+        <item quantity="one">Add %d word to your review?</item>
+        <item quantity="other">Add %d words to your review?</item>
+    </plurals>
+    <string name="class_learn_message">They go to your saved words, in the folder “%1$s”. Review and Learn\'s daily reviews bring them up a few at a time. Words you already have are not added again.</string>
+    <string name="class_learn_add">Add</string>
+    <plurals name="class_added">
+        <item quantity="one">%1$d word added to “%2$s”</item>
+        <item quantity="other">%1$d words added to “%2$s”</item>
+    </plurals>
+    <string name="class_reading">Conversations and stories</string>
+    <string name="class_conversation">Conversation · %1$s</string>
+    <string name="class_story">Story · %1$s</string>
+    <string name="class_story_read">read</string>
+    <string name="class_story_german">German stories open when German is the language you learn (Me tab).</string>
+    <string name="class_groups">Word groups</string>
+    <string name="class_writing">Writing</string>
+    <string name="class_writing_task">Task %1$d</string>
+    <string name="class_writing_hint">Write in German</string>
+    <string name="class_writing_note">Your text is kept as you type. The check finds common mistakes offline, and more online.</string>
+    <string name="class_quiz_title">Quiz · Lektion %1$d</string>
+    <string name="class_quiz_count">Question %1$d of %2$d</string>
+    <string name="class_quiz_meaning">What does it mean?</string>
+    <string name="class_quiz_article">der, die or das?</string>
+    <string name="class_quiz_right">Right!</string>
+    <string name="class_quiz_wrong">Not quite: %1$s</string>
+    <string name="class_quiz_right_one">the right answer</string>
+    <string name="class_quiz_your_choice">your answer</string>
+    <string name="class_quiz_done">%1$d of %2$d right</string>
+    <string name="class_quiz_note">Practice only: your review times stay as they are.</string>
+    <string name="class_quiz_missed">To look at again</string>
+    <string name="class_quiz_add_missed">Add these to your review</string>
+    <string name="class_quiz_again">Again</string>
+    <string name="class_quiz_back">Back to Lektion %1$d</string>
+    <string name="class_quiz_none">This Lektion has too few words for a quiz.</string>
 </resources>

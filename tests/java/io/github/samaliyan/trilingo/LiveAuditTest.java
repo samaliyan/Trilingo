@@ -533,16 +533,16 @@ public class LiveAuditTest {
         eq("مشتاقانه منتظر", l.result(Lang.FA).text, "look forward to: no verb found, unchanged");
         // fifth list: a German noun answered in Persian with a verb: the English noun asked into Persian
         f.answers.clear();
-        f.answers.put("sl=de&tl=en", g("sniffles", dj("Schnupfen", "noun", "cold|coryza|runny nose")));
-        f.answers.put("sl=de&tl=fa", g("بو می کشد", null));
-        f.answers.put("sl=en&tl=fa", ge("آبریزش بینی", dj("sniffles", "noun", "آبریزش بینی|زکام")));
-        l = eng.translate("Schnupfen", Lang.DE, Services.GOOGLE, 1);
-        eq("آبریزش بینی", l.result(Lang.FA).text, "Schnupfen → آبریزش بینی, not بو می کشد (he sniffs)");
-        eq("noun", kinds(l.result(Lang.FA)).get(0), "Schnupfen: a noun");
+        f.answers.put("sl=de&tl=en", g("hiccups", dj("Schluckauf", "noun", "hiccups|hiccough")));
+        f.answers.put("sl=de&tl=fa", g("سکسکه می کند", null));
+        f.answers.put("sl=en&tl=fa", ge("سکسکه", dj("hiccups", "noun", "سکسکه")));
+        l = eng.translate("Schluckauf", Lang.DE, Services.GOOGLE, 1);
+        eq("سکسکه", l.result(Lang.FA).text, "Schluckauf → سکسکه, not سکسکه می کند (he hiccups)");
+        eq("noun", kinds(l.result(Lang.FA)).get(0), "Schluckauf: a noun");
         // the answer a verb too: unchanged
-        f.answers.put("sl=en&tl=fa", ge("بو کشیدن", null));
-        l = eng.translate("Schnupfen", Lang.DE, Services.GOOGLE, 1);
-        eq("بو می کشد", l.result(Lang.FA).text, "Schnupfen: no noun found, unchanged");
+        f.answers.put("sl=en&tl=fa", ge("سکسکه کردن", null));
+        l = eng.translate("Schluckauf", Lang.DE, Services.GOOGLE, 1);
+        eq("سکسکه می کند", l.result(Lang.FA).text, "Schluckauf: no noun found, unchanged");
         // a word answered with the meaning of its umlaut twin (drucken → "press", drücken's): the dictionary's
         l = de("drucken", g("press", dj("drucken", "verb", "print")),
                 g("را فشار دادن", dj("drucken", "verb", "را فشار دادن|پرینت گرفتن|چاپ کردن")));
@@ -770,25 +770,25 @@ public class LiveAuditTest {
         f.answers.put("sl=de&tl=fa", g("کارمندان", null));
         l = eng.translate("Arbeitnehmer", Lang.DE, Services.GOOGLE, 1);
         eq("employees", l.result(Lang.EN).text, "Arbeitnehmer: no singular listed, unchanged");
-        // a Persian in Latin letters (Lebenslauf → CV · CV): the English written out asked into Persian
+        // a Persian in Latin letters (Personalausweis → ID · ID): the English written out asked into Persian
         f.answers.clear();
-        f.answers.put("sl=de&tl=en", g("CV", dj("Lebenslauf", "noun", "curriculum vitae|résumé")));
-        f.answers.put("sl=de&tl=fa", g("CV", null));
-        f.answers.put("sl=en&tl=fa", ge("رزومه", null));
-        l = eng.translate("Lebenslauf", Lang.DE, Services.GOOGLE, 1);
-        eq("رزومه", l.result(Lang.FA).text, "Lebenslauf → رزومه, not CV");
+        f.answers.put("sl=de&tl=en", g("ID", dj("Personalausweis", "noun", "identity card|ID card")));
+        f.answers.put("sl=de&tl=fa", g("ID", null));
+        f.answers.put("sl=en&tl=fa", ge("کارت شناسایی", null));
+        l = eng.translate("Personalausweis", Lang.DE, Services.GOOGLE, 1);
+        eq("کارت شناسایی", l.result(Lang.FA).text, "Personalausweis → کارت شناسایی, not ID");
         // the answer in Latin letters too: unchanged
-        f.answers.put("sl=en&tl=fa", ge("CV", null));
-        l = eng.translate("Lebenslauf", Lang.DE, Services.GOOGLE, 1);
-        eq("CV", l.result(Lang.FA).text, "Lebenslauf: no Persian found, unchanged");
-        // a German verb answered with only the object of its phrase (fernsehen → "TV", listed as watch TV · تلویزیون)
+        f.answers.put("sl=en&tl=fa", ge("ID", null));
+        l = eng.translate("Personalausweis", Lang.DE, Services.GOOGLE, 1);
+        eq("ID", l.result(Lang.FA).text, "Personalausweis: no Persian found, unchanged");
+        // a German verb answered with only the object of its phrase (radfahren → "bike", listed as ride a bike · دوچرخه)
         f.answers.clear();
-        l = de("fernsehen", g("TV", dj("fernsehen", "verb", "watch TV|watch television")), g("تلویزیون", null));
-        eq("watch TV", l.result(Lang.EN).text, "fernsehen → watch TV, not TV");
-        eq("تلویزیون نگاه کردن", l.result(Lang.FA).text, "fernsehen → تلویزیون نگاه کردن, not تلویزیون");
+        l = de("radfahren", g("bike", dj("radfahren", "verb", "ride a bike|cycle")), g("دوچرخه", null));
+        eq("ride a bike", l.result(Lang.EN).text, "radfahren → ride a bike, not bike");
+        eq("دوچرخه سوار شدن", l.result(Lang.FA).text, "radfahren → دوچرخه سوار شدن, not دوچرخه");
         // the English a noun the service lists as one: unchanged
-        l = de("fernsehen", g("TV", dj("fernsehen", "noun", "TV|television", "verb", "watch TV")), g("تلویزیون", null));
-        eq("TV", l.result(Lang.EN).text, "fernsehen: TV listed as a noun, unchanged");
+        l = de("radfahren", g("bike", dj("radfahren", "noun", "bike|bicycle", "verb", "ride a bike")), g("دوچرخه", null));
+        eq("bike", l.result(Lang.EN).text, "radfahren: bike listed as a noun, unchanged");
         // a noun and a verb, the dictionary's Persian no verb at all (suspect: مظنون, مشکوک), the German the verb:
         // the service's own Persian verb
         l = en("suspect", ge("مشکوک", dj("suspect", "adjective", "مورد شک", "verb", "سوء ظن داشتن|گمان کردن|شک داشتن", "noun", "مظنون")),
@@ -870,23 +870,23 @@ public class LiveAuditTest {
             if (c[0].equals("Herrscher")) ok(!"خط کش".equals(l.result(Lang.FA).text), "Herrscher: not خط کش (" + l.result(Lang.FA).text + ")");
             else eq(c[3], l.result(Lang.FA).text, c[0] + " → " + c[3] + (c[2] == rulerFa ? "" : " (خط کش not well ahead)"));
         }
-        // asked with its article, the service went through another English word (die Sehenswürdigkeit → the sight →
-        // دید; Sehenswürdigkeit → attraction → جاذبه): the first answer stays (live run)
+        // asked with its article, the service went through another English word (das Wahrzeichen → the sign →
+        // علامت; Wahrzeichen → landmark → بنای شاخص): the first answer stays
         f.answers.clear();
-        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=Sehensw", g("Attraction", dj("Sehenswürdigkeit", "noun", "sight|showplace")));
-        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=die", g("the sight", null));
-        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Sehensw", g("جاذبه", null));
-        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=die", g("دید", null));
-        l = eng.translate("Sehenswürdigkeit", Lang.DE, Services.GOOGLE, 1);
-        eq("جاذبه", l.result(Lang.FA).text, "Sehenswürdigkeit → جاذبه, not دید");
-        // the same English word with its article (das Gleis → the track · مسیر): taken
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=Wahrzeichen", g("Landmark", dj("Wahrzeichen", "noun", "landmark|emblem|symbol")));
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=das", g("the sign", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Wahrzeichen", g("بنای شاخص", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=das", g("علامت", null));
+        l = eng.translate("Wahrzeichen", Lang.DE, Services.GOOGLE, 1);
+        eq("بنای شاخص", l.result(Lang.FA).text, "Wahrzeichen → بنای شاخص, not علامت");
+        // the same English word with its article (der Bahnsteig → the platform · سکو): taken
         f.answers.clear();
-        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=Gleis", g("track", dj("Gleis", "noun", "track|rail|platform")));
-        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=das", g("the track", null));
-        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Gleis", g("آهنگ", null));
-        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=das", g("مسیر", null));
-        l = eng.translate("Gleis", Lang.DE, Services.GOOGLE, 1);
-        eq("مسیر", l.result(Lang.FA).text, "Gleis → مسیر, not آهنگ");
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=Bahnsteig", g("platform", dj("Bahnsteig", "noun", "platform|track")));
+        f.answers.put("tl=en&dt=t&dt=bd&dt=qc&q=der", g("the platform", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=Bahnsteig", g("پلتفرم", null));
+        f.answers.put("tl=fa&dt=t&dt=bd&dt=qc&q=der", g("سکو", null));
+        l = eng.translate("Bahnsteig", Lang.DE, Services.GOOGLE, 1);
+        eq("سکو", l.result(Lang.FA).text, "Bahnsteig → سکو, not پلتفرم");
         // an English word of one German noun (vinegar: Essig): not asked again
         f.answers.clear();
         f.answers.put("sl=de&tl=en", g("vinegar", dj("Essig", "noun", "vinegar")));

@@ -934,3 +934,362 @@ B	Doch, das ist möglich. Bei kleinen Schäden lohnt sich das oft.	Yes, that's p
 A	Wie lange habe ich Zeit, mich zu entscheiden?	How long do I have to decide?	چقدر وقت دارم تصمیم بگیرم؟
 B	Wir teilen Ihnen die Höhe des Schadens mit. Danach haben Sie sechs Monate Zeit.	We'll tell you how much the damage costs. After that you have six months.	مبلغ خسارت را به شما اطلاع می‌دهیم. بعد از آن شش ماه وقت دارید.
 A	Gut, dann melde ich mich, wenn ich Ihren Brief habe.	Good, then I'll get back to you when I have your letter.	خوب، پس وقتی نامه‌تان به دستم رسید خبرتان می‌کنم.
+
+## course-introductions | A1 | Introducing yourself in a course | معرفی خود در کلاس زبان | Talking to people
+@A Student | زبان‌آموز
+@B Teacher | معلم
+B	Guten Morgen! Ich bin Frau Keller, Ihre Lehrerin. Wie heißen Sie?	Good morning! I'm Ms Keller, your teacher. What's your name?	صبح بخیر! من خانم کلر هستم، معلمتان. اسم شما چیست؟
+A	Guten Morgen! Ich heiße Reza Karimi.	Good morning! My name is Reza Karimi.	صبح بخیر! اسمم رضا کریمی است.
+B	Woher kommen Sie, Herr Karimi?	Where are you from, Mr Karimi?	اهل کجا هستید، آقای کریمی؟
+A	Ich komme aus dem Iran, aus Schiras.	I'm from Iran, from Shiraz.	اهل ایرانم، اهل شیراز.
+B	Und wo wohnen Sie jetzt?	And where do you live now?	و الان کجا زندگی می‌کنید؟
+A	Ich wohne jetzt in Köln, in der Nähe vom Bahnhof.	I live in Cologne now, near the station.	الان در کلن زندگی می‌کنم، نزدیک ایستگاه قطار.
+B	Welche Sprachen sprechen Sie?	Which languages do you speak?	به چه زبان‌هایی صحبت می‌کنید؟
+A	Ich spreche Persisch, Englisch und ein bisschen Deutsch.	I speak Persian, English and a little German.	فارسی و انگلیسی صحبت می‌کنم و کمی هم آلمانی.
+B	Sehr gut! Was sind Sie von Beruf?	Very good! What do you do for a living?	خیلی خوب! شغلتان چیست؟
+A	Ich bin Ingenieur. Aber hier suche ich noch Arbeit.	I'm an engineer. But I'm still looking for work here.	مهندسم. ولی اینجا هنوز دنبال کار هستم.
+B	Und warum lernen Sie Deutsch?	And why are you learning German?	و چرا آلمانی یاد می‌گیرید؟
+A	Ich möchte hier arbeiten und neue Freunde finden.	I'd like to work here and make new friends.	می‌خواهم اینجا کار کنم و دوستان تازه پیدا کنم.
+B	Prima. Hier im Kurs sagen wir alle du. Ist das okay?	Great. Here in the course we all say du. Is that okay?	عالی. اینجا در کلاس همه به هم «تو» می‌گوییم. اشکالی ندارد؟
+A	Ja, natürlich. Ich bin Reza.	Yes, of course. I'm Reza.	بله، حتماً. من رضا هستم.
+B	Und ich bin Anna. Wie schreibt man deinen Namen?	And I'm Anna. How do you spell your name?	من هم آنا هستم. اسمت را چطور می‌نویسند؟
+A	R, E, Z, A. Ganz einfach!	R, E, Z, A. Very easy!	R، E، Z، A. خیلی ساده است!
+B	Danke. Willkommen im Kurs, Reza!	Thanks. Welcome to the course, Reza!	ممنون. به کلاس خوش آمدی، رضا!
+A	Vielen Dank! Ich freue mich sehr.	Thank you very much! I'm very glad to be here.	خیلی ممنون! خیلی خوشحالم.
+
+## greetings-goodbye | A1 | Hello, how are you, goodbye | سلام، حالت چطور است، خداحافظ | Talking to people
+@A Mina | مینا
+@B Jonas | یوناس
+A	Hallo Jonas! Wie geht's?	Hi Jonas! How are you?	سلام یوناس! چطوری؟
+B	Hallo Mina! Danke, gut. Und dir?	Hi Mina! Fine, thanks. And you?	سلام مینا! ممنون، خوبم. تو چطوری؟
+A	Es geht. Ich bin ein bisschen müde.	So-so. I'm a bit tired.	ای، بد نیستم. یک کم خسته‌ام.
+B	Oh, warum denn?	Oh, why's that?	اِ، چرا؟
+A	Ich arbeite viel und lerne abends Deutsch.	I work a lot and study German in the evenings.	زیاد کار می‌کنم و شب‌ها آلمانی می‌خوانم.
+B	Das ist anstrengend! Und wie geht es deiner Familie?	That's tiring! And how is your family?	خسته‌کننده است! خانواده‌ات چطورند؟
+A	Sehr gut, danke. Meine Schwester ist jetzt auch hier.	Very well, thanks. My sister is here now too.	خیلی خوب‌اند، ممنون. خواهرم هم الان اینجاست.
+B	Wie schön! Wie alt ist sie?	How lovely! How old is she?	چه خوب! چند سالش است؟
+A	Sie ist neunzehn. Sie möchte hier studieren.	She's nineteen. She wants to study here.	نوزده سالش است. می‌خواهد اینجا درس بخواند.
+B	Toll! Grüß sie bitte von mir.	Great! Please say hello to her from me.	عالی! لطفاً از طرف من به او سلام برسان.
+A	Mache ich. Oh, da kommt mein Bus!	I will. Oh, here comes my bus!	حتماً. اِ، اتوبوسم آمد!
+B	Dann bis bald, Mina!	See you soon then, Mina!	پس به امید دیدار، مینا!
+A	Tschüss, Jonas! Bis morgen im Kurs!	Bye, Jonas! See you tomorrow in class!	خداحافظ یوناس! تا فردا سر کلاس!
+B	Tschüss! Schönen Abend noch!	Bye! Have a nice evening!	خداحافظ! شب خوبی داشته باشی!
+
+## flea-market | A1 | At the flea market | در بازار دست‌دوم | Shopping
+@A Buyer | خریدار
+@B Seller | فروشنده
+A	Entschuldigung, was kostet die Lampe?	Excuse me, how much is the lamp?	ببخشید، این چراغ چند است؟
+B	Die Lampe kostet fünfzehn Euro.	The lamp is fifteen euros.	چراغ پانزده یورو است.
+A	Funktioniert sie noch?	Does it still work?	هنوز کار می‌کند؟
+B	Ja, natürlich. Sie ist alt, aber sehr schön.	Yes, of course. It's old, but very nice.	بله، البته. قدیمی است، ولی خیلی قشنگ است.
+A	Das ist mir zu teuer. Ich gebe Ihnen zehn Euro.	That's too expensive for me. I'll give you ten euros.	برای من گران است. ده یورو به شما می‌دهم.
+B	Zehn? Nein, das geht nicht. Zwölf Euro, okay?	Ten? No, I can't do that. Twelve euros, okay?	ده؟ نه، نمی‌شود. دوازده یورو، خوب است؟
+A	Na gut. Haben Sie auch Tassen?	All right. Do you have cups too?	باشد. فنجان هم دارید؟
+B	Ja, hier. Eine Tasse kostet einen Euro.	Yes, here. One cup costs one euro.	بله، اینجاست. هر فنجان یک یورو است.
+A	Ich nehme vier Tassen. Haben Sie auch Bücher?	I'll take four cups. Do you have books too?	چهار فنجان برمی‌دارم. کتاب هم دارید؟
+B	Nein, leider keine Bücher. Aber hier ist ein altes Radio.	No, no books, I'm afraid. But here's an old radio.	نه، متأسفانه کتاب نداریم. ولی اینجا یک رادیوی قدیمی هست.
+A	Nein danke, ich brauche kein Radio.	No thanks, I don't need a radio.	نه ممنون، رادیو لازم ندارم.
+B	Also, eine Lampe und vier Tassen. Das macht sechzehn Euro.	So, one lamp and four cups. That's sixteen euros.	خب، یک چراغ و چهار فنجان. می‌شود شانزده یورو.
+A	Hier sind zwanzig Euro.	Here's twenty euros.	بفرمایید، بیست یورو.
+B	Und vier Euro zurück. Viel Spaß mit der Lampe!	And four euros back. Enjoy the lamp!	این هم چهار یورو بقیه‌اش. از چراغ لذت ببرید!
+A	Danke, schönes Wochenende!	Thanks, have a nice weekend!	ممنون، آخر هفته‌ی خوبی داشته باشید!
+
+## personal-details-phone | A1 | Giving your details on the phone | دادن مشخصات شخصی پشت تلفن | At an office
+@A Caller | تماس‌گیرنده
+@B Office worker | کارمند
+B	Volkshochschule, Anmeldung, guten Tag!	Adult education centre, registration, hello!	آموزشگاه بزرگسالان، بخش ثبت‌نام، سلام!
+A	Guten Tag! Ich möchte mich für den Kochkurs anmelden.	Hello! I'd like to sign up for the cooking course.	سلام! می‌خواهم در کلاس آشپزی ثبت‌نام کنم.
+B	Gern. Wie ist Ihr Name, bitte?	Certainly. What's your name, please?	حتماً. اسمتان لطفاً؟
+A	Mein Name ist Karimi, Reza Karimi.	My name is Karimi, Reza Karimi.	اسمم کریمی است، رضا کریمی.
+B	Können Sie den Familiennamen bitte buchstabieren?	Could you spell the surname, please?	می‌شود لطفاً نام خانوادگی را هجی کنید؟
+A	Ja, gern: K, A, R, I, M, I.	Yes, sure: K, A, R, I, M, I.	بله، حتماً: K، A، R، I، M، I.
+B	Danke. Und wann sind Sie geboren?	Thank you. And when were you born?	ممنون. و کی به دنیا آمده‌اید؟
+A	Am zwölften März neunzehnhundertneunzig.	On the twelfth of March, nineteen ninety.	دوازدهم مارس هزار و نهصد و نود.
+B	Wie ist Ihre Adresse?	What's your address?	آدرستان چیست؟
+A	Lindenstraße vierzehn, in Köln.	Lindenstraße fourteen, in Cologne.	خیابان لیندن، پلاک چهارده، در کلن.
+B	Und die Postleitzahl?	And the postcode?	و کد پستی؟
+A	Fünf null sechs sieben sieben.	Five oh six seven seven.	پنج، صفر، شش، هفت، هفت.
+B	Haben Sie auch eine Telefonnummer für uns?	Do you have a phone number for us too?	یک شماره تلفن هم به ما می‌دهید؟
+A	Ja, null eins sieben drei, vier fünf sechs, zwei acht neun.	Yes, oh one seven three, four five six, two eight nine.	بله، صفر یک هفت سه، چهار پنج شش، دو هشت نه.
+B	Und Ihre E-Mail-Adresse?	And your e-mail address?	و آدرس ایمیلتان؟
+A	Reza Punkt Karimi at web Punkt de.	Reza dot Karimi at web dot de.	reza نقطه karimi اَت web نقطه de.
+B	Danke. Der Kurs ist am Dienstag um sechs Uhr abends.	Thanks. The course is on Tuesday at six in the evening.	ممنون. کلاس سه‌شنبه ساعت شش عصر است.
+A	Super. Was kostet der Kurs?	Great. How much is the course?	عالی. هزینه‌ی کلاس چقدر است؟
+B	Fünfzig Euro. Sie bekommen alles per E-Mail.	Fifty euros. You'll get everything by e-mail.	پنجاه یورو. همه‌ی اطلاعات را با ایمیل می‌گیرید.
+A	Vielen Dank. Auf Wiederhören!	Thank you very much. Goodbye!	خیلی ممنون. خداحافظ!
+B	Auf Wiederhören, Herr Karimi!	Goodbye, Mr Karimi!	خداحافظ، آقای کریمی!
+
+## dream-job | A2 | Talking about your dream job | گفت‌وگو درباره‌ی شغل رؤیایی | Talking to people
+@A Café worker | کارمند کافه
+@B Friend | دوست
+B	Du siehst müde aus. War die Arbeit stressig?	You look tired. Was work stressful?	خسته به نظر می‌رسی. کار پرفشار بود؟
+A	Ja, sehr. Ich hatte heute keine Pause.	Yes, very. I didn't have a break today.	آره، خیلی. امروز اصلاً استراحت نداشتم.
+B	Arbeitest du immer noch im Café?	Are you still working at the café?	هنوز در کافه کار می‌کنی؟
+A	Ja, aber das ist nicht mein Traumberuf.	Yes, but it isn't my dream job.	آره، ولی این شغل رؤیایی‌ام نیست.
+B	Was ist denn dein Traumberuf?	So what is your dream job?	خب، شغل رؤیایی‌ات چیست؟
+A	Ich möchte Krankenpflegerin werden. Ich helfe gern Menschen.	I'd like to become a nurse. I like helping people.	می‌خواهم پرستار شوم. دوست دارم به مردم کمک کنم.
+B	Das passt zu dir! Was sagt deine Familie?	That suits you! What does your family say?	به تو می‌آید! خانواده‌ات چه می‌گویند؟
+A	Mein Vater sagt, ich soll zuerst besser Deutsch lernen.	My father says I should improve my German first.	پدرم می‌گوید اول باید آلمانی‌ام را بهتر کنم.
+B	Da hat er recht. Die Ausbildung ist auf Deutsch.	He's right about that. The training is in German.	حق با اوست. دوره‌ی آموزشش به زبان آلمانی است.
+A	Ich weiß. Ich besuche jetzt abends einen Deutschkurs.	I know. I'm taking a German course in the evenings now.	می‌دانم. الان شب‌ها کلاس آلمانی می‌روم.
+B	Und wann hast du dann Freizeit?	And when do you have free time, then?	پس کی وقت آزاد داری؟
+A	Fast nie. Aber am Sonntag arbeite ich nicht.	Almost never. But I don't work on Sundays.	تقریباً هیچ‌وقت. ولی یکشنبه‌ها کار نمی‌کنم.
+B	Das ist wichtig. Arbeit ist nicht alles.	That's important. Work isn't everything.	این مهم است. کار همه چیز نیست.
+A	Stimmt. Annas Schwester ist Pflegerin. Ich soll sie anrufen.	True. Anna's sister is a nurse. I'm supposed to call her.	درست است. خواهرِ آنا پرستار است. قرار است به او زنگ بزنم.
+B	Gute Idee! Sie kann dir bestimmt Tipps geben.	Good idea! I'm sure she can give you some tips.	فکر خوبی است! حتماً می‌تواند راهنمایی‌ات کند.
+A	Ja. Und vielleicht kann ich dort ein Praktikum machen.	Yes. And maybe I can do an internship there.	آره. شاید هم بتوانم آنجا کارآموزی کنم.
+B	Viel Glück! Du schaffst das.	Good luck! You can do it.	موفق باشی! از پسش برمی‌آیی.
+A	Danke! Du bist eine echte Freundin.	Thanks! You're a real friend.	ممنون! تو یک دوست واقعی هستی.
+
+## phone-call-friend | A1 | A short phone call to a friend's home | یک تماس تلفنی کوتاه با خانه‌ی دوست | Talking to people
+@A Darius | داریوش
+@B Ms Krüger | خانم کروگر
+B	Krüger, guten Abend.	Krüger speaking, good evening.	کروگر هستم، عصر بخیر.
+A	Guten Abend, Frau Krüger. Hier ist Darius, ein Freund von Hanna.	Good evening, Ms Krüger. This is Darius, a friend of Hanna's.	عصر بخیر، خانم کروگر. داریوش هستم، دوست هانا.
+B	Hallo Darius! Hanna ist leider nicht zu Hause. Sie ist im Kino.	Hi Darius! I'm afraid Hanna isn't at home. She's at the cinema.	سلام داریوش! متأسفانه هانا خانه نیست. رفته سینما.
+A	Ach so, schade. Wir machen morgen zusammen Hausaufgaben.	Oh, I see, what a pity. We're doing homework together tomorrow.	آهان، حیف شد. قرار است فردا با هم تکلیف‌هایمان را بنویسیم.
+B	Sie ruft dich zurück. Wie ist deine Nummer?	She'll call you back. What's your number?	خودش بهت زنگ می‌زند. شماره‌ات چند است؟
+A	Null eins sechs drei, vier vier eins, null acht zwei.	Oh one six three, four four one, oh eight two.	صفر یک شش سه، چهار چهار یک، صفر هشت دو.
+B	Moment … Null eins sechs drei, vier eins eins?	Just a moment … Oh one six three, four one one?	یک لحظه… صفر یک شش سه، چهار یک یک؟
+A	Nein, vier vier eins. Dann null acht zwei.	No, four four one. Then oh eight two.	نه، چهار چهار یک. بعد صفر هشت دو.
+B	Gut, jetzt ist es richtig. Und wie schreibt man Darius?	Good, now it's right. And how do you spell Darius?	خوب، حالا درست است. داریوش را چطور می‌نویسند؟
+A	D, A, R, I, U, S. Darius.	D, A, R, I, U, S. Darius.	D، A، R، I، U، S. داریوش.
+B	Danke. Hanna kommt um neun nach Hause.	Thanks. Hanna will be home at nine.	ممنون. هانا ساعت نه برمی‌گردد خانه.
+A	Super, vielen Dank, Frau Krüger!	Great, thank you very much, Ms Krüger!	عالی، خیلی ممنون، خانم کروگر!
+B	Gern, Darius. Tschüss!	You're welcome, Darius. Bye!	خواهش می‌کنم، داریوش. خداحافظ!
+A	Auf Wiederhören!	Goodbye!	خداحافظ!
+
+
+## family-photos | A1 | Looking at family photos | نگاه کردن به عکس‌های خانوادگی | Talking to people
+@A Nora | نورا
+@B Kian | کیان
+A	Kian, ist das deine Familie?	Kian, is that your family?	کیان، این خانواده‌ات است؟
+B	Ja, das ist meine Familie in Isfahan.	Yes, that's my family in Isfahan.	آره، این خانواده‌ام در اصفهان است.
+A	Ist das dein Vater?	Is that your father?	این پدرت است؟
+B	Ja, das ist mein Vater. Er ist Lehrer.	Yes, that's my father. He's a teacher.	آره، این پدرم است. معلم است.
+A	Und die Frau hier? Ist das deine Mutter?	And the woman here? Is that your mother?	این خانم چی؟ مادرت است؟
+B	Nein, das ist meine Tante Parisa. Das hier ist meine Mutter.	No, that's my aunt Parisa. This is my mother.	نه، این خاله‌ام پریساست. این یکی مادرم است.
+A	Sie ist sehr schön! Wie alt ist sie?	She's very beautiful! How old is she?	خیلی خوشگل است! چند سالش است؟
+B	Sie ist sechsundfünfzig Jahre alt.	She's fifty-six.	پنجاه و شش سالش است.
+A	Und wer sind die zwei hier?	And who are these two?	این دو نفر کی هستند؟
+B	Das sind meine Geschwister, Sara und Arash.	Those are my sister and brother, Sara and Arash.	این‌ها خواهر و برادرم هستند، سارا و آرش.
+A	Wie alt sind sie?	How old are they?	چند سالشان است؟
+B	Sara ist neunzehn, sie studiert Medizin. Arash ist zwölf.	Sara is nineteen, she studies medicine. Arash is twelve.	سارا نوزده سالش است، پزشکی می‌خواند. آرش دوازده سالش است.
+A	Und ist das ein Hund?	And is that a dog?	این سگ است؟
+B	Nein, das ist kein Hund. Das ist eine Katze! Sie heißt Luna.	No, that's not a dog. It's a cat! Her name is Luna.	نه، سگ نیست. گربه است! اسمش لوناست.
+A	Oh, so süß! Wohnt deine Familie in Isfahan?	Oh, so sweet! Does your family live in Isfahan?	وای، چه بامزه! خانواده‌ات در اصفهان زندگی می‌کنند؟
+B	Ja, aber meine Großeltern wohnen in Teheran.	Yes, but my grandparents live in Tehran.	آره، ولی پدربزرگ و مادربزرگم در تهران زندگی می‌کنند.
+
+## market-stall | A1 | At a market stall | سر بساط بازار روز | Shopping
+@A Customer | مشتری
+@B Market seller | فروشنده‌ی بازار
+B	Guten Morgen! Was möchten Sie?	Good morning! What would you like?	صبح بخیر! چه می‌خواهید؟
+A	Guten Morgen! Was kosten die Tomaten?	Good morning! How much are the tomatoes?	صبح بخیر! گوجه‌ها چند است؟
+B	Ein Kilo kostet drei Euro zwanzig.	A kilo is three euros twenty.	کیلویی سه یورو و بیست سنت.
+A	Ein Kilo Tomaten, bitte. Und ich brauche Zwiebeln.	A kilo of tomatoes, please. And I need onions.	یک کیلو گوجه، لطفاً. پیاز هم لازم دارم.
+B	Wie viele? Ein Stück kostet fünfundzwanzig Cent.	How many? They're twenty-five cents each.	چندتا؟ دانه‌ای بیست و پنج سنت است.
+A	Sechs Stück, bitte. Haben Sie auch Petersilie?	Six, please. Do you have parsley too?	شش‌تا، لطفاً. جعفری هم دارید؟
+B	Ja, hier. Ein Bund kostet neunzig Cent.	Yes, here. A bunch is ninety cents.	بله، اینجاست. هر دسته نود سنت.
+A	Dann zwei Bund, bitte. Sind die Äpfel süß?	Two bunches, then, please. Are the apples sweet?	پس دو دسته، لطفاً. سیب‌ها شیرین‌اند؟
+B	Ja, sehr süß. Ein Kilo kostet zwei Euro fünfzig. Probieren Sie mal!	Yes, very sweet. A kilo is two euros fifty. Have a taste!	بله، خیلی شیرین. کیلویی دو یورو و پنجاه سنت. امتحان کنید!
+A	Mmh, lecker! Ein Kilo Äpfel, bitte.	Mmm, delicious! A kilo of apples, please.	به‌به، خوشمزه است! یک کیلو سیب، لطفاً.
+B	Sonst noch etwas?	Anything else?	چیز دیگری هم می‌خواهید؟
+A	Nein, danke. Wie viel kostet das zusammen?	No, thanks. How much is that altogether?	نه، ممنون. روی هم چقدر می‌شود؟
+B	Das macht neun Euro.	That's nine euros.	می‌شود نه یورو.
+A	Hier sind zehn Euro.	Here's ten euros.	بفرمایید، ده یورو.
+B	Und einen Euro zurück. Danke und schönen Tag noch!	And one euro change. Thanks, and have a nice day!	این هم یک یورو بقیه‌اش. ممنون، روز خوبی داشته باشید!
+A	Danke, gleichfalls! Tschüss!	Thanks, you too! Bye!	ممنون، همچنین! خداحافظ!
+
+## classroom-questions | A1 | Asking questions in class | پرسیدن سؤال سر کلاس |
+@A Omid | امید
+@B Teacher | معلم
+B	So, wir lesen jetzt den Text auf Seite zwölf.	Right, now we'll read the text on page twelve.	خب، حالا متن صفحه‌ی دوازده را می‌خوانیم.
+A	Entschuldigung, wie bitte? Seite zehn?	Sorry, what was that? Page ten?	ببخشید، چی فرمودید؟ صفحه‌ی ده؟
+B	Nein, Seite zwölf.	No, page twelve.	نه، صفحه‌ی دوازده.
+A	Danke. Ich habe noch eine Frage. Was ist ein Radiergummi?	Thanks. I have another question. What's a "Radiergummi"?	ممنون. یک سؤال دیگر هم دارم. «Radiergummi» چیست؟
+B	Schau mal, das hier ist ein Radiergummi.	Look, this is a Radiergummi, an eraser.	ببین، این Radiergummi است، یعنی پاک‌کن.
+A	Ah, ein Radiergummi! Bitte schreiben Sie das Wort an die Tafel.	Ah, an eraser! Please write the word on the board.	آهان، پاک‌کن! لطفاً کلمه را روی تخته بنویسید.
+B	Gern. Hier: der Radiergummi, die Radiergummis.	Sure. Here: der Radiergummi, die Radiergummis.	حتماً. این‌جا: der Radiergummi، die Radiergummis.
+A	Danke! Leider habe ich keinen Radiergummi.	Thanks! I'm afraid I don't have an eraser.	ممنون! متأسفانه پاک‌کن ندارم.
+B	Kein Problem. Hier, ich habe zwei.	No problem. Here, I have two.	اشکالی ندارد. بفرمایید، من دوتا دارم.
+A	Danke! Und was bedeutet „ausmachen“?	Thanks! And what does "ausmachen" mean?	ممنون! «ausmachen» یعنی چه؟
+B	Zum Beispiel: Ich mache das Licht aus.	For example: I switch the light off.	مثلاً: چراغ را خاموش می‌کنم.
+A	Ah, jetzt verstehe ich. Danke schön!	Ah, now I understand. Thank you!	آهان، حالا فهمیدم. خیلی ممنون!
+
+
+## jobs-working-hours | A1 | Jobs and working hours | شغل و ساعت کاری | Talking to people
+@A Tobias | توبیاس
+@B Shirin | شیرین
+A	Was bist du von Beruf, Shirin?	What do you do for a living, Shirin?	شغلت چیست، شیرین؟
+B	Ich bin Köchin.	I'm a cook.	آشپزم.
+A	Köchin? Toll! Wo arbeitest du?	A cook? Great! Where do you work?	آشپز؟ عالی! کجا کار می‌کنی؟
+B	Ich arbeite bei Safran. Das ist ein Restaurant.	I work at Safran. It's a restaurant.	در «زعفران» کار می‌کنم. یک رستوران است.
+A	Und wann fängst du an?	And when do you start?	کارت کی شروع می‌شود؟
+B	Ich fange um halb elf an. Feierabend ist um zehn Uhr abends.	I start at half past ten. I finish at ten in the evening.	ساعت ده و نیم شروع می‌کنم. ساعت ده شب کارم تمام می‌شود.
+A	Das ist lang! Wann stehst du auf?	That's long! When do you get up?	چه طولانی! کی از خواب بیدار می‌شوی؟
+B	So um neun. Und du? Was machst du so?	Around nine. And you? What do you do?	حدود نه. تو چی؟ تو چه کار می‌کنی؟
+A	Ich bin Busfahrer. Ich fange um Viertel nach fünf an.	I'm a bus driver. I start at a quarter past five.	راننده‌ی اتوبوسم. ساعت پنج و ربع شروع می‌کنم.
+B	Viertel nach fünf? Oje! Wann stehst du denn auf?	A quarter past five? Oh dear! So when do you get up?	پنج و ربع؟ وای! پس کی بیدار می‌شوی؟
+A	Um halb fünf. Aber um zwei habe ich Feierabend.	At half past four. But I finish work at two.	ساعت چهار و نیم. ولی ساعت دو کارم تمام می‌شود.
+B	Das ist super. Und was machst du dann?	That's great. And what do you do then?	چه خوب. بعدش چه کار می‌کنی؟
+A	Ich hole meine Tochter ab und kaufe ein.	I pick up my daughter and do the shopping.	دنبال دخترم می‌روم و خرید می‌کنم.
+B	Und abends?	And in the evening?	شب‌ها چی؟
+A	Abends bin ich sehr müde. Um neun gehe ich schlafen!	In the evening I'm very tired. I go to bed at nine!	شب‌ها خیلی خسته‌ام. ساعت نه می‌خوابم!
+B	Ich nicht! Um neun arbeite ich noch.	Not me! At nine I'm still working.	من نه! ساعت نه هنوز سر کارم.
+
+## weekend-plans | A1 | Plans for the weekend | برنامه‌ی آخر هفته | Talking to people
+@A Laleh | لاله
+@B Jonas | یوناس
+A	Hallo Jonas! Hast du am Samstag Zeit?	Hi Jonas! Are you free on Saturday?	سلام یوناس! شنبه وقت داری؟
+B	Am Samstag? Vormittags muss ich arbeiten. Warum?	On Saturday? I have to work in the morning. Why?	شنبه؟ صبح باید کار کنم. چطور؟
+A	Ich gehe nachmittags schwimmen. Kommst du mit?	I'm going swimming in the afternoon. Are you coming?	بعدازظهر می‌روم شنا. تو هم می‌آیی؟
+B	Schwimmen? Ich kann leider nicht gut schwimmen.	Swimming? I'm afraid I can't swim very well.	شنا؟ متأسفانه خوب شنا بلد نیستم.
+A	Kein Problem. Dann können wir ins Kino gehen.	No problem. Then we can go to the cinema.	اشکالی ندارد. پس می‌توانیم برویم سینما.
+B	Gute Idee! Ich gehe gern ins Kino.	Good idea! I like going to the cinema.	فکر خوبی است! سینما رفتن را دوست دارم.
+A	Super. Der Film fängt um acht Uhr an.	Great. The film starts at eight o'clock.	عالی. فیلم ساعت هشت شروع می‌شود.
+B	Um acht? Da kann ich leider nicht. Ich muss meine Oma besuchen.	At eight? I'm afraid I can't then. I have to visit my grandma.	ساعت هشت؟ متأسفانه آن موقع نمی‌توانم. باید به مادربزرگم سر بزنم.
+A	Schade! Am Sonntag läuft der Film auch um fünf.	Too bad! On Sunday the film is also on at five.	حیف! فیلم یکشنبه هم ساعت پنج نمایش دارد.
+B	Sonntag um fünf? Ja, da kann ich!	Sunday at five? Yes, I can make that!	یکشنبه ساعت پنج؟ آره، آن موقع می‌توانم!
+A	Prima! Kannst du die Kinokarten kaufen?	Great! Can you buy the cinema tickets?	عالی! می‌توانی بلیت‌های سینما را بخری؟
+B	Ja, klar. Ich kann sie online kaufen.	Yes, sure. I can buy them online.	آره، حتماً. می‌توانم آنلاین بخرم.
+A	Danke! Ich bin um Viertel vor fünf da.	Thanks! I'll be there at a quarter to five.	ممنون! من یک ربع به پنج آنجا هستم.
+B	Ich auch. Bis Sonntag, Laleh!	Me too. See you on Sunday, Laleh!	من هم. تا یکشنبه، لاله!
+A	Bis Sonntag! Tschüss!	See you on Sunday! Bye!	تا یکشنبه! خداحافظ!
+
+## flat-for-rent | A1 | Calling about a flat for rent | تماس برای خانه‌ی اجاره‌ای | Looking for a flat
+@A Babak | بابک
+@B Ms Brandl | خانم براندل
+B	Brandl, guten Tag.	Brandl speaking, hello.	براندل هستم، سلام.
+A	Guten Tag, mein Name ist Rostami. Ist die Wohnung in der Gartenstraße noch frei?	Hello, my name is Rostami. Is the flat in Gartenstraße still available?	سلام، اسمم رستمی است. خانه‌ی خیابان گارتن هنوز خالی است؟
+B	Ja, sie ist noch frei.	Yes, it's still available.	بله، هنوز خالی است.
+A	Wie groß ist die Wohnung?	How big is the flat?	خانه چقدر بزرگ است؟
+B	Sie hat zwei Zimmer, eine Küche und ein Bad. Sechzig Quadratmeter.	It has two rooms, a kitchen and a bathroom. Sixty square metres.	دو اتاق، یک آشپزخانه و یک حمام دارد. شصت متر مربع.
+A	Die Wohnung hat keinen Balkon, oder?	The flat doesn't have a balcony, does it?	خانه بالکن ندارد، درست است؟
+B	Doch, es gibt einen Balkon. Er ist klein, aber sonnig.	Yes, it does have a balcony. It's small, but sunny.	چرا، بالکن دارد. کوچک است، ولی آفتابگیر.
+A	Super! Und wie hoch ist die Miete?	Great! And how much is the rent?	عالی! اجاره‌اش چقدر است؟
+B	Siebenhundert Euro warm.	Seven hundred euros, including heating and other bills.	هفتصد یورو، با هزینه‌های جانبی مثل گرمایش و آب.
+A	Ist es da laut?	Is it noisy there?	آنجا پرسروصداست؟
+B	Nein, die Straße ist sehr ruhig. Und der Supermarkt ist nicht weit.	No, the street is very quiet. And the supermarket isn't far.	نه، خیابان خیلی آرام است. سوپرمارکت هم دور نیست.
+A	Kann ich die Wohnung sehen?	Can I see the flat?	می‌توانم خانه را ببینم؟
+B	Ja, gern. Können Sie morgen um fünf Uhr kommen?	Yes, of course. Can you come tomorrow at five o'clock?	بله، حتماً. می‌توانید فردا ساعت پنج بیایید؟
+A	Ja, das geht. Wie ist die Hausnummer?	Yes, that works. What's the house number?	بله، می‌شود. پلاکش چند است؟
+B	Gartenstraße zwölf. Bitte klingeln Sie bei Brandl.	Gartenstraße twelve. Please ring the bell for Brandl.	خیابان گارتن، پلاک دوازده. لطفاً زنگ براندل را بزنید.
+A	Gut, bis morgen! Auf Wiederhören!	Good, see you tomorrow! Goodbye!	باشد، تا فردا! خداحافظ!
+
+## last-weekend | A1 | How was your weekend? | آخر هفته‌ات چطور بود؟ | Talking to people
+@A Nele | نله
+@B Navid | نوید
+A	Guten Morgen, Navid! Wie war dein Wochenende?	Good morning, Navid! How was your weekend?	صبح بخیر، نوید! آخر هفته‌ات چطور بود؟
+B	Super! Ich war in Hamburg.	Great! I was in Hamburg.	عالی! هامبورگ بودم.
+A	In Hamburg? Toll! Was hast du da gemacht?	In Hamburg? Great! What did you do there?	هامبورگ؟ چه خوب! آنجا چه کار کردی؟
+B	Ich habe meine Cousine besucht. Sie studiert da Medizin.	I visited my cousin. She studies medicine there.	به دخترخاله‌ام سر زدم. آنجا پزشکی می‌خواند.
+A	Und wie war das Wetter?	And what was the weather like?	هوا چطور بود؟
+B	Am Samstag war es sonnig, aber am Sonntag hat es geregnet.	On Saturday it was sunny, but on Sunday it rained.	شنبه آفتابی بود، ولی یکشنبه باران آمد.
+A	Oje! Was habt ihr am Sonntag gemacht?	Oh dear! What did you do on Sunday?	ای وای! یکشنبه چه کار کردید؟
+B	Wir haben zusammen gekocht und Karten gespielt. Das war lustig.	We cooked together and played cards. That was fun.	با هم آشپزی کردیم و ورق بازی کردیم. خیلی خوش گذشت.
+A	Schön! Und am Samstag?	Nice! And on Saturday?	چه خوب! شنبه چی؟
+B	Am Samstag haben wir eine Stadttour gemacht. Und dein Wochenende?	On Saturday we did a city tour. And your weekend?	شنبه یک گشت شهری رفتیم. آخر هفته‌ی تو چطور بود؟
+A	Ich war zu Hause und habe viel für den Test gelernt.	I was at home and studied a lot for the test.	خانه بودم و کلی برای امتحان درس خواندم.
+B	Für den Test? Ist der Test am Mittwoch?	For the test? Is the test on Wednesday?	برای امتحان؟ امتحان چهارشنبه است؟
+A	Ja, am Mittwoch um neun!	Yes, on Wednesday at nine!	آره، چهارشنبه ساعت نه!
+B	Oh nein, ich habe nichts gelernt!	Oh no, I haven't studied at all!	وای نه، من هیچ درس نخوانده‌ام!
+A	Kein Problem. Wir können heute Nachmittag zusammen lernen.	No problem. We can study together this afternoon.	اشکالی ندارد. امروز بعدازظهر می‌توانیم با هم درس بخوانیم.
+B	Danke, Nele! Das ist super.	Thanks, Nele! That's great.	ممنون، نله! عالی است.
+
+## station-pickup | A1 | Picking someone up at the station | دنبال کسی رفتن به ایستگاه قطار | Bus and train
+@A Mona | مونا
+@B Kaveh | کاوه
+A	Hallo Kaveh, hier ist Mona. Ich bin im Zug.	Hi Kaveh, it's Mona. I'm on the train.	سلام کاوه، مونا هستم. توی قطارم.
+B	Hallo Mona! Wann kommst du in Leipzig an?	Hi Mona! When do you arrive in Leipzig?	سلام مونا! کی به لایپزیگ می‌رسی؟
+A	Leider hat der Zug zwanzig Minuten Verspätung.	Unfortunately the train is twenty minutes late.	متأسفانه قطار بیست دقیقه تأخیر دارد.
+B	Kein Problem. Dann kommst du um Viertel nach sechs an, oder?	No problem. So you arrive at a quarter past six, right?	اشکالی ندارد. پس ساعت شش و ربع می‌رسی، نه؟
+A	Ja, genau. Holst du mich ab?	Yes, exactly. Will you pick me up?	آره، دقیقاً. می‌آیی دنبالم؟
+B	Natürlich hole ich dich ab! Auf welchem Gleis kommt der Zug an?	Of course I'll pick you up! Which platform does the train arrive at?	معلوم است که می‌آیم دنبالت! قطار روی کدام سکو می‌رسد؟
+A	Auf Gleis vier, glaube ich.	Platform four, I think.	سکوی چهار، فکر کنم.
+B	Gut. Ich warte dann am Gleis.	Good. I'll wait on the platform, then.	خوب. پس روی سکو منتظرت می‌مانم.
+A	Super. Kommst du mit dem Auto?	Great. Are you coming by car?	عالی. با ماشین می‌آیی؟
+B	Nein, mit der Straßenbahn. Das Auto ist kaputt.	No, by tram. The car is broken.	نه، با تراموا. ماشین خراب است.
+A	Oje. Ich habe zwei Koffer!	Oh dear. I have two suitcases!	ای وای. من دو تا چمدان دارم!
+B	Kein Problem, ich nehme einen Koffer. Die Haltestelle ist nicht weit.	No problem, I'll take one suitcase. The stop isn't far.	اشکالی ندارد، یکی از چمدان‌ها را من می‌آورم. ایستگاه دور نیست.
+A	Danke, du bist super!	Thanks, you're great!	ممنون، تو فوق‌العاده‌ای!
+B	Bis gleich, Mona!	See you soon, Mona!	پس می‌بینمت، مونا!
+
+## party-small-talk | A1 | Small talk at a party | گپ زدن در مهمانی | Talking to people
+@A Felix | فلیکس
+@B Nasrin | نسرین
+A	Hallo! Ich bin Felix. Woher kennst du Svenja?	Hi! I'm Felix. How do you know Svenja?	سلام! من فلیکس هستم. اسونیا را از کجا می‌شناسی؟
+B	Hallo Felix, ich bin Nasrin. Svenja und ich arbeiten zusammen.	Hi Felix, I'm Nasrin. Svenja and I work together.	سلام فلیکس، من نسرینم. من و اسونیا همکاریم.
+A	Ach so! Was machst du denn beruflich?	I see! So what do you do?	آهان! کارت چیست؟
+B	Ich bin Architektin. Und du?	I'm an architect. And you?	معمارم. تو چطور؟
+A	Ich bin Musiker. Ich spiele Gitarre in einer Band.	I'm a musician. I play guitar in a band.	نوازنده‌ام. در یک گروه گیتار می‌زنم.
+B	Echt? Cool! Was für Musik macht ihr?	Really? Cool! What kind of music do you play?	جدی؟ چه باحال! چه جور موسیقی‌ای کار می‌کنید؟
+A	Rock und ein bisschen Jazz. Magst du Jazz?	Rock and a bit of jazz. Do you like jazz?	راک و کمی جاز. جاز دوست داری؟
+B	Ja, sehr! Ich höre oft Jazz, denn mein Vater liebt Jazz.	Yes, a lot! I often listen to jazz, because my father loves it.	آره، خیلی! زیاد جاز گوش می‌دهم، چون پدرم عاشق جاز است.
+A	Wahnsinn! Und wohnst du schon lange in Bremen?	Amazing! And have you lived in Bremen long?	چه جالب! خیلی وقت است در برمن زندگی می‌کنی؟
+B	Nein, ich bin neu hier. Ich komme aus Täbris.	No, I'm new here. I'm from Tabriz.	نه، تازه آمده‌ام. اهل تبریزم.
+A	Aus Täbris? Wo ist das denn?	From Tabriz? Where's that?	تبریز؟ کجاست؟
+B	Im Iran, ganz im Nordwesten. Die Stadt ist alt und sehr schön.	In Iran, right in the north-west. It's an old and very beautiful city.	در ایران، در شمال غربی. شهری قدیمی و خیلی زیباست.
+A	Und wie findest du Bremen?	And what do you think of Bremen?	برمن به نظرت چطور است؟
+B	Ich finde Bremen toll! Aber das Wetter mag ich nicht so.	I think Bremen is great! But I don't really like the weather.	برمن خیلی خوب است! ولی هوایش را زیاد دوست ندارم.
+A	Hör mal, am Freitag spielt meine Band hier im Café. Willst du kommen?	Listen, my band is playing in this café on Friday. Want to come?	ببین، جمعه گروهم همین‌جا در کافه برنامه دارد. می‌خواهی بیایی؟
+B	Ja, gern! Ich bringe Svenja mit.	Yes, I'd love to! I'll bring Svenja along.	آره، حتماً! اسونیا را هم با خودم می‌آورم.
+
+## holiday-report | A1 | Talking about a holiday | تعریف کردن از سفر تعطیلات | Talking to people
+@A Lukas | لوکاس
+@B Parisa | پریسا
+A	Parisa, was ist das? Das sieht lecker aus!	Parisa, what's that? It looks tasty!	پریسا، این چیست؟ چه خوشمزه به نظر می‌رسد!
+B	Kleine Kuchen aus Portugal. Nimm doch einen!	Little cakes from Portugal. Do have one!	کیک‌های کوچک پرتغالی. یکی بردار!
+A	Danke! Warst du in Portugal?	Thanks! Were you in Portugal?	ممنون! پرتغال بودی؟
+B	Ja, zehn Tage in Porto. Aber der Anfang war nicht so schön.	Yes, ten days in Porto. But the start wasn't so nice.	آره، ده روز در پورتو. ولی شروعش چندان خوب نبود.
+A	Oh nein! Was ist passiert?	Oh no! What happened?	ای وای! چه شد؟
+B	Mein Koffer ist nicht angekommen. Er war zwei Tage in Paris!	My suitcase didn't arrive. It was in Paris for two days!	چمدانم نرسید. دو روز در پاریس بود!
+A	So ein Pech! Was hast du denn ohne Koffer gemacht?	What bad luck! So what did you do without a suitcase?	چه بدشانسی‌ای! بدون چمدان چه کار کردی؟
+B	Ich habe schnell ein T-Shirt gekauft. Meine Vermieterin hat mir einen Pullover geliehen.	I quickly bought a T-shirt. My landlady lent me a jumper.	زود یک تی‌شرت خریدم. صاحب‌خانه‌ام هم یک پلیور به من قرض داد.
+A	Deine Vermieterin? Hattest du eine Ferienwohnung?	Your landlady? Did you have a holiday flat?	صاحب‌خانه‌ات؟ آپارتمان اجاره‌ای داشتی؟
+B	Nein, ein Zimmer bei einer alten Dame. Sie war sehr nett.	No, a room in an old lady's home. She was very kind.	نه، یک اتاق در خانه‌ی یک خانم مسن. خیلی مهربان بود.
+A	Und welche Orte hast du besucht?	And which places did you visit?	چه جاهایی را دیدی؟
+B	Die Altstadt und den Fluss. Ich habe auch eine Bootstour gemacht.	The old town and the river. I also went on a boat tour.	محله‌ی قدیمی شهر و رودخانه. یک گشت با قایق هم رفتم.
+A	Toll! Was für Kuchen sind das eigentlich?	Great! What kind of cakes are these, actually?	عالی! حالا این‌ها چه جور کیکی هستند؟
+B	Kuchen mit Vanillecreme. Ich habe jeden Tag zwei gegessen!	Cakes with custard. I ate two every day!	کیک با کرم وانیلی. هر روز دوتا خوردم!
+A	Porto klingt super. Im Herbst möchte ich auch mal hinfahren.	Porto sounds great. I'd like to go there in the autumn too.	پورتو عالی به نظر می‌رسد. دلم می‌خواهد پاییز من هم بروم آنجا.
+B	Mach das! Aber nimm nur Handgepäck mit!	Do it! But only take hand luggage!	حتماً برو! ولی فقط بار دستی ببر!
+
+
+## doctor-cold | A1 | At the doctor's with a cold | پیش پزشک با سرماخوردگی | At the doctor's
+@A Patient | بیمار
+@B Doctor | پزشک
+B	Guten Morgen, Frau Sadeghi. Was fehlt Ihnen?	Good morning, Ms Sadeghi. What's the matter?	صبح بخیر، خانم صادقی. چه مشکلی دارید؟
+A	Mein Hals tut weh. Und ich habe seit Montag Schnupfen.	My throat hurts. And I've had a runny nose since Monday.	گلویم درد می‌کند. از دوشنبه هم آبریزش بینی دارم.
+B	Ich schaue mal in Ihren Hals. So, danke.	Let me look at your throat. Right, thank you.	بگذارید گلویتان را ببینم. خب، ممنون.
+A	Ist es schlimm, Frau Doktor?	Is it bad, doctor?	بد است، خانم دکتر؟
+B	Nein. Der Hals ist rot, aber Sie haben nur eine Erkältung.	No. Your throat is red, but you've only got a cold.	نه. گلویتان قرمز است، ولی فقط سرما خورده‌اید.
+A	Gott sei Dank! Ich bin Lehrerin und muss viel sprechen.	Thank goodness! I'm a teacher and have to talk a lot.	خدا را شکر! معلمم و باید زیاد حرف بزنم.
+B	Diese Woche dürfen Sie nicht viel sprechen. Ihr Hals braucht Ruhe.	This week you mustn't talk much. Your throat needs rest.	این هفته نباید زیاد حرف بزنید. گلویتان باید استراحت کند.
+A	Brauche ich dann eine Krankmeldung?	Do I need a sick note, then?	پس گواهی استعلاجی لازم دارم؟
+B	Ja, natürlich. Sie bekommen sie gleich an der Anmeldung.	Yes, of course. You'll get it at the reception desk.	بله، حتماً. الان از پذیرش می‌گیریدش.
+A	Und was kann ich gegen die Schmerzen nehmen?	And what can I take for the pain?	برای دردش چه بخورم؟
+B	Kaufen Sie in der Apotheke Halstabletten. Und trinken Sie viel warmen Tee.	Buy throat lozenges at the pharmacy. And drink lots of warm tea.	از داروخانه قرص مکیدنی گلو بخرید. زیاد هم چای گرم بنوشید.
+A	Muss ich noch einmal kommen?	Do I have to come again?	باید دوباره بیایم؟
+B	Ja, kommen Sie bitte am Freitag. Dann sehen wir weiter.	Yes, please come on Friday. Then we'll see.	بله، لطفاً جمعه بیایید. آن‌وقت ببینیم چه می‌شود.
+A	Gut, am Freitag. Vielen Dank, Frau Doktor!	OK, on Friday. Thank you very much, doctor!	باشد، جمعه. خیلی ممنون، خانم دکتر!
+B	Bitte. Gute Besserung, Frau Sadeghi!	You're welcome. Get well soon, Ms Sadeghi!	خواهش می‌کنم. زودتر خوب شوید، خانم صادقی!
+
+## sport-free-time | A1 | Sport and free time | ورزش و اوقات فراغت | Talking to people
+@A Lea | لِئا
+@B Amir | امیر
+A	Amir, machst du Sport?	Amir, do you do any sport?	امیر، ورزش می‌کنی؟
+B	Ja, ich spiele Volleyball. Das ist mein Lieblingssport.	Yes, I play volleyball. It's my favourite sport.	آره، والیبال بازی می‌کنم. ورزش موردعلاقه‌ام است.
+A	Wie oft spielst du?	How often do you play?	چند وقت یک بار بازی می‌کنی؟
+B	Zweimal pro Woche, dienstags und freitags.	Twice a week, on Tuesdays and Fridays.	هفته‌ای دو بار، سه‌شنبه‌ها و جمعه‌ها.
+A	Und seit wann spielst du Volleyball?	And how long have you been playing volleyball?	از کی والیبال بازی می‌کنی؟
+B	Seit zehn Jahren. Im Iran ist Volleyball sehr beliebt.	For ten years. Volleyball is very popular in Iran.	ده سال است. والیبال در ایران خیلی محبوب است.
+A	Das ist ja interessant!	That's interesting!	چه جالب!
+B	Und du? Was machst du gern?	And you? What do you like doing?	تو چی؟ چه کاری دوست داری؟
+A	Ich mache Yoga, einmal pro Woche. Das gefällt mir sehr.	I do yoga once a week. I really like it.	هفته‌ای یک بار یوگا می‌کنم. خیلی دوستش دارم.
+B	Yoga? Ist das nicht langweilig?	Yoga? Isn't that boring?	یوگا؟ خسته‌کننده نیست؟
+A	Nein, gar nicht! Yoga ist gut für den Rücken.	No, not at all! Yoga is good for your back.	نه، اصلاً! یوگا برای کمر خوب است.
+B	Hm. Mein Rücken tut oft weh.	Hm. My back often hurts.	هوم. کمر من اغلب درد می‌کند.
+A	Dann komm doch mal mit! Der Kurs ist am Donnerstag.	Then come along some time! The class is on Thursday.	پس یک بار با من بیا! کلاس پنجشنبه است.
+B	Gefällt dir die Trainerin?	Do you like the instructor?	از مربی خوشت می‌آید؟
+A	Ja, sie ist super. Und der Kurs kostet nur fünf Euro.	Yes, she's great. And the class only costs five euros.	آره، عالی است. کلاس هم فقط پنج یورو است.
+B	Okay, dann komme ich am Donnerstag mit!	OK, then I'll come along on Thursday!	باشد، پس پنجشنبه با تو می‌آیم!

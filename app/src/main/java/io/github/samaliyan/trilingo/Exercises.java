@@ -396,10 +396,12 @@ final class Exercises {
             for (int r = 1; r < l.table.size(); r++) {
                 String[] row = l.table.get(r);
                 if (c >= row.length || !column.contains(row[c]) || row[0].isEmpty() || row[0].length() > 28 || row[0].contains(".")) continue;
-                // the same form in another row of this column would make two answers right
-                int same = 0;
-                for (int k = 1; k < l.table.size(); k++) if (c < l.table.get(k).length && l.table.get(k)[c].equals(row[c])) same++;
-                if (same > 1) continue;
+                // the same form in another row of this column would make two answers right: also as a part of
+                // a cell with "/" (sie and sie / Sie in a pronoun table)
+                boolean same = false;
+                for (int k = 1; k < l.table.size() && !same; k++)
+                    if (k != r && c < l.table.get(k).length) same = overlap(row[c], l.table.get(k)[c]);
+                if (same) continue;
                 List<String> wrong = new ArrayList<>(column);
                 wrong.remove(row[c]);
                 Collections.shuffle(wrong, rnd);
@@ -409,6 +411,25 @@ final class Exercises {
             }
         }
         return out;
+    }
+
+    /**
+     * Whether two table cells share a form: the same cell, or a "/"-separated part of one is a part of the other
+     * (the *marks* of a key form left out).
+     */
+    /** True when the data gives the noun no plural form at all. */
+    private static boolean noPlural(Nouns.Info n) {
+        for (String p : n.plurals) if (!p.isEmpty()) return false;
+        return true;
+    }
+
+    static boolean overlap(String a, String b) {
+        a = a.replace("*", "").trim();
+        b = b.replace("*", "").trim();
+        Set<String> parts = new HashSet<>();
+        for (String x : a.split("/")) if (!x.trim().isEmpty()) parts.add(x.trim());
+        for (String x : b.split("/")) if (parts.contains(x.trim())) return true;
+        return a.equals(b);
     }
 
     /** Tables whose rows ask something clear (persons, cases, base forms); not word-order or overview tables. */
@@ -536,7 +557,7 @@ final class Exercises {
         for (String level : new String[]{"A1", "A2"}) {
             for (String w : deLevels.words(level)) {
                 String cap = Character.toUpperCase(w.charAt(0)) + w.substring(1);
-                Nouns.Info n = nouns.lookup(cap);
+                Nouns.Info n = nouns.exact(cap);           // only nouns in the data: a guessed compound may be wrong
                 boolean noun = deWords == null || deWords.known(w) && Character.isUpperCase(deWords.canonical(w).charAt(0));
                 if (noun && n != null && n.noun.equals(cap) && n.genders.size() == 1 && cap.length() >= 3) nounPool.add(cap);
             }
@@ -547,7 +568,7 @@ final class Exercises {
     private Question articleQuestion(String lesson) {
         String w = any(nouns());
         if (w == null) return null;
-        Nouns.Info n = nouns.lookup(w);
+        Nouns.Info n = nouns.exact(w);
         String a = Nouns.article(n.genders.get(0));
         return article("___ " + w, "der, die or das?", a, a + " " + w, lesson);
     }
@@ -555,7 +576,7 @@ final class Exercises {
     private Question pluralQuestion(String lesson) {
         String w = any(nouns());
         if (w == null) return null;
-        Nouns.Info n = nouns.lookup(w);
+        Nouns.Info n = nouns.exact(w);
         String pl = n.plurals.isEmpty() ? "" : n.plurals.get(0);
         if (pl.isEmpty() || pl.equals(w)) return null;
         Set<String> wrong = new LinkedHashSet<>();
@@ -897,7 +918,7 @@ final class Exercises {
                 if (!nounLesson && !inside(marks, at, at + w[k].length())) continue;
                 String noun = bare(w[k + 1]);
                 if (noun.length() < 2 || !Character.isUpperCase(noun.charAt(0)) || !noun.equals(w[k + 1].replaceAll("[.,!?;:]+$", ""))) continue;
-                Nouns.Info n = nouns.lookup(noun);
+                Nouns.Info n = nouns.exact(noun);         // a noun not in the data: no guessed article
                 if (n == null || n.genders.size() != 1 || n.pluralOnly) continue;
                 boolean plural = !noun.equals(n.noun);
                 String own = plural ? "die" : Nouns.article(n.genders.get(0));
@@ -1099,8 +1120,13 @@ final class Exercises {
                 if (!Arrays.asList("der", "die", "das").contains(art)) continue;
                 String noun = w[i + 1].replaceAll("[,;:]", "");
                 if (noun.isEmpty() || !Character.isUpperCase(noun.charAt(0))) continue;
-                Nouns.Info n = nouns.lookup(noun);
+                // only a noun in the data: a guess (T-Shirt read as a compound of Hirt) would give a wrong reason
+                Nouns.Info n = nouns.exact(noun);
                 if (n == null || n.genders.size() != 1) continue;
+                // a noun made from an adjective (der Angeklagte, die Angeklagte): both articles can be right.
+                // Such nouns have no plural in the data, which keeps Tee/Teer or Apotheke/Apotheker asked.
+                Nouns.Info adj = noun.endsWith("e") ? nouns.exact(noun + "r") : null;
+                if (adj != null && adj.genders.contains("m") && noPlural(n) && noPlural(adj)) continue;
                 boolean plural = !noun.equals(n.noun);
                 Set<String> possible = new HashSet<>();
                 if (plural) possible.addAll(Arrays.asList("die", "der", "den"));
@@ -1109,11 +1135,12 @@ final class Exercises {
                     case "f": possible.addAll(Arrays.asList("die", "der")); break;
                     default: possible.addAll(Arrays.asList("das", "dem", "des"));
                 }
+                if (!possible.contains(art)) break;        // the sentence and the data disagree: no question
                 for (String x : new String[]{"der", "die", "das"}) {
                     if (possible.contains(x)) continue;
                     String[] c = w.clone();
                     c[i] = i == 0 ? Character.toUpperCase(x.charAt(0)) + x.substring(1) : x;
-                    out.add(new String[]{String.join(" ", c) + end, "Article: " + (plural ? "die " + noun + " is plural" : Nouns.article(n.genders.get(0)) + " " + n.noun)});
+                    out.add(new String[]{String.join(" ", c) + end, articleReason(art, noun, n, plural, i > 0 ? w[i - 1] : "")});
                     break;
                 }
                 break;
@@ -1168,6 +1195,41 @@ final class Exercises {
             break;
         }
         return out;
+    }
+
+    /** Prepositions that take the dative, or a place (wo?) with the dative: after them a feminine "der" is dative. */
+    private static final Set<String> DE_DAT_PREP = new HashSet<>(Arrays.asList("aus", "bei", "mit", "nach", "seit", "von",
+            "zu", "ab", "außer", "gegenüber", "in", "an", "auf", "hinter", "neben", "über", "unter", "vor", "zwischen"));
+    /** Prepositions with the genitive. */
+    private static final Set<String> DE_GEN_PREP = new HashSet<>(Arrays.asList("wegen", "während", "trotz", "statt",
+            "anstatt", "innerhalb", "außerhalb", "oberhalb", "unterhalb", "ungeachtet", "seitens", "mangels", "aufgrund",
+            "infolge", "anhand", "angesichts", "bezüglich", "hinsichtlich", "jenseits", "diesseits", "zugunsten",
+            "anstelle", "abseits", "inmitten", "zwecks"));
+
+    /**
+     * What is wrong with a changed article before {@code noun} (a noun of the data, {@code art} the article the
+     * right sentence has, {@code before} the word in front of it). When the right article is not the nominative
+     * one (vor der Arbeit, die Spiele der Kinder) the reason names the form the sentence needs and its case, not
+     * the nominative (die Arbeit), which would not fit there: "Case: vor der Arbeit (Dativ) – die Arbeit is
+     * feminine". Otherwise "Article: die Arbeit" / "Article: die Tische is plural".
+     */
+    static String articleReason(String art, String noun, Nouns.Info n, boolean plural, String before) {
+        String nominative = plural ? "die" : Nouns.article(n.genders.get(0));
+        if (art.equals(nominative)) return "Article: " + (plural ? "die " + noun + " is plural" : nominative + " " + n.noun);
+        String prep = before.replaceAll("[,;:]", "").toLowerCase(Locale.ROOT);
+        String kase;
+        if (plural) kase = "der".equals(art) ? "Genitiv plural" : null;
+        else if (DE_DAT_PREP.contains(prep)) kase = "Dativ";
+        else if (DE_GEN_PREP.contains(prep)) kase = "Genitiv";
+        else kase = "der".equals(art) && "f".equals(n.genders.get(0)) ? "Dativ or Genitiv" : null;
+        boolean own = DE_DAT_PREP.contains(prep) || DE_GEN_PREP.contains(prep);
+        String here = (own ? prep + " " : "") + art + " " + noun;
+        String what = plural ? noun + " is plural" : nominative + " " + n.noun + " is " + genderName(n.genders.get(0));
+        return "Case: " + (own ? "" : "here ") + here + (kase == null ? "" : " (" + kase + ")") + " – " + what;
+    }
+
+    private static String genderName(String g) {
+        return "m".equals(g) ? "masculine" : "f".equals(g) ? "feminine" : "neuter";
     }
 
     private Set<String> practiceVerbs;
