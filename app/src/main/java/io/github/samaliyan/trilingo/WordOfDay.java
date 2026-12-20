@@ -284,6 +284,21 @@ final class WordOfDay {
         return true;
     }
 
+    /** The word's kind as its dictionary entry gives it first ("noun", "verb", "adverb"), in small letters; "" when unknown. */
+    static String kind(Lookup l) {
+        return l == null || l.results.isEmpty() || l.results.get(0).senses.isEmpty() ? ""
+                : l.results.get(0).senses.get(0).pos.toLowerCase(java.util.Locale.ROOT);
+    }
+
+    /**
+     * Whether a word of this kind ({@link #kind}) gets a picture: a thing, an action or a quality, and a drawing
+     * of an adverb (manchmal: boxes, some ticked); a pronoun's or a conjunction's photo is of its letters on a sign.
+     */
+    static boolean picturable(String kind) {
+        return kind.startsWith("noun") || kind.startsWith("verb") || kind.startsWith("adj")
+                || kind.equals("adverb") || kind.endsWith(" adverb");
+    }
+
     /** A regular English plural (city → cities, box → boxes, dog → dogs); an irregular one is not found. */
     static String englishPlural(String w) {
         if (w.length() > 1 && w.endsWith("y") && "aeiou".indexOf(w.charAt(w.length() - 2)) < 0) return w.substring(0, w.length() - 1) + "ies";

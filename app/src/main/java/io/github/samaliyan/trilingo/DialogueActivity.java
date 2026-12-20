@@ -340,7 +340,7 @@ public final class DialogueActivity extends Activity {
         actions.addView(listen);
         c.addView(actions, Page.full(0, ui.dp(10)));
         TextView tap = ui.text(13, ui.sub, Ui.REGULAR);
-        tap.setText(R.string.dialogue_tap_meaning);
+        tap.setText(R.string.dialogue_tap_word_or_line);
         c.addView(tap, Page.full(0, ui.dp(6)));
         shown.clear();
         for (int i = 0; i < dialogue.turns.size(); i++) c.addView(bubble(i, false, i == saying), Page.full(ui.dp(4), 0));
@@ -392,7 +392,17 @@ public final class DialogueActivity extends Activity {
         // never wider than most of the screen: the side shows who speaks
         int max = (int) (getResources().getDisplayMetrics().widthPixels * 0.68f);
         TextView text = ui.text(16, ui.text, Ui.REGULAR);
-        text.setText(hidden ? t.fa : t.in(lang));
+        if (hidden) text.setText(t.fa);
+        else {
+            // each word a tap to its meaning (with the line and its translation); beside the words: the line's meaning
+            String line = t.in(lang), tr = store.explainLang() == Lang.FA || lang == Lang.EN ? t.fa : t.en;
+            WordSheet.words(this, ui, text, line, lang, (w, at) -> {
+                WordSheet.Extra x = new WordSheet.Extra();
+                x.sentence = line;
+                x.translation = tr;
+                WordSheet.show(this, ui, w, lang, getString(R.string.dialogue_title), x);
+            });
+        }
         text.setMaxWidth(max);
         GrammarViews.direction(text, hidden ? Lang.FA : lang);
         b.addView(text, Page.full(ui.dp(2), 0));
@@ -413,7 +423,9 @@ public final class DialogueActivity extends Activity {
         meaning.setVisibility(View.GONE);
         if (!hidden) {
             b.addView(meaning, Page.full(ui.dp(4), 0));
-            b.setOnClickListener(v -> meaning.setVisibility(meaning.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
+            View.OnClickListener toggle = v -> meaning.setVisibility(meaning.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
+            b.setOnClickListener(toggle);
+            text.setOnClickListener(toggle);
         }
         LinearLayout wrap = new LinearLayout(this);
         wrap.setGravity(t.role.equals(Dialogues.A) ? Gravity.START : Gravity.END);
@@ -699,6 +711,7 @@ public final class DialogueActivity extends Activity {
             h.setText(R.string.dialogue_weak);
             c.addView(h, Page.full(ui.dp(8), ui.dp(4)));
             for (int i : weak) c.addView(bubble(i, false, false), Page.full(ui.dp(4), 0));
+            c.addView(saveLines(weak));
         }
         LinearLayout row = new LinearLayout(this);
         TextView again = ui.pill(getString(R.string.dialogue_play_again), true);
@@ -723,6 +736,40 @@ public final class DialogueActivity extends Activity {
             show();
         });
         c.addView(back, Page.full(ui.dp(8), 0));
+    }
+
+    /**
+     * "Save these lines": the lines to say again go to the notebook as cards (the line in front, its Persian
+     * meaning on the back), to be reviewed like the saved phrases.
+     */
+    private View saveLines(List<Integer> weak) {
+        Notebook nb = Store.notebook(this);
+        List<String> lines = new ArrayList<>();
+        java.util.Map<String, String> fa = new java.util.HashMap<>();
+        for (int i : weak) {
+            Dialogues.Turn t = dialogue.turns.get(i);
+            String line = t.in(lang);
+            if (!lines.contains(line)) lines.add(line);
+            fa.put(line, t.fa);
+        }
+        boolean all = true;
+        for (String l : lines) all &= nb.isSaved(lang, l);
+        LinearLayout b = ui.actionPill(all ? Icons.Kind.STAR_ON : Icons.Kind.STAR,
+                getString(all ? R.string.dialogue_lines_saved : R.string.dialogue_save_lines));
+        b.setEnabled(!all);
+        b.setOnClickListener(v -> {
+            String folder = getString(R.string.dialogue_title);
+            int n = nb.saveAll(lang, lines, fa::get, folder, System.currentTimeMillis());
+            android.widget.Toast.makeText(this, getResources().getQuantityString(R.plurals.dialogue_lines_saved_n, n, n, folder),
+                    android.widget.Toast.LENGTH_SHORT).show();
+            int y = page.scroll.getScrollY();
+            show();
+            page.scroll.post(() -> page.scroll.scrollTo(0, y));
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = ui.dp(8);
+        b.setLayoutParams(lp);
+        return b;
     }
 
     /** The summary's score was offered to the best scores (not again when the screen turns or is shown again). */

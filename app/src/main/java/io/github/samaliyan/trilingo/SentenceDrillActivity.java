@@ -24,7 +24,11 @@ import java.util.Set;
  * <li>Listening: the sentence is said (again, or slowly, with a tap), four meanings to choose from; the
  * sentence is shown after the answer.</li>
  * </ul>
- * The sentences of one story or one situation, or of all stories up to the learner's level and all phrases.
+ * The sentences of one story or one situation, or of all stories up to the learner's level and all phrases;
+ * about half of a round with the learner's own saved words when there are such sentences ({@link OwnWords}).
+ * A wrong word order is explained ({@link OrderHelp}): the tiles out of place are marked, the conjugated verb
+ * is shown in the right sentence, the rule is said in one line (after weil the verb goes to the end, like in
+ * Persian; in a main clause it comes second), with a button to its grammar lesson.
  */
 public final class SentenceDrillActivity extends Activity {
     static final String EXTRA_MODE = "mode", EXTRA_STORY = "story", EXTRA_SITUATION = "situation";
@@ -52,6 +56,12 @@ public final class SentenceDrillActivity extends Activity {
     private List<String> tiles = new ArrayList<>();
     private final List<Integer> placed = new ArrayList<>();
     private boolean answered, voiceAnswered;
+    /** The places in {@link #pool} of the sentences with the learner's own words. */
+    private Set<Integer> own = java.util.Collections.emptySet();
+    /** Counts the matchings of the learner's words (a result for another build is dropped). */
+    private int matching;
+    /** The round of before the screen was made anew, until it is shown again (saved again if turned meanwhile). */
+    private Bundle restoring;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -63,6 +73,7 @@ public final class SentenceDrillActivity extends Activity {
         order = !MODE_LISTEN.equals(getIntent().getStringExtra(EXTRA_MODE));
         page = new Page(this, ui, getString(order ? R.string.word_order : R.string.listening));
         seed = saved == null ? System.nanoTime() : saved.getLong("seed");
+        restoring = saved != null && saved.getIntArray("queue") != null ? saved : null;
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
@@ -70,7 +81,16 @@ public final class SentenceDrillActivity extends Activity {
         Lexicon.load(this, () -> runOnUiThread(() -> Content.load(this, () -> {
             if (isDestroyed()) return;
             build();
-            if (saved == null || !restore(saved)) start();
+            List<String> texts = new ArrayList<>();
+            for (Stories.Line l : pool) texts.add(l.text);
+            int ticket = ++matching;
+            ShadowingActivity.matchOwn(this, lang, texts, got -> {
+                if (ticket != matching) return;
+                own = got;
+                Bundle r = restoring;
+                restoring = null;
+                if (r == null || !restore(r)) start();
+            });
         })));
     }
 
@@ -87,7 +107,18 @@ public final class SentenceDrillActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putLong("seed", seed);
-        if (queue.isEmpty()) return;
+        if (queue.isEmpty()) {
+            // turned again before the round of before was shown (the own words still being matched): kept as it was
+            Bundle r = restoring;
+            if (r == null) return;
+            out.putIntArray("queue", r.getIntArray("queue"));
+            out.putIntArray("again", r.getIntArray("again"));
+            out.putInt("at", r.getInt("at"));
+            out.putInt("right", r.getInt("right"));
+            out.putInt("unrecorded", r.getInt("unrecorded", -1));
+            out.putBoolean("answered", r.getBoolean("answered"));
+            return;
+        }
         // the round (by place in the sentence list, which is built again the same way)
         out.putIntArray("queue", indices(queue));
         out.putIntArray("again", indices(new ArrayList<>(again)));
@@ -182,7 +213,7 @@ public final class SentenceDrillActivity extends Activity {
     private void start() {
         queue.clear();
         again.clear();
-        for (int i : SentenceDrills.round(pool.size(), N, seed)) queue.add(pool.get(i));
+        for (int i : OwnWords.round(pool.size(), N, seed, own)) queue.add(pool.get(i));
         at = 0;
         right = 0;
         show();
@@ -242,9 +273,21 @@ public final class SentenceDrillActivity extends Activity {
         built.setMinimumHeight(ui.dp(52));
         built.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
         built.setBackground(ui.outline(ui.bg, answered ? (orderRight() ? ui.accent : ui.danger) : ui.line, 14));
+        // a wrong order: the tiles out of place are marked
+        boolean[] off = null;
+        if (answered && !placed.isEmpty() && !orderRight()) {
+            List<String> chosen = new ArrayList<>();
+            for (int i : placed) chosen.add(tiles.get(i));
+            off = OrderHelp.outOfPlace(chosen, l.text);
+        }
         for (int k = 0; k < placed.size(); k++) {
             int idx = placed.get(k);
             TextView t = tile(tiles.get(idx), true);
+            if (off != null && k < off.length && off[k]) {
+                t.setTextColor(ui.danger);
+                t.setBackground(ui.outline(ui.surface, ui.danger, 12));
+                t.setContentDescription(tiles.get(idx) + ". " + getString(R.string.order_out_of_place));
+            }
             if (!answered) {
                 int pos = k;
                 t.setOnClickListener(v -> {
@@ -301,7 +344,10 @@ public final class SentenceDrillActivity extends Activity {
         TextView verdict = ui.text(17, ok ? ui.accent : ui.danger, Ui.MEDIUM);
         verdict.setText(ok ? R.string.correct : R.string.wrong);
         c.addView(verdict, Page.full(0, ui.dp(6)));
-        c.addView(answer(l), Page.full(0, ui.dp(12)));
+        Lang why = store.explainLang() == Lang.FA ? Lang.FA : Lang.EN;
+        OrderHelp.Help help = ok ? null : OrderHelp.explain(l.text, lang, why, lang == Lang.DE ? Lexicon.dict(Lang.DE) : null);
+        c.addView(answer(l, help == null ? -1 : help.verb), Page.full(0, ui.dp(12)));
+        if (help != null) c.addView(why(help, why), Page.full(0, ui.dp(12)));
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         TextView next = ui.pill(getString(R.string.next), true);
@@ -424,8 +470,38 @@ public final class SentenceDrillActivity extends Activity {
 
     // ------------------------------------------------------------------ both
 
+    /** Why the order is what it is: the rule in one line and a button to its lesson. */
+    private View why(OrderHelp.Help help, Lang in) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(ui.outline(ui.surface, ui.line, 14));
+        box.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+        TextView t = ui.text(15, ui.text, Ui.REGULAR);
+        t.setText(help.text);
+        t.setLineSpacing(0, 1.25f);
+        if (in == Lang.FA) Ui.bidi(t);
+        box.addView(t, Page.full());
+        Grammar g = Lexicon.grammar();
+        Grammar.Lesson lesson = g == null ? null : g.get(help.lesson);
+        if (lesson != null) {
+            TextView open = ui.pill(getString(R.string.open_lesson, lesson.title(in)), false);
+            open.setMinHeight(ui.dp(48));
+            Ui.bidi(open);
+            open.setOnClickListener(Ui.once(v -> GrammarViews.open(this, lesson)));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.topMargin = ui.dp(8);
+            box.addView(open, lp);
+        }
+        return box;
+    }
+
     /** The sentence (its words tap to their meaning) with a speaker. */
     private View answer(Stories.Line l) {
+        return answer(l, -1);
+    }
+
+    /** The sentence with a speaker; {@code verb}: the place of the conjugated verb among its pieces, shown (or -1). */
+    private View answer(Stories.Line l, int verb) {
         LinearLayout box = new LinearLayout(this);
         box.setGravity(Gravity.CENTER_VERTICAL);
         box.setBackground(ui.round(ui.surface, 14));
@@ -433,9 +509,14 @@ public final class SentenceDrillActivity extends Activity {
         LinearLayout texts = new LinearLayout(this);
         texts.setOrientation(LinearLayout.VERTICAL);
         TextView t = ui.text(17, ui.text, Ui.MEDIUM);
-        t.setText(l.text);
+        t.setText(withVerb(l.text, verb));
         t.setTextIsSelectable(true);
         texts.addView(t);
+        if (verb >= 0 && verb < SentenceDrills.pieces(l.text).size()) {
+            TextView v = ui.text(13, ui.accent, Ui.MEDIUM);
+            v.setText(getString(R.string.order_the_verb, SentenceDrills.pieces(l.text).get(verb)));
+            texts.addView(v, Page.full(ui.dp(2), 0));
+        }
         TextView m = ui.text(14, ui.sub, Ui.REGULAR);
         m.setText(l.meaning(explain));
         Ui.bidi(m);
@@ -444,6 +525,24 @@ public final class SentenceDrillActivity extends Activity {
         ImageButton speak = ui.speakButton(l.text, lang);
         box.addView(speak, ui.speakParams());
         return box;
+    }
+
+    /** The sentence with its {@code verb}-th piece bold in the accent colour (as is when -1 or not found). */
+    private CharSequence withVerb(String text, int verb) {
+        List<String> p = SentenceDrills.pieces(text);
+        if (verb < 0 || verb >= p.size()) return text;
+        int from = 0;
+        for (int i = 0; i < verb; i++) {
+            int f = text.indexOf(p.get(i), from);
+            if (f < 0) return text;
+            from = f + p.get(i).length();
+        }
+        int at = text.indexOf(p.get(verb), from);
+        if (at < 0) return text;
+        android.text.SpannableString s = new android.text.SpannableString(text);
+        s.setSpan(new android.text.style.ForegroundColorSpan(ui.accent), at, at + p.get(verb).length(), 0);
+        s.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at, at + p.get(verb).length(), 0);
+        return s;
     }
 
     /** An answer: counted for the progress page; a wrong one is asked again at the end of the round (once). */

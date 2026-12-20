@@ -106,6 +106,18 @@ public final class ProgressActivity extends Activity {
         TextView coming = ui.text(14, ui.sub, Ui.REGULAR);
         coming.setText(getString(R.string.progress_forecast, ahead[0], ahead[1], week));
         c.addView(coming, Page.full(0, ui.dp(12)));
+        // how well the words are kept (FSRS stability): well, fragile, and hard words won back this week
+        MemoryStrength mem = MemoryStrength.of(nb.reviewed(), now);
+        if (mem.well + mem.fragile + mem.rescued > 0) {
+            TextView strength = ui.text(14, ui.text, Ui.REGULAR);
+            strength.setText(getString(R.string.progress_memory, mem.well, mem.fragile, mem.rescued));
+            strength.setLineSpacing(0, 1.25f);
+            c.addView(strength, Page.full(0, ui.dp(2)));
+            TextView note = ui.text(12, ui.sub, Ui.REGULAR);
+            note.setText(R.string.progress_memory_note);
+            note.setLineSpacing(0, 1.2f);
+            c.addView(note, Page.full(0, ui.dp(12)));
+        }
         c.addView(byLevel(lang), Page.full(0, ui.dp(12)));
         c.addView(chart(getString(R.string.progress_chart_learned), p.weeks(now, Progress.LEARNED, 8), now), Page.full(0, ui.dp(12)));
         List<Integer> answers = p.weeks(now, Progress.REVIEWS, 8);

@@ -52,6 +52,41 @@ final class WritingCheck {
         return out;
     }
 
+    // ------------------------------------------------------------------ useful phrases
+
+    /**
+     * For each useful phrase of the task: whether the text uses it. A phrase's parts between "…" (the places
+     * the writer fills in) must each be in the text, word after word (a word may take an ending, as for the
+     * points); a part of a single short word ("Uhr" in "um … Uhr") only counts with a longer part beside it.
+     */
+    static boolean[] phrasesUsed(WritingTasks.Task task, String text) {
+        boolean[] out = new boolean[task.phrases.size()];
+        Text t = new Text(text == null ? "" : text, task.lang);
+        for (int i = 0; i < out.length; i++) out[i] = usesPhrase(t, task.phrases.get(i).text);
+        return out;
+    }
+
+    /** How many of {@link #phrasesUsed} are true. */
+    static int phrasesUsedCount(WritingTasks.Task task, String text) {
+        int n = 0;
+        for (boolean b : phrasesUsed(task, text)) if (b) n++;
+        return n;
+    }
+
+    private static boolean usesPhrase(Text t, String phrase) {
+        boolean any = false;
+        for (String part : phrase.split("…|\\.\\.\\.")) {
+            List<String> ws = new ArrayList<>();
+            Matcher m = WORD.matcher(part);
+            while (m.find()) ws.add(low(m.group()));
+            if (ws.isEmpty()) continue;
+            if (ws.size() == 1 && ws.get(0).length() < 4 && phrase.contains("…")) continue;   // "Uhr", "in"
+            if (!t.phrase(String.join(" ", ws))) return false;
+            any = true;
+        }
+        return any;
+    }
+
     /** Endings a cue word may take in a text: Termin → Termine, Terminen; freundlich → freundlichen. */
     private static final String[] DE_ENDINGS = {"e", "en", "n", "s", "es", "er", "ern", "em", "st", "t", "et", "ste", "sten"};
     private static final String[] EN_ENDINGS = {"s", "es", "ed", "d", "ing", "er", "est", "ly"};

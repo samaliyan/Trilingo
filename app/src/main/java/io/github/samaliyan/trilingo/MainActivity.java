@@ -1270,6 +1270,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** Star: saves the word in the notebook (choosing a folder when there are folders); tap again to remove. */
     private ImageButton starButton(Lookup l) {
+        return starButton(l, null);
+    }
+
+    /** As above; {@code afterSave} runs once the word is saved (the day card keeps its example sentence with it). */
+    private ImageButton starButton(Lookup l, Runnable afterSave) {
         Notebook nb = Store.notebook(this);
         // German nouns are saved with their capital (typed "tisch" → "Tisch")
         String word = l.source == Lang.DE ? Lexicon.germanCase(Text.clean(l.query)) : Text.clean(l.query);
@@ -1293,6 +1298,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             List<String> folders = nb.folders();
             if (folders.isEmpty()) {
                 nb.save(l.source, word, Notebook.summary(l), "", System.currentTimeMillis());
+                if (afterSave != null) afterSave.run();
                 Toast.makeText(this, R.string.word_saved, Toast.LENGTH_SHORT).show();
                 update.run();
                 Feel.pop(star);
@@ -1300,6 +1306,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
             FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> {
                 nb.save(l.source, word, Notebook.summary(l), f, System.currentTimeMillis());
+                if (afterSave != null) afterSave.run();
                 Toast.makeText(this, f.isEmpty() ? getString(R.string.word_saved) : getString(R.string.saved_to, f),
                         Toast.LENGTH_SHORT).show();
                 update.run();
@@ -1555,14 +1562,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         String word = learning == Lang.DE ? Lexicon.germanCase(w) : w;
         Dict dict = Lexicon.dict(learning);
         Lookup l = dict == null ? null : dict.lookup(word, now);
-        String kind = l == null || l.results.isEmpty() || l.results.get(0).senses.isEmpty() ? ""
-                : l.results.get(0).senses.get(0).pos.toLowerCase(Locale.ROOT);
+        String kind = WordOfDay.kind(l);
         // an article and plural only for a noun (manchmal is no compound of "Mal": the dictionary says adverb)
         Nouns.Info noun = learning == Lang.DE && kind.startsWith("noun") ? germanNoun(word, true) : null;
         // a picture only of a thing, an action or a quality, and a drawing of an adverb (manchmal: boxes, some
         // ticked); a pronoun's or a conjunction's photo is of its letters on a sign
-        boolean picturable = kind.startsWith("noun") || kind.startsWith("verb") || kind.startsWith("adj")
-                || kind.equals("adverb") || kind.endsWith(" adverb");
+        boolean picturable = WordOfDay.picturable(kind);
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -1584,8 +1589,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         hp.leftMargin = ui.dp(8);
         head.addView(h, hp);
+        String cardKey = day + "|" + learning.code + "|" + word;
         if (l != null) {
-            ImageButton star = starButton(l);
+            // the star keeps the example sentence shown on the card with the saved word
+            ImageButton star = starButton(l, () -> keepDailyExample(learning, word, level));
             // 48dp to tap, the round drawn 40dp as before (and the star 20dp)
             star.setBackground(ui.touchInset(ui.ripple(ui.round(ui.dark ? 0x40101828 : 0xD9FFFFFF, 20), 20), 4, 4));
             int sp = ui.dp(14);
@@ -1666,7 +1673,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         kp.topMargin = ui.dp(4);
         text.addView(kindRow, kp);
 
-        // its meaning in the other two languages, Persian last
+        // its meaning in the other two languages, Persian last: hidden until "Show meaning" is tapped (a guess
+        // first fixes the word better than reading it); once shown it stays shown all day
+        boolean open = DayMemory.shown(store.dailyShown(), cardKey);
+        dailyMeaningShown = open;
+        LinearLayout meanings = new LinearLayout(this);
+        meanings.setOrientation(LinearLayout.VERTICAL);
+        text.addView(meanings, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        StringBuilder saidMeaning = new StringBuilder();
         if (l != null) for (Lang t : new Lang[]{learning == Lang.DE ? Lang.EN : Lang.DE, Lang.FA}) {
             for (Lookup.Result r : l.results) {
                 if (r.lang != t) continue;
@@ -1686,9 +1700,32 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 row.addView(v, vp);
                 LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 rp.topMargin = ui.dp(8);
-                text.addView(row, rp);
-                said.append(". ").append(t.label).append(": ").append(m);
+                meanings.addView(row, rp);
+                saidMeaning.append(". ").append(t.label).append(": ").append(m);
             }
+        }
+        if (open || meanings.getChildCount() == 0) {
+            // no meaning to hide (no pill to show it): the example's translation is not hidden either
+            dailyMeaningShown = true;
+            said.append(saidMeaning);
+        } else {
+            meanings.setVisibility(View.GONE);
+            TextView reveal = ui.pill(getString(R.string.day_show_meaning), false);
+            reveal.setAllCaps(false);
+            LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            vp.topMargin = ui.dp(8);
+            text.addView(reveal, vp);
+            reveal.setOnClickListener(v -> {
+                store.setDailyShown(cardKey);
+                dailyMeaningShown = true;
+                reveal.setVisibility(View.GONE);
+                meanings.setVisibility(View.VISIBLE);
+                Feel.appear(meanings);
+                dailySaid = dailySaid + saidMeaning;
+                showExampleMeaning();
+                if (dailyCardView != null) dailyCardView.setContentDescription(dailySaid);
+                meanings.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            });
         }
         // a sentence with the word, from the app's own phrases, conversations and stories: shown while the
         // card has no picture (see dailyExample)
@@ -1702,6 +1739,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         ep.rightMargin = ui.dp(8);
         text.addView(example, ep);
         card.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        View yesterday = yesterdayRow(learning, day, nb, now);
+        if (yesterday != null) card.addView(yesterday, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         // who the picture is by, once there is one
         TextView credit = ui.line(10, ui.sub, Ui.REGULAR);
@@ -1721,12 +1760,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         lp.bottomMargin = ui.dp(12);
         lp.topMargin = ui.dp(4);
         card.setLayoutParams(lp);
-        dailyKey = day + "|" + learning.code + "|" + word;
+        dailyKey = cardKey;
         dailyCard = true;
         dailyScene = scene;
         dailyCredit = credit;
         dailyRoom = room;
         dailyExampleBox = example;
+        dailyExampleShown = null;
         dailyPictured = false;
         dailyCardView = card;
         dailySaid = said.toString();
@@ -1765,6 +1805,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     /** The card's example box, whether its picture is shown (then the example is not), the card and what it reads aloud. */
     private LinearLayout dailyExampleBox;
     private boolean dailyPictured;
+    /** Whether today's meaning is shown (else hidden behind "Show meaning"); the example shown on the card. */
+    private boolean dailyMeaningShown = true;
+    private Stories.Line dailyExampleShown;
     private View dailyCardView;
     private String dailySaid = "";
     /**
@@ -1811,34 +1854,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         dailyLoading = key;
         Store prefs = store;
         // not on the meaning page's picture threads: the word looked up first never waits behind this one
-        Net.run(() -> {
-            String url, source;
-            if (kept != null) {
-                url = kept[0];
-                source = kept[1];
-            } else {
-                Meaning text = MeaningSource.loadText(l, Net::get, Lexicon.resolver());
-                Meaning p = text == null ? null : MeaningSource.loadPicture(text, l, Net::get, Lexicon.resolver(), MeaningSource.PICTURE_TIME);
-                if (p == null || p.image.isEmpty()) {
-                    // every source answered and none had a picture: not asked again today; else (a source did
-                    // not answer) asked again later, a few times
-                    boolean sure = text != null && !text.incomplete && p != null && !p.incomplete;
-                    return new Object[]{null, sure ? WordOfDay.NONE : null, "partial"};
-                }
-                url = Meaning.fileUrl(p.image, 400);
-                if (url.startsWith("http://")) url = "https://" + url.substring(7);
-                source = p.imageSource;
-            }
-            try {
-                return new Object[]{Net.bitmap(url, 700), url, source};
-            } catch (java.io.IOException e) {
-                // the address answers, but not with a picture: none for today; no internet: tried again later
-                String m = String.valueOf(e.getMessage());
-                boolean gone = m.startsWith("HTTP 4") && !m.startsWith("HTTP 429");   // 429: too many asks, later
-                if (gone || m.equals("not a picture") || m.equals("too big")) return new Object[]{null, WordOfDay.NONE, ""};
-                throw e;
-            }
-        }, (r, err) -> {
+        // every source answered and none had a picture: not asked again today; else (a source did not answer)
+        // asked again later, a few times (see WordPicture)
+        Net.run(() -> kept != null ? WordPicture.download(kept[0], kept[1]) : WordPicture.find(l), (r, err) -> {
             if (key.equals(dailyLoading)) dailyLoading = "";
             boolean partly = r != null && r[1] == null;    // answered, but a source did not
             if (r == null || partly) {                     // no internet, or a source did not answer
@@ -1883,19 +1901,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         String cardKey = dailyKey;
         Content.load(this, () -> {
             Net.run(() -> {
-                List<List<Stories.Line>> sources = new ArrayList<>();
-                sources.add(Phrases.lines(Content.phrases(), learning));
-                sources.add(Dialogues.lines(Content.dialogues(), learning));
-                List<Stories.Story> stories = Content.stories(learning);
-                List<Stories.Story> upTo = Stories.upTo(stories, level);
-                List<Stories.Story> above = new ArrayList<>(stories);
-                above.removeAll(upTo);
-                sources.add(Stories.sentences(upTo, "C2", 0, 99));
-                sources.add(Stories.sentences(above, "C2", 0, 99));      // a harder story only when none is
-                List<String> all = new ArrayList<>(forms);
-                if (verb) all.addAll(WordOfDay.verbForms(Conjugation.of(learning, word)));
                 try {
-                    return new Object[]{WordOfDay.example(all, sources), all};
+                    // the phrases, the conversations, the stories (a harder story only when none is): see DayExample
+                    SentenceFinder.Found f = DayExample.search(learning, level, forms, verb);
+                    return new Object[]{f.line, new ArrayList<>(f.forms)};
                 } catch (OutOfMemoryError | StackOverflowError e) {
                     return null;                              // given up: looked for again next time
                 }
@@ -1918,41 +1927,123 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** The example on the card (the word in bold, its meaning below), unless there is none or a picture is shown. */
     private void showDailyExample(Stories.Line e, List<String> forms, Lang learning) {
-        if (dailyExampleBox == null || e == null || dailyPictured) return;
-        dailyExampleBox.removeAllViews();
-        TextView s = ui.text(15, ui.text, Ui.REGULAR);
-        android.text.SpannableString t = new android.text.SpannableString(e.text);
-        int[] at = WordOfDay.place(e.text, forms);
-        if (at != null) t.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at[0], at[1], 0);
-        s.setText(t);
-        s.setTextLocale(learning == Lang.DE ? Locale.GERMAN : Locale.ENGLISH);
-        dailyExampleBox.addView(s);
-        Lang explain = store.explainLang();
-        String meaning = e.meaning(explain);
-        Lang shown = explain == Lang.FA || e.other.isEmpty() ? Lang.FA : learning == Lang.DE ? Lang.EN : Lang.DE;
-        if (meaning.isEmpty() && !e.other.isEmpty()) {             // no Persian: the third language's
-            meaning = e.other;
-            shown = learning == Lang.DE ? Lang.EN : Lang.DE;
-        }
-        if (!meaning.isEmpty()) {
-            TextView m = ui.text(13, ui.sub, Ui.REGULAR);
-            m.setText(meaning);
-            if (shown == Lang.FA) Ui.bidi(m);
-            LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            mp.topMargin = ui.dp(2);
-            dailyExampleBox.addView(m, mp);
-        }
+        if (dailyExampleBox == null || e == null) return;
+        String meaning = DayExample.fill(ui, dailyExampleBox, e, forms, learning, store.explainLang(), false);
         dailyExampleBox.setVisibility(View.VISIBLE);
-        if (dailyCardView != null) dailyCardView.setContentDescription(dailySaid + ". " + e.text + (meaning.isEmpty() ? "" : ". " + meaning));
+        dailyExampleShown = e;
+        if (dailyPictured) compactExample();
+        // the sentence's meaning would give the word's away: shown with it
+        if (!dailyMeaningShown) for (int i = 1; i < dailyExampleBox.getChildCount(); i++) dailyExampleBox.getChildAt(i).setVisibility(View.GONE);
+        if (dailyCardView != null) dailyCardView.setContentDescription(dailySaid + ". " + e.text
+                + (meaning.isEmpty() || !dailyMeaningShown ? "" : ". " + meaning));
+    }
+
+    /** The example's meaning, once the word's meaning is shown. */
+    private void showExampleMeaning() {
+        if (dailyExampleBox == null) return;
+        for (int i = 1; i < dailyExampleBox.getChildCount(); i++) dailyExampleBox.getChildAt(i).setVisibility(View.VISIBLE);
+        if (dailyExampleShown != null) {
+            String m = dailyExampleShown.meaning(store.explainLang());
+            dailySaid = dailySaid + ". " + dailyExampleShown.text + (m.isEmpty() ? "" : ". " + m);
+        }
+    }
+
+    /** With a picture beside it the example is kept short: two lines of the sentence, one of its meaning. */
+    private void compactExample() {
+        if (dailyExampleBox == null) return;
+        for (int i = 0; i < dailyExampleBox.getChildCount(); i++) {
+            View v = dailyExampleBox.getChildAt(i);
+            if (!(v instanceof TextView)) continue;
+            ((TextView) v).setMaxLines(i == 0 ? 2 : 1);
+            ((TextView) v).setEllipsize(android.text.TextUtils.TruncateAt.END);
+        }
+    }
+
+    /**
+     * Saved from the day card's star: the example sentence shown on the card goes with the word (as a
+     * sentence found while reading does), unless the word has one already.
+     */
+    private void keepDailyExample(Lang learning, String word, String level) {
+        Stories.Line e = dailyExampleLine;
+        if (e == null || !(learning.code + "|" + level + "|" + word).equals(dailyExampleFor)) return;
+        Notebook nb = Store.notebook(this);
+        Notebook.Card c = nb.get(learning, word);
+        if (c == null || !c.example.isEmpty()) return;
+        String tr = !e.fa.isEmpty() ? e.fa : e.other;
+        nb.setExample(c, e.text, tr);
+    }
+
+    /**
+     * "Yesterday: Haus – remember it?" at the foot of the day card: tap to see it with its meaning, and "Add to
+     * review" saves it (one tap) when it is not saved yet. Null when there was no word yesterday (or it is unknown).
+     */
+    private View yesterdayRow(Lang learning, long day, Notebook nb, long now) {
+        String w = DayMemory.yesterday(store.dailyPrevious(), day, learning);
+        if (w == null) return null;
+        String word = learning == Lang.DE ? Lexicon.germanCase(w) : w;
+        Dict dict = Lexicon.dict(learning);
+        Lookup l = dict == null ? null : dict.lookup(word, now);
+        if (l == null) return null;
+        Nouns.Info noun = learning == Lang.DE && WordOfDay.kind(l).startsWith("noun") ? germanNoun(word, true) : null;
+        CharSequence shown = noun != null ? withArticle(noun, word) : word;
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, ui.dp(4), ui.dp(8), 0);
+        TextView t = ui.text(13, ui.sub, Ui.REGULAR);
+        t.setText(yesterdayText(R.string.day_yesterday, shown, null));
+        t.setMinHeight(ui.dp(48));
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setContentDescription(getString(R.string.day_yesterday_reveal, word));
+        String meaning = WordQuiz.shown(Notebook.summary(l));
+        boolean[] open = {false};
+        t.setOnClickListener(v -> {
+            if (open[0]) {
+                openWord(word, learning);
+                return;
+            }
+            open[0] = true;
+            t.setText(yesterdayText(0, shown, meaning));
+            t.setContentDescription(word + " = " + meaning);
+            Feel.tick(v);
+        });
+        Ui.bidi(t);
+        row.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        if (!nb.isSaved(learning, word)) {
+            TextView add = ui.pill(getString(R.string.day_add_review), false);
+            add.setAllCaps(false);
+            add.setOnClickListener(v -> {
+                if (nb.isSaved(learning, word)) return;
+                nb.save(learning, word, Notebook.summary(l), "", System.currentTimeMillis());
+                Toast.makeText(this, R.string.day_added_review, Toast.LENGTH_SHORT).show();
+                Feel.pop(v);
+                v.setVisibility(View.GONE);
+            });
+            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            ap.leftMargin = ui.dp(8);
+            row.addView(add, ap);
+        }
+        return row;
+    }
+
+    /** "Yesterday: das Haus – remember it?", or once opened "das Haus = house" (the word in its colours). */
+    private CharSequence yesterdayText(int res, CharSequence word, String meaning) {
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+        if (meaning == null) {
+            String full = getString(res, "\u0000");
+            int at = full.indexOf('\u0000');
+            b.append(full, 0, at).append(word).append(full.substring(at + 1));
+        } else {
+            b.append(word).append(" = ").append(meaning);
+        }
+        return b;
     }
 
     /** The picture on the card, the text kept to the card's start beside it, and who it is by. */
     private void showDailyPicture(android.graphics.Bitmap b, String source) {
         if (dailyScene == null || dailyCredit == null) return;
-        // a picture instead of the example: the card would be too tall with both
+        // the picture and the example both: the example kept short so the card does not grow too tall
         dailyPictured = true;
-        if (dailyExampleBox != null) dailyExampleBox.setVisibility(View.GONE);
-        if (dailyCardView != null) dailyCardView.setContentDescription(dailySaid);
+        compactExample();
         dailyScene.setPicture(b, Pictograms.SOURCE.equals(source));
         if (dailyRoom != null) {
             LinearLayout.LayoutParams rp = (LinearLayout.LayoutParams) dailyRoom.getLayoutParams();
@@ -2024,10 +2115,15 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     private int articleColor(String article) {
+        return articleColor(article, ui.dark);
+    }
+
+    /** An article's colour (der blue, die red, das green), as shown everywhere in the app (Review too). */
+    static int articleColor(String article, boolean dark) {
         switch (article) {
-            case "der": return ui.dark ? 0xFF7AB0FF : 0xFF2563EB;
-            case "die": return ui.dark ? 0xFFF87171 : 0xFFDC2626;
-            default: return ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
+            case "der": return dark ? 0xFF7AB0FF : 0xFF2563EB;
+            case "die": return dark ? 0xFFF87171 : 0xFFDC2626;
+            default: return dark ? 0xFF4ADE80 : 0xFF16A34A;
         }
     }
 

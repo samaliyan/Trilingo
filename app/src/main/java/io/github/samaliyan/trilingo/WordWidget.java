@@ -125,10 +125,29 @@ public final class WordWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.card_title, pick.mode == WordCards.DUE ? c.getString(R.string.widget_card_due, pick.due)
                 : pick.mode == WordCards.PRACTICE ? c.getString(R.string.widget_card_practice) : c.getString(R.string.widget_card_recent));
         v.setTextViewText(R.id.card_lang, card.lang.label);
-        v.setTextViewText(R.id.card_word, card.word);
-        v.setTextViewText(R.id.card_back, shown ? card.back : "");
+        // a German noun with its article in its colour; a card reviewed a few times sometimes meaning first
+        String article = card.lang == Lang.DE ? ReviewModes.articleOf(card.word, Lexicon.nouns()) : null;
+        CharSequence word = article == null ? card.word : withArticle(article, card.word, dark(c));
+        String spoken = article == null ? card.word : article + " " + card.word;
+        boolean reversed = pick.mode != WordCards.RECENT && WordCards.reversed(card);
+        String example = WordCards.shortExample(card.example, WordCards.EXAMPLE_MAX);
+        String meaning = reversed ? WordQuiz.shown(card.back) : card.back;
+        v.setTextViewText(R.id.card_word, reversed ? meaning : word);
+        CharSequence back = "";
+        if (shown) {
+            android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+            if (reversed) b.append(word);
+            else b.append(card.back);
+            if (!example.isEmpty()) {
+                int at = b.length() + 1;
+                b.append('\n').append(example);
+                b.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.ITALIC), at, b.length(), 0);
+            }
+            back = b;
+        }
+        v.setTextViewText(R.id.card_back, back);
         v.setViewVisibility(R.id.card_back, View.VISIBLE);
-        v.setContentDescription(R.id.card_word, card.word + ", " + card.lang.label);
+        v.setContentDescription(R.id.card_word, (reversed ? meaning : spoken) + ", " + card.lang.label);
         // (each widget's own address: request codes alone made two widgets share one and show each other's word)
         v.setOnClickPendingIntent(R.id.card_word, new Store(c).widgetOpens() == Store.WIDGET_APP
                 ? WidgetProvider.open(c, card.word, card.lang, 300, WidgetTaps.address(id, "word", null))
@@ -159,6 +178,21 @@ public final class WordWidget extends AppWidgetProvider {
                 .putExtra(EXTRA_KEY, key).setData(android.net.Uri.parse(WidgetTaps.address(id, action, key)));
         int code = id * 8 + (ACTION_SHOW.equals(action) ? 1 : ACTION_AGAIN.equals(action) ? 2 : ACTION_GOOD.equals(action) ? 3 : 4);
         return PendingIntent.getBroadcast(c, code, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    /** Whether the card is drawn dark: as chosen in Settings, else as the phone is. */
+    private static boolean dark(Context c) {
+        int t = new Store(c).widgetTheme();
+        if (t != Store.THEME_SYSTEM) return t == Store.THEME_DARK;
+        int night = c.getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+        return night == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    /** "der Tisch", the article bold in its colour (der blue, die red, das green, as in the app). */
+    private static CharSequence withArticle(String article, String noun, boolean dark) {
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(article);
+        b.setSpan(new android.text.style.ForegroundColorSpan(MainActivity.articleColor(article, dark)), 0, b.length(), 0);
+        return b.append(' ').append(noun);
     }
 
     /** Light or dark as chosen in Settings (the same choice as the search widget). */

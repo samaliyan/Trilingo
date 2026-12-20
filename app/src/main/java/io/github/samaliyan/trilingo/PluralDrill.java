@@ -100,6 +100,46 @@ final class PluralDrill {
         return !queue.isEmpty();
     }
 
+    // ------------------------------------------------------------------ the nouns answered wrong, kept
+
+    /** How many nouns answered wrong are kept for the next rounds. */
+    static final int MISSED_MAX = 30;
+
+    /** The kept nouns answered wrong ("Haus\nTisch"), newest first; empty for none. */
+    static List<String> missed(String record) {
+        List<String> out = new ArrayList<>();
+        if (record == null) return out;
+        for (String w : record.split("\n")) {
+            String t = w.trim();
+            if (!t.isEmpty() && !t.contains("\t") && !out.contains(t)) out.add(t);
+        }
+        return out;
+    }
+
+    /** The record with {@code noun} answered wrong: first, at most {@link #MISSED_MAX} nouns. */
+    static String addMissed(String record, String noun) {
+        List<String> l = missed(record);
+        if (noun == null || noun.trim().isEmpty() || noun.contains("\n") || noun.contains("\t")) return String.join("\n", l);
+        l.remove(noun.trim());
+        l.add(0, noun.trim());
+        while (l.size() > MISSED_MAX) l.remove(l.size() - 1);
+        return String.join("\n", l);
+    }
+
+    /** The record without {@code noun} (answered right in a later round, on its first try). */
+    static String removeMissed(String record, String noun) {
+        List<String> l = missed(record);
+        if (noun != null) l.remove(noun.trim());
+        return String.join("\n", l);
+    }
+
+    /** The words of a round: the kept nouns answered wrong first, then {@code rest} (each once, in that order). */
+    static List<String> missedFirst(List<String> missed, List<String> rest) {
+        Set<String> out = new LinkedHashSet<>(missed);
+        out.addAll(rest);
+        return new ArrayList<>(out);
+    }
+
     /** Nouns with a second plural in use: both are right (the word list keeps one). */
     static final java.util.Map<String, String[]> ALSO = new java.util.HashMap<>();
 

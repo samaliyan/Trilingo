@@ -18,6 +18,12 @@ import java.util.Calendar;
  */
 public final class Reminder extends BroadcastReceiver {
     private static final String CHANNEL = "lesson";
+    /** "Show" on the reminder's question: the notification again, with the answer. */
+    static final String ACTION_SHOW = "io.github.samaliyan.trilingo.REMINDER_SHOW";
+    private static final String EXTRA_TITLE = "title", EXTRA_TEXT = "text", EXTRA_QUESTION = "question", EXTRA_ANSWER = "answer";
+    private static final int ID = 41;
+    /** On the review opened by "Review now": the review takes the notification away ({@link #cancel}). */
+    static final String EXTRA_FROM_REMINDER = "fromReminder";
 
     /** Sets (or cancels) the daily alarm from the setting. */
     static void schedule(Context c) {
@@ -44,6 +50,10 @@ public final class Reminder extends BroadcastReceiver {
     }
 
     @Override public void onReceive(Context c, Intent intent) {
+        if (intent != null && ACTION_SHOW.equals(intent.getAction())) {
+            showAnswer(c.getApplicationContext(), intent);
+            return;
+        }
         // the course and the saved words are read in the background first (no file read on the main thread)
         final PendingResult done = goAsync();
         final Context app = c.getApplicationContext();
@@ -101,17 +111,77 @@ public final class Reminder extends BroadcastReceiver {
                 report = true;
             }
         }
-        Notification n = new Notification.Builder(c, CHANNEL)
+        // a question from a word due for review: recalled before the answer is shown
+        ReminderQuestion q = ReminderQuestion.pick(nb.due(null, null, now, 500), learning, today);
+        String title = c.getString(R.string.learn_reminder_title, learning.label);
+        Notification n;
+        if (q != null && (learning == Lang.DE || learning == Lang.EN)) {
+            String question = c.getString(learning == Lang.DE ? R.string.reminder_ask_de : R.string.reminder_ask_en, q.meaning);
+            String word = q.card.word;
+            String article = learning == Lang.DE ? ReviewModes.articleOf(word, Lexicon.nouns()) : null;
+            String answer = c.getString(R.string.reminder_answer, q.meaning, article != null ? article + " " + word : word);
+            n = build(c, title, question + "\n" + text, pi, question, answer, text, false);
+        } else {
+            n = build(c, title, text, pi, null, null, text, false);
+        }
+        try {
+            nm.notify(ID, n);
+            if (report) store.setWeekReported(monday);
+        } catch (SecurityException e) {
+            // notifications not allowed
+        }
+    }
+
+    /**
+     * The reminder's notification. With a {@code question}: "Show" (the answer in the notification, once
+     * {@code answered}) and "Review now" (the review of due words).
+     */
+    private static Notification build(Context c, String title, String text, PendingIntent open, String question,
+                                      String answer, String rest, boolean answered) {
+        Notification.Builder b = new Notification.Builder(c, CHANNEL)
                 .setSmallIcon(R.drawable.ic_tile)
-                .setContentTitle(c.getString(R.string.learn_reminder_title, learning.label))
+                .setContentTitle(title)
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
-                .setContentIntent(pi)
-                .setAutoCancel(true)
-                .build();
+                .setContentIntent(open)
+                .setAutoCancel(true);
+        if (question != null) {
+            android.graphics.drawable.Icon icon = android.graphics.drawable.Icon.createWithResource(c, R.drawable.ic_tile);
+            if (!answered) {
+                Intent show = new Intent(c, Reminder.class).setAction(ACTION_SHOW).putExtra(EXTRA_TITLE, title)
+                        .putExtra(EXTRA_TEXT, rest).putExtra(EXTRA_QUESTION, question).putExtra(EXTRA_ANSWER, answer);
+                PendingIntent sp = PendingIntent.getBroadcast(c, 2, show, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                b.addAction(new Notification.Action.Builder(icon, c.getString(R.string.reminder_show), sp).build());
+            }
+            // an action's tap does not take the notification away by itself: the review it opens does
+            Intent review = new Intent(c, ReviewActivity.class).putExtra(EXTRA_FROM_REMINDER, true)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            PendingIntent rp = PendingIntent.getActivity(c, 3, review, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            b.addAction(new Notification.Action.Builder(icon, c.getString(R.string.reminder_review_now), rp).build());
+            // shown again with the answer: quietly, no second sound
+            if (answered) b.setOnlyAlertOnce(true);
+        }
+        return b.build();
+    }
+
+    /** The reminder's notification taken away (its "Review now" was used). */
+    static void cancel(Context c) {
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm != null) nm.cancel(ID);
+    }
+
+    /** "Show" tapped: the same notification with the answer under the question (nothing is read from files). */
+    private static void showAnswer(Context c, Intent it) {
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        String question = it.getStringExtra(EXTRA_QUESTION), answer = it.getStringExtra(EXTRA_ANSWER);
+        if (nm == null || question == null || answer == null) return;
+        String title = it.getStringExtra(EXTRA_TITLE), rest = it.getStringExtra(EXTRA_TEXT);
+        Intent open = new Intent(c, LearnActivity.class).putExtra(TabBar.EXTRA_TAB, true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        PendingIntent pi = PendingIntent.getActivity(c, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        String text = question + "\n" + answer + (rest == null || rest.isEmpty() ? "" : "\n" + rest);
         try {
-            nm.notify(41, n);
-            if (report) store.setWeekReported(monday);
+            nm.notify(ID, build(c, title == null ? c.getString(R.string.app_name) : title, text, pi, question, answer, rest, true));
         } catch (SecurityException e) {
             // notifications not allowed
         }

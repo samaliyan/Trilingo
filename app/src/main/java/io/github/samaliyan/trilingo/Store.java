@@ -40,9 +40,11 @@ final class Store {
             K_AUTO_HASH = "autoBackupHash", K_AUTO_FAILED = "autoBackupFailed", K_AUTO_TOLD = "autoBackupFailTold",
             K_AUTO_CHECKED = "autoBackupChecked", K_AUTO_KEPT = "autoBackupKept", K_AUTO_LAST_NAME = "autoBackupLastName";
     static final String K_DAILY_PICTURE = "dailyPicture", K_DAILY_WORD = "dailyWord", K_DAILY_PICTURES = "dailyPictures";
+    /** Yesterday's word of the day (a {@link WordOfDay#dayRecord}) and the card whose meaning was shown today. Day-only, not backed up. */
+    static final String K_DAILY_PREV = "dailyPrev", K_DAILY_SHOWN = "dailyShown";
     private static final String AUTO_FILE = "autobackup";
     private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
-            K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT, K_AUTO_LAST_NAME));
+            K_DAILY_PREV, K_DAILY_SHOWN, K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT, K_AUTO_LAST_NAME));
 
     private static History history;
 
@@ -462,8 +464,26 @@ final class Store {
         return p.getString(K_DAILY_WORD, "");
     }
 
+    /** Keeps today's word; the word it replaces is kept as yesterday's when it was the day before's. */
     void setDailyWord(String record) {
-        p.edit().putString(K_DAILY_WORD, record).apply();
+        String prev = DayMemory.previous(p.getString(K_DAILY_WORD, ""), record);
+        SharedPreferences.Editor e = p.edit().putString(K_DAILY_WORD, record);
+        if (prev != null) e.putString(K_DAILY_PREV, prev);
+        e.apply();
+    }
+
+    /** Yesterday's word of the day as kept ({@link DayMemory#yesterday}), or "". */
+    String dailyPrevious() {
+        return p.getString(K_DAILY_PREV, "");
+    }
+
+    /** The word-of-the-day card ("day|lang|word") whose meaning was shown: it stays shown for the day. */
+    String dailyShown() {
+        return p.getString(K_DAILY_SHOWN, "");
+    }
+
+    void setDailyShown(String cardKey) {
+        p.edit().putString(K_DAILY_SHOWN, cardKey).apply();
     }
 
     /** Whether the word of the day's card looks for a picture of the word on the internet (on by default). */

@@ -27,6 +27,18 @@ final class GrammarTable {
      * @param sideways where to add the sideways-scrolling part (views a swipe must not turn), or null
      */
     static View build(Activity a, Ui ui, List<String[]> rowsOf, List<String[]> markedOf, boolean inCard, int most, List<View> sideways) {
+        return build(a, ui, rowsOf, markedOf, inCard, most, sideways, null, null, null);
+    }
+
+    /**
+     * {@link #build} as a test ("Test me" on a cheat sheet): the cells {@code hidden} ({@link TableQuiz#hidden})
+     * are covered until tapped; a tap shows the cell as known, a second tap marks it as not known (and back).
+     * {@code states} holds each cell's {@link TableQuiz} state (kept by the screen); {@code changed} runs after
+     * every tap. All three null: an ordinary table.
+     */
+    static View build(Activity a, Ui ui, List<String[]> rowsOf, List<String[]> markedOf, boolean inCard, int most, List<View> sideways,
+                      boolean[][] hidden, int[][] states, Runnable changed) {
+        boolean test = hidden != null && states != null;
         int cols = rowsOf.get(0).length;
         int rows = Math.min(most, rowsOf.size());
         TextView[][] cells = new TextView[rows][cols];
@@ -44,6 +56,22 @@ final class GrammarTable {
                 cell.setTextIsSelectable(r > 0);
                 Ui.bidi(cell);
                 cells[r][c] = cell;
+                if (test) {
+                    cell.setMinHeight(ui.dp(48));          // every cell can be tapped
+                    if (r < hidden.length && c < hidden[r].length && hidden[r][c]) {
+                        cell.setTextIsSelectable(false);
+                        String shown = text;                  // plain: the key part's colour would show through
+                        final int rr = r, cc = c;
+                        style(a, ui, cell, shown, states[r][c]);
+                        cell.setClickable(true);
+                        cell.setFocusable(true);
+                        cell.setOnClickListener(v -> {
+                            states[rr][cc] = TableQuiz.tap(states[rr][cc]);
+                            style(a, ui, cell, shown, states[rr][cc]);
+                            if (changed != null) changed.run();
+                        });
+                    }
+                }
                 // widths: the text on one line and its longest word, measured with the cell's own size and typeface
                 int pad = cell.getPaddingLeft() + cell.getPaddingRight() + ui.dp(4);
                 natural[c] = Math.max(natural[c], (int) Math.ceil(cell.getPaint().measureText(text)) + pad);
@@ -99,5 +127,20 @@ final class GrammarTable {
         }
         outer.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return outer;
+    }
+
+    /** A test cell as it is now: covered (its text kept for the width, not shown), known, or not known. */
+    private static void style(Activity a, Ui ui, TextView cell, String text, int state) {
+        if (state == TableQuiz.HIDDEN) {
+            cell.setTextColor(android.graphics.Color.TRANSPARENT);
+            cell.setBackground(ui.ripple(ui.round(ui.accentSoft, 8), 8));
+            cell.setContentDescription(a.getString(R.string.cheat_test_hidden));
+        } else {
+            boolean knew = state == TableQuiz.KNEW;
+            cell.setTextColor(knew ? GrammarViews.green(ui) : ui.danger);
+            cell.setBackground(ui.ripple(ui.round(knew ? GrammarViews.greenSoft(ui) : GrammarViews.redSoft(ui), 8), 8));
+            cell.setContentDescription(a.getString(knew ? R.string.cheat_test_knew_desc : R.string.cheat_test_missed_desc, text));
+        }
+        cell.setText(text);
     }
 }

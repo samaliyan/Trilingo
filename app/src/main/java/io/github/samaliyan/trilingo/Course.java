@@ -36,8 +36,20 @@ final class Course {
     static final int MEANING = 0, SPELLING = 1, ARTICLE = 2, FORM = 3, SPEAKING = 4;
     private static final int SKILLS = 5;
 
-    /** Exercise kinds. */
-    static final int INTRO = 0, CHOOSE_MEANING = 1, CHOOSE_WORD = 2, WRITE = 3, ARTICLE_Q = 4, FORM_Q = 5, SAY = 6;
+    /**
+     * Exercise kinds. GAP_CHOOSE and GAP_WRITE: a sentence with the word left out (its {@link Exercise#line}), the
+     * form the sentence uses ({@link Exercise#form}) chosen or typed; LISTEN: the word is only heard, its meaning chosen.
+     */
+    static final int INTRO = 0, CHOOSE_MEANING = 1, CHOOSE_WORD = 2, WRITE = 3, ARTICLE_Q = 4, FORM_Q = 5, SAY = 6,
+            GAP_CHOOSE = 7, GAP_WRITE = 8, LISTEN = 9;
+
+    /**
+     * The example sentence of a word, when one is known now (kept from an earlier search, never searched here), or
+     * null: then no sentence exercise is made. Set by the screen; not saved.
+     */
+    java.util.function.Function<WordState, SentenceFinder.Found> examples;
+    /** A voice can say words of the language being practised: listening questions may come. Set by the screen. */
+    boolean listening;
 
     /** Where the learner is with one word. */
     static final class WordState {
@@ -239,8 +251,15 @@ final class Course {
         final String person, tense, form;
         /** Asked again after a mistake. */
         final boolean again;
+        /** For a sentence with a gap: the sentence and its translations (null for the other kinds). */
+        final Stories.Line line;
 
         Exercise(int kind, WordState word, List<String> choices, String person, String tense, String form, boolean again) {
+            this(kind, word, choices, person, tense, form, again, null);
+        }
+
+        Exercise(int kind, WordState word, List<String> choices, String person, String tense, String form, boolean again,
+                 Stories.Line line) {
             this.kind = kind;
             this.word = word;
             this.choices = choices;
@@ -248,10 +267,11 @@ final class Course {
             this.tense = tense;
             this.form = form;
             this.again = again;
+            this.line = line;
         }
 
         Exercise repeat() {
-            return new Exercise(kind, word, choices, person, tense, form, true);
+            return new Exercise(kind, word, choices, person, tense, form, true, line);
         }
     }
 
@@ -347,17 +367,134 @@ final class Course {
         if (weak == SPEAKING) return new Exercise(SAY, s, Collections.emptyList(), "", "", "", false);
         switch (Math.min(s.stage, 4)) {
             case 0: return new Exercise(CHOOSE_MEANING, s, meanings(s, pool, rnd), "", "", "", false);
-            case 1: return new Exercise(CHOOSE_WORD, s, wordChoices(s, pool, rnd), "", "", "", false);
-            case 2: return new Exercise(WRITE, s, Collections.emptyList(), "", "", "", false);
-            case 3:
+            case 1:
+                // now and then only heard: the meaning chosen by ear (the word is shown once answered)
+                if (listening && rnd.nextInt(3) == 0) return new Exercise(LISTEN, s, meanings(s, pool, rnd), "", "", "", false);
+                // the word chosen into a sentence half of the times there is one, else chosen for its meaning
+                Exercise c = examples != null && rnd.nextBoolean() ? gap(s, GAP_CHOOSE, pool, rnd) : null;
+                return c != null ? c : new Exercise(CHOOSE_WORD, s, wordChoices(s, pool, rnd), "", "", "", false);
+            case 2: {
+                // always typed (a right answer here makes the word "written right", see LEARNED_STAGE): into a
+                // sentence half of the times there is one, else the word alone
+                Exercise g = rnd.nextBoolean() ? gap(s, GAP_WRITE, pool, rnd) : null;
+                return g != null ? g : new Exercise(WRITE, s, Collections.emptyList(), "", "", "", false);
+            }
+            case 3: {
                 if (s.noun) return new Exercise(ARTICLE_Q, s, ARTICLES, "", "", "", false);
+                // the word typed into a sentence, in the form the sentence uses
+                Exercise g = !s.verb || rnd.nextBoolean() ? gap(s, GAP_WRITE, pool, rnd) : null;
+                if (g != null) return g;
                 if (s.verb) {
                     Exercise f = form(s, rnd);
                     if (f != null) return f;
                 }
                 return new Exercise(WRITE, s, Collections.emptyList(), "", "", "", false);
+            }
             default: return new Exercise(SAY, s, Collections.emptyList(), "", "", "", false);
         }
+    }
+
+    /**
+     * A sentence with the word left out ({@code kind} GAP_CHOOSE or GAP_WRITE), when {@link #examples} knows one
+     * for it: the form asked for is the one the sentence uses (ging, Bücher, Manchmal at a sentence's start).
+     * Null when there is none.
+     */
+    Exercise gap(WordState s, int kind, List<Entry> pool, Random rnd) {
+        if (examples == null) return null;
+        SentenceFinder.Found f;
+        try {
+            f = examples.apply(s);
+        } catch (RuntimeException e) {
+            return null;
+        }
+        String form = f == null ? null : gapForm(f.line, f.forms);
+        if (form == null) return null;
+        List<String> choices = kind == GAP_CHOOSE ? gapChoices(s, form, pool, rnd) : Collections.<String>emptyList();
+        if (kind == GAP_CHOOSE && choices.size() < 2) return null;
+        return new Exercise(kind, s, choices, "", "", form, false, f.line);
+    }
+
+    /** The form of the word as the sentence has it (the first of {@code forms} found there), or null. */
+    static String gapForm(Stories.Line line, List<String> forms) {
+        if (line == null || forms == null || forms.isEmpty()) return null;
+        int[] at = WordOfDay.place(line.text, forms);
+        return at == null ? null : line.text.substring(at[0], at[1]);
+    }
+
+    /** The sentence with its word left out: "Ich ___ nach Hause." (the sentence itself when the form is not in it). */
+    static String gapped(String sentence, String form) {
+        if (sentence == null) return "";
+        int[] at = WordOfDay.place(sentence, form);
+        return at == null ? sentence : sentence.substring(0, at[0]) + "___" + sentence.substring(at[1]);
+    }
+
+    /**
+     * Four words for a gap, one right ({@code form}): words of the same kind (nouns among nouns, verbs among verbs,
+     * a verb in the same person and tense as the form when its table has it), written with a capital when the form
+     * has one (a sentence's start), never one with the same meaning, in random order.
+     */
+    static List<String> gapChoices(WordState s, String form, List<Entry> pool, Random rnd) {
+        List<String> out = new ArrayList<>();
+        out.add(form);
+        boolean capital = !form.isEmpty() && Character.isUpperCase(form.charAt(0));
+        Conjugation mine = s.verb ? Conjugation.of(s.lang, s.word.toLowerCase(Locale.ROOT)) : null;
+        List<Entry> p = new ArrayList<>(pool);
+        Collections.shuffle(p, rnd);
+        for (int pass = 0; pass < 2 && out.size() < 4; pass++) {
+            for (Entry e : p) {
+                if (out.size() >= 4) break;
+                if (e.word.equalsIgnoreCase(s.word) || e.word.contains(" ")) continue;
+                // a word with the very meaning (Oma for Großmutter) would fit the sentence too: not offered
+                if (WordQuiz.shown(e.back).equals(meaning(s))) continue;
+                if (pass == 0 && (e.noun != s.noun || e.verb != s.verb)) continue;
+                String w = e.word;
+                if (pass == 0 && mine != null && e.verb) {
+                    String like = formLike(mine, form, Conjugation.of(s.lang, e.word.toLowerCase(Locale.ROOT)));
+                    if (like != null) w = like;
+                }
+                if (capital && !w.isEmpty()) w = w.substring(0, 1).toUpperCase(Locale.ROOT) + w.substring(1);
+                boolean dup = false;
+                for (String o : out) dup |= o.equalsIgnoreCase(w);
+                if (!dup) out.add(w);
+            }
+        }
+        Collections.shuffle(out, rnd);
+        return out;
+    }
+
+    /** {@code other}'s form in the tense and person where {@code mine} has {@code form} (one word each), or null. */
+    static String formLike(Conjugation mine, String form, Conjugation other) {
+        if (mine == null || other == null || form == null) return null;
+        for (Conjugation.Tense t : mine.tenses) {
+            for (int i = 0; i < t.forms.length; i++) {
+                if (t.forms[i] == null || !t.forms[i].trim().equalsIgnoreCase(form)) continue;
+                for (Conjugation.Tense o : other.tenses) {
+                    if (!o.name.equals(t.name) || i >= o.forms.length || o.forms[i] == null) continue;
+                    String f = o.forms[i].trim();
+                    if (!f.isEmpty() && !f.contains(" ") && !f.equals("—")) return f;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * What a wrong choice means, to show the difference: for a meaning chosen (CHOOSE_MEANING, LISTEN) the word
+     * of {@code pool} it belongs to; for a word chosen (CHOOSE_WORD, GAP_CHOOSE) its meaning. Null when not known.
+     */
+    static String meaningOfChoice(int kind, String choice, List<Entry> pool) {
+        if (choice == null || pool == null) return null;
+        boolean meaningChosen = kind == CHOOSE_MEANING || kind == LISTEN;
+        if (!meaningChosen && kind != CHOOSE_WORD && kind != GAP_CHOOSE) return null;
+        for (Entry e : pool) {
+            if (meaningChosen) {
+                if (WordQuiz.shown(e.back).equals(choice)) return e.display;
+            } else if (e.display.equals(choice) || e.word.equalsIgnoreCase(choice)) {
+                String m = WordQuiz.shown(e.back);
+                return m.isEmpty() ? null : m;
+            }
+        }
+        return null;
     }
 
     private static Exercise form(WordState s, Random rnd) {
@@ -472,7 +609,8 @@ final class Course {
     /** The skill an exercise tests. */
     static int skill(int kind) {
         switch (kind) {
-            case WRITE: return SPELLING;
+            case WRITE:
+            case GAP_WRITE: return SPELLING;
             case ARTICLE_Q: return ARTICLE;
             case FORM_Q: return FORM;
             case SAY: return SPEAKING;

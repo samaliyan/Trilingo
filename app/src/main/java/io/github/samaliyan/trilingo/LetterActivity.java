@@ -221,11 +221,41 @@ public final class LetterActivity extends Activity {
             for (Map.Entry<String, Letters.Entry> e : r.terms.entrySet()) {
                 TextView w = ui.text(15, ui.text, Ui.MEDIUM);
                 w.setText(e.getKey());
-                box.addView(w, Page.full());
+                box.addView(termRow(w, e.getKey(), e.getValue().explain(explain), text), Page.full());
                 box.addView(para(e.getValue().explain(explain), 14, ui.sub), Page.full(0, ui.dp(8)));
             }
         }
         disclaimer(c, text);
+    }
+
+    /**
+     * An office word with a speaker and a star: the star saves it to the notebook (folder "Official letters")
+     * with the letter's own sentence that has it, to review it in that sentence.
+     */
+    private View termRow(TextView word, String term, String meaning, String letter) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(word, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        if (Speech.canSpeak(Lang.DE)) row.addView(ui.speakButton(term, Lang.DE), ui.speakParams());
+        Notebook nb = Store.notebook(this);
+        boolean saved = nb.isSaved(Lang.DE, term);
+        ImageButton star = ui.iconButton(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, saved ? ui.accent : ui.sub,
+                getString(saved ? R.string.letter_term_saved_desc : R.string.letter_term_save_desc, term));
+        int p = ui.dp(12);
+        star.setPadding(p, p, p, p);
+        star.setOnClickListener(v -> {
+            if (nb.isSaved(Lang.DE, term) || meaning.isEmpty()) return;
+            String folder = getString(R.string.letter_folder);
+            Notebook.Card c = nb.save(Lang.DE, term, meaning, folder, System.currentTimeMillis());
+            String sentence = Reading.sentenceWith(letter, term);
+            if (!sentence.isEmpty()) nb.setExample(c, sentence, "");
+            star.setImageDrawable(Icons.of(Icons.Kind.STAR_ON, ui.accent));
+            star.setContentDescription(getString(R.string.letter_term_saved_desc, term));
+            Feel.tick(v);
+            Toast.makeText(this, getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();
+        });
+        row.addView(star, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        return row;
     }
 
     private static String spaced(String iban) {

@@ -17,6 +17,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -67,6 +68,26 @@ final class WordSheet {
         java.util.function.Consumer<Boolean> setKnown;
         /** Told when the word was saved or marked (the reader colours it again). */
         Runnable onChange;
+        /**
+         * A saved word that is due for review asks first whether the learner remembers it (the meaning hidden),
+         * and their answer counts as its review.
+         */
+        boolean askRecall;
+        /**
+         * Told the word shown and whether the learner knew it, after the "Do you remember it?" answer: the screen
+         * marks the word's row in its "Check my words" answered (one forgetting counts once, not again there).
+         */
+        java.util.function.BiConsumer<String, Boolean> onRecalled;
+    }
+
+    /**
+     * The saved card for a word shown in the sheet (its dictionary form, else as tapped) when it is due now for a
+     * review; else null (also for a word saved a moment ago: a new card is due at once, see {@link Reading#recallDue}).
+     */
+    static Notebook.Card dueCard(Notebook nb, Lang lang, String shown, String word, long now) {
+        Notebook.Card c = nb.get(lang, shown);
+        if (c == null || !c.saved) c = nb.get(lang, word);
+        return Reading.recallDue(c, now) ? c : null;
     }
 
     static void show(Activity a, Ui ui, String word, Lang lang, String folder) {
@@ -92,13 +113,29 @@ final class WordSheet {
         String shown = base;
         String subtitle = base.equalsIgnoreCase(word) ? lang.label : a.getString(R.string.form_of, word, lang.label);
         Sheet s = new Sheet(a, ui, shown, subtitle);
-        if (extra != null && extra.onLookup != null && !meaning.isEmpty()) extra.onLookup.accept(shown, meaning);
+        Notebook nb = Store.notebook(a);
+        Notebook.Card due = extra != null && extra.askRecall ? dueCard(nb, lang, shown, word, now) : null;
+        // everything below the question while the learner tries to remember the word
+        LinearLayout content = new LinearLayout(a);
+        content.setOrientation(LinearLayout.VERTICAL);
+        String meant = meaning;
+        if (due != null) {
+            content.setVisibility(View.GONE);
+            s.body.addView(recallAsk(a, ui, nb, due, content, () -> {
+                if (extra.onLookup != null && !meant.isEmpty()) extra.onLookup.accept(shown, meant);
+            }, knew -> {
+                if (extra.onRecalled != null) extra.onRecalled.accept(shown, knew);
+                if (extra.onChange != null) extra.onChange.run();
+            }));
+        } else if (extra != null && extra.onLookup != null && !meaning.isEmpty()) extra.onLookup.accept(shown, meaning);
+        s.body.addView(content, Page.full());
         TextView m = ui.text(17, meaning.isEmpty() ? ui.sub : ui.text, Ui.REGULAR);
         m.setText(meaning.isEmpty() ? a.getString(R.string.word_no_offline) : meaning);
         m.setLineSpacing(0, 1.2f);
         Ui.bidi(m);
         m.setPadding(ui.dp(22), ui.dp(4), ui.dp(22), ui.dp(12));
-        s.body.addView(m, Page.full());
+        content.addView(m, Page.full());
+        teach(a, ui, content, l, shown, lang);
         if (extra != null && extra.translation != null && !extra.translation.isEmpty()) {
             TextView tr = ui.text(15, ui.sub, Ui.REGULAR);
             tr.setText(extra.translation);
@@ -109,7 +146,7 @@ final class WordSheet {
             LinearLayout.LayoutParams tp = Page.full(0, ui.dp(14));
             tp.leftMargin = ui.dp(16);
             tp.rightMargin = ui.dp(16);
-            s.body.addView(tr, tp);
+            content.addView(tr, tp);
         }
 
         // the actions wrap onto a second row on a narrow screen (none hidden off the side)
@@ -140,8 +177,6 @@ final class WordSheet {
             });
             actions.addView(shadow, gap(ui));
         }
-        Notebook nb = Store.notebook(a);
-        String meant = meaning;
         if (!meaning.isEmpty()) {
             boolean saved = nb.isSaved(lang, shown);
             LinearLayout save = ui.actionPill(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR,
@@ -176,8 +211,267 @@ final class WordSheet {
                     .putExtra(MainActivity.EXTRA_LANG, lang.code).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
         });
         actions.addView(open, gap(ui));
-        s.body.addView(actions, Page.full());
+        content.addView(actions, Page.full());
         s.show();
+    }
+
+    /**
+     * "Do you remember it?" for a due saved word, with Show; once shown, "Not yet" and "I knew it" answer the
+     * card's review (once) and the sheet's content (the meaning, the actions) appears; {@code onAnswer} is told
+     * after the answer whether the learner knew it (the reader colours the word again).
+     */
+    private static View recallAsk(Activity a, Ui ui, Notebook nb, Notebook.Card card, View content, Runnable shownNow,
+                                  java.util.function.Consumer<Boolean> onAnswer) {
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(ui.round(ui.accentSoft, 16));
+        box.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
+        TextView q = ui.text(16, ui.text, Ui.MEDIUM);
+        q.setText(R.string.recall_ask);
+        box.addView(q);
+        TextView hint = ui.text(13, ui.sub, Ui.REGULAR);
+        hint.setText(R.string.recall_ask_hint);
+        hint.setLineSpacing(0, 1.15f);
+        box.addView(hint, Page.full(ui.dp(2), ui.dp(10)));
+        LinearLayout row = new LinearLayout(a);
+        row.setGravity(android.view.Gravity.CENTER_VERTICAL);
+        TextView show = ui.pill(a.getString(R.string.recall_show), true);
+        row.addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+        box.addView(row, Page.full());
+        boolean[] answered = {false};
+        show.setOnClickListener(v -> {
+            content.setVisibility(View.VISIBLE);
+            shownNow.run();
+            row.removeAllViews();
+            q.setText(R.string.recall_did_you);
+            hint.setVisibility(View.GONE);
+            TextView no = ui.pill(a.getString(R.string.recall_not_yet), false);
+            TextView yes = ui.pill(a.getString(R.string.recall_knew), true);
+            View.OnClickListener grade = b -> {
+                if (answered[0]) return;
+                answered[0] = true;
+                boolean knew = b == yes;
+                nb.answer(card, knew ? Notebook.GOOD : Notebook.AGAIN, System.currentTimeMillis());
+                Feel.tick(b);
+                row.removeAllViews();
+                q.setText(knew ? R.string.recall_well_done : R.string.recall_again_soon);
+                q.announceForAccessibility(q.getText());
+                onAnswer.accept(knew);
+            };
+            no.setOnClickListener(grade);
+            yes.setOnClickListener(grade);
+            row.addView(no, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
+            LinearLayout.LayoutParams yp = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+            yp.leftMargin = ui.dp(10);
+            row.addView(yes, yp);
+        });
+        LinearLayout.LayoutParams bp = Page.full(ui.dp(4), ui.dp(12));
+        bp.leftMargin = ui.dp(16);
+        bp.rightMargin = ui.dp(16);
+        box.setLayoutParams(bp);
+        return box;
+    }
+
+    /** A word looked up while reading, for the check after it: its meaning stays hidden until tapped. */
+    static final class Recall {
+        static final int HIDDEN = 0, SHOWN = 1, KNEW = 2, NOT_YET = 3;
+        final String word, meaning, sentence, translation;
+        /** Where the learner is with it (kept by the screen across a new drawing). */
+        int state = HIDDEN;
+
+        Recall(String word, String meaning, String sentence, String translation) {
+            this.word = word;
+            this.meaning = meaning;
+            this.sentence = sentence == null ? "" : sentence;
+            this.translation = translation == null ? "" : translation;
+        }
+    }
+
+    /**
+     * "Do you still know them?": each looked-up word with its sentence and its meaning hidden; a tap shows the
+     * meaning, then "Knew it" or "Not yet" ("Not yet" saves the word with its sentence, to review it, or brings a
+     * saved one back soon); {@code onSaved} (or null) is told the word after a "Not yet" changed the notebook.
+     */
+    static LinearLayout recallCheck(Activity a, Ui ui, Lang lang, List<Recall> items, String folder,
+                                    java.util.function.Consumer<String> onSaved) {
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(ui.round(ui.surface, 16));
+        box.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+        TextView intro = ui.text(14, ui.sub, Ui.REGULAR);
+        intro.setText(R.string.recall_check_intro);
+        intro.setLineSpacing(0, 1.15f);
+        box.addView(intro, Page.full(0, ui.dp(6)));
+        for (Recall r : items) {
+            LinearLayout row = new LinearLayout(a);
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setPadding(0, ui.dp(6), 0, ui.dp(6));
+            recallRow(a, ui, lang, row, r, folder, onSaved);
+            box.addView(row, Page.full());
+        }
+        return box;
+    }
+
+    private static void recallRow(Activity a, Ui ui, Lang lang, LinearLayout row, Recall r, String folder,
+                                  java.util.function.Consumer<String> onSaved) {
+        row.removeAllViews();
+        row.setBackground(null);
+        row.setOnClickListener(null);
+        row.setClickable(false);
+        TextView w = ui.text(16, ui.text, Ui.MEDIUM);
+        String mark = r.state == Recall.KNEW ? "  ✓" : r.state == Recall.NOT_YET ? "  ★" : "";
+        w.setText(r.word + mark);
+        row.addView(ui.withSpeaker(w, r.word, lang), Page.full());
+        if (!r.sentence.isEmpty()) {
+            TextView sn = ui.text(14, ui.sub, Ui.REGULAR);
+            android.text.SpannableString ss = new android.text.SpannableString(r.sentence);
+            int i = r.sentence.toLowerCase(Locale.ROOT).indexOf(r.word.toLowerCase(Locale.ROOT));
+            if (i >= 0) ss.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), i, i + r.word.length(), 0);
+            sn.setText(ss);
+            sn.setLineSpacing(0, 1.15f);
+            row.addView(sn, Page.full(ui.dp(2), 0));
+        }
+        if (r.state == Recall.HIDDEN) {
+            TextView tap = ui.pill(a.getString(R.string.recall_tap_meaning), false);
+            tap.setContentDescription(a.getString(R.string.recall_tap_meaning_desc, r.word));
+            tap.setOnClickListener(v -> {
+                // answered meanwhile in the word's own sheet: drawn as it is now, not asked again
+                if (r.state == Recall.HIDDEN) r.state = Recall.SHOWN;
+                recallRow(a, ui, lang, row, r, folder, onSaved);
+            });
+            row.addView(tap, wrapTop(ui));
+            return;
+        }
+        TextView m = ui.text(15, ui.text, Ui.REGULAR);
+        m.setText(r.meaning);
+        m.setLineSpacing(0, 1.15f);
+        Ui.bidi(m);
+        row.addView(m, Page.full(ui.dp(4), 0));
+        if (r.state != Recall.SHOWN) {
+            TextView done = ui.text(13, r.state == Recall.KNEW ? ui.good : ui.sub, Ui.MEDIUM);
+            done.setText(r.state == Recall.KNEW ? R.string.recall_knew_short : R.string.recall_saved_review);
+            row.addView(done, Page.full(ui.dp(4), 0));
+            return;
+        }
+        LinearLayout b = new LinearLayout(a);
+        TextView no = ui.pill(a.getString(R.string.recall_not_yet), false);
+        TextView yes = ui.pill(a.getString(R.string.recall_knew_short), true);
+        no.setOnClickListener(v -> {
+            if (r.state != Recall.SHOWN) {
+                recallRow(a, ui, lang, row, r, folder, onSaved);
+                return;
+            }
+            // saved now, or (saved before) answered "Again" once: it comes back soon
+            boolean changed = Reading.notYet(Store.notebook(a), lang, r.word, r.meaning, folder, r.sentence, r.translation,
+                    System.currentTimeMillis());
+            r.state = Recall.NOT_YET;
+            recallRow(a, ui, lang, row, r, folder, onSaved);
+            if (changed && onSaved != null) onSaved.accept(r.word);
+        });
+        yes.setOnClickListener(v -> {
+            if (r.state != Recall.SHOWN) {
+                recallRow(a, ui, lang, row, r, folder, onSaved);
+                return;
+            }
+            Feel.tick(v);
+            r.state = Recall.KNEW;
+            recallRow(a, ui, lang, row, r, folder, onSaved);
+        });
+        b.addView(no, new LinearLayout.LayoutParams(0, ui.dp(48), 1));
+        LinearLayout.LayoutParams yp = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+        yp.leftMargin = ui.dp(10);
+        b.addView(yes, yp);
+        row.addView(b, Page.full(ui.dp(6), 0));
+    }
+
+    private static LinearLayout.LayoutParams wrapTop(Ui ui) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        p.topMargin = ui.dp(6);
+        return p;
+    }
+
+    /**
+     * What helps the word stick, under its meaning, only when the app knows it: a German noun's article (in its
+     * colour) and plural, a "Watch out" note for a false friend, and the parts of a compound (Kühl + Schrank).
+     */
+    private static void teach(Activity a, Ui ui, LinearLayout into, Lookup l, String shown, Lang lang) {
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(ui.dp(22), 0, ui.dp(22), 0);
+        if (lang == Lang.DE && !shown.isEmpty() && Character.isUpperCase(shown.charAt(0)) && !shown.contains(" ")) {
+            Nouns nouns = Lexicon.nouns();
+            Nouns.Info n = nouns == null ? null : nouns.exact(shown);
+            if (n != null) {
+                android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+                String arts = n.articles();
+                if (n.pluralOnly) appendArticle(b, "die", ui.sub);
+                else {
+                    String[] parts = arts.split(" / ");
+                    for (int i = 0; i < parts.length; i++) {
+                        if (i > 0) b.append(" / ");
+                        appendArticle(b, parts[i], articleColor(ui, parts[i]));
+                    }
+                }
+                b.append(' ').append(n.noun);
+                String pl = n.pluralOnly ? "" : n.plural();
+                if (!pl.isEmpty()) {
+                    b.append("   ·   ").append(a.getString(R.string.plural)).append(": ");
+                    appendArticle(b, "die", ui.sub);
+                    b.append(' ').append(pl);
+                }
+                TextView t = ui.text(15, ui.text, Ui.REGULAR);
+                t.setText(b);
+                t.setLineSpacing(0, 1.15f);
+                box.addView(t, Page.full(0, ui.dp(8)));
+            }
+            Resolver r = Lexicon.resolver();
+            Compounds.Split cs = r == null || r.compounds == null || shown.length() < 7 ? null : r.compounds.split(shown, true);
+            if (cs != null && !cs.corrected && cs.parts.size() > 1) {
+                StringBuilder parts = new StringBuilder();
+                for (Compounds.Part p : cs.parts) {
+                    if (parts.length() > 0) parts.append(" + ");
+                    parts.append(Compounds.capital(p.base));
+                }
+                TextView t = ui.text(14, ui.sub, Ui.REGULAR);
+                t.setText(a.getString(R.string.word_sheet_parts, parts));
+                box.addView(t, Page.full(0, ui.dp(8)));
+            }
+        }
+        FalseFriends ff = FalseFriends.get();
+        Lang explain = new Store(a).explainLang();
+        String note = ff == null || l == null ? null : ff.note(l, explain);
+        if (note != null) {
+            LinearLayout w = new LinearLayout(a);
+            w.setOrientation(LinearLayout.VERTICAL);
+            w.setBackground(ui.outline(ui.surface, ui.langColor(Lang.DE), 14));
+            w.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
+            TextView label = ui.line(13, ui.langColor(Lang.DE), Ui.MEDIUM);
+            label.setText(R.string.false_friend);
+            w.addView(label);
+            TextView t = ui.text(14, ui.text, Ui.REGULAR);
+            t.setText(explain == Lang.FA ? Grammar.isolateLatin(note) : note);
+            t.setLineSpacing(0, 1.2f);
+            GrammarViews.direction(t, explain);
+            w.addView(t, Page.full(ui.dp(2), 0));
+            box.addView(w, Page.full(0, ui.dp(10)));
+        }
+        if (box.getChildCount() > 0) into.addView(box, Page.full());
+    }
+
+    private static void appendArticle(android.text.SpannableStringBuilder b, String article, int color) {
+        int st = b.length();
+        b.append(article);
+        b.setSpan(new android.text.style.ForegroundColorSpan(color), st, b.length(), 0);
+        b.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), st, b.length(), 0);
+    }
+
+    /** der blue, die red, das green: the colours of the translate screen's articles. */
+    static int articleColor(Ui ui, String article) {
+        switch (article) {
+            case "der": return ui.dark ? 0xFF7AB0FF : 0xFF2563EB;
+            case "die": return ui.dark ? 0xFFF87171 : 0xFFDC2626;
+            default: return ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
+        }
     }
 
     /**

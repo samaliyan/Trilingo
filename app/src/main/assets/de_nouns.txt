@@ -7037,7 +7037,7 @@ Bäckerei	f:Bäckereien
 Bäckerin	f:Bäckerinnen
 Bäckerladen	m:Bäckerläden
 Bäckermeister	m:Bäckermeister
-Bähnchen	f:Bähnchen
+Bähnchen	n:Bähnchen
 Bähnler	m:Bähnler
 Bällchen	n:Bällchen
 Bällebad	n:Bällebäder

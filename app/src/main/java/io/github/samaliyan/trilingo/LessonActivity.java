@@ -31,6 +31,8 @@ import java.util.Set;
  * all examples and a last card with the result; swipe or Next / Back. "Whole lesson" ({@link #EXTRA_WHOLE})
  * shows everything on one scrolling page: explanation, table, examples (with translations and a speaker
  * button), practice and related lessons. A review ({@link #EXTRA_REVIEW}) is the lesson's questions again.
+ * A lesson not done yet starts with a guess (not scored); a wrong answer shows why and the lesson's note on
+ * that mistake; the last card asks for a sentence of one's own ("Now you"); examples can be saved for Review.
  */
 public final class LessonActivity extends Activity {
     static final String EXTRA_ID = "id", EXTRA_WHOLE = "whole", EXTRA_REVIEW = "review";
@@ -68,6 +70,14 @@ public final class LessonActivity extends Activity {
     private int slop;
     private final List<View> noSwipeViews = new ArrayList<>();
     private Bundle saved;
+    /** "Guess, then see why": the question before the explanation, not scored; null: no guess card in this run. */
+    private Exercises.Question guess;
+    /** The option tapped for {@link #guess}, -1: not yet. */
+    private int guessAnswer = -1;
+    /** "Now you" on the last card: the sentence being written, and the one checked (its results shown); null: none. */
+    private String nowYouDraft = "", nowYouChecked;
+    /** Counts the "Now you" checks: a result that is not the latest one is not shown. */
+    private int nowYouGen;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -76,6 +86,11 @@ public final class LessonActivity extends Activity {
         LessonCards.onMistake = mk -> Store.grammarProgress(app).recordMistake(mk.lessonId, mk.question, mk.given, mk.correct,
                 System.currentTimeMillis());
         this.saved = saved;
+        if (saved != null) {
+            guessAnswer = saved.getInt("guessAnswer", -1);
+            nowYouDraft = saved.getString("nowYouDraft", "");
+            nowYouChecked = saved.getString("nowYouChecked");
+        }
         store = new Store(this);
         ui = Ui.of(this);
         ui.applyWindow(this);
@@ -141,6 +156,7 @@ public final class LessonActivity extends Activity {
                 }
             });
         }
+        root.addView(buildUndoBar());                  // "Removed from review · Undo" after a star is tapped off
         setContentView(root);
 
         // the app-wide voice: once it has answered, the examples get their speaker buttons
@@ -168,6 +184,7 @@ public final class LessonActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (undoBar != null) undoBar.removeCallbacks(hideUndo);
         stopMoving();
         Speech.cancel(speechReady);
         super.onDestroy();
@@ -188,6 +205,10 @@ public final class LessonActivity extends Activity {
         out.putStringArray("typed", typed);
         out.putStringArray("drafts", drafts);
         out.putIntegerArrayList("played", new ArrayList<>(played));
+        out.putBoolean("guess", guess != null);
+        out.putInt("guessAnswer", guessAnswer);
+        out.putString("nowYouDraft", nowYouDraft);
+        if (nowYouChecked != null) out.putString("nowYouChecked", nowYouChecked);
     }
 
     @Override public boolean dispatchTouchEvent(MotionEvent e) {
@@ -252,7 +273,7 @@ public final class LessonActivity extends Activity {
         // the explanation language may have changed: the cards are planned again, on the same card
         if (!review) {
             List<LessonCards.Card> was = cards;
-            cards = LessonCards.plan(lesson, store.explainLang(), questions.size());
+            cards = LessonCards.plan(lesson, store.explainLang(), questions.size(), guess != null);
             pos = LessonCards.map(was, pos, cards);
         }
         pos = Math.max(0, Math.min(pos, cards.size() - 1));
@@ -273,8 +294,9 @@ public final class LessonActivity extends Activity {
         else if (resume) seed = s.seed;
         else while (seed == 0) seed = new Random().nextLong();
         Random rnd = new Random(seed);
+        Exercises ex = null;
         if (Lexicon.grammar() != null) {
-            Exercises ex = new Exercises(Lexicon.grammar(), Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), rnd);
+            ex = new Exercises(Lexicon.grammar(), Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), rnd);
             try {
                 questions.addAll(ex.practice(lesson, n));
             } catch (RuntimeException ignored) {
@@ -292,11 +314,31 @@ public final class LessonActivity extends Activity {
             translationQs.add(questions.size());
             questions.add(q);
         }
+        // a lesson not done yet starts with a guess (made after the questions: they stay the same for the seed);
+        // a lesson continued gets it only when it was started with it (progress kept before had no guess card).
+        // The cards it was left on are found again even when the explanation language was changed since.
+        List<LessonCards.Card> left = resume ? LessonCards.savedPlan(lesson, store.explainLang(),
+                s.answers.isEmpty() ? questions.size() : s.answers.length(), s.cards) : null;
+        boolean withGuess = saved != null && saved.containsKey("guess") ? saved.getBoolean("guess")
+                : !review && LessonCards.guessFirst(progress.done(lesson.id), resume, left);
+        if (withGuess && ex != null) {
+            ex.allow(Exercises.Question.CHOICE, Exercises.Question.ARTICLE);
+            // not one of the scored questions (a set may repeat questions): its answer would be seen first
+            for (int tries = 0; tries < 4 && guess == null; tries++) {
+                try {
+                    List<Exercises.Question> g = ex.practice(lesson, 1);
+                    if (!g.isEmpty() && LessonCards.guessable(g.get(0), questions)) guess = g.get(0);
+                } catch (RuntimeException ignored) {
+                    break;                                 // no guess card then
+                }
+            }
+        }
+        if (guess == null) guessAnswer = -1;
         answers = new char[questions.size()];
         Arrays.fill(answers, '-');
         typed = new String[questions.size()];
         drafts = new String[questions.size()];
-        cards = review ? LessonCards.review(questions.size()) : LessonCards.plan(lesson, store.explainLang(), questions.size());
+        cards = review ? LessonCards.review(questions.size()) : LessonCards.plan(lesson, store.explainLang(), questions.size(), guess != null);
         if (saved != null) {
             pos = saved.getInt("pos", 0);
             finished = saved.getBoolean("finished", false);
@@ -310,7 +352,9 @@ public final class LessonActivity extends Activity {
             ArrayList<Integer> heard = saved.getIntegerArrayList("played");
             if (heard != null) played.addAll(heard);
         } else if (resume) {
-            pos = s.pos;                                   // go on where the lesson was left, with its questions
+            // go on where the lesson was left, with its questions: the same card in the cards planned now
+            // (another explanation language groups them differently; the guess card may not be there now)
+            pos = left != null ? LessonCards.map(left, s.pos, cards) : s.pos;
             if (s.answers.length() == answers.length) answers = s.answers.toCharArray();
         }
     }
@@ -384,6 +428,7 @@ public final class LessonActivity extends Activity {
                 for (int i : card.items) box.addView(example(lesson.examples.get(i), i, ex, true), Page.full(ui.dp(12), 0));
                 break;
             case LessonCards.QUESTION: questionCard(box, card.items.get(0)); break;
+            case LessonCards.GUESS: guessCard(box, ex); break;
             case LessonCards.SUMMARY:
                 box.addView(label(getString(R.string.lesson_summary)));
                 box.addView(summary(ex, true), Page.full(ui.dp(10), 0));
@@ -470,7 +515,7 @@ public final class LessonActivity extends Activity {
     }
 
     private void explainCard(LinearLayout box, LessonCards.Card card, Lang ex) {
-        boolean first = pos == 0;
+        boolean first = pos == LessonCards.firstExplain(cards);
         box.addView(label(getString(R.string.lesson_kind_idea)));
         if (first) {
             TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
@@ -1145,7 +1190,106 @@ public final class LessonActivity extends Activity {
             GrammarViews.show(m, q.explain, Lang.FA);
             f.addView(m, Page.full(ui.dp(6), 0));
         }
+        // why, in the explanation language, and the lesson's own note on the mistake (not before the explanation)
+        if (!ok) {
+            Lang ex = store.explainLang();
+            if (q == guess) GrammarViews.afterWrong(this, ui, f, GrammarWhy.ofAnswer(q,
+                    guessAnswer >= 0 && guessAnswer < q.options.size() ? q.options.get(guessAnswer) : null, ex), ex, null);
+            else {
+                String given = qi >= 0 && qi < typed.length ? typed[qi] : null;
+                // a lesson continued later knows only that the answer was wrong, not which sentence was tapped:
+                // no why that may be another sentence's (the lesson's note stays)
+                if (given == null && !q.typed()) GrammarViews.afterWrong(this, ui, f, GrammarWhy.ofAnswer(q, null, ex), ex,
+                        CommonMistake.note(lesson, ex, q.type == Exercises.Question.CHOICE || q.type == Exercises.Question.ARTICLE
+                                ? Exercises.spoken(q) : q.right(), null));
+                else GrammarViews.afterWrong(this, ui, f, q, lesson, given, ex);
+            }
+        }
         f.setVisibility(View.VISIBLE);
+    }
+
+    // ------------------------------------------------------------------ guess first
+
+    /**
+     * "Guess, then see why": a question before the explanation, not scored and not kept as a mistake; once
+     * answered, the right answer (and why) and "Let's see why", on to the explanation.
+     */
+    private void guessCard(LinearLayout box, Lang ex) {
+        box.addView(label(getString(R.string.lesson_kind_guess)));
+        Exercises.Question q = guess;
+        TextView title = ui.text(21, ui.text, Ui.MEDIUM);
+        title.setText(R.string.lesson_guess_title);
+        title.setLineSpacing(0, 1.2f);
+        box.addView(title, Page.full(ui.dp(8), 0));
+        TextView about = ui.text(14, ui.sub, Ui.MEDIUM);
+        GrammarViews.show(about, lesson.title(ex), ex);
+        box.addView(about, Page.full(ui.dp(4), 0));
+        TextView note = ui.text(14, ui.sub, Ui.REGULAR);
+        note.setText(R.string.lesson_guess_note);
+        note.setLineSpacing(0, 1.25f);
+        box.addView(note, Page.full(ui.dp(6), 0));
+        if (q == null) return;
+        TextView p = ui.text(19, ui.text, Ui.MEDIUM);
+        p.setText(q.prompt);
+        p.setLineSpacing(0, 1.25f);
+        GrammarViews.direction(p, Lang.EN);
+        box.addView(p, Page.full(ui.dp(16), 0));
+        if (!q.hint.isEmpty()) {
+            TextView h = ui.text(15, ui.sub, Ui.REGULAR);
+            GrammarViews.show(h, q.hint, Text.hasPersian(q.hint) ? Lang.FA : Lang.EN);
+            h.setLineSpacing(0, 1.3f);
+            box.addView(h, Page.full(ui.dp(6), 0));
+        }
+        LinearLayout feedback = new LinearLayout(this);
+        feedback.setOrientation(LinearLayout.VERTICAL);
+        feedback.setVisibility(View.GONE);
+        TextView why = ui.pill(getString(R.string.lesson_guess_see_why), true);
+        why.setOnClickListener(v -> next());
+        why.setVisibility(View.GONE);
+        List<TextView> buttons = new ArrayList<>();
+        int green = GrammarViews.green(ui);
+        Runnable[] mark = new Runnable[1];
+        mark[0] = () -> {
+            for (TextView x : buttons) {
+                x.setClickable(false);
+                x.setFocusable(false);
+            }
+            buttons.get(q.answer).setBackground(ui.outline(ui.surface, green, 14));
+            buttons.get(q.answer).setTextColor(green);
+            if (guessAnswer != q.answer && guessAnswer >= 0 && guessAnswer < buttons.size()) {
+                buttons.get(guessAnswer).setBackground(ui.outline(ui.surface, ui.danger, 14));
+                buttons.get(guessAnswer).setTextColor(ui.danger);
+            }
+            showFeedback(feedback, q, false, guessAnswer == q.answer);
+            why.setVisibility(View.VISIBLE);
+        };
+        for (int i = 0; i < q.options.size(); i++) {
+            final int k = i;
+            TextView o = ui.text(16, ui.text, Ui.REGULAR);
+            o.setText(q.options.get(i));
+            GrammarViews.direction(o, Text.hasPersian(q.options.get(i)) ? Lang.FA : Lang.EN);
+            o.setGravity(o.getGravity() | Gravity.CENTER_VERTICAL);
+            o.setMinHeight(ui.dp(48));
+            o.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+            o.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 14), 14));
+            o.setClickable(true);
+            o.setFocusable(true);
+            o.setContentDescription(getString(R.string.lesson_option_desc, q.options.get(i)));
+            o.setOnClickListener(v -> {
+                if (guessAnswer >= 0) return;
+                guessAnswer = k;
+                if (k == q.answer) Feel.right(o);
+                else Feel.wrong(o);
+                mark[0].run();
+            });
+            buttons.add(o);
+            box.addView(o, Page.full(ui.dp(8), 0));
+        }
+        box.addView(feedback, Page.full(ui.dp(18), 0));
+        LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+        wp.topMargin = ui.dp(12);
+        box.addView(why, wp);
+        if (guessAnswer >= 0) mark[0].run();               // answered before (a rotation, back from the explanation)
     }
 
     private void choice(LinearLayout box, Exercises.Question q, int qi, boolean translation, LinearLayout feedback) {
@@ -1335,6 +1479,9 @@ public final class LessonActivity extends Activity {
         when.setLineSpacing(0, 1.3f);
         box.addView(when, Page.full(ui.dp(16), 0));
 
+        // now you: a sentence of one's own with the rule (not scored, may be left)
+        if (!review) nowYou(box);
+
         // related lessons
         Grammar g = Lexicon.grammar();
         boolean any = false;
@@ -1373,6 +1520,139 @@ public final class LessonActivity extends Activity {
         ap.leftMargin = ui.dp(8);
         more.addView(all, ap);
         box.addView(more, Page.full(ui.dp(14), 0));
+    }
+
+    /**
+     * "Now you": write one sentence about yourself with the rule, and check it (the sentence check: the app's own
+     * rules work offline, LanguageTool online). A sentence found right (or right after a correction) can be
+     * saved to the learner's words for Review. Not scored; the card can be left without it.
+     */
+    private void nowYou(LinearLayout box) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(ui.round(ui.bg, 16));
+        card.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(14));
+        TextView h = ui.text(16, ui.text, Ui.MEDIUM);
+        h.setText(R.string.lesson_now_you);
+        card.addView(h, Page.full());
+        TextView task = ui.text(14, ui.sub, Ui.REGULAR);
+        task.setText(getString(R.string.lesson_now_you_task, lesson.lang.label));
+        task.setLineSpacing(0, 1.25f);
+        card.addView(task, Page.full(ui.dp(4), 0));
+        android.widget.EditText in = new android.widget.EditText(this);
+        in.setHint(R.string.lesson_now_you_hint);
+        in.setHintTextColor(ui.sub);
+        in.setTextColor(ui.text);
+        ui.textSize(in, 17);
+        // no autocorrect: it would hide the learner's own mistakes (as on the Check screen)
+        in.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        in.setHorizontallyScrolling(false);
+        in.setMaxLines(4);
+        in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        in.setTextDirection(View.TEXT_DIRECTION_LTR);
+        in.setBackground(ui.outline(ui.surface, ui.line, 14));
+        in.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        in.setMinHeight(ui.dp(52));
+        in.setContentDescription(getString(R.string.lesson_now_you_hint));
+        in.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(300)});
+        in.setText(nowYouDraft);
+        card.addView(in, Page.full(ui.dp(10), 0));
+        noSwipeViews.add(in);
+        TextView check = ui.pill(getString(R.string.check), true);
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+        cp.topMargin = ui.dp(10);
+        card.addView(check, cp);
+        LinearLayout results = new LinearLayout(this);
+        results.setOrientation(LinearLayout.VERTICAL);
+        card.addView(results, Page.full(ui.dp(10), 0));
+        TextView skip = ui.text(12, ui.sub, Ui.REGULAR);
+        skip.setText(R.string.lesson_now_you_note);
+        card.addView(skip, Page.full(ui.dp(6), 0));
+        in.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence t, int a, int b, int c) { }
+
+            @Override public void onTextChanged(CharSequence t, int a, int b, int c) { }
+
+            @Override public void afterTextChanged(android.text.Editable t) {
+                nowYouDraft = t.toString();
+                // the results belong to the sentence as it was checked
+                if (Exercises.stale(nowYouDraft, nowYouChecked)) {
+                    nowYouChecked = null;
+                    nowYouGen++;
+                    results.removeAllViews();
+                }
+            }
+        });
+        check.setOnClickListener(v -> nowYouCheck(in, results));
+        in.setOnEditorActionListener((v, action, e) -> {
+            if (action != android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+                    && (e == null || e.getKeyCode() != android.view.KeyEvent.KEYCODE_ENTER || e.getAction() != android.view.KeyEvent.ACTION_DOWN)) return false;
+            nowYouCheck(in, results);
+            return true;
+        });
+        box.addView(card, Page.full(ui.dp(18), 0));
+        // drawn again (a rotation, back to this card): the sentence checked is checked again, its results stay
+        if (nowYouChecked != null && nowYouChecked.equals(nowYouDraft.trim())) nowYouCheck(in, results);
+    }
+
+    private void nowYouCheck(android.widget.EditText in, LinearLayout results) {
+        String s = in.getText().toString().trim();
+        if (s.isEmpty()) {
+            in.requestFocus();
+            return;
+        }
+        android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (im != null) im.hideSoftInputFromWindow(in.getWindowToken(), 0);
+        int gen = ++nowYouGen;
+        nowYouChecked = s;
+        Lang l = lesson.lang;
+        results.removeAllViews();
+        android.widget.ProgressBar p = new android.widget.ProgressBar(this);
+        p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
+        results.addView(p, new LinearLayout.LayoutParams(ui.dp(32), ui.dp(32)));
+        android.content.Context app = getApplicationContext();
+        Net.run(() -> SentenceCheck.run(app, s, l), (got, err) -> {
+            if (gen != nowYouGen || isFinishing() || isDestroyed() || !results.isAttachedToWindow()) return;
+            results.removeAllViews();
+            if (got == null && err != null) {
+                SentenceCheck.note(this, ui, results, getString(R.string.sentence_check_failed), ui.danger);
+                return;
+            }
+            if (got == null) {
+                // offline, and the app's own rules found nothing: right as far as can be said
+                SentenceCheck.note(this, ui, results, getString(R.string.lesson_now_you_offline), ui.sub);
+                saveSentence(results, s);
+                return;
+            }
+            SentenceCheck.show(this, ui, results, s, l, got.issues, (i, r) -> {
+                String fixed = Exercises.applyFix(in.getText().toString(), s, i.offset, i.length, r);
+                if (fixed == null) return;           // changed since (the results went then)
+                in.setText(fixed);
+                in.setSelection(in.getText().length());
+                nowYouCheck(in, results);
+            }, () -> gen == nowYouGen);
+            if (got.partial) SentenceCheck.note(this, ui, results, getString(R.string.sentence_check_partial), ui.sub);
+            if (got.issues.isEmpty()) saveSentence(results, s);
+        });
+    }
+
+    /** "Save to my words": the learner's own sentence, with the lesson's title on the back, for Review. */
+    private void saveSentence(LinearLayout results, String sentence) {
+        Notebook nb = Store.notebook(this);
+        boolean was = nb.isSaved(lesson.lang, sentence);
+        TextView save = ui.pill(getString(was ? R.string.lesson_now_you_saved : R.string.lesson_now_you_save), !was);
+        save.setEnabled(!was);
+        save.setOnClickListener(v -> {
+            if (nb.isSaved(lesson.lang, sentence)) return;
+            nb.save(lesson.lang, sentence, lesson.title(store.explainLang()), "", System.currentTimeMillis());
+            save.setText(R.string.lesson_now_you_saved);
+            save.setEnabled(false);
+            android.widget.Toast.makeText(this, R.string.saved_to_review, android.widget.Toast.LENGTH_SHORT).show();
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+        lp.topMargin = ui.dp(10);
+        results.addView(save, lp);
     }
 
     /** "With your words": saved words of the lesson's language that it is about, with translation and speaker. */
@@ -1559,11 +1839,12 @@ public final class LessonActivity extends Activity {
             sp.setOnClickListener(v -> speak(e[0]));
             top.addView(sp, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         }
-        c.addView(top);
         // translations: the explanation language's first
         String fa = e.length > 1 ? e[1] : "", other = e.length > 2 ? e[2] : "";
         Lang otherLang = lesson.lang == Lang.DE ? Lang.EN : Lang.DE;
         boolean otherFirst = explain == otherLang;
+        top.addView(saveButton(e[0], otherFirst && !other.isEmpty() ? other : fa), new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        c.addView(top);
         String[] order = otherFirst ? new String[]{other, fa} : new String[]{fa, other};
         Lang[] langs = otherFirst ? new Lang[]{otherLang, Lang.FA} : new Lang[]{Lang.FA, otherLang};
         for (int i = 0; i < 2; i++) {
@@ -1579,6 +1860,88 @@ public final class LessonActivity extends Activity {
             c.addView(tv, lp);
         }
         return c;
+    }
+
+    /**
+     * A star that saves an example sentence for Review, with its translation; again: taken off, with Undo (the
+     * card's review progress comes back with it).
+     */
+    private ImageButton saveButton(String sentence, String back) {
+        Notebook nb = Store.notebook(this);
+        boolean was = nb.isSaved(lesson.lang, sentence);
+        ImageButton star = ui.iconButton(was ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent,
+                getString(was ? R.string.unsave_sentence : R.string.save_sentence));
+        star.setOnClickListener(v -> {
+            boolean now = !nb.isSaved(lesson.lang, sentence);
+            if (now) {
+                nb.save(lesson.lang, sentence, back, "", System.currentTimeMillis());
+                android.widget.Toast.makeText(this, R.string.saved_to_review, android.widget.Toast.LENGTH_SHORT).show();
+            } else {
+                Notebook.Removed removed = nb.remove(lesson.lang, sentence, System.currentTimeMillis());
+                if (removed != null) showUndo(getString(R.string.sentence_unsaved), () -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    nb.undoRemove(removed);
+                    starState(star, nb.isSaved(lesson.lang, sentence));
+                });
+            }
+            starState(star, now);
+        });
+        return star;
+    }
+
+    private void starState(ImageButton star, boolean saved) {
+        star.setImageDrawable(Icons.of(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent));
+        star.setContentDescription(getString(saved ? R.string.unsave_sentence : R.string.save_sentence));
+    }
+
+    // ------------------------------------------------------------------ Undo
+
+    private LinearLayout undoBar;
+    private TextView undoText;
+    private Runnable undoAction;
+    private final Runnable hideUndo = () -> {
+        if (undoBar != null) undoBar.setVisibility(View.GONE);
+        undoAction = null;
+    };
+
+    /** Shows {@code text} with Undo for 8 seconds (as in Saved words). */
+    private void showUndo(String text, Runnable undo) {
+        undoText.setText(text);
+        undoAction = undo;
+        undoBar.setVisibility(View.VISIBLE);
+        Feel.appear(undoBar);
+        undoBar.announceForAccessibility(text);
+        undoBar.removeCallbacks(hideUndo);
+        undoBar.postDelayed(hideUndo, 8000);
+    }
+
+    private View buildUndoBar() {
+        undoBar = new LinearLayout(this);
+        undoBar.setGravity(Gravity.CENTER_VERTICAL);
+        undoBar.setPadding(ui.dp(18), ui.dp(4), ui.dp(6), ui.dp(4));
+        undoBar.setMinimumHeight(ui.dp(52));
+        undoBar.setBackground(ui.round(ui.dark ? 0xFFE6E9EE : 0xFF232A33, 14));
+        undoText = ui.line(14, ui.dark ? 0xFF12161C : 0xFFF2F4F7, Ui.REGULAR);
+        undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView undo = ui.text(14, ui.dark ? 0xFF2563EB : 0xFF7AB0FF, Ui.MEDIUM);
+        undo.setText(R.string.undo);
+        undo.setGravity(Gravity.CENTER);
+        undo.setMinHeight(ui.dp(48));
+        undo.setMinWidth(ui.dp(48));
+        undo.setPadding(ui.dp(14), 0, ui.dp(14), 0);
+        undo.setBackground(ui.ripple(null, 0));
+        undo.setOnClickListener(v -> {
+            Runnable r = undoAction;
+            hideUndo.run();
+            if (r != null) r.run();
+        });
+        undoBar.addView(undo);
+        undoBar.setVisibility(View.GONE);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(ui.sidePadding(640, 12), 0, ui.sidePadding(640, 12), ui.dp(12));
+        undoBar.setLayoutParams(lp);
+        return undoBar;
     }
 
     // ================================================================== the progress bar of the cards

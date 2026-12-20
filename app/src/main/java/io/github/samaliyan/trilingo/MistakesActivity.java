@@ -19,7 +19,9 @@ import java.util.Random;
  * with what went wrong; "Practise words" starts Learn's drill of them. Grammar: the grammar questions answered
  * wrong (newest first) with the lesson, your answer (red) and the right answer (green). Swipe one away (or ×)
  * to remove it, with Undo. "Practice these" asks them again (pick the right answer, or type it when there is
- * nothing to choose from); right twice takes one off the list. The title counts both.
+ * nothing to choose from), each followed by a new sentence of the same rule (its lesson): a mistake leaves the
+ * list only when the new sentence is right too ({@link MistakeRound}), so the rule is learned, not the one
+ * sentence. A lesson with no new sentence to ask: right twice takes it off, as before. The title counts both.
  */
 public final class MistakesActivity extends Activity {
     /** Questions in one practice at most. */
@@ -37,6 +39,12 @@ public final class MistakesActivity extends Activity {
 
     // practice
     private List<GrammarProgress.Mistake> round;
+    /** For each question of the round: a new sentence of the mistake's rule, or null (the kept question). */
+    private List<Exercises.Question> freshQs = new ArrayList<>();
+    /** The mistakes (their questions) that have a new sentence in this round. */
+    private final java.util.Set<String> withFresh = new java.util.HashSet<>();
+    /** Makes the new sentences (made once the word lists are read). */
+    private Exercises exercises;
     private int at, right, cleared;
     /** The last removed mistake and its place (for Undo). */
     private GrammarProgress.Mistake removed;
@@ -80,6 +88,10 @@ public final class MistakesActivity extends Activity {
         b.putStringArrayList("questions", questions);
         b.putStringArrayList("given", given);
         b.putStringArrayList("correct", correct);
+        // a new sentence is made again (another one of the same rule): only that it was one is kept
+        boolean[] fresh = new boolean[round.size()];
+        for (int i = 0; i < fresh.length && i < freshQs.size(); i++) fresh[i] = freshQs.get(i) != null;
+        b.putBooleanArray("fresh", fresh);
         b.putInt("at", answeredNow ? at + 1 : at);        // one answered counts: on with the next one
         b.putInt("right", right);
         b.putInt("cleared", cleared);
@@ -92,14 +104,36 @@ public final class MistakesActivity extends Activity {
                 given = b.getStringArrayList("given"), correct = b.getStringArrayList("correct");
         if (questions == null || lessons == null || given == null || correct == null || questions.isEmpty()
                 || lessons.size() != questions.size() || given.size() != questions.size() || correct.size() != questions.size()) return false;
-        List<GrammarProgress.Mistake> r = new ArrayList<>();
-        for (int i = 0; i < questions.size(); i++) {
+        boolean[] saved = b.getBooleanArray("fresh");
+        int n = questions.size();
+        boolean[] wanted = new boolean[n], made = new boolean[n];
+        List<GrammarProgress.Mistake> all = new ArrayList<>();
+        List<Exercises.Question> qs = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
             // the list's own mistake (so a right answer counts on it); one cleared meanwhile as it was
             GrammarProgress.Mistake m = progress.mistake(questions.get(i));
-            r.add(m != null ? m : new GrammarProgress.Mistake(lessons.get(i), questions.get(i), given.get(i), correct.get(i), 0));
+            if (m == null) m = new GrammarProgress.Mistake(lessons.get(i), questions.get(i), given.get(i), correct.get(i), 0);
+            all.add(m);
+            wanted[i] = saved != null && i < saved.length && saved[i];
+            Exercises.Question q = wanted[i] ? MistakeRound.fresh(exercises(), lesson(m.lesson), m.question) : null;
+            made[i] = q != null;
+            qs.add(q);
         }
+        // a new sentence that cannot be made again is left out: the kept question is not asked twice
+        int[] keep = MistakeRound.restored(wanted, made, Math.max(0, b.getInt("at")));
+        List<GrammarProgress.Mistake> r = new ArrayList<>();
+        List<Exercises.Question> f = new ArrayList<>();
+        withFresh.clear();
+        for (int k = 0; k < keep.length - 1; k++) {
+            int i = keep[k];
+            r.add(all.get(i));
+            f.add(qs.get(i));
+            if (qs.get(i) != null) withFresh.add(all.get(i).question);
+        }
+        if (r.isEmpty()) return false;
         round = r;
-        at = Math.max(0, b.getInt("at"));
+        freshQs = f;
+        at = keep[keep.length - 1];
         right = b.getInt("right");
         cleared = b.getInt("cleared");
         removed = null;
@@ -300,8 +334,9 @@ public final class MistakesActivity extends Activity {
         Ui.bidi(r);
         box.addView(r, Page.full(ui.dp(4), 0));
         if (m.right > 0) {
+            // a lesson with no new sentence to ask: the kept question right once more takes it off
             TextView once = ui.text(12, ui.sub, Ui.REGULAR);
-            once.setText(R.string.gx_mistake_once_right);
+            once.setText(freshExists(m) ? R.string.mx_once_right_fresh : R.string.gx_mistake_once_right);
             box.addView(once, Page.full(ui.dp(4), 0));
         }
         SwipeRow swipe = new SwipeRow(this, ui, box);
@@ -314,12 +349,51 @@ public final class MistakesActivity extends Activity {
         return swipe;
     }
 
+    /** For each lesson (its id) whether a new sentence of it can be asked: made once, for the list's "right once". */
+    private final java.util.Map<String, Boolean> freshLessons = new java.util.HashMap<>();
+
+    /** Whether a mistake's lesson has a new sentence to ask (else the kept question alone takes it off). */
+    private boolean freshExists(GrammarProgress.Mistake m) {
+        Boolean has = freshLessons.get(m.lesson);
+        if (has == null) {
+            has = MistakeRound.fresh(exercises(), lesson(m.lesson), m.question) != null;
+            freshLessons.put(m.lesson, has);
+        }
+        return has;
+    }
+
     // ------------------------------------------------------------------ practice
 
+    /** The maker of new sentences for the mistakes' lessons (questions to tap: there is no typing for them). */
+    private Exercises exercises() {
+        if (exercises == null && Lexicon.grammar() != null) {
+            exercises = new Exercises(Lexicon.grammar(), Lexicon.nouns(), Lexicon.germanLevels(), Lexicon.words(Lang.DE), random)
+                    .allow(Exercises.Question.CHOICE, Exercises.Question.ORDER, Exercises.Question.ARTICLE);
+        }
+        return exercises;
+    }
+
     private void practice() {
-        round = progress.mistakes();
-        if (round.size() > PRACTICE) round = new ArrayList<>(round.subList(0, PRACTICE));
-        Collections.shuffle(round, random);
+        List<GrammarProgress.Mistake> ms = progress.mistakes();
+        if (ms.size() > PRACTICE) ms = new ArrayList<>(ms.subList(0, PRACTICE));
+        Collections.shuffle(ms, random);
+        // each mistake, then a new sentence of its rule (when its lesson has one)
+        List<Exercises.Question> fresh = new ArrayList<>();
+        boolean[] has = new boolean[ms.size()];
+        for (int i = 0; i < ms.size(); i++) {
+            Exercises.Question q = MistakeRound.fresh(exercises(), lesson(ms.get(i).lesson), ms.get(i).question);
+            fresh.add(q);
+            has[i] = q != null;
+        }
+        round = new ArrayList<>();
+        freshQs = new ArrayList<>();
+        withFresh.clear();
+        for (int[] x : MistakeRound.plan(has, PRACTICE)) {
+            GrammarProgress.Mistake m = ms.get(x[0]);
+            round.add(m);
+            freshQs.add(x[1] == 1 ? fresh.get(x[0]) : null);
+            if (x[1] == 1) withFresh.add(m.question);
+        }
         at = 0;
         right = 0;
         cleared = 0;
@@ -352,8 +426,17 @@ public final class MistakesActivity extends Activity {
         LinearLayout c = page.content;
         c.removeAllViews();
         GrammarProgress.Mistake m = round.get(at);
+        Exercises.Question fq = at < freshQs.size() ? freshQs.get(at) : null;
+        boolean hasFresh = withFresh.contains(m.question);
         page.title.setText(getString(R.string.gx_practice_progress, at + 1, round.size()));
         Grammar.Lesson l = lesson(m.lesson);
+        if (fq != null) {
+            // why another sentence: the rule, not the one sentence, is practised
+            TextView why = ui.text(14, ui.accent, Ui.MEDIUM);
+            why.setText(R.string.mx_fresh_note);
+            why.setLineSpacing(0, 1.2f);
+            c.addView(why, Page.full(0, ui.dp(8)));
+        }
         TextView next = ui.pill(getString(at + 1 < round.size() ? R.string.gx_next : R.string.gx_finish), true);
         next.setVisibility(View.GONE);
         answeredNow = false;
@@ -362,18 +445,27 @@ public final class MistakesActivity extends Activity {
             if (answeredNow || at != step) return;            // counted once
             answeredNow = true;
             if (ok) right++;
-            if (progress.practiced(m.question, ok, given, System.currentTimeMillis())) {
-                cleared++;
-                TextView gone = ui.text(13, GrammarViews.green(ui), Ui.MEDIUM);
-                gone.setText(R.string.gx_mistake_cleared);
-                c.addView(gone, c.indexOfChild(next), Page.full(0, ui.dp(10)));
+            long now = System.currentTimeMillis();
+            GrammarProgress.Mistake live = progress.mistake(m.question);
+            int effect = MistakeRound.effect(fq != null, ok, live == null ? 0 : live.right, GrammarProgress.MISTAKE_RIGHT, hasFresh);
+            boolean gone = false;
+            if (live != null && effect == MistakeRound.RIGHT) gone = progress.practiced(m.question, true, given, now);
+            // a new sentence answered wrong: the mistake starts again, its own wrong answer kept as it was
+            else if (live != null && effect == MistakeRound.WRONG) progress.practiced(m.question, false, fq != null ? null : given, now);
+            int note = gone ? (fq != null ? R.string.mx_cleared_fresh : R.string.gx_mistake_cleared)
+                    : ok && fq == null && hasFresh ? R.string.mx_then_fresh : 0;
+            if (note != 0) {
+                if (gone) cleared++;
+                TextView t = ui.text(13, GrammarViews.green(ui), Ui.MEDIUM);
+                t.setText(note);
+                c.addView(t, c.indexOfChild(next), Page.full(0, ui.dp(10)));
             }
             next.setVisibility(View.VISIBLE);
             page.scroll.post(() -> page.scroll.smoothScrollTo(0, Math.max(0, next.getBottom() + ui.dp(16) - page.scroll.getHeight())));
         };
         List<String> opts = options(m, progress.mistakes(), random);
         String head = getString(R.string.gx_question_of, at + 1, round.size());
-        View card = opts.size() >= 2
+        View card = fq != null ? GrammarQuiz.card(this, ui, fq, head, l, explain, done) : opts.size() >= 2
                 ? GrammarQuiz.choiceCard(this, ui, m.question, opts, opts.indexOf(m.correct), head, l, explain, done)
                 : GrammarQuiz.typing(this, ui, m.question, m.correct, head, l, explain, done);
         c.addView(card, Page.full(0, ui.dp(14)));

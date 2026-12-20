@@ -23,7 +23,14 @@ final class ReviewModes {
     static final int SENTENCE = 4;
     /** A different mode for each card. */
     static final int MIXED = 5;
+    /** The modes to choose from (the chips; also what a kept setting may be). */
     static final int COUNT = 6;
+    /** Mixed only, for a German noun reviewed a few times: "das Haus → die ___?", type the plural. */
+    static final int PLURAL = 6;
+    /** Mixed only, for a word reviewed a few times: see the meaning, say the word (speech recogniser). */
+    static final int SPEAK = 7;
+    /** Reviews after which a card may be asked as a plural or to be said. */
+    static final int WELL_KNOWN = 3;
 
     /**
      * The mode for one card. Mixed: a new word is first seen as a flashcard; after that the card turns between
@@ -31,7 +38,20 @@ final class ReviewModes {
      * Listening needs a voice for the language; a sentence needs one ({@code hasSentence}).
      */
     static int forCard(int chosen, Notebook.Card c, boolean canSpeak, boolean hasSentence) {
+        return forCard(chosen, c, canSpeak, hasSentence, false, false);
+    }
+
+    /**
+     * As above; in Mixed, a card reviewed {@link #WELL_KNOWN} times or more is sometimes asked as its plural
+     * ({@code hasPlural}: a German noun with one plural) or to be said ({@code canHear}: a speech recogniser).
+     */
+    static int forCard(int chosen, Notebook.Card c, boolean canSpeak, boolean hasSentence, boolean hasPlural, boolean canHear) {
         int m = chosen;
+        if (m == MIXED && !c.isNew() && c.reps >= WELL_KNOWN) {
+            int h = Math.abs(c.key().hashCode() % 997) + c.reps;
+            if (hasPlural && h % 4 == 0) return PLURAL;
+            if (canHear && h % 5 == 1) return SPEAK;
+        }
         if (m == MIXED) {
             if (c.isNew()) return FLASH;
             int[] all = {REVERSE, TYPE, LISTEN, SENTENCE, FLASH};
@@ -50,12 +70,121 @@ final class ReviewModes {
 
     /** True for the modes in which the answer is typed. */
     static boolean typed(int mode) {
-        return mode == TYPE || mode == LISTEN || mode == SENTENCE;
+        return mode == TYPE || mode == LISTEN || mode == SENTENCE || mode == PLURAL;
     }
 
     static final String NOTE_FORM = "form";
     /** A wrong article: followed by the right one ("article:das"). */
     static final String NOTE_ARTICLE = "article:";
+    /** A German noun typed without its article where it is asked for: followed by the article ("missing:der"). */
+    static final String NOTE_NO_ARTICLE = "missing:";
+    /** A plural form typed with der or das: followed by it with die ("plural:die Kinder"); judged wrong. */
+    static final String NOTE_PLURAL = "plural:";
+
+    /**
+     * As {@link #check(String, String, String, Lang, Nouns)}; {@code needArticle}: the article of a German noun
+     * with one gender must be typed too (meaning first, listen: the noun is learned with its article). In a
+     * sentence the sentence has its own article, so it is not asked for there.
+     */
+    static Dictation.Result check(String expected, String base, String typed, Lang lang, Nouns n, boolean needArticle) {
+        Dictation.Result r = check(expected, base, typed, lang, n);
+        if (!needArticle || lang != Lang.DE || r.grade == Dictation.Grade.WRONG || n == null) return r;
+        if (r.note.startsWith(NOTE_ARTICLE) || expected.matches("(?i)(der|die|das) .+")) return r;
+        String t = typed == null ? "" : typed.trim();
+        if (t.matches("(?i)^(der|die|das)\\s+.+$")) return r;
+        String a = articleOf(expected, n);
+        return a == null ? r : new Dictation.Result(Dictation.Grade.ALMOST, NOTE_NO_ARTICLE + a, r.missed);
+    }
+
+    /**
+     * The article of a German noun with one gender ("der" for Tisch), or null (no noun, several genders, plural
+     * only, or a plural form: a card saved as "Kinder" is not asked "das", the article of Kind).
+     */
+    static String articleOf(String word, Nouns n) {
+        if (n == null || word == null || word.isEmpty() || !Character.isUpperCase(word.charAt(0))) return null;
+        Nouns.Info info = singular(word, n);
+        return info == null || info.pluralOnly || info.genders.size() != 1 ? null : Nouns.article(info.genders.get(0));
+    }
+
+    /**
+     * The noun data of {@code word} when it is the singular headword itself (Tisch, Haustür), else null: unknown,
+     * or a plural form (Kinder, Tische, Haustüren), which {@link Nouns#lookup} also finds under its singular.
+     */
+    static Nouns.Info singular(String word, Nouns n) {
+        if (n == null || word == null) return null;
+        String w = Text.clean(word);
+        if (w.isEmpty()) return null;
+        Nouns.Info info = n.lookup(w);
+        String cap = Character.toUpperCase(w.charAt(0)) + w.substring(1);
+        return info != null && cap.equals(info.noun) ? info : null;
+    }
+
+    /** Whether the answer missed the article (wrong or left out): then "Again" is suggested, the gender not known yet. */
+    static boolean articleMiss(Dictation.Result r) {
+        return r.note.startsWith(NOTE_ARTICLE) || r.note.startsWith(NOTE_NO_ARTICLE);
+    }
+
+    /** The answer the buttons suggest for a judged answer: as for its grade, and Again for a missed article. */
+    static int suggested(Dictation.Result r) {
+        return articleMiss(r) ? Notebook.AGAIN : suggested(r.grade);
+    }
+
+    /**
+     * The plural asked for a noun ("Häuser" for Haus), or null when it is not asked: a known German noun with
+     * one gender and a plural of its own (not Mädchen → Mädchen, not a plural-only noun).
+     */
+    static String pluralOf(String word, Nouns n) {
+        if (articleOf(word, n) == null) return null;
+        Nouns.Info info = singular(word, n);
+        String p = info.plural();
+        return p.isEmpty() || p.equalsIgnoreCase(info.noun) || p.equalsIgnoreCase(word) ? null : p;
+    }
+
+    /**
+     * What is typed once more after a miss, as the judge of that answer wants it: a plural with its die
+     * ("die Häuser"), a noun asked with its {@code article} ("der Tisch"; null when it is not asked), else
+     * the word as expected.
+     */
+    static String retypeForm(String expected, int mode, String article) {
+        String e = expected == null ? "" : expected.trim();
+        if (mode == PLURAL) return "die " + e;
+        return article != null ? article + " " + e : e;
+    }
+
+    /** A typed plural: "Häuser" or "die Häuser" (the plural article is die; another one is wrong). */
+    static Dictation.Result checkPlural(String plural, String typed) {
+        String t = typed == null ? "" : typed.trim();
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?i)^(der|die|das)\\s+(.+)$").matcher(t);
+        if (m.matches()) {
+            if (!m.group(1).equalsIgnoreCase("die")) return new Dictation.Result(Dictation.Grade.WRONG, "", Dictation.missed(plural, m.group(2)));
+            t = m.group(2);
+        }
+        return Dictation.check(plural, t, Lang.DE);
+    }
+
+    /**
+     * "Haus = house · Hause = home": a wrong typed word that is another word, its meaning next to the card's, so
+     * the two are told apart. Null when the typed word has no meaning known or is the card's word.
+     */
+    static String contrast(String typed, String typedMeaning, String word, String meaning) {
+        String t = Text.clean(typed == null ? "" : typed), m = Text.clean(typedMeaning == null ? "" : typedMeaning);
+        if (t.isEmpty() || m.isEmpty() || t.equalsIgnoreCase(Text.clean(word))) return null;
+        String own = Text.clean(meaning == null ? "" : meaning);
+        if (own.equalsIgnoreCase(m)) return null;
+        return t + " = " + m + (own.isEmpty() ? "" : " · " + Text.clean(word) + " = " + own);
+    }
+
+    /** What may be heard for a word said: the word, without its article, and a noun with its article. */
+    static java.util.List<String> sayable(String word, Lang lang, Nouns n) {
+        java.util.List<String> ok = new java.util.ArrayList<>();
+        String w = Text.clean(word);
+        ok.add(w);
+        String bare = SentenceFinder.stripArticle(w, lang);
+        if (!bare.equals(w)) ok.add(bare);
+        String a = lang == Lang.DE ? articleOf(bare, n) : null;
+        if (a != null) ok.add(a + " " + bare);
+        return ok;
+    }
 
     /**
      * A typed word judged against the expected one. German: the article may be typed or left out; a wrong
@@ -77,12 +206,25 @@ final class ReviewModes {
                 && Dictation.check(base, t, lang).grade == Dictation.Grade.RIGHT)
             return new Dictation.Result(Dictation.Grade.ALMOST, NOTE_FORM, Dictation.missed(expected, t));
         if (article != null && r.grade != Dictation.Grade.WRONG && lang == Lang.DE) {
-            Nouns.Info info = n == null ? null : n.lookup(expected);
+            Nouns.Info info = singular(expected, n);
             if (info != null && info.genders.size() == 1 && !Nouns.article(info.genders.get(0)).equals(article))
                 return new Dictation.Result(Dictation.Grade.ALMOST, NOTE_ARTICLE + Nouns.article(info.genders.get(0)),
                         Dictation.missed(expected, t));
+            // a plural form (Kinder) has the plural article die, not its singular's (das Kind): another one is
+            // wrong, as in the plural drill (checkPlural)
+            if (info == null && !article.equals("die") && pluralForm(expected, n))
+                return new Dictation.Result(Dictation.Grade.WRONG, NOTE_PLURAL + "die " + Text.clean(expected), Dictation.missed(expected, t));
         }
         return r;
+    }
+
+    /** Whether {@code word} is the plural form of a German noun (Kinder, Tische, Haustüren), not a singular. */
+    static boolean pluralForm(String word, Nouns n) {
+        String w = Text.clean(word == null ? "" : word);
+        if (n == null || w.isEmpty() || singular(w, n) != null) return false;
+        Nouns.Info info = n.lookup(w);
+        String cap = Character.toUpperCase(w.charAt(0)) + w.substring(1);
+        return info != null && info.plurals.contains(cap);
     }
 
     /** The answer the buttons suggest for a typed answer: right or almost → Good, wrong → Again. */

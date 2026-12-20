@@ -321,6 +321,21 @@ public final class PracticeActivity extends Activity {
             buttons.get(k).setTextColor(ui.danger);
         }
         reveal(b, result, ok, ok ? "" : q.audio() ? q.right() + "  " + q.explain : q.explain);
+        if (!ok) why(b, q, q.options.get(k));
+    }
+
+    /**
+     * Under a wrong answer: why the right one is right and the lesson's note on this mistake, in the explanation
+     * language ({@link GrammarViews#afterWrong}); drawn once per question, also when it is shown again.
+     */
+    private void why(LinearLayout b, Exercises.Question q, String given) {
+        if (b.findViewWithTag("why") != null) return;
+        Grammar.Lesson l = q.lessonId == null || Lexicon.grammar() == null ? null : Lexicon.grammar().get(q.lessonId);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setTag("why");
+        GrammarViews.afterWrong(this, ui, box, q, l, given, explain);
+        if (box.getChildCount() > 0) b.addView(box, Page.full());
     }
 
     /** Type the answer, then Check: any case, ae/oe/ue/ss for umlauts ({@link Exercises#accepts}). */
@@ -355,6 +370,7 @@ public final class PracticeActivity extends Activity {
             in.setTextColor(ok ? green() : ui.danger);
             check.setVisibility(View.GONE);
             reveal(b, result, ok, ok ? "" : Exercises.spoken(q));
+            if (!ok) why(b, q, given[qi]);
             return;
         }
         Runnable submit = () -> {
@@ -373,6 +389,7 @@ public final class PracticeActivity extends Activity {
                 LessonCards.mistake(q, getIntent().getStringExtra(EXTRA_LESSON), typed);
             }
             reveal(b, result, ok, ok ? "" : Exercises.spoken(q));
+            if (!ok) why(b, q, typed);
         };
         check.setOnClickListener(v -> submit.run());
         in.setOnEditorActionListener((v, action, e) -> {
@@ -412,6 +429,7 @@ public final class PracticeActivity extends Activity {
                     LessonCards.mistake(q, getIntent().getStringExtra(EXTRA_LESSON), String.join(" ", placed));
                 }
                 reveal(b, result, ok, ok ? "" : q.explain);
+                if (!ok) why(b, q, given[qi]);
             }
         };
         for (String w : q.options) {
@@ -448,6 +466,7 @@ public final class PracticeActivity extends Activity {
                 t.setClickable(false);
             }
             reveal(b, result, ok, ok ? "" : q.explain);
+            if (!ok) why(b, q, given[qi]);
         }
     }
 

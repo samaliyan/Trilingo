@@ -38,6 +38,8 @@ public final class PlacementActivity extends Activity {
     private final Set<String> asked = new HashSet<>();
     /** The result of this test was made the learner's level (once per test). */
     private boolean levelSet;
+    /** Lessons answered wrong in this test: not marked as known, listed to brush up. */
+    private final Set<String> missed = new java.util.LinkedHashSet<>();
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -55,6 +57,8 @@ public final class PlacementActivity extends Activity {
         if (kept != null) {
             ArrayList<String> ids = saved.getStringArrayList("asked");
             if (ids != null) asked.addAll(ids);
+            ArrayList<String> wrong = saved.getStringArrayList("missed");
+            if (wrong != null) missed.addAll(wrong);
             levelSet = saved.getBoolean("levelSet");
         }
         page = new Page(this, ui, getString(R.string.gx_find_level));
@@ -74,6 +78,7 @@ public final class PlacementActivity extends Activity {
         if (test == null) return;
         out.putIntArray("test", test.save());
         out.putStringArrayList("asked", new ArrayList<>(asked));
+        out.putStringArrayList("missed", new ArrayList<>(missed));
         out.putBoolean("levelSet", levelSet);
     }
 
@@ -147,6 +152,7 @@ public final class PlacementActivity extends Activity {
         exercises = newExercises(g);
         test = new Placement();
         asked.clear();
+        missed.clear();
         levelSet = false;
         next();
     }
@@ -204,6 +210,7 @@ public final class PlacementActivity extends Activity {
             if (counted[0]) return;
             counted[0] = true;
             test.answer(ok);
+            if (!ok && q.lessonId != null) missed.add(q.lessonId);
             next.setVisibility(View.VISIBLE);
             page.scroll.post(() -> page.scroll.smoothScrollTo(0, Math.max(0, next.getBottom() + ui.dp(16) - page.scroll.getHeight())));
         });
@@ -253,7 +260,7 @@ public final class PlacementActivity extends Activity {
         set.setGravity(Gravity.CENTER);
         set.setLineSpacing(0, 1.25f);
         c.addView(set, Page.full(ui.dp(8), ui.dp(20)));
-        List<Grammar.Lesson> below = Placement.below(all, passed, progress);
+        List<Grammar.Lesson> below = Placement.below(all, passed, progress, missed);
         if (!below.isEmpty()) {
             TextView mark = ui.pill(getResources().getQuantityString(R.plurals.gx_placement_mark, below.size(), below.size()), false);
             mark.setOnClickListener(v -> {
@@ -279,6 +286,17 @@ public final class PlacementActivity extends Activity {
             lp.topMargin = ui.dp(10);
             go.setMinHeight(ui.dp(50));
             c.addView(go, lp);
+        }
+        // the lessons of the questions answered wrong: to brush up (they are not marked as known)
+        List<Grammar.Lesson> brush = Placement.brushUp(all, missed);
+        if (!brush.isEmpty()) {
+            c.addView(GrammarViews.header(this, ui, getString(R.string.gx_placement_brush_up)), Page.full(ui.dp(12), 0));
+            TextView why = ui.text(14, ui.sub, Ui.REGULAR);
+            why.setText(R.string.gx_placement_brush_up_note);
+            why.setLineSpacing(0, 1.25f);
+            c.addView(why, Page.full(0, ui.dp(8)));
+            for (Grammar.Lesson l : brush)
+                c.addView(GrammarViews.row(this, ui, l, explain, false, Ui.once(v -> GrammarViews.open(this, l))));
         }
         TextView again = ui.pill(getString(R.string.gx_placement_again), false);
         again.setOnClickListener(v -> intro());

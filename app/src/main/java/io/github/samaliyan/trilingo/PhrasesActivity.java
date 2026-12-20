@@ -25,7 +25,8 @@ import java.util.Locale;
  * looking for a flat, a job interview, a phone call …) in the language being learned, each with its meaning,
  * a speaker, Save (to a folder named after the situation, so the notebook's review asks them) and Copy; a
  * word taps to its meaning. A search finds a sentence in any of the three languages; each situation can be
- * practised with the word-order and listening drills.
+ * practised with the word-order and listening drills. "Cover" hides the sentences of a situation behind
+ * their meaning: the learner says the sentence first, then taps to see (and hear) it.
  */
 public final class PhrasesActivity extends Activity {
     private static final String STATE_SITUATION = "situation";
@@ -40,6 +41,10 @@ public final class PhrasesActivity extends Activity {
     private String restore;
     /** The search typed, kept while a situation is open and when Android closes the app in the background. */
     private String query = "";
+    /** Cover: a situation's sentences are hidden behind their meanings until tapped. */
+    private boolean cover;
+    /** The sentences uncovered (by their text) in the situation open. */
+    private final java.util.Set<String> uncovered = new java.util.HashSet<>();
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -52,6 +57,9 @@ public final class PhrasesActivity extends Activity {
         page = new Page(this, ui, getString(R.string.phrases));
         restore = saved == null ? null : saved.getString(STATE_SITUATION);
         if (saved != null) query = saved.getString("query", "");
+        cover = getPreferences(MODE_PRIVATE).getBoolean("cover", false);
+        java.util.ArrayList<String> u = saved == null ? null : saved.getStringArrayList("uncovered");
+        if (u != null) uncovered.addAll(u);
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
         page.content.addView(wait);
@@ -68,6 +76,7 @@ public final class PhrasesActivity extends Activity {
         super.onSaveInstanceState(out);
         if (situation != null) out.putString(STATE_SITUATION, situation.name);
         out.putString("query", search != null && situation == null ? search.getText().toString() : query);
+        out.putStringArrayList("uncovered", new java.util.ArrayList<>(uncovered));
     }
 
     @Override protected void onPause() {
@@ -146,7 +155,7 @@ public final class PhrasesActivity extends Activity {
                 for (Phrases.Phrase p : s.phrases) {
                     if (n >= 40) break;
                     if (!fold(p.de).contains(q) && !fold(p.en).contains(q) && !fold(p.fa).contains(q)) continue;
-                    c.addView(phrase(p, s, explain), Page.full(0, ui.dp(8)));
+                    c.addView(phrase(p, s, explain, false), Page.full(0, ui.dp(8)));
                     n++;
                 }
             if (n == 0) {
@@ -185,6 +194,7 @@ public final class PhrasesActivity extends Activity {
     // ------------------------------------------------------------------ one situation
 
     private void open(Phrases.Situation s) {
+        if (situation != s) uncovered.clear();
         if (search != null) {
             query = search.getText().toString();
             android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
@@ -204,6 +214,19 @@ public final class PhrasesActivity extends Activity {
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         sp.leftMargin = ui.dp(8);
         row.addView(listen, sp);
+        // say it from the meaning first: the sentences covered until tapped
+        LinearLayout hide = ui.actionPill(Icons.Kind.MIC, getString(cover ? R.string.phrases_uncover : R.string.phrases_cover));
+        if (cover) hide.setBackground(ui.ripple(ui.outline(ui.accentSoft, ui.accent, 24), 24));
+        hide.setContentDescription(getString(cover ? R.string.phrases_uncover_desc : R.string.phrases_cover_desc));
+        hide.setOnClickListener(v -> {
+            cover = !cover;
+            uncovered.clear();
+            getPreferences(MODE_PRIVATE).edit().putBoolean("cover", cover).apply();
+            open(s);
+        });
+        LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hp.leftMargin = ui.dp(8);
+        row.addView(hide, hp);
         // a conversation on the same subject: played with roles (read in the background the first time)
         DialogueActivity.load(this, () -> {
             if (isFinishing() || isDestroyed() || situation != s) return;
@@ -222,7 +245,13 @@ public final class PhrasesActivity extends Activity {
         hs.setHorizontalScrollBarEnabled(false);
         hs.addView(row);
         c.addView(hs, Page.full(0, ui.dp(10)));
-        for (Phrases.Phrase p : s.phrases) c.addView(phrase(p, s, explain), Page.full(0, ui.dp(8)));
+        if (cover) {
+            TextView how = ui.text(14, ui.sub, Ui.REGULAR);
+            how.setText(R.string.phrases_cover_how);
+            how.setLineSpacing(0, 1.2f);
+            c.addView(how, Page.full(0, ui.dp(10)));
+        }
+        for (Phrases.Phrase p : s.phrases) c.addView(phrase(p, s, explain, cover), Page.full(0, ui.dp(8)));
         page.scroll.post(() -> page.scroll.scrollTo(0, 0));
     }
 
@@ -231,22 +260,41 @@ public final class PhrasesActivity extends Activity {
                 .putExtra(SentenceDrillActivity.EXTRA_SITUATION, situation.name));
     }
 
-    /** A sentence: tappable words, its meaning, speaker, Save and Copy. */
-    private View phrase(Phrases.Phrase p, Phrases.Situation s, Lang explain) {
+    /**
+     * A sentence: tappable words, its meaning, speaker, Save and Copy. {@code covered}: the meaning first and the
+     * sentence hidden (with its buttons) until "Show" is tapped, so the learner says it first.
+     */
+    private View phrase(Phrases.Phrase p, Phrases.Situation s, Lang explain, boolean covered) {
         String text = p.in(lang), meaning = p.in(explain);
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(ui.round(ui.surface, 16));
         card.setPadding(ui.dp(14), ui.dp(8), ui.dp(4), ui.dp(4));
+        boolean hidden = covered && !uncovered.contains(text);
         TextView t = ui.text(17, ui.text, Ui.MEDIUM);
         WordSheet.words(this, ui, t, text, lang, s.name);
         t.setPadding(0, 0, ui.dp(10), 0);
-        card.addView(t, Page.full());
-        TextView m = ui.text(15, ui.sub, Ui.REGULAR);
+        TextView m = ui.text(covered ? 17 : 15, covered ? ui.text : ui.sub, covered ? Ui.MEDIUM : Ui.REGULAR);
         m.setText(meaning);
         Ui.bidi(m);
         m.setPadding(0, ui.dp(2), ui.dp(10), 0);
-        card.addView(m, Page.full());
+        if (covered) {
+            // the meaning on top, the sentence under it once shown
+            card.addView(m, Page.full());
+            t.setPadding(0, ui.dp(4), ui.dp(10), 0);
+            card.addView(t, Page.full());
+        } else {
+            card.addView(t, Page.full());
+            card.addView(m, Page.full());
+        }
+        TextView show = ui.text(15, ui.accent, Ui.MEDIUM);
+        show.setText(R.string.phrases_show);
+        show.setGravity(Gravity.CENTER_VERTICAL);
+        show.setMinHeight(ui.dp(48));
+        show.setPadding(0, 0, ui.dp(10), 0);
+        show.setContentDescription(getString(R.string.phrases_show_desc, meaning));
+        show.setBackground(ui.ripple(ui.round(ui.surface, 12), 12));
+        card.addView(show, Page.full(ui.dp(4), ui.dp(4)));
         LinearLayout actions = new LinearLayout(this);
         actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
         ImageButton speak = ui.speakButton(text, lang);
@@ -275,6 +323,20 @@ public final class PhrasesActivity extends Activity {
         actions.addView(copy, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         card.addView(actions, Page.full());
         card.setContentDescription(text + ". " + meaning);
+        show.setVisibility(hidden ? View.VISIBLE : View.GONE);
+        t.setVisibility(hidden ? View.GONE : View.VISIBLE);
+        actions.setVisibility(hidden ? View.GONE : View.VISIBLE);
+        if (hidden) card.setContentDescription(meaning);
+        show.setOnClickListener(v -> {
+            uncovered.add(text);
+            show.setVisibility(View.GONE);
+            t.setVisibility(View.VISIBLE);
+            actions.setVisibility(View.VISIBLE);
+            card.setContentDescription(text + ". " + meaning);
+            // heard as it is shown, to compare with what was said
+            if (Speech.has(lang)) Speech.speak(this, text, lang, 1f);
+            t.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_FOCUSED);
+        });
         return card;
     }
 }

@@ -121,6 +121,48 @@ final class GrammarViews {
                 .putExtra(LessonActivity.EXTRA_REVIEW, true));
     }
 
+    // ------------------------------------------------------------------ after a wrong answer
+
+    /**
+     * Under a wrong answer, in the explanation language: why the right answer is right ({@link GrammarWhy}, may be
+     * null) and the lesson's note on this mistake ({@link CommonMistake}, may be null; a summary line comes under
+     * the summary's title). Nothing is added when both are null.
+     */
+    static void afterWrong(Activity a, Ui ui, LinearLayout into, String why, Lang explain, CommonMistake.Note note) {
+        if (why != null && !why.isEmpty()) {
+            TextView w = ui.text(15, ui.text, Ui.MEDIUM);
+            show(w, why, explain);
+            w.setLineSpacing(0, explain == Lang.FA ? 1.4f : 1.25f);
+            w.setTextIsSelectable(true);
+            into.addView(w, Page.full(ui.dp(8), 0));
+        }
+        if (note == null || note.text.isEmpty()) return;
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(ui.round(orangeSoft(ui), 12));
+        box.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        if (note.summary) {
+            TextView h = ui.text(13, orangeText(ui), Ui.MEDIUM);
+            show(h, Grammar.summaryTitle(note.lang), note.lang);
+            box.addView(h, Page.full());
+        }
+        TextView t = ui.text(14, orangeText(ui), Ui.REGULAR);
+        show(t, note.text, note.lang);
+        t.setLineSpacing(0, note.lang == Lang.FA ? 1.45f : 1.3f);
+        t.setTextIsSelectable(true);
+        box.addView(t, Page.full(note.summary ? ui.dp(4) : 0, 0));
+        into.addView(box, Page.full(ui.dp(8), 0));
+    }
+
+    /** {@link #afterWrong} for {@code q} answered {@code given}: its why and its lesson's note (null lesson: none). */
+    static void afterWrong(Activity a, Ui ui, LinearLayout into, Exercises.Question q, Grammar.Lesson lesson, String given,
+                           Lang explain) {
+        String why = q == null ? null : GrammarWhy.of(q, given, explain);
+        String right = q == null ? "" : q.type == Exercises.Question.CHOICE || q.type == Exercises.Question.ARTICLE
+                ? Exercises.spoken(q) : q.right();
+        afterWrong(a, ui, into, why, explain, CommonMistake.note(lesson, explain, right, given));
+    }
+
     // ------------------------------------------------------------------ colours of the lessons (light / dark)
 
     static int green(Ui ui) {

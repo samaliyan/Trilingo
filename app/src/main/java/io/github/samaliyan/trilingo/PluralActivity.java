@@ -24,10 +24,15 @@ import java.util.Set;
  * German plurals, ten at a time: "das Haus → die …"; type the plural. Your saved German nouns first, then
  * nouns of your level and the levels below. After each answer the rule behind the plural, with examples,
  * so the next noun can be guessed (most feminine nouns take -(e)n, one-syllable neuter nouns -er …); a
- * missing umlaut counts as almost right; a noun answered wrong comes back at the end of the round.
+ * missing umlaut counts as almost right; a noun answered wrong comes back at the end of the round, and is kept
+ * (in this screen's own preferences) to come first in the next rounds until it is answered right at once.
  */
 public final class PluralActivity extends Activity {
     private static final int N = 10;
+    /** Nouns answered wrong that open a new round, at most. */
+    private static final int MISSED_PER_ROUND = 5;
+    /** The kept missed nouns (also written by Review when a plural is missed there). */
+    static final String PREFS = "plural_drill", MISSED = "missed";
     /** Asked recently (while the app runs), so a new round brings other nouns. */
     private static final Set<String> recent = new HashSet<>();
 
@@ -123,17 +128,20 @@ public final class PluralActivity extends Activity {
                 if (l.equals(mine)) break;
             }
         Collections.shuffle(level, random);
+        // the nouns answered wrong in earlier rounds come first (a few of them, newest first)
+        List<String> missed = PluralDrill.missed(missedRecord());
+        if (missed.size() > MISSED_PER_ROUND) missed = new ArrayList<>(missed.subList(0, MISSED_PER_ROUND));
         List<String> words = new ArrayList<>();
         for (String w : saved) if (!recent.contains(w)) words.add(w);
         for (String w : level) if (!recent.contains(w)) words.add(w);
-        List<PluralDrill.Item> items = PluralDrill.items(words, Lexicon.nouns(), Lexicon.words(Lang.DE), N);
+        List<PluralDrill.Item> items = PluralDrill.items(PluralDrill.missedFirst(missed, words), Lexicon.nouns(), Lexicon.words(Lang.DE), N);
         if (items.size() < N) {
             // all asked lately: start over
             recent.clear();
             words.clear();
             words.addAll(saved);
             words.addAll(level);
-            items = PluralDrill.items(words, Lexicon.nouns(), Lexicon.words(Lang.DE), N);
+            items = PluralDrill.items(PluralDrill.missedFirst(missed, words), Lexicon.nouns(), Lexicon.words(Lang.DE), N);
         }
         for (PluralDrill.Item i : items) recent.add(i.noun);
         queue.addAll(items);
@@ -264,9 +272,21 @@ public final class PluralActivity extends Activity {
         boolean ok = r != PluralDrill.WRONG;
         if (ok && !again.contains(item)) right++;
         if (!ok && again.add(item)) queue.add(item);
+        // kept for the next rounds until answered right at the first try
+        if (!ok) setMissedRecord(PluralDrill.addMissed(missedRecord(), item.noun));
+        else if (!again.contains(item)) setMissedRecord(PluralDrill.removeMissed(missedRecord(), item.noun));
         Store.notebook(this).practiced(ok, System.currentTimeMillis());
         render();
         if (Speech.canSpeak(Lang.DE)) Speech.speak(this, "die " + item.plural, Lang.DE);
+    }
+
+    /** The nouns answered wrong, kept between rounds ({@link PluralDrill#missed}). */
+    private String missedRecord() {
+        return getSharedPreferences(PREFS, MODE_PRIVATE).getString(MISSED, "");
+    }
+
+    private void setMissedRecord(String record) {
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(MISSED, record).apply();
     }
 
     private void done(LinearLayout c) {

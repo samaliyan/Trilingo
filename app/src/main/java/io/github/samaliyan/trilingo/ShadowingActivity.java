@@ -27,8 +27,14 @@ import java.util.List;
  * marked: understood (green), nearly (amber) or not understood (red, with a tap to hear it alone). Each
  * sentence can be tried again; its best try counts, also one scored after the learner moved on. The text can be
  * hidden, to repeat from the ear only.
- * Eight sentences of the graded stories and the situation phrases up to the learner's level, or the one
- * sentence it was opened with ({@link #EXTRA_SENTENCE}).
+ * Eight sentences of the graded stories and the situation phrases up to the learner's level (about half of them
+ * with the learner's own saved words, {@link OwnWords}), or the one sentence it was opened with
+ * ({@link #EXTRA_SENTENCE}).
+ * <p>
+ * "From Persian": only the meaning is shown; the learner says the sentence first, then hears it and sees it
+ * scored and written. A sentence said badly notes its missed words as speaking mistakes ("My mistakes", Learn's
+ * weak words); a missed word with a sound Persian speakers find hard (ü, sch, th …) shows that sound's tip and
+ * opens its sound pairs ({@link SoundTips}).
  */
 public final class ShadowingActivity extends Activity {
     static final String EXTRA_SENTENCE = "sentence", EXTRA_MEANING = "meaning", EXTRA_LANG = "lang";
@@ -76,6 +82,14 @@ public final class ShadowingActivity extends Activity {
     private ArrayList<String> heardEarly;
     /** The state of before the screen was made anew, kept as it was while the sentences are read again. */
     private Bundle savedBefore;
+    /** From Persian (the meaning): the learner says the sentence before hearing or seeing it. */
+    private boolean fromMeaning;
+    /** The places in {@link #pool} of the sentences with one of the learner's own words. */
+    private java.util.Set<Integer> own = java.util.Collections.emptySet();
+    /** Counts the matchings of the learner's words: one that ends after the screen was closed is dropped. */
+    private int matching;
+    /** The words missed in each sentence's best try (one a line): noted as speaking mistakes when it counts badly. */
+    private String[] missedBest = new String[0];
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -88,6 +102,7 @@ public final class ShadowingActivity extends Activity {
         page = new Page(this, ui, getString(R.string.shadow_title));
         seed = saved == null ? System.nanoTime() : saved.getLong("seed");
         hideText = getPreferences(MODE_PRIVATE).getBoolean("hide", false);
+        fromMeaning = getPreferences(MODE_PRIVATE).getBoolean("fromMeaning", false);
         savedBefore = saved;
         // made anew while the recogniser was open: its answer comes to this screen
         listening = saved != null && saved.getBoolean("listening");
@@ -99,15 +114,80 @@ public final class ShadowingActivity extends Activity {
         Lexicon.load(this, () -> runOnUiThread(() -> Content.load(this, () -> {
             if (isDestroyed()) return;
             build();
-            start(saved);
-            savedBefore = null;
-            loaded = true;
-            if (heardEarly != null) {
-                List<String> h = heardEarly;
-                heardEarly = null;
-                if (at < queue.size()) heard(h);
-            }
+            preferOwn(() -> {
+                start(saved);
+                savedBefore = null;
+                loaded = true;
+                if (heardEarly != null) {
+                    List<String> h = heardEarly;
+                    heardEarly = null;
+                    if (at < queue.size()) heard(h);
+                }
+            });
         })));
+        // the sound groups, for a missed word's sound tip (read in the background once)
+        SoundPairsActivity.load(this, () -> {
+            if (!isFinishing() && !isDestroyed() && loaded && last != null && at < queue.size()) render();
+        });
+    }
+
+    /**
+     * The learner's own words (saved, or due for review) in a language, as single lower-case words to match
+     * ({@link OwnWords#of}). Read from the notebook: on the screen's thread.
+     */
+    static java.util.Set<String> ownWords(Activity a, Lang l) {
+        Notebook nb = Store.notebook(a);
+        List<String> words = new ArrayList<>();
+        for (Notebook.Card c : nb.saved(null)) if (c.lang == l) words.add(c.word);
+        for (Notebook.Card c : nb.due(null, l, null, System.currentTimeMillis(), 200)) words.add(c.word);
+        return OwnWords.of(words);
+    }
+
+    /**
+     * Finds the sentences of the pool with the learner's own words, away from the screen's thread (a pool has
+     * hundreds of sentences, each word looked up), then runs {@code then} on it; a screen closed meanwhile is not
+     * drawn. The course is read there too, so that noting a mistake later does not read the disk.
+     */
+    private void preferOwn(Runnable then) {
+        if (pool.size() <= 1) {
+            then.run();
+            return;
+        }
+        List<String> texts = new ArrayList<>();
+        for (Stories.Line l : pool) texts.add(l.text);
+        int ticket = ++matching;
+        matchOwn(this, lang, texts, got -> {
+            if (ticket != matching) return;
+            own = got;
+            then.run();
+        });
+    }
+
+    /**
+     * The places of {@code texts} with one of the learner's own words: the words are read here (the screen's
+     * thread), matched on another thread, and {@code done} gets them on the screen's thread, unless the screen
+     * was closed meanwhile. The course is read on that thread too, so that noting a mistake later does not wait
+     * for the disk.
+     */
+    static void matchOwn(Activity a, Lang lang, List<String> texts, java.util.function.Consumer<java.util.Set<Integer>> done) {
+        java.util.Set<String> words = ownWords(a, lang);
+        List<String> copy = new ArrayList<>(texts);
+        android.content.Context app = a.getApplicationContext();
+        new Thread(() -> {
+            java.util.Set<Integer> found;
+            try {
+                Store.course(app);
+                Resolver r = Lexicon.resolver();
+                found = OwnWords.matching(copy, words, w -> r.bases(w, lang));
+            } catch (RuntimeException e) {
+                found = java.util.Collections.emptySet();        // any sentences then, as before
+            }
+            java.util.Set<Integer> got = found;
+            a.runOnUiThread(() -> {
+                if (a.isFinishing() || a.isDestroyed()) return;
+                done.accept(got);
+            });
+        }, "own-words").start();
     }
 
     private final Runnable voiceReady = () -> {
@@ -116,7 +196,7 @@ public final class ShadowingActivity extends Activity {
         voiceAnswered = true;
         if (first && at < queue.size() && last == null) {
             render();
-            say(false);
+            sayFirst();
         }
     };
 
@@ -142,6 +222,8 @@ public final class ShadowingActivity extends Activity {
         out.putLong("seed", seed);
         out.putInt("at", at);
         out.putIntArray("best", best);
+        out.putIntArray("queue", queueIndices());
+        out.putStringArray("missedBest", missedBest);
         // what counts already: a screen made again (turned, or the app reopened) must not count a sentence twice
         out.putIntArray("recorded", recorded);
         out.putBooleanArray("tried", tried);
@@ -180,22 +262,36 @@ public final class ShadowingActivity extends Activity {
         pool = all;
     }
 
+    /** The round's sentences by their place in the pool (built again the same way after a rotation). */
+    private int[] queueIndices() {
+        int[] out = new int[queue.size()];
+        for (int i = 0; i < out.length; i++) out[i] = pool.indexOf(queue.get(i));
+        return out;
+    }
+
     private void start(Bundle saved) {
         scoring++;
         round++;
         queue.clear();
-        for (int i : SentenceDrills.round(pool.size(), Math.min(N, pool.size()), seed)) queue.add(pool.get(i));
+        int[] kept = saved == null ? null : saved.getIntArray("queue");
+        boolean fits = kept != null && kept.length > 0;
+        if (fits) for (int i : kept) if (i < 0 || i >= pool.size()) fits = false;
+        if (fits) for (int i : kept) queue.add(pool.get(i));
+        else for (int i : OwnWords.round(pool.size(), Math.min(N, pool.size()), seed, own)) queue.add(pool.get(i));
         best = new int[queue.size()];
         recorded = new int[queue.size()];
         tried = new boolean[queue.size()];
+        missedBest = new String[queue.size()];
         java.util.Arrays.fill(best, -1);
         at = 0;
         if (saved != null) {
             int[] b = saved.getIntArray("best"), r = saved.getIntArray("recorded");
             boolean[] t = saved.getBooleanArray("tried");
+            String[] mb = saved.getStringArray("missedBest");
             if (b != null && b.length == best.length) best = b;
             if (r != null && r.length == recorded.length) recorded = r;
             if (t != null && t.length == tried.length) tried = t;
+            if (mb != null && mb.length == missedBest.length) missedBest = mb;
             at = Math.max(0, Math.min(saved.getInt("at"), queue.size()));
         }
         last = null;
@@ -206,7 +302,24 @@ public final class ShadowingActivity extends Activity {
             if (w != null && m != null && h != null && m.length == w.size()) last = new Shadowing.Result(w, m, h);
         }
         render();
-        if (saved == null) say(false);
+        if (saved == null) sayFirst();
+    }
+
+    /** A new sentence is said, unless the learner says it first (From Persian). */
+    private void sayFirst() {
+        if (!saysFirst()) say(false);
+    }
+
+    /** The sentence shown is said by the learner before it is heard: From Persian, with a meaning and a recogniser. */
+    private boolean saysFirst() {
+        return last == null && fromMeaningHere();
+    }
+
+    /** From Persian works for the sentence shown: it has a meaning to show, and the phone can listen. */
+    private boolean fromMeaningHere() {
+        if (!fromMeaning || at >= queue.size()) return false;
+        String m = queue.get(at).meaning(explain);
+        return m != null && !m.isEmpty() && canListen();
     }
 
     private void say(boolean slow) {
@@ -229,7 +342,8 @@ public final class ShadowingActivity extends Activity {
         it.putExtra(RecognizerIntent.EXTRA_LANGUAGE, tag);
         it.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, tag);
         it.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
-        it.putExtra(RecognizerIntent.EXTRA_PROMPT, hidden() ? getString(R.string.shadow_prompt_hidden) : queue.get(at).text);
+        it.putExtra(RecognizerIntent.EXTRA_PROMPT, fromMeaningHere() ? queue.get(at).meaning(explain)
+                : hidden() ? getString(R.string.shadow_prompt_hidden) : queue.get(at).text);
         try {
             startActivityForResult(it, SPEECH);
             listening = true;
@@ -303,7 +417,7 @@ public final class ShadowingActivity extends Activity {
             last = r;
             tried[at] = true;
             // a try the app cannot judge (nothing in the sentence it can score) is shown, but neither passes nor fails
-            if (r.judged) best[at] = Math.max(best[at], r.percent);
+            keepBest(at, r);
             if (r.judged && r.percent >= Shadowing.GOOD) Feel.right(page.content);
             // scored after the learner left with Home: it counts now, as the tries before it did in onStop
             if (stopped) record(at);
@@ -311,19 +425,51 @@ public final class ShadowingActivity extends Activity {
             better(at);
             render();
             page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+            // From Persian: said first, now heard as it should be
+            if (fromMeaningHere()) say(false);
             return;
         }
         // turned: the new screen keeps the best scores saved before this try, and counts its own
         if (isChangingConfigurations()) return;
         // the learner moved on (Next, or left the screen) while it was scored: the try still counts for its sentence
         tried[sentence] = true;
-        if (r.judged) best[sentence] = Math.max(best[sentence], r.percent);
+        keepBest(sentence, r);
         // it counts now if the screen will not count it: another sentence is shown, or the screen is gone or
         // stopped (Home: it may be closed in the background); the verdict of one counted already improves
         if (sentence != at || isFinishing() || isDestroyed() || stopped) record(sentence);
         better(sentence);
         // the round's summary is on the screen already: it shows this try too
         if (at >= queue.size() && !isFinishing() && !isDestroyed()) render();
+    }
+
+    /** A judged try's score counts when it is the sentence's best; the words it missed are kept with it. */
+    private void keepBest(int sentence, Shadowing.Result r) {
+        if (!r.judged || sentence >= best.length) return;
+        if (r.percent >= best[sentence] && sentence < missedBest.length) {
+            missedBest[sentence] = android.text.TextUtils.join("\n",
+                    Shadowing.wordsMarked(queue.get(sentence).text, r.marks, Shadowing.MISSED));
+        }
+        best[sentence] = Math.max(best[sentence], r.percent);
+    }
+
+    /**
+     * A sentence said badly: the words of its best try the recogniser did not understand become speaking
+     * mistakes of course words (a few at most; only words with a meaning of their own), for "My mistakes" and
+     * Learn's weak words.
+     */
+    private void noteSpoken(int sentence) {
+        if (sentence >= missedBest.length || missedBest[sentence] == null || missedBest[sentence].isEmpty()) return;
+        Dict d = Lexicon.dict(lang);
+        if (d == null) return;
+        Resolver r = Lexicon.resolver();
+        Course course = Store.course(this);
+        long now = System.currentTimeMillis();
+        boolean any = false;
+        for (String w : SkillNotes.distinct(java.util.Arrays.asList(missedBest[sentence].split("\n")), SkillNotes.MAX_PER_SENTENCE)) {
+            Dict.Entry e = SkillNotes.entry(d, w, r.bases(w, lang));
+            if (e != null && SkillNotes.note(course, lang, d, Lexicon.nouns(), e, null, Course.SPEAKING, now) != null) any = true;
+        }
+        if (any) course.save();
     }
 
     private void next() {
@@ -333,7 +479,7 @@ public final class ShadowingActivity extends Activity {
         last = null;
         render();
         page.scroll.post(() -> page.scroll.scrollTo(0, 0));
-        say(false);
+        sayFirst();
     }
 
     /** The sentence shown counts on the progress page, if tried. */
@@ -350,6 +496,7 @@ public final class ShadowingActivity extends Activity {
         boolean well = best[sentence] >= Shadowing.GOOD;
         recorded[sentence] = well ? SAID_WELL : SAID_BADLY;
         Store.notebook(this).practiced(well, System.currentTimeMillis());
+        if (!well) noteSpoken(sentence);
     }
 
     /**
@@ -397,8 +544,10 @@ public final class ShadowingActivity extends Activity {
             count.setText(getString(R.string.n_of_m, at + 1, queue.size()));
             c.addView(count, Page.full(0, ui.dp(8)));
         }
+        boolean first = saysFirst();
         TextView task = ui.text(14, ui.sub, Ui.REGULAR);
-        task.setText(R.string.shadow_task);
+        task.setText(first ? R.string.shadow_from_task : R.string.shadow_task);
+        task.setLineSpacing(0, 1.2f);
         c.addView(task, Page.full(0, ui.dp(10)));
 
         // the sentence: marked after a try; hidden (until a try) when the learner repeats from the ear
@@ -408,10 +557,15 @@ public final class ShadowingActivity extends Activity {
         card.setBackground(ui.outline(ui.surface, ui.line, 16));
         TextView sentence = ui.text(21, ui.text, Ui.MEDIUM);
         sentence.setLineSpacing(0, 1.25f);
+        String meaning = l.meaning(explain);
         if (last != null) {
             sentence.setText(marked(last));
             sentence.setMovementMethod(LinkMovementMethod.getInstance());
             sentence.setHighlightColor(0);
+        } else if (first) {
+            // From Persian: only the meaning, the sentence comes after the learner's try
+            sentence.setText(meaning);
+            Ui.bidi(sentence);
         } else if (hidden()) {
             sentence.setText(R.string.shadow_hidden);
             sentence.setTextColor(ui.sub);
@@ -420,8 +574,7 @@ public final class ShadowingActivity extends Activity {
             sentence.setText(l.text);
         }
         card.addView(sentence, Page.full());
-        String meaning = l.meaning(explain);
-        if (meaning != null && !meaning.isEmpty() && (!hidden() || last != null)) {
+        if (!first && meaning != null && !meaning.isEmpty() && (!hidden() || last != null)) {
             TextView m = ui.text(14, ui.sub, Ui.REGULAR);
             m.setText(meaning);
             Ui.bidi(m);
@@ -431,7 +584,7 @@ public final class ShadowingActivity extends Activity {
 
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        boolean voice = voiceAnswered && Speech.has(lang);
+        boolean voice = voiceAnswered && Speech.has(lang) && !first;
         if (voice) {
             View play = ui.actionPill(Icons.Kind.PLAY, getString(R.string.listen_again));
             play.setOnClickListener(v -> say(false));
@@ -440,15 +593,31 @@ public final class ShadowingActivity extends Activity {
             slowly.setOnClickListener(v -> say(true));
             row.addView(slowly, gap());
         }
+        // From Persian: the learner says it from the meaning (needs a meaning and the recogniser)
+        String m0 = l.meaning(explain);
+        if (canListen() && m0 != null && !m0.isEmpty()) {
+            TextView from = ui.pill(getString(fromMeaning ? R.string.shadow_from_off
+                    : store.explainLang() == Lang.FA ? R.string.shadow_from_fa : R.string.shadow_from_meaning), fromMeaning);
+            from.setMinHeight(ui.dp(48));
+            from.setOnClickListener(v -> {
+                fromMeaning = !fromMeaning;
+                getPreferences(MODE_PRIVATE).edit().putBoolean("fromMeaning", fromMeaning).apply();
+                Speech.stop();
+                render();
+                // back to repeating: the sentence is heard; From Persian: the learner speaks first
+                if (last == null) sayFirst();
+            });
+            row.addView(from, row.getChildCount() > 0 ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         // without a voice the text cannot be hidden: there would be nothing to repeat
-        if (!noVoice()) {
+        if (!noVoice() && !fromMeaningHere()) {
             TextView hide = ui.pill(getString(hideText ? R.string.shadow_show : R.string.shadow_hide), false);
             hide.setOnClickListener(v -> {
                 hideText = !hideText;
                 getPreferences(MODE_PRIVATE).edit().putBoolean("hide", hideText).apply();
                 render();
             });
-            row.addView(hide, voice ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            row.addView(hide, row.getChildCount() > 0 ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         if (row.getChildCount() > 0) {
             android.widget.HorizontalScrollView rowScroll = new android.widget.HorizontalScrollView(this);
@@ -525,6 +694,48 @@ public final class ShadowingActivity extends Activity {
             legend.setText(R.string.shadow_legend);
             c.addView(legend, Page.full(0, ui.dp(14)));
         }
+        soundTip(c);
+    }
+
+    /**
+     * A missed word with a sound Persian speakers find hard (ü, sch, z, th, w …): that sound's tip, in the
+     * explanation language, and a button that opens its sound pairs.
+     */
+    private void soundTip(LinearLayout c) {
+        List<SoundPairs.Group> all = SoundPairsActivity.groups();
+        if (all == null || all.isEmpty() || last == null || at >= queue.size()) return;
+        List<String> missed = Shadowing.wordsMarked(queue.get(at).text, last.marks, Shadowing.MISSED);
+        if (missed.isEmpty()) return;
+        java.util.Map<String, SoundPairs.Group> mine = new java.util.HashMap<>();
+        for (SoundPairs.Group g : SoundPairs.of(all, lang)) mine.put(g.id, g);
+        SoundTips.Tip tip = SoundTips.pick(missed, lang, mine.keySet());
+        if (tip == null) return;
+        SoundPairs.Group g = mine.get(tip.group);
+        boolean fa = store.explainLang() == Lang.FA;
+        String how = fa ? g.how : SoundTips.english(g.id);
+        if (how.isEmpty()) how = g.how;
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(ui.round(ui.surface, 16));
+        box.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        TextView head = ui.text(14, ui.accent, Ui.MEDIUM);
+        head.setText(getString(R.string.shadow_sound_tip, tip.word, fa ? g.nameFa : g.name));
+        Ui.bidi(head);
+        box.addView(head, Page.full());
+        TextView t = ui.text(14, ui.text, Ui.REGULAR);
+        t.setText(how);
+        t.setLineSpacing(0, 1.25f);
+        if (fa || Text.hasPersian(how)) Ui.bidi(t);
+        box.addView(t, Page.full(ui.dp(6), 0));
+        TextView go = ui.pill(getString(R.string.shadow_practise_sound, g.name), false);
+        go.setMinHeight(ui.dp(48));
+        String key = g.lang.code + "/" + g.id;
+        go.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, SoundPairsActivity.class)
+                .putExtra(SoundPairsActivity.EXTRA_GROUP, key))));
+        LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        gp.topMargin = ui.dp(10);
+        box.addView(go, gp);
+        c.addView(box, Page.full(0, ui.dp(14)));
     }
 
     /**

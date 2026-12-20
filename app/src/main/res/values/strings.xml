@@ -153,6 +153,7 @@
     <string name="rm_now_you_know">Here it is – it comes back soon</string>
     <string name="rm_note_article">the article is “%1$s”</string>
     <string name="rm_note_form">the sentence needs another form of the word</string>
+    <string name="rm_note_plural">Plural is always die: %1$s</string>
     <string name="section_offline">Without internet</string>
     <string name="offline_translation">Translate without internet</string>
     <string name="offline_hint">Used only when Google and MyMemory cannot be reached. Plainer than the online translation: one translation, no meanings.</string>
@@ -330,6 +331,7 @@
     <string name="word_family">Word family</string>
     <string name="picture_of">Picture: %1$s. Tap to enlarge</string>
     <string name="picture_credit">Picture: %1$s (Wikimedia Commons)</string>
+    <string name="review_picture">Picture of %1$s</string>
     <string name="topic_see_all">%1$s · see all %2$d</string>
     <string name="topic_count">%1$d words</string>
     <string name="lesson_summary">Summary</string>
@@ -1289,4 +1291,150 @@
     <string name="permission_off_title">Permission turned off</string>
     <string name="mic_denied_forever">Recording yourself needs the microphone, and the phone will not ask again. Allow Microphone in Trilingo\'s app settings, then tap Record again.</string>
     <string name="open_settings">Open settings</string>
+    <string name="recall_ask">Do you remember it?</string>
+    <string name="recall_ask_hint">This saved word is due for review. Think of its meaning, then tap Show.</string>
+    <string name="recall_show">Show</string>
+    <string name="recall_did_you">Did you know it?</string>
+    <string name="recall_not_yet">Not yet</string>
+    <string name="recall_knew">I knew it</string>
+    <string name="recall_knew_short">Knew it</string>
+    <string name="recall_well_done">Well done: you will see it again later.</string>
+    <string name="recall_again_soon">It comes back soon in your review.</string>
+    <string name="recall_check">Check my words</string>
+    <string name="recall_check_intro">Do you still know them? Think of the meaning, then tap to check.</string>
+    <string name="recall_tap_meaning">Show meaning</string>
+    <string name="recall_tap_meaning_desc">Show the meaning of %1$s</string>
+    <string name="recall_saved_review">Saved to review</string>
+    <string name="recall_none">Words you look up in this text are checked here.</string>
+    <string name="word_sheet_parts">Word parts: %1$s</string>
+    <string name="letter_folder">Official letters</string>
+    <string name="letter_term_save_desc">Save %1$s to the notebook</string>
+    <string name="letter_term_saved_desc">%1$s is saved</string>
+    <string name="dialogue_tap_word_or_line">Tap a word to see its meaning, or tap next to the words to see what the whole line means.</string>
+    <string name="dialogue_save_lines">Save these lines</string>
+    <string name="dialogue_lines_saved">Lines saved</string>
+    <plurals name="dialogue_lines_saved_n">
+        <item quantity="one">%1$d line saved to “%2$s”</item>
+        <item quantity="other">%1$d lines saved to “%2$s”</item>
+    </plurals>
+    <!-- grammar: guess first, now you, saving sentences, cheat-sheet test, placement brush-up, writing phrases -->
+    <string name="lesson_kind_guess">Guess first</string>
+    <string name="lesson_guess_title">Guess, then see why</string>
+    <string name="lesson_guess_note">You haven\'t learned this yet: just guess. It doesn\'t count.</string>
+    <string name="lesson_guess_see_why">Let\'s see why</string>
+    <string name="lesson_now_you">Now you</string>
+    <string name="lesson_now_you_task">Write one sentence about yourself in %1$s with this rule.</string>
+    <string name="lesson_now_you_hint">Your sentence</string>
+    <string name="lesson_now_you_note">Optional: it doesn\'t count in your score.</string>
+    <string name="lesson_now_you_offline">Checked offline: the app\'s own rules found no mistake. Connect to the internet for a full check.</string>
+    <string name="lesson_now_you_save">Save for review</string>
+    <string name="lesson_now_you_saved">Added to review</string>
+    <string name="save_sentence">Save for review</string>
+    <string name="unsave_sentence">Remove from review</string>
+    <string name="sentence_unsaved">Removed from review</string>
+    <string name="saved_to_review">Added to review</string>
+    <string name="cheat_test_on">Test me</string>
+    <string name="cheat_test_off">Show all</string>
+    <string name="cheat_test_how">The key forms are covered. Say each one to yourself, then tap it to see it. Tap it again if you didn\'t know it.</string>
+    <string name="cheat_test_hidden">Covered form. Tap to see it.</string>
+    <string name="cheat_test_knew_desc">%1$s, knew it. Tap if you didn\'t.</string>
+    <string name="cheat_test_missed_desc">%1$s, didn\'t know it. Tap if you did.</string>
+    <string name="cheat_test_count">Knew it: %1$d · Didn\'t: %2$d · Still covered: %3$d</string>
+    <string name="cheat_test_done">All shown: you knew %1$d of %2$d.</string>
+    <string name="cheat_test_again">Cover all again</string>
+    <string name="gx_placement_brush_up">To brush up</string>
+    <string name="gx_placement_brush_up_note">You got a question from these lessons wrong, so they aren\'t marked as known yet.</string>
+    <plurals name="writing_phrases_used">
+        <item quantity="one">You used %1$d of %2$d useful phrase</item>
+        <item quantity="other">You used %1$d of %2$d useful phrases</item>
+    </plurals>
+    <string name="writing_phrase_used_desc">Used: %1$s</string>
+    <string name="writing_phrases_tip">Try one more of the useful phrases: exams like to see them.</string>
+    <!-- My mistakes: a new sentence with the same rule -->
+    <string name="mx_fresh_note">A new sentence with the same rule</string>
+    <string name="mx_then_fresh">Right! Next: a new sentence with the same rule</string>
+    <string name="mx_cleared_fresh">Right with a new sentence too: off the list!</string>
+    <string name="mx_once_right_fresh">Right once. Get a new sentence with the same rule right too, and it comes off the list.</string>
+    <!-- Word order: why -->
+    <string name="order_out_of_place">out of place</string>
+    <string name="order_the_verb">The conjugated verb: %1$s</string>
+    <!-- Phrases: cover -->
+    <string name="phrases_cover">Cover</string>
+    <string name="phrases_uncover">Uncover</string>
+    <string name="phrases_cover_desc">Cover the sentences: say each one from its meaning first</string>
+    <string name="phrases_uncover_desc">Show all sentences again</string>
+    <string name="phrases_cover_how">Say each sentence aloud from its meaning, then tap Show to see and hear it.</string>
+    <string name="phrases_show">Show</string>
+    <string name="phrases_show_desc">Show the sentence for: %1$s</string>
+    <!-- Shadowing: from Persian, sound tips -->
+    <string name="shadow_from_fa">From Persian</string>
+    <string name="shadow_from_meaning">From the meaning</string>
+    <string name="shadow_from_off">Repeat after the voice</string>
+    <string name="shadow_from_task">Say this sentence aloud from its meaning. Then you hear it and see how close you were.</string>
+    <string name="shadow_sound_tip">Sound tip for “%1$s”: %2$s</string>
+    <string name="shadow_practise_sound">Practise %1$s</string>
+    <!-- Listen and write: asked again -->
+    <string name="dictation_again_n">Once more · %1$d</string>
+    <string name="dictation_hint">Hint: %1$s</string>
+    <string name="dictation_hint_desc">Hint: the letters you missed are shown as gaps. Listen and write it again.</string>
+    <string name="dictation_again_score">Second try: %1$d of %2$d right</string>
+    <!-- Learn: examples, gender tips, sentences with a gap, listening, the difference, reading -->
+    <string name="learn_example">In a sentence</string>
+    <string name="learn_gender_tip">Gender tip</string>
+    <string name="learn_ask_gap_choose">Which word fills the gap?</string>
+    <string name="learn_ask_gap_write">Type the missing %1$s word</string>
+    <string name="learn_gap_desc">Sentence with a gap: %1$s</string>
+    <string name="learn_ask_listen">Listen: what does it mean?</string>
+    <string name="learn_listen_again">Listen again</string>
+    <string name="learn_listen_hidden">You only hear the word here. Tap Listen again to hear it again.</string>
+    <string name="learn_chose_meaning">You chose «%1$s»: that is the meaning of %2$s.</string>
+    <string name="learn_chose_word">You chose «%1$s»: that means %2$s.</string>
+    <string name="learn_diff_label">Your answer:</string>
+    <string name="learn_diff_desc">You wrote %1$s. Right: %2$s.</string>
+    <string name="learn_step_read">Read: %1$s (%2$d of today\'s words)</string>
+    <!-- Review: der/die/das, retyping a missed word, the plural, saying the word, the session's end -->
+    <string name="rv_article_hint">der, die or das? Choose, then show the answer.</string>
+    <string name="rv_article_chip">%1$s</string>
+    <string name="rv_article_chip_on">%1$s, chosen</string>
+    <string name="rv_article_right">Right: %1$s</string>
+    <string name="rv_article_wrong">It is %1$s – not %2$s</string>
+    <string name="rv_note_no_article">type the article too: %1$s</string>
+    <string name="rv_type_with_article">Type it with der, die or das</string>
+    <string name="rv_type_plural">Type the plural</string>
+    <string name="rv_plural_hint">Plural · %1$s</string>
+    <string name="rv_plural_question">die … ?</string>
+    <string name="rv_say_hint">Say the word in %1$s</string>
+    <string name="rv_say_now">Say it</string>
+    <string name="rv_heard_right">Right – heard “%1$s”</string>
+    <string name="rv_retype">Type it once, looking at the card – it sticks better.</string>
+    <string name="rv_retype_skip">Skip</string>
+    <string name="rv_retype_as">Type it as shown: %1$s</string>
+    <string name="rv_retype_article">Type the article too: %1$s</string>
+    <string name="rv_retype_again_as">Not quite – type it as shown: %1$s</string>
+    <string name="rv_heard_try">Heard “%1$s”. Try again.</string>
+    <string name="rv_say_sentence">Listen to the sentence</string>
+    <string name="rv_say_sentence_slow">Listen to the sentence slowly</string>
+    <plurals name="rv_recap_title">
+        <item quantity="one">%d word to watch</item>
+        <item quantity="other">%d words to watch</item>
+    </plurals>
+    <string name="rv_recap_type">Type these again now</string>
+    <string name="rv_recap_note">Practice only: their review times stay as they are (they come back soon anyway).</string>
+    <string name="rv_drill_progress">Typing %1$d / %2$d</string>
+    <string name="rv_drill_done">%1$d of %2$d right</string>
+    <!-- Word of the day: guess first, yesterday's word -->
+    <string name="day_show_meaning">Guess first, then tap to see the meaning</string>
+    <string name="day_yesterday">Yesterday: %1$s – remember it?</string>
+    <string name="day_yesterday_reveal">Yesterday: %1$s – tap to see the meaning</string>
+    <string name="day_add_review">Add to review</string>
+    <string name="day_added_review">Added to review</string>
+    <!-- Reminder: a question from a due word -->
+    <string name="reminder_ask_de">Was heißt „%1$s“ auf Deutsch?</string>
+    <string name="reminder_ask_en">What is «%1$s» in English?</string>
+    <string name="reminder_show">Show</string>
+    <string name="reminder_review_now">Review now</string>
+    <string name="reminder_answer">%1$s = %2$s</string>
+    <!-- Progress: memory strength -->
+    <string name="progress_memory">Remembered well (21+ days): %1$d · Fragile: %2$d · Hard words you got right this week: %3$d</string>
+    <string name="progress_memory_note">How long each word stays in memory, from your reviews. Fragile words come back sooner.</string>
 </resources>

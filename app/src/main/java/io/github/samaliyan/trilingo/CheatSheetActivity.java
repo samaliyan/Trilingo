@@ -20,6 +20,8 @@ import java.util.List;
  * Cheat sheets ({@link CheatSheets}): without {@link #EXTRA_SHEET} the list of a language's sheets (German |
  * English tabs), with it one sheet — its tables and tips on one page, and the full lessons at the end. Captions,
  * tips and titles follow the explanation language of the grammar (the button in the bar changes it).
+ * "Test me" on a sheet covers the tables' key cells ({@link TableQuiz}): tap one to see it, again if it was not
+ * known; a count at the end (nothing is kept).
  */
 public final class CheatSheetActivity extends Activity {
     /** The sheet to show (its id); none = the list. */
@@ -32,6 +34,14 @@ public final class CheatSheetActivity extends Activity {
     private LinearLayout list, tabs;
     private final TextView[] tab = new TextView[2];
     private String sheetId;
+    /** "Test me" is on: the tables' key cells are covered. */
+    private boolean testing;
+    /** In a test, per table of the sheet (in order): which cells are covered and each cell's state. */
+    private final List<boolean[][]> masks = new java.util.ArrayList<>();
+    private final List<int[][]> states = new java.util.ArrayList<>();
+    /** The states as kept over a rotation, until the tables are drawn again. */
+    private String[] keptStates;
+    private TextView counter;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -39,6 +49,10 @@ public final class CheatSheetActivity extends Activity {
         ui = Ui.of(this);
         ui.applyWindow(this);
         sheetId = getIntent().getStringExtra(EXTRA_SHEET);
+        if (saved != null) {
+            testing = saved.getBoolean("testing");
+            keptStates = saved.getStringArray("testStates");
+        }
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -110,6 +124,38 @@ public final class CheatSheetActivity extends Activity {
                 if (!isDestroyed()) render();
             }));
         }
+    }
+
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putBoolean("testing", testing);
+        String[] kept = new String[states.size()];
+        for (int i = 0; i < kept.length; i++) kept[i] = encode(states.get(i));
+        out.putStringArray("testStates", kept);
+    }
+
+    /** A table's cell states as text: one digit per cell, rows separated by "/". */
+    private static String encode(int[][] st) {
+        StringBuilder b = new StringBuilder();
+        for (int r = 0; r < st.length; r++) {
+            if (r > 0) b.append('/');
+            for (int x : st[r]) b.append((char) ('0' + x));
+        }
+        return b.toString();
+    }
+
+    /** {@link #encode}'s text back into {@code into} when it has the same shape; false when it has not. */
+    private static boolean decode(String s, int[][] into) {
+        if (s == null) return false;
+        String[] rows = s.split("/", -1);
+        if (rows.length != into.length) return false;
+        for (int r = 0; r < rows.length; r++) if (rows[r].length() != into[r].length) return false;
+        for (int r = 0; r < rows.length; r++)
+            for (int c = 0; c < rows[r].length(); c++) {
+                int x = rows[r].charAt(c) - '0';
+                into[r][c] = x == TableQuiz.KNEW || x == TableQuiz.MISSED ? x : TableQuiz.HIDDEN;
+            }
+        return true;
     }
 
     @Override protected void onRestart() {
@@ -189,6 +235,25 @@ public final class CheatSheetActivity extends Activity {
         TextView lv = ui.line(13, ui.sub, Ui.REGULAR);
         lv.setText(getString(R.string.cheat_levels, s.level, s.lang == Lang.DE ? getString(R.string.grammar_german) : getString(R.string.grammar_english)));
         list.addView(lv, Page.full(ui.dp(2), ui.dp(4)));
+        // test me: the key cells covered
+        TextView test = ui.pill(getString(testing ? R.string.cheat_test_off : R.string.cheat_test_on), !testing);
+        test.setOnClickListener(v -> {
+            testing = !testing;
+            states.clear();
+            masks.clear();
+            keptStates = null;
+            render();
+        });
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        tp.topMargin = ui.dp(8);
+        list.addView(test, tp);
+        if (testing) {
+            TextView how = ui.text(14, ui.sub, Ui.REGULAR);
+            how.setText(R.string.cheat_test_how);
+            how.setLineSpacing(0, 1.25f);
+            list.addView(how, Page.full(ui.dp(8), 0));
+        }
+        int table = 0;
         for (CheatSheets.Block b : s.blocks) {
             if (b.table) {
                 String cap = b.caption(explain);
@@ -197,12 +262,43 @@ public final class CheatSheetActivity extends Activity {
                     GrammarViews.show(c, cap, explain);
                     list.addView(c, Page.full(ui.dp(18), ui.dp(8)));
                 }
-                View table = GrammarTable.build(this, ui, b.rows, b.marked, false, Integer.MAX_VALUE, null);
-                ((LinearLayout.LayoutParams) table.getLayoutParams()).topMargin = cap.isEmpty() ? ui.dp(14) : 0;
-                list.addView(table);
+                View tv;
+                if (testing) {
+                    if (table >= states.size()) {
+                        boolean[][] mask = TableQuiz.hidden(b.rows, b.marked);
+                        int[][] st = new int[mask.length][];
+                        for (int r = 0; r < mask.length; r++) st[r] = new int[mask[r].length];
+                        if (keptStates != null && table < keptStates.length) decode(keptStates[table], st);
+                        masks.add(mask);
+                        states.add(st);
+                    }
+                    tv = GrammarTable.build(this, ui, b.rows, b.marked, false, Integer.MAX_VALUE, null, masks.get(table),
+                            states.get(table), this::count);
+                } else {
+                    tv = GrammarTable.build(this, ui, b.rows, b.marked, false, Integer.MAX_VALUE, null);
+                }
+                table++;
+                ((LinearLayout.LayoutParams) tv.getLayoutParams()).topMargin = cap.isEmpty() ? ui.dp(14) : 0;
+                list.addView(tv);
             } else {
                 list.addView(tip(b.tip(explain), explain), Page.full(ui.dp(12), 0));
             }
+        }
+        keptStates = null;
+        if (testing) {
+            counter = ui.text(16, ui.text, Ui.MEDIUM);
+            counter.setLineSpacing(0, 1.25f);
+            counter.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            list.addView(counter, Page.full(ui.dp(18), 0));
+            count();
+            TextView again = ui.pill(getString(R.string.cheat_test_again), false);
+            again.setOnClickListener(v -> {
+                for (int[][] st : states) for (int[] row : st) java.util.Arrays.fill(row, TableQuiz.HIDDEN);
+                render();
+            });
+            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+            ap.topMargin = ui.dp(10);
+            list.addView(again, ap);
         }
         Grammar g = Lexicon.grammar();
         if (g == null || s.see.isEmpty()) return;
@@ -214,6 +310,25 @@ public final class CheatSheetActivity extends Activity {
             any = true;
             list.addView(GrammarViews.row(this, ui, l, explain, false, v -> GrammarViews.open(this, l)));
         }
+    }
+
+    /** The test's count: knew it, didn't, still covered (all shown: how many were known). */
+    private void count() {
+        if (counter == null) return;
+        int knew = 0, missed = 0, left = 0;
+        for (int t = 0; t < states.size(); t++) {
+            boolean[][] mask = masks.get(t);
+            int[][] st = states.get(t);
+            for (int r = 0; r < mask.length; r++)
+                for (int c = 0; c < mask[r].length; c++) {
+                    if (!mask[r][c]) continue;
+                    if (st[r][c] == TableQuiz.KNEW) knew++;
+                    else if (st[r][c] == TableQuiz.MISSED) missed++;
+                    else left++;
+                }
+        }
+        counter.setText(left == 0 ? getString(R.string.cheat_test_done, knew, knew + missed)
+                : getString(R.string.cheat_test_count, knew, missed, left));
     }
 
     /** A short tip: an accent line at the start, the text. */

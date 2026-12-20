@@ -111,6 +111,7 @@ public final class WritingActivity extends Activity {
             recheck = saved.getString("checked");
         }
         page = new Page(this, ui, getString(R.string.writing_title));
+        page.root.addView(buildUndoBar());             // "Removed from review · Undo" after a star is tapped off
         String id = getIntent().getStringExtra(EXTRA_TASK);
         load(this, () -> {
             if (isFinishing() || isDestroyed()) return;
@@ -145,6 +146,7 @@ public final class WritingActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (undoBar != null) undoBar.removeCallbacks(hideUndo);
         handler.removeCallbacksAndMessages(null);
         generation++;
         super.onDestroy();
@@ -289,7 +291,11 @@ public final class WritingActivity extends Activity {
             TextView t = ui.text(15, ui.text, Ui.MEDIUM);
             t.setText(p.text);
             GrammarViews.direction(t, task.lang);
-            phrases.addView(ui.withSpeaker(t, p.text, task.lang), Page.full(ui.dp(6), 0));
+            LinearLayout line = new LinearLayout(this);
+            line.setGravity(Gravity.CENTER_VERTICAL);
+            line.addView(ui.withSpeaker(t, p.text, task.lang), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            line.addView(saveButton(p), new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+            phrases.addView(line, Page.full(ui.dp(6), 0));
             TextView fa = ui.text(14, ui.sub, Ui.REGULAR);
             fa.setText(task.lang == Lang.DE && !p.en.equals(p.text) ? p.fa + "\n" + p.en : p.fa);
             GrammarViews.direction(fa, Lang.FA);
@@ -398,6 +404,92 @@ public final class WritingActivity extends Activity {
         String again = recheck;
         recheck = null;
         if (again != null && again.equals(text.getText().toString().trim())) check();
+    }
+
+    /**
+     * A star that saves a useful phrase for Review, with its translation; again: taken off, with Undo (the card's
+     * review progress comes back with it).
+     */
+    private android.widget.ImageButton saveButton(WritingTasks.Phrase p) {
+        Notebook nb = Store.notebook(this);
+        Lang l = task.lang;
+        // the back of the card: the translation in the explanation language (the phrase's English for an English
+        // speaker learning German), else the Persian
+        String back = store.explainLang() == Lang.EN && l == Lang.DE && !p.en.isEmpty() ? p.en : p.fa;
+        boolean was = nb.isSaved(l, p.text);
+        android.widget.ImageButton star = ui.iconButton(was ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent,
+                getString(was ? R.string.unsave_sentence : R.string.save_sentence));
+        star.setOnClickListener(v -> {
+            boolean now = !nb.isSaved(l, p.text);
+            if (now) {
+                nb.save(l, p.text, back, "", System.currentTimeMillis());
+                android.widget.Toast.makeText(this, R.string.saved_to_review, android.widget.Toast.LENGTH_SHORT).show();
+            } else {
+                Notebook.Removed removed = nb.remove(l, p.text, System.currentTimeMillis());
+                if (removed != null) showUndo(getString(R.string.sentence_unsaved), () -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    nb.undoRemove(removed);
+                    starState(star, nb.isSaved(l, p.text));
+                });
+            }
+            starState(star, now);
+        });
+        return star;
+    }
+
+    private void starState(android.widget.ImageButton star, boolean saved) {
+        star.setImageDrawable(Icons.of(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent));
+        star.setContentDescription(getString(saved ? R.string.unsave_sentence : R.string.save_sentence));
+    }
+
+    // ------------------------------------------------------------------ Undo
+
+    private LinearLayout undoBar;
+    private TextView undoText;
+    private Runnable undoAction;
+    private final Runnable hideUndo = () -> {
+        if (undoBar != null) undoBar.setVisibility(View.GONE);
+        undoAction = null;
+    };
+
+    /** Shows {@code text} with Undo for 8 seconds (as in Saved words). */
+    private void showUndo(String text, Runnable undo) {
+        undoText.setText(text);
+        undoAction = undo;
+        undoBar.setVisibility(View.VISIBLE);
+        Feel.appear(undoBar);
+        undoBar.announceForAccessibility(text);
+        undoBar.removeCallbacks(hideUndo);
+        undoBar.postDelayed(hideUndo, 8000);
+    }
+
+    private View buildUndoBar() {
+        undoBar = new LinearLayout(this);
+        undoBar.setGravity(Gravity.CENTER_VERTICAL);
+        undoBar.setPadding(ui.dp(18), ui.dp(4), ui.dp(6), ui.dp(4));
+        undoBar.setMinimumHeight(ui.dp(52));
+        undoBar.setBackground(ui.round(ui.dark ? 0xFFE6E9EE : 0xFF232A33, 14));
+        undoText = ui.line(14, ui.dark ? 0xFF12161C : 0xFFF2F4F7, Ui.REGULAR);
+        undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView undo = ui.text(14, ui.dark ? 0xFF2563EB : 0xFF7AB0FF, Ui.MEDIUM);
+        undo.setText(R.string.undo);
+        undo.setGravity(Gravity.CENTER);
+        undo.setMinHeight(ui.dp(48));
+        undo.setMinWidth(ui.dp(48));
+        undo.setPadding(ui.dp(14), 0, ui.dp(14), 0);
+        undo.setBackground(ui.ripple(null, 0));
+        undo.setOnClickListener(v -> {
+            Runnable r = undoAction;
+            hideUndo.run();
+            if (r != null) r.run();
+        });
+        undoBar.addView(undo);
+        undoBar.setVisibility(View.GONE);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(ui.sidePadding(640, 12), 0, ui.sidePadding(640, 12), ui.dp(12));
+        undoBar.setLayoutParams(lp);
+        return undoBar;
     }
 
     private void count() {
@@ -523,6 +615,29 @@ public final class WritingActivity extends Activity {
             line.setContentDescription(getString(cov[i] ? R.string.writing_point_yes : R.string.writing_point_no, t.points.get(i).text));
             GrammarViews.direction(line, t.lang);
             results.addView(line, Page.full(ui.dp(4), 0));
+        }
+        // the useful phrases used
+        if (!t.phrases.isEmpty()) {
+            boolean[] used = WritingCheck.phrasesUsed(t, s);
+            int n = 0;
+            for (boolean u : used) if (u) n++;
+            TextView ph = ui.text(16, ui.text, Ui.MEDIUM);
+            ph.setText(getResources().getQuantityString(R.plurals.writing_phrases_used, t.phrases.size(), n, t.phrases.size()));
+            results.addView(ph, Page.full(ui.dp(14), ui.dp(2)));
+            for (int i = 0; i < used.length; i++) {
+                if (!used[i]) continue;
+                TextView line = ui.text(15, green, Ui.REGULAR);
+                line.setText("✓  " + t.phrases.get(i).text);
+                line.setContentDescription(getString(R.string.writing_phrase_used_desc, t.phrases.get(i).text));
+                GrammarViews.direction(line, t.lang);
+                results.addView(line, Page.full(ui.dp(4), 0));
+            }
+            if (n < used.length) {
+                TextView tip = ui.text(13, ui.sub, Ui.REGULAR);
+                tip.setText(R.string.writing_phrases_tip);
+                tip.setLineSpacing(0, 1.2f);
+                results.addView(tip, Page.full(ui.dp(4), 0));
+            }
         }
         TextView formHead = ui.text(16, ui.text, Ui.MEDIUM);
         formHead.setText(R.string.writing_form);

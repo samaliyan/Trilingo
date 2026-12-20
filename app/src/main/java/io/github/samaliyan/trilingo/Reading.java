@@ -512,6 +512,216 @@ final class Reading {
         return out;
     }
 
+    /**
+     * A page cut into its sentences for reading aloud one by one (the sentence said is marked): where each starts
+     * and ends in {@code text}, without the spaces around it. A sentence longer than {@code max} characters is cut
+     * at a space. A full stop of a short form or a number does not end a sentence ("z. B.", "Dr. Meier",
+     * "am 3. Mai", "10.000 Euro", "20.12.2026"): each piece is said on its own, and "am 3." alone was read wrongly.
+     * The short forms are those of the text's language {@code lang} (null: German's): German "mind." and "Hr."
+     * do not keep an English "…changed her mind. Her heart…" in one sentence.
+     */
+    static List<int[]> sentenceRanges(String text, int max, Lang lang) {
+        List<int[]> out = new ArrayList<>();
+        if (text == null || max <= 0) return out;
+        int n = text.length(), a = 0, i = 0;
+        while (i < n) {
+            char c = text.charAt(i);
+            if (c == '\n') {                           // a line's end always ends a sentence
+                addCut(out, text, a, i, max);
+                a = ++i;
+                continue;
+            }
+            if (ENDS.indexOf(c) < 0) {
+                i++;
+                continue;
+            }
+            int j = i;
+            while (j < n && ENDS.indexOf(text.charAt(j)) >= 0) j++;
+            int signs = j - i;
+            while (j < n && CLOSERS.indexOf(text.charAt(j)) >= 0) j++;      // „Komm.“ keeps its quote
+            if (sentenceEnds(text, a, i, signs, j, lang)) {
+                addCut(out, text, a, j, max);
+                a = j;
+            }
+            i = j;
+        }
+        addCut(out, text, a, n, max);
+        return out;
+    }
+
+    /** As {@link #sentenceRanges(String, int, Lang)} for a German text (or one of no known language). */
+    static List<int[]> sentenceRanges(String text, int max) {
+        return sentenceRanges(text, max, null);
+    }
+
+    private static final String ENDS = ".!?…", CLOSERS = "\"“”»«')]";
+    /** German short forms written with a full stop that do not end a sentence (lower case, without the stop). */
+    private static final java.util.Set<String> GERMAN_SHORT = new java.util.HashSet<>(java.util.Arrays.asList(
+            "abs", "abt", "allg", "bd", "bspw", "bsp", "bzgl", "bzw", "ca", "dipl", "dr", "ebd", "ehem", "evtl", "exkl",
+            "fr", "frl", "geb", "gegr", "gem", "gest", "ggf", "hbf", "hr", "hrn", "inkl", "insb", "insbes",
+            "jh", "jhd", "kap", "lt", "mind", "mio", "mrd", "nr", "pkt", "prof", "sog", "st", "std", "str", "tel",
+            "tsd", "vgl", "zb", "zzgl", "zt", "ua", "dh", "od",
+            // not "Jan." or "Max.": names that end sentences ("Ich heiße Jan. Ich…")
+            "feb", "mär", "apr", "jun", "jul", "aug", "sep", "sept", "okt", "nov", "dez",
+            "mo", "di", "mi", "sa",
+            // English titles in a German text ("Mr. Bean"): no German word, they end no sentence
+            "mr", "mrs", "ms", "jr", "sr", "vs", "approx", "dept", "fig", "eg", "ie"));
+    /** English short forms (titles before a name, mostly): "Mr. Brown", "St. Mary's". "etc." ends one. */
+    private static final java.util.Set<String> ENGLISH_SHORT = new java.util.HashSet<>(java.util.Arrays.asList(
+            "mr", "mrs", "ms", "dr", "prof", "st", "jr", "sr", "vs", "approx", "dept", "fig", "mt", "sgt", "capt",
+            "lt", "col", "rev", "eg", "ie"));
+    /** Words before a number with a full stop that make it an ordinal ("am 3. Mai", "der 2. Platz"); not "bis 17.". */
+    private static final java.util.Set<String> BEFORE_ORDINAL = new java.util.HashSet<>(java.util.Arrays.asList(
+            "am", "im", "vom", "zum", "zur", "beim", "ab", "seit", "der", "die", "das", "den", "dem", "des",
+            "jeden", "jedem", "jede", "ihr", "ihre", "ihren", "ihrem", "sein", "seine", "seinen", "seinem",
+            "mein", "meine", "meinen", "meinem", "dein", "deine", "deinen", "unser", "unsere", "unseren"));
+    /** Nouns after a number with a full stop that make it an ordinal ("W. Lindner, 2. Stock", "3. OG"). */
+    private static final java.util.Set<String> ORDINAL_NOUNS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "stock", "og", "etage", "obergeschoss", "klasse", "mal", "platz", "tag", "woche", "monat", "jahrhundert",
+            "jahrtausend", "liga", "stelle", "runde", "kapitel", "teil", "lektion", "semester", "staffel", "auflage",
+            "geburtstag", "hälfte", "reihe", "preis", "quartal", "halbjahr", "schuljahr", "lehrjahr", "advent",
+            "weltkrieg", "person"));
+    private static final java.util.Set<String> MONTHS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "januar", "jänner", "februar", "märz", "april", "mai", "juni", "juli", "august", "september",
+            "oktober", "november", "dezember", "jan", "feb", "mär", "apr", "jun", "jul", "aug", "sep", "sept",
+            "okt", "nov", "dez"));
+    /**
+     * Words a sentence often begins with (German and English, lower case): a capital letter with a full stop
+     * before one ends the sentence ("Ich nehme Vitamin C. Das hilft."); before a name it is an initial.
+     */
+    private static final java.util.Set<String> STARTERS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines", "es", "er",
+            "sie", "wir", "ihr", "ich", "du", "man", "dann", "danach", "darum", "deshalb", "dort", "da", "hier",
+            "heute", "morgen", "gestern", "jetzt", "nun", "auch", "aber", "und", "oder", "doch", "so", "wie", "was",
+            "wo", "wer", "wann", "warum", "wohin", "woher", "bitte", "danke", "ja", "nein", "nicht", "kein", "keine",
+            "mein", "meine", "dein", "deine", "sein", "seine", "unser", "unsere", "dieser", "diese", "dieses",
+            "jeder", "jede", "jedes", "alle", "viele", "am", "im", "zum", "zur", "um", "in", "an", "auf", "mit",
+            "von", "bei", "nach", "für", "vor", "seit", "ab", "immer", "oft",
+            "später", "zuerst", "zuletzt", "endlich", "schließlich", "plötzlich", "leider", "vielleicht", "trotzdem",
+            "außerdem", "also", "dafür", "dabei",
+            "the", "a", "an", "it", "its", "he", "she", "we", "they", "i", "you", "this", "that", "these", "those",
+            "there", "then", "but", "and", "or", "now", "here", "what", "when", "where", "why", "who", "how",
+            "please", "thanks", "yes", "no", "my", "his", "her", "our", "their", "your", "one", "after", "before",
+            "today", "tomorrow", "later", "first", "finally", "suddenly"));
+
+    /**
+     * Whether the signs at {@code i} (then quotes up to {@code j}) end the sentence begun at {@code a}: not
+     * before a letter in lower case ("ca. um acht", "Wohin? fragte er") or with no space after them ("10.000",
+     * "z.B."); a lone full stop not after an initial ("z. B.", "J. Meier", see {@link #initial}), a known short
+     * form ("Dr.", "Nr.") or a German ordinal or date ("am 3. Mai", "20.12."). "usw." and "etc." end one before
+     * a capital, and so does a word with an apostrophe ("I don't. She does.", "Das gibt’s. Das…").
+     */
+    private static boolean sentenceEnds(String text, int a, int i, int signs, int j, Lang lang) {
+        int n = text.length();
+        if (j >= n) return true;
+        if (!Character.isWhitespace(text.charAt(j))) return false;
+        int k = j;
+        while (k < n && text.charAt(k) != '\n' && Character.isWhitespace(text.charAt(k))) k++;
+        if (k >= n || text.charAt(k) == '\n') return true;
+        if (Character.isLowerCase(text.charAt(k))) return false;
+        if (signs != 1 || text.charAt(i) != '.') return true;
+        int w = wordStart(text, a, i);
+        if (w == i) return true;
+        String word = text.substring(w, i);
+        boolean english = lang == Lang.EN;
+        // an English number with a full stop is no ordinal ("Chapter 3. Then…")
+        if (word.chars().allMatch(Character::isDigit)) return english || !ordinal(text, a, w, word, k);
+        if (word.chars().anyMatch(Character::isDigit)) return true;              // "B2." ends one
+        if (word.length() == 1) return !initial(text, a, w, k, english);
+        return !(english ? ENGLISH_SHORT : GERMAN_SHORT).contains(word.toLowerCase(Locale.ROOT));
+    }
+
+    /**
+     * Where the word just before {@code i} starts: its letters and digits, with an apostrophe inside it ("don't",
+     * "Tom's", "gibt’s"; a scan stopping at the apostrophe took "t." for an initial).
+     */
+    private static int wordStart(String text, int a, int i) {
+        int w = i;
+        while (w > a) {
+            char c = text.charAt(w - 1);
+            if (Character.isLetterOrDigit(c)) w--;
+            else if ((c == '\'' || c == '’') && w < i && w - 2 >= a && Character.isLetter(text.charAt(w - 2))) w--;
+            else break;
+        }
+        return w;
+    }
+
+    private static boolean space(char c) {
+        return c == ' ' || c == '\t' || c == '\u00A0';
+    }
+
+    /**
+     * Whether a single letter with a full stop at {@code w} (the next word at {@code k}) is a short form or an
+     * initial, and does not end the sentence: a small one ("z. B.", "d. h.", "e.g."; not "p.m."), one next to
+     * another ("z. B.", "P.S.", "J. R. Smith"), or a capital at the sentence's start or after a capitalised word
+     * and before a name ("W. Lindner", "Anna M. Meier"). One after a word in small letters or a number ("Die
+     * Größe ist M."), one before a word a sentence begins with ("in Größe M. Die Jacke…", "Vitamin C. Das hilft.")
+     * and the English "I." ("So do I. Then…") end it.
+     */
+    private static boolean initial(String text, int a, int w, int k, boolean english) {
+        int n = text.length();
+        char c = text.charAt(w);
+        if (Character.isLowerCase(c)) {
+            // "a.m." and "p.m." end a sentence before a capital, as "usw." does
+            boolean clock = c == 'm' && w - 2 >= a && text.charAt(w - 1) == '.'
+                    && (text.charAt(w - 2) == 'a' || text.charAt(w - 2) == 'p')
+                    && (w - 3 < a || !Character.isLetter(text.charAt(w - 3)));
+            return !clock;
+        }
+        if (english && c == 'I') return false;
+        // another initial just before it ("z. B.", "P.S.") or just after it ("J. R. Smith")
+        int p = w;
+        while (p > a && space(text.charAt(p - 1))) p--;
+        if (p - 2 >= a && text.charAt(p - 1) == '.' && Character.isLetter(text.charAt(p - 2))
+                && (p - 3 < a || !Character.isLetter(text.charAt(p - 3)))) return true;
+        if (k + 1 < n && Character.isLetter(text.charAt(k)) && text.charAt(k + 1) == '.'
+                && (k + 2 >= n || !Character.isLetter(text.charAt(k + 2)))) return true;
+        // after a word in small letters or a number it is a size, a grade, a vitamin… ("Die Größe ist M.")
+        if (p > a && Character.isLetterOrDigit(text.charAt(p - 1)) && !Character.isUpperCase(text.charAt(wordStart(text, a, p))))
+            return false;
+        // before a name it is an initial; before "Das", "Then"… the sentence's end
+        int e = k;
+        while (e < n && Character.isLetter(text.charAt(e))) e++;
+        return e > k && Character.isUpperCase(text.charAt(k)) && !STARTERS.contains(text.substring(k, e).toLowerCase(Locale.ROOT));
+    }
+
+    /** A number {@code word} at {@code w} with a full stop is an ordinal or a part of a date (the next word at {@code k}). */
+    private static boolean ordinal(String text, int a, int w, String word, int k) {
+        if (word.length() > 3) return false;                                     // "im Jahr 2026." ends one
+        int e = k;
+        while (e < text.length() && Character.isLetter(text.charAt(e))) e++;
+        String next = text.substring(k, e).toLowerCase(Locale.ROOT);
+        if (word.length() <= 2 && MONTHS.contains(next)) return true;
+        if (ORDINAL_NOUNS.contains(next)) return true;                            // "2. Stock", "3. OG", "das 1. Mal"
+        // "20.12." is a date
+        if (word.length() <= 2 && w - 2 >= a && text.charAt(w - 1) == '.' && Character.isDigit(text.charAt(w - 2))) return true;
+        int p = w;
+        while (p > a && Character.isWhitespace(text.charAt(p - 1))) p--;
+        int q = p;
+        while (q > a && Character.isLetter(text.charAt(q - 1))) q--;
+        return p < w && q < p && BEFORE_ORDINAL.contains(text.substring(q, p).toLowerCase(Locale.ROOT));
+    }
+
+    /** A sentence from {@code a} to {@code b}, a very long one cut at spaces into pieces of at most {@code max}. */
+    private static void addCut(List<int[]> out, String text, int a, int b, int max) {
+        while (b - a > max) {
+            int cut = text.lastIndexOf(' ', a + max);
+            if (cut <= a) cut = a + max;
+            addRange(out, text, a, cut);
+            a = cut;
+        }
+        addRange(out, text, a, b);
+    }
+
+    private static void addRange(List<int[]> out, String text, int a, int b) {
+        while (a < b && Character.isWhitespace(text.charAt(a))) a++;
+        while (b > a && Character.isWhitespace(text.charAt(b - 1))) b--;
+        boolean letters = false;
+        for (int i = a; i < b && !letters; i++) letters = Character.isLetterOrDigit(text.charAt(i));
+        if (!letters) return;
+        out.add(new int[]{a, b});
+    }
+
     private static void addChunk(List<String> out, String s) {
         String t = s.trim();
         if (!t.isEmpty()) out.add(t);
@@ -600,15 +810,79 @@ final class Reading {
         return n;
     }
 
-    /** The sentence around a place in a text (for a word saved from it). */
+    /** As {@link #sentenceAt(String, int, Lang)} for a German text (or one of no known language). */
     static String sentenceAt(String text, int at) {
-        if (at < 0 || at >= text.length()) return "";
-        int start = at, end = at;
-        while (start > 0 && ".!?…\n".indexOf(text.charAt(start - 1)) < 0) start--;
-        while (end < text.length() && ".!?…\n".indexOf(text.charAt(end)) < 0) end++;
-        if (end < text.length() && text.charAt(end) != '\n') end++;
-        String s = text.substring(start, end).trim();
-        return s.length() > 300 ? "" : s;
+        return sentenceAt(text, at, null);
+    }
+
+    /**
+     * The sentence around a place in a text (for a word saved from it), its ends as in {@link #sentenceRanges}
+     * ("Ich esse Obst, z. B. Äpfel." whole, not "Äpfel."); "" when it is very long.
+     */
+    static String sentenceAt(String text, int at, Lang lang) {
+        if (text == null || at < 0 || at >= text.length()) return "";
+        // only its line (a line's end ends a sentence), and at most 1000 signs on each side: a sentence cut
+        // off there is longer than any kept
+        int from = Math.max(text.lastIndexOf('\n', at - 1) + 1, at - 1000);
+        int to = text.indexOf('\n', at);
+        to = Math.min(to < 0 ? text.length() : to, at + 1000);
+        String line = text.substring(from, to);
+        for (int[] r : sentenceRanges(line, line.length() + 1, lang)) {
+            if (from + r[1] <= at) continue;
+            if (from + r[0] > at) return "";                                    // a space or a sign between two
+            String s = line.substring(r[0], r[1]);
+            return s.length() > 300 ? "" : s;
+        }
+        return "";
+    }
+
+    /** As {@link #sentenceWith(String, String, Lang)} for a German text (or one of no known language). */
+    static String sentenceWith(String text, String word) {
+        return sentenceWith(text, word, null);
+    }
+
+    /**
+     * The first sentence of {@code text} that has {@code word} as a whole word (any letter case: "Termin" in
+     * "Ihr Termin ist am…"), for a word saved from the text; "" when none (or the sentence is very long).
+     */
+    static String sentenceWith(String text, String word, Lang lang) {
+        if (text == null || word == null || word.trim().isEmpty()) return "";
+        String w = word.trim();
+        Matcher m = Pattern.compile("(?<![\\p{L}\\p{N}])" + Pattern.quote(w) + "(?![\\p{L}\\p{N}])",
+                Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE).matcher(text);
+        while (m.find()) {
+            String s = sentenceAt(text, m.start(), lang);
+            if (!s.isEmpty()) return s;
+        }
+        return "";
+    }
+
+    /**
+     * Whether a saved word tapped while reading asks first "Do you remember it?" (its meaning hidden, the answer
+     * its review): it has a meaning, was reviewed at least once and is due. A word saved a moment ago is new,
+     * due at once: it was asked about and its "I knew it" counted as a review.
+     */
+    static boolean recallDue(Notebook.Card c, long now) {
+        return c != null && c.saved && c.back != null && !c.back.isEmpty() && c.reps > 0 && c.due <= now;
+    }
+
+    /**
+     * "Not yet" for a word looked up while reading: a word not saved is saved (with its sentence) to review it;
+     * a saved word reviewed before is answered "Again" once, so it comes back soon (a new one is in the next
+     * review already). Whether the notebook changed.
+     */
+    static boolean notYet(Notebook nb, Lang lang, String word, String meaning, String folder, String sentence,
+                          String translation, long now) {
+        Notebook.Card c = nb.get(lang, word);
+        if (c != null && c.saved) {
+            if (c.reps == 0) return false;
+            nb.answer(c, Notebook.AGAIN, now);
+            return true;
+        }
+        if (meaning == null || meaning.isEmpty()) return false;
+        c = nb.save(lang, word, meaning, folder, now);
+        if (sentence != null && !sentence.isEmpty()) nb.setExample(c, sentence, translation);
+        return true;
     }
 
     /** The text's language: German or English, by which word list knows more of its words (null: neither). */

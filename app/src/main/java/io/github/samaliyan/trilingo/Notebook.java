@@ -690,6 +690,13 @@ final class Notebook {
         save();
     }
 
+    /** Every card reviewed at least once (saved or a recent word's), for the memory counts on Progress. */
+    List<Card> reviewed() {
+        List<Card> out = new ArrayList<>();
+        for (Card c : cards.values()) if (c.reps > 0) out.add(c);
+        return out;
+    }
+
     /** Number of reviewed words that are not due for at least three weeks ("learned"). */
     int learned() {
         int n = 0;

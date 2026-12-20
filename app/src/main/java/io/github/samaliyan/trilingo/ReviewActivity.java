@@ -33,6 +33,22 @@ public final class ReviewActivity extends Activity {
     private Page page;
     private final List<Notebook.Card> queue = new ArrayList<>();
     private int done, total;
+    /** The way the card on the screen is asked ({@link ReviewModes}: also PLURAL and SPEAK in Mixed). */
+    private int curMode;
+    /** The words answered "Again" this session, in order, for the summary at its end (key → card). */
+    private final java.util.LinkedHashMap<String, Notebook.Card> missed = new java.util.LinkedHashMap<>();
+    /** The short typing round of the missed words (not graded), or null; where it is, and how many were right. */
+    private List<Notebook.Card> drill;
+    private int drillAt, drillRight;
+    /** The speech recogniser's answer comes to this request. */
+    private static final int SPEECH = 71;
+    /** Whether the phone has a speech recogniser (asked once). */
+    private Boolean canHear;
+    /** Where "Heard … try again" is shown on the card being said. */
+    private TextView heardLine;
+    /** Whether the course (My mistakes) has been read; until then mistakes wait in {@link #courseWaiting}. */
+    private boolean courseReady;
+    private final List<Runnable> courseWaiting = new ArrayList<>();
 
     /** Answers and saved words change what the Word card widget shows. */
     @Override protected void onPause() {
@@ -47,6 +63,20 @@ public final class ReviewActivity extends Activity {
         nb = Store.notebook(this);
         page = new Page(this, ui, getString(R.string.review));
         Speech.warmUp(this);        // the app-wide voice (one engine, so voices of two screens do not overlap)
+        // opened by the reminder's "Review now": its notification has done its work
+        if (saved == null && getIntent().getBooleanExtra(Reminder.EXTRA_FROM_REMINDER, false)) Reminder.cancel(this);
+        // the course, read away from the screen's thread (a fresh process from the widget or the reminder has
+        // not read course.json yet): a mistake made meanwhile is noted once it is read. No view is touched, so
+        // this also runs when the screen has closed meanwhile: a mistake made is not lost.
+        android.content.Context app = getApplicationContext();
+        new Thread(() -> {
+            Store.course(app);
+            runOnUiThread(() -> {
+                courseReady = true;
+                for (Runnable r : courseWaiting) r.run();
+                courseWaiting.clear();
+            });
+        }, "course").start();
         // the word lists decide which recent words are real words: loaded first (at once when already loaded);
         // meanwhile a word that something is coming, not a blank page (start() clears it)
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
@@ -168,6 +198,8 @@ public final class ReviewActivity extends Activity {
     private void start(boolean anyway) {
         queue.clear();
         done = 0;
+        missed.clear();
+        drill = null;
         long now = System.currentTimeMillis();
         queue.addAll(hardOnly() ? nb.hardDue(folder(), anyway ? Long.MAX_VALUE : now, SESSION)
                 : nb.due(folder(), lang(), recent(), anyway ? Long.MAX_VALUE : now, SESSION));
@@ -179,6 +211,7 @@ public final class ReviewActivity extends Activity {
     }
 
     private void empty() {
+        shown++;
         LinearLayout c = page.content;
         c.removeAllViews();
         page.title.setText(R.string.review);
@@ -195,6 +228,7 @@ public final class ReviewActivity extends Activity {
         h.setGravity(Gravity.CENTER);
         h.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), 0);
         c.addView(h, Page.full());
+        if (done > 0 && !missed.isEmpty()) c.addView(recap(), Page.full(ui.dp(20), 0));
         View grammar = grammarCard();
         if (grammar != null) c.addView(grammar, Page.full(ui.dp(24), 0));
         if (hardOnly() ? nb.hardDue(folder(), Long.MAX_VALUE, 1).isEmpty()
@@ -218,7 +252,7 @@ public final class ReviewActivity extends Activity {
     /** Back from today's grammar review: the summary without its card. */
     @Override protected void onRestart() {
         super.onRestart();
-        if (queue.isEmpty() && page != null && Lexicon.grammar() != null) empty();
+        if (queue.isEmpty() && drill == null && page != null && Lexicon.grammar() != null) empty();
     }
 
     /**
@@ -248,7 +282,7 @@ public final class ReviewActivity extends Activity {
         return b;
     }
 
-    private LinearLayout card(Notebook.Card c) {
+    private LinearLayout card(Notebook.Card c, boolean front) {
         page.title.setText(getString(R.string.review_progress, done + 1, total));
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -267,13 +301,22 @@ public final class ReviewActivity extends Activity {
         word.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
         box.addView(word, Page.full(ui.dp(14), 0));
         Nouns n = Lexicon.nouns();
-        if (c.lang == Lang.DE && n != null && !c.word.isEmpty() && Character.isUpperCase(c.word.charAt(0))) {
+        // the front of a flashcard keeps the article to itself: it is chosen (der, die or das) before the back
+        if (!front && c.lang == Lang.DE && n != null && !c.word.isEmpty() && Character.isUpperCase(c.word.charAt(0))) {
             Nouns.Info info = n.lookup(c.word);
             if (info != null && info.genders.size() == 1) {
+                String a = Nouns.article(info.genders.get(0));
                 TextView art = ui.text(16, ui.sub, Ui.MEDIUM);
-                art.setText(Nouns.article(info.genders.get(0)) + " " + info.noun);
+                art.setText(colored(a, info.noun));
                 art.setGravity(Gravity.CENTER);
                 box.addView(art, Page.full(ui.dp(4), 0));
+                String pl = curMode == ReviewModes.PLURAL ? ReviewModes.pluralOf(c.word, n) : null;
+                if (pl != null) {
+                    TextView plural = ui.text(15, ui.sub, Ui.REGULAR);
+                    plural.setText(new android.text.SpannableStringBuilder(getString(R.string.plural)).append(": die ").append(pl));
+                    plural.setGravity(Gravity.CENTER);
+                    box.addView(plural, Page.full(ui.dp(2), 0));
+                }
             }
         }
         if (Speech.canSpeak(c.lang)) {
@@ -282,6 +325,14 @@ public final class ReviewActivity extends Activity {
             box.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         }
         return box;
+    }
+
+    /** "der Tisch" with the article in its colour (der blue, die red, das green, as everywhere in the app). */
+    private CharSequence colored(String article, String noun) {
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(article);
+        b.setSpan(new android.text.style.ForegroundColorSpan(MainActivity.articleColor(article, ui.dark)), 0, b.length(), 0);
+        b.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, b.length(), 0);
+        return b.append(' ').append(noun);
     }
 
     /** Tapped: said, or the app's message when there is no voice for the language. */
@@ -360,6 +411,8 @@ public final class ReviewActivity extends Activity {
 
     private void front() {
         if (queue.isEmpty()) return;
+        shown++;
+        heardLine = null;
         Notebook.Card c = queue.get(0);
         LinearLayout content = page.content;
         content.removeAllViews();
@@ -368,23 +421,38 @@ public final class ReviewActivity extends Activity {
         if (scopes != null) content.addView(scopes, Page.full(0, ui.dp(4)));
         if (done == 0) content.addView(modeRow(), Page.full(ui.dp(4), ui.dp(4)));
         boolean sentence = cloze(c) != null || (!noSentence.contains(c.key()) && online() && c.lang != Lang.FA);
-        int m = ReviewModes.forCard(mode(), c, Speech.has(c.lang), sentence);
+        Nouns nouns = Lexicon.nouns();
+        String plural = c.lang == Lang.DE ? ReviewModes.pluralOf(c.word, nouns) : null;
+        int m = ReviewModes.forCard(mode(), c, Speech.has(c.lang), sentence, plural != null,
+                c.lang != Lang.FA && canHear());
+        curMode = m;
         if (m == ReviewModes.SENTENCE && cloze(c) == null) {
             findSentence(c);
             return;
         }
         View front;
-        if (m == ReviewModes.FLASH) front = card(c);
+        if (m == ReviewModes.FLASH) front = card(c, true);
         else if (m == ReviewModes.LISTEN) front = listenCard(c);
         else if (m == ReviewModes.SENTENCE) front = sentenceCard(c, cloze(c));
+        else if (m == ReviewModes.PLURAL) front = pluralCard(c, nouns);
         else front = meaningCard(c);
         content.addView(front, Page.full(ui.dp(8), 0));
         Feel.appear(front);
+        if (m == ReviewModes.SPEAK) {
+            sayRow(c, content);
+            return;
+        }
         if (ReviewModes.typed(m)) {
             ReviewModes.Cloze z = m == ReviewModes.SENTENCE ? cloze(c) : null;
-            content.addView(answerRow(c, z == null ? c.word : z.answer, z == null ? null : c.word),
-                    Page.full(ui.dp(16), 0));
+            String expected = m == ReviewModes.PLURAL ? plural : z == null ? c.word : z.answer;
+            content.addView(answerRow(c, expected, z == null ? null : c.word, m), Page.full(ui.dp(16), 0));
             if (m == ReviewModes.LISTEN) speak(c);
+            return;
+        }
+        // a German noun's flashcard: der, die or das first, then the back
+        String article = m == ReviewModes.FLASH && c.lang == Lang.DE ? ReviewModes.articleOf(c.word, nouns) : null;
+        if (article != null) {
+            articleChips(c, article, content);
             return;
         }
         TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
@@ -395,6 +463,199 @@ public final class ReviewActivity extends Activity {
         show.setOnClickListener(v -> back(Notebook.GOOD, null, 0));
         content.addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
         ((LinearLayout.LayoutParams) show.getLayoutParams()).topMargin = ui.dp(20);
+    }
+
+    // ------------------------------------------------------------------ der, die, das
+
+    /**
+     * Under a German noun's flashcard: der, die, das to choose (48dp each, in their colours), then "Show answer".
+     * Right: Good is suggested; wrong: the right one with the rule that would have told it, and Again.
+     */
+    private void articleChips(Notebook.Card c, String article, LinearLayout content) {
+        TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
+        hint.setText(R.string.rv_article_hint);
+        hint.setGravity(Gravity.CENTER);
+        content.addView(hint, Page.full(ui.dp(16), 0));
+        LinearLayout row = new LinearLayout(this);
+        TextView show = ui.pill(getString(R.string.show_answer), true);
+        String[] chosen = {null};
+        List<TextView> chips = new ArrayList<>();
+        Runnable paint = () -> {
+            for (TextView chip : chips) {
+                String a = chip.getText().toString();
+                int color = MainActivity.articleColor(a, ui.dark);
+                boolean on = a.equals(chosen[0]);
+                chip.setBackground(ui.ripple(on ? ui.round(color, 18) : ui.outline(ui.surface, color, 18), 18));
+                chip.setTextColor(on ? Ui.onColor(color) : color);
+                chip.setSelected(on);
+                chip.setContentDescription(getString(on ? R.string.rv_article_chip_on : R.string.rv_article_chip, a));
+            }
+            show.setEnabled(chosen[0] != null);
+            show.setAlpha(chosen[0] != null ? 1f : 0.45f);
+        };
+        for (String a : Course.ARTICLES) {
+            TextView chip = ui.text(17, ui.text, Ui.MEDIUM);
+            chip.setText(a);
+            chip.setGravity(Gravity.CENTER);
+            chip.setMinHeight(ui.dp(48));
+            chip.setClickable(true);
+            chip.setFocusable(true);
+            chip.setOnClickListener(v -> {
+                chosen[0] = a;
+                Feel.tick(v);
+                paint.run();
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
+            if (!chips.isEmpty()) lp.leftMargin = ui.dp(10);
+            row.addView(chip, lp);
+            chips.add(chip);
+        }
+        content.addView(row, Page.full(ui.dp(12), 0));
+        paint.run();
+        // once: a quick double tap would count the mistake twice
+        show.setOnClickListener(Ui.once(v -> {
+            if (chosen[0] == null) return;
+            String noun = article + " " + c.word;
+            if (chosen[0].equals(article)) {
+                Feel.right(v);
+                back(Notebook.GOOD, getString(R.string.rv_article_right, noun), green());
+            } else {
+                Feel.wrong(v);
+                mistake(c, Course.ARTICLE, false);
+                back(Notebook.AGAIN, getString(R.string.rv_article_wrong, noun, chosen[0]), ui.danger, genderRule(c.word), null, null);
+            }
+        }));
+        content.addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        ((LinearLayout.LayoutParams) show.getLayoutParams()).topMargin = ui.dp(16);
+    }
+
+    /**
+     * Why a German noun has its gender, in the explanation language: its ending's rule, an exception, the last
+     * part of a compound, or "learn it with its article" (see {@link ReviewGender}). Null for no known noun.
+     */
+    private String genderRule(String word) {
+        Nouns n = Lexicon.nouns();
+        String w = SentenceFinder.stripArticle(word, Lang.DE);
+        if (n == null || ReviewModes.singular(w, n) == null) return null;       // no noun, or a plural form
+        Compounds.Split split = null;
+        try {
+            Resolver r = Lexicon.resolver();
+            split = r == null || r.compounds == null ? null : r.compounds.split(w, true);
+        } catch (RuntimeException | StackOverflowError x) {
+            split = null;                                   // no compound line then
+        }
+        Words de = Lexicon.words(Lang.DE);
+        Dict dict = Lexicon.dict(Lang.DE);
+        return ReviewGender.forWord(w, n, split, de, dict, GenderTip.infinitive(dict, de), new Store(this).explainLang() == Lang.FA);
+    }
+
+    // ------------------------------------------------------------------ the plural, and saying the word
+
+    /** "das Haus → die ___?": a well-known German noun asked as its plural (Mixed). */
+    private LinearLayout pluralCard(Notebook.Card c, Nouns nouns) {
+        page.title.setText(getString(R.string.review_progress, done + 1, total));
+        LinearLayout box = frontBox();
+        TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
+        meta.setText(getString(R.string.rv_plural_hint, c.lang.label));
+        box.addView(meta);
+        TextView w = ui.text(28, ui.text, Ui.MEDIUM);
+        String a = ReviewModes.articleOf(c.word, nouns);
+        w.setText(colored(a == null ? "" : a, c.word));
+        w.setGravity(Gravity.CENTER);
+        box.addView(w, Page.full(ui.dp(14), 0));
+        TextView q = ui.text(22, ui.sub, Ui.MEDIUM);
+        q.setText(R.string.rv_plural_question);
+        q.setGravity(Gravity.CENTER);
+        box.addView(q, Page.full(ui.dp(6), 0));
+        TextView m = ui.text(15, ui.sub, Ui.REGULAR);
+        m.setText(WordQuiz.shown(c.back));
+        Ui.bidi(m);
+        m.setGravity(Gravity.CENTER);
+        m.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        box.addView(m, Page.full(ui.dp(10), 0));
+        return box;
+    }
+
+    /** Whether the phone has speech recognition (the Say mode is left out without it). */
+    private boolean canHear() {
+        if (canHear == null) {
+            android.content.Intent it = new android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            canHear = it.resolveActivity(getPackageManager()) != null;
+        }
+        return canHear;
+    }
+
+    /** Under the meaning: "Say it" (the speech recogniser), the line for what was heard, and "I don't know". */
+    private void sayRow(Notebook.Card c, LinearLayout content) {
+        TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
+        hint.setText(getString(R.string.rv_say_hint, c.lang.label));
+        hint.setGravity(Gravity.CENTER);
+        content.addView(hint, Page.full(ui.dp(16), 0));
+        LinearLayout mic = ui.actionPill(Icons.Kind.MIC, getString(R.string.rv_say_now));
+        mic.setOnClickListener(v -> listenFor(c));
+        LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        mp.gravity = Gravity.CENTER_HORIZONTAL;
+        mp.topMargin = ui.dp(12);
+        content.addView(mic, mp);
+        TextView heard = ui.text(15, ui.danger, Ui.MEDIUM);
+        heard.setGravity(Gravity.CENTER);
+        heard.setVisibility(View.GONE);
+        heard.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        content.addView(heard, Page.full(ui.dp(10), 0));
+        heardLine = heard;
+        TextView skip = ui.text(14, ui.accent, Ui.MEDIUM);
+        skip.setText(R.string.rm_dont_know);
+        skip.setGravity(Gravity.CENTER);
+        skip.setMinHeight(ui.dp(48));
+        skip.setOnClickListener(Ui.once(v -> back(Notebook.AGAIN, getString(R.string.rm_now_you_know), ui.sub, null,
+                typed -> ReviewModes.check(c.word, null, typed, c.lang, Lexicon.nouns()), Text.clean(c.word))));
+        content.addView(skip, Page.full(ui.dp(4), 0));
+    }
+
+    /** Starts the phone's speech recognition in the card's language; its answer comes to {@link #onActivityResult}. */
+    @SuppressWarnings("deprecation")
+    private void listenFor(Notebook.Card c) {
+        android.content.Intent it = new android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        if (it.resolveActivity(getPackageManager()) == null) {
+            android.widget.Toast.makeText(this, R.string.voice_unavailable, android.widget.Toast.LENGTH_LONG).show();
+            return;
+        }
+        String tag = c.lang == Lang.DE ? "de-DE" : "en-US";
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, tag);
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, tag);
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, WordQuiz.shown(c.back));
+        sayingGen = shown;
+        try {
+            startActivityForResult(it, SPEECH);
+        } catch (RuntimeException e) {
+            android.widget.Toast.makeText(this, R.string.voice_unavailable, android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** The front the speech recogniser was started on (its answer counts only while that card is shown). */
+    private int sayingGen = -1;
+
+    @SuppressWarnings("deprecation")
+    @Override protected void onActivityResult(int request, int result, android.content.Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != SPEECH || result != RESULT_OK || data == null || queue.isEmpty() || sayingGen != shown
+                || curMode != ReviewModes.SPEAK || heardLine == null) return;
+        List<String> heard = data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
+        if (heard == null || heard.isEmpty()) return;
+        Notebook.Card c = queue.get(0);
+        WordQuiz.Question q = new WordQuiz.Question(WordQuiz.SAY, c.lang, "", "", c.word,
+                ReviewModes.sayable(c.word, c.lang, Lexicon.nouns()), new ArrayList<>(), c.word);
+        int v = WordQuiz.heard(q, heard);
+        if (v == WordQuiz.WRONG) {
+            heardLine.setText(getString(R.string.rv_heard_try, heard.get(0)));     // no speaker here: no "listen"
+            heardLine.setVisibility(View.VISIBLE);
+            Feel.wrong(heardLine);
+            return;
+        }
+        Feel.right(heardLine);
+        back(Notebook.GOOD, getString(R.string.rv_heard_right, heard.get(0)), green());
     }
 
     /** A real sentence with the word, from Tatoeba, kept on the card; without one the card is typed instead. */
@@ -501,13 +762,64 @@ public final class ReviewActivity extends Activity {
     }
 
     /** The field to type the word in, with Check; "I don't know" shows the answer as wrong. */
-    private View answerRow(Notebook.Card c, String expected, String base) {
+    private View answerRow(Notebook.Card c, String expected, String base, int m) {
+        // meaning first: a German noun is typed with its article (it is learned with it)
+        String article = m == ReviewModes.TYPE && c.lang == Lang.DE ? ReviewModes.articleOf(expected, Lexicon.nouns()) : null;
+        boolean needArticle = article != null;
+        // what typing it once more after a miss asks for: what this judge wants ("der Tisch", "die Häuser")
+        String form = ReviewModes.retypeForm(expected, m, article);
+        java.util.function.Function<String, Dictation.Result> judge = m == ReviewModes.PLURAL
+                ? typed -> ReviewModes.checkPlural(expected, typed)
+                : typed -> ReviewModes.check(expected, base, typed, c.lang, Lexicon.nouns(), needArticle);
+        return typeRow(getString(needArticle ? R.string.rv_type_with_article : m == ReviewModes.PLURAL ? R.string.rv_type_plural
+                : R.string.rm_type_word), R.string.rm_dont_know, typed -> {
+            hideKeyboard(page.content);
+            Dictation.Result r = judge.apply(typed);
+            boolean ok = r.grade == Dictation.Grade.RIGHT;
+            if (ok) Feel.right(page.content);
+            else Feel.wrong(page.content);
+            String msg = ok ? getString(R.string.correct)
+                    : r.grade == Dictation.Grade.ALMOST ? getString(R.string.almost, note(r.note))
+                    : youTyped(typed, r);
+            String explain = null;
+            if (r.grade == Dictation.Grade.WRONG && m != ReviewModes.PLURAL) {
+                String con = contrastFor(c, typed);
+                if (con != null) msg = msg + "\n" + con;
+            }
+            if (ReviewModes.articleMiss(r)) {
+                explain = genderRule(expected);
+                mistake(c, Course.ARTICLE, false);
+            } else if (m == ReviewModes.PLURAL && !ok) {
+                // not a Course mistake (FORM is practised for verbs only, so it would never clear): the noun
+                // goes to the plural drill's missed words, asked first in its next round
+                pluralMissed(c);
+            } else if (r.grade == Dictation.Grade.ALMOST && !ReviewModes.NOTE_FORM.equals(r.note)) {
+                mistake(c, Course.SPELLING, true);              // a slip: capital, umlaut, one letter
+            } else if (r.grade == Dictation.Grade.WRONG && m == ReviewModes.LISTEN) {
+                // heard, but not written; "das Kinder" for "Kinder" is an article slip, not spelling
+                boolean plural = r.note != null && r.note.startsWith(ReviewModes.NOTE_PLURAL);
+                mistake(c, plural ? Course.ARTICLE : Course.SPELLING, false);
+            }
+            int color = ok ? green() : r.grade == Dictation.Grade.ALMOST ? ui.accent : ui.danger;
+            back(ReviewModes.suggested(r), msg, color, explain, r.grade == Dictation.Grade.WRONG ? judge : null, form);
+            return true;
+        }, () -> {
+            hideKeyboard(page.content);
+            back(Notebook.AGAIN, getString(R.string.rm_now_you_know), ui.sub, null, judge, form);
+        });
+    }
+
+    /**
+     * A field to type in with Check, and a link under it ("I don't know", "Skip"). {@code check} gets the typed
+     * text (never empty) and says whether it is done; after that, and after the link, the row does nothing more.
+     */
+    private View typeRow(String hint, int linkText, java.util.function.Predicate<String> check, Runnable link) {
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         android.widget.EditText in = new android.widget.EditText(this);
-        in.setHint(R.string.rm_type_word);
+        in.setHint(hint);
         in.setHintTextColor(ui.sub);
         in.setTextColor(ui.text);
         ui.textSize(in, 18);
@@ -516,18 +828,20 @@ public final class ReviewActivity extends Activity {
         in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
         in.setBackground(ui.outline(ui.bg, ui.line, 12));
         in.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
-        in.setContentDescription(getString(R.string.rm_type_word));
+        in.setMinHeight(ui.dp(48));
+        in.setContentDescription(hint);
         row.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView check = ui.pill(getString(R.string.check), true);
+        TextView ok = ui.pill(getString(R.string.check), true);
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
         cp.leftMargin = ui.dp(10);
-        row.addView(check, cp);
+        row.addView(ok, cp);
         col.addView(row, Page.full());
         TextView skip = ui.text(14, ui.accent, Ui.MEDIUM);
-        skip.setText(R.string.rm_dont_know);
-        skip.setPadding(ui.dp(4), ui.dp(14), ui.dp(4), ui.dp(8));
+        skip.setText(linkText);
+        skip.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
+        skip.setMinHeight(ui.dp(48));
         skip.setGravity(Gravity.CENTER);
-        col.addView(skip, Page.full());
+        col.addView(skip, Page.full(ui.dp(6), 0));
         boolean[] went = {false};
         Runnable run = () -> {
             if (went[0]) return;
@@ -538,18 +852,9 @@ public final class ReviewActivity extends Activity {
                 return;
             }
             went[0] = true;
-            hideKeyboard(in);
-            Dictation.Result r = ReviewModes.check(expected, base, typed, c.lang, Lexicon.nouns());
-            boolean ok = r.grade == Dictation.Grade.RIGHT;
-            if (ok) Feel.right(col);
-            else Feel.wrong(col);
-            CharSequence msg = ok ? getString(R.string.correct)
-                    : r.grade == Dictation.Grade.ALMOST ? getString(R.string.almost, note(r.note))
-                    : getString(R.string.rm_you_typed, typed.trim());
-            int color = ok ? green() : r.grade == Dictation.Grade.ALMOST ? ui.accent : ui.danger;
-            back(ReviewModes.suggested(r.grade), msg, color);
+            if (!check.test(typed)) went[0] = false;
         };
-        check.setOnClickListener(v -> run.run());
+        ok.setOnClickListener(v -> run.run());
         in.setOnEditorActionListener((v, id, ev) -> {
             run.run();
             return true;
@@ -557,15 +862,81 @@ public final class ReviewActivity extends Activity {
         skip.setOnClickListener(v -> {
             if (went[0]) return;
             went[0] = true;
-            hideKeyboard(in);
-            back(Notebook.AGAIN, getString(R.string.rm_now_you_know), ui.sub);
+            link.run();
         });
         in.requestFocus();
         in.postDelayed(() -> {
             android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-            if (im != null && !isDestroyed()) im.showSoftInput(in, 0);
+            if (im != null && !isDestroyed() && in.isAttachedToWindow()) im.showSoftInput(in, 0);
         }, 200);
         return col;
+    }
+
+    /**
+     * A wrong typed word that is another word (a saved card, or in the dictionary): "Hause = home · Haus =
+     * house", so the two are told apart. Null when it is no word known.
+     */
+    private String contrastFor(Notebook.Card c, String typed) {
+        String t = Text.clean(typed);
+        if (c.lang == Lang.DE) t = t.replaceFirst("(?i)^(der|die|das) ", "");
+        if (t.isEmpty() || t.split(" ").length > 3) return null;
+        String meaning = null;
+        Notebook.Card other = nb.get(c.lang, t);
+        if (other == null && c.lang == Lang.DE) other = nb.get(c.lang, Lexicon.germanCase(t));
+        if (other != null && !other.key().equals(c.key()) && !other.back.isEmpty()) meaning = firstSense(WordQuiz.shown(other.back));
+        if (meaning == null || meaning.isEmpty()) {
+            Dict d = Lexicon.dict(c.lang);
+            String s = d == null ? "" : d.summary(c.lang == Lang.DE ? Lexicon.germanCase(t) : t);
+            meaning = firstSense(WordQuiz.shown(s));
+        }
+        return ReviewModes.contrast(t, meaning, SentenceFinder.stripArticle(c.word, c.lang), firstSense(WordQuiz.shown(c.back)));
+    }
+
+    /** The first meaning of a line of meanings ("house، home" → "house"). */
+    private static String firstSense(String line) {
+        String m = line == null ? "" : line;
+        for (char sep : new char[]{'\u060C', ',', ';'}) {
+            int cut = m.indexOf(sep);
+            if (cut > 0) m = m.substring(0, cut);
+        }
+        return Text.clean(m);
+    }
+
+    /**
+     * A mistake made in Review goes to My mistakes, as Learn's do: the word joins the course (as an own saved
+     * word practised in a lesson) with a mistake of that kind. {@code slip}: a small one (an umlaut, a capital):
+     * kept once, not counted up.
+     */
+    private void mistake(Notebook.Card c, int skill, boolean slip) {
+        if (c.lang != Lang.DE && c.lang != Lang.EN) return;
+        if (!courseReady) {
+            courseWaiting.add(() -> mistake(c, skill, slip));
+            return;
+        }
+        String w = SentenceFinder.stripArticle(c.word, c.lang);
+        if (w.isEmpty() || w.split(" ").length > 3) return;
+        String a = c.lang == Lang.DE ? ReviewModes.articleOf(w, Lexicon.nouns()) : null;
+        Course course = Store.course(this);
+        Course.WordState s = course.adopt(c.lang, w, a != null ? a + " " + w : w, c.back, a != null, false);
+        s.seen = System.currentTimeMillis();
+        if (slip) {
+            s.mistakes[skill] = Math.max(1, s.mistakes[skill]);
+        } else {
+            s.wrong++;
+            s.mistakes[skill]++;
+        }
+        course.save();
+    }
+
+    /** The plural drill's kept missed nouns: PluralActivity's own record. */
+    private static final String PLURAL_PREFS = PluralActivity.PREFS, PLURAL_MISSED = PluralActivity.MISSED;
+
+    /** A German noun whose plural was missed joins the plural drill's missed nouns. */
+    private void pluralMissed(Notebook.Card c) {
+        String noun = Text.clean(SentenceFinder.stripArticle(c.word, Lang.DE));
+        if (noun.isEmpty()) return;
+        android.content.SharedPreferences p = getSharedPreferences(PLURAL_PREFS, MODE_PRIVATE);
+        p.edit().putString(PLURAL_MISSED, PluralDrill.addMissed(p.getString(PLURAL_MISSED, ""), noun)).apply();
     }
 
     private void hideKeyboard(View v) {
@@ -577,6 +948,13 @@ public final class ReviewActivity extends Activity {
         return ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
     }
 
+    /** "Not quite – you typed …" for a wrong answer, and why for a plural form typed with der or das. */
+    private String youTyped(String typed, Dictation.Result r) {
+        String s = getString(R.string.rm_you_typed, typed.trim());
+        if (!r.note.startsWith(ReviewModes.NOTE_PLURAL)) return s;
+        return s + "\n" + getString(R.string.rm_note_plural, r.note.substring(ReviewModes.NOTE_PLURAL.length()));
+    }
+
     private String note(String n) {
         switch (n) {
             case Dictation.NOTE_CAPITAL: return getString(R.string.note_capital);
@@ -585,6 +963,7 @@ public final class ReviewActivity extends Activity {
             case "article": return getString(R.string.note_article);
             case ReviewModes.NOTE_FORM: return getString(R.string.rm_note_form);
             default:
+                if (n.startsWith(ReviewModes.NOTE_NO_ARTICLE)) return getString(R.string.rv_note_no_article, n.substring(ReviewModes.NOTE_NO_ARTICLE.length()));
                 if (n.startsWith(ReviewModes.NOTE_ARTICLE)) return getString(R.string.rm_note_article, n.substring(ReviewModes.NOTE_ARTICLE.length()));
                 return n;
         }
@@ -596,7 +975,18 @@ public final class ReviewActivity extends Activity {
      * {@code result}: how the typed answer was judged, above the card (null for flashcards).
      */
     private void back(int suggested, CharSequence result, int resultColor) {
+        back(suggested, result, resultColor, null, null, null);
+    }
+
+    /**
+     * As above; {@code explain}: a line in the explanation language under the result (why the article is so),
+     * or null; {@code retype}: after a miss, the word is typed once more (judged by it) before the answer
+     * buttons, or null; {@code form}: how it is to be typed then ("der Tisch", "die Häuser").
+     */
+    private void back(int suggested, CharSequence result, int resultColor, String explain,
+                      java.util.function.Function<String, Dictation.Result> retype, String form) {
         Notebook.Card c = queue.get(0);
+        int gen = ++shown;
         LinearLayout content = page.content;
         content.removeAllViews();
         if (result != null) {
@@ -607,7 +997,16 @@ public final class ReviewActivity extends Activity {
             r.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             content.addView(r, Page.full(ui.dp(8), ui.dp(4)));
         }
-        LinearLayout box = card(c);
+        if (explain != null && !explain.isEmpty()) {
+            Lang el = new Store(this).explainLang();
+            TextView e = ui.text(14, ui.text, Ui.REGULAR);
+            GrammarViews.show(e, explain, el);
+            e.setLineSpacing(0, 1.25f);
+            e.setBackground(ui.round(ui.accentSoft, 12));
+            e.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
+            content.addView(e, Page.full(ui.dp(4), ui.dp(6)));
+        }
+        LinearLayout box = card(c, false);
         View sep = new View(this);
         sep.setBackgroundColor(ui.line);
         box.addView(sep, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(1)));
@@ -636,6 +1035,8 @@ public final class ReviewActivity extends Activity {
             ex.setGravity(Gravity.CENTER);
             ex.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
             box.addView(ex, Page.full(ui.dp(16), 0));
+            View says = sentenceSpeakers(sb.toString(), c.lang);
+            if (says != null) box.addView(says, Page.full(ui.dp(2), 0));
             String sTr = z == null ? c.exampleTr : clozeTr(c);
             if (!sTr.isEmpty()) {
                 TextView tr = ui.text(14, ui.sub, Ui.REGULAR);
@@ -645,11 +1046,62 @@ public final class ReviewActivity extends Activity {
                 tr.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
                 box.addView(tr, Page.full(ui.dp(4), 0));
             }
+        } else {
+            appSentence(c, box, gen);
         }
+        picture(c, box, sep, gen);
         content.addView(box, Page.full(ui.dp(8), 0));
         flip(box);
         if (Speech.has(c.lang)) speak(c);       // said by itself only when there is a voice
+        if (retype != null) {
+            content.addView(retypeRow(c, suggested, retype, form == null ? Text.clean(c.word) : form), Page.full(ui.dp(18), 0));
+            return;
+        }
+        grades(c, suggested);
+    }
 
+    /**
+     * After a miss: "Type it once" under the card, before the answer buttons (writing the word right once fixes
+     * it better than reading it); Skip goes straight to them.
+     */
+    private View retypeRow(Notebook.Card c, int suggested, java.util.function.Function<String, Dictation.Result> judge, String form) {
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        TextView t = ui.text(14, ui.sub, Ui.REGULAR);
+        t.setText(R.string.rv_retype);
+        t.setGravity(Gravity.CENTER);
+        col.addView(t, Page.full(0, ui.dp(8)));
+        int gen = shown;
+        String key = c.key();
+        t.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        // the hint says what the check wants: the article or the plural too, as on the card
+        col.addView(typeRow(getString(R.string.rv_retype_as, form), R.string.rv_retype_skip, typed -> {
+            if (gen != shown || queue.isEmpty() || !queue.get(0).key().equals(key)) return true;
+            Dictation.Result r = judge.apply(typed);
+            if (r.grade == Dictation.Grade.WRONG || ReviewModes.articleMiss(r)) {
+                Feel.wrong(col);
+                t.setText(ReviewModes.articleMiss(r) ? getString(R.string.rv_retype_article, form)
+                        : getString(R.string.rv_retype_again_as, form));
+                t.setTextColor(ui.danger);
+                return false;
+            }
+            Feel.right(col);
+            hideKeyboard(page.content);
+            page.content.removeView(col);
+            grades(c, suggested);
+            return true;
+        }, () -> {
+            if (gen != shown) return;
+            hideKeyboard(page.content);
+            page.content.removeView(col);
+            grades(c, suggested);
+        }), Page.full());
+        return col;
+    }
+
+    /** "How well did you know it?" and Again, Good, Easy with when each brings the word back. */
+    private void grades(Notebook.Card c, int suggested) {
+        LinearLayout content = page.content;
         TextView q = ui.text(14, ui.sub, Ui.REGULAR);
         q.setText(R.string.review_how);
         q.setGravity(Gravity.CENTER);
@@ -689,6 +1141,311 @@ public final class ReviewActivity extends Activity {
         answerRow = row;
     }
 
+    /**
+     * What is on the screen: counted up each time a card's front, its back or the summary is shown, so a
+     * sentence or picture found for a card shown before is not put on another.
+     */
+    private int shown;
+
+    /** Whether the back of the card {@code key} shown as {@code gen} is still on the screen. */
+    private boolean still(int gen, String key) {
+        return !isFinishing() && !isDestroyed() && gen == shown && !queue.isEmpty() && queue.get(0).key().equals(key);
+    }
+
+    /**
+     * A card with no sentence of its own: one with the word from the app's own phrases, conversations and
+     * stories (offline, as the word of the day's card finds it), under the translation. Nothing is shown while
+     * it is looked for, nor when none fits.
+     */
+    private void appSentence(Notebook.Card c, LinearLayout box, int gen) {
+        if (c.lang != Lang.DE && c.lang != Lang.EN) return;
+        Store st = new Store(this);
+        Lang lang = c.lang;
+        String level = st.myLevel(lang);
+        Lang explain = st.explainLang();
+        String word = SentenceFinder.stripArticle(c.word, lang);
+        if (word.isEmpty()) return;
+        LinearLayout ex = new LinearLayout(this);
+        ex.setOrientation(LinearLayout.VERTICAL);
+        ex.setVisibility(View.GONE);
+        // the space above it is the box's own: none is kept while there is no sentence
+        ex.setPadding(0, ui.dp(16), 0, 0);
+        box.addView(ex, Page.full());
+        String key = c.key();
+        boolean[] now = {true};
+        DayExample.find(this, SentenceFinder.key(lang, level, word), lang, level, () -> reviewForms(lang, word), f -> {
+            if (f.line == null || !still(gen, key)) return;
+            DayExample.fill(ui, ex, f.line, f.forms, lang, explain, true);
+            View says = sentenceSpeakers(f.line.text, lang);
+            if (says != null) ex.addView(says, Page.full(ui.dp(2), 0));
+            ex.setVisibility(View.VISIBLE);
+            if (!now[0]) {
+                // found later: under everything, so the answer buttons do not move under the finger
+                box.removeView(ex);
+                ex.setPadding(0, 0, 0, 0);
+                lateBelow(ex);
+            }
+        });
+        now[0] = false;
+    }
+
+    /**
+     * The forms of a card's word to find in a sentence: the word, a German noun's plural, an English noun's
+     * regular plural, a verb's forms. Off the main thread (the dictionary and the verb tables are read).
+     */
+    private static List<String> reviewForms(Lang lang, String word) {
+        Dict dict = Lexicon.dict(lang);
+        String w = lang == Lang.DE ? Lexicon.germanCase(word) : word;
+        Lookup l = dict == null ? null : dict.lookup(w, System.currentTimeMillis());
+        String kind = WordOfDay.kind(l);
+        String plural = null, enPlural = null;
+        List<String> verb = null;
+        boolean noun = kind.startsWith("noun");
+        if (lang == Lang.DE && (noun || kind.isEmpty() && !w.isEmpty() && Character.isUpperCase(w.charAt(0)))) {
+            Nouns n = Lexicon.nouns();
+            Nouns.Info info = n == null || w.contains(" ") ? null : n.lookup(w);
+            if (info != null && !info.pluralOnly) plural = info.plural();
+        }
+        if (lang == Lang.EN && noun && !w.contains(" ")) enPlural = WordOfDay.englishPlural(w);
+        if (kind.startsWith("verb")) verb = WordOfDay.verbForms(Conjugation.of(lang, w));
+        return SentenceFinder.forms(w, plural, enPlural, verb);
+    }
+
+    /**
+     * The word's picture above its translation, when pictures are on for the word of the day: the one the day
+     * card and the meaning page would show, small, with who it is by. Nothing is kept free for it: one that
+     * comes later (from the network) fades in under everything ({@link #lateBelow}), if the card is still shown.
+     */
+    private void picture(Notebook.Card c, LinearLayout box, View sep, int gen) {
+        if (c.lang != Lang.DE && c.lang != Lang.EN || !new Store(this).dailyPictures()) return;
+        String word = SentenceFinder.stripArticle(c.word, c.lang);
+        if (word.isEmpty()) return;
+        String key = c.key();
+        boolean[] now = {true};
+        WordPicture.forWord(c.lang, word, online(), (b, source) -> {
+            if (!still(gen, key) || box.indexOfChild(sep) < 0) return;
+            View pic = pictureView(b, source, word);
+            if (now[0]) box.addView(pic, box.indexOfChild(sep) + 1, Page.full(ui.dp(14), 0));
+            else lateBelow(pic);
+        });
+        now[0] = false;
+    }
+
+    /**
+     * Something for the card that came after it was shown (a picture, a sentence): in its own box at the end of
+     * the page, fading in. Put into the card it would push the answer buttons down just as they are tapped.
+     */
+    private void lateBelow(View v) {
+        LinearLayout holder = new LinearLayout(this);
+        holder.setOrientation(LinearLayout.VERTICAL);
+        holder.setBackground(ui.round(ui.surface, 18));
+        holder.setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12));
+        holder.addView(v, Page.full());
+        page.content.addView(holder, Page.full(ui.dp(14), 0));
+        if (android.animation.ValueAnimator.areAnimatorsEnabled()) {
+            holder.setAlpha(0f);
+            holder.animate().alpha(1f).setDuration(250).start();
+        }
+    }
+
+    /** A picture about 120dp tall, whole and with round corners, and its source's line under it. */
+    private View pictureView(android.graphics.Bitmap b, String source, String word) {
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.CENTER_HORIZONTAL);
+        android.widget.ImageView img = new android.widget.ImageView(this);
+        img.setImageBitmap(b);
+        img.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+        img.setAdjustViewBounds(true);
+        boolean drawing = Pictograms.SOURCE.equals(source);
+        // a drawing on white, as on the day card; a photo cut to the round corners
+        img.setBackground(ui.round(drawing ? 0xFFFFFFFF : ui.bg, 12));
+        if (drawing) img.setPadding(ui.dp(6), ui.dp(6), ui.dp(6), ui.dp(6));
+        img.setClipToOutline(true);
+        img.setContentDescription(getString(R.string.review_picture, word));
+        LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(120));
+        ip.gravity = Gravity.CENTER_HORIZONTAL;
+        col.addView(img, ip);
+        TextView credit = ui.line(10, ui.sub, Ui.REGULAR);
+        credit.setText(MeaningView.credit(this, source));
+        credit.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cp.gravity = Gravity.CENTER_HORIZONTAL;
+        cp.topMargin = ui.dp(4);
+        col.addView(credit, cp);
+        return col;
+    }
+
+    /** Two 48dp speakers under an example: the sentence at normal speed and slowly; null without a voice. */
+    private View sentenceSpeakers(String sentence, Lang lang) {
+        if (!Speech.has(lang) || sentence == null || sentence.trim().isEmpty()) return null;
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER);
+        ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.accent, getString(R.string.rv_say_sentence));
+        say.setOnClickListener(v -> Speech.speak(this, sentence, lang));
+        row.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        ImageButton slow = ui.iconButton(Icons.Kind.PLAY, ui.accent, getString(R.string.rv_say_sentence_slow));
+        slow.setOnClickListener(v -> Speech.speak(this, sentence, lang, 0.6f));
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48));
+        sp.leftMargin = ui.dp(8);
+        row.addView(slow, sp);
+        return row;
+    }
+
+    // ------------------------------------------------------------------ the session's end
+
+    /** Most missed words listed at the end of a session. */
+    private static final int RECAP_MAX = 12;
+
+    /**
+     * The end of a session: the words answered "Again" in it, with their meaning (and sentence), and "Type
+     * these again now" for a short round of typing them.
+     */
+    private View recap() {
+        LinearLayout b = new LinearLayout(this);
+        b.setOrientation(LinearLayout.VERTICAL);
+        b.setBackground(ui.round(ui.surface, 18));
+        b.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(16));
+        TextView h = ui.text(17, ui.text, Ui.MEDIUM);
+        h.setText(getResources().getQuantityString(R.plurals.rv_recap_title, missed.size(), missed.size()));
+        if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+        b.addView(h, Page.full());
+        Nouns n = Lexicon.nouns();
+        int i = 0;
+        for (Notebook.Card c : missed.values()) {
+            if (i++ >= RECAP_MAX) break;
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.VERTICAL);
+            TextView w = ui.text(16, ui.text, Ui.MEDIUM);
+            String a = c.lang == Lang.DE ? ReviewModes.articleOf(c.word, n) : null;
+            CharSequence word = a != null ? colored(a, c.word) : c.word;
+            String meaning = WordQuiz.shown(c.back);
+            w.setText(new android.text.SpannableStringBuilder(word).append(" — ").append(meaning));
+            Ui.bidi(w);
+            row.addView(w, Page.full());
+            String said = word + ", " + meaning;
+            if (!c.example.isEmpty()) {
+                TextView ex = ui.text(13, ui.sub, Ui.REGULAR);
+                ex.setText(c.example);
+                ex.setLineSpacing(0, 1.15f);
+                row.addView(ex, Page.full(ui.dp(2), 0));
+                said += ". " + c.example;
+            }
+            row.setContentDescription(said);
+            row.setFocusable(true);
+            b.addView(row, Page.full(ui.dp(10), 0));
+        }
+        TextView go = ui.pill(getString(R.string.rv_recap_type), true);
+        go.setOnClickListener(Ui.once(v -> startDrill()));
+        b.addView(go, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
+        ((LinearLayout.LayoutParams) go.getLayoutParams()).topMargin = ui.dp(14);
+        TextView note = ui.text(12, ui.sub, Ui.REGULAR);
+        note.setText(R.string.rv_recap_note);
+        note.setLineSpacing(0, 1.2f);
+        b.addView(note, Page.full(ui.dp(6), 0));
+        return b;
+    }
+
+    /**
+     * A short round of typing the missed words from their meaning. Not graded: each was answered "Again" a
+     * moment ago and is due again in minutes; a second grade now would count the same lapse twice and push
+     * its schedule from a few seconds' memory.
+     */
+    private void startDrill() {
+        drill = new ArrayList<>(missed.values());
+        if (drill.size() > RECAP_MAX) drill = new ArrayList<>(drill.subList(0, RECAP_MAX));
+        Collections.shuffle(drill);
+        drillAt = 0;
+        drillRight = 0;
+        drillFront();
+    }
+
+    private void drillFront() {
+        shown++;
+        LinearLayout content = page.content;
+        content.removeAllViews();
+        if (drill == null) return;
+        if (drillAt >= drill.size()) {
+            drillEnd();
+            return;
+        }
+        Notebook.Card c = drill.get(drillAt);
+        LinearLayout box = meaningCard(c);
+        page.title.setText(getString(R.string.rv_drill_progress, drillAt + 1, drill.size()));
+        content.addView(box, Page.full(ui.dp(8), 0));
+        boolean needArticle = c.lang == Lang.DE && ReviewModes.articleOf(c.word, Lexicon.nouns()) != null;
+        int gen = shown;
+        content.addView(typeRow(getString(needArticle ? R.string.rv_type_with_article : R.string.rm_type_word), R.string.rm_dont_know,
+                typed -> {
+                    if (gen != shown) return true;
+                    hideKeyboard(content);
+                    Dictation.Result r = ReviewModes.check(c.word, null, typed, c.lang, Lexicon.nouns(), needArticle);
+                    boolean ok = r.grade != Dictation.Grade.WRONG && !ReviewModes.articleMiss(r);
+                    if (ok) drillRight++;
+                    drillAnswer(c, ok ? (r.grade == Dictation.Grade.RIGHT ? getString(R.string.correct) : getString(R.string.almost, note(r.note)))
+                            : r.grade == Dictation.Grade.ALMOST ? getString(R.string.almost, note(r.note))
+                            : youTyped(typed, r), ok ? green() : ui.danger);
+                    return true;
+                }, () -> {
+                    if (gen != shown) return;
+                    hideKeyboard(content);
+                    drillAnswer(c, getString(R.string.rm_now_you_know), ui.sub);
+                }), Page.full(ui.dp(16), 0));
+    }
+
+    /** How the round's word went, the word itself, and Next. */
+    private void drillAnswer(Notebook.Card c, CharSequence result, int color) {
+        shown++;
+        LinearLayout content = page.content;
+        content.removeAllViews();
+        TextView r = ui.text(16, color, Ui.MEDIUM);
+        r.setText(result);
+        r.setGravity(Gravity.CENTER);
+        Ui.bidi(r);
+        r.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        r.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        content.addView(r, Page.full(ui.dp(8), ui.dp(4)));
+        LinearLayout box = frontBox();
+        TextView w = ui.text(28, ui.text, Ui.MEDIUM);
+        String a = c.lang == Lang.DE ? ReviewModes.articleOf(c.word, Lexicon.nouns()) : null;
+        w.setText(a != null ? colored(a, c.word) : c.word);
+        w.setGravity(Gravity.CENTER);
+        Ui.bidi(w);
+        box.addView(w, Page.full());
+        TextView m = ui.text(16, ui.sub, Ui.REGULAR);
+        m.setText(WordQuiz.shown(c.back));
+        m.setGravity(Gravity.CENTER);
+        Ui.bidi(m);
+        m.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
+        box.addView(m, Page.full(ui.dp(8), 0));
+        content.addView(box, Page.full(ui.dp(8), 0));
+        if (Speech.has(c.lang)) speak(c);
+        TextView next = ui.pill(getString(R.string.next), true);
+        next.setOnClickListener(Ui.once(v -> {
+            drillAt++;
+            drillFront();
+        }));
+        content.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        ((LinearLayout.LayoutParams) next.getLayoutParams()).topMargin = ui.dp(20);
+    }
+
+    /** "4 of 5 right" and back to the session's summary. */
+    private void drillEnd() {
+        int all = drill.size();
+        drill = null;
+        LinearLayout content = page.content;
+        page.title.setText(R.string.review);
+        TextView t = ui.text(20, ui.text, Ui.MEDIUM);
+        t.setText(getString(R.string.rv_drill_done, drillRight, all));
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(ui.dp(16), ui.dp(48), ui.dp(16), 0);
+        content.addView(t, Page.full());
+        TextView back = ui.pill(getString(R.string.done), true);
+        back.setOnClickListener(Ui.once(v -> empty()));
+        content.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        ((LinearLayout.LayoutParams) back.getLayoutParams()).topMargin = ui.dp(24);
+    }
+
     /** The row of answer buttons of the card on the screen. */
     private View answerRow;
     /** Hard words already helped with in this session (the line comes once per word). */
@@ -700,6 +1457,7 @@ public final class ReviewActivity extends Activity {
      * card. Its schedule is not changed.
      */
     private void hardHelp(Notebook.Card c) {
+        shown++;
         if (answerRow != null) page.content.removeView(answerRow);
         TextView help = ui.text(15, ui.accent, Ui.MEDIUM);
         help.setText(R.string.review_hard_help);
@@ -744,7 +1502,10 @@ public final class ReviewActivity extends Activity {
         // already answered on the Word card widget meanwhile: not graded a second time
         if (was == null || was == c.due) nb.answer(c, a, System.currentTimeMillis());
         dueHere.put(c.key(), c.due);
-        if (a == Notebook.AGAIN) queue.add(c);         // once more in this session
+        if (a == Notebook.AGAIN) {
+            queue.add(c);                              // once more in this session
+            missed.put(c.key(), c);                    // and in the summary at its end
+        }
         else done++;
         if (a == Notebook.AGAIN && Notebook.hard(c) && helped.add(c.key())) {
             hardHelp(c);

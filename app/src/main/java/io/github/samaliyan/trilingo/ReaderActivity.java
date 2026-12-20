@@ -70,6 +70,14 @@ public final class ReaderActivity extends Activity {
     private boolean listening;
     private int listenRun;
     private LinearLayout listenPill;
+    /** The page's text view, and the sentence being read aloud in it (start, end), or null. */
+    private TextView pageView;
+    private int[] reading;
+    private BackgroundColorSpan readMark;
+    /** Holds "Check my words" at the end of the page. */
+    private LinearLayout checkHolder;
+    /** The words looked up in the open text (for "Check my words"), with their sentences; cleared for another text. */
+    private final java.util.LinkedHashMap<String, WordSheet.Recall> looked = new java.util.LinkedHashMap<>();
 
     private static Library shared;
 
@@ -92,8 +100,10 @@ public final class ReaderActivity extends Activity {
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (isDestroyed()) return;
             Intent in = getIntent();
-            if (open != null && lib.get(open) != null) open(lib.get(open), openAt);
-            else if (saved == null && Intent.ACTION_SEND.equals(in.getAction())) shared(in);
+            if (open != null && lib.get(open) != null) {
+                open(lib.get(open), openAt);
+                restoreLooked(saved);
+            } else if (saved == null && Intent.ACTION_SEND.equals(in.getAction())) shared(in);
             else home();
             ready = true;
             if (pendingPick != null) {
@@ -109,6 +119,37 @@ public final class ReaderActivity extends Activity {
         if (item != null) {
             out.putString("open", item.id);
             out.putInt("at", at);
+            // "Check my words": the words looked up in this text and where the learner is with each
+            ArrayList<String> words = new ArrayList<>(), meanings = new ArrayList<>(), sentences = new ArrayList<>();
+            int[] states = new int[looked.size()];
+            int k = 0;
+            for (WordSheet.Recall r : looked.values()) {
+                words.add(r.word);
+                meanings.add(r.meaning);
+                sentences.add(r.sentence);
+                states[k++] = r.state;
+            }
+            out.putStringArrayList("looked", words);
+            out.putStringArrayList("lookedMeaning", meanings);
+            out.putStringArrayList("lookedSentence", sentences);
+            out.putIntArray("recallState", states);
+        }
+    }
+
+    /** The words looked up in the text open before the screen turned, with where the learner was with each. */
+    private void restoreLooked(Bundle in) {
+        ArrayList<String> words = in.getStringArrayList("looked"), meanings = in.getStringArrayList("lookedMeaning"),
+                sentences = in.getStringArrayList("lookedSentence");
+        int[] states = in.getIntArray("recallState");
+        if (words == null || meanings == null || sentences == null || states == null) return;
+        int n = Math.min(Math.min(words.size(), meanings.size()), Math.min(sentences.size(), states.length));
+        for (int k = 0; k < n; k++) {
+            String w = words.get(k);
+            if (w == null || w.isEmpty() || looked.containsKey(w)) continue;
+            WordSheet.Recall r = new WordSheet.Recall(w, meanings.get(k) == null ? "" : meanings.get(k), sentences.get(k), "");
+            int st = states[k];
+            r.state = st >= WordSheet.Recall.HIDDEN && st <= WordSheet.Recall.NOT_YET ? st : WordSheet.Recall.HIDDEN;
+            looked.put(w, r);
         }
     }
 
@@ -552,6 +593,7 @@ public final class ReaderActivity extends Activity {
     // ------------------------------------------------------------------ reading
 
     private void open(Library.Item i, int startAt) {
+        if (item != i) looked.clear();
         item = i;
         // the old text's pages are not this one's (its place is not kept for this one while it loads)
         pages = new ArrayList<>();
@@ -660,6 +702,8 @@ public final class ReaderActivity extends Activity {
         t.setPadding(ui.dp(4), 0, ui.dp(4), 0);
         WordSheet.words(this, ui, t, text, item.lang, (w, pos) -> tapped(w, text, pos));
         colour(t, text);
+        pageView = t;
+        if (listening && reading != null) markReading(reading);
         c.addView(t, Page.full());
 
         // the page's end: all new words known, and the next page
@@ -696,10 +740,39 @@ public final class ReaderActivity extends Activity {
             row.addView(next, lp);
         }
         if (row.getChildCount() > 0) c.addView(row, Page.full(ui.dp(12), 0));
+        checkHolder = new LinearLayout(this);
+        c.addView(checkHolder, Page.full());
+        updateCheck();
         TextView pg = ui.text(13, ui.sub, Ui.REGULAR);
         pg.setText(getString(R.string.reader_page_of, at + 1, pages.size()));
         pg.setGravity(Gravity.CENTER);
         c.addView(pg, Page.full(ui.dp(10), ui.dp(16)));
+    }
+
+    /** The words looked up so far: do they stick? "Check my words" at the page's end (meanings hidden until tapped). */
+    private void updateCheck() {
+        LinearLayout h = checkHolder;
+        if (h == null) return;
+        h.removeAllViews();
+        if (looked.isEmpty()) return;
+        LinearLayout check = ui.actionPill(Icons.Kind.CHECK, getString(R.string.recall_check) + " (" + looked.size() + ")");
+        check.setOnClickListener(Ui.once(v -> checkWords()));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = ui.dp(12);
+        h.addView(check, lp);
+    }
+
+    /** "Check my words": the words looked up in this text, each with its sentence and the meaning hidden. */
+    private void checkWords() {
+        if (item == null || looked.isEmpty()) return;
+        Sheet s = new Sheet(this, ui, getString(R.string.recall_check), item.title);
+        Library.Item it = item;
+        // a word saved by "Not yet" is coloured again on the page
+        s.body.addView(WordSheet.recallCheck(this, ui, item.lang, new ArrayList<>(looked.values()), getString(R.string.reader),
+                w -> {
+                    if (!isFinishing() && !isDestroyed()) refresh(it, w);
+                }), Page.full());
+        s.show();
     }
 
     private void turn(int by) {
@@ -765,15 +838,47 @@ public final class ReaderActivity extends Activity {
         final int run = ++listenRun;
         listening = true;
         setListen();
-        Speech.speakAll(this, Reading.speechChunks(pages.get(at), 1500), item.lang, 1f, new Speech.Progress() {
+        // sentence by sentence, the one said marked on the page
+        String text = pages.get(at);
+        List<int[]> ranges = Reading.sentenceRanges(text, 1500, item.lang);
+        List<String> lines = new ArrayList<>();
+        for (int[] r : ranges) lines.add(text.substring(r[0], r[1]));
+        int onPage = at;
+        Speech.speakAll(this, lines, item.lang, 1f, new Speech.Progress() {
             @Override public void onLine(int index) {
+                if (run != listenRun || onPage != at || index < 0 || index >= ranges.size()) return;
+                reading = ranges.get(index);
+                if (!isFinishing() && !isDestroyed()) markReading(reading);
             }
 
             @Override public void onDone(boolean finished) {
                 if (run != listenRun) return;
                 listening = false;
-                if (!isFinishing() && !isDestroyed()) setListen();
+                reading = null;
+                if (!isFinishing() && !isDestroyed()) {
+                    markReading(null);
+                    setListen();
+                }
             }
+        });
+    }
+
+    /** Marks the sentence being read aloud on the page ({@code r} start and end; null: none), keeping it in view. */
+    private void markReading(int[] r) {
+        TextView t = pageView;
+        if (t == null || !(t.getText() instanceof Spannable)) return;
+        Spannable sp = (Spannable) t.getText();
+        if (readMark != null) sp.removeSpan(readMark);
+        if (r == null || r[1] > sp.length()) return;
+        if (readMark == null) readMark = new BackgroundColorSpan(ui.highlight);
+        sp.setSpan(readMark, r[0], r[1], Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        t.post(() -> {
+            android.text.Layout l = t.getLayout();
+            if (l == null || r[1] > t.getText().length()) return;
+            int top = t.getTop() + l.getLineTop(l.getLineForOffset(r[0]));
+            int bottom = t.getTop() + l.getLineBottom(l.getLineForOffset(r[1]));
+            int y = page.scroll.getScrollY(), h = page.scroll.getHeight();
+            if (top < y + ui.dp(24) || bottom > y + h - ui.dp(96)) page.scroll.smoothScrollTo(0, Math.max(0, top - h / 3));
         });
     }
 
@@ -840,7 +945,22 @@ public final class ReaderActivity extends Activity {
         if (item == null) return;
         Lang lang = item.lang;
         WordSheet.Extra x = new WordSheet.Extra();
-        x.sentence = Reading.sentenceAt(text, pos);
+        x.sentence = Reading.sentenceAt(text, pos, lang);
+        x.askRecall = true;
+        String sentence = x.sentence;
+        Library.Item opened = item;
+        x.onLookup = (w, m) -> {
+            if (item == opened && !looked.containsKey(w)) {
+                looked.put(w, new WordSheet.Recall(w, m, sentence, ""));
+                updateCheck();
+            }
+        };
+        // answered in the sheet: its row in "Check my words" shows that answer (no second "Again" there)
+        x.onRecalled = (w, knew) -> {
+            WordSheet.Recall r = item == opened ? looked.get(w) : null;
+            if (r != null && (r.state == WordSheet.Recall.HIDDEN || r.state == WordSheet.Recall.SHOWN))
+                r.state = knew ? WordSheet.Recall.KNEW : WordSheet.Recall.NOT_YET;
+        };
         Reading.Status st = status.get(word);
         // "Not known yet" only undoes the learner's own mark (a word known by its level or reviews stays known)
         Lookup dict = WordSheet.find(word, lang, 0);
@@ -852,32 +972,35 @@ public final class ReaderActivity extends Activity {
             Lookup l = WordSheet.find(word, lang, 0);
             if (l != null && !k) lib.setKnown(lang, l.query.replaceFirst("^(der|die|das|to) ", ""), false);
         };
-        x.onChange = () -> {
-            if (item != it) return;
-            // the word's state again (all its forms on the page)
-            Map<String, Double> saved = savedWords(lang);
-            java.util.function.Predicate<String> known = w -> lib.isKnown(lang, w);
-            String my = store.myLevel(lang);
-            Lookup l = WordSheet.find(word, lang, 0);
-            String base = l == null ? null : Reading.key(l.query);
-            // the word as written anywhere in the text, and its other forms on this page (geht, ging for gehen)
-            Set<String> here = new HashSet<>();
-            java.util.regex.Matcher m = Reading.WORD.matcher(pages.get(at));
-            while (m.find()) here.add(m.group());
-            for (String w : new ArrayList<>(status.keySet())) {
-                boolean same = Reading.key(w).equals(Reading.key(word));
-                if (!same && (base == null || !here.contains(w))) continue;
-                if (!same) {
-                    Lookup lw = WordSheet.find(w, lang, 0);
-                    if (lw == null || !Reading.key(lw.query).equals(base)) continue;
-                }
-                status.put(w, judge(w, lang, saved, known, my));
-            }
-            recount();
-            int y = page.scroll.getScrollY();
-            show();
-            page.scroll.post(() -> page.scroll.scrollTo(0, y));
-        };
+        x.onChange = () -> refresh(it, word);
         WordSheet.show(this, ui, word, lang, getString(R.string.reader), x);
+    }
+
+    /** A word saved, marked or reviewed in the text {@code it}: its state again (all its forms on the page), drawn. */
+    private void refresh(Library.Item it, String word) {
+        if (item != it || item == null || pages.isEmpty()) return;
+        Lang lang = item.lang;
+        Map<String, Double> saved = savedWords(lang);
+        java.util.function.Predicate<String> known = w -> lib.isKnown(lang, w);
+        String my = store.myLevel(lang);
+        Lookup l = WordSheet.find(word, lang, 0);
+        String base = l == null ? null : Reading.key(l.query);
+        // the word as written anywhere in the text, and its other forms on this page (geht, ging for gehen)
+        Set<String> here = new HashSet<>();
+        java.util.regex.Matcher m = Reading.WORD.matcher(pages.get(at));
+        while (m.find()) here.add(m.group());
+        for (String w : new ArrayList<>(status.keySet())) {
+            boolean same = Reading.key(w).equals(Reading.key(word));
+            if (!same && (base == null || !here.contains(w))) continue;
+            if (!same) {
+                Lookup lw = WordSheet.find(w, lang, 0);
+                if (lw == null || !Reading.key(lw.query).equals(base)) continue;
+            }
+            status.put(w, judge(w, lang, saved, known, my));
+        }
+        recount();
+        int y = page.scroll.getScrollY();
+        show();
+        page.scroll.post(() -> page.scroll.scrollTo(0, y));
     }
 }

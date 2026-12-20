@@ -29,7 +29,11 @@ import java.util.Set;
 /**
  * "Listen and write": the phone says a word or a sentence, you write it. Five at a time, with
  * "5 new" for more. Words come from your saved words or a level's word list; sentences from the
- * grammar lessons. Each answer shows the right spelling with the missed letters marked, and the meaning.
+ * grammar lessons (about half of them with the learner's own saved words, {@link OwnWords}). Each answer shows
+ * the right spelling with the missed letters marked, and the meaning. The items not written right come back
+ * once at the end of the round, with the letters missed left as gaps ({@link DictationRetry}). A word written
+ * wrong becomes a spelling mistake of the course ("My mistakes", Learn's weak words); a saved word written
+ * counts as its review (wrong: again soon; right, when due: on to its next review).
  */
 public final class DictationActivity extends Activity {
     private static final int N = 5;
@@ -51,12 +55,25 @@ public final class DictationActivity extends Activity {
     /** An item: what is said and written, and its meaning (shown after the answer). */
     private static final class Item {
         final String text, meaning;
+        /** The word as saved or in the dictionary ("Tisch" for "der Tisch"); null for a sentence. */
+        final String word;
+        /** Asked again at the end of the round (not counted in the score), with its {@link #hint}. */
+        final boolean again;
+        final String hint;
 
-        Item(String text, String meaning) {
+        Item(String text, String meaning, String word, boolean again, String hint) {
             this.text = text;
             this.meaning = meaning;
+            this.word = word;
+            this.again = again;
+            this.hint = hint == null ? "" : hint;
         }
     }
+
+    /** Counts the rounds asked for: the sentences picked for an older one are not shown. */
+    private int picking;
+    /** The sentences with the learner's own words are being looked for (the page shows it is loading). */
+    private boolean pickingNow;
 
     private final List<Item> items = new ArrayList<>();
     /** What was typed for each item, and whether it was checked: kept so a screen made anew shows them again. */
@@ -89,6 +106,9 @@ public final class DictationActivity extends Activity {
         page.content.addView(wait);
         // the app-wide voice; once it has answered, the page shows the questions or "Install voice"
         Speech.whenReady(this, voiceReady);
+        // the course, read away from the screen's thread: a word written wrong is noted there
+        android.content.Context app = getApplicationContext();
+        new Thread(() -> Store.course(app), "course").start();
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (isFinishing() || isDestroyed()) return;
             lexiconLoaded = true;
@@ -110,11 +130,19 @@ public final class DictationActivity extends Activity {
             if (savedRound != null) out.putAll(savedRound);
             return;
         }
-        String[] texts = new String[items.size()], meanings = new String[items.size()];
+        String[] texts = new String[items.size()], meanings = new String[items.size()], words = new String[items.size()],
+                hints = new String[items.size()];
+        boolean[] again = new boolean[items.size()];
         for (int i = 0; i < items.size(); i++) {
             texts[i] = items.get(i).text;
             meanings[i] = items.get(i).meaning == null ? "" : items.get(i).meaning;
+            words[i] = items.get(i).word == null ? "" : items.get(i).word;
+            hints[i] = items.get(i).hint;
+            again[i] = items.get(i).again;
         }
+        out.putStringArray("words", words);
+        out.putStringArray("hints", hints);
+        out.putBooleanArray("again", again);
         out.putString("source", source);
         out.putStringArray("texts", texts);
         out.putStringArray("meanings", meanings);
@@ -124,7 +152,8 @@ public final class DictationActivity extends Activity {
 
     /**
      * The round of before the screen was made anew (a switch to dark mode, or the app closed in the background):
-     * the same items, with what was typed and checked. False when there is none (or it does not fit).
+     * the same items, with what was typed and checked. False when there is none (or it does not fit, or has no
+     * items).
      */
     private boolean restore() {
         Bundle b = savedRound;
@@ -132,10 +161,18 @@ public final class DictationActivity extends Activity {
         if (b == null) return false;
         String[] texts = b.getStringArray("texts"), meanings = b.getStringArray("meanings"), t = b.getStringArray("typed");
         boolean[] d = b.getBooleanArray("done");
-        if (texts == null || meanings == null || t == null || d == null || meanings.length != texts.length
+        // no items: the screen was turned while the sentences were being picked; a round is made again
+        if (texts == null || texts.length == 0 || meanings == null || t == null || d == null || meanings.length != texts.length
                 || t.length != texts.length || d.length != texts.length) return false;
+        String[] words = b.getStringArray("words"), hints = b.getStringArray("hints");
+        boolean[] again = b.getBooleanArray("again");
+        boolean extra = words != null && hints != null && again != null && words.length == texts.length
+                && hints.length == texts.length && again.length == texts.length;
         items.clear();
-        for (int i = 0; i < texts.length; i++) items.add(new Item(texts[i], meanings[i]));
+        for (int i = 0; i < texts.length; i++) {
+            String w = extra && !words[i].isEmpty() ? words[i] : null;
+            items.add(new Item(texts[i], meanings[i], w, extra && again[i], extra ? hints[i] : ""));
+        }
         typed = t;
         done = d;
         checked = 0;
@@ -143,7 +180,7 @@ public final class DictationActivity extends Activity {
         for (int i = 0; i < items.size(); i++) {
             if (!done[i]) continue;
             checked++;
-            if (grade(items.get(i).text, typed[i] == null ? "" : typed[i]).grade == Dictation.Grade.RIGHT) right++;
+            if (!items.get(i).again && grade(items.get(i).text, typed[i] == null ? "" : typed[i]).grade == Dictation.Grade.RIGHT) right++;
         }
         render();
         return true;
@@ -185,8 +222,38 @@ public final class DictationActivity extends Activity {
     // ------------------------------------------------------------------ choosing items
 
     private void next() {
+        int ticket = ++picking;
+        Map<String, String> words = new LinkedHashMap<>();
+        Map<String, String> pool = pool(words);
+        pickingNow = false;
+        if (SENTENCES.equals(source) && pool.size() > N) {
+            // about half the sentences with the learner's own words: looked for away from the screen's thread
+            set(new ArrayList<>());
+            pickingNow = true;
+            render();
+            List<String> texts = new ArrayList<>(pool.keySet());
+            ShadowingActivity.matchOwn(this, lang, texts, own -> {
+                if (ticket != picking) return;
+                pickingNow = false;
+                List<String> mine = new ArrayList<>(), rest = new ArrayList<>();
+                for (int i = 0; i < texts.size(); i++) (own.contains(i) ? mine : rest).add(texts.get(i));
+                List<String> chosen = Dictation.pick(mine, N / 2, random, recent);
+                chosen.addAll(Dictation.pick(rest, N - chosen.size(), random, recent));
+                if (chosen.size() < N) for (String x : Dictation.pick(mine, N, random, recent)) if (chosen.size() < N && !chosen.contains(x)) chosen.add(x);
+                java.util.Collections.shuffle(chosen, random);
+                set(items(chosen, pool, words));
+                render();
+            });
+            return;
+        }
+        set(items(Dictation.pick(new ArrayList<>(pool.keySet()), N, random, recent), pool, words));
+        render();
+    }
+
+    /** A new round of these items. */
+    private void set(List<Item> chosen) {
         items.clear();
-        for (Item i : pick()) items.add(i);
+        items.addAll(chosen);
         for (Item i : items) recent.add(i.text);
         if (recent.size() > 300) recent.clear();
         typed = new String[items.size()];
@@ -194,15 +261,24 @@ public final class DictationActivity extends Activity {
         done = new boolean[items.size()];
         checked = 0;
         right = 0;
-        render();
     }
 
-    private List<Item> pick() {
+    private static List<Item> items(List<String> chosen, Map<String, String> pool, Map<String, String> words) {
+        List<Item> out = new ArrayList<>();
+        for (String t : chosen) out.add(new Item(t, pool.get(t), words.get(t), false, ""));
+        return out;
+    }
+
+    /** What can be asked: text → meaning; {@code words} gets each word's own form (text → word). */
+    private Map<String, String> pool(Map<String, String> words) {
         Map<String, String> pool = new LinkedHashMap<>();         // text → meaning
         Dict dict = Lexicon.dict(lang);
         if (SAVED.equals(source)) {
             for (Notebook.Card c : Store.notebook(this).saved(null))
-                if (c.lang == lang && c.word.split(" ").length <= 3) pool.put(spoken(c.word), c.back);
+                if (c.lang == lang && c.word.split(" ").length <= 3) {
+                    pool.put(spoken(c.word), c.back);
+                    words.put(spoken(c.word), c.word);
+                }
         } else if (SENTENCES.equals(source)) {
             Grammar g = Lexicon.grammar();
             if (g != null) {
@@ -223,13 +299,11 @@ public final class DictationActivity extends Activity {
                     Dict.Entry e = dict.find(w);
                     if (e == null || w.length() < 3 || w.contains(" ")) continue;
                     pool.put(spoken(e.word), dict.summary(e.word));
+                    words.put(spoken(e.word), e.word);
                 }
             }
         }
-        List<String> chosen = Dictation.pick(new ArrayList<>(pool.keySet()), N, random, recent);
-        List<Item> out = new ArrayList<>();
-        for (String t : chosen) out.add(new Item(t, pool.get(t)));
-        return out;
+        return pool;
     }
 
     /** A German noun is said and written with its article ("der Tisch"). */
@@ -288,7 +362,7 @@ public final class DictationActivity extends Activity {
         }
         if (items.isEmpty()) {
             TextView t = ui.text(16, ui.text, Ui.MEDIUM);
-            t.setText(SAVED.equals(source) ? getString(R.string.dictation_no_saved, lang.label) : getString(R.string.practice_none));
+            t.setText(pickingNow ? getString(R.string.loading) : SAVED.equals(source) ? getString(R.string.dictation_no_saved, lang.label) : getString(R.string.practice_none));
             t.setLineSpacing(0, 1.2f);
             c.addView(t, Page.full(ui.dp(20), 0));
             return;
@@ -303,7 +377,7 @@ public final class DictationActivity extends Activity {
         score.setVisibility(View.GONE);
         if (checked == items.size()) {
             // all checked before the page was drawn again
-            score.setText(getString(R.string.score, right, items.size()));
+            score.setText(scoreText());
             score.setVisibility(View.VISIBLE);
         }
         c.addView(score, Page.full(ui.dp(8), ui.dp(8)));
@@ -358,10 +432,83 @@ public final class DictationActivity extends Activity {
         return ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
     }
 
+    /** The items of the first pass (those asked again are not counted twice). */
+    private int firstPass() {
+        int n = 0;
+        for (Item i : items) if (!i.again) n++;
+        return n;
+    }
+
+    /** The round's score; with the items asked again, how many were right the second time. */
+    private String scoreText() {
+        String s = getString(R.string.score, right, firstPass());
+        int again = 0, againRight = 0;
+        for (int i = 0; i < items.size(); i++) {
+            if (!items.get(i).again) continue;
+            again++;
+            if (done[i] && grade(items.get(i).text, typed[i] == null ? "" : typed[i]).grade == Dictation.Grade.RIGHT) againRight++;
+        }
+        return again == 0 ? s : s + "\n" + getString(R.string.dictation_again_score, againRight, again);
+    }
+
+    /**
+     * The first pass is all checked: the items not written right come once more at the end, with their missed
+     * letters as gaps. True when there are such items (the page is drawn again with them).
+     */
+    private boolean askAgain() {
+        boolean[] wrong = new boolean[items.size()], again = new boolean[items.size()];
+        for (int i = 0; i < items.size(); i++) {
+            again[i] = items.get(i).again;
+            wrong[i] = done[i] && !again[i] && grade(items.get(i).text, typed[i] == null ? "" : typed[i]).grade != Dictation.Grade.RIGHT;
+        }
+        List<Integer> ask = DictationRetry.toAsk(wrong, again);
+        if (ask.isEmpty()) return false;
+        int first = items.size();
+        for (int i : ask) {
+            Item it = items.get(i);
+            Dictation.Result r = grade(it.text, typed[i] == null ? "" : typed[i]);
+            items.add(new Item(it.text, it.meaning, it.word, true, DictationRetry.hint(it.text, r.missed)));
+        }
+        typed = java.util.Arrays.copyOf(typed, items.size());
+        for (int i = first; i < typed.length; i++) typed[i] = "";
+        done = java.util.Arrays.copyOf(done, items.size());
+        render();
+        // on to the first item asked again
+        page.scroll.post(() -> {
+            View v = page.content.findViewWithTag("again" + first);
+            if (v != null) page.scroll.smoothScrollTo(0, Math.max(0, v.getTop() - ui.dp(8)));
+            EditText e = v instanceof ViewGroup ? findEdit((ViewGroup) v) : null;
+            if (e != null) e.requestFocus();
+        });
+        return true;
+    }
+
+    /**
+     * A first-pass answer counts beyond the round: a saved word written is its review (wrong: again soon;
+     * right, when due: on to its next review); a word written wrong becomes a spelling mistake of the course.
+     */
+    private void noteAnswer(Item item, Dictation.Result r) {
+        if (item.again || item.word == null) return;
+        long now = System.currentTimeMillis();
+        boolean wrong = r.grade == Dictation.Grade.WRONG;
+        if (SAVED.equals(source)) {
+            Notebook nb = Store.notebook(this);
+            Notebook.Card card = nb.get(lang, item.word);
+            if (card != null && (wrong || card.due <= now)) nb.answer(card, wrong ? Notebook.AGAIN : Notebook.GOOD, now);
+        }
+        if (!wrong) return;
+        Dict d = Lexicon.dict(lang);
+        Dict.Entry e = SkillNotes.entry(d, item.word, Lexicon.resolver().bases(item.word, lang));
+        if (e == null) return;
+        Course course = Store.course(this);
+        if (SkillNotes.note(course, lang, d, Lexicon.nouns(), e, item.meaning, Course.SPELLING, now) != null) course.save();
+    }
+
     private View question(int index, Item item) {
         LinearLayout b = box();
+        b.setTag("again" + index);
         TextView num = ui.line(12, ui.accent, Ui.MEDIUM);
-        num.setText(getString(R.string.question_n, index + 1));
+        num.setText(item.again ? getString(R.string.dictation_again_n, index + 1) : getString(R.string.question_n, index + 1));
         b.addView(num);
 
         LinearLayout buttons = new LinearLayout(this);
@@ -375,6 +522,13 @@ public final class DictationActivity extends Activity {
         sp.leftMargin = ui.dp(10);
         buttons.addView(slow, sp);
         b.addView(buttons, Page.full(ui.dp(10), 0));
+        if (item.again && !item.hint.isEmpty()) {
+            // the right spelling with the letters missed the first time as gaps
+            TextView hint = ui.text(16, ui.sub, Ui.MEDIUM);
+            hint.setText(getString(R.string.dictation_hint, item.hint));
+            hint.setContentDescription(getString(R.string.dictation_hint_desc) + " " + item.hint);
+            b.addView(hint, Page.full(ui.dp(10), 0));
+        }
 
         LinearLayout inputRow = new LinearLayout(this);
         inputRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -452,17 +606,19 @@ public final class DictationActivity extends Activity {
             typed[index] = t;
             done[index] = true;
             boolean ok = reveal.getAsBoolean();
+            noteAnswer(item, grade(item.text, t));
             if (ok) {
-                right++;
+                if (!item.again) right++;
                 Feel.right(b);
             } else {
                 Feel.wrong(b);
             }
             checked++;
+            if (checked == items.size() && askAgain()) return;
             if (checked == items.size()) {
                 View s = page.content.findViewWithTag("score");
                 if (s instanceof TextView) {
-                    ((TextView) s).setText(getString(R.string.score, right, items.size()));
+                    ((TextView) s).setText(scoreText());
                     s.setVisibility(View.VISIBLE);
                 }
                 InputMethodManager im = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);

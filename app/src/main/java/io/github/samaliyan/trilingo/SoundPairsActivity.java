@@ -30,6 +30,8 @@ import java.util.Random;
  * the screen stays closed and says how to install one.
  */
 public final class SoundPairsActivity extends Activity {
+    /** Opens one group ("de/u-ue": language and id), e.g. from a sound tip in Shadowing. */
+    static final String EXTRA_GROUP = "group";
     private static final int SPEECH = 54;
     private static final int LIST = 0, GROUP = 1, HEAR = 2, DONE = 3, SAY = 4;
     /** Normal speed: a little slower than speech, so that one sound can be heard. */
@@ -115,8 +117,8 @@ public final class SoundPairsActivity extends Activity {
         done.run();
     }
 
-    /** The groups read, or null while they are being read. */
-    private static synchronized List<SoundPairs.Group> groups() {
+    /** The groups read, or null while they are being read (or before the first read). */
+    static synchronized List<SoundPairs.Group> groups() {
         return all;
     }
 
@@ -143,6 +145,16 @@ public final class SoundPairsActivity extends Activity {
             counted = saved.getBoolean("counted");
             sayAt = saved.getInt("sayAt");
             heard = saved.getStringArrayList("heard");
+        } else {
+            // opened on one group (a sound tip): its page, in its language; the list when it is not there
+            String g = getIntent().getStringExtra(EXTRA_GROUP);
+            int slash = g == null ? -1 : g.indexOf('/');
+            Lang gl = slash > 0 ? Lang.of(g.substring(0, slash)) : null;
+            if (gl == Lang.DE || gl == Lang.EN) {
+                lang = gl;
+                savedGroup = g;
+                mode = GROUP;
+            }
         }
         page = new Page(this, ui, getString(R.string.sounds_title));
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);

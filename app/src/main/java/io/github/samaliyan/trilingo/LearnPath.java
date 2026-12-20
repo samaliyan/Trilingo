@@ -120,8 +120,8 @@ final class LearnPath {
 
     // ------------------------------------------------------------------ the plan for today
 
-    /** The steps of today, in order: new words, the next grammar lesson, reviews, weak spots. */
-    static final int WORDS = 0, LESSON = 1, REVIEW = 2, WEAK = 3;
+    /** The steps of today, in order: new words, a text to read with them, the next grammar lesson, reviews, weak spots. */
+    static final int WORDS = 0, LESSON = 1, REVIEW = 2, WEAK = 3, READ = 4;
 
     static final class Step {
         final int kind;
@@ -133,7 +133,7 @@ final class LearnPath {
         }
 
         @Override public String toString() {
-            return "WLRK".charAt(kind) + (done ? "✓" : "");
+            return "WLRKT".charAt(kind) + (done ? "✓" : "");
         }
     }
 
@@ -145,8 +145,20 @@ final class LearnPath {
      */
     static List<Step> today(int newLeft, int newToday, boolean grammarWaiting, boolean grammarDoneToday,
                             int dueWords, int grammarQuestions, boolean reviewedToday, int weak, boolean weakDoneToday) {
+        return today(newLeft, newToday, grammarWaiting, grammarDoneToday, dueWords, grammarQuestions, reviewedToday, weak,
+                weakDoneToday, false, false);
+    }
+
+    /**
+     * As above, with a text to read right after the new words: when one has today's new words in it
+     * ({@code readFound}, looked for once some were met), done once opened today ({@code readDone}).
+     */
+    static List<Step> today(int newLeft, int newToday, boolean grammarWaiting, boolean grammarDoneToday,
+                            int dueWords, int grammarQuestions, boolean reviewedToday, int weak, boolean weakDoneToday,
+                            boolean readFound, boolean readDone) {
         List<Step> out = new ArrayList<>();
         if (newLeft > 0 || newToday > 0) out.add(new Step(WORDS, newLeft <= 0));
+        if (newToday > 0 && (readFound || readDone)) out.add(new Step(READ, readDone));
         if (grammarWaiting || grammarDoneToday) out.add(new Step(LESSON, !grammarWaiting));
         if (dueWords > 0 || grammarQuestions > 0 || reviewedToday) out.add(new Step(REVIEW, dueWords <= 0 && grammarQuestions <= 0));
         if (weak > 0 || weakDoneToday) out.add(new Step(WEAK, weakDoneToday));
@@ -157,6 +169,27 @@ final class LearnPath {
     static int firstOpen(List<Step> steps) {
         for (int i = 0; i < steps.size(); i++) if (!steps.get(i).done) return i;
         return -1;
+    }
+
+    /**
+     * The text to read with today's new words: of {@code texts} (each as its sentences in the language learned), the
+     * one in which most of {@code words} stand (each word with its forms, the base form first; counted once a
+     * word), the first of those; -1 when none has any.
+     */
+    static int bestText(List<String> texts, List<List<String>> words) {
+        int best = -1, most = 0;
+        if (texts == null || words == null) return -1;
+        for (int i = 0; i < texts.size(); i++) {
+            String t = texts.get(i);
+            if (t == null || t.isEmpty()) continue;
+            int n = 0;
+            for (List<String> forms : words) if (forms != null && !forms.isEmpty() && WordOfDay.place(t, forms) != null) n++;
+            if (n > most) {
+                most = n;
+                best = i;
+            }
+        }
+        return best;
     }
 
     /** Whether any step is done (the button then says Continue instead of Start). */

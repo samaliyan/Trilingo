@@ -47,6 +47,8 @@ public final class TextWordsActivity extends Activity {
     private Lang lang;
     private final Set<String> chosen = new LinkedHashSet<>();
     private List<TextWords.Item> found = new ArrayList<>();
+    /** The text the words in {@link #found} were found in (their sentences are saved with them). */
+    private String foundText = "";
     /** The newest analysis: an older one still running in the background is dropped when it ends. */
     private int gen;
     /** The ticked words before a rotation: put back once the words are found again (null: tick all). */
@@ -202,6 +204,7 @@ public final class TextWordsActivity extends Activity {
                 List<TextWords.Item> fresh = new ArrayList<>();
                 for (TextWords.Item i : all) if (!nb.isSaved(l, i.word)) fresh.add(i);
                 found = fresh;
+                foundText = text;
                 for (TextWords.Item i : found) if (restoreTicks == null || restoreTicks.contains(i.word)) chosen.add(i.word);
                 restoreTicks = null;
                 render(my);
@@ -406,7 +409,22 @@ public final class TextWordsActivity extends Activity {
         Notebook nb = Store.notebook(this);
         Dict dict = Lexicon.dict(lang);
         List<String> words = new ArrayList<>(chosen);
-        int added = nb.saveAll(lang, words, w -> dict == null ? "" : dict.summary(w), folder, System.currentTimeMillis());
+        int added = nb.saveAll(lang, words, w -> dict == null ? "" : dict.summary(w), folder, System.currentTimeMillis(), false);
+        // each word keeps the first sentence of the text it is in (review "In a sentence"); one file write
+        java.util.Map<String, Integer> where = new java.util.HashMap<>();
+        for (TextWords.Item i : found) where.put(i.word, i.at);
+        for (String w : words) {
+            Notebook.Card c = nb.get(lang, w);
+            Integer at = where.get(w);
+            if (c == null || !c.saved || !c.example.isEmpty()) continue;
+            String s = at == null || at < 0 ? "" : Reading.sentenceAt(foundText, at, lang);
+            if (s.isEmpty()) s = Reading.sentenceWith(foundText, w, lang);
+            if (!s.isEmpty()) {
+                c.example = s;
+                c.exampleTr = "";
+            }
+        }
+        nb.save();
         Backfill.start(this);                         // words the built-in dictionary does not have
         Toast.makeText(this, getResources().getQuantityString(R.plurals.saved_n_words, added, added), Toast.LENGTH_LONG).show();
         analyse(false);

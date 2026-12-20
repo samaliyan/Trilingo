@@ -78,6 +78,34 @@ final class WordCards {
         return rec;
     }
 
+    /** Reviews after which a card is sometimes shown meaning first. */
+    static final int REVERSE_REPS = 2;
+
+    /**
+     * Whether the card is shown meaning first (recall the word, harder than recognising it): sometimes, for a
+     * card reviewed {@link #REVERSE_REPS} times or more, the same way for the card until it is answered (its
+     * reviews decide, so it changes from one review to the next).
+     */
+    static boolean reversed(Notebook.Card c) {
+        if (c == null || c.reps < REVERSE_REPS || c.back == null || c.back.isEmpty()) return false;
+        return Math.floorMod(c.key().hashCode() + c.reps, 3) == 0;
+    }
+
+    /** At most this many letters of an example on the widget. */
+    static final int EXAMPLE_MAX = 70;
+
+    /**
+     * The card's example made short enough for the widget: whole when it fits, else cut at a word before
+     * {@code max} letters with "…"; "" for none.
+     */
+    static String shortExample(String example, int max) {
+        String e = Text.clean(example == null ? "" : example);
+        if (e.length() <= max) return e;
+        int cut = e.lastIndexOf(' ', max - 1);
+        if (cut < max / 2) cut = max - 1;
+        return e.substring(0, cut).replaceAll("[\\s,;:]+$", "") + "…";
+    }
+
     /** The current card again, or (next) the one after it; the first when the current one is gone. */
     private static Notebook.Card rotate(List<Notebook.Card> list, String current, boolean next) {
         int at = -1;

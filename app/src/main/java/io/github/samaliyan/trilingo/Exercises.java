@@ -44,6 +44,16 @@ final class Exercises {
         final String sentence;
         /** TYPE: the hint in brackets (base form, noun) or ""; TRANSFORM: the form to put it into. Else "". */
         final String target;
+        /**
+         * "Which sentence is correct?": for each option what is wrong with it ("" for the right one), so that the
+         * why shown is the one of the sentence tapped ({@link #explain} has the first wrong one's). Else empty.
+         */
+        List<String> reasons = Collections.emptyList();
+
+        /** What is wrong with option {@code i} ({@link #reasons}), or null when it is not known. */
+        String reason(int i) {
+            return i >= 0 && i < reasons.size() && !reasons.get(i).isEmpty() ? reasons.get(i) : null;
+        }
 
         Question(String prompt, String hint, List<String> options, int answer, String explain, String lessonId) {
             this(CHOICE, prompt, hint, options, answer, explain, lessonId);
@@ -237,7 +247,7 @@ final class Exercises {
     }
 
     /** What makes a question the same as another (not asked twice in a set, avoided in the next sets). */
-    private static String key(Question q) {
+    static String key(Question q) {
         return q.prompt + "|" + q.hint + (q.sentence.isEmpty() ? "" : "|" + q.sentence);
     }
 
@@ -1052,6 +1062,16 @@ final class Exercises {
                 for (String[] w : wrong) if (!opts.contains(w[0]) && opts.size() < 2) opts.add(w[0]);
                 Question q = make("Which sentence is correct?", s[2], s[0], opts, why, s[1]);
                 if (q == null) continue;
+                List<String> reasons = new ArrayList<>();
+                for (String o : q.options) {
+                    String r = "";
+                    for (String[] w : wrong) if (w[0].equals(o)) {
+                        r = w[1];
+                        break;
+                    }
+                    reasons.add(r);
+                }
+                q.reasons = Collections.unmodifiableList(reasons);
                 seen.add("M|" + s[0]);
                 used.add(s[0]);
                 out.add(q);

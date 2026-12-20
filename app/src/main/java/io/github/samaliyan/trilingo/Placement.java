@@ -109,8 +109,24 @@ final class Placement {
 
     /** The lessons of the levels passed that are not done yet (those "Mark as known" marks). */
     static List<Grammar.Lesson> below(List<Grammar.Lesson> all, List<String> passed, GrammarProgress p) {
+        return below(all, passed, p, java.util.Collections.emptySet());
+    }
+
+    /**
+     * {@link #below} without the lessons answered wrong in the test ({@code missed}, lesson ids): those are not
+     * known yet, they are to brush up ({@link #brushUp}).
+     */
+    static List<Grammar.Lesson> below(List<Grammar.Lesson> all, List<String> passed, GrammarProgress p,
+                                      java.util.Collection<String> missed) {
         List<Grammar.Lesson> out = new ArrayList<>();
-        for (Grammar.Lesson l : all) if (passed.contains(l.level) && !p.done(l.id)) out.add(l);
+        for (Grammar.Lesson l : all) if (passed.contains(l.level) && !p.done(l.id) && !missed.contains(l.id)) out.add(l);
+        return out;
+    }
+
+    /** The lessons answered wrong in the test ({@code missed}, lesson ids), in the order of the lessons. */
+    static List<Grammar.Lesson> brushUp(List<Grammar.Lesson> all, java.util.Collection<String> missed) {
+        List<Grammar.Lesson> out = new ArrayList<>();
+        for (Grammar.Lesson l : all) if (missed.contains(l.id)) out.add(l);
         return out;
     }
 

@@ -38,7 +38,9 @@ import java.util.Set;
  * sentence drills, the next story).
  */
 public final class StoriesActivity extends Activity {
-    private static final String STATE_STORY = "story";
+    private static final String STATE_STORY = "story", STATE_ASKED = "asked", STATE_OUTSIDE = "fromOutside";
+    /** Opens this story (its {@link Stories.Story#key()}) instead of the list, e.g. Learn's "Read" step. */
+    static final String EXTRA_STORY = "io.github.samaliyan.trilingo.STORY";
 
     private Ui ui;
     private Store store;
@@ -57,6 +59,10 @@ public final class StoriesActivity extends Activity {
     private boolean readBefore;
     /** The words looked up in this story, with their meanings (for "Save all"). */
     private final LinkedHashMap<String, String> looked = new LinkedHashMap<>();
+    /** The sentence each looked-up word was tapped in (its index in the story), kept with it when saved. */
+    private final HashMap<String, Integer> lookedLine = new HashMap<>();
+    /** The check at the end ("Do you still know them?"): each looked-up word, its meaning hidden until tapped. */
+    private final LinkedHashMap<String, WordSheet.Recall> recall = new LinkedHashMap<>();
     /** The sentence whose word was tapped: its translation is shown under its paragraph (-1 none). */
     private int selected = -1;
     private boolean keywordsOpen;
@@ -93,6 +99,10 @@ public final class StoriesActivity extends Activity {
 
     private String restore;
     private Bundle restoreState;
+    /** The story asked for by {@link #EXTRA_STORY} while the stories still load (kept if the screen turns meanwhile). */
+    private String asked;
+    /** Opened on a story asked for from outside (Learn): Back from it goes back there, not to the list. */
+    private boolean fromOutside;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -105,6 +115,10 @@ public final class StoriesActivity extends Activity {
         frame();
         restore = saved == null ? null : saved.getString(STATE_STORY);
         restoreState = saved;
+        // asked for from outside: opened once, on the first start only (a turn restores what is open then, or
+        // the story still asked for when it turned before the stories were loaded)
+        asked = saved == null ? getIntent().getStringExtra(EXTRA_STORY) : saved.getString(STATE_ASKED);
+        fromOutside = saved == null ? asked != null : saved.getBoolean(STATE_OUTSIDE);
         slow = saved != null && saved.getBoolean("slow");
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.loading);
@@ -118,7 +132,10 @@ public final class StoriesActivity extends Activity {
             // used once: back on the list, a later turn of the screen does not bring this story back
             restore = null;
             restoreState = null;
+            Stories.Story wanted = asked == null ? null : find(asked);
+            asked = null;
             if (s != null) restore(s, state);
+            else if (wanted != null) open(wanted);
             else list();
         })));
     }
@@ -159,6 +176,8 @@ public final class StoriesActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putBoolean("slow", slow);
+        out.putBoolean(STATE_OUTSIDE, fromOutside);
+        if (story == null && asked != null) out.putString(STATE_ASKED, asked);
         // turned before the stories were loaded: the story asked for is opened after all
         if (story == null && restore != null && restoreState != null) {
             out.putString(STATE_STORY, restore);
@@ -166,6 +185,8 @@ public final class StoriesActivity extends Activity {
             for (String k : new String[]{"keywords", "readBefore"}) out.putBoolean(k, restoreState.getBoolean(k));
             out.putIntArray("answers", restoreState.getIntArray("answers"));
             out.putStringArrayList("looked", restoreState.getStringArrayList("looked"));
+            out.putIntArray("lookedLine", restoreState.getIntArray("lookedLine"));
+            out.putIntArray("recallState", restoreState.getIntArray("recallState"));
         }
         if (story != null) {
             out.putString(STATE_STORY, story.key());
@@ -178,6 +199,16 @@ public final class StoriesActivity extends Activity {
             ArrayList<String> w = new ArrayList<>();
             for (Map.Entry<String, String> e : looked.entrySet()) w.add(e.getKey() + "\t" + e.getValue());
             out.putStringArrayList("looked", w);
+            int[] lines = new int[looked.size()], states = new int[looked.size()];
+            int k = 0;
+            for (String word : looked.keySet()) {
+                Integer ln = lookedLine.get(word);
+                WordSheet.Recall r = recall.get(word);
+                lines[k] = ln == null ? -1 : ln;
+                states[k++] = r == null ? WordSheet.Recall.HIDDEN : r.state;
+            }
+            out.putIntArray("lookedLine", lines);
+            out.putIntArray("recallState", states);
         }
     }
 
@@ -191,9 +222,15 @@ public final class StoriesActivity extends Activity {
         keywordsOpen = in.getBoolean("keywords", keywordsOpen);
         readBefore = in.getBoolean("readBefore", readBefore);
         ArrayList<String> w = in.getStringArrayList("looked");
-        if (w != null) for (String x : w) {
+        int[] lines = in.getIntArray("lookedLine"), states = in.getIntArray("recallState");
+        if (w != null) for (int k = 0; k < w.size(); k++) {
+            String x = w.get(k);
             int t = x.indexOf('\t');
-            if (t > 0) looked.put(x.substring(0, t), x.substring(t + 1));
+            if (t <= 0) continue;
+            String word = x.substring(0, t);
+            looked.put(word, x.substring(t + 1));
+            if (lines != null && k < lines.length && lines[k] >= 0 && lines[k] < s.lines.size()) lookedLine.put(word, lines[k]);
+            if (states != null && k < states.length) recallFor(word, explain()).state = states[k];
         }
         render();
         scrollToSentence(pos);
@@ -222,6 +259,11 @@ public final class StoriesActivity extends Activity {
         if (story != null) {
             Speech.stop();
             saveProgress();
+            if (fromOutside) {
+                // opened from Learn: back there, not to a list the learner did not come from
+                finish();
+                return;
+            }
             story = null;
             list();
             return;
@@ -232,6 +274,7 @@ public final class StoriesActivity extends Activity {
     // ------------------------------------------------------------------ the list
 
     private void list() {
+        fromOutside = false;                          // on the list now: Back leaves it as usual
         page.title.setText(R.string.stories);
         clearActions();
         bar.setVisibility(View.GONE);
@@ -462,6 +505,8 @@ public final class StoriesActivity extends Activity {
         endDone = readBefore;
         listRead = null;                              // the list's copy is read again when it is shown
         looked.clear();
+        lookedLine.clear();
+        recall.clear();
         selected = -1;
         keywordsOpen = !readBefore;
         StoryProgress.Entry e = progress.get(readKey(s));
@@ -744,8 +789,20 @@ public final class StoriesActivity extends Activity {
         x.glossary = g;
         x.playFrom = () -> play(line);
         x.onLookup = (w, m) -> {
-            if (!looked.containsKey(w)) looked.put(w, m);
+            if (!looked.containsKey(w)) {
+                looked.put(w, m);
+                lookedLine.put(w, line);
+            }
         };
+        // answered in the sheet: its row in the end check shows that answer (no second "Again" there)
+        Stories.Story tappedIn = story;
+        x.onRecalled = (w, knew) -> {
+            if (story != tappedIn || !looked.containsKey(w)) return;
+            WordSheet.Recall r = recallFor(w, explain);
+            if (r.state == WordSheet.Recall.HIDDEN || r.state == WordSheet.Recall.SHOWN)
+                r.state = knew ? WordSheet.Recall.KNEW : WordSheet.Recall.NOT_YET;
+        };
+        x.askRecall = true;
         if (!store.storyTranslations() && selected != line) {
             selected = line;
             rerender();
@@ -920,43 +977,15 @@ public final class StoriesActivity extends Activity {
 
         if (!looked.isEmpty()) {
             c.addView(header(getString(R.string.story_looked_up, looked.size())), Page.full(ui.dp(12), ui.dp(6)));
-            LinearLayout box = new LinearLayout(this);
-            box.setOrientation(LinearLayout.VERTICAL);
-            box.setBackground(ui.round(ui.surface, 16));
-            box.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(10));
-            Notebook nb = Store.notebook(this);
-            int unsaved = 0;
-            for (Map.Entry<String, String> e : looked.entrySet()) {
-                boolean saved = nb.isSaved(lang, e.getKey());
-                if (!saved) unsaved++;
-                LinearLayout row = new LinearLayout(this);
-                row.setOrientation(LinearLayout.VERTICAL);
-                row.setPadding(0, ui.dp(4), 0, ui.dp(4));
-                TextView w = ui.text(16, ui.text, Ui.MEDIUM);
-                w.setText(e.getKey() + (saved ? "  ★" : ""));
-                row.addView(w);
-                TextView m = ui.text(14, ui.sub, Ui.REGULAR);
-                m.setText(e.getValue());
-                m.setMaxLines(2);
-                m.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                Ui.bidi(m);
-                row.addView(m);
-                box.addView(row, Page.full());
-            }
-            TextView save = ui.pill(unsaved == 0 ? getString(R.string.story_all_saved) : getString(R.string.story_save_all), unsaved > 0);
-            save.setEnabled(unsaved > 0);
-            save.setOnClickListener(v -> {
-                long now = System.currentTimeMillis();
-                int n = 0;
-                for (Map.Entry<String, String> e : looked.entrySet())
-                    if (!nb.isSaved(lang, e.getKey())) {
-                        nb.save(lang, e.getKey(), e.getValue(), getString(R.string.stories), now);
-                        n++;
-                    }
-                Toast.makeText(this, getString(R.string.story_saved_all, n), Toast.LENGTH_SHORT).show();
-                rerender();
+            List<WordSheet.Recall> items = new ArrayList<>();
+            for (String word : looked.keySet()) items.add(recallFor(word, explain));
+            // "Save all" counts again when "Not yet" saved a word
+            LinearLayout saveHolder = new LinearLayout(this);
+            LinearLayout box = WordSheet.recallCheck(this, ui, lang, items, getString(R.string.stories), w -> {
+                if (!isFinishing() && !isDestroyed() && story == s) saveAll(saveHolder, explain);
             });
-            box.addView(save, wrap(ui.dp(8), 0));
+            saveAll(saveHolder, explain);
+            box.addView(saveHolder, wrap(ui.dp(8), 0));
             c.addView(box, Page.full(0, ui.dp(8)));
         }
 
@@ -979,6 +1008,49 @@ public final class StoriesActivity extends Activity {
             n.setOnClickListener(Ui.once(v -> open(next)));
             c.addView(n, Page.full(ui.dp(4), 0));
         }
+    }
+
+    /** "Save all" under the end check: the looked-up words not saved yet, or "All saved" (drawn again in {@code holder}). */
+    private void saveAll(LinearLayout holder, Lang explain) {
+        holder.removeAllViews();
+        Notebook nb = Store.notebook(this);
+        int unsaved = 0;
+        for (String word : looked.keySet()) if (!nb.isSaved(lang, word)) unsaved++;
+        TextView save = ui.pill(unsaved == 0 ? getString(R.string.story_all_saved) : getString(R.string.story_save_all), unsaved > 0);
+        save.setEnabled(unsaved > 0);
+        save.setOnClickListener(v -> {
+            List<String> words = new ArrayList<>();
+            for (String word : looked.keySet()) if (!nb.isSaved(lang, word)) words.add(word);
+            if (words.isEmpty()) {                    // all saved meanwhile: no "0 saved"
+                saveAll(holder, explain);
+                return;
+            }
+            int n = nb.saveAll(lang, words, word -> looked.get(word), getString(R.string.stories), System.currentTimeMillis(), false);
+            // each with the story sentence it was looked up in, and its translation (one file write)
+            for (String word : words) {
+                Notebook.Card card = nb.get(lang, word);
+                WordSheet.Recall r = recallFor(word, explain);
+                if (card == null || r.sentence.isEmpty()) continue;
+                card.example = r.sentence;
+                card.exampleTr = r.translation;
+            }
+            nb.save();
+            Toast.makeText(this, getString(R.string.story_saved_all, n), Toast.LENGTH_SHORT).show();
+            rerender();
+        });
+        holder.addView(save);
+    }
+
+    /** The end check's entry for a looked-up word: its meaning and the story sentence it was tapped in. */
+    private WordSheet.Recall recallFor(String word, Lang explain) {
+        WordSheet.Recall r = recall.get(word);
+        if (r != null) return r;
+        Integer ln = lookedLine.get(word);
+        Stories.Line l = ln == null || story == null || ln < 0 || ln >= story.lines.size() ? null : story.lines.get(ln);
+        String m = looked.get(word);
+        r = new WordSheet.Recall(word, m == null ? "" : m, l == null ? "" : l.text, l == null ? "" : l.meaning(explain));
+        recall.put(word, r);
+        return r;
     }
 
     /** The next story to read: the series' next episode, else the next one of the list not read yet, else the next one. */

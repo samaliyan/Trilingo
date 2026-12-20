@@ -18,7 +18,9 @@ import java.util.Locale;
 /**
  * One grammar question on a card, for the daily grammar review, "My mistakes" and "Find my level": pick an
  * answer (or tap the words in order, or type the answer), then right or wrong with the right answer, and a
- * link to the lesson. The screen is told the answer once (to record a mistake, count, show Next).
+ * link to the lesson. After a wrong answer also why ({@link GrammarWhy}) and the lesson's note on the mistake
+ * ({@link CommonMistake}), in the explanation language. The screen is told the answer once (to record a mistake,
+ * count, show Next).
  */
 final class GrammarQuiz {
     private GrammarQuiz() { }
@@ -67,19 +69,36 @@ final class GrammarQuiz {
             b.addView(h, Page.full(ui.dp(4), 0));
         }
         TextView result = result(a, ui);
+        LinearLayout why = whyBox(a);
         Answered reveal = (ok, given, correct) -> {
             show(a, ui, result, ok, ok ? "" : correct);
             if (!ok) {
                 View link = b.findViewWithTag("lesson");
                 if (link != null) link.setVisibility(View.VISIBLE);
+                // why, and the lesson's note on the mistake (also when the lesson's title is not shown: the level test)
+                GrammarViews.afterWrong(a, ui, why, q, lesson != null ? lesson : lessonOf(q), given, explain);
             }
             done.answered(ok, given, correct);
         };
         if (q.type == Exercises.Question.ORDER) order(a, ui, b, q, reveal);
         else choice(a, ui, b, q.options, q.answer, reveal);
         b.addView(result, Page.full(ui.dp(10), 0));
+        b.addView(why, Page.full());
         lessonLink(a, ui, b, lesson, explain, true);
         return b;
+    }
+
+    /** The lesson a question is from (read already), or null. */
+    private static Grammar.Lesson lessonOf(Exercises.Question q) {
+        Grammar g = Lexicon.grammar();
+        return g == null || q == null || q.lessonId == null ? null : g.get(q.lessonId);
+    }
+
+    /** Where the why and the lesson's note go under a wrong answer. */
+    private static LinearLayout whyBox(Activity a) {
+        LinearLayout w = new LinearLayout(a);
+        w.setOrientation(LinearLayout.VERTICAL);
+        return w;
     }
 
     /**
@@ -108,6 +127,7 @@ final class GrammarQuiz {
         b.addView(field, Page.full(ui.dp(10), 0));
         TextView check = ui.pill(a.getString(R.string.gq_check), true);
         TextView result = result(a, ui);
+        LinearLayout why = whyBox(a);
         // answered once: a hardware Enter sends the editor action on key down and on key up, a quick second tap
         // on Check comes before it is hidden
         boolean[] answered = {false};
@@ -125,6 +145,7 @@ final class GrammarQuiz {
             if (!ok) {
                 View link = b.findViewWithTag("lesson");
                 if (link != null) link.setVisibility(View.VISIBLE);
+                GrammarViews.afterWrong(a, ui, why, null, explain, CommonMistake.note(lesson, explain, correct, given));
             }
             done.answered(ok, given, correct);
         };
@@ -137,6 +158,7 @@ final class GrammarQuiz {
         cp.topMargin = ui.dp(10);
         b.addView(check, cp);
         b.addView(result, Page.full(ui.dp(10), 0));
+        b.addView(why, Page.full());
         lessonLink(a, ui, b, lesson, explain, true);
         return b;
     }
@@ -152,15 +174,18 @@ final class GrammarQuiz {
         Ui.bidi(p);
         b.addView(p, Page.full(ui.dp(8), 0));
         TextView result = result(a, ui);
+        LinearLayout why = whyBox(a);
         choice(a, ui, b, options, answer, (ok, given, correct) -> {
             show(a, ui, result, ok, ok ? "" : correct);
             if (!ok) {
                 View link = b.findViewWithTag("lesson");
                 if (link != null) link.setVisibility(View.VISIBLE);
+                GrammarViews.afterWrong(a, ui, why, null, explain, CommonMistake.note(lesson, explain, correct, given));
             }
             done.answered(ok, given, correct);
         });
         b.addView(result, Page.full(ui.dp(10), 0));
+        b.addView(why, Page.full());
         lessonLink(a, ui, b, lesson, explain, true);
         return b;
     }

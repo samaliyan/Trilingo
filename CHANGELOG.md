@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.87 — 2026-12-20
+
+The app now does more to help you learn and remember: words come with sentences, mistakes are explained, and you are asked to remember before you see the answer.
+
+- **Review cards teach more**: the back of a card shows an example sentence with its meaning and normal and slow speakers, and the word's picture when pictures are on. For a German noun you choose der, die or das before you turn the card; a wrong article shows the rule of its gender ("-ung is always die", or for a compound "the last part decides"). After a miss you type the word once more. A typed word that is another word is shown beside it ("Hause = home · Haus = house"). At the end you see the words you missed, with "Type these again now". Mixed mode sometimes asks a plural or asks you to say the word.
+- **Learn shows words in use**: a new word comes with a sentence from the app's own phrases, conversations and stories, and a German noun with its article in colour and its gender rule. New exercises: the word in a sentence with a gap, and a listening question where you only hear the word. A wrong choice says what the chosen word means, and an almost-right spelling marks the letters that are wrong. Stage 2 is always typed before a word counts as learned. After the new words, today's plan offers the conversation or story with most of them. Plurals you got wrong come first next time.
+- **Grammar lessons explain your mistakes**: after a wrong answer a lesson says why the right answer is right (verb second, verb last after "weil", a/an, the table row and more), in Persian, English or German. A new lesson starts with one question to guess first. The last card asks you to write one sentence of your own with the rule and checks it. Examples and useful phrases can be starred into your words. Cheat sheets have "Test me", and "Find my level" lists the lessons to brush up.
+- **My mistakes teaches the rule again**: a grammar mistake is followed by a new sentence with the same rule, and leaves the list only when that one is right too. Words missed in Shadowing and in Listen and write become mistakes to practise.
+- **Speaking and listening help**: a wrong word order marks the words out of place, shows the verb and explains the rule. Shadowing has "From Persian", where you speak first, and a hard sound (ü, sch, z, th, w …) shows a short tip and its sound pairs. Listen and write brings back what you wrote wrong at the end, with the missed letters as gaps. Phrases has "Cover". The drills take about half their sentences from those with your saved words.
+- **Words keep their sentence**: words saved from Stories, Words from a text and Explain a letter keep the sentence they came from. The word sheet shows a noun's article and plural, false-friend warnings and a compound's parts.
+- **Remember before you look**: a saved word that is due asks "Do you remember it?" when you tap it in Stories or the Reader. The end of a story, and "Check my words" in the Reader, check the words you looked up. Conversation words can be tapped for their meaning, and lines can be saved to say again.
+- **Reading aloud**: the Reader reads a page sentence by sentence and marks the sentence being said, without stopping at short forms such as "z. B." or "Dr.".
+- **Word of the day and reminders**: the meaning waits behind "Guess, then tap", yesterday's word comes back with "Remember it?", and the daily reminder asks a due word. The word card widget shows the article in colour and a short example. Progress shows words remembered well, fragile words and hard words rescued this week.
+
 ## 1.86 — 2026-12-20
 
 A full check of every screen, with many fixes.

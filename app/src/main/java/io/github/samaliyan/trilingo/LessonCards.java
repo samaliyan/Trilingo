@@ -14,6 +14,8 @@ import java.util.Random;
  */
 final class LessonCards {
     static final int EXPLAIN = 0, TABLE = 1, EXAMPLES = 2, QUESTION = 3, DONE = 4, SUMMARY = 5;
+    /** "Guess, then see why": one question before the explanation, not scored (a lesson not done yet). */
+    static final int GUESS = 6;
     /** About how much explanation text fits on one card without scrolling (characters). */
     static final int BUDGET = 340;
     /** Examples on one card. */
@@ -86,7 +88,13 @@ final class LessonCards {
      * in any language) and the last card.
      */
     static List<Card> plan(Grammar.Lesson l, Lang explain, int questions) {
+        return plan(l, explain, questions, false);
+    }
+
+    /** {@link #plan}, with a {@link #GUESS} card first when {@code guess}. */
+    static List<Card> plan(Grammar.Lesson l, Lang explain, int questions, boolean guess) {
         List<Card> out = new ArrayList<>();
+        if (guess) out.add(new Card(GUESS, Collections.emptyList()));
         for (List<Integer> g : group(l.body(explain))) out.add(new Card(EXPLAIN, g));
         int q = 0;
         if (q < questions) out.add(question(q++));
@@ -107,6 +115,55 @@ final class LessonCards {
         if (!l.summary(explain).isEmpty()) out.add(new Card(SUMMARY, Collections.emptyList()));
         out.add(new Card(DONE, Collections.emptyList()));
         return out;
+    }
+
+    /**
+     * Whether a run of a lesson gets the guess card: a lesson not done yet, started anew; a run continued from
+     * where it was left only when it was planned with the guess card ({@code savedPlan}, see {@link #savedPlan};
+     * null when no plan has as many cards as the progress kept, e.g. progress kept before the guess card existed
+     * in another explanation language).
+     */
+    static boolean guessFirst(boolean done, boolean resume, List<Card> savedPlan) {
+        if (done) return false;
+        return !resume || savedPlan != null && !savedPlan.isEmpty() && savedPlan.get(0).type == GUESS;
+    }
+
+    /**
+     * The cards a run continued later was planned with: {@code savedCards} cards ({@link GrammarProgress.State#cards})
+     * with {@code questions} questions, in the explanation language {@code now} or, when it was changed since, in
+     * another one; with the guess card or without it (progress kept before the guess card existed). In that order:
+     * the language now first, with the guess before without. Null when no plan has that many cards. Its card
+     * {@code pos} is the card the run was left at, so {@link #map} finds it in the cards planned now (one card
+     * fewer when the guess card is not there now: no question is skipped).
+     */
+    static List<Card> savedPlan(Grammar.Lesson l, Lang now, int questions, int savedCards) {
+        List<Lang> langs = new ArrayList<>();
+        langs.add(now);
+        for (Lang x : Grammar.EXPLAIN) if (x != now) langs.add(x);
+        for (Lang x : langs)
+            for (boolean guess : new boolean[]{true, false}) {
+                List<Card> p = plan(l, x, questions, guess);
+                if (p.size() == savedCards) return p;
+            }
+        return null;
+    }
+
+    /**
+     * Whether {@code g} may be the guess card of a run whose scored questions are {@code scored}: a question to tap
+     * with a right answer, and not one of those questions (the same {@link Exercises#key} or text): its answer
+     * would be shown before it is scored.
+     */
+    static boolean guessable(Exercises.Question g, List<Exercises.Question> scored) {
+        if (g == null || g.answer < 0 || g.answer >= g.options.size()) return false;
+        if (scored != null) for (Exercises.Question q : scored)
+            if (q != null && (Exercises.key(q).equals(Exercises.key(g)) || q.text().equals(g.text()))) return false;
+        return true;
+    }
+
+    /** Where the first explanation card is in {@code cards} (it shows the lesson's title), or -1. */
+    static int firstExplain(List<Card> cards) {
+        for (int i = 0; cards != null && i < cards.size(); i++) if (cards.get(i).type == EXPLAIN) return i;
+        return -1;
     }
 
     /** Where the summary card is in {@code cards}, or -1. */

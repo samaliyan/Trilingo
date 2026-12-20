@@ -23,6 +23,8 @@ final class TextWords {
         final String level;
         final int rank;
         int count = 1;
+        /** Where the word is first found in the text (its sentence is kept with it when saved), -1 when unknown. */
+        int at = -1;
 
         Item(String word, String level, int rank) {
             this.word = word;
@@ -109,7 +111,9 @@ final class TextWords {
             if (li >= 0 && li <= my) continue;                                       // known at this level
             if (li < 0 && (rank < 0 || rank < KNOWN_RANK[Math.min(my, KNOWN_RANK.length - 1)])) continue;
             if (saved != null && saved.test(base)) continue;
-            found.put(key, new Item(base, level, rank < 0 ? Integer.MAX_VALUE : rank));
+            Item item = new Item(base, level, rank < 0 ? Integer.MAX_VALUE : rank);
+            item.at = m.start();
+            found.put(key, item);
         }
         List<Item> out = new ArrayList<>(found.values());
         out.sort((a, b) -> {
