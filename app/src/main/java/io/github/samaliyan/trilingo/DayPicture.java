@@ -55,10 +55,10 @@ final class DayPicture extends Drawable {
         sky = new LinearGradient(0, 0, 0, Math.max(1, h), dark ? 0xFF0E1930 : 0xFFDCEBFD, dark ? 0xFF1A2B4D : 0xFFF3F8FF,
                 Shader.TileMode.CLAMP);
         int solid = surface & 0x00FFFFFF;
-        // opaque under the text, clear from about four fifths on
+        // fully opaque up to where a photo starts (its edge never shows), clear from about four fifths on
         fade = new LinearGradient(0, 0, Math.max(1, w), 0,
-                new int[]{surface, solid | 0xF5000000, solid | 0xC8000000, solid},
-                new float[]{0f, 0.5f, TEXT_TO, 0.85f}, Shader.TileMode.CLAMP);
+                new int[]{surface, surface, solid | 0xC8000000, solid},
+                new float[]{0f, PHOTO_FROM, TEXT_TO, 0.85f}, Shader.TileMode.CLAMP);
     }
 
     @Override public void draw(Canvas c) {

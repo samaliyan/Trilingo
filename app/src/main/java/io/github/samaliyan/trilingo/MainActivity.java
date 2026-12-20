@@ -1802,7 +1802,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         String word = learning == Lang.DE ? Lexicon.germanCase(w) : w;
         Dict dict = Lexicon.dict(learning);
         Lookup l = dict == null ? null : dict.lookup(word, now);
-        Nouns.Info noun = learning == Lang.DE ? germanNoun(word, true) : null;
+        String kind = l == null || l.results.isEmpty() || l.results.get(0).senses.isEmpty() ? ""
+                : l.results.get(0).senses.get(0).pos.toLowerCase(Locale.ROOT);
+        // an article and plural only for a noun (manchmal is no compound of "Mal": the dictionary says adverb)
+        Nouns.Info noun = learning == Lang.DE && kind.startsWith("noun") ? germanNoun(word, true) : null;
+        // a picture only of a thing, an action or a quality: an adverb's photo is of its letters on a sign
+        boolean picturable = kind.startsWith("noun") || kind.startsWith("verb") || kind.startsWith("adj");
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -1879,8 +1884,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         LinearLayout kindRow = new LinearLayout(this);
         kindRow.setGravity(Gravity.CENTER_VERTICAL);
         kindRow.addView(langChip(learning));
-        String kind = l == null || l.results.isEmpty() || l.results.get(0).senses.isEmpty() ? ""
-                : l.results.get(0).senses.get(0).pos.toLowerCase(Locale.ROOT);
         if (!kind.isEmpty()) {
             TextView k = ui.line(12, ui.accent, Ui.MEDIUM);
             k.setText(kind);
@@ -1893,7 +1896,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         String plural = noun == null || noun.pluralOnly ? "" : noun.plural();
         if (!plural.isEmpty() && !plural.equals(word)) {
-            TextView pl = ui.line(13, ui.sub, Ui.REGULAR);
+            TextView pl = ui.text(13, ui.sub, Ui.REGULAR);           // a long plural wraps, never cut
             android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(getString(R.string.plural)).append(' ');
             b.append(pluralArticle()).append(' ').append(plural);
             pl.setText(b);
@@ -1955,7 +1958,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         dailyScene = scene;
         dailyCredit = credit;
         dailyRoom = room;
-        if (l != null && store.dailyPictures()) dailyPicture(l, word, day);
+        if (l != null && picturable && store.dailyPictures()) dailyPicture(l, word, day);
         return card;
     }
 

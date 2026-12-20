@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.83 — 2026-12-20
+
+Word-of-the-day fixes.
+
+- **No article for words that are not nouns**: "manchmal" was shown as "das manchmal" with a made-up plural. Only nouns now get an article and a plural.
+- **No picture for small words**: an adverb such as "manchmal" got a photo of a shop sign with the word "Sometimes" on it. Now only nouns, verbs and adjectives get a picture.
+- **A long plural is no longer cut** with "…"; it goes on to the next line.
+- **The photo's edge no longer shows** in the middle of the card in the dark theme.
+
 ## 1.82 — 2026-12-20
 
 A new word of the day.
