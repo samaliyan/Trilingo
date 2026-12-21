@@ -90,6 +90,14 @@ scroll_to() {
   done
   [ "${3:-}" = quiet ] || fail "could not scroll to '$1'"; return 1
 }
+# scroll_down_to LABEL [REGEX] → down a long list (up to 30 swipes), for a row far below the first screen
+scroll_down_to() {
+  for i in $(seq 1 30); do
+    [ -n "$(nfind "$1" "${2:-}")" ] && return 0
+    adb shell input swipe 540 1500 540 700 400; sleep 0.6
+  done
+  fail "could not scroll down to '$1'"; return 1
+}
 # scroll_top → back to the top of the screen
 scroll_top() { for i in 1 2 3 4; do adb shell input swipe 540 650 540 1500 300; sleep 0.4; done; }
 # into_reach LABEL → moves the row up if it sits at the bottom edge of the screen: a swipe that starts
@@ -398,14 +406,23 @@ expect "Grammar for this word"
 expect "separable verbs lesson" ".*fernsehen.*anrufen.*"
 tap "separable verbs lesson" "^فعل.*جداشدنی.*"
 sleep 1.5
+shot 03m_guess_first 1
+# 1.87: the lesson starts with a question to guess (not counted); "Teach me first" goes on to the explanation
+expect "guess first" "^اول حدس بزن، بعد ببین چرا$"
+tap "Teach me first" "^اول درس بده$"
+sleep 1
 shot 03m_lesson_persian 1
 expect "Persian explanation" ".*fern.*ته جمله.*"
-# scroll down in small steps until the first example is on screen
-for i in $(seq 1 12); do [ -n "$(nfind "ex" "^Ich sehe jeden Abend fern\\.$")" ] && break; adb shell input swipe 540 1500 540 1000 600; sleep 0.5; done
+# down in small steps, card by card, until the first example is on screen
+for i in $(seq 1 16); do
+  [ -n "$(nfind "ex" "^Ich sehe jeden Abend fern\\.$")" ] && break
+  if [ $((i % 4)) -eq 0 ]; then p=$(nfind next "^Next$"); [ -n "$p" ] && adb shell input tap $p; sleep 1
+  else adb shell input swipe 540 1500 540 1000 600; sleep 0.5; fi
+done
 shot 03n_lesson_scrolled 1
 expect "example sentence" "^Ich sehe jeden Abend fern\\.$"
-adb shell input swipe 540 1700 540 400 300; sleep 0.8
-adb shell input swipe 540 1700 540 400 300; sleep 0.8
+# back to the first card (Back on each card)
+for i in $(seq 1 8); do [ -n "$(nfind c1 "^Card 1 of \d+$")" ] && break; p=$(nfind back "^Back$"); [ -n "$p" ] && adb shell input tap $p; sleep 0.8; done
 shot 03o_lesson_end 1
 tap "Explanations in Persian. Change"
 tap "English" "^English$"
@@ -422,7 +439,10 @@ expect "card 2" "^Card 2 of \d+$"
 tap "Back" "^Back$"
 sleep 1
 expect "card 1 again" "^Card 1 of \d+$"
-for i in $(seq 1 8); do [ -n "$(nfind q "^(Answer|Word): .*")" ] && break; p=$(nfind next "^Next$"); [ -n "$p" ] && adb shell input tap $p; sleep 1; done
+# past the guess card (a question too, but not counted) to the first counted question
+tap "Next" "^Next$"
+sleep 1
+for i in $(seq 1 14); do [ -n "$(nfind q "^(Answer|Word): .*")" ] && break; p=$(nfind next "^Next$"); [ -n "$p" ] && adb shell input tap $p; sleep 1; done
 shot 03p2_lesson_question 1
 expect "a question card" "^(Answer|Word): .*"
 for i in $(seq 1 14); do
@@ -431,7 +451,7 @@ for i in $(seq 1 14); do
 done
 shot 03p3_lesson_answered 1
 expect "answer checked" "^(Correct!|Richtig!|Not quite\.)$"
-for i in $(seq 1 12); do [ -n "$(nfind d "^Lesson done!$")" ] && break; p=$(nfind next "^Next$"); [ -n "$p" ] && adb shell input tap $p; sleep 1; done
+for i in $(seq 1 26); do [ -n "$(nfind d "^Lesson done!$")" ] && break; p=$(nfind next "^Next$"); [ -n "$p" ] && adb shell input tap $p; sleep 1; done
 shot 03p4_lesson_done 1
 expect "Lesson done!"
 expect "score" "^\d+ of \d+ right .*"
@@ -799,8 +819,11 @@ if [ -n "$(nfind "Type it" "^Type it$")" ]; then
   tap "Check" "^Check$"
   sleep 1
   wait_for "judged wrong" "^Not quite.*" 5
-  expect "Again suggested" "^Again, .*"
+  expect "typed once more" "^Type it once, looking at the card – it sticks better\.$"
   shot 03z7c_review_typed 1
+  tap "Skip the retyping" "^Skip$"
+  sleep 1
+  scroll_to "Again suggested" "^Again, .*"
   tap "Again" "^Again, .*"
   sleep 1
   # back to flashcards (the choice is kept for next time)
@@ -1095,7 +1118,7 @@ wait_for "lesson exercise" "^(New word|What does it mean\?|Which (German|English
 shot 03z15c_lesson 1
 if [ -n "$(nfind "Got it" "^Got it$")" ]; then
   tap "Got it" "^Got it$"
-  wait_for "next exercise" "^(New word|What does it mean\?|Which (German|English) word\?|Write it in .*|Which article\?|Write the right form|Say it aloud)$" 10
+  wait_for "next exercise" "^2 / \d+$" 10
 fi
 back
 wait_for "stop question" "^Stop this lesson\? Your answers so far are kept\.$" 5
@@ -1431,7 +1454,7 @@ wait_for "a result" "^(Translated by MyMemory|PERSIAN|GERMAN)$" 25
 shot 18_mymemory 1.5
 back; tab Me; scroll_to "Settings"; tap "Settings"
 tap "Translation service"; tap_any "Google Translate (recommended, shows all meanings)"
-tap "Theme"; tap "Dark"
+scroll_to "Theme" "^Theme$"; tap "Theme" "^Theme$"; tap "Dark"
 shot 19_settings_dark
 back
 open_app
@@ -1742,7 +1765,7 @@ back
 # 15c. Import words (1.77): a CSV with a header row, a quoted meaning, a word already saved (Tisch) and a line
 # without a meaning. The file is pushed to Download and chosen in the system's file picker; the picker's look
 # differs between Android versions: if the file is not offered, the step fails and is checked by hand.
-adb push tests/fixtures/import_words.csv /sdcard/Download/import_words.csv > /dev/null 2>&1
+adb push ../fixtures/import_words.csv /sdcard/Download/import_words.csv > /dev/null 2>&1
 adb shell content call --uri content://media --method scan_volume --arg external_primary > /dev/null 2>&1 || true
 adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Download/import_words.csv > /dev/null 2>&1
 open_app; back; tab Me
@@ -1777,7 +1800,8 @@ back
 open_app; back; tab Practice
 scroll_to "Writing practice" "^Writing practice$"
 tap "Writing practice" "^Writing practice$"
-wait_for "writing tasks" "^Help with the move$" 10
+wait_for "writing tasks" "^A1$" 10
+scroll_down_to "an A2 task" "^Help with the move$"
 tap "Help with the move" "^Help with the move$"
 wait_for "task" "^Write about:$" 8
 expect_not "no model before a check" "^Show a model answer$"
@@ -1794,7 +1818,8 @@ tap "Show a model answer" "^Show a model answer$"
 scroll_to "model text" "^One way to write it\." && log "ok: sees 'model text'"
 shot 15d_writing 0.5
 back
-wait_for "task list again" "^Help with the move$" 8
+wait_for "task list again" "^A1$" 8
+scroll_down_to "the A2 task again" "^Help with the move$"
 tap "Help with the move" "^Help with the move$"
 wait_for "task again" "^Write about:$" 8
 scroll_to "draft kept" "Hallo Karim, kannst du mir am Samstag helfen" && log "ok: sees 'draft kept'"
@@ -1805,7 +1830,8 @@ back; back
 open_app; back; tab Practice
 scroll_to "Conversations" "^Conversations$"
 tap "Conversations" "^Conversations$"
-wait_for "conversation list" "^Making an appointment by phone$" 10
+sleep 1.5
+scroll_down_to "conversation list" "^Making an appointment by phone$"
 tap "Making an appointment by phone" "^Making an appointment by phone$"
 wait_for "conversation" "^Tap a line to see its meaning\.$" 8
 tap "Listen to all" "^(Listen to all|LISTEN TO ALL)$"
@@ -1928,7 +1954,7 @@ style_shots() {   # $1: the choice's text, $2: the shots' name
   shot "26s_${2}_choice" 0.5
   tap "$1" "^$1$"
   sleep 1.5
-  expect "the style chosen" "^$1$"
+  scroll_to "the style chosen" "^$1$"
   shot "26s_${2}_settings" 0.5
   open_app
   type_text "Haus"
@@ -1943,7 +1969,7 @@ style_shots "Notebook: calm, paper and ink" notebook
 style_shots "Three colours: one per language" colours
 open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
 scroll_to "Style" "^Style$"; tap "Style" "^Style$"; sleep 0.5; tap "Classic" "^Classic$"; sleep 1.5
-expect "Classic again" "^Classic$"
+scroll_to "Classic again" "^Classic$"
 back
 
 # 16. Crash check

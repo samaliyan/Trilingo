@@ -232,7 +232,7 @@ public final class ProgressActivity extends Activity {
         texts.addView(t);
         TextView n = ui.text(13, ui.sub, Ui.REGULAR);
         n.setText(words + grammar == 0 ? getString(R.string.progress_mistakes_none)
-                : getString(R.string.progress_mistakes_split, words, grammar));
+                : getString(R.string.progress_mistakes_split, getResources().getQuantityString(R.plurals.words_n, words, words), grammar));
         texts.addView(n);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         tp.leftMargin = ui.dp(14);
@@ -246,7 +246,7 @@ public final class ProgressActivity extends Activity {
         LinearLayout.LayoutParams gp = new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20));
         gp.leftMargin = ui.dp(6);
         r.addView(go, gp);
-        r.setContentDescription(getString(R.string.progress_mistakes_desc, words, grammar));
+        r.setContentDescription(getString(R.string.progress_mistakes_desc, getResources().getQuantityString(R.plurals.words_n, words, words), grammar));
         r.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, MistakesActivity.class))));
         return r;
     }

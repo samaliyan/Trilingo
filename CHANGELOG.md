@@ -16,6 +16,10 @@
 - **Stories**: the play button no longer covers the last answers.
 - A quick double tap no longer opens a screen twice (Learn's start button, My mistakes, Practise this lesson, Review in Saved words, grammar lessons).
 - The suggestion under the field that is only the word you typed goes away once its translation is shown.
+- **Android 8 and 8.1**: the app no longer closes when you type an answer in a grammar practice (since 1.87).
+- **Shadowing**: the buttons under the sentence (Listen again, Slow, From the meaning, Hide the text) wrap onto a second line instead of running off the screen, so all of them are in sight.
+- Turning the phone, or changing the theme or style, keeps each screen where it was scrolled to (Settings no longer jumps back to the top).
+- Progress says "1 word", not "1 words", under Mistakes to practise.
 
 ## 1.93 — 2026-12-21
 

@@ -2,6 +2,8 @@
 <resources>
     <!-- Fixed id so Android restores the typed text after a rotation. -->
     <item name="input" type="id" />
+    <!-- The scrolling part of every secondary screen (Page): its place is kept over a rotation. -->
+    <item name="page_scroll" type="id" />
     <item name="check_text" type="id" />
     <item name="writing_text" type="id" />
     <item name="notebook_search" type="id" />

@@ -29,6 +29,7 @@ public final class UxTest {
         longText();
         forReader();
         readerKeepsOneCopy();
+        latinWords();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -137,6 +138,23 @@ public final class UxTest {
         } finally {
             delete(dir);
         }
+    }
+
+    /**
+     * The words of a grammar note (CommonMistake): letter ranges now, as Android 8 refuses the IsLatin class; the
+     * same words as Java's IsLatin class finds in German, English, French and mixed Persian text.
+     */
+    static void latinWords() {
+        java.util.regex.Pattern old = java.util.regex.Pattern.compile("[\\p{IsLatin}]+(?:['’][\\p{IsLatin}]+)?");
+        String[] texts = {"Er sprecht! Grüß dich, Straße.", "I don’t know; l'été est là.", "اشتباه رایج: ich habe gegangen → ich bin gegangen",
+                "Ærø, Œuvre, ŁÓDŹ, Ştefan, Nguyễn", "x × y ÷ z", ""};
+        for (String t : texts) {
+            List<String> want = new ArrayList<>();
+            java.util.regex.Matcher m = old.matcher(t);
+            while (m.find()) want.add(m.group().toLowerCase(java.util.Locale.GERMAN).replace('’', '\''));
+            eq(want, CommonMistake.words(t), "words of: " + t);
+        }
+        eq(Arrays.asList("er", "sprecht"), CommonMistake.words("Er sprecht!"), "the example of the method");
     }
 
     /** The text files a library keeps (one per text), in its folder and below. */

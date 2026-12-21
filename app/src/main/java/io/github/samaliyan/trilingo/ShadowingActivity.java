@@ -632,8 +632,8 @@ public final class ShadowingActivity extends Activity {
         }
         c.addView(card, Page.full(0, ui.dp(12)));
 
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
+        // the buttons wrap onto a second line on a narrow screen (a row scrolling sideways hid the last ones)
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
         boolean voice = voiceAnswered && Speech.has(lang) && !first;
         if (voice) {
             View play = ui.actionPill(Icons.Kind.PLAY, getString(R.string.listen_again));
@@ -641,7 +641,7 @@ public final class ShadowingActivity extends Activity {
             row.addView(play);
             View slowly = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.slow));
             slowly.setOnClickListener(v -> say(true));
-            row.addView(slowly, gap());
+            row.addView(slowly);
         }
         // From Persian: the learner says it from the meaning (needs a meaning and the recogniser)
         String m0 = l.meaning(explain);
@@ -659,7 +659,7 @@ public final class ShadowingActivity extends Activity {
                 // back to repeating: the sentence is heard; From Persian: the learner speaks first
                 if (last == null) sayFirst();
             });
-            row.addView(from, row.getChildCount() > 0 ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            row.addView(from);
         }
         // without a voice the text cannot be hidden: there would be nothing to repeat
         if (!noVoice() && !fromMeaningHere()) {
@@ -669,14 +669,9 @@ public final class ShadowingActivity extends Activity {
                 getPreferences(MODE_PRIVATE).edit().putBoolean("hide", hideText).apply();
                 render();
             });
-            row.addView(hide, row.getChildCount() > 0 ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            row.addView(hide);
         }
-        if (row.getChildCount() > 0) {
-            android.widget.HorizontalScrollView rowScroll = new android.widget.HorizontalScrollView(this);
-            rowScroll.setHorizontalScrollBarEnabled(false);
-            rowScroll.addView(row);
-            c.addView(rowScroll, Page.full(0, ui.dp(16)));
-        }
+        if (row.getChildCount() > 0) c.addView(row, Page.full(0, ui.dp(16)));
         if (noVoice()) {
             TextView t = ui.text(13, ui.sub, Ui.REGULAR);
             t.setText(R.string.shadow_no_voice);
@@ -692,8 +687,7 @@ public final class ShadowingActivity extends Activity {
             t.setText(alone ? R.string.shadow_no_recognizer_alone : R.string.shadow_no_recognizer);
             c.addView(t, Page.full(0, ui.dp(12)));
         }
-        LinearLayout actions = new LinearLayout(this);
-        actions.setGravity(Gravity.CENTER_VERTICAL);
+        PracticeActivity.Flow actions = new PracticeActivity.Flow(this, ui.dp(8));
         if (canListen) {
             LinearLayout mic = ui.actionPill(Icons.Kind.MIC, getString(last == null ? R.string.practice_say : R.string.shadow_again));
             if (last == null || last.judged && last.percent < Shadowing.GOOD) mic.setBackground(ui.ripple(ui.outline(ui.accentSoft, ui.accent, 24), 24));
@@ -705,7 +699,7 @@ public final class ShadowingActivity extends Activity {
             TextView show = ui.pill(getString(R.string.shadow_show_me), !canListen);
             show.setContentDescription(getString(R.string.shadow_show_me_desc));
             show.setOnClickListener(v -> reveal());
-            actions.addView(show, actions.getChildCount() > 0 ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            actions.addView(show);
         }
         boolean lastOne = at == queue.size() - 1;
         boolean saidIt = alone && !first;
@@ -716,11 +710,8 @@ public final class ShadowingActivity extends Activity {
             if (saidIt) saidAlone();
             else next();
         });
-        actions.addView(next, actions.getChildCount() > 0 ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        android.widget.HorizontalScrollView actionScroll = new android.widget.HorizontalScrollView(this);
-        actionScroll.setHorizontalScrollBarEnabled(false);
-        actionScroll.addView(actions);
-        c.addView(actionScroll, Page.full(0, ui.dp(8)));
+        actions.addView(next);
+        c.addView(actions, Page.full(0, ui.dp(8)));
     }
 
     private LinearLayout.LayoutParams gap() {

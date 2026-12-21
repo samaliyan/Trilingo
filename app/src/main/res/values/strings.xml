@@ -1147,9 +1147,9 @@
     <string name="progress_certificates">Certificates</string>
     <string name="progress_streak_note">A day with words or grammar counts.</string>
     <string name="progress_mistakes">Mistakes to practise</string>
-    <string name="progress_mistakes_split">%1$d words · %2$d grammar</string>
+    <string name="progress_mistakes_split">%1$s · %2$d grammar</string>
     <string name="progress_mistakes_none">None right now</string>
-    <string name="progress_mistakes_desc">Mistakes to practise: %1$d words, %2$d grammar. Open My mistakes</string>
+    <string name="progress_mistakes_desc">Mistakes to practise: %1$s, %2$d grammar. Open My mistakes</string>
     <string name="progress_by_level">Words learned per level · %1$s</string>
     <string name="progress_by_level_row">%1$s · %2$s</string>
     <string name="progress_by_level_none">None yet. A word counts once you have written it right in Learn.</string>

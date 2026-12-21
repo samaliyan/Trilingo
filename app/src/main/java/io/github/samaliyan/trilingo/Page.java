@@ -40,6 +40,8 @@ final class Page {
         bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         root.addView(bar);
         scroll = new ScrollView(a);
+        // a fixed id: Android keeps where the page was scrolled to over a rotation or a change of theme or style
+        scroll.setId(R.id.page_scroll);
         scroll.setFillViewport(true);
         content = new LinearLayout(a);
         content.setOrientation(LinearLayout.VERTICAL);

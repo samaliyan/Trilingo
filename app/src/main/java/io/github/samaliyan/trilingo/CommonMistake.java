@@ -34,7 +34,9 @@ final class CommonMistake {
     /** How a mistake note starts in each explanation language. */
     static final String[] PREFIXES = {"اشتباه رایج", "Common mistake", "Typischer Fehler"};
 
-    private static final Pattern LATIN = Pattern.compile("[\\p{IsLatin}]+(?:['’][\\p{IsLatin}]+)?");
+    // Latin letters as ranges: Android 8's regular expressions refuse the IsLatin script class (the app closed)
+    private static final String LETTER = "[A-Za-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u024F\\u1E00-\\u1EFF]";
+    private static final Pattern LATIN = Pattern.compile(LETTER + "+(?:['’]" + LETTER + "+)?");
 
     /** The language the lesson's body is shown in for {@code explain} (its own, else English). */
     static Lang bodyLang(Grammar.Lesson l, Lang explain) {

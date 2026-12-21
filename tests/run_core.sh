@@ -5,6 +5,11 @@ export LC_ALL=C.UTF-8
 cd "$(dirname "$0")/.."
 OUT="$(mktemp -d)"
 S=app/src/main/java/io/github/samaliyan/trilingo
+# Regular expressions Android 8's engine (ICU) refuses, though Java takes them: \p{IsLatin}, \p{InGreek},
+# \p{javaLowerCase} … (a PatternSyntaxException when the class loads). Unicode categories (\p{L}, \p{Lu}) are fine.
+if grep -nE '\\\\p\{(Is|In|java)[A-Za-z]' "$S"/*.java; then
+  echo "FAIL: a regular expression class Android 8 does not know (see above)"; exit 1
+fi
 # all plain-Java classes of the app (those that use nothing from Android)
 javac -encoding UTF-8 -Xlint:all -Werror -d "$OUT" $(grep -L -e "^import android" -e "^import com.google" "$S"/*.java) \
   tests/java/io/github/samaliyan/trilingo/CoreTest.java tests/java/io/github/samaliyan/trilingo/VerbTest.java tests/java/io/github/samaliyan/trilingo/WordsTest.java \
