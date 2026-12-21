@@ -190,6 +190,16 @@ final class GermanVerbs {
         TWO_WORDS.put("radfahren", "Rad");
     }
 
+    /**
+     * Verbs whose separable first part is a word of its own, not a prefix of the list: wehtun (es tut weh, hat
+     * wehgetan), krankschreiben (sie schreibt ihn krank, hat krankgeschrieben).
+     */
+    private static final Map<String, String> WORD_PREFIX = new HashMap<>();
+    static {
+        WORD_PREFIX.put("wehtun", "weh");
+        WORD_PREFIX.put("krankschreiben", "krank");
+    }
+
     /** True if this verb keeps its prefix from {@link #BOTH} (übertreffen, durchsuchen; not umziehen, untergehen). */
     private static boolean inseparable(String verb, String pre) {
         if (MOSTLY_INSEPARABLE.contains(pre)) return !SEPARABLE_VERBS.contains(verb);
@@ -281,6 +291,13 @@ final class GermanVerbs {
         if (s.startsWith("sich ")) {
             p.reflexive = true;
             s = s.substring(5).trim();
+        }
+        String word = WORD_PREFIX.get(s);
+        if (word != null) {
+            p.full = s;
+            p.sep = word;
+            p.base = s.substring(word.length());
+            return p;
         }
         if (!isInfinitive(s)) return null;
         p.full = s;
@@ -378,7 +395,8 @@ final class GermanVerbs {
 
     static boolean isInfinitive(String s) {
         if (s.length() < 3 || !s.matches("[a-zäöüß]+")) return false;
-        return s.endsWith("en") || s.endsWith("ern") || s.endsWith("eln") || s.equals("tun") || s.equals("sein");
+        return s.endsWith("en") || s.endsWith("ern") || s.endsWith("eln") || s.equals("tun") || s.equals("sein")
+                || WORD_PREFIX.containsKey(s);
     }
 
     static boolean isIrregular(String base) {

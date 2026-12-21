@@ -377,6 +377,12 @@ public final class ClassBookTest {
         eq("auf|", pre.get("aufstehen"), "aufstehen: auf comes off");
         eq("ein|", pre.get("einkaufen"), "einkaufen: ein comes off");
         eq("fern|", pre.get("fernsehen"), "fernsehen: fern comes off");
+        eq("ein|", pre.get("einladen"), "einladen: ein comes off");
+        eq("weh|", pre.get("wehtun"), "wehtun: weh comes off (es tut weh)");
+        eq("krank|", pre.get("krankschreiben"), "krankschreiben: krank comes off");
+        eq("tut weh · tat weh · hat wehgetan", GermanVerbs.principalParts("wehtun"), "wehtun: its forms");
+        eq("schreibt krank · schrieb krank · hat krankgeschrieben", GermanVerbs.principalParts("krankschreiben"),
+                "krankschreiben: its forms");
         eq("ver-", pre.get("verstehen"), "verstehen: ver stays on");
         eq("be-", pre.get("besuchen"), "besuchen: be stays on");
         eq("über-", pre.get("übersetzen"), "übersetzen: über stays on");
