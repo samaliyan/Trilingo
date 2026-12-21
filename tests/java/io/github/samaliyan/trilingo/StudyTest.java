@@ -564,6 +564,7 @@ public final class StudyTest {
     static void auditFixes() throws IOException {
         // a backup's numbers are taken only within what the app can show (theme 3 broke Settings)
         ok(Backup.settingOk("theme", 2) && !Backup.settingOk("theme", 3) && !Backup.settingOk("theme", -1), "theme 0..2");
+        ok(Backup.settingOk("style", 0) && Backup.settingOk("style", 2) && !Backup.settingOk("style", 3) && !Backup.settingOk("style", -1), "style 0..2");
         ok(Backup.settingOk("widgetTheme", 0) && !Backup.settingOk("widgetTheme", 3), "widget theme 0..2");
         ok(Backup.settingOk("textScale", Backup.TEXT_SCALES.length - 1) && !Backup.settingOk("textScale", Backup.TEXT_SCALES.length),
                 "text size within the sizes");

@@ -217,6 +217,10 @@ public final class NotebookActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (!ui.isCurrent(this)) {                 // the look was changed in Settings meanwhile
+            recreate();
+            return;
+        }
         render();
         if (importUri != null && importDialog == null && !importReading) readImport();
     }
@@ -750,19 +754,19 @@ public final class NotebookActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         int pad = ui.dp(22);
         box.setPadding(pad, ui.dp(8), pad, 0);
-        TextView count = ui.text(15, ui.text, android.graphics.Typeface.DEFAULT_BOLD);
+        TextView count = ui.text(15, ui.text, Ui.BOLD);
         int already = WordImport.alreadySaved(r.rows, nb, lang);
         count.setText(getString(R.string.import_found, r.rows.size() - already, already, r.skippedCount));
         box.addView(count);
         if (r.truncated) {
-            TextView t = ui.text(14, ui.sub, android.graphics.Typeface.DEFAULT);
+            TextView t = ui.text(14, ui.sub, Ui.REGULAR);
             t.setText(R.string.import_truncated);
             t.setPadding(0, ui.dp(6), 0, 0);
             box.addView(t);
         }
         for (int i = 0; i < Math.min(5, r.rows.size()); i++) {
             WordImport.Row x = r.rows.get(i);
-            TextView t = ui.line(15, ui.text, android.graphics.Typeface.DEFAULT);
+            TextView t = ui.line(15, ui.text, Ui.REGULAR);
             int nl = x.meaning.indexOf('\n');
             t.setText(x.word + "  —  " + (nl < 0 ? x.meaning : x.meaning.substring(0, nl) + " …"));
             Ui.bidi(t);
@@ -774,7 +778,7 @@ public final class NotebookActivity extends Activity {
             t.setOnClickListener(v -> chooseImportLang());
             box.addView(t);
         } else {
-            TextView t = ui.text(14, ui.sub, android.graphics.Typeface.DEFAULT);
+            TextView t = ui.text(14, ui.sub, Ui.REGULAR);
             t.setText(R.string.import_language_own);
             t.setPadding(0, ui.dp(14), 0, 0);
             box.addView(t);
@@ -790,7 +794,7 @@ public final class NotebookActivity extends Activity {
             }));
             box.addView(t);
         } else {
-            TextView t = ui.text(14, ui.sub, android.graphics.Typeface.DEFAULT);
+            TextView t = ui.text(14, ui.sub, Ui.REGULAR);
             t.setText(R.string.import_folder_own);
             t.setPadding(0, ui.dp(8), 0, 0);
             box.addView(t);
@@ -820,7 +824,7 @@ public final class NotebookActivity extends Activity {
     }
 
     private TextView choiceRow(String label) {
-        TextView t = ui.line(15, ui.accent, android.graphics.Typeface.DEFAULT_BOLD);
+        TextView t = ui.line(15, ui.accent, Ui.BOLD);
         t.setText(label);
         t.setPadding(0, ui.dp(14), 0, ui.dp(4));
         t.setMinHeight(ui.dp(40));

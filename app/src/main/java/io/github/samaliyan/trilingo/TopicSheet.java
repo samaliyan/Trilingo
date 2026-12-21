@@ -50,7 +50,7 @@ final class TopicSheet {
             }
             LinearLayout texts = new LinearLayout(a);
             texts.setOrientation(LinearLayout.VERTICAL);
-            TextView main = ui.line(17, here ? ui.accent : ui.text, Ui.MEDIUM);
+            TextView main = ui.line(17, here ? ui.accent : ui.text, here && ui.plainAccent() ? Ui.BOLD : Ui.MEDIUM);
             main.setText(w.in(lang));
             Ui.bidi(main);
             texts.addView(main);

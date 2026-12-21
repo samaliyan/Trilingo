@@ -31,6 +31,7 @@ final class Backup {
         if (key == null) return false;
         switch (key) {
             case "theme": case "widgetTheme": return n >= 0 && n <= 2;
+            case "style": return n >= 0 && n <= 2;                              // Store.STYLE_: classic, notebook, three colours
             case "widgetOpens": return n == 0 || n == 1;                       // small window, the app          // phone setting, light, dark
             case "textScale": return n >= 0 && n < TEXT_SCALES.length;
             case "service": return n == Services.GOOGLE || n == Services.MYMEMORY;

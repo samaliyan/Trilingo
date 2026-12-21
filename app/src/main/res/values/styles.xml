@@ -28,6 +28,19 @@
     <style name="Dialog.Dark" parent="android:Theme.Material.Dialog.Alert">
         <item name="android:colorAccent">#FF7AB0FF</item>
     </style>
+    <!-- The dialogs' buttons and choices in the Notebook and Three colours styles (Ui.dialogTheme) -->
+    <style name="Dialog.Light.Notebook" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#FF172554</item>
+    </style>
+    <style name="Dialog.Dark.Notebook" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#FFFDE68A</item>
+    </style>
+    <style name="Dialog.Light.Colours" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">#FF111111</item>
+    </style>
+    <style name="Dialog.Dark.Colours" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#FFFFFFFF</item>
+    </style>
 
     <!-- Widget recent rows -->
     <style name="WidgetRow">

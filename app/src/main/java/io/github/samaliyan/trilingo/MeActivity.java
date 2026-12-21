@@ -26,7 +26,7 @@ public final class MeActivity extends Activity {
         ui = Ui.of(this);
         ui.applyWindow(this);
         store = new Store(this);
-        themeAtStart = store.theme();
+        themeAtStart = store.look();             // the light/dark choice and the style
         scaleAtStart = store.textScale();
         page = new Page(this, ui, getString(R.string.tab_me));
         page.showBack(false);
@@ -36,7 +36,7 @@ public final class MeActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (store.theme() != themeAtStart || store.textScale() != scaleAtStart) {
+        if (store.look() != themeAtStart || store.textScale() != scaleAtStart) {
             recreate();             // changed in Settings
             return;
         }

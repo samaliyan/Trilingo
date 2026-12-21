@@ -13,9 +13,12 @@ import java.util.List;
  */
 final class Store {
     static final int THEME_SYSTEM = 0, THEME_LIGHT = 1, THEME_DARK = 2;
+    /** The app's look ({@link Ui}): the first one, ink on paper, or one colour per language. */
+    static final int STYLE_CLASSIC = 0, STYLE_NOTEBOOK = 1, STYLE_COLOURS = 2;
 
     private static final String FILE = "trilingo";
     private static final String K_THEME = "theme", K_SERVICE = "service", K_SAVE_HISTORY = "saveHistory";
+    private static final String K_STYLE = "style";
     private static final String K_AUTO_UPD = "autoUpdate", K_LAST_UPD = "lastUpdateCheck";
     private static final String K_SCALE = "textScale", K_WIDGET_THEME = "widgetTheme", K_WIDGET_OPENS = "widgetOpens", K_MEANING_FIRST = "meaningFirst",
             K_FAMILY_OPEN = "familyOpen";
@@ -666,7 +669,7 @@ final class Store {
             case K_ONBOARDED: case "storyTranslations": case "offlineWifiOnly": case K_FAMILY_OPEN:
             case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES: case K_CLASS_CARD:
                 return 'b';
-            case K_THEME: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
+            case K_THEME: case K_STYLE: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
             case "weekGoal": case "storyTextSize": case "reviewMode": case K_AUTO: case K_CLASS_LEKTION:
                 return 'i';
             case K_AUTO_LAST: case K_AUTO_CHECKED:
@@ -840,6 +843,21 @@ final class Store {
 
     void setTheme(int t) {
         p.edit().putInt(K_THEME, t).apply();
+    }
+
+    /** {@link #STYLE_CLASSIC}, {@link #STYLE_NOTEBOOK} or {@link #STYLE_COLOURS}. */
+    int style() {
+        int s = p.getInt(K_STYLE, STYLE_CLASSIC);
+        return Backup.settingOk(K_STYLE, s) ? s : STYLE_CLASSIC;
+    }
+
+    void setStyle(int s) {
+        p.edit().putInt(K_STYLE, s).apply();
+    }
+
+    /** The light/dark choice and the style together: a screen drawn with another look is made again. */
+    int look() {
+        return theme() + 3 * style();
     }
 
     int service() {

@@ -22,7 +22,7 @@ public final class SettingsActivity extends Activity {
     private Store store;
     private LinearLayout content;
     private Updater updater;
-    private int themeAtStart;
+    private int themeAtStart, styleAtStart;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -30,6 +30,7 @@ public final class SettingsActivity extends Activity {
         ui = Ui.of(this);
         ui.applyWindow(this);
         themeAtStart = store.theme();
+        styleAtStart = store.style();
         // sent to allow "display over other apps" and made anew meanwhile: the bubble is still wanted
         if (saved != null) {
             wantBubble = saved.getBoolean("wantBubble");
@@ -311,7 +312,7 @@ public final class SettingsActivity extends Activity {
                 .setPositiveButton(R.string.restore_short, (d, w) -> {
                     pendingRestore = null;
                     restoreDialog = null;
-                    int theme = store.theme(), scale = store.textScale();
+                    int theme = store.look(), scale = store.textScale();   // a backup may bring another theme or style
                     store.importSettings(b.settings);   // first: the history below follows the choice in effect
                     int added = Store.notebook(this).merge(b.notebookJson);
                     if (store.saveHistory()) Store.history(this).merge(b.history);
@@ -350,7 +351,7 @@ public final class SettingsActivity extends Activity {
                         requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, Profile.NOTIFICATIONS);
                     WidgetProvider.updateAll(this);
                     Toast.makeText(this, getResources().getQuantityString(R.plurals.restored_n, added, added), Toast.LENGTH_LONG).show();
-                    if (store.theme() != theme || store.textScale() != scale) recreate();
+                    if (store.look() != theme || store.textScale() != scale) recreate();
                     else build();
                 })
                 .setNegativeButton(android.R.string.cancel, (d, w) -> {
@@ -402,6 +403,11 @@ public final class SettingsActivity extends Activity {
         item(getString(R.string.theme), themes[store.theme()], v -> choose(R.string.theme, themes, store.theme(), i -> {
             store.setTheme(i);
             if (i != themeAtStart) recreate();
+        }));
+        String[] styles = {getString(R.string.style_classic), getString(R.string.style_notebook), getString(R.string.style_colours)};
+        item(getString(R.string.style), styles[store.style()], v -> choose(R.string.style, styles, store.style(), i -> {
+            store.setStyle(i);
+            if (i != styleAtStart) recreate();
         }));
         String[] sizes = {getString(R.string.size_small), getString(R.string.size_normal), getString(R.string.size_large), getString(R.string.size_xlarge)};
         item(getString(R.string.text_size), sizes[store.textScale()], v -> choose(R.string.text_size, sizes, store.textScale(), i -> {

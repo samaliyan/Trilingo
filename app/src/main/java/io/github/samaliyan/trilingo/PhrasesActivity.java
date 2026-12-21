@@ -306,7 +306,7 @@ public final class PhrasesActivity extends Activity {
         show.setMinHeight(ui.dp(48));
         show.setPadding(0, 0, ui.dp(10), 0);
         show.setContentDescription(getString(R.string.phrases_show_desc, meaning));
-        show.setBackground(ui.ripple(ui.round(ui.surface, 12), 12));
+        show.setBackground(ui.ripple(ui.plain(ui.surface, 12), 12));
         card.addView(show, Page.full(ui.dp(4), ui.dp(4)));
         LinearLayout actions = new LinearLayout(this);
         actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);

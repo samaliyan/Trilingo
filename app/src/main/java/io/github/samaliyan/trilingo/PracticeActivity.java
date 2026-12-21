@@ -163,7 +163,7 @@ public final class PracticeActivity extends Activity {
     }
 
     private int green() {
-        return ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
+        return ui.dark ? 0xFF4ADE80 : 0xFF15803D;
     }
 
     private void finished() {

@@ -195,7 +195,8 @@ public final class PluralActivity extends Activity {
         // a plural is a noun: capital first letter; no suggestions that would give it away
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         input.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        input.setBackground(ui.outline(ui.surface, result < 0 ? ui.line : result == PluralDrill.WRONG ? ui.danger : ui.accent, 14));
+        input.setBackground(ui.outline(ui.surface, result < 0 ? ui.line : result == PluralDrill.WRONG ? ui.danger
+                : result == PluralDrill.RIGHT ? ui.rightMark() : ui.almost(), 14));
         input.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
         input.setMinHeight(ui.dp(52));
         input.setText(typed);
@@ -228,7 +229,7 @@ public final class PluralActivity extends Activity {
             });
             return;
         }
-        TextView verdict = ui.text(17, result == PluralDrill.WRONG ? ui.danger : ui.accent, Ui.MEDIUM);
+        TextView verdict = ui.text(17, result == PluralDrill.WRONG ? ui.danger : result == PluralDrill.RIGHT ? ui.rightMark() : ui.almost(), Ui.MEDIUM);
         verdict.setText(result == PluralDrill.RIGHT ? getString(R.string.correct)
                 : result == PluralDrill.ALMOST ? getString(R.string.almost, "die " + item.plural) : getString(R.string.wrong));
         c.addView(verdict, Page.full(0, ui.dp(6)));

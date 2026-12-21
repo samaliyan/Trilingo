@@ -166,7 +166,7 @@ final class GrammarViews {
     // ------------------------------------------------------------------ colours of the lessons (light / dark)
 
     static int green(Ui ui) {
-        return ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
+        return ui.dark ? 0xFF4ADE80 : 0xFF15803D;
     }
 
     static int greenSoft(Ui ui) {

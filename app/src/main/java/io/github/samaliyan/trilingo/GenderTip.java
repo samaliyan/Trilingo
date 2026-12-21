@@ -25,7 +25,7 @@ final class GenderTip {
         switch (article == null ? "" : article) {
             case "der": return dark ? 0xFF7AB0FF : 0xFF2563EB;
             case "die": return dark ? 0xFFF87171 : 0xFFDC2626;
-            default: return dark ? 0xFF4ADE80 : 0xFF16A34A;
+            default: return dark ? 0xFF4ADE80 : 0xFF15803D;
         }
     }
 

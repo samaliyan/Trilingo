@@ -143,7 +143,10 @@ final class SwipeRow extends FrameLayout {
         under.setVisibility(VISIBLE);
         under.setBackground(ui.round(r ? rightColor : leftColor, 0));
         under.setGravity(Gravity.CENTER_VERTICAL | (r ? Gravity.LEFT : Gravity.RIGHT));
-        icon.setImageDrawable(Icons.of(r ? rightIcon : leftIcon, 0xFFFFFFFF));
+        // white, as always, unless it does not read on the colour (the dark styles' light accents): then black
+        int on = whiteReads(r ? rightColor : leftColor) ? 0xFFFFFFFF : 0xFF000000;
+        icon.setImageDrawable(Icons.of(r ? rightIcon : leftIcon, on));
+        label.setTextColor(on);
         label.setText(r ? rightText : leftText);
         float reach = Math.min(1f, Math.abs(dx) / (getWidth() * 0.35f));
         icon.setAlpha(0.4f + 0.6f * reach);
@@ -169,5 +172,10 @@ final class SwipeRow extends FrameLayout {
                 if (!gone) settle();
             }
         }).start();
+    }
+
+    /** Whether white letters reach 3:1 on {@code color} (a 14sp label with its icon). */
+    static boolean whiteReads(int color) {
+        return 1.05 / (android.graphics.Color.luminance(color) + 0.05) >= 3;
     }
 }

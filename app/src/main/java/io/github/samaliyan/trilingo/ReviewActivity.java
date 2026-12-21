@@ -801,7 +801,7 @@ public final class ReviewActivity extends Activity {
                 boolean plural = r.note != null && r.note.startsWith(ReviewModes.NOTE_PLURAL);
                 mistake(c, plural ? Course.ARTICLE : Course.SPELLING, false);
             }
-            int color = ok ? green() : r.grade == Dictation.Grade.ALMOST ? ui.accent : ui.danger;
+            int color = ok ? green() : r.grade == Dictation.Grade.ALMOST ? ui.almost() : ui.danger;
             back(ReviewModes.suggested(r), msg, color, explain, r.grade == Dictation.Grade.WRONG ? judge : null, form);
             return true;
         }, () -> {
@@ -946,7 +946,7 @@ public final class ReviewActivity extends Activity {
     }
 
     private int green() {
-        return ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
+        return ui.dark ? 0xFF4ADE80 : 0xFF15803D;
     }
 
     /** "Not quite – you typed …" for a wrong answer, and why for a plural form typed with der or das. */

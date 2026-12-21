@@ -160,7 +160,7 @@ public final class BubbleService extends Service {
     private void addBubble() {
         int size = ui.dp(54);
         bubble = new FrameLayout(this);
-        bubble.setBackground(ui.round(ui.accent, 27));
+        bubble.setBackground(ui.roundFull(ui.accent, 27));
         bubble.setElevation(ui.dp(6));
         ImageView icon = new ImageView(this);
         icon.setImageDrawable(Icons.of(Icons.Kind.BUBBLE, ui.onAccent));
@@ -272,7 +272,7 @@ public final class BubbleService extends Service {
         if (show && target == null) {
             int size = ui.dp(64);
             target = new FrameLayout(this);
-            target.setBackground(ui.round(0xCC1F242C, 32));
+            target.setBackground(ui.roundFull(0xCC1F242C, 32));
             ImageView x = new ImageView(this);
             x.setImageDrawable(Icons.of(Icons.Kind.CLOSE, 0xFFFFFFFF));
             target.addView(x, new FrameLayout.LayoutParams(ui.dp(28), ui.dp(28), Gravity.CENTER));
@@ -306,7 +306,7 @@ public final class BubbleService extends Service {
         if (target == null) return;
         target.setScaleX(over ? 1.2f : 1f);
         target.setScaleY(over ? 1.2f : 1f);
-        target.setBackground(ui.round(over ? 0xFFDC3B33 : 0xCC1F242C, 32));
+        target.setBackground(ui.roundFull(over ? 0xFFDC3B33 : 0xCC1F242C, 32));
     }
 
     private void removeViews() {

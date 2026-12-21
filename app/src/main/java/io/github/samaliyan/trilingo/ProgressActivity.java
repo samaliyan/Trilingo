@@ -42,6 +42,10 @@ public final class ProgressActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (!ui.isCurrent(this)) {                 // the look was changed in Settings meanwhile
+            recreate();
+            return;
+        }
         fill();
         // the grammar lessons and word levels come with the lists: shown as soon as they are there
         if (Lexicon.grammar() == null) Lexicon.load(this, () -> runOnUiThread(() -> {
@@ -407,7 +411,7 @@ public final class ProgressActivity extends Activity {
             col.setGravity(Gravity.CENTER_HORIZONTAL);
             View dot = new View(this);
             boolean on = active.test(d);
-            dot.setBackground(on ? ui.round(ui.accent, 12) : ui.outline(ui.bg, ui.line, 12));
+            dot.setBackground(on ? ui.roundFull(ui.accent, 12) : ui.outlineFull(ui.bg, ui.line, 12));
             col.addView(dot, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
             TextView t = ui.line(11, i == 0 ? ui.text : ui.sub, i == 0 ? Ui.MEDIUM : Ui.REGULAR);
             // the day's letter, from noon of that day in the phone's time zone

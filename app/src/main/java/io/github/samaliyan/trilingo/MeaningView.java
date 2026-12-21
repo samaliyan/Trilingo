@@ -312,7 +312,7 @@ final class MeaningView {
                 dots.setGravity(Gravity.CENTER);
                 for (int i = row * 10; i < Math.min(n, row * 10 + 10); i++) {
                     View d = new View(act);
-                    d.setBackground(ui.round(ui.accent, 7));
+                    d.setBackground(ui.roundFull(ui.accent, 7));
                     LinearLayout.LayoutParams dp = new LinearLayout.LayoutParams(ui.dp(14), ui.dp(14));
                     dp.setMargins(ui.dp(4), ui.dp(4), ui.dp(i % 5 == 4 ? 10 : 4), ui.dp(4));
                     dots.addView(d, dp);
@@ -763,7 +763,7 @@ final class MeaningView {
 
                 @Override public void updateDrawState(TextPaint ds) {
                     ds.setColor(ui.accent);
-                    ds.setUnderlineText(false);
+                    ds.setUnderlineText(ui.plainAccent());        // a link in the text's own colour: underlined
                 }
             }, start, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }

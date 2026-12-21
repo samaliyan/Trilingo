@@ -151,7 +151,7 @@ public final class StoriesActivity extends Activity {
         FrameLayout f = new FrameLayout(this);
         f.addView(page.scroll, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         fab = new ImageButton(this);
-        fab.setBackground(ui.ripple(ui.round(ui.accent, 28), 28));
+        fab.setBackground(ui.rippleFull(ui.roundFull(ui.accent, 28), 28));
         fab.setElevation(ui.dp(6));
         fab.setScaleType(android.widget.ImageView.ScaleType.CENTER_INSIDE);
         fab.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), ui.dp(16));

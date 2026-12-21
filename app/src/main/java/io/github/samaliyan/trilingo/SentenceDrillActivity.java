@@ -272,7 +272,7 @@ public final class SentenceDrillActivity extends Activity {
         PracticeActivity.Flow built = new PracticeActivity.Flow(this, ui.dp(8));
         built.setMinimumHeight(ui.dp(52));
         built.setPadding(ui.dp(10), ui.dp(10), ui.dp(10), ui.dp(10));
-        built.setBackground(ui.outline(ui.bg, answered ? (orderRight() ? ui.accent : ui.danger) : ui.line, 14));
+        built.setBackground(ui.outline(ui.bg, answered ? (orderRight() ? ui.rightMark() : ui.danger) : ui.line, 14));
         // a wrong order: the tiles out of place are marked
         boolean[] off = null;
         if (answered && !placed.isEmpty() && !orderRight()) {
@@ -341,7 +341,7 @@ public final class SentenceDrillActivity extends Activity {
             return;
         }
         boolean ok = orderRight();
-        TextView verdict = ui.text(17, ok ? ui.accent : ui.danger, Ui.MEDIUM);
+        TextView verdict = ui.text(17, ok ? ui.rightMark() : ui.danger, Ui.MEDIUM);
         verdict.setText(ok ? R.string.correct : R.string.wrong);
         c.addView(verdict, Page.full(0, ui.dp(6)));
         Lang why = store.explainLang() == Lang.FA ? Lang.FA : Lang.EN;

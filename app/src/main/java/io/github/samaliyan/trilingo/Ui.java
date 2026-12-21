@@ -17,11 +17,19 @@ import android.widget.TextView;
 
 /**
  * Colours, sizes and small view factories shared by all screens. The whole UI is built in code
- * from these helpers so every screen looks the same and follows the light/dark choice.
+ * from these helpers so every screen looks the same and follows the light/dark choice and the style chosen in
+ * Settings ({@link Store#style}): Classic, Notebook (ink on paper, Lexend) or Three colours (one colour per
+ * language, Sora).
  */
 final class Ui {
     final Context ctx;
     final boolean dark;
+    /** {@link Store#STYLE_CLASSIC}, {@link Store#STYLE_NOTEBOOK} or {@link Store#STYLE_COLOURS}. */
+    final int style;
+    /** Corners: Three colours has squarer ones. */
+    private final float corners;
+    /** Notebook: cards on the paper get a thin ink line around them (0: none). */
+    private final int cardLine;
     /** Text size factor chosen in Settings. */
     final float scale;
     final int bg, surface, text, sub, line, accent, accentSoft, onAccent, danger;
@@ -35,15 +43,63 @@ final class Ui {
     /** Each language's own colour (English blue, German amber, Persian teal): its label and its card's edge. */
     private final int en, de, fa;
 
-    static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
-    static final Typeface LIGHT = Typeface.create("sans-serif-light", Typeface.NORMAL);
-    static final Typeface REGULAR = Typeface.create("sans-serif", Typeface.NORMAL);
+    /**
+     * The style's fonts (the phone's own for Classic), set by {@link #of} before a screen is built: one style is
+     * shown at a time, and a screen is made again when it changes. Persian letters, which Lexend and Sora do not
+     * have, come from the phone's own fonts.
+     */
+    static Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+    static Typeface LIGHT = Typeface.create("sans-serif-light", Typeface.NORMAL);
+    static Typeface REGULAR = Typeface.create("sans-serif", Typeface.NORMAL);
+    static Typeface BOLD = Typeface.DEFAULT_BOLD;
+    /** The style whose fonts are set (-1 none yet). */
+    private static int fontsOf = -1;
 
-    private Ui(Context ctx, boolean dark, float scale) {
+    private Ui(Context ctx, boolean dark, float scale, int style) {
         this.ctx = ctx;
         this.dark = dark;
         this.scale = scale;
-        if (dark) {
+        this.style = style;
+        corners = style == Store.STYLE_COLOURS ? 0.45f : 1f;
+        if (style == Store.STYLE_NOTEBOOK) {
+            // ink on paper, a yellow highlighter for what is chosen
+            if (dark) {
+                bg = 0xFF11131A; surface = 0xFF1A1D27; text = 0xFFE9EBF2; sub = 0xFF9BA1B3; line = 0xFF2A2F3D;
+                accent = 0xFFFDE68A; accentSoft = 0xFF2E2B1C; onAccent = 0xFF172554;
+                danger = 0xFFF0605A;
+                highlight = 0xFF5C4A0E; good = 0xFF4ADE80; goodSoft = 0xFF14301F;
+                navBg = 0xFF171A23; navLine = 0xFF2A2F3D; navPill = 0xFF3A3520; navIcon = 0xFF9BA1B3;
+                en = 0xFF7AA9FF; de = 0xFFF0B44C; fa = 0xFF4FD1BE;
+                cardLine = 0xFF343A4C;
+            } else {
+                bg = 0xFFF6F4EE; surface = 0xFFFFFEFB; text = 0xFF172554; sub = 0xFF5B6478; line = 0xFFE4E1D8;
+                accent = 0xFF172554; accentSoft = 0xFFE9ECF6; onAccent = 0xFFFFFFFF;
+                danger = 0xFFC8322B;
+                highlight = 0xFFFDE68A; good = 0xFF15803D; goodSoft = 0xFFDCFCE7;
+                navBg = 0xFFEFECE3; navLine = 0xFFE1DDD1; navPill = 0xFFFDE68A; navIcon = 0xFF4A5272;
+                en = 0xFF2F63D8; de = 0xFFB4740A; fa = 0xFF0E8A7E;
+                cardLine = 0xFFA9AFC2;
+            }
+        } else if (style == Store.STYLE_COLOURS) {
+            // black and white, and each language in its own strong colour
+            cardLine = 0;
+            if (dark) {
+                bg = 0xFF0B0B0B; surface = 0xFF1A1A1A; text = 0xFFF5F5F5; sub = 0xFFA3A3A3; line = 0xFF2C2C2C;
+                accent = 0xFFFFFFFF; accentSoft = 0xFF2A2A2A; onAccent = 0xFF000000;
+                danger = 0xFFF0605A;
+                highlight = 0xFF5C4A0E; good = 0xFF4ADE80; goodSoft = 0xFF14301F;
+                navBg = 0xFF111111; navLine = 0xFF2C2C2C; navPill = 0xFF303030; navIcon = 0xFFA3A3A3;
+                en = 0xFF6E93FF; de = 0xFFF2B63B; fa = 0xFF2EC4B0;
+            } else {
+                bg = 0xFFFFFFFF; surface = 0xFFF3F3F1; text = 0xFF111111; sub = 0xFF5F5F5F; line = 0xFFE2E2DE;
+                accent = 0xFF111111; accentSoft = 0xFFEBEBE8; onAccent = 0xFFFFFFFF;
+                danger = 0xFFD12C24;
+                highlight = 0xFFFDE68A; good = 0xFF15803D; goodSoft = 0xFFDCFCE7;
+                navBg = 0xFFFFFFFF; navLine = 0xFFE2E2DE; navPill = 0xFFEBEBE8; navIcon = 0xFF5F5F5F;
+                en = 0xFF2F5BEA; de = 0xFF8A6200; fa = 0xFF0A7568;
+            }
+        } else if (dark) {
+            cardLine = 0;
             // a faint navy, as the tab bar's: the dark screens read as one, and less flat than plain black
             bg = 0xFF0C111A; surface = 0xFF151C28; text = 0xFFECEFF4; sub = 0xFF9AA3AF; line = 0xFF243042;
             accent = 0xFF7AB0FF; accentSoft = 0xFF1B2A42; onAccent = 0xFF0B1220;
@@ -52,6 +108,7 @@ final class Ui {
             navBg = 0xFF16223A; navLine = 0xFF2A3C5C; navPill = 0xFF2B4877; navIcon = 0xFF96A4BC;
             en = 0xFF7AA9FF; de = 0xFFF0B44C; fa = 0xFF4FD1BE;
         } else {
+            cardLine = 0;
             bg = 0xFFF4F6F9; surface = 0xFFFFFFFF; text = 0xFF12161C; sub = 0xFF66707D; line = 0xFFE3E7ED;
             accent = 0xFF2563EB; accentSoft = 0xFFE7EEFD; onAccent = 0xFFFFFFFF;
             danger = 0xFFDC3B33;
@@ -63,7 +120,41 @@ final class Ui {
 
     static Ui of(Context c) {
         Store s = new Store(c);
-        return new Ui(c, isDark(c, s.theme()), Store.SCALES[s.textScale()]);
+        int style = s.style();
+        fonts(c, style);
+        return new Ui(c, isDark(c, s.theme()), Store.SCALES[s.textScale()], style);
+    }
+
+    /** Sets the fonts of {@code style} (once for each change of style). */
+    private static void fonts(Context c, int style) {
+        if (style == fontsOf) return;
+        fontsOf = style;
+        String file = style == Store.STYLE_NOTEBOOK ? "fonts/Lexend.ttf" : style == Store.STYLE_COLOURS ? "fonts/Sora.ttf" : null;
+        Typeface regular = file == null ? null : weight(c, file, 400), medium = file == null ? null : weight(c, file, 500),
+                light = file == null ? null : weight(c, file, 300), bold = file == null ? null : weight(c, file, 700);
+        // the phone's fonts for Classic, and if a font file cannot be read
+        REGULAR = regular != null ? regular : Typeface.create("sans-serif", Typeface.NORMAL);
+        MEDIUM = medium != null ? medium : Typeface.create("sans-serif-medium", Typeface.NORMAL);
+        LIGHT = light != null ? light : Typeface.create("sans-serif-light", Typeface.NORMAL);
+        BOLD = bold != null ? bold : Typeface.DEFAULT_BOLD;
+    }
+
+    /** A weight of a variable font in the app's files; null if it cannot be read. */
+    private static Typeface weight(Context c, String file, int wght) {
+        try {
+            return new Typeface.Builder(c.getAssets(), file).setFontVariationSettings("'wght' " + wght).setWeight(wght).build();
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Whether this Ui still has the chosen look (theme, style, text size): a screen kept under another while the
+     * look was changed in Settings is made again on its return when it has not.
+     */
+    boolean isCurrent(Context c) {
+        Store s = new Store(c);
+        return style == s.style() && dark == isDark(c, s.theme()) && scale == Store.SCALES[s.textScale()];
     }
 
     static boolean isDark(Context c, int themeSetting) {
@@ -88,6 +179,8 @@ final class Ui {
 
     /** Theme for AlertDialogs. */
     int dialogTheme() {
+        if (style == Store.STYLE_NOTEBOOK) return dark ? R.style.Dialog_Dark_Notebook : R.style.Dialog_Light_Notebook;
+        if (style == Store.STYLE_COLOURS) return dark ? R.style.Dialog_Dark_Colours : R.style.Dialog_Light_Colours;
         return dark ? R.style.Dialog_Dark : R.style.Dialog_Light;
     }
 
@@ -129,15 +222,60 @@ final class Ui {
     }
 
     GradientDrawable round(int color, float radiusDp) {
+        GradientDrawable g = plain(color, radiusDp);
+        // Notebook: a card (the surface colour) has a thin ink line around it, as on paper
+        if (cardLine != 0 && color == surface && radiusDp > 0) g.setStroke(dp(1), cardLine);   // not a square row inside a card
+        return g;
+    }
+
+    /** As {@link #round}, without Notebook's line: a part in the card's colour inside a card (a row, a header). */
+    GradientDrawable plain(int color, float radiusDp) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(dp(radiusDp * corners));
+        return g;
+    }
+
+    /**
+     * A circle (or a pill's round end) of {@code radiusDp}, half the view's height: round in every style (Three
+     * colours makes the corners of cards and buttons squarer, not circles), and without Notebook's line.
+     */
+    GradientDrawable roundFull(int color, float radiusDp) {
         GradientDrawable g = new GradientDrawable();
         g.setColor(color);
         g.setCornerRadius(dp(radiusDp));
         return g;
     }
 
+    /** A circle's outline (as {@link #outline}), round in every style. */
+    GradientDrawable outlineFull(int fillColor, int strokeColor, float radiusDp) {
+        GradientDrawable g = roundFull(fillColor, radiusDp);
+        g.setStroke(dp(1.5f), strokeColor);
+        return g;
+    }
+
     /** The colour of a language: its label, its card's edge. */
     int langColor(Lang l) {
         return l == Lang.DE ? de : l == Lang.FA ? fa : en;
+    }
+
+    /**
+     * True when the accent looks like the text (Notebook's ink, Three colours' black and white): a word marked only
+     * by the accent colour would not stand out, so it is marked another way too.
+     */
+    boolean plainAccent() {
+        double a = android.graphics.Color.luminance(accent) + 0.05, t = android.graphics.Color.luminance(text) + 0.05;
+        return Math.max(a, t) / Math.min(a, t) < 1.5;
+    }
+
+    /** The colour of an answer that is almost right: the accent, or orange where the accent looks like the text. */
+    int almost() {
+        return plainAccent() ? GrammarViews.orange(this) : accent;
+    }
+
+    /** The colour of a right answer told in the accent: green where the accent looks like the text. */
+    int rightMark() {
+        return plainAccent() ? GrammarViews.green(this) : accent;
     }
 
     /**
@@ -173,6 +311,24 @@ final class Ui {
      * or right in a right-to-left layout), in the card's own rounded shape.
      */
     Drawable langCard(Lang l, float radiusDp) {
+        if (style == Store.STYLE_COLOURS) {
+            // Three colours: the language's colour as a broad band and a soft tint of it over the whole card
+            int tint = (langColor(l) & 0x00FFFFFF) | (dark ? 0x26000000 : 0x0C000000);
+            android.graphics.drawable.LayerDrawable d = new android.graphics.drawable.LayerDrawable(
+                    new Drawable[]{round(langColor(l), radiusDp), round(surface, radiusDp), round(tint, radiusDp)});
+            d.setLayerInsetRelative(1, dp(8), 0, 0, 0);
+            d.setLayerInsetRelative(2, dp(8), 0, 0, 0);
+            return d;
+        }
+        if (cardLine != 0) {
+            // Notebook: the ink line around the whole card, its language band inside it
+            GradientDrawable line = plain(0x00000000, radiusDp);
+            line.setStroke(dp(1), cardLine);
+            android.graphics.drawable.LayerDrawable d = new android.graphics.drawable.LayerDrawable(
+                    new Drawable[]{plain(langColor(l), radiusDp), plain(surface, radiusDp), line});
+            d.setLayerInsetRelative(1, dp(4), 0, 0, 0);
+            return d;
+        }
         android.graphics.drawable.LayerDrawable d = new android.graphics.drawable.LayerDrawable(
                 new Drawable[]{round(langColor(l), radiusDp), round(surface, radiusDp)});
         d.setLayerInsetRelative(1, dp(4), 0, 0, 0);
@@ -183,6 +339,12 @@ final class Ui {
         GradientDrawable g = round(fillColor, radiusDp);
         g.setStroke(dp(1.5f), strokeColor);
         return g;
+    }
+
+    /** Touch ripple over a circle (as {@link #roundFull}): its press shows round in every style. */
+    Drawable rippleFull(Drawable content, float radiusDp) {
+        int rc = dark ? 0x33FFFFFF : 0x1F000000;
+        return new RippleDrawable(ColorStateList.valueOf(rc), content, roundFull(0xFFFFFFFF, radiusDp));
     }
 
     /** Touch ripple over {@code content} (content may be null for a borderless ripple). */

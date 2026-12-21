@@ -191,6 +191,10 @@
     <string name="phone_setting">Phone setting</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
+    <string name="style">Style</string>
+    <string name="style_classic">Classic</string>
+    <string name="style_notebook">Notebook: calm, paper and ink</string>
+    <string name="style_colours">Three colours: one per language</string>
     <string name="save_history">Save looked-up words</string>
     <string name="save_history_hint">Shown under the search field and on the widget, and available without internet</string>
     <string name="clear_history">Clear history</string>

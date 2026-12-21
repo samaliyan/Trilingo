@@ -131,7 +131,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         ui = Ui.of(this);
         ui.applyWindow(this);
-        themeAtStart = store.theme();
+        themeAtStart = store.look();             // the light/dark choice and the style
         scaleAtStart = store.textScale();
         history = Store.history(this);
         engine = new Engine(Engine.NET);
@@ -290,7 +290,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     @Override protected void onResume() {
         super.onResume();
-        if (store.theme() != themeAtStart || store.textScale() != scaleAtStart) {
+        if (store.look() != themeAtStart || store.textScale() != scaleAtStart) {
             recreate();
             return;
         }
@@ -1074,7 +1074,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         head.setGravity(Gravity.CENTER_VERTICAL);
         head.setMinimumHeight(ui.dp(52));
         head.setPadding(ui.dp(16), ui.dp(4), ui.dp(12), ui.dp(4));
-        head.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
+        head.setBackground(ui.ripple(ui.plain(0x00000000, 18), 18));       // on the family's card: its line shows
         TextView title = ui.line(14, ui.accent, Ui.MEDIUM);
         title.setText(R.string.word_family);
         head.addView(title);
@@ -1144,7 +1144,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             a.setPadding(0, 0, ui.dp(4), 0);
             w.addView(a);
         }
-        TextView t = ui.line(16, self ? ui.accent : ui.text, Ui.MEDIUM);
+        TextView t = ui.line(16, self ? ui.accent : ui.text, self && ui.plainAccent() ? Ui.BOLD : Ui.MEDIUM);
         t.setText(word);
         w.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.38f);
@@ -1166,7 +1166,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         row.addView(m, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 0.35f));
         if (!self) {
-            row.setBackground(ui.ripple(ui.round(ui.surface, 12), 12));
+            row.setBackground(ui.ripple(ui.plain(0x00000000, 12), 12));
             row.setClickable(true);
             row.setFocusable(true);
             String meaning = fa.isEmpty() ? en : en.isEmpty() ? fa : fa + ", " + en;
@@ -1594,7 +1594,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             // the star keeps the example sentence shown on the card with the saved word
             ImageButton star = starButton(l, () -> keepDailyExample(learning, word, level));
             // 48dp to tap, the round drawn 40dp as before (and the star 20dp)
-            star.setBackground(ui.touchInset(ui.ripple(ui.round(ui.dark ? 0x40101828 : 0xD9FFFFFF, 20), 20), 4, 4));
+            star.setBackground(ui.touchInset(ui.rippleFull(ui.roundFull(ui.dark ? 0x40101828 : 0xD9FFFFFF, 20), 20), 4, 4));
             int sp = ui.dp(14);
             star.setPadding(sp, sp, sp, sp);
             head.addView(star, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
@@ -1615,7 +1615,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         CharSequence shownWord = noun != null ? withArticle(noun, word) : word;
         int len = word.length();
         TextView big = ui.text(len <= 8 ? 32 : len <= 12 ? 26 : 22, ui.text, Ui.MEDIUM);
-        big.setTypeface(android.graphics.Typeface.create(big.getTypeface(), android.graphics.Typeface.BOLD));
+        big.setTypeface(Ui.BOLD);
         big.setText(shownWord);
         // a long compound (die Geschwindigkeitsbegrenzung) breaks with a hyphen instead of being cut, the article
         // on its own line if need be
@@ -1633,7 +1633,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             ic.setLayerSize(0, ui.dp(20), ui.dp(20));
             say.setImageDrawable(ic);
             // 48dp to tap, the round drawn 40dp as before
-            say.setBackground(ui.touchInset(ui.ripple(ui.round(ui.accentSoft, 20), 20), 4, 4));
+            say.setBackground(ui.touchInset(ui.rippleFull(ui.roundFull(ui.accentSoft, 20), 20), 4, 4));
             LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48));
             sp.leftMargin = ui.dp(6);
             wordRow.addView(say, sp);
@@ -1786,7 +1786,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // amber, blue and teal need dark letters; white on them is under 2.5:1)
         TextView c = ui.line(10, Ui.onColor(ui.langColor(l)), Ui.MEDIUM);
         c.setText(l.code.toUpperCase(Locale.ROOT));
-        c.setTypeface(android.graphics.Typeface.create(c.getTypeface(), android.graphics.Typeface.BOLD));
+        c.setTypeface(Ui.BOLD);
         c.setGravity(Gravity.CENTER);
         c.setMinWidth(ui.dp(26));
         c.setPadding(ui.dp(5), ui.dp(1), ui.dp(5), ui.dp(1));
@@ -2154,7 +2154,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         switch (article) {
             case "der": return dark ? 0xFF7AB0FF : 0xFF2563EB;
             case "die": return dark ? 0xFFF87171 : 0xFFDC2626;
-            default: return dark ? 0xFF4ADE80 : 0xFF16A34A;
+            default: return dark ? 0xFF4ADE80 : 0xFF15803D;
         }
     }
 

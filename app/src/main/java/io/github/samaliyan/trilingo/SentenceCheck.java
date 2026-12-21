@@ -145,7 +145,7 @@ final class SentenceCheck {
     }
 
     void show(String s, Lang l, List<Exercises.Issue> issues, Fixer fixer, Current current) {
-        int green = ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
+        int green = ui.dark ? 0xFF4ADE80 : 0xFF15803D;
         if (issues.isEmpty()) {
             note(getString(R.string.check_ok), green);
             // the sentence, right as it is: hear how it sounds

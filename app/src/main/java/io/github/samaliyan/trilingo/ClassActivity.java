@@ -168,7 +168,7 @@ public final class ClassActivity extends Activity {
         ui.applyWindow(this);
         store = new Store(this);
         explain = store.explainLang();
-        themeAtStart = store.theme();
+        themeAtStart = store.look();             // the light/dark choice and the style
         scaleAtStart = store.textScale();
         getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
                 | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
@@ -256,7 +256,7 @@ public final class ClassActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (store.theme() != themeAtStart || store.textScale() != scaleAtStart) {
+        if (store.look() != themeAtStart || store.textScale() != scaleAtStart) {
             recreate();
             return;
         }
@@ -503,7 +503,7 @@ public final class ClassActivity extends Activity {
         TextView num = ui.line(16, complete || current ? ui.onAccent : ui.text, Ui.MEDIUM);
         num.setText(complete ? "✓" : String.valueOf(k.number));
         num.setGravity(Gravity.CENTER);
-        num.setBackground(ui.round(complete ? GrammarViews.green(ui) : current ? ui.accent : ui.line, 20));
+        num.setBackground(ui.roundFull(complete ? GrammarViews.green(ui) : current ? ui.accent : ui.line, 20));
         num.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         r.addView(num, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
         LinearLayout texts = new LinearLayout(this);
@@ -747,7 +747,7 @@ public final class ClassActivity extends Activity {
         TextView tick = ui.line(13, ui.onAccent, Ui.MEDIUM);
         tick.setGravity(Gravity.CENTER);
         tick.setText(done ? "✓" : "");
-        tick.setBackground(done ? ui.round(ui.accent, 12) : ui.outline(ui.surface, ui.line, 12));
+        tick.setBackground(done ? ui.roundFull(ui.accent, 12) : ui.outlineFull(ui.surface, ui.line, 12));
         tick.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         r.addView(tick, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
         TextView t = ui.text(15, done ? ui.sub : ui.text, Ui.REGULAR);
@@ -1331,7 +1331,7 @@ public final class ClassActivity extends Activity {
         if (answered) {
             boolean right = q.right(quizChosen);
             boolean almost = typed != null && typed.grade == Dictation.Grade.ALMOST;
-            TextView fb = ui.text(17, right ? green : almost ? ui.accent : ui.danger, Ui.MEDIUM);
+            TextView fb = ui.text(17, right ? green : almost ? ui.almost() : ui.danger, Ui.MEDIUM);
             String rightOne = q.choose() && kind != ClassPlan.Question.ARTICLE ? q.choices.get(q.answer) : q.word.de;
             if (right && kind == ClassPlan.Question.SAY && !quizHeard.isEmpty()) fb.setText(getString(R.string.rv_heard_right, quizHeard));
             else if (right) fb.setText(R.string.class_quiz_right);

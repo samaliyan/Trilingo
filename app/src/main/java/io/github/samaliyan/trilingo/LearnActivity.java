@@ -104,7 +104,7 @@ public final class LearnActivity extends Activity {
             return kept == null ? null : kept[0];
         };
         page = new Page(this, ui, getString(R.string.learn));
-        themeAtStart = store.theme();
+        themeAtStart = store.look();             // the light/dark choice and the style
         scaleAtStart = store.textScale();
         drillOnly = getIntent().getIntExtra(EXTRA_DRILL, NO_DRILL);
         tabRoot = drillOnly == NO_DRILL && TabBar.openedAsTab(this);
@@ -298,7 +298,7 @@ public final class LearnActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (store.theme() != themeAtStart || store.textScale() != scaleAtStart) {
+        if (store.look() != themeAtStart || store.textScale() != scaleAtStart) {
             recreate();             // changed in Settings (Me tab) meanwhile; a running lesson is kept
             return;
         }
@@ -636,7 +636,7 @@ public final class LearnActivity extends Activity {
         TextView tick = ui.line(13, ui.onAccent, Ui.MEDIUM);
         tick.setGravity(Gravity.CENTER);
         tick.setText(done ? "✓" : "");
-        tick.setBackground(done ? ui.round(ui.accent, 12) : ui.outline(ui.surface, next ? ui.accent : ui.line, 12));
+        tick.setBackground(done ? ui.roundFull(ui.accent, 12) : ui.outlineFull(ui.surface, next ? ui.accent : ui.line, 12));
         tick.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         r.addView(tick, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
         TextView t = ui.text(15, done ? ui.sub : ui.text, next ? Ui.MEDIUM : Ui.REGULAR);
@@ -840,7 +840,7 @@ public final class LearnActivity extends Activity {
         TextView num = ui.line(16, finished || current ? ui.onAccent : ui.sub, Ui.MEDIUM);
         num.setText(finished ? "✓" : String.valueOf(i + 1));
         num.setGravity(Gravity.CENTER);
-        num.setBackground(ui.round(finished || current ? ui.accent : ui.line, 20));
+        num.setBackground(ui.roundFull(finished || current ? ui.accent : ui.line, 20));
         num.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         r.addView(num, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
         LinearLayout texts = new LinearLayout(this);
@@ -1495,7 +1495,7 @@ public final class LearnActivity extends Activity {
     }
 
     private int green() {
-        return ui.dark ? 0xFF22A05A : 0xFF16A34A;
+        return ui.dark ? 0xFF22A05A : 0xFF15803D;
     }
 
     /** Behind white text (a choice answered): darker than {@link #green()} and {@code ui.danger}, 5:1 and 6.5:1. */

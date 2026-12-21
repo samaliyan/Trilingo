@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.93 — 2026-12-21
+
+- **Three styles**: Settings → Style chooses how the whole app looks. **Classic** is the look so far. **Notebook** is calm ink on paper: navy text on warm white, cards with a thin line around them, a yellow highlight for what is chosen, and the Lexend font. **Three colours** is black and white with each language in its own strong colour (English blue, German amber, Persian teal) as a broad band on its cards, squarer corners, and the Sora font. Each style has a light and a dark version, following the Theme setting. Persian text keeps the phone's own font in every style.
+- A backup keeps the chosen style, and restoring one with another style redraws the screens.
+- In Notebook and Three colours, where the main colour is close to the text's own, links are underlined, the word shown is bold, an "almost" answer is orange and a right one green, so no mark is lost. Dialogs take the style's colour.
+- Easier to read in every style: the green of "das" and of right answers is a little darker on light screens, and a swipe's label turns dark on a light colour (the dark theme's "Save").
+
 ## 1.92 — 2026-12-21
 
 - **A richer "Quiz me" in My class**: besides the meaning and der, die or das, a Lektion's quiz now asks the plural of a noun (with the rule behind it after the answer), plays a word to choose its meaning, plays a word to type it (letters missed are marked), and asks you to say a word for its meaning. Each quiz mixes the kinds; words to hear need a German voice on the phone, words to say need its speech recognition. A said word counts only when it is heard exactly (neun is not nein); a typed noun's article and the noun are judged apart, and a capital first letter is no mistake. A plural that is also correct (die Couchs, die Regenbogen) is never offered as a wrong one, and a meaning another word of the Lektion shares is not asked for that word.

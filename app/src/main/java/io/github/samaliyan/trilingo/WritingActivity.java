@@ -495,7 +495,7 @@ public final class WritingActivity extends Activity {
     private void count() {
         int n = WritingCheck.words(text.getText().toString());
         counter.setText(getResources().getQuantityString(R.plurals.writing_words, n, n, task.minWords, task.maxWords()));
-        counter.setTextColor(n >= task.minWords && n <= task.maxWords() ? (ui.dark ? 0xFF4ADE80 : 0xFF16A34A) : ui.sub);
+        counter.setTextColor(n >= task.minWords && n <= task.maxWords() ? (ui.dark ? 0xFF4ADE80 : 0xFF15803D) : ui.sub);
     }
 
     private void saveDraft() {
@@ -601,7 +601,7 @@ public final class WritingActivity extends Activity {
 
     /** The points probably written about, the letter's form and the length: each a line, ✓ or what to do. */
     private void showWritingChecks(WritingTasks.Task t, String s) {
-        int green = ui.dark ? 0xFF4ADE80 : 0xFF16A34A;
+        int green = ui.dark ? 0xFF4ADE80 : 0xFF15803D;
         TextView head = ui.text(16, ui.text, Ui.MEDIUM);
         head.setText(R.string.writing_points_found);
         results.addView(head, Page.full(0, ui.dp(2)));

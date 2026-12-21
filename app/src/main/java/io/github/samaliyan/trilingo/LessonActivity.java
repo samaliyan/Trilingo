@@ -1005,7 +1005,7 @@ public final class LessonActivity extends Activity {
         col.setOrientation(LinearLayout.VERTICAL);
         col.setGravity(Gravity.CENTER_HORIZONTAL);
         ImageButton b = ui.iconButton(Icons.Kind.SPEAK, ui.onAccent, getString(R.string.lesson_listen_play));
-        b.setBackground(ui.ripple(ui.round(ui.accent, 44), 44));
+        b.setBackground(ui.rippleFull(ui.roundFull(ui.accent, 44), 44));
         int pad = ui.dp(22);
         b.setPadding(pad, pad, pad, pad);
         int[] plays = {0};
@@ -1448,7 +1448,7 @@ public final class LessonActivity extends Activity {
         box.setGravity(Gravity.CENTER_HORIZONTAL);
         int green = GrammarViews.green(ui);
         FrameLayout circle = new FrameLayout(this);
-        circle.setBackground(ui.round(GrammarViews.greenSoft(ui), 42));
+        circle.setBackground(ui.roundFull(GrammarViews.greenSoft(ui), 42));
         ImageView check = new ImageView(this);
         check.setImageDrawable(Icons.of(Icons.Kind.CHECK, green));
         check.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);

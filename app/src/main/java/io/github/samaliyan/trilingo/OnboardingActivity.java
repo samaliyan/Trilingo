@@ -126,7 +126,7 @@ public final class OnboardingActivity extends Activity {
         index = i;
         pageBox.removeAllViews();
         FrameLayout art = new FrameLayout(this);
-        art.setBackground(ui.round(ui.accentSoft, 80));
+        art.setBackground(ui.roundFull(ui.accentSoft, 80));
         ImageView icon = new ImageView(this);
         icon.setImageDrawable(Icons.of(ICONS[i], ui.accent));
         boolean small = i == PROFILE;           // room for the choices under it
@@ -170,7 +170,7 @@ public final class OnboardingActivity extends Activity {
         for (int k = 0; k < ICONS.length; k++) {
             View d = new View(this);
             boolean on = k == i;
-            d.setBackground(ui.round(on ? ui.accent : ui.line, 4));
+            d.setBackground(ui.roundFull(on ? ui.accent : ui.line, 4));
             LinearLayout.LayoutParams dp = new LinearLayout.LayoutParams(ui.dp(on ? 22 : 8), ui.dp(8));
             dp.leftMargin = ui.dp(4);
             dp.rightMargin = ui.dp(4);

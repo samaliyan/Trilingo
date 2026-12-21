@@ -1901,6 +1901,34 @@ shot 26q_quiz_done 0.5
 back
 back
 
+# 15h. 1.93: the three styles. Notebook, then Three colours: Settings, Home with a word looked up, Learn, My class;
+# then Classic again for the rest of the run.
+style_shots() {   # $1: the choice's text, $2: the shots' name
+  open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
+  scroll_to "Style" "^Style$"
+  tap "Style" "^Style$"
+  sleep 0.5
+  shot "26s_${2}_choice" 0.5
+  tap "$1" "^$1$"
+  sleep 1.5
+  expect "the style chosen" "^$1$"
+  shot "26s_${2}_settings" 0.5
+  open_app
+  type_text "Haus"
+  wait_for "a result" "^ENGLISH$" 20
+  back
+  shot "26s_${2}_home" 1
+  tab Learn
+  shot "26s_${2}_learn" 1
+  scroll_to "My class" "^My class: .*" && tap "My class" "^My class: .*" && { wait_for "the Lektionen" "^Lektion 1, .*" 20; shot "26s_${2}_class" 1; back; }
+}
+style_shots "Notebook: calm, paper and ink" notebook
+style_shots "Three colours: one per language" colours
+open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
+scroll_to "Style" "^Style$"; tap "Style" "^Style$"; sleep 0.5; tap "Classic" "^Classic$"; sleep 1.5
+expect "Classic again" "^Classic$"
+back
+
 # 16. Crash check
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi
