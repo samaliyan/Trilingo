@@ -76,7 +76,7 @@ final class PictureMemory {
         map = new LinkedHashMap<String, Entry>(16, 0.75f, true) {
             private static final long serialVersionUID = 1L;
 
-            @Override protected boolean removeEldestEntry(Map.Entry<String, Entry> eldest) {
+            @Override protected boolean removeEldestEntry(Map.Entry<String, PictureMemory.Entry> eldest) {
                 return size() > most;
             }
         };
