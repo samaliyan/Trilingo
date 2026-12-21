@@ -392,6 +392,15 @@ public final class LearnActivity extends Activity {
     }
 
     /** The level's words once worked out ({@link #withEntries}); empty before. */
+    /** The words the choices of a question come from: the Lektion's in a class lesson, else the level's. */
+    private List<Course.Entry> choicesFrom() {
+        if (classLektion == 0) return entries();
+        ClassBook.Lektion k = ClassActivity.lektionOf(classLektion);
+        List<Course.Entry> pool = new ArrayList<>();
+        if (k != null) for (ClassBook.Word w : k.words) pool.add(classEntry(w));
+        return pool;
+    }
+
     private List<Course.Entry> entries() {
         List<Course.Entry> e = ENTRIES.get(lang().code + level());
         return e == null ? new ArrayList<>() : e;
@@ -1182,7 +1191,8 @@ public final class LearnActivity extends Activity {
                 TextView ok = ui.pill(getString(R.string.learn_got_it), true);
                 ok.setOnClickListener(v -> {
                     if (lesson != thisLesson || at != step) return;
-                    course.met(w, System.currentTimeMillis());
+                    // a Lektion's word: not one of the path's new words of today (its daily number stays as it was)
+                    course.met(w, System.currentTimeMillis(), classLektion == 0);
                     newWords.add(w);
                     // it joins the saved words (folder of the level), so Review and the widget bring it back; a word
                     // saved already keeps its folder and the translation the learner may have edited (an unsaved one takes the
@@ -1226,7 +1236,7 @@ public final class LearnActivity extends Activity {
                         }
                         // what the choice made means, to see the difference
                         if (!ok) {
-                            String other = Course.meaningOfChoice(e.kind, choice, entries());
+                            String other = Course.meaningOfChoice(e.kind, choice, choicesFrom());
                             if (other != null) chosenNote = getString(e.kind == Course.CHOOSE_MEANING || e.kind == Course.LISTEN
                                     ? R.string.learn_chose_meaning : R.string.learn_chose_word, choice, other);
                         }
@@ -1869,14 +1879,9 @@ public final class LearnActivity extends Activity {
 
     // ------------------------------------------------------------------ a Lektion's new words (My class)
 
-    /** Where the learner is with a word of My class (as the Lektion's page says it). */
-    private int classStatus(ClassBook.Word w) {
-        return ClassActivity.status(course, nb, w);
-    }
-
-    /** The Lektion's words not met yet, in the plan's order. */
+    /** The Lektion's words Learn can still teach, in the plan's order (as its page counts them). */
     private List<ClassBook.Word> classNew(ClassBook.Lektion k) {
-        return ClassPlan.newWords(k.words, this::classStatus);
+        return ClassActivity.toLearn(course, nb, k.words);
     }
 
     /**

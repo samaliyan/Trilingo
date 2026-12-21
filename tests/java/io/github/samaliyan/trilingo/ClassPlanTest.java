@@ -161,9 +161,11 @@ public final class ClassPlanTest {
 
     static void beforeAfter() {
         ClassBook.Lektion k = sample();
-        ClassPlan.Before b = ClassPlan.before(k, w -> w.de.equals("hallo") ? ClassPlan.SAVED : ClassPlan.NEW,
+        ClassPlan.Before b = ClassPlan.before(k, w -> w.de.equals("hallo") ? ClassPlan.LEARNING : ClassPlan.NEW,
                 id -> id.equals("de-questions"));
-        eq(7, b.newWords, "before: new words");
+        eq(7, b.newWords, "before: the words to learn, not the one being learned");
+        eq(8, ClassPlan.before(k, w -> w.de.equals("hallo") ? ClassPlan.SAVED : ClassPlan.NEW, id -> false).newWords,
+                "before: a word only saved is still to learn");
         eq("de-numbers", b.lesson, "before: the first lesson not done");
         ok(!b.lessonsDone, "before: not all done");
         ClassPlan.Before allDone = ClassPlan.before(k, w -> ClassPlan.KNOWN, id -> true);
@@ -698,11 +700,54 @@ public final class ClassPlanTest {
             ok(e.choices.contains(e.kind == Course.CHOOSE_WORD ? e.word.display : Course.meaning(e.word)), "the right one offered");
         }
         eq(0, c.track(Lang.DE).newToday, "nothing counted before the words are met");
+        // a Lektion's word met: in the course, not one of the path's new words of today
+        Course quiet = new Course(null);
+        quiet.met(ex.get(0).word, 1000L, false);
+        ok(quiet.state(Lang.DE, ex.get(0).word.word) != null, "met quietly: the course has it");
+        eq(0, quiet.track(Lang.DE).newToday, "met quietly: today's new words of the path unchanged");
+        quiet.met(ex.get(1).word, 1000L);
+        eq(1, quiet.track(Lang.DE).newToday, "met on the path: counted");
         // a word the course has met already is not introduced again
         c.met(ex.get(0).word, 1000L);
         List<Course.Exercise> again = c.newWordsLesson(Lang.DE, pool.subList(0, 6), pool, 1000L, rnd);
         eq(15, again.size(), "a word met already is left out");
         for (Course.Exercise e : again) ok(!e.word.word.equals(ex.get(0).word.word), "not the met word");
         eq(0, c.newWordsLesson(Lang.DE, new ArrayList<>(), pool, 1000L, rnd).size(), "no words, no lesson");
+
+        // what "Learn N new words" counts: new words and words saved but never practised, each once
+        Map<String, Integer> st = new HashMap<>();
+        st.put("die Mutter", ClassPlan.KNOWN);
+        st.put("der Vater", ClassPlan.LEARNING);
+        st.put("hallo", ClassPlan.SAVED);
+        List<ClassBook.Word> learn = ClassPlan.toLearn(k.words, w -> st.getOrDefault(w.de, ClassPlan.NEW), w -> false);
+        eq(6, learn.size(), "to learn: the new words and the saved one, not the known or learning ones");
+        ok(learn.contains(hallo) && !learn.contains(mutter), "a word only saved is still to learn");
+        eq(6, ClassPlan.before(k, w -> st.getOrDefault(w.de, ClassPlan.NEW), id -> false, w -> false).newWords,
+                "Before class counts the same words");
+        List<ClassBook.Word> twice = new ArrayList<>(k.words);
+        twice.add(k.words.get(7));
+        eq(8, ClassPlan.toLearn(twice, w -> ClassPlan.NEW, w -> false).size(), "a word twice is to learn once");
+
+        // a noun and a verb spelled alike: the noun met in Learn (from the dictionary, without its article)
+        // holds the letters, so the verb is not counted as a word the lesson can teach (it would skip it)
+        ClassBook.Lektion two = ClassBook.parse(Arrays.asList("== 1 | A | a | a", "word: das Leben | زندگی | life | -",
+                "word: leben | زندگی کردن | to live", "word: hallo | سلام | hello")).lektionen.get(0);
+        ClassBook.Word noun = two.words.get(0), verb = two.words.get(1);
+        ok(noun.shared && verb.shared, "both marked as sharing their spelling");
+        Course c2 = new Course(null);
+        c2.adopt(Lang.DE, "Leben", "das Leben", "life", true, false);
+        java.util.function.Predicate<ClassBook.Word> taken = w -> {
+            Course.WordState s2 = c2.state(Lang.DE, ClassPlan.key(w));
+            return s2 != null && !ClassPlan.fits(w, s2.word);
+        };
+        ok(taken.test(verb) && !taken.test(noun), "the verb's letters are taken by the noun, the noun's are not");
+        List<ClassBook.Word> left = ClassPlan.toLearn(two.words, w -> ClassPlan.NEW, taken);
+        ok(!left.contains(verb) && left.contains(noun), "to learn: not the verb");
+        List<Course.Entry> entries = new ArrayList<>();
+        for (ClassBook.Word w : left) entries.add(ClassPlan.entry(w, !w.article().isEmpty(), false));
+        List<Course.Exercise> taught = c2.newWordsLesson(Lang.DE, entries, entries, 1000L, rnd);
+        int intros = 0;
+        for (Course.Exercise e : taught) if (e.kind == Course.INTRO) intros++;
+        eq(left.size(), intros, "the lesson introduces every word counted, no fewer");
     }
 }

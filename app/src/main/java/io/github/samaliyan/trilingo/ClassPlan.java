@@ -314,7 +314,24 @@ final class ClassPlan {
         return out;
     }
 
-    /** The words not met yet ({@link #NEW}): what "Learn these words" adds. */
+    /**
+     * The words Learn can still teach: not met in Learn and not reviewed yet ({@link #NEW}, or {@link #SAVED}
+     * only: a word saved and never practised is still new to the learner), each once, and not one whose letters
+     * Learn already holds for another word ({@code taken}: "Leben" learned, "leben" cannot be met under them).
+     * What "Learn N new words" teaches and "Before class" counts.
+     */
+    static List<ClassBook.Word> toLearn(List<ClassBook.Word> words, ToIntFunction<ClassBook.Word> status,
+                                        Predicate<ClassBook.Word> taken) {
+        List<ClassBook.Word> out = new ArrayList<>();
+        Set<String> seen = new LinkedHashSet<>();
+        for (ClassBook.Word w : words) {
+            int st = status.applyAsInt(w);
+            if ((st == NEW || st == SAVED) && !taken.test(w) && seen.add(key(w).toLowerCase(Locale.GERMAN))) out.add(w);
+        }
+        return out;
+    }
+
+    /** The words not met yet ({@link #NEW}), each once. */
     static List<ClassBook.Word> newWords(List<ClassBook.Word> words, ToIntFunction<ClassBook.Word> status) {
         List<ClassBook.Word> out = new ArrayList<>();
         Set<String> seen = new LinkedHashSet<>();
@@ -328,7 +345,7 @@ final class ClassPlan {
 
     /** "Before class": the new words to look at, and the grammar lesson to read first. */
     static final class Before {
-        /** Words of the Lektion not met yet. */
+        /** Words of the Lektion Learn can still teach ({@link #toLearn}). */
         final int newWords;
         /** The first grammar lesson not done (the first lesson when all are done; null when there is none). */
         final String lesson;
@@ -343,6 +360,12 @@ final class ClassPlan {
     }
 
     static Before before(ClassBook.Lektion k, ToIntFunction<ClassBook.Word> status, Predicate<String> lessonDone) {
+        return before(k, status, lessonDone, w -> false);
+    }
+
+    /** As above; the words to learn as {@link #toLearn} has them ({@code taken}: see there). */
+    static Before before(ClassBook.Lektion k, ToIntFunction<ClassBook.Word> status, Predicate<String> lessonDone,
+                         Predicate<ClassBook.Word> taken) {
         String first = null;
         for (String id : k.grammar) {
             if (!lessonDone.test(id)) {
@@ -352,7 +375,7 @@ final class ClassPlan {
         }
         boolean all = first == null;
         if (all && !k.grammar.isEmpty()) first = k.grammar.get(0);
-        return new Before(newWords(k.words, status).size(), first, all);
+        return new Before(toLearn(k.words, status, taken).size(), first, all);
     }
 
     /** Where "After class" reviews the words. */
@@ -365,7 +388,7 @@ final class ClassPlan {
         /**
          * {@link #REVIEW_FOLDER}: the folder has words; {@link #REVIEW_ALL}: it has none, but words of the
          * Lektion are saved in other folders (Review brings them up with the other words); {@link #REVIEW_NONE}:
-         * none saved yet ("Learn these words" first).
+         * none saved yet (learn some first).
          */
         final int review;
         /** The grammar lesson to practise (null when the Lektion has none). */

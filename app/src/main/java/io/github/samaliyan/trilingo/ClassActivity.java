@@ -33,7 +33,7 @@ import java.util.Set;
 /**
  * "My class": the study plan of the learner's course book ("Starten wir! A1", {@link ClassBook}). First the list of
  * its Lektionen (all open) with each one's progress and "Continue with Lektion N"; then a Lektion's page: what to
- * do before and after class, its grammar lessons, its words by theme (save one, "Learn these words", "Quiz me"),
+ * do before and after class, its words by theme (save one, "Learn 8 new words", "Quiz me"), its grammar lessons,
  * its conversations and stories, word groups and writing tasks (checked as the grammar's "Now you" is); and a
  * short quiz over its words. The plan and the data files are read in the background; the page is drawn again
  * when the learner comes back from a lesson. {@link #homeCard} is the "Lektion N — continue" card of Home.
@@ -110,6 +110,21 @@ public final class ClassActivity extends Activity {
      * Where the learner is with a word ({@link ClassPlan#status}): the course (Learn) and the saved words, under
      * any of the word's spellings ({@link ClassPlan#forms}: "Name", "der Name"; "sich freuen", "freuen").
      */
+    /**
+     * The Lektion's words Learn can still teach, in the plan's order ({@link ClassPlan#toLearn}): what "Learn N new
+     * words" counts and the lesson takes. Not a word whose letters Learn holds for another word ("Leben" met,
+     * "leben" not).
+     */
+    static List<ClassBook.Word> toLearn(Course course, Notebook nb, List<ClassBook.Word> words) {
+        return ClassPlan.toLearn(words, w -> status(course, nb, w), w -> taken(course, w));
+    }
+
+    /** Whether Learn holds the word's letters for another word of the same spelling but for capitals. */
+    static boolean taken(Course course, ClassBook.Word w) {
+        Course.WordState s = course.state(Lang.DE, ClassPlan.key(w));
+        return s != null && !ClassPlan.fits(w, s.word);
+    }
+
     static int status(Course course, Notebook nb, ClassBook.Word w) {
         int stage = -1;
         for (String f : ClassPlan.forms(w)) {
@@ -169,6 +184,11 @@ public final class ClassActivity extends Activity {
     private ArrayList<Integer> quizMissed = new ArrayList<>();
     private String quizTyped = "", quizHeard = "";
     private List<ClassPlan.Question> quiz;
+    /**
+     * Each word's status when the quiz began, a digit a word in the Lektion's order: the questions' order rests on
+     * it, so a word saved during the quiz does not reorder them (and the misses) when the screen is made anew.
+     */
+    private String quizStatus;
     /** The question the speech recogniser was started for: its answer counts only while that one is shown. */
     private int quizSayingAt = -1;
     /** The question last said aloud by itself (a word to hear is said once when its question is shown). */
@@ -211,6 +231,7 @@ public final class ClassActivity extends Activity {
             part = saved.getInt("part", OVERVIEW);
             quizOn = saved.getBoolean("quizOn");
             quizSeed = saved.getLong("quizSeed");
+            quizStatus = saved.getString("quizStatus");
             quizAt = saved.getInt("quizAt");
             quizRight = saved.getInt("quizRight");
             quizChosen = saved.getInt("quizChosen", -1);
@@ -273,6 +294,7 @@ public final class ClassActivity extends Activity {
         out.putInt("part", part);
         out.putBoolean("quizOn", quizOn);
         out.putLong("quizSeed", quizSeed);
+        out.putString("quizStatus", quizStatus);
         out.putInt("quizAt", quizAt);
         out.putInt("quizRight", quizRight);
         out.putInt("quizChosen", quizChosen);
@@ -629,8 +651,22 @@ public final class ClassActivity extends Activity {
         hsv.setHorizontalScrollBarEnabled(false);
         hsv.setClipToPadding(false);
         LinearLayout tabs = new LinearLayout(this);
-        for (int[] x : parts) tabs.addView(partChip(x[0], x[1]));
+        TextView on = null;
+        for (int[] x : parts) {
+            TextView chip = partChip(x[0], x[1]);
+            tabs.addView(chip);
+            if (x[0] == part) on = chip;
+        }
         hsv.addView(tabs);
+        // the chosen part's chip in view (the five chips are wider than a phone; the page is drawn anew at each)
+        TextView chosen = on;
+        if (chosen != null && part != OVERVIEW) hsv.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                v.removeOnLayoutChangeListener(this);
+                int want = chosen.getRight() + ClassActivity.this.ui.dp(16) - v.getWidth();
+                if (want > 0) v.scrollTo(want, 0);
+            }
+        });
         c.addView(hsv, Page.full(0, ui.dp(8)));
 
         if (part == WORDS) {
@@ -655,7 +691,7 @@ public final class ClassActivity extends Activity {
         }
 
         // the overview: before class (the new words, the first grammar lesson), after class, then the two actions
-        ClassPlan.Before before = ClassPlan.before(k, this::status, gp::done);
+        ClassPlan.Before before = ClassPlan.before(k, this::status, gp::done, w -> taken(course, w));
         LinearLayout bb = box(ui.surface);
         bb.addView(heading(getString(R.string.class_before)), Page.full(0, ui.dp(6)));
         bb.addView(stepRow(before.newWords > 0
@@ -740,19 +776,21 @@ public final class ClassActivity extends Activity {
     /** Shows another part of the Lektion page, from its top. */
     private void showPart(int which) {
         if (part == which) return;
+        hideKeyboard(page.content);                     // a writing task's keyboard does not stay over the next part
         part = which;
         draw(false);
     }
 
     /** "Learn 8 new words" (Learn's lesson on the Lektion's next words not met yet) and "Quiz me". */
     private View actions(ClassBook.Lektion k) {
-        int fresh = ClassPlan.newWords(k.words, this::status).size();
+        int fresh = toLearn(course, nb, k.words).size();
         int n = Math.min(fresh, ClassPlan.LEARN_AT_ONCE);
         PracticeActivity.Flow actions = new PracticeActivity.Flow(this, ui.dp(8));
         LinearLayout learn = ui.actionPill(fresh > 0 ? Icons.Kind.PLUS : Icons.Kind.CHECK,
                 fresh > 0 ? getResources().getQuantityString(R.plurals.class_learn_n, n, n) : getString(R.string.class_learn_all_met));
-        learn.setOnClickListener(Ui.once(v -> {
-            if (ClassPlan.newWords(k.words, this::status).isEmpty()) showPart(WORDS);
+        // all met: the pill says so and opens the words (on the Words part itself it is no button)
+        if (fresh > 0 || part != WORDS) learn.setOnClickListener(Ui.once(v -> {
+            if (toLearn(course, nb, k.words).isEmpty()) showPart(WORDS);
             else learnNow(k);
         }));
         actions.addView(learn, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -767,7 +805,7 @@ public final class ClassActivity extends Activity {
      * practised; met, it joins the Lektion's folder of the saved words, so Review brings it back in time.
      */
     private void learnNow(ClassBook.Lektion k) {
-        if (ClassPlan.newWords(k.words, this::status).isEmpty()) {
+        if (toLearn(course, nb, k.words).isEmpty()) {
             Toast.makeText(this, R.string.class_learn_all_met, Toast.LENGTH_SHORT).show();
             return;
         }
@@ -998,7 +1036,7 @@ public final class ClassActivity extends Activity {
     // ------------------------------------------------------------------ the words
 
     private void words(LinearLayout c, ClassBook.Lektion k, String folder, ClassPlan.Progress p) {
-        // the Lektion's words saved in any folder (as the stars, "Before class" and "Learn these words" count them)
+        // the Lektion's words saved in any folder (as the stars count them)
         int savedWords = ClassPlan.savedCount(k.words, this::isSaved);
         TextView st = ui.text(13, ui.sub, Ui.REGULAR);
         st.setText(getString(R.string.class_words_status, p.known, p.words, savedWords));
@@ -1156,7 +1194,6 @@ public final class ClassActivity extends Activity {
         return row;
     }
 
-    /** "Learn these words": the Lektion's words not met yet go to the saved words, in the Lektion's folder. */
     // ------------------------------------------------------------------ the writing tasks
 
     private View writingCard(ClassBook.Lektion k, int i) {
@@ -1317,6 +1354,9 @@ public final class ClassActivity extends Activity {
         quiz = null;
         ClassBook.Lektion k = lektion(shown);
         if (k == null) return;
+        StringBuilder st = new StringBuilder();
+        for (ClassBook.Word w : k.words) st.append((char) ('0' + status(w)));
+        quizStatus = st.toString();
         if (questions(k).isEmpty()) {
             Toast.makeText(this, R.string.class_quiz_none, Toast.LENGTH_LONG).show();
             return;
@@ -1337,7 +1377,19 @@ public final class ClassActivity extends Activity {
     private List<ClassPlan.Question> questions(ClassBook.Lektion k) {
         // a noun with two articles in the noun data (der / die See, der / das Joghurt) is asked for its meaning
         Nouns nouns = Lexicon.nouns();
-        if (quiz == null) quiz = ClassPlan.quiz(k.words, this::status, explain, quizSeed, ClassPlan.QUIZ,
+        if (quiz != null) return quiz;
+        // the statuses the quiz began with (a quiz from before them: as they are now)
+        String began = quizStatus;
+        java.util.function.ToIntFunction<ClassBook.Word> status = this::status;
+        if (began != null && began.length() == k.words.size()) {
+            Map<ClassBook.Word, Integer> at = new java.util.IdentityHashMap<>();
+            for (int i = 0; i < k.words.size(); i++) at.put(k.words.get(i), i);
+            status = w -> {
+                Integer i = at.get(w);
+                return i == null ? status(w) : began.charAt(i) - '0';
+            };
+        }
+        quiz = ClassPlan.quiz(k.words, status, explain, quizSeed, ClassPlan.QUIZ,
                 w -> ClassPlan.severalArticles(nouns, w), new ClassPlan.Can(quizSpeak, quizHear), nouns);
         return quiz;
     }

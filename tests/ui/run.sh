@@ -2101,8 +2101,9 @@ tap "Lektion 2" "^Lektion 2, .*"
 sleep 1.5
 expect "the parts of a Lektion" "^Overview$"
 expect "before class: learn the new words" "^Learn the new words: \d+ left$"
+left_before=$(grep -oE 'Learn the new words?: [0-9]+ left' "$OUT/.ui.xml" | grep -oE '[0-9]+' | head -1)
 shot 26r_lektion_overview 0.5
-tap "Words part" "^Words(,|  )\d+$"
+tap "Words part" "^Words  \d+$"
 sleep 1
 expect "the words part" "^\d+ of \d+ known · \d+ in your saved words$"
 expect_not "the overview is not under the words" "^Before class$"
@@ -2120,8 +2121,17 @@ back
 wait_for "stop the lesson?" "^Stop this lesson\? .*" 5
 tap "Stop" "^Stop$"
 wait_for "back on the Lektion" "^Overview$" 10
-p=$(nfind "Before class" "^Learn the new words: \d+ left$")
-[ -n "$p" ] && log "ok: before class still counts the words left" || log "(all of the Lektion's words met)"
+# the word met is no longer a new word of the Lektion (and is not counted as one of the path's words of today)
+sleep 1
+scroll_top
+scroll_to "Before class" "^(Learn the new words?: \d+ left|No new words left: you have met them all)$" quiet
+left_after=$(grep -oE 'Learn the new words?: [0-9]+ left' "$OUT/.ui.xml" | grep -oE '[0-9]+' | head -1)
+if [ -n "$left_before" ] && [ "$left_before" -gt 1 ]; then
+  [ "${left_after:-x}" = "$((left_before - 1))" ] && log "ok: one word fewer to learn ($left_before → $left_after)" \
+    || fail "the word met should leave $((left_before - 1)) to learn, the Lektion says '${left_after:-none}'"
+else
+  log "(the Lektion had ${left_before:-no} words to learn: not counted)"
+fi
 back
 back
 # 15h. 1.93: the three styles. Notebook, then Three colours: Settings, Home with a word looked up, Learn, My class;

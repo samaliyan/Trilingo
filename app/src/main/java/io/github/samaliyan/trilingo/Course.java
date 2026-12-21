@@ -653,10 +653,18 @@ final class Course {
 
     /** A word met for the first time (after its introduction): counted as one of today's new words. */
     void met(WordState s, long now) {
+        met(s, now, true);
+    }
+
+    /**
+     * As above; {@code count} false: a word the learner chose to learn outside the path (My class's "Learn 8 new
+     * words"), not one of today's new words of the path (the path still has its own to learn today).
+     */
+    void met(WordState s, long now, boolean count) {
         if (words.containsKey(s.key())) return;
         words.put(s.key(), s);
         newDay(s.lang, now);
-        track(s.lang).newToday++;
+        if (count) track(s.lang).newToday++;
         s.seen = now;
     }
 
