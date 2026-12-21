@@ -1101,7 +1101,7 @@ p=$(dump; python3 find_node.py "$OUT/.ui.xml" "" "^Ich heiße Sara\. Ich wohne i
 if [ -n "$p" ]; then adb shell input tap $p; sleep 1.5; fi
 shot 03z14c_story_word 0.5
 wait_for "word sheet" "^Open in Translate$" 8
-[ -n "$(nfind "form" "^Form of “heiße” · German$")" ] && log "ok: heiße → heißen" || log "note: the tap hit another word"
+[ -n "$(nfind "form" "^heiße → heißen · German$")" ] && log "ok: heiße → heißen" || log "note: the tap hit another word"
 expect "play from here" "^Play from here$"
 back                     # the sheet closes
 scroll_to "story questions" "^Did you understand\?$"
@@ -1294,7 +1294,9 @@ wait_for "new words" "^\d+ new words?$" 15
 shot 03z16_text_words 1
 expect "German text · Words new at level"
 # 1.97: the most useful words with a meaning are ticked, not all; a word the dictionary lacks is looked up
-expect "what is ticked" "^The most useful words are ticked\..*"
+# (under the list, above Save: scrolled to, then back up to the level chips)
+scroll_to "what is ticked" "^(The most useful words are ticked|Tap a word to tick it)[.;].*"
+scroll_top
 tap "level C1" "^Words new at C1.*"
 sleep 1
 shot 03z17_text_words_c1 1

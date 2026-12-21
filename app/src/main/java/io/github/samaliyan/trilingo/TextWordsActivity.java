@@ -50,7 +50,7 @@ public final class TextWordsActivity extends Activity {
     /** The text the words in {@link #found} were found in (their sentences are saved with them). */
     private String foundText = "";
     /** The newest analysis: an older one still running in the background is dropped when it ends. */
-    private int gen;
+    private volatile int gen;               // read by the meanings thread too
     /** The ticked words before a rotation: put back once the words are found again (null: the default ticks). */
     private ArrayList<String> restoreTicks;
     private static final String K_TICKS = "ticks", K_SHOWN_LEVEL = "shownLevel";
@@ -275,6 +275,7 @@ public final class TextWordsActivity extends Activity {
             t.setOnClickListener(v -> {
                 // only what this list shows: the learner's level (Learn, the Reader, Scan) stays as it is
                 shownLevel = lv.equals(store.myLevel(lang)) ? null : lv;
+                restoreTicks = new ArrayList<>(chosen);       // the learner's own ticks stay
                 analyse(false);
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -398,7 +399,7 @@ public final class TextWordsActivity extends Activity {
         });
         results.addView(list, Page.full());
         TextView tip = ui.text(12, ui.sub, Ui.REGULAR);
-        tip.setText(R.string.text_words_tip);
+        tip.setText(chosen.isEmpty() ? R.string.text_words_tip_none : R.string.text_words_tip);   // none ticked: not "are ticked"
         tip.setPadding(ui.dp(6), ui.dp(8), ui.dp(6), 0);
         results.addView(tip);
         save.setOnClickListener(v -> chooseFolder());
@@ -449,17 +450,27 @@ public final class TextWordsActivity extends Activity {
                         // an answer that could not be handled: this word stays without a meaning
                     }
                     final String meaning = m;
+                    // no more lookups this time: every word still waiting says so (not "Looking it up…" for good)
+                    final List<String> rest = m == null ? new ArrayList<>(words.subList(words.indexOf(w), words.size()))
+                            : java.util.Collections.singletonList(w);
                     runOnUiThread(() -> {
                         if (g != gen || isFinishing() || isDestroyed()) return;
-                        TextView row = rows.get(w);
                         if (meaning == null || meaning.isEmpty()) {
-                            if (row != null) row.setText(R.string.word_not_found_short);
+                            for (String x : rest) {
+                                TextView row = rows.get(x);
+                                if (row != null) row.setText(R.string.word_not_found_short);
+                            }
                             return;
                         }
                         online.put(l.code + ":" + w, meaning);
+                        TextView row = rows.get(w);
                         if (row != null) {
                             row.setText(meaning);
                             Ui.bidi(row);
+                            // a screen reader reads the meaning found too
+                            View r = (View) row.getParent().getParent();
+                            if (r != null && r.getContentDescription() != null)
+                                r.setContentDescription(r.getContentDescription() + ". " + meaning);
                         }
                     });
                     if (m == null) break;

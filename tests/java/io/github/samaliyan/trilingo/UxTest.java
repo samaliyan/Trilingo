@@ -297,6 +297,13 @@ public final class UxTest {
         ok(nb.editBack(Lang.DE, "Maus", "mouse · موش"), "a meaning edited");
         eq("mouse · موش", new Notebook(file).get(Lang.DE, "Maus").back, "kept");
         ok(!nb.editBack(Lang.DE, "Maus", "  "), "an empty meaning is not taken");
+        // a card not saved (a recent word in a review) is not "removed": nothing to undo for it
+        Notebook.Card loose = new Notebook.Card();
+        loose.lang = Lang.DE;
+        loose.word = "Maus";
+        loose.back = "x";
+        eq(0, nb.removeAll(Arrays.asList(loose), 4_000).size(), "only saved cards are removed");
+        ok(nb.isSaved(Lang.DE, "Maus"), "the saved word of that name stays");
     }
 
     /** The line under a saved word: minutes, then hours, then days and months. */

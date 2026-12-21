@@ -573,6 +573,11 @@
         <item quantity="one">%1$d word moved to %2$s</item>
         <item quantity="other">%1$d words moved to %2$s</item>
     </plurals>
+    <plurals name="moved_out_n">
+        <item quantity="one">%d word is now without a folder</item>
+        <item quantity="other">%d words are now without a folder</item>
+    </plurals>
+    <string name="select_word">Select</string>
     <plurals name="removed_n">
         <item quantity="one">%d word removed</item>
         <item quantity="other">%d words removed</item>
@@ -784,7 +789,7 @@
     <string name="text_lang_level">%1$s text · Words new at level</string>
     <string name="text_level_desc">Words new at %1$s, %2$s</string>
     <string name="text_words_none">No new words at this level</string>
-    <string name="text_words_none_hint">Every word is at your level or already saved. Choose a higher level to see more.</string>
+    <string name="text_words_none_hint">Every word is at this level or below, or already saved. Choose a lower level to see more.</string>
     <plurals name="new_words_found">
         <item quantity="one">%d new word</item>
         <item quantity="other">%d new words</item>
@@ -793,6 +798,7 @@
     <string name="select_none">Select none</string>
     <string name="times_n">×%1$d</string>
     <string name="text_words_tip">The most useful words are ticked. Tap a word to tick it or not; long press to open it.</string>
+    <string name="text_words_tip_none">Tap a word to tick it; long press to open it.</string>
     <string name="choose_words">Choose words to save</string>
     <plurals name="save_n_words">
         <item quantity="one">Save %d word</item>

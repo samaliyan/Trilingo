@@ -243,6 +243,7 @@ final class Notebook {
     List<Removed> removeAll(List<Card> words, long now) {
         List<Removed> out = new ArrayList<>();
         for (Card c : words) {
+            if (!c.saved) continue;                   // only saved words (as moveAll)
             Removed r = remove(c.lang, c.word, now, false);
             if (r != null) out.add(r);
         }

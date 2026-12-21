@@ -151,7 +151,9 @@ final class WordSheet {
         if (lookUp) {
             // not in the built-in dictionary (a word from the news, a rare form): the translation service, here
             int service = new Store(a).service();
-            Net.run(() -> lookOnline(shown, lang, service), (found, err) -> {
+            // on the pool for meanings (not the one translations and the reader's pages use), and given up once
+            // the card is closed
+            Net.run(Net.MEANINGS, s::isShowing, () -> lookOnline(shown, lang, service, s::isShowing), (found, err) -> {
                 if (!s.isShowing()) return;
                 String mm = found == null || MainActivity.echoes(found) ? "" : Notebook.summary(found);
                 if (mm.isEmpty()) {
@@ -199,7 +201,8 @@ final class WordSheet {
             LinearLayout tr = ui.actionPill(Icons.Kind.GLOBE, a.getString(R.string.translate_sentence));
             String sentence = extra.sentence;
             tr.setOnClickListener(v -> {
-                String cached = SENTENCES.get(sentence);
+                Lang want = new Store(a).explainLang();
+                String cached = SENTENCES.get(want.code + "\n" + sentence);      // in the language asked for now
                 if (cached != null) {
                     showSentence(a, ui, content, actions, tr, extra, cached);
                     return;
@@ -211,8 +214,7 @@ final class WordSheet {
                 tr.setEnabled(false);
                 tr.setAlpha(0.5f);
                 int service = new Store(a).service();
-                Lang want = new Store(a).explainLang();
-                Net.run(() -> translation(lookOnline(sentence, lang, service), lang, want), (t, err) -> {
+                Net.run(Net.MEANINGS, s::isShowing, () -> translation(lookOnline(sentence, lang, service, s::isShowing), lang, want), (t, err) -> {
                     if (!s.isShowing()) return;
                     if (t == null || t.isEmpty()) {
                         tr.setEnabled(true);
@@ -221,7 +223,7 @@ final class WordSheet {
                                 : R.string.sentence_not_translated, Toast.LENGTH_SHORT).show();
                         return;
                     }
-                    remember(sentence, t);
+                    remember(want.code + "\n" + sentence, t);
                     showSentence(a, ui, content, actions, tr, extra, t);
                 });
             });
@@ -273,22 +275,22 @@ final class WordSheet {
         s.show();
     }
 
-    /** Sentences translated in a sheet this session (sentence → translation), the newest 40. */
+    /** Sentences translated in a sheet this session (language + "\n" + sentence → translation), the newest 40. */
     private static final java.util.Map<String, String> SENTENCES = new java.util.LinkedHashMap<String, String>(16, 0.75f, true) {
         @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, String> e) {
             return size() > 40;
         }
     };
 
-    private static void remember(String sentence, String translation) {
-        SENTENCES.put(sentence, translation);
+    private static void remember(String key, String translation) {
+        SENTENCES.put(key, translation);
     }
 
     /** The translation service's answer for {@code q} (a word or a sentence), on a background thread. */
-    private static Lookup lookOnline(String q, Lang lang, int service) throws Exception {
+    private static Lookup lookOnline(String q, Lang lang, int service, java.util.function.BooleanSupplier wanted) throws Exception {
         Engine e = new Engine(Engine.NET);
         try {
-            return e.translate(q, lang, service, System.currentTimeMillis());
+            return e.translate(q, lang, service, System.currentTimeMillis(), wanted);
         } finally {
             e.shutdown();
         }

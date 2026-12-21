@@ -13,5 +13,7 @@
     <item name="action_save" type="id" />
     <item name="action_remove" type="id" />
     <item name="undo_text" type="id" />
+    <!-- a Saved words row: what a screen reader says of it (a tag) -->
+    <item name="row_desc" type="id" />
     <item name="undo_button" type="id" />
 </resources>

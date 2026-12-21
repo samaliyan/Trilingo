@@ -56,6 +56,7 @@ public final class NotebookActivity extends Activity {
         nb = Store.notebook(this);
         if (saved != null && saved.containsKey("folder")) folder = saved.getString("folder");
         if (saved != null) hard = saved.getBoolean("hard");
+        if (saved != null && saved.getStringArrayList("selected") != null) selected.addAll(saved.getStringArrayList("selected"));
         if (saved != null && saved.getInt("importProblem") != 0) {
             int problem = saved.getInt("importProblem");
             showProblem(problem);
@@ -146,9 +147,13 @@ public final class NotebookActivity extends Activity {
         undoAction = null;
     };
 
+    /** When the Undo bar came up: a tap on it right after is the second tap of a double tap on Remove. */
+    private long undoShownAt;
+
     private void showUndo(String text, Runnable undo) {
         undoText.setText(text);
         undoAction = undo;
+        undoShownAt = android.os.SystemClock.uptimeMillis();
         undoBar.setVisibility(View.VISIBLE);
         Feel.appear(undoBar);
         undoBar.removeCallbacks(hideUndo);
@@ -173,6 +178,7 @@ public final class NotebookActivity extends Activity {
         undo.setPadding(ui.dp(14), 0, ui.dp(14), 0);
         undo.setBackground(ui.ripple(null, 0));
         undo.setOnClickListener(v -> {
+            if (android.os.SystemClock.uptimeMillis() - undoShownAt < 500) return;
             Runnable r = undoAction;
             hideUndo.run();
             if (r != null) r.run();
@@ -223,6 +229,7 @@ public final class NotebookActivity extends Activity {
         super.onSaveInstanceState(out);
         if (folder != null) out.putString("folder", folder);
         out.putBoolean("hard", hard);
+        if (!selected.isEmpty()) out.putStringArrayList("selected", new ArrayList<>(selected));
         if (importProblem != 0) out.putInt("importProblem", importProblem);
         if (importUri != null) {
             out.putString("importUri", importUri.toString());
@@ -323,6 +330,10 @@ public final class NotebookActivity extends Activity {
         if (searching && !words.isEmpty()) {
             words = Notebook.filter(words, query);
             if (words.isEmpty()) {
+                // nothing listed: nothing selected, and no bar whose Remove would act on words not in view
+                listed = new ArrayList<>();
+                selected.clear();
+                page.clearFooter();
                 TextView t = ui.text(15, ui.sub, Ui.REGULAR);
                 t.setText(getString(R.string.search_none, Text.clean(query)));
                 t.setGravity(Gravity.CENTER);
@@ -334,6 +345,7 @@ public final class NotebookActivity extends Activity {
         // the hard words stay hardest first: that is the point of the filter
         if (!hard) Notebook.sort(words, store.notebookSort(), this::level);
         if (words.isEmpty()) {
+            listed = new ArrayList<>();
             selected.clear();
             page.clearFooter();
             TextView t = ui.text(16, ui.text, Ui.MEDIUM);
@@ -480,20 +492,27 @@ public final class NotebookActivity extends Activity {
         TextView st = ui.line(12, statusColor(w), Ui.MEDIUM);
         st.setText(status(w, System.currentTimeMillis()));
         row.addView(st, Page.full(ui.dp(4), 0));
-        boolean on = selected.contains(w.key());
-        if (on) row.setBackground(ui.ripple(new android.graphics.drawable.ColorDrawable(ui.accentSoft), 0));
         row.setOnClickListener(v -> {
-            if (!selected.isEmpty()) toggle(w);
+            if (!selected.isEmpty()) toggle(w, v);
             else wordSheet(w);
         });
         row.setOnLongClickListener(v -> {
             Feel.tick(v);
-            toggle(w);
+            toggle(w, v);
             return true;
         });
-        row.setContentDescription((on ? getString(R.string.selected_word) + ", " : "") + w.word + ". "
-                + (w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back)
+        row.setTag(R.id.row_desc, w.word + ". " + (w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back)
                 + (Notebook.hard(w) ? ". " + getString(R.string.hard_badge) : "") + ". " + st.getText());
+        paint(row, w);
+        // a screen reader names the long press: "select"
+        row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(
+                        android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK,
+                        host.getContext().getString(R.string.select_word)));
+            }
+        });
         return row;
     }
 
@@ -512,9 +531,20 @@ public final class NotebookActivity extends Activity {
     }
 
     /** A word selected or not; the bar at the bottom says how many. */
-    private void toggle(Notebook.Card w) {
+    private void toggle(Notebook.Card w, View row) {
         if (!selected.remove(w.key())) selected.add(w.key());
-        render(true);
+        paint(row, w);
+        selectionBar();
+        row.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_VIEW_SELECTED);
+    }
+
+    /** A row as selected or not: its colour, its selected state, and what a screen reader says. */
+    private void paint(View row, Notebook.Card w) {
+        boolean on = selected.contains(w.key());
+        row.setBackground(ui.ripple(on ? new android.graphics.drawable.ColorDrawable(ui.accentSoft) : null, 0));
+        row.setSelected(on);
+        String desc = (String) row.getTag(R.id.row_desc);
+        row.setContentDescription(on ? getString(R.string.selected_word) + ", " + desc : desc);
     }
 
     /** The selected cards, of the rows on the screen. */
@@ -528,6 +558,7 @@ public final class NotebookActivity extends Activity {
     private void selectionBar() {
         page.clearFooter();
         if (selected.isEmpty()) return;
+        hideUndo.run();                               // it sat over Move and Remove
         LinearLayout f = page.footer();
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
@@ -561,8 +592,8 @@ public final class NotebookActivity extends Activity {
             int moved = nb.moveAll(selectedCards(), to);
             selected.clear();
             render();
-            Toast.makeText(this, getResources().getQuantityString(R.plurals.moved_n, moved, moved,
-                    to.isEmpty() ? getString(R.string.no_folder) : to), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, to.isEmpty() ? getResources().getQuantityString(R.plurals.moved_out_n, moved, moved)
+                    : getResources().getQuantityString(R.plurals.moved_n, moved, moved, to), Toast.LENGTH_SHORT).show();
         })));
         actions.addView(move, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         LinearLayout remove = ui.actionPill(Icons.Kind.CLOSE, getString(R.string.remove));
