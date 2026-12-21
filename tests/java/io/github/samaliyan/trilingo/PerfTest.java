@@ -249,7 +249,7 @@ public final class PerfTest {
             return m;
         });
         time("widget card (WordCards.pick)", 5, () -> WordCards.pick(nb, recent, T0, null, false));
-        time("search widget word (WordCards.ofTheDay)", 5, () -> WordCards.ofTheDay(nb, recent, T0));
+        time("widget card queue (WordCards.queue)", 5, () -> WordCards.queue(nb, null, null, recent, T0));
 
         // ---------------------------------------------------------------- review answers
         Notebook.Card first = due.get(0);

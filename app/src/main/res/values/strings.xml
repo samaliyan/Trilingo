@@ -257,7 +257,7 @@
 
     <!-- Widget -->
     <string name="widget_name">Translate</string>
-    <string name="widget_description">Search bar with voice, copied text and scan, and your recent words</string>
+    <string name="widget_description">Search bar with voice, review and scan, the word of the day and your recent words</string>
     <string name="widget_hint">Translate</string>
     <string name="grammar">Grammar</string>
     <!-- the four tabs (bottom navigation) and the learning profile -->

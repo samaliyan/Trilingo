@@ -894,9 +894,12 @@ public final class ResolveTest {
         ok(!p.card.word.equals(a), "Next word goes on");
         p = WordCards.pick(nb, recent, now + 3 * Notebook.DAY, null, false);
         eq(WordCards.DUE, p.mode, "due again days later");
-        eq(WordCards.ofTheDay(nb, recent, now).word, WordCards.ofTheDay(nb, recent, now + 3600_000L).word, "the same word all day");
-        ok(!WordCards.ofTheDay(nb, recent, now).word.equals(WordCards.ofTheDay(nb, recent, now + Notebook.DAY).word),
-                "another word the next day");
+        // the card's queue as Review takes it: one folder, or one language
+        nb.save(Lang.EN, "chair", "Stuhl", "Home", now - 5);
+        eq(1, WordCards.queue(nb, "Home", null, null, now).size(), "a folder: its words only");
+        eq(1, WordCards.queue(nb, null, Lang.EN, null, now).size(), "a language: its words only");
+        ok(WordCards.queue(nb, null, null, recent, now).size() > WordCards.queue(nb, null, null, null, now).size(),
+                "with the recent words Review takes");
         f.delete();
     }
 
