@@ -26,7 +26,9 @@ import java.util.Locale;
  * a speaker, Save (to a folder named after the situation, so the notebook's review asks them) and Copy; a
  * word taps to its meaning. A search finds a sentence in any of the three languages; each situation can be
  * practised with the word-order and listening drills. "Cover" hides the sentences of a situation behind
- * their meaning: the learner says the sentence first, then taps to see (and hear) it.
+ * their meaning: the learner says the sentence first, then taps to see (and hear) it. "Say from Persian" opens
+ * Shadowing From Persian with the situation's sentences: only the meaning is shown, the learner says the
+ * sentence, then hears it and sees it scored.
  */
 public final class PhrasesActivity extends Activity {
     private static final String STATE_SITUATION = "situation";
@@ -48,6 +50,7 @@ public final class PhrasesActivity extends Activity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Net.start(this);                                 // the disk caches for pictures and meanings
         ui = Ui.of(this);
         ui.applyWindow(this);
         store = new Store(this);
@@ -215,7 +218,7 @@ public final class PhrasesActivity extends Activity {
         sp.leftMargin = ui.dp(8);
         row.addView(listen, sp);
         // say it from the meaning first: the sentences covered until tapped
-        LinearLayout hide = ui.actionPill(Icons.Kind.MIC, getString(cover ? R.string.phrases_uncover : R.string.phrases_cover));
+        LinearLayout hide = ui.actionPill(Icons.Kind.CARDS, getString(cover ? R.string.phrases_uncover : R.string.phrases_cover));
         if (cover) hide.setBackground(ui.ripple(ui.outline(ui.accentSoft, ui.accent, 24), 24));
         hide.setContentDescription(getString(cover ? R.string.phrases_uncover_desc : R.string.phrases_cover_desc));
         hide.setOnClickListener(v -> {
@@ -227,6 +230,16 @@ public final class PhrasesActivity extends Activity {
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         hp.leftMargin = ui.dp(8);
         row.addView(hide, hp);
+        // the same from the meaning, but heard and scored: Shadowing From Persian with this situation's sentences
+        View say = ui.actionPill(Icons.Kind.MIC, getString(explain == Lang.FA ? R.string.phrases_say_fa : R.string.phrases_say_meaning));
+        say.setContentDescription(getString(R.string.phrases_say_desc));
+        say.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ShadowingActivity.class)
+                .putExtra(ShadowingActivity.EXTRA_SITUATION, s.name)
+                .putExtra(ShadowingActivity.EXTRA_FROM_MEANING, true)
+                .putExtra(ShadowingActivity.EXTRA_LANG, lang.code))));
+        LinearLayout.LayoutParams yp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        yp.leftMargin = ui.dp(8);
+        row.addView(say, yp);
         // a conversation on the same subject: played with roles (read in the background the first time)
         DialogueActivity.load(this, () -> {
             if (isFinishing() || isDestroyed() || situation != s) return;

@@ -81,6 +81,7 @@ public final class LessonActivity extends Activity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Net.start(this);                                 // the disk caches for pictures and meanings
         // a wrong grammar answer goes into "My mistakes"
         final android.content.Context app = getApplicationContext();
         LessonCards.onMistake = mk -> Store.grammarProgress(app).recordMistake(mk.lessonId, mk.question, mk.given, mk.correct,
@@ -1217,18 +1218,26 @@ public final class LessonActivity extends Activity {
     private void guessCard(LinearLayout box, Lang ex) {
         box.addView(label(getString(R.string.lesson_kind_guess)));
         Exercises.Question q = guess;
+        boolean fa = ex == Lang.FA;                      // the card speaks the explanation language
         TextView title = ui.text(21, ui.text, Ui.MEDIUM);
-        title.setText(R.string.lesson_guess_title);
+        GrammarViews.show(title, getString(fa ? R.string.lesson_guess_title_fa : R.string.lesson_guess_title), ex);
         title.setLineSpacing(0, 1.2f);
         box.addView(title, Page.full(ui.dp(8), 0));
         TextView about = ui.text(14, ui.sub, Ui.MEDIUM);
         GrammarViews.show(about, lesson.title(ex), ex);
         box.addView(about, Page.full(ui.dp(4), 0));
         TextView note = ui.text(14, ui.sub, Ui.REGULAR);
-        note.setText(R.string.lesson_guess_note);
+        GrammarViews.show(note, getString(fa ? R.string.lesson_guess_note_fa : R.string.lesson_guess_note), ex);
         note.setLineSpacing(0, 1.25f);
         box.addView(note, Page.full(ui.dp(6), 0));
         if (q == null) return;
+        // the explanation first, for a learner who would rather not guess (the guess is never counted)
+        TextView teach = ui.pill(getString(fa ? R.string.lesson_guess_teach_fa : R.string.lesson_guess_teach), false);
+        teach.setOnClickListener(v -> next());
+        teach.setContentDescription(teach.getText());
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        tp.topMargin = ui.dp(10);
+        box.addView(teach, tp);
         TextView p = ui.text(19, ui.text, Ui.MEDIUM);
         p.setText(q.prompt);
         p.setLineSpacing(0, 1.25f);
@@ -1243,7 +1252,7 @@ public final class LessonActivity extends Activity {
         LinearLayout feedback = new LinearLayout(this);
         feedback.setOrientation(LinearLayout.VERTICAL);
         feedback.setVisibility(View.GONE);
-        TextView why = ui.pill(getString(R.string.lesson_guess_see_why), true);
+        TextView why = ui.pill(getString(fa ? R.string.lesson_guess_why_fa : R.string.lesson_guess_see_why), true);
         why.setOnClickListener(v -> next());
         why.setVisibility(View.GONE);
         List<TextView> buttons = new ArrayList<>();
@@ -1262,6 +1271,7 @@ public final class LessonActivity extends Activity {
             }
             showFeedback(feedback, q, false, guessAnswer == q.answer);
             why.setVisibility(View.VISIBLE);
+            teach.setVisibility(View.GONE);
         };
         for (int i = 0; i < q.options.size(); i++) {
             final int k = i;

@@ -88,6 +88,7 @@ public final class ReaderActivity extends Activity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Net.start(this);                                 // the disk caches for pictures and meanings
         Links.safe(this);
         ui = Ui.of(this);
         ui.applyWindow(this);

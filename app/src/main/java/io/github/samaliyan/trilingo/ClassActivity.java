@@ -165,7 +165,7 @@ public final class ClassActivity extends Activity {
             shown = Math.max(0, getIntent().getIntExtra(EXTRA_LEKTION, 0));
         }
         Speech.warmUp(this);
-        Net.init(this);
+        Net.start(this);
         start();
     }
 

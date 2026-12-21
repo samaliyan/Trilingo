@@ -9,8 +9,8 @@ import java.util.Set;
 
 /**
  * Mistakes made outside Learn that belong in "My mistakes" and the course's practice of weak words: a word the
- * recogniser did not understand in Shadowing (a speaking mistake), a word written wrong in "Listen and write"
- * (a spelling mistake). The word is found in the dictionary (also from a form: gehst → gehen), must have a
+ * recogniser did not understand in Shadowing or in a line of a conversation (a speaking mistake), a word written
+ * wrong in "Listen and write" (a spelling mistake). The word is found in the dictionary (also from a form: gehst → gehen), must have a
  * meaning of its own and a Persian translation, and becomes a course word with one mistake of that kind, so
  * Learn practises it the way it went wrong (say it, write it). Pure Java.
  */
@@ -72,6 +72,65 @@ final class SkillNotes {
         Course.Exercise ex = new Course.Exercise(kindOf(skill), s, new ArrayList<>(), "", "", "", false);
         course.answer(ex, WordQuiz.WRONG, false, now);
         return s;
+    }
+
+    /** A number word (neun, thirteen): said wrong, it is no word to practise as a mistake of the line. */
+    static boolean number(Dict.Entry e) {
+        String p = Course.firstPos(e);
+        return p.equals("number") || p.equals("numeral");
+    }
+
+    /** Titles before a name (Frau Berg, Dr. Berg, Mr Smith): the word after one is a name. */
+    private static final Set<String> TITLES = new java.util.HashSet<>(java.util.Arrays.asList(
+            "herr", "herrn", "frau", "dr", "doktor", "prof", "mr", "mrs", "ms", "miss", "sir"));
+
+    /**
+     * Small words that say little on their own (particles and the commonest little adverbs): a missed "doch"
+     * is a recogniser's slip more often than a word not known, and no word to practise.
+     */
+    private static final Set<String> SMALL = new java.util.HashSet<>(java.util.Arrays.asList(
+            "auch", "noch", "schon", "denn", "doch", "mal", "eben", "halt", "nur", "sehr", "nicht", "also", "etwa",
+            "wohl", "gar", "bitte", "danke", "nein", "okay",
+            "just", "very", "not", "yes", "yeah", "too", "well", "still", "please", "really", "thanks", "sure"));
+
+    /**
+     * The words a conversation line was missed by that may be noted as speaking mistakes, in order: no names
+     * (a word after a title, as Dr. Berg; a capitalised word the line's translation has as it is, as Sara or
+     * Amiri), no numbers, no small words, nothing under three letters. {@code missed}: the line's words the
+     * recogniser did not understand; {@code translation}: the line in the other language (may be null). The
+     * dictionary decides afterwards which of them are words to practise ({@link #entry}).
+     */
+    static List<String> spoken(String line, String translation, List<String> missed) {
+        List<String> out = new ArrayList<>();
+        if (line == null || missed == null || missed.isEmpty()) return out;
+        Set<String> names = new java.util.HashSet<>();
+        Set<String> other = new java.util.HashSet<>();
+        if (translation != null) {
+            java.util.regex.Matcher m = Shadowing.MARKED_WORD.matcher(translation);
+            while (m.find()) other.add(possessive(m.group()));
+        }
+        java.util.regex.Matcher m = Shadowing.MARKED_WORD.matcher(line);
+        String before = "";
+        while (m.find()) {
+            String w = m.group();
+            String bare = possessive(w);
+            boolean capital = Character.isUpperCase(w.charAt(0)) && !w.equals("I");
+            if (TITLES.contains(before.toLowerCase(Locale.ROOT)) || capital && other.contains(bare)) names.add(w);
+            before = w;
+        }
+        for (String w : missed) {
+            if (w == null || w.length() < 3 || names.contains(w)) continue;
+            if (SMALL.contains(w.toLowerCase(Locale.ROOT))) continue;
+            boolean digit = false;
+            for (int i = 0; i < w.length(); i++) digit |= Character.isDigit(w.charAt(i));
+            if (!digit) out.add(w);
+        }
+        return out;
+    }
+
+    /** A word without an English possessive 's (Berg's: Berg). */
+    private static String possessive(String w) {
+        return w.endsWith("'s") || w.endsWith("’s") ? w.substring(0, w.length() - 2) : w;
     }
 
     /** At most {@code max} different words of {@code words}, in order, without case doubles. */

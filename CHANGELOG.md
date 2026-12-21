@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.90 — 2026-12-21
+
+- **Pictures stay on your phone**: the picture chosen for each word and the picture itself are kept (up to about 60 MB, the least used go first), so a word seen before shows its picture at once, also offline, without searching again. Clear history removes them too.
+- **Verbs in two parts**: "word in a sentence" in Learn now also asks a verb that stands in two places ("Gestern ___ ich ins Kino ___." → bin … gegangen; "Ich ___ um sieben ___." → stehe … auf), to type or to choose.
+- **Scan keeps the sentence**: a word you star in scanned text is saved with the sentence it stood in.
+- **Conversation mistakes**: when you say a line of a conversation badly, its missed words go to My mistakes to practise.
+- **Say phrases from Persian**: Phrases has "Say from Persian": you see the meaning, say the German sentence and are scored, with "Show me" for help.
+- **Teach me first**: the guess question at the start of a grammar lesson is in your explanation language and has a "Teach me first" button.
+- **More of the course book's grammar**: Wohin? with in den / ins / in die, über, sollen, Wer? and Wen?, es gibt with plurals, islands with auf, more Perfekt forms, prices with cents, saying an e-mail address, age, etwas and nichts, Wie geht es Ihnen?, zuerst … dann and more, each with examples and common mistakes.
+- **Four new pronunciation lessons**: the two ch sounds, ü and ö, when to say h, and p, t, k against b, d, g. My class links them, and the Perfekt lesson, to the Lektionen that teach them.
+
 ## 1.89 — 2026-12-21
 
 - **Words spelled alike in My class**: "das Leben" and "leben" (and "das Schwimmen" and "schwimmen") now each get a card of their own, with their own meaning. A noun of such a pair is saved with its article, and a card saved for it before moves to that spelling with its progress.

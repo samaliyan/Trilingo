@@ -115,7 +115,7 @@ public final class CheckActivity extends Activity {
         src.setGravity(Gravity.CENTER);
         c.addView(src, Page.full(ui.dp(12), 0));
         chips();
-        Net.init(this);
+        Net.start(this);
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {

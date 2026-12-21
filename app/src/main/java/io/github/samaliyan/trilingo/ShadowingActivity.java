@@ -29,15 +29,23 @@ import java.util.List;
  * hidden, to repeat from the ear only.
  * Eight sentences of the graded stories and the situation phrases up to the learner's level (about half of them
  * with the learner's own saved words, {@link OwnWords}), or the one sentence it was opened with
- * ({@link #EXTRA_SENTENCE}).
+ * ({@link #EXTRA_SENTENCE}), or all the sentences of one situation of the phrases, in their order
+ * ({@link #EXTRA_SITUATION}).
  * <p>
  * "From Persian": only the meaning is shown; the learner says the sentence first, then hears it and sees it
  * scored and written. A sentence said badly notes its missed words as speaking mistakes ("My mistakes", Learn's
  * weak words); a missed word with a sound Persian speakers find hard (ü, sch, th …) shows that sound's tip and
- * opens its sound pairs ({@link SoundTips}).
+ * opens its sound pairs ({@link SoundTips}). "Show me" shows and plays the sentence without a try (the recogniser
+ * did not understand, or the learner does not know it). Opened From Persian by another screen
+ * ({@link #EXTRA_FROM_MEANING}) on a phone without speech recognition, the learner says each sentence from its
+ * meaning, taps "Show me" to see and hear it, then "I said it": no score.
  */
 public final class ShadowingActivity extends Activity {
     static final String EXTRA_SENTENCE = "sentence", EXTRA_MEANING = "meaning", EXTRA_LANG = "lang";
+    /** The English name of a situation of the phrases: its sentences, all of them in their order. */
+    static final String EXTRA_SITUATION = "situation";
+    /** Start From Persian (the meaning), whatever the learner chose last time here; also without a recogniser. */
+    static final String EXTRA_FROM_MEANING = "fromMeaning";
     private static final int N = 8, SPEECH = 52;
 
     private Ui ui;
@@ -90,6 +98,12 @@ public final class ShadowingActivity extends Activity {
     private int matching;
     /** The words missed in each sentence's best try (one a line): noted as speaking mistakes when it counts badly. */
     private String[] missedBest = new String[0];
+    /** The situation of the phrases the screen was opened with (null: none). */
+    private String situationName;
+    /** Opened From Persian by another screen ({@link #EXTRA_FROM_MEANING}). */
+    private boolean askedFromMeaning;
+    /** From Persian: the sentence shown was shown and played ("Show me") before a try. */
+    private boolean revealed;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -102,7 +116,10 @@ public final class ShadowingActivity extends Activity {
         page = new Page(this, ui, getString(R.string.shadow_title));
         seed = saved == null ? System.nanoTime() : saved.getLong("seed");
         hideText = getPreferences(MODE_PRIVATE).getBoolean("hide", false);
-        fromMeaning = getPreferences(MODE_PRIVATE).getBoolean("fromMeaning", false);
+        situationName = getIntent().getStringExtra(EXTRA_SITUATION);
+        askedFromMeaning = getIntent().getBooleanExtra(EXTRA_FROM_MEANING, false);
+        fromMeaning = saved != null && saved.containsKey("fromMeaning") ? saved.getBoolean("fromMeaning")
+                : askedFromMeaning || getPreferences(MODE_PRIVATE).getBoolean("fromMeaning", false);
         savedBefore = saved;
         // made anew while the recogniser was open: its answer comes to this screen
         listening = saved != null && saved.getBoolean("listening");
@@ -149,7 +166,7 @@ public final class ShadowingActivity extends Activity {
      * drawn. The course is read there too, so that noting a mistake later does not read the disk.
      */
     private void preferOwn(Runnable then) {
-        if (pool.size() <= 1) {
+        if (pool.size() <= 1 || situationName != null) {
             then.run();
             return;
         }
@@ -206,6 +223,8 @@ public final class ShadowingActivity extends Activity {
         if (!isChangingConfigurations() && !listening) record();
         super.onSaveInstanceState(out);
         out.putBoolean("listening", listening);
+        out.putBoolean("fromMeaning", fromMeaning);
+        out.putBoolean("revealed", revealed);
         if (!loaded) {
             // made anew again before the sentences were read: what was saved before is kept as it was
             if (savedBefore != null) out.putAll(savedBefore);
@@ -257,6 +276,15 @@ public final class ShadowingActivity extends Activity {
             pool.add(new Stories.Line(Text.clean(one), meaning == null ? "" : meaning, ""));
             return;
         }
+        if (situationName != null) {
+            for (Phrases.Situation s : Content.phrases()) {
+                if (!s.name.equals(situationName)) continue;
+                for (Phrases.Phrase p : s.phrases) pool.add(p.asLine(lang));
+                page.title.setText(store.explainLang() == Lang.FA ? s.nameFa : s.name);
+                break;
+            }
+            return;
+        }
         List<Stories.Line> all = new ArrayList<>(Stories.sentences(Content.stories(lang), store.myLevel(lang), 3, 12));
         for (Stories.Line l : Phrases.lines(Content.phrases(), lang)) if (l.words() >= 3 && l.words() <= 12) all.add(l);
         pool = all;
@@ -277,6 +305,7 @@ public final class ShadowingActivity extends Activity {
         boolean fits = kept != null && kept.length > 0;
         if (fits) for (int i : kept) if (i < 0 || i >= pool.size()) fits = false;
         if (fits) for (int i : kept) queue.add(pool.get(i));
+        else if (situationName != null) queue.addAll(pool);
         else for (int i : OwnWords.round(pool.size(), Math.min(N, pool.size()), seed, own)) queue.add(pool.get(i));
         best = new int[queue.size()];
         recorded = new int[queue.size()];
@@ -295,6 +324,7 @@ public final class ShadowingActivity extends Activity {
             at = Math.max(0, Math.min(saved.getInt("at"), queue.size()));
         }
         last = null;
+        revealed = saved != null && saved.getBoolean("revealed") && at < queue.size();
         if (saved != null && at < queue.size()) {
             ArrayList<String> w = saved.getStringArrayList("lastWords");
             int[] m = saved.getIntArray("lastMarks");
@@ -312,14 +342,32 @@ public final class ShadowingActivity extends Activity {
 
     /** The sentence shown is said by the learner before it is heard: From Persian, with a meaning and a recogniser. */
     private boolean saysFirst() {
-        return last == null && fromMeaningHere();
+        return last == null && !revealed && fromMeaningHere();
     }
 
-    /** From Persian works for the sentence shown: it has a meaning to show, and the phone can listen. */
+    /**
+     * From Persian works for the sentence shown: it has a meaning to show, and the phone can listen (or another
+     * screen opened this one From Persian: then the learner says it unscored).
+     */
     private boolean fromMeaningHere() {
         if (!fromMeaning || at >= queue.size()) return false;
         String m = queue.get(at).meaning(explain);
-        return m != null && !m.isEmpty() && canListen();
+        return m != null && !m.isEmpty() && (askedFromMeaning || canListen());
+    }
+
+    /** "Show me": the sentence is shown and played before a try (From Persian). */
+    private void reveal() {
+        if (at >= queue.size() || revealed) return;
+        revealed = true;
+        render();
+        page.scroll.post(() -> page.scroll.scrollTo(0, 0));
+        say(false);
+    }
+
+    /** "I said it" (no recogniser): the sentence counts as tried, unscored, and the next one is shown. */
+    private void saidAlone() {
+        if (at < tried.length) tried[at] = true;
+        next();
     }
 
     private void say(boolean slow) {
@@ -477,6 +525,7 @@ public final class ShadowingActivity extends Activity {
         scoring++;
         at++;
         last = null;
+        revealed = false;
         render();
         page.scroll.post(() -> page.scroll.scrollTo(0, 0));
         sayFirst();
@@ -522,7 +571,7 @@ public final class ShadowingActivity extends Activity {
 
     /** The text is hidden: the learner repeats from the ear (never without a voice to hear it from). */
     private boolean hidden() {
-        return hideText && !noVoice();
+        return hideText && !noVoice() && !fromMeaningHere();
     }
 
     private void render() {
@@ -545,8 +594,9 @@ public final class ShadowingActivity extends Activity {
             c.addView(count, Page.full(0, ui.dp(8)));
         }
         boolean first = saysFirst();
+        boolean canListen = canListen();
         TextView task = ui.text(14, ui.sub, Ui.REGULAR);
-        task.setText(first ? R.string.shadow_from_task : R.string.shadow_task);
+        task.setText(first ? canListen ? R.string.shadow_from_task : R.string.shadow_from_task_alone : R.string.shadow_task);
         task.setLineSpacing(0, 1.2f);
         c.addView(task, Page.full(0, ui.dp(10)));
 
@@ -601,7 +651,9 @@ public final class ShadowingActivity extends Activity {
             from.setMinHeight(ui.dp(48));
             from.setOnClickListener(v -> {
                 fromMeaning = !fromMeaning;
-                getPreferences(MODE_PRIVATE).edit().putBoolean("fromMeaning", fromMeaning).apply();
+                revealed = false;
+                // the learner's own choice here, not one another screen asked for
+                if (!askedFromMeaning) getPreferences(MODE_PRIVATE).edit().putBoolean("fromMeaning", fromMeaning).apply();
                 Speech.stop();
                 render();
                 // back to repeating: the sentence is heard; From Persian: the learner speaks first
@@ -633,10 +685,11 @@ public final class ShadowingActivity extends Activity {
 
         if (last != null) result(c);
 
-        boolean canListen = canListen();
+        // without a recogniser, From Persian (opened so by another screen) is said unscored
+        boolean alone = !canListen && fromMeaningHere();
         if (!canListen) {
             TextView t = ui.text(14, ui.sub, Ui.REGULAR);
-            t.setText(R.string.shadow_no_recognizer);
+            t.setText(alone ? R.string.shadow_no_recognizer_alone : R.string.shadow_no_recognizer);
             c.addView(t, Page.full(0, ui.dp(12)));
         }
         LinearLayout actions = new LinearLayout(this);
@@ -647,12 +700,27 @@ public final class ShadowingActivity extends Activity {
             mic.setOnClickListener(Ui.once(v -> listen()));
             actions.addView(mic);
         }
+        // From Persian: see and hear the sentence without a try (not understood, or not known)
+        if (first) {
+            TextView show = ui.pill(getString(R.string.shadow_show_me), !canListen);
+            show.setContentDescription(getString(R.string.shadow_show_me_desc));
+            show.setOnClickListener(v -> reveal());
+            actions.addView(show, actions.getChildCount() > 0 ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         boolean lastOne = at == queue.size() - 1;
-        TextView next = ui.pill(getString(last == null && canListen ? R.string.skip : lastOne ? R.string.done : R.string.next),
-                last != null && (last.percent >= Shadowing.GOOD || !last.judged) || !canListen);
-        next.setOnClickListener(v -> next());
-        actions.addView(next, canListen ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        c.addView(actions, Page.full(0, ui.dp(8)));
+        boolean saidIt = alone && !first;
+        TextView next = ui.pill(getString(saidIt ? R.string.shadow_said_it : (last == null && canListen) || first ? R.string.skip
+                        : lastOne ? R.string.done : R.string.next),
+                !first && (last != null && (last.percent >= Shadowing.GOOD || !last.judged) || !canListen));
+        next.setOnClickListener(v -> {
+            if (saidIt) saidAlone();
+            else next();
+        });
+        actions.addView(next, actions.getChildCount() > 0 ? gap() : new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        android.widget.HorizontalScrollView actionScroll = new android.widget.HorizontalScrollView(this);
+        actionScroll.setHorizontalScrollBarEnabled(false);
+        actionScroll.addView(actions);
+        c.addView(actionScroll, Page.full(0, ui.dp(8)));
     }
 
     private LinearLayout.LayoutParams gap() {
@@ -796,18 +864,22 @@ public final class ShadowingActivity extends Activity {
             sum += best[i];
             if (best[i] >= Shadowing.GOOD) well++;
         }
+        // said From Persian without a recogniser: how many were said, no score
+        boolean alone = judged == 0 && count > 0 && askedFromMeaning && !canListen();
         TextView t = ui.text(20, ui.text, Ui.MEDIUM);
-        t.setText(count == 0 ? getString(R.string.shadow_none_tried) : judged == 0 ? getString(R.string.shadow_none_judged)
+        t.setText(count == 0 ? getString(R.string.shadow_none_tried) : alone ? getString(R.string.shadow_said_n, count, queue.size())
+                : judged == 0 ? getString(R.string.shadow_none_judged)
                 : getString(R.string.shadow_average, Math.round(sum / (float) judged)));
         c.addView(t, Page.full(ui.dp(8), ui.dp(6)));
-        if (count > 0) {
+        if (count > 0 && !alone) {
             TextView n = ui.text(14, ui.sub, Ui.REGULAR);
             n.setText(getString(R.string.shadow_well, well, count));
             c.addView(n, Page.full(0, ui.dp(16)));
         }
         LinearLayout row = new LinearLayout(this);
         if (pool.size() > 1) {
-            TextView more = ui.pill(getString(R.string.drill_more), true);
+            // a situation is said again in its order; otherwise eight other sentences
+            TextView more = ui.pill(getString(situationName != null ? R.string.again : R.string.drill_more), true);
             more.setOnClickListener(v -> {
                 seed++;
                 start(null);

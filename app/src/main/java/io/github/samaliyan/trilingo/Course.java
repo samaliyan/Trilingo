@@ -48,6 +48,11 @@ final class Course {
      * null: then no sentence exercise is made. Set by the screen; not saved.
      */
     java.util.function.Function<WordState, SentenceFinder.Found> examples;
+    /**
+     * For a German verb: a sentence with it in two parts (Perfekt or split, see {@link VerbGap#example}), when
+     * one is known now (kept from an earlier search), or null. Set by the screen; not saved.
+     */
+    java.util.function.Function<WordState, Stories.Line> twoParts;
     /** A voice can say words of the language being practised: listening questions may come. Set by the screen. */
     boolean listening;
 
@@ -397,7 +402,10 @@ final class Course {
     /**
      * A sentence with the word left out ({@code kind} GAP_CHOOSE or GAP_WRITE), when {@link #examples} knows one
      * for it: the form asked for is the one the sentence uses (ging, Bücher, Manchmal at a sentence's start).
-     * Null when there is none.
+     * A German verb in two parts there (bin … gegangen, stehe … auf; see {@link VerbGap}) leaves two gaps and is
+     * asked for whole. When the word's sentence has it in one word only, a sentence with it in two parts
+     * ({@link #twoParts}) comes instead half of the times (always when the word's own sentence has no gap to
+     * make). Null when there is none.
      */
     Exercise gap(WordState s, int kind, List<Entry> pool, Random rnd) {
         if (examples == null) return null;
@@ -407,11 +415,29 @@ final class Course {
         } catch (RuntimeException e) {
             return null;
         }
-        String form = f == null ? null : gapForm(f.line, f.forms);
+        Stories.Line line = f == null ? null : f.line;
+        String form = line == null ? null : gapForm(line, f.forms);
+        Conjugation verb = s.verb && s.lang == Lang.DE ? Conjugation.of(s.lang, s.word.toLowerCase(Locale.ROOT)) : null;
+        String two = verb == null || line == null ? null : VerbGap.form(line.text, verb);
+        if (two == null && verb != null && twoParts != null) {
+            Stories.Line other;
+            try {
+                other = twoParts.apply(s);
+            } catch (RuntimeException e) {
+                other = null;
+            }
+            String otherForm = other == null ? null : VerbGap.form(other.text, verb);
+            if (otherForm != null && (form == null || rnd.nextBoolean())) {
+                line = other;
+                two = otherForm;
+            }
+        }
+        if (two != null) form = two;
         if (form == null) return null;
-        List<String> choices = kind == GAP_CHOOSE ? gapChoices(s, form, pool, rnd) : Collections.<String>emptyList();
+        List<String> choices = kind != GAP_CHOOSE ? Collections.<String>emptyList()
+                : two != null ? VerbGap.choices(line.text, two, verb, rnd) : gapChoices(s, form, pool, rnd);
         if (kind == GAP_CHOOSE && choices.size() < 2) return null;
-        return new Exercise(kind, s, choices, "", "", form, false, f.line);
+        return new Exercise(kind, s, choices, "", "", form, false, line);
     }
 
     /** The form of the word as the sentence has it (the first of {@code forms} found there), or null. */
@@ -421,9 +447,13 @@ final class Course {
         return at == null ? null : line.text.substring(at[0], at[1]);
     }
 
-    /** The sentence with its word left out: "Ich ___ nach Hause." (the sentence itself when the form is not in it). */
+    /**
+     * The sentence with its word left out: "Ich ___ nach Hause."; a verb in two parts with both left out:
+     * "Gestern ___ ich ins Kino ___." (the sentence itself when the form is not in it).
+     */
     static String gapped(String sentence, String form) {
         if (sentence == null) return "";
+        if (VerbGap.twoPart(form)) return VerbGap.gapped(sentence, form);
         int[] at = WordOfDay.place(sentence, form);
         return at == null ? sentence : sentence.substring(0, at[0]) + "___" + sentence.substring(at[1]);
     }

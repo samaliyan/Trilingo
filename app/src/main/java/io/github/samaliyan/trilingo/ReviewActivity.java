@@ -58,6 +58,7 @@ public final class ReviewActivity extends Activity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Net.start(this);                                 // the disk caches for pictures and meanings
         ui = Ui.of(this);
         ui.applyWindow(this);
         nb = Store.notebook(this);

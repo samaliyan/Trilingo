@@ -7,8 +7,8 @@ cat: tenses
 title.fa: گذشته با Perfekt، قدم اول: hat gemacht، ist gefahren
 title.en: Talking about the past, first steps: hat gemacht, ist gefahren
 title.de: Erste Schritte im Perfekt: hat gemacht, ist gefahren
-keys: Vergangenheit, past tense, گذشته, زمان گذشته, Partizip, gemacht, gegessen, gefahren, gegangen, hat oder ist, haben oder sein, ge-t, ge-en, Satzklammer, Bewegung, گذشته‌ی ساده, دیروز چه کار کردی به آلمانی, کی ist بگویم, ge کجا می‌آید, schon, noch nicht
-words: gemacht, gelernt, gewohnt, gespielt, gekocht, gekauft, gearbeitet, geregnet, studiert, besucht, gesehen, gegessen, getrunken, geschlafen, gekommen, gegangen, gefahren, geflogen
+keys: Vergangenheit, past tense, گذشته, زمان گذشته, Partizip, gemacht, gegessen, gefahren, gegangen, hat oder ist, haben oder sein, ge-t, ge-en, Satzklammer, Bewegung, گذشته‌ی ساده, دیروز چه کار کردی به آلمانی, کی ist بگویم, ge کجا می‌آید, schon, noch nicht, gebracht, gedacht, gekannt, geholfen, geschlossen, gereist, فعل مختلط
+words: gemacht, gelernt, gewohnt, gespielt, gekocht, gekauft, gearbeitet, geregnet, studiert, besucht, gesehen, gegessen, getrunken, geschlafen, gekommen, gegangen, gefahren, geflogen, gebracht, gedacht, gekannt, geholfen, geschlossen, gereist
 see: de-perfekt, de-a1-war-hatte, de-word-order-v2, de-pronouns-sein-haben
 --- fa
 برای حرف زدن درباره‌ی گذشته، در صحبت روزمره بیشتر از Perfekt استفاده می‌کنیم. Perfekt دو بخش دارد: haben یا sein که صرف می‌شود و در جایگاه دوم می‌آید، و Partizip (اسم مفعول) که به آخر جمله می‌رود: Ich habe Pizza gegessen. معمولاً آن را با گذشته‌ی ساده‌ی فارسی ترجمه می‌کنیم: «پیتزا خوردم.»
@@ -17,12 +17,14 @@ see: de-perfekt, de-a1-war-hatte, de-word-order-v2, de-pronouns-sein-haben
 • بیشتر فعل‌ها: ge + ریشه + t: machen → gemacht، lernen → gelernt، kaufen → gekauft، wohnen → gewohnt.
 • اگر ریشه به t یا d ختم شود (یا تلفظش سخت باشد) ‎-et‎ می‌گیرد: arbeiten → gearbeitet، regnen → geregnet.
 • فعل‌های ‎-ieren‎ و فعل‌هایی که با be- شروع می‌شوند ge نمی‌گیرند: studieren → studiert، besuchen → besucht.
-• چند فعل پرکاربرد با ge + … + en ساخته می‌شوند و گاهی حرف صدادارشان هم عوض می‌شود. این‌ها را باید حفظ کرد: sehen → gesehen، essen → gegessen، schlafen → geschlafen، trinken → getrunken، gehen → gegangen.
+• چند فعل پرکاربرد با ge + … + en ساخته می‌شوند و گاهی حرف صدادارشان هم عوض می‌شود. این‌ها را باید حفظ کرد: sehen → gesehen، essen → gegessen، schlafen → geschlafen، trinken → getrunken، gehen → gegangen، helfen → geholfen، schließen → geschlossen.
+• چند فعل هم حرف صدادارشان عوض می‌شود و هم ‎-t‎ می‌گیرند (فعل‌های مختلط): bringen → gebracht، denken → gedacht، kennen → gekannt.
 
 haben یا sein؟
 • بیشتر فعل‌ها با haben می‌آیند: Ich habe Deutsch gelernt.
 • فعل‌هایی که حرکت از یک جا به جای دیگر را نشان می‌دهند (از A به B) با sein می‌آیند: kommen، gehen، fahren، fliegen. Wir sind nach Hamburg gefahren.
 • چند فعل دیگر هم با sein می‌آیند: bleiben (Ich bin zu Hause geblieben.)، sein (Ich bin in Wien gewesen.)، passieren (Was ist passiert?).
+• reisen (سفر کردن) هم رفتن از جایی به جای دیگر است و با sein می‌آید: Wir sind nach Italien gereist.
 
 ترتیب جمله مثل یک قاب است: haben یا sein در جایگاه دوم، Partizip در آخر، و بقیه‌ی کلمه‌ها بینشان: Am Samstag habe ich lange geschlafen. در سؤال بله/خیر، haben یا sein اول می‌آید: Hast du schon gegessen? – Nein, noch nicht.
 
@@ -40,12 +42,14 @@ Forming the participle:
 • Most verbs: ge + stem + t: machen → gemacht, lernen → gelernt, kaufen → gekauft, wohnen → gewohnt.
 • If the stem ends in t or d (or is hard to say), it takes -et: arbeiten → gearbeitet, regnen → geregnet.
 • Verbs in -ieren and verbs starting with be- take no ge: studieren → studiert, besuchen → besucht.
-• Some very common verbs use ge + … + en, sometimes with a vowel change. Learn them by heart: sehen → gesehen, essen → gegessen, schlafen → geschlafen, trinken → getrunken, gehen → gegangen.
+• Some very common verbs use ge + … + en, sometimes with a vowel change. Learn them by heart: sehen → gesehen, essen → gegessen, schlafen → geschlafen, trinken → getrunken, gehen → gegangen, helfen → geholfen, schließen → geschlossen.
+• A few verbs change their vowel and still take -t (mixed verbs): bringen → gebracht, denken → gedacht, kennen → gekannt.
 
 haben or sein?
 • Most verbs take haben: Ich habe Deutsch gelernt.
 • Verbs of moving from one place to another (from A to B) take sein: kommen, gehen, fahren, fliegen. Wir sind nach Hamburg gefahren.
 • A few other verbs also take sein: bleiben (Ich bin zu Hause geblieben.), sein (Ich bin in Wien gewesen.), passieren (Was ist passiert?).
+• reisen (to travel) is moving from one place to another too, so it takes sein: Wir sind nach Italien gereist.
 
 The sentence works like a frame: haben or sein in second position, the participle at the end, everything else in between: Am Samstag habe ich lange geschlafen. In a yes/no question haben or sein comes first: Hast du schon gegessen? – Nein, noch nicht.
 
@@ -63,12 +67,14 @@ Das Partizip:
 • meist ge + Stamm + t: machen → gemacht, lernen → gelernt, kaufen → gekauft.
 • Stamm auf t oder d (auch regnen): -et: arbeiten → gearbeitet, regnen → geregnet.
 • Verben auf -ieren und mit be- ohne ge: studieren → studiert, besuchen → besucht.
-• Einige wichtige Verben: ge + … + en, oft mit anderem Vokal: gesehen, gegessen, geschlafen, getrunken, gegangen.
+• Einige wichtige Verben: ge + … + en, oft mit anderem Vokal: gesehen, gegessen, geschlafen, getrunken, gegangen, geholfen, geschlossen.
+• Gemischte Verben: anderer Vokal, aber -t: bringen → gebracht, denken → gedacht, kennen → gekannt.
 
 haben oder sein?
 • Die meisten Verben bilden das Perfekt mit haben: Ich habe Deutsch gelernt.
 • Bewegung von A nach B mit sein: kommen, gehen, fahren, fliegen. Wir sind nach Hamburg gefahren.
 • Auch mit sein: bleiben (Ich bin zu Hause geblieben.), sein (Ich bin in Wien gewesen.), passieren (Was ist passiert?).
+• reisen ist auch Bewegung von A nach B, also sein: Wir sind nach Italien gereist.
 
 Satzklammer: haben/sein auf Position 2, Partizip am Ende: Am Samstag habe ich lange geschlafen. Ja/Nein-Frage: Hast du schon gegessen? – Nein, noch nicht.
 
@@ -82,14 +88,17 @@ Hinweis: „Ich bin 1995 geboren.“ ist ein fester Ausdruck (mit bin, nicht war
 --- summary.fa
 • Perfekt = haben یا sein در جایگاه دوم + Partizip در آخر جمله: Ich habe Pizza gegessen.
 • Partizip: ge…t (gemacht)، ge…en (gegessen)، بدون ge برای ‎-ieren‎ و be- (studiert، besucht).
+• فعل‌های مختلط: gebracht، gedacht، gekannt؛ و حفظ کن: geholfen، geschlossen، ist gereist.
 • حرکت از A به B با sein: Ich bin nach Hause gegangen. بیشترِ فعل‌های دیگر با haben؛ ولی bleiben، sein (gewesen) و passieren هم با sein.
 --- summary.en
 • Perfekt = haben or sein in second position + the participle at the end: Ich habe Pizza gegessen.
 • Participle: ge…t (gemacht), ge…en (gegessen), no ge with -ieren and be- (studiert, besucht).
+• Mixed verbs: gebracht, gedacht, gekannt; also learn geholfen, geschlossen, ist gereist.
 • Moving from A to B takes sein: Ich bin nach Hause gegangen. Most other verbs take haben, but bleiben, sein (gewesen) and passieren also take sein.
 --- summary.de
 • Perfekt = haben oder sein auf Position 2 + Partizip am Ende: Ich habe Pizza gegessen.
 • Partizip: ge…t (gemacht), ge…en (gegessen), ohne ge bei -ieren und be- (studiert, besucht).
+• Gemischte Verben: gebracht, gedacht, gekannt; dazu geholfen, geschlossen, ist gereist.
 • Bewegung von A nach B mit sein: Ich bin nach Hause gegangen. Die meisten anderen Verben mit haben, aber auch bleiben, sein (gewesen) und passieren mit sein.
 --- table
 Person | lernen | essen | fahren
@@ -108,9 +117,15 @@ studieren | hat *studiert* | ohne ge-
 besuchen | hat *besucht* | ohne ge-
 sehen | hat *gesehen* | ge-…-en
 trinken | hat *getrunken* | ge-…-en
+helfen | hat *geholfen* | ge-…-en
+schließen | hat *geschlossen* | ge-…-en
+bringen | hat *gebracht* | ge-…-t, anderer Vokal
+denken | hat *gedacht* | ge-…-t, anderer Vokal
+kennen | hat *gekannt* | ge-…-t, anderer Vokal
 kommen | *ist* gekommen | sein: A → B
 gehen | *ist* gegangen | sein: A → B
 fahren | *ist* gefahren | sein: A → B
+reisen | *ist* gereist | sein: A → B
 --- examples
 Ich *habe* gestern lange *gearbeitet*. | دیروز تا دیروقت کار کردم. | I worked late yesterday.
 Am Wochenende *haben* wir Fußball *gespielt*. | آخر هفته فوتبال بازی کردیم. | We played football at the weekend.
@@ -123,6 +138,12 @@ Es *hat* den ganzen Tag *geregnet*. | تمام روز باران آمد. | It ra
 Am Sonntag *haben* wir meine Oma *besucht*. | یکشنبه به دیدن مادربزرگم رفتیم. | On Sunday we visited my grandma.
 Mein Bruder *ist* gestern aus Hamburg *gekommen*. | برادرم دیروز از هامبورگ آمد. | My brother came from Hamburg yesterday.
 Im Urlaub *habe* ich viel *geschlafen*. | در تعطیلات خیلی خوابیدم. | I slept a lot on holiday.
+Ich *habe* dir einen Kuchen *gebracht*. | برایت یک کیک آورده‌ام. | I've brought you a cake.
+*Hast* du an meinen Geburtstag *gedacht*? | تولدم یادت بود؟ | Did you remember my birthday?
+Ich *habe* deinen Vater gut *gekannt*. | پدرت را خوب می‌شناختم. | I knew your father well.
+Mein Nachbar *hat* mir beim Umzug *geholfen*. | همسایه‌ام در اسباب‌کشی به من کمک کرد. | My neighbour helped me move.
+*Hast* du das Fenster *geschlossen*? | پنجره را بستی؟ | Did you close the window?
+Letztes Jahr *sind* wir nach Italien *gereist*. | پارسال به ایتالیا سفر کردیم. | Last year we travelled to Italy.
 
 === de-a1-war-hatte
 level: A1
@@ -363,10 +384,10 @@ Er *möchte* heute nicht kochen. | امروز دلش نمی‌خواهد آشپ�
 === de-a1-dativ-prep
 level: A1
 cat: prepositions
-title.fa: حرف اضافه و Dativ، قدم اول: im، zum، beim، mit dem
-title.en: Prepositions with the dative, first steps: im, zum, beim, mit dem
-title.de: Erste Schritte: Präpositionen mit Dativ (im, zum, beim, mit dem)
-keys: Präposition mit Dativ, preposition, حرف اضافه, دتیو, Wo, Womit, im, am, zum, zur, beim, vom, in dem, zu dem, mit dem Bus, in der Stadt, auf dem Land, beim Arzt, zur Schule, nach dem Essen, vor der Arbeit, in einem Hotel, با اتوبوس به آلمانی, فرق zum و zur, کی zum و کی zur, mit dem یا mit der, dem یا der
+title.fa: حرف اضافه، قدم اول: im، zum، mit dem؛ Wohin و über
+title.en: Prepositions, first steps: im, zum, mit dem; Wohin? and über
+title.de: Erste Schritte: Präpositionen (im, zum, mit dem; Wohin? und über)
+keys: Präposition mit Dativ, preposition, حرف اضافه, دتیو, Wo, Womit, im, am, zum, zur, beim, vom, in dem, zu dem, mit dem Bus, in der Stadt, auf dem Land, beim Arzt, zur Schule, nach dem Essen, vor der Arbeit, in einem Hotel, با اتوبوس به آلمانی, فرق zum و zur, کی zum و کی zur, mit dem یا mit der, dem یا der, Wohin, in den, ins, in die, in den Park, in die Stadt, über, übers, über die Straße, über den Platz, به پارک می‌روم به آلمانی, از خیابان رد شو به آلمانی, فرق im و ins
 words: im, am, zum, zur, beim, vom
 see: de-prep-dative, de-two-way-prepositions, de-place-prepositions, de-time-prepositions, de-dative
 --- fa
@@ -387,13 +408,23 @@ see: de-prep-dative, de-two-way-prepositions, de-place-prepositions, de-time-pre
 
 روش کار: اول حرف تعریف اسم را به یاد بیاور (der، das یا die)، بعد شکل Dativ را بساز: die Schule → zur Schule، der Arzt → zum Arzt، das Kino → im Kino.
 
-Wo یا Wohin؟ برای «کجا» Dativ می‌آید: Ich bin im Kino. برای «به کجا» با in، Akkusativ: Ich gehe ins Kino. بیشتر شهرها و کشورها حرف تعریف ندارند: in Berlin (کجا)، nach Berlin (به کجا). ولی چند کشور حرف تعریف دارند: im Iran / in den Iran، in der Türkei / in die Türkei، in der Schweiz / in die Schweiz.
+Wo یا Wohin؟ برای «کجا» (Wo?) Dativ می‌آید: Ich bin im Kino. برای «به کجا» (Wohin?)، وقتی به داخل جایی می‌رویم، in با Akkusativ می‌آید، نه Dativ: Ich gehe in den Park. Wir gehen ins Kino (in das). Sie fährt in die Stadt. Im Sommer fahren wir in die Berge. اگر با der، das و die مقایسه کنی، فقط مذکر عوض می‌شود (der → den)؛ ولی اگر با شکل‌های Wo? (Dativ) مقایسه کنی، همه عوض می‌شوند: im → in den یا ins، in der → in die.
+
+بیشتر شهرها و کشورها حرف تعریف ندارند: in Berlin (کجا)، nach Berlin (به کجا). ولی چند کشور حرف تعریف دارند: im Iran / in den Iran، in der Türkei / in die Türkei، in der Schweiz / in die Schweiz.
+
+جفت‌ها را با هم یاد بگیر: im Park ↔ in den Park، im Kino ↔ ins Kino، in der Stadt ↔ in die Stadt. با sein، wohnen و arbeiten سؤال Wo? است (Dativ)؛ با gehen، fahren و fliegen سؤال Wohin? است (Akkusativ).
+
+über + Akkusativ برای مسیر: über یعنی از این طرفِ چیزی به آن طرفش رفتن، مثل رد شدن از خیابان یا از روی پل: über den Platz، übers Feld (über das)، über die Straße، über die Brücke. در آدرس دادن زیاد شنیده می‌شود: Gehen Sie über die Brücke und dann links.
 
 اشتباه رایج: حرف تعریف عادی بعد از mit: Ich fahre mit der Bus. → Ich fahre mit dem Bus. (der Bus مذکر است، پس dem.)
 
 اشتباه رایج: قاطی کردن zum و zur: Ich gehe zum Schule. → Ich gehe zur Schule. (die → zur؛ der و das → zum.)
 
 اشتباه رایج: قاطی کردن Wo و Wohin: Ich bin ins Büro. → Ich bin im Büro.
+
+اشتباه رایج: نگه داشتن der برای مقصد: Ich gehe in der Park. → Ich gehe in den Park. (der Park مذکر است؛ برای Wohin? می‌شود in den.)
+
+اشتباه رایج: Dativ بعد از über برای مسیر: Wir gehen über der Straße. → Wir gehen über die Straße. (über der Straße یعنی «بالای خیابان».)
 
 نکته: در جمع، Dativ حرف تعریف den دارد و اسم ‎-n‎ می‌گیرد (mit den Kindern). این و حرف‌های اضافه‌ی دیگر را در درس‌های سطح A2 می‌بینی.
 --- en
@@ -414,13 +445,23 @@ The short forms are almost always used: in dem → im, an dem → am, zu dem →
 
 How to do it: first remember the noun's article (der, das or die), then make the dative: die Schule → zur Schule, der Arzt → zum Arzt, das Kino → im Kino.
 
-Wo or Wohin? "Where" takes the dative: Ich bin im Kino. "Where to" with in takes the accusative: Ich gehe ins Kino. Most towns and countries have no article: in Berlin (where), nach Berlin (where to). But a few countries have one: im Iran / in den Iran, in der Türkei / in die Türkei, in der Schweiz / in die Schweiz.
+Wo or Wohin? "Where" (Wo?) takes the dative: Ich bin im Kino. "Where to" (Wohin?) with in, when you go into a place, takes the accusative, not the dative: Ich gehe in den Park. Wir gehen ins Kino (in das). Sie fährt in die Stadt. Im Sommer fahren wir in die Berge. Compared with der, das and die, only the masculine changes (der → den); compared with the Wo? forms (dative), every form changes: im → in den or ins, in der → in die.
+
+Most towns and countries have no article: in Berlin (where), nach Berlin (where to). But a few countries have one: im Iran / in den Iran, in der Türkei / in die Türkei, in der Schweiz / in die Schweiz.
+
+Learn the pairs together: im Park ↔ in den Park, im Kino ↔ ins Kino, in der Stadt ↔ in die Stadt. With sein, wohnen and arbeiten the question is Wo? (dative); with gehen, fahren and fliegen it is Wohin? (accusative).
+
+über + accusative for a way: über means going across something, from one side to the other, like crossing a street or a bridge: über den Platz, übers Feld (über das), über die Straße, über die Brücke. You hear it a lot in directions: Gehen Sie über die Brücke und dann links.
 
 Common mistake: the normal article after mit: Ich fahre mit der Bus. → Ich fahre mit dem Bus. (der Bus is masculine, so dem.)
 
 Common mistake: mixing up zum and zur: Ich gehe zum Schule. → Ich gehe zur Schule. (die → zur; der and das → zum.)
 
 Common mistake: mixing up Wo and Wohin: Ich bin ins Büro. → Ich bin im Büro.
+
+Common mistake: keeping der for a destination: Ich gehe in der Park. → Ich gehe in den Park. (der Park is masculine; for Wohin? it becomes in den.)
+
+Common mistake: the dative after über for a way: Wir gehen über der Straße. → Wir gehen über die Straße. (über der Straße means "above the street".)
 
 Note: in the plural the dative article is den and the noun takes -n (mit den Kindern). That and more prepositions are in the A2 lessons.
 --- de
@@ -441,7 +482,13 @@ Kurzformen: im, am, zum, zur, beim, vom.
 
 Tipp: erst den Artikel des Nomens (der, das, die), dann die Dativform: die Schule → zur Schule, der Arzt → zum Arzt.
 
-Wo? → Dativ: Ich bin im Kino. Wohin? → in + Akkusativ: Ich gehe ins Kino. Die meisten Städte und Länder ohne Artikel: in Berlin, nach Berlin. Aber einige Länder mit Artikel: im Iran / in den Iran, in der Türkei / in die Türkei, in der Schweiz / in die Schweiz.
+Wo? → Dativ: Ich bin im Kino. Wohin? → in + Akkusativ: in den Park, ins Kino (in das), in die Stadt, im Plural in die Berge. Gegenüber der, das, die ändert sich nur das Maskulinum (den); gegenüber den Wo?-Formen (Dativ) ändert sich alles: im → in den oder ins, in der → in die.
+
+Die meisten Städte und Länder ohne Artikel: in Berlin, nach Berlin. Aber einige Länder mit Artikel: im Iran / in den Iran, in der Türkei / in die Türkei, in der Schweiz / in die Schweiz.
+
+Paare: im Park ↔ in den Park, im Kino ↔ ins Kino, in der Stadt ↔ in die Stadt. sein, wohnen, arbeiten → Wo?; gehen, fahren, fliegen → Wohin?
+
+über + Akkusativ für einen Weg (von einer Seite zur anderen): über den Platz, übers Feld, über die Straße, über die Brücke. Gehen Sie über die Brücke und dann links.
 
 Typischer Fehler: mit der Bus → mit dem Bus.
 
@@ -449,19 +496,26 @@ Typischer Fehler: Ich gehe zum Schule. → Ich gehe zur Schule.
 
 Typischer Fehler: Ich bin ins Büro. → Ich bin im Büro.
 
+Typischer Fehler: Ich gehe in der Park. → Ich gehe in den Park.
+
+Typischer Fehler: Wir gehen über der Straße. → Wir gehen über die Straße. (über der Straße = oben, Wo?)
+
 Hinweis: Dativ Plural: den + -n (mit den Kindern). Mehr in den Lektionen A2.
 --- summary.fa
 • بعد از in، auf (کجا؟)، mit، bei، zu، von، vor و nach: der/das → dem، die → der، ein → einem، eine → einer.
 • شکل‌های کوتاه: im، am، zum، zur، beim، vom.
 • اول حرف تعریف اسم: die Schule → zur Schule، der Bus → mit dem Bus.
+• Wohin? با in و über برای مسیر، Akkusativ: in den Park، ins Kino، in die Stadt، über die Straße.
 --- summary.en
 • After in, auf (where?), mit, bei, zu, von, vor and nach: der/das → dem, die → der, ein → einem, eine → einer.
 • Short forms: im, am, zum, zur, beim, vom.
 • First the noun's article: die Schule → zur Schule, der Bus → mit dem Bus.
+• Wohin? with in, and über for a way, take the accusative: in den Park, ins Kino, in die Stadt, über die Straße.
 --- summary.de
 • Nach in, auf (Wo?), mit, bei, zu, von, vor, nach: der/das → dem, die → der, ein → einem, eine → einer.
 • Kurzformen: im, am, zum, zur, beim, vom.
 • Erst der Artikel: die Schule → zur Schule, der Bus → mit dem Bus.
+• Wohin? in + Akkusativ, über (Weg) + Akkusativ: in den Park, ins Kino, in die Stadt, über die Straße.
 --- table
 Kasus | maskulin | neutral | feminin
 Nominativ | der | das | die
@@ -477,6 +531,18 @@ bei | *beim* Arzt | *bei der* Ärztin
 zu | *zum* Bahnhof | *zur* Schule
 von | *vom* Kino | *von der* Arbeit
 nach | *nach dem* Kurs | *nach der* Arbeit
+--- table
+Nomen | Wo? (Dativ) | Wohin? (Akkusativ)
+der Park | *im* Park | *in den* Park
+das Kino | *im* Kino | *ins* Kino
+die Stadt | *in der* Stadt | *in die* Stadt
+die Berge (Plural) | *in den* Bergen | *in die* Berge
+--- table
+Nomen | über + Akkusativ (Weg)
+der Platz | *über den* Platz
+das Feld | *übers* Feld (über das)
+die Straße | *über die* Straße
+die Brücke | *über die* Brücke
 --- examples
 Die Kinder spielen *im* Park. | بچه‌ها در پارک بازی می‌کنند. | The children are playing in the park.
 Ich fahre *mit dem* Bus zur Arbeit. | با اتوبوس سر کار می‌روم. | I go to work by bus.
@@ -489,6 +555,14 @@ Mein Bruder arbeitet *in einem* Hotel. | برادرم در یک هتل کار م
 Er kommt gerade *vom* Bahnhof. | او همین الان از ایستگاه قطار می‌آید. | He's just coming from the station.
 Das Handy liegt *auf dem* Tisch. | گوشی روی میز است. | The phone is on the table.
 *Vor der* Arbeit gehe ich schwimmen. | قبل از کار به شنا می‌روم. | Before work I go swimming.
+Ich gehe jetzt in *den* Park. | الان به پارک می‌روم. | I'm going to the park now.
+Heute Abend gehen wir *ins* Kino. | امشب به سینما می‌رویم. | We're going to the cinema tonight.
+Fährst du morgen in *die* Stadt? | فردا به شهر می‌روی؟ | Are you going into town tomorrow?
+Im Sommer fahren wir *in die* Berge. | تابستان به کوهستان می‌رویم. | In summer we go to the mountains.
+Gehen Sie *über die* Brücke und dann links. | از پل رد شوید و بعد بپیچید به چپ. | Go across the bridge and then turn left.
+Wir laufen *über den* Platz zum Bahnhof. | از میدان رد می‌شویم و به ایستگاه قطار می‌رویم. | We walk across the square to the station.
+Die Katze läuft *über die* Straße. | گربه از خیابان رد می‌شود. | The cat runs across the street.
+Er fährt mit dem Rad *über* das Feld. | او با دوچرخه از وسط مزرعه می‌گذرد. | He rides his bike across the field.
 
 === de-a1-pronouns-akk-dat
 level: A1

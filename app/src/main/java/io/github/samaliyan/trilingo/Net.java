@@ -42,21 +42,51 @@ final class Net {
         }
     };
 
-    /** Turns on the HTTP disk cache once per process. */
+    /**
+     * Whether {@link #init} finished in this process, and whether its last try to set up the disk cache failed
+     * (then a request does not try again, see {@link #open}).
+     */
+    private static volatile boolean initDone, installFailed;
+
+    /**
+     * Turns on the HTTP disk cache once per process, and starts reading the kept word pictures
+     * ({@link WordPicture#preload}). Disk work: off the main thread ({@link #start}). Synchronized: a request
+     * made while the cache is being set up waits for it ({@link #open}).
+     */
     static synchronized void init(Context c) {
-        if (HttpResponseCache.getInstalled() != null) return;
         try {
-            HttpResponseCache.install(new File(c.getApplicationContext().getCacheDir(), "http"), 30L * 1024 * 1024);
-        } catch (IOException ignored) {
-            // works without the cache
+            WordPicture.preload(c);
+            if (HttpResponseCache.getInstalled() != null) return;
+            try {
+                HttpResponseCache.install(new File(c.getApplicationContext().getCacheDir(), "http"), 30L * 1024 * 1024);
+                installFailed = false;
+            } catch (IOException | RuntimeException ignored) {
+                installFailed = true;                // works without the cache
+            }
+        } finally {
+            initDone = true;                         // only once the cache was set up (or could not be)
         }
     }
 
     /**
-     * Empties the HTTP disk cache, which holds the looked-up words' requests and answers: with "Clear
-     * history" no trace of past lookups stays on the phone. Off the screen thread; the cache is set up again.
+     * {@link #init} in the background: for every screen that loads pictures or meanings, so the disk cache is
+     * there also when Android opens the app again straight on that screen (after it ended the process).
+     */
+    static void start(Context c) {
+        Context app = c.getApplicationContext();
+        POOL.execute(() -> init(app));
+    }
+
+    /**
+     * Empties the HTTP disk cache, which holds the looked-up words' requests and answers, forgets which picture
+     * each word seen got ({@link WordPicture#forget}) and deletes the kept pictures ({@link PictureDisk#clear},
+     * and those in memory): with "Clear history" no trace of past lookups stays on the phone. Main thread; the
+     * files are deleted off it, the cache is set up again.
      */
     static void clearCache() {
+        WordPicture.forget();
+        PictureDisk.clear();
+        IMAGES.evictAll();
         POOL.execute(() -> {
             synchronized (Net.class) {
                 HttpResponseCache cache = HttpResponseCache.getInstalled();
@@ -80,6 +110,17 @@ final class Net {
      * The meaning (text) searches of looked-up words: their own threads, so many words looked up quickly
      * (each search may wait on slow sources) do not hold up translations and the rest of the app.
      */
+    /**
+     * Writes word pictures to the phone ({@link PictureDisk#write}) one at a time, apart from the network threads;
+     * at most a few wait (each holds its picture's bytes), the rest are not kept and are downloaded again later.
+     */
+    private static final ExecutorService WRITES = new java.util.concurrent.ThreadPoolExecutor(1, 1, 0L,
+            java.util.concurrent.TimeUnit.MILLISECONDS, new java.util.concurrent.ArrayBlockingQueue<>(6), r -> {
+                Thread t = new Thread(r, "picture-write");
+                t.setDaemon(true);
+                return t;
+            }, new java.util.concurrent.ThreadPoolExecutor.DiscardPolicy());
+
     static final ExecutorService MEANINGS = Executors.newFixedThreadPool(3, r -> {
         Thread t = new Thread(r, "meaning");
         t.setDaemon(true);
@@ -124,6 +165,12 @@ final class Net {
     }
 
     private static HttpURLConnection open(String url) throws IOException {
+        // a screen that did not call init, a request while init (or Clear history's new cache) is under way:
+        // the disk cache is set up first (init is synchronized, so this waits for one being set up)
+        if (!initDone || HttpResponseCache.getInstalled() == null && !installFailed) {
+            Context app = TrilingoApp.context();
+            if (app != null) init(app);
+        }
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(TIMEOUT);
         c.setReadTimeout(TIMEOUT);
@@ -217,10 +264,19 @@ final class Net {
         }
     }
 
-    /** A picture scaled down to about {@code maxPx} on its longer side; cached in memory. */
+    /**
+     * A picture scaled down to about {@code maxPx} on its longer side: from memory, else from the pictures kept
+     * on the phone ({@link PictureDisk}), else downloaded (then kept in both). Off the main thread.
+     */
     static Bitmap bitmap(String url, int maxPx) throws IOException {
         Bitmap cached = IMAGES.get(url);
         if (cached != null) return cached;
+        Bitmap kept = PictureDisk.read(url, maxPx);
+        if (kept != null) {
+            IMAGES.put(url, kept);
+            return kept;
+        }
+        int gen = PictureDisk.generation();
         byte[] data;
         HttpURLConnection c = open(url);
         try {
@@ -240,6 +296,16 @@ final class Net {
         Bitmap b = BitmapFactory.decodeByteArray(data, 0, data.length, o);
         if (b == null) throw new IOException("not a picture");
         IMAGES.put(url, b);
+        // kept on the phone in the background: the picture is shown without waiting, and a write that fails
+        // only means it is downloaded again next time
+        byte[] got = data;
+        WRITES.execute(() -> {
+            try {
+                PictureDisk.write(url, got, b, gen, maxPx);
+            } catch (RuntimeException | OutOfMemoryError ignored) {
+                // not kept
+            }
+        });
         return b;
     }
 

@@ -1839,7 +1839,16 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private void dailyPicture(Lookup l, String word, long day) {
         String key = dailyKey;
         dailyHost = new java.lang.ref.WeakReference<>(this);
-        String[] kept = WordOfDay.picture(store.dailyPicture(), day, l.source, word);
+        String[] today = WordOfDay.picture(store.dailyPicture(), day, l.source, word);
+        if (today == null && !WordPicture.ready()) {
+            // the pictures kept from earlier app runs are read first (a moment): a word seen before is not looked for again
+            WordPicture.whenReady(() -> {
+                if (!isDestroyed() && key.equals(dailyKey)) dailyPicture(l, word, day);
+            });
+            return;
+        }
+        // none kept for today: the one kept for this word (a review card's, an earlier day's), if any
+        String[] kept = today != null ? today : WordPicture.remembered(l.source, word);
         if (kept != null && WordOfDay.NONE.equals(kept[0])) return;
         if (kept != null) {
             android.graphics.Bitmap b = Net.cachedBitmap(kept[0]);
@@ -1853,12 +1862,29 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (key.equals(dailyFailed) && android.os.SystemClock.elapsedRealtime() - dailyFailedAt < 10 * 60_000L) return;
         dailyLoading = key;
         Store prefs = store;
+        int memoryGen = WordPicture.generation();
         // not on the meaning page's picture threads: the word looked up first never waits behind this one
         // every source answered and none had a picture: not asked again today; else (a source did not answer)
         // asked again later, a few times (see WordPicture)
-        Net.run(() -> kept != null ? WordPicture.download(kept[0], kept[1]) : WordPicture.find(l), (r, err) -> {
+        Net.run(() -> {
+            if (kept != null) {
+                Object[] r = WordPicture.download(kept[0], kept[1]);
+                // today's: as it is; the word's kept address gives no picture any more: looked for again
+                if (today != null || !WordOfDay.NONE.equals(r[1])) return r;
+            }
+            return WordPicture.find(l);
+        }, (r, err) -> {
             if (key.equals(dailyLoading)) dailyLoading = "";
+            // the picture did not download this time (a refusal, not a picture): not kept as today's "none",
+            // and not asked again for a while (as with no internet)
+            if (r != null && WordPicture.brief(r)) {
+                if (today == null) WordPicture.remember(l.source, word, r, memoryGen);   // for this app run only
+                dailyFailed = key;
+                dailyFailedAt = android.os.SystemClock.elapsedRealtime();
+                return;
+            }
             boolean partly = r != null && r[1] == null;    // answered, but a source did not
+            boolean sure = !partly;
             if (r == null || partly) {                     // no internet, or a source did not answer
                 dailyTries = key.equals(dailyFailed) ? dailyTries + 1 : 1;
                 dailyFailed = key;
@@ -1868,6 +1894,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 r = new Object[]{null, WordOfDay.NONE, ""};
             }
             String url = (String) r[1];
+            // what a search found is kept for the word too (a review card or a later day then needs no search);
+            // a picture that did not download: for this app run only (see WordPicture.brief)
+            if (sure && today == null && (kept == null || !url.equals(kept[0]))) {
+                WordPicture.remember(l.source, word, r, memoryGen);
+            }
             MainActivity host = dailyHost.get();
             // kept for today (the preferences need no screen), unless the card shows another word by now
             boolean current = (host == null || key.equals(host.dailyKey)) && prefs.dailyPictures();

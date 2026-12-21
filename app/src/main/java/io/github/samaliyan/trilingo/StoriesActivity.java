@@ -106,6 +106,7 @@ public final class StoriesActivity extends Activity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Net.start(this);                                 // the disk caches for pictures and meanings
         ui = Ui.of(this);
         ui.applyWindow(this);
         store = new Store(this);

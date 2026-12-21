@@ -25,7 +25,10 @@ import java.util.List;
  * (each line lit while it is said, its meaning a tap away); and a role to play: the other role's lines are said
  * by the voice, the learner says their own (shown, or only their meaning when "Hide my lines" is on), scored
  * word by word as in shadowing. Without speech recognition the learner says the line and taps "I said it", so
- * the screen works on any phone. At the end: the average and the lines to say again; the best score of each
+ * the screen works on any phone. A line of the learner's said badly (its best try scored under
+ * {@link Shadowing#GOOD}) notes the words of it the recogniser did not understand as speaking mistakes
+ * ({@link SkillNotes}): they join "My mistakes" and Learn's weak words, as in Shadowing; a line said without a
+ * score notes nothing. At the end: the average and the lines to say again; the best score of each
  * conversation, role and language is kept ({@link DialogueBest}).
  */
 public final class DialogueActivity extends Activity {
@@ -46,6 +49,14 @@ public final class DialogueActivity extends Activity {
     private int at;
     /** Each line's best score of this play (only the learner's lines), or NONE / SAID. */
     private int[] scores = new int[0];
+    /** The words each line's best judged try missed (one a line; null or "": none), noted when the line is left. */
+    private String[] missedBest = new String[0];
+    /** The lines whose missed words were noted as mistakes already (once each, also when the screen turns). */
+    private boolean[] noted = new boolean[0];
+    /** The course and the dictionary are read (on another thread): mistakes can be noted on this one. */
+    private boolean notesReady;
+    /** Mistakes of lines left before the course and the dictionary were read: the language and the words. */
+    private final List<Object[]> pendingNotes = new ArrayList<>();
     /** The last try of the line reached (null: none yet). */
     private Shadowing.Result last;
     private boolean hideMine;
@@ -110,6 +121,7 @@ public final class DialogueActivity extends Activity {
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Net.start(this);                                 // the disk caches for pictures and meanings
         ui = Ui.of(this);
         ui.applyWindow(this);
         store = new Store(this);
@@ -124,11 +136,28 @@ public final class DialogueActivity extends Activity {
             at = saved.getInt("at");
             int[] s = saved.getIntArray("scores");
             if (s != null) scores = s;
+            String[] mb = saved.getStringArray("missedBest");
+            boolean[] nt = saved.getBooleanArray("noted");
+            if (mb != null && nt != null && mb.length == scores.length && nt.length == scores.length) {
+                missedBest = mb;
+                noted = nt;
+            } else {
+                missedBest = new String[scores.length];
+                noted = new boolean[scores.length];
+            }
             hideMine = saved.getBoolean("hide");
             summarySaved = saved.getBoolean("summarySaved");
         }
         page = new Page(this, ui, getString(R.string.dialogue_title));
         String id = getIntent().getStringExtra(EXTRA_ID);
+        // the course and the dictionary, read away from the screen's thread: a line said badly notes its words there
+        if (id != null) {
+            android.content.Context app = getApplicationContext();
+            new Thread(() -> {
+                Store.course(app);
+                Lexicon.load(app, () -> runOnUiThread(this::notesReady));
+            }, "dialogue-course").start();
+        }
         load(this, () -> {
             if (isFinishing() || isDestroyed()) return;
             if (id == null) {
@@ -146,6 +175,8 @@ public final class DialogueActivity extends Activity {
                 mode = CHOOSE;
                 at = 0;
                 scores = new int[0];
+                missedBest = new String[0];
+                noted = new boolean[0];
             }
             show();
             if (pendingHeard != null) {
@@ -165,6 +196,8 @@ public final class DialogueActivity extends Activity {
         out.putString("role", role);
         out.putInt("at", at);
         out.putIntArray("scores", scores);
+        out.putStringArray("missedBest", missedBest);
+        out.putBooleanArray("noted", noted);
         out.putBoolean("hide", hideMine);
         out.putBoolean("summarySaved", summarySaved);
     }
@@ -172,6 +205,8 @@ public final class DialogueActivity extends Activity {
     @Override protected void onPause() {
         super.onPause();
         // the voice does not go on behind another app (but goes on beside one in split screen)
+        // the screen closed during a role: the line reached, said badly, is noted (as Next would)
+        if (isFinishing() && dialogue != null && mode == PLAY) noteLine(at);
         if (!isInMultiWindowMode() || isFinishing()) {
             paused = !listeningForSpeech;
             generation++;
@@ -197,6 +232,7 @@ public final class DialogueActivity extends Activity {
      */
     @Override public void onBackPressed() {
         if (dialogue != null && (mode == PLAY || mode == SUMMARY)) {
+            if (mode == PLAY) noteLine(at);           // the line reached, said badly, is noted as Next would
             generation++;                             // the other role's line waiting to be said is not said
             handler.removeCallbacksAndMessages(null);
             Speech.stop();
@@ -494,6 +530,8 @@ public final class DialogueActivity extends Activity {
         last = null;
         scores = new int[dialogue.turns.size()];
         java.util.Arrays.fill(scores, NONE);
+        missedBest = new String[scores.length];
+        noted = new boolean[scores.length];
         show();
         sayOther();
     }
@@ -593,6 +631,7 @@ public final class DialogueActivity extends Activity {
     }
 
     private void next() {
+        noteLine(at);
         generation++;
         Speech.stop();
         last = null;
@@ -653,6 +692,11 @@ public final class DialogueActivity extends Activity {
             if (r != null) runOnUiThread(() -> {
                 if (gen != generation || isDestroyed() || at != line || mode != PLAY) return;
                 last = r;
+                // the best judged try's missed words are kept with it: they are noted if the line stays said badly
+                if (r.judged && r.percent >= scores[line] && line < missedBest.length) {
+                    missedBest[line] = android.text.TextUtils.join("\n",
+                            Shadowing.wordsMarked(text, r.marks, Shadowing.MISSED));
+                }
                 if (r.judged) scores[line] = Math.max(scores[line], r.percent);
                 else scores[line] = Math.max(scores[line], SAID);
                 show();
@@ -673,6 +717,58 @@ public final class DialogueActivity extends Activity {
             b.setSpan(new ForegroundColorSpan(colour), m.start(), m.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         }
         return b;
+    }
+
+    // ------------------------------------------------------------------ mistakes for "My mistakes"
+
+    /**
+     * A line of the learner's left said badly (its best try judged, under {@link Shadowing#GOOD}): the words of
+     * the line its best try missed become speaking mistakes of course words (a few at most; no names, numbers or
+     * small words; only words with a meaning of their own), once per line and play. A line said without a score
+     * ("I said it", no recogniser, a try that could not be judged) notes nothing.
+     */
+    private void noteLine(int line) {
+        if (dialogue == null || role == null || line < 0 || line >= dialogue.turns.size()) return;
+        if (line >= scores.length || line >= missedBest.length || line >= noted.length || noted[line]) return;
+        Dialogues.Turn t = dialogue.turns.get(line);
+        if (!t.role.equals(role) || scores[line] < 0 || scores[line] >= Shadowing.GOOD) return;
+        String missed = missedBest[line];
+        if (missed == null || missed.isEmpty()) return;
+        noted[line] = true;
+        String text = t.in(lang), other = lang == Lang.DE ? t.en : t.de;
+        List<String> words = SkillNotes.spoken(text, other, java.util.Arrays.asList(missed.split("\n")));
+        if (words.isEmpty()) return;
+        if (notesReady) noteWords(lang, words);
+        else pendingNotes.add(new Object[]{lang, words});
+    }
+
+    /**
+     * The course and the dictionary are read: the mistakes waiting for them are noted. Nothing is drawn, so a
+     * screen closed meanwhile still notes them (the course is the app's, not the screen's).
+     */
+    @SuppressWarnings("unchecked")
+    private void notesReady() {
+        notesReady = true;
+        for (Object[] p : pendingNotes) noteWords((Lang) p[0], (List<String>) p[1]);
+        pendingNotes.clear();
+    }
+
+    /** Notes the words (in order, as long as fewer than {@link SkillNotes#MAX_PER_SENTENCE} are noted) and saves. */
+    private void noteWords(Lang l, List<String> words) {
+        Dict d = Lexicon.dict(l);
+        if (d == null) return;                                    // the dictionary could not be read
+        Resolver r = Lexicon.resolver();
+        Course course = Store.course(getApplicationContext());
+        long now = System.currentTimeMillis();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        int n = 0;
+        for (String w : words) {
+            if (n >= SkillNotes.MAX_PER_SENTENCE) break;
+            Dict.Entry e = SkillNotes.entry(d, w, r.bases(w, l));
+            if (e == null || SkillNotes.number(e) || !seen.add(e.word.toLowerCase(java.util.Locale.ROOT))) continue;
+            if (SkillNotes.note(course, l, d, Lexicon.nouns(), e, null, Course.SPEAKING, now) != null) n++;
+        }
+        if (n > 0) course.save();
     }
 
     // ------------------------------------------------------------------ the end

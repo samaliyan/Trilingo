@@ -99,6 +99,10 @@ public final class LearnActivity extends Activity {
         Context app = getApplicationContext();
         Store appStore = new Store(app);
         course.examples = s -> SentenceFinder.cached(SentenceFinder.key(s.lang, Profile.level(app, appStore.learning()), s.word));
+        course.twoParts = s -> {
+            Stories.Line[] kept = VerbGap.cached(SentenceFinder.key(s.lang, Profile.level(app, appStore.learning()), s.word));
+            return kept == null ? null : kept[0];
+        };
         page = new Page(this, ui, getString(R.string.learn));
         themeAtStart = store.theme();
         scaleAtStart = store.textScale();
@@ -1004,8 +1008,9 @@ public final class LearnActivity extends Activity {
                 break;
             case Course.GAP_CHOOSE:
             case Course.GAP_WRITE: {
-                ask.setText(e.kind == Course.GAP_CHOOSE ? getString(R.string.learn_ask_gap_choose)
-                        : getString(R.string.learn_ask_gap_write, w.lang.label));
+                boolean two = VerbGap.twoPart(e.form);
+                ask.setText(e.kind == Course.GAP_CHOOSE ? getString(two ? R.string.learn_ask_gap_choose_two : R.string.learn_ask_gap_choose)
+                        : getString(two ? R.string.learn_ask_gap_write_two : R.string.learn_ask_gap_write, w.lang.label));
                 String gapped = Course.gapped(e.line == null ? "" : e.line.text, e.form);
                 prompt.setText(gapped);
                 prompt.setTextLocale(w.lang == Lang.DE ? Locale.GERMAN : Locale.ENGLISH);
@@ -1131,7 +1136,8 @@ public final class LearnActivity extends Activity {
             case Course.GAP_WRITE:
             case Course.FORM_Q: {
                 field = new EditText(this);
-                field.setHint(e.kind != Course.FORM_Q ? getString(R.string.practice_type_word, w.lang.label) : getString(R.string.practice_type_form));
+                field.setHint(e.kind == Course.GAP_WRITE && VerbGap.twoPart(e.form) ? getString(R.string.learn_type_two_parts)
+                        : e.kind != Course.FORM_Q ? getString(R.string.practice_type_word, w.lang.label) : getString(R.string.practice_type_form));
                 field.setHintTextColor(ui.sub);
                 field.setTextColor(ui.text);
                 ui.textSize(field, 19);
@@ -1377,15 +1383,24 @@ public final class LearnActivity extends Activity {
             if (todo.size() >= 40) break;
             if (s.lang != l || s.stage < 1 || s.stage > 3) continue;
             String k = SentenceFinder.key(l, level, s.word);
-            if (SentenceFinder.cached(k) == null && PREFETCHING.add(k)) todo.add(s);
+            // a German verb also needs its sentence in two parts (bin … gegangen, stehe … auf)
+            boolean missing = SentenceFinder.cached(k) == null || l == Lang.DE && s.verb && VerbGap.cached(k) == null;
+            if (missing && PREFETCHING.add(k)) todo.add(s);
         }
         if (todo.isEmpty()) return;
         Content.load(this, () -> Net.run(() -> {
             for (Course.WordState s : todo) {
                 String k = SentenceFinder.key(l, level, s.word);
                 try {
-                    List<String> f = formsOf(s);
-                    SentenceFinder.keep(k, f.isEmpty() ? new SentenceFinder.Found(null, f) : DayExample.search(l, level, f, false));
+                    if (SentenceFinder.cached(k) == null) {
+                        List<String> f = formsOf(s);
+                        SentenceFinder.keep(k, f.isEmpty() ? new SentenceFinder.Found(null, f) : DayExample.search(l, level, f, false));
+                    }
+                    if (l == Lang.DE && s.verb && VerbGap.cached(k) == null) {
+                        Conjugation c = Conjugation.of(l, s.word.toLowerCase(Locale.ROOT));
+                        VerbGap.keep(k, c == null ? null : VerbGap.example(c, SentenceFinder.cachedSources(Content.phrases(),
+                                Content.dialogues(), Content.stories(l), l, level)));
+                    }
                 } catch (RuntimeException | OutOfMemoryError | StackOverflowError x) {
                     // left: looked for again another time
                 } finally {
@@ -1526,6 +1541,13 @@ public final class LearnActivity extends Activity {
             ok.add(w.display);
             rightOne = w.display;
         }
+        if (e.kind == Course.GAP_WRITE && VerbGap.twoPart(e.form)) {
+            // a verb in two parts (bin … gegangen): both typed, in their order
+            int v = VerbGap.check(w.lang, w.word.toLowerCase(java.util.Locale.ROOT), e.form, typed);
+            field.setEnabled(false);
+            answer(v, VerbGap.spaced(typed), rightOne);
+            return;
+        }
         WordQuiz.Question q = new WordQuiz.Question(WordQuiz.WRITE, w.lang, "", "", rightOne, ok, new ArrayList<>(), w.word);
         int v = WordQuiz.check(q, typed);
         // a verb form: one letter off is another form ("macht" for "machst"), not a typing slip
@@ -1576,7 +1598,8 @@ public final class LearnActivity extends Activity {
             feedback.setTextColor(orange);
             Feel.right(feedback);
             // a spelling slip: the letters typed wrong and those left out, marked in the word typed
-            if (e.kind == Course.WRITE || e.kind == Course.GAP_WRITE) showDiff(given, rightOne, w.lang);
+            if (e.kind == Course.WRITE || e.kind == Course.GAP_WRITE)
+                showDiff(given, VerbGap.twoPart(rightOne) ? rightOne.replace(VerbGap.SEP, " ") : rightOne, w.lang);
         } else {
             String text = e.kind == Course.SAY ? getString(R.string.practice_say_wrong, given, rightOne)
                     : getString(R.string.learn_wrong, rightOne, Course.meaning(w));
@@ -1593,8 +1616,10 @@ public final class LearnActivity extends Activity {
         }
         if ((e.kind == Course.GAP_CHOOSE || e.kind == Course.GAP_WRITE) && promptView != null && e.line != null) {
             android.text.SpannableString full = new android.text.SpannableString(e.line.text);
-            int[] place = WordOfDay.place(e.line.text, e.form);
-            if (place != null) full.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), place[0], place[1], 0);
+            // the word in bold; both parts of a verb in two parts
+            int[] place = VerbGap.twoPart(e.form) ? VerbGap.locate(e.line.text, e.form) : WordOfDay.place(e.line.text, e.form);
+            for (int i = 0; place != null && i + 1 < place.length; i += 2)
+                full.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), place[i], place[i + 1], 0);
             promptView.setText(full);
             promptView.setContentDescription(null);
         }

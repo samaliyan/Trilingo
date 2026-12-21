@@ -61,6 +61,9 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     private Bitmap photo;
     private final List<ScanText.Item> words = new ArrayList<>();
     private String allText = "";
+    /** The recognised lines in reading order, and the block (paragraph) of each: a saved word's sentence. */
+    private final List<String> lines = new ArrayList<>();
+    private final List<Integer> lineBlocks = new ArrayList<>();
     private Lang textLang;
     private LinearLayout panel, translations;
     private EditText textBox;
@@ -382,12 +385,16 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         r.process(InputImage.fromBitmap(bmp, 0))
                 .addOnSuccessListener(text -> {
                     words.clear();
+                    lines.clear();
+                    lineBlocks.clear();
                     StringBuilder all = new StringBuilder();
-                    int line = 0;
+                    int line = 0, blockNo = 0;
                     for (com.google.mlkit.vision.text.Text.TextBlock block : text.getTextBlocks()) {
                         for (com.google.mlkit.vision.text.Text.Line ln : block.getLines()) {
                             if (all.length() > 0) all.append('\n');
                             all.append(ln.getText());
+                            lines.add(ln.getText());
+                            lineBlocks.add(blockNo);
                             for (com.google.mlkit.vision.text.Text.Element e : ln.getElements()) {
                                 String w = e.getText().replaceAll("^[^\\p{L}]+|[^\\p{L}]+$", "");
                                 android.graphics.Rect b = e.getBoundingBox();
@@ -396,6 +403,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
                             line++;
                         }
                         all.append('\n');                  // a blank line between blocks (paragraphs)
+                        blockNo++;
                     }
                     allText = all.toString().trim();
                     r.close();
@@ -668,8 +676,22 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         translateText(t, out, false);
     }
 
-    /** Translates a tapped word in the panel under the photo: translations, read aloud, save, open. */
-    private void translate(String w) {
+    /**
+     * The sentence of the photo's text a tapped word stands in (kept as its card's example when it is saved),
+     * "" when there is no clean, real sentence around it.
+     */
+    private String sentenceOf(ScanText.Item w) {
+        int nth = 0;
+        for (ScanText.Item o : words)
+            if (o != w && o.line == w.line && o.left < w.left && o.text.equalsIgnoreCase(w.text)) nth++;
+        return ScanSentence.sentence(lines, lineBlocks, w.line, w.text, nth, textLang);
+    }
+
+    /**
+     * Translates a tapped word in the panel under the photo: translations, read aloud, save, open. Saved, the
+     * word keeps {@code sentence} (the one it stood in on the photo; "" none) as its card's example.
+     */
+    private void translate(String w, String sentence) {
         int gen = ++generation;
         panel.removeAllViews();
         LinearLayout card = new LinearLayout(this);
@@ -723,8 +745,12 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             star.setEnabled(true);
             star.setOnClickListener(v -> {
                 boolean on = !nb.isSaved(found.source, found.query);
-                if (on) nb.save(found.source, found.query, Notebook.summary(found), "", System.currentTimeMillis());
-                else nb.unsave(found.source, found.query);
+                if (on) {
+                    Notebook.Card saved = nb.save(found.source, found.query, Notebook.summary(found), "", System.currentTimeMillis());
+                    // the sentence it stood in comes on the back of its review card (its translation is not at
+                    // hand: none is asked for, as for words saved from a text)
+                    if (saved != null && saved.example.isEmpty() && !sentence.isEmpty()) nb.setExample(saved, sentence, "");
+                } else nb.unsave(found.source, found.query);
                 star.setImageDrawable(Icons.of(on ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent));
                 Toast.makeText(this, on ? getString(R.string.scan_saved, found.query) : getString(R.string.removed_word, found.query),
                         Toast.LENGTH_SHORT).show();
@@ -864,7 +890,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
                         hasArea = false;
                         invalidate();
                         performClick();
-                        translate(best.text);
+                        translate(best.text, sentenceOf(best));
                     }
                     return true;
                 case MotionEvent.ACTION_CANCEL:

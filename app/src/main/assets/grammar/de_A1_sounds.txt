@@ -174,7 +174,7 @@ title.fa: شروع تازهٔ مصوت (Knacklaut): ein | Ei
 title.en: The glottal stop: a fresh start before a vowel
 title.de: Der Knacklaut: Vokalneueinsatz
 keys: Aussprache, Knacklaut, Vokalneueinsatz, glottal stop, pronunciation, همزه, تلفظ, چسباندن کلمه‌ها, ein Ei, linking words
-see: de-sound-word-stress, de-sound-vowel-length
+see: de-sound-word-stress, de-sound-vowel-length, de-sound-h
 --- fa
 در آلمانی، کلمه یا بخشی از کلمه که با مصوت شروع می‌شود با یک بستن و باز کردنِ کوتاهِ گلو شروع می‌شود. به این Knacklaut یا «شروع تازهٔ مصوت» می‌گویند. این صدا را می‌شناسید: همان همزهٔ آغاز کلمه در فارسی است، مثل آغاز «اسب» و «امروز»، یا همزه در «سؤال».
 
@@ -248,7 +248,7 @@ title.fa: مصوت بلند و کوتاه: h، حرف دوتایی و ie
 title.en: Long and short vowels: h, double letters and ie
 title.de: Lange und kurze Vokale: h, Doppelbuchstaben und ie
 keys: Aussprache, Vokallänge, langer Vokal, kurzer Vokal, Dehnungs-h, long vowel, short vowel, pronunciation, مصوت بلند, مصوت کوتاه, کشیده, تلفظ, h بعد از مصوت, Kuh, fahren, Tee, Bett
-see: de-sound-diphthongs, de-sound-glottal-stop
+see: de-sound-diphthongs, de-sound-glottal-stop, de-sound-umlauts, de-sound-h
 --- fa
 هر مصوت آلمانی (a، e، i، o، u، ä، ö، ü) یک شکل بلند (کشیده) و یک شکل کوتاه دارد و این فرق معنا را عوض می‌کند: Staat (کشور) و Stadt (شهر)، Miete (اجاره) و Mitte (وسط). از روی نوشتار معمولاً می‌شود فهمید کدام است:
 
@@ -407,7 +407,7 @@ see: de-sound-word-stress, de-sound-letters
 
 • این قاعده در آغاز بخش دوم کلمه‌های مرکب و بعد از پیشوند هم برقرار است: ver‑stehen، auf‑stehen، Früh‑stück، Blei‑stift، Bei‑spiel.
 • در وسط یا آخر یک بخش، st و sp همان «ست» و «سپ» هستند: ist، erste، Fenster، Gast، Obst.
-• sch همیشه «ش» است: Schule، schön، Fisch. s تنها فقط پیش از p و t، و فقط در آغاز کلمه یا بخش، «ش» می‌شود.
+• sch «ش» است: Schule، schön، Fisch (به‌جز s + پسوند ‎-chen‎، مثل bisschen؛ درس ch). s تنها فقط پیش از p و t، و فقط در آغاز کلمه یا بخش، «ش» می‌شود.
 
 نکتهٔ فارسی: در فارسی هیچ کلمه‌ای با دو همخوان شروع نمی‌شود؛ برای همین فارسی‌زبان‌ها پیش از آن یک «اِ» می‌گذارند: «اِشپیلن»، «اِشتات». در آلمانی این «اِ» نیست: Stadt را یک‌ضرب و بدون «اِ» شروع کنید. همین برای Schnee، Spaß، Brot، Kleid و Frau هم درست است؛ میان دو همخوان هم «اِ» نگذارید: Frau را «فِراو» نگویید.
 
@@ -417,7 +417,7 @@ At the start of a word or of a word part, sp is said "shp" and st is said "sht":
 
 • The rule also works at the start of the second part of a compound and after a prefix: ver-stehen, auf-stehen, Früh-stück, Blei-stift, Bei-spiel.
 • In the middle or at the end of a part, st and sp are a plain "st" and "sp": ist, erste, Fenster, Gast, Obst.
-• sch is always "sh": Schule, schön, Fisch. A single s only becomes "sh" before p and t, and only at the start of a word or part.
+• sch is "sh": Schule, schön, Fisch (except s + the -chen ending, as in bisschen; see the ch lesson). A single s only becomes "sh" before p and t, and only at the start of a word or part.
 
 Persian speakers: no Persian word starts with two consonants, so Persian speakers often put an "e" in front: "e-shpielen", "e-shtadt". German has no such "e": start Stadt in one go. The same goes for Schnee, Spaß, Brot, Kleid and Frau; do not put an "e" between two consonants either: Frau is not "fe-rau".
 
@@ -427,7 +427,7 @@ Am Anfang eines Wortes oder Wortteils spricht man sp als [ʃp] und st als [ʃt]:
 
 • Die Regel gilt auch am Anfang des zweiten Teils eines Kompositums und nach einer Vorsilbe: ver-stehen, auf-stehen, Früh-stück, Blei-stift, Bei-spiel.
 • In der Mitte oder am Ende eines Wortteils spricht man st und sp normal: ist, erste, Fenster, Gast, Obst.
-• sch ist immer [ʃ]: Schule, schön, Fisch. Ein einfaches s wird nur vor p und t und nur am Anfang eines Wortes oder Wortteils zu [ʃ].
+• sch ist [ʃ]: Schule, schön, Fisch (außer s + Endung -chen wie in bisschen; siehe die Lektion zu ch). Ein einfaches s wird nur vor p und t und nur am Anfang eines Wortes oder Wortteils zu [ʃ].
 
 Für Persischsprachige: Im Persischen beginnt kein Wort mit zwei Konsonanten. Deshalb setzen Persischsprachige oft ein e davor: „e-schpielen“, „e-schtadt“. Im Deutschen gibt es dieses e nicht: Stadt beginnt direkt mit [ʃt]. Das gilt auch für Schnee, Spaß, Brot, Kleid und Frau; auch zwischen zwei Konsonanten kein e einfügen: Frau, nicht „Fe-rau“.
 
@@ -471,7 +471,7 @@ title.fa: b، d و g در پایان کلمه: Hund، Tag، gelb
 title.en: b, d and g at the end of a word: Hund, Tag, gelb
 title.de: Auslautverhärtung: b, d, g am Wortende
 keys: Aussprache, Auslautverhärtung, final devoicing, pronunciation, تلفظ, Hund, Tag, gelb, ab, und, Rad Rat, d یا t, g یا k, b یا p, املا, ng
-see: de-sound-ig, de-plural
+see: de-sound-ig, de-plural, de-sound-strong-soft
 --- fa
 در پایان کلمه و پایان هجا، b، d و g سخت و بی‌واک خوانده می‌شوند: b مثل «پ»، d مثل «ت» و g مثل «ک». به این Auslautverhärtung می‌گویند.
 
@@ -553,7 +553,7 @@ title.fa: ‎-ig‎ در پایان کلمه = ‎-ich‎
 title.en: -ig at the end of a word sounds like -ich
 title.de: -ig am Wortende spricht man wie -ich
 keys: Aussprache, -ig, ich-Laut, pronunciation, تلفظ, billig, richtig, zwanzig, König, ig یا lich, ch نرم
-see: de-sound-final-devoicing, de-numbers
+see: de-sound-final-devoicing, de-numbers, de-sound-ch
 --- fa
 وقتی کلمه‌ای با ‎-ig‎ تمام می‌شود، در آلمانیِ معیار ‎-ig‎ مثل ‎-ich‎ خوانده می‌شود: billig، richtig، wenig، ruhig، lustig، Honig، König، zwanzig، dreißig.
 
@@ -777,3 +777,410 @@ Ich wohne seit zwei Jahren in Wien. | دو سال است که در وین زند
 Die Apotheke ist gleich um die Ecke. | داروخانه همین سرِ کوچه است. | The pharmacy is just around the corner.
 Ja, ich habe jetzt Zeit. | بله، الان وقت دارم. | Yes, I have time now.
 Das Klavier ist sehr alt. | پیانو خیلی قدیمی است. | The piano is very old.
+
+=== de-sound-ch
+level: A1
+cat: other
+title.fa: دو صدای ch: ich و ach
+title.en: The two ch sounds: ich and ach
+title.de: ch: der ich-Laut und der ach-Laut
+keys: Aussprache, ich-Laut, ach-Laut, ch Aussprache, ch, pronunciation, تلفظ, تلفظ ch, ch نرم, ch مثل خ, خ, -chen, Küche Kuchen, Buch Bücher, chs
+see: de-sound-ig, de-sound-umlauts, de-sound-diphthongs
+--- fa
+ch در آلمانی دو صدا دارد. اینکه کدام را بگویید بیشتر به صدای پیش از آن بستگی دارد:
+
+• بعد از a، o، u و au ← «خ»، مثل «خ» در «خانه»: acht، machen، Nacht، noch، kochen، Woche، Buch، Kuchen، auch، Bauch. به این صدا ach-Laut می‌گویند.
+• بعد از i، e، ä، ö، ü، ei، eu و äu ← ch نرم: ich، nicht، sprechen، Nächte، möchte، Küche، leicht، euch. به این صدا ich-Laut می‌گویند.
+• بعد از l، n و r هم ch نرم است: Milch، München، manchmal، durch.
+• پسوند کوچک‌کنندهٔ ‎-chen‎ همیشه ch نرم دارد: Mädchen، Brötchen، bisschen. ولی در machen و Kuchen، ‎-chen‎ پسوند نیست: ch بعد از a و u آمده و «خ» است.
+• ‎-ig‎ در پایان کلمه هم ch نرم دارد: billig، zwanzig (درس ‎-ig‎).
+
+یک کلمه در شکل‌های مختلفش می‌تواند هر دو صدا را داشته باشد. وقتی در جمع یا در کلمهٔ هم‌خانواده a، o، u و au به ä، ö، ü و äu تبدیل می‌شوند، ch هم نرم می‌شود: Buch («خ») ← Bücher (نرم)، Nacht ← Nächte، Koch ← Köchin، Tochter ← Töchter، Bauch ← Bäuche.
+
+ch نرم را چطور بگوییم؟ این صدا در فارسی حرفی ندارد؛ «خ» نیست و «ش» هم نیست. راه ساده: «ی» را مثل «یا» بگویید و بعد همان «ی» را بی‌صدا و فقط با نفس بگویید، انگار پچ‌پچ می‌کنید. زبان مثل «ی» بالا می‌ماند و هوا از میان زبان و سقف دهان بیرون می‌آید. لب‌ها را گرد نکنید. برای ach-Laut همان «خ»ِ فارسی خوب است.
+
+چند ch دیگر: chs مثل «کس» است (sechs)؛ sch «ش» است (Schule، Tisch)، جز جایی که s به پسوند ‎-chen‎ می‌رسد: در bisschen و Häuschen «س» و بعد ch نرمِ ‎-chen‎ (ich-Laut) شنیده می‌شود، نه «ش»؛ در آغاز کلمه‌های قرضی ch جور دیگری خوانده می‌شود: Chef با «ش» و Chor با «ک».
+
+اشتباه رایج: گفتن ch نرم با «خ» یا «ش»: ich را «ایخ» یا «ایش» نگویید. → ich، nicht و Küche با ch نرم.
+
+اشتباه رایج: خواندن ch مثل «چ»، مثل انگلیسی: Kuchen را «کوچِن» نگویید. → Kuchen با «خ».
+
+تمرین: در زبانهٔ Practice، بخش Sound pairs، گروه «ch and sch» را گوش کنید.
+--- en
+German ch has two sounds. Which one you say depends mostly on the sound before it:
+
+• after a, o, u and au → a "kh" sound, like Persian "kh" in "khāne": acht, machen, Nacht, noch, kochen, Woche, Buch, Kuchen, auch, Bauch. This is the ach-Laut.
+• after i, e, ä, ö, ü, ei, eu and äu → the soft ch: ich, nicht, sprechen, Nächte, möchte, Küche, leicht, euch. This is the ich-Laut.
+• after l, n and r the ch is soft too: Milch, München, manchmal, durch.
+• the small-word ending -chen always has the soft ch: Mädchen, Brötchen, bisschen. But in machen and Kuchen, -chen is not that ending: the ch comes after a and u, so it is "kh".
+• -ig at the end of a word has the soft ch too: billig, zwanzig (see the -ig lesson).
+
+The forms of one word can have both sounds. When a, o, u and au become ä, ö, ü and äu in the plural or in a related word, the ch becomes soft: Buch ("kh") → Bücher (soft), Nacht → Nächte, Koch → Köchin, Tochter → Töchter, Bauch → Bäuche.
+
+How to make the soft ch: Persian has no letter for it; it is neither "kh" nor "sh". An easy way: say the "y" of "yes", then say the same "y" without voice, only with breath, as if you were whispering. The tongue stays up as for "y" and the air comes out between the tongue and the roof of the mouth. Do not round your lips. For the ach-Laut, the Persian "kh" works well.
+
+A few other ch: chs sounds like "ks" (sechs); sch is "sh" (Schule, Tisch), except where s meets the -chen ending: in bisschen and Häuschen you hear "s" and then the soft ch of -chen (ich-Laut), not "sh"; at the start of loan words ch is said differently: Chef with "sh", Chor with "k".
+
+Common mistake: saying the soft ch as "kh" or "sh": ich is not "ikh" or "ish". → ich, nicht and Küche with the soft ch.
+
+Common mistake: reading ch as in English "church": Kuchen is not "koo-chen". → Kuchen with "kh".
+
+Practice: in the Practice tab, open Sound pairs and listen to the group "ch and sch".
+--- de
+Das deutsche ch hat zwei Laute. Welchen man spricht, hängt meistens vom Laut davor ab:
+
+• nach a, o, u und au → der ach-Laut [x], wie das persische „kh“ in „khāne“: acht, machen, Nacht, noch, kochen, Woche, Buch, Kuchen, auch, Bauch.
+• nach i, e, ä, ö, ü, ei, eu und äu → der ich-Laut [ç]: ich, nicht, sprechen, Nächte, möchte, Küche, leicht, euch.
+• Auch nach l, n und r spricht man den ich-Laut: Milch, München, manchmal, durch.
+• Die Verkleinerungsendung -chen hat immer den ich-Laut: Mädchen, Brötchen, bisschen. In machen und Kuchen ist -chen aber keine Endung: Das ch steht nach a und u, also ist es der ach-Laut.
+• Auch -ig am Wortende spricht man mit dem ich-Laut: billig, zwanzig (siehe die Lektion zu -ig).
+
+Die Formen eines Wortes können beide Laute haben. Wenn a, o, u und au im Plural oder in einem verwandten Wort zu ä, ö, ü und äu werden, wird auch das ch weich: Buch [x] → Bücher [ç], Nacht → Nächte, Koch → Köchin, Tochter → Töchter, Bauch → Bäuche.
+
+So spricht man den ich-Laut: Im Persischen gibt es dafür keinen Buchstaben; er ist weder [x] noch [ʃ]. Ein einfacher Weg: Sprechen Sie das j von „ja“ und dann dasselbe j ohne Stimme, nur mit Luft, wie beim Flüstern. Die Zunge bleibt oben wie beim j, und die Luft strömt zwischen Zunge und Gaumen hinaus. Die Lippen bleiben ungerundet. Für den ach-Laut passt das persische „kh“ gut.
+
+Weitere ch: chs spricht man [ks] (sechs); sch ist [ʃ] (Schule, Tisch), außer wenn s auf die Endung -chen trifft: In bisschen und Häuschen spricht man [s] und dann den ich-Laut von -chen, nicht [ʃ]; am Anfang von Fremdwörtern spricht man ch anders: Chef mit [ʃ], Chor mit [k].
+
+Typischer Fehler: den ich-Laut wie [x] oder [ʃ] sprechen: ich nicht wie „ikh“ oder „isch“. → ich, nicht und Küche mit dem ich-Laut.
+
+Typischer Fehler: ch wie im Englischen lesen: Kuchen nicht wie „Kutschen“. → Kuchen mit dem ach-Laut.
+
+Übung: Öffnen Sie im Bereich Practice die Sound pairs und hören Sie die Gruppe „ch and sch“.
+--- summary.fa
+• بعد از a، o، u و au ← «خ» (ach-Laut): acht، Buch، auch.
+• بعد از i، e، ä، ö، ü، ei، eu، بعد از l، n، r و در ‎-chen‎ ← ch نرم (ich-Laut): ich، Küche، Milch، Mädchen.
+• ch نرم: «ی» را بی‌صدا و فقط با نفس بگویید؛ نه «خ» است و نه «ش».
+--- summary.en
+• After a, o, u and au → "kh" (ach-Laut): acht, Buch, auch.
+• After i, e, ä, ö, ü, ei, eu, after l, n, r and in -chen → the soft ch (ich-Laut): ich, Küche, Milch, Mädchen.
+• The soft ch: a "y" without voice, only breath; not "kh", not "sh".
+--- summary.de
+• Nach a, o, u und au → ach-Laut [x]: acht, Buch, auch.
+• Nach i, e, ä, ö, ü, ei, eu, nach l, n, r und in -chen → ich-Laut [ç]: ich, Küche, Milch, Mädchen.
+• Der ich-Laut ist ein j ohne Stimme; weder [x] noch [ʃ].
+--- table
+Wort | Laut | nach
+acht | ach-Laut | a
+noch | ach-Laut | o
+Buch | ach-Laut | u
+auch | ach-Laut | au
+ich | ich-Laut | i
+sprechen | ich-Laut | e
+Bücher | ich-Laut | ü
+möchte | ich-Laut | ö
+leicht | ich-Laut | ei
+euch | ich-Laut | eu
+Milch | ich-Laut | l
+Mädchen | ich-Laut | -chen
+--- examples
+Ich spreche ein bisschen Deutsch. | کمی آلمانی صحبت می‌کنم. | I speak a little German.
+Das Mädchen spricht drei Sprachen. | آن دختر به سه زبان صحبت می‌کند. | The girl speaks three languages.
+Am Wochenende kocht mein Mann. | آخر هفته‌ها شوهرم آشپزی می‌کند. | At the weekend my husband cooks.
+Die Bücher liegen auf dem Tisch. | کتاب‌ها روی میز هستند. | The books are on the table.
+Meine Tochter ist acht Jahre alt. | دخترم هشت سال دارد. | My daughter is eight years old.
+Ich trinke Kaffee mit Milch. | قهوه را با شیر می‌خورم. | I drink coffee with milk.
+Möchtest du auch ein Stück Kuchen? | تو هم یک تکه کیک می‌خواهی؟ | Would you like a piece of cake too?
+Gute Nacht und bis morgen! | شب بخیر، تا فردا! | Good night and see you tomorrow!
+
+=== de-sound-umlauts
+level: A1
+cat: other
+title.fa: ü و ö: «ای» و «اِ» با لب‌های گرد
+title.en: ü and ö: "ee" and "e" with round lips
+title.de: ü und ö: i und e mit runden Lippen
+keys: Aussprache, Umlaut Aussprache, Umlaute, ü, ö, ü Aussprache, ö Aussprache, runde Lippen, round lips, pronunciation, تلفظ, تلفظ ü, تلفظ ö, لب گرد, u با دو نقطه, o با دو نقطه, Tür Tier, schön schon, Küche Kuchen
+see: de-sound-vowel-length, de-sound-ch, de-sound-letters
+--- fa
+ü و ö در فارسی نیستند، ولی از دو صدای آشنا ساخته می‌شوند: جای زبان از یک مصوت می‌آید و شکل لب‌ها از مصوتی دیگر.
+
+• ü = «ای» با لب‌های گرد. «ای» را بگویید، مثل «ای» در «سیب»، و زبان را همان‌جا نگه دارید. حالا بی‌آنکه زبان تکان بخورد، لب‌ها را مثل «او» گرد کنید و جلو بیاورید: Tür، müde، grün، für، fünf، Küche.
+• ö = «اِ» با لب‌های گرد. برای ö بلند (schön، hören، Öl) «اِ»ی کشیده‌ای مثل e در See بگویید و برای ö کوتاه (zwölf، können، möchte) «اِ»ی کوتاهی مثل e در Bett؛ زبان را نگه دارید و بعد لب‌ها را مثل «اُ» گرد کنید.
+• ü و ö هم مثل مصوت‌های دیگر بلند یا کوتاه‌اند و همان قاعده‌های نوشتاری را دارند (درس مصوت بلند و کوتاه): بلند در Tür، früh، Stühle، schön، Möbel؛ کوتاه و کمی بازتر پیش از دو همخوان: fünf، Mütter، zwölf، können.
+• ä لب گرد ندارد و مثل «اِ» است: Käse، Äpfel (درس حرف‌ها).
+
+اگر لب‌ها گرد نشوند یا زبان عقب برود، کلمهٔ دیگری شنیده می‌شود:
+• ü بدون لب گرد ← i: Tür (در) و Tier (حیوان)، küssen (بوسیدن) و Kissen (بالش).
+• ü با زبانِ عقب ← u: Küche (آشپزخانه) و Kuchen (کیک)، Mütter (مادرها) و Mutter (مادر). در Küche و Kuchen، ch هم فرق دارد (درس ch).
+• ö بدون لب گرد ← e: können (توانستن) و kennen (شناختن)، lösen (حل کردن) و lesen (خواندن).
+• ö با زبانِ عقب ← o: schön (زیبا) و schon (دیگر، قبلاً)، Vögel (پرنده‌ها) و Vogel (پرنده).
+
+نکتهٔ فارسی: در فارسی ü را معمولاً با «او» می‌نویسیم («مونیخ»، «زوریخ») و ö را با «اُ» («کُلن»). برای همین فارسی‌زبان‌ها این کلمه‌ها را با «او» و «اُ» می‌گویند. جلوی آینه تمرین کنید: «ای» بگویید و آرام لب‌ها را گرد کنید تا ü را بشنوید.
+
+اشتباه رایج: گفتن ü مثل «او»، همان‌طور که در فارسی «مونیخ» می‌نویسیم: München را با «او» نگویید. → München و fünf با ü، یعنی «ای» با لب‌های گرد.
+
+اشتباه رایج: گفتن ö مثل «اُ»: schön را مثل schon نگویید؛ آن‌وقت «زیبا» به «دیگر» تبدیل می‌شود. → schön با «اِ»ی لب‌گرد.
+
+تمرین: در زبانهٔ Practice، بخش Sound pairs، گروه‌های «i and ü»، «u and ü» و «o and ö» را گوش کنید.
+--- en
+ü and ö do not exist in Persian, but they are made from two sounds you know: the tongue takes the place of one vowel and the lips take the shape of another.
+
+• ü = "ee" with round lips. Say the "ee" of "see" and keep your tongue where it is. Now, without moving your tongue, round your lips and push them forward as for "oo": Tür, müde, grün, für, fünf, Küche.
+• ö = "e" with round lips. For long ö (schön, hören, Öl) say the long "e" of German See; for short ö (zwölf, können, möchte) say the short "e" of "bed". Keep your tongue still, then round your lips as for "o".
+• Like the other vowels, ü and ö are long or short and follow the same spelling rules (see the lesson on long and short vowels): long in Tür, früh, Stühle, schön, Möbel; short and a little more open before two consonants: fünf, Mütter, zwölf, können.
+• ä has no round lips; it is like the e of "bed": Käse, Äpfel (see the letters lesson).
+
+If the lips are not rounded, or the tongue goes back, another word is heard:
+• ü without round lips → i: Tür (door) and Tier (animal), küssen (to kiss) and Kissen (cushion).
+• ü with the tongue back → u: Küche (kitchen) and Kuchen (cake), Mütter (mothers) and Mutter (mother). In Küche and Kuchen the ch is different too (see the ch lesson).
+• ö without round lips → e: können (can) and kennen (to know), lösen (to solve) and lesen (to read).
+• ö with the tongue back → o: schön (beautiful) and schon (already), Vögel (birds) and Vogel (bird).
+
+Persian speakers: Persian usually writes ü with "u" ("Munikh", "Zurikh") and ö with "o" ("Koln"). So Persian speakers often say these words with "u" and "o". Practise in front of a mirror: say "ee" and slowly round your lips until you hear ü.
+
+Common mistake: saying ü like "oo", the way Persian spells "Munikh": do not say München with "oo". → München and fünf with ü: "ee" with round lips.
+
+Common mistake: saying ö like "o": do not say schön like schon; then "beautiful" becomes "already". → schön with a round-lipped "e".
+
+Practice: in the Practice tab, open Sound pairs and listen to the groups "i and ü", "u and ü" and "o and ö".
+--- de
+ü und ö gibt es im Persischen nicht, aber man bildet sie aus zwei bekannten Lauten: Die Zunge liegt wie bei einem Vokal, die Lippen sind geformt wie bei einem anderen.
+
+• ü = i mit runden Lippen. Sprechen Sie ein langes i und lassen Sie die Zunge, wo sie ist. Runden Sie jetzt die Lippen wie bei u und schieben Sie sie nach vorn, ohne die Zunge zu bewegen: Tür, müde, grün, für, fünf, Küche.
+• ö = e mit runden Lippen. Sprechen Sie für das lange ö (schön, hören, Öl) ein langes e wie in „See“, für das kurze ö (zwölf, können, möchte) ein kurzes e wie in „Bett“. Lassen Sie die Zunge liegen und runden Sie dann die Lippen wie bei o.
+• Wie die anderen Vokale sind ü und ö lang oder kurz und folgen denselben Schreibregeln (siehe die Lektion zu langen und kurzen Vokalen): lang in Tür, früh, Stühle, schön, Möbel; kurz und etwas offener vor zwei Konsonanten: fünf, Mütter, zwölf, können.
+• ä hat keine runden Lippen; es klingt wie ein offenes e: Käse, Äpfel (siehe die Lektion zu den Buchstaben).
+
+Ohne runde Lippen oder mit der Zunge hinten hört man ein anderes Wort:
+• ü ohne runde Lippen → i: Tür und Tier, küssen und Kissen.
+• ü mit der Zunge hinten → u: Küche und Kuchen, Mütter und Mutter. Bei Küche und Kuchen ist auch das ch verschieden (siehe die Lektion zu ch).
+• ö ohne runde Lippen → e: können und kennen, lösen und lesen.
+• ö mit der Zunge hinten → o: schön und schon, Vögel und Vogel.
+
+Für Persischsprachige: Im Persischen schreibt man ü meistens mit „u“ („Munikh“, „Zurikh“) und ö mit „o“ („Koln“). Deshalb sprechen Persischsprachige diese Wörter oft mit u und o. Üben Sie vor dem Spiegel: Sprechen Sie i und runden Sie langsam die Lippen, bis Sie ü hören.
+
+Typischer Fehler: ü wie u sprechen, so wie man im Persischen „Munikh“ schreibt: München nicht mit u sprechen. → München und fünf mit ü: i mit runden Lippen.
+
+Typischer Fehler: ö wie o sprechen: schön nicht wie schon sprechen, sonst wird aus „schön“ „schon“. → schön mit gerundetem e.
+
+Übung: Öffnen Sie im Bereich Practice die Sound pairs und hören Sie die Gruppen „i and ü“, „u and ü“ und „o and ö“.
+--- summary.fa
+• ü = «ای» با لب‌های گرد (Tür، fünf)؛ ö = «اِ» با لب‌های گرد (schön، zwölf).
+• زبان تکان نمی‌خورد؛ فقط لب‌ها گرد می‌شوند و جلو می‌آیند.
+• بدون لب گرد یا با زبانِ عقب کلمه عوض می‌شود: Tür و Tier، schön و schon، Küche و Kuchen.
+--- summary.en
+• ü = "ee" with round lips (Tür, fünf); ö = "e" with round lips (schön, zwölf).
+• The tongue does not move; only the lips round and come forward.
+• Without round lips, or with the tongue back, the word changes: Tür and Tier, schön and schon, Küche and Kuchen.
+--- summary.de
+• ü = i mit runden Lippen (Tür, fünf); ö = e mit runden Lippen (schön, zwölf).
+• Die Zunge bewegt sich nicht; nur die Lippen werden rund und gehen nach vorn.
+• Ohne runde Lippen oder mit der Zunge hinten ändert sich das Wort: Tür und Tier, schön und schon, Küche und Kuchen.
+--- table
+Wort | Laut | Länge | nicht verwechseln mit
+Tür | ü | lang | Tier
+müde | ü | lang | –
+fünf | ü | kurz | –
+Küche | ü | kurz | Kuchen
+schön | ö | lang | schon
+hören | ö | lang | –
+zwölf | ö | kurz | –
+können | ö | kurz | kennen
+--- examples
+Mach bitte die Tür zu. | لطفاً در را ببند. | Please close the door.
+Nach der Arbeit bin ich sehr müde. | بعد از کار خیلی خسته‌ام. | After work I'm very tired.
+Wir essen in der Küche Kuchen. | ما در آشپزخانه کیک می‌خوریم. | We're eating cake in the kitchen.
+Das Wetter ist heute schön. | هوا امروز خوب است. | The weather is nice today.
+Ich möchte vier Brötchen, bitte. | لطفاً چهار تا نان کوچک می‌خواهم. | I'd like four bread rolls, please.
+Hörst du gern Musik? | موسیقی گوش دادن را دوست داری؟ | Do you like listening to music?
+Können Sie mir helfen? | می‌توانید به من کمک کنید؟ | Can you help me?
+Meine Brüder wohnen in München. | برادرهایم در مونیخ زندگی می‌کنند. | My brothers live in Munich.
+
+=== de-sound-h
+level: A1
+cat: other
+title.fa: h: کجا خوانده می‌شود و کجا نه
+title.en: h: when you say it and when you don't
+title.de: Das h: gesprochen oder stumm
+keys: Aussprache, h Aussprache, h stumm, stummes h, h nach Vokal, Hauchlaut, silent h, pronunciation, تلفظ, تلفظ h, h خوانده نمی‌شود, h ساکت, ه, Haus aus, wiederholen
+see: de-sound-vowel-length, de-sound-glottal-stop, de-sound-letters
+--- fa
+h آلمانی همان «ه»ِ فارسی است، مثل «ه» در «هوا» و «هفت»: فقط یک نفسِ آرام و بی‌صدا، نه «خ». ولی h همیشه خوانده نمی‌شود:
+
+• در آغاز کلمه ← خوانده می‌شود: Haus، heute، Hand، haben، hier، Hunger.
+• در آغاز بخشی از کلمه، بعد از پیشوند یا در کلمهٔ مرکب ← خوانده می‌شود: wieder‑holen، ver‑heiratet، Rat‑haus، Bus‑halte‑stelle.
+• بعد از مصوت در همان بخش ← خوانده نمی‌شود. اینجا h فقط نشان می‌دهد که مصوت پیش از آن بلند است: fahren، wohnen، zahlen، nehmen، Uhr، früh، Floh‑markt.
+• میان دو مصوت هم خوانده نمی‌شود و دو مصوت جدا از هم گفته می‌شوند: sehen، gehen، Schuhe، ruhig.
+• در ch، sch، th و ph حرف h صدای جدا ندارد (درس ch و درس حرف‌ها).
+
+نکتهٔ فارسی: این را از فارسی می‌شناسید: در «خانه» و «نامه» حرف «ه»ِ آخر خوانده نمی‌شود و فقط نشان می‌دهد که کلمه با صدای «ـِ» تمام می‌شود. h آلمانی بعد از مصوت هم فقط یک نشانه است. ولی در «ماه» و «کوه» «ه» خوانده می‌شود؛ این را به آلمانی نیاورید: Kuh مثل «کوه» نیست، فقط یک «او»ی کشیده است.
+
+کلمه‌ای که با مصوت شروع می‌شود h ندارد و این فرق معنا را عوض می‌کند: Haus (خانه) و aus (از)، hier (اینجا) و ihr (شما)، heiß (داغ) و Eis (یخ، بستنی)، halt (ایست) و alt (پیر). پیش از مصوتِ آغاز کلمه h نمی‌آید، بلکه یک شروع تازهٔ کوتاه در گلو (درس Knacklaut).
+
+اشتباه رایج: خواندن h بعد از مصوت: fahren را «فاهْرِن» و Uhr را «اوهْر» نگویید. → fahren و Uhr با مصوت کشیده و بدون h.
+
+اشتباه رایج: نخواندن h در آغاز بخش دوم کلمه، چون پیش از آن مصوت آمده: wiederholen را بدون h نگویید. → wieder‑holen با h، چون holen با h شروع می‌شود.
+
+تمرین: در زبانهٔ Practice، بخش Sound pairs، گروه «h at the start» را گوش کنید.
+--- en
+German h is the Persian "h" of "havā" and "haft": just a soft breath without voice, not "kh". But the h is not always said:
+
+• at the start of a word → said: Haus, heute, Hand, haben, hier, Hunger.
+• at the start of a part of a word, after a prefix or in a compound → said: wieder-holen, ver-heiratet, Rat-haus, Bus-halte-stelle.
+• after a vowel in the same part → silent. Here the h only shows that the vowel before it is long: fahren, wohnen, zahlen, nehmen, Uhr, früh, Floh-markt.
+• between two vowels it is silent too, and the two vowels are said one after the other: sehen, gehen, Schuhe, ruhig.
+• in ch, sch, th and ph the h has no sound of its own (see the ch and letters lessons).
+
+Persian speakers: you know this from Persian: in "khāne" and "nāme" the final "he" is not said; it only shows that the word ends in an "e" sound. A German h after a vowel is also just a sign. But in "māh" and "kuh" the "h" is said; do not take this habit into German: Kuh does not sound like Persian "kuh" (mountain); it is just a long "oo".
+
+A word that starts with a vowel has no h, and this changes the meaning: Haus (house) and aus (out of), hier (here) and ihr (you), heiß (hot) and Eis (ice, ice cream), halt (stop) and alt (old). Before a vowel at the start of a word there is no h but a short fresh start in the throat (see the glottal stop lesson).
+
+Common mistake: saying the h after a vowel: fahren is not "fah-hren", Uhr is not "oo-hr". → fahren and Uhr with a long vowel and no h.
+
+Common mistake: leaving out the h at the start of the second part of a word because a vowel comes before it: do not say wiederholen without h. → wieder-holen with h, because holen starts with h.
+
+Practice: in the Practice tab, open Sound pairs and listen to the group "h at the start".
+--- de
+Das deutsche h ist das persische „h“ in „havā“ und „haft“: nur ein leiser, stimmloser Hauch, kein [x]. Aber man spricht das h nicht immer:
+
+• am Wortanfang → gesprochen: Haus, heute, Hand, haben, hier, Hunger.
+• am Anfang eines Wortteils, nach einer Vorsilbe oder im Kompositum → gesprochen: wieder-holen, ver-heiratet, Rat-haus, Bus-halte-stelle.
+• nach einem Vokal im selben Wortteil → stumm. Hier zeigt das h nur, dass der Vokal davor lang ist: fahren, wohnen, zahlen, nehmen, Uhr, früh, Floh-markt.
+• zwischen zwei Vokalen ist es auch stumm, und man spricht die beiden Vokale nacheinander: sehen, gehen, Schuhe, ruhig.
+• in ch, sch, th und ph hat das h keinen eigenen Laut (siehe die Lektionen zu ch und zu den Buchstaben).
+
+Für Persischsprachige: Das kennen Sie aus dem Persischen: In „khāne“ und „nāme“ spricht man das „he“ am Ende nicht; es zeigt nur, dass das Wort auf e endet. Auch das deutsche h nach einem Vokal ist nur ein Zeichen. In „māh“ und „kuh“ spricht man das „h“ aber; diese Gewohnheit nicht ins Deutsche mitnehmen: Kuh klingt nicht wie persisch „kuh“ (Berg), sondern ist nur ein langes u.
+
+Ein Wort mit einem Vokal am Anfang hat kein h, und das ändert die Bedeutung: Haus und aus, hier und ihr, heiß und Eis, halt und alt. Vor einem Vokal am Wortanfang steht kein h, sondern ein kurzer Neueinsatz im Kehlkopf (siehe die Lektion zum Knacklaut).
+
+Typischer Fehler: das h nach einem Vokal sprechen: fahren und Uhr nicht mit hörbarem h. → fahren und Uhr mit langem Vokal und ohne h.
+
+Typischer Fehler: das h am Anfang des zweiten Wortteils weglassen, weil davor ein Vokal steht: wiederholen nicht ohne h sprechen. → wieder-holen mit h, denn holen beginnt mit h.
+
+Übung: Öffnen Sie im Bereich Practice die Sound pairs und hören Sie die Gruppe „h at the start“.
+--- summary.fa
+• h در آغاز کلمه یا آغاز بخشی از کلمه خوانده می‌شود: Haus، wieder‑holen، Rat‑haus.
+• h بعد از مصوت خوانده نمی‌شود و فقط مصوت را بلند می‌کند: fahren، Uhr، sehen.
+• h مثل «ه» در «هوا» است، نه «خ».
+--- summary.en
+• h at the start of a word or of a part of a word is said: Haus, wieder-holen, Rat-haus.
+• h after a vowel is silent; it only makes the vowel long: fahren, Uhr, sehen.
+• h is the soft Persian "h" of "havā", not "kh".
+--- summary.de
+• h am Wortanfang oder am Anfang eines Wortteils spricht man: Haus, wieder-holen, Rat-haus.
+• h nach einem Vokal ist stumm; es macht den Vokal nur lang: fahren, Uhr, sehen.
+• h ist ein leiser Hauch, kein [x].
+--- table
+Wort | h | warum
+Haus | gesprochen | am Wortanfang
+heute | gesprochen | am Wortanfang
+wiederholen | gesprochen | Anfang von holen
+Rathaus | gesprochen | Anfang von Haus
+fahren | stumm | nach einem Vokal
+Uhr | stumm | nach einem Vokal
+Flohmarkt | stumm | nach einem Vokal
+sehen | stumm | zwischen zwei Vokalen
+--- examples
+Heute habe ich großen Hunger. | امروز خیلی گرسنه‌ام. | I'm very hungry today.
+Kannst du das bitte wiederholen? | می‌شود لطفاً آن را تکرار کنی؟ | Can you repeat that, please?
+Am Samstag fahren wir zum Flohmarkt. | شنبه به بازار دست‌دوم می‌رویم. | On Saturday we're going to the flea market.
+Wir wohnen nicht weit vom Rathaus. | ما نزدیک شهرداری زندگی می‌کنیم. | We live not far from the town hall.
+Um zehn Uhr gehe ich nach Hause. | ساعت ده به خانه می‌روم. | I go home at ten o'clock.
+Siehst du meine Schuhe? | کفش‌هایم را می‌بینی؟ | Can you see my shoes?
+Ist dein Bruder verheiratet? | برادرت ازدواج کرده است؟ | Is your brother married?
+Hier ist es im Sommer sehr heiß. | اینجا تابستان‌ها خیلی گرم است. | It's very hot here in summer.
+
+=== de-sound-strong-soft
+level: A1
+cat: other
+title.fa: p، t، k با نفس؛ b، d، g نرم
+title.en: p, t, k with a breath; b, d, g soft
+title.de: p, t, k behaucht; b, d, g weich
+keys: Aussprache, p b, t d, k g, behaucht, Behauchung, aspiration, pronunciation, تلفظ, پ و ب, ت و د, ک و گ, نفس, Pass Bass, Tank Dank, Kasse Gasse, ck, g مثل ج
+see: de-sound-final-devoicing, de-sound-letters, de-sound-sp-st
+--- fa
+خبر خوب: فارسی هم «پ» و «ب»، «ت» و «د»، «ک» و «گ» را از هم جدا می‌کند و فرقشان تقریباً همان فرق آلمانی است. در آغاز کلمه:
+
+• p، t و k قوی‌اند و با یک نفس محکم گفته می‌شوند: Pass، Tank، Kasse، Post، Tee، kalt. یک برگ کاغذ را جلوی دهان بگیرید: با Pass کاغذ تکان می‌خورد.
+• b، d و g نرم‌اند و نفس ندارند: Bass، Dank، Gasse، Brot، drei، gut. کاغذ تکان نمی‌خورد.
+
+این فرق معنا را عوض می‌کند: Pass (گذرنامه) و Bass (صدای بم)، packen (بستن چمدان) و backen (پختن در فر)، Tank (باک) و Dank (تشکر)، Tier (حیوان) و dir (به تو)، Kasse (صندوق) و Gasse (کوچه)، Karten (کارت‌ها) و Garten (باغ).
+
+گوش کنید: آلمانی‌ها b، d و g را در آغاز کلمه اغلب خیلی نرم و آرام می‌گویند. برای تشخیص، به نفس گوش کنید: نفس محکم ← p، t، k؛ بدون نفس ← b، d، g.
+
+نوشتن:
+• k بعد از مصوت کوتاه معمولاً ck نوشته می‌شود: Zucker، backen، Ecke.
+• t گاهی th یا dt نوشته می‌شود: Theater، Stadt.
+• در آغاز کلمه یا هجا، g در کلمه‌های آلمانی همیشه «گ» است، حتی پیش از e و i (هرگز «ج» نیست): Gemüse، gestern، Geld. فقط چند کلمهٔ قرضی فرق دارند، مثل Ingenieur با «ژ». در پایان کلمه g مثل «ک» خوانده می‌شود (Tag)، ‎-ig‎ در پایان مثل ch در ich است (billig) و در ng صدای g جداگانه شنیده نمی‌شود (lang، singen).
+
+پایان کلمه: در پایان کلمه یا هجا، b، d و g هم مثل p، t و k خوانده می‌شوند: gelb، Hund، Tag. قاعدهٔ کامل در درس «b، d و g در پایان کلمه» است.
+
+اشتباه رایج: خواندن g مثل «ج» پیش از e و i، مثل انگلیسی: Gemüse را «جِموزه» نگویید. → Gemüse و gestern با «گ».
+
+اشتباه رایج: نوشتن k تکی بعد از مصوت کوتاه: Zuker، Eke. → Zucker، Ecke.
+
+تمرین: در زبانهٔ Practice، بخش Sound pairs، گروه‌های «p and b»، «t and d» و «g and k» را گوش کنید.
+--- en
+Good news: Persian also keeps "p" and "b", "t" and "d", "k" and "g" apart, and the difference is almost the same as in German. At the start of a word:
+
+• p, t and k are strong and said with a firm breath: Pass, Tank, Kasse, Post, Tee, kalt. Hold a sheet of paper in front of your mouth: with Pass the paper moves.
+• b, d and g are soft and have no breath: Bass, Dank, Gasse, Brot, drei, gut. The paper does not move.
+
+This difference changes the meaning: Pass (passport) and Bass (bass), packen (to pack) and backen (to bake), Tank (tank) and Dank (thanks), Tier (animal) and dir (to you), Kasse (checkout) and Gasse (lane), Karten (cards) and Garten (garden).
+
+Listen: German speakers often say b, d and g at the start of a word very softly. To tell them apart, listen for the breath: a firm breath → p, t, k; no breath → b, d, g.
+
+Spelling:
+• after a short vowel, k is usually written ck: Zucker, backen, Ecke.
+• t is sometimes written th or dt: Theater, Stadt.
+• at the start of a word or syllable, g in German words is always a hard "g", also before e and i (never "j"): Gemüse, gestern, Geld. Only a few loan words are different, like Ingenieur with the "s" of "measure". At the end of a word g sounds like k (Tag), final -ig sounds like the ch of ich (billig), and in ng there is no separate g (lang, singen).
+
+At the end: at the end of a word or a syllable, b, d and g are said like p, t and k: gelb, Hund, Tag. The full rule is in the lesson "b, d and g at the end of a word".
+
+Common mistake: saying g like the English "j" before e and i: Gemüse is not "je-mü-ze". → Gemüse and gestern with a hard "g".
+
+Common mistake: writing a single k after a short vowel: Zuker, Eke. → Zucker, Ecke.
+
+Practice: in the Practice tab, open Sound pairs and listen to the groups "p and b", "t and d" and "g and k".
+--- de
+Eine gute Nachricht: Auch das Persische unterscheidet p und b, t und d, k und g, und der Unterschied ist fast derselbe wie im Deutschen. Am Wortanfang gilt:
+
+• p, t und k sind stark und behaucht: Pass, Tank, Kasse, Post, Tee, kalt. Halten Sie ein Blatt Papier vor den Mund: Bei Pass bewegt sich das Papier.
+• b, d und g sind weich und ohne Hauch: Bass, Dank, Gasse, Brot, drei, gut. Das Papier bewegt sich nicht.
+
+Der Unterschied ändert die Bedeutung: Pass und Bass, packen und backen, Tank und Dank, Tier und dir, Kasse und Gasse, Karten und Garten.
+
+Hören Sie genau hin: Deutsche sprechen b, d und g am Wortanfang oft sehr weich. Achten Sie auf den Hauch: mit Hauch → p, t, k; ohne Hauch → b, d, g.
+
+Schreibung:
+• Nach einem kurzen Vokal schreibt man k meistens ck: Zucker, backen, Ecke.
+• t schreibt man manchmal th oder dt: Theater, Stadt.
+• Am Wort- oder Silbenanfang ist g in deutschen Wörtern immer [g], auch vor e und i (nie wie englisches j): Gemüse, gestern, Geld. Nur einige Fremdwörter sind anders, z. B. Ingenieur mit [ʒ]. Am Wortende klingt g wie [k] (Tag), -ig am Wortende wie ich (billig), und in ng hört man kein eigenes g (lang, singen).
+
+Am Wortende: Am Wort- oder Silbenende spricht man b, d und g wie p, t und k: gelb, Hund, Tag. Die ganze Regel steht in der Lektion zur Auslautverhärtung.
+
+Typischer Fehler: g vor e und i wie englisches j sprechen: Gemüse nicht wie „Dschemüse“. → Gemüse und gestern mit [g].
+
+Typischer Fehler: nach einem kurzen Vokal nur k schreiben: Zuker, Eke. → Zucker, Ecke.
+
+Übung: Öffnen Sie im Bereich Practice die Sound pairs und hören Sie die Gruppen „p and b“, „t and d“ und „g and k“.
+--- summary.fa
+• در آغاز کلمه p، t، k با نفس محکم (Pass، Tank، Kasse) و b، d، g نرم و بدون نفس (Bass، Dank، Gasse).
+• در آغاز کلمه یا هجا g همیشه «گ» است، نه «ج»: Gemüse.
+• در پایان کلمه b، d، g مثل p، t، k خوانده می‌شوند: gelb، Hund، Tag.
+--- summary.en
+• At the start of a word: p, t, k with a firm breath (Pass, Tank, Kasse); b, d, g soft, without breath (Bass, Dank, Gasse).
+• At the start of a word or syllable g is always a hard "g", never "j": Gemüse.
+• At the end of a word b, d, g sound like p, t, k: gelb, Hund, Tag.
+--- summary.de
+• Am Wortanfang: p, t, k behaucht (Pass, Tank, Kasse); b, d, g weich, ohne Hauch (Bass, Dank, Gasse).
+• Am Wort- oder Silbenanfang ist g immer [g]: Gemüse.
+• Am Wortende klingen b, d, g wie p, t, k: gelb, Hund, Tag.
+--- table
+Wort | Anfang | so klingt es
+Pass | p | stark, mit Hauch
+Bass | b | weich, ohne Hauch
+Tank | t | stark, mit Hauch
+Dank | d | weich, ohne Hauch
+Kasse | k | stark, mit Hauch
+Gasse | g | weich, ohne Hauch
+Karten | k | stark, mit Hauch
+Garten | g | weich, ohne Hauch
+--- examples
+Hier ist mein Pass. | این گذرنامهٔ من است. | Here is my passport.
+Vielen Dank für den Tee! | خیلی ممنون بابت چای! | Thank you very much for the tea!
+Die Kasse ist dort links. | صندوق آنجا سمت چپ است. | The checkout is over there on the left.
+Wir backen am Sonntag einen Kuchen. | یکشنبه کیک می‌پزیم. | We're baking a cake on Sunday.
+Ich muss noch meinen Koffer packen. | هنوز باید چمدانم را ببندم. | I still have to pack my suitcase.
+Im Garten spielen die Kinder Karten. | بچه‌ها در باغ ورق بازی می‌کنند. | The children are playing cards in the garden.
+Kauf bitte Gemüse und Brot. | لطفاً سبزیجات و نان بخر. | Please buy vegetables and bread.
+Gestern war es sehr kalt. | دیروز هوا خیلی سرد بود. | Yesterday it was very cold.

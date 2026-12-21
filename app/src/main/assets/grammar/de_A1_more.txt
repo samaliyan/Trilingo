@@ -6,7 +6,7 @@ cat: other
 title.fa: الفبای آلمانی، هجی کردن و حرف بزرگ
 title.en: The alphabet, spelling and capital letters
 title.de: Das Alphabet, Buchstabieren und Großschreibung
-keys: Alphabet, ABC, alphabet, الفبا, حروف الفبا, اسم حروف, Buchstabe, Buchstaben, buchstabieren, spell, spelling, هجی, هجی کردن, Umlaut, Eszett, scharfes s, Großschreibung, Kleinschreibung, großschreiben, capital letter, capital letters, حرف بزرگ, حرف کوچک, Abkürzung, abbreviation, اختصار, Wie schreibt man das, Wie bitte, اسمم را چطور هجی کنم, حروف آلمانی چطور خوانده می‌شوند, چرا اسم‌ها با حرف بزرگ نوشته می‌شوند, کدام کلمه‌ها با حرف بزرگ
+keys: Alphabet, ABC, alphabet, الفبا, حروف الفبا, اسم حروف, Buchstabe, Buchstaben, buchstabieren, spell, spelling, هجی, هجی کردن, Umlaut, Eszett, scharfes s, Großschreibung, Kleinschreibung, großschreiben, capital letter, capital letters, حرف بزرگ, حرف کوچک, Abkürzung, abbreviation, اختصار, E-Mail-Adresse, E-Mail, ایمیل, at, ät, Punkt, Bindestrich, Unterstrich, Wie schreibt man das, Wie bitte, اسمم را چطور هجی کنم, حروف آلمانی چطور خوانده می‌شوند, چرا اسم‌ها با حرف بزرگ نوشته می‌شوند, کدام کلمه‌ها با حرف بزرگ
 words: buchstabieren, alphabet, buchstabe, umlaut, eszett, großschreibung
 see: de-gender-articles, de-pronouns-sein-haben, de-numbers
 --- fa
@@ -24,6 +24,8 @@ see: de-gender-articles, de-pronouns-sein-haben, de-numbers
 • اگر نفهمیدی: Wie bitte? / Noch einmal, bitte. / Langsam, bitte.
 
 اختصارها را حرف‌به‌حرف می‌خوانند و تکیه روی حرف آخر است: die EU (اِ-او)، der ICE (ای-تسه-اِ)، BMW (به-اِم-وه).
+
+نشانی ایمیل: @ را «ät» (اِت) می‌خوانند، نقطه را Punkt، خط تیره را Bindestrich و آندرلاین را Unterstrich. مثلاً sara.ahmadi@beispiel.de را این‌طور می‌گویند: sara Punkt ahmadi ät beispiel Punkt de.
 
 حرف بزرگ (Großschreibung): در آلمانی همه‌ی اسم‌ها (Nomen) با حرف بزرگ شروع می‌شوند، نه فقط اسم آدم‌ها و شهرها: der Tisch، die Pizza، das Wetter، Anna، Berlin. اول جمله و Sie (شمای مؤدبانه) هم بزرگ نوشته می‌شوند. فعل‌ها، صفت‌ها، ضمیرها (ich، du) و حرف‌های تعریف کوچک‌اند. ترفند: اگر بشود der، die یا das جلوی کلمه گذاشت، اسم است و با حرف بزرگ شروع می‌شود.
 
@@ -50,6 +52,8 @@ You need to spell (buchstabieren) in class, on the phone and at offices:
 
 Abbreviations are read letter by letter, with the stress on the last letter: die EU, der ICE, BMW (bay-em-VAY).
 
+E-mail addresses: @ is read "ät" (like English "at"), the dot is Punkt, the hyphen Bindestrich and the underscore Unterstrich. So sara.ahmadi@beispiel.de is said: sara Punkt ahmadi ät beispiel Punkt de.
+
 Capital letters (Großschreibung): in German every noun starts with a capital letter, not only names of people and towns: der Tisch, die Pizza, das Wetter, Anna, Berlin. The first word of a sentence and polite Sie are capitalised too. Verbs, adjectives, pronouns (ich, du) and articles are written in small letters. Trick: if you can put der, die or das in front of a word, it is a noun and gets a capital.
 
 Common mistake: writing nouns in small letters, as in English: ich trinke kaffee. → Ich trinke Kaffee.
@@ -74,6 +78,8 @@ Buchstabieren braucht man im Kurs, am Telefon und auf dem Amt:
 • Nicht verstanden? Wie bitte? / Noch einmal, bitte. / Langsam, bitte.
 
 Abkürzungen spricht man Buchstabe für Buchstabe, betont wird der letzte: die EU, der ICE, BMW.
+
+E-Mail-Adressen: @ = „ät“, . = Punkt, - = Bindestrich, _ = Unterstrich: sara.ahmadi@beispiel.de = sara Punkt ahmadi ät beispiel Punkt de.
 
 Großschreibung: Alle Nomen schreibt man groß, nicht nur Namen: der Tisch, die Pizza, das Wetter, Anna, Berlin. Auch der Satzanfang und die Höflichkeitsform Sie sind groß. Verben, Adjektive, Pronomen (ich, du) und Artikel schreibt man klein. Tipp: Passt der, die oder das davor, ist das Wort ein Nomen.
 
@@ -135,6 +141,8 @@ Kommen *Sie* aus dem Iran? | شما اهل ایران هستید؟ | Are you fro
 Heute *komme* ich nicht. | امروز نمی‌آیم. | I'm not coming today.
 Der *ICE* fährt nach Berlin. | قطار سریع‌السیر ICE به برلین می‌رود. | The ICE goes to Berlin.
 Mein Name ist Müller, mit *Doppel-L*. | فامیلی‌ام مولر است، با دو تا L. | My name is Müller, with a double L.
+Wie ist Ihre *E-Mail-Adresse*? | نشانی ایمیلتان چیست؟ | What's your e-mail address?
+Anna-Lena schreibt man mit *Bindestrich*. | Anna-Lena را با خط تیره می‌نویسند. | Anna-Lena is written with a hyphen.
 
 === de-frequency
 level: A1
@@ -1024,8 +1032,8 @@ cat: pronouns
 title.fa: alle، viele، wenige و «Ich auch / Mir auch»
 title.en: alle, viele, wenige, and "Ich auch / Mir auch"
 title.de: alle, viele, wenige und „Ich auch / Mir auch“
-keys: alle, viele, wenige, nur wenige, alles, viel, wenig, all, everyone, everybody, many, a lot of, few, همه, خیلی‌ها, عده‌ی کمی, بیشتر, Umfrage, survey, نظرسنجی, Ich auch, Ich auch nicht, Mir auch, Mir auch nicht, Ich nicht, me too, me neither, من هم, من هم نه, من هم همین‌طور, فرق viel و viele, فرق alle و alles, فرق Ich auch و Mir auch
-words: alle, viele, wenige, alles, ich auch, mir auch, ich auch nicht, mir auch nicht
+keys: alle, viele, wenige, nur wenige, alles, viel, wenig, etwas, nichts, something, nothing, چیزی, هیچ‌چیز, فرق etwas و nichts, all, everyone, everybody, many, a lot of, few, همه, خیلی‌ها, عده‌ی کمی, بیشتر, Umfrage, survey, نظرسنجی, Ich auch, Ich auch nicht, Mir auch, Mir auch nicht, Ich nicht, me too, me neither, من هم, من هم نه, من هم همین‌طور, فرق viel و viele, فرق alle و alles, فرق Ich auch و Mir auch
+words: alle, viele, wenige, alles, etwas, nichts, ich auch, mir auch, ich auch nicht, mir auch nicht
 see: de-quantities, de-present-regular, de-gern-moegen, de-dative-verbs, de-indefinite-pronouns
 --- fa
 alle، viele و wenige برای گفتن «چند نفر» به کار می‌روند، مثلاً در نظرسنجی کلاس:
@@ -1041,6 +1049,8 @@ viele یا viel؟
 
 alle یا alles؟ alle یعنی «همه‌ی آدم‌ها» و فعلش جمع است. alles یعنی «همه‌چیز» و فعلش مفرد است: Alles ist gut. Alles klar!
 
+etwas یا nichts؟ etwas یعنی «یک چیزی» و nichts یعنی «هیچ‌چیز». nichts خودش منفی است، پس nicht لازم ندارد: Möchtest du etwas trinken? – Nein, danke, im Moment nichts. / Ich verstehe nichts.
+
 موافقت و مخالفت کوتاه:
 • جمله‌ی مثبت: Ich trinke gern Kaffee. – Ich auch. (من هم.) / Ich nicht. (من نه.)
 • جمله‌ی منفی: Ich habe keine Zeit. – Ich auch nicht. (من هم نه.) / Ich schon. (ولی من دارم.)
@@ -1052,6 +1062,8 @@ alle یا alles؟ alle یعنی «همه‌ی آدم‌ها» و فعلش جمع
 اشتباه رایج: ترجمه‌ی «من هم نه» کلمه‌به‌کلمه: Ich auch nein. → Ich auch nicht.
 
 اشتباه رایج: viel و viele: Ich habe viel Freunde. → Ich habe viele Freunde. و Ich habe viele Zeit. → Ich habe viel Zeit.
+
+اشتباه رایج: در فارسی «هیچ‌چیز نمی‌فهمم» دو منفی دارد، ولی در آلمانی nichts کافی است: Ich verstehe nicht nichts. → Ich verstehe nichts.
 
 نکته: جواب Me too! انگلیسی Mich auch نیست؛ بسته به جمله Ich auch یا Mir auch می‌شود.
 --- en
@@ -1068,6 +1080,8 @@ viele or viel?
 
 alle or alles? alle means "all people" and takes a plural verb. alles means "everything" and takes a singular verb: Alles ist gut. Alles klar!
 
+etwas or nichts? etwas means "something" and nichts means "nothing". nichts is already negative, so no nicht: Möchtest du etwas trinken? – Nein, danke, im Moment nichts. / Ich verstehe nichts.
+
 Short agreeing and disagreeing:
 • a positive sentence: Ich trinke gern Kaffee. – Ich auch. (Me too.) / Ich nicht. (I don't.)
 • a negative sentence: Ich habe keine Zeit. – Ich auch nicht. (Me neither.) / Ich schon. (I do.)
@@ -1079,6 +1093,8 @@ Common mistake: Persian «من هم» is the same for every sentence: Mir gefäl
 Common mistake: translating «من هم نه» word by word: Ich auch nein. → Ich auch nicht.
 
 Common mistake: viel and viele: Ich habe viel Freunde. → Ich habe viele Freunde. And Ich habe viele Zeit. → Ich habe viel Zeit.
+
+Common mistake: Persian «هیچ‌چیز نمی‌فهمم» has two negatives, but in German nichts is enough: Ich verstehe nicht nichts. → Ich verstehe nichts.
 
 Note: "Me too!" is not Mich auch; depending on the sentence it is Ich auch or Mir auch.
 --- de
@@ -1093,6 +1109,8 @@ viele oder viel? viele + zählbare Nomen im Plural (viele Freunde), viel + nicht
 
 alle oder alles? alle = alle Personen (Plural), alles = jede Sache (Singular): Alles ist gut. Alles klar!
 
+etwas oder nichts? Möchtest du etwas trinken? – Nein, danke, im Moment nichts. nichts ist schon negativ, also ohne nicht: Ich verstehe nichts.
+
 Kurze Reaktionen:
 • positiver Satz: Ich trinke gern Kaffee. – Ich auch. / Ich nicht.
 • negativer Satz: Ich habe keine Zeit. – Ich auch nicht. / Ich schon.
@@ -1105,22 +1123,27 @@ Typischer Fehler: wörtlich aus dem Persischen: Ich auch nein. → Ich auch nich
 
 Typischer Fehler: Ich habe viel Freunde. → Ich habe viele Freunde. Ich habe viele Zeit. → Ich habe viel Zeit.
 
+Typischer Fehler: doppelte Verneinung wie im Persischen: Ich verstehe nicht nichts. → Ich verstehe nichts.
+
 Hinweis: „Me too“ heißt nicht Mich auch, sondern Ich auch oder Mir auch.
 --- summary.fa
 • alle، viele، (nur) wenige + فعل جمع: Viele spielen Fußball.
 • viele Freunde ولی viel Zeit؛ alles (همه‌چیز) + فعل مفرد.
 • Ich trinke gern Tee. – Ich auch. / Ich nicht. Ich habe keine Zeit. – Ich auch nicht.
 • جمله با mir → Mir auch. / Mir auch nicht.
+• etwas (یک چیزی) ↔ nichts (هیچ‌چیز، بدون nicht): Ich verstehe nichts.
 --- summary.en
 • alle, viele, (nur) wenige + plural verb: Viele spielen Fußball.
 • viele Freunde but viel Zeit; alles (everything) + singular verb.
 • Ich trinke gern Tee. – Ich auch. / Ich nicht. Ich habe keine Zeit. – Ich auch nicht.
 • A sentence with mir → Mir auch. / Mir auch nicht.
+• etwas (something) ↔ nichts (nothing, without nicht): Ich verstehe nichts.
 --- summary.de
 • alle, viele, (nur) wenige + Verb im Plural: Viele spielen Fußball.
 • viele Freunde, aber viel Zeit; alles + Verb im Singular.
 • Ich trinke gern Tee. – Ich auch. / Ich nicht. Ich habe keine Zeit. – Ich auch nicht.
 • Satz mit mir → Mir auch. / Mir auch nicht.
+• etwas ↔ nichts (ohne nicht): Ich verstehe nichts.
 --- table
 Wort | wie viele? | Beispiel
 alle | 10 von 10 · همه | *Alle* sprechen Englisch.
@@ -1143,6 +1166,8 @@ Ich habe heute keine Zeit. – Ich auch *nicht*. | امروز وقت ندارم.
 Mir gefällt die Musik. – *Mir* auch! | از این موسیقی خوشم می‌آید. – من هم! | I like the music. – Me too!
 Mir geht es nicht so gut. – *Mir* auch nicht. | حالم خیلی خوب نیست. – من هم همین‌طور. | I'm not feeling very well. – Me neither.
 Ich esse gern Fisch. – Ich *nicht*. | من ماهی دوست دارم. – من نه. | I like fish. – I don't.
+Möchten Sie *etwas* trinken? – Nein, danke, im Moment *nichts*. | چیزی برای نوشیدن میل دارید؟ – نه، ممنون، فعلاً هیچی. | Would you like something to drink? – No, thanks, nothing for now.
+Im Kühlschrank ist *nichts* mehr. | توی یخچال دیگر هیچی نیست. | There's nothing left in the fridge.
 
 === de-suggestions
 level: A1
@@ -1265,7 +1290,7 @@ cat: verbs
 title.fa: درد و بیماری: Mein Kopf tut weh، Ich habe Fieber
 title.en: Aches and illness: Mein Kopf tut weh, Ich habe Fieber
 title.de: Schmerzen und Krankheit: Mein Kopf tut weh, Ich habe Fieber
-keys: Gesundheit, health, سلامتی, krank, sick, ill, بیمار, مریض, Schmerzen, Schmerz, pain, ache, درد, wehtun, tut weh, tun weh, hurt, درد کردن, Kopfschmerzen, headache, سردرد, Bauchschmerzen, دل‌درد, Zahnschmerzen, دندان‌درد, Fieber, fever, تب, Husten, cough, سرفه, Schnupfen, erkältet, cold, سرماخوردگی, سرما خوردن, Körper, Körperteile, body, بدن, اعضای بدن, Arzt, doctor, دکتر, Gute Besserung, get well soon, سرم درد می‌کند به آلمانی, فرق tut و tun weh
+keys: Gesundheit, health, سلامتی, krank, sick, ill, بیمار, مریض, Schmerzen, Schmerz, pain, ache, درد, wehtun, tut weh, tun weh, tun, tue, tust, hurt, درد کردن, Kopfschmerzen, headache, سردرد, Bauchschmerzen, دل‌درد, Zahnschmerzen, دندان‌درد, Fieber, fever, تب, Husten, cough, سرفه, Schnupfen, erkältet, cold, سرماخوردگی, سرما خوردن, Körper, Körperteile, body, بدن, اعضای بدن, Arzt, doctor, دکتر, Gute Besserung, get well soon, سرم درد می‌کند به آلمانی, فرق tut و tun weh
 words: wehtun, weh, kopfschmerzen, bauchschmerzen, zahnschmerzen, halsschmerzen, fieber, husten, schnupfen, erkältet, krank, gute besserung
 see: de-possessive, de-plural, de-compound-nouns, de-separable-verbs, de-dative-verbs
 --- fa
@@ -1274,6 +1299,7 @@ see: de-possessive, de-plural, de-compound-nouns, de-separable-verbs, de-dative-
 • چند عضو (جمع) → tun: Meine Beine tun weh. (پاهایم درد می‌کنند.) Meine Augen tun weh.
 • mein برای der و das (mein Kopf، mein Bein)؛ meine برای die و جمع (meine Hand، meine Füße).
 • سؤال: Was tut weh? / Tut das weh? / Wo tut es weh?
+• خود tun (انجام دادن، کردن) هم فعل پرکاربردی است: ich tue، du tust، er/sie/es tut، wir tun، ihr tut، sie/Sie tun. مثلاً: Was tust du gegen Kopfschmerzen?
 
 شکل دیگر با اسم مرکب: عضو + Schmerzen (همیشه جمع و بدون حرف تعریف):
 • Ich habe Kopfschmerzen / Bauchschmerzen / Zahnschmerzen / Rückenschmerzen / Halsschmerzen.
@@ -1298,6 +1324,7 @@ To talk about pain, use wehtun (to hurt). It is a separable verb, so weh goes to
 • several (plural) → tun: Meine Beine tun weh. (My legs hurt.) Meine Augen tun weh.
 • mein for der and das words (mein Kopf, mein Bein); meine for die words and the plural (meine Hand, meine Füße).
 • Questions: Was tut weh? / Tut das weh? / Wo tut es weh?
+• tun itself (to do) is a common verb: ich tue, du tust, er/sie/es tut, wir tun, ihr tut, sie/Sie tun. For example: Was tust du gegen Kopfschmerzen?
 
 The other way, with a compound noun: body part + Schmerzen (always plural, no article):
 • Ich habe Kopfschmerzen / Bauchschmerzen / Zahnschmerzen / Rückenschmerzen / Halsschmerzen.
@@ -1322,6 +1349,7 @@ Schmerzen drückt man mit wehtun aus. Das Verb ist trennbar, weh steht am Ende. 
 • Plural → tun: Meine Beine tun weh. Meine Augen tun weh.
 • mein bei der und das (mein Kopf, mein Bein), meine bei die und im Plural (meine Hand, meine Füße).
 • Fragen: Was tut weh? / Tut das weh? / Wo tut es weh?
+• tun: ich tue, du tust, er/sie/es tut, wir tun, ihr tut, sie/Sie tun. Was tust du gegen Kopfschmerzen?
 
 Oder mit einem Kompositum: Körperteil + Schmerzen (immer Plural, ohne Artikel):
 • Ich habe Kopfschmerzen / Bauchschmerzen / Zahnschmerzen / Rückenschmerzen / Halsschmerzen.
@@ -1386,3 +1414,4 @@ Gute *Besserung*! | امیدوارم زود خوب شوی! | Get well soon!
 Meine Augen *tun* weh, ich bin sehr müde. | چشم‌هایم درد می‌کنند، خیلی خسته‌ام. | My eyes hurt, I'm very tired.
 Ich habe Husten und *Schnupfen*. | سرفه می‌کنم و آبریزش بینی دارم. | I have a cough and a runny nose.
 Ich gehe heute *zum Arzt*. | امروز پیش دکتر می‌روم. | I'm going to the doctor today.
+Was *tust* du gegen Husten? – Ich trinke Tee mit Honig. | برای سرفه چه کار می‌کنی؟ – چای با عسل می‌خورم. | What do you do for a cough? – I drink tea with honey.

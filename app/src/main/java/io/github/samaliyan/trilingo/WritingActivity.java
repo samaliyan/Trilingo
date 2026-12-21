@@ -118,7 +118,7 @@ public final class WritingActivity extends Activity {
             if (id == null) showList();
             else showTask(id);
         });
-        Net.init(this);
+        Net.start(this);
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {

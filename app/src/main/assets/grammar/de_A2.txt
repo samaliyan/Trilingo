@@ -1204,6 +1204,8 @@ see: de-dative, de-pronouns-cases, de-object-order
 
 در gefallen، schmecken، fehlen و wehtun، کسی که حس را دارد Dativ است و چیز فاعل است: Der Film gefällt mir (فیلم به نظرم خوب است). Mir tut der Kopf weh (سرم درد می‌کند). Du fehlst mir (دلم برایت تنگ شده).
 
+gefallen برای آدم‌ها هم به کار می‌رود؛ آن‌وقت کسی که از او خوشت می‌آید فاعل است و فعل با او صرف می‌شود: ich gefalle، du gefällst، er/sie/es gefällt. مثلاً: Du gefällst mir. (از تو خوشم می‌آید.)
+
 در جمله‌های بی‌فاعلِ حسی هم شخص Dativ است: Mir ist kalt (سردم است)، Mir ist schlecht (حالم بد است)، Es geht mir gut (حالم خوب است).
 
 بعضی فعل‌ها دو مفعول دارند: آدم در Dativ و چیز در Akkusativ: geben، schenken، zeigen، bringen، erklären، schicken: Ich zeige dir die Stadt.
@@ -1222,6 +1224,8 @@ Common ones: helfen, danken, antworten, gratulieren, glauben, folgen, gehören, 
 
 With gefallen, schmecken, fehlen and wehtun the person who feels it is dative and the thing is the subject: Der Film gefällt mir (I like the film). Mir tut der Kopf weh (my head hurts). Du fehlst mir (I miss you).
 
+gefallen is also used for people; then the person who is liked is the subject and the verb agrees with them: ich gefalle, du gefällst, er/sie/es gefällt. For example: Du gefällst mir. (I like you.)
+
 In impersonal sentences about feelings the person is dative too: Mir ist kalt (I'm cold), Mir ist schlecht (I feel sick), Es geht mir gut (I'm fine).
 
 Some verbs have two objects: the person in the dative, the thing in the accusative: geben, schenken, zeigen, bringen, erklären, schicken: Ich zeige dir die Stadt.
@@ -1235,6 +1239,8 @@ Common mistake: when the thing is plural, the verb is plural too: Die Schuhe gef
 Note: fragen and anrufen take the accusative, although Persian says "ask from someone" and "call to someone": Ich frage dich. Ich rufe dich an.
 --- de
 Verben mit Dativobjekt: helfen, danken, antworten, gratulieren, glauben, folgen, gehören, gefallen, schmecken, passen, fehlen, wehtun, leidtun. Bei gefallen, schmecken, fehlen ist die Person im Dativ.
+
+gefallen auch mit Personen als Subjekt: ich gefalle, du gefällst, er/sie/es gefällt. Du gefällst mir.
 
 Auch in unpersönlichen Ausdrücken steht die Person im Dativ: Mir ist kalt. Mir ist schlecht. Es geht mir gut. Verben wie geben, schenken, zeigen, bringen, erklären haben ein Dativobjekt (Person) und ein Akkusativobjekt (Sache).
 
@@ -1276,6 +1282,7 @@ Die Hose *passt* *mir* nicht. | شلوار اندازه‌ام نیست. | The t
 *Mir* ist kalt. | سردم است. | I'm cold.
 Ich *gratuliere* *dir* zum Geburtstag! | تولدت را تبریک می‌گویم! | Happy birthday!
 Bitte *antworten* Sie *mir* bald. | لطفاً زود به من جواب بدهید. | Please answer me soon.
+Du *gefällst* *mir*. | از تو خوشم می‌آید. | I like you.
 
 === de-reflexive-verbs
 level: A2

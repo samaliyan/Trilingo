@@ -1322,6 +1322,11 @@
     <string name="lesson_guess_title">Guess, then see why</string>
     <string name="lesson_guess_note">You haven\'t learned this yet: just guess. It doesn\'t count.</string>
     <string name="lesson_guess_see_why">Let\'s see why</string>
+    <string name="lesson_guess_title_fa">اول حدس بزن، بعد ببین چرا</string>
+    <string name="lesson_guess_note_fa">این را هنوز یاد نگرفته‌ای؛ فقط حدس بزن. حساب نمی‌شود. حدس زدن پیش از درس کمک می‌کند درس بهتر در ذهنت بماند.</string>
+    <string name="lesson_guess_why_fa">ببینیم چرا</string>
+    <string name="lesson_guess_teach">Teach me first</string>
+    <string name="lesson_guess_teach_fa">اول درس بده</string>
     <string name="lesson_now_you">Now you</string>
     <string name="lesson_now_you_task">Write one sentence about yourself in %1$s with this rule.</string>
     <string name="lesson_now_you_hint">Your sentence</string>
@@ -1373,6 +1378,15 @@
     <string name="shadow_from_task">Say this sentence aloud from its meaning. Then you hear it and see how close you were.</string>
     <string name="shadow_sound_tip">Sound tip for “%1$s”: %2$s</string>
     <string name="shadow_practise_sound">Practise %1$s</string>
+    <string name="shadow_from_task_alone">Say this sentence aloud from its meaning. Then tap Show me to see and hear it.</string>
+    <string name="shadow_no_recognizer_alone">Speech recognition is not available on this phone, so your speech cannot be scored. Say each sentence aloud, then compare it with the voice.</string>
+    <string name="shadow_show_me">Show me</string>
+    <string name="shadow_show_me_desc">Show and play the sentence</string>
+    <string name="shadow_said_it">I said it</string>
+    <string name="shadow_said_n">You said %1$d of %2$d sentences aloud.</string>
+    <string name="phrases_say_fa">Say from Persian</string>
+    <string name="phrases_say_meaning">Say from the meaning</string>
+    <string name="phrases_say_desc">Say the sentences of this situation from their meaning, one by one: then hear each one and see how close you were</string>
     <!-- Listen and write: asked again -->
     <string name="dictation_again_n">Once more · %1$d</string>
     <string name="dictation_hint">Hint: %1$s</string>
@@ -1383,6 +1397,9 @@
     <string name="learn_gender_tip">Gender tip</string>
     <string name="learn_ask_gap_choose">Which word fills the gap?</string>
     <string name="learn_ask_gap_write">Type the missing %1$s word</string>
+    <string name="learn_ask_gap_choose_two">Which two words fill the gaps?</string>
+    <string name="learn_ask_gap_write_two">Type the two missing %1$s words</string>
+    <string name="learn_type_two_parts">Both words, in order</string>
     <string name="learn_gap_desc">Sentence with a gap: %1$s</string>
     <string name="learn_ask_listen">Listen: what does it mean?</string>
     <string name="learn_listen_again">Listen again</string>
