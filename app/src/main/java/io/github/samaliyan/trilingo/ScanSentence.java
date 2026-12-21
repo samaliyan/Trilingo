@@ -121,8 +121,9 @@ final class ScanSentence {
         return spaced == null ? "" : spaced.replaceAll("^[^\\p{L}]+|[^\\p{L}]+$", "");
     }
 
+    /** {@code w} as a whole word: no letter right before or after it (a digit may be: "3Kinder" from a photo). */
     private static Pattern whole(String w) {
-        return Pattern.compile("(?<![\\p{L}\\p{N}])" + Pattern.quote(w) + "(?![\\p{L}\\p{N}])",
+        return Pattern.compile("(?<!\\p{L})" + Pattern.quote(w) + "(?!\\p{L})",
                 Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     }
 

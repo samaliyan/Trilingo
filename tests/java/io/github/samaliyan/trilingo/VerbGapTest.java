@@ -492,6 +492,14 @@ public class VerbGapTest {
         eq("hat … gekauft", form("Er hat am 1. Mai ein Auto gekauft.", "kaufen"), "am 1. Mai in a Perfekt");
         // denn in a question
         eq("bist … gewesen", form("Wo bist du denn gewesen?", "sein"), "denn in a question");
+        eq("ist … gekommen", form("Er ist nicht gekommen denn er war krank.", "kommen"), "denn without a comma joins two clauses");
+        eq("Hast … gegessen", form("Hast du denn schon gegessen?", "essen"), "denn in a yes/no question");
+        eq("bist … gekommen", form("Am 3. Mai bist du denn gekommen?", "kommen"), "a question after an ordinal's dot");
+        eq("hast … gemacht", form("Was hast du denn gemacht!?", "machen"), "denn in a question ending !?");
+        eq("habe … vermisst", form("Ich habe ihn mehr denn je vermisst.", "vermissen"), "mehr denn je: than, no new clause");
+        eq("ist … gekommen", form("Er ist denn doch gekommen.", "kommen"), "denn doch: a particle");
+        eq("bist … gewesen", form("Wo bist du denn gewesen", "sein"), "a question without its ?: denn before no subject");
+        eq("ist … gekommen", form("Er ist nicht gekommen denn er war krank", "kommen"), "no end sign: denn before a subject");
         eq("hast … gemacht", form("Was hast du denn gemacht?", "machen"), "denn: hast … gemacht");
         eq("Rufst … an", form("Rufst du denn morgen an?", "anrufen"), "denn: a split verb");
         eq(null, form("Ich habe Hunger, denn ich habe nicht gegessen und gekauft.", "kaufen"), "denn after a comma: still a new clause");

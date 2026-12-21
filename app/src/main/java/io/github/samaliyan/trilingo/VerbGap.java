@@ -84,9 +84,8 @@ final class VerbGap {
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+(?:['’\\-][\\p{L}\\p{N}]+)*");
 
     /**
-     * Words that start a new clause of their own (the particle or participle before them closes one). Not
-     * "denn": after a comma (where it joins clauses the comma already ends one) or a particle in a question
-     * ("Wo bist du denn gewesen?").
+     * Words that start a new clause of their own (the particle or participle before them closes one). "denn"
+     * too, but not in a question, where it is a particle ("Wo bist du denn gewesen?"): see {@link #dennJoins}.
      */
     private static final Set<String> JOINS = new HashSet<>(Arrays.asList("und", "oder", "aber", "sondern"));
     /** Of {@link #JOINS}, the ones that may join two nouns in one clause ("Ich habe Brot und Milch gekauft"). */
@@ -144,9 +143,55 @@ final class VerbGap {
             String text = sentence.substring(at.get(k)[0], at.get(k)[1]);
             if (k > 0 && breaks.get(k)) clause++;
             else if (k > 0 && JOINS.contains(text.toLowerCase(Locale.ROOT)) && !nounJoin(sentence, at, breaks, starts, k)) clause++;
+            else if (k > 0 && text.equalsIgnoreCase("denn") && dennJoins(sentence, at, k)) clause++;
             out.add(new Tok(at.get(k)[0], at.get(k)[1], text, clause, starts.get(k)));
         }
         return out;
+    }
+
+    /** Words a clause after "denn" often starts with (its subject). */
+    private static final Set<String> SUBJECTS = new HashSet<>(Arrays.asList("ich", "du", "er", "sie", "es", "wir",
+            "ihr", "man", "der", "die", "das", "mein", "meine", "dein", "deine", "sein", "seine", "unser", "unsere",
+            "ein", "eine"));
+
+    /**
+     * Whether "denn" (word {@code k}) joins two clauses, also without a comma ("Er ist nicht gekommen denn er war
+     * krank"), and is no particle: not in a question ("Wo bist du denn gewesen?"), not "mehr denn je" (than),
+     * not "denn doch". Where the sentence has no end sign, only when a subject follows.
+     */
+    private static boolean dennJoins(String s, List<int[]> at, int k) {
+        if (k + 1 >= at.size()) return false;
+        String before = s.substring(at.get(k - 1)[0], at.get(k - 1)[1]).toLowerCase(Locale.ROOT);
+        String after = s.substring(at.get(k + 1)[0], at.get(k + 1)[1]);
+        String low = after.toLowerCase(Locale.ROOT);
+        if (low.equals("je") || low.equals("doch")) return false;
+        if (before.equals("mehr") || before.equals("eher") || before.equals("weniger") || before.equals("lieber")) return false;
+        int end = endSign(s, at.get(k)[1]);
+        if (end == '?') return false;
+        if (end != 0) return true;
+        return SUBJECTS.contains(low) || Character.isUpperCase(after.codePointAt(0));
+    }
+
+    /**
+     * How the sentence going on at {@code from} ends: '?' when its run of end signs has a question mark (also "!?"),
+     * '.' or '!' otherwise, 0 when the text ends without one. A dot after a number of one or two digits ("am 3.
+     * Mai") or of an ellipsis does not end it.
+     */
+    private static char endSign(String s, int from) {
+        for (int i = from; i < s.length(); i++) {
+            char c = s.charAt(i);
+            boolean ends = c == '?' || c == '!' || c == '.' && !(Character.isDigit(s.charAt(i - 1)) && ordinal(s, i))
+                    && !(i + 1 < s.length() && s.charAt(i + 1) == '.') && !(i > 0 && s.charAt(i - 1) == '.');
+            if (!ends) continue;
+            int j = i;
+            boolean q = false;
+            while (j < s.length() && "?!.".indexOf(s.charAt(j)) >= 0) {
+                if (s.charAt(j) == '?') q = true;
+                j++;
+            }
+            return q ? '?' : c;
+        }
+        return 0;
     }
 
     /** Whether the number ending at {@code end} has one or two digits (its dot is an ordinal's: "am 3. Mai"). */

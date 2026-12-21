@@ -77,6 +77,8 @@ public final class ScanSentenceTest {
         List<Integer> z = Arrays.asList(0);
         eq("Das Haus ist alt.", ScanSentence.sentence(door, z, 0, "Haus", 0, Lang.DE), "Haus-Tür is not Haus");
         eq("Die Haus-Tür ist zu.", ScanSentence.sentence(door, z, 0, "Haus-Tür", 0, Lang.DE), "the joined word itself");
+        List<String> glued = Arrays.asList("Wir haben 3Kinder und einen Hund.");
+        eq("Wir haben 3Kinder und einen Hund.", ScanSentence.sentence(glued, z, 0, "Kinder", 0, Lang.DE), "a digit glued to the word by the photo");
         eq("Das Haus, das alt ist, steht hier.", ScanSentence.sentence(Arrays.asList("Der Haus-Schlüssel liegt hier. Das Haus, das alt ist, steht hier."),
                 z, 0, "Haus", 0, Lang.DE), "a sign after the word: the word as the photo has it");
         eq("Das (Haus) ist alt.", ScanSentence.sentence(Arrays.asList("Die Haus-Tür ist zu. Das (Haus) ist alt."), z, 0, "Haus", 0, Lang.DE),

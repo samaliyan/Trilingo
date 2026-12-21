@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.91 — 2026-12-21
+
+- **Pictures**: a word whose kept picture no longer downloads is looked up again at once, instead of trying the old picture every time its card is shown.
+- **Verbs in two parts**: a sentence with "denn" and no comma before it ("Er ist nicht gekommen denn er war krank") now gets the two-part gap too.
+- **Scan**: a word stuck to a number in the photo ("3Kinder") is saved with its sentence too.
+
 ## 1.90 — 2026-12-21
 
 - **Pictures stay on your phone**: the picture chosen for each word and the picture itself are kept (up to about 60 MB, the least used go first), so a word seen before shows its picture at once, also offline, without searching again. Clear history removes them too.

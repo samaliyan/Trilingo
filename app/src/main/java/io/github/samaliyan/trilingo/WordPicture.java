@@ -77,6 +77,11 @@ final class WordPicture {
      * until the app runs again, and not written into the file. Main thread only.
      */
     private static final java.util.Set<String> NONE_THIS_RUN = new java.util.HashSet<>();
+    /**
+     * Kept addresses that gave no picture in this app run (a refusal, not a picture): not downloaded again each
+     * time the card is shown, the word is looked for instead. Main thread only.
+     */
+    private static final java.util.Set<String> DEAD_THIS_RUN = new java.util.HashSet<>();
     /** Whether the file was read into {@link #KEPT} (or could not be); what waits for that. Main thread only. */
     private static boolean loaded;
     private static final java.util.List<Runnable> WAITING = new java.util.ArrayList<>();
@@ -274,6 +279,7 @@ final class WordPicture {
     static void forget() {
         KEPT.clear();
         NONE_THIS_RUN.clear();
+        DEAD_THIS_RUN.clear();
         dirty = false;
         savePending = false;
         Net.MAIN.removeCallbacks(SAVE);
@@ -327,13 +333,17 @@ final class WordPicture {
             }
         }
         // offline: only a kept address is tried (its picture may be kept on the phone); no search
-        if (!online && seen == null || !LOADING.add(key)) return;
-        String keptUrl = seen == null ? null : seen.address, keptSource = seen == null ? null : seen.source;
+        // a kept address that gave no picture a moment ago: not tried again in this app run
+        boolean dead = seen != null && DEAD_THIS_RUN.contains(seen.address);
+        if (!online && (seen == null || dead) || !LOADING.add(key)) return;
+        String keptUrl = seen == null || dead ? null : seen.address, keptSource = keptUrl == null ? null : seen.source;
         int gen = GEN.get();
+        java.util.concurrent.atomic.AtomicBoolean keptFailed = new java.util.concurrent.atomic.AtomicBoolean();
         Net.run(() -> {
             if (keptUrl != null) {
                 Object[] r = download(keptUrl, keptSource);
                 if (!WordOfDay.NONE.equals(r[1])) return r;
+                keptFailed.set(true);
                 // offline: nothing learned (not "none"), no search
                 if (!online) return new Object[]{null, null, ""};
                 // the kept address gives no picture now: looked for again
@@ -346,6 +356,10 @@ final class WordPicture {
             return find(l);
         }, (r, err) -> {
             LOADING.remove(key);
+            // the kept address gave no picture: not tried again in this run, unless the search found it working
+            boolean works = r != null && r[0] != null && r[1] != null;
+            if (keptFailed.get() && gen == GEN.get() && !(works && keptUrl.equals(r[1]))) DEAD_THIS_RUN.add(keptUrl);
+            if (works) DEAD_THIS_RUN.remove((String) r[1]);
             // no internet (also offline without the picture kept), or a source did not answer: later
             if (r == null || r[1] == null) return;
             // kept (a new search's answer; the kept address downloaded again keeps its time), unless Clear history
