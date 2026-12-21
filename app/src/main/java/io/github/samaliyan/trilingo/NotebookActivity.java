@@ -642,7 +642,7 @@ public final class NotebookActivity extends Activity {
         TextView st = ui.text(14, statusColor(w), Ui.MEDIUM);
         long now = System.currentTimeMillis();
         st.setText(w.isNew() ? status(w, now) : getString(R.string.status_line, status(w, now),
-                getResources().getQuantityString(R.plurals.reviewed_n, w.reps, w.reps)));
+                getResources().getQuantityString(R.plurals.times_reviewed_n, w.reps, w.reps)));
         st.setPadding(ui.dp(6), 0, ui.dp(6), 0);
         s.body.addView(st, Page.full(ui.dp(12), 0));
         PracticeActivity.Flow actions = new PracticeActivity.Flow(this, ui.dp(8));

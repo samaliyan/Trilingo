@@ -558,7 +558,7 @@
     <string name="status_back_in">Back in %1$s</string>
     <string name="status_learned">Learned · back in %1$s</string>
     <string name="status_line">%1$s · %2$s</string>
-    <plurals name="reviewed_n">
+    <plurals name="times_reviewed_n">
         <item quantity="one">reviewed once</item>
         <item quantity="other">reviewed %d times</item>
     </plurals>
