@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Search bar and three buttons on top; three recent-word slots that WidgetProvider shows when the widget is tall enough. -->
+<!-- Search bar and three buttons on top; the word of the day and three recent-word slots that WidgetProvider shows when the widget is tall enough. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -35,34 +35,18 @@
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_search" />
 
-            <!-- "Translate", and under it the word of the day with its translation -->
-            <LinearLayout
+            <!-- "Translate" (the word of the day has a row of its own below, when the widget is taller) -->
+            <TextView
+                android:id="@+id/hint"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/hint"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="@string/widget_hint"
-                    android:textColor="@color/widget_sub"
-                    android:textSize="15sp" />
-
-                <TextView
-                    android:id="@+id/daily"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textColor="@color/widget_accent"
-                    android:textSize="12sp"
-                    android:visibility="gone" />
-            </LinearLayout>
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/widget_hint"
+                android:textColor="@color/widget_sub"
+                android:textSize="15sp" />
 
         </LinearLayout>
 
@@ -110,6 +94,11 @@
         android:layout_height="4dp"
         android:visibility="gone" />
 
+    <!-- The app's word of the day (as on Translate's home page), when the app has chosen it today -->
+    <LinearLayout android:id="@+id/row0" style="@style/WidgetRow">
+        <TextView android:id="@+id/word0" style="@style/WidgetWord" android:textColor="@color/widget_accent" />
+        <TextView android:id="@+id/meaning0" style="@style/WidgetMeaning" />
+    </LinearLayout>
     <LinearLayout android:id="@+id/row1" style="@style/WidgetRow">
         <TextView android:id="@+id/word1" style="@style/WidgetWord" />
         <TextView android:id="@+id/meaning1" style="@style/WidgetMeaning" />

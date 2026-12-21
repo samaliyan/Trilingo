@@ -1748,6 +1748,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // ticked); a pronoun's or a conjunction's photo is of its letters on a sign
         boolean picturable = WordOfDay.picturable(kind);
         String cardKey = day + "|" + learning.code + "|" + word;
+        // the search widget shows the same word of the day (with its article and first translation)
+        String article = noun != null ? ReviewModes.articleOf(word, Lexicon.nouns()) : null;
+        WidgetProvider.keepDayWord(this, day, learning, word, article != null ? article + " " + word : word,
+                l == null ? "" : WidgetProvider.meaning(l, store.shownTranslations()));
         if (compact && !DayMemory.shown(store.dailyOpen(), cardKey)) return wordOfDayLine(word, learning, level, noun, cardKey);
 
         LinearLayout card = new LinearLayout(this);

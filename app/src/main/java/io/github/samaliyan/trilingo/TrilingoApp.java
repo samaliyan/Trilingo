@@ -34,13 +34,32 @@ public final class TrilingoApp extends Application {
 
             @Override public void onActivityCreated(android.app.Activity a, android.os.Bundle saved) { }
 
-            @Override public void onActivityStarted(android.app.Activity a) { }
+            /** Screens of the app in view: at 0 the app went to the background. */
+            private int started;
+            private final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+
+            @Override public void onActivityStarted(android.app.Activity a) {
+                started++;
+            }
 
             @Override public void onActivityResumed(android.app.Activity a) { }
 
             @Override public void onActivityPaused(android.app.Activity a) { }
 
-            @Override public void onActivityStopped(android.app.Activity a) { }
+            @Override public void onActivityStopped(android.app.Activity a) {
+                started = Math.max(0, started - 1);
+                // the app left: the widgets show what changed in it (a review, a lesson's words, a story's
+                // saved words …), whichever screen changed it; a moment later, so a screen opened meanwhile
+                // (a turn of the phone, the next screen) does not count as leaving
+                if (started == 0) {
+                    main.removeCallbacks(widgets);
+                    main.postDelayed(widgets, 1500);
+                }
+            }
+
+            private final Runnable widgets = () -> {
+                if (started == 0) WidgetProvider.updateAll(TrilingoApp.this);
+            };
 
             @Override public void onActivitySaveInstanceState(android.app.Activity a, android.os.Bundle out) { }
         });

@@ -848,8 +848,16 @@ public final class ResolveTest {
         recent.add(lookup("I have a very long sentence here", Lang.EN, "Ich habe", "من"));
         recent.add(lookup("Baum", Lang.DE, "tree", "درخت"));
 
-        eq(null, WordCards.ofTheDay(nb, new ArrayList<>(), now), "no word of the day without words");
-        ok(WordCards.ofTheDay(nb, recent, now) != null, "a recent word as the word of the day");
+        // the search widget's row: the app's word of the day, only on its day
+        long today = Progress.day(now);
+        String rec = WordCards.dayRecord(today, Lang.DE, "krankenwagen", "der Krankenwagen", "ambulance\nmore");
+        eq("der Krankenwagen", WordCards.dayRow(rec, today)[1], "the word as shown, with its article");
+        eq("ambulance", WordCards.dayRow(rec, today)[2], "the first line of the meaning");
+        eq("de", WordCards.dayRow(rec, today)[3], "its language");
+        eq(null, WordCards.dayRow(rec, today + 1), "yesterday's word is not shown");
+        eq("a b", WordCards.dayRow(WordCards.dayRecord(today, Lang.DE, "a\tb", "a", ""), today)[0], "a tab does not break the record");
+        eq("", WordCards.dayRecord(today, Lang.DE, "", "x", "y"), "no word, no record");
+        eq(null, WordCards.dayRow("garbage", today), "a damaged record");
         WordCards.Pick p = WordCards.pick(nb, new ArrayList<>(), now, null, false);
         eq(WordCards.EMPTY, p.mode, "nothing saved, nothing recent: the empty card");
         p = WordCards.pick(nb, recent, now, null, false);

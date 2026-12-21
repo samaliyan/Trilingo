@@ -27,9 +27,10 @@ import android.widget.Toast;
 import java.util.Locale;
 
 /**
- * The small translation panel the bubble opens over the current app: it takes the copied text, shows it in
- * the two other languages (saved words and the built-in dictionary at once, then the translation service),
- * and offers listen, copy and "Open in Trilingo". Tap outside or Back to close.
+ * The small translation panel the bubble, the widget and the text menu open over the current app: it takes
+ * the copied (or sent) text, shows it in the two other languages (saved words and the built-in dictionary at
+ * once, then the translation service), and offers the language to read it as, Save, listen, copy and "Open
+ * in Trilingo". The word looked up goes into Recent, as in the app. Tap outside or Back to close.
  */
 public final class BubbleActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -53,6 +54,17 @@ public final class BubbleActivity extends Activity {
     static final String EXTRA_WORD = "word";
     private volatile int generation;
     private final Runnable typed = () -> translate(false);
+    /** The language the text is read as (the chip in the header); null: found out from the text. */
+    private Lang forced;
+    private TextView langChip;
+    private ImageButton star;
+    /** The text {@link #shown} was looked up for, and the lookup last kept in Recent. */
+    private String shownFor;
+    private Lookup kept;
+    /** A result left on screen for a moment while typing is kept in Recent, as the app keeps it. */
+    private final Runnable keepIdle = this::keepShown;
+    private int keyboardRequest;
+    private boolean keyboardUp;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -78,9 +90,27 @@ public final class BubbleActivity extends Activity {
 
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        TextView name = ui.line(13, ui.accent, Ui.MEDIUM);
-        name.setText(R.string.app_name);
-        head.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        // the language to read the text as: Auto, English, German, Persian (a word such as "Gift", "also" or
+        // "Rock" is in more than one)
+        langChip = ui.line(13, ui.accent, Ui.MEDIUM);
+        langChip.setGravity(Gravity.CENTER_VERTICAL);
+        langChip.setBackground(ui.ripple(ui.round(ui.accentSoft, 16), 16));
+        langChip.setPadding(ui.dp(12), 0, ui.dp(12), 0);
+        langChip.setOnClickListener(v -> {
+            forced = forced == null ? Lang.EN : forced == Lang.EN ? Lang.DE : forced == Lang.DE ? Lang.FA : null;
+            showLang();
+            handler.removeCallbacks(typed);
+            translate(false);
+        });
+        showLang();
+        head.addView(langChip, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
+        head.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        // Save, as the app's star: a word looked up over another app goes into the saved words at once
+        star = ui.iconButton(Icons.Kind.STAR, ui.sub, getString(R.string.save_word));
+        star.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));
+        star.setOnClickListener(v -> toggleSave());
+        star.setVisibility(View.GONE);
+        head.addView(star, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         ImageButton paste = ui.iconButton(Icons.Kind.PASTE, ui.sub, getString(R.string.paste));
         paste.setOnClickListener(v -> {
             String t = clipboard();
@@ -97,7 +127,8 @@ public final class BubbleActivity extends Activity {
 
         input = new EditText(this);
         input.setId(R.id.bubble_input);
-        input.setHint(R.string.bubble_hint_input);
+        // from the widget's search bar nothing copied is read: "Type a word", as in the app
+        input.setHint(getIntent() != null && getIntent().getBooleanExtra(EXTRA_TYPE, false) ? R.string.input_hint : R.string.bubble_hint_input);
         input.setHintTextColor(ui.sub);
         input.setTextColor(ui.text);
         ui.textSize(input, 19);
@@ -114,6 +145,7 @@ public final class BubbleActivity extends Activity {
             @Override public void afterTextChanged(Editable s) {
                 generation++;       // an answer still on its way is for the text before
                 handler.removeCallbacks(typed);
+                handler.removeCallbacks(keepIdle);
                 handler.postDelayed(typed, 450);
             }
         });
@@ -136,10 +168,17 @@ public final class BubbleActivity extends Activity {
 
         results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
-        card.addView(results);
+        // the results scroll: copied paragraphs, or synonyms in two languages with the keyboard up, made the
+        // card taller than the screen and cut off its end and "Open in Trilingo" (its weight lets it shrink to
+        // the room left; it is as tall as its content otherwise)
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.addView(results, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        card.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
         TextView open = ui.pill(getString(R.string.open_in_app), false);
         open.setOnClickListener(v -> {
+            handler.removeCallbacks(keepIdle);
             String t = Text.clean(input.getText().toString());
             Intent it = MainActivity.internal(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             if (!t.isEmpty()) it.putExtra(MainActivity.EXTRA_TEXT, t);
@@ -153,7 +192,7 @@ public final class BubbleActivity extends Activity {
 
         int side = ui.sidePadding(560, 12);
         FrameLayout.LayoutParams cp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
-        cp.setMargins(side, 0, side, ui.dp(16));
+        cp.setMargins(side, ui.dp(48), side, ui.dp(16));     // some of the screen above stays, to tap and close
         scrim.addView(card, cp);
         setContentView(scrim);
         Feel.appear(card);
@@ -195,10 +234,60 @@ public final class BubbleActivity extends Activity {
         if (!t.isEmpty() && !t.equals(Text.clean(input.getText().toString()))) setText(t);
         else if (t.isEmpty() && (typing || input.getText().length() == 0)) {
             if (typing) input.selectAll();
-            input.requestFocus();
-            android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
-            if (im != null) im.showSoftInput(input, android.view.inputmethod.InputMethodManager.SHOW_IMPLICIT);
+            openKeyboard();
         }
+    }
+
+    /**
+     * Opens the keyboard, asking again for a few seconds until it is up (Android 8 left the field with a
+     * cursor and no keyboard after one implicit request); once it was up, closing it is the user's choice.
+     */
+    private void openKeyboard() {
+        input.requestFocus();
+        int req = ++keyboardRequest;
+        keyboardUp = false;
+        for (int ms : new int[]{0, 300, 800, 1500, 2500, 4000}) input.postDelayed(() -> askKeyboard(req), ms);
+    }
+
+    private void askKeyboard(int req) {
+        if (isFinishing() || req != keyboardRequest || keyboardUp || !input.hasFocus()) return;
+        if (keyboardVisible()) {
+            keyboardUp = true;
+            return;
+        }
+        android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (im != null) im.showSoftInput(input, 0);
+    }
+
+    private boolean keyboardVisible() {
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.view.WindowInsets wi = input.getRootWindowInsets();
+            return wi != null && wi.isVisible(android.view.WindowInsets.Type.ime());
+        }
+        View root = getWindow().getDecorView();
+        android.graphics.Rect r = new android.graphics.Rect();
+        root.getWindowVisibleDisplayFrame(r);
+        int h = root.getRootView().getHeight();
+        return h > 0 && h - r.bottom > h / 5;
+    }
+
+    /** The language chip: "Auto ▾" or the language chosen. */
+    private void showLang() {
+        String name = forced == null ? getString(R.string.auto) : forced.label;
+        langChip.setText(name + " \u25BE");
+        langChip.setContentDescription(getString(R.string.bubble_lang_desc, name));
+    }
+
+    @Override protected void onPause() {
+        super.onPause();
+        // closed (Back, a tap outside, the close button, Home): the word on screen goes into Recent
+        if (isFinishing()) keepShown();
+    }
+
+    @Override protected void onStop() {
+        super.onStop();
+        // left without closing (another app came over it): kept too, as the app keeps a word it is left on
+        keepShown();
     }
 
     @Override protected void onDestroy() {
@@ -240,31 +329,35 @@ public final class BubbleActivity extends Activity {
     private void translate(boolean save) {
         String typed = Text.clean(input.getText().toString());
         int g = ++generation;
-        // the same reading as the main screen: numbers, umlauts, compound typos, language
-        Resolver.Prepared prep = Lexicon.resolver().prepare(typed, null, null);
+        // the same reading as the main screen: numbers, umlauts, compound typos, language (or the one chosen)
+        Resolver.Prepared prep = Lexicon.resolver().prepare(typed, forced, null);
         String q = prep.text;
         if (q.isEmpty() || !Text.hasLetter(q)) {
             results.removeAllViews();
             busy.setVisibility(View.INVISIBLE);
+            shown = null;
+            showStar();
             return;
         }
         Lookup instant = history.find(q, prep.source);
         if (instant == null) instant = Lexicon.resolver().offline(prep, false, System.currentTimeMillis());
-        if (instant != null) show(instant);
+        if (instant != null) show(instant, null, typed);
         if (instant != null && !Dict.SERVICE.equals(instant.service) && !Compounds.SERVICE.equals(instant.service)
                 && !OnDevice.SERVICE.equals(instant.service)          // translated on the phone: asked again
                 && !(instant.sense.isEmpty() && store.stale(q))) {
             busy.setVisibility(View.INVISIBLE);
             if (save) keep(instant);
+            else handler.postDelayed(keepIdle, 2000);
             return;
         }
         final Lookup first = instant;
         busy.setVisibility(View.VISIBLE);
         int service = store.service();
+        Lang guess = prep.source != null ? prep.source : Lexicon.guessLatin(q);
         Net.POOL.execute(() -> {
             Lookup r = null;
             try {
-                r = engine.translate(q, prep.source != null ? prep.source : Lexicon.guessLatin(q), service, System.currentTimeMillis(),
+                r = engine.translate(q, guess, service, System.currentTimeMillis(),
                         () -> g == generation);        // typed on meanwhile: given up, the thread is free for the new text
             } catch (Engine.Failure | RuntimeException ignored) {
                 // shown below
@@ -276,30 +369,101 @@ public final class BubbleActivity extends Activity {
                 // translated on the phone: only when nothing richer (saved, dictionary) is on screen already
                 boolean phone = res != null && OnDevice.SERVICE.equals(res.service);
                 if (res != null && !MainActivity.echoes(res) && !(phone && first != null)) {
-                    show(res);
+                    show(res, null, typed);
                     store.fresh(q);
-                    if (save) keep(res);            // not while the word is still being typed
+                    if (save) keep(res);            // while the word is typed: once it has stayed a moment
+                    else handler.postDelayed(keepIdle, 2000);
                 } else if (first == null) {
                     Lookup any = Lexicon.resolver().offline(prep, true, System.currentTimeMillis());
                     // no answer and an inflected form (habe, Häuser, went): its base form's entry, said so
                     Lookup base = any == null && res == null && prep.number < 0
                             ? Lexicon.resolver().offlineBase(q, prep.source, System.currentTimeMillis()) : null;
-                    if (any != null) show(any);
-                    else if (base != null) show(base, getString(R.string.form_of, Text.clean(base.query), base.source.label));
+                    if (any != null) show(any, null, typed);
+                    else if (base != null) show(base, getString(R.string.form_of, Text.clean(base.query), base.source.label), typed);
                     else message(res == null ? getString(R.string.error_service) : getString(R.string.bubble_unknown));
+                } else if (save) {
+                    keepShown();                    // the saved word or dictionary entry stays on screen
+                } else {
+                    handler.postDelayed(keepIdle, 2000);
                 }
             });
         });
     }
 
     private void keep(Lookup l) {
+        kept = l;
         if (!store.saveHistory() || l.hasSuggestion()) return;
         history.add(l.withTime(System.currentTimeMillis()));
         WidgetProvider.updateAll(this);
     }
 
+    /**
+     * The result on screen into Recent, once: only a lookup of the whole text now in the field (not of a
+     * half-typed word still being looked up), not a "Did you mean" and not a base form shown for an
+     * inflected word.
+     */
+    private void keepShown() {
+        handler.removeCallbacks(keepIdle);
+        if (shown == null || shown == kept || shownHead != null || input == null) return;
+        if (!Text.clean(input.getText().toString()).equals(shownFor)) return;
+        keep(shown);
+    }
+
+    /** The star: shown for a result that can be saved, filled when its word is saved. */
+    private void showStar() {
+        if (star == null) return;
+        String word = shown == null || shown.hasSuggestion() || shownHead != null ? null : savedWord(shown);
+        star.setVisibility(word == null ? View.GONE : View.VISIBLE);
+        if (word == null) return;
+        boolean saved = Store.notebook(this).isSaved(shown.source, word);
+        star.setImageDrawable(Icons.of(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, saved ? ui.accent : ui.sub));
+        String d = getString(saved ? R.string.unsave_word : R.string.save_word);
+        star.setContentDescription(d);
+        star.setTooltipText(d);
+    }
+
+    /** The word a lookup is saved as: German nouns with their capital ("tisch" → "Tisch"); null for a long text. */
+    private static String savedWord(Lookup l) {
+        String w = Text.clean(l.query);
+        if (w.isEmpty() || w.split(" ").length > 4) return null;
+        return l.source == Lang.DE ? Lexicon.germanCase(w) : w;
+    }
+
+    /** Saves the word on screen (in a folder when there are folders), or takes it out again. */
+    private void toggleSave() {
+        Lookup l = shown;
+        String word = l == null ? null : savedWord(l);
+        if (word == null) return;
+        Notebook nb = Store.notebook(this);
+        if (nb.isSaved(l.source, word)) {
+            nb.remove(l.source, word, System.currentTimeMillis());
+            Toast.makeText(this, R.string.word_unsaved, Toast.LENGTH_SHORT).show();
+            WidgetProvider.updateAll(this);
+            showStar();
+            return;
+        }
+        java.util.List<String> folders = nb.folders();
+        if (folders.isEmpty()) {
+            saveIn(nb, l, word, "");
+            return;
+        }
+        FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> saveIn(nb, l, word, f));
+    }
+
+    private void saveIn(Notebook nb, Lookup l, String word, String folder) {
+        if (isFinishing()) return;
+        nb.save(l.source, word, Notebook.summary(l), folder, System.currentTimeMillis());
+        keepShown();                     // a saved word is in Recent too
+        WidgetProvider.updateAll(this);
+        Toast.makeText(this, folder.isEmpty() ? getString(R.string.word_saved) : getString(R.string.saved_to, folder),
+                Toast.LENGTH_SHORT).show();
+        showStar();
+        Feel.pop(star);
+    }
+
     private void message(String m) {
         shown = null;
+        showStar();
         results.removeAllViews();
         TextView t = ui.text(15, ui.sub, Ui.REGULAR);
         t.setText(m);
@@ -307,19 +471,52 @@ public final class BubbleActivity extends Activity {
         results.addView(t);
     }
 
-    private void show(Lookup l) {
-        show(l, null);
+    /**
+     * Shows {@code l}, looked up for the text {@code typed}; {@code head} (not null) in place of "From German"
+     * (the base form of the typed word).
+     */
+    private void show(Lookup l, String head, String typed) {
+        shownFor = typed;
+        show(l, head);
     }
 
-    /** As above; {@code head} (not null) in place of "From German" (the base form of the typed word). */
+    /** As above, for the text already shown (the voice has answered: the speakers come). */
     private void show(Lookup l, String head) {
         shown = l;
         shownHead = head;
+        showStar();
         results.removeAllViews();
-        TextView from = ui.line(12, ui.sub, Ui.MEDIUM);
-        from.setText(head != null ? head : getString(R.string.from_lang, l.source.label));
-        from.setPadding(0, ui.dp(10), 0, ui.dp(2));
-        results.addView(from);
+        // "From German · das Wasser" with a speaker for the word itself (a German noun with its article)
+        LinearLayout fromRow = new LinearLayout(this);
+        fromRow.setGravity(Gravity.CENTER_VERTICAL);
+        TextView from = ui.text(13, ui.sub, Ui.MEDIUM);
+        String word = savedWord(l);
+        String article = head == null && word != null && l.source == Lang.DE ? ReviewModes.articleOf(word, Lexicon.nouns()) : null;
+        android.text.SpannableStringBuilder fb = new android.text.SpannableStringBuilder(
+                head != null ? head : getString(R.string.from_lang, l.source.label));
+        if (article != null) {
+            fb.append(" \u00B7 ");
+            int at = fb.length();
+            fb.append(article);
+            fb.setSpan(new android.text.style.ForegroundColorSpan(MainActivity.articleColor(article, ui.dark)), at, fb.length(), 0);
+            fb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), at, fb.length(), 0);
+            fb.append(' ').append(word);
+        }
+        from.setText(fb);
+        Ui.bidi(from);
+        fromRow.addView(from, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        if (head == null && word != null && voiceAnswered && Speech.has(l.source)) {
+            String said = article != null ? article + " " + word : word;
+            ImageButton sayWord = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, l.source.label));
+            sayWord.setOnClickListener(v -> Speech.speak(this, said, l.source));
+            sayWord.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));
+            fromRow.addView(sayWord, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        }
+        LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        fp.topMargin = ui.dp(6);
+        fp.rightMargin = ui.dp(48);           // the speaker lines up with the translations' speakers
+        if (fromRow.getChildCount() == 1) fp.rightMargin = ui.dp(10);
+        results.addView(fromRow, fp);
         // only the languages chosen in Settings (Translations shown)
         for (Lookup.Result r : l.shownIn(store.shownTranslations())) {
             LinearLayout row = new LinearLayout(this);

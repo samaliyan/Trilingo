@@ -29,8 +29,14 @@ final class WordCards {
      * the right one (so the widget does not change under the user's finger); {@code next} moves on from it.
      */
     static Pick pick(Notebook nb, List<Lookup> recent, long now, String current, boolean next) {
-        // all due words (the count on the widget is not capped at a few hundred)
-        List<Notebook.Card> due = nb.due(null, null, now, Integer.MAX_VALUE);
+        return pick(nb, recent, nb.due(null, null, now, Integer.MAX_VALUE), now, current, next);
+    }
+
+    /**
+     * As above, with the due words given: {@link #queue}, the words Review takes (its scope, and the recent
+     * words it reviews), so the card and its count agree with the app's.
+     */
+    static Pick pick(Notebook nb, List<Lookup> recent, List<Notebook.Card> due, long now, String current, boolean next) {
         if (!due.isEmpty()) {
             Notebook.Card c = due.get(0);
             if (!next && current != null) for (Notebook.Card d : due) if (d.key().equals(current)) c = d;
@@ -45,18 +51,37 @@ final class WordCards {
     }
 
     /**
-     * The word of the day for the search widget: one of the saved words (or, with none saved, of the recent
-     * ones), a different one each day; null when there are none.
+     * The words due as Review opened from Practice takes them: of the chosen scope ({@code folder} or
+     * {@code lang}, null: all), with the recent words it reviews ({@code reviewRecent}, already
+     * {@link Notebook#reviewable}; null: none).
      */
-    static Notebook.Card ofTheDay(Notebook nb, List<Lookup> recent, long now) {
-        List<Notebook.Card> list = new ArrayList<>();
-        for (Notebook.Card c : nb.saved(null)) if (!c.back.isEmpty()) list.add(c);
-        if (list.isEmpty()) list.addAll(recentCards(recent));
-        if (list.isEmpty()) return null;
-        // the saved list is newest first: sort by word so that the order does not change with each save
-        list.sort((a, b) -> a.word.compareToIgnoreCase(b.word));
-        long day = Progress.day(now);       // changes at the phone's midnight, as the word of the day
-        return list.get((int) Math.floorMod(day * 7919L, (long) list.size()));
+    static List<Notebook.Card> queue(Notebook nb, String folder, Lang lang, List<Lookup> reviewRecent, long now) {
+        return nb.due(folder, lang, reviewRecent, now, Integer.MAX_VALUE);
+    }
+
+    /**
+     * The app's word of the day as the search widget keeps it: "day\tlang\tword\tshown\tmeaning" ({@code shown}
+     * with its article: "der Krankenwagen"); "" when a field has a tab or a line break, or the word is empty.
+     */
+    static String dayRecord(long day, Lang lang, String word, String shown, String meaning) {
+        if (lang == null || word == null || shown == null) return "";
+        String m = meaning == null ? "" : Text.clean(meaning.split("\n")[0]);
+        String w = Text.clean(word), sh = Text.clean(shown);
+        if (w.isEmpty() || sh.isEmpty() || (w + sh + m).contains("\t")) return "";
+        return day + "\t" + lang.code + "\t" + w + "\t" + sh + "\t" + m;
+    }
+
+    /** {word, shown, meaning, language code} of a {@link #dayRecord} when it is {@code day}'s; null otherwise. */
+    static String[] dayRow(String record, long day) {
+        if (record == null || record.isEmpty()) return null;
+        String[] f = record.split("\t", -1);
+        if (f.length != 5 || f[2].isEmpty() || f[3].isEmpty() || Lang.of(f[1]) == null) return null;
+        try {
+            if (Long.parseLong(f[0]) != day) return null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+        return new String[]{f[2], f[3], f[4], f[1]};
     }
 
     /** Cards for recent lookups of a word or short phrase with a translation, newest first (at most 30). */

@@ -31,7 +31,7 @@
         android:background="@drawable/widget_button_accent"
         android:fontFamily="sans-serif-medium"
         android:gravity="center"
-        android:text="@string/widget_card_show"
-        android:textColor="#FFFFFFFF"
+        android:text="@string/show_answer"
+        android:textColor="@color/widget_on_accent"
         android:textSize="14sp" />
 </LinearLayout>

@@ -130,7 +130,10 @@ final class DueCount {
         }, (found, err) -> {
             running = false;
             long now = System.currentTimeMillis();
+            List<Lookup> before = recent;
             recent = err != null ? null : found;
+            // the Word card takes the same recent words: drawn again when they changed
+            if (!sameWords(before, recent)) WordWidget.updateAll(app);
             Notebook nb = Store.notebook(app);
             words = ReviewActivity.dueFromHome(store, nb, recent, now);
             wordsAll = ReviewActivity.savedScope(store, nb).isEmpty() ? words
@@ -139,5 +142,16 @@ final class DueCount {
             for (Listener l : new ArrayList<>(LISTENERS)) l.dueCounted();
             if (again) refresh(app);
         });
+    }
+
+    /** The same recent words (by language and word) in both lists; null is no words. */
+    static boolean sameWords(List<Lookup> a, List<Lookup> b) {
+        int na = a == null ? 0 : a.size(), nb = b == null ? 0 : b.size();
+        if (na != nb) return false;
+        for (int i = 0; i < na; i++) {
+            Lookup x = a.get(i), y = b.get(i);
+            if (x.source != y.source || !Text.clean(x.query).equals(Text.clean(y.query))) return false;
+        }
+        return true;
     }
 }

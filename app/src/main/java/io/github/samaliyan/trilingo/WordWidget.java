@@ -11,10 +11,11 @@ import android.view.View;
 import android.widget.RemoteViews;
 
 /**
- * Home-screen "Word card": review saved words without opening the app. The word is shown; Show turns the
- * card over (its translation); Again or Got it answer it, exactly as in Review, and the next due word
- * comes. With nothing due, Next word goes through the saved words; with none saved, the recent ones.
- * Redrawn when it is tapped, when words are saved, and every few hours (a word becomes due).
+ * Home-screen "Word card": review saved words without opening the app. The word is shown; a tap on the card
+ * (or Show answer) turns it over; Again or Good answer it, exactly as in Review, and the next due word
+ * comes: the words Review takes (its scope, and the recent words it reviews), so the count is the app's.
+ * With nothing due, Next word goes through the saved words; with none saved, the recent ones. Redrawn when
+ * it is tapped, when words are saved, when the app goes to the background, and every few hours.
  */
 public final class WordWidget extends AppWidgetProvider {
     static final String ACTION_SHOW = "io.github.samaliyan.trilingo.CARD_SHOW";
@@ -30,6 +31,11 @@ public final class WordWidget extends AppWidgetProvider {
         Store.afterLoad(goAsync(), c, () -> {
             for (int id : ids) update(c, m, id, false);
         });
+    }
+
+    @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, android.os.Bundle newOptions) {
+        // resized: before Android 12 the card picks its compact form here
+        Store.afterLoad(goAsync(), c, () -> update(c, m, id, false));
     }
 
     @Override public void onDeleted(Context c, int[] ids) {
@@ -65,9 +71,10 @@ public final class WordWidget extends AppWidgetProvider {
         if (ACTION_AGAIN.equals(a) || ACTION_GOOD.equals(a)) {
             Notebook nb = Store.notebook(c);
             long now = System.currentTimeMillis();
-            for (Notebook.Card card : nb.due(null, null, now, 500)) {
+            for (Notebook.Card card : queue(c, nb, now)) {
                 if (card.key().equals(key)) {
                     nb.answer(card, ACTION_AGAIN.equals(a) ? Notebook.AGAIN : Notebook.GOOD, now);
+                    DueCount.changed(c);                 // the Practice tab's number too
                     break;
                 }
             }
@@ -93,43 +100,87 @@ public final class WordWidget extends AppWidgetProvider {
         return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
+    /**
+     * The words due as Review from Practice takes them: of the scope chosen there, with the recent words when
+     * Review takes them (as the app last counted them: {@link DueCount#recent}; before any count, none).
+     */
+    static java.util.List<Notebook.Card> queue(Context c, Notebook nb, long now) {
+        Store store = new Store(c);
+        String sc = ReviewActivity.savedScope(store, nb);
+        java.util.List<Lookup> recent = store.reviewRecent() ? ReviewActivity.recentFor(sc, DueCount.recent()) : null;
+        return WordCards.queue(nb, ReviewActivity.scopeFolder(sc), ReviewActivity.scopeLang(sc), recent, now);
+    }
+
     private static void update(Context c, AppWidgetManager m, int id, boolean next) {
         try {
             SharedPreferences p = prefs(c);
             String current = p.getString(K_KEY + id, null);
             java.util.List<Lookup> recent = new Store(c).saveHistory() ? Store.history(c).items() : null;
-            WordCards.Pick pick = WordCards.pick(Store.notebook(c), recent, System.currentTimeMillis(), current, next);
+            Notebook nb = Store.notebook(c);
+            long now = System.currentTimeMillis();
+            WordCards.Pick pick = WordCards.pick(nb, recent, queue(c, nb, now), now, current, next);
             String key = pick.card == null ? null : pick.card.key();
             boolean shown = key != null && key.equals(current) && p.getBoolean(K_SHOWN + id, false);
             p.edit().putString(K_KEY + id, key).putBoolean(K_SHOWN + id, shown).apply();
-            m.updateAppWidget(id, views(c, id, pick, shown));
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                // Android 12+: a smaller card for a low widget (the launcher picks, also while resizing)
+                java.util.Map<android.util.SizeF, RemoteViews> map = new android.util.ArrayMap<>();
+                map.put(new android.util.SizeF(150, 100), views(c, id, pick, shown, true));
+                map.put(new android.util.SizeF(150, COMPACT_BELOW_DP), views(c, id, pick, shown, false));
+                m.updateAppWidget(id, new RemoteViews(map));
+                return;
+            }
+            android.os.Bundle o = m.getAppWidgetOptions(id);
+            int h = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
+            m.updateAppWidget(id, views(c, id, pick, shown, h > 0 && h < COMPACT_BELOW_DP));
         } catch (RuntimeException e) {
             // A launcher that rejects an update must not crash the app; the next change will try again.
         }
     }
 
-    static RemoteViews views(Context c, int id, WordCards.Pick pick, boolean shown) {
+    /** Below this height (dp) the card has no title row and the answer takes the word's place when shown. */
+    static final int COMPACT_BELOW_DP = 150;
+
+    /**
+     * The card's views; {@code compact}: a low widget (two rows on a dense grid): no title row, a smaller word,
+     * and once turned the answer in the word's place (there is no room for both).
+     */
+    static RemoteViews views(Context c, int id, WordCards.Pick pick, boolean shown, boolean compact) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_card);
+        boolean dark = dark(c);
+        if (compact) {
+            v.setViewVisibility(R.id.card_head, View.GONE);
+            v.setTextViewTextSize(R.id.card_word, android.util.TypedValue.COMPLEX_UNIT_SP, 20);
+        }
         if (pick.card == null) {
-            v.setTextViewText(R.id.card_title, c.getString(R.string.app_name));
+            // nothing saved, nothing looked up: what the card is for, and one button to find words (the whole
+            // card opens the app too)
+            v.setTextViewText(R.id.card_title, c.getString(R.string.widget_card_name));
             v.setTextViewText(R.id.card_lang, "");
-            v.setTextViewText(R.id.card_word, c.getString(R.string.widget_card_open));
-            v.setTextViewText(R.id.card_back, c.getString(R.string.widget_card_empty));
-            v.setViewVisibility(R.id.card_back, View.VISIBLE);
-            v.setOnClickPendingIntent(R.id.card_word, WidgetProvider.open(c, null, null, 200, WidgetTaps.address(id, "open", null)));
-            buttons(v, false, false, false);
-            colors(c, v);
+            v.setTextViewText(R.id.card_word, c.getString(R.string.widget_card_none));
+            v.setTextViewText(R.id.card_hint, c.getString(R.string.widget_card_empty));
+            v.setViewVisibility(R.id.card_back, View.GONE);
+            v.setViewVisibility(R.id.card_hint, View.VISIBLE);
+            PendingIntent open = WidgetProvider.open(c, null, null, 200, WidgetTaps.address(id, "open", null));
+            v.setOnClickPendingIntent(android.R.id.background, open);
+            v.setOnClickPendingIntent(R.id.card_word, open);
+            v.setOnClickPendingIntent(R.id.card_show, open);
+            v.setTextViewText(R.id.card_show, c.getString(R.string.widget_card_find));
+            if (compact) v.setViewVisibility(R.id.card_hint, View.GONE);
+            buttons(v, true, false, false);
+            colors(c, v, dark);
             return v;
         }
         Notebook.Card card = pick.card;
         v.setTextViewText(R.id.card_title, pick.mode == WordCards.DUE ? c.getString(R.string.widget_card_due, pick.due)
                 : pick.mode == WordCards.PRACTICE ? c.getString(R.string.widget_card_practice) : c.getString(R.string.widget_card_recent));
-        v.setTextViewText(R.id.card_lang, card.lang.label);
         // a German noun with its article in its colour; a card reviewed a few times sometimes meaning first
         String article = card.lang == Lang.DE ? ReviewModes.articleOf(card.word, Lexicon.nouns()) : null;
-        CharSequence word = article == null ? card.word : withArticle(article, card.word, dark(c));
+        CharSequence word = article == null ? card.word : withArticle(article, card.word, dark);
         String spoken = article == null ? card.word : article + " " + card.word;
         boolean reversed = pick.mode != WordCards.RECENT && WordCards.reversed(card);
+        // meaning first: "→ German", the language to answer in
+        v.setTextViewText(R.id.card_lang, reversed ? c.getString(R.string.widget_card_to, card.lang.label) : card.lang.label);
         String example = WordCards.shortExample(card.example, WordCards.EXAMPLE_MAX);
         String meaning = reversed ? WordQuiz.shown(card.back) : card.back;
         v.setTextViewText(R.id.card_word, reversed ? meaning : word);
@@ -146,19 +197,29 @@ public final class WordWidget extends AppWidgetProvider {
             back = b;
         }
         v.setTextViewText(R.id.card_back, back);
-        v.setViewVisibility(R.id.card_back, View.VISIBLE);
+        v.setTextViewText(R.id.card_hint, c.getString(R.string.review_think));
+        v.setViewVisibility(R.id.card_back, shown && !compact ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.card_hint, shown || compact ? View.GONE : View.VISIBLE);
+        if (compact && shown) v.setTextViewText(R.id.card_word, reversed ? word : card.back);
         v.setContentDescription(R.id.card_word, (reversed ? meaning : spoken) + ", " + card.lang.label);
-        // (each widget's own address: request codes alone made two widgets share one and show each other's word)
-        v.setOnClickPendingIntent(R.id.card_word, new Store(c).widgetOpens() == Store.WIDGET_APP
-                ? WidgetProvider.open(c, card.word, card.lang, 300, WidgetTaps.address(id, "word", null))
-                : WidgetProvider.quick(c, card.word, 300, WidgetTaps.address(id, "quick", null)));
         String key = card.key();
-        v.setOnClickPendingIntent(R.id.card_show, action(c, ACTION_SHOW, id, key));
+        // the card itself turns over (as a paper card, AnkiDroid or Quizlet): tapping the big word no longer
+        // opens it with its answer in a window; once turned, a tap on it opens the word
+        // (each widget's own address: request codes alone made two widgets share one and show each other's word)
+        PendingIntent openWord = new Store(c).widgetOpens() == Store.WIDGET_APP
+                ? WidgetProvider.open(c, card.word, card.lang, 300, WidgetTaps.address(id, "word", null))
+                : WidgetProvider.quick(c, card.word, 300, WidgetTaps.address(id, "quick", null));
+        PendingIntent turn = action(c, ACTION_SHOW, id, key);
+        v.setOnClickPendingIntent(R.id.card_word, shown ? openWord : turn);
+        v.setOnClickPendingIntent(R.id.card_hint, turn);
+        v.setOnClickPendingIntent(R.id.card_back, openWord);
+        v.setOnClickPendingIntent(R.id.card_show, turn);
+        v.setTextViewText(R.id.card_show, c.getString(R.string.show_answer));
         v.setOnClickPendingIntent(R.id.card_again, action(c, ACTION_AGAIN, id, key));
         v.setOnClickPendingIntent(R.id.card_good, action(c, pick.mode == WordCards.DUE ? ACTION_GOOD : ACTION_NEXT, id, key));
-        v.setTextViewText(R.id.card_good, c.getString(pick.mode == WordCards.DUE ? R.string.widget_card_good : R.string.widget_card_next));
+        v.setTextViewText(R.id.card_good, c.getString(pick.mode == WordCards.DUE ? R.string.good : R.string.widget_card_next));
         buttons(v, !shown, shown && pick.mode == WordCards.DUE, shown);
-        colors(c, v);
+        colors(c, v, dark);
         return v;
     }
 
@@ -195,18 +256,26 @@ public final class WordWidget extends AppWidgetProvider {
         return b.append(' ').append(noun);
     }
 
-    /** Light or dark as chosen in Settings (the same choice as the search widget). */
-    private static void colors(Context c, RemoteViews v) {
-        int t = new Store(c).widgetTheme();
-        if (t == Store.THEME_SYSTEM) return;
-        boolean dark = t == Store.THEME_DARK;
+    /**
+     * Light or dark as chosen in Settings (the same choice as the search widget); "as the phone" keeps the
+     * resources (values / values-night), which follow the phone's mode at once.
+     */
+    private static void colors(Context c, RemoteViews v, boolean dark) {
+        if (new Store(c).widgetTheme() == Store.THEME_SYSTEM) return;
         int text = dark ? 0xFFF1F3F6 : 0xFF12161C, sub = dark ? 0xFFA3ABB7 : 0xFF5F6874, accent = dark ? 0xFF7AB0FF : 0xFF2563EB;
+        int onAccent = dark ? 0xFF0B1220 : 0xFFFFFFFF;
         v.setInt(android.R.id.background, "setBackgroundResource", dark ? R.drawable.widget_bg_dark : R.drawable.widget_bg_light);
         v.setTextColor(R.id.card_title, accent);
         v.setTextColor(R.id.card_lang, sub);
         v.setTextColor(R.id.card_word, text);
-        v.setTextColor(R.id.card_back, sub);
+        v.setTextColor(R.id.card_back, text);
+        v.setTextColor(R.id.card_hint, sub);
         v.setTextColor(R.id.card_again, text);
         v.setInt(R.id.card_again, "setBackgroundResource", dark ? R.drawable.widget_field_dark : R.drawable.widget_field_light);
+        // the filled buttons too (they kept the phone's blue: light blue with white text on a forced light card)
+        for (int b : new int[]{R.id.card_show, R.id.card_good}) {
+            v.setTextColor(b, onAccent);
+            v.setInt(b, "setBackgroundResource", dark ? R.drawable.widget_button_accent_dark : R.drawable.widget_button_accent_light);
+        }
     }
 }

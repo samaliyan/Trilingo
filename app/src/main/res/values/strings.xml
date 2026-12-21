@@ -230,7 +230,7 @@
     <string name="widget_add_home">Add widget to home screen</string>
     <string name="widget_add_hint">A search bar on your home screen with voice, review and scan. Translations open in a small window right there. Make it taller to see your recent words.</string>
     <string name="widget_card_add">Add Word card to home screen</string>
-    <string name="widget_card_add_hint">Review your saved words right on the home screen: Show, then Again or Got it.</string>
+    <string name="widget_card_add_hint">Review your saved words right on the home screen: tap the card to see the answer, then Again or Good.</string>
     <string name="widget_add_manual">Long-press your home screen, choose Widgets and find Trilingo.</string>
     <string name="auto_update">Check for updates</string>
     <string name="auto_update_hint">When the app opens</string>
@@ -824,6 +824,7 @@
     <string name="turn_off">Turn off</string>
     <string name="bubble_desc">Translate copied text</string>
     <string name="bubble_hint_input">Copy text, or type here</string>
+    <string name="bubble_lang_desc">Language: %1$s. Tap to change it.</string>
     <string name="bubble_unknown">No translation found.</string>
     <string name="open_in_app">Open in Trilingo</string>
 
@@ -937,21 +938,21 @@
     <string name="scan_translate_text">Translate the text</string>
     <string name="scan_chosen_text">Chosen lines</string>
     <string name="widget_voice">Speak a word</string>
-    <string name="widget_daily">%1$s · %2$s</string>
     <string name="widget_daily_desc">Word of the day: %1$s, %2$s</string>
     <string name="widget_review">Review saved words</string>
     <string name="widget_scan">Scan text</string>
     <string name="widget_card_name">Word card</string>
     <string name="widget_card_description">Review your saved words on the home screen</string>
-    <string name="widget_card_show">Show</string>
     <string name="widget_card_again">Again</string>
-    <string name="widget_card_good">Got it</string>
     <string name="widget_card_next">Next word</string>
     <string name="widget_card_due">Review · %1$d due</string>
-    <string name="widget_card_practice">Practice · all done for now</string>
+    <string name="widget_card_practice">All done ✓ · extra practice</string>
     <string name="widget_card_recent">Your recent words</string>
     <string name="widget_card_empty">Save words with the star to review them here.</string>
-    <string name="widget_card_open">Open Trilingo</string>
+    <string name="widget_card_none">No saved words yet</string>
+    <string name="widget_card_find">Find words to save</string>
+    <string name="widget_card_to">→ %1$s</string>
+    <string name="widget_recent_empty">Words you look up appear here</string>
     <string name="widget_card_preview_title">Review · 5 due</string>
     <string name="widget_card_preview_word">der Schmetterling</string>
     <string name="tense_examples">Examples</string>

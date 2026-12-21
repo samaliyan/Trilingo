@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Word card: a saved word to review on the home screen. Tap Show, then Again or Got it. -->
+<!-- Word card: a saved word to review on the home screen. Tap the card (or Show answer), then Again or Good. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -12,6 +12,7 @@
     android:paddingBottom="12dp">
 
     <LinearLayout
+        android:id="@+id/card_head"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
@@ -37,7 +38,7 @@
             android:textSize="12sp" />
     </LinearLayout>
 
-    <!-- The word, or a note when there is nothing to show. Tap: open it in the app. -->
+    <!-- The word, or a note when there is nothing to show. Tap: the answer (once shown: open the word). -->
     <TextView
         android:id="@+id/card_word"
         android:layout_width="match_parent"
@@ -49,6 +50,7 @@
         android:textColor="@color/widget_text"
         android:textSize="24sp" />
 
+    <!-- The answer, in the word's colour (it was grey, dimmer than the question) -->
     <TextView
         android:id="@+id/card_back"
         android:layout_width="match_parent"
@@ -58,8 +60,22 @@
         android:ellipsize="end"
         android:lineSpacingMultiplier="1.15"
         android:maxLines="4"
-        android:textColor="@color/widget_sub"
+        android:textColor="@color/widget_text"
         android:textSize="15sp" />
+
+    <!-- While the answer is hidden: what to do ("Do you know what it means?"), or why the card is empty -->
+    <TextView
+        android:id="@+id/card_hint"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:lineSpacingMultiplier="1.15"
+        android:maxLines="3"
+        android:textColor="@color/widget_sub"
+        android:textSize="14sp"
+        android:visibility="gone" />
 
     <!-- The answer buttons: 48 dp high (a whole touch target), the gap above them 4 dp smaller instead, so
          the card fits the same widget size as before. -->
@@ -77,8 +93,8 @@
             android:background="@drawable/widget_button_accent"
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
-            android:text="@string/widget_card_show"
-            android:textColor="#FFFFFFFF"
+            android:text="@string/show_answer"
+            android:textColor="@color/widget_on_accent"
             android:textSize="14sp" />
 
         <TextView
@@ -107,8 +123,8 @@
             android:background="@drawable/widget_button_accent"
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
-            android:text="@string/widget_card_good"
-            android:textColor="#FFFFFFFF"
+            android:text="@string/good"
+            android:textColor="@color/widget_on_accent"
             android:textSize="14sp" />
     </LinearLayout>
 </LinearLayout>
