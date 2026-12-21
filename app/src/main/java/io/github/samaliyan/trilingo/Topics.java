@@ -262,6 +262,13 @@ final class Topics {
         return c.isEmpty() ? stripArticle(s) : c;
     }
 
+    /** A word as it is read aloud: without a note in brackets at the end («مبلمان (جمع)» → «مبلمان»). */
+    static String spoken(String s) {
+        if (s == null) return "";
+        String c = s.trim().replaceFirst("\\s*\\([^()]*\\)$", "");
+        return c.isEmpty() ? s.trim() : c;
+    }
+
     static String stripArticle(String s) {
         if (s == null) return "";
         return s.trim().replaceFirst("^(?i)(der|die|das|the|a|an|to) ", "");

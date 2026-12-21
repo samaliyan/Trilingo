@@ -43,7 +43,7 @@ final class PluralDrill {
             for (String a : new String[]{"der ", "die ", "das "}) if (clean.startsWith(a)) clean = clean.substring(4);
             if (clean.isEmpty() || clean.contains(" ") || !Character.isUpperCase(clean.charAt(0))) continue;
             Nouns.Info info = nouns.exact(clean);
-            if (info == null || info.pluralOnly || info.genders.size() != 1 || !info.noun.equals(clean)) continue;
+            if (info == null || info.pluralOnly || info.genders.size() != 1 || !info.also.isEmpty() || !info.noun.equals(clean)) continue;
             String plural = info.plural();
             if (plural.isEmpty() || plural.contains(" ") || used != null && !used.known(plural) || !seen.add(clean)) continue;
             out.add(new Item(clean, info.articles(), plural));

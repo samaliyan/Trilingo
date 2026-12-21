@@ -66,8 +66,8 @@ final class TopicSheet {
             texts.addView(rest);
             row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             // no speaker once the voice is known to lack the language
-            // of two forms ("عمو / دایی") only the first is read, with its article (der Onkel)
-            if (Speech.canSpeak(lang)) row.addView(ui.speakButton(Topics.forms(w.in(lang))[0], lang), ui.speakParams());
+            // of two forms ("عمو / دایی") only the first is read, with its article (der Onkel), without a note («(جمع)»)
+            if (Speech.canSpeak(lang)) row.addView(ui.speakButton(Topics.spoken(Topics.forms(w.in(lang))[0]), lang), ui.speakParams());
             row.setOnClickListener(v -> {
                 sheet.dismiss();
                 open.accept(w.bare(lang), lang);

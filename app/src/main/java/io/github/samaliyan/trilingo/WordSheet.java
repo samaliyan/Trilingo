@@ -78,6 +78,14 @@ final class WordSheet {
          * marks the word's row in its "Check my words" answered (one forgetting counts once, not again there).
          */
         java.util.function.BiConsumer<String, Boolean> onRecalled;
+        /**
+         * The spelling Save keeps the word under, when it is not the one shown, and the meaning shown and saved
+         * (the class plan's "das Leben" beside "leben", which the saved words do not tell apart by case); null:
+         * as found in the dictionary.
+         */
+        String saveAs, meaning;
+        /** Asked before Save (false: not saved; the screen has said why); null: always saved. */
+        java.util.function.BooleanSupplier canSave;
     }
 
     /**
@@ -99,7 +107,7 @@ final class WordSheet {
         Lookup l = find(word, lang, now);
         String base = l == null ? word : l.query;
         if (lang == Lang.DE && l != null) base = Lexicon.germanCase(base);
-        String meaning = l == null ? "" : Notebook.summary(l);
+        String meaning = extra != null && extra.meaning != null ? extra.meaning : l == null ? "" : Notebook.summary(l);
         if (meaning.isEmpty() && extra != null) {
             // not in the dictionary: the story's own key word (a name of a place, a word of the series)
             String g = extra.glossary.get(Stories.glossaryKey(word));
@@ -178,14 +186,16 @@ final class WordSheet {
             actions.addView(shadow, gap(ui));
         }
         if (!meaning.isEmpty()) {
-            boolean saved = nb.isSaved(lang, shown);
+            String keep = extra != null && extra.saveAs != null ? extra.saveAs : shown;
+            boolean saved = nb.isSaved(lang, keep);
             LinearLayout save = ui.actionPill(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR,
                     a.getString(saved ? R.string.saved_word : R.string.save_word));
             save.setOnClickListener(v -> {
-                if (nb.isSaved(lang, shown)) return;
-                nb.save(lang, shown, meant, folder, System.currentTimeMillis());
+                if (nb.isSaved(lang, keep)) return;
+                if (extra != null && extra.canSave != null && !extra.canSave.getAsBoolean()) return;
+                nb.save(lang, keep, meant, folder, System.currentTimeMillis());
                 if (extra != null && extra.sentence != null && !extra.sentence.isEmpty())
-                    nb.setExample(nb.get(lang, shown), extra.sentence, extra.translation);
+                    nb.setExample(nb.get(lang, keep), extra.sentence, extra.translation);
                 if (extra != null && extra.onChange != null) extra.onChange.run();
                 Toast.makeText(a, folder.isEmpty() ? a.getString(R.string.saved_word)
                         : a.getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();
@@ -413,7 +423,7 @@ final class WordSheet {
                     }
                 }
                 b.append(' ').append(n.noun);
-                String pl = n.pluralOnly ? "" : n.plural();
+                String pl = n.pluralOnly ? "" : n.pluralsShown();
                 if (!pl.isEmpty()) {
                     b.append("   ·   ").append(a.getString(R.string.plural)).append(": ");
                     appendArticle(b, "die", ui.sub);

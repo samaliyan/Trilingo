@@ -137,7 +137,7 @@ final class ReviewModes {
         if (articleOf(word, n) == null) return null;
         Nouns.Info info = singular(word, n);
         String p = info.plural();
-        return p.isEmpty() || p.equalsIgnoreCase(info.noun) || p.equalsIgnoreCase(word) ? null : p;
+        return p.isEmpty() || !info.also.isEmpty() || p.equalsIgnoreCase(info.noun) || p.equalsIgnoreCase(word) ? null : p;
     }
 
     /**
@@ -224,7 +224,7 @@ final class ReviewModes {
         if (n == null || w.isEmpty() || singular(w, n) != null) return false;
         Nouns.Info info = n.lookup(w);
         String cap = Character.toUpperCase(w.charAt(0)) + w.substring(1);
-        return info != null && info.plurals.contains(cap);
+        return info != null && info.isPlural(cap);
     }
 
     /** The answer the buttons suggest for a typed answer: right or almost → Good, wrong → Again. */

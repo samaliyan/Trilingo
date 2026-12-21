@@ -27,16 +27,44 @@ final class Nouns {
         final List<String> plurals;     // same order; "" when there is none
         /** Used only in the plural (die Leute, die Eltern, die Ferien): no gender, no other form. */
         final boolean pluralOnly;
+        /**
+         * Other plurals of a gender listed already, for a noun with two meanings (die Bank: Banken for banks,
+         * Bänke for benches); usually empty. A quiz does not ask such a noun's plural (two answers are right).
+         */
+        final List<String> also;
 
         Info(String noun, List<String> genders, List<String> plurals) {
             this(noun, genders, plurals, false);
         }
 
         Info(String noun, List<String> genders, List<String> plurals, boolean pluralOnly) {
+            this(noun, genders, plurals, pluralOnly, new ArrayList<>());
+        }
+
+        Info(String noun, List<String> genders, List<String> plurals, boolean pluralOnly, List<String> also) {
             this.noun = noun;
             this.genders = genders;
             this.plurals = plurals;
             this.pluralOnly = pluralOnly;
+            this.also = also;
+        }
+
+        /** Whether {@code form} is one of the noun's plurals (Bänke and Banken both for Bank). */
+        boolean isPlural(String form) {
+            return plurals.contains(form) || also.contains(form);
+        }
+
+        /** All the noun's plurals, each once, the first one first; empty for an uncountable noun. */
+        List<String> allPlurals() {
+            List<String> all = new ArrayList<>();
+            for (String p : plurals) if (!p.isEmpty() && !all.contains(p)) all.add(p);
+            for (String p : also) if (!all.contains(p)) all.add(p);
+            return all;
+        }
+
+        /** The plurals to show: "Banken / Bänke"; the one plural; or "" (uncountable nouns). */
+        String pluralsShown() {
+            return String.join(" / ", allPlurals());
         }
 
         /** "der", "die", "das" or e.g. "der / die"; "die" for a plural-only noun (die Leute) */
@@ -125,7 +153,7 @@ final class Nouns {
     }
 
     private Info info(int i, String shownAs) {
-        List<String> g = new ArrayList<>(), p = new ArrayList<>();
+        List<String> g = new ArrayList<>(), p = new ArrayList<>(), also = new ArrayList<>();
         boolean pluralOnly = false;
         for (String part : data[i].split(";")) {
             int c = part.indexOf(':');
@@ -135,11 +163,19 @@ final class Nouns {
                 pluralOnly = true;
                 continue;
             }
-            g.add(gender);
-            p.add(part.substring(c + 1));
+            String plural = part.substring(c + 1);
+            int at = g.indexOf(gender);
+            if (at < 0) {
+                g.add(gender);
+                p.add(plural);
+            } else if (p.get(at).isEmpty()) {
+                p.set(at, plural);
+            } else if (!plural.isEmpty() && !plural.equals(p.get(at)) && !also.contains(plural)) {
+                also.add(plural);       // a second plural of the same gender (die Bank: Banken, Bänke)
+            }
         }
         // a noun with a singular too keeps its genders (the plural-only mark then says nothing more)
-        if (!g.isEmpty()) return new Info(shownAs, g, p);
+        if (!g.isEmpty()) return new Info(shownAs, g, p, false, also);
         return pluralOnly ? new Info(shownAs, g, p, true) : null;
     }
 
@@ -176,19 +212,23 @@ final class Nouns {
             if (li >= 0) {
                 Info t = info(li, lemmas[li]);
                 if (t == null) return null;
-                List<String> pl = new ArrayList<>();
-                for (String p : t.plurals) pl.add(p.isEmpty() ? "" : head + p.toLowerCase(Locale.GERMAN));
-                return new Info(cap, t.genders, pl, t.pluralOnly);
+                return new Info(cap, t.genders, joined(head, t.plurals), t.pluralOnly, joined(head, t.also));
             }
             int pi = Arrays.binarySearch(plurals, tail);
             if (pi >= 0) {
                 Info t = info(pluralOf[pi], lemmas[pluralOf[pi]]);
                 if (t == null) return null;
-                List<String> pl = new ArrayList<>();
-                for (String p : t.plurals) pl.add(p.isEmpty() ? "" : head + p.toLowerCase(Locale.GERMAN));
-                return new Info(head + lemmas[pluralOf[pi]].toLowerCase(Locale.GERMAN), t.genders, pl, t.pluralOnly);
+                return new Info(head + lemmas[pluralOf[pi]].toLowerCase(Locale.GERMAN), t.genders, joined(head, t.plurals),
+                        t.pluralOnly, joined(head, t.also));
             }
         }
         return null;
+    }
+
+    /** A compound's plurals: its first part before each plural of its last part (Garten + Bänke → Gartenbänke). */
+    private static List<String> joined(String head, List<String> plurals) {
+        List<String> out = new ArrayList<>();
+        for (String p : plurals) out.add(p.isEmpty() ? "" : head + p.toLowerCase(Locale.GERMAN));
+        return out;
     }
 }

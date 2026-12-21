@@ -602,7 +602,7 @@ final class LearnerCheck {
             if (cl.get(1).afterNumber) return null;
             Nouns.Info n = w.noun(cl.get(1).text);
             if (n == null || n.pluralOnly) return null;
-            boolean one = cl.get(1).text.equals(n.noun), many = n.plurals.contains(cl.get(1).text);
+            boolean one = cl.get(1).text.equals(n.noun), many = n.isPlural(cl.get(1).text);
             // a singular that is not feminine, spelled as the plural of another noun, after an article of the
             // plural: the plural is meant (die Bremsen: of die Bremse, not das Bremsen), so nothing is said; a
             // feminine singular stays one (die Ecke, not the plural of das Eck)
@@ -721,7 +721,7 @@ final class LearnerCheck {
     private static boolean agrees(String pronoun, String noun, Words w) {
         Nouns.Info n = w.noun(noun);
         if (n == null) return false;
-        boolean plural = n.plurals.contains(noun) && !noun.equals(n.noun);
+        boolean plural = n.isPlural(noun) && !noun.equals(n.noun);
         if (pronoun.equals("die")) return plural || n.pluralOnly || n.genders.contains("f");
         return !plural && n.genders.contains(pronoun.equals("der") ? "m" : "n");
     }

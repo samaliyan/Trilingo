@@ -3891,7 +3891,7 @@ Bangladescher	m:Bangladescher
 Banja	f:Banjas
 Banjo	n:Banjos
 Banjospieler	m:Banjospieler
-Bank	f:Bänke
+Bank	f:Banken;f:Bänke
 Bankangestellter	m:
 Bankautomat	m:Bankautomaten
 Bankbeamter	m:

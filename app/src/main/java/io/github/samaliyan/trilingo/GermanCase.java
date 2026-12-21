@@ -95,7 +95,7 @@ final class GermanCase {
         for (int k = i + 1; k <= j; k++) if (cl.get(k).afterNumber) return null;
         Nouns.Info info = w.noun(noun.text);
         if (info == null || info.pluralOnly || info.genders.size() != 1) return null;
-        boolean singular = noun.text.equals(info.noun), plural = info.plurals.contains(noun.text);
+        boolean singular = noun.text.equals(info.noun), plural = info.isPlural(noun.text);
         if (!singular && !plural) return null;
         int g = "mfn".indexOf(info.genders.get(0).charAt(0));
         // dem Studenten, einem Kunden, des Jungen: one of them (the weak masculine nouns take -n in every case

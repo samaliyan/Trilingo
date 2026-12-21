@@ -578,7 +578,7 @@ final class Exercises {
         if (w == null) return null;
         Nouns.Info n = nouns.exact(w);
         String pl = n.plurals.isEmpty() ? "" : n.plurals.get(0);
-        if (pl.isEmpty() || pl.equals(w)) return null;
+        if (pl.isEmpty() || pl.equals(w) || !n.also.isEmpty()) return null;     // die Bank: Banken and Bänke
         Set<String> wrong = new LinkedHashSet<>();
         String en = w.endsWith("e") || w.endsWith("el") || w.endsWith("er") ? w + "n" : w + "en";
         for (String x : new String[]{w + "e", en, w + "er", w + "s", umlaut(w) + "e", umlaut(w) + "er"})

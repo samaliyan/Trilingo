@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.89 — 2026-12-21
+
+- **Words spelled alike in My class**: "das Leben" and "leben" (and "das Schwimmen" and "schwimmen") now each get a card of their own, with their own meaning. A noun of such a pair is saved with its article, and a card saved for it before moves to that spelling with its progress.
+- **Two plurals**: a noun with two meanings shows both plurals ("die Bank: Banken / Bänke") and is no longer asked for its plural, where either answer would be right.
+- **Easier holiday conversation**: "Talking about a holiday" now uses only what the A1 Lektionen teach.
+- **Word groups read aloud** without the note in brackets.
+
 ## 1.88 — 2026-12-20
 
 A new **My class** section follows the A1 course book Starten wir! A1, Lektion by Lektion, with the words and grammar of each Lektion and the app's own practice for them.

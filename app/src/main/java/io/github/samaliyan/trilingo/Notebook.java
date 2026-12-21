@@ -149,6 +149,56 @@ final class Notebook {
         return c;
     }
 
+    /**
+     * Moves the card of {@code from} to the spelling {@code to} ("Leben" → "das Leben"), with its review progress,
+     * folder and meaning, when {@code to} has no card yet; {@code write}: the file is written now. Returns whether
+     * it moved.
+     */
+    boolean rename(Lang l, String from, String to, boolean write) {
+        Card c = get(l, from);
+        String k = Card.key(l, to);
+        if (c == null || Text.clean(to).isEmpty() || cards.containsKey(k)) return false;
+        String old = c.key();
+        cards.remove(old);
+        c.word = Text.clean(to);
+        cards.put(k, c);
+        Long on = savedOn.remove(old);
+        if (on != null) savedOn.put(k, on);
+        if (write) save();
+        return true;
+    }
+
+    /**
+     * Makes the cards of {@code from} and {@code into}, two spellings of one word ("Leben" and "das Leben"), one card
+     * under {@code into}: the review progress of the one reviewed more, saved when either was, with the saved one's
+     * folder and the meaning and example of {@code into} where it has them. Only {@link #rename} when {@code into}
+     * has no card. {@code write}: the file is written now. Returns whether anything changed.
+     */
+    boolean merge(Lang l, String from, String into, boolean write) {
+        Card a = get(l, from), b = get(l, into);
+        if (a == null || a == b) return false;
+        if (b == null) return rename(l, from, into, write);
+        Card keep = a.reps > b.reps ? a : b, other = keep == a ? b : a;
+        String folder = b.saved || !a.saved ? (b.folder.isEmpty() ? a.folder : b.folder) : a.folder;
+        String back = b.back != null && !b.back.trim().isEmpty() ? b.back : a.back;
+        String example = !b.example.isEmpty() ? b.example : a.example, exampleTr = !b.example.isEmpty() ? b.exampleTr : a.exampleTr;
+        boolean saved = a.saved || b.saved;
+        Long onA = savedOn.remove(a.key()), onB = savedOn.remove(b.key());
+        cards.remove(a.key());
+        cards.remove(b.key());
+        keep.word = Text.clean(into);
+        keep.saved = saved;
+        keep.folder = folder == null ? "" : folder;
+        keep.back = back == null ? "" : back;
+        keep.example = example;
+        keep.exampleTr = exampleTr;
+        keep.added = Math.min(keep.added, other.added);
+        cards.put(keep.key(), keep);
+        if (onB != null || onA != null) savedOn.put(keep.key(), onB != null ? onB : onA);
+        if (write) save();
+        return true;
+    }
+
     /** The day each word was saved on in this run of the app (counted as a new word that day). */
     private final java.util.Map<String, Long> savedOn = new java.util.HashMap<>();
 

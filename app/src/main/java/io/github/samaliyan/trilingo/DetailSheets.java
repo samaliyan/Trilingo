@@ -166,7 +166,7 @@ final class DetailSheets {
         if (lang == Lang.DE && Character.isUpperCase(w.charAt(0))) {
             Nouns n = Lexicon.nouns();
             Nouns.Info i = n == null ? null : n.lookup(w);
-            if (i != null && !i.pluralOnly) return Usage.germanNounForms(i.noun, i.plurals);
+            if (i != null && !i.pluralOnly) return Usage.germanNounForms(i.noun, i.allPlurals());
         }
         if (lang == Lang.EN && isNoun(l, lang)) return Usage.englishNounForms(w);
         return null;

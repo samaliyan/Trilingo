@@ -1238,15 +1238,15 @@ B	Ja, gern! Ich bringe Svenja mit.	Yes, I'd love to! I'll bring Svenja along.	آ
 @A Lukas | لوکاس
 @B Parisa | پریسا
 A	Parisa, was ist das? Das sieht lecker aus!	Parisa, what's that? It looks tasty!	پریسا، این چیست؟ چه خوشمزه به نظر می‌رسد!
-B	Kleine Kuchen aus Portugal. Nimm doch einen!	Little cakes from Portugal. Do have one!	کیک‌های کوچک پرتغالی. یکی بردار!
+B	Das sind Kuchen aus Portugal. Nimm doch einen!	These are cakes from Portugal. Do have one!	این‌ها کیک‌های پرتغالی هستند. یکی بردار!
 A	Danke! Warst du in Portugal?	Thanks! Were you in Portugal?	ممنون! پرتغال بودی؟
 B	Ja, zehn Tage in Porto. Aber der Anfang war nicht so schön.	Yes, ten days in Porto. But the start wasn't so nice.	آره، ده روز در پورتو. ولی شروعش چندان خوب نبود.
 A	Oh nein! Was ist passiert?	Oh no! What happened?	ای وای! چه شد؟
 B	Mein Koffer ist nicht angekommen. Er war zwei Tage in Paris!	My suitcase didn't arrive. It was in Paris for two days!	چمدانم نرسید. دو روز در پاریس بود!
 A	So ein Pech! Was hast du denn ohne Koffer gemacht?	What bad luck! So what did you do without a suitcase?	چه بدشانسی‌ای! بدون چمدان چه کار کردی؟
-B	Ich habe schnell ein T-Shirt gekauft. Meine Vermieterin hat mir einen Pullover geliehen.	I quickly bought a T-shirt. My landlady lent me a jumper.	زود یک تی‌شرت خریدم. صاحب‌خانه‌ام هم یک پلیور به من قرض داد.
+B	Ich habe schnell ein T-Shirt gekauft. Meine Vermieterin hat mir einen Pullover gegeben.	I quickly bought a T-shirt. My landlady gave me a jumper.	زود یک تی‌شرت خریدم. صاحب‌خانه‌ام هم یک پلیور به من داد.
 A	Deine Vermieterin? Hattest du eine Ferienwohnung?	Your landlady? Did you have a holiday flat?	صاحب‌خانه‌ات؟ آپارتمان اجاره‌ای داشتی؟
-B	Nein, ein Zimmer bei einer alten Dame. Sie war sehr nett.	No, a room in an old lady's home. She was very kind.	نه، یک اتاق در خانه‌ی یک خانم مسن. خیلی مهربان بود.
+B	Nein, ein Zimmer bei einer Familie. Die Vermieterin war sehr nett.	No, a room with a family. The landlady was very kind.	نه، یک اتاق در خانه‌ی یک خانواده. صاحب‌خانه خیلی مهربان بود.
 A	Und welche Orte hast du besucht?	And which places did you visit?	چه جاهایی را دیدی؟
 B	Die Altstadt und den Fluss. Ich habe auch eine Bootstour gemacht.	The old town and the river. I also went on a boat tour.	محله‌ی قدیمی شهر و رودخانه. یک گشت با قایق هم رفتم.
 A	Toll! Was für Kuchen sind das eigentlich?	Great! What kind of cakes are these, actually?	عالی! حالا این‌ها چه جور کیکی هستند؟

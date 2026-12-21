@@ -7,9 +7,11 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
@@ -52,6 +54,12 @@ final class ClassBook {
      */
     static final class Word {
         final String de, fa, en, plural, theme;
+        /**
+         * Another word of the book is spelled the same but for capitals (das Leben, leben). The app tells words
+         * apart without regard to case, so the two are told apart here by case, and the noun is saved with its
+         * article ({@link ClassPlan#key}). Set by {@link #parse}.
+         */
+        boolean shared;
 
         Word(String de, String fa, String en) {
             this(de, fa, en, "", "");
@@ -226,7 +234,27 @@ final class ClassBook {
             }
         }
         if (b != null) b.finish(r);
+        markShared(r.lektionen);
         return r;
+    }
+
+    /** Marks the words spelled the same as another word of the book but for capitals ({@link Word#shared}). */
+    static void markShared(List<Lektion> book) {
+        Map<String, Set<String>> spellings = new HashMap<>();
+        for (Lektion k : book)
+            for (Word w : k.words) spellings.computeIfAbsent(w.bare().toLowerCase(Locale.GERMAN), x -> new HashSet<>()).add(w.de);
+        for (Lektion k : book)
+            for (Word w : k.words) w.shared = spellings.get(w.bare().toLowerCase(Locale.GERMAN)).size() > 1;
+    }
+
+    /** The word of the book spelled as {@code w} but for capitals and an article (das Leben for leben), or null. */
+    static Word twin(List<Lektion> book, Word w) {
+        if (!w.shared) return null;
+        String low = w.bare().toLowerCase(Locale.GERMAN);
+        for (Lektion k : book)
+            for (Word o : k.words)
+                if (!o.de.equals(w.de) && o.bare().toLowerCase(Locale.GERMAN).equals(low)) return o;
+        return null;
     }
 
     /** The Lektion with this number, or null. */

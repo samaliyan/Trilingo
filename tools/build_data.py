@@ -166,6 +166,17 @@ for lemma, lst in sorted(nouns.items()):
     plurals = {p for _, p in lst if p}
     if lemma.lower() in full or any(p.lower() in full for p in plurals) or len(lemma) <= 7:
         kept.append(lemma + "\t" + ";".join(g + ":" + p for g, p in lst))
+# Hand fixes (tools/nouns_fixes.tsv): nouns set or removed after the Wiktionary data.
+fixes = {}
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "nouns_fixes.tsv"), encoding="utf-8") as f:
+    for line in f:
+        line = line.rstrip("\n")
+        if line and not line.startswith("#") and "\t" in line:
+            lemma, value = line.split("\t", 1)
+            fixes[lemma] = value
+kept = [k for k in kept if k.split("\t", 1)[0] not in fixes]
+kept += [lemma + "\t" + value for lemma, value in fixes.items() if value != "-"]
+kept.sort(key=lambda k: k.split("\t", 1)[0])
 write("de_nouns.txt", kept)
 
 # ---------------------------------------------------------------- word lists

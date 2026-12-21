@@ -1450,6 +1450,7 @@
     <string name="class_row_progress">Words %1$d/%2$d · Grammar %3$d/%4$d · Writing %5$d/%6$d</string>
     <string name="class_row_desc">Lektion %1$d, %2$s. %3$s. %4$d of %5$d words known, %6$d of %7$d grammar lessons done, %8$d of %9$d writing tasks done.</string>
     <string name="class_progress">%1$d of %2$d words known · %3$d of %4$d grammar lessons done · %5$d of %6$d writing tasks done</string>
+    <string name="class_same_letters">“%1$s” was not saved: a card of “%2$s” has the same letters.</string>
     <string name="class_note">This plan follows the order of the course book “%1$s” (Hueber). The words are the ones each Lektion teaches; all translations, sentences, conversations and tasks are the app\'s own.</string>
     <string name="class_home_show">Show “My class” on Home</string>
     <string name="class_home_hide">Hide “My class” on Home</string>

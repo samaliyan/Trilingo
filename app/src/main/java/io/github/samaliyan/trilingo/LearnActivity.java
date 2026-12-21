@@ -1491,7 +1491,7 @@ public final class LearnActivity extends Activity {
         StringBuilder b = new StringBuilder(w.back);
         if (w.noun && Lexicon.nouns() != null) {
             Nouns.Info n = Lexicon.nouns().exact(w.word);
-            if (n != null && !n.plural().isEmpty()) b.append('\n').append(getString(R.string.learn_plural, n.plural()));
+            if (n != null && !n.plural().isEmpty()) b.append('\n').append(getString(R.string.learn_plural, n.pluralsShown()));
         }
         if (w.verb) {
             Conjugation c = Conjugation.of(w.lang, w.word.toLowerCase(Locale.ROOT));

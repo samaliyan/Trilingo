@@ -1658,7 +1658,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             kindRow.addView(k, kp);
             said.append(", ").append(kind);
         }
-        String plural = noun == null || noun.pluralOnly ? "" : noun.plural();
+        String plural = noun == null || noun.pluralOnly ? "" : noun.pluralsShown();
         if (!plural.isEmpty() && !plural.equals(word)) {
             TextView pl = ui.text(13, ui.sub, Ui.REGULAR);           // a long plural wraps, never cut
             android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(getString(R.string.plural)).append(' ');
@@ -2151,7 +2151,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** "das Haus"; for a plural form ("Häuser") the plural article "die". */
     private CharSequence withArticle(Nouns.Info n, String shownWord) {
-        boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.plurals.contains(shownWord);
+        boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.isPlural(shownWord);
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
         b.append(plural || n.pluralOnly ? pluralArticle() : coloredArticles(n.articles()));
         b.append(' ').append(shownWord);
@@ -2160,7 +2160,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** What a speaker says for a German noun: "das Haus" (the first article), "die Häuser" for a plural. */
     private static String spokenNoun(Nouns.Info n, String shownWord) {
-        boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.plurals.contains(shownWord);
+        boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.isPlural(shownWord);
         String article = plural ? "die" : n.articles().split(" / ")[0].trim();
         return article.isEmpty() ? shownWord : article + " " + shownWord;
     }
@@ -2172,8 +2172,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** Small line under a German noun: its plural (or its singular, when the plural is shown). */
     private View otherNumber(Nouns.Info n, String shownWord) {
-        boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.plurals.contains(shownWord);
-        String other = plural ? n.noun : n.plural();
+        boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.isPlural(shownWord);
+        String other = plural ? n.noun : n.pluralsShown();
         if (other.isEmpty() || other.equals(shownWord)) return null;
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);

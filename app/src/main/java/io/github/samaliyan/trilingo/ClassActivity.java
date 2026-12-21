@@ -185,6 +185,7 @@ public final class ClassActivity extends Activity {
             gp = Store.grammarProgress(this);
             log = Store.writing(this);
             ready = true;
+            tidyShared();
             if (shown > 0 && lektion(shown) != null) store.setClassLektion(shown);
             int y = Math.max(0, restoreY);
             restoreY = -1;
@@ -216,6 +217,7 @@ public final class ClassActivity extends Activity {
         }
         // back from a lesson, a review or a conversation: the progress is drawn again, in the same place, when
         // something it shows changed (a Lektion page has hundreds of views; a typed text keeps its place)
+        if (ready) tidyShared();                // "Leben" saved meanwhile from the dictionary
         if (ready && !quizOn && !drawnFrom().equals(drawnState)) draw(true);
     }
 
@@ -335,10 +337,28 @@ public final class ClassActivity extends Activity {
         int stage = -1;
         for (String f : ClassPlan.forms(w)) {
             Course.WordState s = course.state(Lang.DE, f);
-            if (s != null) stage = Math.max(stage, s.stage);
+            if (s != null && ClassPlan.fits(w, s.word)) stage = Math.max(stage, s.stage);
         }
         Notebook.Card c = card(w);
         return ClassPlan.status(stage, c != null && c.saved, c == null ? 0 : c.reps, c == null ? 0 : c.interval);
+    }
+
+    /** Shared nouns' cards under their article ({@link ClassPlan#tidyShared}). On the main thread, as the saved words are. */
+    private void tidyShared() {
+        if (book == null || nb == null) return;            // the plan could not be read: nothing to tidy
+        ClassPlan.tidyShared(nb, book);
+    }
+
+    /** Before {@code w} is saved: its letters freed of the other word's card ({@link ClassPlan#makeRoom}). */
+    private boolean makeRoom(ClassBook.Word w) {
+        return book == null || ClassPlan.makeRoom(nb, book, w);
+    }
+
+    /** Says that {@code w} was not saved: its letters hold a card of the other word ({@link #makeRoom}). */
+    private void sameLetters(ClassBook.Word w) {
+        Notebook.Card there = nb.get(Lang.DE, ClassPlan.key(w));
+        Toast.makeText(this, getString(R.string.class_same_letters, w.de, there == null ? "" : there.word),
+                Toast.LENGTH_LONG).show();
     }
 
     /** The learner's card of the word, under any of its spellings (a saved one first); null when none. */
@@ -361,6 +381,7 @@ public final class ClassActivity extends Activity {
         int added = 0;
         Set<String> done = new HashSet<>();
         for (ClassBook.Word w : words) {
+            if (!makeRoom(w)) continue;             // first: a card of the other word moves off its letters
             ClassPlan.Save sv = ClassPlan.saveAs(w, card(w), folder);
             if (sv == null || !done.add(Text.key(sv.word))) continue;
             String back = sv.back;
@@ -925,6 +946,7 @@ public final class ClassActivity extends Activity {
         // again: taken off, with Undo (its translation, example, folder and review progress come back with it)
         star.setOnClickListener(v -> {
             long now = System.currentTimeMillis();
+            boolean room = makeRoom(w);             // leben / das Leben: first each card under its own letters
             Notebook.Card c = card(w);
             if (c != null && c.saved) {
                 Notebook.Removed removed = nb.remove(Lang.DE, c.word, now);
@@ -937,7 +959,9 @@ public final class ClassActivity extends Activity {
                 });
             } else {
                 ClassPlan.Save sv = ClassPlan.saveAs(w, c, folder);
-                if (sv != null) {
+                if (sv != null && !room) {
+                    sameLetters(w);
+                } else if (sv != null) {
                     nb.save(Lang.DE, sv.word, sv.back, sv.folder, now);
                     Toast.makeText(this, sv.folder.isEmpty() ? getString(R.string.saved_word)
                             : getString(R.string.saved_to, sv.folder), Toast.LENGTH_SHORT).show();
@@ -956,7 +980,18 @@ public final class ClassActivity extends Activity {
             Map<String, String> gloss = new HashMap<>();
             for (String f : ClassPlan.forms(w)) gloss.put(Stories.glossaryKey(f), ClassPlan.back(w));
             x.glossary = gloss;
-            WordSheet.show(this, ui, key, Lang.DE, folder, x);
+            if (w.shared) {
+                makeRoom(w);                    // the sheet then shows whether this word, not the other, is saved
+                // leben / das Leben: the sheet saves this word, with its own meaning, not the other one
+                x.saveAs = key;
+                x.meaning = ClassPlan.back(w);
+                x.canSave = () -> {
+                    if (makeRoom(w)) return true;
+                    sameLetters(w);
+                    return false;
+                };
+            }
+            WordSheet.show(this, ui, w.bare(), Lang.DE, folder, x);
         }));
         return row;
     }

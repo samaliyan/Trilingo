@@ -48,22 +48,43 @@ final class ClassPlan {
         return saved ? SAVED : NEW;
     }
 
-    /** The word as it is saved and looked up: a noun without its article ("der Name" → "Name"). */
+    /**
+     * The word as it is saved and looked up: a noun without its article ("der Name" → "Name"), but with it when
+     * another word of the book is spelled the same but for capitals ("das Leben", beside "leben"; see
+     * {@link ClassBook.Word#shared}): the saved words tell words apart without regard to case.
+     */
     static String key(ClassBook.Word w) {
-        return w.bare();
+        return w.shared && !w.article().isEmpty() ? w.de.trim().replaceAll("\\s+", " ") : w.bare();
+    }
+
+    /**
+     * Whether a card or a word in Learn spelled {@code word} can be {@code w}: always, but for a word that shares
+     * its spelling with another of the book ({@link ClassBook.Word#shared}): then a noun's has a capital letter
+     * ("Leben", "das Leben") and the other's not ("leben").
+     */
+    static boolean fits(ClassBook.Word w, String word) {
+        if (!w.shared) return true;
+        String t = word == null ? "" : word.trim();
+        if (t.toLowerCase(Locale.ROOT).matches("(der|die|das) \\S.*")) return !w.article().isEmpty();   // "das leben" too
+        String bare = t;
+        if (bare.isEmpty()) return false;
+        return Character.isUpperCase(bare.charAt(0)) == !w.article().isEmpty();
     }
 
     /**
      * The spellings the word may already be saved or learned under, the one it is saved under first: the word
      * without its article ("Name"), with it ("der Name", as Import keeps a pasted list), and a reflexive verb
-     * without "sich" ("sich freuen" → "freuen", as the dictionary has it). The saved words and Learn tell words
-     * apart without regard to case, as everywhere in the app: "das Leben" and "leben" share one card.
+     * without "sich" ("sich freuen" → "freuen", as the dictionary has it). A noun that shares its spelling with
+     * another word of the book is saved with its article ("das Leben" first, then "Leben"; see {@link #key}).
      */
     static List<String> forms(ClassBook.Word w) {
         Set<String> out = new LinkedHashSet<>();
         String bare = key(w);
         out.add(bare);
-        if (!w.article().isEmpty()) out.add(w.de.trim().replaceAll("\\s+", " "));
+        if (!w.article().isEmpty()) {
+            out.add(w.de.trim().replaceAll("\\s+", " "));
+            out.add(w.bare());
+        }
         if (bare.startsWith("sich ") && bare.length() > 5) out.add(bare.substring(5).trim());
         return new ArrayList<>(out);
     }
@@ -76,11 +97,46 @@ final class ClassPlan {
         Notebook.Card best = null;
         for (String f : forms(w)) {
             Notebook.Card c = get.apply(f);
-            if (c == null) continue;
+            if (c == null || !fits(w, c.word)) continue;
             if (c.saved) return c;
             if (best == null || c.reps > best.reps) best = c;
         }
         return best;
+    }
+
+    /**
+     * A noun that shares its spelling with another word of the book (das Leben, leben) is saved with its article:
+     * a card it has without one ("Leben", saved in the dictionary or before 1.89) is made one with its card under
+     * the article ({@link Notebook#merge}), so that the other word ("leben") gets a card of its own; a card that is
+     * not saved waits for {@link #makeRoom}. Writes the file once when anything moved. On the thread of the saved
+     * words.
+     */
+    static void tidyShared(Notebook nb, List<ClassBook.Lektion> book) {
+        boolean moved = false;
+        for (ClassBook.Lektion k : book)
+            for (ClassBook.Word w : k.words) if (w.shared && !w.article().isEmpty()) moved |= moveNoun(nb, w, true, false);
+        if (moved) nb.save();
+    }
+
+    /**
+     * Before {@code w} is saved: moves the shared noun's card off the letters the two words share (see
+     * {@link #tidyShared}); returns whether {@code w}'s own spelling is then free of the other word's card.
+     */
+    static boolean makeRoom(Notebook nb, List<ClassBook.Lektion> book, ClassBook.Word w) {
+        if (!w.shared) return true;
+        ClassBook.Word noun = w.article().isEmpty() ? ClassBook.twin(book, w) : w;
+        if (noun != null && !noun.article().isEmpty()) moveNoun(nb, noun, false, true);
+        Notebook.Card there = nb.get(Lang.DE, key(w));
+        return there == null || fits(w, there.word);
+    }
+
+    /**
+     * Merges the noun's card without its article into the one with it; {@code savedOnly}: only a saved card (a word
+     * only looked up and answered in Review keeps its own card there); {@code write}: the file is written now.
+     */
+    private static boolean moveNoun(Notebook nb, ClassBook.Word noun, boolean savedOnly, boolean write) {
+        Notebook.Card c = nb.get(Lang.DE, noun.bare());
+        return c != null && (c.saved || !savedOnly) && fits(noun, c.word) && nb.merge(Lang.DE, c.word, key(noun), write);
     }
 
     /** How a word is saved: under which spelling, with which back, in which folder. */
