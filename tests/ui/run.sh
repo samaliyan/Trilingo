@@ -85,13 +85,13 @@ open_app() { adb shell am start -a io.github.samaliyan.trilingo.OPEN -f 0x140000
 # type_text TEXT (spaces as %s) → types into the focused field, then reads the field back: the emulator
 # keyboard sometimes drops or swaps letters (Calss for Class). A wrong field is emptied and typed again.
 type_text() {
-  local want="${1//%s/ }" got n before c
+  local want="${1//%s/ }" got n before c typed now="${1//%s/ }" send try
   dump; before=$(python3 focused_text.py "$OUT/.ui.xml")
-  # spaces as %s and the whole text in single quotes for the phone's shell: a bare space ends the text
-  # ("Hallo Karim, …" typed only "Hallo"), and ? or * would be file patterns there
-  local send="${1// /%s}"
-  send="${send//\'/\'\\\'\'}"
-  for try in 1 2 3; do
+  for try in 1 2 3 4 5 6; do
+    # spaces as %s and the whole text in single quotes for the phone's shell: a bare space ends the text
+    # ("Hallo Karim, …" typed only "Hallo"), and ? or * would be file patterns there
+    send="${now// /%s}"
+    send="${send//\'/\'\\\'\'}"
     adb shell "input text '$send'"
     # a slow emulator may still be typing: read the field until it shows the text or stops changing
     local prev="" k
@@ -104,6 +104,15 @@ type_text() {
       [ "$k" -gt 2 ] && [ "$got" = "$prev" ] && break      # stable and still wrong
       prev="$got"
     done
+    # a slow emulator drops the end of a long text (Android 14 drawing for itself): type only what is missing
+    typed="${got#"$before"}"
+    if [ -n "$typed" ] && [ "${want#"$typed"}" != "$want" ]; then
+      log "typed '$want' but the field shows '$got' — typing the rest"
+      adb shell input keyevent KEYCODE_MOVE_END
+      now="${want#"$typed"}"
+      continue
+    fi
+    now="$want"
     log "typed '$want' but the field shows '$got' — typing it again"
     # nothing typed reached the field (it still shows what it showed before): the keyboard lost its link to
     # the field (a tap on a button next to it); a tap on the field links it again
