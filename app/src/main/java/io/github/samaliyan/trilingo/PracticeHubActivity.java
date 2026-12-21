@@ -217,11 +217,15 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
             return box;
         }
         big.setText(R.string.hub_caught_up);
-        TextView note = ui.text(14, ui.sub, Ui.REGULAR);
-        if (any) note.setText(ReviewActivity.nextText(this, nb.forecast(folder, in, recent, System.currentTimeMillis(), 7)));
-        else note.setText(R.string.hub_review_none);
-        note.setLineSpacing(0, 1.2f);
-        box.addView(note, Page.full(ui.dp(4), 0));
+        // the forecast of the scope; with no word in it, how words come to Review, unless words elsewhere are
+        // due (then "Review all words" below says it, and "save words" would read as if there were none)
+        if (any || all <= 0) {
+            TextView note = ui.text(14, ui.sub, Ui.REGULAR);
+            if (any) note.setText(ReviewActivity.nextText(this, nb.forecast(folder, in, recent, System.currentTimeMillis(), 7)));
+            else note.setText(R.string.hub_review_none);
+            note.setLineSpacing(0, 1.2f);
+            box.addView(note, Page.full(ui.dp(4), 0));
+        }
         secondWay(box, all, any);
         return box;
     }

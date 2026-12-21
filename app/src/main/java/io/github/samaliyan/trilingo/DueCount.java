@@ -64,9 +64,30 @@ final class DueCount {
      */
     static void changed(Context context) {
         Context app = context.getApplicationContext();
-        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
-            if (!LISTENERS.isEmpty()) refresh(app);
+        android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+        main.post(() -> {
+            // only for a screen in view: one behind comes back through TabBar's window shown again; several
+            // changes close together (a word saved, the screen left) give one count
+            if (pending || !inView()) return;
+            pending = true;
+            main.postDelayed(() -> {
+                pending = false;
+                if (inView()) refresh(app);
+            }, 400);
         });
+    }
+
+    private static boolean pending;
+
+    /** True when a screen showing the numbers is in view (its tab bar's window is shown). */
+    private static boolean inView() {
+        for (Listener l : LISTENERS) {
+            if (l instanceof android.view.View) {
+                android.view.View v = (android.view.View) l;
+                if (v.isAttachedToWindow() && v.getWindowVisibility() == android.view.View.VISIBLE) return true;
+            }
+        }
+        return false;
     }
 
     /** {@code l} is told of each new count while it is alive (kept weakly: a closed screen is let go). */
