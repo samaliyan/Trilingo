@@ -33,6 +33,7 @@ and choosing "English to Persian" or "German to English" every time.
   when you ask), a built-in dictionary of about 14,000 common English and German words (and Persian through them), and every looked-up word is saved (can be turned off).
 - **Quick-translate bubble** — an optional button over other apps: copy text, tap it, read the translation.
 - **Learning** — saved words with folders, search and sort; review with spaced repetition; listen & write; words from a text at your level; grammar practice; backup and restore, also automatic into a folder you choose.
+- **My class** — the study plan of a course book (*Starten wir! A1*, 12 Lektionen): each Lektion in parts (Overview, Words, Grammar, Read & talk, Writing), what to do before and after class, *Learn 8 new words* of the Lektion at a time (each introduced, then practised; met, they go into the Lektion's folder of your saved words), and a short quiz over its words.
 - **Listen and copy** — speaker button when the phone's text-to-speech has the language; one-tap copy.
 - **Two services** — Google Translate (default, with dictionary meanings) and MyMemory as backup; if one does not answer, the other is used.
 - **Updates itself** from this repository's Releases (asks first; Android shows its own install confirmation).

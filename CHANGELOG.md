@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.99 — 2026-12-21
+
+- **A Lektion in parts**: a Lektion's page opens on its Overview, with tabs for Words, Grammar, Read & talk and Writing (each with how many it has), instead of one long page of over a hundred words. The part you were on stays when you come back.
+- **Learn 8 new words** of the Lektion: the Overview's button runs Learn's lesson on the Lektion's next words. Four at a time are introduced and their meanings asked, then each word once more at the end. A word met goes into the Lektion's folder of your saved words, so Review brings it back. At the end: "Next: 8 more new words", or back to the Lektion. Words you saved but never practised count as new. These lessons do not use up the day's new words of your Learn path.
+- **Before class** counts the words left to learn and opens the lesson. "All words met ✓" when there are none.
+- **Quiz me asks what you learned first**: the words you are learning or saved come first, then the known ones, then the new ones. A word saved during the quiz no longer changes the questions.
+- **Learn's home page**: My class ("Continue with Lektion N") comes right under Today's box when you learn German. Once you have opened a Lektion, the placement test card is no longer offered there (it stays in Me › Level). The weak spots section shows only when there are some.
+- **The placement test**: "I don't know yet" moves on instead of guessing. Back during the test asks first. The result asks "Make B1 my level" or "Keep A2" instead of changing your level by itself.
+
 ## 1.98 — 2026-12-21
 
 - **Save in the small window**: the window over the home screen, the bubble and the text menu has a star. A word looked up over another app is saved at once (in a folder when you have folders). Tapping the star again removes it, and one more tap puts it back with its progress.
