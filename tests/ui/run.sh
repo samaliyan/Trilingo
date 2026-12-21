@@ -134,7 +134,16 @@ keyboard_up() {
 # tab NAME → taps a tab of the bottom bar (Translate, Learn, Practice, Me). On Translate the bar makes room
 # for the keyboard, so an open keyboard is closed first.
 tab() {
-  if [ -z "$(nfind "$1 tab" "^$1\$")" ] && keyboard_up 1; then back; sleep 0.5; fi
+  # the keyboard covers the tab bar (and on a slow phone it may come up again a moment later); a Back on an
+  # empty Translate home leaves the app: then the app is opened again
+  local i
+  for i in 1 2 3 4; do
+    [ -n "$(nfind "$1 tab" "^$1\$")" ] && break
+    if keyboard_up 1; then back; sleep 0.5
+    elif [ "$i" -ge 2 ]; then open_app
+    fi
+  done
+  [ -z "$(nfind "$1 tab" "^$1\$")" ] && shot "zz_no_tab_$1" 0.2
   tap "$1 tab" "^$1\$"
   sleep 0.7
 }
@@ -657,7 +666,7 @@ if [ -n "$(nfind p "^Practice these$")" ]; then
   for i in $(seq 1 90); do
     [ -n "$(nfind r "^Back to my mistakes$")" ] && break
     p=$(nfind n "^(Next|Finish)$"); if [ -n "$p" ]; then adb shell input tap $p; sleep 1; continue; fi
-    p=$(nfind a "^Answer: .*")
+    p=$(nfind a "^(Answer|Word): .*")      # an answer, or the next word of a "Put the words in order" question
     if [ -n "$p" ]; then adb shell input tap $p
     else c=$(nfind c "^Check$"); f=$(nfind f "^Type the answer$"); [ -n "$f" ] && adb shell input tap $f; [ -n "$c" ] && { adb shell input text "x"; sleep 0.5; adb shell input tap $c; }   # a typing card
     fi
