@@ -6,8 +6,9 @@ name: UI test (emulator)
 # checks that no texts overlap, and fails on any crash.
 # The app is built (and linted) once; the test then runs in 7 shards per Android version at the same time
 # (tests/ui/run.sh: SHARDS), each on its own emulator from a fresh install, about 25 minutes in all. Given parts
-# (input "parts", e.g. class,import), only those run: a quick check of a fix. The screenshots, the reports and
-# fails.txt are pushed to the branch ui-results-<api>, one folder per shard.
+# (input "parts": class,import each on its own emulator; saved+drills one after the other on one), only those
+# run: a quick check of a fix. The screenshots, the reports and fails.txt are pushed to the branch
+# ui-results-<api>, one folder per shard.
 #   gh api -X POST repos/samaliyan/Trilingo/actions/workflows/ui-test.yml/dispatches -f ref=<branch> -f inputs[job]=ui
 #   … -f inputs[parts]=class,import
 #
@@ -24,7 +25,7 @@ on:
         options: [ui, audit, check]
         default: ui
       parts:
-        description: 'UI only: empty for the whole test (in parallel shards), or parts of tests/ui/run.sh to run alone, e.g. class,import'
+        description: 'UI only: empty for the whole test (in parallel shards), or parts of tests/ui/run.sh, each on its own emulator (class,import) or several on one (saved+drills)'
         type: string
         default: ''
       sentences:
@@ -64,9 +65,10 @@ jobs:
             echo 'shards=["s1","s2","s3","s4","s5","s6","s7"]' >> "$GITHUB_OUTPUT"
             echo 'update=true' >> "$GITHUB_OUTPUT"
           else
-            printf '%s' "$PARTS" | grep -qE '^[a-z]+(,[a-z]+)*$' || { echo "parts: names and commas only"; exit 1; }
-            echo "shards=[\"$PARTS\"]" >> "$GITHUB_OUTPUT"
-            case ",$PARTS," in *,update,*) echo 'update=true' ;; *) echo 'update=false' ;; esac >> "$GITHUB_OUTPUT"
+            printf '%s' "$PARTS" | grep -qE '^[a-z0-9]+([,+][a-z0-9]+)*$' || { echo "parts: names, commas and + only"; exit 1; }
+            # a comma between parts: each on its own emulator, at the same time; a + : one after the other on one
+            echo "shards=[\"$(printf '%s' "$PARTS" | sed 's/,/","/g')\"]" >> "$GITHUB_OUTPUT"
+            case ",$(printf '%s' "$PARTS" | tr '+' ',')," in *,update,*) echo 'update=true' ;; *) echo 'update=false' ;; esac >> "$GITHUB_OUTPUT"
           fi
 
   build:
@@ -179,7 +181,7 @@ jobs:
           profile: pixel_4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8
           disable-animations: true
-          script: bash tests/ui/run.sh ${{ matrix.api }} ${{ matrix.shard }}
+          script: bash tests/ui/run.sh ${{ matrix.api }} $(echo ${{ matrix.shard }} | tr + ,)
 
       - name: Name the results
         if: always()

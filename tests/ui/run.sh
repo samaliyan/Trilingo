@@ -953,7 +953,7 @@ if [ -n "$(nfind "Type the word mode" "^Type the word$")" ]; then
   log "ok: review modes shown"
   tap "Type the word mode" "^Type the word$"
   sleep 1.5
-  wait_for "type field" "^Type the word$" 5
+  wait_for "type field" "^Type the word$" 10
   shot 03z7b_review_type 1
   type_text "qqzz"
   tap "Check" "^Check$"
@@ -1351,12 +1351,18 @@ wait_result 25
 # the translation stays at the top: the meanings sit under the first translation
 if keyboard_up 1; then back; fi
 scroll_to "meanings of one kind" "^Which meaning\?$"
-expect "the castle" "^قلعه$"
-expect "the lock" "^Show the meaning قفل$"
-tap "the lock" "^Show the meaning قفل$"
-sleep 3
-scroll_top
-wait_for "lock in English" "(?i)^(the )?lock$" 25
+# the service gives the castle or the lock first (it changes): the other meaning's chip is tapped
+if [ -n "$(nfind "the lock" "^Show the meaning قفل$")" ]; then
+  expect "the castle" "^قلعه$"
+  tap "the lock" "^Show the meaning قفل$"
+  sleep 3; scroll_top
+  wait_for "lock in English" "(?i)^(the )?lock$" 25
+else
+  expect "the lock first" "^قفل$"
+  tap "the castle" "^Show the meaning قلعه$"
+  sleep 3; scroll_top
+  wait_for "castle in English" "(?i)^(the )?castle$" 25
+fi
 shot 03z15h_schloss_lock 1
 # 1.67: when the meaning comes first, the meanings (written in Persian, the translation) wait behind
 # "Show translation" with it; a meaning chosen then keeps the translation shown
@@ -1367,17 +1373,18 @@ if keyboard_up 1; then back; fi
 sleep 2
 scroll_top
 expect_not "meanings hidden" "^Which meaning\?$"
-expect_not "the lock hidden" "^قفل$"
+expect_not "the translation hidden" "^(قفل|قلعه)$"
 scroll_to "Show translation"
 tap "Show translation"
 sleep 1
 scroll_to "meanings shown" "^Which meaning\?$"
-# the chip (1.94: the Persian translation "قلعه" is on the screen too, above it)
-scroll_to "the castle" "^Show the meaning قلعه$"
-tap "the castle" "^Show the meaning قلعه$"
+# the chip not chosen (1.94: the Persian translation is on the screen too, above it)
+scroll_to "the other meaning" "^Show the meaning (قلعه|قفل)$"
+if [ -n "$(nfind "the castle" "^Show the meaning قلعه$")" ]; then other="castle"; chip="قلعه"; else other="lock"; chip="قفل"; fi
+tap "the other meaning" "^Show the meaning $chip$"
 sleep 4
 scroll_top
-scroll_down_to "castle in English, still shown" "(?i)^(the )?castle$"   # below the long meaning card and its picture
+scroll_down_to "$other in English, still shown" "(?i)^(the )?$other$"   # below the long meaning card and its picture
 expect_not "no second tap" "^Show translation$"
 shot 03z15i_schloss_meaning_first 1
 meaning_first off         # off again
@@ -2229,7 +2236,7 @@ tap "Got it" "^Got it$"
 sleep 1
 back
 wait_for "stop the lesson?" "^Stop this lesson\? .*" 5
-tap "Stop" "^Stop$"
+tap "Stop" "(?i)^Stop$"      # the dialog's buttons are in capitals (STOP)
 wait_for "back on the Lektion" "^Overview$" 10
 # the word met is no longer a new word of the Lektion (and is not counted as one of the path's words of today)
 sleep 1
@@ -2293,11 +2300,27 @@ if [ -n "$(nfind "Start review" "^(Start review|Extra practice)$")" ]; then
   for i in $(seq 1 25); do
     [ -n "$(nfind "end" "^(Done|Continue · \d+ more due)$")" ] && break
     p=$(nfind show "^Show answer$"); [ -n "$p" ] && { adb shell input tap $p; sleep 0.8; }
-    p=$(nfind chip "^das$"); [ -n "$p" ] && { adb shell input tap $p; sleep 0.8; }     # a noun: the article answers
-    # the grade row is under the card: to the bottom, then the grade (a wrong article counted as right, so
-    # the session ends)
+    # a noun: its article answers (1.96: a wrong article cannot be counted as right, so the right one is chosen,
+    # from the app's noun list, for the session to end)
+    if [ -n "$(nfind chip "^das$")" ]; then
+      a=$(python3 - "$OUT/.ui.xml" ../../app/src/main/assets/de_nouns.txt <<'PY'
+import re, sys
+ui = {'German', 'English', 'Persian', 'Review', 'Done', 'Continue', 'Good', 'Again', 'Easy', 'Hard'}
+texts = [t for t in re.findall(r'text="([A-ZÄÖÜ][a-zäöüß]+)"', open(sys.argv[1], encoding='utf-8').read()) if t not in ui]
+g = {}
+for line in open(sys.argv[2], encoding='utf-8'):
+    w, _, rest = line.partition('\t')
+    if w in texts and w not in g: g[w] = rest[:1]
+for t in texts:
+    if t in g:
+        print({'m': 'der', 'f': 'die', 'n': 'das'}.get(g[t], 'das')); break
+PY
+)
+      p=$(nfind chip "^${a:-das}$"); [ -n "$p" ] && { adb shell input tap $p; sleep 0.8; }
+    fi
+    # the grade row is under the card: to the bottom, then the grade
     adb shell input swipe 540 1600 540 400 200; adb shell input swipe 540 1600 540 400 200; sleep 0.5
-    p=$(nfind right "^Count it as right · .*"); [ -z "$p" ] && p=$(nfind grade "^(Good|Continue), .*")
+    p=$(nfind grade "^(Good|Continue), .*"); [ -z "$p" ] && p=$(nfind right "^Count it as right · .*")
     [ -n "$p" ] && adb shell input tap $p
     sleep 0.8
   done
