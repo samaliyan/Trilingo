@@ -1081,6 +1081,10 @@
     <string name="lesson_kind_review">Review</string>
     <string name="lesson_translation_task">Which is the translation?</string>
     <string name="lesson_right_de">Richtig!</string>
+    <string name="lesson_skip">Skip</string>
+    <string name="lesson_almost_title">Almost there</string>
+    <string name="lesson_almost_note">Get at least half of the questions right to finish the lesson.</string>
+    <string name="lesson_try_again">Try the questions again</string>
     <string name="lesson_done_title">Lesson done!</string>
     <string name="lesson_review_done_title">Review done!</string>
     <string name="lesson_score">%1$d of %2$d right</string>

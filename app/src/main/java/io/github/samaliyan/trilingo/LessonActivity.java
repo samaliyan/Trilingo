@@ -396,14 +396,18 @@ public final class LessonActivity extends Activity {
         LessonCards.Card card = cards.get(pos);
         boolean last = card.type == LessonCards.DONE;
         String now = new String(answers);
-        if (last && LessonCards.shouldRecord(finished, finishedWith, now, answers.length, review || progress.done(lesson.id))) {
+        // a lesson not done yet is done only with at least half of its questions right (1.96): fewer, and its
+        // last card offers the questions again ("Almost there"); a lesson done before keeps being reviewed
+        boolean doneBefore = review || progress.done(lesson.id);
+        notYet = last && !doneBefore && !LessonCards.passed(right(), answers.length);
+        if (last && !notYet && LessonCards.shouldRecord(finished, finishedWith, now, answers.length, doneBefore)) {
             // the result card shows these answers, so these are kept: the first time the lesson is done (a question
             // not answered counts as wrong), and again when questions were answered after it (the best result is
             // kept, the review date stays). A done lesson without questions has no result: its review date stays.
             progress.finish(lesson.id, right(), answers.length, System.currentTimeMillis());
             finishedWith = now;
         }
-        if (last) finished = true;
+        if (last && !notYet) finished = true;
         segments.set(cards.size(), pos, last);
         segments.setContentDescription(getString(R.string.lesson_progress_desc, pos + 1, cards.size()));
         noSwipeViews.clear();
@@ -446,9 +450,23 @@ public final class LessonActivity extends Activity {
         navigation(last);
     }
 
-    /** Back / Next under a card; under the last card: Back to path / Next lesson. */
+    /**
+     * Back / Next under a card (Skip under a question not answered yet); under the last card: Back to path / Next
+     * lesson, or Try the questions again when fewer than half were right.
+     */
     private void navigation(boolean last) {
         nav.removeAllViews();
+        if (last && notYet) {
+            TextView path = button(getString(R.string.lesson_back_to_path), false);
+            path.setOnClickListener(v -> backToPath());
+            nav.addView(path, new LinearLayout.LayoutParams(0, ui.dp(52), 1));
+            TextView again = button(getString(R.string.lesson_try_again), true);
+            again.setOnClickListener(Ui.once(v -> tryAgain()));
+            LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(0, ui.dp(52), 1);
+            ap.leftMargin = ui.dp(10);
+            nav.addView(again, ap);
+            return;
+        }
         if (last) {
             TextView path = button(getString(R.string.lesson_back_to_path), false);
             path.setOnClickListener(v -> backToPath());
@@ -473,11 +491,30 @@ public final class LessonActivity extends Activity {
             b.setOnClickListener(v -> prev());
             nav.addView(b, new LinearLayout.LayoutParams(0, ui.dp(52), 1));
         }
-        TextView n = button(getString(R.string.next), true);
+        // a question not answered yet: Skip, not Next (it counts as wrong), so going past it is a choice
+        LessonCards.Card here = cards.get(pos);
+        boolean open = here.type == LessonCards.QUESTION && here.items.get(0) < answers.length && answers[here.items.get(0)] == '-';
+        TextView n = button(getString(open ? R.string.lesson_skip : R.string.next), !open);
         n.setOnClickListener(v -> next());
         LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(0, ui.dp(52), pos > 0 ? 2 : 1);
         if (pos > 0) np.leftMargin = ui.dp(10);
         nav.addView(n, np);
+    }
+
+    /** Fewer than half right on a lesson not done yet: its last card, whose button gives the questions again. */
+    private boolean notYet;
+
+    /** The questions once more, from the first, answered anew (the same questions: what was missed is asked again). */
+    private void tryAgain() {
+        Arrays.fill(answers, '-');
+        Arrays.fill(typed, null);
+        Arrays.fill(drafts, null);
+        played.clear();
+        finishedWith = null;
+        finished = false;
+        notYet = false;
+        int at = LessonCards.firstQuestion(cards);
+        go(at >= 0 ? at : 0, -1);
     }
 
     private TextView button(String label, boolean filled) {
@@ -985,6 +1022,7 @@ public final class LessonActivity extends Activity {
             LessonCards.mistake(q, lesson.id, given);
         }
         showFeedback(feedback, q, translation, ok);
+        if (cards.get(pos).type == LessonCards.QUESTION) navigation(false);      // Skip becomes Next
     }
 
     /** What was typed or tapped for each question (shown under a wrong typed answer). */
@@ -1457,9 +1495,14 @@ public final class LessonActivity extends Activity {
         cp.topMargin = ui.dp(6);
         box.addView(circle, cp);
         TextView title = ui.text(22, ui.text, Ui.MEDIUM);
-        title.setText(review ? R.string.lesson_review_done_title : R.string.lesson_done_title);
+        title.setText(notYet ? R.string.lesson_almost_title : review ? R.string.lesson_review_done_title : R.string.lesson_done_title);
         title.setGravity(Gravity.CENTER);
         box.addView(title, Page.full(ui.dp(16), 0));
+        if (notYet) {
+            // not done yet: the circle without its tick, and what finishes the lesson
+            check.setVisibility(View.INVISIBLE);
+            circle.setBackground(ui.roundFull(GrammarViews.orangeSoft(ui), 42));
+        }
         // no questions (nothing to score): the best result so far, if there is one
         int stars = answers.length == 0 ? progress.stars(lesson.id) : LessonCards.stars(right(), answers.length);
         TextView score = ui.text(16, ui.sub, Ui.REGULAR);
@@ -1469,6 +1512,13 @@ public final class LessonActivity extends Activity {
         score.setGravity(Gravity.CENTER);
         if (answers.length == 0 && stars == 0) score.setVisibility(View.GONE);
         box.addView(score, Page.full(ui.dp(6), 0));
+        if (notYet) {
+            TextView why = ui.text(15, ui.text, Ui.REGULAR);
+            why.setText(R.string.lesson_almost_note);
+            why.setGravity(Gravity.CENTER);
+            why.setLineSpacing(0, 1.25f);
+            box.addView(why, Page.full(ui.dp(12), 0));
+        }
 
         // the learner's own saved words that this lesson is about
         LinearLayout mine = new LinearLayout(this);
@@ -1477,20 +1527,23 @@ public final class LessonActivity extends Activity {
         mine.setPadding(ui.dp(14), ui.dp(12), ui.dp(6), ui.dp(12));
         mine.setVisibility(View.GONE);
         box.addView(mine, Page.full(ui.dp(18), 0));
-        fillOwnWords(mine);
+        if (!notYet) {
+            fillOwnWords(mine);
 
-        // when it comes back
-        GrammarProgress.State s = progress.get(lesson.id);
-        TextView when = ui.text(14, ui.sub, Ui.REGULAR);
-        long days = s == null || s.next <= 0 ? -1 : Math.max(1, Progress.day(s.next) - Progress.day(System.currentTimeMillis()));
-        when.setText(days < 0 ? getString(R.string.lesson_no_more_reviews) : days <= 1 ? getString(R.string.lesson_comes_back)
-                : getString(R.string.lesson_next_review, (int) days));
-        when.setGravity(Gravity.CENTER);
-        when.setLineSpacing(0, 1.3f);
-        box.addView(when, Page.full(ui.dp(16), 0));
+            // when it comes back
+            GrammarProgress.State s = progress.get(lesson.id);
+            TextView when = ui.text(14, ui.sub, Ui.REGULAR);
+            long days = s == null || s.next <= 0 ? -1 : Math.max(1, Progress.day(s.next) - Progress.day(System.currentTimeMillis()));
+            when.setText(days < 0 ? getString(R.string.lesson_no_more_reviews) : days <= 1 ? getString(R.string.lesson_comes_back)
+                    : getString(R.string.lesson_next_review, (int) days));
+            when.setGravity(Gravity.CENTER);
+            when.setLineSpacing(0, 1.3f);
+            box.addView(when, Page.full(ui.dp(16), 0));
 
-        // now you: a sentence of one's own with the rule (not scored, may be left)
-        if (!review) nowYou(box);
+            // now you: a sentence of one's own with the rule (not scored, may be left)
+            if (!review) nowYou(box);
+        }
+        // not done yet: the summary, the whole lesson and its practice below stay, to read it again before trying
 
         // related lessons
         Grammar g = Lexicon.grammar();

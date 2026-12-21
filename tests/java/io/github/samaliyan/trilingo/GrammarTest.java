@@ -57,6 +57,15 @@ public final class GrammarTest {
         List<String> problems = g.problems();
         for (String p : problems) System.out.println("PROBLEM: " + p);
         eq(0, problems.size(), "lessons have no problems");
+        // 1.96: every lesson asks 4 to 8 questions (a long lesson asked one)
+        int fewQ = 0, manyQ = 0;
+        for (Grammar.Lesson l : all) {
+            int q = LessonCards.questionCount(l, Lang.EN);
+            if (q < 4) fewQ++;
+            if (q > 8) manyQ++;
+        }
+        eq(0, fewQ, "no lesson with fewer than 4 questions planned");
+        eq(0, manyQ, "no lesson with more than 8 questions planned");
         int deN = g.of(Lang.DE).size(), enN = g.of(Lang.EN).size();
         System.out.println(deN + " German and " + enN + " English lessons");
         ok(deN >= 55 && enN >= 45, "enough lessons");
@@ -497,7 +506,12 @@ public final class GrammarTest {
         if (tq != null) eq(sep.examples.get(0)[1], tq.options.get(tq.answer), "its answer is the example's translation");
         eq(3, LessonCards.stars(5, 5), "all right: 3 stars");
         eq(2, LessonCards.stars(1, 2), "half: 2 stars");
-        eq(1, LessonCards.stars(0, 3), "none: 1 star");
+        eq(0, LessonCards.stars(0, 3), "none right: no star");
+        eq(1, LessonCards.stars(1, 3), "under half: 1 star");
+        // 1.96: a lesson is done with at least half right
+        eq(true, LessonCards.passed(2, 4), "half right: done");
+        eq(false, LessonCards.passed(1, 4), "under half: not done yet");
+        eq(true, LessonCards.passed(0, 0), "no questions: done");
         eq(0, LessonCards.stars(-1, 0), "no result: no stars");
         eq("★★☆", LessonCards.starText(2), "star text");
 

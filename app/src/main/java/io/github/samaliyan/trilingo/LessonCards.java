@@ -76,10 +76,24 @@ final class LessonCards {
     /** Cards a lesson should have at most (more when its explanation is long: nothing is left out). */
     static final int MOST = 8;
 
-    /** How many question cards a lesson gets: 1 to 3, so that it has about {@link #MOST} cards. */
+    /**
+     * How many question cards a lesson gets: one for about every two cards of it, 4 to 8 (1.96: a long lesson had
+     * one question, and one lucky tap was "3 stars"). Fewer when the lesson cannot make that many.
+     */
     static int questionCount(Grammar.Lesson l, Lang explain) {
         int cards = plan(l, explain, 0).size() - (l.summary(explain).isEmpty() ? 0 : 1);   // the summary is extra
-        return Math.max(1, Math.min(3, MOST - cards));
+        return Math.max(4, Math.min(8, (cards + 1) / 2));
+    }
+
+    /** True when {@code right} of {@code of} questions finish a lesson: at least half (a lesson without any: yes). */
+    static boolean passed(int right, int of) {
+        return of <= 0 || right * 2 >= of;
+    }
+
+    /** Where the first question card is in {@code cards}, or -1. */
+    static int firstQuestion(List<Card> cards) {
+        for (int i = 0; cards != null && i < cards.size(); i++) if (cards.get(i).type == QUESTION) return i;
+        return -1;
     }
 
     /**
@@ -372,7 +386,7 @@ final class LessonCards {
 
     /** Stars for a result: 3 all right, 2 at least half, 1 otherwise; 0 when there was nothing to answer. */
     static int stars(int right, int of) {
-        if (of <= 0 || right < 0) return 0;
+        if (of <= 0 || right <= 0) return 0;        // none right: no star
         if (right >= of) return 3;
         return right * 2 >= of ? 2 : 1;
     }

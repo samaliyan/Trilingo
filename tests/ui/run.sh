@@ -421,9 +421,9 @@ sleep 1
 shot 03m_lesson_persian 1
 expect "Persian explanation" ".*fern.*ته جمله.*"
 # down in small steps, card by card, until the first example is on screen
-for i in $(seq 1 16); do
+for i in $(seq 1 24); do
   [ -n "$(nfind "ex" "^Ich sehe jeden Abend fern\\.$")" ] && break
-  if [ $((i % 4)) -eq 0 ]; then p=$(nfind next "^Next$"); [ -n "$p" ] && adb shell input tap $p; sleep 1
+  if [ $((i % 4)) -eq 0 ]; then p=$(nfind next "^(Next|Skip)$"); [ -n "$p" ] && adb shell input tap $p; sleep 1
   else adb shell input swipe 540 1500 540 1000 600; sleep 0.5; fi
 done
 shot 03n_lesson_scrolled 1
@@ -458,12 +458,16 @@ for i in $(seq 1 14); do
 done
 shot 03p3_lesson_answered 1
 expect "answer checked" "^(Correct!|Richtig!|Not quite\.)$"
-for i in $(seq 1 26); do [ -n "$(nfind d "^Lesson done!$")" ] && break; p=$(nfind next "^Next$"); [ -n "$p" ] && adb shell input tap $p; sleep 1; done
+# 1.96: a question not answered has Skip (not Next); a lesson is done with at least half right, else "Almost there"
+expect "Next after an answer" "^Next$"
+for i in $(seq 1 30); do [ -n "$(nfind d "^(Lesson done!|Almost there)$")" ] && break; p=$(nfind next "^(Next|Skip)$"); [ -n "$p" ] && adb shell input tap $p; sleep 1; done
 shot 03p4_lesson_done 1
-expect "Lesson done!"
+expect "lesson result" "^(Lesson done!|Almost there)$"
 expect "score" "^\d+ of \d+ right .*"
 expect "Back to path"
-expect "Next lesson"
+expect "Next lesson, or the questions again" "^(Next lesson|Try the questions again)$"
+LESSON_PASSED=""; [ -n "$(nfind d "^Lesson done!$")" ] && LESSON_PASSED=1
+[ -z "$LESSON_PASSED" ] && expect "what finishes it" "^Get at least half of the questions right to finish the lesson\.$"
 # 1.31: the lesson in short — its own card right before the result, opened again from the result card
 scroll_to "Summary button" "^Summary$"
 tap "Summary" "^Summary$"
@@ -473,7 +477,7 @@ expect "summary card" "^In short$"
 expect "summary line" "^• .*"
 tap "Next" "^Next$"
 sleep 1
-expect "the result again after the summary" "Lesson done!"
+expect "the result again after the summary" "^(Lesson done!|Almost there)$"
 scroll_to "related lessons" "(?i)^related lessons$"
 shot 03p5_lesson_related 1
 scroll_to "Whole lesson" "^Whole lesson$"
@@ -520,7 +524,13 @@ tap "Back to path"
 sleep 1.5
 shot 03p8_back_to_path 1
 expect "German grammar"
-scroll_to "lesson done on the path" "^Separable verbs \(like fernsehen, anrufen\), A1, done.*" && log "ok: lesson done on the path"
+if [ -n "$LESSON_PASSED" ]; then
+  scroll_to "lesson done on the path" "^Separable verbs \(like fernsehen, anrufen\), A1, done.*" && log "ok: lesson done on the path"
+else
+  # skipped questions: under half right, so the lesson is not done yet (1.96)
+  scroll_to "lesson on the path" "^Separable verbs \(like fernsehen, anrufen\), A1.*"
+  expect_not "not done with under half right" "^Separable verbs \(like fernsehen, anrufen\), A1, done.*"
+fi
 shot 03p9_path_done 1
 back                     # grammar screen
 back                     # panel
