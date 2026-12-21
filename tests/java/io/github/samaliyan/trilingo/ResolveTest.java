@@ -848,6 +848,14 @@ public final class ResolveTest {
         recent.add(lookup("I have a very long sentence here", Lang.EN, "Ich habe", "من"));
         recent.add(lookup("Baum", Lang.DE, "tree", "درخت"));
 
+        // the text menu and Share: a word to the small window, a link to the Reader, a long text to the app
+        eq(Text.MENU_SHORT, Text.menuKind("Wasser", 6), "a word");
+        eq(Text.MENU_SHORT, Text.menuKind("  ich habe Hunger ", 6), "a short phrase");
+        eq(Text.MENU_LONG, Text.menuKind("eins zwei drei vier fünf sechs sieben", 6), "seven words");
+        eq(Text.MENU_LONG, Text.menuKind("Hallo\nWelt", 6), "two lines");
+        eq(Text.MENU_LINK, Text.menuKind("https://example.org/a?b=c", 6), "a link alone");
+        eq(Text.MENU_LONG, Text.menuKind("see https://example.org now and then later today please", 6), "a link in a text");
+        eq(Text.MENU_SHORT, Text.menuKind(null, 6), "nothing (the caller checks for empty text)");
         // the search widget's row: the app's word of the day, only on its day
         long today = Progress.day(now);
         String rec = WordCards.dayRecord(today, Lang.DE, "krankenwagen", "der Krankenwagen", "ambulance\nmore");

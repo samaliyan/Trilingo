@@ -102,6 +102,29 @@ public final class SettingsActivity extends Activity {
         if (FileStore.takeSaveFailure()) Toast.makeText(this, R.string.save_failed, Toast.LENGTH_LONG).show();
     }
 
+    // ------------------------------------------------------------------ Quick Settings tile
+
+    /** Android 13+ asks whether to add the tile; older phones say where to add it by hand. */
+    private void addTile() {
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            android.app.StatusBarManager sb = getSystemService(android.app.StatusBarManager.class);
+            if (sb != null) {
+                try {
+                    sb.requestAddTileService(new android.content.ComponentName(this, TranslateTile.class),
+                            getString(R.string.tile_label), android.graphics.drawable.Icon.createWithResource(this, R.drawable.ic_tile),
+                            getMainExecutor(), result -> {
+                                if (result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED)
+                                    Toast.makeText(this, R.string.tile_already, Toast.LENGTH_SHORT).show();
+                            });
+                    return;
+                } catch (RuntimeException ignored) {
+                    // the phone's system offers no such request: said how below
+                }
+            }
+        }
+        Toast.makeText(this, R.string.tile_add_manual, Toast.LENGTH_LONG).show();
+    }
+
     // ------------------------------------------------------------------ quick-translate bubble
 
     private void bubbleSwitch(boolean on) {
@@ -398,6 +421,8 @@ public final class SettingsActivity extends Activity {
 
         section(R.string.section_quick);
         toggle(getString(R.string.bubble), getString(R.string.bubble_hint), store.bubble() && BubbleService.canDraw(this), this::bubbleSwitch);
+        // the Quick Settings tile: the same small window, without a button over every app
+        item(getString(R.string.tile_add), getString(R.string.tile_add_hint), v -> addTile());
 
         section(R.string.section_display);
         String[] themes = {getString(R.string.phone_setting), getString(R.string.theme_light), getString(R.string.theme_dark)};

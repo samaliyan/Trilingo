@@ -325,6 +325,11 @@ final class Store {
         p.edit().putString(K_SHOWN, b.toString()).apply();
     }
 
+    /** Whether a language was ever chosen for voice search. */
+    boolean hasVoiceLang() {
+        return p.contains(K_VOICE);
+    }
+
     /** Last language chosen for voice search. */
     Lang voiceLang() {
         Lang l = Lang.of(p.getString(K_VOICE, "de"));

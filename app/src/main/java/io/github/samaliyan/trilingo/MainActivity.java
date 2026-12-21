@@ -470,7 +470,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         } else if (it != null && ACTION_VOICE.equals(it.getAction()) && fromApp(it)) {
             wantKeyboard = false;
             setInput("");
-            voiceSearch();
+            // the widget's mic: straight to listening in the language chosen last time (its prompt names it;
+            // the mic on this screen asks), not a question first every time
+            if (store.hasVoiceLang() && new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                    .resolveActivity(getPackageManager()) != null) startVoice(store.voiceLang());
+            else voiceSearch();
         } else if (it != null && ACTION_OPEN.equals(it.getAction())) {
             // From the widget or the quick-settings tile: a clean field, ready to type (the tab bar
             // stays in sight above the keyboard).

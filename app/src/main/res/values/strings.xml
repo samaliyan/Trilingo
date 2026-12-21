@@ -812,12 +812,17 @@
 
     <!-- Quick-translate bubble -->
     <string name="section_quick">Over other apps</string>
+    <string name="tile_add">Translate in Quick Settings</string>
+    <string name="tile_add_hint">Copy a word, pull down the notification shade and tap Translate: the translation shows over the app you are in.</string>
+    <string name="tile_already">Translate is already in Quick Settings</string>
+    <string name="tile_add_manual">Pull down the notification shade twice, tap the pencil (Edit), and drag Translate into your tiles.</string>
     <string name="bubble">Quick-translate bubble</string>
     <string name="bubble_hint">A small button over other apps. Copy a word, tap the bubble, see the translation.</string>
-    <string name="bubble_permission">To show the bubble over other apps, Android asks you to allow “Display over other apps” for Trilingo. Turn it on, then come back.</string>
+    <string name="bubble_permission">To show the bubble over other apps, Android asks you to allow “Display over other apps” for Trilingo. Find Trilingo in the list, turn it on, then come back.</string>
     <string name="allow">Allow</string>
     <string name="bubble_no_permission">This phone does not allow showing the bubble.</string>
     <string name="bubble_started">The bubble is on. Drag it to the × to turn it off.</string>
+    <string name="bubble_off">Bubble off. Turn it on again in Settings → Over other apps.</string>
     <string name="bubble_channel">Quick-translate bubble</string>
     <string name="bubble_on">Quick translate is on</string>
     <string name="bubble_on_text">Copy text, then tap the bubble.</string>

@@ -150,4 +150,19 @@ final class Text {
         }
         return b.toString();
     }
+
+    /** What text from another app's text menu or Share is: a word or short phrase, a longer text, a link. */
+    static final int MENU_SHORT = 0, MENU_LONG = 1, MENU_LINK = 2;
+
+    /**
+     * A link alone ({@link #MENU_LINK}), a word or short phrase of at most {@code maxWords} words on one line
+     * ({@link #MENU_SHORT}), or a longer text ({@link #MENU_LONG}).
+     */
+    static int menuKind(String text, int maxWords) {
+        String raw = text == null ? "" : text;
+        String t = collapse(raw);
+        if (t.matches("(?i)https?://\\S+")) return MENU_LINK;
+        if (raw.trim().contains("\n") || t.length() > 80) return MENU_LONG;
+        return t.split(" ").length <= maxWords ? MENU_SHORT : MENU_LONG;
+    }
 }

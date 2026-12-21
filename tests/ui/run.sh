@@ -1402,6 +1402,27 @@ expect "house|home" "(?i)(house|home)"
 tap "Copy English"
 shot 08_copied 0.3
 
+# 7b. 1.98: a word from another app's text menu opens the small window over that app (not the whole app),
+#     with the language to read it as, Save, and German nouns with their article
+adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'Wasser' -n $PKG/.TextMenuActivity" > /dev/null
+sleep 2
+wait_for "small window from the text menu" "^Open in Trilingo$" 15
+shot 08b_text_menu_small_window 1
+expect "the language chip" "^Auto ▾$"
+expect "from German" "^From German( · das Wasser)?$"
+[ -n "$(nfind "article" "^From German · das Wasser$")" ] && log "ok: das Wasser, with its article" || log "note: no article shown"
+expect "Save in the small window" "^Save word$"
+expect_not "not the whole app" "^Learn$"
+# the language chip: English, then German (the word is kept in Recent as German when the window closes)
+tap "the language chip" "^Auto ▾$"
+sleep 1.5
+expect "English chosen" "^English ▾$"
+tap "the language chip again" "^English ▾$"
+sleep 1.5
+expect "German chosen" "^German ▾$"
+shot 08c_small_window_german 0.5
+back; sleep 1
+
 # 8. Recent words (empty field), long-press menu; the keyboard is up after opening from the widget/tile,
 #    1.46: with the tab bar in sight above it
 open_app
@@ -1730,6 +1751,38 @@ if scroll_to "Add widget to home screen" "" quiet; then
   fi
 else
   fail "no 'Add widget' item"
+fi
+
+# 12c. 1.98: the Word card on the home screen: tapping the card turns it over (no window with the answer)
+open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
+if scroll_to "Add Word card to home screen" "" quiet; then
+  adb shell input swipe 540 1500 540 1100 300; sleep 1
+  tap "Add Word card to home screen"
+  sleep 1.5
+  shot 23d_pin_word_card 0.5
+  tap_any "Add automatically" "ADD AUTOMATICALLY" "Add to home screen" "ADD TO HOME SCREEN" "Add" "ADD"
+  sleep 2
+  adb shell input keyevent KEYCODE_HOME; sleep 2
+  # (on the search widget's page, or a later one)
+  for k in 1 2 3; do
+    [ -n "$(nfind "word card" "^(Show answer|Find words to save|Next word|Good)$")" ] && break
+    adb shell input swipe 900 1200 150 1200 300; sleep 2
+  done
+  shot 23e_word_card 1
+  if [ -n "$(nfind "word card" "^Show answer$")" ]; then
+    expect "what to do" "^Do you know what it means\?$"
+    tap "the card itself" "^Do you know what it means\?$"
+    sleep 2.5
+    shot 23f_word_card_turned 1
+    expect "turned over: the answers" "^(Again|Good|Next word)$"
+    expect_not "no window over it" "^Open in Trilingo$"
+  elif [ -n "$(nfind "word card" "^Find words to save$")" ]; then
+    log "word card: no saved words (the empty card)"
+  else
+    fail "word card not found on the home screen"
+  fi
+else
+  fail "no 'Add Word card' item"
 fi
 
 # 12b. Back with a word on screen goes back to the home screen (recent words), not out of the app

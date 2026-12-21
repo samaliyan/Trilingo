@@ -213,6 +213,8 @@ public final class BubbleService extends Service {
                     } else if (overTarget()) {
                         Feel.tick(bubble);
                         new Store(this).setBubble(false);
+                        // said, so that it is no mystery where it went and how it comes back
+                        android.widget.Toast.makeText(this, R.string.bubble_off, android.widget.Toast.LENGTH_LONG).show();
                         stopSelf();
                     } else {
                         showTarget(false);

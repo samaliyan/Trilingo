@@ -48,9 +48,9 @@
         tools:ignore="RtlEnabled"
         tools:targetApi="31">
 
-        <!-- The main screen. Exported (launcher icon, Share text, the text menu); the app's own extras (a word to
-             look up, its language, the microphone) are honoured only with the app's secret token, see
-             MainActivity.internal(). -->
+        <!-- The main screen. Exported (launcher icon; a long text from the text menu or Share comes through
+             TextMenuActivity); the app's own extras (a word to look up, its language, the microphone) are
+             honoured only with the app's secret token, see MainActivity.internal(). -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -59,6 +59,16 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+
+        <!-- 1.98: "Trilingo" in the text menu and in Share: a word opens the small window over the app, a link
+             the Reader, a longer text the main screen (which takes PROCESS_TEXT and SEND from here). -->
+        <activity
+            android:name=".TextMenuActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
             <!-- Select a word in any app → "Trilingo" in the text menu. -->
             <intent-filter android:label="@string/process_text_label">
                 <action android:name="android.intent.action.PROCESS_TEXT" />
