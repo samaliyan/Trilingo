@@ -503,11 +503,24 @@ final class Ui {
      * or another such button — is ignored, so only one opens.
      */
     static View.OnClickListener once(View.OnClickListener l) {
-        return v -> {
+        // wrapped already (a caller passes a once() click to a helper that wraps it too): as it is, or the outer
+        // wrapper's mark would make the inner one ignore every tap
+        return l instanceof Once ? l : new Once(l);
+    }
+
+    /** A click let through at most once in 600 ms (see {@link #once}). */
+    private static final class Once implements View.OnClickListener {
+        private final View.OnClickListener l;
+
+        Once(View.OnClickListener l) {
+            this.l = l;
+        }
+
+        @Override public void onClick(View v) {
             long now = android.os.SystemClock.uptimeMillis();
             if (now - lastOnce < 600) return;
             lastOnce = now;
             l.onClick(v);
-        };
+        }
     }
 }

@@ -24,6 +24,23 @@ final class Text {
         return collapse(s).length() > MAX_LEN;
     }
 
+    /**
+     * Longest text handed on to the reader from Translate: it goes in an intent, which a phone refuses past
+     * about half a megabyte (100,000 characters are about 200 kB).
+     */
+    static final int READER_MAX = 100_000;
+
+    /** A long text for the reader: its lines kept (one kind of line break), trimmed, at most {@link #READER_MAX}. */
+    static String forReader(String s) {
+        if (s == null) return "";
+        String t = s.replace("\r\n", "\n").replace('\r', '\n').trim();
+        if (t.length() <= READER_MAX) return t;
+        int end = READER_MAX;
+        // do not cut a surrogate pair in half
+        if (Character.isHighSurrogate(t.charAt(end - 1))) end--;
+        return t.substring(0, end);
+    }
+
     /** Trimmed, inner spaces collapsed (line breaks kept as single spaces), cut to {@link #MAX_LEN}. */
     static String clean(String s) {
         String t = collapse(s);

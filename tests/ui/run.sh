@@ -1151,16 +1151,16 @@ scroll_top
 wait_for "wear in Persian" "^پوشیدن$" 25
 scroll_to "German follows" "(?i)^(tragen|anziehen|anhaben)$"
 shot 03z15f_put_on_wear 1
-# its meaning has a drawing of that meaning (a person dressing), not a photo of another one
-scroll_to "Meaning tab" "^Meaning$"
-tap "Meaning tab" "^Meaning$"
+# its meaning has a drawing of that meaning (a person dressing), not a photo of another one; with Meaning first
+# (Settings, 1.94) the meaning and its picture are at the top, the chosen meaning kept for the word
+meaning_first
+type_text "put%son"
+wait_for "put on shown" "^From English" 25
+if keyboard_up 1; then back; fi
 wait_for "drawing" "^Drawing: Sergio Palao.*" 40
 expect_not "German caption" ".*(trägt|Pavian).*"
 shot 03z15g_put_on_drawing 1
-# the app keeps the chosen tab: back to Translation for the next steps
-scroll_to "Translation tab" "^Translation$"
-tap "Translation tab" "^Translation$"
-sleep 0.6
+meaning_first            # off again: the translation first for the next steps
 
 # 3z15h. Meanings of one kind (1.63): Schloss is a castle or a lock; choosing the lock changes the English
 open_app

@@ -7,12 +7,12 @@
 - **A typed German noun on one line**: "das Haus · Pl. die Häuser", with one speaker for both.
 - **German verbs with their main forms**: "sieht fern · sah fern · hat ferngesehen" under a typed German verb, and in the German card when a word translates to a German verb.
 - **Shorter lists**: each kind of meaning shows its first three words; "2 more" shows the rest.
-- **Corrections at the top**: "Showing results for Haus" now comes before the answer, with "Search instead for hous" to look up exactly what you typed. Without internet, a word the built-in dictionary does not know shows its closest word, now clearly marked as such.
-- **Meaning first is a setting**: the Translation | Meaning switch on every result is gone; it is now Settings → Translation → Meaning first.
-- **Undo** after removing a saved word with the star.
+- **Corrections at the top**: "Showing results for Haus" now comes before the answer, with "Search instead for hous" to look up exactly what you typed. Without internet (or when the translation service does not answer), a word the built-in dictionary does not know shows its closest word, now clearly marked as such and saying which of the two happened.
+- **Meaning first is a setting**: the Translation | Meaning switch on every result is gone; it is now Settings → Translation → Meaning first, and a change there applies at once to the word on screen.
+- **Undo** after removing a saved word with the star. A screen reader announces it, and it stays longer when the phone is set to give more time to act.
 - **Word of the day on one line** when you have recent words, so they stay in sight. Tap it for the meaning, an example and the picture; it stays open for the day.
-- **Long texts**: a shared or pasted text longer than one lookup now says that only its start was translated, with a button to read the whole text in the Reader.
-- **You keep your place**: opening a word from Saved words, a text's word list, the Reader's word card or a letter no longer closes those screens; Back returns to them at once. A reminder opens Learn without closing a lesson in progress, and Back from a Lektion opened from the Home card returns Home.
+- **Long texts**: a shared or pasted text longer than one lookup now says that only its start was translated, with a button to read the whole text, with its paragraphs, in the Reader (for German and English texts). Turning the phone keeps both. The same text sent to the Reader again opens where you stopped instead of being kept twice.
+- **You keep your place**: opening a word from Saved words, a text's word list, the Reader's word card or a letter no longer closes those screens; Back returns to them at once. Back from a Lektion opened from the Home card returns Home.
 - **Stories**: the play button no longer covers the last answers.
 - A quick double tap no longer opens a screen twice (Learn's start button, My mistakes, Practise this lesson, Review in Saved words, grammar lessons).
 - The suggestion under the field that is only the word you typed goes away once its translation is shown.

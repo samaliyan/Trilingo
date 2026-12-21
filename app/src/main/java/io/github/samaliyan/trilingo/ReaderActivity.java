@@ -587,7 +587,7 @@ public final class ReaderActivity extends Activity {
                 home();
                 return;
             }
-            open(i, 0);
+            open(i, i.page);       // a text kept before: where it was read to
         });
     }
 

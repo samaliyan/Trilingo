@@ -4,7 +4,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/** The Translate screen's order and lines (1.94): which translation comes first, a German verb's main forms, long texts. */
+/**
+ * The Translate screen's order and lines (1.94): which translation comes first, a German verb's main forms, long
+ * texts and their way to the reader.
+ */
 public final class UxTest {
     static int checks, failures;
 
@@ -24,6 +27,8 @@ public final class UxTest {
         cardOrder();
         verbForms();
         longText();
+        forReader();
+        readerKeepsOneCopy();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -78,5 +83,52 @@ public final class UxTest {
         StringBuilder sp = new StringBuilder("Haus");
         for (int i = 0; i < 600; i++) sp.append(' ');
         ok(!Text.tooLong(sp.toString()), "trailing spaces are not counted");
+    }
+
+    static void forReader() {
+        // the reader gets the text with its lines (paragraphs), not the one line a lookup takes
+        eq("Erster Absatz.\n\nZweiter Absatz.", Text.forReader("  Erster Absatz.\r\n\r\nZweiter Absatz.\n "), "lines kept");
+        eq("a\nb", Text.forReader("a\rb"), "an old Mac line break");
+        eq("", Text.forReader(null), "null");
+        // at most READER_MAX characters (an intent past about half a megabyte is refused)
+        StringBuilder b = new StringBuilder();
+        while (b.length() < Text.READER_MAX + 50) b.append("Wort ");
+        eq(Text.READER_MAX, Text.forReader(b.toString()).length(), "cut to READER_MAX");
+        // a surrogate pair at the cut is not split
+        StringBuilder e = new StringBuilder();
+        for (int i = 0; i < Text.READER_MAX - 1; i++) e.append('a');
+        e.append("\uD83D\uDE00 und mehr");
+        String cut = Text.forReader(e.toString());
+        ok(!Character.isHighSurrogate(cut.charAt(cut.length() - 1)), "no half emoji at the end");
+        eq(Text.READER_MAX - 1, cut.length(), "cut before the pair");
+    }
+
+    /** The same text sent to the reader twice is kept once, and comes to the top with the page it was read to. */
+    static void readerKeepsOneCopy() {
+        try {
+            java.io.File dir = java.nio.file.Files.createTempDirectory("ux-lib").toFile();
+            Library lib = new Library(dir);
+            String text = "Das ist ein Text.\n\nEr hat zwei Absätze und ist lang genug.";
+            Library.Item a = lib.add(null, "", Lang.DE, text, 1000);
+            ok(a != null, "kept");
+            lib.update(a, 3, 5, 40, 2000);
+            Library.Item other = lib.add(null, "", Lang.DE, "Ein anderer Text, ganz anders.", 3000);
+            eq(other.id, lib.items().get(0).id, "the newer text on top");
+            Library.Item again = lib.add(null, "", Lang.DE, text, 4000);
+            eq(a.id, again.id, "the same entry again");
+            eq(2, lib.items().size(), "no second copy");
+            eq(a.id, lib.items().get(0).id, "it comes to the top");
+            eq(3, again.page, "with the page it was read to");
+            // the same words in another language's list, or another source, are another text
+            Library.Item en = lib.add(null, "", Lang.EN, text, 5000);
+            ok(!en.id.equals(a.id), "another language: another entry");
+            Library.Item src = lib.add(null, "https://example.org", Lang.DE, text, 6000);
+            ok(!src.id.equals(a.id), "another source: another entry");
+            // a fresh Library reads the same list (the move to the top was saved)
+            Library back = new Library(dir);
+            eq(4, back.items().size(), "saved");
+        } catch (java.io.IOException x) {
+            ok(false, "temp dir: " + x);
+        }
     }
 }

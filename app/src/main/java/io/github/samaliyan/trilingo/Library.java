@@ -73,7 +73,8 @@ final class Library {
     }
 
     /**
-     * Keeps a new text and returns its entry, or null when it could not be written. When there are too many, a
+     * Keeps a new text and returns its entry (the one kept before, when it is the same text), or null when it
+     * could not be written. When there are too many, a
      * text never read goes first (the oldest of them), else the oldest: texts sent by other apps cannot push
      * out the ones being read.
      */
@@ -84,6 +85,16 @@ final class Library {
         i.source = source == null ? "" : source;
         i.lang = lang;
         i.opened = now;
+        // the same text again (shared twice, "Read the whole text" tapped again): its entry comes to the top,
+        // with the page it was read to, instead of a second copy
+        for (Item o : items)
+            if (o.lang == lang && o.title.equals(i.title) && o.source.equals(i.source) && text.equals(readText(o.id))) {
+                o.opened = now;
+                items.remove(o);
+                items.add(0, o);
+                saveList();
+                return o;
+            }
         dir.mkdirs();
         if (!FileStore.write(textFile(i.id), text)) return null;
         items.add(0, i);

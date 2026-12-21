@@ -86,9 +86,8 @@ public final class Reminder extends BroadcastReceiver {
         int due = 0;
         for (Notebook.Card card : Store.notebook(c).due(null, null, now, 500)) if (card.lang == learning) due++;
         int streak = Streak.combined(Store.notebook(c).progress, Store.grammarProgress(c), now);
-        // the Learn tab brought to the front as the tab bar does: a lesson or review open in the app is not closed
         Intent open = new Intent(c, LearnActivity.class).putExtra(TabBar.EXTRA_TAB, true)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         String text = streak > 0 ? c.getResources().getQuantityString(R.plurals.learn_reminder_streak, streak, streak)
                 : c.getString(R.string.learn_reminder_text, due);
@@ -177,9 +176,8 @@ public final class Reminder extends BroadcastReceiver {
         String question = it.getStringExtra(EXTRA_QUESTION), answer = it.getStringExtra(EXTRA_ANSWER);
         if (nm == null || question == null || answer == null) return;
         String title = it.getStringExtra(EXTRA_TITLE), rest = it.getStringExtra(EXTRA_TEXT);
-        // the Learn tab brought to the front as the tab bar does: a lesson or review open in the app is not closed
         Intent open = new Intent(c, LearnActivity.class).putExtra(TabBar.EXTRA_TAB, true)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         String text = question + "\n" + answer + (rest == null || rest.isEmpty() ? "" : "\n" + rest);
         try {
