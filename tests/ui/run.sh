@@ -40,10 +40,17 @@ expect() { [ -n "$(nfind "$1" "${2:-}")" ] && log "ok: sees '$1'" || fail "expec
 expect_not() { [ -z "$(nfind "$1" "${2:-}")" ] && log "ok: no '$1'" || fail "did not expect '$1'"; }
 # wait_for LABEL [REGEX] [seconds] → waits until it appears (translation answers come from the internet)
 wait_for() {
-  local t="${3:-15}"
-  for i in $(seq 1 "$t"); do [ -n "$(nfind "$1" "${2:-}")" ] && { log "ok: sees '$1'"; return 0; }; sleep 1; done
+  local t="${3:-15}" r
+  for r in 0 1 2; do
+    for i in $(seq 1 "$t"); do [ -n "$(nfind "$1" "${2:-}")" ] && { log "ok: sees '$1'"; return 0; }; sleep 1; done
+    # the translation service sometimes refuses a test machine that asks very often: wait and press Try again (twice at most)
+    [ "$r" -lt 2 ] && [ -n "$(nfind "service did not answer" "^The translation service did not answer\.$")" ] || break
+    log "the translation service did not answer: Try again ($((r + 1)))"; sleep 10; tap "Try again" "^Try again$" > /dev/null
+  done
   fail "expected '$1' within ${t}s"; return 1
 }
+# A corrected word: "Did you mean", "Showing results for", or (1.94) the dictionary's closest word when the service had no answer
+CORRECTED="^(Did you mean|Showing results for|The translation service (did not answer|has nothing for this)\. The closest word in the built-in dictionary:)$"
 back() { adb shell input keyevent KEYCODE_BACK; sleep 0.8; }
 open_app() { adb shell am start -a io.github.samaliyan.trilingo.OPEN -f 0x14000000 -n "$PKG/.MainActivity" > /dev/null; sleep 2.5; }
 # type_text TEXT (spaces as %s) → types into the focused field, then reads the field back: the emulator
@@ -204,7 +211,7 @@ shot 02a3_german_noun 1
 expect "die Häuser" "die Häuser"
 open_app
 type_text "mude"
-wait_for "Showing results for" "" 20
+wait_for "a correction" "$CORRECTED" 20
 back
 shot 02a4_umlaut_fixed 1
 expect "müde" "^müde$"
@@ -257,7 +264,7 @@ type_text "x"
 clear_field
 type_text "hous"
 # "Did you mean house" (tap it), or, when the service itself suggests house (be7b7ee), house shown at once
-wait_for "a correction" "^(Did you mean|Showing results for)$" 20
+wait_for "a correction" "$CORRECTED" 20
 shot 02b_did_you_mean 1
 expect "house" "^house$"
 if [ -n "$(nfind "Did you mean" "^Did you mean$")" ]; then
@@ -270,7 +277,7 @@ expect_not "Did you mean"
 clear_field
 type_text "Schmeterling"
 # Unknown misspelled word: the corrected word is translated right away
-wait_for "Showing results for" "" 25
+wait_for "a correction" "$CORRECTED" 25
 shot 02c_corrected_german 1
 expect "Schmetterling" "^Schmetterling$"
 scroll_to "butterfly" "(?i)butterfly"   # 1.25: the word group row and taller rows push it down
@@ -278,12 +285,12 @@ expect "butterfly" "(?i)butterfly"
 # 1.9: two mistakes and sound-alike letters are understood; more spellings to choose from
 clear_field
 type_text "Kuehlschrank"
-wait_for "two mistakes" "^(Did you mean|Showing results for)$" 25
+wait_for "two mistakes" "$CORRECTED" 25
 expect "Kühlschrank" "^Kühlschrank$"
 shot 02c2_two_mistakes 1
 clear_field
 type_text "Termien"
-wait_for "Termin" "^(Did you mean|Showing results for)$" 25
+wait_for "Termin" "$CORRECTED" 25
 wait_for "other spellings" "^Other spellings$" 10
 shot 02c3_other_spellings 1
 
