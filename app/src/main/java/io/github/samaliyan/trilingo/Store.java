@@ -364,7 +364,7 @@ final class Store {
 
     /** How words are reviewed (see {@link ReviewModes}): flashcards by default. */
     int reviewMode() {
-        int m = p.getInt("reviewMode", ReviewModes.FLASH);
+        int m = p.getInt("reviewMode", ReviewModes.MIXED);      // 1.96: Mixed (recall, not only recognition)
         return m < 0 || m >= ReviewModes.COUNT ? ReviewModes.FLASH : m;
     }
 

@@ -33,6 +33,10 @@ public final class ReviewActivity extends Activity {
     private Page page;
     private final List<Notebook.Card> queue = new ArrayList<>();
     private int done, total;
+    /** Card fronts shown in this session (the options line goes above the first one only). */
+    private int fronts;
+    /** A card's front is on the screen (a new way to review asks it anew); false on its back, the end, a drill. */
+    private boolean onFront;
     /** The way the card on the screen is asked ({@link ReviewModes}: also PLURAL and SPEAK in Mixed). */
     private int curMode;
     /** The words answered "Again" this session, in order, for the summary at its end (key → card). */
@@ -63,6 +67,9 @@ public final class ReviewActivity extends Activity {
         ui.applyWindow(this);
         nb = Store.notebook(this);
         page = new Page(this, ui, getString(R.string.review));
+        android.widget.ImageButton opts = ui.iconButton(Icons.Kind.SETTINGS, ui.text, getString(R.string.review_options));
+        opts.setOnClickListener(Ui.once(v -> options()));
+        page.action(opts);
         Speech.warmUp(this);        // the app-wide voice (one engine, so voices of two screens do not overlap)
         // opened by the reminder's "Review now": its notification has done its work
         if (saved == null && getIntent().getBooleanExtra(Reminder.EXTRA_FROM_REMINDER, false)) Reminder.cancel(this);
@@ -91,6 +98,7 @@ public final class ReviewActivity extends Activity {
 
     @Override protected void onDestroy() {
         Speech.stop();
+        Sheet.closeAll(this);       // the options sheet: no window left behind
         super.onDestroy();
     }
 
@@ -178,6 +186,38 @@ public final class ReviewActivity extends Activity {
      * (as Anki's decks). Shown from Practice when there is a choice; the choice is kept for next time.
      */
     private View scopeRow() {
+        List<String[]> opts = scopeOptions();
+        if (opts == null) return null;
+        String cur = scope();
+        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+        hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout row = new LinearLayout(this);
+        for (String[] o : opts) {
+            boolean on = o[0].equals(cur);
+            TextView chip = ui.pill(o[1], on);
+            chip.setAllCaps(false);
+            chip.setSelected(on);
+            Ui.bidi(chip);
+            chip.setContentDescription(getString(on ? R.string.review_scope_on : R.string.review_scope, o[1]));
+            chip.setOnClickListener(v -> {
+                if (o[0].equals(scope())) return;
+                new Store(this).setReviewScope(o[0]);
+                Feel.tick(v);
+                start(false);
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+            lp.rightMargin = ui.dp(8);
+            row.addView(chip, lp);
+        }
+        hs.addView(row);
+        return hs;
+    }
+
+    /**
+     * The scopes to choose from, each {scope, label with its due words}: All, German, English and each folder
+     * (one with no word due only when it is the chosen one); null when there is nothing to choose.
+     */
+    private List<String[]> scopeOptions() {
         if (!fromHome()) return null;
         long now = System.currentTimeMillis();
         String cur = scope();
@@ -209,34 +249,14 @@ public final class ReviewActivity extends Activity {
             if (n > 0 || cur.equals("folder:" + f)) opts.add(new String[]{"folder:" + f, f + " · " + n});
         }
         if (langs < 2 && folders == 0 && cur.isEmpty()) return null;      // nothing to choose
-        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = new LinearLayout(this);
-        for (String[] o : opts) {
-            boolean on = o[0].equals(cur);
-            TextView chip = ui.pill(o[1], on);
-            chip.setAllCaps(false);
-            chip.setSelected(on);
-            Ui.bidi(chip);
-            chip.setContentDescription(getString(on ? R.string.review_scope_on : R.string.review_scope, o[1]));
-            chip.setOnClickListener(v -> {
-                if (o[0].equals(scope())) return;
-                new Store(this).setReviewScope(o[0]);
-                Feel.tick(v);
-                start(false);
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
-            lp.rightMargin = ui.dp(8);
-            row.addView(chip, lp);
-        }
-        hs.addView(row);
-        return hs;
+        return opts;
     }
 
     /** Fills the queue with the cards due now; {@code anyway}: the oldest cards even if not due. */
     private void start(boolean anyway) {
         queue.clear();
         done = 0;
+        fronts = 0;
         missed.clear();
         drill = null;
         long now = System.currentTimeMillis();
@@ -255,6 +275,7 @@ public final class ReviewActivity extends Activity {
      * practice" (words not due yet) second. No words at all: how words come here.
      */
     private void empty() {
+        onFront = false;
         shown++;
         LinearLayout c = page.content;
         c.removeAllViews();
@@ -428,36 +449,100 @@ public final class ReviewActivity extends Activity {
         return new Store(this).reviewMode();
     }
 
+    /** The ways to review, by direction, in {@link ReviewModes} order, and what each asks. */
+    private static final int[] MODE_NAMES = {R.string.rm_flash, R.string.rm_reverse, R.string.rm_type, R.string.rm_listen,
+            R.string.rm_sentence, R.string.rm_mixed};
+    private static final int[] MODE_NOTES = {R.string.rm_flash_note, R.string.rm_reverse_note, R.string.rm_type_note,
+            R.string.rm_listen_note, R.string.rm_sentence_note, R.string.rm_mixed_note};
+
     /**
-     * How to review, under the words to review: flashcards, meaning first, type the word, listen and type,
-     * a word in a sentence, or mixed. Kept for next time.
+     * Review options (the top bar's button, and the line above a session's first card): which words and the way
+     * to review, in a sheet, so the card itself has only the question. Both are kept for next time.
      */
-    private View modeRow() {
-        int[] names = {R.string.rm_flash, R.string.rm_reverse, R.string.rm_type, R.string.rm_listen, R.string.rm_sentence, R.string.rm_mixed};
-        android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
-        hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout row = new LinearLayout(this);
+    private void options() {
+        Sheet sheet = new Sheet(this, ui, getString(R.string.review_options), null);
+        List<String[]> scopes = scopeOptions();
+        if (scopes != null) {
+            sheet.body.addView(sectionHead(R.string.review_options_words), Page.full(ui.dp(4), ui.dp(4)));
+            String cur = scope();
+            for (String[] o : scopes) {
+                sheet.body.addView(optionRow(o[1], null, o[0].equals(cur), () -> {
+                    sheet.dismiss();
+                    if (o[0].equals(scope())) return;
+                    new Store(this).setReviewScope(o[0]);
+                    start(false);
+                }), Page.full(ui.dp(4), 0));
+            }
+        }
+        sheet.body.addView(sectionHead(R.string.review_options_way), Page.full(ui.dp(scopes != null ? 18 : 4), ui.dp(4)));
         int cur = mode();
         for (int i = 0; i < ReviewModes.COUNT; i++) {
             final int m = i;
-            boolean on = m == cur;
-            TextView chip = ui.pill(getString(names[i]), on);
-            chip.setAllCaps(false);
-            chip.setSelected(on);
-            chip.setContentDescription(getString(on ? R.string.review_scope_on : R.string.review_scope, getString(names[i])));
-            chip.setOnClickListener(v -> {
+            sheet.body.addView(optionRow(getString(MODE_NAMES[i]), getString(MODE_NOTES[i]), m == cur, () -> {
+                sheet.dismiss();
                 if (m == mode()) return;
                 new Store(this).setReviewMode(m);
-                Feel.tick(v);
-                front();
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
-            lp.rightMargin = ui.dp(8);
-            row.addView(chip, lp);
+                if (onFront && !queue.isEmpty()) {
+                    fronts = Math.max(0, fronts - 1);    // the same card asked anew, with its line if it had one
+                    front();
+                }
+            }), Page.full(ui.dp(4), 0));
         }
-        hs.addView(row);
-        if (cur >= 3) hs.post(() -> hs.scrollTo(row.getChildAt(cur).getLeft() - ui.dp(16), 0));
-        return hs;
+        sheet.show();
+    }
+
+    private TextView sectionHead(int text) {
+        TextView t = ui.line(13, ui.accent, Ui.MEDIUM);
+        t.setText(text);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        return t;
+    }
+
+    /** A choice in the options sheet: its name, a note under it, marked when it is the chosen one. */
+    private View optionRow(String name, String note, boolean on, Runnable pick) {
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(ui.dp(56));
+        row.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
+        row.setBackground(ui.ripple(on ? ui.round(ui.accentSoft, 16) : ui.outline(ui.surface, ui.line, 16), 16));
+        TextView n = ui.text(16, on ? ui.accent : ui.text, Ui.MEDIUM);
+        n.setText(name);
+        Ui.bidi(n);
+        row.addView(n);
+        if (note != null) {
+            TextView t = ui.text(13, ui.sub, Ui.REGULAR);
+            t.setText(note);
+            row.addView(t, Page.full(ui.dp(2), 0));
+        }
+        row.setContentDescription(getString(on ? R.string.review_scope_on : R.string.review_scope, name)
+                + (note != null ? ". " + note : ""));
+        row.setSelected(on);
+        row.setClickable(true);
+        row.setFocusable(true);
+        row.setOnClickListener(v -> {
+            Feel.tick(v);
+            pick.run();
+        });
+        return row;
+    }
+
+    /**
+     * Above a session's first card: the words and the way chosen ("German · Mixed · Change"), which opens the
+     * options.
+     */
+    private View optionsLine() {
+        String sc = scope();
+        String words = sc.isEmpty() ? getString(R.string.review_all_words)
+                : sc.startsWith("lang:") ? scopeLang(sc).label : sc.substring(7);
+        TextView t = ui.line(14, ui.accent, Ui.MEDIUM);
+        t.setText(getString(R.string.review_options_line, words, getString(MODE_NAMES[mode()])));
+        Ui.bidi(t);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setMinHeight(ui.dp(44));
+        t.setBackground(ui.ripple(null, 12));
+        t.setOnClickListener(Ui.once(v -> options()));
+        return t;
     }
 
     /** Cards for which no sentence was found this session (not asked again). */
@@ -492,15 +577,12 @@ public final class ReviewActivity extends Activity {
 
     private void front() {
         if (queue.isEmpty()) return;
+        onFront = true;
         shown++;
         heardLine = null;
         Notebook.Card c = queue.get(0);
         LinearLayout content = page.content;
         content.removeAllViews();
-        // the choice of words and of the way to review, before the first card of a session
-        View scopes = done == 0 ? scopeRow() : null;
-        if (scopes != null) content.addView(scopes, Page.full(0, ui.dp(4)));
-        if (done == 0) content.addView(modeRow(), Page.full(ui.dp(4), ui.dp(4)));
         boolean sentence = cloze(c) != null || (!noSentence.contains(c.key()) && online() && c.lang != Lang.FA);
         Nouns nouns = Lexicon.nouns();
         String plural = c.lang == Lang.DE ? ReviewModes.pluralOf(c.word, nouns) : null;
@@ -511,6 +593,8 @@ public final class ReviewActivity extends Activity {
             findSentence(c);
             return;
         }
+        // the words and the way chosen, before the first card of a session (once: not again after an Again)
+        if (fronts++ == 0) content.addView(optionsLine(), Page.full(0, 0));
         View front;
         if (m == ReviewModes.FLASH) front = card(c, true);
         else if (m == ReviewModes.LISTEN) front = listenCard(c);
@@ -1050,6 +1134,7 @@ public final class ReviewActivity extends Activity {
      */
     private void back(int suggested, CharSequence result, int resultColor, String explain,
                       java.util.function.Function<String, Dictation.Result> retype, String form) {
+        onFront = false;
         Notebook.Card c = queue.get(0);
         int gen = ++shown;
         LinearLayout content = page.content;
@@ -1493,6 +1578,7 @@ public final class ReviewActivity extends Activity {
     }
 
     private void drillFront() {
+        onFront = false;
         shown++;
         LinearLayout content = page.content;
         content.removeAllViews();
@@ -1527,6 +1613,7 @@ public final class ReviewActivity extends Activity {
 
     /** How the round's word went, the word itself, and Next. */
     private void drillAnswer(Notebook.Card c, CharSequence result, int color) {
+        onFront = false;
         shown++;
         LinearLayout content = page.content;
         content.removeAllViews();
@@ -1563,6 +1650,7 @@ public final class ReviewActivity extends Activity {
 
     /** "4 of 5 right" and back to the session's summary. */
     private void drillEnd() {
+        onFront = false;
         int all = drill.size();
         drill = null;
         LinearLayout content = page.content;
@@ -1589,6 +1677,7 @@ public final class ReviewActivity extends Activity {
      * card. Its schedule is not changed.
      */
     private void hardHelp(Notebook.Card c) {
+        onFront = false;
         shown++;
         if (answerRow != null) page.content.removeView(answerRow);
         TextView help = ui.text(15, ui.accent, Ui.MEDIUM);

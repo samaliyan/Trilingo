@@ -813,16 +813,24 @@ wait_for "Today: start" "^(Start review|Extra practice)$" 15     # 1.95: the Tod
 tap "Start review" "^(Start review|Extra practice)$"
 sleep 1
 shot 03z7_review_front 1
+# 1.96: the words and the way to review are in Review options (top bar, or the line above the first card)
+expect "options line" "^.+ · .+ · Change$"
+tap "Review options" "^Review options$"
+wait_for "options sheet" "^Way to review$" 5
+shot 03z7a_review_options 1
+expect "Mixed is the default" "^Mixed \(recommended\)$"
 if [ -n "$(nfind "All" "^All · [0-9]+$")" ]; then
-  log "ok: review scope row shown"
+  log "ok: review scope in the options"
   tap "review scope All" "^All · [0-9]+$"
   sleep 2
+  tap "Review options" "^Review options$"
+  wait_for "options sheet again" "^Way to review$" 5
 fi
-# 1.70: ways to review — type the word from its meaning, judged, with the answer buttons after it
-if [ -n "$(nfind "Type it" "^Type it$")" ]; then
+# 1.70: ways to review — type the word from its meaning, judged, with the answer after it
+if [ -n "$(nfind "Type the word mode" "^Type the word$")" ]; then
   log "ok: review modes shown"
-  tap "Type it mode" "^Type it$"
-  sleep 1
+  tap "Type the word mode" "^Type the word$"
+  sleep 1.5
   wait_for "type field" "^Type the word$" 5
   shot 03z7b_review_type 1
   type_text "qqzz"
@@ -839,10 +847,11 @@ if [ -n "$(nfind "Type it" "^Type it$")" ]; then
   shot 03z7d_review_continue 1
   tap "Continue" "^Continue, .*"
   sleep 1
-  # back to flashcards (the choice is kept for next time)
-  scroll_top
-  tap "Flashcards mode" "^Flashcards$"
-  sleep 1
+  # back to word → meaning cards (the choice is kept for next time)
+  tap "Review options" "^Review options$"
+  wait_for "options sheet, once more" "^Way to review$" 5
+  tap "Word → meaning mode" "^Word → meaning$"
+  sleep 1.5
 else
   fail "no review modes"
 fi
