@@ -392,6 +392,7 @@ public final class SettingsActivity extends Activity {
                 }));
         item(getString(R.string.shown_translations), shownLabel() + "\n" + getString(R.string.shown_translations_hint),
                 v -> chooseShown());
+        toggle(getString(R.string.meaning_first), getString(R.string.meaning_first_hint), store.meaningFirst(), store::setMeaningFirst);
 
         offlineSection();
 

@@ -120,6 +120,16 @@ tab() {
   sleep 0.7
 }
 
+# wait_result [seconds] → waits for any translation card (1.94: the learned language's card comes first, so the
+# other card may be under the keyboard)
+wait_result() { wait_for "a translation" "^(ENGLISH|GERMAN|PERSIAN)$" "${1:-20}"; }
+# meaning_first → turns Settings › Meaning first on or off (1.94: no switch on the result itself), back on Translate
+meaning_first() {
+  open_app; back; tab Me; scroll_to "Settings" "^Settings$"; tap "Settings" "^Settings$"; sleep 1
+  scroll_to "Meaning first" "^Meaning first$"; tap "Meaning first" "^Meaning first$"; sleep 0.5
+  back; open_app
+}
+
 log "API $API"
 adb install -r "$APK" || { echo "install failed"; exit 1; }
 adb logcat -c
@@ -161,7 +171,7 @@ expect "Type a word"
 # 2. English word → Persian + German, with meanings
 open_app
 type_text "house"
-wait_for "PERSIAN" "" 20
+wait_result 20
 shot 02_english_house 1.5
 expect "From English · detected"
 back
@@ -180,7 +190,7 @@ shot 02a2_dictionary_result 1
 expect "das Wörterbuch" "das Wörterbuch"
 open_app
 type_text "Haus"
-wait_for "German noun: das Haus" "" 20
+wait_for "German noun: das Haus" "^German noun: das Haus" 20
 back
 shot 02a3_german_noun 1
 expect "die Häuser" "die Häuser"
@@ -195,7 +205,7 @@ expect "tired" "(?i)tired"
 # 2a5. Phrasal verbs (English) and prefix verbs (German); examples also for the English translation
 open_app
 type_text "give"
-wait_for "PERSIAN" "" 20
+wait_result 20
 back
 if [ -n "$(nfind "Translated by MyMemory")" ]; then log "Google did not answer: phrasal verbs (need word types) skipped"; open_app; type_text "x"; else
 scroll_to "Phrasal verbs"
@@ -211,7 +221,7 @@ shot 02a6_give_up_result 1
 fi
 open_app
 type_text "kommen"
-wait_for "ENGLISH" "" 20
+wait_result 20
 back
 tap "Prefix verbs" "^(Phrasal verbs|Prefix verbs)$"
 sleep 3
@@ -222,7 +232,7 @@ expect "German has no phrasal verbs" "^German has no phrasal verbs"
 back
 open_app
 type_text "Haus"
-wait_for "ENGLISH" "" 20
+wait_result 20
 back
 scroll_to "Examples"; tap "Examples"
 wait_for "English tab" "^English: " 10
@@ -287,11 +297,10 @@ expect "butterfly|Butterfly" "(?i)butterfly"
 back
 open_app
 type_text "habe"
-wait_for "ENGLISH" "" 20
+wait_result 20
 back        # keyboard
-wait_for "Conjugation" "" 5
 shot 03c_habe_result 1
-scroll_to "Conjugation"; tap "Conjugation"
+scroll_to "Conjugation"; tap "Conjugation"      # 1.94: the actions under the translations
 sleep 1
 shot 03d_conjugation_german 1
 expect "hast" "^hast$"
@@ -307,7 +316,7 @@ adb shell input swipe 540 1700 540 500 300; sleep 0.8
 shot 03g_conjugation_persian_scrolled 1
 back
 adb shell "am start -a android.intent.action.PROCESS_TEXT -t text/plain --es android.intent.extra.PROCESS_TEXT 'رفتن' -n $PKG/.MainActivity" > /dev/null
-wait_for "Conjugation" "" 20
+wait_for "From Persian" "^From Persian" 20
 scroll_to "Conjugation"; tap "Conjugation"
 sleep 1
 shot 03h_conjugation_from_persian 1
@@ -328,7 +337,7 @@ shot 03i_examples_persian 1
 back
 open_app
 type_text "house"
-wait_for "PERSIAN" "" 20
+wait_result 20
 back
 scroll_to "Examples"          # 1.21: the word group row ("At home · see all") sits above it
 expect "Examples"
@@ -337,7 +346,7 @@ expect_not "Conjugation"      # "house" is mainly a noun
 # 3j. German examples for a word typed in lower case (Tatoeba needs "Tisch", not "tisch")
 open_app
 type_text "tisch"
-wait_for "ENGLISH" "" 20
+wait_result 20
 back
 scroll_to "Examples"; tap "Examples"
 wait_for "example sentences" "([.!?]$)|^No examples found" 40
@@ -350,7 +359,7 @@ back
 # row per word with its kind and Persian meaning; a word tapped is translated; the card stays open for the next word
 open_app
 type_text "Freund"
-wait_for "ENGLISH" "" 20
+wait_result 20
 back        # keyboard
 scroll_to "closed word family" "^Word family: .*freundlich.*Collapsed"
 expect "the family's words" "^Freundschaft, .*freundlich"
@@ -376,9 +385,11 @@ scroll_top
 # 3k. Grammar: the Grammar button of a word (fernsehen → separable verbs), the lesson, the Grammar screen and its search
 open_app
 type_text "fernsehen"
-wait_for "ENGLISH" "" 20
+wait_result 20
 back
-wait_for "Grammar" "^Grammar$" 8
+# 1.94: the main forms under the language line; the actions under the translations, family and word groups
+expect "fernsehen's forms" "^sieht fern · sah fern · hat ferngesehen$"
+scroll_to "Grammar" "^Grammar$"
 shot 03k_fernsehen_actions 1
 tap "Grammar" "^Grammar$"
 sleep 1
@@ -656,11 +667,11 @@ open_app
 type_text "x"            # the next step starts with clear_field (an empty field would hit "Clear" history instead)
 
 # 3v. Meaning in the word's own language, with a picture, level, pronunciation; save the word
-open_app
+# (1.94: "Meaning first" is in Settings; the result has no switch of its own)
+meaning_first
 type_text "Tisch"
-wait_for "ENGLISH" "" 20
+wait_for "From German · detected" "" 20
 back
-tap "Show the meaning in the word's own language first"
 wait_for "meaning header" "^MEANING IN GERMAN$" 25
 # 1.21: the word group ("Zu Hause · see all") and the plural line push the meaning down
 sleep 3
@@ -677,10 +688,16 @@ tap "Show translation"
 sleep 1
 scroll_to "ENGLISH" "^ENGLISH$"
 shot 03w_meaning_scrolled 1
-for i in $(seq 1 8); do [ -n "$(nfind "Show the translation first")" ] && break; adb shell input swipe 540 700 540 1600 300; sleep 0.6; done
-tap "Show the translation first"
-sleep 1
+meaning_first            # off again: the translation first
+type_text "Tisch"
+wait_result 20
+back
 shot 03x_translation_first 1
+# 1.94: removing a saved word offers Undo
+tap "Remove from saved words"
+wait_for "Undo bar" "^Undo$" 5
+tap "Undo" "^Undo$"
+expect "saved again" "Remove from saved words"
 open_app
 type_text "distinguish"
 wait_for "a translation" "^(GERMAN|PERSIAN)$" 20
@@ -1148,7 +1165,7 @@ sleep 0.6
 # 3z15h. Meanings of one kind (1.63): Schloss is a castle or a lock; choosing the lock changes the English
 open_app
 type_text "Schloss"
-wait_for "Schloss translated" "^ENGLISH$" 25
+wait_result 25
 # the translation stays at the top: the meanings sit under the first translation
 if keyboard_up 1; then back; fi
 scroll_to "meanings of one kind" "^Which meaning\?$"
@@ -1161,8 +1178,10 @@ wait_for "lock in English" "(?i)^(the )?lock$" 25
 shot 03z15h_schloss_lock 1
 # 1.67: when the meaning comes first, the meanings (written in Persian, the translation) wait behind
 # "Show translation" with it; a meaning chosen then keeps the translation shown
-scroll_to "Meaning tab" "^Meaning$"
-tap "Meaning tab" "^Meaning$"
+meaning_first
+type_text "Schloss"
+wait_for "From German · detected" "" 25
+if keyboard_up 1; then back; fi
 sleep 2
 scroll_top
 expect_not "meanings hidden" "^Which meaning\?$"
@@ -1178,10 +1197,8 @@ scroll_top
 scroll_to "castle in English, still shown" "(?i)^(the )?castle$"
 expect_not "no second tap" "^Show translation$"
 shot 03z15i_schloss_meaning_first 1
-scroll_top
-scroll_to "Translation tab" "^Translation$"
-tap "Translation tab" "^Translation$"
-sleep 0.6
+meaning_first            # off again
+type_text "x"            # the next step starts with clear_field
 
 # 3z16. Words from a text (shared text → the new words at your level → save them)
 adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Die Verwaltung hat die Genehmigung verweigert, obwohl die Anwohner sich beschwert hatten.' -n $PKG/.TextWordsActivity" > /dev/null
@@ -1244,7 +1261,7 @@ tap "Translate from Auto"
 # 5. A short sentence
 open_app
 type_text "how%sare%syou%stoday"
-wait_for "PERSIAN" "" 20
+wait_result 20
 shot 06_sentence 1.5
 # 5a. A sentence has a meaning section too: the meanings of its words
 back
@@ -1381,7 +1398,7 @@ else
   net_on
   tap "Try again"
 fi
-wait_for "PERSIAN" "" 25
+wait_result 25
 shot 14_back_online 1.5
 
 # 10. Not a word
@@ -1409,7 +1426,7 @@ tap_any "MyMemory (one translation per word)"
 back
 open_app
 type_text "window"
-wait_for "a result" "^(Translated by MyMemory|PERSIAN)$" 25
+wait_for "a result" "^(Translated by MyMemory|PERSIAN|GERMAN)$" 25
 [ -n "$(nfind "Translated by MyMemory")" ] && log "ok: MyMemory answered" || log "MyMemory did not answer from this network (daily limit); Google was used instead — ok"
 shot 18_mymemory 1.5
 back; tab Me; scroll_to "Settings"; tap "Settings"
@@ -1424,7 +1441,7 @@ shot 20_dark_result 1.5
 back
 expect_not "Conjugation"          # a noun has no conjugation button
 scroll_to "Examples"; tap "Examples" && { wait_for "example sentences" "([.!?]$)|^No examples found" 40; shot 20c_dark_examples 1; back; }
-open_app; type_text "gehen"; wait_for "ENGLISH" "" 20; back
+open_app; type_text "gehen"; wait_result 20; back
 scroll_to "Conjugation"; tap "Conjugation" && { sleep 1; shot 20b_dark_conjugation 1; back; }
 
 # 11a. Translations shown (1.18): Persian turned off → a German word shows only English; then on again
@@ -1435,7 +1452,7 @@ tap "Persian in the list" "^Persian$"
 shot 20d_shown_choice 0.5
 tap_any "OK" "Ok"
 sleep 0.5
-open_app; type_text "Haus"; wait_for "ENGLISH" "" 20; back
+open_app; type_text "Haus"; wait_result 20; back
 shot 20e_english_only 1
 expect "English translation" "^ENGLISH$"
 expect_not "Persian translation" "^PERSIAN$"
@@ -1450,8 +1467,8 @@ back
 
 # 11b. Quick-translate bubble over other apps: copy a word, tap the bubble, the panel translates it
 adb shell appops set "$PKG" SYSTEM_ALERT_WINDOW allow
-open_app; type_text "Wasser"; wait_for "ENGLISH" "" 20; back
-tap "Copy English"
+open_app; type_text "Wasser"; wait_result 20; back
+scroll_to "Copy English"; tap "Copy English"
 tab Me
 scroll_to "Settings"
 tap "Settings"
@@ -1612,7 +1629,7 @@ fi
 # 12b. Back with a word on screen goes back to the home screen (recent words), not out of the app
 open_app
 type_text "Haus"
-wait_for "ENGLISH" "" 20
+wait_result 20
 if keyboard_up 1; then back; fi
 back
 wait_for "home after Back" "^Scan text$" 6
@@ -1649,13 +1666,13 @@ shot 25_landscape 2
 # (Back closes the keyboard; the portrait-sized swipes of scroll_to would leave the app sideways)
 if keyboard_up 1; then back; sleep 1; fi
 # 1.35: the tab bar takes part of the short side too; a short sideways-sized swipe brings the cards up
-if [ -z "$(nfind "PERSIAN")" ]; then
+if [ -z "$(nfind "a card" "^(PERSIAN|GERMAN)$")" ]; then
   WH=$(adb shell wm size | sed -n 's/.*: *\([0-9]*\)x\([0-9]*\).*/\1 \2/p' | tail -1)
   set -- $WH
   adb shell input swipe $(( ${2:-1920} / 2 )) $(( ${1:-1080} * 6 / 10 )) $(( ${2:-1920} / 2 )) $(( ${1:-1080} * 3 / 10 )) 400
   sleep 1
 fi
-expect "PERSIAN"
+expect "a card" "^(PERSIAN|GERMAN)$"
 # sideways there is room for two columns: the meaning is next to the translation, without scrolling
 shot 25b_landscape_two_columns 1
 ROOT=$(grep -o 'bounds="\[0,0\]\[[0-9]*,[0-9]*\]"' "$OUT/25b_landscape_two_columns.xml" | head -1 | sed 's/.*\]\[\([0-9]*\),\([0-9]*\)\]"/\1 \2/')
@@ -1915,7 +1932,7 @@ style_shots() {   # $1: the choice's text, $2: the shots' name
   shot "26s_${2}_settings" 0.5
   open_app
   type_text "Haus"
-  wait_for "a result" "^ENGLISH$" 20
+  wait_result 20
   back
   shot "26s_${2}_home" 1
   tab Learn

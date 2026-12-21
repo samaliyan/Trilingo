@@ -355,8 +355,7 @@ public final class LetterActivity extends Activity {
         View tr = ui.actionPill(Icons.Kind.GLOBE, getString(R.string.letter_translate));
         tr.setOnClickListener(Ui.once(v -> startActivity(MainActivity.internal(this)
                 .putExtra(MainActivity.EXTRA_TEXT, text.length() > 4500 ? text.substring(0, 4500) : text)
-                .putExtra(MainActivity.EXTRA_LANG, Lang.DE.code)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP))));
+                .putExtra(MainActivity.EXTRA_LANG, Lang.DE.code))));       // Back comes back to the letter
         row.addView(tr);
         View words = ui.actionPill(Icons.Kind.LIST, getString(R.string.find_new_words));
         words.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, TextWordsActivity.class)

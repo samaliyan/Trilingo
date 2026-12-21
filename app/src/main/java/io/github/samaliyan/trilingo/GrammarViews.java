@@ -72,7 +72,7 @@ final class GrammarViews {
         ap.leftMargin = ui.dp(8);
         row.addView(arrow, ap);
         row.setContentDescription(l.title(explain) + ", " + meta(l, true));
-        row.setOnClickListener(click);
+        row.setOnClickListener(Ui.once(click));            // a quick second tap opens no second lesson
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = ui.dp(8);
         row.setLayoutParams(lp);

@@ -36,4 +36,18 @@ enum Lang {
             default: return new Lang[]{EN, DE};
         }
     }
+
+    /**
+     * The order a learner reads the translations of a word typed in {@code source}: the language being learned
+     * first (unless it was typed), then the learner's own language (the explanations' language), then the rest in
+     * {@link #targets()} order. A Persian speaker learning German: Haus → Persian, English; رفتن → German, English;
+     * house → German, Persian.
+     */
+    static int rank(Lang l, Lang source, Lang learning, Lang own) {
+        if (l == source) return 9;
+        if (l == learning) return 0;
+        if (l == own) return 1;
+        Lang[] t = source.targets();
+        return t.length > 0 && t[0] == l ? 2 : 3;
+    }
 }

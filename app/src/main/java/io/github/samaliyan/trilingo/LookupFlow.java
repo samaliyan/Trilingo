@@ -98,10 +98,19 @@ final class LookupFlow {
 
     // ------------------------------------------------------------------ typing
 
+    /**
+     * The text to look up as typed, without corrections ("Search instead for hous"); "" for none. Kept while that
+     * text stays in the field, so a refresh of it is not corrected again.
+     */
+    private String exactKey = "";
+    /** The dictionary's closest word shown without internet in place of an unknown typed word, or null. */
+    private Lookup offlineGuess;
+
     /** The field's text changed (typed, cleared): looked up 400 ms after the last key press. */
     void textChanged() {
         handler.removeCallbacks(typeTask);
         String q = Text.clean(host.typed());
+        if (!Text.key(q).equals(exactKey)) exactKey = "";
         Lookup shown = host.shown();
         if (q.equals(lastQuery) && shown != null) return;
         generation++;           // an answer still on its way is for the text before: not shown under this one
@@ -138,6 +147,17 @@ final class LookupFlow {
 
     // ------------------------------------------------------------------ looking up
 
+    /** Looks up the text in the field as it was typed: no spelling correction replaces it. */
+    void lookupExact() {
+        exactKey = Text.key(host.typed());
+        lookup(true);
+    }
+
+    /** True when {@code l} is the built-in dictionary's closest word, shown for an unknown word without internet. */
+    boolean isOfflineGuess(Lookup l) {
+        return l != null && l == offlineGuess;
+    }
+
     /** Looks up the current text: from the history if possible, else from the service. */
     void lookup(boolean now) {
         handler.removeCallbacks(typeTask);
@@ -148,9 +168,11 @@ final class LookupFlow {
             host.showRecent();
             return;
         }
+        // asked for as typed ("Search instead"): none of the corrections below
+        final boolean exact = !exactKey.isEmpty() && exactKey.equals(Text.key(q));
         // What the text is: a number (8 → هشت), German without umlauts (mude → müde), a compound with a
         // typo (marketingassitentin → Marketingassistentin), its language — decided without the network.
-        final Resolver.Prepared prep = Lexicon.resolver().prepare(q, host.forced(), null);
+        final Resolver.Prepared prep = exact ? asTyped(q, host.forced()) : Lexicon.resolver().prepare(q, host.forced(), null);
         if (!Text.hasLetter(prep.text)) {
             host.setBusy(false);
             host.showMessage(context.getString(R.string.no_letters), null, false);
@@ -168,6 +190,8 @@ final class LookupFlow {
         // the word lists are still loading: the language is not known yet, so nothing kept is taken for it
         boolean unsure = known == null && !Text.hasPersian(query) && Lexicon.words(Lang.EN) == null;
         Lookup cached = unsure ? null : history.find(query, known);
+        // a corrected word kept under the typed one is not the typed word
+        if (exact && cached != null && !Text.key(cached.query).equals(Text.key(query))) cached = null;
         Lookup pre = cached == null && !unsure ? prefetched.get(prefetchKey(query, f)) : null;
         if (cached == null && pre != null) cached = pre;
         // Shown at once: the saved lookup, or what is known without the network (dictionary, number, a
@@ -211,7 +235,7 @@ final class LookupFlow {
                 res = firstMeaning(res, service, wanted);
                 final String serviceFix = res.suggestion;
                 // A single word no list knows, with a correction we are sure of (anzeihen → anziehen)
-                Spelling.Candidate fix = prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
+                Spelling.Candidate fix = exact || prep.split != null || query.contains(" ") ? null : likelyFix(query, f);
                 if (fix != null && fix.cost >= 0.85) fix = null;
                 // a prefix and a known verb (anräumen): a real word the lists lack, not a typo of abräumen
                 boolean madeWord = (f == null || f == Lang.DE) && Lexicon.prefixVerb(query);
@@ -243,7 +267,7 @@ final class LookupFlow {
                 boolean sureFix = fix != null && res.hasSuggestion() && fix.word.equalsIgnoreCase(res.suggestion)
                         && (untranslated(res) || fix.word.equalsIgnoreCase(serviceFix)
                         || f == null && fixLang != null && fixLang != res.source);
-                if (res.hasSuggestion() && (echoes(res) || sureFix)) {
+                if (!exact && res.hasSuggestion() && (echoes(res) || sureFix)) {
                     try {
                         Lookup fixed = engine.translate(res.suggestion, f != null ? f : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis(), wanted);
                         res = fixed;
@@ -267,7 +291,7 @@ final class LookupFlow {
             // Without an answer (no internet) a misspelt word is not lost: the built-in dictionary's entry
             // for the closest word, shown as "Showing results for".
             Lookup nearOffline = null;
-            if (res == null && instant == null && prep.number < 0 && Lexicon.resolver().offline(prep, true, 0) == null) {
+            if (!exact && res == null && instant == null && prep.number < 0 && Lexicon.resolver().offline(prep, true, 0) == null) {
                 List<Spelling.Candidate> c = Lexicon.spellings(query, f, 1);
                 if (!c.isEmpty()) nearOffline = Lexicon.dictionary(c.get(0).word, f, true, System.currentTimeMillis());
             }
@@ -292,6 +316,7 @@ final class LookupFlow {
                 Lookup shownNow = r;
                 if (shownNow == null) shownNow = Lexicon.resolver().offline(prep, true, System.currentTimeMillis());
                 if (shownNow == null && near != null) {
+                    offlineGuess = near;
                     host.showLookup(near, f == null, true, false);
                     shownFor = Text.key(q);
                     return;
@@ -312,6 +337,14 @@ final class LookupFlow {
                 }
             });
         }, "lookup").start();
+    }
+
+    /** The text as typed, for "Search instead": its language only as chosen (or the word lists' guess). */
+    private static Resolver.Prepared asTyped(String q, Lang forced) {
+        Resolver.Prepared p = new Resolver.Prepared();
+        p.text = q;
+        p.source = forced;
+        return p;
     }
 
     /** For an English phrasal verb with listed meanings: the lookup with the first one chosen (network). */

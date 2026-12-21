@@ -521,10 +521,10 @@ public final class LearnActivity extends Activity {
         boolean any = newLeft + due.size() + weak > 0;
         TextView start = ui.pill(getString(allDone ? R.string.learn_more : LearnPath.anyDone(steps) ? R.string.learn_continue
                 : R.string.learn_start), true);
-        start.setOnClickListener(v -> {
+        start.setOnClickListener(Ui.once(v -> {
             if (open >= 0 && steps.get(open).kind == LearnPath.READ) openRead(read, now);
             else openStep(open < 0 ? LearnPath.WORDS : steps.get(open).kind, units, cur, due, all, nextGrammar);
-        });
+        }));
         start.setEnabled(any || open >= 0 || t.lessonsToday == 0);
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
         sp.topMargin = ui.dp(10);
@@ -592,7 +592,7 @@ public final class LearnActivity extends Activity {
         }
         LinearLayout wr = row(Icons.Kind.CARDS, getString(R.string.learn_weak_words, weakList.size()),
                 weakList.isEmpty() ? getString(R.string.learn_weak_none) : names.toString());
-        wr.setOnClickListener(v -> startActivity(new Intent(this, MistakesActivity.class)));   // words and grammar, together
+        wr.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, MistakesActivity.class))));   // words and grammar, together
         c.addView(wr, Page.full(0, ui.dp(8)));
         // the word drills (articles, verb forms, saying) are in the Practice tab; Progress and the reminder in Me
     }

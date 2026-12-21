@@ -12,11 +12,21 @@ final class Text {
     /** Longest text sent for translation (the free services refuse much longer texts). */
     static final int MAX_LEN = 450;
 
-    /** Trimmed, inner spaces collapsed (line breaks kept as single spaces), cut to {@link #MAX_LEN}. */
-    static String clean(String s) {
+    /** Trimmed, inner spaces collapsed (line breaks kept as single spaces); not cut. */
+    static String collapse(String s) {
         if (s == null) return "";
         // Java's \s does not match the Persian half-space (ZWNJ), so it is kept.
-        String t = s.replaceAll("[\\s\\u00A0]+", " ").trim();
+        return s.replaceAll("[\\s\\u00A0]+", " ").trim();
+    }
+
+    /** True when {@link #clean} cuts the text: it is longer than one lookup takes. */
+    static boolean tooLong(String s) {
+        return collapse(s).length() > MAX_LEN;
+    }
+
+    /** Trimmed, inner spaces collapsed (line breaks kept as single spaces), cut to {@link #MAX_LEN}. */
+    static String clean(String s) {
+        String t = collapse(s);
         if (t.length() > MAX_LEN) {
             t = t.substring(0, MAX_LEN);
             // do not cut a surrogate pair in half

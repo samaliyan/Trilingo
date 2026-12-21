@@ -10,7 +10,7 @@ and choosing "English to Persian" or "German to English" every time.
 - **All meanings** — not only one translation: the different meanings, grouped by word type (noun, verb…).
 - **Examples** — real sentences with the word in all its forms (split verbs like *stehe … auf*, *give it up*, plurals),
   from [Tatoeba](https://tatoeba.org), translated into the other two languages.
-- **Meaning first** — what a word means in its own language (like a monolingual dictionary), with a picture, examples, synonyms, opposites and word family; the translation can stay hidden until you want it.
+- **Meaning first** — what a word means in its own language (like a monolingual dictionary), with a picture, examples, synonyms, opposites and word family; with Settings → Meaning first, the translation stays hidden until you want it.
 - **Pronunciation practice** — a real recording of the word, record yourself and compare; **shadowing**: say a
   sentence after the voice and see which words were understood, with a score.
 - **Word levels** — A1 … C2 next to English and German words.

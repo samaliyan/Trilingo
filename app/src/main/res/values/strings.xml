@@ -23,10 +23,17 @@
     <string name="via_service">Translated by %1$s</string>
     <string name="did_you_mean">Did you mean</string>
     <string name="showing_results_for">Showing results for</string>
+    <string name="offline_closest">No internet. The closest word in the built-in dictionary:</string>
+    <string name="search_instead">Search instead for %1$s</string>
+    <string name="text_cut">Only the first %1$d characters were translated.</string>
+    <string name="text_cut_reader">Read the whole text in the Reader</string>
     <string name="did_you_mean_desc">Did you mean %1$s? Tap to translate it</string>
     <string name="suggestion_desc">Translate %1$s</string>
     <string name="plural">Plural</string>
     <string name="singular">Singular</string>
+    <string name="plural_short">Pl.</string>
+    <string name="singular_short">Sg.</string>
+    <string name="verb_forms_desc">Verb forms: %1$s</string>
     <string name="german_noun_desc">German noun: %1$s %2$s</string>
     <string name="examples">Examples</string>
     <string name="examples_loading">Finding examples…</string>
@@ -300,10 +307,8 @@
     </plurals>
 
     <!-- Meaning, picture, pronunciation -->
-    <string name="mode_translation">Translation</string>
-    <string name="mode_meaning">Meaning</string>
-    <string name="mode_translation_desc">Show the translation first</string>
-    <string name="mode_meaning_desc">Show the meaning in the word\'s own language first</string>
+    <string name="meaning_first">Meaning first</string>
+    <string name="meaning_first_hint">Show a word\'s meaning in its own language first; the translation is one tap away</string>
     <string name="show_translation">Show translation</string>
     <string name="meaning_in">Meaning in %1$s</string>
     <string name="meaning_loading">Loading the meaning…</string>
@@ -312,6 +317,10 @@
     <string name="meaning_none_fa">The Persian dictionary has no entry for this word.</string>
     <string name="meaning_source_en">Meanings: Free Dictionary API and Wiktionary (CC BY-SA)</string>
     <string name="meaning_source_wiktionary">Meanings: Wiktionary (CC BY-SA)</string>
+    <plurals name="more_terms">
+        <item quantity="one">%d more</item>
+        <item quantity="other">%d more</item>
+    </plurals>
     <plurals name="more_meanings">
         <item quantity="one">%d more meaning</item>
         <item quantity="other">%d more meanings</item>
@@ -319,6 +328,7 @@
     <string name="speak_slow_hint">Tap again or hold for slow speech</string>
     <string name="false_friend">⚠ Watch out: false friend</string>
     <string name="word_of_day">Word of the day · %1$s</string>
+    <string name="day_open_desc">Double-tap to show its meaning and an example</string>
     <string name="daily_pictures">Picture for the word of the day</string>
     <string name="daily_pictures_hint">Once a day, the word is looked up on the internet for a picture of it</string>
     <string name="word_of_day_short">Word of the day: %1$s</string>

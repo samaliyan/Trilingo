@@ -141,7 +141,7 @@ public final class ProgressActivity extends Activity {
             c.addView(none, Page.full(ui.dp(4), ui.dp(12)));
         }
         TextView practise = ui.pill(getString(R.string.learn), true);
-        practise.setOnClickListener(v -> startActivity(new Intent(this, LearnActivity.class)));
+        practise.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, LearnActivity.class))));
         c.addView(practise, Page.full(ui.dp(4), 0));
         practise.getLayoutParams().height = ui.dp(48);
 

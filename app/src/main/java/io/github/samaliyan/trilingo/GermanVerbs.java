@@ -567,6 +567,21 @@ final class GermanVerbs {
         return new Conjugation(Lang.DE, (p.reflexive ? "sich " : "") + p.full, info, tenses);
     }
 
+    /**
+     * The forms a learner needs with a German verb, on one line as Leo and Pons show them: the er-form of the
+     * present, of the simple past and of the perfect, "sieht fern · sah fern · hat ferngesehen". Null for a word
+     * that is not one infinitive (a phrase, a form).
+     */
+    static String principalParts(String infinitive) {
+        if (infinitive == null || !isInfinitive(Text.clean(infinitive).toLowerCase(Locale.GERMAN).replaceFirst("^sich ", ""))) return null;
+        Conjugation c = conjugate(infinitive);
+        if (c == null || c.tenses.size() < 3) return null;
+        String present = c.tenses.get(0).form(2).trim(), past = c.tenses.get(1).form(2).trim(),
+                perfect = c.tenses.get(2).form(2).trim();
+        if (present.isEmpty() || past.isEmpty() || perfect.isEmpty()) return null;
+        return present + " · " + past + " · " + perfect;
+    }
+
     // ------------------------------------------------------------------ form → infinitive
 
     private static Map<String, String> reverse;

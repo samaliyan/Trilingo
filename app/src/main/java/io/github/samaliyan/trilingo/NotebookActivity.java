@@ -340,10 +340,10 @@ public final class NotebookActivity extends Activity {
             final boolean anyway = due == 0;
             int toReview = anyway ? first.size() : due;
             TextView review = ui.pill(getResources().getQuantityString(R.plurals.review_these, toReview, toReview), true);
-            review.setOnClickListener(v -> startActivity(new Intent(this, ReviewActivity.class)
+            review.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ReviewActivity.class)
                     .putExtra(ReviewActivity.EXTRA_FOLDER, folder == null ? ReviewActivity.ALL_SAVED : folder)
                     .putExtra(ReviewActivity.EXTRA_ANYWAY, anyway)
-                    .putExtra(ReviewActivity.EXTRA_HARD, hard)));
+                    .putExtra(ReviewActivity.EXTRA_HARD, hard))));
             if (toReview > 0) c.addView(review, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
         } else {
             TextView n = ui.line(13, ui.sub, Ui.MEDIUM);
@@ -441,7 +441,8 @@ public final class NotebookActivity extends Activity {
         Ui.bidi(back);
         row.addView(back, Page.full(ui.dp(4), 0));
         row.setOnClickListener(v -> startActivity(MainActivity.internal(this)
-                .putExtra(MainActivity.EXTRA_TEXT, w.word).putExtra(MainActivity.EXTRA_LANG, w.lang.code).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP)));
+                .putExtra(MainActivity.EXTRA_TEXT, w.word).putExtra(MainActivity.EXTRA_LANG, w.lang.code)));
+        // (no CLEAR_TOP: a Translate screen under this one would close the saved words; Back comes back here)
         row.setOnLongClickListener(v -> {
             wordMenu(w);
             return true;

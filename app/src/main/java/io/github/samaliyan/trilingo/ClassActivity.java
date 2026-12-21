@@ -104,6 +104,8 @@ public final class ClassActivity extends Activity {
     private boolean ready;
     /** The Lektion shown (0: the list). */
     private int shown;
+    /** Opened at a Lektion (the "continue" card of Home): Back from it returns to where it was opened from. */
+    private boolean openedAtLektion;
     /** Counts the loads: an older answer does not draw. */
     private int gen;
     private int themeAtStart, scaleAtStart;
@@ -195,8 +197,10 @@ public final class ClassActivity extends Activity {
             listY = saved.getInt("listY");
             lektionY = saved.getInt("lektionY");
             restoreY = saved.getInt("scrollY", -1);
+            openedAtLektion = saved.getBoolean("openedAtLektion");
         } else {
             shown = Math.max(0, getIntent().getIntExtra(EXTRA_LEKTION, 0));
+            openedAtLektion = shown > 0;
         }
         Speech.warmUp(this);
         Net.start(this);
@@ -250,6 +254,7 @@ public final class ClassActivity extends Activity {
         out.putStringArrayList("openThemes", new ArrayList<>(openThemes));
         out.putInt("listY", listY);
         out.putInt("lektionY", lektionY);
+        out.putBoolean("openedAtLektion", openedAtLektion);
         // not drawn yet (turned again while loading): the place it was to be drawn at
         out.putInt("scrollY", ready ? page.scroll.getScrollY() : Math.max(0, restoreY));
     }
@@ -291,7 +296,8 @@ public final class ClassActivity extends Activity {
             drawAt(lektionY);                        // the Lektion page where the quiz was started
             return;
         }
-        if (shown != 0 && ready) {
+        // opened at a Lektion from Home: back to Home (the list is a tap away in the Learn tab)
+        if (shown != 0 && ready && !openedAtLektion) {
             shown = 0;
             drawAt(listY);                           // the list where the Lektion was opened
             return;
@@ -314,6 +320,7 @@ public final class ClassActivity extends Activity {
         wordsAt = writingAt = null;
         ClassBook.Lektion k = lektion(shown);
         if (shown != 0 && k == null) shown = 0;
+        if (k == null) openedAtLektion = false;         // on the list now: Back from a Lektion comes back to it
         if (k == null) list();
         else if (quizOn) quizStep(k);
         else lektionPage(k);

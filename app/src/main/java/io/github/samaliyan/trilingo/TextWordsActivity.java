@@ -356,8 +356,7 @@ public final class TextWordsActivity extends Activity {
             final Lang wordLang = lang;
             r.setOnLongClickListener(v -> {
                 startActivity(MainActivity.internal(this).putExtra(MainActivity.EXTRA_TEXT, item.word)
-                        .putExtra(MainActivity.EXTRA_LANG, wordLang.code)
-                        .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+                        .putExtra(MainActivity.EXTRA_LANG, wordLang.code));      // Back comes back to the list
                 return true;
             });
             list.addView(r);

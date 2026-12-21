@@ -1778,9 +1778,9 @@ public final class LessonActivity extends Activity {
 
         // practice
         TextView practice = ui.pill(getString(R.string.practice_lesson), true);
-        practice.setOnClickListener(v -> startActivity(new Intent(this, PracticeActivity.class)
+        practice.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, PracticeActivity.class)
                 .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_PRACTICE)
-                .putExtra(PracticeActivity.EXTRA_LESSON, lesson.id)));
+                .putExtra(PracticeActivity.EXTRA_LESSON, lesson.id))));
         LinearLayout.LayoutParams pl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52));
         pl.topMargin = ui.dp(8);
         content.addView(practice, pl);

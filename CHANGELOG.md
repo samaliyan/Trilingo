@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.94 — 2026-12-21
+
+- **The answer first**: on Translate, the translation now comes right under one short line about the word (its language, kind and level, with Save and Listen). The word groups ("At home · see all"), the word family and the buttons (Examples, Conjugation, Grammar) come after the translations.
+- **Your languages in your order**: the language you are learning comes first, then the language of your explanations. An English word shows German, then Persian; a German word shows Persian first.
+- **A typed German noun on one line**: "das Haus · Pl. die Häuser", with one speaker for both.
+- **German verbs with their main forms**: "sieht fern · sah fern · hat ferngesehen" under a typed German verb, and in the German card when a word translates to a German verb.
+- **Shorter lists**: each kind of meaning shows its first three words; "2 more" shows the rest.
+- **Corrections at the top**: "Showing results for Haus" now comes before the answer, with "Search instead for hous" to look up exactly what you typed. Without internet, a word the built-in dictionary does not know shows its closest word, now clearly marked as such.
+- **Meaning first is a setting**: the Translation | Meaning switch on every result is gone; it is now Settings → Translation → Meaning first.
+- **Undo** after removing a saved word with the star.
+- **Word of the day on one line** when you have recent words, so they stay in sight. Tap it for the meaning, an example and the picture; it stays open for the day.
+- **Long texts**: a shared or pasted text longer than one lookup now says that only its start was translated, with a button to read the whole text in the Reader.
+- **You keep your place**: opening a word from Saved words, a text's word list, the Reader's word card or a letter no longer closes those screens; Back returns to them at once. A reminder opens Learn without closing a lesson in progress, and Back from a Lektion opened from the Home card returns Home.
+- **Stories**: the play button no longer covers the last answers.
+- A quick double tap no longer opens a screen twice (Learn's start button, My mistakes, Practise this lesson, Review in Saved words, grammar lessons).
+- The suggestion under the field that is only the word you typed goes away once its translation is shown.
+
 ## 1.93 — 2026-12-21
 
 - **Three styles**: Settings → Style chooses how the whole app looks. **Classic** is the look so far. **Notebook** is calm ink on paper: navy text on warm white, cards with a thin line around them, a yellow highlight for what is chosen, and the Lexend font. **Three colours** is black and white with each language in its own strong colour (English blue, German amber, Persian teal) as a broad band on its cards, squarer corners, and the Sora font. Each style has a light and a dark version, following the Theme setting. Persian text keeps the phone's own font in every style.

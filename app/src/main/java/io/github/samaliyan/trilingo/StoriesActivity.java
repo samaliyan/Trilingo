@@ -859,6 +859,10 @@ public final class StoriesActivity extends Activity {
     private void setFab() {
         boolean show = story != null;
         fab.setVisibility(show ? View.VISIBLE : View.GONE);
+        // room under the last answers for the ▶ button (56dp and its 20dp margin), so it never covers one
+        LinearLayout c = page.content;
+        int bottom = ui.dp(show ? 96 : 28);
+        if (c.getPaddingBottom() != bottom) c.setPadding(c.getPaddingLeft(), c.getPaddingTop(), c.getPaddingRight(), bottom);
         fab.setImageDrawable(Icons.of(playing ? Icons.Kind.PAUSE : Icons.Kind.PLAY, ui.onAccent));
         String d = getString(playing ? R.string.story_pause : R.string.story_play);
         fab.setContentDescription(d);

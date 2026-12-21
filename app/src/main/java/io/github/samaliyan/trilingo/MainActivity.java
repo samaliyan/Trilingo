@@ -412,7 +412,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         else if (Intent.ACTION_SEND.equals(it.getAction())) cs = it.getCharSequenceExtra(Intent.EXTRA_TEXT);
         else if (fromApp(it) && it.hasExtra(EXTRA_TEXT)) cs = it.getStringExtra(EXTRA_TEXT);
         if (cs == null) return null;
-        String t = Text.clean(cs.toString());
+        // whole: a longer text than a lookup takes is cut by the lookup, and offered whole in the reader
+        String t = Text.collapse(cs.toString());
         return t.isEmpty() ? null : t;
     }
 
@@ -434,7 +435,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
             // text from another app (Share, the text menu): Back returns to that app, not to the home screen
             fromOutside = !fromApp(it);
-            setInput(text);
+            setInput(Text.clean(text));
+            longText = Text.tooLong(text) ? text : null;
             flow.lookup(true);
             hideKeyboard();
         } else if (it != null && ACTION_VOICE.equals(it.getAction()) && fromApp(it)) {
@@ -645,6 +647,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     // ------------------------------------------------------------------ typing and looking up
 
     private void setInput(String t) {
+        longText = null;                          // a long text, when it is one, is noted after (paste, Share)
         settingText = true;
         input.setText(t);
         input.setSelection(input.getText().length());
@@ -654,15 +657,22 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     /** The word on screen came from another app (Share, the text menu); cleared once the user types. */
     private boolean fromOutside;
+    /** A shared or pasted text longer than a lookup takes (only its start is in the field), or null. */
+    private String longText;
 
     /**
-     * Back with a word on screen goes back to the home screen (recent words), as the Clear button does, instead
-     * of leaving the app; with nothing typed (or a word another app sent), Back leaves: as the Translate tab, the
-     * whole app (the other tabs behind it are closed too, none of them comes up); opened from another screen,
-     * back to that screen.
+     * Opened from another screen (a saved word, a word of a text): Back returns to that screen at once. As the
+     * Translate tab, Back with a word on screen goes back to the home screen (recent words), as the Clear button
+     * does, instead of leaving the app; with nothing typed (or a word another app sent), Back leaves the whole
+     * app (the other tabs behind it are closed too, none of them comes up).
      */
     @SuppressWarnings("deprecation")
     @Override public void onBackPressed() {
+        if (!tabRoot) {
+            if (flow != null) flow.saveNow();       // the word stays in Recent
+            super.onBackPressed();
+            return;
+        }
         if (input != null && input.getText().length() > 0 && !fromOutside) {
             flow.saveNow();                         // the word stays in Recent, as when it is left by typing
             setInput("");
@@ -670,16 +680,15 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             hideKeyboard();
             return;
         }
-        if (tabRoot) {
-            flow.saveNow();
-            finishAffinity();
-            return;
-        }
-        super.onBackPressed();
+        flow.saveNow();
+        finishAffinity();
     }
 
     private void onTextChanged() {
-        if (!settingText) fromOutside = false;
+        if (!settingText) {
+            fromOutside = false;
+            longText = null;                      // typed on: no longer the text that was cut
+        }
         updateTabBar();                           // typing: the result gets the tab bar's room
         if (forcedOnce) {                         // the language was for the opened word only
             forcedOnce = false;
@@ -728,12 +737,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clip = cm != null ? cm.getPrimaryClip() : null;
         CharSequence cs = clip != null && clip.getItemCount() > 0 ? clip.getItemAt(0).coerceToText(this) : null;
-        String t = cs != null ? Text.clean(cs.toString()) : "";
+        String t = cs != null ? Text.collapse(cs.toString()) : "";
         if (t.isEmpty()) {
             Toast.makeText(this, R.string.clipboard_empty, Toast.LENGTH_SHORT).show();
             return;
         }
-        setInput(t);
+        setInput(Text.clean(t));
+        longText = Text.tooLong(t) ? t : null;
         flow.lookup(true);
         hideKeyboard();
     }
@@ -747,66 +757,43 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         shown = l;
         shownCorrected = corrected;
         content.removeAllViews();
+        hideTypedSuggestion(l);
 
-        LinearLayout src = new LinearLayout(this);
-        src.setGravity(Gravity.CENTER_VERTICAL);
-        src.setPadding(ui.dp(6), 0, 0, 0);
-        src.setMinimumHeight(ui.dp(44));
-        TextView from = ui.line(13, ui.sub, Ui.MEDIUM);
-        from.setText(getString(detected ? R.string.from_detected : R.string.from_lang, l.source.label));
-        src.addView(from);
-        String level = MeaningView.applies(l) ? Lexicon.level(l.query, l.source) : null;
-        if (level != null) {
-            TextView lv = ui.text(12, ui.accent, Ui.MEDIUM);
-            lv.setText(level);
-            lv.setPadding(ui.dp(8), ui.dp(3), ui.dp(8), ui.dp(3));
-            lv.setBackground(ui.round(ui.accentSoft, 10));
-            lv.setContentDescription(getString(R.string.level_desc, level, Levels.name(level)));
-            lv.setTooltipText(level + " · " + Levels.name(level));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.leftMargin = ui.dp(8);
-            src.addView(lv, lp);
-        }
-        src.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
-        if (MeaningView.applies(l) && !l.results.isEmpty()) src.addView(starButton(l), new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
-        if (speakable.contains(l.source)) {
-            ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, l.source.label));
-            say.setOnClickListener(v -> speak(l.query, l.source));
-            src.addView(say, new LinearLayout.LayoutParams(ui.dp(44), ui.dp(44)));
-        }
-        content.addView(src);
-        View kinds = kindRow(l);
-        if (kinds != null) content.addView(kinds);
-
-        // one suggestion: a word the recognizer also heard and that is a real word (gemütlich) goes before a
-        // spelling correction (demütig); the other heard words join the other spellings below it
+        // 1. A changed word first: what is shown is not what was typed (corrected), or may not be the word meant
+        // ("Did you mean"). Read before the answer, with a way back to the typed word.
+        // One suggestion: a word the recognizer also heard and that is a real word (gemütlich) goes before a
+        // spelling correction (demütig); the other heard words join the other spellings below it.
         String suggestion = corrected ? null : l.hasSuggestion() ? l.suggestion : null;
         if (!corrected && !voiceAlternatives.isEmpty()) {
             String heard = knownAlternative(l);
             if (heard != null && (suggestion != null || !Spelling.known(Lexicon.words(l.source), Text.clean(l.query)))) suggestion = heard;
         }
         boolean suggestionCard = corrected || suggestion != null;
-        if (!voiceAlternatives.isEmpty() && !suggestionCard) content.addView(alternativesRow(l));
-        View numRow = numberRow(l);
-        if (numRow != null) content.addView(numRow);
-        View groups = topicRow(l);
-        if (groups != null) content.addView(groups);
-        View nounRow = typedNounRow(l);
-        if (nounRow != null) content.addView(nounRow);
-        View senseRow = senseRow(l);
-        // the meanings to choose from: under the first translation, so that the answer stays at the top on a
-        // small screen with the keyboard up. When the meaning comes first they are written in the translation's
-        // language (قفل · قلعه), so they wait with it behind "Show translation"
-        if (corrected) content.addView(correctedRow(l.query));
+        if (corrected) content.addView(correctedRow(l));
         else if (suggestion != null) content.addView(suggestionRow(suggestion));
         if (suggestionCard) {
             View also = otherSpellings(corrected ? l.query : suggestion, l);
             if (also != null) content.addView(also);
         }
+        if (!voiceAlternatives.isEmpty() && !suggestionCard) content.addView(alternativesRow(l));
+
+        // 2. One line about the word: its language, its kind (when it has one), its level; save and speak
+        List<String> kinds = wordKinds(l);
+        content.addView(headerRow(l, detected, kinds.size() == 1 ? kinds.get(0) : null));
+        View kindChips = kindRow(l, kinds);
+        if (kindChips != null) content.addView(kindChips);
+        View numRow = numberRow(l);
+        if (numRow != null) content.addView(numRow);
+        // the typed German noun with its article and plural, or the typed German verb's main forms
+        View nounRow = typedNounRow(l);
+        if (nounRow != null) content.addView(nounRow);
+        else {
+            View forms = l.source == Lang.DE ? verbFormsRow(l, null) : null;
+            if (forms != null) content.addView(forms);
+        }
 
         boolean meaning = MeaningView.shows(l);
         LinearLayout picture = column(), meaningBox = column();
-        if (meaning) content.addView(modeSwitch(l, detected, corrected));
         // Tablet or sideways: the two parts side by side; on a phone one below the other.
         LinearLayout first = content, second = content;
         // (without a meaning everything is in the first part: two columns would leave the right half empty)
@@ -820,11 +807,17 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             cols.addView(second, sp);
             content.addView(cols);
         }
+        View senseRow = senseRow(l);
         View actions = actionRow(l);
+        View groups = topicRow(l);
         // a false friend's note under the first translation: the answer stays at the top
         View falseFriend = falseFriendRow(l);
+        // the language being learned first, then the learner's own language
+        List<Lookup.Result> results = new ArrayList<>(l.shownIn(store.shownTranslations()));
+        Lang learning = store.learning(), own = store.explainLang();
+        results.sort((a, b) -> Integer.compare(Lang.rank(a.lang, l.source, learning, own), Lang.rank(b.lang, l.source, learning, own)));
         if (meaning && store.meaningFirst()) {
-            // learn from the meaning first; the translation is one tap away
+            // learn from the meaning first (Settings); the translation is one tap away
             first.addView(picture);
             first.addView(meaningBox);
             LinearLayout hidden = column();
@@ -832,12 +825,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             String word = l.source + ":" + Text.clean(l.query).toLowerCase(Locale.ROOT);
             boolean open = word.equals(revealedWord);
             hidden.setVisibility(open ? View.VISIBLE : View.GONE);
-            for (Lookup.Result r : l.shownIn(store.shownTranslations())) {
+            for (Lookup.Result r : results) {
                 hidden.addView(card(l, r));
                 if (senseRow != null && senseRow.getParent() == null) hidden.addView(senseRow);
             }
             if (senseRow != null && senseRow.getParent() == null) hidden.addView(senseRow);
-            View fam = familyCard(l);
             TextView reveal = ui.pill(getString(R.string.show_translation), true);
             if (open) reveal.setVisibility(View.GONE);
             reveal.setOnClickListener(v -> {
@@ -851,11 +843,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             second.addView(reveal, rp);
             if (falseFriend != null) second.addView(falseFriend);
             second.addView(hidden);
-            second.addView(fam);
+            second.addView(familyCard(l));
+            if (groups != null) second.addView(groups);
             if (actions != null) second.addView(actions);
         } else {
             // translation, its tools (examples, conjugation …), then the picture and the meaning
-            for (Lookup.Result r : l.shownIn(store.shownTranslations())) {
+            for (Lookup.Result r : results) {
                 first.addView(card(l, r));
                 if (falseFriend != null && falseFriend.getParent() == null) first.addView(falseFriend);
                 if (senseRow != null && senseRow.getParent() == null) first.addView(senseRow);
@@ -863,6 +856,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (senseRow != null && senseRow.getParent() == null) first.addView(senseRow);
             if (falseFriend != null && falseFriend.getParent() == null) first.addView(falseFriend);
             first.addView(familyCard(l));
+            if (groups != null) first.addView(groups);
             if (actions != null) first.addView(actions);
             if (meaning) second.addView(picture);
             if (meaning) second.addView(meaningBox);
@@ -876,10 +870,98 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             via.setPadding(ui.dp(6), ui.dp(4), 0, 0);
             content.addView(via);
         }
+        View cut = cutNote();
+        if (cut != null) content.addView(cut);
         if (meaning) meaningView.fill(l, picture, meaningBox);
         scroll.scrollTo(0, 0);
         if (!l.key().equals(animatedKey)) Feel.appear(content);      // a new word fades in; a refresh does not
         animatedKey = l.key();
+    }
+
+    /**
+     * The word's language, its kind when it has a single one ("German · noun") and its level, with the star and
+     * the speaker: one line above the translations.
+     */
+    private View headerRow(Lookup l, boolean detected, String kind) {
+        LinearLayout src = new LinearLayout(this);
+        src.setGravity(Gravity.CENTER_VERTICAL);
+        src.setPadding(ui.dp(6), 0, 0, 0);
+        src.setMinimumHeight(ui.dp(48));
+        // the language, then the kind and the level as small chips; the star and the speaker always keep their room
+        LinearLayout info = new LinearLayout(this);
+        info.setGravity(Gravity.CENTER_VERTICAL);
+        TextView from = ui.line(13, ui.sub, Ui.MEDIUM);
+        from.setText(getString(detected ? R.string.from_detected : R.string.from_lang, l.source.label));
+        info.addView(from);
+        if (kind != null) {
+            TextView k = ui.line(12, ui.accent, Ui.MEDIUM);
+            k.setText(kind);
+            k.setPadding(ui.dp(8), ui.dp(3), ui.dp(8), ui.dp(3));
+            k.setBackground(ui.round(ui.accentSoft, 10));
+            k.setContentDescription(getString(R.string.word_kind_desc, kind));
+            LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            kp.leftMargin = ui.dp(8);
+            info.addView(k, kp);
+        }
+        String level = MeaningView.applies(l) ? Lexicon.level(l.query, l.source) : null;
+        if (level != null) {
+            TextView lv = ui.text(12, ui.accent, Ui.MEDIUM);
+            lv.setText(level);
+            lv.setPadding(ui.dp(8), ui.dp(3), ui.dp(8), ui.dp(3));
+            lv.setBackground(ui.round(ui.accentSoft, 10));
+            lv.setContentDescription(getString(R.string.level_desc, level, Levels.name(level)));
+            lv.setTooltipText(level + " · " + Levels.name(level));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.leftMargin = ui.dp(6);
+            info.addView(lv, lp);
+        }
+        src.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        if (MeaningView.applies(l) && !l.results.isEmpty()) src.addView(starButton(l), new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        if (speakable.contains(l.source)) {
+            ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, l.source.label));
+            say.setOnClickListener(v -> speak(l.query, l.source));
+            src.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        }
+        return src;
+    }
+
+    /** A pasted or shared text longer than a lookup takes: only its start was translated. Read it all in the reader. */
+    private View cutNote() {
+        // typed in the field: anything over the limit; shared or pasted: the whole text, of which the field has the start
+        String typed = longText != null ? longText : input.getText().toString();
+        if (!Text.tooLong(typed)) return null;
+        LinearLayout box = column();
+        box.setBackground(ui.round(ui.surface, 18));
+        box.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
+        TextView t = ui.text(14, ui.text, Ui.REGULAR);
+        t.setText(getString(R.string.text_cut, Text.MAX_LEN));
+        t.setLineSpacing(0, 1.2f);
+        box.addView(t);
+        TextView open = ui.pill(getString(R.string.text_cut_reader), false);
+        open.setOnClickListener(Ui.once(v -> {
+            hideKeyboard();
+            startActivity(new Intent(this, ReaderActivity.class).setAction(Intent.ACTION_SEND)
+                    .setType("text/plain").putExtra(Intent.EXTRA_TEXT, typed));
+        }));
+        LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        op.topMargin = ui.dp(8);
+        box.addView(open, op);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = ui.dp(10);
+        box.setLayoutParams(lp);
+        return box;
+    }
+
+    /** The word typed in full is one of the suggestions under the field: that chip says nothing new. */
+    private void hideTypedSuggestion(Lookup l) {
+        if (suggestRow == null || suggestScroll.getVisibility() != View.VISIBLE) return;
+        String typed = Text.key(input.getText().toString());
+        if (!typed.equals(Text.key(l.query))) return;
+        for (int k = suggestRow.getChildCount() - 1; k >= 0; k--) {
+            View c = suggestRow.getChildAt(k);
+            if (c instanceof TextView && Text.key(((TextView) c).getText().toString()).equals(typed)) suggestRow.removeViewAt(k);
+        }
+        if (suggestRow.getChildCount() == 0) suggestScroll.setVisibility(View.GONE);
     }
 
     private String animatedKey = "";
@@ -975,8 +1057,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * The word kinds of the looked-up word, as in a dictionary ("Noun", "Verb · Adjective"): tap one to see
      * that kind's meaning (light as a verb: روشن کردن). The kind shown now is marked.
      */
-    private View kindRow(Lookup l) {
-        if (!MeaningView.applies(l) || l.results.isEmpty() || Resolver.NUMBER.equals(l.service)) return null;
+    /** The word's kinds (noun, verb …), the one shown first; empty when it has none to show. */
+    private List<String> wordKinds(Lookup l) {
+        if (!MeaningView.applies(l) || l.results.isEmpty() || Resolver.NUMBER.equals(l.service)) return new ArrayList<>();
         String q = Text.clean(l.query);
         java.util.Set<String> dictKinds = new java.util.HashSet<>();
         List<String> dictOrder = new ArrayList<>();
@@ -992,21 +1075,28 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         }
         boolean noun = l.source == Lang.DE && !q.contains(" ") && germanNoun(q, true) != null
                 && (Character.isUpperCase(q.charAt(0)) || dictKinds.isEmpty() || dictKinds.contains("noun"));
-        List<String> kinds = Senses.kinds(l, dictKinds, dictOrder, noun);
-        if (kinds.isEmpty()) return null;
+        return Senses.kinds(l, dictKinds, dictOrder, noun);
+    }
+
+    /**
+     * A word with several kinds (Fliege: noun · verb): one chip each, the one shown chosen; tap another to see
+     * that meaning. A single kind is written in the line above instead.
+     */
+    private View kindRow(Lookup l, List<String> kinds) {
+        if (kinds.size() < 2) return null;
         String shownKind = Senses.shownKind(l);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(ui.dp(6), 0, 0, ui.dp(10));
         for (String k : kinds) {
-            Senses.Option o = kinds.size() > 1 ? Senses.ofKind(l, k) : null;
-            boolean on = kinds.size() > 1 && k.equals(shownKind);
+            Senses.Option o = Senses.ofKind(l, k);
+            boolean on = k.equals(shownKind);
             TextView c = ui.text(13, on ? ui.onAccent : ui.accent, Ui.MEDIUM);
             c.setText(k);
             c.setGravity(Gravity.CENTER);
-            c.setMinHeight(ui.dp(o != null && !on ? 44 : 28));
-            c.setPadding(ui.dp(12), ui.dp(3), ui.dp(12), ui.dp(3));
-            c.setBackground(on ? ui.round(ui.accent, 14) : o != null ? ui.ripple(ui.outline(ui.bg, ui.accent, 14), 14) : ui.round(ui.accentSoft, 14));
+            c.setMinHeight(ui.dp(44));                 // all the same height, each tall enough to tap
+            c.setPadding(ui.dp(14), ui.dp(3), ui.dp(14), ui.dp(3));
+            c.setBackground(on ? ui.round(ui.accent, 22) : o != null ? ui.ripple(ui.outline(ui.bg, ui.accent, 22), 22) : ui.round(ui.accentSoft, 22));
             c.setSelected(on);
             if (o != null && !on) {
                 c.setContentDescription(getString(R.string.word_kind_show_desc, k, o.label));
@@ -1241,33 +1331,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return c;
     }
 
-    /** "Translation | Meaning": which comes first. The choice is remembered. */
-    private View modeSwitch(Lookup l, boolean detected, boolean corrected) {
-        LinearLayout row = new LinearLayout(this);
-        row.setPadding(0, 0, 0, ui.dp(3));
-        String[] names = {getString(R.string.mode_translation), getString(R.string.mode_meaning)};
-        for (int i = 0; i < 2; i++) {
-            boolean meaningMode = i == 1;
-            boolean on = store.meaningFirst() == meaningMode;
-            TextView t = ui.text(13, on ? ui.onAccent : ui.text, Ui.MEDIUM);
-            t.setText(names[i]);
-            t.setGravity(Gravity.CENTER);
-            t.setMinHeight(ui.dp(48));                  // tall enough to tap; the switch itself drawn 34dp
-            t.setBackground(ui.touchInset(ui.ripple(on ? ui.round(ui.accent, 17) : ui.outline(ui.surface, ui.line, 17), 17), 7));
-            t.setSelected(on);
-            t.setContentDescription(getString(meaningMode ? R.string.mode_meaning_desc : R.string.mode_translation_desc));
-            t.setOnClickListener(v -> {
-                if (store.meaningFirst() == meaningMode) return;
-                store.setMeaningFirst(meaningMode);
-                showLookup(l, detected, corrected);
-            });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-            if (i == 1) lp.leftMargin = ui.dp(8);
-            row.addView(t, lp);
-        }
-        return row;
-    }
-
     /** Star: saves the word in the notebook (choosing a folder when there are folders); tap again to remove. */
     private ImageButton starButton(Lookup l) {
         return starButton(l, null);
@@ -1289,16 +1352,23 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         update.run();
         star.setOnClickListener(v -> {
             if (nb.isSaved(l.source, word)) {
-                nb.unsave(l.source, word);
-                Toast.makeText(this, R.string.word_unsaved, Toast.LENGTH_SHORT).show();
+                // taken back with Undo: the word returns as it was (its folder, meaning and review progress)
+                Notebook.Removed was = nb.remove(l.source, word, System.currentTimeMillis());
                 update.run();
                 Feel.tick(star);
+                showUndo(getString(R.string.word_unsaved), () -> {
+                    nb.undoRemove(was);
+                    update.run();
+                    WidgetProvider.updateAll(this);
+                });
+                WidgetProvider.updateAll(this);
                 return;
             }
             List<String> folders = nb.folders();
             if (folders.isEmpty()) {
                 nb.save(l.source, word, Notebook.summary(l), "", System.currentTimeMillis());
                 if (afterSave != null) afterSave.run();
+                WidgetProvider.updateAll(this);
                 Toast.makeText(this, R.string.word_saved, Toast.LENGTH_SHORT).show();
                 update.run();
                 Feel.pop(star);
@@ -1307,6 +1377,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> {
                 nb.save(l.source, word, Notebook.summary(l), f, System.currentTimeMillis());
                 if (afterSave != null) afterSave.run();
+                WidgetProvider.updateAll(this);
                 Toast.makeText(this, f.isEmpty() ? getString(R.string.word_saved) : getString(R.string.saved_to, f),
                         Toast.LENGTH_SHORT).show();
                 update.run();
@@ -1539,6 +1610,57 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     /**
+     * The word of the day on one line ("Word of the day · A1 — das Haus", with a speaker): above the recent words,
+     * it leaves them in sight. A tap opens the whole card (meaning, example, picture), open for the rest of the day.
+     */
+    private View wordOfDayLine(String word, Lang learning, String level, Nouns.Info noun, String cardKey) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
+        row.setPadding(ui.dp(14), ui.dp(6), ui.dp(4), ui.dp(6));
+        row.setMinimumHeight(ui.dp(64));
+        ImageView sun = new ImageView(this);
+        sun.setImageDrawable(Icons.of(Icons.Kind.SUNRISE, ui.accent));
+        sun.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.addView(sun, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
+        LinearLayout text = column();
+        TextView h = ui.line(12, ui.sub, Ui.MEDIUM);
+        h.setText(getString(R.string.word_of_day, level));
+        text.addView(h);
+        TextView w = ui.line(18, ui.text, Ui.MEDIUM);
+        w.setText(noun != null ? withArticle(noun, word) : word);
+        text.addView(w);
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        tp.leftMargin = ui.dp(12);
+        row.addView(text, tp);
+        String said = noun != null ? spokenNoun(noun, word) : word;
+        if (Speech.canSpeak(learning)) row.addView(ui.speakButton(said, learning), new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        ImageView chev = new ImageView(this);
+        chev.setImageDrawable(Icons.of(Icons.Kind.CHEVRON, ui.sub));
+        chev.setRotation(90);                               // opens downwards
+        chev.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ui.dp(20), ui.dp(20));
+        cp.leftMargin = ui.dp(4);
+        cp.rightMargin = ui.dp(10);
+        row.addView(chev, cp);
+        row.setContentDescription(getString(R.string.word_of_day, level) + ": " + said + ". " + getString(R.string.day_open_desc));
+        row.setOnClickListener(v -> {
+            store.setDailyOpen(cardKey);
+            int at = content.indexOfChild(row);
+            View full = wordOfDayCard(false);
+            if (at < 0 || full == null) return;
+            content.removeViewAt(at);
+            content.addView(full, at);
+            Feel.appear(full);
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.bottomMargin = ui.dp(12);
+        lp.topMargin = ui.dp(4);
+        row.setLayoutParams(lp);
+        return row;
+    }
+
+    /**
      * Today's word in the language being learned, of the learner's level, on a card with a picture: the word
      * (a German noun with its article) with a speaker, its kind, and its meaning in the other two languages;
      * the star saves it. The day's word is kept, so it stays the same all day, also once saved from the card.
@@ -1546,7 +1668,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
      * Settings) and shown at the card's end; when there is none, the card has no picture (never one of
      * another word). A tap looks the word up.
      */
-    private View wordOfDayCard() {
+    private View wordOfDayCard(boolean compact) {
         Lang learning = store.learning();
         Notebook nb = Store.notebook(this);
         long now = System.currentTimeMillis();
@@ -1568,6 +1690,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // a picture only of a thing, an action or a quality, and a drawing of an adverb (manchmal: boxes, some
         // ticked); a pronoun's or a conjunction's photo is of its letters on a sign
         boolean picturable = WordOfDay.picturable(kind);
+        String cardKey = day + "|" + learning.code + "|" + word;
+        if (compact && !DayMemory.shown(store.dailyOpen(), cardKey)) return wordOfDayLine(word, learning, level, noun, cardKey);
 
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.VERTICAL);
@@ -1589,7 +1713,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         LinearLayout.LayoutParams hp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         hp.leftMargin = ui.dp(8);
         head.addView(h, hp);
-        String cardKey = day + "|" + learning.code + "|" + word;
         if (l != null) {
             // the star keeps the example sentence shown on the card with the saved word
             ImageButton star = starButton(l, () -> keepDailyExample(learning, word, level));
@@ -2111,20 +2234,42 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return row;
     }
 
-    private View correctedRow(String corrected) {
+    /**
+     * "Showing results for Haus" above the answer when the typed word was changed (hous → Haus), with "Search
+     * instead for hous" to look up what was typed. Without internet the word may only be the built-in
+     * dictionary's closest one: said so.
+     */
+    private View correctedRow(Lookup l) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.VERTICAL);
         row.setBackground(ui.round(ui.accentSoft, 18));
-        row.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
+        row.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(6));
+        boolean guess = flow.isOfflineGuess(l);
         TextView label = ui.line(13, ui.sub, Ui.MEDIUM);
-        label.setText(R.string.showing_results_for);
+        label.setText(guess ? R.string.offline_closest : R.string.showing_results_for);
+        label.setSingleLine(false);
         row.addView(label);
         TextView word = ui.text(18, ui.accent, Ui.MEDIUM);
-        word.setText(corrected);
+        word.setText(Text.clean(l.query));
         Ui.bidi(word);
         LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         wp.topMargin = ui.dp(2);
         row.addView(word, wp);
+        String typed = Text.clean(input.getText().toString());
+        if (!typed.isEmpty() && !Text.key(typed).equals(Text.key(l.query))) {
+            TextView instead = ui.line(14, ui.accent, Ui.MEDIUM);
+            instead.setText(getString(R.string.search_instead, typed));
+            Ui.bidi(instead);
+            instead.setGravity(Gravity.CENTER_VERTICAL);
+            instead.setMinHeight(ui.dp(44));
+            instead.setBackground(ui.ripple(null, 12));
+            instead.setOnClickListener(v -> {
+                Feel.tick(instead);
+                hideKeyboard();
+                flow.lookupExact();
+            });
+            row.addView(instead, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        } else row.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = ui.dp(12);
         row.setLayoutParams(lp);
@@ -2240,7 +2385,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return b;
     }
 
-    /** For a German noun that was typed: "das Haus · Plural die Häuser" under the language line. */
+    /**
+     * For a German noun that was typed: "das Haus · Pl. die Häuser" on one line under the language line, with a
+     * speaker for both, and the parts of a compound the dictionary does not have as a whole.
+     */
     private View typedNounRow(Lookup l) {
         if (l.source != Lang.DE) return null;
         String q = Text.clean(l.query);
@@ -2255,23 +2403,52 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         Nouns.Info n = germanNoun(q, true);
         if (n == null) return null;
         String shown = Character.toUpperCase(q.charAt(0)) + q.substring(1);
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setBackground(ui.round(ui.surface, 18));
-        box.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
-        TextView word = ui.text(22, ui.text, Ui.REGULAR);
-        word.setText(withArticle(n, shown));
+        boolean plural = !n.noun.equalsIgnoreCase(shown) && n.isPlural(shown);
+        String other = plural ? n.noun : n.pluralsShown();
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(withArticle(n, shown));
+        String said = spokenNoun(n, shown);
+        if (!other.isEmpty() && !other.equals(shown)) {
+            b.append("  ·  ");
+            int st = b.length();
+            b.append(getString(plural ? R.string.singular_short : R.string.plural_short)).append(' ');
+            b.setSpan(new android.text.style.ForegroundColorSpan(ui.sub), st, b.length(), 0);
+            b.setSpan(new android.text.style.RelativeSizeSpan(0.8f), st, b.length(), 0);
+            b.append(plural && !n.pluralOnly ? coloredArticles(n.articles()) : pluralArticle()).append(' ').append(other);
+            said += ", " + (plural && !n.pluralOnly ? n.articles().split(" / ")[0].trim() : "die") + " " + other;
+        }
+        LinearLayout box = column();
+        box.setPadding(ui.dp(6), 0, 0, ui.dp(8));
+        TextView word = ui.text(20, ui.text, Ui.REGULAR);
+        word.setText(b);
         word.setTextIsSelectable(true);
-        box.addView(withSay(word, spokenNoun(n, shown), Lang.DE));
-        View other = otherNumber(n, shown);
-        if (other != null) box.addView(other);
-        box.setContentDescription(getString(R.string.german_noun_desc, n.articles(), n.noun));
+        word.setContentDescription(getString(R.string.german_noun_desc, n.articles(), n.noun)
+                + (other.isEmpty() || other.equals(shown) ? "" : ". " + getString(plural ? R.string.singular : R.string.plural) + ": " + other));
+        box.addView(withSay(word, said, Lang.DE));
         View parts = partsView(shown);
         if (parts != null) box.addView(parts);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.bottomMargin = ui.dp(12);
-        box.setLayoutParams(lp);
         return box;
+    }
+
+    /**
+     * A German verb's main forms on one line: "sieht fern · sah fern · hat ferngesehen" (er/sie/es now, in the
+     * past, and the perfect), the three a learner needs. For the typed verb ({@code r} null) under the language
+     * line; in the German card ({@code r}) when the translation is that verb.
+     */
+    private View verbFormsRow(Lookup l, Lookup.Result r) {
+        if (Resolver.NUMBER.equals(l.service)) return null;
+        String verb = Verbs.of(l).get(Lang.DE);
+        if (verb == null) return null;
+        if (r != null && !Text.clean(r.text).equalsIgnoreCase(verb)) return null;
+        String forms = GermanVerbs.principalParts(verb);
+        if (forms == null) return null;
+        TextView t = ui.text(r == null ? 17 : 15, r == null ? ui.text : ui.sub, Ui.REGULAR);
+        t.setText(forms);
+        t.setTextIsSelectable(true);
+        t.setContentDescription(getString(R.string.verb_forms_desc, forms.replace(" · ", ", ")));
+        View v = withSay(t, forms.replace(" · ", ", "), Lang.DE);
+        if (r == null) v.setPadding(ui.dp(6), 0, 0, ui.dp(8));
+        else v.setPadding(0, ui.dp(2), 0, 0);
+        return v;
     }
 
     /**
@@ -2472,6 +2649,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         return row;
     }
 
+    /** Words shown of one kind's meanings before "N more" (four are shown, rather than three and "1 more"). */
+    private static final int TERMS_SHOWN = 3;
+
     private View card(Lookup l, Lookup.Result r) {
         LinearLayout c = new LinearLayout(this);
         c.setOrientation(LinearLayout.VERTICAL);
@@ -2510,6 +2690,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (noun != null) {
             View other = otherNumber(noun, r.text);
             if (other != null) c.addView(other);
+        } else if (r.lang == Lang.DE && l.source != Lang.DE) {
+            // the German verb's main forms (see → sehen: sieht · sah · hat gesehen)
+            View forms = verbFormsRow(l, r);
+            if (forms != null) c.addView(forms);
         }
 
         String sep = r.lang == Lang.FA ? "\u060C " : ", ";
@@ -2520,25 +2704,41 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (rest.isEmpty()) continue;
             Lookup.Sense s = new Lookup.Sense(s0.pos == null ? "" : s0.pos, rest);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.topMargin = ui.dp(14);
+            lp.topMargin = ui.dp(10);
             lp.rightMargin = ui.dp(12);
             if (!s.pos.isEmpty()) {
                 TextView pos = ui.line(12, ui.sub, Ui.MEDIUM);
                 pos.setText(s.pos.substring(0, 1).toUpperCase(Locale.ROOT) + s.pos.substring(1));
                 c.addView(pos, lp);
                 lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                lp.topMargin = ui.dp(4);
+                lp.topMargin = ui.dp(2);
                 lp.rightMargin = ui.dp(12);
             }
-            TextView terms = ui.text(16, ui.text, Ui.REGULAR);
+            // the three most common first; the rest a tap away (a long list hides the answer on a phone)
             boolean germanNouns = r.lang == Lang.DE && s.pos.toLowerCase(Locale.ROOT).startsWith("noun");
-            terms.setText(germanNouns ? nounsWithArticles(s.terms, sep) : String.join(sep, s.terms));
+            List<String> few = s.terms.size() > TERMS_SHOWN + 1 ? s.terms.subList(0, TERMS_SHOWN) : s.terms;
+            TextView terms = ui.text(16, ui.text, Ui.REGULAR);
+            terms.setText(germanNouns ? nounsWithArticles(few, sep) : String.join(sep, few));
             terms.setTextIsSelectable(true);
             terms.setLineSpacing(0, 1.25f);
             Ui.bidi(terms);
             View line = withSay(terms, terms.getText().toString(), r.lang);
             if (line != terms) lp.rightMargin = 0;
             c.addView(line, lp);
+            if (few.size() < s.terms.size()) {
+                int more = s.terms.size() - few.size();
+                TextView all = ui.line(13, ui.accent, Ui.MEDIUM);
+                all.setText(getResources().getQuantityString(R.plurals.more_terms, more, more));
+                all.setGravity(Gravity.CENTER_VERTICAL);
+                all.setMinHeight(ui.dp(40));
+                all.setPadding(0, 0, ui.dp(12), 0);
+                all.setBackground(ui.ripple(null, 10));
+                all.setOnClickListener(v -> {
+                    terms.setText(germanNouns ? nounsWithArticles(s.terms, sep) : String.join(sep, s.terms));
+                    all.setVisibility(View.GONE);
+                });
+                c.addView(all, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
         }
 
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -2593,12 +2793,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             return;
         }
         content.addView(toolsRow());
-        View daily = wordOfDayCard();
+        List<Lookup> items = history.items();
+        boolean recent = !items.isEmpty() && store.saveHistory();
+        // with recent words the word of the day is one line (tap: the whole card), so the recent words are in sight
+        View daily = wordOfDayCard(recent);
         if (daily != null) content.addView(daily);
         View myClass = ClassActivity.homeCard(this, ui, store);      // "My class · Lektion N — continue"
         if (myClass != null) content.addView(myClass);
-        List<Lookup> items = history.items();
-        if (items.isEmpty() || !store.saveHistory()) {
+        if (!recent) {
             intro();
             return;
         }
