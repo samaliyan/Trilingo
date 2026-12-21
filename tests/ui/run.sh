@@ -11,10 +11,11 @@ OUT="$PWD/out"; rm -rf "$OUT"; mkdir -p "$OUT"
 PKG=io.github.samaliyan.trilingo
 # Every adb call with a time limit: an emulator that hangs (it does not stop, it stops answering) kept a call
 # waiting until the job's limit of an hour. (Calls already under "timeout N adb" run adb itself.)
+ADB_BIN=$(type -P adb) || { echo "adb not found"; exit 1; }
 adb() {
   case "${1:-}" in
-    install|uninstall) timeout 300 command adb "$@" ;;
-    *) timeout 120 command adb "$@" ;;
+    install|uninstall) timeout 300 "$ADB_BIN" "$@" ;;
+    *) timeout 120 "$ADB_BIN" "$@" ;;
   esac
 }
 APK=../../app/build/outputs/apk/release/app-release.apk
