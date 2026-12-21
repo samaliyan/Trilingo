@@ -43,6 +43,7 @@ public final class ClassPlanTest {
         saving();
         articles();
         reviewWhere();
+        learnLesson();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -222,11 +223,21 @@ public final class ClassPlanTest {
             eq(q.get(i).choices, again.get(i).choices, "the same seed, the same choices");
         }
         eq(3, ClassPlan.quiz(k.words, w -> ClassPlan.NEW, Lang.EN, 1, 3).size(), "max");
-        // the words not known first
-        List<ClassPlan.Question> fresh = ClassPlan.quiz(k.words, w -> w.de.equals("hallo") ? ClassPlan.NEW : ClassPlan.KNOWN,
+        // the words being learned first, then the known ones, then those not met yet
+        List<ClassPlan.Question> fresh = ClassPlan.quiz(k.words, w -> w.de.equals("hallo") ? ClassPlan.LEARNING : ClassPlan.KNOWN,
                 Lang.EN, 7, 1);
-        eq("hallo", fresh.get(0).word.de, "a word not known is asked first");
+        eq("hallo", fresh.get(0).word.de, "a word being learned is asked first");
         eq("hello", fresh.get(0).choices.get(fresh.get(0).answer), "English meaning");
+        eq("hallo", ClassPlan.quiz(k.words, w -> w.de.equals("hallo") ? ClassPlan.SAVED : ClassPlan.NEW, Lang.EN, 7, 1)
+                .get(0).word.de, "a saved word before the words not met");
+        for (long seed = 0; seed < 20; seed++) {
+            List<ClassPlan.Question> order = ClassPlan.quiz(k.words,
+                    w -> w.de.equals("tschüss") ? ClassPlan.KNOWN : w.de.equals("kochen") ? ClassPlan.LEARNING : ClassPlan.NEW,
+                    Lang.EN, seed, ClassPlan.QUIZ);
+            eq("kochen", order.get(0).word.de, "being learned, then known: seed " + seed);
+            eq("tschüss", order.get(1).word.de, "known before the words not met: seed " + seed);
+            eq(8, order.size(), "the words not met fill the quiz: seed " + seed);
+        }
         // nouns are asked for their article now and then, over many seeds
         boolean art = false, mean = false;
         for (long s = 0; s < 40; s++) {
@@ -650,5 +661,48 @@ public final class ClassPlanTest {
         eq(ClassPlan.REVIEW_ALL, ClassPlan.after(k, 0, 0, 4, id -> false, id -> false, id -> 0, i -> false).review,
                 "folder empty, words saved in other folders");
         eq(ClassPlan.REVIEW_NONE, ClassPlan.after(k, 0, 0, 0, id -> false, id -> false, id -> 0, i -> false).review, "none saved");
+    }
+
+    /** "Learn 8 words": the Lektion's next new words as Learn's entries, and the lesson Learn runs on them. */
+    static void learnLesson() {
+        ClassBook.Lektion k = sample();
+        ClassBook.Word mutter = k.words.get(0), hallo = k.words.get(2), kochen = k.words.get(5);
+        Course.Entry m = ClassPlan.entry(mutter, true, false);
+        eq("Mutter", m.word, "entry: saved under the word without its article");
+        eq("die Mutter", m.display, "entry: shown with its article");
+        eq("mother\nمادر", m.back, "entry: the plan's meaning, English then Persian");
+        ok(m.noun && !m.verb, "entry: a noun");
+        Course.Entry h = ClassPlan.entry(hallo, true, false);
+        ok(!h.noun, "entry: no article, no noun");
+        eq("hallo", h.display, "entry: a word without an article as it is");
+        ok(ClassPlan.entry(kochen, false, true).verb, "entry: a verb");
+        eq(8, ClassPlan.LEARN_AT_ONCE, "eight words at once");
+
+        List<Course.Entry> pool = new ArrayList<>();
+        for (ClassBook.Word w : k.words) pool.add(ClassPlan.entry(w, true, false));
+        Course c = new Course(null);
+        java.util.Random rnd = new java.util.Random(3);
+        List<Course.Exercise> ex = c.newWordsLesson(Lang.DE, pool.subList(0, 6), pool, 1000L, rnd);
+        eq(18, ex.size(), "each new word: introduced, its meaning, the word");
+        for (int i = 0; i < 4; i++) eq(Course.INTRO, ex.get(i).kind, "four introduced first: " + i);
+        for (int i = 4; i < 8; i++) eq(Course.CHOOSE_MEANING, ex.get(i).kind, "then their meanings: " + i);
+        for (int i = 8; i < 10; i++) eq(Course.INTRO, ex.get(i).kind, "then the next two: " + i);
+        for (int i = 10; i < 12; i++) eq(Course.CHOOSE_MEANING, ex.get(i).kind, "and their meanings: " + i);
+        for (int i = 12; i < 18; i++) eq(Course.CHOOSE_WORD, ex.get(i).kind, "each word recalled at the end: " + i);
+        Set<String> firstFour = new HashSet<>();
+        for (int i = 0; i < 4; i++) firstFour.add(ex.get(i).word.word);
+        for (int i = 4; i < 8; i++) ok(firstFour.contains(ex.get(i).word.word), "a meaning asked only after its word was met");
+        for (Course.Exercise e : ex) {
+            if (e.kind == Course.INTRO) continue;
+            ok(e.choices.size() >= 2, "choices to choose from: " + e.word.word);
+            ok(e.choices.contains(e.kind == Course.CHOOSE_WORD ? e.word.display : Course.meaning(e.word)), "the right one offered");
+        }
+        eq(0, c.track(Lang.DE).newToday, "nothing counted before the words are met");
+        // a word the course has met already is not introduced again
+        c.met(ex.get(0).word, 1000L);
+        List<Course.Exercise> again = c.newWordsLesson(Lang.DE, pool.subList(0, 6), pool, 1000L, rnd);
+        eq(15, again.size(), "a word met already is left out");
+        for (Course.Exercise e : again) ok(!e.word.word.equals(ex.get(0).word.word), "not the met word");
+        eq(0, c.newWordsLesson(Lang.DE, new ArrayList<>(), pool, 1000L, rnd).size(), "no words, no lesson");
     }
 }

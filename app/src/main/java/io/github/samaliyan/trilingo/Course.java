@@ -336,6 +336,38 @@ final class Course {
     }
 
     /**
+     * A lesson of new words only, chosen by the learner (My class's "Learn 8 words"): no due or weak words and no
+     * daily limit. The words come in groups of four: each introduced, then their meanings chosen; at the end each
+     * word is chosen for its meaning (recalled once all are met). Words the course has met already are left out.
+     */
+    List<Exercise> newWordsLesson(Lang l, List<Entry> words, List<Entry> pool, long now, Random rnd) {
+        newDay(l, now);
+        List<Exercise> out = new ArrayList<>(), recall = new ArrayList<>();
+        List<Exercise> intros = new ArrayList<>(), meanings = new ArrayList<>();
+        java.util.Set<String> used = new java.util.HashSet<>();
+        for (Entry e : words) {
+            if (state(l, e.word) != null || !used.add(e.word.toLowerCase(Locale.ROOT))) continue;
+            WordState s = fresh(l, e, now);
+            intros.add(new Exercise(INTRO, s, Collections.emptyList(), "", "", "", false));
+            meanings.add(new Exercise(CHOOSE_MEANING, s, meanings(s, pool, rnd), "", "", "", false));
+            recall.add(new Exercise(CHOOSE_WORD, s, wordChoices(s, pool, rnd), "", "", "", false));
+            if (intros.size() == 4) {
+                out.addAll(intros);
+                Collections.shuffle(meanings, rnd);
+                out.addAll(meanings);
+                intros.clear();
+                meanings.clear();
+            }
+        }
+        out.addAll(intros);
+        Collections.shuffle(meanings, rnd);
+        out.addAll(meanings);
+        Collections.shuffle(recall, rnd);
+        out.addAll(recall);
+        return out;
+    }
+
+    /**
      * The review step of Learn's plan: the words due (in their order, the most overdue first), at most {@code max},
      * each practised once by its stage or its kind of mistake. No new words: a review only.
      */

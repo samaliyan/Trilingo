@@ -1237,6 +1237,13 @@
     <string name="gx_placement_start_at">Start at “%1$s”</string>
     <string name="gx_placement_again">Take the test again</string>
     <string name="gx_placement_level_set">Your %1$s level is now %2$s: Learn\'s words and grammar follow it. You can change it in Me.</string>
+    <string name="gx_placement_ask">Your %1$s level is %2$s now. Learn\'s words and grammar follow the level you choose.</string>
+    <string name="gx_placement_take">Make %1$s my level</string>
+    <string name="gx_placement_keep">Keep %1$s</string>
+    <string name="gx_placement_kept">Your %1$s level stays %2$s. You can change it in Me.</string>
+    <string name="gx_placement_dont_know">I don\'t know yet</string>
+    <string name="gx_placement_leave">Leave the test? Your answers so far are lost.</string>
+    <string name="gx_placement_leave_yes">Leave</string>
     <!-- phase34: one My mistakes (words and grammar), one streak, the full Progress screen -->
     <string name="mx_title_n">My mistakes · %1$d</string>
     <string name="mx_words">Words</string>
@@ -1606,10 +1613,10 @@
     <string name="class_before">Before class</string>
     <string name="class_after">After class</string>
     <plurals name="class_before_words">
-        <item quantity="one">Look at the new word: %d</item>
-        <item quantity="other">Look at the new words: %d</item>
+        <item quantity="one">Learn the new word: %d left</item>
+        <item quantity="other">Learn the new words: %d left</item>
     </plurals>
-    <string name="class_before_words_done">No new words left: all are saved or in Learn</string>
+    <string name="class_before_words_done">No new words left: all are met or saved</string>
     <string name="class_before_grammar">Read the grammar: %1$s</string>
     <plurals name="class_after_review">
         <item quantity="one">Review this Lektion\'s folder: %d word due</item>
@@ -1617,18 +1624,26 @@
     </plurals>
     <string name="class_after_review_done">Review: nothing in this Lektion\'s folder is due now</string>
     <string name="class_after_review_all">Review your saved words (this Lektion\'s words are in other folders)</string>
-    <string name="class_after_review_none">Review the words (add them with “Learn these words” first)</string>
+    <string name="class_after_review_none">Review the words (learn some first)</string>
     <string name="class_after_quiz">Grammar quiz: %1$s</string>
     <string name="class_after_writing">Do the writing task</string>
     <string name="class_after_writing_done">Writing task checked</string>
-    <string name="class_grammar">Grammar</string>
-    <plurals name="class_words">
-        <item quantity="one">Words (%d)</item>
-        <item quantity="other">Words (%d)</item>
-    </plurals>
     <string name="class_words_status">%1$d of %2$d known · %3$d in your saved words</string>
-    <string name="class_learn_words">Learn these words</string>
-    <string name="class_learn_words_done">All saved or in Learn</string>
+    <plurals name="class_learn_n">
+        <item quantity="one">Learn %d new word</item>
+        <item quantity="other">Learn %d new words</item>
+    </plurals>
+    <string name="class_learn_all_met">All words met ✓</string>
+    <string name="class_part_overview">Overview</string>
+    <string name="class_part_words">Words</string>
+    <string name="class_part_grammar">Grammar</string>
+    <string name="class_part_reading">Read &amp; talk</string>
+    <string name="class_part_writing">Writing</string>
+    <string name="class_lesson_title">Lektion %1$d · new words</string>
+    <plurals name="class_learn_next">
+        <item quantity="one">Next: %d more new word</item>
+        <item quantity="other">Next: %d more new words</item>
+    </plurals>
     <string name="class_quiz_me">Quiz me</string>
     <string name="class_other_words">Other words</string>
     <string name="class_show_all">Show all %1$d</string>
@@ -1637,23 +1652,15 @@
     <string name="class_known">known</string>
     <string name="class_save_desc">Save %1$s</string>
     <string name="class_unsave_desc">Remove %1$s from your words</string>
-    <plurals name="class_learn_title">
-        <item quantity="one">Add %d word to your review?</item>
-        <item quantity="other">Add %d words to your review?</item>
-    </plurals>
-    <string name="class_learn_message">They go to your saved words, in the folder “%1$s”. Review and Learn\'s daily reviews bring them up a few at a time. Words you already have are not added again.</string>
-    <string name="class_learn_add">Add</string>
     <plurals name="class_added">
         <item quantity="one">%1$d word added to “%2$s”</item>
         <item quantity="other">%1$d words added to “%2$s”</item>
     </plurals>
-    <string name="class_reading">Conversations and stories</string>
     <string name="class_conversation">Conversation · %1$s</string>
     <string name="class_story">Story · %1$s</string>
     <string name="class_story_read">read</string>
     <string name="class_story_german">German stories open when German is the language you learn (Me tab).</string>
     <string name="class_groups">Word groups</string>
-    <string name="class_writing">Writing</string>
     <string name="class_writing_task">Task %1$d</string>
     <string name="class_writing_hint">Write in German</string>
     <string name="class_writing_note">Your text is kept as you type. The check finds common mistakes offline, and more online.</string>

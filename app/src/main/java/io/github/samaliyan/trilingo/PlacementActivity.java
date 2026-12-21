@@ -1,6 +1,7 @@
 package io.github.samaliyan.trilingo;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -18,9 +19,10 @@ import java.util.Set;
 
 /**
  * "Find my level": about 15 grammar questions from A1 up to B2, two to four per level ({@link Placement}),
- * from different lessons of each level. The result becomes the learner's level of that language (Learn's path
- * follows it, {@link Profile#setLevel}), can mark the grammar lessons of the levels passed as known (done,
- * without stars) and starts the first lesson of the level.
+ * from different lessons of each level ("I don't know yet" counts as wrong: a guess should not pass a level).
+ * The learner chooses whether the result becomes their level of that language (Learn's path follows it,
+ * {@link Profile#setLevel}) or the level stays; the grammar lessons of the levels passed can be marked as known
+ * (done, without stars), and the first lesson of the level started.
  */
 public final class PlacementActivity extends Activity {
     /** The language to test ("de" or "en"); missing: the Grammar reference's language. */
@@ -36,8 +38,8 @@ public final class PlacementActivity extends Activity {
     private final Random random = new Random();
     /** Lessons already asked (one question per lesson while the level has others). */
     private final Set<String> asked = new HashSet<>();
-    /** The result of this test was made the learner's level (once per test). */
-    private boolean levelSet;
+    /** The result of this test was made the learner's level (once per test), or the learner kept their level. */
+    private boolean levelSet, levelKept;
     /** Lessons answered wrong in this test: not marked as known, listed to brush up. */
     private final Set<String> missed = new java.util.LinkedHashSet<>();
 
@@ -60,6 +62,7 @@ public final class PlacementActivity extends Activity {
             ArrayList<String> wrong = saved.getStringArrayList("missed");
             if (wrong != null) missed.addAll(wrong);
             levelSet = saved.getBoolean("levelSet");
+            levelKept = saved.getBoolean("levelKept");
         }
         page = new Page(this, ui, getString(R.string.gx_find_level));
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
@@ -80,6 +83,7 @@ public final class PlacementActivity extends Activity {
         out.putStringArrayList("asked", new ArrayList<>(asked));
         out.putStringArrayList("missed", new ArrayList<>(missed));
         out.putBoolean("levelSet", levelSet);
+        out.putBoolean("levelKept", levelKept);
     }
 
     /** Goes on with a kept test: the result when it is over, else a question of its level (the answers count). */
@@ -154,12 +158,19 @@ public final class PlacementActivity extends Activity {
         asked.clear();
         missed.clear();
         levelSet = false;
+        levelKept = false;
         next();
     }
 
     @Override public void onBackPressed() {
-        if (test != null && !test.over()) {          // Back in the test: to the start
-            intro();
+        if (test != null && !test.over()) {          // Back in the test: asked first, then to the start
+            new AlertDialog.Builder(this, ui.dialogTheme())
+                    .setMessage(R.string.gx_placement_leave)
+                    .setPositiveButton(R.string.gx_placement_leave_yes, (d, w) -> {
+                        if (!isFinishing() && !isDestroyed() && test != null && !test.over()) intro();
+                    })
+                    .setNegativeButton(R.string.learn_keep_going, null)
+                    .show();
             return;
         }
         super.onBackPressed();
@@ -205,12 +216,15 @@ public final class PlacementActivity extends Activity {
         c.addView(lv, Page.full(0, ui.dp(10)));
         TextView next = ui.pill(getString(R.string.gx_next), true);
         next.setVisibility(View.GONE);
+        // not known: counted as wrong at once (three options are guessed right a third of the time)
+        TextView unsure = ui.pill(getString(R.string.gx_placement_dont_know), false);
         boolean[] counted = {false};
         LinearLayout card = GrammarQuiz.card(this, ui, q, getString(R.string.question_n, n), null, explain, (ok, given, correct) -> {
             if (counted[0]) return;
             counted[0] = true;
             test.answer(ok);
             if (!ok && q.lessonId != null) missed.add(q.lessonId);
+            unsure.setVisibility(View.GONE);
             next.setVisibility(View.VISIBLE);
             page.scroll.post(() -> page.scroll.smoothScrollTo(0, Math.max(0, next.getBottom() + ui.dp(16) - page.scroll.getHeight())));
         });
@@ -220,6 +234,14 @@ public final class PlacementActivity extends Activity {
             if (counted[0] && page.content.indexOfChild(next) >= 0) next();     // once: a second tap would skip one
         });
         c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+        unsure.setOnClickListener(v -> {
+            if (counted[0] || page.content.indexOfChild(unsure) < 0) return;
+            counted[0] = true;
+            test.answer(false);
+            if (q.lessonId != null) missed.add(q.lessonId);
+            next();
+        });
+        c.addView(unsure, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
     }
 
     private void result() {
@@ -250,16 +272,36 @@ public final class PlacementActivity extends Activity {
         detail.setGravity(Gravity.CENTER);
         detail.setLineSpacing(0, 1.25f);
         c.addView(detail, Page.full(ui.dp(12), 0));
-        // the result is the learner's level: Learn's path (words and grammar) follows it, as when chosen in Me
-        if (!levelSet) {
-            Profile.setLevel(this, lang, level);
-            levelSet = true;
-        }
+        // the learner chooses: the result as their level (Learn's path, words and grammar, follows it, as when
+        // chosen in Me), or the level they have; the same level needs no choice
+        String now = Profile.level(this, lang);
+        if (!levelSet && !levelKept && level.equals(now)) levelSet = true;
         TextView set = ui.text(14, ui.sub, Ui.REGULAR);
-        set.setText(getString(R.string.gx_placement_level_set, lang.label, level));
+        set.setText(levelSet ? getString(R.string.gx_placement_level_set, lang.label, level)
+                : levelKept ? getString(R.string.gx_placement_kept, lang.label, now)
+                : getString(R.string.gx_placement_ask, lang.label, now));
         set.setGravity(Gravity.CENTER);
         set.setLineSpacing(0, 1.25f);
-        c.addView(set, Page.full(ui.dp(8), ui.dp(20)));
+        set.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        c.addView(set, Page.full(ui.dp(8), ui.dp(levelSet || levelKept ? 20 : 12)));
+        if (!levelSet && !levelKept) {
+            TextView take = ui.pill(getString(R.string.gx_placement_take, level), true);
+            take.setOnClickListener(Ui.once(v -> {
+                Profile.setLevel(this, lang, level);
+                levelSet = true;
+                result();
+            }));
+            c.addView(take, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+            TextView keep = ui.pill(getString(R.string.gx_placement_keep, now), false);
+            keep.setOnClickListener(Ui.once(v -> {
+                levelKept = true;
+                result();
+            }));
+            LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+            kp.topMargin = ui.dp(8);
+            kp.bottomMargin = ui.dp(20);
+            c.addView(keep, kp);
+        }
         List<Grammar.Lesson> below = Placement.below(all, passed, progress, missed);
         if (!below.isEmpty()) {
             TextView mark = ui.pill(getResources().getQuantityString(R.plurals.gx_placement_mark, below.size(), below.size()), false);

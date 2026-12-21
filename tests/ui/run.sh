@@ -616,6 +616,7 @@ expect "placement test start" "^Start the test$"
 tap "Start the test"
 sleep 1
 expect "first placement question" "^Question 1$"
+expect "not known: I don't know yet" "^I don't know yet$"
 shot 03q4_placement_question 1
 for i in $(seq 1 90); do
   [ -n "$(nfind r "^Your level$")" ] && break
@@ -629,6 +630,13 @@ shot 03q5_placement_result 1
 expect "placement result" "^Your level$"
 expect "suggested level" "^Your level (A1|A2|B1|B2|C1)$"
 # --- one course begin
+# 1.99: another level than the learner's is asked first ("Make B1 my level" / "Keep A1"); the same one is not
+if [ -n "$(nfind "Make it my level" "^Make (A1|A2|B1|B2|C1) my level$")" ]; then
+  expect "keep my level" "^Keep (A1|A2|B1|B2|C1)$"
+  shot 03q5a_placement_choose 1
+  tap "Make it my level" "^Make (A1|A2|B1|B2|C1) my level$"
+  sleep 1
+fi
 expect "the result is the learner's level" "^Your German level is now (A1|A2|B1|B2|C1): .*"
 scroll_to "Take the test again" && log "ok: sees 'Take the test again'"
 back                     # placement result → Me
@@ -1170,8 +1178,8 @@ scroll_top
 expect_not "no separate grammar section" "^Grammar of your level$"
 # --- one course end
 shot 03z15b_learn 1
-scroll_to "weak spots" "^Your weak spots$"
-shot 03z15b2_learn_weak 1
+# the weak spots show once there are mistakes (My mistakes is in the Practice tab all the time)
+if scroll_to "weak spots" "^Your weak spots$" quiet; then shot 03z15b2_learn_weak 1; else log "(no weak words yet: no weak spots row)"; fi
 open_app
 back
 tab Learn
@@ -2080,6 +2088,42 @@ shot 26q_quiz_done 0.5
 back
 back
 
+# 15i. 1.99: a Lektion in parts (Overview, Words, Grammar …); "Learn 8 new words" runs Learn's lesson on the
+# Lektion's next words: a word met there ("Got it") is saved in the Lektion's folder, and the Lektion counts it
+open_app
+back
+tab Learn
+scroll_to "My class" "^My class: .*"
+tap "My class" "^My class: .*"
+wait_for "the Lektionen" "^Lektion 1, .*" 20
+scroll_to "Lektion 2" "^Lektion 2, .*"
+tap "Lektion 2" "^Lektion 2, .*"
+sleep 1.5
+expect "the parts of a Lektion" "^Overview$"
+expect "before class: learn the new words" "^Learn the new words: \d+ left$"
+shot 26r_lektion_overview 0.5
+tap "Words part" "^Words(,|  )\d+$"
+sleep 1
+expect "the words part" "^\d+ of \d+ known · \d+ in your saved words$"
+expect_not "the overview is not under the words" "^Before class$"
+shot 26r_lektion_words 0.5
+tap "Overview part" "^Overview$"
+sleep 1
+scroll_to "Learn 8 new words" "^Learn \d+ new words?$"
+tap "Learn 8 new words" "^Learn \d+ new words?$"
+wait_for "the lesson: a new word of the Lektion" "^New word$" 20
+expect "the lesson's title" "^Lektion 2 · new words$"
+shot 26r_lektion_learn 0.5
+tap "Got it" "^Got it$"
+sleep 1
+back
+wait_for "stop the lesson?" "^Stop this lesson\? .*" 5
+tap "Stop" "^Stop$"
+wait_for "back on the Lektion" "^Overview$" 10
+p=$(nfind "Before class" "^Learn the new words: \d+ left$")
+[ -n "$p" ] && log "ok: before class still counts the words left" || log "(all of the Lektion's words met)"
+back
+back
 # 15h. 1.93: the three styles. Notebook, then Three colours: Settings, Home with a word looked up, Learn, My class;
 # then Classic again for the rest of the run.
 style_shots() {   # $1: the choice's text, $2: the shots' name

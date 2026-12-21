@@ -27,6 +27,8 @@ final class ClassPlan {
     static final double KNOWN_DAYS = 7;
     /** Questions in one "Quiz me". */
     static final int QUIZ = 10;
+    /** New words in one "Learn 8 words" lesson (Learn's lesson, run on the Lektion's words). */
+    static final int LEARN_AT_ONCE = 8;
     /** Words a theme shows before "Show all" (a Lektion can have 200 words). */
     static final int SHOWN_PER_THEME = 12;
     /**
@@ -191,6 +193,15 @@ final class ClassPlan {
     /** The meaning in the explanation language: Persian, else English. */
     static String meaning(ClassBook.Word w, Lang explain) {
         return explain == Lang.FA ? w.fa : w.en;
+    }
+
+    /**
+     * The word as Learn teaches it ({@link Course#newWordsLesson}): under the spelling it is saved under
+     * ({@link #key}), shown with its article, with the plan's meaning; {@code noun}: asked for its article later
+     * (a noun with one article), {@code verb}: for its forms (a verb Learn can conjugate).
+     */
+    static Course.Entry entry(ClassBook.Word w, boolean noun, boolean verb) {
+        return new Course.Entry(key(w), w.de.trim().replaceAll("\\s+", " "), back(w), noun && !w.article().isEmpty(), verb);
     }
 
     /** The folder of the saved words the Lektion's words go to. */
@@ -469,8 +480,8 @@ final class ClassPlan {
     private static final int[] WEIGHT = {3, 2, 2, 2, 2, 1};
 
     /**
-     * Up to {@code max} questions over the Lektion's words, the words not known yet first (in random order, then
-     * the known ones), one a word: its meaning in the explanation language among three others of the Lektion
+     * Up to {@code max} questions over the Lektion's words, the words being learned first (in random order, then
+     * the known ones, then those not met yet), one a word: its meaning in the explanation language among three others of the Lektion
      * (fewer when the Lektion has fewer meanings), and for a noun also its article or its plural. The same
      * {@code seed} gives the same questions (a turned screen goes on with the same quiz).
      */
@@ -504,16 +515,21 @@ final class ClassPlan {
     static List<Question> quiz(List<ClassBook.Word> words, ToIntFunction<ClassBook.Word> status, Lang explain, long seed,
                                int max, Predicate<ClassBook.Word> noArticle, Can can, Nouns nouns) {
         Random rnd = new Random(seed);
-        List<ClassBook.Word> fresh = new ArrayList<>(), known = new ArrayList<>();
+        // the words being learned first (saved, or met in Learn), then the known ones, then the words not met
+        // yet: a quiz checks what was learned, and a fresh Lektion is still quizzed over its new words
+        List<ClassBook.Word> learning = new ArrayList<>(), known = new ArrayList<>(), unmet = new ArrayList<>();
         Set<String> seen = new LinkedHashSet<>();
         for (ClassBook.Word w : words) {
             if (!seen.add(w.de.toLowerCase(Locale.GERMAN))) continue;
-            (status.applyAsInt(w) == KNOWN ? known : fresh).add(w);
+            int st = status.applyAsInt(w);
+            (st == KNOWN ? known : st == NEW ? unmet : learning).add(w);
         }
-        Collections.shuffle(fresh, rnd);
+        Collections.shuffle(learning, rnd);
         Collections.shuffle(known, rnd);
-        List<ClassBook.Word> order = new ArrayList<>(fresh);
+        Collections.shuffle(unmet, rnd);
+        List<ClassBook.Word> order = new ArrayList<>(learning);
         order.addAll(known);
+        order.addAll(unmet);
         // the meanings to choose from, each once, with their parts ("hello" is in "hello, good day")
         List<String> meanings = new ArrayList<>();
         Map<String, Set<String>> parts = new LinkedHashMap<>();

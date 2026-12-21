@@ -45,6 +45,12 @@ public final class LearnActivity extends Activity {
      */
     static final String EXTRA_DRILL = "io.github.samaliyan.trilingo.DRILL";
     private static final int NO_DRILL = Integer.MIN_VALUE;
+    /**
+     * Opens Learn for one lesson of a Lektion of My class (its number): the Lektion's next words not met yet
+     * ({@link ClassPlan#LEARN_AT_ONCE}), introduced and practised, then saved in the Lektion's folder. When it
+     * ends, the screen closes (back to the Lektion).
+     */
+    static final String EXTRA_CLASS = "io.github.samaliyan.trilingo.CLASS_LEKTION";
 
     private Ui ui;
     private Page page;
@@ -86,6 +92,8 @@ public final class LearnActivity extends Activity {
     static final int REVIEW_LESSON = 15;
     /** The drill this screen was opened for ({@link #EXTRA_DRILL}), or {@link #NO_DRILL} for the plan. */
     private int drillOnly = NO_DRILL;
+    /** The Lektion of My class whose new words this screen was opened for ({@link #EXTRA_CLASS}); 0: none. */
+    private int classLektion;
     /** Opened as the Learn tab: the tab bar under the plan, and Back goes to Translate. */
     private boolean tabRoot;
     private TabBar tabBar;
@@ -111,7 +119,8 @@ public final class LearnActivity extends Activity {
         themeAtStart = store.look();             // the light/dark choice and the style
         scaleAtStart = store.textScale();
         drillOnly = getIntent().getIntExtra(EXTRA_DRILL, NO_DRILL);
-        tabRoot = drillOnly == NO_DRILL && TabBar.openedAsTab(this);
+        classLektion = Math.max(0, getIntent().getIntExtra(EXTRA_CLASS, 0));
+        tabRoot = !openedForOne() && TabBar.openedAsTab(this);
         tabBar = new TabBar(this, ui, TabBar.LEARN);
         page.root.addView(tabBar);
         chrome();
@@ -123,26 +132,35 @@ public final class LearnActivity extends Activity {
         // the summary of a lesson just done stays on the screen too (it is not counted again)
         Bundle summary = saved == null ? null : saved.getBundle("summary");
         restorePending = running != null || summary != null;
-        Lexicon.load(this, () -> runOnUiThread(() -> {
+        Runnable ready = () -> runOnUiThread(() -> {
             restorePending = false;
             if (isDestroyed()) return;
             if (running != null && lesson == null && restoreLesson(running)) return;
             if (summary != null && lesson == null && restoreSummary(summary)) return;
             if (lesson != null) return;
-            if (drillOnly == NO_DRILL) home();
+            if (classLektion > 0) classLesson();
+            else if (drillOnly == NO_DRILL) home();
             else withEntries(() -> {
                 if (lesson == null && !onSummary) drill(drillOnly);   // nothing to drill: said on the screen
             });
-        }));
+        });
+        // a Lektion's words: the plan of My class is read first (it waits for the dictionaries too)
+        if (classLektion > 0) ClassActivity.load(this, ready);
+        else Lexicon.load(this, ready);
     }
 
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         // brought to the front by the tab bar: from now on this screen is the Learn tab
-        if (drillOnly == NO_DRILL && TabBar.fromTabBar(intent) && !tabRoot) {
+        if (!openedForOne() && TabBar.fromTabBar(intent) && !tabRoot) {
             tabRoot = true;
             chrome();
         }
+    }
+
+    /** Opened for one drill or one Lektion's words, not for the plan: the screen closes when it ends. */
+    private boolean openedForOne() {
+        return drillOnly != NO_DRILL || classLektion > 0;
     }
 
     /** The tab bar (the plan of the Learn tab, not during a lesson) and the Back button of the top bar. */
@@ -311,7 +329,7 @@ public final class LearnActivity extends Activity {
             return;
         }
         DataNotice.onResume(this, ui);
-        if (drillOnly != NO_DRILL) return;
+        if (openedForOne()) return;
         // back from another app: the plan is drawn again, but the summary of a lesson just done stays
         // (not while a saved lesson is still to be restored: the plan would flash up before it)
         if (lesson == null && !onSummary && !restorePending && Lexicon.dict(Lang.DE) != null) home();
@@ -340,17 +358,17 @@ public final class LearnActivity extends Activity {
                     .setPositiveButton(R.string.learn_quit, (d, w) -> {
                         lesson = null;
                         course.save();
-                        if (drillOnly != NO_DRILL) finish();
+                        if (openedForOne()) finish();
                         else home();
                     })
                     .setNegativeButton(R.string.learn_keep_going, null).show();
             return;
         }
-        if (onSummary && drillOnly == NO_DRILL) {
+        if (onSummary && !openedForOne()) {
             home();                 // the summary of a lesson: back to the plan
             return;
         }
-        if (tabRoot && drillOnly == NO_DRILL) {
+        if (tabRoot && !openedForOne()) {
             TabBar.open(this, TabBar.TRANSLATE);       // the tab stays as it is, Translate comes to the front
             return;
         }
@@ -364,9 +382,9 @@ public final class LearnActivity extends Activity {
         page.content.addView(wait);
     }
 
-    /** The language being learned: the learning profile's (chosen in Me or in the introduction). */
+    /** The language being learned: the learning profile's (chosen in Me or in the introduction); German in My class. */
     private Lang lang() {
-        return store.learning();
+        return classLektion > 0 ? Lang.DE : store.learning();
     }
 
     private String level() {
@@ -553,6 +571,9 @@ public final class LearnActivity extends Activity {
                 + ". " + getString(R.string.learn_new_per_day, t.dailyNew));
         box.addView(st, Page.full(ui.dp(10), 0));
         c.addView(box, Page.full(0, ui.dp(14)));
+        // My class: the learner's course book, Lektion by Lektion (German), right under today: a class student's
+        // main way in, above the level of the general path
+        if (lang() == Lang.DE) c.addView(classRow(), Page.full(0, ui.dp(14)));
 
         // level
         int met = course.introduced(lang(), all);
@@ -574,15 +595,15 @@ public final class LearnActivity extends Activity {
         TextView lvp = ui.text(13, ui.sub, Ui.REGULAR);
         lvp.setText(getString(R.string.learn_level_progress, met, all.size()));
         c.addView(lvp, Page.full(ui.dp(2), ui.dp(14)));
-        // My class: the learner's course book, Lektion by Lektion (German)
-        if (lang() == Lang.DE) c.addView(classRow(), Page.full(0, ui.dp(14)));
 
-        // not sure of the level: Find my level (while fewer than three things are done)
+        // not sure of the level: Find my level (while fewer than three things are done; not for a class student,
+        // whose level is the book's: Find my level stays in Me › Level)
         int doneThings = 0;
         Grammar g = Lexicon.grammar();
         if (g != null) for (Grammar.Lesson l : g.of(lang())) if (gp.done(l.id)) doneThings++;
         for (List<Course.Entry> u : units) if (course.unitDone(lang(), u) == u.size()) doneThings++;
-        if (doneThings < 3) c.addView(placementCard(), Page.full(0, ui.dp(14)));
+        boolean inClass = lang() == Lang.DE && store.classLektion() > 0;
+        if (doneThings < 3 && !inClass) c.addView(placementCard(), Page.full(0, ui.dp(14)));
 
         // the path of the level: word units and grammar lessons around the learner's place
         int[] w = LearnPath.window(path.size(), here);
@@ -595,7 +616,8 @@ public final class LearnActivity extends Activity {
         }
         if (w[1] < path.size()) c.addView(smallNote(getString(R.string.learn_units_more, path.size() - w[1])), Page.full(0, ui.dp(14)));
 
-        // weak spots
+        // weak spots: once there are mistakes (My mistakes is in the Practice tab all the time)
+        if (weakList.isEmpty()) return;
         TextView wh = ui.line(13, ui.accent, Ui.MEDIUM);
         wh.setText(R.string.learn_weak_spots);
         c.addView(wh, Page.full(ui.dp(10), ui.dp(6)));
@@ -605,8 +627,7 @@ public final class LearnActivity extends Activity {
             if (names.length() > 0) names.append(" · ");
             names.append(s.display).append(" (").append(skillName(s.weakest())).append(')');
         }
-        LinearLayout wr = row(Icons.Kind.CARDS, getString(R.string.learn_weak_words, weakList.size()),
-                weakList.isEmpty() ? getString(R.string.learn_weak_none) : names.toString());
+        LinearLayout wr = row(Icons.Kind.CARDS, getString(R.string.learn_weak_words, weakList.size()), names.toString());
         wr.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, MistakesActivity.class))));   // words and grammar, together
         c.addView(wr, Page.full(0, ui.dp(8)));
         // the word drills (articles, verb forms, saying) are in the Practice tab; Progress and the reminder in Me
@@ -1166,10 +1187,13 @@ public final class LearnActivity extends Activity {
                     // it joins the saved words (folder of the level), so Review and the widget bring it back; a word
                     // saved already keeps its folder and the translation the learner may have edited (an unsaved one takes the
                     // course's, with the line it teaches)
-                    Notebook.Card had = nb.get(w.lang, w.word);
-                    if (had == null || !had.saved)
-                        nb.save(w.lang, w.word, w.back,
-                                getString(R.string.learn_folder, w.lang.label, level()), System.currentTimeMillis());
+                    if (classLektion > 0) saveClassWord(w);
+                    else {
+                        Notebook.Card had = nb.get(w.lang, w.word);
+                        if (had == null || !had.saved)
+                            nb.save(w.lang, w.word, w.back,
+                                    getString(R.string.learn_folder, w.lang.label, level()), System.currentTimeMillis());
+                    }
                     at++;
                     show();
                 });
@@ -1726,7 +1750,8 @@ public final class LearnActivity extends Activity {
         // nor does the review step (words already known): it is counted as a lesson of today only
         boolean easy = false;
         if (completed && answeredCount > 0 && drillOnly == NO_DRILL) {
-            if (reviewRun) course.counted(lang(), now);
+            // the review step and a Lektion's words (chosen by the learner) say nothing about the daily new words
+            if (reviewRun || classLektion > 0) course.counted(lang(), now);
             else easy = course.finished(lang(), percent, now);
         }
         if (completed && weakRun) store.setWeakDrillDay(lang(), Store.grammarProgress(this).dayKey(now));
@@ -1829,6 +1854,10 @@ public final class LearnActivity extends Activity {
                 up.getLayoutParams().height = ui.dp(48);
             }
         }
+        if (classLektion > 0) {
+            classNext(c);
+            return;
+        }
         TextView back = ui.pill(getString(R.string.learn_done), true);
         back.setOnClickListener(v -> {
             if (drillOnly != NO_DRILL) finish();       // a drill opened from Practice: back there
@@ -1836,6 +1865,99 @@ public final class LearnActivity extends Activity {
         });
         c.addView(back, Page.full(0, ui.dp(20)));
         back.getLayoutParams().height = ui.dp(50);
+    }
+
+    // ------------------------------------------------------------------ a Lektion's new words (My class)
+
+    /** Where the learner is with a word of My class (as the Lektion's page says it). */
+    private int classStatus(ClassBook.Word w) {
+        return ClassActivity.status(course, nb, w);
+    }
+
+    /** The Lektion's words not met yet, in the plan's order. */
+    private List<ClassBook.Word> classNew(ClassBook.Lektion k) {
+        return ClassPlan.newWords(k.words, this::classStatus);
+    }
+
+    /**
+     * The lesson of the Lektion's next words not met yet: each introduced, its meaning chosen, the word chosen
+     * ({@link Course#newWordsLesson}); the other words of the Lektion give the wrong choices.
+     */
+    private void classLesson() {
+        ClassBook.Lektion k = ClassActivity.lektionOf(classLektion);
+        if (k == null) {
+            Toast.makeText(this, R.string.class_none, Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+        List<ClassBook.Word> fresh = classNew(k);
+        if (fresh.isEmpty()) {
+            Toast.makeText(this, R.string.class_learn_all_met, Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+        List<Course.Entry> words = new ArrayList<>(), pool = new ArrayList<>();
+        for (ClassBook.Word w : fresh.subList(0, Math.min(ClassPlan.LEARN_AT_ONCE, fresh.size()))) words.add(classEntry(w));
+        for (ClassBook.Word w : k.words) pool.add(classEntry(w));
+        List<Course.Exercise> ex = course.newWordsLesson(Lang.DE, words, pool, System.currentTimeMillis(), random);
+        if (ex.isEmpty()) {
+            Toast.makeText(this, R.string.class_learn_all_met, Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+        run(ex, getString(R.string.class_lesson_title, k.number));
+    }
+
+    /**
+     * A word of the plan as Learn teaches it ({@link ClassPlan#entry}): a noun with one article is asked for it
+     * later, a verb Learn can conjugate for its forms.
+     */
+    private Course.Entry classEntry(ClassBook.Word w) {
+        String key = ClassPlan.key(w);
+        boolean noun = !w.article().isEmpty() && !ClassPlan.severalArticles(Lexicon.nouns(), w);
+        Dict d = Lexicon.dict(Lang.DE);
+        boolean verb = w.article().isEmpty() && !key.contains(" ") && !key.isEmpty() && Character.isLowerCase(key.charAt(0))
+                && "verb".equals(Course.firstPos(d == null ? null : d.find(key))) && Lexicon.mainlyVerb(Lang.DE, key)
+                && Conjugation.of(Lang.DE, key.toLowerCase(Locale.ROOT)) != null;
+        return ClassPlan.entry(w, noun, verb);
+    }
+
+    /**
+     * A word of the Lektion met ("Got it"): saved in the Lektion's folder as My class saves it (a card the learner
+     * had keeps its translation and folder; a noun spelled as another word of the book is saved with its article).
+     */
+    private void saveClassWord(Course.WordState s) {
+        ClassBook.Lektion k = ClassActivity.lektionOf(classLektion);
+        List<ClassBook.Lektion> plan = ClassActivity.plan();
+        if (k == null || plan == null) return;
+        for (ClassBook.Word w : k.words) {
+            if (!ClassPlan.key(w).equals(s.word)) continue;
+            if (!ClassPlan.makeRoom(nb, plan, w)) return;        // the letters hold the other word's card
+            ClassPlan.Save sv = ClassPlan.saveAs(w, ClassPlan.card(w, f -> nb.get(Lang.DE, f)), ClassPlan.folder(k));
+            if (sv != null) nb.save(Lang.DE, sv.word, sv.back, sv.folder, System.currentTimeMillis());
+            return;
+        }
+    }
+
+    /** The end of a Lektion's lesson: the next words of the Lektion, or back to it. */
+    private void classNext(LinearLayout c) {
+        ClassBook.Lektion k = ClassActivity.lektionOf(classLektion);
+        int left = k == null ? 0 : classNew(k).size();
+        if (left > 0) {
+            int n = Math.min(left, ClassPlan.LEARN_AT_ONCE);
+            TextView next = ui.pill(getResources().getQuantityString(R.plurals.class_learn_next, n, n), true);
+            next.setOnClickListener(Ui.once(v -> {
+                onSummary = false;
+                summaryState = null;
+                classLesson();
+            }));
+            c.addView(next, Page.full(0, ui.dp(10)));
+            next.getLayoutParams().height = ui.dp(50);
+        }
+        TextView back = ui.pill(getString(R.string.class_quiz_back, classLektion), left == 0);
+        back.setOnClickListener(v -> finish());
+        c.addView(back, Page.full(0, ui.dp(20)));
+        back.getLayoutParams().height = ui.dp(left == 0 ? 50 : 48);
     }
 
     private View summaryBox(String title, String text) {
