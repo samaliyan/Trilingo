@@ -286,7 +286,7 @@ cat: adverbs
 title.fa: morgens یا am Morgen؟ بخش‌های روز، wie lange و seit wann
 title.en: morgens or am Morgen? Times of day, wie lange and seit wann
 title.de: morgens oder am Morgen? Tageszeiten, wie lange, seit wann
-keys: Tageszeit, Tageszeiten, times of day, part of the day, بخش‌های روز, صبح, ظهر, بعدازظهر, عصر, شب, صبح‌ها, شب‌ها, morning, afternoon, evening, night, in the morning, every morning, Morgen, Vormittag, Nachmittag, Abend, Nacht, heute Abend, morgen früh, امشب, فردا صبح, montags, دوشنبه‌ها, wie lange, how long, چه مدت, چقدر طول می‌کشد, seit wann, since when, از کی, Dauer, duration, فرق morgens و am Morgen, فرق morgen و Morgen
+keys: Tageszeit, Tageszeiten, times of day, part of the day, بخش‌های روز, صبح, ظهر, بعدازظهر, عصر, شب, صبح‌ها, شب‌ها, morning, afternoon, evening, night, in the morning, every morning, Morgen, Vormittag, Nachmittag, Abend, Nacht, heute Abend, morgen früh, امشب, فردا صبح, montags, دوشنبه‌ها, wie lange, how long, چه مدت, چقدر طول می‌کشد, seit wann, since when, از کی, Dauer, duration, mit sechs Jahren, سالگی, فرق morgens و am Morgen, فرق morgen و Morgen
 words: morgens, vormittags, mittags, nachmittags, abends, nachts, montags, wie lange, seit wann
 see: de-time-prepositions, de-time-date, de-frequency, de-word-order-v2
 --- fa
@@ -301,7 +301,7 @@ see: de-time-prepositions, de-time-date, de-frequency, de-word-order-v2
 نکته برای فارسی‌زبان‌ها: «شب» فارسی هم Abend است و هم Nacht. Abend وقتی است که بیداریم (شام، تلویزیون، مهمانی)؛ Nacht وقت خواب است. برای همین Guten Abend! سلام است و Gute Nacht! یعنی «شب بخیر» قبل از خواب.
 
 سؤال درباره‌ی زمان:
-• Wann? (کی؟) – am Abend، um acht Uhr، morgen
+• Wann? (کی؟) – am Abend، um acht Uhr، morgen؛ برای سن: mit sechs Jahren (در شش‌سالگی)
 • Wie lange? (چه مدت؟) – zwei Stunden، drei Wochen، ein Jahr (بدون حرف اضافه)
 • Seit wann? (از کی؟) – seit Montag، seit zwei Jahren، seit 2023. با seit فعل در زمان حال می‌آید، چون کار هنوز ادامه دارد. قاعده‌ی seit در درس «حرف اضافه‌های زمان» آمده است.
 
@@ -324,7 +324,7 @@ Careful: morgen (small m) means "tomorrow"; der Morgen means "the morning". So "
 A tip for Persian speakers: «شب» means both Abend and Nacht. Abend is when you are awake (dinner, TV, a party); Nacht is when you sleep. That is why Guten Abend! is a greeting and Gute Nacht! is said before going to bed.
 
 Questions about time:
-• Wann? (when?) – am Abend, um acht Uhr, morgen
+• Wann? (when?) – am Abend, um acht Uhr, morgen; for an age: mit sechs Jahren (at the age of six)
 • Wie lange? (how long?) – zwei Stunden, drei Wochen, ein Jahr (no preposition)
 • Seit wann? (since when?) – seit Montag, seit zwei Jahren, seit 2023. With seit the verb is in the present tense, because the action is still going on. The rule for seit is in the lesson on time prepositions.
 
@@ -347,7 +347,7 @@ Achtung: morgen (klein) heißt „am nächsten Tag“, der Morgen ist die Tagesz
 Abend und Nacht: Am Abend ist man wach (Abendessen, Fernsehen, Party), in der Nacht schläft man. Darum: Guten Abend! zur Begrüßung, Gute Nacht! vor dem Schlafen.
 
 Fragen zur Zeit:
-• Wann? – am Abend, um acht Uhr, morgen
+• Wann? – am Abend, um acht Uhr, morgen; beim Alter: mit sechs Jahren
 • Wie lange? – zwei Stunden, drei Wochen, ein Jahr (ohne Präposition)
 • Seit wann? – seit Montag, seit zwei Jahren, seit 2023. Mit seit steht das Verb im Präsens, weil die Handlung noch andauert.
 

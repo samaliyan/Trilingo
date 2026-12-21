@@ -17,7 +17,7 @@
 == 1 | Super! | معرفی خود: اسم، کشور، زبان‌ها، شماره تلفن و ایمیل | Introducing yourself: name, country, languages, phone number and e-mail
 grammar: de-pronouns-sein-haben, de-present-regular, de-gern-moegen, de-gender-articles, de-word-order-v2, de-questions, de-place-prepositions, de-numbers, de-alphabet-spelling, de-present-stem-change, de-sound-word-stress, de-sound-melody, de-sound-diphthongs, de-sound-letters, de-sound-ch
 topics: @countries, @languages, @numbers, @personal, @capitals, @cities
-dialogues: course-introductions
+dialogues: course-introductions, phone-number
 stories: Der erste Kurstag; Ankunft
 word: heißen | نام داشتن، اسمِ کسی … بودن | to be called | | Sich vorstellen
 word: sein | بودن | to be | | Sich vorstellen
@@ -139,9 +139,9 @@ write: خودت را در پنج جمله معرفی کن: اسم، کشور، �
 write: شماره تلفن و ایمیلت را با حروف بنویس، همان‌طور که پشت تلفن می‌گویی. | Write your phone number and e-mail address in words, the way you would say them on the phone.
 
 == 2 | Menschen | حال و احوال، خداحافظی، خانواده، دوستان و سن | How are you, saying goodbye, family, friends and age
-grammar: de-present-regular, de-gender-articles, de-gender-endings, de-negation, de-possessive, de-numbers, de-a1-moechte-wuerde, de-adjectives-sein, de-pronouns-sein-haben, de-sound-melody
+grammar: de-present-regular, de-possessive, de-pronouns-sein-haben, de-questions, de-numbers, de-genitive-names, de-negation, de-gender-articles, de-gender-endings, de-a1-moechte-wuerde, de-adjectives-sein, de-sound-melody, de-sound-diphthongs, de-sound-word-stress
 topics: @family, @numbers, @countries, @languages
-dialogues: greetings-goodbye, neighbours, family-photos
+dialogues: greetings-goodbye, family-photos
 stories: Meine Familie; Der Geburtstag
 word: der Mensch | انسان، آدم | person, human being | Menschen | Weitere Wörter
 word: die Studie | پژوهش، تحقیق (علمی) | study (research) | Studien | Weitere Wörter
@@ -252,7 +252,7 @@ write: خانواده‌ات را معرفی کن: چه کسانی هستند، 
 write: یک پیام کوتاه به یک دوست بنویس: حالش را بپرس، از حال خودت بگو و خداحافظی کن. | Write a short message to a friend: ask how they are, say how you are and say goodbye.
 
 == 3 | Essen und Trinken | خوراکی‌ها و نوشیدنی‌ها، خرید، قیمت و مقدار | Food and drink, shopping, prices and quantities
-grammar: de-pronouns-sein-haben, de-present-stem-change, de-imperative, de-plural, de-word-order-v2, de-questions, de-quantities, de-frequency, de-numbers, de-sound-vowel-length, de-sound-ig
+grammar: de-present-regular, de-pronouns-sein-haben, de-present-stem-change, de-imperative, de-plural, de-word-order-v2, de-questions, de-quantities, de-frequency, de-numbers, de-compound-nouns, de-adjectives-sein, de-sound-vowel-length, de-sound-ig
 topics: @food, @drinks, @fruits, @vegetables, @colors, @restaurant
 dialogues: supermarket, bakery, cafe, market-stall
 stories: Im Supermarkt; Auf dem Wochenmarkt
@@ -392,7 +392,7 @@ write: صبحانه‌ات را توصیف کن: چه می‌خوری و چه م
 write: یک فهرست خرید برای یک مهمانی کوچک بنویس، با مقدار هر چیز (یک کیلو، دو بطری …). | Write a shopping list for a small party, with a quantity for each item (one kilo, two bottles …).
 
 == 4 | Mein Leben | شغل، ساعت، روال روزانه و وسایل اداره | Jobs, telling the time, daily routine and office things
-grammar: de-present-stem-change, de-separable-verbs, de-es-gibt-man, de-negation, de-nominative-accusative, de-time-prepositions, de-time-date, de-numbers, de-jobs, de-prep-accusative
+grammar: de-present-stem-change, de-separable-verbs, de-es-gibt-man, de-negation, de-nominative-accusative, de-pronouns-sein-haben, de-time-prepositions, de-time-date, de-numbers, de-jobs, de-prep-accusative, de-questions, de-sound-word-stress
 topics: @jobs, @time, @office, @routine
 dialogues: first-day-at-work, making-plans, classroom-questions, jobs-working-hours
 stories: Mein Tag; Der erste Arbeitstag
@@ -622,7 +622,7 @@ write: بنویس آخر هفته‌ها چه کارهایی دوست داری �
 write: یک دوست را برای یک برنامه دعوت کن: چه روزی، چه ساعتی و کجا؟ | Invite a friend to do something with you: which day, what time and where?
 
 == 6 | Meine Stadt, meine Wohnung | شهر و روستا، خانه، اتاق‌ها و اسباب خانه | Town and country, your flat, rooms and furniture
-grammar: de-ja-nein-doch, de-place-prepositions, de-es-gibt-man, de-a1-dativ-prep, de-adjectives-sein, de-sound-diphthongs, de-sound-umlauts, de-two-way-prepositions, de-dative
+grammar: de-ja-nein-doch, de-plural, de-place-prepositions, de-es-gibt-man, de-a1-dativ-prep, de-adjectives-sein, de-sound-diphthongs, de-sound-umlauts, de-two-way-prepositions, de-dative
 topics: @home, @city, @stay, @townandcountry
 dialogues: flat-viewing, address-registration, landlord-repair, flat-for-rent
 stories: Eine neue Wohnung; Die Anmeldung; Der Hund von nebenan
@@ -711,7 +711,7 @@ write: خانه‌ات را توصیف کن: چند اتاق دارد، چه چ�
 write: محله‌ات را معرفی کن: نزدیک خانه‌ات چه چیزهایی هست؟ (Es gibt …) | Describe your neighbourhood: what is there near your home? (Es gibt …)
 
 == 7 | Wie, wo und wann? | آب و هوا، تاریخ، تحصیلات و زندگی‌نامه | Weather, dates, education and your CV
-grammar: de-time-date, de-time-prepositions, de-place-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-weather-regions-born, de-times-of-day, de-perfekt, de-praeteritum-basic
+grammar: de-time-date, de-numbers, de-time-prepositions, de-place-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-weather-regions-born, de-times-of-day, de-perfekt, de-praeteritum-basic, de-sound-word-stress, de-sound-melody
 topics: @weather, @months, @personal
 dialogues: weather-small-talk, personal-details-phone, language-course, last-weekend
 stories: Eine Jacke für den Winter; Ein Konto eröffnen
@@ -847,7 +847,7 @@ write: یک زندگی‌نامه‌ی کوتاه بنویس: کی و کجا ب�
 write: بنویس دیروز هوا چطور بود و چه کار کردی (war، hatte، Perfekt). | Write what the weather was like yesterday and what you did (war, hatte, Perfekt).
 
 == 8 | Unterwegs | وسایل نقلیه، سفر با قطار و هواپیما و پرسیدن راه | Transport, travelling by train and plane, and asking the way
-grammar: de-a1-dativ-prep, de-a1-pronouns-akk-dat, de-a1-conjunctions, de-letters-messages, de-adjectives-sein, de-sound-word-stress, de-pronouns-cases, de-conjunctions, de-prep-accusative, de-prep-dative
+grammar: de-a1-dativ-prep, de-a1-pronouns-akk-dat, de-a1-conjunctions, de-place-prepositions, de-separable-verbs, de-imperative, de-letters-messages, de-adjectives-sein, de-sound-word-stress, de-sound-vowel-length, de-pronouns-cases, de-conjunctions, de-prep-accusative, de-prep-dative
 topics: @transport, @directions, @city, @cities
 dialogues: train-ticket, bus-ticket, taxi, directions, station-pickup, phone-call-friend
 stories: Am Bahnhof
@@ -966,7 +966,7 @@ write: بنویس هر روز چطور به سر کار یا کلاس می‌ر�
 write: راه خانه‌ات تا نزدیک‌ترین ایستگاه را برای یک دوست توضیح بده (links، rechts، geradeaus). | Explain to a friend the way from your home to the nearest stop (links, rechts, geradeaus).
 
 == 9 | Unter Freunden | قرار با دوستان، بازار دست‌دوم، رستوران و مهمانی | Meeting friends, the flea market, the restaurant and parties
-grammar: de-gern-moegen, de-modal-verbs, de-compound-nouns, de-a1-conjunctions, de-alle-viele-ich-auch, de-suggestions, de-present-stem-change, de-sound-glottal-stop, de-sound-h, de-conjunctions
+grammar: de-gern-moegen, de-nominative-accusative, de-negation, de-modal-verbs, de-compound-nouns, de-a1-conjunctions, de-alle-viele-ich-auch, de-suggestions, de-present-stem-change, de-sound-glottal-stop, de-sound-h, de-sound-word-stress, de-conjunctions
 topics: @food, @drinks, @clothes, @restaurant, @things
 dialogues: flea-market, restaurant, birthday-party, party-small-talk
 stories: Im Restaurant; Ein Paket für die Nachbarin
@@ -1193,7 +1193,7 @@ write: درباره‌ی آخرین سفرت بنویس: کجا رفتی، کج�
 write: بنویس دوست داری تابستان آینده کجا بروی و چرا (Ich würde gern …). | Write where you would like to go next summer and why (Ich würde gern …).
 
 == 11 | Bist du fit? | ورزش، بدن، سلامتی و رفتن پیش پزشک | Sport, the body, health and going to the doctor
-grammar: de-modal-verbs, de-imperative, de-possessive, de-a1-pronouns-akk-dat, de-a1-dativ-prep, de-health, de-frequency, de-alle-viele-ich-auch, de-times-of-day, de-sound-final-devoicing, de-sound-strong-soft, de-dative-verbs, de-pronouns-cases, de-prep-dative
+grammar: de-modal-verbs, de-imperative, de-possessive, de-a1-pronouns-akk-dat, de-a1-dativ-prep, de-health, de-frequency, de-gern-moegen, de-alle-viele-ich-auch, de-times-of-day, de-word-order-v2, de-sound-final-devoicing, de-sound-strong-soft, de-sound-vowel-length, de-dative-verbs, de-pronouns-cases, de-prep-dative
 topics: @body, @sports, @health
 dialogues: doctor-appointment, doctor-visit, pharmacy, gym, doctor-cold, sport-free-time
 stories: Beim Arzt

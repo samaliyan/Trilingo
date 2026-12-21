@@ -128,12 +128,39 @@ public final class ClassActivity extends Activity {
     /** Counts each writing task's checks and changes: an older check's answer does not draw. */
     private final Map<String, Integer> checkGen = new HashMap<>();
 
-    // Quiz me: running, its questions (from the seed), where it is, the answer chosen (-1 none yet), the misses
-    private boolean quizOn;
+    // Quiz me: running, its questions (from the seed and what the phone could do when it began: say words aloud,
+    // hear the learner), where it is, the answer (-1 none yet; a button's index, a typed word's grade, a said word
+    // right or wrong), the misses, what was typed (the draft before Check) and what the recogniser heard last
+    private boolean quizOn, quizSpeak, quizHear;
     private long quizSeed;
     private int quizAt, quizRight, quizChosen = -1;
     private ArrayList<Integer> quizMissed = new ArrayList<>();
+    private String quizTyped = "", quizHeard = "";
     private List<ClassPlan.Question> quiz;
+    /** The question the speech recogniser was started for: its answer counts only while that one is shown. */
+    private int quizSayingAt = -1;
+    /** The question last said aloud by itself (a word to hear is said once when its question is shown). */
+    private int quizSpokenAt = -1;
+    /** What the recogniser heard while the plan was still loading (after the screen was made again): used once read. */
+    private ArrayList<String> pendingHeard;
+    private Boolean canHear;
+    private static final int SPEECH = 7;
+    /**
+     * When the question shown was answered, and when Next was tapped: Next takes no tap just after an answer, and
+     * the next question no answer just after Next (a double tap's second one lands on the page drawn anew).
+     */
+    private long quizAnsweredAt, quizNextAt;
+    /**
+     * "Quiz me" was tapped: the quiz begins once the voice engine has answered (its words to hear need a German
+     * voice), or after a moment without them when it is slow.
+     */
+    private boolean quizWaiting;
+    private final Runnable quizVoice = () -> {
+        if (!quizWaiting) return;
+        quizWaiting = false;
+        page.content.removeCallbacks(this.quizVoice);
+        if (!isFinishing() && !isDestroyed()) beginQuiz();
+    };
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -156,6 +183,13 @@ public final class ClassActivity extends Activity {
             quizChosen = saved.getInt("quizChosen", -1);
             ArrayList<Integer> m = saved.getIntegerArrayList("quizMissed");
             if (m != null) quizMissed = m;
+            quizSpeak = saved.getBoolean("quizSpeak");
+            quizHear = saved.getBoolean("quizHear");
+            quizTyped = saved.getString("quizTyped", "");
+            quizHeard = saved.getString("quizHeard", "");
+            quizSayingAt = saved.getInt("quizSayingAt", -1);
+            pendingHeard = saved.getStringArrayList("pendingHeard");
+            quizSpokenAt = quizAt;                      // said before the screen turned: not again by itself
             ArrayList<String> open = saved.getStringArrayList("openThemes");
             if (open != null) openThemes.addAll(open);
             listY = saved.getInt("listY");
@@ -187,6 +221,11 @@ public final class ClassActivity extends Activity {
             ready = true;
             tidyShared();
             if (shown > 0 && lektion(shown) != null) store.setClassLektion(shown);
+            if (pendingHeard != null) {
+                List<String> h = pendingHeard;
+                pendingHeard = null;
+                heard(h);
+            }
             int y = Math.max(0, restoreY);
             restoreY = -1;
             drawAt(y);
@@ -202,6 +241,12 @@ public final class ClassActivity extends Activity {
         out.putInt("quizRight", quizRight);
         out.putInt("quizChosen", quizChosen);
         out.putIntegerArrayList("quizMissed", quizMissed);
+        out.putBoolean("quizSpeak", quizSpeak);
+        out.putBoolean("quizHear", quizHear);
+        out.putString("quizTyped", quizTyped);
+        out.putString("quizHeard", quizHeard);
+        if (pendingHeard != null) out.putStringArrayList("pendingHeard", pendingHeard);
+        out.putInt("quizSayingAt", quizSayingAt);
         out.putStringArrayList("openThemes", new ArrayList<>(openThemes));
         out.putInt("listY", listY);
         out.putInt("lektionY", lektionY);
@@ -223,18 +268,24 @@ public final class ClassActivity extends Activity {
 
     @Override protected void onPause() {
         super.onPause();
+        // a quiz still waiting for the voice engine does not begin behind another screen: "Quiz me" is tapped again
+        quizWaiting = false;
+        page.content.removeCallbacks(quizVoice);
         handler.removeCallbacks(saveDraft);
         if (log != null) log.save();
     }
 
     @Override protected void onDestroy() {
         if (undoBar != null) undoBar.removeCallbacks(hideUndo);
+        Speech.cancel(quizVoice);
         Speech.stop();
         super.onDestroy();
     }
 
     @Override public void onBackPressed() {
+        quizWaiting = false;                            // a quiz still waiting for the voice engine is not wanted now
         if (quizOn) {
+            hideKeyboard(page.content);                 // the top bar's arrow leaves a typed answer's keyboard open
             quizOn = false;
             quiz = null;
             drawAt(lektionY);                        // the Lektion page where the quiz was started
@@ -882,6 +933,11 @@ public final class ClassActivity extends Activity {
 
     /** The word with its article in its gender's colour, and its plural in grey: "der Name · die Namen". */
     private CharSequence shownWord(ClassBook.Word w) {
+        return shownWord(w, true);
+    }
+
+    /** The word with its article in its colour, and with {@code withPlural} its plural after it. */
+    private CharSequence shownWord(ClassBook.Word w, boolean withPlural) {
         SpannableStringBuilder b = new SpannableStringBuilder();
         String art = w.article();
         if (!art.isEmpty()) {
@@ -891,7 +947,7 @@ public final class ClassActivity extends Activity {
             b.append(' ');
         }
         b.append(w.bare());
-        String pl = plural(w);
+        String pl = withPlural ? plural(w) : "";
         if (!pl.isEmpty()) {
             int st = b.length();
             b.append("  ·  ").append(pl);
@@ -1158,12 +1214,25 @@ public final class ClassActivity extends Activity {
     // ------------------------------------------------------------------ Quiz me
 
     private void startQuiz() {
+        quizWaiting = true;
+        Speech.whenReady(this, quizVoice);               // at once when the engine has answered already
+        if (quizWaiting) page.content.postDelayed(quizVoice, 1500);
+    }
+
+    private void beginQuiz() {
         if (!quizOn) lektionY = page.scroll.getScrollY();
         quizSeed = System.nanoTime();
         quizAt = 0;
         quizRight = 0;
         quizChosen = -1;
         quizMissed = new ArrayList<>();
+        quizTyped = "";
+        quizHeard = "";
+        quizSayingAt = -1;
+        quizSpokenAt = -1;
+        // kept for the whole quiz: a turned screen makes the same questions from the seed
+        quizSpeak = Speech.has(Lang.DE);
+        quizHear = canHear();
         quiz = null;
         ClassBook.Lektion k = lektion(shown);
         if (k == null) return;
@@ -1175,11 +1244,20 @@ public final class ClassActivity extends Activity {
         draw(false);
     }
 
+    /** Whether the phone has speech recognition (the quiz asks no word to be said without it). */
+    private boolean canHear() {
+        if (canHear == null) {
+            Intent it = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+            canHear = it.resolveActivity(getPackageManager()) != null;
+        }
+        return canHear;
+    }
+
     private List<ClassPlan.Question> questions(ClassBook.Lektion k) {
         // a noun with two articles in the noun data (der / die See, der / das Joghurt) is asked for its meaning
         Nouns nouns = Lexicon.nouns();
         if (quiz == null) quiz = ClassPlan.quiz(k.words, this::status, explain, quizSeed, ClassPlan.QUIZ,
-                w -> ClassPlan.severalArticles(nouns, w));
+                w -> ClassPlan.severalArticles(nouns, w), new ClassPlan.Can(quizSpeak, quizHear), nouns);
         return quiz;
     }
 
@@ -1197,18 +1275,105 @@ public final class ClassActivity extends Activity {
         c.addView(count, Page.full(0, ui.dp(6)));
         ProgressBar pb = bar(100 * quizAt / qs.size());
         c.addView(pb, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(6)));
-        boolean article = q.kind == ClassPlan.Question.ARTICLE;
+        int kind = q.kind;
         boolean answered = quizChosen >= 0;
-        TextView big = ui.text(30, ui.text, Ui.MEDIUM);
-        // the article is the question: shown once answered
-        big.setText(article && !answered ? q.word.bare() : shownWord(q.word));
-        big.setTextDirection(View.TEXT_DIRECTION_LTR);
-        String spoken = article && !answered ? q.word.bare() : q.word.de;
-        c.addView(ui.withSpeaker(big, spoken, Lang.DE), Page.full(ui.dp(24), ui.dp(6)));
+        boolean heard = kind == ClassPlan.Question.LISTEN || kind == ClassPlan.Question.TYPE;
+        Dictation.Result typed = kind == ClassPlan.Question.TYPE && answered ? ClassPlan.typed(q.word, quizTyped) : null;
+        if (!answered && kind == ClassPlan.Question.SAY) {
+            // the meaning, to say the word for
+            TextView big = ui.text(26, ui.text, Ui.MEDIUM);
+            big.setText(ClassPlan.meaning(q.word, explain));
+            Ui.bidi(big);
+            c.addView(big, Page.full(ui.dp(24), ui.dp(6)));
+        } else if (!answered && heard) {
+            // the word only heard: said once by itself, and again at a tap
+            if (quizSpokenAt != quizAt) {
+                quizSpokenAt = quizAt;
+                Speech.speak(this, q.word.de, Lang.DE);
+            }
+            c.addView(listenRow(q.word.de), Page.full(ui.dp(24), ui.dp(6)));
+        } else {
+            TextView big = ui.text(30, ui.text, Ui.MEDIUM);
+            // the article is the question of ARTICLE, the plural of PLURAL: shown once answered
+            if (kind == ClassPlan.Question.ARTICLE && !answered) big.setText(q.word.bare());
+            else if (kind == ClassPlan.Question.PLURAL && !answered) big.setText(shownWord(q.word, false));
+            else if (typed != null && typed.grade != Dictation.Grade.RIGHT && !quizTyped.isEmpty())
+                big.setText(marked(q.word.de, typed.missed));       // the letters missed in red
+            else big.setText(shownWord(q.word));
+            big.setTextDirection(View.TEXT_DIRECTION_LTR);
+            String spoken = kind == ClassPlan.Question.ARTICLE && !answered ? q.word.bare() : q.word.de;
+            c.addView(ui.withSpeaker(big, spoken, Lang.DE), Page.full(ui.dp(24), ui.dp(6)));
+            if (answered && (heard || kind == ClassPlan.Question.SAY)) {
+                // a word heard or said: its meaning too, once answered
+                TextView m = ui.text(15, ui.sub, Ui.REGULAR);
+                m.setText(ClassPlan.meaning(q.word, explain));
+                Ui.bidi(m);
+                c.addView(m, Page.full(0, ui.dp(6)));
+            }
+        }
         TextView ask = ui.text(15, ui.sub, Ui.REGULAR);
-        ask.setText(article ? R.string.class_quiz_article : R.string.class_quiz_meaning);
-        c.addView(ask, Page.full(0, ui.dp(16)));
+        switch (kind) {
+            case ClassPlan.Question.ARTICLE: ask.setText(R.string.class_quiz_article); break;
+            case ClassPlan.Question.PLURAL: ask.setText(R.string.class_quiz_plural); break;
+            case ClassPlan.Question.LISTEN: ask.setText(R.string.class_quiz_listen); break;
+            case ClassPlan.Question.TYPE:
+                ask.setText(q.word.article().isEmpty() ? R.string.class_quiz_type : R.string.class_quiz_type_noun);
+                break;
+            case ClassPlan.Question.SAY: ask.setText(getString(R.string.rv_say_hint, Lang.DE.label)); break;
+            default: ask.setText(R.string.class_quiz_meaning);
+        }
+        if (!answered || q.choose()) c.addView(ask, Page.full(0, ui.dp(16)));
         int green = GrammarViews.green(ui);
+        if (q.choose()) choices(q, answered);
+        else if (!answered && kind == ClassPlan.Question.TYPE) typeRow(q);
+        else if (!answered) sayRow(q);
+        if (!answered && kind == ClassPlan.Question.LISTEN) dontKnow(() -> answer(q, q.choices.size()));
+        if (answered) {
+            boolean right = q.right(quizChosen);
+            boolean almost = typed != null && typed.grade == Dictation.Grade.ALMOST;
+            TextView fb = ui.text(17, right ? green : almost ? ui.accent : ui.danger, Ui.MEDIUM);
+            String rightOne = q.choose() && kind != ClassPlan.Question.ARTICLE ? q.choices.get(q.answer) : q.word.de;
+            if (right && kind == ClassPlan.Question.SAY && !quizHeard.isEmpty()) fb.setText(getString(R.string.rv_heard_right, quizHeard));
+            else if (right) fb.setText(R.string.class_quiz_right);
+            else if (almost) fb.setText(getString(R.string.almost, note(typed.note, q.word)));
+            else fb.setText(getString(R.string.class_quiz_wrong, rightOne));
+            Ui.bidi(fb);
+            fb.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            c.addView(fb, Page.full(ui.dp(8), ui.dp(4)));
+            if (typed != null && !right && !quizTyped.isEmpty()) {
+                TextView you = ui.text(14, ui.sub, Ui.REGULAR);
+                you.setText(getString(R.string.class_quiz_you_wrote, quizTyped));
+                Ui.bidi(you);
+                c.addView(you, Page.full(0, ui.dp(4)));
+            }
+            if (kind == ClassPlan.Question.PLURAL && q.plural != null) {
+                // the rule behind the plural, so the next noun can be guessed
+                TextView rule = ui.text(14, ui.sub, Ui.REGULAR);
+                rule.setText(PluralDrill.rule(q.plural, explain));
+                rule.setLineSpacing(0, 1.25f);
+                Ui.bidi(rule);
+                c.addView(rule, Page.full(0, ui.dp(4)));
+            }
+            TextView next = ui.pill(getString(R.string.next), true);
+            next.setOnClickListener(v -> {
+                if (android.os.SystemClock.uptimeMillis() - quizAnsweredAt < 500) return;   // the answer's own tap, twice
+                quizNextAt = android.os.SystemClock.uptimeMillis();
+                quizAt++;
+                quizChosen = -1;
+                quizTyped = "";
+                quizHeard = "";
+                quizSayingAt = -1;
+                draw(false);
+            });
+            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50));
+            np.topMargin = ui.dp(10);
+            c.addView(next, np);
+        }
+    }
+
+    /** The buttons of a question with choices; once answered, the right one and the one chosen marked. */
+    private void choices(ClassPlan.Question q, boolean answered) {
+        LinearLayout c = page.content;
         for (int i = 0; i < q.choices.size(); i++) {
             int idx = i;
             TextView b = ui.pill(q.choices.get(i), false);
@@ -1234,33 +1399,217 @@ public final class ClassActivity extends Activity {
             }
             c.addView(b, Page.full(0, ui.dp(8)));
         }
-        if (answered) {
-            boolean right = q.right(quizChosen);
-            TextView fb = ui.text(17, right ? green : ui.danger, Ui.MEDIUM);
-            fb.setText(right ? getString(R.string.class_quiz_right)
-                    : getString(R.string.class_quiz_wrong, article ? q.word.de : q.choices.get(q.answer)));
-            Ui.bidi(fb);
-            fb.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-            c.addView(fb, Page.full(ui.dp(8), ui.dp(10)));
-            TextView next = ui.pill(getString(R.string.next), true);
-            next.setOnClickListener(v -> {
-                quizAt++;
-                quizChosen = -1;
-                draw(false);
-            });
-            c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
+    }
+
+    /** "Listen again" and "Slowly" for a word heard but not shown. */
+    private View listenRow(String word) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout again = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.listen_again));
+        again.setOnClickListener(v -> Speech.speak(this, word, Lang.DE));
+        row.addView(again, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        LinearLayout slow = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.slowly));
+        slow.setOnClickListener(v -> Speech.speak(this, word, Lang.DE, 0.6f));
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sp.leftMargin = ui.dp(10);
+        row.addView(slow, sp);
+        return row;
+    }
+
+    /** The field to type a heard word in, with Check, and "I don't know" under it. */
+    private void typeRow(ClassPlan.Question q) {
+        LinearLayout c = page.content;
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        EditText in = new EditText(this);
+        in.setHint(R.string.write_what_you_hear);
+        in.setHintTextColor(ui.sub);
+        in.setTextColor(ui.text);
+        ui.textSize(in, 17);
+        in.setSingleLine(true);
+        // no autocorrect: it would hide the learner's own mistakes
+        in.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        in.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        in.setTextDirection(View.TEXT_DIRECTION_LTR);
+        in.setBackground(ui.outline(ui.bg, ui.line, 12));
+        in.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        in.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(60)});
+        in.setText(quizTyped);
+        in.setSelection(in.getText().length());
+        in.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence t, int a, int b, int n) { }
+
+            @Override public void onTextChanged(CharSequence t, int a, int b, int n) { }
+
+            @Override public void afterTextChanged(android.text.Editable e) {
+                if (quizChosen < 0) quizTyped = e.toString();       // kept when the screen turns
+            }
+        });
+        row.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView check = ui.pill(getString(R.string.check), true);
+        LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        cp.leftMargin = ui.dp(10);
+        row.addView(check, cp);
+        Runnable run = () -> {
+            String t = in.getText().toString().trim();
+            if (t.isEmpty()) {
+                in.requestFocus();
+                android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+                if (im != null) im.showSoftInput(in, 0);
+                return;
+            }
+            hideKeyboard(in);
+            quizTyped = t;
+            answer(q, ClassPlan.typed(q.word, t).grade.ordinal());
+        };
+        check.setOnClickListener(v -> run.run());
+        in.setOnEditorActionListener((v, id, ev) -> {
+            run.run();
+            return true;
+        });
+        c.addView(row, Page.full(0, ui.dp(4)));
+        dontKnow(() -> {
+            hideKeyboard(in);
+            quizTyped = "";
+            answer(q, Dictation.Grade.WRONG.ordinal());
+        });
+    }
+
+    /** "Say it" (the speech recogniser), what it heard when that was not the word, and "I don't know". */
+    private void sayRow(ClassPlan.Question q) {
+        LinearLayout c = page.content;
+        LinearLayout mic = ui.actionPill(Icons.Kind.MIC, getString(R.string.rv_say_now));
+        mic.setOnClickListener(Ui.once(v -> listenFor(q)));     // one recogniser, not two on a double tap
+        LinearLayout.LayoutParams mp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        mp.gravity = Gravity.CENTER_HORIZONTAL;
+        c.addView(mic, mp);
+        if (!quizHeard.isEmpty()) {
+            TextView h = ui.text(15, ui.danger, Ui.MEDIUM);
+            h.setText(getString(R.string.rv_heard_try, quizHeard));
+            h.setGravity(Gravity.CENTER);
+            Ui.bidi(h);
+            h.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            c.addView(h, Page.full(ui.dp(10), 0));
+        }
+        dontKnow(() -> answer(q, WordQuiz.WRONG));
+    }
+
+    /** "I don't know – show me": the question answered as missed. */
+    private void dontKnow(Runnable then) {
+        TextView skip = ui.text(14, ui.accent, Ui.MEDIUM);
+        skip.setText(R.string.rm_dont_know);
+        skip.setGravity(Gravity.CENTER);
+        skip.setMinHeight(ui.dp(48));
+        skip.setOnClickListener(Ui.once(v -> then.run()));
+        page.content.addView(skip, Page.full(ui.dp(8), 0));
+    }
+
+    private void hideKeyboard(View v) {
+        android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (im != null) im.hideSoftInputFromWindow(v.getWindowToken(), 0);
+    }
+
+    /** Why a typed word is only almost right, in words. */
+    private String note(String n, ClassBook.Word w) {
+        switch (n) {
+            case Dictation.NOTE_CAPITAL: return getString(R.string.note_capital);
+            case Dictation.NOTE_UMLAUT: return getString(R.string.note_umlaut);
+            case Dictation.NOTE_TYPO: return getString(R.string.note_typo);
+            case ClassPlan.NOTE_ARTICLE: return getString(R.string.note_article);
+            case ClassPlan.NOTE_OTHER_ARTICLE: return getString(R.string.class_quiz_other_article, w.article());
+            default: return n;
         }
     }
 
+    /** The right word with the letters that were missed in red on a soft background. */
+    private CharSequence marked(String text, boolean[] missed) {
+        SpannableStringBuilder b = new SpannableStringBuilder(text);
+        for (int i = 0; i < text.length() && i < missed.length; i++) {
+            if (!missed[i]) continue;
+            b.setSpan(new android.text.style.ForegroundColorSpan(ui.danger), i, i + 1, 0);
+            b.setSpan(new android.text.style.BackgroundColorSpan(ui.danger & 0x26FFFFFF), i, i + 1, 0);
+        }
+        return b;
+    }
+
+    /** Starts the phone's speech recogniser in German for the SAY question shown; its answer comes to onActivityResult. */
+    @SuppressWarnings("deprecation")
+    private void listenFor(ClassPlan.Question q) {
+        if (justNext()) return;
+        Intent it = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+        if (it.resolveActivity(getPackageManager()) == null) {
+            Toast.makeText(this, R.string.voice_unavailable, Toast.LENGTH_LONG).show();
+            return;
+        }
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE, "de-DE");
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "de-DE");
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        it.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, ClassPlan.meaning(q.word, explain));
+        quizSayingAt = quizAt;
+        try {
+            startActivityForResult(it, SPEECH);
+        } catch (RuntimeException e) {
+            Toast.makeText(this, R.string.voice_unavailable, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != SPEECH || result != RESULT_OK || data == null) return;
+        ArrayList<String> got = data.getStringArrayListExtra(android.speech.RecognizerIntent.EXTRA_RESULTS);
+        if (got == null || got.isEmpty()) return;
+        if (!ready) {
+            pendingHeard = got;                         // the screen was made again: used once the plan is read
+            return;
+        }
+        if (heard(got)) draw(true);
+    }
+
+    /**
+     * What the recogniser heard for the SAY question shown: right (the question answered), or kept to show "Heard
+     * … Try again." False when that question is no longer shown.
+     */
+    private boolean heard(List<String> got) {
+        ClassBook.Lektion k = lektion(shown);
+        if (k == null || !quizOn || quizChosen >= 0 || quizSayingAt != quizAt) return false;
+        List<ClassPlan.Question> qs = questions(k);
+        if (quizAt >= qs.size() || qs.get(quizAt).kind != ClassPlan.Question.SAY) return false;
+        ClassPlan.Question q = qs.get(quizAt);
+        String as = ClassPlan.heardAs(q.word, got);
+        quizHeard = as != null ? as : got.get(0);       // the guess that was the word, else the recogniser's best
+        if (as != null) {
+            record(q, WordQuiz.RIGHT);
+            Speech.speak(this, q.word.de, Lang.DE);
+        }
+        return true;
+    }
+
+    /** Whether Next was tapped a moment ago: a second tap of it is not an answer to the question it brought. */
+    private boolean justNext() {
+        return android.os.SystemClock.uptimeMillis() - quizNextAt < 500;
+    }
+
+    /** The answer to the question shown, counted and drawn. */
     private void answer(ClassPlan.Question q, int choice) {
-        if (quizChosen >= 0) return;
+        if (quizChosen >= 0 || justNext()) return;
+        record(q, choice);
+        draw(true);
+        // the right word said again; a heard word also after a miss, now that it is shown
+        int kind = q.kind;
+        boolean right = q.right(choice);
+        if (right || kind == ClassPlan.Question.LISTEN || kind == ClassPlan.Question.TYPE)
+            Speech.speak(this, kind == ClassPlan.Question.PLURAL ? q.choices.get(q.answer) : q.word.de, Lang.DE);
+    }
+
+    private void record(ClassPlan.Question q, int choice) {
         quizChosen = choice;
+        quizAnsweredAt = android.os.SystemClock.uptimeMillis();
         boolean right = q.right(choice);
         if (right) quizRight++;
         else quizMissed.add(quizAt);
         nb.practiced(right, System.currentTimeMillis());      // the progress page and the streak count it
-        draw(true);
-        if (right) Speech.speak(this, q.word.de, Lang.DE);
     }
 
     private void quizSummary(ClassBook.Lektion k, List<ClassPlan.Question> qs) {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.92 — 2026-12-21
+
+- **A richer "Quiz me" in My class**: besides the meaning and der, die or das, a Lektion's quiz now asks the plural of a noun (with the rule behind it after the answer), plays a word to choose its meaning, plays a word to type it (letters missed are marked), and asks you to say a word for its meaning. Each quiz mixes the kinds; words to hear need a German voice on the phone, words to say need its speech recognition. A said word counts only when it is heard exactly (neun is not nein); a typed noun's article and the noun are judged apart, and a capital first letter is no mistake. A plural that is also correct (die Couchs, die Regenbogen) is never offered as a wrong one, and a meaning another word of the Lektion shares is not asked for that word.
+- **Lessons linked to the right Lektionen**: grammar and pronunciation lessons the course book teaches in a Lektion are now listed there too (for example questions and names with -s in Lektion 2, plurals again in Lektion 6, word stress in several Lektionen).
+- **doch nicht**: the negation lesson now explains "Das ist doch nicht Tom!" (surprise or disagreement), with an example.
+- **Age with mit**: the times-of-day lesson shows "mit sechs Jahren" (at the age of six) next to the other "when" answers.
+- **Conversations for the first Lektionen**: the class introduction and the greetings conversation now use only what Lektion 1 and 2 teach, and Lektion 1 has a new conversation about phone numbers and e-mail addresses ("ät" for @, as the alphabet lesson spells it, now also in the older e-mail conversation). Lektion 2 no longer lists the conversation about neighbours, which is A2.
+
 ## 1.91 — 2026-12-21
 
 - **Pictures**: a word whose kept picture no longer downloads is looked up again at once, instead of trying the old picture every time its card is shown.

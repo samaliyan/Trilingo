@@ -1533,6 +1533,12 @@
     <string name="class_quiz_count">Question %1$d of %2$d</string>
     <string name="class_quiz_meaning">What does it mean?</string>
     <string name="class_quiz_article">der, die or das?</string>
+    <string name="class_quiz_plural">What is the plural?</string>
+    <string name="class_quiz_listen">Listen: what does it mean?</string>
+    <string name="class_quiz_type">Listen and write it</string>
+    <string name="class_quiz_type_noun">Listen and write it, with der, die or das</string>
+    <string name="class_quiz_you_wrote">You wrote: %1$s</string>
+    <string name="class_quiz_other_article">the article is %1$s</string>
     <string name="class_quiz_right">Right!</string>
     <string name="class_quiz_wrong">Not quite: %1$s</string>
     <string name="class_quiz_right_one">the right answer</string>

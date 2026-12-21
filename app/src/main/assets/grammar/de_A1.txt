@@ -879,7 +879,7 @@ cat: other
 title.fa: منفی کردن: nicht و kein
 title.en: Negation: nicht and kein
 title.de: Negation: nicht und kein
-keys: Negation, negation, منفی, nicht, kein, keine, nein, nie, nichts, sondern, Doch, never, nothing, هیچ, هرگز, هیچ‌وقت, فرق nicht و kein, کی kein بگویم, جمله‌ی منفی در آلمانی, nicht کجای جمله می‌آید
+keys: Negation, negation, منفی, nicht, kein, keine, nein, nie, nichts, sondern, Doch, doch nicht, never, nothing, هیچ, هرگز, هیچ‌وقت, فرق nicht و kein, کی kein بگویم, جمله‌ی منفی در آلمانی, nicht کجای جمله می‌آید
 words: nicht, kein, keine, keinen, keinem, keiner, nichts, nie
 see: de-gender-articles, de-word-order-v2, de-article-declension
 --- fa
@@ -893,6 +893,7 @@ see: de-gender-articles, de-word-order-v2, de-article-declension
 • kein برخلاف ein شکل جمع هم دارد: Ich habe keine Kinder.
 • nichts یعنی «هیچ‌چیز» و nie یعنی «هرگز / هیچ‌وقت»: Ich verstehe nichts. Er kommt nie pünktlich.
 • جواب منفی Nein است. اگر سؤال منفی باشد و جواب مثبت، Doch می‌گوییم: Kommst du nicht? – Doch, ich komme.
+• doch در جمله‌ی خبری تعجب یا مخالفت را نشان می‌دهد. با nicht یعنی «این که … نیست!»: Das ist doch nicht Tom! Das ist Max. (این که تام نیست! ماکس است.) این doch بدون تکیه است، برخلافِ جوابِ Doch.
 
 اشتباه رایج: در فارسی «نـ» به فعل می‌چسبد، پس فارسی‌زبان‌ها nicht را قبل از فعل می‌گذارند: Ich nicht komme. → Ich komme nicht.
 
@@ -912,6 +913,7 @@ Position of nicht: to negate the whole sentence it usually goes near the end, bu
 • Unlike ein, kein has a plural: Ich habe keine Kinder.
 • nichts means "nothing" and nie means "never": Ich verstehe nichts. Er kommt nie pünktlich.
 • The negative answer is Nein. If the question is negative and the answer is positive, say Doch: Kommst du nicht? – Doch, ich komme.
+• In a statement, doch shows surprise or disagreement. With nicht it means "but that isn't …!": Das ist doch nicht Tom! Das ist Max. (But that isn't Tom! That's Max.) This doch is unstressed, unlike the answer Doch.
 
 Common mistake: in Persian the negative prefix is attached to the verb, so learners put nicht before the verb: Ich nicht komme. → Ich komme nicht.
 
@@ -926,6 +928,7 @@ kein verneint Nomen ohne Artikel oder mit unbestimmtem Artikel (kein Auto, keine
 • kein hat im Gegensatz zu ein einen Plural: Ich habe keine Kinder.
 • nichts und nie: Ich verstehe nichts. Er kommt nie pünktlich.
 • Auf eine negative Frage antwortet man positiv mit Doch: Kommst du nicht? – Doch, ich komme.
+• doch im Aussagesatz zeigt Überraschung oder Widerspruch: Das ist doch nicht Tom! Das ist Max. Dieses doch ist unbetont, anders als die Antwort Doch.
 
 Typischer Fehler: nicht vor dem Verb wie im Persischen: Ich nicht komme. → Ich komme nicht.
 
@@ -968,6 +971,7 @@ Wir haben *keinen* Hund. | ما سگ نداریم. | We don't have a dog.
 Ich verstehe *nichts*. | هیچ‌چیز نمی‌فهمم. | I don't understand anything.
 Er ist *nie* pünktlich. | او هیچ‌وقت سر وقت نمی‌آید. | He is never on time.
 Das ist *nicht* mein Handy. | این گوشی من نیست. | That's not my phone.
+Das ist *doch nicht* Tom! Das ist Max. | این که تام نیست! ماکس است. | But that isn't Tom! That's Max.
 
 === de-possessive
 level: A1

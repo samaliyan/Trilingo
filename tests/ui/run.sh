@@ -1833,6 +1833,74 @@ else
   back; back; back
 fi
 
+# 15g. 1.92: My class, a Lektion's quiz: a mix of questions (meaning, article, plural; a word heard to choose its
+# meaning or to type it, when the phone has a German voice), each answered, then the summary
+# after_node REGEX → "x y" of the first tappable node after the text that matches (a quiz question's first choice)
+after_node() {
+  dump
+  python3 -c '
+import re, sys, xml.etree.ElementTree as ET
+rx = re.compile(sys.argv[2]); seen = False
+for n in ET.parse(sys.argv[1]).getroot().iter("node"):
+    if not seen:
+        seen = bool(rx.search(n.get("text") or ""))
+        continue
+    m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds", ""))
+    if n.get("clickable") == "true" and m:
+        x1, y1, x2, y2 = map(int, m.groups()); print((x1 + x2) // 2, (y1 + y2) // 2); break
+' "$OUT/.ui.xml" "$1"
+}
+open_app
+back
+tab Learn
+scroll_to "My class" "^My class: .*"
+tap "My class" "^My class: .*"
+wait_for "the Lektionen" "^Lektion 1, .*" 20
+scroll_to "Lektion 3" "^Lektion 3, .*"
+tap "Lektion 3" "^Lektion 3, .*"
+sleep 1.5
+scroll_to "Quiz me" "^Quiz me$"
+tap "Quiz me" "^Quiz me$"
+KINDS=""
+# q, not i: the helpers (wait_for, scroll_to) count with a global i. A quiz shorter than ten ends the loop at its
+# summary, which then fails the "ten questions" check below.
+for q in $(seq 1 10); do
+  [ -n "$(nfind "" '^\d+ of \d+ right$')" ] && break
+  wait_for "question $q" "^Question $q of \d+$" 10 || break
+  P=""
+  if [ -n "$(nfind "" '^What is the plural\?$')" ]; then K=plural; P=$(after_node '^What is the plural\?$')
+  elif [ -n "$(nfind "" '^der, die or das\?$')" ]; then K=article; P=$(after_node '^der, die or das\?$')
+  elif [ -n "$(nfind "" '^Listen: what does it mean\?$')" ]; then K=listen; P=$(after_node '^Listen: what does it mean\?$')
+  elif [ -n "$(nfind "" '^What does it mean\?$')" ]; then K=meaning; P=$(after_node '^What does it mean\?$')
+  elif [ -n "$(nfind "" '^Listen and write it')" ]; then K=type
+  elif [ -n "$(nfind "" '^Say the word in ')" ]; then K=say
+  else fail "quiz question $q: no question seen"; break; fi
+  NEWKIND=1; case " $KINDS " in *" $K "*) NEWKIND=0 ;; esac
+  [ "$NEWKIND" = 1 ] && { KINDS="$KINDS $K"; shot "26q_quiz_$K" 0.5; }
+  case $K in
+    type)
+      tap "the field to type in" '^Write what you hear$'
+      type_text "Haus"
+      tap "Check" "^Check$"
+      expect "a typed word judged" '^(Right!|Almost: .*|Not quite: .*)$'
+      [ -n "$(nfind "" '^Right!$')" ] || expect "what was typed" '^You wrote: Haus$'
+      ;;
+    say) tap "I don't know" "^I don't know – show me$" ;;
+    *) if [ -n "$P" ]; then adb shell input tap $P; sleep 0.8; else fail "quiz question $q ($K): no choice to tap"; fi ;;
+  esac
+  [ "$K" = type ] || expect "the answer judged" '^(Right!|Right – heard .*|Not quite: .*)$'
+  [ "$K" = plural ] && expect "the plural's rule" '.*(Most|Many|Masculine|Loan words|no change|no ending|irregular|بیشتر|بسیاری|بدون|واژه|جمع بی).*'
+  [ "$NEWKIND" = 1 ] && shot "26q_quiz_${K}_answered" 0.5
+  scroll_to "Next" "^Next$" quiet
+  tap "Next" "^Next$" || break
+done
+log "quiz kinds seen:$KINDS"
+case " $KINDS " in *" plural "*|*" article "*) ;; *) log "(no noun question in this quiz: the questions are random)";; esac
+wait_for "the quiz summary, ten questions" '^\d+ of 10 right$' 10
+shot 26q_quiz_done 0.5
+back
+back
+
 # 16. Crash check
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi

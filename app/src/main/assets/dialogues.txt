@@ -938,42 +938,59 @@ A	Gut, dann melde ich mich, wenn ich Ihren Brief habe.	Good, then I'll get back 
 ## course-introductions | A1 | Introducing yourself in a course | معرفی خود در کلاس زبان | Talking to people
 @A Student | زبان‌آموز
 @B Teacher | معلم
-B	Guten Morgen! Ich bin Frau Keller, Ihre Lehrerin. Wie heißen Sie?	Good morning! I'm Ms Keller, your teacher. What's your name?	صبح بخیر! من خانم کلر هستم، معلمتان. اسم شما چیست؟
-A	Guten Morgen! Ich heiße Reza Karimi.	Good morning! My name is Reza Karimi.	صبح بخیر! اسمم رضا کریمی است.
-B	Woher kommen Sie, Herr Karimi?	Where are you from, Mr Karimi?	اهل کجا هستید، آقای کریمی؟
+B	Guten Morgen! Ich bin Frau Keller. Wie heißen Sie?	Good morning! I'm Ms Keller. What's your name?	صبح بخیر! من خانم کلر هستم. اسم شما چیست؟
+A	Guten Morgen, Frau Keller! Mein Name ist Reza Karimi.	Good morning, Ms Keller! My name is Reza Karimi.	صبح بخیر، خانم کلر! اسم من رضا کریمی است.
+B	Wie bitte? Karimi?	Sorry? Karimi?	ببخشید؟ کریمی؟
+A	Ja. Ich buchstabiere: K, A, R, I, M, I.	Yes. I'll spell it: K, A, R, I, M, I.	بله. هجی می‌کنم: K، A، R، I، M، I.
+B	Danke, Herr Karimi. Woher kommen Sie?	Thank you, Mr Karimi. Where are you from?	ممنون، آقای کریمی. اهل کجا هستید؟
 A	Ich komme aus dem Iran, aus Schiras.	I'm from Iran, from Shiraz.	اهل ایرانم، اهل شیراز.
-B	Und wo wohnen Sie jetzt?	And where do you live now?	و الان کجا زندگی می‌کنید؟
-A	Ich wohne jetzt in Köln, in der Nähe vom Bahnhof.	I live in Cologne now, near the station.	الان در کلن زندگی می‌کنم، نزدیک ایستگاه قطار.
+B	Und wo wohnen Sie?	And where do you live?	و کجا زندگی می‌کنید؟
+A	Ich wohne hier in Köln.	I live here in Cologne.	اینجا در کلن زندگی می‌کنم.
 B	Welche Sprachen sprechen Sie?	Which languages do you speak?	به چه زبان‌هایی صحبت می‌کنید؟
-A	Ich spreche Persisch, Englisch und ein bisschen Deutsch.	I speak Persian, English and a little German.	فارسی و انگلیسی صحبت می‌کنم و کمی هم آلمانی.
-B	Sehr gut! Was sind Sie von Beruf?	Very good! What do you do for a living?	خیلی خوب! شغلتان چیست؟
-A	Ich bin Ingenieur. Aber hier suche ich noch Arbeit.	I'm an engineer. But I'm still looking for work here.	مهندسم. ولی اینجا هنوز دنبال کار هستم.
-B	Und warum lernen Sie Deutsch?	And why are you learning German?	و چرا آلمانی یاد می‌گیرید؟
-A	Ich möchte hier arbeiten und neue Freunde finden.	I'd like to work here and make new friends.	می‌خواهم اینجا کار کنم و دوستان تازه پیدا کنم.
-B	Prima. Hier im Kurs sagen wir alle du. Ist das okay?	Great. Here in the course we all say du. Is that okay?	عالی. اینجا در کلاس همه به هم «تو» می‌گوییم. اشکالی ندارد؟
-A	Ja, natürlich. Ich bin Reza.	Yes, of course. I'm Reza.	بله، حتماً. من رضا هستم.
-B	Und ich bin Anna. Wie schreibt man deinen Namen?	And I'm Anna. How do you spell your name?	من هم آنا هستم. اسمت را چطور می‌نویسند؟
-A	R, E, Z, A. Ganz einfach!	R, E, Z, A. Very easy!	R، E، Z، A. خیلی ساده است!
-B	Danke. Willkommen im Kurs, Reza!	Thanks. Welcome to the course, Reza!	ممنون. به کلاس خوش آمدی، رضا!
-A	Vielen Dank! Ich freue mich sehr.	Thank you very much! I'm very glad to be here.	خیلی ممنون! خیلی خوشحالم.
+A	Ich spreche Persisch und Englisch. Und ich spreche ein bisschen Deutsch.	I speak Persian and English. And I speak a little German.	فارسی و انگلیسی صحبت می‌کنم. کمی هم آلمانی حرف می‌زنم.
+B	Super! Studieren Sie hier?	Great! Are you a student here?	عالی! اینجا دانشجو هستید؟
+A	Ja, ich studiere Medizin. Und ich mache gerne Sport. Ich jogge.	Yes, I study medicine. And I like doing sport. I go jogging.	بله، پزشکی می‌خوانم. ورزش هم دوست دارم. می‌دوم.
+B	Und das ist Anna. Sie kommt aus Polen und spricht Polnisch und Russisch.	And this is Anna. She's from Poland and speaks Polish and Russian.	این هم آناست. اهل لهستان است و لهستانی و روسی صحبت می‌کند.
+A	Hallo, Anna! Ich bin Reza.	Hi, Anna! I'm Reza.	سلام، آنا! من رضا هستم.
+B	Alles klar. Danke, Herr Karimi!	All right. Thank you, Mr Karimi!	بسیار خب. ممنون، آقای کریمی!
+A	Bitte!	You're welcome!	خواهش می‌کنم!
+
+## phone-number | A1 | Asking for a phone number and an e-mail address | پرسیدن شماره تلفن و آدرس ایمیل | Talking to people
+@A Lena | لنا
+@B Omid | امید
+A	Hallo, hier ist Lena.	Hello, this is Lena.	سلام، لنا هستم.
+B	Hallo, Lena! Hier ist Omid. Ist Sara da?	Hi, Lena! It's Omid. Is Sara there?	سلام، لنا! امید هستم. سارا هست؟
+A	Nein, Sara ist in Berlin. Möchtest du die Handynummer?	No, Sara is in Berlin. Would you like her mobile number?	نه، سارا در برلین است. شماره‌ی موبایلش را می‌خواهی؟
+B	Ja, bitte!	Yes, please!	آره، لطفاً!
+A	Null, eins, sieben, acht – fünf, drei, neun, zwei, sechs, vier, eins.	Oh, one, seven, eight – five, three, nine, two, six, four, one.	صفر، یک، هفت، هشت – پنج، سه، نه، دو، شش، چهار، یک.
+B	Wie bitte? Null, eins, sieben, acht – fünf, drei …?	Sorry? Oh, one, seven, eight – five, three …?	ببخشید؟ صفر، یک، هفت، هشت – پنج، سه …؟
+A	… neun, zwei, sechs, vier, eins.	… nine, two, six, four, one.	… نه، دو، شش، چهار، یک.
+B	Danke! Und die E-Mail-Adresse?	Thanks! And her e-mail address?	ممنون! آدرس ایمیلش چی؟
+A	Sara Punkt Weber ät mail Punkt de.	Sara dot Weber at mail dot de.	sara نقطه weber اِت mail نقطه de.
+B	Wie bitte? Weber?	Sorry? Weber?	ببخشید؟ وبر؟
+A	Ja. Ich buchstabiere: W, E, B, E, R.	Yes. I'll spell it: W, E, B, E, R.	بله. هجی می‌کنم: W، E، B، E، R.
+B	Alles klar. Danke, Lena!	All right. Thanks, Lena!	بسیار خب. ممنون، لنا!
+A	Bitte! Tschüss, Omid!	You're welcome! Bye, Omid!	خواهش می‌کنم! خداحافظ، امید!
+B	Tschüss!	Bye!	خداحافظ!
 
 ## greetings-goodbye | A1 | Hello, how are you, goodbye | سلام، حالت چطور است، خداحافظ | Talking to people
 @A Mina | مینا
 @B Jonas | یوناس
-A	Hallo Jonas! Wie geht's?	Hi Jonas! How are you?	سلام یوناس! چطوری؟
-B	Hallo Mina! Danke, gut. Und dir?	Hi Mina! Fine, thanks. And you?	سلام مینا! ممنون، خوبم. تو چطوری؟
-A	Es geht. Ich bin ein bisschen müde.	So-so. I'm a bit tired.	ای، بد نیستم. یک کم خسته‌ام.
-B	Oh, warum denn?	Oh, why's that?	اِ، چرا؟
-A	Ich arbeite viel und lerne abends Deutsch.	I work a lot and study German in the evenings.	زیاد کار می‌کنم و شب‌ها آلمانی می‌خوانم.
-B	Das ist anstrengend! Und wie geht es deiner Familie?	That's tiring! And how is your family?	خسته‌کننده است! خانواده‌ات چطورند؟
-A	Sehr gut, danke. Meine Schwester ist jetzt auch hier.	Very well, thanks. My sister is here now too.	خیلی خوب‌اند، ممنون. خواهرم هم الان اینجاست.
-B	Wie schön! Wie alt ist sie?	How lovely! How old is she?	چه خوب! چند سالش است؟
-A	Sie ist neunzehn. Sie möchte hier studieren.	She's nineteen. She wants to study here.	نوزده سالش است. می‌خواهد اینجا درس بخواند.
-B	Toll! Grüß sie bitte von mir.	Great! Please say hello to her from me.	عالی! لطفاً از طرف من به او سلام برسان.
-A	Mache ich. Oh, da kommt mein Bus!	I will. Oh, here comes my bus!	حتماً. اِ، اتوبوسم آمد!
-B	Dann bis bald, Mina!	See you soon then, Mina!	پس به امید دیدار، مینا!
-A	Tschüss, Jonas! Bis morgen im Kurs!	Bye, Jonas! See you tomorrow in class!	خداحافظ یوناس! تا فردا سر کلاس!
-B	Tschüss! Schönen Abend noch!	Bye! Have a nice evening!	خداحافظ! شب خوبی داشته باشی!
+A	Hallo, Jonas! Wie geht's?	Hi, Jonas! How are you?	سلام، یوناس! چطوری؟
+B	Hallo, Mina! Danke, gut. Und dir?	Hi, Mina! Fine, thanks. And you?	سلام، مینا! ممنون، خوبم. تو چطوری؟
+A	Es geht. Ich arbeite viel und ich lerne Deutsch.	So-so. I work a lot and I'm learning German.	ای، بد نیستم. زیاد کار می‌کنم و آلمانی هم یاد می‌گیرم.
+B	Und deine Schwester? Ist sie jetzt auch hier?	And your sister? Is she here now too?	خواهرت چطور؟ او هم الان اینجاست؟
+A	Ja, sie wohnt jetzt auch in Köln.	Yes, she lives in Cologne now too.	آره، او هم الان در کلن زندگی می‌کند.
+B	Super! Wie alt ist sie?	Great! How old is she?	عالی! چند سالش است؟
+A	Sie ist neunzehn. Sie studiert Psychologie.	She's nineteen. She studies psychology.	نوزده سالش است. روان‌شناسی می‌خواند.
+B	Cool! Und dein Bruder? Wo wohnt er?	Cool! And your brother? Where does he live?	چه خوب! برادرت چطور؟ او کجا زندگی می‌کند؟
+A	Mein Bruder wohnt in Teheran. Er ist Architekt.	My brother lives in Tehran. He's an architect.	برادرم در تهران زندگی می‌کند. معمار است.
+B	Und deine Eltern?	And your parents?	پدر و مادرت چطور؟
+A	Meine Eltern wohnen auch in Teheran. Sie sind jetzt Großeltern!	My parents live in Tehran too. They're grandparents now!	پدر و مادرم هم در تهران زندگی می‌کنند. حالا پدربزرگ و مادربزرگ شده‌اند!
+B	Oh, ein Baby? Wie schön!	Oh, a baby? How lovely!	اِ، بچه به دنیا آمده؟ چه قشنگ!
+A	Ja, ein Mädchen. Ihr Name ist Lili. Oh, mein Bus ist da!	Yes, a girl. Her name is Lili. Oh, my bus is here!	آره، یک دختر. اسمش لیلی است. اِ، اتوبوسم آمد!
+B	Tschüss, Mina! Bis bald!	Bye, Mina! See you soon!	خداحافظ، مینا! به امید دیدار!
+A	Tschüss, Jonas!	Bye, Jonas!	خداحافظ، یوناس!
 
 ## flea-market | A1 | At the flea market | در بازار دست‌دوم | Shopping
 @A Buyer | خریدار
@@ -1012,7 +1029,7 @@ A	Fünf null sechs sieben sieben.	Five oh six seven seven.	پنج، صفر، ش�
 B	Haben Sie auch eine Telefonnummer für uns?	Do you have a phone number for us too?	یک شماره تلفن هم به ما می‌دهید؟
 A	Ja, null eins sieben drei, vier fünf sechs, zwei acht neun.	Yes, oh one seven three, four five six, two eight nine.	بله، صفر یک هفت سه، چهار پنج شش، دو هشت نه.
 B	Und Ihre E-Mail-Adresse?	And your e-mail address?	و آدرس ایمیلتان؟
-A	Reza Punkt Karimi at web Punkt de.	Reza dot Karimi at web dot de.	reza نقطه karimi اَت web نقطه de.
+A	Reza Punkt Karimi ät web Punkt de.	Reza dot Karimi at web dot de.	reza نقطه karimi اِت web نقطه de.
 B	Danke. Der Kurs ist am Dienstag um sechs Uhr abends.	Thanks. The course is on Tuesday at six in the evening.	ممنون. کلاس سه‌شنبه ساعت شش عصر است.
 A	Super. Was kostet der Kurs?	Great. How much is the course?	عالی. هزینه‌ی کلاس چقدر است؟
 B	Fünfzig Euro. Sie bekommen alles per E-Mail.	Fifty euros. You'll get everything by e-mail.	پنجاه یورو. همه‌ی اطلاعات را با ایمیل می‌گیرید.
