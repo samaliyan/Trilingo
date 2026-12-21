@@ -665,7 +665,7 @@ public final class ReviewActivity extends Activity {
                 String noun = article + " " + c.word;
                 if (a.equals(article)) {
                     Feel.right(v);
-                    back(Notebook.GOOD, getString(R.string.rv_article_right, noun), green());
+                    back(Notebook.GOOD, getString(R.string.rv_article_right, noun), ui.good);
                 } else {
                     Feel.wrong(v);
                     mistake(c, Course.ARTICLE, false);
@@ -805,7 +805,7 @@ public final class ReviewActivity extends Activity {
             return;
         }
         Feel.right(heardLine);
-        back(Notebook.GOOD, getString(R.string.rv_heard_right, heard.get(0)), green());
+        back(Notebook.GOOD, getString(R.string.rv_heard_right, heard.get(0)), ui.good);
     }
 
     /** A real sentence with the word, from Tatoeba, kept on the card; without one the card is typed instead. */
@@ -951,7 +951,7 @@ public final class ReviewActivity extends Activity {
                 boolean plural = r.note != null && r.note.startsWith(ReviewModes.NOTE_PLURAL);
                 mistake(c, plural ? Course.ARTICLE : Course.SPELLING, false);
             }
-            int color = ok ? green() : r.grade == Dictation.Grade.ALMOST ? ui.almost() : ui.danger;
+            int color = ok ? ui.good : r.grade == Dictation.Grade.ALMOST ? ui.almost() : ui.danger;
             back(ReviewModes.suggested(r), msg, color, explain, r.grade == Dictation.Grade.WRONG ? judge : null, form);
             return true;
         }, () -> {
@@ -1093,10 +1093,6 @@ public final class ReviewActivity extends Activity {
     private void hideKeyboard(View v) {
         android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
         if (im != null) im.hideSoftInputFromWindow(v.getWindowToken(), 0);
-    }
-
-    private int green() {
-        return ui.dark ? 0xFF4ADE80 : 0xFF15803D;
     }
 
     /** "Not quite – you typed …" for a wrong answer, and why for a plural form typed with der or das. */
@@ -1605,7 +1601,7 @@ public final class ReviewActivity extends Activity {
                     if (ok) drillRight++;
                     drillAnswer(c, ok ? (r.grade == Dictation.Grade.RIGHT ? getString(R.string.correct) : getString(R.string.almost, note(r.note)))
                             : r.grade == Dictation.Grade.ALMOST ? getString(R.string.almost, note(r.note))
-                            : youTyped(typed, r), ok ? green() : ui.danger);
+                            : youTyped(typed, r), ok ? ui.good : ui.danger);
                     return true;
                 }, () -> {
                     if (gen != shown) return;

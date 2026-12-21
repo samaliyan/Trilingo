@@ -187,10 +187,6 @@ public final class PracticeActivity extends Activity {
                 .show();
     }
 
-    private int green() {
-        return ui.dark ? 0xFF4ADE80 : 0xFF15803D;
-    }
-
     private void finished() {
         answered++;
         showScore();
@@ -285,7 +281,7 @@ public final class PracticeActivity extends Activity {
 
     private void reveal(LinearLayout b, TextView result, boolean ok, String text) {
         result.setText((ok ? getString(R.string.correct) : getString(R.string.wrong)) + (text.isEmpty() ? "" : "  " + text));
-        result.setTextColor(ok ? green() : ui.danger);
+        result.setTextColor(ok ? ui.good : ui.danger);
         result.setVisibility(View.VISIBLE);
         result.setTag(ok);                          // read by question() when this runs while it is drawn
         View box = b.findViewWithTag("result");
@@ -338,8 +334,8 @@ public final class PracticeActivity extends Activity {
     private void showChoice(LinearLayout b, Exercises.Question q, List<TextView> buttons, int k, TextView result) {
         boolean ok = k == q.answer;
         if (q.answer >= 0 && q.answer < buttons.size()) {
-            buttons.get(q.answer).setBackground(ui.outline(ui.surface, green(), 14));
-            buttons.get(q.answer).setTextColor(green());
+            buttons.get(q.answer).setBackground(ui.outline(ui.surface, ui.good, 14));
+            buttons.get(q.answer).setTextColor(ui.good);
         }
         if (!ok) {
             buttons.get(k).setBackground(ui.outline(ui.surface, ui.danger, 14));
@@ -392,7 +388,7 @@ public final class PracticeActivity extends Activity {
             boolean ok = Exercises.accepts(q, given[qi]);
             in.setText(given[qi]);
             in.setEnabled(false);
-            in.setTextColor(ok ? green() : ui.danger);
+            in.setTextColor(ok ? ui.good : ui.danger);
             check.setVisibility(View.GONE);
             reveal(b, result, ok, ok ? "" : Exercises.spoken(q));
             if (!ok) why(b, q, given[qi]);
@@ -404,7 +400,7 @@ public final class PracticeActivity extends Activity {
             given[qi] = typed;
             boolean ok = Exercises.accepts(q, typed);
             in.setEnabled(false);
-            in.setTextColor(ok ? green() : ui.danger);
+            in.setTextColor(ok ? ui.good : ui.danger);
             check.setVisibility(View.GONE);
             android.view.inputmethod.InputMethodManager im = (android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
             if (im != null) im.hideSoftInputFromWindow(in.getWindowToken(), 0);
@@ -447,7 +443,7 @@ public final class PracticeActivity extends Activity {
                 for (TextView t : chips) t.setClickable(false);
                 built.setClickable(false);
                 boolean ok = String.join(" ", placed).equals(q.explain);
-                built.setTextColor(ok ? green() : ui.danger);
+                built.setTextColor(ok ? ui.good : ui.danger);
                 if (ok) Feel.right(built);
                 else {
                     Feel.wrong(built);
@@ -485,7 +481,7 @@ public final class PracticeActivity extends Activity {
             boolean ok = given[qi].equals(q.explain);
             built.setText(given[qi]);
             built.setClickable(false);
-            built.setTextColor(ok ? green() : ui.danger);
+            built.setTextColor(ok ? ui.good : ui.danger);
             for (TextView t : chips) {
                 t.setVisibility(View.INVISIBLE);
                 t.setClickable(false);

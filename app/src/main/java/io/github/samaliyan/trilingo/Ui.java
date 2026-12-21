@@ -268,14 +268,12 @@ final class Ui {
         return Math.max(a, t) / Math.min(a, t) < 1.5;
     }
 
-    /** The colour of an answer that is almost right: the accent, or orange where the accent looks like the text. */
+    /**
+     * The colour of an answer that is almost right, in every drill and style: orange (right is {@link #good},
+     * wrong {@link #danger}), so "almost" never looks like "right" or like a button.
+     */
     int almost() {
-        return plainAccent() ? GrammarViews.orange(this) : accent;
-    }
-
-    /** The colour of a right answer told in the accent: green where the accent looks like the text. */
-    int rightMark() {
-        return plainAccent() ? GrammarViews.green(this) : accent;
+        return GrammarViews.orange(this);
     }
 
     /**

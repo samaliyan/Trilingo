@@ -428,10 +428,6 @@ public final class DictationActivity extends Activity {
         return b;
     }
 
-    private int green() {
-        return ui.dark ? 0xFF4ADE80 : 0xFF15803D;
-    }
-
     /** The items of the first pass (those asked again are not counted twice). */
     private int firstPass() {
         int n = 0;
@@ -571,7 +567,7 @@ public final class DictationActivity extends Activity {
             boolean ok = r.grade == Dictation.Grade.RIGHT;
             result.setText(ok ? getString(R.string.correct)
                     : r.grade == Dictation.Grade.ALMOST ? getString(R.string.almost, note(r.note)) : getString(R.string.wrong));
-            result.setTextColor(ok ? green() : r.grade == Dictation.Grade.ALMOST ? ui.almost() : ui.danger);
+            result.setTextColor(ok ? ui.good : r.grade == Dictation.Grade.ALMOST ? ui.almost() : ui.danger);
             result.setVisibility(View.VISIBLE);
             answer.setText(marked(item.text, ok ? new boolean[item.text.length()] : r.missed));
             answer.setVisibility(View.VISIBLE);
