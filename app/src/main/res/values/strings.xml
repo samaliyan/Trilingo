@@ -609,6 +609,11 @@
     <string name="again">Again</string>
     <string name="good">Good</string>
     <string name="easy">Easy</string>
+    <string name="review_continue">Continue</string>
+    <string name="review_back_in">Back in %1$s</string>
+    <string name="review_too_easy">Too easy · %1$s</string>
+    <string name="review_again_instead">Again · %1$s</string>
+    <string name="review_count_right">Count it as right · %1$s</string>
     <string name="new_word">new</string>
     <string name="review_nothing">Nothing to review right now</string>
     <plurals name="reviewed_n">
@@ -1468,9 +1473,8 @@
     <string name="learn_diff_desc">You wrote %1$s. Right: %2$s.</string>
     <string name="learn_step_read">Read: %1$s (%2$d of today\'s words)</string>
     <!-- Review: der/die/das, retyping a missed word, the plural, saying the word, the session's end -->
-    <string name="rv_article_hint">der, die or das? Choose, then show the answer.</string>
+    <string name="rv_article_hint">der, die or das?</string>
     <string name="rv_article_chip">%1$s</string>
-    <string name="rv_article_chip_on">%1$s, chosen</string>
     <string name="rv_article_right">Right: %1$s</string>
     <string name="rv_article_wrong">It is %1$s – not %2$s</string>
     <string name="rv_note_no_article">type the article too: %1$s</string>

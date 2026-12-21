@@ -541,7 +541,7 @@ public final class ReviewActivity extends Activity {
         hint.setGravity(Gravity.CENTER);
         content.addView(hint, Page.full(ui.dp(16), 0));
         TextView show = ui.pill(getString(R.string.show_answer), true);
-        show.setOnClickListener(v -> back(Notebook.GOOD, null, 0));
+        show.setOnClickListener(v -> back(SELF, null, 0));     // graded by the learner: none suggested
         content.addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
         ((LinearLayout.LayoutParams) show.getLayoutParams()).topMargin = ui.dp(20);
     }
@@ -549,8 +549,9 @@ public final class ReviewActivity extends Activity {
     // ------------------------------------------------------------------ der, die, das
 
     /**
-     * Under a German noun's flashcard: der, die, das to choose (48dp each, in their colours), then "Show answer".
-     * Right: Good is suggested; wrong: the right one with the rule that would have told it, and Again.
+     * Under a German noun's flashcard: der, die, das to choose (48dp each, in their colours); a tap answers at once
+     * and turns the card. Right: Continue gives Good; wrong: the right one with the rule that would have told it,
+     * and Continue gives Again.
      */
     private void articleChips(Notebook.Card c, String article, LinearLayout content) {
         TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
@@ -558,56 +559,39 @@ public final class ReviewActivity extends Activity {
         hint.setGravity(Gravity.CENTER);
         content.addView(hint, Page.full(ui.dp(16), 0));
         LinearLayout row = new LinearLayout(this);
-        TextView show = ui.pill(getString(R.string.show_answer), true);
-        String[] chosen = {null};
-        List<TextView> chips = new ArrayList<>();
-        Runnable paint = () -> {
-            for (TextView chip : chips) {
-                String a = chip.getText().toString();
-                int color = MainActivity.articleColor(a, ui.dark);
-                boolean on = a.equals(chosen[0]);
-                chip.setBackground(ui.ripple(on ? ui.round(color, 18) : ui.outline(ui.surface, color, 18), 18));
-                chip.setTextColor(on ? Ui.onColor(color) : color);
-                chip.setSelected(on);
-                chip.setContentDescription(getString(on ? R.string.rv_article_chip_on : R.string.rv_article_chip, a));
-            }
-            show.setEnabled(chosen[0] != null);
-            show.setAlpha(chosen[0] != null ? 1f : 0.45f);
-        };
+        boolean[] answered = {false};
+        int gen = shown;
         for (String a : Course.ARTICLES) {
-            TextView chip = ui.text(17, ui.text, Ui.MEDIUM);
+            int color = MainActivity.articleColor(a, ui.dark);
+            TextView chip = ui.text(17, color, Ui.MEDIUM);
             chip.setText(a);
             chip.setGravity(Gravity.CENTER);
             chip.setMinHeight(ui.dp(48));
+            chip.setBackground(ui.ripple(ui.outline(ui.surface, color, 18), 18));
+            chip.setContentDescription(getString(R.string.rv_article_chip, a));
             chip.setClickable(true);
             chip.setFocusable(true);
+            // once: a quick double tap would count the mistake twice
             chip.setOnClickListener(v -> {
-                chosen[0] = a;
-                Feel.tick(v);
-                paint.run();
+                if (answered[0] || gen != shown) return;
+                answered[0] = true;
+                chip.setBackground(ui.round(color, 18));
+                chip.setTextColor(Ui.onColor(color));
+                String noun = article + " " + c.word;
+                if (a.equals(article)) {
+                    Feel.right(v);
+                    back(Notebook.GOOD, getString(R.string.rv_article_right, noun), green());
+                } else {
+                    Feel.wrong(v);
+                    mistake(c, Course.ARTICLE, false);
+                    back(Notebook.AGAIN, getString(R.string.rv_article_wrong, noun, a), ui.danger, genderRule(c.word), null, null);
+                }
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
-            if (!chips.isEmpty()) lp.leftMargin = ui.dp(10);
+            if (row.getChildCount() > 0) lp.leftMargin = ui.dp(10);
             row.addView(chip, lp);
-            chips.add(chip);
         }
         content.addView(row, Page.full(ui.dp(12), 0));
-        paint.run();
-        // once: a quick double tap would count the mistake twice
-        show.setOnClickListener(Ui.once(v -> {
-            if (chosen[0] == null) return;
-            String noun = article + " " + c.word;
-            if (chosen[0].equals(article)) {
-                Feel.right(v);
-                back(Notebook.GOOD, getString(R.string.rv_article_right, noun), green());
-            } else {
-                Feel.wrong(v);
-                mistake(c, Course.ARTICLE, false);
-                back(Notebook.AGAIN, getString(R.string.rv_article_wrong, noun, chosen[0]), ui.danger, genderRule(c.word), null, null);
-            }
-        }));
-        content.addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
-        ((LinearLayout.LayoutParams) show.getLayoutParams()).topMargin = ui.dp(16);
     }
 
     /**
@@ -1180,8 +1164,18 @@ public final class ReviewActivity extends Activity {
         return col;
     }
 
-    /** "How well did you know it?" and Again, Good, Easy with when each brings the word back. */
+    /** No grade suggested: the learner judges the card (a flashcard turned with Show answer). */
+    private static final int SELF = -1;
+
+    /**
+     * "How well did you know it?" and Again, Good, Easy with when each brings the word back, none suggested; for
+     * an answer the app has judged ({@code suggested} a grade), one Continue instead ({@link #judged}).
+     */
     private void grades(Notebook.Card c, int suggested) {
+        if (suggested != SELF) {
+            judged(c, suggested);
+            return;
+        }
         LinearLayout content = page.content;
         TextView q = ui.text(14, ui.sub, Ui.REGULAR);
         q.setText(R.string.review_how);
@@ -1220,6 +1214,63 @@ public final class ReviewActivity extends Activity {
         }
         content.addView(row, Page.full());
         answerRow = row;
+    }
+
+    /**
+     * An answer the app has judged (typed, said, an article chosen, "I don't know"): one Continue gives its grade,
+     * with when the word comes back. A line under it changes the grade: Too easy (or Again, for a lucky guess)
+     * after a right answer; Count it as right after a wrong one, for a right word the check did not take.
+     */
+    private void judged(Notebook.Card c, int suggested) {
+        String[] when = Notebook.preview(c, System.currentTimeMillis());
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout go = new LinearLayout(this);
+        go.setOrientation(LinearLayout.VERTICAL);
+        go.setGravity(Gravity.CENTER);
+        go.setMinimumHeight(ui.dp(64));
+        go.setBackground(ui.ripple(ui.round(ui.accent, 18), 18));
+        TextView n = ui.text(16, ui.onAccent, Ui.MEDIUM);
+        n.setText(R.string.review_continue);
+        go.addView(n, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        TextView w = ui.text(12, ui.onAccent, Ui.REGULAR);
+        w.setText(getString(R.string.review_back_in, when[suggested]));
+        go.addView(w, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        go.setContentDescription(getString(R.string.review_continue) + ", " + when[suggested]);
+        go.setClickable(true);
+        go.setFocusable(true);
+        go.setOnClickListener(Ui.once(v -> {
+            Feel.tick(v);
+            answer(suggested);
+        }));
+        col.addView(go, Page.full(ui.dp(18), 0));
+        LinearLayout other = new LinearLayout(this);
+        other.setGravity(Gravity.CENTER_HORIZONTAL);
+        if (suggested == Notebook.AGAIN) {
+            otherGrade(other, getString(R.string.review_count_right, when[Notebook.GOOD]), Notebook.GOOD);
+        } else {
+            otherGrade(other, getString(R.string.review_again_instead, when[Notebook.AGAIN]), Notebook.AGAIN);
+            if (suggested == Notebook.GOOD) otherGrade(other, getString(R.string.review_too_easy, when[Notebook.EASY]), Notebook.EASY);
+        }
+        col.addView(other, Page.full(ui.dp(4), 0));
+        page.content.addView(col, Page.full());
+        answerRow = col;
+    }
+
+    /** A small link under Continue that answers the card with another grade. */
+    private void otherGrade(LinearLayout row, String label, int grade) {
+        TextView t = ui.text(14, grade == Notebook.AGAIN ? ui.danger : ui.accent, Ui.MEDIUM);
+        t.setText(label);
+        t.setGravity(Gravity.CENTER);
+        t.setMinHeight(ui.dp(48));
+        t.setPadding(ui.dp(12), 0, ui.dp(12), 0);
+        t.setBackground(ui.ripple(null, 12));
+        t.setOnClickListener(Ui.once(v -> {
+            if (grade == Notebook.AGAIN) Feel.wrong(v);
+            else Feel.tick(v);
+            answer(grade);
+        }));
+        row.addView(t, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 
     /**

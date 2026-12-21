@@ -833,8 +833,11 @@ if [ -n "$(nfind "Type it" "^Type it$")" ]; then
   shot 03z7c_review_typed 1
   tap "Skip the retyping" "^Skip$"
   sleep 1
-  scroll_to "Again suggested" "^Again, .*"
-  tap "Again" "^Again, .*"
+  # 1.96: a judged answer has one Continue (its grade), and a line to change it
+  scroll_to "Continue (Again)" "^Continue, .*"
+  expect "count it as right" "^Count it as right · .*"
+  shot 03z7d_review_continue 1
+  tap "Continue" "^Continue, .*"
   sleep 1
   # back to flashcards (the choice is kept for next time)
   scroll_top
@@ -849,6 +852,14 @@ if [ -n "$(nfind "Show answer")" ]; then
   tap "Good" "^Good, .*"
   sleep 1
   log "ok: reviewed one card"
+elif [ -n "$(nfind "article chip" "^der$")" ]; then
+  # 1.96: a German noun's flashcard: the article chip answers at once
+  tap "der chip" "^der$"
+  shot 03z8_review_back 1
+  scroll_to "Continue" "^Continue, .*"
+  tap "Continue" "^Continue, .*"
+  sleep 1
+  log "ok: reviewed one card (article)"
 else
   fail "no card to review"
 fi
@@ -2019,7 +2030,12 @@ if [ -n "$(nfind "Start review" "^(Start review|Extra practice)$")" ]; then
   for i in $(seq 1 25); do
     [ -n "$(nfind "end" "^(Done|Continue · \d+ more due)$")" ] && break
     p=$(nfind show "^Show answer$"); [ -n "$p" ] && { adb shell input tap $p; sleep 0.8; }
-    scroll_to "Good" "^Good, .*" quiet && tap "Good" "^Good, .*"
+    p=$(nfind chip "^das$"); [ -n "$p" ] && { adb shell input tap $p; sleep 0.8; }     # a noun: the article answers
+    # the grade row is under the card: to the bottom, then the grade (a wrong article counted as right, so
+    # the session ends)
+    adb shell input swipe 540 1600 540 400 200; adb shell input swipe 540 1600 540 400 200; sleep 0.5
+    p=$(nfind right "^Count it as right · .*"); [ -z "$p" ] && p=$(nfind grade "^(Good|Continue), .*")
+    [ -n "$p" ] && adb shell input tap $p
     sleep 0.8
   done
   shot 15g_review_end 1
