@@ -771,35 +771,11 @@ public final class ClassActivity extends Activity {
         return chip;
     }
 
-    /** The box of the list that opens the book by kind: every question, word of an article, tip … of all Lektionen. */
-    private View allBox() {
-        LinearLayout box = box(ui.surface);
-        TextView t = ui.text(17, ui.text, Ui.MEDIUM);
-        t.setText(R.string.class_all_title);
-        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
-        box.addView(t);
-        TextView s = ui.text(13, ui.sub, Ui.REGULAR);
-        s.setText(R.string.class_all_sub);
-        s.setLineSpacing(0, 1.2f);
-        box.addView(s, Page.full(ui.dp(3), ui.dp(10)));
-        PracticeActivity.Flow chips = new PracticeActivity.Flow(this, ui.dp(8));
-        for (int what : ALL_ORDER) chips.addView(allChip(what, false));
-        box.addView(chips, Page.full());
-        // and the one page with every "which word with what" of the book (um, am, im, bei, als, nach, zu …)
-        Grammar g = Lexicon.grammar();
-        Grammar.Lesson which = g == null ? null : g.get(ClassPlan.WHICH_WORD);
-        if (which != null) box.addView(grammarRow(which, System.currentTimeMillis()), Page.full(ui.dp(12), 0));
-        return box;
-    }
-
     /**
-     * One kind of the whole book: all its questions (or words of an article, tips …) from every Lektion, under
-     * the Lektion each is of; the grammar lessons once each, with the Lektionen they are in; the verbs with a
-     * prefix by their prefix. A tap opens the Lektion at it; Back comes back here.
+     * The kinds of the book in one row that moves sideways, {@code what} chosen (-1: none, the list's box); the
+     * chosen one is scrolled into view.
      */
-    private void allPage(int what) {
-        page.title.setText(R.string.class_all_title);
-        LinearLayout c = page.content;
+    private HorizontalScrollView chipRow(int what) {
         HorizontalScrollView hsv = new HorizontalScrollView(this);
         hsv.setHorizontalScrollBarEnabled(false);
         hsv.setClipToPadding(false);
@@ -821,7 +797,38 @@ public final class ClassActivity extends Activity {
                 if (want > 0) v.scrollTo(want, 0);
             }
         });
-        c.addView(hsv, Page.full(0, ui.dp(10)));
+        return hsv;
+    }
+
+    /** The box of the list that opens the book by kind: every question, word of an article, tip … of all Lektionen. */
+    private View allBox() {
+        LinearLayout box = box(ui.surface);
+        TextView t = ui.text(17, ui.text, Ui.MEDIUM);
+        t.setText(R.string.class_all_title);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        box.addView(t);
+        TextView s = ui.text(13, ui.sub, Ui.REGULAR);
+        s.setText(R.string.class_all_sub);
+        s.setLineSpacing(0, 1.2f);
+        box.addView(s, Page.full(ui.dp(3), ui.dp(10)));
+        // one row that moves sideways: the kinds wrapped in lines took most of the screen and hid the Lektionen
+        box.addView(chipRow(-1), Page.full());
+        // and the one page with every "which word with what" of the book (um, am, im, bei, als, nach, zu …)
+        Grammar g = Lexicon.grammar();
+        Grammar.Lesson which = g == null ? null : g.get(ClassPlan.WHICH_WORD);
+        if (which != null) box.addView(grammarRow(which, System.currentTimeMillis()), Page.full(ui.dp(12), 0));
+        return box;
+    }
+
+    /**
+     * One kind of the whole book: all its questions (or words of an article, tips …) from every Lektion, under
+     * the Lektion each is of; the grammar lessons once each, with the Lektionen they are in; the verbs with a
+     * prefix by their prefix. A tap opens the Lektion at it; Back comes back here.
+     */
+    private void allPage(int what) {
+        page.title.setText(R.string.class_all_title);
+        LinearLayout c = page.content;
+        c.addView(chipRow(what), Page.full(0, ui.dp(10)));
 
         List<ClassPlan.Hit> hits = ClassPlan.everything(book, what);
         TextView intro = ui.text(14, ui.sub, Ui.REGULAR);

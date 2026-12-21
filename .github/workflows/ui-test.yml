@@ -173,6 +173,8 @@ jobs:
           exit 1
 
       - name: Run on emulator
+        id: run1
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
@@ -182,6 +184,34 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8
           disable-animations: true
           script: bash tests/ui/run.sh ${{ matrix.api }} $(echo ${{ matrix.shard }} | tr + ,)
+
+      # The emulator itself sometimes stops (Android 14 on these machines: "device offline", then no device). The
+      # test then ends at once and leaves tests/ui/out/emulator_gone; the part runs once more on a new emulator.
+      - name: Clear the stopped emulator
+        if: steps.run1.outcome == 'failure' && hashFiles('tests/ui/out/emulator_gone') != ''
+        run: |
+          pkill -9 -f qemu-system || true
+          adb kill-server || true
+          sleep 3
+
+      - name: Run on emulator again (the first one stopped by itself)
+        id: run2
+        if: steps.run1.outcome == 'failure' && hashFiles('tests/ui/out/emulator_gone') != ''
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8
+          disable-animations: true
+          script: RETRY=1 bash tests/ui/run.sh ${{ matrix.api }} $(echo ${{ matrix.shard }} | tr + ,)
+
+      - name: The test failed
+        if: steps.run1.outcome == 'failure' && steps.run2.outcome != 'success'
+        run: |
+          echo "The test failed (see the step above and tests/ui/out/report.txt in the results)."
+          exit 1
 
       - name: Name the results
         if: always()

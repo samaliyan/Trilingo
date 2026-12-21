@@ -13,9 +13,25 @@ APK=../../app/build/outputs/apk/release/app-release.apk
 FAILS=0
 log() { echo "[ui] $*" | tee -a "$OUT/report.txt"; }
 fail() { log "FAIL: $*"; FAILS=$((FAILS+1)); }
+[ -n "${RETRY:-}" ] && log "second try: the first emulator stopped by itself"
+# The emulator itself sometimes stops (Android 14 on the test machines: "device offline", then no device). Every
+# step after that would only wait and fail (adb logcat even waits for ever), so the run ends at once and leaves
+# out/emulator_gone: the workflow then runs the part once more on a new emulator.
+# dump runs inside $(nfind …), a subshell: its exit would end only that, so it stops the script itself ($$ is the
+# script's own number in a subshell too), whose trap then ends it once the subshell is over.
+emulator_gone() {
+  local k
+  for k in 1 2 3; do [ "$(timeout 10 adb get-state 2>/dev/null)" = device ] && return 0; sleep 5; done
+  log "FAIL: the emulator stopped (no device): the rest of this part is not run" >&2
+  touch "$OUT/emulator_gone"
+  kill -TERM $$ 2>/dev/null
+  exit 3
+}
+trap 'exit 3' TERM
 
 dump() {
   timeout 30 adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; timeout 15 adb exec-out cat /sdcard/ui.xml > "$OUT/.ui.xml"
+  [ -s "$OUT/.ui.xml" ] || emulator_gone
   # a slow emulator sometimes shows "<system app> isn't responding": wait for it (not part of the app)
   if grep -q "t responding" "$OUT/.ui.xml" 2>/dev/null; then
     local w; w=$(python3 find_node.py "$OUT/.ui.xml" "Wait")
@@ -116,6 +132,18 @@ scroll_down_to() {
 }
 # scroll_top → back to the top of the screen
 scroll_top() { local i; for i in 1 2 3 4; do adb shell input swipe 540 650 540 1500 300; sleep 0.4; done; }
+# scroll_side_to LABEL REGEX ROW_REGEX → a row that moves sideways (the kinds of My class): swipes it to the left,
+# at the height of a node of the row (ROW_REGEX), until LABEL is on screen
+scroll_side_to() {
+  local i p
+  for i in $(seq 1 8); do
+    [ -n "$(nfind "$1" "$2")" ] && return 0
+    p=$(python3 find_node.py "$OUT/.ui.xml" "row" "$3")
+    [ -n "$p" ] || { fail "no row to move for '$1'"; return 1; }
+    adb shell input swipe 900 "${p#* }" 250 "${p#* }" 400; sleep 0.6
+  done
+  fail "could not move the row to '$1'"; return 1
+}
 # into_reach LABEL → moves the row up if it sits at the bottom edge of the screen: a swipe that starts
 # there is taken by the system's gesture bar (Android 10+) and never reaches the list
 into_reach() {
@@ -234,7 +262,7 @@ seed_explanations_english() {
 
 log "API $API · $SPEC: $PARTS"
 adb install -r "$APK" || { echo "install failed"; exit 1; }
-adb logcat -c
+timeout 30 adb logcat -c
 adb shell settings put global window_animation_scale 0
 
 # 1. First start: the introduction (4 pages and the learning profile), then the main screen, keyboard down
@@ -2213,7 +2241,10 @@ back
 tab Learn
 scroll_to "My class" "^My class: .*"
 tap "My class" "^My class: .*"
-wait_for "the Lektionen" "^Lektion 1, .*" 20
+# under "continue Lektion 3" and the kinds of the book: the Lektionen may start below the first screen
+wait_for "the list" "^Search the book: a word, a question, a subject$" 20
+scroll_to "the Lektionen" "^Lektion 1, .*"
+scroll_top
 # 2.00: the search of the whole book: a word without its umlaut, a question, and where each is
 tap "search the book" "^Search the book: a word, a question, a subject$"
 type_text "madchen"
@@ -2249,18 +2280,23 @@ back
 sleep 1
 clear_field
 sleep 1
-wait_for "the Lektionen again" "^Lektion 1, .*" 5
+wait_for "the list again" "^Everything in one place$" 5
+scroll_to "the Lektionen again" "^Lektion 1, .*"
+scroll_top
 # 2.00: everything in one place: all the questions of the book, then all the verbs with a prefix
+KINDS_ROW='^(Questions|What you learn to do|Good to know|Grammar|Word groups|der|die|das|Plurals|Verbs|Verbs with a prefix|Phrases|Other) · \d+$'
 scroll_to "everything in one place" "^Everything in one place$"
 scroll_to "all the questions" "^Questions · \d+$"
 tap "all the questions" "^Questions · \d+$"
 wait_for "the questions of the whole book" "^All \d+ questions of the book.*" 10
 expect "under Lektion 1" "^Lektion 1 · .*  ·  \d+$"
-expect "a question" ".*\?$"
+expect "a question" "^.+\?\nAnswer: .*"
 shot 26u_all_questions 0.5
 back
 wait_for "back on the list" "^Everything in one place$" 5
-scroll_to "the verbs with a prefix" "^Verbs with a prefix · \d+$"
+# the kinds are one row that moves sideways
+scroll_to "the kinds" "$KINDS_ROW"
+scroll_side_to "the verbs with a prefix" "^Verbs with a prefix · \d+$" "$KINDS_ROW"
 tap "the verbs with a prefix" "^Verbs with a prefix · \d+$"
 wait_for "the verbs with a prefix of the whole book" "^All \d+ verbs of the book with a prefix.*" 10
 expect "prefixes that come off" "^Prefixes that come off$"
@@ -2270,7 +2306,8 @@ shot 26u_all_prefixes 0.5
 back
 wait_for "back on the list" "^Everything in one place$" 5
 # 2.00: every noun with its plural, by how the plural is made
-scroll_to "the plurals" "^Plurals · \d+$"
+scroll_to "the kinds" "$KINDS_ROW"
+scroll_side_to "the plurals" "^Plurals · \d+$" "$KINDS_ROW"
 tap "the plurals" "^Plurals · \d+$"
 wait_for "the plurals of the whole book" "^All \d+ nouns of the book with their plural.*" 10
 expect "the -e group" "^Add -e · \d+$"
@@ -2339,7 +2376,8 @@ sleep 1
 back
 wait_for "stop the lesson?" "^Stop this lesson\? .*" 5
 tap "Stop" "(?i)^Stop$"      # the dialog's buttons are in capitals (STOP)
-wait_for "back on the Lektion" "^Overview$" 10
+# back where the Lektion was left: at "Learn 8 new words", below its parts' tabs
+wait_for "back on the Lektion" "^(Overview|Learn \d+ new words?)$" 10
 # the word met is no longer a new word of the Lektion (and is not counted as one of the path's words of today)
 sleep 1
 scroll_top
@@ -2372,7 +2410,7 @@ style_shots() {   # $1: the choice's text, $2: the shots' name
   shot "26s_${2}_home" 1
   tab Learn
   shot "26s_${2}_learn" 1
-  scroll_to "My class" "^My class: .*" && tap "My class" "^My class: .*" && { wait_for "the Lektionen" "^Lektion 1, .*" 20; shot "26s_${2}_class" 1; back; }
+  scroll_to "My class" "^My class: .*" && tap "My class" "^My class: .*" && { wait_for "the list" "^Search the book: a word, a question, a subject$" 20; scroll_to "the Lektionen" "^Lektion 1, .*"; shot "26s_${2}_class" 1; back; }
 }
 style_shots "Notebook: calm, paper and ink" notebook
 style_shots "Three colours: one per language" colours
@@ -2436,9 +2474,10 @@ fi
 fi  # part class
 
 # 16. Crash check
-adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
+# (with a time limit: without a device, adb logcat waits for one for ever)
+timeout 60 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi
-adb logcat -d | grep -iE "AndroidRuntime|$PKG" | tail -200 > "$OUT/logcat.txt"
+timeout 60 adb logcat -d | grep -iE "AndroidRuntime|$PKG" | tail -200 > "$OUT/logcat.txt"
 
 if part update; then
 # 17. Self-update from GitHub: an old build (same key) must find the latest release, download and install it.
