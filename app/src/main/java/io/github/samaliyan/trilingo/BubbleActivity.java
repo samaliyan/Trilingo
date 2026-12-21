@@ -200,7 +200,9 @@ public final class BubbleActivity extends Activity {
             String t = Text.clean(input.getText().toString());
             Intent it = MainActivity.internal(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             if (!t.isEmpty()) it.putExtra(MainActivity.EXTRA_TEXT, t);
-            if (!t.isEmpty() && forced != null) it.putExtra(MainActivity.EXTRA_LANG, forced.code);   // read as chosen here
+            // read as chosen here (a language sent with a word: only for that word)
+            if (!t.isEmpty() && forced != null && (forcedFor == null || forcedFor.equals(t)))
+                it.putExtra(MainActivity.EXTRA_LANG, forced.code);
             startActivity(it);
             finish();
         });
@@ -240,7 +242,8 @@ public final class BubbleActivity extends Activity {
         boolean word = intent != null && intent.getStringExtra(EXTRA_WORD) != null;
         showWord(intent);
         // the text on screen read as "Auto" says now (when the clipboard brings nothing new, it stays)
-        if (wasForced && !word && input.length() > 0) translate(true);
+        // (not kept in Recent for that: the learner came to type or paste something else)
+        if (wasForced && !word && input.length() > 0) translate(false);
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {

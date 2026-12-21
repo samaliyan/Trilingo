@@ -117,7 +117,8 @@ public final class SettingsActivity extends Activity {
                                     Toast.makeText(this, R.string.tile_already, Toast.LENGTH_SHORT).show();
                                 // not added ("Don't add", or refused without asking after it was declined a few
                                 // times), or the system could not ask: how to add it by hand; added: nothing to say
-                                else if (result != android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED)
+                                else if (result != android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED
+                                        && result != android.app.StatusBarManager.TILE_ADD_REQUEST_ERROR_REQUEST_IN_PROGRESS)
                                     Toast.makeText(this, R.string.tile_add_manual, Toast.LENGTH_LONG).show();
                             });
                     return;
