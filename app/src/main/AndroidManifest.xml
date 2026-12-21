@@ -66,6 +66,7 @@
         <activity
             android:name=".TextMenuActivity"
             android:exported="true"
+            android:taskAffinity=""
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:theme="@android:style/Theme.NoDisplay">

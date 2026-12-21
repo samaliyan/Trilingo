@@ -127,7 +127,7 @@ public final class WidgetProvider extends AppWidgetProvider {
             v.setTextViewText(R.id.word0, "\u2600\u00A0" + day[1]);
             v.setTextViewText(R.id.meaning0, day[2]);
             v.setContentDescription(R.id.row0, c.getString(R.string.widget_daily_desc, day[1], day[2]));
-            v.setOnClickPendingIntent(R.id.row0, app ? open(c, day[0], dl, 19) : quick(c, day[0], 9));
+            v.setOnClickPendingIntent(R.id.row0, app ? open(c, day[0], dl, 19) : quick(c, day[0], dl, 9, null));
         } else {
             v.setViewVisibility(R.id.row0, View.GONE);
         }
@@ -142,7 +142,8 @@ public final class WidgetProvider extends AppWidgetProvider {
             v.setViewVisibility(ROWS[shown], View.VISIBLE);
             v.setTextViewText(WORDS[shown], l.query);
             v.setTextViewText(MEANINGS[shown], meaning);
-            v.setOnClickPendingIntent(ROWS[shown], app ? open(c, l.query, l.source, 20 + shown) : quick(c, l.query, shown + 1));
+            v.setOnClickPendingIntent(ROWS[shown], app ? open(c, l.query, l.source, 20 + shown) : quick(c, l.query, l.source, shown + 1, null));
+            v.setViewVisibility(MEANINGS[shown], View.VISIBLE);
             shown++;
         }
         boolean empty = shown == 0 && listRows > 0 && day == null && store.saveHistory();
@@ -153,6 +154,7 @@ public final class WidgetProvider extends AppWidgetProvider {
             v.setViewVisibility(ROWS[0], View.VISIBLE);
             v.setTextViewText(WORDS[0], hint);
             v.setTextViewText(MEANINGS[0], "");
+            v.setViewVisibility(MEANINGS[0], View.GONE);         // the hint takes the whole row
             v.setOnClickPendingIntent(ROWS[0], app ? open(c, null, 14) : quickType(c, 14));
             shown = 1;
         }
@@ -210,8 +212,14 @@ public final class WidgetProvider extends AppWidgetProvider {
      * share one PendingIntent whatever their request codes (see {@link WidgetTaps#address}).
      */
     static PendingIntent quick(Context c, String word, int requestCode, String address) {
+        return quick(c, word, null, requestCode, address);
+    }
+
+    /** As above, the word read as {@code lang} (null: found out from the word; "Gift" is English and German). */
+    static PendingIntent quick(Context c, String word, Lang lang, int requestCode, String address) {
         Intent it = new Intent(c, BubbleActivity.class).putExtra(BubbleActivity.EXTRA_WORD, word)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        if (lang != null) it.putExtra(BubbleActivity.EXTRA_LANG, lang.code);
         if (address != null) it.setData(android.net.Uri.parse(address));
         return PendingIntent.getActivity(c, 100 + requestCode, it, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }

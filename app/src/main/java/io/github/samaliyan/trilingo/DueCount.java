@@ -50,6 +50,42 @@ final class DueCount {
         return recent;
     }
 
+    private static final String PREFS = "due_count", K_RECENT = "recent";
+
+    /** A recent lookup as it is kept: its language and its text. */
+    static String recentKey(Lookup l) {
+        return (l.source == null ? "" : l.source.code) + "\t" + Text.clean(l.query);
+    }
+
+    /**
+     * The recent lookups Review takes, for the Word card: as last counted in this process, or (counted in an
+     * earlier one, which Android may have closed since) as kept on the phone; only those still in Recent (a
+     * history cleared in Settings takes them away at once). Null before any count. On the main thread.
+     */
+    static List<Lookup> recent(Context c) {
+        java.util.Set<String> keys = new java.util.HashSet<>();
+        if (words >= 0) {
+            if (recent == null) return null;
+            for (Lookup l : recent) keys.add(recentKey(l));
+        } else {
+            String kept = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(K_RECENT, null);
+            if (kept == null) return null;
+            for (String k : kept.split("\n")) if (!k.isEmpty()) keys.add(k);
+        }
+        List<Lookup> out = new ArrayList<>();
+        if (keys.isEmpty()) return out;
+        for (Lookup l : Store.history(c).items()) if (keys.remove(recentKey(l))) out.add(l);
+        return out;
+    }
+
+    /** Keeps the recent words counted, for {@link #recent(Context)} in a later process (written when they change). */
+    private static void keepRecent(Context c, List<Lookup> r) {
+        StringBuilder b = new StringBuilder();
+        if (r != null) for (Lookup l : r) b.append(recentKey(l)).append('\n');
+        android.content.SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        if (!b.toString().equals(p.getString(K_RECENT, null))) p.edit().putString(K_RECENT, b.toString()).apply();
+    }
+
     /**
      * The tab's number, what the Practice tab offers to start: the words due in the chosen scope (in all words
      * when that scope has none left), and the grammar questions; -1 while not counted.
@@ -131,14 +167,16 @@ final class DueCount {
             running = false;
             long now = System.currentTimeMillis();
             List<Lookup> before = recent;
+            boolean first = words < 0;
             recent = err != null ? null : found;
-            // the Word card takes the same recent words: drawn again when they changed
-            if (!sameWords(before, recent)) WordWidget.updateAll(app);
+            keepRecent(app, recent);
             Notebook nb = Store.notebook(app);
             words = ReviewActivity.dueFromHome(store, nb, recent, now);
             wordsAll = ReviewActivity.savedScope(store, nb).isEmpty() ? words
                     : nb.due(null, null, recent, now, Integer.MAX_VALUE).size();
             grammar = GrammarReviewActivity.plan(app).size();
+            // the Word card takes the same recent words: drawn again when they changed (or were kept from before)
+            if (first || !sameWords(before, recent)) WordWidget.updateAll(app);
             for (Listener l : new ArrayList<>(LISTENERS)) l.dueCounted();
             if (again) refresh(app);
         });

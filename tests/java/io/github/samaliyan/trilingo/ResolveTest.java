@@ -856,6 +856,29 @@ public final class ResolveTest {
         eq(Text.MENU_LINK, Text.menuKind("https://example.org/a?b=c", 6), "a link alone");
         eq(Text.MENU_LONG, Text.menuKind("see https://example.org now and then later today please", 6), "a link in a text");
         eq(Text.MENU_SHORT, Text.menuKind(null, 6), "nothing (the caller checks for empty text)");
+        eq(Text.MENU_LINK, Text.menuKind("Ein Artikel über Berlin\nhttps://example.org/berlin", 6), "a title and its link");
+        eq("https://example.org/berlin", Text.menuLink("Ein Artikel über Berlin\r\nhttps://example.org/berlin"), "the link of a title and link");
+        eq("https://example.org/x", Text.menuLink("https://example.org/x  read this"), "a link, then a few words");
+        eq("https://example.org/x", Text.menuLink("see https://example.org/x"), "a few words, then a link");
+        eq(null, Text.menuLink("read https://example.org/x and https://example.org/y"), "two links: a text");
+        eq(null, Text.menuLink("the page https://example.org/x says so"), "a link inside a text");
+        eq("https://ex.org/a", Text.menuLink("A page (https://ex.org/a)"), "a link in brackets: without the bracket");
+        eq("https://ex.org/a", Text.menuLink("Read: https://ex.org/a."), "a link ending a sentence: without its full stop");
+        eq("https://de.wikipedia.org/wiki/Bank_(Möbel)", Text.menuLink("Bank https://de.wikipedia.org/wiki/Bank_(Möbel)"),
+                "a bracket of the link itself stays");
+        eq("https://ex.org/a", Text.menuLink("«https://ex.org/a»"), "quotes around it go");
+        eq(null, Text.menuLink("https://."), "no page left: no link");
+        eq(null, Text.menuLink("Wasser"), "no link");
+        eq(null, Text.menuLink(null), "nothing");
+        StringBuilder para = new StringBuilder();
+        for (int i = 0; i < 20; i++) para.append("Wort ");
+        eq(null, Text.menuLink(para + "https://example.org/x"), "a long text ending in a link is a text");
+        eq(Text.MENU_LONG, Text.menuKind(para + "https://example.org/x", 6), "a long text ending in a link: the app");
+        StringBuilder eighty = new StringBuilder();
+        while (eighty.length() < 80) eighty.append('a');
+        eq(Text.MENU_SHORT, Text.menuKind(eighty.toString(), 6), "80 letters: still short");
+        eq(Text.MENU_LONG, Text.menuKind(eighty + "a", 6), "81 letters: long");
+        eq(Text.MENU_LONG, Text.menuKind("Hallo\r\nWelt", 6), "two lines (Windows line ends)");
         // the search widget's row: the app's word of the day, only on its day
         long today = Progress.day(now);
         String rec = WordCards.dayRecord(today, Lang.DE, "krankenwagen", "der Krankenwagen", "ambulance\nmore");

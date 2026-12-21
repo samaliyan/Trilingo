@@ -1753,8 +1753,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         boolean picturable = WordOfDay.picturable(kind);
         String cardKey = day + "|" + learning.code + "|" + word;
         // the search widget shows the same word of the day (with its article and first translation)
-        String article = noun != null ? ReviewModes.articleOf(word, Lexicon.nouns()) : null;
-        WidgetProvider.keepDayWord(this, day, learning, word, article != null ? article + " " + word : word,
+        WidgetProvider.keepDayWord(this, day, learning, word, noun != null ? withArticle(noun, word).toString() : word,
                 l == null ? "" : WidgetProvider.meaning(l, store.shownTranslations()));
         if (compact && !DayMemory.shown(store.dailyOpen(), cardKey)) return wordOfDayLine(word, learning, level, noun, cardKey);
 

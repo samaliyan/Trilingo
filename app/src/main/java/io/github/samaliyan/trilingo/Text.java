@@ -155,14 +155,50 @@ final class Text {
     static final int MENU_SHORT = 0, MENU_LONG = 1, MENU_LINK = 2;
 
     /**
-     * A link alone ({@link #MENU_LINK}), a word or short phrase of at most {@code maxWords} words on one line
-     * ({@link #MENU_SHORT}), or a longer text ({@link #MENU_LONG}).
+     * A link ({@link #MENU_LINK}: see {@link #menuLink}), a word or short phrase of at most {@code maxWords} words
+     * on one line ({@link #MENU_SHORT}), or a longer text ({@link #MENU_LONG}).
      */
     static int menuKind(String text, int maxWords) {
         String raw = text == null ? "" : text;
         String t = collapse(raw);
-        if (t.matches("(?i)https?://\\S+")) return MENU_LINK;
+        if (menuLink(raw) != null) return MENU_LINK;
         if (raw.trim().contains("\n") || t.length() > 80) return MENU_LONG;
         return t.split(" ").length <= maxWords ? MENU_SHORT : MENU_LONG;
+    }
+
+    private static final java.util.regex.Pattern LINK = java.util.regex.Pattern.compile("(?i)https?://\\S+");
+
+    /**
+     * The page a shared text is about: a link alone, or one link at the start or end of a short text, as apps
+     * share a page ("Title https://…", "Title\nhttps://…"); null for no link, two links, or a link inside a
+     * longer text (a paragraph that mentions one is a text to translate).
+     */
+    static String menuLink(String text) {
+        String t = collapse(text == null ? "" : text);
+        java.util.regex.Matcher m = LINK.matcher(t);
+        if (!m.find()) return null;
+        int a = m.start(), b = m.end();
+        if (m.find()) return null;
+        if (a != 0 && b != t.length()) return null;
+        String rest = (t.substring(0, a) + " " + t.substring(b)).trim();
+        if (rest.length() > 120 || !rest.isEmpty() && rest.split(" ").length > 15) return null;
+        // without the marks the text closes it with: "(https://…)", "Read: https://….", "«https://…»"; a
+        // bracket the link opened itself stays ("…/wiki/Berlin_(Begriffsklärung)")
+        String link = t.substring(a, b);
+        while (link.length() > 0) {
+            char last = link.charAt(link.length() - 1);
+            boolean closes = ".,;:!?\"'»”’>".indexOf(last) >= 0
+                    || last == ')' && count(link, '(') < count(link, ')')
+                    || last == ']' && count(link, '[') < count(link, ']');
+            if (!closes) break;
+            link = link.substring(0, link.length() - 1);
+        }
+        return LINK.matcher(link).matches() ? link : null;
+    }
+
+    private static int count(String s, char ch) {
+        int n = 0;
+        for (int i = 0; i < s.length(); i++) if (s.charAt(i) == ch) n++;
+        return n;
     }
 }

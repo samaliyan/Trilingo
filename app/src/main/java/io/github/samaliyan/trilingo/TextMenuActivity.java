@@ -28,22 +28,28 @@ public final class TextMenuActivity extends Activity {
         if (in == null) return;
         CharSequence cs = Intent.ACTION_PROCESS_TEXT.equals(in.getAction()) ? in.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
                 : Intent.ACTION_SEND.equals(in.getAction()) ? in.getCharSequenceExtra(Intent.EXTRA_TEXT) : null;
-        if (cs == null || Text.collapse(cs.toString()).isEmpty()) return;
+        if (cs == null || Text.collapse(cs.toString()).isEmpty()) {
+            // nothing to read (a file shared, an empty selection): the app opens, as it did before (as its own
+            // task, with its tabs: the app itself, not a screen inside the other app)
+            startActivity(new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            return;
+        }
         String text = cs.toString();
+        // in the task of the app the text came from (no NEW_TASK): Back returns there, and a lesson or review
+        // open in Trilingo is not touched
         switch (kind(text)) {
             case LINK:
                 startActivity(new Intent(this, ReaderActivity.class).setAction(Intent.ACTION_SEND).setType("text/plain")
-                        .putExtra(Intent.EXTRA_TEXT, Text.collapse(text)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                        .putExtra(Intent.EXTRA_TEXT, Text.menuLink(text)));
                 return;
             case SHORT:
+                // the small window is a task of its own (singleTask): it opens over the app the text came from
                 startActivity(new Intent(this, BubbleActivity.class).putExtra(BubbleActivity.EXTRA_WORD, Text.collapse(text))
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP));
                 return;
             default:
                 // as the text menu and Share opened the app before (the text as it came, its lines too)
-                // (no CLEAR_TOP: a lesson or review open in the app stays under it; Back returns to it)
-                Intent it = new Intent(this, MainActivity.class).setAction(in.getAction()).setType("text/plain")
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                Intent it = new Intent(this, MainActivity.class).setAction(in.getAction()).setType("text/plain");
                 if (Intent.ACTION_PROCESS_TEXT.equals(in.getAction())) it.putExtra(Intent.EXTRA_PROCESS_TEXT, text);
                 else it.putExtra(Intent.EXTRA_TEXT, text);
                 startActivity(it);

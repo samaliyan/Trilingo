@@ -528,6 +528,7 @@
     <string name="unsave_word">Remove from saved words</string>
     <string name="word_saved">Saved</string>
     <string name="word_unsaved">Removed from saved words</string>
+    <string name="bubble_unsaved">Removed from saved words. Tap the star again to put it back.</string>
     <string name="save_to">Save to</string>
     <string name="no_folder">Without a folder</string>
     <string name="no_folder_n">Without a folder  %1$d</string>

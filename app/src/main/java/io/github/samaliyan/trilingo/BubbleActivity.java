@@ -52,10 +52,17 @@ public final class BubbleActivity extends Activity {
     static final String EXTRA_TYPE = "type";
     /** From a word on the widget: its translation right here, over the home screen. */
     static final String EXTRA_WORD = "word";
+    /** With {@link #EXTRA_WORD}: the language the word is in (its code); none: found out from the word. */
+    static final String EXTRA_LANG = "lang";
     private volatile int generation;
     private final Runnable typed = () -> translate(false);
     /** The language the text is read as (the chip in the header); null: found out from the text. */
     private Lang forced;
+    /**
+     * The text a language came with (a widget's row: "Gift" in German); null when chosen on the chip. A language
+     * sent with a word is for that word: what is typed next is read in any language again.
+     */
+    private String forcedFor;
     private TextView langChip;
     private ImageButton star;
     /** The text {@link #shown} was looked up for, and the lookup last kept in Recent. */
@@ -65,6 +72,10 @@ public final class BubbleActivity extends Activity {
     private final Runnable keepIdle = this::keepShown;
     private int keyboardRequest;
     private boolean keyboardUp;
+    /** The word last taken out of the saved words with the star: a second tap on it puts it back as it was. */
+    private Notebook.Removed unsaved;
+    /** The folder list the star opened, closed with the window. */
+    private android.app.AlertDialog folderDialog;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -98,12 +109,20 @@ public final class BubbleActivity extends Activity {
         langChip.setPadding(ui.dp(12), 0, ui.dp(12), 0);
         langChip.setOnClickListener(v -> {
             forced = forced == null ? Lang.EN : forced == Lang.EN ? Lang.DE : forced == Lang.DE ? Lang.FA : null;
+            forcedFor = null;                    // chosen here: kept for what is typed next
             showLang();
             handler.removeCallbacks(typed);
             translate(false);
         });
+        // a finger-sized target (48dp), the chip drawn 36dp high inside it
+        langChip.setMinHeight(ui.dp(48));
+        langChip.setBackground(ui.touchInset(ui.ripple(ui.round(ui.accentSoft, 16), 16), 0, 6));
+        if (saved != null) {
+            forced = Lang.of(saved.getString("forced"));                   // the language chosen stays on a turn
+            forcedFor = saved.getString("forcedFor");
+        }
         showLang();
-        head.addView(langChip, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40)));
+        head.addView(langChip, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
         head.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
         // Save, as the app's star: a word looked up over another app goes into the saved words at once
         star = ui.iconButton(Icons.Kind.STAR, ui.sub, getString(R.string.save_word));
@@ -178,10 +197,10 @@ public final class BubbleActivity extends Activity {
 
         TextView open = ui.pill(getString(R.string.open_in_app), false);
         open.setOnClickListener(v -> {
-            handler.removeCallbacks(keepIdle);
             String t = Text.clean(input.getText().toString());
             Intent it = MainActivity.internal(this).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
             if (!t.isEmpty()) it.putExtra(MainActivity.EXTRA_TEXT, t);
+            if (!t.isEmpty() && forced != null) it.putExtra(MainActivity.EXTRA_LANG, forced.code);   // read as chosen here
             startActivity(it);
             finish();
         });
@@ -213,14 +232,34 @@ public final class BubbleActivity extends Activity {
         super.onNewIntent(intent);
         setIntent(intent);
         readClipboard = false;               // opened again from the bubble: read what is copied now
+        // new text from outside is read anew (a language chosen for "Gift" is not the one of the next word)
+        boolean wasForced = forced != null;
+        forced = null;
+        forcedFor = null;
+        showLang();
+        boolean word = intent != null && intent.getStringExtra(EXTRA_WORD) != null;
         showWord(intent);
+        // the text on screen read as "Auto" says now (when the clipboard brings nothing new, it stays)
+        if (wasForced && !word && input.length() > 0) translate(true);
     }
 
-    /** A word sent from the widget is translated at once (and what is copied is not read in). */
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (forced != null) out.putString("forced", forced.code);
+        if (forcedFor != null) out.putString("forcedFor", forcedFor);
+    }
+
+    /** A word sent from the widget is translated at once (and what is copied is not read in), in its language if sent. */
     private void showWord(Intent it) {
         String w = it == null ? null : it.getStringExtra(EXTRA_WORD);
         if (w == null || Text.clean(w).isEmpty()) return;
         readClipboard = true;
+        Lang l = Lang.of(it.getStringExtra(EXTRA_LANG));
+        if (l != null) {
+            forced = l;
+            forcedFor = Text.clean(w);
+            showLang();
+        }
         setText(Text.clean(w));
     }
 
@@ -246,11 +285,12 @@ public final class BubbleActivity extends Activity {
         input.requestFocus();
         int req = ++keyboardRequest;
         keyboardUp = false;
-        for (int ms : new int[]{0, 300, 800, 1500, 2500, 4000}) input.postDelayed(() -> askKeyboard(req), ms);
+        // on the screen's handler: cleared with the screen (onDestroy), also on a turn
+        for (int ms : new int[]{0, 300, 800, 1500, 2500, 4000}) handler.postDelayed(() -> askKeyboard(req), ms);
     }
 
     private void askKeyboard(int req) {
-        if (isFinishing() || req != keyboardRequest || keyboardUp || !input.hasFocus()) return;
+        if (isFinishing() || isDestroyed() || req != keyboardRequest || keyboardUp || !input.hasFocus()) return;
         if (keyboardVisible()) {
             keyboardUp = true;
             return;
@@ -291,6 +331,7 @@ public final class BubbleActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        if (folderDialog != null && folderDialog.isShowing()) folderDialog.dismiss();   // not a leaked window
         handler.removeCallbacksAndMessages(null);
         generation++;
         engine.shutdown();
@@ -327,7 +368,14 @@ public final class BubbleActivity extends Activity {
     }
 
     private void translate(boolean save) {
+        // a reading still waiting to be kept is not kept: another one takes its place now (the chip, Search)
+        handler.removeCallbacks(keepIdle);
         String typed = Text.clean(input.getText().toString());
+        if (forcedFor != null && !forcedFor.equals(typed)) {
+            forced = null;                       // the language sent with a word: not for what is typed after it
+            forcedFor = null;
+            showLang();
+        }
         int g = ++generation;
         // the same reading as the main screen: numbers, umlauts, compound typos, language (or the one chosen)
         Resolver.Prepared prep = Lexicon.resolver().prepare(typed, forced, null);
@@ -436,10 +484,22 @@ public final class BubbleActivity extends Activity {
         if (word == null) return;
         Notebook nb = Store.notebook(this);
         if (nb.isSaved(l.source, word)) {
-            nb.remove(l.source, word, System.currentTimeMillis());
-            Toast.makeText(this, R.string.word_unsaved, Toast.LENGTH_SHORT).show();
+            // taken out; a second tap on the star puts it back as it was (its folder, meaning and reviews)
+            unsaved = nb.remove(l.source, word, System.currentTimeMillis());
+            Toast.makeText(this, R.string.bubble_unsaved, Toast.LENGTH_SHORT).show();
             WidgetProvider.updateAll(this);
             showStar();
+            return;
+        }
+        Notebook.Removed back = unsaved;
+        unsaved = null;
+        if (back != null && back.card != null && back.card.lang == l.source && word.equalsIgnoreCase(back.card.word)) {
+            nb.undoRemove(back);
+            keepShown();
+            WidgetProvider.updateAll(this);
+            Toast.makeText(this, R.string.word_saved, Toast.LENGTH_SHORT).show();
+            showStar();
+            Feel.pop(star);
             return;
         }
         java.util.List<String> folders = nb.folders();
@@ -447,12 +507,19 @@ public final class BubbleActivity extends Activity {
             saveIn(nb, l, word, "");
             return;
         }
-        FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> saveIn(nb, l, word, f));
+        folderDialog = FolderPicker.choose(this, ui, nb, getString(R.string.save_to), "", f -> saveIn(nb, l, word, f));
     }
 
     private void saveIn(Notebook nb, Lookup l, String word, String folder) {
         if (isFinishing()) return;
-        nb.save(l.source, word, Notebook.summary(l), folder, System.currentTimeMillis());
+        // the word still on screen (its online meaning may have come in while the folders were open: saved with it)
+        Lookup now = shown;
+        String nowWord = now == null ? null : savedWord(now);
+        if (now == null || now.source != l.source || nowWord == null || !nowWord.equalsIgnoreCase(word)) {
+            showStar();                  // another word is on screen now: the star is for that one
+            return;
+        }
+        nb.save(now.source, nowWord, Notebook.summary(now), folder, System.currentTimeMillis());
         keepShown();                     // a saved word is in Recent too
         WidgetProvider.updateAll(this);
         Toast.makeText(this, folder.isEmpty() ? getString(R.string.word_saved) : getString(R.string.saved_to, folder),
@@ -482,10 +549,13 @@ public final class BubbleActivity extends Activity {
 
     /** As above, for the text already shown (the voice has answered: the speakers come). */
     private void show(Lookup l, String head) {
+        boolean other = shown != l;
         shown = l;
         shownHead = head;
         showStar();
         results.removeAllViews();
+        // a new result from its top (a long one scrolled down stayed scrolled)
+        if (other && results.getParent() instanceof android.widget.ScrollView) ((android.widget.ScrollView) results.getParent()).scrollTo(0, 0);
         // "From German · das Wasser" with a speaker for the word itself (a German noun with its article)
         LinearLayout fromRow = new LinearLayout(this);
         fromRow.setGravity(Gravity.CENTER_VERTICAL);

@@ -2,15 +2,16 @@
 
 ## 1.98 — 2026-12-21
 
-- **Save in the small window**: the window over the home screen, the bubble and the text menu has a star. A word looked up over another app is saved at once (in a folder when you have folders).
+- **Save in the small window**: the window over the home screen, the bubble and the text menu has a star. A word looked up over another app is saved at once (in a folder when you have folders). Tapping the star again removes it, and one more tap puts it back with its progress.
 - **The language to read it as**: "Auto ▾" in the small window switches to English, German or Persian, for words that are in more than one ("Gift", "also", "Rock").
 - **Hear the word itself**: a speaker next to "From German · das Wasser". German nouns come with their article in its colour.
 - **Words looked up in the small window go into Recent**, as in the app: when the window closes, or once a result has stayed a moment. They come back on the widget and in the review of recent words.
 - **Long results scroll** in the small window, and "Open in Trilingo" stays in reach.
-- **The text menu and Share open the small window** over the app you are reading in, for a word or a short phrase. A shared link opens in the Reader. A longer text opens the app, as before.
+- **The text menu and Share open the small window** over the app you are reading in, for a word or a short phrase. A shared link (alone, or with a short title) opens in the Reader. A longer text opens the app, as before, and an open lesson behind it stays where it was.
 - **The keyboard comes up on Android 8** when the widget's search bar opens the small window. Its hint says "Type a word".
 - **Tap the Word card to turn it over**: it asks "Do you know what it means?", a tap shows the answer, then Again or Good, the labels Review uses. Tapping the big word no longer opens a window with the answer. Once turned, a tap opens the word.
 - **The Word card counts as Review does**: the folder or language chosen for Review, and the recent words Review takes. The widgets are redrawn when you leave the app, so the card no longer shows a word already answered.
+- **The Word card keeps the recent words** Review takes after Android closes the app, and drops them at once when Recent is cleared.
 - **The Word card's other states**: a meaning-first card says "→ German". An empty card says "No saved words yet" with "Find words to save". When all are done it says "All done ✓ · extra practice". A low card (two rows) drops its title and shows the answer in the word's place.
 - **The Word card's colours**: the buttons are readable in dark mode (dark text on the light blue), and follow Widget colours when it is set to Light or Dark. The answer is in the word's colour, not grey.
 - **The search widget**: the cut-off "word of the day" in the search bar is gone. A taller widget shows the app's word of the day, the same as on Translate's home page, as a row you can tap. Rows are taller (40 dp), Persian meanings line up on the right, and an empty widget says "Words you look up appear here".

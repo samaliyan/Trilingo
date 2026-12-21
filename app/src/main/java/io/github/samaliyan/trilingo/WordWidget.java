@@ -102,12 +102,13 @@ public final class WordWidget extends AppWidgetProvider {
 
     /**
      * The words due as Review from Practice takes them: of the scope chosen there, with the recent words when
-     * Review takes them (as the app last counted them: {@link DueCount#recent}; before any count, none).
+     * Review takes them (as the app last counted them, in this process or an earlier one: {@link
+     * DueCount#recent(Context)}; before any count, none).
      */
     static java.util.List<Notebook.Card> queue(Context c, Notebook nb, long now) {
         Store store = new Store(c);
         String sc = ReviewActivity.savedScope(store, nb);
-        java.util.List<Lookup> recent = store.reviewRecent() ? ReviewActivity.recentFor(sc, DueCount.recent()) : null;
+        java.util.List<Lookup> recent = store.reviewRecent() ? ReviewActivity.recentFor(sc, DueCount.recent(c)) : null;
         return WordCards.queue(nb, ReviewActivity.scopeFolder(sc), ReviewActivity.scopeLang(sc), recent, now);
     }
 
@@ -130,9 +131,14 @@ public final class WordWidget extends AppWidgetProvider {
                 m.updateAppWidget(id, new RemoteViews(map));
                 return;
             }
+            // before Android 12 launchers give the portrait size as MIN_WIDTH x MAX_HEIGHT and the landscape
+            // one as MAX_WIDTH x MIN_HEIGHT: a card for each, the launcher shows the one of the way the phone is
+            // held (also when it is turned later, with no update)
             android.os.Bundle o = m.getAppWidgetOptions(id);
-            int h = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
-            m.updateAppWidget(id, views(c, id, pick, shown, h > 0 && h < COMPACT_BELOW_DP));
+            int portrait = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+            int landscape = o == null ? 0 : o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0);
+            m.updateAppWidget(id, new RemoteViews(views(c, id, pick, shown, landscape > 0 && landscape < COMPACT_BELOW_DP),
+                    views(c, id, pick, shown, portrait > 0 && portrait < COMPACT_BELOW_DP)));
         } catch (RuntimeException e) {
             // A launcher that rejects an update must not crash the app; the next change will try again.
         }
@@ -148,10 +154,10 @@ public final class WordWidget extends AppWidgetProvider {
     static RemoteViews views(Context c, int id, WordCards.Pick pick, boolean shown, boolean compact) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_card);
         boolean dark = dark(c);
-        if (compact) {
-            v.setViewVisibility(R.id.card_head, View.GONE);
-            v.setTextViewTextSize(R.id.card_word, android.util.TypedValue.COMPLEX_UNIT_SP, 20);
-        }
+        // every view's every property set on each path: a launcher applies a new card onto the views it shows
+        // (the same layout), so what one card set (compact, a click) would otherwise stay for the next
+        v.setViewVisibility(R.id.card_head, compact ? View.GONE : View.VISIBLE);
+        v.setTextViewTextSize(R.id.card_word, android.util.TypedValue.COMPLEX_UNIT_SP, compact ? 20 : 24);
         if (pick.card == null) {
             // nothing saved, nothing looked up: what the card is for, and one button to find words (the whole
             // card opens the app too)
@@ -164,7 +170,10 @@ public final class WordWidget extends AppWidgetProvider {
             PendingIntent open = WidgetProvider.open(c, null, null, 200, WidgetTaps.address(id, "open", null));
             v.setOnClickPendingIntent(android.R.id.background, open);
             v.setOnClickPendingIntent(R.id.card_word, open);
+            v.setOnClickPendingIntent(R.id.card_hint, open);
+            v.setOnClickPendingIntent(R.id.card_back, open);
             v.setOnClickPendingIntent(R.id.card_show, open);
+            v.setContentDescription(R.id.card_word, c.getString(R.string.widget_card_none));
             v.setTextViewText(R.id.card_show, c.getString(R.string.widget_card_find));
             if (compact) v.setViewVisibility(R.id.card_hint, View.GONE);
             buttons(v, true, false, false);
@@ -197,19 +206,24 @@ public final class WordWidget extends AppWidgetProvider {
             back = b;
         }
         v.setTextViewText(R.id.card_back, back);
-        v.setTextViewText(R.id.card_hint, c.getString(R.string.review_think));
+        v.setTextViewText(R.id.card_hint, c.getString(reversed ? R.string.rm_which_word : R.string.review_think));
         v.setViewVisibility(R.id.card_back, shown && !compact ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.card_hint, shown || compact ? View.GONE : View.VISIBLE);
-        if (compact && shown) v.setTextViewText(R.id.card_word, reversed ? word : card.back);
-        v.setContentDescription(R.id.card_word, (reversed ? meaning : spoken) + ", " + card.lang.label);
+        // compact and turned: the answer in the word's place, one line of it (the meaning shown on the card's
+        // front when it is reversed), and said so
+        CharSequence answer = reversed ? word : WordQuiz.shown(card.back);
+        if (compact && shown) v.setTextViewText(R.id.card_word, answer);
+        v.setContentDescription(R.id.card_word, compact && shown ? (reversed ? spoken : answer.toString())
+                : (reversed ? meaning : spoken) + ", " + card.lang.label);
         String key = card.key();
         // the card itself turns over (as a paper card, AnkiDroid or Quizlet): tapping the big word no longer
         // opens it with its answer in a window; once turned, a tap on it opens the word
         // (each widget's own address: request codes alone made two widgets share one and show each other's word)
         PendingIntent openWord = new Store(c).widgetOpens() == Store.WIDGET_APP
                 ? WidgetProvider.open(c, card.word, card.lang, 300, WidgetTaps.address(id, "word", null))
-                : WidgetProvider.quick(c, card.word, 300, WidgetTaps.address(id, "quick", null));
+                : WidgetProvider.quick(c, card.word, card.lang, 300, WidgetTaps.address(id, "quick", null));
         PendingIntent turn = action(c, ACTION_SHOW, id, key);
+        v.setOnClickPendingIntent(android.R.id.background, shown ? openWord : turn);
         v.setOnClickPendingIntent(R.id.card_word, shown ? openWord : turn);
         v.setOnClickPendingIntent(R.id.card_hint, turn);
         v.setOnClickPendingIntent(R.id.card_back, openWord);
