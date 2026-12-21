@@ -58,8 +58,12 @@ open_app() { adb shell am start -a io.github.samaliyan.trilingo.OPEN -f 0x140000
 type_text() {
   local want="${1//%s/ }" got n before c
   dump; before=$(python3 focused_text.py "$OUT/.ui.xml")
+  # spaces as %s and the whole text in single quotes for the phone's shell: a bare space ends the text
+  # ("Hallo Karim, …" typed only "Hallo"), and ? or * would be file patterns there
+  local send="${1// /%s}"
+  send="${send//\'/\'\\\'\'}"
   for try in 1 2 3; do
-    adb shell input text "$1"
+    adb shell "input text '$send'"
     # a slow emulator may still be typing: read the field until it shows the text or stops changing
     local prev="" k
     for k in 1 2 3 4 5 6 7 8; do
@@ -585,8 +589,10 @@ else
   scroll_to "a lesson's circle not started" "^Lesson \d+, not started$" && log "ok: a lesson's circle says not started"
 fi
 scroll_top                # the done lesson may sit far below the next one
+scroll_top
 [ -z "$LESSON_PASSED" ] && expect_not "no lesson done yet" "^Lesson \d+, (done|mastered).*"
-scroll_to "the next lesson's circle" "^Lesson \d+, your next lesson$" && log "ok: the next lesson's circle says so"
+# the lesson to go on with: the one in progress (Learn's A2 lesson, opened above), far below the 55 of A1
+scroll_down_to "the next lesson's circle" "^Lesson \d+, your next lesson$" && log "ok: the next lesson's circle says so"
 back                     # reference → Practice
 # Find my level is in Me › Level (and in Learn while little is done); its result is the learner's level
 tab Me
@@ -1895,7 +1901,7 @@ tap "Conversations" "^Conversations$"
 sleep 1.5
 scroll_down_to "conversation list" "^Making an appointment by phone$"
 tap "Making an appointment by phone" "^Making an appointment by phone$"
-wait_for "conversation" "^Tap a line to see its meaning\.$" 8
+wait_for "conversation" "^Tap a word to see its meaning, or tap next to the words .*" 8
 tap "Listen to all" "^(Listen to all|LISTEN TO ALL)$"
 sleep 2
 tap_any "Stop" "STOP"
