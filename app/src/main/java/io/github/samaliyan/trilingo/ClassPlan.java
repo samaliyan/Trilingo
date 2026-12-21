@@ -331,6 +331,15 @@ final class ClassPlan {
         return out;
     }
 
+    /**
+     * Whether Learn holds the word's letters (its course key, without regard to case) for another word spelled the
+     * same but for capitals ("Leben" met from the dictionary: the verb "leben" cannot be met under them).
+     */
+    static boolean taken(Course course, ClassBook.Word w) {
+        Course.WordState s = course.state(Lang.DE, key(w));
+        return s != null && !fits(w, s.word);
+    }
+
     /** The words not met yet ({@link #NEW}), each once. */
     static List<ClassBook.Word> newWords(List<ClassBook.Word> words, ToIntFunction<ClassBook.Word> status) {
         List<ClassBook.Word> out = new ArrayList<>();

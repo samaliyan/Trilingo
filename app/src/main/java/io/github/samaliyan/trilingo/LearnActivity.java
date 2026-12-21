@@ -391,16 +391,21 @@ public final class LearnActivity extends Activity {
         return Profile.level(this, lang());
     }
 
-    /** The level's words once worked out ({@link #withEntries}); empty before. */
-    /** The words the choices of a question come from: the Lektion's in a class lesson, else the level's. */
+    /** The words the choices of a question come from: the Lektion's in a class lesson (made once), else the level's. */
     private List<Course.Entry> choicesFrom() {
         if (classLektion == 0) return entries();
-        ClassBook.Lektion k = ClassActivity.lektionOf(classLektion);
-        List<Course.Entry> pool = new ArrayList<>();
-        if (k != null) for (ClassBook.Word w : k.words) pool.add(classEntry(w));
-        return pool;
+        if (classPool == null) {
+            ClassBook.Lektion k = ClassActivity.lektionOf(classLektion);
+            if (k == null) return new ArrayList<>();
+            classPool = new ArrayList<>();
+            for (ClassBook.Word w : k.words) classPool.add(classEntry(w));
+        }
+        return classPool;
     }
 
+    private List<Course.Entry> classPool;
+
+    /** The level's words once worked out ({@link #withEntries}); empty before. */
     private List<Course.Entry> entries() {
         List<Course.Entry> e = ENTRIES.get(lang().code + level());
         return e == null ? new ArrayList<>() : e;

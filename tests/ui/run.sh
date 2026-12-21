@@ -2124,7 +2124,7 @@ wait_for "back on the Lektion" "^Overview$" 10
 # the word met is no longer a new word of the Lektion (and is not counted as one of the path's words of today)
 sleep 1
 scroll_top
-scroll_to "Before class" "^(Learn the new words?: \d+ left|No new words left: you have met them all)$" quiet
+scroll_to "Before class" "^(Learn the new words?: \d+ left|No new words left to learn)$" quiet
 left_after=$(grep -oE 'Learn the new words?: [0-9]+ left' "$OUT/.ui.xml" | grep -oE '[0-9]+' | head -1)
 if [ -n "$left_before" ] && [ "$left_before" -gt 1 ]; then
   [ "${left_after:-x}" = "$((left_before - 1))" ] && log "ok: one word fewer to learn ($left_before → $left_after)" \

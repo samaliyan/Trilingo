@@ -107,24 +107,18 @@ public final class ClassActivity extends Activity {
     }
 
     /**
-     * Where the learner is with a word ({@link ClassPlan#status}): the course (Learn) and the saved words, under
-     * any of the word's spellings ({@link ClassPlan#forms}: "Name", "der Name"; "sich freuen", "freuen").
-     */
-    /**
      * The Lektion's words Learn can still teach, in the plan's order ({@link ClassPlan#toLearn}): what "Learn N new
      * words" counts and the lesson takes. Not a word whose letters Learn holds for another word ("Leben" met,
      * "leben" not).
      */
     static List<ClassBook.Word> toLearn(Course course, Notebook nb, List<ClassBook.Word> words) {
-        return ClassPlan.toLearn(words, w -> status(course, nb, w), w -> taken(course, w));
+        return ClassPlan.toLearn(words, w -> status(course, nb, w), w -> ClassPlan.taken(course, w));
     }
 
-    /** Whether Learn holds the word's letters for another word of the same spelling but for capitals. */
-    static boolean taken(Course course, ClassBook.Word w) {
-        Course.WordState s = course.state(Lang.DE, ClassPlan.key(w));
-        return s != null && !ClassPlan.fits(w, s.word);
-    }
-
+    /**
+     * Where the learner is with a word ({@link ClassPlan#status}): the course (Learn) and the saved words, under
+     * any of the word's spellings ({@link ClassPlan#forms}: "Name", "der Name"; "sich freuen", "freuen").
+     */
     static int status(Course course, Notebook nb, ClassBook.Word w) {
         int stage = -1;
         for (String f : ClassPlan.forms(w)) {
@@ -691,7 +685,7 @@ public final class ClassActivity extends Activity {
         }
 
         // the overview: before class (the new words, the first grammar lesson), after class, then the two actions
-        ClassPlan.Before before = ClassPlan.before(k, this::status, gp::done, w -> taken(course, w));
+        ClassPlan.Before before = ClassPlan.before(k, this::status, gp::done, w -> ClassPlan.taken(course, w));
         LinearLayout bb = box(ui.surface);
         bb.addView(heading(getString(R.string.class_before)), Page.full(0, ui.dp(6)));
         bb.addView(stepRow(before.newWords > 0
@@ -793,6 +787,10 @@ public final class ClassActivity extends Activity {
             if (toLearn(course, nb, k.words).isEmpty()) showPart(WORDS);
             else learnNow(k);
         }));
+        else {
+            learn.setClickable(false);
+            learn.setFocusable(false);
+        }
         actions.addView(learn, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         LinearLayout quizMe = ui.actionPill(Icons.Kind.CARDS, getString(R.string.class_quiz_me));
         quizMe.setOnClickListener(Ui.once(v -> startQuiz()));

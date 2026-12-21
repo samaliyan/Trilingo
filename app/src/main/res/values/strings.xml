@@ -1616,7 +1616,7 @@
         <item quantity="one">Learn the new word: %d left</item>
         <item quantity="other">Learn the new words: %d left</item>
     </plurals>
-    <string name="class_before_words_done">No new words left: you have met them all</string>
+    <string name="class_before_words_done">No new words left to learn</string>
     <string name="class_before_grammar">Read the grammar: %1$s</string>
     <plurals name="class_after_review">
         <item quantity="one">Review this Lektion\'s folder: %d word due</item>

@@ -736,13 +736,13 @@ public final class ClassPlanTest {
         ok(noun.shared && verb.shared, "both marked as sharing their spelling");
         Course c2 = new Course(null);
         c2.adopt(Lang.DE, "Leben", "das Leben", "life", true, false);
-        java.util.function.Predicate<ClassBook.Word> taken = w -> {
-            Course.WordState s2 = c2.state(Lang.DE, ClassPlan.key(w));
-            return s2 != null && !ClassPlan.fits(w, s2.word);
-        };
+        java.util.function.Predicate<ClassBook.Word> taken = w -> ClassPlan.taken(c2, w);
         ok(taken.test(verb) && !taken.test(noun), "the verb's letters are taken by the noun, the noun's are not");
-        List<ClassBook.Word> left = ClassPlan.toLearn(two.words, w -> ClassPlan.NEW, taken);
-        ok(!left.contains(verb) && left.contains(noun), "to learn: not the verb");
+        // the noun is learning now (met as "Leben"), the other two not met
+        List<ClassBook.Word> left = ClassPlan.toLearn(two.words, w -> w == noun ? ClassPlan.LEARNING : ClassPlan.NEW, taken);
+        eq(1, left.size(), "to learn: only hallo (the noun is being learned, the verb's letters are taken)");
+        ok(!left.contains(verb) && !left.contains(noun), "to learn: neither the verb nor the noun");
+        ok(ClassPlan.toLearn(two.words, w -> ClassPlan.NEW, taken).contains(noun), "a noun not met yet is to learn");
         List<Course.Entry> entries = new ArrayList<>();
         for (ClassBook.Word w : left) entries.add(ClassPlan.entry(w, !w.article().isEmpty(), false));
         List<Course.Exercise> taught = c2.newWordsLesson(Lang.DE, entries, entries, 1000L, rnd);
