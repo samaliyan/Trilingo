@@ -236,6 +236,52 @@ final class Notebook {
 
     /** As {@link #unsave}; returns what was done (null: the word was not there), for {@link #undoRemove}. */
     Removed remove(Lang l, String word, long now) {
+        return remove(l, word, now, true);
+    }
+
+    /** Several words removed (selected in Saved words), the file written once; for {@link #undoRemoveAll}. */
+    List<Removed> removeAll(List<Card> words, long now) {
+        List<Removed> out = new ArrayList<>();
+        for (Card c : words) {
+            Removed r = remove(c.lang, c.word, now, false);
+            if (r != null) out.add(r);
+        }
+        save();
+        return out;
+    }
+
+    /** Undoes {@link #removeAll}, the file written once. */
+    void undoRemoveAll(List<Removed> removed) {
+        for (Removed r : removed) undoRemove(r, false);
+        save();
+    }
+
+    /** Several saved words moved to {@code folder} ("" none), the file written once; returns how many. */
+    int moveAll(List<Card> words, String folder) {
+        String f = folder == null ? "" : Text.clean(folder);
+        int n = 0;
+        for (Card w : words) {
+            Card c = get(w.lang, w.word);
+            if (c == null || !c.saved) continue;
+            c.folder = f;
+            n++;
+        }
+        if (!f.isEmpty() && !folders.contains(f)) folders.add(f);
+        save();
+        return n;
+    }
+
+    /** The meaning of a saved word, as the learner wrote it (a wrong or empty one put right). */
+    boolean editBack(Lang l, String word, String back) {
+        Card c = get(l, word);
+        String b = back == null ? "" : back.trim();
+        if (c == null || b.isEmpty() || b.equals(c.back)) return false;
+        c.back = b;
+        save();
+        return true;
+    }
+
+    private Removed remove(Lang l, String word, long now, boolean write) {
         Card c = get(l, word);
         if (c == null) return null;
         // a word saved today and taken back is no new word of today (a star tapped twice counts once at most)
@@ -247,7 +293,7 @@ final class Notebook {
         Removed r = new Removed(c, c.saved, uncounted, c.reps == 0, on, now);
         c.saved = false;
         if (c.reps == 0) cards.remove(c.key());
-        save();
+        if (write) save();
         return r;
     }
 
@@ -256,6 +302,10 @@ final class Notebook {
      * time (an old word was never taken from today's count; a word of today gets back the one taken).
      */
     void undoRemove(Removed r) {
+        undoRemove(r, true);
+    }
+
+    private void undoRemove(Removed r, boolean write) {
         if (r == null) return;
         Card c = r.card;
         Card now = cards.get(c.key());
@@ -275,7 +325,7 @@ final class Notebook {
         if (now.saved && !now.folder.isEmpty() && !folders.contains(now.folder)) folders.add(now.folder);
         if (r.uncounted) progress.add(r.at, Progress.SAVED, 1);
         if (r.savedOnDay != null) savedOn.put(c.key(), r.savedOnDay);
-        save();
+        if (write) save();
     }
 
     private Card cardFor(Lang l, String word, String back, long now) {
@@ -687,6 +737,15 @@ final class Notebook {
         x.last = c.last;
         x.due = c.due;
         return x;
+    }
+
+    /** "40 min", "5 h", "5 days", "2 months": how far ahead {@code ms} is. */
+    static String whenText(long ms) {
+        if (ms >= 60 * MINUTE && ms < DAY) {                       // "5 h", not "300 min"
+            long h = Math.round((double) ms / (60 * MINUTE));
+            return h >= 24 ? "1 day" : h + " h";
+        }
+        return when(ms);
     }
 
     private static String when(long ms) {

@@ -34,6 +34,13 @@ public final class UxTest {
         forecastByScope();
         reviewLesson();
         drillBorrowsLevelWords();
+        try {
+            classWordsAreA1();
+            savedWordsTogether();
+            whenItComesBack();
+        } catch (java.io.IOException e) {
+            ok(false, "files: " + e);
+        }
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -253,5 +260,53 @@ public final class UxTest {
         Course.WordState met = c.adopt(c.candidate(Lang.DE, "Stuhl", "der Stuhl", "chair", true, false));
         Course.WordState again = c.visitor(Lang.DE, new Course.Entry("Stuhl", "der Stuhl", "chair", true, false));
         ok(again == met && !again.visitor, "a met word: the course's own");
+    }
+
+    /**
+     * 1.97: the German levels put basic A1 words at B1 to C1 (Banane B2, Februar B2, dreizehn C1, Fahrkarte C1),
+     * which coloured them "above your level" in the Reader and in Words from a text. The class plan's words and
+     * a few everyday ones are A1 now.
+     */
+    static void classWordsAreA1() throws java.io.IOException {
+        Levels de = Levels.read(new java.io.FileInputStream("app/src/main/assets/levels_de.txt"));
+        for (String w : new String[]{"Bahnhof", "Banane", "Februar", "dreizehn", "Brötchen", "Fahrkarte", "Apotheke",
+                "Ausgang", "Eingang", "Haltestelle", "Supermarkt", "Flughafen", "braun", "Freizeit"})
+            eq("A1", de.of(w, Lang.DE, null), "A1: " + w);
+        eq("C1", de.of("abbekommen", Lang.DE, null), "other words keep their level");
+    }
+
+    /** 1.97: Saved words moves and removes selected words at once (one Undo for all), and a meaning is edited. */
+    static void savedWordsTogether() throws java.io.IOException {
+        java.io.File dir = java.nio.file.Files.createTempDirectory("trilingo-sel").toFile();
+        java.io.File file = new java.io.File(dir, "notebook.json");
+        Notebook nb = new Notebook(file);
+        for (String w : new String[]{"Hund", "Katze", "Maus"}) nb.save(Lang.DE, w, w.toLowerCase(), "", 1_000);
+        List<Notebook.Card> two = Arrays.asList(nb.get(Lang.DE, "Hund"), nb.get(Lang.DE, "Katze"));
+        eq(2, nb.moveAll(two, "Tiere"), "two moved");
+        eq(2, nb.count("Tiere"), "in the folder");
+        ok(nb.folders().contains("Tiere"), "the folder is made");
+        eq(2, new Notebook(file).count("Tiere"), "and written");
+        List<Notebook.Removed> gone = nb.removeAll(two, 2_000);
+        eq(2, gone.size(), "two removed");
+        eq(1, nb.count(null), "one left");
+        eq(1, new Notebook(file).count(null), "written once for all");
+        nb.undoRemoveAll(gone);
+        eq(3, nb.count(null), "Undo puts both back");
+        eq("Tiere", nb.get(Lang.DE, "Hund").folder, "in their folder");
+        eq(2, new Notebook(file).count("Tiere"), "and written");
+        ok(nb.editBack(Lang.DE, "Maus", "mouse · موش"), "a meaning edited");
+        eq("mouse · موش", new Notebook(file).get(Lang.DE, "Maus").back, "kept");
+        ok(!nb.editBack(Lang.DE, "Maus", "  "), "an empty meaning is not taken");
+    }
+
+    /** The line under a saved word: minutes, then hours, then days and months. */
+    static void whenItComesBack() {
+        long min = 60_000L, hour = 60 * min, day = 24 * hour;
+        eq("40 min", Notebook.whenText(40 * min), "minutes");
+        eq("5 h", Notebook.whenText(5 * hour), "hours, not 300 min");
+        eq("1 h", Notebook.whenText(61 * min), "an hour");
+        eq("1 day", Notebook.whenText(day - min), "almost a day");
+        eq("3 days", Notebook.whenText(3 * day), "days");
+        eq("2 months", Notebook.whenText(60 * day), "months");
     }
 }

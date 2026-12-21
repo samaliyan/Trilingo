@@ -22,8 +22,9 @@ import java.util.Locale;
 
 /**
  * A word tapped in a story or a phrase: its dictionary form and meaning from the built-in dictionary (no
- * network, at once), with Listen, Save (to a folder of the notebook) and Open in Translate for everything
- * else (examples, pictures, the grammar).
+ * network, at once; a word it lacks is looked up online in the sheet), with Listen, Save (to a folder of the
+ * notebook, any word), Translate sentence and Open in Translate for everything else (examples, pictures,
+ * the grammar).
  */
 final class WordSheet {
     private WordSheet() {
@@ -119,18 +120,20 @@ final class WordSheet {
             if (g != null) meaning = g;
         }
         String shown = base;
-        String subtitle = base.equalsIgnoreCase(word) ? lang.label : a.getString(R.string.form_of, word, lang.label);
+        // "heiße → heißen": the word as tapped, then the form the sheet is about
+        String subtitle = base.equalsIgnoreCase(word) ? lang.label : a.getString(R.string.sheet_form, word, base, lang.label);
         Sheet s = new Sheet(a, ui, shown, subtitle);
         Notebook nb = Store.notebook(a);
         Notebook.Card due = extra != null && extra.askRecall ? dueCard(nb, lang, shown, word, now) : null;
         // everything below the question while the learner tries to remember the word
         LinearLayout content = new LinearLayout(a);
         content.setOrientation(LinearLayout.VERTICAL);
-        String meant = meaning;
+        // the meaning saved with the word: the online one, once found, when the dictionary has none
+        String[] meant = {meaning};
         if (due != null) {
             content.setVisibility(View.GONE);
             s.body.addView(recallAsk(a, ui, nb, due, content, () -> {
-                if (extra.onLookup != null && !meant.isEmpty()) extra.onLookup.accept(shown, meant);
+                if (extra.onLookup != null && !meant[0].isEmpty()) extra.onLookup.accept(shown, meant[0]);
             }, knew -> {
                 if (extra.onRecalled != null) extra.onRecalled.accept(shown, knew);
                 if (extra.onChange != null) extra.onChange.run();
@@ -138,31 +141,92 @@ final class WordSheet {
         } else if (extra != null && extra.onLookup != null && !meaning.isEmpty()) extra.onLookup.accept(shown, meaning);
         s.body.addView(content, Page.full());
         TextView m = ui.text(17, meaning.isEmpty() ? ui.sub : ui.text, Ui.REGULAR);
-        m.setText(meaning.isEmpty() ? a.getString(R.string.word_no_offline) : meaning);
+        boolean lookUp = meaning.isEmpty() && online(a);
+        m.setText(meaning.isEmpty() ? a.getString(lookUp ? R.string.word_looking_up : R.string.word_no_offline) : meaning);
         m.setLineSpacing(0, 1.2f);
         Ui.bidi(m);
         m.setPadding(ui.dp(22), ui.dp(4), ui.dp(22), ui.dp(12));
+        m.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         content.addView(m, Page.full());
-        teach(a, ui, content, l, shown, lang);
-        if (extra != null && extra.translation != null && !extra.translation.isEmpty()) {
-            TextView tr = ui.text(15, ui.sub, Ui.REGULAR);
-            tr.setText(extra.translation);
-            tr.setLineSpacing(0, 1.2f);
-            Ui.bidi(tr);
-            tr.setBackground(ui.round(ui.surface, 14));
-            tr.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
-            LinearLayout.LayoutParams tp = Page.full(0, ui.dp(14));
-            tp.leftMargin = ui.dp(16);
-            tp.rightMargin = ui.dp(16);
-            content.addView(tr, tp);
+        if (lookUp) {
+            // not in the built-in dictionary (a word from the news, a rare form): the translation service, here
+            int service = new Store(a).service();
+            Net.run(() -> lookOnline(shown, lang, service), (found, err) -> {
+                if (!s.isShowing()) return;
+                String mm = found == null || MainActivity.echoes(found) ? "" : Notebook.summary(found);
+                if (mm.isEmpty()) {
+                    m.setText(err != null && Engine.isOffline(err) ? R.string.word_no_offline : R.string.word_not_found);
+                    return;
+                }
+                meant[0] = mm;
+                m.setText(mm);
+                m.setTextColor(ui.text);
+                Ui.bidi(m);
+                if (due == null && extra != null && extra.onLookup != null) extra.onLookup.accept(shown, mm);
+            });
         }
+        teach(a, ui, content, l, shown, lang);
+        if (extra != null && extra.translation != null && !extra.translation.isEmpty())
+            content.addView(sentenceBox(ui, a, extra.translation), sentenceParams(ui));
 
         // the actions wrap onto a second row on a narrow screen (none hidden off the side)
         PracticeActivity.Flow actions = new PracticeActivity.Flow(a, ui.dp(8));
         actions.setPadding(ui.dp(16), 0, ui.dp(16), ui.dp(16));
+        // Save first and filled: the sheet's main action, for any word (a meaning still missing is filled in later)
+        String keep = extra != null && extra.saveAs != null ? extra.saveAs : shown;
+        boolean saved = nb.isSaved(lang, keep);
+        LinearLayout save = ui.actionPill(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR,
+                a.getString(saved ? R.string.saved_word : R.string.save_word), !saved);
+        save.setOnClickListener(v -> {
+            if (nb.isSaved(lang, keep)) return;
+            if (extra != null && extra.canSave != null && !extra.canSave.getAsBoolean()) return;
+            nb.save(lang, keep, meant[0], folder, System.currentTimeMillis());
+            if (extra != null && extra.sentence != null && !extra.sentence.isEmpty())
+                nb.setExample(nb.get(lang, keep), extra.sentence, extra.translation);
+            if (meant[0].isEmpty()) Backfill.start(a);          // its meaning from the translation service later
+            if (extra != null && extra.onChange != null) extra.onChange.run();
+            Toast.makeText(a, folder.isEmpty() ? a.getString(R.string.saved_word)
+                    : a.getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();
+            s.dismiss();
+        });
+        actions.addView(save, gap(ui));
         View listen = ui.actionPill(Icons.Kind.SPEAK, a.getString(R.string.listen));
         listen.setOnClickListener(v -> Speech.speak(a, shown, lang));
         actions.addView(listen, gap(ui));
+        if (extra != null && extra.sentence != null && (extra.translation == null || extra.translation.isEmpty())
+                && Stories.words(extra.sentence).size() >= 2 && extra.sentence.length() <= Text.MAX_LEN) {
+            // the sentence the word was tapped in, translated online (the reader's texts come with none)
+            LinearLayout tr = ui.actionPill(Icons.Kind.GLOBE, a.getString(R.string.translate_sentence));
+            String sentence = extra.sentence;
+            tr.setOnClickListener(v -> {
+                String cached = SENTENCES.get(sentence);
+                if (cached != null) {
+                    showSentence(a, ui, content, actions, tr, extra, cached);
+                    return;
+                }
+                if (!online(a)) {
+                    Toast.makeText(a, R.string.error_offline, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                tr.setEnabled(false);
+                tr.setAlpha(0.5f);
+                int service = new Store(a).service();
+                Lang want = new Store(a).explainLang();
+                Net.run(() -> translation(lookOnline(sentence, lang, service), lang, want), (t, err) -> {
+                    if (!s.isShowing()) return;
+                    if (t == null || t.isEmpty()) {
+                        tr.setEnabled(true);
+                        tr.setAlpha(1f);
+                        Toast.makeText(a, err != null && Engine.isOffline(err) ? R.string.error_offline
+                                : R.string.sentence_not_translated, Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    remember(sentence, t);
+                    showSentence(a, ui, content, actions, tr, extra, t);
+                });
+            });
+            actions.addView(tr, gap(ui));
+        }
         if (extra != null && extra.playFrom != null) {
             View play = ui.actionPill(Icons.Kind.PLAY, a.getString(R.string.story_play_from_here));
             play.setOnClickListener(v -> {
@@ -175,33 +239,16 @@ final class WordSheet {
                 && Stories.words(extra.sentence).size() >= 2 && Stories.words(extra.sentence).size() <= 25) {
             // say the sentence after the voice, scored word by word
             View shadow = ui.actionPill(Icons.Kind.MIC, a.getString(R.string.shadow_this));
-            String sentence = extra.sentence, tr = extra.translation;
+            String sentence = extra.sentence;
             shadow.setOnClickListener(v -> {
                 s.dismiss();
+                String tr = extra.translation;          // as translated in the sheet meanwhile, if it was
                 a.startActivity(new android.content.Intent(a, ShadowingActivity.class)
                         .putExtra(ShadowingActivity.EXTRA_SENTENCE, sentence)
                         .putExtra(ShadowingActivity.EXTRA_MEANING, tr == null ? "" : tr)
                         .putExtra(ShadowingActivity.EXTRA_LANG, lang.code));
             });
             actions.addView(shadow, gap(ui));
-        }
-        if (!meaning.isEmpty()) {
-            String keep = extra != null && extra.saveAs != null ? extra.saveAs : shown;
-            boolean saved = nb.isSaved(lang, keep);
-            LinearLayout save = ui.actionPill(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR,
-                    a.getString(saved ? R.string.saved_word : R.string.save_word));
-            save.setOnClickListener(v -> {
-                if (nb.isSaved(lang, keep)) return;
-                if (extra != null && extra.canSave != null && !extra.canSave.getAsBoolean()) return;
-                nb.save(lang, keep, meant, folder, System.currentTimeMillis());
-                if (extra != null && extra.sentence != null && !extra.sentence.isEmpty())
-                    nb.setExample(nb.get(lang, keep), extra.sentence, extra.translation);
-                if (extra != null && extra.onChange != null) extra.onChange.run();
-                Toast.makeText(a, folder.isEmpty() ? a.getString(R.string.saved_word)
-                        : a.getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();
-                s.dismiss();
-            });
-            actions.addView(save, gap(ui));
         }
         if (extra != null && extra.setKnown != null && extra.known != null) {
             boolean k = extra.known;
@@ -224,6 +271,72 @@ final class WordSheet {
         actions.addView(open, gap(ui));
         content.addView(actions, Page.full());
         s.show();
+    }
+
+    /** Sentences translated in a sheet this session (sentence → translation), the newest 40. */
+    private static final java.util.Map<String, String> SENTENCES = new java.util.LinkedHashMap<String, String>(16, 0.75f, true) {
+        @Override protected boolean removeEldestEntry(java.util.Map.Entry<String, String> e) {
+            return size() > 40;
+        }
+    };
+
+    private static void remember(String sentence, String translation) {
+        SENTENCES.put(sentence, translation);
+    }
+
+    /** The translation service's answer for {@code q} (a word or a sentence), on a background thread. */
+    private static Lookup lookOnline(String q, Lang lang, int service) throws Exception {
+        Engine e = new Engine(Engine.NET);
+        try {
+            return e.translate(q, lang, service, System.currentTimeMillis());
+        } finally {
+            e.shutdown();
+        }
+    }
+
+    /** A sentence's translation from a lookup: in {@code want} if there, else the first other one; null for none. */
+    static String translation(Lookup l, Lang from, Lang want) {
+        if (l == null || MainActivity.echoes(l)) return null;
+        String first = null;
+        for (Lookup.Result r : l.results) {
+            if (r.text.isEmpty() || r.lang == from) continue;
+            if (r.lang == want) return r.text;
+            if (first == null) first = r.text;
+        }
+        return first;
+    }
+
+    /** The sentence's translation, under the meaning (in place of the Translate sentence button). */
+    private static void showSentence(Activity a, Ui ui, LinearLayout content, View actions, View button, Extra extra, String t) {
+        extra.translation = t;                          // kept with the word if it is saved now
+        actions.post(() -> {
+            if (button.getParent() != null) ((ViewGroup) button.getParent()).removeView(button);
+            int at = content.indexOfChild(actions);
+            content.addView(sentenceBox(ui, a, t), at < 0 ? content.getChildCount() : at, sentenceParams(ui));
+        });
+    }
+
+    private static TextView sentenceBox(Ui ui, Activity a, String t) {
+        TextView tr = ui.text(15, ui.sub, Ui.REGULAR);
+        tr.setText(t);
+        tr.setLineSpacing(0, 1.2f);
+        Ui.bidi(tr);
+        tr.setBackground(ui.round(ui.surface, 14));
+        tr.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+        tr.setTextIsSelectable(true);
+        return tr;
+    }
+
+    private static LinearLayout.LayoutParams sentenceParams(Ui ui) {
+        LinearLayout.LayoutParams tp = Page.full(0, ui.dp(14));
+        tp.leftMargin = ui.dp(16);
+        tp.rightMargin = ui.dp(16);
+        return tp;
+    }
+
+    private static boolean online(android.content.Context c) {
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(android.content.Context.CONNECTIVITY_SERVICE);
+        return cm != null && cm.getActiveNetwork() != null;
     }
 
     /**

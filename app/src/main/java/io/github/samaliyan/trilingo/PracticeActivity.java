@@ -508,11 +508,12 @@ public final class PracticeActivity extends Activity {
 
         @Override protected void onMeasure(int ws, int hs) {
             int width = MeasureSpec.getSize(ws);
+            int room = Math.max(0, width - getPaddingLeft() - getPaddingRight());     // its padding is kept clear
             int x = 0, y = 0, rowH = 0;
             for (int i = 0; i < getChildCount(); i++) {
                 View ch = getChildAt(i);
-                ch.measure(MeasureSpec.makeMeasureSpec(width, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
-                if (x > 0 && x + ch.getMeasuredWidth() > width) {
+                ch.measure(MeasureSpec.makeMeasureSpec(room, MeasureSpec.AT_MOST), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED));
+                if (x > 0 && x + ch.getMeasuredWidth() > room) {
                     x = 0;
                     y += rowH + gap;
                     rowH = 0;
@@ -520,25 +521,27 @@ public final class PracticeActivity extends Activity {
                 x += ch.getMeasuredWidth() + gap;
                 rowH = Math.max(rowH, ch.getMeasuredHeight());
             }
-            setMeasuredDimension(width, y + rowH);
+            setMeasuredDimension(width, Math.max(getSuggestedMinimumHeight(), getPaddingTop() + y + rowH + getPaddingBottom()));
         }
 
         @Override protected void onLayout(boolean changed, int l, int t, int r, int b) {
-            int width = r - l, x = 0, y = 0, rowH = 0, rowStart = 0;
+            int left = getPaddingLeft(), top = getPaddingTop();
+            int room = Math.max(0, r - l - left - getPaddingRight());
+            int x = 0, y = 0, rowH = 0, rowStart = 0;
             for (int i = 0; i < getChildCount(); i++) {
                 View ch = getChildAt(i);
-                if (x > 0 && x + ch.getMeasuredWidth() > width) {
-                    shift(rowStart, i, width - (x - gap));
+                if (x > 0 && x + ch.getMeasuredWidth() > room) {
+                    shift(rowStart, i, room - (x - gap));
                     rowStart = i;
                     x = 0;
                     y += rowH + gap;
                     rowH = 0;
                 }
-                ch.layout(x, y, x + ch.getMeasuredWidth(), y + ch.getMeasuredHeight());
+                ch.layout(left + x, top + y, left + x + ch.getMeasuredWidth(), top + y + ch.getMeasuredHeight());
                 x += ch.getMeasuredWidth() + gap;
                 rowH = Math.max(rowH, ch.getMeasuredHeight());
             }
-            shift(rowStart, getChildCount(), width - (x - gap));
+            shift(rowStart, getChildCount(), room - (x - gap));
         }
 
         /** Centres the row of children {@code from} to {@code to} (exclusive), which leaves {@code free} pixels. */

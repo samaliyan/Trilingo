@@ -1292,12 +1292,16 @@ adb shell "am start -a android.intent.action.SEND -t text/plain --es android.int
 sleep 3
 wait_for "new words" "^\d+ new words?$" 15
 shot 03z16_text_words 1
-expect "German text · Your level"
-tap "level C1" "^My level: C1.*"
+expect "German text · Words new at level"
+# 1.97: the most useful words with a meaning are ticked, not all; a word the dictionary lacks is looked up
+expect "what is ticked" "^The most useful words are ticked\..*"
+tap "level C1" "^Words new at C1.*"
 sleep 1
 shot 03z17_text_words_c1 1
-tap "level A2" "^My level: A2.*"
+tap "level A2" "^Words new at A2.*"
 wait_for "new words" "^\d+ new words?$" 5
+# all of them, so the list is empty after saving (words without a meaning are not ticked at first)
+p=$(nfind "Select all" "^Select all$"); [ -n "$p" ] && { adb shell input tap $p; sleep 0.5; }
 scroll_to "save" "^Save \d+ words?$"
 tap "save" "^Save \d+ words?$"
 sleep 1

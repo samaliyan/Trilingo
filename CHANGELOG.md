@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.97 — 2026-12-21
+
+- **Saved words tell you where each word stands**: every row says "New", "Due now", "Back in 3 days" or "Learned · back in 2 months", and a word saved without a meaning says "No meaning yet" instead of an empty line.
+- **Tap a saved word for its card**: the meaning, the sentence you saved it from with its translation, how often it was reviewed, and the actions in one place: Edit meaning, Listen, Move to folder, Remove (with Undo) and Open in Translate.
+- **Select several saved words**: long press a word, tap others (or Select all), then Move them to a folder or Remove them together, with Undo. Back ends the selection.
+- **Folders are easier to use**: "+ New folder" comes first, the chips are bigger to tap, and an empty folder says how to put words in it.
+- **The Reader's word card finds a meaning online** for a word the built-in dictionary does not know ("Looking it up…"), and Save works for every word. It shows the form you tapped and its base form ("ging → gehen · German"), and **Translate sentence** translates the sentence the word is in.
+- **Words from a text ticks the most useful words for you**: the first 10 words new at your level that have a meaning. Missing meanings are looked up online. The level chips there only filter the list; they no longer change your level in the app.
+- **The words of the class plan are A1**: Bahnhof, Banane, Februar, dreizehn, Brötchen, Fahrkarte and the rest of the Lektion words now count as A1 (some were B2 or C1), so Words from a text and the Reader no longer call them hard.
+- **The Reader's summary**: the legend now has known, learning and new, in the bar's order and colours, and a hard text says "Hard for now".
+- Word buttons in the word cards no longer have their last row cut off.
+
 ## 1.96 — 2026-12-21
 
 - **Review asks for fewer taps**: der · die · das on a German noun's card answers at once. An answer the app checks (typed, said, an article) has one **Continue**, with when the word comes back ("Back in 3 days"), and a line under it to change that: "Too easy", "Again", or "Count it as right" when the check did not take a right word. A card you judge yourself no longer has Good highlighted.

@@ -134,11 +134,12 @@
     <string name="reader_known">You know %1$d%% of the words</string>
     <string name="reader_fit_easy">Comfortable reading</string>
     <string name="reader_fit_good">Good for learning</string>
-    <string name="reader_fit_hard">Hard: many new words</string>
+    <string name="reader_fit_hard">Hard for now</string>
     <plurals name="reader_new_words">
         <item quantity="one">%1$d new word</item>
         <item quantity="other">%1$d new words</item>
     </plurals>
+    <string name="reader_legend_known">known</string>
     <string name="reader_legend_new">new</string>
     <string name="reader_legend_learning">learning</string>
     <string name="reader_all_known">I know all %1$d blue words here</string>
@@ -547,6 +548,35 @@
     <string name="move_to_folder">Move to folder</string>
     <string name="saved_empty">No saved words yet</string>
     <string name="saved_empty_hint">Tap the star next to a word to save it here.</string>
+    <string name="folder_empty">No words in “%1$s” yet</string>
+    <string name="no_folder_empty">Every saved word is in a folder</string>
+    <string name="folder_empty_hint">In All, long press a word to select it (and more), then choose Move to folder. Or choose this folder when you save a word.</string>
+    <string name="no_meaning_yet">No meaning yet</string>
+    <string name="status_new">New</string>
+    <string name="status_due">Due now</string>
+    <string name="status_back_in">Back in %1$s</string>
+    <string name="status_learned">Learned · back in %1$s</string>
+    <string name="status_line">%1$s · %2$s</string>
+    <plurals name="reviewed_n">
+        <item quantity="one">reviewed once</item>
+        <item quantity="other">reviewed %d times</item>
+    </plurals>
+    <string name="edit_meaning">Edit meaning</string>
+    <string name="meaning_hint">The meaning, as you want to learn it</string>
+    <string name="selected_word">Selected</string>
+    <string name="selection_end">End selection</string>
+    <plurals name="selected_n">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <plurals name="moved_n">
+        <item quantity="one">%1$d word moved to %2$s</item>
+        <item quantity="other">%1$d words moved to %2$s</item>
+    </plurals>
+    <plurals name="removed_n">
+        <item quantity="one">%d word removed</item>
+        <item quantity="other">%d words removed</item>
+    </plurals>
     <plurals name="review_these">
         <item quantity="one">Review this word</item>
         <item quantity="other">Review these %d words</item>
@@ -751,8 +781,8 @@
     <string name="text_words_empty">Paste or type a text first</string>
     <string name="text_words_language">This works for English and German texts</string>
     <string name="text_words_language_hint">The text looks like neither. Persian texts are not supported here.</string>
-    <string name="text_lang_level">%1$s text · Your level</string>
-    <string name="my_level_desc">My level: %1$s, %2$s</string>
+    <string name="text_lang_level">%1$s text · Words new at level</string>
+    <string name="text_level_desc">Words new at %1$s, %2$s</string>
     <string name="text_words_none">No new words at this level</string>
     <string name="text_words_none_hint">Every word is at your level or already saved. Choose a higher level to see more.</string>
     <plurals name="new_words_found">
@@ -762,7 +792,7 @@
     <string name="select_all">Select all</string>
     <string name="select_none">Select none</string>
     <string name="times_n">×%1$d</string>
-    <string name="text_words_tip">Tap a word to select it. Long press to open it.</string>
+    <string name="text_words_tip">The most useful words are ticked. Tap a word to tick it or not; long press to open it.</string>
     <string name="choose_words">Choose words to save</string>
     <plurals name="save_n_words">
         <item quantity="one">Save %d word</item>
@@ -1246,6 +1276,12 @@
     <string name="your_level">your level</string>
     <string name="form_of">Form of “%1$s” · %2$s</string>
     <string name="word_no_offline">Not in the built-in dictionary. Open it in Translate for its meaning.</string>
+    <string name="word_looking_up">Looking it up…</string>
+    <string name="word_not_found">No meaning found. Open it in Translate for more.</string>
+    <string name="word_not_found_short">No meaning found</string>
+    <string name="sheet_form">%1$s → %2$s · %3$s</string>
+    <string name="translate_sentence">Translate sentence</string>
+    <string name="sentence_not_translated">The sentence could not be translated. Try again.</string>
     <string name="saved_word">Saved</string>
     <string name="saved_to">Saved to “%1$s”</string>
     <string name="open_translate">Open in Translate</string>

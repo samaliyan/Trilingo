@@ -803,14 +803,19 @@ public final class ReaderActivity extends Activity {
         LinearLayout bar = new LinearLayout(this);
         bar.setBackground(ui.round(ui.line, 4));
         int counted = Math.max(1, stats.words - stats.names);
+        int learningBar = ui.dark ? 0xFFE3B341 : 0xFFF2C94C;
         addBar(bar, stats.known, counted, ui.good);
-        addBar(bar, stats.learning, counted, ui.dark ? 0xFFE3B341 : 0xFFF2C94C);
+        addBar(bar, stats.learning, counted, learningBar);
         addBar(bar, stats.fresh, counted, ui.accent);
         b.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(6)));
+        // the legend in the bar's order: each with the bar's colour, and shown as the words look in the text
         LinearLayout legend = new LinearLayout(this);
         legend.setGravity(Gravity.CENTER_VERTICAL);
-        legend.addView(chip(getString(R.string.reader_legend_new), ui.accentSoft));
-        legend.addView(chip(getString(R.string.reader_legend_learning), learningColor()));
+        PracticeActivity.Flow keys = new PracticeActivity.Flow(this, ui.dp(6));   // wraps on a narrow screen
+        keys.addView(chip(getString(R.string.reader_legend_known), 0, ui.good));
+        keys.addView(chip(getString(R.string.reader_legend_learning), learningColor(), learningBar));
+        keys.addView(chip(getString(R.string.reader_legend_new), ui.accentSoft, ui.accent));
+        legend.addView(keys, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         LinearLayout.LayoutParams lp = Page.full(ui.dp(10), 0);
         b.addView(legend, lp);
         // the whole page read aloud
@@ -819,8 +824,7 @@ public final class ReaderActivity extends Activity {
         listen.setOnClickListener(v -> listen());
         if (Speech.canSpeak(item.lang)) {
             LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            sp.leftMargin = ui.dp(4);
-            legend.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+            sp.leftMargin = ui.dp(6);
             legend.addView(listen, sp);
         }
         return b;
@@ -900,14 +904,18 @@ public final class ReaderActivity extends Activity {
         bar.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, (float) n / of));
     }
 
-    private TextView chip(String label, int color) {
+    /** A legend entry: a dot in the bar's colour, then the label on the colour the words have in the text (0: none). */
+    private TextView chip(String label, int color, int dot) {
         TextView t = ui.text(13, ui.text, Ui.REGULAR);
         t.setText(label);
-        t.setBackground(ui.round(color, 6));
-        t.setPadding(ui.dp(8), ui.dp(3), ui.dp(8), ui.dp(3));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.rightMargin = ui.dp(8);
-        t.setLayoutParams(lp);
+        if (color != 0) t.setBackground(ui.round(color, 6));
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        d.setColor(dot);
+        d.setSize(ui.dp(8), ui.dp(8));
+        t.setCompoundDrawablesRelativeWithIntrinsicBounds(d, null, null, null);
+        t.setCompoundDrawablePadding(ui.dp(5));
+        t.setPadding(color != 0 ? ui.dp(8) : ui.dp(2), ui.dp(3), ui.dp(8), ui.dp(3));
         return t;
     }
 

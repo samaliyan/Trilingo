@@ -420,22 +420,27 @@ final class Ui {
 
     /** Outlined button with an icon before its label, content centred, for secondary actions. */
     android.widget.LinearLayout actionPill(Icons.Kind kind, CharSequence label) {
+        return actionPill(kind, label, false);
+    }
+
+    /** As above; {@code filled}: the main action of its row, in the accent colour. */
+    android.widget.LinearLayout actionPill(Icons.Kind kind, CharSequence label, boolean filled) {
         android.widget.LinearLayout b = new android.widget.LinearLayout(ctx);
         b.setGravity(Gravity.CENTER);
         b.setPadding(dp(12), 0, dp(14), 0);
         b.setMinimumHeight(dp(48));
         android.widget.ImageView icon = new android.widget.ImageView(ctx);
-        icon.setImageDrawable(Icons.of(kind, accent));
+        icon.setImageDrawable(Icons.of(kind, filled ? onAccent : accent));
         icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         b.addView(icon, new android.widget.LinearLayout.LayoutParams(dp(20), dp(20)));
-        TextView t = text(15, text, MEDIUM);
+        TextView t = text(15, filled ? onAccent : text, MEDIUM);
         t.setText(label);
         t.setMaxLines(1);
         android.widget.LinearLayout.LayoutParams tp = new android.widget.LinearLayout.LayoutParams(
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT, android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
         tp.leftMargin = dp(8);
         b.addView(t, tp);
-        b.setBackground(ripple(outline(surface, line, 22), 22));
+        b.setBackground(ripple(filled ? round(accent, 22) : outline(surface, line, 22), 22));
         b.setContentDescription(label);
         b.setClickable(true);
         b.setFocusable(true);

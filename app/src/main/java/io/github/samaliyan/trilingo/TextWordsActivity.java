@@ -51,9 +51,20 @@ public final class TextWordsActivity extends Activity {
     private String foundText = "";
     /** The newest analysis: an older one still running in the background is dropped when it ends. */
     private int gen;
-    /** The ticked words before a rotation: put back once the words are found again (null: tick all). */
+    /** The ticked words before a rotation: put back once the words are found again (null: the default ticks). */
     private ArrayList<String> restoreTicks;
-    private static final String K_TICKS = "ticks";
+    private static final String K_TICKS = "ticks", K_SHOWN_LEVEL = "shownLevel";
+    /**
+     * The level chosen with the chips on this screen (words new at it are listed), null for the learner's own
+     * level: a filter here only, the learner's level everywhere else is not changed.
+     */
+    private String shownLevel;
+    /** Words ticked at first: the most useful ones that have a meaning (one tap must not save 60 words). */
+    static final int DEFAULT_TICKS = 10;
+    /** Words without a meaning in the built-in dictionary looked up online while the list is open, at most. */
+    static final int LOOK_UP = 20;
+    /** Meanings found online for this screen's words ("de:Anwohner" → meaning). */
+    private final java.util.Map<String, String> online = new java.util.HashMap<>();
 
     /** Answers and saved words change what the Word card widget shows. */
     @Override protected void onPause() {
@@ -126,7 +137,10 @@ public final class TextWordsActivity extends Activity {
         }
         if (given != null && given.length() > MAX_TEXT) given = given.substring(0, MAX_TEXT);   // see MAX_TEXT
         if (given != null && saved == null) input.setText(given);
-        if (saved != null) restoreTicks = saved.getStringArrayList(K_TICKS);
+        if (saved != null) {
+            restoreTicks = saved.getStringArrayList(K_TICKS);
+            shownLevel = saved.getString(K_SHOWN_LEVEL);
+        }
         // posted: when the lists are already loaded the callback runs at once, and after a rotation the
         // typed text is put back into the box only after onCreate (onRestoreInstanceState)
         Lexicon.load(this, () -> input.post(() -> {
@@ -139,6 +153,7 @@ public final class TextWordsActivity extends Activity {
         super.onSaveInstanceState(out);
         if (!found.isEmpty()) out.putStringArrayList(K_TICKS, new ArrayList<>(chosen));
         else if (restoreTicks != null) out.putStringArrayList(K_TICKS, restoreTicks);
+        out.putString(K_SHOWN_LEVEL, shownLevel);
     }
 
     @Override protected void onDestroy() {
@@ -173,7 +188,7 @@ public final class TextWordsActivity extends Activity {
         found = new ArrayList<>();
         if (user) {
             hideKeyboard();
-            restoreTicks = null;                      // a new search ticks all its words
+            restoreTicks = null;                      // a new search has its default ticks
         }
         if (Text.clean(text).isEmpty()) {
             if (user) Toast.makeText(this, R.string.text_words_empty, Toast.LENGTH_SHORT).show();
@@ -184,11 +199,11 @@ public final class TextWordsActivity extends Activity {
             return;
         }
         message(getString(R.string.loading), null);
-        final String enLevel = store.myLevel(Lang.EN), deLevel = store.myLevel(Lang.DE);
+        final String enLevel = store.myLevel(Lang.EN), deLevel = store.myLevel(Lang.DE), filter = shownLevel;
         // a long text has thousands of words, each looked up in several lists: not on the main thread (an ANR)
         new Thread(() -> {
             Lang l = TextWords.detect(text, Lexicon.words(Lang.EN), Lexicon.words(Lang.DE));
-            String my = l == Lang.DE ? deLevel : enLevel;
+            String my = filter != null ? filter : l == Lang.DE ? deLevel : enLevel;
             List<TextWords.Item> all = l == null ? null
                     : new TextWords(l, Lexicon.levels(l), Lexicon.words(l), Lexicon.nouns(), Lexicon.dict(l)).find(text, my, null);
             runOnUiThread(() -> {
@@ -205,7 +220,16 @@ public final class TextWordsActivity extends Activity {
                 for (TextWords.Item i : all) if (!nb.isSaved(l, i.word)) fresh.add(i);
                 found = fresh;
                 foundText = text;
-                for (TextWords.Item i : found) if (restoreTicks == null || restoreTicks.contains(i.word)) chosen.add(i.word);
+                if (restoreTicks != null) {
+                    for (TextWords.Item i : found) if (restoreTicks.contains(i.word)) chosen.add(i.word);
+                } else {
+                    // the most useful words first (TextWords' order), those with a meaning: the others are
+                    // looked up online and ticked by the learner if wanted
+                    for (TextWords.Item i : found) {
+                        if (chosen.size() >= DEFAULT_TICKS) break;
+                        if (!meaningOf(i.word).isEmpty()) chosen.add(i.word);
+                    }
+                }
                 restoreTicks = null;
                 render(my);
             });
@@ -247,9 +271,10 @@ public final class TextWordsActivity extends Activity {
             t.setMinWidth(ui.dp(52));
             t.setBackground(ui.ripple(on ? ui.round(ui.accent, 19) : ui.outline(ui.surface, ui.line, 19), 19));
             t.setSelected(on);
-            t.setContentDescription(getString(R.string.my_level_desc, lv, Levels.name(lv)));
+            t.setContentDescription(getString(R.string.text_level_desc, lv, Levels.name(lv)));
             t.setOnClickListener(v -> {
-                Profile.setLevel(this, lang, lv);       // the one level: Learn follows it
+                // only what this list shows: the learner's level (Learn, the Reader, Scan) stays as it is
+                shownLevel = lv.equals(store.myLevel(lang)) ? null : lv;
                 analyse(false);
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -280,6 +305,8 @@ public final class TextWordsActivity extends Activity {
         list.setOrientation(LinearLayout.VERTICAL);
         list.setBackground(ui.round(ui.surface, 18));
         List<CheckBox> boxes = new ArrayList<>();
+        // rows of words with no meaning in the built-in dictionary: their meaning line, filled in online
+        java.util.Map<String, TextView> missing = new java.util.LinkedHashMap<>();
         TextView save = ui.pill("", true);
         Runnable update = () -> {
             save.setText(chosen.isEmpty() ? getString(R.string.choose_words) : getResources().getQuantityString(R.plurals.save_n_words, chosen.size(), chosen.size()));
@@ -287,7 +314,6 @@ public final class TextWordsActivity extends Activity {
             save.setAlpha(chosen.isEmpty() ? 0.5f : 1f);
             all.setText(chosen.size() == found.size() ? R.string.select_none : R.string.select_all);
         };
-        Dict dict = Lexicon.dict(lang);
         for (TextWords.Item item : found) {
             LinearLayout r = new LinearLayout(this);
             r.setGravity(Gravity.CENTER_VERTICAL);
@@ -327,14 +353,16 @@ public final class TextWordsActivity extends Activity {
             }
             texts.addView(top);
             // English and Persian on their own lines (mixed in one line, the directions get mixed up)
-            String meaning = dict == null ? "" : dict.summary(item.word);
-            if (!meaning.isEmpty()) {
+            String meaning = meaningOf(item.word);
+            boolean lookUp = meaning.isEmpty() && missing.size() < LOOK_UP && online();
+            if (!meaning.isEmpty() || lookUp) {
                 TextView m = ui.text(14, ui.sub, Ui.REGULAR);
                 m.setMaxLines(2);
                 m.setEllipsize(android.text.TextUtils.TruncateAt.END);
-                m.setText(meaning);
+                m.setText(meaning.isEmpty() ? getString(R.string.word_looking_up) : meaning);
                 Ui.bidi(m);
                 texts.addView(m, Page.full(ui.dp(2), 0));
+                if (lookUp) missing.put(item.word, m);
             }
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             tp.leftMargin = ui.dp(4);
@@ -377,6 +405,69 @@ public final class TextWordsActivity extends Activity {
         results.addView(save, Page.full(ui.dp(14), 0));
         save.getLayoutParams().height = ui.dp(52);
         update.run();
+        lookUp(missing);
+    }
+
+    /** The word's meaning: the built-in dictionary's, else the one found online here; "" for none. */
+    private String meaningOf(String word) {
+        Dict dict = lang == null ? null : Lexicon.dict(lang);
+        String m = dict == null ? "" : dict.summary(word);
+        if (!m.isEmpty() || lang == null) return m;
+        String o = online.get(lang.code + ":" + word);
+        return o == null ? "" : o;
+    }
+
+    private boolean online() {
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+        return cm != null && cm.getActiveNetwork() != null;
+    }
+
+    /**
+     * The meanings of the words the built-in dictionary lacks ("Anwohner"), one by one from the translation
+     * service while the list is open, each shown in its row as it comes; dropped when the list is made anew.
+     */
+    private void lookUp(java.util.Map<String, TextView> rows) {
+        if (rows.isEmpty()) return;
+        final int g = gen;
+        final Lang l = lang;
+        final List<String> words = new ArrayList<>(rows.keySet());
+        int service = store.service();
+        new Thread(() -> {
+            Engine engine = new Engine(Engine.NET);
+            try {
+                int failures = 0;
+                for (String w : words) {
+                    if (g != gen) return;
+                    String m = "";
+                    try {
+                        Lookup found = engine.translate(w, l, service, System.currentTimeMillis());
+                        if (!MainActivity.echoes(found)) m = Notebook.summary(found);
+                        failures = 0;
+                    } catch (Engine.Failure e) {
+                        if (e.offline || ++failures >= 3) m = null;      // no more this time
+                    } catch (RuntimeException e) {
+                        // an answer that could not be handled: this word stays without a meaning
+                    }
+                    final String meaning = m;
+                    runOnUiThread(() -> {
+                        if (g != gen || isFinishing() || isDestroyed()) return;
+                        TextView row = rows.get(w);
+                        if (meaning == null || meaning.isEmpty()) {
+                            if (row != null) row.setText(R.string.word_not_found_short);
+                            return;
+                        }
+                        online.put(l.code + ":" + w, meaning);
+                        if (row != null) {
+                            row.setText(meaning);
+                            Ui.bidi(row);
+                        }
+                    });
+                    if (m == null) break;
+                }
+            } finally {
+                engine.shutdown();
+            }
+        }, "text-words-meanings").start();
     }
 
     /** A row that TalkBack reads as a check box with the state of {@code cb}. */
@@ -406,9 +497,8 @@ public final class TextWordsActivity extends Activity {
 
     private void save(String folder) {
         Notebook nb = Store.notebook(this);
-        Dict dict = Lexicon.dict(lang);
         List<String> words = new ArrayList<>(chosen);
-        int added = nb.saveAll(lang, words, w -> dict == null ? "" : dict.summary(w), folder, System.currentTimeMillis(), false);
+        int added = nb.saveAll(lang, words, this::meaningOf, folder, System.currentTimeMillis(), false);
         // each word keeps the first sentence of the text it is in (review "In a sentence"); one file write
         java.util.Map<String, Integer> where = new java.util.HashMap<>();
         for (TextWords.Item i : found) where.put(i.word, i.at);

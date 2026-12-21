@@ -35,6 +35,13 @@ public final class NotebookActivity extends Activity {
     private Store store;
     private EditText search;
     private LinearLayout body;
+    /**
+     * Words selected (a long press starts it): a tap then selects or not, and the bar at the bottom moves or
+     * removes them all at once. Their keys ({@link Notebook.Card#key}); empty: no selection.
+     */
+    private final java.util.Set<String> selected = new java.util.LinkedHashSet<>();
+    /** The cards of the rows on the screen now (what Select all takes). */
+    private List<Notebook.Card> listed = new ArrayList<>();
 
     /** Answers and saved words change what the Word card widget shows. */
     @Override protected void onPause() {
@@ -179,8 +186,18 @@ public final class NotebookActivity extends Activity {
         return undoBar;
     }
 
+    @Override public void onBackPressed() {
+        if (!selected.isEmpty()) {                     // Back ends the selection first
+            selected.clear();
+            render();
+            return;
+        }
+        super.onBackPressed();
+    }
+
     @Override protected void onDestroy() {
         if (undoBar != null) undoBar.removeCallbacks(hideUndo);
+        Sheet.closeAll(this);
         typing.removeCallbacks(searchRender);
         importGen++;                                   // a read still running finds no screen to show
         if (importDialog != null) importDialog.dismiss();
@@ -277,7 +294,11 @@ public final class NotebookActivity extends Activity {
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(this);
-        row.setPadding(0, ui.dp(4), 0, ui.dp(8));
+        row.setPadding(0, 0, 0, ui.dp(4));
+        // first, so it is in sight however many folders there are
+        TextView add = chip(getString(R.string.new_folder), false, v -> newFolder(), null);
+        add.setContentDescription(getString(R.string.new_folder));
+        row.addView(add);
         row.addView(chip(getString(R.string.all_words, all), folder == null, v -> select(null), null));
         if (noFolder > 0 && !nb.folders().isEmpty())
             row.addView(chip(getString(R.string.no_folder_n, noFolder), "".equals(folder), v -> select(""), null));
@@ -287,15 +308,12 @@ public final class NotebookActivity extends Activity {
                 hard = !hard;
                 render();
             }, null);
-            row.addView(h, 1);
+            row.addView(h, 2);
         }
         for (String f : nb.folders()) row.addView(chip(f + "  " + count(f), f.equals(folder), v -> select(f), v -> {
             folderMenu(f);
             return true;
         }));
-        TextView add = chip(getString(R.string.new_folder), false, v -> newFolder(), null);
-        add.setContentDescription(getString(R.string.new_folder));
-        row.addView(add);
         hs.addView(row);
         c.addView(hs);
 
@@ -316,13 +334,18 @@ public final class NotebookActivity extends Activity {
         // the hard words stay hardest first: that is the point of the filter
         if (!hard) Notebook.sort(words, store.notebookSort(), this::level);
         if (words.isEmpty()) {
+            selected.clear();
+            page.clearFooter();
             TextView t = ui.text(16, ui.text, Ui.MEDIUM);
-            t.setText(R.string.saved_empty);
+            // a folder with nothing in it while other words are saved: how words get into it
+            boolean emptyFolder = all > 0 && folder != null;
+            t.setText(!emptyFolder ? getString(R.string.saved_empty)
+                    : folder.isEmpty() ? getString(R.string.no_folder_empty) : getString(R.string.folder_empty, folder));
             t.setGravity(Gravity.CENTER);
             t.setPadding(ui.dp(16), ui.dp(40), ui.dp(16), 0);
             c.addView(t, Page.full());
             TextView h = ui.text(14, ui.sub, Ui.REGULAR);
-            h.setText(R.string.saved_empty_hint);
+            h.setText(emptyFolder ? R.string.folder_empty_hint : R.string.saved_empty_hint);
             h.setGravity(Gravity.CENTER);
             h.setLineSpacing(0, 1.25f);
             h.setPadding(ui.dp(16), ui.dp(8), ui.dp(16), 0);
@@ -357,7 +380,13 @@ public final class NotebookActivity extends Activity {
         list.setBackground(ui.round(ui.surface, 18));
         // a long list (an imported file can bring thousands) is built a page at a time: every row is a view
         int upTo = Math.min(words.size(), shown);
+        listed = new ArrayList<>(words.subList(0, upTo));
+        // the selection keeps only words still on the list (a search, another folder)
+        java.util.Set<String> here = new java.util.HashSet<>();
+        for (Notebook.Card w : listed) here.add(w.key());
+        selected.retainAll(here);
         for (int i = 0; i < upTo; i++) list.addView(wordRow(words.get(i)));
+        selectionBar();
         c.addView(list, Page.full(ui.dp(12), 0));
         if (upTo < words.size()) {
             int more = Math.min(PAGE, words.size() - upTo);
@@ -388,11 +417,18 @@ public final class NotebookActivity extends Activity {
 
     private TextView chip(String label, boolean on, View.OnClickListener click, View.OnLongClickListener longClick) {
         TextView t = ui.text(14, on ? ui.onAccent : ui.text, Ui.MEDIUM);
-        t.setText(label);
+        // "Class  12": the count in a lighter colour, so the name reads first
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\s+(\\d+)$").matcher(label);
+        if (m.find()) {
+            android.text.SpannableString sp = new android.text.SpannableString(label);
+            sp.setSpan(new android.text.style.ForegroundColorSpan(on ? ui.onAccent : ui.sub), m.start(1), m.end(1), 0);
+            sp.setSpan(new android.text.style.RelativeSizeSpan(0.9f), m.start(1), m.end(1), 0);
+            t.setText(sp);
+        } else t.setText(label);
         t.setGravity(Gravity.CENTER);
-        t.setMinHeight(ui.dp(38));
+        t.setMinHeight(ui.dp(48));                     // a finger-sized target around the 38dp chip
         t.setPadding(ui.dp(16), 0, ui.dp(16), 0);
-        t.setBackground(ui.ripple(on ? ui.round(ui.accent, 19) : ui.outline(ui.surface, ui.line, 19), 19));
+        t.setBackground(ui.touchInset(ui.ripple(on ? ui.round(ui.accent, 19) : ui.outline(ui.surface, ui.line, 19), 19), 0, 5));
         t.setSelected(on);
         t.setOnClickListener(click);
         if (longClick != null) t.setOnLongClickListener(longClick);
@@ -434,48 +470,197 @@ public final class NotebookActivity extends Activity {
             row.setPadding(ui.dp(18), ui.dp(8), ui.dp(8), ui.dp(12));
         }
         row.addView(top, Page.full());
-        TextView back = ui.text(14, ui.sub, Ui.REGULAR);
-        back.setText(w.back);
+        TextView back = ui.text(14, w.back.isEmpty() ? ui.sub : ui.sub, Ui.REGULAR);
+        back.setText(w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back);
         back.setMaxLines(2);
         back.setEllipsize(android.text.TextUtils.TruncateAt.END);
         Ui.bidi(back);
         row.addView(back, Page.full(ui.dp(4), 0));
-        row.setOnClickListener(v -> startActivity(MainActivity.internal(this)
-                .putExtra(MainActivity.EXTRA_TEXT, w.word).putExtra(MainActivity.EXTRA_LANG, w.lang.code)));
-        // (no CLEAR_TOP: a Translate screen under this one would close the saved words; Back comes back here)
+        // where the word stands in review: new, due now, back in 5 days, learned
+        TextView st = ui.line(12, statusColor(w), Ui.MEDIUM);
+        st.setText(status(w, System.currentTimeMillis()));
+        row.addView(st, Page.full(ui.dp(4), 0));
+        boolean on = selected.contains(w.key());
+        if (on) row.setBackground(ui.ripple(new android.graphics.drawable.ColorDrawable(ui.accentSoft), 0));
+        row.setOnClickListener(v -> {
+            if (!selected.isEmpty()) toggle(w);
+            else wordSheet(w);
+        });
         row.setOnLongClickListener(v -> {
-            wordMenu(w);
+            Feel.tick(v);
+            toggle(w);
             return true;
         });
-        row.setContentDescription(w.word + ". " + w.back + (Notebook.hard(w) ? ". " + getString(R.string.hard_badge) : ""));
+        row.setContentDescription((on ? getString(R.string.selected_word) + ", " : "") + w.word + ". "
+                + (w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back)
+                + (Notebook.hard(w) ? ". " + getString(R.string.hard_badge) : "") + ". " + st.getText());
         return row;
     }
 
-    private void wordMenu(Notebook.Card w) {
-        String[] items = {getString(R.string.move_to_folder), getString(R.string.remove)};
-        new AlertDialog.Builder(this, ui.dialogTheme())
-                .setTitle(w.word)
-                .setItems(items, (d, i) -> {
-                    if (i == 1) {
-                        // what removing did, so Undo puts back exactly that: the same card (review progress,
-                        // date, folder), and not counted again as a new word of today (an old word was never
-                        // taken from today's count)
-                        String word = w.word;
-                        Notebook.Removed removed = nb.remove(w.lang, word, System.currentTimeMillis());
-                        render();
-                        showUndo(getString(R.string.removed_word, word), () -> {
-                            if (isFinishing() || isDestroyed()) return;
-                            nb.undoRemove(removed);
-                            render();
-                        });
-                        return;
-                    }
-                    FolderPicker.choose(this, ui, nb, getString(R.string.move_to_folder), "", f -> {
-                        nb.save(w.lang, w.word, w.back, f, w.added);
-                        render();
-                    });
-                })
-                .show();
+    /** "New", "Due now", "Back in 5 days", "Learned · back in 3 months". */
+    private String status(Notebook.Card w, long now) {
+        if (w.isNew()) return getString(R.string.status_new);
+        if (w.due <= now) return getString(R.string.status_due);
+        String in = Notebook.whenText(w.due - now);
+        return w.interval >= 21 ? getString(R.string.status_learned, in) : getString(R.string.status_back_in, in);
+    }
+
+    private int statusColor(Notebook.Card w) {
+        if (w.isNew()) return ui.sub;
+        if (w.due <= System.currentTimeMillis()) return ui.accent;
+        return w.interval >= 21 ? ui.good : ui.sub;
+    }
+
+    /** A word selected or not; the bar at the bottom says how many. */
+    private void toggle(Notebook.Card w) {
+        if (!selected.remove(w.key())) selected.add(w.key());
+        render(true);
+    }
+
+    /** The selected cards, of the rows on the screen. */
+    private List<Notebook.Card> selectedCards() {
+        List<Notebook.Card> out = new ArrayList<>();
+        for (Notebook.Card w : listed) if (selected.contains(w.key())) out.add(w);
+        return out;
+    }
+
+    /** At the bottom while words are selected: how many, Move, Remove, Select all, and ✕ to stop. */
+    private void selectionBar() {
+        page.clearFooter();
+        if (selected.isEmpty()) return;
+        LinearLayout f = page.footer();
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        android.widget.ImageButton close = ui.iconButton(Icons.Kind.CLOSE, ui.text, getString(R.string.selection_end));
+        close.setOnClickListener(v -> {
+            selected.clear();
+            render();
+        });
+        top.addView(close, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        TextView n = ui.line(16, ui.text, Ui.MEDIUM);
+        n.setText(getResources().getQuantityString(R.plurals.selected_n, selected.size(), selected.size()));
+        n.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        top.addView(n, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        if (selected.size() < listed.size()) {
+            TextView all = ui.text(14, ui.accent, Ui.MEDIUM);
+            all.setText(R.string.select_all);
+            all.setGravity(Gravity.CENTER);
+            all.setMinHeight(ui.dp(48));
+            all.setPadding(ui.dp(12), 0, ui.dp(12), 0);
+            all.setBackground(ui.ripple(null, 12));
+            all.setOnClickListener(v -> {
+                for (Notebook.Card w : listed) selected.add(w.key());
+                render(true);
+            });
+            top.addView(all);
+        }
+        f.addView(top, Page.full());
+        LinearLayout actions = new LinearLayout(this);
+        LinearLayout move = ui.actionPill(Icons.Kind.FOLDER, getString(R.string.move_to_folder), true);
+        move.setOnClickListener(Ui.once(v -> FolderPicker.choose(this, ui, nb, getString(R.string.move_to_folder), "", to -> {
+            int moved = nb.moveAll(selectedCards(), to);
+            selected.clear();
+            render();
+            Toast.makeText(this, getResources().getQuantityString(R.plurals.moved_n, moved, moved,
+                    to.isEmpty() ? getString(R.string.no_folder) : to), Toast.LENGTH_SHORT).show();
+        })));
+        actions.addView(move, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        LinearLayout remove = ui.actionPill(Icons.Kind.CLOSE, getString(R.string.remove));
+        remove.setOnClickListener(v -> {
+            List<Notebook.Removed> removed = nb.removeAll(selectedCards(), System.currentTimeMillis());
+            selected.clear();
+            render();
+            showUndo(getResources().getQuantityString(R.plurals.removed_n, removed.size(), removed.size()), () -> {
+                if (isFinishing() || isDestroyed()) return;
+                nb.undoRemoveAll(removed);
+                render();
+            });
+        });
+        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        rp.leftMargin = ui.dp(10);
+        actions.addView(remove, rp);
+        f.addView(actions, Page.full(ui.dp(4), 0));
+    }
+
+    /**
+     * A tap on a word: its meaning (to edit), the sentence saved with it, where it stands in review, and Listen,
+     * Move, Remove and Open in Translate.
+     */
+    private void wordSheet(Notebook.Card w) {
+        String level = level(w);
+        Sheet s = new Sheet(this, ui, w.word, w.lang.label + (level == null ? "" : " · " + level)
+                + (w.folder.isEmpty() ? "" : " · " + w.folder));
+        TextView m = ui.text(17, w.back.isEmpty() ? ui.sub : ui.text, Ui.REGULAR);
+        m.setText(w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back);
+        m.setLineSpacing(0, 1.2f);
+        Ui.bidi(m);
+        m.setPadding(ui.dp(6), ui.dp(4), ui.dp(6), ui.dp(4));
+        s.body.addView(m, Page.full());
+        if (!w.example.isEmpty()) {
+            TextView ex = ui.text(15, ui.text, Ui.REGULAR);
+            ex.setText(w.exampleTr.isEmpty() ? w.example : w.example + "\n" + w.exampleTr);
+            ex.setLineSpacing(0, 1.2f);
+            Ui.bidi(ex);
+            ex.setBackground(ui.round(ui.surface, 14));
+            ex.setPadding(ui.dp(14), ui.dp(10), ui.dp(14), ui.dp(10));
+            s.body.addView(ex, Page.full(ui.dp(10), 0));
+        }
+        TextView st = ui.text(14, statusColor(w), Ui.MEDIUM);
+        long now = System.currentTimeMillis();
+        st.setText(w.isNew() ? status(w, now) : getString(R.string.status_line, status(w, now),
+                getResources().getQuantityString(R.plurals.reviewed_n, w.reps, w.reps)));
+        st.setPadding(ui.dp(6), 0, ui.dp(6), 0);
+        s.body.addView(st, Page.full(ui.dp(12), 0));
+        PracticeActivity.Flow actions = new PracticeActivity.Flow(this, ui.dp(8));
+        LinearLayout edit = ui.actionPill(Icons.Kind.PEN, getString(R.string.edit_meaning), w.back.isEmpty());
+        edit.setOnClickListener(v -> FolderPicker.ask(this, ui, getString(R.string.edit_meaning), w.back, R.string.meaning_hint, text -> {
+            if (nb.editBack(w.lang, w.word, text)) {
+                s.dismiss();
+                render();
+            }
+        }));
+        actions.addView(edit, sheetGap());
+        if (Speech.canSpeak(w.lang)) {
+            LinearLayout listen = ui.actionPill(Icons.Kind.SPEAK, getString(R.string.listen));
+            listen.setOnClickListener(v -> Speech.speak(this, w.word, w.lang));
+            actions.addView(listen, sheetGap());
+        }
+        LinearLayout move = ui.actionPill(Icons.Kind.FOLDER, getString(R.string.move_to_folder));
+        move.setOnClickListener(v -> FolderPicker.choose(this, ui, nb, getString(R.string.move_to_folder), "", f -> {
+            nb.moveAll(java.util.Collections.singletonList(w), f);
+            s.dismiss();
+            render();
+        }));
+        actions.addView(move, sheetGap());
+        LinearLayout remove = ui.actionPill(Icons.Kind.CLOSE, getString(R.string.remove));
+        remove.setOnClickListener(v -> {
+            s.dismiss();
+            String word = w.word;
+            // what removing did, so Undo puts back exactly that: the same card (review progress, date,
+            // folder), and not counted again as a new word of today
+            Notebook.Removed removed = nb.remove(w.lang, word, System.currentTimeMillis());
+            render();
+            showUndo(getString(R.string.removed_word, word), () -> {
+                if (isFinishing() || isDestroyed()) return;
+                nb.undoRemove(removed);
+                render();
+            });
+        });
+        actions.addView(remove, sheetGap());
+        LinearLayout open = ui.actionPill(Icons.Kind.SEARCH, getString(R.string.open_translate));
+        open.setOnClickListener(Ui.once(v -> {
+            s.dismiss();
+            // (no CLEAR_TOP: a Translate screen under this one would close the saved words; Back comes back here)
+            startActivity(MainActivity.internal(this).putExtra(MainActivity.EXTRA_TEXT, w.word)
+                    .putExtra(MainActivity.EXTRA_LANG, w.lang.code));
+        }));
+        actions.addView(open, sheetGap());
+        s.body.addView(actions, Page.full(ui.dp(16), 0));
+        s.show();
+    }
+
+    private ViewGroup.MarginLayoutParams sheetGap() {
+        return new ViewGroup.MarginLayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     private void newFolder() {
