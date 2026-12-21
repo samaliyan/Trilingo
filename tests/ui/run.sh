@@ -1224,7 +1224,7 @@ scroll_to "the castle" "^قلعه$"
 tap "the castle" "^قلعه$"
 sleep 4
 scroll_top
-scroll_to "castle in English, still shown" "(?i)^(the )?castle$"
+scroll_down_to "castle in English, still shown" "(?i)^(the )?castle$"   # below the long meaning card and its picture
 expect_not "no second tap" "^Show translation$"
 shot 03z15i_schloss_meaning_first 1
 meaning_first            # off again
@@ -1414,13 +1414,20 @@ fi
 clear_field
 type_text "quokka"
 # Some emulator images (Android 8) cannot be taken offline from adb: then the word is simply translated.
+# 1.94: offline, an unknown word shows the dictionary's closest word, marked "No internet. The closest word …"
+OFFLINE_GUESS="^No internet\. The closest word in the built-in dictionary:$"
 for i in $(seq 1 25); do
   sleep 1
   [ -n "$(nfind "No internet connection.")" ] && break
+  [ -n "$(nfind "closest word" "$OFFLINE_GUESS")" ] && break
   [ -n "$(nfind "PERSIAN")" ] && break
 done
 shot 13_offline_new 1
-if [ -n "$(nfind "PERSIAN")" ]; then
+if [ -n "$(nfind "closest word" "$OFFLINE_GUESS")" ]; then
+  log "ok: offline, the closest word is shown and marked as such"
+  net_on
+  tap "Search instead" "^Search instead for quokka$"      # online again: the word as typed
+elif [ -n "$(nfind "PERSIAN")" ]; then
   log "offline message test skipped: this emulator stayed online"
   net_on
 else
