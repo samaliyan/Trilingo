@@ -39,8 +39,18 @@ public final class ReviewActivity extends Activity {
     private boolean frontCounted;
     /** A card's front is on the screen (a new way to review asks it anew); false on its back, the end, a drill. */
     private boolean onFront;
-    /** "I don't know" on this card: no word was given, so there is none to count as right. */
-    private boolean gaveUp;
+    /**
+     * Nothing on this card to count as right: "I don't know" (no word was given) or a wrong der, die or das
+     * (the article check is exact).
+     */
+    private boolean nothingToCount;
+    /** When Show answer or the grades were put in the footer (uptime): a tap sooner is a double tap's second. */
+    private long footerAt;
+
+    /** A tap within 300 ms of the footer's change: the second tap of a double tap on the button before. */
+    private boolean tooSoon() {
+        return android.os.SystemClock.uptimeMillis() - footerAt < 300;
+    }
     /** The way the card on the screen is asked ({@link ReviewModes}: also PLURAL and SPEAK in Mixed). */
     private int curMode;
     /** The words answered "Again" this session, in order, for the summary at its end (key → card). */
@@ -538,10 +548,11 @@ public final class ReviewActivity extends Activity {
      */
     private View optionsLine() {
         String words;
-        if (hardOnly()) words = getString(R.string.review_hard_words);
-        else if (!fromHome()) {                 // one folder of Saved words, or all of them
+        if (!fromHome()) {                      // one folder of Saved words ("" without one), or all of them
             String f = folder();
-            words = f == null ? getString(R.string.review_all_words) : f;
+            String in = f == null ? null : f.isEmpty() ? getString(R.string.no_folder) : f;
+            words = hardOnly() ? (in == null ? getString(R.string.review_hard_words) : getString(R.string.review_hard_in, in))
+                    : in == null ? getString(R.string.review_all_words) : in;
         } else {
             String sc = scope();
             words = sc.isEmpty() ? getString(R.string.review_all_words)
@@ -590,7 +601,7 @@ public final class ReviewActivity extends Activity {
     private void front() {
         if (queue.isEmpty()) return;
         onFront = true;
-        gaveUp = false;
+        nothingToCount = false;
         frontCounted = false;
         page.clearFooter();
         shown++;
@@ -641,9 +652,12 @@ public final class ReviewActivity extends Activity {
         hint.setGravity(Gravity.CENTER);
         content.addView(hint, Page.full(ui.dp(16), 0));
         TextView show = ui.pill(getString(R.string.show_answer), true);
-        // once(): the grades take this button's place in the footer, so a double tap must not grade the card
-        show.setOnClickListener(Ui.once(v -> back(SELF, null, 0)));     // graded by the learner: none suggested
+        // the grades take this button's place: a double tap here (or on Continue before it) turns or grades nothing
+        show.setOnClickListener(v -> {
+            if (!tooSoon()) back(SELF, null, 0);    // graded by the learner: none suggested
+        });
         page.footer().addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        footerAt = android.os.SystemClock.uptimeMillis();
     }
 
     // ------------------------------------------------------------------ der, die, das
@@ -684,6 +698,7 @@ public final class ReviewActivity extends Activity {
                 } else {
                     Feel.wrong(v);
                     mistake(c, Course.ARTICLE, false);
+                    nothingToCount = true;
                     back(Notebook.AGAIN, getString(R.string.rv_article_wrong, noun, a), ui.danger, genderRule(c.word), null, null);
                 }
             });
@@ -773,7 +788,7 @@ public final class ReviewActivity extends Activity {
         skip.setGravity(Gravity.CENTER);
         skip.setMinHeight(ui.dp(48));
         skip.setOnClickListener(Ui.once(v -> {
-            gaveUp = true;
+            nothingToCount = true;
             back(Notebook.AGAIN, getString(R.string.rm_now_you_know), ui.sub, null,
                     typed -> ReviewModes.check(c.word, null, typed, c.lang, Lexicon.nouns()), Text.clean(c.word));
         }));
@@ -976,7 +991,7 @@ public final class ReviewActivity extends Activity {
             return true;
         }, () -> {
             hideKeyboard(page.content);
-            gaveUp = true;
+            nothingToCount = true;
             back(Notebook.AGAIN, getString(R.string.rm_now_you_know), ui.sub, null, judge, form);
         });
     }
@@ -1309,16 +1324,18 @@ public final class ReviewActivity extends Activity {
             b.setContentDescription(getString(names[i]) + ", " + when[i]);
             b.setClickable(true);
             b.setFocusable(true);
-            b.setOnClickListener(Ui.once(v -> {               // not the second tap of "Show answer"
+            b.setOnClickListener(v -> {
+                if (tooSoon()) return;                   // the second tap of "Show answer"
                 if (answer == Notebook.AGAIN) Feel.wrong(v);
                 else Feel.tick(v);
                 answer(answer);
-            }));
+            });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             if (i > 0) lp.leftMargin = ui.dp(10);
             row.addView(b, lp);
         }
         foot.addView(row, Page.full());
+        footerAt = android.os.SystemClock.uptimeMillis();
     }
 
     /**
@@ -1352,8 +1369,8 @@ public final class ReviewActivity extends Activity {
         LinearLayout other = new LinearLayout(this);
         other.setGravity(Gravity.CENTER_HORIZONTAL);
         if (suggested == Notebook.AGAIN) {
-            // after "I don't know" no word was given: nothing to count as right
-            if (!gaveUp) otherGrade(other, getString(R.string.review_count_right, when[Notebook.GOOD]), Notebook.GOOD);
+            // after "I don't know" or a wrong article: nothing to count as right
+            if (!nothingToCount) otherGrade(other, getString(R.string.review_count_right, when[Notebook.GOOD]), Notebook.GOOD);
         } else {
             otherGrade(other, getString(R.string.review_again_instead, when[Notebook.AGAIN]), Notebook.AGAIN);
             if (suggested == Notebook.GOOD) otherGrade(other, getString(R.string.review_too_easy, when[Notebook.EASY]), Notebook.EASY);

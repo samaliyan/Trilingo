@@ -165,6 +165,7 @@
     <string name="review_options_line">%1$s · %2$s · Change</string>
     <string name="review_all_words">All words</string>
     <string name="review_hard_words">Hard words</string>
+    <string name="review_hard_in">Hard words in %1$s</string>
     <string name="rm_which_word">Which word is it? Think, then look.</string>
     <string name="rm_word_in">The %1$s word for</string>
     <string name="rm_listen_hint">Listen and write the %1$s word</string>

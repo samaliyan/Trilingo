@@ -585,6 +585,7 @@ else
   scroll_to "a lesson's circle not started" "^Lesson \d+, not started$" && log "ok: a lesson's circle says not started"
 fi
 scroll_top                # the done lesson may sit far below the next one
+[ -z "$LESSON_PASSED" ] && expect_not "no lesson done yet" "^Lesson \d+, (done|mastered).*"
 scroll_to "the next lesson's circle" "^Lesson \d+, your next lesson$" && log "ok: the next lesson's circle says so"
 back                     # reference → Practice
 # Find my level is in Me › Level (and in Learn while little is done); its result is the learner's level
