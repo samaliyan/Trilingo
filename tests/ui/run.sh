@@ -953,7 +953,8 @@ if [ -n "$(nfind "Type the word mode" "^Type the word$")" ]; then
   log "ok: review modes shown"
   tap "Type the word mode" "^Type the word$"
   sleep 1.5
-  wait_for "type field" "^Type the word$" 10
+  # a German noun asks for its article: "Type it with der, die or das"
+  wait_for "type field" "^(Type the word|Type it with der, die or das)$" 10
   shot 03z7b_review_type 1
   type_text "qqzz"
   tap "Check" "^Check$"
