@@ -185,6 +185,19 @@ final class Nouns {
         return j >= 0 ? info(pluralOf[j], lemmas[pluralOf[j]]) : null;
     }
 
+    /**
+     * The noun whose form (not the noun itself) a word typed with its capital is, when that word is no German
+     * infinitive (Stifte: Stift; not Heute, a noun as it is, nor Essen or Fallen, verbs used as nouns); else null.
+     * Such a word is read as the noun, though a verb form has the same letters (ich stifte).
+     */
+    String formOf(String typed) {
+        String w = Text.clean(typed);
+        if (w.length() < 3 || w.contains(" ") || !Character.isUpperCase(w.charAt(0))) return null;
+        Info n = exact(w);
+        if (n == null || n.noun.equals(w) || GermanVerbs.isInfinitive(w.toLowerCase(java.util.Locale.GERMAN))) return null;
+        return n.noun;
+    }
+
     /** The noun exactly as written (singular or plural form), without guessing compounds; null if unknown. */
     Info exact(String noun) {
         int i = Arrays.binarySearch(lemmas, noun);

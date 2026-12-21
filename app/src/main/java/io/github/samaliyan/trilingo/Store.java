@@ -33,7 +33,7 @@ final class Store {
     private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_BUBBLE = "bubble";
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_DICTATION = "dictationLang";
     /** "My class" ({@link ClassActivity}): the Lektion opened last (0: none yet), and whether Home shows its card. */
-    private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard";
+    private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard", K_CLASS_CAN = "classCan";
     /** Keys that describe this phone, not the user's choices: not part of a backup. */
     private static final String K_HISTORY_CODE = "historyCode", K_STALE = "staleLookups";
     /**
@@ -640,6 +640,16 @@ final class Store {
         if (Backup.settingOk(K_CLASS_LEKTION, n)) p.edit().putInt(K_CLASS_LEKTION, n).apply();
     }
 
+    /** "My class": the can-do lines the learner ticked, each "Lektion:English line". */
+    java.util.Set<String> classCan() {
+        return new java.util.HashSet<>(p.getStringSet(K_CLASS_CAN, new java.util.HashSet<>()));
+    }
+
+    void setClassCan(String key, boolean done) {
+        java.util.Set<String> s = classCan();
+        if (done ? s.add(key) : s.remove(key)) p.edit().putStringSet(K_CLASS_CAN, s).apply();
+    }
+
     /** Whether Home shows the "My class" card (once a Lektion was opened); hidden from the card itself. */
     boolean classCard() {
         return p.getBoolean(K_CLASS_CARD, true);
@@ -703,7 +713,7 @@ final class Store {
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
             case "storyProgress": case "dialogueBest": case "soundStats": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
                 return 's';
-            case "readLessons": case "storiesRead":
+            case "readLessons": case "storiesRead": case K_CLASS_CAN:
                 return 'S';
             default:
                 return key.startsWith(K_MY_LEVEL) ? 's' : 0;

@@ -23,6 +23,28 @@ import java.util.Set;
 final class WordFamily {
     static final String NOUN = "Noun", VERB = "Verb", ADJECTIVE = "Adjective", ADVERB = "Adverb";
     static final String[] KINDS = {NOUN, VERB, ADJECTIVE, ADVERB};
+    /**
+     * The words to make the family of a word typed ({@code q}), with the service's dictionary form and the app's
+     * base forms of it: a form of a German noun typed with its capital (Stifte) is that noun's only, not of the verb
+     * of the same letters (ich stifte: stiften, whose family is Stiftung, Stifter), unless it is a verb used as a
+     * noun (das Essen).
+     */
+    static List<String> roots(String q, String baseForm, List<String> bases, Lang lang, Nouns nouns) {
+        List<String> out = new ArrayList<>();
+        String w = Text.clean(q);
+        out.add(w);
+        List<String> more = new ArrayList<>();
+        if (baseForm != null && !Text.clean(baseForm).isEmpty()) more.add(Text.clean(baseForm));
+        if (bases != null) more.addAll(bases);
+        boolean noun = lang == Lang.DE && nouns != null && nouns.formOf(w) != null;
+        for (String b : more) {
+            String c = Text.clean(b);
+            if (c.isEmpty() || out.contains(c) || noun && Character.isLowerCase(c.charAt(0))) continue;
+            out.add(c);
+        }
+        return out;
+    }
+
     /** Most members shown per word kind. */
     static final int PER_KIND = 4;
 

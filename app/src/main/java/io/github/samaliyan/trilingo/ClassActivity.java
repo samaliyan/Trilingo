@@ -151,7 +151,22 @@ public final class ClassActivity extends Activity {
     private final Set<String> openThemes = new HashSet<>();
     /** The part of a Lektion page shown: its overview (what to do next), words, grammar, reading, writing. */
     private int part;
-    private static final int OVERVIEW = 0, WORDS = 1, GRAMMAR = 2, READING = 3, WRITING = 4;
+    private static final int OVERVIEW = 0, WORDS = 1, GRAMMAR = 2, READING = 3, WRITING = 4, QUESTIONS = 5;
+    /** The kind of words the Words part shows ({@link ClassPlan#kind}; -1: all). */
+    private int wordKind = -1;
+    /** The search of the list (the book's words, questions, subjects …): its field, kept while the list is drawn anew. */
+    private EditText search;
+    private LinearLayout found, lektionList;
+    private String query = "";
+    /** The whole book by kind shown in place of the list ({@link ClassPlan#ALL_QUESTIONS} …); -1: the list. */
+    private int allKind = -1;
+    /** Where the page of the book by kind was scrolled to when a Lektion was opened from it. */
+    private int allY;
+    /** Lektionen whose words are all shown on the page of the book by kind ("Show all"). */
+    private final Set<Integer> allOpen = new HashSet<>();
+    /** How many of each kind the book has (as {@link ClassPlan#everything} finds them), counted once. */
+    private int[] allCounts;
+    private final Runnable searchNow = this::showFound;
     /**
      * Where the list was scrolled to when a Lektion was opened, and the Lektion page when its quiz started: Back
      * returns there. {@code restoreY}: the place to draw at first after a turn (-1: none).
@@ -223,6 +238,13 @@ public final class ClassActivity extends Activity {
         if (saved != null) {
             shown = saved.getInt("shown", 0);
             part = saved.getInt("part", OVERVIEW);
+            wordKind = saved.getInt("wordKind", -1);
+            query = saved.getString("query", "");
+            allKind = saved.getInt("allKind", -1);
+            if (allKind >= ClassPlan.ALL_KINDS) allKind = -1;
+            allY = saved.getInt("allY");
+            ArrayList<Integer> ao = saved.getIntegerArrayList("allOpen");
+            if (ao != null) allOpen.addAll(ao);
             quizOn = saved.getBoolean("quizOn");
             quizSeed = saved.getLong("quizSeed");
             quizStatus = saved.getString("quizStatus");
@@ -286,6 +308,8 @@ public final class ClassActivity extends Activity {
         super.onSaveInstanceState(out);
         out.putInt("shown", shown);
         out.putInt("part", part);
+        out.putInt("wordKind", wordKind);
+        out.putString("query", query);
         out.putBoolean("quizOn", quizOn);
         out.putLong("quizSeed", quizSeed);
         out.putString("quizStatus", quizStatus);
@@ -301,6 +325,9 @@ public final class ClassActivity extends Activity {
         out.putInt("quizSayingAt", quizSayingAt);
         out.putStringArrayList("openThemes", new ArrayList<>(openThemes));
         out.putInt("listY", listY);
+        out.putInt("allKind", allKind);
+        out.putInt("allY", allY);
+        out.putIntegerArrayList("allOpen", new ArrayList<>(allOpen));
         out.putInt("lektionY", lektionY);
         out.putBoolean("openedAtLektion", openedAtLektion);
         // not drawn yet (turned again while loading): the place it was to be drawn at
@@ -330,6 +357,7 @@ public final class ClassActivity extends Activity {
 
     @Override protected void onDestroy() {
         if (undoBar != null) undoBar.removeCallbacks(hideUndo);
+        handler.removeCallbacks(searchNow);             // a search typed just before the screen closed
         Speech.cancel(quizVoice);
         Speech.stop();
         super.onDestroy();
@@ -347,7 +375,14 @@ public final class ClassActivity extends Activity {
         // opened at a Lektion from Home: back to Home (the list is a tap away in the Learn tab)
         if (shown != 0 && ready && !openedAtLektion) {
             shown = 0;
-            drawAt(listY);                           // the list where the Lektion was opened
+            drawAt(allKind >= 0 ? allY : listY);     // the list (or the book by kind) where the Lektion was opened
+            return;
+        }
+        // the book by kind: back to the list
+        if (shown == 0 && allKind >= 0 && ready) {
+            allKind = -1;
+            allOpen.clear();
+            drawAt(listY);
             return;
         }
         super.onBackPressed();
@@ -368,7 +403,8 @@ public final class ClassActivity extends Activity {
         ClassBook.Lektion k = lektion(shown);
         if (shown != 0 && k == null) shown = 0;
         if (k == null) openedAtLektion = false;         // on the list now: Back from a Lektion comes back to it
-        if (k == null) list();
+        if (k == null && allKind >= 0 && book != null) allPage(allKind);
+        else if (k == null) list();
         else if (quizOn) quizStep(k);
         else lektionPage(k);
         drawnState = drawnFrom();
@@ -386,6 +422,13 @@ public final class ClassActivity extends Activity {
         long now = System.currentTimeMillis();
         ClassBook.Lektion k = lektion(shown);
         b.append(shown).append(quizOn).append('|').append(store.classLektion()).append(store.classCard()).append('|');
+        if (k == null && allKind >= 0) {
+            // the book by kind: its words' states and stars
+            b.append(allKind).append('|');
+            if (ClassPlan.wordKind(allKind) >= 0 || allKind == ClassPlan.ALL_PREFIXES || allKind == ClassPlan.ALL_PLURALS)
+                for (ClassPlan.Hit h : ClassPlan.everything(book, allKind)) b.append(status(h.word)).append(isSaved(h.word) ? 's' : '-');
+            return b.toString();
+        }
         if (k == null) {
             if (book != null) for (ClassBook.Lektion x : book) {
                 ClassPlan.Progress p = progress(x);
@@ -423,12 +466,26 @@ public final class ClassActivity extends Activity {
     }
 
     private void open(int number) {
-        if (shown == 0 && !quizOn) listY = page.scroll.getScrollY();
+        open(number, OVERVIEW);
+    }
+
+    private void open(int number, int which) {
+        open(number, which, null);
+    }
+
+    /** Opens a Lektion at a part; {@code theme}: a word group shown whole (the Words part), or null. */
+    private void open(int number, int which, String theme) {
+        if (shown == 0 && !quizOn) {
+            if (allKind >= 0) allY = page.scroll.getScrollY();
+            else listY = page.scroll.getScrollY();
+        }
         shown = number;
-        part = OVERVIEW;
+        part = which;
+        wordKind = -1;
         quizOn = false;
         quiz = null;
         openThemes.clear();
+        if (theme != null) openThemes.add(theme);
         store.setClassLektion(number);
         draw(false);
     }
@@ -512,6 +569,14 @@ public final class ClassActivity extends Activity {
             c.addView(again, ap);
             return;
         }
+        c.addView(searchField(), Page.full(0, ui.dp(10)));
+        found = new LinearLayout(this);
+        found.setOrientation(LinearLayout.VERTICAL);
+        c.addView(found, Page.full());
+        lektionList = new LinearLayout(this);
+        lektionList.setOrientation(LinearLayout.VERTICAL);
+        c.addView(lektionList, Page.full());
+        c = lektionList;
         int last = store.classLektion();
         ClassBook.Lektion cont = last > 0 ? lektion(last) : null;
         if (cont != null) {
@@ -534,8 +599,483 @@ public final class ClassActivity extends Activity {
             box.addView(go, gp2);
             c.addView(box, Page.full(0, ui.dp(14)));
         }
+        c.addView(allBox(), Page.full(0, ui.dp(14)));
         for (ClassBook.Lektion k : book) c.addView(lektionRow(k, cont != null && k.number == cont.number), Page.full(0, ui.dp(8)));
         footer(c);
+        showFound();
+    }
+
+    // ------------------------------------------------------------------ the search of the book
+
+    /** The search field of the list: made once, so a redraw keeps what is typed (and the keyboard). */
+    private View searchField() {
+        if (search != null) {
+            View f = (View) search.getParent();
+            if (f.getParent() != null) ((ViewGroup) f.getParent()).removeView(f);
+            return f;
+        }
+        LinearLayout field = new LinearLayout(this);
+        field.setGravity(Gravity.CENTER_VERTICAL);
+        field.setBackground(ui.outline(ui.surface, ui.line, 22));
+        field.setPadding(ui.dp(14), 0, ui.dp(2), 0);
+        ImageView icon = new ImageView(this);
+        icon.setImageDrawable(Icons.of(Icons.Kind.SEARCH, ui.sub));
+        icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        field.addView(icon, new LinearLayout.LayoutParams(ui.dp(18), ui.dp(18)));
+        search = new EditText(this);
+        search.setId(R.id.class_search);
+        search.setSaveEnabled(false);                   // the query is kept by the activity (it is made anew)
+        search.setBackground(null);
+        search.setHint(R.string.class_search_hint);
+        search.setHintTextColor(ui.sub);
+        search.setTextColor(ui.text);
+        ui.textSize(search, 16);
+        search.setSingleLine(true);
+        search.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        search.setPadding(ui.dp(10), ui.dp(10), ui.dp(6), ui.dp(10));
+        Ui.bidi(search);
+        search.setText(query);
+        field.addView(search, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        ImageButton clear = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.clear));
+        clear.setVisibility(query.isEmpty() ? View.GONE : View.VISIBLE);
+        clear.setOnClickListener(v -> search.setText(""));
+        field.addView(clear, new LinearLayout.LayoutParams(ui.dp(42), ui.dp(42)));
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence a, int b, int c, int d) { }
+            @Override public void onTextChanged(CharSequence a, int b, int c, int d) { }
+            @Override public void afterTextChanged(android.text.Editable e) {
+                query = e.toString();
+                clear.setVisibility(e.length() == 0 ? View.GONE : View.VISIBLE);
+                handler.removeCallbacks(searchNow);
+                // the results once typing pauses; an emptied field shows the Lektionen at once
+                if (e.length() == 0) showFound();
+                else handler.postDelayed(searchNow, 250);
+            }
+        });
+        search.setOnEditorActionListener((v, id, ev) -> {
+            hideKeyboard(search);
+            return true;
+        });
+        return field;
+    }
+
+    /** What the query finds in the book, in place of the Lektionen (which come back when the field is empty). */
+    private void showFound() {
+        if (found == null || lektionList == null || shown != 0 || quizOn) return;
+        found.removeAllViews();
+        String q = query.trim();
+        // one letter (or only signs) is no search yet: the Lektionen stay
+        if (!ClassPlan.searchable(q) || book == null) {
+            lektionList.setVisibility(View.VISIBLE);
+            return;
+        }
+        lektionList.setVisibility(View.GONE);
+        final int max = ClassPlan.PER_KIND;
+        Grammar g = Lexicon.grammar();
+        List<ClassPlan.Hit> hits = ClassPlan.search(book, q, id -> {
+            Grammar.Lesson l = g == null ? null : g.get(id);
+            return l == null ? null : l.title(explain);
+        }, max);
+        if (hits.isEmpty()) {
+            TextView none = ui.text(15, ui.sub, Ui.REGULAR);
+            none.setText(getString(R.string.class_search_none, q));
+            Ui.bidi(none);
+            found.addView(none, Page.full(ui.dp(4), 0));
+            return;
+        }
+        int kind = -1, inKind = 0;
+        boolean more = false;
+        LinearLayout box = null;
+        for (ClassPlan.Hit h : hits) {
+            if (h.kind != kind) {
+                kind = h.kind;
+                inKind = 0;
+                found.addView(section(getString(foundTitle(kind))));
+                box = new LinearLayout(this);
+                box.setOrientation(LinearLayout.VERTICAL);
+                box.setBackground(ui.round(ui.surface, 18));
+                box.setClipToOutline(true);
+                found.addView(box, Page.full(0, ui.dp(4)));
+            }
+            // one more than shown of a kind: there are more of it
+            if (++inKind > max) more = true;
+            else box.addView(hitRow(h, g));
+        }
+        if (more) {
+            TextView note = ui.text(13, ui.sub, Ui.REGULAR);
+            note.setText(getString(R.string.class_search_more, max));
+            found.addView(note, Page.full(ui.dp(10), 0));
+        }
+    }
+
+    private static int foundTitle(int kind) {
+        switch (kind) {
+            case ClassPlan.HIT_LEKTION: return R.string.class_found_lektionen;
+            case ClassPlan.HIT_GROUP: return R.string.class_found_groups;
+            case ClassPlan.HIT_CAN: return R.string.class_found_can;
+            case ClassPlan.HIT_QUESTION: return R.string.class_found_questions;
+            case ClassPlan.HIT_WORD: return R.string.class_found_words;
+            case ClassPlan.HIT_GRAMMAR: return R.string.class_found_grammar;
+            default: return R.string.class_found_tips;
+        }
+    }
+
+    // ------------------------------------------------------------------ the whole book by kind
+
+    /** The kinds of the book by kind, in the order the chips show them. */
+    private static final int[] ALL_ORDER = {ClassPlan.ALL_QUESTIONS, ClassPlan.ALL_CAN, ClassPlan.ALL_TIPS,
+            ClassPlan.ALL_GRAMMAR, ClassPlan.ALL_GROUPS, ClassPlan.ALL_DER, ClassPlan.ALL_DIE, ClassPlan.ALL_DAS,
+            ClassPlan.ALL_PLURALS, ClassPlan.ALL_VERBS, ClassPlan.ALL_PREFIXES, ClassPlan.ALL_PHRASES, ClassPlan.ALL_OTHER};
+
+    /** A chip's text: the kind and how many the book has of it ("Questions · 282"). */
+    private String allChipText(int what) {
+        if (allCounts == null) {
+            allCounts = new int[ClassPlan.ALL_KINDS];
+            for (int i = 0; i < ClassPlan.ALL_KINDS; i++) allCounts[i] = ClassPlan.everything(book, i).size();
+        }
+        int n = allCounts[what];
+        switch (what) {
+            case ClassPlan.ALL_QUESTIONS: return getString(R.string.class_all_questions, n);
+            case ClassPlan.ALL_CAN: return getString(R.string.class_all_can, n);
+            case ClassPlan.ALL_TIPS: return getString(R.string.class_all_tips, n);
+            case ClassPlan.ALL_GRAMMAR: return getString(R.string.class_all_grammar, n);
+            case ClassPlan.ALL_GROUPS: return getString(R.string.class_all_groups, n);
+            case ClassPlan.ALL_DER: return getString(R.string.class_kind_der, n);
+            case ClassPlan.ALL_DIE: return getString(R.string.class_kind_die, n);
+            case ClassPlan.ALL_DAS: return getString(R.string.class_kind_das, n);
+            case ClassPlan.ALL_VERBS: return getString(R.string.class_kind_verbs, n);
+            case ClassPlan.ALL_PREFIXES: return getString(R.string.class_all_prefixes, n);
+            case ClassPlan.ALL_PLURALS: return getString(R.string.class_all_plurals, n);
+            case ClassPlan.ALL_PHRASES: return getString(R.string.class_kind_phrases, n);
+            default: return getString(R.string.class_kind_other, n);
+        }
+    }
+
+    /** A chip of the book by kind; a tap shows that kind of all the Lektionen. */
+    private TextView allChip(int what, boolean on) {
+        TextView chip = ui.pill(allChipText(what), on);
+        int wk = ClassPlan.wordKind(what);
+        if (!on && wk >= ClassPlan.KIND_DER && wk <= ClassPlan.KIND_DAS) {
+            chip.setTextColor(WordSheet.articleColor(ui, wk == ClassPlan.KIND_DER ? "der" : wk == ClassPlan.KIND_DIE ? "die" : "das"));
+        }
+        chip.setSelected(on);
+        chip.setContentDescription(chip.getText());
+        chip.setOnClickListener(v -> {
+            if (allKind == what) return;
+            if (allKind < 0) listY = page.scroll.getScrollY();
+            hideKeyboard(v);
+            allKind = what;
+            allOpen.clear();
+            drawAt(0);
+        });
+        return chip;
+    }
+
+    /** The box of the list that opens the book by kind: every question, word of an article, tip … of all Lektionen. */
+    private View allBox() {
+        LinearLayout box = box(ui.surface);
+        TextView t = ui.text(17, ui.text, Ui.MEDIUM);
+        t.setText(R.string.class_all_title);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        box.addView(t);
+        TextView s = ui.text(13, ui.sub, Ui.REGULAR);
+        s.setText(R.string.class_all_sub);
+        s.setLineSpacing(0, 1.2f);
+        box.addView(s, Page.full(ui.dp(3), ui.dp(10)));
+        PracticeActivity.Flow chips = new PracticeActivity.Flow(this, ui.dp(8));
+        for (int what : ALL_ORDER) chips.addView(allChip(what, false));
+        box.addView(chips, Page.full());
+        // and the one page with every "which word with what" of the book (um, am, im, bei, als, nach, zu …)
+        Grammar g = Lexicon.grammar();
+        Grammar.Lesson which = g == null ? null : g.get(ClassPlan.WHICH_WORD);
+        if (which != null) box.addView(grammarRow(which, System.currentTimeMillis()), Page.full(ui.dp(12), 0));
+        return box;
+    }
+
+    /**
+     * One kind of the whole book: all its questions (or words of an article, tips …) from every Lektion, under
+     * the Lektion each is of; the grammar lessons once each, with the Lektionen they are in; the verbs with a
+     * prefix by their prefix. A tap opens the Lektion at it; Back comes back here.
+     */
+    private void allPage(int what) {
+        page.title.setText(R.string.class_all_title);
+        LinearLayout c = page.content;
+        HorizontalScrollView hsv = new HorizontalScrollView(this);
+        hsv.setHorizontalScrollBarEnabled(false);
+        hsv.setClipToPadding(false);
+        LinearLayout tabs = new LinearLayout(this);
+        TextView on = null;
+        for (int x : ALL_ORDER) {
+            TextView chip = allChip(x, x == what);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+            lp.rightMargin = ui.dp(8);
+            tabs.addView(chip, lp);
+            if (x == what) on = chip;
+        }
+        hsv.addView(tabs);
+        TextView chosen = on;
+        if (chosen != null) hsv.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override public void onLayoutChange(View v, int l, int t, int r, int b, int ol, int ot, int or, int ob) {
+                v.removeOnLayoutChangeListener(this);
+                int want = chosen.getRight() + ClassActivity.this.ui.dp(16) - v.getWidth();
+                if (want > 0) v.scrollTo(want, 0);
+            }
+        });
+        c.addView(hsv, Page.full(0, ui.dp(10)));
+
+        List<ClassPlan.Hit> hits = ClassPlan.everything(book, what);
+        TextView intro = ui.text(14, ui.sub, Ui.REGULAR);
+        intro.setText(getString(allIntro(what), hits.size()));
+        intro.setLineSpacing(0, 1.25f);
+        Ui.bidi(intro);
+        c.addView(intro, Page.full(0, ui.dp(6)));
+        Grammar g = Lexicon.grammar();
+        if (what == ClassPlan.ALL_GRAMMAR) {
+            LinearLayout list = allList(c);
+            for (ClassPlan.Hit h : hits) {
+                List<Integer> in = ClassPlan.lektionenOf(book, h.text);
+                StringBuilder nums = new StringBuilder();
+                for (int n : in) nums.append(nums.length() == 0 ? "" : ", ").append(n);
+                list.addView(hitRow(h, g, getString(R.string.class_all_in, nums.toString())));
+            }
+            return;
+        }
+        if (what == ClassPlan.ALL_PREFIXES) {
+            // the separable prefixes, then the ones that stay on; under each prefix its verbs
+            int rank = -1;
+            String prefix = null;
+            LinearLayout list = null;
+            for (ClassPlan.Hit h : hits) {
+                if (h.rank != rank) {
+                    rank = h.rank;
+                    prefix = null;
+                    c.addView(section(getString(rank == 0 ? R.string.class_prefix_off : R.string.class_prefix_on)));
+                    TextView how = ui.text(13, ui.sub, Ui.REGULAR);
+                    how.setText(rank == 0 ? R.string.class_prefix_off_how : R.string.class_prefix_on_how);
+                    how.setLineSpacing(0, 1.2f);
+                    c.addView(how, Page.full(0, ui.dp(4)));
+                }
+                if (!h.text.equals(prefix)) {
+                    prefix = h.text;
+                    TextView ph = ui.text(15, ui.text, Ui.MEDIUM);
+                    ph.setText(prefix + "-");
+                    ph.setTextDirection(View.TEXT_DIRECTION_LTR);
+                    c.addView(ph, Page.full(ui.dp(10), ui.dp(6)));
+                    list = allList(c);
+                }
+                list.addView(wordRow(h.word, ClassPlan.folder(h.lektion),
+                        getString(R.string.class_found_in, h.lektion.number, h.lektion.title)));
+            }
+            return;
+        }
+        if (what == ClassPlan.ALL_PLURALS) {
+            // the nouns by how their plural is made (-e, -en, -s …), each group a few at first ("Show all")
+            int i = 0;
+            while (i < hits.size()) {
+                int pattern = hits.get(i).rank;
+                int end = i;
+                while (end < hits.size() && hits.get(end).rank == pattern) end++;
+                int n = end - i;
+                c.addView(section(getString(PLURAL_TITLES[pattern], n)));
+                TextView how = ui.text(13, ui.sub, Ui.REGULAR);
+                how.setText(PLURAL_HOW[pattern]);
+                how.setLineSpacing(0, 1.2f);
+                c.addView(how, Page.full(0, ui.dp(6)));
+                LinearLayout list = allList(c);
+                boolean all = allOpen.contains(pattern) || n <= ClassPlan.SHOWN_PER_THEME + 2;
+                int shownHere = all ? n : ClassPlan.SHOWN_PER_THEME;
+                for (int j = i; j < i + shownHere; j++) {
+                    ClassPlan.Hit x = hits.get(j);
+                    list.addView(wordRow(x.word, ClassPlan.folder(x.lektion),
+                            getString(R.string.class_found_in, x.lektion.number, x.lektion.title)));
+                }
+                if (!all) {
+                    TextView more = ui.pill(getString(R.string.class_show_all, n), false);
+                    more.setOnClickListener(v -> {
+                        allOpen.add(pattern);
+                        draw(true);
+                    });
+                    c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+                }
+                i = end;
+            }
+            return;
+        }
+        // the rest under the Lektion each is of; a Lektion's many words a few at first ("Show all")
+        boolean words = ClassPlan.wordKind(what) >= 0;
+        int i = 0;
+        while (i < hits.size()) {
+            ClassBook.Lektion k = hits.get(i).lektion;
+            int end = i;
+            while (end < hits.size() && hits.get(end).lektion == k) end++;
+            TextView h = ui.text(15, ui.text, Ui.MEDIUM);
+            h.setText(getString(R.string.class_found_in, k.number, k.title) + "  ·  " + (end - i));
+            if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+            c.addView(h, Page.full(ui.dp(12), ui.dp(6)));
+            LinearLayout list = allList(c);
+            int n = end - i;
+            boolean all = !words || allOpen.contains(k.number) || n <= ClassPlan.SHOWN_PER_THEME + 2;
+            int shownHere = all ? n : ClassPlan.SHOWN_PER_THEME;
+            for (int j = i; j < i + shownHere; j++) {
+                ClassPlan.Hit x = hits.get(j);
+                list.addView(words ? wordRow(x.word, ClassPlan.folder(k)) : hitRow(x, g, null));
+            }
+            if (!all) {
+                TextView more = ui.pill(getString(R.string.class_show_all, n), false);
+                more.setOnClickListener(v -> {
+                    allOpen.add(k.number);
+                    draw(true);
+                });
+                c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
+            }
+            i = end;
+        }
+    }
+
+    /** The groups of "Plurals", by {@link ClassPlan#PL_E} …: a title with the count, and how such a plural is made. */
+    private static final int[] PLURAL_TITLES = {R.string.class_pl_e, R.string.class_pl_uml_e, R.string.class_pl_er,
+            R.string.class_pl_uml_er, R.string.class_pl_en, R.string.class_pl_nen, R.string.class_pl_s, R.string.class_pl_same,
+            R.string.class_pl_uml, R.string.class_pl_other, R.string.class_pl_none};
+    private static final int[] PLURAL_HOW = {R.string.class_pl_e_how, R.string.class_pl_uml_e_how, R.string.class_pl_er_how,
+            R.string.class_pl_uml_er_how, R.string.class_pl_en_how, R.string.class_pl_nen_how, R.string.class_pl_s_how,
+            R.string.class_pl_same_how, R.string.class_pl_uml_how, R.string.class_pl_other_how, R.string.class_pl_none_how};
+
+    /** A rounded list for rows, added to {@code c}. */
+    private LinearLayout allList(LinearLayout c) {
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setBackground(ui.round(ui.surface, 18));
+        list.setClipToOutline(true);
+        c.addView(list, Page.full(0, ui.dp(4)));
+        return list;
+    }
+
+    private static int allIntro(int what) {
+        switch (what) {
+            case ClassPlan.ALL_QUESTIONS: return R.string.class_all_intro_questions;
+            case ClassPlan.ALL_CAN: return R.string.class_all_intro_can;
+            case ClassPlan.ALL_TIPS: return R.string.class_all_intro_tips;
+            case ClassPlan.ALL_GRAMMAR: return R.string.class_all_intro_grammar;
+            case ClassPlan.ALL_GROUPS: return R.string.class_all_intro_groups;
+            case ClassPlan.ALL_PREFIXES: return R.string.class_all_intro_prefixes;
+            case ClassPlan.ALL_PLURALS: return R.string.class_all_intro_plurals;
+            default: return R.string.class_all_intro_words;
+        }
+    }
+
+    /** A found item: what it is and where (Lektion N · title); a tap opens it, or the Lektion's part with it. */
+    private View hitRow(ClassPlan.Hit h, Grammar g) {
+        return hitRow(h, g, getString(R.string.class_found_in, h.lektion.number, h.lektion.title));
+    }
+
+    /** An item of the book (found, or of the book by kind); {@code where}: the line saying where it is, or null. */
+    private View hitRow(ClassPlan.Hit h, Grammar g, String where) {
+        ClassBook.Lektion k = h.lektion;
+        if (h.kind == ClassPlan.HIT_WORD) return wordRow(h.word, ClassPlan.folder(k), where);
+        CharSequence title;
+        String note = where;
+        Runnable go;
+        switch (h.kind) {
+            case ClassPlan.HIT_LEKTION:
+                title = k.subject(explain);
+                note = getString(R.string.class_lektion_row, k.number, k.title);
+                go = () -> open(k.number);
+                break;
+            case ClassPlan.HIT_GROUP: {
+                ClassBook.Prompt name = k.group(h.text);
+                title = h.text;
+                if (name != null) note = lines(name.in(explain), where);
+                go = () -> {
+                    hideKeyboard(page.content);
+                    open(k.number, WORDS, h.text);
+                    scrollToTag(themeTag(h.text));
+                };
+                break;
+            }
+            case ClassPlan.HIT_QUESTION:
+                title = h.question.de + "\n" + getString(R.string.class_answer, h.question.answer);
+                note = lines(h.question.meaning(explain), where);
+                go = () -> openAt(k.number, QUESTIONS);
+                break;
+            case ClassPlan.HIT_GRAMMAR: {
+                Grammar.Lesson l = g == null ? null : g.get(h.text);
+                title = l == null ? h.text : l.title(explain);
+                go = () -> {
+                    if (l != null) GrammarViews.open(this, l);
+                };
+                break;
+            }
+            default: {
+                ClassBook.Prompt pr = null;
+                for (ClassBook.Prompt x : h.kind == ClassPlan.HIT_CAN ? k.can : k.tips) if (x.en.equals(h.text)) pr = x;
+                title = pr == null ? h.text : pr.in(explain);
+                int at = h.kind == ClassPlan.HIT_CAN ? R.id.class_can_box : R.id.class_tips_box;
+                go = () -> {
+                    openAt(k.number, OVERVIEW);
+                    scrollToView(at);
+                };
+                break;
+            }
+        }
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
+        row.setMinimumHeight(ui.dp(56));
+        row.setBackground(ui.ripple(ui.round(ui.surface, 0), 0));
+        TextView t = ui.text(16, ui.text, Ui.MEDIUM);
+        t.setText(title);
+        Ui.bidi(t);
+        row.addView(t);
+        if (note != null && !note.isEmpty()) {
+            TextView n = ui.text(13, ui.sub, Ui.REGULAR);
+            n.setText(note);
+            Ui.bidi(n);
+            row.addView(n, Page.full(ui.dp(3), 0));
+        }
+        row.setContentDescription(note == null || note.isEmpty() ? title : title + ". " + note);
+        Runnable then = go;
+        row.setOnClickListener(Ui.once(v -> {
+            hideKeyboard(v);
+            then.run();
+        }));
+        return row;
+    }
+
+    /** Two lines, the second one left out when null. */
+    private static String lines(String a, String b) {
+        return b == null || b.isEmpty() ? a : a + "\n" + b;
+    }
+
+    /** Opens a Lektion at one of its parts (drawn once). */
+    private void openAt(int number, int which) {
+        hideKeyboard(page.content);
+        open(number, which);
+    }
+
+    /** Scrolls the page to the view {@code id} once it is laid out (a box of the Lektion's overview). */
+    private void scrollToView(int id) {
+        scrollTo(() -> page.content.findViewById(id));
+    }
+
+    /** Scrolls the page to the view tagged {@code tag} once it is laid out (a word group's header). */
+    private void scrollToTag(String tag) {
+        scrollTo(() -> page.content.findViewWithTag(tag));
+    }
+
+    /** The tag of a word group's header in the Words part. */
+    private static String themeTag(String theme) {
+        return "theme:" + theme;
+    }
+
+    private void scrollTo(java.util.function.Supplier<View> find) {
+        page.scroll.post(() -> {
+            View v = find.get();
+            if (v == null) return;
+            int y = 0;
+            for (View x = v; x != null && x != page.scroll; x = x.getParent() instanceof View ? (View) x.getParent() : null) y += x.getTop();
+            page.scroll.smoothScrollTo(0, Math.max(0, y - ui.dp(8)));
+        });
     }
 
     private View lektionRow(ClassBook.Lektion k, boolean current) {
@@ -635,6 +1175,7 @@ public final class ClassActivity extends Activity {
         List<int[]> parts = new ArrayList<>();
         parts.add(new int[]{OVERVIEW, 0});
         parts.add(new int[]{WORDS, k.words.size()});
+        if (!k.ask.isEmpty()) parts.add(new int[]{QUESTIONS, k.ask.size()});
         if (g != null && !k.grammar.isEmpty()) parts.add(new int[]{GRAMMAR, k.grammar.size()});
         if (!reading.isEmpty()) parts.add(new int[]{READING, reading.size()});
         if (!k.writing.isEmpty()) parts.add(new int[]{WRITING, k.writing.size()});
@@ -668,6 +1209,10 @@ public final class ClassActivity extends Activity {
             groups(c, k, folder);
             return;
         }
+        if (part == QUESTIONS) {
+            questions(c, k);
+            return;
+        }
         if (part == GRAMMAR) {
             for (String id : k.grammar) {
                 Grammar.Lesson l = g == null ? null : g.get(id);
@@ -684,7 +1229,9 @@ public final class ClassActivity extends Activity {
             return;
         }
 
-        // the overview: before class (the new words, the first grammar lesson), after class, then the two actions
+        // the overview: what the Lektion teaches to do, before class (the new words, the first grammar lesson),
+        // after class, the two actions, and the notes on its words
+        if (!k.can.isEmpty()) c.addView(canBox(k), Page.full(0, ui.dp(10)));
         ClassPlan.Before before = ClassPlan.before(k, this::status, gp::done, w -> ClassPlan.taken(course, w));
         LinearLayout bb = box(ui.surface);
         bb.addView(heading(getString(R.string.class_before)), Page.full(0, ui.dp(6)));
@@ -736,13 +1283,119 @@ public final class ClassActivity extends Activity {
         }
         c.addView(ab, Page.full(0, ui.dp(10)));
         c.addView(actions(k), Page.full(0, ui.dp(6)));
+        if (!k.tips.isEmpty()) {
+            LinearLayout tb = box(ui.surface);
+            tb.setId(R.id.class_tips_box);
+            tb.addView(heading(getString(R.string.class_tips_title)), Page.full(0, ui.dp(6)));
+            for (ClassBook.Prompt t : k.tips) {
+                TextView line = ui.text(15, ui.text, Ui.REGULAR);
+                line.setText("•  " + t.in(explain));
+                line.setLineSpacing(0, 1.2f);
+                Ui.bidi(line);
+                tb.addView(line, Page.full(ui.dp(4), 0));
+            }
+            c.addView(tb, Page.full(ui.dp(10), 0));
+        }
         footer(c);
+    }
+
+    /** "In this Lektion you learn to": the Lektion's can-do lines, each ticked by the learner once they can do it. */
+    private View canBox(ClassBook.Lektion k) {
+        LinearLayout b = box(ui.surface);
+        b.setId(R.id.class_can_box);
+        Set<String> ticked = store.classCan();
+        int done = 0;
+        for (ClassBook.Prompt x : k.can) if (ticked.contains(canKey(k, x))) done++;
+        b.addView(heading(getString(R.string.class_can_title)), Page.full(0, ui.dp(2)));
+        TextView count = ui.text(13, ui.sub, Ui.REGULAR);
+        count.setText(getString(R.string.class_can_count, done, k.can.size()));
+        b.addView(count, Page.full(0, ui.dp(6)));
+        for (ClassBook.Prompt x : k.can) {
+            String key = canKey(k, x);
+            boolean on = ticked.contains(key);
+            View row = stepRow(x.in(explain), on, v -> {
+                boolean now = !store.classCan().contains(key);
+                store.setClassCan(key, now);
+                // the row and the count change in place: the page stays where it is (and TalkBack on the row)
+                showStep(v, now);
+                canState(v, x, now);
+                int n = 0;
+                Set<String> all = store.classCan();
+                for (ClassBook.Prompt y : k.can) if (all.contains(canKey(k, y))) n++;
+                count.setText(getString(R.string.class_can_count, n, k.can.size()));
+                drawnState = drawnFrom();
+            });
+            canState(row, x, on);
+            b.addView(row, Page.full(0, ui.dp(2)));
+        }
+        return b;
+    }
+
+    /** A can-do row's description and its checked state for TalkBack. */
+    private void canState(View row, ClassBook.Prompt x, boolean on) {
+        row.setContentDescription(getString(R.string.class_can_desc, x.in(explain),
+                getString(on ? R.string.class_can_done : R.string.class_can_open)));
+        row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(host, info);
+                info.setCheckable(true);
+                info.setChecked(on);
+            }
+        });
+    }
+
+    /** A can-do line's key in the settings: the Lektion and its English (a line moved in the file keeps its tick). */
+    private static String canKey(ClassBook.Lektion k, ClassBook.Prompt x) {
+        return k.number + ":" + x.en;
+    }
+
+    /** The Questions part: each question with its meaning and an answer, both to hear. */
+    private void questions(LinearLayout c, ClassBook.Lektion k) {
+        TextView intro = ui.text(13, ui.sub, Ui.REGULAR);
+        intro.setText(R.string.class_questions_intro);
+        intro.setLineSpacing(0, 1.2f);
+        c.addView(intro, Page.full(0, ui.dp(8)));
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setBackground(ui.round(ui.surface, 18));
+        list.setClipToOutline(true);
+        for (int i = 0; i < k.ask.size(); i++) {
+            ClassBook.Question q = k.ask.get(i);
+            LinearLayout item = new LinearLayout(this);
+            item.setOrientation(LinearLayout.VERTICAL);
+            item.setPadding(ui.dp(16), ui.dp(10), ui.dp(4), ui.dp(10));
+            if (i > 0) {
+                View rule = new View(this);
+                rule.setBackgroundColor(ui.line);
+                LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, ui.dp(1) / 2));
+                rp.leftMargin = ui.dp(16);
+                list.addView(rule, rp);
+            }
+            TextView de = ui.text(17, ui.text, Ui.MEDIUM);
+            de.setText(q.de);
+            de.setTextDirection(View.TEXT_DIRECTION_LTR);
+            item.addView(ui.withSpeaker(de, q.de, Lang.DE));
+            TextView mean = ui.text(14, ui.sub, Ui.REGULAR);
+            mean.setText(q.meaning(explain));
+            Ui.bidi(mean);
+            item.addView(mean, Page.full(ui.dp(2), ui.dp(4)));
+            TextView ans = ui.text(15, ui.text, Ui.REGULAR);
+            ans.setText(getString(R.string.class_answer, q.answer));
+            ans.setTextDirection(View.TEXT_DIRECTION_LTR);
+            // the answer said without its gaps ("Ich heiße …." → "Ich heiße") and its slashes ("Gute Idee! / Na ja" as two)
+            String say = q.answer.replace(" / ", ". ").replace("…", " ").replaceAll("\\s+([.,!?])", "$1")
+                    .replaceAll("([.!?])\\.", "$1").replaceAll("\\s+", " ").trim();
+            item.addView(ui.withSpeaker(ans, say, Lang.DE));
+            list.addView(item, Page.full());
+        }
+        c.addView(list, Page.full(0, ui.dp(6)));
     }
 
     /** A tab of the Lektion page: "Overview", "Words  116", "Grammar  15" … (the count in a lighter colour). */
     private TextView partChip(int which, int count) {
         boolean on = which == part;
-        int name = which == WORDS ? R.string.class_part_words : which == GRAMMAR ? R.string.class_part_grammar
+        int name = which == WORDS ? R.string.class_part_words : which == QUESTIONS ? R.string.class_part_questions
+                : which == GRAMMAR ? R.string.class_part_grammar
                 : which == READING ? R.string.class_part_reading : which == WRITING ? R.string.class_part_writing
                 : R.string.class_part_overview;
         String label = getString(name);
@@ -895,21 +1548,29 @@ public final class ClassActivity extends Activity {
         r.setPadding(0, ui.dp(4), ui.dp(4), ui.dp(4));
         TextView tick = ui.line(13, ui.onAccent, Ui.MEDIUM);
         tick.setGravity(Gravity.CENTER);
-        tick.setText(done ? "✓" : "");
-        tick.setBackground(done ? ui.roundFull(ui.accent, 12) : ui.outlineFull(ui.surface, ui.line, 12));
         tick.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         r.addView(tick, new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24)));
-        TextView t = ui.text(15, done ? ui.sub : ui.text, Ui.REGULAR);
+        TextView t = ui.text(15, ui.text, Ui.REGULAR);
         t.setText(text);
         Ui.bidi(t);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         tp.leftMargin = ui.dp(12);
         r.addView(t, tp);
+        showStep(r, done);
         r.setContentDescription(text + ", " + getString(done ? R.string.learn_step_done : R.string.learn_step_todo));
         r.setClickable(true);
         r.setFocusable(true);
         r.setOnClickListener(Ui.once(click));
         return r;
+    }
+
+    /** A step row ({@link #stepRow}) shown done or not: its tick and its text's colour. */
+    private void showStep(View row, boolean done) {
+        LinearLayout r = (LinearLayout) row;
+        TextView tick = (TextView) r.getChildAt(0), t = (TextView) r.getChildAt(1);
+        tick.setText(done ? "✓" : "");
+        tick.setBackground(done ? ui.roundFull(ui.accent, 12) : ui.outlineFull(ui.surface, ui.line, 12));
+        t.setTextColor(done ? ui.sub : ui.text);
     }
 
     /** A row with an icon, a title, a note and a tick when done (a conversation, a story, a word group). */
@@ -1040,17 +1701,36 @@ public final class ClassActivity extends Activity {
         st.setText(getString(R.string.class_words_status, p.known, p.words, savedWords));
         c.addView(st, Page.full(0, ui.dp(8)));
         c.addView(actions(k), Page.full(0, ui.dp(10)));
+        c.addView(kindChips(k), Page.full(0, ui.dp(10)));
 
-        List<ClassPlan.Group> groups = ClassPlan.byTheme(k.words);
+        List<ClassBook.Word> shownWords = ClassPlan.ofKind(k.words, wordKind);
+        if (shownWords.isEmpty()) {
+            TextView none = ui.text(14, ui.sub, Ui.REGULAR);
+            none.setText(R.string.class_kind_none);
+            c.addView(none, Page.full(0, ui.dp(8)));
+        }
+        List<ClassPlan.Group> groups = ClassPlan.byTheme(shownWords);
         boolean headers = groups.size() > 1 || !groups.isEmpty() && !groups.get(0).theme.isEmpty();
         for (ClassPlan.Group gr : groups) {
             String name = gr.theme.isEmpty() ? getString(R.string.class_other_words) : gr.theme;
             if (headers) {
+                // the group's German name, and under it what it is called in Persian or English
+                ClassBook.Prompt called = k.group(gr.theme);
+                String meaning = called == null ? "" : called.in(explain);
                 TextView h = ui.text(15, ui.text, Ui.MEDIUM);
                 h.setText(name + "  ·  " + gr.words.size());
-                h.setContentDescription(name + ", " + getString(R.string.topic_count, gr.words.size()));
+                h.setTag(themeTag(gr.theme));
+                h.setContentDescription(name + (meaning.isEmpty() ? "" : ", " + meaning) + ", "
+                        + getString(R.string.topic_count, gr.words.size()));
                 if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
-                c.addView(h, Page.full(ui.dp(8), ui.dp(6)));
+                c.addView(h, Page.full(ui.dp(8), meaning.isEmpty() ? ui.dp(6) : 0));
+                if (!meaning.isEmpty()) {
+                    TextView m = ui.text(13, ui.sub, Ui.REGULAR);
+                    m.setText(meaning);
+                    Ui.bidi(m);
+                    m.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+                    c.addView(m, Page.full(ui.dp(2), ui.dp(6)));
+                }
             }
             LinearLayout list = new LinearLayout(this);
             list.setOrientation(LinearLayout.VERTICAL);
@@ -1069,6 +1749,33 @@ public final class ClassActivity extends Activity {
                 c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
             }
         }
+    }
+
+    /** The filter of the Words part: All, der, die, das, Verbs, Phrases, Other, each with its count (none: no chip). */
+    private View kindChips(ClassBook.Lektion k) {
+        int[] kinds = {-1, ClassPlan.KIND_DER, ClassPlan.KIND_DIE, ClassPlan.KIND_DAS, ClassPlan.KIND_VERB,
+                ClassPlan.KIND_PHRASE, ClassPlan.KIND_OTHER};
+        int[] names = {R.string.class_kind_all, R.string.class_kind_der, R.string.class_kind_die, R.string.class_kind_das,
+                R.string.class_kind_verbs, R.string.class_kind_phrases, R.string.class_kind_other};
+        PracticeActivity.Flow row = new PracticeActivity.Flow(this, ui.dp(8));
+        for (int i = 0; i < kinds.length; i++) {
+            int kind = kinds[i];
+            int n = ClassPlan.ofKind(k.words, kind).size();
+            if (n == 0) continue;
+            boolean on = kind == wordKind;
+            TextView chip = ui.pill(getString(names[i], n), on);
+            if (kind >= ClassPlan.KIND_DER && kind <= ClassPlan.KIND_DAS && !on) {
+                chip.setTextColor(WordSheet.articleColor(ui, kind == ClassPlan.KIND_DER ? "der" : kind == ClassPlan.KIND_DIE ? "die" : "das"));
+            }
+            chip.setSelected(on);
+            chip.setOnClickListener(v -> {
+                if (wordKind == kind) return;
+                wordKind = kind;
+                draw(true);
+            });
+            row.addView(chip, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        return row;
     }
 
     /** The word with its article in its gender's colour, and its plural in grey: "der Name · die Namen". */
@@ -1103,6 +1810,11 @@ public final class ClassActivity extends Activity {
     }
 
     private View wordRow(ClassBook.Word w, String folder) {
+        return wordRow(w, folder, null);
+    }
+
+    /** A word of the plan, its meaning under it, and {@code where} (a search's "Lektion 3 · …") under that. */
+    private View wordRow(ClassBook.Word w, String folder, String where) {
         String key = ClassPlan.key(w);
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -1119,6 +1831,11 @@ public final class ClassActivity extends Activity {
         mean.setText(ClassPlan.meaning(w, explain));
         Ui.bidi(mean);
         texts.addView(mean, Page.full(ui.dp(3), 0));
+        if (where != null) {
+            TextView in = ui.text(12, ui.sub, Ui.REGULAR);
+            in.setText(where);
+            texts.addView(in, Page.full(ui.dp(2), 0));
+        }
         row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         boolean known = status(w) == ClassPlan.KNOWN;
         if (known) {
@@ -1168,7 +1885,8 @@ public final class ClassActivity extends Activity {
         row.addView(star, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         String pl = plural(w);
         row.setContentDescription(w.de + (pl.isEmpty() ? "" : ", " + getString(R.string.class_plural_desc, pl)) + ". "
-                + ClassPlan.meaning(w, explain) + (known ? ". " + getString(R.string.class_known) : ""));
+                + ClassPlan.meaning(w, explain) + (known ? ". " + getString(R.string.class_known) : "")
+                + (where == null ? "" : ". " + where));
         row.setOnClickListener(Ui.once(v -> {
             WordSheet.Extra x = new WordSheet.Extra();
             x.onChange = mark;                       // saved from the sheet: the star fills

@@ -32,6 +32,37 @@ final class Spelling {
     }
 
     /**
+     * The service did not translate an unknown word, it only spelled it again in another language by the sound
+     * (kumm → English "cum"): the source language's list does not know the word, the service has no dictionary
+     * entry for it, and every translation that is not Persian is the word itself or one of its close spellings in
+     * that language. Such an answer is no translation (its Persian is a guess too): it is taken as the word only
+     * repeated. {@code words} gives a language's list.
+     */
+    static boolean soundGuess(Lookup l, java.util.function.Function<Lang, Words> words, Nouns nouns) {
+        if (l == null || l.source == null || l.source == Lang.FA) return false;
+        String q = Text.clean(l.query);
+        if (q.length() < 3 || q.contains(" ") || Text.hasPersian(q)) return false;
+        Words own = words.apply(l.source);
+        if (own == null || known(own, q)) return false;
+        // a German noun the word list lacks (Kondor, Kobalt, Fresko) is a word, though its English is spelled close
+        if (l.source == Lang.DE && (nouns == null || nouns.lookup(q) != null)) return false;
+        boolean respelled = false;
+        for (Lookup.Result r : l.results) {
+            if (!r.senses.isEmpty()) return false;            // a dictionary entry: the service knows the word
+            if (r.lang == Lang.FA || r.lang == l.source) continue;
+            String t = Text.clean(r.text);
+            if (Text.key(t).equals(Text.key(q))) continue;
+            Words w = words.apply(r.lang);
+            if (w == null || t.isEmpty() || t.contains(" ")) return false;
+            boolean close = false;
+            for (Candidate c : candidates(w, q, 3)) close |= c.cost < 1.0 && Text.key(c.word).equals(Text.key(t));
+            if (!close) return false;
+            respelled = true;
+        }
+        return respelled;
+    }
+
+    /**
      * A real word, not a typo: in the list; a Persian verb form of a known verb (میروم، نخریدم، بروید); a British
      * spelling of a known American word (colour, organise, centre, travelling, licence, catalogue).
      */

@@ -41,7 +41,7 @@ final class FolderPicker {
             items[i + 1] = folders.get(i) + "  ·  " + a.getResources().getQuantityString(R.plurals.words_n, n, n);
         }
         items[items.length - 1] = a.getString(R.string.new_folder_ask);
-        return new AlertDialog.Builder(a, ui.dialogTheme())
+        AlertDialog list = new AlertDialog.Builder(a, ui.dialogTheme())
                 .setTitle(title)
                 .setItems(items, (d, i) -> {
                     if (i == 0) done.folder("");
@@ -51,6 +51,34 @@ final class FolderPicker {
                 })
                 .setNegativeButton(android.R.string.cancel, null)
                 .show();
+        Runnable release = closesWith(a, list);
+        list.setOnDismissListener(x -> release.run());
+        return list;
+    }
+
+    /**
+     * Closes {@code d} when the screen {@code a} goes (closed, or turned): a dialog left open there would be a
+     * leaked window. The watch ends with the screen, or when the Runnable returned is run (the dialog closed).
+     */
+    static Runnable closesWith(Activity a, android.app.Dialog d) {
+        android.app.Application app = a.getApplication();
+        if (app == null) return () -> { };
+        android.app.Application.ActivityLifecycleCallbacks watch = new android.app.Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityDestroyed(Activity x) {
+                if (x != a) return;
+                app.unregisterActivityLifecycleCallbacks(this);
+                if (d.isShowing()) d.dismiss();
+            }
+            @Override public void onActivityCreated(Activity x, android.os.Bundle b) {}
+            @Override public void onActivityStarted(Activity x) {}
+            @Override public void onActivityResumed(Activity x) {}
+            @Override public void onActivityPaused(Activity x) {}
+            @Override public void onActivityStopped(Activity x) {}
+            @Override public void onActivitySaveInstanceState(Activity x, android.os.Bundle b) {}
+        };
+        app.registerActivityLifecycleCallbacks(watch);
+        // the dialog closed: the watch ends with it (a screen that stays opens many)
+        return () -> app.unregisterActivityLifecycleCallbacks(watch);
     }
 
     /** Makes the folder {@code name}, or finds the one already of that name (in any case); its name. */
@@ -81,10 +109,14 @@ final class FolderPicker {
             InputMethodManager im = (InputMethodManager) a.getSystemService(Context.INPUT_METHOD_SERVICE);
             if (im != null) im.hideSoftInputFromWindow(e.getWindowToken(), 0);
         };
+        Runnable[] release = {null};
         AlertDialog d = new AlertDialog.Builder(a, ui.dialogTheme())
                 .setTitle(title)
                 .setView(box)
-                .setOnDismissListener(x -> hide.run())
+                .setOnDismissListener(x -> {
+                    hide.run();
+                    if (release[0] != null) release[0].run();
+                })
                 .setPositiveButton(android.R.string.ok, (x, w) -> {
                     if (!Text.clean(e.getText().toString()).isEmpty()) answer.text(e.getText().toString());
                 })
@@ -98,6 +130,7 @@ final class FolderPicker {
         // the keyboard comes up with the dialog: the name is typed at once
         if (d.getWindow() != null) d.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
         d.show();
+        release[0] = closesWith(a, d);
         e.requestFocus();
         // OK only once there is a name
         Runnable okState = () -> d.getButton(AlertDialog.BUTTON_POSITIVE).setEnabled(!Text.clean(e.getText().toString()).isEmpty());

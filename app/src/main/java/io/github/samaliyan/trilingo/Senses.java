@@ -317,6 +317,15 @@ final class Senses {
         }
         // a chosen meaning: its kind is put first (see choose)
         if (!l.sense.isEmpty() && !r.senses.isEmpty() && r.senses.get(0).pos != null) return label(r.senses.get(0).pos);
+        // a translation without word groups (Stifte → خودکار): the kind of the other translation's word (pens: a noun)
+        if (r.senses.isEmpty())
+            for (Lookup.Result o : l.results) {
+                if (o == r || o.lang == l.source) continue;
+                for (Lookup.Sense s : o.senses) {
+                    if (s.pos == null) continue;
+                    for (String t : s.terms) if (Text.clean(t).equalsIgnoreCase(Text.clean(o.text))) return label(s.pos);
+                }
+            }
         return "";
     }
 

@@ -1193,11 +1193,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         if (wf != null && MeaningView.applies(l) && l.source != Lang.FA && !l.results.isEmpty()
                 && !Resolver.NUMBER.equals(l.service)) {
             String q = Text.clean(l.query);
-            List<String> words = new ArrayList<>();
-            words.add(q);
-            if (!l.baseForm.isEmpty()) words.add(l.baseForm);
             Resolver r = Lexicon.resolver();
-            if (r != null) words.addAll(r.bases(q, l.source));
+            List<String> words = WordFamily.roots(q, l.baseForm, r == null ? null : r.bases(q, l.source), l.source, Lexicon.nouns());
             family = wf.of(l.source, words.toArray(new String[0]));
         }
         renderFamily(box, family);

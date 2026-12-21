@@ -74,6 +74,7 @@ final class Polish {
                 r = g;
             }
             Lookup.Result h = listedInfinitive(mid, r);
+            if (h == r) h = dictPlural(mid, r);
             if (h == r) h = homograph(mid, r);
             // the English was of another word (drucken → "press", drücken's): the Persian is too (را فشار دادن)
             if (h == r && confusedWord) h = confused(mid, r);
@@ -223,20 +224,30 @@ final class Polish {
     /** The Persian word list (Lexicon sets it), to put back a missing madda; null in tests that need none. */
     static volatile Words persianWords;
 
+    /** The Persian as written: its madda ({@link #madda}) and a plural's half space ({@link #halfSpace}). */
     private static Lookup.Result withMadda(Lookup.Result r) {
-        String main = madda(r.text);
+        String main = halfSpace(madda(r.text));
         boolean changed = !main.equals(r.text);
         List<Lookup.Sense> senses = new ArrayList<>();
         for (Lookup.Sense s : r.senses) {
             List<String> terms = new ArrayList<>();
             for (String t : s.terms) {
-                String m = madda(t);
+                String m = halfSpace(madda(t));
                 if (!m.equals(t)) changed = true;
                 terms.add(m);
             }
             senses.add(new Lookup.Sense(s.pos, terms));
         }
         return changed ? new Lookup.Result(r.lang, main, senses) : r;
+    }
+
+    private static final java.util.regex.Pattern PLURAL_SPACE =
+            java.util.regex.Pattern.compile("([\\u0621-\\u064A\\u0671-\\u06D3\\u06FA-\\u06FC]) +(ها|های|هایی|هایم|هایت|هایش|هایمان|هایتان|هایشان)(?![\\u0600-\\u06FF])");
+
+    /** A Persian plural written with a space (قلم ها, آن ها) with the half space it is written with: قلم‌ها. */
+    static String halfSpace(String fa) {
+        if (fa == null || fa.indexOf('ه') < 0) return fa;
+        return PLURAL_SPACE.matcher(fa).replaceAll("$1\u200c$2");
     }
 
     /** Each word that starts with ا, unknown as it is but known with آ (امد → آمد, اخر → آخر). */
@@ -297,19 +308,32 @@ final class Polish {
      * A German noun (typed with its capital) shown in Persian as a said or ordered verb (Glückwunsch → تبریک
      * می گویم, "I congratulate"; Bescheid → اطلاع دهید, "inform!"; Aussehen → نگاه کن, "look!"): the
      * dictionary's Persian noun (تبریک), else the service's first Persian noun that is no verb (اطلاع, نگاه).
+     * <p>
+     * A form of a noun that is no verb used as a noun (Stifte, the plural of Stift, not das Essen) is read as that
+     * noun, though the service reads the verb of the same letters (ich stifte, of stiften: "to cause"): the noun is
+     * its dictionary form, a Persian verb is put behind the noun even as an infinitive (Stifte → قلم‌ها, not
+     * باعث شدن), and the nouns are listed first.
      */
     private Lookup nounNotVerbForm(Lookup l) {
         if (l.source != Lang.DE || nouns == null) return l;
         String q = Text.clean(l.query);
         if (q.length() < 3 || q.contains(" ") || !Character.isUpperCase(q.charAt(0))) return l;
+        Nouns.Info info = nouns.exact(q);
         // a verb used as a noun (das Empfinden), not in the noun lists: its Persian infinitive names the act
-        boolean nominal = nouns.exact(q) == null && nominalInfinitive(q);
-        if (nouns.exact(q) == null && !nominal) return l;
-        Lookup.Result fa = l.result(Lang.FA);
-        if (fa == null) return l;
+        boolean nominal = info == null && nominalInfinitive(q);
+        if (info == null && !nominal) return l;
+        // a form of a noun (Stifte of Stift), not the noun itself (Lauf, Heute) nor a verb used as one (das Essen)
+        String formOf = nouns.formOf(q);
+        boolean form = formOf != null;
+        Lookup asNoun = form ? readAsNoun(l, formOf) : l;
+        Lookup.Result fa = asNoun.result(Lang.FA);
+        if (fa == null) return asNoun;
         String main = Text.clean(fa.text);
-        // a verb said or ordered: no infinitive (خوردن may name the act) and no noun
-        if (main.isEmpty() || !persianVerb(main) || PersianVerbs.isVerbInfinitive(main) || PersianVerbs.isInfinitive(main)) return l;
+        // the Persian is no verb (قلم‌ها): the noun's reading fits it
+        if (main.isEmpty() || !persianVerb(main)) return asNoun;
+        // a verb said or ordered: no infinitive (خوردن may name the act of das Essen, دویدن that of der Lauf) unless
+        // the word is a noun's form
+        if (!form && (PersianVerbs.isVerbInfinitive(main) || PersianVerbs.isInfinitive(main))) return l;
         String pick = null;
         Dict.Entry e = deDict == null ? null : deDict.find(q);
         if (e != null && e.word.equals(q) && e.targets.get(Lang.FA) != null)
@@ -317,6 +341,16 @@ final class Polish {
                 if (pick == null && kind(x).startsWith("noun")) for (String t : x.terms) if (pick == null && !persianVerb(t)) pick = Text.clean(t);
         if (pick == null) for (Lookup.Sense x : fa.senses)
             if (pick == null && kind(x).startsWith("noun")) for (String t : x.terms) if (pick == null && !persianVerb(t) && !same(t, main)) pick = Text.clean(t);
+        // a real noun's form said as a verb made of one of the noun's own words (Rufe → فریاد می زند, "shouts"):
+        // that word (فریاد)
+        if (pick == null && form) {
+            Dict.Entry ne = deDict == null ? null : deDict.exact(formOf);
+            List<Lookup.Sense> nf = ne == null ? null : ne.targets.get(Lang.FA);
+            List<String> said = words(main);
+            if (nf != null) for (Lookup.Sense x : nf)
+                if (pick == null && kind(x).startsWith("noun"))
+                    for (String t : x.terms) if (pick == null && !t.contains(" ") && said.size() > 1 && listedWord(said, t)) pick = Text.clean(t);
+        }
         if (pick == null && (nominal || nominalInfinitive(q))) {
             String inf = persianInfinitive(main);
             // a compound with کردن or زدن: its first part is the noun (احساس کنید → احساس; فریاد بزن → فریاد)
@@ -326,15 +360,42 @@ final class Polish {
                 pick = w.size() >= 2 && (last.equals("کردن") || last.equals("زدن")) ? String.join(" ", w.subList(0, w.size() - 1)) : inf;
             }
         }
+        // no Persian noun for it: the answer stays the verb's, all of it (not a noun's base form over a verb: Küsse,
+        // می بوسم)
         if (pick == null || pick.isEmpty()) return l;
-        List<Lookup.Sense> senses = new ArrayList<>();
+        // the nouns first (the chips read Noun · Verb, the noun chosen), the verb's other words after them
+        List<Lookup.Sense> senses = new ArrayList<>(), others = new ArrayList<>();
         for (Lookup.Sense x : fa.senses) {
             List<String> ts = new ArrayList<>();
             for (String t : x.terms) if (!same(t, main)) ts.add(t);
-            if (!ts.isEmpty()) senses.add(new Lookup.Sense(x.pos, ts));
+            if (!ts.isEmpty()) (kind(x).startsWith("noun") ? senses : others).add(new Lookup.Sense(x.pos, ts));
         }
+        senses.addAll(others);
         if (senses.isEmpty()) senses.add(new Lookup.Sense("noun", new ArrayList<>(java.util.Collections.singletonList(pick))));
-        return with(l, fa, new Lookup.Result(Lang.FA, pick, senses));
+        return with(asNoun, fa, new Lookup.Result(Lang.FA, pick, senses));
+    }
+
+    /**
+     * A form of a German noun the service read as a verb form of the same letters (Stifte: "pens", with the groups
+     * of stiften): the noun as the dictionary form (the meaning, the level and the word family are the noun's),
+     * and an English translation without a noun group gets one with its own word, before the verb's.
+     */
+    private static Lookup readAsNoun(Lookup l, String noun) {
+        String bf = Text.clean(l.baseForm == null ? "" : l.baseForm);
+        boolean base = !bf.equals(noun) && (bf.isEmpty() || Character.isLowerCase(bf.charAt(0)));
+        Lookup.Result en = l.result(Lang.EN);
+        Lookup.Result enNow = en;
+        if (en != null && !en.senses.isEmpty() && !Text.clean(en.text).isEmpty() && !hasKind(en.senses, "noun")
+                && !listedText(en.senses, en.text) && !en.text.contains(" ")) {
+            List<Lookup.Sense> ss = new ArrayList<>();
+            ss.add(new Lookup.Sense("noun", new ArrayList<>(java.util.Collections.singletonList(Text.clean(en.text)))));
+            ss.addAll(en.senses);
+            enNow = new Lookup.Result(Lang.EN, en.text, ss);
+        }
+        if (!base && enNow == en) return l;
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result x : l.results) rs.add(x == en ? enNow : x);
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, base ? noun : l.baseForm, l.sense);
     }
 
     /** A capitalised German infinitive (Empfinden, Festnehmen): the small-letter word is a verb the app knows. */
@@ -801,6 +862,117 @@ final class Polish {
             senses.add(new Lookup.Sense(s.pos, terms));
         }
         return new Lookup.Result(r.lang, one, senses);
+    }
+
+    /**
+     * The plural of a German noun (Tische, Hefte, Stifte) in Persian, from its singular's dictionary entry: the
+     * service's Persian singular the entry gives, made plural (Stifte → خودکار‌ها, not خودکار); and a Persian word
+     * the entry does not give while the English is the plural of one of its words (Tische → "tables", Persian
+     * جداول, tables of data; Hefte → "notebooks", نوت بوک): the entry's first Persian noun in the plural
+     * (میز‌ها, دفتر‌ها). A plural of one of the entry's words (قلم‌ها, اهداف, برادران) is kept.
+     */
+    private Lookup.Result dictPlural(Lookup l, Lookup.Result r) {
+        if (l.source != Lang.DE || r.lang != Lang.FA || nouns == null || deDict == null || !l.sense.isEmpty()) return r;
+        String q = Text.clean(l.query), main = Text.clean(r.text);
+        if (q.length() < 3 || q.contains(" ") || !Character.isUpperCase(q.charAt(0)) || main.isEmpty() || !Text.hasPersian(main)) return r;
+        Nouns.Info n = nouns.exact(q);
+        if (n == null || n.pluralOnly || n.noun.equals(q) || !n.plurals.contains(q)) return r;
+        Dict.Entry e = deDict.exact(n.noun);
+        List<Lookup.Sense> fa = e == null ? null : e.targets.get(Lang.FA), en = e == null ? null : e.targets.get(Lang.EN);
+        if (fa == null || fa.isEmpty() || en == null) return r;
+        List<String> mine = new ArrayList<>();
+        for (Lookup.Sense x : fa) if (kind(x).startsWith("noun")) for (String t : x.terms) mine.add(Text.clean(t));
+        if (mine.isEmpty() || mine.get(0).contains(" ")) return r;
+        String plural;
+        if (listedWord(mine, main)) {
+            // the singular the entry gives, in the plural; not a word that is a plural already (اطلاعات, مقررات;
+            // شرایط, given with its singular شرط)
+            List<String> others = new ArrayList<>();
+            for (String t : mine) if (!same(t, main)) others.add(t);
+            if (pluralWord(main) || pluralOfListed(main, others)) return r;
+            plural = main;
+        } else {
+            if (pluralOfListed(main, mine)) return r;                       // a plural of the entry's word: as it is
+            // the English must be the plural of the entry's first word (tables: Tisch's table), whose Persian is
+            // the entry's first too (not Rufe → "shouts", the third of reputation, call, shout)
+            Lookup.Result o = l.result(Lang.EN);
+            String one = o == null ? null : englishSingular(Text.clean(o.text));
+            String firstEn = null;
+            for (Lookup.Sense x : en) if (firstEn == null && kind(x).startsWith("noun") && !x.terms.isEmpty()) firstEn = Text.clean(x.terms.get(0));
+            if (one == null || firstEn == null || !one.equalsIgnoreCase(firstEn)) return r;
+            plural = mine.get(0);
+        }
+        String now = plural + "\u200cها";
+        List<String> terms = new ArrayList<>();
+        terms.add(now);
+        List<Lookup.Sense> senses = new ArrayList<>();
+        boolean done = false;
+        for (Lookup.Sense x : r.senses) {
+            if (done || !kind(x).startsWith("noun")) {
+                senses.add(x);
+                continue;
+            }
+            done = true;
+            for (String t : x.terms) if (!same(t, now) && terms.size() < Services.MAX_TERMS) terms.add(t);
+            senses.add(new Lookup.Sense(x.pos, terms));
+        }
+        if (!done) senses.add(0, new Lookup.Sense("noun", terms));
+        return new Lookup.Result(Lang.FA, now, senses);
+    }
+
+    /**
+     * A Persian word that is a plural as it is: with ها, or an Arabic plural in ات of a word the list knows
+     * (اطلاعات of اطلاع, مقررات of مقرر, تبلیغات of تبلیغ; without the list, every word in ات).
+     */
+    static boolean pluralWord(String fa) {
+        String m = faKey(fa);
+        if (m.endsWith("ها") || m.endsWith("های")) return true;
+        if (m.length() < 5 || !m.endsWith("ات") || m.contains(" ")) return false;
+        Words w = persianWords;
+        String stem = m.substring(0, m.length() - 2);
+        return w == null || w.known(stem) || w.known(stem + "ه") || w.known(stem + "ت");
+    }
+
+    /**
+     * The Persian is a plural of one of these words, in any of its forms: with ها (قلم‌ها, رویاها for رؤیا), with
+     * ان or ات (برادران, کلمات), or an Arabic plural (اهداف of هدف, دفاتر of دفتر, حقایق of حقیقت): the word's
+     * consonants are found in it in their order, with at most two more.
+     */
+    static boolean pluralOfListed(String fa, List<String> words) {
+        String m = faKey(fa).replaceFirst(" ?(ها|های)$", "").trim();
+        if (m.isEmpty()) return false;
+        String rm = consonants(m, false);
+        for (String w : words) {
+            String t = faKey(w);
+            if (t.isEmpty()) continue;
+            if (t.replace("ء", "").replace('ؤ', 'و').equals(m.replace("ء", "").replace('ؤ', 'و'))) return true;
+            // with and without a final ت (حقیقت: حقایق; وقت: اوقات)
+            for (String rt : new String[]{consonants(t, true), consonants(t, false)})
+                if (rt.length() >= 2 && rm.length() <= rt.length() + 2 && inOrder(rt, rm)) return true;
+        }
+        return false;
+    }
+
+    /** The letters of a Persian word that are not long vowels (ا و ی), nor a final ه; a singular's final ت too (حقیقت). */
+    private static String consonants(String fa, boolean singular) {
+        StringBuilder b = new StringBuilder();
+        for (String w : fa.split(" ")) {
+            if (w.length() > 2 && (w.endsWith("ه") || w.endsWith("ة") || singular && w.endsWith("ت"))) w = w.substring(0, w.length() - 1);
+            for (char c : w.toCharArray()) if ("اآأإوؤیيىئء".indexOf(c) < 0) b.append(c);
+        }
+        return b.toString();
+    }
+
+    /** Every letter of a in b, in the same order. */
+    private static boolean inOrder(String a, String b) {
+        int i = 0;
+        for (int j = 0; j < b.length() && i < a.length(); j++) if (b.charAt(j) == a.charAt(i)) i++;
+        return i == a.length();
+    }
+
+    private static boolean listedWord(List<String> words, String w) {
+        for (String x : words) if (same(x, w)) return true;
+        return false;
     }
 
     /** The singular of a plain English plural (employees → employee, boxes → box, cities → city), or null. */

@@ -314,6 +314,336 @@ final class ClassPlan {
         return out;
     }
 
+    // ------------------------------------------------------------------ the words by kind, and the search
+
+    /** What a word of the plan is, for the filter of the Words part: a noun by its article, a verb, a phrase, other. */
+    static final int KIND_DER = 0, KIND_DIE = 1, KIND_DAS = 2, KIND_VERB = 3, KIND_PHRASE = 4, KIND_OTHER = 5;
+    /** The verbs whose English is not "to …" (möchten: would like). */
+    private static final Set<String> VERBS_NOT_TO = new LinkedHashSet<>(java.util.Arrays.asList("möchten", "mögen"));
+
+    static int kind(ClassBook.Word w) {
+        switch (w.article()) {
+            case "der": return KIND_DER;
+            case "die": return KIND_DIE;
+            case "das": return KIND_DAS;
+            default: break;
+        }
+        // a verb: its English is "to …" (können: can, to be able to), its German in small letters (sich waschen) and
+        // ending as an infinitive does, in -n (not gerne: "gladly; to like doing")
+        if (!w.de.isEmpty() && Character.isLowerCase(w.de.charAt(0)) && w.de.endsWith("n")
+                && (TO_VERB.matcher(w.en).matches() || VERBS_NOT_TO.contains(w.de))) return KIND_VERB;
+        if (w.de.contains(" ") || w.de.endsWith("?") || w.de.endsWith("!") || w.de.endsWith(".")) return KIND_PHRASE;
+        return KIND_OTHER;
+    }
+
+    /** An English meaning that is a verb: "to …", also after another meaning (can, to be able to). */
+    private static final java.util.regex.Pattern TO_VERB = java.util.regex.Pattern.compile("(?s)(.*[,;(] ?)?to [a-z].*");
+
+    /** The words of one kind ({@code kind} -1: all), in their order. */
+    static List<ClassBook.Word> ofKind(List<ClassBook.Word> words, int kind) {
+        if (kind < 0) return words;
+        List<ClassBook.Word> out = new ArrayList<>();
+        for (ClassBook.Word w : words) if (kind(w) == kind) out.add(w);
+        return out;
+    }
+
+    /** What a search found: a Lektion's subject, a word group, a can-do line, a question, a word, a grammar lesson, a tip. */
+    static final int HIT_LEKTION = 0, HIT_GROUP = 1, HIT_CAN = 2, HIT_QUESTION = 3, HIT_WORD = 4, HIT_GRAMMAR = 5, HIT_TIP = 6;
+
+    static final class Hit {
+        final int kind;
+        final ClassBook.Lektion lektion;
+        /** The word or question found (by kind), else null. */
+        final ClassBook.Word word;
+        final ClassBook.Question question;
+        /** The can-do line, the tip (in English), the grammar lesson's id, the word group's German name (by kind); else "". */
+        final String text;
+        /** 0: a field is the query, 1: a word of a field starts with it, 2: it is inside a field. */
+        final int rank;
+
+        Hit(int kind, ClassBook.Lektion lektion, ClassBook.Word word, ClassBook.Question question, String text, int rank) {
+            this.kind = kind;
+            this.lektion = lektion;
+            this.word = word;
+            this.question = question;
+            this.text = text;
+            this.rank = rank;
+        }
+    }
+
+    /**
+     * Text as a search compares it: small letters, ä ö ü as a o u and ß as ss (Madchen finds Mädchen), Persian
+     * letters unified (ي ك as ی ک), a half space and punctuation as a space. The book's texts are folded once.
+     */
+    static String fold(String s) {
+        if (s == null) return "";
+        String done = FOLDED.get(s);
+        if (done != null) return done;
+        String t = Text.unifyPersian(java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFC)).toLowerCase(Locale.GERMAN)
+                .replace("ä", "a").replace("ö", "o").replace("ü", "u").replace("ß", "ss")
+                .replace('\u200c', ' ').replace('آ', 'ا');
+        StringBuilder b = new StringBuilder();
+        for (char c : t.toCharArray()) {
+            if (c >= 0x064B && c <= 0x065F || c == 0x0670) continue;          // short vowels
+            boolean space = !Character.isLetterOrDigit(c);
+            if (space && (b.length() == 0 || b.charAt(b.length() - 1) == ' ')) continue;
+            b.append(space ? ' ' : c);
+        }
+        int end = b.length();
+        while (end > 0 && b.charAt(end - 1) == ' ') end--;
+        String out = b.substring(0, end);
+        if (FOLDED.size() > 40000) FOLDED.clear();
+        FOLDED.put(s, out);
+        return out;
+    }
+
+    private static final Map<String, String> FOLDED = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /**
+     * How well {@code q} (folded) matches the texts: 0 one is it, 1 a word of one starts with it, 2 inside one, -1
+     * none. Also found: the query with ae, oe, ue for ä, ö, ü (Gruesse: Grüße), and the query without its spaces
+     * inside a text without them (a Persian word typed without its half space, or with a space: میخواهم,
+     * روز های هفته), as good a match as the text when it is all of it.
+     */
+    private static int match(String q, String... texts) {
+        String umlauts = q.replace("ae", "a").replace("oe", "o").replace("ue", "u");
+        String bare = q.replace(" ", "");
+        int best = -1;
+        for (String x : texts) {
+            String f = fold(x);
+            if (f.isEmpty()) continue;
+            int r = rank(q, f);
+            if (r < 0 && !umlauts.equals(q)) r = rank(umlauts, f);
+            if (r < 0 && bare.length() >= 2) {
+                String fb = f.replace(" ", "");
+                r = fb.equals(bare) ? 0 : fb.contains(bare) ? 2 : -1;
+            }
+            if (r >= 0 && (best < 0 || r < best)) best = r;
+        }
+        return best;
+    }
+
+    private static int rank(String q, String f) {
+        return f.equals(q) ? 0 : (" " + f).contains(" " + q) ? 1 : f.contains(q) ? 2 : -1;
+    }
+
+    /** What a search shows of one kind (the Lektionen, the questions, the words …); one more says there are more. */
+    static final int PER_KIND = 12;
+
+    /** Whether a query is long enough to search: two letters or digits (one letter would find almost everything). */
+    static boolean searchable(String query) {
+        return fold(query).replace(" ", "").length() >= 2;
+    }
+
+    /**
+     * What a query finds in the book: the Lektionen whose title or subject has it, the word groups (by their German,
+     * Persian or English name: "Wetter", "آب و هوا", "weather"), the can-do lines, the questions
+     * (and their answers), the words (German, with or without the article, Persian, English), the grammar lessons
+     * ({@code grammarTitle}: a lesson's title, null when unknown) and the tips. The kinds in that order, but a kind
+     * with the very word typed comes first ("ich": the word ich before the questions with ich); in each kind the
+     * better matches first, then the book's order; at most {@code perKind} + 1 of a kind (the one more: there are
+     * more). A query of one letter finds nothing ({@link #searchable}).
+     */
+    static List<Hit> search(List<ClassBook.Lektion> book, String query, Function<String, String> grammarTitle, int perKind) {
+        List<Hit> out = new ArrayList<>();
+        String q = fold(query);
+        if (book == null || !searchable(query)) return out;
+        for (ClassBook.Lektion k : book) {
+            int r = match(q, k.title, k.subjectFa, k.subjectEn);
+            if (r >= 0) out.add(new Hit(HIT_LEKTION, k, null, null, "", r));
+            for (Map.Entry<String, ClassBook.Prompt> g : k.groups.entrySet()) {
+                r = match(q, g.getKey(), g.getValue().fa, g.getValue().en);
+                if (r >= 0) out.add(new Hit(HIT_GROUP, k, null, null, g.getKey(), r));
+            }
+            for (ClassBook.Prompt c : k.can) {
+                r = match(q, c.fa, c.en);
+                if (r >= 0) out.add(new Hit(HIT_CAN, k, null, null, c.en, r));
+            }
+            for (ClassBook.Question x : k.ask) {
+                r = match(q, x.de, x.answer, x.fa, x.en);
+                if (r >= 0) out.add(new Hit(HIT_QUESTION, k, null, x, "", r));
+            }
+            for (ClassBook.Word w : k.words) {
+                r = match(q, w.de, w.bare(), w.fa, w.en, w.plural);
+                if (r >= 0) out.add(new Hit(HIT_WORD, k, w, null, "", r));
+            }
+            for (String id : k.grammar) {
+                String t = grammarTitle == null ? null : grammarTitle.apply(id);
+                r = t == null ? -1 : match(q, t);
+                if (r >= 0) out.add(new Hit(HIT_GRAMMAR, k, null, null, id, r));
+            }
+            for (ClassBook.Prompt c : k.tips) {
+                r = match(q, c.fa, c.en);
+                if (r >= 0) out.add(new Hit(HIT_TIP, k, null, null, c.en, r));
+            }
+        }
+        // a kind with the word itself (rank 0) first, then the kinds in order; in a kind the better match, then the
+        // book's order (a stable sort keeps it)
+        int[] best = new int[HIT_TIP + 1];
+        java.util.Arrays.fill(best, 3);
+        for (Hit h : out) best[h.kind] = Math.min(best[h.kind], h.rank);
+        List<Hit> sorted = new ArrayList<>(out);
+        sorted.sort((a, b) -> {
+            int ea = best[a.kind] == 0 ? 0 : 1, eb = best[b.kind] == 0 ? 0 : 1;
+            if (ea != eb) return Integer.compare(ea, eb);
+            return a.kind != b.kind ? Integer.compare(a.kind, b.kind) : Integer.compare(a.rank, b.rank);
+        });
+        List<Hit> shown = new ArrayList<>();
+        int[] count = new int[HIT_TIP + 1];
+        for (Hit h : sorted) if (count[h.kind]++ <= perKind) shown.add(h);
+        return shown;
+    }
+
+    // ------------------------------------------------------------------ the whole book by kind
+
+    /**
+     * The book by kind ("Everything in one place"): all its questions, can-do lines, tips, grammar lessons, word
+     * groups, the words of each article and kind, and the verbs with a prefix, from every Lektion.
+     */
+    static final int ALL_QUESTIONS = 0, ALL_CAN = 1, ALL_TIPS = 2, ALL_GRAMMAR = 3, ALL_GROUPS = 4, ALL_DER = 5,
+            ALL_DIE = 6, ALL_DAS = 7, ALL_VERBS = 8, ALL_PREFIXES = 9, ALL_PHRASES = 10, ALL_OTHER = 11, ALL_PLURALS = 12,
+            ALL_KINDS = 13;
+
+    /** The grammar lesson with every "which word with what" of the course (um, am, im, bei, als, nach, zu, mit …). */
+    static final String WHICH_WORD = "de-a1-which-word";
+
+    /**
+     * How a noun makes its plural ({@link #pluralPattern}), in the order "Plurals" shows them: -e (Tische), umlaut
+     * and -e (Städte), -er (Kinder), umlaut and -er (Häuser), -n or -en (Lampen), -nen (Lehrerinnen), -s (Kinos),
+     * no change (Zimmer), only an umlaut (Äpfel), another way (Museen), and no plural at all (Milch).
+     */
+    static final int PL_E = 0, PL_UML_E = 1, PL_ER = 2, PL_UML_ER = 3, PL_EN = 4, PL_NEN = 5, PL_S = 6, PL_SAME = 7,
+            PL_UML = 8, PL_OTHER = 9, PL_NONE = 10;
+
+    /** The word kind ({@link #kind}) of a kind of the book that is words, else -1. */
+    static int wordKind(int what) {
+        switch (what) {
+            case ALL_DER: return KIND_DER;
+            case ALL_DIE: return KIND_DIE;
+            case ALL_DAS: return KIND_DAS;
+            case ALL_VERBS: return KIND_VERB;
+            case ALL_PHRASES: return KIND_PHRASE;
+            case ALL_OTHER: return KIND_OTHER;
+            default: return -1;
+        }
+    }
+
+    /**
+     * Everything of one kind in the book ({@code what}: {@link #ALL_QUESTIONS} …), as {@link Hit}s in the book's
+     * order: a grammar lesson once, at its first Lektion; the verbs with a prefix ({@link #prefix}) each once,
+     * ordered by their prefix, the separable ones (an-, auf-, zurück- …) first: {@link Hit#text} is the prefix and
+     * {@link Hit#rank} 0 for a separable one, 1 for one that stays on the verb (be-, ver-, er- …).
+     */
+    static List<Hit> everything(List<ClassBook.Lektion> book, int what) {
+        List<Hit> out = new ArrayList<>();
+        if (book == null) return out;
+        Set<String> seen = new java.util.HashSet<>();
+        int words = wordKind(what);
+        for (ClassBook.Lektion k : book) {
+            switch (what) {
+                case ALL_QUESTIONS:
+                    for (ClassBook.Question q : k.ask) out.add(new Hit(HIT_QUESTION, k, null, q, "", 0));
+                    break;
+                case ALL_CAN:
+                    for (ClassBook.Prompt c : k.can) out.add(new Hit(HIT_CAN, k, null, null, c.en, 0));
+                    break;
+                case ALL_TIPS:
+                    for (ClassBook.Prompt c : k.tips) out.add(new Hit(HIT_TIP, k, null, null, c.en, 0));
+                    break;
+                case ALL_GRAMMAR:
+                    for (String id : k.grammar) if (seen.add(id)) out.add(new Hit(HIT_GRAMMAR, k, null, null, id, 0));
+                    break;
+                case ALL_GROUPS:
+                    for (String name : k.groups.keySet()) out.add(new Hit(HIT_GROUP, k, null, null, name, 0));
+                    break;
+                case ALL_PLURALS:
+                    for (ClassBook.Word w : k.words) {
+                        int pl = pluralPattern(w);
+                        if (pl >= 0 && seen.add(w.de)) out.add(new Hit(HIT_WORD, k, w, null, "", pl));
+                    }
+                    break;
+                case ALL_PREFIXES:
+                    for (ClassBook.Word w : k.words) {
+                        String[] pre = prefix(w);
+                        if (pre != null && seen.add(w.de)) out.add(new Hit(HIT_WORD, k, w, null, pre[0], pre[1].isEmpty() ? 1 : 0));
+                    }
+                    break;
+                default:
+                    if (words >= 0) for (ClassBook.Word w : k.words) if (kind(w) == words) out.add(new Hit(HIT_WORD, k, w, null, "", 0));
+            }
+        }
+        if (what == ALL_PREFIXES) {
+            out.sort((a, b) -> a.rank != b.rank ? Integer.compare(a.rank, b.rank) : a.text.compareTo(b.text));
+        }
+        if (what == ALL_PLURALS) out.sort((a, b) -> Integer.compare(a.rank, b.rank));     // stable: book order in a group
+        return out;
+    }
+
+    /**
+     * How a noun of the book makes its plural ({@link #PL_E} …), from its singular and the plural the book gives;
+     * {@link #PL_NONE} for a noun with none ("-"), -1 for a word that is no noun or whose plural is not given. Of
+     * two plurals ("Balkone / Balkons") the first counts.
+     */
+    static int pluralPattern(ClassBook.Word w) {
+        if (w.article().isEmpty() || w.plural.isEmpty()) return -1;
+        if (w.plural.equals("-")) return PL_NONE;
+        String s = w.bare(), p = w.plural.split("\\s*[/,]\\s*")[0].trim();
+        if (p.isEmpty()) return -1;
+        if (p.equals(s)) return PL_SAME;
+        if (p.equals(s + "s")) return PL_S;
+        if (s.endsWith("in") && p.equals(s + "nen")) return PL_NEN;
+        if (p.equals(s + "n") || p.equals(s + "en")) return PL_EN;
+        if (p.equals(s + "e")) return PL_E;
+        if (p.equals(s + "er")) return PL_ER;
+        String u = umlaut(s);
+        if (!u.equals(s)) {
+            if (p.equals(u)) return PL_UML;
+            if (p.equals(u + "e")) return PL_UML_E;
+            if (p.equals(u + "er")) return PL_UML_ER;
+        }
+        return PL_OTHER;
+    }
+
+    /**
+     * The word with two dots on its last a, o, u or au (Haus → Häus, Mutter → Mütter, Apfelsaft → Apfelsäft); eu
+     * takes none. The word as it is when it has no such vowel.
+     */
+    static String umlaut(String s) {
+        for (int i = s.length() - 1; i >= 0; i--) {
+            char c = s.charAt(i);
+            int at = "aouAOU".indexOf(c);
+            if (at < 0) continue;
+            if ((c == 'u' || c == 'U') && i > 0) {
+                char before = s.charAt(i - 1);
+                if (before == 'a' || before == 'A') return s.substring(0, i - 1) + (before == 'a' ? 'ä' : 'Ä') + s.substring(i);
+                if (before == 'e' || before == 'E') continue;
+            }
+            return s.substring(0, i) + "äöüÄÖÜ".charAt(at) + s.substring(i + 1);
+        }
+        return s;
+    }
+
+    /** In which Lektionen a grammar lesson is ("4, 5, 7"). */
+    static List<Integer> lektionenOf(List<ClassBook.Lektion> book, String grammarId) {
+        List<Integer> out = new ArrayList<>();
+        if (book != null) for (ClassBook.Lektion k : book) if (k.grammar.contains(grammarId)) out.add(k.number);
+        return out;
+    }
+
+    /**
+     * The prefix of a verb of the book: {prefix, "|"} for a separable one, which comes off and goes to the end
+     * (an|rufen: ich rufe an), {prefix, ""} for one that stays on (verstehen: ich verstehe); null for a verb with
+     * none, or a word that is no verb.
+     */
+    static String[] prefix(ClassBook.Word w) {
+        if (kind(w) != KIND_VERB) return null;
+        GermanVerbs.Parts p = GermanVerbs.analyze(w.bare());
+        if (p == null) return null;
+        if (p.sep != null && !p.sep.isEmpty()) return new String[]{p.sep, "|"};
+        if (p.insep != null && !p.insep.isEmpty()) return new String[]{p.insep, ""};
+        return null;
+    }
+
     /**
      * The words Learn can still teach: not met in Learn and not reviewed yet ({@link #NEW}, or {@link #SAVED}
      * only: a word saved and never practised is still new to the learner), each once, and not one whose letters

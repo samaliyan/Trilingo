@@ -594,7 +594,7 @@ stolz	en=adjective:proud,haughty	fa=adjective:مفتخر,سربلند,مغرور
 stark	en=adjective:strong,powerful,solid	fa=adjective:قوی
 besonders	en=adverb:especially	fa=adverb:مخصوصاً,به ویژه
 schicken	en=verb:send,consign	fa=verb:فرستادن
-Person	en=noun:person	fa=noun:شخص
+Person	en=noun:person	fa=noun:شخص,فرد
 solange	en=conjunction:while,as long as,so long as	fa=conjunction:تا وقتی که,به شرطی که
 großartig	en=adjective:awesome,brilliant	fa=adjective:عالی,فوق‌العاده
 Stand	en=noun:stand,state,level	fa=noun:غرفه,وضعیت,ایستادن

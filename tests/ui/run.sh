@@ -2214,18 +2214,119 @@ tab Learn
 scroll_to "My class" "^My class: .*"
 tap "My class" "^My class: .*"
 wait_for "the Lektionen" "^Lektion 1, .*" 20
+# 2.00: the search of the whole book: a word without its umlaut, a question, and where each is
+tap "search the book" "^Search the book: a word, a question, a subject$"
+type_text "madchen"
+sleep 1.5
+if keyboard_up 1; then back; fi
+expect "found: das Mädchen" "^das Mädchen.*"
+expect "found in Lektion 2" "^Lektion 2 · .*"
+expect_not "the Lektionen hidden while searching" "^Lektion 1, .*"
+shot 26t_search_word 0.5
+clear_field
+tap "search the book" "^Search the book: a word, a question, a subject$"
+type_text "woher"
+sleep 1.5
+if keyboard_up 1; then back; fi
+# the word woher may come first: the questions are further down
+scroll_to "found: a question" "^Woher .*\?(\n.*)?$"
+shot 26t_search_question 0.5
+clear_field
+# a word group by its English name, before its words; a tap opens the Lektion's words at the group
+tap "search the book" "^Search the book: a word, a question, a subject$"
+type_text "weather"
+sleep 1.5
+if keyboard_up 1; then back; fi
+expect "found: the word group Weather" "^Word groups$"
+expect "the group Wetter" "^Wetter$"
+shot 26t_search_group 0.5
+tap "the group Wetter" "^Wetter$"
+sleep 1.5
+expect "its words, under the group's name" "^Wetter  ·  \d+$"
+expect "the group's meaning" "^(Weather|آب و هوا)$"
+shot 26t_group_words 0.5
+back
+sleep 1
+clear_field
+sleep 1
+wait_for "the Lektionen again" "^Lektion 1, .*" 5
+# 2.00: everything in one place: all the questions of the book, then all the verbs with a prefix
+scroll_to "everything in one place" "^Everything in one place$"
+scroll_to "all the questions" "^Questions · \d+$"
+tap "all the questions" "^Questions · \d+$"
+wait_for "the questions of the whole book" "^All \d+ questions of the book.*" 10
+expect "under Lektion 1" "^Lektion 1 · .*  ·  \d+$"
+expect "a question" ".*\?$"
+shot 26u_all_questions 0.5
+back
+wait_for "back on the list" "^Everything in one place$" 5
+scroll_to "the verbs with a prefix" "^Verbs with a prefix · \d+$"
+tap "the verbs with a prefix" "^Verbs with a prefix · \d+$"
+wait_for "the verbs with a prefix of the whole book" "^All \d+ verbs of the book with a prefix.*" 10
+expect "prefixes that come off" "^Prefixes that come off$"
+expect "the prefix an-" "^an-$"
+expect "anrufen" "^anrufen$"
+shot 26u_all_prefixes 0.5
+back
+wait_for "back on the list" "^Everything in one place$" 5
+# 2.00: every noun with its plural, by how the plural is made
+scroll_to "the plurals" "^Plurals · \d+$"
+tap "the plurals" "^Plurals · \d+$"
+wait_for "the plurals of the whole book" "^All \d+ nouns of the book with their plural.*" 10
+expect "the -e group" "^Add -e · \d+$"
+expect "a noun with its plural" "^der .+  ·  die .+"
+shot 26u_all_plurals 0.5
+back
+wait_for "back on the list" "^Everything in one place$" 5
+# 2.00: the one page of which word goes with what (um, am, bei, nach …)
+scroll_to "which word with what" "^Grammar lesson: (Which word with what|کدام کلمه با چه).*"
+tap "which word with what" "^Grammar lesson: (Which word with what|کدام کلمه با چه).*"
+sleep 1.5
+expect "the which-word lesson" "^Card 1 of \d+$"
+shot 26u_which_word 0.5
+tap "Close lesson"
+wait_for "back on the list" "^Grammar lesson: (Which word with what|کدام کلمه با چه).*" 8
 scroll_to "Lektion 2" "^Lektion 2, .*"
 tap "Lektion 2" "^Lektion 2, .*"
 sleep 1.5
 expect "the parts of a Lektion" "^Overview$"
-expect "before class: learn the new words" "^Learn the new words: \d+ left$"
-left_before=$(grep -oE 'Learn the new words?: [0-9]+ left' "$OUT/.ui.xml" | grep -oE '[0-9]+' | head -1)
+# 2.00: what the Lektion teaches to do, each line ticked by the learner
+expect "in this Lektion you learn to" "^In this Lektion you learn to$"
+expect "none ticked yet" "^0 of \d+ ticked$"
 shot 26r_lektion_overview 0.5
+scroll_to "a can-do line" ".*\. not ticked yet$"
+tap "a can-do line" ".*\. not ticked yet$"
+sleep 1
+scroll_top
+scroll_to "one ticked" "^1 of \d+ ticked$"
+scroll_to "before class: learn the new words" "^Learn the new words: \d+ left$"
+left_before=$(grep -oE 'Learn the new words?: [0-9]+ left' "$OUT/.ui.xml" | grep -oE '[0-9]+' | head -1)
+scroll_to "good to know" "^Good to know$"
+shot 26r_lektion_tips 0.5
+scroll_top
 tap "Words part" "^Words  \d+$"
 sleep 1
 expect "the words part" "^\d+ of \d+ known · \d+ in your saved words$"
 expect_not "the overview is not under the words" "^Before class$"
 shot 26r_lektion_words 0.5
+# 2.00: the words of one kind: die nouns only
+scroll_to "the die filter" "^die · \d+$"
+tap "the die filter" "^die · \d+$"
+sleep 1
+scroll_to "a die noun" "^die .+"
+expect_not "no der noun among them" "^der [A-ZÄÖÜ].*"
+shot 26r_words_die 0.5
+scroll_top
+scroll_to "all the words again" "^All · \d+$"
+tap "all the words again" "^All · \d+$"
+sleep 1
+scroll_top
+# 2.00: the questions of the Lektion, each with its meaning and an answer to hear
+tap "Questions part" "^Questions  \d+$"
+sleep 1
+expect "a question" ".*\?$"
+expect "an answer" "^Answer: .*"
+shot 26r_lektion_questions 0.5
 tap "Overview part" "^Overview$"
 sleep 1
 scroll_to "Learn 8 new words" "^Learn \d+ new words?$"

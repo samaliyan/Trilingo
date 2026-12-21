@@ -12,13 +12,31 @@
 #   word: der Name | اسم | name | Namen | sich vorstellen               German (nouns with der/die/das) | Persian | English
 #                                                                      [| plural ("-": none) [| theme of the Lektion]]
 #   write: Persian task | English task                                 a short writing task for homework (1 or 2)
+#   can: Persian | English                                             one thing the Lektion teaches you to do (1 to 14)
+#   ask: Woher kommst du? | Ich komme aus … | Persian | English         a question to know, with a model answer (1 to 30;
+#                                                                      the question ends with ?, … marks a gap to fill)
+#   tip: Persian | English                                             a short "good to know" note on the words (0 to 16)
+#   group: Wetter | آب و هوا | Weather                                 a word group (the last part of word lines), named
+#                                                                      in Persian and English
 # The lists may be empty; a Lektion has 25 to 200 words. A Lektion with a damaged line is left out (and reported).
 
 == 1 | Super! | معرفی خود: اسم، کشور، زبان‌ها، شماره تلفن و ایمیل | Introducing yourself: name, country, languages, phone number and e-mail
-grammar: de-pronouns-sein-haben, de-present-regular, de-gern-moegen, de-gender-articles, de-word-order-v2, de-questions, de-place-prepositions, de-numbers, de-alphabet-spelling, de-present-stem-change, de-sound-word-stress, de-sound-melody, de-sound-diphthongs, de-sound-letters, de-sound-ch
+grammar: de-pronouns-sein-haben, de-present-regular, de-gern-moegen, de-gender-articles, de-word-order-v2, de-questions, de-place-prepositions, de-numbers, de-alphabet-spelling, de-present-stem-change, de-sound-word-stress, de-sound-melody, de-sound-diphthongs, de-sound-letters, de-sound-ch, de-a1-which-word
 topics: @countries, @languages, @numbers, @personal, @capitals, @cities
 dialogues: course-introductions, phone-number
 stories: Der erste Kurstag; Ankunft
+group: Sich vorstellen | معرفی خود | Introducing yourself
+group: Pronomen | ضمیرها | Pronouns
+group: Begrüßen und verabschieden | سلام و خداحافظی | Hello and goodbye
+group: Höflichkeit | ادب و تعارف | Being polite
+group: Internationale Wörter | کلمه‌های بین‌المللی | International words
+group: Kleine Wörter | کلمه‌های کوچک | Little words
+group: Essen und Trinken | خوردن و نوشیدن | Food and drink
+group: Sprachen und Länder | زبان‌ها و کشورها | Languages and countries
+group: Hobbys | سرگرمی‌ها | Hobbies
+group: Studium und Beruf | تحصیل و شغل | Studies and work
+group: Alphabet | الفبا | The alphabet
+group: Zahlen | عددها | Numbers
 word: heißen | نام داشتن، اسمِ کسی … بودن | to be called | | Sich vorstellen
 word: sein | بودن | to be | | Sich vorstellen
 word: buchstabieren | هجی کردن | to spell | | Sich vorstellen
@@ -137,12 +155,68 @@ word: neun | نُه | nine | | Zahlen
 word: zehn | ده | ten | | Zahlen
 write: خودت را در پنج جمله معرفی کن: اسم، کشور، زبان‌ها، شهر و شغلت. | Introduce yourself in five sentences: your name, country, languages, city and job.
 write: شماره تلفن و ایمیلت را با حروف بنویس، همان‌طور که پشت تلفن می‌گویی. | Write your phone number and e-mail address in words, the way you would say them on the phone.
+can: سلام و خداحافظی کردن بر اساس وقت روز، رسمی و خودمانی | Greet people and say goodbye by time of day, formally and informally
+can: پرسیدن و گفتن اسم، فرق گذاشتن بین اسم کوچک و نام خانوادگی، و صدا زدن رسمی با Frau یا Herr و نام خانوادگی | Ask for and give your name, tell the first name from the surname, and address people formally with Frau or Herr and the surname
+can: معرفی کردن یک نفر دیگر با Das ist … | Introduce another person with "Das ist …"
+can: درست انتخاب کردن بین du و Sie | Choose correctly between du and Sie
+can: واکنش مؤدبانه وقتی چیزی را نفهمیده‌اید (Entschuldigung، Wie bitte?، Danke، Bitte) و هجی کردن اسم | React politely when you don't understand (Entschuldigung, Wie bitte?, Danke, Bitte) and spell your name
+can: گفتن الفبای آلمانی با Ä، Ö، Ü و ß و خواندن حرف به حرفِ کوته‌نوشت‌ها مثل EU و BMW | Say the German alphabet with Ä, Ö, Ü and ß and read abbreviations like EU and BMW letter by letter
+can: شناختن کلمه‌های بین‌المللی و یاد گرفتنشان همراه حرف تعریف | Recognise international words and learn them with their article
+can: پرسیدن و گفتن اینکه اهل کجایید و کجا زندگی می‌کنید، با اسم کشورها، پایتخت‌ها و زبان‌ها | Ask and say where you come from and where you live, with names of countries, capitals and languages
+can: حرف زدن دربارهٔ نفر سوم با er و sie: اسم، کشور، شهر و زبان‌هایش | Talk about a third person with er and sie: name, country, city and languages
+can: گفتن اینکه چه زبان‌هایی بلدید و چقدر خوب (ein bisschen، gut، sehr gut) | Say which languages you speak and how well (ein bisschen, gut, sehr gut)
+can: شمردن از ۰ تا ۱۰، گفتن شماره تلفن و ایمیل و چند جملهٔ ساده پشت تلفن | Count from 0 to 10, give a phone number and an e-mail address, and use simple phone phrases
+can: نوشتن یک معرفی کوتاه از خود (اسم، کشور، شهر، رشته، زبان‌ها و سرگرمی با gerne) و درست کردن فهرست اسم‌های کلاس | Write a short text about yourself (name, country, city, subject, languages, hobby with gerne) and make a list of the names in your class
+ask: Wie heißen Sie? | Mein Name ist Anna Keller. | اسم شما چیست؟ | What is your name? (formal)
+ask: Wie heißt du? | Ich heiße Mina. / Ich bin Mina. | اسمت چیه؟ | What's your name? (informal)
+ask: Ist Keller der Vorname oder der Nachname? | Keller ist der Nachname. | «کلر» اسم کوچک است یا نام خانوادگی؟ | Is Keller the first name or the surname?
+ask: Wer ist das? | Das ist Herr Brandt. Er kommt aus Österreich. | این کیست؟ | Who is that?
+ask: Woher kommen Sie? | Ich komme aus dem Iran. | شما اهل کجایید؟ | Where are you from? (formal)
+ask: Woher kommst du? | Ich komme aus Griechenland. | اهل کجایی؟ | Where are you from? (informal)
+ask: Kommen Sie aus Deutschland? | Nein, aus der Schweiz. | شما اهل آلمان هستید؟ | Are you from Germany? (formal)
+ask: Wo wohnen Sie? | Ich wohne in Leipzig. | شما کجا زندگی می‌کنید؟ | Where do you live? (formal)
+ask: Wo wohnst du? | Ich wohne in Graz. | کجا زندگی می‌کنی؟ | Where do you live? (informal)
+ask: Wohnst du in Berlin? | Nein, ich wohne in Potsdam. | در برلین زندگی می‌کنی؟ | Do you live in Berlin?
+ask: Welche Sprachen sprechen Sie? | Ich spreche Persisch, Englisch und ein bisschen Deutsch. | شما چه زبان‌هایی بلدید؟ | Which languages do you speak? (formal)
+ask: Welche Sprachen sprichst du? | Ich spreche Spanisch und Französisch. | چه زبان‌هایی بلدی؟ | Which languages do you speak? (informal)
+ask: Sprechen Sie Deutsch? | Ja, ein bisschen. | شما آلمانی بلدید؟ | Do you speak German? (formal)
+ask: Sprichst du Englisch? | Ja, sehr gut. | انگلیسی بلدی؟ | Do you speak English? (informal)
+ask: Wie heißt sie? | Sie heißt Paula. | اسم او (آن خانم) چیست؟ | What is her name?
+ask: Woher kommt er? | Er kommt aus Italien und wohnt in Rom. | او (آن آقا) اهل کجاست؟ | Where is he from?
+ask: Wo wohnt sie? | Sie wohnt in Bern. | او (آن خانم) کجا زندگی می‌کند؟ | Where does she live?
+ask: Welche Sprachen spricht er? | Er spricht Polnisch und Russisch. | او (آن آقا) چه زبان‌هایی بلد است؟ | Which languages does he speak?
+ask: Wie bitte? | Ich heiße Lorenz. Ich buchstabiere: L – O – R – E – N – Z. | ببخشید، چی گفتید؟ | Sorry? / Pardon?
+ask: Was machst du gerne? | Ich jogge gerne. | چه کاری را دوست داری؟ | What do you like doing?
+ask: Studierst du? | Ja, ich studiere Psychologie. | دانشجویی؟ (درس می‌خوانی؟) | Do you study at university?
+ask: Wie ist die Handynummer? | Null – eins – sieben – sechs – drei – acht – zwei – fünf – neun. | شمارهٔ موبایل چند است؟ | What is the mobile number?
+ask: Wie ist die E-Mail-Adresse? | Mina ät web Punkt de. | آدرس ایمیل چیست؟ | What is the e-mail address?
+ask: Ist Jonas da? | Ja, hier ist Jonas. | یوناس هست؟ (پشت تلفن) | Is Jonas there? (on the phone)
+tip: کلمه‌های بین‌المللی هم حرف تعریف دارند: der Computer، der Bus، das Taxi، das Auto، die Pizza، die Jeans؛ همیشه همراه der، das یا die حفظشان کنید. | International words have articles too: der Computer, der Bus, das Taxi, das Auto, die Pizza, die Jeans; always learn them with der, das or die.
+tip: کشور و زبان را با هم یاد بگیرید: Deutschland – Deutsch، Frankreich – Französisch، Spanien – Spanisch، Polen – Polnisch، der Iran – Persisch. | Learn country and language together: Deutschland – Deutsch, Frankreich – Französisch, Spanien – Spanisch, Polen – Polnisch, der Iran – Persisch.
+tip: بیشتر کشورها حرف تعریف ندارند (aus Italien، in Polen)، ولی die Schweiz و der Iran دارند: aus der Schweiz، aus dem Iran، im Iran. | Most countries have no article (aus Italien, in Polen), but die Schweiz and der Iran do: aus der Schweiz, aus dem Iran, im Iran.
+tip: Frau و Herr فقط با نام خانوادگی می‌آیند: Frau Keller، Herr Brandt؛ هیچ‌وقت با اسم کوچک. | Frau and Herr go only with the surname: Frau Keller, Herr Brandt; never with the first name.
+tip: شماره تلفن را رقم به رقم می‌خوانند؛ در ایمیل @ را «ät» و نقطه را Punkt می‌گویند. | Phone numbers are read digit by digit; in an e-mail address @ is said "ät" and the dot is "Punkt".
+tip: چند شکل بی‌قاعده: du heißt (نه heißst)، du sprichst و er spricht، ich bin، du bist، er ist، Sie sind. | Some irregular forms: du heißt (not heißst), du sprichst and er spricht, ich bin, du bist, er ist, Sie sind.
+tip: سلام رسمی بسته به وقت روز: Guten Morgen (صبح)، Guten Tag (بیشتر روز)، Guten Abend (عصر و شب)؛ خودمانی: Hallo یا Hi. موقع رفتن: Auf Wiedersehen (رسمی)، Tschüss (خودمانی)، Gute Nacht (پیش از خواب). | Formal greetings go by the time of day: Guten Morgen (morning), Guten Tag (most of the day), Guten Abend (evening); informal: Hallo or Hi. Leaving: Auf Wiedersehen (formal), Tschüss (informal), Gute Nacht (before bed).
+tip: کشورهای جمع هم حرف تعریف دارند: in den USA، aus den Niederlanden؛ die Türkei هم: in der Türkei؛ برای ایران هر دو درست است: aus Iran و aus dem Iran. | Plural countries keep their article too: in den USA, aus den Niederlanden; so does die Türkei: in der Türkei; for Iran both are right: aus Iran and aus dem Iran.
+tip: اسم زبان با حرف بزرگ است (Ich spreche Deutsch) و صفتش با حرف کوچک (das deutsche Brot)؛ بیشتر زبان‌ها با ‎-isch‎ تمام می‌شوند، ولی Deutsch و Hindi نه. | A language has a capital letter (Ich spreche Deutsch), its adjective a small one (das deutsche Brot); most languages end in -isch, but not Deutsch and Hindi.
 
 == 2 | Menschen | حال و احوال، خداحافظی، خانواده، دوستان و سن | How are you, saying goodbye, family, friends and age
-grammar: de-present-regular, de-possessive, de-pronouns-sein-haben, de-questions, de-numbers, de-genitive-names, de-negation, de-gender-articles, de-gender-endings, de-a1-moechte-wuerde, de-adjectives-sein, de-sound-melody, de-sound-diphthongs, de-sound-word-stress
+grammar: de-present-regular, de-possessive, de-pronouns-sein-haben, de-questions, de-numbers, de-genitive-names, de-negation, de-gender-articles, de-gender-endings, de-a1-moechte-wuerde, de-adjectives-sein, de-sound-melody, de-sound-diphthongs, de-sound-word-stress, de-present-stem-change
 topics: @family, @numbers, @countries, @languages
 dialogues: greetings-goodbye, family-photos
 stories: Meine Familie; Der Geburtstag
+group: Weitere Wörter | کلمه‌های دیگر | More words
+group: Tiere | حیوان‌ها | Animals
+group: Artikel und Pronomen | حرف تعریف و ضمیر | Articles and pronouns
+group: Begrüßen und verabschieden | سلام و خداحافظی | Hello and goodbye
+group: Freizeit | اوقات فراغت | Free time
+group: Familie | خانواده | Family
+group: Wie geht's? | حال و احوال | How are you?
+group: Medien | رسانه‌ها و دستگاه‌ها | Media and devices
+group: Arbeit | کار | Work
+group: Zahlen | عددها | Numbers
+group: Kleine Wörter | کلمه‌های کوچک | Little words
 word: der Mensch | انسان، آدم | person, human being | Menschen | Weitere Wörter
 word: die Studie | پژوهش، تحقیق (علمی) | study (research) | Studien | Weitere Wörter
 word: cool | باحال، خفن | cool | | Weitere Wörter
@@ -250,12 +324,65 @@ word: genau | دقیقاً، درسته | exactly, that's right | | Kleine Wört
 word: Viel Spaß | خوش بگذره! | have fun | | Kleine Wörter
 write: خانواده‌ات را معرفی کن: چه کسانی هستند، چند سال دارند و کجا زندگی می‌کنند؟ | Introduce your family: who they are, how old they are and where they live.
 write: یک پیام کوتاه به یک دوست بنویس: حالش را بپرس، از حال خودت بگو و خداحافظی کن. | Write a short message to a friend: ask how they are, say how you are and say goodbye.
+can: حال کسی را پرسیدن و جواب دادن، رسمی و خودمانی (Und dir? و Und Ihnen?) | Ask how someone is and answer, formally and informally (Und dir? and Und Ihnen?)
+can: خداحافظی کردن، رسمی و خودمانی (Auf Wiedersehen، Tschüss، Bis bald) | Say goodbye formally and informally (Auf Wiedersehen, Tschüss, Bis bald)
+can: نام بردن چیزها و آدم‌ها با ein و eine و رد کردن با kein و keine | Name things and people with ein and eine and say what something is not with kein and keine
+can: پرسیدن اینکه کسی همان آدمِ موردنظر است یا نه، و عذرخواهی اگر اشتباه شده | Check whether someone is the person you are looking for, and apologise if not
+can: تعارف کردن و انتخاب کردن با möchte و oder | Offer something and choose with möchte and oder
+can: معرفی خانواده و حیوان خانگی | Talk about your family and your pets
+can: حرف زدن دربارهٔ یک دوست یا همکار با sein- و ihr-: خانواده، شغل، رئیس و سرگرمی‌اش | Talk about a friend or colleague with sein- and ihr-: family, job, boss and hobbies
+can: عددهای ۱۱ تا ۱۰۰، پرسیدن و گفتن سن، و گفتن شماره تلفن با عددهای دورقمی | Numbers 11 to 100, ask and say someone's age, and give a phone number in two-digit groups
+can: گفتن اسم چند شغل به شکل مذکر و مؤنث و چند سرگرمی ساده | Name some jobs in the male and female form and some simple hobbies
+can: فهمیدن متن‌های کوتاه، مثل گزارش مجله‌ای دربارهٔ شهرها یا معرفی یک آدم مشهور | Understand short texts, such as a magazine report on cities or a profile of a famous person
+ask: Wie geht's? | Gut, danke. | چطوری؟ (خودمانی) | How are you? (informal)
+ask: Wie geht es Ihnen? | Sehr gut, danke. | حالتان چطور است؟ (رسمی) | How are you? (formal)
+ask: Und Ihnen? | Auch gut, danke. | شما چطورید؟ | And you? (formal)
+ask: Und dir? | Es geht, danke. | تو چطوری؟ | And you? (informal)
+ask: Was ist das? | Das ist ein Smartphone. | این چیست؟ | What is this?
+ask: Ist das ein Laptop? | Nein, das ist kein Laptop. Das ist ein Computer. | این لپ‌تاپ است؟ | Is this a laptop?
+ask: Ist das ein Junge oder ein Mädchen? | Das ist ein Mädchen. | این پسر است یا دختر؟ | Is that a boy or a girl?
+ask: Sind Sie Frau Lorenz? | Nein, mein Name ist Wagner. | شما خانم لورنتس هستید؟ | Are you Ms Lorenz?
+ask: Bist du Niko? | Ja, das bin ich. | تو نیکو هستی؟ | Are you Niko?
+ask: Möchtest du Tee oder Kaffee? | Kaffee, bitte. | چای می‌خوری یا قهوه؟ | Would you like tea or coffee?
+ask: Was möchten Sie? | Ich möchte ein Bier, bitte. | چه میل دارید؟ | What would you like? (formal)
+ask: Und wer ist das hier? | Das ist mein Großvater. | و این کیست؟ | And who is this?
+ask: Wer sind die? | Das sind meine Geschwister. | این‌ها کی‌اند؟ | Who are they?
+ask: Ist das deine Katze? | Ja, sie heißt Mimi. | این گربهٔ توست؟ | Is that your cat?
+ask: Wie alt bist du? | Ich bin 34. | چند سالته؟ | How old are you? (informal)
+ask: Wie alt sind Sie? | Ich bin 58 Jahre alt. | شما چند سال دارید؟ | How old are you? (formal)
+ask: Wie alt ist dein Bruder? | Er ist 17. | برادرت چند سالش است؟ | How old is your brother?
+ask: Wie alt ist das Baby? | Es ist ein Jahr alt. | بچه چند سالش است؟ | How old is the baby?
+ask: Wo wohnen deine Großeltern? | Sie wohnen in Kerman. | پدربزرگ و مادربزرگت کجا زندگی می‌کنند؟ | Where do your grandparents live?
+ask: Was sind seine Hobbys? | Er spielt gerne Fußball und liebt Musik. | سرگرمی‌های او (آن آقا) چیست؟ | What are his hobbies?
+ask: Ist deine Mutter Architektin? | Nein, sie ist Verkäuferin. | مادرت معمار است؟ | Is your mother an architect?
+ask: Wie heißt ihr Chef? | Er heißt Herr Krüger. | اسم رئیسِ او (آن خانم) چیست؟ | What is her boss's name?
+ask: Wie ist deine Handynummer? | Null eins fünf eins, dreiundzwanzig, siebenundvierzig, sechsundachtzig. | شمارهٔ موبایلت چند است؟ | What is your mobile number?
+ask: Machst du gerne Yoga? | Ja, sehr gerne. | یوگا کردن را دوست داری؟ | Do you like doing yoga?
+tip: این کلمه‌ها همیشه جمع‌اند: die Eltern (پدر و مادر)، die Geschwister (خواهر و برادرها)، die Großeltern (پدربزرگ و مادربزرگ). | These words are always plural: die Eltern (parents), die Geschwister (brothers and sisters), die Großeltern (grandparents).
+tip: ضمیر از حرف تعریف پیروی می‌کند: برای der Hund ضمیر er، برای die Katze ضمیر sie و برای das Pony ضمیر es؛ das Mädchen هم خنثی است، پس ضمیرش es است. | The pronoun follows the article: der Hund – er, die Katze – sie, das Pony – es; das Mädchen is neuter too, so its pronoun is es.
+tip: شکل مؤنث بیشتر شغل‌ها و آدم‌ها با -in ساخته می‌شود: der Freund – die Freundin، der Kollege – die Kollegin؛ جمعش با -nen است: die Freundinnen. | Most female forms of jobs and people end in -in: der Freund – die Freundin, der Kollege – die Kollegin; the plural ends in -nen: die Freundinnen.
+tip: das Handy یعنی تلفن همراه (در انگلیسی handy این معنی را ندارد)؛ das Smartphone، die App و der Laptop را هم با حرف تعریف یاد بگیرید. | das Handy means mobile phone (English "handy" does not); learn das Smartphone, die App and der Laptop with their articles too.
+tip: در عددهای آلمانی یکان اول می‌آید: 21 = einundzwanzig؛ و مراقب املای sechzehn، siebzehn، dreißig، sechzig و siebzig باشید. | In German numbers the unit comes first: 21 = einundzwanzig; watch the spelling of sechzehn, siebzehn, dreißig, sechzig and siebzig.
+tip: با du بگویید Und dir? و با Sie بگویید Und Ihnen?؛ Auf Wiedersehen رسمی است و Tschüss خودمانی. | With du say "Und dir?", with Sie say "Und Ihnen?"; Auf Wiedersehen is formal and Tschüss is informal.
+tip: und چیزی را اضافه می‌کند (Tee und Kaffee: هر دو)؛ oder یعنی یکی از دو (Tee oder Kaffee? کدام‌یک؟). | und adds (Tee und Kaffee: both); oder gives a choice (Tee oder Kaffee? which one?).
+tip: اگر فاعل اسم جمع باشد، فعل همان شکل sie (آن‌ها) را می‌گیرد: Meine Eltern wohnen in Köln. / Die Kinder sind zehn. | A plural noun as the subject takes the sie (they) form of the verb: Meine Eltern wohnen in Köln. / Die Kinder sind zehn.
 
 == 3 | Essen und Trinken | خوراکی‌ها و نوشیدنی‌ها، خرید، قیمت و مقدار | Food and drink, shopping, prices and quantities
-grammar: de-present-regular, de-pronouns-sein-haben, de-present-stem-change, de-imperative, de-plural, de-word-order-v2, de-questions, de-quantities, de-frequency, de-numbers, de-compound-nouns, de-adjectives-sein, de-sound-vowel-length, de-sound-ig
+grammar: de-present-regular, de-pronouns-sein-haben, de-present-stem-change, de-imperative, de-plural, de-word-order-v2, de-questions, de-quantities, de-frequency, de-numbers, de-compound-nouns, de-adjectives-sein, de-sound-vowel-length, de-sound-ig, de-sound-melody, de-gender-endings
 topics: @food, @drinks, @fruits, @vegetables, @colors, @restaurant
 dialogues: supermarket, bakery, cafe, market-stall
 stories: Im Supermarkt; Auf dem Wochenmarkt
+group: Obst und Gemüse | میوه و سبزی | Fruit and vegetables
+group: Getränke | نوشیدنی‌ها | Drinks
+group: Lebensmittel | مواد غذایی | Food
+group: Einkaufen | خرید | Shopping
+group: Wie viel? | چقدر؟ مقدار و قیمت | How much? Amounts and prices
+group: Essen gehen | بیرون غذا خوردن | Eating out
+group: Deutsch lernen | آلمانی یاد گرفتن | Learning German
+group: Wie oft? | چند وقت یک بار؟ | How often?
+group: Frühstück | صبحانه | Breakfast
+group: Weitere Wörter | کلمه‌های دیگر | More words
+group: Farben | رنگ‌ها | Colours
 word: das Obst | میوه | fruit | - | Obst und Gemüse
 word: die Banane | موز | banana | Bananen | Obst und Gemüse
 word: die Orange | پرتقال | orange | Orangen | Obst und Gemüse
@@ -390,12 +517,63 @@ word: grün | سبز | green | | Farben
 word: lila | بنفش | purple | | Farben
 write: صبحانه‌ات را توصیف کن: چه می‌خوری و چه می‌نوشی؟ هر چند وقت یک بار؟ (immer، oft، manchmal، nie) | Describe your breakfast: what do you eat and drink, and how often? (immer, oft, manchmal, nie)
 write: یک فهرست خرید برای یک مهمانی کوچک بنویس، با مقدار هر چیز (یک کیلو، دو بطری …). | Write a shopping list for a small party, with a quantity for each item (one kilo, two bottles …).
+can: نام بردن خوراکی‌ها و نوشیدنی‌ها همراه حرف تعریف و جمع | Name food and drinks with their article and plural
+can: پرسیدن اسم آلمانی و املای یک چیز و خواهش برای تکرار | Ask what something is called in German and how to spell it, and ask someone to repeat
+can: گفتن اینکه خودتان و دیگران (با wir و ihr) چه چیزی را دوست دارید بخورید و بنوشید و چند وقت یک بار، و گفتن گیاه‌خوار بودن | Say what you and others (also with wir and ihr) like to eat and drink and how often, and say that you are vegetarian
+can: گفتن اینکه برای یک غذا یا خرید چه لازم دارید یا چه دارید، و نوشتن فهرست خرید با مقدار | Say what you need or have for a meal or for shopping, and write a shopping list with quantities
+can: حرف زدن دربارهٔ صبحانه و صبحانهٔ محبوب و گفتن اینکه چیزی به شما مزه می‌دهد | Talk about breakfast and your favourite breakfast and say that you like the taste of something
+can: پرسیدن و گفتن قیمت با یورو و سنت و گفتن اینکه چیزی گران یا ارزان است | Ask and say prices in euros and cents and say if something is expensive or cheap
+can: توصیه و خواهش با فعل امر برای du و Sie (مثلاً دربارهٔ تغذیهٔ سالم یا خرید) | Give advice and make requests with the imperative for du and Sie (for example about healthy food or shopping)
+can: نام بردن رنگ‌ها، گفتن رنگ محبوب و رنگ خوراکی‌ها | Name colours, say your favourite colour and the colours of foods
+can: فهمیدن متن‌های کوتاه مثل پست وبلاگ، مصاحبه و صفحهٔ اینترنتی دربارهٔ صبحانه در کشورهای مختلف | Understand short texts such as a blog post, an interview or a web page about breakfast in different countries
+ask: Wie heißt das auf Deutsch? | Das ist eine Möhre. | این به آلمانی چه می‌شود؟ | What is this called in German?
+ask: Wie schreibt man das? | M – Ö – H – R – E. | این چطور نوشته می‌شود؟ | How do you spell that?
+ask: Was isst du gerne? | Ich esse gerne Kartoffeln und Salat. | چه چیزی را دوست داری بخوری؟ | What do you like to eat?
+ask: Was essen Sie gerne? | Ich esse gerne Fisch mit Reis. | شما چه چیزی را دوست دارید بخورید؟ | What do you like to eat? (formal)
+ask: Was trinkt ihr gerne? | Wir trinken gerne Orangensaft. | شماها چه چیزی را دوست دارید بنوشید؟ | What do you (all) like to drink?
+ask: Isst du Fleisch? | Nein, ich bin Vegetarierin. | گوشت می‌خوری؟ | Do you eat meat?
+ask: Esst ihr oft Fisch? | Nein, wir essen nie Fisch. | شماها زیاد ماهی می‌خورید؟ | Do you (all) often eat fish?
+ask: Trinkst du oft Kaffee? | Nein, nur manchmal. | زیاد قهوه می‌خوری؟ | Do you often drink coffee?
+ask: Was brauchen wir? | Wir brauchen Butter, Käse und ein Kilo Kartoffeln. | چه چیزهایی لازم داریم؟ | What do we need?
+ask: Brauchen wir Tomaten? | Ja, sechs Stück. | گوجه لازم داریم؟ | Do we need tomatoes?
+ask: Habt ihr Milch? | Nein, wir haben keine Milch. | شماها شیر دارید؟ | Do you (all) have milk?
+ask: Was kaufst du? | Ich kaufe Brötchen, Äpfel und eine Flasche Wasser. | چه چیزهایی می‌خری؟ | What are you buying?
+ask: Was kostet der Joghurt? | 89 Cent. | ماست چند است؟ | How much is the yoghurt?
+ask: Wie viel kostet die Butter? | Die Butter kostet 2,49 Euro. | کره چند است؟ | How much does the butter cost?
+ask: Was kosten die Orangen? | Ein Kilo kostet 2,80 Euro. | قیمت پرتقال‌ها چقدر است؟ | How much are the oranges?
+ask: Ist das teuer? | Nein, das ist billig. | گران است؟ | Is that expensive?
+ask: Was isst du zum Frühstück? | Ich esse Brötchen mit Honig und trinke Tee. | صبحانه چه می‌خوری؟ | What do you have for breakfast?
+ask: Was ist dein Lieblingsfrühstück? | Mein Lieblingsfrühstück ist Müsli mit Joghurt. | صبحانهٔ محبوبت چیست؟ | What is your favourite breakfast?
+ask: Was ist dein Lieblingsessen? | Mein Lieblingsessen ist Lasagne. | غذای محبوبت چیست؟ | What is your favourite food?
+ask: Schmeckt dir das? | Ja, das schmeckt mir. | مزه‌اش را دوست داری؟ | Do you like the taste of it?
+ask: Was ist deine Lieblingsfarbe? | Meine Lieblingsfarbe ist Rot. | رنگ محبوبت چیست؟ | What is your favourite colour?
+ask: Ist die Paprika rot? | Nein, die Paprika ist grün. | فلفل دلمه‌ای قرمز است؟ | Is the pepper red?
+ask: Isst du gerne Gemüse? | Ja, ich esse oft Gemüse. | سبزیجات دوست داری؟ | Do you like vegetables?
+tip: بعد از عددِ بیشتر از یک، اسم جمع می‌آید: drei Orangen، vier Äpfel؛ و حرف تعریف جمع همیشه die است: das Ei – die Eier. | After a number above one the noun is plural: drei Orangen, vier Äpfel; the plural article is always die: das Ei – die Eier.
+tip: حرف تعریف خوراکی‌ها را حفظ کنید: der Käse، der Reis، der Honig؛ das Brot، das Obst، das Gemüse؛ die Butter، die Milch، die Wurst. | Learn the articles of food words: der Käse, der Reis, der Honig; das Brot, das Obst, das Gemüse; die Butter, die Milch, die Wurst.
+tip: بعد از واحدها von نمی‌آید: ein Kilo Tomaten، eine Flasche Wasser، ein Liter Milch، 200 Gramm Käse. | No "von" after units: ein Kilo Tomaten, eine Flasche Wasser, ein Liter Milch, 200 Gramm Käse.
+tip: در قیمت ویرگول می‌گذارند و سنت را بعد از Euro و بدون کلمهٔ Cent می‌خوانند: 3,40 € = drei Euro vierzig؛ Euro هم بعد از عدد جمع بسته نمی‌شود. | Prices use a comma and the cents come after "Euro" without the word "Cent": 3,40 € = drei Euro vierzig; "Euro" takes no plural after a number.
+tip: در اسم مرکب، جزء آخر حرف تعریف را تعیین می‌کند: die Milch + der Kaffee = der Milchkaffee؛ die Orange + der Saft = der Orangensaft. | In a compound noun the last part decides the article: die Milch + der Kaffee = der Milchkaffee; die Orange + der Saft = der Orangensaft.
+tip: شکل‌های بی‌قاعده: du isst، er isst، ولی ihr esst؛ du hast، er hat؛ ihr seid؛ و امرِ essen می‌شود Iss! | Irregular forms: du isst, er isst, but ihr esst; du hast, er hat; ihr seid; the imperative of essen is "Iss!"
+tip: ihr seid (از فعل sein: شما هستید) را با seit (از … تا حالا) اشتباه نکنید؛ تلفظشان یکی است: Ihr seid müde. / seit zwei Jahren. | Do not mix up ihr seid (sein: you are) and seit (since, for); they sound the same: Ihr seid müde. / seit zwei Jahren.
+tip: die دو کار دارد: حرف تعریف اسم مؤنث مفرد (die Banane) و حرف تعریف همهٔ اسم‌های جمع، با هر جنسی (der Apfel – die Äpfel، das Ei – die Eier). | die has two jobs: the article of a feminine noun (die Banane) and of every plural, of any gender (der Apfel – die Äpfel, das Ei – die Eier).
+tip: توصیه با فعل امر و viel (زیاد)، wenig (کم) یا kein (هیچ): Trink viel Tee! Iss wenig Zucker! Kaufen Sie keine Cola! | Advice with the imperative and viel (a lot), wenig (little) or kein (none): Trink viel Tee! Iss wenig Zucker! Kaufen Sie keine Cola!
+tip: قید تکرار و gerne با هم می‌آیند: Ich esse oft und gerne Reis. / Ich trinke nie Kaffee (nie خودش منفی است). | Frequency words and gerne go together: Ich esse oft und gerne Reis. / Ich trinke nie Kaffee (nie is negative already).
+tip: در فرهنگ لغت جمع کوتاه نوشته می‌شود: die Tomate, -n یعنی Tomaten؛ der Saft, ¨-e یعنی Säfte (اوملاوت و e)؛ das Messer, - یعنی بدون تغییر؛ m، f و n یعنی مذکر، مؤنث و خنثی. | A dictionary writes the plural in short: die Tomate, -n is Tomaten; der Saft, ¨-e is Säfte (umlaut and e); das Messer, - stays the same; m, f and n mean masculine, feminine and neuter.
 
 == 4 | Mein Leben | شغل، ساعت، روال روزانه و وسایل اداره | Jobs, telling the time, daily routine and office things
-grammar: de-present-stem-change, de-separable-verbs, de-es-gibt-man, de-negation, de-nominative-accusative, de-pronouns-sein-haben, de-time-prepositions, de-time-date, de-numbers, de-jobs, de-prep-accusative, de-questions, de-sound-word-stress
+grammar: de-present-stem-change, de-separable-verbs, de-es-gibt-man, de-negation, de-nominative-accusative, de-pronouns-sein-haben, de-time-prepositions, de-time-date, de-numbers, de-jobs, de-prep-accusative, de-questions, de-sound-word-stress, de-present-regular, de-plural, de-alphabet-spelling, de-a1-which-word
 topics: @jobs, @time, @office, @routine
 dialogues: first-day-at-work, making-plans, classroom-questions, jobs-working-hours
 stories: Mein Tag; Der erste Arbeitstag
+group: Beruf | شغل | Jobs
+group: Termine | قرارها و ساعت | Appointments and times
+group: Nicht verstehen | وقتی چیزی را نمی‌فهمید | When you don't understand
+group: Dinge | وسایل | Things
+group: Im Büro | در اداره | At the office
+group: Kommunizieren | تماس و ارتباط | Getting in touch
+group: Radio | رادیو | Radio
+group: Alltag | زندگی روزمره | Everyday life
 word: Was bist du von Beruf? | شغلت چیه؟ | What do you do for a living? | | Beruf
 word: der Beruf | شغل، حرفه | job, profession | Berufe | Beruf
 word: die Arbeit | کار، محل کار | work | Arbeiten | Beruf
@@ -497,12 +675,70 @@ word: lernen | یاد گرفتن، درس خواندن | to learn, to study | | 
 word: schlafen | خوابیدن | to sleep | | Alltag
 write: یک روز معمولی‌ات را از صبح تا شب با ساعت‌ها بنویس (Ich stehe um … auf). | Write about a normal day of yours from morning to night, with the times (Ich stehe um … auf).
 write: پروفایل کوتاهی برای یک سایت کاریابی بنویس: شغلت چیست، کجا کار می‌کنی و از چه ساعتی تا چه ساعتی؟ | Write a short profile of yourself for a job website: what your job is, where you work and from what time to what time.
+can: گفتن شغل خود و پرسیدن شغل دیگران، رسمی و خودمانی، و گفتن دانشجو، بازنشسته یا بیکار بودن | Say your job and ask about other people's jobs, formally and informally, and say that you are a student, retired or unemployed
+can: گفتن اسم شغل‌ها به شکل مذکر و مؤنث و گفتن اینکه کسی کجا و برای چه کسانی کار می‌کند (bei، für) | Name jobs in the male and female form and say where and for whom someone works (bei, für)
+can: تصحیح اطلاعات غلط با nicht و doch nicht | Correct wrong information with nicht and doch nicht
+can: پرسیدن و گفتن ساعت به شکل رسمی و خودمانی، و پرسیدن اینکه چیزی کی است | Ask and tell the time, formally and informally, and ask when something is
+can: نام بردن وسایل اداری، کامپیوتری و کاری و گفتن اینکه چه دارید یا لازم دارید | Name office, computer and work things and say what you have or need
+can: راهکارهای کلاس: پرسیدن کلمهٔ آلمانی و املا، و خواهش برای آهسته‌تر حرف زدن یا هجی کردن | Classroom strategies: ask for the German word and the spelling, and ask someone to speak more slowly or to spell
+can: پرسیدن و نوشتن اطلاعات تماس برای کارت ویزیت | Ask for and write down contact details for a business card
+can: خواندن و گفتن قیمت‌های بالای ۱۰۰ و نظر دادن دربارهٔ قیمت (nicht teuer، richtig cool) | Read and say prices over 100 and give your opinion on the price (nicht teuer, richtig cool)
+can: انتخاب یک محصول یا تعرفه، مثلاً در چت پشتیبانی | Choose a product or a tariff, for example in a support chat
+can: توصیف روال روزانه با ساعت و فعل‌های جداشدنی | Describe your daily routine with times and separable verbs
+can: نوشتن وضعیت واتس‌اپ، یک پروفایل کوتاه کاری، متنی کوتاه دربارهٔ یک آدم مشهور و یک مصاحبهٔ نقش‌آفرینی | Write a WhatsApp status, a short work profile, a short text about a famous person and a role-play interview
+ask: Was sind Sie von Beruf? | Ich bin Polizist. | شغل شما چیست؟ | What do you do for a living? (formal)
+ask: Was bist du von Beruf? | Ich bin Verkäuferin. | شغلت چیست؟ | What do you do for a living? (informal)
+ask: Was machst du so? | Ich arbeite als Taxifahrer. | چه‌کاره‌ای؟ (چه کار می‌کنی؟) | What do you do? (informal)
+ask: Was ist er von Beruf? | Er ist Manager. | شغل او (آن آقا) چیست؟ | What does he do for a living?
+ask: Arbeiten Sie? | Nein, ich bin Rentnerin. | شما کار می‌کنید؟ | Do you work? (formal)
+ask: Arbeitest du? | Nein, ich bin arbeitslos. / Nein, ich bin Student. | کار می‌کنی؟ | Do you work? (informal)
+ask: Wo arbeiten Sie? | Ich arbeite bei Lufthansa. | شما کجا کار می‌کنید؟ | Where do you work? (formal)
+ask: Für wen arbeitet sie? | Sie arbeitet für Hotels und Restaurants. | او (آن خانم) برای چه کسانی کار می‌کند؟ | Who does she work for?
+ask: Ist das Frau Wagner? | Nein, das ist doch nicht Frau Wagner! Das ist Frau Keller. | این خانم واگنر است؟ | Is that Ms Wagner?
+ask: Ist er Polizist? | Nein, er ist kein Polizist. Er ist IT-Ingenieur. | او پلیس است؟ | Is he a police officer?
+ask: Wie spät ist es? | Es ist Viertel nach drei. | ساعت چند است؟ | What time is it?
+ask: Wie viel Uhr ist es? | Es ist halb acht. | ساعت چند است؟ (شکل دیگر) | What time is it? (another way to ask)
+ask: Wann ist der Termin? | Um vierzehn Uhr dreißig. | وقت ملاقات کی است؟ | When is the appointment?
+ask: Wann fängt der Kurs an? | Um Viertel vor neun. | کلاس کی شروع می‌شود؟ | When does the course start?
+ask: Wann ist die Pause? | Um zehn Uhr. | زنگ استراحت کی است؟ | When is the break?
+ask: Hast du einen USB-Stick? | Nein, ich habe keinen USB-Stick. | فلش داری؟ | Do you have a USB stick?
+ask: Was brauchst du? | Ich brauche einen Kamm und eine Schere. | چه چیزی لازم داری؟ | What do you need?
+ask: Wie sagt man „printer“ auf Deutsch? | Man sagt „der Drucker“. | «printer» را به آلمانی چه می‌گویند؟ | How do you say "printer" in German?
+ask: Wie schreibt man „Zange“? | Z – A – N – G – E. | «Zange» چطور نوشته می‌شود؟ | How do you spell "Zange"?
+ask: Wie ist deine E-Mail-Adresse? | Jonas Punkt Kraus ät web Punkt de. | آدرس ایمیلت چیست؟ | What is your e-mail address?
+ask: Was kostet der Laptop? | Er kostet 649 Euro. Das ist nicht teuer. | لپ‌تاپ چند است؟ | How much is the laptop?
+ask: Was nimmst du? | Ich nehme den Tarif für 19,99 Euro. | کدام را می‌گیری؟ | Which one are you taking?
+ask: Wann stehst du auf? | Ich stehe um Viertel nach sechs auf. | کی از خواب بیدار می‌شوی؟ | When do you get up?
+ask: Wann holst du die Kinder ab? | Um halb drei. | کی دنبال بچه‌ها می‌روی؟ | When do you pick up the children?
+ask: Wann gehst du schlafen? | Um elf Uhr. | کی می‌خوابی؟ | When do you go to bed?
+tip: شغل را بدون حرف تعریف می‌گویند: Ich bin Lehrer / Ich arbeite als Koch (نه ein Lehrer) | Say your job without an article: Ich bin Lehrer / Ich arbeite als Koch (not "ein Lehrer")
+tip: شکل مؤنث شغل‌ها: Polizistin، Managerin، Rentnerin، Taxifahrerin؛ و با اوملاوت: der Koch – die Köchin. | Female job forms: Polizistin, Managerin, Rentnerin, Taxifahrerin; with an umlaut: der Koch – die Köchin.
+tip: halb به ساعت بعد اشاره می‌کند: halb acht یعنی ۷:۳۰، نه ۸:۳۰. | "halb" points to the next hour: halb acht is 7:30, not 8:30.
+tip: در عددهای آلمانی نقطه هزارگان را جدا می‌کند و ویرگول اعشار را: 4.000 € و 22,80 €. | In German numbers a dot separates the thousands and a comma marks the decimals: 4.000 € and 22,80 €.
+tip: در حالت مفعولی فقط مذکر عوض می‌شود: Ich habe einen Drucker / keinen Drucker؛ ولی ein Tablet و eine Schere همان می‌مانند. | In the accusative only masculine nouns change: Ich habe einen Drucker / keinen Drucker; but ein Tablet and eine Schere stay the same.
+tip: جمع با اوملاوت: der Topf – die Töpfe، der Kamm – die Kämme، die Maus – die Mäuse؛ و جمع بی‌قاعده: die Firma – die Firmen. | Plurals with an umlaut: der Topf – die Töpfe, der Kamm – die Kämme, die Maus – die Mäuse; irregular plural: die Firma – die Firmen.
+tip: برای ساعت um می‌آید: um acht Uhr، um halb neun، um Viertel vor zehn؛ جوابِ Wann? با ساعت هم با Um شروع می‌شود: Um neun. | A clock time takes um: um acht Uhr, um halb neun, um Viertel vor zehn; an answer to Wann? with a time starts with Um: Um neun.
+tip: anfangen مثل fahren صدادارش را عوض می‌کند: ich fange an، du fängst an، er fängt an؛ schlafen هم: du schläfst. | anfangen changes its vowel like fahren: ich fange an, du fängst an, er fängt an; so does schlafen: du schläfst.
+tip: پیشوندهای مخالف: anmachen ↔ ausmachen، einsteigen ↔ aussteigen، anziehen ↔ ausziehen؛ فعل را با اسمش یاد بگیرید: das Licht ausmachen، eine Jacke anziehen، Musik hören. | Opposite prefixes: anmachen ↔ ausmachen, einsteigen ↔ aussteigen, anziehen ↔ ausziehen; learn the verb with its noun: das Licht ausmachen, eine Jacke anziehen, Musik hören.
+tip: ۱۰۱ می‌شود hunderteins (eins آخر عدد است و s دارد)، ولی ۲۱ می‌شود einundzwanzig؛ ۱۰۰ = (ein)hundert. | 101 is hunderteins (eins comes last and keeps its s), but 21 is einundzwanzig; 100 is (ein)hundert.
+tip: در کلاس: Sprechen Sie bitte langsamer! / Buchstabieren Sie bitte! / Noch einmal, bitte. نشانه‌ها: Punkt (.)، Komma (,)، Doppelpunkt (:). وقتی دیر شده: So spät! | In class: Sprechen Sie bitte langsamer! / Buchstabieren Sie bitte! / Noch einmal, bitte. Signs: Punkt (.), Komma (,), Doppelpunkt (:). When it is late: So spät!
+tip: ساعت یک دو شکل دارد: Es ist ein Uhr یا Es ist eins؛ با دقیقه eins می‌آید: fünf nach eins، Viertel vor eins. | One o'clock has two forms: Es ist ein Uhr or Es ist eins; with minutes it is eins: fünf nach eins, Viertel vor eins.
+tip: کجا کار می‌کنی؟ bei + اسم شرکت (bei Siemens، bei der Post)، im یا in der + جا (im Büro، in der Schule)، zu Hause؛ شغل با als و بدون حرف تعریف (als Koch)؛ برای کسی با für (für eine Firma). | Where do you work? bei + a company (bei Siemens, bei der Post), im or in der + a place (im Büro, in der Schule), zu Hause; your job with als and no article (als Koch); for someone with für (für eine Firma).
 
 == 5 | Freizeit | سرگرمی‌ها، آخر هفته و روزهای هفته | Hobbies, the weekend and the days of the week
-grammar: de-separable-verbs, de-modal-verbs, de-word-order-v2, de-time-prepositions, de-gern-moegen, de-time-date, de-frequency, de-times-of-day, de-a1-dativ-prep, de-sound-vowel-length, de-sound-umlauts
+grammar: de-separable-verbs, de-modal-verbs, de-word-order-v2, de-time-prepositions, de-gern-moegen, de-time-date, de-frequency, de-times-of-day, de-a1-dativ-prep, de-sound-vowel-length, de-sound-umlauts, de-present-stem-change, de-questions, de-sound-word-stress, de-place-prepositions, de-present-regular, de-a1-which-word
 topics: @weekdays, @months, @time, @sports, @music
 dialogues: making-plans, weekend-plans
 stories: Ein Abend mit Freunden
+group: Sport | ورزش | Sport
+group: Ausgehen | بیرون رفتن | Going out
+group: Freizeit | اوقات فراغت | Free time
+group: Internet | اینترنت | The internet
+group: Wochentage | روزهای هفته | Days of the week
+group: Monate | ماه‌ها | Months
+group: Zeitangaben | کلمه‌های زمان | Time words
+group: Arbeiten | کار کردن | Working
+group: Weitere Wörter | کلمه‌های دیگر | More words
 word: schwimmen | شنا کردن | to swim | | Sport
 word: wandern | پیاده‌روی در طبیعت، کوه‌پیمایی کردن | to hike | | Sport
 word: walken | تند راه رفتن (ورزشی) | to power-walk | | Sport
@@ -620,12 +856,59 @@ word: minus | منها | minus | | Weitere Wörter
 word: die Grammatik | دستور زبان | grammar | | Weitere Wörter
 write: بنویس آخر هفته‌ها چه کارهایی دوست داری بکنی و چه کارهایی باید بکنی (gern، können، müssen). | Write what you like doing at the weekend and what you have to do (gern, können, müssen).
 write: یک دوست را برای یک برنامه دعوت کن: چه روزی، چه ساعتی و کجا؟ | Invite a friend to do something with you: which day, what time and where?
+can: نام بردن سرگرمی‌ها به شکل ترکیب اسم و فعل (مثل Klavier spielen و Rad fahren) | Name hobbies as noun + verb combinations (like Klavier spielen and Rad fahren)
+can: گفتن اینکه کاری کیف دارد یا استرس دارد (macht Spaß، ist Stress) | Say that an activity is fun or stressful (macht Spaß, ist Stress)
+can: گفتن اینکه به کجا می‌روید (Wohin?) با in den، ins و in die | Say where you are going (Wohin?) with in den, ins and in die
+can: گفتن اینکه چه کاری را دوست دارید و چند وقت یک بار انجامش می‌دهید (gern، immer، oft، manchmal، nie) | Say what you like doing and how often you do it (gern, immer, oft, manchmal, nie)
+can: پرسیدن دربارهٔ سرگرمی‌ها و آخر هفتهٔ دیگران با du و Sie، و واکنش در بازی حدس زدن (Das stimmt، Das stimmt nicht، richtig، falsch) | Ask about other people's hobbies and weekend with du and Sie, and react in a guessing game (Das stimmt, Das stimmt nicht, richtig, falsch)
+can: روزهای هفته، ماه‌ها و واحدهای زمان، حساب کردن روزها و متضاد kurz و lang | Days of the week, months and units of time, counting days, and the opposites kurz and lang
+can: برنامه‌ریزی آخر هفته با können و حرف زدن دربارهٔ کارهای لازم و استرس اوقات فراغت با müssen | Plan the weekend with können and talk about things you must do and leisure stress with müssen
+can: گفتن زمان‌های روز (morgens تا nachts) و جواب‌های کوتاه روزمره مثل Ich weiß noch nicht، Gleich! و Ich komme! | Say the times of day (morgens to nachts) and use short everyday answers like Ich weiß noch nicht, Gleich! and Ich komme!
+can: نوشتن متن کوتاه دربارهٔ یکشنبه یا آخر هفتهٔ خودتان | Write a short text about your Sunday or your weekend
+can: خواندن دربارهٔ جاها و شغل‌هایی که شبانه‌روزی (rund um die Uhr) کار می‌کنند | Read about places and jobs that work around the clock (rund um die Uhr)
+ask: Was sind deine Hobbys? | Ich spiele Klavier und ich lese gerne. | سرگرمی‌هایت چیست؟ | What are your hobbies?
+ask: Was machen Sie gern? | Ich wandere gern. | شما چه کاری را دوست دارید؟ | What do you like doing? (formal)
+ask: Was machst du am Wochenende? | Am Samstag besuche ich meine Familie. | آخر هفته چه کار می‌کنی؟ | What are you doing at the weekend?
+ask: Was machen Sie am Wochenende? | Ich gehe ins Theater. | شما آخر هفته چه کار می‌کنید؟ | What are you doing at the weekend? (formal)
+ask: Tanzt du gerne? | Ja, sehr gerne. | رقصیدن را دوست داری؟ | Do you like dancing?
+ask: Spielen Sie gern Tennis? | Nein, ich spiele Golf. | شما تنیس بازی کردن را دوست دارید؟ | Do you like playing tennis? (formal)
+ask: Wohin gehst du? | Ich gehe in den Park. | کجا می‌روی؟ | Where are you going?
+ask: Gehst du am Freitag in die Disco? | Nein, ich gehe in den Club. | جمعه می‌روی دیسکو؟ | Are you going to the disco on Friday?
+ask: Liest du oft? | Ja, ich lese oft, morgens und abends. | زیاد کتاب می‌خوانی؟ | Do you read a lot?
+ask: Siehst du gerne fern? | Nein, ich sehe nie fern. | تلویزیون دیدن را دوست داری؟ | Do you like watching TV?
+ask: Macht Joggen Spaß? | Nein, Joggen ist Stress. | دویدن کیف دارد؟ | Is jogging fun?
+ask: Kannst du am Donnerstag schwimmen gehen? | Nein, am Donnerstag muss ich arbeiten. | پنج‌شنبه می‌توانی بروی شنا؟ | Can you go swimming on Thursday?
+ask: Was können wir am Sonntag machen? | Wir können ins Konzert gehen. | یکشنبه چه کار می‌توانیم بکنیم؟ | What can we do on Sunday?
+ask: Was musst du heute noch machen? | Ich muss noch einkaufen und E-Mails schreiben. | امروز هنوز باید چه کارهایی بکنی؟ | What do you still have to do today?
+ask: Ist heute Montag? | Nein, heute ist Dienstag. | امروز دوشنبه است؟ | Is today Monday?
+ask: Was ist Freitag plus drei? | Montag. | جمعه به‌علاوهٔ سه روز چه روزی می‌شود؟ | What is Friday plus three days?
+ask: Wann triffst du Freunde? | Abends oder am Wochenende. | کی دوستانت را می‌بینی؟ | When do you meet friends?
+ask: Wann arbeiten Sie? | Ich arbeite nachts. Ich bin Krankenschwester. | شما کی کار می‌کنید؟ | When do you work? (formal)
+ask: Du fährst gern Rad, oder? | Nein, das stimmt nicht. | تو دوچرخه‌سواری را دوست داری، نه؟ | You like cycling, don't you?
+ask: Kommst du am Sonntag? | Ich weiß noch nicht. | یکشنبه می‌آیی؟ | Are you coming on Sunday?
+ask: Kommst du? | Ja, gleich! Ich komme. | می‌آیی؟ | Are you coming?
+tip: فعلِ سرگرمی‌ها با فارسی فرق دارد، پس ترکیب را کامل حفظ کنید: Klavier spielen (پیانو زدن)، Rad fahren (دوچرخه‌سواری کردن)، Freunde treffen (دوستان را دیدن). | Hobby verbs differ from Persian, so learn the whole combination: Klavier spielen, Rad fahren, Freunde treffen.
+tip: همهٔ روزهای هفته و ماه‌ها مذکرند: der Montag، der Mai؛ برای روز am می‌گویید: am Montag، am Wochenende. | All days and months are masculine: der Montag, der Mai; use am for days: am Montag, am Wochenende.
+tip: برای Wohin? حرف تعریف را بدانید: der Park – in den Park، das Kino – ins Kino، die Stadt – in die Stadt. | For Wohin? you need the article: der Park – in den Park, das Kino – ins Kino, die Stadt – in die Stadt.
+tip: جنس واحدهای زمان: die Minute، die Stunde، die Woche؛ ولی der Tag، der Monat، das Jahr و das Wochenende. | Genders of time words: die Minute, die Stunde, die Woche; but der Tag, der Monat, das Jahr and das Wochenende.
+tip: شکل‌های بی‌قاعده را حفظ کنید: du triffst، du liest، du fährst، er sieht fern، er lädt ein، ich weiß، ich kann، ich muss. | Learn the irregular forms: du triffst, du liest, du fährst, er sieht fern, er lädt ein, ich weiß, ich kann, ich muss.
+tip: morgens، mittags و abends با حرف کوچک و -s یعنی «معمولاً در این وقت روز»؛ der Abend اسم است و با حرف بزرگ نوشته می‌شود. | morgens, mittags and abends (small letter, -s) mean "usually at this time of day"; der Abend is a noun and has a capital letter.
+tip: Wohin? همیشه حرف اضافه می‌خواهد: Ich gehe in den Park (نه Ich gehe Park)؛ با اسم جمع بدون حرف تعریف: Ich gehe gern in Konzerte. | Wohin? always needs a preposition: Ich gehe in den Park (not Ich gehe Park); with a plural and no article: Ich gehe gern in Konzerte.
+tip: waschen: du wäschst، er wäscht؛ treffen: du triffst، er trifft (e → i و ff می‌ماند)؛ wir و ihr و sie همیشه باقاعده‌اند: wir treffen. | waschen: du wäschst, er wäscht; treffen: du triffst, er trifft (e → i, still ff); wir, ihr and sie stay regular: wir treffen.
+tip: فعل‌های وجهی برای ich و er پایانه ندارند: ich kann، er muss (نه ich müss یا er musst)؛ جمع‌ها کامل‌اند: wir können، sie müssen. | Modal verbs have no ending for ich and er: ich kann, er muss (not ich müss or er musst); the plural forms are full: wir können, sie müssen.
 
 == 6 | Meine Stadt, meine Wohnung | شهر و روستا، خانه، اتاق‌ها و اسباب خانه | Town and country, your flat, rooms and furniture
-grammar: de-ja-nein-doch, de-plural, de-place-prepositions, de-es-gibt-man, de-a1-dativ-prep, de-adjectives-sein, de-sound-diphthongs, de-sound-umlauts, de-two-way-prepositions, de-dative
+grammar: de-ja-nein-doch, de-plural, de-place-prepositions, de-es-gibt-man, de-a1-dativ-prep, de-adjectives-sein, de-sound-diphthongs, de-sound-umlauts, de-two-way-prepositions, de-dative, de-nominative-accusative, de-questions, de-a1-which-word
 topics: @home, @city, @stay, @townandcountry
 dialogues: flat-viewing, address-registration, landlord-repair, flat-for-rent
 stories: Eine neue Wohnung; Die Anmeldung; Der Hund von nebenan
+group: Gebäude | ساختمان‌ها | Buildings
+group: Wo ist das? | کجاست؟ | Where is it?
+group: Orte | جاها | Places
+group: Leute | آدم‌ها | People
+group: Zimmer | اتاق‌ها | Rooms
+group: Möbel | اسباب خانه | Furniture
+group: Wohnen | خانه و زندگی | Living
 word: das Haus | خانه؛ ساختمان | house; building | Häuser | Gebäude
 word: das Geschäft | مغازه، فروشگاه | shop | Geschäfte | Gebäude
 word: die Bank | بانک | bank | Banken | Gebäude
@@ -709,12 +992,63 @@ word: laut | پرسروصدا؛ بلند (صدا) | noisy, loud | | Wohnen
 word: ruhig | آرام، ساکت | quiet | | Wohnen
 write: خانه‌ات را توصیف کن: چند اتاق دارد، چه چیزهایی در هر اتاق هست و آن را دوست داری یا نه؟ | Describe your home: how many rooms it has, what is in each room and whether you like it.
 write: محله‌ات را معرفی کن: نزدیک خانه‌ات چه چیزهایی هست؟ (Es gibt …) | Describe your neighbourhood: what is there near your home? (Es gibt …)
+can: نام بردن ساختمان‌ها و جاهای شهر همراه حرف تعریف و جمع | Name buildings and places in a town with their article and plural
+can: گفتن اینکه در شهر زندگی می‌کنید یا در روستا و چرا، با صفت‌ها و متضادهایشان | Say whether you live in a town or in the country and why, using adjectives and their opposites
+can: گفتن اینکه کسی یا چیزی کجاست (Wo?) با im، in der، auf dem و auf der | Say where someone or something is (Wo?) with im, in der, auf dem and auf der
+can: گفتن و پرسیدن اینکه در یک جا چه چیزهایی هست، با es gibt | Say and ask what there is in a place, with es gibt
+can: گفتن دوری و نزدیکی و مدت راه، و رفتن به یک شهر با nach | Say how far or near something is and how long the way takes, and say you travel to a town with nach
+can: توصیف جای رؤیایی خود در چند جملهٔ کوتاه (Da ist es …، Man kann …، Es gibt …) | Describe your dream place in a few short sentences (Da ist es …, Man kann …, Es gibt …)
+can: پرسیدن اینکه یک جا چطور است و جواب دادن با نظر مثبت یا منفی (Super، Es geht، Naja + Aber es gibt …) | Ask what a place is like and answer with a positive or negative opinion (Super, Es geht, Naja + Aber es gibt …)
+can: نام بردن اتاق‌ها و اسباب خانه، توصیف خانهٔ خود و نشان دادن جای چیزها روی نقشهٔ خانه (rechts، links، oben، unten) | Name rooms and furniture, describe your home and show where things are on a floor plan (rechts, links, oben, unten)
+can: جواب درست به سؤال‌های بله/خیر با ja، nein و doch | Answer yes/no questions correctly with ja, nein and doch
+can: حرف زدن دربارهٔ جای محبوبتان در خانه و نوشتن یک پست وبلاگ یا پروفایل کاوچ‌سرفینگ | Talk about your favourite place at home and write a blog post or a couchsurfing profile
+ask: Wohnst du in der Stadt oder auf dem Land? | Auf dem Land. Da ist es grün und nicht laut. | در شهر زندگی می‌کنی یا در روستا؟ | Do you live in the town or in the country?
+ask: Wohnen Sie gern in der Stadt? | Ja, die Stadt ist interessant, aber ein bisschen teuer. | شما دوست دارید در شهر زندگی کنید؟ | Do you like living in the town? (formal)
+ask: Wo ist Lena? | Sie ist auf dem Balkon. | لنا کجاست؟ | Where is Lena?
+ask: Wo bist du? | Ich bin noch im Büro. | کجایی؟ | Where are you?
+ask: Was gibt es hier? | Hier gibt es einen Bahnhof, eine Schule und viele Geschäfte. | این‌جا چه چیزهایی هست؟ | What is there here?
+ask: Gibt es hier eine Bank? | Ja, im Zentrum. | این‌جا بانک هست؟ | Is there a bank here?
+ask: Was gibt's im Zentrum? | Es gibt Cafés, Restaurants und ein Kino. | در مرکز شهر چه چیزهایی هست؟ | What is there in the centre?
+ask: Ist das weit? | Nein, das ist nicht weit. In fünf Minuten bist du da. | دور است؟ | Is it far?
+ask: Ist dein Dorf weit von Bremen? | Nein, es ist bei Bremen. | روستایت از برمن دور است؟ | Is your village far from Bremen?
+ask: Wohin fährst du am Samstag? | Ich fahre nach Dresden. | شنبه کجا می‌روی؟ | Where are you going on Saturday?
+ask: Und wie ist das so? | Es geht. Aber es gibt viele Cafés. | خب، آنجا چطور است؟ | And what is it like?
+ask: Wie ist dein Traumort? | Da ist es warm und ruhig. Es gibt einen Park und man kann grillen. | جای رؤیایی‌ات چطور جایی است؟ | What is your dream place like?
+ask: Wie ist deine Wohnung? | Sie ist klein, aber hell. | آپارتمانت چطور است؟ | What is your flat like?
+ask: Wie viele Zimmer hat die Wohnung? | Drei Zimmer, eine Küche und ein Bad. | آپارتمان چند اتاق دارد؟ | How many rooms does the flat have?
+ask: Hat deine Wohnung einen Balkon? | Nein, aber die Küche ist groß. | آپارتمانت بالکن دارد؟ | Does your flat have a balcony?
+ask: Wo ist das Bad? | Oben, rechts. | حمام کجاست؟ | Where is the bathroom?
+ask: Wo ist dein Lieblingsplatz? | Auf dem Sofa im Wohnzimmer. | جای محبوبت در خانه کجاست؟ | Where is your favourite place?
+ask: Hast du keinen Garten? | Doch, ich habe einen Garten. | باغچه نداری؟ | Don't you have a garden?
+ask: Ist die Küche nicht neu? | Nein, sie ist alt. | آشپزخانه نو نیست؟ | Isn't the kitchen new?
+ask: Ist die Miete teuer? | Nein, sie ist nicht teuer. | اجاره گران است؟ | Is the rent expensive?
+ask: Was brauchst du noch? | Ich brauche noch einen Tisch und zwei Stühle. | دیگر چه چیزی لازم داری؟ | What else do you need?
+tip: اتاق‌ها خنثی‌اند: das Zimmer، das Wohnzimmer، das Schlafzimmer، das Bad؛ فقط die Küche مؤنث است. | Rooms are neuter: das Zimmer, das Wohnzimmer, das Schlafzimmer, das Bad; only die Küche is feminine.
+tip: دو Bank داریم: die Bank – die Banken (بانک) و die Parkbank – die Parkbänke (نیمکت پارک). | There are two "Bank" words: die Bank – die Banken (bank) and die Parkbank – die Parkbänke (park bench).
+tip: in der Stadt (در شهر) در برابر auf dem Land (در روستا، بیرون شهر)؛ auf der Party و auf dem Balkon هم با auf می‌آیند. | in der Stadt (in town) versus auf dem Land (in the country); auf der Party and auf dem Balkon also take auf.
+tip: Wo? جا را می‌پرسد: Ich bin im Kino؛ Wohin? جهت را می‌پرسد: Ich gehe ins Kino. | Wo? asks for a place: Ich bin im Kino; Wohin? asks for a direction: Ich gehe ins Kino.
+tip: die Möbel همیشه جمع است؛ جمع‌های مهم: das Haus – die Häuser، der Stuhl – die Stühle، der Schrank – die Schränke، der Garten – die Gärten. | die Möbel is always plural; key plurals: das Haus – die Häuser, der Stuhl – die Stühle, der Schrank – die Schränke, der Garten – die Gärten.
+tip: صفت‌ها را با متضادشان یاد بگیرید: hell – dunkel، laut – ruhig، schön – hässlich، interessant – langweilig، neu – alt. | Learn adjectives in pairs of opposites: hell – dunkel, laut – ruhig, schön – hässlich, interessant – langweilig, neu – alt.
+tip: خیابان با in der می‌آید و شهر بدون حرف تعریف: Ich wohne in der Mozartstraße, in Graz. | A street takes in der, a town no article: Ich wohne in der Mozartstraße, in Graz.
+tip: es gibt می‌گوید چیزی وجود دارد (Im Dorf gibt es einen Bäcker)؛ da ist به چیزی اشاره می‌کند که جلوی چشم است (Da ist der Bäcker!). جواب کوتاه: Nein, gibt es nicht. | es gibt says something exists (Im Dorf gibt es einen Bäcker); da ist points at something in front of you (Da ist der Bäcker!). A short answer: Nein, gibt es nicht.
+tip: قیدهای شدت: sehr (خیلی)، richtig (واقعاً)، ganz (کاملاً، نسبتاً)، ein bisschen (کمی)، nicht so (نه چندان): Die Küche ist richtig groß. ganz oben = بالای بالا، ganz unten = پایین پایین. | Words of degree: sehr, richtig (really), ganz (quite), ein bisschen (a little), nicht so (not very): Die Küche ist richtig groß. ganz oben: right at the top; ganz unten: right at the bottom.
+tip: متضادهای دیگر: oben ↔ unten، links ↔ rechts، viel ↔ wenig، immer ↔ nie، groß ↔ klein، schwarz ↔ weiß. | More opposites: oben ↔ unten, links ↔ rechts, viel ↔ wenig, immer ↔ nie, groß ↔ klein, schwarz ↔ weiß.
+tip: با اسم شهر: in Köln (کجا؟)، nach Köln (به کجا؟)، bei Köln (نزدیک کلن)؛ دوری و نزدیکی: weit von Köln، nicht weit. | With a town: in Köln (where?), nach Köln (where to?), bei Köln (near Cologne); distance: weit von Köln, nicht weit.
 
 == 7 | Wie, wo und wann? | آب و هوا، تاریخ، تحصیلات و زندگی‌نامه | Weather, dates, education and your CV
-grammar: de-time-date, de-numbers, de-time-prepositions, de-place-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-weather-regions-born, de-times-of-day, de-perfekt, de-praeteritum-basic, de-sound-word-stress, de-sound-melody
+grammar: de-time-date, de-numbers, de-time-prepositions, de-place-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-weather-regions-born, de-times-of-day, de-perfekt, de-praeteritum-basic, de-sound-word-stress, de-sound-melody, de-questions, de-a1-which-word
 topics: @weather, @months, @personal
 dialogues: weather-small-talk, personal-details-phone, language-course, last-weekend
 stories: Eine Jacke für den Winter; Ein Konto eröffnen
+group: Wetter | آب و هوا | Weather
+group: Himmelsrichtungen | جهت‌های جغرافیایی: شمال، جنوب، شرق، غرب | Points of the compass: north, south, east, west
+group: Über mich | دربارهٔ من | About me
+group: Schule und Studium | مدرسه و دانشگاه | School and university
+group: Wann? | کی؟ تاریخ و زمان | When? Dates and times
+group: Reisen | سفر | Travel
+group: Orte | جاها | Places
+group: Arbeit | کار | Work
+group: Wie war es? | چطور بود؟ | How was it?
 word: das Wetter | هوا، وضع هوا | weather | - | Wetter
 word: Wie ist das Wetter? | هوا چطور است؟ | What's the weather like? | | Wetter
 word: die Sonne | خورشید، آفتاب | sun | - | Wetter
@@ -845,12 +1179,63 @@ word: glücklich | خوشحال، خوشبخت | happy | | Wie war es?
 word: total | کاملاً | totally | | Wie war es?
 write: یک زندگی‌نامه‌ی کوتاه بنویس: کی و کجا به دنیا آمدی، کجا درس خواندی و چه کارهایی کرده‌ای (Perfekt). | Write a short CV: when and where you were born, where you studied and what you have done (Perfekt).
 write: بنویس دیروز هوا چطور بود و چه کار کردی (war، hatte، Perfekt). | Write what the weather was like yesterday and what you did (war, hatte, Perfekt).
+can: گفتن وضع هوای الان (آفتاب، باران، برف، ابر) و دما با plus و minus | Describe the weather now (sun, rain, snow, clouds) and the temperature with plus and minus
+can: پرسیدن و جواب دادن دربارهٔ هوا با کمک اپ یا نقشهٔ هواشناسی، و فهمیدن و نوشتن یک پیش‌بینی خیلی کوتاه هوا | Ask and answer about the weather with a weather app or map, and understand and write a very short weather forecast
+can: استفاده از بخش‌های روز (am Morgen تا in der Nacht) و توصیف روز خود | Use the parts of the day (am Morgen to in der Nacht) and describe your day
+can: گفتن تاریخ با عدد ترتیبی، و پرسیدن و گفتن روز تولد و روز قرار | Say dates with ordinal numbers and ask and say birthdays and dates of appointments
+can: استفاده از gestern، heute و morgen و حساب کردن روزهای هفته | Use gestern, heute and morgen and work out the days of the week
+can: حرف زدن دربارهٔ هوا و آخر هفتهٔ گذشته با war و es hat geregnet | Talk about past weather and last weekend with war and "es hat geregnet"
+can: واکنش کوتاه در گپ‌وگفت (Stimmt!، Oje!، zum Glück، Ich auch.) و حرف زدن دربارهٔ ماه محبوب و هوای آن | React in small talk (Stimmt!, Oje!, zum Glück, Ich auch.) and talk about your favourite month and its weather
+can: گفتن و پرسیدن جا و تاریخ تولد، و خواندن و گفتن سال‌ها | Say and ask where and when someone was born, and read and say years
+can: فهمیدن خانه‌های یک فرم و پر کردن فرم یا رزومه | Understand the fields of a form and fill in a form or a CV
+can: دنبال کردن یک مصاحبهٔ تلفنی کوتاه دربارهٔ رزومه و جواب دادن به سؤال‌هایی دربارهٔ مدرسه، تحصیل و زبان‌ها | Follow a short phone interview about a CV and answer questions about school, studies and languages
+can: تعریف کردن زندگی‌نامهٔ کوتاه خود یا یک هم‌کلاسی با Perfekt و haben | Tell a short life story about yourself or a classmate in the Perfekt with haben
+can: خواندن یک متن کوتاه مجله‌ای و پیدا کردن اطلاعات اصلی آن | Read a short magazine text and find its main information
+ask: Wie ist das Wetter heute in München? | Es ist bewölkt und kühl, nur 12 Grad. | امروز هوای مونیخ چطور است؟ | What is the weather like in Munich today?
+ask: Wie warm ist es? | Plus 28 Grad, es ist heiß. | هوا چقدر گرم است؟ | How warm is it?
+ask: Regnet es? | Nein, die Sonne scheint. | باران می‌آید؟ | Is it raining?
+ask: Schneit es in Berlin? | Ja, es schneit. Es ist sehr kalt. | در برلین برف می‌آید؟ | Is it snowing in Berlin?
+ask: Wie ist das Wetter morgen im Süden? | Am Morgen ist es bewölkt, am Abend regnet es. | فردا هوای جنوب چطور است؟ | What will the weather be like in the south tomorrow?
+ask: Was machst du am Abend? | Am Abend koche ich oder ich sehe fern. | عصرها چه کار می‌کنی؟ | What do you do in the evening?
+ask: Wann hast du Geburtstag? | Am vierzehnten Februar. | تولدت کی است؟ | When is your birthday?
+ask: Wann ist die Party? | Am ersten Juni. | مهمانی کی است؟ | When is the party?
+ask: Ist morgen Samstag? | Nein, heute ist Donnerstag. Morgen ist Freitag. | فردا شنبه است؟ | Is tomorrow Saturday?
+ask: Gestern war Mittwoch, oder? | Stimmt. | دیروز چهارشنبه بود، نه؟ | Yesterday was Wednesday, wasn't it?
+ask: Wie war das Wetter am Wochenende? | Am Samstag war es sonnig, aber am Sonntag hat es geregnet. | هوا آخر هفته چطور بود؟ | What was the weather like at the weekend?
+ask: Wie war dein Wochenende? | Schön! Ich war in Salzburg. | آخر هفته‌ات چطور بود؟ | How was your weekend?
+ask: Wie war der Film? | Langweilig. | فیلم چطور بود؟ | How was the film?
+ask: Was ist dein Lieblingsmonat? | Der Oktober. Da ist es nicht so heiß. | ماه محبوبت کدام است؟ | What is your favourite month?
+ask: Wann bist du geboren? | Ich bin am zweiten Mai 1994 geboren. | کی به دنیا آمده‌ای؟ | When were you born?
+ask: Wo bist du geboren? | Ich bin in Rascht geboren. | کجا به دنیا آمده‌ای؟ | Where were you born?
+ask: Wo sind Sie geboren? | In einem Krankenhaus in Hamburg. | شما کجا به دنیا آمده‌اید؟ | Where were you born? (formal)
+ask: Bist du verheiratet? | Nein, ich bin ledig. | متأهلی؟ | Are you married?
+ask: Wie ist Ihre Adresse? | Bergstraße 5, 28195 Bremen. | آدرس شما چیست؟ | What is your address? (formal)
+ask: Was hast du studiert? | Ich habe in Teheran Architektur studiert. | چه رشته‌ای خوانده‌ای؟ | What did you study?
+ask: Hast du das Abitur gemacht? | Ja, ich habe 2012 das Abitur gemacht. | دیپلم گرفته‌ای؟ | Did you do your school-leaving exam?
+ask: Welche Fremdsprachen sprechen Sie? | Englisch und ein bisschen Französisch. | شما چه زبان‌های خارجی‌ای بلدید؟ | Which foreign languages do you speak? (formal)
+ask: Wo hast du Deutsch gelernt? | Ich habe in Maschhad einen Deutschkurs gemacht. | آلمانی را کجا یاد گرفته‌ای؟ | Where did you learn German?
+ask: Hast du in Deutschland gelebt? | Ja, von 2018 bis 2021. | در آلمان زندگی کرده‌ای؟ | Have you lived in Germany?
+tip: برای هوا فاعل es است: es regnet، es schneit، es ist kalt؛ ولی برای آفتاب می‌گویند die Sonne scheint. | For the weather the subject is es: es regnet, es schneit, es ist kalt; but for sunshine you say die Sonne scheint.
+tip: morgen با حرف کوچک یعنی فردا؛ der Morgen و am Morgen یعنی صبح. | morgen with a small m means tomorrow; der Morgen and am Morgen mean morning.
+tip: بخش‌های روز مذکرند و با am می‌آیند (am Morgen، am Abend)، ولی die Nacht مؤنث است: in der Nacht. | The parts of the day are masculine and take am (am Morgen, am Abend), but die Nacht is feminine: in der Nacht.
+tip: تاریخ با عدد ترتیبی: am ersten، am dritten، am siebten، am achten Mai؛ و در نوشتن: am 3. Mai. | Dates use ordinal numbers: am ersten, am dritten, am siebten, am achten Mai; written: am 3. Mai.
+tip: سال‌ها: 1994 = neunzehnhundertvierundneunzig و 2009 = zweitausendneun؛ قبل از سال in نمی‌آید: Ich bin 1994 geboren. | Years: 1994 = neunzehnhundertvierundneunzig and 2009 = zweitausendneun; no "in" before a year: Ich bin 1994 geboren.
+tip: heiß (داغ) قوی‌تر از warm (گرم و مطبوع) است؛ ledig یعنی مجرد و verheiratet یعنی متأهل؛ das Abitur در اتریش و سوئیس die Matura است. | heiß (hot) is stronger than warm; ledig means single and verheiratet married; das Abitur is called die Matura in Austria and Switzerland.
+tip: مسیر: von Bremen nach Dresden (از … به …)؛ زمان: von Montag bis Freitag؛ حد بالا: bis 25 Grad (تا ۲۵ درجه)؛ میان دو جا: zwischen Bonn und Köln. | A route: von Bremen nach Dresden; a time: von Montag bis Freitag; an upper limit: bis 25 Grad; between two places: zwischen Bonn und Köln.
+tip: دما: plus 5 Grad، minus 3 Grad؛ Grad مفرد می‌ماند: Es sind 30 Grad (نه 30 Grade). | Temperature: plus 5 Grad, minus 3 Grad; Grad stays singular: Es sind 30 Grad (not 30 Grade).
+tip: auf برای سطح‌ها و جاهای باز: auf dem Bett، auf der Autobahn، auf einem Bauernhof؛ in برای جای بسته: in einem Hotel، in der Küche. | auf is for surfaces and open places: auf dem Bett, auf der Autobahn, auf einem Bauernhof; in for inside: in einem Hotel, in der Küche.
 
 == 8 | Unterwegs | وسایل نقلیه، سفر با قطار و هواپیما و پرسیدن راه | Transport, travelling by train and plane, and asking the way
-grammar: de-a1-dativ-prep, de-a1-pronouns-akk-dat, de-a1-conjunctions, de-place-prepositions, de-separable-verbs, de-imperative, de-letters-messages, de-adjectives-sein, de-sound-word-stress, de-sound-vowel-length, de-pronouns-cases, de-conjunctions, de-prep-accusative, de-prep-dative
+grammar: de-a1-dativ-prep, de-a1-pronouns-akk-dat, de-a1-conjunctions, de-place-prepositions, de-separable-verbs, de-imperative, de-letters-messages, de-adjectives-sein, de-sound-word-stress, de-sound-vowel-length, de-pronouns-cases, de-conjunctions, de-prep-accusative, de-prep-dative, de-present-stem-change, de-es-gibt-man, de-nominative-accusative, de-questions, de-sound-melody, de-a1-perfekt, de-a1-which-word
 topics: @transport, @directions, @city, @cities
 dialogues: train-ticket, bus-ticket, taxi, directions, station-pickup, phone-call-friend
 stories: Am Bahnhof
+group: Von A nach B | رفتن از جایی به جای دیگر | Getting from A to B
+group: Verkehrsmittel | وسایل نقلیه | Means of transport
+group: Den Weg beschreiben | آدرس دادن: چپ، راست، مستقیم | Giving directions: left, right, straight on
+group: In der Stadt | در شهر | In town
+group: Meinung | نظر دادن | Giving your opinion
+group: Akkusativ | حالت مفعولی (Akkusativ) | The accusative
 word: der Verkehr | ترافیک، رفت‌وآمد | traffic | - | Von A nach B
 word: der Stau | ترافیک سنگین، راه‌بندان | traffic jam | Staus | Von A nach B
 word: die Umwelt | محیط زیست | environment | - | Von A nach B
@@ -964,12 +1349,63 @@ word: euch | شما را (جمع، خودمانی) | you (plural) | | Akkusativ
 word: für | برای | for | | Akkusativ
 write: بنویس هر روز چطور به سر کار یا کلاس می‌روی: با چه وسیله‌ای، چقدر طول می‌کشد و کجا پیاده می‌شوی؟ | Write how you get to work or class every day: by what means, how long it takes and where you get off.
 write: راه خانه‌ات تا نزدیک‌ترین ایستگاه را برای یک دوست توضیح بده (links، rechts، geradeaus). | Explain to a friend the way from your home to the nearest stop (links, rechts, geradeaus).
+can: نام بردن وسایل نقلیه با حرف تعریف و جمع و گفتن اینکه کدام‌ها در شهرتان هست | Name means of transport with article and plural and say which ones there are in your town
+can: گفتن و پرسیدن اینکه چطور به جایی می‌روید (mit dem Bus، zu Fuß، Ich nehme den Zug) | Say and ask how you get somewhere (mit dem Bus, zu Fuß, Ich nehme den Zug)
+can: نظر دادن ساده دربارهٔ وسایل نقلیه (سریع، ارزان، راحت، خوب برای محیط زیست، زیادی گران) | Give simple opinions on means of transport (fast, cheap, comfortable, good for the environment, too expensive)
+can: موافقت، مخالفت و واکنش به یک پیشنهاد (Gute Idee!، Na ja، Ja, aber …) | Agree, disagree and react to a suggestion (Gute Idee!, Na ja, Ja, aber …)
+can: حرف زدن دربارهٔ آدم‌ها با ضمیرهای مفعولی (mich، dich، ihn، sie …) در پیام‌های کوتاه | Talk about people with object pronouns (mich, dich, ihn, sie …) in short messages
+can: فهمیدن اعلام‌های ایستگاه قطار و ترافیک، و پرسیدن ساعت حرکت، ساعت رسیدن و سکو در باجهٔ اطلاعات | Understand station and traffic announcements, and ask at the information desk about departure, arrival and platform
+can: نوشتن پیام کوتاه برای خبر دادن ساعت رسیدن و قرار گذاشتن برای اینکه کسی دنبالتان بیاید، با Lieber یا Liebe | Write a short message about your arrival time and arrange for someone to pick you up, with Lieber or Liebe
+can: خواندن اطلاعات کوتاه دربارهٔ یک شهر (جمعیت، دیدنی‌ها، بهترین فصل سفر، رفت‌وآمد) و پرسیدن آن از هم‌کلاسی | Read short information about a town (inhabitants, sights, best time to visit, getting around) and ask a classmate about it
+can: فهمیدن و توصیف راه (geradeaus، links، rechts، über den Platz) و پرسیدن مؤدبانهٔ راه از یک غریبه | Understand and describe the way (geradeaus, links, rechts, über den Platz) and politely ask a stranger the way
+can: برنامه‌ریزی آخر هفته در یک شهر و توصیه به دوست با فعل امر | Plan a weekend in a town and give a friend tips with the imperative
+can: نظرسنجی در کلاس و گزارش سه وسیلهٔ نقلیهٔ پرطرفدار | Do a class survey and report the three most popular means of transport
+ask: Gibt es hier eine Straßenbahn? | Nein, aber es gibt Busse und eine S-Bahn. | این‌جا تراموا هست؟ | Is there a tram here?
+ask: Wie kommst du ins Fitness-Studio? | Mit dem Fahrrad. | چطور به باشگاه می‌روی؟ | How do you get to the gym?
+ask: Wie kommen Sie nach Hause? | Ich nehme die S-Bahn. | شما چطور به خانه می‌روید؟ | How do you get home? (formal)
+ask: Fährst du mit dem Auto? | Nein, ich gehe zu Fuß. | با ماشین می‌روی؟ | Are you going by car?
+ask: Wie kommst du hin? | Mit dem Bus, das ist billig. | چطور می‌روی آنجا؟ | How do you get there?
+ask: Nimmst du das Taxi oder den Zug? | Den Zug. Das Taxi ist zu teuer. | تاکسی می‌گیری یا قطار؟ | Are you taking a taxi or the train?
+ask: Ist das Motorrad schnell? | Ja, aber es ist sehr laut. | موتورسیکلت سریع است؟ | Is the motorbike fast?
+ask: Wie findest du das Fahrrad? | Ideal! Es ist gut für die Umwelt. | نظرت دربارهٔ دوچرخه چیست؟ | What do you think of the bicycle?
+ask: Nehmen wir ein Taxi? | Gute Idee! / Na ja, das ist teuer. | تاکسی بگیریم؟ | Shall we take a taxi?
+ask: Gehen wir zu Fuß? | Nein, das finde ich nicht gut. Das ist zu weit. | پیاده برویم؟ | Shall we walk?
+ask: Siehst du Paula? | Ja, ich sehe sie. Sie ist da rechts. | پائولا را می‌بینی؟ | Can you see Paula?
+ask: Kannst du mich abholen? | Ja, gerne. Ich hole dich um sechs Uhr ab. | می‌توانی بیایی دنبالم؟ | Can you pick me up?
+ask: Ist das Ticket für mich? | Ja, das ist für dich. | این بلیت برای من است؟ | Is the ticket for me?
+ask: Wann fährt der nächste Zug nach Leipzig ab? | Um 15:42 Uhr. | قطار بعدی به لایپزیگ کی حرکت می‌کند؟ | When does the next train to Leipzig leave?
+ask: Wann komme ich in Frankfurt an? | Um 18:10 Uhr. | کی به فرانکفورت می‌رسم؟ | When do I arrive in Frankfurt?
+ask: Von welchem Gleis fährt der ICE ab? | Von Gleis 7. | قطار ICE از کدام سکو حرکت می‌کند؟ | Which platform does the ICE leave from?
+ask: Gibt es auf der Autobahn Stau? | Ja, heute gibt es viel Stau. | در اتوبان ترافیک هست؟ | Is there a traffic jam on the motorway?
+ask: Entschuldigung, wo ist hier die Bushaltestelle? | Immer geradeaus und dann rechts. Das ist nicht weit. | ببخشید، ایستگاه اتوبوس این‌جا کجاست؟ | Excuse me, where is the bus stop here?
+ask: Wohin gehen wir jetzt? | Über den Marktplatz in die Altstadt. | حالا کجا می‌رویم؟ | Where are we going now?
+ask: Wie viele Einwohner hat die Stadt? | Sie hat 600.000 Einwohner. | این شهر چند نفر جمعیت دارد؟ | How many inhabitants does the town have?
+ask: Was kann man da sehen? | Das Schloss, die Altstadt und viele Kirchen. | آنجا چه چیزهایی می‌شود دید؟ | What can you see there?
+ask: Was kann ich am Samstag machen? | Mach einen Stadtrundgang und besuch das Rathaus. | شنبه چه کار می‌توانم بکنم؟ | What can I do on Saturday?
+ask: Was ist dein Lieblingsverkehrsmittel? | Die U-Bahn. Sie ist schnell und bequem. | وسیلهٔ نقلیهٔ محبوبت چیست؟ | What is your favourite means of transport?
+tip: حرف تعریف وسایل نقلیه: das Auto، das Fahrrad، das Flugzeug، das Taxi؛ der Bus، der Zug؛ die U-Bahn، die S-Bahn، die Straßenbahn. | Articles of transport words: das Auto, das Fahrrad, das Flugzeug, das Taxi; der Bus, der Zug; die U-Bahn, die S-Bahn, die Straßenbahn.
+tip: «با» وسیلهٔ نقلیه: mit dem Bus، mit dem Auto، mit der U-Bahn؛ ولی «پیاده» می‌شود zu Fuß، بدون mit. | "By" a means of transport: mit dem Bus, mit dem Auto, mit der U-Bahn; but "on foot" is zu Fuß, without mit.
+tip: zu Hause یعنی در خانه (Wo?) و nach Hause یعنی به خانه (Wohin?). | zu Hause means at home (Wo?) and nach Hause means home, as a direction (Wohin?).
+tip: zu teuer یعنی «زیادی گران» (پس نمی‌خرم)، ولی sehr teuer فقط یعنی «خیلی گران». | zu teuer means "too expensive" (so you won't buy it), but sehr teuer only means "very expensive".
+tip: در پیام، Lieber برای مرد و Liebe برای زن است: Lieber Jonas، Liebe Mina. | In a message, Lieber is for a man and Liebe for a woman: Lieber Jonas, Liebe Mina.
+tip: die Abfahrt و abfahren یعنی حرکت، die Ankunft و ankommen یعنی رسیدن؛ der Verkehr یعنی ترافیک و رفت‌وآمد، das Verkehrsmittel یعنی وسیلهٔ نقلیه. | die Abfahrt and abfahren mean departure, die Ankunft and ankommen mean arrival; der Verkehr is traffic, das Verkehrsmittel is a means of transport.
+tip: Ich nehme den Bus (مفعولی) همان Ich fahre mit dem Bus (Dativ) است؛ mit همیشه حرف تعریف می‌خواهد (نه mit Bus)، و با جهت: Ich fahre mit dem Rad ins Büro. | Ich nehme den Bus (accusative) says the same as Ich fahre mit dem Bus (dative); mit always needs the article (not mit Bus), and with a direction: Ich fahre mit dem Rad ins Büro.
+tip: صدادار در فعل جداشدنی هم عوض می‌شود: du fährst ab، er fährt ab، du siehst fern؛ fliegen باقاعده است: du fliegst. | The vowel changes in separable verbs too: du fährst ab, er fährt ab, du siehst fern; fliegen is regular: du fliegst.
+tip: der/die/das nächste یعنی «نزدیک‌ترین» یا «بعدی»: Wo ist die nächste Apotheke? / Der nächste Zug fährt um zehn. | der/die/das nächste means the nearest or the next: Wo ist die nächste Apotheke? / Der nächste Zug fährt um zehn.
 
 == 9 | Unter Freunden | قرار با دوستان، بازار دست‌دوم، رستوران و مهمانی | Meeting friends, the flea market, the restaurant and parties
-grammar: de-gern-moegen, de-nominative-accusative, de-negation, de-modal-verbs, de-compound-nouns, de-a1-conjunctions, de-alle-viele-ich-auch, de-suggestions, de-present-stem-change, de-sound-glottal-stop, de-sound-h, de-sound-word-stress, de-conjunctions
+grammar: de-gern-moegen, de-nominative-accusative, de-negation, de-modal-verbs, de-compound-nouns, de-a1-conjunctions, de-alle-viele-ich-auch, de-suggestions, de-present-stem-change, de-sound-glottal-stop, de-sound-h, de-sound-word-stress, de-conjunctions, de-separable-verbs, de-imperative, de-a1-dativ-prep, de-sound-melody, de-ja-nein-doch
 topics: @food, @drinks, @clothes, @restaurant, @things
 dialogues: flea-market, restaurant, birthday-party, party-small-talk
 stories: Im Restaurant; Ein Paket für die Nachbarin
+group: Flohmarkt | بازار دست‌دوم | The flea market
+group: Unter Freunden | بین دوستان | Among friends
+group: Begeisterung zeigen | ابراز هیجان | Showing enthusiasm
+group: Im Café | در کافه | At the café
+group: Essen und Trinken | خوردن و نوشیدن | Food and drink
+group: Im Ausland | در خارج از کشور | Abroad
+group: Sich verabreden | قرار گذاشتن | Making plans to meet
+group: Party | مهمانی | Parties
 word: der Flohmarkt | بازار دست‌دوم | flea market | Flohmärkte | Flohmarkt
 word: der Floh | کک | flea | Flöhe | Flohmarkt
 word: der Markt | بازار | market | Märkte | Flohmarkt
@@ -1103,12 +1539,61 @@ word: der Lieblingsplatz | جای محبوب | favourite place | Lieblingsplätz
 word: die Idee | فکر، ایده | idea | Ideen | Party
 write: یک پیام دعوت به جشن تولدت بنویس: کی، کجا، و مهمان‌ها چه بیاورند؟ | Write an invitation to your birthday party: when, where, and what guests should bring.
 write: پنج اسم مرکب با حرف تعریفشان بساز (مثلاً der Apfel + der Saft → der Apfelsaft). | Make five compound nouns with their article (for example der Apfel + der Saft → der Apfelsaft).
+can: نام بردن چیزهای بازار دست‌دوم با حرف تعریف و جمع و گفتن اینکه آنجا چه چیزهایی هست | Name things at a flea market with article and plural and say what there is
+can: ساختن و فهمیدن اسم‌های مرکب و پیدا کردن حرف تعریفشان | Build and understand compound nouns and find their article
+can: خواندن یک وبلاگ کوتاه دربارهٔ بازار دست‌دوم و جواب دادن به سؤال‌های Wann، Was، Wie viel و Wer | Read a short blog about flea markets and answer Wann, Was, Wie viel and Wer questions
+can: قرار گذاشتن با دوست: پیشنهاد دادن، پرسیدن وقت، قبول کردن، رد کردن مؤدبانه با دلیل و توافق روی ساعت | Make plans with a friend: suggest something, ask about time, accept, politely refuse with a reason and agree on a time
+can: حرف زدن دربارهٔ کارهای آخر هفته و گزارش آمار کلاس با alle، viele و wenige | Talk about weekend activities and report class statistics with alle, viele and wenige
+can: گفتن اینکه چه غذا و نوشیدنی‌ای را دوست دارید یا ندارید (mögen، kein-) و گفتن گرسنگی و تشنگی | Say which food and drinks you like or don't like (mögen, kein-) and say you are hungry or thirsty
+can: سفارش دادن و حساب کردن در رستوران و کافه، هم در نقش مهمان و هم در نقش گارسون | Order and pay in a restaurant or café, both as a guest and as a waiter
+can: نوشتن متن کوتاه دربارهٔ رستوران محبوب خود: کجاست، چه غذایی دارد و چرا دوستش دارید | Write a short text about your favourite restaurant: where it is, what food it has and why you like it
+can: حرف زدن دربارهٔ شبکه‌های اجتماعی و گپ کوتاه در مهمانی: گفتن چیزی از خود، واکنش با علاقه (Echt?، Wahnsinn!)، سؤال تکمیلی و انتخاب موضوع مناسب | Talk about social networks and make small talk at a party: say something about yourself, react with interest (Echt?, Wahnsinn!), ask a follow-up question and choose suitable topics
+can: وصل کردن جمله‌ها با und، aber و oder و دلیل آوردن با denn | Connect sentences with und, aber and oder and give reasons with denn
+ask: Was gibt es auf dem Flohmarkt? | Es gibt Bücher, Gläser, Schuhe und Möbel. | در بازار دست‌دوم چه چیزهایی هست؟ | What is there at the flea market?
+ask: Was kostet die Handtasche? | Nur acht Euro. | کیف دستی چند است؟ | How much is the handbag?
+ask: Wann ist der Flohmarkt geöffnet? | Am Samstag von 8 bis 14 Uhr. | بازار دست‌دوم کی باز است؟ | When is the flea market open?
+ask: Heißt es der, die oder das Handtasche? | Die Handtasche, denn es heißt die Tasche. | «Handtasche» حرف تعریفش der است، die یا das؟ | Is it der, die or das Handtasche?
+ask: Wollen wir am Freitag essen gehen? | Ja, klar! Am Freitag habe ich Zeit. | جمعه برویم بیرون غذا بخوریم؟ | Shall we go out to eat on Friday?
+ask: Wir grillen am Sonntag. Hast du Lust? | Ja, cool! Ich bringe Salat mit. | یکشنبه کباب درست می‌کنیم. پایه‌ای؟ | We're having a barbecue on Sunday. Do you feel like coming?
+ask: Hast du am Donnerstag Zeit? | Leider nicht, denn ich habe einen Termin. | پنج‌شنبه وقت داری؟ | Are you free on Thursday?
+ask: Wann hast du denn Zeit? | Am Sonntag, so um vier Uhr. | خب، کی وقت داری؟ | So when are you free?
+ask: Kannst du am Freitag? | Ja, Freitag ist gut. | جمعه می‌توانی؟ | Can you make it on Friday?
+ask: Was machen viele am Wochenende? | Viele machen einen Ausflug, aber nur wenige jobben. | خیلی‌ها آخر هفته چه کار می‌کنند؟ | What do many people do at the weekend?
+ask: Magst du Espresso? | Nein, ich mag keinen Espresso. | اسپرسو دوست داری؟ | Do you like espresso?
+ask: Mögen Sie Lasagne? | Ja, sehr. | شما لازانیا دوست دارید؟ | Do you like lasagne? (formal)
+ask: Hast du Hunger? | Ja, und Durst habe ich auch. | گرسنه‌ای؟ | Are you hungry?
+ask: Was darf's denn sein? | Für mich bitte ein Wasser und einen Obstsalat. | چه میل دارید؟ (گارسون می‌پرسد) | What can I get you? (the waiter asks)
+ask: Und zu essen? | Ich nehme das Steak mit Salat. | برای خوردن چه می‌خواهید؟ | And to eat?
+ask: Und zu trinken? | Ein Bier, bitte. | برای نوشیدن چه می‌خواهید؟ | And to drink?
+ask: Möchten Sie noch etwas? | Nein, danke. Ich möchte zahlen, bitte. | چیز دیگری میل دارید؟ | Would you like anything else?
+ask: Hat es Ihnen geschmeckt? | Ja, sehr gut, danke. | خوشمزه بود؟ | Did you enjoy your meal?
+ask: Was ist dein Lieblingsrestaurant? | Das „Roma“ im Zentrum. Die Pizza ist super. | رستوران محبوبت کدام است؟ | What is your favourite restaurant?
+ask: Und was machst du so? | Ich arbeite im Marketing. | و تو چه‌کاره‌ای؟ | And what do you do?
+ask: In Hamburg? Und wie ist es da? | Super! Die Stadt ist groß und sehr grün. | هامبورگ؟ خب، آنجا چطور است؟ | In Hamburg? And what is it like there?
+ask: Kommst du heute mit? | Nein, heute nicht, denn ich habe keine Zeit. | امروز با ما می‌آیی؟ | Are you coming along today?
+ask: Willst du etwas trinken? | Ja, gerne, einen Tee. | می‌خواهی چیزی بنوشی؟ | Do you want something to drink?
+tip: در اسم مرکب جزء آخر حرف تعریف را تعیین می‌کند: die Hand + die Tasche = die Handtasche؛ das Foto + der Apparat = der Fotoapparat؛ der Kaffee + die Maschine = die Kaffeemaschine. | In a compound noun the last part decides the article: die Hand + die Tasche = die Handtasche; das Foto + der Apparat = der Fotoapparat; der Kaffee + die Maschine = die Kaffeemaschine.
+tip: منفی با kein- بعد از mögen: der Fisch – keinen Fisch، das Fleisch – kein Fleisch، die Pizza – keine Pizza. | Negation with kein- after mögen: der Fisch – keinen Fisch, das Fleisch – kein Fleisch, die Pizza – keine Pizza.
+tip: گرسنگی و تشنگی با haben و بدون حرف تعریف گفته می‌شود: Ich habe Hunger. / Ich habe Durst. (نه ich bin) | Hunger and thirst go with haben and no article: Ich habe Hunger. / Ich habe Durst. (not "ich bin")
+tip: bekommen یعنی گرفتن و دریافت کردن، نه «شدن» (become). | bekommen means to get or receive, not "to become".
+tip: die Möbel و die Spaghetti فقط جمع‌اند؛ der Gast – die Gäste؛ گارسون: der Kellner و die Kellnerin. | die Möbel and die Spaghetti are only plural; der Gast – die Gäste; waiter: der Kellner and die Kellnerin.
+tip: mögen با اسم می‌آید (Ich mag Käse.) و gern با فعل (Ich koche gern.). | mögen goes with a noun (Ich mag Käse.) and gern with a verb (Ich koche gern.).
+tip: wollen گاهی فعل دوم ندارد: Ich will die Lampe (آن چراغ را می‌خواهم)؛ Willst du mit ins Kino? (با ما سینما می‌آیی؟) | wollen sometimes has no second verb: Ich will die Lampe (I want the lamp); Willst du mit ins Kino? (Will you come to the cinema with us?)
+tip: جمله‌های آماده: Das ist nichts für mich (این به کار من نمی‌آید)، Zahlen, bitte! (حساب لطفاً)، Am Freitag geht es leider nicht (جمعه متأسفانه نمی‌شود). | Ready phrases: Das ist nichts für mich (that's not for me), Zahlen, bitte! (the bill, please), Am Freitag geht es leider nicht (Friday doesn't work, sorry).
+tip: موضوع‌های خوب برای گپ: کار، اوقات فراغت، شهر و هوا؛ از سؤال‌های خیلی خصوصی مثل حقوق یا سن بپرهیزید. | Good small-talk topics: work, free time, the town, the weather; keep away from very private questions such as pay or age.
+tip: der Angestellte و die Angestellte (کارمند) مثل صفت عوض می‌شوند: ein Angestellter، eine Angestellte، die Angestellten. | der and die Angestellte (employee) change like an adjective: ein Angestellter, eine Angestellte, die Angestellten.
+tip: جملهٔ تعجبی پایین می‌آید (Toll! ↘ Super! ↘)، ولی سؤال کوتاهِ تعجب بالا می‌رود (Echt? ↗ Wirklich? ↗). | An exclamation goes down (Toll! ↘ Super! ↘), but a short question of surprise goes up (Echt? ↗ Wirklich? ↗).
+tip: برای جای باز و برنامه auf می‌آید: auf den Flohmarkt، auf eine Party، auf den Markt؛ برای ساختمان in: ins Café، ins Kino. | auf for open places and events: auf den Flohmarkt, auf eine Party, auf den Markt; in for buildings: ins Café, ins Kino.
 
 == 10 | Ich war noch nie … | فصل‌ها، تعطیلات، سفر و محل اقامت | Seasons, holidays, travel and places to stay
-grammar: de-welcher-was-fuer, de-time-prepositions, de-place-prepositions, de-a1-perfekt, de-a1-moechte-wuerde, de-a1-war-hatte, de-times-of-day, de-sound-sp-st, de-perfekt, de-prep-dative
+grammar: de-welcher-was-fuer, de-time-prepositions, de-place-prepositions, de-a1-perfekt, de-a1-moechte-wuerde, de-a1-war-hatte, de-times-of-day, de-sound-sp-st, de-perfekt, de-prep-dative, de-negation, de-a1-dativ-prep, de-es-gibt-man, de-weather-regions-born, de-compound-nouns, de-a1-conjunctions, de-a1-which-word
 topics: @seasons, @weather, @nature, @countries, @townandcountry, @stay
 dialogues: hotel-check-in, hotel-complaint, holiday-report
 stories: Urlaub in den Bergen
+group: Urlaub machen | تعطیلات و سفر | Going on holiday
+group: Jahreszeiten | فصل‌ها | Seasons
+group: Übernachten | محل اقامت | Places to stay
+group: Alltag | زندگی روزمره | Everyday life
 word: der Urlaub | تعطیلات، مرخصی | holiday, vacation | Urlaube | Urlaub machen
 word: Urlaub machen | به تعطیلات رفتن | to go on holiday | | Urlaub machen
 word: der Campingurlaub | تعطیلات با چادر، کمپینگ | camping holiday | Campingurlaube | Urlaub machen
@@ -1191,12 +1676,69 @@ word: gerade | الان | just now | | Alltag
 word: sterben | مردن | to die | | Alltag
 write: درباره‌ی آخرین سفرت بنویس: کجا رفتی، کجا ماندی و چه کارهایی کردی؟ (Perfekt با haben و sein) | Write about your last trip: where you went, where you stayed and what you did (Perfekt with haben and sein).
 write: بنویس دوست داری تابستان آینده کجا بروی و چرا (Ich würde gern …). | Write where you would like to go next summer and why (Ich würde gern …).
+can: نام بردن چهار فصل، گفتن اینکه کی دوست دارید به تعطیلات بروید، «آدمِ کدام فصل» هستید و در کدام ماه یا فصل به دنیا آمده‌اید | Name the four seasons, say when you like to go on holiday, which season type you are and in which month or season you were born
+can: نام بردن مناظر و جاهای تفریحی و کارهایی که آنجا می‌شود کرد (Da kann man …) | Name landscapes and holiday places and say what you can do there (Da kann man …)
+can: توصیف هوای ایدئال برای تعطیلات و جور کردن ماه‌ها با فصل‌ها | Describe the ideal holiday weather and match the months to the seasons
+can: گفتن اینکه یک جا کجاست و کجا می‌روید، با in، auf و nach | Say where a place is and where you are going, with in, auf and nach
+can: بیان آرزو با würde gerne (Ich würde gerne mal …) | Express wishes with würde gerne (Ich würde gerne mal …)
+can: گفتن اینکه کجا بوده‌اید یا هیچ‌وقت نبوده‌اید (noch nie، schon einmal، schon oft) | Say where you have been or have never been (noch nie, schon einmal, schon oft)
+can: سؤال با welch- در مسابقهٔ اطلاعات عمومی و در سؤال پژواکی، و مخالفت مؤدبانه با doch | Ask questions with welch- in a quiz and as echo questions, and politely disagree with doch
+can: حرف زدن دربارهٔ انواع محل اقامت، اتاق‌ها و امکانات، و گفتن اینکه کجا مانده‌اید | Talk about kinds of accommodation, rooms and facilities, and say where you stayed
+can: تعریف کردن یک سفر گذشته با war و Perfekt و گزارش سفر یک هم‌کلاسی | Tell someone about a past trip with war and the Perfekt, and report on a classmate's trip
+can: گفتن اینکه چه کارهایی را انجام داده‌اید یا هنوز نه (schon، noch nicht) | Say what you have already done or not yet done (schon, noch nicht)
+can: نوشتن متن تبلیغاتی کوتاه برای یک جزیره، گزارش کوتاه سفر و فهرست «محبوب‌های من» و فرستادنش در پیام‌رسان | Write a short advert for an island, a short travel report and a list of your favourites, and send it in a messenger
+can: خواندن یک مصاحبه دربارهٔ یک جزیره، آگهی‌های محل اقامت و یک زندگی‌نامهٔ کوتاه | Read an interview about an island, accommodation adverts and a short biography
+ask: Wann machst du gerne Urlaub? | Im Herbst, denn da ist es nicht so heiß. | دوست داری کی به تعطیلات بروی؟ | When do you like to go on holiday?
+ask: Bist du ein Sommertyp oder ein Wintertyp? | Ein Herbsttyp! Ich wandere gern im Wald. | آدمِ تابستانی هستی یا زمستانی؟ | Are you a summer type or a winter type?
+ask: Bist du im Winter geboren? | Nein, im Frühling, im April. | زمستان به دنیا آمده‌ای؟ | Were you born in winter?
+ask: Was kann man da machen? | Da kann man im Wald wandern und im See schwimmen. | آنجا چه کارهایی می‌شود کرد؟ | What can you do there?
+ask: Wie muss das Wetter im Urlaub sein? | Sonnig und warm, aber nicht zu heiß. | هوا در تعطیلات باید چطور باشد؟ | What should the weather be like on holiday?
+ask: Wo liegt Graz? | Im Süden von Österreich. | گراتس کجاست؟ | Where is Graz?
+ask: Wohin fährst du im Sommer? | Nach Kroatien. | تابستان کجا می‌روی؟ | Where are you going in summer?
+ask: Wo machst du Urlaub? | Auf Rügen. Das ist eine Insel. | کجا تعطیلات می‌گذرانی؟ | Where are you spending your holiday?
+ask: Wohin würdest du gerne mal fahren? | Ich würde gerne mal nach Kanada fliegen. | دلت می‌خواهد یک بار کجا بروی؟ | Where would you like to go one day?
+ask: Würden Sie gerne in den Bergen wohnen? | Ja, sehr gerne. | شما دوست دارید در کوهستان زندگی کنید؟ | Would you like to live in the mountains? (formal)
+ask: Warst du schon in Dresden? | Ja, schon zweimal. | تا حالا درسدن بوده‌ای؟ | Have you ever been to Dresden?
+ask: Wart ihr schon in Hamburg? | Nein, da waren wir noch nie. | شماها تا حالا هامبورگ بوده‌اید؟ | Have you (all) ever been to Hamburg?
+ask: Welche Stadt ist die Hauptstadt von Polen? | Warschau. | پایتخت لهستان کدام شهر است؟ | Which city is the capital of Poland?
+ask: Welches Hotel? | Das Hotel am Meer. | کدام هتل؟ | Which hotel?
+ask: Ist das nicht der Bodensee? | Nein, das ist doch die Ostsee. | این دریاچهٔ کنستانس نیست؟ | Isn't that Lake Constance?
+ask: Möchten Sie ein Einzelzimmer oder ein Doppelzimmer? | Ein Doppelzimmer, bitte. | اتاق یک‌نفره می‌خواهید یا دونفره؟ | Would you like a single room or a double room?
+ask: Hat das Hotel eine Terrasse? | Ja, und es gibt auch ein Frühstücksbuffet. | هتل تراس دارد؟ | Does the hotel have a terrace?
+ask: Wo hast du übernachtet? | In einer Jugendherberge. Das war billig. | شب‌ها کجا ماندی؟ | Where did you stay overnight?
+ask: Wo warst du im Urlaub? | Ich war in Portugal, in Lissabon. | در تعطیلات کجا بودی؟ | Where were you on holiday?
+ask: Wie war's? | Super, aber sehr teuer. | چطور بود؟ | How was it?
+ask: Wie war das Wetter? | Es war sonnig und nicht zu heiß. | هوا چطور بود؟ | What was the weather like?
+ask: Was hast du gemacht? | Ich habe die Altstadt besichtigt und viel Fisch gegessen. | چه کارهایی کردی؟ | What did you do?
+ask: Wie lange warst du dort? | Zehn Tage. | چقدر آنجا بودی؟ | How long were you there?
+ask: Habt ihr die Kirche schon besichtigt? | Nein, noch nicht. | شماها از کلیسا بازدید کرده‌اید؟ | Have you (all) visited the church yet?
+ask: Bist du mit dem Zug gefahren? | Nein, ich bin geflogen. | با قطار رفتی؟ | Did you go by train?
+tip: der See یعنی دریاچه و das Meer یعنی دریا؛ فقط در اسم‌هایی مثل die Nordsee و die Ostsee، See معنی دریا می‌دهد. | der See means lake and das Meer means sea; only in names like die Nordsee and die Ostsee does See mean sea.
+tip: همهٔ فصل‌ها و ماه‌ها مذکرند، پس می‌گویید im Sommer، im Herbst، im März. | All seasons and months are masculine, so you say im Sommer, im Herbst, im März.
+tip: برای جزیره auf می‌آید (auf Rügen، auf Sizilien) و برای کشور و شهر in یا nach (in Österreich، nach Wien). | Islands take auf (auf Rügen, auf Sizilien); countries and towns take in or nach (in Österreich, nach Wien).
+tip: Perfekt فعل‌هایی که حرکت از جایی به جای دیگر را نشان می‌دهند با sein است: ich bin gefahren، gegangen، geflogen؛ بقیه با haben: ich habe gegessen، gesehen، geschlafen. | Verbs of moving from one place to another form the Perfekt with sein: ich bin gefahren, gegangen, geflogen; the rest with haben: ich habe gegessen, gesehen, geschlafen.
+tip: پایانهٔ welch- مثل حرف تعریف است: der Park – welcher Park، das Hotel – welches Hotel، die Insel – welche Insel. | The ending of welch- copies the article: der Park – welcher Park, das Hotel – welches Hotel, die Insel – welche Insel.
+tip: بعضی اسم مفعول‌ها ge- ندارند: besichtigt، übernachtet؛ و جمع‌های مهم: der Strand – die Strände، der Wald – die Wälder، das Museum – die Museen. | Some participles have no ge-: besichtigt, übernachtet; key plurals: der Strand – die Strände, der Wald – die Wälder, das Museum – die Museen.
+tip: دوچرخه‌سواری و اسکی هم حرکت‌اند و Perfekt با sein دارند: Ich bin Rad gefahren، Wir sind Ski gefahren؛ sterben هم: Er ist gestorben (du stirbst، er stirbt). | Cycling and skiing are moving too and take sein: Ich bin Rad gefahren, Wir sind Ski gefahren; so does sterben: Er ist gestorben (du stirbst, er stirbt).
+tip: عبارت‌های ثابت سفر: in Urlaub fahren (به تعطیلات رفتن)، in Urlaub sein (در تعطیلات بودن)، Urlaub machen، an den Strand gehen، am Strand liegen. | Fixed travel phrases: in Urlaub fahren (go on holiday), in Urlaub sein (be on holiday), Urlaub machen, an den Strand gehen, am Strand liegen.
+tip: اسم و فعل را با هم یاد بگیرید: die Reise – reisen، die Übernachtung – übernachten، das Frühstück – frühstücken، die Wohnung – wohnen. | Learn nouns and verbs together: die Reise – reisen, die Übernachtung – übernachten, das Frühstück – frühstücken, die Wohnung – wohnen.
+tip: برای رفتن به یک شهر فعل را دقیق انتخاب کنید: nach Wien fahren (با ماشین یا قطار)، nach Wien fliegen (با هواپیما)؛ فارسی برای هر دو «رفتن» می‌گوید. | Choose the verb for going to a town: nach Wien fahren (by car or train), nach Wien fliegen (by plane); Persian says "go" for both.
 
 == 11 | Bist du fit? | ورزش، بدن، سلامتی و رفتن پیش پزشک | Sport, the body, health and going to the doctor
-grammar: de-modal-verbs, de-imperative, de-possessive, de-a1-pronouns-akk-dat, de-a1-dativ-prep, de-health, de-frequency, de-gern-moegen, de-alle-viele-ich-auch, de-times-of-day, de-word-order-v2, de-sound-final-devoicing, de-sound-strong-soft, de-sound-vowel-length, de-dative-verbs, de-pronouns-cases, de-prep-dative
+grammar: de-modal-verbs, de-imperative, de-possessive, de-a1-pronouns-akk-dat, de-a1-dativ-prep, de-health, de-frequency, de-gern-moegen, de-alle-viele-ich-auch, de-times-of-day, de-word-order-v2, de-sound-final-devoicing, de-sound-strong-soft, de-sound-vowel-length, de-dative-verbs, de-pronouns-cases, de-prep-dative, de-sound-melody, de-present-stem-change, de-separable-verbs, de-perfekt, de-a1-which-word
 topics: @body, @sports, @health
 dialogues: doctor-appointment, doctor-visit, pharmacy, gym, doctor-cold, sport-free-time
 stories: Beim Arzt
+group: Körper | بدن | The body
+group: Sportarten | رشته‌های ورزشی | Kinds of sport
+group: Beim Sport | هنگام ورزش | Doing sport
+group: Verben mit Dativ | فعل‌های با Dativ | Verbs with the dative
+group: Meinung | نظر دادن | Giving your opinion
+group: Wie oft? | چند وقت یک بار؟ | How often?
+group: Im Unterricht | سر کلاس | In class
+group: Beim Arzt | پیش پزشک | At the doctor's
+group: Wohin? | به کجا؟ | Where to?
+group: Alltag | زندگی روزمره | Everyday life
 word: der Körper | بدن | body | Körper | Körper
 word: der Körperteil | عضو بدن | part of the body | Körperteile | Körper
 word: der Kopf | سر | head | Köpfe | Körper
@@ -1328,12 +1870,68 @@ word: unser | ـمان، مالِ ما | our | | Alltag
 word: sofort | فوراً | immediately | | Alltag
 write: بنویس برای سلامتی‌ات چه کار می‌کنی و چند بار در هفته ورزش می‌کنی. | Write what you do to stay healthy and how many times a week you do sport.
 write: یک ایمیل کوتاه به معلمت بنویس: بیمار هستی، چه مشکلی داری و امروز نمی‌توانی سر کلاس بیایی. | Write a short e-mail to your teacher: you are ill, say what is wrong and that you can't come to class today.
+can: نام بردن اعضای بدن با حرف تعریف و جمع و نشان دادنشان | Name the parts of the body with article and plural and point to them
+can: نام بردن ورزش‌ها، گفتن اینکه در یک کشور چه ورزشی محبوب است و خواندن آمار ساده با درصد | Name sports, say which sport is popular in a country and read simple statistics with percentages
+can: نظر دادن و واکنش نشان دادن (Gefällt dir …?، Mir auch!، Ich glaube …)، گفتن طرفدار کدام تیم هستید و اینکه چیزی مال کیست | Give your opinion and react (Gefällt dir …?, Mir auch!, Ich glaube …), say which team you support and whom something belongs to
+can: گفتن اینکه هر چند وقت یک بار، از کی و از چند سالگی کاری را انجام می‌دهید | Say how often, since when and from what age you do something
+can: پیشنهاد کمک دادن و تشکر کردن، و پرسیدن جای کلاس | Offer help and say thank you, and ask where a class takes place
+can: دادن و دنبال کردن دستورهای ورزشی به یک گروه با امرِ ihr و به‌صورت مؤدبانه با Sie | Give and follow exercise instructions to a group with the ihr imperative and politely with Sie
+can: توصیف باشگاه، سالن ورزش یا کلاسِ «ما» با unser و unsere | Describe "our" club, gym or class with unser and unsere
+can: گفتن اینکه چه‌تان است و کجایتان درد می‌کند، و پرسیدن حال کسی و اینکه از کی | Say what is wrong with you and what hurts, and ask how someone is and since when
+can: فهمیدن توصیه‌ها، اجازه‌ها و ممنوعیت‌های پزشک با müssen، dürfen و verboten | Understand a doctor's advice, permissions and bans with müssen, dürfen and verboten
+can: گفتن اینکه کجا هستید یا کجا می‌روید برای قرار و نوبت (beim Arzt، zum Arzt، zur Schule) | Say where you are or where you are going for an appointment (beim Arzt, zum Arzt, zur Schule)
+can: نوشتن دربارهٔ ورزش محبوب، پوستر یک کلاس، کارت‌های دستورهای مربی، گفت‌وگوی پیش پزشک و یک توصیه برای سرماخوردگی | Write about your favourite sport, a class poster, cards with a coach's instructions, a role play at the doctor's and a tip for a cold
+ask: Und was ist das hier? | Das ist der Bauch. | و این یکی چیست؟ | And what is this here?
+ask: Was ist dein Lieblingssport? | Basketball. | ورزش محبوبت چیست؟ | What is your favourite sport?
+ask: Welcher Sport ist im Iran beliebt? | Fußball und Volleyball sind im Iran sehr beliebt. | چه ورزشی در ایران محبوب است؟ | Which sport is popular in Iran?
+ask: Wie viel Prozent machen Yoga? | Nur 12 Prozent machen Yoga. | چند درصد یوگا می‌کنند؟ | What percentage of people do yoga?
+ask: Wie oft gehst du ins Fitness-Studio? | Dreimal pro Woche. | هر چند وقت یک بار باشگاه می‌روی؟ | How often do you go to the gym?
+ask: Seit wann spielst du Basketball? | Seit acht Jahren. | از کی بسکتبال بازی می‌کنی؟ | How long have you been playing basketball?
+ask: Wann hast du Ski fahren gelernt? | Mit zwölf. | کی اسکی کردن را یاد گرفتی؟ | When did you learn to ski?
+ask: Gefällt dir Pilates? | Ja, sehr. Pilates ist Klasse. | پیلاتس را دوست داری؟ | Do you like Pilates?
+ask: Gefallen dir die Trikots? | Ja, sie sind super. | پیراهن‌های ورزشی را دوست داری؟ | Do you like the team shirts?
+ask: Mir gefällt Boxen nicht. Und dir? | Mir auch nicht. | من بوکس را دوست ندارم. تو چطور؟ | I don't like boxing. And you?
+ask: Gehört das Trikot dir? | Ja, das gehört mir. | این پیراهن ورزشی مال توست؟ | Does the shirt belong to you?
+ask: Bist du Fan von Bayern München? | Nein, ich bin Fan von Borussia Dortmund. | طرفدار بایرن مونیخ هستی؟ | Are you a Bayern Munich fan?
+ask: Kann ich dir helfen? | Gern, danke! Die Tasche ist schwer. | می‌توانم کمکت کنم؟ | Can I help you?
+ask: Wo ist heute der Pilates-Kurs? | In Raum 4. | کلاس پیلاتس امروز کجاست؟ | Where is the Pilates class today?
+ask: Wie ist dein Yogakurs? | Super! Unsere Trainerin ist toll und unser Raum ist hell. | کلاس یوگایت چطور است؟ | What is your yoga class like?
+ask: Wie geht's dir heute? | Nicht so gut. Ich habe Fieber. | امروز حالت چطور است؟ | How are you today?
+ask: Was tut weh? | Mein Bauch tut weh. | کجایت درد می‌کند؟ | What hurts?
+ask: Tut dein Kopf weh? | Ja, und meine Augen tun auch weh. | سرت درد می‌کند؟ | Does your head hurt?
+ask: Seit wann haben Sie Husten? | Seit gestern. | از کی سرفه دارید؟ | How long have you had a cough?
+ask: Bist du erkältet? | Ja, ich habe Schnupfen und Husten. | سرما خورده‌ای؟ | Have you got a cold?
+ask: Darf ich arbeiten? | Nein, Sie müssen zu Hause bleiben. | اجازه دارم کار کنم؟ | May I work?
+ask: Muss ich Tabletten nehmen? | Ja, dreimal pro Tag. | باید قرص بخورم؟ | Do I have to take tablets?
+ask: Darf ich hier rauchen? | Nein, Rauchen ist hier verboten. | اجازه هست این‌جا سیگار بکشم؟ | May I smoke here?
+ask: Wo bist du? | Ich bin beim Friseur. | الان کجایی؟ | Where are you right now?
+ask: Wohin gehst du so früh? | Zum Arzt. Ich bin krank. | این‌قدر زود کجا می‌روی؟ | Where are you going so early?
+tip: حرف تعریف اعضای بدن: der Kopf، der Arm، der Mund، der Bauch، der Fuß؛ das Auge، das Ohr، das Bein، das Knie؛ die Hand، die Nase. | Articles of body parts: der Kopf, der Arm, der Mund, der Bauch, der Fuß; das Auge, das Ohr, das Bein, das Knie; die Hand, die Nase.
+tip: جمع با اوملاوت: der Kopf – die Köpfe، die Hand – die Hände، der Fuß – die Füße، der Bauch – die Bäuche. | Plurals with an umlaut: der Kopf – die Köpfe, die Hand – die Hände, der Fuß – die Füße, der Bauch – die Bäuche.
+tip: برای یک عضو tut weh و برای چند عضو tun weh: Mein Arm tut weh. / Meine Beine tun weh. | One body part takes tut weh, several take tun weh: Mein Arm tut weh. / Meine Beine tun weh.
+tip: بعد از gefallen جواب Mir auch! یا Mir auch nicht! است، نه Ich auch. | After gefallen the reply is "Mir auch!" or "Mir auch nicht!", not "Ich auch".
+tip: nicht dürfen یعنی «نباید، ممنوع است»، ولی nicht müssen یعنی «لازم نیست». | nicht dürfen means "must not, not allowed", but nicht müssen means "don't have to".
+tip: beim Arzt یعنی پیش دکتر (Wo?) و zum Arzt یعنی به دکتر (Wohin?)؛ ورزش را بدون حرف تعریف می‌گویند: Ich spiele Tennis. | beim Arzt means at the doctor's (Wo?), zum Arzt means to the doctor's (Wohin?); sports go without an article: Ich spiele Tennis.
+tip: seit + زمان یعنی «از … تا حالا» و فعلش در زمان حال است: Ich spiele seit acht Jahren Basketball (هشت سال است که بسکتبال بازی می‌کنم). | seit + a time means since or for, and its verb is in the present: Ich spiele seit acht Jahren Basketball (I have played basketball for eight years).
+tip: Das gefällt mir برای هر چیزی است و Das schmeckt mir فقط برای خوراکی؛ Ich mag Yoga همان معنی Yoga gefällt mir را دارد. | Das gefällt mir is for anything, Das schmeckt mir only for food; Ich mag Yoga means the same as Yoga gefällt mir.
+tip: سؤال‌های Wie را از هم جدا کنید: Wie oft? (چند بار؟)، Wie lange? (چه مدت؟)، Wie spät? (ساعت چند؟)، Wie viel? (چقدر؟). | Keep the Wie questions apart: Wie oft? (how often?), Wie lange? (how long?), Wie spät? (what time?), Wie viel? (how much?).
+tip: با فاعل جمع، فعل هم جمع است: Die Spanier lieben Fußball؛ 30 Prozent der Leute machen Sport. | With a plural subject the verb is plural: Die Spanier lieben Fußball; 30 Prozent der Leute machen Sport.
+tip: اسم مفعول‌های تازه: hat gehoben، hat wehgetan، hat krankgeschrieben؛ و با sein: ist gelaufen. | New participles: hat gehoben, hat wehgetan, hat krankgeschrieben; with sein: ist gelaufen.
+tip: aussehen جدا می‌شود و صدادارش عوض می‌شود: du siehst müde aus، er sieht gut aus؛ Das sieht nicht gut aus (خوب به نظر نمی‌رسد). | aussehen comes apart and changes its vowel: du siehst müde aus, er sieht gut aus; Das sieht nicht gut aus (that doesn't look good).
+tip: بیشتر ورزش‌ها das هستند (das Tennis، das Yoga، das Schwimmen)، ولی der Fußball و der Basketball. | Most sports are das (das Tennis, das Yoga, das Schwimmen), but der Fußball and der Basketball.
+tip: جهت با nach: nach rechts، nach links؛ ولی geradeaus بدون nach؛ و برای جا هم بدون nach: Die Apotheke ist rechts. | A direction takes nach: nach rechts, nach links, but geradeaus does not; nor does a place: Die Apotheke ist rechts.
 
 == 12 | Beruf und Leben | شغل رؤیایی، محل کار، کار و زندگی | Dream jobs, the workplace, work and life
-grammar: de-modal-verbs, de-genitive-names, de-time-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-a1-conjunctions, de-jobs, de-letters-messages, de-sound-endings, de-sound-strong-soft, de-praeteritum-basic, de-perfekt
+grammar: de-modal-verbs, de-genitive-names, de-time-prepositions, de-a1-war-hatte, de-a1-perfekt, de-a1-dativ-prep, de-a1-conjunctions, de-jobs, de-letters-messages, de-sound-endings, de-sound-strong-soft, de-praeteritum-basic, de-perfekt, de-times-of-day, de-prep-accusative, de-imperative, de-word-order-v2, de-a1-moechte-wuerde, de-a1-which-word
 topics: @jobs, @office
 dialogues: dream-job, first-day-at-work, calling-in-sick
 stories: Ein Job im Café; Der erste Arbeitstag
+group: Berufe | شغل‌ها | Jobs
+group: Über die Arbeit | دربارهٔ کار | About work
+group: Arbeitsorte | محل‌های کار | Workplaces
+group: Medien | رسانه‌ها و دستگاه‌ها | Media and devices
+group: E-Mail | ایمیل | E-mail
+group: Alltag | زندگی روزمره | Everyday life
 word: der Beruf | شغل، حرفه | job, profession | Berufe | Berufe
 word: von Beruf | از نظر شغل (Ich bin … von Beruf) | by profession | | Berufe
 word: arbeitslos | بیکار | unemployed | | Berufe
@@ -1441,3 +2039,48 @@ word: bringen | آوردن | to bring | | Alltag
 word: schließen | بستن | to close | | Alltag
 write: شغل رؤیایی‌ات را توصیف کن: کجا کار می‌کنی، چه کارهایی می‌کنی و چرا این شغل را دوست داری؟ | Describe your dream job: where you work, what you do and why you like this job.
 write: یک ایمیل کوتاه بنویس و همکارانت را به یک جلسه یا مهمانی کوچک دعوت کن: کی، کجا و چرا؟ | Write a short e-mail inviting your colleagues to a meeting or a small party: when, where and why.
+can: نام بردن شغل‌ها به شکل مذکر و مؤنث و پرسیدن شغل کسی | Name jobs in the male and female form and ask what someone does for a living
+can: گفتن اینکه آدم‌ها کجا کار می‌کنند (im Büro، in der Werkstatt، bei …، zu Hause) و به‌عنوان چه کاری (als) | Say where people work (im Büro, in der Werkstatt, bei …, zu Hause) and as what (als)
+can: گفتن اینکه شغل باید چطور باشد و از شغل چه می‌خواهید، با دلیل (denn) | Say what a job must be like and what you want from a job, with a reason (denn)
+can: توصیف یک شغل رؤیایی (محل کار، ساعت کاری، وظیفه‌ها، درآمد) و حرف زدن دربارهٔ چیزهای یک نفر با اسم + s | Describe a dream job (workplace, working hours, tasks, pay) and talk about someone's things with name + s
+can: مقایسهٔ گذشته و حال با hatte و war (استرس، بیکاری، فرسودگی شغلی، خوشحالی) | Compare past and present with hatte and war (stress, unemployment, burnout, happiness)
+can: تعریف کردن کارهای روزانهٔ یک نفر با ساعت در Perfekt | Tell what someone did during the day, with times, in the Perfekt
+can: نقل توصیه‌ها و دستورهای دیگران با sollen و پرسیدن Soll ich …? | Pass on other people's advice and instructions with sollen and ask "Soll ich …?"
+can: حرف زدن دربارهٔ کار و وقت آزاد روزانه با vor و nach، و نظر دادن دربارهٔ تعادل کار و زندگی | Talk about daily work and free time with vor and nach, and give your opinion on work-life balance
+can: نوشتن و جواب دادن به یک ایمیل دعوت کوتاه: خطاب، قبول یا رد کردن، پرسیدن جا و زمان و پایان نامه | Write and answer a short invitation e-mail: greeting, accepting or declining, asking where and when, and closing
+can: خواندن مقاله، وبلاگ، آگهی شغلی، معرفی‌نامهٔ شخصی و متنی دربارهٔ زبان آلمانی (زبان مادری، زبان خارجی، کلمه‌های بین‌المللی) | Read an article, a blog, job adverts, a personal profile and a text about the German language (mother tongue, foreign language, international words)
+ask: Was ist deine Schwester von Beruf? | Sie ist Journalistin. | خواهرت چه‌کاره است؟ | What does your sister do for a living?
+ask: Und was bist du von Beruf? | Ich bin Krankenpfleger. | و تو چه‌کاره‌ای؟ | And what do you do for a living?
+ask: Wo arbeitet er? | In einer Werkstatt. Er ist Automechaniker. | او (آن آقا) کجا کار می‌کند؟ | Where does he work?
+ask: Arbeitest du im Büro? | Nein, ich arbeite zu Hause. | در دفتر کار می‌کنی؟ | Do you work in an office?
+ask: Als was arbeitest du? | Ich arbeite als Programmiererin. | به‌عنوان چه کاری کار می‌کنی؟ | What do you work as?
+ask: Wie muss dein Job sein? | Er muss spannend sein, und ich möchte im Team arbeiten. | شغلت باید چطور باشد؟ | What must your job be like?
+ask: Möchtest du viel reisen? | Ja, denn ich spreche vier Sprachen. | دوست داری زیاد سفر کنی؟ | Would you like to travel a lot?
+ask: Was ist dein Traumjob? | Mein Traumjob ist Fitnesstrainer. | شغل رؤیایی‌ات چیست؟ | What is your dream job?
+ask: Wo ist Jonas' Arbeitsplatz? | Im Krankenhaus. | محل کارِ یوناس کجاست؟ | Where is Jonas's workplace?
+ask: Was sind Mias Aufgaben? | Sie schreibt Texte und macht Videos. | وظیفه‌های میا چیست؟ | What are Mia's tasks?
+ask: Hattest du früher viel Stress? | Ja, sehr! Heute bin ich glücklich. | قبلاً استرس زیادی داشتی؟ | Did you use to have a lot of stress?
+ask: Was warst du früher von Beruf? | Früher war ich Kellner, heute bin ich Koch. | قبلاً چه‌کاره بودی؟ | What was your job before?
+ask: Hattest du am Wochenende Zeit? | Nein, ich hatte leider keine Zeit. | آخر هفته وقت داشتی؟ | Did you have time at the weekend?
+ask: Was hast du heute Morgen gemacht? | Um sieben habe ich gefrühstückt und um acht bin ich ins Büro gefahren. | امروز صبح چه کارهایی کردی؟ | What did you do this morning?
+ask: Was hat sie am Nachmittag gemacht? | Sie hat eingekauft und das Abendessen gemacht. | او (آن خانم) بعدازظهر چه کار کرد؟ | What did she do in the afternoon?
+ask: Was sagt der Arzt? | Er sagt, ich soll leicht essen und viel schlafen. | دکتر چه می‌گوید؟ | What does the doctor say?
+ask: Was meint die Chefin? | Sie meint, wir sollen im Team arbeiten. | نظر خانم رئیس چیست؟ | What does the boss think?
+ask: Soll ich den Kaffee machen? | Ja, mach ihn bitte. | قهوه را من درست کنم؟ | Shall I make the coffee?
+ask: Was machst du nach der Arbeit? | Nach der Arbeit gehe ich ins Fitness-Studio. | بعد از کار چه کار می‌کنی؟ | What do you do after work?
+ask: Was machst du vor dem Kurs? | Vor dem Kurs lerne ich Wörter. | قبل از کلاس چه کار می‌کنی؟ | What do you do before the course?
+ask: Ist das gesund? | Nein, ich finde, das ist nicht gesund, denn er arbeitet zwölf Stunden am Tag. | این سالم است؟ | Is that healthy?
+ask: Wann und wo ist die Party? | Am Samstag um acht, bei mir zu Hause. | مهمانی کی و کجاست؟ | When and where is the party?
+ask: Kannst du am Samstag kommen? | Ich würde gerne kommen, aber ich muss arbeiten. | شنبه می‌توانی بیایی؟ | Can you come on Saturday?
+ask: Was ist deine Muttersprache? | Meine Muttersprache ist Persisch. | زبان مادری‌ات چیست؟ | What is your mother tongue?
+tip: اسم + s بدون آپاستروف مالکیت را نشان می‌دهد: Lenas Job، Mias Aufgaben؛ اگر اسم به s ختم شود فقط آپاستروف می‌آید: Jonas' Arbeitsplatz. | Name + s without an apostrophe shows possession: Lenas Job, Mias Aufgaben; if the name ends in s, only an apostrophe is added: Jonas' Arbeitsplatz.
+tip: جمع شغل‌های مؤنث همیشه -nen است: die Pilotinnen، die Ärztinnen؛ و جفت‌های خاص: der Krankenpfleger – die Krankenschwester، der Hausmann – die Hausfrau. | Female job plurals always end in -nen: die Pilotinnen, die Ärztinnen; special pairs: der Krankenpfleger – die Krankenschwester, der Hausmann – die Hausfrau.
+tip: اسم شرکت با bei می‌آید (bei Bosch، نه in Bosch) و شغل بعد از als بدون حرف تعریف: als Koch arbeiten. | A company name takes bei (bei Bosch, not in Bosch) and a job after als has no article: als Koch arbeiten.
+tip: hatte و soll برای ich و er پایانه ندارند: ich hatte، er hatte، ich soll، er soll. | hatte and soll have no ending for ich and er: ich hatte, er hatte, ich soll, er soll.
+tip: reisen در Perfekt با sein می‌آید (ist gereist) و در فعل جداشدنی ge وسط می‌آید: hat zusammengearbeitet، hat eingekauft. | reisen takes sein in the Perfekt (ist gereist), and in separable verbs ge goes in the middle: hat zusammengearbeitet, hat eingekauft.
+tip: die Muttersprache یعنی زبان مادری و die Fremdsprache یعنی زبان خارجی؛ das Handy یک «دوست دروغین» است و یعنی تلفن همراه. | die Muttersprache is your mother tongue and die Fremdsprache a foreign language; das Handy is a false friend and means mobile phone.
+tip: vor یعنی «قبل از» و nach یعنی «بعد از»؛ بعد از آن‌ها dem یا der می‌آید: vor der Arbeit، vor dem Kurs، nach dem Essen. | vor means before and nach means after; dem or der comes after them: vor der Arbeit, vor dem Kurs, nach dem Essen.
+tip: دستور کسی را با sollen نقل کنید و ضمیر را عوض کنید: «Schlafen Sie mehr!» → Ich soll mehr schlafen؛ «Ruf mich morgen an!» → Ich soll sie morgen anrufen. | Pass on what someone told you with sollen and change the pronoun: "Schlafen Sie mehr!" → Ich soll mehr schlafen; "Ruf mich morgen an!" → Ich soll sie morgen anrufen.
+tip: چند اسم مذکر جمعشان با ‎-(e)n‎ است: der Student – die Studenten، der Kollege – die Kollegen، der Journalist – die Journalisten. | Some masculine nouns make their plural with -(e)n: der Student – die Studenten, der Kollege – die Kollegen, der Journalist – die Journalisten.
+tip: die Küchenhilfe هم برای مرد است هم برای زن؛ فعل‌های انگلیسی هم شکل آلمانی می‌گیرند: updaten → hat upgedatet. | die Küchenhilfe is a man or a woman; English verbs take German forms: updaten → hat upgedatet.
+tip: für با Akkusativ می‌آید: Zeit für meinen Hund، für meine Familie، für das Studium. | für takes the accusative: Zeit für meinen Hund, für meine Familie, für das Studium.

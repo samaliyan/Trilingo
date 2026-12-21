@@ -51,8 +51,13 @@ final class Levels {
 
     /** Level of a word ("B1"), or null when the lists do not know it. */
     String of(String word, Lang lang, Nouns nouns) {
-        String w = Text.clean(word).toLowerCase(Locale.ROOT);
+        String typed = Text.clean(word), w = typed.toLowerCase(Locale.ROOT);
         if (w.isEmpty() || w.contains(" ") && lang == Lang.DE) return null;
+        // a form of a German noun typed with its capital (Stifte, the plural of Stift) has the noun's level, not that
+        // of the verb form of the same letters (ich stifte, of stiften)
+        String noun = lang == Lang.DE && nouns != null ? nouns.formOf(typed) : null;
+        String nl = noun == null ? null : map.get(noun.toLowerCase(Locale.ROOT));
+        if (nl != null) return nl;
         if (w.startsWith("to ") && lang == Lang.EN) w = w.substring(3);
         String l = map.get(w);
         if (lang == Lang.EN && !w.contains(" ")) {           // an inflected form has the level of its base form (went → go)

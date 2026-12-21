@@ -792,3 +792,274 @@ Er spricht Englisch, *aber* er spricht kein Deutsch. | او انگلیسی حر�
 Sie studiert *und* arbeitet am Wochenende. | او درس می‌خواند و آخر هفته‌ها کار می‌کند. | She studies and works at the weekend.
 Ich nehme den Zug, *denn* er ist schnell. | با قطار می‌روم، چون سریع است. | I'm taking the train because it's fast.
 Die Jacke ist schön, *aber* zu teuer. | کاپشن قشنگ است، ولی زیادی گران است. | The jacket is nice, but too expensive.
+
+=== de-a1-which-word
+level: A1
+cat: prepositions
+title.fa: کدام کلمه با چه؟ um، am، im، bei، als، nach، zu، mit … همه یکجا
+title.en: Which word with what? um, am, im, bei, als, nach, zu, mit … all in one place
+title.de: Welches Wort wozu? um, am, im, bei, als, nach, zu, mit … auf einen Blick
+keys: کدام حرف اضافه, حرف اضافه زمان, حرف اضافه مکان, حرف اضافه برای کار, کار در شرکت, در شرکت کار می‌کنم به آلمانی, bei Siemens, bei einer Firma, arbeiten bei, arbeiten als, um oder am, am oder im, nach oder in, nach oder zu, bei oder zu, in oder auf, which preposition, preposition of time, preposition of place, work at a company, Woher Wo Wohin, Wann, ساعت چند, چه روزی, چه ماهی, در شهر, به شهر, در کشور, جزیره, نزدیک شهر, با اتوبوس, پیاده, در چه سنی, mit 18, seit, vor zwei Jahren, in der Nacht, nach Hause, zu Hause, auf Deutsch, für, خلاصه حرف اضافه, همه حرف اضافه ها, cheat sheet, چه کلمه ای با چه
+words: bei, als, seit, um, nach, aus, für
+see: de-time-prepositions, de-place-prepositions, de-a1-dativ-prep, de-jobs, de-prep-accusative, de-prep-dative, de-weather-regions-born
+--- fa
+در این درس همه‌ی «کدام کلمه با چه می‌آید» یکجا جمع شده است: برای ساعت، روز، ماه، شهر، کشور، محل کار، وسیله‌ی نقلیه و آدم‌ها. اول سؤال را پیدا کن: Wann? (کی؟)، Wo? (کجا؟)، Wohin? (به کجا؟) یا Woher? (از کجا؟). بعد کلمه‌ی درست را از فهرست زیر بردار. توضیح کامل هر بخش در درس‌های «ببین» آمده است.
+
+زمان (Wann?):
+• ساعت → um: um acht Uhr، um halb neun، um Viertel nach drei.
+• روز هفته، آخر هفته، بخشی از روز و تاریخ → am: am Montag، am Wochenende، am Morgen، am Abend، am dritten Mai.
+• شب استثناست → in der Nacht.
+• ماه و فصل → im: im Juli، im Winter. سال بدون حرف اضافه می‌آید: 2020، یا im Jahr 2020.
+• کاری که همیشه در یک وقت است → بدون حرف اضافه و با ‎-s‎ و حرف کوچک: montags، morgens، abends.
+• از یک وقت تا وقت دیگر → von … bis: von neun bis fünf، von Montag bis Freitag. فقط «تا» → bis: bis Freitag.
+• از گذشته تا حالا که هنوز ادامه دارد → seit، با فعل زمان حال: Ich wohne seit zwei Jahren hier.
+• چند وقت پیش → vor: vor zehn Jahren. قبل یا بعد از یک کار → vor / nach با dem یا der: vor dem Kurs، nach der Arbeit.
+• چند بار → einmal pro Woche، zweimal am Tag، jeden Tag.
+• در چه سنی → mit: mit sechs Jahren.
+
+جا (Wo?):
+• شهر و بیشتر کشورها → in: in Köln، in Spanien. کشور با حرف تعریف: in der Schweiz، in der Türkei، im Iran، in den USA.
+• جزیره → auf: auf Kreta، auf Mallorca.
+• نزدیک یک شهر → bei: Hürth ist bei Köln.
+• منطقه → im: im Norden، im Süden.
+• داخل ساختمان، اتاق یا وسیله‌ی نقلیه → in با Dativ: im Büro، in der Küche، in einem Hotel، in der U-Bahn.
+• روستا، مهمانی، بازار و روی چیزی → auf: auf dem Land، auf der Party، auf dem Markt، auf dem Tisch.
+• کنار آب → an: am Meer، am Strand، am See. کوهستان → in den Bergen.
+• خیابان → in: in der Goethestraße.
+• پیش کسی، در مطب یا آرایشگاه → bei: bei meiner Oma، beim Arzt، beim Friseur.
+• خانه‌ی خودت → zu Hause.
+• میان دو جا → zwischen … und: zwischen Köln und Bonn.
+
+به کجا (Wohin?):
+• شهر و بیشتر کشورها → nach: nach Köln، nach Italien. کشور با حرف تعریف → in با Akkusativ: in die Schweiz، in die Türkei، in den Iran، in die USA.
+• داخل ساختمان یا جا → in با Akkusativ: ins Kino، in den Park، in die Stadt.
+• پیش کسی، به مطب، سر کار یا به یک جای معین → zu: zu meiner Oma، zum Arzt، zur Arbeit، zur Schule، zum Bahnhof.
+• خانه‌ی خودت → nach Hause.
+• دریا و ساحل → ans Meer، an den Strand. مهمانی و بازار → auf eine Party، auf den Markt. کوهستان → in die Berge.
+• رد شدن از جایی → über با Akkusativ: über die Straße، über die Brücke.
+• جهت → nach rechts، nach links، geradeaus.
+• مسیر → von … nach: von Köln nach Berlin.
+
+از کجا (Woher?):
+• اهل یک شهر یا کشور → aus: aus Spanien، aus der Schweiz، aus dem Iran.
+• برگشتن از پیش کسی یا از یک جا → von: vom Arzt، von der Arbeit، von zu Hause.
+
+کار:
+• شغل → بدون حرف تعریف، با sein یا als: Ich bin Koch (von Beruf). Ich arbeite als Koch.
+• اسم شرکت یا مغازه → bei: Ich arbeite bei Siemens. Sie arbeitet bei der Post.
+• محل کار → im یا in der: im Krankenhaus، im Büro، in der Schule، in einer Bank.
+• خانه → Ich arbeite zu Hause.
+• برای کسی یا چیزی → für با Akkusativ: für eine Firma، Zeit für meine Familie.
+
+با چه؟ با کی؟ برای کی؟
+• وسیله‌ی نقلیه → mit dem یا mit der: mit dem Bus، mit dem Fahrrad، mit der U-Bahn. پیاده → zu Fuß، بدون mit. همین را با nehmen هم می‌گویند: Ich nehme den Bus.
+• همراه کسی → mit: mit meiner Schwester، mit Freunden.
+• برای کسی یا چیزی → für با Akkusativ: ein Geschenk für meinen Bruder.
+• به یک زبان → auf: Wie heißt das auf Deutsch?
+
+روش کار: سؤال را از فعل پیدا کن. با sein، wohnen، arbeiten و bleiben سؤال Wo? است؛ با gehen، fahren، fliegen و kommen سؤال Wohin? است.
+
+اشتباه رایج: «در زیمنس کار می‌کنم» با in: Ich arbeite in Siemens. → Ich arbeite bei Siemens. (in فقط برای خود جا است: in der Firma، im Büro.)
+
+اشتباه رایج: ساعت با am و روز با um: am acht Uhr → um acht Uhr؛ um Montag → am Montag.
+
+اشتباه رایج: سال با in، مثل انگلیسی: in 2020 → 2020 یا im Jahr 2020.
+
+اشتباه رایج: «به یک شهر» با in: Ich fahre in Köln. → Ich fahre nach Köln.
+
+اشتباه رایج: «پیش دکتر» برای هر دو سؤال یکی است: Ich gehe beim Arzt. → Ich gehe zum Arzt. (ولی: Ich bin beim Arzt.)
+
+اشتباه رایج: «خانه» برای هر دو سؤال یکی است: Ich gehe zu Hause. → Ich gehe nach Hause. (ولی: Ich bin zu Hause.)
+--- en
+This lesson puts every "which word goes with what" in one place: for clock times, days, months, towns, countries, work places, transport and people. First find the question: Wann? (when?), Wo? (where?), Wohin? (where to?) or Woher? (where from?). Then take the right word from the list below. Each part is explained in full in the lessons under "see".
+
+Time (Wann?):
+• A clock time → um: um acht Uhr, um halb neun, um Viertel nach drei.
+• A day, the weekend, a part of the day and a date → am: am Montag, am Wochenende, am Morgen, am Abend, am dritten Mai.
+• The night is the exception → in der Nacht.
+• A month and a season → im: im Juli, im Winter. A year has no word before it: 2020, or im Jahr 2020.
+• Something you always do at that time → no word, an -s and a small letter: montags, morgens, abends.
+• From one time to another → von … bis: von neun bis fünf, von Montag bis Freitag. Only "until" → bis: bis Freitag.
+• From the past until now, and still going on → seit, with the present tense: Ich wohne seit zwei Jahren hier.
+• How long ago → vor: vor zehn Jahren. Before or after something → vor / nach with dem or der: vor dem Kurs, nach der Arbeit.
+• How often → einmal pro Woche, zweimal am Tag, jeden Tag.
+• At what age → mit: mit sechs Jahren.
+
+Place (Wo?):
+• A town and most countries → in: in Köln, in Spanien. A country with an article: in der Schweiz, in der Türkei, im Iran, in den USA.
+• An island → auf: auf Kreta, auf Mallorca.
+• Near a town → bei: Hürth ist bei Köln.
+• A region → im: im Norden, im Süden.
+• Inside a building, a room or a vehicle → in with the dative: im Büro, in der Küche, in einem Hotel, in der U-Bahn.
+• The country(side), a party, a market, on top of something → auf: auf dem Land, auf der Party, auf dem Markt, auf dem Tisch.
+• By the water → an: am Meer, am Strand, am See. In the mountains → in den Bergen.
+• A street → in: in der Goethestraße.
+• At someone's, at the doctor's or the hairdresser's → bei: bei meiner Oma, beim Arzt, beim Friseur.
+• Your own home → zu Hause.
+• Between two places → zwischen … und: zwischen Köln und Bonn.
+
+Where to (Wohin?):
+• A town and most countries → nach: nach Köln, nach Italien. A country with an article → in with the accusative: in die Schweiz, in die Türkei, in den Iran, in die USA.
+• Into a building or place → in with the accusative: ins Kino, in den Park, in die Stadt.
+• To a person, the doctor's, work or a certain place → zu: zu meiner Oma, zum Arzt, zur Arbeit, zur Schule, zum Bahnhof.
+• Your own home → nach Hause.
+• The sea and the beach → ans Meer, an den Strand. A party and a market → auf eine Party, auf den Markt. The mountains → in die Berge.
+• Across something → über with the accusative: über die Straße, über die Brücke.
+• A direction → nach rechts, nach links, geradeaus.
+• A route → von … nach: von Köln nach Berlin.
+
+Where from (Woher?):
+• Your home town or country → aus: aus Spanien, aus der Schweiz, aus dem Iran.
+• Coming back from a person or a place → von: vom Arzt, von der Arbeit, von zu Hause.
+
+Work:
+• Your job → no article, with sein or als: Ich bin Koch (von Beruf). Ich arbeite als Koch.
+• The name of a company or shop → bei: Ich arbeite bei Siemens. Sie arbeitet bei der Post.
+• The place → im or in der: im Krankenhaus, im Büro, in der Schule, in einer Bank.
+• At home → Ich arbeite zu Hause.
+• For someone or something → für with the accusative: für eine Firma, Zeit für meine Familie.
+
+With what? With whom? For whom?
+• Transport → mit dem or mit der: mit dem Bus, mit dem Fahrrad, mit der U-Bahn. On foot → zu Fuß, without mit. You can also say it with nehmen: Ich nehme den Bus.
+• Together with someone → mit: mit meiner Schwester, mit Freunden.
+• For someone or something → für with the accusative: ein Geschenk für meinen Bruder.
+• In a language → auf: Wie heißt das auf Deutsch?
+
+How to do it: find the question from the verb. With sein, wohnen, arbeiten and bleiben the question is Wo?; with gehen, fahren, fliegen and kommen it is Wohin?
+
+Common mistake: "I work in Siemens" with in: Ich arbeite in Siemens. → Ich arbeite bei Siemens. (in is only for the place itself: in der Firma, im Büro.)
+
+Common mistake: am with a clock time and um with a day: am acht Uhr → um acht Uhr; um Montag → am Montag.
+
+Common mistake: in with a year, as in English: in 2020 → 2020 or im Jahr 2020.
+
+Common mistake: in for going to a town: Ich fahre in Köln. → Ich fahre nach Köln.
+
+Common mistake: one word for "at the doctor's" and "to the doctor's": Ich gehe beim Arzt. → Ich gehe zum Arzt. (But: Ich bin beim Arzt.)
+
+Common mistake: one word for "at home" and "home": Ich gehe zu Hause. → Ich gehe nach Hause. (But: Ich bin zu Hause.)
+--- de
+Hier steht alles auf einen Blick: welches Wort zu Uhrzeit, Tag, Monat, Stadt, Land, Arbeitsplatz, Verkehrsmittel und Personen passt. Erst die Frage finden: Wann? Wo? Wohin? Woher? Dann das Wort aus der Liste nehmen.
+
+Wann?
+• Uhrzeit → um: um acht Uhr, um halb neun.
+• Tag, Wochenende, Tageszeit, Datum → am: am Montag, am Wochenende, am Abend, am dritten Mai. Aber: in der Nacht.
+• Monat, Jahreszeit → im: im Juli, im Winter. Jahr ohne Präposition: 2020 oder im Jahr 2020.
+• Immer zu dieser Zeit → montags, morgens, abends.
+• von … bis: von neun bis fünf. bis Freitag.
+• seit + Präsens: Ich wohne seit zwei Jahren hier.
+• vor zehn Jahren. vor dem Kurs, nach der Arbeit.
+• einmal pro Woche, jeden Tag. mit sechs Jahren.
+
+Wo?
+• in Köln, in Spanien; in der Schweiz, in der Türkei, im Iran, in den USA.
+• auf Kreta. Hürth ist bei Köln. im Norden.
+• im Büro, in der Küche, in einem Hotel; auf dem Land, auf der Party; am Meer; in den Bergen; in der Goethestraße.
+• bei meiner Oma, beim Arzt. zu Hause. zwischen Köln und Bonn.
+
+Wohin?
+• nach Köln, nach Italien; in die Schweiz, in die Türkei, in den Iran.
+• ins Kino, in den Park, in die Stadt. zum Arzt, zur Arbeit, zu meiner Oma. nach Hause.
+• ans Meer, an den Strand, auf eine Party, in die Berge. über die Straße. nach rechts, geradeaus. von Köln nach Berlin.
+
+Woher?
+• aus Spanien, aus der Schweiz, aus dem Iran. vom Arzt, von der Arbeit.
+
+Arbeit:
+• Ich bin Koch. Ich arbeite als Koch (ohne Artikel).
+• bei + Firma: bei Siemens, bei der Post. im / in der + Ort: im Krankenhaus, in der Schule. zu Hause. für eine Firma.
+
+Womit? Mit wem? Für wen?
+• mit dem Bus, mit der U-Bahn; aber: zu Fuß. mit meiner Schwester. für meinen Bruder. auf Deutsch.
+
+Tipp: sein, wohnen, arbeiten, bleiben → Wo?; gehen, fahren, fliegen, kommen → Wohin?
+
+Typischer Fehler: Ich arbeite in Siemens. → Ich arbeite bei Siemens.
+
+Typischer Fehler: am acht Uhr → um acht Uhr; um Montag → am Montag.
+
+Typischer Fehler: in 2020 → 2020 oder im Jahr 2020.
+
+Typischer Fehler: Ich fahre in Köln. → Ich fahre nach Köln.
+
+Typischer Fehler: Ich gehe beim Arzt. → Ich gehe zum Arzt.
+
+Typischer Fehler: Ich gehe zu Hause. → Ich gehe nach Hause.
+--- summary.fa
+• زمان: um + ساعت، am + روز و بخش روز و تاریخ، im + ماه و فصل، in der Nacht، seit + مدت با زمان حال، vor + مدت = «… پیش».
+• کجا: in + شهر و کشور، auf + جزیره و روستا و مهمانی، am Meer، bei + آدم و شرکت، zu Hause.
+• به کجا: nach + شهر و کشور و nach Hause، in + ساختمان (ins Kino)، zu + آدم و جای معین (zum Arzt).
+• کار: als + شغل، bei + شرکت، im یا in der + محل کار. وسیله: mit dem یا mit der، ولی zu Fuß.
+--- summary.en
+• Time: um + clock time, am + day, part of the day and date, im + month and season, in der Nacht, seit + time with the present, vor + time = "… ago".
+• Where: in + town and country, auf + island, countryside and party, am Meer, bei + person and company, zu Hause.
+• Where to: nach + town, country and nach Hause, in + building (ins Kino), zu + person and certain place (zum Arzt).
+• Work: als + job, bei + company, im or in der + place. Transport: mit dem or mit der, but zu Fuß.
+--- summary.de
+• Zeit: um + Uhrzeit, am + Tag/Tageszeit/Datum, im + Monat/Jahreszeit, in der Nacht, seit + Präsens, vor zehn Jahren.
+• Wo? in + Stadt/Land, auf + Insel/Land/Party, am Meer, bei + Person/Firma, zu Hause.
+• Wohin? nach + Stadt/Land, nach Hause, in + Gebäude (ins Kino), zu + Person/Ort (zum Arzt).
+• Arbeit: als + Beruf, bei + Firma, im / in der + Ort. mit dem Bus, aber zu Fuß.
+--- table
+ | Wo | Wohin | Woher
+Köln, Spanien | *in* | *nach* | *aus*
+die Türkei | *in der* | *in die* | *aus der*
+der Iran | *im* | *in den* | *aus dem*
+das Kino | *im* | *ins* | *aus dem*
+der Arzt | *beim* | *zum* | *vom*
+die Party | *auf der* | *auf die* | *von der*
+das Meer | *am* | *ans* | *vom*
+--- table
+Wann? | Wort | Beispiel
+Uhrzeit | *um* | um acht Uhr
+Tag, Wochenende | *am* | am Montag, am Wochenende
+Tageszeit | *am* | am Morgen, am Abend
+Nacht | *in der* | in der Nacht
+Datum | *am* | am dritten Mai
+Monat, Jahreszeit | *im* | im Juli, im Winter
+Jahr | – | 2020 / im Jahr 2020
+immer dann | *-s* | montags, abends
+bis jetzt | *seit* | seit zwei Jahren
+… zurück | *vor* | vor zehn Jahren
+vor / nach etwas | *vor* / *nach* | vor dem Kurs, nach der Arbeit
+von … bis | *von* … *bis* | von neun bis fünf
+--- table
+Arbeit | Wort | Beispiel
+Beruf | *als* (ohne Artikel) | Ich arbeite als Koch.
+Firma | *bei* | Ich arbeite bei Siemens.
+Ort (der, das) | *im* | im Krankenhaus, im Büro
+Ort (die) | *in der* | in der Schule, in der Bank
+Zuhause | *zu* Hause | Ich arbeite zu Hause.
+für wen? | *für* + Akkusativ | für eine Firma
+--- table
+Womit? Mit wem? | Wort | Beispiel
+Verkehrsmittel | *mit dem* / *mit der* | mit dem Bus, mit der U-Bahn
+zu Fuß | *zu* Fuß | Ich gehe zu Fuß.
+Person | *mit* | mit meiner Schwester
+für wen? | *für* + Akkusativ | für meinen Bruder
+Sprache | *auf* | auf Deutsch
+Alter | *mit* | mit sechs Jahren
+--- examples
+Der Kurs beginnt *um* neun Uhr. | کلاس ساعت نه شروع می‌شود. | The class starts at nine o'clock.
+*Am* Samstag gehe ich *ins* Kino. | شنبه به سینما می‌روم. | On Saturday I'm going to the cinema.
+*Im* August fahren wir *nach* Italien. | در ماه اوت به ایتالیا می‌رویم. | In August we're going to Italy.
+*In der* Nacht ist es hier sehr still. | شب‌ها اینجا خیلی ساکت است. | At night it is very quiet here.
+Ich lerne *seit* einem Jahr Deutsch. | یک سال است که آلمانی یاد می‌گیرم. | I have been learning German for a year.
+*Vor* drei Jahren war ich in Wien. | سه سال پیش در وین بودم. | Three years ago I was in Vienna.
+Mein Onkel arbeitet *bei* der Post. | عمویم در اداره‌ی پست کار می‌کند. | My uncle works for the post office.
+Sie arbeitet *als* Ärztin *im* Krankenhaus. | او پزشک است و در بیمارستان کار می‌کند. | She works as a doctor in the hospital.
+Heute arbeite ich *zu* Hause. | امروز در خانه کار می‌کنم. | Today I'm working at home.
+*Nach* dem Kurs fahre ich *nach* Hause. | بعد از کلاس به خانه می‌روم. | After the class I'm going home.
+Ich fahre *mit dem* Fahrrad *zur* Arbeit. | با دوچرخه سر کار می‌روم. | I cycle to work.
+Morgen muss ich *zum* Zahnarzt. | فردا باید پیش دندان‌پزشک بروم. | Tomorrow I have to go to the dentist.
+Gestern war ich *beim* Friseur. | دیروز آرایشگاه بودم. | Yesterday I was at the hairdresser's.
+Mein Kollege kommt *aus der* Türkei. | همکارم اهل ترکیه است. | My colleague is from Turkey.
+Nächste Woche fliegen wir *in die* Schweiz. | هفته‌ی بعد با هواپیما به سوئیس می‌رویم. | Next week we're flying to Switzerland.
+Unser Dorf liegt *bei* München. | روستای ما نزدیک مونیخ است. | Our village is near Munich.
+Wir machen Urlaub *auf* Rhodos. | تعطیلات را در جزیره‌ی رودس می‌گذرانیم. | We're on holiday on Rhodes.
+*Am* Wochenende sind wir *am* Meer. | آخر هفته کنار دریا هستیم. | At the weekend we're at the seaside.
+*Mit* zehn Jahren hat er Schwimmen gelernt. | او در ده‌سالگی شنا یاد گرفت. | He learned to swim at the age of ten.
+Das Geschenk ist *für* meine Mutter. | این هدیه برای مادرم است. | The present is for my mother.
+Die Bäckerei ist *von* sieben *bis* zwölf Uhr offen. | نانوایی از هفت تا دوازده باز است. | The bakery is open from seven to twelve.
+Der Zug fährt *von* Köln *nach* Berlin. | قطار از کلن به برلین می‌رود. | The train goes from Cologne to Berlin.
+Wie heißt das *auf* Deutsch? | این به آلمانی چه می‌شود؟ | What is that in German?

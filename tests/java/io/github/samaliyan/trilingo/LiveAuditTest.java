@@ -41,6 +41,7 @@ public class LiveAuditTest {
         source();
         resolver();
         parsing();
+        pluralLevelAndFamily(nouns);
         Polish before = Engine.polish;
         Polish.persianWords = Words.read(Lang.FA, new FileInputStream(A + "words_fa.txt"));
         Engine.polish = new Polish(enDict, deDict, en, de, nouns);
@@ -55,6 +56,8 @@ public class LiveAuditTest {
             audit4();
             audit5();
             audit6();
+            pluralForms();
+            soundGuesses(en, de, nouns);
         bigList1();
         } finally {
             eng.shutdown();
@@ -358,6 +361,115 @@ public class LiveAuditTest {
 
     static String ge(String trans, String dict) {
         return CoreTest.gObj(trans, "en", dict, "\"en\"");
+    }
+
+    /** Stifte: the level and the word family of the noun Stift, not of the verb stiften (stifte C1). */
+    static void pluralLevelAndFamily(Nouns nouns) throws IOException {
+        Levels lv = Levels.read(new FileInputStream(A + "levels_de.txt"));
+        eq(lv.of("Stift", Lang.DE, nouns), lv.of("Stifte", Lang.DE, nouns), "Stifte: the level of der Stift");
+        ok(!"C1".equals(lv.of("Stifte", Lang.DE, nouns)), "Stifte: not C1 (the verb stiften)");
+        eq("C1", lv.of("stifte", Lang.DE, nouns), "stifte (the verb form): its own level");
+        eq(lv.of("fallen", Lang.DE, nouns), lv.of("Fallen", Lang.DE, nouns), "Fallen (also the infinitive): the verb's level");
+        ok(WordFamily.roots("Heute", "heute", Arrays.asList("heute"), Lang.DE, nouns).contains("heute"),
+                "Heute: a noun as it is, not a form: heute's family kept");
+        List<String> roots = WordFamily.roots("Stifte", "Stift", Arrays.asList("stiften", "Stift"), Lang.DE, nouns);
+        ok(roots.contains("Stift") && !roots.contains("stiften"), "Stifte: family of Stift, not stiften " + roots);
+        roots = WordFamily.roots("stifte", "stiften", Arrays.asList("stiften"), Lang.DE, nouns);
+        ok(roots.contains("stiften"), "stifte: family of stiften " + roots);
+        roots = WordFamily.roots("Essen", "Essen", Arrays.asList("essen"), Lang.DE, nouns);
+        ok(roots.contains("essen"), "Essen (also the infinitive essen): its verb stays " + roots);
+    }
+
+    /** The screenshot: kumm (German chosen) came back as English "cum" and Persian تقدیر, a guess by the sound. */
+    static void soundGuesses(Words en, Words de, Nouns nouns) throws IOException {
+        java.util.function.Function<Lang, Words> lists = x -> x == Lang.EN ? en : x == Lang.DE ? de : null;
+        ok(Spelling.soundGuess(de("kumm", g("cum", null), g("تقدیر", null)), lists, nouns), "kumm → cum: only spelled again by the sound");
+        ok(Spelling.soundGuess(de("Kumm", g("Cum", null), g("تقدیر", null)), lists, nouns), "Kumm → Cum: the same with a capital");
+        eq("komm", Spelling.phrase(de, "kumm"), "kumm: the closest German word, shown instead");
+        // a translation that is no spelling of the word, a known word, a dictionary entry: real translations
+        ok(!Spelling.soundGuess(de("kumm", g("comb", null), g("شانه", null)), lists, nouns), "kumm → comb: a translation, not the sound");
+        ok(!Spelling.soundGuess(de("komm", g("come", null), g("بیا", null)), lists, nouns), "komm: a known word");
+        ok(!Spelling.soundGuess(de("kumm", g("cum", dj("kumm", "verb", "come")), g("تقدیر", null)), lists, nouns),
+                "kumm with a dictionary entry: the service knows it");
+        ok(!Spelling.soundGuess(de("kumm", g("kumm", null), g("کوم", null)), lists, nouns), "only repeated: an echo, not this case");
+        ok(!Spelling.soundGuess(de("Schmeterling", g("Butterfly", null), g("پروانه", null)), lists, nouns), "a typo translated: not by the sound");
+        // German nouns the word list lacks, with an English word spelled close: words, not guesses by the sound
+        for (String[] c : new String[][]{{"Kondor", "Condom"}, {"Kobalt", "Kobold"}, {"Karbon", "Carton"}, {"Fresko", "Freak"},
+                {"Sandale", "Sandals"}})
+            ok(!Spelling.soundGuess(de(c[0], g(c[1], null), g("واژه", null)), lists, nouns), c[0] + ": a German noun, not by the sound");
+    }
+
+    /** A noun's plural that is also a verb form (Stifte: die Stifte, ich stifte): typed with a capital, the noun. */
+    static void pluralForms() throws IOException {
+        // the screenshot: Persian came back as the verb stiften (باعث شدن), English as the plural pens
+        String faDict = "[{\"pos\":\"verb\",\"terms\":[\"باعث شدن\",\"اهدا کردن\"],\"base_form\":\"stiften\"},"
+                + "{\"pos\":\"noun\",\"terms\":[\"قلم ها\"],\"base_form\":\"stiften\"}]";
+        Lookup l = de("Stifte", g("Pens", dj("stiften", "verb", "cause|donate|establish|found")), g("باعث شدن", faDict));
+        Lookup.Result fa = l.result(Lang.FA);
+        eq("خودکار\u200cها", fa.text, "Stifte: the noun's plural (der Stift: خودکار), not the verb باعث شدن");
+        eq("noun", fa.senses.get(0).pos, "Stifte: the noun's meanings first " + kinds(fa));
+        ok(fa.senses.get(0).terms.contains("قلم\u200cها"), "Stifte: Google's noun قلم‌ها kept, with a half space " + fa.senses.get(0).terms);
+        eq("Stift", l.baseForm, "Stifte: base form Stift, not stiften");
+        Lookup.Result en = l.result(Lang.EN);
+        eq("noun", en.senses.get(0).pos, "Stifte: English pens is a noun " + kinds(en));
+        eq("Noun", Senses.shownKind(l), "Stifte: the headline is a noun");
+        // the other answer Google gives: خودکار (singular) → خودکار‌ها
+        l = de("Stifte", g("Pens", dj("stiften", "verb", "cause|donate|establish|found")), g("خودکار", null));
+        eq("خودکار\u200cها", l.result(Lang.FA).text, "Stifte: خودکار in the plural");
+        eq("Noun", Senses.shownKind(l), "Stifte: Persian with no word groups takes the English word's kind");
+        // in small letters it is the verb (ich stifte), left alone
+        l = de("stifte", g("Pens", dj("stiften", "verb", "cause|donate|establish|found")), g("باعث شدن", faDict));
+        eq("باعث شدن", l.result(Lang.FA).text, "stifte: the verb stays");
+        // a plural whose Persian is another word (جداول, tables of data): the dictionary's میز, in the plural
+        l = de("Tische", g("tables", dj("Tisch", "noun", "table|desk|bench")), g("جداول", null));
+        eq("میز\u200cها", l.result(Lang.FA).text, "Tische → میز‌ها, not جداول");
+        // a plural said as a verb (Rufe → فریاد می زند, "shouts"): the noun inside it
+        l = de("Rufe", g("shouts", dj("Ruf", "noun", "call|reputation|shout|cry")), g("فریاد می زند", null));
+        eq("فریاد\u200cها", l.result(Lang.FA).text, "Rufe → فریاد‌ها, not شهرت‌ها");
+        // an English plural that is not the entry's first meaning keeps Google's Persian
+        l = de("Frauen", g("women", dj("Frau", "noun", "woman|wife|Mrs.")), g("زنان", null));
+        eq("زنان", l.result(Lang.FA).text, "Frauen: زنان stays");
+        // a Persian plural of the entry's word, in any form, stays (افراد of فرد, کلمات of کلمه, اهداف of هدف)
+        l = de("Personen", g("persons", dj("Person", "noun", "person|individual")), g("افراد", null));
+        eq("افراد", l.result(Lang.FA).text, "Personen: افراد stays (not شخص‌ها)");
+        l = de("Ziele", g("goals", dj("Ziel", "noun", "goal|aim")), g("اهداف", null));
+        eq("اهداف", l.result(Lang.FA).text, "Ziele: اهداف stays");
+        // the English plural of a word's other meaning (springs: water springs) → the entry's word
+        l = de("Frühlinge", g("springs", dj("Frühling", "noun", "spring|springtime")), g("چشمه ها", null));
+        eq("بهار\u200cها", l.result(Lang.FA).text, "Frühlinge → بهار‌ها, not چشمه‌ها (water springs)");
+        for (String[] c : new String[][]{{"اهداف", "هدف"}, {"دفاتر", "دفتر"}, {"حقایق", "حقیقت"}, {"کلمات", "کلمه"},
+                {"برادران", "برادر"}, {"پرندگان", "پرنده"}, {"مزارع", "مزرعه"}, {"مشاغل", "شغل"}, {"رویاها", "رؤیا"},
+                {"امضاها", "امضاء"}, {"قلم‌ها", "قلم"}, {"افراد", "فرد"}})
+            ok(Polish.pluralOfListed(c[0], Arrays.asList(c[1])), c[0] + " is a plural of " + c[1]);
+        for (String[] c : new String[][]{{"جداول", "میز"}, {"چشمه ها", "بهار"}, {"افراد", "شخص"}, {"عوامل", "مأمور"}})
+            ok(!Polish.pluralOfListed(c[0], Arrays.asList(c[1])), c[0] + " is not a plural of " + c[1]);
+        // a Persian word that is a plural already stays as it is (not اطلاعات‌ها)
+        for (String[] c : new String[][]{{"Informationen", "information", "اطلاعات"}, {"Bedingungen", "conditions", "شرایط"},
+                {"Vorschriften", "regulations", "مقررات"}, {"Zeiten", "times", "اوقات"}}) {
+            l = de(c[0], g(c[1], null), g(c[2], null));
+            eq(c[2], l.result(Lang.FA).text, c[0] + ": " + c[2] + " is a plural already");
+        }
+        ok(Polish.pluralOfListed("اوقات", Arrays.asList("وقت")), "اوقات is a plural of وقت");
+        ok(Polish.pluralWord("اطلاعات") && Polish.pluralWord("قلم\u200cها") && !Polish.pluralWord("ساعت"), "plurals as they are");
+        // a noun itself, not a form of one: its Persian infinitive names the act (der Lauf: دویدن), its base form stays
+        l = de("Lauf", g("Run", dj("Lauf", "noun", "run|course")), g("دویدن", null));
+        eq("دویدن", l.result(Lang.FA).text, "Lauf: دویدن stays");
+        l = de("Gang", g("Gait", dj("Gang", "noun", "gait|corridor")), g("راه رفتن", null));
+        eq("راه رفتن", l.result(Lang.FA).text, "Gang: راه رفتن stays");
+        l = de("Heute", g("Today", dj("heute", "adverb", "today")), g("امروز", null));
+        eq("heute", l.baseForm, "Heute (at the start of a sentence): base form heute, not the noun das Heute");
+        // a noun's form whose Persian stays a verb (no Persian noun for it): the answer stays the verb's, all of it
+        l = de("Küsse", g("kiss", dj("küssen", "verb", "kiss")), g("می بوسم", null));
+        ok(!"Kuss".equals(l.baseForm), "Küsse with a Persian verb: no noun base form over it, " + l.baseForm);
+        eq(Senses.shownKind(l), "Verb", "Küsse with a Persian verb: the headline is the verb's");
+        // the half space of plurals
+        eq("قلم\u200cها", Polish.halfSpace("قلم ها"), "قلم ها → half space");
+        eq("سلام، ها", Polish.halfSpace("سلام، ها"), "no half space after a comma");
+        eq("۲ ها", Polish.halfSpace("۲ ها"), "no half space after a digit");
+        eq("کتاب\u200cهای من", Polish.halfSpace("کتاب های من"), "کتاب های → half space");
+        eq("بچه\u200cها", Polish.halfSpace("بچه\u200cها"), "a half space stays");
+        eq("هاله", Polish.halfSpace("هاله"), "a word starting with ها is not a plural ending");
+        eq("آب هاله", Polish.halfSpace("آب هاله"), "a word after a space starting with ها stays a word");
     }
 
     /** Answers recorded by the second live audit (718 new words), replayed. */

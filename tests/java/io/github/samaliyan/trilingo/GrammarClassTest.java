@@ -32,7 +32,7 @@ public final class GrammarClassTest {
 
     static final String A = "app/src/main/assets/";
     static final List<String> IDS = Arrays.asList("de-a1-perfekt", "de-a1-war-hatte", "de-a1-moechte-wuerde",
-            "de-a1-dativ-prep", "de-a1-pronouns-akk-dat", "de-a1-conjunctions");
+            "de-a1-dativ-prep", "de-a1-pronouns-akk-dat", "de-a1-conjunctions", "de-a1-which-word");
 
     public static void main(String[] args) throws IOException {
         File[] files = new File(A + "grammar").listFiles((d, n) -> n.endsWith(".txt"));

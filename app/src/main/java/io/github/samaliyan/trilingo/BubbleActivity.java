@@ -419,7 +419,10 @@ public final class BubbleActivity extends Activity {
                 busy.setVisibility(View.INVISIBLE);
                 // translated on the phone: only when nothing richer (saved, dictionary) is on screen already
                 boolean phone = res != null && OnDevice.SERVICE.equals(res.service);
-                if (res != null && !MainActivity.echoes(res) && !(phone && first != null)) {
+                // a word the service only spelled again by the sound (kumm → cum): no translation either
+                boolean none = res != null && (MainActivity.echoes(res)
+                        || prep.split == null && !Lexicon.prefixVerb(q) && Spelling.soundGuess(res, Lexicon::words, Lexicon.nouns()));
+                if (res != null && !none && !(phone && first != null)) {
                     show(res, null, typed);
                     store.fresh(q);
                     if (save) keep(res);            // while the word is typed: once it has stayed a moment

@@ -99,6 +99,7 @@ see: de-questions, de-sound-word-stress
 • جملهٔ خبری: صدا در آخر پایین می‌آید ↘. Ich komme aus dem Iran. ↘
 • سؤال بله/نه (فعل اول جمله است): صدا در آخر بالا می‌رود ↗. Kommst du aus dem Iran? ↗ این مثل فارسی است، وقتی بدون «آیا» می‌پرسیم: «از ایران می‌آیی؟» ↗
 • سؤال‌های کوتاه که تعجب یا علاقه نشان می‌دهند یا سؤال را برمی‌گردانند همیشه بالا می‌روند: In München? ↗ Wirklich? ↗ Und Ihnen? ↗
+• جمله‌ی تعجبی کوتاه (نه سؤال) پایین می‌آید: Toll! ↘ Super! ↘ Wahnsinn! ↘
 • دستور و خواهش پایین می‌آید: Steh bitte auf! ↘
 
 سؤال با کلمهٔ پرسشی (wer، wo، woher، wie، was، wann …) دو شکل درست دارد. در گفتار عادی و بی‌طرف صدا در آخر پایین می‌آید: Wo wohnen Sie? ↘. وقتی دوستانه، مؤدبانه یا با علاقه می‌پرسیم، صدا در آخر کمی بالا می‌رود: Wie heißt du? ↗
@@ -114,6 +115,7 @@ At the end of a sentence the voice goes up or down. This sentence melody tells t
 • Statement: the voice goes down at the end ↘. Ich komme aus dem Iran. ↘
 • Yes/no question (the verb comes first): the voice goes up at the end ↗. Kommst du aus dem Iran? ↗ This is like a Persian question without "āyā".
 • Short questions that show surprise or interest, or turn a question back, always go up: In München? ↗ Wirklich? ↗ Und Ihnen? ↗
+• A short exclamation (not a question) goes down: Toll! ↘ Super! ↘ Wahnsinn! ↘
 • Instructions and requests go down: Steh bitte auf! ↘
 
 Questions with a question word (wer, wo, woher, wie, was, wann …) have two correct melodies. In neutral, matter-of-fact speech the voice goes down at the end: Wo wohnen Sie? ↘. When you ask in a friendly, polite or interested way, it goes up a little at the end: Wie heißt du? ↗
@@ -129,6 +131,7 @@ Am Satzende geht die Stimme nach oben oder nach unten. Diese Satzmelodie zeigt d
 • Aussagesatz: Die Stimme fällt am Ende ↘. Ich komme aus dem Iran. ↘
 • Ja/Nein-Frage (das Verb steht vorne): Die Stimme steigt am Ende ↗. Kommst du aus dem Iran? ↗ Das ist wie im Persischen bei einer Frage ohne „āyā“.
 • Kurze Fragen, die Staunen oder Interesse zeigen oder eine Frage zurückgeben, steigen immer: In München? ↗ Wirklich? ↗ Und Ihnen? ↗
+• Ein kurzer Ausruf (keine Frage) fällt: Toll! ↘ Super! ↘ Wahnsinn! ↘
 • Aufforderungen und Bitten fallen: Steh bitte auf! ↘
 
 W-Fragen (wer, wo, woher, wie, was, wann …) haben zwei richtige Melodien. Neutral und sachlich fällt die Stimme am Ende: Wo wohnen Sie? ↘. Wenn man freundlich, höflich oder interessiert fragt, steigt sie am Ende leicht: Wie heißt du? ↗
@@ -259,7 +262,7 @@ see: de-sound-diphthongs, de-sound-glottal-stop, de-sound-umlauts, de-sound-h
 • مصوت + همخوان دوتایی (ll، mm، nn، ss، tt، ck …) ← کوتاه: kommen، Mutter، Bett، Wasser، essen، Zucker.
 • مصوت + چند همخوان ← اغلب کوتاه: Kind، Hand، Gast، elf. استثنا هم دارد: Obst، Mond و Arzt بلندند.
 
-نکتهٔ فارسی: در فارسی «آ» و «اَ» رنگ متفاوتی دارند. a آلمانی، چه بلند چه کوتاه، یک a باز است، بین «آ» و «اَ»، بدون گرد کردن لب‌ها؛ فقط کشش آن فرق می‌کند: در Staat آن را بکشید و در Stadt همان صدا را کوتاه بگویید. a کوتاه را «اَ» نکنید: Mann را مثل «مَن» نگویید. a بلند را هم با لب‌های گرد نگویید.
+نکتهٔ فارسی: در فارسی «آ» و «اَ» رنگ متفاوتی دارند. a آلمانی، چه بلند چه کوتاه، یک a باز است، بین «آ» و «اَ»، بدون گرد کردن لب‌ها؛ فقط کشش آن فرق می‌کند: در Staat آن را بکشید و در Stadt همان صدا را کوتاه بگویید. a کوتاه را «اَ» نکنید: Mann را مثل «مَن» نگویید. a بلند را هم با لب‌های گرد نگویید. اگر جزوه‌ای گفته a کوتاه مثل «اَ» و a بلند مثل «آ» است، این فقط برای به خاطر سپردن کوتاه و بلند است؛ رنگ صدا در هر دو یکی است.
 
 اشتباه رایج: خواندن h بعد از مصوت: fahren را «فاهْرِن» نگویید. h اینجا ساکت است؛ فقط «آ» را بکشید.
 --- en
@@ -272,7 +275,7 @@ Every German vowel (a, e, i, o, u, ä, ö, ü) has a long and a short form, and 
 • vowel + double consonant (ll, mm, nn, ss, tt, ck …) → short: kommen, Mutter, Bett, Wasser, essen, Zucker.
 • vowel + several consonants → often short: Kind, Hand, Gast, elf. There are exceptions: Obst, Mond and Arzt are long.
 
-Persian speakers: Persian "ā" and "a" have different colours. German a, long or short, is an open a, between Persian "ā" and "a", said without rounding the lips; only its length changes: hold it in Staat, say the same sound short in Stadt. Do not turn the short a into Persian "a" (as in "man"): Mann is not "man". And do not round your lips for the long a.
+Persian speakers: Persian "ā" and "a" have different colours. German a, long or short, is an open a, between Persian "ā" and "a", said without rounding the lips; only its length changes: hold it in Staat, say the same sound short in Stadt. Do not turn the short a into Persian "a" (as in "man"): Mann is not "man". And do not round your lips for the long a. If a handout says short a is like Persian "a" and long a like "ā", that only helps to remember short and long: the sound itself is the same in both.
 
 Common mistake: pronouncing the h after a vowel: do not say "fah-ren". The h is silent here; just make the a long.
 --- de

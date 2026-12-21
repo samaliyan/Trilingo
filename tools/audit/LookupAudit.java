@@ -403,7 +403,7 @@ final class LookupAudit {
         Lang source;
         String sourceBy = "";
         Lookup instant, service, shown;
-        boolean instantReplaced, correctedWord;
+        boolean instantReplaced, correctedWord, respelled;
         String failure = "";
         /** Why Google failed, when the backup service answered. */
         List<String> googleErrors = new ArrayList<>();
@@ -497,8 +497,11 @@ final class LookupAudit {
                 if (fix != null && fix.cost >= 0.85) fix = null;
                 boolean madeWord = (f == null || f == Lang.DE) && prefixVerb(query);
                 if (madeWord) fix = null;
-                if (!r.hasSuggestion() && echoes(r) && !madeWord) {
-                    String near = f == null && !query.contains(" ") ? closestAny(query) : closest(query, r.source);
+                boolean respelled = !madeWord && fix == null && prep.split == null && !query.contains(" ")
+                        && Spelling.soundGuess(r, d::words, d.nouns);
+                rec.respelled = respelled;
+                if (!r.hasSuggestion() && (echoes(r) || respelled) && !madeWord) {
+                    String near = f == null && !query.contains(" ") && !respelled ? closestAny(query) : closest(query, r.source);
                     if (near == null && r.source == Lang.DE && prep.split != null) near = prep.split.word;
                     if (near != null) r = r.withSuggestion(near);
                 }
@@ -512,7 +515,7 @@ final class LookupAudit {
                 boolean sureFix = fix != null && r.hasSuggestion() && fix.word.equalsIgnoreCase(r.suggestion)
                         && (untranslated(r) || fix.word.equalsIgnoreCase(serviceFix)
                         || f == null && fixLang != null && fixLang != r.source);
-                if (r.hasSuggestion() && (echoes(r) || sureFix)) {
+                if (r.hasSuggestion() && (echoes(r) || respelled || sureFix)) {
                     try {
                         r = engine.translate(r.suggestion, f != null ? f : res.guess(r.suggestion), Services.GOOGLE, System.currentTimeMillis());
                         corrected = true;
@@ -955,6 +958,7 @@ final class LookupAudit {
         j.field("suggestion", l == null ? null : l.suggestion);
         j.field("chosen_sense", l == null ? null : l.sense);
         j.field("corrected_word", r.correctedWord);
+        j.field("respelled", r.respelled);
         j.key("results");
         lookupResults(j, l);
         j.key("instant");

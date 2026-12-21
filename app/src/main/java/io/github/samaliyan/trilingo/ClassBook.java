@@ -31,6 +31,10 @@ import java.util.function.Predicate;
  * stories: Der erste Kurstag; Ankunft
  * word: der Name | اسم | name | Namen | sich vorstellen
  * write: Persian task | English task
+ * can: Persian | English                       what the learner can do after the Lektion
+ * ask: Wie heißen Sie? | Ich heiße …. | Persian | English   a question to ask, a short answer to it
+ * tip: Persian | English                       a note on the Lektion's words
+ * group: sich vorstellen | Persian | English   what a word group (the theme of word lines) is called
  * </pre>
  * Lines starting with {@code #} are comments. A Lektion with a damaged line is left out (and reported), so a slip
  * in the file costs that Lektion, not the screen. {@link #problems} checks the content against the app's data.
@@ -44,6 +48,8 @@ final class ClassBook {
     static final int MIN_WORDS = 25, MAX_WORDS = 200;
     /** Writing tasks a Lektion has. */
     static final int MIN_WRITING = 1, MAX_WRITING = 2;
+    /** Can-do lines, questions and word tips a Lektion has: some, and few enough to read at once. */
+    static final int MIN_CAN = 1, MAX_CAN = 14, MIN_ASK = 1, MAX_ASK = 30, MAX_TIPS = 16;
 
     private static final String[] ARTICLES = {"der", "die", "das"};
 
@@ -98,7 +104,24 @@ final class ClassBook {
         }
     }
 
-    /** A short writing task for homework, in Persian and English. */
+    /** A question the Lektion teaches to ask (German), a short answer to it (German), and what it means. */
+    static final class Question {
+        final String de, answer, fa, en;
+
+        Question(String de, String answer, String fa, String en) {
+            this.de = de;
+            this.answer = answer;
+            this.fa = fa;
+            this.en = en;
+        }
+
+        /** What the question means, in the learner's explanation language: Persian, else English. */
+        String meaning(Lang l) {
+            return l == Lang.FA ? fa : en;
+        }
+    }
+
+    /** A short writing task for homework, in Persian and English (and a can-do line or a tip, the same way). */
     static final class Prompt {
         final String fa, en;
 
@@ -126,9 +149,18 @@ final class ClassBook {
         final List<String> stories;
         final List<Word> words;
         final List<Prompt> writing;
+        /** What the learner can do after the Lektion ("ask and say where someone comes from"). */
+        final List<Prompt> can;
+        /** The questions the Lektion teaches to ask, with an answer each. */
+        final List<Question> ask;
+        /** Notes on the Lektion's words (the article of international words, country and language). */
+        final List<Prompt> tips;
+        /** What each word group (a {@link Word#theme}) is called in Persian and English, by its German name. */
+        final Map<String, Prompt> groups;
 
         Lektion(int number, String title, String subjectFa, String subjectEn, List<String> grammar, List<String> topics,
-                List<String> dialogues, List<String> stories, List<Word> words, List<Prompt> writing) {
+                List<String> dialogues, List<String> stories, List<Word> words, List<Prompt> writing, List<Prompt> can,
+                List<Question> ask, List<Prompt> tips, Map<String, Prompt> groups) {
             this.number = number;
             this.title = title;
             this.subjectFa = subjectFa;
@@ -139,6 +171,15 @@ final class ClassBook {
             this.stories = Collections.unmodifiableList(new ArrayList<>(stories));
             this.words = Collections.unmodifiableList(new ArrayList<>(words));
             this.writing = Collections.unmodifiableList(new ArrayList<>(writing));
+            this.can = Collections.unmodifiableList(new ArrayList<>(can));
+            this.ask = Collections.unmodifiableList(new ArrayList<>(ask));
+            this.tips = Collections.unmodifiableList(new ArrayList<>(tips));
+            this.groups = Collections.unmodifiableMap(new java.util.LinkedHashMap<>(groups));
+        }
+
+        /** The Persian and English name of a word group, or null (no theme, or none given). */
+        Prompt group(String theme) {
+            return theme == null || theme.isEmpty() ? null : groups.get(theme);
         }
 
         /** The subject in the learner's explanation language: Persian, else English. */
@@ -229,8 +270,45 @@ final class ClassBook {
                     b.writing.add(new Prompt(c[0].trim(), c[1].trim()));
                     break;
                 }
+                case "can":
+                case "tip": {
+                    String[] c = value.split("\\|", -1);
+                    if (c.length != 2 || c[0].trim().isEmpty() || c[1].trim().isEmpty()) {
+                        b.bad("line " + line + ": " + key + ": Persian | English");
+                        break;
+                    }
+                    (key.equals("can") ? b.can : b.tips).add(new Prompt(c[0].trim(), c[1].trim()));
+                    break;
+                }
+                case "group": {
+                    String[] c = value.split("\\|", -1);
+                    if (c.length != 3 || c[0].trim().isEmpty() || c[1].trim().isEmpty() || c[2].trim().isEmpty()) {
+                        b.bad("line " + line + ": a word group is group: German name | Persian | English");
+                        break;
+                    }
+                    String name = c[0].trim();
+                    if (b.groups.put(name, new Prompt(c[1].trim(), c[2].trim())) != null) {
+                        b.bad("line " + line + ": the word group " + name + " is named twice");
+                    }
+                    break;
+                }
+                case "ask": {
+                    String[] c = value.split("\\|", -1);
+                    boolean empty = c.length != 4;
+                    for (int i = 0; !empty && i < 4; i++) empty = c[i].trim().isEmpty();
+                    if (empty) {
+                        b.bad("line " + line + ": a question is ask: German question | German answer | Persian | English");
+                        break;
+                    }
+                    if (!c[0].trim().endsWith("?")) {
+                        b.bad("line " + line + ": a question ends with ?");
+                        break;
+                    }
+                    b.ask.add(new Question(c[0].trim(), c[1].trim(), c[2].trim(), c[3].trim()));
+                    break;
+                }
                 default:
-                    b.bad("line " + line + ": unknown line (grammar, topics, dialogues, stories, word or write)");
+                    b.bad("line " + line + ": unknown line (grammar, topics, dialogues, stories, word, write, can, ask, tip or group)");
             }
         }
         if (b != null) b.finish(r);
@@ -285,6 +363,21 @@ final class ClassBook {
                 out.add(at + MIN_WRITING + " or " + MAX_WRITING + " writing tasks, not " + k.writing.size());
             }
             if (k.grammar.isEmpty()) out.add(at + "no grammar lesson");
+            if (k.can.size() < MIN_CAN || k.can.size() > MAX_CAN) out.add(at + MIN_CAN + " to " + MAX_CAN + " can lines, not " + k.can.size());
+            if (k.ask.size() < MIN_ASK || k.ask.size() > MAX_ASK) out.add(at + MIN_ASK + " to " + MAX_ASK + " questions, not " + k.ask.size());
+            if (k.tips.size() > MAX_TIPS) out.add(at + "at most " + MAX_TIPS + " tips, not " + k.tips.size());
+            Set<String> asked = new HashSet<>();
+            for (Question q : k.ask) if (!asked.add(q.de)) out.add(at + "the question " + q.de + " is there twice");
+            // a can-do line is ticked under its English: two the same would share one tick
+            Set<String> lines = new HashSet<>();
+            for (Prompt c : k.can) if (!lines.add(c.en)) out.add(at + "the can line " + c.en + " is there twice");
+            lines.clear();
+            for (Prompt c : k.tips) if (!lines.add(c.en)) out.add(at + "the tip " + c.en + " is there twice");
+            // every word group has its name in Persian and English, and every name is for a group the words have
+            Set<String> themes = new HashSet<>();
+            for (Word w : k.words) if (!w.theme.isEmpty()) themes.add(w.theme);
+            for (String t : themes) if (!k.groups.containsKey(t)) out.add(at + "the word group " + t + " has no group: line");
+            for (String t : k.groups.keySet()) if (!themes.contains(t)) out.add(at + "no word has the group " + t);
             Set<String> seen = new HashSet<>();
             for (Word w : k.words) {
                 if (!seen.add(w.bare().toLowerCase(Locale.GERMAN))) out.add(at + "the word " + w.de + " is there twice");
@@ -314,7 +407,9 @@ final class ClassBook {
         final List<String> grammar = new ArrayList<>(), topics = new ArrayList<>(), dialogues = new ArrayList<>(),
                 stories = new ArrayList<>();
         final List<Word> words = new ArrayList<>();
-        final List<Prompt> writing = new ArrayList<>();
+        final List<Prompt> writing = new ArrayList<>(), can = new ArrayList<>(), tips = new ArrayList<>();
+        final List<Question> ask = new ArrayList<>();
+        final Map<String, Prompt> groups = new java.util.LinkedHashMap<>();
         final Set<String> keys = new HashSet<>();
         final List<String> errors = new ArrayList<>();
 
@@ -371,7 +466,8 @@ final class ClassBook {
                 r.errors.addAll(errors);
                 return;
             }
-            r.lektionen.add(new Lektion(number, title, subjectFa, subjectEn, grammar, topics, dialogues, stories, words, writing));
+            r.lektionen.add(new Lektion(number, title, subjectFa, subjectEn, grammar, topics, dialogues, stories, words, writing,
+                    can, ask, tips, groups));
         }
     }
 }

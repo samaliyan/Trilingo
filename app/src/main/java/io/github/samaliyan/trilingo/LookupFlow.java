@@ -265,11 +265,16 @@ final class LookupFlow {
                 // a prefix and a known verb (anräumen): a real word the lists lack, not a typo of abräumen
                 boolean madeWord = (f == null || f == Lang.DE) && Lexicon.prefixVerb(query);
                 if (madeWord) fix = null;
+                // A word no list knows that the service only spelled again in another language by the sound
+                // (kumm → "cum", with a Persian guess): no translation. As a repeated word, the closest word of the
+                // word's own language is shown instead (komm), with the typed word a tap away.
+                boolean respelled = !madeWord && fix == null && prep.split == null && !query.contains(" ")
+                        && Spelling.soundGuess(res, Lexicon::words, Lexicon.nouns());
                 // No correction from the service for a word it does not know: the closest word of the built-in list.
-                if (!res.hasSuggestion() && echoes(res) && !madeWord) {
+                if (!res.hasSuggestion() && (echoes(res) || respelled) && !madeWord) {
                     // automatic and one word: English and German both (Termien is German, though the
-                    // service took it for English)
-                    String near = f == null && !query.contains(" ") ? Lexicon.closestAny(query) : Lexicon.closest(query, res.source);
+                    // service took it for English); a respelled word: its own language (not "cum" for kumm)
+                    String near = f == null && !query.contains(" ") && !respelled ? Lexicon.closestAny(query) : Lexicon.closest(query, res.source);
                     if (near == null && res.source == Lang.DE && prep.split != null) near = prep.split.word;
                     if (near != null) res = res.withSuggestion(near);
                 }
@@ -292,7 +297,7 @@ final class LookupFlow {
                 boolean sureFix = fix != null && res.hasSuggestion() && fix.word.equalsIgnoreCase(res.suggestion)
                         && (untranslated(res) || fix.word.equalsIgnoreCase(serviceFix)
                         || f == null && fixLang != null && fixLang != res.source);
-                if (!exact && res.hasSuggestion() && (echoes(res) || sureFix)) {
+                if (!exact && res.hasSuggestion() && (echoes(res) || respelled || sureFix)) {
                     try {
                         Lookup fixed = engine.translate(res.suggestion, f != null ? f : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis(), wanted);
                         res = fixed;
