@@ -33,14 +33,10 @@ on:
         description: 'UI only: the Android versions, as a list ([26, 34] both, [34] only Android 14)'
         type: string
         default: '[26, 34]'
-      runner:
-        description: 'UI only: the test machine (ubuntu-latest, ubuntu-24.04)'
-        type: string
-        default: ubuntu-latest
       gpu:
-        description: 'UI only: how the emulator draws (swiftshader_indirect, guest, swangle_indirect)'
+        description: 'UI only: how the emulator draws; empty: guest on Android 14, swiftshader_indirect on Android 8'
         type: string
-        default: swiftshader_indirect
+        default: ''
       sentences:
         description: 'Check only: sentence set (lang, sentence, correction, kind; tab-separated)'
         type: string
@@ -134,7 +130,7 @@ jobs:
   ui:
     needs: [plan, build]
     name: ui (${{ matrix.api }}, ${{ matrix.shard }})
-    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -185,8 +181,8 @@ jobs:
           done
           exit 1
 
-      # -feature -Vulkan: the app's screens are drawn with OpenGL. With the emulator's software Vulkan, Android 14
-      # crawled (typing lost letters) and the emulator often stopped by itself right after the first screen.
+      # -gpu guest on Android 14: the phone draws its screens itself. Drawn by the test machine (swiftshader_indirect)
+      # the emulator program often stopped by itself seconds after the first screen, and typing lost letters.
       - name: Run on emulator
         id: run1
         continue-on-error: true
@@ -196,7 +192,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_4
-          emulator-options: -no-window -gpu ${{ inputs.gpu || 'swiftshader_indirect' }} -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8 -feature -Vulkan
+          emulator-options: -no-window -gpu ${{ inputs.gpu || (matrix.api == 34 && 'guest' || 'swiftshader_indirect') }} -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8 -feature -Vulkan
           disable-animations: true
           script: bash tests/ui/run.sh ${{ matrix.api }} $(echo ${{ matrix.shard }} | tr + ,)
 
@@ -222,7 +218,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_4
-          emulator-options: -no-window -gpu ${{ inputs.gpu || 'swiftshader_indirect' }} -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8 -feature -Vulkan
+          emulator-options: -no-window -gpu ${{ inputs.gpu || (matrix.api == 34 && 'guest' || 'swiftshader_indirect') }} -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8 -feature -Vulkan
           disable-animations: true
           script: RETRY=1 bash tests/ui/run.sh ${{ matrix.api }} $(echo ${{ matrix.shard }} | tr + ,)
 

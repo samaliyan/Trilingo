@@ -276,7 +276,7 @@ timeout 30 adb logcat -c
 # the phone's log as it goes, kept in out/: when the emulator stops by itself, its last lines say what it was doing
 "$ADB_BIN" logcat -v time > "$OUT/logcat_live.txt" 2>&1 &
 LOGCAT_PID=$!
-# the app drawn with OpenGL, not the emulator's slow software Vulkan (the workflow also starts it without Vulkan)
+# the app drawn with OpenGL (the workflow also starts the emulator without Vulkan)
 [ "$API" -ge 29 ] && adb shell setprop debug.hwui.renderer skiagl
 adb shell settings put global window_animation_scale 0
 
