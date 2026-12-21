@@ -25,6 +25,7 @@
     <string name="showing_results_for">Showing results for</string>
     <string name="offline_closest">No internet. The closest word in the built-in dictionary:</string>
     <string name="service_closest">The translation service did not answer. The closest word in the built-in dictionary:</string>
+    <string name="service_nothing_closest">The translation service has nothing for this. The closest word in the built-in dictionary:</string>
     <string name="search_instead">Search instead for %1$s</string>
     <string name="text_cut">Only the first %1$d characters were translated.</string>
     <string name="text_cut_reader">Read the whole text in the Reader</string>

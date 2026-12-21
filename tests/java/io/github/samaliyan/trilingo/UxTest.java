@@ -105,30 +105,56 @@ public final class UxTest {
 
     /** The same text sent to the reader twice is kept once, and comes to the top with the page it was read to. */
     static void readerKeepsOneCopy() {
+        java.io.File dir = null;
         try {
-            java.io.File dir = java.nio.file.Files.createTempDirectory("ux-lib").toFile();
+            dir = java.nio.file.Files.createTempDirectory("ux-lib").toFile();
             Library lib = new Library(dir);
             String text = "Das ist ein Text.\n\nEr hat zwei Absätze und ist lang genug.";
             Library.Item a = lib.add(null, "", Lang.DE, text, 1000);
             ok(a != null, "kept");
+            if (a == null) return;
             lib.update(a, 3, 5, 40, 2000);
             Library.Item other = lib.add(null, "", Lang.DE, "Ein anderer Text, ganz anders.", 3000);
-            eq(other.id, lib.items().get(0).id, "the newer text on top");
+            ok(other != null && other.id.equals(lib.items().get(0).id), "the newer text on top");
+            int files = textFiles(dir);
             Library.Item again = lib.add(null, "", Lang.DE, text, 4000);
-            eq(a.id, again.id, "the same entry again");
+            ok(again != null && a.id.equals(again.id), "the same entry again");
             eq(2, lib.items().size(), "no second copy");
+            eq(files, textFiles(dir), "no second file");
             eq(a.id, lib.items().get(0).id, "it comes to the top");
-            eq(3, again.page, "with the page it was read to");
+            // read again from the files: the place and the move to the top were saved
+            Library back = new Library(dir);
+            eq(a.id, back.items().get(0).id, "on top after a restart");
+            eq(3, back.items().get(0).page, "with the page it was read to");
             // the same words in another language's list, or another source, are another text
             Library.Item en = lib.add(null, "", Lang.EN, text, 5000);
-            ok(!en.id.equals(a.id), "another language: another entry");
+            ok(en != null && !en.id.equals(a.id), "another language: another entry");
             Library.Item src = lib.add(null, "https://example.org", Lang.DE, text, 6000);
-            ok(!src.id.equals(a.id), "another source: another entry");
-            // a fresh Library reads the same list (the move to the top was saved)
-            Library back = new Library(dir);
-            eq(4, back.items().size(), "saved");
+            ok(src != null && !src.id.equals(a.id), "another source: another entry");
+            eq(4, new Library(dir).items().size(), "saved");
         } catch (java.io.IOException x) {
             ok(false, "temp dir: " + x);
+        } finally {
+            delete(dir);
         }
+    }
+
+    /** The text files a library keeps (one per text), in its folder and below. */
+    static int textFiles(java.io.File dir) {
+        int n = 0;
+        java.io.File[] all = dir.listFiles();
+        if (all != null) for (java.io.File f : all) {
+            if (f.isDirectory()) n += textFiles(f);
+            else if (!f.getName().endsWith(".json")) n++;
+        }
+        return n;
+    }
+
+    static void delete(java.io.File f) {
+        if (f == null) return;
+        java.io.File[] in = f.listFiles();
+        if (in != null) for (java.io.File g : in) delete(g);
+        //noinspection ResultOfMethodCallIgnored
+        f.delete();
     }
 }

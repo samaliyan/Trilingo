@@ -285,9 +285,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // brought to the front by the tab bar (or a widget): from now on this screen is the Translate tab
         if (!tabRoot && (TabBar.fromTabBar(intent) || (intent.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK) != 0)) {
             tabRoot = true;
-            updateTabBar();
-            // the home page gets the tab's tools (Scan text, Words from a text)
-            if (shown == null && Text.clean(input.getText().toString()).isEmpty()) showRecent();
+            updateTabBar();                         // (onResume draws the home page with the tab's tools)
         }
         handleIntent(intent);
     }
@@ -330,6 +328,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         out.putString("exactKey", flow.exactKey());
     }
 
+    /** The text {@link #cutNote} last looked at, whether it is too long, and its language for the reader (or null). */
+    private String cutText;
+    private boolean cutLong;
+    private Lang cutLang;
+
     /** {@link #longText} before a rotation, until the field has its text back. */
     private String keptLongText;
 
@@ -352,6 +355,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // (the field's text came back as typing, which forgot these)
         longText = keptLongText;
         keptLongText = null;
+        if (longText == null) {
+            // the app was ended meanwhile (nothing kept): a shared text whose start is in the field is in the intent
+            String in = incomingText(getIntent());
+            if (in != null && Text.tooLong(in) && Text.clean(in).equals(Text.clean(input.getText().toString())))
+                longText = Text.forReader(in);
+        }
         flow.keepExact(saved.getString("exactKey"));
         updateChips();
     }
@@ -918,9 +927,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         info.setGravity(Gravity.CENTER_VERTICAL);
         TextView from = ui.line(13, ui.sub, Ui.MEDIUM);
         from.setText(getString(detected ? R.string.from_detected : R.string.from_lang, l.source.label));
-        // (it shrinks, with an ellipsis, before the kind and level chips do: a long kind stays readable)
-        from.setEllipsize(android.text.TextUtils.TruncateAt.END);
-        info.addView(from, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        // (it shrinks, with an ellipsis, before the kind and level chips do, and only when the row is too narrow:
+        // the chips follow it)
+        info.addView(from, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         if (kind != null) {
             TextView k = ui.line(12, ui.accent, Ui.MEDIUM);
             k.setText(kind);
@@ -943,7 +952,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             lp.leftMargin = ui.dp(6);
             info.addView(lv, lp);
         }
-        src.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        // the line as wide as its texts, at most the room left by the star and the speaker
+        android.widget.FrameLayout room = new android.widget.FrameLayout(this);
+        room.addView(info, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER_VERTICAL | Gravity.START));
+        src.addView(room, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         if (MeaningView.applies(l) && !l.results.isEmpty()) src.addView(starButton(l), new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         if (speakable.contains(l.source)) {
             ImageButton say = ui.iconButton(Icons.Kind.SPEAK, ui.sub, getString(R.string.speak_lang, l.source.label));
@@ -960,7 +973,12 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private View cutNote() {
         // typed in the field: anything over the limit; shared or pasted: the whole text, of which the field has the start
         String typed = longText != null ? longText : Text.forReader(input.getText().toString());
-        if (!Text.tooLong(typed)) return null;
+        if (!typed.equals(cutText)) {
+            cutText = typed;
+            cutLong = Text.tooLong(typed);
+            cutLang = null;
+        }
+        if (!cutLong) return null;
         LinearLayout box = column();
         box.setBackground(ui.round(ui.surface, 18));
         box.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(12));
@@ -968,10 +986,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         t.setText(getString(R.string.text_cut, Text.MAX_LEN));
         t.setLineSpacing(0, 1.2f);
         box.addView(t);
-        // the reader's own test of the language (a Persian text is not offered to it: it would be turned away)
+        // the reader's own test of the language (a Persian text is not offered to it: it would be turned away);
+        // once the word lists are there (the page is drawn again then), and once per text
         Words de = Lexicon.words(Lang.DE), en = Lexicon.words(Lang.EN);
-        Lang lang = Reading.language(typed, w -> de != null && de.known(w), w -> en != null && en.known(w));
-        if (lang == Lang.DE || lang == Lang.EN) {
+        if (cutLang == null && de != null && en != null) {
+            Lang found = Reading.language(typed, de::known, en::known);
+            cutLang = found == null ? Lang.FA : found;          // (FA: no reader for it)
+        }
+        if (cutLang == Lang.DE || cutLang == Lang.EN) {
             TextView open = ui.pill(getString(R.string.text_cut_reader), false);
             open.setOnClickListener(Ui.once(v -> {
                 hideKeyboard();
@@ -2281,8 +2303,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         row.setPadding(ui.dp(18), ui.dp(12), ui.dp(18), ui.dp(6));
         boolean guess = flow.isOfflineGuess(l);
         TextView label = ui.line(13, ui.sub, Ui.MEDIUM);
-        label.setText(!guess ? R.string.showing_results_for
-                : flow.guessWithoutInternet() ? R.string.offline_closest : R.string.service_closest);
+        int why = flow.guessReason();
+        label.setText(!guess ? R.string.showing_results_for : why == LookupFlow.GUESS_OFFLINE ? R.string.offline_closest
+                : why == LookupFlow.GUESS_NOTHING ? R.string.service_nothing_closest : R.string.service_closest);
         label.setSingleLine(false);
         row.addView(label);
         TextView word = ui.text(18, ui.accent, Ui.MEDIUM);
@@ -2780,6 +2803,9 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                         c.removeView(line);
                         c.addView(withSay(terms, terms.getText().toString(), r.lang), at, linePars);
                     }
+                    // the link is gone: TalkBack goes on with the whole list
+                    terms.post(() -> terms.performAccessibilityAction(
+                            android.view.accessibility.AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null));
                 });
                 c.addView(all, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             }

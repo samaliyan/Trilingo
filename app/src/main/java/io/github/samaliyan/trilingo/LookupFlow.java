@@ -105,7 +105,7 @@ final class LookupFlow {
     private String exactKey = "";
     /** The dictionary's closest word shown without internet in place of an unknown typed word, or null. */
     private Lookup offlineGuess;
-    private boolean guessNoInternet;
+    private int guessReason;
 
     /** The field's text changed (typed, cleared): looked up 400 ms after the last key press. */
     void textChanged() {
@@ -159,10 +159,13 @@ final class LookupFlow {
         return l != null && l == offlineGuess;
     }
 
-    /** The closest word was shown because there is no internet (else: the service did not answer). */
-    boolean guessWithoutInternet() {
-        return guessNoInternet;
+    /** Why the closest word was shown: {@link #GUESS_OFFLINE}, {@link #GUESS_NOTHING} or {@link #GUESS_NO_ANSWER}. */
+    int guessReason() {
+        return guessReason;
     }
+
+    /** No internet; the service answered with nothing for the text (a name, a typo); the service did not answer. */
+    static final int GUESS_OFFLINE = 0, GUESS_NOTHING = 1, GUESS_NO_ANSWER = 2;
 
     /** The text asked for as typed ("Search instead"), "" for none: kept over a rotation. */
     String exactKey() {
@@ -332,7 +335,7 @@ final class LookupFlow {
                 if (shownNow == null) shownNow = Lexicon.resolver().offline(prep, true, System.currentTimeMillis());
                 if (shownNow == null && near != null) {
                     offlineGuess = near;
-                    guessNoInternet = noInternet(x);
+                    guessReason = noInternet(x) ? GUESS_OFFLINE : x != null && x.emptyAnswer() ? GUESS_NOTHING : GUESS_NO_ANSWER;
                     host.showLookup(near, f == null, true, false);
                     shownFor = Text.key(q);
                     return;
