@@ -41,7 +41,11 @@ final class PluralDrill {
             if (w == null) continue;
             String clean = Text.clean(w);
             for (String a : new String[]{"der ", "die ", "das "}) if (clean.startsWith(a)) clean = clean.substring(4);
-            if (clean.isEmpty() || clean.contains(" ") || !Character.isUpperCase(clean.charAt(0))) continue;
+            if (clean.isEmpty() || clean.contains(" ")) continue;
+            // the levels' lists are in small letters ("abendessen"): the word as the word list writes it
+            // ("Abendessen"); a verb or an adjective stays small ("essen", "schnell") and is left out
+            if (!Character.isUpperCase(clean.charAt(0)) && used != null) clean = used.canonical(clean);
+            if (!Character.isUpperCase(clean.charAt(0))) continue;
             Nouns.Info info = nouns.exact(clean);
             if (info == null || info.pluralOnly || info.genders.size() != 1 || !info.also.isEmpty() || !info.noun.equals(clean)) continue;
             String plural = info.plural();

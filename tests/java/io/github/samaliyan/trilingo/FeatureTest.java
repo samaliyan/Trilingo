@@ -811,6 +811,13 @@ public class FeatureTest {
         eq(1L, got.stream().filter(x -> x.contains(" Haus ")).count(), "each noun once");
         eq(0, PluralDrill.items(Arrays.asList("Milch"), nouns, null, 9).size() - 1, "without the list, the dictionary plural Milche comes");
         eq(2, PluralDrill.items(Arrays.asList("Haus", "Frau", "Tisch"), nouns, used, 2).size(), "max");
+        // the levels' lists are in small letters: a noun in them is asked as the word list writes it, a verb is not
+        List<String> small = new ArrayList<>();
+        for (PluralDrill.Item i : PluralDrill.items(Arrays.asList("abendessen", "essen", "schnell", "tisch"), nouns, used, 9)) small.add(i.noun);
+        ok(small.contains("Abendessen") && small.contains("Tisch"), "small letters: nouns found " + small);
+        ok(!small.contains("Essen") && !small.contains("Schnell"), "small letters: no verb, no adjective " + small);
+        Levels lv = Levels.read(new FileInputStream(A + "levels_de.txt"));
+        ok(PluralDrill.items(lv.words("A1"), nouns, used, 10).size() == 10, "a new learner (nothing saved) has A1 nouns to practise");
         PluralDrill.Item haus = new PluralDrill.Item("Haus", "das", "Häuser");
         eq(PluralDrill.RIGHT, PluralDrill.check("Häuser", haus), "right");
         eq(PluralDrill.RIGHT, PluralDrill.check(" die Häuser ", haus), "with die");

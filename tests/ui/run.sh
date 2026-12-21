@@ -9,6 +9,14 @@ SPEC="${2:-all}"
 cd "$(dirname "$0")"
 OUT="$PWD/out"; rm -rf "$OUT"; mkdir -p "$OUT"
 PKG=io.github.samaliyan.trilingo
+# Every adb call with a time limit: an emulator that hangs (it does not stop, it stops answering) kept a call
+# waiting until the job's limit of an hour. (Calls already under "timeout N adb" run adb itself.)
+adb() {
+  case "${1:-}" in
+    install|uninstall) timeout 300 command adb "$@" ;;
+    *) timeout 120 command adb "$@" ;;
+  esac
+}
 APK=../../app/build/outputs/apk/release/app-release.apk
 FAILS=0
 log() { echo "[ui] $*" | tee -a "$OUT/report.txt"; }
@@ -263,6 +271,8 @@ seed_explanations_english() {
 log "API $API · $SPEC: $PARTS"
 adb install -r "$APK" || { echo "install failed"; exit 1; }
 timeout 30 adb logcat -c
+# the app drawn with OpenGL, not the emulator's slow software Vulkan (the workflow also starts it without Vulkan)
+[ "$API" -ge 29 ] && adb shell setprop debug.hwui.renderer skiagl
 adb shell settings put global window_animation_scale 0
 
 # 1. First start: the introduction (4 pages and the learning profile), then the main screen, keyboard down

@@ -19,6 +19,7 @@
 - **A word only spelled by the sound is not translated**: a word no list knows, which the service only wrote again in another language's letters (kumm → "cum", with a Persian guess), now shows the closest German word ("Showing results for komm", other spellings under it). The small window says "No translation found" instead of the guess.
 - **Fixes in looking up words**: a Persian word that is plural already stays as it is (Informationen: اطلاعات, not اطلاعات‌ها; Zeiten: اوقات). German nouns the word list lacks are no longer taken for a sound guess (Kondor is not "Condom"). A noun itself keeps its meaning (der Lauf: دویدن) and Heute at the start of a sentence stays heute. A plural whose Persian is a verb no longer shows a noun's base form over it.
 - wehtun and krankschreiben are separable verbs: es tut weh, hat wehgetan; sie schreibt ihn krank, hat krankgeschrieben.
+- **The Plurals drill works for a new learner**: with no German nouns saved yet it said "No German nouns to practise yet", because the nouns of your level were skipped (the level lists are written in small letters). It now asks the nouns of your level (342 at A1), as the word list writes them (abendessen → das Abendessen); verbs and adjectives stay out (essen, schnell).
 - The "New folder" and folder lists close with their screen when the phone is turned (no leaked window).
 
 ## 1.99 — 2026-12-21

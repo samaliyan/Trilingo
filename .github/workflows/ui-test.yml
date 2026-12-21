@@ -172,6 +172,8 @@ jobs:
           done
           exit 1
 
+      # -feature -Vulkan: the app's screens are drawn with OpenGL. With the emulator's software Vulkan, Android 14
+      # crawled (typing lost letters) and the emulator often stopped by itself right after the first screen.
       - name: Run on emulator
         id: run1
         continue-on-error: true
@@ -181,7 +183,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_4
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8 -feature -Vulkan
           disable-animations: true
           script: bash tests/ui/run.sh ${{ matrix.api }} $(echo ${{ matrix.shard }} | tr + ,)
 
@@ -190,6 +192,9 @@ jobs:
       - name: Clear the stopped emulator
         if: steps.run1.outcome == 'failure' && hashFiles('tests/ui/out/emulator_gone') != ''
         run: |
+          # why it stopped, if the machine says: its memory, and the kernel's "out of memory" kills
+          echo "== cores: $(nproc)"; free -m || true
+          sudo dmesg 2>/dev/null | grep -iE "out of memory|killed process|oom-kill|segfault|qemu" | tail -n 15 || true
           pkill -9 -f qemu-system || true
           adb kill-server || true
           sleep 3
@@ -203,7 +208,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_4
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8 -feature -Vulkan
           disable-animations: true
           script: RETRY=1 bash tests/ui/run.sh ${{ matrix.api }} $(echo ${{ matrix.shard }} | tr + ,)
 
@@ -253,8 +258,8 @@ jobs:
             for d in "$@"; do
               name=$(head -n1 "$d/shard.txt" 2>/dev/null | tr ',' '-'); name=${name:-$(basename "$d")}
               mkdir -p "$R/$name"; cp -r "$d/." "$R/$name/"
-              { echo "===== $name"; cat "$d/report.txt" 2>/dev/null; } >> "$R/report.txt"
-              { echo "===== $name"; cat "$d/crash.txt" 2>/dev/null; } >> "$R/crash.txt"
+              { echo "===== $name"; cat "$d/report.txt" 2>/dev/null || true; } >> "$R/report.txt"
+              { echo "===== $name"; cat "$d/crash.txt" 2>/dev/null || true; } >> "$R/crash.txt"
             done
             grep -E '^=====|FAIL' "$R/report.txt" > "$R/fails.txt" || true
             git checkout -q --orphan "ui-results-$api"
