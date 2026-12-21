@@ -33,6 +33,14 @@ on:
         description: 'UI only: the Android versions, as a list ([26, 34] both, [34] only Android 14)'
         type: string
         default: '[26, 34]'
+      runner:
+        description: 'UI only: the test machine (ubuntu-latest, ubuntu-24.04)'
+        type: string
+        default: ubuntu-latest
+      gpu:
+        description: 'UI only: how the emulator draws (swiftshader_indirect, guest, swangle_indirect)'
+        type: string
+        default: swiftshader_indirect
       sentences:
         description: 'Check only: sentence set (lang, sentence, correction, kind; tab-separated)'
         type: string
@@ -126,7 +134,7 @@ jobs:
   ui:
     needs: [plan, build]
     name: ui (${{ matrix.api }}, ${{ matrix.shard }})
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
@@ -188,7 +196,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_4
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8 -feature -Vulkan
+          emulator-options: -no-window -gpu ${{ inputs.gpu || 'swiftshader_indirect' }} -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8 -feature -Vulkan
           disable-animations: true
           script: bash tests/ui/run.sh ${{ matrix.api }} $(echo ${{ matrix.shard }} | tr + ,)
 
@@ -200,6 +208,7 @@ jobs:
           # why it stopped, if the machine says: its memory, and the kernel's "out of memory" kills
           echo "== cores: $(nproc)"; free -m || true
           sudo dmesg 2>/dev/null | grep -iE "out of memory|killed process|oom-kill|segfault|qemu" | tail -n 15 || true
+          echo "== the phone's last log lines"; tail -n 120 tests/ui/out/logcat_last.txt || true
           pkill -9 -f qemu-system || true
           adb kill-server || true
           sleep 3
@@ -213,13 +222,14 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_4
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8 -feature -Vulkan
+          emulator-options: -no-window -gpu ${{ inputs.gpu || 'swiftshader_indirect' }} -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8 -feature -Vulkan
           disable-animations: true
           script: RETRY=1 bash tests/ui/run.sh ${{ matrix.api }} $(echo ${{ matrix.shard }} | tr + ,)
 
       - name: The test failed
         if: steps.run1.outcome == 'failure' && steps.run2.outcome != 'success'
         run: |
+          if [ -f tests/ui/out/logcat_last.txt ]; then echo "== the phone's last log lines"; tail -n 120 tests/ui/out/logcat_last.txt; fi
           echo "The test failed (see the step above and tests/ui/out/report.txt in the results)."
           exit 1
 
