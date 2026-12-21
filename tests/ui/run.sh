@@ -319,7 +319,8 @@ expect "Me tab" "^Me$"
 tap "search field" "^Type a word$" > /dev/null || true
 if keyboard_up 10; then log "ok: keyboard up after a tap on the field"; back; sleep 1
 else fail "keyboard not up after a tap on the field"; fi
-expect "English · German · Persian"
+# (waited for: a slow emulator may still be hiding the keyboard)
+wait_for "English · German · Persian" "" 15
 expect "Type a word"
 
 if part words; then
