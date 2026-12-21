@@ -1,5 +1,7 @@
 """find_node.py UI.xml LABEL [REGEX] [left:N]
 Prints "x y" (centre) of the first node whose text or content-desc equals LABEL (or matches REGEX);
+LABEL "@id/NAME" (no REGEX): the first node whose resource-id ends in ":id/NAME" (a view of the app's widget,
+whose host view on the home screen may carry the same words as one of its views);
 with left:N, N pixels right of the node's left edge instead of its centre (a word at the start of a text);
 with top:N (after left:N), N pixels below the node's top instead of its middle (the first line of a paragraph)."""
 import re, sys, xml.etree.ElementTree as ET
@@ -11,9 +13,13 @@ def main():
         root = ET.parse(path).getroot()
     except Exception:
         return
+    rid = label[4:] if label.startswith('@id/') and not rx else None
     for n in root.iter('node'):
-        vals = [n.get('text') or '', n.get('content-desc') or '']
-        ok = any((rx.search(v) if rx else v == label) for v in vals if v)
+        if rid:
+            ok = (n.get('resource-id') or '').endswith(':id/' + rid)
+        else:
+            vals = [n.get('text') or '', n.get('content-desc') or '']
+            ok = any((rx.search(v) if rx else v == label) for v in vals if v)
         if ok:
             m = re.match(r'\[(\d+),(\d+)\]\[(\d+),(\d+)\]', n.get('bounds', ''))
             if m:

@@ -1609,7 +1609,7 @@ if scroll_to "Add widget to home screen" "" quiet; then
     adb shell input swipe 900 1200 150 1200 300
     shot 22b_home_screen_widget_page2 2
   fi
-  if tap "Translate" "^Translate$"; then
+  if tap "@id/hint"; then
     # 1.10: a small translate window right on the home screen
     shot 23_opened_from_widget 2.5
     expect "translate window" "^(Copy text, or type here|Open in Trilingo)$"
@@ -1622,7 +1622,7 @@ if scroll_to "Add widget to home screen" "" quiet; then
     if [ -z "$(nfind "Translate" "^Translate$")" ]; then adb shell input swipe 900 1200 150 1200 300; sleep 2; fi
     shot 23a_home_after_update 1
     wait_for "widget after update" "^Translate$" 20
-    if tap "Translate" "^Translate$"; then
+    if tap "@id/hint"; then
       shot 23b_widget_after_update 2
       expect "translate window after update" "^(Copy text, or type here|Open in Trilingo)$"
       back
@@ -1634,7 +1634,7 @@ if scroll_to "Add widget to home screen" "" quiet; then
         scroll_to "widget opens the app (setting)" "^Trilingo$" && log "ok: sees 'widget opens the app (setting)'"
         adb shell input keyevent KEYCODE_HOME; sleep 2
         if [ -z "$(nfind "Translate" "^Translate$")" ]; then adb shell input swipe 900 1200 150 1200 300; sleep 2; fi
-        if tap "Translate" "^Translate$"; then
+        if tap "@id/hint"; then
           shot 23c_widget_opens_app 2.5
           wait_for "app from the widget" "^Type a word$" 10
           expect_not "no small window" "^(Copy text, or type here|Open in Trilingo)$"
