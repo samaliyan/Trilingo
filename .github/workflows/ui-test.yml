@@ -11,6 +11,7 @@ name: UI test (emulator)
 # ui-results-<api>, one folder per shard.
 #   gh api -X POST repos/samaliyan/Trilingo/actions/workflows/ui-test.yml/dispatches -f ref=<branch> -f inputs[job]=ui
 #   … -f inputs[parts]=class,import
+#   … -f inputs[parts]=class -f "inputs[apis]=[34]"     (Android 14 only)
 #
 # Run with job = audit instead (by hand only), it runs the live lookup audit (tools/audit): about 600 words looked
 # up through the app's own pure-Java pipeline with Google Translate, about one request a second, stopping after
@@ -28,6 +29,10 @@ on:
         description: 'UI only: empty for the whole test (in parallel shards), or parts of tests/ui/run.sh, each on its own emulator (class,import) or several on one (saved+drills)'
         type: string
         default: ''
+      apis:
+        description: 'UI only: the Android versions, as a list ([26, 34] both, [34] only Android 14)'
+        type: string
+        default: '[26, 34]'
       sentences:
         description: 'Check only: sentence set (lang, sentence, correction, kind; tab-separated)'
         type: string
@@ -126,7 +131,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [26, 34]
+        api: ${{ fromJSON(inputs.apis || '[26, 34]') }}
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4

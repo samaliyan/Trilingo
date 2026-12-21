@@ -32,6 +32,7 @@ emulator_gone() {
   local k
   for k in 1 2 3; do [ "$(timeout 10 adb get-state 2>/dev/null)" = device ] && return 0; sleep 5; done
   log "FAIL: the emulator stopped (no device): the rest of this part is not run" >&2
+  tail -n 300 "$OUT/logcat_live.txt" > "$OUT/logcat_last.txt" 2>/dev/null
   touch "$OUT/emulator_gone"
   kill -TERM $$ 2>/dev/null
   exit 3
@@ -272,6 +273,9 @@ seed_explanations_english() {
 log "API $API · $SPEC: $PARTS"
 adb install -r "$APK" || { echo "install failed"; exit 1; }
 timeout 30 adb logcat -c
+# the phone's log as it goes, kept in out/: when the emulator stops by itself, its last lines say what it was doing
+"$ADB_BIN" logcat -v time > "$OUT/logcat_live.txt" 2>&1 &
+LOGCAT_PID=$!
 # the app drawn with OpenGL, not the emulator's slow software Vulkan (the workflow also starts it without Vulkan)
 [ "$API" -ge 29 ] && adb shell setprop debug.hwui.renderer skiagl
 adb shell settings put global window_animation_scale 0
@@ -2524,5 +2528,6 @@ fi  # part update
 
 rm -f "$OUT/.ui.xml"
 
+kill "$LOGCAT_PID" 2>/dev/null
 log "failures: $FAILS"
 [ "$FAILS" -eq 0 ]
