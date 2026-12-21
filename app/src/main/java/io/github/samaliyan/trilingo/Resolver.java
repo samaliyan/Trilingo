@@ -248,6 +248,24 @@ final class Resolver {
         return null;
     }
 
+    /**
+     * The built-in dictionary's entry of an inflected word's base form, for when no answer came from the internet
+     * (habe → haben, Häuser → Haus, went → go, رفتم → رفتن), or null. The word's language is the one chosen, else
+     * the one the word lists read it as; only a base form the dictionary has, in that language.
+     */
+    Lookup offlineBase(String text, Lang forced, long now) {
+        String q = Text.clean(text);
+        if (q.isEmpty() || q.contains(" ")) return null;
+        Lang l = forced != null ? forced : Text.hasPersian(q) ? Lang.FA : guess(q);
+        if (l == null) return null;
+        for (String b : bases(q, l)) {
+            if (b.equalsIgnoreCase(q)) continue;
+            Lookup d = l == Lang.FA ? Dict.persian(b, enDict, deDict, now) : Dict.choose(b, l, true, now, enDict, deDict, en, de);
+            if (d != null && d.source == l) return d;
+        }
+        return null;
+    }
+
     /** A number in the two other languages: the word, and the ordinal as a second form. */
     static Lookup number(long n, Lang source, long now) {
         List<Lookup.Result> rs = new ArrayList<>();

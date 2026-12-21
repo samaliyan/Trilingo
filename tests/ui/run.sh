@@ -1412,6 +1412,12 @@ if [ -n "$(nfind "From the built-in dictionary")" ]; then
   shot 12b_offline_dictionary 1
   expect "Fenster" "Fenster"
   log "ok: offline dictionary answered"
+  # 1.96: an inflected form offline shows its base form's entry, said so (not "the closest word")
+  clear_field
+  type_text "ging"
+  wait_for "form of, offline" "^No internet\. “ging” is a form of:$" 10
+  expect "gehen, offline" "^gehen$"
+  shot 12c_offline_form 1
 elif [ -n "$(nfind "PERSIAN")" ]; then
   log "offline dictionary: this emulator stayed online (answered by the service)"
 else

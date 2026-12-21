@@ -38,6 +38,7 @@ public final class ResolveTest {
         compounds();
         prepare();
         bases();
+        offlineBase();
         persianVerbs();
         meaningChain();
         namePicture();
@@ -228,6 +229,24 @@ public final class ResolveTest {
         eq("Schmeterling", p.text, "a typo in a whole word is left for the spelling suggestion");
         ok(r.isWord(Lang.DE, "Haus"), "a word is a word");
         ok(!r.isWord(Lang.DE, "xqzvbn"), "nonsense is not");
+    }
+
+    /** 1.96: without internet an inflected form shows its base form's entry (habe → haben), said so. */
+    static void offlineBase() {
+        String[][] cases = {{"habe", "haben", "DE"}, {"ging", "gehen", "DE"}, {"Häuser", "Haus", "DE"}, {"Kindern", "Kind", "DE"},
+                {"machst", "machen", "DE"}, {"went", "go", "EN"}, {"children", "child", "EN"},
+                {"رفتم", "رفتن", "FA"}, {"کتاب‌ها", "کتاب", "FA"}};
+        for (String[] c : cases) {
+            Lookup l = r.offlineBase(c[0], null, 0);
+            eq(c[1], l == null ? null : Text.clean(l.query), "offline base of " + c[0]);
+            eq(c[2], l == null ? null : l.source.name(), "offline base language of " + c[0]);
+        }
+        // chosen language: an English form read as English, though German has a word like it
+        Lookup kinder = r.offlineBase("Kinder", Lang.DE, 0);
+        eq("Kind", kinder == null ? null : Text.clean(kinder.query), "offline base of Kinder as German");
+        eq(null, r.offlineBase("quokka", null, 0), "no base for an unknown word");
+        eq(null, r.offlineBase("rufe an", null, 0), "no base for two words");
+        eq(null, r.offlineBase("", null, 0), "no base for nothing");
     }
 
     static void bases() {

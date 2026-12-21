@@ -2304,7 +2304,13 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         boolean guess = flow.isOfflineGuess(l);
         TextView label = ui.line(13, ui.sub, Ui.MEDIUM);
         int why = flow.guessReason();
-        label.setText(!guess ? R.string.showing_results_for : why == LookupFlow.GUESS_OFFLINE ? R.string.offline_closest
+        String typed = Text.clean(input.getText().toString());
+        if (guess && flow.guessIsBase() && !typed.isEmpty()) {
+            // habe → haben: "“habe” is a form of:", not a typo's closest word
+            label.setText(getString(why == LookupFlow.GUESS_OFFLINE ? R.string.offline_form
+                    : why == LookupFlow.GUESS_NOTHING ? R.string.service_nothing_form : R.string.service_form, typed));
+            Ui.bidi(label);
+        } else label.setText(!guess ? R.string.showing_results_for : why == LookupFlow.GUESS_OFFLINE ? R.string.offline_closest
                 : why == LookupFlow.GUESS_NOTHING ? R.string.service_nothing_closest : R.string.service_closest);
         label.setSingleLine(false);
         row.addView(label);
@@ -2314,7 +2320,6 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         wp.topMargin = ui.dp(2);
         row.addView(word, wp);
-        String typed = Text.clean(input.getText().toString());
         if (!typed.isEmpty() && !Text.key(typed).equals(Text.key(l.query))) {
             TextView instead = ui.line(14, ui.accent, Ui.MEDIUM);
             instead.setText(getString(R.string.search_instead, typed));

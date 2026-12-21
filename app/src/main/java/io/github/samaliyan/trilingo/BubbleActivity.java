@@ -41,6 +41,8 @@ public final class BubbleActivity extends Activity {
     private boolean voiceAnswered;
     /** The translation shown, so it gets its speakers once the voice has answered. */
     private Lookup shown;
+    /** Its heading when not "From German" (null: that one). */
+    private String shownHead;
     private EditText input;
     private ProgressBar busy;
     private LinearLayout results;
@@ -165,7 +167,7 @@ public final class BubbleActivity extends Activity {
     private final Runnable voiceReady = () -> {
         if (isDestroyed()) return;
         voiceAnswered = true;
-        if (shown != null) show(shown);
+        if (shown != null) show(shown, shownHead);
     };
 
     @Override protected void onNewIntent(Intent intent) {
@@ -279,7 +281,11 @@ public final class BubbleActivity extends Activity {
                     if (save) keep(res);            // not while the word is still being typed
                 } else if (first == null) {
                     Lookup any = Lexicon.resolver().offline(prep, true, System.currentTimeMillis());
+                    // no answer and an inflected form (habe, Häuser, went): its base form's entry, said so
+                    Lookup base = any == null && res == null && prep.number < 0
+                            ? Lexicon.resolver().offlineBase(q, prep.source, System.currentTimeMillis()) : null;
                     if (any != null) show(any);
+                    else if (base != null) show(base, getString(R.string.form_of, Text.clean(base.query), base.source.label));
                     else message(res == null ? getString(R.string.error_service) : getString(R.string.bubble_unknown));
                 }
             });
@@ -302,10 +308,16 @@ public final class BubbleActivity extends Activity {
     }
 
     private void show(Lookup l) {
+        show(l, null);
+    }
+
+    /** As above; {@code head} (not null) in place of "From German" (the base form of the typed word). */
+    private void show(Lookup l, String head) {
         shown = l;
+        shownHead = head;
         results.removeAllViews();
         TextView from = ui.line(12, ui.sub, Ui.MEDIUM);
-        from.setText(getString(R.string.from_lang, l.source.label));
+        from.setText(head != null ? head : getString(R.string.from_lang, l.source.label));
         from.setPadding(0, ui.dp(10), 0, ui.dp(2));
         results.addView(from);
         // only the languages chosen in Settings (Translations shown)

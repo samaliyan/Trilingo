@@ -106,6 +106,8 @@ final class LookupFlow {
     /** The dictionary's closest word shown without internet in place of an unknown typed word, or null. */
     private Lookup offlineGuess;
     private int guessReason;
+    /** The guess is the base form of the typed word (habe → haben), not the closest word to a typo. */
+    private boolean guessIsBase;
 
     /** The field's text changed (typed, cleared): looked up 400 ms after the last key press. */
     void textChanged() {
@@ -162,6 +164,11 @@ final class LookupFlow {
     /** Why the closest word was shown: {@link #GUESS_OFFLINE}, {@link #GUESS_NOTHING} or {@link #GUESS_NO_ANSWER}. */
     int guessReason() {
         return guessReason;
+    }
+
+    /** True when the closest word shown is the base form of the typed word (habe → haben), not a typo's fix. */
+    boolean guessIsBase() {
+        return guessIsBase;
     }
 
     /** No internet; the service answered with nothing for the text (a name, a typo); the service did not answer. */
@@ -308,12 +315,19 @@ final class LookupFlow {
             if (r0IsOnDevice(res) && (instant != null || echoes(res) || Lexicon.resolver().offline(prep, true, 0) != null)) res = null;
             // Without an answer (no internet) a misspelt word is not lost: the built-in dictionary's entry
             // for the closest word, shown as "Showing results for".
+            // An inflected form (habe, ging, Häuser, went) is no typo: the entry of its base form, said so.
             Lookup nearOffline = null;
+            boolean nearIsBase = false;
             if (!exact && res == null && instant == null && prep.number < 0 && Lexicon.resolver().offline(prep, true, 0) == null) {
-                List<Spelling.Candidate> c = Lexicon.spellings(query, f, 1);
-                if (!c.isEmpty()) nearOffline = Lexicon.dictionary(c.get(0).word, f, true, System.currentTimeMillis());
+                nearOffline = Lexicon.resolver().offlineBase(query, f, System.currentTimeMillis());
+                nearIsBase = nearOffline != null;
+                if (nearOffline == null) {
+                    List<Spelling.Candidate> c = Lexicon.spellings(query, f, 1);
+                    if (!c.isEmpty()) nearOffline = Lexicon.dictionary(c.get(0).word, f, true, System.currentTimeMillis());
+                }
             }
             final Lookup near = nearOffline;
+            final boolean nearBase = nearIsBase;
             final Lookup r = res;
             final Engine.Failure x = fail;
             final boolean fixedWord = corrected;
@@ -335,6 +349,7 @@ final class LookupFlow {
                 if (shownNow == null) shownNow = Lexicon.resolver().offline(prep, true, System.currentTimeMillis());
                 if (shownNow == null && near != null) {
                     offlineGuess = near;
+                    guessIsBase = nearBase;
                     guessReason = noInternet(x) ? GUESS_OFFLINE : x != null && x.emptyAnswer() ? GUESS_NOTHING : GUESS_NO_ANSWER;
                     host.showLookup(near, f == null, true, false);
                     shownFor = Text.key(q);
