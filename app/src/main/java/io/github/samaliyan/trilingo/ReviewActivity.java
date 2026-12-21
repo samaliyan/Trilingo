@@ -127,7 +127,12 @@ public final class ReviewActivity extends Activity {
      */
     static int dueFromHome(Store store, Notebook nb, List<Lookup> recent, long now) {
         String sc = savedScope(store, nb);
-        return nb.due(scopeFolder(sc), scopeLang(sc), sc.startsWith("folder:") ? null : recent, now, Integer.MAX_VALUE).size();
+        return nb.due(scopeFolder(sc), scopeLang(sc), recentFor(sc, recent), now, Integer.MAX_VALUE).size();
+    }
+
+    /** The recent words a review of the scope {@code sc} takes: none for one folder (only its saved words). */
+    static List<Lookup> recentFor(String sc, List<Lookup> recent) {
+        return sc.startsWith("folder:") ? null : recent;
     }
 
     /**
@@ -263,7 +268,9 @@ public final class ReviewActivity extends Activity {
         boolean any = more > 0 || (hardOnly() ? !nb.hardDue(folder(), Long.MAX_VALUE, 1).isEmpty()
                 : !nb.due(folder(), lang(), recent(), Long.MAX_VALUE, 1).isEmpty());
         TextView t = ui.text(22, ui.text, Ui.MEDIUM);
+        // (opened with nothing due, a word came due meanwhile, as after the grammar questions: it says so)
         t.setText(finished ? getResources().getQuantityString(R.plurals.reviewed_n, done, done)
+                : more > 0 ? getResources().getQuantityString(R.plurals.hub_due_words, more, more)
                 : getString(any ? R.string.hub_caught_up : R.string.review_nothing));
         t.setGravity(Gravity.CENTER);
         t.setPadding(ui.dp(16), ui.dp(40), ui.dp(16), 0);
@@ -276,7 +283,7 @@ public final class ReviewActivity extends Activity {
         if (more == 0 && any) {
             if (finished) line(c, getString(R.string.hub_caught_up), ui.accent, ui.dp(16));
             // when the next words come (the hard words: whenever they are due, no forecast of their own)
-            if (!hardOnly()) line(c, nextText(this, nb.forecast(folder(), lang(), now, 7)), ui.sub, ui.dp(finished ? 4 : 10));
+            if (!hardOnly()) line(c, nextText(this, nb.forecast(folder(), lang(), recent(), now, 7)), ui.sub, ui.dp(finished ? 4 : 10));
         }
         int learned = nb.learned();
         line(c, getResources().getQuantityString(R.plurals.learned_n, learned, learned), ui.sub, ui.dp(10));

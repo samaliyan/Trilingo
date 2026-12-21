@@ -2,7 +2,7 @@
 
 ## 1.95 — 2026-12-21
 
-- **Practice starts with Today**: the top of the Practice tab says what is due, "16 words to review · 3 grammar questions", with one button to start. When nothing is due it says "All caught up" and when the next words come ("Next: 5 later today, 12 tomorrow"), with Extra practice for words that are not due yet.
+- **Practice starts with Today**: the top of the Practice tab says what is due, "16 words to review · 3 grammar questions", with one button to start. When nothing is due it says "All caught up" and when the next words come ("Next: 5 later today, 12 tomorrow"), with Extra practice for words that are not due yet. When review is set to one folder or one language and that has nothing due, "Review all words · 12" reviews the words due elsewhere.
 - **The Practice tab in groups**: My mistakes with its number, then the drills as tiles in four groups (Words, Listening and speaking, Reading and writing, Grammar) and the tools last (your own texts, phrases, letters). The tab is shorter, every drill has its own icon, and Say it is left out on phones that cannot listen.
 - **A number on the Practice tab**: how many words and grammar questions are due, on every screen with the tab bar.
 - **The end of a review shows the way on**: with words still due, "Continue · 30 more due" comes first and "Stop for now" second; with none, "All caught up", when the next words come, Done, and Extra practice. It also says how many were right the first time.

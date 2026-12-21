@@ -41,6 +41,7 @@ public final class WidgetProvider extends AppWidgetProvider {
 
     /** Redraws every widget of the app: the search widgets and the Word cards (saved words changed too). */
     static void updateAll(Context c) {
+        DueCount.changed(c);                     // the same changes move the number due on the Practice tab
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         if (m == null) return;
         int[] ids = m.getAppWidgetIds(new ComponentName(c, WidgetProvider.class));

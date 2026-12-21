@@ -567,7 +567,7 @@
     <string name="hub_listen_speak">Listening and speaking</string>
     <string name="hub_read_write">Reading and writing</string>
     <string name="hub_tools">Tools</string>
-    <string name="hub_mistakes_counts">%1$s · %2$d grammar</string>
+    <string name="hub_review_all">Review all words · %1$d</string>
     <string name="hub_mistakes_none">Nothing to fix right now.</string>
     <string name="tile_listen_write_note">Hear it, write it down.</string>
     <string name="tile_listening_note">Hear a sentence, choose its meaning.</string>
@@ -592,7 +592,10 @@
     <string name="drill_none_verbs">This drill uses your saved verbs and the verbs of your level. Save a few verbs with the star in Translate, or learn some in Learn.</string>
     <string name="drill_none_words">This drill uses your saved words and the words of your level. Save a few words with the star in Translate, or learn some in Learn.</string>
     <string name="drill_none_open">Open Translate</string>
-    <string name="learn_step_review_words">Review · %1$d words</string>
+    <plurals name="learn_step_review_words">
+        <item quantity="one">Review · %d word</item>
+        <item quantity="other">Review · %d words</item>
+    </plurals>
     <string name="learn_step_review_grammar">Review · grammar: %1$d</string>
 
     <!-- Review -->

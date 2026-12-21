@@ -520,7 +520,7 @@ public final class LearnActivity extends Activity {
                 case LearnPath.REVIEW:
                     text = s.done ? getString(R.string.learn_step_review_done)
                             : reviewWords > 0 && grammarQuestions > 0 ? getString(R.string.learn_step_review, reviewWords, grammarQuestions)
-                            : reviewWords > 0 ? getString(R.string.learn_step_review_words, reviewWords)
+                            : reviewWords > 0 ? getResources().getQuantityString(R.plurals.learn_step_review_words, reviewWords, reviewWords)
                             : getString(R.string.learn_step_review_grammar, grammarQuestions);
                     break;
                 default:
@@ -945,7 +945,7 @@ public final class LearnActivity extends Activity {
      * or not) and the words of the learner's level ({@link #entries}), each once. A level word not met yet is
      * only borrowed ({@link Course#visitor}): Learn still introduces it in its unit.
      */
-    private List<Course.WordState> drillPool() {
+    private List<Course.WordState> drillPool(int skill) {
         List<Course.WordState> out = new ArrayList<>();
         java.util.Set<String> keys = new java.util.HashSet<>();
         Dict d = Lexicon.dict(lang());
@@ -955,6 +955,8 @@ public final class LearnActivity extends Activity {
             if (keys.add(s.key())) out.add(s);
         }
         for (Course.Entry e : entries()) {
+            // only what the drill can ask: nouns for the articles, verbs for the verb forms
+            if (skill == Course.ARTICLE && !e.noun || skill == Course.FORM && !e.verb) continue;
             Course.WordState s = course.visitor(lang(), e);
             if (keys.add(s.key())) out.add(s);
         }
@@ -965,7 +967,7 @@ public final class LearnActivity extends Activity {
     private boolean drill(int skill) {
         course.listening = Speech.has(lang());
         // from Practice: every saved word of the language and the level's words; the weak words: those met only
-        List<Course.WordState> extra = drillOnly != NO_DRILL && skill >= 0 ? drillPool() : due(System.currentTimeMillis());
+        List<Course.WordState> extra = drillOnly != NO_DRILL && skill >= 0 ? drillPool(skill) : due(System.currentTimeMillis());
         List<Course.Exercise> ex = course.drill(lang(), skill, extra, entries(), random, 10);
         if (ex.isEmpty()) {
             if (drillOnly != NO_DRILL) noDrill(skill);
@@ -1721,7 +1723,12 @@ public final class LearnActivity extends Activity {
         long now = System.currentTimeMillis();
         int percent = answeredCount == 0 ? 100 : Math.round(100f * right / answeredCount);
         // a drill from Practice is not a lesson of the plan: it changes neither the new words a day nor the level
-        boolean easy = completed && answeredCount > 0 && drillOnly == NO_DRILL && course.finished(lang(), percent, now);
+        // nor does the review step (words already known): it is counted as a lesson of today only
+        boolean easy = false;
+        if (completed && answeredCount > 0 && drillOnly == NO_DRILL) {
+            if (reviewRun) course.counted(lang(), now);
+            else easy = course.finished(lang(), percent, now);
+        }
         if (completed && weakRun) store.setWeakDrillDay(lang(), Store.grammarProgress(this).dayKey(now));
         if (completed && reviewRun) store.setReviewLessonDay(lang(), Store.grammarProgress(this).dayKey(now));
         weakRun = false;

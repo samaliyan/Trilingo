@@ -23,8 +23,13 @@ final class DueCount {
         void dueCounted();
     }
 
-    /** The last count; -1 while nothing has been counted yet in this process. */
-    private static int words = -1, grammar = -1;
+    /**
+     * The last count; -1 while nothing has been counted yet in this process. {@code wordsAll}: the words due in
+     * all of the saved words (the scope "All"), for when the chosen scope has none left.
+     */
+    private static int words = -1, grammar = -1, wordsAll = -1;
+    /** The recent lookups Review takes (already {@link Notebook#reviewable}) as last counted; null: none. */
+    private static List<Lookup> recent;
     private static boolean running, again, waitingForLists;
     private static final Set<Listener> LISTENERS = Collections.newSetFromMap(new WeakHashMap<>());
 
@@ -36,9 +41,32 @@ final class DueCount {
         return grammar;
     }
 
-    /** Words and grammar questions together (the tab's number); -1 while not counted. */
+    static int wordsAll() {
+        return wordsAll;
+    }
+
+    /** The recent lookups that Review takes, as last counted (null: none, or Review does not take them). */
+    static List<Lookup> recent() {
+        return recent;
+    }
+
+    /**
+     * The tab's number, what the Practice tab offers to start: the words due in the chosen scope (in all words
+     * when that scope has none left), and the grammar questions; -1 while not counted.
+     */
     static int total() {
-        return words < 0 ? -1 : words + Math.max(0, grammar);
+        return words < 0 ? -1 : (words > 0 ? words : Math.max(0, wordsAll)) + Math.max(0, grammar);
+    }
+
+    /**
+     * The saved words changed somewhere (a word saved or removed, a review or a lesson answered: the places that
+     * also update the widgets): counted again when a screen shows the numbers. From any thread.
+     */
+    static void changed(Context context) {
+        Context app = context.getApplicationContext();
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+            if (!LISTENERS.isEmpty()) refresh(app);
+        });
     }
 
     /** {@code l} is told of each new count while it is alive (kept weakly: a closed screen is let go). */
@@ -72,10 +100,20 @@ final class DueCount {
         Store store = new Store(app);
         boolean withRecent = store.reviewRecent() && Lexicon.dict(Lang.DE) != null;
         List<Lookup> history = withRecent ? new ArrayList<>(Store.history(app).items()) : null;
-        Net.run(() -> history == null ? null : Notebook.reviewable(history, Lexicon.resolver()::isWord), (recent, err) -> {
+        Net.run(() -> {
+            try {
+                return history == null ? null : Notebook.reviewable(history, Lexicon.resolver()::isWord);
+            } catch (Throwable t) {           // (an Error too) the count goes on without the recent words
+                return null;
+            }
+        }, (found, err) -> {
             running = false;
             long now = System.currentTimeMillis();
-            words = ReviewActivity.dueFromHome(store, Store.notebook(app), err != null ? null : recent, now);
+            recent = err != null ? null : found;
+            Notebook nb = Store.notebook(app);
+            words = ReviewActivity.dueFromHome(store, nb, recent, now);
+            wordsAll = ReviewActivity.savedScope(store, nb).isEmpty() ? words
+                    : nb.due(null, null, recent, now, Integer.MAX_VALUE).size();
             grammar = GrammarReviewActivity.plan(app).size();
             for (Listener l : new ArrayList<>(LISTENERS)) l.dueCounted();
             if (again) refresh(app);

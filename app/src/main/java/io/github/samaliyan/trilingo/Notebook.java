@@ -546,12 +546,24 @@ final class Notebook {
      * languages) shows: "Next: 5 later today, 12 tomorrow" at the end of a review that has nothing left.
      */
     int[] forecast(String folder, Lang lang, long now, int days) {
+        return forecast(folder, lang, null, now, days);
+    }
+
+    /**
+     * As above, with the recent lookups a review takes ({@code recent}, as for {@link #due}): the cards of those
+     * already reviewed come back too, though not saved; with them, every saved word counts (as in {@link #due}).
+     */
+    int[] forecast(String folder, Lang lang, List<Lookup> recent, long now, int days) {
         int[] out = new int[Math.max(0, days)];
         if (out.length == 0) return out;
         long today = Progress.day(now);
+        java.util.Set<String> recentKeys = new java.util.HashSet<>();
+        if (recent != null) for (Lookup l : recent) recentKeys.add(Card.key(l.source, l.query));
         for (Card c : cards.values()) {
-            if (!c.saved || c.back == null || c.back.isEmpty()) continue;
-            if (folder != null && !folder.equals(c.folder) || lang != null && c.lang != lang) continue;
+            if (c.back == null || c.back.isEmpty() || lang != null && c.lang != lang) continue;
+            boolean inScope = c.saved ? (recent != null || folder == null || folder.equals(c.folder))
+                    : recent != null && recentKeys.contains(c.key());
+            if (!inScope) continue;
             long d = Math.max(0, Progress.day(c.due) - today);
             if (d < out.length) out[(int) d]++;
         }

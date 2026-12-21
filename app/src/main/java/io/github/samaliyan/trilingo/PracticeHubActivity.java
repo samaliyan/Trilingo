@@ -31,6 +31,11 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
     private int wordMistakes = -1, grammarMistakes = -1;
     /** Whether the phone has a speech recogniser (asked once): without one, Say it is left out. */
     private Boolean canHear;
+    /** Where the Today card and the My mistakes row are: drawn again alone when their numbers change. */
+    private android.widget.FrameLayout todayBox, mistakesBox;
+    /** The numbers the Today card shows (to draw it again only when they change). */
+    private int shownWords = -2, shownGrammar = -2, shownAll = -2;
+    private boolean resumed;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -51,14 +56,24 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
             recreate();
             return;
         }
+        resumed = true;
         build();                    // the profile may have changed in Me
-        DueCount.refresh(this);     // and the counts (a review done): counted each time the tab comes back
+        // the counts (a review done) are counted again by the tab bar as the screen comes to the front
         countMistakes();
         DataNotice.onResume(this, ui);
     }
 
+    @Override protected void onPause() {
+        super.onPause();
+        resumed = false;
+    }
+
+    /** A new count: the Today card alone is drawn again, when its numbers changed (and only while on the screen). */
     @Override public void dueCounted() {
-        if (!isFinishing() && !isDestroyed()) build();
+        if (!resumed || isFinishing() || isDestroyed() || todayBox == null) return;
+        if (DueCount.words() == shownWords && DueCount.grammar() == shownGrammar && DueCount.wordsAll() == shownAll) return;
+        todayBox.removeAllViews();
+        todayBox.addView(today());
     }
 
     @SuppressWarnings("deprecation")
@@ -82,8 +97,12 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         c.removeAllViews();
         Lang lang = store.learning();
 
-        c.addView(today(), Page.full(ui.dp(4), ui.dp(10)));
-        c.addView(mistakesRow(), Page.full(0, ui.dp(4)));
+        todayBox = new android.widget.FrameLayout(this);
+        todayBox.addView(today());
+        c.addView(todayBox, Page.full(ui.dp(4), ui.dp(10)));
+        mistakesBox = new android.widget.FrameLayout(this);
+        mistakesBox.addView(mistakesRow());
+        c.addView(mistakesBox, Page.full(0, ui.dp(4)));
 
         // words
         List<View> words = new ArrayList<>();
@@ -156,11 +175,15 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
 
     /**
      * Today: "16 words to review · 3 grammar questions" and Start review (the grammar questions follow at the
-     * end of the review); only grammar: its questions at once. Nothing due: "All caught up", when the next words
-     * come, and Extra practice (words not due yet) when there are words at all.
+     * end of the review); only grammar: its questions at once, and Extra practice. Nothing due: "All caught up",
+     * when the next words come, and Extra practice (words not due yet) when there are words at all. The chosen
+     * scope (one language or folder) has nothing left while other words are due: "Review all words · 12".
      */
     private View today() {
-        int words = DueCount.words(), grammar = Math.max(0, DueCount.grammar());
+        int words = DueCount.words(), grammar = Math.max(0, DueCount.grammar()), all = DueCount.wordsAll();
+        shownWords = words;
+        shownGrammar = DueCount.grammar();
+        shownAll = all;
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setBackground(ui.round(ui.accentSoft, 22));
@@ -175,6 +198,13 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
             big.setText(R.string.hub_counting);
             return box;
         }
+        Notebook nb = Store.notebook(this);
+        String sc = ReviewActivity.savedScope(store, nb);
+        String folder = ReviewActivity.scopeFolder(sc);
+        Lang in = ReviewActivity.scopeLang(sc);
+        List<Lookup> recent = ReviewActivity.recentFor(sc, DueCount.recent());
+        // words to practise at all in the scope Review opens with (Extra practice), recent words included as there
+        boolean any = !nb.due(folder, in, recent, Long.MAX_VALUE, 1).isEmpty();
         if (words + grammar > 0) {
             List<String> parts = new ArrayList<>();
             if (words > 0) parts.add(getResources().getQuantityString(R.plurals.hub_due_words, words, words));
@@ -183,28 +213,38 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
             TextView go = ui.pill(getString(words > 0 ? R.string.hub_today_start : R.string.hub_today_grammar), true);
             go.setOnClickListener(Ui.once(v -> open(words > 0 ? ReviewActivity.class : GrammarReviewActivity.class)));
             box.addView(go, button(ui.dp(14), 52));
+            if (words == 0) secondWay(box, all, any);
             return box;
         }
         big.setText(R.string.hub_caught_up);
-        Notebook nb = Store.notebook(this);
-        String sc = ReviewActivity.savedScope(store, nb);
-        String folder = ReviewActivity.scopeFolder(sc);
-        Lang in = ReviewActivity.scopeLang(sc);
-        // words to practise at all, in the scope Review opens with
-        boolean any = !nb.due(folder, in, null, Long.MAX_VALUE, 1).isEmpty();
         TextView note = ui.text(14, ui.sub, Ui.REGULAR);
-        if (any) note.setText(ReviewActivity.nextText(this, nb.forecast(folder, in, System.currentTimeMillis(), 7)));
+        if (any) note.setText(ReviewActivity.nextText(this, nb.forecast(folder, in, recent, System.currentTimeMillis(), 7)));
         else note.setText(R.string.hub_review_none);
         note.setLineSpacing(0, 1.2f);
         box.addView(note, Page.full(ui.dp(4), 0));
-        if (any) {
+        secondWay(box, all, any);
+        return box;
+    }
+
+    /**
+     * The other way into Review when the chosen scope has no word due: all words, when some are due there (the
+     * scope goes back to All, which Review shows), else Extra practice when there are words at all.
+     */
+    private void secondWay(LinearLayout box, int all, boolean any) {
+        if (all > 0) {
+            TextView rest = ui.pill(getString(R.string.hub_review_all, all), false);
+            rest.setOnClickListener(Ui.once(v -> {
+                store.setReviewScope("");
+                open(ReviewActivity.class);
+            }));
+            box.addView(rest, button(ui.dp(10), 48));
+        } else if (any) {
             TextView extra = ui.pill(getString(R.string.review_extra), false);
             extra.setContentDescription(getString(R.string.review_extra_desc));
             extra.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ReviewActivity.class)
                     .putExtra(ReviewActivity.EXTRA_ANYWAY, true))));
-            box.addView(extra, button(ui.dp(14), 48));
+            box.addView(extra, button(ui.dp(10), 48));
         }
-        return box;
     }
 
     private LinearLayout.LayoutParams button(int top, int heightDp) {
@@ -218,8 +258,13 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
         String note;
         if (wordMistakes < 0) note = getString(R.string.hub_mistakes_note);
         else if (wordMistakes + grammarMistakes == 0) note = getString(R.string.hub_mistakes_none);
-        else note = getString(R.string.hub_mistakes_counts,
-                getResources().getQuantityString(R.plurals.words_n, wordMistakes, wordMistakes), grammarMistakes);
+        else {
+            List<String> parts = new ArrayList<>();
+            if (wordMistakes > 0) parts.add(getResources().getQuantityString(R.plurals.words_n, wordMistakes, wordMistakes));
+            if (grammarMistakes > 0)
+                parts.add(getResources().getQuantityString(R.plurals.hub_due_grammar, grammarMistakes, grammarMistakes));
+            note = TextUtils.join(" · ", parts);
+        }
         return row(Icons.Kind.STAR, getString(R.string.gx_mistakes), note, v -> open(MistakesActivity.class));
     }
 
@@ -234,11 +279,16 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
             Lang lang = store.learning();
             int w = course.weak(lang).size(), g = Store.grammarProgress(this).mistakeCount();
             String level = Profile.level(this, lang);              // the course is read now: no wait for the disk
-            if (w == wordMistakes && g == grammarMistakes && level.equals(levelFor(lang))) return;
+            boolean newLevel = !level.equals(levelFor(lang));
+            if (w == wordMistakes && g == grammarMistakes && !newLevel) return;
             wordMistakes = w;
             grammarMistakes = g;
             levels.put(lang, level);
-            build();
+            if (newLevel || mistakesBox == null) build();       // the grammar drills' tile names the level
+            else {
+                mistakesBox.removeAllViews();
+                mistakesBox.addView(mistakesRow());
+            }
         });
     }
 

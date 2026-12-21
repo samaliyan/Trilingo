@@ -357,9 +357,12 @@ final class Course {
         for (WordState s : words.values()) if (s.lang == l && (skill < 0 ? s.mistakeCount() > 0 : s.mistakes[skill] > 0)) list.add(s);
         list.sort((a, b) -> b.mistakeCount() - a.mistakeCount());
         if (skill >= 0) {
+            // each word once (by identity: a set, as the extra words can be thousands)
+            java.util.Set<WordState> taken = Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+            taken.addAll(list);
             List<WordState> rest = new ArrayList<>();
-            for (WordState s : words.values()) if (s.lang == l && !list.contains(s)) rest.add(s);
-            if (extra != null) for (WordState s : extra) if (!list.contains(s) && !rest.contains(s)) rest.add(s);
+            for (WordState s : words.values()) if (s.lang == l && taken.add(s)) rest.add(s);
+            if (extra != null) for (WordState s : extra) if (taken.add(s)) rest.add(s);
             Collections.shuffle(rest, rnd);
             list.addAll(rest);
         }
@@ -708,14 +711,22 @@ final class Course {
      */
     boolean finished(Lang l, int rightPercent, long now) {
         Track t = track(l);
-        newDay(l, now);
-        t.lessonsToday++;
+        counted(l, now);
         t.recent.add(rightPercent);
         while (t.recent.size() > 5) t.recent.remove(0);
         int n = t.recent.size();
         if (n >= 2 && t.recent.get(n - 1) < 60 && t.recent.get(n - 2) < 60) t.dailyNew = Math.max(3, t.dailyNew - 2);
         else if (n >= 2 && t.recent.get(n - 1) >= 90 && t.recent.get(n - 2) >= 90) t.dailyNew = Math.min(10, t.dailyNew + 1);
         return n >= 3 && t.recent.get(n - 1) >= 95 && t.recent.get(n - 2) >= 95 && t.recent.get(n - 3) >= 95;
+    }
+
+    /**
+     * A lesson of today's plan done, counted only (the review step: how well known words went says nothing about
+     * how many new words a day suit the learner, nor about the level).
+     */
+    void counted(Lang l, long now) {
+        newDay(l, now);
+        track(l).lessonsToday++;
     }
 
     /** The stage from which a word counts as learned: written right at least once (as for a unit's progress). */
