@@ -578,7 +578,12 @@ tap "Grammar reference"
 sleep 1.5
 scroll_top
 shot 03q2_path_states 1
-scroll_to "a done lesson's circle" "^Lesson \d+, (done|mastered).*" && log "ok: a done lesson's circle says so"
+if [ -n "$LESSON_PASSED" ]; then
+  scroll_to "a done lesson's circle" "^Lesson \d+, (done|mastered).*" && log "ok: a done lesson's circle says so"
+else
+  # 1.96: the lesson above ended under half right, so no lesson is done yet
+  scroll_to "a lesson's circle not started" "^Lesson \d+, not started$" && log "ok: a lesson's circle says not started"
+fi
 scroll_top                # the done lesson may sit far below the next one
 scroll_to "the next lesson's circle" "^Lesson \d+, your next lesson$" && log "ok: the next lesson's circle says so"
 back                     # reference → Practice

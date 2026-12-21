@@ -35,8 +35,12 @@ public final class ReviewActivity extends Activity {
     private int done, total;
     /** Card fronts shown in this session (the options line goes above the first one only). */
     private int fronts;
+    /** The front on the screen was counted in {@link #fronts} (not while a sentence is still looked for). */
+    private boolean frontCounted;
     /** A card's front is on the screen (a new way to review asks it anew); false on its back, the end, a drill. */
     private boolean onFront;
+    /** "I don't know" on this card: no word was given, so there is none to count as right. */
+    private boolean gaveUp;
     /** The way the card on the screen is asked ({@link ReviewModes}: also PLURAL and SPEAK in Mixed). */
     private int curMode;
     /** The words answered "Again" this session, in order, for the summary at its end (key → card). */
@@ -484,7 +488,7 @@ public final class ReviewActivity extends Activity {
                 if (m == mode()) return;
                 new Store(this).setReviewMode(m);
                 if (onFront && !queue.isEmpty()) {
-                    fronts = Math.max(0, fronts - 1);    // the same card asked anew, with its line if it had one
+                    if (frontCounted) fronts--;         // the same card asked anew, with its line if it had one
                     front();
                 }
             }), Page.full(ui.dp(4), 0));
@@ -533,9 +537,16 @@ public final class ReviewActivity extends Activity {
      * options.
      */
     private View optionsLine() {
-        String sc = scope();
-        String words = sc.isEmpty() ? getString(R.string.review_all_words)
-                : sc.startsWith("lang:") ? scopeLang(sc).label : sc.substring(7);
+        String words;
+        if (hardOnly()) words = getString(R.string.review_hard_words);
+        else if (!fromHome()) {                 // one folder of Saved words, or all of them
+            String f = folder();
+            words = f == null ? getString(R.string.review_all_words) : f;
+        } else {
+            String sc = scope();
+            words = sc.isEmpty() ? getString(R.string.review_all_words)
+                    : sc.startsWith("lang:") ? scopeLang(sc).label : sc.substring(7);
+        }
         TextView t = ui.line(14, ui.accent, Ui.MEDIUM);
         t.setText(getString(R.string.review_options_line, words, getString(MODE_NAMES[mode()])));
         Ui.bidi(t);
@@ -579,6 +590,8 @@ public final class ReviewActivity extends Activity {
     private void front() {
         if (queue.isEmpty()) return;
         onFront = true;
+        gaveUp = false;
+        frontCounted = false;
         page.clearFooter();
         shown++;
         heardLine = null;
@@ -596,6 +609,7 @@ public final class ReviewActivity extends Activity {
             return;
         }
         // the words and the way chosen, before the first card of a session (once: not again after an Again)
+        frontCounted = true;
         if (fronts++ == 0) content.addView(optionsLine(), Page.full(0, 0));
         View front;
         if (m == ReviewModes.FLASH) front = card(c, true);
@@ -627,7 +641,8 @@ public final class ReviewActivity extends Activity {
         hint.setGravity(Gravity.CENTER);
         content.addView(hint, Page.full(ui.dp(16), 0));
         TextView show = ui.pill(getString(R.string.show_answer), true);
-        show.setOnClickListener(v -> back(SELF, null, 0));     // graded by the learner: none suggested
+        // once(): the grades take this button's place in the footer, so a double tap must not grade the card
+        show.setOnClickListener(Ui.once(v -> back(SELF, null, 0)));     // graded by the learner: none suggested
         page.footer().addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
     }
 
@@ -757,8 +772,11 @@ public final class ReviewActivity extends Activity {
         skip.setText(R.string.rm_dont_know);
         skip.setGravity(Gravity.CENTER);
         skip.setMinHeight(ui.dp(48));
-        skip.setOnClickListener(Ui.once(v -> back(Notebook.AGAIN, getString(R.string.rm_now_you_know), ui.sub, null,
-                typed -> ReviewModes.check(c.word, null, typed, c.lang, Lexicon.nouns()), Text.clean(c.word))));
+        skip.setOnClickListener(Ui.once(v -> {
+            gaveUp = true;
+            back(Notebook.AGAIN, getString(R.string.rm_now_you_know), ui.sub, null,
+                    typed -> ReviewModes.check(c.word, null, typed, c.lang, Lexicon.nouns()), Text.clean(c.word));
+        }));
         content.addView(skip, Page.full(ui.dp(4), 0));
     }
 
@@ -817,6 +835,7 @@ public final class ReviewActivity extends Activity {
         wait.setGravity(Gravity.CENTER);
         content.addView(wait, Page.full(ui.dp(48), 0));
         final String key = c.key();
+        final int at = shown;                   // this wait on the screen (front() counted it)
         Net.run(() -> {
             for (String f : new String[]{Examples.FILTERS[1], Examples.FILTERS[2]}) {
                 List<Examples.Candidate> all = Examples.parse(Engine.NET.get(Examples.url(c.word, c.lang, f), Engine.TIMEOUT), c.lang);
@@ -833,7 +852,8 @@ public final class ReviewActivity extends Activity {
             if (sentence == null) noSentence.add(key);
             else if (c.example.isEmpty()) nb.setExample(c, sentence[0], sentence[1]);
             else found.put(key, sentence);      // the learner's own sentence stays on the card
-            front();
+            // asked meanwhile in another way (Review options) and maybe turned: kept for later, not shown now
+            if (shown == at) front();
         });
     }
 
@@ -956,6 +976,7 @@ public final class ReviewActivity extends Activity {
             return true;
         }, () -> {
             hideKeyboard(page.content);
+            gaveUp = true;
             back(Notebook.AGAIN, getString(R.string.rm_now_you_know), ui.sub, null, judge, form);
         });
     }
@@ -1288,11 +1309,11 @@ public final class ReviewActivity extends Activity {
             b.setContentDescription(getString(names[i]) + ", " + when[i]);
             b.setClickable(true);
             b.setFocusable(true);
-            b.setOnClickListener(v -> {
+            b.setOnClickListener(Ui.once(v -> {               // not the second tap of "Show answer"
                 if (answer == Notebook.AGAIN) Feel.wrong(v);
                 else Feel.tick(v);
                 answer(answer);
-            });
+            }));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             if (i > 0) lp.leftMargin = ui.dp(10);
             row.addView(b, lp);
@@ -1331,7 +1352,8 @@ public final class ReviewActivity extends Activity {
         LinearLayout other = new LinearLayout(this);
         other.setGravity(Gravity.CENTER_HORIZONTAL);
         if (suggested == Notebook.AGAIN) {
-            otherGrade(other, getString(R.string.review_count_right, when[Notebook.GOOD]), Notebook.GOOD);
+            // after "I don't know" no word was given: nothing to count as right
+            if (!gaveUp) otherGrade(other, getString(R.string.review_count_right, when[Notebook.GOOD]), Notebook.GOOD);
         } else {
             otherGrade(other, getString(R.string.review_again_instead, when[Notebook.AGAIN]), Notebook.AGAIN);
             if (suggested == Notebook.GOOD) otherGrade(other, getString(R.string.review_too_easy, when[Notebook.EASY]), Notebook.EASY);
