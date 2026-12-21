@@ -400,6 +400,7 @@ public final class ClassActivity extends Activity {
     /** Draws the list, the Lektion or the quiz, scrolled to {@code y}. */
     private void drawAt(int y) {
         page.content.removeAllViews();
+        marks.clear();
         ClassBook.Lektion k = lektion(shown);
         if (shown != 0 && k == null) shown = 0;
         if (k == null) openedAtLektion = false;         // on the list now: Back from a Lektion comes back to it
@@ -434,6 +435,7 @@ public final class ClassActivity extends Activity {
                 ClassPlan.Progress p = progress(x);
                 b.append(p.known).append(',').append(p.lessonsDone).append(',').append(p.writingDone).append(';');
             }
+            grammarState(b, ClassPlan.WHICH_WORD, now);      // the row of "Everything in one place"
             return b.toString();
         }
         for (ClassBook.Word w : k.words) {
@@ -441,11 +443,7 @@ public final class ClassActivity extends Activity {
             b.append(status(w)).append(c != null && c.saved ? 's' : '-');
         }
         b.append('|');
-        for (String id : k.grammar) {
-            GrammarProgress.State st = gp.get(id);
-            b.append(gp.done(id)).append(gp.due(id, now)).append(gp.mastered(id)).append(gp.stars(id))
-                    .append(st == null ? -1 : st.pos).append(',').append(st == null ? 0 : st.cards).append(';');
-        }
+        for (String id : k.grammar) grammarState(b, id, now);
         for (int i = 0; i < k.writing.size(); i++) b.append(log.done(ClassPlan.writingId(k, i)) ? 'w' : '-');
         b.append('|');
         DialogueBest best = store.dialogueBest();
@@ -645,12 +643,12 @@ public final class ClassActivity extends Activity {
             @Override public void beforeTextChanged(CharSequence a, int b, int c, int d) { }
             @Override public void onTextChanged(CharSequence a, int b, int c, int d) { }
             @Override public void afterTextChanged(android.text.Editable e) {
-                query = e.toString();
+                ClassActivity.this.query = e.toString();
                 clear.setVisibility(e.length() == 0 ? View.GONE : View.VISIBLE);
-                handler.removeCallbacks(searchNow);
+                ClassActivity.this.handler.removeCallbacks(ClassActivity.this.searchNow);
                 // the results once typing pauses; an emptied field shows the Lektionen at once
-                if (e.length() == 0) showFound();
-                else handler.postDelayed(searchNow, 250);
+                if (e.length() == 0) ClassActivity.this.showFound();
+                else ClassActivity.this.handler.postDelayed(ClassActivity.this.searchNow, 250);
             }
         });
         search.setOnEditorActionListener((v, id, ev) -> {
@@ -664,6 +662,7 @@ public final class ClassActivity extends Activity {
     private void showFound() {
         if (found == null || lektionList == null || shown != 0 || quizOn) return;
         found.removeAllViews();
+        marks.clear();                                  // the list's only word rows are the found ones
         String q = query.trim();
         // one letter (or only signs) is no search yet: the Lektionen stay
         if (!ClassPlan.searchable(q) || book == null) {
@@ -808,7 +807,7 @@ public final class ClassActivity extends Activity {
         TextView on = null;
         for (int x : ALL_ORDER) {
             TextView chip = allChip(x, x == what);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
             lp.rightMargin = ui.dp(8);
             tabs.addView(chip, lp);
             if (x == what) on = chip;
@@ -861,6 +860,7 @@ public final class ClassActivity extends Activity {
                     TextView ph = ui.text(15, ui.text, Ui.MEDIUM);
                     ph.setText(prefix + "-");
                     ph.setTextDirection(View.TEXT_DIRECTION_LTR);
+                    if (android.os.Build.VERSION.SDK_INT >= 28) ph.setAccessibilityHeading(true);
                     c.addView(ph, Page.full(ui.dp(10), ui.dp(6)));
                     list = allList(c);
                 }
@@ -1813,6 +1813,25 @@ public final class ClassActivity extends Activity {
         return wordRow(w, folder, null);
     }
 
+    /**
+     * The stars of the page's word rows, by the word's key: a word in two Lektionen (der Bus) has a row under each
+     * on the book by kind and in the search, and saving it on one fills the star of the other too.
+     */
+    private final Map<String, List<Runnable>> marks = new HashMap<>();
+
+    /** What a grammar row shows of a lesson (done, due, stars, how far), for a redraw key. */
+    private void grammarState(StringBuilder b, String id, long now) {
+        GrammarProgress.State st = gp.get(id);
+        b.append(gp.done(id)).append(gp.due(id, now)).append(gp.mastered(id)).append(gp.stars(id))
+                .append(st == null ? -1 : st.pos).append(',').append(st == null ? 0 : st.cards).append(';');
+    }
+
+    /** Shows the saved state of the word with this key on every row of the page. */
+    private void markAll(String key) {
+        List<Runnable> rows = marks.get(key);
+        if (rows != null) for (Runnable r : new ArrayList<>(rows)) r.run();
+    }
+
     /** A word of the plan, its meaning under it, and {@code where} (a search's "Lektion 3 · …") under that. */
     private View wordRow(ClassBook.Word w, String folder, String where) {
         String key = ClassPlan.key(w);
@@ -1855,6 +1874,7 @@ public final class ClassActivity extends Activity {
             star.setTooltipText(d);
         };
         mark.run();
+        marks.computeIfAbsent(key, x -> new ArrayList<>()).add(mark);
         // as the lesson's stars: saved (a card the learner had comes back with its own translation and folder);
         // again: taken off, with Undo (its translation, example, folder and review progress come back with it)
         star.setOnClickListener(v -> {
@@ -1868,7 +1888,7 @@ public final class ClassActivity extends Activity {
                     nb.undoRemove(removed);
                     // the page may have been drawn again since the tap: then this star is no longer on it
                     if (ready && !quizOn && !drawnFrom().equals(drawnState)) draw(true);
-                    else mark.run();
+                    else markAll(key);
                 });
             } else {
                 ClassPlan.Save sv = ClassPlan.saveAs(w, c, folder);
@@ -1880,7 +1900,7 @@ public final class ClassActivity extends Activity {
                             : getString(R.string.saved_to, sv.folder), Toast.LENGTH_SHORT).show();
                 }
             }
-            mark.run();
+            markAll(key);                            // and the same word's star in another Lektion of the page
         });
         row.addView(star, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         String pl = plural(w);
@@ -1889,7 +1909,7 @@ public final class ClassActivity extends Activity {
                 + (where == null ? "" : ". " + where));
         row.setOnClickListener(Ui.once(v -> {
             WordSheet.Extra x = new WordSheet.Extra();
-            x.onChange = mark;                       // saved from the sheet: the star fills
+            x.onChange = () -> markAll(key);         // saved from the sheet: the star fills, on every row of the word
             // a word the dictionary lacks (Gleis, Lebenslauf, okay): the plan's meaning, and Save, in the sheet
             Map<String, String> gloss = new HashMap<>();
             for (String f : ClassPlan.forms(w)) gloss.put(Stories.glossaryKey(f), ClassPlan.back(w));
