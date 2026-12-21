@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.96 — 2026-12-21
+
+- **Review asks for fewer taps**: der · die · das on a German noun's card answers at once. An answer the app checks (typed, said, an article) has one **Continue**, with when the word comes back ("Back in 3 days"), and a line under it to change that: "Too easy", "Again", or "Count it as right" when the check did not take a right word. A card you judge yourself no longer has Good highlighted.
+- **Review's buttons stay at the bottom**: Show answer, the grades and Continue sit in a bar under the card, in the same place on every card, instead of below a long card's picture and sentence.
+- **Review options**: which words and the way to review moved from two rows of chips above the card to a button in the top bar and one line above the first card ("German · Mixed (recommended) · Change"). The ways are named by what they ask: Word → meaning, Meaning → word, Type the word, Listen & type, Fill the gap, and **Mixed**, now the way to start with (a new word as a card first, then a different way each time).
+- **Grammar lessons ask 4 to 8 questions** (a long lesson asked one), and a question not answered has **Skip** instead of Next. A lesson is done with at least half of its questions right; otherwise its last card says **Almost there** with "Try the questions again". None right gives no star.
+- **Without internet, an inflected word shows its base form**: "habe", "ging", "Häuser", "went" or "رفتم" shows the built-in dictionary's entry of haben, gehen, Haus, go or رفتن, marked "No internet. “habe” is a form of:", instead of an error or a typo's closest word. The small window on the home screen does the same.
+- **Right is green, almost is orange, in every drill**: Plurals and Word order showed "Correct!" in the same blue as "Almost", and Listening marked the right answer in blue.
+
 ## 1.95 — 2026-12-21
 
 - **Practice starts with Today**: the top of the Practice tab says what is due, "16 words to review · 3 grammar questions", with one button to start. When nothing is due it says "All caught up" and when the next words come ("Next: 5 later today, 12 tomorrow"), with Extra practice for words that are not due yet. When review is set to one folder or one language and that has nothing due, "Review all words · 12" reviews the words due elsewhere.
