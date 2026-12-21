@@ -40,7 +40,7 @@ expect() { [ -n "$(nfind "$1" "${2:-}")" ] && log "ok: sees '$1'" || fail "expec
 expect_not() { [ -z "$(nfind "$1" "${2:-}")" ] && log "ok: no '$1'" || fail "did not expect '$1'"; }
 # wait_for LABEL [REGEX] [seconds] → waits until it appears (translation answers come from the internet)
 wait_for() {
-  local t="${3:-15}" r
+  local t="${3:-15}" r i
   for r in 0 1 2; do
     for i in $(seq 1 "$t"); do [ -n "$(nfind "$1" "${2:-}")" ] && { log "ok: sees '$1'"; return 0; }; sleep 1; done
     # the translation service sometimes refuses a test machine that asks very often: wait and press Try again (twice at most)
@@ -93,6 +93,7 @@ type_text() {
 clear_field() { tap "Clear" > /dev/null || true; }
 # scroll_to LABEL [REGEX] → scrolls the screen down in small steps until it is visible (fails if never)
 scroll_to() {
+  local i
   for i in $(seq 1 16); do
     [ -n "$(nfind "$1" "${2:-}")" ] && return 0
     # small swipes in the upper half: the keyboard may cover the lower half
@@ -103,6 +104,7 @@ scroll_to() {
 }
 # scroll_down_to LABEL [REGEX] → down a long list (up to 30 swipes), for a row far below the first screen
 scroll_down_to() {
+  local i
   for i in $(seq 1 30); do
     [ -n "$(nfind "$1" "${2:-}")" ] && return 0
     adb shell input swipe 540 1500 540 700 400; sleep 0.6
@@ -110,11 +112,11 @@ scroll_down_to() {
   fail "could not scroll down to '$1'"; return 1
 }
 # scroll_top → back to the top of the screen
-scroll_top() { for i in 1 2 3 4; do adb shell input swipe 540 650 540 1500 300; sleep 0.4; done; }
+scroll_top() { local i; for i in 1 2 3 4; do adb shell input swipe 540 650 540 1500 300; sleep 0.4; done; }
 # into_reach LABEL → moves the row up if it sits at the bottom edge of the screen: a swipe that starts
 # there is taken by the system's gesture bar (Android 10+) and never reaches the list
 into_reach() {
-  local label="$1" p h
+  local label="$1" p h i
   h=$(adb shell wm size | tr -d '\r' | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f2)
   for i in 1 2 3; do
     p=$(nfind "$label"); [ -n "$p" ] || return 1
@@ -125,6 +127,8 @@ into_reach() {
 }
 # keyboard_up [seconds] → true once the keyboard is shown (a slow emulator needs a few seconds)
 keyboard_up() {
+  # its own counter (a shared "i" made tab() skip opening the app again after a Back had left it)
+  local i
   for i in $(seq 1 "${1:-8}"); do
     [ "$(adb shell dumpsys input_method | grep -c "mInputShown=true")" -gt 0 ] && return 0
     sleep 1
@@ -151,10 +155,15 @@ tab() {
 # wait_result [seconds] → waits for any translation card (1.94: the learned language's card comes first, so the
 # other card may be under the keyboard)
 wait_result() { wait_for "a translation" "^(ENGLISH|GERMAN|PERSIAN)$" "${1:-20}"; }
-# meaning_first → turns Settings › Meaning first on or off (1.94: no switch on the result itself), back on Translate
+# meaning_first [on|off] → sets Settings › Meaning first (1.94: no switch on the result itself), back on Translate;
+# without a state it is turned over. Set to a state: a step missed once must not leave it on for the rest of the run.
 meaning_first() {
   open_app; back; tab Me; scroll_to "Settings" "^Settings$"; tap "Settings" "^Settings$"; sleep 1
-  scroll_to "Meaning first" "^Meaning first$"; tap "Meaning first" "^Meaning first$"; sleep 0.5
+  scroll_to "Meaning first" "^Meaning first$"
+  local now; now=$(python3 switch_state.py "$OUT/.ui.xml" "Meaning first")
+  if [ -z "${1:-}" ] || { [ "$1" = on ] && [ "$now" != true ]; } || { [ "$1" = off ] && [ "$now" != false ]; }; then
+    tap "Meaning first" "^Meaning first$"; sleep 0.5
+  fi
   back; open_app
 }
 
@@ -734,7 +743,7 @@ type_text "x"            # the next step starts with clear_field (an empty field
 
 # 3v. Meaning in the word's own language, with a picture, level, pronunciation; save the word
 # (1.94: "Meaning first" is in Settings; the result has no switch of its own)
-meaning_first
+meaning_first on
 type_text "Tisch"
 wait_for "From German · detected" "" 20
 back
@@ -754,7 +763,7 @@ tap "Show translation"
 sleep 1
 scroll_to "ENGLISH" "^ENGLISH$"
 shot 03w_meaning_scrolled 1
-meaning_first            # off again: the translation first
+meaning_first off         # off again: the translation first
 type_text "Tisch"
 wait_result 20
 back
@@ -778,7 +787,7 @@ tap_any "While using the app" "WHILE USING THE APP" "Only this time" "ONLY THIS 
 sleep 1
 if scroll_to "Stop recording" "" quiet; then
   shot 03z_recording 0.3
-  adb shell input tap $(nfind "Stop recording"); log "ok: recording started and stopped"
+  p=$(nfind "Stop recording"); [ -n "$p" ] && adb shell input tap $p; log "ok: recording started (and stopped)"
 else
   log "recording could not start on this emulator (no microphone) — the app shows a message"
 fi
@@ -1248,14 +1257,14 @@ scroll_to "German follows" "(?i)^(tragen|anziehen|anhaben)$"
 shot 03z15f_put_on_wear 1
 # its meaning has a drawing of that meaning (a person dressing), not a photo of another one; with Meaning first
 # (Settings, 1.94) the meaning and its picture are at the top, the chosen meaning kept for the word
-meaning_first
+meaning_first on
 type_text "put%son"
 wait_for "put on shown" "^From English" 25
 if keyboard_up 1; then back; fi
 wait_for "drawing" "^Drawing: Sergio Palao.*" 40
 expect_not "German caption" ".*(trägt|Pavian).*"
 shot 03z15g_put_on_drawing 1
-meaning_first            # off again: the translation first for the next steps
+meaning_first off         # off again: the translation first for the next steps
 
 # 3z15h. Meanings of one kind (1.63): Schloss is a castle or a lock; choosing the lock changes the English
 open_app
@@ -1265,15 +1274,15 @@ wait_result 25
 if keyboard_up 1; then back; fi
 scroll_to "meanings of one kind" "^Which meaning\?$"
 expect "the castle" "^قلعه$"
-expect "the lock" "^قفل$"
-tap "the lock" "^قفل$"
+expect "the lock" "^Show the meaning قفل$"
+tap "the lock" "^Show the meaning قفل$"
 sleep 3
 scroll_top
 wait_for "lock in English" "(?i)^(the )?lock$" 25
 shot 03z15h_schloss_lock 1
 # 1.67: when the meaning comes first, the meanings (written in Persian, the translation) wait behind
 # "Show translation" with it; a meaning chosen then keeps the translation shown
-meaning_first
+meaning_first on
 type_text "Schloss"
 wait_for "From German · detected" "" 25
 if keyboard_up 1; then back; fi
@@ -1285,14 +1294,15 @@ scroll_to "Show translation"
 tap "Show translation"
 sleep 1
 scroll_to "meanings shown" "^Which meaning\?$"
-scroll_to "the castle" "^قلعه$"
-tap "the castle" "^قلعه$"
+# the chip (1.94: the Persian translation "قلعه" is on the screen too, above it)
+scroll_to "the castle" "^Show the meaning قلعه$"
+tap "the castle" "^Show the meaning قلعه$"
 sleep 4
 scroll_top
 scroll_down_to "castle in English, still shown" "(?i)^(the )?castle$"   # below the long meaning card and its picture
 expect_not "no second tap" "^Show translation$"
 shot 03z15i_schloss_meaning_first 1
-meaning_first            # off again
+meaning_first off         # off again
 type_text "x"            # the next step starts with clear_field
 
 # 3z16. Words from a text (shared text → the new words at your level → save them)
@@ -1862,7 +1872,7 @@ open_app; back
 tab Me
 scroll_to "Settings"
 tap "Settings"
-scroll_to "Check for updates now"
+scroll_down_to "Check for updates now"      # near the end of a long Settings page
 tap "Check for updates now"
 shot 26_update_check 0.6
 back
@@ -1962,7 +1972,7 @@ tap "Show a model answer" "^Show a model answer$"
 scroll_to "model text" "^One way to write it\." && log "ok: sees 'model text'"
 shot 15d_writing 0.5
 back
-wait_for "task list again" "^A1$" 8
+wait_for "task list again" "^(A1|Help with the move)$" 8     # 1.94: the list keeps its place
 scroll_down_to "the A2 task again" "^Help with the move$"
 tap "Help with the move" "^Help with the move$"
 wait_for "task again" "^Write about:$" 8
@@ -2207,6 +2217,7 @@ adb logcat -d | grep -iE "AndroidRuntime|$PKG" | tail -200 > "$OUT/logcat.txt"
 # 17. Self-update from GitHub: an old build (same key) must find the latest release, download and install it.
 # Last on purpose: it uninstalls the build under test (its data goes with it) and ends on the published release,
 # so every other section and the crash check above must run before it.
+adb shell cmd statusbar collapse > /dev/null 2>&1; adb shell input keyevent KEYCODE_HOME; sleep 1
 if [ -f old.apk ] && [ "$API" -lt 30 ]; then
   log "self-update test skipped on API $API: the published APK has ARM code only (text recognition), and this x86 emulator cannot run ARM code"
 elif [ -f old.apk ]; then

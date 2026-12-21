@@ -645,6 +645,7 @@ public final class WritingActivity extends Activity {
         for (WritingCheck.Check f : WritingCheck.form(t, s)) {
             TextView line = ui.text(15, f.ok ? green : ui.danger, Ui.REGULAR);
             line.setText((f.ok ? "✓  " : "✗  ") + formText(f));
+            line.setContentDescription(formText(f));      // the words themselves, not "check mark" read first
             line.setLineSpacing(0, 1.2f);
             results.addView(line, Page.full(ui.dp(4), 0));
         }
