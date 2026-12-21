@@ -3,6 +3,9 @@
 # and fails if a step cannot be done, if texts overlap, or if the app crashed.
 set -uo pipefail
 API="${1:-0}"
+# What to run: "all" (the default: every part, one after another), a shard of the parallel run (s1 … s7, see
+# SHARDS below), or part names ("class,import"): each run starts with the introduction of a fresh install.
+SPEC="${2:-all}"
 cd "$(dirname "$0")"
 OUT="$PWD/out"; rm -rf "$OUT"; mkdir -p "$OUT"
 PKG=io.github.samaliyan.trilingo
@@ -167,7 +170,69 @@ meaning_first() {
   back; open_app
 }
 
-log "API $API"
+# ------------------------------------------------------------------ parts and shards
+# The test in parts, in the order of this file. Each part is one block below ("if part NAME"); the parallel run
+# gives each shard a few parts, about 20 minutes each on the slower emulator.
+ALL_PARTS="words grammar placement saved drills learn textwords lookups recent settings widgets screen import class update"
+declare -A SHARDS=(
+  [s1]="grammar placement"            # one chain: the lesson's states, then the level found
+  [s2]="words lookups screen"
+  [s3]="saved textwords learn"        # the word saved and the folder made are used by Words from a text
+  [s4]="drills recent"
+  [s5]="settings widgets"
+  [s6]="import update"                # the self-update uninstalls the app: last of all
+  [s7]="class"
+)
+case "$SPEC" in
+  all) PARTS="$ALL_PARTS" ;;
+  s[0-9]*) PARTS="${SHARDS[$SPEC]:-}"; [ -n "$PARTS" ] || { echo "no shard $SPEC"; exit 2; } ;;
+  *) PARTS="${SPEC//,/ }"
+     for p in $PARTS; do case " $ALL_PARTS " in *" $p "*) ;; *) echo "no part '$p' (parts: $ALL_PARTS)"; exit 2 ;; esac; done ;;
+esac
+RAN="" PREV=""
+# part NAME → true when this run has that part (it is then counted as run)
+part() { case " $PARTS " in *" $1 "*) log "== part $1"; PREV="${RAN##* }"; RAN="$RAN $1"; return 0 ;; esac; return 1; }
+# ran NAME → the part has run in this run; after NAME (in a part's first lines) → it is the part run just before
+ran() { case " $RAN " in *" $1 "*) return 0 ;; esac; return 1; }
+after() { [ "$PREV" = "$1" ]; }
+# What a part finds when the parts before it ran: made here when they did not (a shard or a partial run).
+# seed_saved: Tisch saved and the folder Class (as the part "saved" leaves them)
+SEEDED_SAVED=""
+seed_saved() {
+  { ran saved || [ -n "$SEEDED_SAVED" ]; } && return 0
+  SEEDED_SAVED=1; log "(seed: Tisch saved, the folder Class)"
+  open_app; type_text "Tisch"; wait_result 25
+  keyboard_up 1 && back
+  scroll_to "Save word" "^Save word$" && tap "Save word" "^Save word$"
+  expect "seed: Tisch saved" "^Remove from saved words$"
+  open_app; back; tab Me; tap "Saved words"; sleep 1
+  tap "+ New folder"; type_text "Class"; tap_any "OK" "Ok"; sleep 1
+  back; [ -n "$(nfind "Search saved words")" ] && back
+  open_app
+}
+seed_lookup() { open_app; type_text "$1"; wait_result 25; keyboard_up 1 && back; }
+# seed_recent: the words of Recent the part "recent" looks for (house and the misspelt hous, fernsehen, Gift)
+seed_recent() {
+  ran words || {
+    log "(seed: house and hous looked up)"
+    seed_lookup house
+    open_app; type_text "hous"; wait_for "a correction" "$CORRECTED" 20
+    [ -n "$(nfind "Did you mean" "^Did you mean$")" ] && tap "Did you mean house? Tap to translate it"
+    sleep 2
+  }
+  ran grammar || { log "(seed: fernsehen looked up)"; seed_lookup fernsehen; }
+  ran lookups || { log "(seed: Gift looked up)"; seed_lookup Gift; }
+}
+# seed_explanations_english: the grammar lessons explained in English (as the part "grammar" leaves them)
+seed_explanations_english() {
+  log "(seed: grammar explanations in English)"
+  open_app; back; tab Practice
+  scroll_to "Grammar reference"; tap "Grammar reference"; sleep 1.5
+  tap "Explanations in Persian. Change"; tap "English" "^English$"; sleep 1
+  back
+}
+
+log "API $API · $SPEC: $PARTS"
 adb install -r "$APK" || { echo "install failed"; exit 1; }
 adb logcat -c
 adb shell settings put global window_animation_scale 0
@@ -205,6 +270,7 @@ else fail "keyboard not up after a tap on the field"; fi
 expect "English · German · Persian"
 expect "Type a word"
 
+if part words; then
 # 2. English word → Persian + German, with meanings
 open_app
 type_text "house"
@@ -418,7 +484,9 @@ scroll_to "open word family again" "^Word family: .*Expanded"
 tap "open word family" "^Word family: .*Expanded"        # closed again: the default for the steps below
 expect "closed again" "^Word family: .*Collapsed"
 scroll_top
+fi  # part words
 
+if part grammar; then
 # 3k. Grammar: the Grammar button of a word (fernsehen → separable verbs), the lesson, the Grammar screen and its search
 open_app
 type_text "fernsehen"
@@ -612,6 +680,10 @@ scroll_top
 # the lesson to go on with: the one in progress (Learn's A2 lesson, opened above), far below the 55 of A1
 scroll_down_to "the next lesson's circle" "^Lesson \d+, your next lesson$" && log "ok: the next lesson's circle says so"
 back                     # reference → Practice
+fi  # part grammar
+if part placement; then
+# not after the grammar lesson: the explanations in English first, as that part leaves them
+if ! after grammar; then ran grammar || seed_explanations_english; open_app; back; fi
 # Find my level is in Me › Level (and in Learn while little is done); its result is the learner's level
 tab Me
 tap "Level row" "^Level: .*\. Change$"
@@ -740,7 +812,9 @@ tap "Persian" "^Persian$"
 back; back
 open_app
 type_text "x"            # the next step starts with clear_field (an empty field would hit "Clear" history instead)
+fi  # part placement
 
+if part saved; then
 # 3v. Meaning in the word's own language, with a picture, level, pronunciation; save the word
 # (1.94: "Meaning first" is in Settings; the result has no switch of its own)
 meaning_first on
@@ -921,7 +995,9 @@ else
   fail "no card to review"
 fi
 back
+fi  # part saved
 
+if part drills; then
 # 3z9. Grammar practice and Which is correct? (5 questions, then 5 new ones)
 open_app
 back
@@ -1173,7 +1249,9 @@ expect "shown: not quite" "^Not quite\.$"
 expect "plural shown" "^die .+$"
 expect "next noun" "^Next$"
 back
+fi  # part drills
 
+if part learn; then
 # 3z15b. Learn (1.13): today's lesson starts with a new word; stopping keeps the answers; then Progress
 open_app
 back
@@ -1304,7 +1382,10 @@ expect_not "no second tap" "^Show translation$"
 shot 03z15i_schloss_meaning_first 1
 meaning_first off         # off again
 type_text "x"            # the next step starts with clear_field
+fi  # part learn
 
+if part textwords; then
+seed_saved
 # 3z16. Words from a text (shared text → the new words at your level → save them)
 adb shell "am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT 'Die Verwaltung hat die Genehmigung verweigert, obwohl die Anwohner sich beschwert hatten.' -n $PKG/.TextWordsActivity" > /dev/null
 sleep 3
@@ -1354,7 +1435,10 @@ shot 03z20_sorted 1
 back
 open_app
 type_text "x"            # the next step starts with clear_field
+fi  # part textwords
 
+if part lookups; then
+if ! after textwords; then open_app; type_text "x"; fi
 # 4. Ambiguous word: auto vs forced German ("Gift" = poison in German)
 clear_field
 type_text "Gift"
@@ -1440,7 +1524,10 @@ sleep 1.5
 expect "German chosen" "^German ▾$"
 shot 08c_small_window_german 0.5
 back; sleep 1
+fi  # part lookups
 
+if part recent; then
+seed_recent
 # 8. Recent words (empty field), long-press menu; the keyboard is up after opening from the widget/tile,
 #    1.46: with the tab bar in sight above it
 open_app
@@ -1557,7 +1644,9 @@ clear_field
 type_text "...%s!!"; sleep 1.5
 shot 15_no_letters
 expect "Type a word to translate."
+fi  # part recent
 
+if part settings; then
 # 11. Settings, service choice, dark theme
 open_app
 back                     # keyboard
@@ -1701,7 +1790,10 @@ else
   back
 fi
 back
+fi  # part settings
 
+if part widgets; then
+seed_saved              # the Word card shows a saved word
 # 12. Widget on the home screen
 open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
 if scroll_to "Add widget to home screen" "" quiet; then
@@ -1828,7 +1920,9 @@ case "$FOCUS" in
   *) log "ok: Back on Translate's home left the app" ;;
 esac
 expect_not "no tab after leaving" "^(Practice|Today|Me)$"
+fi  # part widgets
 
+if part screen; then
 # 13. Large text and landscape
 adb shell settings put system font_scale 1.3
 open_app
@@ -1915,7 +2009,10 @@ wait_for "streak" "^days? in a row$" 10
 scroll_to "forecast" "^Today \d+ · Tomorrow \d+ · Next 7 days \d+$" && log "ok: sees 'forecast'"
 shot 15b_forecast 0.5
 back
+fi  # part screen
 
+if part import; then
+seed_saved              # Tisch is one of the file's words, already saved
 # 15c. Import words (1.77): a CSV with a header row, a quoted meaning, a word already saved (Tisch) and a line
 # without a meaning. The file is pushed to Download and chosen in the system's file picker; the picker's look
 # differs between Android versions: if the file is not offered, the step fails and is checked by hand.
@@ -2029,7 +2126,10 @@ else
   expect "fourth question" "^Word 4 of [0-9]+"
   back; back; back
 fi
+fi  # part import
 
+if part class; then
+seed_saved              # a word due, for the review's end
 # 15g. 1.92: My class, a Lektion's quiz: a mix of questions (meaning, article, plural; a word heard to choose its
 # meaning or to type it, when the phone has a German voice), each answered, then the summary
 # after_node REGEX → "x y" of the first tappable node after the text that matches (a quiz question's first choice)
@@ -2208,12 +2308,14 @@ if [ -n "$(nfind "Start review" "^(Start review|Extra practice)$")" ]; then
 else
   log "nothing to review here: the review's end not checked"
 fi
+fi  # part class
 
 # 16. Crash check
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null
 if grep -q "$PKG" "$OUT/crash.txt"; then fail "app crashed (see crash.txt)"; else log "ok: no crash"; fi
 adb logcat -d | grep -iE "AndroidRuntime|$PKG" | tail -200 > "$OUT/logcat.txt"
 
+if part update; then
 # 17. Self-update from GitHub: an old build (same key) must find the latest release, download and install it.
 # Last on purpose: it uninstalls the build under test (its data goes with it) and ends on the published release,
 # so every other section and the crash check above must run before it.
@@ -2243,6 +2345,7 @@ elif [ -f old.apk ]; then
 else
   log "self-update test skipped (no signing secret)"
 fi
+fi  # part update
 
 rm -f "$OUT/.ui.xml"
 

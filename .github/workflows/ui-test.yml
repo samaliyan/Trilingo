@@ -3,7 +3,13 @@ name: UI test (emulator)
 # Full on-device test (real internet): run by hand before a release (Actions → UI test → Run workflow),
 # or by pushing to the branch ui-test.
 # It drives the real app on Android 8.0 and Android 14 emulators, takes screenshots of every screen,
-# checks that no texts overlap, and fails on any crash. Screenshots are pushed to the branch ui-results-<api>.
+# checks that no texts overlap, and fails on any crash.
+# The app is built (and linted) once; the test then runs in 7 shards per Android version at the same time
+# (tests/ui/run.sh: SHARDS), each on its own emulator from a fresh install, about 25 minutes in all. Given parts
+# (input "parts", e.g. class,import), only those run: a quick check of a fix. The screenshots, the reports and
+# fails.txt are pushed to the branch ui-results-<api>, one folder per shard.
+#   gh api -X POST repos/samaliyan/Trilingo/actions/workflows/ui-test.yml/dispatches -f ref=<branch> -f inputs[job]=ui
+#   … -f inputs[parts]=class,import
 #
 # Run with job = audit instead (by hand only), it runs the live lookup audit (tools/audit): about 600 words looked
 # up through the app's own pure-Java pipeline with Google Translate, about one request a second, stopping after
@@ -17,6 +23,10 @@ on:
         type: choice
         options: [ui, audit, check]
         default: ui
+      parts:
+        description: 'UI only: empty for the whole test (in parallel shards), or parts of tests/ui/run.sh to run alone, e.g. class,import'
+        type: string
+        default: ''
       sentences:
         description: 'Check only: sentence set (lang, sentence, correction, kind; tab-separated)'
         type: string
@@ -37,14 +47,32 @@ permissions:
   contents: write
 
 jobs:
-  ui:
+  # what runs: the shards of the whole test, or the parts asked for (one job per Android version)
+  plan:
     if: github.event_name == 'push' || inputs.job == 'ui'
     runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      matrix:
-        api: [26, 34]
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+      update: ${{ steps.p.outputs.update }}
+    steps:
+      - id: p
+        env:
+          PARTS: ${{ inputs.parts }}
+        run: |
+          PARTS=$(printf '%s' "${PARTS:-}" | tr -d ' ')
+          if [ -z "$PARTS" ]; then
+            echo 'shards=["s1","s2","s3","s4","s5","s6","s7"]' >> "$GITHUB_OUTPUT"
+            echo 'update=true' >> "$GITHUB_OUTPUT"
+          else
+            printf '%s' "$PARTS" | grep -qE '^[a-z]+(,[a-z]+)*$' || { echo "parts: names and commas only"; exit 1; }
+            echo "shards=[\"$PARTS\"]" >> "$GITHUB_OUTPUT"
+            case ",$PARTS," in *,update,*) echo 'update=true' ;; *) echo 'update=false' ;; esac >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -58,13 +86,15 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build an old version (build 1, real key) for the self-update test
+        if: needs.plan.outputs.update == 'true'
         env:
           SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
           TEST_EMULATOR: '1'
         run: |
+          mkdir -p apks
           if [ -n "$SIGNING_PASSWORD" ]; then
             BUILD_NUMBER=1 gradle --no-daemon assembleRelease
-            cp app/build/outputs/apk/release/app-release.apk tests/ui/old.apk
+            cp app/build/outputs/apk/release/app-release.apk apks/old.apk
           fi
 
       - name: Build release APK (minified, debug-signed, high build number so no update is offered)
@@ -77,6 +107,43 @@ jobs:
           R=app/build/intermediates/lint_intermediate_text_report/release/lintReportRelease/lint-results-release.txt
           if [ -f "$R" ]; then echo "===== lint report ====="; cat "$R"; fi
           [ -z "${FAILED:-}" ]
+          mkdir -p apks
+          cp app/build/outputs/apk/release/app-release.apk apks/app-release.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: apks/
+          retention-days: 3
+
+  ui:
+    needs: [plan, build]
+    name: ui (${{ matrix.api }}, ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [26, 34]
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: apks
+          path: apks
+
+      - name: Put the APKs where the test looks for them
+        run: |
+          mkdir -p app/build/outputs/apk/release
+          cp apks/app-release.apk app/build/outputs/apk/release/app-release.apk
+          if [ -f apks/old.apk ]; then cp apks/old.apk tests/ui/old.apk; fi
 
       - name: Enable KVM
         run: |
@@ -93,22 +160,60 @@ jobs:
           profile: pixel_4
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -timezone Asia/Tehran -dns-server 8.8.8.8
           disable-animations: true
-          script: bash tests/ui/run.sh ${{ matrix.api }}
+          script: bash tests/ui/run.sh ${{ matrix.api }} ${{ matrix.shard }}
 
-      - name: Publish screenshots to branch ui-results-${{ matrix.api }}
+      - name: Name the results
         if: always()
+        env:
+          SHARD: ${{ matrix.shard }}
         run: |
-          [ -d tests/ui/out ] || exit 0
-          cp -r tests/ui/out "$RUNNER_TEMP/out"
+          mkdir -p tests/ui/out
+          printf '%s\n' "$SHARD" > tests/ui/out/shard.txt
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.api }}-${{ strategy.job-index }}
+          path: tests/ui/out/
+          retention-days: 7
+
+  # the shards' screenshots and reports, one folder each, on the branch ui-results-<api>; report.txt has them all,
+  # fails.txt only the failures
+  results:
+    needs: ui
+    if: always() && needs.ui.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: out-*
+          path: ${{ runner.temp }}/outs
+
+      - name: Publish screenshots to the branches ui-results-26 and ui-results-34
+        run: |
           git config user.name "ui-test"
           git config user.email "ui-test@users.noreply.github.com"
-          git checkout --orphan "ui-results-${{ matrix.api }}"
-          git rm -rq --cached . > /dev/null
-          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -r "$RUNNER_TEMP/out/." .
-          git add -A
-          git commit -qm "UI test results, API ${{ matrix.api }}, run ${{ github.run_number }}"
-          git push -f origin "HEAD:refs/heads/ui-results-${{ matrix.api }}"
+          for api in 26 34; do
+            set -- "$RUNNER_TEMP"/outs/out-$api-*
+            [ -d "$1" ] || continue
+            R="$RUNNER_TEMP/r$api"; mkdir -p "$R"
+            for d in "$@"; do
+              name=$(head -n1 "$d/shard.txt" 2>/dev/null | tr ',' '-'); name=${name:-$(basename "$d")}
+              mkdir -p "$R/$name"; cp -r "$d/." "$R/$name/"
+              { echo "===== $name"; cat "$d/report.txt" 2>/dev/null; } >> "$R/report.txt"
+              { echo "===== $name"; cat "$d/crash.txt" 2>/dev/null; } >> "$R/crash.txt"
+            done
+            grep -E '^=====|FAIL' "$R/report.txt" > "$R/fails.txt" || true
+            git checkout -q --orphan "ui-results-$api"
+            git rm -rq --cached . > /dev/null 2>&1 || true
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            cp -r "$R/." .
+            git add -A
+            git commit -qm "UI test results, API $api, run ${{ github.run_number }}"
+            git push -f origin "HEAD:refs/heads/ui-results-$api"
+          done
 
   audit:
     if: github.event_name == 'workflow_dispatch' && inputs.job == 'audit'
