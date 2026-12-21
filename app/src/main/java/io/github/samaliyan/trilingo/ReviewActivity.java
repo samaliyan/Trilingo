@@ -276,6 +276,7 @@ public final class ReviewActivity extends Activity {
      */
     private void empty() {
         onFront = false;
+        page.clearFooter();
         shown++;
         LinearLayout c = page.content;
         c.removeAllViews();
@@ -578,6 +579,7 @@ public final class ReviewActivity extends Activity {
     private void front() {
         if (queue.isEmpty()) return;
         onFront = true;
+        page.clearFooter();
         shown++;
         heardLine = null;
         Notebook.Card c = queue.get(0);
@@ -626,8 +628,7 @@ public final class ReviewActivity extends Activity {
         content.addView(hint, Page.full(ui.dp(16), 0));
         TextView show = ui.pill(getString(R.string.show_answer), true);
         show.setOnClickListener(v -> back(SELF, null, 0));     // graded by the learner: none suggested
-        content.addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
-        ((LinearLayout.LayoutParams) show.getLayoutParams()).topMargin = ui.dp(20);
+        page.footer().addView(show, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
     }
 
     // ------------------------------------------------------------------ der, die, das
@@ -809,6 +810,7 @@ public final class ReviewActivity extends Activity {
 
     /** A real sentence with the word, from Tatoeba, kept on the card; without one the card is typed instead. */
     private void findSentence(Notebook.Card c) {
+        page.clearFooter();
         LinearLayout content = page.content;
         TextView wait = ui.text(15, ui.sub, Ui.REGULAR);
         wait.setText(R.string.rm_finding_sentence);
@@ -1135,6 +1137,7 @@ public final class ReviewActivity extends Activity {
     private void back(int suggested, CharSequence result, int resultColor, String explain,
                       java.util.function.Function<String, Dictation.Result> retype, String form) {
         onFront = false;
+        page.clearFooter();
         Notebook.Card c = queue.get(0);
         int gen = ++shown;
         LinearLayout content = page.content;
@@ -1265,7 +1268,8 @@ public final class ReviewActivity extends Activity {
         TextView q = ui.text(14, ui.sub, Ui.REGULAR);
         q.setText(R.string.review_how);
         q.setGravity(Gravity.CENTER);
-        content.addView(q, Page.full(ui.dp(18), ui.dp(8)));
+        LinearLayout foot = page.footer();
+        foot.addView(q, Page.full(0, ui.dp(8)));
         String[] when = Notebook.preview(c, System.currentTimeMillis());
         int[] names = {R.string.again, R.string.good, R.string.easy};
         LinearLayout row = new LinearLayout(this);
@@ -1297,8 +1301,7 @@ public final class ReviewActivity extends Activity {
             if (i > 0) lp.leftMargin = ui.dp(10);
             row.addView(b, lp);
         }
-        content.addView(row, Page.full());
-        answerRow = row;
+        foot.addView(row, Page.full());
     }
 
     /**
@@ -1328,7 +1331,7 @@ public final class ReviewActivity extends Activity {
             Feel.tick(v);
             answer(suggested);
         }));
-        col.addView(go, Page.full(ui.dp(18), 0));
+        col.addView(go, Page.full());
         LinearLayout other = new LinearLayout(this);
         other.setGravity(Gravity.CENTER_HORIZONTAL);
         if (suggested == Notebook.AGAIN) {
@@ -1338,8 +1341,7 @@ public final class ReviewActivity extends Activity {
             if (suggested == Notebook.GOOD) otherGrade(other, getString(R.string.review_too_easy, when[Notebook.EASY]), Notebook.EASY);
         }
         col.addView(other, Page.full(ui.dp(4), 0));
-        page.content.addView(col, Page.full());
-        answerRow = col;
+        page.footer().addView(col, Page.full());
     }
 
     /** A small link under Continue that answers the card with another grade. */
@@ -1579,6 +1581,7 @@ public final class ReviewActivity extends Activity {
 
     private void drillFront() {
         onFront = false;
+        page.clearFooter();
         shown++;
         LinearLayout content = page.content;
         content.removeAllViews();
@@ -1614,6 +1617,7 @@ public final class ReviewActivity extends Activity {
     /** How the round's word went, the word itself, and Next. */
     private void drillAnswer(Notebook.Card c, CharSequence result, int color) {
         onFront = false;
+        page.clearFooter();
         shown++;
         LinearLayout content = page.content;
         content.removeAllViews();
@@ -1644,13 +1648,13 @@ public final class ReviewActivity extends Activity {
             drillAt++;
             drillFront();
         }));
-        content.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
-        ((LinearLayout.LayoutParams) next.getLayoutParams()).topMargin = ui.dp(20);
+        page.footer().addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
     }
 
     /** "4 of 5 right" and back to the session's summary. */
     private void drillEnd() {
         onFront = false;
+        page.clearFooter();
         int all = drill.size();
         drill = null;
         LinearLayout content = page.content;
@@ -1666,8 +1670,6 @@ public final class ReviewActivity extends Activity {
         ((LinearLayout.LayoutParams) back.getLayoutParams()).topMargin = ui.dp(24);
     }
 
-    /** The row of answer buttons of the card on the screen. */
-    private View answerRow;
     /** Hard words already helped with in this session (the line comes once per word). */
     private final java.util.Set<String> helped = new java.util.HashSet<>();
 
@@ -1679,7 +1681,7 @@ public final class ReviewActivity extends Activity {
     private void hardHelp(Notebook.Card c) {
         onFront = false;
         shown++;
-        if (answerRow != null) page.content.removeView(answerRow);
+        page.clearFooter();
         TextView help = ui.text(15, ui.accent, Ui.MEDIUM);
         help.setText(R.string.review_hard_help);
         help.setGravity(Gravity.CENTER);
@@ -1695,8 +1697,7 @@ public final class ReviewActivity extends Activity {
         next.setMinHeight(ui.dp(56));
         next.setBackground(ui.ripple(ui.round(ui.accent, 18), 18));
         next.setOnClickListener(Ui.once(v -> goOn()));
-        page.content.addView(next, Page.full());
-        answerRow = null;
+        page.footer().addView(next, Page.full());
     }
 
     private void goOn() {

@@ -16,10 +16,16 @@ final class Page {
     final TextView title;
     private final ImageButton back;
     private final int ui48, pad4, pad12;
+    private final Activity activity;
+    private final Ui ui;
+    /** The fixed bar under the content ({@link #footer}), made when first used. */
+    private LinearLayout footer;
 
     @SuppressWarnings("deprecation")
     Page(Activity a, Ui ui, CharSequence titleText) {
         ui48 = ui.dp(48);
+        activity = a;
+        this.ui = ui;
         root = new LinearLayout(a);
         root.setOrientation(LinearLayout.VERTICAL);
         // a search field on the page does not take the focus (and open the keyboard) by itself
@@ -58,6 +64,32 @@ final class Page {
         title.setPadding(show ? pad4 : pad12, 0, 0, 0);   // without Back, in line with the content
         title.setMinHeight(ui48);                          // the bar keeps its height
         title.setGravity(Gravity.CENTER_VERTICAL);
+    }
+
+    /**
+     * A bar fixed under the scrolling content, above the system bar (and the keyboard): a drill's main action
+     * stays in one place whatever the card above it holds, so answering becomes a habit. Shown while it holds
+     * something; {@link #clearFooter} empties it.
+     */
+    LinearLayout footer() {
+        if (footer == null) {
+            footer = new LinearLayout(activity);
+            footer.setOrientation(LinearLayout.VERTICAL);
+            int side = ui.sidePadding(720, 16);
+            footer.setPadding(side, ui.dp(8), side, ui.dp(12));
+            footer.setBackgroundColor(ui.bg);
+            footer.setElevation(ui.dp(6));
+            root.addView(footer, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        footer.setVisibility(View.VISIBLE);
+        return footer;
+    }
+
+    /** Empties the fixed bar and hides it (a screen without an action there). */
+    void clearFooter() {
+        if (footer == null) return;
+        footer.removeAllViews();
+        footer.setVisibility(View.GONE);
     }
 
     /** Adds a view at the right end of the top bar. */
