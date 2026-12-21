@@ -6,7 +6,8 @@ import java.util.List;
 
 /**
  * The Translate screen's order and lines (1.94): which translation comes first, a German verb's main forms, long
- * texts and their way to the reader.
+ * texts and their way to the reader. Practice (1.95): when the next reviews come, the review step of Learn's plan,
+ * and the level's words a drill borrows.
  */
 public final class UxTest {
     static int checks, failures;
@@ -30,6 +31,9 @@ public final class UxTest {
         forReader();
         readerKeepsOneCopy();
         latinWords();
+        forecastByScope();
+        reviewLesson();
+        drillBorrowsLevelWords();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -174,5 +178,80 @@ public final class UxTest {
         if (in != null) for (java.io.File g : in) delete(g);
         //noinspection ResultOfMethodCallIgnored
         f.delete();
+    }
+    /** "Next: … tomorrow" counts only the words the review would show: of its folder and its language. */
+    static void forecastByScope() {
+        try {
+            java.io.File dir = java.nio.file.Files.createTempDirectory("trilingo-fc").toFile();
+            Notebook nb = new Notebook(new java.io.File(dir, "notebook.json"));
+            long now = Progress.dayStart(1_760_000_000_000L) + 10 * 3_600_000L;      // 10:00 of a day
+            nb.save(Lang.DE, "Hund", "dog\nسگ", "", now).due = now + 3 * 3_600_000L;               // later today
+            nb.save(Lang.EN, "house", "Haus\nخانه", "", now).due = now + Progress.DAY;             // tomorrow
+            nb.save(Lang.DE, "Tisch", "table\nمیز", "Class", now).due = now + 3 * Progress.DAY;   // in 3 days
+            eq("[1, 1, 0, 1, 0, 0, 0]", Arrays.toString(nb.forecast(now, 7)), "all words");
+            eq("[1, 0, 0, 1, 0, 0, 0]", Arrays.toString(nb.forecast(null, Lang.DE, now, 7)), "German only");
+            eq("[0, 1, 0, 0, 0, 0, 0]", Arrays.toString(nb.forecast(null, Lang.EN, now, 7)), "English only");
+            eq("[0, 0, 0, 1, 0, 0, 0]", Arrays.toString(nb.forecast("Class", null, now, 7)), "one folder");
+            eq("[1, 3]", Arrays.toString(Notebook.nextUp(nb.forecast("Class", null, now, 7))), "next: 1 in 3 days");
+            eq("[1, 0]", Arrays.toString(Notebook.nextUp(nb.forecast(now, 7))), "next: later today");
+            eq("[0, -1]", Arrays.toString(Notebook.nextUp(new int[7])), "nothing in a week");
+            eq(0, nb.due(null, null, null, now, 100).size(), "nothing due now: the review is caught up");
+            for (java.io.File f : dir.listFiles()) f.delete();
+            dir.delete();
+        } catch (java.io.IOException e) {
+            ok(false, "temp dir: " + e);
+        }
+    }
+
+    static Course.WordState word(Course c, String w, boolean noun) {
+        return c.candidate(Lang.DE, w, noun ? "der " + w : w, "meaning of " + w, noun, false);
+    }
+
+    /** Learn's review step: the words due only (no new words), each once, at most the step's size. */
+    static void reviewLesson() {
+        Course c = new Course(null);
+        List<Course.Entry> pool = new ArrayList<>();
+        for (String w : new String[]{"Hund", "Tisch", "Stuhl", "Lampe", "Haus"}) pool.add(new Course.Entry(w, w, "x " + w, false, false));
+        List<Course.WordState> due = new ArrayList<>();
+        for (int i = 0; i < 20; i++) due.add(word(c, "Wort" + i, false));
+        due.add(due.get(0));                                                // twice in the list: once in the lesson
+        List<Course.Exercise> ex = c.review(due, pool, new java.util.Random(1), 15);
+        eq(15, ex.size(), "at most 15 words");
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        boolean intro = false;
+        for (Course.Exercise e : ex) {
+            seen.add(e.word.key());
+            intro |= e.kind == Course.INTRO;
+        }
+        eq(15, seen.size(), "each word once");
+        ok(!intro, "no new word in a review");
+        eq("Wort0", ex.get(0).word.word, "the most overdue first");
+        eq(3, c.review(due.subList(0, 3), pool, new java.util.Random(1), 15).size(), "a short list: all of it");
+    }
+
+    /**
+     * der·die·das from Practice with nothing met in Learn and nothing saved: the level's nouns are borrowed, so the
+     * drill starts; a borrowed word stays out of the course (Learn still introduces it).
+     */
+    static void drillBorrowsLevelWords() {
+        Course c = new Course(null);
+        List<Course.Entry> level = new ArrayList<>();
+        for (String w : new String[]{"Hund", "Tisch", "Lampe"}) level.add(new Course.Entry(w, "der " + w, "x", true, false));
+        level.add(new Course.Entry("gehen", "gehen", "go", false, true));
+        eq(0, c.drill(Lang.DE, Course.ARTICLE, new ArrayList<>(), level, new java.util.Random(2), 10).size(),
+                "before: nothing to drill (the old \"save nouns first\")");
+        List<Course.WordState> borrowed = new ArrayList<>();
+        for (Course.Entry e : level) borrowed.add(c.visitor(Lang.DE, e));
+        ok(borrowed.get(0).visitor, "a level word not met is borrowed");
+        eq(null, c.state(Lang.DE, "Hund"), "and is not in the course");
+        List<Course.Exercise> ex = c.drill(Lang.DE, Course.ARTICLE, borrowed, level, new java.util.Random(2), 10);
+        eq(3, ex.size(), "the level's nouns are drilled (not the verb)");
+        for (Course.Exercise e : ex) eq(Course.ARTICLE_Q, e.kind, "an article question: " + e.word.word);
+        c.answer(ex.get(0), WordQuiz.RIGHT, true, 1_000L);
+        eq(null, c.state(Lang.DE, ex.get(0).word.word), "answered, still not in the course");
+        // a word met in Learn is the course's own, not a borrowed copy
+        Course.WordState met = c.adopt(c.candidate(Lang.DE, "Stuhl", "der Stuhl", "chair", true, false));
+        Course.WordState again = c.visitor(Lang.DE, new Course.Entry("Stuhl", "der Stuhl", "chair", true, false));
+        ok(again == met && !again.visitor, "a met word: the course's own");
     }
 }

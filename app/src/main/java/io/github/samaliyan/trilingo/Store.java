@@ -616,6 +616,15 @@ final class Store {
         p.edit().putLong("weakDrillDay" + l.code, day).apply();
     }
 
+    /** The day (as {@link GrammarProgress#dayKey}) of the last review lesson of Learn's plan in {@code l}, -1: none. */
+    long reviewLessonDay(Lang l) {
+        return p.getLong("reviewLessonDay" + l.code, -1);
+    }
+
+    void setReviewLessonDay(Lang l, long day) {
+        p.edit().putLong("reviewLessonDay" + l.code, day).apply();
+    }
+
     /** "My class": the Lektion opened last, 0 when none was opened yet. */
     int classLektion() {
         int n = p.getInt(K_CLASS_LEKTION, 0);

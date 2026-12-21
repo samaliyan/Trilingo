@@ -101,11 +101,45 @@ public final class ReviewActivity extends Activity {
 
     /** The chosen scope ("" all, "lang:de", "folder:Class"), from Practice only. */
     private String scope() {
-        if (!fromHome()) return "";
-        String sc = new Store(this).reviewScope();
-        // a folder deleted since: all words again
+        return fromHome() ? savedScope(new Store(this), nb) : "";
+    }
+
+    /** The scope last chosen on this screen ("" all, "lang:de", "folder:Class"); a folder deleted since: all words. */
+    static String savedScope(Store store, Notebook nb) {
+        String sc = store.reviewScope();
         if (sc.startsWith("folder:") && !nb.folders().contains(sc.substring(7))) return "";
         return sc;
+    }
+
+    /** The folder of a scope ({@link #savedScope}), null for none (all words). */
+    static String scopeFolder(String sc) {
+        return sc.startsWith("folder:") ? sc.substring(7) : null;
+    }
+
+    /** The language of a scope ({@link #savedScope}), null for all languages. */
+    static Lang scopeLang(String sc) {
+        return sc.startsWith("lang:") ? Lang.of(sc.substring(5)) : null;
+    }
+
+    /**
+     * The saved words due now in a review opened from Practice, as this screen counts them: of the chosen scope,
+     * with the recent words ({@code recent}, already {@link Notebook#reviewable}) unless the scope is a folder.
+     */
+    static int dueFromHome(Store store, Notebook nb, List<Lookup> recent, long now) {
+        String sc = savedScope(store, nb);
+        return nb.due(scopeFolder(sc), scopeLang(sc), sc.startsWith("folder:") ? null : recent, now, Integer.MAX_VALUE).size();
+    }
+
+    /**
+     * "Next: 5 later today, 12 tomorrow." for a review with nothing due now: {@code f} is a
+     * {@link Notebook#forecast} of 7 days ([0]: the rest of today).
+     */
+    static String nextText(android.content.Context c, int[] f) {
+        int[] n = Notebook.nextUp(f);
+        if (n[1] < 0) return c.getString(R.string.review_next_none);
+        if (n[1] == 0) return f.length > 1 && f[1] > 0 ? c.getString(R.string.review_next_both, f[0], f[1])
+                : c.getString(R.string.review_next_today, f[0]);
+        return n[1] == 1 ? c.getString(R.string.review_next_tomorrow, n[0]) : c.getString(R.string.review_next_days, n[0], n[1]);
     }
 
     private boolean hardOnly() {
@@ -114,14 +148,13 @@ public final class ReviewActivity extends Activity {
 
     private String folder() {
         String sc = scope();
-        if (sc.startsWith("folder:")) return sc.substring(7);
+        if (sc.startsWith("folder:")) return scopeFolder(sc);
         String f = getIntent().getStringExtra(EXTRA_FOLDER);
         return ALL_SAVED.equals(f) ? null : f;
     }
 
     private Lang lang() {
-        String sc = scope();
-        return sc.startsWith("lang:") ? Lang.of(sc.substring(5)) : null;
+        return scopeLang(scope());
     }
 
     private List<Lookup> recent() {
@@ -211,43 +244,83 @@ public final class ReviewActivity extends Activity {
         else front();
     }
 
+    /**
+     * The end of a session, or nothing due when the screen opened. Words still due: "Continue · 30 more due" first,
+     * "Stop for now" second. None due: "All caught up" with when the next ones come, "Done" first, and "Extra
+     * practice" (words not due yet) second. No words at all: how words come here.
+     */
     private void empty() {
         shown++;
         LinearLayout c = page.content;
         c.removeAllViews();
         page.title.setText(R.string.review);
+        long now = System.currentTimeMillis();
+        boolean finished = done > 0;
         View scopes = scopeRow();
         if (scopes != null) c.addView(scopes, Page.full(0, ui.dp(4)));
-        TextView t = ui.text(20, ui.text, Ui.MEDIUM);
-        t.setText(done > 0 ? getResources().getQuantityString(R.plurals.reviewed_n, done, done) : getString(R.string.review_nothing));
+        int more = hardOnly() ? nb.hardDue(folder(), now, Integer.MAX_VALUE).size()
+                : nb.due(folder(), lang(), recent(), now, Integer.MAX_VALUE).size();
+        boolean any = more > 0 || (hardOnly() ? !nb.hardDue(folder(), Long.MAX_VALUE, 1).isEmpty()
+                : !nb.due(folder(), lang(), recent(), Long.MAX_VALUE, 1).isEmpty());
+        TextView t = ui.text(22, ui.text, Ui.MEDIUM);
+        t.setText(finished ? getResources().getQuantityString(R.plurals.reviewed_n, done, done)
+                : getString(any ? R.string.hub_caught_up : R.string.review_nothing));
         t.setGravity(Gravity.CENTER);
-        t.setPadding(ui.dp(16), ui.dp(48), ui.dp(16), 0);
+        t.setPadding(ui.dp(16), ui.dp(40), ui.dp(16), 0);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
         c.addView(t, Page.full());
-        TextView h = ui.text(15, ui.sub, Ui.REGULAR);
+        if (finished && total > 0) {
+            int first = Math.max(0, total - missed.size());
+            line(c, getString(R.string.review_first_try, first, total), ui.text, ui.dp(10));
+        }
+        if (more == 0 && any) {
+            if (finished) line(c, getString(R.string.hub_caught_up), ui.accent, ui.dp(16));
+            // when the next words come (the hard words: whenever they are due, no forecast of their own)
+            if (!hardOnly()) line(c, nextText(this, nb.forecast(folder(), lang(), now, 7)), ui.sub, ui.dp(finished ? 4 : 10));
+        }
         int learned = nb.learned();
-        h.setText(getResources().getQuantityString(R.plurals.learned_n, learned, learned));
-        h.setGravity(Gravity.CENTER);
-        h.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), 0);
-        c.addView(h, Page.full());
-        if (done > 0 && !missed.isEmpty()) c.addView(recap(), Page.full(ui.dp(20), 0));
+        line(c, getResources().getQuantityString(R.plurals.learned_n, learned, learned), ui.sub, ui.dp(10));
+        if (finished && !missed.isEmpty()) c.addView(recap(), Page.full(ui.dp(20), 0));
         View grammar = grammarCard();
         if (grammar != null) c.addView(grammar, Page.full(ui.dp(24), 0));
-        if (hardOnly() ? nb.hardDue(folder(), Long.MAX_VALUE, 1).isEmpty()
-                : nb.due(folder(), lang(), recent(), Long.MAX_VALUE, 1).isEmpty()) {
+        if (!any) {
             TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
             hint.setText(R.string.review_empty_hint);
             hint.setGravity(Gravity.CENTER);
             hint.setLineSpacing(0, 1.25f);
             hint.setPadding(ui.dp(16), ui.dp(16), ui.dp(16), 0);
             c.addView(hint, Page.full());
-            return;
         }
-        TextView anyway = ui.pill(getString(R.string.review_anyway), false);
-        anyway.setOnClickListener(v -> start(true));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.gravity = Gravity.CENTER_HORIZONTAL;
-        lp.topMargin = ui.dp(24);
-        c.addView(anyway, lp);
+        // the way on: the first button is the one to take
+        if (more > 0) {
+            button(c, getString(R.string.review_continue_n, more), true, v -> start(false));
+            button(c, getString(R.string.review_stop), false, v -> finish());
+        } else {
+            button(c, getString(R.string.done), true, v -> finish());
+            if (any) {
+                TextView extra = button(c, getString(R.string.review_extra), false, v -> start(true));
+                extra.setContentDescription(getString(R.string.review_extra_desc));
+            }
+        }
+    }
+
+    /** A centred line of the summary. */
+    private void line(LinearLayout c, String text, int color, int top) {
+        TextView h = ui.text(15, color, Ui.REGULAR);
+        h.setText(text);
+        h.setGravity(Gravity.CENTER);
+        h.setPadding(ui.dp(16), top, ui.dp(16), 0);
+        c.addView(h, Page.full());
+    }
+
+    /** A full-width button at the end of the summary: filled for the way on, outlined for the other one. */
+    private TextView button(LinearLayout c, String text, boolean main, View.OnClickListener click) {
+        TextView b = ui.pill(text, main);
+        b.setOnClickListener(Ui.once(click));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(main ? 52 : 48));
+        lp.topMargin = ui.dp(main ? 24 : 10);
+        c.addView(b, lp);
+        return b;
     }
 
     /** Back from today's grammar review: the summary without its card. */
@@ -258,11 +331,11 @@ public final class ReviewActivity extends Activity {
 
     /**
      * "Grammar: 3 questions" when grammar lessons are due for review and today's grammar review is not done
-     * yet (only in the review of all words, not of one folder). Null otherwise.
+     * yet (in a review opened from Practice or of all saved words, not of one folder of Saved words). Null otherwise.
      */
     private View grammarCard() {
         if (getIntent().getStringExtra(EXTRA_FOLDER) != null && !ALL_SAVED.equals(getIntent().getStringExtra(EXTRA_FOLDER))
-                || !scope().isEmpty() || hardOnly()) return null;
+                || hardOnly()) return null;
         int n = GrammarReviewActivity.plan(this).size();
         if (n == 0) return null;
         LinearLayout b = new LinearLayout(this);
@@ -284,7 +357,7 @@ public final class ReviewActivity extends Activity {
     }
 
     private LinearLayout card(Notebook.Card c, boolean front) {
-        page.title.setText(getString(R.string.review_progress, done + 1, total));
+        page.title.setText(progressTitle());
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -554,7 +627,7 @@ public final class ReviewActivity extends Activity {
 
     /** "das Haus → die ___?": a well-known German noun asked as its plural (Mixed). */
     private LinearLayout pluralCard(Notebook.Card c, Nouns nouns) {
-        page.title.setText(getString(R.string.review_progress, done + 1, total));
+        page.title.setText(progressTitle());
         LinearLayout box = frontBox();
         TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
         meta.setText(getString(R.string.rv_plural_hint, c.lang.label));
@@ -689,7 +762,7 @@ public final class ReviewActivity extends Activity {
 
     /** The meaning, to recall the word from (meaning first, type the word). */
     private LinearLayout meaningCard(Notebook.Card c) {
-        page.title.setText(getString(R.string.review_progress, done + 1, total));
+        page.title.setText(progressTitle());
         LinearLayout box = frontBox();
         TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
         meta.setText(getString(R.string.rm_word_in, c.lang.label));
@@ -708,7 +781,7 @@ public final class ReviewActivity extends Activity {
 
     /** A speaker to hear the word again (listen and type). */
     private LinearLayout listenCard(Notebook.Card c) {
-        page.title.setText(getString(R.string.review_progress, done + 1, total));
+        page.title.setText(progressTitle());
         LinearLayout box = frontBox();
         TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
         meta.setText(getString(R.string.rm_listen_hint, c.lang.label));
@@ -729,7 +802,7 @@ public final class ReviewActivity extends Activity {
 
     /** The sentence with a gap, and its translation as the hint. */
     private LinearLayout sentenceCard(Notebook.Card c, ReviewModes.Cloze z) {
-        page.title.setText(getString(R.string.review_progress, done + 1, total));
+        page.title.setText(progressTitle());
         LinearLayout box = frontBox();
         TextView meta = ui.line(13, ui.sub, Ui.MEDIUM);
         meta.setText(getString(R.string.rm_fill_gap, c.lang.label));
@@ -1492,6 +1565,13 @@ public final class ReviewActivity extends Activity {
         card.setAlpha(0.4f);
         card.animate().rotationY(0).alpha(1f).setDuration(260)
                 .setInterpolator(new android.view.animation.DecelerateInterpolator()).start();
+    }
+
+    /** "Review · 12 left · 2 again": the cards still to answer in this session (the card shown included), and how many of them came back after Again. */
+    private String progressTitle() {
+        int again = 0;
+        for (Notebook.Card c : queue) if (missed.containsKey(c.key())) again++;
+        return again > 0 ? getString(R.string.review_left_again, queue.size(), again) : getString(R.string.review_left, queue.size());
     }
 
     /** The due time of each card as this screen last left it: a change means the card was answered elsewhere. */

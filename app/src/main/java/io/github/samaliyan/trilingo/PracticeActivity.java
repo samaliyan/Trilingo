@@ -141,6 +141,16 @@ public final class PracticeActivity extends Activity {
         if (l != null) GrammarViews.show(sub, about, explain);        // the title in the explanation language
         else sub.setText(about);
         c.addView(sub, Page.full(0, ui.dp(8)));
+        boolean mistakes = MODE_MISTAKES.equals(getIntent().getStringExtra(EXTRA_MODE));
+        if (l == null && !mistakes && getIntent().getStringExtra(EXTRA_LEVEL) != null) {
+            // the drills start at the learner's level: another level is chosen here
+            sub.setText(getString(R.string.practice_level_change, about));
+            sub.setTextColor(ui.accent);
+            sub.setMinHeight(ui.dp(48));
+            sub.setGravity(Gravity.CENTER_VERTICAL);
+            sub.setBackground(ui.ripple(null, 12));
+            sub.setOnClickListener(v -> chooseLevel());
+        }
         if (current.isEmpty()) {
             TextView t = ui.text(16, ui.text, Ui.MEDIUM);
             t.setText(R.string.practice_none);
@@ -160,6 +170,21 @@ public final class PracticeActivity extends Activity {
             page.scroll.scrollTo(0, 0);
         });
         c.addView(more, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+    }
+
+    /** Another level for the mixed drills: "up to A1" … "up to C1"; a new set at once. */
+    private void chooseLevel() {
+        String[] levels = new String[Grammar.LEVELS.length];
+        for (int j = 0; j < levels.length; j++)
+            levels[j] = getString(R.string.up_to_level, Grammar.LEVELS[j]) + "  ·  " + Grammar.levelName(Grammar.LEVELS[j], explain);
+        new android.app.AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.practice_which)
+                .setItems(levels, (d, j) -> {
+                    getIntent().putExtra(EXTRA_LEVEL, Grammar.LEVELS[j]);
+                    next();
+                    page.scroll.scrollTo(0, 0);
+                })
+                .show();
     }
 
     private int green() {

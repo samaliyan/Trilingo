@@ -13,9 +13,10 @@ import android.widget.TextView;
 /**
  * The bottom navigation of the four main screens: Translate, Learn, Practice and Me. Each tab is one screen
  * (an Activity) that is brought to the front when its tab is tapped, so it keeps its state; Back on Learn,
- * Practice or Me goes to Translate, and Back on Translate leaves the app.
+ * Practice or Me goes to Translate, and Back on Translate leaves the app. The Practice tab shows how many
+ * words and grammar questions are due ({@link DueCount}).
  */
-final class TabBar extends LinearLayout {
+final class TabBar extends LinearLayout implements DueCount.Listener {
     static final int TRANSLATE = 0, LEARN = 1, PRACTICE = 2, ME = 3;
     /** Marks an intent made by the tab bar: the screen is a tab (shows the bar, Back goes to Translate). */
     static final String EXTRA_TAB = "io.github.samaliyan.trilingo.TAB";
@@ -28,6 +29,9 @@ final class TabBar extends LinearLayout {
     private final int selected;
     private final LinearLayout row;
     private int builtFor = -1;
+    /** The number on the Practice tab (words and grammar questions due), and the tab it is on. */
+    private TextView badge;
+    private View practiceItem;
 
     TabBar(Activity a, Ui ui, int selected) {
         super(a);
@@ -46,6 +50,33 @@ final class TabBar extends LinearLayout {
         row.setGravity(Gravity.CENTER_VERTICAL);
         addView(row, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         build();
+        DueCount.listen(this);
+    }
+
+    /** The screen comes to the front (a tab chosen, back from a review): what is due is counted again. */
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        if (visibility == VISIBLE) DueCount.refresh(getContext());
+    }
+
+    @Override public void dueCounted() {
+        showDue();
+    }
+
+    /** The Practice tab's number: words and grammar questions due ("99+" past 99), none when nothing is due. */
+    private void showDue() {
+        if (badge == null) return;
+        int n = DueCount.total();
+        String label = a.getString(LABELS[PRACTICE]);
+        if (n <= 0) {
+            badge.setVisibility(GONE);
+            practiceItem.setContentDescription(label);
+            return;
+        }
+        badge.setText(n > 99 ? "99+" : String.valueOf(n));
+        badge.setVisibility(VISIBLE);
+        practiceItem.setContentDescription(a.getString(R.string.tab_due_desc, label, n));
     }
 
     /** Hidden (as on Translate while typing), the phone's navigation bar goes back to the screen's colour. */
@@ -91,7 +122,24 @@ final class TabBar extends LinearLayout {
             // the chosen tab: its icon on a soft accent pill
             if (on) icon.setBackground(ui.round(ui.navPill, 14));
             icon.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-            item.addView(icon, new LayoutParams(ui.dp(compact ? 44 : 56), ui.dp(28)));
+            if (i == PRACTICE) {
+                // the number due, at the icon's top end
+                android.widget.FrameLayout box = new android.widget.FrameLayout(a);
+                box.addView(icon, new android.widget.FrameLayout.LayoutParams(ui.dp(compact ? 44 : 56), ui.dp(28)));
+                TextView b = ui.line(10, 0xFFFFFFFF, Ui.MEDIUM);
+                b.setGravity(Gravity.CENTER);
+                b.setMinWidth(ui.dp(16));
+                b.setPadding(ui.dp(4), 0, ui.dp(4), 0);
+                b.setBackground(ui.roundFull(ui.danger, 8));
+                b.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+                b.setVisibility(GONE);
+                android.widget.FrameLayout.LayoutParams bp = new android.widget.FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(16), Gravity.TOP | Gravity.END);
+                box.addView(b, bp);
+                item.addView(box, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+                badge = b;
+                practiceItem = item;
+            } else item.addView(icon, new LayoutParams(ui.dp(compact ? 44 : 56), ui.dp(28)));
             TextView t = ui.line(12, on ? ui.accent : ui.navIcon, Ui.MEDIUM);
             t.setText(label);
             t.setGravity(Gravity.CENTER);
@@ -108,6 +156,7 @@ final class TabBar extends LinearLayout {
             });
             row.addView(item, new LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         }
+        showDue();
     }
 
     private static Class<?> screen(int tab) {

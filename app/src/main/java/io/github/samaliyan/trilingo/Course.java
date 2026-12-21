@@ -69,6 +69,11 @@ final class Course {
         final int[] mistakes = new int[SKILLS];
         long introduced, seen;
         boolean noun, verb;
+        /**
+         * A word of the learner's level borrowed by a drill from Practice ({@link #visitor}): practised there, but it
+         * does not join the course, so that Learn still introduces it in its unit. Not saved.
+         */
+        boolean visitor;
 
         String key() {
             return lang.code + "|" + word.toLowerCase(Locale.ROOT);
@@ -327,6 +332,22 @@ final class Course {
         // the meaning questions before the word questions, so a word is recognised before it is recalled
         for (Exercise e : later) if (e.kind == CHOOSE_MEANING) out.add(e);
         for (Exercise e : later) if (e.kind == CHOOSE_WORD) out.add(e);
+        return out;
+    }
+
+    /**
+     * The review step of Learn's plan: the words due (in their order, the most overdue first), at most {@code max},
+     * each practised once by its stage or its kind of mistake. No new words: a review only.
+     */
+    List<Exercise> review(List<WordState> due, List<Entry> pool, Random rnd, int max) {
+        List<Exercise> out = new ArrayList<>();
+        java.util.Set<String> used = new java.util.HashSet<>();
+        for (WordState s : due) {
+            if (out.size() >= max) break;
+            if (!used.add(s.key())) continue;
+            Exercise e = practise(s, pool, rnd);
+            if (e != null) out.add(e);
+        }
         return out;
     }
 
@@ -625,6 +646,18 @@ final class Course {
         s.noun = noun;
         s.verb = verb;
         s.stage = 1;
+        return s;
+    }
+
+    /**
+     * A word of the level for a drill: the course's own state when the learner has met it, else a borrowed one
+     * ({@link WordState#visitor}) that never joins the course.
+     */
+    WordState visitor(Lang l, Entry e) {
+        WordState s = state(l, e.word);
+        if (s != null) return s;
+        s = candidate(l, e.word, e.display, e.back, e.noun, e.verb);
+        s.visitor = true;
         return s;
     }
 

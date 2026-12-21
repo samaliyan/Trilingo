@@ -516,6 +516,15 @@ final class Notebook {
         return out.size() > max ? new ArrayList<>(out.subList(0, Math.max(0, max))) : out;
     }
 
+    /**
+     * The first day of a {@link #forecast} with words to review: {count, day} (day 0: later today, 1: tomorrow),
+     * or {0, -1} when none of its days has any.
+     */
+    static int[] nextUp(int[] forecast) {
+        for (int d = 0; d < forecast.length; d++) if (forecast[d] > 0) return new int[]{forecast[d], d};
+        return new int[]{0, -1};
+    }
+
     /** The sum of a {@link #forecast} ("Next 7 days" on Progress: today and the six days after it). */
     static int total(int[] forecast) {
         int n = 0;
@@ -529,11 +538,20 @@ final class Notebook {
      * as the review itself counts them. Words without a translation are never reviewed, so not counted.
      */
     int[] forecast(long now, int days) {
+        return forecast(null, null, now, days);
+    }
+
+    /**
+     * As above, only the words a review of {@code folder} ({@code null}: all) and {@code lang} ({@code null}: all
+     * languages) shows: "Next: 5 later today, 12 tomorrow" at the end of a review that has nothing left.
+     */
+    int[] forecast(String folder, Lang lang, long now, int days) {
         int[] out = new int[Math.max(0, days)];
         if (out.length == 0) return out;
         long today = Progress.day(now);
         for (Card c : cards.values()) {
             if (!c.saved || c.back == null || c.back.isEmpty()) continue;
+            if (folder != null && !folder.equals(c.folder) || lang != null && c.lang != lang) continue;
             long d = Math.max(0, Progress.day(c.due) - today);
             if (d < out.length) out[(int) d]++;
         }

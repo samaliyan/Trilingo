@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.95 — 2026-12-21
+
+- **Practice starts with Today**: the top of the Practice tab says what is due, "16 words to review · 3 grammar questions", with one button to start. When nothing is due it says "All caught up" and when the next words come ("Next: 5 later today, 12 tomorrow"), with Extra practice for words that are not due yet.
+- **The Practice tab in groups**: My mistakes with its number, then the drills as tiles in four groups (Words, Listening and speaking, Reading and writing, Grammar) and the tools last (your own texts, phrases, letters). The tab is shorter, every drill has its own icon, and Say it is left out on phones that cannot listen.
+- **A number on the Practice tab**: how many words and grammar questions are due, on every screen with the tab bar.
+- **The end of a review shows the way on**: with words still due, "Continue · 30 more due" comes first and "Stop for now" second; with none, "All caught up", when the next words come, Done, and Extra practice. It also says how many were right the first time.
+- **The review counts down**: "Review · 12 left · 2 again" instead of a count that stood still after Again.
+- **Find the mistake is now "Which is correct?"**, which is what its questions ask.
+- **The grammar drills start at your level** without a question first; the level line on the drill changes it.
+- **der · die · das, Verb forms and Say it always start**: they use all your saved words of the language and the words of your level, not only words already met or due. Words of your level that you have not met yet are only borrowed: Learn still introduces them in their unit. With no word to use, the screen says why and opens Translate, instead of closing with a message.
+- **Drills from Practice no longer change your plan**: they end with "Practice done", without Learn's "Tomorrow" box, and no longer change the number of new words a day or offer to move up a level.
+- **Learn's review step can be done**: it reviews at most 15 of the words due (the words only, no new ones) and is ticked once done for the day, so a backlog no longer keeps today's plan open. Its line says how many words it has.
+- The daily grammar questions are offered at the end of any review opened from Practice, whichever words it reviewed.
+
 ## 1.94 — 2026-12-21
 
 - **The answer first**: on Translate, the translation now comes right under one short line about the word (its language, kind and level, with Save and Listen). The word groups ("At home · see all"), the word family and the buttons (Examples, Conjugation, Grammar) come after the translations.

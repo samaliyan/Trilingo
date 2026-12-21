@@ -774,8 +774,10 @@ expect "tool: Words from a text" "^Words from a text$"
 tab Learn
 wait_for "Learn tab: today's lesson" "^Today's lesson$" 20
 tab Practice
-wait_for "Practice tab: Listen & write" "^Listen & write$" 8
+wait_for "Practice tab: Today" "^Today$" 8          # 1.95: Today on top, then My mistakes and the drills as tiles
 shot 03z3b_practice_tab 1
+expect "My mistakes row" "^My mistakes$"
+expect "Words group" "^Words$"
 tab Me
 wait_for "Me tab: learning profile" "^Learning profile$" 8
 expect "profile: German" "^I'm learning: German\. Change$"
@@ -783,10 +785,10 @@ shot 03z3c_me_tab 1
 tab Translate
 wait_for "Translate tab again" "^Type a word$" 8
 tab Practice
-wait_for "Practice tab again" "^Listen & write$" 8
+wait_for "Practice tab again" "^Today$" 8
 back
 wait_for "Back from Practice: Translate" "^Type a word$" 8
-expect_not "Practice screen gone" "^Listen & write$"
+expect_not "Practice screen gone" "^My mistakes$"
 
 # 3z4. Home (Translate), then Me: saved words; Practice: review (flashcards)
 open_app
@@ -807,7 +809,8 @@ expect "folder chip" "^Class .*"
 back
 [ -n "$(nfind "Search saved words")" ] && back      # a first Back may only close the keyboard
 tab Practice
-tap "Review tile" "^Review( \(\d+\))?$"
+wait_for "Today: start" "^(Start review|Extra practice)$" 15     # 1.95: the Today card starts the review
+tap "Start review" "^(Start review|Extra practice)$"
 sleep 1
 shot 03z7_review_front 1
 if [ -n "$(nfind "All" "^All · [0-9]+$")" ]; then
@@ -851,12 +854,12 @@ else
 fi
 back
 
-# 3z9. Grammar practice and find the mistake (5 questions, then 5 new ones)
+# 3z9. Grammar practice and Which is correct? (5 questions, then 5 new ones)
 open_app
 back
 tab Practice
-scroll_to "Find the mistake"
-tap "Find the mistake"
+scroll_to "Which is correct" "^Which is correct\?$"
+tap "Which is correct" "^Which is correct\?$"
 wait_for "question" "^Which sentence is correct\?$" 10
 shot 03z9_find_mistake 1
 expect "Question 1"
@@ -864,13 +867,16 @@ for i in $(seq 1 8); do [ -n "$(nfind "more" "^5 new questions$")" ] && break; a
 tap "5 new questions" "^5 new questions$"
 sleep 1
 expect "Question 1"
-back                     # Find the mistake → Practice tab
+back                     # Which is correct? → Practice tab
 scroll_to "Grammar drills" "^Grammar drills$"
 tap "Grammar drills" "^Grammar drills$"
-tap "level" "^up to A1.*"
+# 1.95: the drills start at the learner's level (no question first); another level is chosen on the screen
 wait_for "question" "^Question 1$" 10
 shot 03z10_practice 1
-back
+tap "Change level" ".* · Change level$"
+tap "level" "^up to A1.*"
+wait_for "question again" "^Question 1$" 10
+expect "level A1" "^German · up to A1 · Change level$"
 back
 open_app
 
@@ -1674,7 +1680,7 @@ expect_not "result after Back" "^ENGLISH$"
 
 # 12c. Back on Translate's home leaves the app, also with another tab open behind it (that tab does not come up)
 tab Practice
-wait_for "Practice tab" "^Listen & write$" 8
+wait_for "Practice tab" "^Today$" 8
 tab Translate
 wait_for "Translate tab" "^Type a word$" 8
 if keyboard_up 2; then back; sleep 0.5; fi
@@ -1687,7 +1693,7 @@ case "$FOCUS" in
   *"$PKG"*) fail "Back on Translate's home did not leave the app ($FOCUS)" ;;
   *) log "ok: Back on Translate's home left the app" ;;
 esac
-expect_not "no tab after leaving" "^(Practice|Listen & write|Me)$"
+expect_not "no tab after leaving" "^(Practice|Today|Me)$"
 
 # 13. Large text and landscape
 adb shell settings put system font_scale 1.3
@@ -1985,6 +1991,38 @@ open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
 scroll_to "Style" "^Style$"; tap "Style" "^Style$"; sleep 0.5; tap "Classic" "^Classic$"; sleep 1.5
 scroll_to "Classic again" "^Classic$"
 back
+
+# 15g. 1.95: a word drill from Practice uses the level's words too (no "save nouns first"); a review's end
+# says how it went and the way on (Continue while words are due, else Done)
+open_app; back; tab Practice
+scroll_to "der · die · das" "^der · die · das$"
+tap "der · die · das" "^der · die · das$"
+wait_for "article question" "^Which article\?$" 20
+shot 15g_article_drill 1
+back
+wait_for "stop question" "^Stop this lesson\? Your answers so far are kept\.$" 5
+tap "Stop" "(?i)^stop$"
+wait_for "back on Practice" "^My mistakes$" 10
+scroll_top
+wait_for "Today: start" "^(Start review|Extra practice|Start the grammar questions)$" 15
+shot 15g_practice_today 1
+if [ -n "$(nfind "Start review" "^(Start review|Extra practice)$")" ]; then
+  tap "Start review" "^(Start review|Extra practice)$"
+  sleep 1.5
+  expect "review counter" "^Review · \d+ left( · \d+ again)?$"
+  for i in $(seq 1 25); do
+    [ -n "$(nfind "end" "^(Done|Continue · \d+ more due)$")" ] && break
+    p=$(nfind show "^Show answer$"); [ -n "$p" ] && { adb shell input tap $p; sleep 0.8; }
+    scroll_to "Good" "^Good, .*" quiet && tap "Good" "^Good, .*"
+    sleep 0.8
+  done
+  shot 15g_review_end 1
+  expect "review end: the way on" "^(Done|Continue · \d+ more due)$"
+  expect "first try" "^\d+ of \d+ right the first time$"
+  back
+else
+  log "nothing to review here: the review's end not checked"
+fi
 
 # 16. Crash check
 adb logcat -d -b crash > "$OUT/crash.txt" 2>/dev/null

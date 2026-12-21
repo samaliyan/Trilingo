@@ -76,7 +76,6 @@
     </plurals>
     <string name="reader">Read</string>
     <string name="shadow_title">Shadowing</string>
-    <string name="shadow_tile_note">Say sentences right after the voice; see which words were understood</string>
     <string name="shadow_task">Listen, then say the sentence just like the voice: same speed, same melody.</string>
     <string name="shadow_again">Try again</string>
     <string name="shadow_hide">Hide the text</string>
@@ -263,16 +262,11 @@
     <string name="me_version">Trilingo %1$s · updates in Settings</string>
     <string name="hub_words">Words</string>
     <string name="hub_grammar">Grammar</string>
-    <string name="hub_review_note">Flashcards of your saved and recent words.</string>
-    <string name="hub_review_none">Nothing due now. Save words to review them.</string>
-    <string name="hub_listen_note">Hear a word or a sentence, write it down.</string>
+    <string name="hub_review_none">Save words with the star: they come back here to review.</string>
     <string name="hub_drills">Grammar drills</string>
-    <string name="hub_drills_note">Mixed grammar questions in %1$s, up to a level.</string>
-    <string name="hub_find_mistake_note">Spot the sentence with a mistake.</string>
-    <string name="hub_check_note">Write a sentence and get it checked.</string>
-    <string name="hub_mistakes_note">The grammar questions you got wrong, again.</string>
+    <string name="hub_find_mistake_note">Pick the one correct sentence.</string>
+    <string name="hub_mistakes_note">The words and grammar you got wrong, to practise again.</string>
     <string name="hub_reference">Grammar reference</string>
-    <string name="hub_reference_note">All grammar lessons, German and English, with search.</string>
     <string name="intro5_title">Your languages</string>
     <string name="intro5_body">What are you learning, and in which language should the explanations be? You can change both later in Me.</string>
     <string name="intro_choice_desc">%1$s: %2$s</string>
@@ -365,9 +359,7 @@
         <item quantity="other">%d words exported. In Anki: File, Import.</item>
     </plurals>
     <string name="writing_title">Writing practice</string>
-    <string name="hub_writing_note">Exam tasks: emails, letters, opinions</string>
     <string name="dialogue_title">Conversations</string>
-    <string name="hub_dialogue_note">Listen, then take a role and speak</string>
     <string name="dialogue_intro">Everyday conversations with two people. Listen to one, then play a role: the phone says the other person\'s lines, you say yours.</string>
     <string name="dialogue_none">No conversations here yet.</string>
     <string name="dialogue_row">%1$s and %2$s · %3$d lines</string>
@@ -396,7 +388,6 @@
     <string name="dialogue_play_again">Play again</string>
     <string name="dialogue_from_phrases">Practise it as a conversation</string>
     <string name="sounds_title">Sound pairs</string>
-    <string name="hub_sounds_note">Hear apart sounds like u and ü, th and s</string>
     <string name="sounds_intro">Pairs of words that differ in one sound that is easy to miss. The phone says one word; you pick which one it was.</string>
     <string name="sounds_none">No sound pairs here yet.</string>
     <string name="sounds_read_failed">The sound pairs could not be read. Close the app and open it again, or try once more.</string>
@@ -547,10 +538,65 @@
     <string name="export_anki">Export for Anki</string>
     <string name="export_failed">Could not export</string>
 
+    <!-- Practice tab and the end of a review (1.95) -->
+    <string name="hub_today">Today</string>
+    <plurals name="hub_due_words">
+        <item quantity="one">%d word to review</item>
+        <item quantity="other">%d words to review</item>
+    </plurals>
+    <plurals name="hub_due_grammar">
+        <item quantity="one">%d grammar question</item>
+        <item quantity="other">%d grammar questions</item>
+    </plurals>
+    <string name="hub_today_start">Start review</string>
+    <string name="hub_today_grammar">Start the grammar questions</string>
+    <string name="hub_caught_up">All caught up</string>
+    <string name="hub_counting">Counting what is due…</string>
+    <string name="review_extra">Extra practice</string>
+    <string name="review_extra_desc">Extra practice: words that are not due yet</string>
+    <string name="review_next_both">Next: %1$d later today, %2$d tomorrow.</string>
+    <string name="review_next_today">Next: %1$d later today.</string>
+    <string name="review_next_tomorrow">Next: %1$d tomorrow.</string>
+    <string name="review_next_days">Next: %1$d in %2$d days.</string>
+    <string name="review_next_none">Nothing comes up in the next 7 days.</string>
+    <string name="review_continue_n">Continue · %1$d more due</string>
+    <string name="review_stop">Stop for now</string>
+    <string name="review_first_try">%1$d of %2$d right the first time</string>
+    <string name="review_left">Review · %1$d left</string>
+    <string name="review_left_again">Review · %1$d left · %2$d again</string>
+    <string name="hub_listen_speak">Listening and speaking</string>
+    <string name="hub_read_write">Reading and writing</string>
+    <string name="hub_tools">Tools</string>
+    <string name="hub_mistakes_counts">%1$s · %2$d grammar</string>
+    <string name="hub_mistakes_none">Nothing to fix right now.</string>
+    <string name="tile_listen_write_note">Hear it, write it down.</string>
+    <string name="tile_listening_note">Hear a sentence, choose its meaning.</string>
+    <string name="tile_sounds_note">u or ü, th or s: hear the difference.</string>
+    <string name="tile_shadow_note">Say sentences right after the voice.</string>
+    <string name="tile_dialogue_note">Listen, then take a role and speak.</string>
+    <string name="tile_stories_note">Short stories at your level, with audio.</string>
+    <string name="tile_order_note">Put the words of a sentence in order.</string>
+    <string name="tile_writing_note">Exam tasks: emails, letters, opinions.</string>
+    <string name="tile_check_note">Write a sentence, get it checked.</string>
+    <string name="tile_drills_note">Mixed questions at your level (%1$s).</string>
+    <string name="tile_reference_note">All grammar lessons, with search.</string>
+    <string name="tile_plurals_note">das Haus → die Häuser, with the rule.</string>
+    <string name="tile_articles_note">Your nouns: der, die or das?</string>
+    <string name="tile_verbs_note">Your verbs in the right form.</string>
+    <string name="tile_say_note">Say your words; the phone listens.</string>
+    <string name="tab_due_desc">%1$s, %2$d due</string>
+    <string name="practice_level_change">%1$s · Change level</string>
+    <string name="drill_done">Practice done</string>
+    <string name="drill_none_title">Nothing to practise yet</string>
+    <string name="drill_none_nouns">This drill uses your saved German nouns and the nouns of your level. Save a few nouns with the star in Translate, or learn some in Learn.</string>
+    <string name="drill_none_verbs">This drill uses your saved verbs and the verbs of your level. Save a few verbs with the star in Translate, or learn some in Learn.</string>
+    <string name="drill_none_words">This drill uses your saved words and the words of your level. Save a few words with the star in Translate, or learn some in Learn.</string>
+    <string name="drill_none_open">Open Translate</string>
+    <string name="learn_step_review_words">Review · %1$d words</string>
+    <string name="learn_step_review_grammar">Review · grammar: %1$d</string>
+
     <!-- Review -->
     <string name="review">Review</string>
-    <string name="review_n">Review (%1$d)</string>
-    <string name="review_progress">Review %1$d of %2$d</string>
     <string name="review_think">Do you know what it means?</string>
     <string name="show_answer">Show answer</string>
     <string name="review_how">How well did you know it?</string>
@@ -567,7 +613,6 @@
         <item quantity="one">%d word learned so far</item>
         <item quantity="other">%d words learned so far</item>
     </plurals>
-    <string name="review_anyway">Practise anyway</string>
     <string name="review_all">All · %1$d</string>
     <string name="review_scope">Review %1$s</string>
     <string name="review_scope_on">Reviewing %1$s, selected</string>
@@ -581,8 +626,8 @@
     <string name="practice_which">Practice up to which level?</string>
     <string name="up_to_level">up to %1$s</string>
     <string name="practice_none">No questions for this yet.</string>
-    <string name="find_mistake">Find the mistake</string>
-    <string name="find_mistake_practice">Practice: find the mistake</string>
+    <string name="find_mistake">Which is correct?</string>
+    <string name="find_mistake_practice">Practice: which is correct?</string>
     <string name="five_more">5 new questions</string>
     <string name="question_n">Question %1$d</string>
     <string name="correct">Correct!</string>
@@ -936,9 +981,6 @@
     <string name="learn_weak_spots">Your weak spots</string>
     <string name="learn_weak_words">Weak words (%1$d)</string>
     <string name="learn_weak_none">No mistakes yet. They show up here, with what went wrong.</string>
-    <string name="learn_drill_articles">Your nouns: der, die or das?</string>
-    <string name="learn_drill_verbs">Your verbs in the right form.</string>
-    <string name="learn_drill_speaking">Say your words; the phone listens.</string>
     <string name="learn_progress_note">Streak, weeks, words learned.</string>
     <string name="learn_title_drill">Practice</string>
     <string name="learn_reminder">Daily reminder</string>
@@ -1179,14 +1221,8 @@
     <string name="saved_word">Saved</string>
     <string name="saved_to">Saved to “%1$s”</string>
     <string name="open_translate">Open in Translate</string>
-    <string name="hub_reading">Reading and listening</string>
-    <string name="hub_everyday">Everyday life</string>
-    <string name="hub_stories_note">Short %1$s stories at your level, with audio and translations</string>
-    <string name="hub_order_note">Put the words of a sentence in order</string>
-    <string name="hub_listening_note">Hear a sentence and choose what it means</string>
     <string name="hub_phrases_note">Ready sentences for the doctor, offices, the bank, a flat, a job</string>
     <string name="hub_letter_note">Sender, deadlines and what to do, explained on your phone</string>
-    <string name="hub_plurals_note">das Haus → die Häuser, with the rule behind each plural</string>
     <string name="stories">Stories</string>
     <string name="stories_intro">Stories in %1$s, easiest first, some told in a series. Tap a word for its meaning; ▶ reads the story aloud. Questions after each part check you understood.</string>
     <string name="stories_none">No stories here.</string>

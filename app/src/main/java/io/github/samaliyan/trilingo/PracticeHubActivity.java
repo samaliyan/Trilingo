@@ -1,9 +1,10 @@
 package io.github.samaliyan.trilingo;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.speech.RecognizerIntent;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,23 +12,25 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The Practice tab: every way to practise in one list — review of the saved words, listening and writing,
- * the word drills of the plan (and German plurals), graded stories with the word-order and listening drills,
- * situation phrases and the official-letter explainer, the grammar drills, Find the mistake, Check a sentence, My mistakes, and the
- * grammar reference. Practices that have a language start in the language being learned (the profile).
+ * The Practice tab. On top, Today: the words and grammar questions due, with one button to start (or "All
+ * caught up" and when the next ones come). Then My mistakes with their number. Then the drills as tiles in
+ * four groups: words, listening and speaking, reading and writing, grammar. Last, the tools that are not
+ * drills (your own texts, phrases, letters). Practices that have a language start in the language being
+ * learned (the profile).
  */
-public final class PracticeHubActivity extends Activity {
+public final class PracticeHubActivity extends Activity implements DueCount.Listener {
     private Ui ui;
     private Page page;
     private Store store;
     private int themeAtStart, scaleAtStart;
-    /** Saved words due ({@link #countDue}); -1 while not known yet. */
-    private int dueCount = -1;
-    /** Counts the counts asked for: only the newest one's answer is shown. */
-    private int dueGen;
+    /** My mistakes: words of the language learned and grammar questions; -1 while not read yet. */
+    private int wordMistakes = -1, grammarMistakes = -1;
+    /** Whether the phone has a speech recogniser (asked once): without one, Say it is left out. */
+    private Boolean canHear;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -39,11 +42,7 @@ public final class PracticeHubActivity extends Activity {
         page = new Page(this, ui, getString(R.string.tab_practice));
         page.showBack(false);
         page.root.addView(new TabBar(this, ui, TabBar.PRACTICE));
-        // (drawn in onResume, which follows) the number of saved words due needs the word lists, loaded once
-        // per process: counted again once they are
-        Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) countDue();
-        }));
+        DueCount.listen(this);      // (drawn and counted in onResume, which follows)
     }
 
     @Override protected void onResume() {
@@ -53,8 +52,13 @@ public final class PracticeHubActivity extends Activity {
             return;
         }
         build();                    // the profile may have changed in Me
-        countDue();                 // and the count (a review done): counted once each time the tab comes back
+        DueCount.refresh(this);     // and the counts (a review done): counted each time the tab comes back
+        countMistakes();
         DataNotice.onResume(this, ui);
+    }
+
+    @Override public void dueCounted() {
+        if (!isFinishing() && !isDestroyed()) build();
     }
 
     @SuppressWarnings("deprecation")
@@ -78,129 +82,192 @@ public final class PracticeHubActivity extends Activity {
         c.removeAllViews();
         Lang lang = store.learning();
 
+        c.addView(today(), Page.full(ui.dp(4), ui.dp(10)));
+        c.addView(mistakesRow(), Page.full(0, ui.dp(4)));
+
         // words
-        c.addView(header(getString(R.string.hub_words)), Page.full(ui.dp(4), ui.dp(6)));
-        int due = Math.max(0, dueCount);
-        LinearLayout review = row(Icons.Kind.CARDS, due > 0 ? getString(R.string.review_n, due) : getString(R.string.review),
-                getString(due > 0 ? R.string.hub_review_note : R.string.hub_review_none));
-        review.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ReviewActivity.class))));
-        add(c, review);
-        LinearLayout listen = row(Icons.Kind.EAR, getString(R.string.listen_write), getString(R.string.hub_listen_note));
-        listen.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, DictationActivity.class))));
-        add(c, listen);
+        List<View> words = new ArrayList<>();
         if (lang == Lang.DE) {
-            LinearLayout articles = row(Icons.Kind.TABLE, getString(R.string.practice_article), getString(R.string.learn_drill_articles));
-            articles.setOnClickListener(Ui.once(v -> drill(Course.ARTICLE)));
-            add(c, articles);
+            words.add(tile(Icons.Kind.TABLE, getString(R.string.practice_article), getString(R.string.tile_articles_note),
+                    v -> drill(Course.ARTICLE)));
+            words.add(tile(Icons.Kind.FAMILY, getString(R.string.plurals), getString(R.string.tile_plurals_note),
+                    v -> open(PluralActivity.class)));
         }
-        if (lang == Lang.DE) {
-            LinearLayout plurals = row(Icons.Kind.CARDS, getString(R.string.plurals), getString(R.string.hub_plurals_note));
-            plurals.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, PluralActivity.class))));
-            add(c, plurals);
-        }
-        LinearLayout verbs = row(Icons.Kind.PEN, getString(R.string.practice_verbs), getString(R.string.learn_drill_verbs));
-        verbs.setOnClickListener(Ui.once(v -> drill(Course.FORM)));
-        add(c, verbs);
-        LinearLayout say = row(Icons.Kind.MIC, getString(R.string.practice_say), getString(R.string.learn_drill_speaking));
-        say.setOnClickListener(Ui.once(v -> drill(Course.SPEAKING)));
-        add(c, say);
-        LinearLayout shadow = row(Icons.Kind.EAR, getString(R.string.shadow_title), getString(R.string.shadow_tile_note));
-        shadow.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ShadowingActivity.class))));
-        add(c, shadow);
-        LinearLayout talk = row(Icons.Kind.BUBBLE, getString(R.string.dialogue_title), getString(R.string.hub_dialogue_note));
-        talk.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, DialogueActivity.class))));
-        add(c, talk);
+        words.add(tile(Icons.Kind.SORT, getString(R.string.practice_verbs), getString(R.string.tile_verbs_note),
+                v -> drill(Course.FORM)));
+        words.add(tile(Icons.Kind.PEN, getString(R.string.listen_write), getString(R.string.tile_listen_write_note),
+                v -> open(DictationActivity.class)));
+        group(c, R.string.hub_words, words);
 
-        // reading and listening: graded stories, and drills on their sentences and the phrases
-        c.addView(header(getString(R.string.hub_reading)), Page.full(ui.dp(14), ui.dp(6)));
-        LinearLayout stories = row(Icons.Kind.BOOK, getString(R.string.stories), getString(R.string.hub_stories_note, lang.label));
-        stories.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, StoriesActivity.class))));
-        add(c, stories);
-        LinearLayout reader = row(Icons.Kind.GLOBE, getString(R.string.reader_tile), getString(R.string.reader_tile_note));
-        reader.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ReaderActivity.class))));
-        add(c, reader);
-        LinearLayout order = row(Icons.Kind.LIST, getString(R.string.word_order), getString(R.string.hub_order_note));
-        order.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, SentenceDrillActivity.class)
-                .putExtra(SentenceDrillActivity.EXTRA_MODE, SentenceDrillActivity.MODE_ORDER))));
-        add(c, order);
-        LinearLayout hear = row(Icons.Kind.EAR, getString(R.string.listening), getString(R.string.hub_listening_note));
-        hear.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, SentenceDrillActivity.class)
-                .putExtra(SentenceDrillActivity.EXTRA_MODE, SentenceDrillActivity.MODE_LISTEN))));
-        add(c, hear);
-        LinearLayout sounds = row(Icons.Kind.EAR, getString(R.string.sounds_title), getString(R.string.hub_sounds_note));
-        sounds.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, SoundPairsActivity.class))));
-        add(c, sounds);
+        // listening and speaking
+        List<View> ears = new ArrayList<>();
+        ears.add(tile(Icons.Kind.EAR, getString(R.string.listening), getString(R.string.tile_listening_note),
+                v -> startActivity(new Intent(this, SentenceDrillActivity.class)
+                        .putExtra(SentenceDrillActivity.EXTRA_MODE, SentenceDrillActivity.MODE_LISTEN))));
+        ears.add(tile(Icons.Kind.PLAY, getString(R.string.sounds_title), getString(R.string.tile_sounds_note),
+                v -> open(SoundPairsActivity.class)));
+        if (canHear())
+            ears.add(tile(Icons.Kind.MIC, getString(R.string.practice_say), getString(R.string.tile_say_note),
+                    v -> drill(Course.SPEAKING)));
+        ears.add(tile(Icons.Kind.SPEAK, getString(R.string.shadow_title), getString(R.string.tile_shadow_note),
+                v -> open(ShadowingActivity.class)));
+        ears.add(tile(Icons.Kind.BUBBLE, getString(R.string.dialogue_title), getString(R.string.tile_dialogue_note),
+                v -> open(DialogueActivity.class)));
+        group(c, R.string.hub_listen_speak, ears);
 
-        // everyday life: ready sentences for situations, and official letters explained
-        c.addView(header(getString(R.string.hub_everyday)), Page.full(ui.dp(14), ui.dp(6)));
-        LinearLayout phrases = row(Icons.Kind.BUBBLE, getString(R.string.phrases), getString(R.string.hub_phrases_note));
-        phrases.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, PhrasesActivity.class))));
-        add(c, phrases);
-        LinearLayout letter = row(Icons.Kind.EXAMPLES, getString(R.string.letter_title), getString(R.string.hub_letter_note));
-        letter.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, LetterActivity.class))));
-        add(c, letter);
+        // reading and writing
+        List<View> reading = new ArrayList<>();
+        reading.add(tile(Icons.Kind.BOOK, getString(R.string.stories), getString(R.string.tile_stories_note),
+                v -> open(StoriesActivity.class)));
+        reading.add(tile(Icons.Kind.LIST, getString(R.string.word_order), getString(R.string.tile_order_note),
+                v -> startActivity(new Intent(this, SentenceDrillActivity.class)
+                        .putExtra(SentenceDrillActivity.EXTRA_MODE, SentenceDrillActivity.MODE_ORDER))));
+        reading.add(tile(Icons.Kind.EXAMPLES, getString(R.string.writing_title), getString(R.string.tile_writing_note),
+                v -> open(WritingActivity.class)));
+        reading.add(tile(Icons.Kind.SEARCH, getString(R.string.check_sentence), getString(R.string.tile_check_note),
+                v -> open(CheckActivity.class)));
+        group(c, R.string.hub_read_write, reading);
 
         // grammar (the same screens the Grammar reference opens, in the language being learned)
-        c.addView(header(getString(R.string.hub_grammar)), Page.full(ui.dp(14), ui.dp(6)));
-        LinearLayout drills = row(Icons.Kind.PEN, getString(R.string.hub_drills), getString(R.string.hub_drills_note, lang.label));
-        drills.setOnClickListener(v -> grammarDrills(lang));
-        add(c, drills);
-        LinearLayout find = row(Icons.Kind.CHECK, getString(R.string.find_mistake), getString(R.string.hub_find_mistake_note));
-        find.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, PracticeActivity.class)
-                .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_MISTAKES)
-                .putExtra(PracticeActivity.EXTRA_LANG, lang.code))));
-        add(c, find);
-        LinearLayout check = row(Icons.Kind.TABLE, getString(R.string.check_sentence), getString(R.string.hub_check_note));
-        check.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, CheckActivity.class))));
-        add(c, check);
-        LinearLayout writing = row(Icons.Kind.PEN, getString(R.string.writing_title), getString(R.string.hub_writing_note));
-        writing.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, WritingActivity.class))));
-        add(c, writing);
-        LinearLayout mistakes = row(Icons.Kind.LIST, getString(R.string.gx_mistakes), getString(R.string.hub_mistakes_note));
-        mistakes.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, MistakesActivity.class))));
-        add(c, mistakes);
-        LinearLayout reference = row(Icons.Kind.BOOK, getString(R.string.hub_reference), getString(R.string.hub_reference_note));
-        reference.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, GrammarActivity.class))));
-        add(c, reference);
+        List<View> grammar = new ArrayList<>();
+        grammar.add(tile(Icons.Kind.CARDS, getString(R.string.hub_drills), getString(R.string.tile_drills_note, myLevel(lang)),
+                v -> startActivity(new Intent(this, PracticeActivity.class)
+                        .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_PRACTICE)
+                        .putExtra(PracticeActivity.EXTRA_LANG, lang.code)
+                        .putExtra(PracticeActivity.EXTRA_LEVEL, myLevel(lang)))));
+        grammar.add(tile(Icons.Kind.CHECK, getString(R.string.find_mistake), getString(R.string.hub_find_mistake_note),
+                v -> startActivity(new Intent(this, PracticeActivity.class)
+                        .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_MISTAKES)
+                        .putExtra(PracticeActivity.EXTRA_LANG, lang.code))));
+        grammar.add(tile(Icons.Kind.FOLDER, getString(R.string.hub_reference), getString(R.string.tile_reference_note),
+                v -> open(GrammarActivity.class)));
+        group(c, R.string.hub_grammar, grammar);
+
+        // tools: not drills, but at hand while practising
+        c.addView(header(getString(R.string.hub_tools)), Page.full(ui.dp(18), ui.dp(6)));
+        add(c, row(Icons.Kind.GLOBE, getString(R.string.reader_tile), getString(R.string.reader_tile_note),
+                v -> open(ReaderActivity.class)));
+        add(c, row(Icons.Kind.PERSON, getString(R.string.phrases), getString(R.string.hub_phrases_note),
+                v -> open(PhrasesActivity.class)));
+        add(c, row(Icons.Kind.SHARE, getString(R.string.letter_title), getString(R.string.hub_letter_note),
+                v -> open(LetterActivity.class)));
         page.scroll.post(() -> page.scroll.scrollTo(0, scrollY));
     }
 
     /**
-     * Counts the saved words due now (and recent words, when Review takes them too), as on the Review screen,
-     * and draws the tab again when the count changed. Telling the recent words from sentences (word lists, for
-     * hundreds of lookups) is done in the background; the count itself on the main thread, where the notebook
-     * is changed.
+     * Today: "16 words to review · 3 grammar questions" and Start review (the grammar questions follow at the
+     * end of the review); only grammar: its questions at once. Nothing due: "All caught up", when the next words
+     * come, and Extra practice (words not due yet) when there are words at all.
      */
-    private void countDue() {
-        int gen = ++dueGen;
-        boolean withRecent = store.reviewRecent() && Lexicon.dict(Lang.DE) != null;
-        List<Lookup> history = withRecent ? new java.util.ArrayList<>(Store.history(this).items()) : null;
-        Net.run(() -> history == null ? null : Notebook.reviewable(history, Lexicon.resolver()::isWord), (recent, err) -> {
-            if (isFinishing() || isDestroyed() || gen != dueGen) return;
-            int n = Store.notebook(this).due(null, err != null ? null : recent, System.currentTimeMillis(), Integer.MAX_VALUE).size();
-            if (n == dueCount) return;
-            dueCount = n;
+    private View today() {
+        int words = DueCount.words(), grammar = Math.max(0, DueCount.grammar());
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setBackground(ui.round(ui.accentSoft, 22));
+        box.setPadding(ui.dp(18), ui.dp(16), ui.dp(18), ui.dp(18));
+        TextView head = ui.line(13, ui.accent, Ui.MEDIUM);
+        head.setText(R.string.hub_today);
+        box.addView(head);
+        TextView big = ui.text(22, ui.text, Ui.MEDIUM);
+        if (android.os.Build.VERSION.SDK_INT >= 28) big.setAccessibilityHeading(true);
+        box.addView(big, Page.full(ui.dp(4), 0));
+        if (words < 0) {
+            big.setText(R.string.hub_counting);
+            return box;
+        }
+        if (words + grammar > 0) {
+            List<String> parts = new ArrayList<>();
+            if (words > 0) parts.add(getResources().getQuantityString(R.plurals.hub_due_words, words, words));
+            if (grammar > 0) parts.add(getResources().getQuantityString(R.plurals.hub_due_grammar, grammar, grammar));
+            big.setText(TextUtils.join(" · ", parts));
+            TextView go = ui.pill(getString(words > 0 ? R.string.hub_today_start : R.string.hub_today_grammar), true);
+            go.setOnClickListener(Ui.once(v -> open(words > 0 ? ReviewActivity.class : GrammarReviewActivity.class)));
+            box.addView(go, button(ui.dp(14), 52));
+            return box;
+        }
+        big.setText(R.string.hub_caught_up);
+        Notebook nb = Store.notebook(this);
+        String sc = ReviewActivity.savedScope(store, nb);
+        String folder = ReviewActivity.scopeFolder(sc);
+        Lang in = ReviewActivity.scopeLang(sc);
+        // words to practise at all, in the scope Review opens with
+        boolean any = !nb.due(folder, in, null, Long.MAX_VALUE, 1).isEmpty();
+        TextView note = ui.text(14, ui.sub, Ui.REGULAR);
+        if (any) note.setText(ReviewActivity.nextText(this, nb.forecast(folder, in, System.currentTimeMillis(), 7)));
+        else note.setText(R.string.hub_review_none);
+        note.setLineSpacing(0, 1.2f);
+        box.addView(note, Page.full(ui.dp(4), 0));
+        if (any) {
+            TextView extra = ui.pill(getString(R.string.review_extra), false);
+            extra.setContentDescription(getString(R.string.review_extra_desc));
+            extra.setOnClickListener(Ui.once(v -> startActivity(new Intent(this, ReviewActivity.class)
+                    .putExtra(ReviewActivity.EXTRA_ANYWAY, true))));
+            box.addView(extra, button(ui.dp(14), 48));
+        }
+        return box;
+    }
+
+    private LinearLayout.LayoutParams button(int top, int heightDp) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(heightDp));
+        lp.topMargin = top;
+        return lp;
+    }
+
+    /** My mistakes: "12 words · 3 grammar", or nothing to fix. */
+    private View mistakesRow() {
+        String note;
+        if (wordMistakes < 0) note = getString(R.string.hub_mistakes_note);
+        else if (wordMistakes + grammarMistakes == 0) note = getString(R.string.hub_mistakes_none);
+        else note = getString(R.string.hub_mistakes_counts,
+                getResources().getQuantityString(R.plurals.words_n, wordMistakes, wordMistakes), grammarMistakes);
+        return row(Icons.Kind.STAR, getString(R.string.gx_mistakes), note, v -> open(MistakesActivity.class));
+    }
+
+    /**
+     * Reads the course away from the screen's thread (the first time in a process it comes from the disk), then
+     * counts the mistakes on the main thread, where the course is changed.
+     */
+    private void countMistakes() {
+        android.content.Context app = getApplicationContext();
+        Net.run(() -> Store.course(app), (course, err) -> {
+            if (isFinishing() || isDestroyed() || course == null) return;
+            Lang lang = store.learning();
+            int w = course.weak(lang).size(), g = Store.grammarProgress(this).mistakeCount();
+            String level = Profile.level(this, lang);              // the course is read now: no wait for the disk
+            if (w == wordMistakes && g == grammarMistakes && level.equals(levelFor(lang))) return;
+            wordMistakes = w;
+            grammarMistakes = g;
+            levels.put(lang, level);
             build();
         });
+    }
+
+    /** The learner's level in each language, as Learn has it ({@link Profile#level}), once the course is read. */
+    private final java.util.Map<Lang, String> levels = new java.util.EnumMap<>(Lang.class);
+
+    private String levelFor(Lang lang) {
+        return levels.get(lang);
+    }
+
+    /** The learner's level in {@code lang} (the grammar drills start there; they can change it there). */
+    private String myLevel(Lang lang) {
+        String l = levels.get(lang);
+        return l != null ? l : store.myLevel(lang);
+    }
+
+    private boolean canHear() {
+        if (canHear == null)
+            canHear = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).resolveActivity(getPackageManager()) != null;
+        return canHear;
+    }
+
+    private void open(Class<?> screen) {
+        startActivity(new Intent(this, screen));
     }
 
     /** A word drill of the plan (Learn) in the language being learned: articles, verb forms or saying. */
     private void drill(int skill) {
         startActivity(new Intent(this, LearnActivity.class).putExtra(LearnActivity.EXTRA_DRILL, skill));
-    }
-
-    /** Grammar drills up to a level, as the Grammar screen's Practice. */
-    private void grammarDrills(Lang lang) {
-        String[] levels = new String[Grammar.LEVELS.length];
-        for (int j = 0; j < levels.length; j++)
-            levels[j] = getString(R.string.up_to_level, Grammar.LEVELS[j]) + "  ·  " + Grammar.levelName(Grammar.LEVELS[j], store.explainLang());
-        new AlertDialog.Builder(this, ui.dialogTheme())
-                .setTitle(R.string.practice_which)
-                .setItems(levels, (d, j) -> startActivity(new Intent(this, PracticeActivity.class)
-                        .putExtra(PracticeActivity.EXTRA_MODE, PracticeActivity.MODE_PRACTICE)
-                        .putExtra(PracticeActivity.EXTRA_LANG, lang.code)
-                        .putExtra(PracticeActivity.EXTRA_LEVEL, Grammar.LEVELS[j])))
-                .show();
     }
 
     private void add(LinearLayout c, View row) {
@@ -211,11 +278,60 @@ public final class PracticeHubActivity extends Activity {
         TextView h = ui.line(13, ui.accent, Ui.MEDIUM);
         h.setText(text);
         h.setPadding(ui.dp(4), 0, 0, 0);
+        if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
         return h;
     }
 
-    /** A row as in Learn: icon, title, a short note; at least 60 dp tall. */
-    private LinearLayout row(Icons.Kind icon, String title, String note) {
+    /** A group: its name, then its tiles side by side (two on a phone, three on a wide screen, one on a narrow one). */
+    private void group(LinearLayout c, int name, List<View> tiles) {
+        c.addView(header(getString(name)), Page.full(ui.dp(18), ui.dp(6)));
+        int width = getResources().getConfiguration().screenWidthDp;
+        int cols = width >= 600 ? 3 : width >= 340 ? 2 : 1;
+        for (int i = 0; i < tiles.size(); i += cols) {
+            LinearLayout r = new LinearLayout(this);
+            for (int k = 0; k < cols; k++) {
+                View t = i + k < tiles.size() ? tiles.get(i + k) : new View(this);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+                if (k > 0) lp.leftMargin = ui.dp(10);
+                r.addView(t, lp);
+            }
+            c.addView(r, Page.full(0, ui.dp(10)));
+        }
+    }
+
+    /** A drill as a tile: its icon beside its name, and a short note under them (at most three lines). */
+    private View tile(Icons.Kind icon, String title, String note, View.OnClickListener click) {
+        LinearLayout t = new LinearLayout(this);
+        t.setOrientation(LinearLayout.VERTICAL);
+        t.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
+        t.setPadding(ui.dp(14), ui.dp(12), ui.dp(12), ui.dp(14));
+        t.setMinimumHeight(ui.dp(84));
+        LinearLayout head = new LinearLayout(this);
+        head.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView i = new ImageView(this);
+        i.setImageDrawable(Icons.of(icon, ui.accent));
+        i.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        head.addView(i, new LinearLayout.LayoutParams(ui.dp(22), ui.dp(22)));
+        TextView name = ui.text(15, ui.text, Ui.MEDIUM);
+        name.setText(title);
+        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        np.setMarginStart(ui.dp(10));
+        head.addView(name, np);
+        t.addView(head, Page.full());
+        TextView n = ui.text(12, ui.sub, Ui.REGULAR);
+        n.setText(note);
+        n.setMaxLines(3);
+        n.setEllipsize(TextUtils.TruncateAt.END);
+        t.addView(n, Page.full(ui.dp(6), 0));
+        t.setContentDescription(title + ". " + note);
+        t.setClickable(true);
+        t.setFocusable(true);
+        t.setOnClickListener(Ui.once(click));
+        return t;
+    }
+
+    /** A row: icon, title, a short note; at least 60 dp tall. */
+    private LinearLayout row(Icons.Kind icon, String title, String note, View.OnClickListener click) {
         LinearLayout r = new LinearLayout(this);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setBackground(ui.ripple(ui.round(ui.surface, 18), 18));
@@ -239,6 +355,7 @@ public final class PracticeHubActivity extends Activity {
         r.setContentDescription(title + ". " + note);
         r.setClickable(true);
         r.setFocusable(true);
+        r.setOnClickListener(Ui.once(click));
         return r;
     }
 }

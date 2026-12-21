@@ -80,6 +80,10 @@ public final class LearnActivity extends Activity {
 
     /** The lesson running is the weak words' drill: done to the end, it ticks "weak spots" in today's plan. */
     private boolean weakRun;
+    /** The lesson running is the review step of today's plan (only words due): ticked once it is done. */
+    private boolean reviewRun;
+    /** Words in the review step of today's plan at most: a backlog is worked off day by day, and the step can be done. */
+    static final int REVIEW_LESSON = 15;
     /** The drill this screen was opened for ({@link #EXTRA_DRILL}), or {@link #NO_DRILL} for the plan. */
     private int drillOnly = NO_DRILL;
     /** Opened as the Learn tab: the tab bar under the plan, and Back goes to Translate. */
@@ -127,7 +131,7 @@ public final class LearnActivity extends Activity {
             if (lesson != null) return;
             if (drillOnly == NO_DRILL) home();
             else withEntries(() -> {
-                if (lesson == null && !onSummary && !drill(drillOnly)) finish();   // nothing to drill: said in a message
+                if (lesson == null && !onSummary) drill(drillOnly);   // nothing to drill: said on the screen
             });
         }));
     }
@@ -165,6 +169,7 @@ public final class LearnActivity extends Activity {
         b.putInt("answeredCount", answeredCount);
         b.putBoolean("noSpeaking", noSpeaking);
         b.putBoolean("weakRun", weakRun);
+        b.putBoolean("reviewRun", reviewRun);
         b.putStringArrayList("movedOn", new ArrayList<>(movedOn));
         ArrayList<Bundle> ex = new ArrayList<>();
         for (Course.Exercise e : lesson) {
@@ -208,6 +213,7 @@ public final class LearnActivity extends Activity {
         x.putLong("seen", s.seen);
         x.putBoolean("noun", s.noun);
         x.putBoolean("verb", s.verb);
+        x.putBoolean("visitor", s.visitor);
         return x;
     }
 
@@ -238,6 +244,7 @@ public final class LearnActivity extends Activity {
         s.seen = x.getLong("seen");
         s.noun = x.getBoolean("noun");
         s.verb = x.getBoolean("verb");
+        s.visitor = x.getBoolean("visitor");
         made.put(key, s);
         return s;
     }
@@ -277,6 +284,7 @@ public final class LearnActivity extends Activity {
             answeredCount = b.getInt("answeredCount");
             noSpeaking = b.getBoolean("noSpeaking");
             weakRun = b.getBoolean("weakRun");
+            reviewRun = b.getBoolean("reviewRun");
             movedOn.clear();
             ArrayList<String> moved = b.getStringArrayList("movedOn");
             if (moved != null) movedOn.addAll(moved);
@@ -478,8 +486,13 @@ public final class LearnActivity extends Activity {
         // a text with today's new words: looked for in the background; the plan is drawn again once found
         Object[] read = readPick(now);
         boolean readDone = readDay(now).equals(getSharedPreferences(PREFS, MODE_PRIVATE).getString(READ_DAY, ""));
+        // the review step: at most 15 of the words due, done once its lesson is done today (a backlog of 60 words
+        // does not keep the plan open day after day), then today's grammar questions
+        boolean wordsReviewed = store.reviewLessonDay(lang()) == today;
+        int reviewWords = wordsReviewed ? 0 : Math.min(REVIEW_LESSON, due.size());
         List<LearnPath.Step> steps = LearnPath.today(newLeft, t.newToday, nextGrammar != null, grammarDoneToday != null,
-                due.size(), grammarQuestions, reviewedToday, weak, store.weakDrillDay(lang()) == today, read != null, readDone);
+                reviewWords, grammarQuestions, reviewedToday || wordsReviewed, weak, store.weakDrillDay(lang()) == today,
+                read != null, readDone);
         int open = LearnPath.firstOpen(steps);
         boolean allDone = open < 0 && !steps.isEmpty();
 
@@ -506,7 +519,9 @@ public final class LearnActivity extends Activity {
                     break;
                 case LearnPath.REVIEW:
                     text = s.done ? getString(R.string.learn_step_review_done)
-                            : getString(R.string.learn_step_review, Math.min(6, due.size()), grammarQuestions);
+                            : reviewWords > 0 && grammarQuestions > 0 ? getString(R.string.learn_step_review, reviewWords, grammarQuestions)
+                            : reviewWords > 0 ? getString(R.string.learn_step_review_words, reviewWords)
+                            : getString(R.string.learn_step_review_grammar, grammarQuestions);
                     break;
                 default:
                     text = s.done ? getString(R.string.learn_step_weak_done) : getString(R.string.learn_step_weak, weak);
@@ -609,8 +624,21 @@ public final class LearnActivity extends Activity {
             else startActivity(new Intent(this, GrammarActivity.class));
             return;
         }
-        if (kind == LearnPath.REVIEW && due.isEmpty()) {
-            startActivity(new Intent(this, GrammarReviewActivity.class));
+        if (kind == LearnPath.REVIEW) {
+            long now = System.currentTimeMillis();
+            boolean wordsReviewed = store.reviewLessonDay(lang()) == Store.grammarProgress(this).dayKey(now);
+            if (due.isEmpty() || wordsReviewed) {
+                startActivity(new Intent(this, GrammarReviewActivity.class));
+                return;
+            }
+            // the words due only (no new words): the oldest first, at most 15
+            List<Course.Exercise> ex = course.review(due, all, random, REVIEW_LESSON);
+            if (ex.isEmpty()) {
+                startActivity(new Intent(this, GrammarReviewActivity.class));
+                return;
+            }
+            run(ex, getString(R.string.review));
+            reviewRun = true;
             return;
         }
         if (kind == LearnPath.WEAK) {
@@ -896,17 +924,39 @@ public final class LearnActivity extends Activity {
         List<Course.WordState> out = new ArrayList<>();
         Dict d = Lexicon.dict(lang());
         // only this language's words (the first 100 of all languages could all be another language's)
-        for (Notebook.Card card : nb.due(null, lang(), null, now, 100)) {
-            Course.WordState s = course.state(lang(), card.word);
-            if (s == null) {
-                Dict.Entry e = d == null ? null : d.find(card.word);
-                Nouns.Info n = lang() == Lang.DE && Lexicon.nouns() != null && Character.isUpperCase(card.word.charAt(0))
-                        ? Lexicon.nouns().exact(card.word) : null;
-                boolean noun = n != null && n.genders.size() == 1;
-                boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Lexicon.mainlyVerb(lang(), card.word);
-                s = course.candidate(lang(), card.word, noun ? n.articles() + " " + n.noun : card.word, card.back, noun, verb);
-            }
-            out.add(s);
+        for (Notebook.Card card : nb.due(null, lang(), null, now, 100)) out.add(own(card, d));
+        return out;
+    }
+
+    /** A saved word as a course word: the course's own state, else one that joins once it is answered. */
+    private Course.WordState own(Notebook.Card card, Dict d) {
+        Course.WordState s = course.state(lang(), card.word);
+        if (s != null) return s;
+        Dict.Entry e = d == null ? null : d.find(card.word);
+        Nouns.Info n = lang() == Lang.DE && Lexicon.nouns() != null && !card.word.isEmpty() && Character.isUpperCase(card.word.charAt(0))
+                ? Lexicon.nouns().exact(card.word) : null;
+        boolean noun = n != null && n.genders.size() == 1;
+        boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Lexicon.mainlyVerb(lang(), card.word);
+        return course.candidate(lang(), card.word, noun ? n.articles() + " " + n.noun : card.word, card.back, noun, verb);
+    }
+
+    /**
+     * What a drill from Practice draws on besides the words met in Learn: every saved word of this language (due
+     * or not) and the words of the learner's level ({@link #entries}), each once. A level word not met yet is
+     * only borrowed ({@link Course#visitor}): Learn still introduces it in its unit.
+     */
+    private List<Course.WordState> drillPool() {
+        List<Course.WordState> out = new ArrayList<>();
+        java.util.Set<String> keys = new java.util.HashSet<>();
+        Dict d = Lexicon.dict(lang());
+        for (Notebook.Card card : nb.saved(null)) {
+            if (card.lang != lang() || card.back == null || card.back.isEmpty()) continue;
+            Course.WordState s = own(card, d);
+            if (keys.add(s.key())) out.add(s);
+        }
+        for (Course.Entry e : entries()) {
+            Course.WordState s = course.visitor(lang(), e);
+            if (keys.add(s.key())) out.add(s);
         }
         return out;
     }
@@ -914,15 +964,45 @@ public final class LearnActivity extends Activity {
     /** Starts a drill of one skill (-1: the weak words); false (and a message) when there is nothing to drill. */
     private boolean drill(int skill) {
         course.listening = Speech.has(lang());
-        List<Course.Exercise> ex = course.drill(lang(), skill, due(System.currentTimeMillis()), entries(), random, 10);
+        // from Practice: every saved word of the language and the level's words; the weak words: those met only
+        List<Course.WordState> extra = drillOnly != NO_DRILL && skill >= 0 ? drillPool() : due(System.currentTimeMillis());
+        List<Course.Exercise> ex = course.drill(lang(), skill, extra, entries(), random, 10);
         if (ex.isEmpty()) {
-            Toast.makeText(this, skill == Course.ARTICLE ? R.string.practice_no_nouns : skill == Course.FORM
+            if (drillOnly != NO_DRILL) noDrill(skill);
+            else Toast.makeText(this, skill == Course.ARTICLE ? R.string.practice_no_nouns : skill == Course.FORM
                     ? R.string.practice_no_verbs : skill < 0 ? R.string.learn_weak_none : R.string.learn_nothing_now, Toast.LENGTH_LONG).show();
             return false;
         }
         run(ex, skill < 0 ? getString(R.string.learn_weak_words, course.weak(lang()).size()) : getString(R.string.learn_title_drill));
         weakRun = skill < 0;
         return true;
+    }
+
+    /** A drill from Practice with no word to use: why, and the way to words, on the screen (not a closing message). */
+    private void noDrill(int skill) {
+        page.title.setText(R.string.learn_title_drill);
+        LinearLayout c = page.content;
+        c.removeAllViews();
+        TextView t = ui.text(22, ui.text, Ui.MEDIUM);
+        t.setText(R.string.drill_none_title);
+        if (android.os.Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+        c.addView(t, Page.full(ui.dp(24), ui.dp(8)));
+        TextView why = ui.text(15, ui.sub, Ui.REGULAR);
+        why.setText(skill == Course.ARTICLE ? R.string.drill_none_nouns : skill == Course.FORM ? R.string.drill_none_verbs
+                : R.string.drill_none_words);
+        why.setLineSpacing(0, 1.25f);
+        c.addView(why, Page.full(0, ui.dp(20)));
+        TextView go = ui.pill(getString(R.string.drill_none_open), true);
+        go.setOnClickListener(Ui.once(v -> {
+            TabBar.open(this, TabBar.TRANSLATE);
+            finish();
+        }));
+        c.addView(go, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
+        TextView back = ui.pill(getString(R.string.learn_done), false);
+        back.setOnClickListener(v -> finish());
+        LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
+        bp.topMargin = ui.dp(10);
+        c.addView(back, bp);
     }
 
     private String skillName(int skill) {
@@ -948,6 +1028,7 @@ public final class LearnActivity extends Activity {
         troubles.clear();
         lessonTitle = title;
         weakRun = false;
+        reviewRun = false;
         page.title.setText(title);
         show();
         chrome();
@@ -1568,7 +1649,7 @@ public final class LearnActivity extends Activity {
         answered = true;
         Course.Exercise e = lesson.get(at);
         // an own saved word joins the course now that it is practised (not when the plan was drawn)
-        if (e.word.introduced == 0 && course.state(e.word.lang, e.word.word) == null) {
+        if (e.word.introduced == 0 && !e.word.visitor && course.state(e.word.lang, e.word.word) == null) {
             Course.WordState kept = course.adopt(e.word);
             if (kept != e.word) e = new Course.Exercise(e.kind, kept, e.choices, e.person, e.tense, e.form, e.again, e.line);
         }
@@ -1639,9 +1720,12 @@ public final class LearnActivity extends Activity {
     private void finish(boolean completed) {
         long now = System.currentTimeMillis();
         int percent = answeredCount == 0 ? 100 : Math.round(100f * right / answeredCount);
-        boolean easy = completed && answeredCount > 0 && course.finished(lang(), percent, now);
+        // a drill from Practice is not a lesson of the plan: it changes neither the new words a day nor the level
+        boolean easy = completed && answeredCount > 0 && drillOnly == NO_DRILL && course.finished(lang(), percent, now);
         if (completed && weakRun) store.setWeakDrillDay(lang(), Store.grammarProgress(this).dayKey(now));
+        if (completed && reviewRun) store.setReviewLessonDay(lang(), Store.grammarProgress(this).dayKey(now));
         weakRun = false;
+        reviewRun = false;
         course.save();
         lesson = null;
         // kept, so that the summary is drawn again as it was after a rotation (and not counted twice)
@@ -1694,8 +1778,9 @@ public final class LearnActivity extends Activity {
         page.title.setText(R.string.learn);
         LinearLayout c = page.content;
         c.removeAllViews();
+        boolean drillEnd = drillOnly != NO_DRILL;
         TextView done = ui.text(28, ui.text, Ui.MEDIUM);
-        done.setText(R.string.learn_lesson_done);
+        done.setText(drillEnd ? R.string.drill_done : R.string.learn_lesson_done);
         c.addView(done, Page.full(ui.dp(16), ui.dp(4)));
         TextView score = ui.text(17, percent >= 80 ? green() : ui.text, Ui.MEDIUM);
         score.setText(getString(R.string.learn_score, right, answeredCount, percent));
@@ -1713,11 +1798,13 @@ public final class LearnActivity extends Activity {
             }
             c.addView(summaryBox(getString(R.string.learn_practise_again), b.toString()), Page.full(0, ui.dp(10)));
         }
-        // the reviews of this language (all of them: no cap at a few hundred)
-        int tomorrow = nb.due(null, lang(), null, now + Progress.DAY, Integer.MAX_VALUE).size();
+        // the reviews of this language (all of them: no cap at a few hundred); not after a drill, which is not the plan
         Course.Track t = course.track(lang());
-        c.addView(summaryBox(getString(R.string.learn_tomorrow), getString(R.string.learn_tomorrow_plan, tomorrow, t.dailyNew)),
-                Page.full(0, ui.dp(10)));
+        if (!drillEnd) {
+            int tomorrow = nb.due(null, lang(), null, now + Progress.DAY, Integer.MAX_VALUE).size();
+            c.addView(summaryBox(getString(R.string.learn_tomorrow), getString(R.string.learn_tomorrow_plan, tomorrow, t.dailyNew)),
+                    Page.full(0, ui.dp(10)));
+        }
         int streak = Streak.combined(nb.progress, Store.grammarProgress(this), now);
         TextView st = ui.text(15, ui.accent, Ui.MEDIUM);
         st.setText(getResources().getQuantityString(R.plurals.streak_days, streak, streak));

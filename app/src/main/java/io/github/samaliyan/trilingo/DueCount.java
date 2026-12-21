@@ -1,0 +1,84 @@
+package io.github.samaliyan.trilingo;
+
+import android.content.Context;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+import java.util.WeakHashMap;
+
+/**
+ * What is due for review now, counted as the Review screen opened from Practice counts it: the saved words of
+ * the chosen scope (with the recent lookups when Review takes them), and today's grammar questions. Shown on
+ * the Practice tab's Today card and as the number on the tab bar's Practice tab. Counted in the background
+ * (telling recent words from typos needs the word lists); the numbers themselves on the main thread, where
+ * the notebook is changed.
+ */
+final class DueCount {
+    private DueCount() { }
+
+    /** Told when a count has come in (on the main thread). */
+    interface Listener {
+        void dueCounted();
+    }
+
+    /** The last count; -1 while nothing has been counted yet in this process. */
+    private static int words = -1, grammar = -1;
+    private static boolean running, again, waitingForLists;
+    private static final Set<Listener> LISTENERS = Collections.newSetFromMap(new WeakHashMap<>());
+
+    static int words() {
+        return words;
+    }
+
+    static int grammar() {
+        return grammar;
+    }
+
+    /** Words and grammar questions together (the tab's number); -1 while not counted. */
+    static int total() {
+        return words < 0 ? -1 : words + Math.max(0, grammar);
+    }
+
+    /** {@code l} is told of each new count while it is alive (kept weakly: a closed screen is let go). */
+    static void listen(Listener l) {
+        LISTENERS.add(l);
+    }
+
+    /**
+     * Counts again (a review answered, a word saved, the scope changed). One count at a time: asked again while
+     * one runs, one more follows it. Call on the main thread.
+     */
+    static void refresh(Context context) {
+        Context app = context.getApplicationContext();
+        if (!Lexicon.loaded()) {
+            // the word lists first (the recent words, the grammar questions): counted once they are there
+            if (!waitingForLists) {
+                waitingForLists = true;
+                Lexicon.load(app, () -> new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                    waitingForLists = false;
+                    refresh(app);
+                }));
+            }
+            return;
+        }
+        if (running) {
+            again = true;
+            return;
+        }
+        running = true;
+        again = false;
+        Store store = new Store(app);
+        boolean withRecent = store.reviewRecent() && Lexicon.dict(Lang.DE) != null;
+        List<Lookup> history = withRecent ? new ArrayList<>(Store.history(app).items()) : null;
+        Net.run(() -> history == null ? null : Notebook.reviewable(history, Lexicon.resolver()::isWord), (recent, err) -> {
+            running = false;
+            long now = System.currentTimeMillis();
+            words = ReviewActivity.dueFromHome(store, Store.notebook(app), err != null ? null : recent, now);
+            grammar = GrammarReviewActivity.plan(app).size();
+            for (Listener l : new ArrayList<>(LISTENERS)) l.dueCounted();
+            if (again) refresh(app);
+        });
+    }
+}
