@@ -151,6 +151,25 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # the emulator and its system image, kept between runs: 14 jobs downloading them at once sometimes get a
+      # broken file ("Error reading Zip content"), so a download is also tried again
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /usr/local/lib/android/sdk/system-images/android-${{ matrix.api }}
+            /usr/local/lib/android/sdk/emulator
+          key: emulator-${{ runner.os }}-api${{ matrix.api }}-v1
+
+      - name: Install the emulator and the system image (tried again on a broken download)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          for i in 1 2 3 4; do
+            if yes | "$SDKM" --install emulator "system-images;android-${{ matrix.api }};google_apis;x86_64" > sdk.log 2>&1 \
+                && ! grep -q "error occurred" sdk.log; then echo "installed"; exit 0; fi
+            tail -n 5 sdk.log; echo "download failed ($i): trying again"; sleep $((i * 20))
+          done
+          exit 1
+
       - name: Run on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
