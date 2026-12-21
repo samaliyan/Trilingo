@@ -96,7 +96,10 @@ final class Sheet {
 
         dialog.setContentView(root);
         dialog.setCanceledOnTouchOutside(true);
-        dialog.setOnDismissListener(d -> OPEN.remove(this));
+        dialog.setOnDismissListener(d -> {
+            closed = true;
+            OPEN.remove(this);
+        });
         Window w = dialog.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new ColorDrawable(0));
@@ -136,6 +139,17 @@ final class Sheet {
 
     boolean isShowing() {
         return dialog.isShowing();
+    }
+
+    /**
+     * Set when the sheet is closed. A lookup started while the sheet is still being built asks this, from
+     * its own thread: {@link #isShowing} is false until {@link #show} and reads the dialog's fields.
+     */
+    private volatile boolean closed;
+
+    /** Not closed yet: an answer for it is still wanted. */
+    boolean wanted() {
+        return !closed;
     }
 
     /** Replaces the content with a centred message (and an optional button). */

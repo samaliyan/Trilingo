@@ -57,6 +57,7 @@ public final class NotebookActivity extends Activity {
         if (saved != null && saved.containsKey("folder")) folder = saved.getString("folder");
         if (saved != null) hard = saved.getBoolean("hard");
         if (saved != null && saved.getStringArrayList("selected") != null) selected.addAll(saved.getStringArrayList("selected"));
+        if (saved != null) shown = Math.max(PAGE, saved.getInt("shown", PAGE));   // selected words further down stay
         if (saved != null && saved.getInt("importProblem") != 0) {
             int problem = saved.getInt("importProblem");
             showProblem(problem);
@@ -167,6 +168,7 @@ public final class NotebookActivity extends Activity {
         undoBar.setMinimumHeight(ui.dp(52));
         undoBar.setBackground(ui.round(ui.dark ? 0xFFE6E9EE : 0xFF232A33, 14));
         undoBar.setElevation(ui.dp(6));
+        undoBar.setClickable(true);                   // a tap on its message does not reach the list under it
         undoText = ui.line(14, ui.dark ? 0xFF12161C : 0xFFF2F4F7, Ui.REGULAR);
         undoText.setId(R.id.undo_text);
         undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -230,6 +232,7 @@ public final class NotebookActivity extends Activity {
         if (folder != null) out.putString("folder", folder);
         out.putBoolean("hard", hard);
         if (!selected.isEmpty()) out.putStringArrayList("selected", new ArrayList<>(selected));
+        out.putInt("shown", shown);
         if (importProblem != 0) out.putInt("importProblem", importProblem);
         if (importUri != null) {
             out.putString("importUri", importUri.toString());
@@ -504,13 +507,13 @@ public final class NotebookActivity extends Activity {
         row.setTag(R.id.row_desc, w.word + ". " + (w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back)
                 + (Notebook.hard(w) ? ". " + getString(R.string.hard_badge) : "") + ". " + st.getText());
         paint(row, w);
-        // a screen reader names the long press: "select"
+        // a screen reader names the long press: "Select", or "Unselect" on a selected row
         row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
                 info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(
                         android.view.accessibility.AccessibilityNodeInfo.ACTION_LONG_CLICK,
-                        host.getContext().getString(R.string.select_word)));
+                        host.getContext().getString(selected.contains(w.key()) ? R.string.unselect_word : R.string.select_word)));
             }
         });
         return row;
@@ -544,7 +547,7 @@ public final class NotebookActivity extends Activity {
         row.setBackground(ui.ripple(on ? new android.graphics.drawable.ColorDrawable(ui.accentSoft) : null, 0));
         row.setSelected(on);
         String desc = (String) row.getTag(R.id.row_desc);
-        row.setContentDescription(on ? getString(R.string.selected_word) + ", " + desc : desc);
+        row.setContentDescription(desc);              // "selected" is said by the screen reader from setSelected
     }
 
     /** The selected cards, of the rows on the screen. */

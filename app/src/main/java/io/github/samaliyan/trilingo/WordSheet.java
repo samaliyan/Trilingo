@@ -153,7 +153,7 @@ final class WordSheet {
             int service = new Store(a).service();
             // on the pool for meanings (not the one translations and the reader's pages use), and given up once
             // the card is closed
-            Net.run(Net.MEANINGS, s::isShowing, () -> lookOnline(shown, lang, service, s::isShowing), (found, err) -> {
+            Net.run(Net.MEANINGS, s::wanted, () -> lookOnline(shown, lang, service, s::wanted), (found, err) -> {
                 if (!s.isShowing()) return;
                 String mm = found == null || MainActivity.echoes(found) ? "" : Notebook.summary(found);
                 if (mm.isEmpty()) {
@@ -214,7 +214,7 @@ final class WordSheet {
                 tr.setEnabled(false);
                 tr.setAlpha(0.5f);
                 int service = new Store(a).service();
-                Net.run(Net.MEANINGS, s::isShowing, () -> translation(lookOnline(sentence, lang, service, s::isShowing), lang, want), (t, err) -> {
+                Net.run(Net.MEANINGS, s::wanted, () -> translation(lookOnline(sentence, lang, service, s::wanted), lang, want), (t, err) -> {
                     if (!s.isShowing()) return;
                     if (t == null || t.isEmpty()) {
                         tr.setEnabled(true);

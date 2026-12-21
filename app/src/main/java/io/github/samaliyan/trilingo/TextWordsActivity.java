@@ -53,7 +53,9 @@ public final class TextWordsActivity extends Activity {
     private volatile int gen;               // read by the meanings thread too
     /** The ticked words before a rotation: put back once the words are found again (null: the default ticks). */
     private ArrayList<String> restoreTicks;
-    private static final String K_TICKS = "ticks", K_SHOWN_LEVEL = "shownLevel";
+    /** The learner ticked or unticked a word of this list: another level keeps those ticks, not the default ones. */
+    private boolean ticksChanged;
+    private static final String K_TICKS = "ticks", K_SHOWN_LEVEL = "shownLevel", K_TICKS_CHANGED = "ticksChanged";
     /**
      * The level chosen with the chips on this screen (words new at it are listed), null for the learner's own
      * level: a filter here only, the learner's level everywhere else is not changed.
@@ -115,6 +117,7 @@ public final class TextWordsActivity extends Activity {
             found.clear();
             chosen.clear();
             restoreTicks = null;
+            ticksChanged = false;
             results.removeAllViews();
         });
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -140,6 +143,7 @@ public final class TextWordsActivity extends Activity {
         if (saved != null) {
             restoreTicks = saved.getStringArrayList(K_TICKS);
             shownLevel = saved.getString(K_SHOWN_LEVEL);
+            ticksChanged = saved.getBoolean(K_TICKS_CHANGED);
         }
         // posted: when the lists are already loaded the callback runs at once, and after a rotation the
         // typed text is put back into the box only after onCreate (onRestoreInstanceState)
@@ -154,6 +158,7 @@ public final class TextWordsActivity extends Activity {
         if (!found.isEmpty()) out.putStringArrayList(K_TICKS, new ArrayList<>(chosen));
         else if (restoreTicks != null) out.putStringArrayList(K_TICKS, restoreTicks);
         out.putString(K_SHOWN_LEVEL, shownLevel);
+        out.putBoolean(K_TICKS_CHANGED, ticksChanged);
     }
 
     @Override protected void onDestroy() {
@@ -189,6 +194,7 @@ public final class TextWordsActivity extends Activity {
         if (user) {
             hideKeyboard();
             restoreTicks = null;                      // a new search has its default ticks
+            ticksChanged = false;
         }
         if (Text.clean(text).isEmpty()) {
             if (user) Toast.makeText(this, R.string.text_words_empty, Toast.LENGTH_SHORT).show();
@@ -275,7 +281,8 @@ public final class TextWordsActivity extends Activity {
             t.setOnClickListener(v -> {
                 // only what this list shows: the learner's level (Learn, the Reader, Scan) stays as it is
                 shownLevel = lv.equals(store.myLevel(lang)) ? null : lv;
-                restoreTicks = new ArrayList<>(chosen);       // the learner's own ticks stay
+                // the learner's own ticks stay; untouched, the new list has its own default ticks
+                restoreTicks = ticksChanged ? new ArrayList<>(chosen) : null;
                 analyse(false);
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -378,6 +385,7 @@ public final class TextWordsActivity extends Activity {
             r.setAccessibilityDelegate(checkable(cb));
             r.setOnClickListener(v -> {
                 if (!chosen.remove(item.word)) chosen.add(item.word);
+                ticksChanged = true;
                 cb.setChecked(chosen.contains(item.word));
                 Feel.tick(v);
                 update.run();
@@ -392,6 +400,7 @@ public final class TextWordsActivity extends Activity {
         }
         all.setOnClickListener(v -> {
             boolean selectAll = chosen.size() != found.size();
+            ticksChanged = true;
             chosen.clear();
             if (selectAll) for (TextWords.Item i : found) chosen.add(i.word);
             for (int i = 0; i < boxes.size(); i++) boxes.get(i).setChecked(selectAll);

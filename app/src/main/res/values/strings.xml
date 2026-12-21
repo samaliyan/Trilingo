@@ -563,7 +563,6 @@
     </plurals>
     <string name="edit_meaning">Edit meaning</string>
     <string name="meaning_hint">The meaning, as you want to learn it</string>
-    <string name="selected_word">Selected</string>
     <string name="selection_end">End selection</string>
     <plurals name="selected_n">
         <item quantity="one">%d selected</item>
@@ -578,6 +577,7 @@
         <item quantity="other">%d words are now without a folder</item>
     </plurals>
     <string name="select_word">Select</string>
+    <string name="unselect_word">Unselect</string>
     <plurals name="removed_n">
         <item quantity="one">%d word removed</item>
         <item quantity="other">%d words removed</item>
