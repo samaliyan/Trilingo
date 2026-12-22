@@ -12,8 +12,15 @@
   - After der, die or das you say yourself how well you knew the meaning.
   - A plural is judged as in the Plurals drill; "die Tisch" is not heard as right; "I can't speak now" skips a speaking card without a bad mark.
   - Extra practice does not move the review dates, and the days between reviews are calendar days.
-- **Saved words are not lost**: removing a word by its star, by a swipe or in a list can be undone. "essen" and "das Essen" (and about 40 more common pairs with the same letters: morgen and der Morgen, weg and der Weg, fest and das Fest) are two words with their own meaning and progress. Ehe, Paar and Dank show the noun, not "before", "a few" and "thanks to".
-- hat upgedatet (not geupdatet), hat aufgehängt (not aufgehangen).
+- **Saved words are not lost**: removing a word by its star, by a swipe or in a list can be undone. "essen" and "das Essen" (and about 40 more common pairs with the same letters: morgen and der Morgen, weg and der Weg, fest and das Fest) are two words with their own meaning and progress. Ehe, Paar, Dank, Kraft, Ober and Gen show the noun, not "before", "a few" or "thanks to".
+- **Grammar exercises count right answers as right**:
+  - Long and short forms both count (I would like, I'd like; it is, it's). A German gap says whose or whom it asks for: (ihr), (Sie), (ich, Schlüssel), and a separable verb is named whole (fernsehen, not sehen).
+  - "My order is right too" under a word order the app did not expect: German often allows more than one.
+  - "Which is correct?" no longer calls a right sentence wrong (Er habe …), or invents words (Turn leaved). Questions with two right answers are gone (ich habe / bin gezogen; I ___ at a place).
+  - The "common mistake" note comes only when it is about the mistake you made.
+- **Which article?** The endings -e, -ie, -ik, -ur, -ei, -age, -enz (die) and -eur (der) are explained, in the lesson and after an answer. in, an, auf … say when they take Dativ and when Akkusativ.
+- **Words from a text** understands separable verbs: "Der Kurs fällt aus" offers ausfallen, not fallen; Bitte is bitte, not bitten.
+- Corrected: der Ton, die Töne; der Star, die Stars; no invented plurals (Milch, Sport, Musik, Verkehr …); hat upgedatet (not geupdatet), hat aufgehängt (not aufgehangen); bear, bore, borne.
 
 ## 2.01 — 2026-12-22
 
