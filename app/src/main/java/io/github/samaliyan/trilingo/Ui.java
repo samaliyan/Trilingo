@@ -1,5 +1,6 @@
 package io.github.samaliyan.trilingo;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -212,6 +213,7 @@ final class Ui {
      * The app's text view: a Persian paragraph is set right-to-left even when it starts with a German word
      * (Android takes the direction from the first letter, which scrambled "Frau و Herr …").
      */
+    @SuppressLint("AppCompatCustomView")                 // the app uses no AppCompat: a plain TextView it is
     private static final class Marked extends TextView {
         Marked(Context c) {
             super(c);
