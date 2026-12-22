@@ -749,7 +749,7 @@ district|der Stadtteil|محله
 centre|das Zentrum|مرکز شهر
 old town|die Altstadt|بافت قدیمی شهر
 high-rise|das Hochhaus|ساختمان بلند
-detached house|das Einfamilienhaus|خانهٔ ویلایی
+detached house|das Einfamilienhaus|خانه‌ی ویلایی
 farm|der Bauernhof|مزرعه
 field|das Feld|کشتزار
 meadow|die Wiese|چمنزار
@@ -859,7 +859,7 @@ espresso|der Espresso|اسپرسو
 cappuccino|der Cappuccino|کاپوچینو
 orange juice|der Orangensaft|آب پرتقال
 mineral water|das Mineralwasser|آب معدنی
-cola|die Cola|نوشابهٔ کولا
+cola|die Cola|نوشابه‌ی کولا
 pizza|die Pizza|پیتزا
 spaghetti|die Spaghetti|اسپاگتی (جمع)
 hamburger|der Hamburger|همبرگر
@@ -901,7 +901,7 @@ deposit|die Kaution|ودیعه
 square metre|der Quadratmeter|متر مربع
 furnished|möbliert|مبله
 to move in|einziehen|ساکن شدن / به خانه‌ی تازه رفتن
-shared flat|die WG|خانهٔ اشتراکی
+shared flat|die WG|خانه‌ی اشتراکی
 hotel|das Hotel|هتل
 youth hostel|die Jugendherberge|مهمان‌سرای جوانان
 guesthouse|die Pension|پانسیون
@@ -935,5 +935,5 @@ medicine|das Medikament|دارو
 prescription|das Rezept|نسخه
 injection|die Spritze|آمپول
 plaster|das Pflaster|چسب زخم
-health insurance|die Krankenkasse|بیمهٔ درمانی
+health insurance|die Krankenkasse|بیمه‌ی درمانی
 to sign off sick|krankschreiben|استعلاجی دادن

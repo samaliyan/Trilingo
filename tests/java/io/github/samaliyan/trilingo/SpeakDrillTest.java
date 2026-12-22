@@ -312,7 +312,7 @@ public final class SpeakDrillTest {
         String text = "die Schüssel";
         boolean[] missed = Dictation.missed(text, "die Schusel");
         eq("die Sch_s_el", DictationRetry.hint(text, missed), "missed letters are gaps");
-        eq("die Schüssel", DictationRetry.hint(text, new boolean[text.length()]), "nothing missed");
+        eq("d_e _c_ü_s_l", DictationRetry.hint(text, new boolean[text.length()]), "nothing missed (a letter too many): never the whole answer");
         boolean[] all = new boolean[3];
         Arrays.fill(all, true);
         eq("a_c", DictationRetry.hint("abc", all), "all missed: every second letter shown");

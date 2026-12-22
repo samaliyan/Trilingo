@@ -570,6 +570,7 @@ public final class DictationActivity extends Activity {
         in.setImeOptions(EditorInfo.IME_ACTION_DONE);
         in.setBackground(ui.outline(ui.bg, ui.line, 12));
         in.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
+        in.setMinHeight(ui.dp(48));
         in.setContentDescription(getString(R.string.answer_n, index + 1));
         inputRow.addView(in, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView check = ui.pill(getString(R.string.check), true);

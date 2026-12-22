@@ -54,6 +54,8 @@ public final class Reminder extends BroadcastReceiver {
             showAnswer(c.getApplicationContext(), intent);
             return;
         }
+        // set anew for tomorrow by the clock: a fixed 24 hours would move by one when summer time begins or ends
+        schedule(c.getApplicationContext());
         // the course and the saved words are read in the background first (no file read on the main thread)
         final PendingResult done = goAsync();
         final Context app = c.getApplicationContext();

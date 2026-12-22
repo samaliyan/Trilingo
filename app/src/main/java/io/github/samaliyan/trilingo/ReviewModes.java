@@ -235,6 +235,20 @@ final class ReviewModes {
     static Dictation.Result check(String expected, String base, String typed, Lang lang, Nouns n) {
         String t = typed == null ? "" : typed.trim();
         String article = null;
+        // "to go" for go, as it is often learned
+        if (lang == Lang.EN && t.matches("(?i)to\\s+\\S.*") && !expected.matches("(?i)to .+")) t = t.replaceFirst("(?i)^to\\s+", "");
+        java.util.regex.Matcher own = java.util.regex.Pattern.compile("(?i)^(der|die|das)\\s+(.+)$").matcher(expected);
+        if (lang == Lang.DE && own.matches()) {
+            // saved with its article ("das Leben"): "Leben" or "die Leben" misses the article, not the word
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?i)^(der|die|das)\\s+(.+)$").matcher(t);
+            boolean with = m.matches();
+            if (!with || !m.group(1).equalsIgnoreCase(own.group(1))) {
+                Dictation.Result bare = Dictation.check(own.group(2), with ? m.group(2) : t, lang);
+                if (bare.grade != Dictation.Grade.WRONG)
+                    return new Dictation.Result(Dictation.Grade.ALMOST, (with ? NOTE_ARTICLE : NOTE_NO_ARTICLE)
+                            + own.group(1).toLowerCase(Locale.ROOT), Dictation.missed(expected, t));
+            }
+        }
         if (lang == Lang.DE) {
             java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?i)^(der|die|das)\\s+(.+)$").matcher(t);
             if (m.matches() && !expected.matches("(?i)(der|die|das) .+")) {
@@ -334,6 +348,13 @@ final class ReviewModes {
         while (m.find()) {
             String tok = m.group();
             String low = tok.toLowerCase(Locale.ROOT);
+            // a German noun is written with a capital, a verb or an adjective without one (but at the start): "Seit
+            // gestern" has no form of Seite, "das Leben" none of leben
+            if (lang == Lang.DE && Character.isUpperCase(w.charAt(0)) && !Character.isUpperCase(tok.charAt(0))) continue;
+            if (lang == Lang.DE && Character.isLowerCase(w.charAt(0)) && Character.isUpperCase(tok.charAt(0))
+                    && !sentence.substring(0, m.start()).matches("(?s)\\P{L}*|.*[.!?:]\\P{L}*")) continue;
+            // the bare stem of a noun in -e is no form of it (Seite: "Seit")
+            if (lang == Lang.DE && Character.isUpperCase(w.charAt(0)) && low.equals(stem) && !low.equals(w.toLowerCase(Locale.ROOT))) continue;
             if (low.startsWith(stem) && inflection(stem, low.substring(stem.length())))
                 return new Cloze(sentence.substring(0, m.start()), tok, sentence.substring(m.end()));
         }

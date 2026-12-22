@@ -172,7 +172,7 @@ final class Notebook {
         Card c = cardFor(l, word, back, now);
         respell(c, word);
         c.saved = true;
-        c.folder = folder == null ? "" : folder;
+        c.folder = folderFor(folder);
         if (!c.folder.isEmpty() && !folders.contains(c.folder)) folders.add(c.folder);
         save();
         return c;
@@ -293,7 +293,7 @@ final class Notebook {
 
     /** Several saved words moved to {@code folder} ("" none), the file written once; returns how many. */
     int moveAll(List<Card> words, String folder) {
-        String f = folder == null ? "" : Text.clean(folder);
+        String f = folderFor(folder == null ? "" : Text.clean(folder));
         int n = 0;
         for (Card w : words) {
             Card c = get(w.lang, w.word);
@@ -444,6 +444,7 @@ final class Notebook {
     /** As {@link #saveAll(Lang, List, java.util.function.Function, String, long)}; the file is written only if {@code write}. */
     int saveAll(Lang l, List<String> words, java.util.function.Function<String, String> back, String folder, long now,
                 boolean write) {
+        folder = folderFor(folder);
         int added = 0;
         for (int i = 0; i < words.size(); i++) {
             String w = words.get(i);
@@ -451,13 +452,13 @@ final class Notebook {
             Card c = cardFor(l, w, back.apply(w), now - i);       // keeps the text's order among "newest first"
             respell(c, w);
             c.saved = true;
-            c.folder = folder == null ? "" : folder;
+            c.folder = folder;
             // each is a new word of today, as a word saved alone (the streak and the week's goal count it)
             progress.add(now, Progress.SAVED, 1);
             savedOn.put(c.key(), Progress.day(now));
             added++;
         }
-        if (folder != null && !folder.isEmpty() && !folders.contains(folder)) folders.add(folder);
+        if (!folder.isEmpty() && !folders.contains(folder)) folders.add(folder);
         changes++;
         if (write) save();
         return added;
@@ -563,6 +564,13 @@ final class Notebook {
     private String folderNamed(String name) {
         for (String f : folders) if (f.equalsIgnoreCase(name)) return f;
         return null;
+    }
+
+    /** The folder a word goes into: one that is there in another case ("reise" for "Reise"), else the name as given. */
+    private String folderFor(String name) {
+        if (name == null || name.isEmpty()) return "";
+        String have = folders.contains(name) ? name : folderNamed(name);
+        return have == null ? name : have;
     }
 
     /** The number of saved words of a folder (as {@code saved(folder).size()}, without making and sorting the list). */
@@ -880,7 +888,24 @@ final class Notebook {
         }
     }
 
-    Answered answer(Card c, int answer, long now) {
+    Answered answer(Card shown, int answer, long now) {
+        // the word was saved elsewhere since it was put on screen (a recent word, a backup read): the card of the
+        // notebook takes the answer, and the one on screen shows it
+        Card kept = cards.get(shown.key()), c = kept == null ? shown : kept;
+        Answered a = answerKept(c, answer, now);
+        if (c != shown) {
+            shown.interval = c.interval;
+            shown.reps = c.reps;
+            shown.lapses = c.lapses;
+            shown.stability = c.stability;
+            shown.difficulty = c.difficulty;
+            shown.last = c.last;
+            shown.due = c.due;
+        }
+        return a;
+    }
+
+    private Answered answerKept(Card c, int answer, long now) {
         Card before = copy(c);
         grade(c, answer, now);
         boolean right = answer != AGAIN, learned = before.interval < 21 && c.interval >= 21;

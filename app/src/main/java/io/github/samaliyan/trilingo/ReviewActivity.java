@@ -225,7 +225,7 @@ public final class ReviewActivity extends Activity {
                 Feel.tick(v);
                 start(false);
             });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(40));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
             lp.rightMargin = ui.dp(8);
             row.addView(chip, lp);
         }
@@ -391,7 +391,7 @@ public final class ReviewActivity extends Activity {
             if (!hardOnly()) line(c, nextText(this, nb.forecast(folder(), lang(), recent(), now, 7)), ui.sub, ui.dp(finished ? 4 : 10));
         }
         int learned = nb.learned();
-        line(c, getResources().getQuantityString(R.plurals.learned_n, learned, learned), ui.sub, ui.dp(10));
+        if (learned > 0) line(c, getResources().getQuantityString(R.plurals.learned_n, learned, learned), ui.sub, ui.dp(10));
         if (finished && !missed.isEmpty()) c.addView(recap(), Page.full(ui.dp(20), 0));
         View grammar = grammarCard();
         if (grammar != null) c.addView(grammar, Page.full(ui.dp(24), 0));
@@ -463,7 +463,7 @@ public final class ReviewActivity extends Activity {
         b.addView(s, Page.full(ui.dp(4), ui.dp(12)));
         TextView go = ui.pill(getString(R.string.gx_daily_start), true);
         go.setOnClickListener(Ui.once(v -> startActivity(new android.content.Intent(this, GrammarReviewActivity.class))));
-        b.addView(go, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(46)));
+        b.addView(go, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
         b.setOnClickListener(Ui.once(v -> startActivity(new android.content.Intent(this, GrammarReviewActivity.class))));
         return b;
     }
@@ -631,7 +631,7 @@ public final class ReviewActivity extends Activity {
         t.setText(getString(R.string.review_options_line, words, getString(mode() == ReviewModes.MIXED ? R.string.rm_mixed_short : MODE_NAMES[mode()])));
         Ui.bidi(t);
         t.setGravity(Gravity.CENTER_VERTICAL);
-        t.setMinHeight(ui.dp(44));
+        t.setMinHeight(ui.dp(48));
         t.setBackground(ui.ripple(null, 12));
         t.setOnClickListener(Ui.once(v -> options()));
         return t;
@@ -670,6 +670,7 @@ public final class ReviewActivity extends Activity {
     private void front() {
         if (queue.isEmpty()) return;
         onFront = true;
+        judged = SELF;
         nothingToCount = false;
         frontCounted = false;
         page.clearFooter();
@@ -693,6 +694,12 @@ public final class ReviewActivity extends Activity {
         // the words and the way chosen, before the first card of a session (once: not again after an Again)
         frontCounted = true;
         if (fronts++ == 0) content.addView(optionsLine(), Page.full(0, 0));
+        if (mode() == ReviewModes.LISTEN && m != ReviewModes.LISTEN) {
+            TextView silent = ui.text(14, ui.sub, Ui.REGULAR);
+            silent.setText(getString(R.string.rv_listen_no_voice, c.lang.label));
+            silent.setLineSpacing(0, 1.2f);
+            content.addView(silent, Page.full(ui.dp(4), 0));
+        }
         View front;
         if (m == ReviewModes.FLASH) front = card(c, true);
         else if (m == ReviewModes.LISTEN) front = listenCard(c);
@@ -1302,6 +1309,7 @@ public final class ReviewActivity extends Activity {
     private void back(int suggested, CharSequence result, int resultColor, String explain,
                       java.util.function.Function<String, Dictation.Result> retype, String form) {
         onFront = false;
+        judged = suggested;
         page.clearFooter();
         Notebook.Card c = queue.get(0);
         int gen = ++shown;
@@ -1974,7 +1982,27 @@ public final class ReviewActivity extends Activity {
         page.content.announceForAccessibility(getString(R.string.review_undone));
     }
 
+    /**
+     * The answer the app gave the card on screen (typed, said: its mistake is counted at once), not confirmed yet
+     * with a button; {@link #SELF}: none.
+     */
+    private int judged = SELF;
+
+    /** Left with Back while a judged answer is on screen: it counts as judged, as its mistake did. */
+    @Override public void finish() {
+        if (judged != SELF && !onFront && !queue.isEmpty()) {
+            Notebook.Card c = queue.get(0);
+            Long was = dueHere.get(c.key());
+            long now = System.currentTimeMillis();
+            if (extra.contains(c.key())) nb.practiced(judged != Notebook.AGAIN, now);
+            else if (was == null || was == c.due) nb.answer(c, judged, now);
+            judged = SELF;
+        }
+        super.finish();
+    }
+
     private void answer(int a) {
+        judged = SELF;
         Notebook.Card c = queue.remove(0);
         long now = System.currentTimeMillis();
         boolean again = a == Notebook.AGAIN, newMiss = again && !missed.containsKey(c.key());

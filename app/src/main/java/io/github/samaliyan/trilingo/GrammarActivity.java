@@ -221,7 +221,7 @@ public final class GrammarActivity extends Activity {
         list.addView(smallRow(Icons.of(Icons.Kind.TABLE, ui.accent), getString(R.string.cheat_title), getString(R.string.cheat_row_note),
                 v -> startActivity(new android.content.Intent(this, CheatSheetActivity.class))), Page.full(ui.dp(8), 0));
         int mistakes = p.mistakeCount();
-        list.addView(smallRow(Icons.of(Icons.Kind.PEN, ui.danger), getString(R.string.gx_mistakes),
+        list.addView(smallRow(Icons.of(Icons.Kind.MISTAKE, ui.danger), getString(R.string.gx_mistakes),
                 mistakes == 0 ? getString(R.string.gx_mistakes_none_short)
                         : getResources().getQuantityString(R.plurals.gx_mistakes_n, mistakes, mistakes),
                 v -> startActivity(new android.content.Intent(this, MistakesActivity.class))), Page.full(ui.dp(8), 0));

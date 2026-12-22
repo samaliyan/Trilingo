@@ -159,11 +159,11 @@ public final class GrammarReviewActivity extends Activity {
                 });
         c.addView(card, Page.full(0, ui.dp(14)));
         Feel.appear(card);
-        next.setOnClickListener(v -> {
+        next.setOnClickListener(Ui.once(v -> {
             at++;
             if (at < questions.size()) show();
             else done();
-        });
+        }));
         c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
     }
 

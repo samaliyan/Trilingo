@@ -91,6 +91,7 @@ public final class NotebookActivity extends Activity {
         search = new EditText(this);
         search.setId(R.id.notebook_search);
         search.setBackground(null);
+        search.setMinHeight(ui.dp(48));
         search.setHint(R.string.search_saved);
         search.setHintTextColor(ui.sub);
         search.setTextColor(ui.text);
@@ -104,7 +105,7 @@ public final class NotebookActivity extends Activity {
         ImageButton clear = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.clear));
         clear.setVisibility(View.GONE);
         clear.setOnClickListener(v -> search.setText(""));
-        field.addView(clear, new LinearLayout.LayoutParams(ui.dp(42), ui.dp(42)));
+        field.addView(clear, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         search.addTextChangedListener(new android.text.TextWatcher() {
             @Override public void beforeTextChanged(CharSequence a, int b, int c, int d) { }
             @Override public void onTextChanged(CharSequence a, int b, int c, int d) { }
@@ -1131,7 +1132,7 @@ public final class NotebookActivity extends Activity {
         TextView t = ui.line(15, ui.accent, Ui.BOLD);
         t.setText(label);
         t.setPadding(0, ui.dp(14), 0, ui.dp(4));
-        t.setMinHeight(ui.dp(40));
+        t.setMinHeight(ui.dp(48));
         t.setGravity(Gravity.CENTER_VERTICAL);
         return t;
     }

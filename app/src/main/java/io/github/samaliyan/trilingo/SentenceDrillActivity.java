@@ -160,7 +160,18 @@ public final class SentenceDrillActivity extends Activity {
         return true;
     }
 
+    /** Between onStart and onStop: a sentence ready while the app is in the background is not said then. */
+    private boolean onScreen, startedOnce;
+
+    @Override protected void onStart() {
+        super.onStart();
+        onScreen = true;
+        if (startedOnce && !order && !queue.isEmpty() && !answered) say(false);          // back: said now
+        startedOnce = true;
+    }
+
     @Override protected void onStop() {
+        onScreen = false;
         Speech.stop();
         super.onStop();
     }
@@ -231,7 +242,7 @@ public final class SentenceDrillActivity extends Activity {
     }
 
     private void say(boolean slow) {
-        if (at >= queue.size() || !voiceAnswered || !Speech.has(lang)) return;
+        if (at >= queue.size() || !voiceAnswered || !Speech.has(lang) || !onScreen) return;
         Speech.speak(this, queue.get(at).text, lang, slow ? Ui.SLOW_RATE : 1f);
     }
 
@@ -352,7 +363,7 @@ public final class SentenceDrillActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
         TextView next = ui.pill(getString(R.string.next), true);
-        next.setOnClickListener(v -> next());
+        next.setOnClickListener(Ui.once(v -> next()));
         row.addView(next);
         if (!ok && !placed.isEmpty() && queue.indexOf(l) == at) {
             // another right order (German often allows one: "Heute gehe ich …" and "Ich gehe heute …")
@@ -432,7 +443,7 @@ public final class SentenceDrillActivity extends Activity {
             // too few sentences for four meanings: the sentence and its meaning, then on
             c.addView(answer(l), Page.full(ui.dp(6), ui.dp(12)));
             TextView next = ui.pill(getString(R.string.next), true);
-            next.setOnClickListener(v -> next());
+            next.setOnClickListener(Ui.once(v -> next()));
             c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             return;
         }
@@ -467,7 +478,7 @@ public final class SentenceDrillActivity extends Activity {
         if (!answered) return;
         c.addView(answer(l), Page.full(ui.dp(6), ui.dp(12)));
         TextView next = ui.pill(getString(R.string.next), true);
-        next.setOnClickListener(v -> next());
+        next.setOnClickListener(Ui.once(v -> next()));
         c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
     }
 

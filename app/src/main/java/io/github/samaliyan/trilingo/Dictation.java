@@ -33,6 +33,7 @@ final class Dictation {
     static final String NOTE_CAPITAL = "Mind the capital letters";
     static final String NOTE_UMLAUT = "Write ä, ö, ü and ß";
     static final String NOTE_TYPO = "One letter is wrong";
+    static final String NOTE_NUMBER = "Write the number in letters";
 
     private Dictation() { }
 
@@ -47,6 +48,8 @@ final class Dictation {
             return new Result(Grade.ALMOST, NOTE_CAPITAL, missed);
         }
         if (lang == Lang.DE && umlautsWritten(e).equalsIgnoreCase(umlautsWritten(t))) return new Result(Grade.ALMOST, NOTE_UMLAUT, missed);
+        // heard right, written in digits: 20 for zwanzig
+        if (t.matches("[0-9]{1,9}") && e.equalsIgnoreCase(Numbers.words(Long.parseLong(t), lang))) return new Result(Grade.ALMOST, NOTE_NUMBER, missed);
         // one small typo in a longer word or sentence
         if (slip(e, t, lang)) return new Result(Grade.ALMOST, NOTE_TYPO, missed);
         return new Result(Grade.WRONG, "", missed);

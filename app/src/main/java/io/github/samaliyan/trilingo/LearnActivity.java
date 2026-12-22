@@ -1280,6 +1280,7 @@ public final class LearnActivity extends Activity {
                 field.setImeOptions(EditorInfo.IME_ACTION_DONE);
                 field.setBackground(ui.outline(ui.bg, ui.line, 14));
                 field.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+                field.setMinHeight(ui.dp(48));
                 field.setContentDescription(getString(R.string.practice_answer));
                 field.setOnEditorActionListener((v, id, ev) -> {
                     checkTyped(e);
@@ -1673,6 +1674,7 @@ public final class LearnActivity extends Activity {
             rightOne = e.form;
         } else {
             ok.add(w.display);
+            if (w.lang == Lang.EN && w.verb && !w.display.startsWith("to ")) ok.add("to " + w.display);
             rightOne = w.display;
         }
         if (e.kind == Course.GAP_WRITE && VerbGap.twoPart(e.form)) {

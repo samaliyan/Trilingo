@@ -270,7 +270,7 @@ public final class PracticeHubActivity extends Activity implements DueCount.List
                 parts.add(getResources().getQuantityString(R.plurals.hub_due_grammar, grammarMistakes, grammarMistakes));
             note = TextUtils.join(" · ", parts);
         }
-        return row(Icons.Kind.STAR, getString(R.string.gx_mistakes), note, v -> open(MistakesActivity.class));
+        return row(Icons.Kind.MISTAKE, getString(R.string.gx_mistakes), note, v -> open(MistakesActivity.class));
     }
 
     /**

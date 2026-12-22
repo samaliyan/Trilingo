@@ -52,7 +52,8 @@ final class Fsrs {
         double r = recall(days, s);
         if (g == AGAIN) {
             double f = W[11] * Math.pow(d, -W[12]) * (Math.pow(s + 1, W[13]) - 1) * Math.exp(W[14] * (1 - r));
-            return Math.max(0.1, Math.min(f, s));
+            // (never more than a miss on the same day would leave, as in the reference implementation)
+            return Math.max(0.1, Math.min(f, s / Math.exp(W[17] * W[18])));
         }
         double hard = g == HARD ? W[15] : 1, easy = g == EASY ? W[16] : 1;
         return s * (Math.exp(W[8]) * (11 - d) * Math.pow(s, -W[9]) * (Math.exp(W[10] * (1 - r)) - 1) * hard * easy + 1);

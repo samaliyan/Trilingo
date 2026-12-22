@@ -15,7 +15,7 @@ import android.graphics.drawable.Drawable;
 final class Icons {
     private Icons() { }
 
-    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE, SUNRISE, UNDO, MORE }
+    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE, SUNRISE, UNDO, MORE, MISTAKE }
 
     static Drawable of(Kind kind, int color) {
         return new IconDrawable(kind, color);
@@ -346,6 +346,12 @@ final class Icons {
                     path.quadTo(3.5f, 19, 3.5f, 17.5f);
                     path.close();
                     c.drawPath(path, stroke);
+                    break;
+                case MISTAKE:
+                    // a cross in a circle: answered wrong
+                    c.drawCircle(12, 12, 8.5f, stroke);
+                    line(c, 9, 9, 15, 15);
+                    line(c, 15, 9, 9, 15);
                     break;
                 case PLUS:
                     line(c, 12, 5, 12, 19);

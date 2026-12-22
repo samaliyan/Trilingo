@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.03 — 2026-12-22
+
+- **Your level is asked at the start** (A1 to C1, with a few words on what each means, or a short test), and everything keeps to it: Listen & write starts with the words of your level and its sentences are not harder, "Which is correct?" asks sentences up to your level and has "Change level". A new learner starts at A1, not A2.
+- **Saved words**:
+  - An import can be undone for 20 seconds; the preview says why a row is left out. A file with an article column (der;Hund;سگ) or with Persian first is read right, a heading row is not taken for a word, and a long meaning is shortened instead of dropped.
+  - German nouns show der, die or das in its colour, also when printed and in the Anki export (which now has the example sentences too).
+  - The search looks in all folders when the chosen one has nothing. "Select all" takes the whole list, "Folder options" is a button, and renaming a folder to the name of another asks first. "reise" and "Reise" are one folder; "Tisch" and "der Tisch" one card.
+  - The meaning can have several lines. "Save words" under a long text stays in sight.
+- **Review**:
+  - A turned phone, dark mode or a closed app does not end the session: it goes on where it was.
+  - "Mixed (recommended)" is the first way to review. No card waits longer than 3 seconds for a sentence, and Skip goes on at once.
+  - Leaving after a typed answer counts it. "to go" is right for go; "Leben" for das Leben is almost right, with its article. The gap is on a form of the word, not on another word (Seit is no form of Seite).
+  - Without a voice for the language, "Listen and write it" says why the word is asked in another way.
+- **My mistakes** clears a word once its mistake is put right (each kind is asked again), a word can be removed by hand, and the mistakes of a new learner are kept too. It has an icon of its own.
+- **Progress counts each answer once**, and the tab, the widget and the reminder show the same number of words to review.
+- **Listen & write**: two words that sound the same (meat, meet; Seite, Saite) come with the meaning. The right answer is named and no longer red, its missed letters are marked. 20 for zwanzig is "write it in letters". The second try's hint is never the whole answer.
+- **Easier to read**: red, orange, grey and the language colours are a little darker in the light theme (at least 4.5:1). der, die, das have their colours in the drill. Each drill has the name of its tile. Small buttons are at least 48dp high.
+- **TalkBack** says whether an answer was right, in the review and the drills.
+- Smaller things: the Plurals drill leaves out plurals nobody uses and rude words; a quick double tap on Next no longer skips a question; the listening drill does not speak behind another app; the reminder keeps its time when summer time begins or ends; made-up wrong sentences stay inside one sentence.
+
 ## 2.02 — 2026-12-22
 
 - **Notes: every small thing the course teaches, in one place.** Each Lektion has a "Notes" part (um with the time, am with the days, which article, which ending, what to watch out for), and each note can be ticked once you know it. "Everything in one place" shows all the notes of the book with filters: um, am, in, bei …; grammar and verbs; articles and plurals; numbers and time; words and phrases; everyday life and learning; and "only the notes not ticked yet". Ticks are part of a backup.

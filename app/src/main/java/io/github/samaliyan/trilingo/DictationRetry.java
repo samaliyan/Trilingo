@@ -18,7 +18,8 @@ final class DictationRetry {
     /**
      * The hint of an item asked again: {@code text} with each letter {@code missed} marks (see
      * {@link Dictation#missed}) as a gap; the other letters, spaces and punctuation as they are. All letters
-     * missed (nothing was right): every second letter is shown, so it is still a hint and not the answer.
+     * missed (nothing was right), or none (a letter too many, a small letter for a capital): every second letter is
+     * shown, so it is a hint and never the whole answer.
      */
     static String hint(String text, boolean[] missed) {
         if (text == null) return "";
@@ -31,7 +32,7 @@ final class DictationRetry {
             if (m) gaps++;
             b.append(m ? GAP : c);
         }
-        if (letters > 0 && gaps >= letters) {
+        if (letters > 0 && (gaps >= letters || gaps == 0)) {
             b.setLength(0);
             int k = 0;
             for (int i = 0; i < text.length(); i++) {

@@ -122,7 +122,7 @@ public final class PracticeActivity extends Activity {
         boolean mistakes = MODE_MISTAKES.equals(getIntent().getStringExtra(EXTRA_MODE));
         Grammar.Lesson l = lesson();
         current.clear();
-        if (mistakes && l == null) current.addAll(ex.mistakes(lang(), getIntent().getStringExtra(EXTRA_LEVEL), N));
+        if (mistakes && l == null) current.addAll(ex.mistakesUpTo(lang(), getIntent().getStringExtra(EXTRA_LEVEL), N));
         else if (mistakes) current.addAll(ex.mistakes(lang(), l, N));
         else if (l != null) current.addAll(ex.practice(l, N));
         else current.addAll(ex.practice(lang(), getIntent().getStringExtra(EXTRA_LEVEL), N));
@@ -230,7 +230,9 @@ public final class PracticeActivity extends Activity {
         b.addView(p, Page.full(ui.dp(6), 0));
         if (q.audio() && voice) {
             TextView play = ui.pill(getString(R.string.lesson_listen_play), false);
-            play.setCompoundDrawablesRelativeWithIntrinsicBounds(Icons.of(Icons.Kind.SPEAK, ui.accent), null, null, null);
+            android.graphics.drawable.Drawable speaker = Icons.of(Icons.Kind.SPEAK, ui.accent);
+            speaker.setBounds(0, 0, ui.dp(20), ui.dp(20));          // an icon has no size of its own
+            play.setCompoundDrawablesRelative(speaker, null, null, null);
             play.setCompoundDrawablePadding(ui.dp(8));
             play.setPadding(ui.dp(16), 0, ui.dp(18), 0);
             int[] plays = {0};

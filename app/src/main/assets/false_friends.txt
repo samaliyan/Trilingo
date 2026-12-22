@@ -79,7 +79,7 @@ de	Personal	Personal is the staff; personal is persönlich.	Personal یعنی «
 en	personal	Personal is persönlich; German Personal is the staff.	personal یعنی «شخصی» (persönlich)؛ Personal آلمانی یعنی «کارکنان».
 de	Taste	Taste is a key (on a keyboard) or a button; taste is der Geschmack.	Taste یعنی «کلید، دکمه»؛ taste یعنی «مزه» (Geschmack).
 en	taste	Taste is der Geschmack; German Taste is a key or button.	taste یعنی «مزه» (Geschmack)؛ Taste آلمانی یعنی «کلید صفحه‌کلید».
-de	Stock	Stock is a stick or a floor of a building; stock (goods) is der Vorrat, die Aktie (shares).	Stock یعنی «عصا» یا «طبقهٔ ساختمان»؛ stock یعنی «موجودی» یا «سهام».
+de	Stock	Stock is a stick or a floor of a building; stock (goods) is der Vorrat, die Aktie (shares).	Stock یعنی «عصا» یا «طبقه‌ی ساختمان»؛ stock یعنی «موجودی» یا «سهام».
 de	Dose	Dose is a can or tin; a dose (of medicine) is eine Dosis.	Dose یعنی «قوطی»؛ dose یعنی «دوز دارو» (Dosis).
 de	Menü	Menü is a set meal; the menu (list) is die Speisekarte.	Menü یعنی «غذای ست»؛ menu (فهرست غذا) یعنی Speisekarte.
 de	Mappe	Mappe is a folder; a map is eine Karte, ein Stadtplan.	Mappe یعنی «پوشه»؛ map یعنی «نقشه» (Karte).

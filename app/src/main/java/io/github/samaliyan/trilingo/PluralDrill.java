@@ -42,6 +42,7 @@ final class PluralDrill {
             String clean = Text.clean(w);
             for (String a : new String[]{"der ", "die ", "das "}) if (clean.startsWith(a)) clean = clean.substring(4);
             if (clean.isEmpty() || clean.contains(" ")) continue;
+            if (NOT_ASKED.contains(clean.toLowerCase(Locale.ROOT))) continue;
             // the levels' lists are in small letters ("abendessen"): the word as the word list writes it
             // ("Abendessen"); a verb or an adjective stays small ("essen", "schnell") and is left out
             if (!Character.isUpperCase(clean.charAt(0)) && used != null) clean = used.canonical(clean);
@@ -54,6 +55,19 @@ final class PluralDrill {
         }
         return out;
     }
+
+    /**
+     * Nouns not asked: those whose plural is in the word list but hardly used (Sicherheit, Milch, Unterricht), forms
+     * of other words, and rude ones.
+     */
+    private static final Set<String> NOT_ASKED = new java.util.HashSet<>(java.util.Arrays.asList(
+            "milch", "unterricht", "fieber", "gemüse", "obst", "wasser", "brokkoli", "geld", "luft", "sicherheit", "tod", "rum",
+            "besitz", "frieden", "donner", "champagner", "gnade", "nebel", "not", "realität", "verantwortung", "höflichkeit",
+            "freiheit", "freude", "schönheit", "himmel", "mitte", "majestät", "wetter", "musik", "liebe", "glück", "hunger",
+            "durst", "schnee", "regen", "ruhe", "stress", "zucker", "reis", "butter", "fleisch", "post", "energie", "status",
+            "interesse", "einkommen", "fräulein", "forschung", "sicht", "launen", "kohle", "krebs", "schlucken",
+            "blas", "west", "arsch", "arschloch", "bastard", "schlampe", "wichser", "mistkerl", "vollidiot", "idiot", "trottel",
+            "sau", "freak", "hintern", "maul"));
 
     /**
      * A round as text, for the screen's saved state: one noun a line (noun, article, plural), "+" after a noun
@@ -239,16 +253,16 @@ final class PluralDrill {
         String what;
         switch (ending(item)) {
             case NONE:
-                what = u ? (fa ? "بدون پسوند، فقط با اومْلاوت" : "no ending, only an umlaut") : (fa ? "بدون تغییر" : "no change");
-                return what + (fa ? ". اسم‌های مذکر و خنثی که به ‎-er، ‎-el، ‎-en، ‎-chen یا ‎-lein ختم می‌شوند جمعشان معمولاً همین شکل است (der Lehrer → die Lehrer، das Mädchen → die Mädchen)؛ گاهی با اومْلاوت (der Vater → die Väter). دو اسم مؤنث هم فقط اومْلاوت می‌گیرند: die Mutter → die Mütter، die Tochter → die Töchter."
+                what = u ? (fa ? "بدون پسوند، فقط با اوملاوت" : "no ending, only an umlaut") : (fa ? "بدون تغییر" : "no change");
+                return what + (fa ? ". اسم‌های مذکر و خنثی که به ‎-er، ‎-el، ‎-en، ‎-chen یا ‎-lein ختم می‌شوند جمعشان معمولاً همین شکل است (der Lehrer → die Lehrer، das Mädchen → die Mädchen)؛ گاهی با اوملاوت (der Vater → die Väter). دو اسم مؤنث هم فقط اوملاوت می‌گیرند: die Mutter → die Mütter، die Tochter → die Töchter."
                         : ". Masculine and neuter nouns ending in -er, -el, -en, -chen or -lein usually keep their form (der Lehrer → die Lehrer, das Mädchen → die Mädchen), sometimes with an umlaut (der Vater → die Väter). Two feminine nouns only add an umlaut: die Mutter → die Mütter, die Tochter → die Töchter.");
             case E:
-                what = "+" + rest(item) + (u ? (fa ? " و اومْلاوت" : " and an umlaut") : "");
-                return what + (fa ? ". بسیاری از اسم‌های مذکر و خنثی این‌طورند (der Tag → die Tage، das Jahr → die Jahre)؛ اسم‌های مذکر اغلب اومْلاوت هم می‌گیرند (der Stuhl → die Stühle)."
+                what = "+" + rest(item) + (u ? (fa ? " و اوملاوت" : " and an umlaut") : "");
+                return what + (fa ? ". بسیاری از اسم‌های مذکر و خنثی این‌طورند (der Tag → die Tage، das Jahr → die Jahre)؛ اسم‌های مذکر اغلب اوملاوت هم می‌گیرند (der Stuhl → die Stühle)."
                         : ". Many masculine and neuter nouns work like this (der Tag → die Tage, das Jahr → die Jahre); masculine ones often add an umlaut (der Stuhl → die Stühle).");
             case ER:
-                what = "+" + rest(item) + (u ? (fa ? " و اومْلاوت" : " and an umlaut") : "");
-                return what + (fa ? ". بیشتر اسم‌های خنثی یک‌هجایی این‌طورند و هر جا بشود اومْلاوت می‌گیرند (das Kind → die Kinder، das Haus → die Häuser)."
+                what = "+" + rest(item) + (u ? (fa ? " و اوملاوت" : " and an umlaut") : "");
+                return what + (fa ? ". بیشتر اسم‌های خنثی یک‌هجایی این‌طورند و هر جا بشود اوملاوت می‌گیرند (das Kind → die Kinder، das Haus → die Häuser)."
                         : ". Most one-syllable neuter nouns work like this, with an umlaut wherever possible (das Kind → die Kinder, das Haus → die Häuser).");
             case EN:
                 what = "+" + rest(item);

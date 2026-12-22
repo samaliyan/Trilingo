@@ -243,10 +243,10 @@ public final class PluralActivity extends Activity {
         rule.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
         c.addView(rule, Page.full(0, ui.dp(12)));
         TextView next = ui.pill(getString(R.string.next), true);
-        next.setOnClickListener(v -> {
+        next.setOnClickListener(Ui.once(v -> {
             at++;
             show();
-        });
+        }));
         c.addView(next, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         // the keyboard goes; the answer is said
         InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);

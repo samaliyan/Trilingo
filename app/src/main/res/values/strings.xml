@@ -1589,6 +1589,7 @@
     <string name="rv_article_chip">%1$s</string>
     <string name="rv_article_right">Right: %1$s</string>
     <string name="rv_article_wrong">It is %1$s – not %2$s</string>
+    <string name="rv_listen_no_voice">This phone has no %1$s voice, so this word is asked without listening.</string>
     <string name="rv_note_no_article">type the article too: %1$s</string>
     <string name="rv_type_with_article">Type it with der, die or das</string>
     <string name="rv_type_plural">Type the plural</string>

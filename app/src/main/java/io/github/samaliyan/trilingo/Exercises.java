@@ -1170,7 +1170,7 @@ final class Exercises {
     }
 
     /** The same from the lessons up to a level ("A2"; null: all levels), so no sentence is far above the learner. */
-    List<Question> mistakes(Lang lang, String upTo, int n) {
+    List<Question> mistakesUpTo(Lang lang, String upTo, int n) {
         int max = Arrays.asList(Grammar.LEVELS).indexOf(upTo);
         List<Grammar.Lesson> from = new ArrayList<>();
         for (Grammar.Lesson l : grammar.of(lang)) if (max < 0 || l.levelIndex() <= max) from.add(l);
@@ -1218,8 +1218,30 @@ final class Exercises {
     private static final Set<String> DE_DET = new HashSet<>(Arrays.asList("der", "die", "das", "ein", "eine", "mein", "meine", "dein", "deine", "unser", "unsere"));
     private static final Set<String> DE_SUB = new HashSet<>(Arrays.asList("weil", "dass", "wenn", "obwohl", "ob", "damit", "bevor", "nachdem", "als"));
 
+    /** Where an example's next sentence starts: not after a number (am 3. Mai) or an abbreviation (Dr. Weiß). */
+    private static final java.util.regex.Pattern NEXT_SENTENCE = java.util.regex.Pattern.compile(
+            "(?<=\\p{L}{2}[.!?])(?<!\\b(?:Dr|Nr|Hr|Fr|Mr|Ms|St|Mrs|Tel|bzw|usw|ca)\\.)\\s+(?=[\\p{Lu}\"„“])");
+
+    /** Wrong versions of one or more sentences, a mistake inside one of them (no word goes over a full stop). */
+    private static List<String[]> eachSentence(String text, java.util.function.Function<String, List<String[]>> wrong) {
+        String[] parts = NEXT_SENTENCE.split(text);
+        if (parts.length < 2) return wrong.apply(text);
+        List<String[]> out = new ArrayList<>();
+        int from = 0;
+        for (String part : parts) {
+            int at = text.indexOf(part, from);
+            from = at + part.length();
+            for (String[] w : wrong.apply(part)) out.add(new String[]{text.substring(0, at) + w[0] + text.substring(from), w[1]});
+        }
+        return out;
+    }
+
     /** Wrong versions of a correct German sentence, each with what is wrong. */
     List<String[]> germanMistakes(String sentence) {
+        return eachSentence(sentence, this::germanMistakesIn);
+    }
+
+    private List<String[]> germanMistakesIn(String sentence) {
         List<String[]> out = new ArrayList<>();
         String end = sentence.endsWith(".") || sentence.endsWith("!") || sentence.endsWith("?") ? sentence.substring(sentence.length() - 1) : "";
         String body = end.isEmpty() ? sentence : sentence.substring(0, sentence.length() - 1);
@@ -1372,6 +1394,10 @@ final class Exercises {
 
     /** Wrong versions of a correct English sentence, each with what is wrong. */
     List<String[]> englishMistakes(String sentence) {
+        return eachSentence(sentence, this::englishMistakesIn);
+    }
+
+    private List<String[]> englishMistakesIn(String sentence) {
         List<String[]> out = new ArrayList<>();
         String[] w = sentence.split(" ");
         for (int i = 0; i + 1 < w.length; i++) {
