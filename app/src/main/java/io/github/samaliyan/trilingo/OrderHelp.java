@@ -16,7 +16,8 @@ import java.util.Set;
  * alt, welches Buch) it comes right after it; in English it comes after the subject, and in a question the
  * helping verb comes before the subject. A sentence with quotes is read in its parts: each sentence of the quote,
  * and the clause after it („Haben Sie Zeit?“, fragt sie: the question; „Nein“, sagt er: sagt). The verb is only
- * marked where it is sure; else only the rule is said, or nothing. Pure Java.
+ * marked where it is sure; else only the rule is said, or nothing. A rule is given as the reason only when the
+ * learner's order breaks it. Pure Java.
  */
 final class OrderHelp {
     private OrderHelp() {
@@ -24,7 +25,10 @@ final class OrderHelp {
 
     /** The lessons the explanations open. */
     static final String LESSON_V2 = "de-word-order-v2", LESSON_WEIL = "de-weil-dass", LESSON_EN = "en-word-order",
-            LESSON_IMP = "de-imperative";
+            LESSON_IMP = "de-imperative", LESSON_MIDDLE = "de-word-order-tekamolo";
+
+    /** Where a rule puts the conjugated verb: second, first, after the question word, last in its clause. */
+    private enum Place {SECOND, FIRST, AFTER_W, LAST}
 
     /**
      * German words after which the conjugated verb goes to the end of its clause (when they start the clause;
@@ -34,7 +38,7 @@ final class OrderHelp {
             "damit", "bevor", "nachdem", "falls", "sobald", "sodass", "ehe", "als"));
 
     /** German question words: the verb comes right after them. */
-    private static final Set<String> W_WORDS = new HashSet<>(Arrays.asList("wer", "was", "wo", "wann", "wie", "warum",
+    static final Set<String> W_WORDS = new HashSet<>(Arrays.asList("wer", "was", "wo", "wann", "wie", "warum",
             "wohin", "woher", "welche", "welcher", "welches", "welchen", "welchem", "wieso", "weshalb", "wem", "wen", "wessen",
             "wozu", "womit", "wofür", "worüber", "worauf", "woran", "wovon", "wieviel"));
 
@@ -46,11 +50,20 @@ final class OrderHelp {
         final String lesson;
         /** The place of the conjugated verb among the sentence's pieces ({@link SentenceDrills#pieces}), or -1. */
         final int verb;
+        /** The rule's place for the verb, and where the clause it is about starts. */
+        private final Place place;
+        private final int from;
 
         Help(String text, String lesson, int verb) {
+            this(text, lesson, verb, Place.SECOND, 0);
+        }
+
+        private Help(String text, String lesson, int verb, Place place, int from) {
             this.text = text;
             this.lesson = lesson;
             this.verb = verb;
+            this.place = place;
+            this.from = from;
         }
     }
 
@@ -59,7 +72,11 @@ final class OrderHelp {
      * longest run of tiles that are in the sentence's order (capitals do not count).
      */
     static boolean[] outOfPlace(List<String> chosen, String sentence) {
-        List<String> right = SentenceDrills.pieces(sentence);
+        return outOfPlace(chosen, SentenceDrills.pieces(sentence));
+    }
+
+    /** As {@link #outOfPlace(List, String)}, against the pieces {@code right} in a right order. */
+    static boolean[] outOfPlace(List<String> chosen, List<String> right) {
         int n = chosen.size(), m = right.size();
         int[][] l = new int[n + 1][m + 1];
         for (int i = n - 1; i >= 0; i--)
@@ -80,6 +97,25 @@ final class OrderHelp {
             }
         }
         return out;
+    }
+
+    /** The right order the learner came closest to: the sentence's own, or one of {@code also} with fewer tiles out of place. */
+    static List<String> closest(List<String> chosen, String sentence, List<List<String>> also) {
+        List<String> best = SentenceDrills.pieces(sentence);
+        int off = count(outOfPlace(chosen, best));
+        for (List<String> o : also) {
+            int k = count(outOfPlace(chosen, o));
+            if (k >= off) continue;
+            off = k;
+            best = o;
+        }
+        return best;
+    }
+
+    private static int count(boolean[] off) {
+        int n = 0;
+        for (boolean b : off) if (b) n++;
+        return n;
     }
 
     private static boolean same(String a, String b) {
@@ -135,7 +171,7 @@ final class OrderHelp {
     }
 
     /** Whether the word is also the participle of its verb (verstanden, überrascht, gemacht). */
-    private static boolean participle(String word) {
+    static boolean participle(String word) {
         String w = word.toLowerCase(Locale.GERMAN);
         for (String inf : GermanVerbs.lemmas(w)) {
             Conjugation c = GermanVerbs.conjugate(inf);
@@ -156,22 +192,22 @@ final class OrderHelp {
     }
 
     /** An article, a possessive, bitte or danke: never the conjugated verb, wherever it stands. */
-    private static boolean notVerb(String word) {
+    static boolean notVerb(String word) {
         return NOT_VERBS.contains(word.toLowerCase(Locale.GERMAN));
     }
 
     /** An article or possessive (not bitte or danke): the words after it belong to its noun. */
-    private static boolean article(String word) {
+    static boolean article(String word) {
         String w = word.toLowerCase(Locale.GERMAN);
         return NOT_VERBS.contains(w) && !w.equals("bitte") && !w.equals("danke");
     }
 
     /** Subject pronouns: the word before one at the start of a question is its verb (Essen wir heute?). */
-    private static final Set<String> SUBJECTS = new HashSet<>(Arrays.asList("ich", "du", "er", "sie", "es", "wir",
+    static final Set<String> SUBJECTS = new HashSet<>(Arrays.asList("ich", "du", "er", "sie", "es", "wir",
             "ihr", "man"));
 
     /** Object pronouns: after a preposition they end the first part (Bei uns gibt es …, Mit ihm spreche ich …). */
-    private static final Set<String> OBJECTS = new HashSet<>(Arrays.asList("mir", "dir", "ihm", "ihr", "uns", "euch",
+    static final Set<String> OBJECTS = new HashSet<>(Arrays.asList("mir", "dir", "ihm", "ihr", "uns", "euch",
             "ihnen", "mich", "dich", "ihn", "sich", "es", "sie", "wem", "wen", "was"));
 
     /** Prepositions before a question word: um wie viel Uhr, mit wem, seit wann, für wen. */
@@ -192,7 +228,7 @@ final class OrderHelp {
             "wenig", "wenige", "genau", "sehr"));
 
     /** Words that join two main clauses: a subordinator may come right after them (…, und wenn …). */
-    private static final Set<String> CLAUSE_JOINS = new HashSet<>(Arrays.asList("und", "aber", "oder", "denn", "doch"));
+    static final Set<String> CLAUSE_JOINS = new HashSet<>(Arrays.asList("und", "aber", "oder", "denn", "doch"));
 
     /** Words that start a zu-infinitive clause (um … zu, ohne … zu, statt … zu). */
     private static final Set<String> ZU_CLAUSES = new HashSet<>(Arrays.asList("um", "ohne", "statt", "anstatt"));
@@ -206,7 +242,7 @@ final class OrderHelp {
             "str", "ca", "bzw", "usw", "z", "b", "d", "h", "evtl", "ggf", "inkl", "vgl", "tel"));
 
     /** The words of a sentence (its pieces), the text before each, and how many quotes are open at each. */
-    private static final class Words {
+    static final class Words {
         final List<String> p;
         /** gap[i]: the text before piece i; gap[size]: the text after the last. */
         final String[] gap;
@@ -257,7 +293,7 @@ final class OrderHelp {
      * The parts to explain, in order, as {first piece, end, kind}: each sentence of the item ("Guten Morgen! Ich
      * bin …"; also inside a quote), and after a quote and a comma the reporting clause (kind 1: „…“, sagt er).
      */
-    private static List<int[]> units(Words w) {
+    static List<int[]> units(Words w) {
         List<int[]> out = new ArrayList<>();
         int n = w.p.size(), from = 0, kind = 0;
         for (int i = 1; i < n; i++) {
@@ -321,6 +357,158 @@ final class OrderHelp {
         return first;
     }
 
+    /**
+     * Why the order the learner built ({@code chosen}, no right order) is wrong: the rule of the verb only when the
+     * learner's verb breaks it (not second in a main clause, not last after weil …); when the verb stands right, that is
+     * said and the usual order of the rest; when it is not known, only to compare. As {@link #explain(String, Lang,
+     * Lang, Dict)} otherwise; {@code n}: the German nouns (may be null).
+     */
+    static Help explain(List<String> chosen, String sentence, Lang lang, Lang explain, Dict d, Nouns n) {
+        Help rule = explain(sentence, lang, explain, d);
+        if (rule == null || chosen == null || chosen.isEmpty()) return rule;
+        boolean fa = explain == Lang.FA;
+        List<String> p = SentenceDrills.pieces(sentence);
+        List<Integer> built = built(chosen, p);
+        if (built == null) return rule;
+        if (lang == Lang.EN) {
+            int[] sv = WordOrders.subjectVerb(sentence, p, d);
+            if (sv == null) return new Help(fa ? COMPARE_FA : COMPARE_EN, LESSON_EN, -1);
+            boolean question = sv[2] < sv[0];
+            // the whole subject right before the verb (Do you: right after it), whatever the order inside it
+            int v = built.indexOf(sv[2]), size = sv[1] - sv[0];
+            boolean together = question || v >= size;
+            for (int i = sv[0]; i < sv[1] && together; i++) {
+                int at = built.indexOf(i);
+                together = question ? at > v && at <= v + size : at < v && at >= v - size;
+            }
+            if (!together) return rule;
+            if (question) return new Help(fa ? "فعل کمکی و فاعل در جای درست خود هستند. " + COMPARE_FA
+                    : "The helping verb and the subject are in their right places. " + COMPARE_EN, LESSON_EN, -1);
+            return new Help(fa ? "فاعل و فعل در جای درست خود هستند. مفعول بلافاصله بعد از فعل می‌آید و مکان معمولاً قبل از زمان. " + COMPARE_FA
+                    : "The subject and the verb are in their right places. The object comes right after the verb, and the place usually before the time. " + COMPARE_EN,
+                    LESSON_EN, -1);
+        }
+        Words w = new Words(sentence, p);
+        boolean known = false, statement = false, unsure = false;
+        List<int[]> parts = null;
+        for (int[] u : units(w)) {
+            Help h = unit(w, u[0], u[1], u[2] == 1, fa, d);
+            if (h == null || h.verb < 0) {
+                unsure |= h != null;
+                continue;
+            }
+            known = true;
+            statement |= h.place == Place.SECOND || h.place == Place.LAST;
+            if (parts == null) parts = WordOrders.parts(sentence, p, d, n);
+            if (misplaced(built, h, u[0], u[1], parts, w)) return h;
+            if (h.place != Place.LAST) continue;
+            // the verb with weil, dass … stands right: then the one of the main clause beside it
+            Help main = main(w, u[0], u[1], fa, d);
+            if (main == null || main.verb < 0 || main.verb == h.verb) unsure = true;
+            // (the clause may stand before that verb as a whole)
+            else if (!wholeBefore(built, h.from, h.verb, main.verb, u[0], u[1]) && misplaced(built, main, u[0], u[1], parts, w)) return main;
+        }
+        // one of its verbs is not known: nothing is said of them
+        if (unsure) known = false;
+        if (!known || !statement) return new Help((known ? fa ? "فعل در جای درست خود است. " : "The verb is in its right place. " : "") + (fa ? COMPARE_FA : COMPARE_EN),
+                rule.lesson, -1);
+        return new Help(fa ? "فعل در جای درست خود است. بقیه‌ی کلمه‌ها هم ترتیب معمول خود را دارند: ضمیر قبل از اسم می‌آید و زمان قبل از مکان. " + COMPARE_FA
+                : "The verb is in its right place. The other words have their usual order too: a pronoun before a noun, the time before the place. " + COMPARE_EN,
+                LESSON_MIDDLE, -1);
+    }
+
+    private static final String COMPARE_EN = "Compare your sentence with the right one.";
+    private static final String COMPARE_FA = "جمله‌ی خود را با جمله‌ی درست مقایسه کنید.";
+
+    /** The sentence's pieces in the order built (equal words: those in place first); null when the words are others. */
+    private static List<Integer> built(List<String> chosen, List<String> p) {
+        boolean[] off = outOfPlace(chosen, p);
+        Integer[] out = new Integer[chosen.size()];
+        boolean[] used = new boolean[p.size()];
+        int j = 0;
+        for (int i = 0; i < out.length; i++) {
+            if (off[i]) continue;
+            while (j < p.size() && !same(chosen.get(i), p.get(j))) j++;
+            if (j >= p.size()) return null;
+            out[i] = j;
+            used[j++] = true;
+        }
+        for (int i = 0; i < out.length; i++) {
+            for (int k = 0; k < p.size() && out[i] == null; k++) if (!used[k] && same(chosen.get(i), p.get(k))) {
+                out[i] = k;
+                used[k] = true;
+            }
+            if (out[i] == null) return null;
+        }
+        // of two equal words each is the one whose neighbours it has (weil ich krank bin | ich bleibe)
+        for (int i = 0; i < out.length; i++)
+            for (int k = i + 1; k < out.length; k++) if (same(chosen.get(i), chosen.get(k))) {
+                int now = beside(out, i) + beside(out, k);
+                swap(out, i, k);
+                if (beside(out, i) + beside(out, k) <= now) swap(out, i, k);
+            }
+        return out.length == p.size() ? Arrays.asList(out) : null;
+    }
+
+    private static void swap(Integer[] a, int i, int k) {
+        Integer x = a[i];
+        a[i] = a[k];
+        a[k] = x;
+    }
+
+    /** How many neighbours of the piece at {@code i} are its neighbours in the sentence too. */
+    private static int beside(Integer[] a, int i) {
+        return (i > 0 && a[i - 1] == a[i] - 1 ? 1 : 0) + (i + 1 < a.length && a[i + 1] == a[i] + 1 ? 1 : 0);
+    }
+
+    /** Whether the pieces {@code from} to {@code to} and no others of the sentence s to e stand before {@code verb}. */
+    private static boolean wholeBefore(List<Integer> built, int from, int to, int verb, int s, int e) {
+        List<Integer> before = new ArrayList<>(built.subList(0, built.indexOf(verb)));
+        before.removeIf(i -> i < s || i >= e);
+        if (before.size() != to - from + 1) return false;
+        for (int i : before) if (i < from || i > to) return false;
+        return true;
+    }
+
+    /**
+     * Whether the verb of the rule {@code h} (of the sentence s to e) breaks it in the order built, for sure: with
+     * nothing or more than one part before it in a main clause (Heute ich gehe …), not first in a question or command,
+     * not after all words of its clause with weil, dass …
+     */
+    private static boolean misplaced(List<Integer> built, Help h, int s, int e, List<int[]> parts, Words w) {
+        int at = built.indexOf(h.verb);
+        Set<Integer> before = new HashSet<>();
+        for (int i : built.subList(0, at)) if (i >= s && i < e) before.add(i);
+        Set<Integer> right = new HashSet<>();
+        for (int i = s; i < h.verb; i++) right.add(i);
+        if (h.place == Place.LAST) {
+            for (int i = h.from; i < h.verb; i++) if (!before.contains(i)) return true;
+            return false;
+        }
+        // Bitte rufen Sie …!
+        if (h.place == Place.FIRST) before.removeIf(i -> w.low(i).equals("bitte"));
+        if (h.place != Place.SECOND) return !(h.place == Place.FIRST ? right.containsAll(before) : right.equals(before));
+        // who says it (sagt er): the verb right after the quote, or that part first (er sagt …)
+        boolean says = h.verb == s || w.gap[e].contains(":") || w.gap[e].contains("„");
+        if (before.isEmpty()) return !says || at == 0;
+        if (h.verb == s && before.size() < at) return true;
+        if (right.equals(before)) return false;
+        // one part of the sentence before the verb is right, whichever it is (an und, aber before it does not count)
+        Set<Integer> part = new HashSet<>(before);
+        int start = e;
+        for (int[] x : parts) if (x[0] >= s) start = Math.min(start, x[0]);
+        for (int i = s; start < e && i < start; i++) part.remove(i);
+        if (part.isEmpty()) return true;
+        for (int[] x : parts) {
+            Set<Integer> one = new HashSet<>();
+            for (int i = x[0]; i < x[1]; i++) one.add(i);
+            if (one.equals(part)) return false;
+        }
+        int min = java.util.Collections.min(before), max = java.util.Collections.max(before);
+        // side by side in the sentence, its parts not known: it may be one part
+        return max - min >= before.size() || start < e;
+    }
+
     /** The rule of the main clause, with its verb at {@code verb} (or -1). */
     private static Help v2(boolean fa, int verb) {
         return new Help(fa ? "در جمله‌ی اصلی، فعل صرف‌شده در جایگاه دوم می‌آید، نه مثل فارسی در آخر جمله. جایگاه دوم یعنی بخش دوم جمله، نه همیشه کلمه‌ی دوم."
@@ -333,11 +521,15 @@ final class OrderHelp {
         // „Nein“, sagt er: the quote is the first part, the verb comes right after it
         if (reporting) return verbAt(w, s, s, d) ? v2(fa, s) : null;
         if (e - s < 2) return null;
-        String end = w.gap[e];
-        boolean question = end.indexOf('?') >= 0, bang = !question && end.indexOf('!') >= 0;
         // a clause with weil, dass, wenn …: its verb at the end of the clause
         Help sub = subordinate(w, s, e, fa, d);
-        if (sub != null) return sub;
+        return sub != null ? sub : main(w, s, e, fa, d);
+    }
+
+    /** The rule of the sentence {@code s} to {@code e} itself, not of a clause with weil, dass … in it. */
+    private static Help main(Words w, int s, int e, boolean fa, Dict d) {
+        String end = w.gap[e];
+        boolean question = end.indexOf('?') >= 0, bang = !question && end.indexOf('!') >= 0;
         // Ja, … / Entschuldigung, … / Tom, …: the clause starts after them
         int o = afterInterjections(w, s, e, d);
         if (e - o < 2) return null;
@@ -345,17 +537,17 @@ final class OrderHelp {
         // a command: the verb first (Komm bitte! Kommen Sie bitte herein!)
         int imp = command(q, question, bang, d);
         if (imp >= 0) {
-            return new Help(fa ? "جمله‌ی امری با فعل شروع می‌شود." : "In a command the verb comes first.", LESSON_IMP, o + imp);
+            return new Help(fa ? "جمله‌ی امری با فعل شروع می‌شود." : "In a command the verb comes first.", LESSON_IMP, o + imp, Place.FIRST, s);
         }
         if (question && verbFirst(q, d)) {
             return new Help(fa ? "سؤالی که جوابش بله یا نه است، با فعل صرف‌شده شروع می‌شود."
-                    : "In a yes/no question the conjugated verb comes first.", LESSON_V2, o);
+                    : "In a yes/no question the conjugated verb comes first.", LESSON_V2, o, Place.FIRST, s);
         }
         int qw = question ? questionWord(q) : -1;
         if (qw >= 0) {
             return new Help(fa ? "این سؤال با کلمه‌ی پرسشی شروع می‌شود، یا با عبارتی مثل wie alt و welches Buch. فعل صرف‌شده بلافاصله بعد از آن می‌آید."
                     : "In a W-question the question word (or a phrase like wie alt, welches Buch) comes first and the conjugated verb comes second, right after it.",
-                    LESSON_V2, questionVerb(w, o + qw, e, s, d));
+                    LESSON_V2, questionVerb(w, o + qw, e, s, d), Place.AFTER_W, s);
         }
         // no question, yet a clause of its own first: a question word (Wer mehr hat, zahlt mehr), weil, als …
         // (Als sie zurückkamen, zeigte …) or um … zu (Um die Miete zu bezahlen, arbeitete er …); the verb of the
@@ -438,7 +630,7 @@ final class OrderHelp {
                 if (w.upper(last) || !clauseVerb(w.p.get(last), d)) continue;
                 return new Help(fa ? "بعد از «" + low + "» فعل صرف‌شده به آخر جمله‌ی وابسته می‌رود، درست مثل فارسی."
                         : "After “" + low + "” the conjugated verb goes to the end of that part of the sentence (the subordinate clause) — just like in Persian.",
-                        LESSON_WEIL, last);
+                        LESSON_WEIL, last, Place.LAST, at);
             }
         }
         return null;
@@ -463,7 +655,7 @@ final class OrderHelp {
             "bei", "ein", "mit", "vor", "her", "hin", "los", "ab", "an", "zu", "um"};
 
     /** The conjugated verb at the end of a subordinate clause: a verb form, also with its prefix or in Konjunktiv I. */
-    private static boolean clauseVerb(String word, Dict d) {
+    static boolean clauseVerb(String word, Dict d) {
         if (notVerb(word)) return false;
         String w = word.toLowerCase(Locale.GERMAN);
         if (finite(w, d) || REPORTED.contains(w)) return true;
@@ -481,7 +673,7 @@ final class OrderHelp {
      * Where the clause starts after words set off by a comma (or a colon) before it, which have no verb (Ja, …,
      * Entschuldigung, …, Tom, …, Wenn ja, …, Tatsächlich: …): at most twice, three words each; else {@code s}.
      */
-    private static int afterInterjections(Words w, int s, int e, Dict d) {
+    static int afterInterjections(Words w, int s, int e, Dict d) {
         int o = s;
         for (int round = 0; round < 2; round++) {
             int c = -1;
@@ -512,7 +704,7 @@ final class OrderHelp {
             "danke", "doch", "klar", "mal", "schon", "okay", "ok"));
 
     /** A conjugated verb at piece i: a verb form, not an article or possessive; a capital after {@code s} is a noun. */
-    private static boolean verbAt(Words w, int i, int s, Dict d) {
+    static boolean verbAt(Words w, int i, int s, Dict d) {
         String x = w.p.get(i);
         if (i > s && Character.isUpperCase(x.charAt(0))) return false;
         if (notVerb(x)) return false;
@@ -592,7 +784,7 @@ final class OrderHelp {
      * The verb of a W-question whose question word is at {@code a}, or -1: right after the whole phrase (wie alt
      * bist, wie lange dauert, welches Buch liest, was für ein Auto hast, um wie viel Uhr beginnt).
      */
-    private static int questionVerb(Words w, int a, int e, int s, Dict d) {
+    static int questionVerb(Words w, int a, int e, int s, Dict d) {
         String wq = w.low(a);
         int k = a + 1;
         if (wq.equals("wie")) {
@@ -615,7 +807,7 @@ final class OrderHelp {
      * Whether the first word is the conjugated verb: a verb form, not an article or possessive, and not a noun
      * the dictionary knows (Essen ist …, Leben ist …) unless a subject pronoun follows (Essen wir?).
      */
-    private static boolean verbFirst(List<String> p, Dict d) {
+    static boolean verbFirst(List<String> p, Dict d) {
         String w = p.get(0);
         if (notVerb(w) || !finite(w, d)) return false;
         Dict.Entry e = d == null ? null : d.exact(w);
@@ -628,7 +820,7 @@ final class OrderHelp {
      * den Bus.", and with "!" "Warte auf mich!", "Arbeite nicht so viel!", "Mach das Fenster zu!", "Gehen wir!".
      * A sentence that only might be one is not ({@code -1}), nor a question („Haben Sie Zeit?“).
      */
-    private static int command(List<String> p, boolean question, boolean bang, Dict d) {
+    static int command(List<String> p, boolean question, boolean bang, Dict d) {
         if (question) return -1;
         // und, aber … before it: Aber lass uns …, Und komm bald wieder!
         int j = CLAUSE_JOINS.contains(p.get(0).toLowerCase(Locale.GERMAN)) && p.size() > 2 ? 1 : 0;
@@ -668,7 +860,7 @@ final class OrderHelp {
      * Where the question word (or phrase: wie alt, welches Buch, was für ein Auto, um wie viel Uhr) of a
      * W-question starts, or -1 when the sentence does not start with one.
      */
-    private static int questionWord(List<String> p) {
+    static int questionWord(List<String> p) {
         String w0 = p.get(0).toLowerCase(Locale.GERMAN);
         if (W_WORDS.contains(w0)) return 0;
         return p.size() > 2 && BEFORE_W.contains(w0) && W_WORDS.contains(p.get(1).toLowerCase(Locale.GERMAN)) ? 1 : -1;

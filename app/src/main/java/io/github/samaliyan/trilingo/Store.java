@@ -19,7 +19,8 @@ final class Store {
     private static final String FILE = "trilingo";
     private static final String K_THEME = "theme", K_SERVICE = "service", K_SAVE_HISTORY = "saveHistory";
     private static final String K_STYLE = "style";
-    private static final String K_AUTO_UPD = "autoUpdate", K_LAST_UPD = "lastUpdateCheck";
+    private static final String K_AUTO_UPD = "autoUpdate", K_LAST_UPD = "lastUpdateCheck",
+            K_UPD_SKIPPED = "updateSkipped", K_UPD_LATER = "updateLater", K_UPD_LATER_AT = "updateLaterAt";
     private static final String K_SCALE = "textScale", K_WIDGET_THEME = "widgetTheme", K_WIDGET_OPENS = "widgetOpens", K_MEANING_FIRST = "meaningFirst",
             K_FAMILY_OPEN = "familyOpen";
     private static final String K_VOICE = "voiceLang", K_REVIEW_RECENT = "reviewRecent", K_SHOWN = "shownLangs";
@@ -44,7 +45,13 @@ final class Store {
      */
     static final String K_AUTO = "autoBackup", K_AUTO_TREE = "autoBackupTree", K_AUTO_LAST = "autoBackupLast",
             K_AUTO_HASH = "autoBackupHash", K_AUTO_FAILED = "autoBackupFailed", K_AUTO_TOLD = "autoBackupFailTold",
-            K_AUTO_CHECKED = "autoBackupChecked", K_AUTO_KEPT = "autoBackupKept", K_AUTO_LAST_NAME = "autoBackupLastName";
+            K_AUTO_CHECKED = "autoBackupChecked", K_AUTO_KEPT = "autoBackupKept", K_AUTO_LAST_NAME = "autoBackupLastName",
+            K_AUTO_LEFT = "autoBackupLeft", K_AUTO_AT_END = "autoBackupAtEnd", K_AUTO_ID = "autoBackupId", K_AUTO_OLD = "autoBackupOld", K_AUTO_MOVE_TOLD = "autoBackupMoveTold";
+    /**
+     * How often backups are wanted, also in the settings themselves: this one travels in a backup and to a new phone, where
+     * the folder has to be chosen again ({@link #autoBackupWasOn}).
+     */
+    static final String K_AUTO_MODE = "autoBackupMode";
     static final String K_DAILY_PICTURE = "dailyPicture", K_DAILY_WORD = "dailyWord", K_DAILY_PICTURES = "dailyPictures";
     /**
      * Yesterday's word of the day (a {@link WordOfDay#dayRecord}), the card whose meaning was shown today and the card
@@ -52,7 +59,7 @@ final class Store {
      */
     static final String K_DAILY_PREV = "dailyPrev", K_DAILY_SHOWN = "dailyShown", K_DAILY_OPEN = "dailyOpen";
     private static final String AUTO_FILE = "autobackup";
-    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
+    private static final java.util.Set<String> LOCAL = new java.util.HashSet<>(java.util.Arrays.asList(K_LAST_UPD, K_UPD_SKIPPED, K_UPD_LATER, K_UPD_LATER_AT, K_BUBBLE, K_HISTORY_CODE, K_STALE, "weekReported", "weekGoalPrev", "weekGoalSince", K_DAILY_PICTURE, K_DAILY_WORD,
             K_DAILY_PREV, K_DAILY_SHOWN, K_DAILY_OPEN, K_AUTO, K_AUTO_TREE, K_AUTO_LAST, K_AUTO_HASH, K_AUTO_FAILED, K_AUTO_TOLD, K_AUTO_CHECKED, K_AUTO_KEPT, K_AUTO_LAST_NAME));
 
     private static History history;
@@ -199,6 +206,11 @@ final class Store {
     /** The saved lookup for this text was made by an older version of the app ({@link #markStale}). */
     boolean stale(String q) {
         return p.getStringSet(K_STALE, java.util.Collections.emptySet()).contains(Text.key(q));
+    }
+
+    /** The history was cleared: its words are not kept in this list either. */
+    void forgetStale() {
+        p.edit().remove(K_STALE).apply();
     }
 
     /** This text's lookup was asked again: no longer stale. */
@@ -431,7 +443,7 @@ final class Store {
 
     void setStoryRead(String key) {
         java.util.Set<String> s = storiesRead();
-        if (s.add(key)) p.edit().putStringSet("storiesRead", s).apply();
+        if (s.add(key)) learned(p.edit().putStringSet("storiesRead", s));
     }
 
     /** Whether a story shows each sentence's translation under it (else a tap on the sentence shows it). */
@@ -443,13 +455,23 @@ final class Store {
         p.edit().putBoolean("storyTranslations", on).apply();
     }
 
+    /**
+     * Saves what was learned and is kept in the settings. Unlike the data files a failed write here (a full storage) says
+     * nothing: asked again in the background (a commit with nothing new writes what is still waiting, and says whether it is
+     * on the disk), so the bar "not being saved" tells it too.
+     */
+    private void learned(SharedPreferences.Editor e) {
+        e.apply();
+        FileStore.saved("settings", () -> p.edit().commit());
+    }
+
     /** Where the learner is in each story ({@link StoryProgress}). */
     StoryProgress storyProgress() {
         return StoryProgress.read(p.getString("storyProgress", ""));
     }
 
     void setStoryProgress(StoryProgress sp) {
-        p.edit().putString("storyProgress", sp.write()).apply();
+        learned(p.edit().putString("storyProgress", sp.write()));
     }
 
     /** The best score of each conversation, role and language played ({@link DialogueBest}). */
@@ -458,7 +480,7 @@ final class Store {
     }
 
     void setDialogueBest(DialogueBest d) {
-        p.edit().putString("dialogueBest", d.write()).apply();
+        learned(p.edit().putString("dialogueBest", d.write()));
     }
 
     /**
@@ -524,7 +546,7 @@ final class Store {
     }
 
     void setSoundStats(SoundPairs.Stats s) {
-        p.edit().putString("soundStats", s.write()).apply();
+        learned(p.edit().putString("soundStats", s.write()));
     }
 
     /** The text size of a story being read: an index of {@link #STORY_SIZES}. */
@@ -653,7 +675,7 @@ final class Store {
 
     void setClassCan(String key, boolean done) {
         java.util.Set<String> s = classCan();
-        if (done ? s.add(key) : s.remove(key)) p.edit().putStringSet(K_CLASS_CAN, s).apply();
+        if (done ? s.add(key) : s.remove(key)) learned(p.edit().putStringSet(K_CLASS_CAN, s));
     }
 
     /** "My class": the notes the learner ticked as known, by {@link ClassPlan#noteKey}. */
@@ -663,7 +685,7 @@ final class Store {
 
     void setClassNote(String key, boolean known) {
         java.util.Set<String> s = classNotes();
-        if (known ? s.add(key) : s.remove(key)) p.edit().putStringSet(K_CLASS_NOTES, s).apply();
+        if (known ? s.add(key) : s.remove(key)) learned(p.edit().putStringSet(K_CLASS_NOTES, s));
     }
 
     /** Whether Home shows the "My class" card (once a Lektion was opened); hidden from the card itself. */
@@ -688,9 +710,34 @@ final class Store {
 
     /** All settings as "key" → "b:true" / "i:2" / "l:5" / "f:1.0" / "s:text" (without this phone's own state). */
     java.util.Map<String, String> exportSettings() {
+        keepAutoMode();
+        java.util.Map<String, String> out = settings();
+        // also a level never chosen: a new phone starts at another one; marked, so that it never replaces a chosen one
+        for (Lang l : Profile.LEARNABLE) if (!out.containsKey(K_MY_LEVEL + l.code)) {
+            out.put(K_MY_LEVEL + l.code, "s:" + myLevel(l));
+            out.put(K_START_LEVEL + l.code, "b:true");
+        }
+        return out;
+    }
+
+    /** The learning data that lives in other small files: its name in a backup ↔ the file and the name there. */
+    private static final String[][] EXTRA = {
+            {RestoreRules.PLURAL_MISSED, PluralActivity.PREFS, PluralActivity.MISSED},
+            {RestoreRules.PLACEMENT + "de", PlacementActivity.PREFS, "de"}, {RestoreRules.PLACEMENT + "en", PlacementActivity.PREFS, "en"},
+            {RestoreRules.PLACEMENT_ASKED + "de", PlacementActivity.PREFS, PlacementActivity.ASKED + "de"},
+            {RestoreRules.PLACEMENT_ASKED + "en", PlacementActivity.PREFS, PlacementActivity.ASKED + "en"}};
+
+    private SharedPreferences file(String name) {
+        return app.getSharedPreferences(name, Context.MODE_PRIVATE);
+    }
+
+    /** The settings chosen on this phone, as in a backup ({@link #exportSettings}); one never made is not there. */
+    private java.util.Map<String, String> settings() {
         java.util.Map<String, String> out = new java.util.TreeMap<>();
-        // also a level never chosen: a new phone starts at another one
-        for (Lang l : Profile.LEARNABLE) out.put(K_MY_LEVEL + l.code, "s:" + myLevel(l));
+        for (String[] x : EXTRA) {
+            Object v = file(x[1]).getAll().get(x[2]);
+            if (v instanceof String && !((String) v).isEmpty()) out.put(x[0], "s:" + v);
+        }
         for (java.util.Map.Entry<String, ?> e : p.getAll().entrySet()) {
             Object v = e.getValue();
             if (LOCAL.contains(e.getKey()) || v == null) continue;
@@ -699,16 +746,7 @@ final class Store {
             else if (v instanceof Long) out.put(e.getKey(), "l:" + v);
             else if (v instanceof Float) out.put(e.getKey(), "f:" + v);
             else if (v instanceof String) out.put(e.getKey(), "s:" + v);
-            else if (v instanceof java.util.Set) {                    // the grammar lessons read
-                StringBuilder b = new StringBuilder("S:[");
-                boolean first = true;
-                for (Object o : new java.util.TreeSet<>((java.util.Set<?>) v)) {
-                    if (!(o instanceof String)) continue;
-                    b.append(first ? "" : ",").append(Json.quote((String) o));
-                    first = false;
-                }
-                out.put(e.getKey(), b.append(']').toString());
-            }
+            else if (v instanceof java.util.Set) out.put(e.getKey(), RestoreRules.set((java.util.Set<?>) v));   // the grammar lessons read
         }
         return out;
     }
@@ -724,70 +762,52 @@ final class Store {
             case K_AUTO_FAILED: case K_AUTO_TOLD: case K_DAILY_PICTURES: case K_CLASS_CARD:
                 return 'b';
             case K_THEME: case K_STYLE: case K_SERVICE: case K_SCALE: case K_WIDGET_THEME: case K_WIDGET_OPENS: case K_SORT: case "reminder":
-            case "weekGoal": case "storyTextSize": case "reviewMode": case K_AUTO: case K_CLASS_LEKTION:
+            case "weekGoal": case "storyTextSize": case "reviewMode": case K_AUTO: case K_AUTO_MODE: case K_CLASS_LEKTION:
                 return 'i';
             case K_AUTO_LAST: case K_AUTO_CHECKED:
                 return 'l';
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
+            case RestoreRules.PLURAL_MISSED:
             case "storyProgress": case "dialogueBest": case "soundStats": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
                 return 's';
             case "readLessons": case "storiesRead": case K_CLASS_CAN: case K_CLASS_NOTES:
                 return 'S';
             default:
-                return key.startsWith(K_MY_LEVEL) ? 's' : 0;
+                return key.startsWith(K_MY_LEVEL) || key.startsWith(RestoreRules.PLACEMENT) ? 's' : 0;
         }
     }
 
-    /** Restores settings written by {@link #exportSettings}; unknown or damaged values are skipped. */
-    void importSettings(java.util.Map<String, String> in) {
-        SharedPreferences.Editor ed = p.edit();
-        // a backup made before 2.03 of a learner who never chose a level has none: they were at the level the app
-        // had for everyone, not at the one a new phone starts with
-        for (Lang l : Profile.LEARNABLE) if (!in.containsKey(K_MY_LEVEL + l.code) && p.getBoolean(K_START_LEVEL + l.code, false))
-            ed.remove(K_MY_LEVEL + l.code).remove(K_START_LEVEL + l.code);
-        for (java.util.Map.Entry<String, String> e : in.entrySet()) {
-            String v = e.getValue();
-            if (LOCAL.contains(e.getKey()) || v == null || v.length() < 2 || v.charAt(1) != ':') continue;
-            // only the app's own settings, each of the kind the app reads
-            if (v.charAt(0) != kind(e.getKey())) continue;
-            String x = v.substring(2);
-            try {
-                switch (v.charAt(0)) {
-                    case 'b': ed.putBoolean(e.getKey(), Boolean.parseBoolean(x)); break;
-                    case 'i': {
-                        int n = Integer.parseInt(x);
-                        // each number within what the app reads (a theme of 3 would break Settings)
-                        if (Backup.settingOk(e.getKey(), n)) ed.putInt(e.getKey(), n);
-                        break;
-                    }
-                    case 's':
-                        // story progress is merged (the newest of each story kept), not replaced by an older backup's
-                        if (e.getKey().equals("storyProgress"))
-                            x = StoryProgress.read(p.getString("storyProgress", "")).merge(StoryProgress.read(x)).write();
-                        // the best scores of conversations: the better of each kept
-                        if (e.getKey().equals("dialogueBest"))
-                            x = DialogueBest.read(p.getString("dialogueBest", "")).merge(DialogueBest.read(x)).write();
-                        // the scores of the sound pairs: for each group, the record with more answers kept
-                        if (e.getKey().equals("soundStats"))
-                            x = SoundPairs.Stats.read(p.getString("soundStats", "")).merge(SoundPairs.Stats.read(x)).write();
-                        ed.putString(e.getKey(), x);
-                        if (e.getKey().startsWith(K_MY_LEVEL)) ed.remove(K_START_LEVEL + e.getKey().substring(K_MY_LEVEL.length()));
-                        break;
-                    case 'S': {
-                        java.util.Set<String> set = new java.util.HashSet<>();
-                        java.util.List<Object> a = Json.arr(Json.parse(x));
-                        if (a != null) for (Object o : a) if (o instanceof String) set.add((String) o);
-                        set.addAll(p.getStringSet(e.getKey(), new java.util.HashSet<>()));   // added, not replaced
-                        ed.putStringSet(e.getKey(), set);
-                        break;
-                    }
-                    default: break;
-                }
-            } catch (RuntimeException ignored) {
-                // skipped
+    /**
+     * Restores settings written by {@link #exportSettings}: only what was not chosen on this phone, the learning records
+     * joined ({@link RestoreRules}). {@code courseJson}: the backup's learning plan, or null. Unknown or damaged values are
+     * skipped.
+     */
+    void importSettings(java.util.Map<String, String> in, String courseJson) {
+        keepAutoMode();
+        // this phone's level and Learn's are one before they are compared with the backup's
+        for (Lang l : Profile.LEARNABLE) Profile.level(app, l);
+        java.util.Map<String, String> theirs = new java.util.TreeMap<>(in);
+        theirs.keySet().removeAll(LOCAL);
+        java.util.Map<String, SharedPreferences.Editor> files = new java.util.TreeMap<>();
+        files.put(FILE, p.edit());
+        for (java.util.Map.Entry<String, String> e : RestoreRules.changes(settings(), theirs, courseJson, Store::kind).entrySet()) {
+            String file = FILE, key = e.getKey(), x = e.getValue().substring(2);
+            for (String[] extra : EXTRA) if (extra[0].equals(key)) {
+                file = extra[1];
+                key = extra[2];
+                break;
+            }
+            SharedPreferences.Editor ed = files.computeIfAbsent(file, f -> file(f).edit());
+            switch (e.getValue().charAt(0)) {
+                case 'b': ed.putBoolean(key, Boolean.parseBoolean(x)); break;
+                case 'i': ed.putInt(key, Integer.parseInt(x)); break;
+                case 's': ed.putString(key, x); break;
+                default: ed.putStringSet(key, RestoreRules.set(e.getValue()));
             }
         }
-        ed.apply();
+        for (SharedPreferences.Editor ed : files.values()) ed.apply();
+        FileStore.saved("settings", () -> p.edit().commit());
+        auto().edit().remove(K_AUTO_MOVE_TOLD).apply();
     }
 
     // ------------------------------------------------------------------ automatic backup (this phone only)
@@ -804,6 +824,59 @@ final class Store {
 
     void setAutoBackup(int mode) {
         auto().edit().putInt(K_AUTO, mode).apply();
+        p.edit().putInt(K_AUTO_MODE, mode).apply();
+    }
+
+    /** The mode set before 2.08 is not in the settings yet: written there, so that it travels ({@link #K_AUTO_MODE}). */
+    void keepAutoMode() {
+        int m = autoBackup();
+        if (m != AutoBackup.OFF && p.getInt(K_AUTO_MODE, AutoBackup.OFF) != m) p.edit().putInt(K_AUTO_MODE, m).apply();
+    }
+
+    /**
+     * Automatic backup was on where this data comes from (a restored backup, the old phone) and is off here, as the folder
+     * could not come along. Until the learner chooses on this phone.
+     */
+    boolean autoBackupWasOn() {
+        int m = p.getInt(K_AUTO_MODE, AutoBackup.OFF);
+        return m != AutoBackup.OFF && Backup.settingOk(K_AUTO_MODE, m) && autoBackup() == AutoBackup.OFF;
+    }
+
+    /** How often, on the phone before ({@link #autoBackupWasOn}): kept when the folder is chosen. */
+    int autoBackupWish() {
+        int m = p.getInt(K_AUTO_MODE, AutoBackup.OFF);
+        return m == AutoBackup.DAILY ? m : AutoBackup.WEEKLY;
+    }
+
+    /** True once after a move or a restore that left automatic backup off: said where backup is shown. */
+    boolean takeAutoBackupMove() {
+        if (!autoBackupWasOn() || auto().getBoolean(K_AUTO_MOVE_TOLD, false)) return false;
+        auto().edit().putBoolean(K_AUTO_MOVE_TOLD, true).apply();
+        return true;
+    }
+
+    /**
+     * This install's letters in the names of its automatic backups ({@link AutoBackup#name}), made once. They stay on this
+     * phone: the file they are in goes into no backup, so two phones never have the same.
+     */
+    String autoBackupId() {
+        synchronized (AUTO_LOCK) {
+            SharedPreferences a = auto();
+            String id = a.getString(K_AUTO_ID, null);
+            if (AutoBackup.idOk(id)) return id;
+            id = AutoBackup.newId(new java.security.SecureRandom());
+            SharedPreferences.Editor e = a.edit().putString(K_AUTO_ID, id);
+            // the last one from before 2.08 is known to be this phone's: it may go when it is one of the oldest
+            String last = a.getString(K_AUTO_LAST_NAME, null);
+            if (AutoBackup.own(last)) e.putString(K_AUTO_OLD, last);
+            e.commit();
+            return id;
+        }
+    }
+
+    /** The backups named before 2.08 that this phone wrote, as far as it is known. */
+    List<String> autoBackupOld() {
+        return AutoBackup.split(auto().getString(K_AUTO_OLD, ""));
     }
 
     /** The chosen folder (a document tree Uri), or null. */
@@ -817,7 +890,7 @@ final class Store {
      */
     void setAutoBackupTree(String uri) {
         auto().edit().putString(K_AUTO_TREE, uri).remove(K_AUTO_LAST).remove(K_AUTO_LAST_NAME).remove(K_AUTO_HASH).remove(K_AUTO_CHECKED)
-                .putBoolean(K_AUTO_FAILED, false).apply();
+                .remove(K_AUTO_LEFT).remove(K_AUTO_AT_END).putBoolean(K_AUTO_FAILED, false).apply();
     }
 
     /** When the last automatic backup was written (0: never). */
@@ -869,9 +942,21 @@ final class Store {
         return AutoBackup.split(auto().getString(K_AUTO_KEPT, ""));
     }
 
-    void autoBackupWritten(long now, String hash, String name) {
+    /** {@code atEnd}: made when the app was left; {@code left}: the reader's texts that did not fit into it. */
+    void autoBackupWritten(long now, String hash, String name, boolean atEnd, List<String> left) {
         auto().edit().putLong(K_AUTO_LAST, now).putString(K_AUTO_LAST_NAME, name).putString(K_AUTO_HASH, hash).remove(K_AUTO_CHECKED)
-                .putBoolean(K_AUTO_FAILED, false).commit();
+                .putBoolean(K_AUTO_AT_END, atEnd).putString(K_AUTO_LEFT, String.join("\n", left)).putBoolean(K_AUTO_FAILED, false).commit();
+    }
+
+    /** The last automatic backup was made at the end of a session, not at its start. */
+    boolean autoBackupAtEnd() {
+        return auto().getBoolean(K_AUTO_AT_END, false);
+    }
+
+    /** The reader's texts that are not in the last automatic backup (too big for it), by title. */
+    List<String> autoBackupLeft() {
+        String v = auto().getString(K_AUTO_LEFT, "");
+        return v.isEmpty() ? new ArrayList<>() : java.util.Arrays.asList(v.split("\n"));
     }
 
     void autoBackupFailed(long now) {
@@ -942,6 +1027,28 @@ final class Store {
 
     void setAutoUpdate(boolean b) {
         p.edit().putBoolean(K_AUTO_UPD, b).apply();
+    }
+
+    /** The build the learner does not want ("Skip this version"), 0: none. */
+    int updateSkipped() {
+        return p.getInt(K_UPD_SKIPPED, 0);
+    }
+
+    void setUpdateSkipped(int code) {
+        p.edit().putInt(K_UPD_SKIPPED, code).apply();
+    }
+
+    /** The build "Later" was said to, 0: none; and when. */
+    int updateLater() {
+        return p.getInt(K_UPD_LATER, 0);
+    }
+
+    long updateLaterAt() {
+        return p.getLong(K_UPD_LATER_AT, 0);
+    }
+
+    void setUpdateLater(int code, long at) {
+        p.edit().putInt(K_UPD_LATER, code).putLong(K_UPD_LATER_AT, at).apply();
     }
 
     long lastUpdateCheck() {

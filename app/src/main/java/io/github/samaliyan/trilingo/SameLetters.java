@@ -20,7 +20,7 @@ final class SameLetters {
     }
 
     private static final String WORDS = "ansehen arm bar bedenken dank ehe essen feige fernsehen fest gefallen graben husten ihr klasse laden "
-            + "leben lokal los mal morgen objektiv orange paar rasen reich sie treffen unternehmen vergnügen "
+            + "laut leben lokal los mal morgen objektiv orange paar rasen reich sie treffen unternehmen vergnügen "
             + "verhalten versehen vorhaben wagen weg weise wissen";
 
     private static final Set<String> SET = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(WORDS.split(" "))));

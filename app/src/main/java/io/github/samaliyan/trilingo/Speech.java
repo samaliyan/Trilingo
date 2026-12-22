@@ -229,7 +229,8 @@ final class Speech {
             tts.setLanguage(use);
             // the engine takes the rate with the text when it is queued, so it is set back right after
             if (otherRate) tts.setSpeechRate(rate * normal);
-            queued = tts.speak(said, TextToSpeech.QUEUE_FLUSH, null, "trilingo-speech");
+            quiet(app, said.length(), rate);
+            queued = tts.speak(said, TextToSpeech.QUEUE_FLUSH, null, ONE + ++one);
         } catch (RuntimeException e) {
             queued = TextToSpeech.ERROR;
         } finally {
@@ -242,8 +243,19 @@ final class Speech {
             }
         }
         // ERROR here means the engine lost its service: nothing is said, and no listener would ever be told
-        if (queued == TextToSpeech.ERROR)
+        if (queued == TextToSpeech.ERROR) {
+            Quiet.give(Speech.class);
             failedToSay(app, screen, secondTry, () -> speak(app, screen, said, l, rate, accent, true));
+        }
+    }
+
+    /** The id of a single text, with its number: the end of an older one says nothing about the one being said. */
+    private static final String ONE = "trilingo-speech:";
+    private static int one;
+
+    /** Other apps' music is turned down while {@code letters} letters are said: to their end, or as long as they can take. */
+    private static void quiet(Context app, int letters, float rate) {
+        Quiet.take(app, Speech.class, false, 10_000 + (long) (letters * 200 / Math.max(0.3f, rate)), Speech::stop);
     }
 
     /** The screen behind {@code c} (weakly: a restart that never answers must not keep a closed screen). */
@@ -345,6 +357,7 @@ final class Speech {
         } catch (RuntimeException ignored) {
             // engine gone
         }
+        Quiet.give(Speech.class);
     }
 
     /** Told, on the screen thread, which line of {@link #speakAll} is being said and when it has ended. */
@@ -400,6 +413,7 @@ final class Speech {
 
     /** An utterance of a reading started or ended; one of an older reading is ignored. */
     private static void heard(String id, boolean ended, boolean error) {
+        if (ended && (ONE + one).equals(id) && progress == null) Quiet.give(Speech.class);
         if (id == null || !id.startsWith(RUN) || progress == null) return;
         String[] c = id.substring(RUN.length()).split(":");
         int r, i;
@@ -417,9 +431,13 @@ final class Speech {
             } catch (RuntimeException ignored) {
                 // engine gone
             }
+            Quiet.give(Speech.class);
             endRun(false);
         } else if (!ended) progress.onLine(i);
-        else if (i == runLines - 1) endRun(true);
+        else if (i == runLines - 1) {
+            Quiet.give(Speech.class);
+            endRun(true);
+        }
     }
 
     /**
@@ -463,6 +481,9 @@ final class Speech {
         int mine = run;
         progress = p;
         runLines = lines.size();
+        int letters = 0;
+        for (String s : lines) letters += s == null ? 0 : s.length() + 10;
+        quiet(app, letters, rate);
         // the engine refused a line or threw: it is replaced and the reading tried once more
         boolean refused = false;
         try {
@@ -491,6 +512,7 @@ final class Speech {
             }
         }
         if (!refused || run != mine) return;
+        Quiet.give(Speech.class);
         // the lines queued before the refused one went to the same dying engine and may never be said: the
         // fresh engine reads the text from its start
         SpeechRetry.Step step = retry.failed(secondTry, android.os.SystemClock.elapsedRealtime());

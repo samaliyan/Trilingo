@@ -64,7 +64,7 @@ final class SkillNotes {
         String word = e.word;
         Nouns.Info n = l == Lang.DE && nouns != null && Character.isUpperCase(word.charAt(0)) ? nouns.exact(word) : null;
         boolean noun = n != null && n.genders.size() == 1;
-        String display = noun ? n.articles() + " " + n.noun : word;
+        String display = noun ? n.articles() + " " + n.afterArticle(n.noun) : word;
         boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Character.isLowerCase(word.charAt(0))
                 && Conjugation.of(l, word.toLowerCase(Locale.ROOT)) != null;
         String b = back != null && !back.trim().isEmpty() ? back : d == null ? "" : d.summary(word);

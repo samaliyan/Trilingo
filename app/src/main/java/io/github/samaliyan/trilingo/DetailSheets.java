@@ -187,7 +187,7 @@ final class DetailSheets {
                               List<List<String>> forms) {
         boolean only = !sense.isEmpty();
         int want = forms == null ? Examples.MAX : MORE;
-        String key = src.code + "|" + Text.key(word) + "|" + sense + (forms == null ? "" : "|forms");
+        String key = src.code + "|" + SameLetters.key(src, word) + "|" + sense + (forms == null ? "" : "|forms");
         sheet.token = key;
         List<Examples.Example> cached = cache.get(key);
         if (cached != null) {
@@ -434,7 +434,7 @@ final class DetailSheets {
      * translates it on the main screen.
      */
     void showFamilies(Map<Lang, List<Phrasal.Entry>> families, Map<Lang, String> verbs, Lang source,
-                      java.util.function.Consumer<String> open) {
+                      java.util.function.BiConsumer<String, Lang> open) {
         List<Lang> langs = new ArrayList<>(families.keySet());
         if (langs.isEmpty()) return;
         if (langs.contains(source)) {          // the typed language first
@@ -460,7 +460,7 @@ final class DetailSheets {
     }
 
     private void selectFamilyTab(Sheet sheet, Map<Lang, List<Phrasal.Entry>> families, List<Lang> langs, List<String> base,
-                                 int index, java.util.function.Consumer<String> open,
+                                 int index, java.util.function.BiConsumer<String, Lang> open,
                                  java.util.concurrent.ExecutorService[] pool) {
         sheet.top.removeAllViews();
         if (langs.size() > 1) sheet.top.addView(tabBar(langs, base, index, i -> selectFamilyTab(sheet, families, langs, base, i, open, pool)));
@@ -504,7 +504,7 @@ final class DetailSheets {
             row.setContentDescription(e.verb);
             row.setOnClickListener(v -> {
                 sheet.dialog.dismiss();
-                open.accept(e.verb);
+                open.accept(e.verb, lang);
             });
             card.addView(row);
             rows.add(new TextView[]{meaning, fa});

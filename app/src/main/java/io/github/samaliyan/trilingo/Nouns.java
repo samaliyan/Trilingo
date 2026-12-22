@@ -32,6 +32,11 @@ final class Nouns {
          * Bänke for benches); usually empty. A quiz does not ask such a noun's plural (two answers are right).
          */
         final List<String> also;
+        /**
+         * For an adjective used as a noun, which the list has with its strong ending (ein Angestellter): the form after
+         * "der" (der Angestellte); else "".
+         */
+        String weak = "";
 
         Info(String noun, List<String> genders, List<String> plurals) {
             this(noun, genders, plurals, false);
@@ -76,6 +81,11 @@ final class Nouns {
                 if (!a.contains(x)) a.add(x);
             }
             return String.join(" / ", a);
+        }
+
+        /** The word as it is said after its article: "Angestellte" of der Angestellte, ein Angestellter; mostly the noun itself. */
+        String afterArticle(String shown) {
+            return weak.isEmpty() || !shown.equals(noun) ? shown : weak;
         }
 
         /** First plural, or "" (uncountable nouns). */
@@ -175,14 +185,49 @@ final class Nouns {
             }
         }
         // a noun with a singular too keeps its genders (the plural-only mark then says nothing more)
-        if (!g.isEmpty()) return new Info(shownAs, g, p, false, also);
+        if (!g.isEmpty()) {
+            Info n = new Info(shownAs, g, p, false, also);
+            if (adjective(i)) n.weak = lemmas[i].substring(0, lemmas[i].length() - 1);
+            return n;
+        }
         return pluralOnly ? new Info(shownAs, g, p, true) : null;
+    }
+
+    /** Adjectives used as nouns whose other form the list does not have, or has with another meaning. */
+    private static final java.util.Set<String> ADJECTIVES = new java.util.HashSet<>(Arrays.asList("Beamter", "Deutscher", "Dicker"));
+
+    /**
+     * Whether the noun is an adjective in the form it has after "ein": masculine, on -er, without a plural, and the list
+     * has it without the r too, as the female noun or as der Angestellte (not Kummer beside die Kumme, nor Hafer).
+     */
+    private boolean adjective(int i) {
+        String w = lemmas[i];
+        if (!data[i].equals("m:") || !w.endsWith("er") || w.equals("Haber")) return false;
+        if (ADJECTIVES.contains(w)) return true;
+        String e = w.substring(0, w.length() - 1);
+        int j = Arrays.binarySearch(lemmas, e);
+        return j >= 0 && (data[j].equals("f:") || data[j].startsWith("m:" + e + "n"));
+    }
+
+    /** Names of countries and languages end like a noun but are none (Deutschland is no Land with a plural, Englisch no Isch). */
+    private static boolean name(String cap) {
+        return Names.is(cap) || cap.endsWith("isch") && !cap.endsWith("fisch") && !cap.endsWith("tisch");
     }
 
     /** The noun whose plural is spelled {@code form} (die Bremsen → Bremse), or null when it is no plural. */
     Info pluralOf(String form) {
         int j = Arrays.binarySearch(plurals, form);
         return j >= 0 ? info(pluralOf[j], lemmas[pluralOf[j]]) : null;
+    }
+
+    /** All nouns whose plural is spelled {@code form} (Listen: Liste and List; Reisen: Reise); empty for none. */
+    List<String> singulars(String form) {
+        List<String> out = new ArrayList<>();
+        int j = Arrays.binarySearch(plurals, form);
+        if (j < 0) return out;
+        while (j > 0 && plurals[j - 1].equals(form)) j--;
+        for (; j < plurals.length && plurals[j].equals(form); j++) if (!out.contains(lemmas[pluralOf[j]])) out.add(lemmas[pluralOf[j]]);
+        return out;
     }
 
     /**
@@ -217,6 +262,7 @@ final class Nouns {
         String cap = Character.toUpperCase(w.charAt(0)) + w.substring(1);
         Info i = exact(cap);
         if (i != null) return i;
+        if (name(cap)) return null;
         // compound: the longest known last part decides (Haustür → Tür); both parts at least 3 letters
         for (int k = 3; k <= cap.length() - 3; k++) {
             String tail = Character.toUpperCase(cap.charAt(k)) + cap.substring(k + 1);

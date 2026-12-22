@@ -1186,30 +1186,44 @@ tab Practice
 scroll_to "Check a sentence"
 tap "Check a sentence"
 sleep 1
+expect "where the text goes" ".*sent over the internet to LanguageTool.*"
 tap "Write a sentence…"
 type_text "Ich%shabe%sgestern%snach%sHause%sgegangen."
 back
 tap "Check" "^Check$"
-wait_for "result" "^(\d+ possible mistakes?|No mistakes found\.|Could not check.*)$" 30
+wait_for "result" "^(\d+ possible mistakes?|No mistakes found\.|The checking service is busy.*|Could not check.*)$" 30
 shot 03z11_check 1
 expect "possible mistake" "^\d+ possible mistakes?$"
 # 1.64: the app's own rules: haben → bin for gehen, explained in Persian; the fix taken, the sentence is right
 expect "the app's fix" "^bin$"
 scroll_to "explained in Persian" ".*Perfekt.{0,3}آن با .{0,2}«.{0,2}sein.{0,2}».{0,2} ساخته.*"
 tap "the app's fix" "^bin$"
-wait_for "right after the fix" "^No mistakes found\.$" 30
+wait_for "right after the fix" "^(No mistakes found\.|The checking service is busy.*)$" 30
 back
 # a verb cut short after a modal verb: the infinitive first (plain letters: adb cannot type umlauts)
 scroll_to "Check a sentence"
 tap "Check a sentence"
 sleep 1
+# the text is still there after Back; Clear empties the field, with Undo
+expect "the text is kept" "^Ich bin gestern nach Hause gegangen\.$"
+tap "Clear" "^Clear$"
+expect "Undo" "^Undo$"
 tap "Write a sentence…"
 type_text "Ich%skann%sdich%snicht%sverstehe."
 back
 tap "Check" "^Check$"
-wait_for "result" "^(\d+ possible mistakes?|No mistakes found\.|Could not check.*)$" 30
+wait_for "result" "^(\d+ possible mistakes?|No mistakes found\.|The checking service is busy.*|Could not check.*)$" 30
 expect "the infinitive" "^verstehen$"
 shot 03z11a_check_modal 1
+# German checked as English: the other language is offered, one tap checks again
+adb shell input swipe 540 650 540 1500 300; sleep 0.8
+tap "Check English" "^Check English$"
+wait_for "the other language" "^This looks like German\.$" 30
+shot 03z11c_check_language 1
+tap "Check as German" "^Check as German$"
+wait_for "checked as German" "^verstehen$" 30
+adb shell input swipe 540 650 540 1500 300; sleep 0.8
+tap "Clear" "^Clear$"
 back
 back
 # 1.27: a mistake that a lesson explains is suggested on the Grammar screen (when LanguageTool names the rule)
@@ -1273,6 +1287,10 @@ else
   expect "Question 1"
   tap "Answer 1"
   type_text "xyz"
+  # the letters ä ö ü ß above the field that has the focus
+  tap "the key ü" "^Letter ü$"
+  sleep 0.5
+  expect "the letter written" "^xyzü$"
   tap "Check" "^Check$"
   sleep 1
   shot 03z15_listen_write_checked 1
@@ -1343,13 +1361,15 @@ scroll_to "Explain a letter" "^Explain a letter$"
 tap "Explain a letter" "^Explain a letter$"
 wait_for "letter screen" "^Explain$" 10
 tap "letter field" "^The text of the letter$"
-type_text "Jobcenter%sEinladung:%sbitte%skommen%sSie%sam%s15.03.2027%sum%s9:30%sUhr."
+type_text "Jobcenter%sEinladung:%sbitte%skommen%sSie%sam%s15.03.2027%sum%s9:30%sUhr.%sAntworten%sSie%sbis%szum%s20.03."
 scroll_to "Explain" "^Explain$"   # (the keyboard may cover it; Explain hides it)
 tap "Explain" "^Explain$"
 sleep 1.5
 wait_for "sender explained" "^From$" 10
 scroll_to "appointment found" "^Appointment: 15\.03\.2027, 9:30$"
 scroll_to "to the calendar" "^Add to calendar$"
+scroll_to "a deadline without its year" "^Deadline: 20\.03\.20[0-9][0-9]$"
+scroll_to "the year is the app's" "^The letter gives no year\. Check that 20[0-9][0-9] is right\.$"
 shot 03z14g_letter 1
 back
 scroll_top
@@ -1357,6 +1377,7 @@ scroll_to "Plurals" "^Plurals$"
 tap "Plurals" "^Plurals$"
 wait_for "plural task" "^Write the plural:$" 20
 shot 03z14h_plurals 1
+expect "the letter keys, capital at the start of a noun" "^Capital letter Ä$"
 tap "Show" "^Show$"
 sleep 1
 expect "shown: not quite" "^Not quite\.$"
@@ -1616,10 +1637,31 @@ sleep 2
 wait_for "eight" "(?i)^eight$" 15
 shot 06c_persian_digit 1
 
-# 5c. A German compound with a typo: corrected, German, its parts, the female form
+# a time is no plain number: said so, not "Type a word"
+open_app
+type_text "10:30"
+wait_for "only plain numbers" "^Only plain numbers can be read out.*" 10
+
+# 5b2. A noun typed with its article is the noun; a word that is English too says so, one tap away
+open_app
+type_text "das%sHaus"
+wait_for "das Haus: the noun's own page" "^German noun: das Haus" 20
+expect "house" "(?i)^house.*"
+open_app
+type_text "fast"
+wait_for "read as German" "^From German" 20
+scroll_to "also English" "^Also an English word: fast$"
+tap "Also an English word: fast"
+wait_for "now as English" "^From English" 20
+
+# 5c. A German compound with a typo: the right one offered (or shown at once, when the service corrects it so too);
+#     then German, its parts, the female form
 open_app
 type_text "marketingassitentin"
-wait_for "corrected" ".*Marketingassistentin.*" 25
+wait_for "the right compound" ".*Marketingassistentin.*" 25
+if [ -z "$(nfind "Showing results for" "^Showing results for$")" ]; then
+  tap "Did you mean Marketingassistentin? Tap to translate it"
+fi
 wait_for "parts" "^Word parts$" 10
 expect "female form" "^Female form of Marketingassistent$"
 expect "part Marketing" "^Marketing$"
@@ -1744,6 +1786,14 @@ if [ -n "$(nfind "From the built-in dictionary")" ]; then
   wait_for "form of, offline" "^No internet\. “ging” is a form of:$" 10
   expect "gehen, offline" "^gehen$"
   shot 12c_offline_form 1
+  # a verb and its prefix typed as two words, and an English phrasal verb, are answered too
+  clear_field
+  type_text "rufe an"
+  wait_for "form of two words, offline" "^No internet\. “rufe an” is a form of:$" 10
+  expect "anrufen, offline" "^anrufen$"
+  clear_field
+  type_text "get up"
+  wait_for "phrasal verb, offline" "aufstehen" 10
 elif [ -n "$(nfind "PERSIAN")" ]; then
   log "offline dictionary: this emulator stayed online (answered by the service)"
 else
@@ -1901,7 +1951,24 @@ if scroll_to "Translate without internet" "^Translate without internet$" quiet; 
       [ -n "$(nfind "failed" "^The download did not finish$")" ] && break
       sleep 5
     done
-    if [ -n "$(nfind "ready" "^On this phone.*")" ]; then log "ok: offline models downloaded"
+    if [ -n "$(nfind "ready" "^On this phone.*")" ]; then
+      log "ok: offline models downloaded"
+      # a longer text translated without internet is not sent by itself when the internet is back, only on a tap
+      STAYS="^Translated on the phone \(offline\)\. Tap here"
+      back; net_off; open_app; type_text "Ich habe morgen einen Termin"; back
+      for i in $(seq 1 20); do [ -n "$(nfind "stays" "$STAYS")" ] && break; sleep 2; done
+      net_on
+      if [ -n "$(nfind "stays" "$STAYS")" ]; then
+        adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation 1; sleep 8
+        adb shell settings put system user_rotation 0; sleep 6
+        scroll_to "the text stays on the phone after a turn" "$STAYS" && log "ok: the text stays on the phone after a turn"
+        shot 26c3_stays_on_phone 0.5
+        tap "translate it online" "$STAYS"; sleep 10
+        expect_not "the line after it was asked for" "$STAYS"
+      else
+        log "the sentence was not translated on this emulator — not checked that it stays on the phone"
+      fi
+      open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
     else
       dump; log "offline download did not finish: $(python3 -c 'import re,sys; print(" | ".join(re.findall(r"text=\"([^\"]{8,})\"", open(sys.argv[1]).read()))[:600])' "$OUT/.ui.xml")"
       shot 26c2_offline_failed 0.5
@@ -1930,6 +1997,8 @@ if tap_any "SAVE" "Save" > /dev/null; then
     tap_any "Restore" "RESTORE"
     sleep 1
     log "ok: backup saved and restored"
+    # a restore only adds: the style and theme chosen on this phone stay (the app is still dark here)
+    shot 26g_after_restore 0.5
   else
     log "restore: the backup file is not listed in this emulator's picker — restore not driven (the backup itself was saved)"
     back
@@ -2119,6 +2188,22 @@ tap "Settings"
 scroll_down_to "Check for updates now"      # near the end of a long Settings page
 tap "Check for updates now"
 shot 26_update_check 0.6
+# Settings → About: where texts go, the sources with their licences, a problem reported (the row only: it opens a browser)
+scroll_down_to "Where your texts go" "^Where your texts go$"
+tap "Where your texts go" "^Where your texts go$"
+wait_for "the privacy page" "^Text you translate → Google or MyMemory$" 10
+shot 26h_privacy 0.5
+scroll_to "LanguageTool named" "^A sentence you check → LanguageTool$" && log "ok: sees 'LanguageTool named'"
+back; sleep 0.5
+scroll_down_to "Sources and licences" "^Sources and licences$"
+tap "Sources and licences" "^Sources and licences$"
+wait_for "the sources" "^Wiktionary$" 10
+shot 26i_sources 0.5
+scroll_to "the font's licence" "^Lexend$" && tap "Lexend" "^Lexend$" \
+  && { wait_for "the licence text" "(?s).*SIL OPEN FONT LICENSE.*" 10; shot 26j_licence 0.5; back; }
+[ -n "$(nfind "Lexend" "^Lexend$")" ] && back
+scroll_down_to "Report a problem" "^Report a problem$"
+expect "Report a problem" "^Report a problem$"
 back
 
 # 15a. Data safety (1.75): the automatic backup's options in Settings, and the app still starts after a stop.
@@ -2217,6 +2302,10 @@ tap "Check" "^(Check|CHECK)$"
 sleep 2
 scroll_to "length" "^Length: [0-9]+ words; aim for 30–45\.$" && log "ok: sees 'length'"
 scroll_to "a point found" "^Probably written about: Bitten Sie um Hilfe\.$" && log "ok: sees 'a point found'"
+scroll_to "the sentence it was found in" "^Because you wrote: “kannst du mir am Samstag helfen\?”$" && log "ok: sees 'the sentence it was found in'"
+# a point the app did not find is a question, with a tick of the writer's own; 14 words are not a done task
+scroll_to "a point not found" "^Did you write about this\? Fragen Sie nach dem Auto\.$" && log "ok: sees 'a point not found'"
+scroll_to "not done yet" "^The task counts as done with at least 30 words and 2 points ticked\.$" && log "ok: sees 'not done yet'"
 scroll_to "model button" "^Show a model answer$"
 tap "Show a model answer" "^Show a model answer$"
 scroll_to "model text" "^One way to write it\." && log "ok: sees 'model text'"
@@ -2733,13 +2822,18 @@ elif [ -f old.apk ]; then
   adb shell am start -n "$PKG/.MainActivity" > /dev/null
   sleep 4
   [ -n "$(nfind "Skip" "^Skip$")" ] && tap "Skip" "^Skip$"          # a new install shows the introduction first
-  wait_for "Update available" "" 90
+  # a bar at the top of the main screen says so; a tap on it asks, with the size of the download
+  wait_for "Update available" "^Update available: Trilingo " 90
   shot 27_update_offered 1
+  tap "the update bar" "^Update available: Trilingo "
+  wait_for "the size of the download" "(?s)The download is \\d+ MB" 10
+  expect "Skip this version" "(?i)^Skip this version$"
+  shot 27b_update_question 0.5
   tap_any "Update" "UPDATE"
   for i in $(seq 1 75); do
     sleep 2
     p=$(nfind "Update" '^(Update|UPDATE|Install|INSTALL)$')
-    if [ -n "$p" ] && [ -z "$(nfind "Update available")" ]; then break; fi
+    if [ -n "$p" ] && [ -z "$(nfind "Update available" "^Update available")" ]; then break; fi
   done
   shot 28_install_confirm 0.5
   tap_any "Update" "UPDATE" "Install" "INSTALL"

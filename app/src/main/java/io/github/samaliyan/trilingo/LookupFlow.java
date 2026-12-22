@@ -75,7 +75,7 @@ final class LookupFlow {
     private String shownFor = "";
 
     private Lookup pendingSave;
-    private final Runnable saveTask = this::saveNow;
+    private final Runnable saveTask = () -> save(false);
     private final Runnable typeTask = () -> lookup(false);
 
     LookupFlow(Context context, Host host, Handler handler, Store store, History history, Engine engine) {
@@ -145,7 +145,8 @@ final class LookupFlow {
     /** A lookup kept before (a recent word) is put on screen as it is, and saved again as the latest. */
     void showSaved(Lookup l) {
         // a guess an older version saved for a word nothing knows: judged anew, not shown again
-        if (guessKept(l)) {
+        // the answer of the phone or the built-in dictionary: the service's replaces it now that there is internet
+        if (guessKept(l) || needsRefresh(l) && online() && Text.key(host.typed()).equals(Text.key(l.query))) {
             lookup(true);
             return;
         }
@@ -156,11 +157,42 @@ final class LookupFlow {
         scheduleSave(l, true);
     }
 
+    /** A kept answer that is asked for again when there is internet. */
+    private boolean needsRefresh(Lookup l) {
+        // translated on the phone without internet, or saved by an older version (an answer since corrected)
+        return Answers.refresh(l, OnDevice.SERVICE.equals(l.service) || store.stale(l.query));
+    }
+
+    /** What the app itself knows of the text (dictionary, number). A compound's parts are no answer: said apart. */
+    static Lookup builtIn(Resolver.Prepared prep, boolean anyway) {
+        Lookup l = Lexicon.resolver().offline(prep, anyway, System.currentTimeMillis());
+        return l != null && Compounds.SERVICE.equals(l.service) ? null : l;
+    }
+
+    /** A compound's parts with their meanings (Daten (data) + Schutz (protection)), also of the compound offered; "" for none. */
+    static String partsOf(Resolver.Prepared prep) {
+        Compounds c = Lexicon.resolver().compounds;
+        if (c == null) return "";
+        if (prep.split != null || prep.hint == null) return c.partsText(prep.split);
+        // (Fahradschloss: "Fahrradschloss = …", which is not the word typed)
+        String parts = c.partsText(c.split(prep.hint));
+        return parts.isEmpty() ? "" : prep.hint + " = " + parts;
+    }
+
     // ------------------------------------------------------------------ looking up
 
     /** Looks up the text in the field as it was typed: no spelling correction replaces it. */
     void lookupExact() {
         exactKey = Text.key(host.typed());
+        lookup(true);
+    }
+
+    /** The text asked for with "translate it online" ({@link #lookupOnline}), "" for none. */
+    private String onlineKey = "";
+
+    /** The text in the field was translated on the phone and stayed there ({@link OnDevice#staysHere}): now it may be sent. */
+    void lookupOnline() {
+        onlineKey = Text.key(host.typed());
         lookup(true);
     }
 
@@ -216,45 +248,47 @@ final class LookupFlow {
         final Resolver.Prepared prep = exact ? asTyped(q, host.forced()) : Lexicon.resolver().prepare(q, host.forced(), null);
         if (!Text.hasLetter(prep.text)) {
             host.setBusy(false);
-            host.showMessage(context.getString(R.string.no_letters), null, false);
+            boolean digits = prep.text.codePoints().anyMatch(Character::isDigit);
+            host.showMessage(context.getString(digits ? R.string.only_numbers : R.string.no_letters), null, false);
             return;
         }
         final boolean umlautFixed = prep.corrected;
         final String umlautHint = prep.hint;
         final String query = prep.text;
 
-        long now0 = System.currentTimeMillis();
         final Lang f = host.forced();
         // Automatic: the language our word lists see (put on is English); a lookup kept from before under
         // another language (a wrong guess of the service) is not taken for it.
         Lang known = f != null ? f : prep.source != null ? prep.source : Lexicon.guessLatin(query);
         // the word lists are still loading: the language is not known yet, so nothing kept is taken for it
-        boolean unsure = known == null && !Text.hasPersian(query) && Lexicon.words(Lang.EN) == null;
-        Lookup cached = unsure ? null : history.find(query, known);
+        boolean unsure = known == null && !Text.persian(query) && Lexicon.words(Lang.EN) == null;
+        // ("Schloss" is not the "schloss" of schließen looked up before)
+        Lookup cached = unsure ? null : Answers.kept(history, query, q, known, Lexicon::germanCase);
         // a corrected word kept under the typed one is not the typed word
         if (exact && cached != null && !Text.key(cached.query).equals(Text.key(query))) cached = null;
         // a guess an older version saved for a word nothing knows: not shown again, the word is judged anew
         final Lookup oldGuess = cached != null && guessKept(cached) ? cached : null;
         if (oldGuess != null) cached = null;
+        // a longer text translated on the phone is shown as it is, never sent by itself (a private letter: privacy_tip)
+        if (!onlineKey.isEmpty() && onlineKey.equals(Text.key(q))) cached = null;
+        else if (cached == null) cached = OnDevice.kept(query, f, history);
+        onlineKey = "";
         Lookup pre = cached == null && !unsure ? prefetched.get(prefetchKey(query, f)) : null;
-        if (cached == null && pre != null) cached = pre;
-        // Shown at once: the saved lookup, or what is known without the network (dictionary, number, a
-        // compound's parts). A dictionary answer is replaced by the translation service's (richer) answer
-        // when it arrives, and stays when there is no internet; a number needs no service.
-        Lookup offline = cached != null ? cached : Lexicon.resolver().offline(prep, false, now0);
+        if (cached == null && pre != null && (known == null || pre.source == known)) cached = pre;
+        // Shown at once: the saved lookup, or what is known without the network (dictionary, number). A dictionary
+        // answer is replaced by the translation service's (richer) answer when it arrives, and stays when there is
+        // no internet; a number needs no service.
+        Lookup offline = cached != null ? cached : builtIn(prep, false);
         if (offline != null) {
             host.setBusy(false);
             host.showLookup(offline, f == null && prep.number < 0 && prep.decimal == null, umlautFixed, false);
             shownFor = SameLetters.key(Lang.DE, q);
             scheduleSave(offline, now);
-            boolean refresh = Dict.SERVICE.equals(offline.service) || Compounds.SERVICE.equals(offline.service)
-                    // translated on the phone without internet: the service's answer replaces it when online
-                    || OnDevice.SERVICE.equals(offline.service)
-                    // saved by an older version (an answer since corrected): asked again, the saved one shown meanwhile
-                    || offline == cached && cached.sense.isEmpty() && store.stale(query);
+            boolean refresh = offline == cached ? needsRefresh(cached) : Answers.refresh(offline, false);
             if (!refresh || !online()) return;
         }
         final Lookup instant = offline;
+        if (OnDevice.staysHere(instant)) return;
         host.setBusy(true);
         // Automatic: a word only German (or only English) has is decided here; the rest by the service.
         final int service = store.service();
@@ -286,7 +320,7 @@ final class LookupFlow {
                 if (unknown && !exact) {
                     String word = WordCheck.asTyped(query, prep);
                     List<Spelling.Candidate> near = WordCheck.near(word, f, serviceFix, Lexicon.LISTS);
-                    if (umlautHint != null) near.add(0, new Spelling.Candidate(umlautHint, 0));
+                    if (umlautHint != null) WordCheck.offer(near, word, umlautHint);
                     String sure = WordCheck.sure(word, near, serviceFix);
                     none = near;
                     if (sure != null) try {
@@ -331,7 +365,7 @@ final class LookupFlow {
                 boolean sureFix = fix != null && res.hasSuggestion() && fix.word.equalsIgnoreCase(res.suggestion)
                         && (untranslated(res) || fix.word.equalsIgnoreCase(serviceFix)
                         || f == null && fixLang != null && fixLang != res.source);
-                if (!unknown && !exact && res.hasSuggestion() && (echoes(res) || sureFix)) {
+                if (!unknown && !exact && res.hasSuggestion() && (echoes(res) || sureFix) && WordCheck.mayReplace(query, res.suggestion, serviceFix)) {
                     try {
                         Lookup fixed = engine.translate(res.suggestion, f != null ? f : Lexicon.guessLatin(res.suggestion), service, System.currentTimeMillis(), wanted);
                         res = fixed;
@@ -351,18 +385,22 @@ final class LookupFlow {
             if (g != generation || (fail != null && fail.cancelled)) return;
             // translated on the phone: only when nothing better is known. The built-in dictionary's answer (on
             // screen already, or for the closest word) is richer, and a word the phone only repeats is a typo.
-            if (r0IsOnDevice(res) && (instant != null || echoes(res) || Lexicon.resolver().offline(prep, true, 0) != null)) res = null;
+            if (r0IsOnDevice(res) && (instant != null || echoes(res) || builtIn(prep, true) != null)) res = null;
             // Without an answer (no internet) a misspelt word is not lost: the built-in dictionary's entry
             // for the closest word, shown as "Showing results for".
             // An inflected form (habe, ging, Häuser, went) is no typo: the entry of its base form, said so.
             Lookup nearOffline = null;
             boolean nearIsBase = false;
-            if (!exact && res == null && instant == null && prep.number < 0 && Lexicon.resolver().offline(prep, true, 0) == null) {
-                nearOffline = Lexicon.resolver().offlineBase(query, f, System.currentTimeMillis());
-                nearIsBase = nearOffline != null;
-                if (nearOffline == null) {
-                    List<Spelling.Candidate> c = Lexicon.spellings(query, f, 1);
-                    if (!c.isEmpty()) nearOffline = Lexicon.dictionary(c.get(0).word, f, true, System.currentTimeMillis());
+            if (!exact && res == null && instant == null && prep.number < 0 && prep.split == null && builtIn(prep, true) == null) {
+                // the word the resolver already offers (strasse: Straße) before the closest of the list
+                if (umlautHint != null) nearOffline = Lexicon.dictionary(umlautHint, Lang.DE, true, System.currentTimeMillis());
+                boolean compound = nearOffline == null && umlautHint != null && !partsOf(prep).isEmpty();
+                if (nearOffline == null && !compound) {
+                    nearOffline = Lexicon.resolver().offlineBase(query, f, System.currentTimeMillis());
+                    nearIsBase = nearOffline != null;
+                }
+                if (nearOffline == null && !compound) {
+                    nearOffline = Lexicon.closest(query, f, System.currentTimeMillis());
                 }
             }
             final Lookup near = nearOffline;
@@ -395,17 +433,16 @@ final class LookupFlow {
                 }
                 if (instant != null) {
                     // the dictionary answer is on screen: replaced only by a real translation of the same word
-                    if (r == null || echoes(r) || r.hasSuggestion() || fixedWord) return;
-                    // the backup service gives one word without meanings: the dictionary's answer is better
-                    if (service == Services.GOOGLE && Services.NAMES[Services.MYMEMORY].equals(r.service)) return;
+                    if (!Answers.replaces(r, umlautHint, fixedWord,
+                            service == Services.GOOGLE && Services.NAMES[Services.MYMEMORY].equals(r.service))) return;
                     host.showLookup(r, f == null, umlautFixed, true);
                     shownFor = SameLetters.key(Lang.DE, q);
-                    scheduleSave(r, now);
+                    scheduleSave(r.withSuggestion(""), now);        // the word is right as typed: kept
                     store.fresh(query);
                     return;
                 }
                 Lookup shownNow = r;
-                if (shownNow == null) shownNow = Lexicon.resolver().offline(prep, true, System.currentTimeMillis());
+                if (shownNow == null) shownNow = builtIn(prep, true);
                 if (shownNow == null && near != null) {
                     offlineGuess = near;
                     guessIsBase = nearBase;
@@ -422,6 +459,13 @@ final class LookupFlow {
                     // no connection, or a network without working internet (a sign-in page, no answer)
                     boolean offlineNow = noInternet(x);
                     String hint = context.getString(offlineNow ? R.string.error_offline_hint : R.string.error_service_hint);
+                    // a compound: the parts the dictionary knows, not put together to a translation of their own
+                    // (Datenschutz is no "date protection")
+                    String parts = partsOf(prep);
+                    String part = !parts.isEmpty() || f != null && f != Lang.DE ? null : WordSheet.lastPart(query);
+                    if (!parts.isEmpty()) hint = context.getString(R.string.parts_known, parts) + "\n\n" + hint;
+                    // of which only the last part is known: said so, never shown as the word's meaning
+                    else if (part != null) hint = context.getString(R.string.last_part_known, part) + "\n\n" + hint;
                     // no offline translation on the phone yet: where to get it
                     Set<Lang> have = OnDevice.known();
                     if (have == null || !have.containsAll(java.util.Arrays.asList(OnDevice.MODELS)))
@@ -483,7 +527,8 @@ final class LookupFlow {
     }
 
     private static String prefetchKey(String word, Lang forced) {
-        return SameLetters.key(Lang.DE, word) + "|" + (forced == null ? "auto" : forced.code);
+        // with its capital as the word lists write it: "Schloss" does not get the answer of "schloss" (schließen)
+        return Lexicon.germanCase(word) + "|" + (forced == null ? "auto" : forced.code);
     }
 
     private void prefetch() {
@@ -529,8 +574,7 @@ final class LookupFlow {
 
     /** True when every result is just the typed text again (the service did not know the word). */
     static boolean echoes(Lookup l) {
-        for (Lookup.Result r : l.results) if (!Text.key(r.text).equals(Text.key(l.query))) return false;
-        return true;
+        return Answers.echoes(l);
     }
 
     /**
@@ -569,11 +613,16 @@ final class LookupFlow {
 
     /** The word on screen, if not saved yet, is saved now (the screen is left, the word copied …). */
     void saveNow() {
+        save(true);
+    }
+
+    /** {@code finished}: not only a pause while typing, so the next word does not take this one's place. */
+    private void save(boolean finished) {
         handler.removeCallbacks(saveTask);
         Lookup l = pendingSave;
         pendingSave = null;
-        if (l == null || !store.saveHistory()) return;
-        history.add(l.withTime(System.currentTimeMillis()));
+        if (l == null || !store.saveHistory() || Answers.nounKept(history, l, Lexicon::germanCase)) return;
+        history.add(l.withTime(System.currentTimeMillis()), finished);
         WidgetProvider.updateAll(context);
     }
 
@@ -582,30 +631,30 @@ final class LookupFlow {
     /**
      * True when the phone has a network that may reach the internet. Requests are still tried on a network
      * Android has not validated (its check can be blocked where the services answer, e.g. behind some VPNs);
-     * {@link #validated} only decides how a failure is explained.
+     * whether it has only decides how a failure is explained.
      */
     boolean online() {
-        return network() != NET_NONE;
+        return network(context) != NET_NONE;
     }
 
     /** True when {@code err} (a failed translation, or null) is best shown as "no internet", not a service error. */
     boolean noInternet(Throwable err) {
-        return Engine.Failure.noInternet(err instanceof Engine.Failure ? (Engine.Failure) err : null, online(), validated());
+        return noInternet(context, err);
     }
 
-    /**
-     * True when Android found working internet on the network (not a hotel or train sign-in page, not a
-     * network without a way out). Unknown counts as validated: "no internet" is not claimed without reason.
-     */
-    private boolean validated() {
-        int n = network();
-        return n == NET_VALIDATED || n == NET_UNKNOWN;
+    /** As above, for the small window. */
+    static boolean noInternet(Context context, Throwable err) {
+        // (not a hotel or train sign-in page, not a network without a way out; unknown counts as working: "no internet"
+        // is not claimed without reason)
+        int n = network(context);
+        return Engine.Failure.noInternet(err instanceof Engine.Failure ? (Engine.Failure) err : null, n != NET_NONE,
+                n == NET_VALIDATED || n == NET_UNKNOWN);
     }
 
     private static final int NET_UNKNOWN = -1, NET_NONE = 0, NET_UNVALIDATED = 1, NET_VALIDATED = 2;
 
     /** What the active network offers: none, internet not (yet) validated, validated internet, or unknown. */
-    private int network() {
+    private static int network(Context context) {
         try {
             ConnectivityManager cm = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
             if (cm == null) return NET_UNKNOWN;

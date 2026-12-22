@@ -25,19 +25,24 @@ final class SentenceDrills {
      * {@code seed} gives the same order (a screen turned keeps its question).
      */
     static List<String> shuffled(String sentence, long seed) {
+        return shuffled(sentence, seed, Collections.<List<String>>emptyList());
+    }
+
+    /** As {@link #shuffled(String, long)}, and none of the other right orders ({@link WordOrders}) either. */
+    static List<String> shuffled(String sentence, long seed, List<List<String>> also) {
         List<String> p = new ArrayList<>(pieces(sentence));
         Random r = new Random(seed);
         // never an order that already counts as right (capitals do not count there either: "Das ist das")
         for (int i = 0; i < 20; i++) {
             Collections.shuffle(p, r);
-            if (!inOrder(p, sentence)) return p;
+            if (!inOrder(p, sentence) && !WordOrders.among(p, also)) return p;
         }
         Collections.reverse(p);
         return p;
     }
 
     /**
-     * Whether the words were put in the sentence's order. Capitals do not count (the first word of a sentence
+     * Whether the words were put in the sentence's order (other right orders: {@link WordOrders}). Capitals do not count (the first word of a sentence
      * is no clue to give away), nor punctuation.
      */
     static boolean inOrder(List<String> chosen, String sentence) {

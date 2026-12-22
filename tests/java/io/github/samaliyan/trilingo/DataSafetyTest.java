@@ -49,6 +49,11 @@ public class DataSafetyTest {
         mergeFolderCase();
         emptyWord();
         backupProblems();
+        damagedBackup();
+        autoBackupTwoPhones();
+        autoBackupMoments();
+        readerBooks();
+        roomInReader();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -287,43 +292,140 @@ public class DataSafetyTest {
 
     static void autoBackupNames() {
         long t = Progress.dayStart(T0) + 10 * 3_600_000L;
-        String n = AutoBackup.name(t);
-        ok(n.matches("trilingo-auto-\\d{4}-\\d{2}-\\d{2}\\.json"), "name pattern " + n);
+        String n = AutoBackup.name(t, ID);
+        ok(n.matches("trilingo-auto-" + ID + "-\\d{4}-\\d{2}-\\d{2}\\.json"), "name pattern " + n);
         eq(new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(new java.util.Date(t)),
-                n.substring("trilingo-auto-".length(), n.length() - 5), "name is the local date");
+                n.substring("trilingo-auto-".length() + ID.length() + 1, n.length() - 5), "name is the local date");
         // just after midnight in Berlin is still the day before in UTC: the phone's day counts
         long justAfter = Progress.dayStart(T0) + 60_000L;
         eq(new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.ROOT).format(new java.util.Date(justAfter)),
-                AutoBackup.name(justAfter).substring(14, 24), "local day just after midnight");
+                AutoBackup.name(justAfter, ID).substring(21, 31), "local day just after midnight");
 
         List<String> names = new ArrayList<>(Arrays.asList(
                 "trilingo-auto-2026-12-01.json", "trilingo-auto-2026-12-08.json", "notes.txt",
                 "trilingo-auto-2026-11-24.json", "trilingo-backup-2026-12-01.json", "trilingo-auto-2026-12-15.json",
                 "trilingo-auto-2026-12-22.json", "trilingo-auto-2026-12-22 (1).json", "trilingo-auto-2026-1-1.json",
                 "my-trilingo-auto-2026-01-01.json", "trilingo-auto-2026-12-01.json.bak", null));
-        List<String> del = AutoBackup.toDelete(names, 4);
+        List<String> del = toDelete(names, 4);
         eq(Arrays.asList("trilingo-auto-2026-11-24.json"), del, "only the oldest of the app's own");
-        eq(new ArrayList<String>(), AutoBackup.toDelete(names, 10), "keep many: none");
+        eq(new ArrayList<String>(), toDelete(names, 10), "keep many: none");
         eq(Arrays.asList("trilingo-auto-2026-12-08.json", "trilingo-auto-2026-12-01.json", "trilingo-auto-2026-11-24.json"),
-                AutoBackup.toDelete(names, 2), "keep two");
-        eq(new ArrayList<String>(), AutoBackup.toDelete(new ArrayList<>(), 4), "empty folder");
+                toDelete(names, 2), "keep two");
+        eq(new ArrayList<String>(), toDelete(new ArrayList<>(), 4), "empty folder");
         // the file just written (an older date: the clock was set back) is never the one deleted
-        List<String> back = AutoBackup.toDelete(names, 4, "trilingo-auto-2026-11-01.json");
+        List<String> back = toDelete(names, 4, "trilingo-auto-2026-11-01.json");
         ok(!back.contains("trilingo-auto-2026-11-01.json"), "the new file stays");
         eq(Arrays.asList("trilingo-auto-2026-12-01.json", "trilingo-auto-2026-11-24.json"),
-                AutoBackup.toDelete(withNew(names, "trilingo-auto-2026-11-01.json"), 4, "trilingo-auto-2026-11-01.json"),
+                toDelete(withNew(names, "trilingo-auto-2026-11-01.json"), 4, "trilingo-auto-2026-11-01.json"),
                 "with the new file: it and the three newest stay");
         // the backups from before a damage stay, beside the newest four
         List<String> kept = AutoBackup.split(AutoBackup.keepAlso("", "trilingo-auto-2026-11-24.json"));
-        eq(new ArrayList<String>(), AutoBackup.toDelete(names, 4, "trilingo-auto-2026-12-22.json", kept), "kept from before a damage");
+        eq(new ArrayList<String>(), toDelete(names, 4, "trilingo-auto-2026-12-22.json", kept), "kept from before a damage");
         eq(Arrays.asList("trilingo-auto-2026-12-01.json"),
-                AutoBackup.toDelete(names, 3, "trilingo-auto-2026-12-22.json", kept), "kept ones do not count among the newest");
+                toDelete(names, 3, "trilingo-auto-2026-12-22.json", kept), "kept ones do not count among the newest");
         String k = "";
         for (String kn : new String[]{"trilingo-auto-2026-01-01.json", "trilingo-auto-2026-02-01.json", "trilingo-auto-2026-02-01.json",
                 "trilingo-auto-2026-03-01.json", "trilingo-auto-2026-04-01.json"}) k = AutoBackup.keepAlso(k, kn);
         eq(Arrays.asList("trilingo-auto-2026-02-01.json", "trilingo-auto-2026-03-01.json", "trilingo-auto-2026-04-01.json"),
                 AutoBackup.split(k), "at most three kept, the oldest go, none twice");
         eq(new ArrayList<String>(), AutoBackup.split("../evil,notes.txt,"), "only the app's own names kept");
+    }
+
+    /** This install's letters in the tests. */
+    static final String ID = "k3x9ab";
+
+    /** The rule for a folder whose files with only a date in the name (before 2.08) this phone is known to have written. */
+    static List<String> toDelete(List<String> names, int keep, String current, List<String> kept) {
+        List<String> old = new ArrayList<>();
+        for (String n : names) if (AutoBackup.own(n)) old.add(n);
+        return AutoBackup.toDelete(names, keep, current, kept, ID, old);
+    }
+
+    static List<String> toDelete(List<String> names, int keep, String current) {
+        return toDelete(names, keep, current, new ArrayList<>());
+    }
+
+    static List<String> toDelete(List<String> names, int keep) {
+        return toDelete(names, keep, null);
+    }
+
+    /** Two phones, one synced folder: neither replaces, deletes or offers the other's backups. */
+    static void autoBackupTwoPhones() {
+        String a = "aaaaaa", b = "bbbbbb";
+        List<String> folder = new ArrayList<>();
+        java.util.function.BiFunction<Integer, String, String> day = (d, id) -> AutoBackup.name(T0 + d * DAY, id);
+        for (int d = 0; d < 8; d++) for (String id : new String[]{a, b}) {
+            String n = day.apply(d, id);
+            ok(!folder.contains(n), "the same day: a name of its own " + n);
+            folder.add(n);
+            folder.removeAll(AutoBackup.toDelete(folder, AutoBackup.KEEP, n, new ArrayList<>(), id, new ArrayList<>()));
+        }
+        for (String id : new String[]{a, b}) for (int d = 4; d < 8; d++) ok(folder.contains(day.apply(d, id)), id + " keeps its newest four, day " + d);
+        eq(8, folder.size(), "four of each phone");
+        eq(day.apply(7, a), AutoBackup.toOffer(folder, new ArrayList<>(), a), "this phone's newest is offered");
+        eq(day.apply(7, b), AutoBackup.toOffer(folder, new ArrayList<>(), "cccccc"), "a new install: the newest of any");
+        eq(day.apply(4, a), AutoBackup.toOffer(folder, Arrays.asList(day.apply(4, a)), a), "the one from before a damage first");
+        eq(null, AutoBackup.toOffer(Arrays.asList("notes.txt"), new ArrayList<>(), a), "none there");
+
+        // files named before 2.08: known as the app's own, deleted only when this phone wrote them
+        List<String> mixed = new ArrayList<>(Arrays.asList("trilingo-auto-2025-01-01.json", "trilingo-auto-2025-01-02.json"));
+        for (int d = 0; d < 5; d++) mixed.add(day.apply(d, a));
+        eq(Arrays.asList(day.apply(0, a), "trilingo-auto-2025-01-02.json"),
+                AutoBackup.toDelete(mixed, 4, day.apply(4, a), new ArrayList<>(), a, Arrays.asList("trilingo-auto-2025-01-02.json")),
+                "an old one of unknown origin stays");
+        ok(AutoBackup.own("trilingo-auto-2025-01-01.json"), "an old name is still the app's own");
+        eq("trilingo-auto-2025-01-02.json", AutoBackup.toOffer(Arrays.asList("trilingo-auto-2025-01-01.json", "trilingo-auto-2025-01-02.json"),
+                new ArrayList<>(), a), "and still offered");
+        // by the day in the name, whatever the letters before it
+        eq(Arrays.asList("trilingo-auto-aaaaaa-2026-12-22-2.json", "trilingo-auto-aaaaaa-2026-12-22.json", "trilingo-auto-zzzzzz-2026-12-21.json",
+                "trilingo-auto-2026-12-20.json"), AutoBackup.newestFirst(Arrays.asList("trilingo-auto-2026-12-20.json",
+                "trilingo-auto-zzzzzz-2026-12-21.json", "x.json", "trilingo-auto-aaaaaa-2026-12-22.json", "trilingo-auto-aaaaaa-2026-12-22-2.json")),
+                "newest first by the day");
+        ok(!AutoBackup.own("trilingo-auto-aaaaaa-writing.tmp"), "one being written is not a backup");
+
+        // the day of a damage: the kept one is not replaced, the next one gets a name of its own
+        String first = AutoBackup.name(T0, a, new ArrayList<>());
+        eq(AutoBackup.name(T0, a), first, "no damage: the plain name");
+        String second = AutoBackup.name(T0, a, Arrays.asList(first));
+        ok(!second.equals(first) && AutoBackup.mine(second, a), "a second name on the day of a damage " + second);
+        String third = AutoBackup.name(T0, a, Arrays.asList(first, second));
+        ok(!third.equals(first) && !third.equals(second) && AutoBackup.mine(third, a), "and a third " + third);
+        eq(Arrays.asList(first, second), AutoBackup.split(AutoBackup.keepAlso(first, second)), "both can be kept");
+
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        java.util.Random r = new java.util.Random(7);
+        for (int i = 0; i < 1000; i++) {
+            String id = AutoBackup.newId(r);
+            ok(AutoBackup.idOk(id), "id " + id);
+            ids.add(id);
+        }
+        ok(ids.size() > 995, "ids differ");
+        ok(!AutoBackup.idOk(null) && !AutoBackup.idOk("") && !AutoBackup.idOk("../../"), "bad ids refused");
+    }
+
+    /** When it is worth looking: at a start, and when the app is left after something was learned. */
+    static void autoBackupMoments() {
+        long now = Progress.dayStart(T0) + 12 * 3_600_000L, hour = 3_600_000L;
+        int daily = AutoBackup.DAILY, weekly = AutoBackup.WEEKLY;
+        ok(!AutoBackup.worth(AutoBackup.OFF, 0, false, 0, false, now, true, true), "off: never");
+        ok(AutoBackup.worth(daily, 0, false, 0, false, now, false, false), "never made: at the start");
+        ok(!AutoBackup.worth(daily, now - hour, false, 0, false, now, false, true), "made today: not at a start");
+        // the app stays in memory for days (the bubble): the next day it is made when the app is left
+        ok(AutoBackup.worth(daily, now - DAY, true, 0, false, now, true, true), "the next day, on leaving");
+        ok(AutoBackup.worth(weekly, now - 7 * DAY, true, 0, false, now, true, false), "weekly on leaving too");
+        ok(!AutoBackup.worth(weekly, now - DAY, false, 0, false, now, true, true), "weekly: not each day");
+        // made at the start, then a lesson of ten minutes: the lesson is in today's file
+        ok(AutoBackup.worth(daily, now - hour / 6, false, 0, false, now, true, true), "after the day's session");
+        ok(AutoBackup.dueLeaving(now - hour / 6, false, now, daily, "a", "b"), "and written");
+        ok(!AutoBackup.dueLeaving(now - hour / 6, false, now, daily, "a", "a"), "not when nothing changed");
+        ok(!AutoBackup.worth(daily, now - hour / 6, false, 0, false, now, true, false), "nothing saved since: not looked at");
+        ok(!AutoBackup.worth(daily, now - hour, true, 0, false, now, true, true), "made at the end of a session an hour ago: enough");
+        ok(AutoBackup.worth(daily, now - 3 * hour, true, 0, false, now, true, true), "a session some hours later");
+        // looked at an hour ago
+        ok(!AutoBackup.worth(daily, now - DAY, false, now - hour, false, now, false, true), "unchanged an hour ago: not at a start");
+        ok(AutoBackup.worth(daily, now - DAY, false, now - hour, false, now, true, true), "but after learning");
+        ok(!AutoBackup.worth(daily, now - DAY, false, now - hour, true, now, true, true), "failed an hour ago: not again and again");
+        ok(AutoBackup.worth(daily, now - DAY, false, now - 7 * hour, true, now, true, true), "some hours later again");
     }
 
     static List<String> withNew(List<String> names, String n) {
@@ -502,6 +604,91 @@ public class DataSafetyTest {
         nb.merge("{\"folders\":[],\"cards\":[{\"l\":\"de\",\"w\":\"\",\"s\":1},{\"l\":\"de\",\"w\":\"  \",\"s\":1},"
                 + "{\"l\":\"de\",\"w\":\"Haus\",\"s\":1}]}");
         eq(1, nb.count(null), "a card without a word is not read");
+    }
+
+    static Throwable readError(String text) {
+        try {
+            Backup.read(text);
+            return null;
+        } catch (RuntimeException x) {
+            return x;
+        }
+    }
+
+    /** A backup that did not arrive whole is called damaged, not "not a backup". */
+    static void damagedBackup() {
+        Map<String, String> settings = new TreeMap<>();
+        settings.put("theme", "i:2");
+        String whole = Backup.create(settings, "{\"cards\":[]}", "[]", T0, "2.08").trim();
+        eq(null, readError(whole), "whole");
+        for (int cut : new int[]{0, 1, 5, 20, whole.length() / 2, whole.length() - 1})
+            eq(Backup.DAMAGED, Backup.problem(readError(whole.substring(0, cut))), "cut at " + cut);
+        eq(Backup.DAMAGED, Backup.problem(readError("\uFEFF" + whole.substring(0, 60))), "cut, with a BOM");
+        eq(Backup.DAMAGED, Backup.problem(readError(new String(new char[100]))), "a file of zeros");
+        eq(Backup.DAMAGED, Backup.problem(readError("{\n  \"kind\": \"trilingo-backup\",\n  \"format\": 1,")), "cut after an editor wrote it anew");
+        eq(Backup.NOT_BACKUP, Backup.problem(readError("{\"kind\":\"other\"}")), "another app's file");
+        eq(Backup.NOT_BACKUP, Backup.problem(readError("{\"kind\":\"other-backup\",")), "another app's file, cut");
+        eq(Backup.NOT_BACKUP, Backup.problem(readError("Haus;house")), "a word list");
+
+        eq("2.08", Backup.read(whole).app, "the version that made it");
+        eq("", Backup.read("{\"kind\":\"trilingo-backup\",\"format\":1}").app, "not said");
+        ok(Backup.newer("2.10", "2.09"), "2.10 is newer than 2.09");
+        ok(Backup.newer("3.0", "2.99"), "3.0 is newer than 2.99");
+        ok(Backup.newer("2.08.1", "2.08"), "2.08.1 is newer than 2.08");
+        ok(!Backup.newer("2.08", "2.08") && !Backup.newer("1.99", "2.08"), "the same, an older one");
+        ok(!Backup.newer("", "2.08") && !Backup.newer("?", "2.08") && !Backup.newer(null, "2.08") && !Backup.newer("2.09", "?"), "not known");
+    }
+
+    /** Whole books come along, and what does not fit is told by name. */
+    static void readerBooks() throws IOException {
+        StringBuilder book = new StringBuilder();
+        while (book.length() < Reading.MAX_CHARS - 40) book.append("Es war einmal ein König in einem Land. ");
+        while (book.length() < Reading.MAX_CHARS) book.append('.');
+        Library a = new Library(temp("lib-book"));
+        Library.Item one = a.add("Ein Buch", "", Lang.DE, book.toString(), T0);
+        a.update(one, 180, 400, 45, T0);
+        a.add("Kurz", "", Lang.DE, "Ein Baum.", T0 + 1);
+        List<String> left = new ArrayList<>();
+        String json = a.toJson(Reading.MAX_CHARS, 8_000_000, left);
+        eq(0, left.size(), "nothing left out");
+        Library b = new Library(temp("lib-book2"));
+        b.merge(json, left);
+        eq(0, left.size(), "all restored");
+        eq(2, b.items().size(), "the book is there on the new phone");
+        eq(180, b.get(one.id).page, "at its page");
+        eq(book.length(), b.text(b.get(one.id)).length(), "with its text");
+
+        // no room for it: told by name, on both phones
+        json = a.toJson(Reading.MAX_CHARS, 100_000, left);
+        eq(Arrays.asList("Ein Buch"), left, "left out of the backup, by name");
+        left.clear();
+        Library c = new Library(temp("lib-book3"));
+        c.merge(json, left);
+        eq(Arrays.asList("Ein Buch"), left, "not restored, by name");
+        eq(1, c.items().size(), "the short one is there");
+        // a full list
+        Library d = new Library(temp("lib-book4"));
+        for (int i = 0; i < Library.MAX_TEXTS; i++) d.add("T" + i, "", Lang.DE, "Text " + i, T0 + i);
+        left.clear();
+        d.merge(b.toJson(Reading.MAX_CHARS, 8_000_000), left);
+        eq(2, left.size(), "no room in the list: told");
+        eq(Library.MAX_TEXTS, d.items().size(), "nothing of this phone went");
+    }
+
+    /** A text being read is not dropped for a new one without a question. */
+    static void roomInReader() throws IOException {
+        Library a = new Library(temp("lib-room"));
+        for (int i = 0; i < Library.MAX_TEXTS - 1; i++) a.update(a.add("T" + i, "", Lang.DE, "Text " + i, T0 + i), 1, 4, 25, T0 + i);
+        eq(null, a.wouldGo("New", "", Lang.DE, "Neu"), "room for one more");
+        a.update(a.add("Last", "s", Lang.DE, "Text", T0 + 99), 1, 4, 25, T0 + 99);
+        Library.Item gone = a.wouldGo("New", "", Lang.DE, "Neu");
+        ok(gone != null && gone.title.equals("T0"), "the oldest would go: asked");
+        eq(null, a.wouldGo("Last", "s", Lang.DE, "Text"), "kept already: nothing goes");
+        eq(gone, a.wouldGo("Last", "s", Lang.DE, "Another chapter"), "the same title, another text: asked");
+        eq(gone, a.wouldGo("Last", "s", Lang.EN, "Text"), "the same text in another language: asked");
+        a.add("New", "", Lang.DE, "Neu", T0 + 100);
+        eq(null, a.get(gone.id), "that one went");
+        eq(null, a.wouldGo("Newer", "", Lang.DE, "Neuer"), "one never opened goes first: not asked");
     }
 
     static void backupProblems() {

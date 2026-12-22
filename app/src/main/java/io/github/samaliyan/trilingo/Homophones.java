@@ -31,6 +31,11 @@ final class Homophones {
             "her Heer", "Ferse Verse", "Boot bot", "Küste küsste", "Miene Mine", "rein Rhein Rain", "Sohle Sole", "Stil Stiel",
             "wahr war", "Waise Weise", "Leute läute", "Held hält"};
 
+    /** The groups of words that sound the same, each with single spaces between its words. */
+    static String[] groups(Lang lang) {
+        return lang == Lang.DE ? DE.clone() : lang == Lang.EN ? EN.clone() : new String[0];
+    }
+
     /** Whether two words sound the same and are written differently. */
     static boolean alike(Lang lang, String a, String b) {
         String others = b == null ? null : of(lang, a);

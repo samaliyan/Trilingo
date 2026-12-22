@@ -58,7 +58,9 @@ public final class TrilingoApp extends Application {
             }
 
             private final Runnable widgets = () -> {
-                if (started == 0) WidgetProvider.updateAll(TrilingoApp.this);
+                if (started != 0) return;
+                WidgetProvider.updateAll(TrilingoApp.this);
+                AutoBackupWriter.checkLeaving(TrilingoApp.this);     // what was just learned, in the background
             };
 
             @Override public void onActivitySaveInstanceState(android.app.Activity a, android.os.Bundle out) { }

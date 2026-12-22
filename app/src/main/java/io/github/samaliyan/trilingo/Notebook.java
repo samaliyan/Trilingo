@@ -127,9 +127,32 @@ final class Notebook {
 
     /**
      * The word's card; a German noun with its article and without it ("der Tisch", "Tisch") are one word, and the
-     * card of either is found for both. Not a noun with another article: der See and die See are two.
+     * card of either is found for both. Not a noun with another article: der See and die See are two. Else the card an
+     * older version saved as it was typed ("the dog", "Hilfe!"), for the word the page shows now (dog, Hilfe), and the
+     * card "dog" for "the dog", which Recent may still have.
      */
     Card get(Lang l, String word) {
+        Card c = own(l, word);
+        java.util.function.BiFunction<Lang, String, String> page = shown;
+        String w = c != null || word == null || page == null ? "" : Text.clean(page.apply(l, Text.clean(word)));
+        if (w.isEmpty() || w.indexOf(' ') >= 0) return c;
+        c = own(l, w);
+        if (c != null) return c;
+        boolean noun = l == Lang.DE && Character.isUpperCase(w.charAt(0));
+        String key = SameLetters.key(l, w);
+        for (String a : l == Lang.EN ? TYPED_EN : noun ? TYPED_DE : TYPED) for (String m : MARKS) {
+            Card x = a.isEmpty() && m.isEmpty() ? null : cards.get(l.code + "|" + a + Text.key(w) + m);
+            if (x != null && SameLetters.key(l, page.apply(l, x.word)).equals(key)) return x;
+        }
+        return null;
+    }
+
+    /** What the page shows for a text typed with an article or a mark ({@link Resolver#bare}); null until the dictionary is read. */
+    static volatile java.util.function.BiFunction<Lang, String, String> shown;
+    private static final String[] TYPED = {""}, TYPED_EN = {"", "the "}, TYPED_DE = {"", "ein ", "eine ", "der ", "die ", "das "};
+    private static final String[] MARKS = {"", "!", "?", ".", "؟"};
+
+    private Card own(Lang l, String word) {
         Card c = cards.get(Card.key(l, word));
         if (c != null || l != Lang.DE || word == null) return c;
         String w = Text.clean(word);

@@ -259,9 +259,10 @@ final class SoundPairs {
     /**
      * How the recogniser's first guess compares with the word to say: 0 it is the word, 1 it is the other word of
      * the pair, 2 something else (or nothing). Only the first guess counts: it is what the phone understood. A
-     * guess of a few words ("die Mütter") counts when one of its words is the word.
+     * guess of a few words ("die Mütter") counts when one of its words is the word, and so does a word that sounds
+     * the same (some for sum, seid for seit): the ear cannot tell which was said.
      */
-    static int heardAs(List<String> guesses, String word, String other) {
+    static int heardAs(List<String> guesses, String word, String other, Lang lang) {
         if (guesses == null || guesses.isEmpty() || guesses.get(0) == null) return 2;
         List<String> got = new ArrayList<>();
         for (String w : guesses.get(0).toLowerCase(java.util.Locale.ROOT).split("[^\\p{L}\\p{N}']+")) {
@@ -269,6 +270,8 @@ final class SoundPairs {
         }
         if (says(got, word)) return 0;
         if (says(got, other)) return 1;
+        for (String g : got) if (Shadowing.sameSound(word, g, lang)) return 0;
+        for (String g : got) if (Shadowing.sameSound(other, g, lang)) return 1;
         return 2;
     }
 

@@ -40,7 +40,7 @@ final class Backup {
             case "reviewMode": return n >= 0 && n < ReviewModes.COUNT;
             case "storyTextSize": return n >= 0 && n < STORY_SIZES.length;
             case "weekGoal": for (int g : WeekGoal.GOALS) if (g == n) return true; return false;
-            case "autoBackup": return n >= AutoBackup.OFF && n <= AutoBackup.DAILY;
+            case "autoBackup": case "autoBackupMode": return n >= AutoBackup.OFF && n <= AutoBackup.DAILY;
             case "classLektion": return n >= 0 && n <= ClassPlan.MAX_LEKTION;   // My class: 0 none opened yet
             default: return false;
         }
@@ -109,6 +109,10 @@ final class Backup {
         String readerJson;
         /** The writing practice's drafts ({@link WritingLog#merge}), or null (none in a backup before 1.78). */
         String writingJson;
+        /** The version of the app that made it ("2.07"), or "". */
+        String app = "";
+        /** Read without the texts of the reader, as the phone had no memory for them ({@link #withoutTexts}). */
+        boolean textsLeft;
 
         Contents(long created, String notebookJson, List<Object> history, int savedWords) {
             this.created = created;
@@ -141,6 +145,28 @@ final class Backup {
         }
     }
 
+    /** A Trilingo backup that is empty or cut off (a copy or a sync that broke off): not "not a backup". */
+    static final class Damaged extends IllegalArgumentException {
+        private static final long serialVersionUID = 1L;
+
+        Damaged(Throwable cause) {
+            super("damaged or incomplete", cause);
+        }
+    }
+
+    /** How the file begins ({@link #create}). */
+    private static final String HEAD = "{\"kind\":\"" + KIND + "\"";
+
+    /**
+     * Whether a text that cannot be read was a backup of this app: it begins as one, or is so short that only the
+     * beginning is left (nothing at all: the empty file a failed copy leaves; trim() takes a file of zeros too).
+     */
+    private static boolean begun(String t) {
+        String s = t.length() > 200 ? t.substring(0, 200) : t;
+        s = s.replaceAll("\\s+", "");                       // written anew by an editor, with spaces and lines
+        return s.startsWith(HEAD) || HEAD.startsWith(s);
+    }
+
     /** The largest backup file read (30 MB): a bigger file is not read into memory. */
     static final int MAX_BYTES = 30 * 1024 * 1024;
 
@@ -156,25 +182,96 @@ final class Backup {
     }
 
     /** Why a backup could not be restored, to say so ({@link #problem}). */
-    static final int NOT_BACKUP = 0, NEWER = 1, TOO_BIG = 2, NO_MEMORY = 3, UNREADABLE = 4;
+    static final int NOT_BACKUP = 0, NEWER = 1, TOO_BIG = 2, NO_MEMORY = 3, UNREADABLE = 4, DAMAGED = 5;
 
     /**
      * What went wrong reading a backup, from the error: a newer version's backup, a file too big (or not fitting
-     * in memory), a file that could not be opened or read (a cloud file while offline), else not a backup.
+     * in memory), a file that could not be opened or read (a cloud file while offline), a backup that is empty or cut
+     * off (an older one may be whole), else not a backup.
      */
     static int problem(Throwable e) {
         if (e instanceof NewerVersion) return NEWER;
+        if (e instanceof Damaged) return DAMAGED;
         if (e instanceof TooBig) return ((TooBig) e).memory ? NO_MEMORY : TOO_BIG;
         if (e instanceof OutOfMemoryError) return NO_MEMORY;
         if (e instanceof java.io.IOException || e instanceof SecurityException) return UNREADABLE;
         return NOT_BACKUP;
     }
 
-    /** Reads a backup file; throws IllegalArgumentException when it is not one (or damaged), NewerVersion when newer. */
+    /**
+     * Whether version {@code a} ("2.10") is newer than {@code b} ("2.09"), number by number; false when one of them is not
+     * known. A backup of a newer version with the same format is read without the parts this version does not know: said
+     * before it is restored.
+     */
+    static boolean newer(String a, String b) {
+        if (a == null || b == null || !a.matches("\\d+(\\.\\d+)*") || !b.matches("\\d+(\\.\\d+)*")) return false;
+        String[] x = a.split("\\."), y = b.split("\\.");
+        for (int i = 0; i < Math.max(x.length, y.length); i++) {
+            java.math.BigInteger p = new java.math.BigInteger(i < x.length ? x[i] : "0"), q = new java.math.BigInteger(i < y.length ? y[i] : "0");
+            if (!p.equals(q)) return p.compareTo(q) > 0;
+        }
+        return false;
+    }
+
+    /**
+     * A backup's text without the bodies of the reader's texts (each is ""), read piece by piece, so that not even the text
+     * as a whole has to fit in memory: on a phone with too little of it the words and the progress come back all the same.
+     * The rest is copied as it is, also the reader's known words and the texts' titles.
+     */
+    static String withoutTexts(java.io.Reader in) throws java.io.IOException {
+        StringBuilder out = new StringBuilder();
+        StringBuilder last = new StringBuilder();           // the string being read, or the last one, up to 40 letters
+        String top = "", key = "";                          // the key at the top, and the last key anywhere
+        int depth = 0;
+        boolean string = false, escaped = false, value = false, skip = false;
+        char[] buf = new char[8192];
+        for (int n; (n = in.read(buf)) > 0; ) for (int i = 0; i < n; i++) {
+            char c = buf[i];
+            if (string) {
+                boolean end = c == '"' && !escaped;
+                escaped = c == '\\' && !escaped;
+                if (end) {
+                    string = skip = false;
+                } else {
+                    if (last.length() < 40) last.append(c);
+                    if (skip) continue;
+                }
+            } else if (c == '"') {
+                string = true;
+                last.setLength(0);
+                skip = value && top.equals("reader") && key.equals("body");
+            } else if (c == ':') {
+                key = last.toString();
+                if (depth == 1) top = key;
+                value = true;
+            } else if (c == '{' || c == '[') {
+                depth++;
+                value = false;
+            } else if (c == '}' || c == ']') {
+                depth--;
+                value = false;
+            } else if (c == ',') {
+                value = false;
+            }
+            out.append(c);
+        }
+        return out.toString();
+    }
+
+    /**
+     * Reads a backup file; throws IllegalArgumentException when it is not one, {@link Damaged} when it was one and is empty
+     * or cut off, NewerVersion when newer.
+     */
     static Contents read(String text) {
         String t = text == null ? "" : text.trim();
         if (t.startsWith("\uFEFF")) t = t.substring(1).trim();      // saved by an editor that adds a BOM
-        Map<String, Object> m = Json.obj(Json.parse(t));
+        Map<String, Object> m;
+        try {
+            m = Json.obj(Json.parse(t));
+        } catch (RuntimeException e) {
+            if (begun(t)) throw new Damaged(e);
+            throw e;
+        }
         if (m == null || !KIND.equals(Json.str(m, "kind"))) throw new IllegalArgumentException("not a Trilingo backup");
         if (Json.num(m, "format", 0) > FORMAT) throw new NewerVersion();
         Map<String, Object> nb = Json.obj(m.get("notebook"));
@@ -183,6 +280,7 @@ final class Backup {
         if (cards != null) for (Object o : cards) if (Json.num(Json.obj(o), "s", 0) == 1) saved++;
         List<Object> history = Json.arr(m, "history");
         Contents c = new Contents((long) Json.num(m, "created", 0), nb == null ? "{}" : Json.write(nb), history, saved);
+        if (Json.str(m, "app") != null) c.app = Json.str(m, "app");
         Map<String, Object> course = Json.obj(m.get("course"));
         if (course != null) c.courseJson = Json.write(course);
         Map<String, Object> grammar = Json.obj(m.get("grammar"));

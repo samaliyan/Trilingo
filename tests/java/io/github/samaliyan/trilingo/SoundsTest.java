@@ -163,15 +163,23 @@ public final class SoundsTest {
     }
 
     static void heard() {
-        eq(0, SoundPairs.heardAs(Arrays.asList("Mütter"), "Mütter", "Mutter"), "the word");
-        eq(0, SoundPairs.heardAs(Arrays.asList("die mütter.", "Mutter"), "Mütter", "Mutter"), "in a few words, any case");
-        eq(1, SoundPairs.heardAs(Arrays.asList("Mutter", "Mütter"), "Mütter", "Mutter"), "the other word: only the first guess counts");
-        eq(2, SoundPairs.heardAs(Arrays.asList("Butter"), "Mütter", "Mutter"), "something else");
-        eq(2, SoundPairs.heardAs(new ArrayList<>(), "a", "b"), "nothing");
-        eq(0, SoundPairs.heardAs(Arrays.asList("I think so"), "think", "sink"), "English");
-        eq(0, SoundPairs.heardAs(Arrays.asList("4"), "vier", "für"), "a number written as digits");
-        eq(1, SoundPairs.heardAs(Arrays.asList("3"), "tree", "three"), "the other word as digits");
-        eq(2, SoundPairs.heardAs(Arrays.asList("5"), "vier", "für"), "another number");
+        eq(0, SoundPairs.heardAs(Arrays.asList("Mütter"), "Mütter", "Mutter", Lang.DE), "the word");
+        eq(0, SoundPairs.heardAs(Arrays.asList("die mütter.", "Mutter"), "Mütter", "Mutter", Lang.DE), "in a few words, any case");
+        eq(1, SoundPairs.heardAs(Arrays.asList("Mutter", "Mütter"), "Mütter", "Mutter", Lang.DE), "the other word: only the first guess counts");
+        eq(2, SoundPairs.heardAs(Arrays.asList("Butter"), "Mütter", "Mutter", Lang.DE), "something else");
+        eq(2, SoundPairs.heardAs(new ArrayList<>(), "a", "b", Lang.EN), "nothing");
+        eq(0, SoundPairs.heardAs(Arrays.asList("I think so"), "think", "sink", Lang.EN), "English");
+        eq(0, SoundPairs.heardAs(Arrays.asList("4"), "vier", "für", Lang.DE), "a number written as digits");
+        eq(1, SoundPairs.heardAs(Arrays.asList("3"), "tree", "three", Lang.EN), "the other word as digits");
+        eq(2, SoundPairs.heardAs(Arrays.asList("5"), "vier", "für", Lang.DE), "another number");
+        // words that sound the same: which one is written is the recogniser's choice
+        String[][] same = {{"some", "sum", "thumb"}, {"Thai", "tie", "thigh"}, {"steel", "steal", "still"}, {"whine", "wine", "vine"}, {"feat", "feet", "fit"}};
+        for (String[] x : same) eq(0, SoundPairs.heardAs(Arrays.asList(x[0]), x[1], x[2], Lang.EN), x[0] + " is " + x[1]);
+        String[][] gleich = {{"statt", "Stadt", "Staat"}, {"seid", "seit", "Zeit"}, {"Laib", "Leib", "lieb"}, {"Stil", "Stiel", "steil"}, {"Mine", "Miene", "meine"},
+                {"küsste", "Küste", "Kiste"}, {"Lid", "Lied", "Leid"}};
+        for (String[] x : gleich) eq(0, SoundPairs.heardAs(Arrays.asList(x[0]), x[1], x[2], Lang.DE), x[0] + " is " + x[1]);
+        eq(1, SoundPairs.heardAs(Arrays.asList("some"), "thumb", "sum", Lang.EN), "some for thumb is the other word");
+        eq(2, SoundPairs.heardAs(Arrays.asList("same"), "sum", "thumb", Lang.EN), "same is neither");
     }
 
     // ------------------------------------------------------------------ content

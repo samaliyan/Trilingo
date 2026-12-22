@@ -1896,7 +1896,11 @@ final class Exercises {
     }
 
     static String checkBody(String text, Lang lang) {
-        String code = lang == Lang.DE ? "de-DE" : lang == Lang.EN ? "en-US" : "fa";
+        return checkBody(text, OnlineCheck.code(text, lang));
+    }
+
+    /** {@code code}: LanguageTool's language code; the whole text's for each part of a long one. */
+    static String checkBody(String text, String code) {
         try {
             return "text=" + java.net.URLEncoder.encode(text, "UTF-8") + "&language=" + code + "&level=default";
         } catch (java.io.UnsupportedEncodingException e) {

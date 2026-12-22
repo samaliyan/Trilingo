@@ -1523,7 +1523,9 @@ public class FeatureTest {
         eq(0, r.percent, "shadowing: nothing heard");
         eq(3, r.marks.length, "shadowing: every word marked");
         r = Shadowing.score("Das ist gut.", java.util.Collections.singletonList("also das ist wirklich gut ja"), Lang.DE);
-        eq(100, r.percent, "shadowing: words around it do not count against");
+        // "wirklich" is not in the sentence: half a word; also, ja are what one says while thinking
+        eq(83, r.percent, "shadowing: a word more costs half a word, a filler nothing");
+        eq("[wirklich]", r.extra.toString(), "shadowing: the word more");
         eq(3, Shadowing.band(95), "band");
         eq(2, Shadowing.band(70), "band");
         eq(1, Shadowing.band(45), "band");

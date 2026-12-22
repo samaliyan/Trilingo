@@ -1760,14 +1760,14 @@ public final class LessonActivity extends Activity {
                 saveSentence(results, s);
                 return;
             }
-            SentenceCheck.show(this, ui, results, s, l, got.issues, (i, r) -> {
+            SentenceCheck.show(this, ui, results, s, l, got, (i, r) -> {
                 String fixed = Exercises.applyFix(in.getText().toString(), s, i.offset, i.length, r);
                 if (fixed == null) return;           // changed since (the results went then)
                 in.setText(fixed);
                 in.setSelection(in.getText().length());
                 nowYouCheck(in, results);
             }, () -> gen == nowYouGen);
-            if (got.partial) SentenceCheck.note(this, ui, results, getString(R.string.sentence_check_partial), ui.sub);
+            if (got.partial) SentenceCheck.note(this, ui, results, SentenceCheck.why(this, got, R.string.sentence_check_partial), ui.sub);
             if (got.issues.isEmpty()) saveSentence(results, s);
         });
     }

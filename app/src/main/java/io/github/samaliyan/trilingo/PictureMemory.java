@@ -124,6 +124,13 @@ final class PictureMemory {
         return c;
     }
 
+    /** As above, only the words {@code keep} says yes to (each as its key, "de|Haus"). */
+    PictureMemory copy(java.util.function.Predicate<String> keep) {
+        PictureMemory c = copy();
+        c.map.keySet().removeIf(k -> !keep.test(k));
+        return c;
+    }
+
     /**
      * Takes in {@code older} (read from the file) as less recently used than everything here: what was found
      * in this app run already wins over the file.

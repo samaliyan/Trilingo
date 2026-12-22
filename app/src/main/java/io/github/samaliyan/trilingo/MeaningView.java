@@ -32,8 +32,8 @@ final class MeaningView {
 
         void speak(String text, Lang l);
 
-        /** Looks up a word tapped in the meaning (a synonym, a family word). */
-        void openWord(String word);
+        /** Looks up a word tapped in the meaning (a synonym, a family word), a word of {@code lang} (null: not known). */
+        void openWord(String word, Lang lang);
 
         /** The meaning of {@code l} is shown (its related words can join the word family card). */
         default void meaningShown(Lookup l, Meaning m) { }
@@ -88,7 +88,7 @@ final class MeaningView {
     }
 
     private static String key(Lookup l) {
-        return l.source.code + "|" + Text.key(l.query) + "|" + l.sense;
+        return l.source.code + "|" + SameLetters.key(l.source, l.query) + "|" + l.sense;      // essen is not Essen
     }
 
     /**
@@ -730,7 +730,7 @@ final class MeaningView {
                 c.setPadding(ui.dp(14), 0, ui.dp(14), 0);
                 c.setBackground(ui.ripple(ui.outline(ui.surface, ui.line, 20), 20));
                 c.setContentDescription(act.getString(R.string.suggestion_desc, w));
-                c.setOnClickListener(v -> host.openWord(w));
+                c.setOnClickListener(v -> host.openWord(w, lang));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 lp.rightMargin = ui.dp(8);
                 row.addView(c, lp);
@@ -758,7 +758,7 @@ final class MeaningView {
             b.setSpan(new ClickableSpan() {
                 @Override public void onClick(View v) {
                     // a shortened list of combinations: its first phrase, not the whole list
-                    host.openWord(Meaning.lookupOf(w));
+                    host.openWord(Meaning.lookupOf(w), lang);
                 }
 
                 @Override public void updateDrawState(TextPaint ds) {

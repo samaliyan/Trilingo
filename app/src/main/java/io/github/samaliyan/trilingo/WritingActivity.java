@@ -50,6 +50,8 @@ public final class WritingActivity extends Activity {
     private String recheck;
     /** The online check for {@code checked} is under way or done (a second tap on Check then does nothing). */
     private boolean checking;
+    /** The writer's own ticks at the points: 0 none, 1 written about, 2 not; they stay when the text is checked again. */
+    private int[] own;
     static final int MAX_TEXT = 20_000;
     /** When the timer ends (SystemClock.elapsedRealtime), 0 when it is not running. */
     private long timerEnd;
@@ -110,6 +112,7 @@ public final class WritingActivity extends Activity {
             timeUpShown = saved.getBoolean("timeUp");
             modelShown = saved.getBoolean("model");
             recheck = saved.getString("checked");
+            own = saved.getIntArray("ticks");
         }
         page = new Page(this, ui, getString(R.string.writing_title));
         undoBar = new UndoBar(this, ui, page.root);    // "Removed from review · Undo" after a star is tapped off
@@ -131,6 +134,7 @@ public final class WritingActivity extends Activity {
         // the text checked (or being checked): its results would be lost with the screen
         if (checked != null) out.putString("checked", checked);
         else if (recheck != null) out.putString("checked", recheck);
+        if (own != null) out.putIntArray("ticks", own);
     }
 
     @Override protected void onResume() {
@@ -347,6 +351,7 @@ public final class WritingActivity extends Activity {
         text.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(MAX_TEXT)});
         // the draft as it was left (also after the screen turns: every key goes into the log at once)
         text.setText(log.draft(task.id));
+        c.addView(new LetterKeys(this, ui, text, () -> task != null && task.lang == Lang.DE), Page.full(ui.dp(10), 0));
         c.addView(text, Page.full(ui.dp(10), 0));
         counter = ui.text(13, ui.sub, Ui.MEDIUM);
         counter.setPadding(ui.dp(6), ui.dp(6), 0, 0);
@@ -477,6 +482,12 @@ public final class WritingActivity extends Activity {
         boolean may = log.checked(task.id);
         modelButton.setVisibility(may ? View.VISIBLE : View.GONE);
         model.removeAllViews();
+        if (!may && checked != null) {
+            TextView wait = ui.text(13, ui.sub, Ui.REGULAR);
+            wait.setText(getString(R.string.writing_model_wait, WritingCheck.wordsForModel(task)));
+            wait.setGravity(Gravity.CENTER);
+            model.addView(wait, Page.full());
+        }
         if (!may || !modelShown) {
             modelButton.setText(R.string.writing_model_show);
             return;
@@ -512,12 +523,11 @@ public final class WritingActivity extends Activity {
         results.removeAllViews();
         // what the app sees at once: the points and the form
         showWritingChecks(t, s);
-        // the model text opens after the first check (whatever the network does)
+        // the model text opens after the first check of a real try (whatever the network does)
         if (!log.checked(t.id)) {
-            log.markChecked(t.id, System.currentTimeMillis());
+            if (WritingCheck.words(s) >= WritingCheck.wordsForModel(t)) log.markChecked(t.id, System.currentTimeMillis());
             showModel();
         }
-        if (WritingCheck.words(s) >= t.minWords) log.markDone(t.id, System.currentTimeMillis());
         log.save();
         ProgressBar p = new ProgressBar(this);
         p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(ui.accent));
@@ -537,7 +547,7 @@ public final class WritingActivity extends Activity {
                 SentenceCheck.note(this, ui, mistakes, getString(R.string.sentence_check_failed), ui.danger);
                 return;
             }
-            SentenceCheck.show(this, ui, mistakes, s, l, got.issues, (i, r) -> {
+            SentenceCheck.show(this, ui, mistakes, s, l, got, (i, r) -> {
                 String now = text.getText().toString();
                 String fixed = Exercises.applyFix(now, s, i.offset, i.length, r);
                 if (fixed == null) return;                  // changed since (the results went then)
@@ -546,7 +556,7 @@ public final class WritingActivity extends Activity {
                 check();
             }, () -> gen == generation);
             if (got.partial) checking = false;      // offline: Check again may try once more
-            if (got.partial) SentenceCheck.note(this, ui, mistakes, getString(R.string.writing_offline), ui.sub);
+            if (got.partial) SentenceCheck.note(this, ui, mistakes, SentenceCheck.why(this, got, R.string.writing_offline), ui.sub);
         });
     }
 
@@ -559,14 +569,15 @@ public final class WritingActivity extends Activity {
         TextView probably = ui.text(13, ui.sub, Ui.REGULAR);
         probably.setText(R.string.writing_points_probably);
         results.addView(probably, Page.full(0, ui.dp(4)));
-        boolean[] cov = WritingCheck.covered(t, s);
-        for (int i = 0; i < cov.length; i++) {
-            TextView line = ui.text(15, cov[i] ? green : ui.danger, Ui.REGULAR);
-            line.setText((cov[i] ? "✓  " : "✗  ") + t.points.get(i).text);
-            line.setContentDescription(getString(cov[i] ? R.string.writing_point_yes : R.string.writing_point_no, t.points.get(i).text));
-            GrammarViews.direction(line, t.lang);
-            results.addView(line, Page.full(ui.dp(4), 0));
-        }
+        LinearLayout points = new LinearLayout(this);
+        points.setOrientation(LinearLayout.VERTICAL);
+        results.addView(points, Page.full());
+        int gen = generation;
+        // (a long text takes a moment: not on the main thread)
+        Net.run(() -> WritingCheck.evidence(t, s), (found, err) -> {
+            if (gen != generation || isFinishing() || isDestroyed()) return;
+            showPoints(t, s, found == null ? new String[t.points.size()] : found, points);
+        });
         // the useful phrases used
         if (!t.phrases.isEmpty()) {
             boolean[] used = WritingCheck.phrasesUsed(t, s);
@@ -594,16 +605,72 @@ public final class WritingActivity extends Activity {
         formHead.setText(R.string.writing_form);
         results.addView(formHead, Page.full(ui.dp(14), ui.dp(2)));
         for (WritingCheck.Check f : WritingCheck.form(t, s)) {
-            TextView line = ui.text(15, f.ok ? green : ui.danger, Ui.REGULAR);
-            line.setText((f.ok ? "✓  " : "✗  ") + formText(f));
+            // a greeting the app does not know may be right: a question, no mistake
+            boolean ask = f.unknown != null || f.what.equals(WritingCheck.PAIR);
+            TextView line = ui.text(15, f.ok ? green : ask ? ui.text : ui.danger, Ui.REGULAR);
+            line.setText((f.ok ? "✓  " : ask ? "?  " : "✗  ") + formText(f));
             line.setContentDescription(formText(f));      // the words themselves, not "check mark" read first
             line.setLineSpacing(0, 1.2f);
             results.addView(line, Page.full(ui.dp(4), 0));
         }
     }
 
+    /**
+     * Each point with a tick to set or take off: set where the app found a sentence about it (shown under it), else a
+     * question. The app sees about half of what learners write in their own words, so it never says "missing".
+     */
+    private void showPoints(WritingTasks.Task t, String s, String[] found, LinearLayout box) {
+        int green = ui.dark ? 0xFF4ADE80 : 0xFF15803D;
+        if (own == null || own.length != found.length) own = new int[found.length];
+        TextView open = ui.text(13, ui.sub, Ui.REGULAR);
+        open.setText(getString(R.string.writing_not_done, t.minWords, WritingCheck.pointsForDone(t)));
+        for (int i = 0; i < found.length; i++) {
+            int at = i;
+            String point = t.points.get(i).text;
+            boolean on = own[i] == 1 || own[i] == 0 && found[i] != null;
+            android.widget.CheckBox tick = new android.widget.CheckBox(this);
+            tick.setText(point);
+            tick.setTextColor(on ? green : ui.text);
+            ui.textSize(tick, 15);
+            tick.setMinHeight(ui.dp(48));
+            tick.setButtonTintList(android.content.res.ColorStateList.valueOf(ui.accent));
+            tick.setChecked(on);
+            tick.setContentDescription(own[i] != 0 ? point : getString(on ? R.string.writing_point_yes : R.string.writing_point_no, point));
+            GrammarViews.direction(tick, t.lang);
+            tick.setOnCheckedChangeListener((b, now) -> {
+                own[at] = now ? 1 : 2;
+                b.setTextColor(now ? green : ui.text);
+                b.setContentDescription(point);
+                countDone(t, s, found, open);
+            });
+            box.addView(tick, Page.full());
+            TextView why = ui.text(13, ui.sub, Ui.REGULAR);
+            String seen = found[i] == null ? null : found[i].length() > 120 ? found[i].substring(0, 120) + "…" : found[i];
+            why.setText(seen == null ? getString(R.string.writing_point_ask) : getString(R.string.writing_point_seen, seen));
+            why.setPadding(ui.dp(32), 0, 0, ui.dp(4));
+            box.addView(why, Page.full());
+        }
+        box.addView(open, Page.full(ui.dp(4), 0));
+        countDone(t, s, found, open);
+    }
+
+    /** Marks the task as done when the text is long enough and half of the points are ticked; else says what is open. */
+    private void countDone(WritingTasks.Task t, String s, String[] found, TextView open) {
+        int n = 0;
+        for (int i = 0; i < found.length; i++) if (own[i] == 1 || own[i] == 0 && found[i] != null) n++;
+        boolean done = WritingCheck.done(t, s, n);
+        if (done && !log.done(t.id)) {
+            log.markDone(t.id, System.currentTimeMillis());
+            log.save();
+        }
+        open.setVisibility(log.done(t.id) ? View.GONE : View.VISIBLE);
+    }
+
     private String formText(WritingCheck.Check f) {
+        if (f.unknown != null) return getString(f.what.equals(WritingCheck.OPENING) ? R.string.writing_opening_check : R.string.writing_closing_check, f.unknown, f.hint);
         switch (f.what) {
+            case WritingCheck.PAIR:
+                return getString(R.string.writing_pair, f.hint);
             case WritingCheck.OPENING:
                 return f.ok ? getString(R.string.writing_opening_ok) : getString(R.string.writing_opening_no, f.hint);
             case WritingCheck.CLOSING:

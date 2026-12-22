@@ -51,7 +51,7 @@ public final class PlacementActivity extends Activity {
     /** Lessons answered wrong in this test: not marked as known, listed to brush up. */
     private final Set<String> missed = new LinkedHashSet<>();
     /** The tests kept by language: "de" the one not finished, "asked_de" the questions of the last one. */
-    private static final String PREFS = "placement", ASKED = "asked_";
+    static final String PREFS = "placement", ASKED = "asked_";
     private static final int KEEP_DAYS = 7;
 
     @Override protected void onCreate(Bundle saved) {

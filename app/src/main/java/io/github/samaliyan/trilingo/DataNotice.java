@@ -95,6 +95,7 @@ final class DataNotice {
             case "history.json": return R.string.data_recent_words;
             case "course.json": return R.string.data_course;
             case "grammar.json": return R.string.data_grammar;
+            case "writing.json": return R.string.data_writing;
             case "reader/library.json": return R.string.data_reader_texts;
             case "reader/known.json": return R.string.data_reader_known;
             default: return R.string.data_other;
@@ -109,10 +110,9 @@ final class DataNotice {
         AlertDialog.Builder b = new AlertDialog.Builder(a, ui.dialogTheme())
                 .setTitle(R.string.data_damaged_title)
                 .setMessage(a.getString(R.string.data_damaged_message, what.toString().trim()))
-                .setPositiveButton(R.string.data_restore_backup, (d, w) -> {
-                    forgetAll(damaged);
-                    a.startActivity(new Intent(a, SettingsActivity.class).putExtra(SettingsActivity.EXTRA_RESTORE, true));
-                })
+                // answered only once a backup is restored (SettingsActivity): gone back without one, it is asked again
+                .setPositiveButton(R.string.data_restore_backup, (d, w) ->
+                    a.startActivity(new Intent(a, SettingsActivity.class).putExtra(SettingsActivity.EXTRA_RESTORE, true)))
                 .setNegativeButton(R.string.close, (d, w) -> forgetAll(damaged))
                 .setOnCancelListener(d -> forgetAll(damaged));
         if (copy != null) b.setNeutralButton(damaged.size() > 1 ? R.string.data_save_copy_first : R.string.data_save_copy,

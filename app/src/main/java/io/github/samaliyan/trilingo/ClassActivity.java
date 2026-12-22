@@ -2267,14 +2267,14 @@ public final class ClassActivity extends Activity {
             return;
         }
         int g = checkGen.getOrDefault(id, 0);
-        SentenceCheck.show(this, ui, results, s, Lang.DE, got.issues, (issue, r) -> {
+        SentenceCheck.show(this, ui, results, s, Lang.DE, got, (issue, r) -> {
             String fixed = Exercises.applyFix(in.getText().toString(), s, issue.offset, issue.length, r);
             if (fixed == null) return;           // changed since (the results went then)
             in.setText(fixed);
             in.setSelection(in.getText().length());
             check(id, in, results);
         }, () -> g == checkGen.getOrDefault(id, 0));
-        if (got.partial) SentenceCheck.note(this, ui, results, getString(R.string.sentence_check_partial), ui.sub);
+        if (got.partial) SentenceCheck.note(this, ui, results, SentenceCheck.why(this, got, R.string.sentence_check_partial), ui.sub);
     }
 
     // ------------------------------------------------------------------ Quiz me

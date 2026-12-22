@@ -21,14 +21,18 @@ import java.util.regex.Pattern;
  * <p>
  * Format of {@code letters.txt}: sections {@code [sender]}, {@code [kind]} and {@code [term]}; each line is a
  * pattern (a regular expression, case does not count), a TAB, the Persian and the English explanation; a
- * kind has two more columns: what to do, in Persian and in English.
+ * kind has two more columns: what to do, in Persian and in English. A kind's pattern may have a name before it
+ * ({@code @granted Bewilligungsbescheid|…}): then {@link LetterKinds} decides, not the pattern alone.
  */
 final class Letters {
     static final class Entry {
         final Pattern pattern;
         final String label, fa, en, doFa, doEn;
+        /** A kind's name in {@link LetterKinds} ("granted"); empty when its pattern alone decides. */
+        final String id;
 
-        Entry(String pattern, String fa, String en, String doFa, String doEn) {
+        Entry(String id, String pattern, String fa, String en, String doFa, String doEn) {
+            this.id = id;
             this.pattern = Pattern.compile(pattern, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
             this.label = pattern;
             this.fa = fa;
@@ -71,8 +75,13 @@ final class Letters {
             else if (to != null) {
                 String[] c = raw.split("\t");
                 if (c.length < 3 || c[0].trim().isEmpty() || c[1].trim().isEmpty() || c[2].trim().isEmpty()) continue;
+                String id = "", pattern = c[0].trim();
+                if (pattern.startsWith("@") && pattern.indexOf(' ') > 1) {
+                    id = pattern.substring(1, pattern.indexOf(' '));
+                    pattern = pattern.substring(pattern.indexOf(' ') + 1).trim();
+                }
                 try {
-                    to.add(new Entry(c[0].trim(), c[1].trim(), c[2].trim(), c.length > 3 ? c[3].trim() : "",
+                    to.add(new Entry(id, pattern, c[1].trim(), c[2].trim(), c.length > 3 ? c[3].trim() : "",
                             c.length > 4 ? c[4].trim() : ""));
                 } catch (java.util.regex.PatternSyntaxException e) {
                     // left out
@@ -87,12 +96,15 @@ final class Letters {
         static final int DEADLINE = 0, APPOINTMENT = 1, OTHER = 2;
         final String date, time, context;
         final int kind;
+        /** The letter gives no year ("bis zum 15.03."): the year is worked out ({@link LetterTimes#complete}), and the screen says so. */
+        final boolean yearAdded;
 
-        Date(String date, String time, String context, int kind) {
+        Date(String date, String time, String context, int kind, boolean yearAdded) {
             this.date = date;
             this.time = time;
             this.context = context;
             this.kind = kind;
+            this.yearAdded = yearAdded;
         }
     }
 
@@ -104,12 +116,16 @@ final class Letters {
         /** Office words found, with the word as it stands in the letter. */
         final Map<String, Entry> terms = new LinkedHashMap<>();
         final List<Date> dates = new ArrayList<>();
-        /** "innerhalb eines Monats", "binnen zwei Wochen": a time to answer counted from the letter's date. */
+        /** "innerhalb eines Monats", "binnen zwei Wochen": a time to answer counted from a day ({@link #times} says which). */
         final List<String> periods = new ArrayList<>();
+        /** The same times as {@link #periods}, each with where it counts from. */
+        final List<LetterTimes.Period> times = new ArrayList<>();
+        /** Sentences that speak of a deadline the app could not read ("bis Mitte März", "umgehend"). */
+        final List<String> maybe = new ArrayList<>();
         final List<String> amounts = new ArrayList<>(), references = new ArrayList<>(), ibans = new ArrayList<>();
 
         boolean isEmpty() {
-            return senders.isEmpty() && kinds.isEmpty() && terms.isEmpty() && dates.isEmpty() && periods.isEmpty()
+            return senders.isEmpty() && kinds.isEmpty() && terms.isEmpty() && dates.isEmpty() && periods.isEmpty() && maybe.isEmpty()
                     && amounts.isEmpty() && references.isEmpty() && ibans.isEmpty();
         }
 
@@ -134,8 +150,9 @@ final class Letters {
     private static final Pattern TIME = Pattern.compile("\\b([0-9]{1,2})[:.]([0-9]{2})(?=" + UHR + ")|\\b([0-9]{1,2})(?=" + UHR + ")",
             Pattern.CASE_INSENSITIVE);
     private static final Pattern BEFORE_DEADLINE = Pattern.compile(
-            "\\b(bis|spätestens|frist\\p{L}*|\\p{L}*frist|fällig\\p{L}*|zahlbar|einzureichen|nachzureichen|vorzulegen|"
-                    + "eingehen|überweisen|zu zahlen|zahlen\\s+sie|endet|\\p{L}*(?:zahlungs|abgabe|fälligkeits|einreichungs|einsende|vorlage)termin\\p{L}*|"
+            // ("fristgerecht zum …" names a contract's end; "endet am" too, unless what ends has to be asked for again)
+            "\\b(bis|spätestens|frist(?!gerecht|gemäß|los)\\p{L}*|\\p{L}*frist|\\p{L}+schluss|fällig\\p{L}*|zahlbar|einzureichen|nachzureichen|vorzulegen|"
+                    + "eingehen|überweisen|zu zahlen|zahlen\\s+sie|nicht\\s+später\\s+als|letzter\\s+tag|(?:\\p{L}*bewilligung\\p{L}*|aufenthalts\\p{L}+|duldung|gültigkeit)\\s+endet|\\p{L}*(?:zahlungs|abgabe|fälligkeits|einreichungs|einsende|vorlage)termin\\p{L}*|"
                     + "erwarten\\s+(?:wir\\s+)?(?:ihre|ihren|den|die|das)\\s+(?:zahlung|überweisung|unterlagen|rückmeldung|antwort|stellungnahme|nachweise?))\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** "vom 01.01.2027 bis 30.06.2027": the end of a period that starts with a date, not a deadline. */
     private static final String DAY_PART = "[0-9]{1,2}\\.\\s?(?:[0-9]{1,2}\\.(?:\\s?[0-9]{2,4})?|(?:" + MONTHS + ")(?:\\s+[0-9]{4})?)";
@@ -258,6 +275,12 @@ final class Letters {
     private static final Pattern CALLED_OFF = Pattern.compile(
             "\\bentfällt\\b|\\bentfallen\\b|\\babgesagt\\b|\\bnicht\\s+statt\\b|\\bfällt\\b(?![^.;]*\\bnicht\\b)[^.;]*\\baus\\b|\\bstorniert\\b|\\baufgehoben\\b",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** The office calls it off: "Leider müssen wir Ihren Termin am … absagen" (not "Wenn Sie den Termin absagen möchten"). */
+    private static final Pattern WE_CALL_OFF = LetterTimes.words("\\bwir\\b[^;]*\\b(?:absagen|abzusagen|verschieben|verlegen|stornieren)\\b|\\bsagen\\s+wir\\b[^;]*\\bab\\b");
+    private static final Pattern MOVED = LetterTimes.words("\\b(?:verschoben|verlegt)\\b|\\bwir\\b[^;]*\\b(?:verschieben|verlegen)\\b");
+    private static final Pattern TO_NEW_DAY = LetterTimes.words("\\bauf\\s+(?:" + WEEKDAY + ")?(?:den|dem)?\\s*(?:" + WEEKDAY + ")?$|\\bneue[rn]?\\s+\\p{L}*termin\\b[^.;,]*$");
+    /** An appointment gone by: "Sie sind zu dem Termin am … nicht erschienen". */
+    private static final Pattern MISSED = LetterTimes.words("\\b(?:sind|haben|hat|ist)\\b.*\\b(?:nicht\\s+(?:erschienen|wahrgenommen|gefolgt|gekommen|nachgekommen)|versäumt|verpasst)\\b|\\bnicht\\s+(?:erschienen|wahrgenommen|gefolgt)\\s+(?:sind|haben|ist)\\b");
     /** A cancelled or denied event: "entfällt", "wird abgesagt", "findet keine Beratung statt". */
     // (or over: "Ihr Integrationskurs ist am … beendet", "… ist am … zu Ende")
     private static final Pattern CANCELLED = Pattern.compile("\\bkeine?\\b|\\bnicht\\b|entfällt|abgesagt|\\bfällt\\b.*\\baus\\b|\\bbeendet\\b|\\bzu\\s+ende\\b|\\bendet\\b|\\babgeschlossen\\b|\\bausgelaufen\\b",
@@ -267,6 +290,15 @@ final class Letters {
             "ereignete|geblitzt|abgebucht|eingezogen|festgestellt|gemessen|(?<!\\bzu )\\berhalten\\b(?!\\s+sie\\b)|stattgefunden|begangen|zugestellt|verursacht|"
                     + "beobachtet|überschritten|eingegangen(?!\\s+sein)|\\berfolgte\\b|erfasst|\\bangehalten|\\bwar\\b|\\bwaren\\b",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** What a "bis" tells about something else than the reader's duty: "Das Verfahren ruht bis …", "Die Praxis ist bis … geschlossen". */
+    private static final Pattern STATE_UNTIL = Pattern.compile(
+            "(?:karte|preise?|tarif|fahrplan)\\b.*\\bgültig\\b|\\bruh(?:t|en)\\b|\\bgeschlossen\\b|\\bgesperrt\\b|\\babge(?:schaltet|stellt)\\b|\\bdauer(?:t|n)\\b|\\bbefreit\\b|\\bbeurlaubt\\b|krankgeschrieben|arbeitsunfähig|"
+                    + "\\bunterbrochen\\b|\\bausgesetzt\\b|außer\\s+betrieb|\\bnicht\\s+(?:erreichbar|besetzt|geöffnet|verfügbar|im\\s+büro)\\b|\\bim\\s+urlaub\\b|"
+                    + "\\b(?:wird|werden)\\b[^.;]*\\b(?:bewilligt|gewährt|gezahlt|ausgezahlt|übernommen|weitergezahlt|durchgeführt|gestrichen|gebaut|renoviert)\\b",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    private static final Pattern WITHIN_DAYS = LetterTimes.words("\\bin\\s+der\\s+zeit\\s+(?:vom|von|zwischen)\\b[^.;,]*");
+    /** "vor dem 15.03.2027": a deadline when something is asked of the reader. */
+    private static final Pattern VOR_DEM = Pattern.compile("\\bvor\\s+(?:dem|" + WEEKDAY + "(?:dem|den)?)\\s*$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** Past tense before the date: "Der Betrag war am 01.12.2026 fällig" is no deadline to come. */
     private static final Pattern PAST = Pattern.compile("\\b(?:war|waren|wurde|wurden|hatte|hatten|hätten|gewesen)\\b", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A date from which standing hours hold: "Ab dem …", "ab Montag, den …", "seit …". */
@@ -287,7 +319,11 @@ final class Letters {
     private static final Pattern COURSE = Pattern.compile("kurs|seminar|maßnahme|lehrgang|unterricht|training|schulung",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** Words that say a time later in the sentence is an appointment's (not a letter's or a shop's hours). */
-    private static final Pattern APPOINTMENT_HINT = Pattern.compile(APPOINTMENT_HINT_WORDS + "|beginn", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    private static final Pattern APPOINTMENT_HINT = Pattern.compile(APPOINTMENT_HINT_WORDS + "|beginn|geprüft|abgelesen|ausgetauscht|eingebaut|repariert|geliefert|zutritt|techniker|monteur|handwerker", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+    /** The day in one sentence, the hour in the next: "für Mittwoch, 03.03.2027 zur Operation eingeplant. Kommen Sie bitte um 7:30 Uhr". */
+    private static final Pattern THEN_COME = Pattern.compile(
+            "^[^.!?\\n]{0,120}[.!]\\s+(?:bitte\\s+)?(?:kommen|melden|erscheinen|finden|seien)\\s+sie\\s(?![^.!?\\n]*(?:tag|mittwoch|morgen)s?(?!\\p{L}))[^.!?\\n]{0,100}\\sum\\s+[0-9]{1,2}(?:[:.][0-9]{2})?\\s*uhr",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** Only "bis" (or a dash) between two dates: the second ends the first one's period. */
     private static final Pattern ONLY_TO = Pattern.compile("^" + TO + "$", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** Office or phone hours: their time makes no appointment. */
@@ -326,10 +362,6 @@ final class Letters {
     private static final Pattern BEFORE_APPOINTMENT = Pattern.compile(
             "((?<!zahlungs|abgabe|fälligkeits|einreichungs|einsende|vorlage)termin|einladung|laden\\s+sie|eingeladen|erscheinen|vorsprache|gespräch|uhrzeit|anhörung|verhandlung|untersuchung|besichtigung|impfung)\\p{L}*",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-    private static final Pattern PERIOD = Pattern.compile(
-            "\\b(innerhalb|binnen)\\s+(von\\s+)?(eines|einem|einer|zwei|drei|vier|sechs|acht|zehn|vierzehn|[0-9]{1,2})\\s+"
-                    + "(Monats|Monat|Monaten|Woche|Wochen|Tage|Tagen|Werktage|Werktagen)\\b[^.]{0,60}",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     /** A sum: 1.234,56 or 84,50 or 50,- or 120; thousands only with a dot (a space would join "Seite 2 100 €"). */
     private static final String NUM = "([0-9]{1,3}(?:\\.[0-9]{3})+(?:,[0-9]{1,2}|,-)?|[0-9]{1,9}(?:,[0-9]{1,2}|,-)?)";
     private static final Pattern AMOUNT = Pattern.compile(
@@ -351,35 +383,42 @@ final class Letters {
      * list; dates in the order of the letter.
      */
     Report analyze(String text) {
+        return analyze(text, java.time.LocalDate.now());
+    }
+
+    /** As {@link #analyze(String)}; {@code today} settles the year of a day like "15.03." in a letter that names no date of its own. */
+    Report analyze(String text, java.time.LocalDate today) {
         Report r = new Report();
         if (text == null) return r;
-        String t = text.replace(' ', ' ');
+        String raw = text.replace(' ', ' '), t = LetterTimes.unwrap(raw);
         for (Entry e : senders) {
             Matcher m = e.pattern.matcher(t);
             if (!m.find()) continue;
             r.senders.add(e);
             r.senderNames.add(m.group().trim());
         }
-        for (Entry e : kinds) if (e.pattern.matcher(t).find()) r.kinds.add(e);
         java.util.Set<String> seen = new java.util.HashSet<>();
         for (Entry e : terms) {
             Matcher m = e.pattern.matcher(t);
             // the first explanation of a word stays (two patterns may find the same word)
             if (m.find() && seen.add(m.group().toLowerCase(Locale.GERMAN))) r.terms.put(m.group(), e);
         }
-        dates(t, r);
-        Matcher p = PERIOD.matcher(t);
-        while (p.find()) {
-            String s = p.group().trim().replaceAll("\\s+", " ");
-            if (!r.periods.contains(s)) r.periods.add(s);
+        LetterTimes.Text full = LetterTimes.complete(t, today);
+        r.kinds.addAll(LetterKinds.find(this, full.s));
+        List<Integer> read = dates(full, r);
+        for (LetterTimes.Period p : LetterTimes.periods(full)) {
+            r.times.add(p);
+            r.periods.add(p.text);
+            read.add(p.start);
         }
-        Matcher a = AMOUNT.matcher(t);
+        r.maybe.addAll(LetterTimes.maybe(full, read, r.hasDeadline()));
+        Matcher a = AMOUNT.matcher(raw);
         while (a.find()) {
             String n = a.group(1) != null ? a.group(1) : a.group(2);
             String s = n.trim() + " €";
             if (!r.amounts.contains(s)) r.amounts.add(s);
         }
-        Matcher ref = REFERENCE.matcher(t);
+        Matcher ref = REFERENCE.matcher(raw);
         while (ref.find()) {
             String num = ref.group(2).replaceAll("[.\\-/]+$", "");
             // too long: the number ran into what follows; the number is its first group with digits, with the
@@ -389,7 +428,7 @@ final class Letters {
             String s = ref.group(1) + ": " + num;
             if (!r.references.contains(s)) r.references.add(s);
         }
-        Matcher iban = IBAN.matcher(t);
+        Matcher iban = IBAN.matcher(raw);
         while (iban.find()) {
             String s = iban.group().replace(" ", "");
             if (!r.ibans.contains(s)) r.ibans.add(s);
@@ -397,7 +436,10 @@ final class Letters {
         return r;
     }
 
-    private static void dates(String t, Report r) {
+    /** Adds the dates; returns where in the text each stands. */
+    private static List<Integer> dates(LetterTimes.Text full, Report r) {
+        List<Integer> read = new ArrayList<>();
+        String t = full.s;
         Matcher d = DATE.matcher(t);
         int anchoredEnd = -1, lastEnd = -1, lastKind = Date.OTHER;
         while (d.find()) {
@@ -534,6 +576,13 @@ final class Letters {
                     && !ZUM_HINT.matcher(both).find();
             // (only a negation of the date's own clause: not "…, andernfalls können wir … nicht", "…, keinesfalls später")
             if (NEGATED.matcher(clause).find() && !due || NEGATED_DUTY.matcher(wide.split(",", 2)[0]).find()) obliged = false;
+            // "Bitte legen Sie die Unterlagen in der Zeit vom 01.03. bis 15.03. vor": the period is the time to do it in
+            if (kind == Date.OTHER && range && SEPARABLE_VERB.matcher(near).find() && WITHIN_DAYS.matcher(near).find()) kind = Date.DEADLINE;
+            // ("Das Verfahren ruht bis …", "Die Leistungen werden bis … gezahlt": nothing the reader has to do)
+            if (kind == Date.DEADLINE && !range && !obliged && STATE_UNTIL.matcher(ownClause + " " + clause).find()
+                    && !ASKED.matcher(ownAll + " " + clause).find()) kind = Date.OTHER;
+            if (kind == Date.OTHER && !range && !past && VOR_DEM.matcher(ownClause).find() && ASKED.matcher(ownAll + " " + clause).find())
+                kind = Date.DEADLINE;
             if (!range && !past && !anchored && obliged)
                 kind = Date.DEADLINE;
             // "DATE bis 12 Uhr" is a deadline with its hour when something is asked of the reader (not "Die Straße ist bis 16 Uhr gesperrt")
@@ -580,7 +629,8 @@ final class Letters {
             }
             // a date with a time later in its sentence is an appointment even when the time is not shown
             // ("am 12.03.2027 im Jobcenter um 9:30 Uhr vorzusprechen"; "vom 01.04. bis 30.06.2027, jeweils von 8 Uhr")
-            if (kind == Date.OTHER && time.isEmpty() && !reference && !fact && laterTime(t, d.end(), near)) kind = Date.APPOINTMENT;
+            if (kind == Date.OTHER && time.isEmpty() && !reference && !fact
+                    && (laterTime(t, d.end(), near) || THEN_COME.matcher(t.substring(d.end(), Math.min(t.length(), d.end() + 260))).find())) kind = Date.APPOINTMENT;
             // a date joined to an appointment's date is one too: "Die Kurse finden am 10.03.2027 und 17.03.2027 statt"
             if (kind == Date.OTHER && !reference && !fact && (lastKind == Date.APPOINTMENT || lastKind == Date.DEADLINE) && lastEnd >= 0 && lastEnd <= d.start()
                     && d.start() - lastEnd <= 30 && CHAIN_GAP.matcher(t.substring(lastEnd, d.start())).matches()
@@ -592,18 +642,24 @@ final class Letters {
                     && lastEnd <= d.start() && d.start() - lastEnd <= 200 && sentenceStart(t.substring(lastEnd, d.start())) == 0
                     && ELLIPSIS_GAP.matcher(t.substring(lastEnd, d.start())).find() && ELLIPSIS_TAIL.matcher(after).matches())
                 kind = lastKind;
-            // an appointment called off ("Ihr Termin am … entfällt") is only a date now
-            if (kind == Date.APPOINTMENT && CALLED_OFF.matcher(ownClause + " " + clause).find()) {
+            // an appointment called off ("Ihr Termin am … entfällt") is only a date now, and so is one the reader missed
+            // ("wird vom 11.02. auf den 18.02.2027 verschoben": the second day is the new one)
+            boolean moved = MOVED.matcher(wholeSentence(t, d.start(), d.end())).find();
+            if (kind == Date.OTHER && moved && !reference && TO_NEW_DAY.matcher(near).find()) kind = Date.APPOINTMENT;
+            else if (kind == Date.APPOINTMENT && (CALLED_OFF.matcher(ownClause + " " + clause).find() || moved && !TO_NEW_DAY.matcher(near).find()
+                    || WE_CALL_OFF.matcher(wholeSentence(t, d.start(), d.end())).find() || MISSED.matcher(wholeSentence(t, d.start(), d.end())).find())) {
                 kind = Date.OTHER;
                 time = "";
             }
             lastEnd = d.end();
             lastKind = kind;
-            String context = (before + d.group() + after).replaceAll("\\s+", " ").trim();
+            String context = full.shown(from, d.end() + after.length()).replaceAll("\\s+", " ").trim();
+            read.add(d.start());
             boolean seen = false;
             for (Date x : r.dates) if (x.date.equals(date) && x.kind == kind) seen = true;
-            if (!seen) r.dates.add(new Date(date, time, context, kind));
+            if (!seen) r.dates.add(new Date(date, time, context, kind, full.yearAdded(d.start())));
         }
+        return read;
     }
 
     /** A word other than a function word: the part has words of its own ("Zimmer 214, am" has, ", am" after "Berlin" has not). */
@@ -655,6 +711,12 @@ final class Letters {
     private static String sentenceBefore(String t, int at) {
         String s = t.substring(Math.max(0, at - 300), at);
         return s.substring(sentenceStart(s));
+    }
+
+    /** The sentence a date stands in. */
+    private static String wholeSentence(String t, int from, int to) {
+        String after = t.substring(to, Math.min(t.length(), to + 300));
+        return sentenceBefore(t, from) + t.substring(from, to) + after.substring(0, sentenceEnd(after));
     }
 
     /** Where the last sentence of {@code s} starts: after a line break, "! ", "? " or ". " after a word of 3+ letters. */

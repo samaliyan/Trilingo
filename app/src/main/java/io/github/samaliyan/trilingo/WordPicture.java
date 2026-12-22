@@ -247,7 +247,12 @@ final class WordPicture {
         dirty = false;
         android.content.Context app = TrilingoApp.context();
         if (app == null) return;
-        PictureMemory copy = KEPT.copy();
+        // "Save looked-up words" is off: only the words saved anyway are written, no list of what was looked up
+        PictureMemory copy = new Store(app).saveHistory() ? KEPT.copy() : KEPT.copy(k -> {
+            int bar = k.indexOf('|');
+            Lang l = bar < 0 ? null : Lang.of(k.substring(0, bar));
+            return l != null && Store.notebook(app).isSaved(l, k.substring(bar + 1));
+        });
         synchronized (QUEUE) {
             int gen = GEN.get();
             DISK.execute(() -> {

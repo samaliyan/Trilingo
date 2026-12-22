@@ -513,7 +513,7 @@ public final class DictationActivity extends Activity {
         else nb.practiced(!wrong, now);
         if (!wrong || item.word == null) return;
         Dict d = Lexicon.dict(lang);
-        Dict.Entry e = SkillNotes.entry(d, item.word, Lexicon.resolver().bases(item.word, lang));
+        Dict.Entry e = SkillNotes.entry(d, item.word, Lexicon.resolver().forms(item.word, lang));
         if (e == null) return;
         Course course = Store.course(this);
         if (SkillNotes.note(course, lang, d, Lexicon.nouns(), e, item.meaning, Course.SPELLING, now,
@@ -578,6 +578,7 @@ public final class DictationActivity extends Activity {
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
         cp.leftMargin = ui.dp(10);
         inputRow.addView(check, cp);
+        b.addView(new LetterKeys(this, ui, in, () -> lang == Lang.DE), Page.full(ui.dp(12), 0));
         b.addView(inputRow, Page.full(ui.dp(12), 0));
 
         TextView result = ui.text(15, ui.text, Ui.MEDIUM);
@@ -688,6 +689,10 @@ public final class DictationActivity extends Activity {
             case Dictation.NOTE_UMLAUT: return getString(R.string.note_umlaut);
             case Dictation.NOTE_TYPO: return getString(R.string.note_typo);
             case Dictation.NOTE_NUMBER: return getString(R.string.note_number);
+            case Dictation.NOTE_OLD: return getString(R.string.note_old);
+            case Dictation.NOTE_APOSTROPHE: return getString(R.string.note_apostrophe);
+            case Dictation.NOTE_SHORT: return getString(R.string.note_short);
+            case Dictation.NOTE_SPACES: return getString(R.string.note_spaces);
             case "article": return getString(R.string.note_article);
             default: return n;
         }

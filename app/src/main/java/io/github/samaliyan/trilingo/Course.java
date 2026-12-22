@@ -120,13 +120,16 @@ final class Course {
         }
     }
 
+    /** The new words a day of a learner who has not chosen a number. */
+    static final int MOST = 5;
+
     /** A learner's settings and recent results in one language. */
     static final class Track {
         String level = "A1";
         /** New words a day now: {@link #most}, or fewer while the lessons go badly. */
         int dailyNew = 5;
         /** The new words a day the learner chose: never more than that comes by itself. */
-        int most = 5;
+        int most = MOST;
         long day = -1;
         int newToday, lessonsToday;
         /** The new words of today: the daily number, or fewer while many words are due (fixed by the day's first plan; -1: not yet). */
@@ -137,6 +140,8 @@ final class Course {
         int ownToday;
         /** The day "Move up?" was offered last (-1: never). */
         long upAsked = -1;
+        /** The learner chose {@link #most} on this phone or an earlier one (else it is the app's number). */
+        boolean chosen;
         /** Right answers in percent of the last lessons, newest last (at most 5). */
         final List<Integer> recent = new ArrayList<>();
     }
@@ -263,6 +268,7 @@ final class Course {
         t.most = Math.max(1, n);
         t.dailyNew = t.most;
         t.limit = -1;
+        t.chosen = true;
     }
 
     /**
@@ -362,7 +368,7 @@ final class Course {
             if (!seen.add(WordState.key(l, word))) continue;         // morgen and der Morgen are two words
             Nouns.Info n = oneGender(l, word, nouns);
             boolean noun = n != null;
-            String display = noun ? n.articles() + " " + n.noun : word;
+            String display = noun ? n.articles() + " " + n.afterArticle(n.noun) : word;
             String pos = firstPos(d.find(word));
             boolean v = !noun && "verb".equals(pos) && (l != Lang.DE || Character.isLowerCase(word.charAt(0)))
                     && (verb == null || verb.test(l, word)) && Conjugation.of(l, word.toLowerCase(Locale.ROOT)) != null;
@@ -1252,7 +1258,7 @@ final class Course {
                     .append(",\"new\":").append(t.dailyNew).append(",\"most\":").append(t.most).append(",\"day\":").append(t.day)
                     .append(",\"newToday\":").append(t.newToday).append(",\"limit\":").append(t.limit)
                     .append(",\"cut\":").append(t.cut ? 1 : 0).append(",\"own\":").append(t.ownToday)
-                    .append(",\"lessons\":").append(t.lessonsToday).append(",\"up\":").append(t.upAsked)
+                    .append(",\"lessons\":").append(t.lessonsToday).append(",\"up\":").append(t.upAsked).append(t.chosen ? ",\"chosen\":1" : "")
                     .append(",\"recent\":[");
             for (int i = 0; i < t.recent.size(); i++) b.append(i > 0 ? "," : "").append(t.recent.get(i));
             b.append("]}");
@@ -1276,9 +1282,15 @@ final class Course {
 
     /**
      * Adds a backup's learning plan: a word missing here is added, a word both have keeps the state that got
-     * further; a language not learned here takes the backup's settings. Nothing is removed.
+     * further; a language not learned here takes the backup's plan; of two levels the higher one stays; the new words a
+     * day are the backup's unless a number was chosen on this phone. Nothing is removed.
      */
     void merge(String json) {
+        merge(json, java.util.Collections.emptySet());
+    }
+
+    /** As above; {@code stays}: the languages whose level on this phone was chosen and stays, also below the backup's. */
+    void merge(String json, java.util.Set<Lang> stays) {
         Course other = new Course(null);
         try {
             other.read(json);
@@ -1286,6 +1298,8 @@ final class Course {
             return;         // a damaged plan in the backup: this phone's plan stays as it is
         }
         boolean fresh = words.isEmpty();
+        java.util.Set<Lang> learned = java.util.EnumSet.noneOf(Lang.class);      // the languages with words met here
+        for (WordState s : words.values()) if (!s.visitor) learned.add(s.lang);
         for (WordState o : other.words.values()) {
             WordState s = words.get(o.key());
             if (s != null && s.visitor != o.visitor) {          // the one that joined the course stands
@@ -1297,9 +1311,31 @@ final class Course {
             if (s == null || theirs > mine || theirs == mine && o.stage > s.stage) words.put(o.key(), o);
         }
         for (Map.Entry<Lang, Track> e : other.tracks.entrySet()) {
-            Track t = tracks.get(e.getKey());
-            if (t == null || fresh) tracks.put(e.getKey(), e.getValue());
-            else if (e.getValue().level.compareTo(t.level) > 0) t.level = e.getValue().level;
+            Track t = tracks.get(e.getKey()), o = e.getValue();
+            if (t == null) {
+                tracks.put(e.getKey(), o);
+                continue;
+            }
+            // (a number other than the app's own was chosen, also in a plan from before "chosen" was kept)
+            boolean number = t.chosen || t.most != MOST;
+            if (!learned.contains(e.getKey())) {
+                // no word met here yet: the backup's plan as it was, but never a lower level or another number than chosen here
+                tracks.put(e.getKey(), o);
+                if (t.level.compareTo(o.level) > 0) setLevel(e.getKey(), t.level);
+                if (number) chooseDaily(e.getKey(), t.most);
+                continue;
+            }
+            if (o.level.compareTo(t.level) > 0 && !stays.contains(e.getKey())) {
+                setLevel(e.getKey(), o.level);
+                t.recent.addAll(o.recent);                  // how the lessons of that level went
+                t.upAsked = o.upAsked;
+            }
+            if (!number && (o.chosen || o.most != MOST)) {
+                t.most = o.most;
+                t.dailyNew = o.dailyNew;
+                t.chosen = o.chosen;
+                t.limit = -1;                               // today's number is counted anew
+            }
         }
         if (fresh) learning = other.learning;
         save();
@@ -1322,6 +1358,7 @@ final class Course {
                 t.dailyNew = (int) Json.num(x, "new", 5);
                 // before 2.04 the number went up and down by itself: a low one was not the learner's wish
                 t.most = (int) Json.num(x, "most", Math.max(5, t.dailyNew));
+                t.chosen = Json.num(x, "chosen", 0) > 0;
                 t.limit = (int) Json.num(x, "limit", -1);
                 t.cut = Json.num(x, "cut", 0) > 0;
                 t.ownToday = (int) Json.num(x, "own", 0);

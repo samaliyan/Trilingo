@@ -148,7 +148,7 @@ final class Engine {
             // neither service could be reached (not one that answered "nothing"): translated on the phone
             Fallback fb = fallback;
             if (fb != null && !f.emptyAnswer() && wanted.getAsBoolean()) {
-                Lang src = forced != null ? forced : Text.hasPersian(q) ? Lang.FA : Text.guessLatin(q);
+                Lang src = forced != null ? forced : Text.persian(q) ? Lang.FA : Text.guessLatin(q);
                 try {
                     if (src != null) return fb.translate(q, src, now);
                 } catch (IOException | RuntimeException x) {
@@ -208,7 +208,7 @@ final class Engine {
     // ------------------------------------------------------------------ Google
 
     private Lookup google(String q, Lang forced, long now, long end, BooleanSupplier wanted) throws IOException {
-        Lang src = forced != null ? forced : Text.hasPersian(q) ? Lang.FA : null;
+        Lang src = forced != null ? forced : Text.persian(q) ? Lang.FA : null;
         if (src != null) {
             Lang[] t = src.targets();
             List<Services.Answer> a = all(end, wanted, gReq(q, src.code, t[0], end), gReq(q, src.code, t[1], end));
@@ -354,7 +354,7 @@ final class Engine {
     // ------------------------------------------------------------------ MyMemory
 
     private Lookup myMemory(String q, Lang forced, long now, long end, BooleanSupplier wanted) throws IOException {
-        Lang src = forced != null ? forced : Text.hasPersian(q) ? Lang.FA : Text.guessLatin(q);
+        Lang src = forced != null ? forced : Text.persian(q) ? Lang.FA : Text.guessLatin(q);
         Lang[] t = src.targets();
         List<Services.Answer> a = all(end, wanted, mReq(q, src, t[0], end), mReq(q, src, t[1], end));
         return make(q, src, a.get(0).result, a.get(1).result, Services.MYMEMORY, now, "", "");

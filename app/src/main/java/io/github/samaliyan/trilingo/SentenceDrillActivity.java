@@ -55,6 +55,8 @@ public final class SentenceDrillActivity extends Activity {
     /** Word order: the tiles' words, and the indices of the tiles placed so far. */
     private List<String> tiles = new ArrayList<>();
     private final List<Integer> placed = new ArrayList<>();
+    /** Word order: the other right orders of the sentence (Heute gehe ich …, Ich gehe heute …). */
+    private List<List<String>> also = new ArrayList<>();
     private boolean answered, voiceAnswered;
     /** The places in {@link #pool} of the sentences with the learner's own words. */
     private Set<Integer> own = java.util.Collections.emptySet();
@@ -235,7 +237,8 @@ public final class SentenceDrillActivity extends Activity {
         placed.clear();
         if (at < queue.size()) {
             Stories.Line l = queue.get(at);
-            tiles = SentenceDrills.shuffled(l.text, seed + at);
+            also = order ? WordOrders.others(l.text, lang, Lexicon.dict(lang), Lexicon.nouns()) : new ArrayList<>();
+            tiles = SentenceDrills.shuffled(l.text, seed + at, also);
         }
         render();
         if (!order && at < queue.size()) say(false);
@@ -286,10 +289,12 @@ public final class SentenceDrillActivity extends Activity {
         built.setBackground(ui.outline(ui.bg, answered ? (orderRight() ? ui.good : ui.danger) : ui.line, 14));
         // a wrong order: the tiles out of place are marked
         boolean[] off = null;
+        // the right order the learner came closest to, when it is another one than the sentence's and can be shown
+        String near = null;
         if (answered && !placed.isEmpty() && !orderRight()) {
-            List<String> chosen = new ArrayList<>();
-            for (int i : placed) chosen.add(tiles.get(i));
-            off = OrderHelp.outOfPlace(chosen, l.text);
+            List<String> closest = OrderHelp.closest(chosen(), l.text, also);
+            if (WordOrders.among(closest, also)) near = WordOrders.written(closest, l.text, lang, Lexicon.dict(lang));
+            off = near == null ? OrderHelp.outOfPlace(chosen(), l.text) : OrderHelp.outOfPlace(chosen(), closest);
         }
         for (int k = 0; k < placed.size(); k++) {
             int idx = placed.get(k);
@@ -335,7 +340,7 @@ public final class SentenceDrillActivity extends Activity {
                 boolean ok = orderRight();
                 count(ok);
                 render();
-                Feel.say(page.content, ok ? getString(R.string.correct) : getString(R.string.wrong) + ". " + getString(R.string.gq_right_answer, l.text));
+                Feel.say(page.content, ok ? inOrder() ? getString(R.string.correct) : getString(R.string.order_right_too) + " " + l.text : getString(R.string.wrong) + ". " + getString(R.string.gq_right_answer, l.text));
                 if (voiceAnswered && Speech.has(lang)) say(false);
             });
             row.addView(check);
@@ -354,11 +359,16 @@ public final class SentenceDrillActivity extends Activity {
         }
         boolean ok = orderRight();
         TextView verdict = ui.text(17, ok ? ui.good : ui.danger, Ui.MEDIUM);
-        verdict.setText(ok ? R.string.correct : R.string.wrong);
+        verdict.setText(!ok ? R.string.wrong : inOrder() ? R.string.correct : R.string.order_right_too);
         c.addView(verdict, Page.full(0, ui.dp(6)));
         Lang why = store.explainLang() == Lang.FA ? Lang.FA : Lang.EN;
-        OrderHelp.Help help = ok ? null : OrderHelp.explain(l.text, lang, why, lang == Lang.DE ? Lexicon.dict(Lang.DE) : null);
+        OrderHelp.Help help = ok ? null : OrderHelp.explain(chosen(), l.text, lang, why, Lexicon.dict(lang), Lexicon.nouns());
         c.addView(answer(l, help == null ? -1 : help.verb), Page.full(0, ui.dp(12)));
+        if (near != null) {
+            TextView t = ui.text(15, ui.text, Ui.REGULAR);
+            t.setText(getString(R.string.order_also_right, near));
+            c.addView(t, Page.full(0, ui.dp(12)));
+        }
         if (help != null) c.addView(why(help, why), Page.full(0, ui.dp(12)));
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -383,10 +393,20 @@ public final class SentenceDrillActivity extends Activity {
         c.addView(row, Page.full());
     }
 
-    private boolean orderRight() {
+    private List<String> chosen() {
         List<String> chosen = new ArrayList<>();
         for (int i : placed) chosen.add(tiles.get(i));
-        return SentenceDrills.inOrder(chosen, queue.get(at).text);
+        return chosen;
+    }
+
+    /** The sentence's own order. */
+    private boolean inOrder() {
+        return SentenceDrills.inOrder(chosen(), queue.get(at).text);
+    }
+
+    /** The sentence's own order or another right one. */
+    private boolean orderRight() {
+        return inOrder() || WordOrders.among(chosen(), also);
     }
 
     private TextView tile(String word, boolean placedTile) {

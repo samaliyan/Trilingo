@@ -386,8 +386,9 @@ public class ShadowingReadingsTest {
         notRight("The train leaves at 7:30.", "30", Lang.EN, "the train leaves at 7:35");
         notRight("The train leaves at 7:00.", "00", Lang.EN, "the train leaves at 7:45");
         notRight("Der Zug kommt um 7 Uhr.", "7", Lang.DE, "der Zug kommt um sieben Uhr dreißig");
-        // extra plain words are still free, and an extra number away from it is no part of it
-        right("Room 12 is free.", Lang.EN, "room 12 is not free");
+        // the written words are right with a plain word more (which costs half a word, "not" a whole one)
+        eq(75, score("Room 12 is free.", "room 12 is not free", Lang.EN).percent, "not said: the opposite");
+        eq("[2, 2, 2, 2]", Arrays.toString(score("Room 12 is free.", "room 12 is not free", Lang.EN).marks), "the written words are right");
         right("Der Bus kommt um 8:15.", Lang.DE, "der Bus kommt um Viertel nach acht Uhr");
         right("We meet at 7.", Lang.EN, "we meet at seven o'clock");
         right("Ich habe 2 Bücher und 3 Stifte.", Lang.DE, "ich habe 2 Bücher und 3 Stifte");
@@ -468,8 +469,9 @@ public class ShadowingReadingsTest {
         long t = System.nanoTime();
         Shadowing.Result best = null;
         for (int i = 0; i < 5; i++) best = Shadowing.score(s, g, Lang.DE);
-        // the first guess: all right but "zahlt" for "zahlte" (close); the extra ones are free
-        eq(g.get(0), best.heard, "worst case: the best guess found");
+        // the first guess and the last: all right but "zahlt" for "zahlte" (close); the last has fewer words more
+        eq(g.get(4), best.heard, "worst case: the best guess found");
+        eq("[1, 1, 1]", best.extra.toString(), "worst case: its words more");
         eq("[2, 2, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2]", Arrays.toString(best.marks), "worst case: its marks");
         long ms = (System.nanoTime() - t) / 5_000_000;
         System.out.println("shadowing worst case: " + ms + " ms");
@@ -481,7 +483,9 @@ public class ShadowingReadingsTest {
         t = System.nanoTime();
         Shadowing.Result r = score(s, h.toString(), Lang.DE);
         ms = (System.nanoTime() - t) / 1_000_000;
-        eq(100, r.percent, "a long heard text: the sentence in it found");
+        // every written word is right; all that is said besides takes half of it
+        eq(50, r.percent, "a long heard text: the sentence in it found");
+        ok(!Arrays.toString(r.marks).contains("0") && !Arrays.toString(r.marks).contains("1"), "a long heard text: all words right");
         ok(ms < 2000, "a long heard text: bounded work (" + ms + " ms)");
     }
 

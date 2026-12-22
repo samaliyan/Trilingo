@@ -30,6 +30,10 @@ public final class CheckActivity extends Activity {
     private int generation;
     /** The sentence the results on screen (or the check under way) are for; null: none. */
     private String checked;
+    /** The text is kept until it is cleared: Back, a call or another screen does not lose it. */
+    private static final String PREFS = "check", K_TEXT = "text", K_LANG = "lang";
+    private TextView clear;
+    private UndoBar undoBar;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -38,8 +42,14 @@ public final class CheckActivity extends Activity {
         lang = new Store(this).learning();       // starts on the language being learned (the chips change it)
         Lang asked = Lang.of(getIntent().getStringExtra(EXTRA_LANG));
         if (asked != null) lang = asked;
+        final Lang start = lang;
+        android.content.SharedPreferences kept = getSharedPreferences(PREFS, MODE_PRIVATE);
+        String draft = saved == null ? kept.getString(K_TEXT, "") : "";       // (after a rotation the field keeps its text)
+        // the kept text comes with its language, whatever screen this was opened from
+        if (!draft.isEmpty() && Lang.of(kept.getString(K_LANG, null)) != null) lang = Lang.of(kept.getString(K_LANG, null));
         if (saved != null && Lang.of(saved.getString("lang")) != null) lang = Lang.of(saved.getString("lang"));
         page = new Page(this, ui, getString(R.string.check_sentence));
+        undoBar = new UndoBar(this, ui, page.root);
         LinearLayout c = page.content;
 
         LinearLayout row = new LinearLayout(this);
@@ -51,10 +61,7 @@ public final class CheckActivity extends Activity {
             t.setMinHeight(ui.dp(48));
             t.setClickable(true);
             t.setFocusable(true);
-            t.setOnClickListener(v -> {
-                lang = l;
-                chips();
-            });
+            t.setOnClickListener(v -> choose(l));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             if (i > 0) lp.leftMargin = ui.dp(8);
             row.addView(t, lp);
@@ -85,18 +92,54 @@ public final class CheckActivity extends Activity {
             @Override public void onTextChanged(CharSequence t, int start, int before, int count) { }
 
             @Override public void afterTextChanged(android.text.Editable e) {
+                if (clear != null) clear.setVisibility(e.length() == 0 ? android.view.View.INVISIBLE : android.view.View.VISIBLE);
                 if (!Exercises.stale(e.toString(), checked)) return;
                 checked = null;
                 generation++;
                 results.removeAllViews();
             }
         });
+        c.addView(new LetterKeys(this, ui, text, () -> lang == Lang.DE), Page.full());
         c.addView(text, Page.full());
+
+        // before the first text leaves the phone: where it goes
+        LinearLayout under = new LinearLayout(this);
+        under.setGravity(Gravity.CENTER_VERTICAL);
+        TextView privacy = ui.text(12, ui.sub, Ui.REGULAR);
+        privacy.setText(R.string.writing_privacy);
+        under.addView(privacy, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        clear = ui.text(14, ui.accent, Ui.MEDIUM);
+        clear.setText(R.string.clear);
+        clear.setGravity(Gravity.CENTER);
+        clear.setMinHeight(ui.dp(48));
+        clear.setMinWidth(ui.dp(56));
+        clear.setBackground(ui.ripple(null, 12));
+        clear.setVisibility(android.view.View.INVISIBLE);
+        clear.setOnClickListener(v -> {
+            String was = text.getText().toString();
+            Lang wasLang = lang;
+            text.setText("");
+            lang = start;                            // an empty screen again, as this screen was opened
+            chips();
+            undoBar.show(getString(R.string.check_cleared), () -> {
+                if (text.length() > 0) return;       // written on already
+                lang = wasLang;
+                chips();
+                text.setText(was);
+                text.setSelection(was.length());
+            });
+        });
+        under.addView(clear);
+        c.addView(under, Page.full(ui.dp(4), 0));
+        if (!draft.isEmpty()) {
+            text.setText(draft);
+            text.setSelection(draft.length());
+        }
 
         TextView check = ui.pill(getString(R.string.check), true);
         check.setOnClickListener(v -> check());
         c.addView(check, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(50)));
-        ((LinearLayout.LayoutParams) check.getLayoutParams()).topMargin = ui.dp(12);
+        ((LinearLayout.LayoutParams) check.getLayoutParams()).topMargin = ui.dp(6);
 
         results = new LinearLayout(this);
         results.setOrientation(LinearLayout.VERTICAL);
@@ -116,6 +159,20 @@ public final class CheckActivity extends Activity {
         c.addView(src, Page.full(ui.dp(12), 0));
         chips();
         Net.start(this);
+    }
+
+    @Override protected void onStop() {
+        super.onStop();
+        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(K_TEXT, text.getText().toString().trim().isEmpty() ? "" : text.getText().toString())
+                .putString(K_LANG, lang.code).apply();
+    }
+
+    /** Another language: the results in the old one go, and a text already checked is checked again in the new one. */
+    private void choose(Lang l) {
+        if (l == lang) return;
+        lang = l;
+        chips();
+        if (checked != null) check();
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
@@ -158,11 +215,13 @@ public final class CheckActivity extends Activity {
         Net.run(() -> SentenceCheck.run(app, s, l), (checked, err) -> {
             if (gen != generation || isFinishing() || isDestroyed()) return;
             results.removeAllViews();
+            Lang other = OnlineCheck.other(s, l, Lexicon::guessLatin);
+            if (other != null) otherLanguage(other);
             if (checked == null) {
                 SentenceCheck.note(this, ui, results, getString(R.string.sentence_check_failed), ui.danger);
                 return;
             }
-            SentenceCheck.show(this, ui, results, s, l, checked.issues, (i, r) -> {
+            SentenceCheck.show(this, ui, results, s, l, checked, (i, r) -> {
                 String fixed = Exercises.applyFix(text.getText().toString(), s, i.offset, i.length, r);
                 if (fixed == null) return;           // changed since (the results go then, see onCreate)
                 text.setText(fixed);
@@ -170,7 +229,18 @@ public final class CheckActivity extends Activity {
                 check();
             }, () -> gen == generation);
             // offline: only what the app itself found; the sentence may have more
-            if (checked.partial) SentenceCheck.note(this, ui, results, getString(R.string.sentence_check_partial), ui.sub);
+            if (checked.partial) SentenceCheck.note(this, ui, results, SentenceCheck.why(this, checked, R.string.sentence_check_partial), ui.sub);
         });
+    }
+
+    /** German with "English" chosen gets a mark on every word: above them, the other language to tap. */
+    private void otherLanguage(Lang other) {
+        SentenceCheck.note(this, ui, results, getString(R.string.check_other_language, other.label), ui.text);
+        TextView as = ui.pill(getString(R.string.check_as, other.label), false);
+        as.setOnClickListener(v -> choose(other));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = ui.dp(8);
+        lp.bottomMargin = ui.dp(12);
+        results.addView(as, lp);
     }
 }

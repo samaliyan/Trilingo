@@ -22,6 +22,8 @@
     <string name="speak_no_voice">No %1$s voice on this phone: add it in Android\'s text-to-speech settings.</string>
     <string name="via_service">Translated by %1$s</string>
     <string name="did_you_mean">Did you mean</string>
+    <string name="also_german">Also a German word: %1$s</string>
+    <string name="also_english">Also an English word: %1$s</string>
     <string name="unknown_word">“%1$s” is not a word we know</string>
     <string name="unknown_word_hint">It is in no German or English dictionary, so a translation would only be a guess. If it is a name, “Translate it anyway” writes it as it sounds.</string>
     <string name="unknown_show_guess">Translate it anyway (a guess)</string>
@@ -60,8 +62,11 @@
     <string name="close">Close</string>
     <string name="clipboard_empty">Nothing to paste</string>
     <string name="no_letters">Type a word to translate.</string>
+    <string name="only_numbers">Only plain numbers can be read out: 8, 3,5 or 1.000. To translate a time, a date or a price, type it in a sentence.</string>
     <string name="error_offline">No internet connection.</string>
     <string name="error_offline_hint">Words you looked up before still work without internet.</string>
+    <!-- no internet: a German compound of which only the last part is known ("Haustür: … die Tür – door") -->
+    <string name="last_part_known">The built-in dictionary has only a part of the word: %1$s.</string>
     <string name="error_service">The translation service did not answer.</string>
     <string name="error_service_hint">Try again in a moment. If it keeps happening, choose the other service in Settings.</string>
     <string name="retry">Try again</string>
@@ -96,6 +101,10 @@
     <string name="shadow_score">%1$d%% · %2$s</string>
     <string name="shadow_best">Your best: %1$d%%</string>
     <string name="shadow_heard">Understood: “%1$s”</string>
+    <string name="shadow_extra">Not in the sentence: %1$s</string>
+    <string name="heard_no_network">The speech recognition has no connection. Check the internet and try again.</string>
+    <string name="heard_no_server">The speech recognition did not answer. Try again in a moment.</string>
+    <string name="heard_no_audio">The microphone could not be used. Perhaps another app is recording.</string>
     <string name="shadow_nothing">Nothing was understood. Speak a little louder, close to the phone.</string>
     <string name="shadow_legend">Green: understood · amber: nearly · red: not understood. Tap a red or amber word to hear it slowly.</string>
     <string name="shadow_no_recognizer">Speech recognition is not available on this phone, so your speech cannot be scored. You can still listen and repeat.</string>
@@ -134,6 +143,10 @@
     <string name="reader_file_failed">The file could not be read.</string>
     <string name="reader_pdf_failed">No text was found in the PDF (or it could not be opened).</string>
     <string name="reader_too_short">The text is too short.</string>
+    <string name="reader_no_space">There is not enough free storage on the phone to keep this text. Free some space, then open it again.</string>
+    <string name="reader_full_title">The reader is full</string>
+    <string name="reader_full">The reader keeps %1$d texts. To make room for the new one, the text opened longest ago goes, with its page: \"%2$s\", page %3$d of %4$d.\n\nYou can also remove another text from the list yourself, or save a backup first.</string>
+    <string name="reader_full_go">Remove it and open</string>
     <string name="reader_language">Only German and English texts can be read here.</string>
     <string name="reader_known">You know %1$d%% of the words</string>
     <string name="reader_fit_easy">Comfortable reading</string>
@@ -208,6 +221,7 @@
     <string name="offline_wifi">Download on Wi-Fi only</string>
     <string name="offline_wifi_hint">The models are about 60 MB.</string>
     <string name="offline_tip">Tip: download offline translation in Settings to translate without internet.</string>
+    <string name="via_on_device_stays">Translated on the phone (offline). Tap here to translate it online.</string>
     <string name="via_on_device">Translated on the phone (offline). The online translation replaces it when you are back online.</string>
     <string name="section_display">Display</string>
     <string name="section_history">History</string>
@@ -217,7 +231,7 @@
     <string name="service">Translation service</string>
     <string name="service_google">Google Translate (recommended, shows all meanings)</string>
     <string name="service_mymemory">MyMemory (one translation per word)</string>
-    <string name="service_hint">If it does not answer, the other one is used automatically.</string>
+    <string name="service_hint">The text you translate is sent to this service. If it does not answer, the other one is used.</string>
     <string name="theme">Theme</string>
     <string name="phone_setting">Phone setting</string>
     <string name="theme_light">Light</string>
@@ -231,8 +245,8 @@
     <string name="clear_history">Clear history</string>
     <string name="clear_history_short">Clear</string>
     <string name="clear_history_confirm">Clear the history?</string>
-    <string name="clear_history_body">The list of looked-up words is removed, with the practice of words you did not save. Your saved words, their folders and review times stay.</string>
-    <string name="history_empty">History is already empty</string>
+    <string name="clear_history_body">The list of looked-up words is removed, with the pictures, sounds and answers kept for them, and the practice of words you did not save. Your saved words, their folders and review times stay.</string>
+    <string name="history_cleared">History cleared</string>
     <string name="widget_add_home">Add widget to home screen</string>
     <string name="widget_add_hint">A search bar on your home screen with voice, review and scan. Translations open in a small window right there. Make it taller to see your recent words.</string>
     <string name="widget_card_add">Add Word card to home screen</string>
@@ -243,8 +257,36 @@
     <string name="check_now">Check for updates now</string>
     <string name="version_value">Version %1$s (build %2$d)</string>
     <string name="source_code">Source code</string>
-    <string name="data_sources">Word data</string>
-    <string name="data_sources_value">German nouns: Wiktionary (CC BY-SA 4.0)\nWord lists: FrequencyWords (MIT)\nExample sentences: Tatoeba (CC BY 2.0 FR)\nMeanings: Wiktionary (CC BY-SA), Free Dictionary API\nPictures: Wikimedia Commons, Wikipedia\nWord levels: Words-CEFR-Dataset, german-cefr-wordlist (MIT)\nSentence check: LanguageTool\nText recognition: Google ML Kit\nOffline dictionary: Wiktionary (CC BY-SA)</string>
+    <string name="data_sources">Sources and licences</string>
+    <string name="data_sources_value">Where the words, examples, pictures and fonts come from</string>
+    <string name="sources_intro">Tap a source to open its page. The grammar lessons, stories, conversations, phrases and exercises were written for this app. \"My class\" follows the order of the textbook \"Starten wir! A1\"; no text is taken from it.</string>
+    <!-- "Example sentences · CC BY 2.0 FR" -->
+    <string name="source_line">%1$s · %2$s</string>
+    <string name="report_problem">Report a problem</string>
+    <string name="report_problem_hint">Opens GitHub in your browser with only the version of the app and of Android filled in. To send it you need a free GitHub account, and everyone can read it.</string>
+    <string name="privacy">Where your texts go</string>
+    <string name="privacy_hint">What is sent over the internet, to whom and when</string>
+    <string name="privacy_intro">Your saved words, history, progress and reader texts are kept on this phone. There is no account, no advertising and no analytics. To translate and to look things up, the app sends these over the internet:</string>
+    <string name="privacy_translate">Text you translate → Google or MyMemory</string>
+    <string name="privacy_translate_text">What you type, say, scan, share, select in another app or open with the bubble goes to Google Translate. It goes to MyMemory if you choose that service, or when Google does not answer. While you type, a short pause is enough, and the first suggestion is looked up too. Words and sentences you tap in a text are sent in the same way.
+
+Saved words without a meaning, such as an imported list, are looked up there by the app itself.</string>
+    <string name="privacy_word">The word → dictionaries and picture sites</string>
+    <string name="privacy_word_text">For meanings, examples, recordings and pictures, the word you look up or review goes to Wiktionary, Wikipedia, Wikimedia Commons, the Free Dictionary API, Tatoeba, ARASAAC, Pixabay and Unsplash. Once a day the word of the day is sent for its picture; you can turn this off under Display.</string>
+    <string name="privacy_check">A sentence you check → LanguageTool</string>
+    <string name="privacy_check_text">Only when you tap \"Check\": in Check a sentence, Writing practice, My class and at the end of a grammar lesson.</string>
+    <string name="privacy_speak">Your voice → your phone\'s speech service</string>
+    <string name="privacy_speak_text">When you speak, the speech recogniser of your phone listens, usually Google\'s app. It may send your voice to its maker. Trilingo gets only the text. With \"My voice\" the app itself records you: this recording stays on the phone.\n\nWords read aloud go to your phone\'s text-to-speech service, usually also Google\'s, which may use the internet for some voices.</string>
+    <string name="privacy_scan">Scan text and offline translation → stay on the phone</string>
+    <string name="privacy_scan_text">Pictures are read on the phone by Google ML Kit; only the text you then translate is sent. Offline translation also works on the phone. ML Kit may send Google technical data about itself, and the offline language files are downloaded from Google when you ask for them.</string>
+    <string name="privacy_reader">The reader → the page\'s own site</string>
+    <string name="privacy_reader_text">A web page you open is loaded from its site. Books and files you open stay on the phone.</string>
+    <string name="privacy_update">Updates and problems → GitHub</string>
+    <string name="privacy_update_text">GitHub is asked whether there is a new version; you can turn this off under Updates. \"Report a problem\" opens GitHub in your browser, and nothing is sent until you send it there. Everyone can read what you write there.</string>
+    <string name="privacy_backup">Backups → where you put them</string>
+    <string name="privacy_backup_text">A backup file goes only to the place you choose. If Android\'s own backup is on, Android also copies the app\'s data to your Google account; you can turn that off in the phone\'s settings.</string>
+    <string name="privacy_tip">For something private, such as a letter from a doctor: download \"Translate without internet\" first, then turn the internet off while you translate. Nothing is sent then. Clear the text before you turn the internet on again. In your recent words, a text of more than three words stays as your phone translated it: it is sent only if you tap \"translate it online\" there.</string>
+    <string name="privacy_all">The full list with all addresses</string>
     <string name="no_browser">No browser found</string>
 
     <!-- Updates -->
@@ -257,9 +299,31 @@
     <string name="later">Later</string>
     <string name="downloading">Downloading…</string>
     <string name="downloading_pct">Downloading… %1$d%%</string>
-    <string name="download_failed">Download failed. Please try again.</string>
+    <string name="update_bar">Update available: Trilingo %1$s</string>
+    <string name="update_new">What is new:</string>
+    <string name="update_all_changes">All changes on GitHub</string>
+    <string name="update_size">The download is %1$s.</string>
+    <string name="update_size_rest">%1$s of %2$s are still to download.</string>
+    <string name="update_metered">This connection may cost data (mobile data or a hotspot).</string>
+    <string name="update_ready">It is already downloaded.</string>
+    <string name="update_install">Install</string>
+    <string name="update_skip">Skip this version</string>
+    <string name="update_running">The update is still downloading.</string>
+    <string name="update_try_again">Try again</string>
+    <string name="update_failed_title">The update was not installed</string>
+    <string name="update_failed_network">The connection broke off. Check your internet connection.</string>
+    <string name="update_failed_kept">What is downloaded (%1$s) is kept: \"Try again\" goes on from there.</string>
+    <string name="update_failed_server">GitHub did not send the file. Try again later.</string>
+    <string name="update_failed_space">There is not enough free storage on this phone. Delete something you do not need, then try again.</string>
+    <string name="update_failed_broken">The downloaded file was damaged and has been deleted. Try again, if you can over another connection.</string>
+    <string name="update_failed_not_newer">The file on GitHub is not newer than your app. Nothing was changed. Look for updates again later.</string>
     <string name="install_failed">The update could not be installed. Please try again.</string>
-    <string name="install_conflict">This update is signed differently from the installed app. Uninstall Trilingo, then install the new version from GitHub.</string>
+    <string name="install_conflict">Android cannot install this version over your app, because it is signed with another key. Your app stays as it is, and you can go on using it.\n\nTo change to the new version, Trilingo has to be removed first. This deletes all your words and your progress from the phone, so save a backup first:\n\n1. Tap \"Back up now\" and choose a place outside the app, such as Downloads.\n2. Remove Trilingo.\n3. Install the new version from GitHub.\n4. In its Settings, tap \"Restore a backup\".</string>
+    <string name="then_new_title">Your backup is saved</string>
+    <string name="then_new">To change to the new version, read this to the end first:\n\n1. Remember where you saved the backup. It must be outside the app, such as in Downloads.\n2. Remove Trilingo from the phone.\n3. Install the new version from GitHub.\n4. In its Settings, tap \"Restore a backup\" and choose the file.</string>
+    <string name="install_incompatible">This version does not run on this phone. Your app stays as it is, with all your words.</string>
+    <string name="install_no_space">There is not enough free storage to install the update. Delete something you do not need, then try again. The download is kept.</string>
+    <string name="install_blocked">This phone did not allow the installation, for example because of its security settings. Your app stays as it is.</string>
 
     <!-- Widget -->
     <string name="widget_name">Translate</string>
@@ -472,16 +536,22 @@
         <item quantity="one">%1$d word (aim: %2$d–%3$d)</item>
         <item quantity="other">%1$d words (aim: %2$d–%3$d)</item>
     </plurals>
-    <string name="writing_privacy">To find mistakes, your text is sent to LanguageTool (languagetool.org).</string>
+    <string name="writing_privacy">To find mistakes, your text is sent over the internet to LanguageTool (languagetool.org).</string>
     <string name="writing_points_found">The points</string>
-    <string name="writing_points_probably">Found by their key words: probably written about, not marked for how well.</string>
+    <string name="writing_points_probably">A guess from key words. It can be wrong, and it does not say how well you wrote. Change the ticks where they are wrong.</string>
     <string name="writing_point_yes">Probably written about: %1$s</string>
-    <string name="writing_point_no">Not found: %1$s</string>
+    <string name="writing_point_no">Did you write about this? %1$s</string>
+    <string name="writing_point_seen">Because you wrote: “%1$s”</string>
+    <string name="writing_point_ask">I did not find this. Did you write about it? Then tick it.</string>
+    <string name="writing_not_done">The task counts as done with at least %1$d words and %2$d points ticked.</string>
     <string name="writing_form">Form and length</string>
     <string name="writing_opening_ok">The greeting fits this kind of letter.</string>
     <string name="writing_opening_no">Start with a greeting that fits, such as: %1$s</string>
+    <string name="writing_opening_check">Check your greeting. The app does not know “%1$s”. Usual here: %2$s</string>
     <string name="writing_closing_ok">The closing fits this kind of letter.</string>
     <string name="writing_closing_no">End with a closing that fits, such as: %1$s</string>
+    <string name="writing_closing_check">Check your closing. The app does not know “%1$s”. Usual here: %2$s</string>
+    <string name="writing_pair">In British English these two go together: %1$s.</string>
     <string name="writing_address_ok">One form of address throughout (%1$s).</string>
     <string name="writing_address_no">Use one form of address throughout: here %1$s (not du and Sie mixed).</string>
     <string name="writing_length_ok">Length: %1$s words (aim: %2$s–%3$s).</string>
@@ -489,6 +559,7 @@
     <string name="writing_language">Language</string>
     <string name="writing_offline">Offline: only the app\'s own rules were used; the text may have more mistakes.</string>
     <string name="writing_model_show">Show a model answer</string>
+    <string name="writing_model_wait">Write at least %1$d words and check them. Then you can open a model answer here.</string>
     <string name="writing_model_hide">Hide the model answer</string>
     <string name="writing_model_note">One way to write it. Yours can be different and just as good.</string>
     <string name="import_words">Import words…</string>
@@ -748,6 +819,12 @@
     <string name="use_fix">Use %1$s</string>
     <string name="check_source">Checked by LanguageTool and Trilingo\'s own rules</string>
     <string name="sentence_check_partial">Offline: only the app\'s own rules were checked. Connect to the internet for a full check.</string>
+    <string name="check_busy">The checking service is busy: only the app\'s own rules were checked. Try again in a minute.</string>
+    <string name="check_busy_none">The checking service is busy. The app\'s own rules found no mistake; try again in a minute for the full check.</string>
+    <string name="check_ok_persian">Nothing found. There are only a few rules for Persian, so the text may still have mistakes.</string>
+    <string name="check_other_language">This looks like %1$s.</string>
+    <string name="check_as">Check as %1$s</string>
+    <string name="check_cleared">Text cleared</string>
 
     <!-- Scan text -->
     <string name="scan_text">Scan text</string>
@@ -813,6 +890,13 @@
     <string name="note_typo">one letter is wrong</string>
     <string name="note_number">write the number in letters</string>
     <string name="note_article">write the article too</string>
+    <string name="note_old">that is the old spelling</string>
+    <string name="note_apostrophe">mind the apostrophe</string>
+    <string name="note_short">write it as you hear it, the short or the full form</string>
+    <string name="note_spaces">mind the spaces and hyphens</string>
+    <string name="key_letter">Letter %1$s</string>
+    <string name="key_capital_letter">Capital letter %1$s</string>
+    <string name="key_capitals">Capital letters</string>
     <string name="no_voice">No %1$s voice on this phone</string>
     <string name="no_voice_hint">Listening practice uses the phone\'s text-to-speech. Install the voice data, then come back.</string>
     <string name="install_voice">Install voice</string>
@@ -880,27 +964,40 @@
     <string name="section_backup">Backup</string>
     <string name="backup_now">Back up now</string>
     <string name="backup_hint">Saved words, review progress, recent words, the learning plan, grammar, stories, the reader\'s known words and texts, and settings, in one file</string>
-    <string name="backup_failed">Could not save the backup</string>
+    <string name="backup_failed">Could not save the backup. Check the free storage, or choose another place.</string>
     <plurals name="backup_done">
         <item quantity="one">Backup saved (%d word)</item>
         <item quantity="other">Backup saved (%d words)</item>
     </plurals>
+    <string name="backup_left_title">Backup saved, without some texts</string>
+    <string name="backup_left">All your words and your progress are in the backup. These texts of the reader are not, because there was no room for them:\n%1$s\n\nKeep their files: on another phone you can open them again.</string>
     <string name="restore">Restore a backup</string>
-    <string name="restore_hint">Adds the words of a backup file. Nothing on this phone is deleted.</string>
+    <string name="restore_hint">Adds the words and the progress of a backup file. Nothing on this phone is deleted, and the settings you chose here stay.</string>
     <string name="restore_failed">Could not open the file picker</string>
+    <string name="restore_damaged">This backup is damaged or incomplete. Try an older one.</string>
     <string name="restore_not_backup">This file is not a Trilingo backup.</string>
     <string name="restore_newer_version">This backup was made by a newer version of Trilingo. Update the app, then restore it.</string>
     <string name="restore_too_big">This file is too big to be a Trilingo backup (more than 30 MB).</string>
     <string name="restore_no_memory">There is not enough free memory to read this backup. Close other apps and try again.</string>
     <string name="restore_unreadable">Could not read this file. If it is in a cloud folder, check the connection and try again.</string>
-    <string name="restore_confirm">Backup from %1$s: %2$d saved words and %3$d recent words, with the learning plan, grammar, stories and the reader\'s known words and texts. They are added to what you have now, and its settings are used.</string>
+    <string name="restore_confirm">Backup from %1$s: %2$d saved words and %3$d recent words, with the learning plan, grammar, stories and the reader\'s known words and texts. They are added to what you have now: nothing on this phone is lost, and the settings you chose here stay.</string>
+    <string name="restore_no_texts">This phone has too little free memory for the books and texts of the reader. They are left out; everything else is restored.</string>
+    <string name="restore_newer_app">It was made by a newer version of Trilingo (%1$s). Anything only that version knows is left out: update the app first to get everything.</string>
+    <string name="restore_no_recent">The recent words are left out, because \"Save looked-up words\" is off on this phone.</string>
+    <string name="restore_left_title">Some texts were not restored</string>
+    <string name="restore_left">These texts of the reader were not in the backup, or there was no room for them:\n%1$s\n\nYou can open their files again in the reader.</string>
     <string name="restore_short">Restore</string>
     <string name="restore_reader_failed">The reader\'s part of this backup could not be restored. Everything else was.</string>
     <string name="auto_backup">Automatic backup</string>
     <string name="auto_backup_off">Off</string>
     <string name="auto_backup_weekly">Weekly</string>
     <string name="auto_backup_daily">Daily</string>
-    <string name="auto_backup_hint">A backup file is written into a folder you choose, when your data has changed. The newest four are kept.</string>
+    <string name="auto_backup_hint">A backup file is written into a folder you choose, when your data has changed (\"Daily\": also after you have learned, at most every two hours). The newest four of this phone are kept.</string>
+    <string name="auto_backup_moved">It was on before (%1$s). On this phone it is off until you choose a folder.</string>
+    <string name="auto_backup_moved_message">Automatic backup was on (%1$s), but its folder does not come along to this phone. Until you choose a folder here, no new backups are made.</string>
+    <string name="auto_backup_choose">Choose a folder</string>
+    <string name="auto_backup_slow">The folder does not answer yet. The backup goes on in the background.</string>
+    <string name="auto_backup_left">Without these texts of the reader (no room): %1$s</string>
     <string name="auto_backup_last">Last automatic backup: %1$s</string>
     <string name="auto_backup_never">No automatic backup yet</string>
     <string name="auto_backup_failed">Last backup failed — choose the folder again</string>
@@ -912,7 +1009,7 @@
     <string name="auto_backup_not_written">Could not write the backup into this folder</string>
     <string name="data_not_saved_bar">Changes are not being saved — the phone\'s storage may be full</string>
     <string name="data_damaged_title">Some of your data could not be read</string>
-    <string name="data_damaged_message">This could not be read and started empty:\n%1$s\n\nA copy of the damaged file was kept on this phone. You can restore a backup (it is added to what you have now) or save the damaged copy to send it for help.</string>
+    <string name="data_damaged_message">This could not be read and started empty:\n%1$s\n\nA copy of the damaged file was kept on this phone. You can restore a backup (it is added to what you have now) or save the damaged copy and ask for help under Settings → \"Report a problem\". Do not attach the copy there: everyone could read what is in it.</string>
     <string name="data_restore_backup">Restore a backup</string>
     <string name="data_save_copy">Save a copy of the damaged file</string>
     <string name="data_save_copy_first">Save a copy of the first damaged file</string>
@@ -923,6 +1020,7 @@
     <string name="data_course">your learning plan</string>
     <string name="data_grammar">your grammar progress</string>
     <string name="data_reader_texts">the list of texts in the reader</string>
+    <string name="data_writing">your writing drafts</string>
     <string name="data_reader_known">the words you marked as known in the reader</string>
     <string name="data_other">some of your data</string>
     <plurals name="restored_n">
@@ -948,6 +1046,8 @@
 
     <!-- 1.8: compounds, numbers, a meaning for every search -->
     <string name="word_parts">Word parts</string>
+    <!-- a compound the built-in dictionary does not have, without an answer: its parts with their meanings -->
+    <string name="parts_known">Its parts are in the built-in dictionary: %1$s.</string>
     <string name="word_part_desc">%1$s: %2$s. Tap to look it up</string>
     <string name="female_form">Female form of %1$s</string>
     <string name="number_row">Number %1$s</string>
@@ -1386,6 +1486,8 @@
     <string name="word_not_found">No meaning found. Open it in Translate for more.</string>
     <string name="word_not_found_short">No meaning found</string>
     <string name="sheet_form">%1$s → %2$s · %3$s</string>
+    <!-- a compound the built-in dictionary does not have: its last part with its meaning ("das Amt – office") -->
+    <string name="sheet_contains">Contains: %1$s</string>
     <string name="translate_sentence">Translate sentence</string>
     <string name="sentence_not_translated">The sentence could not be translated. Try again.</string>
     <string name="saved_word">Saved</string>
@@ -1439,6 +1541,8 @@
     <string name="listening">Listening</string>
     <string name="order_task">Put the words in order to say:</string>
     <string name="order_mine_right">My order is right too</string>
+    <string name="order_right_too">Right too. The sentence here was:</string>
+    <string name="order_also_right">Also right: %1$s</string>
     <string name="tile_remove">Tap to take it back</string>
     <string name="listen_task">Listen, then choose what it means.</string>
     <string name="listen_again">Listen again</string>
@@ -1468,6 +1572,13 @@
     <string name="letter_no_calendar">No calendar app found.</string>
     <string name="letter_period">Time to answer: %1$s</string>
     <string name="letter_period_note">Counted from the day the letter reached you (keep the envelope or note the date).</string>
+    <string name="letter_period_invoice">Counted from the date of the invoice.</string>
+    <string name="letter_period_letter">Counted from the date of the letter.</string>
+    <string name="letter_period_unsaid">The letter does not say from which day it counts. To be safe, count from the date of the letter.</string>
+    <string name="letter_period_safe">To be safe, act by %1$s: counted from the date in the letter.</string>
+    <string name="letter_no_year">The letter gives no year. Check that %1$s is right.</string>
+    <string name="letter_maybe">There may be a deadline here. Read this sentence again:</string>
+    <string name="letter_no_deadline">No deadline found. Please check it yourself: look for bis, spätestens, innerhalb, binnen or Frist in the letter.</string>
     <string name="letter_amounts">Amounts</string>
     <string name="letter_numbers">Reference numbers</string>
     <string name="letter_numbers_note">Write these on every letter you send back and give them on the phone.</string>
@@ -1552,7 +1663,7 @@
     <string name="lesson_now_you">Now you</string>
     <string name="lesson_now_you_task">Write one sentence about yourself in %1$s with this rule.</string>
     <string name="lesson_now_you_hint">Your sentence</string>
-    <string name="lesson_now_you_note">Optional: it doesn\'t count in your score.</string>
+    <string name="lesson_now_you_note">Optional: it doesn\'t count in your score. When you tap \"Check\", your sentence is sent to LanguageTool (languagetool.org) to find mistakes.</string>
     <string name="lesson_now_you_offline">Checked offline: the app\'s own rules found no mistake. Connect to the internet for a full check.</string>
     <string name="lesson_now_you_save">Save for review</string>
     <string name="lesson_now_you_saved">Added to review</string>
@@ -1846,7 +1957,7 @@
     <string name="class_groups">Word groups</string>
     <string name="class_writing_task">Task %1$d</string>
     <string name="class_writing_hint">Write in German</string>
-    <string name="class_writing_note">Your text is kept as you type. The check finds common mistakes offline, and more online.</string>
+    <string name="class_writing_note">Your text is kept as you type. \"Check\" finds common mistakes on the phone; to find more, your text is sent to LanguageTool (languagetool.org).</string>
     <string name="class_quiz_title">Quiz · Lektion %1$d</string>
     <string name="class_quiz_count">Question %1$d of %2$d</string>
     <string name="class_quiz_meaning">What does it mean?</string>

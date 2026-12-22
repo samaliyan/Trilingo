@@ -173,6 +173,11 @@ public final class PictureMemoryTest {
         run.clear();
         eq(0, run.size(), "cleared");
         eq(2, c.size(), "copy not cleared");
+        // with "Save history" off only the pictures of saved words go into the file
+        PictureMemory saved = c.copy(k -> k.equals("de|Hund"));
+        eq(1, saved.size(), "only the words kept");
+        ok(saved.get("de|Hund", NOW) != null, "the kept word");
+        eq(2, c.size(), "the whole list stays as it is");
     }
 
     static void size() {

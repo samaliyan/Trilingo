@@ -46,6 +46,8 @@ public final class BubbleActivity extends Activity {
     private Lookup shown;
     /** Its heading when not "From German" (null: that one). */
     private String shownHead;
+    /** What was changed in the typed text ("Showing results for Müll"), and a word offered for it; or null. */
+    private String note, offer;
     private EditText input;
     private ProgressBar busy;
     private LinearLayout results;
@@ -383,22 +385,29 @@ public final class BubbleActivity extends Activity {
         }
         int g = ++generation;
         // the same reading as the main screen: numbers, umlauts, compound typos, language (or the one chosen)
-        Resolver.Prepared prep = Lexicon.resolver().prepare(typed, forced, null);
+        final Lang chosen = Text.fitting(forced, typed);
+        Resolver.Prepared prep = Lexicon.resolver().prepare(typed, chosen, null);
         String q = prep.text;
+        note = prep.corrected ? getString(R.string.showing_results_for) + " " + q : null;
+        offer = prep.hint;
         if (q.isEmpty() || !Text.hasLetter(q)) {
             results.removeAllViews();
             busy.setVisibility(View.INVISIBLE);
             shown = null;
             showStar();
+            if (q.codePoints().anyMatch(Character::isDigit)) message(getString(R.string.only_numbers));
             return;
         }
-        Lookup instant = history.find(q, prep.source);
+        // ("Schloss" is not the "schloss" of schließen looked up before)
+        Lookup instant = Answers.kept(history, q, typed, prep.source, Lexicon::germanCase);
         // a guess an older version saved for a word nothing knows: judged anew, not shown again
         final Lookup oldGuess = instant != null && LookupFlow.guessKept(instant) ? instant : null;
         if (oldGuess != null) instant = null;
-        if (instant == null) instant = Lexicon.resolver().offline(prep, false, System.currentTimeMillis());
+        if (instant == null) instant = LookupFlow.builtIn(prep, false);
         if (instant != null) show(instant, null, typed);
-        if (instant != null && !Dict.SERVICE.equals(instant.service) && !Compounds.SERVICE.equals(instant.service)
+        // a longer text translated on the phone stays there (in the app itself it can be sent on request)
+        if (instant == null && (instant = OnDevice.kept(q, forced, history)) != null) show(instant, null, typed);
+        if (OnDevice.staysHere(instant) || instant != null && !Dict.SERVICE.equals(instant.service) && !Compounds.SERVICE.equals(instant.service)
                 && !OnDevice.SERVICE.equals(instant.service)          // translated on the phone: asked again
                 && !(instant.sense.isEmpty() && store.stale(q))) {
             busy.setVisibility(View.INVISIBLE);
@@ -410,17 +419,18 @@ public final class BubbleActivity extends Activity {
         busy.setVisibility(View.VISIBLE);
         int service = store.service();
         Lang guess = prep.source != null ? prep.source : Lexicon.guessLatin(q);
-        final Lang chosen = forced;
         Net.POOL.execute(() -> {
             Lookup r = null;
             List<String> offered = null;           // a word nothing knows: the words it may be
             String fixed = null;                   // or the one word it surely is
+            Exception fail = null;
             try {
                 r = engine.translate(q, guess, service, System.currentTimeMillis(),
                         () -> g == generation);        // typed on meanwhile: given up, the thread is free for the new text
                 if (prep.split == null && WordCheck.notAWord(r, prep, Lexicon.LISTS)) {
                     String word = WordCheck.asTyped(q, prep);
                     List<Spelling.Candidate> near = WordCheck.near(word, chosen, r.suggestion, Lexicon.LISTS);
+                    if (prep.hint != null) WordCheck.offer(near, word, prep.hint);
                     String sure = WordCheck.sure(word, near, r.suggestion);
                     offered = new ArrayList<>();
                     for (Spelling.Candidate c : near) offered.add(c.word);
@@ -432,9 +442,10 @@ public final class BubbleActivity extends Activity {
                         offered = null;
                     }
                 }
-            } catch (Engine.Failure | RuntimeException ignored) {
-                // shown below
+            } catch (Engine.Failure | RuntimeException e) {
+                fail = e;                          // shown below
             }
+            final Exception why = fail;
             Lookup res = r;
             final List<String> words = offered;
             final String correction = fixed;
@@ -450,19 +461,27 @@ public final class BubbleActivity extends Activity {
                     return;
                 }
                 boolean none = res != null && MainActivity.echoes(res);
-                if (res != null && !none && !(phone && first != null)) {
+                // the backup's one word does not take the place of the dictionary's entry with its meanings
+                boolean backup = service == Services.GOOGLE && res != null && Services.NAMES[Services.MYMEMORY].equals(res.service);
+                if (res != null && !none && !(phone && first != null)
+                        && (first == null || Answers.replaces(res.withSuggestion(""), null, correction != null, backup))) {
                     show(res, correction == null ? null : getString(R.string.showing_results_for) + " " + correction, typed);
                     store.fresh(q);
                     if (save) keep(res);            // while the word is typed: once it has stayed a moment
                     else handler.postDelayed(keepIdle, 2000);
                 } else if (first == null) {
-                    Lookup any = Lexicon.resolver().offline(prep, true, System.currentTimeMillis());
+                    Lookup any = LookupFlow.builtIn(prep, true);
                     // no answer and an inflected form (habe, Häuser, went): its base form's entry, said so
                     Lookup base = any == null && res == null && prep.number < 0
                             ? Lexicon.resolver().offlineBase(q, prep.source, System.currentTimeMillis()) : null;
                     if (any != null) show(any, null, typed);
                     else if (base != null) show(base, getString(R.string.form_of, Text.clean(base.query), base.source.label), typed);
-                    else message(res == null ? getString(R.string.error_service) : getString(R.string.bubble_unknown));
+                    else {
+                        String m = getString(res != null ? R.string.bubble_unknown
+                                : LookupFlow.noInternet(BubbleActivity.this, why) ? R.string.error_offline : R.string.error_service);
+                        String parts = res != null ? "" : LookupFlow.partsOf(prep);
+                        message(parts.isEmpty() ? m : m + "\n\n" + getString(R.string.parts_known, parts));
+                    }
                 } else if (save) {
                     keepShown();                    // the saved word or dictionary entry stays on screen
                 } else {
@@ -474,7 +493,7 @@ public final class BubbleActivity extends Activity {
 
     private void keep(Lookup l) {
         kept = l;
-        if (!store.saveHistory() || l.hasSuggestion()) return;
+        if (!store.saveHistory() || l.hasSuggestion() || Answers.nounKept(history, l, Lexicon::germanCase)) return;
         history.add(l.withTime(System.currentTimeMillis()));
         WidgetProvider.updateAll(this);
     }
@@ -565,20 +584,7 @@ public final class BubbleActivity extends Activity {
     /** A word that is in no dictionary: not translated; the words it may be, each a tap away. */
     private void unknown(String typed, List<String> near) {
         message(getString(R.string.unknown_word, typed));
-        for (String word : near) {
-            TextView row = ui.text(17, ui.accent, Ui.MEDIUM);
-            row.setText(word);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setMinHeight(ui.dp(48));
-            row.setPadding(ui.dp(14), 0, ui.dp(14), 0);
-            row.setBackground(ui.ripple(ui.round(ui.accentSoft, 14), 14));
-            row.setContentDescription(getString(R.string.did_you_mean_desc, word));
-            row.setOnClickListener(v -> setText(word));
-            LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            rp.topMargin = ui.dp(8);
-            rp.rightMargin = ui.dp(10);
-            results.addView(row, rp);
-        }
+        for (String word : near) results.addView(offered(word), offeredAt());
     }
 
     private void message(String m) {
@@ -609,6 +615,13 @@ public final class BubbleActivity extends Activity {
         results.removeAllViews();
         // a new result from its top (a long one scrolled down stayed scrolled)
         if (other && results.getParent() instanceof android.widget.ScrollView) ((android.widget.ScrollView) results.getParent()).scrollTo(0, 0);
+        if (note != null && head == null) {
+            TextView changed = ui.text(13, ui.sub, Ui.REGULAR);
+            changed.setText(note);
+            Ui.bidi(changed);
+            changed.setPadding(0, ui.dp(6), ui.dp(10), 0);
+            results.addView(changed);
+        }
         // "From German · das Wasser" with a speaker for the word itself (a German noun with its article)
         LinearLayout fromRow = new LinearLayout(this);
         fromRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -684,6 +697,32 @@ public final class BubbleActivity extends Activity {
             rp.topMargin = ui.dp(10);
             results.addView(row, rp);
         }
+        if (offer != null) {
+            TextView label = ui.text(13, ui.sub, Ui.REGULAR);
+            label.setText(R.string.did_you_mean);
+            label.setPadding(0, ui.dp(10), ui.dp(10), 0);
+            results.addView(label);
+            results.addView(offered(offer), offeredAt());
+        }
     }
 
+    /** A word the typed one may be; a tap translates it. */
+    private View offered(String word) {
+        TextView row = ui.text(17, ui.accent, Ui.MEDIUM);
+        row.setText(word);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinHeight(ui.dp(48));
+        row.setPadding(ui.dp(14), 0, ui.dp(14), 0);
+        row.setBackground(ui.ripple(ui.round(ui.accentSoft, 14), 14));
+        row.setContentDescription(getString(R.string.did_you_mean_desc, word));
+        row.setOnClickListener(v -> setText(word));
+        return row;
+    }
+
+    private LinearLayout.LayoutParams offeredAt() {
+        LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rp.topMargin = ui.dp(8);
+        rp.rightMargin = ui.dp(10);
+        return rp;
+    }
 }

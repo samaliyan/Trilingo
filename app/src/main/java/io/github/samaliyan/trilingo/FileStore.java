@@ -315,6 +315,7 @@ final class FileStore {
      * tell the user once ({@link #takeSaveFailure}) instead of the changes being lost without a word.
      */
     static boolean save(File file, String text) {
+        SAVES.incrementAndGet();
         if (!background) return saveNow(file, text);
         // in the app: written on one background thread, so a tap never waits for the disk (a write ends with
         // fsync, which can take long on slow storage: an ANR on the main thread). Saves of one file coalesce:
@@ -341,6 +342,34 @@ final class FileStore {
             }
         });
         return true;
+    }
+
+    /** How often something the learner did was saved, in a data file or ({@link #saved}) in the settings. */
+    private static final java.util.concurrent.atomic.AtomicLong SAVES = new java.util.concurrent.atomic.AtomicLong();
+
+    /** A number that is another one after each save since the start: whether there may be something new to back up. */
+    static long saves() {
+        return SAVES.get();
+    }
+
+    /**
+     * Learning data kept in the settings (the stories, My class …): {@code write} says whether it is on the disk, asked in
+     * the background after the files' saves. A failure is remembered and told as one of a file ({@link #saveFailing}).
+     */
+    static void saved(String name, java.util.function.BooleanSupplier write) {
+        SAVES.incrementAndGet();
+        Runnable r = () -> {
+            boolean ok;
+            try {
+                ok = write.getAsBoolean();
+            } catch (RuntimeException e) {
+                ok = false;
+            }
+            if (ok) FAILED.remove(name);
+            else if (FAILED.add(name)) reported = false;
+        };
+        if (background) WRITER.execute(r);
+        else r.run();
     }
 
     /** True in the app (see {@link #save}); the tests write at once. */

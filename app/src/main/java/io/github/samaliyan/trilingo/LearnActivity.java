@@ -1108,7 +1108,7 @@ public final class LearnActivity extends Activity {
         if (s != null) return s;
         Dict.Entry e = d == null ? null : d.find(word);
         boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Lexicon.mainlyVerb(lang(), word);
-        return course.candidate(lang(), word, noun ? n.articles() + " " + n.noun : word, card.back, noun, verb);
+        return course.candidate(lang(), word, noun ? n.articles() + " " + n.afterArticle(n.noun) : word, card.back, noun, verb);
     }
 
     /**

@@ -80,14 +80,18 @@ final class Net {
     /**
      * Empties the HTTP disk cache, which holds the looked-up words' requests and answers, forgets which picture
      * each word seen got ({@link WordPicture#forget}) and deletes the kept pictures ({@link PictureDisk#clear},
-     * and those in memory): with "Clear history" no trace of past lookups stays on the phone. Main thread; the
+     * and those in memory), the recordings and the list of words to ask again ({@link Store#forgetStale}): with "Clear history" no trace of past lookups stays on the phone. Main thread; the
      * files are deleted off it, the cache is set up again.
      */
     static void clearCache() {
         WordPicture.forget();
         PictureDisk.clear();
         IMAGES.evictAll();
+        android.content.Context app = TrilingoApp.context();
+        if (app != null) new Store(app).forgetStale();
+        OnPhone.forget();
         POOL.execute(() -> {
+            if (app != null) Voice.clearSounds(app.getCacheDir());
             synchronized (Net.class) {
                 HttpResponseCache cache = HttpResponseCache.getInstalled();
                 if (cache == null) return;

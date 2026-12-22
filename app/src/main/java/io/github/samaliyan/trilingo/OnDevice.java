@@ -26,7 +26,8 @@ import java.util.concurrent.TimeUnit;
  * each; English needs none. The models come from Google's servers once and are then kept on the phone.
  *
  * Its translations are plainer than the services' (one translation, no meanings), so a lookup made here is
- * marked "translated on the phone" and asked again from the service when the phone is back online.
+ * marked "translated on the phone" and asked again from the service when the phone is back online; a longer text only when
+ * the learner asks for it ({@link OnPhone}).
  */
 final class OnDevice {
     static final String SERVICE = "On-device translation";
@@ -249,6 +250,19 @@ final class OnDevice {
             if (out == null || out.trim().isEmpty()) throw new IOException("empty answer");
             rs.add(new Lookup.Result(t, out.trim(), new ArrayList<>()));
         }
-        return new Lookup(Text.clean(q), src, rs, SERVICE, now);
+        Lookup l = new Lookup(Text.clean(q), src, rs, SERVICE, now);
+        OnPhone.keep(l);
+        return l;
+    }
+
+    /** A longer text translated here: not sent to a service unless the learner asks for it. */
+    static boolean staysHere(Lookup l) {
+        return l != null && SERVICE.equals(l.service) && OnPhone.longer(l.query);
+    }
+
+    /** Such a text translated before, from the history or (saving is off) from this run of the app; or null. */
+    static Lookup kept(String text, Lang from, History history) {
+        Lookup l = history.find(text, from);
+        return staysHere(l) ? l : OnPhone.find(text, from);
     }
 }

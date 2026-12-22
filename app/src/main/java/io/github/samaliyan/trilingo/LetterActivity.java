@@ -197,13 +197,17 @@ public final class LetterActivity extends Activity {
                 }
             }
         }
-        if (!r.dates.isEmpty() || !r.periods.isEmpty()) {
+        boolean official = !r.senders.isEmpty() || !r.kinds.isEmpty(), none = !r.hasDeadline() && r.maybe.isEmpty();
+        if (!r.dates.isEmpty() || !r.times.isEmpty() || !r.maybe.isEmpty() || official) {
             LinearLayout box = section(c, getString(R.string.letter_dates));
             for (Letters.Date d : r.dates) box.addView(date(d, r), Page.full(0, ui.dp(8)));
-            for (String p : r.periods) {
-                box.addView(para(getString(R.string.letter_period, p), 15, ui.text), Page.full(0, ui.dp(2)));
-                box.addView(para(getString(R.string.letter_period_note), 13, ui.sub), Page.full(0, ui.dp(8)));
+            for (LetterTimes.Period p : r.times) box.addView(period(p, r), Page.full(0, ui.dp(8)));
+            for (String s : r.maybe) {
+                box.addView(para(getString(R.string.letter_maybe), 15, ui.danger), Page.full(0, ui.dp(2)));
+                box.addView(para(s, 14, ui.text), Page.full(0, ui.dp(8)));
             }
+            // (never silent about it: a deadline the app did not see can cost the reader a right)
+            if (none) box.addView(para(getString(R.string.letter_no_deadline), 13, ui.sub), Page.full(0, ui.dp(6)));
         }
         if (!r.amounts.isEmpty()) {
             LinearLayout box = section(c, getString(R.string.letter_amounts));
@@ -302,11 +306,30 @@ public final class LetterActivity extends Activity {
         ctx.setText("… " + d.context + " …");
         box.addView(ctx, Page.full(ui.dp(2), ui.dp(4)));
         int[] ymd = Letters.ymd(d.date);
+        if (d.yearAdded && ymd != null) box.addView(para(getString(R.string.letter_no_year, String.valueOf(ymd[0])), 13, ui.sub), Page.full(0, ui.dp(4)));
         if (d.kind != Letters.Date.OTHER && ymd != null) {
             View add = ui.actionPill(Icons.Kind.PLUS, getString(R.string.letter_calendar));
             add.setOnClickListener(v -> calendar(d, ymd, r));
             box.addView(add, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
+        return box;
+    }
+
+    /** A time to answer ("innerhalb eines Monats"): from which day it counts, and a safe last day when the letter has a date. */
+    private View period(LetterTimes.Period p, Letters.Report r) {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.addView(para(getString(R.string.letter_period, p.text), 16, ui.danger), Page.full(0, ui.dp(2)));
+        box.addView(para(getString(p.from == LetterTimes.Period.ARRIVAL ? R.string.letter_period_note
+                : p.from == LetterTimes.Period.INVOICE ? R.string.letter_period_invoice
+                : p.from == LetterTimes.Period.LETTER ? R.string.letter_period_letter : R.string.letter_period_unsaid), 13, ui.sub), Page.full(0, ui.dp(2)));
+        if (p.day == null) return box;
+        String day = String.format(java.util.Locale.ROOT, "%02d.%02d.%d", p.day.getDayOfMonth(), p.day.getMonthValue(), p.day.getYear());
+        box.addView(para(getString(R.string.letter_period_safe, day), 14, ui.text), Page.full(0, ui.dp(4)));
+        Letters.Date d = new Letters.Date(day, "", p.text, Letters.Date.DEADLINE, false);
+        View add = ui.actionPill(Icons.Kind.PLUS, getString(R.string.letter_calendar));
+        add.setOnClickListener(v -> calendar(d, Letters.ymd(day), r));
+        box.addView(add, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return box;
     }
 

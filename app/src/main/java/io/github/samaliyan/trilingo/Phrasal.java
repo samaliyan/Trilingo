@@ -20,10 +20,18 @@ final class Phrasal {
     /** A phrasal / prefix verb and its meaning ("" when it still has to be looked up). */
     static final class Entry {
         final String verb, meaning;
+        /** Its translations, "" when the list has none (prefix verbs). */
+        final String german, persian;
 
         Entry(String verb, String meaning) {
+            this(verb, meaning, "", "");
+        }
+
+        Entry(String verb, String meaning, String german, String persian) {
             this.verb = verb;
             this.meaning = meaning;
+            this.german = german;
+            this.persian = persian;
         }
     }
 
@@ -33,11 +41,12 @@ final class Phrasal {
         for (String line : lines) {
             String l = line.trim();
             if (l.isEmpty() || l.startsWith("#")) continue;
-            int bar = l.indexOf('|');
-            if (bar <= 0) continue;
-            String verb = l.substring(0, bar).trim().toLowerCase(Locale.ROOT);
+            String[] f = l.split("\\|");
+            if (f.length < 2 || f[0].isEmpty()) continue;
+            String verb = f[0].trim().toLowerCase(Locale.ROOT);
             String base = verb.split(" ")[0];
-            english.computeIfAbsent(base, k -> new ArrayList<>()).add(new Entry(verb, l.substring(bar + 1).trim()));
+            english.computeIfAbsent(base, k -> new ArrayList<>())
+                    .add(new Entry(verb, f[1].trim(), f.length > 3 ? f[2].trim() : "", f.length > 3 ? f[3].trim() : ""));
         }
     }
 
@@ -60,10 +69,29 @@ final class Phrasal {
 
     /** Meaning of an English phrasal verb ("give up"), or null. */
     String meaning(String phrasal) {
-        String v = EnglishVerbs.clean(phrasal);
-        if (v == null || !v.contains(" ")) return null;
-        for (Entry e : english(v)) if (e.verb.equals(v)) return e.meaning;
+        Entry e = entry(phrasal);
+        return e == null ? null : e.meaning;
+    }
+
+    /** The phrasal verb of the list ("to look for" too, though "for" is no usual particle of a verb), or null. */
+    private Entry entry(String phrasal) {
+        String v = Text.clean(phrasal).toLowerCase(Locale.ROOT);
+        if (v.startsWith("to ")) v = v.substring(3);
+        if (!v.contains(" ")) return null;
+        for (Entry e : english.getOrDefault(v.split(" ")[0], new ArrayList<>())) if (e.verb.equals(v)) return e;
         return null;
+    }
+
+    /** An answer without internet for a phrasal verb of the list as it is written (get up → aufstehen, بلند شدن), or null. */
+    Lookup lookup(String typed, long now) {
+        Entry e = entry(typed);
+        if (e == null || e.german.isEmpty() || e.persian.isEmpty()) return null;
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lang t : Lang.EN.targets()) {
+            List<String> terms = java.util.Arrays.asList((t == Lang.DE ? e.german : e.persian).split(", "));
+            rs.add(new Lookup.Result(t, terms.get(0), java.util.Collections.singletonList(new Lookup.Sense("verb", terms))));
+        }
+        return new Lookup(Text.clean(typed), Lang.EN, rs, Dict.SERVICE, now);
     }
 
     static final String[] PREFIXES = {"ab", "an", "auf", "aus", "bei", "ein", "fest", "fort", "her", "herein",

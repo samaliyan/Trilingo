@@ -106,6 +106,7 @@ public final class ReaderActivity extends Activity {
                 restoreLooked(saved);
             } else if (saved == null && Intent.ACTION_SEND.equals(in.getAction())) shared(in);
             else home();
+            if (saved != null) askFull();               // turned while the question was open
             ready = true;
             if (pendingPick != null) {
                 Uri u = pendingPick;
@@ -156,6 +157,8 @@ public final class ReaderActivity extends Activity {
 
     @Override protected void onDestroy() {
         gen++;              // a page or PDF still being read in the background stops
+        if (isFinishing()) full = null;
+        if (fullDialog != null) fullDialog.dismiss();       // turned: the new screen asks again
         super.onDestroy();
     }
 
@@ -578,13 +581,74 @@ public final class ReaderActivity extends Activity {
             Toast.makeText(this, R.string.reader_language, Toast.LENGTH_LONG).show();
             return;
         }
-        final String body = t;
+        final String whole = t;
+        final int g = ++gen;
+        busy(R.string.loading);
+        Net.run(() -> lib.wouldGo(title, source, lang, whole), (gone, err) -> {
+            if (g != gen || isDestroyed()) return;
+            if (gone == null) {
+                keep(title, source, lang, whole);
+                return;
+            }
+            home();
+            full = new Full(title, source, lang, whole, gone);
+            askFull();
+        });
+    }
+
+    /** A text that waits for the answer to "The reader is full". */
+    private static final class Full {
+        final String title, source, body;
+        final Lang lang;
+        final Library.Item gone;
+
+        Full(String title, String source, Lang lang, String body, Library.Item gone) {
+            this.title = title;
+            this.source = source;
+            this.lang = lang;
+            this.body = body;
+            this.gone = gone;
+        }
+    }
+
+    /** Kept over a rotation: the screen made anew asks again. Main thread. */
+    private static Full full;
+    private android.app.AlertDialog fullDialog;
+
+    /** The reader is full: a text that was begun is not dropped without a question. */
+    private void askFull() {
+        final Full f = full;
+        if (f == null || fullDialog != null) return;
+        fullDialog = new android.app.AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.reader_full_title)
+                .setMessage(getString(R.string.reader_full, Library.MAX_TEXTS, f.gone.title, f.gone.page + 1, Math.max(f.gone.pages, f.gone.page + 1)))
+                .setPositiveButton(R.string.reader_full_go, (d, w) -> {
+                    answeredFull();
+                    keep(f.title, f.source, f.lang, f.body);
+                })
+                .setNeutralButton(R.string.backup_now, (d, w) -> {
+                    answeredFull();
+                    startActivity(new Intent(this, SettingsActivity.class).putExtra(SettingsActivity.EXTRA_BACKUP, true));
+                })
+                .setNegativeButton(android.R.string.cancel, (d, w) -> answeredFull())
+                .setOnCancelListener(d -> answeredFull())
+                .show();
+    }
+
+    private void answeredFull() {
+        full = null;
+        fullDialog = null;
+    }
+
+    /** Keeps a text in the library and opens it. */
+    private void keep(String title, String source, Lang lang, String body) {
         final int g = ++gen;
         busy(R.string.loading);
         Net.run(() -> lib.add(title, source, lang, body, System.currentTimeMillis()), (i, err) -> {
             if (g != gen || isDestroyed()) return;
             if (i == null) {
                 home();
+                Toast.makeText(this, R.string.reader_no_space, Toast.LENGTH_LONG).show();
                 return;
             }
             open(i, i.page);       // a text kept before: where it was read to
@@ -682,7 +746,8 @@ public final class ReaderActivity extends Activity {
         if (base != null && known.test(base)) return Reading.Status.KNOWN;
         String level = Lexicon.level(l == null ? w : l.query, lang);
         if (level != null && my != null && level.compareTo(my) < 0) return Reading.Status.KNOWN;
-        if (l == null && Character.isUpperCase(w.charAt(0)) && !Lexicon.resolver().isWord(lang, w)) return Reading.Status.NAME;
+        if (l == null && Character.isUpperCase(w.charAt(0)) && !Lexicon.resolver().isWord(lang, w)
+                && (lang != Lang.DE || Lexicon.resolver().lastPart(w) == null)) return Reading.Status.NAME;
         return Reading.Status.NEW;
     }
 

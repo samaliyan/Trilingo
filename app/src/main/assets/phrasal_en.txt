@@ -1,208 +1,209 @@
-# Common English phrasal verbs: phrasal verb | short meaning. Grouped by verb; the first word is the verb.
-add up|make sense; total
-ask out|invite someone on a date
-back down|stop insisting; give in
-back off|move away; stop pressuring
-back up|support; make a copy of data; move backwards
-blow up|explode; become very angry; enlarge
-blow out|extinguish (a flame)
-break down|stop working; lose control of emotions
-break in|enter by force; make new shoes comfortable
-break into|enter by force; start suddenly
-break off|end (a relationship or talk)
-break out|start suddenly (war, fire); escape
-break up|end a relationship; separate into pieces
-bring about|cause to happen
-bring back|return; make you remember
-bring in|introduce; earn
-bring out|release (a product); show a quality
-bring up|raise (a child); mention a topic
-call back|phone again; return a call
-call off|cancel
-call on|visit; ask someone to speak
-call up|phone; summon
-calm down|become calm
-carry on|continue
-carry out|do; perform (a task)
-catch up|reach the same level; talk about recent news
-check in|register at a hotel or airport
-check out|leave a hotel; look at
-cheer up|become happier; make happier
-clean up|make clean and tidy
-come across|find by chance; seem
-come along|go with someone; make progress
-come back|return
-come down with|become ill with
-come in|enter
-come on|hurry up; start working
-come out|appear; be published; reveal
-come over|visit
-come up|be mentioned; appear
-come up with|think of (an idea)
-count on|depend on
-cross out|draw a line through
-cut back|reduce
-cut down on|reduce (an amount)
-cut off|disconnect; stop the supply of
-cut out|remove; stop doing
-deal with|handle; take care of
-do over|do again
-do up|fasten; renovate
-do without|manage without
-drop by|visit briefly
-drop off|deliver; fall asleep
-drop out|leave (school or a course)
-dress up|wear formal clothes or a costume
-eat out|eat at a restaurant
-end up|finally be in a place or situation
-fall apart|break into pieces; fail
-fall behind|not keep up
-fall down|fall to the ground
-fall for|be tricked by; fall in love with
-fall out|have an argument
-fall through|fail to happen
-figure out|understand; solve
-fill in|complete (a form); replace someone
-fill out|complete (a form)
-fill up|make or become full
-find out|discover
-fit in|be accepted in a group
-get across|make understood
-get along|have a good relationship
-get away|escape; go on holiday
-get away with|not be punished for
-get back|return; get again
-get by|manage with little
-get in|enter (a car); arrive
-get off|leave (a bus, train)
-get on|enter (a bus, train); have a good relationship
-get out|leave
-get over|recover from
-get rid of|throw away; remove
-get through|finish; reach by phone
-get together|meet
-get up|rise from bed
-give away|give for free; reveal a secret
-give back|return
-give in|surrender; stop resisting
-give out|distribute
-give up|stop trying; quit
-go ahead|start; proceed
-go away|leave
-go back|return
-go by|pass (time)
-go down|decrease; set (the sun)
-go off|explode; ring (an alarm); go bad (food)
-go on|continue; happen
-go out|leave home for fun; stop burning
-go over|review
-go through|experience; examine carefully
-go up|increase
-go with|match; accompany
-grow up|become an adult
-hand in|submit
-hand out|distribute
-hang on|wait a moment; hold tightly
-hang out|spend time relaxing
-hang up|end a phone call
-hold on|wait; hold tightly
-hold back|restrain; hide (feelings)
-hold up|delay; rob
-keep away|stay at a distance
-keep on|continue
-keep up|continue at the same level
-keep up with|stay at the same level as
-kick off|start
-knock down|demolish; hit to the ground
-knock out|make unconscious; eliminate
-lay off|dismiss from a job
-leave out|not include
-let down|disappoint
-let in|allow to enter
-log in|sign in (to a computer)
-log out|sign out
-look after|take care of
-look down on|think you are better than
-look for|search for
-look forward to|be excited about (the future)
-look into|investigate
-look out|be careful
-look up|search for information; improve
-look up to|admire
-make out|see or hear with difficulty; understand
-make up|invent (a story); become friends again
-make up for|compensate for
-mess up|make a mistake; make untidy
-move in|start living somewhere
-move on|continue to something new
-move out|leave a home
-pass away|die
-pass out|faint
-pay back|return money
-pay off|finish paying; be successful
-pick out|choose
-pick up|lift; collect someone; learn casually
-point out|indicate; mention
-pull over|stop a vehicle at the side of the road
-pull through|recover
-put away|put in its place
-put back|return to its place; postpone
-put down|place on a surface; criticise
-put off|postpone; discourage
-put on|wear; switch on; gain (weight)
-put out|extinguish
-put through|connect (a phone call)
-put up|build; let someone stay
-put up with|tolerate
-run away|escape
-run into|meet by chance
-run out of|have no more of
-run over|hit with a vehicle
-see off|say goodbye at the departure
-set off|start a journey; cause to explode
-set up|arrange; start (a business)
-settle down|become calm; start a stable life
-show off|try to impress
-show up|arrive; appear
-shut down|close; turn off
-shut up|stop talking
-sit down|take a seat
-slow down|reduce speed
-sort out|organise; solve
-speak up|speak louder; give your opinion
-stand by|support; be ready
-stand for|represent; tolerate
-stand out|be noticeable
-stand up|rise to your feet
-stay up|not go to bed
-take after|resemble (a parent)
-take away|remove
-take back|return; withdraw (words)
-take care of|look after
-take off|remove (clothes); leave the ground (plane)
-take on|accept (work); hire
-take out|remove; take someone to a restaurant
-take over|take control
-take up|start (a hobby); occupy (space or time)
-talk over|discuss
-tear up|rip into pieces
-think about|consider
-think over|consider carefully
-throw away|put in the rubbish
-throw up|vomit
-try on|put on clothes to check the fit
-try out|test
-turn around|turn to face the other way
-turn down|reject; reduce (volume)
-turn into|become; change into
-turn off|switch off
-turn on|switch on
-turn out|prove to be; attend
-turn up|arrive; increase (volume)
-wake up|stop sleeping
-walk out|leave in protest
-warm up|prepare for exercise; heat
-watch out|be careful
-wear out|become unusable; make very tired
-work out|exercise; solve; turn out well
-write down|note on paper
+# Common English phrasal verbs: phrasal verb | short meaning | German | Persian. Grouped by verb; the first word is the verb.
+# The German and Persian are the answer without internet, the most usual meaning first.
+add up|make sense; total|sich summieren, Sinn ergeben|جمع شدن, جور درآمدن
+ask out|invite someone on a date|einladen, um ein Date bitten|به قرار دعوت کردن
+back down|stop insisting; give in|nachgeben, einen Rückzieher machen|کوتاه آمدن, عقب‌نشینی کردن
+back off|move away; stop pressuring|zurückweichen, in Ruhe lassen|عقب رفتن, دست برداشتن
+back up|support; make a copy of data; move backwards|unterstützen, sichern, rückwärtsfahren|پشتیبانی کردن, نسخه‌ی پشتیبان گرفتن, عقب رفتن
+blow up|explode; become very angry; enlarge|explodieren, sprengen, aufblasen|منفجر شدن, منفجر کردن, باد کردن
+blow out|extinguish (a flame)|ausblasen, auspusten|فوت کردن
+break down|stop working; lose control of emotions|kaputtgehen, zusammenbrechen|خراب شدن, از پا درآمدن
+break in|enter by force; make new shoes comfortable|einbrechen, einlaufen|به‌زور وارد شدن, جا انداختن
+break into|enter by force; start suddenly|einbrechen, anfangen|به‌زور وارد شدن, ناگهان شروع کردن
+break off|end (a relationship or talk)|abbrechen, beenden|قطع کردن, به هم زدن
+break out|start suddenly (war, fire); escape|ausbrechen|ناگهان شروع شدن, فرار کردن
+break up|end a relationship; separate into pieces|sich trennen, Schluss machen|به هم زدن, جدا شدن
+bring about|cause to happen|bewirken, verursachen|باعث شدن
+bring back|return; make you remember|zurückbringen, erinnern|برگرداندن, به یاد آوردن
+bring in|introduce; earn|einführen, einbringen|معرفی کردن, درآمد داشتن
+bring out|release (a product); show a quality|herausbringen, zeigen|منتشر کردن, آشکار کردن
+bring up|raise (a child); mention a topic|großziehen, erwähnen|بزرگ کردن, مطرح کردن
+call back|phone again; return a call|zurückrufen|دوباره تماس گرفتن, دوباره زنگ زدن
+call off|cancel|absagen, abbrechen|لغو کردن
+call on|visit; ask someone to speak|besuchen, aufrufen|سر زدن, از کسی خواستن
+call up|phone; summon|anrufen, einberufen|تلفن زدن, فراخواندن
+calm down|become calm|sich beruhigen, beruhigen|آرام شدن, آرام کردن
+carry on|continue|weitermachen, fortfahren|ادامه دادن
+carry out|do; perform (a task)|durchführen, ausführen|اجرا کردن, انجام دادن
+catch up|reach the same level; talk about recent news|aufholen, nachholen|رسیدن به بقیه, جبران کردن
+check in|register at a hotel or airport|einchecken, sich anmelden|پذیرش شدن, تحویل دادن بار
+check out|leave a hotel; look at|auschecken, sich ansehen|تسویه کردن هتل, نگاه کردن
+cheer up|become happier; make happier|aufheitern, Mut fassen|روحیه گرفتن, خوشحال کردن
+clean up|make clean and tidy|aufräumen, sauber machen|تمیز کردن, مرتب کردن
+come across|find by chance; seem|zufällig finden, wirken|اتفاقی پیدا کردن, به نظر رسیدن
+come along|go with someone; make progress|mitkommen, vorankommen|همراه آمدن, پیش رفتن
+come back|return|zurückkommen|برگشتن
+come down with|become ill with|krank werden, sich etwas einfangen|دچار بیماری شدن
+come in|enter|hereinkommen|وارد شدن, داخل شدن
+come on|hurry up; start working|sich beeilen, angehen|عجله کردن, روشن شدن
+come out|appear; be published; reveal|herauskommen, erscheinen|بیرون آمدن, منتشر شدن
+come over|visit|vorbeikommen, herüberkommen|سر زدن
+come up|be mentioned; appear|zur Sprache kommen, auftauchen|مطرح شدن, پیش آمدن
+come up with|think of (an idea)|sich ausdenken, einfallen|به فکر رسیدن, ابداع کردن
+count on|depend on|zählen auf, sich verlassen auf|حساب کردن روی کسی
+cross out|draw a line through|durchstreichen|خط زدن
+cut back|reduce|kürzen, einschränken|کم کردن
+cut down on|reduce (an amount)|reduzieren, einschränken|کم کردن
+cut off|disconnect; stop the supply of|abschneiden, unterbrechen|قطع کردن, بریدن
+cut out|remove; stop doing|ausschneiden, weglassen|بریدن, کنار گذاشتن
+deal with|handle; take care of|sich kümmern um, umgehen mit|رسیدگی کردن, کنار آمدن
+do over|do again|noch einmal machen|دوباره انجام دادن
+do up|fasten; renovate|zumachen, renovieren|بستن, بازسازی کردن
+do without|manage without|verzichten auf, auskommen ohne|بدون چیزی سر کردن
+drop by|visit briefly|vorbeischauen, vorbeikommen|سر زدن
+drop off|deliver; fall asleep|absetzen, abliefern, einschlafen|پیاده کردن, تحویل دادن, به خواب رفتن
+drop out|leave (school or a course)|aussteigen, die Schule abbrechen|ترک تحصیل کردن, کنار کشیدن
+dress up|wear formal clothes or a costume|sich schick machen, sich verkleiden|لباس رسمی پوشیدن, لباس مبدل پوشیدن
+eat out|eat at a restaurant|essen gehen, auswärts essen|بیرون غذا خوردن
+end up|finally be in a place or situation|landen, enden|سر درآوردن, کار به جایی کشیدن
+fall apart|break into pieces; fail|auseinanderfallen, zerfallen|از هم پاشیدن
+fall behind|not keep up|zurückbleiben, in Rückstand geraten|عقب افتادن
+fall down|fall to the ground|hinfallen, umfallen|زمین خوردن, افتادن
+fall for|be tricked by; fall in love with|hereinfallen auf, sich verlieben in|گول خوردن, عاشق شدن
+fall out|have an argument|sich streiten, sich zerstreiten|دعوا کردن, قهر کردن
+fall through|fail to happen|scheitern, ins Wasser fallen|به هم خوردن, به نتیجه نرسیدن
+figure out|understand; solve|herausfinden, verstehen|فهمیدن, سر درآوردن
+fill in|complete (a form); replace someone|ausfüllen, einspringen|پر کردن, جای کسی را گرفتن
+fill out|complete (a form)|ausfüllen|پر کردن
+fill up|make or become full|füllen, volltanken|پر کردن, پر شدن
+find out|discover|herausfinden, erfahren|فهمیدن, پی بردن
+fit in|be accepted in a group|sich einfügen, dazugehören|جور بودن با جمع, جا افتادن
+get across|make understood|klarmachen, vermitteln|فهماندن, رساندن
+get along|have a good relationship|sich verstehen, auskommen|کنار آمدن, با هم خوب بودن
+get away|escape; go on holiday|entkommen, wegkommen|فرار کردن, به تعطیلات رفتن
+get away with|not be punished for|ungestraft davonkommen|قسر در رفتن
+get back|return; get again|zurückkommen, zurückbekommen|برگشتن, پس گرفتن
+get by|manage with little|auskommen, zurechtkommen|سر کردن, گذران کردن
+get in|enter (a car); arrive|einsteigen, ankommen|سوار شدن, رسیدن
+get off|leave (a bus, train)|aussteigen|پیاده شدن
+get on|enter (a bus, train); have a good relationship|einsteigen, sich verstehen|سوار شدن, با هم خوب بودن
+get out|leave|hinausgehen, aussteigen|بیرون رفتن
+get over|recover from|hinwegkommen über, überwinden|پشت سر گذاشتن, فراموش کردن
+get rid of|throw away; remove|loswerden|از شر چیزی خلاص شدن, دور انداختن
+get through|finish; reach by phone|überstehen, durchkommen|پشت سر گذاشتن, موفق به تماس شدن
+get together|meet|sich treffen, zusammenkommen|دور هم جمع شدن
+get up|rise from bed|aufstehen|از خواب بلند شدن, بلند شدن
+give away|give for free; reveal a secret|verschenken, verraten|بخشیدن, لو دادن
+give back|return|zurückgeben|پس دادن, برگرداندن
+give in|surrender; stop resisting|nachgeben, aufgeben|تسلیم شدن, کوتاه آمدن
+give out|distribute|verteilen, austeilen|پخش کردن
+give up|stop trying; quit|aufgeben, aufhören|دست کشیدن, تسلیم شدن
+go ahead|start; proceed|anfangen, vorangehen|شروع کردن, جلو رفتن
+go away|leave|weggehen|رفتن, دور شدن
+go back|return|zurückgehen|برگشتن
+go by|pass (time)|vergehen|گذشتن
+go down|decrease; set (the sun)|sinken, untergehen|پایین رفتن, غروب کردن
+go off|explode; ring (an alarm); go bad (food)|losgehen, explodieren, schlecht werden|منفجر شدن, زنگ خوردن, خراب شدن
+go on|continue; happen|weitermachen, passieren|ادامه دادن, اتفاق افتادن
+go out|leave home for fun; stop burning|ausgehen|بیرون رفتن, خاموش شدن
+go over|review|durchgehen, überprüfen|مرور کردن
+go through|experience; examine carefully|durchmachen, durchgehen|از سر گذراندن, بررسی کردن
+go up|increase|steigen|بالا رفتن
+go with|match; accompany|passen zu, begleiten|به چیزی آمدن, همراهی کردن
+grow up|become an adult|aufwachsen, erwachsen werden|بزرگ شدن
+hand in|submit|abgeben, einreichen|تحویل دادن
+hand out|distribute|austeilen, verteilen|پخش کردن
+hang on|wait a moment; hold tightly|warten, sich festhalten|صبر کردن, محکم گرفتن
+hang out|spend time relaxing|Zeit verbringen, abhängen|وقت گذراندن
+hang up|end a phone call|auflegen|گوشی را گذاشتن
+hold on|wait; hold tightly|warten, sich festhalten|صبر کردن, محکم گرفتن
+hold back|restrain; hide (feelings)|zurückhalten|جلوی چیزی را گرفتن, پنهان کردن
+hold up|delay; rob|aufhalten, überfallen|معطل کردن, با اسلحه دزدی کردن
+keep away|stay at a distance|sich fernhalten|دور ماندن, دوری کردن
+keep on|continue|weitermachen|ادامه دادن
+keep up|continue at the same level|mithalten, beibehalten|ادامه دادن, عقب نماندن
+keep up with|stay at the same level as|Schritt halten mit, mithalten mit|پابه‌پای کسی رفتن
+kick off|start|anfangen, beginnen|شروع شدن, شروع کردن
+knock down|demolish; hit to the ground|abreißen, umwerfen|خراب کردن, به زمین زدن
+knock out|make unconscious; eliminate|bewusstlos schlagen, ausschalten|بیهوش کردن, حذف کردن
+lay off|dismiss from a job|entlassen|تعدیل کردن, اخراج کردن
+leave out|not include|weglassen, auslassen|جا انداختن, کنار گذاشتن
+let down|disappoint|enttäuschen, im Stich lassen|ناامید کردن
+let in|allow to enter|hereinlassen, einlassen|راه دادن
+log in|sign in (to a computer)|sich einloggen, sich anmelden|وارد شدن به حساب
+log out|sign out|sich ausloggen, sich abmelden|خارج شدن از حساب
+look after|take care of|sich kümmern um, aufpassen auf|مراقبت کردن
+look down on|think you are better than|herabsehen auf|به چشم حقارت نگاه کردن
+look for|search for|suchen|دنبال چیزی گشتن
+look forward to|be excited about (the future)|sich freuen auf|مشتاقانه منتظر بودن
+look into|investigate|untersuchen, prüfen|بررسی کردن
+look out|be careful|aufpassen|مواظب بودن
+look up|search for information; improve|nachschlagen, sich bessern|در کتاب یا اینترنت پیدا کردن, بهتر شدن
+look up to|admire|bewundern, aufsehen zu|تحسین کردن
+make out|see or hear with difficulty; understand|erkennen, verstehen|تشخیص دادن, سر درآوردن
+make up|invent (a story); become friends again|erfinden, sich versöhnen|از خود درآوردن, آشتی کردن
+make up for|compensate for|wiedergutmachen, ausgleichen|جبران کردن
+mess up|make a mistake; make untidy|vermasseln, durcheinanderbringen|خراب کردن, به هم ریختن
+move in|start living somewhere|einziehen|اسباب آوردن, به خانه‌ی تازه رفتن
+move on|continue to something new|weitergehen, weitermachen|سراغ چیز بعدی رفتن
+move out|leave a home|ausziehen|اسباب‌کشی کردن
+pass away|die|sterben, versterben|درگذشتن, فوت کردن
+pass out|faint|ohnmächtig werden|از هوش رفتن
+pay back|return money|zurückzahlen|پس دادن پول
+pay off|finish paying; be successful|abbezahlen, sich lohnen|تسویه کردن بدهی, نتیجه دادن
+pick out|choose|aussuchen, auswählen|انتخاب کردن
+pick up|lift; collect someone; learn casually|abholen, aufheben|برداشتن, دنبال کسی رفتن
+point out|indicate; mention|hinweisen auf, zeigen|اشاره کردن, خاطرنشان کردن
+pull over|stop a vehicle at the side of the road|anhalten, rechts ranfahren|کنار زدن ماشین
+pull through|recover|durchkommen, überstehen|جان سالم به در بردن
+put away|put in its place|wegräumen|سر جایش گذاشتن
+put back|return to its place; postpone|zurückstellen, verschieben|سر جایش گذاشتن, عقب انداختن
+put down|place on a surface; criticise|hinlegen, schlechtmachen|زمین گذاشتن, تحقیر کردن
+put off|postpone; discourage|verschieben, abschrecken|عقب انداختن, دلسرد کردن
+put on|wear; switch on; gain (weight)|anziehen, einschalten, zunehmen|پوشیدن, روشن کردن
+put out|extinguish|löschen, ausmachen|خاموش کردن
+put through|connect (a phone call)|verbinden|وصل کردن تلفن
+put up|build; let someone stay|aufstellen, unterbringen|برپا کردن, جا دادن به کسی
+put up with|tolerate|ertragen, sich gefallen lassen|تحمل کردن
+run away|escape|weglaufen, abhauen|فرار کردن
+run into|meet by chance|zufällig treffen|اتفاقی دیدن
+run out of|have no more of|ausgehen, nicht mehr haben|تمام کردن
+run over|hit with a vehicle|überfahren|زیر گرفتن
+see off|say goodbye at the departure|verabschieden|بدرقه کردن
+set off|start a journey; cause to explode|aufbrechen, losfahren, auslösen|راه افتادن, منفجر کردن
+set up|arrange; start (a business)|aufbauen, gründen, einrichten|راه انداختن, برپا کردن
+settle down|become calm; start a stable life|sich beruhigen, sesshaft werden|آرام گرفتن, سر و سامان گرفتن
+show off|try to impress|angeben|پز دادن, خودنمایی کردن
+show up|arrive; appear|auftauchen, erscheinen|پیدا شدن, آمدن
+shut down|close; turn off|schließen, herunterfahren|تعطیل کردن, خاموش کردن
+shut up|stop talking|den Mund halten, still sein|ساکت شدن, خفه شدن
+sit down|take a seat|sich hinsetzen, sich setzen|نشستن
+slow down|reduce speed|langsamer werden, bremsen|سرعت را کم کردن
+sort out|organise; solve|ordnen, klären|مرتب کردن, حل کردن
+speak up|speak louder; give your opinion|lauter sprechen, seine Meinung sagen|بلندتر حرف زدن, نظر خود را گفتن
+stand by|support; be ready|zu jemandem halten, bereitstehen|پشت کسی بودن, آماده بودن
+stand for|represent; tolerate|stehen für, bedeuten|نشانه‌ی چیزی بودن, به معنی چیزی بودن
+stand out|be noticeable|auffallen, herausragen|به چشم آمدن, برجسته بودن
+stand up|rise to your feet|aufstehen|بلند شدن, ایستادن
+stay up|not go to bed|aufbleiben|بیدار ماندن
+take after|resemble (a parent)|ähneln, nach jemandem kommen|به کسی رفتن, شبیه بودن
+take away|remove|wegnehmen, mitnehmen|برداشتن و بردن, گرفتن
+take back|return; withdraw (words)|zurückbringen, zurücknehmen|پس دادن, پس گرفتن
+take care of|look after|sich kümmern um, sorgen für|مراقبت کردن, رسیدگی کردن
+take off|remove (clothes); leave the ground (plane)|ausziehen, abheben|درآوردن, از زمین بلند شدن
+take on|accept (work); hire|übernehmen, einstellen|به عهده گرفتن, استخدام کردن
+take out|remove; take someone to a restaurant|herausnehmen, ausführen|بیرون آوردن, بیرون بردن
+take over|take control|übernehmen|به دست گرفتن, تحویل گرفتن
+take up|start (a hobby); occupy (space or time)|anfangen mit, einnehmen|شروع کردن, جا گرفتن
+talk over|discuss|besprechen|درباره‌ی چیزی صحبت کردن
+tear up|rip into pieces|zerreißen|پاره کردن
+think about|consider|nachdenken über, denken an|فکر کردن به
+think over|consider carefully|überdenken, überlegen|خوب فکر کردن
+throw away|put in the rubbish|wegwerfen|دور انداختن
+throw up|vomit|sich übergeben, sich erbrechen|بالا آوردن, استفراغ کردن
+try on|put on clothes to check the fit|anprobieren|پرو کردن, امتحان کردن
+try out|test|ausprobieren|امتحان کردن
+turn around|turn to face the other way|sich umdrehen, umdrehen|برگشتن, چرخاندن
+turn down|reject; reduce (volume)|ablehnen, leiser stellen|رد کردن, کم کردن صدا
+turn into|become; change into|werden zu, sich verwandeln in|تبدیل شدن به
+turn off|switch off|ausschalten, ausmachen|خاموش کردن
+turn on|switch on|einschalten, anmachen|روشن کردن
+turn out|prove to be; attend|sich herausstellen|معلوم شدن, از آب درآمدن
+turn up|arrive; increase (volume)|auftauchen, lauter stellen|پیدا شدن, زیاد کردن صدا
+wake up|stop sleeping|aufwachen, aufwecken|بیدار شدن, بیدار کردن
+walk out|leave in protest|hinausgehen, streiken|به اعتراض بیرون رفتن
+warm up|prepare for exercise; heat|sich aufwärmen, aufwärmen|گرم کردن
+watch out|be careful|aufpassen|مواظب بودن
+wear out|become unusable; make very tired|abnutzen, erschöpfen|کهنه شدن, خسته کردن
+work out|exercise; solve; turn out well|trainieren, lösen, klappen|ورزش کردن, حل کردن, جور شدن
+write down|note on paper|aufschreiben, notieren|یادداشت کردن

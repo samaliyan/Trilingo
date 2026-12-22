@@ -593,6 +593,11 @@ public final class DialogueActivity extends Activity {
             TextView score = ui.text(14, ui.sub, Ui.MEDIUM);
             score.setText(last.judged ? getString(R.string.dialogue_score, last.percent) : getString(R.string.dialogue_not_judged));
             c.addView(score, Page.full(ui.dp(4), 0));
+            if (!last.extra.isEmpty()) {
+                TextView more = ui.text(14, ui.sub, Ui.REGULAR);
+                more.setText(getString(R.string.shadow_extra, android.text.TextUtils.join(", ", last.extra)));
+                c.addView(more, Page.full(ui.dp(2), 0));
+            }
             TextView legend = ui.text(12, ui.sub, Ui.REGULAR);
             legend.setText(R.string.dialogue_legend);
             c.addView(legend, Page.full(ui.dp(2), 0));
@@ -668,9 +673,9 @@ public final class DialogueActivity extends Activity {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request == SPEECH) listeningForSpeech = false;
-        if (request != SPEECH || result != RESULT_OK || data == null) return;
-        List<String> heard = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-        if (heard == null || heard.isEmpty()) return;          // nothing heard is no try
+        if (request != SPEECH) return;
+        List<String> heard = Heard.of(this, result, data);
+        if (heard == null) return;                             // nothing heard is no try
         // the app was closed while the recogniser was open: scored once the conversation is read again
         if (dialogue == null) {
             pendingHeard = new ArrayList<>(heard);
@@ -764,7 +769,7 @@ public final class DialogueActivity extends Activity {
         int n = 0;
         for (String w : words) {
             if (n >= SkillNotes.MAX_PER_SENTENCE) break;
-            Dict.Entry e = SkillNotes.entry(d, w, r.bases(w, l));
+            Dict.Entry e = SkillNotes.entry(d, w, r.forms(w, l));
             if (e == null || SkillNotes.number(e) || !seen.add(e.word.toLowerCase(java.util.Locale.ROOT))) continue;
             if (SkillNotes.note(course, l, d, Lexicon.nouns(), e, null, Course.SPEAKING, now, Store.notebook(this).isSaved(l, e.word)) != null) n++;
         }

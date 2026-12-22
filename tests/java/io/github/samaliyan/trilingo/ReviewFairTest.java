@@ -183,7 +183,8 @@ public class ReviewFairTest {
         eq(Dictation.Grade.WRONG, d("der Tisch", "der Tisc"), "five letters: the article does not make it longer");
         eq(Dictation.Grade.ALMOST, d("die Wohnung", "die Wohnnung"), "a slip in a longer noun");
         eq(Dictation.Grade.ALMOST, d("Wohnung", "Wohnug"), "a letter left out");
-        eq(Dictation.Grade.ALMOST, d("Ich gehe in die Kirche.", "Ich gehe in die Kirsche"), "in a sentence: one letter is wrong");
+        eq(Dictation.Grade.WRONG, d("Ich gehe in die Kirche.", "Ich gehe in die Kirsche"), "in a sentence another word is wrong too");
+        eq(Dictation.Grade.ALMOST, d("Ich gehe in die Wohnung.", "Ich gehe in die Wohnnung"), "in a sentence: one letter is wrong");
         eq(Dictation.Grade.ALMOST, d("schön", "schoen"), "oe for ö");
         eq(Dictation.Grade.WRONG, ReviewModes.check("dessert", null, "desert", Lang.EN, null).grade, "desert for dessert");
         WordQuiz.Question q = write("Haus", "das Haus");

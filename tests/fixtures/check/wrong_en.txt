@@ -1,0 +1,206 @@
+# Learners' mistakes and the sentence all corrections taken together give (wrong, right; tab between).
+He work in a bank.	He works in a bank.
+My sister live in Tehran.	My sister lives in Tehran.
+She have two children.	She has two children.
+It rain a lot in winter.	It rains a lot in winter.
+My father don't speak English.	My father doesn't speak English.
+I am teacher.	I am a teacher.
+She is doctor.	She is a doctor.
+I have car.	I have a car.
+I need a advice.	I need some advice.
+He is a honest man.	He is an honest man.
+I ate a apple.	I ate an apple.
+She studies at an university.	She studies at a university.
+I waited for a hour.	I waited for an hour.
+I am from the Iran.	I am from Iran.
+Yesterday I go to the cinema.	Yesterday I went to the cinema.
+I have seen this film yesterday.	I saw this film yesterday.
+I've met him last week.	I met him last week.
+We have bought the house two years ago.	We bought the house two years ago.
+Did you went to the party?	Did you go to the party?
+I didn't saw him.	I didn't see him.
+I live here since 2015.	I have lived here since 2015.
+I know her for ten years.	I have known her for ten years.
+When I will arrive, I will call you.	When I arrive, I will call you.
+If I will have time, I will come.	If I have time, I will come.
+I am here since Monday.	I have been here since Monday.
+I must to go now.	I must go now.
+She can sings very well.	She can sing very well.
+I want go home.	I want to go home.
+I enjoy to read books.	I enjoy reading books.
+He suggested to go to the park.	He suggested going to the park.
+I am agree with you.	I agree with you.
+She made me to cry.	She made me cry.
+I am born in 1990.	I was born in 1990.
+I have 30 years old.	I am 30 years old.
+Is raining today.	It is raining today.
+Is a good idea.	It is a good idea.
+My brother very tired.	My brother is very tired.
+They happy.	They are happy.
+I have two brother.	I have two brothers.
+There are many childs in the park.	There are many children in the park.
+I have a lot of informations.	I have a lot of information.
+She bought three book.	She bought three books.
+My hairs are black.	My hair is black.
+The people is very nice.	The people are very nice.
+The children was happy.	The children were happy.
+There is many cars in the street.	There are many cars in the street.
+Everybody are here.	Everybody is here.
+The news are bad.	The news is bad.
+I listen music every day.	I listen to music every day.
+I arrived to London on Monday.	I arrived in London on Monday.
+We discussed about the problem.	We discussed the problem.
+She is married with a German man.	She is married to a German man.
+It depends to the weather.	It depends on the weather.
+I am waiting you.	I am waiting for you.
+I was at home in Monday.	I was at home on Monday.
+Where you live?	Where do you live?
+What you are doing?	What are you doing?
+Why she is crying?	Why is she crying?
+Can you tell me where is the bank?	Can you tell me where the bank is?
+I don't know what does he want.	I don't know what he wants.
+I like very much pizza.	I like pizza very much.
+She speaks very well English.	She speaks English very well.
+He is more tall than me.	He is taller than me.
+This is the most cheap hotel.	This is the cheapest hotel.
+My house is more bigger than yours.	My house is bigger than yours.
+She is good than me.	She is better than me.
+I didn't do nothing.	I didn't do anything.
+He speaks English good.	He speaks English well.
+She drives very careful.	She drives very carefully.
+I closed the light.	I turned off the light.
+I've seen him yesterday.	I saw him yesterday.
+She's called me last night.	She called me last night.
+Have you seen him yesterday?	Did you see him yesterday?
+I haven't seen him yesterday.	I didn't see him yesterday.
+I have not seen him yesterday.	I did not see him yesterday.
+I have met him in 2015.	I met him in 2015.
+When I was a child, I have lived in Shiraz.	When I was a child, I lived in Shiraz.
+He go to school every day.	He goes to school every day.
+She don't like coffee.	She doesn't like coffee.
+People is very friendly here.	People are very friendly here.
+I didn't went to the party.	I didn't go to the party.
+He can speaks English very well.	He can speak English very well.
+I want to going home.	I want to go home.
+He has went home.	He has gone home.
+Does she likes tea?	Does she like tea?
+She is more taller than me.	She is taller than me.
+I have a apple.	I have an apple.
+Do you can help me?	Can you help me?
+I have seen him yesterday.	I saw him yesterday.
+My friends was at the party.	My friends were at the party.
+I am living here since 2019.	I have been living here since 2019.
+Can you to help me?	Can you help me?
+She has went home.	She has gone home.
+He is a engineer.	He is an engineer.
+I play the football on Saturdays.	I play football on Saturdays.
+Where you are going?	Where are you going?
+I like very much chocolate.	I like chocolate very much.
+I am interested on art.	I am interested in art.
+My sister suggested to go by train.	My sister suggested going by train.
+I couldn't to help smiling at the baby.	I couldn't help smiling at the baby.
+The news were a shock to all of us.	The news was a shock to all of us.
+The police is looking for a witness.	The police are looking for a witness.
+When I got home, my parents had already went to bed.	When I got home, my parents had already gone to bed.
+If it will snow tonight, the buses won't run.	If it snows tonight, the buses won't run.
+If it snow tonight, the buses won't run.	If it snows tonight, the buses won't run.
+Nina said me she had lost her phone.	Nina told me she had lost her phone.
+The teacher said us to be quiet.	The teacher told us to be quiet.
+She must is at home; the light is on.	She must be at home; the light is on.
+Do you know where is the toilet?	Do you know where the toilet is?
+Dad said me not to worry.	Dad told me not to worry.
+Both my brothers is married.	Both my brothers are married.
+My cousin lives in the Canada.	My cousin lives in Canada.
+We might to move to another city.	We might move to another city.
+We might moving to another city.	We might move to another city.
+He may is ill.	He may be ill.
+My mum lets me to use her car.	My mum lets me use her car.
+The heat made us to feel tired.	The heat made us feel tired.
+I didn't slept well last night.	I didn't sleep well last night.
+What did you ate for lunch?	What did you eat for lunch?
+He didn't told me his name.	He didn't tell me his name.
+The train has already went.	The train has already gone.
+It won't to snow tomorrow.	It won't snow tomorrow.
+She have already paid the bill.	She has already paid the bill.
+I have seen Reza yesterday.	I saw Reza yesterday.
+My room is more bigger than yours.	My room is bigger than yours.
+She is the most young in our family.	She is the youngest in our family.
+She is the most youngest in our family.	She is the youngest in our family.
+She never drink milk.	She never drinks milk.
+You speak German very good.	You speak German very well.
+You speak very well German.	You speak German very well.
+My sister have to wear a uniform.	My sister has to wear a uniform.
+He don't have to pay.	He doesn't have to pay.
+He doesn't has to pay.	He doesn't have to pay.
+You should to see a dentist.	You should see a dentist.
+You should seeing a dentist.	You should see a dentist.
+He shouldn't drives so fast.	He shouldn't drive so fast.
+Do I should call her now?	Should I call her now?
+Should I to call her now?	Should I call her now?
+I enjoy to swim in the sea.	I enjoy swimming in the sea.
+I have finished the book last night.	I finished the book last night.
+We live here since 2010.	We have lived here since 2010.
+She has moved here two years ago.	She moved here two years ago.
+When did they got married?	When did they get married?
+I have to do my homeworks first.	I have to do my homework first.
+She said me her name.	She told me her name.
+Can you say me the time?	Can you tell me the time?
+What did she said to you?	What did she say to you?
+Mum said us to wait outside.	Mum told us to wait outside.
+How much languages do you speak?	How many languages do you speak?
+As soon as I will finish work, I'll call you.	As soon as I finish work, I'll call you.
+My parents is from Shiraz.	My parents are from Shiraz.
+I have twenty years old.	I am twenty years old.
+My parents was on holiday last month.	My parents were on holiday last month.
+My uncle have got three dogs.	My uncle has got three dogs.
+My mother work in a hospital.	My mother works in a hospital.
+This bus doesn't stops here.	This bus doesn't stop here.
+I'm know her name.	I know her name.
+Did you saw Ali yesterday?	Did you see Ali yesterday?
+My brother is student.	My brother is a student.
+My brother is an student.	My brother is a student.
+She lives in a old house.	She lives in an old house.
+He goes to an university in London.	He goes to a university in London.
+The Tehran is a big city.	Tehran is a big city.
+I have three brother.	I have three brothers.
+Two mans are waiting outside.	Two men are waiting outside.
+These people is very kind.	These people are very kind.
+The childrens' room is upstairs.	The children's room is upstairs.
+Do you can help me with this box?	Can you help me with this box?
+Can you to help me with this box?	Can you help me with this box?
+I can't to find my glasses.	I can't find my glasses.
+I don't have much friends here.	I don't have many friends here.
+I don't have many friend here.	I don't have many friends here.
+The boss made us to work on Sunday.	The boss made us work on Sunday.
+Dad let me to use his car.	Dad let me use his car.
+This bag is much more heavier than mine.	This bag is much heavier than mine.
+Should you to have any questions, please write to me.	Should you have any questions, please write to me.
+This printer works more faster than the old one.	This printer works faster than the old one.
+You play chess more better than my brother.	You play chess better than my brother.
+Today we finished more earlier than yesterday.	Today we finished earlier than yesterday.
+I have went to London.	I have gone to London.
+I am agree with him.	I agree with him.
+We was at home.	We were at home.
+She can to swim.	She can swim.
+I didn't knew that.	I didn't know that.
+He is teacher.	He is a teacher.
+I want buy a car.	I want to buy a car.
+There is many people here.	There are many people here.
+How much brothers do you have?	How many brothers do you have?
+She is more older than me.	She is older than me.
+I live here since five years.	I have lived here for five years.
+He has 20 years old.	He is 20 years old.
+She said me the truth.	She told me the truth.
+It is a hour long.	It is an hour long.
+My brother work in a bank.	My brother works in a bank.
+Do he like tea?	Does he like tea?
+I am interested for music.	I am interested in music.
+I will can come tomorrow.	I will be able to come tomorrow.
+If I will have time, I will call you.	If I have time, I will call you.
+I look forward to see you.	I look forward to seeing you.
+She has two childs.	She has two children.
+I doesn't like it.	I don't like it.
+We has a car.	We have a car.
+You was there.	You were there.
+She doesn't got a car.	She doesn't have a car.
+I am go to work now.	I am going to work now.

@@ -427,11 +427,12 @@ public class EngineFixTest {
                 {"Ich danke unserer Kunden.", "Ich danke unserem Kunden."},
                 {"Ich danke der Kollegen.", "Ich danke dem Kollegen."},
                 {"Ich gebe der Kollegen Bücher.", "Ich gebe dem Kollegen Bücher."},
-                // der, das, dieser with a plural before a verb: flagged as before 1.76; Der + a weak noun's -en form
-                // is the singular (Der Student), also after a quote
-                {"Der Kinder spielt.", "Der Kinder spielen."},
-                {"Er sagt, der Kinder ist krank.", "Er sagt, der Kinder sind krank."},
-                {"Er sagt, der Studenten ist krank.", "Er sagt, der Studenten sind krank."},
+                // der with a plural before a verb in the singular: one or more, both offered (up to 2.07 only the verb
+                // was changed, to "Der Kinder spielen", which is wrong too); Der + a weak noun's -en form is the
+                // singular (Der Student), also after a quote or a comma
+                {"Der Kinder spielt.", "Das Kind spielt."},
+                {"Er sagt, der Kinder ist krank.", "Er sagt, das Kind ist krank."},
+                {"Er sagt, der Studenten ist krank.", "Er sagt, der Student ist krank."},
                 {"\"Der Studenten ist krank\", sagt er.", "\"Der Student ist krank\", sagt er."},
                 {"Er kommt aus Berlin, die Kinder spielt und lacht.", "Er kommt aus Berlin, die Kinder spielen und lacht."},
         };

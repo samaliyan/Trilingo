@@ -43,25 +43,38 @@ final class History {
         return null;
     }
 
-    /** Adds (or moves to the top) a lookup. Returns true if the list changed. */
+    /** The key of the word at the top while it may be the start of a longer one still being typed, or null. */
+    private String unfinished;
+
+    /** Adds (or moves to the top) a lookup saved while the user paused typing. Returns true if the list changed. */
     boolean add(Lookup l) {
+        return add(l, false);
+    }
+
+    /** {@code finished}: looked up on purpose (Enter, a tap, copied): the next word does not take its place. */
+    boolean add(Lookup l, boolean finished) {
         String key = l.key();
+        boolean known = false;
         for (int k = 0; k < items.size(); k++) {
             if (items.get(k).key().equals(key)) {
+                // on top because it was saved a moment ago while typing: still that; else a word from before
+                known = k > 0 || !key.equals(unfinished);
                 items.remove(k);
                 break;
             }
         }
         // Typing "hous" then "house": the unfinished word is replaced, not kept as its own entry. Only when
         // the new text goes on from the earlier one: "Haus" tapped right after "Hausaufgabe" is a word of
-        // its own, and Hausaufgabe stays.
-        if (!items.isEmpty()) {
+        // its own, and Hausaufgabe stays. A word looked up on purpose, or in the list from before, stays too
+        // ("Haus" with Enter, then "Hausaufgabe").
+        if (!items.isEmpty() && items.get(0).key().equals(unfinished)) {
             Lookup top = items.get(0);
             String a = Text.key(top.query), b = Text.key(l.query);
             if (top.source == l.source && l.time - top.time >= 0 && l.time - top.time < MERGE_MS
                     && !a.equals(b) && b.startsWith(a)) items.remove(0);
         }
         items.add(0, l);
+        unfinished = finished || known ? null : key;
         while (items.size() > MAX) items.remove(items.size() - 1);
         save();
         return true;

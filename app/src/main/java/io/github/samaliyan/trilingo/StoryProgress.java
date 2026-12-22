@@ -117,13 +117,29 @@ final class StoryProgress {
                 : new Entry(key, sentence, e.right, e.questions, e.done, now, b.toString()));
     }
 
-    /** These and {@code other}'s entries, the newer of each story kept (a backup restored on a phone in use). */
+    /**
+     * These and {@code other}'s entries (a backup restored on a phone in use): the place in a story is the newer
+     * one's, but a story finished on either stays finished, with the better result (read on one phone with 4 of 5
+     * right, only opened again on the other a day later: finished, 4 of 5).
+     */
     StoryProgress merge(StoryProgress other) {
         for (Entry e : other.entries.values()) {
             Entry mine = entries.get(e.key);
-            if (mine == null || e.time > mine.time) put(e);
+            if (mine == null) {
+                put(e);
+                continue;
+            }
+            Entry newer = e.time > mine.time ? e : mine, older = newer == e ? mine : e;
+            Entry score = better(older, newer) ? older : newer;
+            put(new Entry(e.key, newer.sentence, score.right, score.questions, newer.done || older.done, newer.time, newer.answers));
         }
         return this;
+    }
+
+    /** Whether the result of {@code a} is better than {@code b}'s: more of the questions right (no result is the worst). */
+    private static boolean better(Entry a, Entry b) {
+        if (a.questions == 0) return false;
+        return b.questions == 0 || (long) a.right * b.questions > (long) b.right * a.questions;
     }
 
     /** Read to the end, with {@code right} of {@code questions} answered right (the latest round counts). */

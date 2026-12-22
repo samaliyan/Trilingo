@@ -853,6 +853,11 @@ final class GermanVerbs {
             return out;
         }
         for (String g : finite(w)) addLemma(out, g);
+        // leert, beschwert are of leeren, beschweren (dauert of dauern); feiert of feiern (probiert of probieren)
+        for (String g : new ArrayList<>(out)) {
+            if (g.endsWith("ern") && hasVowel(g.substring(0, g.length() - 3))) addLemma(out, g.substring(0, g.length() - 1) + "en");
+            if (g.endsWith("ieren")) addLemma(out, g.substring(0, g.length() - 2) + "n");
+        }
         return out;
     }
 
@@ -883,7 +888,8 @@ final class GermanVerbs {
             if (!sibilant(st) && sibilant(sib)) addLemma(out, infinitiveOf(sib));   // reist: reis-t
         }
         for (String end : new String[]{"test", "teten", "tet", "ten", "te", "st", "t", "e"}) {
-            if (w.endsWith(end) && w.length() - end.length() >= 3) {
+            // (übt, übte: the one common verb with so short a stem)
+            if (w.endsWith(end) && (w.length() - end.length() >= 3 || w.equals("üb" + end))) {
                 String rest = w.substring(0, w.length() - end.length());
                 if (rest.endsWith("e") && needsE(rest.substring(0, rest.length() - 1))) rest = rest.substring(0, rest.length() - 1);
                 if (hasVowel(rest)) addLemma(out, infinitiveOf(rest));

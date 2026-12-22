@@ -41,18 +41,21 @@ and choosing "English to Persian" or "German to English" every time.
 ## Data
 
 German nouns from [German Wiktionary](https://de.wiktionary.org) via [german-nouns](https://github.com/gambolputty/german-nouns)
-(CC BY-SA 4.0); grammar lessons in `app/src/main/assets/grammar` (written for this app, format in `Grammar.java`); word frequencies from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (MIT);
+(CC BY-SA 4.0); grammar lessons in `app/src/main/assets/grammar` (written for this app, format in `Grammar.java`); word frequencies from [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (lists CC BY-SA 4.0, code MIT);
 example sentences from [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR); meanings from [Wiktionary](https://www.wiktionary.org) (CC BY-SA)
-and the [Free Dictionary API](https://dictionaryapi.dev); pictures from Wikimedia Commons / Wikipedia; drawings for actions and qualities from [ARASAAC](https://arasaac.org) (Sergio Palao, Government of Aragón, CC BY-NC-SA); word levels from
+and the [Free Dictionary API](https://dictionaryapi.dev); pictures from Wikimedia Commons / Wikipedia; drawings for actions and qualities from [ARASAAC](https://arasaac.org) (Sergio Palao, Government of Aragón, CC BY-NC-SA); photos and drawings from [Pixabay](https://pixabay.com) and [Unsplash](https://unsplash.com); word levels from
 [Words-CEFR-Dataset](https://github.com/Maximax67/Words-CEFR-Dataset) (MIT, based on CEFR-J) and
 [german-cefr-wordlist](https://github.com/ph98/german-cefr-wordlist) (MIT) — `tools/build_levels.py`;
+fonts [Lexend](https://github.com/googlefonts/lexend) and [Sora](https://github.com/sora-xor/sora-font) (SIL Open Font License 1.1, texts in `app/src/main/assets/fonts`);
 sentence checks by [LanguageTool](https://languagetool.org); text recognition by Google ML Kit; the offline dictionary from
 Wiktionary translation tables (CC BY-SA) via [wiktextract / kaikki.org](https://kaikki.org) — `tools/build_dict.py`. `tools/build_data.py` rebuilds the word lists (`words_*.txt`) and the German nouns (`de_nouns.txt`) in `app/src/main/assets`.
+The same list, with the licences, is in the app under *Settings → Sources and licences* (`Sources.java`).
 
 ## Privacy
 
 No account, no analytics, no ads. Your saved words, history, course, reader texts and settings are kept on the
-phone, and the app itself sends them nowhere. Copies of them exist only:
+phone. Only single words of them are sent, to be looked up (see below: a saved word without a meaning, a word in
+review, the word of the day). The app says the same in *Settings → Where your texts go*. Copies of your data exist only:
 
 - in a backup file when you make one, or in the folder you choose for the automatic backup (a cloud folder, if
   you choose one, is synced by its own app);
@@ -64,20 +67,31 @@ What leaves the phone, and to whom:
 
 - **Text you translate** — typed, shared or selected in another app, or copied and opened with the bubble —
   goes to Google Translate (`translate.googleapis.com`), or to MyMemory (`api.mymemory.translated.net`) when
-  that service is chosen or Google does not answer. The bubble reads the clipboard only when you open it, and
-  never text the copying app marked as sensitive (e.g. a password).
-- **The word you look up**, for meanings, pictures and examples: Wiktionary and Wikipedia (`*.wiktionary.org`,
+  that service is chosen or Google does not answer. So does what you say in voice search, the text read in a
+  picture when you have it translated, and a word or sentence you tap in a text. The search does not wait for
+  Enter: a short pause while typing is enough, and the first suggestion under the field (a word you have not typed
+  to the end) is looked up ahead. The bubble reads the clipboard only when you open it, and never text the copying
+  app marked as sensitive (e.g. a password).
+- **A saved word that has no meaning yet**, for example from an imported word list: the app looks it up by itself at
+  the same service, one word after another, when it starts and after an import.
+- **The word you look up or review**, for meanings, pictures, recordings and examples: Wiktionary and Wikipedia (`*.wiktionary.org`,
   `*.wikipedia.org`, pictures from `commons.wikimedia.org`), the Free Dictionary API (`api.dictionaryapi.dev`),
   Tatoeba (`api.tatoeba.org`), ARASAAC (`api.arasaac.org`, `static.arasaac.org`), and Pixabay (`pixabay.com`)
   and Unsplash (`api.unsplash.com`) when the build has their keys. The pictures themselves are then downloaded
-  from where these services keep them (`upload.wikimedia.org`, `pixabay.com`, `images.unsplash.com`).
+  from where these services keep them (`upload.wikimedia.org`, `pixabay.com`, `images.unsplash.com`), and the
+  recordings from `upload.wikimedia.org` and `api.dictionaryapi.dev`.
 - **The word of the day**, to the same sites, for a picture of it (looked for once a day; the picture found is
   downloaded again when the app starts afresh); turn this off in Settings
   (Picture for the word of the day).
-- **A sentence you check** in Check, and **a text you check** in Writing practice: LanguageTool (`api.languagetool.org`). A long text is sent in parts; drafts stay on the phone (and in your backup).
+- **A sentence or text you check** (only when you tap *Check*) in Check a sentence, in Writing practice, in the writing
+  part of My class and in "Now you" at the end of a grammar lesson: LanguageTool (`api.languagetool.org`). A long text is
+  sent in parts; drafts stay on the phone (and in your backup).
+- **Words read aloud**: the phone's own text-to-speech service speaks them, usually Google's; it may use the internet
+  for some voices. What you record under *My voice* stays on the phone.
 - **A page you open in the reader**: the page's own site; the book or file you open stays on the phone.
 - **Offline translation**, only when you download it in Settings: its language files come from Google (ML Kit);
-  translating with it then happens on the phone.
+  translating with it then happens on the phone. A text of more than three words translated this way is not sent later
+  by itself, only when you tap *translate it online*.
 - **Google ML Kit** (Scan text and offline translation): the text and pictures stay on the phone, but ML Kit
   may send Google usage and diagnostic data about itself (for example how long recognition took).
 - **Speech**: voice search, shadowing, the conversations and "Say it" in Sound pairs use the phone's speech
@@ -85,6 +99,8 @@ What leaves the phone, and to whom:
   to its provider, as that app's own settings and privacy terms say.
 - **Updates**: the latest release is read from GitHub (`api.github.com`, `github.com`) and downloaded only when
   you agree (the download comes from `github.com` and GitHub's file hosts, `*.githubusercontent.com`).
+- **A problem you report** (Settings → Report a problem): the browser opens GitHub with the version of the app and of
+  Android filled in, nothing else; you write the rest and send it there yourself. Everyone can read it.
 
 ## Install
 

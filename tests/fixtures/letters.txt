@@ -1,0 +1,719 @@
+// Short official letters written for the tests (nobody's real letter), with what the app must say about each.
+// # name | the kinds found, exactly (ids of letters.txt) | the times found, exactly, separated by ";":
+//   D date [hour] = deadline, A date [hour] = appointment, P start of the period [> the day counted from the letter's date],
+//   ? words of a sentence that may hold a deadline; "-" = none. Read as if today were 10.02.2027.
+
+# granted: child benefit | granted decision | P innerhalb eines Monats nach Bekanntgabe > 03.03.2027
+Familienkasse Berlin-Brandenburg
+Berlin, 03.02.2027
+Bescheid über Kindergeld
+Sehr geehrte Frau Ahmadi,
+Ihrem Antrag auf Kindergeld für Ihr Kind Mina wird entsprochen. Kindergeld wird ab Januar 2027 in Höhe von 259 Euro monatlich festgesetzt.
+Rechtsbehelfsbelehrung: Gegen diesen Bescheid können Sie innerhalb eines Monats nach Bekanntgabe Einspruch einlegen.
+
+# granted: job centre | granted decision | -
+Jobcenter Köln
+Köln, 05.02.2027
+Bewilligungsbescheid
+Sehr geehrter Herr Karimi,
+für die Zeit vom 01.03.2027 bis 31.08.2027 werden Ihnen Leistungen in Höhe von 1.012,50 Euro monatlich bewilligt, weil Sie Ihren Lebensunterhalt nicht aus eigenem Einkommen sichern können.
+
+# granted: housing benefit, wrapped by the scanner | granted | -
+Wohngeldstelle der Stadt Leipzig
+Leipzig, den 01.02.2027
+Sehr geehrte Frau Hosseini,
+auf Ihren Antrag vom 10.12.2026 bewilligen wir Ihnen für die Zeit vom
+01.01.2027 bis 31.12.2027 Wohngeld in Höhe von monatlich 214,00
+Euro. Die Auszahlung erfolgt jeweils zum Monatsanfang auf Ihr Konto.
+
+# granted: health insurance pays | granted | -
+AOK Nordost
+Potsdam, 08.02.2027
+Sehr geehrte Frau Rezaei,
+gute Nachrichten: Die Kosten für Ihre Rehabilitation übernehmen wir in voller Höhe. Die Klinik wird sich mit Ihnen in Verbindung setzen.
+
+# granted: objection accepted | granted decision | -
+Jobcenter Bremen
+Bremen, 04.02.2027
+Abhilfebescheid
+Sehr geehrte Frau Naderi, Ihrem Widerspruch vom 05.01.2027 wird in vollem Umfang stattgegeben. Die Nachzahlung wird Ihnen in den nächsten Tagen überwiesen.
+
+# granted: residence permit | granted book | -
+Ausländerbehörde Hamburg
+Hamburg, 09.02.2027
+Ihre Aufenthaltserlaubnis wird um zwei Jahre verlängert. Bitte vereinbaren Sie online einen Termin zur Abholung der Karte.
+
+# granted: fee exemption | granted decision | -
+ARD ZDF Deutschlandradio Beitragsservice
+Köln, 02.02.2027
+Beitragsnummer: 123 456 789
+Bescheid über die Befreiung
+Sehr geehrter Herr Moradi, Sie werden für die Zeit vom 01.12.2026 bis 30.11.2027 von der Rundfunkbeitragspflicht befreit.
+
+# granted: school place | granted documents | D 28.02.2027
+Grundschule am Park
+Dresden, 08.02.2027
+Liebe Familie Ahmadi, wir freuen uns: Ihr Kind Sara wurde an unserer Schule aufgenommen. Bitte schicken Sie uns das beigefügte Formular bis zum 28.02.2027 unterschrieben zurück.
+
+# refused: child benefit, proof missing | refused | -
+Familienkasse
+Ihr Antrag auf Kindergeld kann leider nicht bewilligt werden, weil Nachweise fehlen.
+
+# refused: not granted | refused | -
+Jobcenter
+Ihr Antrag wurde nicht bewilligt.
+
+# refused: must refuse | refused | P binnen eines Monats nach Zustellung > 05.03.2027
+Wohngeldstelle
+Hannover, 05.02.2027
+Ablehnung Ihres Antrags auf Wohngeld
+Sehr geehrte Frau Ali, leider müssen wir Ihren Antrag ablehnen. Hiergegen kann binnen eines Monats nach Zustellung Widerspruch erhoben werden.
+
+# refused: cannot comply | refused | -
+Ausländerbehörde
+Ihrem Antrag auf Verlängerung der Aufenthaltserlaubnis können wir nicht entsprechen.
+
+# refused: wrapped between nicht and the verb | refused | -
+Jobcenter Essen
+Essen, 02.02.2027
+Sehr geehrter Herr Rahimi,
+wir haben Ihren Antrag auf Erstausstattung für die Wohnung geprüft. Der Antrag kann nicht
+bewilligt werden, da Sie bereits im Jahr 2025 eine Erstausstattung erhalten haben.
+
+# refused: no right | refused decision | P innerhalb eines Monats > 08.03.2027
+Agentur für Arbeit Mannheim
+Mannheim, 08.02.2027
+Bescheid
+Sehr geehrte Frau Karimi, Sie haben keinen Anspruch auf Arbeitslosengeld, da Sie die Anwartschaftszeit nicht erfüllt haben.
+Gegen diesen Bescheid kann innerhalb eines Monats Widerspruch erhoben werden.
+
+# refused: health insurance does not pay | refused | -
+Techniker Krankenkasse
+Hamburg, 01.02.2027
+Sehr geehrte Frau Ahmadi, vielen Dank für Ihre Anfrage. Die Kosten für die Zahnreinigung können wir leider nicht übernehmen.
+
+# refused: objection rejected | refused decision | P binnen eines Monats nach Bekanntgabe > 01.03.2027
+Jobcenter Dortmund
+Dortmund, 01.02.2027
+Widerspruchsbescheid
+Ihr Widerspruch vom 10.12.2026 wird als unbegründet zurückgewiesen.
+Gegen diesen Bescheid kann binnen eines Monats nach Bekanntgabe Klage beim Sozialgericht Dortmund erhoben werden.
+
+# refused: not in a position | refused | -
+Hausverwaltung Schmidt
+Berlin, 03.02.2027
+Sehr geehrter Herr Ali, wir sehen uns leider nicht in der Lage, die Untervermietung zu genehmigen.
+
+# refused: nursery has no place | refused | -
+Stadt Mainz, Jugendamt
+Mainz, 08.02.2027
+Liebe Eltern, leider können wir Ihrem Kind zum Sommer keinen Platz in der Kita Sonnenschein anbieten.
+
+# refused: benefits withheld | refused decision | -
+Jobcenter Kiel
+Kiel, 04.02.2027
+Versagungsbescheid
+Sehr geehrte Frau Naderi, die Leistungen werden ab dem 01.02.2027 ganz versagt, weil Sie die angeforderten Unterlagen nicht vorgelegt haben.
+
+# refused: residence permit | refused decision | D 31.03.2027
+Landesamt für Einwanderung
+Berlin, 09.02.2027
+Bescheid
+Ihr Antrag auf Erteilung einer Niederlassungserlaubnis wird abgelehnt. Fehlende Nachweise zum Einkommen können Sie bis zum 31.03.2027 nachreichen.
+
+# partly: part of the application | partly decision | -
+Jobcenter Ulm
+Ulm, 03.02.2027
+Bescheid
+Ihr Antrag auf Erstausstattung wird teilweise bewilligt. Für die Möbel erhalten Sie 450 Euro. Eine Waschmaschine wird nicht bewilligt.
+
+# partly: the rest refused | partly decision | -
+Wohngeldbehörde Köln
+Köln, 05.02.2027
+Wohngeldbescheid
+Ihnen wird Wohngeld ab dem 01.02.2027 bewilligt. Im Übrigen wird Ihr Antrag abgelehnt.
+
+# partly: less than asked | partly | -
+Barmer
+Wuppertal, 02.02.2027
+Statt der beantragten 900 Euro können wir Ihnen für die Hilfsmittel 400 Euro bewilligen.
+
+# partly: asylum | partly asylum decision | P innerhalb von zwei Wochen nach Zustellung > 15.02.2027
+Bundesamt für Migration und Flüchtlinge
+Nürnberg, 01.02.2027
+Bescheid
+Dem Antragsteller wird der subsidiäre Schutzstatus zuerkannt. Im Übrigen wird der Asylantrag abgelehnt.
+Gegen diesen Bescheid kann innerhalb von zwei Wochen nach Zustellung Klage erhoben werden. Die Abschiebungsandrohung ergeht nicht.
+
+# partly: only the rent | partly | -
+Jobcenter Bonn
+Bonn, 08.02.2027
+Leider konnte nur ein Teil Ihres Antrags bewilligt werden.
+
+# asylum refused with an order to leave | refused leave decision | P innerhalb einer Woche nach Zustellung > 08.02.2027 ; P innerhalb einer Woche > 08.02.2027
+Bundesamt für Migration und Flüchtlinge
+Nürnberg, 01.02.2027
+Bescheid
+Ihr Asylantrag wird als offensichtlich unbegründet abgelehnt. Sie werden aufgefordert, die Bundesrepublik Deutschland innerhalb einer Woche zu verlassen.
+Gegen diesen Bescheid kann innerhalb einer Woche nach Zustellung Klage erhoben werden.
+
+# pending: only if papers come | pending documents | D 26.02.2027
+Jobcenter Trier
+Trier, 05.02.2027
+Aufforderung zur Mitwirkung
+Ihr Antrag kann erst bewilligt werden, wenn alle Unterlagen vorliegen. Bitte reichen Sie die Kontoauszüge bis zum 26.02.2027 ein. Reichen Sie die Unterlagen nicht rechtzeitig ein, können die Leistungen versagt werden.
+
+# pending: application arrived | pending | -
+Bürgeramt Mitte, Einbürgerungsstelle
+Berlin, 01.02.2027
+Eingangsbestätigung
+Wir haben Ihren Antrag auf Einbürgerung am 28.01.2027 erhalten. Die Bearbeitung dauert zurzeit etwa zwölf Monate. Über Ihren Antrag wurde noch nicht entschieden.
+
+# pending: the office means to refuse | pending hearing | D 05.03.2027
+Ausländerbehörde Kassel
+Kassel, 08.02.2027
+Anhörung
+Wir beabsichtigen, Ihren Antrag auf Verlängerung der Aufenthaltserlaubnis abzulehnen. Sie haben bis zum 05.03.2027 Gelegenheit, sich dazu zu äußern.
+
+# unclear: not refused | unclear | -
+Stadt Halle
+Ihr Antrag wurde nicht abgelehnt.
+
+# stopped: decision cancelled, money back | stopped repay decision | P innerhalb eines Monats nach Bekanntgabe > 03.03.2027 ; D 15.03.2027
+Jobcenter Erfurt
+Erfurt, 03.02.2027
+Aufhebungs- und Erstattungsbescheid
+Der Bewilligungsbescheid vom 01.09.2026 wird für die Zeit ab 01.12.2026 aufgehoben. Ihnen wurden 340,00 Euro zu viel gezahlt. Bitte überweisen Sie den Betrag bis zum 15.03.2027.
+Gegen diesen Bescheid können Sie innerhalb eines Monats nach Bekanntgabe Widerspruch einlegen.
+
+# stopped: sick pay ends | stopped | -
+DAK-Gesundheit
+Hamburg, 09.02.2027
+Sehr geehrter Herr Moradi, die Zahlung Ihres Krankengeldes wird zum 28.02.2027 eingestellt, da Sie nach Auskunft des Medizinischen Dienstes wieder arbeiten können.
+
+# stopped: benefit cut after a missed appointment | stopped missed decision | -
+Jobcenter Gera
+Gera, 02.02.2027
+Bescheid über die Minderung Ihrer Leistungen
+Sie sind zu dem Termin am 12.01.2027 ohne wichtigen Grund nicht erschienen. Ihre Leistungen werden daher für einen Monat um 10 Prozent gemindert.
+
+# dropped: police case | dropped | -
+Staatsanwaltschaft Köln
+Köln, 04.02.2027
+Das Ermittlungsverfahren gegen Sie wurde eingestellt.
+
+# dropped: reminder sent by mistake | dropped | -
+Stadtwerke Kiel
+Kiel, 05.02.2027
+Bitte entschuldigen Sie: Unsere Mahnung vom 01.02.2027 wurde irrtümlich verschickt und ist gegenstandslos.
+
+# reminder: rent | reminder | D 20.02.2027
+Hausverwaltung Meyer
+Bochum, 09.02.2027
+Mahnung
+Sehr geehrte Frau Ali, die Miete für Februar 2027 in Höhe von 720,00 € ist bis heute nicht bei uns eingegangen. Bitte überweisen Sie den Betrag bis spätestens 20.02.2027.
+
+# reminder: friendly, no year | reminder | D 18.02.2027
+Vodafone GmbH
+Düsseldorf, 04.02.2027
+Zahlungserinnerung
+Sicher haben Sie es nur übersehen: Unsere Rechnung vom 03.01.2027 über 39,99 € ist noch offen. Bitte zahlen Sie bis zum 18.02. auf das unten genannte Konto. Falls Sie bereits gezahlt haben, betrachten Sie dieses Schreiben als gegenstandslos.
+
+# reminder: debt collector threatens a court order | reminder warning | P innerhalb von sieben Tagen > 15.02.2027
+EOS Inkasso GmbH
+Hamburg, 08.02.2027
+Letzte Zahlungsaufforderung
+Bitte zahlen Sie den Gesamtbetrag von 213,40 € innerhalb von sieben Tagen. Andernfalls beantragen wir ohne weitere Ankündigung einen gerichtlichen Mahnbescheid gegen Sie.
+
+# court order | court_order | P innerhalb von zwei Wochen seit der Zustellung
+Amtsgericht Hagen - Zentrales Mahngericht
+Mahnbescheid
+Wenn Sie nicht innerhalb von zwei Wochen seit der Zustellung dieses Mahnbescheids Widerspruch erheben, kann der Antragsteller einen Vollstreckungsbescheid beantragen.
+
+# invoice: with a day | invoice | D 01.03.2027
+Zahnarztpraxis Dr. Weber
+Bonn, 01.02.2027
+Rechnung
+Für die professionelle Zahnreinigung berechnen wir Ihnen 95,00 €. Der Betrag ist bis zum 1. März ohne Abzug zu zahlen.
+
+# invoice: days after the invoice date | invoice | P Zahlbar 14 Tage nach Rechnungsdatum > 15.02.2027
+Elektro Braun GmbH
+Rechnungsdatum: 01.02.2027
+Rechnungsnummer: 2027-118
+Rechnung über die Reparatur Ihrer Waschmaschine
+Gesamtbetrag 148,75 €. Zahlbar 14 Tage nach Rechnungsdatum.
+
+# invoice: taken from the account | debit | -
+Stadtwerke München
+München, 02.02.2027
+Rechnung Strom
+Ihre Rechnung über 84,50 € für Januar 2027. Den Rechnungsbetrag buchen wir am 15.02.2027 von Ihrem Konto ab.
+
+# invoice: net 30 days | invoice | P Zahlungsziel: 30 Tage netto > 05.03.2027
+Autohaus Klein
+Rechnung Nr. 4711
+Datum: 03.02.2027
+Summe: 312,00 EUR. Zahlungsziel: 30 Tage netto.
+
+# no invoice: order confirmation | nothing_due | -
+Telekom
+Auftragsbestätigung
+Dies ist keine Rechnung. Die Rechnung erhalten Sie nächsten Monat.
+
+# no invoice: nothing to pay | nothing_due | -
+Krankenhaus St. Josef
+Bochum, 03.02.2027
+Aufstellung der Behandlungskosten. Diese Aufstellung dient nur zu Ihrer Information. Sie müssen nichts bezahlen, Ihre Krankenkasse rechnet direkt mit uns ab.
+
+# credit: utility costs, too much paid | costs credit | -
+Hausverwaltung Schulze
+Leipzig, 01.02.2027
+Nebenkostenabrechnung 2025
+Sie haben im Jahr 2025 zu viel gezahlt. Ihr Guthaben in Höhe von 126,30 € überweisen wir Ihnen in den nächsten Tagen.
+
+# costs: extra payment | costs | D 28.02.2027
+Wohnungsgenossenschaft Eigenheim
+Jena, 01.02.2027
+Betriebskostenabrechnung 2025
+Aus der Abrechnung ergibt sich eine Nachzahlung von 210,00 €. Bitte überweisen Sie diesen Betrag bis Ende Februar.
+
+# appointment: job centre | invitation | A 15.02.2027 9:30 ; D 12.02.2027
+Jobcenter Berlin Mitte
+Berlin, 03.02.2027
+Einladung
+bitte kommen Sie am Montag, 15.02. um 9:30 Uhr in das Jobcenter, Zimmer 204. Wenn Sie verhindert sind, sagen Sie uns bitte bis Freitag, den 12.02. Bescheid.
+
+# appointment: meters read | - | A 12.01.2027 8:00
+Hausverwaltung Meyer
+Berlin, 04.01.2027
+Die Heizung wird am Dienstag, 12.01., zwischen 8 und 12 Uhr abgelesen.
+
+# appointment: called off | called_off | -
+Zahnarztpraxis Dr. Klein
+Köln, 08.02.2027
+Leider müssen wir Ihren Termin am 11.02.2027 um 10 Uhr absagen, da die Praxis geschlossen bleibt.
+
+# appointment: moved | called_off appointment | A 18.02.2027 10:30
+Hausarztpraxis am Markt
+Köln, 08.02.2027
+Ihr Termin am 11.02.2027 entfällt. Ihr neuer Termin ist am Donnerstag, dem 18.02.2027, um 10:30 Uhr.
+
+# appointment: does not take place | called_off | -
+Volkshochschule Essen
+Essen, 05.02.2027
+Der Unterricht am 12.02.2027 findet wegen Krankheit nicht statt.
+
+# appointment: to be made | book | D 19.02.2027
+Bürgeramt Pankow
+Berlin, 02.02.2027
+Ihr neuer Reisepass ist fertig. Bitte vereinbaren Sie bis zum 19.02. telefonisch einen Termin zur Abholung.
+
+# appointment: missed, side of the story asked | missed hearing | P innerhalb von 14 Tagen > 18.02.2027
+Jobcenter Halle
+Halle, 04.02.2027
+Anhörung
+Sie sind unserer Einladung zum 01.02.2027 nicht gefolgt. Bitte teilen Sie uns innerhalb von 14 Tagen mit, welchen Grund Sie dafür hatten.
+
+# notice: flat | notice | D 31.05.2027
+Hausverwaltung Schmidt
+Berlin, 05.02.2027
+Kündigung des Mietverhältnisses
+Hiermit kündigen wir das Mietverhältnis über die Wohnung Lindenstraße 4 wegen Eigenbedarfs. Bitte geben Sie die Wohnung bis zum 31.05.2027 geräumt zurück.
+
+# notice: job | notice | -
+Reinigungsservice Blitz GmbH
+Frankfurt, 01.02.2027
+Sehr geehrter Herr Rahimi, hiermit kündigen wir das mit Ihnen bestehende Arbeitsverhältnis fristgerecht zum 28.02.2027.
+
+# notice: the reader's own, confirmed | notice_ok | -
+FitWorld Studios
+Köln, 04.02.2027
+Kündigungsbestätigung
+Wir haben Ihre Kündigung erhalten. Ihr Vertrag endet am 31.03.2027.
+
+# notice: only threatened | reminder warning | D 01.03.2027
+Hausverwaltung Meyer
+Bochum, 15.02.2027
+Mahnung
+Sie sind mit zwei Monatsmieten im Rückstand. Zahlen Sie den Rückstand nicht bis zum 01.03.2027, werden wir das Mietverhältnis fristlos kündigen.
+
+# tax: assessment, money back | tax credit decision | P innerhalb eines Monats nach Bekanntgabe > 01.03.2027
+Finanzamt Köln-Süd
+Köln, 01.02.2027
+Einkommensteuerbescheid für 2025
+Es ergibt sich eine Erstattung von 412,00 €. Der Betrag wird Ihnen auf Ihr Konto überwiesen.
+Gegen diesen Bescheid können Sie innerhalb eines Monats nach Bekanntgabe Einspruch einlegen.
+
+# tax: to pay, no year | tax decision | D 08.03.2027
+Finanzamt Bonn-Innenstadt
+Bonn, 05.02.2027
+Bescheid für 2025 über Einkommensteuer
+Bitte zahlen Sie die Nachzahlung von 230,00 € spätestens am 08.03.
+
+# tax: return asked for | documents | D 31.07.2027
+Finanzamt Leipzig I
+Leipzig, 09.02.2027
+Bitte reichen Sie Ihre Einkommensteuererklärung für 2026 bis zum 31. Juli 2027 ein.
+
+# health insurance: form to the end of the month | documents | D 28.02.2027
+Krankenkasse AOK
+Dresden, 05.02.2027
+Bitte senden Sie uns den ausgefüllten Fragebogen zur Familienversicherung bis Ende Februar zurück.
+
+# health insurance: reply in ten days | documents | P in den nächsten zehn Tagen > 18.02.2027
+Barmer
+Wuppertal, 08.02.2027
+Uns fehlen noch Angaben zu Ihrem Einkommen. Bitte senden Sie uns in den nächsten zehn Tagen eine aktuelle Gehaltsabrechnung.
+
+# landlord: rent goes up | rent | D 30.04.2027
+Vonovia SE
+Bochum, 10.02.2027
+Mieterhöhung bis zur ortsüblichen Vergleichsmiete
+Wir bitten Sie, der Erhöhung der Kaltmiete auf 640,00 € bis zum 30.04.2027 zuzustimmen. Die neue Miete gilt ab dem 01.05.2027.
+
+# landlord: stairs | - | -
+Hausverwaltung Meyer
+Bochum, 08.02.2027
+Vom 15.02. bis zum 19.02. wird das Treppenhaus gestrichen. Der Aufzug ist in dieser Zeit außer Betrieb.
+
+# job centre: papers, days without "von" | documents | P binnen 10 Tagen > 11.02.2027
+Jobcenter Passau
+Passau, 01.02.2027
+Für die Bearbeitung benötigen wir noch folgende Unterlagen:
+- Mietvertrag
+- Kündigung des Arbeitgebers
+- letzter Steuerbescheid
+- Rechnung des Vermieters
+Bitte senden Sie uns die Unterlagen binnen 10 Tagen zu.
+
+# job centre: benefits run out | - | D 28.02.2027
+Jobcenter Fulda
+Fulda, 01.02.2027
+Ihr Bewilligungszeitraum endet am 28.02.2027. Damit Sie weiter Geld bekommen, stellen Sie bitte rechtzeitig einen Weiterbewilligungsantrag.
+
+# school: parents' evening | invitation | A 23.02.2027 19:00 ; D 19.02.2027
+Goethe-Gymnasium
+Weimar, 08.02.2027
+Einladung zum Elternabend
+Liebe Eltern, unser Elternabend findet am 23. Februar um 19 Uhr in Raum 12 statt. Bitte geben Sie den unteren Abschnitt bis zum 19. Februar in der Schule ab.
+
+# school: trip, money | - | D 12.03.2027
+Realschule Nord
+Gotha, 08.02.2027
+Liebe Eltern, die Klasse 7b fährt vom 03.05. bis 07.05.2027 an die Ostsee. Bitte überweisen Sie 180 € bis spätestens Freitag, den 12.03.
+
+# immigration: fingerprints | invitation | A 01.03.2027 11:15
+Ausländerbehörde Stuttgart
+Stuttgart, 09.02.2027
+Einladung zur persönlichen Vorsprache am 01.03.2027 um 11:15 Uhr. Bitte bringen Sie Ihren Pass, ein Foto und den Mietvertrag mit.
+
+# immigration: passport runs out | documents | D 15.04.2027
+Ausländerbehörde Freiburg
+Freiburg, 08.02.2027
+Ihr Reisepass ist nur noch bis zum 15.04.2027 gültig. Bitte reichen Sie danach den neuen Pass bei uns ein.
+
+# fine: speeding | fine decision | P innerhalb von zwei Wochen nach Zustellung > 18.02.2027
+Bußgeldstelle Kreis Unna
+Unna, 04.02.2027
+Bußgeldbescheid
+Ihnen wird vorgeworfen, am 12.12.2026 um 14:35 Uhr die zulässige Höchstgeschwindigkeit überschritten zu haben. Gegen diesen Bußgeldbescheid können Sie innerhalb von zwei Wochen nach Zustellung Einspruch einlegen.
+
+# fine: caution, the fine only threatened | caution warning | P innerhalb einer Woche > 15.02.2027
+Ordnungsamt Jena
+Jena, 08.02.2027
+Verwarnungsgeld wegen Falschparkens: 25,00 €. Bitte zahlen Sie innerhalb einer Woche. Zahlen Sie nicht, wird ein Bußgeldbescheid erlassen.
+
+# summons: court | summons | A 04.03.2027 9:00
+Amtsgericht Gießen
+Ladung und Vorladung als Zeuge
+Sie werden als Zeuge zu dem Verhandlungstermin am Donnerstag, dem 4. März 2027, 9:00 Uhr, Saal 12, geladen.
+
+# seizure: bailiff | seizure | D 22.02.2027
+Obergerichtsvollzieherin Krause
+Kassel, 08.02.2027
+Vollstreckungssache: Sie schulden 540,00 €. Zahlen Sie bis zum 22.02.2027 an mich, um die Pfändung abzuwenden.
+
+# a deadline without a day | documents | ? bis Mitte März
+Sozialamt Worms
+Worms, 08.02.2027
+Bitte senden Sie uns die Bescheinigung bis Mitte März zu.
+
+# at once | reminder | ? umgehend
+Stadtkasse Speyer
+Speyer, 08.02.2027
+Mahnung: Bitte überweisen Sie den offenen Betrag von 35,00 € umgehend.
+
+# the office's own time is not the reader's | pending | -
+Elterngeldstelle Mainz
+Mainz, 08.02.2027
+Vielen Dank für Ihren Antrag auf Elterngeld. Wir prüfen Ihre Unterlagen und melden uns innerhalb von vier Wochen bei Ihnen.
+
+# proceedings rest | - | -
+Sozialgericht Trier
+Trier, 05.02.2027
+In dem Rechtsstreit ruht das Verfahren bis zum 01.06.2027.
+
+# rent benefit refusal long | refused decision | P innerhalb eines Monats nach seiner Bekanntgabe > 04.03.2027
+Stadt Augsburg - Wohngeldbehörde
+Augsburg, den 04.02.2027
+Wohngeldbescheid
+Sehr geehrte Frau Karimi,
+Ihr Antrag auf Wohngeld vom 11.01.2027 wird abgelehnt.
+Begründung: Ihr Einkommen übersteigt die für Ihren Haushalt geltende Grenze. Ein Anspruch auf Wohngeld besteht daher nicht.
+Rechtsbehelfsbelehrung
+Gegen diesen Bescheid kann innerhalb eines Monats nach seiner Bekanntgabe Widerspruch eingelegt werden.
+
+# BAföG granted from date | granted decision | -
+Studierendenwerk Bochum, Amt für Ausbildungsförderung
+Bochum, 29.01.2027
+Bescheid nach dem BAföG
+Sehr geehrter Herr Noori, für den Bewilligungszeitraum 10/2026 bis 09/2027 wird Ihnen Ausbildungsförderung in Höhe von 724,00 EUR monatlich bewilligt.
+
+# electricity contract price | - | -
+Vattenfall
+Hamburg, 01.02.2027
+Liebe Kundin, wir passen unsere Preise zum 01.04.2027 an. Der neue Arbeitspreis beträgt 34,2 Cent pro Kilowattstunde. Sie haben das Recht, den Vertrag ohne Einhaltung einer Frist zum Zeitpunkt der Preisänderung zu kündigen.
+
+# kindergarten place | granted documents | D 05.03.2027
+Kita Regenbogen
+Halle, 09.02.2027
+Liebe Frau Azizi, wir freuen uns, Ihnen ab dem 01.08.2027 einen Platz für Ihren Sohn anbieten zu können. Bitte senden Sie uns den unterschriebenen Vertrag bis Freitag, 5. März, zurück.
+
+# job refusal | refused | -
+Bäckerei Lang
+Ulm, 03.02.2027
+Vielen Dank für Ihre Bewerbung und Ihr Interesse. Leider müssen wir Ihnen mitteilen, dass wir uns für eine andere Bewerberin entschieden haben. Für Ihre Zukunft wünschen wir Ihnen alles Gute.
+
+# parcel customs | documents | P innerhalb von 7 Tagen > 12.02.2027
+Zollamt Garching
+Garching, 05.02.2027
+Eine Postsendung für Sie wird hier gelagert. Bitte legen Sie innerhalb von 7 Tagen die Rechnung oder einen Zahlungsnachweis vor.
+
+# gas invoice with instalments | invoice | D 22.02.2027
+Stadtwerke Rostock
+Rostock, 08.02.2027
+Jahresabrechnung Gas
+Ihre Rechnung für das Jahr 2026: Verbrauch 11.200 kWh. Nachzahlung 187,40 €. Der Betrag ist am 22.02.2027 fällig.
+
+# tax return reminder | documents | D 15.03.2027
+Finanzamt Mannheim-Stadt
+Mannheim, 12.02.2027
+Erinnerung an die Abgabe der Einkommensteuererklärung 2025
+Ihre Einkommensteuererklärung für das Jahr 2025 ist hier noch nicht eingegangen. Bitte reichen Sie die Erklärung spätestens bis zum 15.03.2027 ein. Sonst kann ein Verspätungszuschlag festgesetzt werden.
+
+# residence card ready | - | -
+Ausländeramt Göttingen
+Göttingen, 08.02.2027
+Ihr elektronischer Aufenthaltstitel ist eingetroffen und kann während der Öffnungszeiten ohne Termin abgeholt werden. Bitte bringen Sie Ihren Pass mit.
+
+# integration course obligation | - | D 01.04.2027
+Ausländerbehörde Moers
+Moers, 02.02.2027
+Verpflichtung zur Teilnahme an einem Integrationskurs
+Hiermit verpflichten wir Sie zur Teilnahme an einem Integrationskurs. Sie müssen sich bis zum 1. April 2027 bei einem Kursträger anmelden.
+
+# health insurance arrears | reminder warning | P binnen 14 Tagen > 17.02.2027
+IKK classic
+Dresden, 03.02.2027
+Beitragsrückstand
+Trotz unserer Mahnung ist Ihr Beitragskonto nicht ausgeglichen. Bitte zahlen Sie den Rückstand von 418,20 € binnen 14 Tagen. Sollten Sie nicht zahlen, leiten wir die Zwangsvollstreckung ein.
+
+# landlord repairs | - | A 24.02.2027
+Wohnungsbaugesellschaft Nord
+Bremen, 10.02.2027
+Am Mittwoch, dem 24.02., werden zwischen 9 und 13 Uhr die Rauchmelder in Ihrer Wohnung geprüft. Bitte ermöglichen Sie unserem Techniker den Zutritt.
+
+# hospital admission | - | A 08.03.2027 7:30
+Klinikum Fürth
+Fürth, 09.02.2027
+Ihre Operation ist für Montag, den 8. März um 7:30 Uhr geplant. Bitte kommen Sie nüchtern.
+
+# school exclusion of payment | granted decision | -
+Stadt Hagen, Bildung und Teilhabe
+Hagen, 02.02.2027
+Bescheid
+Für Ihre Tochter Lina werden die Kosten der Klassenfahrt in Höhe von 240,00 € übernommen. Das Geld überweisen wir direkt an die Schule.
+
+# pension account | documents | P innerhalb der nächsten sechs Monate > 01.08.2027
+Deutsche Rentenversicherung Bund
+Berlin, 01.02.2027
+Ihr Versicherungsverlauf ist beigefügt. Bitte prüfen Sie die Angaben und senden Sie uns fehlende Nachweise innerhalb der nächsten sechs Monate.
+
+# dismissal | notice | ? unverzüglich
+Lagerhaus Weiß GmbH
+Kassel, 28.01.2027
+Kündigung
+Sehr geehrter Herr Sadeghi, hiermit kündigen wir Ihr Arbeitsverhältnis ordentlich zum 28.02.2027. Bitte melden Sie sich unverzüglich bei der Agentur für Arbeit arbeitssuchend.
+
+# phone company cancellation confirmed | notice_ok | -
+Telekom Deutschland GmbH
+Bonn, 05.02.2027
+Bestätigung Ihrer Kündigung
+Ihre Kündigung ist bei uns eingegangen. Der Vertrag endet zum 30.06.2027.
+
+# extension granted for deadline | granted | D 30.04.2027
+Finanzamt Trier
+Trier, 09.02.2027
+Ihrem Antrag auf Fristverlängerung wird entsprochen. Bitte geben Sie die Steuererklärung nun bis spätestens 30.04.2027 ab.
+
+# sanction hearing | hearing pending | P innerhalb von zwei Wochen > 15.02.2027
+Jobcenter Wuppertal
+Wuppertal, 01.02.2027
+Anhörung zum möglichen Eintritt einer Leistungsminderung
+Sie haben die Maßnahme am 20.01.2027 abgebrochen. Wir prüfen, ob Ihre Leistungen gemindert werden müssen. Bitte äußern Sie sich innerhalb von zwei Wochen schriftlich.
+
+# bank card | - | -
+Sparkasse Köln
+Köln, 08.02.2027
+Ihre neue SparkassenCard ist da. Die bisherige Karte ist noch bis Ende März gültig. Ihre Geheimzahl bleibt gleich.
+
+# change of benefit | decision | P innerhalb eines Monats nach Bekanntgabe > 03.03.2027
+Jobcenter Leverkusen
+Leverkusen, 03.02.2027
+Änderungsbescheid
+Aufgrund der Mieterhöhung ändern sich Ihre Leistungen ab dem 01.03.2027. Sie erhalten nun 1.104,00 Euro monatlich.
+Gegen diesen Bescheid können Sie innerhalb eines Monats nach Bekanntgabe Widerspruch erheben.
+
+# naturalisation invitation | invitation | A 16.03.2027 14:00
+Landratsamt Freising
+Freising, 09.02.2027
+Einbürgerung
+wir laden Sie zur Aushändigung der Einbürgerungsurkunde am Dienstag, 16.03.2027, 14.00 Uhr, in den großen Sitzungssaal ein.
+
+# withdrawal of objection asked | pending | P innerhalb von drei Wochen > 01.03.2027
+Familienkasse Bayern Nord
+Nürnberg, 08.02.2027
+Ihr Einspruch vom 20.01.2027 ist nach derzeitigem Stand nicht begründet. Wir bitten Sie, innerhalb von drei Wochen mitzuteilen, ob Sie den Einspruch aufrechterhalten. Andernfalls werden wir über den Einspruch entscheiden.
+
+# court date moved | called_off appointment | A 25.03.2027 11:00
+Amtsgericht Neuss
+Neuss, 05.02.2027
+Der Termin zur mündlichen Verhandlung vom 04.03.2027 wird verlegt auf Donnerstag, den 25.03.2027, 11:00 Uhr.
+
+# invoice dentist wrapped | invoice | P Innerhalb von 30 Tagen > 08.03.2027
+Praxis Dr. Sommer
+Datum: 06.02.2027
+Rechnung Nr. 88-2027
+Wir erlauben uns, für unsere Leistungen 62,50 € zu berechnen. Innerhalb
+von 30 Tagen bitten wir um Überweisung auf das unten genannte Konto.
+
+# second batch, refused disguised politely | refused | -
+Pflegekasse der BARMER
+Datum: 04.02.2027
+Pflegegrad
+Sehr geehrter Herr Amiri,
+nach Prüfung des Gutachtens liegen die Voraussetzungen für einen Pflegegrad derzeit nicht vor. Wir bedauern, Ihnen keine günstigere Mitteilung machen zu können.
+
+# second batch, refused with date | refused decision | P binnen eines Monats > 03.03.2027
+Studierendenwerk Mainz, Amt für Ausbildungsförderung
+Mainz, 03.02.2027
+Leistungen nach dem BAföG können Ihnen für den Bewilligungszeitraum 10/2026 bis 09/2027 nicht gewährt werden, da Ihr anzurechnendes Einkommen den Bedarf übersteigt. Gegen diesen Bescheid kann binnen eines Monats nach seiner Bekanntgabe Widerspruch erhoben werden.
+
+# second batch, partly | partly | -
+Stadt Gera, Sozialamt
+Gera, 05.02.2027
+Von den beantragten Kosten für die Klassenfahrt in Höhe von 320 Euro können wir 200 Euro anerkennen. Den Restbetrag müssen Sie selbst tragen.
+
+# second batch, pending | pending | -
+Deutsche Rentenversicherung
+Sehr geehrte Frau Saleh, Ihr Antrag ist bei uns eingegangen. Da viele Anträge vorliegen, kann die Bearbeitung mehrere Wochen in Anspruch nehmen. Bitte sehen Sie von Rückfragen ab.
+
+# second batch, condition only | pending documents | D 26.02.2027
+Krankenkasse Mobil Oil
+Hamburg, 08.02.2027
+Eine Kostenübernahme für die Haushaltshilfe ist möglich, wenn uns eine ärztliche Bescheinigung vorliegt. Reichen Sie diese bitte bis Freitag, 26. Februar, nach.
+
+# second batch, landlord raise | rent | D 31.03.2027
+Hausverwaltung Bergmann
+Bonn, 20.01.2027
+Mieterhöhung
+Wir bitten Sie, der Erhöhung der Grundmiete von 610 Euro auf 655 Euro ab dem 1. April 2027 zuzustimmen. Ihre Zustimmung erbitten wir bis spätestens zum Ablauf des 31.03.2027.
+
+# second batch, landlord notice | notice | ? die Wohnung bis dahin geräumt
+Bonn, 28.01.2027
+Kündigung des Mietverhältnisses
+hiermit kündige ich das Mietverhältnis über die Wohnung Lindenweg 4 wegen Eigenbedarfs fristgemäß zum 30.04.2027. Ich bitte Sie, die Wohnung bis dahin geräumt zu übergeben.
+
+# second batch, school | - | ? bis zum Freitag davor
+Grundschule am Park
+12.02.2027
+Liebe Eltern, am Dienstag, dem 9. März, fahren wir ins Museum. Bitte geben Sie Ihrem Kind den unterschriebenen Zettel und 6 Euro bis zum Freitag davor mit. Der Unterricht endet an diesem Tag erst um 14 Uhr.
+
+# second batch, kindergarten refused place | refused | -
+Kita-Navigator Stadt Essen
+Leider konnten wir Ihnen für das Kindergartenjahr 2027/2028 keinen Platz in Ihrer Wunscheinrichtung anbieten. Ihre Anmeldung bleibt weiterhin auf der Warteliste.
+
+# second batch, immigration refuse extension | refused | P innerhalb von 30 Tagen > 03.03.2027
+Ausländerbehörde des Kreises Unna
+Unna, 01.02.2027
+Der Antrag auf Verlängerung der Aufenthaltserlaubnis wird abgelehnt. Sie werden aufgefordert, das Bundesgebiet innerhalb von 30 Tagen nach Zustellung dieses Bescheides zu verlassen. Andernfalls wird Ihnen die Abschiebung angedroht.
+
+# second batch, immigration ready | book | -
+Ausländeramt Trier
+Trier, 09.02.2027
+Ihr elektronischer Aufenthaltstitel ist eingetroffen und kann abgeholt werden. Bitte buchen Sie dafür online einen Termin. Bringen Sie Ihren Reisepass und den alten Titel mit.
+
+# second batch, tax refund | credit decision tax | -
+Finanzamt Kiel
+Bescheid für 2025 über Einkommensteuer
+Festgesetzt werden 1.240 Euro. Bereits gezahlt 1.612 Euro. Es ergibt sich ein Guthaben von 372 Euro, das auf Ihr Konto erstattet wird.
+
+# second batch, tax pay | decision tax | D 15.03.2027
+Finanzamt Kiel
+Kiel, 10.02.2027
+Bescheid für 2025 über Einkommensteuer und Solidaritätszuschlag
+Bitte zahlen Sie spätestens am 15.03.2027 noch 231,00 Euro. Der Bescheid ergeht unter dem Vorbehalt der Nachprüfung.
+
+# second batch, reminder two | reminder | P innerhalb der nächsten sieben Tage > 16.02.2027
+Stadtwerke Jena
+Jena, 09.02.2027
+2. Mahnung
+Trotz unserer Erinnerung ist der Betrag von 88,40 Euro noch offen. Gleichen Sie ihn innerhalb der nächsten sieben Tage aus, sonst stellen wir die Stromlieferung ein.
+
+# second batch, insurance proof | documents | ? Mitte März zurück
+Techniker Krankenkasse
+Für die Familienversicherung brauchen wir noch Ihre Unterschrift. Senden Sie den beiliegenden Bogen bitte Mitte März zurück. Ihr Schutz besteht bis dahin weiter.
+
+# second batch, job centre sanction | hearing missed | D 22.02.2027
+Jobcenter Hagen
+Hagen, 05.02.2027
+Anhörung zum möglichen Eintritt einer Leistungsminderung
+Sie sind zu dem Meldetermin am 02.02.2027 nicht erschienen. Bitte teilen Sie bis zum 22.02.2027 mit, welche Gründe Sie dafür hatten.
+
+# second batch, job centre appointment | invitation | A 18.02.2027 8:15
+Jobcenter Hagen
+Hagen, 05.02.2027
+Ich möchte mit Ihnen über Ihre berufliche Situation sprechen. Bitte finden Sie sich dazu am Donnerstag, 18.02.2027, um 08.15 Uhr in Zimmer 214 ein.
+
+# second batch, no fee | granted | -
+Beitragsservice von ARD, ZDF und Deutschlandradio
+Köln, 02.02.2027
+Wir haben Sie vom 01.01.2027 bis 31.12.2027 von der Rundfunkbeitragspflicht befreit. Bitte überweisen Sie für diesen Zeitraum keine Beiträge.
+
+# second batch, fine | decision fine | P innerhalb von zwei Wochen nach Zustellung > 22.02.2027
+Stadt Ulm, Bußgeldstelle
+Ulm, 08.02.2027
+Bußgeldbescheid
+Wegen Überschreitung der zulässigen Höchstgeschwindigkeit wird gegen Sie eine Geldbuße von 60 Euro festgesetzt. Der Bescheid wird rechtskräftig, wenn Sie nicht innerhalb von zwei Wochen nach Zustellung schriftlich Einspruch einlegen.
+
+# second batch, revoke | stopped | -
+Agentur für Arbeit Fulda
+Fulda, 04.02.2027
+Die Entscheidung vom 12.11.2026 über die Bewilligung von Arbeitslosengeld wird ab dem 01.02.2027 aufgehoben, weil Sie eine Beschäftigung aufgenommen haben.
+
+# second batch, overturn | dropped | -
+Widerspruchsstelle der Stadt Halle
+Halle, 03.02.2027
+Auf Ihren Widerspruch wird der ablehnende Bescheid vom 01.12.2026 aufgehoben. Sie erhalten Wohngeld in Höhe von 180 Euro monatlich.
+
+# second batch, contract cancel ok | notice_ok | -
+Telefon AG
+wir haben Ihre Kündigung erhalten und bestätigen Ihnen das Vertragsende zum 14.06.2027. Bis dahin können Sie Ihren Anschluss wie gewohnt nutzen.
+
+# second batch, hospital | - | A 03.03.2027; ? spätestens drei Tage vorher
+Klinikum Süd
+Wir haben Sie für Mittwoch, 03.03.2027 zur Operation eingeplant. Kommen Sie bitte nüchtern um 7:30 Uhr in die Aufnahme. Falls Sie verhindert sind, sagen Sie spätestens drei Tage vorher ab.
+
+# second batch, bank | - | ? Ihre Zustimmung bis dahin
+Sparkasse Ahlen
+Zum 1. Juni 2027 ändern wir unsere Entgelte für das Girokonto. Bitte erteilen Sie uns Ihre Zustimmung bis dahin online oder in der Filiale.

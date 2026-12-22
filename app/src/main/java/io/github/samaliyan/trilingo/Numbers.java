@@ -30,6 +30,8 @@ final class Numbers {
             else if (c == ',' || c == '.' || c == ' ' || c == '٬' || c == ' ') {
                 // group separator only: "1,000", "1.000", "1 000" (never a decimal point)
                 if (d.length() == 0 || !groupFollows(s, i)) return -1;
+                // nothing before the thousands but a nought: 0.125 and 0,500 are decimals
+                if (d.toString().matches("0+")) return -1;
             } else return -1;
         }
         if (d.length() == 0 || d.length() > 9) return -1;
@@ -348,6 +350,8 @@ final class Numbers {
 
     /** The language whose words for {@code n} are {@code word} (vierzig → German), or null. */
     static Lang languageOf(String word, long n) {
+        // the German noun: English writes million small
+        if (n == 1_000_000 && Text.clean(word).equals("Million")) return Lang.DE;
         for (Lang l : Lang.values()) if (key(words(n, l)).equals(key(word))) return l;
         // written another way (hundert, zweitausend, a hundred, one hundred and five)
         if (n < 0 || valueOf(word) != n) return null;

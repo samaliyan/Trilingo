@@ -102,6 +102,13 @@ public final class QuestionReasonTest {
         ok(hidden.stream().noneMatch(s -> s.matches("Ich .* (morgen|heute) .*\\.")), "Ich … morgen … keeps it too");
     }
 
+    /** The end of the form {@code o} of the noun asked for ("das Meer → die ___"), from the noun's last two letters on. */
+    private static String joined(String o, String prompt) {
+        String noun = prompt.substring(0, prompt.indexOf(" →"));
+        noun = noun.substring(noun.lastIndexOf(' ') + 1);
+        return o.startsWith(noun) ? o.substring(Math.max(0, noun.length() - 2)) : o;
+    }
+
     private static void options() {
         for (int s = 0; s < 30; s++) for (Grammar.Lesson l : g.all()) {
             if (s > 2 && !l.id.matches("de-plural|de-perfekt|en-past-simple|en-present-simple|de-separable-verbs|en-irregular-verbs")) continue;
@@ -109,7 +116,8 @@ public final class QuestionReasonTest {
             for (Exercises.Question q : ex.practice(l, 8)) {
                 if (q.type == Exercises.Question.LISTEN) for (String o : q.options) ok(!o.contains("(") || q.sentence.contains("("), "no table cell with brackets: " + o);
                 if (l.id.equals("de-plural") && q.prompt.contains("→ die ___")) for (String o : q.options)
-                    ok(!o.matches(".*(eee|eer|sss|zs|ßs|aü.*)") || o.equals(q.right()), "a form German could have: " + q.prompt + " " + q.options);
+                    // (where the ending is joined on: das Meer has its own eer)
+                    ok(!joined(o, q.prompt).matches(".*(eee|eer|sss|zs|ßs|aü.*)") || o.equals(q.right()), "a form German could have: " + q.prompt + " " + q.options);
                 if (l.id.equals("de-perfekt")) for (String o : q.options) ok(!o.matches("ge.*[td]t") || o.equals(q.right()), "gewartet, not gewartt: " + q.options);
                 for (String o : q.options) ok(!o.matches("havees|studyes|washs|runed|swimed|geted|begined|sited"), "spelled as English does: " + q.options);
             }

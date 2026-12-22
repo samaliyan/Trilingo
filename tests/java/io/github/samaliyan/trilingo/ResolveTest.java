@@ -212,9 +212,12 @@ public final class ResolveTest {
 
     static void prepare() {
         Resolver.Prepared p = r.prepare("marketingassitentin", null, null);
-        eq("Marketingassistentin", p.text, "the corrected compound is looked up");
+        eq("marketingassitentin", p.text, "a compound with a typo is looked up as typed");
+        eq("Marketingassistentin", p.hint, "the corrected compound is offered");
+        ok(!p.corrected, "not replaced");
+        p = r.prepare("Marketingassistentin", null, null);
         eq(Lang.DE, p.source, "a compound is German");
-        ok(p.corrected, "shown as corrected");
+        ok(p.split != null, "with its parts");
         eq(Lang.DE, r.guess("Marketingassistentin"), "guessed as German, not English");
         p = r.prepare("house", null, null);
         eq("house", p.text, "an ordinary word is untouched");
@@ -245,7 +248,10 @@ public final class ResolveTest {
         Lookup kinder = r.offlineBase("Kinder", Lang.DE, 0);
         eq("Kind", kinder == null ? null : Text.clean(kinder.query), "offline base of Kinder as German");
         eq(null, r.offlineBase("quokka", null, 0), "no base for an unknown word");
-        eq(null, r.offlineBase("rufe an", null, 0), "no base for two words");
+        // a verb and its prefix are one verb; other words side by side are no form of one
+        Lookup anrufen = r.offlineBase("rufe an", null, 0);
+        eq("anrufen", anrufen == null ? null : anrufen.query, "offline base of rufe an");
+        eq(null, r.offlineBase("Haus Garten", null, 0), "no base for two words");
         eq(null, r.offlineBase("", null, 0), "no base for nothing");
     }
 

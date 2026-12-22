@@ -170,7 +170,8 @@ final class PersianVerbs {
 
     /** Literary verbs whose stems are mostly other words today (خواب is خوابیدن, ره a way, نه no). */
     private static final java.util.Set<String> LITERARY = new java.util.HashSet<>(java.util.Arrays.asList(
-            "خفتن", "رستن", "نهادن"));
+            "خفتن", "رستن", "نهادن",
+            "کشتن"));                                  // not literary, but می‌کشم is mostly of کشیدن (to pull, draw)
     /** Verbs whose bare ب-/ن- form is rather a noun (بدم، بنام، بره، بتن). */
     private static final java.util.Set<String> NOUN_LIKE = new java.util.HashSet<>(java.util.Arrays.asList(
             "دمیدن", "نامیدن", "رهیدن", "چریدن", "تنیدن"));

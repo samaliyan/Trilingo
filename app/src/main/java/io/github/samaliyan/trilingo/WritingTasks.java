@@ -21,7 +21,8 @@ import java.util.Locale;
  * <pre>
  * # id | lang | level | kind | minutes | min words | English title | Persian title
  * &gt; the situation, in the language of the task (several lines make paragraphs)
- * - a point to write about&lt;TAB&gt;the same in Persian&lt;TAB&gt;cue words that show it is there (separated by |)
+ * - a point to write about&lt;TAB&gt;the same in Persian&lt;TAB&gt;cues that show it is there (separated by |); each a word, a
+ *   phrase, or several that must stand in one sentence: (wohnen|leben) + in, see WritingCheck
  * + a useful phrase&lt;TAB&gt;Persian&lt;TAB&gt;English
  * = the model text (one line each; an empty "=" line between paragraphs)
  * </pre>
@@ -137,7 +138,7 @@ final class WritingTasks {
                 case '-': {
                     String[] c = rest.split("\t");
                     List<String> cues = new ArrayList<>();
-                    if (c.length >= 3) for (String q : c[2].split("\\|")) if (!q.trim().isEmpty()) cues.add(q.trim());
+                    if (c.length >= 3) for (String q : c[2].split("\\|(?![^(]*\\))")) if (!q.trim().isEmpty()) cues.add(q.trim());
                     if (c.length < 3 || c[0].trim().isEmpty() || c[1].trim().isEmpty() || cues.isEmpty()) {
                         b.bad("line " + line + ": a point needs its text, its Persian and cue words");
                     } else {

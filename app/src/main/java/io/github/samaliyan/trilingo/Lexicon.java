@@ -102,7 +102,9 @@ final class Lexicon {
                 try {
                     Resolver r = new Resolver(en, de, nouns, enDict, deDict);
                     r.learning = learning;
+                    r.phrasal = phrasal;
                     resolver = r;
+                    Notebook.shown = (l, w) -> r.bare(w, l);
                     Polish.persianWords = fa;
                     Engine.polish = new Polish(enDict, deDict, en, de, nouns);
                     OtherWord.english = enDict;
@@ -128,6 +130,13 @@ final class Lexicon {
                     waiting.clear();
                 }
                 for (Runnable r : run) r.run();
+            }
+            // no screen waits for these: they are only needed for a Persian verb form looked up without internet
+            try {
+                Resolver r = resolver;
+                if (r != null) r.verbForms();
+            } catch (RuntimeException | OutOfMemoryError e) {
+                // made when they are asked for
             }
         }, "lexicon").start();
     }
@@ -208,6 +217,7 @@ final class Lexicon {
         if (r != null) return r;
         r = new Resolver(en, de, nouns, enDict, deDict);
         r.learning = learning;
+        r.phrasal = phrasal;
         return r;
     }
 
@@ -337,7 +347,10 @@ final class Lexicon {
         if (t.length() < 2 || t.contains(" ")) return out;
         if (forced != null || Text.hasPersian(t)) {
             Words w = words(forced != null ? forced : Lang.FA);
-            if (w != null) out.addAll(w.complete(t, max));
+            if (w != null) for (String s : w.complete(t, max)) {
+                String n = forced == Lang.DE ? resolver().suggested(s, Character.isUpperCase(t.charAt(0))) : s;
+                if (!out.contains(n)) out.add(n);
+            }
         } else {
             Words a = en, b = de;
             List<String> x = a == null ? new ArrayList<>() : a.complete(t, max);
@@ -348,7 +361,7 @@ final class Lexicon {
             while (seen.size() < max && (i < x.size() || j < y.size())) {
                 String pick;
                 if (j >= y.size() || (i < x.size() && a.rank(x.get(i)) <= b.rank(y.get(j)))) pick = x.get(i++);
-                else pick = y.get(j++);
+                else pick = resolver().suggested(y.get(j++), Character.isUpperCase(t.charAt(0)));
                 seen.putIfAbsent(pick.toLowerCase(Locale.ROOT), pick);
             }
             out.addAll(seen.values());
@@ -447,6 +460,12 @@ final class Lexicon {
         }
         List<Spelling.Candidate> c = spellings(t, null, 1);
         return c.isEmpty() ? null : c.get(0);
+    }
+
+    /** The built-in dictionary's entry for the word meant by a typo, when there is no internet; null when none is near. */
+    static Lookup closest(String typed, Lang lang, long now) {
+        String c = resolver().closest(typed, spellings(typed, lang, 1));
+        return c == null ? null : dictionary(c, lang, true, now);
     }
 
     /**

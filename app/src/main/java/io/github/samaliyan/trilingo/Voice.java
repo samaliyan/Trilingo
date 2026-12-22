@@ -101,6 +101,7 @@ final class Voice {
         final int ask = ++asked;
         File f = new File(act.getCacheDir(), "sound_" + Integer.toHexString(url.hashCode()) + ".mp3");
         if (f.length() > 0) {
+            f.setLastModified(System.currentTimeMillis());          // used now: among the last to go (trimSounds)
             playFile(f.getAbsolutePath(), otherwise);
             return;
         }
@@ -111,12 +112,32 @@ final class Voice {
                 o.write(b);
             }
             if (!tmp.renameTo(f)) throw new IOException("not saved");
+            trimSounds(act.getCacheDir());
             return f;
         }, (file, e) -> {
             if (ask != asked || act.isFinishing() || act.isDestroyed()) return;      // another sound was asked for meanwhile
             if (file == null) failed(otherwise);
             else playFile(file.getAbsolutePath(), otherwise);
         });
+    }
+
+    /** The kept recordings may take this much room (some thousand words); then the least recently played go. */
+    private static final long SOUNDS_MAX = 20L * 1024 * 1024, SOUNDS_TRIM_TO = 15L * 1024 * 1024;
+
+    private static File[] sounds(File dir) {
+        File[] f = dir.listFiles((d, n) -> n.startsWith("sound_"));
+        return f == null ? new File[0] : f;
+    }
+
+    private static void trimSounds(File dir) {
+        java.util.List<PictureFiles.Info> have = new java.util.ArrayList<>();
+        for (File f : sounds(dir)) have.add(new PictureFiles.Info(f.getName(), f.length(), f.lastModified()));
+        for (String n : PictureFiles.toDelete(have, SOUNDS_MAX, SOUNDS_TRIM_TO)) new File(dir, n).delete();
+    }
+
+    /** Deletes the kept recordings (Clear history: their words were looked up). Not on the main thread. */
+    static void clearSounds(File dir) {
+        for (File f : sounds(dir)) f.delete();
     }
 
     /** The number of the last sound asked for: a download that ends after another was asked is not played. */
@@ -135,7 +156,11 @@ final class Voice {
             p.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
             p.setDataSource(path);
-            p.setOnPreparedListener(MediaPlayer::start);
+            p.setOnPreparedListener(mp -> {
+                if (player != mp) return;
+                Quiet.take(act, this, false, Math.max(0, mp.getDuration()) + 5_000L, this::stopPlaying);
+                mp.start();
+            });
             p.setOnCompletionListener(mp -> stopPlaying());
             p.setOnErrorListener((mp, what, extra) -> {
                 stopPlaying();
@@ -213,6 +238,8 @@ final class Voice {
         asked++;
         Speech.stop();
         mine.delete();
+        // music would be on the recording
+        Quiet.take(act, this, true, MAX_MS + 1_000, this::stopRecording);
         MediaRecorder r = android.os.Build.VERSION.SDK_INT >= 31 ? new MediaRecorder(act) : new MediaRecorder();
         try {
             r.setAudioSource(MediaRecorder.AudioSource.MIC);
@@ -228,6 +255,7 @@ final class Voice {
         } catch (IOException | RuntimeException e) {
             r.release();
             recorder = null;
+            Quiet.give(this);
             Toast.makeText(act, R.string.record_failed, Toast.LENGTH_SHORT).show();
         }
         if (listener != null) listener.changed();
@@ -244,6 +272,7 @@ final class Voice {
                 mine.delete();                 // stopped too early: nothing usable was recorded
             }
             r.release();
+            Quiet.give(this);
             if (listener != null) listener.changed();
         }
     }
@@ -257,6 +286,7 @@ final class Voice {
             } catch (RuntimeException ignored) {
                 // already released
             }
+            if (recorder == null) Quiet.give(this);
         }
     }
 

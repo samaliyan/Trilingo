@@ -1,0 +1,582 @@
+# Learners' mistakes and the sentence all corrections taken together give (wrong, right; tab between).
+Ich habe ein Bruder.	Ich habe einen Bruder.
+Ich wohne in eine kleine Stadt.	Ich wohne in einer kleinen Stadt.
+Ich fahre mit das Fahrrad zur Arbeit.	Ich fahre mit dem Fahrrad zur Arbeit.
+Ich habe gestern der Film gesehen.	Ich habe gestern den Film gesehen.
+Das ist mein Schwester.	Das ist meine Schwester.
+Der Haus ist sehr groß.	Das Haus ist sehr groß.
+Die Mädchen spielt im Park.	Das Mädchen spielt im Park.
+Ich kaufe die Brot.	Ich kaufe das Brot.
+Ich brauche neue Handy.	Ich brauche ein neues Handy.
+Ich 30 Jahre alt.	Ich bin 30 Jahre alt.
+Mein Bruder sehr müde.	Mein Bruder ist sehr müde.
+Das Wetter heute schön.	Das Wetter ist heute schön.
+Ich habe 30 Jahre alt.	Ich bin 30 Jahre alt.
+Ich bin gestern Pizza gegessen.	Ich habe gestern Pizza gegessen.
+Wir haben nach Italien geflogen.	Wir sind nach Italien geflogen.
+Er hat um sieben Uhr aufgewacht.	Er ist um sieben Uhr aufgewacht.
+Meine Mutter hat gestern angekommen.	Meine Mutter ist gestern angekommen.
+Ich habe zu Hause geblieben.	Ich bin zu Hause geblieben.
+Heute ich habe viel Arbeit.	Heute habe ich viel Arbeit.
+Am Freitag wir gehen ins Restaurant.	Am Freitag gehen wir ins Restaurant.
+Nach der Arbeit ich bin müde.	Nach der Arbeit bin ich müde.
+Gestern mein Vater hat mich angerufen.	Gestern hat mein Vater mich angerufen.
+Wenn ich habe Zeit, ich komme.	Wenn ich Zeit habe, komme ich.
+Ich weiß nicht, wo ist mein Schlüssel.	Ich weiß nicht, wo mein Schlüssel ist.
+Ich lerne Deutsch, weil ich möchte hier studieren.	Ich lerne Deutsch, weil ich hier studieren möchte.
+Er sagt, dass er kommt nicht.	Er sagt, dass er nicht kommt.
+Ich glaube, dass das Buch ist gut.	Ich glaube, dass das Buch gut ist.
+Ich möchte wissen, wann kommt der Bus.	Ich möchte wissen, wann der Bus kommt.
+Er wohnst in Berlin.	Er wohnt in Berlin.
+Meine Schwester arbeiten in einer Bank.	Meine Schwester arbeitet in einer Bank.
+Reza gehen jeden Tag zur Schule.	Reza geht jeden Tag zur Schule.
+Du sprecht sehr gut Deutsch.	Du sprichst sehr gut Deutsch.
+Die Leute ist sehr nett.	Die Leute sind sehr nett.
+Ich lernen Deutsch.	Ich lerne Deutsch.
+Er fahrt nach Hause.	Er fährt nach Hause.
+Sie esst gern Kuchen.	Sie isst gern Kuchen.
+Ich kann nicht kommt.	Ich kann nicht kommen.
+Ich möchte ein Tee.	Ich möchte einen Tee.
+Ich muss gehe jetzt.	Ich muss jetzt gehen.
+Er kann sprechen gut Deutsch.	Er kann gut Deutsch sprechen.
+Ich will kaufen ein Auto.	Ich will ein Auto kaufen.
+Ich habe gekauft ein Auto.	Ich habe ein Auto gekauft.
+Ich aufstehe um sieben Uhr.	Ich stehe um sieben Uhr auf.
+Der Unterricht anfängt um neun.	Der Unterricht fängt um neun an.
+Ich rufe an dich morgen.	Ich rufe dich morgen an.
+Er hat mich angeruft.	Er hat mich angerufen.
+Ich habe das Fenster geöffnen.	Ich habe das Fenster geöffnet.
+Wir haben gestern viel getanzen.	Wir haben gestern viel getanzt.
+Sie hat mir geholft.	Sie hat mir geholfen.
+Ich habe zwei Kind.	Ich habe zwei Kinder.
+Ich habe drei Buchs gekauft.	Ich habe drei Bücher gekauft.
+Ich gehe nach Schule.	Ich gehe zur Schule.
+Ich gehe zu Hause.	Ich gehe nach Hause.
+Ich habe Angst von Hunden.	Ich habe Angst vor Hunden.
+Ich bin in Montag geboren.	Ich bin am Montag geboren.
+Ich interessiere für Musik.	Ich interessiere mich für Musik.
+Ich freue auf den Urlaub.	Ich freue mich auf den Urlaub.
+Ich helfe meine Mutter in der Küche.	Ich helfe meiner Mutter in der Küche.
+Ich danke Sie für Ihre Hilfe.	Ich danke Ihnen für Ihre Hilfe.
+Kannst du mich helfen?	Kannst du mir helfen?
+Das gehört mich.	Das gehört mir.
+Ich gebe mein Bruder das Geld.	Ich gebe meinem Bruder das Geld.
+Das ist für mein Vater.	Das ist für meinen Vater.
+Ich komme aus der Iran.	Ich komme aus dem Iran.
+Er ist größer als mir.	Er ist größer als ich.
+Ich habe kein Zeit.	Ich habe keine Zeit.
+Ich nicht verstehe das.	Ich verstehe das nicht.
+Ich habe nicht Geld.	Ich habe kein Geld.
+Sie ist ein gute Lehrerin.	Sie ist eine gute Lehrerin.
+Das ist ein interessantes Film.	Das ist ein interessanter Film.
+Ich mag der deutsche Kaffee.	Ich mag den deutschen Kaffee.
+Er trägt ein schwarze Jacke.	Er trägt eine schwarze Jacke.
+Letztes Woche war ich krank.	Letzte Woche war ich krank.
+Wo du wohnst?	Wo wohnst du?
+Warum du lernst Deutsch?	Warum lernst du Deutsch?
+Gehen du heute ins Kino?	Gehst du heute ins Kino?
+Wann der Zug kommt?	Wann kommt der Zug?
+Ich habe gestern in Kino gegangen.	Ich bin gestern ins Kino gegangen.
+Es gibt ein Tisch in der Küche.	Es gibt einen Tisch in der Küche.
+Ich versuche, jeden Tag Deutsch lernen.	Ich versuche, jeden Tag Deutsch zu lernen.
+Ich habe Lust, ins Kino gehen.	Ich habe Lust, ins Kino zu gehen.
+Ich kann zu schwimmen.	Ich kann schwimmen.
+Ich habe gestern im Park gelauft.	Ich bin gestern im Park gelaufen.
+Ich habe zu Berlin gefahren.	Ich bin nach Berlin gefahren.
+Ich möchte eine Termin machen.	Ich möchte einen Termin machen.
+Ich habe eine Hund.	Ich habe einen Hund.
+Ich sehe das Mann.	Ich sehe den Mann.
+Ich fahre mit die Bus.	Ich fahre mit dem Bus.
+Ich bin in die Schule.	Ich bin in der Schule.
+Das Buch liegt auf den Tisch.	Das Buch liegt auf dem Tisch.
+Ich lege das Buch auf dem Tisch.	Ich lege das Buch auf den Tisch.
+Seit zwei Jahren ich lebe in Deutschland.	Seit zwei Jahren lebe ich in Deutschland.
+Manchmal ich koche persisches Essen.	Manchmal koche ich persisches Essen.
+Deshalb ich bin müde.	Deshalb bin ich müde.
+Vielleicht er kommt morgen.	Vielleicht kommt er morgen.
+Ich weiß nicht, warum er ist nicht gekommen.	Ich weiß nicht, warum er nicht gekommen ist.
+Ich habe Hunger, weil ich habe nichts gegessen.	Ich habe Hunger, weil ich nichts gegessen habe.
+Er sagt, dass er will nach Hause gehen.	Er sagt, dass er nach Hause gehen will.
+Ich lerne Deutsch, damit ich kann hier arbeiten.	Ich lerne Deutsch, damit ich hier arbeiten kann.
+Obwohl er hat viel gelernt, hat er die Prüfung nicht bestanden.	Obwohl er viel gelernt hat, hat er die Prüfung nicht bestanden.
+Ich weiß, dass du liebst mich.	Ich weiß, dass du mich liebst.
+Ich habe vergessen den Schlüssel.	Ich habe den Schlüssel vergessen.
+Er wollen nicht kommen.	Er will nicht kommen.
+Du musst mir helft.	Du musst mir helfen.
+Er muss heute arbeitet.	Er muss heute arbeiten.
+Ich darf nicht rauche.	Ich darf nicht rauchen.
+Der Kinder spielen draußen.	Die Kinder spielen draußen.
+Die Kinder hat Hunger.	Die Kinder haben Hunger.
+Mein Eltern wohnen in Teheran.	Meine Eltern wohnen in Teheran.
+Ich habe mein Schlüssel verloren.	Ich habe meinen Schlüssel verloren.
+Ich suche ein Wohnung.	Ich suche eine Wohnung.
+Können Sie mich ein Formular geben?	Können Sie mir ein Formular geben?
+Ich bin sehr interessiert an der deutsche Kultur.	Ich bin sehr interessiert an der deutschen Kultur.
+Mit meine Freundin gehe ich ins Kino.	Mit meiner Freundin gehe ich ins Kino.
+Nach die Arbeit gehe ich einkaufen.	Nach der Arbeit gehe ich einkaufen.
+Ich kann nicht kommen weil ich krank bin.	Ich kann nicht kommen, weil ich krank bin.
+Kannst du mir sagen wo der Bahnhof ist?	Kannst du mir sagen, wo der Bahnhof ist?
+Ich möchte wissen ob er kommt.	Ich möchte wissen, ob er kommt.
+Ich will dass du mir hilfst.	Ich will, dass du mir hilfst.
+Ich kann dir helfen wenn du willst.	Ich kann dir helfen, wenn du willst.
+Ich muss lernen weil ich morgen eine Prüfung habe.	Ich muss lernen, weil ich morgen eine Prüfung habe.
+Du sollst mich anrufen wenn du ankommst.	Du sollst mich anrufen, wenn du ankommst.
+Ich finde der Film ist gut.	Ich finde, der Film ist gut.
+Ich glaube er kommt morgen.	Ich glaube, er kommt morgen.
+Er hat gesagt dass er morgen arbeiten muss.	Er hat gesagt, dass er morgen arbeiten muss.
+Ich habe keine Zeit weil ich arbeiten muss.	Ich habe keine Zeit, weil ich arbeiten muss.
+Ich habe gehört dass du umziehst.	Ich habe gehört, dass du umziehst.
+Ich habe einen Freund der in Berlin wohnt.	Ich habe einen Freund, der in Berlin wohnt.
+Ich hoffe dass es dir gut geht.	Ich hoffe, dass es dir gut geht.
+Können Sie mir sagen wann der Zug fährt?	Können Sie mir sagen, wann der Zug fährt?
+Ich werde dich anrufen sobald ich zu Hause bin.	Ich werde dich anrufen, sobald ich zu Hause bin.
+Wir haben beschlossen nach Berlin zu ziehen.	Wir haben beschlossen, nach Berlin zu ziehen.
+Ich möchte dich nicht täusch.	Ich möchte dich nicht täuschen.
+Ich kann sehr gut schwimme.	Ich kann sehr gut schwimmen.
+Er will morgen nach Berlin fährt.	Er will morgen nach Berlin fahren.
+Du sollst mehr Wasser trinkst.	Du sollst mehr Wasser trinken.
+Sie darf heute nicht draußen spielt.	Sie darf heute nicht draußen spielen.
+Ich möchte einen Kaffee bestelle.	Ich möchte einen Kaffee bestellen.
+Ich habe keine Lust, heute zu arbeite.	Ich habe keine Lust, heute zu arbeiten.
+Kannst du mir morgen helfst?	Kannst du mir morgen helfen?
+Ich lerne Deutsch, weil ich will in Deutschland arbeiten.	Ich lerne Deutsch, weil ich in Deutschland arbeiten will.
+Ich bleibe zu Hause, weil ich habe keine Zeit.	Ich bleibe zu Hause, weil ich keine Zeit habe.
+Ich weiß, dass er ist krank.	Ich weiß, dass er krank ist.
+Ich komme nicht, wenn es regnet morgen.	Ich komme nicht, wenn es morgen regnet.
+Er fragt, ob du kommst heute.	Er fragt, ob du heute kommst.
+Ich bin müde, weil ich habe schlecht geschlafen.	Ich bin müde, weil ich schlecht geschlafen habe.
+Er sagt, dass er steht jeden Tag früh auf.	Er sagt, dass er jeden Tag früh aufsteht.
+Obwohl es ist kalt, gehen wir spazieren.	Obwohl es kalt ist, gehen wir spazieren.
+Heute ich gehe ins Kino.	Heute gehe ich ins Kino.
+Morgen wir fahren nach Hamburg.	Morgen fahren wir nach Hamburg.
+Am Wochenende ich besuche meine Eltern.	Am Wochenende besuche ich meine Eltern.
+Dann er hat das Buch gelesen.	Dann hat er das Buch gelesen.
+Gestern ich war krank.	Gestern war ich krank.
+Ich habe nach Hause gegangen.	Ich bin nach Hause gegangen.
+Er hat gestern sehr spät gekommen.	Er ist gestern sehr spät gekommen.
+Wir haben lange im Bett geblieben.	Wir sind lange im Bett geblieben.
+Ich bin eine Pizza gegessen.	Ich habe eine Pizza gegessen.
+Sie hat um sieben Uhr aufgestanden.	Sie ist um sieben Uhr aufgestanden.
+Ich habe gestern ein neues Auto kaufen.	Ich habe gestern ein neues Auto gekauft.
+Ich bin gestern ins Kino gegeht.	Ich bin gestern ins Kino gegangen.
+Er hat mir einen langen Brief geschreibt.	Er hat mir einen langen Brief geschrieben.
+Wir haben viel Wasser getrinkt.	Wir haben viel Wasser getrunken.
+Ich anrufe dich morgen.	Ich rufe dich morgen an.
+Er aufsteht jeden Tag um sechs.	Er steht jeden Tag um sechs auf.
+Wir einkaufen am Samstag.	Wir kaufen am Samstag ein.
+Der Zug abfährt um acht Uhr.	Der Zug fährt um acht Uhr ab.
+Ich gehst jetzt nach Hause.	Ich gehe jetzt nach Hause.
+Du spielt sehr gut Gitarre.	Du spielst sehr gut Gitarre.
+Er wohnen seit zwei Jahren in Berlin.	Er wohnt seit zwei Jahren in Berlin.
+Wir arbeitet zusammen.	Wir arbeiten zusammen.
+Ihr kommst zu spät.	Ihr kommt zu spät.
+Die Kinder spielt im Garten.	Die Kinder spielen im Garten.
+Ich sehe der Mann.	Ich sehe den Mann.
+Das ist ein schöne Haus.	Das ist ein schönes Haus.
+Ich gebe die Frau das Buch.	Ich gebe der Frau das Buch.
+Ich wohne in die Stadt.	Ich wohne in der Stadt.
+Er fährt mit der Bus zur Arbeit.	Er fährt mit dem Bus zur Arbeit.
+Ich habe ein Hund.	Ich habe einen Hund.
+Ich kann leider nicht schwimme.	Ich kann leider nicht schwimmen.
+Er muss morgen früh das Auto repariert.	Er muss morgen früh das Auto reparieren.
+Du sollst mehr Gemüse isst.	Du sollst mehr Gemüse essen.
+Darf ich hier rauche?	Darf ich hier rauchen?
+Meine Schwester möchte Ärztin wird.	Meine Schwester möchte Ärztin werden.
+Könnt ihr mir bitte die Tasche tragt?	Könnt ihr mir bitte die Tasche tragen?
+Es ist schwer, eine Wohnung in Berlin zu findet.	Es ist schwer, eine Wohnung in Berlin zu finden.
+Sie hat vergessen, die Rechnung zu bezahlt.	Sie hat vergessen, die Rechnung zu bezahlen.
+Ich lerne Deutsch, weil ich will in Deutschland studieren.	Ich lerne Deutsch, weil ich in Deutschland studieren will.
+Er sagt, dass er hat keine Zeit.	Er sagt, dass er keine Zeit hat.
+Wenn es regnet morgen, bleiben wir zu Hause.	Wenn es morgen regnet, bleiben wir zu Hause.
+Ich weiß nicht, ob der Laden hat heute geöffnet.	Ich weiß nicht, ob der Laden heute geöffnet hat.
+Obwohl er ist müde, geht er ins Kino.	Obwohl er müde ist, geht er ins Kino.
+Als ich war ein Kind, hatte ich Angst vor Katzen.	Als ich ein Kind war, hatte ich Angst vor Katzen.
+Kannst du mir sagen, wo ist der Bahnhof?	Kannst du mir sagen, wo der Bahnhof ist?
+Morgen ich gehe zum Arzt.	Morgen gehe ich zum Arzt.
+Am Wochenende wir besuchen unsere Großeltern.	Am Wochenende besuchen wir unsere Großeltern.
+Gestern meine Mutter hat einen Kuchen gebacken.	Gestern hat meine Mutter einen Kuchen gebacken.
+Heute Abend du kannst mein Fahrrad benutzen.	Heute Abend kannst du mein Fahrrad benutzen.
+Im Winter es schneit hier oft.	Im Winter schneit es hier oft.
+Leider ich habe meinen Schlüssel verloren.	Leider habe ich meinen Schlüssel verloren.
+Nach dem Unterricht die Kinder spielen im Park.	Nach dem Unterricht spielen die Kinder im Park.
+Deshalb ich lerne jeden Tag Vokabeln.	Deshalb lerne ich jeden Tag Vokabeln.
+Ich habe nach Hamburg gefahren.	Ich bin nach Hamburg gefahren.
+Wir sind den ganzen Tag gearbeitet.	Wir haben den ganzen Tag gearbeitet.
+Ich habe einen Brief schreiben.	Ich habe einen Brief geschrieben.
+Hast du schon die Hausaufgaben machen?	Hast du schon die Hausaufgaben gemacht?
+Mein Bruder hat letztes Jahr nach Kanada geflogen.	Mein Bruder ist letztes Jahr nach Kanada geflogen.
+Mein Opa hat letzte Woche gestorben.	Mein Opa ist letzte Woche gestorben.
+Wir haben im Hotel übernachten.	Wir haben im Hotel übernachtet.
+Sie hat ein schönes Lied gesingt.	Sie hat ein schönes Lied gesungen.
+Ich habe ihn gestern im Supermarkt getreffen.	Ich habe ihn gestern im Supermarkt getroffen.
+Wir haben viel Kaffee getrinkt.	Wir haben viel Kaffee getrunken.
+Er ist sehr spät nach Hause gekommt.	Er ist sehr spät nach Hause gekommen.
+Hast du meine Brille gefindet?	Hast du meine Brille gefunden?
+Der Zug ist pünktlich abgefahrt.	Der Zug ist pünktlich abgefahren.
+Ich habe dir Blumen gebringt.	Ich habe dir Blumen gebracht.
+Wir haben lange im Garten gesitzt.	Wir haben lange im Garten gesessen.
+Der Film anfängt um acht Uhr.	Der Film fängt um acht Uhr an.
+Sie aufräumt jeden Tag ihr Zimmer.	Sie räumt jeden Tag ihr Zimmer auf.
+Mein Vater fernsieht jeden Abend.	Mein Vater sieht jeden Abend fern.
+Ich mitbringe einen Salat.	Ich bringe einen Salat mit.
+Bitte ausschalten Sie das Handy.	Bitte schalten Sie das Handy aus.
+Ich vorbereite mich auf die Prüfung.	Ich bereite mich auf die Prüfung vor.
+Er schlafen immer bis zehn Uhr.	Er schläft immer bis zehn Uhr.
+Ich tanzt gern Salsa.	Ich tanze gern Salsa.
+Meine Eltern lebt im Iran.	Meine Eltern leben im Iran.
+Du redet zu viel.	Du redest zu viel.
+Der Lehrer erklären die Grammatik sehr gut.	Der Lehrer erklärt die Grammatik sehr gut.
+Was kochst ihr heute?	Was kocht ihr heute?
+Die Kinder ist schon im Bett.	Die Kinder sind schon im Bett.
+Sie sprecht drei Sprachen.	Sie spricht drei Sprachen.
+Ich fahre mit der Bus zur Arbeit.	Ich fahre mit dem Bus zur Arbeit.
+Ich helfe dich gern.	Ich helfe dir gern.
+Er gibt seine Freundin ein Geschenk.	Er gibt seiner Freundin ein Geschenk.
+Ich habe ein neuen Computer gekauft.	Ich habe einen neuen Computer gekauft.
+Wir wohnen in eine kleine Wohnung.	Wir wohnen in einer kleinen Wohnung.
+Sie zeigt die Gäste das Zimmer.	Sie zeigt den Gästen das Zimmer.
+Das Geschenk ist für meinem Vater.	Das Geschenk ist für meinen Vater.
+Ich habe einen kleiner Bruder.	Ich habe einen kleinen Bruder.
+Ich bleibe heute nach Hause.	Ich bleibe heute zu Hause.
+Die Mädchen ist sehr nett.	Das Mädchen ist sehr nett.
+Ich freue mich für das Wochenende.	Ich freue mich auf das Wochenende.
+Die Wetter ist heute schön.	Das Wetter ist heute schön.
+Sie reist nach die Schweiz.	Sie reist in die Schweiz.
+Der Kuchen wurde von meine Tante gebacken.	Der Kuchen wurde von meiner Tante gebacken.
+In Österreich man sagt oft „Servus“.	In Österreich sagt man oft „Servus“.
+Obwohl der Film war lang, hat er uns gefallen.	Obwohl der Film lang war, hat er uns gefallen.
+Obwohl der Film lang war, er hat uns gefallen.	Obwohl der Film lang war, hat er uns gefallen.
+Es war schon spät. Trotzdem wir gingen noch spazieren.	Es war schon spät. Trotzdem gingen wir noch spazieren.
+Mein Fahrrad ist kaputt, deshalb ich nehme den Bus.	Mein Fahrrad ist kaputt, deshalb nehme ich den Bus.
+Auf dem Tisch lag ein zerbrochene Glas.	Auf dem Tisch lag ein zerbrochenes Glas.
+Auf dem Tisch lag ein zerbrochen Glas.	Auf dem Tisch lag ein zerbrochenes Glas.
+Nach die Besprechung gehen wir essen.	Nach der Besprechung gehen wir essen.
+Opa ist nicht da, er wird wohl im Garten ist.	Opa ist nicht da, er wird wohl im Garten sein.
+Sie hat nicht geantwortet, sie wird es nicht gesehen hat.	Sie hat nicht geantwortet, sie wird es nicht gesehen haben.
+Ihr werden den Streit bald vergessen haben.	Ihr werdet den Streit bald vergessen haben.
+Ihr wird den Streit bald vergessen haben.	Ihr werdet den Streit bald vergessen haben.
+Im Gegensatz zu mein Bruder fahre ich gern Rad.	Im Gegensatz zu meinem Bruder fahre ich gern Rad.
+Es ist schön, dass du bist wieder gesund.	Es ist schön, dass du wieder gesund bist.
+Ich weiß nicht, ob der Laden ist heute offen.	Ich weiß nicht, ob der Laden heute offen ist.
+Der neue Chef soll sehr streng ist.	Der neue Chef soll sehr streng sein.
+Er will das Geld nie bekommen hat.	Er will das Geld nie bekommen haben.
+Ich habe den Text ins Persische geübersetzt.	Ich habe den Text ins Persische übersetzt.
+Ich habe gekauft einen neuen Computer.	Ich habe einen neuen Computer gekauft.
+Zu Hause angekommt, machte sie zuerst Tee.	Zu Hause angekommen, machte sie zuerst Tee.
+Genau genehmt ist die Tomate eine Frucht.	Genau genommen ist die Tomate eine Frucht.
+Ich bin heute viel Wasser getrunken.	Ich habe heute viel Wasser getrunken.
+Ich habe heute viel Wasser trinken.	Ich habe heute viel Wasser getrunken.
+Meine Eltern haben mit dem Zug gekommen.	Meine Eltern sind mit dem Zug gekommen.
+Meine Eltern sind mit dem Zug gekommt.	Meine Eltern sind mit dem Zug gekommen.
+Hast du deine Mutter schon geanrufen?	Hast du deine Mutter schon angerufen?
+Hast du deine Mutter schon angeruft?	Hast du deine Mutter schon angerufen?
+Ich habe das alte Auto letzte Woche geverkauft.	Ich habe das alte Auto letzte Woche verkauft.
+Er hat mir noch nicht geantworten.	Er hat mir noch nicht geantwortet.
+Letztes Jahr ich hatte noch kein Auto.	Letztes Jahr hatte ich noch kein Auto.
+Meine Schwester wart gestern beim Arzt.	Meine Schwester war gestern beim Arzt.
+Meine Schwester warst gestern beim Arzt.	Meine Schwester war gestern beim Arzt.
+Ich kaufe mein Bruder ein Buch.	Ich kaufe meinem Bruder ein Buch.
+Kannst du die Nachbarin den Schlüssel bringen?	Kannst du der Nachbarin den Schlüssel bringen?
+Kannst du dem Nachbarin den Schlüssel bringen?	Kannst du der Nachbarin den Schlüssel bringen?
+Ich fahre mit meine Freundin in die Stadt.	Ich fahre mit meiner Freundin in die Stadt.
+Ich fahre mit meinen Freundin in die Stadt.	Ich fahre mit meiner Freundin in die Stadt.
+Ich suche ein Parkplatz.	Ich suche einen Parkplatz.
+Das Kind spielt mit den Ball.	Das Kind spielt mit dem Ball.
+Das Kind spielt mit der Ball.	Das Kind spielt mit dem Ball.
+Meine Frau arbeitet in die Schule.	Meine Frau arbeitet in der Schule.
+Meine Frau arbeitet in dem Schule.	Meine Frau arbeitet in der Schule.
+Die Kinder spielen mit ihren Freunde.	Die Kinder spielen mit ihren Freunden.
+Dieses Stuhl ist sehr bequem.	Dieser Stuhl ist sehr bequem.
+Diese Stuhl ist sehr bequem.	Dieser Stuhl ist sehr bequem.
+Dieses Buch ist für meinem Vater.	Dieses Buch ist für meinen Vater.
+Dieses Buch ist für mein Vater.	Dieses Buch ist für meinen Vater.
+Der Hund läuft durch dem Garten.	Der Hund läuft durch den Garten.
+Der Hund läuft durch der Garten.	Der Hund läuft durch den Garten.
+Sie geht nie ohne ihrem Handy aus dem Haus.	Sie geht nie ohne ihr Handy aus dem Haus.
+Sie geht nie ohne ihres Handy aus dem Haus.	Sie geht nie ohne ihr Handy aus dem Haus.
+Das Auto ist gegen einem Baum gefahren.	Das Auto ist gegen einen Baum gefahren.
+Das Auto ist gegen ein Baum gefahren.	Das Auto ist gegen einen Baum gefahren.
+Ich fahre am Wochenende zu meinen Bruder.	Ich fahre am Wochenende zu meinem Bruder.
+Ich fahre am Wochenende zu mein Bruder.	Ich fahre am Wochenende zu meinem Bruder.
+Nach dem Arbeit gehe ich einkaufen.	Nach der Arbeit gehe ich einkaufen.
+Im Sommer fliegen wir zu Spanien.	Im Sommer fliegen wir nach Spanien.
+Ich stelle die Blumen auf dem Balkon.	Ich stelle die Blumen auf den Balkon.
+In den Winter ist es hier sehr kalt.	Im Winter ist es hier sehr kalt.
+Kommst du heute mit in der Schwimmbad?	Kommst du heute mit ins Schwimmbad?
+Die Kinder sitzen vor den Fernseher.	Die Kinder sitzen vor dem Fernseher.
+Die Kinder sitzen vor der Fernseher.	Die Kinder sitzen vor dem Fernseher.
+Der Arzt hilft die Frau.	Der Arzt hilft der Frau.
+Dieses Restaurant gefällt mich nicht.	Dieses Restaurant gefällt mir nicht.
+Meine Tochter freut auf die Ferien.	Meine Tochter freut sich auf die Ferien.
+Bist du dir schon die Zähne geputzt?	Hast du dir schon die Zähne geputzt?
+Wir ansehen uns heute die Altstadt.	Wir sehen uns heute die Altstadt an.
+Haben Sie meinen Brief gebekommen?	Haben Sie meinen Brief bekommen?
+Vergiss nicht, die Rechnung bezahlen zu!	Vergiss nicht, die Rechnung zu bezahlen!
+Sie hat den Brief ins Deutsche geübersetzt.	Sie hat den Brief ins Deutsche übersetzt.
+Ich bin krank, deshalb ich bleibe im Bett.	Ich bin krank, deshalb bleibe ich im Bett.
+Es ist kalt. Trotzdem er trägt keine Jacke.	Es ist kalt. Trotzdem trägt er keine Jacke.
+Ich weiß, dass du hast viel Arbeit.	Ich weiß, dass du viel Arbeit hast.
+Wenn ich habe Zeit, koche ich gern.	Wenn ich Zeit habe, koche ich gern.
+Er sagt, dass er muss am Samstag arbeiten.	Er sagt, dass er am Samstag arbeiten muss.
+Ich freue mich, dass du morgen kommst mit.	Ich freue mich, dass du morgen mitkommst.
+Ich freue mich, dass du kommst morgen mit.	Ich freue mich, dass du morgen mitkommst.
+Ich weiß nicht, wann kommt der Zug.	Ich weiß nicht, wann der Zug kommt.
+Das ist eine guter Idee.	Das ist eine gute Idee.
+Der kleiner Hund schläft auf dem Sofa.	Der kleine Hund schläft auf dem Sofa.
+Der kleinen Hund schläft auf dem Sofa.	Der kleine Hund schläft auf dem Sofa.
+Ich kaufe einen grüner Apfel.	Ich kaufe einen grünen Apfel.
+Ich kaufe einen grüne Apfel.	Ich kaufe einen grünen Apfel.
+Wir sitzen in einem schönem Café.	Wir sitzen in einem schönen Café.
+Wir sitzen in einem schöne Café.	Wir sitzen in einem schönen Café.
+Der alter Mann wartet auf den Bus.	Der alte Mann wartet auf den Bus.
+Der alten Mann wartet auf den Bus.	Der alte Mann wartet auf den Bus.
+Siehst du den große Baum dort?	Siehst du den großen Baum dort?
+Siehst du den großer Baum dort?	Siehst du den großen Baum dort?
+Das kaltes Wasser schmeckt gut.	Das kalte Wasser schmeckt gut.
+Das kalten Wasser schmeckt gut.	Das kalte Wasser schmeckt gut.
+Wem gehört das Haus mit der rote Tür?	Wem gehört das Haus mit der roten Tür?
+Wem gehört das Haus mit der roter Tür?	Wem gehört das Haus mit der roten Tür?
+Die neue Nachbarn sind sehr nett.	Die neuen Nachbarn sind sehr nett.
+Die neuer Nachbarn sind sehr nett.	Die neuen Nachbarn sind sehr nett.
+Mein kleine Bruder spielt Gitarre.	Mein kleiner Bruder spielt Gitarre.
+Mein kleinen Bruder spielt Gitarre.	Mein kleiner Bruder spielt Gitarre.
+Sie haben ein schöne Haus am See.	Sie haben ein schönes Haus am See.
+Sie haben ein schönen Haus am See.	Sie haben ein schönes Haus am See.
+Ich brauche keine neuen Tasche.	Ich brauche keine neue Tasche.
+Ich brauche keine neues Tasche.	Ich brauche keine neue Tasche.
+Wo sind deine alte Bücher?	Wo sind deine alten Bücher?
+Wo sind deine alter Bücher?	Wo sind deine alten Bücher?
+Er kommt mit seinem neuem Auto.	Er kommt mit seinem neuen Auto.
+Er kommt mit seinem neues Auto.	Er kommt mit seinem neuen Auto.
+Ich möchte bitte zu bezahlen.	Ich möchte bitte bezahlen.
+Ich möchte bitte bezahle.	Ich möchte bitte bezahlen.
+Wir werdet im Mai umziehen.	Wir werden im Mai umziehen.
+Morgen ich fahre nach Bonn.	Morgen fahre ich nach Bonn.
+Du wirst das schon schaffst.	Du wirst das schon schaffen.
+Ich glaube, dass es wird morgen schneien.	Ich glaube, dass es morgen schneien wird.
+Am Abend mein Vater liest im Bett.	Am Abend liest mein Vater im Bett.
+Morgen ich muss wegen der Prüfung früh aufstehen.	Morgen muss ich wegen der Prüfung früh aufstehen.
+Morgen gibt er mich das Geld zurück.	Morgen gibt er mir das Geld zurück.
+Er nicht kann schwimmen.	Er kann nicht schwimmen.
+Ich habt großen Durst.	Ich habe großen Durst.
+Bist ihr schon fertig?	Seid ihr schon fertig?
+Mein Bruder hast zwei Katzen.	Mein Bruder hat zwei Katzen.
+Mein Bruder haben zwei Katzen.	Mein Bruder hat zwei Katzen.
+Meine Tochter lernst jeden Tag Englisch.	Meine Tochter lernt jeden Tag Englisch.
+Meine Tochter lernen jeden Tag Englisch.	Meine Tochter lernt jeden Tag Englisch.
+Wartet du schon lange?	Wartest du schon lange?
+Tanzen du gern Salsa?	Tanzt du gern Salsa?
+Wisst du seine Adresse?	Weißt du seine Adresse?
+Mein Lehrer tragen heute einen Hut.	Mein Lehrer trägt heute einen Hut.
+Im Winter wir trinken viel Tee.	Im Winter trinken wir viel Tee.
+Zuerst wir essen, danach wir spielen Karten.	Zuerst essen wir, danach spielen wir Karten.
+Zuerst essen wir, danach wir spielen Karten.	Zuerst essen wir, danach spielen wir Karten.
+Wann dein Chef kommt aus dem Urlaub?	Wann kommt dein Chef aus dem Urlaub?
+Der Rechnung ist falsch.	Die Rechnung ist falsch.
+Das Rechnung ist falsch.	Die Rechnung ist falsch.
+Neben dem Bett steht ein Lampe.	Neben dem Bett steht eine Lampe.
+Neben dem Bett steht einen Lampe.	Neben dem Bett steht eine Lampe.
+Hier ist eine Café. Das Café ist neu.	Hier ist ein Café. Das Café ist neu.
+Die Montag ist immer lang.	Der Montag ist immer lang.
+Das Montag ist immer lang.	Der Montag ist immer lang.
+Der Kinder sind im Garten.	Die Kinder sind im Garten.
+Das Kinder sind im Garten.	Die Kinder sind im Garten.
+Im Regal stehen zehn Buch.	Im Regal stehen zehn Bücher.
+Im Regal stehen zehn Buchs.	Im Regal stehen zehn Bücher.
+Der Züge sind heute voll.	Die Züge sind heute voll.
+Die Zug sind heute voll.	Die Züge sind heute voll.
+Im Zentrum gibt es drei Hotel.	Im Zentrum gibt es drei Hotels.
+Wir kaufen morgen ein Kühlschrank.	Wir kaufen morgen einen Kühlschrank.
+Wir kaufen morgen eine Kühlschrank.	Wir kaufen morgen einen Kühlschrank.
+Meine Schwester sucht einen Wohnung.	Meine Schwester sucht eine Wohnung.
+Meine Schwester hat kein Kinder.	Meine Schwester hat keine Kinder.
+Herr Braun und sein Frau lernen Englisch.	Herr Braun und seine Frau lernen Englisch.
+Wir suchen unser Hund.	Wir suchen unseren Hund.
+Wir suchen unsere Hund.	Wir suchen unseren Hund.
+Mein Tasche ist im Büro.	Meine Tasche ist im Büro.
+Ich aufstehe am Wochenende spät.	Ich stehe am Wochenende spät auf.
+Meine Tochter können schon lesen.	Meine Tochter kann schon lesen.
+Ich will morgen lange schlafe.	Ich will morgen lange schlafen.
+Mein Sohn möchtet einen Saft.	Mein Sohn möchte einen Saft.
+Mein Sohn möchten einen Saft.	Mein Sohn möchte einen Saft.
+Im Freitag habe ich frei.	Am Freitag habe ich frei.
+In Freitag habe ich frei.	Am Freitag habe ich frei.
+Ich lerne seit einen Monat Deutsch.	Ich lerne seit einem Monat Deutsch.
+Vor eine Woche war ich in Paris.	Vor einer Woche war ich in Paris.
+Wir fliegen am Montag zu Wien.	Wir fliegen am Montag nach Wien.
+Meine Kollegin kommt aus die Schweiz.	Meine Kollegin kommt aus der Schweiz.
+Am Sonntag gehe ich zu meine Tante.	Am Sonntag gehe ich zu meiner Tante.
+In unserem Dorf gibt es kein Arzt.	In unserem Dorf gibt es keinen Arzt.
+In unserem Dorf gibt es keiner Arzt.	In unserem Dorf gibt es keinen Arzt.
+Wir bleiben noch ein Stunde.	Wir bleiben noch eine Stunde.
+Meine Schwester hat siebzehn Jahre alt.	Meine Schwester ist siebzehn Jahre alt.
+Das Gesundheit ist sehr wichtig.	Die Gesundheit ist sehr wichtig.
+Der Hündchen ist noch jung.	Das Hündchen ist noch jung.
+Die Hündchen ist noch jung.	Das Hündchen ist noch jung.
+Die Schmetterling ist gelb.	Der Schmetterling ist gelb.
+Das Schmetterling ist gelb.	Der Schmetterling ist gelb.
+Der Lektion ist heute kurz.	Die Lektion ist heute kurz.
+Das Lektion ist heute kurz.	Die Lektion ist heute kurz.
+Der Dokument liegt im Büro.	Das Dokument liegt im Büro.
+Die Dokument liegt im Büro.	Das Dokument liegt im Büro.
+Welche Tag ist heute?	Welcher Tag ist heute?
+Welches Tag ist heute?	Welcher Tag ist heute?
+Welche Kleid gefällt dir?	Welches Kleid gefällt dir?
+Welcher Kleid gefällt dir?	Welches Kleid gefällt dir?
+Meine Kinder mag Pizza.	Meine Kinder mögen Pizza.
+Ich möchte bitte zahle.	Ich möchte bitte zahlen.
+Ich möchte bitte zu zahlen.	Ich möchte bitte zahlen.
+Das Zahnbürste ist neu.	Die Zahnbürste ist neu.
+Hier hängen zwei Handtuch.	Hier hängen zwei Handtücher.
+Wir haben gestern Karten spielen.	Wir haben gestern Karten gespielt.
+Meine Tante hat nach Kanada geflogen.	Meine Tante ist nach Kanada geflogen.
+Meine Tante ist nach Kanada gefliegt.	Meine Tante ist nach Kanada geflogen.
+Ich habe den Text nicht verstehen.	Ich habe den Text nicht verstanden.
+Bist du deinen Kaffee getrunken?	Hast du deinen Kaffee getrunken?
+Hast du deinen Kaffee getrinkt?	Hast du deinen Kaffee getrunken?
+Heute habe ich spät aufgestanden.	Heute bin ich spät aufgestanden.
+Mein Sohn hattet gestern Fieber.	Mein Sohn hatte gestern Fieber.
+War du schon beim Zahnarzt?	Warst du schon beim Zahnarzt?
+Wart du schon beim Zahnarzt?	Warst du schon beim Zahnarzt?
+Ihr hatten letzte Woche Urlaub.	Ihr hattet letzte Woche Urlaub.
+Ihr hattest letzte Woche Urlaub.	Ihr hattet letzte Woche Urlaub.
+Meine Frau möchtet einen Salat.	Meine Frau möchte einen Salat.
+Meine Frau möchten einen Salat.	Meine Frau möchte einen Salat.
+Die Kinder sind schon in den Bett.	Die Kinder sind schon im Bett.
+Wir fahren mit die U-Bahn.	Wir fahren mit der U-Bahn.
+Wir fahren mit dem U-Bahn.	Wir fahren mit der U-Bahn.
+Das Auto steht in die Garage.	Das Auto steht in der Garage.
+Das Auto steht in dem Garage.	Das Auto steht in der Garage.
+Der Bus fährt direkt zu die Schule.	Der Bus fährt direkt zur Schule.
+Der Film gefällt mich nicht.	Der Film gefällt mir nicht.
+Morgen früh ich habe einen Termin.	Morgen früh habe ich einen Termin.
+Wir bleiben noch zwei Woche in Rom.	Wir bleiben noch zwei Wochen in Rom.
+Seit wann du lernst Deutsch?	Seit wann lernst du Deutsch?
+Hier arbeiten vier Ärztin.	Hier arbeiten vier Ärztinnen.
+Hier arbeiten vier Ärztins.	Hier arbeiten vier Ärztinnen.
+Meine Mutter arbeitet in eine Schule.	Meine Mutter arbeitet in einer Schule.
+Meine Mutter arbeitet in einem Schule.	Meine Mutter arbeitet in einer Schule.
+Morgen es regnet im Süden.	Morgen regnet es im Süden.
+Heute die Sonne scheint.	Heute scheint die Sonne.
+Heute habe ich leider kein Lust.	Heute habe ich leider keine Lust.
+Heute habe ich leider keinen Lust.	Heute habe ich leider keine Lust.
+Ja, ich mitkomme gern.	Ja, ich komme gern mit.
+Mein Knie tun weh.	Mein Knie tut weh.
+Geh bitte zu den Arzt!	Geh bitte zum Arzt!
+Geh bitte nach Arzt!	Geh bitte zum Arzt!
+Ich habe zwei Bruder.	Ich habe zwei Brüder.
+Wo ihr fahrt im Sommer hin?	Wo fahrt ihr im Sommer hin?
+Wo dein Lehrer kommt her?	Wo kommt dein Lehrer her?
+Wenn ich krank bin, ich bleibe im Bett.	Wenn ich krank bin, bleibe ich im Bett.
+Weißt du, wann fängt das Konzert an?	Weißt du, wann das Konzert anfängt?
+Fahren Sie bis zu die nächste Kreuzung.	Fahren Sie bis zur nächsten Kreuzung.
+Der Weg führt um dem ganzen Schloss herum.	Der Weg führt um das ganze Schloss herum.
+Der Eintritt hat von acht auf zehn Euro gestiegen.	Der Eintritt ist von acht auf zehn Euro gestiegen.
+Der Kuchen den du gebacken hast, schmeckt toll.	Der Kuchen, den du gebacken hast, schmeckt toll.
+Ich hoffe dass der Schlüssel noch da ist.	Ich hoffe, dass der Schlüssel noch da ist.
+Sie lernt jeden Tag um die Prüfung zu schaffen.	Sie lernt jeden Tag, um die Prüfung zu schaffen.
+Weil der Bus nicht kam nahmen wir ein Taxi.	Weil der Bus nicht kam, nahmen wir ein Taxi.
+Die Reparatur des Daches durch der Firma dauert lange.	Die Reparatur des Daches durch die Firma dauert lange.
+Ein solche Angebot lehnt man nicht ab.	Ein solches Angebot lehnt man nicht ab.
+Dieses Lampe kostet hundert Euro.	Diese Lampe kostet hundert Euro.
+Dieser Haus hat zehn Zimmer.	Dieses Haus hat zehn Zimmer.
+Diese Haus hat zehn Zimmer.	Dieses Haus hat zehn Zimmer.
+Dieser Äpfel sind sehr süß.	Diese Äpfel sind sehr süß.
+Dieses Äpfel sind sehr süß.	Diese Äpfel sind sehr süß.
+Suchst du diesen Tasche?	Suchst du diese Tasche?
+Ich koche heute für mein Onkel.	Ich koche heute für meinen Onkel.
+Ich koche heute für meinem Onkel.	Ich koche heute für meinen Onkel.
+Die Katze läuft durch der Garten.	Die Katze läuft durch den Garten.
+Die Katze läuft durch dem Garten.	Die Katze läuft durch den Garten.
+Der Spielplatz ist hinter das Hotel.	Der Spielplatz ist hinter dem Hotel.
+Der Spielplatz ist hinter der Hotel.	Der Spielplatz ist hinter dem Hotel.
+Die Flasche steht neben die Lampe.	Die Flasche steht neben der Lampe.
+Die Flasche steht neben dem Lampe.	Die Flasche steht neben der Lampe.
+Wir wohnen über eine Bäckerei.	Wir wohnen über einer Bäckerei.
+Wir wohnen über einem Bäckerei.	Wir wohnen über einer Bäckerei.
+Ich nehme der Schokoladenkuchen, bitte.	Ich nehme den Schokoladenkuchen, bitte.
+Sie weißt die Antwort.	Sie weiß die Antwort.
+Sie wisst die Antwort.	Sie weiß die Antwort.
+Jede Zimmer hat ein Fenster.	Jedes Zimmer hat ein Fenster.
+Ich spreche morgen mit meinen Chef.	Ich spreche morgen mit meinem Chef.
+Ich spreche morgen mit mein Chef.	Ich spreche morgen mit meinem Chef.
+Lisa wohnt bei ihre Schwester.	Lisa wohnt bei ihrer Schwester.
+Lisa wohnt bei ihrem Schwester.	Lisa wohnt bei ihrer Schwester.
+Er fährt mit seine Freunde nach Italien.	Er fährt mit seinen Freunden nach Italien.
+Er fährt mit seinen Freunde nach Italien.	Er fährt mit seinen Freunden nach Italien.
+Das Paket kommt von eine Freundin.	Das Paket kommt von einer Freundin.
+Das Paket kommt von einem Freundin.	Das Paket kommt von einer Freundin.
+Wir gehen morgen zu unser Lehrer.	Wir gehen morgen zu unserem Lehrer.
+Wir gehen morgen zu unseren Lehrer.	Wir gehen morgen zu unserem Lehrer.
+Morgen er trifft sich mit Paul.	Morgen trifft er sich mit Paul.
+Sie gingt langsam nach Hause.	Sie ging langsam nach Hause.
+Er aufstand am Morgen immer früh.	Er stand am Morgen immer früh auf.
+Ich war müde, denn ich war schlecht geschlafen.	Ich war müde, denn ich hatte schlecht geschlafen.
+Ich war müde, denn ich hatte schlecht schlafen.	Ich war müde, denn ich hatte schlecht geschlafen.
+Als wir ankamen, hatte der Zug schon abgefahren.	Als wir ankamen, war der Zug schon abgefahren.
+Nachdem er hatte gegessen, ging er ins Bett.	Nachdem er gegessen hatte, ging er ins Bett.
+Nachdem er gegessen hatte, er ging ins Bett.	Nachdem er gegessen hatte, ging er ins Bett.
+Ich habe heute keine Lust zu koche.	Ich habe heute keine Lust zu kochen.
+Er hat vergessen, das Licht ausmachen zu.	Er hat vergessen, das Licht auszumachen.
+Wir müssen morgen sehr früh aufzustehen.	Wir müssen morgen sehr früh aufstehen.
+Wir müssen morgen sehr früh zu aufstehen.	Wir müssen morgen sehr früh aufstehen.
+Sie stellt den Wecker, um früh aufstehen zu.	Sie stellt den Wecker, um früh aufzustehen.
+Mach bitte das Fenster zu, damit es nicht wird kalt.	Mach bitte das Fenster zu, damit es nicht kalt wird.
+Der Kuchen wurde von meine Oma gebacken.	Der Kuchen wurde von meiner Oma gebacken.
+Weißt du, wo ist mein Schlüssel?	Weißt du, wo mein Schlüssel ist?
+Ich möchte wissen, ob das Zimmer ist noch frei.	Ich möchte wissen, ob das Zimmer noch frei ist.
+Ich weiß noch nicht, was ich ziehe morgen an.	Ich weiß noch nicht, was ich morgen anziehe.
+Ich weiß noch nicht, was ziehe ich morgen an.	Ich weiß noch nicht, was ich morgen anziehe.
+Meine Mutter hat Angst von Hunden.	Meine Mutter hat Angst vor Hunden.
+Als ich war klein, wohnten wir auf dem Land.	Als ich klein war, wohnten wir auf dem Land.
+Nachdem wir haben gefrühstückt, gehen wir einkaufen.	Nachdem wir gefrühstückt haben, gehen wir einkaufen.
+Der Verkäufer spricht mit dem Kunde.	Der Verkäufer spricht mit dem Kunden.
+Der Verkäufer spricht mit den Kunde.	Der Verkäufer spricht mit dem Kunden.
+Der Jungen spielt gern Fußball.	Der Junge spielt gern Fußball.
+Lasst du mich kurz telefonieren?	Lässt du mich kurz telefonieren?
+Meine Mutter lasst sich die Haare färben.	Meine Mutter lässt sich die Haare färben.
+Ich habe meine Tasche im Zug lassen.	Ich habe meine Tasche im Zug gelassen.
+Ich habe meine Tasche im Zug gelasst.	Ich habe meine Tasche im Zug gelassen.
+Er hat das nicht gewollen.	Er hat das nicht gewollt.
+Gestern hat es sehr kalt geworden.	Gestern ist es sehr kalt geworden.
+Er wird wohl noch schläft.	Er wird wohl noch schlafen.
+Ich will heute Abend früh schlafe.	Ich will heute Abend früh schlafen.
+Wir sind mit das Hotel sehr zufrieden.	Wir sind mit dem Hotel sehr zufrieden.
+Mein Bruder ist mit eine Lehrerin verheiratet.	Mein Bruder ist mit einer Lehrerin verheiratet.
+Dein Gesundheit ist mir sehr wichtig.	Deine Gesundheit ist mir sehr wichtig.
+Meine Mutter arbeiten.	Meine Mutter arbeitet.
+Das Kind schlafen.	Das Kind schläft.
+Ich bist müde.	Ich bin müde.
+Meine Bruder wohnt in Berlin.	Mein Bruder wohnt in Berlin.
+Ich gehe in das Kino mit meine Freunde.	Ich gehe in das Kino mit meinen Freunden.
+Er hat nach Berlin gefahren.	Er ist nach Berlin gefahren.
+Wir haben zu Hause gebleiben.	Wir sind zu Hause geblieben.
+Ich denke dass er kommt.	Ich denke, dass er kommt.
+Weil ich bin müde, gehe ich ins Bett.	Weil ich müde bin, gehe ich ins Bett.
+Ich habe ein Katze.	Ich habe eine Katze.
+Der Buch ist interessant.	Das Buch ist interessant.
+Ich möchte ein Kaffee.	Ich möchte einen Kaffee.
+Sie kann gut kocht.	Sie kann gut kochen.
+Ich helfe meine Mutter.	Ich helfe meiner Mutter.
+Das Geschenk ist für mein Vater.	Das Geschenk ist für meinen Vater.
+Er arbeitet in ein Restaurant.	Er arbeitet in einem Restaurant.
+Du muss mehr schlafen.	Du musst mehr schlafen.
+Ich habe drei Bruder.	Ich habe drei Brüder.
+Wo ist mein Tasche?	Wo ist meine Tasche?
+Wann du kommst?	Wann kommst du?
+Er hat gesagt dass er keine Zeit hat.	Er hat gesagt, dass er keine Zeit hat.
+Ich fahre mit der Zug.	Ich fahre mit dem Zug.
+Ich möchte in Deutschland arbeite.	Ich möchte in Deutschland arbeiten.
+Mein Freund der in Köln lebt ist Arzt.	Mein Freund, der in Köln lebt, ist Arzt.
+Heute wir haben keine Schule.	Heute haben wir keine Schule.
+Ich interessiere mich für der Sport.	Ich interessiere mich für den Sport.
+Sie ist größer wie ich.	Sie ist größer als ich.
+Er wohnt seit zwei Jahre hier.	Er wohnt seit zwei Jahren hier.
+Ich habe vergessen meine Schlüssel.	Ich habe meine Schlüssel vergessen.
+Ich bin nach Hause gegangt.	Ich bin nach Hause gegangen.
+Sie hat ein neue Auto.	Sie hat ein neues Auto.
+Am Montag ich arbeite nicht.	Am Montag arbeite ich nicht.
+Ich weiß nicht was das ist.	Ich weiß nicht, was das ist.
+Vor zwei Jahre war ich dort.	Vor zwei Jahren war ich dort.
+Ich komme mit drei Kinder.	Ich komme mit drei Kindern.
+Mein Bruder ist größer wie ich.	Mein Bruder ist größer als ich.

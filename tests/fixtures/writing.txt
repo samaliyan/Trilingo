@@ -1,0 +1,359 @@
+// Texts as learners write them (made up for the tests, with small mistakes): what the writing check sees in them.
+// "# A task" and "# B task": an answer that writes about every point of its task (A was used to choose the cue words, B only
+// to measure). "# N": nonsense or a text about something else: it answers no point of any task it is put to.
+
+# A de-a1-class-vorstellen
+Hallo! Ich heiße Omid. Ich bin aus Iran, aus Shiraz. Jetzt lebe ich in Bochum mit meine Familie. Ich kann Persisch und ein bisschen Deutsch und Englisch. Ich freue mich auf den Kurs!
+# B de-a1-class-vorstellen
+Guten Tag, mein Name ist Leyla. Ich komme von Afghanistan und meine Wohnung ist in Dortmund. Meine Muttersprache ist Dari, ich lerne auch Deutsch. Bis morgen!
+# A de-a1-class-familie
+Lieber Jonas, ich habe eine kleine Familie. Meine Mama heißt Mina und sie ist 50 Jahre alt. Sie ist Krankenschwester. Mein Papa ist 55 und ist Taxifahrer. Ich habe auch ein Bruder, er ist 20 und geht zur Uni. Und du? Hast du Geschwister? Viele Grüße Omid
+# B de-a1-class-familie
+Hallo Jonas, ich bin verheiratet und habe zwei Töchter. Sie sind 5 und 8. Mein Mann ist 40, er ist Koch in ein Restaurant. Meine Töchter gehen in die Schule. Wie groß ist deine Familie? Liebe Grüße Leyla
+# A de-a1-class-einkaufen
+Hallo Sara, kannst du bitte für unser Frühstück einkaufen? Wir brauchen 6 Brötchen, ein Joghurt und Honig, bitte auch 1 Liter Milch. Käse ist noch im Kühlschrank. Ich komme um 9 nach Hause. Danke!
+# B de-a1-class-einkaufen
+Liebe Sara, bitte kauf Brot und Eier. Wir brauchen zehn Eier und ein Brot. Marmelade haben wir noch. Ab sieben Uhr bin ich da. Danke dir!
+# A de-a1-class-tag
+Hallo Lea, mein Tag ist lang. Ich stehe um 6 Uhr auf. Dann frühstücke ich. Am Vormittag gehe ich in Deutschkurs und am Nachmittag mache ich Hausaufgaben und koche. Am Abend sehe ich fern. Um 11 gehe ich ins Bett. Wie ist dein Tag? Liebe Grüße Omid
+# B de-a1-class-tag
+Liebe Lea, um halb sieben ist mein Wecker laut und ich stehe auf. Von 8 bis 12 Uhr arbeite ich in ein Supermarkt. Nachmittags bin ich mit meinem Sohn auf dem Spielplatz. Abends höre ich Musik oder ich spiele Karten mit mein Mann. Was machst du jeden Tag? Bis bald, Leyla
+# A de-a1-class-wochenende
+Hallo Mia, leider kann ich am Samstag nicht kommen. Meine Schwester kommt aus Berlin zu mir. Hast du am Sonntag Zeit? Wir können um 14 Uhr vor dem Kino treffen. Viele Grüße Omid
+# B de-a1-class-wochenende
+Liebe Mia, Samstag geht nicht, ich muss arbeiten. Geht es bei dir am Sonntag? Ich warte um 11 Uhr am Bahnhof auf dich. Bis dann, Leyla
+# A de-a1-class-wohnung
+Liebe Nina, ich habe ein neue Wohnung! Sie ist in der Bahnhofstraße im dritten Stock. Es gibt zwei Zimmer, eine Küche und ein kleines Bad. Alles ist sehr schön und hell. Ich bezahle 600 Euro im Monat. Möchtest du am Sonntag zu mir kommen? Liebe Grüße Omid
+# B de-a1-class-wohnung
+Hallo Nina, meine Wohnung ist jetzt in Essen, nicht weit von der Schule. Wir haben drei Zimmer und einen Balkon. Die Zimmer sind groß aber alt. Die Miete ist 750 €. Komm bitte bald zu uns, wir trinken Tee! Viele Grüße Leyla
+# A de-a1-class-feier
+Lieber Paul, gestern war mein Geburtstag. Die Party war am Samstag im Park. Meine Freunde und mein Bruder waren da. Es war warm und die Sonne hat geschienen. Wir haben getanzt und die Torte war super lecker. Schade, du warst krank. Liebe Grüße Omid
+# B de-a1-class-feier
+Hallo Paul, am Freitag haben wir bei mir zu Hause gefeiert. Zehn Leute waren da, auch meine Eltern. Leider hat es geregnet. Aber das Essen war toll und ich habe ein Fahrrad bekommen! Bis bald, Leyla
+# A de-a1-class-ankunft
+Hallo Tobias, mein Zug hat Verspätung. Ich komme erst um 18:45 Uhr in Köln an. Kannst du mich bitte abholen? Ich warte vor dem Bahnhof bei den Taxis. Danke! Omid
+# B de-a1-class-ankunft
+Hi Tobias, der Zug ist zu spät, ich bin um halb acht da. Holst du mich ab? Ich stehe am Ausgang. Bis gleich, Leyla
+# A de-a1-class-cafe
+Hi Ben, ja, ich komme gern mit! Können wir um 15 Uhr gehen? Ich nehme ein Kaffee und ein Stück Kuchen. Bis später!
+# B de-a1-class-cafe
+Hallo Ben, tolle Idee, ich habe Zeit. Um vier ist gut für mich. Ich trinke ein Tee und esse nichts. Bis dann, Leyla
+# A de-a1-class-urlaub
+Liebe Ana, ich bin jetzt in Italien am Meer. Es ist sehr schön hier. Die Sonne scheint jeden Tag und es sind 30 Grad. Wir gehen jeden Tag zum Strand und essen viel Eis. Am Samstag komme ich wieder nach Hause. Liebe Grüße Omid
+# B de-a1-class-urlaub
+Hallo Ana, viele Grüße aus Hamburg! Wir sind in einem kleinen Hotel. Leider ist es kalt und es regnet viel. Jeden Tag besuchen wir ein Museum und ich mache Fotos. Am 15. August sind wir zurück. Bis bald, Leyla
+# A de-a1-class-krank
+Sehr geehrte Frau Weber, ich kann heute nicht zum Kurs kommen. Ich bin krank, mein Bauch tut weh. Heute gehe ich zum Arzt und schlafe viel. Am Donnerstag bin ich wieder da. Welche Hausaufgaben gibt es? Mit freundlichen Grüßen Omid Karimi
+# B de-a1-class-krank
+Guten Tag Frau Weber, ich habe Fieber und mein Kopf tut weh. Ich bleibe heute zu Hause im Bett. Ich hoffe, ich komme morgen. Was müssen wir zu Hause machen? Können Sie mir die Übungen schicken? Viele Grüße Leyla Azizi
+# A de-a1-class-termin
+Sehr geehrte Damen und Herren, ich habe am Montag um 9 Uhr ein Termin. Leider kann ich nicht kommen, mein Sohn ist krank. Können Sie mir bitte einen neuen Termin geben? Ich habe am Mittwoch oder Freitag Zeit. Bitte schreiben Sie mir. Mit freundlichen Grüßen Omid Karimi
+# B de-a1-class-termin
+Guten Tag, ich habe einen Termin am 3. Mai, aber ich muss an diesem Tag arbeiten. Kann ich an einem anderen Tag kommen? Nachmittags habe ich immer Zeit, ab 14 Uhr. Können Sie mich bitte anrufen? Mit freundlichen Grüßen Leyla Azizi
+# A de-a2-umzug
+Hallo Karim, am Samstag ziehe ich um und brauche deine Hilfe. Kannst du kommen? Wir treffen uns um 9 Uhr bei mir in der Gartenstraße 5. Hast du noch dein Auto? Das wäre super für die Kisten. Danach gibt es Pizza für alle! Viele Grüße Omid
+# B de-a2-umzug
+Lieber Karim, ich bekomme endlich meine neue Wohnung! Könntest du mir beim Tragen helfen? Es geht am Sonntag los, um zehn vor meiner alten Wohnung. Kann ich auch dein Wagen benutzen? Am Abend koche ich etwas Leckeres für dich. LG Leyla
+# A de-a2-sprachkurs
+Hallo Elena, ich kann heute nicht in den Kurs gehen, weil ich starke Zahnschmerzen habe. Kannst du bitte Frau Klein sagen, dass ich nicht komme? Und schick mir bitte ein Foto von den Hausaufgaben. Danke! Omid
+# B de-a2-sprachkurs
+Liebe Elena, mein Sohn ist krank und ich muss bei ihm zu Hause bleiben. Sag es bitte unserer Lehrerin. Was haben wir für morgen auf? Kannst du mir die Seiten aus dem Buch schicken? Bis Montag, Leyla
+# A de-a2-geburtstag
+Liebe Julia, ich werde 30 und mache eine Party! Sie ist am Samstag um 19 Uhr bei mir zu Hause. Es kommen auch Leute aus meinem Kurs und meine Schwester. Kannst du bitte ein Salat mitbringen? Sag mir bis Mittwoch, ob du kommst. Liebe Grüße Omid
+# B de-a2-geburtstag
+Hallo Julia, am 12. Juni feiere ich meinen Geburtstag, wir grillen ab fünf im Stadtpark. Ich habe auch Tom und Sara eingeladen und meine Kollegen. Bring bitte etwas zum Trinken mit. Kommst du? Schreib mir bitte bald. Viele Grüße Leyla
+# A de-a2-ausflug
+Lieber Max, letztes Wochenende war ich mit meiner Frau am Bodensee. Wir sind mit dem Zug gefahren. Dort sind wir gelaufen und haben ein Boot gemietet. Es war sonnig aber ein bisschen windig. Nächstes Mal musst du mitkommen, hast du Lust? Liebe Grüße Omid
+# B de-a2-ausflug
+Hallo Max, am Sonntag haben wir ein Ausflug nach Heidelberg gemacht, die Kinder und ich. Wir haben das Schloss gesehen und ein Eis gegessen. Zuerst hat es geregnet, später war es schön. Wollen wir im Mai zusammen nach Köln fahren? Bis dann, Leyla
+# A de-b1-neue-wohnung
+Liebe Lena, seit zwei Wochen wohne ich endlich in meiner neuen Wohnung in Hannover. Sie hat zwei helle Zimmer, eine große Küche und sogar einen Balkon. Die Leute im Haus sind sehr freundlich, eine alte Dame hat mir schon einen Kuchen gebracht. Leider habe ich noch kein Internet und viele Kartons stehen noch im Flur. Das ist nicht leicht für mich. Hast du Lust, mich im Mai zu besuchen? Du kannst auf dem Sofa schlafen. Ich freue mich auf dich! Liebe Grüße Omid
+# B de-b1-neue-wohnung
+Hallo Lena, ich möchte dir von meiner Wohnung erzählen. Sie liegt im vierten Stock und hat 70 Quadratmeter. Vom Wohnzimmer kann man den Park sehen. Neben mir wohnt eine Familie mit drei Kinder, sie sind manchmal laut, aber nett. Ein Problem ist, dass ich noch keine Freunde hier habe und der Weg zur Arbeit dauert lang. Komm doch am nächsten Wochenende zu mir, dann zeige ich dir die Stadt. Viele Grüße, deine Leyla
+# A de-b1-sportverein
+Hallo Jonas, seit einem Monat bin ich in einem Sportverein. Ich spiele dort zweimal in der Woche Handball, am Dienstag und am Donnerstag. Es gefällt mir sehr gut, weil die Leute so lustig sind und der Trainer viel Geduld hat. Man muss 15 Euro im Monat bezahlen, das finde ich nicht viel. Willst du nicht auch mal zu einem Training kommen? Das erste Mal ist umsonst. Schreib mir! Viele Grüße Omid
+# B de-b1-sportverein
+Lieber Jonas, du weißt ja, ich wollte wieder mehr Sport machen. Jetzt gehe ich jeden Mittwoch zum Tennis in einem Verein hier in der Nähe. Am besten finde ich, dass man dort schnell neue Leute kennenlernt und alle sehr locker sind. Der Beitrag ist für Studenten nicht teuer, nur 60 Euro pro Jahr. Komm doch nächste Woche mit und probier es aus, es macht dir bestimmt Spaß! Liebe Grüße Leyla
+# A de-b1-praktikum
+Liebe Marta, seit Montag mache ich ein Praktikum in einem Krankenhaus. Ich bringe den Patienten das Essen und helfe den Pflegern. Meine Kollegen sind alle freundlich und erklären mir viel. Aber es ist nicht einfach für mich, um 5 Uhr aufzustehen, und manchmal sprechen die Leute zu schnell. Nach dem Praktikum möchte ich eine Ausbildung als Pfleger machen. Wie geht es dir? Liebe Grüße Omid
+# B de-b1-praktikum
+Hallo Marta, ich arbeite jetzt für drei Monate in einer Autowerkstatt. Ich wechsle Reifen und räume das Lager auf. Mein Chef ist streng, aber mit den anderen im Team lache ich viel. Schwer finde ich die Fachwörter, die ich noch nicht kenne. Wenn alles gut läuft, will ich mich hier um einen festen Job bewerben. Drück mir die Daumen! Viele Grüße Leyla
+# A de-b1-reklamation
+Sehr geehrte Damen und Herren, am 3. März habe ich in Ihrem Online-Shop einen Wasserkocher gekauft (Bestellnummer 45812). Gestern ist das Paket angekommen, aber der Wasserkocher ist kaputt. Er wird nicht warm und das Glas hat einen Sprung. Ich möchte bitte ein neues Gerät oder mein Geld zurück. Muss ich das Porto für die Rücksendung zahlen? Mit freundlichen Grüßen Omid Karimi
+# B de-b1-reklamation
+Guten Tag, letzte Woche habe ich bei Ihnen eine Kaffeemaschine bestellt. Leider geht sie nicht an, wenn ich auf den Knopf drücke, und es läuft Wasser aus. Bitte schicken Sie mir eine andere Maschine. Wer bezahlt den Versand, wenn ich die alte zurückschicke? Ich warte auf Ihre Antwort. Mit freundlichen Grüßen Leyla Azizi
+# A de-b1-buergeramt
+Sehr geehrte Damen und Herren, ich habe am 14. April um 10:30 Uhr einen Termin bei Ihnen, um meine Wohnung anzumelden. Leider muss ich an diesem Tag zu einer Prüfung in der Sprachschule. Könnte ich in der Woche danach kommen? Am Vormittag habe ich immer Zeit. Und noch eine Frage: Was muss ich zum Termin mitnehmen? Reicht der Mietvertrag? Mit freundlichen Grüßen Omid Karimi
+# B de-b1-buergeramt
+Guten Tag, mein Termin am Dienstag, 8 Uhr, passt leider nicht mehr, weil mein Chef mir nicht freigibt. Deshalb möchte ich den Termin gern verschieben, am liebsten auf einen Nachmittag. Außerdem möchte ich wissen, welche Papiere ich für den neuen Ausweis brauche. Vielen Dank für Ihre Mühe. Mit freundlichen Grüßen Leyla Azizi
+# A de-b1-heizung
+Sehr geehrte Frau Krüger, in meiner Wohnung funktioniert die Heizung nicht mehr. Im Wohnzimmer haben wir nur 15 Grad. Das Problem gibt es schon seit fünf Tagen und ich habe zweimal den Hausmeister angerufen, aber niemand ist gekommen. Wir haben ein Baby, deshalb können wir nicht länger warten. Bitte schicken Sie sofort jemanden, der die Heizung repariert. Mit freundlichen Grüßen Omid Karimi
+# B de-b1-heizung
+Sehr geehrte Damen und Herren, seit letztem Freitag bleiben alle Heizkörper kalt und es gibt auch kein warmes Wasser. Ich habe Herrn Schulz am Montag schon eine E-Mail geschrieben, aber keine Antwort bekommen. Draußen sind es minus fünf Grad und meine Mutter ist schon krank geworden. Ich bitte Sie, heute noch einen Techniker zu bestellen. Mit freundlichen Grüßen Leyla Azizi
+# A de-b1-homeoffice
+Ich arbeite seit einem Jahr zwei Tage pro Woche zu Hause. Mein Chef hat das erlaubt. Gut finde ich, dass ich nicht mit dem Bus fahren muss und so mehr Zeit für meine Kinder habe. Außerdem ist es ruhiger als im Büro. Aber es gibt auch schlechte Seiten: Ich sehe meine Kollegen nicht und manchmal arbeite ich bis spät in die Nacht. Ich finde, dass zwei oder drei Tage im Büro und der Rest zu Hause perfekt sind.
+# B de-b1-homeoffice
+In meinem Beruf als Buchhalterin kann ich oft von zu Hause aus arbeiten. Ein großer Vorteil ist, dass man flexibel ist und Geld für die Fahrkarte spart. Auf der anderen Seite fühlt man sich schnell allein und die Kinder stören bei der Arbeit. Man macht auch weniger Pausen. Meiner Meinung nach sollte jeder selbst entscheiden dürfen, wo er arbeitet.
+# A de-b1-social-media
+Meine Tochter ist elf und möchte unbedingt Instagram haben, weil alle in ihrer Klasse es benutzen. Ich habe Angst, dass fremde Leute ihr schreiben oder dass andere Kinder sie beleidigen. Viele Kinder können auch nicht mehr aufhören. Andererseits kann sie so mit ihren Cousins im Iran sprechen, das ist schön. Ich denke, ab 14 Jahren ist es in Ordnung, weil die Kinder dann vernünftiger sind.
+# B de-b1-social-media
+Bei uns zu Hause gibt es feste Regeln: Meine zwei Söhne dürfen am Tag eine halbe Stunde ans Handy. Im Internet gibt es viele falsche Informationen und Mobbing, das finde ich gefährlich. Man kann aber auch viel lernen, zum Beispiel Sprachen, und Freunde finden. Meiner Meinung nach sollten Kinder erst mit sechzehn ein eigenes Konto haben. Vorher verstehen sie die Risiken nicht.
+# A de-b2-sprachschule
+Sehr geehrte Damen und Herren, seit Januar besuche ich Ihren B2-Kurs und bin leider sehr unzufrieden. In Ihrer Werbung stand, dass höchstens zwölf Personen in einer Gruppe sind und dass wir auf die Prüfung vorbereitet werden. In Wirklichkeit sitzen wir mit zwanzig Leuten in einem engen Raum. Außerdem hatten wir in sechs Wochen drei verschiedene Lehrer und viermal ist der Unterricht ausgefallen. Deshalb habe ich die Prüfung nicht bestanden und muss meinen Studienbeginn verschieben. Ich fordere Sie auf, mir die Hälfte der Kursgebühr zurückzuzahlen. Ich erwarte Ihre Antwort innerhalb von zwei Wochen. Mit freundlichen Grüßen Omid Karimi
+# B de-b2-sprachschule
+Sehr geehrter Herr Lang, auf Ihrer Homepage haben Sie einen Intensivkurs mit kleinen Gruppen und erfahrenen Dozenten versprochen. Darauf habe ich mich verlassen. Leider sieht die Realität anders aus: Die Bücher kamen erst nach vier Wochen, und unsere Kursleiterin war oft krank, ohne dass es einen Ersatz gab. Ich habe extra Urlaub genommen und fühle mich jetzt schlecht auf den Test vorbereitet. Aus diesem Grund bitte ich Sie um einen kostenlosen Platz im nächsten Kurs oder einen Teil des Geldes zurück. Mit freundlichen Grüßen Leyla Azizi
+# A de-b2-bewerbung
+Sehr geehrte Frau Dr. Held, hiermit bewerbe ich mich um das Praktikum in Ihrer IT-Abteilung. Ich habe in Teheran vier Jahre Informatik studiert und danach zwei Jahre als Programmierer in einer Bank gearbeitet. Ihre Stelle interessiert mich, weil Sie Apps für Krankenhäuser entwickeln und ich etwas Sinnvolles machen möchte. Ich kann sehr gut mit Java und Datenbanken umgehen und spreche fließend Englisch. Ab dem 1. Oktober kann ich bei Ihnen anfangen. Über eine Einladung zu einem Gespräch würde ich mich sehr freuen. Mit freundlichen Grüßen Omid Karimi
+# B de-b2-bewerbung
+Sehr geehrte Damen und Herren, mit großer Freude habe ich Ihre Anzeige gelesen. Zurzeit mache ich eine Umschulung zur Fachinformatikerin, vorher war ich drei Jahre im Verkauf tätig. An Ihrer Firma reizt mich besonders, dass Sie mit internationalen Kunden arbeiten. Zu meinen Stärken gehören Geduld und Teamarbeit, und ich kenne mich gut mit Excel und Python aus. Im September wäre ich sofort bereit. Gern stelle ich mich persönlich bei Ihnen vor. Mit freundlichen Grüßen Leyla Azizi
+# A de-b2-muelltrennung
+In unserem Haus stehen vier Tonnen im Hof, eine für Papier, eine für Bio, eine für Plastik und eine für den Rest. Trotzdem werfen viele Nachbarn alles in eine Tonne. Für Kontrollen spricht, dass die Leute dann besser aufpassen und die Umwelt geschützt wird. Außerdem müssten wir weniger bezahlen. Dagegen spricht, dass niemand möchte, dass Fremde in seinem Müll suchen. Das ist etwas Privates. Und es ist auch schwer zu beweisen, wem eine Tüte gehört. Ich bin gegen Kontrollen. Besser wäre es, wenn die Hausverwaltung Zettel in mehreren Sprachen aufhängt und neue Mieter informiert.
+# B de-b2-muelltrennung
+Bei uns klappt die Mülltrennung nicht gut, weil vielen die Regeln nicht klar sind. Glas liegt oft im Restmüll und die Gelben Säcke stehen auf der Straße. Befürworter von Kontrollen sagen, dass Strafen eine Wirkung haben und mehr recycelt wird. Auf der anderen Seite brauchte man viel Personal, und die Überwachung der Bewohner finde ich problematisch. Es könnte auch der Falsche bestraft werden. Aus meiner Sicht sollte man die Menschen lieber aufklären. Ich schlage vor, dass die Stadt kurze Videos auf Arabisch und Türkisch macht.
+# A de-b2-digitale-aemter
+Als ich meinen Aufenthaltstitel verlängern wollte, habe ich drei Monate auf einen Termin bei der Ausländerbehörde gewartet. Das war sehr stressig. Wenn man alles im Internet erledigen könnte, müsste man nicht mehr stundenlang im Wartezimmer sitzen und hätte die Möglichkeit, abends von zu Hause einen Antrag zu stellen. Allerdings haben alte Menschen oft keinen Computer und brauchen jemanden, der ihnen hilft. Auch die Sicherheit der Daten ist ein Risiko. Ich bin der Meinung, dass man beides anbieten soll: online und persönlich.
+# B de-b2-digitale-aemter
+Letztes Jahr musste ich für ein einziges Formular zweimal zum Rathaus fahren und mir einen halben Tag freinehmen. Digitale Ämter würden uns viel Zeit sparen und auch Papier. Man kann die Dokumente einfach hochladen und ist nicht an Öffnungszeiten gebunden. Kritisch sehe ich jedoch, dass die Technik oft nicht funktioniert und persönliche Daten gestohlen werden könnten. Wer schlecht Deutsch spricht, versteht die Webseite vielleicht nicht. Insgesamt halte ich die Digitalisierung für richtig, aber es muss weiterhin Beratung vor Ort geben.
+# A en-a2-weekend-note
+Hi Tom, I'm going to my sister in Leeds this weekend. Can you please give the cat some food and take the rubbish out? I come back on Sunday at 8 pm. Thanks! Omid
+# B en-a2-weekend-note
+Hello Tom, I am away for two days, I go to Bath with some friends. Could you water my flowers in the kitchen? I will be home on Monday morning. Thank you so much! Leyla
+# A en-a2-english-course
+Hi Anna, I started a new English course! It is every Tuesday and Thursday at 6 pm in a school near my house. My teacher is called Mark and he is very funny. There are ten people from many countries. I really like the speaking games. How are you? Love, Omid
+# B en-a2-english-course
+Dear Anna, now I learn English again. The classes are on Saturday from 10 to 12 at the library. Our teacher speaks slowly and helps us a lot. The best thing is that we talk all the time and laugh. Write soon! Leyla
+# A en-a2-library-change
+Hi Ben, I'm so sorry but I can't come to the library tomorrow because my daughter is ill. Can we meet on Friday at 4 instead? I'll bring my notes and some chocolate. See you! Omid
+# B en-a2-library-change
+Hello Ben, sorry, I have to work on Wednesday, my boss called me. Is Saturday afternoon OK for you? I will take my laptop and the grammar book with me. Bye, Leyla
+# A en-b1-cafe-job
+Hi Sam, I have some news: I work in a small café now! I make coffee, take the orders and wash the dishes. I love talking to the guests, but I don't like cleaning the toilets, and on Saturdays it is very stressful. I work on Friday evening and at the weekend, and during the week I study for my exams. Sometimes I'm very tired. Why don't you come and see me there? I can give you a free cake! Best wishes, Omid
+# B en-b1-cafe-job
+Dear Sam, thanks for your email. Two weeks ago I got a job in a clothes shop. I help the customers and I put the clothes back on the shelves. The best part is my team, they are so nice. What I hate is standing for six hours. I only work on Mondays and Wednesdays, so I have enough time for my lessons. You should visit me one day, we could have lunch together. See you soon, Leyla
+# A en-b1-damaged-lamp
+Dear Sir or Madam, On 3 May I bought a desk lamp from your website (order number 5521). It cost 45 euros. When I opened the box yesterday, the glass was broken and the lamp didn't turn on. I would like to get my money back or a new lamp. Please tell me how I can send the lamp back and who pays for it. I look forward to hearing from you. Yours faithfully, Omid Karimi
+# B en-b1-damaged-lamp
+Dear Mr Hill, I am writing about a lamp that I ordered last week. I paid 60 pounds by credit card. Unfortunately, it arrived with a big scratch and one part is missing. Could you please send me another one as soon as possible? Do I need to take the parcel to the post office, or will somebody collect it? Kind regards, Leyla Azizi
+# A en-b1-apps-or-teacher
+Some people say that apps are enough to learn a language. I don't agree with this. Of course, apps are cheap and you can use them on the bus or before you sleep. But a teacher can tell you what you did wrong and answer your questions. In a class you also talk with real people. I used an app for one year and I knew many words, but I could not speak. After three months with a teacher, I was much better.
+# B en-b1-apps-or-teacher
+In my opinion, it is best to use both. With an app you can learn whenever you want and it feels like a game. However, a teacher explains grammar and corrects your pronunciation, and you don't give up so easily. For example, my brother only learned with his phone and stopped after two weeks. When I started my evening course, I made friends and learned much more.
+# A en-b1-moving-advice
+Hi Laura, great news that you are moving to my city! I think you should live in the east, because it is quiet and the flats are not so expensive. You don't need a car here. The best way is to buy a monthly ticket for the tram, or ride a bike. First you have to register at the town hall, and then open a bank account. If you want, I can help you with your boxes. Can't wait to see you! Love, Omid
+# B en-b1-moving-advice
+Dear Laura, I'm so happy that you come here. A good place to live is near the river, there are many cafés and young people. Public transport is good, there is a bus every ten minutes. In your first days you must find a doctor and get health insurance. I will pick you up from the airport and you can sleep at my place. Write me when you arrive. Best wishes, Leyla
+# A en-b2-working-from-home
+More and more people work from home. For employees this has clear advantages: they do not lose two hours in the traffic every day and they can spend more time with their children. On the other hand, many people feel alone at home and they can't stop working in the evening. They also miss the chats with the team. From the point of view of a company, it can save money because it needs less office space, but bosses are often afraid that nobody works hard. All in all, I think that two or three days at home are a good solution for everyone.
+# B en-b2-working-from-home
+Working from home has become normal since the pandemic. The biggest benefit is freedom, since staff can plan their own day and don't have to commute. It is also easier to concentrate. However, there are some drawbacks. New employees find it hard to get to know their colleagues, and family life can be a distraction. Employers worry about control and data security, although studies show that people are more productive at home. To conclude, home office is a good thing if people also meet in person regularly.
+# A en-b2-bus-timetable
+Dear Sir or Madam, I am writing to complain about the new timetable of bus 14. I work as a cleaner and my work ends at 11 pm. Since the last bus now leaves at 9.30, I have to walk home for one hour or take a taxi, which I cannot afford. Many old people in our street use the bus to go to the doctor, and students need it to get to college. I suggest that you use smaller buses in the evening instead of cutting them. I would be grateful if you could think about your decision again and answer my letter. Yours faithfully, Omid Karimi
+# B en-b2-bus-timetable
+Dear Ms Green, I was shocked to read that the evening buses in our area will stop. My shift at the hospital starts at 6 am, so I will not be able to get to work any more. This also hits families without a car and disabled passengers, who have no other way to travel. Perhaps you could run one bus every hour, or ask the passengers what times they really need. I hope you will change your plans and I look forward to your reply. Yours sincerely, Leyla Azizi
+# A en-b2-study-abroad
+Hi Daniel, it's great that you want to study in Germany! Before you choose a university, check which subjects they teach in English and how much the rent is in that city. Don't only look at rankings. Then you have to apply for a visa very early, because it can take months, and you need to have your certificates translated. I must be honest: the first winter was hard. I missed my family and I didn't understand the letters from the offices. But it gets better. It was the best decision of my life, so do it! You can call me any time if you have questions. Take care, Omid
+# B en-b2-study-abroad
+Dear Daniel, you asked me for some tips. Firstly, compare the courses on the websites and talk to people who already study there. Fees can be very different. Secondly, start looking for a room at least three months before you go, and don't forget health insurance. At the beginning I felt lonely because everyone already had friends, and the weather didn't help. After some months I joined a choir and everything changed. Don't be afraid, you will learn so much. I'm happy to read your application if you like. Best wishes, Leyla
+
+# N
+Ich bin müde. In der Stadt gibt es viele Sprachen.
+# N
+Der Himmel ist blau. Das Auto ist rot. Ich habe keine Zeit für den Hund. Mein Lehrer isst Käse. Um acht Uhr kommt die Katze.
+# N
+Ich gehe Haus Baum schnell Uhr Termin Brot. Morgen Freitag Kinder Arzt Miete Euro. Bitte Danke Problem.
+# N
+Deutschland hat 16 Bundesländer. Die Hauptstadt heißt Berlin. Dort leben viele Menschen und es gibt einen großen Bahnhof.
+# N
+Fußball ist ein Spiel mit elf Spielern. Der Torwart steht im Tor. Der Schiedsrichter hat eine Pfeife. Am Ende gewinnt die Mannschaft mit mehr Toren.
+# N
+Man nimmt Mehl, Zucker und Eier. Dann rührt man alles gut und backt den Kuchen eine Stunde bei 180 Grad. Danach muss er kalt werden.
+# N
+Es war einmal ein König. Er hatte drei Söhne und ein großes Schloss. Der jüngste Sohn ging in den Wald und traf einen Wolf.
+# N
+blabla blabla test test ich weiß nicht was ich schreiben soll blabla ja nein vielleicht gern Uhr
+# N
+Die Sonne ist ein Stern. Die Erde braucht ein Jahr für eine Reise um die Sonne. Im Winter ist es kalt, im Sommer ist es warm.
+# N
+Der Zug nach München fährt von Gleis 7. Bitte Vorsicht bei der Einfahrt. Der Speisewagen ist heute geschlossen.
+# N
+Ein Computer hat einen Bildschirm und eine Tastatur. Mein Computer ist alt. Ich brauche einen neuen Computer, aber das Geld fehlt.
+# N
+Mein Lieblingsfilm heißt Titanic. Der Film dauert drei Stunden. Am Ende stirbt der Mann im kalten Wasser. Ich habe viel geweint.
+# N en
+I like pizza. The sky is blue and the car is red. My cat sleeps on the table. It is eight o'clock.
+# N en
+Football is a game with eleven players. The keeper stands in the goal. At the end the team with more goals wins the match.
+# N en
+London is the capital of England. It has many museums and a big river. The Queen lived there for a long time.
+# N en
+bla bla test test I don't know what to write bla bla yes no maybe hour Monday free teacher
+# N en
+Once upon a time there was a king with three sons. The youngest son went into the forest and met a wolf.
+# N en
+Take two eggs, some flour and sugar. Mix everything and put it in the oven for one hour. Then let the cake get cold.
+# N en
+The sun is a star. The earth needs one year to travel around it. In winter it is cold and dark, in summer it is warm.
+# N en
+My favourite film is Titanic. It is three hours long. In the end the man dies in the cold water and I always cry.
+
+// "# C task n": written after the cue words were fixed; point n (from 1) is left out on purpose, the others are written about.
+# C de-a1-class-vorstellen 3
+Hi Leute, mein Vorname ist Farid. Ich bin in Herat geboren, aber seit 2 Jahren ist Kassel mein Zuhause. Ich finde den Kurs super.
+# C de-a1-class-familie 2
+Hallo Jonas, bei uns sind wir zu fünft: meine Eltern, meine zwei Brüder und ich. Mein Vater fährt Bus und meine Mutter hat ein kleines Geschäft. Erzähl mir auch von deinen Eltern! Tschüss Farid
+# C de-a1-class-einkaufen 3
+Hallo Sara, bring bitte acht Brötchen und eine Packung Butter mit. Wir möchten auch Rührei machen, also zehn Eier. Mein Bus kommt um halb sieben, dann bin ich da. LG Farid
+# C de-a1-class-tag 4
+Liebe Lea, morgens um fünf klingelt mein Handy und ich muss raus. Bis 14 Uhr bin ich in der Bäckerei, da backe ich Brot. Danach hole ich meine Tochter aus der Kita. Nach dem Essen schauen wir abends einen Film. Alles Liebe, Farid
+# C de-a1-class-wochenende 1
+Hi Tom, Samstag klappt bei mir nicht. Wie wäre es mit Sonntag? Um 15 Uhr an der Kasse? Schreib mir kurz! Farid
+# C de-a1-class-wohnung 3
+Hallo Nina, wir sind umgezogen! Unser neues Zuhause ist am Stadtrand, mit dem Bus 10 Minuten bis zur Schule. Wir haben jetzt vier Räume und eine Terrasse. Wann kommst du mal vorbei? Viele Grüße Farid
+# C de-a1-class-feier 3
+Liebe Anna, am Sonntag war ich 25! Wir haben im Garten von meinem Onkel gefeiert. Fast alle aus dem Kurs sind gekommen. Mein Bruder hat Gitarre gespielt, das war wunderschön. Bis bald Farid
+# C de-a1-class-ankunft 2
+Hallo Tobias, wir stehen noch in Halle. Ich denke, ich bin gegen 20 Uhr bei dir. Ich setze mich in die Bäckerei am Bahnhof und warte dort. Farid
+# C de-a1-class-cafe 3
+Hallo Elif, das ist eine schöne Idee, ich bin dabei! Um eins habe ich Pause, geht das? Farid
+# C de-a1-class-urlaub 4
+Hallo Jan, wir sind seit Montag auf Rügen. Hier ist es windig, aber nicht kalt. Morgens gehen wir an den Strand und nachmittags fahren wir mit dem Rad. Schöne Grüße Farid
+# C de-a1-class-krank 3
+Guten Tag Frau Berger, ich fühle mich nicht gut, ich habe Magenschmerzen. Ich liege im Bett und trinke nur Tee. Was haben Sie heute im Kurs gemacht? Können Sie mir das bitte schreiben? Viele Grüße Farid Amiri
+# C de-a1-class-termin 4
+Guten Tag, am Dienstag um 9 Uhr kann ich nicht zu Ihnen kommen, mein Chef braucht mich im Laden. Gibt es nächste Woche noch etwas? Montags bin ich immer frei. Vielen Dank! Farid Amiri
+# C de-a2-umzug 4
+Hey Karim, hast du am Samstag schon etwas vor? Ich bekomme die Schlüssel für die neue Wohnung und schaffe das nicht allein. Kannst du um zehn bei mir sein, Lindenweg 3? Und bring bitte dein Auto mit, der Schrank ist zu groß für den Bus. Farid
+# C de-a2-sprachkurs 2
+Hallo Elena, morgen bin ich nicht da, ich muss zum Jobcenter. Machst du bitte ein Foto von der Tafel und von den Hausaufgaben? Danke, Farid
+# C de-a2-geburtstag 2
+Liebe Julia, nächsten Freitag werde ich dreißig! Wir feiern ab 18 Uhr in meiner Küche. Hast du noch die gute Lautsprecherbox? Die wäre toll. Sag mir doch bis Donnerstag, ob es klappt. Dein Farid
+# C de-a2-ausflug 4
+Hallo Daniel, am Samstag war ich mit zwei Kollegen im Harz. Wir haben eine kleine Wanderung gemacht und oben eine Suppe gegessen. Leider war es sehr neblig und wir haben nichts gesehen. Grüße Farid
+# C de-b1-neue-wohnung 2
+Liebe Lena, endlich habe ich etwas Eigenes gefunden: 45 Quadratmeter unter dem Dach, mit einem großen Fenster zum Hof. Was mir noch Sorgen macht, ist der Papierkram, ich verstehe die Briefe vom Amt nicht gut. Und einen Schrank habe ich auch noch nicht. Magst du über Ostern herkommen? Ein Bett für dich ist da. Viele liebe Grüße Farid
+# C de-b1-sportverein 3
+Hallo Jonas, ich bin jetzt bei den Ruderern! Zweimal die Woche sind wir auf dem Wasser, meistens abends. Ich mag besonders, dass man danach noch zusammensitzt und redet, da habe ich viel Deutsch gelernt. Hast du Lust, am Mittwoch einfach mal zuzuschauen? Liebe Grüße Farid
+# C de-b1-praktikum 4
+Liebe Anna, mein Praktikum ist in einer Bäckerei. Ich forme Brötchen, wiege Mehl ab und mache am Ende sauber. Mit der Meisterin komme ich gut klar, und die Verkäuferinnen helfen mir immer. Um drei Uhr nachts aufzustehen, daran gewöhne ich mich aber nicht. Bis bald, Farid
+# C de-b1-reklamation 4
+Sehr geehrte Damen und Herren, vor zehn Tagen habe ich auf Ihrer Seite einen Wasserkocher bestellt, die Nummer ist 77120. Als ich ihn ausgepackt habe, war der Griff abgebrochen. So kann ich ihn nicht benutzen. Schicken Sie mir bitte einen neuen. Mit freundlichem Gruß Farid Amiri
+# C de-b1-buergeramt 2
+Sehr geehrte Damen und Herren, für den 9. Juni um 11 Uhr habe ich bei Ihnen eine Zeit reserviert. An diesem Tag geht es leider doch nicht. Haben Sie in der Woche darauf noch etwas frei, am besten früh am Morgen? Und welche Papiere soll ich dabeihaben? Mit freundlichen Grüßen Farid Amiri
+# C de-b1-heizung 3
+Sehr geehrte Frau Krüger, die Heizung im Kinderzimmer und in der Küche bleibt seit einer Woche kalt. Am Telefon hat man mir letzten Dienstag gesagt, dass jemand kommt, aber es kam niemand. Ich möchte Sie bitten, einen Handwerker zu schicken. Mit freundlichen Grüßen Farid Amiri
+# C de-b1-homeoffice 3
+Ich bin Übersetzer und sitze seit drei Jahren fast nur zu Hause am Schreibtisch. Das spart mir jeden Tag eine Stunde im Stau, und in der Mittagspause kann ich schnell kochen. Trotzdem würde ich nicht allen dazu raten. Am besten wäre es, wenn jede Firma mit ihren Leuten zusammen eine Regel findet.
+# C de-b1-social-media 3
+Mein Neffe ist zehn und hat schon ein eigenes Telefon, seine Mutter war dagegen. Er sieht dort Videos, die nichts für Kinder sind, und kann abends nicht einschlafen. Auch weiß man nie, wer ihm schreibt. Ich würde es frühestens mit fünfzehn erlauben, denn dann kann man mit ihnen darüber reden.
+# C de-b2-sprachschule 3
+Sehr geehrte Damen und Herren, in Ihrem Prospekt ist von maximal zehn Teilnehmern und muttersprachlichen Lehrkräften die Rede. Davon kann in meinem Kurs keine Rede sein: Wir sind inzwischen 22, und an vier Tagen kam überhaupt niemand, um uns zu unterrichten. Ich verlange, dass Sie mir einen Teil der Gebühr überweisen, und bitte um eine schriftliche Stellungnahme. Mit freundlichen Grüßen Farid Amiri
+# C de-b2-bewerbung 4
+Sehr geehrte Frau Schulz, Ihre Ausschreibung hat mich sofort angesprochen, denn ich wollte schon immer an Programmen arbeiten, die viele Menschen täglich nutzen. Nach dem Abitur in Kabul habe ich ein Studium der Mathematik abgeschlossen und zwei Jahre in einem Rechenzentrum gearbeitet. Ich programmiere seit Langem in C++ und lerne schnell. Meine Unterlagen finden Sie im Anhang. Mit freundlichen Grüßen Farid Amiri
+# C de-b2-muelltrennung 2
+In meiner Straße steht der Sperrmüll oft wochenlang auf dem Gehweg, und in der Papiertonne finde ich regelmäßig Essensreste. Trotzdem halte ich nichts davon, dass Beamte unsere Säcke öffnen, denn das geht niemanden etwas an. Man wüsste ja auch nie sicher, von wem der Abfall stammt. Klüger fände ich es, wenn die Schulen das Thema aufgreifen und jeder neue Mieter eine einfache Anleitung bekommt.
+# C de-b2-digitale-aemter 2
+Für die Anmeldung meines Autos bin ich dreimal zur Zulassungsstelle gefahren, weil jedes Mal ein anderes Papier gefehlt hat. Trotzdem wäre es ein Fehler, die Schalter zu schließen. Meine Großmutter zum Beispiel hat weder Handy noch E-Mail und wäre völlig ausgeschlossen. Außerdem habe ich kein gutes Gefühl, wenn alle Angaben über mich in einem einzigen System liegen. Beide Wege müssen offen bleiben, davon bin ich fest überzeugt.
+# C en-a2-weekend-note 2
+Hi Tom, I'm off to Manchester tonight because my best friend is getting married. I should be home on Monday at lunchtime. Farid
+# C en-a2-english-course 2
+Hi Ali, guess what, I go to English lessons now! They are on Monday mornings in a church hall next to the station. It's cool that nobody laughs when I make a mistake, so I'm not shy any more. Write soon! Farid
+# C en-a2-library-change 3
+Hi Lena, bad news: I can't make it tomorrow, I've got a terrible headache. Are you free on Sunday after lunch? Farid
+# C en-b1-cafe-job 3
+Hi Sam, yes, I've got a job in a bakery! I stand behind the counter, pack the bread and take the money. What I like most is the smell in the morning, and my boss always tells jokes. The worst thing is the noise from the machines. Come and say hello one day, I'll keep a cake for you. See you, Farid
+# C en-b1-damaged-lamp 4
+Dear Sir or Madam, Last Tuesday a lamp was delivered to me which I had ordered from your shop for 39 pounds. When I plugged it in, there was a loud noise and then nothing. The cable also looks burnt. I do not want another lamp, so please give me my money back. Yours faithfully, Farid Amiri
+# C en-b1-apps-or-teacher 4
+I can't agree with this comment. It's true that you can open an app at any time and it costs almost nothing. But who tells you that your pronunciation is strange? A good teacher notices it at once and shows you how to do it better. That's why I think we will always need schools.
+# C en-b1-moving-advice 3
+Hi Leyla, wonderful news! I would choose the old town because everything is close and there are lots of nice restaurants. You can go everywhere on foot, and the last underground runs at midnight. My brother has a van, so we could carry your furniture. Tell me the date! Farid
+# C en-b2-working-from-home 3
+I have been working from my kitchen table for two years, and I would not want to go back completely. Nobody interrupts me, I sleep longer and I can pick up my son from school. The price is that I hardly know my new colleagues, and my working day never really ends. In my opinion, everyone should be able to decide for themselves, but one common day in the office makes sense.
+# C en-b2-bus-timetable 2
+Dear Sir or Madam, I read about your plans for line 12 with great concern. I teach evening classes in the centre until ten, so I would miss the last bus every single day. Would it not be possible to run a small bus on demand after nine? Please think again before it is too late. I would appreciate an answer. Yours faithfully, Farid Amiri
+# C en-b2-study-abroad 3
+Dear Kian, great idea! Have a close look at what each university really teaches, and do not forget that some of them ask for money every semester. A place in a student house is hard to get, so write to them as soon as you are accepted, and get your papers stamped at the consulate. You will never be sorry that you did it. If you get stuck with a form, send it to me. Love, Farid
+
+// "# D task n": like C, but no cue word was changed after these were written: what a new learner's text may expect.
+# D de-a1-class-vorstellen 1
+Hallo! Meine Eltern sind aus Syrien, ich auch. Mit meiner Frau und zwei Kindern bin ich jetzt in Mainz. Zu Hause reden wir Arabisch. Deutsch ist schwer, aber schön.
+# D de-a1-class-familie 1
+Hi Jonas, Hassan ist mit 32 der Älteste und repariert Autos. Maryam wird bald 28, sie näht Kleider. Samir ist noch klein, er kommt im Herbst in die erste Klasse. Wie ist das bei dir?
+# D de-a1-class-einkaufen 2
+Liebe Sara, vergiss bitte die Oliven und das Fladenbrot nicht. Marmelade musst du nicht holen, da steht noch ein volles Glas. Ich habe bis fünf Schule und koche dann schon mal Tee. Bussi Nadia
+# D de-a1-class-tag 3
+Hallo Lea, der Bus fährt schon um 6:20 Uhr, also klingelt es bei mir um halb sechs. Erst habe ich Unterricht, und ab eins helfe ich im Laden von meinem Onkel. Erzählst du mir auch, wie es bei dir ist? Nadia
+# D de-a1-class-wochenende 2
+Lieber Tom, Samstag heiratet meine Cousine, da darf ich nicht fehlen! Hol mich doch bitte um zwei an der Schule ab. Nadia
+# D de-a1-class-wohnung 2
+Liebe Nina, wir wohnen jetzt gleich hinter dem Rathaus, vierte Etage ohne Aufzug! Warm sind es 820 im Monat. Du musst unbedingt sehen, wie schön es ist. Hast du Freitag Zeit? Küsse, Nadia
+# D de-a1-class-ankunft 1
+Hallo Tobias, mein Koffer ist so schwer. Bist du so lieb und kommst mit dem Auto zum Bahnhof? Ich stehe dann vor der Post. Nadia
+# D de-a1-class-urlaub 2
+Lieber Jan, Grüße aus Wien! Wir laufen den ganzen Tag durch die Stadt und probieren jeden Kuchen. Mittwoch früh sitzen wir wieder im Flugzeug. Deine Nadia
+# D de-a1-class-krank 4
+Sehr geehrte Frau Berger, seit gestern habe ich Ohrenschmerzen. Die Ärztin hat gesagt, ich soll drei Tage zu Hause bleiben. Freitag sitze ich wieder auf meinem Platz. Freundliche Grüße Nadia Saleh
+# D de-a1-class-termin 1
+Guten Tag, ich möchte meinen Termin am Dienstag absagen. Wann kann ich stattdessen kommen? Mir passt es jeden Tag nach 16 Uhr. Sie erreichen mich unter 0176 123456. Mit freundlichen Grüßen Nadia Saleh
+# D de-a2-umzug 3
+Hallo Karim, am Wochenende ziehe ich endlich um, und allein kann ich die Waschmaschine nicht heben. Hättest du ein paar Stunden für mich? Los geht's um acht vor der alten Wohnung. Zum Schluss spendiere ich eine große Runde Döner. Nadia
+# D de-a2-sprachkurs 1
+Hi Elena, morgen fehle ich im Kurs. Könntest du Herrn Lang Bescheid geben? Und was sollen wir bis Donnerstag lernen? Schreib es mir einfach per WhatsApp. Nadia
+# D de-a2-ausflug 1
+Lieber Daniel, das Wochenende war toll. Wir haben Pilze gesammelt, im Fluss gebadet und abends Würstchen über dem Feuer gemacht. Zum Glück blieb es trocken. Im September machen wir das noch einmal, dann bist du dabei, ja? Nadia
+# D de-b1-neue-wohnung 3
+Hallo Lena, die Wohnung ist ein Traum: hohe Decken, Holzboden und Platz für einen richtigen Esstisch. Unter mir wohnt ein älteres Ehepaar, das mir gleich am ersten Tag Salz und Brot geschenkt hat. Sag mir, wann du Ferien hast, dann hole ich dich vom Zug ab! Deine Nadia
+# D de-b1-sportverein 2
+Hallo Jonas, du suchst doch einen Sport. Ich gehe seit dem Winter zum Klettern, immer montags und manchmal auch am Sonntag. Als Studentin zahle ich nur die Hälfte, das sind zwölf Euro. Beim ersten Besuch kannst du dir die Schuhe leihen. Soll ich dich anmelden? Nadia
+# D de-b1-praktikum 1
+Liebe Anna, seit vier Wochen stehe ich jeden Tag um fünf auf, und das fällt mir wirklich nicht leicht. Aber die Leute, mit denen ich zu tun habe, sind geduldig und machen gern Witze. Wenn sie mich nehmen, fange ich im August dort eine Lehre an. Drück mir die Daumen! Nadia
+# D de-b1-reklamation 1
+Guten Tag, der Wasserkocher, den ich von Ihnen bekommen habe, schaltet sich nicht von allein aus. Das ist gefährlich! Bitte tauschen Sie ihn aus oder überweisen Sie mir den Betrag. Ich gehe davon aus, dass Sie das Porto übernehmen. Mit freundlichen Grüßen Nadia Saleh
+# D de-b1-heizung 4
+Sehr geehrter Herr Krüger, unser Bad ist eiskalt, nachts messen wir dort zwölf Grad, und duschen können wir auch nur noch bei Freunden. Letzte Woche Mittwoch habe ich Ihrem Kollegen auf den Anrufbeantworter gesprochen. Mein Mann kommt nächste Woche frisch operiert aus dem Krankenhaus, so kann er nicht gesund werden. Mit freundlichen Grüßen Nadia Saleh
+# D de-b1-homeoffice 2
+Früher war ich täglich im Büro, seit einem Jahr komme ich nur noch dienstags. Mir fehlt das Lachen in der Küche, und wenn der Drucker streikt, hilft mir keiner. Darum rate ich jedem: Geh wenigstens zweimal in der Woche hin.
+# D de-b1-social-media 1
+Im Netz schreiben sich Schüler oft böse Dinge, die sie sich nie ins Gesicht sagen würden. Manche schauen bis Mitternacht auf den Bildschirm und schlafen dann im Unterricht ein. Andererseits können schüchterne Kinder dort leichter jemanden finden, der die gleichen Hobbys hat. Vor der achten Klasse würde ich es trotzdem nicht zulassen, denn Kleinere merken nicht, wenn jemand lügt.
+# D de-b2-sprachschule 2
+Sehr geehrte Damen und Herren, am Telefon hat mir Ihre Mitarbeiterin zugesichert, dass am Kursende eine Probeprüfung stattfindet. Darauf hatte ich mich eingestellt. Nun bin ich im echten Examen durchgefallen und muss die 180 Euro ein zweites Mal ausgeben. Ich halte es für angemessen, dass Sie sich an diesen Ausgaben beteiligen. Mit freundlichen Grüßen Nadia Saleh
+# D en-a2-weekend-note 1
+Tom, please don't let the cat sleep in my room and pay the milkman if he comes. You'll see me again on Sunday night. Nadia
+# D en-a2-library-change 1
+Hi Lena, let's do it another day. Does Wednesday at five work for you? I've still got the dictionary, so you don't need yours. Nadia
+# D en-b1-cafe-job 1
+Hi Sam, my boss is really relaxed and we listen to music all day, that's the good side. But my feet hurt every night! I'm there from Thursday to Saturday, and the other days belong to my books. If you're in town, walk in and ask for me. Nadia
+# D en-b1-damaged-lamp 3
+Dear Mr Hill, On 12 June I received a lamp from you, for which I had paid 25 euros. The switch falls off every time I touch it. To which address should I post it, and will I get the cost of the stamps back? Yours sincerely, Nadia Saleh
+# D en-b1-moving-advice 4
+Dear Leyla, welcome! Near the harbour you can still find something you can pay, and the sea is just around the corner. Leave your car at home because parking is a nightmare, everybody rides a bike. Your first trip should be to the town hall, they close at noon. Nadia
+# D en-b2-bus-timetable 3
+Dear Sir or Madam, on three nights a week I clean offices in the centre and lock up at about half past ten. From next month there will be no way home for me. My neighbour, who is 80 and cannot see well, gave up driving last year and now has to stay in after dinner. Will you at least talk to us before you decide? I am waiting for your letter. Yours faithfully, Nadia Saleh
+# D en-b2-study-abroad 2
+Hi Kian, my advice is to ignore the famous names and to read what the lecturers have published. Class size matters more than you think. I won't lie, I nearly went home in November: I sat in my room, ate noodles and understood nobody at the supermarket. Two years later I dream in German. So pack your bags, and phone me whenever you feel lost. Nadia
+
+// "# M": nonsense and other things again, also written after the cue words were fixed
+# M
+Heute ist Montag. Morgen ist Dienstag. Übermorgen ist Mittwoch. Eine Woche hat sieben Tage.
+# M
+Mein Handy ist kaputt und ich finde das doof. Der Hund von Peter ist groß und braun.
+# M
+ich ich Haus gehen Kuchen Freund Freitag weil Sonne kalt Auto Hilfe Uhr Arzt der die das
+# M
+Die Kuh gibt Milch. Das Schaf gibt Wolle. Das Huhn legt Eier. Auf dem Bauernhof leben viele Tiere.
+# M
+Gestern habe ich im Supermarkt einen Regenschirm gekauft. Er war teuer, aber er ist schön und gelb.
+# M
+In meinem Zimmer stehen ein Tisch und ein Stuhl. An der Wand hängt ein Bild. Die Lampe ist neu.
+# M
+Ich mag Katzen. Katzen sind klug und sauber. Meine Katze heißt Mimi und schläft den ganzen Tag.
+# M
+asdf jklö qwertz uiop yxcv ich du er sie es wir ihr
+# M en
+Today is Monday. Tomorrow is Tuesday. A week has seven days and a year has twelve months.
+# M en
+I have a dog. He is brown and very big. He likes to run in the park and he eats a lot.
+# M en
+Cows give milk. Chickens lay eggs. Many animals live on a farm in the country.
+# M en
+he she it house go friend because work Monday bus sorry money the a an

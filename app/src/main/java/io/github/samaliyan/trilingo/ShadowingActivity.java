@@ -195,7 +195,7 @@ public final class ShadowingActivity extends Activity {
             try {
                 Store.course(app);
                 Resolver r = Lexicon.resolver();
-                found = OwnWords.matching(copy, words, w -> r.bases(w, lang));
+                found = OwnWords.matching(copy, words, w -> r.forms(w, lang));
             } catch (RuntimeException e) {
                 found = java.util.Collections.emptySet();        // any sentences then, as before
             }
@@ -237,6 +237,7 @@ public final class ShadowingActivity extends Activity {
             out.putStringArrayList("lastWords", new ArrayList<>(last.words));
             out.putIntArray("lastMarks", last.marks);
             out.putString("lastHeard", last.heard);
+            out.putStringArrayList("lastExtra", new ArrayList<>(last.extra));
         }
         out.putLong("seed", seed);
         out.putInt("at", at);
@@ -329,7 +330,8 @@ public final class ShadowingActivity extends Activity {
             ArrayList<String> w = saved.getStringArrayList("lastWords");
             int[] m = saved.getIntArray("lastMarks");
             String h = saved.getString("lastHeard");
-            if (w != null && m != null && h != null && m.length == w.size()) last = new Shadowing.Result(w, m, h);
+            ArrayList<String> x = saved.getStringArrayList("lastExtra");
+            if (w != null && m != null && h != null && m.length == w.size()) last = new Shadowing.Result(w, m, h, x == null ? new ArrayList<>() : x);
         }
         render();
         if (saved == null) sayFirst();
@@ -404,9 +406,9 @@ public final class ShadowingActivity extends Activity {
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
         if (request == SPEECH) listening = false;
-        if (request != SPEECH || result != RESULT_OK || data == null) return;
-        ArrayList<String> heard = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-        if (heard == null) heard = new ArrayList<>();
+        if (request != SPEECH) return;
+        ArrayList<String> heard = Heard.of(this, result, data);
+        if (heard == null) return;                             // nothing heard is no try (not a 0%)
         // the screen was made anew while the recogniser was open: scored once the sentences are read again
         if (!loaded) {
             heardEarly = heard;
@@ -472,6 +474,8 @@ public final class ShadowingActivity extends Activity {
             // counted already (the learner left the app and came back): a good try now counts as said well
             better(at);
             render();
+            // TalkBack does not find the result by itself
+            Feel.say(page.content, !r.judged ? understood(r) : getString(R.string.shadow_score, r.percent, verdict(r)) + ". " + described(queue.get(at).text, r));
             page.scroll.post(() -> page.scroll.scrollTo(0, 0));
             // From Persian: said first, now heard as it should be
             if (fromMeaningHere()) say(false);
@@ -514,7 +518,7 @@ public final class ShadowingActivity extends Activity {
         long now = System.currentTimeMillis();
         boolean any = false;
         for (String w : SkillNotes.distinct(java.util.Arrays.asList(missedBest[sentence].split("\n")), SkillNotes.MAX_PER_SENTENCE)) {
-            Dict.Entry e = SkillNotes.entry(d, w, r.bases(w, lang));
+            Dict.Entry e = SkillNotes.entry(d, w, r.forms(w, lang));
             if (e != null && SkillNotes.note(course, lang, d, Lexicon.nouns(), e, null, Course.SPEAKING, now, Store.notebook(this).isSaved(lang, e.word)) != null) any = true;
         }
         if (any) course.save();
@@ -724,19 +728,27 @@ public final class ShadowingActivity extends Activity {
         return ui.dark ? 0xFFE6B450 : 0xFFA86A00;
     }
 
+    private String verdict(Shadowing.Result r) {
+        int[] verdicts = {R.string.shadow_v0, R.string.shadow_v1, R.string.shadow_v2, R.string.shadow_v3};
+        return getString(verdicts[Shadowing.band(r.percent)]);
+    }
+
+    private String understood(Shadowing.Result r) {
+        return r.heard.isEmpty() ? getString(R.string.shadow_nothing) : getString(R.string.shadow_heard, r.heard);
+    }
+
     /** The score, its verdict, what was heard and the colours' meaning. */
     private void result(LinearLayout c) {
         if (!last.judged) {
             // nothing in the sentence the app can judge ("B2 C1 3a."): what was understood, no score
             TextView heard = ui.text(14, ui.sub, Ui.REGULAR);
-            heard.setText(last.heard.isEmpty() ? getString(R.string.shadow_nothing) : getString(R.string.shadow_heard, last.heard));
+            heard.setText(understood(last));
             c.addView(heard, Page.full(0, ui.dp(14)));
             return;
         }
         int band = Shadowing.band(last.percent);
-        int[] verdicts = {R.string.shadow_v0, R.string.shadow_v1, R.string.shadow_v2, R.string.shadow_v3};
         TextView score = ui.text(22, band >= 2 ? ui.good : band == 1 ? close() : ui.danger, Ui.MEDIUM);
-        score.setText(getString(R.string.shadow_score, last.percent, getString(verdicts[band])));
+        score.setText(getString(R.string.shadow_score, last.percent, verdict(last)));
         score.setContentDescription(score.getText() + ". " + described(queue.get(at).text, last));
         c.addView(score, Page.full(0, ui.dp(4)));
         if (best[at] > last.percent) {
@@ -745,8 +757,13 @@ public final class ShadowingActivity extends Activity {
             c.addView(b, Page.full(0, ui.dp(4)));
         }
         TextView heard = ui.text(14, ui.sub, Ui.REGULAR);
-        heard.setText(last.heard.isEmpty() ? getString(R.string.shadow_nothing) : getString(R.string.shadow_heard, last.heard));
+        heard.setText(understood(last));
         c.addView(heard, Page.full(0, ui.dp(6)));
+        if (!last.extra.isEmpty()) {
+            TextView more = ui.text(14, ui.sub, Ui.REGULAR);
+            more.setText(getString(R.string.shadow_extra, android.text.TextUtils.join(", ", last.extra)));
+            c.addView(more, Page.full(0, ui.dp(6)));
+        }
         // a word left out of the score (the app is not sure how it is said) needs no legend
         if (last.count(Shadowing.RIGHT) + last.count(Shadowing.SKIPPED) < last.words.size()) {
             TextView legend = ui.text(13, ui.sub, Ui.REGULAR);
@@ -806,7 +823,8 @@ public final class ShadowingActivity extends Activity {
         List<String> close = Shadowing.wordsMarked(text, r.marks, Shadowing.CLOSE);
         if (!missed.isEmpty()) d.append(' ').append(getString(R.string.shadow_desc_missed, android.text.TextUtils.join(", ", missed)));
         if (!close.isEmpty()) d.append(' ').append(getString(R.string.shadow_desc_close, android.text.TextUtils.join(", ", close)));
-        if (missed.isEmpty() && close.isEmpty()) d.append(' ').append(getString(R.string.shadow_desc_all));
+        if (!r.extra.isEmpty()) d.append(' ').append(getString(R.string.shadow_extra, android.text.TextUtils.join(", ", r.extra))).append('.');
+        else if (missed.isEmpty() && close.isEmpty()) d.append(' ').append(getString(R.string.shadow_desc_all));
         return d.toString().trim();
     }
 

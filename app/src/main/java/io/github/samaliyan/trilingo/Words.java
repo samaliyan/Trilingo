@@ -169,7 +169,7 @@ final class Words {
      * e.g. "Gift", or neither), so the translation service decides.
      */
     static Lang guessLatin(Words en, Words de, String text) {
-        if (en == null || de == null || text == null || Text.hasPersian(text)) return null;
+        if (en == null || de == null || text == null || Text.persian(text)) return null;
         int onlyEn = 0, onlyDe = 0, words = 0;
         for (String t : Text.clean(text).split("[^A-Za-zÄÖÜäöüß]+")) {
             if (t.length() < 2) continue;

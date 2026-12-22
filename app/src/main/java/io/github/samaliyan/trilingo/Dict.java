@@ -186,7 +186,18 @@ final class Dict {
         String ck = firstKind(cap), lk = firstKind(low);
         if (!ck.equals("noun") && !ck.equals("proper noun")) return false;
         if (FUNCTION.contains(lk)) return !NOUNS.contains(cap.word);
-        if (lang != Lang.EN || !ck.equals("proper noun")) return false;
+        return lang == Lang.EN && (RARE_NAMES.contains(cap.word) || sameMeaning(cap, low));
+    }
+
+    /**
+     * English names much rarer than the small word of the same letters: Nice (Nizza), Job (Hiob), Vote (a people). The
+     * word comes first, then the name. Of the others (May, China, Turkey, Polish) the name comes first, then the word.
+     */
+    private static final java.util.Set<String> RARE_NAMES = new java.util.HashSet<>(java.util.Arrays.asList(
+            "Nice", "Job", "Set", "Lot", "Sound", "Van", "Acre", "Vote", "Pride", "Angle", "Romance", "Creek", "Crow", "Miss"));
+
+    /** Whether two entries share a German translation (Sun, sun: Sonne; Lady, lady: Dame). */
+    private static boolean sameMeaning(Entry cap, Entry low) {
         Lang other = Lang.DE;
         List<Lookup.Sense> a = cap.targets.get(other), b = low.targets.get(other);
         if (a == null || b == null) return false;
@@ -256,7 +267,42 @@ final class Dict {
             if (s == null || s.isEmpty()) return null;
             rs.add(new Lookup.Result(t, s.get(0).terms.get(0), s));
         }
-        return new Lookup(Text.clean(query), lang, rs, SERVICE, now);
+        Lookup l = new Lookup(Text.clean(query), lang, rs, SERVICE, now);
+        Entry twin = twin(query, e);
+        return twin == null ? l : joined(l, twin, null, false, "");
+    }
+
+    /**
+     * The other of two English entries a word typed with its capital may be: the name (Nizza) of Nice, the small word
+     * (Truthahn) of Turkey; null when there is only one, or both mean the same.
+     */
+    private Entry twin(String query, Entry e) {
+        String w = clean(query);
+        if (lang != Lang.EN || w.length() < 2 || !Character.isUpperCase(w.charAt(0)) || !Character.isLowerCase(w.charAt(1))) return null;
+        Entry cap = exact(w), low = exact(w.toLowerCase(Locale.ROOT));
+        return cap == null || low == null || sameMeaning(cap, low) ? null : e == cap ? low : cap;
+    }
+
+    /**
+     * A lookup with the senses of another entry (of one word kind, null: all) before or after its own: Stand: stand ·
+     * to stand. The lookup itself when that says nothing new. {@code base}: the base form to name.
+     */
+    static Lookup joined(Lookup l, Entry b, String kind, boolean first, String base) {
+        List<Lookup.Result> rs = new ArrayList<>();
+        for (Lookup.Result x : l.results) {
+            List<Lookup.Sense> more = new ArrayList<>(), bs = b.targets.get(x.lang);
+            if (bs != null) for (Lookup.Sense s : bs) if (kind == null || s.pos.equals(kind)) more.add(s);
+            if (more.isEmpty()) return l;
+            // the entry already gives the meaning (lass: let, as lassen)
+            for (Lookup.Sense s : x.senses) if (s.pos.equals(more.get(0).pos) && s.terms.contains(more.get(0).terms.get(0))) return l;
+            List<Lookup.Sense> senses = new ArrayList<>();
+            if (first) senses.addAll(more);
+            senses.addAll(x.senses);
+            if (!first) senses.addAll(more);
+            while (senses.size() > MAX_POS + 1) senses.remove(senses.size() - 1);
+            rs.add(new Lookup.Result(x.lang, senses.get(0).terms.get(0), senses));
+        }
+        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, base, l.sense);
     }
 
     /** "Haus, Gebäude · خانه" — a short summary for lists (the back of a flashcard). */
@@ -310,22 +356,10 @@ final class Dict {
         int r = words == null ? -1 : words.rank(lemma);
         String k = d.firstKind(e);
         boolean first = r >= 0 && (r < 100 || r < 1000 && (k.equals("noun") || k.equals("proper noun") || k.equals("verb")));
-        List<Lookup.Result> rs = new ArrayList<>();
-        for (Lookup.Result x : l.results) {
-            List<Lookup.Sense> verb = new ArrayList<>();
-            List<Lookup.Sense> bs = b.targets.get(x.lang);
-            if (bs != null) for (Lookup.Sense s : bs) if (s.pos.equals("verb")) verb.add(s);
-            if (verb.isEmpty()) return l;
-            // the entry already gives the verb's meaning (lass: let, as lassen)
-            for (Lookup.Sense s : x.senses) if (s.pos.equals("verb") && s.terms.contains(verb.get(0).terms.get(0))) return l;
-            List<Lookup.Sense> senses = new ArrayList<>();
-            if (first) senses.addAll(verb);
-            senses.addAll(x.senses);
-            if (!first) senses.addAll(verb);
-            while (senses.size() > MAX_POS + 1) senses.remove(senses.size() - 1);
-            rs.add(new Lookup.Result(x.lang, senses.get(0).terms.get(0), senses));
-        }
-        return new Lookup(l.query, l.source, rs, l.service, l.time, l.suggestion, first ? b.word : l.baseForm, l.sense);
+        // a German noun typed with its capital is the noun (die Fahrt, die Tat, der Stand); only the forms nobody
+        // means as a noun (Habe, Hast, Muss at the start of a sentence) are the verb's
+        if (d.lang == Lang.DE && k.equals("noun") && e.word.equals(q) && Character.isUpperCase(q.charAt(0)) && e.rank >= 100) first = false;
+        return joined(l, b, "verb", first, first ? b.word : l.baseForm);
     }
 
     /** The word is in the dictionary and every kind it has is one of {@code kinds} (uns: only a pronoun). */
@@ -523,21 +557,45 @@ final class Dict {
             String alt = "آ" + q.substring(1);
             if (!en.persianMain(q) && !de.persianMain(q) && (en.persianMain(alt) || de.persianMain(alt))) q = alt;
         }
-        List<Entry> e = en.fromPersian(q), d = de.fromPersian(q);
+        // a verb (نگاه کردن) means a verb: the words that have it as one first (ansehen, not Blick)
+        boolean verb = PersianVerbs.isVerbInfinitive(q);
+        Entry other = null;
+        List<Entry> e = verbsFirst(en.fromPersian(q), q, verb), d = verbsFirst(de.fromPersian(q), q, verb);
         if (e.isEmpty() && d.isEmpty()) return null;
-        boolean paired = true;
+        // only one language has a verb for it: the other one through that verb
+        if (verb && !e.isEmpty() && !d.isEmpty() && verbOf(e.get(0), q) != verbOf(d.get(0), q)) {
+            if (verbOf(e.get(0), q)) d = new ArrayList<>();
+            else e = new ArrayList<>();
+        }
         if (!e.isEmpty() && !d.isEmpty()) {
             // English and German from the same meaning (کرم: cream and Sahne, not cream and Wurm; من: my and
-            // mein, not my and ich); when none of the best agree, German as the best English word's translation
+            // mein, not my and ich)
             int[] p = samePair(e, d);
             if (p != null) {
                 e = front(e, p[0]);
                 d = front(d, p[1]);
-            } else paired = false;
+            } else {
+                // none of the best agree: the word whose main meaning it is decides, with its translation (یکشنبه:
+                // Sonntag, Sunday; not Sun); then a noun before other kinds (همسایه: Nachbar, not neighboring)
+                Entry e0 = e.get(0), d0 = d.get(0);
+                int pe = place(e0, q), pd = place(d0, q);
+                boolean german = pd < pe || pd == pe && kindOrder(d0, q) < kindOrder(e0, q);
+                // the other word is another meaning (رد: Ablehnung; Spur), shown after it in both languages
+                if ((german ? pe : pd) < 10) other = german ? e0 : d0;
+                if (german) e = new ArrayList<>();
+                else d = new ArrayList<>();
+            }
         }
         // one side missing: the translation of the other side's best word (same word type)
-        List<Lookup.Sense> enS = e.isEmpty() ? viaOther(d.get(0), Lang.EN) : group(e);
-        List<Lookup.Sense> deS = d.isEmpty() || !paired ? viaOther(e.get(0), Lang.DE) : group(d);
+        List<Lookup.Sense> enS = e.isEmpty() ? viaOther(d.get(0), Lang.EN, q) : group(e, q);
+        List<Lookup.Sense> deS = d.isEmpty() ? viaOther(e.get(0), Lang.DE, q) : group(d, q);
+        if (other != null) {
+            Lookup.Sense s = senseWith(other, q);
+            List<Lookup.Sense> own = new ArrayList<>(), via = viaOther(other, d.isEmpty() ? Lang.EN : Lang.DE, q);
+            own.add(new Lookup.Sense(s == null ? "" : s.pos, java.util.Collections.singletonList(other.word)));
+            enS = plus(enS, d.isEmpty() ? via : own);
+            deS = plus(deS, d.isEmpty() ? own : via);
+        }
         if (enS.isEmpty() || deS.isEmpty()) return null;
         List<Lookup.Result> rs = new ArrayList<>();
         rs.add(new Lookup.Result(Lang.EN, enS.get(0).terms.get(0), enS));
@@ -545,13 +603,85 @@ final class Dict {
         return new Lookup(Text.clean(query), Lang.FA, rs, SERVICE, now);
     }
 
-    /** Words grouped by their word type ("noun: house, home"), in the order found. */
-    private static List<Lookup.Sense> group(List<Entry> es) {
+    private static final List<String> KINDS = java.util.Arrays.asList("noun", "verb", "adjective", "adverb", "pronoun", "determiner");
+
+    private static int kindOrder(Entry e, String fa) {
+        Lookup.Sense s = senseWith(e, fa);
+        int i = s == null ? -1 : KINDS.indexOf(s.pos);
+        return i < 0 ? KINDS.size() : i;
+    }
+
+    /** The senses with the first one of {@code more} added: to the sense of its kind, else as the last sense. */
+    private static List<Lookup.Sense> plus(List<Lookup.Sense> senses, List<Lookup.Sense> more) {
+        if (senses.isEmpty() || more.isEmpty()) return senses;
+        Lookup.Sense m = more.get(0);
+        List<Lookup.Sense> out = new ArrayList<>();
+        boolean in = false;
+        for (Lookup.Sense s : senses) {
+            if (!in && s.pos.equals(m.pos)) {
+                List<String> terms = new ArrayList<>(s.terms.subList(0, Math.min(MAX_TERMS, s.terms.size())));
+                if (!s.terms.contains(m.terms.get(0))) terms.add(m.terms.get(0));
+                out.add(new Lookup.Sense(s.pos, terms));
+                in = true;
+            } else out.add(s);
+        }
+        if (!in && out.size() <= MAX_POS) out.add(new Lookup.Sense(m.pos, new ArrayList<>(m.terms.subList(0, Math.min(2, m.terms.size())))));
+        return out;
+    }
+
+    /** The one-word infinitives among the Persian meanings (نواختن, برداشتن), each once. */
+    java.util.Set<String> persianVerbs() {
+        java.util.Set<String> out = new java.util.LinkedHashSet<>();
+        for (List<Entry> es : byKey.values()) for (Entry e : es) {
+            List<Lookup.Sense> ss = e.targets.get(Lang.FA);
+            if (ss != null) for (Lookup.Sense s : ss) for (String t : s.terms)
+                if (t.endsWith("ن") && !t.contains(" ") && PersianVerbs.isVerbInfinitive(t)) out.add(t);
+        }
+        return out;
+    }
+
+    /** The entry's Persian meaning that has the term (nehmen: verb گرفتن), or its first one. */
+    static Lookup.Sense senseWith(Entry e, String fa) {
+        List<Lookup.Sense> ss = e.targets.get(Lang.FA);
+        if (ss == null || ss.isEmpty()) return null;
+        String key = persianKey(fa).replace(" ", "");
+        for (Lookup.Sense s : ss) for (String t : s.terms) if (persianKey(t).replace(" ", "").equals(key)) return s;
+        return ss.get(0);
+    }
+
+    /**
+     * Where the term stands among an entry's Persian meanings: 0 its main one, 10 the first of its second meaning;
+     * higher when only the letters are the same (بهمن, the avalanche, and به من, me).
+     */
+    private static int place(Entry e, String fa) {
+        List<Lookup.Sense> ss = e.targets.get(Lang.FA);
+        String key = persianKey(fa);
+        if (ss != null) for (int s = 0; s < ss.size(); s++) {
+            List<String> terms = ss.get(s).terms;
+            for (int t = 0; t < terms.size(); t++) if (persianKey(terms.get(t)).equals(key)) return 10 * s + t;
+        }
+        return 1000;
+    }
+
+    private static boolean verbOf(Entry e, String fa) {
+        Lookup.Sense s = senseWith(e, fa);
+        return s != null && s.pos.equals("verb");
+    }
+
+    private static List<Entry> verbsFirst(List<Entry> es, String fa, boolean verb) {
+        if (!verb || es.size() < 2) return es;
+        List<Entry> out = new ArrayList<>();
+        for (Entry e : es) if (verbOf(e, fa)) out.add(e);
+        for (Entry e : es) if (!verbOf(e, fa)) out.add(e);
+        return out;
+    }
+
+    /** Words grouped by the word type they have the Persian term as ("noun: house, home"), in the order found. */
+    private static List<Lookup.Sense> group(List<Entry> es, String fa) {
         Map<String, List<String>> byPos = new LinkedHashMap<>();
         for (Entry x : es) {
-            List<Lookup.Sense> fa = x.targets.get(Lang.FA);
-            String pos = fa == null || fa.isEmpty() ? "" : fa.get(0).pos;
-            List<String> t = byPos.computeIfAbsent(pos, k -> new ArrayList<>());
+            Lookup.Sense s = senseWith(x, fa);
+            List<String> t = byPos.computeIfAbsent(s == null ? "" : s.pos, k -> new ArrayList<>());
             if (t.size() < MAX_TERMS && byPos.size() <= MAX_POS && !t.contains(x.word)) t.add(x.word);
         }
         List<Lookup.Sense> out = new ArrayList<>();
@@ -587,8 +717,13 @@ final class Dict {
         return out;
     }
 
-    private static List<Lookup.Sense> viaOther(Entry e, Lang want) {
-        List<Lookup.Sense> s = e.targets.get(want);
-        return s == null ? new ArrayList<>() : s;
+    /** The entry's translations into the other language, those of the kind it has the Persian term as first. */
+    private static List<Lookup.Sense> viaOther(Entry e, Lang want, String fa) {
+        List<Lookup.Sense> all = e.targets.get(want), out = new ArrayList<>();
+        if (all == null) return out;
+        Lookup.Sense with = senseWith(e, fa);
+        for (Lookup.Sense s : all) if (with != null && s.pos.equals(with.pos)) out.add(s);
+        for (Lookup.Sense s : all) if (!out.contains(s)) out.add(s);
+        return out;
     }
 }

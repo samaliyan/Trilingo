@@ -25,16 +25,45 @@ final class SentenceCheck {
     /** The most characters sent to LanguageTool in one request (its free service takes more; a margin). */
     static final int PART = 6000;
 
-    /** What the check found; {@code partial}: LanguageTool could not be reached, only the app's own rules. */
+    /**
+     * What the check found; {@code partial}: LanguageTool did not check (all of) it, only the app's own rules did;
+     * {@code busy}: not because the phone is offline, but because the service refused (too many requests).
+     */
     static final class Checked {
         final List<Exercises.Issue> issues;
-        final boolean partial;
+        final boolean partial, busy;
+        /** LanguageTool's own findings, before the app's were added. */
+        private final List<Exercises.Issue> online;
 
-        Checked(List<Exercises.Issue> issues, boolean partial) {
+        Checked(List<Exercises.Issue> issues, boolean partial, boolean busy, List<Exercises.Issue> online) {
             this.issues = issues;
             this.partial = partial;
+            this.busy = busy;
+            this.online = online;
         }
     }
+
+    /**
+     * After a correction was tapped: the text it makes and what is left of the service's findings, so {@link #run}
+     * for that text needs no request while mistakes are left (ten corrections made eleven requests in a few
+     * seconds, and the service refuses then). The last correction has the whole text checked again.
+     */
+    private static final class Left {
+        final String text;
+        final Lang lang;
+        final List<Exercises.Issue> online;
+        final boolean partial, busy;
+
+        Left(Checked got, String s, Lang l, Exercises.Issue fixed, String r) {
+            text = OnlineCheck.fixed(s, fixed, r);
+            lang = l;
+            online = OnlineCheck.left(s, got.online, fixed, r);
+            partial = got.partial;
+            busy = got.busy;
+        }
+    }
+
+    private static volatile Left left;
 
     /**
      * Checks {@code s} (call it away from the main thread: it waits for the network and the dictionary). Null
@@ -42,8 +71,17 @@ final class SentenceCheck {
      * partial when only some of the text (or none) was checked online.
      */
     static Checked run(Context app, String s, Lang l) {
+        LearnerCheck.Words w = l == Lang.DE ? words(app) : null;
+        List<Exercises.Issue> ours = LearnerCheck.check(s, l, w);
+        Left known = left;
+        left = null;
+        if (known != null && known.lang == l && known.text.equals(s)) {
+            List<Exercises.Issue> all = LearnerCheck.merge(s, known.online, ours, l, w);
+            if (!all.isEmpty()) return new Checked(all, known.partial, known.busy, known.online);
+        }
         List<Exercises.Issue> lt = new ArrayList<>();
-        boolean failed = false;
+        boolean failed = false, busy = false;
+        String code = OnlineCheck.code(s, l);
         List<Integer> starts = TextChunks.starts(s, PART);
         // after a failure no more requests: offline or too many checks, the next part would fail the same way;
         // the parts already checked keep their results
@@ -51,9 +89,10 @@ final class SentenceCheck {
             String part = TextChunks.part(s, starts, k);
             List<Exercises.Issue> found;
             try {
-                found = Exercises.parseCheck(Net.post(Exercises.checkUrl(), Exercises.checkBody(part, l)));
+                found = Exercises.parseCheck(Net.post(Exercises.checkUrl(), Exercises.checkBody(part, code)));
             } catch (java.io.IOException | RuntimeException e) {
                 found = null;
+                busy = OnlineCheck.busy(e);
             }
             if (found == null) {
                 failed = true;
@@ -62,21 +101,26 @@ final class SentenceCheck {
                 for (Exercises.Issue i : found) lt.add(i.at(i.offset + at));
             }
         }
-        // the app's own rules for the mistakes learners make most (they need the built-in dictionary)
-        LearnerCheck.Words w = null;
-        if (l == Lang.DE) {
-            java.util.concurrent.CountDownLatch loaded = new java.util.concurrent.CountDownLatch(1);
-            Lexicon.load(app, loaded::countDown);
-            try {
-                loaded.await(20, java.util.concurrent.TimeUnit.SECONDS);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-            if (Lexicon.dict(Lang.DE) != null) w = LearnerCheck.words(Lexicon.dict(Lang.DE), Lexicon.nouns());
+        if (l == Lang.EN) lt = OnlineCheck.english(s, lt);
+        if (failed && !busy && lt.isEmpty() && ours.isEmpty()) return null;
+        return new Checked(LearnerCheck.merge(s, lt, ours, l, w), failed, busy, lt);
+    }
+
+    /** What the app's own German rules need: the built-in dictionary (waits for it); null if it cannot be read. */
+    private static LearnerCheck.Words words(Context app) {
+        java.util.concurrent.CountDownLatch loaded = new java.util.concurrent.CountDownLatch(1);
+        Lexicon.load(app, loaded::countDown);
+        try {
+            loaded.await(20, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
-        List<Exercises.Issue> ours = LearnerCheck.check(s, l, w);
-        if (failed && lt.isEmpty()) return ours.isEmpty() ? null : new Checked(ours, true);
-        return new Checked(LearnerCheck.merge(s, lt, ours, l, w), failed);
+        return Lexicon.dict(Lang.DE) == null ? null : LearnerCheck.words(Lexicon.dict(Lang.DE), Lexicon.nouns());
+    }
+
+    /** Why a check is {@code partial}: the service is busy, or else {@code offline} (a string of the screen's own). */
+    static String why(Context c, Checked got, int offline) {
+        return c.getString(!got.busy ? offline : got.issues.isEmpty() ? R.string.check_busy_none : R.string.check_busy);
     }
 
     /** Takes a correction: the text with {@code replacement} for the mistake (the screen then checks again). */
@@ -90,9 +134,8 @@ final class SentenceCheck {
     }
 
     /** Shows the results under {@code results}, as the Check screen does. */
-    static void show(Activity a, Ui ui, LinearLayout results, String s, Lang l, List<Exercises.Issue> issues, Fixer fixer,
-                     Current current) {
-        new Shown(a, ui, results).show(s, l, issues, fixer, current);
+    static void show(Activity a, Ui ui, LinearLayout results, String s, Lang l, Checked got, Fixer fixer, Current current) {
+        new Shown(a, ui, results).show(s, l, got, fixer, current);
     }
 
     /** A line of text under the results (a check that failed, or offline). */
@@ -144,10 +187,14 @@ final class SentenceCheck {
         }
     }
 
-    void show(String s, Lang l, List<Exercises.Issue> issues, Fixer fixer, Current current) {
+    void show(String s, Lang l, Checked got, Fixer fixer, Current current) {
         int green = ui.dark ? 0xFF4ADE80 : 0xFF15803D;
+        List<Exercises.Issue> issues = got.issues;
         if (issues.isEmpty()) {
-            note(getString(R.string.check_ok), green);
+            if (got.partial) return;                         // not checked in full: the screen says why, nothing is "right"
+            // for Persian the service has a handful of rules and the app none: finding nothing says little
+            if (l == Lang.FA) note(getString(R.string.check_ok_persian), ui.sub);
+            else note(getString(R.string.check_ok), green);
             // the sentence, right as it is: hear how it sounds
             if (Speech.canSpeak(l)) {
                 TextView said = ui.text(16, ui.text, Ui.REGULAR);
@@ -215,7 +262,10 @@ final class SentenceCheck {
                     TextView chip = ui.pill(r, false);
                     chip.setAllCaps(false);
                     chip.setContentDescription(getString(R.string.use_fix, r));
-                    chip.setOnClickListener(v -> fixer.fix(i, r));
+                    chip.setOnClickListener(v -> {
+                        left = new Left(got, s, l, i, r);
+                        fixer.fix(i, r);
+                    });
                     fixes.addView(chip);
                 }
                 c.addView(fixes, Page.full(ui.dp(8), 0));

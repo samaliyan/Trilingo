@@ -30,7 +30,10 @@ final class WordSheet {
     private WordSheet() {
     }
 
-    /** The word's dictionary form and its entry: "trinke" → trinken, "Kollegen" → Kollege; null when none. */
+    /**
+     * The word's dictionary form and its entry: "trinke" → trinken, "Kollegen" → Kollege; null when none, also when
+     * only the last part of a compound is known (Gesundheitsamt is no "Amt": see {@link Resolver#lastPart}).
+     */
     static Lookup find(String word, Lang lang, long now) {
         Lookup l = Lexicon.dictionary(word, lang, true, now);
         if (l != null) return l;
@@ -41,15 +44,35 @@ final class WordSheet {
             if (l != null && lang == Lang.EN) return l;
         }
         Lookup cap = l;
-        for (String b : Lexicon.resolver().bases(word, lang)) {
+        for (String b : Lexicon.resolver().forms(word, lang)) {
             l = Lexicon.dictionary(b, lang, true, now);
             if (l != null) return l;
         }
-        if (!low.equals(word)) for (String b : Lexicon.resolver().bases(low, lang)) {
+        if (!low.equals(word)) for (String b : Lexicon.resolver().forms(low, lang)) {
             l = Lexicon.dictionary(b, lang, true, now);
             if (l != null) return l;
         }
         return cap;
+    }
+
+    /**
+     * The dictionary form of a word the built-in dictionary has no entry for, to look up online: the infinitive or
+     * the noun it is surely a form of (heruntergefallen → herunterfallen), else the word itself.
+     */
+    private static String unlisted(String word, Lang lang) {
+        if (lang != Lang.DE) return word;
+        List<String> f = Lexicon.resolver().forms(word, lang);
+        return f.isEmpty() ? word : f.get(0);
+    }
+
+    /** "das Amt – office" for Gesundheitsamt, or null. */
+    static String lastPart(String word) {
+        Resolver.LastPart p = Lexicon.resolver().lastPart(word);
+        Lookup l = p == null ? null : Lexicon.dictionary(p.base, Lang.DE, true, 0);
+        Nouns.Info n = p == null || Lexicon.nouns() == null ? null : Lexicon.nouns().exact(p.base);
+        if (l == null) return null;
+        String summary = Notebook.summary(l);
+        return (n == null ? "" : n.articles() + " ") + p.base + (summary.isEmpty() ? "" : " – " + summary.replace("\n", " · "));
     }
 
     /** What a story adds to a tapped word: its sentence's translation, the story's own key words, Play from here. */
@@ -106,14 +129,14 @@ final class WordSheet {
     static void show(Activity a, Ui ui, String word, Lang lang, String folder, Extra extra) {
         long now = System.currentTimeMillis();
         Lookup l = find(word, lang, now);
-        String base = l == null ? word : l.query;
+        String base = l == null ? unlisted(word, lang) : l.query;
         if (lang == Lang.DE && l != null) base = Lexicon.germanCase(base);
         String meaning = extra != null && extra.meaning != null ? extra.meaning : l == null ? "" : Notebook.summary(l);
         if (meaning.isEmpty() && extra != null) {
             // not in the dictionary: the story's own key word (a name of a place, a word of the series)
             String g = extra.glossary.get(Stories.glossaryKey(word));
             if (g == null && l != null) g = extra.glossary.get(Stories.glossaryKey(l.query));
-            if (g == null) for (String b : Lexicon.resolver().bases(word, lang)) {
+            if (g == null) for (String b : Lexicon.resolver().forms(word, lang)) {
                 g = extra.glossary.get(Stories.glossaryKey(b));
                 if (g != null) break;
             }
@@ -148,6 +171,16 @@ final class WordSheet {
         m.setPadding(ui.dp(22), ui.dp(4), ui.dp(22), ui.dp(12));
         m.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         content.addView(m, Page.full());
+        // a compound of which the dictionary has the last part only: said as that, the word itself is looked up
+        String part = l == null && lang == Lang.DE ? lastPart(word) : null;
+        if (part != null) {
+            TextView c = ui.text(15, ui.sub, Ui.REGULAR);
+            c.setText(a.getString(R.string.sheet_contains, part));
+            c.setLineSpacing(0, 1.2f);
+            Ui.bidi(c);
+            c.setPadding(ui.dp(22), 0, ui.dp(22), ui.dp(12));
+            content.addView(c, Page.full());
+        }
         if (lookUp) {
             // not in the built-in dictionary (a word from the news, a rare form): the translation service, here
             int service = new Store(a).service();
@@ -538,7 +571,7 @@ final class WordSheet {
                         appendArticle(b, parts[i], articleColor(ui, parts[i]));
                     }
                 }
-                b.append(' ').append(n.noun);
+                b.append(' ').append(n.afterArticle(n.noun));
                 String pl = n.pluralOnly ? "" : n.pluralsShown();
                 if (!pl.isEmpty()) {
                     b.append("   ·   ").append(a.getString(R.string.plural)).append(": ");

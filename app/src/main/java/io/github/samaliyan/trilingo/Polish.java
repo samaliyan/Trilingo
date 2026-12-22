@@ -2159,14 +2159,17 @@ final class Polish {
             if (first != null && !Text.hasPersian(main) && !listed(r.senses, main)) main = first;
             // the dictionary's spelling of the same word (واقعا → واقعاً)
             if (fa != null) for (Lookup.Sense s : fa) for (String t : s.terms) if (same(t, main)) main = t;
-            if (first != null && !same(first, main) && !listed(fa, main)
+            if (first != null && !same(first, main) && !listed(fa, main) && !(faKey(first) + " ").endsWith(" " + faKey(main) + " ")
                     // the service lists the dictionary's word too; or it gave no list at all and its word is an
                     // order (go → برو), or German went through English and lost its meaning: a verb (anziehen →
                     // put on → قرار دادن), or a word whose English is the dictionary's too (Tisch → table → جدول).
                     // Otherwise the service's word stays: the dictionary's first word may be another meaning
                     // (Termin → appointment → قرار ملاقات, not the date خرما; Strom → electricity → برق, not جریان).
+                    // And only when it goes with the other translation shown: verlegen (embarrassed · خجالت زده) does not
+                    // become گم کردن, "to lose", nor row (rudern · پارو زدن) ردیف. Nor a word that is the end of the
+                    // dictionary's (lieben: دوست داشتن, not خیلی دوست داشتن).
                     && (listed(r.senses, first) || r.senses.isEmpty() && (infinitive(fa.get(0), first) && !main.endsWith("ن")
-                    || l.source == Lang.DE && (germanVerb(l.query, fa) || sameEnglish(l, e))))) main = first;
+                    || l.source == Lang.DE && (germanVerb(l.query, fa) || sameEnglish(l, e)))) && goesWith(l, e, first, main)) main = first;
             // A poor Persian answer (no word kinds, or fewer than the other translation has) whose word is none
             // of the dictionary's, while the other translation agrees with the dictionary: the service went
             // astray (gleich → حتی, "even"; its English "same · like · immediately" is the dictionary's gleich).
@@ -2176,7 +2179,7 @@ final class Polish {
             if (fa != null && !fa.isEmpty() && poor(l, r, e) && !listed(r.senses, main) && !near(fa, main) && agrees(l, e)
                     && !throughOther(l, e, main)) {
                 String best = dictWord(l, e, fa, main);
-                if (best != null) main = best;
+                if (best != null && goesWith(l, e, best, main)) main = best;
             }
             // The Persian word is the dictionary's word of another kind than the other translation was given as
             // (einen → "a", a determiner, but Persian متحد کردن, the dictionary's verb "unite"): the dictionary's
@@ -2187,7 +2190,8 @@ final class Polish {
             if (k != null && !listedAs(fa, main, k) && listedOtherKind(fa, main, k) && !firstKind(l, e, fa, main)) {
                 for (Lookup.Sense s : fa) {
                     if (kind(s).equals(k) && !s.terms.isEmpty()) {
-                        main = s.terms.get(0);
+                        // (Achtung · attention keeps توجه, which the dictionary only has as the call "Achtung!")
+                        if (goesWith(l, e, s.terms.get(0), main)) main = s.terms.get(0);
                         break;
                     }
                 }
@@ -2216,7 +2220,7 @@ final class Polish {
         // conjunction; the verb "trennen" is a rare meaning)
         if (e != null && l.source == Lang.DE && !main.endsWith("ن") && e.word.equalsIgnoreCase(Text.clean(l.query))
                 && Text.clean(l.query).toLowerCase(Locale.ROOT).endsWith("n")
-                && !(listed(e.targets.get(Lang.FA), main) && !otherIsVerb(l, e))) {
+                && !(listed(e.targets.get(Lang.FA), main) && !otherIsVerb(l, e)) && !noVerb(l, r, e, main)) {
             List<Lookup.Sense> fa = e.targets.get(Lang.FA);
             if (fa != null) for (Lookup.Sense s : fa) {
                 if (s.pos == null || !s.pos.toLowerCase(Locale.ROOT).startsWith("verb")) continue;
@@ -2247,10 +2251,139 @@ final class Polish {
             if (inf != null && (verb || r.senses.isEmpty())) {
                 // an order for a German noun (Schloss → lock → "قفل کن"): the dictionary's noun, not "قفل کردن"
                 noun = nounFor(l, e, inf);
-                return noun != null ? noun : inf;
+                if (noun != null) return noun;
+                // a request is one in Persian too (Help me → به من کمک کن)
+                if (verb || verbAsked(l)) return inf;
             }
         }
         return main;
+    }
+
+    /** The words an English verb of two or three words ends in (turn on, look forward to): not "me", "it", "again". */
+    private static final java.util.Set<String> PARTICLES = new java.util.HashSet<>(java.util.Arrays.asList((
+            "up on off out in down away back over through along around about into after for with to of at by forward "
+            + "apart across aside behind upon ahead together").split(" ")));
+    /** German words that make a text a sentence or a request, though it ends in an infinitive (bitte warten, wir gehen). */
+    private static final java.util.Set<String> SENTENCE = new java.util.HashSet<>(java.util.Arrays.asList((
+            "bitte ich du er sie es wir ihr man mich dich mir dir uns euch ihnen ihm mal doch lass lasst lassen und wer was wo "
+            + "wann wie warum").split(" ")));
+
+    /**
+     * Whether the typed text names a verb, so its translation is an infinitive (warten → صبر کردن, although the
+     * service says "wait!"): one word that is no German order (warte), "to" + verb, an English verb with its particle
+     * (turn on), a German phrase that ends in the infinitive (Tür öffnen). A request or a sentence is none: Help me,
+     * Open the door, Bitte warten, Sie müssen warten. An English one written with a capital is a request.
+     */
+    private boolean verbAsked(Lookup l) {
+        String q = Text.withoutMarks(Text.clean(l.query)), low = q.toLowerCase(Locale.GERMAN);
+        String[] w = low.split(" ");
+        if (l.source == Lang.EN) {
+            if (w.length == 1 || w[0].equals("to")) return true;
+            String base = EnglishVerbs.knownLemma(w[0]);
+            if (Character.isUpperCase(q.charAt(0)) || base != null && !w[0].equals(base)) return false;
+            for (int i = 1; i < w.length; i++) if (!PARTICLES.contains(w[i])) return false;
+            return true;
+        }
+        if (l.source != Lang.DE) return false;
+        String last = w[w.length - 1];
+        // (a noun may get an order through English; Warte, Komm with a capital are orders themselves)
+        if (w.length == 1) return germanVerb(last) || Character.isUpperCase(q.charAt(0)) && (deDict != null && deDict.exact(q) != null
+                || !germanVerb(low + "n") && !germanVerb(low + "en"));
+        if (!germanVerb(last)) return false;
+        String[] typed = q.split(" ");
+        for (int i = 0; i < w.length - 1; i++) {
+            // a pronoun or bitte; a verb of its own (Können Sie helfen, geh schlafen), but not another infinitive
+            // (einkaufen gehen), an article or a noun
+            if (SENTENCE.contains(w[i])) return false;
+            String v = GermanVerbs.knownLemma(w[i]);
+            if (v != null && (GermanVerbs.isModal(v) || !germanVerb(w[i]) && Character.isLowerCase(typed[i].charAt(0))
+                    && !w[i].matches("(m|d|s)?ein(e|en|er|em|es)?"))) return false;
+        }
+        return true;
+    }
+
+    /** A German infinitive: written like one and known as a verb (not Boden, Segen). */
+    private boolean germanVerb(String low) {
+        if (!GermanVerbs.isInfinitive(low)) return false;
+        if (GermanVerbs.isKnownForm(low)) return true;
+        Dict.Entry e = deDict == null ? null : deDict.exact(low);
+        List<Lookup.Sense> en = e == null ? null : e.targets.get(Lang.EN);
+        return en != null && !en.isEmpty() && kind(en.get(0)).startsWith("verb");
+    }
+
+    /**
+     * The Persian word is right as no verb (verlegen · embarrassed: خجالت زده): one of the dictionary's own words of
+     * another kind, unless the dictionary knows the other translation as a verb; or listed by the service as a kind
+     * that the other translation has and the dictionary knows for the typed word (شرمنده, an adjective). Or the
+     * other translation is a pronoun (sein · his: او, not بودن).
+     */
+    private boolean noVerb(Lookup l, Lookup.Result r, Dict.Entry e, String main) {
+        Lookup.Result o = other(l);
+        List<Lookup.Sense> fa = e.targets.get(Lang.FA);
+        if (o == null || fa == null) return false;
+        Dict.Entry oe = enDict == null || o.lang != Lang.EN ? null : enDict.exact(Text.clean(o.text).toLowerCase(Locale.ROOT));
+        List<Lookup.Sense> own = oe == null ? null : oe.targets.get(Lang.FA);
+        if (own != null && !own.isEmpty() && kind(own.get(0)).matches("pronoun|determiner")) return true;
+        if (listedText(e.targets.get(o.lang), o.text)) return false;
+        for (Lookup.Sense s : fa) if (!kind(s).startsWith("verb") && hasTerm(java.util.Collections.singletonList(s), main)) return true;
+        String k = otherKind(l, e);
+        if (k == null || k.startsWith("verb") || !listedAs(r.senses, main, k)) return false;
+        for (Lookup.Sense s : fa) if (kind(s).equals(k)) return true;
+        return false;
+    }
+
+    /**
+     * Whether the dictionary's Persian word {@code first} belongs to the other translation on screen, better than the
+     * service's word {@code main} does, which the typed word's entry lacks: the other word's own entry lists it
+     * (Tisch · table: میز). When that entry has neither, the typed word's entry must have the other word, and the
+     * Persian one as the first of the same kind (anziehen · put on: پوشیدن); an English word, which the service
+     * translates straight into Persian, also the German one as the first (not fall · Sturz: پاییز).
+     */
+    private boolean goesWith(Lookup l, Dict.Entry e, String first, String main) {
+        Lookup.Result o = other(l);
+        if (o == null || Text.clean(o.text).isEmpty()) return true;
+        Dict od = o.lang == Lang.EN ? enDict : deDict;
+        String word = Text.clean(o.text), base = o.lang == Lang.EN ? EnglishVerbs.knownLemma(word) : GermanVerbs.knownLemma(word);
+        List<Lookup.Sense> words = e.targets.get(o.lang), fa = e.targets.get(Lang.FA);
+        // (muss: müssen)
+        for (String w : base == null || base.equals(word) ? new String[]{word} : new String[]{word, base}) {
+            Dict.Entry oe = od == null ? null : od.find(w);
+            List<Lookup.Sense> list = oe == null ? null : oe.targets.get(Lang.FA);
+            if (hasTerm(list, first)) return true;
+            if (hasTerm(list, main) && (l.source != Lang.DE || sameMeaning(words, fa, list, w, main))) return false;
+            if (words != null && fa != null) for (Lookup.Sense s : words)
+                for (String t : l.source == Lang.DE || s.terms.isEmpty() ? s.terms : s.terms.subList(0, 1)) if (sameText(t, w))
+                    for (Lookup.Sense p : fa) if (kind(p).equals(kind(s)) && !p.terms.isEmpty() && same(p.terms.get(0), first)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * Whether an English word's own Persian word may stand for the German word typed. Not when it belongs to another
+     * meaning of the English word (Ufer · bank: بانک; dauern · last: آخرین; Etage · floor: کف): the German entry lists
+     * the English word, and has Persian words of that kind, none of which is near it. When the two entries share
+     * another word, that one is better than the first (bringen · take: بردن, not آوردن).
+     */
+    private static boolean sameMeaning(List<Lookup.Sense> words, List<Lookup.Sense> fa, List<Lookup.Sense> list, String word, String main) {
+        // (Achtung · attention keeps توجه, which the entry has only as the call "Achtung!")
+        if (words == null || fa == null || listed(fa, main)) return true;
+        boolean other = false;
+        for (Lookup.Sense s : words) {
+            if (!listedText(java.util.Collections.singletonList(s), word)) continue;
+            for (Lookup.Sense p : fa) if (kind(p).equals(kind(s)) && !p.terms.isEmpty()) {
+                if (near(java.util.Collections.singletonList(p), main)) return true;
+                for (String t : p.terms) if (hasTerm(list, t)) return true;
+                other = true;
+            }
+        }
+        return !other;
+    }
+
+    /** The Persian word is in the lists, written with or without its spaces (خجالت زده, خجالت‌زده). */
+    private static boolean hasTerm(List<Lookup.Sense> senses, String term) {
+        String k = faKey(term).replace(" ", "");
+        if (senses != null) for (Lookup.Sense s : senses) for (String t : s.terms) if (faKey(t).replace(" ", "").equals(k)) return true;
+        return false;
     }
 
     // ------------------------------------------------------------------ a poor Persian answer
@@ -2553,22 +2686,73 @@ final class Polish {
         if (r.lang == Lang.EN) {
             // from a German common noun (Haus, Tisch) or a German word in small letters: not a name
             boolean common = l.source == Lang.DE && (Character.isLowerCase(q.charAt(0)) || nouns != null && nouns.exact(q) != null);
-            return common && en != null && en.known(low) ? low : main;
+            return common && en != null && en.known(low) && !englishCapital(l, t, low) ? low : main;
         }
         if (r.lang == Lang.DE) {
+            // the polite you is written with a capital: "sie" is she or they
+            if (t.matches("Sie|Ihnen|Ihr(e[mnrs]?)?") && polite(l)) return main;
+            // a noun of the service's own list (ground: noun "Boden"), before the same word small as another kind; else
+            // of the dictionary's (shopping: Einkaufen; but today: heute, swim: schwimmen)
+            Boolean noun0 = listedNoun(r.senses, t, low);
+            Dict.Entry e = noun0 != null ? null : entry(l);
+            Boolean noun1 = e == null ? noun0 : listedNoun(e.targets.get(Lang.DE), t, low);
+            if (noun1 != null && noun1) return main;
             // a German word keeps its capital only as a noun (or a name: then the list does not have it small)
             boolean noun = nouns != null && nouns.exact(t) != null;
             // a verb's form for an English verb is no noun though the noun list has one so spelled (is → "Ist",
             // the rare noun das Ist; be → "Sein"): in small letters
-            if (noun && l.source == Lang.EN && Character.isLowerCase(q.charAt(0)) && englishVerb(q)
-                    && (EnglishVerbs.knownLemma(q) != null && GermanVerbs.isKnownForm(low) || GermanVerbs.isInfinitive(low))) noun = false;
+            if (noun && l.source == Lang.EN && Character.isLowerCase(q.charAt(0)) && englishVerb(q) && !englishNoun(q, t)
+                    && (GermanVerbs.isKnownForm(low) || germanVerb(low))) noun = false;
             // a word the noun list has (das Heute, das Du, das Jetzt) given as another kind: today → "Heute",
             // listed first as the adverb heute; تو → "Du" for the pronoun "you"
-            if (noun && !low.equals(t) && smallKind(l, r, t, low)) noun = false;
+            if (noun && !low.equals(t) && (smallKind(l, r, t, low) || r.senses.isEmpty() && noun1 != null)) noun = false;
             boolean small = l.source == Lang.FA || l.source == Lang.EN && Character.isLowerCase(q.charAt(0));
-            return !noun && small && de != null && de.known(low) ? low : main;
+            // (a noun form the noun list lacks: Worte, Kekse, which the word list has with their capital only)
+            return !noun && small && de != null && de.known(low) && (noun0 != null || !Character.isUpperCase(de.canonical(low).charAt(0))) ? low : main;
         }
         return main;
+    }
+
+    /** The typed word is "you" or "your" (شما, مال شما), so a German Sie or Ihr is the polite form. */
+    private static boolean polite(Lookup l) {
+        String q = Text.clean(l.query).toLowerCase(Locale.ROOT);
+        return l.source == Lang.EN ? q.matches("(.* )?(you|your|yours|yourself|yourselves)( .*)?") : (" " + faKey(q) + " ").contains(" شما ");
+    }
+
+    /** An English word that is written with its capital: I, a month, a language, God (the dictionary has it so). */
+    private boolean englishCapital(Lookup l, String t, String low) {
+        if (t.equals("I")) return true;
+        Dict.Entry e = entry(l);
+        if (e != null && e.targets.get(Lang.EN) != null) for (Lookup.Sense s : e.targets.get(Lang.EN))
+            for (String x : s.terms) if (x.equalsIgnoreCase(t)) return x.equals(t);
+        if (enDict != null && enDict.exact(t) != null) return enDict.exact(low) == null;
+        return enDict != null && enDict.exact(low) == null && Character.isUpperCase(en.canonical(low).charAt(0));
+    }
+
+    /**
+     * Whether the word groups have the German word first as a noun with its capital (TRUE), or first in small
+     * letters (FALSE: today, heute before das Heute); null when they do not have it.
+     */
+    private static Boolean listedNoun(List<Lookup.Sense> senses, String t, String low) {
+        if (senses != null) for (Lookup.Sense s : senses)
+            for (String x : s.terms) {
+                String c = Text.clean(x);
+                if (c.equals(t) && MeaningSource.coarse(s.pos).equals("noun")) return true;
+                if (c.equals(low)) return false;
+            }
+        return null;
+    }
+
+    /**
+     * The English word is a noun of the dictionary itself, not only a verb's form (meeting, shopping; not being), or
+     * the dictionary has the German noun {@code t} for it (lie: Lüge).
+     */
+    private boolean englishNoun(String q, String t) {
+        Dict.Entry e = enDict == null ? null : enDict.own(Text.clean(q).toLowerCase(Locale.ROOT), null);
+        List<Lookup.Sense> d = e == null ? null : e.targets.get(Lang.DE);
+        if (d == null || d.isEmpty()) return false;
+        for (Lookup.Sense s : d) if (kind(s).startsWith("noun") && s.terms.contains(t)) return true;
+        return MeaningSource.coarse(d.get(0).pos).equals("noun");
     }
 
     /**

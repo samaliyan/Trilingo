@@ -33,7 +33,12 @@ import java.util.regex.Pattern;
  * unless a time, sum or decimal written there is said with them: then the numbers and those words around it must
  * all be its own ("fünf nach halb acht" is not "7:30" with words more). A number word heard as another number
  * (21 for 29) is wrong, never close; the same number with another ending ("dritte" for "dritten") is close, as
- * any word a sound off. English contractions ("it's", "don't") are the words they stand for. Pure Java.
+ * any word a sound off. English contractions ("it's", "don't") are the words they stand for, "geht's" is "geht es".
+ *
+ * <p>How a word is spelled is the recogniser's choice, not the learner's: "seit" for "seid", "to" for "two", "color"
+ * for "colour" is right, and another spelling of a name ("Minna") is left out. Words heard besides the
+ * sentence's own cost half a word each ("ja", "äh", "so" and a word of the sentence said again are free), and
+ * "nicht", "kein", "not" a whole one: the sentence says the opposite then. Pure Java.
  */
 final class Shadowing {
     private Shadowing() {}
@@ -73,11 +78,18 @@ final class Shadowing {
          * passes nor fails: "xyz" heard must not be 100 %, "be zwei ce eins" (said right) must not be 0 %.
          */
         final boolean judged;
+        /** The words heard that are not in the sentence, as the recogniser wrote them. */
+        final List<String> extra;
 
         Result(List<String> words, int[] marks, String heard) {
+            this(words, marks, heard, new ArrayList<>());
+        }
+
+        Result(List<String> words, int[] marks, String heard, List<String> extra) {
             this.words = words;
             this.marks = marks;
             this.heard = heard;
+            this.extra = extra;
             int points = 0, counted = 0;
             for (int m : marks)
                 if (m != SKIPPED) {
@@ -85,7 +97,14 @@ final class Shadowing {
                     counted++;
                 }
             this.judged = counted > 0;
-            this.percent = counted == 0 ? 0 : Math.round(points * 50f / counted);
+            // a whole word for "not"; the others, however many are heard, never take more than half of what was right
+            int others = 0;
+            for (String x : extra)
+                if (negates(x)) points -= RIGHT;
+                else others++;
+            points = Math.max(0, points - Math.min(others, points / 2));
+            int p = counted == 0 ? 0 : Math.round(points * 50f / counted);
+            this.percent = extra.isEmpty() ? p : Math.min(99, p);
         }
 
         /** A guess judged beats one not judged; then the higher score. */
@@ -99,6 +118,19 @@ final class Shadowing {
             return n;
         }
     }
+
+    /** Whether a word heard makes the sentence say the opposite: nicht, keinen, not, don't. */
+    static boolean negates(String word) {
+        String w = word.toLowerCase(Locale.ROOT).replace('’', '\'');
+        return w.endsWith("n't") || w.matches("kein(e|en|em|er|es)?") || NEGATIONS.contains(w);
+    }
+
+    private static final Set<String> NEGATIONS = new HashSet<>(Arrays.asList("nicht", "nichts", "nie", "niemals", "not", "never", "cannot", "dont"));
+    /** Heard besides the sentence, these cost nothing: what one says while thinking. */
+    private static final Set<String> FILLERS = new HashSet<>(Arrays.asList("aeh", "aehm", "eh", "ehm", "hm", "hmm", "mhm", "ah", "ach", "oh", "ja", "na",
+            "so", "also", "tja", "und", "uh", "um", "uhm", "er", "erm", "mm", "well", "yeah", "and", "ok", "okay",
+            // with an hour: "at seven o'clock" for "at 7"
+            "uhr", "oclock"));
 
     /** The best score of the guesses (nothing heard, 0 %, when there are none). */
     static Result score(String sentence, List<String> guesses, Lang lang) {
@@ -114,11 +146,13 @@ final class Shadowing {
         int wantIds = ids.size();
         List<String> heard = new ArrayList<>();
         List<Lattice> rows = new ArrayList<>();
+        List<List<String>> heardWords = new ArrayList<>();
         if (guesses != null)
             for (String g : guesses) {
                 if (g == null) continue;
                 String h = g.trim();
-                List<Reading> got = new Reader(h, lang, true).read();
+                Reader reader = new Reader(h, lang, true);
+                List<Reading> got = reader.read();
                 // a long text full of numbers: each reading said its usual way only, to bound the work (not even
                 // built every way when its usual ways alone are too many)
                 long usual = 1;
@@ -127,11 +161,13 @@ final class Shadowing {
                 if (b == null || (long) a.nodes * b.nodes > MAX_CELLS) b = new Lattice(got, true, ids, lang, true, joiners, noCents);
                 heard.add(h);
                 rows.add(b);
+                heardWords.add(reader.words);
             }
         // scored against nothing, so that what cannot be read is still left out rather than missed
         if (heard.isEmpty()) {
             heard.add("");
             rows.add(new Lattice(new ArrayList<>(), false, ids, lang, true, joiners, noCents));
+            heardWords.add(new ArrayList<>());
         }
         a.pairs(ids, ids.size());
         Aligner al = new Aligner(a, want, words.size(), ids, wantIds, lang);
@@ -139,7 +175,8 @@ final class Shadowing {
         for (int k = 0; k < rows.size(); k++) {
             Lattice b = rows.get(k);
             b.pairs(ids, wantIds);
-            Result r = new Result(words, al.align(b), heard.get(k));
+            int[] marks = al.align(b);
+            Result r = new Result(words, marks, heard.get(k), al.extra(b, heardWords.get(k)));
             if (best == null || r.beats(best)) best = r;
             if (best.judged && best.percent == 100) break;      // none can do better
         }
@@ -865,7 +902,7 @@ final class Shadowing {
     /**
      * The marks of the written words: the best path through the sentence's graph alongside a path through
      * what was heard. A token right gets 2, close 1, a written token not heard costs a little, a heard one not
-     * written nothing; a compound may be heard as two words (Bahnhofstraße → Bahnhof Strasse) and two written
+     * written nothing here (see {@link #extra}); a compound may be heard as two words (Bahnhofstraße → Bahnhof Strasse) and two written
      * tokens as one (twenty five → twenty-five, z B → zB).
      */
     private static final class Aligner {
@@ -936,7 +973,73 @@ final class Shadowing {
             return st < 0 || !runs || b.inside[y] ? st : CLEAN;
         }
 
+        /** What the path of the last {@link #align} did, in order: MATCH (sentence edge, heard reading), MISS (sentence edge) or SKIP (heard reading). */
+        private final List<int[]> path = new ArrayList<>();
+        private static final int MATCH = 0, MISS = 1, SKIP = 2;
+
+        /**
+         * The words heard that the sentence does not have, after {@link #align}. Not: a word heard in the place of
+         * a written one (that one is missed already), a word of the sentence said again or in another place, what
+         * one says while thinking, and what stands where the app is not sure how a word is said.
+         */
+        List<String> extra(Lattice b, List<String> heardWords) {
+            Set<Integer> written = new HashSet<>(), said = new HashSet<>();
+            for (int d = 0; d < a.edges; d++) written.add(a.tok[d]);
+            for (int[] p : path) if (p[0] == MATCH) said.add(p[2]);
+            List<Integer> found = new ArrayList<>(), here = new ArrayList<>();
+            int missed = 0;
+            path.add(new int[]{MATCH, -1, -1});
+            for (int[] p : path) {
+                // beside "2:1" or "B2" it may be that said another way ("zwei zu eins")
+                if (p[0] == MATCH && p[1] >= 0 && anyWay(p[1])) missed = 1000;
+                if (p[0] == MISS) missed = anyWay(p[1]) ? 1000 : missed + 1;
+                else if (p[0] == SKIP) {
+                    if (!here.contains(p[1]) && !free(b, p[1], written, said)) here.add(p[1]);
+                } else {
+                    // a word for a missed one; of several, "nicht" is the one that is told
+                    for (int k = 0; k < here.size() && missed > 0; )
+                        if (!negates(heardWords, b.readings.get(here.get(k)))) {
+                            here.remove(k);
+                            missed--;
+                        } else k++;
+                    while (missed-- > 0 && !here.isEmpty()) here.remove(0);
+                    found.addAll(here);
+                    here.clear();
+                    missed = p[1] >= 0 && anyWay(p[1]) ? 1000 : 0;
+                }
+            }
+            path.remove(path.size() - 1);
+            List<String> out = new ArrayList<>();
+            for (int u : found) {
+                Reading r = b.readings.get(u);
+                if (r.to <= heardWords.size()) out.add(String.join(" ", heardWords.subList(r.from, r.to)));
+            }
+            return out;
+        }
+
+        /** Whether the sentence edge belongs to digits or a code the app is not sure how to say (not a name). */
+        private boolean anyWay(int d) {
+            Reading r = want.get(a.reading[d]);
+            return r.unsure && !r.name;
+        }
+
+        private boolean negates(List<String> heardWords, Reading r) {
+            return r.from < heardWords.size() && Shadowing.negates(heardWords.get(r.from));
+        }
+
+        /** Whether heard reading u costs nothing: a filler, or a word of the sentence (or "don't" for "do", then not). */
+        private boolean free(Lattice b, int u, Set<Integer> written, Set<Integer> said) {
+            for (List<String> way : b.readings.get(u).ways) {
+                boolean all = true;
+                for (String t : way) all &= written.contains(ids.find(t)) || way.size() == 1 && FILLERS.contains(t);
+                if (all) return true;
+            }
+            // heard in part ("it's" where only "it" is written): only the "not" of "don't" is told
+            return said.contains(u) && !b.readings.get(u).ways.get(b.readings.get(u).ways.size() - 1).contains("not");
+        }
+
         int[] align(Lattice b) {
+            path.clear();
             int na = a.nodes, nb = b.nodes, cells = na * nb;
             runs = b.anyInside && a.anyNumeric;
             int planes = runs ? 3 : 1;
@@ -1087,6 +1190,7 @@ final class Shadowing {
                         if (step != null && step.take(w, a.pairEnd[x][q], b.to[e], s2)) {
                             note(a.pairFirst[x][q], RIGHT, step);
                             note(a.pairSecond[x][q], RIGHT, step);
+                            path.add(new int[]{MATCH, a.pairFirst[x][q], b.reading[e]});
                             return w;
                         }
                         v = Math.max(v, w);
@@ -1103,6 +1207,8 @@ final class Shadowing {
                         int w = value(RIGHT) + f[s2 * cells + xd + b.pairEnd[y][q]];
                         if (step != null && step.take(w, a.to[d], b.pairEnd[y][q], s2)) {
                             note(d, RIGHT, step);
+                            path.add(new int[]{MATCH, d, b.reading[e1]});
+                            path.add(new int[]{MATCH, d, b.reading[e2]});
                             return w;
                         }
                         v = Math.max(v, w);
@@ -1115,6 +1221,7 @@ final class Shadowing {
                     int w = value(s) + f[s2 * cells + xd + b.to[e]];
                     if (step != null && step.take(w, a.to[d], b.to[e], s2)) {
                         note(d, s, step);
+                        path.add(new int[]{MATCH, d, b.reading[e]});
                         return w;
                     }
                     v = Math.max(v, w);
@@ -1125,6 +1232,7 @@ final class Shadowing {
                 int w = f[st * cells + a.to[d] * nb + y] - 1;
                 if (step != null && step.take(w, a.to[d], y, st)) {
                     note(d, MISSED, step);
+                    path.add(new int[]{MISS, d});
                     return w;
                 }
                 v = Math.max(v, w);
@@ -1135,7 +1243,10 @@ final class Shadowing {
                 int s2 = at(b, b.to[e], skip(b, e, st, x));
                 if (s2 < 0) continue;
                 int w = f[s2 * cells + x * nb + b.to[e]];
-                if (step != null && step.take(w, x, b.to[e], s2)) return w;
+                if (step != null && step.take(w, x, b.to[e], s2)) {
+                    path.add(new int[]{SKIP, b.reading[e]});
+                    return w;
+                }
                 v = Math.max(v, w);
             }
             if (b.jump[y] >= 0) {
@@ -1143,7 +1254,11 @@ final class Shadowing {
                 s2 = at(b, b.jump[y], s2);
                 if (s2 >= 0) {
                     int w = f[s2 * cells + x * nb + b.jump[y]];
-                    if (step != null && step.take(w, x, b.jump[y], s2)) return w;
+                    if (step != null && step.take(w, x, b.jump[y], s2)) {
+                        for (int u = 0; u < b.readings.size(); u++)
+                            if (b.readingFrom[u] >= y && b.readingTo[u] <= b.jump[y]) path.add(new int[]{SKIP, u});
+                        return w;
+                    }
                     v = Math.max(v, w);
                 }
             }
@@ -1175,7 +1290,9 @@ final class Shadowing {
 
     /** RIGHT, CLOSE or MISSED for two tokens. */
     private static int same(String want, String got, Lang lang) {
-        if (want.equals(got)) return RIGHT;
+        if (want.equals(got) || soundsAlike(want, got, lang)) return RIGHT;
+        // keinen is not einen, nor meinen deinen
+        if (EIN.matcher(want).matches() && EIN.matcher(got).matches() && want.charAt(0) != got.charAt(0)) return MISSED;
         // only a longer word may be heard a sound off: short ones differ by a sound from other words (Haus, Hans)
         if (want.length() < 5 || got.length() < 4) return MISSED;
         // a number (or a code like XR250) a digit off is another number, not nearly the same
@@ -1183,6 +1300,51 @@ final class Shadowing {
         double limit = want.length() <= 6 ? 1.0 : 1.6;
         if (!nearEnough(want, got, limit)) return MISSED;
         return Spelling.distance(lang, got, want, limit) <= limit ? CLOSE : MISSED;
+    }
+
+    private static final Pattern EIN = Pattern.compile("[kmds]?ein(e|en|em|er|es)?");
+
+    /** Words that sound the same besides those of {@link Homophones} (there only pairs worth telling a learner), as tokens. */
+    private static final String[] ALIKE_EN = {"your youre", "their there theyre", "whose whos", "our are",
+            // of the sound pairs
+            "tie thai", "dough doe", "wail whale", "veil vale", "vile vial", "wheel weal", "vain vein vane", "wane wayne", "fill phil",
+            "feet feat", "cheap cheep", "taught taut", "seem seam", "team teem", "slow sloe", "tick tic", "wet whet", "mat matt", "visor vizor"},
+            ALIKE_DE = {"fast fasst", "hast hasst", "bis biss", "namen nahmen", "mal mahl", "kante kannte", "grad grat", "lehrer leerer", "wald wallt",
+                    "hemd hemmt", "moor mohr", "gewand gewandt", "bald ballt",
+                    "halt hallt", "hohle hole", "läuten leuten", "für führ", "tick tic",
+                    // the -e that nobody says: ich hab, ich geh
+                    "habe hab", "gehe geh", "mache mach", "komme komm", "sage sag", "glaube glaub", "brauche brauch", "denke denk"};
+    private static final java.util.Map<String, Set<String>> SOUND = new java.util.HashMap<>();
+
+    static {
+        alike(ALIKE_EN, Lang.EN);
+        alike(ALIKE_DE, Lang.DE);
+        alike(Homophones.groups(Lang.EN), Lang.EN);
+        alike(Homophones.groups(Lang.DE), Lang.DE);
+    }
+
+    private static void alike(String[] groups, Lang lang) {
+        for (String g : groups) {
+            // the stress tells these two apart
+            if (g.equals("dessert desert")) continue;
+            List<String> w = new ArrayList<>();
+            for (String x : g.split(" ")) w.add(fold(x.toLowerCase(Locale.ROOT)));
+            for (String x : w) SOUND.computeIfAbsent(lang.name() + " " + x, k -> new HashSet<>()).addAll(w);
+        }
+    }
+
+    /** Whether two words as written are said the same (seid and seit, some and sum). */
+    static boolean sameSound(String a, String b, Lang lang) {
+        String x = fold(a.toLowerCase(Locale.ROOT)), y = fold(b.toLowerCase(Locale.ROOT));
+        return x.equals(y) || soundsAlike(x, y, lang);
+    }
+
+    /** Whether two tokens are said the same: which of them is written is the recogniser's choice. */
+    private static boolean soundsAlike(String want, String got, Lang lang) {
+        Set<String> s = SOUND.get(lang.name() + " " + want);
+        if (s != null && s.contains(got)) return true;
+        return want.length() > 1 && got.length() > 1 && want.charAt(0) == got.charAt(0) && Math.abs(want.length() - got.length()) <= 3
+                && Written.same(lang, want, got);
     }
 
     /**
@@ -1276,6 +1438,8 @@ final class Shadowing {
          * phone number or code heard in other digits is another one, however unsure the app is how it is said.
          */
         String digits;
+        /** A person's name. */
+        boolean name;
         /** Written with a sign before it ("-5", "+49"): the same digits heard without the sign are not the same. */
         boolean signed;
 
@@ -1406,6 +1570,10 @@ final class Shadowing {
     /** Words after which a German "3." is the ordinal (am 3., der 3., im 2. Stock). */
     private static final Set<String> BEFORE_ORDINAL = new HashSet<>(Arrays.asList("am", "im", "vom", "zum", "beim", "zur", "der",
             "die", "das", "den", "dem", "des", "ab", "seit", "bis", "jeden", "jede", "jedes"));
+    /** Of them the ones that a plain number does not follow. */
+    private static final Set<String> BEFORE_ORDINAL_SURE = new HashSet<>(Arrays.asList("am", "im", "vom", "zum", "beim"));
+    /** Before a family name. */
+    private static final Set<String> TITLES = new HashSet<>(Arrays.asList("herr", "herrn", "frau", "mr", "mrs", "ms", "miss"));
     /** Words after which "7.30" is a time, not a decimal. */
     private static final Set<String> BEFORE_TIME = new HashSet<>(Arrays.asList("um", "gegen", "ab", "bis", "at", "until",
             "till", "from", "by", "before", "after", "around"));
@@ -1446,7 +1614,11 @@ final class Shadowing {
                     for (int k = before; k < out.size(); k++) out.get(k).number = true;
                 if (n == 0) {
                     if (NUMERAL.matcher(word(i)).find()) unsure(i, i + 1);
-                    else add(i, i + 1, one(tokens(words.get(i), lang)));
+                    // how a name is spelled cannot be heard: right when it is written alike, else left out
+                    else if (!heard && (Names.person(words.get(i)) || TITLES.contains(word(i - 1)) && Character.isUpperCase(words.get(i).charAt(0)))) {
+                        add(i, i + 1, new Ways(one(tokens(words.get(i), lang))), true);
+                        out.get(out.size() - 1).name = true;
+                    } else add(i, i + 1, one(tokens(words.get(i), lang)));
                     n = 1;
                 }
                 i += n;
@@ -1592,9 +1764,20 @@ final class Shadowing {
          * "'s" only after the pronouns it stands for "is" after (not a possessive: "John's").
          */
         int contraction(int i) {
+            if (lang == Lang.DE) {
+                // wie geht's (gehts) is wie geht es
+                String es = Written.withEs(word(i));
+                if (es == null) return 0;
+                add(i, i + 1, Arrays.asList(said(word(i)), said(es)));
+                return 1;
+            }
             if (lang != Lang.EN) return 0;
             String w = word(i).replace('’', '\'');
             int k = w.indexOf('\'');
+            if (w.equals("gonna") || w.equals("wanna")) {
+                add(i, i + 1, Arrays.asList(said(w), said(Written.full(lang, w).get(0))));
+                return 1;
+            }
             if (k <= 0 || k == w.length() - 1) return 0;
             String head = w.substring(0, k), tail = w.substring(k + 1);
             List<List<String>> ways = new ArrayList<>();
@@ -1608,12 +1791,12 @@ final class Shadowing {
                         ways.add(said("cannot"));
                     } else if (verb.equals("wo")) ways.add(said("will not"));
                     else if (verb.equals("sha")) ways.add(said("shall not"));
-                    else if (CONTRACTED_NOT.contains(verb)) ways.add(said(verb + " not"));
+                    else if (Written.CONTRACTED_NOT.contains(verb)) ways.add(said(verb + " not"));
                     else return 0;
                     break;
                 case "s":
                     if (head.equals("let")) ways.add(said("let us"));
-                    else if (CONTRACTED_IS.contains(head)) {
+                    else if (Written.CONTRACTED_IS.contains(head)) {
                         ways.add(said(head + " is"));
                         ways.add(said(head + " has"));
                     } else return 0;
@@ -1719,6 +1902,9 @@ final class Shadowing {
             // "May 3" is said "May third" as often as "May three"
             if (lang == Lang.EN && MONTHS_EN.contains(word(i - 1)) && w >= 1 && w <= 31 && before(i).trim().isEmpty())
                 ways.add(said(Numbers.ordinal(w, Lang.EN)));
+            // "am 3 Mai", "im 2 Stock": the recogniser left out the dot of the third, the second
+            if (lang == Lang.DE && heard && w >= 1 && w <= 31 && (BEFORE_ORDINAL_SURE.contains(word(i - 1)) || MONTHS_DE.contains(fold(word(i + 1)))))
+                ways.addAll(germanOrdinals(w, endings(word(i - 1))));
             ways.add(digitsAsWritten(i));
             if (heard && counting(words.get(i))) {
                 // "One, two, three, go!" said quickly is written "123 go": the digits one by one
@@ -2152,13 +2338,6 @@ final class Shadowing {
             return 1;
         }
     }
-
-    /** Verbs whose "n't" is "not": "don't" do not, "isn't" is not. */
-    private static final Set<String> CONTRACTED_NOT = new HashSet<>(Arrays.asList("do", "does", "did", "is", "are", "was", "were",
-            "have", "has", "had", "would", "could", "should", "must", "need", "might"));
-    /** Words whose "'s" is "is" (or "has"): "it's", "that's"; after any other it is a possessive ("John's"). */
-    private static final Set<String> CONTRACTED_IS = new HashSet<>(Arrays.asList("it", "he", "she", "that", "there", "what", "who",
-            "here", "where", "how", "when", "why", "this"));
 
     private static final java.util.Map<String, String> CURRENCY_WORDS = new java.util.HashMap<>();
 

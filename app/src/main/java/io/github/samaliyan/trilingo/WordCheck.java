@@ -49,16 +49,20 @@ final class WordCheck {
             Dict d = lists.dict(l);
             if (d != null && d.find(q) != null) return false;
         }
-        if (lists.resolver() != null && lists.resolver().offlineBase(q, null, 0) != null) return false;
+        Resolver r0 = lists.resolver();
+        if (r0 != null && r0.offlineBase(q, null, 0) != null) return false;
         boolean listed = Spelling.known(en, q) || Spelling.known(de, q)
                 || lists.nouns() != null && lists.nouns().lookup(q) != null;
         // a rare real word the lists lack (quokka): the service explains it
         // (a vulgar answer is junk even then: kumm is "defined" in German, and translated cum)
-        if (!listed) return (!first.defined() || rudeAnswer(first, q)) && !madeVerb(q, de);
+        boolean guess = (!first.defined() || rudeAnswer(first, q)) && !madeVerb(q, de);
         // listed only far down, typed small, and the answer is just its sound (isch → Ish · ایش); a rare word the
         // service explains is one (quokka), and so is an English one (festivals: German "Festivals")
-        return !first.defined() && Character.isLowerCase(q.charAt(0)) && !Spelling.known(en, q) && !common(de, q)
+        if (listed) guess = !first.defined() && Character.isLowerCase(q.charAt(0)) && !Spelling.known(en, q) && !common(de, q)
                 && !madeVerb(q, de) && onlySound(first, q, en, de);
+        // made of words the lists have (Käsespätzle, armrest), or one letter beside such a word: it may be a name or a
+        // word the lists lack (Lufthansa, blockchain), and the service's answer is shown (asked last: it is slow)
+        return guess && (r0 == null || !r0.englishParts(q) && (r0.compounds == null || !r0.compounds.nearly(q)));
     }
 
     /** A vulgar English or German answer for a word that is none itself. */
@@ -157,6 +161,8 @@ final class WordCheck {
         if (serviceFix != null && !serviceFix.isEmpty() && best.word.equalsIgnoreCase(serviceFix)) return best.word;
         int length = Text.clean(typed).length();
         if (length < 4) return null;
+        // typed with a capital it may be a name (Becker is no Bäcker, Kassel no Kessel): only a plain slip is mended
+        if (Character.isUpperCase(Text.clean(typed).charAt(0)) && !slip(Text.clean(typed), best.word)) return null;
         if (length < 6) return best.cost < 0.65 ? best.word : null;
         if (best.cost < 0.85) return best.word;
         // a longer word: the closest one, when no other word comes near (its own forms do not count)
@@ -167,5 +173,40 @@ final class WordCheck {
             if (!o.startsWith(b) && !b.startsWith(o)) return near.get(i).cost - best.cost >= 0.25 ? best.word : null;
         }
         return best.word;
+    }
+
+    /**
+     * Whether the answer for {@code word} may be shown in place of the one for the typed text ("Showing results for
+     * …"): not for one word typed with a capital, which may be a name, unless it is a plain slip or the service itself
+     * corrects it so.
+     */
+    static boolean mayReplace(String typed, String word, String serviceFix) {
+        String t = Text.clean(typed);
+        return t.isEmpty() || t.contains(" ") || !Character.isUpperCase(t.charAt(0)) || word.equalsIgnoreCase(serviceFix) || slip(t, word);
+    }
+
+    /** The app's own correction {@code hint} put first among the words offered, with how far it is from the typed word. */
+    static void offer(List<Spelling.Candidate> near, String typed, String hint) {
+        near.removeIf(c -> c.word.equalsIgnoreCase(hint));
+        near.add(0, new Spelling.Candidate(hint, Math.min(1.3, Spelling.distance(Lang.DE, Text.clean(typed).toLowerCase(Locale.GERMAN),
+                hint.toLowerCase(Locale.GERMAN), 3))));
+    }
+
+    /**
+     * Whether the noun {@code word} typed as {@code typed} is a slip of the finger: a letter left out (Wohnug), two
+     * swapped (Regenschrim), umlauts or ß not typed, or a letter too many inside a longer word (Termien). A letter
+     * put for another, or one doubled, makes names (Schmitt, Pfeiffer), so that one is only offered.
+     */
+    private static boolean slip(String typed, String word) {
+        if (typed.length() < 6 || word.isEmpty() || !Character.isUpperCase(word.charAt(0))) return false;
+        String t = Words.fold(Lang.DE, typed), w = Words.fold(Lang.DE, word);
+        if (t.equals(w)) return true;
+        int i = 0, n = Math.min(t.length(), w.length()), j = 0;
+        while (i < n && t.charAt(i) == w.charAt(i)) i++;
+        while (j < n - i && t.charAt(t.length() - 1 - j) == w.charAt(w.length() - 1 - j)) j++;
+        if (w.length() == t.length() + 1) return i + j >= t.length();
+        if (w.length() == t.length()) return i + j == t.length() - 2 && t.charAt(i) == w.charAt(i + 1) && t.charAt(i + 1) == w.charAt(i);
+        return w.length() == t.length() - 1 && typed.length() >= 7 && i + j >= w.length() && i < t.length() - 1
+                && t.charAt(i) != t.charAt(i - 1);
     }
 }

@@ -104,7 +104,7 @@ final class WordQuiz {
                 ok.add(w);
                 String answer = w;
                 if (noun != null && noun.genders.size() == 1) {
-                    answer = noun.articles() + " " + noun.noun;
+                    answer = noun.articles() + " " + noun.afterArticle(noun.noun);
                     ok.add(answer);
                 } else if (noun != null) {
                     // two genders (der/das Teil): right with each of its articles
@@ -142,8 +142,8 @@ final class WordQuiz {
             case SAY: {
                 List<String> ok = new ArrayList<>();
                 ok.add(w);
-                if (noun != null) ok.add(noun.articles() + " " + noun.noun);
-                return new Question(SAY, it.lang, noun != null && noun.genders.size() == 1 ? noun.articles() + " " + noun.noun : w,
+                if (noun != null) ok.add(noun.articles() + " " + noun.afterArticle(noun.noun));
+                return new Question(SAY, it.lang, noun != null && noun.genders.size() == 1 ? noun.articles() + " " + noun.afterArticle(noun.noun) : w,
                         shown(it.back), w, ok, Collections.emptyList(), w);
             }
             default:

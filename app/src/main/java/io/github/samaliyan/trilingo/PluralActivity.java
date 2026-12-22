@@ -208,6 +208,7 @@ public final class PluralActivity extends Activity {
             }
             return false;
         });
+        c.addView(new LetterKeys(this, ui, input, () -> true), Page.full());
         c.addView(input, Page.full(0, ui.dp(12)));
 
         if (result < 0) {

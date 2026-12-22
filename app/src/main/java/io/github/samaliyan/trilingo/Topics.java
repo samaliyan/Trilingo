@@ -149,6 +149,21 @@ final class Topics {
         return l == Lang.FA && VAGUE_FA.contains(key(Lang.FA, word));
     }
 
+    /**
+     * Whether a group's word found through one translation is what the lookup means: its word in the other language
+     * is among the translations too (Leiter: head and رئیس, not سر). True when no other language is there to ask.
+     */
+    private static boolean sameThing(Hit h, Lang through, Lookup l) {
+        boolean asked = false;
+        for (Lookup.Result r : l.results) {
+            if (r.lang == through || r.lang == l.source) continue;
+            asked = true;
+            if (isForm(h.word, r.lang, r.text)) return true;
+            for (Lookup.Sense s : r.senses) for (String t : s.terms) if (isForm(h.word, r.lang, t)) return true;
+        }
+        return !asked;
+    }
+
     /** {@code word} is one of the forms of the group's word {@code w} in {@code l}. */
     private static boolean isForm(Word w, Lang l, String word) {
         String k = key(l, core(word));
@@ -229,6 +244,8 @@ final class Topics {
                 for (Hit h : find(text, r.lang)) {
                     // date → Datum is not the fruit; date → Dattel is
                     if (vagueWord != null && !isForm(h.word, l.source, vagueWord)) continue;
+                    // Leiter → head is no part of the body, سوار شدن → board not the one at school
+                    if (!sameThing(h, r.lang, l)) continue;
                     hs.add(h);
                 }
                 addNew(out, hs);

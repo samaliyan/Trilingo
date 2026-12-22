@@ -345,6 +345,18 @@ final class Senses {
         return o.verb && !q.startsWith("to ") ? "to " + q : q;
     }
 
+    /**
+     * The meaning in English that is kept with the lookup when {@code o} is chosen: the chip itself (wear), the English
+     * paired with it (bench, clock), the English of a Persian chip ({@code by}: پوشیدن → wear). None known (party as
+     * حزب): the word with the chip in brackets, so the choice is kept and is another meaning than the first one.
+     */
+    static String sense(Lookup l, Option o, java.util.Map<Lang, String> by) {
+        if (o.lang == Lang.EN) return gloss(o);
+        String en = !o.english.isEmpty() ? o.english : by.get(Lang.EN);
+        if (en != null && !en.isEmpty()) return en;
+        return l.source == Lang.EN ? Text.clean(l.query) + " (" + gloss(o) + ")" : query(o);
+    }
+
     /** The meaning in English as kept with the word ("wear", "gain weight"), without "to". */
     static String gloss(Option o) {
         return Text.clean(o.label.replace("(", " ").replace(")", " ")).replaceFirst("^to ", "");
@@ -360,8 +372,10 @@ final class Senses {
         for (Lookup.Result r : l.results) {
             String main = r.lang == o.lang ? o.label : byLang.get(r.lang);
             if (main == null || Text.clean(main).isEmpty()) main = r.text;
-            // "to wear" was asked: the German "zu tragen" is tragen, the Persian "برای روشن کردن" روشن کردن
-            main = Text.clean(main).replaceFirst("^(zu|to|um) ", "").replaceFirst("^برای ", "");
+            // "to wear" was asked: the German "zu tragen" is tragen, the Persian "برای روشن کردن" روشن کردن; only of a
+            // verb (so that: برای اینکه; too much: zu viel)
+            main = Text.clean(main);
+            if (o.verb) main = main.replaceFirst("^(zu|to|um) ", "").replaceFirst("^برای ", "");
             // a verb meaning comes back from the service as a conjugated form now and then (wear → "tragt"):
             // the dictionary form, as everywhere else (tragen)
             if (o.verb && r.lang == Lang.DE && !main.contains(" ") && !main.isEmpty()

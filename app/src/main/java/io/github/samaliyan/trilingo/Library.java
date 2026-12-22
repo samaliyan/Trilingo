@@ -103,6 +103,18 @@ final class Library {
         return i;
     }
 
+    /**
+     * The text that would go to make room for one more ({@link #trim}), when the learner has begun to read it: asked first.
+     * Null when there is room, when it was never opened, or when this very text is kept already (as {@link #add} sees it).
+     * Reads files: not on the main thread.
+     */
+    synchronized Item wouldGo(String title, String source, Lang lang, String text) {
+        if (items.size() < MAX_TEXTS) return null;
+        String t = title == null || title.trim().isEmpty() ? firstWords(text) : title.trim(), s = source == null ? "" : source;
+        for (Item i : items) if (i.pages == 0 || i.lang == lang && i.title.equals(t) && i.source.equals(s) && text.equals(readText(i.id))) return null;
+        return items.get(items.size() - 1);
+    }
+
     /** Too many texts: a text never read goes first (the oldest of them), else the oldest. */
     private void trim() {
         while (items.size() > MAX_TEXTS) {
@@ -128,11 +140,16 @@ final class Library {
     private static final int MAX_KNOWN = 200_000, MAX_TITLE = 300, MAX_SOURCE = 2_000, MAX_BODY = 2_000_000, MAX_PAGE = 100_000;
 
     /**
-     * The reader's data for a backup (see the class comment). A text's body comes along when it is shorter than
-     * {@code maxTextChars} and the bodies so far (the newest texts first) stay within {@code maxTotalChars}: a
-     * whole book would make the backup too large to read back. Reads the texts' files: not on the main thread.
+     * The reader's data for a backup (see the class comment). A text's body comes along when it is no longer than
+     * {@code maxTextChars} and the bodies so far (the newest texts first) stay within {@code maxTotalChars}: too many
+     * whole books would make the backup too large to read back. Reads the texts' files: not on the main thread.
      */
     String toJson(int maxTextChars, int maxTotalChars) {
+        return toJson(maxTextChars, maxTotalChars, new ArrayList<>());
+    }
+
+    /** As above; the titles of the texts that come without their body are added to {@code left}, to be told by name. */
+    String toJson(int maxTextChars, int maxTotalChars, java.util.Collection<String> left) {
         // taken under the lock, the texts' files read outside it: the reader screen is not held up meanwhile
         List<Item> list;
         List<java.util.TreeSet<String>> words = new ArrayList<>();
@@ -163,11 +180,13 @@ final class Library {
                     .append(",\"source\":").append(Json.quote(i.source)).append(",\"lang\":").append(Json.quote(i.lang.code))
                     .append(",\"page\":").append(i.page).append(",\"pages\":").append(i.pages)
                     .append(",\"percent\":").append(i.percent).append(",\"opened\":").append(i.opened);
-            // a file of more bytes than four per character allowed cannot fit: not read at all (a book)
-            String body = textFile(i.id).length() >= 4L * maxTextChars ? null : readText(i.id);
-            if (body != null && !body.isEmpty() && body.length() < maxTextChars && total + body.length() <= maxTotalChars) {
+            // a file of more bytes than four per character allowed cannot fit: not read at all
+            String body = textFile(i.id).length() > 4L * maxTextChars ? null : readText(i.id);
+            if (body != null && !body.isEmpty() && body.length() <= maxTextChars && total + body.length() <= maxTotalChars) {
                 total += body.length();
                 b.append(",\"body\":").append(Json.quote(body));
+            } else {
+                left.add(i.title);
             }
             b.append('}');
         }
@@ -206,7 +225,15 @@ final class Library {
      * @return how many known words were new
      * @throws IllegalArgumentException when {@code json} is not a JSON object
      */
-    synchronized int merge(String json) {
+    int merge(String json) {
+        return merge(json, new ArrayList<>());
+    }
+
+    /**
+     * As above; the titles of the backup's texts that did not come onto this phone (too big for the backup, no room, a
+     * full storage) are added to {@code left}, to be told by name.
+     */
+    synchronized int merge(String json, java.util.Collection<String> left) {
         Map<String, Object> m;
         try {
             m = Json.obj(Json.parse(json == null ? "" : json));
@@ -256,7 +283,11 @@ final class Library {
                 continue;
             }
             String body = Json.str(x, "body");
-            if (body == null || body.isEmpty() || body.length() > MAX_BODY) continue;   // no text to read: nothing to add
+            if (body == null || body.isEmpty() || body.length() > MAX_BODY) {           // no text to read: nothing to add
+                String t = Json.str(x, "title");
+                if (t != null && !t.trim().isEmpty()) left.add(t.length() > MAX_TITLE ? t.substring(0, MAX_TITLE) : t.trim());
+                continue;
+            }
             boolean twice = false;
             for (Item n : fresh) twice |= n.id.equals(id);
             if (twice) continue;
@@ -281,9 +312,12 @@ final class Library {
         for (int k = 0; k < order.length; k++) order[k] = k;
         java.util.Arrays.sort(order, (p, q) -> Long.compare(fresh.get(q).opened, fresh.get(p).opened));
         for (int k : order) {
-            if (items.size() >= MAX_TEXTS) break;
             dir.mkdirs();
-            if (!FileStore.write(textFile(fresh.get(k).id), bodies.get(k))) continue;   // storage full: the rest may still fit
+            // no room in the list, or a full storage (a shorter one may still fit)
+            if (items.size() >= MAX_TEXTS || !FileStore.write(textFile(fresh.get(k).id), bodies.get(k))) {
+                left.add(fresh.get(k).title);
+                continue;
+            }
             items.add(fresh.get(k));
             changed = true;
         }

@@ -191,7 +191,8 @@ public final class WordsTest {
         // every line of the list is well formed
         for (String line : java.nio.file.Files.readAllLines(java.nio.file.Paths.get(ASSETS + "phrasal_en.txt"))) {
             if (line.isEmpty() || line.startsWith("#")) continue;
-            ok(line.matches("[a-z]+( [a-z]+){1,3}\\|[^|]+"), "phrasal line: " + line);
+            // the verb, its meaning, and its German and Persian for an answer without internet
+            ok(line.matches("[a-z]+( [a-z]+){1,3}\\|[^|]+\\|[A-Za-zÄÖÜäöüß, ]+\\|[^|a-zA-Z]+"), "phrasal line: " + line);
         }
 
         System.out.println(checks + " checks, " + failures + " failures");

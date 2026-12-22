@@ -742,7 +742,7 @@ public final class SoundPairsActivity extends Activity {
         if (heard != null) {
             String top = heard.get(0);
             TextView got = ui.text(17, ui.text, Ui.MEDIUM);
-            int verdict = SoundPairs.heardAs(heard, word, other);
+            int verdict = SoundPairs.heardAs(heard, word, other, lang);
             got.setText(getString(verdict == 0 ? R.string.sounds_heard_right
                     : verdict == 1 ? R.string.sounds_heard_other : R.string.sounds_heard, top));
             got.setTextColor(verdict == 0 ? ui.good : verdict == 1 ? ui.danger : ui.text);
@@ -793,9 +793,9 @@ public final class SoundPairsActivity extends Activity {
     @SuppressWarnings("deprecation")
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (request != SPEECH || result != RESULT_OK || data == null) return;
-        ArrayList<String> got = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
-        if (got == null || got.isEmpty() || got.get(0) == null) return;      // nothing heard is no try
+        if (request != SPEECH) return;
+        ArrayList<String> got = Heard.of(this, result, data);
+        if (got == null) return;                                // nothing heard is no try
         heard = new ArrayList<>(got.subList(0, Math.min(5, got.size())));
         // the app was closed while the recogniser was open: shown once the groups are read again
         if (groupsHere != null && mode == SAY && group != null) render();

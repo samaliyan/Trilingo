@@ -160,7 +160,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
 
             @Override public Lang forced() {
-                return forced;
+                return typedLang();
             }
 
             @Override public Lookup shown() {
@@ -221,8 +221,8 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 MainActivity.this.speak(text, l);
             }
 
-            @Override public void openWord(String word) {
-                MainActivity.this.openWord(word);
+            @Override public void openWord(String word, Lang lang) {
+                MainActivity.this.openWord(word, lang);
             }
 
             @Override public void meaningShown(Lookup l, Meaning m) {
@@ -760,9 +760,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         flow.textChanged();
     }
 
+    /** The language chosen for the typed text; none for Persian text while the chip says German (see {@link Text#fitting}). */
+    private Lang typedLang() {
+        return Text.fitting(forced, input == null ? null : input.getText().toString());
+    }
+
     /** Shows the words that start with what is being typed; tapping one translates it. */
     private void updateSuggestions() {
-        List<String> words = input.hasFocus() ? Lexicon.suggestions(input.getText().toString(), forced, 6) : new java.util.ArrayList<>();
+        List<String> words = input.hasFocus() ? Lexicon.suggestions(input.getText().toString(), typedLang(), 6) : new java.util.ArrayList<>();
         suggestRow.removeAllViews();
         for (String w : words) {
             TextView c = ui.text(15, ui.text, Ui.REGULAR);
@@ -876,6 +881,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         View groups = topicRow(l);
         // a false friend's note under the first translation: the answer stays at the top
         View falseFriend = falseFriendRow(l);
+        View also = detected && falseFriend == null && suggestion == null && !corrected ? alsoRow(l) : null;
         // the language being learned first, then the learner's own language
         List<Lookup.Result> results = new ArrayList<>(l.shownIn(store.shownTranslations()));
         Lang learning = store.learning(), own = store.explainLang();
@@ -907,6 +913,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             second.addView(reveal, rp);
             if (falseFriend != null) second.addView(falseFriend);
             second.addView(hidden);
+            if (also != null) second.addView(also);
             second.addView(familyCard(l));
             if (groups != null) second.addView(groups);
             if (actions != null) second.addView(actions);
@@ -919,6 +926,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
             if (senseRow != null && senseRow.getParent() == null) first.addView(senseRow);
             if (falseFriend != null && falseFriend.getParent() == null) first.addView(falseFriend);
+            if (also != null) first.addView(also);
             first.addView(familyCard(l));
             if (groups != null) first.addView(groups);
             if (actions != null) first.addView(actions);
@@ -932,6 +940,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             via.setText(fromDict ? getString(R.string.via_dictionary) : onPhone ? getString(R.string.via_on_device)
                     : getString(R.string.via_service, l.service));
             via.setPadding(ui.dp(6), ui.dp(4), 0, 0);
+            if (OnDevice.staysHere(l)) {                // sent only when asked for
+                via.setText(R.string.via_on_device_stays);
+                via.setTextColor(ui.accent);
+                via.setMinHeight(ui.dp(48));
+                via.setGravity(Gravity.CENTER_VERTICAL);
+                via.setBackground(ui.ripple(null, 0));
+                via.setOnClickListener(Ui.once(v -> flow.lookupOnline()));
+            }
             content.addView(via);
         }
         if (meaning) meaningView.fill(l, picture, meaningBox);
@@ -1528,17 +1544,30 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         TextView w = ui.text(18, ui.accent, Ui.MEDIUM);
         w.setText(word);
         row.addView(w, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        Lang l = forced != null ? forced : Spelling.known(Lexicon.words(Lang.DE), word) ? Lang.DE : Lang.EN;
+        Lang l = Text.fitting(forced, word) != null ? forced : Text.persian(word) ? Lang.FA
+                : Spelling.known(Lexicon.words(Lang.DE), word) ? Lang.DE : Lang.EN;
         TextView tag = ui.line(12, ui.sub, Ui.REGULAR);
         tag.setText(l.label);
         row.addView(tag);
         row.setContentDescription(getString(R.string.did_you_mean_desc, word));
-        row.setOnClickListener(v -> {
-            setInput(word);
-            flow.lookup(true);
-            hideKeyboard();
-        });
+        row.setOnClickListener(v -> openWord(word, l));
         return row;
+    }
+
+    /** "Also an English word: fast" under a word that was read as German; a tap translates it as the other one. */
+    private View alsoRow(Lookup l) {
+        Resolver res = Lexicon.resolver();
+        Lang other = res.alsoIn(l);
+        if (other == null) return null;
+        String word = other == Lang.DE ? res.suggested(res.germanCase(l.query), false) : Text.clean(l.query).toLowerCase(Locale.ROOT);
+        TextView t = ui.text(14, ui.accent, Ui.MEDIUM);
+        t.setText(getString(other == Lang.DE ? R.string.also_german : R.string.also_english, word));
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setMinHeight(ui.dp(48));
+        t.setPadding(ui.dp(6), 0, ui.dp(6), 0);
+        t.setBackground(ui.ripple(null, 12));
+        t.setOnClickListener(v -> openWord(word, other));
+        return t;
     }
 
     /** Above the service's translation of a word that is in no dictionary. */
@@ -1567,11 +1596,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         wp.topMargin = ui.dp(2);
         row.addView(word, wp);
         row.setContentDescription(getString(R.string.did_you_mean_desc, suggestion));
-        row.setOnClickListener(v -> {
-            setInput(suggestion);
-            flow.lookup(true);
-            hideKeyboard();
-        });
+        row.setOnClickListener(v -> openOffered(suggestion, shown));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = ui.dp(12);
         row.setLayoutParams(lp);
@@ -1608,7 +1633,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             LinearLayout b = ui.actionTile(Icons.Kind.FAMILY, getString(english ? R.string.phrasal_verbs : R.string.prefix_verbs));
             b.setOnClickListener(Ui.once(v -> {
                 flow.saveNow();
-                sheets.showFamilies(families, verbs, l.source, this::openWord);
+                sheets.showFamilies(families, verbs, l.source, (w, lang) -> openWord(w, lang));
             }));
             tiles.add(b);
         }
@@ -1680,6 +1705,21 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         hideKeyboard();
     }
 
+    /**
+     * Translates a word offered for the typed one ("Did you mean", other spellings) in the language it is a word of;
+     * in both lists, in the language of the lookup {@code l}. A chosen language that fits stays.
+     */
+    private void openOffered(String word, Lookup l) {
+        if (forced == null || Text.fitting(forced, word) == null) {
+            boolean de = Spelling.known(Lexicon.words(Lang.DE), word), en = Spelling.known(Lexicon.words(Lang.EN), word);
+            Lang lang = Text.persian(word) ? Lang.FA : de != en ? de ? Lang.DE : Lang.EN : de && l != null && l.source != Lang.FA ? l.source : null;
+            if (lang != null) forceOnce(lang);
+        }
+        setInput(word);
+        flow.lookup(true);
+        hideKeyboard();
+    }
+
     /** Looks up the next word as {@code l}; the chip goes back to automatic when the user types again. */
     private void forceOnce(Lang l) {
         if (forced == l && !forcedOnce) return;   // the user's own chip already says so: keep it
@@ -1722,7 +1762,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             for (String a : heard) if (words.size() < 3) words.add(a);
             int max = Math.min(5, words.size() + 3);
             for (Spelling.Candidate c : typed.contains(" ") || typed.isEmpty() ? new ArrayList<Spelling.Candidate>()
-                    : Lexicon.spellings(typed, forced, 6)) {
+                    : Lexicon.spellings(typed, Text.fitting(forced, typed), 6)) {
                 // not the word shown, nor just a form of it (Kühlschrank → Kühlschränke), nor one already there
                 String k = c.word.toLowerCase(Locale.ROOT), sh = shown.toLowerCase(Locale.ROOT);
                 if (k.equals(sh) || sh.length() >= 4 && (k.startsWith(sh) || Words.fold(Lang.DE, k).startsWith(Words.fold(Lang.DE, sh)))) continue;
@@ -1754,11 +1794,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             c.setPadding(ui.dp(16), 0, ui.dp(16), 0);
             c.setBackground(ui.ripple(ui.outline(ui.bg, ui.line, 22), 22));
             c.setContentDescription(getString(R.string.suggestion_desc, w));
-            c.setOnClickListener(v -> {
-                setInput(w);
-                flow.lookup(true);
-                hideKeyboard();
-            });
+            c.setOnClickListener(v -> openOffered(w, shown));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.rightMargin = ui.dp(8);
             row.addView(c, lp);
@@ -2526,7 +2562,10 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.isPlural(shownWord);
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
         b.append(plural || n.pluralOnly ? pluralArticle(ui) : coloredArticles(n.articles(), ui));
-        b.append(' ').append(shownWord);
+        String said = n.afterArticle(shownWord);
+        b.append(' ').append(said);
+        // der Angestellte, but ein Angestellter
+        if (!said.equals(shownWord)) b.append(" (ein ").append(shownWord).append(')');
         return b;
     }
 
@@ -2534,7 +2573,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private static String spokenNoun(Nouns.Info n, String shownWord) {
         boolean plural = !n.noun.equalsIgnoreCase(shownWord) && n.isPlural(shownWord);
         String article = plural ? "die" : n.articles().split(" / ")[0].trim();
-        return article.isEmpty() ? shownWord : article + " " + shownWord;
+        return article.isEmpty() ? shownWord : article + " " + n.afterArticle(shownWord);
     }
 
     /** {@code v} with a speaker for {@code text} at its end, when there is a voice for the language. */
@@ -2654,7 +2693,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private View partsView(String word) {
         Resolver res = Lexicon.resolver();
         Compounds.Split s = res.compounds == null ? null : res.compounds.split(word);
-        if (s == null) return null;
+        if (s == null || s.corrected) return null;             // (another word than the one typed)
         LinearLayout box = column();
         box.setPadding(0, ui.dp(10), 0, 0);
         TextView h = ui.line(12, ui.sub, Ui.MEDIUM);
@@ -2689,10 +2728,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 chip.addView(m);
             }
             chip.setContentDescription(getString(R.string.word_part_desc, p.base, meaning));
-            chip.setOnClickListener(v -> {
-                setInput(p.base);
-                flow.lookup(true);
-            });
+            chip.setOnClickListener(v -> openWord(p.base, Lang.DE));
             row.addView(chip);
         }
         hs.addView(row);
@@ -2766,6 +2802,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     }
 
     private void chooseSense(Lookup l, Senses.Option o, View chip) {
+        // the dictionaries have the meaning's word in both languages (Bank as نیمکت: bench): shown without the service
+        if (!o.known.isEmpty()) {
+            Feel.tick(chip);
+            flow.saveNow();
+            flow.newGeneration();
+            showSense(l, o, new java.util.EnumMap<>(o.known));
+            return;
+        }
         if (!flow.online()) {
             Toast.makeText(this, R.string.error_offline, Toast.LENGTH_SHORT).show();
             return;
@@ -2786,18 +2830,20 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             }
             java.util.Map<Lang, String> by = new java.util.EnumMap<>(Lang.class);
             for (Lookup.Result r : res.results) by.put(r.lang, r.text);
-            // the word the dictionaries pair with the meaning (Bank as نیمکت: bench), over the service's
-            // translation of the chip alone
-            by.putAll(o.known);
-            // the meaning in English: the chip itself (wear), the English paired with it (bench, clock), or the
-            // English of a Persian chip (پوشیدن → wear)
-            String sense = o.lang == Lang.EN ? Senses.gloss(o) : !o.english.isEmpty() ? o.english
-                    : by.containsKey(Lang.EN) ? by.get(Lang.EN) : q;
-            Lookup chosen = Senses.choose(l, o, by, sense);
-            if (store.saveHistory()) history.add(chosen);       // not kept when recent words are turned off
-            WidgetProvider.updateAll(this);
-            showLookup(chosen, false, shownCorrected);
+            showSense(l, o, by);
         });
+    }
+
+    /** Shows the lookup with the chosen meaning ({@code by}: its words per language) and keeps it so. */
+    private void showSense(Lookup l, Senses.Option o, java.util.Map<Lang, String> by) {
+        Lookup chosen = Senses.choose(l, o, by, Senses.sense(l, o, by));
+        if (store.saveHistory()) history.add(chosen);       // not kept when recent words are turned off
+        // a saved word is asked with the meaning chosen now; one whose meaning the learner wrote stays as it is
+        Notebook nb = Store.notebook(this);
+        Notebook.Card card = nb.get(l.source, l.query);
+        if (card != null && card.saved && Notebook.summary(l).equals(card.back)) nb.editBack(l.source, l.query, Notebook.summary(chosen));
+        WidgetProvider.updateAll(this);
+        showLookup(chosen, false, shownCorrected);
     }
 
     /** "Number 8" above the translation of a number typed or spoken in digits. */
@@ -3067,12 +3113,18 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         top.addView(mark, mp);
         row.addView(top, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView s = ui.line(14, ui.sub, Ui.REGULAR);
-        s.setText(l.results.get(0).summary(2));
+        // the translation the card shows first: Persian under a German word for a learner with Persian explanations
+        Lookup.Result main = null;
+        for (Lookup.Result r : l.shownIn(store.shownTranslations()))
+            if (main == null || Lang.rank(r.lang, l.source, store.learning(), store.explainLang())
+                    < Lang.rank(main.lang, l.source, store.learning(), store.explainLang())) main = r;
+        s.setText((main == null ? l.results.get(0) : main).summary(2));
         Ui.bidi(s);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = ui.dp(4);
         row.addView(s, lp);
         row.setOnClickListener(v -> {
+            forceOnce(l.source);                               // read in its language again when the phone is turned
             setInput(l.query);
             flow.showSaved(l);
             hideKeyboard();
@@ -3411,7 +3463,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     /** The result on screen drawn again (word lists or voices now ready), the page staying where it was. */
     private void redrawShown() {
         int y = scroll.getScrollY();
-        showLookup(shown, forced == null, shownCorrected);
+        showLookup(shown, typedLang() == null, shownCorrected);
         scroll.post(() -> scroll.scrollTo(0, y));
     }
 

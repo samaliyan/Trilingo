@@ -99,6 +99,11 @@ final class Spelling {
         for (int i = 0; i + 1 < pairs.length; i += 2) BRITISH_WORDS.put(pairs[i], pairs[i + 1]);
     }
 
+    /** The American word of a British one no rule gives (grey → gray), or null. */
+    static String americanWord(String low) {
+        return BRITISH_WORDS.get(low);
+    }
+
     /** British words in -re whose American spelling ends in -er (centre → center). */
     private static final java.util.Set<String> BRITISH_RE = new java.util.HashSet<>(java.util.Arrays.asList(
             "centre", "epicentre", "theatre", "amphitheatre", "metre", "kilometre", "centimetre", "millimetre",

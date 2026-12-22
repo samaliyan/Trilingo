@@ -2,9 +2,9 @@
 
 # de-a1-class-vorstellen | de | A1 | message | 10 | 30 | Hello, course group | سلام به گروه کلاس
 > Sie sind neu im Deutschkurs. Der Kurs hat eine Chatgruppe. Schreiben Sie eine kurze Nachricht an die Gruppe.
-- Wie heißen Sie?	اسمتان چیست؟	heiße|Name|bin
-- Woher kommen Sie und wo wohnen Sie?	اهل کجا هستید و کجا زندگی می‌کنید؟	komme aus|wohne|Stadt
-- Welche Sprachen sprechen Sie?	به چه زبان‌هایی حرف می‌زنید؟	spreche|Persisch|Dari|Englisch|Arabisch|Türkisch|Sprachen
+- Wie heißen Sie?	اسمتان چیست؟	heiße + @name|@name|(mein|der) + Name|(Vorname|Nachname|nennen) + @me
+- Woher kommen Sie und wo wohnen Sie?	اهل کجا هستید و کجا زندگی می‌کنید؟	komme aus|komme von|bin aus|(bin|stamme|komme) + @place|(wohnen|leben|Wohnung|Zuhause|jetzt) + @place|(wohnen|leben) + @me + (in|bei|hier)|geboren|Heimat|Heimatstadt|Zuhause + @me|(Flüchtling|Land|Ausland|Dorf|Stadt) + (kommen|wohnen|leben) + @me
+- Welche Sprachen sprechen Sie?	به چه زبان‌هایی حرف می‌زنید؟	(sprechen|kann|können|lernen|verstehen|Muttersprache|schreiben|Sprache|Sprachen) + @language|Muttersprache|spreche + (gut|bisschen|viele|zwei|drei)|(Sprache|Sprachen) + @me
 + Ich heiße …	اسم من … است.	My name is …
 + Ich komme aus …	اهل … هستم.	I'm from …
 + Ich wohne in …	در … زندگی می‌کنم.	I live in …
@@ -15,10 +15,10 @@
 
 # de-a1-class-familie | de | A1 | informal | 15 | 30 | My family | خانواده‌ی من
 > Ihr neuer Brieffreund Jonas aus Hamburg möchte etwas über Ihre Familie wissen. Schreiben Sie ihm eine E-Mail.
-- Wer ist in Ihrer Familie?	خانواده‌ی شما چه کسانی هستند؟	Mutter|Vater|Bruder|Schwester|Eltern|Kinder|Sohn|Tochter|Mann|Frau
-- Wie alt sind die Personen?	هر کدام چند سال دارد؟	Jahre alt|Jahre
-- Was machen sie beruflich?	شغلشان چیست؟	Lehrer|Lehrerin|Arzt|Ärztin|arbeitet|studiert|Schüler|Schülerin|Ingenieur|Verkäufer
-- Fragen Sie Jonas nach seiner Familie.	از یوناس درباره‌ی خانواده‌اش بپرسید.	deine Familie|Geschwister|hast du
+- Wer ist in Ihrer Familie?	خانواده‌ی شما چه کسانی هستند؟	@me + (Mutter|Vater|Bruder|Schwester|Eltern|Kinder|Kind|Sohn|Tochter|Mann|Frau|Mama|Papa|Oma|Opa|Großmutter|Großvater|Ehemann|Ehefrau|Geschwister|Onkel|Tante|Baby)|verheiratet|ledig|Familie + (groß|klein|Personen)
+- Wie alt sind die Personen?	هر کدام چند سال دارد؟	Jahre alt|@age|(Jahre|Jahr|alt|Alter) + @number|(Baby|Geburtstag) + (Monate|Jahre)|@number + (Monate|Jahre)
+- Was machen sie beruflich?	شغلشان چیست؟	@job|Beruf|(arbeiten|studieren|arbeitslos|Hausfrau|Rentner|Rentnerin|Student|Studentin|Schüler|Schülerin)|(gehen|besuchen) + (Schule|Uni|Universität|Kindergarten|Kita)|(Geschäft|Laden|Firma|Fabrik|Restaurant|Büro|Krankenhaus|Job|Schule|Taxi|Bus|Lkw) + (haben|fahren|in|hat|bei) + (Mutter|Vater|Bruder|Schwester|Mann|Frau|Sohn|Tochter|er|sie|Eltern|Onkel|Tante|Mama|Papa|Cousin)|pensioniert|in Rente
+- Fragen Sie Jonas nach seiner Familie.	از یوناس درباره‌ی خانواده‌اش بپرسید.	@ask + (deine Familie|deiner Familie|Geschwister|hast du|habt ihr|und du|und dir|verheiratet|deine Eltern|dein Bruder|deine Schwester|Kinder|dein)|@you + (Familie|Eltern|Geschwister|Kinder|Bruder|Schwester) + (erzählen|erzähl|schreiben|schreib|@ask)
 + Ich habe einen Bruder und eine Schwester.	یک برادر و یک خواهر دارم.	I have a brother and a sister.
 + Meine Mutter ist … Jahre alt.	مادرم … سال دارد.	My mother is … years old.
 + Mein Vater arbeitet als …	شغل پدرم … است.	My father works as a …
@@ -30,10 +30,10 @@
 
 # de-a1-class-einkaufen | de | A1 | message | 10 | 30 | Shopping for breakfast | خرید برای صبحانه
 > Sie und Ihre Mitbewohnerin Sara machen am Sonntag ein Frühstück für Freunde. Sara geht heute einkaufen. Schreiben Sie ihr eine Nachricht.
-- Was soll Sara kaufen?	سارا چه چیزهایی بخرد؟	Brot|Brötchen|Eier|Käse|Butter|Milch|Marmelade|Tomaten|Obst|Saft
-- Wie viel brauchen Sie?	از هر کدام چقدر لازم دارید؟	Kilo|Gramm|Liter|Packung|Flasche|zwei|drei|sechs|zehn
-- Was haben Sie schon?	چه چیزهایی را از قبل در خانه دارید؟	schon|haben wir
-- Wann sind Sie zu Hause?	کی خانه هستید؟	zu Hause|Uhr|heute Abend
+- Was soll Sara kaufen?	سارا چه چیزهایی بخرد؟	@food + (brauchen|bitte|kaufen|einkaufen|holen|hol|bringen|mitbringen|bring|kauf|nehmen|fehlen|kannst|uns|wir|möchten)|(kaufen|kauf|holen|bring|brauchen) + (Frühstück|frühstücken|@number|bitte)
+- Wie viel brauchen Sie?	از هر کدام چقدر لازم دارید؟	@food + (@number|zehn|hundert|ein|eine|einen|Kilo|Gramm|Liter|Packung|Packungen|Flasche|Flaschen|Stück|Glas|Becher|Dose|Dosen|viel|bisschen)|(Kilo|Gramm|Liter|Packung|Packungen|Flasche|Flaschen) + @number|@number + (@food|Kilo|Packung)|für + @number + (Personen|Leute)|Dutzend
+- Was haben Sie schon?	چه چیزهایی را از قبل در خانه دارید؟	@food + (schon|noch|genug|Kühlschrank|zu Hause|zuhause|da|gekauft) + (haben|ist|sind|es gibt|habe|gekauft)|haben wir + @food|@food + (nicht|kein|keine|keinen) + (kaufen|brauchen)|@food + (im Kühlschrank|auf dem Tisch|in der Küche)|(genug|noch) + @food
+- Wann sind Sie zu Hause?	کی خانه هستید؟	(zu Hause|zuhause|nach Hause|da|zurück|daheim|kommen) + @me + (@time|@day|abends|Abend|mittags|später|gleich)|@me + (@time|ab) + (Hause|da|fertig|Bus|zurück|Arbeit)
 + Kannst du bitte … kaufen?	می‌شود لطفاً … بخری؟	Can you please buy …?
 + Wir brauchen noch …	… هم لازم داریم.	We still need …
 + Kaffee haben wir schon.	قهوه را که داریم.	We already have coffee.
@@ -44,24 +44,24 @@
 
 # de-a1-class-tag | de | A1 | informal | 15 | 35 | My day | روز من
 > Ihre Freundin Lea möchte wissen, wie ein normaler Tag bei Ihnen aussieht. Schreiben Sie ihr eine E-Mail.
-- Wann stehen Sie auf?	کی بیدار می‌شوید؟	stehe|früh|aufstehen
-- Was machen Sie am Vormittag und am Nachmittag?	صبح و بعدازظهر چه کار می‌کنید؟	arbeite|Kurs|Deutschkurs|lerne|Büro|Arbeit|Schule|einkaufen
-- Was machen Sie am Abend?	شب‌ها چه کار می‌کنید؟	Abend|abends|koche|sehe|lese|Sport|schlafe|telefoniere
-- Fragen Sie nach Leas Tag.	از لئا بپرسید روزش چطور می‌گذرد.	dein Tag|deinen Tag|und du
+- Wann stehen Sie auf?	کی بیدار می‌شوید؟	aufstehen|aufwachen|Wecker|stehe + (@time|früh|auf)|(beginnen|anfangen) + (Tag|früh)|(klingeln|wach|aufwachen|raus|früh) + (@time|@me)|(morgens|Morgen) + @time
+- Was machen Sie am Vormittag und am Nachmittag?	صبح و بعدازظهر چه کار می‌کنید؟	(Vormittag|Nachmittag|vormittags|nachmittags) + (@me|arbeiten|gehen)|@me + (arbeiten|Arbeit|Kurs|Deutschkurs|Sprachkurs|lernen|Büro|Schule|einkaufen|Uni|Praktikum|Hausaufgaben|Spielplatz|putzen|Mittagessen)|(bis|von|ab|um|dann|danach) + @me + (@time|Kita|Mittag|Pause|Essen|gehen|fahren|holen|treffen|bringen|Bibliothek|Supermarkt)
+- Was machen Sie am Abend?	شب‌ها چه کار می‌کنید؟	(Abend|abends|nachts|Abendessen) + @me|(ins Bett|zu Bett|schlafen|fernsehen) + @me|(abends|Abend) + (wir|ich)|(Film|Serie|Buch) + (schauen|sehen|lesen) + @me|müde + Bett
+- Fragen Sie nach Leas Tag.	از لئا بپرسید روزش چطور می‌گذرد.	@ask + (dein Tag|deinen Tag|deinem Tag|und du|und dir|machst du|stehst du|dein Alltag|arbeitest du|gehst du|lernst du|dein)|@you + (Tag|Alltag|Woche|machen|aufstehen) + (@ask|schreib|erzähl)
 + Ich stehe um … Uhr auf.	ساعت … بیدار می‌شوم.	I get up at … o'clock.
 + Von … bis … arbeite ich.	از … تا … کار می‌کنم.	I work from … to …
 + Am Abend koche ich.	شب‌ها غذا درست می‌کنم.	In the evening I cook.
 + Wie ist dein Tag?	روزت چطور می‌گذرد؟	What is your day like?
 = Liebe Lea,
-= mein Tag beginnt früh. Ich stehe um sechs Uhr auf und frühstücke. Von acht bis zwölf Uhr habe ich Deutschkurs. Am Nachmittag arbeite ich in einem Café. Am Abend koche ich und lerne noch ein bisschen. Um elf Uhr schlafe ich. Wie ist dein Tag?
+= mein Tag beginnt früh. Ich stehe um sechs Uhr auf und frühstücke. Von acht bis zwölf Uhr habe ich Deutschkurs. Am Nachmittag arbeite ich in einem Café. Am Abend koche ich und lerne noch ein bisschen. Um elf Uhr gehe ich ins Bett. Wie ist dein Tag?
 = Liebe Grüße
 = Darya
 
 # de-a1-class-wochenende | de | A1 | message | 10 | 30 | Plans for the weekend | برنامه‌ی آخر هفته
 > Ihr Freund Tom fragt: Gehen wir am Samstag zusammen schwimmen? Sie haben am Samstag keine Zeit. Schreiben Sie Tom eine Nachricht.
-- Sagen Sie, warum Sie am Samstag nicht können.	بگویید چرا شنبه وقت ندارید.	muss|arbeiten|Arbeit|lernen|Prüfung|Besuch|helfen
-- Machen Sie einen neuen Vorschlag.	پیشنهاد تازه‌ای بدهید.	Sonntag|Freitag|Montag|nächste Woche|am Abend
-- Sagen Sie Zeit und Ort.	ساعت و محل قرار را بگویید.	Uhr|Schwimmbad|Eingang|Bahnhof
+- Sagen Sie, warum Sie am Samstag nicht können.	بگویید چرا شنبه وقت ندارید.	@me + müssen|@me + (arbeiten|Arbeit|lernen|Prüfung|Besuch|helfen|Termin|krank|Arzt|Geburtstag|Hochzeit|umziehen|wegfahren|Kurs) + !@ask|weil|denn|(kommen|besuchen) + (mir|uns|mich|meine|mein) + !@ask|@me + (Umzug|Familie|Eltern|Kinder|Sohn|Tochter|Schicht|Dienst|Kurs|Test|Fest|Reise|Zahnarzt) + (Samstag|haben|müssen|kommen)|schon etwas vor|verabredet|eingeladen
+- Machen Sie einen neuen Vorschlag.	پیشنهاد تازه‌ای بدهید.	@day + (können|Zeit|passen|gehen|wollen|vielleicht|treffen|möchten|kommen|lieber|besser|@ask|frei) + !nicht + !Samstag|(Sonntag|Freitag|Montag|Woche|Abend) + (wie wäre|klappen|gehen|passen|lieber|stattdessen|statt|vielleicht|@ask)
+- Sagen Sie Zeit und Ort.	ساعت و محل قرار را بگویید.	(@time|treffen|warten|sehen) + (Eingang|Bahnhof|Kino|Schwimmbad|Park|Café|Haltestelle|vor|am|ins|im|bei|beim|zum|Zentrum|Stadt) + (@me|du|ihr)|@time + (an der|vor|am|beim|bei|im|in der|bei mir|Kasse|Eingang|Haltestelle|Platz)|(treffen|treffpunkt) + (vor|am|beim|bei|im|in|an)
 + Am Samstag kann ich leider nicht.	متأسفانه شنبه نمی‌توانم.	Unfortunately I can't on Saturday.
 + Ich muss …	باید …	I have to …
 + Hast du am Sonntag Zeit?	یکشنبه وقت داری؟	Are you free on Sunday?
@@ -72,52 +72,52 @@
 
 # de-a1-class-wohnung | de | A1 | informal | 15 | 35 | My new flat | آپارتمان تازه‌ی من
 > Sie wohnen jetzt in einer neuen Wohnung. Schreiben Sie Ihrer Freundin Nina eine E-Mail.
-- Wo ist die Wohnung?	آپارتمان کجاست؟	Zentrum|Straße|Stock|ruhig|Park|Bahnhof|Nähe
-- Wie viele Zimmer hat sie und wie sind sie?	چند اتاق دارد و اتاق‌ها چطورند؟	Zimmer|Küche|Bad|Balkon|groß|klein|hell
-- Was kostet die Wohnung?	اجاره‌اش چقدر است؟	Miete|Euro|kostet|teuer|billig
-- Laden Sie Nina ein.	نینا را دعوت کنید.	besuchen|Besuch|komm|einladen
+- Wo ist die Wohnung?	آپارتمان کجاست؟	(Wohnung|liegt|liegen|wohnen|sie|Haus|es) + (Zentrum|ruhig|Park|Bahnhof|Nähe|weit|neben|Stadtmitte|Innenstadt|@street|@place|Straße)|Stock|Etage|Erdgeschoss|Stadtzentrum|in der Nähe|(Zuhause|Wohnung|Haus) + (am|an der|in|bei|Stadtrand|Dorf|Viertel)|(Bus|zu Fuß|Minuten) + (Schule|Arbeit|Zentrum|Kurs|Haltestelle)|Stadtrand|Dachgeschoss|Viertel
+- Wie viele Zimmer hat sie und wie sind sie?	چند اتاق دارد و اتاق‌ها چطورند؟	(Zimmer|Wohnzimmer|Schlafzimmer) + (@number|haben|ein|groß|klein|hell|schön|alt|es gibt)|Küche|Balkon|Badezimmer|Bad|Quadratmeter|qm|(Räume|Raum|Terrasse|Garten|Keller|Flur|Fenster|Dusche|Möbel|Quadratmeter) + (haben|es gibt|hat|@number|groß|klein|schön)
+- Was kostet die Wohnung?	اجاره‌اش چقدر است؟	Miete|kostet|@money|(bezahlen|zahlen) + Monat|(teuer|billig|günstig) + (Wohnung|sie|nicht)|(zahlen|bezahlen|kosten|Miete) + (@number|viel|wenig|nicht)
+- Laden Sie Nina ein.	نینا را دعوت کنید.	(besuchen|besuch|einladen|kommen|komm|vorbeikommen|Besuch|übernachten) + (@you|mal|doch|zu mir|zu uns|bitte)|(besuchen|vorbeikommen|kommen|kommst|komm|sehen|zeigen|einladen|Kaffee|Tee|essen) + @you + (@me|mal|doch|bald|@ask)
 + Meine neue Wohnung ist …	آپارتمان تازه‌ام … است.	My new flat is …
 + Die Wohnung hat zwei Zimmer, eine Küche und ein Bad.	آپارتمان دو اتاق، یک آشپزخانه و یک حمام دارد.	The flat has two rooms, a kitchen and a bathroom.
-+ Die Miete ist … Euro.	اجاره … یورو است.	The rent is … euros.
++ Die Wohnung kostet … Euro im Monat.	اجاره‌ی آپارتمان ماهی … یورو است.	The flat costs … euros a month.
 + Besuch mich doch mal!	یک وقت بیا به من سر بزن!	Come and visit me!
 = Liebe Nina,
-= ich habe jetzt eine neue Wohnung! Die Wohnung ist im Zentrum, aber die Straße ist ruhig. Die Wohnung hat zwei Zimmer, eine kleine Küche und ein Bad. Das Wohnzimmer ist groß und hell. Die Miete ist 650 Euro. Besuch mich doch mal am Wochenende!
+= ich habe jetzt eine neue Wohnung! Die Wohnung ist im Zentrum, aber die Straße ist ruhig. Die Wohnung hat zwei Zimmer, eine kleine Küche und ein Bad. Das Wohnzimmer ist groß und hell. Die Wohnung kostet 650 Euro im Monat. Besuch mich doch mal am Wochenende!
 = Viele Grüße
 = Sara
 
 # de-a1-class-feier | de | A1 | informal | 15 | 35 | My birthday party | جشن تولد من
 > Sie hatten letzte Woche Geburtstag. Ihre Freundin Anna war nicht da. Schreiben Sie ihr eine E-Mail.
-- Wann und wo war die Party?	جشن کی و کجا بود؟	Samstag|Sonntag|Freitag|Park|Garten|Café|zu Hause|Restaurant
-- Wer war da?	چه کسانی آنجا بودند؟	Freunde|Familie|Eltern|Kollegen|Gäste|Schwester|Bruder
-- Wie war das Wetter?	هوا چطور بود؟	Wetter|Sonne|sonnig|warm|kalt|Regen|windig
-- Was war besonders schön?	چه چیزی از همه بهتر بود؟	Kuchen|Geschenk|Musik|lecker|toll
+- Wann und wo war die Party?	جشن کی و کجا بود؟	(Party|Feier|Geburtstag|Geburtstagsparty|feiern|Fest) + (@day|@time|im|in|am|bei|zu Hause|zuhause|gestern)|(@me|Party|Geburtstag) + (@day|gestern|letzten|letzte|vorgestern) + (feiern|gefeiert|war|hatte|im|in|bei)
+- Wer war da?	چه کسانی آنجا بودند؟	(Freunde|Familie|Eltern|Kollegen|Gäste|Schwester|Bruder|Leute|Nachbarn|Freundin|Freund|Kinder|Personen|Mutter|Vater|Cousin|Cousine|Großeltern) + (da|dabei|gekommen|kommen|eingeladen|hier|war|waren)|(alle|viele|@number|wenige) + (gekommen|da|Leute|Gäste|Kurs|Freunde|Personen)|(Onkel|Tante|Oma|Kurs) + (gekommen|da|dabei)
+- Wie war das Wetter?	هوا چطور بود؟	Wetter|sonnig|windig|regnen|(Sonne|Regen|warm|kalt|Schnee|Grad) + (war|hat|es war|scheinen|schien|hatten)|(Himmel|Wolken|Gewitter|nass|heiß|frisch|bewölkt) + (war|hat|waren|hatten)
+- Was war besonders schön?	چه چیزی از همه بهتر بود؟	(Kuchen|Torte|Geschenk|Geschenke|Musik|Essen|tanzen|singen|Spiele|Überraschung|lecker|toll|lustig|Spaß|besonders|am schönsten) + (war|waren|haben|hat|habe|hatten|bekommen)|(Gitarre|Lied|gesungen|getanzt|schön|wunderschön|schönste|Spiel|Kerzen|Blumen|Fotos|gegrillt|gelacht|gefreut|super) + (war|haben|hat|habe|mir)
 + Letzte Woche hatte ich Geburtstag.	هفته‌ی پیش تولدم بود.	It was my birthday last week.
 + Die Party war am Samstag im Park.	جشن شنبه در پارک بود.	The party was on Saturday in the park.
 + Das Wetter war super, sonnig und warm.	هوا عالی بود، آفتابی و گرم.	The weather was great, sunny and warm.
-+ Schade, du warst nicht da!	حیف که نبودی!	What a pity you weren't there!
++ Schade, dass du nicht da warst!	حیف که نبودی!	What a pity you weren't there!
 = Liebe Anna,
-= letzte Woche hatte ich Geburtstag. Die Party war am Samstag im Park. Meine Familie und viele Freunde waren da. Das Wetter war super, sonnig und warm. Der Kuchen von meiner Mutter war sehr lecker. Schade, du warst nicht da!
+= letzte Woche hatte ich Geburtstag. Die Party war am Samstag im Park. Meine Familie und viele Freunde waren da. Das Wetter war super, sonnig und warm. Der Kuchen von meiner Mutter war sehr lecker. Schade, dass du nicht da warst!
 = Herzliche Grüße
 = Mina
 
 # de-a1-class-ankunft | de | A1 | message | 10 | 25 | Pick me up at the station | بیا ایستگاه دنبالم
 > Sie besuchen am Freitag Ihren Freund Tobias in Leipzig. Sie sind schon im Zug, aber der Zug hat Verspätung. Schreiben Sie Tobias eine Nachricht.
-- Wann kommen Sie jetzt an?	حالا کی می‌رسید؟	Uhr|später|erst
-- Bitten Sie Tobias, Sie abzuholen.	از توبیاس بخواهید دنبالتان بیاید.	abholen|holst du|Bahnhof
-- Wo warten Sie?	کجا منتظر می‌مانید؟	warte|Gleis|Ausgang|Eingang|Café
+- Wann kommen Sie jetzt an?	حالا کی می‌رسید؟	(ankommen|komme|ankomme|Zug|da|später|erst) + (@time|Minuten|Stunde|Stunden) + (@me|ankommen|Zug)|@me + @time + (bei dir|da|ankommen|dort|Bahnhof|kommen|sein|Leipzig)|(Minuten|Stunde|Stunden) + (später|zu spät|Verspätung)|@time + ankommen
+- Bitten Sie Tobias, Sie abzuholen.	از توبیاس بخواهید دنبالتان بیاید.	abholen|(holst|hol|holen) + (mich|ab)|(kommst|komm|kommen) + Bahnhof + @you|@you + (Bahnhof|holen|kommen|mitnehmen|Auto) + (@ask|bitte)
+- Wo warten Sie?	کجا منتظر می‌مانید؟	@me + (warten|stehen|bin|treffen|sitzen) + (Gleis|Ausgang|Eingang|Café|Bahnhof|vor|Halle|Taxi|Haltestelle|Kiosk|am|im|dort|hier|beim|Bahnsteig)|@me + (Bäckerei|Bank|Kiosk|Halle|Haupteingang|Parkplatz|Wartesaal|McDonald's|draußen|drinnen|oben|unten) + (warten|bin|stehe|sitzen|setzen|treffen)
 + Mein Zug hat leider eine halbe Stunde Verspätung.	متأسفانه قطارم نیم ساعت تأخیر دارد.	Unfortunately my train is half an hour late.
 + Ich komme erst um … Uhr an.	تازه ساعت … می‌رسم.	I won't arrive until … o'clock.
 + Kannst du mich am Bahnhof abholen?	می‌توانی بیایی ایستگاه دنبالم؟	Can you pick me up at the station?
-+ Ich warte am Gleis …	کنار سکوی … منتظر می‌مانم.	I'll wait at platform …
++ Ich warte an Gleis …	کنار سکوی … منتظر می‌مانم.	I'll wait at platform …
 = Hallo Tobias,
-= mein Zug hat leider eine halbe Stunde Verspätung. Ich komme erst um 18 Uhr in Leipzig an. Kannst du mich bitte am Bahnhof abholen? Ich warte am Gleis 4. Bis später!
+= mein Zug hat leider eine halbe Stunde Verspätung. Ich komme erst um 18 Uhr in Leipzig an. Kannst du mich bitte am Bahnhof abholen? Ich warte an Gleis 4. Bis später!
 = Arash
 
 # de-a1-class-cafe | de | A1 | message | 10 | 25 | Coffee after class | قهوه بعد از کلاس
 > Ihre Kurskollegin Elif schreibt: Gehen wir morgen nach dem Kurs ins Café? Schreiben Sie Elif eine Antwort.
-- Sagen Sie ja oder nein.	بگویید می‌آیید یا نه.	gern|gerne|ja|leider|gute Idee
-- Schlagen Sie eine Uhrzeit vor.	ساعتی را برای قرار پیشنهاد کنید.	Uhr|halb|Viertel
-- Was möchten Sie essen oder trinken?	چه چیزی می‌خواهید بخورید یا بنوشید؟	Kuchen|Apfelkuchen|Tee|Kaffee|Cappuccino|Saft|Wasser|möchte
+- Sagen Sie ja oder nein.	بگویید می‌آیید یا نه.	(ja|gern|gerne|klar|natürlich|leider|nein|Lust|gute Idee|tolle Idee|super Idee|schöne Idee) + (@me|du|Uhr|Zeit|Kurs|Idee|kommen|mit|nicht)|leider + nicht|(schöne|gute|tolle|super) + Idee|@me + (dabei|kommen|mitkommen|mit|Zeit|keine Zeit|müde|arbeiten) + (ich|gern|morgen|nicht|nach)|kein Problem|einverstanden
+- Schlagen Sie eine Uhrzeit vor.	ساعتی را برای قرار پیشنهاد کنید.	@time + (@me|passen|gehen|treffen|können|@you|gut|ok|okay|@ask|Café)|@time + (Pause|fertig|frei|treffen|klappt|Kurs)|(nach|direkt nach) + Kurs + (@me|gehen|treffen)
+- Was möchten Sie essen oder trinken?	چه چیزی می‌خواهید بخورید یا بنوشید؟	(trinken|essen|möchten|möchte|nehmen|hätte|bestellen|mag|will|am liebsten) + (@food|Apfelkuchen|Käsekuchen|Cappuccino|Espresso|Eis|Sandwich|nichts|etwas|Cola|Torte|Stück|Suppe|Limonade)|@me + (trinken|essen|möchten|nehmen|Hunger|Durst) + (gern|immer|nur|heiße|warme|kalte|süß|etwas|einen|eine|ein) + !Uhr
 + Ja, gern!	بله، با کمال میل!	Yes, I'd love to!
 + Passt dir … Uhr?	ساعت … برایت مناسب است؟	Does … o'clock suit you?
 + Ich möchte einen Tee und ein Stück Kuchen.	یک چای و یک تکه کیک می‌خواهم.	I'd like a tea and a piece of cake.
@@ -128,10 +128,10 @@
 
 # de-a1-class-urlaub | de | A1 | informal | 15 | 30 | Holiday greetings | سلام از سفر
 > Sie machen Urlaub am Meer. Schreiben Sie Ihrem Freund Jan eine Karte.
-- Wo sind Sie?	کجا هستید؟	Hotel|Strand|Insel|Ostsee|Nordsee|Stadt
-- Wie ist das Wetter?	هوا چطور است؟	Wetter|Sonne|warm|heiß|kalt|regnet
-- Was machen Sie jeden Tag?	هر روز چه کار می‌کنید؟	schwimme|schwimmen|wandere|wandern|lese|lesen|Fahrrad
-- Wann kommen Sie zurück?	کی برمی‌گردید؟	zurück|nächste Woche
+- Wo sind Sie?	کجا هستید؟	(@me|Hotel|Grüße|Urlaub) + (Hotel|Strand|Insel|Ostsee|Nordsee|@place|Meer|Berge|Bergen|Campingplatz|Ferienwohnung|See) + (bin|sind|ist|wohnen|von|aus|liegt|hier|machen)|@me + (auf|an|am|in|bei) + (bin|sind|wohnen|Urlaub|Haus|Zimmer|schlafen|hier) + !zurück|(Urlaub|Reise) + (@place|auf)
+- Wie ist das Wetter?	هوا چطور است؟	Wetter|sonnig|windig|regnen|(warm|heiß|kalt|bewölkt|Grad|schön) + (es ist|ist es|hier|es sind|jeden Tag)|Sonne + (scheinen|haben|viel)|(Wetter|Sonne|windig|Wind|Wolken|Regen|heiß|warm|kalt) + (hier|ist|scheint|nicht|gibt|haben)|@number + Grad
+- Was machen Sie jeden Tag?	هر روز چه کار می‌کنید؟	@me + (schwimmen|wandern|lesen|Fahrrad|spazieren|essen|besuchen|tauchen|spielen|liegen|besichtigen|baden|schlafen|tanzen|Ausflug|Ausflüge|Museum|Fotos|zum Strand|an den Strand|jeden Tag) + !war|(jeden Tag|jeden Morgen|morgens|abends|nachmittags|immer|oft|viel|meistens) + @me
+- Wann kommen Sie zurück?	کی برمی‌گردید؟	(zurück|nach Hause|wieder|zurückkommen|zurückfahren|bleiben|fliegen) + (@day|@time|Woche|Tage|bald|@number)|(zurück|nach Hause|Heimweg|abreisen|wieder da|sehen uns) + (@day|bald|Woche|am|in|dann)
 + Viele Grüße aus …!	سلام از …!	Greetings from …!
 + Das Wetter ist herrlich.	هوا عالی است.	The weather is wonderful.
 + Ich schwimme jeden Tag im Meer.	هر روز در دریا شنا می‌کنم.	I swim in the sea every day.
@@ -143,10 +143,10 @@
 
 # de-a1-class-krank | de | A1 | formal | 15 | 30 | Ill today | امروز مریضم
 > Sie sind krank und können heute nicht zum Deutschkurs kommen. Ihre Lehrerin heißt Frau Berger. Schreiben Sie ihr eine E-Mail.
-- Was haben Sie?	بیماری‌تان چیست؟	Fieber|Kopfschmerzen|Halsschmerzen|Bauchschmerzen|erkältet|Erkältung|Grippe|Husten
-- Was machen Sie heute?	امروز چه کار می‌کنید؟	Arzt|Ärztin|Praxis|Bett|Termin
-- Wann kommen Sie wieder?	کی دوباره به کلاس می‌آیید؟	wieder|morgen|Montag|nächste Woche
-- Fragen Sie nach den Hausaufgaben.	درباره‌ی تکلیف‌ها بپرسید.	Hausaufgaben|Aufgaben|Arbeitsblatt
+- Was haben Sie?	بیماری‌تان چیست؟	Fieber|@pain|erkältet|Erkältung|Grippe|Husten|Schnupfen|weh|übel|Allergie|krank|(nicht gut|schlecht|müde|Schmerzen|Durchfall|Kopf|Bauch|Rücken|Zahn|Bein|Magen|Hals) + @me + (habe|bin|geht|weh|fühle|tut|Schmerzen)
+- Was machen Sie heute?	امروز چه کار می‌کنید؟	@me + (Arzt|Ärztin|Praxis|Bett|Termin|Krankenhaus|schlafen|ausruhen|Apotheke|zu Hause|zuhause)|@me + (liegen|bleiben|trinken|Tee|Tabletten|Medikamente|Suppe|Ruhe|gehen) + (heute|Bett|Hause|Arzt|viel|nur|Tee)
+- Wann kommen Sie wieder?	کی دوباره به کلاس می‌آیید؟	(wieder|zurück|kommen|da|gesund|Kurs) + @day + !nicht|(hoffe|bald) + (kommen|gesund|wieder)|wieder + (kommen|gesund|da)|@me + (nächste Woche|morgen|übermorgen|bald|@day|in zwei Tagen) + (wieder|kommen|Kurs|da|hoffe)
+- Fragen Sie nach den Hausaufgaben.	درباره‌ی تکلیف‌ها بپرسید.	Hausaufgaben|Hausaufgabe|Arbeitsblatt|Arbeitsblätter|Übungen|Übung|Aufgaben|(Seite|Seiten|Buch|machen|lernen|gemacht|Thema|Lektion) + @ask|(Kurs|Unterricht|Buch|machen|lernen) + (was|welche|welches) + (@ask|schreiben|schicken)|Material|Kopien
 + Leider kann ich heute nicht zum Kurs kommen.	متأسفانه امروز نمی‌توانم به کلاس بیایم.	Unfortunately I can't come to class today.
 + Ich habe Fieber und Halsschmerzen.	تب و گلودرد دارم.	I have a temperature and a sore throat.
 + Ich gehe heute zum Arzt.	امروز پیش دکتر می‌روم.	I'm going to the doctor today.
@@ -158,10 +158,10 @@
 
 # de-a1-class-termin | de | A1 | formal | 15 | 40 | Moving an appointment | جابه‌جا کردن نوبت
 > Sie haben am Dienstag um 9 Uhr einen Termin beim Zahnarzt. Sie können nicht kommen. Schreiben Sie der Praxis eine E-Mail.
-- Sagen Sie, warum Sie nicht kommen können.	بگویید چرا نمی‌توانید بیایید.	arbeiten|Arbeit|muss|Kind|krank|Kurs|Prüfung
-- Bitten Sie um einen neuen Termin.	نوبت تازه‌ای بخواهید.	neuen Termin|anderen Termin|verschieben
-- Wann haben Sie Zeit?	کی وقت دارید؟	Mittwoch|Donnerstag|Freitag|Nachmittag|Vormittag
-- Bitten Sie um eine Antwort.	بخواهید به شما جواب بدهند.	Antwort|antworten|anrufen|Bescheid
+- Sagen Sie, warum Sie nicht kommen können.	بگویید چرا نمی‌توانید بیایید.	@me + (krank|arbeiten|Arbeit|Prüfung|Reise|Dienst|Schicht|Besuch|Krankenhaus|verreist|wegfahren|Deutschkurs|Sprachkurs|Schule|Unfall) + !@ask|weil|denn|(Kind|Sohn|Tochter|Baby) + krank|keine Zeit|@me + (Chef|Kollege|Kinder|Familie|Auto|Zug|weg|Termin beim|Vorstellungsgespräch|Amt|Jobcenter) + (muss|brauchen|haben|bin|kann|kaputt|müssen)
+- Bitten Sie um einen neuen Termin.	نوبت تازه‌ای بخواهید.	neuen Termin|anderen Termin|neue Termin|andere Termin|neuer Termin|anderer Termin|verschieben|anderen Tag|andere Zeit|andere Uhrzeit|(später|früher) + @ask|Termin + (geben|bekommen|ändern|möglich) + !am Dienstag|(anderen|neuen|später|nächste Woche|andere) + (Tag|Zeit|Termin|kommen|@ask) + !leider|(gibt es|haben Sie) + (frei|etwas|noch|Termine|Zeit) + @ask
+- Wann haben Sie Zeit?	کی وقت دارید؟	(@day|Vormittag|Nachmittag|vormittags|nachmittags|morgens|abends|@time|immer) + (Zeit|passen|gut|frei|möglich|kann ich) + !nicht|@me + (@day|vormittags|nachmittags|abends|früh|nach|ab) + (frei|Zeit|passt|können|möglich|gut)
+- Bitten Sie um eine Antwort.	بخواهید به شما جواب بدهند.	Antwort|antworten|anrufen|Bescheid|Rückmeldung|zurückrufen|(schreiben|schreib|sagen|informieren|melden|E-Mail|mailen) + (mir|mich|bitte)|(schreiben|antworten|sagen|rufen|Nachricht|Telefon|Handy|Nummer|E-Mail) + (Sie|mir|mich) + (bitte|@ask|können|per)
 + Ich habe am … einen Termin.	روز … نوبت دارم.	I have an appointment on …
 + Leider kann ich nicht kommen.	متأسفانه نمی‌توانم بیایم.	Unfortunately I can't come.
 + Kann ich bitte einen neuen Termin bekommen?	می‌شود لطفاً نوبت تازه‌ای بگیرم؟	Could I please have a new appointment?
@@ -174,10 +174,10 @@
 # de-a2-umzug | de | A2 | message | 15 | 30 | Help with the move | کمک برای اسباب‌کشی
 > Sie ziehen am Samstag in eine neue Wohnung. Ihr Freund Karim hat ein Auto.
 > Schreiben Sie Karim eine kurze Nachricht.
-- Bitten Sie um Hilfe.	از کریم کمک بخواهید.	helfen|Hilfe|bitte|können
-- Sagen Sie, wann und wo Sie sich treffen.	بگویید کی و کجا همدیگر را می‌بینید.	Uhr|treffen|morgens|vor dem Haus|Adresse|Straße
-- Fragen Sie nach dem Auto.	درباره‌ی ماشینش بپرسید.	Auto|fahren|Kisten|Möbel|transportieren
-- Sagen Sie, wie Sie sich bedanken möchten.	بگویید چطور می‌خواهید تشکر کنید.	Pizza|Essen|einladen|danke|kochen|Abendessen
+- Bitten Sie um Hilfe.	از کریم کمک بخواهید.	helfen|Hilfe|hilfst|(mitmachen|kommen|Zeit) + (Umzug|tragen) + @ask|@you + (helfen|tragen|Zeit|kommen|schleppen|vor) + (@ask|bitte)|(schaffen|allein) + nicht + @me|brauche + (dich|jemanden)
+- Sagen Sie, wann und wo Sie sich treffen.	بگویید کی و کجا همدیگر را می‌بینید.	(treffen|los|losgehen|beginnen|anfangen) + (@time|@day|morgens|vor|bei mir|@street)|Adresse|@street|(kommen|da) + (@you|wir) + @time|(bei mir|vor dem|vor der|@street|Haus|Wohnung|Eingang) + (@time|@day) + (@you|wir|kommen|treffen|sein|los)
+- Fragen Sie nach dem Auto.	درباره‌ی ماشینش بپرسید.	Auto + (@you|mitbringen|können|leihen|benutzen|@ask|brauchen|haben)|(Wagen|Transporter|Lkw|Kombi) + (@you|wir|mieten|benutzen)|(Kisten|Möbel|Sofa) + (transportieren|fahren|bringen)|(Auto|Wagen|Schrank|Kisten|Sofa|Bett) + @you + (@ask|bring|bitte|groß|nehmen)
+- Sagen Sie, wie Sie sich bedanken möchten.	بگویید چطور می‌خواهید تشکر کنید.	Pizza|einladen + !@ask|(Essen|essen|Abendessen|kochen|Bier|grillen|Kuchen|Döner|Geschenk|Getränke|bezahlen|kaufen) + (@me + @you|dich|dir|euch|danach|alle|gibt|ich)|(danke|bedanken|Dank) + (dir|dich|mich|ich|schon|jetzt|später|mit)|(danken|Dankeschön|Belohnung|spendieren|ausgeben|Frühstück|Kaffee|Mittagessen) + (@me|dir|dich|alle|bekommst)
 + Kannst du mir bitte helfen?	می‌شود لطفاً کمکم کنی؟	Can you please help me?
 + Hast du am Samstag Zeit?	شنبه وقت داری؟	Are you free on Saturday?
 + Wir treffen uns um … Uhr.	ساعت … همدیگر را می‌بینیم.	We'll meet at … o'clock.
@@ -190,9 +190,9 @@
 # de-a2-sprachkurs | de | A2 | message | 15 | 30 | Missing the language class | غیبت در کلاس زبان
 > Sie können morgen nicht zum Deutschkurs kommen. Ihre Kurskollegin heißt Elena.
 > Schreiben Sie Elena eine Nachricht.
-- Sagen Sie, warum Sie nicht kommen.	بگویید چرا نمی‌آیید.	krank|Fieber|Erkältung|Arzt|Kopfschmerzen|Termin|Grippe|arbeiten
-- Bitten Sie Elena, der Lehrerin Bescheid zu sagen.	از النا بخواهید به معلم خبر بدهد.	Lehrerin|Lehrer|Bescheid|informieren|entschuldigen
-- Bitten Sie um die Hausaufgaben.	تکلیف‌ها را بخواهید.	Hausaufgaben|Hausaufgabe|schicken|Foto|Aufgaben|Arbeitsblatt
+- Sagen Sie, warum Sie nicht kommen.	بگویید چرا نمی‌آیید.	@me + (krank|Fieber|Erkältung|erkältet|Arzt|Zahnarzt|@pain|Termin|Grippe|arbeiten|Arbeit|Besuch|umziehen|Prüfung|weh|schlecht|Unfall|Vorstellungsgespräch) + !@ask|weil|denn|@me + (muss|müssen|habe|bin) + (Jobcenter|Amt|zum|zur|Kind|Sohn|Tochter|Handwerker|Bus|verreist|Beerdigung|Hochzeit|Ausländerbehörde)|nicht + (kommen|da) + (mein|meine|ich habe)
+- Bitten Sie Elena, der Lehrerin Bescheid zu sagen.	از النا بخواهید به معلم خبر بدهد.	Bescheid|entschuldigen|informieren|(Lehrerin|Lehrer|Kursleiterin|Kursleiter|Frau|Herr|Herrn|ihr|ihm) + (sagen|sag|sagst|erzählen|schreiben|geben)|(Lehrerin|Lehrer|Frau) + (Nachricht|Entschuldigung|wissen|weitersagen|ausrichten|grüßen)
+- Bitten Sie um die Hausaufgaben.	تکلیف‌ها را بخواهید.	Hausaufgaben|Hausaufgabe|Arbeitsblatt|Arbeitsblätter|Aufgaben|Übungen|(schicken|schick|Foto|Fotos|Seiten|Buch|aufhaben|auf|gelernt|gemacht|verpassen) + @ask|(schicken|schick|fotografieren|mitbringen|sagen|Tafel|Lektion|Thema|Zettel|Kopie|Kopien) + (@ask|mir|bitte) + (Kurs|Hausaufgaben|Tafel|Zettel|Buch|Foto|was|Thema|Kopie|Lektion)
 + Leider kann ich morgen nicht kommen.	متأسفانه فردا نمی‌توانم بیایم.	Unfortunately I can't come tomorrow.
 + Ich habe Fieber.	تب دارم.	I have a temperature.
 + Kannst du der Lehrerin Bescheid sagen?	می‌توانی به معلم خبر بدهی؟	Can you let the teacher know?
@@ -204,10 +204,10 @@
 
 # de-a2-geburtstag | de | A2 | informal | 20 | 40 | A birthday invitation | دعوت به جشن تولد
 > Sie haben bald Geburtstag und machen eine kleine Party. Schreiben Sie Ihrer Freundin Julia eine E-Mail.
-- Wann und wo ist die Party?	جشن کی و کجاست؟	Samstag|Freitag|Sonntag|Uhr|Wohnung|Garten|Park|bei mir
-- Wen laden Sie noch ein?	دیگر چه کسانی را دعوت می‌کنید؟	Freunde|Freundinnen|Kollegen|Familie|Nachbarn|Kurs|Bruder|Schwester
-- Was soll Julia mitbringen?	یولیا چه چیزی با خودش بیاورد؟	mitbringen|Salat|Kuchen|Getränke|Musik|Spiel
-- Bitten Sie um eine Antwort.	از یولیا بخواهید جواب بدهد.	antworten|Antwort|Bescheid|zusagen|absagen
+- Wann und wo ist die Party?	جشن کی و کجاست؟	(Party|Geburtstag|feiern|Feier|grillen|Fest|Geburtstagsparty|kommen|sie ist|einladen) + (@day|@time|Wohnung|Garten|Park|Stadtpark|bei mir|Restaurant|zu Hause|zuhause)|(werden|werde) + (@number|Jahre) + @me|@me + (feiern|Party|Fest) + (in|im|ab|bei|zu|auf)
+- Wen laden Sie noch ein?	دیگر چه کسانی را دعوت می‌کنید؟	(einladen|kommen|da|dabei) + (Freunde|Freundinnen|Kollegen|Familie|Nachbarn|Bruder|Schwester|Leute|Eltern|Cousin|Cousine|Mitschüler|Klasse|Freundin|Freund|Deutschkurs)|einladen + (auch|noch|alle)|(alle|ganze|viele|auch) + (kommen|einladen|Kurs|da|Leute|Kolleginnen|Mitbewohner|Tom|Kinder)
+- Was soll Julia mitbringen?	یولیا چه چیزی با خودش بیاورد؟	mitbringen|(bring|bringst|bringen|machen|kaufen|kannst) + (Salat|Kuchen|Getränke|Musik|Spiel|Spiele|Chips|trinken|Dessert|Nachtisch|Saft|etwas|nichts) + (@you|bitte)|bring + (mit|bitte)|@you + (haben|mitbringen|bringen|Box|Lautsprecher|Stühle|Grill|Gitarre|Teller|Gläser|kochen|backen|helfen) + (noch|bitte|vielleicht|@ask|toll|mit) + !kommst
+- Bitten Sie um eine Antwort.	از یولیا بخواهید جواب بدهد.	antworten|Antwort|Bescheid|zusagen|absagen|(kommst|schreib|schreiben|sag|sagen|anrufen|ruf|melden|meld) + (ob|mir|bald|bitte)|@ask + (kommst du|hast du Zeit|kannst du kommen)|(Bescheid|sag|sagen|schreib|melden|antworten|Nachricht|anrufen) + (ob|bis|klappt|kommst|kannst|bitte|bald)
 + Ich lade dich zu meiner Geburtstagsparty ein.	به جشن تولدم دعوتت می‌کنم.	I'm inviting you to my birthday party.
 + Die Party beginnt um … Uhr.	جشن ساعت … شروع می‌شود.	The party starts at … o'clock.
 + Kannst du … mitbringen?	می‌توانی … با خودت بیاوری؟	Can you bring …?
@@ -220,10 +220,10 @@
 
 # de-a2-ausflug | de | A2 | informal | 20 | 40 | A weekend trip | گردش آخر هفته
 > Sie haben am Wochenende einen Ausflug gemacht. Schreiben Sie Ihrem Freund Daniel eine E-Mail.
-- Wohin sind Sie gefahren und mit wem?	کجا رفتید و با چه کسی؟	fahren|See|Berge|Stadt|Zug|Bus|Familie|Freunde
-- Was haben Sie dort gemacht?	آنجا چه کار کردید؟	wandern|schwimmen|besichtigen|essen|spazieren|fotografieren|Picknick
-- Wie war das Wetter?	هوا چطور بود؟	Wetter|Sonne|sonnig|Regen|regnen|warm|kalt|windig
-- Machen Sie einen Vorschlag für das nächste Mal.	برای دفعه‌ی بعد پیشنهادی بدهید.	zusammen|mitkommen|nächstes Mal|Lust|nächste Woche
+- Wohin sind Sie gefahren und mit wem?	کجا رفتید و با چه کسی؟	@me + (fahren|waren|war|Ausflug|gehen|besuchen|reisen|sind|bin|Reise) + (@place|nach|zum|zur|an den|am|in die|ans|ins|in den|See|Zug|Bus|Auto)|@me + (Freund|Freunden|Freundin|Kollegen|Familie|Mann|Frau|Kindern) + (fahren|war|waren|Ausflug|gefahren|mit|unterwegs|Wochenende)
+- Was haben Sie dort gemacht?	آنجا چه کار کردید؟	(@me|man|die Kinder|dort|da) + (gewandert|wandern|schwimmen|besichtigen|essen|spazieren|fotografieren|Picknick|laufen|spielen|sehen|gesehen|kaufen|grillen|trinken|mieten|klettern|Fotos|Museum|baden|angeln|tanzen|Schloss|Boot|genießen) + !@ask|@me + (Wanderung|Spaziergang|Tour|Führung|Fahrrad|Café|Restaurant|Suppe|Kaffee|gesessen|gefunden|Zoo|Markt|Kirche|Burg|Turm)
+- Wie war das Wetter?	هوا چطور بود؟	Wetter|sonnig|windig|regnen|(Sonne|Regen|warm|kalt|Schnee|heiß|bewölkt|Grad) + (war|hat|scheinen|schien|hatten|es)|(neblig|Nebel|nass|stürmisch|Sturm|Gewitter|Wolken|Himmel|schönes Wetter|sonnig|trocken) + (war|es|hatten|hat|waren|kein|Glück)
+- Machen Sie einen Vorschlag für das nächste Mal.	برای دفعه‌ی بعد پیشنهادی بدهید.	nächstes Mal|nächste Mal|nächsten Mal|mitkommen|mitfahren|(zusammen|Lust|nächste Woche|nächstes Wochenende|Wochenende|bald|Sommer) + (wir|du)|@you + (nächstes|nächste|mit|Lust|mal|dabei|kommen) + (@ask|wir|zusammen|möchten|müssen|fahren)
 + Am Sonntag bin ich nach … gefahren.	یکشنبه به … رفتم.	On Sunday I went to …
 + Wir haben ein Picknick gemacht.	پیک‌نیک کردیم.	We had a picnic.
 + Das Wetter war sonnig und warm.	هوا آفتابی و گرم بود.	The weather was sunny and warm.
@@ -236,10 +236,10 @@
 # de-b1-neue-wohnung | de | B1 | informal | 25 | 80 | My new flat | خانه‌ی جدید من
 > Sie sind vor zwei Wochen in eine Wohnung in einer anderen Stadt gezogen. Ihre Freundin Lena wohnt noch in Ihrer alten Stadt.
 > Schreiben Sie Lena eine E-Mail.
-- Beschreiben Sie die Wohnung.	خانه را توصیف کنید.	Zimmer|Balkon|Küche|hell|groß|Quadratmeter|Bad|Miete
-- Wie sind die Nachbarn?	همسایه‌ها چطورند؟	Nachbar|Nachbarin|Nachbarinnen|nett|freundlich|kennenlernen|laut|ruhig
-- Was ist noch schwierig?	هنوز چه چیزی برایتان سخت است؟	schwierig|Problem|fehlen|vermissen|Möbel|Internet|Kisten|Ämter
-- Laden Sie Lena ein.	لنا را دعوت کنید.	einladen|besuchen|Besuch|vorbeikommen|übernachten|Gästezimmer|Sofa
+- Beschreiben Sie die Wohnung.	خانه را توصیف کنید.	Zimmer + (@number|haben|groß|klein|hell|ein|es gibt)|Balkon|Küche|Quadratmeter|qm|Badezimmer|Bad|Stock|Wohnzimmer|Schlafzimmer|Miete|Wohnung + (hell|groß|klein|schön|teuer|günstig|möbliert)|(Räume|Dach|Fenster|Garten|Terrasse|Keller|Flur|Altbau|Neubau|Erdgeschoss) + (@me|haben|liegt|groß|mit|es gibt)
+- Wie sind die Nachbarn?	همسایه‌ها چطورند؟	Nachbar|Nachbarn|Nachbarin|Nachbarinnen|Nachbarschaft|(neben|gegenüber|Haus|unter mir|über mir|Hausbewohner|Mitbewohner|oben) + (Leute|Familie|nett|freundlich|Mann|Frau|Dame|Paar|laut|ruhig)|(Haus|Tür|Stock|Wand|Treppenhaus) + (Leute|grüßen|helfen|kennen|kennenlernen|Musik|hören|laut) + @me
+- Was ist noch schwierig?	هنوز چه چیزی برایتان سخت است؟	schwierig|Problem|Probleme|schwer|nicht leicht|nicht einfach|anstrengend|Heimweh|(fehlen|vermissen|leider|noch) + (mir|kein|keine|keinen|nicht|Möbel|Internet|Kisten)|(Sorgen|Papierkram|Papiere|Amt|stört|kaputt|laut|teuer|Umzug|auspacken|Schrank|Lampe|Lampen) + (noch|nicht|kein|keine|leider|viel) + @me
+- Laden Sie Lena ein.	لنا را دعوت کنید.	(einladen|besuchen|Besuch|vorbeikommen|übernachten|kommen|komm|schlafen|Gästezimmer|Sofa) + @you|@you + (herkommen|kommen|besuchen|Bett|zeigen|vorbei|Wochenende|Matratze) + (@ask|bald|für|wann|mal|magst|willst)
 + Ich wohne jetzt seit … in …	الان … است که در … زندگی می‌کنم.	I've been living in … for …
 + Die Wohnung hat zwei Zimmer und einen Balkon.	خانه دو اتاق و یک بالکن دارد.	The flat has two rooms and a balcony.
 + Leider habe ich noch kein Internet.	متأسفانه هنوز اینترنت ندارم.	Unfortunately I don't have internet yet.
@@ -260,10 +260,10 @@
 # de-b1-sportverein | de | B1 | informal | 25 | 80 | Joining a sports club | عضویت در باشگاه ورزشی
 > Ihr Freund Jonas möchte mehr Sport machen, weiß aber nicht, wie. Sie sind seit einigen Monaten Mitglied in einem Sportverein.
 > Schreiben Sie Jonas eine E-Mail.
-- Welchen Sport machen Sie und wie oft?	چه ورزشی می‌کنید و چند وقت یک بار؟	Fußball|Volleyball|Basketball|schwimmen|Badminton|laufen|trainieren|Training|pro Woche
-- Was gefällt Ihnen am Verein?	از چه چیز باشگاه خوشتان می‌آید؟	gefallen|Leute|Trainer|Trainerin|Mannschaft|Spaß|Freunde|nett
-- Was kostet die Mitgliedschaft?	هزینه‌ی عضویت چقدر است؟	kosten|Euro|Beitrag|Monat|günstig|billig|teuer
-- Schlagen Sie Jonas ein Probetraining vor.	به یوناس پیشنهاد کنید به یک جلسه‌ی تمرین آزمایشی بیاید.	Probetraining|mitkommen|ausprobieren|zusammen|kostenlos|nächste Woche
+- Welchen Sport machen Sie und wie oft?	چه ورزشی می‌کنید و چند وقت یک بار؟	@me + @sport|@me + (trainieren|spielen|Training) + (pro Woche|in der Woche|jeden|jede Woche|einmal|zweimal|dreimal|@day)|@me + (Sport|Verein|Mannschaft|Ruderer|Halle|Wasser|Platz|Kurs) + (Woche|jeden|@day|zweimal|einmal|dreimal|oft|abends)|(mal die Woche|mal in der Woche)
+- Was gefällt Ihnen am Verein?	از چه چیز باشگاه خوشتان می‌آید؟	gefallen + (mir|uns)|am besten|(Leute|Trainer|Trainerin|Mannschaft|Verein|Atmosphäre|Team|Stimmung|Training) + (nett|lustig|Spaß|toll|freundlich|locker|super|Geduld|gut|sympathisch|motivieren)|(neue|viele) + (Freunde|Leute)|@me + (mögen|gefallen|finden|lieben|schätzen|Spaß) + (besonders|dass|weil|Leute|alle|sehr|gut|toll|super)
+- Was kostet die Mitgliedschaft?	هزینه‌ی عضویت چقدر است؟	Beitrag|Mitgliedschaft|Mitgliedsbeitrag|kostet|kosten|@money|(günstig|billig|teuer|bezahlen|zahlen) + (Monat|Jahr|nicht|@number|man)|(Geld|Gebühr|gratis|umsonst|zahlen|bezahlen) + (Monat|Jahr|nichts|wenig|viel|man|ich)
+- Schlagen Sie Jonas ein Probetraining vor.	به یوناس پیشنهاد کنید به یک جلسه‌ی تمرین آزمایشی بیاید.	Probetraining|mitkommen|ausprobieren|mitmachen|(kommen|komm|kommst|probieren|vorbeikommen|testen) + (@you|doch|mal|Training) + (Training|mit|@ask|mal|probier)|@you + (Lust|zuschauen|kommen|mitkommen|Training|probieren|anfangen|dabei) + (@ask|mal|doch|einfach|willst)
 + Das finde ich super!	به نظرم عالی است!	I think that's great!
 + Wir trainieren zweimal pro Woche.	هفته‌ای دو بار تمرین می‌کنیم.	We train twice a week.
 + Am meisten gefällt mir, dass …	بیشتر از همه از این خوشم می‌آید که …	What I like most is that …
@@ -284,10 +284,10 @@
 # de-b1-praktikum | de | B1 | informal | 25 | 80 | My new internship | کارآموزی جدید من
 > Sie machen seit einem Monat ein Praktikum. Ihre Freundin Anna aus dem Deutschkurs möchte wissen, wie es Ihnen geht.
 > Schreiben Sie Anna eine E-Mail.
-- Wo machen Sie das Praktikum und was sind Ihre Aufgaben?	کجا کارآموزی می‌کنید و وظایفتان چیست؟	Firma|Büro|Hotel|Praxis|Werkstatt|Kunden|Patienten|Termin|helfen|Aufgaben
-- Wie sind die Kollegen?	همکارانتان چطورند؟	Kollegen|Kollegin|Kolleginnen|Chef|Chefin|Team|nett|hilfsbereit
-- Was ist schwierig für Sie?	چه چیزی برایتان سخت است؟	schwierig|schwer|Problem|Dialekt|Telefon|telefonieren|aufstehen|verstehen
-- Was möchten Sie nach dem Praktikum machen?	بعد از کارآموزی می‌خواهید چه کار کنید؟	Ausbildung|Stelle|Job|bewerben|bleiben|übernehmen|Zukunft|studieren
+- Wo machen Sie das Praktikum und was sind Ihre Aufgaben?	کجا کارآموزی می‌کنید و وظایفتان چیست؟	(Praktikum|arbeiten) + (@place|in einer|in einem|bei|Firma|Büro|Hotel|Praxis|Werkstatt|Krankenhaus|Kindergarten|Schule|Kita|Restaurant)|Aufgaben|Aufgabe|@me + (helfen|empfangen|aufräumen|organisieren|reparieren|putzen|vorbereiten|beantworten|begleiten|sortieren) + (Kunden|Patienten|Gäste|Kinder|Termine|Akten|Lager|den|die|bei)|Praktikum + (in|bei|im|als)|@me + (machen|schreiben|wiegen|formen|bedienen|verkaufen|kochen|zeichnen|aufnehmen|messen|kopieren|telefonieren|bringen|waschen) + (den|die|das|und|am) + !möchte
+- Wie sind die Kollegen?	همکارانتان چطورند؟	Kollege|Kollegen|Kollegin|Kolleginnen|Team|Mitarbeiter|Mitarbeiterinnen|Chef|Chefin|(Kolleginnen|Meister|Meisterin|Anleiter|Anleiterin|Verkäuferinnen|Pfleger|Ärzte|alle|Leute) + (nett|freundlich|helfen|erklären|gut|streng|hilfsbereit|klar|verstehen|lustig)
+- Was ist schwierig für Sie?	چه چیزی برایتان سخت است؟	schwierig|schwer|Problem|Probleme|nicht einfach|nicht leicht|anstrengend|stressig|(verstehen|Dialekt|telefonieren|aufstehen|Fachwörter|sprechen) + (nicht|schnell|zu|früh)|(früh|nachts|müde|gewöhnen|Angst|Fehler|schnell|Rücken|lange|Stress|Fremdwörter) + (@me|nicht|zu) + !möchte + !nett
+- Was möchten Sie nach dem Praktikum machen?	بعد از کارآموزی می‌خواهید چه کار کنید؟	(nach dem Praktikum|danach|später|Zukunft|nachher|möchten|will|würde|Plan) + (Ausbildung|Stelle|Job|bewerben|bleiben|arbeiten|studieren|Studium|Beruf|werden)|Ausbildung|bewerben|@me + (Traum|Ziel|hoffen|wollen|möchten|Vertrag|Zukunft|Plan|später) + (Ausbildung|Beruf|Stelle|bleiben|werden|arbeiten|lernen|Firma|Vertrag)
 + Danke für deine Nachricht!	ممنون از پیامت!	Thanks for your message!
 + Ich mache mein Praktikum in …	کارآموزی‌ام را در … می‌گذرانم.	I'm doing my internship at …
 + Meine Kollegen sind sehr hilfsbereit.	همکارانم همیشه آماده‌ی کمک هستند.	My colleagues are very helpful.
@@ -308,10 +308,10 @@
 # de-b1-reklamation | de | B1 | formal | 25 | 60 | Complaint about an online order | شکایت از خرید اینترنتی
 > Sie haben bei einem Online-Shop einen Wasserkocher bestellt. Das Gerät ist kaputt angekommen.
 > Schreiben Sie an den Kundenservice.
-- Was haben Sie wann bestellt?	چه چیزی سفارش دادید و چه تاریخی؟	Bestellnummer|bestellen|Bestellung|Datum|März|April|letzte Woche
-- Beschreiben Sie das Problem.	مشکل را شرح دهید.	funktionieren|Deckel|Riss|beschädigt|Schalter|Kabel|Karton|defekt
-- Was soll die Firma tun?	شرکت باید چه کار کند؟	Ersatz|ersetzen|umtauschen|Umtausch|Geld|zurückzahlen|erstatten|neues Gerät
-- Fragen Sie, wer die Rücksendung bezahlt.	بپرسید هزینه‌ی پس فرستادن کالا را چه کسی می‌پردازد.	Kosten|kostenlos|kostenlosen|Rücksendeschein|Versandkosten|Porto|bezahlen|übernehmen
+- Was haben Sie wann bestellt?	چه چیزی سفارش دادید و چه تاریخی؟	Bestellnummer|Rechnungsnummer|Kundennummer|(bestellen|bestellt|kaufen|gekauft|Bestellung) + (@day|@me|Woche|bei Ihnen|vor|gestern)|@me + (bestellen|kaufen|erhalten|bekommen) + (Tagen|Tage|Wochen|Seite|Shop|Nummer|vor|am)
+- Beschreiben Sie das Problem.	مشکل را شرح دهید.	funktionieren|beschädigt|defekt|kaputt|Riss|zerbrochen|Kratzer|undicht|tropfen|(gehen|angehen|einschalten|ausschalten|wird|heizen) + (nicht|kein) + !@ask|läuft + (aus|Wasser)|fehlen + (Teil|Deckel|Kabel|Anleitung|Schalter)|falsche|falschen|(abgebrochen|gebrochen|locker|verbogen|Loch|leckt|nass|schmutzig|benutzt|Fehler|Mangel|Schaden|heiß|warm|stinken|riechen) + (ist|war|wird|hat|sind|nicht)
+- Was soll die Firma tun?	شرکت باید چه کار کند؟	Ersatz|ersetzen|umtauschen|Umtausch|Geld + (zurück|zurückzahlen|erstatten|wieder)|zurückzahlen|erstatten|Rückerstattung|(neues|neuen|neue|andere|anderen|anderes) + (schicken|möchte|senden|bitte|bekommen|Gerät)|reparieren|Reparatur|(schicken|senden|möchten|bitten|überweisen|liefern) + (neuen|neues|neue|anderes|Betrag|Geld|zurück|Kaufpreis|Austausch)
+- Fragen Sie, wer die Rücksendung bezahlt.	بپرسید هزینه‌ی پس فرستادن کالا را چه کسی می‌پردازد.	(bezahlen|zahlen|Kosten|kosten|kostenlos|kostenlosen|übernehmen|übernimmt|trägt) + (Rücksendung|zurückschicken|zurücksenden|Versand|Versandkosten|Porto|Paket|Rückversand|wer)|Rücksendeschein|Versandkosten|Rücksendekosten|(wer|muss ich|Kosten|Porto|gratis|bezahlen|zahlen) + (Paket|Post|zurück|Rücksendung|zurückschicken|Versand|Transport)
 + Am … habe ich bei Ihnen … bestellt.	در تاریخ … از شما … سفارش دادم.	On … I ordered … from you.
 + Leider ist das Gerät beschädigt angekommen.	متأسفانه دستگاه وقتی به دستم رسید، آسیب دیده بود.	Unfortunately the device arrived damaged.
 + Ich möchte den Artikel umtauschen.	می‌خواهم کالا را عوض کنم.	I would like to exchange the item.
@@ -330,10 +330,10 @@
 # de-b1-buergeramt | de | B1 | formal | 20 | 60 | Moving an appointment | جابه‌جا کردن نوبت اداره
 > Sie haben einen Termin beim Bürgeramt, um Ihre neue Wohnung anzumelden. Sie können aber an diesem Tag nicht kommen.
 > Schreiben Sie an das Bürgeramt.
-- Nennen Sie Ihren Termin.	بگویید نوبتتان چه روز و ساعتی است.	Uhr|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Datum|Vorgangsnummer|Buchungsnummer
-- Erklären Sie, warum Sie nicht kommen können.	توضیح دهید چرا نمی‌توانید بیایید.	Prüfung|Arbeit|arbeiten|Schicht|krank|Operation|Reise|Vorstellungsgespräch
-- Bitten Sie um einen neuen Termin.	یک نوبت جدید بخواهید.	neuen Termin|verschieben|Ersatztermin|nächsten Woche|vormittags|Vormittag|nachmittags|passen
-- Fragen Sie, welche Unterlagen Sie mitbringen müssen.	بپرسید چه مدارکی باید همراه ببرید.	Unterlagen|Dokumente|Mietvertrag|Wohnungsgeberbestätigung|Pass|Reisepass|mitbringen
+- Nennen Sie Ihren Termin.	بگویید نوبتتان چه روز و ساعتی است.	(Termin|Vorgangsnummer|Buchungsnummer|Terminnummer) + (@day|@time|am|um)|(@day|@time) + (Zeit|reserviert|gebucht|Termin|Anmeldung|vereinbart|online) + @me
+- Erklären Sie, warum Sie nicht kommen können.	توضیح دهید چرا نمی‌توانید بیایید.	weil|denn|(ich|mein|meine|meiner) + (Prüfung|arbeiten|Schicht|krank|Operation|Reise|Vorstellungsgespräch|Arzttermin|Krankenhaus|verreist|Dienstreise|Chef|Arbeitgeber|Unfall) + !@ask|@me + (Unterricht|Test|Schule|Zahnarzt|Arzt|Dienst|Flug|Beerdigung|Hochzeit|Kind|Sohn|Tochter|Umzug|weg) + (muss|habe|bin|an diesem Tag|krank|nicht) + !@ask
+- Bitten Sie um einen neuen Termin.	یک نوبت جدید بخواهید.	neuen Termin|anderen Termin|neuer Termin|anderer Termin|neue Termin|andere Termin|verschieben|Ersatztermin|verlegen|(Woche danach|nächste Woche|nächsten Woche|Vormittag|vormittags|Nachmittag|nachmittags|anderen Tag|später) + (passen|können|könnte|möglich|Zeit|kommen|frei)|(Woche|Tag|Tage|Uhrzeit|früher|später|morgens|abends) + (frei|möglich|darauf|andere|anderer|anderen|noch|passen|lieber) + (Sie|mir|ich|es)
+- Fragen Sie, welche Unterlagen Sie mitbringen müssen.	بپرسید چه مدارکی باید همراه ببرید.	(Unterlagen|Dokumente|Papiere|Formulare|Formular|Mietvertrag|Pass|Reisepass|Ausweis|Wohnungsgeberbestätigung|mitbringen|mitnehmen) + (@ask|welche|was|wissen|ob|reichen)|(welche|was|brauchen|dabeihaben|vorlegen|Kopie|Original) + (Papiere|Unterlagen|Dokumente|mitbringen|mitnehmen|Ausweis|dabeihaben|Pass|Termin)
 + Ich habe am … um … Uhr einen Termin.	روز … ساعت … نوبت دارم.	I have an appointment on … at …
 + Leider kann ich an diesem Tag nicht kommen, weil …	متأسفانه آن روز نمی‌توانم بیایم، چون …	Unfortunately I can't come on that day because …
 + Könnten Sie mir bitte einen neuen Termin geben?	ممکن است لطفاً یک نوبت جدید به من بدهید؟	Could you please give me a new appointment?
@@ -351,10 +351,10 @@
 # de-b1-heizung | de | B1 | formal | 25 | 60 | The heating is broken | خرابی شوفاژ
 > In Ihrer Wohnung funktioniert die Heizung seit einigen Tagen nicht. Sie haben schon beim Hausmeister angerufen, aber nichts ist passiert.
 > Schreiben Sie an Ihre Hausverwaltung.
-- Beschreiben Sie das Problem genau.	مشکل را دقیق شرح دهید.	kalt|Grad|Heizkörper|Wohnzimmer|Schlafzimmer|warmes Wasser|Zimmer
-- Seit wann gibt es das Problem und wem haben Sie es schon gemeldet?	این مشکل از کی شروع شده و تا حالا به چه کسی خبر داده‌اید؟	Montag|Dienstag|Mittwoch|Woche|zweimal|dreimal|mehrmals|melden
-- Warum ist die Sache dringend?	چرا موضوع فوری است؟	dringend|Kind|Kinder|Baby|erkältet|Winter|Gesundheit|krank
-- Was soll die Hausverwaltung tun?	مدیریت ساختمان باید چه کار کند؟	reparieren|Reparatur|Techniker|Handwerker|schicken|Heizlüfter|so schnell wie möglich
+- Beschreiben Sie das Problem genau.	مشکل را دقیق شرح دهید.	(Heizung|Heizkörper|Wohnung|Zimmer|Wohnzimmer|Schlafzimmer|Bad) + (kalt|Grad|funktionieren|kaputt|warm|defekt|ausgefallen)|warmes Wasser|heißes Wasser|(Heizung|Heizkörper|Thermostat|Kinderzimmer|Küche) + (kalt|aus|geht nicht|kaputt|Geräusche|tropfen|nicht|bleiben)|Grad + (nur|in)|kein + Warmwasser
+- Seit wann gibt es das Problem und wem haben Sie es schon gemeldet?	این مشکل از کی شروع شده و تا حالا به چه کسی خبر داده‌اید؟	(seit|schon) + (@day|Tagen|Tage|Wochen|Woche|gestern|@number|Monat)|(anrufen|melden|schreiben|informieren|Bescheid|sagen|sprechen) + (Hausmeister|zweimal|dreimal|mehrmals|bereits|Herrn|Ihnen|schon)|(seit|letzten|letzte|vor|bereits|mehrmals) + (@day|Woche|Tagen|Telefon|angerufen|gesagt|Mail|E-Mail|gemeldet|Hausmeister)
+- Warum ist die Sache dringend?	چرا موضوع فوری است؟	dringend|Baby|(Kind|Kinder|Mutter|Vater|Oma|Frau|Sohn|Tochter|Eltern|wir) + (krank|erkältet|kleines|kleine|frieren|Gesundheit|schwanger)|Gesundheit|minus|nicht länger|frieren|Schimmel|Winter + (wir|jetzt|mein)|@me + (Kinder|Kind|Baby|alt|schwanger|krank|Husten|Schnupfen|Asthma|Eltern) + (kalt|krank|haben|schlafen|schon|deshalb)|(eilig|Notfall|gefährlich|friert|Frost)
+- Was soll die Hausverwaltung tun?	مدیریت ساختمان باید چه کار کند؟	(Techniker|Handwerker|reparieren|Reparatur|Heizlüfter|jemanden|Monteur|kümmern|Installateur) + (schicken|bitte|bitten|Sie|so schnell|sofort|heute|möglich|bestellen|müssen)|Mietminderung|(bitten|bitte|erwarten|fordern|möchten) + (Techniker|Handwerker|reparieren|kommen|schicken|Termin|Lösung|Firma|kümmern|Miete|jemanden)
 + Seit … funktioniert die Heizung nicht mehr.	از … شوفاژ کار نمی‌کند.	Since … the heating hasn't been working.
 + Ich habe das schon dem Hausmeister gemeldet.	موضوع را قبلاً به سرایدار گفته‌ام.	I have already reported it to the caretaker.
 + Die Sache ist dringend, weil …	موضوع فوری است، چون …	The matter is urgent because …
@@ -372,15 +372,15 @@
 # de-b1-homeoffice | de | B1 | opinion | 25 | 80 | Working from home | دورکاری
 > In einem Online-Forum wird über das Thema „Homeoffice“ diskutiert: Arbeitet man besser zu Hause oder im Büro?
 > Schreiben Sie Ihre Meinung.
-- Ihre Erfahrung mit Homeoffice	تجربه‌ی شما از دورکاری	Erfahrung|Firma|Kollegen|Tag|pro Woche|Arbeitgeber|Chef
-- Vorteile	مزایا	Vorteil|Fahrzeit|Fahrt|sparen|ruhig|konzentrieren|flexibel|Familie
-- Nachteile	معایب	Nachteil|allein|einsam|Kontakt|fehlen|Ablenkung|Feierabend|Pause
-- Ihre Meinung: Was ist die beste Lösung?	نظر شما: بهترین راه‌حل چیست؟	Mischung|Kombination|meiner Meinung nach|beides|beidem|ideal|am besten|Lösung
+- Ihre Erfahrung mit Homeoffice	تجربه‌ی شما از دورکاری	@me + (Erfahrung|Firma|Kollegen|pro Woche|Arbeitgeber|Chef|Homeoffice|Beruf|Büro|arbeiten) + !fehlen|@me + (arbeiten|sitzen|Job|Übersetzer|Firma|Schreibtisch|Büro|Beruf|Homeoffice) + (seit|Jahren|Jahre|Tage|oft|immer|nur|zu Hause|manchmal)
+- Vorteile	مزایا	Vorteil|Vorteile|Fahrzeit|sparen|konzentrieren|flexibel|mehr Zeit|(ruhig|ruhiger|Familie|Kinder|bequem|praktisch|gemütlich|entspannter) + (ich|man|zu Hause) + !stören|(muss|müssen) + nicht + (fahren|Bus|Auto|Zug|Stau)|(Zeit|Geld|Stau|Stunde|Fahrkarte|Weg|kochen|ausschlafen|Pause|Pausen|Ruhe|Kleidung) + (sparen|mehr|schnell|kein|weniger|länger|selbst) + !nicht
+- Nachteile	معایب	Nachteil|Nachteile|einsam|allein|(Kollegen|Kontakt) + (fehlen|nicht|kein|keinen|weniger|vermissen)|Ablenkung|ablenken|abgelenkt|stören|Feierabend|schlechte Seiten|bis spät|(Internet|Technik|Pausen) + (nicht|Probleme|keine|weniger)|(Problem|schwer|schwierig|langweilig|Rücken|Stuhl|Platz|Lärm|Kinder|Freunde|Gespräche|Team|faul) + (zu Hause|nicht|kein|fehlen|laut|weniger|stören|leider)
+- Ihre Meinung: Was ist die beste Lösung?	نظر شما: بهترین راه‌حل چیست؟	Mischung|Kombination|beides|beidem|beste Lösung|Lösung|(meiner Meinung nach|ich finde|ich denke|ich glaube|ich bin der Meinung|meiner Ansicht nach|meines Erachtens|ideal|perfekt|am besten) + (Tage|Tag|Büro|zu Hause|Homeoffice|man|jeder|entscheiden|arbeiten|beste)|(am besten|besser|sollte|sollten|Regel|entscheiden|wählen|selbst|Fazit|insgesamt|perfekt) + (Firma|jeder|jede|alle|man|Tage|beides|zusammen|ich|wäre)
 + Für mich hat das große Vorteile.	این کار برای من مزیت‌های زیادی دارد.	For me this has big advantages.
 + Es gibt aber auch Nachteile.	اما معایبی هم دارد.	But there are also disadvantages.
 + Außerdem fällt es mir schwer, …	علاوه بر این، برایم سخت است که …	Besides, I find it hard to …
 + Meiner Meinung nach ist … die beste Lösung.	به نظر من … بهترین راه‌حل است.	In my opinion … is the best solution.
-= Ich arbeite seit zwei Jahren bei einer Versicherung und darf zwei Tage pro Woche zu Hause arbeiten. Für mich hat das große Vorteile. Ich spare jeden Tag fast zwei Stunden Fahrzeit, und zu Hause kann ich mich besser konzentrieren, weil es ruhiger ist.
+= Ich arbeite seit zwei Jahren bei einer Versicherung und darf zwei Tage pro Woche zu Hause arbeiten. Für mich hat das große Vorteile. An diesen Tagen spare ich fast zwei Stunden Fahrzeit, und zu Hause kann ich mich besser konzentrieren, weil es ruhiger ist.
 =
 = Es gibt aber auch Nachteile. Wenn ich die ganze Woche allein am Schreibtisch sitzen würde, würden mir meine Kollegen fehlen. Außerdem fällt es mir manchmal schwer, pünktlich Feierabend zu machen.
 =
@@ -389,10 +389,10 @@
 # de-b1-social-media | de | B1 | opinion | 25 | 80 | Children and social media | کودکان و شبکه‌های اجتماعی
 > Auf einer Internetseite für Eltern wird diskutiert: Ab welchem Alter sollten Kinder soziale Medien benutzen?
 > Schreiben Sie Ihre Meinung im Forum.
-- Wie ist die Situation in Ihrer Familie?	در خانواده‌ی شما اوضاع چطور است؟	Sohn|Tochter|Neffe|Nichte|Handy|Smartphone|Familie|Geschwister
-- Welche Gefahren gibt es?	چه خطرهایی وجود دارد؟	Gefahr|gefährlich|Mobbing|Fremde|Daten|süchtig|Sucht|Fotos
-- Was ist positiv?	چه جنبه‌های مثبتی دارد؟	positiv|positive|Kontakt|Freunde|lernen|Verwandte|Vorteil|Ausland
-- Ab welchem Alter? Begründen Sie Ihre Meinung.	از چند سالگی؟ برای نظرتان دلیل بیاورید.	Jahre|Jahren|zwölf|vierzehn|sechzehn|12|13|14|16
+- Wie ist die Situation in Ihrer Familie?	در خانواده‌ی شما اوضاع چطور است؟	@me + (Sohn|Söhne|Tochter|Töchter|Neffe|Nichte|Geschwister|Bruder|Schwester|Regeln|Kinder|Familie) + !positiv + !@age|@me + (Sohn|Tochter|Neffe|Nichte|Kinder|Bruder|Schwester|Cousin|Familie|Zuhause) + (Handy|Telefon|Konto|TikTok|Instagram|YouTube|haben|nutzen|benutzen|dürfen|möchten|will)
+- Welche Gefahren gibt es?	چه خطرهایی وجود دارد؟	Gefahr|Gefahren|gefährlich|Mobbing|süchtig|Sucht|Risiko|Risiken|abhängig|beleidigen|zu viel Zeit|(fremde|Daten|Fotos|Angst|falsche|Gewalt|aufhören|Betrüger|schlafen) + (Kinder|Kind|Leute|Internet|können|passieren|Informationen|schreiben)|(Videos|Bilder|Fremde|Werbung|Lügen|Konzentration|Noten|einschlafen|Augen|allein|Druck|Vergleich|Internet) + (nicht|nichts|zu viel|schlecht|falsch|nie|gefährlich|weniger|sehen|wer)
+- Was ist positiv?	چه جنبه‌های مثبتی دارد؟	positiv|positive|positiven|Vorteil|Vorteile|nützlich|(Kontakt|Freunde|lernen|Verwandte|Verwandten|Cousins|Cousinen|Ausland|Ideen|Spaß) + (können|kann|auch|bleiben|finden|sprechen|chatten)|(gut|schön|praktisch|hilft|helfen|interessant|kreativ|Vorteil) + (Kontakt|lernen|Sprachen|Sprache|Schule|Freunde|Familie|Informationen|Videos|Hobby|dass)
+- Ab welchem Alter? Begründen Sie Ihre Meinung.	از چند سالگی؟ برای نظرتان دلیل بیاورید.	(@number|Alter|ab) + (Jahre|Jahren|Alter|vierzehn|sechzehn|zwölf|achtzehn|14|16|12|13|15|18) + (ab|erst|finden|denken|sollten|sollte|dürfen|Meinung|frühestens|vorher)|erst mit + @number|(erlauben|erlaubt|dürfen|sollte|sollten|warten|verbieten|Meinung|finde|würde) + (@number|Alter|Jahren|Jahre|fünfzehn|vierzehn|sechzehn|dreizehn|zwölf|achtzehn|alt)
 + Ich sehe darin einige Gefahren.	به نظرم این کار چند خطر دارد.	I see some dangers in it.
 + Es gibt aber auch positive Seiten.	اما جنبه‌های مثبتی هم دارد.	But there are also positive sides.
 + Außerdem …	علاوه بر این …	Besides, …
@@ -408,10 +408,10 @@
 # de-b2-sprachschule | de | B2 | formal | 40 | 150 | Complaint to a language school | شکایت از آموزشگاه زبان
 > Sie haben bei einer privaten Sprachschule einen Intensivkurs B2 gebucht und 600 Euro bezahlt. Der Kurs entspricht nicht der Beschreibung auf der Internetseite der Schule.
 > Schreiben Sie eine Beschwerde an die Leitung der Sprachschule.
-- Was wurde Ihnen versprochen?	چه قولی به شما داده بودند؟	versprechen|ankündigen|Internetseite|Website|Teilnehmer|Teilnehmende|höchstens|maximal|Prüfungsvorbereitung
-- Welche Probleme gibt es im Kurs?	کلاس چه مشکل‌هایی دارد؟	Lehrkraft|Lehrer|Kursleiter|Kursleiterin|wechseln|ausfallen|Raum|Material|Personen
-- Welche Folgen hat das für Sie?	این وضع چه پیامدهایی برای شما دارد؟	Prüfung|vorbereitet|Folgen|Urlaub|Anerkennung|Job|enttäuscht|Zeit
-- Was erwarten Sie von der Sprachschule?	از آموزشگاه چه انتظاری دارید؟	erstatten|Erstattung|zurückzahlen|Gutschein|kostenlos|kostenlose|Folgekurs|Ermäßigung|Antwort
+- Was wurde Ihnen versprochen?	چه قولی به شما داده بودند؟	versprechen|ankündigen|höchstens|maximal|laut Ihrer|zusagen|garantieren|(Internetseite|Website|Webseite|Homepage|Werbung|Anzeige|Beschreibung|Prospekt|Broschüre) + (stehen|stand|schreiben|lesen|Personen|Teilnehmer|dass)|(Prospekt|Katalog|Vertrag|Beratung|Internet|Rede|Seite|Flyer|E-Mail|Angebot) + (versprechen|maximal|stehen|stand|heißen|hieß|sollten|sollte|von|laut|kleine|erfahrene) + !Teil
+- Welche Probleme gibt es im Kurs?	کلاس چه مشکل‌هایی دارد؟	(Lehrkraft|Lehrer|Lehrerin|Dozent|Dozentin|Kursleiter|Kursleiterin|Unterricht|Unterrichtstage|Stunden|Bücher|Material|Raum|Leute|Personen) + (wechseln|gewechselt|ausfallen|krank|eng|engen|klein|kleinen|zu viele|verschiedene|fehlen|erst|kein|keinen|sitzen|schlecht) + !erstatten|tatsächlich|in Wirklichkeit|die Realität|(Kurs|Unterricht|Gruppe|Klasse|Lehrer|Raum|Lehrbuch|Niveau) + (niemand|zu|kein|keine|keinen|nur|überfüllt|unpünktlich|langweilig|laut|kalt|ausfallen|absagen|inzwischen|ständig|unterschiedlich)
+- Welche Folgen hat das für Sie?	این وضع چه پیامدهایی برای شما دارد؟	@me + (Prüfung|Test|vorbereitet|Folgen|Urlaub|Anerkennung|Job|enttäuscht|Zertifikat|Studium|Studienbeginn|bestehen|bestanden|unzufrieden|verlieren)|@me + (deshalb|deswegen|dadurch|folglich|Prüfung|Test|Fortschritt|Fortschritte|verloren|Zertifikat|Frist|Kosten|Beruf|Ausbildung|umsonst|gelernt) + (nicht|kaum|kein|keine|muss|wenig|verloren|umsonst|verschieben)
+- Was erwarten Sie von der Sprachschule?	از آموزشگاه چه انتظاری دارید؟	erstatten|Erstattung|zurückzahlen|Gutschein|kostenlos|kostenlosen|kostenlose|Ermäßigung|Rückerstattung|(Geld|Geldes|Kursgebühr) + (zurück|Teil|Hälfte)|(erwarten|fordern|verlangen) + (Antwort|Sie|dass)|(verlangen|fordern|erwarten|bitten|möchten|wünschen) + (Gebühr|Teil|Stellungnahme|überweisen|Geld|Lösung|Entschädigung|Entschuldigung|Preis|Kurs|Rechnung|Rückzahlung)
 + Ich wende mich an Sie, weil …	این نامه را برای شما می‌نویسم، چون …	I am contacting you because …
 + Laut Ihrer Internetseite …	طبق وب‌سایت شما …	According to your website …
 + Tatsächlich … jedoch …	اما در واقع …	In fact, however, …
@@ -433,10 +433,10 @@
 # de-b2-bewerbung | de | B2 | formal | 40 | 150 | Applying for an internship | درخواست کارآموزی
 > Sie haben im Internet eine Anzeige gesehen: Eine Firma für Softwareentwicklung in Ihrer Stadt sucht Praktikantinnen und Praktikanten für sechs Monate.
 > Schreiben Sie eine Bewerbung an Frau Schulz aus der Personalabteilung.
-- Ihre Ausbildung und Berufserfahrung	تحصیلات و سابقه‌ی کاری شما	studieren|Studium|Informatik|Abschluss|Universität|Bachelor|Berufserfahrung|arbeiten
-- Warum interessieren Sie sich für diese Stelle?	چرا به این کار علاقه دارید؟	interessieren|Interesse|reizen|begeistern|Projekte|Bereich|kennenlernen
-- Welche Kenntnisse bringen Sie mit?	چه مهارت‌هایی دارید؟	Kenntnisse|Programmiersprache|Python|Java|Englisch|Persisch|beherrschen|Team
-- Wann können Sie anfangen? Bitten Sie um ein Gespräch.	از کی می‌توانید شروع کنید؟ درخواست مصاحبه کنید.	anfangen|beginnen|zur Verfügung|Vorstellungsgespräch|Gespräch|persönlich|Einladung
+- Ihre Ausbildung und Berufserfahrung	تحصیلات و سابقه‌ی کاری شما	@me + (studieren|Studium|Abschluss|Universität|Bachelor|Master|Berufserfahrung|arbeiten|Ausbildung|Umschulung|tätig|Diplom) + !@day|@me + (Abitur|Schule|Lehre|Beruf|Erfahrung|Erfahrungen|Studium|Praktikum|Firma|Unternehmen) + (haben|abschließen|abgeschlossen|machen|gemacht|sammeln|gesammelt|arbeiten|Jahre|Jahren)
+- Warum interessieren Sie sich für diese Stelle?	چرا به این کار علاقه دارید؟	(interessieren|Interesse|reizen|begeistern|gefallen|motivieren|spannend|besonders) + (mich|mir|Ihre|Ihrer|Stelle|Firma|Sie)|(Ausschreibung|Anzeige|Firma|Unternehmen|Aufgabe|Aufgaben|Branche|Traum|Produkte) + (ansprechen|angesprochen|gefallen|wollen|wollte|möchte|passen|bewundern|neugierig|überzeugen|gern) + @me
+- Welche Kenntnisse bringen Sie mit?	چه مهارت‌هایی دارید؟	Kenntnisse|Programmiersprache|Python|Java|JavaScript|Excel|Teamarbeit|teamfähig|Stärken|(ich) + (beherrschen|spreche|fließend|umgehen|auskennen|Team)|@me + (programmieren|Programmieren|Deutsch|Englisch|Persisch|Arabisch|Sprachen|Computer|Office|organisieren|lerne schnell|Umgang|kann|Erfahrung mit) + (gut|sehr|seit|fließend|sicher|schnell|gern|auch)
+- Wann können Sie anfangen? Bitten Sie um ein Gespräch.	از کی می‌توانید شروع کنید؟ درخواست مصاحبه کنید.	(anfangen|beginnen|zur Verfügung|bereit|verfügbar|starten) + (ich|ab|Ihnen)|Vorstellungsgespräch|(Einladung|Gespräch|persönlich|vorstellen) + (freuen|Ihnen|ich|persönlichen)|(ab|ab dem|sofort|jederzeit|ab sofort|frei|kurzfristig) + (@day|arbeiten|anfangen|beginnen|verfügbar|kommen|Praktikum) + @me|(treffen|kennenlernen|sprechen|Termin|Rückmeldung) + (freuen|gern|persönlich|möchte)
 + Mit großem Interesse habe ich Ihre Anzeige gelesen.	آگهی شما را با علاقه‌ی زیاد خواندم.	I read your advertisement with great interest.
 + Hiermit bewerbe ich mich um …	با این نامه برای … درخواست می‌دهم.	I hereby apply for …
 + Ich verfüge über gute Kenntnisse in …	با … به‌خوبی آشنا هستم.	I have a good knowledge of …
@@ -459,10 +459,10 @@
 # de-b2-muelltrennung | de | B2 | opinion | 40 | 150 | Separating rubbish | تفکیک زباله
 > In der Online-Diskussion einer Lokalzeitung geht es um die Frage: Sollte die Stadt kontrollieren, ob die Bewohner ihren Müll richtig trennen, und bei Fehlern Bußgelder verlangen?
 > Schreiben Sie einen Beitrag, in dem Sie Ihre Meinung begründen.
-- Wie wird bei Ihnen der Müll getrennt, und wie gut klappt das?	در محل شما زباله‌ها را چطور تفکیک می‌کنند و این کار چقدر خوب پیش می‌رود؟	Tonne|Biomüll|Papier|Restmüll|Glas|Gelber Sack|Gelben Sack|Verpackungen|Hof
-- Argumente für Kontrollen	دلایل موافقان کنترل	Umwelt|Recycling|Kosten|Nebenkosten|Wirkung|abschreckend|abschrecken|Regeln
-- Argumente gegen Kontrollen	دلایل مخالفان کنترل	Datenschutz|Privatsphäre|Überwachung|überwachen|ungerecht|feststellen|Bürokratie|problematisch
-- Ihre Meinung und ein Vorschlag	نظر شما و یک پیشنهاد	Vorschlag|vorschlagen|sinnvoller|Aufklärung|mehrsprachig|mehrsprachige|Hinweise|Informationsabende
+- Wie wird bei Ihnen der Müll getrennt, und wie gut klappt das?	در محل شما زباله‌ها را چطور تفکیک می‌کنند و این کار چقدر خوب پیش می‌رود؟	(Tonne|Tonnen|Biomüll|Papier|Restmüll|Glas|Müll|Mülltrennung|Säcke|Gelben Sack|Gelbe Sack|Verpackungen|Plastik) + (uns|unserem|Haus|trennen|klappen|werfen|Nachbarn|stehen|liegen|landen|Hof) + !Kontrollen + !suchen|(Papiertonne|Biotonne|Sperrmüll|Abfall|Container|Flaschen|Tüten|Essensreste|Mülltonnen|Müll) + (Straße|Haus|Nachbarn|bei uns|oft|regelmäßig|trennen|liegen|stehen|wir|meiner|Gehweg|gut|schlecht)
+- Argumente für Kontrollen	دلایل موافقان کنترل	(Kontrollen|Kontrolle|Strafen|Strafe|Bußgeld|Bußgelder) + (Wirkung|Umwelt|besser|aufpassen|recyceln|mehr|sinnvoll|dafür|für|sauber) + !dagegen|abschreckend|abschreckende|abschrecken|(Umwelt|Recycling|Recyclingquote|recyceln|Klima|Rohstoffe) + (schützen|geschützt|mehr|besser|profitieren|gut|höheren)|weniger bezahlen|(kontrollieren|Kontrollen|Strafen|Bußgelder|Geldstrafe) + (würden|wirken|dann|damit|sorgfältiger|lernen|mehr|Umwelt|gerecht|sinnvoll|notwendig|helfen)|(Natur|Meer|Energie|Ressourcen) + (schützen|sparen|weniger)
+- Argumente gegen Kontrollen	دلایل مخالفان کنترل	Datenschutz|Privatsphäre|Überwachung|überwachen|ungerecht|unfair|feststellen|Bürokratie|problematisch|Privates|privat|beweisen|Falschen|Falsche|viel Personal|dagegen spricht|(gegen|dagegen) + (Kontrollen|Argument|sprechen)|(Beamte|Fremde|Mitarbeiter|Stadt|Staat|Kontrolleure|Kontrollen) + (öffnen|suchen|niemand|nichts angehen|zu teuer|kosten|Geld|Zeit|nicht|unmöglich|schwierig)|(wer|wem|sicher|Beweis) + (Abfall|Müll|Tüte|Fehler|stammen)
+- Ihre Meinung und ein Vorschlag	نظر شما و یک پیشنهاد	Vorschlag|vorschlagen|sinnvoller|Aufklärung|aufklären|mehrsprachig|mehrsprachige|Hinweise|Informationsabende|(besser|lieber|sollte|sollten|Meinung|meiner Sicht|meines Erachtens|bin gegen|bin für) + (Kontrollen|informieren|Sprachen|Menschen|Zettel|Mieter|Strafen|man|wäre)|(klüger|sinnvoll|stattdessen|statt|vorschlagen|fände|finde|wäre|könnte|sollte) + (Schule|Schulen|Anleitung|Belohnung|belohnen|Mieter|Stadt|erklären|Kinder|Kurse|Plakate|App|Pfand|mehr) + !öffnen
 + Insofern kann ich verstehen, dass …	از این نظر درک می‌کنم که …	In this respect I can understand that …
 + Andererseits halte ich es für problematisch, wenn …	از طرف دیگر، به نظرم مشکل‌ساز می‌شود اگر …	On the other hand, I think it is problematic if …
 + Damit würde man in die Privatsphäre eingreifen.	این کار دخالت در حریم خصوصی مردم است.	That would interfere with people's privacy.
@@ -479,10 +479,10 @@
 # de-b2-digitale-aemter | de | B2 | opinion | 40 | 150 | Public offices online | کارهای اداری آنلاین
 > In einem Forum wird diskutiert: Sollten alle Behördengänge in Deutschland in Zukunft nur noch online möglich sein?
 > Schreiben Sie einen Beitrag, in dem Sie Ihre Meinung begründen.
-- Ihre Erfahrungen mit Ämtern	تجربه‌ی شما از اداره‌ها	Termin|warten|Wartezeit|Formular|Ausländerbehörde|Bürgeramt|Erfahrung|Amt
-- Vorteile digitaler Verwaltung	مزایای آنلاین شدن کارهای اداری	Zeit|sparen|schneller|bequem|rund um die Uhr|jederzeit|Vorteil|hochladen
-- Nachteile oder Risiken	معایب یا خطرها	ältere|Senioren|Datenschutz|Internetzugang|Technik|Nachteil|Beratung|überfordert
-- Ihre Meinung	نظر شما	meines Erachtens|meiner Meinung nach|meiner Ansicht nach|halte|überzeugt|Kompromiss|Standard
+- Ihre Erfahrungen mit Ämtern	تجربه‌ی شما از اداره‌ها	@me + (Termin|warten|Wartezeit|Formular|Ausländerbehörde|Bürgeramt|Rathaus|Amt|Ämter|Behörde|Erfahrung|Erfahrungen)|@me + (Anmeldung|Führerschein|Zulassungsstelle|Pass|Papier|Papiere|Antrag|Kindergeld|Jobcenter|Sachbearbeiter|Finanzamt|Schalter) + (musste|bin|habe|fahren|stehen|fehlen|bekommen|dauern|gedauert)
+- Vorteile digitaler Verwaltung	مزایای آنلاین شدن کارهای اداری	Vorteil|Vorteile|sparen|schneller|bequem|rund um die Uhr|jederzeit|hochladen|flexibel|Öffnungszeiten|einfacher|(von zu Hause|online|Internet) + (erledigen|stellen|Antrag|Zeit|beantragen)|(online|digital|Internet|Computer|Handy|App) + (schnell|einfach|Zeit|Weg|jederzeit|nachts|Papier|sparen|überall|weniger|praktisch|bequem|abends)
+- Nachteile oder Risiken	معایب یا خطرها	Datenschutz|Internetzugang|Nachteil|Nachteile|überfordert|Risiko|Risiken|Hacker|(ältere|älteren|alte|Senioren|Technik|Daten|Webseite|Sprache|schlecht Deutsch) + (nicht|kein|keinen|Probleme|schwer|gestohlen|stehlen|Hilfe|helfen|schwierig)|(Großmutter|Oma|Eltern|Menschen|Leute|Rentner|Angaben|System|Server|Passwort|Betrug|Internet) + (weder|kein|keine|keinen|nicht|ausgeschlossen|unsicher|abstürzen|Angst|kein gutes Gefühl|gefährlich|verlieren|vergessen)
+- Ihre Meinung	نظر شما	Kompromiss|(meines Erachtens|meiner Meinung|der Meinung|meiner Ansicht|der Ansicht|meiner Sicht|ich finde|ich denke|ich glaube|halte|insgesamt|überzeugt) + (online|digital|digitale|Digitalisierung|für|dass|beides|richtig|falsch|sollte|Weg)|(überzeugt|Fazit|Meinung|dafür|dagegen|Wege|Fehler|sollte|sollten|muss|müssen|plädieren) + (beide|online|persönlich|offen|Schalter|Wahl|Möglichkeit|digital|Mitarbeiter|bleiben|schließen)
 + Deshalb begrüße ich es grundsätzlich, dass …	به همین دلیل اصولاً از این استقبال می‌کنم که …	That is why I welcome in principle the fact that …
 + Dennoch halte ich es für falsch, …	با این حال به نظرم اشتباه است که …	Nevertheless I think it is wrong to …
 + Viele Menschen brauchen weiterhin eine persönliche Beratung.	بسیاری از مردم همچنان به مشاوره‌ی حضوری نیاز دارند.	Many people still need personal advice.
@@ -500,9 +500,9 @@
 # en-a2-weekend-note | en | A2 | message | 15 | 35 | A note for your flatmate | یادداشتی برای هم‌خانه
 > You are going away for the weekend. Your flatmate, Tom, is staying at home.
 > Write a short note to Tom and leave it on the kitchen table.
-- Say where you are going.	بگویید کجا می‌روید.	visit|parents|family|friend|aunt|uncle|cousin|train|trip
-- Ask Tom to do something for you.	از تام بخواهید کاری برایتان انجام دهد.	water|plant|feed|cat|bin|rubbish|post|please
-- Say when you will be back.	بگویید کی برمی‌گردید.	Sunday|Monday|evening|night|back|return|late
+- Say where you are going.	بگویید کجا می‌روید.	@me + (go|visit|away|travel|spend|leave) + (parents|family|friend|friends|aunt|uncle|cousin|sister|brother|grandmother|train|trip|wedding|@place|to)|@me + (off|go|leave|fly|drive|stay with|see|visit) + (to|@place|because|with|wedding|tonight|weekend|party|married|for)
+- Ask Tom to do something for you.	از تام بخواهید کاری برایتان انجام دهد.	(please|can you|could you|would you|will you|don't forget|remember) + (water|plant|plants|feed|cat|dog|bin|rubbish|post|take|put|clean|open|close|buy|food|flower|window|parcel|give|check|collect)|@you + (can|could|please|will|would) + @ask|please + (do|don't|look after|walk|call|answer|lock)
+- Say when you will be back.	بگویید کی برمی‌گردید.	(back|return|home|arrive) + (@day|@time|evening|night|late|tomorrow) + @me|@me + (back|home|return|again) + (@day|@time|on|before|after|lunchtime|dinner|about)
 + I'm going to visit my parents.	می‌خواهم به دیدن پدر و مادرم بروم.	I'm going to visit my parents.
 + Could you please water the plants?	می‌شود لطفاً به گلدان‌ها آب بدهی؟	Could you please water the plants?
 + I'll be back on Sunday evening.	یکشنبه عصر برمی‌گردم.	I'll be back on Sunday evening.
@@ -518,9 +518,9 @@
 # en-a2-english-course | en | A2 | informal | 20 | 40 | Your new English course | کلاس انگلیسی جدید شما
 > You have just started an English course in your new city.
 > Write an email to your friend Ali about it.
-- Say when and where the lessons are.	بگویید کلاس‌ها کی و کجا برگزار می‌شود.	Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|evening|morning|school|centre|near
-- Describe your teacher or your classmates.	معلم یا هم‌کلاسی‌هایتان را توصیف کنید.	teacher|classmate|student|friendly|nice|funny|patient|country
-- Say what you like about the course.	بگویید از چه چیز این کلاس خوشتان می‌آید.	like|love|enjoy|interesting|fun|favourite|game|laugh
+- Say when and where the lessons are.	بگویید کلاس‌ها کی و کجا برگزار می‌شود.	(lesson|class|course|it|we|every|start) + (@day|@time) + (@day|@time|school|centre|near|library|evening|morning|every) + !three hours|(lesson|lessons|class|classes|course|go|have|we) + (@day|morning|mornings|evening|evenings|afternoon|twice a week|times a week) + (at|in|on|near|next to|from|every)
+- Describe your teacher or your classmates.	معلم یا هم‌کلاسی‌هایتان را توصیف کنید.	(teacher|classmate|student|trainer|people) + (nice|friendly|funny|patient|country|countries|help|slowly|called|name|from|young|kind) + (@me|there|is|are|class)|(teacher|class|classmates|students|people|she|he) + (from|old|kind|strict|great|helpful|speaks|name|always|clear|all|very) + @me
+- Say what you like about the course.	بگویید از چه چیز این کلاس خوشتان می‌آید.	(like|love|enjoy|interesting|fun|favourite|laugh|best thing|great) + (course|class|lesson|speak|speaking|teacher|game|games|we|talk|learn|learning|english|it)|(best|great|cool|good|favourite|happy|like|nice|love) + (that|because|when|is|about) + (@me|it|we|nobody|everyone|teacher|lessons|course)
 + I've just started an English course.	تازه یک کلاس انگلیسی شروع کرده‌ام.	I've just started an English course.
 + The lessons are on Tuesday and Thursday evenings.	کلاس‌ها سه‌شنبه‌ها و پنجشنبه‌ها عصر برگزار می‌شود.	The lessons are on Tuesday and Thursday evenings.
 + My teacher is very friendly.	معلمم خیلی مهربان است.	My teacher is very friendly.
@@ -538,9 +538,9 @@
 # en-a2-library-change | en | A2 | message | 15 | 35 | Changing a study session | عوض کردن قرار درس خواندن
 > You and your classmate Lena planned to study together at the library tomorrow afternoon, but now you can't come.
 > Write a message to Lena.
-- Say sorry and explain why you can't come.	عذرخواهی کنید و توضیح دهید چرا نمی‌توانید بیایید.	sorry|doctor|dentist|appointment|work|shift|ill|sick
-- Suggest another day and time.	روز و ساعت دیگری پیشنهاد کنید.	Monday|Thursday|Friday|Saturday|morning|evening|instead|how about
-- Say what you will bring.	بگویید چه چیزی با خودتان می‌آورید.	bring|notes|book|laptop|dictionary|snack|biscuit|cake
+- Say sorry and explain why you can't come.	عذرخواهی کنید و توضیح دهید چرا نمی‌توانید بیایید.	(sorry|can't|cannot|can not|unfortunately|afraid) + (because|doctor|dentist|appointment|work|shift|ill|sick|come|have to|must|boss|busy|exam|meet)|(have to|must) + (work|go|help)|@me + (headache|fever|cold|sick|ill|busy|visitor|visitors|bus|train|baby|son|daughter|mother|flight) + (have|got|am|is|must|can't|need|sorry)|(bad news|can't make it|can't come)
+- Suggest another day and time.	روز و ساعت دیگری پیشنهاد کنید.	(instead|how about|what about|can we|could we|shall we|let's|meet|another|maybe|would|free|ok|okay|good for you) + (@day|@time|morning|afternoon|evening) + !can't|(free|time|meet|see you|come|study|go) + (@day|@time|after|before|next) + (@ask|instead|maybe|would|could|better)
+- Say what you will bring.	بگویید چه چیزی با خودتان می‌آورید.	@me + (bring|take|have|carry) + (note|notes|book|books|laptop|dictionary|snack|snacks|biscuit|biscuits|cake|chocolate|coffee|food|tea|drinks|pens)|(I'll|I will|I can|let me|I have) + (bring|take|make|get|buy) + (some|my|the|a|you)
 + I'm really sorry, but I can't come.	واقعاً متأسفم، ولی نمی‌توانم بیایم.	I'm really sorry, but I can't come.
 + I have to work tomorrow.	فردا باید کار کنم.	I have to work tomorrow.
 + Can we meet on Friday instead?	می‌شود به جایش جمعه همدیگر را ببینیم؟	Can we meet on Friday instead?
@@ -556,10 +556,10 @@
 > Your friend Sam has written to you:
 > "I heard you've got a part-time job! What exactly do you do? Is it fun? And how do you find time for your studies?"
 > Write an email to Sam.
-- Describe what you do in your job.	توضیح دهید سر کار چه کارهایی انجام می‌دهید.	serve|customer|coffee|café|cafe|shop|clean|till|shelf|shelves|kitchen
-- Say what you enjoy and what you don't like.	بگویید از چه چیزی لذت می‌برید و از چه چیزی خوشتان نمی‌آید.	like|enjoy|love|hate|boring|tiring|colleague|friendly|stressful
-- Explain how you organise your week.	توضیح دهید هفته‌تان را چطور برنامه‌ریزی می‌کنید.	weekend|Saturday|Sunday|evening|hour|plan|organise|lecture|exam|tired
-- Invite Sam to come and see you at work.	سام را دعوت کنید که سر کار به دیدنتان بیاید.	come|visit|drop by|invite|meet|why don't you
+- Describe what you do in your job.	توضیح دهید سر کار چه کارهایی انجام می‌دهید.	@me + (serve|customer|coffee|till|shelf|shelves|orders|dishes|clothes|sell|cook|guests|waiter|waitress|tables) + (make|take|serve|help|clean|wash|put|sell|cook|work|bring|do)|@me + (stand|counter|pack|money|bread|bring|phone|deliver|help|orders|carry|office|kitchen|restaurant|bakery|supermarket|work) + (and|the|in a|as a|behind|at a)
+- Say what you enjoy and what you don't like.	بگویید از چه چیزی لذت می‌برید و از چه چیزی خوشتان نمی‌آید.	(like|enjoy|love|hate|boring|tiring|stressful|best|worst|friendly|nice) + (work|job|customer|colleague|colleagues|team|guests|talk|clean|because|stand|part|start|early)|(like|enjoy|love|hate|best|worst|great|nice|bad|annoying|noise|fun) + (thing|is|most|about|when|because|part|but|very) + !would
+- Explain how you organise your week.	توضیح دهید هفته‌تان را چطور برنامه‌ریزی می‌کنید.	@me + (work|study|plan|organise|organize|lesson|lecture|exam|exams|course|studies|prepare) + (@day|weekend|week|hour|hours|evening|evenings|morning|time)|@me + (@day|hours|week|weekend|evenings|mornings|weekends|timetable) + (study|studies|work|free|university|college|classes|exam|homework|lectures|time)
+- Invite Sam to come and see you at work.	سام را دعوت کنید که سر کار به دیدنتان بیاید.	(come|visit|drop by|invite|meet|why don't you|pop in|stop by|see me) + @you|@you + (come|visit|drop|see|say hello|stop|meet|pop) + (day|one|soon|me|us|free|here|cake|coffee|weekend)
 + Thanks for your email!	ممنون از ایمیلت!	Thanks for your email!
 + I mostly serve customers.	بیشتر کارم پذیرایی از مشتری‌هاست.	I mostly serve customers.
 + The only thing I don't like is ...	تنها چیزی که دوست ندارم ... است.	The only thing I don't like is ...
@@ -581,10 +581,10 @@
 # en-b1-damaged-lamp | en | B1 | formal | 30 | 100 | A damaged online order | سفارش اینترنتی آسیب‌دیده
 > You ordered a desk lamp from an online shop. When the parcel arrived, there was a problem with it.
 > Write an email to the shop's customer service.
-- Give details of your purchase.	جزئیات خریدتان را بنویسید.	number|date|price|pay|website|credit card|euro
-- Explain what was wrong.	توضیح دهید کالا چه ایرادی داشت.	broken|crack|damage|missing|scratch|glass|switch on|work
-- Say what you want the shop to do.	بگویید از فروشگاه چه می‌خواهید.	refund|replace|replacement|money back|new one|exchange
-- Ask how to return the item.	بپرسید کالا را چطور پس بفرستید.	return|send back|label|post office|postage|pick up|collect
+- Give details of your purchase.	جزئیات خریدتان را بنویسید.	@me + (order|buy|purchase|pay) + (@day|@money|number|website|card|week|online|shop|lamp|yesterday)|order number|it cost|@me + (ordered|bought|paid|received|delivered|arrived) + (from|last|on|for|shop|your|ago|order)
+- Explain what was wrong.	توضیح دهید کالا چه ایرادی داشت.	broken|crack|cracked|damage|missing|scratch|defective|smashed|(switch on|turn on|work|turn|light) + (not|didn't|doesn't|don't|won't|did not|does not)|(cable|bulb|shade|glass|switch|button|lamp|box|colour|it) + (burnt|burned|noise|broke|broken|loose|wrong|dirty|used|nothing|bent|dead|dark|not|doesn't|didn't) + !look forward
+- Say what you want the shop to do.	بگویید از فروشگاه چه می‌خواهید.	refund|replace|replacement|money back|new one|exchange|another one|(send|give|want|would like) + (new|another|money|back) + (lamp|one|money) + !how|@me + (money|refund|new|another|replace|repair|exchange|price) + (back|want|like|please|send|give|would|ask)
+- Ask how to return the item.	بپرسید کالا را چطور پس بفرستید.	return|send back|send it back|label|post office|postage|pick up|collect|(send|post) + back + (how|who|lamp|can)|@me + (send|return|post|bring|take) + (back|shop|it|parcel|lamp) + (how|who|where|should|pay|can|address|free) + !new
 + I am writing about a lamp I bought from your website.	درباره‌ی چراغی برایتان می‌نویسم که از وب‌سایت شما خریده‌ام.	I am writing about a lamp I bought from your website.
 + Unfortunately, the glass was broken.	متأسفانه شیشه‌اش شکسته بود.	Unfortunately, the glass was broken.
 + I would be grateful if you could send me a replacement.	ممنون می‌شوم اگر یک کالای جایگزین برایم بفرستید.	I would be grateful if you could send me a replacement.
@@ -606,10 +606,10 @@
 # en-b1-apps-or-teacher | en | B1 | opinion | 30 | 100 | Language apps or a teacher? | اپلیکیشن زبان یا معلم؟
 > On a website for language learners, someone has written: "Nobody needs a language teacher any more. Everything you need is on your phone."
 > Write a post for the website giving your opinion.
-- Say whether you agree or disagree.	بگویید موافقید یا مخالف.	agree|disagree|opinion|think|believe|in my view
-- Give an advantage of learning with apps.	یک مزیت یادگیری با اپلیکیشن را بگویید.	app|free|cheap|anywhere|flexible|bus|minute|practise|game
-- Give an advantage of a class with a teacher.	یک مزیت کلاس با معلم را بگویید.	correct|mistake|explain|conversation|feedback|classmate|motivate|class
-- Give an example from your own experience.	مثالی از تجربه‌ی خودتان بزنید.	example|experience|myself|remember|personally|when I
+- Say whether you agree or disagree.	بگویید موافقید یا مخالف.	agree|disagree|in my opinion|in my view|(I think|I believe|I don't think|not true) + (app|apps|teacher|language|learn|both|idea|people|this|that|it)|@me + (agree|disagree|think|believe|opinion|sure|view|true) + (not|don't|can't|with|partly|completely|that|always|need|totally)
+- Give an advantage of learning with apps.	یک مزیت یادگیری با اپلیکیشن را بگویید.	(app|apps|phone) + (free|cheap|cheaper|anywhere|flexible|bus|minute|minutes|practise|practice|game|useful|whenever|easy|anytime|fun)|(app|apps|phone|games) + (any time|anywhere|nothing|cost|costs|open|quick|quickly|own|speed|home|repeat|fast|at night|waiting|learn|words)
+- Give an advantage of a class with a teacher.	یک مزیت کلاس با معلم را بگویید.	(teacher|class|classmate|classmates) + (correct|mistake|explain|conversation|feedback|motivate|talk|question|questions|real|pronunciation|wrong|give up|understand|help) + !I used|(teacher|teachers|class|group|school) + (tell|tells|show|shows|notice|notices|help|helps|answer|answers|better|together|practise|pronunciation|partner|friends|ask|plan)
+- Give an example from your own experience.	مثالی از تجربه‌ی خودتان بزنید.	for example|(experience|myself|personally|when I|I used|I learned|I learnt|I started|my brother|my sister|my friend|after) + (app|teacher|course|learn|year|years|month|months|phone|class|language|lessons)|@me + (tried|learned|learnt|started|took|used|joined|was|had|knew|passed) + (app|apps|teacher|course|class|lessons|months|years|English|German|French|school|exam|phone)
 + I partly agree with this idea.	تا حدی با این نظر موافقم.	I partly agree with this idea.
 + On the one hand, ... On the other hand, ...	از یک طرف، ... از طرف دیگر، ...	On the one hand, ... On the other hand, ...
 + For example, ...	برای مثال، ...	For example, ...
@@ -628,10 +628,10 @@
 > Your friend Leyla is going to move to your city next month for a new job. She writes:
 > "I'm so excited, but also a bit nervous! Which part of the city would you choose? How do people get around? And is there anything important I should do when I arrive?"
 > Write an email to Leyla.
-- Recommend an area and say why.	یک محله پیشنهاد کنید و بگویید چرا.	area|neighbourhood|district|quiet|cheap|rent|park|flat|north|south
-- Give advice about getting around the city.	درباره‌ی رفت‌وآمد در شهر راهنمایی‌اش کنید.	bus|tram|underground|bike|ticket|cycle|metro|station|car
-- Tell her what she should do first.	بگویید اول باید چه کارهایی بکند.	register|bank account|SIM card|town hall|appointment|insurance|first week
-- Offer to help her.	بگویید که حاضرید کمکش کنید.	help|show|pick up|meet|carry|stay with
+- Recommend an area and say why.	یک محله پیشنهاد کنید و بگویید چرا.	(area|neighbourhood|district|north|south|east|west|centre|live|flat|flats) + (quiet|cheap|cheaper|rent|rents|park|expensive|river|green|because|nice|beautiful|safe|young|shops|good)|(old town|part|place|street|area|suburb|centre|flat|live|choose) + (close|near|restaurants|cafés|families|safe|quiet|because|there|cheap|lots|lovely|students|rents)
+- Give advice about getting around the city.	درباره‌ی رفت‌وآمد در شهر راهنمایی‌اش کنید.	(bus|buses|tram|trams|underground|bike|ticket|cycle|metro|station|car|public transport) + (need|buy|take|use|cheap|every|best|monthly|good|easy|fast|frequent)|(foot|walk|walking|bus|underground|tram|train|bike|taxi|ticket|get around|public transport) + (everywhere|minutes|runs|midnight|easy|best|cheap|quick|can|every|never|don't)
+- Tell her what she should do first.	بگویید اول باید چه کارهایی بکند.	(first|bank account|SIM card|town hall|insurance|before|doctor|register) + (@you|must|should) + (have to|must|should|register|need|open|get|find|book|remember)|@you + (first|registration|register|bank|doctor|insurance|SIM|phone|office|job centre|internet) + (must|should|have|need|go|forget|week|important|before)
+- Offer to help her.	بگویید که حاضرید کمکش کنید.	@me + (help|show|pick up|pick you up|meet|carry|stay|sleep|give) + @you|@me + @you + (help|carry|furniture|airport|station|show|stay|meet|collect|cook|van|call|sofa|look for|come with|introduce)
 + That's great news!	چه خبر خوبی!	That's great news!
 + I think you should look for a flat in ...	به نظرم بهتر است در ... دنبال آپارتمان بگردی.	I think you should look for a flat in ...
 + You won't need a car.	ماشین لازم نداری.	You won't need a car.
@@ -656,10 +656,10 @@
 > An online magazine for young professionals is collecting readers' views on this question:
 > "Should employees be allowed to work from home whenever they want?"
 > Write an essay for the magazine giving your opinion and supporting it with reasons.
-- Benefits for employees.	مزایا برای کارمندان.	commute|travel|flexible|family|children|quiet|concentrate|save
-- Disadvantages or risks.	معایب یا خطرها.	lonely|isolate|isolation|distract|teamwork|colleague|switch off|disadvantage
-- The employer's point of view.	دیدگاه کارفرما.	employer|manager|productivity|productive|trust|office space|company
-- Your conclusion.	نتیجه‌گیری شما.	on the whole|overall|in conclusion|to sum up|balance|compromise|hybrid
+- Benefits for employees.	مزایا برای کارمندان.	(commute|flexible|flexibly|concentrate|save|freedom|traffic|benefit|benefits|advantage|advantages|more time|quiet) + (they|people|employee|employees|staff|home|day|is|are|working) + !company + !companies|@me + (longer|sleep|quiet|interrupts|pick up|family|son|daughter|cook|flexible|lunch|save|time|free|own) + (I|my|can|me|more|and)|(workers|people|employees|staff) + (happier|save|flexible|time|freedom|balance|sleep|free)
+- Disadvantages or risks.	معایب یا خطرها.	lonely|isolate|isolation|isolated|alone|distract|distraction|teamwork|switch off|disadvantage|disadvantages|drawback|drawbacks|(miss|stop working|get to know|motivation) + (they|people|employees|colleagues|team|can't|hard)|(colleagues|team|friends|meetings|work|working day|office|bedroom|sofa|screen|noise|people) + (hardly|never|lonely|miss|less|difficult|harder|ends|end|alone|tired|bored|unhealthy|forget|without)
+- The employer's point of view.	دیدگاه کارفرما.	(employer|employers|manager|managers|boss|bosses|company|companies) + (trust|productivity|productive|money|office space|worry|afraid|save|control|cost|less|feelings|think)|productivity|(employers|managers|bosses|companies|firms|company|employer|boss) + (less|more|rent|cheaper|costs|control|check|see|know|trust|staff|results|energy|find|hire|must|have to)
+- Your conclusion.	نتیجه‌گیری شما.	on the whole|overall|in conclusion|to conclude|to sum up|all in all|in short|compromise|hybrid|(in my opinion|in my view|I think|I believe) + (solution|home|days|good|model|office)|(in my opinion|I would say|my view|personally|therefore|so|best|should|I am convinced|in the end) + (decide|choose|common|both|mix|days|day|office|solution|everyone|depends)
 + In my view, ...	به نظر من، ...	In my view, ...
 + The advantages are obvious.	مزایای این کار روشن است.	The advantages are obvious.
 + On the other hand, ...	از طرف دیگر، ...	On the other hand, ...
@@ -678,10 +678,10 @@
 # en-b2-bus-timetable | en | B2 | formal | 40 | 160 | Cuts to a bus service | کم شدن سرویس اتوبوس
 > The city's transport company has announced that from next month, the bus route that serves your street will run only every 30 minutes, and the final bus will leave the centre at 10 p.m.
 > Write a letter to the transport company. Explain how the changes will affect you and other passengers, and say what the company could do instead.
-- Explain how the changes affect you personally.	توضیح دهید این تغییرها چه اثری بر زندگی خودتان دارد.	shift|late|wait|taxi|walk|dark|night|finish
-- Explain how they affect other groups of people.	توضیح دهید چه اثری بر گروه‌های دیگر مردم دارد.	student|elderly|older|resident|pensioner|parent|nurse|disabled
-- Propose an alternative.	راه دیگری پیشنهاد کنید.	propose|suggest|smaller|minibus|survey|alternative|reduce|recommend
-- Ask the company to reconsider and reply.	از شرکت بخواهید در تصمیمش تجدیدنظر کند و به شما پاسخ دهد.	reconsider|reply|response|respond|look forward|hear from
+- Explain how the changes affect you personally.	توضیح دهید این تغییرها چه اثری بر زندگی خودتان دارد.	@me + (shift|shifts|wait|taxi|walk|dark|finish|get to work|get home|afford|my work|my job|late)|@me + (last bus|teach|classes|every day|every evening|miss|stuck|earlier|leave|children|unable|forced|depend|need) + (would|will|bus|have to|because|home|until|cannot|get|so)
+- Explain how they affect other groups of people.	توضیح دهید چه اثری بر گروه‌های دیگر مردم دارد.	(student|students|elderly|older|old people|resident|residents|pensioner|pensioners|parent|parents|nurse|disabled|families|children) + (bus|buses|use|depend|need|get|travel|car|doctor|school|college|without|way|route)|(neighbour|neighbours|people|many|others|patients|workers|teenagers|women|girls|tourists|grandmother|mothers) + (rely|cannot|can't|bus|safe|unsafe|home|hospital|without|school|drive|licence|walk)
+- Propose an alternative.	راه دیگری پیشنهاد کنید.	propose|smaller|minibus|survey|alternative|recommend|(suggest|could|perhaps|maybe|instead|better|why not) + (bus|buses|run|hour|ask|timetable|service) + !you could think|(possible|could|perhaps|suggestion|idea|option|suggest|why not|would it) + (run|bus|buses|hour|night|demand|taxi|evening|weekend|minutes|ask|share|cheaper|route) + !I would miss
+- Ask the company to reconsider and reply.	از شرکت بخواهید در تصمیمش تجدیدنظر کند و به شما پاسخ دهد.	reconsider|reply|response|respond|look forward|hear from|(think|answer|change|review) + (again|decision|plans|plan|my letter|your mind)|@me + (answer|reply|hope|ask|appreciate|grateful|expect|urge) + (you|your|plans|decision|soon|again|consider|think|listen)|please + (think|reconsider|change|keep|answer|listen)|think again
 + I am writing about the changes to ...	درباره‌ی تغییرات ... برایتان می‌نویسم.	I am writing about the changes to ...
 + As a regular passenger, I am seriously concerned about ...	به عنوان مسافر همیشگی، بسیار نگران ... هستم.	As a regular passenger, I am seriously concerned about ...
 + I am not the only one affected.	فقط من نیستم که این مشکل را دارم.	I am not the only one affected.
@@ -706,10 +706,10 @@
 # en-b2-study-abroad | en | B2 | informal | 45 | 160 | Advice on studying abroad | راهنمایی درباره‌ی تحصیل در خارج از کشور
 > Your cousin Kian is thinking about doing a master's degree abroad. He knows that you moved to Germany to study two years ago, so he has asked you for advice.
 > Write an email to Kian.
-- How to choose a university and a programme.	چطور دانشگاه و رشته را انتخاب کند.	university|ranking|module|professor|tuition|fee|cost|rent|city
-- Practical preparations before leaving.	کارهایی که باید پیش از رفتن انجام دهد.	visa|embassy|document|translation|translate|insurance|blocked account|paperwork|accommodation
-- The difficult parts of the first months.	سختی‌های ماه‌های اول.	homesick|lonely|difficult|hard|bureaucracy|weather|winter|culture shock|miss
-- Encourage him and offer your help.	به او دلگرمی بدهید و بگویید که حاضرید کمکش کنید.	worth|recommend|help|call|regret|decision|apply|application
+- How to choose a university and a programme.	چطور دانشگاه و رشته را انتخاب کند.	(university|programme|course|courses|ranking|rankings|module|professor|tuition|fee|fees|rent|subjects) + (choose|check|compare|cost|rent|look|different|teach|find|expensive|free|website|cheap|good|city)|(university|universities|college|programme|degree|subject|master's|semester|course) + (teaches|look|ask|money|compare|size|small|big|close|reputation|students|read|interests|fits|important|language|visit)
+- Practical preparations before leaving.	کارهایی که باید پیش از رفتن انجام دهد.	visa|embassy|translation|translate|translated|insurance|blocked account|paperwork|accommodation|certificates|(room|flat|passport) + (before|months|early|look|find)|(papers|documents|consulate|forms|bank|money|student house|place|flight|vaccination|language test|dormitory|house) + (early|soon|before|stamped|get|hard|apply|need|book|open|write|save|must)
+- The difficult parts of the first months.	سختی‌های ماه‌های اول.	homesick|lonely|bureaucracy|culture shock|(difficult|hard|harder|winter|weather|miss|beginning|first months|alone) + (@me|first)|@me + (first|beginning|start|months|weeks|winter) + (cry|cried|friends|alone|language|understand|sad|tired|cold|lost|food|nobody|nervous|different|hard|difficult|homesick)
+- Encourage him and offer your help.	به او دلگرمی بدهید و بگویید که حاضرید کمکش کنید.	worth|recommend|regret|best decision|good luck|don't worry|(don't|not) + be afraid|do it|@me + (help|call|ask|read|write|questions) + @you|@you + (sorry|love|enjoy|proud|will|great idea|brave|can do|send|stuck|ready) + (never|me|it|that|help|did|sure|learn|time)
 + It was lovely to hear from you.	خیلی خوشحال شدم که برایم نوشتی.	It was lovely to hear from you.
 + First of all, don't choose ... only because of ...	اول از همه، ... را فقط به خاطر ... انتخاب نکن.	First of all, don't choose ... only because of ...
 + It's also worth comparing ...	بهتر است ... را هم مقایسه کنی.	It's also worth comparing ...

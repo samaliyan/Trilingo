@@ -245,8 +245,70 @@ final class Compounds {
         return null;
     }
 
+    /**
+     * What a compound's last part is in the name of a place or a family. One letter beside two known words such a
+     * word is far more often a name than a typo (Frankfurt is no Krank + Furt, Hoffmann no Hof + Mann).
+     */
+    private static final java.util.Set<String> NAME_ENDS = new java.util.HashSet<>(java.util.Arrays.asList(
+            "burg", "burgs", "berg", "berge", "bergen", "dorf", "furt", "feld", "felde", "felder", "heim", "hausen", "bach", "stadt",
+            "land", "länder", "lande", "mann", "meier", "stein", "steiner", "wald", "born", "kirchen", "kirche", "hafen", "brück", "brücken",
+            "mund", "reich", "bauer", "kamp", "horst", "polis"));
+
+    /** The typed part and the known word differ in their last letters only: another ending, no typing mistake. */
+    private static boolean endingOnly(String typed, String fixed) {
+        int same = 0;
+        while (same < typed.length() && same < fixed.length() && typed.charAt(same) == fixed.charAt(same)) same++;
+        return typed.length() - same <= 1 && fixed.length() - same <= 1;
+    }
+
+    /**
+     * Whether {@code fixed} is what was meant by the part {@code typed} of a compound: a noun of the dictionary,
+     * long enough that one letter hardly makes it another word, with the first letter as typed (nobody misses
+     * that one: Düsseldorf is no Rüssel + Dorf), and different in more than its ending (Anmeldebestätigung is
+     * right as it is, not Anmelden + Bestätigung).
+     */
+    private boolean meant(String typed, String fixed) {
+        String f = fixed.toLowerCase(Locale.GERMAN);
+        return typed.length() >= 6 && f.charAt(0) == typed.charAt(0) && !endingOnly(typed, f) && strength(f) >= 2
+                && nouns != null && nouns.exact(capital(f)) != null;
+    }
+
+    /** What ends in one of these takes an s before the next part: Zulassung + Stelle = Zulassungsstelle. */
+    private static String link(String part) {
+        return part.matches(".*(ung|heit|keit|schaft|ion|tät)") ? "s" : "";
+    }
+
+    /** The parts known as they stand are nouns of the dictionary, of 4 letters or more (not um + s, wie + Baden). */
+    private boolean nounsOnly(List<Part> parts) {
+        for (Part p : parts)
+            if (p.base.length() < 4 || strength(p.base) < 2 || !Character.isUpperCase(p.base.charAt(0))) return false;
+        return true;
+    }
+
+    /**
+     * A compound of known words, or a word one letter beside one. The second may be a name or a rare word as well
+     * (Lufthansa, blockchain): nothing is put in its place, but it is not "no word" either.
+     */
+    boolean nearly(String typed) {
+        String w = Text.clean(typed);
+        if (w.length() < 7 || !w.matches("[A-Za-zÄÖÜäöüß]+") || de == null) return false;
+        java.util.Map.Entry<String, Boolean> last = nearlyLast;
+        if (last != null && last.getKey().equals(w)) return last.getValue();
+        boolean yes = split(w, true) != null || fuzzy(w.toLowerCase(Locale.GERMAN), false) != null;
+        nearlyLast = new java.util.AbstractMap.SimpleImmutableEntry<>(w, yes);
+        return yes;
+    }
+
+    /** The last word asked for with {@link #nearly} and the answer: a kept word is judged on the screen's thread. */
+    private volatile java.util.Map.Entry<String, Boolean> nearlyLast;
+
     /** One typing mistake in one part: the other part known exactly, the misspelled one one letter away. */
     private List<Part> fuzzy(String low) {
+        return fuzzy(low, true);
+    }
+
+    /** {@code sure}: only when the word meant is plain ({@link #meant}), else any two parts that come near. */
+    private List<Part> fuzzy(String low, boolean sure) {
         if (low.length() > Words.MAX_TYPO_LEN) return null;
         // one typo in a whole known word (Schmeterling → Schmetterling) is a spelling mistake, not a compound
         if (de.closest(low) != null) return null;
@@ -256,17 +318,20 @@ final class Compounds {
             String head = low.substring(0, i), tail = low.substring(i);
             List<Part> front = front(head, 2);
             // only a part of 5+ letters is corrected, and only to a noun or dictionary word (wlan is not plan)
-            if (front != null && tail.length() >= 5) {
+            if (front != null && tail.length() >= 5 && (!sure || nounsOnly(front))) {
                 String fixed = de.closest(tail);
-                if (fixed != null && isNounOrWord(fixed.toLowerCase(Locale.GERMAN)) && strength(fixed) >= 2) {
+                if (fixed != null && (!sure || meant(tail, fixed) && !NAME_ENDS.contains(fixed.toLowerCase(Locale.GERMAN))) && isNounOrWord(fixed.toLowerCase(Locale.GERMAN)) && strength(fixed) >= 2) {
+                    Part f = front.get(front.size() - 1);
+                    front.set(front.size() - 1, new Part(f.shown + link(f.shown), f.base));
                     front.add(new Part(cased(fixed), cased(fixed)));
                     return front;
                 }
             }
-            if (isNounOrWord(tail) && head.length() >= 5) {
+            if (isNounOrWord(tail) && head.length() >= 5
+                    && (!sure || !NAME_ENDS.contains(tail) && nounsOnly(list(new Part(cased(tail), cased(tail)))))) {
                 String fixed = de.closest(head);
-                if (fixed != null && isWord(fixed.toLowerCase(Locale.GERMAN)) && strength(fixed) >= 2) {
-                    List<Part> out = list(new Part(cased(fixed), cased(fixed)));
+                if (fixed != null && (!sure || meant(head, fixed)) && isWord(fixed.toLowerCase(Locale.GERMAN)) && strength(fixed) >= 2) {
+                    List<Part> out = list(new Part(cased(fixed) + link(fixed), cased(fixed)));
                     out.add(new Part(cased(tail), cased(tail)));
                     return out;
                 }
@@ -303,8 +368,11 @@ final class Compounds {
     /** Written as the word list has it (nouns with a capital, "blau" small). */
     private String cased(String low) {
         Dict.Entry e = dict == null ? null : dict.find(low);
+        boolean noun = nouns != null && nouns.exact(capital(low)) != null;
+        // the dictionary has a small word of the same letters, but the word is the noun (Daten in Datenschutz)
+        if (e != null && noun && e.word.equals(low) && Character.isUpperCase(de.canonical(low).charAt(0))) return capital(low);
         if (e != null) return e.word;
-        if (nouns != null && nouns.exact(capital(low)) != null) return capital(low);
+        if (noun) return capital(low);
         return de.known(low) ? de.canonical(low) : low;
     }
 
@@ -338,6 +406,19 @@ final class Compounds {
         Lookup e = english == null ? null : english.lookup(part.toLowerCase(Locale.ROOT), 0);
         if (e != null) return new String[]{part.toLowerCase(Locale.ROOT), e.result(Lang.FA).text};
         return null;
+    }
+
+    /** "Daten (data) + Schutz (protection)": the parts with what each means, as far as the dictionary has them; "" for none. */
+    String partsText(Split s) {
+        if (s == null || dict == null) return "";
+        StringBuilder b = new StringBuilder();
+        for (Part p : s.parts) {
+            String[] t = translate(p.base);
+            if (b.length() > 0) b.append(" + ");
+            b.append(p.base);
+            if (t != null && !t[0].isEmpty() && !t[0].equalsIgnoreCase(p.base)) b.append(" (").append(t[0]).append(')');
+        }
+        return b.toString();
     }
 
     /**

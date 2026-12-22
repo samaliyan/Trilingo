@@ -63,10 +63,15 @@ public final class SettingsActivity extends Activity {
         setContentView(root);
         // sent from the notice of a damaged file: a backup is offered at once (the newest automatic one if any)
         if (saved == null && getIntent().getBooleanExtra(EXTRA_RESTORE, false)) restoreFromNotice();
+        if (saved == null && getIntent().getBooleanExtra(EXTRA_BACKUP, false)) backup();
     }
 
     /** Opened to restore a backup ({@link DataNotice}: a data file was damaged). */
     static final String EXTRA_RESTORE = "restore";
+    /** Opened to save a backup before the app is taken off the phone ({@link Updater}). */
+    static final String EXTRA_BACKUP = "backup";
+    /** With it: the backup is made to change to a version Android cannot install over this one; the next steps are told after. */
+    static final String EXTRA_THEN_NEW = "thenNew";
 
     private static final int BACKUP = 71, RESTORE = 72, NOTIFY = 73, AUTO_TREE = 74;
     /** The bubble was switched on and the user was sent to allow "display over other apps". */
@@ -82,6 +87,7 @@ public final class SettingsActivity extends Activity {
         build();
         warnIfNotSaved();
         takePendingRestore();
+        sayAutoBackupMoved();
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
@@ -220,23 +226,74 @@ public final class SettingsActivity extends Activity {
             final android.content.Context app = getApplicationContext();
             Net.run(AutoBackupWriter.POOL, null, () -> {
                 FileStore.flush(8000);
+                java.util.List<String> left = new java.util.ArrayList<>();
+                // the picker makes the file before anything is written; one that has a content is an older file, to be replaced
+                boolean old = !empty(cr, uri);
                 try {
-                    String text = AutoBackupWriter.text(app, parts, System.currentTimeMillis());
-                    try (java.io.OutputStream o = NotebookActivity.openForWriting(cr, uri)) {
-                        if (o == null) throw new java.io.IOException("no stream");
-                        o.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-                    }
-                } catch (OutOfMemoryError e) {
-                    throw new java.io.IOException("too big for memory");   // said, not a crash
+                    writeBackup(cr, uri, AutoBackupWriter.text(app, parts, System.currentTimeMillis(), left)
+                            .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                } catch (java.io.IOException | RuntimeException | OutOfMemoryError e) {
+                    // half a backup is worse than none, as it would later be taken for the newest one. An older file is not
+                    // deleted: a cloud folder may still have it whole
+                    if (!old) AutoBackupWriter.delete(cr, uri);
+                    throw new java.io.IOException(e);                      // said, not a crash
                 }
-                return parts.savedWords;
-            }, (n, e) -> {
-                if (n == null) Toast.makeText(app, R.string.backup_failed, Toast.LENGTH_LONG).show();
-                else Toast.makeText(app, app.getResources().getQuantityString(R.plurals.backup_done, n, n), Toast.LENGTH_LONG).show();
+                return left;
+            }, (left, e) -> {
+                int n = parts.savedWords;
+                if (left == null) Toast.makeText(app, R.string.backup_failed, Toast.LENGTH_LONG).show();
+                else if (left.isEmpty() || !sayLeft(R.string.backup_left_title, R.string.backup_left, left))
+                    Toast.makeText(app, app.getResources().getQuantityString(R.plurals.backup_done, n, n), Toast.LENGTH_LONG).show();
+                SettingsActivity a = live.get();
+                if (left != null && a != null && !a.isFinishing() && !a.isDestroyed() && a.getIntent().getBooleanExtra(EXTRA_THEN_NEW, false))
+                    new AlertDialog.Builder(a, a.ui.dialogTheme())
+                            .setTitle(R.string.then_new_title)
+                            .setMessage(R.string.then_new)
+                            .setPositiveButton(android.R.string.ok, null)
+                            .show();
             });
         } else if (request == RESTORE) {
             readAndAsk(uri, true);
         }
+    }
+
+    /** Writes a backup into the document the user chose a place for; throws when it did not arrive whole. Not on the main thread. */
+    private static void writeBackup(android.content.ContentResolver cr, Uri uri, byte[] bytes) throws java.io.IOException {
+        try (java.io.OutputStream o = NotebookActivity.openForWriting(cr, uri)) {
+            if (o == null) throw new java.io.IOException("no stream");
+            o.write(bytes);
+        }
+        // some cloud folders say 0 (or nothing), or the size of the file replaced, until they have synced: read back then
+        long size = AutoBackupWriter.size(cr, uri);
+        if (size <= 0 || size >= bytes.length) return;
+        long there = 0;
+        try (java.io.InputStream in = cr.openInputStream(uri)) {
+            byte[] buf = new byte[65536];
+            for (int n; in != null && (n = in.read(buf)) > 0; ) there += n;
+        }
+        if (there < bytes.length) throw new java.io.IOException("incomplete: " + there + " of " + bytes.length);
+    }
+
+    /** Whether nothing is in a document: by its size, or (a cloud folder may not know it) by its first byte. */
+    private static boolean empty(android.content.ContentResolver cr, Uri uri) {
+        if (AutoBackupWriter.size(cr, uri) > 0) return false;
+        try (java.io.InputStream in = cr.openInputStream(uri)) {
+            return in == null || in.read() < 0;
+        } catch (java.io.IOException | RuntimeException e) {
+            return true;                                    // just made, and not to be read yet
+        }
+    }
+
+    /** Tells the titles of the reader's texts that did not come along, on the Settings screen; false when it is closed. */
+    private static boolean sayLeft(int title, int message, java.util.List<String> left) {
+        SettingsActivity a = live.get();
+        if (a == null || a.isFinishing() || a.isDestroyed()) return false;
+        new AlertDialog.Builder(a, a.ui.dialogTheme())
+                .setTitle(title)
+                .setMessage(a.getString(message, "• " + String.join("\n• ", left)))
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+        return true;
     }
 
     /**
@@ -302,8 +359,27 @@ public final class SettingsActivity extends Activity {
         confirmRestore(pendingRestore);
     }
 
-    /** Reads and checks a backup file (not on the main thread); throws when it is not one or too big. */
+    /**
+     * Reads and checks a backup file (not on the main thread); throws when it is not one or too big. When the memory does not
+     * suffice it is read again without the reader's texts: the words and the progress always come back.
+     */
     private static Backup.Contents readBackup(android.content.ContentResolver cr, Uri uri) throws java.io.IOException {
+        try {
+            return readWhole(cr, uri);
+        } catch (OutOfMemoryError e) {
+            // what was read of it is free again
+        }
+        try (java.io.InputStream in = cr.openInputStream(uri)) {
+            if (in == null) throw new java.io.IOException("no stream");
+            Backup.Contents b = Backup.read(Backup.withoutTexts(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)));
+            b.textsLeft = true;
+            return b;
+        } catch (OutOfMemoryError e) {
+            throw new Backup.TooBig(true);
+        }
+    }
+
+    private static Backup.Contents readWhole(android.content.ContentResolver cr, Uri uri) throws java.io.IOException {
         try (java.io.InputStream in = cr.openInputStream(uri)) {
             if (in == null) throw new java.io.IOException("no stream");
             java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
@@ -315,8 +391,6 @@ public final class SettingsActivity extends Activity {
                 bo.write(buf, 0, n);
             }
             return Backup.read(bo.toString("UTF-8"));
-        } catch (OutOfMemoryError e) {
-            throw new Backup.TooBig(true);
         }
     }
 
@@ -327,6 +401,7 @@ public final class SettingsActivity extends Activity {
             case Backup.TOO_BIG: return R.string.restore_too_big;
             case Backup.NO_MEMORY: return R.string.restore_no_memory;
             case Backup.UNREADABLE: return R.string.restore_unreadable;
+            case Backup.DAMAGED: return R.string.restore_damaged;
             default: return R.string.restore_not_backup;
         }
     }
@@ -334,17 +409,27 @@ public final class SettingsActivity extends Activity {
     private void confirmRestore(Backup.Contents b) {
         String when = b.created > 0 ? java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(new java.util.Date(b.created)) : "?";
         int recent = b.history == null ? 0 : b.history.size();
+        String message = getString(R.string.restore_confirm, when, b.savedWords, recent);
+        if (recent > 0 && !store.saveHistory()) message += "\n\n" + getString(R.string.restore_no_recent);
+        if (b.textsLeft) message += "\n\n" + getString(R.string.restore_no_texts);
+        if (Backup.newer(b.app, updater.versionName())) message += "\n\n" + getString(R.string.restore_newer_app, b.app);
         restoreDialog = new AlertDialog.Builder(this, ui.dialogTheme())
                 .setTitle(R.string.restore)
-                .setMessage(getString(R.string.restore_confirm, when, b.savedWords, recent))
+                .setMessage(message)
                 .setPositiveButton(R.string.restore_short, (d, w) -> {
                     pendingRestore = null;
                     restoreDialog = null;
                     int theme = store.look(), scale = store.textScale();   // a backup may bring another theme or style
-                    store.importSettings(b.settings);   // first: the history below follows the choice in effect
+                    store.importSettings(b.settings, b.courseJson);   // first: the history below follows the choice in effect
                     int added = Store.notebook(this).merge(b.notebookJson);
                     if (store.saveHistory()) Store.history(this).merge(b.history);
-                    if (b.courseJson != null) Store.course(this).merge(b.courseJson);
+                    if (b.courseJson != null) {
+                        // the level in effect was decided with the settings: Learn does not go up and back again
+                        java.util.Set<Lang> stays = java.util.EnumSet.noneOf(Lang.class);
+                        for (Lang l : Profile.LEARNABLE) if (store.myLevel(l).equals(Store.course(this).track(l).level)) stays.add(l);
+                        Store.course(this).merge(b.courseJson, stays);
+                    }
+                    Store.course(this).learning = store.learning();   // the language in effect after the restore
                     if (b.grammarJson != null) Store.grammarProgress(this).merge(b.grammarJson);
                     else Store.grammarProgress(this).markRead(Backup.readLessons(b), System.currentTimeMillis());
                     if (b.writingJson != null) {
@@ -352,6 +437,8 @@ public final class SettingsActivity extends Activity {
                         drafts.merge(b.writingJson);
                         drafts.save();
                     }
+                    // a file found damaged was the reason to restore: answered now
+                    for (String path : FileStore.peekDamaged()) FileStore.forgetDamaged(path);
                     // the reader's texts are files: written in the background, with the reader's own instance
                     // (the one the reader screen uses: a second one on the same folder would overwrite it)
                     final String reader = b.readerJson;
@@ -359,8 +446,9 @@ public final class SettingsActivity extends Activity {
                     // the files are written in the background: asked once they are (storage full is said, not hidden)
                     new Thread(() -> {
                         boolean readerOk = true;
+                        final java.util.List<String> left = new java.util.ArrayList<>();
                         if (reader != null) try {
-                            ReaderActivity.library(app).merge(reader);
+                            ReaderActivity.library(app).merge(reader, left);
                         } catch (RuntimeException | OutOfMemoryError e) {
                             readerOk = false;           // a damaged part: the rest is restored all the same
                         }
@@ -368,6 +456,7 @@ public final class SettingsActivity extends Activity {
                         final boolean ok = readerOk;
                         new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
                             if (!ok) Toast.makeText(app, R.string.restore_reader_failed, Toast.LENGTH_LONG).show();
+                            else if (!left.isEmpty()) sayLeft(R.string.restore_left_title, R.string.restore_left, left);
                             SettingsActivity a = live.get();
                             if (a != null && !a.isDestroyed()) a.warnIfNotSaved();
                         });
@@ -380,7 +469,10 @@ public final class SettingsActivity extends Activity {
                     WidgetProvider.updateAll(this);
                     Toast.makeText(this, getResources().getQuantityString(R.plurals.restored_n, added, added), Toast.LENGTH_LONG).show();
                     if (store.look() != theme || store.textScale() != scale) recreate();
-                    else build();
+                    else {
+                        build();
+                        sayAutoBackupMoved();
+                    }
                 })
                 .setNegativeButton(android.R.string.cancel, (d, w) -> {
                     pendingRestore = null;
@@ -456,12 +548,9 @@ public final class SettingsActivity extends Activity {
             WidgetProvider.updateAll(this);
         });
         int n = Store.history(this).items().size();
-        item(getString(R.string.clear_history), getResources().getQuantityString(R.plurals.history_count, n, n), v -> {
-            if (Store.history(this).items().isEmpty()) {
-                Toast.makeText(this, R.string.history_empty, Toast.LENGTH_SHORT).show();
-                return;
-            }
-            new AlertDialog.Builder(this, ui.dialogTheme())
+        // also with an empty list: with saving off there are still pictures, sounds and answers of words looked up
+        item(getString(R.string.clear_history), getResources().getQuantityString(R.plurals.history_count, n, n), v ->
+                new AlertDialog.Builder(this, ui.dialogTheme())
                     .setTitle(R.string.clear_history_confirm)
                     .setMessage(R.string.clear_history_body)
                     .setPositiveButton(R.string.clear_history_short, (d, w) -> {
@@ -469,11 +558,11 @@ public final class SettingsActivity extends Activity {
                         Net.clearCache();
                         Store.notebook(this).forgetAllRecent();
                         WidgetProvider.updateAll(this);
+                        Toast.makeText(this, R.string.history_cleared, Toast.LENGTH_SHORT).show();
                         build();
                     })
                     .setNegativeButton(android.R.string.cancel, null)
-                    .show();
-        });
+                    .show());
 
         toggle(getString(R.string.review_recent), getString(R.string.review_recent_hint), store.reviewRecent(), store::setReviewRecent);
 
@@ -511,14 +600,11 @@ public final class SettingsActivity extends Activity {
 
         section(R.string.section_about);
         item(getString(R.string.show_intro), getString(R.string.show_intro_hint), v -> startActivity(new Intent(this, OnboardingActivity.class)));
-        item(getString(R.string.data_sources), getString(R.string.data_sources_value), null);     // information only
-        item(getString(R.string.source_code), Updater.REPO_URL.replace("https://", ""), v -> {
-            try {
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Updater.REPO_URL)));
-            } catch (Exception e) {
-                Toast.makeText(this, R.string.no_browser, Toast.LENGTH_SHORT).show();
-            }
-        });
+        item(getString(R.string.privacy), getString(R.string.privacy_hint), Ui.once(v -> About.privacy(this, ui)));
+        item(getString(R.string.data_sources), getString(R.string.data_sources_value), Ui.once(v -> About.sources(this, ui)));
+        item(getString(R.string.report_problem), getString(R.string.report_problem_hint),
+                Ui.once(v -> About.report(this, updater.versionName(), updater.versionCode())));
+        item(getString(R.string.source_code), Updater.REPO_URL.replace("https://", ""), v -> About.open(this, Updater.REPO_URL));
     }
 
     // ------------------------------------------------------------------ automatic backup
@@ -531,23 +617,44 @@ public final class SettingsActivity extends Activity {
         int mode = store.autoBackup();
         String tree = store.autoBackupTree();
         long last = store.autoBackupLast();
-        String state = mode == AutoBackup.OFF ? null
+        boolean moved = store.autoBackupWasOn();
+        java.util.List<String> left = mode == AutoBackup.OFF ? new java.util.ArrayList<>() : store.autoBackupLeft();
+        String state = moved ? getString(R.string.auto_backup_moved, modes[store.autoBackupWish()])
+                : mode == AutoBackup.OFF ? null
                 : store.autoBackupFailed() ? getString(R.string.auto_backup_failed)
                 : last > 0 ? getString(R.string.auto_backup_last, java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM,
                 java.text.DateFormat.SHORT).format(new java.util.Date(last)))
                 : getString(R.string.auto_backup_never);
+        if (!left.isEmpty()) state += "\n" + getString(R.string.auto_backup_left, String.join(", ", left));
         item(getString(R.string.auto_backup), modes[mode] + (state == null ? "" : "\n" + state) + "\n" + getString(R.string.auto_backup_hint),
                 v -> choose(R.string.auto_backup, modes, store.autoBackup(), i -> {
                     if (i != AutoBackup.OFF && store.autoBackupTree() == null) {
                         chooseFolder(i);                // on needs a folder first
                         return;
                     }
+                    boolean on = i != AutoBackup.OFF && store.autoBackup() == AutoBackup.OFF;
                     store.setAutoBackup(i);
                     build();
+                    if (on) firstAutoBackup();          // turned on again, the folder is known: one now, not some day
                 }));
         String label = AutoBackupWriter.folderLabel(tree);
         item(getString(R.string.auto_backup_folder), label == null ? getString(R.string.auto_backup_no_folder) : label,
-                v -> chooseFolder(store.autoBackup() == AutoBackup.OFF ? AutoBackup.WEEKLY : store.autoBackup()));
+                v -> chooseFolder(store.autoBackup() == AutoBackup.OFF ? store.autoBackupWish() : store.autoBackup()));
+    }
+
+    /**
+     * After a restore on a new phone (or a move with the phone's own transfer) automatic backup is off, as its folder
+     * belongs to the old phone: said once here, with the way to turn it on; the row says it until then.
+     */
+    private void sayAutoBackupMoved() {
+        if (restoreDialog != null || isFinishing() || isDestroyed() || !store.takeAutoBackupMove()) return;
+        String mode = getString(store.autoBackupWish() == AutoBackup.DAILY ? R.string.auto_backup_daily : R.string.auto_backup_weekly);
+        new AlertDialog.Builder(this, ui.dialogTheme())
+                .setTitle(R.string.auto_backup)
+                .setMessage(getString(R.string.auto_backup_moved_message, mode))
+                .setPositiveButton(R.string.auto_backup_choose, (d, w) -> chooseFolder(store.autoBackupWish()))
+                .setNegativeButton(R.string.later, null)
+                .show();
     }
 
     @SuppressWarnings("deprecation")
@@ -582,9 +689,17 @@ public final class SettingsActivity extends Activity {
         store.setAutoBackupTree(tree.toString());
         store.setAutoBackup(mode == AutoBackup.OFF ? AutoBackup.WEEKLY : mode);
         build();
+        firstAutoBackup();
+    }
+
+    /** Writes an automatic backup now, and says whether it worked; also when the folder takes long to answer. */
+    private void firstAutoBackup() {
         final AutoBackupWriter.Parts parts = AutoBackupWriter.parts(this);
         final android.content.Context app = getApplicationContext();
-        Net.run(AutoBackupWriter.POOL, null, () -> AutoBackupWriter.run(app, parts, true), (ok, e) -> {
+        final Runnable slow = () -> Toast.makeText(app, R.string.auto_backup_slow, Toast.LENGTH_LONG).show();
+        Net.MAIN.postDelayed(slow, 30_000);
+        Net.run(AutoBackupWriter.POOL, null, () -> AutoBackupWriter.run(app, parts), (ok, e) -> {
+            Net.MAIN.removeCallbacks(slow);
             Toast.makeText(app, Boolean.TRUE.equals(ok) ? R.string.auto_backup_written : R.string.auto_backup_not_written,
                     Toast.LENGTH_LONG).show();
             SettingsActivity a = live.get();    // the screen now (made anew meanwhile: a rotation)

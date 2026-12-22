@@ -40,28 +40,37 @@ final class LearnerCheck {
         boolean clauseStart;
         /** Right after und, oder, aber … (Mein Bruder und ich: maybe one subject, not a new clause). */
         boolean afterCoord;
+        /** The und, oder, aber … just before (left out of the clauses), or null. */
+        Tok coord;
         /** A number stands between this word and the one before (die 200 Euro, bei dem 33 Fragen). */
         boolean afterNumber;
+        /** A hyphen or a slash joins the word to another (E-Mail, Ja/Nein-Frage, wart-): only part of a word. */
+        boolean part;
 
         Tok(String text, int start) {
+            this(text, start, start + text.length());
+        }
+
+        Tok(String text, int start, int end) {
             this.text = text;
             this.low = text.toLowerCase(Locale.GERMAN);
             this.start = start;
-            this.end = start + text.length();
+            this.end = end;
         }
     }
 
-    private static final Pattern WORD = Pattern.compile("[\\p{L}]+");
+    /** A word; one with a capital and a hyphen before another capital is a single word (U-Bahn, Nein-Frage). */
+    private static final Pattern WORD = Pattern.compile("\\p{Lu}[\\p{L}]*(?:-\\p{Lu}\\p{L}+)+(?![\\p{L}-])|[\\p{L}]+");
     private static final Set<String> COORD = set("und", "oder", "aber", "denn", "sondern", "doch");
-    private static final Set<String> SUB = set("weil", "dass", "obwohl", "wenn", "ob", "damit", "bevor", "nachdem",
-            "falls", "sodass", "seitdem", "sobald", "als", "während", "bis", "ehe", "obgleich");
-    private static final Set<String> ADVERBS = set("heute", "morgen", "gestern", "jetzt", "dann", "danach", "später",
+    static final Set<String> SUB = set("weil", "dass", "obwohl", "wenn", "ob", "damit", "bevor", "nachdem",
+            "falls", "sodass", "seitdem", "sobald", "als", "während", "bis", "ehe", "obgleich", "sofern", "solange", "indem");
+    static final Set<String> ADVERBS = set("heute", "morgen", "gestern", "jetzt", "dann", "danach", "später",
             "oft", "manchmal", "immer", "leider", "deshalb", "deswegen", "trotzdem", "zuerst", "hier", "dort", "abends",
             "morgens", "mittags", "nachmittags", "nachts", "bald", "plötzlich", "natürlich", "vielleicht", "endlich",
             "nun", "damals", "sonst", "darum", "daher", "außerdem", "anschließend", "schließlich", "zuletzt", "früher",
             "sofort", "gleich", "übermorgen", "vorgestern", "sonntags", "montags", "samstags");
-    private static final Set<String> TIME_WORDS = set("abend", "früh", "morgen", "nachmittag", "mittag", "vormittag", "nacht");
-    private static final Set<String> FRONT_PREPS = set("am", "im", "um", "nach", "vor", "seit", "in", "an", "bei", "letzte",
+    static final Set<String> TIME_WORDS = set("abend", "früh", "morgen", "nachmittag", "mittag", "vormittag", "nacht");
+    static final Set<String> FRONT_PREPS = set("am", "im", "um", "nach", "vor", "seit", "in", "an", "bei", "letzte",
             "letzten", "letztes", "nächste", "nächsten", "nächstes", "diese", "diesen", "dieses", "jeden", "jede", "jedes");
     private static final Set<String> DETERMINERS = set("der", "die", "das", "mein", "meine", "dein", "deine", "sein", "seine",
             "ihr", "ihre", "unser", "unsere", "euer", "eure", "ein", "eine", "dieser", "diese", "dieses", "jeder", "jede");
@@ -129,6 +138,11 @@ final class LearnerCheck {
         default Nouns.Info pluralNoun(String word) {
             return null;
         }
+
+        /** Whether the dictionary has the word, as written, as an adjective without ending (teuer, offen, bekannt). */
+        default boolean adjective(String word) {
+            return false;
+        }
     }
 
     static Words words(Dict de) {
@@ -142,11 +156,14 @@ final class LearnerCheck {
             }
 
             @Override public Nouns.Info noun(String word) {
-                return nouns == null || word.isEmpty() || !Character.isUpperCase(word.charAt(0)) ? null : nouns.exact(word);
+                // Du, Dich in a letter: the pronoun, not das Du
+                return nouns == null || word.isEmpty() || !Character.isUpperCase(word.charAt(0)) || word.matches("Du|Dich|Dir|Ich|Er|Es|Sie|Wir|Ihr|Euch") ? null
+                        : nouns.exact(word);
             }
 
             @Override public boolean verb(String inf) {
                 if (inf == null || inf.length() < 3) return false;
+                if (inf.equals("gelangen") || inf.equals("rasten")) return true;       // not in the dictionary: no forms of gelingen, rasen
                 GermanVerbs.Parts p = GermanVerbs.analyze(inf);
                 if (p == null) return false;
                 if (GermanVerbs.isIrregular(p.base) && (p.sep.isEmpty() && p.insep.isEmpty() || dictVerb(inf))) return true;
@@ -160,6 +177,14 @@ final class LearnerCheck {
                 if (e == null || !e.word.equals(inf)) return false;
                 for (List<Lookup.Sense> ss : e.targets.values())
                     for (Lookup.Sense s : ss) if ("verb".equalsIgnoreCase(s.pos)) return true;
+                return false;
+            }
+
+            @Override public boolean adjective(String w) {
+                Dict.Entry e = de == null ? null : de.find(w);
+                if (e == null || !e.word.equals(w)) return false;
+                for (List<Lookup.Sense> ss : e.targets.values())
+                    for (Lookup.Sense s : ss) if ("adjective".equalsIgnoreCase(s.pos)) return true;
                 return false;
             }
 
@@ -178,7 +203,7 @@ final class LearnerCheck {
 
     /** The verb a word is a form of (täusch → täuschen, fährt → fahren, anrufe → anrufen), or null. */
     static String lemma(String low, Words w) {
-        if (low.length() < 2 || w.otherWord(low)) return null;
+        if (low.length() < 2 || low.indexOf(' ') >= 0 || w.otherWord(low)) return null;
         for (String l : GermanVerbs.lemmas(low)) if (w.verb(l)) return l;
         // a bare stem (täusch, mach): the du-imperative, or a form cut short
         if (w.verb(low + "en")) return low + "en";
@@ -215,7 +240,76 @@ final class LearnerCheck {
         int[] out = {0, 0};
         if (f == null) return out;
         for (int t = 0; t < 2; t++) for (int i = 0; i < 6; i++) if (f[t][i].equals(low)) out[t] |= 1 << i;
+        // möchte: a present tense of its own beside mag
+        if (inf.equals("mögen")) for (int i = 0; i < 6; i++) if (MOECHTE_PRES[i].equals(low)) out[0] |= 1 << i;
         return out;
+    }
+
+    private static final String[] MOECHTE_PRES = {"möchte", "möchtest", "möchte", "möchten", "möchtet", "möchten"};
+
+    /** A separable verb written together, as it stands at the end of a clause (dass er ankommt, wenn du anrufst). */
+    static boolean joined(String low, String inf) {
+        GermanVerbs.Parts p = GermanVerbs.analyze(inf);
+        return p != null && !p.sep.isEmpty() && low.startsWith(p.sep) && low.length() > p.sep.length() + 1
+                && (anyFinite(low.substring(p.sep.length()), inf) || subjunctive(low.substring(p.sep.length()), p.base));
+    }
+
+    /**
+     * The verb whose finite form the word is and can be nothing else (ist, kommt, ansieht, würde), or null: not for
+     * an infinitive (fahren), a participle (besucht), an article (einen) or an adjective (bekannte).
+     */
+    static String surelyFinite(String low, Words w) {
+        if (articleWord(low)) return null;
+        String l = lemma(low, w);
+        if (l == null || low.equals(l)) return null;
+        for (String c : GermanVerbs.lemmas(low)) if (w.verb(c) && low.equals(participle(c))) return null;
+        if (adjectiveForm(low, w)) return null;
+        return anyFinite(low, l) || subjunctive(low, l) || joined(low, l) ? l : null;
+    }
+
+    /** Whether the word is an adjective with its ending (schöne, freie, rechten, bekannte). */
+    static boolean adjectiveForm(String low, Words w) {
+        for (String e : new String[]{"e", "en", "er", "es", "em"})
+            if (low.endsWith(e) && low.length() > e.length() + 2) {
+                String stem = low.substring(0, low.length() - e.length());
+                if (w.adjective(stem) || stem.matches("siebt|spitz|link|recht|entfernt|bestimmt|bekannt|beliebt|verliebt")) return true;
+            }
+        return false;
+    }
+
+    /**
+     * Whether the noun is an adjective or a participle used as one (die Kranke, der Angestellte, ein Deutscher): its
+     * gender and number are the person's, and its ending the article's.
+     */
+    static boolean adjectiveNoun(String noun, Words w) {
+        String low = noun.toLowerCase(Locale.GERMAN);
+        if (!low.matches(".*(e|er|en|es)") || low.length() < 5) return false;
+        if (low.matches(".*(ende|enden|ender)|(verwandt|bekannt|erwachsen|angestellt|jugendlich|deutsch|fremd|krank|beamt|vorgesetzt"
+                + "|gefangen|verletzt|versicherte|arbeitslos|obdachlos|selbst[äa]ndig|heilig|weis|verlobt|geliebt)(e|en|er|es)"))
+            return !low.matches("(wochen)?ende|legende|spende|sende|kalender|sender|spender|länder|blender");
+        String stem = low.substring(0, low.length() - (low.endsWith("e") ? 1 : 2));
+        Nouns.Info n = w.noun(noun);
+        return low.endsWith("e") && w.adjective(stem) && (n == null || n.plural().isEmpty())
+                && !low.matches("liebe|stille|treue|frische|leere|weite|ruhe");
+    }
+
+    /** Whether the word is an infinitive with zu inside (aufzustehen, mitzunehmen). */
+    static boolean zuInside(String low, Words w) {
+        for (String pre : SEPARABLE)
+            if (low.startsWith(pre + "zu") && low.length() > pre.length() + 5 && w.verb(pre + low.substring(pre.length() + 2))) return true;
+        return false;
+    }
+
+    /** Whether the clause ends in zu and an infinitive (zu helfen, aufzustehen). */
+    static boolean endsWithZuInfinitive(List<Tok> cl, Words w) {
+        Tok last = cl.get(cl.size() - 1);
+        if (!last.text.equals(last.low)) return false;
+        return cl.size() > 1 && cl.get(cl.size() - 2).low.equals("zu") && infinitive(last.low, w) || zuInside(last.low, w);
+    }
+
+    /** An infinitive, also one the dictionary does not have (renovieren, gratulieren). */
+    static boolean infinitive(String low, Words w) {
+        return w.verb(low) || low.length() > 6 && low.endsWith("ieren") && !w.otherWord(low);
     }
 
     static boolean isFinite(String low, String inf, int persons) {
@@ -229,13 +323,17 @@ final class LearnerCheck {
     }
 
     /** The finite form for the first person of {@code persons}, in the tense the word was in. */
-    private static String formFor(String low, String inf, int persons) {
+    static String formFor(String low, String inf, int persons) {
         String[][] f = forms(inf);
         if (f == null) return null;
         int[] was = finite(low, inf);
         int t = was[0] == 0 && was[1] != 0 ? 1 : 0;
-        for (int i = 0; i < 6; i++) if ((persons & 1 << i) != 0) return f[t][i];
+        for (int i = 0; i < 6; i++) if ((persons & 1 << i) != 0) return MOECHTE.contains(low) ? MOECHTE_PRES[i] : f[t][i];
         return null;
+    }
+
+    static boolean isModal(String low) {
+        return modal(low);
     }
 
     private static boolean modal(String low) {
@@ -263,17 +361,31 @@ final class LearnerCheck {
         if (lang == Lang.EN && s != null) return EnglishCheck.check(s);
         if (lang != Lang.DE || s == null || w == null) return out;
         List<Tok> toks = tokens(s);
-        List<List<Tok>> clauses = clauses(toks);
+        List<List<Tok>> clauses = GermanComma.split(s, clauses(toks), w, out);
+        boolean[] verbLast = new boolean[clauses.size()];
         for (int c = 0; c < clauses.size(); c++) {
             List<Tok> cl = clauses.get(c);
             if (cl.isEmpty()) continue;
+            // …, weil ich krank bin und mein Mann arbeiten muss: after und the clause before goes on, its verb last
+            verbLast[c] = dependent(cl, w) || c > 0 && verbLast[c - 1] && cl.get(0).coord != null && verbAtEnd(cl, w);
+            Exercises.Issue late = GermanSlips.zuLast(cl, w);
+            if (late != null) {
+                // die Rechnung bezahlen zu: said once, and nothing on the words it is about
+                out.add(late);
+                continue;
+            }
             boolean sub = SUB.contains(cl.get(0).low);
             boolean first = cl.get(0) == toks.get(0) || startsSentence(s, cl.get(0));
             Exercises.Issue i;
             if (sub) {
                 if ((i = verbLast(s, cl, w)) != null) out.add(i);
             } else {
-                if (first && (i = verbSecond(s, cl, w)) != null) out.add(i);
+                // Der Haus ist groß, Die Mädchen ist nett: the article first, then nothing on the verb after it
+                List<Exercises.Issue> art = GermanArticle.check(s, cl, w);
+                // also Zuerst essen wir, danach wir spielen
+                boolean then = c > 0 && !verbLast[c - 1] && cl.get(0).low.matches("danach|dann|deshalb|deswegen|trotzdem|darum|daher|später")
+                        && s.substring(0, cl.get(0).start).trim().endsWith(",");
+                if ((first || then) && (i = verbSecond(s, cl, w)) != null) out.add(i);
                 // after und with no verb before it (Mein Bruder und ich spielen): one subject of two, its verb plural
                 boolean shared = cl.get(0).afterCoord && c > 0 && noVerb(clauses.get(c - 1), w);
                 // after und an object and an infinitive of the modal before it (Ich will Deutsch lernen und die
@@ -281,10 +393,15 @@ final class LearnerCheck {
                 Tok end = cl.get(cl.size() - 1);
                 if (cl.get(0).afterCoord && c > 0 && hasModal(clauses.get(c - 1)) && end.text.equals(end.low)
                         && w.verb(end.low)) shared = true;
-                if (!shared) {
+                // Am Samstag gehen meine Frau und ich essen: one subject of two after a verb in the plural; hat seinen
+                // Pass gezeigt und ein Formular unterschrieben: the helping verb goes on
+                if (cl.get(0).coord != null && c > 0 && (pluralBeforeSubject(clauses.get(c - 1), w)
+                        || perfectGoesOn(clauses, c, w))) shared = true;
+                if (!shared && !verbLast[c] && (art.isEmpty() || art.get(0).offset != cl.get(0).start)) {
                     if ((i = separable(s, cl, w)) != null) out.add(i);
                     else if ((i = agreement(s, cl, w)) != null) out.add(i);
                 }
+                if (!verbLast[c]) out.addAll(art);
             }
             out.addAll(infinitive(s, cl, w));
             out.addAll(GermanCase.check(s, cl, w));
@@ -296,6 +413,7 @@ final class LearnerCheck {
             for (Exercises.Issue x : pp) if (x.offset == last.start) lastPp = x.replacements.get(0);
             if ((i = perfectAux(cl, w, lastPp)) != null) out.add(i);
             out.addAll(pp);
+            out.addAll(GermanSlips.check(s, clauses, c, w));
         }
         // one mistake for a word: the first rule's
         List<Exercises.Issue> kept = new ArrayList<>();
@@ -317,6 +435,60 @@ final class LearnerCheck {
         return false;
     }
 
+    /**
+     * A clause with its verb last: it starts with weil, dass …, or after a comma with a question word or a relative
+     * pronoun (…, wie ein Fremder seine Nachrichten liest; …, in der ich wohne), and its last word is a verb.
+     */
+    private static boolean dependent(List<Tok> cl, Words w) {
+        if (SUB.contains(cl.get(0).low)) return true;
+        int at = cl.size() > 1 && RELATIVE_PREPS.contains(cl.get(0).low) ? 1 : 0;
+        Tok t = cl.get(at);
+        // die Kinder spielt: a noun after der, die, das is told from its object in agreement
+        if (at == 0 && t.low.matches("der|die|das") && cl.size() > 1 && !cl.get(1).text.equals(cl.get(1).low)) return false;
+        return cl.get(0).clauseStart && t.text.equals(t.low) && cl.size() > at + 1
+                && t.low.matches("w(ie|o|ann|arum|ieso|eshalb|ohin|oher|er|en|em|as|elche[rnsm]?)|der|die|das|den|dem|denen|dessen|deren")
+                && verbAtEnd(cl, w);
+    }
+
+    static final Set<String> RELATIVE_PREPS = set("mit", "von", "bei", "aus", "nach", "zu", "für", "ohne", "gegen", "durch",
+            "um", "in", "an", "auf", "über", "unter", "vor", "hinter", "neben", "zwischen", "seit");
+
+    /** Whether the clause's last word is a verb (liest, ankommt, arbeiten muss). */
+    private static boolean verbAtEnd(List<Tok> cl, Words w) {
+        Tok last = cl.get(cl.size() - 1);
+        if (!last.text.equals(last.low) || cl.size() < 2) return false;
+        String l = lemma(last.low, w);
+        return l != null && (last.low.equals(l) || anyFinite(last.low, l) || subjunctive(last.low, l) || joined(last.low, l));
+    }
+
+    /** A clause up to und whose verb, in the plural, stands before its subject (Am Samstag gehen meine Frau). */
+    private static boolean pluralBeforeSubject(List<Tok> cl, Words w) {
+        for (int k = 0; k + 1 < cl.size(); k++) {
+            Tok t = cl.get(k);
+            if (k > 0 && !t.text.equals(t.low)) continue;
+            String l = lemma(t.low, w);
+            if (l == null || !(isFinite(t.low, l, 1 << 5) || subjunctive(t.low, l) && t.low.endsWith("n"))) continue;
+            int[] sub = nominative(cl, k + 1, w);
+            while (sub == null && k + 2 < cl.size() && ADVERBS.contains(cl.get(k + 1).low)) sub = nominative(cl, ++k + 1, w);
+            return sub != null && k + 1 + sub[1] == cl.size();
+        }
+        return false;
+    }
+
+    /** Whether clause {@code c}, after und, is only the object and participle of a perfect or passive before it. */
+    private static boolean perfectGoesOn(List<List<Tok>> clauses, int c, Words w) {
+        Tok last = clauses.get(c).get(clauses.get(c).size() - 1);
+        if (!last.text.equals(last.low) || !isParticiple(last.low, w)) return false;
+        for (Tok t : clauses.get(c - 1)) if (haben(t.low) || sein(t.low) || "werden".equals(lemma(t.low, w))) return true;
+        return false;
+    }
+
+    /** Whether the word is the participle of a verb (gezeigt, unterschrieben), whatever else it is. */
+    static boolean isParticiple(String low, Words w) {
+        for (String c : GermanVerbs.lemmas(low)) if (w.verb(c) && low.equals(participle(c))) return true;
+        return low.startsWith("ge") && w.verb(low) && low.equals(participle(low));
+    }
+
     private static boolean noVerb(List<Tok> cl, Words w) {
         for (Tok t : cl) if (t.text.equals(t.low) && lemma(t.low, w) != null) return false;
         return true;
@@ -336,11 +508,27 @@ final class LearnerCheck {
             String between = prevEnd < 0 ? "" : s.substring(prevEnd, m.start());
             t.clauseStart = prevEnd < 0 || between.matches("(?s).*[,;:.!?()\"„“”–—].*");
             t.afterNumber = between.matches("(?s).*\\d.*");
+            t.part = m.start() > 0 && "-/".indexOf(s.charAt(m.start() - 1)) >= 0
+                    || m.end() < s.length() && "-/".indexOf(s.charAt(m.end())) >= 0;
             out.add(t);
             prevEnd = m.end();
         }
+        // ab und zu, hin und her: one adverb, no und between two clauses and no preposition zu
+        for (int i = 0; i + 2 < out.size(); i++) {
+            Tok a = out.get(i), und = out.get(i + 1), b = out.get(i + 2);
+            if (und.clauseStart || b.clauseStart || !TWIN_ADVERBS.contains(a.low + " " + und.low + " " + b.low)) continue;
+            Tok one = new Tok(a.text + " " + und.low + " " + b.low, a.start, b.end);
+            one.clauseStart = a.clauseStart;
+            one.afterNumber = a.afterNumber;
+            out.set(i, one);
+            out.subList(i + 1, i + 3).clear();
+        }
         return out;
     }
+
+    /** Two words with und or oder that are one adverb. */
+    private static final Set<String> TWIN_ADVERBS = set("ab und zu", "hin und her", "hin und wieder", "nach und nach",
+            "auf und ab", "durch und durch", "über und über", "mehr oder weniger", "früher oder später", "wohl oder übel");
 
     private static boolean startsSentence(String s, Tok t) {
         String before = s.substring(0, t.start).trim();
@@ -364,6 +552,7 @@ final class LearnerCheck {
     static List<List<Tok>> clauses(List<Tok> toks) {
         List<List<Tok>> out = new ArrayList<>();
         List<Tok> cur = new ArrayList<>();
+        Tok coord = null;
         for (Tok t : toks) {
             if (t.clauseStart && !cur.isEmpty()) {
                 out.add(cur);
@@ -372,8 +561,11 @@ final class LearnerCheck {
             if (COORD.contains(t.low)) {
                 if (!cur.isEmpty()) out.add(cur);
                 cur = new ArrayList<>();
+                coord = t;
                 continue;
             }
+            if (cur.isEmpty() && !t.clauseStart) t.coord = coord;
+            coord = null;
             t.afterCoord = cur.isEmpty() && !out.isEmpty() && !t.clauseStart;
             cur.add(t);
         }
@@ -392,14 +584,93 @@ final class LearnerCheck {
         return a.end >= b.end ? "" : s.substring(a.end, b.end).trim();
     }
 
-    /** Subject at {@code at}: a pronoun (its persons), or an article and a noun (he or they), with its length. */
-    private static int[] subject(List<Tok> cl, int at) {
+    private static final Set<String> FAMILY = set("mama", "papa", "mami", "papi", "mutti", "vati", "oma", "opa");
+    private static final String TITLES = "herr|frau|familie|dr|doktor|professor|tante|onkel|oma|opa";
+
+    /**
+     * What can be the subject at {@code at}, with its persons and its length in words: a pronoun, a noun phrase whose
+     * article can be a nominative for its noun (der Mann, meine kleine Schwester; not der Frau, den Mann), a name,
+     * jemand. Null when it is surely none.
+     */
+    static int[] nominative(List<Tok> cl, int at, Words w) {
         if (at >= cl.size()) return null;
         Tok t = cl.get(at);
         int p = persons(t, false);
         if (p != 0) return new int[]{p, 1};
-        if (DETERMINERS.contains(t.low) && at + 1 < cl.size() && Character.isUpperCase(cl.get(at + 1).text.charAt(0)))
+        if (t.low.matches("jemand|niemand|keiner|jeder|einer")) return new int[]{1 << 2, 1};
+        if (t.low.matches(TITLES) && at + 1 < cl.size() && isName(cl.get(at + 1), w)) return new int[]{1 << 2, 2};
+        boolean many = t.low.matches("alle|viele|beide|einige|manche|mehrere|zwei|drei|vier|fünf");
+        if (many || t.low.matches("der|die|das|dieser|diese|dieses|jeder|jede|jedes|(ein|kein)e?|(mein|dein|sein|ihr|unser)e?|euer|eure")) {
+            int k = at + 1;
+            while (k < cl.size() && k <= at + 2 && cl.get(k).text.equals(cl.get(k).low) && GermanCase.adjective(cl.get(k), w)) k++;
+            if (k >= cl.size() || cl.get(k).text.equals(cl.get(k).low)) return null;
+            int len = k + 1 - at;
+            if (many) return new int[]{1 << 5, len};
+            int number = articleFits(t.low, cl.get(k).text, w);
+            return number == 0 ? null : new int[]{number, len};
+        }
+        if (Character.isUpperCase(t.text.charAt(0)) && (FAMILY.contains(t.low) || isName(t, w))) {
+            boolean two = at + 1 < cl.size() && isName(cl.get(at + 1), w);
+            return new int[]{1 << 2, two ? 2 : 1};
+        }
+        return null;
+    }
+
+    /**
+     * Whether the article can be a nominative before the noun: the persons (he, they) it then is, 0 when it cannot
+     * (der Frau, der Kinder), both for a noun the list does not know after die, meine.
+     */
+    static int articleFits(String art, String noun, Words w) {
+        boolean e = art.matches("die|diese|(kein|mein|dein|sein|ihr|unser)e|eure");
+        int one = 1 << 2, many = 1 << 5;
+        Nouns.Info n = w.noun(noun);
+        if (n == null) return e ? one | many : one;
+        if (n.pluralOnly) return e ? many : 0;
+        int out = 0;
+        if (noun.equals(n.noun)) for (String g : n.genders) {
+            boolean fits = g.equals("m") ? art.matches("der|dieser|jeder|ein|kein|mein|dein|sein|ihr|unser|euer")
+                    : g.equals("f") ? e || art.matches("eine|jede")
+                    : art.matches("das|dieses|jedes|ein|kein|mein|dein|sein|ihr|unser|euer");
+            if (fits) out |= one;
+        }
+        if (n.isPlural(noun) && e) out |= many;
+        return out;
+    }
+
+    /** A word with a capital that is neither a noun of the list nor a small word at the start of a sentence: a name. */
+    static boolean isName(Tok t, Words w) {
+        return Character.isUpperCase(t.text.charAt(0)) && !t.part && t.text.length() > 1 && w.noun(t.text) == null
+                && w.pluralNoun(t.text) == null && !w.otherWord(t.low) && lemma(t.low, w) == null
+                && !ADVERBS.contains(t.low) && !GermanCase.adverbish(t.low) && !articleWord(t.low) && !adjectiveForm(t.low, w);
+    }
+
+    /** Whether what follows the verb {@code x} at {@code at} is its subject (Die Blumen hat Reza gekauft). */
+    static boolean subjectAfter(List<Tok> cl, int at, String x, String inf, Words w) {
+        int k = at;
+        while (k < cl.size() && k < at + 3 && (ADVERBS.contains(cl.get(k).low) || MIDFIELD.contains(cl.get(k).low)
+                || cl.get(k).low.matches("sich|ihr|ihnen|heute|abends|morgens"))) k++;
+        if (k < cl.size() && cl.get(k).afterNumber) return true;
+        int[] n = nominative(cl, k, w);
+        if (n == null || !(isFinite(x, inf, n[0]) || subjunctive(x, inf))) return false;
+        // Die Kinder hat eine Katze: "have" and its object, unless the phrase can only be a subject (mein Bruder)
+        Tok last = cl.get(cl.size() - 1);
+        if (inf.equals("haben") && !(last.text.equals(last.low) && isParticiple(last.low, w)))
+            return n[1] == 1 || GermanCase.masculine(cl, k, w);
+        return true;
+    }
+
+    /** Subject at {@code at}: a pronoun (its persons), or an article and a noun (he or they), with its length. */
+    private static int[] subject(List<Tok> cl, int at, Words w) {
+        if (at >= cl.size()) return null;
+        Tok t = cl.get(at);
+        int p = persons(t, false);
+        if (p != 0) return new int[]{p, 1};
+        if (DETERMINERS.contains(t.low) && at + 1 < cl.size() && Character.isUpperCase(cl.get(at + 1).text.charAt(0))) {
+            // weil der Baustelle …: der before a feminine noun or a plural is a dative or a genitive, no subject
+            Nouns.Info n = t.low.equals("der") && w != null ? w.noun(cl.get(at + 1).text) : null;
+            if (n != null && articleFits("der", cl.get(at + 1).text, w) == 0 && !n.genders.contains("n")) return null;
             return new int[]{1 << 2 | 1 << 5, 2};
+        }
         return null;
     }
 
@@ -448,7 +719,7 @@ final class LearnerCheck {
         // während is a preposition too (Während der Pause hat er gegessen): only with a pronoun after it is it
         // surely the conjunction; bis der Bus kommt is one (bis as a preposition takes no der, die, das)
         boolean prep = cl.get(0).low.equals("während");
-        int[] subj = subject(cl, 1);
+        int[] subj = subject(cl, 1, w);
         if (subj == null || cl.size() < 3 + subj[1] - 1 || prep && subj[1] != 1) return null;
         int from = 1 + subj[1];
         Tok last = cl.get(cl.size() - 1);
@@ -570,7 +841,7 @@ final class LearnerCheck {
 
     // Ich anrufe dich morgen → Ich rufe dich morgen an
     private static Exercises.Issue separable(String s, List<Tok> cl, Words w) {
-        int[] subj = subject(cl, 0);
+        int[] subj = subject(cl, 0, w);
         if (subj == null || subj[1] >= cl.size()) return null;
         Tok x = cl.get(subj[1]);
         if (!x.text.equals(x.low)) return null;
@@ -582,6 +853,8 @@ final class LearnerCheck {
             if (rest.equals(participle(base))) continue;
             if (!isFinite(rest, base, subj[0])) continue;
             Tok last = cl.get(cl.size() - 1);
+            // Die Schuhe ausziehen! Die Nudeln hineingeben: an instruction in the infinitive, the noun its object
+            if (instruction(cl, x, pre + base, w)) return null;
             String fix = rest + (x == last ? "" : " " + between(s, x, last)) + " " + pre;
             return issue(x, last, fix, "SEPARABLE",
                     "„" + pre + base + "“ is separable: in a main clause „" + pre + "“ goes to the end.",
@@ -590,10 +863,34 @@ final class LearnerCheck {
         return null;
     }
 
+    /** Verbs without an object, so a noun before them is their subject also when the verb is an infinitive. */
+    private static final Set<String> NO_OBJECT = set("arbeiten", "wohnen", "schlafen", "leben", "sitzen", "stehen", "liegen", "lachen", "weinen", "heißen", "helfen", "warten",
+            "passen", "gefallen", "gehören", "kosten", "dauern", "funktionieren", "tanzen", "schwimmen", "antworten", "lächeln", "husten", "sein", "scheinen", "enden");
+
+    /**
+     * Das Fenster öffnen. Die Schuhe ausziehen! Ali fragen: only an object (a name, or an article that can be an
+     * accusative) and an infinitive, as in recipes, notes and signs. Not a verb without an object (Das Kind schlafen).
+     */
+    static boolean instruction(List<Tok> cl, Tok verb, String inf, Words w) {
+        if (verb != cl.get(cl.size() - 1) || !verb.low.equals(inf) || NO_OBJECT.contains(inf) || seinVerb(inf)) return false;
+        Tok a = cl.get(0);
+        if (cl.size() == 2) return isName(a, w);
+        if (a.low.matches("die|das|(ein|kein|mein|dein|sein|ihr|unser|eure)e")) return true;
+        Nouns.Info n = a.low.matches("ein|kein|mein|dein|sein|ihr|unser|euer") ? w.noun(cl.get(1).text) : null;
+        return n != null && !n.genders.contains("m");
+    }
+
+    static final String DATIVE_PASSIVE = "geholfen|gedankt|gratuliert|widersprochen|vertraut|zugehört|geantwortet|geglaubt";
+
+    /** Verbs a dative often stands before (Ihr geht es gut, Ihr ist kalt, Ihr schmeckt der Kuchen). */
+    private static final Set<String> DATIVE_FIRST = set("gehen", "sein", "gefallen", "fehlen", "schmecken", "passen",
+            "gehören", "gelingen", "passieren", "helfen", "tun", "scheinen", "danken", "reichen", "fallen");
+
     // Er wohnen in Berlin → Er wohnt in Berlin
     private static Exercises.Issue agreement(String s, List<Tok> cl, Words w) {
         if (cl.size() < 2) return null;
         Tok subj = cl.get(0), x = cl.get(1);
+        if (subj.part || x.part) return null;
         int p = persons(subj, true);
         String who = subj.text;
         // an article and a noun whose number the noun list knows: Die Kinder spielen, Der Hund bellt
@@ -601,8 +898,13 @@ final class LearnerCheck {
             // a number between (Die 200 Euro taten weh): the noun is a plural whatever its form
             if (cl.get(1).afterNumber) return null;
             Nouns.Info n = w.noun(cl.get(1).text);
-            if (n == null || n.pluralOnly) return null;
+            if (n == null || n.pluralOnly || adjectiveNoun(cl.get(1).text, w)) return null;
             boolean one = cl.get(1).text.equals(n.noun), many = n.isPlural(cl.get(1).text);
+            // Das Warten dauert lange: the infinitive as a noun, not the plural of die Warte
+            if (many && !one && subj.low.matches("das|dieses|ein|mein|dein|sein|unser") && w.verb(cl.get(1).low)) return null;
+            // der Kinder, unser Karten: the article is no nominative of a plural, so the number is not sure
+            if (many && !one && !subj.low.matches("die|meine|deine|seine|ihre|unsere|eure|diese|keine")
+                    && !(subj.low.equals("der") && opensSentence(s, subj.start))) return null;
             // a singular that is not feminine, spelled as the plural of another noun, after an article of the
             // plural: the plural is meant (die Bremsen: of die Bremse, not das Bremsen), so nothing is said; a
             // feminine singular stays one (die Ecke, not the plural of das Eck)
@@ -624,9 +926,23 @@ final class LearnerCheck {
             who = subj.text + " " + cl.get(1).text;
             x = cl.get(2);
         }
-        if (p == 0 || subj.low.equals("sie") || !x.text.equals(x.low)) return null;
-        String l = lemma(x.low, w);
-        if (l == null || !anyFinite(x.low, l) || isFinite(x.low, l, p)) return null;
+        if (p == 0 || subj.low.equals("sie") || !x.text.equals(x.low) || x.part) return null;
+        String l = articleWord(x.low) ? null : lemma(x.low, w);
+        if (l == null || !anyFinite(x.low, l) || isFinite(x.low, l, p) || persons(subj, true) == 0 && instruction(cl, x, l, w)) return null;
+        // the object first and the subject after the verb (Die Hausaufgaben macht mein Bruder, Die Blumen hat Reza
+        // gekauft, Das Problem sind die Kosten): the verb agrees with that
+        if (persons(subj, true) == 0 && subjectAfter(cl, cl.indexOf(x) + 1, x.low, l, w)) return null;
+        // a clause of a list without its own verb, or a phrase with zu (eine Entscheidung treffen; die Prüfung
+        // bestanden zu haben): no subject in it
+        Tok end = cl.get(cl.size() - 1);
+        if (persons(subj, true) == 0 && (!opensSentence(s, subj.start) || s.substring(0, subj.start).trim().endsWith(":"))
+                && (x == end && (x.low.equals(l) || isParticiple(x.low, w)) || endsWithZuInfinitive(cl, w))) return null;
+        // ihr gefielen die Antworten, ihr wurde kalt: ihr may be a dative ("to her")
+        if (subj.low.equals("ihr") && isFinite(x.low, l, 1 << 2 | 1 << 5) && (DATIVE_FIRST.contains(l)
+                || end.text.equals(end.low) && isParticiple(end.low, w) || subjectAfter(cl, 2, x.low, l, w)
+                || l.equals("werden") && !w.verb(end.low))) return null;
+        // Den Kindern wird geholfen: with a verb of the dative the noun is no subject, so the verb is not what is wrong
+        if (l.equals("werden") && end.low.matches(DATIVE_PASSIVE)) return null;
         // es as a placeholder for the subject after the verb (Es sind viele Leute hier, Es waren einmal …)
         if (subj.low.equals("es") && isFinite(x.low, l, 1 << 5)) return null;
         // the Konjunktiv of reported speech (er habe Pech, ein Dokument fehle, sie seien), also in a sentence of its
@@ -654,7 +970,7 @@ final class LearnerCheck {
      * a comma (Die Frau, die Kinder hat, wohnt hier). Anything else starts a main clause of its own (Er kommt aus
      * Berlin, die Kinder spielt; Im Sommer, die Kinder spielt), whose verb agrees with it.
      */
-    private static boolean relative(String s, Tok t, Tok verb, Words w) {
+    static boolean relative(String s, Tok t, Tok verb, Words w) {
         if (!t.low.matches("der|die|das") || !t.text.equals(t.low)) return false;
         String before = s.substring(0, t.start).trim();
         if (!before.endsWith(",")) return false;
@@ -726,6 +1042,24 @@ final class LearnerCheck {
         return !plural && n.genders.contains(pronoun.equals("der") ? "m" : "n");
     }
 
+    /**
+     * Whether another clause starts after {@code from} whose verb is the last word: a word that opens one (weil, ob,
+     * wann …), or a subject right before that verb and agreeing with it (Ich will du kommst).
+     */
+    private static boolean clauseInside(List<Tok> cl, int from, Tok last, String l, Words w) {
+        int n = cl.size();
+        for (int i = from; i < n - 1; i++) {
+            Tok t = cl.get(i);
+            if (!t.text.equals(t.low)) continue;
+            if (SUB.contains(t.low) && !t.low.matches("als|bis|während") || QUESTION_WORDS.contains(t.low)) return true;
+        }
+        int p = n - 2 > from ? persons(cl.get(n - 2), false) : 0;
+        return p != 0 && !cl.get(n - 2).low.matches("sie|es|ihr") && isFinite(last.low, l, p);
+    }
+
+    static final Set<String> QUESTION_WORDS = set("wo", "wann", "warum", "wieso", "weshalb", "wohin", "woher", "wie", "wer", "wen",
+            "wem", "was", "welcher", "welche", "welches", "welchen", "welchem");
+
     // Ich möchte dich nicht täusch → täuschen; heute zu arbeite → arbeiten
     private static List<Exercises.Issue> infinitive(String s, List<Tok> cl, Words w) {
         List<Exercises.Issue> out = new ArrayList<>();
@@ -735,14 +1069,17 @@ final class LearnerCheck {
             boolean zu = m.low.equals("zu") && k + 1 == cl.size() - 1;
             if (!zu && !modal(m.low)) continue;
             // zu before a noun is the preposition (zu Ende, zu Besuch, von Stand zu Stand)
-            if (!last.text.equals(last.low)) continue;
+            if (!last.text.equals(last.low) || last.part) continue;
             String l = lemma(last.low, w);
-            if (l == null || last.low.equals(l) || MODAL_INF.contains(l)) break;
+            if (l == null || last.low.equals(l) || MODAL_INF.contains(l) || last.low.endsWith("en") && w.verb(last.low)) break;       // zu gelangen
             if (last.low.equals(participle(l))) break;            // wird gebaut, muss gemacht (werden)
             if (!zu && !anyFinite(last.low, l) && w.otherWord(last.low)) break;
             // a past form (bestellten of einer öffentlich bestellten und …): an adjective, no verb cut short
             int[] f = finite(last.low, l);
             if (!zu && f[1] != 0 && f[0] == 0) break;
+            if (!zu && f[0] == 0 && subjunctive(last.low, l)) break;
+            // a clause of its own after the modal's (Können Sie mir sagen wann der Zug fährt): its verb is right
+            if (!zu && clauseInside(cl, k + 1, last, l, w)) break;
             if (zu)
                 out.add(issue(last, last, l, "ZU_INFINITIVE",
                         "After „zu“ the verb is an infinitive: „" + l + "“.",
@@ -771,6 +1108,9 @@ final class LearnerCheck {
         List<String> from = new ArrayList<>(GermanVerbs.lemmas(last));
         if (!from.contains(last)) from.add(last);
         for (String c : from) if (w.verb(c) && last.equals(participle(c))) {
+            // aufgewacht: of aufwachen, not of an "aufgewachen" whose gewachen is no verb
+            GermanVerbs.Parts p = GermanVerbs.analyze(c);
+            if (l != null && p != null && !p.sep.isEmpty() && !w.verb(c.substring(p.sep.length()))) continue;
             if (l == null) l = c;
             allSein &= seinVerb(c) && !SEIN_OR_HABEN.contains(c);
             allHaben &= ALWAYS_HABEN.contains(c);
@@ -778,13 +1118,18 @@ final class LearnerCheck {
         if (l == null) return null;
         for (int k = 0; k < cl.size() - 1; k++) {
             Tok a = cl.get(k);
-            if (haben(a.low) && allSein && !(withObject(from, last) && object(cl, k, from.contains("ablaufen")))) {
+            if (haben(a.low) && allSein && !(withObject(from, last) && object(cl, k, from.contains("ablaufen"), w))) {
                 String to = swap(a.low, HABEN_PRES, HABEN_PAST, SEIN_PRES, SEIN_PAST);
+                // bleiben and sein: neither a move nor a change, so the usual reason would be untrue
+                if (l.matches("bleiben|sein"))
+                    return issue(a, a, caseLike(a.text, to), "PERFECT_SEIN",
+                            "„" + l + "“ forms the perfect with „sein“, an exception to learn: „" + to + " … " + last + "“.",
+                            "فعل «" + l + "» استثناست: حرکت یا تغییر حالت نیست، ولی Perfekt آن با «sein» ساخته می‌شود: «" + to + " … " + last + "».");
                 return issue(a, a, caseLike(a.text, to), "PERFECT_SEIN",
                         "„" + l + "“ forms the perfect with „sein“ (a change of place or state): „" + to + " … " + last + "“.",
                         "فعل «" + l + "» حرکت یا تغییر حالت را نشان می‌دهد و Perfekt آن با «sein» ساخته می‌شود: «" + to + " … " + last + "».");
             }
-            if (sein(a.low) && allHaben && personSubject(cl, k)) {
+            if (sein(a.low) && allHaben && personSubject(cl, k) && !state(cl, k, l, w)) {
                 String to = swap(a.low, SEIN_PRES, SEIN_PAST, HABEN_PRES, HABEN_PAST);
                 return issue(a, a, caseLike(a.text, to), "PERFECT_HABEN",
                         "„" + l + "“ forms the perfect with „haben“: „" + to + " … " + last + "“.",
@@ -793,6 +1138,26 @@ final class LearnerCheck {
         }
         return null;
     }
+
+    /**
+     * Whether sein and the participle say what someone is, not what they did (Ohne dich bin ich verloren, Jetzt bist
+     * du gefragt, Ich bin es gewohnt, Ich war lange Nachtschichten gewohnt): a verb with an object has none here;
+     * gewohnt is "used to" unless a place stands with it (Ich bin in Berlin gewohnt → habe).
+     */
+    private static boolean state(List<Tok> cl, int k, String inf, Words w) {
+        if (inf.equals("wohnen")) {
+            for (Tok t : cl) if (t.low.matches("in|im|bei|beim|am|an|auf")) return hasObject(cl, k);
+            return true;
+        }
+        if (!STATES.contains(inf)) return false;
+        for (Tok t : cl) if (t.low.matches("viel|nichts|etwas|alles|wenig")) return false;
+        return !hasObject(cl, k);
+    }
+
+    /** Verbs with an object whose participle also says a state after sein (verloren, vergessen, gefragt, gesucht). */
+    private static final Set<String> STATES = set("verlieren", "vergessen", "fragen", "suchen", "sehen", "finden", "brauchen",
+            "kennen", "hören", "besuchen", "bezahlen", "schicken", "bringen", "nehmen", "zeigen", "geben", "gewinnen",
+            "anrufen", "bekommen", "wissen", "schreiben", "lesen", "sagen", "machen", "kaufen", "putzen", "trinken", "essen");
 
     /** Pronouns and articles of an accusative object (Er hat das Schild umgefahren). */
     private static final Set<String> OBJECT_WORDS = set("den", "das", "die", "ein", "eine", "einen", "keinen", "kein",
@@ -809,7 +1174,9 @@ final class LearnerCheck {
      */
     private static final Set<String> WITH_OBJECT = set("umfahren", "umlaufen", "anfahren", "ablaufen", "zurückfahren", "heimfahren",
             "hinfahren", "herfahren", "wegfahren", "rausfahren", "herausfahren", "reinfahren", "hineinfahren", "vorfahren",
-            "einfahren", "kaputtfahren", "totfahren", "zurückfliegen", "ausfliegen", "einfliegen");
+            "einfahren", "kaputtfahren", "totfahren", "zurückfliegen", "ausfliegen", "einfliegen", "abfahren", "ausfahren",
+            "festfahren", "hochfahren", "herunterfahren", "runterfahren", "anlaufen", "einlaufen", "anfliegen", "abfliegen",
+            "landen");
     /**
      * Nouns of a way or a time: in the accusative they say how far or how long, and the verb keeps sein (Wir sind
      * den ganzen Weg zurückgelaufen, Wir sind das Wochenende weggefahren).
@@ -837,8 +1204,11 @@ final class LearnerCheck {
      * Stadt zurückgefahren) and not a way or a time (Er ist den ganzen Weg zurückgefahren) unless the way is
      * what the verb works on ({@code way}: Ich habe die Strecke abgelaufen).
      */
-    private static boolean object(List<Tok> cl, int k, boolean way) {
+    private static boolean object(List<Tok> cl, int k, boolean way, Words w) {
         int j = k + 1;
+        // Gestern hat der Pilot das Flugzeug gelandet: the subject after the helping verb, then the object
+        int[] sub = j < cl.size() ? nominative(cl, j, w) : null;
+        if (sub != null && sub[1] > 1 && j + sub[1] < cl.size() - 1 && nominative(cl, j + sub[1], w) != null) j += sub[1];
         for (int skip = 0; skip < 2 && j < cl.size() - 1; skip++) {
             String x = cl.get(j).low;
             if (!BEFORE_OBJECT.contains(x) && !ADVERBS.contains(x)) break;
@@ -879,7 +1249,7 @@ final class LearnerCheck {
             "melken", "stecken", "hauen", "senden", "wenden", "gären", "schwellen", "glimmen", "sieden",
             "scheren", "pflegen", "bleichen");
 
-    private static boolean bothParticiples(String inf, String base) {
+    static boolean bothParticiples(String inf, String base) {
         if (BOTH_PARTICIPLES.contains(inf) || BOTH_PARTICIPLES.contains(base)) return true;
         for (String b : BOTH_PARTICIPLES) if (inf.endsWith(b)) return true;
         return false;
@@ -889,7 +1259,7 @@ final class LearnerCheck {
     private static List<Exercises.Issue> participles(String s, List<Tok> cl, Words w) {
         List<Exercises.Issue> out = new ArrayList<>();
         for (Tok t : cl) {
-            if (!t.text.equals(t.low) || !t.low.contains("ge") || !t.low.endsWith("t") || w.otherWord(t.low)) continue;
+            if (!t.text.equals(t.low) || t.part || !t.low.contains("ge") || !t.low.endsWith("t") || w.otherWord(t.low)) continue;
             for (String l : GermanVerbs.lemmas(t.low)) {
                 GermanVerbs.Parts p = GermanVerbs.analyze(l);
                 if (p == null || !GermanVerbs.isIrregular(p.base) || !w.verb(l) || bothParticiples(l, p.base)) continue;
@@ -912,7 +1282,12 @@ final class LearnerCheck {
                 if (aux < 0 && haben(cl.get(k).low)) aux = k;
             }
             if (aux < 0 || aux > 2 || !last.text.equals(last.low) || !w.verb(last.low) || MODAL_INF.contains(last.low)) return out;
-            if (ERSATZ.contains(last.low) && lemma(before.low, w) != null) return out;
+            // Ja, ich habe einen: the pronoun, not the verb einen; Er hat gut lachen
+            if (articleWord(last.low) || last.low.matches("lachen|reden") && before.low.matches("gut|leicht")) return out;
+            if (ERSATZ.contains(last.low) && (lemma(before.low, w) != null
+                    || last.low.equals("lassen") && before.text.equals(before.low) && infinitive(before.low, w))) return out;
+            // Ich habe keine Lust kochen, Wir haben noch einiges besprechen: zu is missing, not the participle
+            for (Tok t : cl) if (t.low.matches("lust|zeit|angst|möglichkeit|idee|gelegenheit|wunsch|einiges|vor")) return out;
             String pp = participle(last.low);
             if (pp == null || pp.equals(last.low)) return out;   // gefallen, bekommen: already the participle
             // Wir haben den Stau umfahren (umfuhr, umfahren): the inseparable verb has an object; without one it is
@@ -947,12 +1322,25 @@ final class LearnerCheck {
     private static boolean hasObject(List<Tok> cl, int aux) {
         for (int j = aux + 1; j < cl.size() - 1; j++) {
             Tok t = cl.get(j);
+            // a phrase with a preposition is no object (mit dem Auto, in Berlin)
+            if (PREPS.contains(t.low)) {
+                while (j < cl.size() - 2 && cl.get(j + 1).text.equals(cl.get(j + 1).low)
+                        && (articleWord(cl.get(j + 1).low) || cl.get(j + 1).low.matches(".*e[nmrs]?"))) j++;
+                j++;
+                continue;
+            }
             if (OBJECT_WORDS.contains(t.low) || t.low.equals("sich") || !t.text.equals(t.low)) return true;
         }
         boolean subjectAfter = aux + 1 < cl.size() - 1 && cl.get(aux + 1).low.matches("ich|du|er|sie|wir|ihr|man");
-        if (subjectAfter) for (int j = 0; j < aux; j++) if (OBJECT_WORDS.contains(cl.get(j).low)) return true;
+        if (subjectAfter) for (int j = 0; j < aux; j++)
+            if (OBJECT_WORDS.contains(cl.get(j).low) && (j == 0 || !PREPS.contains(cl.get(j - 1).low))) return true;
         return false;
     }
+
+    /** Prepositions, also with their article (am, zum, ins). */
+    private static final Set<String> PREPS = set("mit", "von", "vom", "bei", "beim", "aus", "nach", "zu", "zum", "zur", "für", "ohne",
+            "gegen", "durch", "um", "in", "im", "ins", "an", "am", "ans", "auf", "aufs", "über", "unter", "vor", "hinter", "neben",
+            "zwischen", "seit", "wegen", "trotz", "während", "bis", "ab", "statt", "außer");
 
     /** Whether the word is also the participle of an inseparable verb (Wir haben den Stau umfahren). */
     private static boolean inseparableParticiple(String low) {
@@ -962,15 +1350,15 @@ final class LearnerCheck {
     // ------------------------------------------------------------------ with LanguageTool
 
     /**
-     * The app's findings and LanguageTool's together: where both mark a word, the app's (it has the whole
-     * correction and an explanation). A spelling mistake that is a verb cut short (täusch) gets the verb's
+     * The app's findings and LanguageTool's together: where both are about the same word, the app's (it has the
+     * whole correction and an explanation, see {@link OnlineCheck#same}). A spelling mistake that is a verb cut short (täusch) gets the verb's
      * right form first among its suggestions.
      */
     static List<Exercises.Issue> merge(String s, List<Exercises.Issue> lt, List<Exercises.Issue> ours, Lang lang, Words w) {
         List<Exercises.Issue> out = new ArrayList<>(ours);
         for (Exercises.Issue i : lt) {
             boolean clash = false;
-            for (Exercises.Issue o : ours) if (overlaps(i, o)) clash = true;
+            for (Exercises.Issue o : ours) if (OnlineCheck.same(s, i, o)) clash = true;
             if (clash) continue;
             out.add(lang == Lang.DE && w != null ? verbFirst(s, i, w) : i);
         }
@@ -1010,10 +1398,21 @@ final class LearnerCheck {
             case "MODAL_INFINITIVE": return "de-modal-verbs";
             case "ZU_INFINITIVE": return "de-infinitive-zu";
             case "VERB_LAST": return "de-weil-dass";
+            case "VERB_LAST_QUESTION": return "de-indirect-questions";
+            case "VERB_END": case "MODAL_ZU": return "de-modal-verbs";
+            case "QUESTION_ORDER": return "de-questions";
+            case "NO_VERB": case "SEIN_AGE": return "de-pronouns-sein-haben";
+            case "NEGATION": return "de-negation";
+            case "REFLEXIVE": return "de-reflexive-verbs";
+            case "DAY": return "de-time-prepositions";
+            case "HOME": case "GOAL": return "de-place-prepositions";
+            case "COMMA": return "de-comma";
             case "VERB_SECOND": return "de-word-order-v2";
             case "PERFECT_SEIN": case "PERFECT_HABEN": case "PERFECT_PARTICIPLE": case "PARTICIPLE": return "de-perfekt";
             case "SEPARABLE": return "de-separable-verbs";
             case "AGREEMENT": return "de-present-regular";
+            case "GENDER": return "de-gender-articles";
+            case "NUMBER": return "de-plural";
             case "CASE_PREP_DATIVE": return "de-prep-dative";
             case "CASE_PREP_ACCUSATIVE": return "de-prep-accusative";
             case "CASE_PLACE": return "de-two-way-prepositions";
@@ -1022,7 +1421,23 @@ final class LearnerCheck {
             case "CASE_TWO_OBJECTS": case "WEAK_NOUN": return "de-dative";     // the dative lesson explains weak nouns
             case "ADJECTIVE_ENDING": return "de-adjective-endings";
             case "EN_PAST_TIME": return "en-past-simple-vs-present-perfect";
-            case "EN_PLURAL_SUBJECT": return "en-plural";
+            case "EN_PLURAL_SUBJECT": case "EN_PLURAL": return "en-plural";
+            case "EN_THIRD": case "EN_AGREE": case "EN_AM": return "en-present-simple";
+            case "EN_DO": case "EN_QUESTION": return "en-questions-do";
+            case "EN_EMBEDDED": return "en-indirect-questions";
+            case "EN_MODAL": return "en-can";
+            case "EN_AN": case "EN_JOB": case "EN_ARTICLE": return "en-articles";
+            case "EN_MUCH": return "en-quantifiers";
+            case "EN_TO": case "EN_ING": return "en-gerund-infinitive-basic";
+            case "EN_AGE": case "EN_NO_VERB": return "en-be";
+            case "EN_BORN": return "en-was-were";
+            case "EN_PARTICIPLE": case "EN_SINCE": return "en-present-perfect";
+            case "EN_COMPARE": return "en-comparatives";
+            case "EN_SAY_TELL": return "en-say-tell";
+            case "EN_ONE": return "en-agreement";
+            case "EN_ORDER": case "EN_SUBJECT": return "en-word-order";
+            case "EN_ADVERB": return "en-adverbs";
+            case "EN_WHEN_WILL": return "en-future-time-clauses";
             default: return null;
         }
     }

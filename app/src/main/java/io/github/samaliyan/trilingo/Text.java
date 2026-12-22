@@ -12,12 +12,37 @@ final class Text {
     /** Longest text sent for translation (the free services refuse much longer texts). */
     static final int MAX_LEN = 450;
 
-    /** Trimmed, inner spaces collapsed (line breaks kept as single spaces); not cut. */
+    /**
+     * Trimmed, inner spaces collapsed (line breaks kept as single spaces); not cut. Marks nobody sees, which come
+     * along when text is copied from a chat or a PDF (direction marks, soft hyphens, a byte order mark), are left
+     * out, and a letter written as letter + dots is one letter (u + ¨ → ü): else the word is not known.
+     */
     static String collapse(String s) {
         if (s == null) return "";
         if (tidy(s)) return s;                           // most words: no pattern made for each of thousands of cards
+        StringBuilder b = new StringBuilder(s.length());
+        boolean parts = false;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (unseen(c)) continue;
+            parts |= combining(c);
+            b.append(c);
+        }
+        String t = b.toString();
+        if (parts) t = java.text.Normalizer.normalize(t, java.text.Normalizer.Form.NFC);
         // Java's \s does not match the Persian half-space (ZWNJ), so it is kept.
-        return s.replaceAll("[\\s\\u00A0]+", " ").trim();
+        return t.replaceAll("[\\s\\u00A0]+", " ").trim();
+    }
+
+    /** A mark without a shape: soft hyphen, zero-width space, direction marks, byte order mark. Not the half-space. */
+    private static boolean unseen(char c) {
+        return c == 0xAD || c >= 0x200B && (c == 0x200B || c == 0x200E || c == 0x200F || c >= 0x202A && c <= 0x202E
+                || c == 0x2060 || c >= 0x2066 && c <= 0x2069 || c == 0xFEFF);
+    }
+
+    /** Dots and accents written after their letter (ü as u + ¨; the madda of آ after its alef). */
+    private static boolean combining(char c) {
+        return c >= 0x0300 && c <= 0x036F || c == 0x0653;
     }
 
     /** No white space but single spaces between other letters: {@link #collapse} would change nothing. */
@@ -25,7 +50,7 @@ final class Text {
         char before = ' ';
         for (int i = 0; i < s.length(); i++) {
             char c = s.charAt(i);
-            if (c < ' ' || c == 0xA0 || c == ' ' && before == ' ') return false;
+            if (c < ' ' || c == 0xA0 || c == ' ' && before == ' ' || unseen(c) || combining(c)) return false;
             before = c;
         }
         return before != ' ' || s.isEmpty();
@@ -81,6 +106,43 @@ final class Text {
             if ((c >= 0x0600 && c <= 0x06FF) || (c >= 0xFB50 && c <= 0xFDFF) || (c >= 0xFE70 && c <= 0xFEFF)) return true;
         }
         return false;
+    }
+
+    private static boolean persianLetter(char c) {
+        return c >= 0x0600 && (c <= 0x06FF || c >= 0xFB50 && c <= 0xFDFF || c >= 0xFE70 && c <= 0xFEFE) && Character.isLetter(c);
+    }
+
+    /**
+     * Whether the text as a whole is Persian: not one with fewer Persian than Latin letters (Ich heiße علی; Was
+     * heißt خانه auf Deutsch?), nor one with only a Persian comma, question mark or digit (Wie geht es dir؟).
+     */
+    static boolean persian(String s) {
+        int fa = 0, latin = 0;
+        for (int k = 0; k < s.length(); k++) {
+            char c = s.charAt(k);
+            if (persianLetter(c)) fa++;
+            else if (Character.isLetter(c)) latin++;
+        }
+        return fa > 0 && fa >= latin;
+    }
+
+    /**
+     * The chosen language of the text, or null when the text is written in the other script (a Persian word typed
+     * while the chip still says German): its language is found by itself then.
+     */
+    static Lang fitting(Lang chosen, String text) {
+        if (chosen == null || text == null || !hasLetter(text)) return chosen;
+        return persian(text) == (chosen == Lang.FA) ? chosen : null;
+    }
+
+    private static final String OUTER = ".,;:!?…\"„“”‚‘’»«›‹()[]¿¡،؛؟";
+
+    /** The text without the marks around it ("Haus." → Haus, „Danke!“ → Danke); as it is when nothing else is left. */
+    static String withoutMarks(String s) {
+        int a = 0, b = s.length();
+        while (a < b && (OUTER.indexOf(s.charAt(a)) >= 0 || s.charAt(a) == ' ')) a++;
+        while (b > a && (OUTER.indexOf(s.charAt(b - 1)) >= 0 || s.charAt(b - 1) == ' ')) b--;
+        return a < b ? s.substring(a, b) : s;
     }
 
     /** True if the text has at least one letter (otherwise there is nothing to translate). */
