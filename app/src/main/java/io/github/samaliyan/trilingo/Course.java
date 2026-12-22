@@ -432,6 +432,8 @@ final class Course {
         }
         if (weak == SPELLING) return new Exercise(WRITE, s, Collections.emptyList(), "", "", "", false);
         if (weak == SPEAKING) return new Exercise(SAY, s, Collections.emptyList(), "", "", "", false);
+        // the meaning was wrong: the meaning is asked, whatever the stage (else the word never leaves My mistakes)
+        if (weak == MEANING) return new Exercise(CHOOSE_MEANING, s, meanings(s, pool, rnd), "", "", "", false);
         switch (Math.min(s.stage, 4)) {
             case 0: return new Exercise(CHOOSE_MEANING, s, meanings(s, pool, rnd), "", "", "", false);
             case 1:
@@ -751,6 +753,9 @@ final class Course {
             return;
         }
         s.right++;
+        // a kind of mistake that can no longer be asked about (no noun, no verb forms) does not keep the word for ever
+        if (!s.noun) s.mistakes[ARTICLE] = 0;
+        if (!s.verb) s.mistakes[FORM] = 0;
         if (verdict == WordQuiz.ALMOST && skill == SPELLING) s.mistakes[SPELLING] = Math.max(1, s.mistakes[SPELLING]);
         else if (s.mistakes[skill] > 0) s.mistakes[skill]--;
         if (firstThisLesson && !e.again) s.stage = Math.min(MASTERED, s.stage + 1);

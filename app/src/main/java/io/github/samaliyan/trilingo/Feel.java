@@ -45,6 +45,11 @@ final class Feel {
         a.start();
     }
 
+    /** Says how an answer was judged to a TalkBack user (the page shows it in a colour, often away from the focus). */
+    static void say(View v, CharSequence text) {
+        if (v != null && text != null && text.length() > 0) v.announceForAccessibility(text.toString().replace("\n", ". "));
+    }
+
     /** A light tick (saving a word, a swipe action). */
     static void tick(View v) {
         haptic(v, HapticFeedbackConstants.VIRTUAL_KEY);

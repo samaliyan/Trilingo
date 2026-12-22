@@ -125,8 +125,36 @@ final class Notebook {
         save();
     }
 
+    /**
+     * The word's card; a German noun with its article and without it ("der Tisch", "Tisch") are one word, and the
+     * card of either is found for both. Not a noun with another article: der See and die See are two.
+     */
     Card get(Lang l, String word) {
-        return cards.get(Card.key(l, word));
+        Card c = cards.get(Card.key(l, word));
+        if (c != null || l != Lang.DE || word == null) return c;
+        String w = Text.clean(word);
+        int space = w.indexOf(' ');
+        if (space < 0) {
+            if (w.isEmpty() || !Character.isUpperCase(w.charAt(0))) return null;
+            for (String a : ARTICLES) {
+                c = cards.get(Card.key(l, a + w));
+                if (c != null) return c;
+            }
+            return null;
+        }
+        String bare = w.substring(space + 1);
+        if (bare.isEmpty() || bare.indexOf(' ') >= 0 || !Character.isUpperCase(bare.charAt(0))) return null;
+        for (String a : ARTICLES) if (w.regionMatches(true, 0, a, 0, space + 1) && a.length() == space + 1)
+            return cards.get(Card.key(l, bare));
+        return null;
+    }
+
+    private static final String[] ARTICLES = {"der ", "die ", "das "};
+
+    /** The key a word has here: its card's own ("Tisch" for "der Tisch" when Tisch is the card), else the word's. */
+    private String keyOf(Lang l, String word) {
+        Card c = get(l, word);
+        return c == null ? Card.key(l, word) : c.key();
     }
 
     boolean isSaved(Lang l, String word) {
@@ -139,15 +167,20 @@ final class Notebook {
         Card before = get(l, word);
         if (before == null || !before.saved) {
             progress.add(now, Progress.SAVED, 1);
-            savedOn.put(Card.key(l, word), Progress.day(now));
+            savedOn.put(keyOf(l, word), Progress.day(now));
         }
         Card c = cardFor(l, word, back, now);
-        c.word = Text.clean(word);                     // the spelling chosen now ("Tisch", not an earlier "tisch")
+        respell(c, word);
         c.saved = true;
         c.folder = folder == null ? "" : folder;
         if (!c.folder.isEmpty() && !folders.contains(c.folder)) folders.add(c.folder);
         save();
         return c;
+    }
+
+    /** The spelling chosen now ("Tisch", not an earlier "tisch"); with or without the article a card stays as it is. */
+    private static void respell(Card c, String word) {
+        if (Card.key(c.lang, word).equals(c.key())) c.word = Text.clean(word);
     }
 
     /**
@@ -156,7 +189,7 @@ final class Notebook {
      * it moved.
      */
     boolean rename(Lang l, String from, String to, boolean write) {
-        Card c = get(l, from);
+        Card c = cards.get(Card.key(l, from));
         String k = Card.key(l, to);
         if (c == null || Text.clean(to).isEmpty() || cards.containsKey(k)) return false;
         String old = c.key();
@@ -176,7 +209,7 @@ final class Notebook {
      * has no card. {@code write}: the file is written now. Returns whether anything changed.
      */
     boolean merge(Lang l, String from, String into, boolean write) {
-        Card a = get(l, from), b = get(l, into);
+        Card a = cards.get(Card.key(l, from)), b = cards.get(Card.key(l, into));
         if (a == null || a == b) return false;
         if (b == null) return rename(l, from, into, write);
         Card keep = a.reps > b.reps ? a : b, other = keep == a ? b : a;
@@ -416,7 +449,7 @@ final class Notebook {
             String w = words.get(i);
             if (isSaved(l, w)) continue;
             Card c = cardFor(l, w, back.apply(w), now - i);       // keeps the text's order among "newest first"
-            c.word = Text.clean(w);
+            respell(c, w);
             c.saved = true;
             c.folder = folder == null ? "" : folder;
             // each is a new word of today, as a word saved alone (the streak and the week's goal count it)
@@ -494,7 +527,7 @@ final class Notebook {
             String mapped = sameFolder.get(o.folder);
             if (mapped == null && !o.folder.isEmpty() && !folders.contains(o.folder)) mapped = folderNamed(o.folder);
             if (mapped != null) o.folder = mapped;
-            Card c = cards.get(o.key());
+            Card c = get(o.lang, o.word);
             if (c == null) {
                 cards.put(o.key(), o);
                 if (o.saved) added++;
@@ -625,7 +658,7 @@ final class Notebook {
         if (out.length == 0) return out;
         long today = Progress.day(now);
         java.util.Set<String> recentKeys = new java.util.HashSet<>();
-        if (recent != null) for (Lookup l : recent) recentKeys.add(Card.key(l.source, l.query));
+        if (recent != null) for (Lookup l : recent) recentKeys.add(keyOf(l.source, l.query));
         for (Card c : cards.values()) {
             if (c.back == null || c.back.isEmpty() || lang != null && c.lang != lang) continue;
             boolean inScope = c.saved ? (recent != null || folder == null || folder.equals(c.folder))
@@ -651,7 +684,7 @@ final class Notebook {
         java.util.Set<String> recentKeys = new java.util.HashSet<>();
         if (recent != null) {
             for (Lookup l : recent) {
-                String k = Card.key(l.source, l.query);
+                String k = keyOf(l.source, l.query);
                 if (!recentKeys.add(k) || cards.containsKey(k)) continue;
                 // a recent word gets a card only when it is answered (see answer): nothing is stored before
                 Card c = new Card();

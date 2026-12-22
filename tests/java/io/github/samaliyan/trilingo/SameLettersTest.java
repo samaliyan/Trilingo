@@ -158,7 +158,7 @@ public final class SameLettersTest {
         ok(moved.saved, "still saved");
         Notebook again = new Notebook(file);
         eq("das Leben", again.get(Lang.DE, "das Leben").word, "written to the file");
-        eq(null, again.get(Lang.DE, "Leben"), "the old one is not in the file");
+        ok(again.get(Lang.DE, "Leben") == again.get(Lang.DE, "das Leben") && again.saved(null).size() == 1, "the old one is not in the file");
         nb.save(Lang.DE, "leben", "to live", "Lektion 6", now + 1);
         ok(!nb.rename(Lang.DE, "leben", "das Leben", true), "not onto a card that is there");
         eq("to live", nb.get(Lang.DE, "leben").back, "nothing changed");
@@ -173,12 +173,17 @@ public final class SameLettersTest {
         File file = new File(dir, "notebook.json");
         Notebook nb = new Notebook(file);
         long now = 1_700_000_000_000L;
+        // two cards of one noun, as they were possible before 2.03: written into the file by hand
         nb.save(Lang.DE, "das Leben", "life", "Lektion 3", now);
-        nb.save(Lang.DE, "Leben", "life (dictionary)", "", now + 5);
+        nb.save(Lang.DE, "Nebel", "life (dictionary)", "", now + 5);
+        String json = new String(Files.readAllBytes(file.toPath()), java.nio.charset.StandardCharsets.UTF_8);
+        Files.write(file.toPath(), json.replace("Nebel", "Leben").getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        nb = new Notebook(file);
+        ok(nb.get(Lang.DE, "Leben") != nb.get(Lang.DE, "das Leben"), "two cards");
         nb.get(Lang.DE, "Leben").reps = 5;
         nb.setExample(nb.get(Lang.DE, "Leben"), "Das Leben ist schön.", "Life is beautiful.");
         ok(nb.merge(Lang.DE, "Leben", "das Leben", true), "merged");
-        eq(null, nb.get(Lang.DE, "Leben"), "one card left");
+        eq(1, nb.saved(null).size(), "one card left");
         Notebook.Card one = nb.get(Lang.DE, "das Leben");
         eq("das Leben", one.word, "under the article");
         eq(5, one.reps, "with the progress of the card reviewed more");
@@ -205,10 +210,11 @@ public final class SameLettersTest {
         eq(null, nb2.get(Lang.DE, "leben"), "the noun's card left the verb's letters");
         eq("life", nb2.get(Lang.DE, "das Leben").back, "and went to its article");
         nb2.save(Lang.DE, "leben", "to live", "", now + 1);
-        nb2.save(Lang.DE, "Leben", "life again", "", now + 2);   // saved again from the dictionary: a card of its own
+        nb2.save(Lang.DE, "Leben", "life again", "", now + 2);   // saved again from the dictionary: the same card
         eq("to live", nb2.get(Lang.DE, "leben").back, "the verb's card is not taken by the noun");
         ClassPlan.tidyShared(nb2, r.lektionen);
-        eq(null, nb2.get(Lang.DE, "Leben"), "tidied: the noun's card moved to its article");
+        eq("das Leben", nb2.get(Lang.DE, "Leben").word, "one card for the noun, under its article");
+        eq(2, nb2.saved(null).size(), "the noun and the verb");
         eq("leben", nb2.get(Lang.DE, "leben").word, "the verb's stayed");
         ok(nb2.get(Lang.DE, "das Leben").saved, "the noun stays saved");
         ok(ClassPlan.makeRoom(nb2, r.lektionen, noun), "the noun: room");

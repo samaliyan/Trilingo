@@ -484,15 +484,15 @@ public final class DictationActivity extends Activity {
      * right, when due: on to its next review); a word written wrong becomes a spelling mistake of the course.
      */
     private void noteAnswer(Item item, Dictation.Result r) {
-        if (item.again || item.word == null) return;
+        if (item.again) return;
         long now = System.currentTimeMillis();
         boolean wrong = r.grade == Dictation.Grade.WRONG;
-        if (SAVED.equals(source)) {
-            Notebook nb = Store.notebook(this);
-            Notebook.Card card = nb.get(lang, item.word);
-            if (card != null && (wrong || card.due <= now)) nb.answer(card, wrong ? Notebook.AGAIN : Notebook.GOOD, now);
-        }
-        if (!wrong) return;
+        // each answer counts once for the streak and the progress page: as the word's review, else as practice
+        Notebook nb = Store.notebook(this);
+        Notebook.Card card = SAVED.equals(source) && item.word != null ? nb.get(lang, item.word) : null;
+        if (card != null && (wrong || card.due <= now)) nb.answer(card, wrong ? Notebook.AGAIN : Notebook.GOOD, now);
+        else nb.practiced(!wrong, now);
+        if (!wrong || item.word == null) return;
         Dict d = Lexicon.dict(lang);
         Dict.Entry e = SkillNotes.entry(d, item.word, Lexicon.resolver().bases(item.word, lang));
         if (e == null) return;
@@ -603,6 +603,7 @@ public final class DictationActivity extends Activity {
             done[index] = true;
             boolean ok = reveal.getAsBoolean();
             noteAnswer(item, grade(item.text, t));
+            Feel.say(b, ok ? result.getText() : result.getText() + ". " + getString(R.string.gq_right_answer, item.text));
             if (ok) {
                 if (!item.again) right++;
                 Feel.right(b);

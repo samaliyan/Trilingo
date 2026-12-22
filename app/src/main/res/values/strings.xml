@@ -158,6 +158,7 @@
     <string name="rm_listen">Listen &amp; type</string>
     <string name="rm_sentence">Fill the gap</string>
     <string name="rm_mixed">Mixed (recommended)</string>
+    <string name="rm_mixed_short">Mixed</string>
     <string name="rm_flash_note">See the word, recall its meaning.</string>
     <string name="rm_reverse_note">See the meaning, recall the word.</string>
     <string name="rm_type_note">See the meaning, type the word.</string>
@@ -176,6 +177,7 @@
     <string name="rm_listen_hint">Listen and write the %1$s word</string>
     <string name="rm_fill_gap">The missing %1$s word</string>
     <string name="rm_finding_sentence">Finding a sentence with this word…</string>
+    <string name="rm_other_way">Ask it another way</string>
     <string name="rm_type_word">Type the word</string>
     <string name="rm_dont_know">I don\'t know – show me</string>
     <string name="rm_you_typed">Not quite – you typed “%1$s”</string>
@@ -1268,6 +1270,7 @@
         <item quantity="other">%2$s · %1$d mistakes</item>
     </plurals>
     <string name="mx_word_desc">%1$s, %2$s</string>
+    <string name="mx_word_remove">Take %1$s off the list</string>
     <string name="mx_words_more">and %1$d more</string>
     <string name="mx_words_empty">No word mistakes yet</string>
     <string name="mx_words_empty_hint">Words you get wrong in Learn are kept here, with what went wrong: the meaning, the spelling, the article, the verb form or saying it.</string>

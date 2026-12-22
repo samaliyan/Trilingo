@@ -289,6 +289,11 @@ public final class PracticeActivity extends Activity {
         View lesson = b.findViewWithTag("lesson");
         if (lesson != null && !ok) lesson.setVisibility(View.VISIBLE);
         if (ok) right++;
+        // drawn with its answer again after a rotation, the card is not on the page yet: neither said nor counted
+        if (b.isAttachedToWindow()) {
+            Feel.say(b, result.getText());
+            Store.notebook(this).practiced(ok, System.currentTimeMillis());       // the streak and the progress page
+        }
         finished();
     }
 
@@ -504,6 +509,7 @@ public final class PracticeActivity extends Activity {
             given[qi] = q.explain;
             right++;
             Store.grammarProgress(this).rightAfterAll(q.text());
+            Store.notebook(this).rightAfterAll(System.currentTimeMillis());
             built.setTextColor(ui.good);
             result.setText(R.string.correct);
             result.setTextColor(ui.good);

@@ -31,6 +31,7 @@ public class WordImportTest {
         duplicates();
         encodings();
         swap();
+        columns();
         roundTrip();
         trilingoTags();
         fixture();
@@ -130,10 +131,16 @@ public class WordImportTest {
         StringBuilder m = new StringBuilder();
         for (int i = 0; i < WordImport.MAX_MEANING + 1; i++) m.append('b');
         WordImport.Result r = WordImport.parse(w + "\tx\ny\t" + m + "\n" + w.substring(1) + "\t" + m.substring(1));
-        eq(1, r.rows.size(), "at the limits: kept");
-        eq(2, r.skipped.size(), "over: skipped");
+        eq(2, r.rows.size(), "at the limits: kept; a longer meaning too");
+        eq(1, r.skipped.size(), "a longer word: skipped");
         eq(WordImport.TOO_LONG, r.skipped.get(0).reason, "word too long");
-        eq(WordImport.TOO_LONG, r.skipped.get(1).reason, "meaning too long");
+        eq(1, r.reasons[WordImport.TOO_LONG], "counted by its reason");
+        eq(1, r.shortened, "the long meaning is cut, and counted");
+        ok(r.rows.get(0).meaning.length() <= WordImport.MAX_MEANING && r.rows.get(0).meaning.endsWith(" …"), "cut at the limit");
+        StringBuilder senses = new StringBuilder("to go");
+        while (senses.length() < 400) senses.append("; to walk slowly");
+        String cut = WordImport.parse("gehen\t" + senses).rows.get(0).meaning;
+        ok(cut.length() <= 300 && cut.endsWith("; to walk slowly …"), "cut after a whole sense: " + cut);
         eq(80, WordImport.MAX_WORD, "word limit 80");
         eq(300, WordImport.MAX_MEANING, "meaning limit 300");
         StringBuilder many = new StringBuilder();
@@ -181,7 +188,7 @@ public class WordImportTest {
         eq(Arrays.asList("Tür=door"), words(WordImport.parse(bytes("Tür\tdoor", StandardCharsets.UTF_8))), "UTF-8");
         eq(Arrays.asList("Tür=door"), words(WordImport.parse(bytes("\uFEFFTür\tdoor", StandardCharsets.UTF_16LE))), "UTF-16 LE BOM");
         eq(Arrays.asList("Tür=door"), words(WordImport.parse(bytes("\uFEFFTür\tdoor", StandardCharsets.UTF_16BE))), "UTF-16 BE BOM");
-        eq(Arrays.asList("خانه=house"), words(WordImport.parse(bytes("خانه\thouse", StandardCharsets.UTF_8))), "Persian");
+        eq(Arrays.asList("house=خانه"), words(WordImport.parse(bytes("خانه\thouse", StandardCharsets.UTF_8))), "Persian, the other way round");
         // windows-1252 "Tür": not UTF-8, refused with a clear reason (no broken letters saved)
         eq(WordImport.ENCODING, WordImport.parse(bytes("Tür\tdoor", java.nio.charset.Charset.forName("windows-1252"))).error,
                 "other encodings refused");
@@ -210,6 +217,35 @@ public class WordImportTest {
         WordImport.Result own = WordImport.parse("Hund\tdog\ttrilingo de", true);
         eq("dog", own.rows.get(0).word, "own file swapped");
         eq(null, own.rows.get(0).lang, "own file swapped: language chosen");
+    }
+
+    /** 2.03: an article in a column of its own, the meaning first, column titles in Persian and German. */
+    static void columns() {
+        eq(Arrays.asList("der Hund=سگ", "die Katze=گربه", "gehen=رفتن"),
+                words(WordImport.parse("der;Hund;سگ\ndie;Katze;گربه\n;gehen;رفتن")), "article ; word ; meaning");
+        eq(Arrays.asList("der Hund=dog", "die Katze=cat"),
+                words(WordImport.parse("Artikel;Nomen;Bedeutung\nder;Hund;dog\ndie;Katze;cat")), "with column titles");
+        eq(Arrays.asList("das Haus=house"), words(WordImport.parse("das,Haus,house")), "one row");
+        eq(Arrays.asList("der Hund=dog", "die Katze=cat"), words(WordImport.parse("Hund;der;dog\nKatze;die;cat")), "word ; article ; meaning");
+        eq(Arrays.asList("Angestellte=employee", "der Hund=dog"),
+                words(WordImport.parse("der/die;Angestellte;employee\nder;Hund;dog")), "two articles: the word alone");
+        WordImport.Result t = WordImport.parse("der;Hund;dog;Tiere\ndie;Katze;cat;Tiere");
+        eq("Tiere", t.rows.get(0).tag, "the tag moves with the columns");
+        eq(Arrays.asList("der Hund=dog"), words(WordImport.parse("der Hund;dog;der")), "an article only in the third column: a tag");
+        eq(Arrays.asList("der=the", "Hund=dog"), words(WordImport.parse("der;the\nHund;dog")), "the word der itself");
+        WordImport.Result fa = WordImport.parse("سگ;der Hund\nگربه;die Katze\nرفتن;gehen");
+        eq(Arrays.asList("der Hund=سگ", "die Katze=گربه", "gehen=رفتن"), words(fa), "Persian first: turned round");
+        ok(fa.swapped, "and said so");
+        WordImport.Result back = WordImport.parse("سگ;der Hund\nگربه;die Katze", true);
+        eq("سگ", back.rows.get(0).word, "Swap columns: the Persian word first, as in the file");
+        eq(Arrays.asList("der Hund=سگ"), words(WordImport.parse("سگ;der;Hund")), "Persian ; article ; word");
+        ok(!WordImport.parse("Hund;سگ\nKatze;گربه").swapped, "German first: as it is");
+        ok(!WordImport.parse("سگ\tHund\ttrilingo::fa").swapped, "our own export: never turned round");
+        eq(Arrays.asList("Hund=سگ"), words(WordImport.parse("آلمانی;فارسی\nHund;سگ")), "Persian names of the languages");
+        eq(Arrays.asList("Hund=سگ"), words(WordImport.parse("فارسی;آلمانی\nسگ;Hund")), "the other way round");
+        eq(Arrays.asList("Hund=سگ"), words(WordImport.parse("Deutsch;Persisch\nHund;سگ")), "Deutsch ; Persisch");
+        eq(Arrays.asList("Deutsch=آلمانی", "Hund=سگ"), words(WordImport.parse("Deutsch;آلمانی\nHund;سگ")), "a word named like a column is a word");
+        eq(Arrays.asList("Hund="), words(WordImport.parse("Hund\t\ttrilingo::de")), "our export: a word still without a meaning comes back");
     }
 
     static void reviewFixes() {

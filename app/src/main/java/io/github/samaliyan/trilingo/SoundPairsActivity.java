@@ -636,9 +636,11 @@ public final class SoundPairsActivity extends Activity {
         answeredQ = q.clone();
         boolean ok = round.answer(which);
         chosen = which;
+        Store.notebook(this).practiced(ok, System.currentTimeMillis());       // the streak and the progress page
         if (ok) Feel.right(page.content);
         else Feel.wrong(page.content);
         render();
+        Feel.say(page.content, getString(ok ? R.string.sounds_right : R.string.sounds_wrong));
         // wrong: both words, one after the other, to hear the difference
         if (!ok) sayBoth(group.pairs.get(q[0]), RATE, choices);
     }

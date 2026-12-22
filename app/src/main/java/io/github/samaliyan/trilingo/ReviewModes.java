@@ -304,12 +304,23 @@ final class ReviewModes {
                 && ending.substring(1).matches("ed|ing|er|ers|est");
     }
 
-    static Cloze cloze(String sentence, String word, Lang lang) {
-        if (sentence == null || word == null) return null;
+    /** The one word of a card left out of a sentence ("der Tisch": Tisch; "sich freuen": freuen), or "" for a phrase. */
+    private static String gapOf(String word, Lang lang) {
         String w = Text.clean(word);
         if (lang == Lang.DE) w = w.replaceFirst("(?i)^(der|die|das|sich) ", "");
         if (lang == Lang.EN) w = w.replaceFirst("(?i)^to ", "");
-        if (w.isEmpty() || w.contains(" ")) return null;
+        return w.contains(" ") ? "" : w;
+    }
+
+    /** Whether a card is one word that a sentence can leave out (a phrase never is: no sentence is looked for). */
+    static boolean gapWord(String word, Lang lang) {
+        return word != null && !gapOf(word, lang).isEmpty();
+    }
+
+    static Cloze cloze(String sentence, String word, Lang lang) {
+        if (sentence == null || word == null) return null;
+        String w = gapOf(word, lang);
+        if (w.isEmpty()) return null;
         java.util.List<int[]> at = Examples.find(sentence, w);
         if (!at.isEmpty()) {
             int[] p = at.get(0);

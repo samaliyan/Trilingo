@@ -107,8 +107,12 @@ public final class ReviewActivity extends Activity {
         wait.setText(R.string.loading);
         wait.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         page.content.addView(wait);
+        waiting = saved == null ? null : saved.getBundle("session");
         Lexicon.load(this, () -> runOnUiThread(() -> {
-            if (!isDestroyed()) start(getIntent().getBooleanExtra(EXTRA_ANYWAY, false));
+            if (isDestroyed()) return;
+            Bundle was = waiting;
+            waiting = null;
+            if (was == null || !resume(was)) start(getIntent().getBooleanExtra(EXTRA_ANYWAY, false));
         }));
     }
 
@@ -266,6 +270,63 @@ public final class ReviewActivity extends Activity {
         }
         if (langs < 2 && folders == 0 && cur.isEmpty()) return null;      // nothing to choose
         return opts;
+    }
+
+    /** A session kept that waits for the word lists. */
+    private Bundle waiting;
+
+    /** The session goes on after a change of dark mode or font size, or when Android had closed the app. */
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        if (waiting != null) out.putBundle("session", waiting);     // closed again before it went on
+        if (waiting != null || total == 0) return;                  // (nothing begun)
+        Bundle b = new Bundle();
+        ArrayList<String> keys = new ArrayList<>();
+        long[] due = new long[queue.size()];
+        for (int i = 0; i < queue.size(); i++) {
+            Notebook.Card c = queue.get(i);
+            keys.add(c.key());
+            Long d = dueHere.get(c.key());
+            due[i] = d == null ? c.due : d;
+        }
+        b.putStringArrayList("queue", keys);
+        b.putLongArray("due", due);
+        b.putStringArrayList("missed", new ArrayList<>(missed.keySet()));
+        b.putStringArrayList("extra", new ArrayList<>(extra));
+        b.putInt("done", done);
+        b.putInt("total", total);
+        b.putInt("fronts", frontCounted && onFront ? fronts - 1 : fronts);       // the card shown is asked anew
+        b.putLong("at", System.currentTimeMillis());
+        out.putBundle("session", b);
+    }
+
+    /** Goes on with a session kept by {@link #onSaveInstanceState}; false when it is too old or its words are gone. */
+    private boolean resume(Bundle b) {
+        ArrayList<String> keys = b.getStringArrayList("queue"), miss = b.getStringArrayList("missed"), ex = b.getStringArrayList("extra");
+        long[] due = b.getLongArray("due");
+        long now = System.currentTimeMillis();
+        if (keys == null || due == null || due.length != keys.size() || miss == null || ex == null
+                || Math.abs(now - b.getLong("at")) > 6 * 3600_000L) return false;
+        // the cards as they are now (a recent word not reviewed yet has none in the notebook: from Recent)
+        java.util.Map<String, Notebook.Card> cards = new java.util.HashMap<>();
+        for (Notebook.Card c : nb.due(null, null, allRecent(), Long.MAX_VALUE, Integer.MAX_VALUE)) cards.put(c.key(), c);
+        queue.clear();
+        missed.clear();
+        extra.clear();
+        for (int i = 0; i < keys.size(); i++) {
+            Notebook.Card c = cards.get(keys.get(i));
+            if (c == null) continue;                    // removed meanwhile
+            queue.add(c);
+            dueHere.put(c.key(), due[i]);
+        }
+        for (String k : miss) if (cards.get(k) != null) missed.put(k, cards.get(k));
+        extra.addAll(ex);
+        done = b.getInt("done");
+        total = b.getInt("total");
+        fronts = Math.max(0, b.getInt("fronts"));
+        if (queue.isEmpty() && done == 0) return false;
+        goOn();
+        return true;
     }
 
     /** Fills the queue with the cards due now; {@code anyway}: the oldest cards even if not due. */
@@ -499,8 +560,8 @@ public final class ReviewActivity extends Activity {
         }
         sheet.body.addView(sectionHead(R.string.review_options_way), Page.full(ui.dp(scopes != null ? 18 : 4), ui.dp(4)));
         int cur = mode();
-        for (int i = 0; i < ReviewModes.COUNT; i++) {
-            final int m = i;
+        for (int k = 0; k < ReviewModes.COUNT; k++) {
+            final int i = k == 0 ? ReviewModes.MIXED : k - 1, m = i;           // the recommended way first
             sheet.body.addView(optionRow(getString(MODE_NAMES[i]), getString(MODE_NOTES[i]), m == cur, () -> {
                 sheet.dismiss();
                 if (m == mode()) return;
@@ -567,7 +628,7 @@ public final class ReviewActivity extends Activity {
                     : sc.startsWith("lang:") ? scopeLang(sc).label : sc.substring(7);
         }
         TextView t = ui.line(14, ui.accent, Ui.MEDIUM);
-        t.setText(getString(R.string.review_options_line, words, getString(MODE_NAMES[mode()])));
+        t.setText(getString(R.string.review_options_line, words, getString(mode() == ReviewModes.MIXED ? R.string.rm_mixed_short : MODE_NAMES[mode()])));
         Ui.bidi(t);
         t.setGravity(Gravity.CENTER_VERTICAL);
         t.setMinHeight(ui.dp(44));
@@ -618,7 +679,7 @@ public final class ReviewActivity extends Activity {
         LinearLayout content = page.content;
         content.removeAllViews();
         boolean sentence = !ReviewModes.sentence(c.word)
-                && (cloze(c) != null || (!noSentence.contains(c.key()) && online() && c.lang != Lang.FA));
+                && (cloze(c) != null || (ReviewModes.gapWord(c.word, c.lang) && !noSentence.contains(c.key()) && online() && c.lang != Lang.FA));
         Nouns nouns = Lexicon.nouns();
         String plural = c.lang == Lang.DE ? ReviewModes.pluralOf(c.word, nouns) : null;
         int m = ReviewModes.forCard(mode(), c, Speech.has(c.lang), sentence, plural != null,
@@ -872,6 +933,9 @@ public final class ReviewActivity extends Activity {
         back(Notebook.GOOD, getString(R.string.rv_heard_right, heard.get(0)), ui.good);
     }
 
+    /** How long a card waits for a sentence from the internet (ms). */
+    private static final int SENTENCE_WAIT = 3000;
+
     /** A real sentence with the word, from Tatoeba, kept on the card; without one the card is typed instead. */
     private void findSentence(Notebook.Card c) {
         page.clearFooter();
@@ -882,6 +946,21 @@ public final class ReviewActivity extends Activity {
         content.addView(wait, Page.full(ui.dp(48), 0));
         final String key = c.key();
         final int at = shown;                   // this wait on the screen (front() counted it)
+        // not kept waiting: after three seconds, or at a tap, the card is asked another way; a sentence that comes
+        // later is there for the next time
+        Runnable otherWay = () -> {
+            if (isDestroyed() || shown != at || queue.isEmpty() || !queue.get(0).key().equals(key)) return;
+            noSentence.add(key);
+            front();
+        };
+        TextView skip = ui.text(15, ui.accent, Ui.MEDIUM);
+        skip.setText(R.string.rm_other_way);
+        skip.setGravity(Gravity.CENTER);
+        skip.setMinHeight(ui.dp(48));
+        skip.setBackground(ui.ripple(null, 12));
+        skip.setOnClickListener(Ui.once(v -> otherWay.run()));
+        content.addView(skip, Page.full(ui.dp(8), 0));
+        content.postDelayed(otherWay, SENTENCE_WAIT);
         Net.run(() -> {
             for (String f : new String[]{Examples.FILTERS[1], Examples.FILTERS[2]}) {
                 List<Examples.Candidate> all = Examples.parse(Engine.NET.get(Examples.url(c.word, c.lang, f), Engine.TIMEOUT), c.lang);
@@ -1228,6 +1307,7 @@ public final class ReviewActivity extends Activity {
         int gen = ++shown;
         LinearLayout content = page.content;
         content.removeAllViews();
+        Feel.say(content, result);
         if (result != null) {
             TextView r = ui.text(16, resultColor, Ui.MEDIUM);
             r.setText(result);
@@ -1735,8 +1815,8 @@ public final class ReviewActivity extends Activity {
         r.setGravity(Gravity.CENTER);
         Ui.bidi(r);
         r.setTextAlignment(View.TEXT_ALIGNMENT_CENTER);
-        r.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         content.addView(r, Page.full(ui.dp(8), ui.dp(4)));
+        Feel.say(content, result + ". " + c.word);
         LinearLayout box = frontBox();
         TextView w = ui.text(28, ui.text, Ui.MEDIUM);
         String a = c.lang == Lang.DE ? ReviewModes.articleOf(c.word, Lexicon.nouns()) : null;

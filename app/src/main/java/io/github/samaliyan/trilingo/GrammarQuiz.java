@@ -244,6 +244,8 @@ final class GrammarQuiz {
         result.setText(ok ? a.getString(R.string.correct) : a.getString(R.string.wrong));
         result.setTextColor(ok ? green(ui) : ui.danger);
         result.setVisibility(View.VISIBLE);
+        Feel.say(result, ok || right == null || right.isEmpty() ? result.getText()
+                : result.getText() + ". " + a.getString(R.string.gq_right_answer, right));
         if (!ok && right != null && !right.isEmpty()) {
             TextView r = ui.text(15, green(ui), Ui.MEDIUM);
             r.setText(a.getString(R.string.gq_right_answer, right));

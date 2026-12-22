@@ -230,8 +230,7 @@ public final class PluralActivity extends Activity {
             return;
         }
         TextView verdict = ui.text(17, result == PluralDrill.WRONG ? ui.danger : result == PluralDrill.RIGHT ? ui.good : ui.almost(), Ui.MEDIUM);
-        verdict.setText(result == PluralDrill.RIGHT ? getString(R.string.correct)
-                : result == PluralDrill.ALMOST ? getString(R.string.almost, "die " + item.plural) : getString(R.string.wrong));
+        verdict.setText(verdict(item));
         c.addView(verdict, Page.full(0, ui.dp(6)));
         TextView a = ui.text(22, ui.text, Ui.MEDIUM);
         a.setText("die " + item.plural);
@@ -260,6 +259,11 @@ public final class PluralActivity extends Activity {
         return p;
     }
 
+    private String verdict(PluralDrill.Item item) {
+        return result == PluralDrill.RIGHT ? getString(R.string.correct)
+                : result == PluralDrill.ALMOST ? getString(R.string.almost, "die " + item.plural) : getString(R.string.wrong);
+    }
+
     private void check() {
         if (result >= 0 || input == null) return;
         typed = input.getText().toString();
@@ -278,6 +282,7 @@ public final class PluralActivity extends Activity {
         else if (!again.contains(item)) setMissedRecord(PluralDrill.removeMissed(missedRecord(), item.noun));
         Store.notebook(this).practiced(ok, System.currentTimeMillis());
         render();
+        Feel.say(page.content, ok ? verdict(item) : verdict(item) + ". " + getString(R.string.gq_right_answer, "die " + item.plural));
         if (Speech.canSpeak(Lang.DE)) Speech.speak(this, "die " + item.plural, Lang.DE);
     }
 

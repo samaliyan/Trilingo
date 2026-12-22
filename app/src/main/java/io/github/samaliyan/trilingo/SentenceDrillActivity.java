@@ -324,6 +324,7 @@ public final class SentenceDrillActivity extends Activity {
                 boolean ok = orderRight();
                 count(ok);
                 render();
+                Feel.say(page.content, ok ? getString(R.string.correct) : getString(R.string.wrong) + ". " + getString(R.string.gq_right_answer, l.text));
                 if (voiceAnswered && Speech.has(lang)) say(false);
             });
             row.addView(check);
@@ -450,6 +451,8 @@ public final class SentenceDrillActivity extends Activity {
                     picked = idx;
                     count(idx == choice.answer);
                     render();
+                    Feel.say(page.content, idx == choice.answer ? getString(R.string.correct)
+                            : getString(R.string.wrong) + ". " + getString(R.string.gq_right_answer, choice.options.get(choice.answer)));
                 });
             } else {
                 boolean isRight = i == choice.answer, isPicked = i == picked;

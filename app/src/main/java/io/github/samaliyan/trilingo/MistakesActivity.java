@@ -176,7 +176,7 @@ public final class MistakesActivity extends Activity {
         List<GrammarProgress.Mistake> all = progress.mistakes();
         int total = words.size() + all.size();
         page.title.setText(total > 0 ? getString(R.string.mx_title_n, total) : getString(R.string.gx_mistakes));
-        if (removed != null) c.addView(undoBar(), Page.full(0, ui.dp(10)));
+        if (removed != null || forgotten != null) c.addView(undoBar(), Page.full(0, ui.dp(10)));
 
         // words
         c.addView(header(getString(R.string.mx_words)), Page.full(ui.dp(4), ui.dp(8)));
@@ -257,12 +257,18 @@ public final class MistakesActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setBackground(ui.round(ui.surface, 16));
-        box.setPadding(ui.dp(14), ui.dp(12), ui.dp(14), ui.dp(12));
+        box.setPadding(ui.dp(14), ui.dp(4), ui.dp(4), ui.dp(12));
         int n = w.mistakeCount();
         String skill = skillName(w.weakest() < 0 ? Course.MEANING : w.weakest());
         TextView k = ui.text(12, ui.danger, Ui.MEDIUM);
         k.setText(getResources().getQuantityString(R.plurals.mx_word_mistakes, n, n, skill));
-        box.addView(k, Page.full());
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.addView(k, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        ImageButton x = ui.iconButton(Icons.Kind.CLOSE, ui.sub, getString(R.string.mx_word_remove, w.display));
+        x.setOnClickListener(v -> forget(w));
+        top.addView(x, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        box.addView(top, Page.full());
         TextView word = ui.text(17, ui.text, Ui.MEDIUM);
         word.setText(w.display);
         Ui.bidi(word);
@@ -288,8 +294,13 @@ public final class MistakesActivity extends Activity {
         bar.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView undo = ui.pill(getString(R.string.undo), false);
         undo.setOnClickListener(v -> {
-            progress.restoreMistake(removed, removedAt);
+            if (removed != null) progress.restoreMistake(removed, removedAt);
+            if (forgotten != null) {
+                System.arraycopy(forgottenWas, 0, forgotten.mistakes, 0, forgottenWas.length);
+                Store.course(this).save();
+            }
             removed = null;
+            forgotten = null;
             list();
         });
         bar.addView(undo, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48)));
@@ -299,6 +310,21 @@ public final class MistakesActivity extends Activity {
     private void remove(GrammarProgress.Mistake m) {
         removedAt = progress.removeMistake(m.question);
         removed = removedAt >= 0 ? m : null;
+        forgotten = null;
+        list();
+    }
+
+    /** The word whose mistakes were just taken off the list, and what they were (for Undo). */
+    private Course.WordState forgotten;
+    private int[] forgottenWas;
+
+    /** A word known by now: its mistakes are forgotten; the word itself stays where it is in Learn. */
+    private void forget(Course.WordState w) {
+        forgotten = w;
+        forgottenWas = w.mistakes.clone();
+        java.util.Arrays.fill(w.mistakes, 0);
+        Store.course(this).save();
+        removed = null;
         list();
     }
 

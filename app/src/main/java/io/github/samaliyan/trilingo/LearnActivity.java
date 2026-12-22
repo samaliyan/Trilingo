@@ -1689,7 +1689,9 @@ public final class LearnActivity extends Activity {
         if (answered) return;
         answered = true;
         Course.Exercise e = lesson.get(at);
-        // an own saved word joins the course now that it is practised (not when the plan was drawn)
+        // an own saved word joins the course now that it is practised (not when the plan was drawn), a word a drill
+        // borrowed from the level when it was answered wrong: "My mistakes" has it
+        if (e.word.visitor && verdict == WordQuiz.WRONG) e.word.visitor = false;
         if (e.word.introduced == 0 && !e.word.visitor && course.state(e.word.lang, e.word.word) == null) {
             Course.WordState kept = course.adopt(e.word);
             if (kept != e.word) e = new Course.Exercise(e.kind, kept, e.choices, e.person, e.tense, e.form, e.again, e.line);
@@ -1700,10 +1702,11 @@ public final class LearnActivity extends Activity {
         answeredCount++;
         if (ok) right++;
         course.answer(e, verdict, movedOn.add(w.key()), now);
-        nb.practiced(ok, now);
         if (e.kind == Course.SAY && ok) nb.spoke(now);
+        // counted once: as the saved word's review when it is due, else as practice
         Notebook.Card card = nb.get(w.lang, w.word);
         if (card != null && card.due <= now && !e.again) nb.answer(card, ok ? Notebook.GOOD : Notebook.AGAIN, now);
+        else nb.practiced(ok, now);
         if (!ok) {
             if (!troubles.contains(w)) troubles.add(w);
             if (!e.again) lesson.add(e.repeat());                 // asked again at the end
@@ -1731,6 +1734,7 @@ public final class LearnActivity extends Activity {
             // a wrong article: the right one in its colour, and the rule of the noun's gender when one fits
             if (e.kind == Course.ARTICLE_Q && w.lang == Lang.DE) genderTip(w, tipBox, lesson, at);
         }
+        Feel.say(feedback, feedback.getText());
         // the word only heard, and the sentence with its gap, are shown whole now
         if (e.kind == Course.LISTEN && promptView != null) {
             promptView.setText(display(w));

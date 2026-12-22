@@ -83,8 +83,7 @@ public final class Reminder extends BroadcastReceiver {
             nm.createNotificationChannel(new NotificationChannel(CHANNEL, c.getString(R.string.learn_reminder),
                     NotificationManager.IMPORTANCE_DEFAULT));
         }
-        int due = 0;
-        for (Notebook.Card card : Store.notebook(c).due(null, null, now, 500)) if (card.lang == learning) due++;
+        int due = WordWidget.queue(c, Store.notebook(c), now).size();      // the number the Practice tab and the widget show
         int streak = Streak.combined(Store.notebook(c).progress, Store.grammarProgress(c), now);
         Intent open = new Intent(c, LearnActivity.class).putExtra(TabBar.EXTRA_TAB, true)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

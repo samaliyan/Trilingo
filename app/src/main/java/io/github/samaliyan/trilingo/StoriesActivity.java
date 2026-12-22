@@ -1134,6 +1134,8 @@ public final class StoriesActivity extends Activity {
         } else progress.answered(readKey(story), pos, answers, System.currentTimeMillis());
         store.setStoryProgress(progress);
         rerender();
+        String good = story.questions.get(qi).answers.get(0);
+        Feel.say(page.content, getString(i == 0 ? R.string.correct : R.string.wrong) + (i == 0 ? "" : ". " + getString(R.string.gq_right_answer, good)));
     }
 
     /** A thin progress bar, rounded. */

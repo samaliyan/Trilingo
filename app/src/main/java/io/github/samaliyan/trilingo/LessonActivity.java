@@ -1023,6 +1023,8 @@ public final class LessonActivity extends Activity {
             LessonCards.mistake(q, lesson.id, given);
         }
         showFeedback(feedback, q, translation, ok);
+        String form = translation ? q.options.get(q.answer) : Exercises.spoken(q);
+        Feel.say(feedback, getString(ok ? R.string.correct : R.string.wrong) + (ok || form.isEmpty() ? "" : ". " + getString(R.string.gq_right_answer, form)));
         if (cards.get(pos).type == LessonCards.QUESTION) navigation(false);      // Skip becomes Next
     }
 

@@ -91,9 +91,16 @@ final class WordImport {
         boolean truncated;
         char separator = '\t';
         int error = NONE;
+        /** The rows skipped by reason ({@link #EMPTY} … {@link #DUPLICATE}). */
+        final int[] reasons = new int[5];
+        /** Rows whose meaning was longer than {@link #MAX_MEANING}: kept, their meaning cut. */
+        int shortened;
+        /** The file has the meaning first (Persian ; German) and was read so, without being asked to. */
+        boolean swapped;
 
         void skip(int line, int reason) {
             skippedCount++;
+            reasons[reason]++;
             if (skipped.size() < MAX_SKIPPED_KEPT) skipped.add(new Skip(line, reason));
         }
     }
@@ -104,7 +111,10 @@ final class WordImport {
         return parse(data, false);
     }
 
-    /** Reads the file's bytes; {@code swap}: the meaning is in the first column and the word in the second. */
+    /**
+     * Reads the file's bytes; {@code swap}: the other way round than the file seems to be (the word first; the
+     * meaning first when the first column is Persian and the second is not, see {@link Result#swapped}).
+     */
     static Result parse(byte[] data, boolean swap) {
         Result r = new Result();
         if (data.length > MAX_BYTES) {
@@ -208,7 +218,15 @@ final class WordImport {
         // the word, the meaning and the tag: the first columns that are none of Anki's own
         int[] use = new int[3];
         for (int k = 0, col = 0; k < 3; col++) if (!notData.contains(col)) use[k++] = col;
+        // der ; Hund ; سگ or Hund ; der ; سگ: the article has a column of its own
+        int article = articleColumn(text, r.separator, use);
+        if (article >= 0) {
+            use = article == use[0] ? new int[]{use[1], use[2], next(use[2], notData)} : new int[]{use[0], use[2], next(use[2], notData)};
+        }
         if (tagColumn >= 0) use[2] = tagColumn;
+        r.swapped = persianFirst(text, r.separator, use);
+        final boolean asked = swap;
+        swap = asked != r.swapped;
 
         Set<String> seen = new HashSet<>();
         Reader in = new Reader(text, r.separator);
@@ -221,7 +239,8 @@ final class WordImport {
             if (first && !in.quotedFirst && cells.get(0).startsWith("#")) continue;
             if (first) {
                 first = false;
-                if (isHeader(cells)) continue;
+                if (isHeader(cell(cells, use[0]), cell(cells, use[1]))
+                        || article >= 0 && !cell(cells, article).trim().isEmpty() && !isArticle(cell(cells, article))) continue;
             }
             if (r.rows.size() >= MAX_ROWS) {
                 r.truncated = true;
@@ -262,29 +281,110 @@ final class WordImport {
             if (swap) lang = null;
             String word = oneLine(swap ? b : a);
             String meaning = lines(swap ? a : b);
+            if (article >= 0 && !word.isEmpty()) {
+                String art = cell(cells, article).trim().toLowerCase(Locale.ROOT);
+                if (art.matches("der|die|das") && word.indexOf(' ') < 0) word = art + " " + word;
+            }
             if (word.isEmpty()) {
                 r.skip(line, EMPTY);
                 continue;
             }
-            if (meaning.isEmpty()) {
+            if (meaning.isEmpty() && !own) {               // our own export may have words still without one
                 r.skip(line, NO_MEANING);
                 continue;
             }
             // a word saved in Trilingo comes back even when longer than a list's word (the notebook allows it)
             int maxWord = own ? Text.MAX_LEN : MAX_WORD, maxMeaning = own ? MAX_OWN_MEANING : MAX_MEANING;
-            if (word.length() > maxWord || meaning.length() > maxMeaning) {
+            if (word.length() > maxWord) {
                 r.skip(line, TOO_LONG);
                 continue;
             }
+            boolean cut = meaning.length() > maxMeaning;
+            if (cut) meaning = shorten(meaning, maxMeaning);
             // a word without a language may be German: "essen" and "Essen" are both kept
             String key = (lang == null ? "" : lang.code) + "|" + SameLetters.key(lang == null ? Lang.DE : lang, word);
             if (!seen.add(key)) {
                 r.skip(line, DUPLICATE);
                 continue;
             }
+            if (cut) r.shortened++;
             r.rows.add(new Row(word, meaning, tag, lang, folder, line));
         }
         return r;
+    }
+
+    /** A long meaning up to {@code max} letters: its first senses whole, then "…". */
+    static String shorten(String meaning, int max) {
+        String m = meaning.substring(0, max - 2);
+        int at = -1;
+        for (char c : new char[]{'\n', ';', ',', '،', '؛', ' '}) {
+            at = m.lastIndexOf(c);
+            if (at > max / 2) break;
+        }
+        return (at > 0 ? m.substring(0, at) : m).trim() + " …";
+    }
+
+    private static int next(int col, Set<Integer> notData) {
+        do col++; while (notData.contains(col));
+        return col;
+    }
+
+    private static final Set<String> ARTICLES = new HashSet<>(java.util.Arrays.asList(
+            "der", "die", "das", "der/die", "die/der", "der/das", "das/der", "die/das", "das/die", "-", "–"));
+
+    private static boolean isArticle(String cell) {
+        return ARTICLES.contains(cell.trim().toLowerCase(Locale.ROOT).replace(" ", ""));
+    }
+
+    /** How many of the first rows are looked at to see how the columns lie. */
+    private static final int LOOK = 60;
+
+    /** The first rows with something in them, after Anki's header lines. */
+    private static List<List<String>> firstRows(String text, char sep) {
+        List<List<String>> out = new ArrayList<>();
+        Reader in = new Reader(text, sep);
+        List<String> cells;
+        while (out.size() < LOOK && (cells = in.next()) != null) {
+            if (in.blank || out.isEmpty() && !in.quotedFirst && cells.get(0).startsWith("#")) continue;
+            out.add(cells);
+        }
+        return out;
+    }
+
+    /**
+     * The column (the first or the second of the data) that holds only der, die, das, in a file with three columns or
+     * more, or -1. Words without an article (verbs) may leave it empty, and the first line may name the columns.
+     */
+    private static int articleColumn(String text, char sep, int[] use) {
+        List<List<String>> rows = firstRows(text, sep);
+        for (int k = 0; k < 2; k++) {
+            int have = 0, articles = 0, whole = 0;
+            for (int i = 0; i < rows.size(); i++) {
+                String c = cell(rows.get(i), use[k]).trim();
+                if (!cell(rows.get(i), use[2]).trim().isEmpty()) whole++;
+                if (c.isEmpty() || i == 0 && rows.size() > 1 && !isArticle(c)) continue;
+                have++;
+                if (isArticle(c)) articles++;
+            }
+            if (articles > 0 && articles == have && whole * 2 >= rows.size()) return use[k];
+        }
+        return -1;
+    }
+
+    /**
+     * Whether the meaning comes first: nearly every first cell has Persian letters and the second has none. Not a
+     * file of our own export, whose tag says the language of its first column.
+     */
+    private static boolean persianFirst(String text, char sep, int[] use) {
+        int rows = 0, turned = 0;
+        for (List<String> cells : firstRows(text, sep)) {
+            String a = cell(cells, use[0]), b = cell(cells, use[1]);
+            if (cell(cells, use[2]).toLowerCase(Locale.ROOT).startsWith("trilingo")) return false;
+            if (a.trim().isEmpty() || b.trim().isEmpty() || isHeader(a, b)) continue;
+            rows++;
+            if (Text.hasPersian(a) && !Text.hasPersian(b)) turned++;
+        }
+        return rows > 0 && turned * 5 >= rows * 4;
     }
 
     /** The longest quoted cell looked for; a quote that does not close within it is text. */
@@ -375,17 +475,31 @@ final class WordImport {
     }
 
     private static final Set<String> WORD_HEADS = new HashSet<>(java.util.Arrays.asList(
-            "front", "word", "words", "term", "vocabulary", "vocab", "wort", "wörter", "vokabel", "begriff",
-            "german", "english", "persian", "deutsch", "englisch", "واژه", "کلمه", "لغت"));
+            "front", "word", "words", "term", "vocabulary", "vocab", "wort", "wörter", "vokabel", "vokabeln", "begriff",
+            "nomen", "substantiv", "noun", "واژه", "کلمه", "لغت", "واژه‌ها", "کلمات", "لغات", "اسم"));
     private static final Set<String> MEANING_HEADS = new HashSet<>(java.util.Arrays.asList(
-            "back", "meaning", "translation", "definition", "bedeutung", "übersetzung", "معنی", "معنا", "ترجمه",
-            "german", "english", "persian", "deutsch", "englisch", "persisch", "فارسی"));
+            "back", "meaning", "translation", "definition", "bedeutung", "übersetzung", "معنی", "معنا", "ترجمه", "معنی فارسی"));
 
-    /** "Front / Back", "word; meaning", "Wort, Bedeutung": a spreadsheet's column titles, not a word. */
-    private static boolean isHeader(List<String> cells) {
-        if (cells.size() < 2) return false;
-        String a = cells.get(0).trim().toLowerCase(Locale.ROOT), b = cells.get(1).trim().toLowerCase(Locale.ROOT);
-        return WORD_HEADS.contains(a) && MEANING_HEADS.contains(b) && !a.equals(b);
+    /** The names of the three languages: two different ones are a header too ("Deutsch ; Persisch"). */
+    private static final Map<String, Lang> LANGUAGES = new HashMap<>();
+
+    static {
+        for (String s : new String[]{"german", "deutsch", "آلمانی"}) LANGUAGES.put(s, Lang.DE);
+        for (String s : new String[]{"english", "englisch", "انگلیسی"}) LANGUAGES.put(s, Lang.EN);
+        for (String s : new String[]{"persian", "farsi", "persisch", "فارسی"}) LANGUAGES.put(s, Lang.FA);
+    }
+
+    /**
+     * "Front / Back", "word; meaning", "Wort, Bedeutung", "فارسی ; آلمانی": a spreadsheet's column titles, in either
+     * order, not a word. "Deutsch ; آلمانی" is a word and its meaning: one language, named twice.
+     */
+    private static boolean isHeader(String first, String second) {
+        String a = first.trim().toLowerCase(Locale.ROOT), b = second.trim().toLowerCase(Locale.ROOT);
+        Lang la = LANGUAGES.get(a), lb = LANGUAGES.get(b);
+        if (la != null && lb != null) return la != lb;
+        boolean wa = WORD_HEADS.contains(a) || la != null, wb = WORD_HEADS.contains(b) || lb != null;
+        boolean ma = MEANING_HEADS.contains(a) || la != null, mb = MEANING_HEADS.contains(b) || lb != null;
+        return wa && mb || ma && wb;
     }
 
     // ------------------------------------------------------------------ cells
