@@ -12,7 +12,7 @@
   - After der, die or das you say yourself how well you knew the meaning.
   - A plural is judged as in the Plurals drill; "die Tisch" is not heard as right; "I can't speak now" skips a speaking card without a bad mark.
   - Extra practice does not move the review dates, and the days between reviews are calendar days.
-- **Saved words are not lost**: removing a word by its star, by a swipe or in a list can be undone. "essen" and "das Essen" (and about 600 more pairs with the same letters) are two words with their own meaning and progress.
+- **Saved words are not lost**: removing a word by its star, by a swipe or in a list can be undone. "essen" and "das Essen" (and about 40 more common pairs with the same letters: morgen and der Morgen, weg and der Weg, fest and das Fest) are two words with their own meaning and progress. Ehe, Paar and Dank show the noun, not "before", "a few" and "thanks to".
 - hat upgedatet (not geupdatet), hat aufgehängt (not aufgehangen).
 
 ## 2.01 — 2026-12-22

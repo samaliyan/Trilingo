@@ -245,7 +245,7 @@ public final class LearnActivity extends Activity {
         if (l == null || word == null) return null;
         Course.WordState s = course.state(l, word);
         if (s != null) return s;
-        String key = l.code + "|" + word.toLowerCase(Locale.ROOT);
+        String key = l.code + "|" + SameLetters.key(l, word);      // essen and Essen are two words of a lesson
         s = made.get(key);
         if (s != null) return s;
         s = new Course.WordState();

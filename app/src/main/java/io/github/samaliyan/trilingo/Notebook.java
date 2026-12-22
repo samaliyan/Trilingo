@@ -788,6 +788,9 @@ final class Notebook {
         c.last = c.interval > 0 ? c.due - Math.round(c.interval * DAY) : c.due - 10 * MINUTE;
     }
 
+    /** Answers closer than this are of one session, though midnight may lie between them. */
+    private static final long SESSION = 4 * 60 * MINUTE;
+
     /**
      * Applies an answer: updates the card's memory state (FSRS) and sets the next due time. "Again" brings the
      * word back in 10 minutes; a new word answered "Good" comes back the next day (a first step, as in Anki);
@@ -807,6 +810,8 @@ final class Notebook {
             // whole days of the calendar, as the schedule counts them: a word answered at 20:00 and again the next
             // morning was remembered over a night, though not over 24 hours
             double days = c.last > 0 ? Math.max(0, Progress.day(now) - Progress.day(c.last)) : c.interval;
+            // but not over midnight only: Again at 23:55 and Good at 00:05 are one session
+            if (c.last > 0 && now - c.last < SESSION) days = 0;
             c.stability = c.last > 0 && days < 1 ? Fsrs.sameDayStability(c.stability, g)
                     : Fsrs.nextStability(c.difficulty, c.stability, days, g);
             c.difficulty = Fsrs.nextDifficulty(c.difficulty, g);

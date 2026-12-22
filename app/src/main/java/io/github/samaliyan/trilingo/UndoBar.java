@@ -19,6 +19,7 @@ final class UndoBar {
     private LinearLayout bar;
     private TextView message;
     private Runnable action;
+    private String key;                                // of the word that Undo brings back; null for anything else
     private long shownAt, until;
     private final Runnable hide = this::hide;
 
@@ -41,6 +42,7 @@ final class UndoBar {
         if (bar == null) build();
         message.setText(text);
         action = undo;
+        key = null;
         shownAt = android.os.SystemClock.uptimeMillis();
         until = shownAt + ms;
         bar.setVisibility(View.VISIBLE);
@@ -56,7 +58,26 @@ final class UndoBar {
             bar.setVisibility(View.GONE);
         }
         action = null;
+        key = null;
         until = 0;
+    }
+
+    /** As {@link #show(String, Runnable)}, for a word taken off the saved words ({@link Notebook.Card#key()}). */
+    void show(String text, String key, Runnable undo) {
+        show(text, undo);
+        this.key = key;
+    }
+
+    /**
+     * Saving the word that Undo offers to bring back is the same as Undo: it returns as it was (its folder, the
+     * learner's own meaning, its reviews). False for another word: that one is saved, and Undo stays.
+     */
+    boolean takeBack(String key) {
+        Runnable r = action;
+        if (r == null || key == null || !key.equals(this.key)) return false;
+        hide();
+        r.run();
+        return true;
     }
 
     /** The time left to undo, in ms; 0 when nothing is offered. */

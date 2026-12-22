@@ -527,7 +527,7 @@ public final class BubbleActivity extends Activity {
         }
         Notebook.Removed back = unsaved;
         unsaved = null;
-        if (back != null && back.card != null && back.card.lang == l.source && word.equalsIgnoreCase(back.card.word)) {
+        if (back != null && back.card != null && back.card.key().equals(Notebook.Card.key(l.source, word))) {
             nb.undoRemove(back);
             keepShown();
             WidgetProvider.updateAll(this);
@@ -549,7 +549,7 @@ public final class BubbleActivity extends Activity {
         // the word still on screen (its online meaning may have come in while the folders were open: saved with it)
         Lookup now = shown;
         String nowWord = now == null ? null : savedWord(now);
-        if (now == null || now.source != l.source || nowWord == null || !nowWord.equalsIgnoreCase(word)) {
+        if (now == null || now.source != l.source || nowWord == null || !Notebook.Card.key(l.source, nowWord).equals(Notebook.Card.key(l.source, word))) {
             showStar();                  // another word is on screen now: the star is for that one
             return;
         }

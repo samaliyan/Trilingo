@@ -76,27 +76,36 @@ public class ReviewFairTest {
     // ------------------------------------------------------------------ two words, one spelling
 
     static void pairs() throws IOException {
-        for (String w : new String[]{"essen", "morgen", "sie", "weg", "leben", "ihr", "reise", "bitte", "arm", "rat", "dank"})
-            ok(!SameLetters.key(Lang.DE, w).equals(SameLetters.key(Lang.DE, cap(w))) || !SameLetters.two(w), w + " and " + cap(w));
+        for (String w : new String[]{"essen", "morgen", "sie", "weg", "leben", "ihr", "arm", "fest", "klasse", "laden"})
+            ok(!SameLetters.key(Lang.DE, w).equals(SameLetters.key(Lang.DE, cap(w))), w + " and " + cap(w));
         ok(SameLetters.two("Essen") && SameLetters.two("essen"), "either spelling asks");
-        for (String w : new String[]{"tisch", "haus", "gehen", "schön"}) {
+        for (String w : new String[]{"tisch", "haus", "gehen", "schön", "deutsch", "englisch", "preis", "wein", "koch", "platz",
+                "park", "regen", "spiel", "licht", "bitte", "gut", "ihnen", "arbeiten", "lernen"}) {
             ok(!SameLetters.two(w), w + " is one word");
             eq(SameLetters.key(Lang.DE, w), SameLetters.key(Lang.DE, cap(w)), w + ": one key");
         }
         eq(SameLetters.key(Lang.EN, "may"), SameLetters.key(Lang.EN, "May"), "English: as before");
-        // every word the dictionary has with both spellings is in the list, but the ones left out on purpose
-        Set<String> low = new HashSet<>(), high = new HashSet<>();
-        for (String line : java.nio.file.Files.readAllLines(new File(A + "dict_de.txt").toPath())) {
-            String w = line.split("\t")[0];
-            if (w.contains(" ")) continue;
-            if (Character.isUpperCase(w.charAt(0))) high.add(w.toLowerCase(Locale.GERMAN));
-            else low.add(w);
+        // each pair is in the dictionary twice, with two meanings, and what a lookup is saved as keeps it apart
+        Dict dict = Dict.read(Lang.DE, new java.io.FileInputStream(A + "dict_de.txt"));
+        Resolver r = new Resolver(Words.read(Lang.EN, new java.io.FileInputStream(A + "words_en.txt")),
+                Words.read(Lang.DE, new java.io.FileInputStream(A + "words_de.txt")), Nouns.read(new java.io.FileInputStream(A + "de_nouns.txt")),
+                null, dict);
+        for (String w : SameLetters.all()) for (String x : new String[]{w, cap(w)}) {
+            ok(dict.find(x) != null && dict.find(x).word.equals(x), x + " has its own entry");
+            eq(x, r.germanCase(x), x + " is saved as it is typed");
         }
-        List<String> missing = new ArrayList<>();
-        for (String w : high) if (low.contains(w) && !SameLetters.two(w)) missing.add(w);
-        Collections.sort(missing);
-        System.out.println("both spellings, not in the list: " + missing);
-        ok(missing.size() <= 12, "words with two spellings that are missing: " + missing);
+        eq("ازدواج", dict.find("Ehe").targets.get(Lang.FA).get(0).terms.get(0), "Ehe is the marriage, not \"before\"");
+        eq("unter", dict.find("Unter").word, "Unter is unter at the start of a sentence");
+        // the words of the class plan: typed small or as they are, a lookup is saved as the word the plan looks for
+        List<String> lost = new ArrayList<>();
+        for (ClassBook.Lektion k : ClassBook.read(new java.io.FileInputStream(A + ClassBook.FILE)).lektionen)
+            for (ClassBook.Word w : k.words) {
+                String b = w.bare();
+                if (b.contains(" ") || SameLetters.two(b)) continue;
+                for (String x : new String[]{b, b.toLowerCase(Locale.GERMAN)})
+                    if (!SameLetters.key(Lang.DE, r.germanCase(x)).equals(SameLetters.key(Lang.DE, b))) lost.add(x + " for " + b);
+            }
+        eq(Collections.emptyList(), lost, "words of the plan saved under another key");
     }
 
     private static String cap(String w) {
@@ -242,6 +251,16 @@ public class ReviewFairTest {
             eq(Math.round(late.interval), Math.round(early.interval), "19:59 and 20:01 the next day");
             Notebook.grade(same, Notebook.GOOD, evening + 2 * 3_600_000L);
             ok(same.stability < early.stability, "the same evening counts less than after a night");
+            // a session over midnight is one session: the same as one an hour earlier
+            for (int second : new int[]{Notebook.GOOD, Notebook.EASY}) {
+                long before = evening + 3 * 3_600_000L, over = evening + 3 * 3_600_000L + 55 * 60_000L;     // 23:00, 23:55
+                Notebook.Card a = known(evening - 30 * 86_400_000L), b = known(evening - 30 * 86_400_000L);
+                Notebook.grade(a, Notebook.AGAIN, before);
+                Notebook.grade(a, second, before + 10 * 60_000L);
+                Notebook.grade(b, Notebook.AGAIN, over);
+                Notebook.grade(b, second, over + 10 * 60_000L);
+                eq(Math.round(a.interval), Math.round(b.interval), "Again and " + second + " over midnight");
+            }
         } finally {
             java.util.TimeZone.setDefault(was);
         }

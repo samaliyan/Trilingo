@@ -326,16 +326,21 @@ public final class PhrasesActivity extends Activity {
                 star.setContentDescription(getString(on ? R.string.unsave_word : R.string.save_word));
             };
             if (!nb.isSaved(lang, text)) {
-                undoBar.hide();
+                if (undoBar.takeBack(Notebook.Card.key(lang, text))) {
+                    update.run();
+                    return;
+                }
                 nb.save(lang, text, meaning, folder, System.currentTimeMillis());
                 Toast.makeText(this, getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();
             } else {
                 // with Undo: the review progress and the folder come back with it
                 Notebook.Removed removed = nb.remove(lang, text, System.currentTimeMillis());
-                undoBar.show(getString(R.string.sentence_unsaved), () -> {
+                undoBar.show(getString(R.string.sentence_unsaved), Notebook.Card.key(lang, text), () -> {
                     if (isFinishing() || isDestroyed()) return;
                     nb.undoRemove(removed);
-                    update.run();
+                    // the list drawn again meanwhile (Cover, a search): its own star shows it
+                    if (star.isAttachedToWindow()) update.run();
+                    else fill();
                 });
             }
             update.run();

@@ -1127,15 +1127,27 @@ public final class ReviewActivity extends Activity {
     private void mistake(Notebook.Card c, int skill, boolean slip) {
         if (c.lang != Lang.DE && c.lang != Lang.EN) return;
         if (!courseReady) {
-            courseWaiting.add(() -> mistake(c, skill, slip));
+            // counted when the course has been read, into the same list of what Undo takes back
+            List<Runnable> back = takeBack;
+            Runnable later = () -> mistake(c, skill, slip, back);
+            courseWaiting.add(later);
+            back.add(() -> courseWaiting.remove(later));
             return;
         }
+        mistake(c, skill, slip, takeBack);
+    }
+
+    /** What the answers of the card on screen added to My mistakes and to the plural drill: Undo takes it back. */
+    private List<Runnable> takeBack = new ArrayList<>();
+
+    private void mistake(Notebook.Card c, int skill, boolean slip, List<Runnable> back) {
         String w = SentenceFinder.stripArticle(c.word, c.lang);
         if (w.isEmpty() || w.split(" ").length > 3) return;
         String a = c.lang == Lang.DE ? ReviewModes.articleOf(w, Lexicon.nouns()) : null;
         Course course = Store.course(this);
         Course.WordState s = course.adopt(c.lang, w, a != null ? a + " " + w : w, c.back, a != null, false);
         s.seen = System.currentTimeMillis();
+        int wrong = s.wrong, before = s.mistakes[skill];
         if (slip) {
             s.mistakes[skill] = Math.max(1, s.mistakes[skill]);
         } else {
@@ -1143,6 +1155,12 @@ public final class ReviewActivity extends Activity {
             s.mistakes[skill]++;
         }
         course.save();
+        int moreWrong = s.wrong - wrong, more = s.mistakes[skill] - before;
+        back.add(() -> {
+            s.wrong = Math.max(0, s.wrong - moreWrong);
+            s.mistakes[skill] = Math.max(0, s.mistakes[skill] - more);
+            course.save();
+        });
     }
 
     /** The plural drill's kept missed nouns: PluralActivity's own record. */
@@ -1153,7 +1171,10 @@ public final class ReviewActivity extends Activity {
         String noun = Text.clean(SentenceFinder.stripArticle(c.word, Lang.DE));
         if (noun.isEmpty()) return;
         android.content.SharedPreferences p = getSharedPreferences(PLURAL_PREFS, MODE_PRIVATE);
-        p.edit().putString(PLURAL_MISSED, PluralDrill.addMissed(p.getString(PLURAL_MISSED, ""), noun)).apply();
+        String before = p.getString(PLURAL_MISSED, "");
+        p.edit().putString(PLURAL_MISSED, PluralDrill.addMissed(before, noun)).apply();
+        if (!PluralDrill.missed(before).contains(noun)) takeBack.add(() ->
+                p.edit().putString(PLURAL_MISSED, PluralDrill.removeMissed(p.getString(PLURAL_MISSED, ""), noun)).apply());
     }
 
     private void hideKeyboard(View v) {
@@ -1825,13 +1846,16 @@ public final class ReviewActivity extends Activity {
         /** Whether the word joined the session's missed words with this answer. */
         final boolean newMiss;
         final long at;
+        /** Takes the mistakes counted for this answer out of My mistakes and the plural drill. */
+        final List<Runnable> takeBack;
 
-        Last(Notebook.Card card, int answer, Notebook.Answered answered, boolean newMiss, long at) {
+        Last(Notebook.Card card, int answer, Notebook.Answered answered, boolean newMiss, long at, List<Runnable> takeBack) {
             this.card = card;
             this.answer = answer;
             this.answered = answered;
             this.newMiss = newMiss;
             this.at = at;
+            this.takeBack = takeBack;
         }
     }
 
@@ -1851,6 +1875,7 @@ public final class ReviewActivity extends Activity {
         if (l.answered != null) {
             if (!nb.undoAnswer(l.answered)) return;         // answered on the widget since: that answer stands
         } else nb.undoPracticed(l.answer != Notebook.AGAIN, l.at);
+        for (Runnable r : l.takeBack) r.run();
         Notebook.Card c = l.card;
         dueHere.put(c.key(), c.due);
         if (l.answer == Notebook.AGAIN) {
@@ -1871,10 +1896,11 @@ public final class ReviewActivity extends Activity {
         Long was = dueHere.get(c.key());
         if (extra.contains(c.key())) {
             nb.practiced(!again, now);
-            last = new Last(c, a, null, newMiss, now);
+            last = new Last(c, a, null, newMiss, now, takeBack);
         } else if (was == null || was == c.due) {
-            last = new Last(c, a, nb.answer(c, a, now), newMiss, now);
+            last = new Last(c, a, nb.answer(c, a, now), newMiss, now, takeBack);
         } else last = null;                            // answered on the Word card widget meanwhile: not graded twice
+        takeBack = new ArrayList<>();                  // the next card's
         undoButton.setVisibility(last == null ? View.GONE : View.VISIBLE);
         dueHere.put(c.key(), c.due);
         if (again) {

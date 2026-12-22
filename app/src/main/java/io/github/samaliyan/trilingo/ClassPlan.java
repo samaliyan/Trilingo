@@ -683,13 +683,19 @@ final class ClassPlan {
     static String around(String line, String query, int max) {
         String s = line.trim();
         if (s.length() <= max) return s;
-        String q = fold(query);
-        int at = 0, best = 4;
+        String q = fold(query), umlauts = q.replace("ae", "a").replace("oe", "o").replace("ue", "u"), bare = q.replace(" ", "");
+        int at = 0, best = NOWHERE;
         for (int i = 0; i < s.length() && best > 0; ) {
             int end = i;
             while (end < s.length() && !Character.isWhitespace(s.charAt(end))) end++;
             String w = fold(s.substring(i, Math.min(s.length(), Math.max(end, i + query.trim().length()))));
-            int r = w.equals(q) ? 0 : w.startsWith(q) ? 1 : w.contains(q) ? 2 : 4;
+            // as match(): the word itself, then with ae, oe, ue for the umlauts, then without the (half) spaces
+            int r = place(w, q, 0);
+            if (r == NOWHERE) r = place(w, umlauts, 3);
+            if (r == NOWHERE && bare.length() >= 2) {
+                String wide = s.substring(i, Math.min(s.length(), Math.max(end, i + query.trim().length() + 2)));
+                r = place(fold(wide).replace(" ", ""), bare, 6);
+            }
             if (r < best) {
                 best = r;
                 at = i;
@@ -707,6 +713,13 @@ final class ClassPlan {
             to = sp <= at + q.length() ? to : sp;
         }
         return (from > 0 ? "… " : "") + s.substring(from, to).trim() + (to < s.length() ? " …" : "");
+    }
+
+    private static final int NOWHERE = 9;
+
+    /** Where a word has the query, counted from {@code from}: it is the query, at its start, inside; or NOWHERE. */
+    private static int place(String word, String q, int from) {
+        return word.equals(q) ? from : word.startsWith(q) ? from + 1 : word.contains(q) ? from + 2 : NOWHERE;
     }
 
     /** In which Lektionen a grammar lesson is ("4, 5, 7"). */

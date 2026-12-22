@@ -284,6 +284,11 @@ public final class ClassBookTest {
         eq("short", ClassPlan.around("short", "o", 20), "a short line whole");
         String cut = ClassPlan.around("one two three four five six seven eight nine ten eleven twelve thirteen", "nine", 30);
         ok(cut.contains("nine") && cut.startsWith("… ") && cut.endsWith(" …") && cut.length() < 40, "a long line around the word: " + cut);
+        String far = "eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf ";
+        ok(ClassPlan.around(far + "das ist sehr schön heute", "schoen", 24).contains("schön"), "oe finds ö in a cut line");
+        ok(ClassPlan.around(far + "ein Geschenk für dich", "fuer", 24).contains("für"), "ue finds ü in a cut line");
+        ok(ClassPlan.around(far + "این جمله گفته می\u200cشود و بس", "میشود", 24).contains("می\u200cشود"), "without the half space");
+        ok(ClassPlan.around(far + "این جمله گفته می شود و بس", "میشود", 24).contains("می شود"), "nor the space");
         cut = ClassPlan.around("Datum und Uhrzeit am Montag und um acht Uhr abends in der Schule", "um", 24);
         ok(cut.contains(" um "), "the word itself, not Datum: " + cut);
         Map<String, Integer> of = new HashMap<>();

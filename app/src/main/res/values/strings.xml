@@ -1484,6 +1484,7 @@
     <string name="unsave_sentence">Remove from review</string>
     <string name="sentence_unsaved">Removed from review</string>
     <string name="saved_to_review">Added to review</string>
+    <string name="saved_to_review_later">Saved. It joins Review when its translation has loaded.</string>
     <string name="cheat_test_on">Test me</string>
     <string name="cheat_test_off">Show all</string>
     <string name="cheat_test_how">The key forms are covered. Say each one to yourself, then tap it to see it. Tap it again if you didn\'t know it.</string>

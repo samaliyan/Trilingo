@@ -181,7 +181,8 @@ final class Dict {
     private boolean sentenceStart(Entry cap, Entry low) {
         String ck = firstKind(cap), lk = firstKind(low);
         if (!ck.equals("noun") && !ck.equals("proper noun")) return false;
-        if (FUNCTION.contains(lk)) return true;
+        // a common noun is meant by its capital: Ehe (marriage), not ehe (before); Paar, Dank
+        if (FUNCTION.contains(lk)) return lang != Lang.DE || !SameLetters.two(cap.word);
         if (lang != Lang.EN || !ck.equals("proper noun")) return false;
         Lang other = Lang.DE;
         List<Lookup.Sense> a = cap.targets.get(other), b = low.targets.get(other);

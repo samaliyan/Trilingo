@@ -761,7 +761,10 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             };
             star.setOnClickListener(v -> {
                 if (!nb.isSaved(found.source, found.query)) {
-                    undoBar.hide();
+                    if (undoBar.takeBack(Notebook.Card.key(found.source, found.query))) {
+                        update.run();
+                        return;
+                    }
                     Notebook.Card saved = nb.save(found.source, found.query, Notebook.summary(found), "", System.currentTimeMillis());
                     // the sentence it stood in comes on the back of its review card (its translation is not at
                     // hand: none is asked for, as for words saved from a text)
@@ -770,7 +773,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
                 } else {
                     // with Undo: the folder, the learner's own meaning and the review progress come back with it
                     Notebook.Removed removed = nb.remove(found.source, found.query, System.currentTimeMillis());
-                    undoBar.show(getString(R.string.removed_word, found.query), () -> {
+                    undoBar.show(getString(R.string.removed_word, found.query), Notebook.Card.key(found.source, found.query), () -> {
                         if (isFinishing() || isDestroyed()) return;
                         nb.undoRemove(removed);
                         update.run();

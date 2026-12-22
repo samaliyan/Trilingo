@@ -1712,7 +1712,8 @@ public final class LessonActivity extends Activity {
             Backfill.start(this);
             save.setText(R.string.lesson_now_you_saved);
             save.setEnabled(false);
-            android.widget.Toast.makeText(this, R.string.saved_to_review, android.widget.Toast.LENGTH_SHORT).show();
+            // no meaning yet: Review asks it once its translation has come
+            android.widget.Toast.makeText(this, R.string.saved_to_review_later, android.widget.Toast.LENGTH_SHORT).show();
         });
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48));
         lp.topMargin = ui.dp(10);

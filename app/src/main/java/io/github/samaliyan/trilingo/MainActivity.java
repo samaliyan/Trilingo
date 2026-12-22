@@ -1418,7 +1418,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 Notebook.Removed was = nb.remove(l.source, word, System.currentTimeMillis());
                 update.run();
                 Feel.tick(star);
-                showUndo(getString(R.string.word_unsaved), () -> {
+                showUndo(getString(R.string.word_unsaved), Notebook.Card.key(l.source, word), () -> {
                     nb.undoRemove(was);
                     // the page drawn again meanwhile (voices or word lists ready): its own star shows it
                     if (star.isAttachedToWindow()) update.run();
@@ -1426,6 +1426,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                     WidgetProvider.updateAll(this);
                 });
                 WidgetProvider.updateAll(this);
+                return;
+            }
+            if (takeBack(l.source, word)) {
+                update.run();                          // it may have been taken off elsewhere on the screen
+                Feel.pop(star);
                 return;
             }
             List<String> folders = nb.folders();
@@ -3043,7 +3048,11 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         };
         toggleSave[0] = () -> {
             if (!nb.isSaved(l.source, word)) {
-                hideUndo.run();                              // an Undo of taking this word off: it is saved again
+                if (takeBack(l.source, word)) {
+                    update.run();
+                    Feel.pop(mark);
+                    return;
+                }
                 nb.save(l.source, word, Notebook.summary(l), "", System.currentTimeMillis());
                 update.run();
                 Feel.pop(mark);
@@ -3052,7 +3061,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 // its folder, the meaning written for it and its review progress come back with Undo
                 Notebook.Removed was = nb.remove(l.source, word, System.currentTimeMillis());
                 update.run();
-                showUndo(getString(R.string.word_unsaved), () -> {
+                showUndo(getString(R.string.word_unsaved), Notebook.Card.key(l.source, word), () -> {
                     nb.undoRemove(was);
                     if (row.isAttachedToWindow()) update.run();
                     else if (Text.clean(input.getText().toString()).isEmpty()) showRecent();
@@ -3147,14 +3156,33 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
     private LinearLayout undoBar;
     private TextView undoText;
     private Runnable undoAction;
+    private String undoKey;                             // of the word that Undo brings back; null for anything else
     private final Runnable hideUndo = () -> {
         if (undoBar != null) undoBar.setVisibility(View.GONE);
         undoAction = null;
+        undoKey = null;
     };
+
+    /** As {@link UndoBar#takeBack}: saving the word just taken off brings it back as it was. */
+    private boolean takeBack(Lang lang, String word) {
+        Runnable r = undoAction;
+        if (r == null || !Notebook.Card.key(lang, word).equals(undoKey)) return false;
+        handler.removeCallbacks(hideUndo);
+        hideUndo.run();
+        r.run();
+        Toast.makeText(this, R.string.word_saved, Toast.LENGTH_SHORT).show();
+        return true;
+    }
+
+    private void showUndo(String text, String key, Runnable undo) {
+        showUndo(text, undo);
+        undoKey = key;
+    }
 
     private void showUndo(String text, Runnable undo) {
         undoText.setText(text);
         undoAction = undo;
+        undoKey = null;
         undoBar.setVisibility(View.VISIBLE);
         Feel.appear(undoBar);
         undoBar.announceForAccessibility(text + ". " + getString(R.string.undo));
