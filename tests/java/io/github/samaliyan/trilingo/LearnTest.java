@@ -855,6 +855,10 @@ public final class LearnTest {
         eq(Arrays.asList("I'd have gone", "I would have gone"), Exercises.variants("I'd have gone", Lang.EN), "would have, never had have");
         eq(Arrays.asList("he's married", "he is married"), Exercises.variants("he's married", Lang.EN), "married is no action here");
         eq(Arrays.asList("I'd never seen", "I had never seen"), Exercises.variants("I'd never seen", Lang.EN), "had");
+        String[][] tags = {{"isn't it", "is it not"}, {"didn't they", "did they not"}, {"aren't I", "am I not"}, {"won't you", "will you not"}, {"can't he", "can he not"}};
+        for (String[] t : tags) eq(Arrays.asList(t), Exercises.variants(t[0], Lang.EN), "a tag written out: the subject comes before not");
+        ok(Exercises.variants("would have gone", Lang.EN).contains("would've gone") && Exercises.variants("would've gone", Lang.EN).contains("would have gone"), "would've");
+        ok(Exercises.variants("must have", Lang.EN).equals(Arrays.asList("must have")), "have alone is not shortened");
         eq(Arrays.asList("the dog's"), Exercises.variants("the dog's", Lang.EN), "a genitive is no short form");
         eq(Arrays.asList("is not allowed", "isn't allowed"), Exercises.variants("is not allowed", Lang.EN), "the short form of a long one");
         eq(Arrays.asList("I am not tired", "I'm not tired"), Exercises.variants("I am not tired", Lang.EN), "I'm");

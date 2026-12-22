@@ -68,6 +68,8 @@ final class Grammar {
         final List<String[]> markedTable = new ArrayList<>();
         /** Every table of the lesson in order, plain and as written: the first is {@link #table} / {@link #markedTable}. */
         final List<List<String[]>> tables = new ArrayList<>(), markedTables = new ArrayList<>();
+        /** Its wrong sentences, other right answers and hints ({@link #practice}). */
+        PracticeData.Extra practice = PracticeData.NONE;
         int order;                                     // position in its file (lessons keep the author's order)
 
         String title(Lang l) {
@@ -107,6 +109,15 @@ final class Grammar {
             c = Integer.compare(a.levelIndex(), b.levelIndex());
             return c != 0 ? c : Integer.compare(a.order, b.order);
         });
+    }
+
+    /** Gives the lessons what their exercises need besides the text ({@link PracticeData#parse}). */
+    Grammar practice(Map<String, PracticeData.Extra> data) {
+        for (Map.Entry<String, PracticeData.Extra> e : data.entrySet()) {
+            Lesson l = byId.get(e.getKey());
+            if (l != null) l.practice = e.getValue();
+        }
+        return this;
     }
 
     List<Lesson> all() {

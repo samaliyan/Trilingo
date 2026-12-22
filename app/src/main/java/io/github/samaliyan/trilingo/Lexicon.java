@@ -237,6 +237,9 @@ final class Lexicon {
         return grammar;
     }
 
+    /** The files of assets/practice ({@link PracticeData}). */
+    static final String[] PRACTICE = {"de_A1", "de_A2", "de_B1", "de_B2_C1", "en_A1", "en_A2", "en_B1", "en_B2_C1"};
+
     private static Grammar readGrammar(AssetManager am) {
         List<Grammar.Lesson> all = new ArrayList<>();
         String[] files;
@@ -257,7 +260,12 @@ final class Lexicon {
             }
         }
         try {
-            return new Grammar(all);
+            Grammar g = new Grammar(all);
+            for (String f : PRACTICE) {
+                Map<String, PracticeData.Extra> data = read(() -> PracticeData.parse(am.open("practice/" + f + ".txt")));
+                if (data != null) g.practice(data);
+            }
+            return g;
         } catch (RuntimeException e) {
             return new Grammar(new ArrayList<>());
         }

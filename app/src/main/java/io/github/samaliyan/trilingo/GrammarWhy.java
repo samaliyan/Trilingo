@@ -50,6 +50,7 @@ final class GrammarWhy {
     static String of(Exercises.Question q, String given, Lang in) {
         if (q == null || q.type != Exercises.Question.CHOICE || q.explain.isEmpty()) return null;
         if (MISTAKE_PROMPT.equals(q.prompt)) {
+            if (!q.why.isEmpty()) return q.why.get(in);
             String own = given == null ? null : q.reason(q.options.indexOf(given));
             return reason(own != null ? own : q.explain, in);
         }

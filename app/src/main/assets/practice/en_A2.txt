@@ -1,0 +1,1088 @@
+# en_A2: what the exercises of these lessons need besides the text. Format: PracticeData.java
+
+=== en-past-simple
+right: We visited our grandparents last summer. | تابستان گذشته به دیدن پدربزرگ و مادربزرگمان رفتیم.
+wrong: We visit our grandparents last summer.
+wrong: We did visited our grandparents last summer.
+why.fa: تابستان گذشته تمام شده است. فعل باقاعده در گذشته ed می‌گیرد و did لازم نیست.
+why.en: Last summer is over, so the regular verb takes -ed, without did.
+why.de: Last summer ist vorbei, also bekommt das regelmäßige Verb -ed, ohne did.
+
+right: I didn't sleep well last night. | دیشب خوب نخوابیدم.
+wrong: I didn't slept well last night.
+wrong: I not slept well last night.
+why.fa: در منفی، didn't خودش گذشته را نشان می‌دهد و فعل اصلی ساده می‌ماند: sleep.
+why.en: In the negative didn't already shows the past, so the verb stays in the base form: sleep.
+why.de: Bei der Verneinung zeigt didn't schon die Vergangenheit; das Verb bleibt in der Grundform: sleep.
+
+right: What did you eat for lunch? | ناهار چه خوردی؟
+wrong: What did you ate for lunch?
+wrong: What did you eaten for lunch?
+why.fa: در سؤال، بعد از did فاعل و فعل ساده می‌آید: eat. شکل‌های ate و eaten بعد از did نمی‌آیند.
+why.en: A past question is did + subject + base verb: eat, not ate or eaten.
+why.de: Die Frage heißt did + Subjekt + Grundform: eat, nicht ate oder eaten.
+
+right: He studied law at university. | او در دانشگاه حقوق خواند.
+wrong: He studyed law at university.
+wrong: He studyd law at university.
+why.fa: وقتی قبل از y صامت است، y به ied تبدیل می‌شود: study → studied.
+why.en: After a consonant, y becomes -ied: study → studied.
+why.de: Nach einem Konsonanten wird y zu -ied: study → studied.
+
+right: My parents weren't angry with me. | پدر و مادرم از دستم عصبانی نبودند.
+wrong: My parents didn't angry with me.
+wrong: My parents didn't were angry with me.
+why.fa: گذشته‌ی be فعل کمکی did لازم ندارد. منفی آن wasn't یا weren't است.
+why.en: The past of be needs no did: the negative is wasn't or weren't.
+why.de: Die Vergangenheit von be braucht kein did: verneint heißt sie wasn't oder weren't.
+
+hint: I ___, had breakfast and left the house. | get up
+hint: I got up, ___ breakfast and left the house. | have
+hint: I got up, had breakfast and ___ the house. | leave
+hint: My grandfather ___ in a bank for thirty years. | work
+hint: She ___ me yesterday. | call
+hint: ___ you buy that jacket? | question word + do
+
+=== en-irregular-verbs
+right: She bought a new laptop yesterday. | دیروز یک لپ‌تاپ نو خرید.
+wrong: She buyed a new laptop yesterday.
+wrong: She did bought a new laptop yesterday.
+why.fa: فعل buy بی‌قاعده است و گذشته‌اش می‌شود bought. در جمله‌ی مثبت did لازم نیست.
+why.en: Buy is irregular: its past form is bought, and a positive sentence needs no did.
+why.de: Buy ist unregelmäßig: Die Vergangenheit heißt bought, und im bejahten Satz steht kein did.
+
+right: Have you eaten breakfast? | صبحانه خورده‌ای؟
+wrong: Have you ate breakfast?
+wrong: Have you eated breakfast?
+why.fa: بعد از have شکل سوم فعل می‌آید: eat – ate – eaten.
+why.en: After have comes the third form: eat – ate – eaten.
+why.de: Nach have steht die dritte Form: eat – ate – eaten.
+
+right: He wrote me a long letter. | نامه‌ی بلندی برایم نوشت.
+wrong: He writed me a long letter.
+wrong: He written me a long letter.
+why.fa: برای گذشته‌ی ساده شکل دوم می‌آید: wrote. شکل سوم (written) فعل کمکی have لازم دارد.
+why.en: The past simple uses the second form, wrote; the third form, written, needs have.
+why.de: Im past simple steht die zweite Form wrote; die dritte Form written braucht have.
+
+right: He didn't tell me his name. | اسمش را به من نگفت.
+wrong: He didn't told me his name.
+wrong: He didn't telled me his name.
+why.fa: بعد از didn't شکل اول فعل می‌آید: tell.
+why.en: After didn't comes the first form of the verb: tell.
+why.de: Nach didn't steht die erste Form des Verbs: tell.
+
+right: The train has already gone. | قطار دیگر رفته است.
+wrong: The train has already went.
+wrong: The train has already goed.
+why.fa: بعد از has شکل سوم می‌آید: go – went – gone.
+why.en: After has comes the third form: go – went – gone.
+why.de: Nach has steht die dritte Form: go – went – gone.
+
+=== en-past-continuous
+right: We were having dinner when the phone rang. | داشتیم شام می‌خوردیم که تلفن زنگ زد.
+wrong: We was having dinner when the phone rang.
+wrong: We having dinner when the phone rang.
+why.fa: این زمان دو قسمت دارد: was / were و فعل با ing. بعد از we شکل were می‌آید.
+why.en: This tense needs was / were plus the -ing form; with we it is were.
+why.de: Diese Zeit braucht was / were und die Form mit -ing; bei we heißt es were.
+
+right: He fell while he was running. | موقع دویدن زمین خورد.
+wrong: He fell while he running.
+wrong: He fell while he was run.
+why.fa: کاری را که در جریان بود، با was و فعل ing می‌گوییم: he was running.
+why.en: The action in progress takes was + verb with -ing: he was running.
+why.de: Die Handlung, die gerade lief, steht mit was + Verb mit -ing: he was running.
+
+right: What were you doing at nine o'clock? | ساعت نه داشتی چه کار می‌کردی؟
+wrong: What did you doing at nine o'clock?
+wrong: What were you do at nine o'clock?
+why.fa: سؤال را با were می‌سازیم، نه با did. فعل اصلی هم ing می‌گیرد.
+why.en: The question uses were, not did, and the verb keeps -ing.
+why.de: Die Frage steht mit were, nicht mit did, und das Verb behält -ing.
+
+right: The children weren't sleeping. They were playing. | بچه‌ها خواب نبودند، داشتند بازی می‌کردند.
+wrong: The children didn't sleeping. They were playing.
+wrong: The children not were sleeping. They were playing.
+why.fa: منفی این زمان را با wasn't / weren't و فعل با ing می‌سازیم، نه با didn't.
+why.en: The negative is wasn't / weren't + verb with -ing, not didn't.
+why.de: Verneint wird mit wasn't / weren't + Verb mit -ing, nicht mit didn't.
+
+right: I knew the answer, but I was shy. | جواب را می‌دانستم، ولی خجالت می‌کشیدم.
+wrong: I was knowing the answer, but I was shy.
+wrong: I was know the answer, but I was shy.
+why.fa: فعل know حالت را نشان می‌دهد و در گذشته هم استمراری نمی‌شود: I knew.
+why.en: Know is a state verb and is not continuous in the past either: I knew.
+why.de: Know ist ein Zustandsverb und steht auch in der Vergangenheit nicht in der Verlaufsform: I knew.
+
+hint: It ___ all day. | rain, -ing form
+hint: They ___ to the teacher. | listen
+hint: While she ___, she was listening to music. | drive, -ing form
+hint: While she was driving, she ___ to music. | listen, -ing form
+
+=== en-future
+right: Wait, I'll carry that for you. | صبر کن، من آن را برایت می‌برم.
+wrong: Wait, I'll to carry that for you.
+wrong: Wait, I'll carrying that for you.
+why.fa: برای پیشنهادی که همان لحظه می‌دهیم، will و فعل ساده می‌آید، بدون to و بدون ing.
+why.en: For an offer on the spot use will + base verb, without to or -ing.
+why.de: Für ein spontanes Angebot steht will + Grundform, ohne to und ohne -ing.
+
+right: We're going to paint the kitchen next week. | هفته‌ی آینده می‌خواهیم آشپزخانه را رنگ بزنیم.
+wrong: We're going paint the kitchen next week.
+wrong: We going to paint the kitchen next week.
+why.fa: برنامه را با am / is / are + going to + فعل می‌گوییم. هر سه قسمت لازم است.
+why.en: For a plan use am / is / are + going to + verb. You need all the parts.
+why.de: Für einen Plan steht am / is / are + going to + Verb. Man braucht alle Teile.
+
+right: It won't snow tomorrow. | فردا برف نمی‌بارد.
+wrong: It doesn't will snow tomorrow.
+wrong: It won't to snow tomorrow.
+why.fa: منفی will می‌شود won't و بعد از آن فعل ساده می‌آید، بدون doesn't و بدون to.
+why.en: The negative of will is won't + base verb, without doesn't and without to.
+why.de: Die Verneinung von will ist won't + Grundform, ohne doesn't und ohne to.
+
+right: Are you meeting Sara tonight? | امشب با سارا قرار داری؟
+wrong: Are you meet Sara tonight?
+wrong: Do you meeting Sara tonight?
+why.fa: قرار قطعی را با are و فعل با ing می‌گوییم. سؤال آن هم با are شروع می‌شود.
+why.en: A fixed arrangement takes are + -ing, and the question starts with are.
+why.de: Eine feste Verabredung steht mit are + -ing, und die Frage beginnt mit are.
+
+right: Shall I make some tea? | چای درست کنم؟
+wrong: Shall I to make some tea?
+wrong: Shall I making some tea?
+why.fa: بعد از shall فعل ساده می‌آید، بدون to و بدون ing.
+why.en: After shall comes the base verb, without to and without -ing.
+why.de: Nach shall steht die Grundform, ohne to und ohne -ing.
+
+also: Be careful! You're ___! | about to fall
+also: I don't think he ___ the exam. | is going to pass
+also: I think it ___ tomorrow. | is going to rain
+also: ___ I open the window? | Should
+also: ___ dinner with Ali on Friday. | We're going to have
+also: Are you ___ a new phone? | buying | planning to buy
+hint: Are you ___ a new phone? | plan: buy
+hint: Be careful! You're ___! | fall
+hint: Don't worry, I ___ anyone. | tell
+hint: I don't think he ___ the exam. | pass
+hint: I think it ___ tomorrow. | rain
+also: I'm ___ German next year. | learning | planning to learn
+hint: I'm ___ German next year. | plan: learn
+hint: The train ___ at 6:15. | leave, timetable
+also: ___ you with your bags. | Let me help
+hint: ___ you with your bags. | help, offer
+
+=== en-present-perfect
+right: I have never been to Japan. | تا حالا به ژاپن نرفته‌ام.
+wrong: I have never be to Japan.
+wrong: I haven't never been to Japan.
+why.fa: بعد از have شکل سوم فعل می‌آید: been. کلمه‌ی never خودش منفی است و haven't لازم ندارد.
+why.en: Use have + third form (been); never is already negative, so not haven't.
+why.de: Man nimmt have + dritte Form (been); never ist schon verneint, also kein haven't.
+
+right: She has already paid the bill. | صورت‌حساب را قبلاً پرداخت کرده است.
+wrong: She have already paid the bill.
+wrong: She has already pay the bill.
+why.fa: با she شکل has می‌آید و بعد از آن شکل سوم فعل: has paid.
+why.en: With she it is has, and then the third form of the verb: has paid.
+why.de: Bei she heißt es has, danach kommt die dritte Form: has paid.
+
+right: Have you lived here for a long time? | خیلی وقت است اینجا زندگی می‌کنی؟
+wrong: Have you lived here since a long time?
+wrong: Do you live here since a long time?
+why.fa: برای مدت for می‌گوییم. کاری که هنوز ادامه دارد، حال کامل لازم دارد، نه حال ساده.
+why.en: A length of time takes for, and what still goes on takes the present perfect.
+why.de: Eine Dauer steht mit for, und was noch andauert, steht im present perfect.
+
+right: I saw Reza yesterday. | دیروز رضا را دیدم.
+wrong: I have seen Reza yesterday.
+wrong: I have saw Reza yesterday.
+why.fa: با زمان تمام‌شده مثل yesterday گذشته‌ی ساده می‌آید، نه have.
+why.en: With a finished time like yesterday use the past simple, not have.
+why.de: Bei einer abgeschlossenen Zeit wie yesterday steht das past simple, nicht have.
+
+right: Has the bus come yet? | اتوبوس آمده است؟
+wrong: Has come the bus yet?
+wrong: Did the bus has come yet?
+why.fa: در سؤال، has قبل از فاعل می‌آید و شکل سوم بعد از فاعل. فعل کمکی did لازم نیست.
+why.en: In a question has goes before the subject and the third form after it; no did.
+why.de: In der Frage steht has vor dem Subjekt und die dritte Form danach; kein did.
+
+also: How long have you ___ in this city? | been living
+also: I've ___ Indian food. | not tried
+also: I've ___, thanks. | eaten | just eaten
+also: She ___ here since March. | has been working
+hint: I've ___ Indian food. | try
+hint: I've ___, thanks. | eat
+hint: Oh no, I ___ my wallet! | lose, present perfect
+
+=== en-comparatives
+right: My room is bigger than yours. | اتاق من از اتاق تو بزرگ‌تر است.
+wrong: My room is more bigger than yours.
+wrong: My room is bigger from yours.
+why.fa: شکل bigger خودش یعنی «بزرگ‌تر» و more لازم ندارد. «از» هم در مقایسه than است.
+why.en: Bigger is already the comparative, so no more; compare with than, not from.
+why.de: Bigger ist schon der Komparativ, also ohne more; verglichen wird mit than, nicht mit from.
+
+right: This exercise is easier than the last one. | این تمرین از قبلی آسان‌تر است.
+wrong: This exercise is easyer than the last one.
+wrong: This exercise is easier as the last one.
+why.fa: حرف y بعد از صامت به i تبدیل می‌شود: easier. در مقایسه هم than می‌گوییم، نه as.
+why.en: After a consonant y becomes i (easier), and we compare with than, not as.
+why.de: Nach einem Konsonanten wird y zu i (easier), und „als“ heißt hier than, nicht as.
+
+right: She is the youngest in our family. | او کوچک‌ترین عضو خانواده‌ی ماست.
+wrong: She is the most young in our family.
+wrong: She is the most youngest in our family.
+why.fa: صفت کوتاه est می‌گیرد: the youngest، بدون most.
+why.en: A short adjective takes -est: the youngest, without most.
+why.de: Ein kurzes Adjektiv bekommt -est: the youngest, ohne most.
+
+right: A taxi is more expensive than a bus. | تاکسی از اتوبوس گران‌تر است.
+wrong: A taxi is expensiver than a bus.
+wrong: A taxi is more expensive that a bus.
+why.fa: صفت بلند more می‌گیرد و بعد از آن than می‌آید، نه that.
+why.en: A long adjective takes more, and then than, not that.
+why.de: Ein langes Adjektiv steht mit more, danach than, nicht that.
+
+right: My coffee isn't as hot as yours. | قهوه‌ی من به داغی قهوه‌ی تو نیست.
+wrong: My coffee isn't as hot than yours.
+wrong: My coffee isn't as hotter as yours.
+why.fa: بین as … as صفت ساده می‌آید: as hot as.
+why.en: Between as … as the adjective stays simple: as hot as.
+why.de: Zwischen as … as steht das Adjektiv in der Grundform: as hot as.
+
+also: Damavand is ___ mountain in Iran. | the tallest
+also: German is ___ English. | harder than
+also: He isn't ___ his father. | so tall as
+also: It's ___ today. | much warmer | a lot hotter | a lot warmer | far hotter
+also: The train is ___ the plane. | not as expensive as | not so expensive as
+hint: The train is ___ the plane. | expensive
+
+=== en-adverbs-frequency
+right: We often eat fish on Fridays. | جمعه‌ها اغلب ماهی می‌خوریم.
+wrong: We eat often fish on Fridays.
+wrong: We on Fridays eat often fish.
+why.fa: قید تکرار قبل از فعل اصلی می‌آید: we often eat، نه بین فعل و مفعول.
+why.en: The frequency adverb goes before the main verb: we often eat, not between verb and object.
+why.de: Das Häufigkeitsadverb steht vor dem Vollverb: we often eat, nicht zwischen Verb und Objekt.
+
+right: Are you usually at home on Sundays? | یکشنبه‌ها معمولاً خانه‌ای؟
+wrong: Are usually you at home on Sundays?
+wrong: Do you usually at home on Sundays?
+why.fa: در سؤال با be اول are می‌آید، بعد فاعل و بعد usually. فعل کمکی do لازم نیست.
+why.en: With be the question order is are + subject + usually, without do.
+why.de: Bei be ist die Folge der Frage are + Subjekt + usually, ohne do.
+
+right: She never drinks milk. | او هیچ‌وقت شیر نمی‌خورد.
+wrong: She doesn't never drink milk.
+wrong: She never drink milk.
+why.fa: قید never خودش منفی است و doesn't لازم ندارد. فعل هم با she پسوند s می‌گیرد.
+why.en: Never is already negative, so no doesn't, and the verb takes -s with she.
+why.de: Never ist schon verneint, also kein doesn't, und das Verb bekommt bei she ein -s.
+
+right: I can never remember his name. | هیچ‌وقت اسمش یادم نمی‌آید.
+wrong: I can't never remember his name.
+wrong: I can remember never his name.
+why.fa: قید never بین can و فعل اصلی می‌آید. خودش منفی است، پس can را منفی نمی‌کنیم.
+why.en: Never goes between can and the main verb, and can stays positive.
+why.de: Never steht zwischen can und dem Vollverb, und can bleibt bejaht.
+
+right: I go to the dentist twice a year. | سالی دو بار پیش دندان‌پزشک می‌روم.
+wrong: I go to the dentist two time a year.
+wrong: I go to the dentist twice in year.
+why.fa: «سالی دو بار» در انگلیسی twice a year است. بعد از twice کلمه‌ی a می‌آید، نه in.
+why.en: For two times every year say twice a year: twice, then a, without in.
+why.de: Zweimal im Jahr heißt twice a year: twice und dann a, ohne in.
+
+also: I ___ drink coffee at night. | almost never | rarely | seldom
+also: I have ___ seen him so happy. | seldom | hardly ever
+also: She visits her parents ___. | two times a month
+also: They ___ tired after school. | are frequently
+also: We ___ eat meat. | usually don't | don't normally | normally don't
+also: We ___ eat out on Fridays. | occasionally
+hint: They ___ tired after school. | be + adverb
+
+=== en-adverbs
+right: He answered my questions politely. | مؤدبانه به سؤال‌هایم جواب داد.
+wrong: He answered my questions polite.
+wrong: He answered my questions with politely.
+why.fa: وقتی می‌گوییم کاری چطور انجام شد، قید لازم است: polite + ly = politely. قبل از آن with نمی‌آید.
+why.en: To say how somebody does something use the adverb: polite + ly = politely, without with.
+why.de: Um zu sagen, wie jemand etwas tut, braucht man das Adverb: polite + ly = politely, ohne with.
+
+right: You speak German very well. | خیلی خوب آلمانی حرف می‌زنی.
+wrong: You speak German very good.
+wrong: You speak very well German.
+why.fa: قیدِ good می‌شود well و جای آن بعد از مفعول است.
+why.en: The adverb of good is well, and it comes after the object.
+why.de: Das Adverb zu good ist well, und es steht nach dem Objekt.
+
+right: She closed the door quietly. | در را آهسته بست.
+wrong: She quiet closed the door.
+wrong: She closed quietly the door.
+why.fa: این قید به ly ختم می‌شود و بین فعل و مفعول نمی‌آید.
+why.en: The adverb of manner ends in -ly and does not go between verb and object.
+why.de: Das Adverb der Art endet auf -ly und steht nicht zwischen Verb und Objekt.
+
+right: They worked hard all day. | تمام روز سخت کار کردند.
+wrong: They worked hardly all day.
+wrong: They hard worked all day.
+why.fa: قیدِ hard خود hard است و بعد از فعل می‌آید. کلمه‌ی hardly یعنی «به‌زحمت، تقریباً نه».
+why.en: The adverb of hard is hard, after the verb; hardly means almost not.
+why.de: Das Adverb zu hard ist hard und steht nach dem Verb; hardly heißt „kaum“.
+
+right: This cake tastes good. | این کیک خوشمزه است.
+wrong: This cake tastes goodly.
+wrong: This cake is tastes good.
+why.fa: بعد از taste صفت می‌آید، نه قید. فعل be هم لازم نیست.
+why.en: After taste comes an adjective, not an adverb, and no extra be.
+why.de: Nach taste steht ein Adjektiv, kein Adverb, und kein zusätzliches be.
+
+also: He answered the question ___. | right | accurately | properly
+also: I can ___ hear you. | barely | scarcely | only just
+also: I don't feel ___ today. | good | very well
+also: Please drive ___. | cautiously | with care
+also: She drives ___. | really quickly | very fast
+also: The children played ___ in the garden. | cheerfully
+also: This soup tastes ___. | good | great | nice
+
+=== en-modals-obligation
+right: My sister has to wear a uniform. | خواهرم باید یونیفرم بپوشد.
+wrong: My sister have to wear a uniform.
+wrong: My sister has wear a uniform.
+why.fa: با she شکل has to می‌آید و to را نباید جا انداخت.
+why.en: With she it is has to, and to must not be left out.
+why.de: Bei she heißt es has to, und das to darf nicht fehlen.
+
+right: You must be quiet here. | اینجا باید ساکت باشی.
+wrong: You must to be quiet here.
+wrong: You must quiet here.
+why.fa: بعد از must فعل ساده بدون to می‌آید. قبل از صفت هم be لازم است.
+why.en: After must comes the base verb without to; an adjective needs be.
+why.de: Nach must steht die Grundform ohne to; ein Adjektiv braucht be.
+
+right: Do we have to buy a ticket? | باید بلیت بخریم؟
+wrong: Do we must buy a ticket?
+wrong: Do we have buy a ticket?
+why.fa: سؤال را با do و have to می‌سازیم. فعل must بعد از do نمی‌آید.
+why.en: The question is do + have to; must never follows do.
+why.de: Die Frage heißt do + have to; must steht nie nach do.
+
+right: We had to walk home yesterday. | دیروز مجبور شدیم پیاده به خانه برویم.
+wrong: We must walk home yesterday.
+wrong: We musted walk home yesterday.
+why.fa: فعل must شکل گذشته ندارد. اجبار در گذشته را با had to می‌گوییم.
+why.en: Must has no past form; for an obligation in the past use had to.
+why.de: Must hat keine Vergangenheitsform; für eine Pflicht in der Vergangenheit steht had to.
+
+right: He doesn't have to pay. | لازم نیست او پول بدهد.
+wrong: He don't have to pay.
+wrong: He doesn't has to pay.
+why.fa: «لازم نیست» برای he می‌شود doesn't have to. بعد از doesn't دیگر has نمی‌آید.
+why.en: For he, not necessary is doesn't have to; after doesn't use have, not has.
+why.de: Bei he heißt „nicht müssen“ doesn't have to; nach doesn't steht have, nicht has.
+
+also: I ___ get up early tomorrow. | will have to
+also: We ___ take a taxi. | are going to have to
+also: You ___ bring anything. | don't have to | needn't
+also: You ___ wear a seatbelt. | have to | need to | have got to
+hint: We ___ take a taxi. | have, future
+hint: You ___ park here. | must
+hint: You ___ use your phone during the exam. | must
+
+=== en-modals-advice
+right: You should see a dentist. | بهتر است پیش دندان‌پزشک بروی.
+wrong: You should to see a dentist.
+wrong: You should seeing a dentist.
+why.fa: بعد از should فعل ساده می‌آید، بدون to و بدون ing.
+why.en: After should comes the base verb, without to and without -ing.
+why.de: Nach should steht die Grundform, ohne to und ohne -ing.
+
+right: He shouldn't drive so fast. | بهتر است این‌قدر تند رانندگی نکند.
+wrong: He doesn't should drive so fast.
+wrong: He shouldn't drives so fast.
+why.fa: منفی should می‌شود shouldn't و doesn't لازم ندارد. فعل بعد از آن هم s نمی‌گیرد.
+why.en: The negative of should is shouldn't, without doesn't, and the verb takes no -s.
+why.de: Die Verneinung ist shouldn't, ohne doesn't, und das Verb bekommt kein -s.
+
+right: Should I call her now? | الان به او زنگ بزنم؟
+wrong: Do I should call her now?
+wrong: Should I to call her now?
+why.fa: در سؤال، should قبل از فاعل می‌آید. کلمه‌های do و to لازم نیستند.
+why.en: In a question should goes before the subject; no do and no to.
+why.de: In der Frage steht should vor dem Subjekt; kein do und kein to.
+
+right: You'd better take a jacket. | بهتر است کاپشن برداری.
+wrong: You'd better to take a jacket.
+wrong: You'd better taking a jacket.
+why.fa: بعد از had better فعل ساده می‌آید، بدون to.
+why.en: After had better comes the base verb without to.
+why.de: Nach had better steht die Grundform ohne to.
+
+right: We ought to leave soon. | بهتر است زود راه بیفتیم.
+wrong: We ought leaving soon.
+wrong: We are ought to leave soon.
+why.fa: بعد از ought، برخلاف should، کلمه‌ی to می‌آید. قبل از آن هم be نمی‌آید.
+why.en: Unlike should, ought is followed by to, and there is no be before it.
+why.de: Anders als should steht ought mit to, und davor kommt kein be.
+
+also: He ___ go to bed earlier. | ought to | had better
+also: I don't think you ___ buy that car. | ought to
+also: Should we ___ an umbrella? | bring
+also: The bus ___ be here in five minutes. | ought to | will probably
+also: What ___ I wear to the interview? | shall
+also: You ___ apologise. | should | had better
+also: You ___ drink more water. | ought to
+also: You ___ work so much. | ought not to | oughtn't to
+also: ___ leave now – it's getting dark. | We should | We ought to
+also: ___ we take an umbrella? | Shall
+
+=== en-reflexive
+right: The children dressed themselves. | بچه‌ها خودشان لباس پوشیدند.
+wrong: The children dressed theirselves.
+wrong: The children dressed themself.
+why.fa: برای چند نفر themselves می‌گوییم. این ضمیر به selves ختم می‌شود.
+why.en: For more than one person the form is themselves, with -selves.
+why.de: Bei mehreren Personen heißt es themselves, mit -selves.
+
+right: My sister and her friend help each other. | خواهرم و دوستش به هم کمک می‌کنند.
+wrong: My sister and her friend help each others.
+wrong: My sister and her friend help them each other.
+why.fa: «همدیگر» در انگلیسی each other است. این عبارت s نمی‌گیرد و ضمیر دیگری لازم ندارد.
+why.en: For a mutual action say each other; it has no -s and needs no other pronoun.
+why.de: „Einander“ heißt each other; es hat kein -s und braucht kein weiteres Pronomen.
+
+right: He cooks for himself. | او برای خودش آشپزی می‌کند.
+wrong: He cooks for hisself.
+wrong: He cooks for heself.
+why.fa: ضمیر انعکاسیِ he می‌شود himself، نه hisself.
+why.en: The reflexive form of he is himself, not hisself.
+why.de: Die Reflexivform von he ist himself, nicht hisself.
+
+right: I feel much better today. | امروز حالم خیلی بهتر است.
+wrong: I feel me much better today.
+wrong: I feel myself much better today.
+why.fa: فعل feel در انگلیسی ضمیر انعکاسی نمی‌گیرد. فقط می‌گوییم I feel better.
+why.en: Feel takes no reflexive pronoun in English: just I feel better.
+why.de: Feel steht im Englischen ohne Reflexivpronomen: nur I feel better.
+
+right: We made this table ourselves. | این میز را خودمان ساختیم.
+wrong: We made this table ourself.
+wrong: We made this table ourselfs.
+why.fa: «خودمان» در انگلیسی ourselves است، چون در جمع self به selves تبدیل می‌شود.
+why.en: With we the form is ourselves; in the plural -self becomes -selves.
+why.de: Bei we heißt es ourselves; im Plural wird -self zu -selves.
+
+also: I painted the room ___. | by myself
+also: My brother and I call ___ every week. | one another
+also: Please help ___ to some food. | yourself
+also: She lives ___. | alone | on her own
+also: The children can't do it ___. | alone | on their own | themselves
+also: We met ___ at university. | one another
+
+=== en-conjunctions
+right: Because I was tired, I went to bed early. | چون خسته بودم، زود رفتم بخوابم.
+wrong: Because I was tired, so I went to bed early.
+wrong: Because of I was tired, I went to bed early.
+why.fa: دو کلمه‌ی because و so با هم نمی‌آیند. قبل از جمله هم because می‌گوییم، نه because of.
+why.en: Because and so do not go together, and before a clause it is because, not because of.
+why.de: Because und so stehen nicht zusammen, und vor einem Satz heißt es because, nicht because of.
+
+right: Although it was cold, we went swimming. | با اینکه هوا سرد بود، رفتیم شنا.
+wrong: Although it was cold, but we went swimming.
+wrong: Although was it cold, we went swimming.
+why.fa: با although کلمه‌ی but نمی‌آید و ترتیب جمله عادی می‌ماند.
+why.en: With although there is no but, and the word order stays normal.
+why.de: Bei although steht kein but, und die Wortstellung bleibt normal.
+
+right: Call me before you leave. | قبل از رفتن به من زنگ بزن.
+wrong: Call me before you will leave.
+wrong: Call me before of you leave.
+why.fa: بعد از before آینده را با زمان حال می‌گوییم، نه با will. کلمه‌ی of هم لازم نیست.
+why.en: After before use the present for the future, not will, and no of.
+why.de: Nach before steht für die Zukunft das Präsens, nicht will, und kein of.
+
+right: We stayed inside because of the storm. | به خاطر طوفان بیرون نرفتیم.
+wrong: We stayed inside because from the storm.
+wrong: We stayed inside because of there was a storm.
+why.fa: قبل از اسم because of می‌گوییم و قبل از جمله فقط because.
+why.en: Before a noun use because of; before a clause just because.
+why.de: Vor einem Nomen steht because of, vor einem Satz nur because.
+
+right: She doesn't eat meat or fish. | او نه گوشت می‌خورد نه ماهی.
+wrong: She doesn't eat neither meat nor fish.
+wrong: She doesn't eat or meat or fish.
+why.fa: بعد از doesn't بین دو چیز or می‌آید. کلمه‌ی neither خودش منفی است و با doesn't نمی‌آید.
+why.en: After doesn't use or between two things; neither does not go with another negative.
+why.de: Nach doesn't steht zwischen zwei Dingen or; neither steht nicht mit einer weiteren Verneinung.
+
+also: I like tea, ___ my wife prefers coffee. | while | whereas
+also: I'll call you ___ I get home. | once
+also: It was raining, ___ we stayed at home. | and so
+also: She's learning German ___ she wants to study in Berlin. | as | since
+also: Wait here ___ I come back. | till
+also: We stayed at home ___ the rain. | due to | owing to | on account of
+also: ___ it was late, I took a taxi. | As | Since
+
+=== en-gerund-infinitive-basic
+right: I enjoy swimming in the sea. | از شنا کردن در دریا لذت می‌برم.
+wrong: I enjoy to swim in the sea.
+wrong: I enjoy swim in the sea.
+why.fa: بعد از enjoy فعل با ing می‌آید، نه با to.
+why.en: After enjoy comes the -ing form, not to.
+why.de: Nach enjoy steht die Form mit -ing, nicht to.
+
+right: They decided to sell their car. | تصمیم گرفتند ماشینشان را بفروشند.
+wrong: They decided selling their car.
+wrong: They decided sell their car.
+why.fa: بعد از decide فعل با to می‌آید.
+why.en: After decide comes to + verb.
+why.de: Nach decide steht to + Verb.
+
+right: Have you finished eating? | غذایت را تمام کردی؟
+wrong: Have you finished to eat?
+wrong: Have you finished eat?
+why.fa: بعد از finish فعل با ing می‌آید: finish eating.
+why.en: After finish comes the -ing form: finish eating.
+why.de: Nach finish steht die Form mit -ing: finish eating.
+
+right: I'd like to learn French. | دوست دارم فرانسوی یاد بگیرم.
+wrong: I'd like learn French.
+wrong: I'd like to learning French.
+why.fa: بعد از would like کلمه‌ی to و فعل ساده می‌آید.
+why.en: After would like comes to + base verb.
+why.de: Nach would like steht to + Grundform.
+
+right: We talked about moving to Italy. | درباره‌ی رفتن به ایتالیا حرف زدیم.
+wrong: We talked about to move to Italy.
+wrong: We talked about move to Italy.
+why.fa: بعد از حرف اضافه (about) فعل با ing می‌آید.
+why.en: After a preposition (about) the verb takes -ing.
+why.de: Nach einer Präposition (about) steht das Verb mit -ing.
+
+also: He ___ during the film. | kept on talking
+also: I'm thinking ___ my job. | of changing
+also: She ___ me. | promised she'd call
+hint: Do you ___ a few minutes? | mind, wait
+hint: Have you ___ the report? | finish, write
+hint: He ___ during the film. | keep, talk
+hint: I ___ for my friends. | enjoy, cook
+hint: I'm thinking ___ my job. | change
+hint: Let's ___ on Saturday. | go, shop
+hint: She ___ me. | promise, call
+hint: We ___ a house. | want, buy
+hint: Would you ___ with us? | like, come
+
+=== en-simple-vs-continuous
+right: This book belongs to me. | این کتاب مال من است.
+wrong: This book is belonging to me.
+wrong: This book is belong to me.
+why.fa: فعل belong حالت را نشان می‌دهد و استمراری نمی‌شود. فعل be هم لازم ندارد.
+why.en: Belong is a state verb: no -ing form and no be.
+why.de: Belong ist ein Zustandsverb: keine Verlaufsform und kein be.
+
+right: My father usually goes to work by bus. | پدرم معمولاً با اتوبوس سر کار می‌رود.
+wrong: My father usually going to work by bus.
+wrong: My father is usually go to work by bus.
+why.fa: برای عادت حال ساده می‌گوییم: usually goes، بدون is و بدون ing.
+why.en: A habit takes the present simple: usually goes, without is and without -ing.
+why.de: Eine Gewohnheit steht im present simple: usually goes, ohne is und ohne -ing.
+
+right: He is talking to his boss right now. | الان دارد با رئیسش حرف می‌زند.
+wrong: He talks to his boss right now.
+wrong: He talking to his boss right now.
+why.fa: کاری را که همین الان (right now) در جریان است، با is و فعل با ing می‌گوییم.
+why.en: What is happening right now takes the continuous: is + -ing.
+why.de: Was gerade jetzt (right now) passiert, steht in der Verlaufsform: is + -ing.
+
+right: Do you know my cousin? | پسرخاله‌ام را می‌شناسی؟
+wrong: Are you knowing my cousin?
+wrong: Are you know my cousin?
+why.fa: فعل know حالت را نشان می‌دهد. پس سؤالش را با do می‌سازیم، نه با are و ing.
+why.en: Know is a state verb, so the question uses do, not are and -ing.
+why.de: Know ist ein Zustandsverb, also steht die Frage mit do, nicht mit are und -ing.
+
+right: What do you do? – I'm a nurse. | شغلت چیست؟ – پرستارم.
+wrong: What are you do? – I'm a nurse.
+wrong: What do you doing? – I'm a nurse.
+why.fa: شغل را با حال ساده می‌پرسیم: do، بعد فاعل و بعد فعل ساده.
+why.en: We ask about a job in the present simple: do + subject + base verb.
+why.de: Nach dem Beruf fragt man im present simple: do + Subjekt + Grundform.
+
+hint: I ___ this word. | understand
+hint: Water ___ at 100 degrees. | boil
+
+=== en-past-simple-vs-present-perfect
+right: I finished the book last night. | دیشب کتاب را تمام کردم.
+wrong: I have finished the book last night.
+wrong: I've finish the book last night.
+why.fa: عبارت last night زمان تمام‌شده را نشان می‌دهد. پس گذشته‌ی ساده می‌گوییم، نه have.
+why.en: Last night is a finished time, so use the past simple, not have.
+why.de: Last night ist eine abgeschlossene Zeit, also past simple, nicht have.
+
+right: We have lived here since 2010. | از سال ۲۰۱۰ اینجا زندگی می‌کنیم.
+wrong: We live here since 2010.
+wrong: We have lived here for 2010.
+why.fa: این وضعیت هنوز ادامه دارد، پس have lived درست است. برای نقطه‌ی شروع since می‌آید، نه for.
+why.en: It still goes on, so have lived; a starting point takes since, not for.
+why.de: Es dauert noch an, also have lived; ein Anfangspunkt steht mit since, nicht mit for.
+
+right: She moved here two years ago. | دو سال پیش به اینجا آمد.
+wrong: She has moved here two years ago.
+wrong: She moved here before two years.
+why.fa: «دو سال پیش» می‌شود two years ago و با گذشته‌ی ساده می‌آید.
+why.en: Two years ago says when it happened and goes with the past simple.
+why.de: „Vor zwei Jahren“ heißt two years ago und steht mit dem past simple.
+
+right: When did they get married? | کی ازدواج کردند؟
+wrong: When have they got married?
+wrong: When did they got married?
+why.fa: زمانِ یک اتفاق گذشته را با did و فعل ساده می‌پرسیم، نه با have.
+why.en: To ask when something happened use did + base verb, not have.
+why.de: Fragt man, wann etwas passiert ist, steht did + Grundform, nicht have.
+
+right: He hasn't answered my message yet. | هنوز جواب پیامم را نداده است.
+wrong: He hasn't answered yet my message.
+wrong: He hasn't answer my message yet.
+why.fa: کلمه‌ی yet معمولاً آخر جمله‌ی منفی می‌آید. بعد از hasn't هم شکل سوم فعل لازم است.
+why.en: Yet normally goes at the end of a negative, and after hasn't comes the third form.
+why.de: Yet steht normalerweise am Ende der Verneinung, und nach hasn't kommt die dritte Form.
+
+also: Have you ___ to Kish? – Yes, I went there last year. | been
+also: Have you eaten ___? | already
+also: I ___ here for six months. | have been working
+also: I ___ my homework. | just finished
+also: I've ___ the sea. | not seen
+also: The bus ___. | has left | already left
+
+=== en-too-enough
+right: The tea is too hot for the children. | چای برای بچه‌ها زیادی داغ است.
+wrong: The tea is too much hot for the children.
+wrong: The tea is too very hot for the children.
+why.fa: قبل از صفت فقط too می‌آید. عبارت too much قبل از اسم می‌آید.
+why.en: Before an adjective use only too; too much goes before a noun.
+why.de: Vor einem Adjektiv steht nur too; too much steht vor einem Nomen.
+
+right: He isn't tall enough to reach the shelf. | قدش به قفسه نمی‌رسد.
+wrong: He isn't enough tall to reach the shelf.
+wrong: He isn't tall enough reach the shelf.
+why.fa: کلمه‌ی enough بعد از صفت می‌آید و بعد از آن to + فعل.
+why.en: Enough comes after the adjective, and then to + verb.
+why.de: Enough steht nach dem Adjektiv, danach to + Verb.
+
+right: There isn't enough bread for everyone. | نان برای همه به اندازه‌ی کافی نیست.
+wrong: There isn't enough of bread for everyone.
+wrong: There isn't enough breads for everyone.
+why.fa: کلمه‌ی enough مستقیم قبل از اسم می‌آید، بدون of. اسم bread هم جمع بسته نمی‌شود.
+why.en: Enough goes directly before the noun, without of; bread has no plural here.
+why.de: Enough steht direkt vor dem Nomen, ohne of; bread hat hier keinen Plural.
+
+right: You eat too much chocolate. | زیادی شکلات می‌خوری.
+wrong: You eat too many chocolate.
+wrong: You eat too chocolate.
+why.fa: اسم chocolate اینجا غیرقابل‌شمارش است و too much می‌گیرد. کلمه‌ی too به‌تنهایی قبل از اسم نمی‌آید.
+why.en: Chocolate is uncountable here and takes too much; too alone does not go before a noun.
+why.de: Chocolate ist hier unzählbar und steht mit too much; too allein steht nicht vor einem Nomen.
+
+right: I have too many emails today. | امروز ایمیل‌هایم بیش از حد زیاد است.
+wrong: I have too much emails today.
+wrong: I have too emails today.
+why.fa: قبل از اسم جمع too many می‌گوییم.
+why.en: With a plural noun use too many.
+why.de: Bei einem Nomen im Plural steht too many.
+
+also: He didn't study ___. | enough | well enough
+also: You're walking ___! | too quickly
+hint: There were ___ at the party. | people
+
+=== en-so-such
+right: My neighbour is so friendly. | همسایه‌ام خیلی مهربان است.
+wrong: My neighbour is such friendly.
+wrong: My neighbour is such a friendly.
+why.fa: وقتی بعد از صفت اسمی نیست، so می‌گوییم، نه such.
+why.en: With an adjective alone, without a noun, use so, not such.
+why.de: Steht das Adjektiv allein, ohne Nomen, nimmt man so, nicht such.
+
+right: They have such a nice house. | خانه‌ی خیلی قشنگی دارند.
+wrong: They have so a nice house.
+wrong: They have a such nice house.
+why.fa: قبل از صفت و اسم such می‌آید. حرف a هم بعد از such است: such a nice house.
+why.en: Before adjective + noun use such, and a comes after it: such a nice house.
+why.de: Vor Adjektiv + Nomen steht such, und a kommt danach: such a nice house.
+
+right: We had such good weather on holiday. | در سفر هوای خیلی خوبی داشتیم.
+wrong: We had such a good weather on holiday.
+wrong: We had so good weather on holiday.
+why.fa: کلمه‌ی weather غیرقابل‌شمارش است. پس such بدون a می‌آید.
+why.en: Weather is uncountable: such without a.
+why.de: Weather ist unzählbar: such ohne a.
+
+right: The bag was so heavy that I couldn't lift it. | کیف آن‌قدر سنگین بود که نتوانستم بلندش کنم.
+wrong: The bag was such heavy that I couldn't lift it.
+wrong: The bag was so heavy as I couldn't lift it.
+why.fa: «آن‌قدر … که» با صفت می‌شود so … that.
+why.en: For a result after an adjective use so … that.
+why.de: „So … dass“ heißt nach einem Adjektiv so … that.
+
+right: Why do you have so many shoes? | چرا این‌قدر کفش داری؟
+wrong: Why do you have so much shoes?
+wrong: Why do you have such many shoes?
+why.fa: قبل از many کلمه‌ی so می‌آید. اسم shoes جمع است، پس many می‌گوییم، نه much.
+why.en: Before many use so, and shoes is plural, so many, not much.
+why.de: Vor many steht so, und shoes ist Plural, also many, nicht much.
+
+also: She speaks ___ that I can't understand her. | so fast
+also: The film was ___ I fell asleep. | so boring
+also: Why are you ___? | so mad
+hint: I'm ___ today. | not "very"
+hint: It was ___ beautiful day. | not "very"
+hint: Thank you ___! | not "very"
+hint: There were ___ cars on the road. | not "a lot of"
+hint: They are ___ friendly people. | not "very"
+hint: We had ___ terrible weather in Rasht. | not "very"
+
+=== en-ed-ing-adjectives
+right: I'm interested in cooking. | به آشپزی علاقه دارم.
+wrong: I'm interesting in cooking.
+wrong: I'm interest in cooking.
+why.fa: حس آدم را با صفت ed می‌گوییم: I'm interested in …
+why.en: How a person feels takes -ed: I'm interested in …
+why.de: Was eine Person fühlt, steht mit -ed: I'm interested in …
+
+right: The book was very interesting. | کتاب خیلی جالب بود.
+wrong: The book was very interested.
+wrong: The book was very interest.
+why.fa: کتاب حسی ندارد. چیزی که حسی را به وجود می‌آورد، صفت ing می‌گیرد.
+why.en: A book has no feelings; the thing that causes the feeling takes -ing.
+why.de: Ein Buch fühlt nichts; was das Gefühl auslöst, steht mit -ing.
+
+right: This news is surprising. | این خبر تعجب‌آور است.
+wrong: This news is surprised.
+wrong: This news is surprise.
+why.fa: خبر علت تعجب است، پس surprising می‌گوییم. آدمی که تعجب می‌کند surprised است.
+why.en: The news causes the surprise, so surprising; the person is surprised.
+why.de: Die Nachricht löst die Überraschung aus, also surprising; die Person ist surprised.
+
+right: We were excited about the party. | برای مهمانی هیجان‌زده بودیم.
+wrong: We were exciting about the party.
+wrong: We were excite about the party.
+why.fa: این جمله حس ما را می‌گوید، پس صفت ed می‌گیرد: excited about.
+why.en: It says how we felt, so the -ed adjective: excited about.
+why.de: Es sagt, wie wir uns fühlten, also das Adjektiv mit -ed: excited about.
+
+right: I was shocked by the price. | از قیمتش شوکه شدم.
+wrong: I was shocking by the price.
+wrong: I was shock by the price.
+why.fa: قیمت علت است و من آن حس را دارم، پس shocked می‌گوییم.
+why.en: The price is the cause and I have the feeling, so shocked.
+why.de: Der Preis ist die Ursache und ich habe das Gefühl, also shocked.
+
+also: This TV programme is really ___. | dull
+also: Working at night is ___. | exhausting
+
+=== en-make-do
+right: I have to do my homework first. | اول باید تکالیفم را انجام بدهم.
+wrong: I have to make my homework first.
+wrong: I have to do my homeworks first.
+why.fa: با homework فعل do می‌آید. اسم homework هم جمع بسته نمی‌شود.
+why.en: Homework goes with do, and it has no plural.
+why.de: Homework steht mit do und hat keinen Plural.
+
+right: Everybody makes mistakes. | همه اشتباه می‌کنند.
+wrong: Everybody does mistakes.
+wrong: Everybody make mistakes.
+why.fa: با mistake فعل make می‌آید. کلمه‌ی everybody هم فعل مفرد می‌گیرد.
+why.en: Mistake goes with make, and everybody takes a singular verb.
+why.de: Mistake steht mit make, und everybody hat ein Verb im Singular.
+
+right: Who does the housework in your family? | در خانواده‌ی شما کارهای خانه را چه کسی انجام می‌دهد؟
+wrong: Who makes the housework in your family?
+wrong: Who do the housework in your family?
+why.fa: برای کار و وظیفه do می‌گوییم. کلمه‌ی who هم فعل مفرد می‌گیرد: who does.
+why.en: Work and tasks take do, and who takes a singular verb: who does.
+why.de: Arbeit und Aufgaben stehen mit do, und who hat ein Verb im Singular: who does.
+
+right: She makes friends easily. | او راحت دوست پیدا می‌کند.
+wrong: She does friends easily.
+wrong: She makes friend easily.
+why.fa: «دوست پیدا کردن» در انگلیسی make friends است. در این ترکیب friends با s جمع می‌آید.
+why.en: The phrase is make friends, with make and with plural -s.
+why.de: Es heißt make friends, mit make und mit Plural-s.
+
+right: We did our best. | نهایت تلاشمان را کردیم.
+wrong: We made our best.
+wrong: We did our better.
+why.fa: عبارت do your best یک ترکیب ثابت است و با make گفته نمی‌شود.
+why.en: This is a fixed phrase: do your best, not make.
+why.de: Das ist eine feste Verbindung: do your best, nicht make.
+
+also: We need to ___ a decision today. | take | reach
+hint: Have you ___ your homework? | make / do
+hint: He ___ good money as a dentist. | make / do
+hint: I ___ a lot of mistakes in the test. | make / do
+hint: She ___ yoga every morning. | make / do
+hint: What are you ___ this weekend? | make / do
+skip: What ___ you doing this weekend?
+
+=== en-say-tell
+right: She told me her name. | اسمش را به من گفت.
+wrong: She said me her name.
+wrong: She told to me her name.
+why.fa: وقتی شخص را می‌گوییم، فعل tell است و شخص بدون to بعد از آن می‌آید: told me.
+why.en: With a person use tell, and the person follows without to: told me.
+why.de: Mit einer Person steht tell, und die Person folgt ohne to: told me.
+
+right: He said that he was hungry. | گفت که گرسنه است.
+wrong: He told that he was hungry.
+wrong: He said me that he was hungry.
+why.fa: وقتی نمی‌گوییم حرف را به چه کسی زده است، said درست است. بعد از told همیشه یک شخص لازم است.
+why.en: If the listener is not named, use said; told needs a person here.
+why.de: Wird der Zuhörer nicht genannt, steht said; told braucht hier eine Person.
+
+right: Can you tell me the time? | می‌توانی بگویی ساعت چند است؟
+wrong: Can you say me the time?
+wrong: Can you tell to me the time?
+why.fa: بعد از tell شخص مستقیم می‌آید. عبارت say me درست نیست.
+why.en: After tell the person comes directly; say me is not possible.
+why.de: Nach tell steht die Person direkt; say me ist nicht möglich.
+
+right: What did she say to you? | به تو چه گفت؟
+wrong: What did she say you?
+wrong: What did she said to you?
+why.fa: بعد از say شخص با to می‌آید: say to you. بعد از did هم فعل ساده می‌ماند.
+why.en: After say the person needs to (say to you), and after did the verb stays in the base form.
+why.de: Nach say steht die Person mit to (say to you), und nach did steht die Grundform.
+
+right: Mum told us to wait outside. | مامان به ما گفت بیرون منتظر بمانیم.
+wrong: Mum said us to wait outside.
+wrong: Mum told to us to wait outside.
+why.fa: دستور یا خواسته را با tell + شخص + to + فعل می‌گوییم.
+why.en: For an order or request use tell + person + to + verb.
+why.de: Für eine Aufforderung steht tell + Person + to + Verb.
+
+also: Please ___ the truth. | speak
+hint: He ___ us a funny story. | say / tell
+hint: I ___ her not to worry. | say / tell
+hint: She ___ goodbye and left. | say / tell
+hint: The teacher ___ us to open our books. | say / tell
+
+=== en-quantifiers
+right: I only have a few minutes. | فقط چند دقیقه وقت دارم.
+wrong: I only have a little minutes.
+wrong: I only have a few minute.
+why.fa: کلمه‌ی minutes جمع و قابل‌شمارش است، پس a few می‌گوییم، نه a little.
+why.en: Minutes are countable and plural, so use a few, not a little.
+why.de: Minuten sind zählbar und stehen im Plural, also a few, nicht a little.
+
+right: Add a little salt to the soup. | کمی نمک به سوپ اضافه کن.
+wrong: Add a few salt to the soup.
+wrong: Add a little of salt to the soup.
+why.fa: نمک غیرقابل‌شمارش است، پس می‌گوییم a little salt، بدون of.
+why.en: Salt is uncountable: a little salt, without of.
+why.de: Salz ist unzählbar: a little salt, ohne of.
+
+right: There were a lot of people on the bus. | در اتوبوس آدم‌های زیادی بودند.
+wrong: There were a lot people on the bus.
+wrong: There were much people on the bus.
+why.fa: قبل از اسم همیشه a lot of می‌گوییم، با of. کلمه‌ی much با اسم جمع نمی‌آید.
+why.en: Before a noun it is a lot of, and much does not go with a plural.
+why.de: Vor einem Nomen heißt es a lot of, und much steht nicht beim Plural.
+
+right: How many languages do you speak? | چند زبان بلدی؟
+wrong: How much languages do you speak?
+wrong: How many language do you speak?
+why.fa: تعداد چیزهای قابل‌شمارش را با how many و اسم جمع می‌پرسیم.
+why.en: For things you can count use how many + plural noun.
+why.de: Bei Zählbarem steht how many + Nomen im Plural.
+
+right: There is very little traffic today. | امروز ترافیک خیلی کم است.
+wrong: There is very few traffic today.
+wrong: There are very little traffic today.
+why.fa: کلمه‌ی traffic غیرقابل‌شمارش است. پس little می‌گیرد و فعلش مفرد است: is.
+why.en: Traffic is uncountable: little, and a singular verb, is.
+why.de: Traffic ist unzählbar: little und das Verb im Singular, is.
+
+also: Could I have ___ sugar in my tea? | some | a bit of
+also: Don't worry, we have ___ food. | enough
+also: I speak ___ German. | a bit of | some
+also: I've been to Germany ___ times. | a few | quite a few
+also: I've got ___ questions. | some | several | a couple of
+also: She has ___ friends in Shiraz. | many | lots of | plenty of
+also: There isn't ___ milk in the fridge. | a lot of
+also: ___ people know about this place. | Very few | Not many | Only a few
+
+=== en-future-time-clauses
+right: We'll eat when Dad comes home. | وقتی بابا بیاید خانه، غذا می‌خوریم.
+wrong: We'll eat when Dad will come home.
+wrong: We'll eat when Dad come home.
+why.fa: بعد از when برای آینده حال ساده می‌آید، نه will: Dad comes.
+why.en: After when the future takes the present simple, not will: Dad comes.
+why.de: Nach when steht für die Zukunft das present simple, nicht will: Dad comes.
+
+right: As soon as I finish work, I'll call you. | به محض اینکه کارم تمام شود، به تو زنگ می‌زنم.
+wrong: As soon as I will finish work, I'll call you.
+wrong: As soon I finish work, I'll call you.
+why.fa: «به محض اینکه» در انگلیسی سه کلمه است: as soon as. بعد از آن will نمی‌آید.
+why.en: The phrase is as soon as, with as twice, and no will after it.
+why.de: Es heißt as soon as, mit zweimal as, und danach kein will.
+
+right: Brush your teeth before you go to bed. | قبل از خواب مسواک بزن.
+wrong: Brush your teeth before you will go to bed.
+wrong: Brush your teeth before you going to bed.
+why.fa: بعد از before و فاعل، فعل حال ساده می‌آید.
+why.en: After before + subject the verb is in the present simple.
+why.de: Nach before + Subjekt steht das Verb im present simple.
+
+right: He'll stay with us until he finds a flat. | تا خانه پیدا کند، پیش ما می‌ماند.
+wrong: He'll stay with us until he will find a flat.
+wrong: He'll stay with us until he find a flat.
+why.fa: بعد از until هم will نمی‌آید. فعل با he پسوند s می‌گیرد: he finds.
+why.en: After until there is no will either: he finds, with -s.
+why.de: Auch nach until steht kein will: he finds, mit -s.
+
+right: When you see Nina, give her this letter. | وقتی نینا را دیدی، این نامه را به او بده.
+wrong: When you will see Nina, give her this letter.
+wrong: When you seeing Nina, give her this letter.
+why.fa: بعد از when حال ساده می‌آید، حتی وقتی منظور آینده است.
+why.en: After when use the present simple, even when you mean the future.
+why.de: Nach when steht das present simple, auch wenn die Zukunft gemeint ist.
+
+also: After we ___, we'll go for a walk. | have eaten
+also: As soon as I ___, I'll text you. | get there | have arrived
+also: Call me ___ you hear any news. | once | the moment | the minute
+also: Don't open the door ___ I tell you. | till
+also: Don't open the door until I ___ you. | have told
+also: I'll lend you the book ___ I've read it. | once | after
+also: I'll send you a message when the film ___. | finishes | is over | has finished | has ended
+also: Please turn off the lights before you ___. | go
+also: We'll wait here ___ the rain stops. | till
+also: We'll wait here until the rain ___. | has stopped
+also: When I ___ school, I'm going to study medicine. | leave | have finished
+also: ___ I arrive, I'll text you. | Once | The moment | The minute
+also: ___ I finish school, I'm going to study medicine. | Once | After
+also: ___ we eat, we'll go for a walk. | Once
+
+=== en-adjective-prepositions
+right: I'm afraid of spiders. | از عنکبوت می‌ترسم.
+wrong: I'm afraid from spiders.
+wrong: I'm afraid spiders.
+why.fa: «ترسیدن از» در انگلیسی afraid of است، نه afraid from.
+why.en: The preposition after afraid is of, not from.
+why.de: Nach afraid steht of, nicht from.
+
+right: She's married to a pilot. | با یک خلبان ازدواج کرده است.
+wrong: She's married with a pilot.
+wrong: She's married from a pilot.
+why.fa: در فارسی می‌گوییم «ازدواج با»، ولی بعد از married حرف اضافه‌ی to می‌آید.
+why.en: The preposition after married is to, not with as in Persian.
+why.de: Nach married steht to, nicht with wie im Persischen oder Deutschen.
+
+right: He's very good at playing chess. | خیلی خوب شطرنج بازی می‌کند.
+wrong: He's very good at play chess.
+wrong: He's very good in play chess.
+why.fa: صفت good در این معنا at می‌گیرد. بعد از حرف اضافه هم فعل با ing می‌آید: good at playing.
+why.en: It is good at, and after a preposition the verb takes -ing: good at playing.
+why.de: Es heißt good at, und nach einer Präposition steht das Verb mit -ing: good at playing.
+
+right: Are you interested in old films? | به فیلم‌های قدیمی علاقه داری؟
+wrong: Are you interested to old films?
+wrong: Are you interested for old films?
+why.fa: بعد از interested حرف اضافه‌ی in می‌آید، نه to.
+why.en: The preposition after interested is in, not to.
+why.de: Nach interested steht in, nicht to oder for.
+
+right: My parents are proud of me. | پدر و مادرم به من افتخار می‌کنند.
+wrong: My parents are proud to me.
+wrong: My parents are proud from me.
+why.fa: «افتخار کردن به» در انگلیسی proud of است.
+why.en: The preposition after proud is of.
+why.de: Nach proud steht of: „stolz auf“ heißt proud of.
+
+also: I'm ___ the dark. | scared of | frightened of
+also: I'm ___ waiting. | sick of | fed up with
+also: My life now is very ___ before. | different to | different than
+also: Why are you ___ me? | angry at | mad at | cross with
+also: Yazd is ___ its old houses. | known for | well known for | well-known for
+
+=== en-indefinite-pronouns
+right: I don't know anybody here. | اینجا کسی را نمی‌شناسم.
+wrong: I don't know nobody here.
+wrong: I know anybody here.
+why.fa: بعد از فعل منفی anybody می‌آید. کلمه‌ی nobody خودش منفی است و دو منفی با هم نمی‌آیند.
+why.en: After a negative verb use anybody; nobody is already negative, and two negatives do not go together.
+why.de: Nach einem verneinten Verb steht anybody; nobody ist schon verneint, und doppelt verneint man nicht.
+
+right: Everyone knows this song. | همه این آهنگ را بلدند.
+wrong: Everyone know this song.
+wrong: All knows this song.
+why.fa: «همه» در انگلیسی everyone است و فعلش مفرد می‌آید: knows.
+why.en: For all people say everyone, with a singular verb: knows.
+why.de: „Alle“ heißt hier everyone, mit dem Verb im Singular: knows.
+
+right: Nobody called you today. | امروز کسی به تو زنگ نزد.
+wrong: Nobody not called you today.
+wrong: Anybody didn't call you today.
+why.fa: فاعلِ منفی nobody است و فعلش مثبت می‌ماند. کلمه‌ی anybody فاعل جمله‌ی منفی نمی‌شود.
+why.en: As a negative subject use nobody with a positive verb; anybody cannot start such a sentence.
+why.de: Als verneintes Subjekt steht nobody mit bejahtem Verb; anybody kann so einen Satz nicht beginnen.
+
+right: I want to eat something sweet. | می‌خواهم یک چیز شیرین بخورم.
+wrong: I want to eat something of sweet.
+wrong: I want to eat sweet something.
+why.fa: صفت بعد از something می‌آید، بدون of.
+why.en: The adjective comes after something, without of.
+why.de: Das Adjektiv steht nach something, ohne of.
+
+right: There isn't anything in the box. | چیزی در جعبه نیست.
+wrong: There isn't nothing in the box.
+wrong: There is anything in the box.
+why.fa: یا می‌گوییم isn't … anything یا is … nothing. دو منفی با هم نمی‌آیند.
+why.en: Say either isn't … anything or is … nothing, not two negatives.
+why.de: Man sagt entweder isn't … anything oder is … nothing, nicht doppelt verneint.
+
+also: I've looked ___ for my glasses. | all over
+also: Is there ___ I can do? | something else
+also: There's ___ at the door. | somebody
+also: Would you like ___ to eat? | anything
+also: ___ is waiting for you. | Everybody
+also: ___ knows the answer. | No one | No-one
+
+=== en-prepositions-movement
+right: We arrived at the airport at six. | ساعت شش به فرودگاه رسیدیم.
+wrong: We arrived to the airport at six.
+wrong: We arrived the airport at six.
+why.fa: بعد از arrive حرف اضافه‌ی at (جا) یا in (شهر، کشور) می‌آید، نه to.
+why.en: After arrive use at (a place) or in (a city or country), not to.
+why.de: Nach arrive steht at (Ort) oder in (Stadt, Land), nicht to.
+
+right: He swam across the river. | با شنا از رودخانه گذشت.
+wrong: He swam across of the river.
+wrong: He swam cross the river.
+why.fa: «از این طرف به آن طرف» در انگلیسی across است، بدون of. کلمه‌ی cross فعل است.
+why.en: From one side to the other is across, without of; cross is a verb.
+why.de: Von einer Seite zur anderen heißt across, ohne of; cross ist ein Verb.
+
+right: She went to the shop. | به مغازه رفت.
+wrong: She went the shop.
+wrong: She went at the shop.
+why.fa: برای مقصد بعد از go حرف اضافه‌ی to می‌آید.
+why.en: After go the place you go to takes to.
+why.de: Nach go steht das Ziel mit to.
+
+right: We walk past the library every day. | هر روز از جلوی کتابخانه رد می‌شویم.
+wrong: We walk past from the library every day.
+wrong: We walk past of the library every day.
+why.fa: کلمه‌ی past خودش یعنی «از جلوی …» و from یا of لازم ندارد.
+why.en: Past already means going by a place; it needs no from or of.
+why.de: Past heißt schon „an … vorbei“ und braucht kein from oder of.
+
+right: Take your feet off the table! | پاهایت را از روی میز بردار!
+wrong: Take your feet of the table!
+wrong: Take off the table your feet!
+why.fa: «از روی» در انگلیسی off است، با دو f. این کلمه درست قبل از اسم می‌آید: off the table.
+why.en: Away from a surface is off, with double f, directly before the place: off the table.
+why.de: Von einer Fläche weg heißt off, mit zwei f, direkt vor dem Ort: off the table.
+
+hint: The dog jumped ___ the wall. | to the other side

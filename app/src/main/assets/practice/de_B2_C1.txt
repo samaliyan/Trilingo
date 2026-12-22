@@ -1,0 +1,1070 @@
+# de_B2_C1: what the exercises of these lessons need besides the text. Format: PracticeData.java
+
+=== de-konjunktiv2-past
+right: Ohne das Navi wären wir zu spät gekommen. | بدون مسیریاب دیر می‌رسیدیم.
+wrong: Ohne das Navi hätten wir zu spät gekommen.
+wrong: Ohne das Navi würden wir zu spät gekommen.
+why.fa: گذشته‌ی فعل kommen با sein ساخته می‌شود، پس اینجا wären لازم است.
+why.en: kommen forms its past with sein, so you need wären here.
+why.de: kommen bildet die Vergangenheit mit sein, deshalb steht hier wären.
+
+right: Du hättest die Suppe nicht so stark salzen sollen. | نباید سوپ را این‌قدر شور می‌کردی.
+wrong: Du hättest die Suppe nicht so stark salzen gesollt.
+wrong: Du hättest die Suppe nicht so stark gesalzen sollen.
+why.fa: بعد از hätte، فعل اصلی و فعل مُدال هر دو مصدر می‌مانند: salzen sollen.
+why.en: After hätte, the main verb and the modal both stay in the infinitive: salzen sollen.
+why.de: Nach hätte bleiben Vollverb und Modalverb beide im Infinitiv: salzen sollen.
+
+right: Wenn ich deine Nachricht gesehen hätte, hätte ich geantwortet. | اگر پیامت را دیده بودم، جواب می‌دادم.
+wrong: Wenn ich deine Nachricht gesehen hätte, würde ich geantwortet.
+wrong: Wenn ich deine Nachricht gesehen hätte, habe ich geantwortet.
+why.fa: نتیجه هم غیرواقعی و مربوط به گذشته است، پس hätte + Partizip II لازم دارد.
+why.en: The result is unreal and past too, so it needs hätte + past participle.
+why.de: Auch die Folge ist irreal und vergangen, also hätte + Partizip II.
+
+right: Hättest du mich gefragt, wäre ich mitgefahren. | اگر از من پرسیده بودی، همراهت می‌آمدم.
+wrong: Hast du mich gefragt, wäre ich mitgefahren.
+wrong: Hättest du mich gefragt, bin ich mitgefahren.
+why.fa: برای گذشته‌ی غیرواقعی، هر دو بخش Konjunktiv II می‌گیرند: hättest و wäre.
+why.en: For an unreal past, both parts take the Konjunktiv II: hättest and wäre.
+why.de: Bei irrealer Vergangenheit steht in beiden Teilen der Konjunktiv II: hättest und wäre.
+
+right: Wenn du mehr geschlafen hättest, wärst du jetzt nicht so müde. | اگر بیشتر خوابیده بودی، الان این‌قدر خسته نبودی.
+wrong: Wenn du mehr geschlafen hättest, warst du jetzt nicht so müde.
+wrong: Wenn du mehr geschlafen hättest, wirst du jetzt nicht so müde.
+why.fa: نتیجه غیرواقعی است و مال همین الان است، پس wärst درست است، نه warst.
+why.en: The result is about now and is unreal, so you need wärst, not warst.
+why.de: Die Folge betrifft jetzt und ist irreal, deshalb wärst und nicht warst.
+
+hint: Du hättest mir das früher ___. | können, sagen
+hint: Ich hätte das nicht ___. | sollen, sagen
+hint: Fast ___ ich es vergessen. | haben, Konjunktiv II
+hint: ___ ich das gewusst, wäre ich gekommen. | haben, Konjunktiv II
+hint: Hätte ich das gewusst, ___ ich gekommen. | sein, Konjunktiv II
+hint: Hätte ich das gewusst, wäre ich ___. | kommen
+hint: Ohne deine Hilfe ___ ich es nicht geschafft. | haben, Konjunktiv II
+hint: Ohne deine Hilfe hätte ich es nicht ___. | schaffen
+
+=== de-konjunktiv1
+right: Der Arzt sagte, der Patient sei außer Gefahr. | دکتر گفت بیمار از خطر گذشته است.
+wrong: Der Arzt sagte, der Patient seie außer Gefahr.
+wrong: Der Arzt sagte, der Patient seit außer Gefahr.
+why.fa: فعل sein استثناست و در سوم‌شخص پسوند ‎-e‎ نمی‌گیرد: er sei.
+why.en: sein is an exception and takes no -e ending: er sei.
+why.de: sein ist eine Ausnahme und bekommt keine Endung -e: er sei.
+
+right: Sie schreibt, ihr Sohn habe das Abitur geschafft. | نوشته است که پسرش دیپلمش را گرفته است.
+wrong: Sie schreibt, ihr Sohn habe das Abitur schaffte.
+wrong: Sie schreibt, ihr Sohn sei das Abitur geschafft.
+why.fa: گذشته را در نقل قول با habe + Partizip II می‌گوییم، چون Perfekt فعل schaffen با haben ساخته می‌شود.
+why.en: The past in reported speech is habe + past participle, because schaffen goes with haben.
+why.de: Vergangenheit in der indirekten Rede: habe + Partizip II, denn schaffen steht mit haben.
+
+right: Er fragte mich, ob ich ihm helfen könne. | از من پرسید می‌توانم کمکش کنم یا نه.
+wrong: Er fragte mich, dass ich ihm helfen könne.
+wrong: Er fragte mich, ob könne ich ihm helfen.
+why.fa: سؤال بله یا نه را با ob نقل می‌کنیم و فعل صرف‌شده به آخر می‌رود.
+why.en: A reported yes/no question starts with ob, and the conjugated verb goes to the end.
+why.de: Eine indirekte Ja/Nein-Frage beginnt mit ob, und das finite Verb steht am Ende.
+
+right: Der Chef sagte, wir sollten pünktlich sein. | رئیس گفت که سر وقت باشیم.
+wrong: Der Chef sagte, wir pünktlich sein.
+wrong: Der Chef sagte, dass wir pünktlich zu sein.
+why.fa: دستور را با sollen نقل می‌کنیم: wir sollten … sein.
+why.en: A reported order is expressed with sollen: wir sollten … sein.
+why.de: Eine Aufforderung gibt man in der indirekten Rede mit sollen wieder: wir sollten … sein.
+
+right: Im Brief steht, wir hätten eine Rechnung vergessen. | در نامه نوشته‌اند که یک صورت‌حساب را فراموش کرده‌ایم.
+wrong: Im Brief steht, wir habe eine Rechnung vergessen.
+wrong: Im Brief steht, wir hätte eine Rechnung vergessen.
+why.fa: برای wir شکل haben با زمان حال یکی است، پس hätten می‌گوییم. شکل habe مال er/sie/es است.
+why.en: With wir, haben looks like the present, so use hätten; habe belongs to er/sie/es.
+why.de: Bei wir sieht haben wie der Indikativ aus, deshalb hätten; habe gehört zu er/sie/es.
+
+hint: Der Sprecher sagte, die Lage ___ unter Kontrolle. | sein, Konjunktiv I
+hint: Der Zeuge gab an, er ___ zu Hause gewesen. | sein, Konjunktiv I
+hint: Die Firma teilte mit, man ___ den Fehler bereits behoben. | haben, Konjunktiv I
+hint: Die Kunden sagten, sie ___ zu lange gewartet. | haben, Konjunktiv II
+hint: Er erklärte, er ___ zurücktreten. | werden, Konjunktiv I
+hint: Er sagte, ich ___ draußen warten. | sollen, Konjunktiv I
+hint: Laut Polizei ___ niemand verletzt worden. | sein, Konjunktiv I
+hint: Sie behauptet, sie ___ nichts gewusst. | haben, Konjunktiv I
+hint: Sie fragte, ob er Zeit ___. | haben, Konjunktiv I
+hint: Sie meinte, das ___ jedem passieren. | können, Konjunktiv I
+
+=== de-passive-advanced
+right: Das Haus ist 1950 gebaut worden. | این خانه در سال ۱۹۵۰ ساخته شده است.
+wrong: Das Haus ist 1950 gebaut geworden.
+wrong: Das Haus hat 1950 gebaut worden.
+why.fa: در Perfekt مجهول به جای geworden می‌گوییم worden و فعل کمکی sein است: ist … gebaut worden.
+why.en: In the passive Perfekt, werden drops its ge- and the helper is sein: ist … gebaut worden.
+why.de: Im Perfekt Passiv steht worden ohne ge-, und das Hilfsverb ist sein: ist … gebaut worden.
+
+right: Dem Kind wurde sofort geholfen. | فوراً به بچه کمک کردند.
+wrong: Das Kind wurde sofort geholfen.
+wrong: Der Kind wurde sofort geholfen.
+why.fa: مفعول فعل helfen در Dativ است و در مجهول هم Dativ می‌ماند: dem Kind.
+why.en: helfen takes the dative, and that dative stays in the passive: dem Kind.
+why.de: helfen steht mit Dativ, und dieser Dativ bleibt auch im Passiv: dem Kind.
+
+right: Auf der Party wurde viel getanzt. | در مهمانی خیلی رقصیدند.
+wrong: Auf der Party wurden viel getanzt.
+wrong: Auf der Party wurde viel tanzen.
+why.fa: این جمله فاعل ندارد، پس فعل مفرد است و در آخر Partizip II می‌آید: wurde … getanzt.
+why.en: This sentence has no subject, so the verb is singular, with a past participle: wurde … getanzt.
+why.de: Der Satz hat kein Subjekt, also steht das Verb im Singular mit Partizip II: wurde … getanzt.
+
+right: Das Fahrrad hätte repariert werden müssen. | دوچرخه باید تعمیر می‌شد.
+wrong: Das Fahrrad hätte repariert werden gemusst.
+wrong: Das Fahrrad hätte repariert worden müssen.
+why.fa: بعد از hätte این ترتیب می‌آید: Partizip II + werden + مصدر مُدال.
+why.en: After hätte the order is: past participle + werden + the modal in the infinitive.
+why.de: Nach hätte steht: Partizip II + werden + Modalverb im Infinitiv.
+
+right: Der Kuchen wurde von meiner Tante gebacken. | این کیک را خاله‌ام پخته است.
+wrong: Der Kuchen wurde von meine Tante gebacken.
+wrong: Der Kuchen wurde aus meiner Tante gebacken.
+why.fa: انجام‌دهنده‌ی کار را در مجهول با von + Dativ می‌گوییم: von meiner Tante.
+why.en: The person who does the action is given with von + dative: von meiner Tante.
+why.de: Die handelnde Person steht im Passiv mit von + Dativ: von meiner Tante.
+
+hint: Hier darf nicht ___. | rauchen, Passiv
+
+=== de-passive-alternatives
+right: Dieser Fleck lässt sich nicht entfernen. | این لکه پاک نمی‌شود.
+wrong: Dieser Fleck lässt nicht entfernen.
+wrong: Dieser Fleck lässt sich nicht zu entfernen.
+why.fa: وقتی چیزی شدنی یا نشدنی است، می‌گوییم lässt sich و بعد مصدر بدون zu.
+why.en: For "can / can't be done" you need lässt sich + infinitive without zu.
+why.de: Für „kann (nicht) gemacht werden“ braucht man lässt sich + Infinitiv ohne zu.
+
+right: Das Paket ist bis Freitag abzuholen. | بسته را باید تا جمعه تحویل گرفت.
+wrong: Das Paket ist bis Freitag zu abholen.
+wrong: Das Paket ist bis Freitag zu abgeholt.
+why.fa: فعل abholen جداشدنی است، پس zu وسط آن می‌آید: abzuholen.
+why.en: abholen is separable, so zu goes in the middle: abzuholen.
+why.de: abholen ist trennbar, deshalb steht zu in der Mitte: abzuholen.
+
+right: In Österreich sagt man oft „Servus“. | در اتریش اغلب می‌گویند «Servus».
+wrong: In Österreich sagen man oft „Servus“.
+wrong: In Österreich man sagt oft „Servus“.
+why.fa: بعد از man فعل سوم‌شخص مفرد می‌آید و فعل در جایگاه دوم می‌ماند: sagt man.
+why.en: man takes the er/sie/es form, and the verb stays in second position: sagt man.
+why.de: man steht mit der 3. Person Singular, und das Verb bleibt auf Position 2: sagt man.
+
+right: Die Schrift auf dem Schild ist kaum lesbar. | نوشته‌ی روی تابلو را به‌سختی می‌شود خواند.
+wrong: Die Schrift auf dem Schild ist kaum lesenbar.
+wrong: Die Schrift auf dem Schild ist kaum gelesenbar.
+why.fa: پسوند ‎-bar به ریشه‌ی فعل می‌چسبد، نه به مصدر یا Partizip II: les- + bar.
+why.en: -bar is added to the verb stem, not to the infinitive or the participle: les- + bar.
+why.de: -bar kommt an den Verbstamm, nicht an Infinitiv oder Partizip: les- + bar.
+
+right: Solche Nachrichten machen einen traurig. | چنین خبرهایی آدم را غمگین می‌کنند.
+wrong: Solche Nachrichten machen man traurig.
+wrong: Solche Nachrichten machen einem traurig.
+why.fa: ضمیر man فقط فاعل می‌شود؛ شکل Akkusativ آن einen است.
+why.en: man can only be the subject; its accusative form is einen.
+why.de: man kann nur Subjekt sein; im Akkusativ heißt es einen.
+
+hint: Die Anleitung ist leicht ___. | verstehen, -lich
+hint: Ist das Wasser ___? | trinken, -bar
+hint: Die Lieferung ___ innerhalb von drei Tagen. | erfolgen
+also: Seine Schrift ist kaum ___. | lesbar
+
+=== de-concessive
+right: Obwohl der Film lang war, hat er uns gefallen. | با اینکه فیلم طولانی بود، از آن خوشمان آمد.
+wrong: Obwohl der Film war lang, hat er uns gefallen.
+wrong: Obwohl der Film lang war, er hat uns gefallen.
+why.fa: در جمله‌ی obwohl فعل به آخر می‌رود و بعد جمله‌ی اصلی بلافاصله با فعل شروع می‌شود.
+why.en: The obwohl clause ends with its verb, and the main clause then starts with its verb.
+why.de: Der obwohl-Satz endet mit seinem Verb, und der Hauptsatz beginnt danach mit dem Verb.
+
+right: Es war schon spät. Trotzdem gingen wir noch spazieren. | دیگر دیر شده بود. با این حال رفتیم کمی قدم زدیم.
+wrong: Es war schon spät. Trotzdem wir gingen noch spazieren.
+wrong: Es war schon spät. Obwohl gingen wir noch spazieren.
+why.fa: کلمه‌ی trotzdem خودش جایگاه اول را می‌گیرد، پس فعل بلافاصله بعدش می‌آید.
+why.en: trotzdem takes position 1 itself, so the verb comes right after it.
+why.de: trotzdem besetzt selbst Position 1, deshalb folgt direkt das Verb.
+
+right: Trotz des Regens fand das Spiel statt. | با وجود باران، بازی برگزار شد.
+wrong: Trotz es regnete, fand das Spiel statt.
+wrong: Obwohl des Regens fand das Spiel statt.
+why.fa: کلمه‌ی trotz حرف اضافه است و قبل از اسم می‌آید، ولی obwohl یک جمله‌ی کامل لازم دارد.
+why.en: trotz is a preposition and goes with a noun; obwohl needs a whole clause.
+why.de: trotz ist eine Präposition und steht mit einem Nomen; obwohl braucht einen ganzen Satz.
+
+right: Obwohl er viel verdient, lebt er sehr einfach. | با اینکه درآمد زیادی دارد، خیلی ساده زندگی می‌کند.
+wrong: Obwohl er viel verdient, aber er lebt sehr einfach.
+wrong: Obwohl er viel verdient, aber lebt er sehr einfach.
+why.fa: در فارسی می‌گوییم «با اینکه …، ولی …»، اما در آلمانی obwohl و aber را با هم نمی‌آوریم.
+why.en: Unlike Persian ("although …, but …"), German does not combine obwohl with aber.
+why.de: Anders als im Persischen stehen obwohl und aber nicht zusammen.
+
+right: Selbst wenn es teuer ist, kaufe ich es. | حتی اگر گران باشد، می‌خرمش.
+wrong: Selbst wenn ist es teuer, kaufe ich es.
+wrong: Selbst es teuer ist, kaufe ich es.
+why.fa: عبارت selbst wenn یعنی «حتی اگر» و فعل این جمله به آخر می‌رود.
+why.en: "Even if" is selbst wenn, and the verb of this clause goes to the end.
+why.de: „Sogar in dem Fall, dass“ heißt kurz selbst wenn, und das Verb steht am Ende.
+
+also: Die Bedingungen waren schlecht, sie hat ___ zugesagt. | trotzdem | gleichwohl | jedoch
+also: Er hat die Prüfung bestanden, obwohl er wenig gelernt ___. | hat
+also: Es war sehr teuer. ___ haben wir es gekauft. | Dennoch | Gleichwohl
+also: Ich gehe joggen, ___ es regnet. | selbst wenn | sogar wenn
+also: Wir sind ___ pünktlich angekommen. | dennoch | gleichwohl
+also: ___ ich Zeit hätte, würde ich nicht mitkommen. | Auch wenn | Sogar wenn
+also: ___ ich mich auch bemühe, ich verstehe es nicht. | So sehr | Wie sehr
+hint: ___ hält die Regierung an ihrem Plan fest. | ungeachtet, die Kritik
+also: ___ hält die Regierung an ihrem Plan fest. | Der Kritik ungeachtet
+hint: ___ sind wir zufrieden. | trotz, die Probleme
+also: ___ sind wir zufrieden. | Trotz den Problemen
+
+=== de-causal-connectors
+right: Da die Straße glatt war, fuhr er langsam. | چون خیابان لیز بود، آهسته می‌راند.
+wrong: Da die Straße war glatt, fuhr er langsam.
+wrong: Da die Straße glatt war, er fuhr langsam.
+why.fa: بعد از da فعل به آخر می‌رود و بعد جمله‌ی اصلی با فعل شروع می‌شود.
+why.en: After da the verb goes to the end, and the main clause starts with its verb.
+why.de: Nach da steht das Verb am Ende, und der Hauptsatz beginnt mit dem Verb.
+
+right: Mein Fahrrad ist kaputt, deshalb nehme ich den Bus. | دوچرخه‌ام خراب است، برای همین با اتوبوس می‌روم.
+wrong: Mein Fahrrad ist kaputt, deshalb ich nehme den Bus.
+wrong: Mein Fahrrad ist kaputt, deshalb ich den Bus nehme.
+why.fa: کلمه‌ی deshalb جایگاه اول را می‌گیرد، پس اول فعل می‌آید و بعد فاعل: nehme ich.
+why.en: deshalb is position 1, so the verb comes next and then the subject: nehme ich.
+why.de: deshalb steht auf Position 1, danach kommt das Verb und dann das Subjekt: nehme ich.
+
+right: Wegen der Baustelle ist die Straße gesperrt. | به خاطر عملیات ساختمانی، خیابان بسته است.
+wrong: Weil der Baustelle ist die Straße gesperrt.
+wrong: Denn der Baustelle ist die Straße gesperrt.
+why.fa: عبارت der Baustelle فقط یک اسم است و فعل ندارد، پس حرف اضافه‌ی wegen لازم است.
+why.en: der Baustelle is only a noun without a verb, so you need a preposition: wegen.
+why.de: der Baustelle ist nur ein Nomen ohne Verb, deshalb braucht man eine Präposition: wegen.
+
+right: Er sprach so leise, dass ihn niemand verstand. | آن‌قدر آهسته حرف زد که هیچ‌کس حرفش را نفهمید.
+wrong: Er sprach so leise, dass niemand verstand ihn.
+wrong: Er sprach so leise, was ihn niemand verstand.
+why.fa: نتیجه را بعد از so … با dass می‌گوییم و فعل آن به آخر جمله می‌رود.
+why.en: After so … the result comes with dass, and its verb stands at the end.
+why.de: Nach so … folgt die Folge mit dass, und das Verb steht am Ende.
+
+right: Ich bleibe zu Hause, denn ich bin erkältet. | در خانه می‌مانم، چون سرما خورده‌ام.
+wrong: Ich bleibe zu Hause, denn ich erkältet bin.
+wrong: Ich bleibe zu Hause, denn bin ich erkältet.
+why.fa: کلمه‌ی denn جایگاهی نمی‌گیرد و بعدش ترتیب عادی جمله می‌آید: ich bin.
+why.en: denn takes no position; normal word order follows it: ich bin.
+why.de: denn besetzt keine Position; danach folgt die normale Wortstellung: ich bin.
+
+also: Die Nachfrage ist gestiegen, ___ steigen auch die Preise. | infolgedessen | somit | daher | deshalb | deswegen | darum | also | demzufolge | demnach
+hint: Ich kann nicht kommen, ich muss ___ arbeiten. | = you see
+also: Ich kann nicht kommen, ich muss ___ arbeiten. | ja
+also: Warum lernst du Deutsch? – Weil ich in Wien studieren ___. | will
+also: Es war ___ kalt, dass der See zugefroren ist. | derart | dermaßen
+also: Er hat viel geübt, sodass er jetzt fließend ___. | sprechen kann
+hint: ___ fallen viele Flüge aus. | aufgrund, der Streik
+also: ___ fallen viele Flüge aus. | Auf Grund des Streiks | Aufgrund des Streikes
+
+=== de-participles-adjectives
+right: Der weinende Junge suchte seine Mutter. | پسری که گریه می‌کرد دنبال مادرش می‌گشت.
+wrong: Der geweinte Junge suchte seine Mutter.
+wrong: Der weinend Junge suchte seine Mutter.
+why.fa: پسر خودش دارد گریه می‌کند، پس Partizip I با پسوند صفت لازم است: weinende.
+why.en: The boy himself is crying, so you need Partizip I with an adjective ending: weinende.
+why.de: Der Junge weint selbst, also Partizip I mit Adjektivendung: weinende.
+
+right: Auf dem Tisch lag ein zerbrochenes Glas. | روی میز یک لیوان شکسته بود.
+wrong: Auf dem Tisch lag ein zerbrochene Glas.
+wrong: Auf dem Tisch lag ein zerbrochen Glas.
+why.fa: کلمه‌ی zerbrochen قبل از اسم مثل صفت پسوند می‌گیرد، و اینجا بعد از ein برای das Glas پسوند ‎-es لازم است.
+why.en: A participle before a noun is declined like an adjective; ein + das Glas needs -es.
+why.de: Vor dem Nomen wird das Partizip wie ein Adjektiv dekliniert; bei ein + das Glas steht -es.
+
+right: Ich bin gespannt auf deine Antwort. | مشتاقم جوابت را بدانم.
+wrong: Ich bin spannend auf deine Antwort.
+wrong: Ich bin gespannend auf deine Antwort.
+why.fa: کلمه‌ی gespannt حس خود آدم را می‌گوید (مشتاق)، ولی spannend یعنی چیزی هیجان‌انگیز است.
+why.en: gespannt describes the person's feeling (curious); spannend means that something is exciting.
+why.de: gespannt beschreibt das Gefühl der Person; spannend ist die Sache, die aufregt.
+
+right: Ein Reisender hat seinen Koffer vergessen. | مسافری چمدانش را جا گذاشته است.
+wrong: Ein Reisende hat seinen Koffer vergessen.
+wrong: Ein Reisend hat seinen Koffer vergessen.
+why.fa: کلمه‌ی Reisender مثل صفت صرف می‌شود: der Reisende، ولی ein Reisender.
+why.en: This noun is declined like an adjective: der Reisende, but ein Reisender.
+why.de: Das Nomen wird wie ein Adjektiv dekliniert: der Reisende, aber ein Reisender.
+
+right: Der gerade abgefahrene Bus war fast leer. | اتوبوسی که همین الان رفت تقریباً خالی بود.
+wrong: Der gerade abgefahrte Bus war fast leer.
+wrong: Der gerade abfahrene Bus war fast leer.
+why.fa: همان Partizip II را که در Perfekt می‌آید (ist abgefahren) بردارید و پسوند ‎-e اضافه کنید.
+why.en: Take the past participle from the Perfekt (ist abgefahren) and add the ending -e.
+why.de: Man nimmt das Partizip II aus dem Perfekt (ist abgefahren) und ergänzt -e.
+
+hint: Alle ___ werden gebeten, ihre Fahrkarten bereitzuhalten. | reisen, Partizip I
+hint: Das ___ Baby sieht süß aus. | schlafen, Partizip I
+hint: Das ___ Fahrrad wurde gefunden. | stehlen, Partizip II
+hint: Das war ein ___ Spiel. | spannen, Partizip I
+hint: Die ___ Mieten sind ein großes Problem. | steigen, Partizip I
+hint: Er kam ___ ins Zimmer. | lachen, Partizip I
+hint: Ich bin ___, wie der Film endet. | spannen, Partizip II
+hint: Ich esse gern ___ Eier. | kochen, Partizip II
+hint: Wir sehen uns in der ___ Woche. | kommen, Partizip I
+
+=== de-nominal-style
+right: Nach der Besprechung gehen wir essen. | بعد از جلسه می‌رویم غذا بخوریم.
+wrong: Nachdem der Besprechung gehen wir essen.
+wrong: Nach die Besprechung gehen wir essen.
+why.fa: قبل از اسم، حرف اضافه‌ی nach + Dativ می‌آوریم، ولی nachdem یک جمله‌ی کامل لازم دارد.
+why.en: With a noun use the preposition nach + dative; nachdem needs a whole clause.
+why.de: Vor einem Nomen steht nach + Dativ; nachdem braucht einen ganzen Satz.
+
+right: Das Lernen fällt ihm leicht. | درس خواندن برایش آسان است.
+wrong: Die Lernen fällt ihm leicht.
+wrong: Der Lernen fällt ihm leicht.
+why.fa: وقتی مصدر اسم می‌شود، خنثی است: das Lernen.
+why.en: When an infinitive becomes a noun, it is neuter: das Lernen.
+why.de: Wird ein Infinitiv zum Nomen, ist es neutral: das Lernen.
+
+right: Beim Kochen hört sie gern Musik. | موقع آشپزی دوست دارد موسیقی گوش بدهد.
+wrong: Beim kocht hört sie gern Musik.
+wrong: Bei Kochen sie hört gern Musik.
+why.fa: بعد از beim مصدری می‌آید که اسم شده است، و فعل جمله در جایگاه دوم می‌ماند.
+why.en: beim goes with an infinitive used as a noun, and the verb stays in second position.
+why.de: beim steht mit dem Infinitiv als Nomen, und das Verb bleibt auf Position 2.
+
+right: Die Entwicklung des Impfstoffs dauerte drei Jahre. | ساخت این واکسن سه سال طول کشید.
+wrong: Die Entwicklung der Impfstoff dauerte drei Jahre.
+wrong: Das Entwicklung des Impfstoffs dauerte drei Jahre.
+why.fa: اسم‌هایی که پسوند ‎-ung دارند مؤنث‌اند و چیزی که ساخته شده در Genitiv می‌آید: des Impfstoffs.
+why.en: Nouns in -ung are feminine, and the thing developed follows in the genitive: des Impfstoffs.
+why.de: Nomen auf -ung sind feminin, und das Entwickelte steht im Genitiv: des Impfstoffs.
+
+right: Trotz ihrer Müdigkeit arbeitete sie weiter. | با وجود خستگی به کارش ادامه داد.
+wrong: Trotz sie müde war, arbeitete sie weiter.
+wrong: Obwohl ihrer Müdigkeit arbeitete sie weiter.
+why.fa: کلمه‌ی Müdigkeit اسم است، پس trotz لازم دارد. بعد از obwohl باید جمله‌ی فعل‌دار بیاید.
+why.en: Müdigkeit is a noun, so it needs trotz; obwohl only goes with a clause that has a verb.
+why.de: Müdigkeit ist ein Nomen und braucht trotz; obwohl steht nur mit einem Satz mit Verb.
+
+hint: ___ Ihres Antrags dauert zwei Wochen. | bearbeiten
+also: ___ Ihres Antrags dauert zwei Wochen. | Das Bearbeiten
+hint: ___ bleibt das Büro geschlossen. | während, renovieren
+also: ___ bleibt das Büro geschlossen. | Während des Renovierens
+hint: ___ des Service bitten wir um Ihre Meinung. | zu, verbessern
+hint: ___ erhalten Sie einen Schlüssel. | bei, ankommen
+also: ___ erhalten Sie einen Schlüssel. | Bei Ankunft | Bei Ihrer Ankunft
+hint: ___ hat mich überrascht. | er antwortet schnell
+also: ___ hat mich überrascht. | Sein schnelles Antworten
+hint: ___ ist hier verboten. | rauchen
+also: ___ ist hier verboten. | Rauchen
+hint: ___ prüfen Sie bitte Ihr Gepäck. | vor, abfahren
+also: ___ prüfen Sie bitte Ihr Gepäck. | Vor Abfahrt | Vor Ihrer Abfahrt
+hint: ___ trinken wir Kaffee. | nach, essen
+
+=== de-future-perfect
+right: Bis morgen werde ich das Buch gelesen haben. | تا فردا کتاب را خوانده‌ام.
+wrong: Bis morgen werde ich das Buch haben gelesen.
+wrong: Bis morgen werde ich haben das Buch gelesen.
+why.fa: در آخر جمله Partizip II و haben کنار هم می‌آیند: gelesen haben.
+why.en: The past participle and haben stand together at the end: gelesen haben.
+why.de: Partizip II und haben stehen zusammen am Ende: gelesen haben.
+
+right: Um acht wird der Zug schon abgefahren sein. | تا ساعت هشت قطار دیگر رفته است.
+wrong: Um acht wird der Zug schon abgefahren haben.
+wrong: Um acht wird der Zug schon abfahren sein.
+why.fa: فعل abfahren در Perfekt با sein می‌آید، پس اینجا هم می‌گوییم abgefahren sein.
+why.en: abfahren forms its Perfekt with sein, so here too: abgefahren sein.
+why.de: abfahren bildet das Perfekt mit sein, also auch hier: abgefahren sein.
+
+right: Opa ist nicht da, er wird wohl im Garten sein. | پدربزرگ اینجا نیست، احتمالاً در باغ است.
+wrong: Opa ist nicht da, er wird wohl im Garten ist.
+wrong: Opa ist nicht da, er wird wohl im Garten gewesen.
+why.fa: حدس درباره‌ی الان را با werden + مصدر می‌گوییم، پس در آخر sein می‌آید.
+why.en: For a guess about now, use werden + infinitive: sein.
+why.de: Für eine Vermutung über jetzt: werden + Infinitiv, also sein.
+
+right: Sie hat nicht geantwortet, sie wird es nicht gesehen haben. | جواب نداد؛ احتمالاً آن را ندیده است.
+wrong: Sie hat nicht geantwortet, sie wird es nicht gesehen hatte.
+wrong: Sie hat nicht geantwortet, sie wird es nicht gesehen hat.
+why.fa: فعل صرف‌شده‌ی جمله wird است، پس haben در آخر جمله مصدر می‌ماند.
+why.en: At the end haben stays in the infinitive, because the conjugated verb is wird.
+why.de: Am Ende bleibt haben im Infinitiv, denn das finite Verb ist wird.
+
+right: Ihr werdet den Streit bald vergessen haben. | چند وقت دیگر این دعوا را فراموش کرده‌اید.
+wrong: Ihr werden den Streit bald vergessen haben.
+wrong: Ihr wird den Streit bald vergessen haben.
+why.fa: فعل werden برای ihr این شکل را دارد: ihr werdet.
+why.en: The form for ihr is werdet: ihr werdet.
+why.de: Die Form für ihr ist werdet: ihr werdet.
+
+hint: Ich hoffe, dass wir bis Juni alles ___. | erledigen, Futur II
+hint: Bis Ende des Jahres werden wir das Projekt ___. | abschließen, Futur II
+hint: Bis du zurückkommst, werde ich das Essen ___. | kochen, Futur II
+hint: Er wird wohl im Stau ___. | stehen, Futur II
+hint: In einer Stunde werde ich ___. | ankommen, Futur II
+hint: Keine Sorge, er wird schon gut ___. | ankommen, Futur II
+hint: Sie wird das schon ___. | vergessen, Futur II
+hint: Sie wird den Termin wohl ___. | vergessen, Futur II
+
+=== de-prep-genitive-formal
+right: Angesichts der hohen Preise kaufen viele weniger. | با توجه به قیمت‌های بالا، خیلی‌ها کمتر خرید می‌کنند.
+wrong: Angesichts die hohen Preise kaufen viele weniger.
+wrong: Angesichts der hohe Preise kaufen viele weniger.
+why.fa: حرف اضافه‌ی angesichts حالت Genitiv می‌گیرد: der hohen Preise.
+why.en: angesichts takes the genitive: der hohen Preise.
+why.de: Nach angesichts steht der Genitiv: der hohen Preise.
+
+right: Mithilfe meines Bruders habe ich den Schrank aufgebaut. | به کمک برادرم کمد را سر هم کردم.
+wrong: Mithilfe mein Bruder habe ich den Schrank aufgebaut.
+wrong: Mithilfe meines Bruder habe ich den Schrank aufgebaut.
+why.fa: بعد از mithilfe حالت Genitiv می‌آید و خود اسم مذکر هم پسوند ‎-s می‌گیرد: meines Bruders.
+why.en: mithilfe takes the genitive, and the masculine noun gets -s too: meines Bruders.
+why.de: mithilfe steht mit Genitiv, und auch das maskuline Nomen bekommt -s: meines Bruders.
+
+right: Aufgrund eines Fehlers kam die Rechnung zweimal. | به دلیل یک اشتباه، صورت‌حساب دو بار فرستاده شد.
+wrong: Aufgrund ein Fehler kam die Rechnung zweimal.
+wrong: Aufgrund es einen Fehler gab, kam die Rechnung zweimal.
+why.fa: کلمه‌ی aufgrund حرف اضافه است و بعدش اسم در Genitiv می‌آید، نه جمله.
+why.en: aufgrund is a preposition: a noun in the genitive follows, not a clause.
+why.de: aufgrund ist eine Präposition: Danach steht ein Nomen im Genitiv, kein Satz.
+
+right: Bezüglich Ihrer E-Mail habe ich noch eine Frage. | در خصوص ایمیلتان هنوز یک سؤال دارم.
+wrong: Bezüglich Ihre E-Mail habe ich noch eine Frage.
+wrong: Bezüglich zu Ihrer E-Mail habe ich noch eine Frage.
+why.fa: کلمه‌ی bezüglich خودش حرف اضافه است و Genitiv می‌گیرد، پس zu لازم نیست.
+why.en: bezüglich is itself a preposition with the genitive; no zu is needed.
+why.de: bezüglich ist selbst eine Präposition mit Genitiv; zu ist nicht nötig.
+
+right: Infolge des Sturms fiel der Strom aus. | در پی طوفان برق قطع شد.
+wrong: Infolge der Sturm fiel der Strom aus.
+wrong: Infolge des Sturms der Strom fiel aus.
+why.fa: حرف اضافه‌ی infolge حالت Genitiv می‌گیرد. کل این بخش جایگاه اول است، پس بعدش فعل می‌آید.
+why.en: infolge takes the genitive, and the whole phrase is position 1, so the verb follows.
+why.de: infolge steht mit Genitiv, und die ganze Gruppe ist Position 1, danach folgt das Verb.
+
+hint: Der Angeklagte wurde ___ freigesprochen. | mangels, Beweise
+hint: Der Verein sammelt Geld ___. | zugunsten, kranke Kinder
+also: Der Verein sammelt Geld ___. | zu Gunsten kranker Kinder | zugunsten von kranken Kindern
+hint: ___ gab es ein großes Fest. | anlässlich, sein Geburtstag
+also: ___ gab es ein großes Fest. | Anlässlich seines Geburtstages
+hint: ___ gab es keine Stellungnahme. | seitens, die Regierung
+hint: ___ gibt es noch offene Fragen. | hinsichtlich, die Kosten
+hint: ___ ist die Autobahn gesperrt. | infolge, ein Unfall
+also: ___ ist die Autobahn gesperrt. | Infolge eines Unfalles
+hint: ___ lerne ich jeden Tag neue Wörter. | mithilfe, eine App
+also: ___ lerne ich jeden Tag neue Wörter. | Mit Hilfe einer App
+hint: ___ teilen wir Ihnen Folgendes mit. | bezüglich, Ihre Anfrage
+hint: ___ wurde das Konzert abgesagt. | aufgrund, das Wetter
+also: ___ wurde das Konzert abgesagt. | Auf Grund des Wetters
+
+=== de-text-connectors
+right: Einerseits mag ich die Stadt, andererseits ist sie mir zu laut. | از یک طرف شهر را دوست دارم، از طرف دیگر برایم زیادی پرسروصداست.
+wrong: Einerseits ich mag die Stadt, andererseits ist sie mir zu laut.
+wrong: Einerseits mag ich die Stadt, andererseits sie ist mir zu laut.
+why.fa: کلمه‌های einerseits و andererseits جایگاه اول را می‌گیرند، پس فعل بلافاصله بعدشان می‌آید.
+why.en: einerseits and andererseits each take position 1, so the verb comes right after them.
+why.de: einerseits und andererseits stehen auf Position 1, deshalb folgt direkt das Verb.
+
+right: Das Handy ist zwar alt, aber es funktioniert noch. | درست است که این گوشی قدیمی است، ولی هنوز کار می‌کند.
+wrong: Das Handy ist zwar alt, sondern es funktioniert noch.
+wrong: Das Handy ist zwar alt, dass es noch funktioniert.
+why.fa: بعد از zwar کلمه‌ی aber می‌آید. از sondern فقط بعد از جمله‌ی منفی استفاده می‌کنیم.
+why.en: zwar goes together with aber; sondern follows a negative statement.
+why.de: Zu zwar gehört aber; sondern steht nach einer Verneinung.
+
+right: Sie kocht nicht nur gut, sondern backt auch gern. | نه تنها خوب آشپزی می‌کند، بلکه به شیرینی پختن هم علاقه دارد.
+wrong: Sie kocht nicht nur gut, zwar backt auch gern.
+wrong: Sie kocht nicht nur gut, sondern auch gern sie backt.
+why.fa: بعد از nicht nur عبارت sondern … auch می‌آید و فعل بلافاصله بعد از sondern است.
+why.en: nicht nur goes together with sondern … auch, and the verb comes right after sondern here.
+why.de: Zu nicht nur gehört sondern … auch, und das Verb folgt hier direkt auf sondern.
+
+right: Der Urlaub war teuer. Allerdings war das Hotel sehr schön. | سفر گران بود. البته هتل خیلی قشنگ بود.
+wrong: Der Urlaub war teuer. Allerdings das Hotel war sehr schön.
+wrong: Der Urlaub war teuer. Allerdings das Hotel sehr schön war.
+why.fa: کلمه‌ی allerdings جایگاه اول را گرفته است، پس فعل در جایگاه دوم می‌آید: war das Hotel.
+why.en: allerdings is in position 1, so the verb comes second: war das Hotel.
+why.de: allerdings steht auf Position 1, deshalb kommt das Verb an zweiter Stelle: war das Hotel.
+
+right: Im Gegensatz zu meinem Bruder fahre ich gern Rad. | برخلاف برادرم، من دوچرخه‌سواری را دوست دارم.
+wrong: Im Gegensatz von meinem Bruder fahre ich gern Rad.
+wrong: Im Gegensatz zu mein Bruder fahre ich gern Rad.
+why.fa: این عبارت ثابت است و همیشه zu + Dativ دارد: im Gegensatz zu.
+why.en: This is a fixed phrase: im Gegensatz zu + dative.
+why.de: Das ist eine feste Wendung: im Gegensatz zu + Dativ.
+
+also: Das Angebot klingt gut. ___ müssen wir die Kosten prüfen. | Jedoch
+also: Das Angebot klingt gut. Allerdings ___ wir die Kosten prüfen. | sollten | müssten
+also: Die Wohnung ist zwar klein, ___ sie liegt sehr zentral. | doch | jedoch
+also: Einerseits möchte ich reisen, ___ fehlt mir das Geld. | andrerseits | anderseits
+also: Homeoffice hat einerseits Vorteile, ___ aber auch Nachteile. | andrerseits | anderseits
+also: In der Stadt ist es laut. Auf dem Land ___ ist es sehr ruhig. | hingegen | wiederum
+also: Mein Mann kocht gern, ich ___ esse lieber im Restaurant. | dagegen | wiederum
+
+=== de-konjunktiv-formal
+right: Könnten Sie mir bitte den Weg zeigen? | می‌شود لطفاً راه را به من نشان بدهید؟
+wrong: Könnten Sie mir bitte den Weg zu zeigen?
+wrong: Könnten Sie mir bitte den Weg gezeigt?
+why.fa: بعد از könnten مصدر بدون zu در آخر جمله می‌آید: zeigen.
+why.en: After könnten an infinitive without zu comes at the end: zeigen.
+why.de: Nach könnten steht am Ende der Infinitiv ohne zu: zeigen.
+
+right: Wären Sie so nett, das Fenster zu schließen? | لطف می‌کنید پنجره را ببندید؟
+wrong: Wären Sie so nett, das Fenster schließen?
+wrong: Hätten Sie so nett, das Fenster zu schließen?
+why.fa: این عبارت مؤدبانه با sein ساخته می‌شود (so nett sein)، پس wären می‌گوییم و بعد zu + مصدر.
+why.en: The polite phrase is so nett sein, so wären …, followed by zu + infinitive.
+why.de: Die höfliche Wendung ist so nett sein, also wären … und danach zu + Infinitiv.
+
+right: Ich wäre Ihnen dankbar, wenn Sie mich anrufen könnten. | ممنون می‌شوم اگر به من زنگ بزنید.
+wrong: Ich hätte Ihnen dankbar, wenn Sie mich anrufen könnten.
+wrong: Ich wäre Ihnen dankbar, wenn Sie könnten mich anrufen.
+why.fa: صفت dankbar با sein می‌آید (wäre)، و بعد از wenn فعل صرف‌شده به آخر می‌رود.
+why.en: dankbar goes with sein (wäre), and after wenn the conjugated verb goes to the end.
+why.de: dankbar steht mit sein (wäre), und nach wenn steht das finite Verb am Ende.
+
+right: Ich würde gern einen Tisch für zwei Personen reservieren. | می‌خواستم یک میز برای دو نفر رزرو کنم.
+wrong: Ich würde gern einen Tisch für zwei Personen zu reservieren.
+wrong: Ich würde gern einen Tisch für zwei Personen reserviert.
+why.fa: بعد از würde مصدر بدون zu می‌آید: reservieren.
+why.en: würde is followed by an infinitive without zu: reservieren.
+why.de: Nach würde steht der Infinitiv ohne zu: reservieren.
+
+right: Hätten Sie vielleicht einen Stift für mich? | ببخشید، یک خودکار دارید به من بدهید؟
+wrong: Wären Sie vielleicht einen Stift für mich?
+wrong: Hätte Sie vielleicht einen Stift für mich?
+why.fa: برای «داشتن» فعل haben لازم است و شکل مؤدبانه‌ی آن برای Sie می‌شود hätten.
+why.en: "To have" is haben, and its polite form for Sie is hätten.
+why.de: Es geht um haben, und die höfliche Form für Sie ist hätten.
+
+hint: Entschuldigung, ich ___ eine Frage. | haben, Konjunktiv II
+hint: Ich ___ Ihnen sehr dankbar, wenn Sie mir bald antworten könnten. | sein, Konjunktiv II
+hint: Ich ___, dass wir eine Pause machen. | vorschlagen, Konjunktiv II
+also: Ich ___, dass wir eine Pause machen. | schlüge vor
+hint: ___ Sie einen Moment Zeit? | haben, Konjunktiv II
+hint: ___ ich kurz Ihr Telefon benutzen? | dürfen, Konjunktiv II
+hint: ___, wenn wir früher anfangen würden. | = it would be better
+also: ___, wenn wir früher anfangen würden. | Besser wäre es
+
+=== de-indem
+right: Er bleibt fit, indem er jeden Morgen schwimmt. | هر روز صبح شنا می‌کند و این‌طور سرحال می‌ماند.
+wrong: Er bleibt fit, indem schwimmt er jeden Morgen.
+wrong: Er bleibt fit, indem jeden Morgen zu schwimmen.
+why.fa: کلمه‌ی indem جمله‌ی وابسته می‌سازد: اول فاعل می‌آید و فعل صرف‌شده به آخر می‌رود.
+why.en: indem starts a subordinate clause: with a subject, and the conjugated verb at the end.
+why.de: indem leitet einen Nebensatz ein: mit Subjekt und dem finiten Verb am Ende.
+
+right: Sie ging an mir vorbei, ohne mich zu grüßen. | بدون اینکه سلام کند، از کنارم رد شد.
+wrong: Sie ging an mir vorbei, ohne mich grüßen.
+wrong: Sie ging an mir vorbei, ohne zu mich grüßen.
+why.fa: در ساختار ohne … zu، کلمه‌ی zu درست قبل از مصدر می‌آید: mich zu grüßen.
+why.en: With ohne, zu comes right before the infinitive: mich zu grüßen.
+why.de: Bei ohne steht zu direkt vor dem Infinitiv: mich zu grüßen.
+
+right: Er ging hinaus, ohne dass ihn jemand sah. | بیرون رفت، بدون اینکه کسی او را ببیند.
+wrong: Er ging hinaus, ohne jemand ihn zu sehen.
+wrong: Er ging hinaus, ohne dass jemand sah ihn.
+why.fa: فاعل بخش دوم کس دیگری است (jemand)، پس ohne dass لازم است و فعل به آخر می‌رود.
+why.en: The second part has another subject (jemand), so use ohne dass with the verb at the end.
+why.de: Der zweite Teil hat ein anderes Subjekt (jemand), also ohne dass mit dem Verb am Ende.
+
+right: Statt zu warten, ging sie nach Hause. | به جای اینکه منتظر بماند، به خانه رفت.
+wrong: Statt zu warten, sie ging nach Hause.
+wrong: Statt sie wartete, ging sie nach Hause.
+why.fa: بعد از statt باید zu + مصدر بیاید و جمله‌ی اصلی بعد از آن با فعل شروع می‌شود.
+why.en: statt takes zu + infinitive, and the main clause then starts with its verb.
+why.de: statt steht mit zu + Infinitiv, und der Hauptsatz beginnt danach mit dem Verb.
+
+right: Dadurch, dass sie viel liest, kennt sie viele Wörter. | چون زیاد کتاب می‌خواند، کلمه‌های زیادی بلد است.
+wrong: Dadurch, sie viel liest, kennt sie viele Wörter.
+wrong: Dadurch, dass sie viel liest, sie kennt viele Wörter.
+why.fa: بعد از dadurch جمله‌ی dass لازم است، و جمله‌ی اصلی بعد از آن با فعل ادامه پیدا می‌کند.
+why.en: dadurch needs a dass clause, and after it the main clause continues with the verb.
+why.de: dadurch braucht einen dass-Satz, und danach geht der Hauptsatz mit dem Verb weiter.
+
+hint: Die Kinder sind weggelaufen, ohne dass wir es ___. | merken, Perfekt
+hint: Er hat dadurch viel gelernt, dass er im Ausland ___. | arbeiten, Perfekt
+hint: Es hat stark geregnet, wodurch viele Keller ___. | überfluten, Passiv
+also: Es hat stark geregnet, wodurch viele Keller ___. | überflutet worden sind
+hint: Du kannst den Fehler beheben, ___ du das Programm neu startest. | = by (doing)
+hint: Du kannst den Fehler beheben, indem du das Programm neu ___. | starten
+also: ___, spielt er den ganzen Tag Computerspiele. | Anstatt zu lernen
+
+=== de-correlates
+right: Ich habe mich daran gewöhnt, früh aufzustehen. | به زود بیدار شدن عادت کرده‌ام.
+wrong: Ich habe mich an gewöhnt, früh aufzustehen.
+wrong: Ich habe mich an es gewöhnt, früh aufzustehen.
+why.fa: وقتی مفعولِ an یک جمله یا مصدر است، به جای an می‌گوییم daran.
+why.en: When a clause or infinitive follows instead of a noun, an becomes daran.
+why.de: Folgt statt eines Nomens ein Satz oder Infinitiv, wird an zu daran.
+
+right: Sie hat Angst davor, allein zu fliegen. | می‌ترسد تنها پرواز کند.
+wrong: Sie hat Angst vor, allein zu fliegen.
+wrong: Sie hat Angst darauf, allein zu fliegen.
+why.fa: کلمه‌ی Angst حرف اضافه‌ی vor می‌گیرد، و وقتی بعدش zu + مصدر می‌آید می‌گوییم davor.
+why.en: Angst goes with vor, and before a zu infinitive it becomes davor.
+why.de: Angst steht mit vor, und vor einem Infinitiv mit zu wird daraus davor.
+
+right: Es ist schön, dass du wieder gesund bist. | چه خوب که حالت دوباره خوب شده است.
+wrong: Es ist schön, du wieder gesund bist.
+wrong: Es ist schön, dass du bist wieder gesund.
+why.fa: کلمه‌ی es به جمله‌ی بعدی اشاره می‌کند. این جمله dass لازم دارد و فعلش به آخر می‌رود.
+why.en: es announces the dass clause; here dass is needed and the verb goes to the end.
+why.de: es kündigt den dass-Satz an; hier braucht man dass, und das Verb steht am Ende.
+
+right: Wir reden gerade darüber, wohin wir reisen. | داریم درباره‌ی این حرف می‌زنیم که کجا سفر کنیم.
+wrong: Wir reden gerade daüber, wohin wir reisen.
+wrong: Wir reden gerade über, wohin wir reisen.
+why.fa: حرف اضافه‌ی über با مصوت شروع می‌شود، پس یک r اضافه می‌کنیم: da + r + über.
+why.en: über starts with a vowel, so an r is added: da + r + über.
+why.de: über beginnt mit einem Vokal, deshalb kommt ein r dazu: da + r + über.
+
+right: Ich bin dafür, dass wir eine Pause machen. | موافقم که کمی استراحت کنیم.
+wrong: Ich bin für, dass wir eine Pause machen.
+wrong: Ich bin dafür, wir eine Pause machen.
+why.fa: قبل از جمله‌ی dass به جای für می‌گوییم dafür، و خود dass هم لازم است.
+why.en: Before a dass clause für becomes dafür, and dass itself is needed too.
+why.de: Vor einem dass-Satz wird für zu dafür, und auch dass selbst ist nötig.
+
+hint: Denk bitte ___, die Tür abzuschließen. | da- + Präposition
+hint: Denk bitte daran, die Tür ___. | abschließen
+
+=== de-conditional-clauses
+right: Falls du später kommst, ruf mich bitte an. | اگر دیرتر آمدی، لطفاً به من زنگ بزن.
+wrong: Falls kommst du später, ruf mich bitte an.
+wrong: Falls du später kommen, ruf mich bitte an.
+why.fa: بعد از falls فاعل می‌آید و فعل صرف‌شده به آخر جمله می‌رود: du … kommst.
+why.en: After falls comes the subject, and the conjugated verb stands at the end: du … kommst.
+why.de: Nach falls kommt das Subjekt, und das finite Verb steht am Ende: du … kommst.
+
+right: Ich weiß nicht, ob der Laden heute offen ist. | نمی‌دانم مغازه امروز باز است یا نه.
+wrong: Ich weiß nicht, falls der Laden heute offen ist.
+wrong: Ich weiß nicht, ob der Laden ist heute offen.
+why.fa: این سؤال غیرمستقیم است («… یا نه»)، پس ob لازم دارد، نه falls، و فعل به آخر می‌رود.
+why.en: This is an indirect question ("whether or not"), so it needs ob, with the verb at the end.
+why.de: Das ist eine indirekte Frage („… oder nicht“), also ob mit dem Verb am Ende.
+
+right: Wir gehen wandern, es sei denn, das Wetter ist schlecht. | می‌رویم کوه‌پیمایی، مگر اینکه هوا بد باشد.
+wrong: Wir gehen wandern, es sei denn, das Wetter schlecht ist.
+wrong: Wir gehen wandern, es sei denn, ist das Wetter schlecht.
+why.fa: بعد از es sei denn بدون dass، جمله‌ی اصلی می‌آید و فعل در جایگاه دوم است.
+why.en: After es sei denn without dass, a main clause follows, with the verb second.
+why.de: Nach es sei denn ohne dass folgt ein Hauptsatz mit dem Verb an zweiter Stelle.
+
+right: Brauchst du Geld, dann sag mir Bescheid. | اگر پول لازم داری، به من بگو.
+wrong: Wenn brauchst du Geld, dann sag mir Bescheid.
+wrong: Falls brauchst du Geld, dann sag mir Bescheid.
+why.fa: فعل فقط وقتی اول جمله می‌آید که wenn یا falls نگفته باشیم.
+why.en: The verb comes first only when there is no wenn or falls.
+why.de: Das Verb steht nur ohne wenn oder falls am Anfang.
+
+right: Bei starkem Wind fahren keine Schiffe. | وقتی باد شدید باشد، کشتی‌ها حرکت نمی‌کنند.
+wrong: Bei starker Wind fahren keine Schiffe.
+wrong: Falls starkem Wind fahren keine Schiffe.
+why.fa: وقتی شرط فقط یک اسم است، bei + Dativ می‌گوییم. کلمه‌ی falls یک جمله‌ی کامل لازم دارد.
+why.en: For a condition with a noun use bei + dative; falls needs a whole clause.
+why.de: Eine Bedingung mit Nomen steht mit bei + Dativ; falls braucht einen ganzen Satz.
+
+hint: Ich komme mit, ___, es regnet. | = unless
+hint: Nimm einen Schirm mit, ___ es regnet. | = in case
+hint: Nimm einen Schirm mit, falls es ___. | regnen
+also: Nimm einen Schirm mit, falls es ___. | regnen sollte
+hint: Sofern nichts ___, sind wir um acht da. | dazwischenkommen
+hint: ___ nichts dazwischenkommt, sind wir um acht da. | = provided that
+also: ___ nichts dazwischenkommt, sind wir um acht da. | Falls | Wenn
+hint: Wäre das Wetter besser, ___ wir draußen essen. | werden, Konjunktiv II
+hint: ___ das Wetter besser, würden wir draußen essen. | sein, Konjunktiv II
+also: ___ Regen fällt das Konzert aus. | Im Falle von | Im Fall von
+also: ___ eines Brandes benutzen Sie bitte die Treppe. | Im Fall
+skip: Verb am Anfang · Beispiel
+skip: bei / im Falle · Beispiel
+skip: falls · Beispiel
+skip: sofern · Beispiel
+
+=== de-infinitive-perfect
+right: Er glaubt, den Schlüssel verloren zu haben. | فکر می‌کند کلید را گم کرده است.
+wrong: Er glaubt, den Schlüssel zu verloren haben.
+wrong: Er glaubt, den Schlüssel verloren haben.
+why.fa: کلمه‌ی zu بین Partizip II و haben می‌آید: verloren zu haben.
+why.en: zu stands between the past participle and haben: verloren zu haben.
+why.de: zu steht zwischen Partizip II und haben: verloren zu haben.
+
+right: Sie ist froh, so früh angekommen zu sein. | خوشحال است که این‌قدر زود رسیده است.
+wrong: Sie ist froh, so früh angekommen zu haben.
+wrong: Sie ist froh, so früh zu angekommen sein.
+why.fa: فعل ankommen در Perfekt با sein می‌آید، پس می‌گوییم angekommen zu sein.
+why.en: ankommen forms its Perfekt with sein, so it is angekommen zu sein.
+why.de: ankommen bildet das Perfekt mit sein, also angekommen zu sein.
+
+right: Er hat keine Lust, ständig kritisiert zu werden. | حوصله ندارد مدام از او ایراد بگیرند.
+wrong: Er hat keine Lust, ständig zu kritisiert werden.
+wrong: Er hat keine Lust, ständig kritisieren zu werden.
+why.fa: مصدر مجهول با zu این‌طور ساخته می‌شود: Partizip II + zu werden.
+why.en: The passive infinitive with zu is: past participle + zu werden.
+why.de: Der Infinitiv Passiv mit zu lautet: Partizip II + zu werden.
+
+right: Ich bin froh, dass du mir geholfen hast. | خوشحالم که کمکم کردی.
+wrong: Ich bin froh, du mir geholfen zu haben.
+wrong: Ich bin froh, dass du mir geholfen zu haben.
+why.fa: من خوشحالم، ولی تو کمک کرده‌ای. پس dass با فعل صرف‌شده لازم است.
+why.en: I am glad, but you did the helping, so you need dass with a conjugated verb.
+why.de: Ich bin froh, aber du hast geholfen, deshalb steht dass mit finitem Verb.
+
+right: Er scheint alles vergessen zu haben. | به نظر می‌رسد همه‌چیز را فراموش کرده است.
+wrong: Er scheint alles vergessen haben.
+wrong: Er scheint alles zu vergessen haben.
+why.fa: فعل scheinen مصدر با zu می‌گیرد، و برای گذشته می‌گوییم vergessen zu haben.
+why.en: scheinen needs an infinitive with zu; for the past it is vergessen zu haben.
+why.de: scheinen braucht einen Infinitiv mit zu; für die Vergangenheit heißt er vergessen zu haben.
+
+hint: Das Kind hat Angst, allein ___. | lassen, Infinitiv Passiv
+hint: Er behauptet, nichts davon ___. | wissen, Infinitiv Perfekt
+hint: Er gibt zu, einen Fehler ___. | machen, Infinitiv Perfekt
+hint: Es tut mir leid, Sie ___. | stören, Infinitiv Perfekt
+hint: Ich erinnere mich, die Tür ___. | abschließen, Infinitiv Perfekt
+hint: Ich freue mich, Sie ___. | kennenlernen, Infinitiv Perfekt
+hint: Ich hoffe, zum Vorstellungsgespräch ___. | einladen, Infinitiv Passiv
+hint: Niemand mag es, ___. | auslachen, Infinitiv Passiv
+hint: Sie bedauert, nicht früher ___. | kommen, Infinitiv Perfekt
+hint: Sie ist stolz, die Prüfung ___. | bestehen, Infinitiv Perfekt
+
+=== de-modal-subjective
+right: Sie ist nicht im Büro, sie muss schon gegangen sein. | در دفتر نیست، حتماً رفته است.
+wrong: Sie ist nicht im Büro, sie muss schon gegangen haben.
+wrong: Sie ist nicht im Büro, sie muss schon ist gegangen.
+why.fa: بعد از muss مصدر گذشته می‌آید، و فعل gehen با sein صرف می‌شود: gegangen sein.
+why.en: After muss comes the past infinitive, and gehen goes with sein: gegangen sein.
+why.de: Nach muss steht der Infinitiv Perfekt, und gehen steht mit sein: gegangen sein.
+
+right: Der neue Chef soll sehr streng sein. | می‌گویند رئیس جدید خیلی سخت‌گیر است.
+wrong: Der neue Chef soll sehr streng ist.
+wrong: Der neue Chef sollt sehr streng sein.
+why.fa: شکل soll برای er پسوند نمی‌گیرد و در آخر جمله مصدر می‌آید: soll … sein.
+why.en: soll has no ending for er, and the last verb is an infinitive: soll … sein.
+why.de: soll hat bei er keine Endung, und am Ende steht der Infinitiv: soll … sein.
+
+right: Er will das Geld nie bekommen haben. | ادعا می‌کند که پول را هرگز نگرفته است.
+wrong: Er will das Geld nie bekommen hat.
+wrong: Er will das Geld nie bekommt haben.
+why.fa: ادعا درباره‌ی گذشته را با will + Partizip II + haben می‌گوییم: bekommen haben.
+why.en: A claim about the past is will + past participle + haben: bekommen haben.
+why.de: Eine Behauptung über Vergangenes: will + Partizip II + haben, also bekommen haben.
+
+right: Das dürfte nicht einfach werden. | احتمالاً آسان نخواهد بود.
+wrong: Das dürfte nicht einfach zu werden.
+wrong: Das dürfte nicht einfach wird.
+why.fa: بعد از dürfte، مثل همه‌ی مُدال‌ها، مصدر بدون zu می‌آید: werden.
+why.en: After dürfte, as with all modals, comes an infinitive without zu: werden.
+why.de: Nach dürfte steht wie bei allen Modalverben der Infinitiv ohne zu: werden.
+
+right: Gestern muss es hier geregnet haben, alles ist nass. | حتماً دیروز اینجا باران آمده است، همه‌جا خیس است.
+wrong: Gestern muss es hier regnen, alles ist nass.
+wrong: Gestern muss es hier geregnet, alles ist nass.
+why.fa: حدس درباره‌ی دیروز است، پس مصدر گذشته لازم داریم: geregnet haben.
+why.en: The guess is about yesterday, so you need the past infinitive: geregnet haben.
+why.de: Die Vermutung betrifft gestern, deshalb der Infinitiv Perfekt: geregnet haben.
+
+also: Das Licht ist an, sie ___ zu Hause sein. | müsste
+hint: Die Reparatur ___ etwa 200 Euro kosten. | dürfen
+hint: Es klingelt. Das ___ der Nachbar sein. | können
+also: Es klingelt. Das ___ der Nachbar sein. | kann
+hint: Er will den Täter ___. | sehen, Infinitiv Perfekt
+hint: Er kann das nicht ___. | wissen, Infinitiv Perfekt
+hint: Das muss ein Missverständnis ___. | sein, Infinitiv Perfekt
+hint: Der Täter soll über die Grenze ___. | fliehen, Infinitiv Perfekt
+hint: Sie dürfte schon ___. | gehen, Infinitiv Perfekt
+
+=== de-verb-noun-phrases
+right: Kann ich dir eine Frage stellen? | می‌توانم یک سؤال از تو بپرسم؟
+wrong: Kann ich dir eine Frage fragen?
+wrong: Kann ich dir eine Frage machen?
+why.fa: در آلمانی برای «سؤال پرسیدن» ترکیب ثابت eine Frage stellen را به کار می‌بریم.
+why.en: "To ask a question" is a fixed phrase in German: eine Frage stellen.
+why.de: Die feste Verbindung heißt eine Frage stellen.
+
+right: Das Auto steht dir morgen zur Verfügung. | ماشین فردا در اختیار توست.
+wrong: Das Auto steht dir morgen zu Verfügung.
+wrong: Das Auto steht dir morgen in Verfügung.
+why.fa: این ترکیب ثابت است و حرف تعریف در کلمه‌ی zur (= zu der) پنهان است: zur Verfügung.
+why.en: The phrase is fixed, and the article is inside zur (= zu der): zur Verfügung.
+why.de: Die Wendung ist fest, und der Artikel steckt in zur (= zu der): zur Verfügung.
+
+right: Hast du schon eine Entscheidung getroffen? | تصمیمت را گرفته‌ای؟
+wrong: Hast du schon eine Entscheidung genommen?
+wrong: Hast du schon eine Entscheidung gestellt?
+why.fa: «گرفتن» را کلمه‌به‌کلمه ترجمه نکنید. کلمه‌ی Entscheidung فعل treffen می‌گیرد.
+why.en: Don't translate the Persian verb "take" literally; Entscheidung goes with treffen.
+why.de: Entscheidung steht in dieser festen Verbindung mit treffen, nicht mit nehmen oder stellen.
+
+right: Die neue Regel tritt morgen in Kraft. | قانون جدید از فردا اجرا می‌شود.
+wrong: Die neue Regel kommt morgen in Kraft.
+wrong: Die neue Regel tritt morgen in die Kraft.
+why.fa: این ترکیب ثابت است و حرف تعریف ندارد: in Kraft treten.
+why.en: This phrase is fixed and has no article: in Kraft treten.
+why.de: Diese Wendung ist fest und hat keinen Artikel: in Kraft treten.
+
+right: Er nimmt keine Rücksicht auf andere. | ملاحظه‌ی دیگران را نمی‌کند.
+wrong: Er nimmt keine Rücksicht für andere.
+wrong: Er tut keine Rücksicht auf andere.
+why.fa: هم فعل ثابت است و هم حرف اضافه: Rücksicht nehmen auf.
+why.en: Both the verb and the preposition are fixed: Rücksicht nehmen auf.
+why.de: Verb und Präposition sind fest: Rücksicht nehmen auf.
+
+hint: Darf ich Ihnen ___? | Frage
+hint: Wir müssen bald ___. | Entscheidung
+also: Wir müssen bald ___. | eine Entscheidung fällen
+also: Wir sollten auch andere Lösungen ___. | in Erwägung ziehen
+
+=== de-als-ob
+right: Er redet, als ob er alles wüsste. | طوری حرف می‌زند که انگار همه‌چیز را می‌داند.
+wrong: Er redet, als ob wüsste er alles.
+wrong: Er redet, als ob er wüsste alles.
+why.fa: بعد از als ob فعل به آخر جمله می‌رود: als ob er alles wüsste.
+why.en: After als ob the verb goes to the end: als ob er alles wüsste.
+why.de: Nach als ob steht das Verb am Ende: als ob er alles wüsste.
+
+right: Das Kind tut so, als wäre es krank. | بچه وانمود می‌کند که مریض است.
+wrong: Das Kind tut so, als es krank wäre.
+wrong: Das Kind tut so, ob wäre es krank.
+why.fa: در شکل کوتاه، ob را نمی‌گوییم و فعل بلافاصله بعد از als می‌آید: als wäre es.
+why.en: In the short form without ob, the verb comes right after als: als wäre es.
+why.de: In der Kurzform ohne ob steht das Verb direkt nach als: als wäre es.
+
+right: Du siehst aus, als ob du nicht geschlafen hättest. | قیافه‌ات طوری است که انگار نخوابیده‌ای.
+wrong: Du siehst aus, als ob du nicht geschlafen wärst.
+wrong: Du siehst aus, als ob du nicht schlafen hättest.
+why.fa: برای گذشته Partizip II + hättest لازم است، چون فعل schlafen در Perfekt با haben می‌آید.
+why.en: For the past use past participle + hättest, because schlafen goes with haben.
+why.de: Für die Vergangenheit steht Partizip II + hättest, denn schlafen bildet das Perfekt mit haben.
+
+right: Sie benimmt sich, als ob sie hier die Chefin wäre. | طوری رفتار می‌کند که انگار اینجا رئیس است.
+wrong: Sie benimmt sich, dass sie hier die Chefin wäre.
+wrong: Sie benimmt sich, ob sie hier die Chefin wäre.
+why.fa: برای «انگار» als ob لازم است. کلمه‌های dass و ob به‌تنهایی این معنی را ندارند.
+why.en: "As if" is als ob; dass or ob alone does not have this meaning.
+why.de: Für einen irrealen Vergleich braucht man als ob; dass oder ob allein reicht nicht.
+
+hint: Als ob ich das nicht ___! | wissen, Konjunktiv II
+hint: ___ ich das nicht wüsste! | = as if
+also: ___ ich das nicht wüsste! | Als wenn
+hint: Das klingt, ___ du keine Lust hättest. | = as if
+also: Das klingt, ___ du keine Lust hättest. | als wenn | wie wenn
+hint: Das klingt, als ob du keine Lust ___. | haben, Konjunktiv II
+hint: Du siehst aus, ___ du ein Gespenst gesehen. | als, haben, Konjunktiv II
+hint: Er tut so, als hätte er nichts ___. | hören
+hint: Er tut so, als ob er keine Zeit ___. | haben, Konjunktiv II
+hint: Es fühlt sich an, ___ ich nie weg gewesen. | als, sein, Konjunktiv II
+hint: Es sieht so aus, ___ es gleich regnen würde. | = as if
+also: Es sieht so aus, ___ es gleich regnen würde. | als wenn | wie wenn
+hint: Es sieht so aus, als ob es gleich regnen ___. | werden, Konjunktiv II
+hint: Sie lächelte, ___ nichts passiert. | als, sein, Konjunktiv II
+hint: Sie lächelte, als wäre nichts ___. | passieren
+hint: Sie spricht Deutsch, ___ es ihre Muttersprache. | als, sein, Konjunktiv II
+
+=== de-prefix-verbs-both
+right: Ich habe den Text ins Persische übersetzt. | متن را به فارسی ترجمه کرده‌ام.
+wrong: Ich habe den Text ins Persische übergesetzt.
+wrong: Ich habe den Text ins Persische geübersetzt.
+why.fa: فعل übersetzen به معنی «ترجمه کردن» جدا نمی‌شود، پس ge- هم نمی‌گیرد.
+why.en: übersetzen meaning "translate" is inseparable, so it takes no ge-.
+why.de: übersetzen im Sinne von „in eine andere Sprache bringen“ ist untrennbar, also ohne ge-.
+
+right: Wir unterhalten uns oft über Politik. | اغلب درباره‌ی سیاست با هم حرف می‌زنیم.
+wrong: Wir halten uns oft über Politik unter.
+why.fa: فعل sich unterhalten (گپ زدن) جداشدنی نیست و unter- به فعل چسبیده می‌ماند.
+why.en: sich unterhalten (to chat) is inseparable; unter- stays attached to the verb.
+why.de: sich unterhalten (= miteinander reden) ist untrennbar; unter- bleibt am Verb.
+
+right: Es ist schwer, diesen Satz zu übersetzen. | ترجمه‌ی این جمله سخت است.
+wrong: Es ist schwer, diesen Satz überzusetzen.
+why.fa: فعل übersetzen به معنی «ترجمه کردن» جدا نمی‌شود، پس zu قبل از کل فعل می‌آید: zu übersetzen.
+why.en: "To translate" is inseparable, so zu comes before the whole verb: zu übersetzen.
+why.de: In dieser Bedeutung ist das Verb untrennbar, deshalb steht zu davor: zu übersetzen.
+
+right: Sie geht gut mit Geld um. | خوب بلد است پولش را مدیریت کند.
+wrong: Sie umgeht gut mit Geld.
+wrong: Sie geht um gut mit Geld.
+why.fa: فعل umgehen mit (رفتار کردن با) جداشدنی است و پیشوند um به آخر جمله می‌رود.
+why.en: umgehen mit (to deal with) is separable: the prefix um goes to the end.
+why.de: umgehen mit (= behandeln) ist trennbar: Das Präfix um steht am Ende.
+
+right: Hast du den Vertrag schon unterschrieben? | قرارداد را امضا کرده‌ای؟
+wrong: Hast du den Vertrag schon untergeschrieben?
+wrong: Hast du den Vertrag schon geunterschrieben?
+why.fa: فعل unterschreiben جدانشدنی است و Partizip II آن ge- ندارد: unterschrieben.
+why.en: unterschreiben is inseparable, and its past participle has no ge-: unterschrieben.
+why.de: unterschreiben ist untrennbar, und das Partizip II hat kein ge-: unterschrieben.
+
+hint: Der Fährmann ___ uns ans andere Ufer über. | übersetzen
+hint: Wir ___ die Stadt, um den Stau zu vermeiden. | = bypass, um-
+hint: Wir haben uns lange ___. | = chat, unter-
+also: Könnten Sie das bitte ___? | noch einmal sagen | nochmal sagen | noch mal sagen
+
+=== de-extended-attributes
+right: Die von allen geliebte Oma wird heute neunzig. | مادربزرگ که همه دوستش دارند، امروز نودساله می‌شود.
+wrong: Die Oma von allen geliebte wird heute neunzig.
+wrong: Die von allen liebende Oma wird heute neunzig.
+why.fa: توضیح قبل از اسم می‌آید. همه او را دوست دارند، پس Partizip II لازم است: geliebte.
+why.en: The description comes before the noun, and because others love her it is Partizip II: geliebte.
+why.de: Das Attribut steht vor dem Nomen, und weil andere sie lieben, Partizip II: geliebte.
+
+right: Das im Keller stehende Fahrrad gehört mir. | دوچرخه‌ای که در زیرزمین است مال من است.
+wrong: Das im Keller stehend Fahrrad gehört mir.
+wrong: Das stehende im Keller Fahrrad gehört mir.
+why.fa: عبارت im Keller قبل از Partizip می‌آید. خود Partizip درست قبل از اسم است و پسوند صفت می‌گیرد.
+why.en: im Keller stands before the participle, and the participle has an adjective ending before the noun.
+why.de: im Keller steht vor dem Partizip, und das Partizip hat vor dem Nomen eine Adjektivendung.
+
+right: Der gestern gekaufte Käse schmeckt gut. | پنیری که دیروز خریدیم خوشمزه است.
+wrong: Der gestern kaufende Käse schmeckt gut.
+wrong: Der gekaufte gestern Käse schmeckt gut.
+why.fa: پنیر را خریده‌اند (مجهول)، پس Partizip II لازم است که درست قبل از اسم می‌آید.
+why.en: The cheese was bought (passive), so you need Partizip II, right before the noun.
+why.de: Der Käse wurde gekauft (Passiv), also Partizip II direkt vor dem Nomen.
+
+right: Die noch zu lösenden Probleme sind klein. | مشکلاتی که هنوز باید حل شوند، کوچک‌اند.
+wrong: Die noch zu gelösten Probleme sind klein.
+wrong: Die noch zu lösen Probleme sind klein.
+why.fa: برای «باید … شود» می‌گوییم zu + Partizip I و پسوند صفت را اضافه می‌کنیم: zu lösenden.
+why.en: For "still to be done" use zu + Partizip I + adjective ending: zu lösenden.
+why.de: Für „muss noch gemacht werden“: zu + Partizip I + Adjektivendung, also zu lösenden.
+
+right: Wir fahren mit dem um neun Uhr abfahrenden Bus. | با اتوبوسی می‌رویم که ساعت نه حرکت می‌کند.
+wrong: Wir fahren mit dem um neun Uhr abfahrende Bus.
+wrong: Wir fahren mit dem um neun Uhr abfahrend Bus.
+why.fa: بعد از dem صفت و Partizip پسوند ‎-en می‌گیرند، حتی اگر از dem خیلی دور باشند.
+why.en: After dem, adjectives and participles take -en, however far away the article is.
+why.de: Nach dem bekommen Adjektive und Partizipien -en, auch wenn der Artikel weit weg steht.
+
+hint: Der ___ Bau beginnt endlich im Mai. | er ist seit Jahren geplant
+hint: Der ___ Zug hat zehn Minuten Verspätung. | er kommt aus München
+hint: Die ___ Energiepreise belasten viele Familien. | sie steigen ständig
+hint: Die ___ Künstlerin stellt zum ersten Mal in Wien aus. | sie lebt in Berlin
+hint: Die ___ Studie zeigt überraschende Ergebnisse. | man hat sie gestern veröffentlicht
+hint: Wir suchen eine ___ Mitarbeiterin. | sie spricht gut Deutsch
+
+=== de-nachfeld
+right: Er hat gesagt, dass er keine Zeit hat. | گفت که وقت ندارد.
+wrong: Er hat, dass er keine Zeit hat, gesagt.
+wrong: Er gesagt hat, dass er keine Zeit hat.
+why.fa: کلمه‌ی gesagt قاب فعلی را می‌بندد و جمله‌ی dass بعد از آن می‌آید.
+why.en: gesagt closes the verbal bracket, and the dass clause comes after it.
+why.de: gesagt schließt die Satzklammer, und der dass-Satz folgt danach.
+
+right: Ich habe einen neuen Computer gekauft. | یک کامپیوتر نو خریده‌ام.
+wrong: Ich habe gekauft einen neuen Computer.
+wrong: Ich gekauft habe einen neuen Computer.
+why.fa: مفعول Akkusativ داخل قاب می‌ماند، یعنی بین habe و gekauft.
+why.en: The accusative object stays inside the bracket, between habe and gekauft.
+why.de: Das Akkusativobjekt bleibt in der Klammer, zwischen habe und gekauft.
+
+right: Er ist heute früher aufgestanden als sonst. | امروز زودتر از همیشه بیدار شد.
+wrong: Er ist heute als sonst früher aufgestanden.
+wrong: Er ist als sonst heute früher aufgestanden.
+why.fa: در فارسی می‌گوییم «از همیشه زودتر»، ولی در آلمانی als … بعد از صفت تفضیلی می‌آید.
+why.en: Unlike in Persian, als … comes after the comparative, not before it.
+why.de: Anders als im Persischen steht als … nach dem Komparativ, nicht davor.
+
+right: Ich habe dich gestern im Park gesehen. | دیروز در پارک دیدمت.
+wrong: Ich habe gestern im Park gesehen dich.
+wrong: Ich habe gesehen dich gestern im Park.
+why.fa: ضمیر dich داخل قاب می‌ماند و بعد از فعل آخر نمی‌آید.
+why.en: The pronoun dich stays inside the bracket and does not follow the final verb.
+why.de: Das Pronomen dich bleibt in der Klammer und steht nicht nach dem letzten Verb.
+
+hint: Er hat mehrmals versucht, ___. | anrufen
+also: Er hat mehrmals versucht, ___. | bei mir anzurufen
+hint: Ich habe gestern gehört, ___. | dass, er, umziehen
+hint: Sie hat mir versprochen, ___. | pünktlich, sein
+hint: Wir haben den Mann gesehen, ___. | er wohnt nebenan
+also: Wir haben den Mann gesehen, ___. | welcher nebenan wohnt
+
+=== de-relative-wer-was
+right: Er hat sofort geantwortet, was mich überrascht hat. | فوراً جواب داد، که برایم غیرمنتظره بود.
+wrong: Er hat sofort geantwortet, das mich überrascht hat.
+wrong: Er hat sofort geantwortet, dass mich überrascht hat.
+why.fa: کلمه‌ی was به کل جمله‌ی قبل برمی‌گردد، نه به یک اسم.
+why.en: was refers to the whole statement before it, not to a noun.
+why.de: was bezieht sich auf die ganze Aussage davor, nicht auf ein Nomen.
+
+right: Wer zuerst kommt, darf wählen. | هر کس اول بیاید، حق انتخاب دارد.
+wrong: Wem zuerst kommt, darf wählen.
+wrong: Jeder zuerst kommt, darf wählen.
+why.fa: فاعل kommt «هر کس که» است، و این در حالت Nominativ می‌شود wer.
+why.en: "Whoever" as the subject of kommt is wer.
+why.de: Als Subjekt von kommt braucht man wer (= jeder, der).
+
+right: Wen ich nicht kenne, den lade ich nicht ein. | کسی را که نمی‌شناسم، دعوت نمی‌کنم.
+wrong: Wer ich nicht kenne, den lade ich nicht ein.
+wrong: Wen ich nicht kenne, der lade ich nicht ein.
+why.fa: فعل‌های kennen و einladen هر دو مفعول Akkusativ دارند، پس wen و den لازم است.
+why.en: kennen and einladen both take the accusative, so wen and den.
+why.de: kennen und einladen stehen beide mit Akkusativ, also wen und den.
+
+right: Das ist etwas, woran ich nie gedacht habe. | این چیزی است که هیچ‌وقت به آن فکر نکرده‌ام.
+wrong: Das ist etwas, daran ich nie gedacht habe.
+wrong: Das ist etwas, was ich nie daran gedacht habe.
+why.fa: فعل denken حرف اضافه‌ی an می‌گیرد، پس برای اشاره به etwas می‌گوییم woran (wor- + an).
+why.en: denken goes with an, so referring back to etwas you need wor- + an: woran.
+why.de: denken steht mit an, deshalb braucht man nach etwas wor- + an: woran.
+
+right: Alles, was er erzählt, ist wahr. | هر چه تعریف می‌کند، درست است.
+wrong: Alles, wer er erzählt, ist wahr.
+wrong: Alles, was erzählt er, ist wahr.
+why.fa: بعد از alles کلمه‌ی was می‌آید و فعل جمله‌ی موصولی به آخر می‌رود: was er erzählt.
+why.en: alles is followed by was, and the verb of the relative clause comes last: was er erzählt.
+why.de: Nach alles steht was, und das Verb des Relativsatzes steht am Ende: was er erzählt.
+
+also: Das Einzige, ___ mir fehlt, ist Zeit. | das
+hint: Das ist das Schönste, ___ ich je gesehen habe. | = that
+also: Das ist das Schönste, ___ ich je gesehen habe. | das
+hint: Das ist das Schönste, was ich je ___. | sehen, Perfekt
+hint: Er hat mir beim Umzug geholfen, ___ ich sehr nett fand. | = which
+hint: Er hat mir beim Umzug geholfen, was ich sehr nett ___. | finden, Präteritum
+hint: Es gibt nichts, ___ ich mich mehr freuen würde. | = about which
+hint: Es gibt nichts, worüber ich mich mehr ___. | freuen, Konjunktiv II
+also: Es gibt nichts, worüber ich mich mehr ___. | freute
+hint: Ich glaube nicht alles, ___ in der Zeitung steht. | = that
+hint: Sie hat die Stelle bekommen, ___ sie lange gewartet hatte. | = for which
+hint: Sie hat die Stelle bekommen, worauf sie lange ___. | warten, Plusquamperfekt
+hint: ___ du gestern gesagt hast, stimmt nicht. | = what
+also: Was du gestern ___, stimmt nicht. | sagtest
+also: Wem das Essen nicht ___, der kann etwas anderes bestellen. | zusagt
+hint: ___ A sagt, muss auch B sagen. | = whoever
+hint: ___ viel liest, schreibt besser. | = whoever
+
+=== de-participle-clauses
+right: Zu Hause angekommen, machte sie zuerst Tee. | وقتی به خانه رسید، اول چای درست کرد.
+wrong: Zu Hause angekommen, sie machte zuerst Tee.
+wrong: Zu Hause angekommt, machte sie zuerst Tee.
+why.fa: این گروه کوتاه جایگاه اول را می‌گیرد، پس فعل بلافاصله بعدش می‌آید: machte sie.
+why.en: The participle clause takes position 1, so the verb comes next: machte sie.
+why.de: Der Partizipialsatz besetzt Position 1, deshalb folgt direkt das Verb: machte sie.
+
+right: Genau genommen ist die Tomate eine Frucht. | دقیقش را بخواهی، گوجه‌فرنگی میوه است.
+wrong: Genau nehmend ist die Tomate eine Frucht.
+wrong: Genau genehmt ist die Tomate eine Frucht.
+why.fa: این یک عبارت ثابت با Partizip II است: genau genommen.
+why.en: This is a fixed phrase with the past participle: genau genommen.
+why.de: Das ist eine feste Wendung mit Partizip II: genau genommen.
+
+right: Leise singend räumte sie die Küche auf. | زیر لب آواز می‌خواند و آشپزخانه را مرتب می‌کرد.
+wrong: Leise gesungen räumte sie die Küche auf.
+wrong: Leise singen räumte sie die Küche auf.
+why.fa: او هم‌زمان خودش آواز می‌خواند، پس Partizip I لازم است: singend.
+why.en: She herself is singing at the same time, so you need Partizip I: singend.
+why.de: Sie singt selbst und gleichzeitig, deshalb Partizip I: singend.
+
+right: Von der Musik geweckt, stand das Kind auf. | بچه از صدای موسیقی بیدار شد و از جایش بلند شد.
+wrong: Von der Musik weckend, stand das Kind auf.
+wrong: Von der Musik geweckte, stand das Kind auf.
+why.fa: موسیقی بچه را بیدار کرده است (مجهول)، پس Partizip II بدون پسوند لازم است: geweckt.
+why.en: The music woke the child (passive), so use Partizip II without an ending: geweckt.
+why.de: Die Musik weckte das Kind (Passiv), also Partizip II ohne Endung: geweckt.
+
+hint: Laut ___ lief das Kind durch den Garten. | singen
+hint: Von allen ___, verließ sie die Bühne. | bewundern
+hint: ___ habe ich keine Lust. | ehrlich, sagen
+hint: ___ ist das nicht richtig. | genau, nehmen
+also: ___ ist das nicht richtig. | Genaugenommen
+hint: ___: Wir brauchen mehr Zeit. | kurz, sagen

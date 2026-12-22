@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.05 — 2026-12-22
+
+- **The grammar lessons were checked rule by rule** (222 lessons, German and English): wrong and incomplete rules are put right, missing exceptions added, and lessons no longer contradict each other.
+- **"Which sentence is correct?" asks about the lesson**: 1,084 sentences written for the lessons' own rules, each with wrong versions that a learner really makes, and with the reason why. Before, most of the wrong sentences only had a wrong article or a missing -s, whatever the lesson was about.
+- **Right answers are no longer refused**: about 650 more answers count in the gaps where two words are right (weil and da, although and though, möchte and würde). Gaps that could not be answered from the sentence got a hint or are not asked any more.
+- **The Persian of all grammar lessons and cheat sheets was rewritten**: plain sentences, the same grammar terms everywhere.
+
 ## 2.04 — 2026-12-22
 
 - **The Learn path keeps moving**:

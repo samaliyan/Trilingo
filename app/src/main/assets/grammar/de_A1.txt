@@ -6,32 +6,32 @@ cat: pronouns
 title.fa: ضمیرهای شخصی و فعل‌های sein و haben
 title.en: Personal pronouns, sein and haben
 title.de: Personalpronomen, sein und haben
-keys: ich, du, er, sie, es, wir, ihr, Sie, pronoun, ضمیر, to be, to have, بودن, داشتن, Sie formal, مؤدبانه, er sie es, Wie geht es dir, Wie geht es Ihnen, Und dir, Und Ihnen, حالت چطور است, Hunger haben, Durst haben, شغل, ملیت, فرق du و Sie, کی Sie بگویم, گرسنه‌ام به آلمانی, sein یا haben, صرف sein و haben
+keys: ich, du, er, sie, es, wir, ihr, Sie, pronoun, ضمیر, to be, to have, بودن, داشتن, Sie formal, مؤدبانه, er sie es, Wie geht es dir, Wie geht es Ihnen, Und dir, Und Ihnen, حالت چطور است, Hunger haben, Durst haben, شغل, ملیت, فرق du و Sie, کی Sie بگویم, گرسنه‌ام به آلمانی, sein یا haben, صرف sein و haben, ضمایر, ضمیرها, ضمایر شخصی, ضمیر شخصی, Pronomen, Personalpronomen, pronouns, personal pronouns, فعل بودن, فعل داشتن, چه موقع sein, کی sein و کی haben, wann benutzt man sein
 words: sein, haben, bin, bist, ist, sind, seid, habe, hast, hat, habt
 see: de-present-regular, de-perfekt
 --- fa
-ضمیرهای فاعلی آلمانی: ich (من)، du (تو)، er/sie/es (او: مذکر/مؤنث/خنثی)، wir (ما)، ihr (شما، جمعِ خودمانی)، sie (آن‌ها) و Sie (شمای مؤدبانه، همیشه با حرف بزرگ).
+ضمیر کلمه‌ای است که به جای اسم می‌آید. ضمیرهای فاعلی آلمانی این‌ها هستند: ich (من)، du (تو)، er/sie/es (او: مذکر/مؤنث/خنثی)، wir (ما)، ihr (شما، چند نفرِ خودمانی)، sie (آن‌ها) و Sie (شما، مؤدبانه).
 
-du را برای دوستان، خانواده و بچه‌ها به کار می‌برند. با آدم‌های ناآشنا و در محیط کاری Sie می‌گویند.
+به دوستان، خانواده و بچه‌ها du می‌گوییم. به آدم‌های ناآشنا و در محیط کار Sie می‌گوییم.
 
-احوال‌پرسی هم با du و Sie فرق دارد:
+احوال‌پرسی خودمانی و مؤدبانه هم با هم فرق دارند:
 • خودمانی: Wie geht es dir? – Gut, danke. Und dir?
 • مؤدبانه: Wie geht es Ihnen? – Gut, danke. Und Ihnen?
 
-دو فعل sein (بودن) و haben (داشتن) بی‌قاعده‌اند و باید حفظ شوند. این دو فعل خیلی مهم‌اند، چون در زمان گذشته (Perfekt) هم به کار می‌روند.
+فعل‌های sein (بودن) و haben (داشتن) بی‌قاعده‌اند و باید صرف آن‌ها را حفظ کنید. این دو فعل خیلی مهم‌اند، چون زمان گذشته (Perfekt) را هم با آن‌ها می‌سازیم.
 
-سه شکل sie را از روی فعل و بافت جمله تشخیص می‌دهیم: sie ist (او، زن)، sie sind (آن‌ها) و Sie sind (شما، مؤدبانه). Sie مؤدبانه در نوشته همیشه با حرف بزرگ است، حتی وسط جمله.
+کلمه‌ی sie سه معنی دارد. معنی درست را از فعل و بقیه‌ی جمله می‌فهمیم: sie ist (او، زن)، sie sind (آن‌ها) و Sie sind (شما، مؤدبانه). ضمیر مؤدبانه‌ی Sie را همیشه با حرف بزرگ می‌نویسیم، حتی وسط جمله.
 
-er، sie و es فقط برای آدم‌ها نیستند. برای اشیا هم به جنس دستوری اسم نگاه می‌کنیم: اسم der → er، اسم die → sie، اسم das → es. مثلاً: Der Tisch ist neu. Er ist sehr schön.
+ضمیرهای er، sie و es فقط برای آدم‌ها نیستند. در آلمانی چیزها هم جنس دستوری دارند و ضمیر به حرف تعریف اسم بستگی دارد: der → er، die → sie، das → es. مثلاً Tisch (میز) حرف تعریف der دارد، پس ضمیرش er است: Der Tisch ist neu. Er ist sehr schön.
 
-• کاربردهای sein: معرفی (Ich bin Sara)، شغل و ملیت (Er ist Lehrer)، حال و ویژگی (Wir sind müde)، مکان (Sie ist zu Hause).
-• کاربردهای haben: داشتن چیزی (Ich habe ein Fahrrad) و چند حالت که فارسی با «بودن» می‌گوید: Hunger haben (گرسنه بودن)، Durst haben (تشنه بودن)، Zeit haben (وقت داشتن).
+• فعل sein را برای معرفی (Ich bin Sara)، شغل و ملیت (Er ist Lehrer)، حال و ویژگی (Wir sind müde) و مکان (Sie ist zu Hause) به کار می‌بریم.
+• فعل haben یعنی داشتن: Ich habe ein Fahrrad. برای گرسنگی و تشنگی هم haben می‌گوییم، در حالی که فارسی «بودن» می‌گوید: Hunger haben (گرسنه بودن)، Durst haben (تشنه بودن). عبارت Zeit haben مثل فارسی است و یعنی «وقت داشتن».
 
-اشتباه رایج: در فارسی «ـام / است» به آخر کلمه می‌چسبد و گاهی اصلاً گفته نمی‌شود، ولی در آلمانی فعل را نمی‌شود حذف کرد: Ich müde. → Ich bin müde. اشتباه دیگر ترجمه‌ی «گرسنه‌ام» با sein است: Ich bin Hunger. → Ich habe Hunger.
+اشتباه رایج: در فارسی «بودن» گاهی فقط یک «ـام» کوتاه است (خسته‌ام)، برای همین بعضی‌ها در آلمانی فعل را جا می‌اندازند. جمله‌ی آلمانی همیشه فعل لازم دارد: Ich müde. → Ich bin müde. بعضی‌ها هم «گرسنه‌ام» را با sein می‌گویند: Ich bin Hunger. → Ich habe Hunger.
 
-اشتباه رایج: «او» در فارسی برای مرد و زن یکی است، ولی در آلمانی باید بین er و sie انتخاب کرد: Meine Schwester? Er ist Ärztin. → Sie ist Ärztin.
+اشتباه رایج: در فارسی به مرد و زن «او» می‌گوییم، ولی در آلمانی باید بین er و sie انتخاب کنیم: Meine Schwester? Er ist Ärztin. → Sie ist Ärztin.
 
-نکته: بعد از sein برای شغل و ملیت معمولاً حرف تعریف نمی‌آید: Ich bin Lehrerin. Er ist Iraner. شکل مؤنث بیشتر شغل‌ها با ‎-in‎ ساخته می‌شود: Lehrer → Lehrerin، Arzt → Ärztin.
+نکته: وقتی با sein شغل یا ملیت کسی را می‌گوییم، معمولاً حرف تعریف نمی‌آوریم: Ich bin Lehrerin. Er ist Iraner. شکل مؤنث بیشتر شغل‌ها پسوند ‎-in‎ دارد: Lehrer → Lehrerin، Arzt → Ärztin.
 --- en
 German subject pronouns: ich (I), du (you, informal), er/sie/es (he/she/it), wir (we), ihr (you all, informal), sie (they) and Sie (you, formal – always with a capital S).
 
@@ -48,7 +48,7 @@ You can tell the three forms of sie apart by the verb and the context: sie ist (
 er, sie and es are not only for people. For things you follow the grammatical gender of the noun: der noun → er, die noun → sie, das noun → es. For example: Der Tisch ist neu. Er ist sehr schön. ("It is very nice.")
 
 • sein is used for introductions (Ich bin Sara), jobs and nationality (Er ist Lehrer), states and qualities (Wir sind müde) and places (Sie ist zu Hause).
-• haben is used for owning things (Ich habe ein Fahrrad) and for some states that English expresses with "to be": Hunger haben (to be hungry), Durst haben (to be thirsty), Zeit haben (to have time).
+• haben is used for owning things (Ich habe ein Fahrrad) and for some states that English expresses with "to be": Hunger haben (to be hungry), Durst haben (to be thirsty). Zeit haben works as in English: to have time.
 
 Common mistake: in Persian "am / is" is a short ending that is sometimes left out, but in German the verb can never be dropped: Ich müde. → Ich bin müde. Another mistake is translating "I am hungry" with sein: Ich bin Hunger. → Ich habe Hunger.
 
@@ -79,10 +79,10 @@ Typischer Fehler: Das persische „او“ bedeutet er und sie. Im Deutschen mus
 
 Hinweis: Bei Beruf und Nationalität steht nach sein meist kein Artikel: Ich bin Lehrerin. Er ist Iraner. Weibliche Berufsbezeichnungen enden oft auf -in: Lehrer → Lehrerin, Arzt → Ärztin.
 --- summary.fa
-• ضمیرها: ich, du, er/sie/es, wir, ihr, sie, Sie
-• du برای دوست و خانواده، Sie (همیشه با حرف بزرگ) برای ناآشنا و محیط کار: Kommen Sie aus dem Iran?
-• sein برای اسم، شغل، حال و مکان: Ich bin müde.
-• haben برای داشتن و برای گرسنگی، تشنگی و وقت: Ich habe Hunger.
+• ضمیرهای فاعلی: ich, du, er/sie/es, wir, ihr, sie, Sie
+• به دوست و خانواده du می‌گوییم. به آدم‌های ناآشنا و در محیط کار Sie می‌گوییم (همیشه با حرف بزرگ): Kommen Sie aus dem Iran?
+• فعل sein برای معرفی، شغل، حال و مکان است: Ich bin müde.
+• فعل haben برای داشتن است و برای گرسنگی، تشنگی و وقت: Ich habe Hunger.
 --- summary.en
 • Pronouns: ich, du, er/sie/es, wir, ihr, sie, Sie
 • du for friends and family, Sie (always capital S) for strangers and at work: Kommen Sie aus dem Iran?
@@ -104,13 +104,13 @@ sie / Sie | sind | haben
 --- examples
 Ich *bin* müde. | من خسته‌ام. | I am tired.
 *Bist du* Student? | تو دانشجو هستی؟ | Are you a student?
-Wir *haben* ein Auto. | ما یک ماشین داریم. | We have a car.
+Wir *haben* ein Auto. | ما ماشین داریم. | We have a car.
 *Haben Sie* Zeit? | وقت دارید؟ (مؤدبانه) | Do you have time? (formal)
 Sie *ist* Ärztin. | او پزشک است. | She is a doctor.
-Wir *sind* aus dem Iran. | ما اهل ایران هستیم. | We are from Iran.
+Wir *sind* aus dem Iran. | ما اهل ایرانیم. | We are from Iran.
 Ich *habe* Hunger. | گرسنه‌ام. | I'm hungry.
 *Seid ihr* heute zu Hause? | شما امروز خانه هستید؟ | Are you (all) at home today?
-Der Tisch ist neu. *Er* ist sehr schön. | میز نو است. خیلی قشنگ است. | The table is new. It is very nice.
+Der Tisch ist neu. *Er* ist sehr schön. | میز نو است. خیلی هم قشنگ است. | The table is new. It is very nice.
 Meine Eltern *haben* einen Garten. | پدر و مادرم یک باغچه دارند. | My parents have a garden.
 Wie geht es *Ihnen*? – Gut, danke. Und *Ihnen*? | حالتان چطور است؟ – خوبم، ممنون. شما چطورید؟ | How are you? – Fine, thanks. And you?
 
@@ -120,40 +120,40 @@ cat: tenses
 title.fa: زمان حال: فعل‌های باقاعده
 title.en: Present tense: regular verbs
 title.de: Präsens: regelmäßige Verben
-keys: Präsens, present, حال, مضارع, endings, پسوند فعل, konjugation, gerade, present continuous, دارم می‌کنم, wissen, -eln, -ern, صرف فعل در زمان حال, پسوند فعل‌های آلمانی, دارم یاد می‌گیرم به آلمانی, چرا du arbeitest
+keys: Präsens, present, حال, مضارع, endings, پسوند فعل, konjugation, gerade, present continuous, دارم می‌کنم, wissen, -eln, -ern, صرف فعل در زمان حال, پسوند فعل‌های آلمانی, دارم یاد می‌گیرم به آلمانی, چرا du arbeitest, افعال باقاعده, فعل‌های باقاعده, صرف فعل, صرف افعال, زمان حال, حال ساده, regelmäßige Verben, Praesens, present tense, verb endings, er öffnet, es regnet
 tags: de-verb
 see: de-present-stem-change, de-pronouns-sein-haben, de-word-order-v2
 --- fa
-مصدر فعل‌های آلمانی معمولاً با ‎-en‎ تمام می‌شود: machen، wohnen، lernen. برای صرف، ‎-en‎ را برمی‌داریم تا ریشه بماند (mach-) و بعد پسوند شخص را اضافه می‌کنیم.
+مصدر شکلی از فعل است که در فرهنگ لغت می‌بینید. مصدر فعل‌های آلمانی معمولاً به ‎-en‎ ختم می‌شود: machen، wohnen، lernen. برای صرف فعل، ‎-en‎ را برمی‌داریم تا ریشه‌ی فعل بماند (mach-‎). بعد پسوند هر شخص را به ریشه اضافه می‌کنیم.
 
-پسوندها: ich ‎-e‎، du ‎-st‎، er/sie/es ‎-t‎، wir ‎-en‎، ihr ‎-t‎، sie/Sie ‎-en‎.
+پسوندها این‌ها هستند: ich ‎-e‎، du ‎-st‎، er/sie/es ‎-t‎، wir ‎-en‎، ihr ‎-t‎، sie/Sie ‎-en‎.
 
-• اگر ریشه با ‎-t‎ یا ‎-d‎ تمام شود، قبل از ‎-st‎ و ‎-t‎ یک e اضافه می‌شود: du arbeitest، er findet.
-• اگر ریشه با ‎-s‎، ‎-ß‎ یا ‎-z‎ تمام شود، برای du فقط ‎-t‎ می‌آید: du heißt، du tanzt.
+• اگر ریشه به ‎-t‎ یا ‎-d‎ ختم شود، قبل از پسوندهای ‎-st‎ و ‎-t‎ یک e می‌آید: du arbeitest، er findet. چند فعل که ریشه‌شان به n یا m ختم می‌شود (öffnen، regnen، rechnen) هم این e را می‌گیرند: er öffnet، es regnet (ولی er lernt).
+• اگر ریشه به ‎-s‎، ‎-ß‎ یا ‎-z‎ ختم شود، با du فقط ‎-t‎ اضافه می‌کنیم: du heißt، du tanzt.
 
-زمان حال آلمانی هم برای «الان» است، هم برای عادت‌ها و هم برای آینده‌ی نزدیک: Morgen arbeite ich (فردا کار می‌کنم).
+زمان حال آلمانی را برای همین الان، برای عادت‌ها و برای آینده‌ی نزدیک به کار می‌بریم: Morgen arbeite ich (فردا کار می‌کنم).
 
-• wir و sie/Sie همیشه همان شکل مصدر را دارند: wir machen، Sie machen. در فعل‌های باقاعده، شکل ihr و er/sie/es یکی است: ihr macht، er macht.
-• فعل‌هایی که مصدرشان به ‎-eln‎ یا ‎-ern‎ تمام می‌شود، برای wir و sie فقط ‎-n‎ می‌گیرند: wir wandern، sie sammeln. با ich در فعل‌های ‎-eln‎ معمولاً e حذف می‌شود: ich sammle.
+• با wir و sie/Sie فعل همان شکل مصدر را دارد: wir machen، Sie machen. فقط sein فرق دارد: wir sind. در فعل‌های باقاعده، شکل ihr و er/sie/es هم یکی است: ihr macht، er macht.
+• فعل‌هایی که مصدرشان به ‎-eln‎ یا ‎-ern‎ ختم می‌شود، با wir و sie فقط ‎-n‎ می‌گیرند: wir wandern، sie sammeln. در فعل‌های ‎-eln‎، با ich معمولاً یک e حذف می‌شود: ich sammle.
 
-آلمانی شکل جداگانه‌ای برای «دارم … می‌کنم» ندارد. «دارم آشپزی می‌کنم» می‌شود Ich koche. برای تأکید روی «همین الان» کلمه‌ی gerade را اضافه کن: Ich koche gerade.
+آلمانی برای «دارم … می‌کنم» شکل جداگانه‌ای ندارد. «آشپزی می‌کنم» و «دارم آشپزی می‌کنم» هر دو یک شکل دارند: Ich koche. اگر می‌خواهید بگویید همین الان مشغول این کار هستید، کلمه‌ی gerade را اضافه کنید: Ich koche gerade.
 
-اشتباه رایج: جا انداختن پسوند یا استفاده از مصدر برای همه‌ی شخص‌ها: Er wohnen in Köln. → Er wohnt in Köln. اشتباه دیگر ساختن «دارم یاد می‌گیرم» با sein (مثل انگلیسی I am learning): Ich bin lernen. → Ich lerne.
+اشتباه رایج: بعضی‌ها پسوند را جا می‌اندازند یا برای همه‌ی شخص‌ها مصدر را به کار می‌برند: Er wohnen in Köln. → Er wohnt in Köln. بعضی‌ها هم «دارم یاد می‌گیرم» را مثل انگلیسی (I am learning) با sein می‌سازند: Ich bin lernen. → Ich lerne.
 
-اشتباه رایج: فراموش کردن e اضافه بعد از ریشه‌ی ‎-t‎ و ‎-d‎: du arbeitst → du arbeitest، er findt → er findet.
+اشتباه رایج: وقتی ریشه به ‎-t‎ یا ‎-d‎ ختم می‌شود، بعضی‌ها e را فراموش می‌کنند: du arbeitst → du arbeitest، er findt → er findet.
 
-نکته: haben، sein و werden بی‌قاعده‌اند (du hast، er hat؛ du wirst، er wird). فعل wissen (دانستن) هم در مفرد شکل خاص دارد: ich weiß، du weißt، er weiß.
+نکته: فعل‌های haben، sein و werden بی‌قاعده‌اند (du hast، er hat؛ du wirst، er wird). فعل wissen (دانستن) هم در مفرد شکل خاصی دارد: ich weiß، du weißt، er weiß.
 --- en
 Most German infinitives end in -en: machen, wohnen, lernen. Remove -en to get the stem (mach-) and add the personal ending.
 
 Endings: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en.
 
-• Stems ending in -t or -d add an e: du arbeitest, er findet.
+• Stems ending in -t or -d add an e: du arbeitest, er findet. A few verbs with n or m at the end of the stem (öffnen, regnen, rechnen) do the same: er öffnet, es regnet (but er lernt).
 • Stems ending in -s, -ß or -z take only -t with du: du heißt, du tanzt.
 
 The German present covers "now", habits and the near future: Morgen arbeite ich (I'm working tomorrow). There is no separate continuous form like "I am working".
 
-• wir and sie/Sie always look like the infinitive: wir machen, Sie machen. In regular verbs the ihr form and the er/sie/es form are the same: ihr macht, er macht.
+• wir and sie/Sie look like the infinitive: wir machen, Sie machen (only sein is different: wir sind). In regular verbs the ihr form and the er/sie/es form are the same: ihr macht, er macht.
 • Verbs ending in -eln or -ern only add -n for wir and sie: wir wandern, sie sammeln. With ich, -eln verbs usually drop the e: ich sammle.
 
 German has no separate form for "I am doing". "I am cooking" is simply Ich koche. To stress "right now", add gerade: Ich koche gerade.
@@ -166,12 +166,12 @@ Note: haben, sein and werden are irregular (du hast, er hat; du wirst, er wird).
 --- de
 Die meisten Verben enden im Infinitiv auf -en. Man nimmt den Stamm (mach-) und hängt die Personalendung an: -e, -st, -t, -en, -t, -en.
 
-• Stamm auf -t/-d: du arbeitest, er findet.
+• Stamm auf -t/-d: du arbeitest, er findet. Ebenso einige Verben mit n oder m am Stammende (öffnen, regnen, rechnen): er öffnet, es regnet (aber er lernt).
 • Stamm auf -s/-ß/-z: du heißt, du tanzt.
 
 Das Präsens beschreibt die Gegenwart, Gewohnheiten und auch die nahe Zukunft.
 
-• wir und sie/Sie haben immer die Form des Infinitivs: wir machen, Sie machen. Bei regelmäßigen Verben sind die ihr-Form und die er-Form gleich: ihr macht, er macht.
+• wir und sie/Sie haben die Form des Infinitivs: wir machen, Sie machen (nur sein ist anders: wir sind). Bei regelmäßigen Verben sind die ihr-Form und die er-Form gleich: ihr macht, er macht.
 • Verben auf -eln oder -ern bekommen bei wir und sie nur -n: wir wandern, sie sammeln. Bei ich fällt bei -eln oft das e weg: ich sammle.
 
 Im Deutschen gibt es keine Verlaufsform. „Ich koche“ heißt auch „I am cooking“. Für „genau jetzt“ sagt man gerade: Ich koche gerade.
@@ -183,17 +183,17 @@ Typischer Fehler: das zusätzliche e nach -t und -d fehlt: du arbeitst → du ar
 Hinweis: haben, sein und werden sind unregelmäßig (du hast, er hat; du wirst, er wird). Auch wissen hat besondere Formen im Singular: ich weiß, du weißt, er weiß.
 --- summary.fa
 • زمان حال = ریشه‌ی فعل (مصدر بدون ‎-en‎) + پسوند شخص: ich mache, du machst, er macht, wir machen.
-• اگر ریشه به t یا d تمام شود، یک e اضافه می‌شود: du arbeitest, er findet.
-• یک شکل هم برای «می‌کنم» است هم برای «دارم می‌کنم»، بدون sein: Ich lerne gerade.
-• sein، haben و wissen بی‌قاعده‌اند: ich weiß, du weißt, er weiß.
+• اگر ریشه به t یا d ختم شود، یک e اضافه می‌کنیم: du arbeitest, er findet. این دو فعل هم همین‌طورند: er öffnet, es regnet.
+• جمله‌ی آلمانی هم یعنی «یاد می‌گیرم» و هم «دارم یاد می‌گیرم»؛ sein لازم نیست: Ich lerne gerade.
+• فعل‌های sein، haben و wissen بی‌قاعده‌اند: ich weiß, du weißt, er weiß.
 --- summary.en
 • Present tense = verb stem + personal ending: ich mache, du machst, er macht, wir machen.
-• Stems ending in -t or -d add an e: du arbeitest, er findet.
+• Stems ending in -t or -d add an e: du arbeitest, er findet. Also er öffnet, es regnet.
 • One form for "I do" and "I am doing", without sein: Ich lerne gerade.
 • sein, haben and wissen are irregular: ich weiß, du weißt, er weiß.
 --- summary.de
 • Präsens = Verbstamm + Personalendung: ich mache, du machst, er macht, wir machen.
-• Stamm auf -t oder -d bekommt ein e: du arbeitest, er findet.
+• Stamm auf -t oder -d bekommt ein e: du arbeitest, er findet. Auch er öffnet, es regnet.
 • Eine Form für Gewohnheit und Verlauf, ohne sein: Ich lerne gerade.
 • sein, haben und wissen sind unregelmäßig: ich weiß, du weißt, er weiß.
 --- table
@@ -205,10 +205,10 @@ wir | machen | arbeiten | heißen
 ihr | macht | arbeitet | heißt
 sie / Sie | machen | arbeiten | heißen
 --- examples
-Ich *wohne* in Teheran. | من در تهران زندگی می‌کنم. | I live in Tehran.
-Du *lernst* Deutsch. | تو آلمانی یاد می‌گیری. | You are learning German.
-Er *arbeitet* in einer Bank. | او در یک بانک کار می‌کند. | He works in a bank.
-Wir *spielen* am Wochenende Fußball. | ما آخر هفته فوتبال بازی می‌کنیم. | We play football at the weekend.
+Ich *wohne* in Teheran. | در تهران زندگی می‌کنم. | I live in Tehran.
+Du *lernst* Deutsch. | داری آلمانی یاد می‌گیری. | You are learning German.
+Er *arbeitet* in einer Bank. | او در بانک کار می‌کند. | He works in a bank.
+Wir *spielen* am Wochenende Fußball. | آخر هفته فوتبال بازی می‌کنیم. | We play football at the weekend.
 Morgen *besuche* ich meine Eltern. | فردا به پدر و مادرم سر می‌زنم. | Tomorrow I am visiting my parents.
 Ihr *macht* das sehr gut. | شما این کار را خیلی خوب انجام می‌دهید. | You (all) are doing that very well.
 Sie *arbeitet* heute bis sechs. | او امروز تا ساعت شش کار می‌کند. | She works until six today.
@@ -219,34 +219,34 @@ Meine Kinder *spielen* im Park. | بچه‌هایم در پارک بازی می�
 === de-present-stem-change
 level: A1
 cat: tenses
-title.fa: زمان حال: فعل‌هایی که حرف صدادارشان عوض می‌شود
+title.fa: زمان حال: فعل‌هایی که مصوتشان عوض می‌شود
 title.en: Present tense: verbs with a vowel change
 title.de: Präsens: Verben mit Vokalwechsel
-keys: Vokalwechsel, stem change, e i, a ä, unregelmäßig, بی‌قاعده, fahren, sprechen, lesen, sehen, laufen, nehmen, essen, helfen, werden, einladen, lädt, Umlaut, چرا er fährt, فرق du sprichst و wir sprechen, فعل‌هایی که مصوتشان عوض می‌شود, صرف fahren
+keys: Vokalwechsel, stem change, e i, a ä, unregelmäßig, بی‌قاعده, fahren, sprechen, lesen, sehen, laufen, nehmen, essen, helfen, werden, einladen, lädt, Umlaut, چرا er fährt, فرق du sprichst و wir sprechen, فعل‌هایی که مصوتشان عوض می‌شود, صرف fahren, افعال بی‌قاعده, افعال بی قاعده, فعل بی قاعده, فعل‌های بی‌قاعده, unregelmäßige Verben, irregular verbs, starke Verben
 tags: de-strong-verb
 words: fahren, schlafen, tragen, laufen, sprechen, geben, nehmen, helfen, essen, lesen, sehen, treffen, vergessen
 see: de-present-regular, de-imperative
 --- fa
-در بعضی فعل‌ها، فقط در دو شخص du و er/sie/es، حرف صدادار ریشه عوض می‌شود. پسوندها همان پسوندهای معمولی‌اند.
+در بعضی فعل‌ها مصوت ریشه (مثل a یا e) عوض می‌شود. این تغییر فقط با du و er/sie/es پیش می‌آید. پسوندها همان پسوندهای معمولی‌اند.
 
-سه نوع رایج:
+سه الگو از همه رایج‌ترند:
 • a → ä: fahren → du fährst، er fährt (همچنین schlafen، tragen، laufen → läuft)
 • e → i: sprechen → du sprichst، er spricht (همچنین geben، helfen، nehmen → nimmt، essen → isst)
 • e → ie: lesen → du liest، er liest (همچنین sehen → sieht)
 
-برای wir، ihr و sie همه‌چیز باقاعده است: wir fahren، ihr fahrt. این تغییرها را باید همراه فعل حفظ کرد؛ برنامه در بخش Conjugation آن‌ها را نشان می‌دهد.
+با wir، ihr و sie مصوت عوض نمی‌شود: wir fahren، ihr fahrt. باید این تغییر را همراه خود فعل حفظ کنید. بخش Conjugation در برنامه، آن را برای هر فعل نشان می‌دهد.
 
-• در nehmen علاوه بر حرف صدادار، h هم عوض می‌شود: du nimmst، er nimmt.
-• laufen الگوی au → äu دارد: du läufst، er läuft.
-• اگر ریشه با ‎-s‎ یا ‎-ß‎ تمام شود، شکل du و er یکی می‌شود: du isst، er isst؛ du liest، er liest.
-• werden هم e → i دارد، ولی کاملاً بی‌قاعده است: du wirst، er wird.
-• einladen (دعوت کردن) هم a → ä دارد. ریشه‌اش به ‎-d‎ ختم می‌شود، ولی وقتی حرف صدادار عوض می‌شود، ‎-e-‎ اضافه نمی‌شود: du lädst ein، er lädt ein. برای ihr حرف صدادار عوض نمی‌شود، پس ‎-e-‎ می‌آید: ihr ladet ein. halten هم همین‌طور است: er hält.
+• در فعل nehmen علاوه بر مصوت، h هم عوض می‌شود و به جایش m می‌آید: du nimmst، er nimmt.
+• فعل laufen الگوی au → äu دارد: du läufst، er läuft.
+• اگر ریشه به ‎-s‎ یا ‎-ß‎ ختم شود، شکل du و er یکی می‌شود: du isst، er isst؛ du liest، er liest.
+• فعل werden هم الگوی e → i دارد، ولی کاملاً بی‌قاعده است: du wirst، er wird.
+• فعل einladen (دعوت کردن) الگوی a → ä دارد و ریشه‌اش به ‎-d‎ ختم می‌شود. وقتی مصوت عوض شده است، ‎-e-‎ اضافه نمی‌کنیم: du lädst ein، er lädt ein. با ihr مصوت عوض نمی‌شود، پس ‎-e-‎ می‌آید: ihr ladet ein. فعل halten هم همین‌طور است: er hält.
 
-همه‌ی فعل‌هایی که e یا a دارند عوض نمی‌شوند: gehen → er geht، kennen → er kennt، machen → er macht، kaufen → er kauft. پس فقط فعل‌هایی را که در جدول یا در بخش Conjugation تغییر دارند، تغییر بده.
+خیلی از فعل‌ها a یا e دارند، ولی مصوتشان عوض نمی‌شود: gehen → er geht، kennen → er kennt، machen → er macht، kaufen → er kauft. پس فقط فعل‌هایی را تغییر بدهید که در جدول این درس یا در بخش Conjugation تغییر دارند.
 
-اشتباه رایج: به کار بردن تغییر حرف صدادار برای همه‌ی شخص‌ها: wir sprichen → wir sprechen، ihr fährt → ihr fahrt. اشتباه برعکس، یعنی فراموش کردن تغییر، هم رایج است: er sprecht → er spricht، du fahrst → du fährst.
+اشتباه رایج: بعضی‌ها مصوت را برای همه‌ی شخص‌ها عوض می‌کنند: wir sprichen → wir sprechen، ihr fährt → ihr fahrt. بعضی‌ها هم برعکس، تغییر را فراموش می‌کنند: er sprecht → er spricht، du fahrst → du fährst.
 
-نکته: در فعل امر برای du فقط تغییر e → i و e → ie می‌ماند (Nimm! Lies!)، ولی a → ä نه (Fahr! Schlaf!).
+نکته: در فعل امر برای du فقط تغییر e → i و e → ie می‌ماند (Nimm! Lies!). تغییر a → ä را در فعل امر نداریم (Fahr! Schlaf!).
 --- en
 Some verbs change their stem vowel – but only with du and er/sie/es. The endings stay the same.
 
@@ -283,10 +283,10 @@ Typischer Fehler: der Vokalwechsel in allen Personen (wir sprichen → wir sprec
 
 Hinweis: Im Imperativ (du) bleibt nur e → i/ie (Nimm! Lies!), nicht a → ä (Fahr! Schlaf!).
 --- summary.fa
-• بعضی فعل‌ها فقط با du و er/sie/es مصوتشان عوض می‌شود: du fährst, er fährt.
-• سه الگوی اصلی: fahren → fährt, sprechen → spricht, lesen → liest.
-• ich، wir، ihr و sie مصوت عادی را نگه می‌دارند: wir sprechen, ihr fahrt.
-• nehmen و werden بیشتر تغییر می‌کنند: du nimmst, er wird.
+• مصوت بعضی فعل‌ها فقط با du و er/sie/es عوض می‌شود: du fährst, er fährt.
+• سه الگوی اصلی این‌ها هستند: fahren → fährt, sprechen → spricht, lesen → liest.
+• با ich، wir، ihr و sie مصوت عوض نمی‌شود: wir sprechen, ihr fahrt.
+• فعل‌های nehmen و werden بیشتر تغییر می‌کنند: du nimmst, er wird.
 --- summary.en
 • Some verbs change their vowel only with du and er/sie/es: du fährst, er fährt.
 • Three main patterns: fahren → fährt, sprechen → spricht, lesen → liest.
@@ -309,11 +309,11 @@ sie / Sie | fahren | sprechen | lesen
 *Fährst* du mit dem Bus? | با اتوبوس می‌روی؟ | Are you going by bus?
 Sie *spricht* sehr gut Deutsch. | او خیلی خوب آلمانی صحبت می‌کند. | She speaks German very well.
 Er *liest* jeden Tag die Zeitung. | او هر روز روزنامه می‌خواند. | He reads the newspaper every day.
-Das Kind *schläft* schon. | بچه خوابیده است. | The child is already asleep.
+Das Kind *schläft* schon. | بچه دیگر خوابیده است. | The child is already asleep.
 *Nimmst* du einen Kaffee? | قهوه می‌خوری؟ | Will you have a coffee?
 Was *isst* du gern? | چه غذایی دوست داری؟ | What do you like to eat?
 Er *hilft* mir oft. | او اغلب به من کمک می‌کند. | He often helps me.
-*Siehst* du das Haus dort? | آن خانه را آن‌جا می‌بینی؟ | Do you see the house over there?
+*Siehst* du das Haus dort? | آن خانه را می‌بینی؟ | Do you see the house over there?
 Mein Bruder *läuft* jeden Morgen. | برادرم هر روز صبح می‌دود. | My brother runs every morning.
 Sie *trifft* heute ihre Freundin. | او امروز دوستش را می‌بیند. | She is meeting her friend today.
 Sie *lädt* uns zum Abendessen ein. | او ما را برای شام دعوت می‌کند. | She is inviting us to dinner.
@@ -324,31 +324,31 @@ cat: sentences
 title.fa: جای فعل در جمله: فعل همیشه در جایگاه دوم
 title.en: Word order: the verb in second position
 title.de: Wortstellung: das Verb auf Position 2
-keys: Satzbau, zuerst, dann, danach, word order, V2, ترتیب کلمات, جای فعل, Position 2, inversion, und, aber, oder, denn, Position 0, جایگاه صفر, فعل آخر, فعل کجای جمله می‌آید, ترتیب کلمات در جمله‌ی آلمانی, چرا فعل جایگاه دوم است, بعد از aber فعل کجاست
+keys: Satzbau, zuerst, dann, danach, word order, V2, ترتیب کلمات, جای فعل, Position 2, inversion, und, aber, oder, denn, Position 0, جایگاه صفر, فعل آخر, فعل کجای جمله می‌آید, ترتیب کلمات در جمله‌ی آلمانی, چرا فعل جایگاه دوم است, بعد از aber فعل کجاست, ترتیب جمله, جمله‌سازی, جمله سازی, Satzstellung, Wortstellung
 see: de-separable-verbs, de-modal-verbs, de-questions, de-weil-dass
 --- fa
-مهم‌ترین قانون جمله‌ی آلمانی: در جمله‌ی خبری، فعل صرف‌شده در جایگاه دوم می‌آید. جایگاه یعنی «بخش» جمله، نه یک کلمه؛ مثلاً «am Wochenende» یک بخش است.
+در جمله‌ی خبری آلمانی، فعل صرف‌شده همیشه در جایگاه دوم می‌آید. این مهم‌ترین قانون جمله‌ی آلمانی است. «جایگاه» یعنی یک بخش از جمله، نه یک کلمه. مثلاً «am Wochenende» (آخر هفته) دو کلمه است، ولی یک بخش حساب می‌شود.
 
-اگر جمله با چیزی غیر از فاعل شروع شود (زمان، مکان، مفعول)، فاعل به بعد از فعل می‌رود:
+اگر جمله با فاعل شروع نشود (مثلاً با زمان، مکان یا مفعول)، فاعل بعد از فعل می‌آید:
 • Ich gehe heute ins Kino.
 • Heute gehe ich ins Kino.
 
-اگر جمله دو قسمت فعلی داشته باشد (فعل کمکی، فعل مُدال یا فعل جداشدنی)، قسمت صرف‌شده در جایگاه دوم و قسمت دیگر در آخر جمله می‌آید. به این ساختار «براکت فعل» می‌گویند:
+گاهی فعل جمله دو قسمت دارد، مثلاً یک فعل کمکی یا مُدال با یک فعل دیگر، یا یک فعل جداشدنی. در این جمله‌ها قسمت صرف‌شده در جایگاه دوم می‌ماند و قسمت دیگر به آخر جمله می‌رود. به این ساختار «براکت فعل» می‌گویند:
 • Ich kann heute nicht kommen.
 • Ich habe gestern Pizza gegessen.
 
-کلمه‌های ربط und (و)، aber (ولی)، oder (یا)، denn (چون) و sondern (بلکه) جایگاه حساب نمی‌شوند (جایگاه صفر). بعد از آن‌ها ترتیب عادی ادامه پیدا می‌کند: Ich bin müde, aber ich arbeite noch.
+حرف‌های ربط und (و)، aber (ولی)، oder (یا)، denn (چون) و sondern (بلکه) جایگاه حساب نمی‌شوند (جایگاه صفر). بعد از آن‌ها ترتیب جمله عوض نمی‌شود: Ich bin müde, aber ich arbeite noch.
 
-• اگر جمله با فعل شروع شود، سؤال بله/خیر یا فعل امر است: Kommst du? / Komm!
-• در وسط جمله، زمان معمولاً قبل از مکان می‌آید: Ich fahre morgen nach Berlin.
-• جایگاه اول فقط یک بخش جا دارد. نمی‌شود هم قید زمان و هم فاعل را قبل از فعل گذاشت.
-• zuerst (اول)، dann (بعد) و danach (بعد از آن) کلمه‌ی ربط نیستند؛ خودشان جایگاه اول را می‌گیرند و فعل بلافاصله بعدشان می‌آید: Zuerst frühstücke ich, dann gehe ich zur Arbeit.
+• اگر جمله با فعل شروع شود، یا سؤال بله/خیر است یا جمله‌ی امری: Kommst du? / Komm!
+• وسط جمله معمولاً اول زمان می‌آید و بعد مکان: Ich fahre morgen nach Berlin.
+• در جایگاه اول فقط یک بخش جا می‌گیرد. پس نمی‌توانید هم قید زمان و هم فاعل را قبل از فعل بگذارید.
+• کلمه‌های zuerst (اول)، dann (بعد) و danach (بعد از آن) حرف ربط نیستند. خودشان جایگاه اول را پر می‌کنند و فعل بلافاصله بعد از آن‌ها می‌آید: Zuerst frühstücke ich, dann gehe ich zur Arbeit.
 
-اشتباه رایج: فارسی‌زبان‌ها فعل را مثل فارسی آخر جمله می‌گذارند: Ich heute ins Kino gehe. → Ich gehe heute ins Kino.
+اشتباه رایج: بعضی‌ها فعل را مثل فارسی آخر جمله می‌گذارند: Ich heute ins Kino gehe. → Ich gehe heute ins Kino.
 
-اشتباه رایج: بعد از قید زمان، فاعل را مثل انگلیسی جلوی فعل نگه داشتن: Heute ich gehe ins Kino. → Heute gehe ich ins Kino.
+اشتباه رایج: بعضی‌ها بعد از قید زمان، مثل انگلیسی فاعل را قبل از فعل می‌گذارند: Heute ich gehe ins Kino. → Heute gehe ich ins Kino.
 
-نکته: در جمله‌ی وابسته (بعد از weil، dass و …) فعل صرف‌شده به آخر جمله می‌رود: …, weil ich heute arbeite. این را در درس weil/dass می‌بینی.
+نکته: در جمله‌ی وابسته، مثلاً بعد از weil (چون) یا dass (که)، فعل صرف‌شده به آخر جمله می‌رود: …, weil ich heute arbeite. این را در درس weil و dass یاد می‌گیرید.
 --- en
 The key rule: in a statement the conjugated verb is always the second element. An "element" can be several words, e.g. am Wochenende.
 
@@ -391,9 +391,9 @@ Typischer Fehler: nach einer Zeitangabe das Subjekt vor dem Verb wie im Englisch
 Hinweis: Im Nebensatz (nach weil, dass …) steht das konjugierte Verb am Ende: …, weil ich heute arbeite.
 --- summary.fa
 • فعل صرف‌شده در جمله‌ی خبری همیشه در جایگاه دوم است: Ich gehe heute ins Kino.
-• اگر جمله با چیز دیگری شروع شود، فاعل بعد از فعل می‌آید: Heute gehe ich ins Kino.
-• فعل دوم (مصدر یا Partizip) به آخر جمله می‌رود: Ich kann heute nicht kommen.
-• und، aber، oder و denn در جایگاه صفرند و ترتیب را عوض نمی‌کنند: Ich komme, aber ich habe wenig Zeit.
+• اگر جمله با فاعل شروع نشود، فاعل بعد از فعل می‌آید: Heute gehe ich ins Kino.
+• فعل دوم (مصدر یا Partizip II) به آخر جمله می‌رود: Ich kann heute nicht kommen.
+• حرف‌های ربط und، aber، oder و denn جایگاه حساب نمی‌شوند و ترتیب جمله را عوض نمی‌کنند: Ich komme, aber ich habe wenig Zeit.
 --- summary.en
 • In a statement the conjugated verb is always in position 2: Ich gehe heute ins Kino.
 • If the sentence starts with something else, the subject comes after the verb: Heute gehe ich ins Kino.
@@ -411,15 +411,15 @@ Heute | gehe | ich ins Kino. | –
 Am Samstag | kann | ich nicht | kommen.
 Gestern | habe | ich Pizza | gegessen.
 --- examples
-Wir *lernen* am Abend Deutsch. | ما عصرها آلمانی می‌خوانیم. | We study German in the evening.
-Am Abend *lernen* wir Deutsch. | عصرها آلمانی می‌خوانیم. | In the evening we study German.
+Wir *lernen* am Abend Deutsch. | ما شب‌ها آلمانی می‌خوانیم. | We study German in the evening.
+Am Abend *lernen* wir Deutsch. | شب‌ها آلمانی می‌خوانیم. | In the evening we study German.
 Morgen *fahre* ich nach Berlin. | فردا به برلین می‌روم. | Tomorrow I'm going to Berlin.
 Den Film *kenne* ich schon. | این فیلم را از قبل می‌شناسم. | I already know the film.
-Ich *muss* heute lange *arbeiten*. | امروز باید تا دیر وقت کار کنم. | I have to work late today.
+Ich *muss* heute lange *arbeiten*. | امروز باید تا دیروقت کار کنم. | I have to work late today.
 Heute *habe* ich keine Zeit. | امروز وقت ندارم. | I have no time today.
 In Berlin *wohnt* meine Schwester. | خواهرم در برلین زندگی می‌کند. | My sister lives in Berlin.
-Ich bin müde, aber ich *arbeite* noch. | خسته‌ام، ولی هنوز کار می‌کنم. | I'm tired, but I'm still working.
-Um sieben Uhr *stehe* ich *auf*. | ساعت هفت بیدار می‌شوم. | I get up at seven o'clock.
+Ich bin müde, aber ich *arbeite* noch. | خسته‌ام، ولی هنوز دارم کار می‌کنم. | I'm tired, but I'm still working.
+Um sieben Uhr *stehe* ich *auf*. | ساعت هفت از خواب بلند می‌شوم. | I get up at seven o'clock.
 Am Sonntag *besuchen* wir unsere Oma. | یکشنبه به مادربزرگمان سر می‌زنیم. | On Sunday we visit our grandma.
 Zuerst *trinke* ich Kaffee, dann lese ich die Zeitung. | اول قهوه می‌خورم، بعد روزنامه می‌خوانم. | First I drink coffee, then I read the paper.
 
@@ -429,28 +429,28 @@ cat: questions
 title.fa: جمله‌های سؤالی: سؤال بله/خیر و سؤال با کلمه‌ی پرسشی
 title.en: Questions: yes/no questions and W-questions
 title.de: Fragen: Ja/Nein-Fragen und W-Fragen
-keys: Frage, question, سؤال, W-Frage, wer, was, wo, wann, wie, warum, woher, wohin, welche, Doch, wie viele, wie spät, Fragewort, کلمه‌ی پرسشی, intonation, چطور سؤال بپرسم, فرق wo و wohin, سؤال بله و نه در آلمانی, جواب سؤال منفی, کی Doch بگویم
+keys: Frage, question, سؤال, W-Frage, wer, was, wo, wann, wie, warum, woher, wohin, welche, Doch, wie viele, wie spät, Fragewort, کلمه‌ی پرسشی, intonation, چطور سؤال بپرسم, فرق wo و wohin, سؤال بله و نه در آلمانی, جواب سؤال منفی, کی Doch بگویم, سوال, سوالی, سوالی کردن, سؤالی کردن, سوالات, سؤالات, جمله سوالی, جملات سوالی, کلمات پرسشی, Fragen, W-Fragen, Fragewörter, questions, question words
 words: wer, was, wo, wann, wie, warum, wieso, woher, wohin, welcher, welche, welches, wie viel, wie viele
 see: de-word-order-v2, de-indirect-questions, de-welcher-was-fuer, de-place-prepositions
 --- fa
-سؤال بله/خیر: فعل صرف‌شده اول جمله می‌آید و بعد فاعل: Kommst du morgen? جواب: Ja / Nein. اگر سؤال منفی باشد و جواب مثبت، به جای Ja می‌گوییم Doch.
+سؤالی که جوابش بله یا خیر است، با فعل صرف‌شده شروع می‌شود و فاعل بعد از فعل می‌آید: Kommst du morgen? جواب این سؤال Ja یا Nein است. اگر سؤال منفی باشد و جواب مثبت، به جای Ja می‌گوییم Doch.
 
-سؤال با کلمه‌ی پرسشی (W-Frage): کلمه‌ی پرسشی اول، فعل دوم، بعد فاعل: Wo wohnst du?
+در سؤال با کلمه‌ی پرسشی (W-Frage) اول کلمه‌ی پرسشی می‌آید، بعد فعل و بعد فاعل: Wo wohnst du?
 
-کلمه‌های پرسشی مهم: wer (چه کسی)، was (چه چیزی)، wo (کجا)، woher (از کجا)، wohin (به کجا)، wann (کی)، wie (چطور)، warum (چرا)، wie viel (چقدر)، welche (کدام).
+مهم‌ترین کلمه‌های پرسشی این‌ها هستند: wer (چه کسی)، was (چه چیزی)، wo (کجا)، woher (از کجا)، wohin (به کجا)، wann (کی)، wie (چطور)، warum (چرا)، wie viel (چقدر)، welche (کدام).
 
-در فارسی کلمه‌ی پرسشی می‌تواند وسط جمله باشد («تو کجا زندگی می‌کنی؟»)، ولی در آلمانی همیشه اول می‌آید و بلافاصله بعدش فعل: Wo wohnst du?
+در فارسی کلمه‌ی پرسشی می‌تواند وسط جمله بیاید («تو کجا زندگی می‌کنی؟»). در آلمانی همیشه اول جمله است و فعل بلافاصله بعد از آن می‌آید: Wo wohnst du?
 
-• wo، woher و wohin را از هم جدا کن: Wo bist du? (کجا؟ مکان)، Woher kommst du? (از کجا؟)، Wohin fährst du? (به کجا؟).
-• wer برای آدم‌ها و was برای چیزهاست.
-• wie viel برای مقدار و قیمت (Wie viel Geld?) و wie viele برای چیزهای شمردنی: Wie viele Kinder hast du?
-• برای ساعت: Wie spät ist es? و برای زمان یک برنامه: Wann …? یا Um wie viel Uhr …?
+• کلمه‌های wo (کجا)، woher (از کجا) و wohin (به کجا) را با هم اشتباه نگیرید: Wo bist du? Woher kommst du? Wohin fährst du?
+• برای پرسیدن درباره‌ی آدم‌ها wer و برای پرسیدن درباره‌ی چیزها was به کار می‌بریم.
+• برای مقدار و قیمت wie viel می‌گوییم: Wie viel Geld? برای چیزهای شمردنی wie viele می‌گوییم: Wie viele Kinder hast du?
+• ساعت را این‌طور می‌پرسیم: Wie spät ist es? زمان یک برنامه را این‌طور می‌پرسیم: Wann …? یا Um wie viel Uhr …?
 
-اشتباه رایج: نگه داشتن ترتیب فارسی و گذاشتن فعل در آخر: Wo du wohnst? → Wo wohnst du?
+اشتباه رایج: بعضی‌ها ترتیب فارسی را نگه می‌دارند و فعل را آخر جمله می‌گذارند: Wo du wohnst? → Wo wohnst du?
 
-اشتباه رایج: چون در فارسی «کجا می‌روی؟» با «کجا» ساخته می‌شود، فارسی‌زبان‌ها برای مقصد wo می‌گویند: Wo gehst du? → Wohin gehst du?
+اشتباه رایج: در فارسی می‌گوییم «کجا می‌روی؟»، برای همین بعضی‌ها مقصد را هم با wo می‌پرسند: Wo gehst du? → Wohin gehst du?
 
-نکته: سؤال بله/خیر معمولاً با لحن بالارونده و W-Frage با لحن پایین‌رونده گفته می‌شود. برای مؤدب‌تر شدن، اول Entschuldigung بگو: Entschuldigung, wo ist der Bahnhof?
+نکته: در سؤال بله/خیر معمولاً صدا آخر جمله بالا می‌رود، ولی در W-Frage پایین می‌آید. اگر می‌خواهید مؤدبانه‌تر بپرسید، اول Entschuldigung (ببخشید) بگویید: Entschuldigung, wo ist der Bahnhof?
 --- en
 Yes/no question: the conjugated verb comes first, then the subject: Kommst du morgen? Answer Ja or Nein. To answer "yes" to a negative question, say Doch.
 
@@ -488,9 +488,9 @@ Typischer Fehler: wo statt wohin, weil das Persische nur ein Wort („کجا“)
 
 Hinweis: Ja/Nein-Fragen haben meist eine steigende, W-Fragen eine fallende Intonation. Höflicher wird die Frage mit Entschuldigung: Entschuldigung, wo ist der Bahnhof?
 --- summary.fa
-• سؤال بله/نه با فعل شروع می‌شود: Kommst du heute?
-• سؤال W = کلمه‌ی پرسشی + فعل + فاعل: Wo wohnst du?
-• wo برای جا، woher برای مبدأ و wohin برای مقصد: Wohin fährst du?
+• سؤال بله/خیر با فعل شروع می‌شود: Kommst du heute?
+• ترتیب W-Frage این است: کلمه‌ی پرسشی + فعل + فاعل: Wo wohnst du?
+• با wo جا را می‌پرسیم، با woher مبدأ را و با wohin مقصد را: Wohin fährst du?
 • جواب مثبت به سؤال منفی Doch است: Kommst du nicht? – Doch!
 --- summary.en
 • A yes/no question starts with the verb: Kommst du heute?
@@ -514,12 +514,12 @@ warum | why · چرا | *Warum* *lernst* du Deutsch?
 *Sprichst* du Englisch? | انگلیسی صحبت می‌کنی؟ | Do you speak English?
 *Woher* *kommen* Sie? | اهل کجا هستید؟ | Where are you from?
 *Wann* *fährt* der Zug ab? | قطار کی حرکت می‌کند؟ | When does the train leave?
-*Wie viel* *kostet* das? | این چقدر قیمت دارد؟ | How much does this cost?
+*Wie viel* *kostet* das? | این چند است؟ | How much does this cost?
 Hast du keinen Hunger? – *Doch*! | گرسنه نیستی؟ – چرا، هستم! | Aren't you hungry? – Yes, I am!
 *Wo* *wohnst* du? | کجا زندگی می‌کنی؟ | Where do you live?
 *Wohin* *fährst* du im Sommer? | تابستان کجا می‌روی؟ | Where are you going in summer?
-*Wer* *ist* die Frau dort? | آن خانم آن‌جا کیست؟ | Who is the woman over there?
-*Wie viele* Geschwister *hast* du? | چند خواهر و برادر داری؟ | How many siblings do you have?
+*Wer* *ist* die Frau dort? | آن خانم که آنجاست کیست؟ | Who is the woman over there?
+*Wie viele* Geschwister *hast* du? | چند تا خواهر و برادر داری؟ | How many siblings do you have?
 *Hast* du heute Zeit? | امروز وقت داری؟ | Do you have time today?
 
 === de-gender-articles
@@ -528,37 +528,37 @@ cat: articles
 title.fa: جنس اسم و حرف تعریف: der، die، das
 title.en: Noun gender and articles: der, die, das
 title.de: Genus und Artikel: der, die, das
-keys: Artikel, article, gender, Genus, جنس, آرتیکل, der die das, ein eine, maskulin, feminin, neutral, bestimmt, unbestimmt, definite, indefinite, معین, نامعین, حرف تعریف, der die das را چطور بفهمم, فرق der و ein, کی ein و کی eine, جنس اسم در آلمانی, حرف تعریف چیست
+keys: Artikel, article, gender, Genus, جنس, آرتیکل, der die das, ein eine, maskulin, feminin, neutral, bestimmt, unbestimmt, definite, indefinite, معین, نامعین, حرف تعریف, der die das را چطور بفهمم, فرق der و ein, کی ein و کی eine, جنس اسم در آلمانی, حرف تعریف چیست, حروف تعریف, حرف تعریف‌ها, articles, bestimmter Artikel, unbestimmter Artikel, مذکر, مؤنث, مونث, خنثی, مذکر و مونث در آلمانی
 words: der, die, das, ein, eine
 tags: de-noun
 see: de-plural, de-nominative-accusative, de-negation, de-gender-endings, de-article-declension
 --- fa
-هر اسم آلمانی یک جنس دارد: مذکر (der)، مؤنث (die) یا خنثی (das). حرف تعریف نامعین هم ein (برای der و das) و eine (برای die) است. جنس اسم را باید همیشه همراه خود اسم حفظ کرد: نگو «Tisch»، بگو «der Tisch».
+هر اسم آلمانی یک جنس دستوری دارد: مذکر، مؤنث یا خنثی. حرف تعریف، یعنی کلمه‌ی کوتاه قبل از اسم، این جنس را نشان می‌دهد: der (مذکر)، die (مؤنث)، das (خنثی). حرف تعریف نامعین یعنی «یک». برای اسم‌های der و das می‌گوییم ein و برای اسم‌های die می‌گوییم eine. همیشه اسم را با حرف تعریفش حفظ کنید. پس نگویید «Tisch»، بگویید «der Tisch».
 
-جنس معمولاً منطقی نیست (das Mädchen = دختر، خنثی است)، ولی چند قاعده‌ی مفید هست:
-• اسم‌هایی که با ‎-ung، ‎-heit، ‎-keit، ‎-schaft، ‎-ion، ‎-tät تمام می‌شوند، die هستند: die Zeitung.
-• اسم‌هایی که با ‎-chen و ‎-lein تمام می‌شوند، das هستند: das Brötchen.
+جنس اسم معمولاً منطقی نیست. مثلاً das Mädchen (دختر) خنثی است. با این حال چند قاعده‌ی مفید داریم:
+• اسم‌هایی که به ‎-ung‎، ‎-heit‎، ‎-keit‎، ‎-schaft‎، ‎-ion‎ یا ‎-tät‎ ختم می‌شوند، die هستند: die Zeitung (ولی das Stadion).
+• اسم‌هایی که به ‎-chen‎ یا ‎-lein‎ ختم می‌شوند، das هستند: das Brötchen.
 • روزها، ماه‌ها و فصل‌ها der هستند: der Montag.
-• در اسم مرکب، جنس را بخش آخر تعیین می‌کند: die Tür → die Haustür.
+• جنس اسم مرکب را بخش آخر آن تعیین می‌کند: die Tür → die Haustür.
 
-در جمع، حرف تعریف برای همه‌ی جنس‌ها die است. برنامه کنار هر اسم آلمانی، آرتیکلش را رنگی نشان می‌دهد: der آبی، die قرمز، das سبز.
+در جمع، حرف تعریف همه‌ی اسم‌ها die است. برنامه حرف تعریف هر اسم آلمانی را با رنگ کنارش نشان می‌دهد: der آبی، die قرمز، das سبز.
 
-• حرف تعریف معین (der/die/das) برای چیزی است که شنونده می‌شناسد یا قبلاً گفته شده. حرف تعریف نامعین (ein/eine) برای چیزی است که اولین بار از آن حرف می‌زنیم: Da ist ein Hund. Der Hund ist groß.
-• ein جمع ندارد. جمعِ نامعین بدون حرف تعریف می‌آید: ein Buch → Bücher.
-• بعضی اسم‌ها معمولاً بدون حرف تعریف می‌آیند: اسم شهرها و بیشتر کشورها (Berlin، Deutschland)، شغل و ملیت بعد از sein (Ich bin Lehrer) و مواد با مقدار نامشخص (Ich trinke Wasser).
-• برای آدم‌ها جنس دستوری معمولاً همان جنس طبیعی است: der Mann، die Frau، der Vater، die Mutter.
-• das دو کار دارد: حرف تعریف اسم‌های خنثی است (das Taxi، das Buch)، و در «Das ist …» یعنی «این / آن است» و برای معرفی و نشان دادن هر چیزی به کار می‌رود، با هر جنسی: Das ist Herr Weber. Das ist der Bus. Das ist meine Lehrerin.
+• حرف تعریف معین (der/die/das) برای چیزی است که شنونده آن را می‌شناسد یا قبلاً از آن حرف زده‌ایم. وقتی اولین بار از چیزی حرف می‌زنیم، حرف تعریف نامعین (ein/eine) می‌آوریم: Da ist ein Hund. Der Hund ist groß.
+• کلمه‌ی ein جمع ندارد. برای همین اسم جمع بدون حرف تعریف می‌آید: ein Buch → Bücher.
+• بعضی اسم‌ها معمولاً حرف تعریف ندارند: اسم شهرها و بیشتر کشورها (Berlin، Deutschland)، شغل و ملیت بعد از sein (Ich bin Lehrer) و موادی که مقدارشان را نمی‌گوییم (Ich trinke Wasser).
+• جنس دستوری آدم‌ها معمولاً همان جنس طبیعی آن‌هاست: der Mann، die Frau، der Vater، die Mutter.
+• کلمه‌ی das دو کار دارد. اول اینکه حرف تعریف اسم‌های خنثی است: das Taxi، das Buch. دوم اینکه «Das ist …» یعنی «این … است». با آن هر کس و هر چیزی را معرفی می‌کنیم و جنس اسم مهم نیست: Das ist Herr Weber. Das ist der Bus. Das ist meine Lehrerin.
 
-اشتباه رایج: فارسی حرف تعریف و جنس دستوری ندارد، برای همین فارسی‌زبان‌ها حرف تعریف را جا می‌اندازند: Tisch ist neu. → Der Tisch ist neu.
+اشتباه رایج: فارسی حرف تعریف و جنس دستوری ندارد، برای همین بعضی‌ها حرف تعریف را جا می‌اندازند: Tisch ist neu. → Der Tisch ist neu.
 
-اشتباه رایج: حدس زدن جنس از روی معنی: die Mädchen → das Mädchen. اشتباه دیگر ترجمه‌ی «یک» با عدد eins است: Ich habe eins Auto. → Ich habe ein Auto.
+اشتباه رایج: بعضی‌ها جنس اسم را از روی معنی حدس می‌زنند: die Mädchen → das Mädchen. بعضی‌ها هم «یک» را با عدد eins ترجمه می‌کنند: Ich habe eins Auto. → Ich habe ein Auto.
 
-نکته: چند اسم با جنس‌های مختلف معنی‌های متفاوت دارند، مثل der See (دریاچه) و die See (دریا). برای A1 کافی است هر اسم را با حرف تعریفش حفظ کنی؛ قاعده‌های پسوند را در درس جداگانه‌ی «جنس از روی پسوند» می‌بینی.
+نکته: چند اسم با دو جنس مختلف دو معنی دارند، مثل der See (دریاچه) و die See (دریا). در سطح A1 کافی است هر اسم را با حرف تعریفش حفظ کنید. قاعده‌ی پسوندها را در درس «حدس زدن جنس اسم از پسوند» می‌بینید.
 --- en
 Every German noun has a gender: masculine (der), feminine (die) or neuter (das). The indefinite article is ein (der/das nouns) and eine (die nouns). Always learn a noun with its article: not "Tisch" but "der Tisch".
 
 Gender is often not logical (das Mädchen, "the girl", is neuter), but some rules help:
-• -ung, -heit, -keit, -schaft, -ion, -tät → die: die Zeitung
+• -ung, -heit, -keit, -schaft, -ion, -tät → die: die Zeitung (but das Stadion)
 • -chen, -lein → das: das Brötchen
 • days, months and seasons → der: der Montag
 • compound nouns take the gender of the last part: die Tür → die Haustür
@@ -579,7 +579,7 @@ Note: a few nouns change their meaning with their gender, e.g. der See (lake) an
 --- de
 Jedes Nomen hat ein Genus: maskulin (der), feminin (die) oder neutral (das). Lernen Sie jedes Nomen mit Artikel.
 
-Hilfreiche Regeln: -ung, -heit, -keit, -schaft, -ion → die; -chen, -lein → das; Wochentage, Monate, Jahreszeiten → der. Bei Komposita bestimmt das letzte Wort das Genus. Im Plural ist der Artikel immer die.
+Hilfreiche Regeln: -ung, -heit, -keit, -schaft, -ion, -tät → die (aber das Stadion); -chen, -lein → das; Wochentage, Monate, Jahreszeiten → der. Bei Komposita bestimmt das letzte Wort das Genus. Im Plural ist der Artikel immer die.
 
 • Der bestimmte Artikel steht bei Bekanntem oder schon Genanntem, der unbestimmte bei etwas Neuem: Da ist ein Hund. Der Hund ist groß.
 • ein hat keinen Plural: ein Buch → Bücher.
@@ -594,9 +594,9 @@ Typischer Fehler: das Genus nach der Bedeutung raten (die Mädchen → das Mädc
 Hinweis: Manche Nomen ändern mit dem Genus die Bedeutung: der See, die See. Die Endungsregeln stehen in einer eigenen Lektion.
 --- summary.fa
 • هر اسم یک جنس دستوری دارد: der Tisch, die Lampe, das Buch.
-• حرف تعریف نامعین ein برای der و das و eine برای die است: ein Tisch, eine Lampe, ein Buch.
-• ein/eine برای بار اول، der/die/das برای چیز آشنا: Da ist ein Hund. Der Hund ist groß.
-• هر اسم را با حرف تعریفش حفظ کنید؛ در جمع همیشه die: die Bücher.
+• حرف تعریف نامعین (یک) برای اسم‌های der و das کلمه‌ی ein است و برای اسم‌های die کلمه‌ی eine: ein Tisch, eine Lampe, ein Buch.
+• بار اول ein/eine می‌گوییم و برای چیزی که دیگر آشناست der/die/das: Da ist ein Hund. Der Hund ist groß.
+• هر اسم را با حرف تعریفش حفظ کنید. حرف تعریف جمع همیشه die است: die Bücher.
 --- summary.en
 • Every noun has a grammatical gender: der Tisch, die Lampe, das Buch.
 • The indefinite article is ein for der and das nouns, eine for die nouns: ein Tisch, eine Lampe, ein Buch.
@@ -616,16 +616,16 @@ Plural | die | – | die Bücher
 --- examples
 *Der* Tisch ist neu. | میز نو است. | The table is new.
 *Die* Zeitung liegt auf dem Sofa. | روزنامه روی مبل است. | The newspaper is on the sofa.
-*Das* Mädchen heißt Sara. | اسم دختر سارا است. | The girl's name is Sara.
+*Das* Mädchen heißt Sara. | اسم دختر ساراست. | The girl's name is Sara.
 Ich habe *eine* Frage. | یک سؤال دارم. | I have a question.
 Das ist *ein* Kühlschrank. | این یک یخچال است. | This is a fridge.
-Da ist *ein* Hund. *Der* Hund ist sehr groß. | آن‌جا یک سگ است. سگ خیلی بزرگ است. | There's a dog. The dog is very big.
+Da ist *ein* Hund. *Der* Hund ist sehr groß. | آنجا یک سگ هست. آن سگ خیلی بزرگ است. | There's a dog. The dog is very big.
 *Die* Lampe ist kaputt. | چراغ خراب است. | The lamp is broken.
-Ich brauche *ein* Handy. | یک گوشی موبایل لازم دارم. | I need a mobile phone.
+Ich brauche *ein* Handy. | یک گوشی لازم دارم. | I need a mobile phone.
 *Das* Fenster ist offen. | پنجره باز است. | The window is open.
 Wo ist *die* Toilette? | دستشویی کجاست؟ | Where is the toilet?
-*Das* Taxi kommt gleich. | تاکسی الان می‌آید. | The taxi is coming in a moment.
-Das ist *der* Bus zum Bahnhof. | این همان اتوبوسی است که به ایستگاه قطار می‌رود. | This is the bus to the station.
+*Das* Taxi kommt gleich. | تاکسی الان می‌رسد. | The taxi is coming in a moment.
+Das ist *der* Bus zum Bahnhof. | این اتوبوسِ ایستگاه قطار است. | This is the bus to the station.
 
 === de-plural
 level: A1
@@ -633,36 +633,36 @@ cat: nouns
 title.fa: جمع اسم‌ها
 title.en: Plural of nouns
 title.de: Plural der Nomen
-keys: Plural, plural, جمع, Mehrzahl, -e, -er, -n, -s, Umlaut, Eltern, Leute, -nen, -um, Museen, عدد, numbers, Zahl, جمع اسم در آلمانی, چطور اسم را جمع ببندم, بعد از عدد جمع یا مفرد, حرف تعریف جمع چیست
+keys: Plural, plural, جمع, Mehrzahl, -e, -er, -n, -s, Umlaut, Eltern, Leute, -nen, -um, Museen, عدد, numbers, Zahl, جمع اسم در آلمانی, چطور اسم را جمع ببندم, بعد از عدد جمع یا مفرد, حرف تعریف جمع چیست, جمع بستن, جمع بستن اسم, اسم‌های جمع, plurals, Pluralformen
 tags: de-noun
 see: de-gender-articles, de-dative
 --- fa
-در آلمانی چند روش برای ساختن جمع هست و باید جمع هر اسم را همراه خودش یاد گرفت. حرف تعریف جمع همیشه die است.
+در آلمانی چند راه برای ساختن جمع داریم. برای همین جمع هر اسم را همراه خود اسم یاد بگیرید. حرف تعریف جمع همیشه die است.
 
-الگوهای اصلی:
-• ‎-e‎ (گاهی با اوملاوت): der Tag → die Tage، die Hand → die Hände
-• ‎-er‎ (اغلب با اوملاوت): das Kind → die Kinder، das Haus → die Häuser
-• ‎-n‎ / ‎-en‎ (بیشتر اسم‌های مؤنث): die Lampe → die Lampen، die Zeitung → die Zeitungen
-• بدون تغییر یا فقط اوملاوت (اسم‌های ‎-er، ‎-el، ‎-chen): der Lehrer → die Lehrer، der Vater → die Väter
-• ‎-s‎ (کلمه‌های خارجی): das Auto → die Autos
+الگوهای اصلی این‌ها هستند:
+• پسوند ‎-e‎، گاهی با اوملاوت (دو نقطه روی مصوت): der Tag → die Tage، die Hand → die Hände
+• پسوند ‎-er‎، اغلب با اوملاوت: das Kind → die Kinder، das Haus → die Häuser
+• پسوند ‎-n‎ یا ‎-en‎، برای بیشتر اسم‌های مؤنث: die Lampe → die Lampen، die Zeitung → die Zeitungen
+• بدون پسوند، گاهی فقط با اوملاوت. بیشترِ اسم‌های مذکر و خنثی که به ‎-er‎، ‎-el‎ یا ‎-chen‎ ختم می‌شوند این‌طورند: der Lehrer → die Lehrer، der Vater → die Väter
+• پسوند ‎-s‎، برای کلمه‌های خارجی: das Auto → die Autos
 
 برنامه کنار هر اسم آلمانی، جمعش را هم نشان می‌دهد.
 
-قاعده‌های تقریبی که کمک می‌کنند:
-• بیشتر اسم‌های مؤنث ‎-n‎ یا ‎-en‎ می‌گیرند: die Frau → die Frauen، die Blume → die Blumen.
-• اسم‌های مؤنث با ‎-in‎ جمعشان ‎-nen‎ است: die Lehrerin → die Lehrerinnen.
-• اسم‌های مذکر و خنثی با ‎-er‎، ‎-el‎ و ‎-en‎ معمولاً پسوند نمی‌گیرند: das Zimmer → die Zimmer، der Wagen → die Wagen.
-• اسم‌های ‎-chen‎ و ‎-lein‎ هیچ‌وقت عوض نمی‌شوند: das Mädchen → die Mädchen.
-• خیلی از اسم‌های خنثی‌ی یک‌هجایی ‎-er‎ با اوملاوت می‌گیرند: das Buch → die Bücher، das Land → die Länder.
-• در اسم‌های ‎-um‎، جمع با ‎-en‎ ساخته می‌شود و ‎-um‎ می‌افتد: das Museum → die Museen، das Zentrum → die Zentren.
+این قاعده‌ها همیشه درست نیستند، ولی خیلی کمک می‌کنند:
+• بیشتر اسم‌های مؤنث در جمع ‎-n‎ یا ‎-en‎ می‌گیرند: die Frau → die Frauen، die Blume → die Blumen.
+• اسم‌های مؤنثی که به ‎-in‎ ختم می‌شوند، در جمع ‎-nen‎ می‌گیرند: die Lehrerin → die Lehrerinnen.
+• اسم‌های مذکر و خنثایی که به ‎-er‎، ‎-el‎ یا ‎-en‎ ختم می‌شوند، معمولاً پسوند نمی‌گیرند: das Zimmer → die Zimmer، der Wagen → die Wagen.
+• اسم‌هایی که به ‎-chen‎ یا ‎-lein‎ ختم می‌شوند، در جمع هیچ‌وقت عوض نمی‌شوند: das Mädchen → die Mädchen.
+• خیلی از اسم‌های خنثای یک‌هجایی در جمع ‎-er‎ و اوملاوت می‌گیرند: das Buch → die Bücher، das Land → die Länder.
+• در اسم‌هایی که به ‎-um‎ ختم می‌شوند، ‎-um‎ می‌افتد و به جایش ‎-en‎ می‌آید: das Museum → die Museen، das Zentrum → die Zentren.
 
-بعد از عددهای بزرگ‌تر از یک، اسم جمع می‌آید: ein Apfel، zwei Äpfel. همین‌طور بعد از viele (خیلی، تعداد زیاد): viele Bücher.
+بعد از عددهای بزرگ‌تر از یک، اسم را جمع می‌بندیم: ein Apfel، zwei Äpfel. بعد از viele (تعداد زیادی) هم اسم جمع می‌آید: viele Bücher.
 
-اشتباه رایج: در فارسی بعد از عدد اسم مفرد می‌آید («دو کتاب»)، ولی در آلمانی جمع لازم است: zwei Buch → zwei Bücher.
+اشتباه رایج: در فارسی بعد از عدد، اسم مفرد می‌آید («دو کتاب»)، برای همین بعضی‌ها در آلمانی هم اسم را جمع نمی‌بندند: zwei Buch → zwei Bücher.
 
-اشتباه رایج: استفاده از حرف تعریف مفرد برای جمع: der Kinder → die Kinder، das Häuser → die Häuser.
+اشتباه رایج: بعضی‌ها برای اسم جمع هم حرف تعریف مفرد را به کار می‌برند: der Kinder → die Kinder، das Häuser → die Häuser.
 
-نکته: بعضی اسم‌ها فقط جمع دارند، مثل die Eltern (پدر و مادر) و die Leute (مردم). بعضی هم معمولاً جمع ندارند، مثل die Milch و das Geld.
+نکته: بعضی اسم‌ها فقط شکل جمع دارند، مثل die Eltern (پدر و مادر) و die Leute (مردم). بعضی هم معمولاً جمع بسته نمی‌شوند، مثل die Milch (شیر) و das Geld (پول).
 --- en
 German has several plural patterns, so learn each noun's plural with it. The plural article is always die.
 
@@ -670,7 +670,7 @@ Main patterns:
 • -e (sometimes with umlaut): der Tag → die Tage, die Hand → die Hände
 • -er (often with umlaut): das Kind → die Kinder, das Haus → die Häuser
 • -n / -en (most feminine nouns): die Lampe → die Lampen, die Zeitung → die Zeitungen
-• no ending or only umlaut (nouns in -er, -el, -chen): der Lehrer → die Lehrer, der Vater → die Väter
+• no ending or only umlaut (most masculine and neuter nouns in -er, -el, -chen): der Lehrer → die Lehrer, der Vater → die Väter
 • -s (foreign words): das Auto → die Autos
 
 The app shows the plural next to every German noun.
@@ -708,10 +708,10 @@ Typischer Fehler: ein Singularartikel beim Plural: der Kinder → die Kinder.
 
 Hinweis: Manche Nomen gibt es nur im Plural (die Eltern, die Leute), andere fast nur im Singular (die Milch, das Geld).
 --- summary.fa
-• جمع چند الگو دارد و باید با خود اسم حفظ شود: Tage, Kinder, Lampen, Lehrer, Autos.
+• جمع چند الگو دارد و باید آن را با خود اسم حفظ کنید: Tage, Kinder, Lampen, Lehrer, Autos.
 • حرف تعریف جمع همیشه die است: die Kinder.
-• بیشتر اسم‌های مؤنث n یا en می‌گیرند و in به innen تبدیل می‌شود: die Frauen, die Lehrerinnen.
-• بعد از عدد بزرگ‌تر از یک، اسم جمع است: zwei Bücher.
+• بیشتر اسم‌های مؤنث در جمع ‎-n‎ یا ‎-en‎ می‌گیرند و ‎-in‎ به ‎-innen‎ تبدیل می‌شود: die Frauen, die Lehrerinnen.
+• بعد از عدد بزرگ‌تر از یک، اسم جمع می‌آید: zwei Bücher.
 --- summary.en
 • There are several plural patterns; learn the plural with each noun: Tage, Kinder, Lampen, Lehrer, Autos.
 • The plural article is always die: die Kinder.
@@ -740,7 +740,7 @@ Wo sind meine *Schlüssel*? | کلیدهایم کجاست؟ | Where are my keys?
 Ich kaufe zwei *Äpfel*. | دو سیب می‌خرم. | I'm buying two apples.
 Meine *Eltern* wohnen in Schiras. | پدر و مادرم در شیراز زندگی می‌کنند. | My parents live in Shiraz.
 Die *Frauen* sprechen Persisch. | خانم‌ها فارسی صحبت می‌کنند. | The women speak Persian.
-Wir haben drei *Zimmer*. | ما سه اتاق داریم. | We have three rooms.
+Wir haben drei *Zimmer*. | سه اتاق داریم. | We have three rooms.
 Die *Autos* hier sind teuer. | ماشین‌های اینجا گران‌اند. | The cars here are expensive.
 In Berlin gibt es viele *Museen*. | در برلین موزه‌های زیادی هست. | There are many museums in Berlin.
 
@@ -750,37 +750,37 @@ cat: cases
 title.fa: حالت فاعلی و مفعولی (Nominativ و Akkusativ)
 title.en: Nominative and accusative case
 title.de: Nominativ und Akkusativ
-keys: Akkusativ, Nominativ, accusative, nominative, case, Kasus, مفعول, فاعل, حالت, den, einen, را, Wen, direct object, مفعول مستقیم, mich, dich, ihn, کی den بگویم, فرق der و den, Akkusativ چیست, مفعول در آلمانی, چرا einen, Wer, Wen?, Was, چه کسی را به آلمانی, فرق wer و wen
+keys: Akkusativ, Nominativ, accusative, nominative, case, Kasus, مفعول, فاعل, حالت, den, einen, را, Wen, direct object, مفعول مستقیم, mich, dich, ihn, کی den بگویم, فرق der و den, Akkusativ چیست, مفعول در آلمانی, چرا einen, Wer, Wen?, Was, چه کسی را به آلمانی, فرق wer و wen, آکوزاتیو, اکوزاتیو, نومیناتیو, حالت مفعولی, حالت فاعلی, Fälle, cases
 words: den, einen, keinen, meinen
 see: de-gender-articles, de-dative, de-prep-accusative, de-pronouns-cases, de-article-declension
 --- fa
-در آلمانی نقش اسم در جمله، حرف تعریفش را عوض می‌کند. به این نقش‌ها «حالت» (Kasus) می‌گویند.
+در آلمانی حرف تعریف نشان می‌دهد که اسم در جمله چه نقشی دارد. به این نقش «حالت» (Kasus) می‌گویند.
 
-• Nominativ (فاعل): کسی یا چیزی که کار را انجام می‌دهد: Der Mann kauft einen Apfel.
-• Akkusativ (مفعول مستقیم): چیزی که کار رویش انجام می‌شود: Der Mann kauft einen Apfel.
+• حالت Nominativ برای فاعل است، یعنی کسی یا چیزی که کار را انجام می‌دهد: Der Mann kauft einen Apfel.
+• حالت Akkusativ برای مفعول مستقیم است، یعنی چیزی که کار روی آن انجام می‌شود: Der Mann kauft einen Apfel.
 
-خبر خوب: در Akkusativ فقط اسم‌های مذکر عوض می‌شوند: der → den و ein → einen. اسم‌های مؤنث، خنثی و جمع مثل Nominativ می‌مانند.
+خبر خوب این است که در Akkusativ فقط حرف تعریف اسم‌های مذکر عوض می‌شود: der → den و ein → einen. حرف تعریف اسم‌های مؤنث، خنثی و جمع مثل Nominativ می‌ماند.
 
-فعل‌های زیادی Akkusativ می‌خواهند: haben، brauchen، nehmen، kaufen، sehen، es gibt.
+بعد از خیلی از فعل‌ها Akkusativ می‌آید: haben، brauchen، nehmen، kaufen، sehen، es gibt.
 
-کلمه‌ی پرسشی هم حالت دارد. برای آدم: Wer? (چه کسی؟ فاعل) و Wen? (چه کسی را؟ مفعول). برای چیز: Was? که در هر دو حالت یکی است. با همین سؤال‌ها حالت را پیدا کن:
+کلمه‌ی پرسشی هم حالت دارد. درباره‌ی آدم‌ها دو کلمه داریم: Wer? (چه کسی؟ فاعل) و Wen? (چه کسی را؟ مفعول). درباره‌ی چیزها در هر دو حالت یک کلمه داریم: Was? با همین سؤال‌ها می‌توانید حالت را پیدا کنید:
 • Wer kommt heute? – Der Lehrer. (فاعل → Nominativ)
 • Wen fragst du? – Den Lehrer. (مفعول → Akkusativ)
 • Was kaufst du? – Einen Apfel. (چیز → Was)
 
-• kein و ضمیرهای ملکی هم همین تغییر را دارند: kein → keinen، mein → meinen: Ich habe keinen Bruder. Ich suche meinen Schlüssel.
-• ضمیرهای شخصی هم در Akkusativ شکل دیگری دارند: ich → mich، du → dich، er → ihn، wir → uns، ihr → euch. sie، es و Sie تغییر نمی‌کنند: Ich sehe ihn. Kennst du mich?
-• بعد از sein مفعول نمی‌آید، پس اسم در Nominativ می‌ماند: Das ist der Lehrer (نه den Lehrer).
+• کلمه‌ی kein و ضمیرهای ملکی هم همین‌طور عوض می‌شوند: kein → keinen، mein → meinen. مثلاً: Ich habe keinen Bruder. Ich suche meinen Schlüssel.
+• ضمیرهای شخصی هم در Akkusativ شکل دیگری دارند: ich → mich، du → dich، er → ihn، wir → uns، ihr → euch. ولی sie، es و Sie تغییر نمی‌کنند. مثلاً: Ich sehe ihn. Kennst du mich?
+• فعل sein مفعول ندارد، پس اسمِ بعد از آن در Nominativ می‌ماند: Das ist der Lehrer (نه den Lehrer).
 
-چون حالت را حرف تعریف نشان می‌دهد، ترتیب کلمات در آلمانی آزادتر است. این دو جمله یک معنی دارند (مرد سگ را می‌بیند): Der Mann sieht den Hund. Den Hund sieht der Mann.
+چون فاعل و مفعول را از روی حرف تعریف می‌شناسیم، ترتیب کلمه‌ها در آلمانی آزادتر است. هر دو جمله‌ی زیر یعنی «مرد سگ را می‌بیند»: Der Mann sieht den Hund. Den Hund sieht der Mann.
 
-اشتباه رایج: فارسی برای مفعول «را» دارد، ولی خود اسم عوض نمی‌شود؛ برای همین فارسی‌زبان‌ها der را در جایگاه مفعول نگه می‌دارند: Ich sehe der Mann. → Ich sehe den Mann.
+اشتباه رایج: در فارسی مفعول «را» می‌گیرد، ولی خود اسم عوض نمی‌شود. برای همین بعضی‌ها der را برای مفعول هم نگه می‌دارند: Ich sehe der Mann. → Ich sehe den Mann.
 
-اشتباه رایج: Wer برای مفعول، چون در فارسی «چه کسی» و «چه کسی را» فقط با «را» فرق دارند: Wer suchst du? → Wen suchst du?
+اشتباه رایج: در فارسی «چه کسی» و «چه کسی را» فقط یک «را» فرق دارند، برای همین بعضی‌ها مفعول را هم با wer می‌پرسند: Wer suchst du? → Wen suchst du?
 
-اشتباه رایج: تغییر دادن اسم‌های مؤنث یا خنثی، در حالی که فقط مذکر عوض می‌شود: Ich kaufe einen Lampe. → Ich kaufe eine Lampe.
+اشتباه رایج: بعضی‌ها حرف تعریف مؤنث و خنثی را هم عوض می‌کنند، در حالی که فقط مذکر عوض می‌شود: Ich kaufe einen Lampe. → Ich kaufe eine Lampe.
 
-نکته: «را» در فارسی فقط برای مفعول معین می‌آید، ولی Akkusativ برای همه‌ی مفعول‌های مستقیم است؛ «یک سیب می‌خرم» هم Akkusativ دارد: Ich kaufe einen Apfel.
+نکته: در فارسی فقط مفعول معین «را» می‌گیرد، ولی در آلمانی هر مفعول مستقیمی Akkusativ است. پس در جمله‌ی «یک سیب می‌خرم» هم Akkusativ لازم است: Ich kaufe einen Apfel.
 --- en
 In German the role of a noun in the sentence changes its article. These roles are called cases.
 
@@ -828,11 +828,11 @@ Typischer Fehler: Feminina und Neutra werden verändert: Ich kaufe einen Lampe. 
 
 Hinweis: „را“ steht nur bei bestimmten Objekten, der Akkusativ bei jedem direkten Objekt: Ich kaufe einen Apfel.
 --- summary.fa
-• Nominativ برای فاعل و Akkusativ برای مفعول مستقیم است: Der Mann kauft einen Apfel.
+• حالت Nominativ برای فاعل و حالت Akkusativ برای مفعول مستقیم است: Der Mann kauft einen Apfel.
 • در Akkusativ فقط مذکر عوض می‌شود: der → den, ein → einen, kein → keinen.
-• die، das و جمع تغییر نمی‌کنند: Ich kaufe eine Lampe.
+• حرف تعریف مؤنث، خنثی و جمع تغییر نمی‌کند: Ich kaufe eine Lampe.
 • ضمیرها هم شکل Akkusativ دارند: mich, dich, ihn, uns, euch.
-• سؤال برای آدم: Wer? (فاعل) و Wen? (مفعول)؛ برای چیز: Was?: Wen siehst du?
+• درباره‌ی آدم‌ها می‌پرسیم Wer? (فاعل) یا Wen? (مفعول) و درباره‌ی چیزها Was? مثلاً: Wen siehst du?
 --- summary.en
 • Nominative is the subject, accusative the direct object: Der Mann kauft einen Apfel.
 • In the accusative only masculine forms change: der → den, ein → einen, kein → keinen.
@@ -864,7 +864,7 @@ Wir brauchen *einen Tisch*. | یک میز لازم داریم. | We need a table
 Hast du *einen Bruder*? | برادر داری؟ | Do you have a brother?
 Es gibt hier *keinen Supermarkt*. | اینجا سوپرمارکت نیست. | There is no supermarket here.
 Ich kaufe *einen Apfel*. | یک سیب می‌خرم. | I'm buying an apple.
-Kennst du *den Mann* dort? | آن مرد را آن‌جا می‌شناسی؟ | Do you know the man over there?
+Kennst du *den Mann* dort? | مردی را که آنجاست می‌شناسی؟ | Do you know the man over there?
 Sie hat *eine Katze*. | او یک گربه دارد. | She has a cat.
 Ich suche *meinen Schlüssel*. | دنبال کلیدم می‌گردم. | I'm looking for my key.
 Wir sehen *ihn* morgen. | فردا او را می‌بینیم. | We'll see him tomorrow.
@@ -879,30 +879,30 @@ cat: other
 title.fa: منفی کردن: nicht و kein
 title.en: Negation: nicht and kein
 title.de: Negation: nicht und kein
-keys: Negation, negation, منفی, nicht, kein, keine, nein, nie, nichts, sondern, Doch, doch nicht, never, nothing, هیچ, هرگز, هیچ‌وقت, فرق nicht و kein, کی kein بگویم, جمله‌ی منفی در آلمانی, nicht کجای جمله می‌آید
+keys: Negation, negation, منفی, nicht, kein, keine, nein, nie, nichts, sondern, Doch, doch nicht, never, nothing, هیچ, هرگز, هیچ‌وقت, فرق nicht و kein, کی kein بگویم, جمله‌ی منفی در آلمانی, nicht کجای جمله می‌آید, nicht oder kein, kein oder nicht, منفی کردن, منفی کردن فعل, جملات منفی, نفی, Verneinung, verneinen
 words: nicht, kein, keine, keinen, keinem, keiner, nichts, nie
 see: de-gender-articles, de-word-order-v2, de-article-declension
 --- fa
-آلمانی دو کلمه‌ی اصلی برای منفی کردن دارد:
+در آلمانی با دو کلمه‌ی اصلی جمله را منفی می‌کنیم:
 
-• kein برای اسمی که بدون حرف تعریف یا با ein/eine می‌آید. در فارسی معمولاً با «ندارم» یا «نیست» ترجمه می‌شود: Ich habe ein Auto → Ich habe kein Auto. kein مثل ein صرف می‌شود: keine، keinen، keinem.
-• nicht برای بقیه‌ی موارد: فعل، صفت، قید، اسم با der/die/das، و اسم خاص: Ich komme nicht. Das ist nicht der Bus.
-• وقتی بعد از ist فقط یک اسم بدون حرف تعریف را اصلاح می‌کنی، nicht می‌آید: Mein Hobby ist nicht Tennis, mein Hobby ist Schach. برای شغل هر دو درست است: Er ist kein Koch. و Er ist nicht Koch, er ist Kellner.
+• اگر اسم حرف تعریف ندارد یا با ein/eine آمده است، آن را با kein منفی می‌کنیم. در فارسی معمولاً «ندارم» یا «نیست» می‌گوییم: Ich habe ein Auto → Ich habe kein Auto. کلمه‌ی kein مثل ein صرف می‌شود: keine، keinen، keinem.
+• در بقیه‌ی موارد nicht می‌گوییم، یعنی برای فعل، صفت، قید، اسم خاص و اسمی که der/die/das دارد: Ich komme nicht. Das ist nicht der Bus.
+• گاهی بعد از ist فقط یک اسم بدون حرف تعریف را تصحیح می‌کنیم («این نه، آن»). در این حالت nicht می‌آید: Mein Hobby ist nicht Tennis, mein Hobby ist Schach. برای شغل هر دو درست است: Er ist kein Koch. Er ist nicht Koch, er ist Kellner.
 
-جای nicht: اگر کل جمله منفی است، معمولاً نزدیک آخر جمله می‌آید، ولی قبل از قسمت دوم فعل، قبل از صفت و قبل از حرف اضافه: Ich kann heute nicht kommen. اگر فقط یک بخش منفی است، nicht درست قبل از همان بخش می‌آید.
+جای nicht در جمله همیشه یکی نیست. اگر کل جمله منفی است، nicht معمولاً نزدیک آخر جمله می‌آید. ولی قبل از قسمت دوم فعل، قبل از صفت و قبل از بیشترِ عبارت‌هایی می‌آید که با حرف اضافه شروع می‌شوند (nicht in Berlin، nicht mit dem Bus): Ich kann heute nicht kommen. زمان را قبل از nicht می‌گوییم: Ich arbeite am Montag nicht. اگر فقط یک بخش جمله منفی است، nicht درست قبل از همان بخش می‌آید.
 
-• kein برخلاف ein شکل جمع هم دارد: Ich habe keine Kinder.
-• nichts یعنی «هیچ‌چیز» و nie یعنی «هرگز / هیچ‌وقت»: Ich verstehe nichts. Er kommt nie pünktlich.
+• کلمه‌ی kein برخلاف ein شکل جمع هم دارد: Ich habe keine Kinder.
+• کلمه‌ی nichts یعنی «هیچ‌چیز» و nie یعنی «هیچ‌وقت»: Ich verstehe nichts. Er kommt nie pünktlich.
 • جواب منفی Nein است. اگر سؤال منفی باشد و جواب مثبت، Doch می‌گوییم: Kommst du nicht? – Doch, ich komme.
-• doch در جمله‌ی خبری تعجب یا مخالفت را نشان می‌دهد. با nicht یعنی «این که … نیست!»: Das ist doch nicht Tom! Das ist Max. (این که تام نیست! ماکس است.) این doch بدون تکیه است، برخلافِ جوابِ Doch.
+• کلمه‌ی doch در جمله‌ی خبری تعجب یا مخالفت را نشان می‌دهد. با nicht معنی «این که … نیست!» می‌دهد: Das ist doch nicht Tom! Das ist Max. (این که تام نیست! ماکس است.) روی این doch تکیه نمی‌کنیم، ولی روی Doch در جواب تکیه می‌کنیم.
 
-اشتباه رایج: در فارسی «نـ» به فعل می‌چسبد، پس فارسی‌زبان‌ها nicht را قبل از فعل می‌گذارند: Ich nicht komme. → Ich komme nicht.
+اشتباه رایج: در فارسی «نـ» به اول فعل می‌چسبد، برای همین بعضی‌ها nicht را قبل از فعل می‌گذارند: Ich nicht komme. → Ich komme nicht.
 
-اشتباه رایج: استفاده از nicht ein به جای kein: Ich habe nicht ein Auto. → Ich habe kein Auto.
+اشتباه رایج: بعضی‌ها به جای kein می‌گویند nicht ein: Ich habe nicht ein Auto. → Ich habe kein Auto.
 
-اشتباه رایج: فارسی منفی دوتایی دارد («هیچ‌چیز نمی‌فهمم»)، ولی در آلمانی یک کلمه‌ی منفی کافی است: Ich verstehe nicht nichts. → Ich verstehe nichts.
+اشتباه رایج: در فارسی دو بار منفی می‌کنیم («هیچ‌چیز نمی‌فهمم»)، ولی در آلمانی یک کلمه‌ی منفی کافی است: Ich verstehe nicht nichts. → Ich verstehe nichts.
 
-نکته: برای تصحیح، بعد از nicht یا kein از sondern (بلکه) استفاده کن: Das ist nicht mein Auto, sondern sein Auto. Ich trinke keinen Kaffee, sondern Tee.
+نکته: وقتی چیزی را تصحیح می‌کنید، بعد از nicht یا kein کلمه‌ی sondern (بلکه) را بیاورید: Das ist nicht mein Auto, sondern sein Auto. Ich trinke keinen Kaffee, sondern Tee.
 --- en
 German has two main negation words:
 
@@ -910,7 +910,7 @@ German has two main negation words:
 • nicht for everything else: verbs, adjectives, adverbs, nouns with der/die/das and names: Ich komme nicht. Das ist nicht der Bus.
 • To correct only a noun without an article after ist, use nicht: Mein Hobby ist nicht Tennis, mein Hobby ist Schach. With a job both are right: Er ist kein Koch. and Er ist nicht Koch, er ist Kellner.
 
-Position of nicht: to negate the whole sentence it usually goes near the end, but before the second verb part, before adjectives and before prepositional phrases: Ich kann heute nicht kommen. To negate one part only, put nicht directly before it.
+Position of nicht: to negate the whole sentence it usually goes near the end, but before the second verb part, before adjectives and before most phrases with a preposition (nicht in Berlin, nicht mit dem Bus): Ich kann heute nicht kommen. But the time comes before nicht: Ich arbeite am Montag nicht. To negate one part only, put nicht directly before it.
 
 • Unlike ein, kein has a plural: Ich habe keine Kinder.
 • nichts means "nothing" and nie means "never": Ich verstehe nichts. Er kommt nie pünktlich.
@@ -925,7 +925,7 @@ Common mistake: Persian uses a double negative ("I don't understand nothing"), b
 
 Note: to correct something, use sondern (but rather) after nicht or kein: Das ist nicht mein Auto, sondern sein Auto. Ich trinke keinen Kaffee, sondern Tee.
 --- de
-kein verneint Nomen ohne Artikel oder mit unbestimmtem Artikel (kein Auto, keine Zeit). nicht verneint Verben, Adjektive, Adverbien und Nomen mit bestimmtem Artikel. nicht steht vor dem zweiten Verbteil, vor Adjektiven und vor Präpositionalangaben.
+kein verneint Nomen ohne Artikel oder mit unbestimmtem Artikel (kein Auto, keine Zeit). nicht verneint Verben, Adjektive, Adverbien und Nomen mit bestimmtem Artikel. nicht steht vor dem zweiten Verbteil, vor Adjektiven und vor den meisten Angaben mit Präposition (nicht in Berlin, nicht mit dem Bus). Die Zeit steht aber vor nicht: Ich arbeite am Montag nicht.
 
 Korrigiert man nach „ist“ nur ein Nomen ohne Artikel, benutzt man „nicht“: Mein Hobby ist nicht Tennis, mein Hobby ist Schach. Beim Beruf geht beides: Er ist kein Koch. / Er ist nicht Koch, er ist Kellner.
 
@@ -942,10 +942,10 @@ Typischer Fehler: doppelte Verneinung wie im Persischen: Ich verstehe nicht nich
 
 Hinweis: Eine Korrektur folgt mit sondern: Das ist nicht mein Auto, sondern sein Auto.
 --- summary.fa
-• kein برای اسمِ بدون حرف تعریف یا با ein/eine: Ich habe kein Auto.
-• nicht برای فعل، صفت، قید و اسمِ با der/die/das: Das ist nicht der Bus.
-• nicht بعد از فعل صرف‌شده می‌آید، نه قبل از آن: Ich komme heute nicht.
-• فقط یک کلمه‌ی منفی کافی است؛ nichts یعنی هیچ‌چیز و nie یعنی هرگز: Ich verstehe nichts.
+• اسم بدون حرف تعریف یا با ein/eine را با kein منفی می‌کنیم: Ich habe kein Auto.
+• فعل، صفت، قید و اسمی را که der/die/das دارد با nicht منفی می‌کنیم: Das ist nicht der Bus.
+• کلمه‌ی nicht بعد از فعل صرف‌شده می‌آید، نه قبل از آن: Ich komme heute nicht.
+• یک کلمه‌ی منفی کافی است. nichts یعنی «هیچ‌چیز» و nie یعنی «هیچ‌وقت»: Ich verstehe nichts.
 --- summary.en
 • kein for nouns without an article or with ein/eine: Ich habe kein Auto.
 • nicht for verbs, adjectives, adverbs and nouns with der/die/das: Das ist nicht der Bus.
@@ -971,7 +971,7 @@ Er wohnt *nicht* in Berlin. | او در برلین زندگی نمی‌کند. |
 Der Kaffee ist *nicht* heiß. | قهوه داغ نیست. | The coffee isn't hot.
 Ich kann heute *nicht* kommen. | امروز نمی‌توانم بیایم. | I can't come today.
 Ich habe *keine* Geschwister. | خواهر و برادر ندارم. | I have no siblings.
-Wir haben *keinen* Hund. | ما سگ نداریم. | We don't have a dog.
+Wir haben *keinen* Hund. | سگ نداریم. | We don't have a dog.
 Ich verstehe *nichts*. | هیچ‌چیز نمی‌فهمم. | I don't understand anything.
 Er ist *nie* pünktlich. | او هیچ‌وقت سر وقت نمی‌آید. | He is never on time.
 Das ist *nicht* mein Handy. | این گوشی من نیست. | That's not my phone.
@@ -983,28 +983,28 @@ cat: pronouns
 title.fa: ضمیرهای ملکی: mein، dein، sein …
 title.en: Possessive articles: mein, dein, sein …
 title.de: Possessivartikel: mein, dein, sein …
-keys: Possessiv, possessive, ملکی, mein, dein, sein, ihr, unser, euer, my, your, ـش, his, her, their, our, مال, von, ezafe, اضافه, فرق sein و ihr, ـش به آلمانی, مال من به آلمانی, کی meine بگویم, کتابم به آلمانی
+keys: Possessiv, possessive, ملکی, mein, dein, sein, ihr, unser, euer, my, your, ـش, his, her, their, our, مال, von, ezafe, اضافه, فرق sein و ihr, ـش به آلمانی, مال من به آلمانی, کی meine بگویم, کتابم به آلمانی, ضمایر ملکی, ضمیر ملکی, صفات ملکی, Possessivpronomen, Possessivartikel, possessives, possessive pronouns
 words: mein, meine, dein, deine, sein, seine, ihr, ihre, unser, unsere, euer, eure
 see: de-pronouns-sein-haben, de-nominative-accusative, de-article-declension, de-possessive-pronouns
 --- fa
-ضمیر ملکی مال بودن را نشان می‌دهد و مثل ein صرف می‌شود (با اسم مؤنث و جمع ‎-e‎ می‌گیرد، با مذکر در Akkusativ ‎-en‎).
+با ضمیر ملکی می‌گوییم چیزی مال چه کسی است. ضمیرهای ملکی مثل ein صرف می‌شوند: با اسم مؤنث و جمع پسوند ‎-e‎ و با اسم مذکر در Akkusativ پسوند ‎-en‎ می‌گیرند.
 
 • ich → mein، du → dein، er/es → sein، sie (مؤنث) ← ihr
 • wir → unser، ihr → euer (euer + e = eure)، sie (جمع) ← ihr، Sie → Ihr
 
-دقت کن: sein یعنی «مال او (مرد)» و ihr یعنی «مال او (زن)» یا «مال آن‌ها». جنس را صاحب تعیین می‌کند، ولی پسوند را اسمی که بعدش می‌آید: seine Mutter (مادرِ او، مرد).
+دقت کنید که sein یعنی «مال او (مرد)»، ولی ihr یعنی «مال او (زن)» یا «مال آن‌ها». انتخاب sein یا ihr به صاحب آن چیز بستگی دارد، ولی پسوند به اسمی بستگی دارد که بعد از ضمیر می‌آید: seine Mutter (مادرش، یعنی مادرِ یک مرد).
 
-• در Akkusativ فقط با اسم مذکر ‎-en‎ می‌آید: Ich besuche meinen Bruder. با اسم مؤنث، خنثی و جمع شکلش مثل Nominativ است: meine Schwester، mein Kind، meine Eltern.
-• euer وقتی پسوند می‌گیرد، e دومش حذف می‌شود: euer Haus، eure Wohnung، euren Sohn.
-• برای اسم آدم‌ها می‌شود ‎-s‎ یا von به کار برد: Saras Auto یا das Auto von Sara.
+• در Akkusativ فقط قبل از اسم مذکر ‎-en‎ می‌آید: Ich besuche meinen Bruder. با اسم مؤنث، خنثی و جمع، ضمیر مثل Nominativ است: meine Schwester، mein Kind، meine Eltern.
+• وقتی euer پسوند می‌گیرد، e دوم آن حذف می‌شود: euer Haus، eure Wohnung، euren Sohn.
+• برای گفتن «ماشین سارا» دو راه داریم، یکی با پسوند ‎-s‎ و یکی با von: Saras Auto یا das Auto von Sara.
 
-اشتباه رایج: ضمیر «ـش» در فارسی برای مرد و زن یکی است، پس فارسی‌زبان‌ها sein و ihr را قاطی می‌کنند: Sara und sein Mann → Sara und ihr Mann.
+اشتباه رایج: در فارسی «ـش» برای مرد و زن یکی است، برای همین بعضی‌ها sein و ihr را با هم اشتباه می‌گیرند: Sara und sein Mann → Sara und ihr Mann.
 
-اشتباه رایج: پسوند را از روی صاحب انتخاب کردن، نه از روی اسم بعدی: Er besucht sein Mutter. → Er besucht seine Mutter.
+اشتباه رایج: بعضی‌ها پسوند را از روی صاحب انتخاب می‌کنند، نه از روی اسم بعدی: Er besucht sein Mutter. → Er besucht seine Mutter.
 
-اشتباه رایج: ترجمه‌ی کلمه‌به‌کلمه‌ی اضافه‌ی فارسی («کتابِ من»): das Buch mein → mein Buch. در آلمانی ضمیر ملکی همیشه قبل از اسم می‌آید.
+اشتباه رایج: بعضی‌ها ترتیب فارسی («کتابِ من») را نگه می‌دارند: das Buch mein → mein Buch. در آلمانی ضمیر ملکی همیشه قبل از اسم می‌آید.
 
-نکته: Ihr با حرف بزرگ یعنی «مال شما (مؤدبانه)» و ihr با حرف کوچک یعنی «مال او (زن)» یا «مال آن‌ها». اول جمله که همه با حرف بزرگ‌اند، معنی را از بافت می‌فهمیم.
+نکته: کلمه‌ی Ihr با حرف بزرگ یعنی «مال شما (مؤدبانه)» و ihr با حرف کوچک یعنی «مال او (زن)» یا «مال آن‌ها». اول جمله هر دو حرف بزرگ دارند و معنی را از بقیه‌ی جمله می‌فهمیم.
 --- en
 Possessive articles show ownership and take the same endings as ein (-e with feminine and plural nouns, -en for masculine accusative).
 
@@ -1039,10 +1039,10 @@ Typischer Fehler: die persische Ezafe-Wortstellung: das Buch mein → mein Buch.
 
 Hinweis: Ihr (groß) = Höflichkeitsform; ihr (klein) = einer Frau oder mehreren Personen gehörend.
 --- summary.fa
-• ملکی‌ها به ترتیب ضمیرها: mein, dein, sein, ihr, unser, euer, ihr, Ihr.
-• sein برای صاحب مذکر یا خنثی و ihr برای صاحب مؤنث: Sara und ihr Mann.
-• پسوند مثل ein/kein است و به اسمِ بعدی بستگی دارد: meine Mutter, meinen Bruder.
-• ملکی همیشه قبل از اسم می‌آید: mein Buch.
+• ضمیرهای ملکی به ترتیب این‌ها هستند: mein, dein, sein, ihr, unser, euer, ihr, Ihr.
+• برای صاحب مذکر یا خنثی sein و برای صاحب مؤنث ihr می‌گوییم: Sara und ihr Mann.
+• پسوند مثل ein/kein است و به اسم بعدی بستگی دارد: meine Mutter, meinen Bruder.
+• ضمیر ملکی همیشه قبل از اسم می‌آید: mein Buch.
 --- summary.en
 • Possessives in pronoun order: mein, dein, sein, ihr, unser, euer, ihr, Ihr.
 • sein for a male or neuter owner, ihr for a female owner: Sara und ihr Mann.
@@ -1067,9 +1067,9 @@ Das ist *mein* Bruder. | این برادر من است. | This is my brother.
 Wo ist *deine* Tasche? | کیفت کجاست؟ | Where is your bag?
 Sara und *ihr* Mann wohnen in Köln. | سارا و شوهرش در کلن زندگی می‌کنند. | Sara and her husband live in Cologne.
 Er besucht *seine* Eltern. | او به پدر و مادرش سر می‌زند. | He visits his parents.
-Ist das *Ihr* Auto? | این ماشین شماست؟ | Is this your car?
+Ist das *Ihr* Auto? | این ماشین شماست؟ (مؤدبانه) | Is this your car?
 Ich besuche *meinen* Bruder. | به برادرم سر می‌زنم. | I'm visiting my brother.
-Wie heißt *eure* Lehrerin? | اسم معلمتان چیست؟ | What's your teacher's name? (you all)
+Wie heißt *eure* Lehrerin? | اسم معلمتان چیست؟ (شماها) | What's your teacher's name? (you all)
 *Unser* Haus ist klein. | خانه‌ی ما کوچک است. | Our house is small.
 Die Kinder suchen *ihre* Katze. | بچه‌ها دنبال گربه‌شان می‌گردند. | The children are looking for their cat.
 Ali liebt *seine* Arbeit. | علی کارش را دوست دارد. | Ali loves his job.
@@ -1080,31 +1080,31 @@ cat: verbs
 title.fa: فعل‌های جداشدنی (مثل fernsehen و anrufen)
 title.en: Separable verbs (like fernsehen, anrufen)
 title.de: Trennbare Verben (fernsehen, anrufen …)
-keys: trennbar, separable, جداشدنی, جدا, پیشوند, prefix, Präfix, ته جمله, آخر جمله, fernsehen, anrufen, aufstehen, einkaufen, mitkommen, ankommen, untrennbar, be-, ver-, er-, Imperativ, Frage, چرا an آخر جمله است, فعل جداشدنی چیست, فرق verstehen و aufstehen, پیشوند فعل کجا می‌رود
+keys: trennbar, separable, جداشدنی, جدا, پیشوند, prefix, Präfix, ته جمله, آخر جمله, fernsehen, anrufen, aufstehen, einkaufen, mitkommen, ankommen, untrennbar, be-, ver-, er-, Imperativ, Frage, چرا an آخر جمله است, فعل جداشدنی چیست, فرق verstehen و aufstehen, پیشوند فعل کجا می‌رود, افعال جداشدنی, افعال جدا شدنی, فعل‌های جداشدنی, فعل جدا شدنی, trennbare Verben, separable verbs, افعال جدانشدنی, untrennbare Verben
 words: fernsehen, anrufen, aufstehen, einkaufen, mitkommen, ankommen, abfahren, aufmachen, zumachen, einladen, zurückkommen, anfangen, aufhören, mitnehmen, ausgehen, einschlafen, aufräumen
 tags: de-sep-verb
 see: de-word-order-v2, de-insep-verbs, de-perfekt, de-modal-verbs
 --- fa
-بعضی فعل‌ها یک پیشوند دارند که در جمله‌ی ساده از فعل جدا می‌شود و به آخر جمله می‌رود. مثلاً fernsehen (تلویزیون دیدن): Ich sehe jeden Abend fern. فعل اصلی (sehe) در جایگاه دوم است و fern به ته جمله می‌رود.
+بعضی فعل‌ها یک پیشوند دارند که در جمله‌ی ساده از فعل جدا می‌شود و به آخر جمله می‌رود. مثلاً فعل fernsehen (تلویزیون دیدن) این‌طور است: Ich sehe jeden Abend fern. بخش اصلی فعل (sehe) در جایگاه دوم است و fern آخر جمله.
 
-پیشوندهای جداشدنی رایج: ab، an، auf، aus، ein، mit، nach، vor، weg، zu، zurück، fern، los. در تلفظ، تکیه روی پیشوند است: ÁNrufen.
+پیشوندهای جداشدنی رایج این‌ها هستند: ab، an، auf، aus، ein، mit، nach، vor، weg، zu، zurück، fern، los. در تلفظ، تکیه روی پیشوند است: ÁNrufen.
 
-وقتی فعل جدا نمی‌شود:
-• با فعل مُدال، فعل در آخر جمله کامل می‌ماند: Ich will heute fernsehen.
-• در جمله‌ی وابسته (بعد از weil، dass …) فعل در آخر و کامل می‌آید: …, weil ich fernsehe.
+در این حالت‌ها فعل یک‌تکه می‌ماند:
+• بعد از فعل مُدال، فعل کامل آخر جمله می‌آید: Ich will heute fernsehen.
+• در جمله‌ی وابسته (بعد از weil، dass و …) هم فعل کامل آخر جمله می‌آید: …, weil ich fernsehe.
 • در Perfekt، ge بین پیشوند و فعل می‌آید: ferngesehen، angerufen، aufgestanden.
-• با zu هم بین آن‌ها می‌آید: anzurufen.
+• کلمه‌ی zu هم بین پیشوند و فعل می‌آید: anzurufen.
 
-• همه‌ی پیشوندها جداشدنی نیستند. be-، ver-، er-، ent-، emp-، ge- و zer- هیچ‌وقت جدا نمی‌شوند و تکیه هم ندارند: Ich verstehe dich. Ich bezahle.
-• unter- گاهی جدا نمی‌شود. unternehmen (کاری کردن، برنامه داشتن) یک تکه می‌ماند و تکیه‌اش روی nehmen است. صرفش مثل nehmen است: du unternimmst، er unternimmt. Wir unternehmen am Wochenende etwas. (آخر هفته یک کاری می‌کنیم، مثلاً بیرون می‌رویم.)
-• در سؤال بله/خیر و فعل امر هم پیشوند به آخر می‌رود: Kommst du mit? Ruf mich an!
+• همه‌ی پیشوندها جداشدنی نیستند. پیشوندهای be-‎، ver-‎، er-‎، ent-‎، emp-‎، ge-‎ و zer-‎ هیچ‌وقت جدا نمی‌شوند و تکیه هم ندارند: Ich verstehe dich. Ich bezahle.
+• پیشوند unter-‎ گاهی جدا نمی‌شود. مثلاً unternehmen (کاری کردن، برنامه داشتن) یک‌تکه می‌ماند و تکیه‌اش روی nehmen است. این فعل مثل nehmen صرف می‌شود: du unternimmst، er unternimmt. مثلاً: Wir unternehmen am Wochenende etwas. (آخر هفته یک کاری می‌کنیم، مثلاً بیرون می‌رویم.)
+• در سؤال بله/خیر و در فعل امر هم پیشوند به آخر جمله می‌رود: Kommst du mit? Ruf mich an!
 • پیشوند معنی فعل را عوض می‌کند: kommen (آمدن)، ankommen (رسیدن)، mitkommen (همراه آمدن)، zurückkommen (برگشتن).
 
-اشتباه رایج: نگه داشتن پیشوند کنار فعل: Ich anrufe dich. → Ich rufe dich an.
+اشتباه رایج: بعضی‌ها پیشوند را کنار فعل نگه می‌دارند: Ich anrufe dich. → Ich rufe dich an.
 
-اشتباه رایج: فراموش کردن پیشوند در آخر جمله، که معنی را عوض می‌کند: Ich stehe um 7 Uhr. (می‌ایستم!) → Ich stehe um 7 Uhr auf.
+اشتباه رایج: بعضی‌ها پیشوندِ آخر جمله را فراموش می‌کنند و جمله معنی «ایستاده‌ام» می‌دهد: Ich stehe um 7 Uhr. → Ich stehe um 7 Uhr auf.
 
-نکته: در جمله‌های طولانی پیشوند خیلی دور از فعل می‌افتد. پس تا آخر جمله گوش بده، چون معنی دقیق با پیشوند کامل می‌شود: Ich rufe morgen um zehn Uhr meine Mutter an.
+نکته: در جمله‌های طولانی، پیشوند خیلی دور از فعل می‌آید. تا آخر جمله گوش بدهید، چون معنی فعل با پیشوند کامل می‌شود: Ich rufe morgen um zehn Uhr meine Mutter an.
 --- en
 Some verbs have a prefix that splits off in a simple sentence and goes to the very end. For example fernsehen (to watch TV): Ich sehe jeden Abend fern. The main verb (sehe) is in position 2 and fern goes to the end.
 
@@ -1143,9 +1143,9 @@ Typischer Fehler: Das Präfix fehlt am Ende und die Bedeutung ändert sich: Ich 
 Hinweis: In langen Sätzen steht das Präfix weit vom Verb entfernt: Ich rufe morgen um zehn Uhr meine Mutter an.
 --- summary.fa
 • پیشوند جداشدنی به آخر جمله می‌رود: Ich rufe dich an.
-• با فعل مدال یا در جمله‌ی وابسته، فعل سرهم در آخر می‌آید: Ich will heute fernsehen.
+• با فعل مُدال و در جمله‌ی وابسته، فعل یک‌تکه آخر جمله می‌آید: Ich will heute fernsehen.
 • در Perfekt، ge بین پیشوند و فعل می‌آید: angerufen, ferngesehen.
-• پیشوندهای be، ver و er هرگز جدا نمی‌شوند: Ich verstehe dich.
+• پیشوندهای be-‎، ver-‎ و er-‎ هیچ‌وقت جدا نمی‌شوند: Ich verstehe dich.
 --- summary.en
 • The separable prefix goes to the end of the sentence: Ich rufe dich an.
 • With a modal verb or in a subordinate clause the verb stays whole at the end: Ich will heute fernsehen.
@@ -1164,12 +1164,12 @@ aufstehen | Er *steht* um 7 Uhr *auf*. | Er ist um 7 Uhr *aufgestanden*.
 einkaufen | Wir *kaufen* am Samstag *ein*. | Wir haben *eingekauft*.
 mitkommen | *Kommst* du *mit*? | Bist du *mitgekommen*?
 --- examples
-Ich *sehe* jeden Abend *fern*. | من هر شب تلویزیون می‌بینم. | I watch TV every evening.
+Ich *sehe* jeden Abend *fern*. | هر شب تلویزیون می‌بینم. | I watch TV every evening.
 Ich *rufe* dich später *an*. | بعداً به تو زنگ می‌زنم. | I'll call you later.
 Der Zug *kommt* um acht Uhr *an*. | قطار ساعت هشت می‌رسد. | The train arrives at eight.
-Ich möchte heute *fernsehen*. | می‌خواهم امروز تلویزیون ببینم. | I'd like to watch TV today.
-Er sagt, dass er morgen *mitkommt*. | می‌گوید فردا با ما می‌آید. | He says he is coming along tomorrow.
-Wann *stehst* du morgens *auf*? | صبح‌ها کی بیدار می‌شوی؟ | When do you get up in the morning?
+Ich möchte heute *fernsehen*. | دلم می‌خواهد امروز تلویزیون ببینم. | I'd like to watch TV today.
+Er sagt, dass er morgen *mitkommt*. | می‌گوید فردا همراهمان می‌آید. | He says he is coming along tomorrow.
+Wann *stehst* du morgens *auf*? | صبح‌ها کی از خواب بلند می‌شوی؟ | When do you get up in the morning?
 Wir *kaufen* heute im Supermarkt *ein*. | امروز از سوپرمارکت خرید می‌کنیم. | We're doing the shopping at the supermarket today.
 *Kommst* du heute Abend *mit*? | امشب با ما می‌آیی؟ | Are you coming along tonight?
 *Ruf* mich bitte morgen *an*! | لطفاً فردا به من زنگ بزن! | Please call me tomorrow!
@@ -1182,39 +1182,39 @@ cat: verbs
 title.fa: فعل‌های مُدال: können، müssen، wollen …
 title.en: Modal verbs: können, müssen, wollen …
 title.de: Modalverben: können, müssen, wollen …
-keys: Modalverb, modal, مدال, توانستن, باید, خواستن, can, must, want, möchte, dürfen, sollen, mag, kann, Kannst du, may, allowed, اجازه, فعل دوم بعد از kann کجا می‌آید, فرق müssen و sollen, نباید به آلمانی, فرق möchte و will, می‌توانم به آلمانی, Soll ich, sagt ich soll, دکتر گفته باید, sollen یعنی چه, نقل حرف دیگران
+keys: Modalverb, modal, مدال, توانستن, باید, خواستن, can, must, want, möchte, dürfen, sollen, mag, kann, Kannst du, may, allowed, اجازه, فعل دوم بعد از kann کجا می‌آید, فرق müssen و sollen, نباید به آلمانی, فرق möchte و will, می‌توانم به آلمانی, Soll ich, sagt ich soll, دکتر گفته باید, sollen یعنی چه, نقل حرف دیگران, افعال مدال, فعل مدال, فعل‌های مدال, افعال وجهی, فعل وجهی, Modalverben, modal verbs, modals, können, müssen, wollen
 words: können, kann, kannst, müssen, muss, musst, wollen, will, willst, dürfen, darf, sollen, soll, mögen, mag, möchte, möchten
 tags: de-modal
 see: de-word-order-v2, de-separable-verbs, de-konjunktiv-polite, de-gern-moegen
 --- fa
-فعل‌های مُدال حالت کار را نشان می‌دهند (توانستن، مجبور بودن، خواستن …). فعل مُدال صرف می‌شود و در جایگاه دوم می‌آید؛ فعل اصلی به صورت مصدر در آخر جمله می‌آید: Ich kann gut schwimmen.
+با فعل‌های مُدال می‌گوییم که کاری را می‌توانیم، می‌خواهیم، باید یا اجازه داریم انجام بدهیم. فعل مُدال صرف می‌شود و در جایگاه دوم می‌آید. فعل اصلی به شکل مصدر آخر جمله می‌آید: Ich kann gut schwimmen.
 
-معنی‌ها:
-• können: توانستن / بلد بودن
-• müssen: مجبور بودن، باید
-• wollen: خواستن (قصد قوی)
-• möchten: دلم می‌خواهد (مؤدبانه)
+معنی فعل‌های مُدال این‌هاست:
+• können: توانستن، بلد بودن
+• müssen: مجبور بودن، «باید»
+• wollen: خواستن (تصمیم جدی)
+• möchten: «دلم می‌خواهد» (مؤدبانه)
 • dürfen: اجازه داشتن
-• sollen: قرار بودن / باید (به خواست دیگری)
+• sollen: قرار بودن، «باید» (چون کس دیگری خواسته است)
 • mögen: دوست داشتن
 
-نکته: برای ich و er/sie/es پسوند نمی‌گیرند و در مفرد اغلب حرف صدادارشان عوض می‌شود: können → ich kann، er kann؛ müssen → ich muss؛ wollen → er will. منفیِ müssen یعنی «لازم نیست»: Du musst nicht kommen. «نباید» با nicht dürfen گفته می‌شود: Du darfst hier nicht rauchen.
+نکته: فعل مُدال با ich و er/sie/es پسوند نمی‌گیرد. مصوت آن هم در مفرد اغلب عوض می‌شود: können → ich kann، er kann؛ müssen → ich muss؛ wollen → er will. منفیِ müssen یعنی «لازم نیست»: Du musst nicht kommen. برای «نباید» می‌گوییم nicht dürfen: Du darfst hier nicht rauchen.
 
-• möchten در اصل شکل مؤدبانه‌ی mögen است و برای خواسته و سفارش دادن خیلی رایج است. با اسم هم بدون فعل دوم می‌آید: Ich möchte einen Kaffee.
-• mögen بیشتر با اسم می‌آید: Ich mag Pizza. برای «دوست دارم کاری بکنم» معمولاً gern به کار می‌رود: Ich schwimme gern.
-• در سؤال بله/خیر، فعل مُدال اول می‌آید و مصدر باز هم آخر جمله: Kannst du mir helfen?
+• شکل möchten در اصل حالت مؤدبانه‌ی mögen است. برای گفتن خواسته و برای سفارش دادن خیلی رایج است و با اسم، فعل دوم لازم ندارد: Ich möchte einen Kaffee.
+• بعد از mögen بیشتر اسم می‌آید: Ich mag Pizza. برای «دوست دارم کاری بکنم» معمولاً gern می‌گوییم: Ich schwimme gern.
+• در سؤال بله/خیر، فعل مُدال اول جمله می‌آید و مصدر باز هم آخر جمله: Kannst du mir helfen?
 
-sollen یعنی کس دیگری (دکتر، معلم، رئیس …) این کار را از ما می‌خواهد یا به ما توصیه کرده است:
-• برای نقل حرف کسی، دو جمله‌ی ساده را کنار هم می‌گذاریم، بدون dass؛ در هر دو جمله فعل در جایگاه دوم است: Die Ärztin sagt, ich soll viel Wasser trinken.
-• Soll ich …? یعنی «… بکنم؟». با آن کمک پیشنهاد می‌کنیم یا می‌پرسیم طرف چه می‌خواهد. جواب اغلب فعل امری است: Soll ich das Licht anmachen? – Ja, mach es bitte an!
+فعل sollen یعنی کس دیگری (دکتر، معلم، رئیس …) این کار را از ما خواسته یا به ما توصیه کرده است:
+• وقتی حرف کسی را نقل می‌کنیم، دو جمله‌ی ساده را بدون dass کنار هم می‌گذاریم. در هر دو جمله فعل در جایگاه دوم است: Die Ärztin sagt, ich soll viel Wasser trinken.
+• سؤال Soll ich …? یعنی «… بکنم؟». با آن پیشنهاد کمک می‌دهیم یا می‌پرسیم طرف مقابل چه می‌خواهد. جواب اغلب با فعل امر است: Soll ich das Licht anmachen? – Ja, mach es bitte an!
 
-اشتباه رایج: در فارسی بعد از «می‌توانم / باید» فعل دوم هم صرف می‌شود («می‌توانم بیایم»)، پس فارسی‌زبان‌ها در آلمانی هم آن را صرف می‌کنند: Ich kann komme. → Ich kann kommen.
+اشتباه رایج: در فارسی بعد از «می‌توانم» یا «باید» فعل دوم هم صرف می‌شود («می‌توانم بیایم»). برای همین بعضی‌ها در آلمانی هم فعل دوم را صرف می‌کنند: Ich kann komme. → Ich kann kommen.
 
-اشتباه رایج: آوردن مصدر بلافاصله بعد از فعل مُدال، به جای آخر جمله: Ich muss arbeiten heute. → Ich muss heute arbeiten. و اضافه کردن zu مثل to در انگلیسی: Ich will zu schlafen. → Ich will schlafen.
+اشتباه رایج: بعضی‌ها مصدر را بلافاصله بعد از فعل مُدال می‌آورند، نه آخر جمله: Ich muss arbeiten heute. → Ich muss heute arbeiten. بعضی‌ها هم مثل to در انگلیسی، zu اضافه می‌کنند: Ich will zu schlafen. → Ich will schlafen.
 
-اشتباه رایج: بعد از sagt فعل را به آخر جمله می‌برند، مثل جمله‌ی dass: Der Arzt sagt, ich viel schlafen soll. → Der Arzt sagt, ich soll viel schlafen.
+اشتباه رایج: بعضی‌ها بعد از sagt فعل را مثل جمله‌ی dass به آخر جمله می‌برند: Der Arzt sagt, ich viel schlafen soll. → Der Arzt sagt, ich soll viel schlafen.
 
-نکته: sollen در مفرد حرف صدادارش عوض نمی‌شود (ich soll، du sollst) و möchten برای ich و er پسوند ‎-e‎ دارد (ich möchte، er möchte). اگر معنی روشن باشد، فعل دوم گاهی حذف می‌شود: Ich muss jetzt nach Hause.
+نکته: مصوت sollen در مفرد عوض نمی‌شود (ich soll، du sollst). فعل möchten با ich و er پسوند ‎-e‎ دارد (ich möchte، er möchte). اگر معنی روشن باشد، گاهی فعل دوم را نمی‌گوییم: Ich muss jetzt nach Hause.
 --- en
 Modal verbs express ability, necessity, wishes etc. The modal is conjugated and stands in position 2; the main verb goes to the end as an infinitive: Ich kann gut schwimmen.
 
@@ -1256,11 +1256,11 @@ Typischer Fehler: Verb am Ende nach sagt: Der Arzt sagt, ich viel schlafen soll.
 
 Hinweis: sollen hat keinen Vokalwechsel (ich soll), möchten hat bei ich und er die Endung -e (ich möchte). Ist die Bedeutung klar, fehlt das Vollverb manchmal: Ich muss jetzt nach Hause.
 --- summary.fa
-• مدال در جایگاه دوم و فعل اصلی به شکل مصدر در آخر جمله: Ich kann heute nicht kommen.
-• können توانستن، müssen مجبور بودن، wollen خواستن، dürfen اجازه داشتن، sollen باید (به خواست دیگری).
-• ich و er/sie/es پسوند ندارند: ich kann, er muss.
-• nicht müssen یعنی «لازم نیست»؛ «نباید» می‌شود nicht dürfen: Du darfst hier nicht rauchen.
-• sollen برای خواست یا توصیه‌ی دیگران: Der Arzt sagt, ich soll viel schlafen. Soll ich …? برای پیشنهاد کمک.
+• فعل مُدال در جایگاه دوم است و فعل اصلی به شکل مصدر آخر جمله می‌آید: Ich kann heute nicht kommen.
+• معنی‌ها: können (توانستن)، müssen (مجبور بودن)، wollen (خواستن)، dürfen (اجازه داشتن)، sollen (باید، به خواست کس دیگر).
+• با ich و er/sie/es پسوند نمی‌آید: ich kann, er muss.
+• عبارت nicht müssen یعنی «لازم نیست» و nicht dürfen یعنی «نباید»: Du darfst hier nicht rauchen.
+• با sollen خواسته یا توصیه‌ی دیگران را می‌گوییم: Der Arzt sagt, ich soll viel schlafen. برای پیشنهاد کمک می‌پرسیم: Soll ich …?
 --- summary.en
 • Modal in position 2, main verb as an infinitive at the end: Ich kann heute nicht kommen.
 • können = can, müssen = must / have to, wollen = want, dürfen = may / be allowed, sollen = should (someone else's wish).
@@ -1290,19 +1290,19 @@ wir | sollen | mögen
 ihr | sollt | mögt
 sie / Sie | sollen | mögen
 --- examples
-Ich *kann* gut *kochen*. | من خوب آشپزی بلدم. | I can cook well.
+Ich *kann* gut *kochen*. | آشپزی را خوب بلدم. | I can cook well.
 Du *musst* heute nicht *arbeiten*. | امروز لازم نیست کار کنی. | You don't have to work today.
 Hier *darf* man nicht *parken*. | اینجا نباید پارک کرد. | You aren't allowed to park here.
 Wir *wollen* nächstes Jahr nach Deutschland *ziehen*. | می‌خواهیم سال آینده به آلمان نقل مکان کنیم. | We want to move to Germany next year.
-Ich *möchte* einen Tee, bitte. | یک چای می‌خواهم، لطفاً. | I'd like a tea, please.
+Ich *möchte* einen Tee, bitte. | لطفاً یک چای می‌خواهم. | I'd like a tea, please.
 *Kannst* du mir *helfen*? | می‌توانی به من کمک کنی؟ | Can you help me?
 Ich *muss* jetzt nach Hause. | الان باید بروم خانه. | I have to go home now.
 *Darf* ich das Fenster *öffnen*? | اجازه هست پنجره را باز کنم؟ | May I open the window?
-Du *sollst* den Arzt *anrufen*. | (گفته‌اند) باید به دکتر زنگ بزنی. | You're supposed to call the doctor.
+Du *sollst* den Arzt *anrufen*. | گفته‌اند باید به دکتر زنگ بزنی. | You're supposed to call the doctor.
 Ich *mag* keinen Fisch. | ماهی دوست ندارم. | I don't like fish.
-Die Ärztin sagt, ich *soll* viel Wasser *trinken*. | دکتر می‌گوید (توصیه‌اش این است) باید زیاد آب بخورم. | The doctor says I should drink a lot of water.
-Mein Chef sagt, ich *soll* morgen früher *kommen*. | رئیسم می‌گوید (از من خواسته) فردا باید زودتر بیایم. | My boss says I should come in earlier tomorrow.
-Wir *sollen* die Übung zu Hause *machen*. | (معلم گفته) باید تمرین را در خانه انجام بدهیم. | We're supposed to do the exercise at home.
+Die Ärztin sagt, ich *soll* viel Wasser *trinken*. | دکتر می‌گوید باید زیاد آب بخورم. | The doctor says I should drink a lot of water.
+Mein Chef sagt, ich *soll* morgen früher *kommen*. | رئیسم می‌گوید فردا باید زودتر بیایم. | My boss says I should come in earlier tomorrow.
+Wir *sollen* die Übung zu Hause *machen*. | گفته‌اند باید تمرین را در خانه انجام بدهیم. | We're supposed to do the exercise at home.
 *Soll* ich das Licht *anmachen*? – Ja, mach es bitte an! | چراغ را روشن کنم؟ – آره، لطفاً روشنش کن! | Shall I turn on the light? – Yes, please do!
 
 === de-imperative
@@ -1311,25 +1311,25 @@ cat: verbs
 title.fa: فعل امر (Imperativ)
 title.en: The imperative
 title.de: Der Imperativ
-keys: Imperativ, imperative, امر, دستور, Befehl, bitte, Let's, بیایید, Sie-Form, du-Form, höflich, چطور دستور بدهم, فعل امر در آلمانی, امر مؤدبانه به آلمانی, بیایید برویم به آلمانی
+keys: Imperativ, imperative, امر, دستور, Befehl, bitte, Let's, بیایید, Sie-Form, du-Form, höflich, چطور دستور بدهم, فعل امر در آلمانی, امر مؤدبانه به آلمانی, بیایید برویم به آلمانی, فعل دستوری, فعل امر, افعال امر, جمله امری, جملات امری, imperatives
 see: de-present-stem-change, de-separable-verbs
 --- fa
-با فعل امر درخواست یا دستور می‌دهیم. سه شکل دارد:
+با فعل امر از کسی می‌خواهیم کاری بکند یا به او دستور می‌دهیم. فعل امر سه شکل دارد:
 
-• du: ریشه‌ی فعل بدون ‎-st‎ و بدون du: Komm! Mach das! فعل‌هایی که e → i دارند همان تغییر را نگه می‌دارند: Gib! Nimm! Lies! (ولی a → ä تغییر نمی‌کند: Fahr!)
-• ihr: همان شکل زمان حال بدون ihr: Kommt! Macht!
-• Sie: فعل + Sie: Kommen Sie! Warten Sie bitte!
+• برای du ریشه‌ی فعل را می‌گوییم، بدون ‎-st‎ و بدون du: Komm! Mach das! فعل‌هایی که تغییر e → i دارند، این تغییر را نگه می‌دارند: Gib! Nimm! Lies! ولی تغییر a → ä را در فعل امر نداریم: Fahr!
+• برای ihr همان شکل زمان حال را بدون ihr می‌گوییم: Kommt! Macht!
+• برای Sie اول فعل می‌آید و بعد Sie: Kommen Sie! Warten Sie bitte!
 
-با bitte، mal و doch جمله مؤدب‌تر یا نرم‌تر می‌شود: Komm doch mal! فعل sein شکل خاص دارد: Sei ruhig! Seid ruhig! Seien Sie ruhig!
+کلمه‌های bitte، mal و doch جمله را مؤدبانه‌تر یا نرم‌تر می‌کنند: Komm doch mal! فعل sein شکل خاصی دارد: Sei ruhig! Seid ruhig! Seien Sie ruhig!
 
-• در فعل امر ضمیرهای du و ihr گفته نمی‌شوند، ولی Sie همیشه می‌آید و بعد از فعل قرار می‌گیرد.
+• در فعل امر ضمیرهای du و ihr را نمی‌گوییم، ولی Sie همیشه بعد از فعل می‌آید.
 • پیشوند فعل‌های جداشدنی به آخر جمله می‌رود: Mach die Tür auf! Rufen Sie mich an!
-• فعل‌هایی که ریشه‌شان با ‎-t‎ یا ‎-d‎ تمام می‌شود، در شکل du معمولاً ‎-e‎ می‌گیرند: Warte! Antworte!
-• برای پیشنهاد به گروهی که خودت هم در آن هستی («بیایید …»)، فعل + wir: Gehen wir! Fangen wir an!
+• اگر ریشه‌ی فعل به ‎-t‎ یا ‎-d‎ ختم شود، در شکل du معمولاً ‎-e‎ می‌آید: Warte! Antworte! این دو فعل هم همین‌طورند: Öffne das Fenster! Entschuldige!
+• وقتی به گروهی که خودتان هم در آن هستید چیزی پیشنهاد می‌کنید («بیایید …»)، اول فعل و بعد wir می‌آید: Gehen wir! Fangen wir an!
 
-اشتباه رایج: ترجمه‌ی مستقیم «تو بیا» یا نگه داشتن پسوند ‎-st‎: Du komm! → Komm! و Kommst! → Komm!
+اشتباه رایج: بعضی‌ها «تو بیا» را کلمه‌به‌کلمه ترجمه می‌کنند یا پسوند ‎-st‎ را نگه می‌دارند: Du komm! → Komm! Kommst! → Komm!
 
-اشتباه رایج: حذف Sie در امر مؤدبانه: Warten bitte! → Warten Sie bitte!
+اشتباه رایج: بعضی‌ها در امر مؤدبانه Sie را جا می‌اندازند: Warten bitte! → Warten Sie bitte!
 
 نکته: فعل امر بدون bitte ممکن است تند به نظر برسد. در موقعیت‌های رسمی، سؤال مؤدبانه طبیعی‌تر است: Können Sie bitte das Fenster schließen?
 --- en
@@ -1343,7 +1343,7 @@ bitte, mal and doch make it softer: Komm doch mal! sein is special: Sei ruhig! S
 
 • In the imperative du and ihr are left out, but Sie is always there and comes after the verb.
 • The prefix of a separable verb goes to the end: Mach die Tür auf! Rufen Sie mich an!
-• Verbs whose stem ends in -t or -d usually add -e in the du form: Warte! Antworte!
+• Verbs whose stem ends in -t or -d usually add -e in the du form: Warte! Antworte! The same: Öffne das Fenster! Entschuldige!
 • For a suggestion to a group you belong to ("let's …"), use verb + wir: Gehen wir! Fangen wir an!
 
 Common mistake: translating "you come!" literally or keeping the -st ending: Du komm! → Komm! and Kommst! → Komm!
@@ -1356,7 +1356,7 @@ du-Form: Verbstamm ohne -st (Komm! Gib! Lies!). ihr-Form: wie Präsens ohne Pron
 
 • Im Imperativ fallen du und ihr weg; Sie steht immer nach dem Verb.
 • Das Präfix trennbarer Verben steht am Ende: Mach die Tür auf! Rufen Sie mich an!
-• Stamm auf -t/-d: meist mit -e (Warte! Antworte!).
+• Stamm auf -t/-d: meist mit -e (Warte! Antworte!). Ebenso: Öffne das Fenster! Entschuldige!
 • Vorschlag für eine Gruppe mit dem Sprecher: Gehen wir! Fangen wir an!
 
 Typischer Fehler: Du komm! → Komm! / Kommst! → Komm!
@@ -1365,10 +1365,10 @@ Typischer Fehler: Sie fehlt: Warten bitte! → Warten Sie bitte!
 
 Hinweis: Ohne bitte klingt der Imperativ oft unhöflich. Höflicher ist eine Frage: Können Sie bitte das Fenster schließen?
 --- summary.fa
-• برای du: ریشه‌ی فعل، بدون du و بدون ‎-st‎: Komm! Nimm! Lies!
-• برای ihr: شکل زمان حال بدون ihr: Kommt! Macht!
-• برای Sie: فعل + Sie: Warten Sie bitte!
-• پیشوند جداشدنی به آخر می‌رود و bitte لحن را مؤدب می‌کند: Mach bitte die Tür auf!
+• برای du ریشه‌ی فعل را می‌گوییم، بدون du و بدون ‎-st‎: Komm! Nimm! Lies!
+• برای ihr شکل زمان حال را بدون ihr می‌گوییم: Kommt! Macht!
+• برای Sie اول فعل می‌آید و بعد Sie: Warten Sie bitte!
+• پیشوند جداشدنی به آخر جمله می‌رود و bitte جمله را مؤدبانه می‌کند: Mach bitte die Tür auf!
 --- summary.en
 • du: the verb stem without du and without -st: Komm! Nimm! Lies!
 • ihr: the present form without ihr: Kommt! Macht!
@@ -1403,33 +1403,33 @@ sein | Sei! | Seid! | Seien Sie!
 === de-time-prepositions
 level: A1
 cat: prepositions
-title.fa: حرف اضافه‌های زمان: am، um، im
+title.fa: حروف اضافه‌ی زمان: am، um، im
 title.en: Time prepositions: am, um, im
 title.de: Temporale Präpositionen: am, um, im
-keys: Zeit, time, زمان, ساعت, روز, ماه, am, um, im, von bis, ab, vor, nach, Uhrzeit, seit, ab, gegen, ago, since, from, پیش, از … تا حالا, دیگر, فرق am و um, ساعت هشت به آلمانی, در ماه مه به آلمانی, فرق seit و vor, دو سال پیش به آلمانی
+keys: Zeit, time, زمان, ساعت, روز, ماه, am, um, im, von bis, ab, vor, nach, Uhrzeit, seit, ab, gegen, ago, since, from, پیش, از … تا حالا, دیگر, فرق am و um, ساعت هشت به آلمانی, در ماه مه به آلمانی, فرق seit و vor, دو سال پیش به آلمانی, حروف اضافه زمان, حروف اضافه‌ی زمان, حرف اضافه زمان, Präpositionen, temporale Präpositionen, prepositions, prepositions of time
 words: am, um, im, ab, vor, nach, seit
 see: de-prep-dative, de-prep-accusative, de-time-date, de-place-prepositions
 --- fa
 برای گفتن زمان در آلمانی این قاعده‌ها کافی است:
 
-• um + ساعت: um 8 Uhr
-• am + روز و بخش‌های روز: am Montag، am Wochenende، am Abend (استثنا: in der Nacht)
-• im + ماه و فصل: im Mai، im Sommer
-• سال بدون حرف اضافه: 2025 ziehe ich um (یا im Jahr 2025)
-• von … bis: از … تا: von 9 bis 17 Uhr
-• vor (قبل از / … پیش) و nach (بعد از): vor dem Essen، vor zwei Jahren، nach der Arbeit
+• با ساعت um می‌گوییم: um 8 Uhr
+• با روزها و بخش‌های روز am می‌گوییم: am Montag، am Wochenende، am Abend (استثنا: in der Nacht)
+• با ماه‌ها و فصل‌ها im می‌گوییم: im Mai، im Sommer
+• سال حرف اضافه نمی‌گیرد: 2025 ziehe ich um (یا im Jahr 2025)
+• «از … تا» می‌شود von … bis: von 9 bis 17 Uhr
+• کلمه‌ی vor یعنی «قبل از» یا «… پیش» و nach یعنی «بعد از»: vor dem Essen، vor zwei Jahren، nach der Arbeit
 
-• am برای تاریخ هم به کار می‌رود: am 3. Mai (سوم مه). جزئیات ساعت و تاریخ در درس «ساعت و تاریخ» آمده است.
-• ab یعنی «از … به بعد» برای شروع در آینده: ab Montag، ab 8 Uhr.
-• seit یعنی «از … تا حالا» برای کاری که در گذشته شروع شده و هنوز ادامه دارد. فعل در زمان حال می‌آید: Ich wohne seit zwei Jahren hier.
-• gegen + ساعت یعنی «حدود»: gegen acht Uhr.
-• heute، morgen، gestern، jeden Tag، nächste Woche و letztes Jahr حرف اضافه نمی‌خواهند: Nächste Woche habe ich Urlaub.
+• با تاریخ هم am می‌گوییم: am 3. Mai (سوم مه). جزئیات ساعت و تاریخ را در درس «ساعت و تاریخ» می‌بینید.
+• کلمه‌ی ab یعنی «از … به بعد» و برای شروع در آینده است: ab Montag، ab 8 Uhr.
+• کلمه‌ی seit یعنی «از … تا حالا» و برای کاری است که در گذشته شروع شده و هنوز ادامه دارد. فعل در زمان حال می‌آید: Ich wohne seit zwei Jahren hier.
+• کلمه‌ی gegen قبل از ساعت یعنی «حدود»: gegen acht Uhr.
+• کلمه‌های heute، morgen و gestern و عبارت‌های jeden Tag، nächste Woche و letztes Jahr حرف اضافه نمی‌گیرند: Nächste Woche habe ich Urlaub.
 
-اشتباه رایج: فارسی معمولاً برای زمان حرف اضافه ندارد یا فقط «در» می‌گوید («شنبه می‌آیم»، «در تابستان»)، پس فارسی‌زبان‌ها حرف اضافه را جا می‌اندازند یا اشتباه انتخاب می‌کنند: in Montag → am Montag، am 8 Uhr → um 8 Uhr، in 2025 → 2025 (یا im Jahr 2025).
+اشتباه رایج: در فارسی زمان را معمولاً بدون حرف اضافه یا فقط با «در» می‌گوییم («شنبه می‌آیم»، «در تابستان»). برای همین بعضی‌ها حرف اضافه را جا می‌اندازند یا اشتباه انتخاب می‌کنند: in Montag → am Montag، am 8 Uhr → um 8 Uhr، in 2025 → 2025 (یا im Jahr 2025).
 
-اشتباه رایج: seit با زمان گذشته، مثل انگلیسی «have lived»: Ich habe seit zwei Jahren hier gewohnt. → Ich wohne seit zwei Jahren hier.
+اشتباه رایج: بعضی‌ها با seit زمان گذشته می‌آورند، مثل «have lived» در انگلیسی: Ich habe seit zwei Jahren hier gewohnt. → Ich wohne seit zwei Jahren hier.
 
-نکته: vor با زمان یعنی «… پیش» و همیشه Dativ می‌خواهد: vor einem Jahr، vor zwei Wochen. in برای آینده یعنی «… دیگر»: in zwei Tagen (دو روز دیگر).
+نکته: وقتی vor یعنی «… پیش»، بعد از آن همیشه Dativ می‌آید: vor einem Jahr، vor zwei Wochen. کلمه‌ی in برای آینده یعنی «… دیگر»: in zwei Tagen (دو روز دیگر).
 --- en
 For times in German these rules are enough:
 
@@ -1466,10 +1466,10 @@ Typischer Fehler: seit mit Vergangenheit wie im Englischen: Ich habe seit zwei J
 
 Hinweis: vor + Dativ = „… ago“ (vor einem Jahr); in + Zeitraum = Zukunft (in zwei Tagen).
 --- summary.fa
-• um برای ساعت: um 8 Uhr.
-• am برای روزها و بخش‌های روز: am Montag, am Abend.
-• im برای ماه‌ها و فصل‌ها: im Mai, im Sommer.
-• seit با فعل زمان حال برای کاری که هنوز ادامه دارد: Ich wohne seit zwei Jahren hier.
+• با ساعت um می‌گوییم: um 8 Uhr.
+• با روزها و بخش‌های روز am می‌گوییم: am Montag, am Abend.
+• با ماه‌ها و فصل‌ها im می‌گوییم: im Mai, im Sommer.
+• بعد از seit فعل زمان حال می‌آوریم، چون کار هنوز ادامه دارد: Ich wohne seit zwei Jahren hier.
 --- summary.en
 • um for clock times: um 8 Uhr.
 • am for days and parts of the day: am Montag, am Abend.
@@ -1498,7 +1498,7 @@ Ich arbeite *von neun bis fünf*. | از نه تا پنج کار می‌کنم. 
 *Vor zwei Jahren* war ich in Wien. | دو سال پیش در وین بودم. | Two years ago I was in Vienna.
 Ich wohne *seit zwei Jahren* in Hamburg. | دو سال است که در هامبورگ زندگی می‌کنم. | I've been living in Hamburg for two years.
 *Ab Montag* arbeite ich wieder. | از دوشنبه دوباره کار می‌کنم. | From Monday I'm working again.
-Wir treffen uns *am Abend*. | عصر همدیگر را می‌بینیم. | We're meeting in the evening.
+Wir treffen uns *am Abend*. | شب همدیگر را می‌بینیم. | We're meeting in the evening.
 *Im Mai* habe ich Geburtstag. | تولدم در ماه مه است. | My birthday is in May.
 Ich komme *in zehn Minuten*. | ده دقیقه‌ی دیگر می‌آیم. | I'll come in ten minutes.
 
@@ -1508,41 +1508,41 @@ cat: prepositions
 title.fa: از کجا، کجا، به کجا: aus، in، nach، zu، bei
 title.en: Places: Woher? Wo? Wohin? – aus, in, nach, zu, bei
 title.de: Orte: Woher? Wo? Wohin? – aus, in, nach, zu, bei
-keys: Präposition, preposition, Ort, place, مکان, حرف اضافه مکان, woher, wo, wohin, aus, in, nach, zu, bei, von, zu Hause, nach Hause, Stadt, Land, شهر, کشور, خانه, from, to, at home, go home, اهل کجایی به آلمانی, به برلین می‌روم به آلمانی, فرق zu Hause و nach Hause, فرق nach و zu, فرق in و nach, aus یا von, پیش مادرم به آلمانی, Insel, جزیره, auf Mallorca, auf Sylt, auf Kreta, nicht weit, نزدیک, نزدیکِ شهر, دور نیست به آلمانی, bei Berlin
+keys: Präposition, preposition, Ort, place, مکان, حرف اضافه مکان, woher, wo, wohin, aus, in, nach, zu, bei, von, zu Hause, nach Hause, Stadt, Land, شهر, کشور, خانه, from, to, at home, go home, اهل کجایی به آلمانی, به برلین می‌روم به آلمانی, فرق zu Hause و nach Hause, فرق nach و zu, فرق in و nach, aus یا von, پیش مادرم به آلمانی, Insel, جزیره, auf Mallorca, auf Sylt, auf Kreta, nicht weit, نزدیک, نزدیکِ شهر, دور نیست به آلمانی, bei Berlin, حروف اضافه, حروف اضافه مکان, حرف‌های اضافه, Präpositionen, lokale Präpositionen, prepositions, prepositions of place
 words: aus, nach, bei, woher, wohin
 see: de-questions, de-time-prepositions, de-prep-dative, de-two-way-prepositions
 --- fa
-برای مکان سه سؤال داریم و هر سؤال حرف اضافه‌ی خودش را دارد. برای شهر و کشور:
+درباره‌ی مکان سه سؤال داریم و جواب هر سؤال حرف اضافه‌ی خودش را دارد. برای شهرها و کشورها:
 • Woher? (از کجا؟) ← aus: Ich komme aus Teheran.
 • Wo? (کجا؟ جای ثابت) ← in: Ich wohne in Berlin.
 • Wohin? (به کجا؟ مقصد) ← nach: Ich fahre nach Hamburg.
 
 برای آدم‌ها:
 • Woher? → von: Ich komme von meiner Schwester.
-• Wo? → bei (پیشِ، خانه‌ی کسی): Ich bin bei meiner Schwester.
+• Wo? → bei (پیشِ کسی، خانه‌ی کسی): Ich bin bei meiner Schwester.
 • Wohin? → zu: Ich gehe zu meiner Schwester.
 
-zu برای جاهایی مثل دکتر، کار و بانک هم به کار می‌رود: zum Arzt، zur Arbeit، zur Bank. شکل‌های کوتاه را حفظ کن: zu + dem = zum، zu + der = zur، bei + dem = beim، in + dem = im، in + das = ins.
+برای جاهایی مثل مطب دکتر، محل کار و بانک هم zu می‌گوییم: zum Arzt، zur Arbeit، zur Bank. این شکل‌های کوتاه را حفظ کنید: zu + dem = zum، zu + der = zur، bei + dem = beim، in + dem = im، in + das = ins.
 
-خانه دو شکل ثابت دارد: zu Hause یعنی «در خانه» (Wo?) و nach Hause یعنی «به خانه» (Wohin?): Ich bin zu Hause. Ich gehe nach Hause.
+کلمه‌ی «خانه» دو شکل ثابت دارد. عبارت zu Hause یعنی «در خانه» (Wo?) و عبارت nach Hause یعنی «به خانه» (Wohin?): Ich bin zu Hause. Ich gehe nach Hause.
 
-بیشتر کشورها حرف تعریف ندارند: aus Deutschland، in Deutschland، nach Deutschland. چند کشور حرف تعریف دارند، مثل der Iran، die Türkei، die Schweiz و die USA. با این‌ها به جای nach از in استفاده می‌شود و حرف تعریف عوض می‌شود: aus dem Iran، im Iran، in den Iran؛ in der Türkei، in die Türkei.
+بیشتر کشورها حرف تعریف ندارند: aus Deutschland، in Deutschland، nach Deutschland. ولی چند کشور حرف تعریف دارند، مثل der Iran، die Türkei، die Schweiz و die USA. با این کشورها به جای nach حرف اضافه‌ی in می‌آید و حرف تعریف هم عوض می‌شود: aus dem Iran، im Iran، in den Iran؛ in der Türkei، in die Türkei.
 
-برای ساختمان‌ها و جاهای داخل شهر: Wo? → im Kino، Wohin? → ins Kino. قاعده‌ی کامل این‌ها در درس حرف اضافه‌های دوحالته (A2) می‌آید.
+برای ساختمان‌ها و جاهای داخل شهر، «در» و «به» این‌طور فرق دارند: Wo? → im Kino، Wohin? → ins Kino. قاعده‌ی کامل را در درس «حروف اضافه‌ی دوحالته» (A2) می‌بینید.
 
-بیشتر جزیره‌ها، به‌خصوص جزیره‌های تعطیلات، با auf می‌آیند، نه با in: Wo? → auf Mallorca، auf Kreta، auf Sylt. ولی جزیره‌ای که خودش یک کشور است مثل کشورهای دیگر با in می‌آید: in Irland، in Japan. برای سفر به جزیره بیشتر nach می‌گوییم: Wir fliegen nach Mallorca. برای Woher?، aus یعنی اهل آنجا (Sie kommt aus Mallorca) و von یعنی برگشتن از آنجا، مثلاً از سفر (Wir kommen gerade von Mallorca zurück).
+با بیشتر جزیره‌ها، به‌خصوص جزیره‌های تعطیلات، auf می‌گوییم، نه in: Wo? → auf Mallorca، auf Kreta، auf Sylt. ولی خیلی از جزیره‌هایی که خودشان یک کشورند، مثل کشورهای دیگر in می‌گیرند: in Irland، in Japan (اما معمولاً auf Zypern، auf Malta). برای سفر به جزیره بیشتر nach می‌گوییم: Wir fliegen nach Mallorca. در جواب Woher? دو حرف اضافه داریم. اگر کسی اهل آنجا باشد، aus می‌گوییم: Sie kommt aus Mallorca. اگر کسی از آنجا برگردد، مثلاً از سفر، von می‌گوییم: Wir kommen gerade von Mallorca zurück.
 
-bei + اسم شهر یعنی «نزدیکِ»: Potsdam liegt bei Berlin (پوتسدام نزدیک برلین است). برای «دور نیست» می‌گوییم nicht weit von: Unser Dorf ist nicht weit von München. bis + شهر یعنی «تا» (آخر مسیر): Der Zug fährt nur bis Innsbruck.
+حرف اضافه‌ی bei قبل از اسم شهر یعنی «نزدیکِ»: Potsdam liegt bei Berlin (پوتسدام نزدیک برلین است). برای «دور نیست از» می‌گوییم nicht weit von: Unser Dorf ist nicht weit von München. کلمه‌ی bis قبل از اسم شهر یعنی «تا» و آخر مسیر را نشان می‌دهد: Der Zug fährt nur bis Innsbruck.
 
-اشتباه رایج: در فارسی «به» برای همه‌ی مقصدهاست، پس برای شهر zu می‌گذارند: Ich fahre zu Berlin → Ich fahre nach Berlin.
+اشتباه رایج: در فارسی برای همه‌ی مقصدها «به» می‌گوییم، برای همین بعضی‌ها با شهر هم zu می‌آورند: Ich fahre zu Berlin → Ich fahre nach Berlin.
 
-اشتباه رایج: قاطی کردن zu Hause و nach Hause: Ich gehe zu Hause → Ich gehe nach Hause. Ich bin nach Hause → Ich bin zu Hause.
+اشتباه رایج: بعضی‌ها zu Hause و nach Hause را با هم اشتباه می‌گیرند: Ich gehe zu Hause → Ich gehe nach Hause. Ich bin nach Hause → Ich bin zu Hause.
 
-اشتباه رایج: von برای اهلیت، چون در فارسی «از» است: Ich komme von Iran → Ich komme aus dem Iran.
+اشتباه رایج: در فارسی می‌گوییم «از ایران»، برای همین بعضی‌ها کشورِ خودشان را با von می‌گویند: Ich komme von Iran → Ich komme aus dem Iran.
 
-اشتباه رایج: in برای جزیره، چون در فارسی «در» می‌گوییم: Ich bin in Mallorca. → Ich bin auf Mallorca.
+اشتباه رایج: در فارسی می‌گوییم «در جزیره»، برای همین بعضی‌ها با جزیره هم in می‌آورند: Ich bin in Mallorca. → Ich bin auf Mallorca.
 
-نکته: aus، bei، nach، von و zu همیشه Dativ می‌خواهند: aus dem Haus، bei meinem Bruder، zu meiner Mutter. در A1 کافی است zum، zur و beim را مثل یک کلمه یاد بگیری.
+نکته: بعد از aus، bei، nach، von و zu همیشه Dativ می‌آید: aus dem Haus، bei meinem Bruder، zu meiner Mutter. در سطح A1 کافی است zum، zur و beim را مثل یک کلمه یاد بگیرید.
 --- en
 For places there are three questions, and each has its own preposition. For cities and countries:
 • Woher? (where from?) → aus: Ich komme aus Teheran.
@@ -1562,7 +1562,7 @@ Most countries have no article: aus Deutschland, in Deutschland, nach Deutschlan
 
 For buildings and places in town: Wo? → im Kino, Wohin? → ins Kino. The full rule comes in the lesson on two-way prepositions (A2).
 
-Most islands, especially holiday islands, take auf, not in: Wo? → auf Mallorca, auf Kreta, auf Sylt. But an island that is a country takes in like other countries: in Irland, in Japan. For travelling to an island, nach is the usual word: Wir fliegen nach Mallorca. For Woher?, aus means you are from there (Sie kommt aus Mallorca) and von means coming back from there, for example from a trip (Wir kommen gerade von Mallorca zurück).
+Most islands, especially holiday islands, take auf, not in: Wo? → auf Mallorca, auf Kreta, auf Sylt. But many islands that are a country take in like other countries: in Irland, in Japan (but usually auf Zypern, auf Malta). For travelling to an island, nach is the usual word: Wir fliegen nach Mallorca. For Woher?, aus means you are from there (Sie kommt aus Mallorca) and von means coming back from there, for example from a trip (Wir kommen gerade von Mallorca zurück).
 
 bei + a town means "near": Potsdam liegt bei Berlin (Potsdam is near Berlin). "Not far from" is nicht weit von: Unser Dorf ist nicht weit von München. bis + a town means "as far as": Der Zug fährt nur bis Innsbruck.
 
@@ -1584,7 +1584,7 @@ Zu Hause und nach Hause: Ich bin zu Hause (Wo?). Ich gehe nach Hause (Wohin?).
 
 Länder mit Artikel (der Iran, die Türkei, die Schweiz, die USA) stehen mit in statt nach: aus dem Iran, im Iran, in den Iran; in der Türkei, in die Türkei. Gebäude: im Kino (Wo?), ins Kino (Wohin?); mehr dazu bei den Wechselpräpositionen.
 
-Die meisten Inseln, vor allem Urlaubsinseln: Wo? → auf (auf Mallorca, auf Kreta, auf Sylt); Reise: nach Mallorca; Herkunft: aus Mallorca (Sie kommt aus Mallorca); Rückkehr: von Mallorca (Wir kommen gerade von Mallorca zurück). Inselstaaten stehen wie Länder mit in: in Irland, in Japan. bei + Stadt = in der Nähe: Potsdam liegt bei Berlin. Unser Dorf ist nicht weit von München. bis + Ort: Der Zug fährt nur bis Innsbruck.
+Die meisten Inseln, vor allem Urlaubsinseln: Wo? → auf (auf Mallorca, auf Kreta, auf Sylt); Reise: nach Mallorca; Herkunft: aus Mallorca (Sie kommt aus Mallorca); Rückkehr: von Mallorca (Wir kommen gerade von Mallorca zurück). Viele Inselstaaten stehen wie andere Länder mit in: in Irland, in Japan (aber meist auf Zypern, auf Malta). bei + Stadt = in der Nähe: Potsdam liegt bei Berlin. Unser Dorf ist nicht weit von München. bis + Ort: Der Zug fährt nur bis Innsbruck.
 
 Typischer Fehler: zu bei Städten, weil das Persische nur ein Wort für die Richtung hat: Ich fahre zu Berlin → Ich fahre nach Berlin.
 
@@ -1596,22 +1596,23 @@ Typischer Fehler: in bei Inseln: Ich bin in Mallorca. → Ich bin auf Mallorca.
 
 Hinweis: aus, bei, nach, von und zu stehen immer mit Dativ: bei meinem Bruder.
 --- summary.fa
-• Woher? → aus، Wo? → in، Wohin? → nach (برای شهر و کشور): Ich fahre nach Berlin.
-• برای آدم‌ها: von (از پیشِ)، bei (پیشِ)، zu (به پیشِ): Ich gehe zu meiner Mutter.
-• zu Hause یعنی «در خانه»، nach Hause یعنی «به خانه»: Ich gehe nach Hause.
-• کشورهای با حرف تعریف با in می‌آیند: aus dem Iran، in die Türkei.
-• بیشتر جزیره‌ها با auf (auf Mallorca)، ولی کشورهای جزیره‌ای با in (in Irland)؛ bei + شهر یعنی «نزدیکِ»: Potsdam liegt bei Berlin.
+• برای شهر و کشور: Woher? → aus، Wo? → in، Wohin? → nach. مثلاً: Ich fahre nach Berlin.
+• برای آدم‌ها von (از پیشِ)، bei (پیشِ) و zu (به پیشِ) می‌گوییم: Ich gehe zu meiner Mutter.
+• عبارت zu Hause یعنی «در خانه» و nach Hause یعنی «به خانه»: Ich gehe nach Hause.
+• برای رفتن به کشوری که حرف تعریف دارد، in می‌گوییم، نه nach: aus dem Iran، in die Türkei.
+• بیشتر جزیره‌ها auf می‌گیرند (auf Mallorca)، ولی ایرلند و ژاپن in می‌گیرند (in Irland). حرف اضافه‌ی bei قبل از اسم شهر یعنی «نزدیکِ»: Potsdam liegt bei Berlin.
 --- summary.en
 • Woher? → aus, Wo? → in, Wohin? → nach (cities and countries): Ich fahre nach Berlin.
 • For people: von (from), bei (at someone's), zu (to): Ich gehe zu meiner Mutter.
 • zu Hause = at home, nach Hause = (to) home: Ich gehe nach Hause.
 • Countries with an article take in: aus dem Iran, in die Türkei.
-• Most islands take auf (auf Mallorca), but island countries take in (in Irland); bei + a town means near: Potsdam liegt bei Berlin.
+• Most islands take auf (auf Mallorca), but Ireland and Japan take in (in Irland); bei + a town means near: Potsdam liegt bei Berlin.
 --- summary.de
 • Woher? → aus, Wo? → in, Wohin? → nach (Städte und Länder): Ich fahre nach Berlin.
 • Personen: von, bei, zu: Ich gehe zu meiner Mutter.
 • zu Hause = Ort, nach Hause = Richtung: Ich gehe nach Hause.
 • Länder mit Artikel stehen mit in: aus dem Iran, in die Türkei.
+• Die meisten Inseln stehen mit auf (auf Mallorca), aber Irland und Japan mit in (in Irland); bei + Stadt = in der Nähe: Potsdam liegt bei Berlin.
 • Die meisten Inseln mit auf (auf Mallorca), Inselstaaten mit in (in Irland); bei + Stadt = in der Nähe: Potsdam liegt bei Berlin.
 --- table
 Frage | Stadt, Land | Person | Haus
@@ -1626,15 +1627,15 @@ die Türkei | aus *der* Türkei | in *der* Türkei | *in die* Türkei
 die USA | aus *den* USA | in *den* USA | *in die* USA
 Mallorca (Insel) | aus/von Mallorca | *auf* Mallorca | *nach* Mallorca
 --- examples
-Ich komme *aus dem Iran*. | من اهل ایران هستم. | I'm from Iran.
+Ich komme *aus dem Iran*. | من اهل ایرانم. | I'm from Iran.
 Sie wohnt *in Köln*. | او در کلن زندگی می‌کند. | She lives in Cologne.
 Morgen fahren wir *nach Hamburg*. | فردا به هامبورگ می‌رویم. | Tomorrow we're going to Hamburg.
 Heute Abend bin ich *bei meinen Eltern*. | امشب پیش پدر و مادرم هستم. | Tonight I'm at my parents'.
 Ich gehe jetzt *zu meiner Freundin*. | الان پیش دوستم می‌روم. | I'm going to my friend's now.
 Wann gehst du *nach Hause*? | کی به خانه می‌روی؟ | When are you going home?
 Bist du heute *zu Hause*? | امروز خانه هستی؟ | Are you at home today?
-Er muss morgen *zum Arzt*. | فردا باید پیش دکتر برود. | He has to go to the doctor tomorrow.
-Im Sommer fliegen wir *in die Türkei*. | تابستان به ترکیه پرواز می‌کنیم. | In summer we're flying to Turkey.
+Er muss morgen *zum Arzt*. | فردا باید برود دکتر. | He has to go to the doctor tomorrow.
+Im Sommer fliegen wir *in die Türkei*. | تابستان با هواپیما به ترکیه می‌رویم. | In summer we're flying to Turkey.
 Ich komme gerade *von der Arbeit*. | الان از سر کار می‌آیم. | I'm just coming from work.
 Meine Tante wohnt *auf* Mallorca. | عمه‌ام در جزیره‌ی مایورکا زندگی می‌کند. | My aunt lives on Mallorca.
 Im Sommer sind wir zwei Wochen *auf* Kreta. | تابستان دو هفته در جزیره‌ی کرت هستیم. | In summer we're on Crete for two weeks.
@@ -1644,30 +1645,30 @@ Unser Dorf ist *nicht weit von* München. | روستای ما از مونیخ د
 === de-es-gibt-man
 level: A1
 cat: other
-title.fa: es gibt (وجود دارد) و man (آدم / کسی به طور کلی)
+title.fa: عبارت es gibt (هست، وجود دارد) و ضمیر man (آدم، مردم)
 title.en: es gibt (there is/are) and man (one, people)
 title.de: es gibt und man
-keys: es gibt, there is, there are, وجود دارد, هست, man, one, people, آدم, Was gibt's, چه خبر, people, you, Mann, there is به آلمانی, هست را چطور بگویم, فرق man و Mann, چه خبر به آلمانی, es gibt یا ist, es gibt Plural, ohne Artikel, بدون حرف تعریف, es gibt einen, Gibt es hier
+keys: es gibt, there is, there are, وجود دارد, هست, man, one, people, آدم, Was gibt's, چه خبر, people, you, Mann, there is به آلمانی, هست را چطور بگویم, فرق man و Mann, چه خبر به آلمانی, es gibt یا ist, es gibt Plural, ohne Artikel, بدون حرف تعریف, es gibt einen, Gibt es hier, وجود داشتن, هست و نیست
 words: gibt, man
 see: de-nominative-accusative
 --- fa
-es gibt یعنی «وجود دارد / هست» و برای مفرد و جمع یکی است. بعد از آن Akkusativ می‌آید: Es gibt einen Park. Gibt es hier ein Café?
+با es gibt می‌گوییم چیزی «هست» یا «وجود دارد». این عبارت برای مفرد و جمع یکی است و بعد از آن Akkusativ می‌آید: Es gibt einen Park. Gibt es hier ein Café?
 
-man یعنی «آدم، مردم، کسی به طور کلی» (مثل «you» یا «one» در انگلیسی). فعل با man مثل er صرف می‌شود: Man spricht hier Deutsch (اینجا آلمانی صحبت می‌شود). با man خیلی از جمله‌های کلی و قانون‌ها را می‌گویند: Hier darf man nicht rauchen.
+ضمیر man یعنی «آدم» یا «مردم»، وقتی منظورمان شخص خاصی نیست (مثل «you» یا «one» در انگلیسی). فعل با man مثل er صرف می‌شود: Man spricht hier Deutsch (اینجا آلمانی حرف می‌زنند). خیلی از جمله‌های کلی و قانون‌ها را با man می‌گوییم: Hier darf man nicht rauchen.
 
 • در es gibt کلمه‌ی es ثابت است و فعل همیشه مفرد (gibt) است، حتی برای چیزهای جمع: Es gibt viele Parks.
 • در سؤال، یا وقتی جمله با چیز دیگری شروع شود، es بعد از gibt می‌آید: Gibt es hier ein Café? Hier gibt es ein Café.
-• بعد از es gibt فقط حرف تعریفِ اسم مذکر مفرد عوض می‌شود (ein → einen): Es gibt einen Park. ولی: Es gibt ein Café. Es gibt eine Bank.
-• در جمع حرف تعریف نمی‌آید، یا کلمه‌ای مثل viele، zwei یا keine می‌آید: Es gibt hier Geschäfte. Es gibt hier viele Geschäfte. (نه die Geschäfte.)
-• man همیشه فاعل است و با حرف کوچک نوشته می‌شود (مگر اول جمله).
+• بعد از es gibt فقط حرف تعریفِ اسم مذکر مفرد عوض می‌شود (ein → einen): Es gibt einen Park. با اسم خنثی و مؤنث چیزی عوض نمی‌شود: Es gibt ein Café. Es gibt eine Bank.
+• اسم جمع بعد از es gibt حرف تعریف نمی‌گیرد. فقط ممکن است کلمه‌ای مثل viele، zwei یا keine قبل از آن بیاید: Es gibt hier Geschäfte. Es gibt hier viele Geschäfte. (نه die Geschäfte)
+• ضمیر man همیشه فاعل است و با حرف کوچک نوشته می‌شود، مگر اول جمله.
 
-اشتباه رایج: ترجمه‌ی «هست / وجود دارد» با ist یا sind: Hier sind viele Restaurants. در این معنی طبیعی‌تر است بگوییم: Hier gibt es viele Restaurants. و صرف جمع اشتباه است: Es geben viele Leute. → Es gibt viele Leute.
+اشتباه رایج: بعضی‌ها «هست» و «وجود دارد» را با ist یا sind ترجمه می‌کنند: Hier sind viele Restaurants. در این معنی طبیعی‌تر است بگوییم: Hier gibt es viele Restaurants. بعضی‌ها هم فعل را جمع می‌بندند: Es geben viele Leute. → Es gibt viele Leute.
 
-اشتباه رایج: حرف تعریف die برای جمع بعد از es gibt: Es gibt hier die Geschäfte. → Es gibt hier Geschäfte. و برای مذکر: Es gibt ein Supermarkt. → Es gibt einen Supermarkt.
+اشتباه رایج: بعضی‌ها بعد از es gibt برای اسم جمع die می‌آورند: Es gibt hier die Geschäfte. → Es gibt hier Geschäfte. بعضی‌ها هم حرف تعریف مذکر را عوض نمی‌کنند: Es gibt ein Supermarkt. → Es gibt einen Supermarkt.
 
-اشتباه رایج: صرف فعل با man به شکل جمع، چون معنی «مردم» می‌دهد: Man sprechen hier Deutsch. → Man spricht hier Deutsch. همچنین man (آدم، کسی) را با Mann (مرد) قاطی نکن.
+اشتباه رایج: چون man معنی «مردم» می‌دهد، بعضی‌ها فعلش را جمع می‌بندند: Man sprechen hier Deutsch. → Man spricht hier Deutsch. کلمه‌ی man (آدم، کسی) را با Mann (مرد) هم اشتباه نگیرید.
 
-نکته: es gibt برای غذا و برنامه هم به کار می‌رود: Was gibt es heute zum Essen? و Was gibt's? در گفتار یعنی «چه خبر؟».
+نکته: برای غذا و برنامه هم es gibt می‌گوییم: Was gibt es heute zum Essen? در گفتار، Was gibt's? یعنی «چه خبر؟».
 --- en
 es gibt means "there is / there are" (same form for singular and plural) and takes the accusative: Es gibt einen Park. Gibt es hier ein Café?
 
@@ -1703,11 +1704,11 @@ Typischer Fehler: Pluralverb bei man oder Verwechslung mit Mann: Man sprechen hi
 
 Hinweis: Was gibt es heute zum Essen? Umgangssprachlich: Was gibt's? (= Was ist los?)
 --- summary.fa
-• es gibt یعنی «وجود دارد / هست» و همیشه مفرد است، حتی برای جمع: Es gibt viele Parks.
-• در سؤال یا وقتی جمله با چیز دیگری شروع شود، es بعد از gibt می‌آید: Gibt es hier ein Café?
-• بعد از es gibt، Akkusativ: einen Park؛ در جمع بدون حرف تعریف: Es gibt hier Geschäfte.
-• man یعنی «آدم / مردم به‌طور کلی» و فعلش مثل er است: Man spricht hier Deutsch.
-• man با m کوچک نوشته می‌شود و با Mann (مرد) فرق دارد.
+• عبارت es gibt یعنی «هست / وجود دارد» و فعلش همیشه مفرد است، حتی برای جمع: Es gibt viele Parks.
+• در سؤال، یا وقتی جمله با چیز دیگری شروع شود، es بعد از gibt می‌آید: Gibt es hier ein Café?
+• بعد از es gibt، Akkusativ می‌آید (einen Park). اسم جمع حرف تعریف ندارد: Es gibt hier Geschäfte.
+• ضمیر man یعنی «آدم / مردم» به طور کلی و فعلش مثل er است: Man spricht hier Deutsch.
+• کلمه‌ی man با m کوچک نوشته می‌شود و با Mann (مرد) فرق دارد.
 --- summary.en
 • es gibt means "there is / there are" and is always singular, even for plurals: Es gibt viele Parks.
 • In questions, or when something else comes first, es goes after gibt: Gibt es hier ein Café?
@@ -1733,10 +1734,10 @@ das Café | Es gibt *ein* Café.
 die Bank | Es gibt *eine* Bank.
 die Geschäfte (Plural) | Es gibt Geschäfte. (ohne Artikel)
 --- examples
-*Es gibt* hier viele Restaurants. | اینجا رستوران زیادی هست. | There are many restaurants here.
+*Es gibt* hier viele Restaurants. | اینجا رستوران زیاد هست. | There are many restaurants here.
 *Gibt es* noch Brot? | هنوز نان هست؟ | Is there any bread left?
 Heute *gibt es* Fisch. | امروز ماهی داریم. | Today there is fish.
-Wie sagt *man* das auf Deutsch? | این را به آلمانی چه می‌گویند؟ | How do you say that in German?
+Wie sagt *man* das auf Deutsch? | به آلمانی به این چه می‌گویند؟ | How do you say that in German?
 Hier darf *man* nicht rauchen. | اینجا نباید سیگار کشید. | Smoking is not allowed here.
 Was *gibt es* heute zum Mittagessen? | امروز ناهار چه داریم؟ | What's for lunch today?
 In meiner Stadt *gibt es* keinen Bahnhof. | در شهر من ایستگاه قطار نیست. | There is no train station in my town.
@@ -1753,37 +1754,37 @@ cat: other
 title.fa: عددها (Zahlen)
 title.en: Numbers
 title.de: Zahlen
-keys: Zahlen, Zahl, numbers, number, عدد, عددها, اعداد, شمردن, counting, zwanzig, einundzwanzig, hundert, tausend, Million, Preis, price, قیمت, Euro, Cent, سنت, Was kostet, Telefonnummer, Jahreszahl, سال, Wie alt bist du, Wie alt sind Sie, Jahre alt, age, how old, سن, چند سالت است, عددها به آلمانی, بیست و یک به آلمانی, چطور عدد بخوانم, سال را چطور بخوانم, قیمت را چطور بگویم
+keys: Zahlen, Zahl, numbers, number, عدد, عددها, اعداد, شمردن, counting, zwanzig, einundzwanzig, hundert, tausend, Million, Preis, price, قیمت, Euro, Cent, سنت, Was kostet, Telefonnummer, Jahreszahl, سال, Wie alt bist du, Wie alt sind Sie, Jahre alt, age, how old, سن, چند سالت است, عددها به آلمانی, بیست و یک به آلمانی, چطور عدد بخوانم, سال را چطور بخوانم, قیمت را چطور بگویم, اعداد آلمانی, عددهای آلمانی, eins oder ein, numbers in German
 words: null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf, zwanzig, dreißig, hundert, tausend, million, zwo
 see: de-time-date, de-plural, de-gender-articles
 --- fa
-عددهای ۰ تا ۱۲ را باید حفظ کرد: null، eins، zwei، drei، vier، fünf، sechs، sieben، acht، neun، zehn، elf، zwölf.
+عددهای ۰ تا ۱۲ را باید حفظ کنید: null، eins، zwei، drei، vier، fünf، sechs، sieben، acht، neun، zehn، elf، zwölf.
 
-۱۳ تا ۱۹ از یکان + zehn ساخته می‌شوند: dreizehn، vierzehn، fünfzehn. دقت کن: sechzehn (بدون s) و siebzehn (بدون en).
+عددهای ۱۳ تا ۱۹ از یکان + zehn ساخته می‌شوند: dreizehn، vierzehn، fünfzehn. املای دو عدد فرق دارد: sechzehn (بدون s) و siebzehn (بدون en).
 
-دهگان‌ها با ‎-zig‎ ساخته می‌شوند: zwanzig، vierzig، fünfzig، sechzig، siebzig، achtzig، neunzig. استثنا: dreißig (با ß).
+دهگان‌ها پسوند ‎-zig‎ دارند: zwanzig، vierzig، fünfzig، sechzig، siebzig، achtzig، neunzig. فقط عدد ۳۰ استثناست: dreißig (با ß).
 
-مهم‌ترین قاعده: در عددهای ۲۱ تا ۹۹ اول یکان می‌آید، بعد und و بعد دهگان؛ همه سرهم نوشته می‌شود. یعنی «یک و بیست»: 21 = einundzwanzig، 45 = fünfundvierzig، 98 = achtundneunzig.
+مهم‌ترین قاعده درباره‌ی عددهای ۲۱ تا ۹۹ است. اول یکان را می‌گوییم، بعد und و بعد دهگان را، یعنی به جای «بیست و یک» می‌گوییم «یک و بیست». همه را سرهم می‌نویسیم: 21 = einundzwanzig، 45 = fünfundvierzig، 98 = achtundneunzig.
 
-صدها و هزارها: hundert، zweihundert، tausend، zweitausend. عددهای بزرگ هم سرهم نوشته می‌شوند: 345 = dreihundertfünfundvierzig. یک میلیون: eine Million.
+صدها و هزارها این‌طور هستند: hundert، zweihundert، tausend، zweitausend. عددهای بزرگ را هم سرهم می‌نویسیم: 345 = dreihundertfünfundvierzig. یک میلیون می‌شود eine Million.
 
-• eins فقط وقتی تنها می‌شماریم می‌آید. جلوی اسم ein یا eine می‌گوییم: ein Kind، eine Stunde.
-• در عددهای مرکب s آخر eins حذف می‌شود: einundzwanzig، einhundert؛ ولی اگر eins آخر عدد باشد، s می‌ماند: hunderteins (۱۰۱).
-• بعد از عددهای بزرگ‌تر از یک، اسم جمع می‌آید: zwei Kinder. ولی Euro معمولاً جمع نمی‌گیرد: drei Euro.
+• کلمه‌ی eins را وقتی می‌گوییم که عدد تنهاست، مثلاً موقع شمردن یا در ساعت: Es ist eins. قبل از اسم ein یا eine می‌گوییم: ein Kind، eine Stunde. قبل از Uhr هم ein می‌آید: Es ist ein Uhr (نه eins Uhr).
+• در عددهای مرکب، s آخر eins حذف می‌شود: einundzwanzig، einhundert. ولی اگر eins آخر عدد باشد، s می‌ماند: hunderteins (۱۰۱).
+• بعد از عددهای بزرگ‌تر از یک، اسم جمع می‌آید: zwei Kinder. ولی Euro معمولاً جمع بسته نمی‌شود: drei Euro.
 
-قیمت: اول یورو و بعد سنت را می‌گویند و کلمه‌ی Cent معمولاً گفته نمی‌شود: 3,50 € = drei Euro fünfzig، 1,10 € = ein Euro zehn. قیمت کمتر از یک یورو فقط با Cent گفته می‌شود: 0,25 € = fünfundzwanzig Cent. برای پرسیدن قیمت: Was kostet der Kaffee? – Er kostet zwei Euro zwanzig. اگر چیزی که می‌پرسی جمع باشد، فعل هم جمع است: Was kosten die Äpfel?
+در قیمت اول یورو و بعد سنت را می‌گوییم و کلمه‌ی Cent را معمولاً نمی‌گوییم: 3,50 € = drei Euro fünfzig، 1,10 € = ein Euro zehn. اگر قیمت کمتر از یک یورو باشد، فقط سنت را می‌گوییم: 0,25 € = fünfundzwanzig Cent. قیمت را این‌طور می‌پرسیم: Was kostet der Kaffee? – Er kostet zwei Euro zwanzig. اگر قیمت چند چیز را بپرسیم، فعل هم جمع می‌شود: Was kosten die Äpfel?
 
-سن: سن را با sein می‌پرسند و می‌گویند، نه مثل فارسی با «داشتن». خودمانی: Wie alt bist du? و مؤدبانه: Wie alt sind Sie? جواب: Ich bin dreißig Jahre alt. یا کوتاه‌تر: Ich bin dreißig.
+سن را با sein می‌پرسیم و می‌گوییم، نه مثل فارسی با «داشتن». خودمانی می‌پرسیم: Wie alt bist du? مؤدبانه می‌پرسیم: Wie alt sind Sie? جواب این است: Ich bin dreißig Jahre alt. جواب کوتاه‌تر هم درست است: Ich bin dreißig.
 
-در آلمانی برای اعشار ویرگول می‌گذارند و برای جدا کردن هزارها نقطه: 1.500 = tausendfünfhundert. شماره‌ی تلفن را معمولاً رقم‌به‌رقم می‌خوانند و پشت تلفن گاهی به جای zwei می‌گویند zwo، تا با drei اشتباه نشود.
+آلمانی‌ها برای اعشار ویرگول می‌گذارند و هزارها را با نقطه جدا می‌کنند: 1.500 = tausendfünfhundert. شماره‌ی تلفن را معمولاً رقم‌به‌رقم می‌خوانند. پشت تلفن گاهی به جای zwei می‌گویند zwo تا با drei اشتباه نشود.
 
-اشتباه رایج: فارسی‌زبان‌ها مثل فارسی اول دهگان را می‌گویند: zwanzigeins → einundzwanzig، vierzigfünf → fünfundvierzig. هنگام شنیدن هم عدد را برعکس یادداشت می‌کنند (۵۴ به جای ۴۵).
+اشتباه رایج: بعضی‌ها مثل فارسی اول دهگان را می‌گویند: zwanzigeins → einundzwanzig، vierzigfünf → fünfundvierzig. موقع شنیدن هم رقم‌ها را جابه‌جا می‌نویسند (۵۴ به جای ۴۵).
 
-اشتباه رایج: املای عددهای خاص: sechszehn → sechzehn، siebenzehn → siebzehn، dreizig → dreißig. همچنین «یک کتاب» با eins ترجمه نمی‌شود: eins Buch → ein Buch.
+اشتباه رایج: بعضی‌ها عددهای خاص را غلط می‌نویسند: sechszehn → sechzehn، siebenzehn → siebzehn، dreizig → dreißig. «یک کتاب» را هم با eins نمی‌گوییم: eins Buch → ein Buch.
 
-اشتباه رایج: گفتن سن با haben، مثل «سی سال دارم» در فارسی: Ich habe dreißig Jahre. → Ich bin dreißig Jahre alt.
+اشتباه رایج: در فارسی می‌گوییم «سی سال دارم»، برای همین بعضی‌ها سن را با haben می‌گویند: Ich habe dreißig Jahre. → Ich bin dreißig Jahre alt.
 
-نکته: سال‌ها تا ۱۹۹۹ با hundert خوانده می‌شوند: 1990 = neunzehnhundertneunzig. از ۲۰۰۰ به بعد با tausend: 2025 = zweitausendfünfundzwanzig.
+نکته: سال‌های تا ۱۹۹۹ را با hundert می‌خوانیم: 1990 = neunzehnhundertneunzig. از سال ۲۰۰۰ به بعد tausend می‌گوییم: 2025 = zweitausendfünfundzwanzig.
 --- en
 Learn 0 to 12 by heart: null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf.
 
@@ -1795,7 +1796,7 @@ The key rule: from 21 to 99 the unit comes first, then und, then the ten – all
 
 Hundreds and thousands: hundert, zweihundert, tausend, zweitausend. Big numbers are also one word: 345 = dreihundertfünfundvierzig. A million: eine Million.
 
-• eins is only used when counting on its own. Before a noun you say ein or eine: ein Kind, eine Stunde.
+• eins is used when the number stands alone: for counting and for the time (Es ist eins). Before a noun you say ein or eine: ein Kind, eine Stunde. Before Uhr it is ein too: Es ist ein Uhr (not eins Uhr).
 • In compound numbers eins loses its s: einundzwanzig, einhundert; but at the end of a number the s stays: hunderteins (101).
 • After numbers bigger than one the noun is plural: zwei Kinder. But Euro usually stays singular: drei Euro.
 
@@ -1819,7 +1820,7 @@ Die Zahlen 0 bis 12 lernt man auswendig: null, eins, zwei, drei, vier, fünf, se
 
 Ab 21 kommt zuerst der Einer, dann und, dann der Zehner, alles in einem Wort: einundzwanzig, fünfundvierzig. Auch große Zahlen schreibt man zusammen: dreihundertfünfundvierzig.
 
-• eins nur beim Zählen; vor Nomen: ein/eine (ein Kind).
+• eins steht allein: beim Zählen und bei der Uhrzeit (Es ist eins). Vor Nomen: ein/eine (ein Kind, eine Stunde). Vor Uhr auch ein: Es ist ein Uhr (nicht eins Uhr).
 • In zusammengesetzten Zahlen ohne s: einundzwanzig, einhundert; am Ende der Zahl bleibt das s: hunderteins (101).
 • Nach Zahlen ab zwei steht der Plural (zwei Kinder), aber: drei Euro.
 
@@ -1837,12 +1838,12 @@ Typischer Fehler: das Alter mit haben wie im Persischen: Ich habe dreißig Jahre
 
 Hinweis: Jahreszahlen bis 1999 mit hundert (neunzehnhundertneunzig), ab 2000 mit tausend (zweitausendfünfundzwanzig).
 --- summary.fa
-• از ۲۱ به بعد یکان قبل از دهگان می‌آید: 21 = einundzwanzig, 45 = fünfundvierzig.
-• قبل از اسم ein/eine می‌آید، نه eins: ein Kind, eine Stunde.
-• چند عدد املای خاص دارند: sechzehn, siebzehn, dreißig.
-• سال تا ۱۹۹۹ با hundert و از ۲۰۰۰ با tausend خوانده می‌شود: 1990 = neunzehnhundertneunzig.
-• قیمت: 1,10 € = ein Euro zehn، 0,25 € = fünfundzwanzig Cent. Was kostet das?
-• سن با sein: Wie alt bist du? – Ich bin dreißig (Jahre alt).
+• از ۲۱ به بعد اول یکان را می‌گوییم و بعد دهگان را: 21 = einundzwanzig, 45 = fünfundvierzig.
+• قبل از اسم ein یا eine می‌آید، نه eins: ein Kind, eine Stunde.
+• چند عدد املای خاصی دارند: sechzehn, siebzehn, dreißig.
+• سال‌های تا ۱۹۹۹ را با hundert و از ۲۰۰۰ به بعد را با tausend می‌خوانیم: 1990 = neunzehnhundertneunzig.
+• قیمت را این‌طور می‌گوییم: 1,10 € = ein Euro zehn، 0,25 € = fünfundzwanzig Cent. سؤالش این است: Was kostet das?
+• سن را با sein می‌گوییم: Wie alt bist du? – Ich bin dreißig (Jahre alt).
 --- summary.en
 • From 21 on, the unit comes before the ten: 21 = einundzwanzig, 45 = fünfundvierzig.
 • Before a noun use ein/eine, not eins: ein Kind, eine Stunde.
@@ -1872,18 +1873,18 @@ Zahl | Deutsch | Regel
 1,10 € | ein Euro zehn | Euro + Cent
 0,25 € | fünfundzwanzig Cent | nur Cent
 --- examples
-Ich bin *dreiundzwanzig* Jahre alt. | من بیست و سه سال دارم. | I'm twenty-three years old.
+Ich bin *dreiundzwanzig* Jahre alt. | بیست و سه سال دارم. | I'm twenty-three years old.
 Das kostet *vier Euro fünfzig*. | این چهار یورو و پنجاه سنت است. | That costs four euros fifty.
-Wir haben *zwei* Kinder. | ما دو بچه داریم. | We have two children.
-Ich wohne in der Goethestraße *siebzehn*. | من در خیابان گوته، پلاک هفده زندگی می‌کنم. | I live at Goethestraße 17.
+Wir haben *zwei* Kinder. | دو بچه داریم. | We have two children.
+Ich wohne in der Goethestraße *siebzehn*. | در خیابان گوته، پلاک هفده زندگی می‌کنم. | I live at Goethestraße 17.
 Der Bus Nummer *einundzwanzig* fährt zum Bahnhof. | اتوبوس شماره‌ی بیست و یک به ایستگاه قطار می‌رود. | Bus number twenty-one goes to the station.
-In meinem Kurs sind *sechzehn* Leute. | در کلاس من شانزده نفر هستند. | There are sixteen people in my course.
+In meinem Kurs sind *sechzehn* Leute. | در کلاس ما شانزده نفر هستند. | There are sixteen people in my course.
 Das Zimmer kostet *dreihundertfünfzig* Euro. | اتاق سیصد و پنجاه یورو است. | The room costs three hundred and fifty euros.
-Ich nehme *ein* Brötchen, bitte. | یک نان کوچک برمی‌دارم، لطفاً. | I'll take one bread roll, please.
+Ich nehme *ein* Brötchen, bitte. | لطفاً یک نان کوچک می‌خواهم. | I'll take one bread roll, please.
 Mein Vater ist *achtundfünfzig*. | پدرم پنجاه و هشت سال دارد. | My father is fifty-eight.
-Ich bin *neunzehnhundertneunzig* geboren. | من متولد ۱۹۹۰ هستم. | I was born in 1990.
+Ich bin *neunzehnhundertneunzig* geboren. | متولد سال ۱۹۹۰ هستم. | I was born in 1990.
 Wie alt sind Sie? – Ich bin *zweiundvierzig*. | چند سالتان است؟ – چهل و دو سال. | How old are you? – I'm forty-two.
-Der Kaffee kostet *zwei Euro zwanzig*. | قهوه دو یورو و بیست است. | The coffee costs two euros twenty.
+Der Kaffee kostet *zwei Euro zwanzig*. | قهوه دو یورو و بیست سنت است. | The coffee costs two euros twenty.
 Ein Brötchen kostet *fünfundsechzig Cent*. | یک نان کوچک شصت و پنج سنت است. | A bread roll costs sixty-five cents.
 
 === de-time-date
@@ -1892,33 +1893,33 @@ cat: other
 title.fa: ساعت و تاریخ (Uhrzeit und Datum)
 title.en: Telling the time and dates
 title.de: Uhrzeit und Datum
-keys: Uhrzeit, Uhr, time, clock, ساعت, ساعت چند است, Wie spät ist es, Wie viel Uhr, halb, Viertel, nach, vor, Datum, date, تاریخ, Ordinalzahl, ordinal, عدد ترتیبی, der erste, am ersten, Geburtstag, تولد, Monat, ماه, Wochentag, روزهای هفته, ساعت چند است به آلمانی, halb acht یعنی چه, تاریخ را چطور بگویم, ساعت هفت و نیم به آلمانی, تولدم کی است به آلمانی
+keys: Uhrzeit, Uhr, time, clock, ساعت, ساعت چند است, Wie spät ist es, Wie viel Uhr, halb, Viertel, nach, vor, Datum, date, تاریخ, Ordinalzahl, ordinal, عدد ترتیبی, der erste, am ersten, Geburtstag, تولد, Monat, ماه, Wochentag, روزهای هفته, ساعت چند است به آلمانی, halb acht یعنی چه, تاریخ را چطور بگویم, ساعت هفت و نیم به آلمانی, تولدم کی است به آلمانی, ein Uhr, eins oder ein Uhr, ساعت یک, گفتن ساعت, اعداد ترتیبی, Ordinalzahlen, ordinal numbers, روزها و ماه‌ها, telling the time
 words: uhr, uhrzeit, halb, viertel, spät, datum, erste, ersten, zweite, zweiten, dritte, dritten, wievielte, montags
 see: de-numbers, de-time-prepositions
 --- fa
-برای پرسیدن ساعت می‌گوییم: Wie spät ist es? یا Wie viel Uhr ist es? جواب با Es ist … شروع می‌شود. برای زمان یک برنامه می‌پرسیم Wann …? یا Um wie viel Uhr …? و جواب با um می‌آید: Um acht Uhr.
+ساعت را با یکی از این دو سؤال می‌پرسیم: Wie spät ist es? Wie viel Uhr ist es? جواب با Es ist … شروع می‌شود. اگر بخواهیم بدانیم برنامه‌ای چه ساعتی است، می‌پرسیم Wann …? یا Um wie viel Uhr …? در جواب، قبل از ساعت um می‌آید: Um acht Uhr.
 
-دو روش برای گفتن ساعت هست:
-• رسمی (رادیو، قطار، کار): ساعت + Uhr + دقیقه، از ۰ تا ۲۴: 8:30 = acht Uhr dreißig، 20:15 = zwanzig Uhr fünfzehn.
-• روزمره (۱ تا ۱۲): با nach (گذشته)، vor (مانده به)، Viertel (ربع) و halb (نیم): 8:15 = Viertel nach acht، 8:45 = Viertel vor neun.
+ساعت را به دو روش می‌گوییم:
+• در روش رسمی (رادیو، قطار، کار) اول ساعت، بعد Uhr و بعد دقیقه را می‌گوییم، از ۰ تا ۲۴: 8:30 = acht Uhr dreißig، 20:15 = zwanzig Uhr fünfzehn.
+• در روش روزمره (از ۱ تا ۱۲) کلمه‌های nach (گذشته)، vor (مانده به)، Viertel (ربع) و halb (نیم) را به کار می‌بریم: 8:15 = Viertel nach acht، 8:45 = Viertel vor neun.
 
-مهم‌ترین نکته: halb یعنی «نیم ساعت مانده به ساعت بعدی». پس halb neun یعنی ۸:۳۰، نه ۹:۳۰.
+مهم‌ترین نکته این است که halb یعنی «نیم ساعت مانده به ساعت بعدی». پس halb neun یعنی ۸:۳۰، نه ۹:۳۰.
 
-دقیقه‌های نزدیک به نیم هم با halb گفته می‌شوند: 8:25 = fünf vor halb neun، 8:35 = fünf nach halb neun. در روش روزمره معمولاً Uhr گفته نمی‌شود: Es ist zehn nach drei.
+دقیقه‌های نزدیک به نیم را هم با halb می‌گوییم: 8:25 = fünf vor halb neun، 8:35 = fünf nach halb neun. در روش روزمره معمولاً Uhr نمی‌گوییم: Es ist zehn nach drei. ساعت یک دو شکل دارد (ولی نه eins Uhr): Es ist eins. Es ist ein Uhr.
 
-برای تاریخ عدد ترتیبی لازم است: 1. erste، 2. zweite، 3. dritte، 7. siebte، 8. achte. بقیه تا ۱۹ با ‎-te‎ (vierte، zehnte) و از ۲۰ به بعد با ‎-ste‎ (zwanzigste، einunddreißigste). در نوشته، بعد از عدد ترتیبی نقطه می‌گذارند: der 3. Mai.
+تاریخ را با عدد ترتیبی (اول، دوم، سوم …) می‌گوییم. این‌ها را حفظ کنید: 1. erste، 2. zweite، 3. dritte، 7. siebte، 8. achte. بقیه تا ۱۹ پسوند ‎-te‎ می‌گیرند (vierte، zehnte) و از ۲۰ به بعد پسوند ‎-ste‎ (zwanzigste، einunddreißigste). در نوشته، بعد از عدد ترتیبی نقطه می‌گذاریم: der 3. Mai.
 
-• سؤال از تاریخ: Der Wievielte ist heute? جواب در Nominativ با ‎-e‎: Heute ist der dritte Mai.
-• «در چه روزی؟»: am + عدد ترتیبی با ‎-en‎: am dritten Mai.
-• تاریخ کامل به ترتیب روز.ماه.سال نوشته می‌شود: 03.05.2025 یعنی سوم مه ۲۰۲۵.
+• تاریخ را این‌طور می‌پرسیم: Der Wievielte ist heute? در جواب، عدد ترتیبی در Nominativ است و پسوند ‎-e‎ دارد: Heute ist der dritte Mai.
+• وقتی می‌گوییم کاری در چه روزی است، am می‌آید و عدد ترتیبی پسوند ‎-en‎ می‌گیرد: am dritten Mai.
+• در تاریخ کامل اول روز، بعد ماه و بعد سال را می‌نویسیم. پس 03.05.2025 یعنی سوم مه ۲۰۲۵.
 
-ماه‌ها: Januar، Februar، März، April، Mai، Juni، Juli، August، September، Oktober، November، Dezember. روزها: Montag، Dienstag، Mittwoch، Donnerstag، Freitag، Samstag، Sonntag. همه der هستند. شکل montags یعنی «دوشنبه‌ها» (هر دوشنبه).
+ماه‌ها این‌ها هستند: Januar، Februar، März، April، Mai، Juni، Juli، August، September، Oktober، November، Dezember. روزهای هفته هم این‌ها هستند: Montag، Dienstag، Mittwoch، Donnerstag، Freitag، Samstag، Sonntag. حرف تعریف همه‌ی آن‌ها der است. کلمه‌ی montags یعنی «دوشنبه‌ها» (هر دوشنبه).
 
-اشتباه رایج: halb را مثل «و نیم» در فارسی فهمیدن: halb acht را ۸:۳۰ گرفتن، در حالی که ۷:۳۰ است.
+اشتباه رایج: بعضی‌ها halb را مثل «و نیم» در فارسی می‌فهمند. آن‌ها halb acht را ۸:۳۰ می‌گیرند، در حالی که ۷:۳۰ است.
 
-اشتباه رایج: قاطی کردن am و um: am acht Uhr → um acht Uhr، um 3. Mai → am 3. Mai. همچنین جا انداختن پسوند عدد ترتیبی: am drei Mai → am dritten Mai.
+اشتباه رایج: بعضی‌ها am و um را با هم اشتباه می‌گیرند: am acht Uhr → um acht Uhr، um 3. Mai → am 3. Mai. بعضی‌ها هم پسوند عدد ترتیبی را جا می‌اندازند: am drei Mai → am dritten Mai.
 
-نکته: در تاریخ آلمانی، مثل فارسی، اول روز می‌آید و بعد ماه. Samstag (در شمال آلمان گاهی Sonnabend) همان «شنبه» است و هفته در آلمان از Montag شروع می‌شود.
+نکته: در تاریخ آلمانی هم مثل فارسی اول روز می‌آید و بعد ماه. روز Samstag (در شمال آلمان گاهی Sonnabend) همان «شنبه» است. هفته در آلمان از Montag (دوشنبه) شروع می‌شود.
 --- en
 To ask the time: Wie spät ist es? or Wie viel Uhr ist es? The answer starts with Es ist … . For the time of an event ask Wann …? or Um wie viel Uhr …? and answer with um: Um acht Uhr.
 
@@ -1928,7 +1929,7 @@ There are two ways to tell the time:
 
 The key point: halb means "half an hour before the next hour". So halb neun is 8:30, not 9:30.
 
-Times close to the half hour are also told with halb: 8:25 = fünf vor halb neun, 8:35 = fünf nach halb neun. In the everyday style Uhr is usually left out: Es ist zehn nach drei.
+Times close to the half hour are also told with halb: 8:25 = fünf vor halb neun, 8:35 = fünf nach halb neun. In the everyday style Uhr is usually left out: Es ist zehn nach drei. One o'clock: Es ist eins. or Es ist ein Uhr. (not eins Uhr)
 
 Dates need ordinal numbers: 1. erste, 2. zweite, 3. dritte, 7. siebte, 8. achte. The others add -te up to 19 (vierte, zehnte) and -ste from 20 (zwanzigste, einunddreißigste). In writing a dot follows the number: der 3. Mai.
 
@@ -1950,7 +1951,7 @@ Zwei Arten, die Uhrzeit zu sagen:
 • offiziell (0–24 Uhr): acht Uhr dreißig, zwanzig Uhr fünfzehn.
 • umgangssprachlich (1–12): Viertel nach acht, Viertel vor neun, zehn nach drei.
 
-Wichtig: halb bezieht sich auf die nächste Stunde: halb neun = 8:30. Auch: fünf vor halb neun (8:25), fünf nach halb neun (8:35).
+Wichtig: halb bezieht sich auf die nächste Stunde: halb neun = 8:30. Auch: fünf vor halb neun (8:25), fünf nach halb neun (8:35). 1:00 = Es ist eins. oder Es ist ein Uhr. (nicht eins Uhr)
 
 Das Datum steht mit Ordinalzahlen: erste, zweite, dritte, siebte, achte; sonst bis 19 -te, ab 20 -ste. Geschrieben mit Punkt: der 3. Mai.
 
@@ -1967,9 +1968,9 @@ Typischer Fehler: am und um verwechseln (am acht Uhr → um acht Uhr, um 3. Mai 
 Hinweis: Im Datum steht der Tag vor dem Monat. Die Woche beginnt mit dem Montag; Samstag heißt in Norddeutschland auch Sonnabend.
 --- summary.fa
 • ساعت رسمی = ساعت + Uhr + دقیقه: 20:15 = zwanzig Uhr fünfzehn.
-• ساعت محاوره‌ای با nach، vor، Viertel و halb: 8:15 = Viertel nach acht.
-• halb یعنی نیم ساعت مانده به ساعت بعد: halb acht = 7:30.
-• تاریخ با عدد ترتیبی گفته می‌شود: Heute ist der dritte Mai. Am dritten Mai.
+• در گفتار روزمره کلمه‌های nach، vor، Viertel و halb را به کار می‌بریم: 8:15 = Viertel nach acht.
+• کلمه‌ی halb یعنی نیم ساعت مانده به ساعت بعدی: halb acht = 7:30.
+• تاریخ را با عدد ترتیبی می‌گوییم: Heute ist der dritte Mai. Am dritten Mai.
 --- summary.en
 • Official time = hour + Uhr + minutes: 20:15 = zwanzig Uhr fünfzehn.
 • Everyday time uses nach, vor, Viertel and halb: 8:15 = Viertel nach acht.
@@ -1995,9 +1996,9 @@ Uhrzeit | offiziell | umgangssprachlich
 7:55 | sieben Uhr fünfundfünfzig | fünf vor acht
 19:50 | neunzehn Uhr fünfzig | zehn vor acht
 --- examples
-Wie spät ist es? – Es ist *halb acht*. | ساعت چند است؟ – ساعت هفت و نیم است. | What time is it? – It's half past seven.
+Wie spät ist es? – Es ist *halb acht*. | ساعت چند است؟ – هفت و نیم. | What time is it? – It's half past seven.
 Der Film beginnt *um Viertel nach acht*. | فیلم ساعت هشت و ربع شروع می‌شود. | The film starts at quarter past eight.
-Es ist *zehn vor zwölf*. | ده دقیقه به دوازده است. | It's ten to twelve.
+Es ist *zehn vor zwölf*. | ساعت ده دقیقه به دوازده است. | It's ten to twelve.
 Der Zug fährt *um vierzehn Uhr dreißig*. | قطار ساعت چهارده و سی دقیقه حرکت می‌کند. | The train leaves at 14:30.
 Heute ist *der dritte Mai*. | امروز سوم مه است. | Today is the third of May.
 Ich habe *am zwölften Juni* Geburtstag. | تولدم دوازدهم ژوئن است. | My birthday is on the twelfth of June.
@@ -2012,52 +2013,52 @@ cat: nouns
 title.fa: حدس زدن جنس اسم از پسوند، و اسم‌های کوچک‌شده (‎-chen‎، ‎-lein‎)
 title.en: Gender from the word ending; diminutives (-chen, -lein)
 title.de: Genus an der Endung erkennen; Verkleinerungsformen
-keys: Genus, Endung, gender, ending, جنس, پسوند, -ung, -heit, -keit, -schaft, -ion, -tät, -chen, -lein, -er, -ling, -ment, -um, -in, -innen, Kollegin, Köchin, Diminutiv, diminutive, Verkleinerung, کوچک, اسم مرکب, Kompositum, compound, جنس اسم را از کجا بفهمم, چرا das Mädchen, جنس اسم مرکب, کوچک کردن اسم در آلمانی
+keys: Genus, Endung, gender, ending, جنس, پسوند, -ung, -heit, -keit, -schaft, -ion, -tät, -chen, -lein, -er, -ling, -ment, -um, -in, -innen, Kollegin, Köchin, Diminutiv, diminutive, Verkleinerung, کوچک, اسم مرکب, Kompositum, compound, جنس اسم را از کجا بفهمم, چرا das Mädchen, جنس اسم مرکب, کوچک کردن اسم در آلمانی, پسوندها, پسوند اسم, Endungen, noun endings, das Stadion
 words: mädchen, brötchen, kätzchen, häuschen, hündchen, büchlein, zeitung, wohnung, freiheit, freundschaft, frühling, universität
 tags: de-noun
 see: de-gender-articles, de-plural
 --- fa
-جنس بیشتر اسم‌ها را باید همراه اسم حفظ کرد، ولی پسوند آخر اسم اغلب جنس را لو می‌دهد. این قاعده‌ها به‌خصوص برای اسم‌های طولانی و کلمه‌های تازه خیلی کمک می‌کنند.
+جنس بیشتر اسم‌ها را باید همراه خود اسم حفظ کنید، ولی اغلب از روی پسوند هم می‌شود جنس را حدس زد. این قاعده‌ها به‌خصوص برای اسم‌های طولانی و کلمه‌های تازه خیلی کمک می‌کنند.
 
-همیشه die (مؤنث):
+اسم‌هایی که این پسوندها را دارند، همیشه die (مؤنث) هستند:
 • ‎-ung‎: die Wohnung، die Zeitung، die Übung
 • ‎-heit‎ و ‎-keit‎: die Freiheit، die Gesundheit، die Möglichkeit
 • ‎-schaft‎: die Freundschaft، die Mannschaft
-• ‎-ion‎ و ‎-tät‎: die Information، die Universität
+• ‎-ion‎ و ‎-tät‎: die Information، die Universität (ولی das Stadion)
 • ‎-erei‎ و ‎-enz‎: die Bäckerei، die Konferenz
-• ‎-in‎ برای زن‌ها و شغل‌های مؤنث: die Lehrerin، die Ärztin. گاهی ‎-e‎ آخر می‌افتد یا اوملاوت می‌آید: der Kollege → die Kollegin، der Koch → die Köchin. جمعشان ‎-innen‎ است: die Kolleginnen، die Köchinnen.
+• ‎-in‎ برای زن‌ها و شغل‌های مؤنث: die Lehrerin، die Ärztin. گاهی ‎-e‎ آخر اسم می‌افتد یا مصوت اوملاوت می‌گیرد: der Kollege → die Kollegin، der Koch → die Köchin. پسوند جمعشان ‎-innen‎ است: die Kolleginnen، die Köchinnen.
 
-معمولاً die:
-• ‎-e‎: die Lampe، die Tasche، die Straße (ولی آدم‌ها و حیوان‌های مذکر نه: der Kollege، der Junge، der Löwe؛ و: der Name، der Käse، das Ende، das Auge)
+اسم‌هایی که این پسوندها را دارند، معمولاً die هستند:
+• ‎-e‎: die Lampe، die Tasche، die Straße. ولی آدم‌ها و حیوان‌های مذکر der هستند: der Kollege، der Junge، der Löwe. این اسم‌ها هم استثنا هستند: der Name، der Käse، das Ende، das Auge
 • ‎-ie‎، ‎-ik‎، ‎-ur‎، ‎-ei‎ و ‎-age‎: die Familie، die Musik، die Kultur، die Polizei، die Garage
 
-همیشه das (خنثی):
+این اسم‌ها همیشه das (خنثی) هستند:
 • ‎-chen‎ و ‎-lein‎: das Mädchen، das Brötchen، das Büchlein
 • مصدری که اسم شده است: das Essen، das Leben، das Schwimmen
 
-معمولاً das:
+اسم‌هایی که این پسوندها را دارند، معمولاً das هستند:
 • ‎-ment‎ و ‎-um‎ (بیشتر در کلمه‌های خارجی): das Dokument، das Museum، das Zentrum
 
-معمولاً der (مذکر):
+این اسم‌ها معمولاً der (مذکر) هستند:
 • ‎-ling‎: der Frühling، der Lehrling
-• ‎-er‎ برای آدم‌ها و ابزارهایی که از فعل ساخته شده‌اند: der Lehrer، der Fahrer، der Computer
+• ‎-er‎ برای آدم‌ها و ابزارهایی که اسمشان از فعل ساخته شده است: der Lehrer، der Fahrer، der Drucker (از drucken: چاپ کردن)
 • ‎-ismus‎، ‎-or‎ و (برای آدم‌ها) ‎-eur‎: der Tourismus، der Motor، der Friseur، der Ingenieur
 • روزها، ماه‌ها و فصل‌ها: der Montag، der Mai، der Winter
 
-اسم کوچک‌شده (Diminutiv): با ‎-chen‎ یا ‎-lein‎ چیزی کوچک یا عزیز می‌شود، مثل «ـک» و «ـچه» در فارسی (باغچه). سه چیز عوض می‌شود:
-• جنس همیشه das می‌شود: der Tisch → das Tischchen، die Katze → das Kätzchen.
-• a، o، u و au معمولاً اوملاوت می‌گیرند: das Haus → das Häuschen، der Hund → das Hündchen.
-• ‎-e‎ آخر اسم حذف می‌شود: die Katze → das Kätzchen، die Tasse → das Tässchen.
+با پسوند ‎-chen‎ یا ‎-lein‎ می‌گوییم چیزی کوچک یا عزیز است، مثل «ـک» و «ـچه» در فارسی (باغچه). به این اسم‌ها اسم کوچک‌شده (Diminutiv) می‌گوییم. در آن‌ها سه چیز عوض می‌شود:
+• جنس اسم همیشه das می‌شود: der Tisch → das Tischchen، die Katze → das Kätzchen.
+• مصوت‌های a، o، u و au معمولاً اوملاوت می‌گیرند: das Haus → das Häuschen، der Hund → das Hündchen.
+• اگر اسم به ‎-e‎ ختم شود، این ‎-e‎ حذف می‌شود: die Katze → das Kätzchen، die Tasse → das Tässchen.
 
-‎-chen‎ در زبان امروز رایج‌تر است و ‎-lein‎ بیشتر در قصه‌ها و جنوب آلمان شنیده می‌شود. جمع این اسم‌ها هیچ پسوندی نمی‌گیرد: das Mädchen → die Mädchen.
+در زبان امروز ‎-chen‎ رایج‌تر است و ‎-lein‎ را بیشتر در قصه‌ها و در جنوب آلمان می‌شنویم. این اسم‌ها در جمع هیچ پسوندی نمی‌گیرند: das Mädchen → die Mädchen.
 
-اسم مرکب: جنس را همیشه بخش آخر تعیین می‌کند: das Haus + die Tür → die Haustür، die Kinder + der Garten → der Kindergarten.
+جنس اسم مرکب را همیشه بخش آخر آن تعیین می‌کند: das Haus + die Tür → die Haustür، die Kinder + der Garten → der Kindergarten.
 
-اشتباه رایج: حدس زدن جنس از روی معنی: «دختر» مؤنث است، پس فارسی‌زبان‌ها می‌گویند die Mädchen. → das Mädchen.
+اشتباه رایج: بعضی‌ها جنس را از روی معنی حدس می‌زنند. مثلاً چون دختر مؤنث است، die می‌گویند: die Mädchen → das Mädchen.
 
-اشتباه رایج: گرفتن جنس بخش اول اسم مرکب: das Haustür → die Haustür. اشتباه دیگر: مذکر دانستن هر اسمی که به ‎-er‎ تمام می‌شود: der Zimmer → das Zimmer، der Mutter → die Mutter.
+اشتباه رایج: بعضی‌ها جنس بخش اول اسم مرکب را می‌گیرند: das Haustür → die Haustür. بعضی‌ها هم هر اسمی را که به ‎-er‎ ختم می‌شود مذکر می‌دانند: der Zimmer → das Zimmer، der Mutter → die Mutter.
 
-نکته: قاعده‌های «معمولاً» استثنا دارند: der Moment (با ‎-ment‎)، das Fenster، das Zimmer، das Wasser و die Butter (با ‎-er‎). قاعده‌های «همیشه» (‎-ung‎، ‎-heit‎، ‎-keit‎، ‎-chen‎ …) تقریباً بدون استثنا هستند.
+نکته: قاعده‌های «معمولاً» استثنا دارند: der Moment (با ‎-ment‎)، das Fenster، das Zimmer، das Wasser و die Butter (با ‎-er‎). قاعده‌های «همیشه» (‎-ung‎، ‎-heit‎، ‎-keit‎، ‎-chen‎ …) تقریباً استثنا ندارند.
 --- en
 You must learn the gender of most nouns with the noun, but the ending often gives it away. These rules help a lot, especially with long nouns and new words.
 
@@ -2065,7 +2066,7 @@ Always die (feminine):
 • -ung: die Wohnung, die Zeitung, die Übung
 • -heit and -keit: die Freiheit, die Gesundheit, die Möglichkeit
 • -schaft: die Freundschaft, die Mannschaft
-• -ion and -tät: die Information, die Universität
+• -ion and -tät: die Information, die Universität (but das Stadion)
 • -erei and -enz: die Bäckerei, die Konferenz
 • -in for women and female jobs: die Lehrerin, die Ärztin. Sometimes a final -e drops or an umlaut appears: der Kollege → die Kollegin, der Koch → die Köchin. The plural is -innen: die Kolleginnen, die Köchinnen.
 
@@ -2082,7 +2083,7 @@ Usually das:
 
 Usually der (masculine):
 • -ling: der Frühling, der Lehrling
-• -er for people and tools made from verbs: der Lehrer, der Fahrer, der Computer
+• -er for people and tools made from verbs: der Lehrer, der Fahrer, der Drucker (from drucken: to print)
 • -ismus, -or and (for people) -eur: der Tourismus, der Motor, der Friseur, der Ingenieur
 • days, months and seasons: der Montag, der Mai, der Winter
 
@@ -2105,7 +2106,7 @@ Das Genus muss man meist mit dem Nomen lernen, aber die Endung hilft oft – bes
 
 Immer feminin (die):
 • -ung, -heit, -keit, -schaft: die Wohnung, die Freiheit, die Möglichkeit, die Freundschaft
-• -ion, -tät: die Information, die Universität
+• -ion, -tät: die Information, die Universität (aber das Stadion)
 • -erei, -enz: die Bäckerei, die Konferenz
 • -in bei Frauen und Berufen: die Lehrerin; manchmal ohne End-e oder mit Umlaut: der Kollege → die Kollegin, der Koch → die Köchin. Plural: -innen (die Kolleginnen).
 
@@ -2115,7 +2116,7 @@ Immer neutral (das):
 
 Meist feminin: -e (die Lampe, die Tasche; aber nicht männliche Personen und Tiere: der Kollege, der Junge, der Löwe – und auch nicht der Name, der Käse, das Ende, das Auge), -ie, -ik, -ur, -ei, -age (die Familie, die Musik, die Kultur, die Polizei, die Garage).
 
-Meist neutral: -ment, -um (das Dokument, das Museum). Meist maskulin: -ling (der Frühling), -er bei Personen und Geräten (der Lehrer, der Computer), -eur bei Personen (der Friseur, der Ingenieur), -ismus, -or (der Tourismus, der Motor); außerdem Tage, Monate, Jahreszeiten.
+Meist neutral: -ment, -um (das Dokument, das Museum). Meist maskulin: -ling (der Frühling), -er bei Personen und Geräten (der Lehrer, der Drucker), -eur bei Personen (der Friseur, der Ingenieur), -ismus, -or (der Tourismus, der Motor); außerdem Tage, Monate, Jahreszeiten.
 
 Verkleinerungsformen (Diminutive) mit -chen oder -lein sind immer neutral, bekommen oft einen Umlaut und verlieren ein End-e: der Hund → das Hündchen, das Haus → das Häuschen, die Katze → das Kätzchen. -chen ist heute häufiger; -lein klingt eher süddeutsch oder märchenhaft. Im Plural bleiben sie gleich: die Mädchen.
 
@@ -2127,10 +2128,10 @@ Typischer Fehler: das Genus des ersten Wortes im Kompositum nehmen (das Haustür
 
 Hinweis: Ausnahmen bei den „meist“-Regeln: der Moment, das Fenster, das Zimmer, das Wasser, die Butter. Die „immer“-Regeln gelten fast ohne Ausnahme.
 --- summary.fa
-• اسم‌های مختوم به ung، heit، keit، schaft، ion و tät مؤنث‌اند: die Zeitung, die Freiheit.
-• اسم‌های مختوم به chen و lein همیشه خنثی‌اند و اغلب Umlaut می‌گیرند: das Mädchen, das Häuschen.
-• اسم‌های مختوم به ling و ismus و روزها، ماه‌ها و فصل‌ها مذکرند: der Frühling, der Montag.
-• اسم مرکب جنس جزء آخرش را می‌گیرد: die Haustür.
+• اسم‌هایی که پسوند ‎-ung‎، ‎-heit‎، ‎-keit‎، ‎-schaft‎، ‎-ion‎ یا ‎-tät‎ دارند، مؤنث‌اند: die Zeitung, die Freiheit.
+• اسم‌هایی که پسوند ‎-chen‎ یا ‎-lein‎ دارند، همیشه خنثی‌اند و اغلب اوملاوت می‌گیرند: das Mädchen, das Häuschen.
+• اسم‌هایی که پسوند ‎-ling‎ یا ‎-ismus‎ دارند و روزها، ماه‌ها و فصل‌ها مذکرند: der Frühling, der Montag.
+• جنس اسم مرکب را بخش آخرش تعیین می‌کند: die Haustür.
 --- summary.en
 • Nouns in -ung, -heit, -keit, -schaft, -ion and -tät are feminine: die Zeitung, die Freiheit.
 • Nouns in -chen and -lein are always neuter and often take an umlaut: das Mädchen, das Häuschen.
@@ -2150,7 +2151,7 @@ Endung | Genus | Beispiele
 -ling | der | der Frühling, der Lehrling
 -er (Personen, Geräte), -ismus | der | der Lehrer, der Tourismus
 --- examples
-*Die Wohnung* ist sehr hell. | آپارتمان خیلی روشن است. | The flat is very bright.
+*Die Wohnung* ist sehr hell. | آپارتمان خیلی روشن و نورگیر است. | The flat is very bright.
 *Die Zeitung* liegt auf dem Tisch. | روزنامه روی میز است. | The newspaper is on the table.
 *Die Freundschaft* ist mir wichtig. | دوستی برایم مهم است. | Friendship is important to me.
 *Der Frühling* kommt bald. | بهار به‌زودی می‌آید. | Spring is coming soon.
@@ -2159,8 +2160,8 @@ Endung | Genus | Beispiele
 *Das Museum* ist am Montag geschlossen. | موزه دوشنبه بسته است. | The museum is closed on Monday.
 Wo ist *die Haustür*? | در ورودی خانه کجاست؟ | Where is the front door?
 *Die Universität* ist sehr groß. | دانشگاه خیلی بزرگ است. | The university is very big.
-Das ist *das Häuschen* von meiner Oma. | این خانه‌ی کوچکِ مادربزرگم است. | This is my grandma's little house.
-Meine *Kolleginnen* sind sehr nett. | همکارهای خانمم خیلی مهربان‌اند. | My (female) colleagues are very nice.
+Das ist *das Häuschen* von meiner Oma. | این خانه‌ی کوچک مادربزرگم است. | This is my grandma's little house.
+Meine *Kolleginnen* sind sehr nett. | همکارهایم (خانم‌ها) خیلی مهربان‌اند. | My (female) colleagues are very nice.
 
 === de-welcher-was-fuer
 level: A1
@@ -2172,25 +2173,25 @@ keys: welcher, welche, welches, welchen, was für, was für ein, which, what kin
 words: welcher, welche, welches, welchen
 see: de-questions, de-nominative-accusative, de-gender-articles
 --- fa
-welcher (کدام) برای انتخاب از میان چیزهای مشخص است. was für ein (چه جور / چه نوع) برای پرسیدن درباره‌ی نوع یا ویژگی یک چیز است:
+با welcher (کدام) می‌پرسیم منظور کدام یک از چند چیز مشخص است. با was für ein (چه جور، چه نوع) درباره‌ی نوع یا ویژگی یک چیز می‌پرسیم:
 • Welches Kleid kaufst du? (از این لباس‌ها کدام را می‌خری؟)
 • Was für ein Kleid suchst du? (دنبال چه جور لباسی هستی؟)
 
-welcher پسوندی شبیه حرف تعریف معین (der/die/das) می‌گیرد: مذکر welcher (در Akkusativ welchen)، مؤنث welche، خنثی welches، جمع welche.
+کلمه‌ی welcher پسوندی شبیه حرف تعریف معین (der/die/das) می‌گیرد. برای مذکر welcher (در Akkusativ می‌شود welchen)، برای مؤنث welche، برای خنثی welches و برای جمع welche می‌گوییم.
 
-در was für ein فقط ein صرف می‌شود. für اینجا حرف اضافه نیست و روی حالت اثری ندارد؛ حالت را نقش اسم در جمله تعیین می‌کند: Was für ein Auto hast du? (Akkusativ خنثی) / Was für einen Hund hast du? (Akkusativ مذکر).
+در was für ein فقط ein صرف می‌شود. کلمه‌ی für اینجا حرف اضافه نیست و روی حالت اسم اثری ندارد. حالت را نقش اسم در جمله تعیین می‌کند. در Akkusativ خنثی می‌گوییم: Was für ein Auto hast du? در Akkusativ مذکر می‌گوییم: Was für einen Hund hast du?
 
-در جمع و برای اسم‌های ناشمردنی، ein حذف می‌شود: Was für Bücher liest du? Was für Musik hörst du gern?
+با اسم جمع و اسم ناشمردنی، ein را نمی‌گوییم: Was für Bücher liest du? Was für Musik hörst du gern?
 
-• جواب welcher معمولاً با حرف تعریف معین یا dieser است: Welcher Bus? – Der Bus da.
-• جواب was für ein معمولاً با حرف تعریف نامعین و یک ویژگی است: Was für ein Auto? – Ein Elektroauto.
-• ترتیب کلمات مثل بقیه‌ی W-Frage‌هاست: welcher + اسم در جایگاه اول، فعل در جایگاه دوم: Welche Sprache sprichst du?
+• در جواب welcher معمولاً حرف تعریف معین یا dieser می‌آید: Welcher Bus? – Der Bus da.
+• در جواب was für ein معمولاً حرف تعریف نامعین و یک ویژگی می‌آید: Was für ein Auto? – Ein Elektroauto.
+• ترتیب کلمه‌ها مثل بقیه‌ی سؤال‌های W-Frage است. کلمه‌ی welcher و اسمش با هم در جایگاه اول‌اند و فعل در جایگاه دوم: Welche Sprache sprichst du?
 
-اشتباه رایج: «کدام» در فارسی شکل ثابتی دارد، پس فارسی‌زبان‌ها پسوند welcher را با اسم هماهنگ نمی‌کنند: Welcher Farbe magst du? → Welche Farbe magst du? یا در Akkusativ مذکر: Welcher Film siehst du? → Welchen Film siehst du?
+اشتباه رایج: کلمه‌ی «کدام» در فارسی همیشه یک شکل دارد، برای همین بعضی‌ها پسوند welcher را با اسم هماهنگ نمی‌کنند: Welcher Farbe magst du? → Welche Farbe magst du? در Akkusativ مذکر هم باید پسوند را عوض کنیم: Welcher Film siehst du? → Welchen Film siehst du?
 
-اشتباه رایج: فکر کردن اینکه für همیشه Akkusativ می‌خواهد: Was für einen Mann ist das? → Was für ein Mann ist das? (بعد از sein حالت Nominativ است.)
+اشتباه رایج: بعضی‌ها فکر می‌کنند بعد از für همیشه Akkusativ می‌آید: Was für einen Mann ist das? → Was für ein Mann ist das? (بعد از sein حالت Nominativ می‌آید.)
 
-نکته: was für ein در جمله‌ی تعجبی هم می‌آید: Was für ein Tag! (چه روزی!). در گفتار روزمره بعضی‌ها به جای welcher هم was für می‌گویند، ولی در نوشتن بهتر است این دو را از هم جدا کنی.
+نکته: با was für ein تعجب هم می‌کنیم، مثل «چه روزی!» در فارسی: Was für ein Tag! در گفتار روزمره بعضی‌ها به جای welcher هم was für می‌گویند، ولی در نوشتن بهتر است این دو را از هم جدا کنید.
 --- en
 welcher (which) asks for a choice from a known group. was für ein (what kind of) asks about the type or quality of something:
 • Welches Kleid kaufst du? (Which of these dresses are you buying?)
@@ -2230,10 +2231,10 @@ Typischer Fehler: für als Akkusativpräposition behandeln: Was für einen Mann 
 
 Hinweis: Ausrufe: Was für ein Tag! Umgangssprachlich wird was für manchmal statt welcher benutzt; schriftlich unterscheidet man beide.
 --- summary.fa
-• welcher یعنی «کدام» برای انتخاب از چیزهای مشخص و پسوندش مثل der/die/das است: Welche Farbe magst du?
-• was für ein یعنی «چه جور / چه نوع» و ein مثل حرف تعریف نامعین صرف می‌شود: Was für ein Auto hast du?
-• جواب welcher معمولاً با der/die/das است و جواب was für با ein/eine: Der Bus da. Ein Elektroauto.
-• در Akkusativ مذکر: Welchen Film siehst du?
+• کلمه‌ی welcher یعنی «کدام»، برای انتخاب از چیزهای مشخص. پسوندش مثل der/die/das است: Welche Farbe magst du?
+• عبارت was für ein یعنی «چه جور، چه نوع» و ein در آن مثل حرف تعریف نامعین صرف می‌شود: Was für ein Auto hast du?
+• در جواب welcher معمولاً der/die/das می‌آید و در جواب was für معمولاً ein/eine: Der Bus da. Ein Elektroauto.
+• در Akkusativ مذکر welchen می‌گوییم: Welchen Film siehst du?
 --- summary.en
 • welcher means "which" (choosing from known things) and has der/die/das endings: Welche Farbe magst du?
 • was für ein means "what kind of", and ein takes indefinite article endings: Was für ein Auto hast du?
@@ -2259,7 +2260,7 @@ was für (Akk.) | was für einen | was für eine | was für ein | was für –
 *Was für einen* Hund möchtest du? | چه جور سگی می‌خواهی؟ | What kind of dog would you like?
 *Was für* Musik hörst du gern? | چه جور موسیقی‌ای دوست داری؟ | What kind of music do you like?
 *Was für eine* Wohnung sucht ihr? | دنبال چه جور آپارتمانی هستید؟ | What kind of flat are you looking for?
-*Welche* Farbe magst du? – Blau. | کدام رنگ را دوست داری؟ – آبی. | Which colour do you like? – Blue.
+*Welche* Farbe magst du? – Blau. | چه رنگی دوست داری؟ – آبی. | Which colour do you like? – Blue.
 *Was für ein* Tag! | چه روزی! | What a day!
 
 === de-gern-moegen
@@ -2268,32 +2269,32 @@ cat: other
 title.fa: دوست داشتن: gern، mögen و möchte
 title.en: Saying what you like: gern, mögen, möchte
 title.de: Vorlieben: gern, mögen, möchte
-keys: gern, gerne, mögen, mag, möchte, like, likes, دوست داشتن, دوست دارم, علاقه, lieber, am liebsten, prefer, ترجیح, nicht gern, would like, lieben, Hobby, Hobbys, Sport, ورزش, Fußball spielen, mit vier Jahren, سالگی, دوست دارم شنا کنم به آلمانی, فرق mag و möchte, ترجیح می‌دهم به آلمانی, gern کجای جمله می‌آید, چطور بگویم چیزی را دوست دارم
+keys: gern, gerne, mögen, mag, möchte, like, likes, دوست داشتن, دوست دارم, علاقه, lieber, am liebsten, prefer, ترجیح, nicht gern, would like, lieben, Hobby, Hobbys, Sport, ورزش, Fußball spielen, mit vier Jahren, سالگی, دوست دارم شنا کنم به آلمانی, فرق mag و möchte, ترجیح می‌دهم به آلمانی, gern کجای جمله می‌آید, چطور بگویم چیزی را دوست دارم, علاقه‌مندی, علاقه‌مندی‌ها, سرگرمی, سرگرمی‌ها, hobbies, likes and dislikes
 words: gern, gerne, mag, magst, mögen, mögt, lieber, liebsten
 see: de-modal-verbs, de-word-order-v2, de-negation
 --- fa
-برای «دوست دارم کاری بکنم» آلمانی معمولاً یک فعل جدا به کار نمی‌برد؛ خود فعل اصلی را صرف می‌کند و gern را بعدش می‌آورد: Ich schwimme gern. (دوست دارم شنا کنم.)
+در آلمانی برای «دوست دارم کاری بکنم» معمولاً فعل جداگانه‌ای لازم نیست. خود فعل اصلی را صرف می‌کنیم و بعد از آن gern می‌آوریم: Ich schwimme gern. (دوست دارم شنا کنم.)
 
-سه ابزار اصلی:
-• فعل + gern برای کارها و فعالیت‌ها: Ich lese gern.
-• mögen + اسم برای چیزها، غذاها و آدم‌ها: Ich mag Kaffee. Ich mag dich.
-• möchte برای خواسته‌ی همین الان، مؤدبانه: Ich möchte einen Tee. Ich möchte schlafen.
+سه راه اصلی داریم:
+• برای کارها و فعالیت‌ها فعل + gern می‌گوییم: Ich lese gern.
+• برای چیزها، غذاها و آدم‌ها mögen + اسم می‌گوییم: Ich mag Kaffee. Ich mag dich.
+• برای چیزی که همین الان می‌خواهیم، مؤدبانه möchte می‌گوییم: Ich möchte einen Tee. Ich möchte schlafen.
 
-gern بعد از فعل صرف‌شده می‌آید، معمولاً بعد از فاعل و ضمیرها و قبل از مفعولی که حرف تعریف ندارد: Ich trinke gern Tee. منفی‌اش nicht gern است: Ich koche nicht gern.
+کلمه‌ی gern بعد از فعل صرف‌شده می‌آید. جایش معمولاً بعد از فاعل و ضمیرها و قبل از مفعولی است که حرف تعریف ندارد: Ich trinke gern Tee. در جمله‌ی منفی nicht gern می‌گوییم: Ich koche nicht gern.
 
-مقایسه: gern → lieber → am liebsten (دوست دارم ← بیشتر دوست دارم ← از همه بیشتر دوست دارم): Ich trinke gern Tee, aber lieber Kaffee. Am liebsten trinke ich Wasser.
+برای مقایسه سه درجه داریم: gern → lieber → am liebsten (دوست دارم ← بیشتر دوست دارم ← از همه بیشتر دوست دارم). مثلاً: Ich trinke gern Tee, aber lieber Kaffee. Am liebsten trinke ich Wasser.
 
-صرف mögen: ich mag، du magst، er/sie/es mag، wir mögen، ihr mögt، sie/Sie mögen. مثل فعل‌های مُدال، ich و er پسوند نمی‌گیرند.
+فعل mögen این‌طور صرف می‌شود: ich mag، du magst، er/sie/es mag، wir mögen، ihr mögt، sie/Sie mögen. مثل فعل‌های مُدال، با ich و er پسوند نمی‌گیرد.
 
-ورزش و سرگرمی:
+درباره‌ی ورزش و سرگرمی این دو نکته را هم بدانید:
 • اسم ورزش‌ها و سازها بعد از spielen حرف تعریف ندارد: Ich spiele Fußball. Sie spielt Tennis. Er spielt Gitarre.
-• mit + عدد + Jahren یعنی «در … سالگی»: Mit sechs Jahren kommen die Kinder in die Schule. (بچه‌ها در شش‌سالگی به مدرسه می‌روند.) دقت کن: Jahren با n آخر.
+• عبارت mit + عدد + Jahren یعنی «در … سالگی»: Mit sechs Jahren kommen die Kinder in die Schule. (بچه‌ها در شش‌سالگی به مدرسه می‌روند.) دقت کنید که Jahren آخرش n دارد.
 
-اشتباه رایج: ترجمه‌ی کلمه‌به‌کلمه‌ی «دوست دارم» با lieben یا mögen + مصدر: Ich liebe schwimmen. → Ich schwimme gern. و Ich mag lesen. → Ich lese gern. (Ich mag lesen گاهی در گفتار شنیده می‌شود، ولی gern طبیعی‌تر است.)
+اشتباه رایج: بعضی‌ها «دوست دارم» را کلمه‌به‌کلمه با lieben یا mögen + مصدر ترجمه می‌کنند: Ich liebe schwimmen. → Ich schwimme gern. Ich mag lesen. → Ich lese gern. (جمله‌ی Ich mag lesen گاهی در گفتار شنیده می‌شود، ولی gern طبیعی‌تر است.)
 
-اشتباه رایج: گذاشتن فعل در آخر جمله، مثل فارسی: Ich Fußball gern spiele. → Ich spiele gern Fußball.
+اشتباه رایج: بعضی‌ها مثل فارسی فعل را آخر جمله می‌گذارند: Ich Fußball gern spiele. → Ich spiele gern Fußball.
 
-نکته: mag و möchte را قاطی نکن: Ich mag Pizza یعنی «پیتزا دوست دارم» (به طور کلی)، Ich möchte Pizza یعنی «الان پیتزا می‌خواهم». lieben برای عشق به آدم‌ها یا علاقه‌ی خیلی زیاد است: Ich liebe dich. gern و gerne هر دو درست‌اند.
+نکته: فعل‌های mag و möchte را با هم اشتباه نگیرید. جمله‌ی Ich mag Pizza یعنی «پیتزا دوست دارم» (به طور کلی)، ولی Ich möchte Pizza یعنی «الان پیتزا می‌خواهم». فعل lieben برای عشق به آدم‌ها یا علاقه‌ی خیلی زیاد است: Ich liebe dich. شکل‌های gern و gerne هر دو درست‌اند.
 --- en
 For "I like doing something" German usually doesn't use a separate verb; it conjugates the main verb and adds gern: Ich schwimme gern. (I like swimming.)
 
@@ -2340,10 +2341,10 @@ Typischer Fehler: das Verb am Ende wie im Persischen: Ich Fußball gern spiele. 
 
 Hinweis: Ich mag Pizza (allgemein) ≠ Ich möchte Pizza (jetzt). lieben für Personen oder sehr starke Vorlieben. gern und gerne sind beide richtig.
 --- summary.fa
-• برای دوست داشتنِ یک کار، فعل + gern: Ich schwimme gern.
-• برای چیز، غذا یا آدم، mögen + اسم: Ich mag Kaffee.
-• برای خواسته‌ی همین الان و مؤدبانه، möchte: Ich möchte einen Tee.
-• درجه‌ها: gern → lieber → am liebsten: Ich trinke lieber Tee.
+• برای کاری که دوست داریم، فعل + gern می‌گوییم: Ich schwimme gern.
+• برای چیز، غذا یا آدمی که دوست داریم، mögen + اسم می‌گوییم: Ich mag Kaffee.
+• برای چیزی که همین الان می‌خواهیم، مؤدبانه möchte می‌گوییم: Ich möchte einen Tee.
+• سه درجه داریم: gern → lieber → am liebsten. مثلاً: Ich trinke lieber Tee.
 --- summary.en
 • To like doing something: verb + gern: Ich schwimme gern.
 • To like things, food or people: mögen + noun: Ich mag Kaffee.
@@ -2364,14 +2365,14 @@ mögen + Nomen | Ich *mag* Schokolade. | I like chocolate.
 möchte | Ich *möchte* ein Eis. | I'd like an ice cream.
 --- examples
 Ich *spiele gern* Fußball. | دوست دارم فوتبال بازی کنم. | I like playing football.
-*Liest* du *gern*? | کتاب خواندن دوست داری؟ | Do you like reading?
-Sie *kocht nicht gern*. | او آشپزی دوست ندارد. | She doesn't like cooking.
+*Liest* du *gern*? | کتاب خواندن را دوست داری؟ | Do you like reading?
+Sie *kocht nicht gern*. | او آشپزی را دوست ندارد. | She doesn't like cooking.
 Ich *mag* Katzen. | گربه‌ها را دوست دارم. | I like cats.
 *Magst* du Schokolade? | شکلات دوست داری؟ | Do you like chocolate?
-Ich trinke gern Tee, aber *lieber* Kaffee. | چای دوست دارم، ولی قهوه را بیشتر. | I like tea, but I prefer coffee.
+Ich trinke gern Tee, aber *lieber* Kaffee. | چای دوست دارم، ولی قهوه را بیشتر دوست دارم. | I like tea, but I prefer coffee.
 *Am liebsten* gehe ich ins Kino. | از همه بیشتر دوست دارم به سینما بروم. | Most of all I like going to the cinema.
 Ich *möchte* jetzt ein Eis. | الان یک بستنی می‌خواهم. | I'd like an ice cream now.
-Wir *hören gern* Musik. | ما دوست داریم موسیقی گوش کنیم. | We like listening to music.
+Wir *hören gern* Musik. | دوست داریم موسیقی گوش کنیم. | We like listening to music.
 Mein Vater *mag* keinen Kaffee. | پدرم قهوه دوست ندارد. | My father doesn't like coffee.
 Mein Bruder *spielt gern* Basketball. | برادرم دوست دارد بسکتبال بازی کند. | My brother likes playing basketball.
 Mit sechs *Jahren* habe ich schwimmen gelernt. | در شش‌سالگی شنا یاد گرفتم. | I learned to swim at the age of six.
@@ -2382,28 +2383,28 @@ cat: questions
 title.fa: جواب دادن با Ja، Nein و Doch
 title.en: Answering with ja, nein and doch
 title.de: Antworten mit ja, nein und doch
-keys: ja, nein, doch, Antwort, answer, جواب, بله, نه, چرا, yes, no, Ja/Nein-Frage, negative Frage, negative question, سؤال منفی, جواب سؤال منفی, کی doch بگویم, فرق ja و doch, چرا در جواب به آلمانی, بله یا چرا
+keys: ja, nein, doch, Antwort, answer, جواب, بله, نه, چرا, yes, no, Ja/Nein-Frage, negative Frage, negative question, سؤال منفی, جواب سؤال منفی, کی doch بگویم, فرق ja و doch, چرا در جواب به آلمانی, بله یا چرا, سوال منفی, سوالات منفی, جواب کوتاه, negative Fragen, negative questions
 words: nein
 see: de-questions, de-negation
 --- fa
-به سؤال بله/خیر (Kommst du? Hast du Zeit?) با Ja یا Nein جواب می‌دهیم. بعد از Ja یا Nein معمولاً ویرگول و یک جمله‌ی کامل می‌آید: Ja, ich komme. / Nein, ich komme nicht.
+به سؤال بله/خیر، مثل Kommst du? یا Hast du Zeit?، با Ja یا Nein جواب می‌دهیم. بعد از Ja یا Nein معمولاً ویرگول و یک جمله‌ی کامل می‌آید: Ja, ich komme. / Nein, ich komme nicht.
 
-وقتی سؤال منفی است (با nicht یا kein)، سه جواب داریم:
-• جواب مثبت: Doch. Kommst du nicht? – Doch, ich komme. (چرا، می‌آیم.)
-• جواب منفی: Nein. Kommst du nicht? – Nein, ich komme nicht. (نه، نمی‌آیم.)
-• Ja به سؤال منفی جواب درستی نیست، چون معلوم نیست منظور «بله، نمی‌آیم» است یا «بله، می‌آیم».
+وقتی سؤال منفی است، یعنی nicht یا kein دارد، این‌طور جواب می‌دهیم:
+• جواب مثبت Doch است: Kommst du nicht? – Doch, ich komme. (چرا، می‌آیم.)
+• جواب منفی Nein است: Kommst du nicht? – Nein, ich komme nicht. (نه، نمی‌آیم.)
+• جواب Ja به سؤال منفی درست نیست، چون معلوم نمی‌شود منظور «بله، نمی‌آیم» است یا «بله، می‌آیم».
 
-خبر خوب برای فارسی‌زبان‌ها: Doch دقیقاً مثل «چرا» در جواب فارسی است. «نمی‌آیی؟ – چرا، می‌آیم.» = Kommst du nicht? – Doch, ich komme.
+خبر خوب برای فارسی‌زبان‌ها این است که Doch دقیقاً مثل «چرا» در جواب فارسی است. «نمی‌آیی؟ – چرا، می‌آیم.» به آلمانی می‌شود: Kommst du nicht? – Doch, ich komme.
 
-در جواب منفی، nicht و kein را مثل همیشه به کار ببر: Hast du ein Auto? – Nein, ich habe kein Auto. / Ist das teuer? – Nein, das ist nicht teuer.
+در جواب منفی، nicht و kein را مثل همیشه به کار می‌بریم: Hast du ein Auto? – Nein, ich habe kein Auto. / Ist das teuer? – Nein, das ist nicht teuer.
 
-Doch به یک جمله‌ی منفی هم جواب می‌دهد، وقتی می‌خواهی بگویی «نه، این‌طور نیست»: Das ist nicht richtig. – Doch, das ist richtig!
+با Doch به جمله‌ی منفی هم جواب می‌دهیم، وقتی با حرف طرف مقابل مخالفیم: Das ist nicht richtig. – Doch, das ist richtig!
 
-اشتباه رایج: جواب دادن با Ja به سؤال منفی: Hast du keinen Hunger? – Ja, ich habe Hunger. → Doch, ich habe Hunger.
+اشتباه رایج: بعضی‌ها به سؤال منفی با Ja جواب مثبت می‌دهند: Hast du keinen Hunger? – Ja, ich habe Hunger. → Doch, ich habe Hunger.
 
-اشتباه رایج: جا انداختن فعل بعد از Ja یا Nein و نوشتن ترتیب فارسی: Ja, ich morgen komme. → Ja, ich komme morgen. (Ja و Nein جایگاه جمله را نمی‌گیرند؛ فعل هنوز دوم است.)
+اشتباه رایج: بعضی‌ها بعد از Ja یا Nein مثل فارسی فعل را آخر جمله می‌گذارند: Ja, ich morgen komme. → Ja, ich komme morgen. (کلمه‌های Ja و Nein جایگاه حساب نمی‌شوند و فعل باز هم در جایگاه دوم است.)
 
-نکته: برای تأکید می‌شود Ja, gern! یا Nein, danke! گفت. Doch را با تأکید و کمی بلند می‌گویند.
+نکته: برای تأکید می‌توانید بگویید Ja, gern! یا Nein, danke! کلمه‌ی Doch را با تکیه و کمی بلندتر می‌گوییم.
 --- en
 A yes/no question (Kommst du? Hast du Zeit?) is answered with Ja or Nein. After Ja or Nein there is usually a comma and a full sentence: Ja, ich komme. / Nein, ich komme nicht.
 
@@ -2443,10 +2444,10 @@ Typischer Fehler: das Verb nach Ja oder Nein ans Ende stellen: Ja, ich morgen ko
 
 Hinweis: Ja, gern! Nein, danke! Doch wird betont gesprochen.
 --- summary.fa
-• سؤال مثبت: Ja یا Nein. Kommst du? – Ja, ich komme.
-• سؤال منفی و جواب مثبت: Doch (مثل «چرا»). Kommst du nicht? – Doch!
-• سؤال منفی و جواب منفی: Nein + nicht/kein. Nein, ich komme nicht.
-• بعد از Ja، Nein و Doch ویرگول می‌آید و فعل هنوز دوم است: Doch, ich habe Zeit.
+• به سؤال مثبت با Ja یا Nein جواب می‌دهیم: Kommst du? – Ja, ich komme.
+• جواب مثبت به سؤال منفی Doch است (مثل «چرا»): Kommst du nicht? – Doch!
+• جواب منفی به سؤال منفی Nein است و جمله‌اش nicht یا kein دارد: Nein, ich komme nicht.
+• بعد از Ja، Nein و Doch ویرگول می‌آید و فعل باز هم در جایگاه دوم است: Doch, ich habe Zeit.
 --- summary.en
 • Positive question: Ja or Nein. Kommst du? – Ja, ich komme.
 • Negative question, positive answer: Doch. Kommst du nicht? – Doch!
@@ -2464,9 +2465,9 @@ Kommst du nicht? | *Doch*, ich komme. | *Nein*, ich komme nicht.
 Hast du Zeit? | *Ja*, ich habe Zeit. | *Nein*, ich habe keine Zeit.
 Hast du keine Zeit? | *Doch*, ich habe Zeit. | *Nein*, ich habe keine Zeit.
 --- examples
-Sprichst du Deutsch? – *Ja*, ein bisschen. | آلمانی صحبت می‌کنی؟ – بله، کمی. | Do you speak German? – Yes, a little.
+Sprichst du Deutsch? – *Ja*, ein bisschen. | آلمانی حرف می‌زنی؟ – بله، کمی. | Do you speak German? – Yes, a little.
 Bist du müde? – *Nein*, ich bin nicht müde. | خسته‌ای؟ – نه، خسته نیستم. | Are you tired? – No, I'm not tired.
-Kommst du nicht mit? – *Doch*, ich komme mit. | با ما نمی‌آیی؟ – چرا، می‌آیم. | Aren't you coming along? – Yes, I am.
+Kommst du nicht mit? – *Doch*, ich komme mit. | همراه ما نمی‌آیی؟ – چرا، می‌آیم. | Aren't you coming along? – Yes, I am.
 Hast du keine Kinder? – *Doch*, zwei. | بچه نداری؟ – چرا، دو تا. | Don't you have children? – Yes, two.
 Hast du keine Kinder? – *Nein*, ich habe keine Kinder. | بچه نداری؟ – نه، بچه ندارم. | Don't you have children? – No, I don't have any children.
 Ist das nicht dein Handy? – *Doch*, danke! | این گوشی تو نیست؟ – چرا، ممنون! | Isn't that your phone? – Yes, it is, thanks!
@@ -2481,30 +2482,30 @@ cat: nouns
 title.fa: اسم‌های مرکب (Komposita): جنس از کلمه‌ی آخر
 title.en: Compound nouns: the last word decides
 title.de: Komposita: das letzte Wort bestimmt
-keys: Kompositum, Komposita, compound, compound noun, zusammengesetztes Nomen, اسم مرکب, کلمه‌ی مرکب, Fugen-s, Fugenelement, Konsonanten, تلفظ اسم مرکب, Grundwort, Bestimmungswort, جنس اسم مرکب, حرف تعریف اسم مرکب, چرا die Haustür, جمع اسم مرکب, کلمه‌های بلند آلمانی
+keys: Kompositum, Komposita, compound, compound noun, zusammengesetztes Nomen, اسم مرکب, کلمه‌ی مرکب, Fugen-s, Fugenelement, Konsonanten, تلفظ اسم مرکب, Grundwort, Bestimmungswort, جنس اسم مرکب, حرف تعریف اسم مرکب, چرا die Haustür, جمع اسم مرکب, کلمه‌های بلند آلمانی, اسم‌های مرکب, اسامی مرکب, کلمات مرکب, compound nouns, zusammengesetzte Nomen, zusammengesetzte Wörter
 see: de-gender-endings, de-gender-articles, de-plural
 --- fa
-آلمانی کلمه‌های زیادی را با چسباندن دو یا چند کلمه می‌سازد: das Kind + das Zimmer → das Kinderzimmer (اتاق بچه). این کلمه‌ها را Kompositum (جمع: Komposita) می‌گویند و همیشه سرهم نوشته می‌شوند.
+در آلمانی خیلی از کلمه‌ها از چسباندن دو یا چند کلمه ساخته می‌شوند: das Kind + das Zimmer → das Kinderzimmer (اتاق بچه). به این کلمه‌ها اسم مرکب یا Kompositum (جمع: Komposita) می‌گویند. اسم مرکب را همیشه سرهم می‌نویسیم.
 
-قاعده‌ی اصلی: کلمه‌ی آخر کلمه‌ی اصلی است. هم معنی اصلی، هم جنس و حرف تعریف و هم جمع را کلمه‌ی آخر تعیین می‌کند:
+در اسم مرکب، کلمه‌ی آخر کلمه‌ی اصلی است. این کلمه هم معنی اصلی را تعیین می‌کند، هم جنس و حرف تعریف را و هم جمع را:
 • der Floh + der Markt → der Flohmarkt (بازار دست‌دوم، نوعی بازار)
 • das Haus + die Tür → die Haustür (در ورودی خانه، نوعی در)
-• die Kinder + der Garten → der Kindergarten
-• جمع فقط در کلمه‌ی آخر ساخته می‌شود: die Haustür → die Haustüren، der Flohmarkt → die Flohmärkte.
+• die Kinder + der Garten → der Kindergarten (مهدکودک)
+• فقط کلمه‌ی آخر را جمع می‌بندیم: die Haustür → die Haustüren، der Flohmarkt → die Flohmärkte.
 
-کلمه‌ی اول فقط توضیح می‌دهد «چه جور» یا «برای چه»: der Schreibtisch (میز برای نوشتن)، die Bushaltestelle (ایستگاه اتوبوس). کلمه‌ی اول می‌تواند اسم، ریشه‌ی فعل (schreib-en → der Schreibtisch) یا صفت (klein → die Kleinstadt) باشد.
+کلمه‌ی اول فقط توضیح می‌دهد «چه جور» یا «برای چه»: der Schreibtisch (میز برای نوشتن)، die Bushaltestelle (ایستگاه اتوبوس). این کلمه می‌تواند اسم، ریشه‌ی فعل (schreib-en → der Schreibtisch) یا صفت (klein → die Kleinstadt) باشد.
 
-گاهی بین دو کلمه یک حرف اتصال می‌آید، مثل ‎-s-‎ یا ‎-n-‎: der Geburtstag (Geburt + s + Tag)، die Straßenbahn (Straße + n + Bahn). این حرف‌ها را باید با خود کلمه حفظ کرد.
+گاهی بین دو کلمه یک حرف اتصال می‌آید، مثل ‎-s-‎ یا ‎-n-‎: der Geburtstag (Geburt + s + Tag)، die Straßenbahn (Straße + n + Bahn). این حرف‌ها را باید با خود کلمه حفظ کنید.
 
-تکیه‌ی صدا معمولاً روی کلمه‌ی اول است: KINderzimmer، FLOHmarkt.
+تکیه معمولاً روی کلمه‌ی اول است: KINderzimmer، FLOHmarkt.
 
-در محل اتصال دو کلمه گاهی چند صامت پشت هم می‌آیند: Obstsalat (Obst + Salat)، Marktplatz (Markt + Platz)، Sportschuh (Sport + Schuh). همه‌ی صامت‌ها را بگو و بین آن‌ها «اِ» اضافه نکن؛ کمک می‌کند که دو کلمه را جدا در ذهنت داشته باشی: Obst | Salat.
+جایی که دو کلمه به هم می‌چسبند، گاهی چند صامت پشت هم می‌آید: Obstsalat (Obst + Salat)، Marktplatz (Markt + Platz)، Sportschuh (Sport + Schuh). همه‌ی صامت‌ها را بگویید و بین آن‌ها «اِ» نگذارید. اگر دو کلمه را در ذهنتان از هم جدا کنید، گفتنش آسان‌تر می‌شود: Obst | Salat.
 
-اشتباه رایج: در فارسی کلمه‌ی اصلی اول می‌آید («اتاقِ بچه»)، پس فارسی‌زبان‌ها ترتیب را برعکس می‌کنند: das Zimmerkind → das Kinderzimmer.
+اشتباه رایج: در فارسی کلمه‌ی اصلی اول می‌آید («اتاقِ بچه»)، برای همین بعضی‌ها ترتیب را برعکس می‌کنند: das Zimmerkind → das Kinderzimmer.
 
-اشتباه رایج: گرفتن جنس کلمه‌ی اول: das Haustür → die Haustür، die Tomatensalat → der Tomatensalat.
+اشتباه رایج: بعضی‌ها جنس کلمه‌ی اول را می‌گیرند: das Haustür → die Haustür، die Tomatensalat → der Tomatensalat.
 
-نکته: اگر جنس یک اسم مرکب را نمی‌دانی، فقط حرف تعریف کلمه‌ی آخرش را به یاد بیاور: der Saft → der Apfelsaft، die Karte → die Fahrkarte.
+نکته: اگر جنس یک اسم مرکب را نمی‌دانید، فقط حرف تعریف کلمه‌ی آخرش را به یاد بیاورید: der Saft → der Apfelsaft، die Karte → die Fahrkarte.
 --- en
 German builds many words by joining two or more words: das Kind + das Zimmer → das Kinderzimmer (child's room). These words are called Komposita (singular Kompositum) and are always written as one word.
 
@@ -2550,10 +2551,10 @@ Typischer Fehler: das Genus des ersten Wortes nehmen: das Haustür → die Haust
 
 Hinweis: Unbekanntes Kompositum? Der Artikel des letzten Wortes hilft: der Saft → der Apfelsaft, die Karte → die Fahrkarte.
 --- summary.fa
-• اسم مرکب از چند کلمه‌ی سرهم ساخته می‌شود: das Kinderzimmer.
+• اسم مرکب از چند کلمه ساخته می‌شود و آن را سرهم می‌نویسیم: das Kinderzimmer.
 • کلمه‌ی آخر جنس و جمع را تعیین می‌کند: das Haus + die Tür → die Haustür.
-• ترتیب برعکس فارسی است: «اتاقِ بچه» = das Kinderzimmer.
-• گاهی ‎-s-‎ یا ‎-n-‎ وسط می‌آید: der Geburtstag، die Straßenbahn.
+• ترتیب کلمه‌ها برعکس فارسی است: «اتاقِ بچه» = das Kinderzimmer.
+• گاهی بین دو کلمه ‎-s-‎ یا ‎-n-‎ می‌آید: der Geburtstag، die Straßenbahn.
 --- summary.en
 • A compound noun is several words written as one: das Kinderzimmer.
 • The last word decides the gender and the plural: das Haus + die Tür → die Haustür.
@@ -2574,7 +2575,7 @@ die Geburt | der Tag | *der* Geburtstag
 schreiben | der Tisch | *der* Schreibtisch
 --- examples
 *Der* Flohmarkt ist am Samstag. | بازار دست‌دوم شنبه است. | The flea market is on Saturday.
-*Das* Kinderzimmer ist klein, aber hell. | اتاق بچه کوچک است، ولی روشن. | The children's room is small but bright.
+*Das* Kinderzimmer ist klein, aber hell. | اتاق بچه کوچک است، ولی نورگیر. | The children's room is small but bright.
 *Die* Haustür ist offen. | در ورودی خانه باز است. | The front door is open.
 Ich trinke gern *Apfelsaft*. | آب سیب دوست دارم. | I like drinking apple juice.
 Wann hast du *Geburtstag*? | تولدت کی است؟ | When is your birthday?
@@ -2583,4 +2584,4 @@ Wo ist *die* Bushaltestelle? | ایستگاه اتوبوس کجاست؟ | Where 
 Ich brauche eine *Fahrkarte*. | یک بلیت لازم دارم. | I need a ticket.
 Wir fahren mit der *Straßenbahn*. | با تراموا می‌رویم. | We're going by tram.
 Auf dem Flohmarkt kaufe ich einen alten *Kleiderschrank*. | در بازار دست‌دوم یک کمد لباس قدیمی می‌خرم. | I'm buying an old wardrobe at the flea market.
-Zum Nachtisch gibt es *Obstsalat*. | برای دسر سالاد میوه داریم. | There's fruit salad for dessert.
+Zum Nachtisch gibt es *Obstsalat*. | دسر سالاد میوه داریم. | There's fruit salad for dessert.

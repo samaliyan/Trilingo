@@ -13,7 +13,7 @@ fi
 # all plain-Java classes of the app (those that use nothing from Android)
 javac -encoding UTF-8 -Xlint:all -Werror -d "$OUT" $(grep -L -e "^import android" -e "^import com.google" "$S"/*.java) \
   tests/java/io/github/samaliyan/trilingo/CoreTest.java tests/java/io/github/samaliyan/trilingo/VerbTest.java tests/java/io/github/samaliyan/trilingo/WordsTest.java \
-  tests/java/io/github/samaliyan/trilingo/GrammarTest.java tests/java/io/github/samaliyan/trilingo/LearnTest.java \
+  tests/java/io/github/samaliyan/trilingo/GrammarTest.java tests/java/io/github/samaliyan/trilingo/PracticeDataTest.java tests/java/io/github/samaliyan/trilingo/LearnTest.java \
   tests/java/io/github/samaliyan/trilingo/StudyTest.java tests/java/io/github/samaliyan/trilingo/ResolveTest.java \
   tests/java/io/github/samaliyan/trilingo/GrammarExtrasTest.java tests/java/io/github/samaliyan/trilingo/LiveAuditTest.java \
   tests/java/io/github/samaliyan/trilingo/WordFamilyTest.java tests/java/io/github/samaliyan/trilingo/FeatureTest.java \
@@ -63,6 +63,7 @@ java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.CoreTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.VerbTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.WordsTest
 java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.GrammarTest
+java -Dstdout.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.PracticeDataTest
 java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.LearnTest
 java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.StudyTest
 java -Dstdout.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -cp "$OUT" io.github.samaliyan.trilingo.ResolveTest

@@ -49,6 +49,8 @@ final class Exercises {
          * why shown is the one of the sentence tapped ({@link #explain} has the first wrong one's). Else empty.
          */
         List<String> reasons = Collections.emptyList();
+        /** "Which sentence is correct?" of the lesson's own ({@link PracticeData.Choice}): the rule, by language. Else empty. */
+        java.util.Map<Lang, String> why = Collections.emptyMap();
 
         /** What is wrong with option {@code i} ({@link #reasons}), or null when it is not known. */
         String reason(int i) {
@@ -403,7 +405,7 @@ final class Exercises {
                 boolean same = false;
                 for (int k = 1; k < l.table.size() && !same; k++)
                     if (k != r && c < l.table.get(k).length) same = overlap(row[c], l.table.get(k)[c]);
-                if (same) continue;
+                if (same || l.practice.skip.contains(PracticeData.cell(row[0], head[c]))) continue;
                 List<String> wrong = new ArrayList<>(column);
                 wrong.remove(row[c]);
                 Collections.shuffle(wrong, rnd);
@@ -469,10 +471,13 @@ final class Exercises {
                 Collections.shuffle(wrong, rnd);
                 String[] gap = words.clone();
                 gap[i] = words[i].replace(w, "___");
+                String shown = String.join(" ", gap), hint = l.practice.hints.get(shown);
+                if (l.practice.skip.contains(shown)) continue;             // another word of the sentence may be asked
+                for (String also : l.practice.also(shown)) wrong.removeIf(x -> x.equalsIgnoreCase(also));
                 boolean cap = Character.isUpperCase(w.charAt(0)) && i == 0;
                 List<String> wr = new ArrayList<>();
                 for (String x : wrong) wr.add(cap ? Character.toUpperCase(x.charAt(0)) + x.substring(1) : x);
-                Question q = make(String.join(" ", gap), ex[1], w, wr, ex[0], l.id);
+                Question q = make(shown + (hint == null || hint.isEmpty() ? "" : "  (" + hint + ")"), ex[1], w, wr, ex[0], l.id);
                 if (q != null) out.add(q);
                 break;                                     // one gap per sentence
             }
@@ -773,11 +778,13 @@ final class Exercises {
             String plain = ex[0];
             List<int[]> spans = new ArrayList<>(), verbs = new ArrayList<>();
             List<String> hints = new ArrayList<>(), verbHints = new ArrayList<>();
+            boolean verb = false;
             for (int[] m : Grammar.marks(l.marked.get(i))) {
                 String part = plain.substring(m[0], m[1]);
-                if (!typeable(part, plain)) continue;
-                String h = typeHint(l.lang, plain, m);
-                if (h.isEmpty() && l.lang == Lang.DE) {
+                String gap = PracticeData.gap(plain, m), own = l.practice.hints.get(gap);
+                if (!typeable(part, plain) || l.practice.skip.contains(gap)) continue;
+                String h = own != null ? own : typeHint(l.lang, plain, m);
+                if (h.isEmpty() && l.lang == Lang.DE && own == null) {
                     h = person(plain, m);
                     // article + noun has the noun as its hint, mein + noun whose it is and the noun (ich, Schlüssel)
                     int sp = part.lastIndexOf(' ');
@@ -791,21 +798,26 @@ final class Exercises {
                 }
                 spans.add(m);
                 hints.add(h);
-                if (!h.isEmpty() && !Character.isUpperCase(h.charAt(0)) && !DE_WHO.contains(h.split(",")[0])) {
+                boolean ownHint = own != null && !own.isEmpty();
+                if (ownHint || !h.isEmpty() && !Character.isUpperCase(h.charAt(0)) && !DE_WHO.contains(h.split(",")[0])) {
                     verbs.add(m);
                     verbHints.add(h);
+                    verb |= !ownHint;
                 }
             }
             if (spans.isEmpty()) continue;
-            if (!verbs.isEmpty()) {                       // a verb form with its infinitive is the best gap
+            // a verb form with its infinitive is the best gap (or one with a hint of its own in the lesson's data)
+            if (verb) {
                 spans = verbs;
                 hints = verbHints;
             }
             int k = rnd.nextInt(spans.size());
             int[] m = spans.get(k);
             String part = plain.substring(m[0], m[1]), h = hints.get(k);
-            String prompt = plain.substring(0, m[0]) + "___" + plain.substring(m[1]) + (h.isEmpty() ? "" : "  (" + h + ")");
-            out.add(new Question(Question.TYPE, prompt, ex[1], variants(part, l.lang), 0, plain, l.id, "", h));
+            String gap = PracticeData.gap(plain, m);
+            List<String> right = variants(part, l.lang);
+            for (String also : l.practice.also(gap)) for (String v : variants(also, l.lang)) if (!right.contains(v)) right.add(v);
+            out.add(new Question(Question.TYPE, gap + (h.isEmpty() ? "" : "  (" + h + ")"), ex[1], right, 0, plain, l.id, "", h));
         }
         return out;
     }
@@ -819,6 +831,7 @@ final class Exercises {
             for (String y : new String[]{
                     answer.replaceAll("(?i)\\b(do|does|did|is|are|was|were|has|have|had|would|could|should|must) not\\b", "$1n't")
                             .replaceAll("(?i)\\bcannot\\b", "can't").replaceAll("(?i)\\bwill not\\b", "won't"),
+                    answer.replaceAll("(?i)\\b(would|could|should|must|might|may)( not)? have\\b(?= \\w)", "$1$2've").replace(" not've", "n't've"),
                     // not at the end of a sentence (Yes, I am.); have only before a participle (I've seen, not I've a dog)
                     answer.replaceAll("(?i)\\bI am(?= \\w)", "I'm").replaceAll("(?i)\\b(you|we|they) are(?= \\w)", "$1're")
                             .replaceAll("(?i)\\b(" + SHORT_IS + ") is(?= \\w)", "$1's").replaceAll("(?i)\\b(I|you|he|she|it|we|they) will(?= \\w)", "$1'll")
@@ -827,6 +840,9 @@ final class Exercises {
             return out;
         }
         String x = answer.replace('’', '\'');
+        // before its subject the long form is another one: isn't it → is it not, aren't I → am I not, can't you → can you not
+        x = x.replaceAll("(?i)\\baren't I\\b", "am I not").replaceAll("(?i)\\bwon't" + SUBJECT, "will $1 not").replaceAll("(?i)\\bcan't" + SUBJECT, "can $1 not")
+                .replaceAll("(?i)\\bshan't" + SUBJECT, "shall $1 not").replaceAll("(?i)\\b([a-z]+)n't" + SUBJECT, "$1 $2 not");
         String[][] whole = {{"can't", "cannot"}, {"won't", "will not"}, {"shan't", "shall not"}, {"I'm", "I am"}, {"let's", "let us"}};
         for (String[] w : whole) x = x.replaceAll("(?i)\\b" + w[0] + "\\b", w[1]);
         x = x.replaceAll("(?i)n't\\b", " not").replaceAll("(?i)'re\\b", " are").replaceAll("(?i)'ve\\b", " have")
@@ -849,6 +865,7 @@ final class Exercises {
         return out;
     }
 
+    private static final String SUBJECT = " (I|you|he|she|it|we|they|there)\\b";
     private static final String SHORT_IS = "it|that|there|he|she|what|who|where|how|when|here";
 
     /** Whether a past participle that is not also the base form stands after the short form ("He's gone"; not "I'd come"). */
@@ -1177,13 +1194,30 @@ final class Exercises {
         return mistakes(lang, from, n);
     }
 
+    /** The lessons' own wrong sentences first (they are about their rule), made-up mistakes in the other lessons' examples. */
     private List<Question> mistakes(Lang lang, List<Grammar.Lesson> from, int n) {
         List<String[]> pool = new ArrayList<>();          // sentence, lesson id
-        for (Grammar.Lesson l : from)
-            for (String[] ex : l.examples) pool.add(new String[]{ex[0], l.id, ex[1]});
+        List<Question> written = new ArrayList<>();
+        for (Grammar.Lesson l : from) {
+            for (PracticeData.Choice c : l.practice.choices) {
+                Question q = make(GrammarWhy.MISTAKE_PROMPT, c.meaning, c.right, shuffled(c.wrong), c.why.get(Lang.EN), l.id);
+                if (q == null) continue;
+                q.why = c.why;
+                written.add(q);
+            }
+            if (l.practice.choices.isEmpty()) for (String[] ex : l.examples) pool.add(new String[]{ex[0], l.id, ex[1]});
+        }
         Collections.shuffle(pool, rnd);
+        Collections.shuffle(written, rnd);
         List<Question> out = new ArrayList<>();
         Set<String> used = new HashSet<>();
+        int of = written.size() + pool.size(), own = from.size() == 1 || of == 0 ? n : (int) Math.ceil((double) n * written.size() / of);
+        for (int pass = 0; pass < 2; pass++) for (Question q : written) {
+            String k = "M|" + q.right();
+            if (out.size() >= own || pass == 0 && seen.contains(k) || !used.add(q.right())) continue;
+            out.add(q);
+        }
+        for (Question q : out) seen.add("M|" + q.right());
         for (int pass = 0; pass < 2 && out.size() < n; pass++) {
             for (String[] s : pool) {
                 if (out.size() >= n) break;
@@ -1194,7 +1228,7 @@ final class Exercises {
                 List<String> opts = new ArrayList<>();
                 String why = wrong.get(0)[1];
                 for (String[] w : wrong) if (!opts.contains(w[0]) && opts.size() < 2) opts.add(w[0]);
-                Question q = make("Which sentence is correct?", s[2], s[0], opts, why, s[1]);
+                Question q = make(GrammarWhy.MISTAKE_PROMPT, s[2], s[0], opts, why, s[1]);
                 if (q == null) continue;
                 List<String> reasons = new ArrayList<>();
                 for (String o : q.options) {
@@ -1211,6 +1245,12 @@ final class Exercises {
                 out.add(q);
             }
         }
+        return out;
+    }
+
+    private List<String> shuffled(List<String> l) {
+        List<String> out = new ArrayList<>(l);
+        Collections.shuffle(out, rnd);
         return out;
     }
 

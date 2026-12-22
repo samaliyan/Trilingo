@@ -1,0 +1,922 @@
+# en_A1: what the exercises of these lessons need besides the text. Format: PracticeData.java
+
+=== en-be
+right: My parents are from Shiraz. | پدر و مادرم اهل شیرازند.
+wrong: My parents is from Shiraz.
+wrong: My parents from Shiraz.
+why.fa: جمله‌ی انگلیسی فعل لازم دارد. وقتی فاعل چند نفر است، are می‌گوییم، نه is.
+why.en: An English sentence needs a verb, and with more than one person it is are, not is.
+why.de: Ein englischer Satz braucht ein Verb; bei mehreren Personen ist es are, nicht is.
+
+right: I am twenty years old. | بیست سالم است.
+wrong: I have twenty years old.
+wrong: I twenty years old.
+why.fa: سن را در انگلیسی با be می‌گوییم، نه با have: I am … years old.
+why.en: Age takes be in English: I am … years old, not have.
+why.de: Das Alter steht mit be: I am … years old, nicht mit have.
+
+right: Is your father at work? | پدرت سر کار است؟
+wrong: Does your father at work?
+wrong: Are your father at work?
+why.fa: سؤال با be کلمه‌ی do لازم ندارد. برای یک نفر is را اول جمله می‌گذاریم.
+why.en: A question with be needs no do: is comes first, because it is one person.
+why.de: Eine Frage mit be braucht kein do: is steht vorne, weil es eine Person ist.
+
+right: My hands aren't cold. | دست‌هایم سرد نیستند.
+wrong: My hands don't cold.
+wrong: My hands not cold.
+why.fa: برای منفی کردن be فقط not می‌آوریم، نه do: are not = aren't.
+why.en: The negative of be is be + not (are not = aren't), without do.
+why.de: Die Verneinung von be ist be + not (are not = aren't), ohne do.
+
+right: Are you ready? – Yes, I am. | آماده‌ای؟ – بله، آماده‌ام.
+wrong: Are you ready? – Yes, I'm.
+wrong: Are you ready? – Yes, I do.
+why.fa: در جواب کوتاه، همان be سؤال را تکرار می‌کنیم و am را در آخر جمله کوتاه نمی‌کنیم.
+why.en: A short answer repeats be from the question, and am is not shortened at the end.
+why.de: Die Kurzantwort wiederholt be aus der Frage, und am wird am Ende nicht verkürzt.
+
+also: ___ my parents. | Those are
+
+=== en-was-were
+right: My parents were on holiday last month. | ماه پیش پدر و مادرم مسافرت بودند.
+wrong: My parents was on holiday last month.
+wrong: My parents are on holiday last month.
+why.fa: با last month فعل باید گذشته باشد. وقتی فاعل چند نفر است، were می‌گوییم، نه was.
+why.en: Last month is past, and with more than one person it is were, not was.
+why.de: Last month ist Vergangenheit; bei mehreren Personen steht were, nicht was.
+
+right: I was at home all day yesterday. | دیروز تمام روز خانه بودم.
+wrong: I were at home all day yesterday.
+wrong: I at home all day yesterday.
+why.fa: گذشته‌ی be با I می‌شود was و نباید آن را جا انداخت.
+why.en: With I the past of be is was, and you cannot leave it out.
+why.de: Bei I heißt die Vergangenheit von be was, und man darf es nicht weglassen.
+
+right: Was your exam difficult? | امتحانت سخت بود؟
+wrong: Did your exam was difficult?
+wrong: Were your exam difficult?
+why.fa: در سؤال، was را اول جمله می‌گذاریم و did لازم نیست.
+why.en: In a question was comes first; did is not needed.
+why.de: In der Frage steht was vorne; did braucht man nicht.
+
+right: When were you born? | کی به دنیا آمدی؟
+wrong: When did you born?
+wrong: When are you born?
+why.fa: «به دنیا آمدن» می‌شود be born. در گذشته آن را با was یا were می‌گوییم، نه با did.
+why.en: To be born is formed with be: for the past use was or were, not did.
+why.de: Geboren werden heißt be born: für die Vergangenheit was oder were, nicht did.
+
+right: The tickets weren't expensive. | بلیت‌ها گران نبودند.
+wrong: The tickets didn't expensive.
+wrong: The tickets wasn't expensive.
+why.fa: برای منفی کردن was و were کلمه‌ی not را اضافه می‌کنیم. برای جمع weren't می‌گوییم، نه wasn't.
+why.en: The past negative of be is was/were + not; for a plural it is weren't.
+why.de: Be wird in der Vergangenheit mit not verneint; beim Plural heißt es weren't.
+
+hint: I ___ in Tabriz. | be born
+
+=== en-have-got
+right: My uncle has got three dogs. | عمویم سه تا سگ دارد.
+wrong: My uncle have got three dogs.
+wrong: My uncle is got three dogs.
+why.fa: با he / she / it باید has got گفت.
+why.en: With he, she and it the form is has got.
+why.de: Bei he, she und it heißt es has got.
+
+right: Has she got a sister? | خواهر دارد؟
+wrong: Does she have got a sister?
+wrong: Has got she a sister?
+why.fa: در سؤال فقط has را قبل از فاعل می‌آوریم. کلمه‌های do و does با have got به کار نمی‌روند.
+why.en: In a question only has goes before the subject; have got takes no do or does.
+why.de: In der Frage steht nur has vor dem Subjekt; bei have got gibt es kein do oder does.
+
+right: I haven't got any money with me. | پولی همراهم نیست.
+wrong: I don't have got any money with me.
+wrong: I not have got any money with me.
+why.fa: منفی have got می‌شود haven't got و don't لازم ندارد.
+why.en: The negative of have got is haven't got, without don't.
+why.de: Die Verneinung von have got ist haven't got, ohne don't.
+
+right: Have you got a minute? – Yes, I have. | یک دقیقه وقت داری؟ – بله، دارم.
+wrong: Have you got a minute? – Yes, I've.
+wrong: Have you got a minute? – Yes, I am.
+why.fa: در جواب کوتاه have را تکرار می‌کنیم و آن را در آخر جمله کوتاه نمی‌کنیم.
+why.en: The short answer repeats have, and it is not shortened at the end.
+why.de: Die Kurzantwort wiederholt have, und am Ende wird es nicht verkürzt.
+
+right: The baby hasn't got any teeth yet. | نوزاد هنوز دندان ندارد.
+wrong: The baby doesn't got any teeth yet.
+wrong: The baby haven't got any teeth yet.
+why.fa: با he / she / it در منفی hasn't got می‌گوییم. کلمه‌ی doesn't کنار got نمی‌آید.
+why.en: For he, she and it the negative is hasn't got; doesn't does not go with got.
+why.de: Bei he, she und it heißt es hasn't got; doesn't steht nicht mit got.
+
+hint: Has he ___ a car? – No, he hasn't. | -
+hint: Have you ___ a pen? | -
+hint: My son ___ a phone yet. | have got
+hint: Our flat ___ two bedrooms. | have got
+hint: She ___ blue eyes. | have got
+hint: We ___ much time. | have got
+hint: ___ a big garden. | have got
+hint: ___ a brother and two sisters. | have got
+hint: ___ a headache. | have got
+
+=== en-present-simple
+right: My mother works in a hospital. | مادرم در بیمارستان کار می‌کند.
+wrong: My mother work in a hospital.
+wrong: My mother does works in a hospital.
+why.fa: در حال ساده، فعل با he / she / it یک s می‌گیرد: she works.
+why.en: In the present simple the verb takes -s with he, she and it: she works.
+why.de: Im present simple bekommt das Verb bei he, she und it ein -s: she works.
+
+right: We don't eat breakfast at home. | ما در خانه صبحانه نمی‌خوریم.
+wrong: We not eat breakfast at home.
+wrong: We doesn't eat breakfast at home.
+why.fa: منفی را با don't و شکل ساده‌ی فعل می‌سازیم. شکل doesn't فقط برای he / she / it است.
+why.en: The negative is don't + base verb; doesn't is only for he, she and it.
+why.de: Verneint wird mit don't + Grundform; doesn't steht nur bei he, she und it.
+
+right: Does your brother speak Arabic? | برادرت عربی صحبت می‌کند؟
+wrong: Does your brother speaks Arabic?
+wrong: Do your brother speak Arabic?
+why.fa: در سؤال، s فقط در does می‌آید و فعل اصلی ساده می‌ماند.
+why.en: In a question the -s is only on does; the main verb stays in the base form.
+why.de: In der Frage steht das -s nur bei does; das Hauptverb bleibt in der Grundform.
+
+right: This bus doesn't stop here. | این اتوبوس اینجا نمی‌ایستد.
+wrong: This bus doesn't stops here.
+wrong: This bus don't stop here.
+why.fa: اتوبوس همان it است، پس doesn't می‌گیرد، نه don't. بعد از doesn't هم فعل s نمی‌گیرد.
+why.en: After doesn't the verb has no -s, and a bus is it, so not don't.
+why.de: Nach doesn't steht das Verb ohne -s, und bus ist it, also nicht don't.
+
+right: Leila watches the news every night. | لیلا هر شب اخبار را نگاه می‌کند.
+wrong: Leila watchs the news every night.
+wrong: Leila watch the news every night.
+why.fa: فعل با she پسوند s می‌گیرد. بعد از ch این پسوند es می‌شود: watches.
+why.en: With she the verb takes -s, and after ch it is written -es: watches.
+why.de: Bei she bekommt das Verb ein -s, und nach ch schreibt man -es: watches.
+
+hint: He ___ coffee. | drink
+hint: My father ___ at six every day. | get up
+hint: The shop ___ at nine. | open
+hint: We ___ TV in the morning. | watch
+
+=== en-present-continuous
+right: The children are playing in the garden now. | بچه‌ها الان دارند در باغ بازی می‌کنند.
+wrong: The children playing in the garden now.
+wrong: The children are play in the garden now.
+why.fa: این زمان دو قسمت دارد: am / is / are و فعل با ing. هر دو قسمت لازم است.
+why.en: This tense has two parts: am / is / are and the verb with -ing. You need both.
+why.de: Diese Zeit hat zwei Teile: am / is / are und das Verb mit -ing. Man braucht beide.
+
+right: I know her name. | اسمش را می‌دانم.
+wrong: I'm knowing her name.
+wrong: I'm know her name.
+why.fa: فعل know حالت را نشان می‌دهد و استمراری نمی‌شود: I know.
+why.en: Know is a state verb and has no -ing form here: I know.
+why.de: Know ist ein Zustandsverb und steht nicht in der Verlaufsform: I know.
+
+right: What are you reading? | داری چه می‌خوانی؟
+wrong: What do you reading?
+wrong: What are you read?
+why.fa: سؤال این زمان را با are می‌سازیم، نه با do. فعل اصلی هم ing می‌گیرد.
+why.en: The question uses are, not do, and the verb keeps -ing.
+why.de: Die Frage steht mit are, nicht mit do, und das Verb behält -ing.
+
+right: It isn't raining any more. | دیگر باران نمی‌آید.
+wrong: It doesn't raining any more.
+wrong: It not raining any more.
+why.fa: منفی این زمان را با is + not و فعل با ing می‌سازیم، نه با doesn't.
+why.en: The negative is is + not + verb with -ing; do not use doesn't.
+why.de: Verneint wird mit is + not + Verb mit -ing; doesn't passt hier nicht.
+
+right: My dad is making tea. | بابام دارد چای درست می‌کند.
+wrong: My dad is makeing tea.
+wrong: My dad is make tea.
+why.fa: اگر e آخر فعل خوانده نشود، قبل از ing می‌افتد: make → making.
+why.en: A verb with a silent e loses it before -ing: make → making.
+why.de: Ein Verb mit stummem e verliert es vor -ing: make → making.
+
+hint: She ___ today. | work
+hint: ___ TV, you can turn it off. | watch
+hint: ___ to Berlin on Friday. | fly, -ing form
+
+=== en-word-order
+right: My father reads the newspaper every morning. | پدرم هر روز صبح روزنامه می‌خواند.
+wrong: My father the newspaper reads every morning.
+wrong: My father every morning the newspaper reads.
+why.fa: در انگلیسی فعل بلافاصله بعد از فاعل می‌آید و مفعول بعد از فعل. فعل مثل فارسی آخر جمله نمی‌رود.
+why.en: In English the verb follows the subject and the object follows the verb, not at the end as in Persian.
+why.de: Im Englischen folgt das Verb dem Subjekt und das Objekt dem Verb, nicht am Ende wie im Persischen.
+
+right: She speaks English very well. | او خیلی خوب انگلیسی صحبت می‌کند.
+wrong: She speaks very well English.
+wrong: She very well speaks English.
+why.fa: فعل و مفعول کنار هم می‌مانند و very well بعد از مفعول می‌آید.
+why.en: Verb and object stay together; very well comes after the object.
+why.de: Verb und Objekt bleiben zusammen; very well steht nach dem Objekt.
+
+right: It's very hot in here. | اینجا خیلی گرم است.
+wrong: Is very hot in here.
+wrong: In here very hot is.
+why.fa: جمله‌ی انگلیسی همیشه فاعل لازم دارد. وقتی از هوا و دما حرف می‌زنیم، فاعل it است.
+why.en: An English sentence needs a subject; for weather and temperature use the word it.
+why.de: Ein englischer Satz braucht ein Subjekt; bei Wetter und Temperatur ist das das Wort it.
+
+right: Last week we visited my uncle. | هفته‌ی پیش به دیدن عمویم رفتیم.
+wrong: Last week visited we my uncle.
+wrong: Last week we my uncle visited.
+why.fa: حتی وقتی زمان اول جمله است، ترتیب همان فاعل + فعل + مفعول می‌ماند.
+why.en: Even when the time comes first, the order stays subject + verb + object.
+why.de: Auch wenn die Zeit vorne steht, bleibt die Folge Subjekt + Verb + Objekt.
+
+right: My friend gave me a book. | دوستم یک کتاب به من داد.
+wrong: My friend gave a book me.
+wrong: My friend me gave a book.
+why.fa: بعد از give اول شخص را می‌گوییم (me) و بعد چیز را (a book). در این ترتیب to لازم نیست.
+why.en: After give comes first the person (me), then the thing (a book), without to.
+why.de: Nach give kommt zuerst die Person (me), dann die Sache (a book), ohne to.
+
+also: I ___ coffee very much. | love
+also: I like coffee ___. | a lot | so much
+also: ___, we visit my grandmother. | Every Sunday
+hint: He ___ late. | be + adverb
+hint: ___ football on Fridays. | play
+
+=== en-questions-do
+right: Do your parents live in the city? | پدر و مادرت در شهر زندگی می‌کنند؟
+wrong: Does your parents live in the city?
+wrong: Live your parents in the city?
+why.fa: سؤال حال ساده را با do شروع می‌کنیم. فعل کمکی does فقط برای he / she / it است.
+why.en: A present simple question starts with do; does is only for he, she and it.
+why.de: Eine Frage im present simple beginnt mit do; does steht nur bei he, she und it.
+
+right: What does this word mean? | این کلمه یعنی چه؟
+wrong: What means this word?
+wrong: What does this word means?
+why.fa: بعد از کلمه‌ی پرسشی does می‌آید، بعد فاعل و بعد فعل بدون s.
+why.en: The order is question word + does + subject + verb without -s.
+why.de: Die Folge ist Fragewort + does + Subjekt + Verb ohne -s.
+
+right: Did you see Ali yesterday? | دیروز علی را دیدی؟
+wrong: Did you saw Ali yesterday?
+wrong: Saw you Ali yesterday?
+why.fa: فعل کمکی did خودش گذشته را نشان می‌دهد، پس فعل اصلی ساده می‌ماند: see.
+why.en: Did already shows the past, so the next verb stays in the base form: see.
+why.de: Did zeigt schon die Vergangenheit, also bleibt das Verb in der Grundform: see.
+
+right: Who made this cake? | این کیک را چه کسی درست کرد؟
+wrong: Who did made this cake?
+wrong: Who is made this cake?
+why.fa: وقتی who خودش فاعل است، did لازم نیست و فعل درست بعد از who می‌آید.
+why.en: When who is the subject, no did is needed: Who + verb.
+why.de: Wenn who selbst das Subjekt ist, braucht man kein did: Who + Verb.
+
+right: Are your shoes new? | کفش‌هایت نو است؟
+wrong: Do your shoes new?
+wrong: Do your shoes are new?
+why.fa: سؤال با be کلمه‌ی do لازم ندارد. فقط are را اول جمله می‌گذاریم.
+why.en: Be needs no do in questions; are simply comes first.
+why.de: Be braucht in Fragen kein do; are steht einfach vorne.
+
+also: ___ the train leave? | When does | At what time does
+hint: ___ the train leave? | question word + do
+hint: ___ you do yesterday? | question word + do
+hint: ___ you sad? | question word + be
+hint: ___ your sister live? | question word + do
+
+=== en-question-words
+right: How old is your grandmother? | مادربزرگت چند سالش است؟
+wrong: How many years has your grandmother?
+wrong: What old is your grandmother?
+why.fa: سن را با How old و فعل be می‌پرسیم، نه با how many years.
+why.en: We ask about age with How old + be, not with how many years.
+why.de: Nach dem Alter fragt man mit How old + be, nicht mit how many years.
+
+right: Whose phone is this? | این گوشی مال کیست؟
+wrong: Who phone is this?
+wrong: Who's phone is this?
+why.fa: «مال چه کسی» در انگلیسی whose است. ولی who's کوتاه‌شده‌ی who is است.
+why.en: Whose asks who the owner is; who's is short for who is.
+why.de: Whose fragt nach dem Besitzer; who's ist kurz für who is.
+
+right: How much do these shoes cost? | این کفش‌ها چند است؟
+wrong: How much cost these shoes?
+wrong: How much these shoes cost?
+why.fa: قیمت را با how much می‌پرسیم و در این سؤال do لازم است.
+why.en: We ask about the price with how much, and the question needs do.
+why.de: Nach dem Preis fragt man mit how much, und die Frage braucht do.
+
+right: When does the lesson start? | کلاس کی شروع می‌شود؟
+wrong: When starts the lesson?
+wrong: When does the lesson starts?
+why.fa: بعد از when هم ترتیب سؤال همان است: does، بعد فاعل و بعد فعل بدون s.
+why.en: After when the question order stays: does + subject + verb without -s.
+why.de: Auch nach when gilt die Frageform: does + Subjekt + Verb ohne -s.
+
+right: How often do you go swimming? | هر چند وقت یک بار شنا می‌روی؟
+wrong: How much often do you go swimming?
+wrong: How many often do you go swimming?
+why.fa: «هر چند وقت یک بار» فقط how often است و much یا many نمی‌گیرد.
+why.en: To ask about frequency use just how often, without much or many.
+why.de: Nach der Häufigkeit fragt man nur mit how often, ohne much oder many.
+
+also: ___ bus goes to the airport? | What
+
+=== en-articles
+right: My brother is a student. | برادرم دانشجوست.
+wrong: My brother is student.
+wrong: My brother is an student.
+why.fa: قبل از شغل یا نقش یک نفر a می‌آید. کلمه‌ی student با صدای صامت شروع می‌شود، پس an درست نیست.
+why.en: A job or role takes a, and student starts with a consonant sound, so not an.
+why.de: Vor Beruf oder Rolle steht a; student beginnt mit einem Konsonanten, also nicht an.
+
+right: She lives in an old house. | او در خانه‌ای قدیمی زندگی می‌کند.
+wrong: She lives in a old house.
+wrong: She lives in old house.
+why.fa: اسم مفرد قابل‌شمارش a یا an لازم دارد. قبل از صدای مصوت an می‌گوییم: an old house.
+why.en: A singular countable noun needs a or an; before a vowel sound it is an: an old house.
+why.de: Ein zählbares Nomen im Singular braucht a oder an; vor einem Vokallaut steht an: an old house.
+
+right: He goes to a university in London. | او به دانشگاهی در لندن می‌رود.
+wrong: He goes to an university in London.
+wrong: He goes to a universities in London.
+why.fa: صدای اول کلمه مهم است، نه حرف اول آن. کلمه‌ی university با صدای «ی» شروع می‌شود، پس a می‌گیرد.
+why.en: The sound counts, not the letter: university starts with a y sound, so a.
+why.de: Es zählt der Laut, nicht der Buchstabe: university beginnt wie „ju“, also a.
+
+right: Look at the moon! | ماه را نگاه کن!
+wrong: Look at moon!
+wrong: Look at an moon!
+why.fa: ماه یکی است و همه می‌دانند کدام است، پس قبل از آن the می‌آید.
+why.en: There is only one moon and everybody knows which, so use the.
+why.de: Es gibt nur einen Mond und jeder weiß, welcher; deshalb the.
+
+right: Tehran is a big city. | تهران شهر بزرگی است.
+wrong: The Tehran is a big city.
+wrong: Tehran is big city.
+why.fa: اسم شهر the نمی‌گیرد. ولی city اسم مفرد قابل‌شمارش است و a لازم دارد.
+why.en: The name of a city takes no the, but city is singular and needs a.
+why.de: Ein Stadtname steht ohne the, aber city ist Singular und braucht a.
+
+also: ___ need a lot of sleep. | Kids
+
+=== en-plural
+right: I have three brothers. | سه برادر دارم.
+wrong: I have three brother.
+wrong: I have three brotheres.
+why.fa: در انگلیسی، برخلاف فارسی، بعد از عدد بزرگ‌تر از یک اسم جمع می‌آید: three brothers.
+why.en: Unlike in Persian, the noun after a number above one is plural: three brothers.
+why.de: Anders als im Persischen steht nach einer Zahl über eins der Plural: three brothers.
+
+right: The babies are asleep. | نوزادها خوابند.
+wrong: The babys are asleep.
+wrong: The babyes are asleep.
+why.fa: وقتی قبل از y صامت است، در جمع y به ies تبدیل می‌شود: baby → babies.
+why.en: After a consonant, y becomes -ies in the plural: baby → babies.
+why.de: Nach einem Konsonanten wird y im Plural zu -ies: baby → babies.
+
+right: Two men are waiting outside. | دو مرد بیرون منتظرند.
+wrong: Two mans are waiting outside.
+wrong: Two man are waiting outside.
+why.fa: جمع man بی‌قاعده است و می‌شود men، بدون s.
+why.en: The plural of man is irregular: men, without -s.
+why.de: Der Plural von man ist unregelmäßig: men, ohne -s.
+
+right: These people are very kind. | این آدم‌ها خیلی مهربان‌اند.
+wrong: These people is very kind.
+wrong: These person are very kind.
+why.fa: کلمه‌ی people جمع person است و فعل جمع می‌گیرد: people are.
+why.en: People is the plural of person and takes a plural verb: people are.
+why.de: People ist der Plural von person und steht mit einem Verb im Plural: people are.
+
+right: We need six glasses and six knives. | شش لیوان و شش چاقو لازم داریم.
+wrong: We need six glasses and six knifes.
+wrong: We need six glass and six knives.
+why.fa: حرف‌های fe آخر knife در جمع ves می‌شود: knives. کلمه‌ی glass به s ختم می‌شود و es می‌گیرد: glasses.
+why.en: The -fe of knife becomes -ves, and glass takes -es after s: knives, glasses.
+why.de: Aus -fe wird bei knife -ves, und glass bekommt nach s ein -es: knives, glasses.
+
+hint: Brush your ___! | tooth
+hint: I have two ___. | child
+hint: I need two ___ and three potatoes. | tomato
+hint: I need two tomatoes and three ___. | potato
+hint: My ___ hurt. | foot
+hint: The ___ are in the car. | box
+hint: The ___ in my office are very friendly. | woman
+hint: There are many ___ here. | person
+hint: We visited five ___ in ten days. | city
+hint: We visited five cities in ten ___. | day
+
+=== en-possessive-s
+right: This is my father's car. | این ماشین پدرم است.
+wrong: This is my father car.
+wrong: This is car my father.
+why.fa: اول صاحب را با ‎'s‎ می‌گوییم و بعد چیزی را که دارد: my father's car.
+why.en: The owner with 's comes first, then the thing: my father's car.
+why.de: Der Besitzer mit 's steht vorne, dann die Sache: my father's car.
+
+right: My grandparents' garden is beautiful. | باغ پدربزرگ و مادربزرگم قشنگ است.
+wrong: My grandparents's garden is beautiful.
+wrong: My grandparent garden is beautiful.
+why.fa: جمعی که به s ختم می‌شود، فقط آپاستروف می‌گیرد: grandparents'.
+why.en: A plural that ends in s takes only an apostrophe: grandparents'.
+why.de: Ein Plural auf -s bekommt nur den Apostroph: grandparents'.
+
+right: What's the name of your school? | اسم مدرسه‌ات چیست؟
+wrong: What's the name from your school?
+wrong: What's the name your school?
+why.fa: برای چیزها و جاها of به کار می‌بریم، نه from: the name of the school.
+why.en: For things and places we use of, not from: the name of the school.
+why.de: Bei Sachen und Orten steht of, nicht from: the name of the school.
+
+right: The children's room is upstairs. | اتاق بچه‌ها طبقه‌ی بالاست.
+wrong: The childrens' room is upstairs.
+wrong: The children room is upstairs.
+why.fa: کلمه‌ی children جمع است ولی s ندارد، پس ‎'s‎ می‌گیرد: children's.
+why.en: Children is a plural without s, so it takes 's: children's.
+why.de: Children ist ein Plural ohne -s, also mit 's: children's.
+
+right: Is this Maryam's bag? | این کیف مریم است؟
+wrong: Is this the Maryam's bag?
+wrong: Is this Maryam bag?
+why.fa: قبل از اسم یک آدم the نمی‌آوریم و مالکیت را با ‎'s‎ نشان می‌دهیم.
+why.en: There is no the before a person's name, and 's shows the owner.
+why.de: Vor dem Namen einer Person steht kein the, und 's zeigt den Besitzer.
+
+also: I didn't like ___ the film. | the ending of
+also: The ___ toys are everywhere. | kids'
+
+=== en-pronouns-possessive
+right: Can you see us? | ما را می‌بینی؟
+wrong: Can you see we?
+wrong: Can you see our?
+why.fa: بعد از فعل ضمیر مفعولی می‌آید. پس us درست است، نه we یا our.
+why.en: After a verb use the object pronoun: us, not we or our.
+why.de: Nach dem Verb steht das Objektpronomen: us, nicht we oder our.
+
+right: My sister loves her job. | خواهرم عاشق شغلش است.
+wrong: My sister loves she job.
+wrong: My sister loves hers job.
+why.fa: قبل از اسم her می‌گوییم. ضمیر hers تنها و بدون اسم به کار می‌رود.
+why.en: Before a noun use her; hers stands alone without a noun.
+why.de: Vor einem Nomen steht her; hers steht allein, ohne Nomen.
+
+right: This coat is mine. | این پالتو مال من است.
+wrong: This coat is my.
+wrong: This coat is the my.
+why.fa: وقتی بعد از آن اسمی نیست، mine می‌گوییم. کلمه‌ی my همیشه یک اسم بعد از خود لازم دارد.
+why.en: With no noun after it use mine; my always needs a noun.
+why.de: Ohne Nomen danach steht mine; my braucht immer ein Nomen.
+
+right: Our flat is small, but theirs is big. | آپارتمان ما کوچک است، ولی مال آن‌ها بزرگ است.
+wrong: Our flat is small, but their is big.
+wrong: Ours flat is small, but theirs is big.
+why.fa: قبل از اسم our می‌گوییم. وقتی اسمی بعد از آن نیست، theirs می‌گوییم.
+why.en: Our goes before a noun; theirs stands alone.
+why.de: Our steht vor einem Nomen; theirs steht allein.
+
+right: The cat is washing its face. | گربه دارد صورتش را می‌شوید.
+wrong: The cat is washing it's face.
+wrong: The cat is washing it face.
+why.fa: مالکیت برای حیوان و چیز its است، بدون آپاستروف. شکل it's یعنی it is.
+why.en: For animals and things the possessive is its, without an apostrophe; it's means it is.
+why.de: Bei Tieren und Sachen heißt es its, ohne Apostroph; it's bedeutet it is.
+
+also: The dog is eating ___ food. | his | her
+hint: These books aren't mine, they're ___. | she
+
+=== en-there-is
+right: There are two chairs in the kitchen. | در آشپزخانه دو تا صندلی هست.
+wrong: There have two chairs in the kitchen.
+wrong: Are two chairs in the kitchen.
+why.fa: «وجود دارد» را در انگلیسی با there is یا there are می‌گوییم، نه با have.
+why.en: To say that something exists use there is / there are, not have.
+why.de: Für „es gibt“ sagt man there is / there are, nicht have.
+
+right: Is there a lift in this building? | این ساختمان آسانسور دارد؟
+wrong: Does there is a lift in this building?
+wrong: Does there a lift in this building?
+why.fa: در سؤال، is قبل از there می‌آید و does لازم نیست.
+why.en: In a question is comes before there; does is not needed.
+why.de: In der Frage steht is vor there; does braucht man nicht.
+
+right: There isn't a bank in our village. | در روستای ما بانک نیست.
+wrong: There doesn't a bank in our village.
+wrong: There not is a bank in our village.
+why.fa: منفی there is می‌شود there isn't و doesn't لازم ندارد.
+why.en: The negative of there is is there isn't, without doesn't.
+why.de: Die Verneinung von there is ist there isn't, ohne doesn't.
+
+right: There was a party next door last night. | دیشب خانه‌ی همسایه مهمانی بود.
+wrong: There is a party next door last night.
+wrong: There were a party next door last night.
+why.fa: با last night فعل گذشته لازم است. کلمه‌ی party مفرد است، پس there was می‌گوییم.
+why.en: Last night is past and party is singular, so it is there was.
+why.de: Last night ist Vergangenheit und party ist Singular, also there was.
+
+right: Is there any bread? – Yes, there is. | نان هست؟ – بله، هست.
+wrong: Is there any bread? – Yes, there's.
+wrong: Is there any bread? – Yes, it has.
+why.fa: جواب کوتاه Yes, there is است و آن را در آخر جمله کوتاه نمی‌کنیم.
+why.en: The short answer is Yes, there is, and it is not shortened at the end.
+why.de: Die Kurzantwort heißt Yes, there is, und am Ende wird sie nicht verkürzt.
+
+=== en-can
+right: My sister can play the guitar. | خواهرم گیتار زدن بلد است.
+wrong: My sister can to play the guitar.
+wrong: My sister cans play the guitar.
+why.fa: بعد از can فعل ساده بدون to می‌آید. خود can هم هیچ‌وقت s نمی‌گیرد.
+why.en: After can comes the base verb without to, and can never takes -s.
+why.de: Nach can steht die Grundform ohne to, und can bekommt nie ein -s.
+
+right: Can you help me with this box? | می‌توانی در بردن این جعبه کمکم کنی؟
+wrong: Do you can help me with this box?
+wrong: Can you to help me with this box?
+why.fa: سؤال را با خود can شروع می‌کنیم و do لازم نیست.
+why.en: The question starts with can itself; do is not needed.
+why.de: Die Frage beginnt mit can selbst; do braucht man nicht.
+
+right: I can't find my glasses. | عینکم را پیدا نمی‌کنم.
+wrong: I don't can find my glasses.
+wrong: I can't to find my glasses.
+why.fa: منفی can می‌شود can't و بعد از آن فعل ساده می‌آید، بدون don't و بدون to.
+why.en: The negative is can't + base verb, without don't and without to.
+why.de: Die Verneinung ist can't + Grundform, ohne don't und ohne to.
+
+right: When he was four, he could read. | چهارساله که بود، خواندن بلد بود.
+wrong: When he was four, he can read.
+wrong: When he was four, he could to read.
+why.fa: توانایی در گذشته را با could و فعل ساده می‌گوییم.
+why.en: For an ability in the past use could + base verb.
+why.de: Für eine Fähigkeit in der Vergangenheit steht could + Grundform.
+
+right: Can he drive? – No, he can't. | رانندگی بلد است؟ – نه، بلد نیست.
+wrong: Can he drive? – No, he doesn't.
+wrong: Can he drive? – No, he not can.
+why.fa: در جواب کوتاه همان can سؤال را تکرار می‌کنیم: No, he can't.
+why.en: The short answer repeats can from the question: No, he can't.
+why.de: Die Kurzantwort wiederholt can aus der Frage: No, he can't.
+
+also: Can I ___ the bill, please? | get
+also: She ___ come today. | isn't able to | is unable to | won't be able to
+also: When I was young, I ___ run very fast. | was able to
+also: ___ I have the bill, please? | Could | May
+also: ___ I open the window? | Could | May
+also: ___ you speak more slowly, please? | Can | Would
+hint: I ___ a little German. | speak, ability
+hint: My grandmother ___ a computer. | use, ability
+hint: You ___ here. | park
+hint: You ___ tickets online. | buy
+
+=== en-would-like
+right: I'd like a glass of water, please. | یک لیوان آب می‌خواستم، لطفاً.
+wrong: I'd like to a glass of water, please.
+wrong: I would a glass of water, please.
+why.fa: بعد از would like اسم بدون to می‌آید. کلمه‌ی would به‌تنهایی کافی نیست.
+why.en: Before a noun use would like without to; would alone is not enough.
+why.de: Vor einem Nomen steht would like ohne to; would allein reicht nicht.
+
+right: Would you like to dance? | دوست داری برقصیم؟
+wrong: Do you would like to dance?
+wrong: Would you like dance?
+why.fa: سؤال را با would شروع می‌کنیم، نه با do. قبل از فعل هم to می‌آید.
+why.en: The question starts with would, not do, and a verb needs to.
+why.de: Die Frage beginnt mit would, nicht mit do, und vor dem Verb steht to.
+
+right: My parents would like to see your photos. | پدر و مادرم دوست دارند عکس‌هایت را ببینند.
+wrong: My parents would like see your photos.
+wrong: My parents would likes to see your photos.
+why.fa: شکل would like برای همه‌ی شخص‌ها یکسان است و قبل از فعل to می‌گیرد.
+why.en: Would like is the same for every person and takes to before a verb.
+why.de: Would like ist für alle Personen gleich und steht vor einem Verb mit to.
+
+right: What would you like for lunch? | ناهار چه میل داری؟
+wrong: What do you would like for lunch?
+wrong: What would like you for lunch?
+why.fa: در سؤال اول what می‌آید، بعد would، بعد فاعل و بعد like. کلمه‌ی do لازم نیست.
+why.en: The question order is what + would + subject + like, without do.
+why.de: Die Folge der Frage ist what + would + Subjekt + like, ohne do.
+
+right: Would you like some cake? – Yes, please. | کیک میل داری؟ – بله، لطفاً.
+wrong: Would you like some cake? – Yes, I like.
+wrong: Would you like some cake? – Yes, I'd.
+why.fa: به تعارف با Yes, please جواب می‌دهیم. شکل I'd به‌تنهایی جمله نیست.
+why.en: We answer an offer with Yes, please; I'd cannot stand alone.
+why.de: Auf ein Angebot antwortet man mit Yes, please; I'd kann nicht allein stehen.
+
+also: ___ see the menu, please. | I'd like to
+hint: My son ___ a new bike. | like
+hint: What ___ to eat? | like
+hint: Would you like to come to my party? – Yes, ___. | love
+hint: ___ a cup of tea, please. | like
+hint: ___ book a room for two nights. | like
+hint: ___ coffee? – Yes, I do. | like
+hint: ___ see the menu, please. | like
+hint: ___ some more rice? – No, thank you. | like
+hint: ___ something to drink? | like
+hint: ___ speak to the manager. | like
+
+=== en-imperative
+right: Close the window, please. | لطفاً پنجره را ببند.
+wrong: Closes the window, please.
+wrong: To close the window, please.
+why.fa: فعل امر همان شکل ساده‌ی فعل است، بدون s و بدون to.
+why.en: For an order use only the base verb, without -s and without to.
+why.de: Für eine Aufforderung steht nur die Grundform, ohne -s und ohne to.
+
+right: Don't touch that plate. | به آن بشقاب دست نزن.
+wrong: Not touch that plate.
+wrong: Don't to touch that plate.
+why.fa: امر منفی را همیشه با Don't و فعل ساده می‌سازیم.
+why.en: The negative imperative is Don't + base verb.
+why.de: Die verneinte Aufforderung ist Don't + Grundform.
+
+right: Let's watch a film tonight. | بیا امشب فیلم ببینیم.
+wrong: Let's to watch a film tonight.
+wrong: Let's watching a film tonight.
+why.fa: بعد از Let's فعل ساده می‌آید، بدون to و بدون ing.
+why.en: After Let's comes the base verb, without to and without -ing.
+why.de: Nach Let's steht die Grundform, ohne to und ohne -ing.
+
+right: Be quiet in the library. | در کتابخانه ساکت باش.
+wrong: Are quiet in the library.
+wrong: Do quiet in the library.
+why.fa: فعل امر از «بودن» در انگلیسی فقط be است: Be quiet.
+why.en: The imperative of the verb be is just be: Be quiet.
+why.de: Die Aufforderung mit sein heißt einfach be: Be quiet.
+
+right: Don't be sad. | ناراحت نباش.
+wrong: Don't sad.
+wrong: Not be sad.
+why.fa: کلمه‌ی sad صفت است و فعل be لازم دارد. پس می‌گوییم Don't be sad.
+why.en: Sad is an adjective and needs a verb, so Don't be + adjective.
+why.de: Sad ist ein Adjektiv und braucht ein Verb, also Don't be + Adjektiv.
+
+also: Come in and ___ a seat. | take | grab
+also: Please ___. | sit | have a seat | take a seat | be seated
+also: ___ and have a seat. | Please come in | Come on in | Come inside
+also: ___ left at the traffic lights. | Go | Take a
+also: ___ me when you arrive. | Phone | Ring
+
+=== en-prepositions-time-place
+right: My lesson starts at nine o'clock. | کلاسم ساعت نه شروع می‌شود.
+wrong: My lesson starts in nine o'clock.
+wrong: My lesson starts on nine o'clock.
+why.fa: قبل از ساعت at می‌آید.
+why.en: With a clock time we use at.
+why.de: Bei der Uhrzeit steht at.
+
+right: We play football on Saturdays. | شنبه‌ها فوتبال بازی می‌کنیم.
+wrong: We play football in Saturdays.
+wrong: We play football at Saturdays.
+why.fa: قبل از روزهای هفته on می‌آید.
+why.en: With the days of the week we use on.
+why.de: Bei den Wochentagen steht on.
+
+right: It's very hot here in August. | اینجا در ماه اوت خیلی گرم است.
+wrong: It's very hot here on August.
+wrong: It's very hot here at August.
+why.fa: قبل از ماه، فصل و سال in می‌آید.
+why.en: With months, seasons and years we use in.
+why.de: Bei Monaten, Jahreszeiten und Jahren steht in.
+
+right: Come home early tonight. | امشب زود بیا خانه.
+wrong: Come to home early tonight.
+wrong: Come at home early tonight.
+why.fa: بعد از come و go، قبل از home حرف اضافه نمی‌آید.
+why.en: After come and go there is no preposition before home.
+why.de: Nach come und go steht vor home keine Präposition.
+
+right: My exam is next Tuesday. | امتحانم سه‌شنبه‌ی آینده است.
+wrong: My exam is in next Tuesday.
+wrong: My exam is at next Tuesday.
+why.fa: قبل از زمانی که next، last یا this دارد، حرف اضافه نمی‌آید.
+why.en: Time words with next, last or this take no preposition.
+why.de: Zeitangaben mit next, last oder this stehen ohne Präposition.
+
+also: The children are ___ school. | in
+
+=== en-prepositions-place
+right: The cat is sleeping under the table. | گربه زیر میز خوابیده است.
+wrong: The cat is sleeping under of the table.
+wrong: The cat is sleeping under from the table.
+why.fa: بعد از under اسم مستقیم می‌آید و of یا from لازم نیست.
+why.en: Under stands alone; no of or from comes after it.
+why.de: Under steht allein; danach kommt kein of oder from.
+
+right: My desk is next to the window. | میزم کنار پنجره است.
+wrong: My desk is next the window.
+wrong: My desk is next of the window.
+why.fa: «کنارِ» در انگلیسی next to است و to را نباید جا انداخت.
+why.en: The phrase is next to; do not leave out to.
+why.de: Es heißt next to; das to darf nicht fehlen.
+
+right: Reza is sitting between Sara and Ali. | رضا بین سارا و علی نشسته است.
+wrong: Reza is sitting between Sara with Ali.
+wrong: Reza is sitting between of Sara and Ali.
+why.fa: برای دو نفر یا دو چیز می‌گوییم between … and …، بدون of.
+why.en: For two people or things: between … and …, without of.
+why.de: Bei zwei Personen oder Dingen: between … and …, ohne of.
+
+right: There's a small garden in front of our house. | جلوی خانه‌ی ما یک باغچه‌ی کوچک هست.
+wrong: There's a small garden in front our house.
+wrong: There's a small garden front of our house.
+why.fa: «جلوی» در انگلیسی از سه کلمه ساخته می‌شود: in front of.
+why.en: This preposition has three words: in front of.
+why.de: Diese Präposition hat drei Wörter: in front of.
+
+right: We live near the station. | نزدیک ایستگاه زندگی می‌کنیم.
+wrong: We live near of the station.
+wrong: We live near from the station.
+why.fa: بعد از near اسم جا مستقیم می‌آید و of یا from لازم نیست.
+why.en: After near the place follows directly, without of or from.
+why.de: Nach near folgt der Ort direkt, ohne of oder from.
+
+also: Come and sit ___ me. | beside | by
+also: Is there a supermarket ___ here? | around | close to
+also: The bank is ___ the post office. | beside | by
+also: There's a bus stop ___ the hospital. | outside
+also: There's a clock ___ the door. | over
+also: We live ___ a big park. | across from
+also: Your shoes are ___ the bed. | underneath | beneath
+
+=== en-numbers-time
+right: It's quarter past eight. | ساعت هشت و ربع است.
+wrong: It's eight and quarter.
+wrong: It's eight past quarter.
+why.fa: اول ربع یا دقیقه را می‌گوییم و بعد ساعت را: quarter past eight.
+why.en: The quarter or minutes come first, then the hour: quarter past eight.
+why.de: Zuerst kommen Viertel oder Minuten, dann die Stunde: quarter past eight.
+
+right: My daughter was born on 12 May. | دخترم دوازدهم ماه مه به دنیا آمد.
+wrong: My daughter was born in 12 May.
+wrong: My daughter was born at 12 May.
+why.fa: قبل از تاریخی که روز دارد on می‌آید. حرف اضافه‌ی in فقط برای ماه یا سال است.
+why.en: A date with a day takes on; in is for a month or a year alone.
+why.de: Ein Datum mit Tag steht mit on; in steht nur bei Monat oder Jahr allein.
+
+right: This is my second coffee today. | این دومین قهوه‌ای است که امروز می‌خورم.
+wrong: This is my two coffee today.
+wrong: This is my twoth coffee today.
+why.fa: عدد ترتیبی two بی‌قاعده است و می‌شود second.
+why.en: The ordinal number of two is irregular: second.
+why.de: Die Ordnungszahl zu two ist unregelmäßig: second.
+
+right: The ticket costs three hundred euros. | بلیت سیصد یورو است.
+wrong: The ticket costs three hundreds euros.
+wrong: The ticket costs three hundreds euro.
+why.fa: کلمه‌ی hundred بعد از عدد s نمی‌گیرد: three hundred.
+why.en: After a number hundred has no -s: three hundred.
+why.de: Nach einer Zahl steht hundred ohne -s: three hundred.
+
+right: The train leaves at half past six. | قطار ساعت شش و نیم حرکت می‌کند.
+wrong: The train leaves at six and half.
+wrong: The train leaves in half past six.
+why.fa: «شش و نیم» می‌شود half past six و قبل از ساعت at می‌آید.
+why.en: Thirty minutes after six is half past six, and a clock time takes at.
+why.de: 6:30 Uhr heißt half past six, und vor der Uhrzeit steht at.
+
+also: It's ___. | seven thirty | seven-thirty | half-past seven | half past 7 | 7:30 | half seven
+also: My birthday is ___. | on May 3 | on 3rd May | on the 3rd of May | on the third of May | on May 3rd | on May the third | 3 May | May 3 | May 3rd | 3rd May | the 3rd of May | the third of May
+also: The shop closes ___ | at 8 pm | at 8 | at eight | at 8 o'clock | at eight o'clock | at eight p.m. | at eight pm | at 8 in the evening | at eight in the evening
+also: There are ___ students in our school. | 200
+also: We live on the ___ floor. | 5th
+also: What time is it? – It's ___. | ten | 10 | 10 o'clock | 10:00
+
+=== en-countable
+right: How much water do you drink a day? | روزی چقدر آب می‌خوری؟
+wrong: How many water do you drink a day?
+wrong: How much waters do you drink a day?
+why.fa: کلمه‌ی water غیرقابل‌شمارش است. پس how much می‌گیرد و جمع نمی‌شود.
+why.en: Water is uncountable: it takes how much and has no plural here.
+why.de: Water ist unzählbar: Es steht mit how much und ohne Plural.
+
+right: I don't have many friends here. | اینجا دوست زیادی ندارم.
+wrong: I don't have much friends here.
+wrong: I don't have many friend here.
+why.fa: قبل از اسم جمع many می‌گوییم، نه much.
+why.en: With a plural noun use many, not much.
+why.de: Bei einem Nomen im Plural steht many, nicht much.
+
+right: This is useful information. | این اطلاعات مفیدی است.
+wrong: This is a useful information.
+wrong: These are useful informations.
+why.fa: کلمه‌ی information در انگلیسی غیرقابل‌شمارش است. نه a می‌گیرد و نه s.
+why.en: Information is uncountable in English: no a and no -s.
+why.de: Information ist im Englischen unzählbar: kein a und kein -s.
+
+right: I need a little help. | کمی کمک لازم دارم.
+wrong: I need a few help.
+wrong: I need a little helps.
+why.fa: قبل از اسم غیرقابل‌شمارش a little می‌گوییم. عبارت a few برای جمع است.
+why.en: With an uncountable noun use a little; a few is for plurals.
+why.de: Bei Unzählbarem steht a little; a few steht beim Plural.
+
+right: I drink two cups of tea every morning. | هر روز صبح دو فنجان چای می‌خورم.
+wrong: I drink two cup of tea every morning.
+wrong: I drink two cups tea every morning.
+why.fa: چیز غیرقابل‌شمارش را با ظرف می‌شماریم. ظرف s می‌گیرد و بعد از آن of می‌آید: two cups of tea.
+why.en: We count uncountable things with a container: two cups of tea, with -s and of.
+why.de: Unzählbares zählt man mit einem Gefäß: two cups of tea, mit -s und of.
+
+also: Can you give me ___ advice? | any | a little | a bit of | a piece of
+also: Could I have ___ water, please? | a little | a bit of
+also: I bought ___ water and two pieces of cake. | one bottle of
+also: I bought a bottle of water and ___ cake. | two slices of | 2 pieces of
+also: I have ___ friends in Berlin. | some | several | a couple of
+also: I need ___ information about the course. | a little | a bit of
+also: There are ___ cars in the street. | many | lots of
+also: There's only ___ milk left. | a bit of | a little bit of
+also: Would you like ___ tea? | any | a cup of
+skip: positive · countable
+skip: plural · countable
+skip: positive · uncountable
+
+=== en-this-that
+right: These apples are sweet. | این سیب‌ها شیرین‌اند.
+wrong: This apples are sweet.
+wrong: That apples are sweet.
+why.fa: قبل از اسم جمع these یا those می‌آید، نه this یا that.
+why.en: Before a plural noun use these or those, not this or that.
+why.de: Vor einem Nomen im Plural steht these oder those, nicht this oder that.
+
+right: Who are those people over there? | آن چند نفر که آنجا هستند، کی‌اند؟
+wrong: Who are that people over there?
+wrong: Who is those people over there?
+why.fa: کلمه‌ی people جمع است، پس those و are می‌گیرد.
+why.en: People is plural, so it takes those and are.
+why.de: People ist Plural, also those und are.
+
+right: This is my wife, Mina. | این همسرم میناست.
+wrong: These is my wife, Mina.
+wrong: This are my wife, Mina.
+why.fa: برای معرفی یک نفر This is می‌گوییم.
+why.en: To introduce one person say This is.
+why.de: Eine Person stellt man mit This is vor.
+
+right: I don't want this cup. I want that one. | این فنجان را نمی‌خواهم. آن یکی را می‌خواهم.
+wrong: I don't want this cup. I want that ones.
+wrong: I don't want this cup. I want those one.
+why.fa: برای یک چیز that one می‌گوییم و برای چند چیز those.
+why.en: For one thing say that one; those and ones are plural.
+why.de: Für eine Sache sagt man that one; those und ones sind Plural.
+
+right: How much are these glasses? | این عینک چند است؟
+wrong: How much is these glasses?
+wrong: How much are this glasses?
+why.fa: کلمه‌ی glasses (عینک) در انگلیسی جمع است، پس می‌گوییم these glasses are.
+why.en: Glasses (for your eyes) is plural in English: these glasses are.
+why.de: Glasses (die Brille) ist im Englischen Plural: these glasses are.
+
+also: Which shirt do you want, ___ or that one? | this
+also: Which shirt do you want, this one or ___? | that
+also: ___ a great idea! | What | It's | This is
+
+=== en-adjectives-position
+right: We have a small garden. | یک باغچه‌ی کوچک داریم.
+wrong: We have a garden small.
+wrong: We have small a garden.
+why.fa: صفت بعد از a و قبل از اسم می‌آید: a small garden.
+why.en: The adjective goes before the noun and after a: a small garden.
+why.de: Das Adjektiv steht vor dem Nomen und nach a: a small garden.
+
+right: I like your new shoes. | از کفش‌های جدیدت خوشم می‌آید.
+wrong: I like your news shoes.
+wrong: I like your shoes new.
+why.fa: صفت در انگلیسی s جمع نمی‌گیرد و قبل از اسم می‌آید.
+why.en: An English adjective has no plural -s and stands before the noun.
+why.de: Ein englisches Adjektiv bekommt kein Plural-s und steht vor dem Nomen.
+
+right: My brothers are tall. | برادرهایم قدبلندند.
+wrong: My brothers are talls.
+wrong: My brothers tall are.
+why.fa: صفت بعد از be می‌آید و برای جمع هم تغییر نمی‌کند.
+why.en: The adjective comes after be and does not change for the plural.
+why.de: Das Adjektiv steht nach be und ändert sich im Plural nicht.
+
+right: This cup is dirty. I need a clean one. | این فنجان کثیف است. یک فنجان تمیز لازم دارم.
+wrong: This cup is dirty. I need a clean.
+wrong: This cup is dirty. I need clean one.
+why.fa: صفت بعد از a تنها نمی‌ماند. به جای تکرار اسم one می‌گوییم: a clean one.
+why.en: After a the adjective cannot stand alone; one replaces the noun: a clean one.
+why.de: Nach a kann das Adjektiv nicht allein stehen; one ersetzt das Nomen: a clean one.
+
+right: You seem happy today. | امروز خوشحال به نظر می‌رسی.
+wrong: You seem happily today.
+wrong: You are seem happy today.
+why.fa: بعد از seem و look (به نظر رسیدن) صفت می‌آید، نه قید. فعل be هم لازم نیست.
+why.en: After seem and look comes an adjective, not an adverb, and no extra be.
+why.de: Nach seem und look (wirken, aussehen) steht ein Adjektiv, kein Adverb, und kein be.
+
+also: I don't like this shirt. Have you got ___? | it in blue | one in blue | the blue one
+also: I need ___. | a new mobile | a new cell phone | a new mobile phone
+also: My grandparents are ___ but very active. | elderly
+also: She has ___ eyes. | pretty | lovely | gorgeous
+also: There are ___ on this street. | large houses | some big houses | some large houses
+also: These are ___ questions. | really good
+also: They live in ___. | a large house
+also: This soup ___. | is really hot | is so hot
+also: You ___. | seem tired

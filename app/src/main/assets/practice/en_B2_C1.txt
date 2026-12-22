@@ -1,0 +1,896 @@
+# en_B2_C1: what the exercises of these lessons need besides the text. Format: PracticeData.java
+
+=== en-conditional-3-mixed
+right: If we had known the way, we wouldn't have got lost. | اگر راه را بلد بودیم، گم نمی‌شدیم.
+wrong: If we have known the way, we wouldn't have got lost.
+wrong: If we had known the way, we hadn't got lost.
+why.fa: در بخش if گذشته‌ی کامل می‌آید (had known) و در بخش نتیجه would have + اسم مفعول.
+why.en: The if part takes the past perfect (had known), the result would have + past participle.
+why.de: Im if-Satz steht das past perfect (had known), in der Folge would have + Partizip.
+
+right: If I had seen you, I would have said hello. | اگر تو را دیده بودم، سلام می‌کردم.
+wrong: If I had seen you, I would of said hello.
+wrong: If I had seen you, I would have say hello.
+why.fa: بعد از would همیشه have می‌نویسیم، نه of، و بعد از آن اسم مفعول می‌آید: said.
+why.en: Write have after would, not of, and then use the past participle: said.
+why.de: Nach would schreibt man have, nicht of, und dann folgt das Partizip: said.
+
+right: If he had saved money, he would be less worried now. | اگر پول پس‌انداز کرده بود، الان کمتر نگران بود.
+wrong: If he had saved money, he will be less worried now.
+wrong: If he had saved money, he would been less worried now.
+why.fa: شرط درباره‌ی گذشته است، ولی نتیجه درباره‌ی الان. پس would + شکل ساده‌ی فعل می‌آید: would be.
+why.en: The condition is past but the result is now: would + base form, so would be.
+why.de: Die Bedingung ist vergangen, die Folge gilt jetzt: would + Grundform, also would be.
+
+right: Had she asked, we would have helped her. | اگر خواسته بود، کمکش می‌کردیم.
+wrong: Had she ask, we would have helped her.
+wrong: If had she asked, we would have helped her.
+why.fa: وقتی had اول جمله می‌آید، if حذف می‌شود و اسم مفعول می‌ماند: Had she asked.
+why.en: When had moves to the front, if disappears and the past participle stays: Had she asked.
+why.de: Steht had am Anfang, fällt if weg und das Partizip bleibt: Had she asked.
+
+right: What would you have said if he had asked you? | اگر از تو پرسیده بود، چه می‌گفتی؟
+wrong: What you would have said if he had asked you?
+wrong: What would have you said if he had asked you?
+why.fa: در سؤال فقط would قبل از فاعل می‌آید و have بعد از آن می‌ماند: would you have said.
+why.en: In the question only would goes before the subject: would you have said.
+why.de: In der Frage steht nur would vor dem Subjekt: would you have said.
+
+also: Had I known about the problem, I ___ it. | would've fixed
+also: If I had taken that job, I ___ in London now. | would live
+hint: If it ___ your help, I would have failed. | be + for, past perfect
+also: If it hadn't been for your help, I ___. | would've failed
+hint: If she weren't so shy, she ___ to him. | speak, yesterday
+also: If she weren't so shy, she ___ to him. | would've spoken
+hint: If you had told me, I ___ you. | can, help
+also: If you had told me, I ___ you. | could've helped
+also: She ___ if she had studied more. | would've passed
+also: We ___ if our best player hadn't been injured. | might've won | could have won | could've won
+hint: What would you ___ if you had lost your passport? | do, past
+hint: ___ about the problem, I would have fixed it. | know, without "if"
+
+=== en-wish
+right: I wish I had a garden. | کاش باغچه داشتم.
+wrong: I wish I have a garden.
+wrong: I wish I will have a garden.
+why.fa: برای آرزویی که الان واقعی نیست، بعد از wish گذشته‌ی ساده می‌آید: had.
+why.en: For something that is not true now, wish is followed by the past: had.
+why.de: Für etwas, das jetzt nicht so ist, steht nach wish die Vergangenheit: had.
+
+right: I wish I hadn't said that. | کاش این حرف را نزده بودم.
+wrong: I wish I didn't said that.
+wrong: I wish I haven't said that.
+why.fa: برای پشیمانی از گذشته، wish + had(n't) + اسم مفعول می‌گوییم.
+why.en: For regret about the past use wish + had(n't) + past participle.
+why.de: Reue über Vergangenes: wish + had(n't) + Partizip.
+
+right: I wish the neighbours would turn the music down. | کاش همسایه‌ها صدای موسیقی را کم کنند.
+wrong: I wish the neighbours will turn the music down.
+wrong: I wish the neighbours would to turn the music down.
+why.fa: وقتی می‌خواهیم کس دیگری کاری بکند، wish + would + شکل ساده‌ی فعل می‌گوییم.
+why.en: When you want someone else to do something: wish + would + base form.
+why.de: Wenn ein anderer etwas tun soll: wish + would + Grundform.
+
+right: It's time we left. | دیگر وقتش است برویم.
+wrong: It's time we will leave.
+wrong: It's time we leaving.
+why.fa: بعد از It's time + فاعل، فعل گذشته می‌آید، با اینکه منظور الان است: left.
+why.en: After It's time + subject the verb is in the past, although it means now: left.
+why.de: Nach It's time + Subjekt steht die Vergangenheit, obwohl jetzt gemeint ist: left.
+
+right: I'd rather you came tomorrow. | ترجیح می‌دهم فردا بیایی.
+wrong: I'd rather you to come tomorrow.
+wrong: I'd rather you will come tomorrow.
+why.fa: بعد از I'd rather + یک نفر دیگر، فعل گذشته می‌آید: came.
+why.en: After I'd rather + another person, use the past form: came.
+why.de: Nach I'd rather + einer anderen Person steht die Vergangenheitsform: came.
+
+hint: I wish I ___ German fluently. | can, speak
+also: I wish I ___ a bit taller. | was
+hint: I wish it ___ raining. | stop
+hint: I wish you ___ to me. | listen, now
+also: I wish you ___ to me. | listened
+hint: I'd rather you ___ anyone. | not, tell
+also: I'd rather you ___ anyone. | not tell
+
+=== en-modals-past
+right: You should have told me earlier. | باید زودتر به من می‌گفتی.
+wrong: You should told me earlier.
+wrong: You should have tell me earlier.
+why.fa: برای انتقاد درباره‌ی گذشته should + have + اسم مفعول (told) می‌گوییم.
+why.en: For criticism about the past use should + have + past participle (told).
+why.de: Für Kritik an Vergangenem: should + have + Partizip (told).
+
+right: She must have forgotten our meeting. | حتماً قرارمان را فراموش کرده است.
+wrong: She must forgot our meeting.
+wrong: She must had forgotten our meeting.
+why.fa: بعد از must همیشه have می‌آید، نه had، و بعد از آن اسم مفعول.
+why.en: After must it is have, not had, followed by the past participle.
+why.de: Nach must steht have, nicht had, und danach das Partizip.
+
+right: I could have helped you yesterday. | دیروز می‌توانستم کمکت کنم.
+wrong: I could of helped you yesterday.
+wrong: I could have help you yesterday.
+why.fa: در گفتار could've شبیه could of شنیده می‌شود، ولی شکل درست could have helped است.
+why.en: could've sounds like "could of", but the correct form is could have helped.
+why.de: could've klingt wie „could of“, richtig ist aber could have helped.
+
+right: You needn't have brought any food. | لازم نبود غذا بیاوری.
+wrong: You needn't have bring any food.
+wrong: You needn't to have brought any food.
+why.fa: برای کاری که انجام شد ولی لازم نبود، needn't + have + اسم مفعول می‌گوییم، بدون to.
+why.en: For something done but not necessary: needn't + have + past participle, without to.
+why.de: Für etwas, das unnötig war: needn't + have + Partizip, ohne to.
+
+right: Where could he have gone? | کجا ممکن است رفته باشد؟
+wrong: Where he could have gone?
+wrong: Where could have he gone?
+why.fa: در سؤال فقط could قبل از فاعل می‌آید و have بعد از فاعل می‌ماند: could he have.
+why.en: In a question only could goes before the subject; have comes after it: could he have.
+why.de: In der Frage steht nur could vor dem Subjekt, have kommt danach: could he have.
+
+also: He ___ so quickly. | couldn't have finished
+also: I ___ to you. | should've listened | ought to have listened
+hint: I ___, but I was ill. | come
+also: I ___, but I was ill. | would've come
+also: She ___ already. | must've left
+also: The streets are wet – it ___ last night. | must've rained | must have been raining | must've been raining
+also: They ___ lost. | might've got | may have got | could have got | could've got | might have gotten | may have gotten | could have gotten
+also: We ___ a taxi, but we walked. | could've taken
+hint: You ___ for me. | need, wait
+also: You ___ for me. | didn't need to wait | did not need to wait
+also: You ___ that to her. | ought not to have said | oughtn't to have said
+
+=== en-future-continuous-perfect
+right: This time tomorrow I'll be lying on the beach. | فردا همین موقع در ساحل دراز کشیده‌ام.
+wrong: This time tomorrow I'll lying on the beach.
+wrong: This time tomorrow I'll be lie on the beach.
+why.fa: برای کاری که در لحظه‌ای از آینده در جریان است، will be + ‎-ing‎ می‌گوییم.
+why.en: An action in progress at a future moment is will be + -ing.
+why.de: Eine Handlung, die in der Zukunft gerade läuft: will be + -ing.
+
+right: By midnight we'll have arrived. | تا نیمه‌شب رسیده‌ایم.
+wrong: By midnight we'll have arrive.
+wrong: By midnight we'll had arrived.
+why.fa: برای کاری که تا زمانی در آینده تمام شده است، will have + اسم مفعول می‌گوییم.
+why.en: An action finished before a future time is will have + past participle.
+why.de: Eine Handlung, die bis dahin fertig ist: will have + Partizip.
+
+right: When you arrive, I'll have cleaned the kitchen. | وقتی تو برسی، آشپزخانه را تمیز کرده‌ام.
+wrong: When you will arrive, I'll have cleaned the kitchen.
+wrong: When you arriving, I'll have cleaned the kitchen.
+why.fa: بعد از when برای آینده حال ساده می‌آید، نه will: when you arrive.
+why.en: After when, use the present simple for the future, not will: when you arrive.
+why.de: Nach when steht für die Zukunft das present simple, nicht will: when you arrive.
+
+right: Will you be using the car tonight? | امشب ماشین را لازم داری؟
+wrong: Will you using the car tonight?
+wrong: Will be you using the car tonight?
+why.fa: در سؤال فقط will قبل از فاعل می‌آید و be بعد از فاعل می‌ماند: will you be using.
+why.en: In the question only will goes before the subject, and be stays: will you be using.
+why.de: In der Frage steht nur will vor dem Subjekt, und be bleibt: will you be using.
+
+right: In June we'll have been married for ten years. | ماه ژوئن ده سال می‌شود که ازدواج کرده‌ایم.
+wrong: In June we'll have be married for ten years.
+wrong: In June we'll had been married for ten years.
+why.fa: بعد از will have اسم مفعولِ be می‌آید: will have been.
+why.en: will have is followed by the past participle of be: will have been.
+why.de: Nach will have steht das Partizip von be: will have been.
+
+hint: At 8 tomorrow ___ on the plane. | "I", sit, future continuous
+hint: By the end of the year, ___ enough money. | we, save, future perfect
+hint: By the time you arrive, ___ dinner. | "I", cook, future perfect
+hint: Don't call at seven – ___ dinner. | we, have, future continuous
+hint: Don't call him now – ___. | he, sleep, future continuous
+hint: She ___ the report by Friday. | finish, future perfect
+hint: Will the film ___ by the time we get there? | start, future perfect
+hint: Will you ___ to the meeting? | come, future continuous
+hint: ___ the post office anyway, so I can post it. | "I", pass, future continuous
+
+=== en-causative
+right: I need to get my watch repaired. | باید ساعتم را بدهم تعمیر کنند.
+wrong: I need to get my watch repairing.
+wrong: I need to get repaired my watch.
+why.fa: ترتیب این است: get + چیز + اسم مفعول: my watch repaired.
+why.en: The order is get + thing + past participle: my watch repaired.
+why.de: Die Reihenfolge ist get + Sache + Partizip: my watch repaired.
+
+right: She had her hair dyed red. | داد موهایش را قرمز رنگ کردند.
+wrong: She had her hair dye red.
+wrong: She had her hair been dyed red.
+why.fa: کس دیگری مو را رنگ می‌کند، پس بعد از her hair اسم مفعول می‌آید: dyed.
+why.en: Someone else colours the hair, so her hair is followed by the past participle: dyed.
+why.de: Jemand anderes färbt die Haare, deshalb steht nach her hair das Partizip: dyed.
+
+right: The boss made us work on Sunday. | رئیس وادارمان کرد یکشنبه کار کنیم.
+wrong: The boss made us to work on Sunday.
+wrong: The boss made us working on Sunday.
+why.fa: بعد از make + شخص، شکل ساده‌ی فعل بدون to می‌آید: made us work.
+why.en: make + person is followed by the base form without to: made us work.
+why.de: Nach make + Person steht die Grundform ohne to: made us work.
+
+right: I got my sister to drive me home. | خواهرم را راضی کردم مرا با ماشین به خانه برساند.
+wrong: I got my sister drive me home.
+wrong: I got my sister that she drives me home.
+why.fa: فعل get مثل make و have نیست و بعد از شخص to می‌گیرد: got her to drive.
+why.en: Unlike make and have, get + person needs to: got her to drive.
+why.de: Anders als bei make und have braucht get + Person ein to: got her to drive.
+
+right: Dad let me use his car. | بابا گذاشت از ماشینش استفاده کنم.
+wrong: Dad let me to use his car.
+wrong: Dad let me using his car.
+why.fa: بعد از let + شخص هم شکل ساده‌ی فعل بدون to می‌آید: let me use.
+why.en: let + person also takes the base form without to: let me use.
+why.de: Auch nach let + Person steht die Grundform ohne to: let me use.
+
+hint: I'll ___ my secretary send you the details. | = ask her to do it
+also: I'm going to have my eyes ___. | checked | examined
+also: Where do you ___ your hair cut? | have
+also: You should ___ that tooth checked by a dentist. | have
+also: You should get that tooth ___ by a dentist. | examined | looked at | seen | checked out
+
+=== en-linking-contrast
+right: Although the test was hard, everyone passed. | با اینکه امتحان سخت بود، همه قبول شدند.
+wrong: Although the test was hard, but everyone passed.
+wrong: Despite the test was hard, everyone passed.
+why.fa: کلمه‌ی although خودش تضاد را نشان می‌دهد و but نمی‌خواهد. بعد از despite هم جمله نمی‌آید.
+why.en: although already shows the contrast, so no but; despite cannot be followed by a clause.
+why.de: although zeigt den Gegensatz schon, also kein but; nach despite steht kein ganzer Satz.
+
+right: Despite the cold, the children played outside. | با وجود سرما، بچه‌ها بیرون بازی کردند.
+wrong: Despite of the cold, the children played outside.
+wrong: In spite the cold, the children played outside.
+why.fa: کلمه‌ی despite بدون of می‌آید، ولی in spite of کلمه‌ی of دارد.
+why.en: It is either despite without of, or in spite of with of.
+why.de: Entweder despite ohne of oder in spite of mit of.
+
+right: In spite of being late, he didn't hurry. | با اینکه دیرش شده بود، عجله نکرد.
+wrong: In spite of he was late, he didn't hurry.
+wrong: In spite of be late, he didn't hurry.
+why.fa: بعد از in spite of اسم یا فعل ‎-ing‎ می‌آید، نه جمله‌ی کامل: being late.
+why.en: in spite of is followed by a noun or -ing, not by a full clause: being late.
+why.de: Nach in spite of steht ein Nomen oder -ing, kein ganzer Satz: being late.
+
+right: The shop is small. However, it has everything. | مغازه کوچک است. با این حال، همه‌چیز دارد.
+wrong: The shop is small. Despite, it has everything.
+wrong: The shop is small. Whereas, it has everything.
+why.fa: برای شروع جمله‌ی تازه با تضاد، however و ویرگول می‌آوریم. بعد از despite باید اسم بیاید.
+why.en: To start a new contrasting sentence use however + comma; despite needs a noun.
+why.de: Einen neuen Satz mit Gegensatz beginnt man mit however + Komma; despite braucht ein Nomen.
+
+right: The match was cancelled because of the storm. | مسابقه به خاطر طوفان لغو شد.
+wrong: The match was cancelled because of there was a storm.
+wrong: The match was cancelled due the storm.
+why.fa: قبل از اسم because of یا due to می‌آید و قبل از جمله فقط because.
+why.en: Before a noun use because of or due to; before a clause use because alone.
+why.de: Vor einem Nomen steht because of oder due to, vor einem Satz nur because.
+
+also: He missed the deadline. ___, he lost the contract. | Therefore | Consequently | As a consequence | Thus | So | Hence
+also: My brother loves sport, ___ I prefer reading. | while | whilst
+also: The flight was cancelled ___ bad weather. | because of | owing to | on account of
+also: The hotel was lovely. The food was disappointing, ___. | however
+also: The plan was good. ___, it was too expensive. | Nevertheless | Nonetheless | Still | Even so
+also: ___ I was exhausted, I couldn't sleep. | Although | Though | Despite the fact that | In spite of the fact that
+also: ___ feeling ill, she went to work. | Despite
+also: ___ he's rich, he isn't happy. | Though | Even though
+also: ___ the traffic, we arrived on time. | In spite of
+
+=== en-future-in-past
+right: I was going to buy bread, but the shop was closed. | می‌خواستم نان بخرم، ولی مغازه بسته بود.
+wrong: I was going to bought bread, but the shop was closed.
+wrong: I was going buy bread, but the shop was closed.
+why.fa: برای قصدی که در گذشته داشتیم، was going to + شکل ساده‌ی فعل می‌گوییم.
+why.en: For a past intention use was going to + base form.
+why.de: Für eine Absicht in der Vergangenheit: was going to + Grundform.
+
+right: She said she would phone me later. | گفت بعداً به من زنگ می‌زند.
+wrong: She said she would phoned me later.
+wrong: She said she would to phone me later.
+why.fa: آینده را از دید گذشته با would + شکل ساده‌ی فعل می‌گوییم، بدون to.
+why.en: The future seen from the past is would + base form, without to.
+why.de: Zukunft aus Sicht der Vergangenheit: would + Grundform ohne to.
+
+right: I was about to call you. | همین الان می‌خواستم به تو زنگ بزنم.
+wrong: I was about to calling you.
+wrong: I was about call you.
+why.fa: بعد از was about to شکل ساده‌ی فعل می‌آید، نه ‎-ing‎: about to call.
+why.en: was about to is followed by the base form, not -ing: about to call.
+why.de: Nach was about to steht die Grundform, nicht -ing: about to call.
+
+right: The bus was supposed to come at ten. | قرار بود اتوبوس ساعت ده بیاید.
+wrong: The bus supposed to come at ten.
+wrong: The bus was suppose to came at ten.
+why.fa: «قرار بود» was supposed to + شکل ساده‌ی فعل است و was حذف نمی‌شود.
+why.en: The pattern is was supposed to + base form; was cannot be left out.
+why.de: Die Form ist was supposed to + Grundform; was darf nicht fehlen.
+
+right: We were flying home the next day, so we packed. | روز بعد به خانه پرواز داشتیم، برای همین چمدان‌ها را بستیم.
+wrong: We were fly home the next day, so we packed.
+wrong: We were to flying home the next day, so we packed.
+why.fa: برنامه‌ی قطعی را از دید گذشته با were + ‎-ing‎ می‌گوییم.
+why.en: A fixed plan seen from the past is were + -ing.
+why.de: Ein fester Plan aus Sicht der Vergangenheit: were + -ing.
+
+also: I knew the exam ___ difficult. | was going to be
+also: It looked as if it ___ rain, so we stayed in. | were going to
+also: Nobody knew then that he ___ become president. | was going to
+hint: She promised she ___ me the photos. | send
+hint: They told us the work ___ by May. | finish, passive
+also: They told us the work ___ by May. | was going to be finished
+hint: We ___ go to bed when someone knocked at the door. | be, about
+also: We ___ go to bed when someone knocked at the door. | were just about to
+also: We ___ the next morning, so we packed our bags. | were going to leave | would be leaving | were to leave
+
+=== en-passive-advanced
+right: My bike got stolen last week. | هفته‌ی پیش دوچرخه‌ام را دزدیدند.
+wrong: My bike got steal last week.
+wrong: My bike got stealing last week.
+why.fa: در مجهول با get هم اسم مفعول لازم است: got stolen.
+why.en: The passive with get also needs the past participle: got stolen.
+why.de: Auch das Passiv mit get braucht das Partizip: got stolen.
+
+right: The car needs washing. | ماشین شستن لازم دارد.
+wrong: The car needs to washing.
+wrong: The car needs be washed.
+why.fa: بعد از need یا ‎-ing‎ می‌آید یا to be + اسم مفعول: needs washing / needs to be washed.
+why.en: Either need + -ing or need + to be + participle: needs washing / needs to be washed.
+why.de: Entweder need + -ing oder need + to be + Partizip: needs washing / needs to be washed.
+
+right: Nobody likes being laughed at. | هیچ‌کس دوست ندارد به او بخندند.
+wrong: Nobody likes being laughing at.
+wrong: Nobody likes be laughed at.
+why.fa: بعد از like، مجهول به شکل being + اسم مفعول می‌آید: being laughed at.
+why.en: After like the passive is being + past participle: being laughed at.
+why.de: Nach like lautet das Passiv being + Partizip: being laughed at.
+
+right: There is a lot of work to be done. | هنوز خیلی کار مانده که باید انجام شود.
+wrong: There is a lot of work to be do.
+wrong: There is a lot of work to being done.
+why.fa: مصدر مجهول را با to be + اسم مفعول می‌سازیم: to be done.
+why.en: The passive infinitive is to be + past participle: to be done.
+why.de: Der Infinitiv Passiv ist to be + Partizip: to be done.
+
+right: The accident happened at night. | تصادف شب اتفاق افتاد.
+wrong: The accident was happened at night.
+wrong: The accident has been happened at night.
+why.fa: فعل happen مفعول ندارد، پس مجهول نمی‌شود: happened.
+why.en: happen has no object, so it cannot be passive: happened.
+why.de: happen hat kein Objekt und kann deshalb nicht im Passiv stehen: happened.
+
+hint: Be careful or you'll ___. | hurt, passive
+also: Be careful or you'll ___. | be hurt | hurt yourself
+hint: He ___ cheating in the exam. | get, catch
+also: I hate ___ when I'm working. | to be interrupted | getting interrupted
+hint: My wallet ___ on the bus. | get, steal
+also: She expects ___ next year. | to get promoted
+hint: The report ___ by Friday. | must, finish
+hint: The windows ___. | need, clean
+also: The windows ___. | need to be cleaned
+hint: They ___ in Shiraz last spring. | get, marry
+
+=== en-emphatic-do
+right: She does speak Persian, just not very well. | فارسی که بلد است، فقط نه خیلی خوب.
+wrong: She does speaks Persian, just not very well.
+wrong: She do speaks Persian, just not very well.
+why.fa: پسوند ‎-s‎ فقط به does اضافه می‌شود و فعل اصلی ساده می‌ماند: does speak.
+why.en: Only does carries the -s; the main verb stays in the base form: does speak.
+why.de: Nur does trägt das -s; das Vollverb bleibt in der Grundform: does speak.
+
+right: I did lock the door, I'm sure! | مطمئنم که در را قفل کردم!
+wrong: I did locked the door, I'm sure!
+wrong: I did to lock the door, I'm sure!
+why.fa: کلمه‌ی did خودش گذشته را نشان می‌دهد، پس بعد از آن شکل ساده‌ی فعل می‌آید: did lock.
+why.en: did already shows the past; the base form follows: did lock.
+why.de: did zeigt schon die Vergangenheit; danach steht die Grundform: did lock.
+
+right: Do come in and have some tea. | بفرمایید تو و چای بخورید.
+wrong: Does come in and have some tea.
+wrong: Do to come in and have some tea.
+why.fa: برای دعوت گرم، در جمله‌ی امری do + شکل ساده‌ی فعل می‌گوییم: Do come in.
+why.en: For a warm invitation use do + base form in the imperative: Do come in.
+why.de: Für eine herzliche Einladung steht im Imperativ do + Grundform: Do come in.
+
+right: But I can drive! | ولی من که رانندگی بلدم!
+wrong: But I do can drive!
+wrong: But I can do drive!
+why.fa: فعل‌های مُدال do تأکیدی نمی‌گیرند. فقط خود can را با تکیه می‌گوییم.
+why.en: Modal verbs do not take emphatic do; you simply stress can.
+why.de: Modalverben stehen nicht mit betontem do; man betont einfach can.
+
+right: What on earth is that noise? | این دیگر چه صدایی است؟
+wrong: What on the earth is that noise?
+wrong: What in earth is that noise?
+why.fa: عبارت what on earth ثابت است و the ندارد.
+why.en: This is a fixed phrase without the: what on earth.
+why.de: Das ist eine feste Wendung ohne the: what on earth.
+
+hint: "You never help me." – "That's not true. I ___ you yesterday!" | help, do
+hint: He ___ a bit tired today. | seem, do
+hint: I ___ you'll be able to come to the party. | hope, do
+hint: I ___ your new haircut – it really suits you. | like, do
+hint: I didn't see the whole match, but I ___ the goal. | see, do
+hint: She ___ hard, but she never gets promoted. | work, do
+hint: ___ down and make yourself at home. | sit, do
+also: I don't like horror films ___. | in the least
+also: This is ___ place where we first met. | the exact | exactly the
+also: What ___ are you doing? | in the world | the hell | the heck
+
+=== en-discourse-markers
+right: By the way, where did you buy that jacket? | راستی، آن کت را از کجا خریدی؟
+wrong: By way, where did you buy that jacket?
+wrong: In the way, where did you buy that jacket?
+why.fa: برای عوض کردن موضوع، عبارت ثابت by the way را می‌گوییم.
+why.en: The fixed phrase for changing the subject is by the way.
+why.de: Die feste Wendung für einen Themenwechsel ist by the way.
+
+right: As a matter of fact, I've never been there. | راستش، من هیچ‌وقت آنجا نبوده‌ام.
+wrong: As the matter of fact, I've never been there.
+wrong: As matter of fact, I've never been there.
+why.fa: این عبارت ثابت است و همیشه a دارد: as a matter of fact.
+why.en: The phrase is fixed and has a: as a matter of fact.
+why.de: Die Wendung ist fest und enthält a: as a matter of fact.
+
+right: To be honest, I forgot your birthday. | راستش را بخواهی، تولدت را فراموش کردم.
+wrong: To being honest, I forgot your birthday.
+wrong: To be honesty, I forgot your birthday.
+why.fa: در این عبارت بعد از to be صفت می‌آید. کلمه‌ی honest صفت است، ولی honesty اسم است.
+why.en: The phrase is to be + adjective: honest is the adjective, honesty is the noun.
+why.de: Die Wendung ist to be + Adjektiv: honest ist das Adjektiv, honesty das Nomen.
+
+right: The flat is small. On the other hand, it's cheap. | آپارتمان کوچک است. از طرف دیگر، ارزان هم هست.
+wrong: The flat is small. In the other hand, it's cheap.
+wrong: The flat is small. On other hand, it's cheap.
+why.fa: برای جنبه‌ی دیگر موضوع on the other hand می‌گوییم و on و the هر دو لازم‌اند.
+why.en: For the other side of the matter it is on the other hand, with on and the.
+why.de: Für die andere Seite sagt man on the other hand, mit on und the.
+
+right: "Are you tired?" – "On the contrary, I feel great." | «خسته‌ای؟» – «برعکس، حالم عالی است.»
+wrong: "Are you tired?" – "In the contrary, I feel great."
+wrong: "Are you tired?" – "On contrary, I feel great."
+why.fa: «برعکس» on the contrary است و on و the هر دو لازم‌اند.
+why.en: The fixed phrase is on the contrary; both on and the are needed.
+why.de: Die feste Wendung ist on the contrary; on und the sind beide nötig.
+
+also: "Was the exam difficult?" – "___, it was really easy." | Quite the opposite | Quite the contrary
+also: The hotel was a bit noisy. ___, it was very cheap. | Still | However | That said | Having said that | Then again | On the other hand
+also: The plan is cheap. ___, it can be done quickly. | Moreover | In addition | Besides | What's more | Also | Additionally
+hint: ___, I didn't really enjoy the party. | honest
+also: ___, I didn't really enjoy the party. | Honestly | In all honesty
+also: ___, I don't eat meat any more. | In fact | As a matter of fact | To be honest | To tell the truth | To tell you the truth
+also: ___, have you heard from Sara? | Incidentally
+also: ___, it's getting late – I'd better go home. | Anyhow | In any case
+
+=== en-ellipsis-substitution
+right: "Is Sara at home?" – "I think so." | «سارا خانه است؟» – «فکر می‌کنم بله.»
+wrong: "Is Sara at home?" – "I think it."
+why.fa: کلمه‌ی so جای کل جمله را می‌گیرد، پس «فکر می‌کنم بله» می‌شود I think so.
+why.en: so stands for the whole statement "she is at home": I think so.
+why.de: so ersetzt die ganze Aussage „sie ist zu Hause“: I think so.
+
+right: "Is the shop closed?" – "I hope not." | «مغازه بسته است؟» – «امیدوارم نباشد.»
+wrong: "Is the shop closed?" – "I don't hope so."
+wrong: "Is the shop closed?" – "I hope no."
+why.fa: منفی I hope so می‌شود I hope not. خود فعل hope منفی نمی‌شود.
+why.en: The negative of I hope so is I hope not; hope itself is not made negative.
+why.de: Das Gegenteil von I hope so ist I hope not; hope selbst wird nicht verneint.
+
+right: "I can't swim." – "Neither can I." | «من شنا بلد نیستم.» – «من هم بلد نیستم.»
+wrong: "I can't swim." – "Neither I can."
+wrong: "I can't swim." – "Neither can't I."
+why.fa: کلمه‌ی neither خودش منفی است و بعد از آن اول فعل کمکی می‌آید: neither can I.
+why.en: neither is already negative, and the auxiliary comes before the subject: neither can I.
+why.de: neither ist schon verneint, und das Hilfsverb steht vor dem Subjekt: neither can I.
+
+right: My phone is broken. I need a new one. | گوشی‌ام خراب شده است. یک گوشی نو لازم دارم.
+wrong: My phone is broken. I need a new.
+wrong: My phone is broken. I need one new.
+why.fa: در انگلیسی صفت به‌تنهایی کافی نیست. کلمه‌ی one جای phone را می‌گیرد: a new one.
+why.en: The adjective cannot stand alone here; one replaces phone: a new one.
+why.de: Das Adjektiv kann hier nicht allein stehen; one ersetzt phone: a new one.
+
+right: "I love tea." – "So do I." | «من عاشق چایم.» – «من هم همین‌طور.»
+wrong: "I love tea." – "So am I."
+wrong: "I love tea." – "So love I."
+why.fa: فعل جمله‌ی اول love است، پس فعل کمکی جواب do می‌شود، نه am.
+why.en: The verb in the first sentence is love, so the reply uses do, not am.
+why.de: Das Verb im ersten Satz ist love, deshalb steht in der Antwort do, nicht am.
+
+also: "I didn't enjoy the film." – "___." | Nor did I | I didn't either | Me neither
+also: "I'm really hungry." – "___." | I am too | Me too
+also: "Is it going to rain?" – "I ___." | hope it doesn't | hope it won't
+also: "Will the shops be open tomorrow?" – "I ___." | believe so | guess so | expect so
+hint: These shoes are more comfortable than my old ___. | instead of "shoes"
+hint: This cup is dirty – could I have a clean ___? | instead of "cup"
+also: Visitors were asked to leave their bags at the entrance, and most ___. | did
+
+=== en-past-perfect-continuous
+right: I was tired because I had been running. | خسته بودم، چون دویده بودم.
+wrong: I was tired because I had been run.
+wrong: I was tired because I had being running.
+why.fa: این زمان را با had been + ‎-ing‎ می‌سازیم: had been running.
+why.en: The past perfect continuous is had been + -ing: had been running.
+why.de: Das past perfect continuous ist had been + -ing: had been running.
+
+right: She had been teaching for ten years before she retired. | قبل از بازنشستگی ده سال معلمی کرده بود.
+wrong: She has been teaching for ten years before she retired.
+wrong: She had been teach for ten years before she retired.
+why.fa: این کار تا لحظه‌ای در گذشته (بازنشستگی) ادامه داشت، پس had لازم است، نه has.
+why.en: The teaching went on up to a point in the past (retirement), so you need had, not has.
+why.de: Das Unterrichten dauerte bis zu einem Punkt in der Vergangenheit, deshalb had, nicht has.
+
+right: I had known him for years before we became friends. | سال‌ها بود می‌شناختمش که با هم دوست شدیم.
+wrong: I had been knowing him for years before we became friends.
+wrong: I had been known him for years before we became friends.
+why.fa: فعل know حالت را نشان می‌دهد و شکل ‎-ing‎ نمی‌گیرد: had known.
+why.en: know describes a state, so it has no -ing form here: had known.
+why.de: know beschreibt einen Zustand und steht deshalb nicht in der -ing-Form: had known.
+
+right: Had you been waiting long when I arrived? | وقتی رسیدم، خیلی وقت بود منتظر بودی؟
+wrong: Had been you waiting long when I arrived?
+wrong: Did you had been waiting long when I arrived?
+why.fa: در سؤال فقط had قبل از فاعل می‌آید و did لازم نیست: had you been waiting.
+why.en: In the question only had goes before the subject, without did: had you been waiting.
+why.de: In der Frage steht nur had vor dem Subjekt, ohne did: had you been waiting.
+
+right: They hadn't been sleeping well for weeks. | چند هفته بود که خوب نمی‌خوابیدند.
+wrong: They hadn't been slept well for weeks.
+wrong: They didn't had been sleeping well for weeks.
+why.fa: این زمان را با hadn't منفی می‌کنیم و فعل ‎-ing‎ می‌گیرد: hadn't been sleeping.
+why.en: The negative is hadn't, and the verb takes -ing: hadn't been sleeping.
+why.de: Die Verneinung ist hadn't, und das Verb steht mit -ing: hadn't been sleeping.
+
+hint: He said he ___ late. | work, continuous
+also: He said he ___ late. | was working
+hint: His eyes were red – he ___. | cry, continuous
+hint: How long had you ___ there before you moved? | live, continuous
+hint: I ___ for an hour when the bus finally came. | wait, continuous
+hint: I ___ well, so I went to the doctor. | not, sleep, continuous
+also: I ___ well, so I went to the doctor. | wasn't sleeping | was not sleeping
+hint: She ___ German for two years before she moved to Berlin. | learn, continuous
+hint: She was tired because she ___ all day. | work, continuous
+hint: The ground was wet. It ___. | rain, continuous
+hint: We ___ for six hours, so we stopped for a rest. | drive, continuous
+
+=== en-if-alternatives
+right: The plants will die unless you water them. | گیاه‌ها خشک می‌شوند، مگر اینکه به آن‌ها آب بدهی.
+wrong: The plants will die unless you don't water them.
+wrong: The plants will die unless you watering them.
+why.fa: کلمه‌ی unless خودش منفی است، پس don't نمی‌خواهد. فعل حال ساده می‌آید: you water.
+why.en: unless already means "if … not", so no don't; the present simple follows: you water.
+why.de: unless heißt schon „wenn … nicht“, also kein don't; es folgt das present simple: you water.
+
+right: Take a jacket in case it gets cold. | یک کاپشن بردار. شاید هوا سرد شود.
+wrong: Take a jacket in case it will get cold.
+wrong: Take a jacket in case of it gets cold.
+why.fa: بعد از in case جمله‌ای با حال ساده می‌آید، بدون will و بدون of.
+why.en: in case is followed by a clause in the present simple, without will and without of.
+why.de: Nach in case folgt ein Satz im present simple, ohne will und ohne of.
+
+right: You can stay as long as you're quiet. | می‌توانی بمانی، به شرطی که ساکت باشی.
+wrong: You can stay as long you're quiet.
+wrong: You can stay as long that you're quiet.
+why.fa: «به شرطی که» as long as است و هر دو as لازم‌اند.
+why.en: The connector meaning "on condition that" is as long as, with both words as.
+why.de: Der Ausdruck für „unter der Bedingung, dass“ ist as long as, mit beiden as.
+
+right: Write it down, otherwise you'll forget it. | یادداشتش کن، وگرنه یادت می‌رود.
+wrong: Write it down, otherwise you forgetting it.
+wrong: Write it down, otherwise that you'll forget it.
+why.fa: «وگرنه» otherwise است و بلافاصله بعد از آن جمله‌ی عادی می‌آید.
+why.en: "If not" is otherwise, and a normal sentence follows directly.
+why.de: „Wenn nicht“ heißt hier otherwise, und danach folgt direkt ein normaler Satz.
+
+right: Even if you run, you won't catch the bus. | حتی اگر بدوی هم به اتوبوس نمی‌رسی.
+wrong: Even you run, you won't catch the bus.
+wrong: Even if you running, you won't catch the bus.
+why.fa: «حتی اگر» even if است. کلمه‌ی even به‌تنهایی جمله‌ی شرطی نمی‌سازد.
+why.en: The connector is even if; even alone cannot introduce a condition.
+why.de: Man braucht even if; even allein kann keine Bedingung einleiten.
+
+also: Hurry up, ___ we'll miss the train. | or | or else
+also: You can borrow my laptop ___ you're careful with it. | so long as | provided | provided that | providing | providing that | on condition that
+also: ___ nobody comes to the party? | Suppose | Supposing
+hint: ___ the weather is good, the match will start at three. | = on condition that
+also: ___ the weather is good, the match will start at three. | Provided | Providing | Providing that | As long as | So long as
+hint: ___ you won the lottery, what would you do first? | = imagine that
+also: ___ you won the lottery, what would you do first? | Suppose | Supposing that | Suppose that | Say
+
+=== en-comparison-advanced
+right: The older I get, the happier I am. | هرچه سنم بالاتر می‌رود، شادتر می‌شوم.
+wrong: Older I get, happier I am.
+wrong: The more old I get, the happier I am.
+why.fa: هر دو بخش the + صفت تفضیلی می‌خواهند و تفضیلی old می‌شود older.
+why.en: Both parts need the + comparative, and the comparative of old is older.
+why.de: Beide Teile brauchen the + Komparativ, und der Komparativ von old ist older.
+
+right: This bag is much heavier than mine. | این کیف خیلی از کیف من سنگین‌تر است.
+wrong: This bag is very heavier than mine.
+wrong: This bag is much more heavier than mine.
+why.fa: قبل از صفت تفضیلی much می‌آید، نه very. کلمه‌ی heavier خودش تفضیلی است و more نمی‌خواهد.
+why.en: Use much, not very, before a comparative; and heavier needs no more.
+why.de: Vor einem Komparativ steht much, nicht very, und heavier braucht kein more.
+
+right: Her house is twice as big as ours. | خانه‌ی او دو برابر خانه‌ی ماست.
+wrong: Her house is twice as big than ours.
+wrong: Her house is twice big as ours.
+why.fa: «دو برابرِ» را با twice + as + صفت + as می‌گوییم.
+why.en: The pattern is twice + as + adjective + as.
+why.de: Das Muster ist twice + as + Adjektiv + as.
+
+right: It's getting colder and colder. | هوا روزبه‌روز سردتر می‌شود.
+wrong: It's getting cold and colder.
+wrong: It's getting more colder and colder.
+why.fa: برای تغییری که ادامه دارد، صفت تفضیلی را دو بار می‌آوریم: colder and colder.
+why.en: For a steady change repeat the comparative twice: colder and colder.
+why.de: Für eine ständige Veränderung wiederholt man den Komparativ: colder and colder.
+
+right: My coat is the same colour as yours. | پالتوی من هم‌رنگ پالتوی توست.
+wrong: My coat is the same colour than yours.
+wrong: My coat is same colour as yours.
+why.fa: این ساختار ثابت است و the و as هر دو لازم‌اند: the same … as.
+why.en: The pattern is fixed: the same … as, with the and as.
+why.de: Das Muster ist fest: the same … as, mit the und as.
+
+also: English is becoming ___ important. | increasingly | ever more
+hint: The days are getting ___. | short + and + short
+hint: The less you worry, ___ you'll be. | happy
+hint: ___ you worry, the happier you'll be. | little
+hint: The more you practise, ___ you get. | good
+hint: The sooner, ___. | good
+hint: ___, the better. | soon
+also: The train is ___ comfortable than the bus. | much more | a lot more | way more | considerably more
+
+=== en-wh-ever
+right: However late it is, he always calls his mother. | هر قدر هم دیر باشد، همیشه به مادرش زنگ می‌زند.
+wrong: However it is late, he always calls his mother.
+wrong: However late is it, he always calls his mother.
+why.fa: صفت بلافاصله بعد از however می‌آید و بعد از آن فاعل و فعل: however late it is.
+why.en: The adjective comes right after however, then subject and verb: however late it is.
+why.de: Das Adjektiv steht direkt nach however, dann Subjekt und Verb: however late it is.
+
+right: Whoever finishes first can go home. | هر کس زودتر از همه تمام کند، می‌تواند به خانه برود.
+wrong: Whoever who finishes first can go home.
+wrong: Whoever he finishes first can go home.
+why.fa: کلمه‌ی whoever خودش فاعل است، پس who یا he اضافه نمی‌کنیم.
+why.en: whoever is itself the subject, so no extra who or he is needed.
+why.de: whoever ist selbst das Subjekt, deshalb kommt kein who oder he dazu.
+
+right: No matter what she says, nobody listens. | هر چه هم بگوید، کسی گوش نمی‌دهد.
+wrong: No matter she says, nobody listens.
+wrong: No matter what does she say, nobody listens.
+why.fa: بعد از no matter کلمه‌ی پرسشی لازم است و بعد از آن ترتیب جمله خبری است: what she says.
+why.en: no matter needs a question word, followed by normal word order: what she says.
+why.de: Nach no matter braucht man ein Fragewort und die normale Wortstellung: what she says.
+
+right: You can sit wherever you like. | هر جا دوست داری، می‌توانی بنشینی.
+wrong: You can sit wherever that you like.
+wrong: You can sit wherever do you like.
+why.fa: بعد از wherever مستقیم فاعل و فعل می‌آید، بدون that و بدون do.
+why.en: wherever is followed directly by subject and verb, without that or do.
+why.de: Nach wherever folgen direkt Subjekt und Verb, ohne that und ohne do.
+
+right: Whatever you cook, the kids will eat it. | هر چه بپزی، بچه‌ها می‌خورند.
+wrong: Whatever you cook it, the kids will eat it.
+wrong: Whatever do you cook, the kids will eat it.
+why.fa: کلمه‌ی whatever مفعول cook است، پس بعد از cook کلمه‌ی it نمی‌آید. ترتیب جمله هم خبری است: you cook.
+why.en: whatever is already the object, so no it after cook; the word order is normal: you cook.
+why.de: whatever ist schon das Objekt, also kein it nach cook; die Wortstellung ist normal: you cook.
+
+also: Call me ___ you need help. | anytime | any time | when
+also: My dog follows me ___ I go. | everywhere
+also: There are two roads – take ___ is shorter. | whichever one
+also: You can have ___ you want for your birthday. | anything
+also: ___ I try, I can't open this jar. | No matter how hard | However much | No matter how much
+also: ___ I visit my grandmother, she cooks for me. | Every time | Each time | When
+also: ___ happens, I'll always be your friend. | No matter what
+also: ___ tired she is, she always reads before bed. | However
+also: ___ wins the game gets a prize. | Anyone who
+also: ___ you say, I'm not going. | Whatever
+
+=== en-participle-clauses
+right: Not having a map, we asked a policeman. | چون نقشه نداشتیم، از یک پلیس پرسیدیم.
+wrong: Don't having a map, we asked a policeman.
+wrong: Not have a map, we asked a policeman.
+why.fa: این ساختار را با not + ‎-ing‎ منفی می‌کنیم: Not having.
+why.en: The negative of this structure is not + -ing: Not having.
+why.de: Die Verneinung ist hier not + -ing: Not having.
+
+right: Having eaten, the children went out to play. | بچه‌ها غذایشان را خوردند و رفتند بیرون بازی کنند.
+wrong: Having ate, the children went out to play.
+wrong: Have eaten, the children went out to play.
+why.fa: برای کاری که قبلاً تمام شده، Having + اسم مفعول می‌گوییم: eaten.
+why.en: For an action finished earlier use Having + past participle: eaten.
+why.de: Für eine vorher beendete Handlung: Having + Partizip, also eaten.
+
+right: The cake made by my aunt was delicious. | کیکی که خاله‌ام پخته بود، خوشمزه بود.
+wrong: The cake making by my aunt was delicious.
+wrong: The cake was made by my aunt was delicious.
+why.fa: کیک پخته شده است (مجهول)، پس فقط made می‌آید. در این جمله یک was کافی است.
+why.en: The cake was made (passive), so made alone follows cake; the sentence needs only one was.
+why.de: Der Kuchen wurde gemacht (Passiv), also nur made; der Satz braucht nur ein was.
+
+right: The girl playing the piano is my cousin. | دختری که پیانو می‌زند دخترخاله‌ی من است.
+wrong: The girl plays the piano is my cousin.
+wrong: The girl is playing the piano is my cousin.
+why.fa: کلمه‌ی playing کوتاه‌شده‌ی who is playing است و who و is هر دو حذف می‌شوند.
+why.en: playing is short for who is playing; both who and is are dropped.
+why.de: playing ist die Kurzform von who is playing; who und is fallen beide weg.
+
+right: After washing the car, he took a shower. | بعد از شستن ماشین، دوش گرفت.
+wrong: After to wash the car, he took a shower.
+wrong: After wash the car, he took a shower.
+why.fa: وقتی بعد از after فاعل نمی‌آید، فعل ‎-ing‎ می‌گیرد: after washing.
+why.en: After after without a subject, the verb takes -ing: after washing.
+why.de: Nach after ohne Subjekt steht das Verb mit -ing: after washing.
+
+hint: The storm hit the coast, ___ serious damage. | cause
+hint: ___ about the accident, he refused to comment. | ask
+also: ___ about the accident, he refused to comment. | When asked
+hint: ___ in Germany for years, she speaks perfect German. | live
+hint: ___ the exam, I went for a coffee. | after, finish, -ing
+also: ___ the exam, I went for a coffee. | After having finished
+
+=== en-inversion
+right: Rarely does she eat meat. | به ندرت گوشت می‌خورد.
+wrong: Rarely she eats meat.
+wrong: Rarely does she eats meat.
+why.fa: وقتی rarely اول جمله می‌آید، ترتیب مثل سؤال است: does + فاعل + شکل ساده‌ی فعل.
+why.en: After rarely at the start, use does + subject + base form, as in a question.
+why.de: Nach rarely am Satzanfang steht wie in der Frage does + Subjekt + Grundform.
+
+right: Not only does he sing, but he also plays the guitar. | نه تنها آواز می‌خواند، بلکه گیتار هم می‌زند.
+wrong: Not only he sings, but he also plays the guitar.
+wrong: Not only sings he, but he also plays the guitar.
+why.fa: برخلاف آلمانی، اینجا فقط فعل کمکی قبل از فاعل می‌آید، پس does لازم است: does he sing.
+why.en: Only an auxiliary can move before the subject, so you need does: does he sing.
+why.de: Anders als im Deutschen rückt nur ein Hilfsverb vor, deshalb does: does he sing.
+
+right: No sooner had I closed the door than the phone rang. | تازه در را بسته بودم که تلفن زنگ زد.
+wrong: No sooner I had closed the door than the phone rang.
+wrong: No sooner had I closed the door that the phone rang.
+why.fa: بعد از no sooner فعل had قبل از فاعل می‌آید و بخش دوم با than شروع می‌شود.
+why.en: After no sooner, had comes before the subject, and the second part starts with than.
+why.de: Nach no sooner steht had vor dem Subjekt, und der zweite Teil beginnt mit than.
+
+right: Only after the exam did I relax. | تازه بعد از امتحان خیالم راحت شد.
+wrong: Only after the exam did I relaxed.
+wrong: Only after the exam relaxed I.
+why.fa: کلمه‌ی did خودش گذشته را نشان می‌دهد، پس فعل ساده می‌ماند: did I relax.
+why.en: did already shows the past, so the main verb stays in the base form: did I relax.
+why.de: did zeigt schon die Vergangenheit, deshalb steht das Verb in der Grundform: did I relax.
+
+right: Should you have any questions, please write to me. | اگر سؤالی داشتید، لطفاً برایم بنویسید.
+wrong: If should you have any questions, please write to me.
+wrong: Should you to have any questions, please write to me.
+why.fa: وقتی should اول جمله می‌آید، جای if را می‌گیرد. بعد از فاعل شکل ساده‌ی فعل می‌آید.
+why.en: should at the start replaces if, and the base form follows the subject.
+why.de: should am Anfang ersetzt if, und nach dem Subjekt steht die Grundform.
+
+hint: ___ closed her eyes when the baby started crying. | hardly, have
+hint: ___ eaten such delicious food. | never, have
+hint: ___ know what was about to happen. | little, do
+hint: ___ need any help, please call me. | should, without "if"
+hint: ___ see such talent in someone so young. | rarely, do
+
+=== en-cleft-sentences
+right: What he wants is more money. | چیزی که می‌خواهد، پول بیشتر است.
+wrong: What he wants more money.
+wrong: What does he want is more money.
+why.fa: بخش What he wants فاعل جمله است. ترتیبش خبری است و بعد از آن is لازم است.
+why.en: What he wants is the subject: it has normal word order and needs is after it.
+why.de: What he wants ist das Subjekt: normale Wortstellung, und danach braucht man is.
+
+right: It was Ali who found the keys. | علی بود که کلیدها را پیدا کرد.
+wrong: It was Ali which found the keys.
+wrong: Was Ali who found the keys.
+why.fa: جمله با It was شروع می‌شود. برای آدم who یا that می‌آید، نه which.
+why.en: The sentence starts with It was, and a person takes who (or that), not which.
+why.de: Der Satz beginnt mit It was, und bei Personen steht who (oder that), nicht which.
+
+right: It was in Paris that we met. | در پاریس بود که با هم آشنا شدیم.
+wrong: It was in Paris which we met.
+wrong: It was in Paris what we met.
+why.fa: وقتی روی مکان تأکید می‌کنیم، بخش دوم با that شروع می‌شود، نه با which یا what.
+why.en: When you stress a place, the second part starts with that, not which or what.
+why.de: Betont man einen Ort, beginnt der zweite Teil mit that, nicht mit which oder what.
+
+right: All I did was ask a question. | تنها کاری که کردم این بود که یک سؤال پرسیدم.
+wrong: All I did was asked a question.
+wrong: All what I did was ask a question.
+why.fa: بعد از all کلمه‌ی what نمی‌آید. بعد از was هم شکل ساده‌ی فعل می‌آید: was ask.
+why.en: all is not followed by what, and after was comes the base form: was ask.
+why.de: Nach all steht kein what, und nach was folgt die Grundform: was ask.
+
+right: The reason I'm late is that the train broke down. | دلیل دیر آمدنم این است که قطار خراب شد.
+wrong: The reason I'm late that the train broke down.
+wrong: The reason am I late is that the train broke down.
+why.fa: بخش The reason I'm late فاعل است و بعد از آن is لازم است: is that …
+why.en: The reason I'm late is the subject and needs is after it: is that …
+why.de: The reason I'm late ist das Subjekt und braucht danach is: is that …
+
+also: It wasn't me ___ broke the window – it was my brother. | that
+also: It's not the money ___ matters, it's the time. | which
+also: What we ___ call the police immediately. | did was to
+
+=== en-passive-reporting
+right: The president is said to be very ill. | می‌گویند رئیس‌جمهور خیلی مریض است.
+wrong: The president is said that he is very ill.
+wrong: The president said to be very ill.
+why.fa: وقتی فاعل شخص است، is said + to + فعل می‌آید. جمله با that فقط بعد از It is said می‌آید.
+why.en: With a person as subject it is is said + to + verb; that goes with It is said.
+why.de: Mit einer Person als Subjekt: is said + to + Verb; that steht nur bei It is said.
+
+right: It is believed that the painting is very old. | گمان می‌رود این نقاشی خیلی قدیمی باشد.
+wrong: It is believed the painting to be very old.
+wrong: It is believe that the painting is very old.
+why.fa: بعد از It is believed جمله‌ای با that می‌آید: that the painting is …
+why.en: It is believed is followed by a that clause: that the painting is …
+why.de: Nach It is believed folgt ein that-Satz: that the painting is …
+
+right: The thief is believed to have escaped by car. | گمان می‌رود دزد با ماشین فرار کرده باشد.
+wrong: The thief is believed to escaped by car.
+wrong: The thief is believed to has escaped by car.
+why.fa: فرار در گذشته بوده است، پس to have + اسم مفعول می‌آید: to have escaped.
+why.en: The escape was in the past, so use to have + past participle: to have escaped.
+why.de: Die Flucht liegt in der Vergangenheit, also to have + Partizip: to have escaped.
+
+right: She is thought to be living abroad. | گمان می‌کنند در خارج از کشور زندگی می‌کند.
+wrong: She is thought to living abroad.
+wrong: She is thought that living abroad.
+why.fa: برای کاری که الان در جریان است، to be + ‎-ing‎ می‌گوییم: to be living.
+why.en: For something going on now use to be + -ing: to be living.
+why.de: Für etwas, das gerade so ist: to be + -ing, also to be living.
+
+right: The shops are supposed to open at nine. | مغازه‌ها قرار است ساعت نه باز شوند.
+wrong: The shops are supposed opening at nine.
+wrong: The shops suppose to open at nine.
+why.fa: این عبارت are supposed to + شکل ساده‌ی فعل است. فعل are و حرف d آخر supposed هر دو لازم‌اند.
+why.en: The pattern is are supposed to + base form; both are and the -d are needed.
+why.de: Das Muster ist are supposed to + Grundform; are und das -d sind beide nötig.
+
+=== en-subjunctive
+right: The teacher suggested that we take a break. | معلم پیشنهاد کرد که استراحت کنیم.
+wrong: The teacher suggested us to take a break.
+wrong: The teacher suggested to us take a break.
+why.fa: بعد از suggest شخص + to نمی‌آید. ساختارش that + فاعل + شکل ساده‌ی فعل است.
+why.en: suggest does not take person + to; use that + subject + base form.
+why.de: Nach suggest steht nicht Person + to, sondern that + Subjekt + Grundform.
+
+right: It's important that he not drive tonight. | مهم است که امشب رانندگی نکند.
+wrong: It's important that he not drives tonight.
+wrong: It's important that he not to drive tonight.
+why.fa: این شکل را با not + شکل ساده‌ی فعل منفی می‌کنیم، بدون ‎-s‎ و بدون to: not drive.
+why.en: The negative here is not + base form, without -s and without to: not drive.
+why.de: Die Verneinung ist hier not + Grundform, ohne -s und ohne to: not drive.
+
+right: I insisted that she stay for dinner. | اصرار کردم که برای شام بماند.
+wrong: I insisted her to stay for dinner.
+wrong: I insisted that she to stay for dinner.
+why.fa: بعد از insist + that فاعل و شکل ساده‌ی فعل می‌آید، بدون to: she stay.
+why.en: insist + that is followed by subject and base form, without to: she stay.
+why.de: Nach insist + that folgen Subjekt und Grundform ohne to: she stay.
+
+right: If I were taller, I would play basketball. | اگر قدبلندتر بودم، بسکتبال بازی می‌کردم.
+wrong: If I am taller, I would play basketball.
+wrong: If I be taller, I would play basketball.
+why.fa: این موقعیت واقعی نیست (گوینده قدبلند نیست)، پس بعد از if شکل were می‌آید.
+why.en: The situation is unreal (I am not tall), so if is followed by were.
+why.de: Die Situation ist irreal (ich bin nicht groß), deshalb steht nach if were.
+
+right: She demanded that the door be closed. | با تأکید خواست که در را ببندند.
+wrong: She demanded that the door to be closed.
+wrong: She demanded that the door been closed.
+why.fa: مجهول بعد از demand that با be + اسم مفعول ساخته می‌شود و be به شکل ساده می‌ماند: be closed.
+why.en: The passive after demand that is the base form be + past participle: be closed.
+why.de: Das Passiv nach demand that ist die Grundform be + Partizip: be closed.
+
+hint: He talks as if he ___ the boss. | be, subjunctive
+hint: It is important that every child ___ access to education. | has, subjunctive
+hint: It's essential that he ___ on time for the interview. | is, subjunctive
+hint: I suggest she ___ to the doctor. | goes, subjunctive
+also: The doctor suggested that he ___ down on sugar. | cut
+also: The doctor ___ he should cut down on sugar. | suggested | recommended that | recommended
+hint: The law requires that every driver ___ a licence. | carries, subjunctive
+hint: The manager insisted that everyone ___ the meeting. | attends, subjunctive
+hint: We recommend that passengers ___ their bags unattended. | don't leave, subjunctive
+also: ___ you, I'd accept the offer. | Were I | If I was

@@ -6,39 +6,39 @@ cat: tenses
 title.fa: گذشته‌ی ساده (Präteritum) در متن‌های نوشتاری
 title.en: The Präteritum (written past)
 title.de: Das Präteritum
-keys: Präteritum, Imperfekt, simple past, گذشته ساده, ماضی مطلق, ging, kam, machte, sagte, داستان, schwache Verben, starke Verben, Mischverben, war, hatte, wurde, konnte, Erzählung, روایت, گذشته ساده در آلمانی چیست, کی از Präteritum استفاده کنم, فرق Präteritum و Perfekt, گذشته فعل بی‌قاعده چطور ساخته می‌شود
+keys: Präteritum, Imperfekt, simple past, گذشته ساده, ماضی مطلق, ging, kam, machte, sagte, داستان, schwache Verben, starke Verben, Mischverben, war, hatte, wurde, konnte, Erzählung, روایت, گذشته ساده در آلمانی چیست, کی از Präteritum استفاده کنم, فرق Präteritum و Perfekt, گذشته فعل بی‌قاعده چطور ساخته می‌شود, Praeteritum, Präteritum regelmäßig, Präteritum unregelmäßig, unregelmäßige Verben, Vergangenheit, past tense, گذشته‌ی ساده, زمان گذشته, افعال بی قاعده, فعل‌های بی‌قاعده, افعال بی‌قاعده در گذشته
 tags: de-strong-verb
 see: de-perfekt, de-praeteritum-basic, de-plusquamperfekt
 --- fa
-Präteritum گذشته‌ی «نوشتاری» است: در داستان، کتاب، اخبار و گزارش. در گفتار بیشتر Perfekt می‌گویند (به جز sein، haben، مُدال‌ها و چند فعل مثل es gab، ich dachte، ich wusste).
+گذشته‌ی ساده (Präteritum) بیشتر در نوشتار به کار می‌رود: در داستان، کتاب، خبر و گزارش. در گفتار بیشتر Perfekt می‌گوییم، به‌جز برای sein، haben، فعل‌های مُدال و چند عبارت مثل es gab، ich dachte، ich wusste.
 
-ساختن:
-• باقاعده: ریشه + te + پسوند: machen → ich machte، du machtest، wir machten
-• بی‌قاعده: ریشه‌ی جدید، بدون te؛ ich و er پسوند ندارند: gehen → ging، kommen → kam، sehen → sah، finden → fand، bleiben → blieb
-• مختلط (حرف صدادار عوض می‌شود ولی te می‌گیرد): denken → dachte، bringen → brachte، wissen → wusste، kennen → kannte
+این زمان را این‌طور می‌سازیم:
+• فعل‌های باقاعده از ریشه + te + پسوند ساخته می‌شوند: machen → ich machte، du machtest، wir machten
+• فعل‌های بی‌قاعده ریشه‌ی تازه‌ای دارند و te نمی‌گیرند. بعد از ich و er هم پسوندی ندارند: gehen → ging، kommen → kam، sehen → sah، finden → fand، bleiben → blieb
+• در فعل‌های مختلط مصوت ریشه عوض می‌شود، ولی te هم می‌آید: denken → dachte، bringen → brachte، wissen → wusste، kennen → kannte
 
 فعل‌های جداشدنی در Präteritum هم جدا می‌شوند: Der Zug kam pünktlich an.
 
-بخش Conjugation برنامه برای هر فعل، شکل Präteritum را نشان می‌دهد.
+در بخش Conjugation برنامه شکل Präteritum هر فعل را می‌بینید.
 
-Präteritum یا Perfekt؟ معنی هر دو تقریباً یکی است و فرقشان در سبک است. در گفتگو، پیام و نامه‌ی دوستانه بیشتر Perfekt می‌آید؛ در رمان، خبر، زندگی‌نامه و گزارش رسمی Präteritum.
+فرق Präteritum و Perfekt بیشتر در سبک است و معنی هر دو تقریباً یکی است. در گفت‌وگو، پیام و نامه‌ی دوستانه بیشتر Perfekt می‌گوییم. در رمان، خبر، زندگی‌نامه و گزارش رسمی بیشتر Präteritum می‌نویسیم.
 
-این فعل‌ها در گفتار هم تقریباً همیشه Präteritum می‌آیند:
-• sein → war، haben → hatte، werden → wurde
-• فعل‌های مُدال (بدون اوملاوت): konnte، musste، durfte، wollte، sollte، mochte
+این فعل‌ها را در گفتار هم تقریباً همیشه با Präteritum می‌گوییم:
+• sein → war، haben → hatte
+• فعل‌های مُدال، بدون اوملاوت: konnte، musste، durfte، wollte، sollte، mochte
 • چند عبارت پرکاربرد: es gab، ich wusste، ich dachte، ich fand
 
-اگر ریشه‌ی فعل باقاعده به t یا d ختم شود، یک e اضافه می‌شود: arbeiten → arbeitete، reden → redete، warten → wartete.
+اگر ریشه‌ی فعل باقاعده به t یا d ختم شود، یک e اضافه می‌کنیم: arbeiten → arbeitete، reden → redete، warten → wartete. وقتی قبل از m یا n صامت دیگری باشد (جز l، r و h)، باز هم این e لازم است: öffnen → öffnete، rechnen → rechnete؛ ولی lernen → lernte، stimmen → stimmte.
 
-پسوندهای فعل‌های بی‌قاعده: ich ging، du gingst، er ging، wir gingen، ihr gingt، sie gingen. یعنی ich و er/sie/es همیشه یک شکل دارند.
+فعل‌های بی‌قاعده این پسوندها را می‌گیرند: ich ging، du gingst، er ging، wir gingen، ihr gingt، sie gingen. پس ich و er/sie/es همیشه یک شکل دارند.
 
-اشتباه رایج: اضافه کردن te به فعل بی‌قاعده، مثل فعل باقاعده: Er gehte nach Hause. → Er ging nach Hause.
+اشتباه رایج: بعضی‌ها فعل بی‌قاعده را مثل فعل باقاعده با te می‌سازند: Er gehte nach Hause. → Er ging nach Hause.
 
-اشتباه رایج: دادن پسوند ‎-e‎ به ich یا er در فعل‌های بی‌قاعده: Ich kame zu spät. → Ich kam zu spät.
+اشتباه رایج: بعضی‌ها در فعل‌های بی‌قاعده بعد از ich یا er پسوند ‎-e‎ می‌گذارند: Ich kame zu spät. → Ich kam zu spät.
 
-اشتباه رایج: فارسی پیشوند فعل را جدا نمی‌کند، پس فارسی‌زبان‌ها پیشوند را به فعل می‌چسبانند: Der Zug ankam um acht. → Der Zug kam um acht an.
+اشتباه رایج: در فارسی پیشوند همیشه جلوی فعل خودش می‌ماند (برمی‌گردم). برای همین فارسی‌زبان‌ها در آلمانی هم آن را از فعل جدا نمی‌کنند: Der Zug ankam um acht. → Der Zug kam um acht an.
 
-نکته: فعل‌های بی‌قاعده را با سه شکل اصلی‌شان حفظ کن: gehen – ging – gegangen، schreiben – schrieb – geschrieben، trinken – trank – getrunken، nehmen – nahm – genommen.
+نکته: فعل‌های بی‌قاعده را با سه شکل اصلی‌شان حفظ کنید: gehen – ging – gegangen، schreiben – schrieb – geschrieben، trinken – trank – getrunken، nehmen – nahm – genommen.
 --- en
 The Präteritum is the "written" past: stories, books, news and reports. In conversation people mostly use the Perfekt (except sein, haben, modals and a few verbs like es gab, ich dachte, ich wusste).
 
@@ -52,11 +52,11 @@ Separable verbs split here too: Der Zug kam pünktlich an. The Conjugation panel
 Präteritum or Perfekt? The meaning is almost the same; the difference is style. Conversation, messages and personal letters mostly use the Perfekt; novels, news, biographies and formal reports use the Präteritum.
 
 These verbs are used in the Präteritum even in speech:
-• sein → war, haben → hatte, werden → wurde
+• sein → war, haben → hatte
 • modal verbs (no umlaut): konnte, musste, durfte, wollte, sollte, mochte
 • a few common expressions: es gab, ich wusste, ich dachte, ich fand
 
-If a regular stem ends in t or d, an extra e is added: arbeiten → arbeitete, reden → redete, warten → wartete.
+If a regular stem ends in t or d, an extra e is added: arbeiten → arbeitete, reden → redete, warten → wartete. The same when another consonant (except l, r, h) stands before m or n: öffnen → öffnete, rechnen → rechnete, but lernen → lernte, stimmen → stimmte.
 
 Irregular endings: ich ging, du gingst, er ging, wir gingen, ihr gingt, sie gingen – ich and er/sie/es always have the same form.
 
@@ -64,7 +64,7 @@ Common mistake: adding te to an irregular verb as if it were regular: Er gehte n
 
 Common mistake: giving ich or er an -e ending with irregular verbs: Ich kame zu spät. → Ich kam zu spät.
 
-Common mistake: Persian never splits verbs, so learners keep the prefix on the verb: Der Zug ankam um acht. → Der Zug kam um acht an.
+Common mistake: in Persian a prefix always stays in front of its verb, so learners keep it on the verb in German too: Der Zug ankam um acht. → Der Zug kam um acht an.
 
 Note: learn irregular verbs with their three main forms: gehen – ging – gegangen, schreiben – schrieb – geschrieben, trinken – trank – getrunken, nehmen – nahm – genommen.
 --- de
@@ -73,11 +73,11 @@ Das Präteritum ist die Vergangenheitsform der geschriebenen Sprache (Erzählung
 Präteritum oder Perfekt? Die Bedeutung ist fast gleich, der Unterschied liegt im Stil: Im Gespräch, in Nachrichten und privaten Briefen benutzt man meist das Perfekt, in Romanen, Berichten und Zeitungen das Präteritum.
 
 Auch mündlich fast immer im Präteritum:
-• sein → war, haben → hatte, werden → wurde
+• sein → war, haben → hatte
 • Modalverben (ohne Umlaut): konnte, musste, durfte, wollte, sollte, mochte
 • feste Wendungen: es gab, ich wusste, ich dachte, ich fand
 
-Endet der Stamm eines regelmäßigen Verbs auf -t oder -d, kommt ein -e- dazu: arbeitete, redete, wartete. Bei starken Verben haben ich und er/sie/es keine Endung: ich ging, er ging.
+Endet der Stamm eines regelmäßigen Verbs auf -t oder -d, kommt ein -e- dazu: arbeitete, redete, wartete. Ebenso, wenn vor -m oder -n ein anderer Konsonant steht (außer l, r, h): öffnete, rechnete, aber lernte, stimmte. Bei starken Verben haben ich und er/sie/es keine Endung: ich ging, er ging.
 
 Typischer Fehler: -te bei starken Verben: Er gehte nach Hause. → Er ging nach Hause.
 
@@ -87,10 +87,10 @@ Typischer Fehler: das Präfix bleibt am Verb: Der Zug ankam um acht. → Der Zug
 
 Hinweis: Starke Verben lernt man am besten mit drei Stammformen: gehen – ging – gegangen, schreiben – schrieb – geschrieben, nehmen – nahm – genommen.
 --- summary.fa
-• Präteritum گذشته‌ی نوشتاری است، برای داستان، خبر و گزارش: Er ging nach Hause.
-• باقاعده = ریشه + te + پسوند: ich machte, wir machten
-• بی‌قاعده ریشه‌ی تازه می‌گیرد و ich و er پسوند ندارند: gehen → ging, kommen → kam
-• در گفتار هم برای sein، haben و مُدال‌ها به کار می‌رود: war, hatte, konnte
+• گذشته‌ی ساده (Präteritum) را بیشتر در نوشتار می‌بینیم، مثلاً در داستان، خبر و گزارش: Er ging nach Hause.
+• فعل باقاعده از ریشه + te + پسوند ساخته می‌شود: ich machte، wir machten
+• فعل بی‌قاعده ریشه‌ی تازه‌ای دارد و بعد از ich و er پسوند نمی‌گیرد: gehen → ging، kommen → kam
+• برای sein، haben و فعل‌های مُدال در گفتار هم همین زمان را به کار می‌بریم: war، hatte، konnte
 --- summary.en
 • The Präteritum is the written past, used in stories, news and reports: Er ging nach Hause.
 • Regular = stem + te + ending: ich machte, wir machten
@@ -118,7 +118,7 @@ Früher *gab* es hier einen Bahnhof. | قبلاً اینجا یک ایستگاه
 Als Kind *wohnte* ich in Teheran. | در کودکی در تهران زندگی می‌کردم. | As a child I lived in Tehran.
 Gestern *hatte* ich leider keine Zeit. | دیروز متأسفانه وقت نداشتم. | Unfortunately I didn't have time yesterday.
 Er *schrieb* jeden Tag einen Brief an seine Mutter. | هر روز برای مادرش نامه می‌نوشت. | He wrote a letter to his mother every day.
-Die Kinder *spielten* im Garten, während die Eltern *kochten*. | بچه‌ها در حیاط بازی می‌کردند، در حالی که پدر و مادر آشپزی می‌کردند. | The children were playing in the garden while the parents were cooking.
+Die Kinder *spielten* im Garten, während die Eltern *kochten*. | وقتی پدر و مادر آشپزی می‌کردند، بچه‌ها در حیاط بازی می‌کردند. | The children were playing in the garden while the parents were cooking.
 Ich *wusste* nicht, was ich sagen *sollte*. | نمی‌دانستم چه بگویم. | I didn't know what to say.
 
 === de-plusquamperfekt
@@ -127,30 +127,30 @@ cat: tenses
 title.fa: گذشته‌ی بعید (Plusquamperfekt): hatte gemacht، war gegangen
 title.en: The past perfect: hatte gemacht, war gegangen
 title.de: Das Plusquamperfekt
-keys: Plusquamperfekt, past perfect, گذشته بعید, ماضی بعید, hatte, war, nachdem, vorher, hatte gemacht, war gegangen, vorher, schon, Vorzeitigkeit, رفته بودم, ماضی بعید در آلمانی چیست, گذشته بعید چطور ساخته می‌شود, کی از Plusquamperfekt استفاده کنم, بعد از nachdem چه زمانی بیاید
+keys: Plusquamperfekt, past perfect, گذشته بعید, ماضی بعید, hatte, war, nachdem, vorher, hatte gemacht, war gegangen, vorher, schon, Vorzeitigkeit, رفته بودم, ماضی بعید در آلمانی چیست, گذشته بعید چطور ساخته می‌شود, کی از Plusquamperfekt استفاده کنم, بعد از nachdem چه زمانی بیاید, Vorvergangenheit, past perfect tense, گذشته‌ی بعید, nachdem mit Plusquamperfekt
 see: de-perfekt, de-praeteritum, de-temporal-clauses
 --- fa
-Plusquamperfekt کاری را نشان می‌دهد که قبل از یک کار دیگر در گذشته انجام شده بود. ساختار: hatte یا war (گذشته‌ی haben/sein) + Partizip II.
+وقتی می‌گوییم کاری پیش از یک کار دیگر در گذشته انجام شده بود، Plusquamperfekt (گذشته‌ی بعید) به کار می‌بریم. آن را با hatte یا war (گذشته‌ی haben و sein) و Partizip II (اسم مفعول) می‌سازیم.
 
-Als ich ankam, war der Zug schon abgefahren (وقتی رسیدم، قطار رفته بود).
+مثلاً «وقتی رسیدم، قطار رفته بود» در آلمانی این‌طور است: Als ich ankam, war der Zug schon abgefahren.
 
-انتخاب hatte یا war همان قانون Perfekt است. این زمان خیلی با nachdem (بعد از اینکه) می‌آید: Nachdem er gegessen hatte, ging er schlafen.
+قانون انتخاب hatte یا war همان قانون Perfekt است. این زمان خیلی وقت‌ها همراه nachdem (بعد از اینکه) می‌آید: Nachdem er gegessen hatte, ging er schlafen.
 
-در یک داستان، اتفاق اصلی در Präteritum یا Perfekt است و اتفاقی که قبل از آن تمام شده بود در Plusquamperfekt: Ich kam nach Hause. Meine Frau hatte schon gekocht.
+در داستان، اتفاق‌های اصلی را با Präteritum یا Perfekt می‌گوییم. اتفاقی را که پیش از آن‌ها تمام شده بود با Plusquamperfekt می‌گوییم: Ich kam nach Hause. Meine Frau hatte schon gekocht.
 
-جای فعل‌ها:
-• در جمله‌ی اصلی hatte یا war در جای دوم و Partizip II در آخر: Ich hatte das Buch schon gelesen.
-• در جمله‌ی وابسته هر دو در آخر، و hatte یا war آخرین کلمه است: …, weil ich das Buch schon gelesen hatte.
+جای فعل‌ها این‌طور است:
+• در جمله‌ی اصلی hatte یا war در جایگاه دوم می‌آید و Partizip II در آخر: Ich hatte das Buch schon gelesen.
+• در جمله‌ی وابسته هر دو به آخر می‌روند و hatte یا war آخرین کلمه است: …, weil ich das Buch schon gelesen hatte.
 
-nachdem و زمان‌ها: جمله‌ی nachdem یک قدم عقب‌تر از جمله‌ی اصلی است. اگر جمله‌ی اصلی در گذشته باشد، Plusquamperfekt؛ اگر در حال باشد، Perfekt: Nachdem ich gegessen habe, putze ich die Zähne.
+جمله‌ی nachdem همیشه یک قدم عقب‌تر از جمله‌ی اصلی است. اگر جمله‌ی اصلی در گذشته باشد، در جمله‌ی nachdem از Plusquamperfekt استفاده می‌کنیم. اگر جمله‌ی اصلی در زمان حال باشد، از Perfekt استفاده می‌کنیم: Nachdem ich gegessen habe, putze ich mir die Zähne.
 
-اشتباه رایج: در فارسی «رفته بودم» و «خورده بودم» هر دو با «بودن» ساخته می‌شوند، پس فارسی‌زبان‌ها همیشه war می‌گذارند: Ich war das Buch gelesen. → Ich hatte das Buch gelesen.
+اشتباه رایج: در فارسی «رفته بودم» و «خورده بودم» هر دو با «بودن» ساخته می‌شوند. برای همین فارسی‌زبان‌ها همیشه war می‌گذارند: Ich war das Buch gelesen. → Ich hatte das Buch gelesen.
 
-اشتباه رایج: در فارسی گاهی ماضی بعید برای یک گذشته‌ی ساده‌ی دور به کار می‌رود («پارسال رم رفته بودم»). در آلمانی Plusquamperfekt فقط برای «قبل از یک گذشته‌ی دیگر» است: Letztes Jahr war ich in Rom gewesen. → Letztes Jahr war ich in Rom.
+اشتباه رایج: در فارسی گاهی برای گذشته‌ی دور هم ماضی بعید می‌آوریم («پارسال رم رفته بودم»). ولی Plusquamperfekt فقط برای کاری است که پیش از یک کار دیگر در گذشته انجام شده است: Letztes Jahr war ich in Rom gewesen. → Letztes Jahr war ich in Rom.
 
-اشتباه رایج: nachdem قبل از اسم. nachdem فقط قبل از جمله می‌آید؛ قبل از اسم nach لازم است: Nachdem dem Essen … → Nach dem Essen …
+اشتباه رایج: بعضی‌ها nachdem را قبل از اسم می‌گذارند. بعد از nachdem فقط جمله می‌آید و قبل از اسم باید nach بگوییم: Nachdem dem Essen … → Nach dem Essen …
 
-نکته: در گفتار به جای Plusquamperfekt گاهی فقط Perfekt یا Präteritum همراه با vorher یا schon می‌گویند، چون ترتیب از متن روشن است. در نوشتار Plusquamperfekt بهتر است.
+نکته: در گفتار گاهی به جای Plusquamperfekt فقط Perfekt یا Präteritum همراه vorher یا schon می‌گویند، چون ترتیب کارها از خود حرف روشن است. در نوشتار Plusquamperfekt بهتر است.
 --- en
 The past perfect describes something that happened before another past event: hatte or war + past participle.
 
@@ -164,7 +164,7 @@ Word order:
 • main clause: hatte/war in second position, the participle at the end: Ich hatte das Buch schon gelesen.
 • subordinate clause: both at the end, hatte/war last: …, weil ich das Buch schon gelesen hatte.
 
-nachdem and tenses: the nachdem clause is one step further back. If the main clause is in the past, use the past perfect; if it is in the present, use the Perfekt: Nachdem ich gegessen habe, putze ich die Zähne.
+nachdem and tenses: the nachdem clause is one step further back. If the main clause is in the past, use the past perfect; if it is in the present, use the Perfekt: Nachdem ich gegessen habe, putze ich mir die Zähne.
 
 Common mistake: Persian builds every past perfect with "budan" (to be), so learners always use war: Ich war das Buch gelesen. → Ich hatte das Buch gelesen.
 
@@ -180,7 +180,7 @@ In einer Erzählung stehen die Hauptereignisse im Präteritum oder Perfekt; was 
 
 Wortstellung: Im Hauptsatz steht hatte/war an Position 2 und das Partizip am Ende; im Nebensatz steht hatte/war ganz am Ende: …, weil ich das Buch schon gelesen hatte.
 
-Nach nachdem steht eine Zeitstufe früher: Hauptsatz Präteritum → Plusquamperfekt, Hauptsatz Präsens → Perfekt: Nachdem ich gegessen habe, putze ich die Zähne.
+Nach nachdem steht eine Zeitstufe früher: Hauptsatz Präteritum → Plusquamperfekt, Hauptsatz Präsens → Perfekt: Nachdem ich gegessen habe, putze ich mir die Zähne.
 
 Typischer Fehler: immer war als Hilfsverb: Ich war das Buch gelesen. → Ich hatte das Buch gelesen.
 
@@ -190,9 +190,9 @@ Typischer Fehler: nachdem vor einem Nomen: Nachdem dem Essen … → Nach dem Es
 
 Hinweis: Mündlich ersetzt man das Plusquamperfekt oft durch Perfekt oder Präteritum mit vorher oder schon.
 --- summary.fa
-• Plusquamperfekt = hatte یا war + Partizip II: Ich hatte gegessen.
-• برای کاری که پیش از کار دیگری در گذشته تمام شده بود: Nachdem er gegessen hatte, ging er.
-• انتخاب hatte یا war مثل Perfekt است: Sie war schon gegangen.
+• گذشته‌ی بعید (Plusquamperfekt) را با hatte یا war و Partizip II می‌سازیم: Ich hatte gegessen.
+• این زمان برای کاری است که پیش از کار دیگری در گذشته تمام شده بود: Nachdem er gegessen hatte, ging er.
+• قانون انتخاب hatte یا war همان قانون Perfekt است: Sie war schon gegangen.
 --- summary.en
 • Plusquamperfekt = hatte or war + past participle: Ich hatte gegessen.
 • For an action finished before another past action: Nachdem er gegessen hatte, ging er.
@@ -214,7 +214,7 @@ Ich *hatte* meinen Schlüssel *vergessen*. | کلیدم را جا گذاشته �
 Als wir ankamen, *hatte* der Film schon *begonnen*. | وقتی رسیدیم، فیلم شروع شده بود. | When we arrived, the film had already started.
 Nachdem sie das Studium *beendet hatte*, zog sie nach Berlin. | بعد از اینکه درسش را تمام کرد، به برلین رفت. | After she had finished her studies, she moved to Berlin.
 Er *war* vorher nie in Deutschland *gewesen*. | قبلاً هیچ‌وقت به آلمان نرفته بود. | He had never been to Germany before.
-Wir *hatten* uns lange nicht *gesehen*. | مدت زیادی همدیگر را ندیده بودیم. | We hadn't seen each other for a long time.
+Wir *hatten* uns lange nicht *gesehen*. | مدت‌ها بود همدیگر را ندیده بودیم. | We hadn't seen each other for a long time.
 Als ich zum Bahnhof kam, *war* der Zug schon *abgefahren*. | وقتی به ایستگاه رسیدم، قطار رفته بود. | When I got to the station, the train had already left.
 Sie *hatte* den ganzen Tag nichts *gegessen*. | تمام روز چیزی نخورده بود. | She hadn't eaten anything all day.
 Nachdem der Regen *aufgehört hatte*, gingen wir raus. | بعد از اینکه باران بند آمد، بیرون رفتیم. | After the rain had stopped, we went out.
@@ -227,36 +227,36 @@ cat: sentences
 title.fa: جمله‌ی موصولی: der Mann, der …، das Buch, das …
 title.en: Relative clauses: der Mann, der … / das Buch, das …
 title.de: Relativsätze
-keys: Relativsatz, relative clause, جمله موصولی, که, der die das, dem, den, dessen, deren, who, which, wo, was, Relativpronomen, wo, worüber, whose, ضمیر موصولی, جمله موصولی در آلمانی چطور ساخته می‌شود, «که» در آلمانی چه می‌شود, der یا den در جمله موصولی, فرق dessen و deren
+keys: Relativsatz, relative clause, جمله موصولی, که, der die das, dem, den, dessen, deren, who, which, wo, was, Relativpronomen, wo, worüber, whose, ضمیر موصولی, جمله موصولی در آلمانی چطور ساخته می‌شود, «که» در آلمانی چه می‌شود, der یا den در جمله موصولی, فرق dessen و deren, Relativsätze, relative clauses, relative pronoun, relative pronouns, جمله‌ی موصولی, جملات موصولی, جمله‌های موصولی, ضمایر موصولی, das Beste was
 words: dessen, deren, denen, welcher
 see: de-weil-dass, de-dative, de-genitive, de-relative-wer-was
 --- fa
-جمله‌ی موصولی یک اسم را توصیف می‌کند (مثل «که» در فارسی): Der Mann, der dort steht, ist mein Lehrer.
+با جمله‌ی موصولی یک اسم را توصیف می‌کنیم، مثل جمله‌ای که در فارسی با «که» می‌آید: Der Mann, der dort steht, ist mein Lehrer.
 
-ضمیر موصولی شبیه der/die/das است:
-• جنس و تعداد را از اسمی که توصیف می‌کند می‌گیرد (der Mann → der).
-• حالت (Nominativ، Akkusativ، Dativ) را از نقشش در جمله‌ی موصولی: Der Mann, den ich kenne (من او را می‌شناسم ← Akkusativ). Der Mann, dem ich helfe (Dativ).
-• با حرف اضافه، حرف اضافه اول می‌آید: die Frau, mit der ich arbeite.
+ضمیر موصولی شبیه der/die/das است و این سه قاعده را دارد:
+• جنس ضمیر و مفرد یا جمع بودنش از اسمی می‌آید که توصیفش می‌کند (der Mann → der).
+• حالت ضمیر (Nominativ، Akkusativ یا Dativ) به نقش آن در جمله‌ی موصولی بستگی دارد. در «من او را می‌شناسم» به Akkusativ نیاز داریم: Der Mann, den ich kenne. فعل helfen مفعول Dativ می‌گیرد: Der Mann, dem ich helfe.
+• اگر حرف اضافه لازم باشد، قبل از ضمیر می‌آید: die Frau, mit der ich arbeite.
 
-فعل مثل هر جمله‌ی وابسته به آخر می‌رود و جمله با ویرگول جدا می‌شود. فرق‌های مهم با der: در Dativ جمع denen، و در Genitiv dessen (مذکر/خنثی) و deren (مؤنث/جمع): der Mann, dessen Auto kaputt ist.
+فعل مثل هر جمله‌ی وابسته به آخر می‌رود و جمله‌ی موصولی را با ویرگول جدا می‌کنیم. این ضمیر در دو حالت با حرف تعریف فرق دارد. در Dativ جمع denen می‌گوییم. در Genitiv برای مذکر و خنثی dessen و برای مؤنث و جمع deren می‌گوییم: der Mann, dessen Auto kaputt ist.
 
-بعد از alles، etwas، nichts و das از was استفاده می‌شود: Alles, was du sagst. برای مکان می‌شود wo گفت: die Stadt, wo ich wohne.
+بعد از alles، etwas، nichts، das و صفت عالی (مثل das Beste) از was استفاده می‌کنیم: Alles, was du sagst. Das Beste, was ich je gegessen habe. این was می‌تواند به کل جمله هم برگردد: Er hat bestanden, was mich freut. برای مکان می‌شود wo هم گفت: die Stadt, wo ich wohne.
 
 جمله‌ی موصولی معمولاً درست بعد از اسمی می‌آید که توصیفش می‌کند، حتی وسط جمله‌ی اصلی: Das Buch, das du mir geschenkt hast, ist sehr spannend.
 
-اگر بعد از اسم فقط فعل آخرِ جمله‌ی اصلی مانده باشد، جمله‌ی موصولی معمولاً بعد از آن فعل می‌آید: Ich habe den Mann gesehen, der hier wohnt.
+اگر بعد از اسم فقط فعلِ آخرِ جمله‌ی اصلی مانده باشد، جمله‌ی موصولی را معمولاً بعد از آن فعل می‌آوریم: Ich habe den Mann gesehen, der hier wohnt.
 
-راه پیدا کردن حالت ضمیر: جمله‌ی موصولی را به یک جمله‌ی مستقل تبدیل کن. Der Mann, ___ ich helfe: چون می‌گوییم Ich helfe dem Mann، پس ضمیر dem است.
+برای پیدا کردن حالت ضمیر، جمله‌ی موصولی را به یک جمله‌ی مستقل تبدیل کنید. مثلاً می‌خواهید این جمله را کامل کنید: Der Mann, ___ ich helfe. جمله‌ی مستقل می‌شود: Ich helfe dem Mann. پس ضمیر dem است.
 
-بعد از was، اگر حرف اضافه لازم باشد، wo(r) + حرف اضافه می‌آید: Das ist etwas, worüber ich mich sehr freue.
+اگر حرف اضافه لازم باشد، به جای was ترکیب wo(r) + حرف اضافه را به کار می‌بریم: Das ist etwas, worüber ich mich sehr freue.
 
-اشتباه رایج: در فارسی «که» برای همه یکی است، پس فارسی‌زبان‌ها همیشه das یا was می‌گذارند: Der Mann, was dort steht … → Der Mann, der dort steht …
+اشتباه رایج: در فارسی «که» برای همه یکی است. برای همین فارسی‌زبان‌ها همیشه das یا was می‌گذارند: Der Mann, was dort steht … → Der Mann, der dort steht …
 
-اشتباه رایج: فعل را مثل جمله‌ی اصلی در جای دوم می‌گذارند: Die Frau, die wohnt neben mir … → Die Frau, die neben mir wohnt …
+اشتباه رایج: بعضی‌ها فعل را مثل جمله‌ی اصلی در جایگاه دوم می‌گذارند: Die Frau, die wohnt neben mir … → Die Frau, die neben mir wohnt …
 
-اشتباه رایج: فارسی ضمیر برگشتی دارد («دوستی که پدرش …»، «کسی که با او کار می‌کنم»)، ولی در آلمانی این ضمیر اضافه نمی‌آید: Die Frau, mit der ich mit ihr arbeite … → Die Frau, mit der ich arbeite …
+اشتباه رایج: در فارسی بعد از «که» یک ضمیر دیگر هم می‌آوریم («دوستی که پدرش …»، «کسی که با او کار می‌کنم»). در آلمانی این ضمیر اضافه نمی‌آید: Die Frau, mit der ich mit ihr arbeite … → Die Frau, mit der ich arbeite …
 
-نکته: برخلاف انگلیسی (the film I saw)، ضمیر موصولی را نمی‌شود حذف کرد و ویرگول هم لازم است: Der Film ich gesehen habe … → Der Film, den ich gesehen habe …
+نکته: در انگلیسی می‌شود ضمیر موصولی را حذف کرد (the film I saw)، ولی در آلمانی نمی‌شود. ویرگول هم لازم است: Der Film ich gesehen habe … → Der Film, den ich gesehen habe …
 --- en
 A relative clause describes a noun (who/which/that): Der Mann, der dort steht, ist mein Lehrer.
 
@@ -267,7 +267,7 @@ The relative pronoun looks like der/die/das:
 
 The verb goes to the end; commas around the clause. Differences from der: dative plural denen, genitive dessen / deren (whose): der Mann, dessen Auto kaputt ist.
 
-After alles, etwas, nichts, das → was: Alles, was du sagst. For places wo is possible: die Stadt, wo ich wohne.
+After alles, etwas, nichts, das and superlatives like das Beste → was: Alles, was du sagst. was can also refer to the whole sentence: Er hat bestanden, was mich freut. For places wo is possible: die Stadt, wo ich wohne.
 
 The relative clause usually comes right after the noun it describes, even in the middle of the main clause: Das Buch, das du mir geschenkt hast, ist sehr spannend.
 
@@ -275,7 +275,7 @@ If only the final verb of the main clause would follow, the relative clause usua
 
 How to find the case: turn the relative clause into a separate sentence. Der Mann, ___ ich helfe: we say Ich helfe dem Mann, so the pronoun is dem.
 
-After was, use wo(r) + preposition when a preposition is needed: Das ist etwas, worüber ich mich sehr freue.
+When a preposition is needed, use wo(r) + preposition instead of was: Das ist etwas, worüber ich mich sehr freue.
 
 Common mistake: Persian uses one word "ke" for all relative clauses, so learners always use das or was: Der Mann, was dort steht … → Der Mann, der dort steht …
 
@@ -285,11 +285,11 @@ Common mistake: Persian repeats a pronoun inside the clause ("the woman that I w
 
 Note: unlike English (the film I saw), German never drops the relative pronoun, and the commas are required: Der Film ich gesehen habe … → Der Film, den ich gesehen habe …
 --- de
-Relativpronomen: Genus und Numerus vom Bezugswort, Kasus von der Funktion im Relativsatz. Besondere Formen: denen (Dat. Pl.), dessen, deren (Genitiv). Nach alles, etwas, nichts: was. Verb am Ende.
+Relativpronomen: Genus und Numerus vom Bezugswort, Kasus von der Funktion im Relativsatz. Besondere Formen: denen (Dat. Pl.), dessen, deren (Genitiv). Nach alles, etwas, nichts, das und Superlativen (das Beste): was; auch für einen ganzen Satz: Er hat bestanden, was mich freut. Verb am Ende.
 
 Der Relativsatz steht meist direkt nach seinem Bezugswort, auch mitten im Hauptsatz: Das Buch, das du mir geschenkt hast, ist spannend. Folgt nur noch das Verb am Satzende, steht der Relativsatz oft danach: Ich habe den Mann gesehen, der hier wohnt.
 
-Den Kasus findet man, indem man einen eigenen Satz bildet: Ich helfe dem Mann → der Mann, dem ich helfe. Nach was steht wo(r) + Präposition: etwas, worüber ich mich freue.
+Den Kasus findet man, indem man einen eigenen Satz bildet: Ich helfe dem Mann → der Mann, dem ich helfe. Statt Präposition + was steht wo(r) + Präposition: etwas, worüber ich mich freue.
 
 Typischer Fehler: was oder das für alle Relativsätze: Der Mann, was dort steht … → Der Mann, der dort steht …
 
@@ -299,10 +299,10 @@ Typischer Fehler: ein zusätzliches Pronomen wie im Persischen: Die Frau, mit de
 
 Hinweis: Das Relativpronomen kann nie wegfallen, und die Kommas sind Pflicht.
 --- summary.fa
-• ضمیر موصولی جنس و شمارش را از اسم قبلی می‌گیرد: der Mann, der dort steht
-• حالتش را نقش آن در جمله‌ی موصولی تعیین می‌کند: der Mann, den ich kenne
+• جنس ضمیر موصولی و مفرد یا جمع بودنش از اسم قبلی می‌آید: der Mann, der dort steht
+• حالت ضمیر به نقش آن در جمله‌ی موصولی بستگی دارد: der Mann, den ich kenne
 • فعل صرف‌شده به آخر جمله‌ی موصولی می‌رود: das Buch, das ich lese
-• برای مالکیت dessen یا deren: die Frau, deren Sohn hier wohnt
+• برای مالکیت dessen یا deren می‌گوییم: die Frau, deren Sohn hier wohnt
 --- summary.en
 • The relative pronoun takes gender and number from the noun before it: der Mann, der dort steht
 • Its case depends on its role inside the relative clause: der Mann, den ich kenne
@@ -320,16 +320,16 @@ Akkusativ | den | die | das | die
 Dativ | dem | der | dem | denen
 Genitiv | dessen | deren | dessen | deren
 --- examples
-Das ist die Frau, *die* neben mir *wohnt*. | این خانمی است که کنار من زندگی می‌کند. | That's the woman who lives next door to me.
-Der Film, *den* wir gestern gesehen *haben*, war super. | فیلمی که دیروز دیدیم عالی بود. | The film we saw yesterday was great.
-Die Kollegen, *mit denen* ich *arbeite*, sind sehr nett. | همکارانی که با آن‌ها کار می‌کنم خیلی خوب‌اند. | The colleagues I work with are very nice.
+Das ist die Frau, *die* neben mir *wohnt*. | این همان خانمی است که در همسایگی من زندگی می‌کند. | That's the woman who lives next door to me.
+Gestern haben wir einen Film gesehen, *den* alle toll *finden*. | دیروز فیلمی دیدیم که به نظر همه عالی است. | Yesterday we saw a film that everyone thinks is great.
+Ich habe Kollegen, *mit denen* ich gern *arbeite*. | همکارهایی دارم که از کار کردن با آن‌ها لذت می‌برم. | I have colleagues I like working with.
 Ich habe einen Freund, *dessen* Vater Arzt *ist*. | دوستی دارم که پدرش دکتر است. | I have a friend whose father is a doctor.
-Das ist alles, *was* ich *weiß*. | این همه‌ی چیزی است که می‌دانم. | That's all I know.
-Wie heißt der Kollege, *der* immer so früh *kommt*? | اسم همکاری که همیشه این‌قدر زود می‌آید چیست؟ | What's the name of the colleague who always comes in so early?
+Das ist alles, *was* ich *weiß*. | همه‌ی چیزی که می‌دانم همین است. | That's all I know.
+Wir haben einen Lehrer, *der* immer gute Laune *hat*. | معلمی داریم که همیشه سرحال است. | We have a teacher who is always in a good mood.
 Die Stadt, *in der* ich geboren *bin*, liegt im Norden. | شهری که در آن به دنیا آمده‌ام در شمال است. | The city I was born in is in the north.
-Das sind die Nachbarn, *denen* wir *geholfen haben*. | این‌ها همسایه‌هایی هستند که به آن‌ها کمک کردیم. | Those are the neighbours we helped.
+Wir haben Nachbarn, *denen* wir oft *helfen*. | همسایه‌هایی داریم که اغلب به آن‌ها کمک می‌کنیم. | We have neighbours we often help.
 Ich suche eine Wohnung, *die* einen Balkon *hat*. | دنبال آپارتمانی هستم که بالکن داشته باشد. | I'm looking for a flat that has a balcony.
-Die Frau, *deren* Sohn in meiner Klasse *ist*, ist Ärztin. | زنی که پسرش در کلاس من است، پزشک است. | The woman whose son is in my class is a doctor.
+Die Frau, *deren* Sohn in meiner Klasse *ist*, ist Ärztin. | خانمی که پسرش در کلاس من است، پزشک است. | The woman whose son is in my class is a doctor.
 
 === de-infinitive-zu
 level: B1
@@ -337,36 +337,36 @@ cat: verbs
 title.fa: مصدر با zu: Ich habe keine Zeit, zu …
 title.en: Infinitive with zu
 title.de: Infinitiv mit zu
-keys: zu Infinitiv, infinitive, مصدر, zu, anzufangen, Lust haben, versuchen, vergessen, es ist wichtig, ohne zu, statt zu, anstatt zu, brauchen zu, haben zu, کردن, کی zu قبل از مصدر بگذارم, مصدر با zu یا بدون zu, anzufangen یعنی چه, zu در فعل جداشدنی کجا می‌آید
+keys: zu Infinitiv, infinitive, مصدر, zu, anzufangen, Lust haben, versuchen, vergessen, es ist wichtig, ohne zu, statt zu, anstatt zu, brauchen zu, haben zu, کردن, کی zu قبل از مصدر بگذارم, مصدر با zu یا بدون zu, anzufangen یعنی چه, zu در فعل جداشدنی کجا می‌آید, Infinitiv mit zu, Infinitivsatz, Infinitivsätze, Infinitivgruppe, infinitive with zu, مصدر با zu, جمله مصدری
 words: ohne, anstatt
 see: de-um-zu-damit, de-separable-verbs, de-modal-verbs, de-infinitive-perfect
 --- fa
-بعد از بسیاری از فعل‌ها، اسم‌ها و عبارت‌ها، فعل دوم به صورت zu + مصدر در آخر جمله می‌آید: Ich versuche, pünktlich zu sein.
+بعد از بسیاری از فعل‌ها، اسم‌ها و عبارت‌ها فعل دوم را به شکل zu + مصدر در آخر جمله می‌آوریم: Ich versuche, pünktlich zu sein.
 
-بعد از این‌ها زیاد می‌آید:
+این ساختار بعد از این‌ها زیاد می‌آید:
 • فعل‌ها: versuchen، vergessen، anfangen، aufhören، vorhaben، hoffen، beginnen
 • عبارت‌ها: Lust haben، Zeit haben، keine Angst haben
-• es ist + صفت: Es ist wichtig, …، Es ist schwer, …
+• عبارت es ist + صفت: Es ist wichtig, …، Es ist schwer, …
 
-بعد از فعل‌های مُدال، werden، lassen و فعل‌های حرکتی (gehen، kommen) zu نمی‌آید: Ich kann schwimmen. Ich gehe einkaufen.
+بعد از فعل‌های مُدال، werden، lassen و فعل‌های حرکتی (gehen، kommen) zu نمی‌آوریم: Ich kann schwimmen. Ich gehe einkaufen.
 
-در فعل‌های جداشدنی zu وسط می‌آید: Ich habe vergessen, dich anzurufen.
+در فعل‌های جداشدنی zu بین پیشوند و فعل می‌آید: Ich habe vergessen, dich anzurufen.
 
-جای zu: درست قبل از مصدر و در آخر عبارت: Ich habe vergessen, das Fenster zu schließen. معمولاً بین جمله‌ی اصلی و عبارت zu ویرگول می‌گذارند.
+جای zu درست قبل از مصدر و در آخر عبارت است: Ich habe vergessen, das Fenster zu schließen. قبل از این عبارت ویرگول می‌گذاریم. اگر عبارت فقط zu + مصدر باشد، ویرگول لازم نیست: Ich versuche zu schlafen.
 
-فاعل مصدر همان فاعل جمله‌ی اصلی است (یا کسی که از متن معلوم است). اگر فاعل‌ها فرق کنند، باید dass بیاید: Ich hoffe, dass du bald kommst.
+فاعل مصدر همان فاعل جمله‌ی اصلی است، یا کسی که از متن معلوم است. اگر دو فاعل متفاوت داریم، باید dass بیاوریم: Ich hoffe, dass du bald kommst.
 
-دو ساختار پرکاربرد دیگر:
-• ohne … zu = بدون اینکه: Er ging, ohne ein Wort zu sagen.
-• statt … zu / anstatt … zu = به جای اینکه: Statt zu lernen, hat sie ferngesehen.
+دو ساختار پرکاربرد دیگر هم هست:
+• ساختار ohne … zu یعنی «بدون اینکه»: Er ging, ohne ein Wort zu sagen.
+• ساختار statt … zu یا anstatt … zu یعنی «به جای اینکه»: Statt zu lernen, hat sie ferngesehen.
 
-اشتباه رایج: فارسی بعد از «سعی می‌کنم» «که» و فعل صرف‌شده می‌آورد، پس فارسی‌زبان‌ها dass با فاعل تکراری می‌سازند: Ich versuche, dass ich pünktlich bin. → Ich versuche, pünktlich zu sein.
+اشتباه رایج: در فارسی بعد از «سعی می‌کنم» فعل صرف‌شده می‌آید («سعی می‌کنم به موقع باشم»). برای همین فارسی‌زبان‌ها dass می‌آورند و فاعل را تکرار می‌کنند: Ich versuche, dass ich pünktlich bin. → Ich versuche, pünktlich zu sein.
 
-اشتباه رایج: zu بعد از فعل مُدال: Ich muss heute zu arbeiten. → Ich muss heute arbeiten.
+اشتباه رایج: بعضی‌ها بعد از فعل مُدال هم zu می‌گذارند: Ich muss heute zu arbeiten. → Ich muss heute arbeiten.
 
-اشتباه رایج: zu جدا از فعل جداشدنی: Ich habe vergessen, zu anrufen. → Ich habe vergessen, anzurufen.
+اشتباه رایج: بعضی‌ها zu را جلوی فعل جداشدنی می‌گذارند، نه وسط آن: Ich habe vergessen, zu anrufen. → Ich habe vergessen, anzurufen.
 
-نکته: nicht/nur brauchen + zu یعنی «لازم نیست / فقط کافی است»: Du brauchst nicht zu kommen. و haben + zu یعنی «باید»: Ich habe heute viel zu tun.
+نکته: ساختار nicht brauchen + zu یعنی «لازم نیست» و nur brauchen + zu یعنی «فقط کافی است»: Du brauchst nicht zu kommen. ساختار haben + zu یعنی «باید»: Ich habe heute viel zu tun.
 --- en
 After many verbs, nouns and expressions, a second verb comes at the end as zu + infinitive: Ich versuche, pünktlich zu sein.
 
@@ -376,7 +376,7 @@ No zu after modal verbs, werden, lassen and verbs of motion: Ich kann schwimmen.
 
 With separable verbs zu goes in the middle: Ich habe vergessen, dich anzurufen.
 
-zu goes directly before the infinitive, at the end of the phrase: Ich habe vergessen, das Fenster zu schließen. A comma usually separates the zu phrase from the main clause.
+zu goes directly before the infinitive, at the end of the phrase: Ich habe vergessen, das Fenster zu schließen. A comma stands before the zu phrase; with only zu + infinitive it is optional: Ich versuche zu schlafen.
 
 The subject of the infinitive is the subject of the main clause (or someone clear from context). If the subjects differ, use dass: Ich hoffe, dass du bald kommst.
 
@@ -394,7 +394,7 @@ Note: nicht/nur brauchen + zu means "don't need to / only need to": Du brauchst 
 --- de
 zu + Infinitiv nach Verben (versuchen, vergessen, anfangen …), Nomen (Lust, Zeit) und es ist + Adjektiv. Kein zu nach Modalverben, werden, lassen. Bei trennbaren Verben: anzurufen.
 
-zu steht direkt vor dem Infinitiv am Ende: Ich habe vergessen, das Fenster zu schließen. Das Subjekt des Infinitivs ist das Subjekt des Hauptsatzes; bei verschiedenen Subjekten braucht man dass: Ich hoffe, dass du bald kommst.
+zu steht direkt vor dem Infinitiv am Ende: Ich habe vergessen, das Fenster zu schließen. Vor der Infinitivgruppe steht ein Komma; bei bloßem zu + Infinitiv ist es freigestellt: Ich versuche zu schlafen. Das Subjekt des Infinitivs ist das Subjekt des Hauptsatzes; bei verschiedenen Subjekten braucht man dass: Ich hoffe, dass du bald kommst.
 
 Weitere Infinitivkonstruktionen:
 • ohne … zu: Er ging, ohne ein Wort zu sagen.
@@ -408,9 +408,9 @@ Typischer Fehler: zu vor dem trennbaren Verb: Ich habe vergessen, zu anrufen. �
 
 Hinweis: nicht/nur brauchen + zu (Du brauchst nicht zu kommen) und haben + zu im Sinne von müssen (Ich habe viel zu tun).
 --- summary.fa
-• بعد از بسیاری از فعل‌ها، اسم‌ها و صفت‌ها مصدر با zu می‌آید: Ich habe keine Lust zu arbeiten.
-• zu درست پیش از مصدر و در آخر جمله می‌آید: Es ist wichtig, Deutsch zu lernen.
-• در فعل‌های جداشدنی zu وسط فعل می‌آید: anfangen → anzufangen
+• بعد از بسیاری از فعل‌ها، اسم‌ها و صفت‌ها مصدر را با zu می‌آوریم: Ich habe keine Lust zu arbeiten.
+• کلمه‌ی zu درست قبل از مصدر و در آخر جمله می‌آید: Es ist wichtig, Deutsch zu lernen.
+• در فعل‌های جداشدنی zu بین پیشوند و فعل می‌آید: anfangen → anzufangen
 • بعد از فعل‌های مُدال zu نمی‌آید: Ich kann schwimmen.
 --- summary.en
 • After many verbs, nouns and adjectives the infinitive takes zu: Ich habe keine Lust zu arbeiten.
@@ -435,7 +435,7 @@ ohne … zu | ohne ein Wort zu sagen
 Ich habe keine Lust, heute *zu kochen*. | امروز حوصله‌ی آشپزی ندارم. | I don't feel like cooking today.
 Es ist wichtig, jeden Tag *zu üben*. | مهم است که هر روز تمرین کنیم. | It's important to practise every day.
 Vergiss nicht, die Tür *abzuschließen*! | یادت نرود در را قفل کنی! | Don't forget to lock the door!
-Er hat angefangen, Deutsch *zu lernen*. | شروع کرده آلمانی یاد بگیرد. | He has started learning German.
+Er hat angefangen, Deutsch *zu lernen*. | یاد گرفتن آلمانی را شروع کرده است. | He has started learning German.
 Wir haben vor, im Sommer *zu heiraten*. | قصد داریم تابستان ازدواج کنیم. | We plan to get married in the summer.
 Ich versuche, mehr Deutsch *zu sprechen*. | سعی می‌کنم بیشتر آلمانی صحبت کنم. | I'm trying to speak more German.
 Er ging, *ohne* ein Wort *zu sagen*. | بدون اینکه حرفی بزند رفت. | He left without saying a word.
@@ -449,30 +449,29 @@ cat: sentences
 title.fa: هدف: um … zu و damit (برای اینکه)
 title.en: Purpose: um … zu and damit (in order to)
 title.de: Finalsätze: um … zu und damit
-keys: um zu, damit, purpose, in order to, هدف, برای اینکه, تا, Finalsatz, wozu, für, zum, um zu können, برای, فرق um zu و damit, um zu یا damit, «برای اینکه» در آلمانی چه می‌شود, هدف را در آلمانی چطور بگویم
+keys: um zu, damit, purpose, in order to, هدف, برای اینکه, تا, Finalsatz, wozu, für, zum, um zu können, برای, فرق um zu و damit, um zu یا damit, «برای اینکه» در آلمانی چه می‌شود, هدف را در آلمانی چطور بگویم, Finalsätze, purpose clause, purpose clauses, جمله هدف, جملات هدف, برای این که, به منظور
 words: um, damit, wozu
 see: de-infinitive-zu, de-weil-dass
 --- fa
-برای گفتن هدف («برای اینکه») دو راه هست:
+برای گفتن هدف، یعنی «برای اینکه» یا «تا»، دو راه داریم:
+• وقتی فاعل هر دو بخش یکی است، um … zu + مصدر می‌گوییم: Ich lerne Deutsch, um in Deutschland zu arbeiten.
+• وقتی فاعل‌ها فرق دارند، damit + جمله‌ی وابسته می‌آوریم: Ich spreche langsam, damit du mich verstehst. البته وقتی فاعل یکی است هم damit درست است.
 
-• um … zu + مصدر: وقتی فاعل هر دو بخش یکی است: Ich lerne Deutsch, um in Deutschland zu arbeiten.
-• damit + جمله‌ی وابسته: وقتی فاعل‌ها فرق دارند (و می‌شود وقتی یکی است هم): Ich spreche langsam, damit du mich verstehst.
+هدف را با Wozu? یا Warum? می‌پرسیم. در um … zu فعل‌های wollen و möchten نمی‌آیند، چون خود این ساختار هدف را نشان می‌دهد. ولی können ممکن است و همراه zu در آخر می‌آید: um besser schlafen zu können.
 
-سؤالش Wozu? یا Warum? است. در um … zu فعل‌های wollen و möchten نمی‌آیند، چون خود um … zu هدف را نشان می‌دهد؛ ولی können ممکن است و قبل از zu در آخر می‌آید: um besser schlafen zu können.
+کلمه‌ی um در شروع بخش هدف می‌آید و zu + مصدر در آخر آن: …, um am Wochenende Freunde zu besuchen. در فعل جداشدنی zu بین پیشوند و فعل می‌آید: um früh aufzustehen.
 
-جای اجزا: um در شروع بخش هدف و zu + مصدر در آخر آن می‌آید: …, um am Wochenende Freunde zu besuchen. در فعل جداشدنی zu وسط می‌آید: um früh aufzustehen.
+بخش هدف می‌تواند اول جمله هم بیاید. در این صورت جمله‌ی اصلی با فعل شروع می‌شود: Um Deutsch zu lernen, besuche ich einen Kurs.
 
-بخش هدف می‌تواند اول جمله هم بیاید؛ آن‌وقت جمله‌ی اصلی با فعل شروع می‌شود: Um Deutsch zu lernen, besuche ich einen Kurs.
+با weil دلیل را می‌گوییم (چون …) و با um … zu و damit هدف را (برای اینکه …). این دو جمله را مقایسه کنید: Ich lerne Deutsch, weil ich in Berlin wohne. / Ich lerne Deutsch, um in Berlin zu studieren.
 
-فرق با weil: weil دلیل را می‌گوید (چون …)، um … zu و damit هدف را (برای اینکه …). مقایسه کن: Ich lerne Deutsch, weil ich in Berlin wohne. / Ich lerne Deutsch, um in Berlin zu studieren.
+اشتباه رایج: در فارسی «برای» را قبل از مصدر می‌آوریم («برای کار کردن»). برای همین فارسی‌زبان‌ها für + مصدر می‌گویند: Ich lerne Deutsch für in Deutschland arbeiten. → Ich lerne Deutsch, um in Deutschland zu arbeiten.
 
-اشتباه رایج: در فارسی «برای» قبل از مصدر می‌آید، پس فارسی‌زبان‌ها für + مصدر می‌گویند: Ich lerne Deutsch für in Deutschland arbeiten. → Ich lerne Deutsch, um in Deutschland zu arbeiten.
+اشتباه رایج: بعضی‌ها um را با دو فاعل متفاوت به کار می‌برند: Ich spreche langsam, um du mich verstehst. → Ich spreche langsam, damit du mich verstehst.
 
-اشتباه رایج: um … zu با دو فاعل متفاوت: Ich spreche langsam, um du mich verstehst. → Ich spreche langsam, damit du mich verstehst.
+اشتباه رایج: بعضی‌ها در جمله‌ی damit فعل wollen یا möchten می‌آورند، در حالی که خود damit هدف را نشان می‌دهد: Ich gebe dir Geld, damit du ein Eis kaufen willst. → Ich gebe dir Geld, damit du ein Eis kaufst.
 
-اشتباه رایج: wollen یا möchten در جمله‌ی damit، چون در فارسی «که بخواهد» گفته می‌شود: Ich gebe dir Geld, damit du ein Eis kaufen willst. → Ich gebe dir Geld, damit du ein Eis kaufst.
-
-نکته: برای هدف کوتاه می‌شود از für + اسم یا zum + مصدرِ اسم‌شده استفاده کرد: Ich brauche Geld für den Urlaub. Ich brauche eine Brille zum Lesen.
+نکته: هدف کوتاه را می‌شود با für + اسم گفت: Ich brauche Geld für den Urlaub. راه دیگر zum + مصدری است که اسم شده است: Ich brauche eine Brille zum Lesen.
 --- en
 Two ways to express purpose:
 • um … zu + infinitive when both parts have the same subject: Ich lerne Deutsch, um in Deutschland zu arbeiten.
@@ -508,9 +507,9 @@ Typischer Fehler: wollen im damit-Satz: …, damit du ein Eis kaufen willst. →
 
 Hinweis: Kurz geht es auch mit für + Nomen oder zum + Infinitiv: Ich brauche eine Brille zum Lesen.
 --- summary.fa
-• um … zu برای هدف، وقتی فاعل هر دو بخش یکی است: Ich lerne Deutsch, um in Berlin zu arbeiten.
-• damit وقتی فاعل‌ها فرق دارند: Ich erkläre es, damit du es verstehst.
-• در جمله‌ی damit فعل صرف‌شده به آخر می‌رود و در um … zu مصدر با zu در آخر است.
+• وقتی فاعل هر دو بخش یکی است، هدف را با um … zu می‌گوییم: Ich lerne Deutsch, um in Berlin zu arbeiten.
+• وقتی فاعل‌ها فرق دارند، damit می‌گوییم: Ich erkläre es, damit du es verstehst.
+• در جمله‌ی damit فعل صرف‌شده به آخر می‌رود. در um … zu هم مصدر با zu در آخر است.
 --- summary.en
 • um … zu expresses purpose when both parts have the same subject: Ich lerne Deutsch, um in Berlin zu arbeiten.
 • damit is used when the subjects are different: Ich erkläre es, damit du es verstehst.
@@ -527,12 +526,12 @@ zum + Nomen | – | kein Verb | eine Brille *zum Lesen*
 für + Nomen | – | kein Verb | Geld *für den Urlaub*
 --- examples
 Ich spare Geld, *um* ein Auto *zu kaufen*. | پول جمع می‌کنم تا ماشین بخرم. | I'm saving money to buy a car.
-Er steht früh auf, *um* den Bus nicht *zu verpassen*. | زود بیدار می‌شود تا اتوبوس را از دست ندهد. | He gets up early so as not to miss the bus.
+Er steht früh auf, *um* den Bus nicht *zu verpassen*. | زود از خواب بلند می‌شود تا اتوبوس را از دست ندهد. | He gets up early so as not to miss the bus.
 Ich erkläre es noch einmal, *damit* alle es *verstehen*. | دوباره توضیح می‌دهم تا همه بفهمند. | I'll explain it again so that everyone understands.
 Wir gehen früh los, *damit* wir pünktlich *sind*. | زود راه می‌افتیم که به موقع برسیم. | We're leaving early so that we're on time.
 *Wozu* brauchst du das? | این را برای چه لازم داری؟ | What do you need that for?
 *Um* Deutsch *zu lernen*, besuche ich einen Abendkurs. | برای یاد گرفتن آلمانی به یک کلاس شبانه می‌روم. | To learn German, I'm taking an evening class.
-Ich rufe dich morgen an, *damit* du den Termin nicht *vergisst*. | فردا به تو زنگ می‌زنم تا وقت قرار یادت نرود. | I'll call you tomorrow so you don't forget the appointment.
+Ich rufe dich morgen an, *damit* du den Termin nicht *vergisst*. | فردا به تو زنگ می‌زنم تا قرارت یادت نرود. | I'll call you tomorrow so you don't forget the appointment.
 Sie fährt nach Hamburg, *um* ihre Oma *zu besuchen*. | به هامبورگ می‌رود تا مادربزرگش را ببیند. | She's going to Hamburg to visit her grandma.
 Er geht früh ins Bett, *um* morgen fit *zu sein*. | زود می‌خوابد تا فردا سرحال باشد. | He goes to bed early so as to be fit tomorrow.
 Ich brauche eine Brille *zum Lesen*. | برای مطالعه عینک لازم دارم. | I need glasses for reading.
@@ -543,35 +542,34 @@ cat: passive
 title.fa: جمله‌ی مجهول (Passiv): wird gemacht، wurde gebaut
 title.en: The passive: wird gemacht, wurde gebaut
 title.de: Das Passiv (Vorgangspassiv)
-keys: Passiv, passive, مجهول, werden, wird gemacht, wurde, worden, von, durch, Vorgangspassiv, worden, geworden, Passiv Präteritum, Passiv Perfekt, durch, ساخته شد, مجهول در آلمانی چطور ساخته می‌شود, فرق worden و geworden, von یا durch در مجهول, گذشته مجهول در آلمانی
+keys: Passiv, passive, مجهول, werden, wird gemacht, wurde, worden, von, durch, Vorgangspassiv, worden, geworden, Passiv Präteritum, Passiv Perfekt, durch, ساخته شد, مجهول در آلمانی چطور ساخته می‌شود, فرق worden و geworden, von یا durch در مجهول, گذشته مجهول در آلمانی, Passivsatz, Passivsätze, Passiv Präsens, Passiv mit Modalverb, passive voice, فعل مجهول, افعال مجهول, جمله مجهول, جملات مجهول, جمله‌های مجهول
 see: de-future, de-passive-advanced, de-perfekt
 --- fa
-در جمله‌ی مجهول، خود کار مهم است نه انجام‌دهنده‌اش. ساختار: werden (صرف‌شده) + Partizip II (آخر جمله).
-
+وقتی خود کار مهم است، نه کسی که آن را انجام می‌دهد، جمله‌ی مجهول می‌سازیم. فعل werden را صرف می‌کنیم و Partizip II را در آخر جمله می‌آوریم.
 • حال: Das Haus wird gebaut (خانه دارد ساخته می‌شود).
 • گذشته‌ی ساده: Das Haus wurde 1990 gebaut.
-• Perfekt: Das Haus ist gebaut worden (در مجهول worden، نه geworden، و همیشه با sein).
+• در Perfekt فعل کمکی همیشه sein است و به جای geworden کلمه‌ی worden می‌آید: Das Haus ist gebaut worden.
 • با فعل مُدال: Das Haus muss renoviert werden.
 
-انجام‌دهنده اگر لازم باشد با von + Dativ می‌آید: Das Bild wurde von Picasso gemalt. مفعول جمله‌ی معلوم فاعلِ مجهول می‌شود (Akkusativ → Nominativ): Man repariert den Wagen → Der Wagen wird repariert.
+اگر بخواهیم بگوییم چه کسی کار را انجام داده است، von + Dativ می‌آوریم: Das Bild wurde von Picasso gemalt. مفعول جمله‌ی معلوم در جمله‌ی مجهول فاعل می‌شود (Akkusativ → Nominativ): Man repariert den Wagen → Der Wagen wird repariert.
 
 صرف werden در مجهول:
 • حال: ich werde، du wirst، er/sie/es wird، wir werden، ihr werdet، sie werden
 • گذشته: ich wurde، du wurdest، er wurde، wir wurden، ihr wurdet، sie wurden
 
-مجهول در Präteritum در خبر و نوشتار خیلی رایج است: Der Täter wurde gestern festgenommen. در گفتار بیشتر Perfekt می‌آید: Mein Fahrrad ist gestohlen worden.
+مجهول با Präteritum در خبر و نوشتار خیلی رایج است: Der Täter wurde gestern festgenommen. در گفتار بیشتر Perfekt می‌گوییم: Mein Fahrrad ist gestohlen worden.
 
-مفعول Dativ در مجهول Dativ می‌ماند و فاعل نمی‌شود: Man hilft dem Kind → Dem Kind wird geholfen.
+مفعول Dativ در جمله‌ی مجهول هم Dativ می‌ماند و فاعل نمی‌شود: Man hilft dem Kind → Dem Kind wird geholfen.
 
-اگر فعل مفعول Akkusativ نداشته باشد، مجهول بدون فاعل هم ممکن است: Hier wird nicht geraucht. (برای جزئیات درس مجهول پیشرفته را ببین.)
+اگر فعل مفعول Akkusativ نداشته باشد، می‌توانیم مجهول را بدون فاعل بسازیم: Hier wird nicht geraucht. جزئیات بیشتر در درس «مجهول پیشرفته» آمده است.
 
-اشتباه رایج: فارسی‌زبان‌ها مجهول را با sein می‌سازند، چون «شد» و «است» را قاطی می‌کنند. sein + Partizip حالت را نشان می‌دهد، نه خود کار: Das Haus ist 1990 gebaut. → Das Haus wurde 1990 gebaut.
+اشتباه رایج: بعضی فارسی‌زبان‌ها «شد» و «است» را با هم اشتباه می‌گیرند و مجهول را با sein می‌سازند. ولی sein + Partizip وضعیت را نشان می‌دهد، نه خود کار را: Das Haus ist 1990 gebaut. → Das Haus wurde 1990 gebaut.
 
-اشتباه رایج: geworden به جای worden در Perfekt مجهول: Das Auto ist repariert geworden. → Das Auto ist repariert worden.
+اشتباه رایج: بعضی‌ها در Perfekt مجهول به جای worden کلمه‌ی geworden می‌گذارند: Das Auto ist repariert geworden. → Das Auto ist repariert worden.
 
-اشتباه رایج: حالت غلط بعد از von، که همیشه Dativ می‌گیرد: Der Brief wurde von meinen Bruder geschrieben. → Der Brief wurde von meinem Bruder geschrieben.
+اشتباه رایج: بعد از von همیشه Dativ می‌آید، ولی بعضی‌ها حالت دیگری می‌گذارند: Der Brief wurde von meinen Bruder geschrieben. → Der Brief wurde von meinem Bruder geschrieben.
 
-نکته: برای آدم von می‌آید، ولی برای وسیله یا علت (مثل آتش، زلزله، باد) بیشتر durch + Akkusativ: Die Stadt wurde durch ein Erdbeben zerstört.
+نکته: برای آدم‌ها von می‌گوییم. برای وسیله یا علت (مثل آتش، زلزله، باد) بیشتر durch + Akkusativ می‌آوریم: Die Stadt wurde durch ein Erdbeben zerstört. گاهی von هم درست است: Der Baum wurde vom Blitz getroffen.
 --- en
 In the passive the action matters, not who does it: werden (conjugated) + past participle (at the end).
 
@@ -598,7 +596,7 @@ Common mistake: geworden instead of worden in the Perfekt passive: Das Auto ist 
 
 Common mistake: the wrong case after von, which always takes the dative: Der Brief wurde von meinen Bruder geschrieben. → Der Brief wurde von meinem Bruder geschrieben.
 
-Note: von is used for people; for a means or a cause (fire, earthquake, wind) durch + accusative is common: Die Stadt wurde durch ein Erdbeben zerstört.
+Note: von is used for people; for a means or a cause (fire, earthquake, wind) durch + accusative is common: Die Stadt wurde durch ein Erdbeben zerstört. von is sometimes possible too: Der Baum wurde vom Blitz getroffen.
 --- de
 Vorgangspassiv: werden + Partizip II. Präsens: wird gebaut, Präteritum: wurde gebaut, Perfekt: ist gebaut worden, mit Modalverb: muss gebaut werden. Agens mit von + Dativ.
 
@@ -612,12 +610,12 @@ Typischer Fehler: geworden statt worden: Das Auto ist repariert geworden. → Da
 
 Typischer Fehler: falscher Kasus nach von: von meinen Bruder → von meinem Bruder.
 
-Hinweis: von + Dativ für Personen, durch + Akkusativ für Mittel oder Ursachen: Die Stadt wurde durch ein Erdbeben zerstört.
+Hinweis: von + Dativ für Personen, durch + Akkusativ für Mittel oder Ursachen: Die Stadt wurde durch ein Erdbeben zerstört. Manchmal geht auch von: Der Baum wurde vom Blitz getroffen.
 --- summary.fa
-• مجهول = werden + Partizip II: Das Haus wird gebaut.
-• گذشته‌ی ساده با wurde: Das Haus wurde gebaut.
-• Perfekt با sein و worden (نه geworden): Das Haus ist gebaut worden.
-• کننده با von (شخص) یا durch (وسیله یا علت): Das Bild wurde von Picasso gemalt.
+• مجهول را با werden و Partizip II می‌سازیم: Das Haus wird gebaut.
+• در گذشته‌ی ساده wurde می‌گوییم: Das Haus wurde gebaut.
+• در Perfekt از sein و worden استفاده می‌کنیم، نه geworden: Das Haus ist gebaut worden.
+• انجام‌دهنده‌ی کار با von (شخص) یا durch (وسیله یا علت) می‌آید: Das Bild wurde von Picasso gemalt.
 --- summary.en
 • Passive = werden + past participle: Das Haus wird gebaut.
 • Simple past with wurde: Das Haus wurde gebaut.
@@ -638,10 +636,10 @@ Modalverb | *Man* *muss* das Auto *reparieren*. | Das Auto *muss repariert werde
 In Österreich *wird* Deutsch *gesprochen*. | در اتریش به آلمانی صحبت می‌شود. | German is spoken in Austria.
 Das Museum *wurde* 1905 *eröffnet*. | موزه در سال ۱۹۰۵ افتتاح شد. | The museum was opened in 1905.
 Mein Fahrrad *ist gestohlen worden*. | دوچرخه‌ام دزدیده شده است. | My bike has been stolen.
-Die Rechnung *muss* bis Freitag *bezahlt werden*. | صورتحساب باید تا جمعه پرداخت شود. | The bill must be paid by Friday.
+Die Rechnung *muss* bis Freitag *bezahlt werden*. | صورت‌حساب باید تا جمعه پرداخت شود. | The bill must be paid by Friday.
 Das Buch *wurde* *von einer jungen Autorin* *geschrieben*. | این کتاب را یک نویسنده‌ی جوان نوشته است. | The book was written by a young author.
 Hier *wird* nicht *geraucht*. | اینجا سیگار کشیدن ممنوع است. | There's no smoking here.
-Die Post *wird* jeden Morgen *gebracht*. | نامه‌ها هر روز صبح آورده می‌شوند. | The post is delivered every morning.
+Die Post *wird* jeden Morgen *gebracht*. | نامه‌ها را هر روز صبح می‌آورند. | The post is delivered every morning.
 Der Dieb *wurde* gestern *festgenommen*. | دزد دیروز دستگیر شد. | The thief was arrested yesterday.
 Die Stadt *wurde* *durch ein Erdbeben* *zerstört*. | شهر بر اثر زلزله ویران شد. | The city was destroyed by an earthquake.
 Dem Mann *wurde* sofort *geholfen*. | فوراً به آن مرد کمک شد. | The man was helped immediately.
@@ -649,38 +647,37 @@ Dem Mann *wurde* sofort *geholfen*. | فوراً به آن مرد کمک شد. |
 === de-genitive
 level: B1
 cat: cases
-title.fa: حالت ملکی (Genitiv): des Mannes، der Frau
+title.fa: حالت Genitiv (حالت ملکی): des Mannes، der Frau
 title.en: The genitive case: des Mannes, der Frau
 title.de: Der Genitiv
-keys: Genitiv, genitive, ملکی, اضافه, des, eines, -s, -es, wessen, von, whose, of, Genitiv Endung, Peters, Klaus', apostrophe, کسره اضافه, حالت ملکی در آلمانی چیست, کی des بگویم, s آخر اسم برای مالکیت, Genitiv یا von
+keys: Genitiv, genitive, ملکی, اضافه, des, eines, -s, -es, wessen, von, whose, of, Genitiv Endung, Peters, Klaus', apostrophe, کسره اضافه, حالت ملکی در آلمانی چیست, کی des بگویم, s آخر اسم برای مالکیت, Genitiv یا von, genitive case, Wesfall, Genitivattribut, حالت Genitiv, گنیتیو, مضاف الیه
 words: des, eines, wessen, wegen, trotz, während, statt
 see: de-dative, de-article-declension, de-prep-genitive, de-relative-clauses
 --- fa
-Genitiv مالکیت را نشان می‌دهد (مثل کسره‌ی اضافه در فارسی: ماشینِ پدر): das Auto des Vaters.
+حالت Genitiv نشان می‌دهد چیزی مال کیست، مثل کسره‌ی اضافه در «ماشینِ پدر»: das Auto des Vaters.
+• برای مذکر و خنثی des یا eines می‌آید و خود اسم هم ‎-s‎ یا ‎-es‎ می‌گیرد: des Mannes، des Kindes، des Autos
+• برای مؤنث der یا einer می‌آید و برای جمع der: der Frau، der Kinder
 
-• مذکر و خنثی: des / eines، و خود اسم ‎-s‎ یا ‎-es‎ می‌گیرد: des Mannes، des Kindes، des Autos
-• مؤنث و جمع: der / einer: der Frau، der Kinder
+اسم خاص فقط ‎-s‎ می‌گیرد و قبل از اسم دیگر می‌آید، بدون آپاستروف: Peters Auto، Saras Bruder.
 
-با اسم خاص فقط ‎-s‎ می‌آید و قبل از اسم: Peters Auto، Saras Bruder (بدون آپاستروف).
+در گفتار خیلی وقت‌ها به جای Genitiv از von + Dativ استفاده می‌کنیم: das Auto von meinem Vater. خود Genitiv در نوشتار و بعد از حروف اضافه‌ی wegen، trotz، während و statt رایج است.
 
-در گفتار به جای Genitiv خیلی وقت‌ها von + Dativ می‌گویند: das Auto von meinem Vater. Genitiv در نوشتار و بعد از حرف اضافه‌های wegen، trotz، während و statt رایج است.
-
-‎-es‎ یا ‎-s‎؟
+کجا ‎-es‎ می‌آید و کجا ‎-s‎؟
 • اسم‌های یک‌هجایی معمولاً ‎-es‎ می‌گیرند: des Mannes، des Tages، des Buches
-• اسم‌های چندهجایی ‎-s‎: des Vaters، des Computers، des Lehrers
-• اسم‌هایی که به s، ß، x، z ختم می‌شوند همیشه ‎-es‎: des Hauses، des Platzes
+• اسم‌های چندهجایی ‎-s‎ می‌گیرند: des Vaters، des Computers، des Lehrers
+• اسم‌هایی که به s، ß، x یا z ختم می‌شوند همیشه ‎-es‎ می‌گیرند: des Hauses، des Platzes
 
-صفت بعد از des، der، eines و einer در Genitiv ‎-en‎ می‌گیرد: wegen des schlechten Wetters، die Wohnung meiner älteren Schwester.
+صفت بعد از des، der، eines و einer در Genitiv پسوند ‎-en‎ می‌گیرد: wegen des schlechten Wetters، die Wohnung meiner älteren Schwester.
 
-ترتیب: Genitiv بعد از اسم می‌آید، مثل کسره‌ی اضافه در فارسی: der Garten des Hauses. فقط اسم خاص قبل از اسم می‌آید: Annas Garten.
+حالت Genitiv هم مثل کسره‌ی اضافه بعد از اسم اصلی می‌آید: der Garten des Hauses. فقط اسم خاص قبل از اسم اصلی می‌آید: Annas Garten.
 
-اسم‌های n-Deklination در Genitiv ‎-n‎ می‌گیرند، نه ‎-s: des Kollegen، des Studenten، des Menschen.
+اسم‌های گروه n-Deklination در Genitiv پسوند ‎-n‎ یا ‎-en‎ می‌گیرند، نه ‎-s‎: des Kollegen، des Studenten، des Menschen.
 
-اشتباه رایج: در فارسی کسره‌ی اضافه کافی است و حرف تعریف وجود ندارد، پس فارسی‌زبان‌ها حرف تعریف یا ‎-s‎ را فراموش می‌کنند: das Auto der Vater → das Auto des Vaters.
+اشتباه رایج: در فارسی کسره‌ی اضافه کافی است و حرف تعریف نداریم. برای همین فارسی‌زبان‌ها حرف تعریف درست یا ‎-s‎ را فراموش می‌کنند: das Auto der Vater → das Auto des Vaters.
 
-اشتباه رایج: آپاستروف مثل انگلیسی: Sara's Bruder → Saras Bruder.
+اشتباه رایج: بعضی‌ها مثل انگلیسی آپاستروف می‌گذارند: Sara's Bruder → Saras Bruder.
 
-اشتباه رایج: ‎-s‎ برای اسم مؤنث یا جمع. اسم مؤنث در Genitiv هیچ پسوندی نمی‌گیرد: die Tasche der Fraus → die Tasche der Frau.
+اشتباه رایج: بعضی‌ها به اسم مؤنث یا جمع هم ‎-s‎ اضافه می‌کنند. ولی اسم مؤنث در Genitiv هیچ پسوندی نمی‌گیرد: die Tasche der Fraus → die Tasche der Frau.
 
 نکته: اسم خاصی که به s، ß، x یا z ختم می‌شود فقط آپاستروف می‌گیرد: Klaus' Auto. در گفتار بیشتر می‌گویند: das Auto von Klaus.
 --- en
@@ -726,10 +723,10 @@ Typischer Fehler: -s bei femininen Nomen: der Fraus → der Frau.
 
 Hinweis: Namen auf s, ß, x, z bekommen nur einen Apostroph: Klaus' Auto.
 --- summary.fa
-• Genitiv مالکیت را نشان می‌دهد و بعد از اسم اصلی می‌آید: das Auto des Vaters
-• مذکر و خنثی: des یا eines و پسوند -s یا -es روی اسم: des Mannes, des Kindes
-• مؤنث و جمع: der و بدون پسوند: die Tasche der Frau
-• در گفتار بیشتر von + Dativ می‌گویند: das Auto von meinem Vater
+• حالت Genitiv نشان می‌دهد چیزی مال کیست و بعد از اسم اصلی می‌آید: das Auto des Vaters
+• برای مذکر و خنثی des یا eines می‌آید و خود اسم ‎-s‎ یا ‎-es‎ می‌گیرد: des Mannes، des Kindes
+• برای مؤنث و جمع der می‌آید و اسم پسوندی نمی‌گیرد: die Tasche der Frau
+• در گفتار بیشتر von + Dativ می‌گوییم: das Auto von meinem Vater
 --- summary.en
 • The genitive shows possession and follows the main noun: das Auto des Vaters
 • Masculine and neuter: des or eines, plus -s or -es on the noun: des Mannes, des Kindes
@@ -759,40 +756,40 @@ Die Meinung *meines Kollegen* ist mir wichtig. | نظر همکارم برایم 
 === de-prep-genitive
 level: B1
 cat: prepositions
-title.fa: حرف اضافه‌های Genitiv: wegen، trotz، während، statt
+title.fa: حروف اضافه‌ی Genitiv: wegen، trotz، während، statt
 title.en: Genitive prepositions: wegen, trotz, während, statt
 title.de: Präpositionen mit Genitiv
-keys: wegen, trotz, während, statt, anstatt, innerhalb, außerhalb, aufgrund, به خاطر, با وجود, Genitiv Präposition, meinetwegen, deinetwegen, wegen weil, trotz obwohl, به دلیل, wegen با چه حالتی می‌آید, فرق wegen و weil, فرق trotz و obwohl, «به خاطر» در آلمانی چه می‌شود
+keys: wegen, trotz, während, statt, anstatt, innerhalb, außerhalb, aufgrund, به خاطر, با وجود, Genitiv Präposition, meinetwegen, deinetwegen, wegen weil, trotz obwohl, به دلیل, wegen با چه حالتی می‌آید, فرق wegen و weil, فرق trotz و obwohl, «به خاطر» در آلمانی چه می‌شود, Genitivpräpositionen, Präpositionen mit Genitiv, genitive prepositions, prepositions with genitive, because of, despite, during, instead of, Präpositionen, حروف اضافه, حروف اضافه با Genitiv
 words: wegen, trotz, während, statt, anstatt, innerhalb, außerhalb, aufgrund, meinetwegen
 see: de-genitive, de-concessive
 --- fa
-این حرف اضافه‌ها در زبان رسمی Genitiv می‌گیرند:
+این حروف اضافه در زبان رسمی Genitiv می‌گیرند:
 • wegen = به خاطرِ (علت): wegen des Regens
 • trotz = با وجودِ: trotz des Regens
 • während = در طولِ: während des Essens
-• statt / anstatt = به جای: statt eines Autos
-• innerhalb / außerhalb = داخل / خارجِ (زمان یا مکان): innerhalb einer Woche
-• aufgrund = بر اساس، به دلیلِ
+• statt / anstatt = به جایِ: statt eines Autos
+• innerhalb / außerhalb = داخلِ / خارجِ (زمان یا مکان): innerhalb einer Woche. قبل از عدد von + Dativ می‌آید: innerhalb von zwei Tagen
+• aufgrund = بر اساسِ، به دلیلِ
 
-در گفتار خیلی‌ها بعد از wegen و trotz از Dativ استفاده می‌کنند (wegen dem Regen)، که غیررسمی است.
+در گفتار خیلی‌ها بعد از wegen و trotz از Dativ استفاده می‌کنند، ولی این شکل غیررسمی است: wegen dem Regen.
 
-حرف اضافه یا حرف ربط؟ wegen و trotz قبل از اسم می‌آیند؛ برای جمله‌ی کامل weil و obwohl لازم است:
+بعد از wegen و trotz فقط اسم می‌آید. برای یک جمله‌ی کامل weil و obwohl لازم داریم:
 • Wegen des Regens bleibe ich zu Hause. / Weil es regnet, bleibe ich zu Hause.
 • Trotz des Regens gehe ich spazieren. / Obwohl es regnet, gehe ich spazieren.
 
-während هر دو نقش را دارد: حرف اضافه با Genitiv (während des Essens) و حرف ربط با فعل در آخر (während wir essen).
+کلمه‌ی während هم حرف اضافه است و هم حرف ربط. وقتی حرف اضافه است، Genitiv می‌گیرد (während des Essens). وقتی حرف ربط است، فعل آخر می‌آید (während wir essen).
 
-اگر بعد از wegen یا trotz یک اسم مفرد بدون حرف تعریف و بدون صفت بیاید، معمولاً بی‌پسوند می‌ماند: wegen Krankheit geschlossen، trotz Regen.
+اگر بعد از wegen یا trotz یک اسم مفرد بدون حرف تعریف و بدون صفت بیاید، معمولاً پسوند نمی‌گیرد: wegen Umbau geschlossen، trotz Regen.
 
-اشتباه رایج: wegen را مثل weil با جمله به کار می‌برند، چون در فارسی «به خاطر اینکه» و «به خاطرِ» شبیه‌اند: Wegen es regnet, bleibe ich hier. → Weil es regnet, bleibe ich hier.
+اشتباه رایج: در فارسی «به خاطرِ» و «به خاطر اینکه» شبیه هم‌اند. برای همین بعضی‌ها بعد از wegen هم مثل weil جمله می‌آورند: Wegen es regnet, bleibe ich hier. → Weil es regnet, bleibe ich hier.
 
-اشتباه رایج: Akkusativ به جای Genitiv: trotz den Regen → trotz des Regens.
+اشتباه رایج: بعضی‌ها به جای Genitiv از Akkusativ استفاده می‌کنند: trotz den Regen → trotz des Regens.
 
-اشتباه رایج: فراموش کردن ‎-s‎ اسم: während des Unterricht → während des Unterrichts.
+اشتباه رایج: بعضی‌ها پسوند ‎-s‎ اسم را فراموش می‌کنند: während des Unterricht → während des Unterrichts.
 
-نکته: «به خاطر من / تو» با شکل‌های خاص گفته می‌شود: meinetwegen، deinetwegen، seinetwegen. meinetwegen در گفتار یعنی «از نظر من اشکالی ندارد» هم هست: Meinetwegen können wir gehen.
+نکته: در نوشته‌ی رسمی برای «به خاطر من / تو / او» می‌نویسیم: meinetwegen، deinetwegen، seinetwegen. در گفتار اغلب می‌گویند: wegen mir، wegen dir. کلمه‌ی meinetwegen در گفتار معمولاً یعنی «از نظر من اشکالی ندارد»: Meinetwegen können wir gehen.
 --- en
-In standard German these prepositions take the genitive: wegen (because of), trotz (despite), während (during), statt/anstatt (instead of), innerhalb/außerhalb (within/outside), aufgrund (due to).
+In standard German these prepositions take the genitive: wegen (because of), trotz (despite), während (during), statt/anstatt (instead of), innerhalb/außerhalb (within/outside), aufgrund (due to). Before a number innerhalb takes von + dative: innerhalb von zwei Tagen.
 
 In casual speech many people use the dative after wegen and trotz (wegen dem Regen) – informal.
 
@@ -802,7 +799,7 @@ Preposition or conjunction? wegen and trotz come before a noun; for a whole clau
 
 während is both: a preposition with the genitive (während des Essens) and a conjunction with the verb at the end (während wir essen).
 
-A singular noun without article or adjective after wegen or trotz usually has no ending: wegen Krankheit geschlossen, trotz Regen.
+A singular noun without article or adjective after wegen or trotz usually has no ending: wegen Umbau geschlossen, trotz Regen.
 
 Common mistake: using wegen like weil before a clause: Wegen es regnet, bleibe ich hier. → Weil es regnet, bleibe ich hier.
 
@@ -810,13 +807,13 @@ Common mistake: accusative instead of genitive: trotz den Regen → trotz des Re
 
 Common mistake: forgetting the -s on the noun: während des Unterricht → während des Unterrichts.
 
-Note: "because of me / you" has special forms: meinetwegen, deinetwegen, seinetwegen. In speech meinetwegen also means "fine by me": Meinetwegen können wir gehen.
+Note: "because of me / you" is meinetwegen, deinetwegen, seinetwegen in formal writing; in speech people often say wegen mir, wegen dir. In speech meinetwegen usually means "fine by me": Meinetwegen können wir gehen.
 --- de
-Mit Genitiv: wegen, trotz, während, (an)statt, innerhalb, außerhalb, aufgrund. Umgangssprachlich oft mit Dativ.
+Mit Genitiv: wegen, trotz, während, (an)statt, innerhalb, außerhalb, aufgrund. Vor Zahlen: innerhalb von + Dativ (innerhalb von zwei Tagen). Umgangssprachlich oft mit Dativ.
 
 wegen und trotz stehen vor Nomen; für Nebensätze braucht man weil und obwohl: Wegen des Regens … / Weil es regnet, … während ist Präposition (während des Essens) und Konjunktion (während wir essen).
 
-Ein Nomen ohne Artikel und Adjektiv bleibt oft ohne Endung: wegen Krankheit geschlossen, trotz Regen.
+Ein Nomen ohne Artikel und Adjektiv bleibt oft ohne Endung: wegen Umbau geschlossen, trotz Regen.
 
 Typischer Fehler: wegen mit Nebensatz: Wegen es regnet, … → Weil es regnet, …
 
@@ -824,12 +821,12 @@ Typischer Fehler: Akkusativ statt Genitiv: trotz den Regen → trotz des Regens.
 
 Typischer Fehler: fehlendes -s: während des Unterricht → während des Unterrichts.
 
-Hinweis: meinetwegen, deinetwegen, seinetwegen; umgangssprachlich heißt meinetwegen auch „von mir aus“.
+Hinweis: meinetwegen, deinetwegen, seinetwegen ist gehoben; mündlich sagt man oft wegen mir, wegen dir. meinetwegen heißt heute oft „von mir aus“: Meinetwegen können wir gehen.
 --- summary.fa
-• wegen، trotz، während، statt و innerhalb با Genitiv می‌آیند: wegen des Regens
-• wegen علت را می‌گوید و trotz یعنی «با وجود»: trotz des Wetters
-• wegen و trotz پیش از اسم می‌آیند، weil و obwohl جمله‌ی پیرو می‌سازند: Obwohl es regnet, …
-• در گفتار گاهی wegen با Dativ هم می‌آید: wegen dem Regen
+• بعد از wegen، trotz، während، statt و innerhalb حالت Genitiv می‌آید: wegen des Regens
+• با wegen علت را می‌گوییم و trotz یعنی «با وجودِ»: trotz des Wetters
+• بعد از wegen و trotz اسم می‌آید، ولی weil و obwohl جمله‌ی وابسته می‌سازند: Obwohl es regnet, …
+• در گفتار گاهی wegen را با Dativ هم می‌گویند: wegen dem Regen
 --- summary.en
 • wegen, trotz, während, statt and innerhalb take the genitive: wegen des Regens
 • wegen gives a reason, trotz means "despite": trotz des Wetters
@@ -845,8 +842,8 @@ Präposition | Bedeutung | Beispiel
 wegen | because of · به خاطرِ | wegen des Regens
 trotz | despite · با وجودِ | trotz des Regens
 während | during · در طولِ | während des Essens
-(an)statt | instead of · به جای | statt eines Autos
-innerhalb | within · ظرفِ، داخلِ | innerhalb einer Woche
+(an)statt | instead of · به جایِ | statt eines Autos
+innerhalb | within · ظرفِ، داخلِ | innerhalb einer Woche, innerhalb von zwei Tagen
 außerhalb | outside · بیرونِ | außerhalb der Stadt
 aufgrund | due to · به دلیلِ | aufgrund des Wetters
 --- examples
@@ -856,7 +853,7 @@ aufgrund | due to · به دلیلِ | aufgrund des Wetters
 *Statt eines Kuchens* habe ich Kekse gekauft. | به جای کیک، بیسکویت خریدم. | Instead of a cake I bought biscuits.
 Bitte antworten Sie *innerhalb einer Woche*. | لطفاً ظرف یک هفته جواب دهید. | Please reply within a week.
 *Wegen der Hitze* bleiben wir heute zu Hause. | به خاطر گرما امروز در خانه می‌مانیم. | Because of the heat we're staying at home today.
-*Trotz seiner Erkältung* ist er zur Arbeit gegangen. | با وجود سرماخوردگی‌اش سر کار رفت. | Despite his cold he went to work.
+*Trotz seiner Erkältung* ist er zur Arbeit gegangen. | با وجود سرماخوردگی سر کار رفت. | Despite his cold he went to work.
 *Außerhalb der Stadt* ist die Miete billiger. | بیرون از شهر اجاره‌خانه ارزان‌تر است. | Outside the city the rent is cheaper.
 *Aufgrund des Wetters* wurde das Konzert abgesagt. | به دلیل وضع هوا کنسرت لغو شد. | Due to the weather the concert was cancelled.
 *Während der Ferien* arbeite ich in einem Café. | در طول تعطیلات در یک کافه کار می‌کنم. | During the holidays I work in a café.
@@ -867,47 +864,47 @@ cat: conditionals
 title.fa: جمله‌ی شرطی غیرواقعی و آرزو (Konjunktiv II): wenn ich … wäre
 title.en: Unreal conditions and wishes (Konjunktiv II): wenn ich … wäre
 title.de: Konjunktiv II: irreale Bedingungen und Wünsche
-keys: Konjunktiv II, conditional, شرطی, آرزو, wish, if I were, würde, wäre, hätte, wenn, irreal, Ratschlag, wenn ich Zeit hätte, an deiner Stelle, ich wünschte, اگر … بودم, کاش, «اگر … بودم» در آلمانی, «کاش» در آلمانی چه می‌شود, کی از würde استفاده کنم, درخواست مؤدبانه در آلمانی, جمله شرطی غیرواقعی
+keys: Konjunktiv II, conditional, شرطی, آرزو, wish, if I were, würde, wäre, hätte, wenn, irreal, Ratschlag, wenn ich Zeit hätte, an deiner Stelle, ich wünschte, اگر … بودم, کاش, «اگر … بودم» در آلمانی, «کاش» در آلمانی چه می‌شود, کی از würde استفاده کنم, درخواست مؤدبانه در آلمانی, جمله شرطی غیرواقعی, Konjunktiv 2, irrealer Bedingungssatz, irreale Bedingungssätze, Konditionalsatz, Konditionalsätze, if clauses, جمله شرطی, جملات شرطی, جمله‌های شرطی, شرطی غیرواقعی
 words: wäre, hätte, würde, könnte, müsste, sollte, dürfte
 see: de-konjunktiv-polite, de-konjunktiv2-past, de-weil-dass, de-konjunktiv2-forms, de-conditional-clauses
 --- fa
-Konjunktiv II برای چیزهای غیرواقعی یا خیالی به کار می‌رود (مثل «اگر … بودم» در فارسی).
+با Konjunktiv II از چیزهای غیرواقعی یا خیالی حرف می‌زنیم، مثل «اگر … بودم» در فارسی.
 
-ساختن:
-• برای بیشتر فعل‌ها: würde + مصدر: Ich würde reisen.
-• sein → wäre، haben → hätte، و مُدال‌ها: könnte، müsste، dürfte، sollte (با اوملاوت، به جز sollte و wollte)
-• چند فعل پرکاربرد شکل خودشان را دارند: gehen → ginge، kommen → käme، wissen → wüsste، geben → gäbe
+آن را این‌طور می‌سازیم:
+• برای بیشتر فعل‌ها würde + مصدر می‌گوییم: Ich würde reisen.
+• فعل‌های sein و haben شکل خودشان را دارند: sein → wäre، haben → hätte. فعل‌های مُدال هم همین‌طورند: könnte، müsste، dürfte، sollte. همه‌ی آن‌ها به‌جز sollte و wollte اوملاوت می‌گیرند
+• چند فعل پرکاربرد دیگر هم شکل خودشان را دارند: gehen → ginge، kommen → käme، wissen → wüsste، geben → gäbe
 
-کاربردها:
+کاربردهای مهم آن این‌هاست:
 • شرط غیرواقعی: Wenn ich Zeit hätte, würde ich mehr lesen.
 • آرزو: Wenn ich doch reich wäre! / Ich wünschte, ich hätte mehr Zeit.
 • توصیه: An deiner Stelle würde ich zum Arzt gehen. / Du solltest mehr schlafen.
 
-برای گذشته، درس «شرطی گذشته» را ببین.
+برای گذشته، درس «شرطی گذشته» را ببینید.
 
 جمله‌ی شرطی دو بخش دارد: بخش wenn که فعلش آخر می‌آید، و بخش اصلی. اگر بخش wenn اول بیاید، بخش اصلی با فعل شروع می‌شود: Wenn ich Zeit hätte, würde ich kommen. ترتیب برعکس هم درست است: Ich würde kommen, wenn ich Zeit hätte.
 
-واقعی یا غیرواقعی؟
-• Wenn ich Zeit habe, komme ich. یعنی ممکن است وقت داشته باشم.
-• Wenn ich Zeit hätte, würde ich kommen. یعنی وقت ندارم.
+فرق شرط واقعی و غیرواقعی این است:
+• اگر ممکن است وقت داشته باشم، شرط واقعی است: Wenn ich Zeit habe, komme ich.
+• اگر وقت ندارم، شرط غیرواقعی است: Wenn ich Zeit hätte, würde ich kommen.
 
-بدون wenn هم می‌شود؛ آن‌وقت فعل اول جمله می‌آید (رسمی‌تر): Hätte ich Zeit, würde ich kommen.
+شرط را بدون wenn هم می‌شود گفت. در این صورت فعل اول جمله می‌آید و جمله رسمی‌تر می‌شود: Hätte ich Zeit, würde ich kommen.
 
-در بخش wenn معمولاً به جای würde از hätte، wäre، könnte یا شکل خاص فعل استفاده می‌شود. شکل‌های فعل‌های بی‌قاعده را در درس «Konjunktiv II فعل‌های بی‌قاعده» ببین.
+در بخش wenn معمولاً به جای würde از hätte، wäre، könnte یا شکل خاص فعل استفاده می‌کنیم. شکل فعل‌های بی‌قاعده را در درس «Konjunktiv II فعل‌های بی‌قاعده» ببینید.
 
-اشتباه رایج: در فارسی شرط غیرواقعی با فعل گذشته (ماضی ساده و استمراری) ساخته می‌شود («اگر داشتم، می‌خریدم»)، پس فارسی‌زبان‌ها Präteritum می‌گذارند: Wenn ich Geld hatte, kaufte ich ein Auto. → Wenn ich Geld hätte, würde ich ein Auto kaufen.
+اشتباه رایج: در فارسی شرط غیرواقعی را با ماضی ساده و استمراری می‌سازیم («اگر داشتم، می‌خریدم»). برای همین فارسی‌زبان‌ها Präteritum می‌گذارند: Wenn ich Geld hatte, kaufte ich ein Auto. → Wenn ich Geld hätte, würde ich ein Auto kaufen.
 
-اشتباه رایج: فراموش کردن اوملاوت، که معنی را به گذشته تبدیل می‌کند: Wenn ich reich war … → Wenn ich reich wäre …
+اشتباه رایج: بعضی‌ها اوملاوت را فراموش می‌کنند و معنی جمله گذشته می‌شود: Wenn ich reich war … → Wenn ich reich wäre …
 
-اشتباه رایج: فعل حال به جای Konjunktiv در شرط غیرواقعی: Wenn ich kann, würde ich dir helfen. → Wenn ich könnte, würde ich dir helfen.
+اشتباه رایج: بعضی‌ها در شرط غیرواقعی به جای Konjunktiv فعل زمان حال می‌آورند: Wenn ich kann, würde ich dir helfen. → Wenn ich könnte, würde ich dir helfen.
 
-نکته: Konjunktiv II برای درخواست مؤدبانه هم به کار می‌رود: Könnten Sie mir helfen? Ich hätte gern einen Tee. درس «درخواست مؤدبانه» را ببین.
+نکته: درخواست مؤدبانه را هم با Konjunktiv II می‌گوییم: Könnten Sie mir helfen? Ich hätte gern einen Tee. درس «درخواست مؤدبانه» را ببینید.
 --- en
 The Konjunktiv II expresses unreal or imaginary situations ("if I were …").
 
 Forming it:
 • most verbs: würde + infinitive: Ich würde reisen.
-• sein → wäre, haben → hätte, modals → könnte, müsste, dürfte, sollte
+• sein → wäre, haben → hätte, modals → könnte, müsste, dürfte (with umlaut), but sollte, wollte (no umlaut)
 • a few common verbs have their own form: ginge, käme, wüsste, gäbe
 
 Uses:
@@ -933,7 +930,7 @@ Common mistake: a present form in an unreal condition: Wenn ich kann, würde ich
 
 Note: the Konjunktiv II is also used for polite requests: Könnten Sie mir helfen? Ich hätte gern einen Tee. See the lesson on polite requests.
 --- de
-Konjunktiv II: würde + Infinitiv; bei sein, haben, Modalverben und einigen starken Verben eigene Formen (wäre, hätte, könnte, käme, wüsste). Für irreale Bedingungen, Wünsche und Ratschläge.
+Konjunktiv II: würde + Infinitiv; bei sein, haben, Modalverben und einigen starken Verben eigene Formen (wäre, hätte, könnte, käme, wüsste; sollte und wollte ohne Umlaut). Für irreale Bedingungen, Wünsche und Ratschläge.
 
 Ein Konditionalsatz hat einen wenn-Satz (Verb am Ende) und einen Hauptsatz. Steht der wenn-Satz vorne, beginnt der Hauptsatz mit dem Verb: Wenn ich Zeit hätte, würde ich kommen. Ohne wenn steht das Verb vorne: Hätte ich Zeit, würde ich kommen.
 
@@ -947,10 +944,10 @@ Typischer Fehler: Indikativ im irrealen wenn-Satz: Wenn ich kann, würde ich hel
 
 Hinweis: Der Konjunktiv II dient auch der Höflichkeit: Könnten Sie mir helfen?
 --- summary.fa
-• برای آرزو، شرط غیرواقعی، درخواست مؤدبانه و پیشنهاد: Wenn ich Zeit hätte, käme ich.
-• بیشتر فعل‌ها: würde + مصدر: Ich würde gern reisen.
-• sein، haben و مُدال‌ها شکل خودشان را دارند: wäre, hätte, könnte
-• پیشنهاد دادن: An deiner Stelle würde ich mehr schlafen.
+• آرزو، شرط غیرواقعی، درخواست مؤدبانه و پیشنهاد را با Konjunktiv II می‌گوییم: Wenn ich Zeit hätte, käme ich.
+• برای بیشتر فعل‌ها würde + مصدر می‌آید: Ich würde gern reisen.
+• فعل‌های sein، haben و فعل‌های مُدال شکل خودشان را دارند: wäre، hätte، könnte
+• پیشنهاد و توصیه را این‌طور می‌گوییم: An deiner Stelle würde ich mehr schlafen.
 --- summary.en
 • For wishes, unreal conditions, polite requests and advice: Wenn ich Zeit hätte, käme ich.
 • Most verbs: würde + infinitive: Ich würde gern reisen.
@@ -977,7 +974,7 @@ Du *solltest* mehr Wasser trinken. | بهتر است آب بیشتری بخور�
 Wenn ich das nur *wüsste*! | کاش این را می‌دانستم! | If only I knew that!
 Wenn das Wetter besser *wäre*, *könnten* wir grillen. | اگر هوا بهتر بود، می‌توانستیم کباب درست کنیم. | If the weather were better, we could have a barbecue.
 *Hätte* ich mehr Zeit, *würde* ich Gitarre *lernen*. | اگر وقت بیشتری داشتم، گیتار یاد می‌گرفتم. | If I had more time, I'd learn the guitar.
-An deiner Stelle *würde* ich den Job *annehmen*. | جای تو بودم، این کار را قبول می‌کردم. | If I were you, I'd take the job.
+An deiner Stelle *würde* ich den Job *annehmen*. | اگر جای تو بودم، این شغل را قبول می‌کردم. | If I were you, I'd take the job.
 Es *wäre* schön, wenn du mitkommen *könntest*. | خیلی خوب می‌شد اگر می‌توانستی با ما بیایی. | It would be nice if you could come along.
 Wenn er nicht so müde *wäre*, *würde* er *mitkommen*. | اگر این‌قدر خسته نبود، با ما می‌آمد. | If he weren't so tired, he would come along.
 
@@ -987,39 +984,39 @@ cat: questions
 title.fa: سؤال غیرمستقیم: Weißt du, wo …? / ob …
 title.en: Indirect questions: Weißt du, wo …? / ob …
 title.de: Indirekte Fragen
-keys: indirekte Frage, indirect question, سؤال غیرمستقیم, ob, whether, if, Können Sie mir sagen, Wissen Sie, Ich frage mich, ob oder, wie viel, wie lange, آیا, فرق ob و wenn, «آیا» در آلمانی چه می‌شود, سؤال مؤدبانه در آلمانی, ترتیب کلمات در سؤال غیرمستقیم
+keys: indirekte Frage, indirect question, سؤال غیرمستقیم, ob, whether, if, Können Sie mir sagen, Wissen Sie, Ich frage mich, ob oder, wie viel, wie lange, آیا, فرق ob و wenn, «آیا» در آلمانی چه می‌شود, سؤال مؤدبانه در آلمانی, ترتیب کلمات در سؤال غیرمستقیم, indirekte Fragen, indirekter Fragesatz, indirekte Fragesätze, indirect questions, سوال غیرمستقیم, سوال غیر مستقیم, سوالات غیرمستقیم, سؤال‌های غیرمستقیم, جمله سوالی غیرمستقیم
 words: ob
 see: de-questions, de-weil-dass
 --- fa
-سؤال غیرمستقیم یک جمله‌ی وابسته است، پس فعل به آخر می‌رود. این شکل مؤدب‌تر است.
+سؤال غیرمستقیم مؤدبانه‌تر از سؤال عادی است. این سؤال یک جمله‌ی وابسته است، پس فعلش به آخر می‌رود.
 
-• سؤال با کلمه‌ی پرسشی: کلمه‌ی پرسشی همان می‌ماند: Wo ist der Bahnhof? → Können Sie mir sagen, wo der Bahnhof ist?
-• سؤال بله/خیر: با ob (آیا / که آیا): Kommt er? → Ich weiß nicht, ob er kommt.
+• اگر سؤال کلمه‌ی پرسشی دارد، همان کلمه می‌ماند: Wo ist der Bahnhof? → Können Sie mir sagen, wo der Bahnhof ist?
+• در سؤال بله/خیر ob می‌آوریم، مثل «آیا» در فارسی: Kommt er? → Ich weiß nicht, ob er kommt.
 
-اشتباه رایج: به جای ob از wenn استفاده نکن (در انگلیسی if برای هر دو است).
+اشتباه رایج: بعضی‌ها به جای ob از wenn استفاده می‌کنند، چون در انگلیسی if برای هر دو می‌آید. در سؤال غیرمستقیم فقط ob درست است: Ich weiß nicht, wenn er kommt. → Ich weiß nicht, ob er kommt.
 
-شروع‌های رایج: Wissen Sie, …? / Können Sie mir sagen, …? / Weißt du zufällig, …? / Ich möchte wissen, … / Ich frage mich, … / Ich weiß nicht, …
+سؤال غیرمستقیم معمولاً این‌طور شروع می‌شود: Wissen Sie, …? / Können Sie mir sagen, …? / Weißt du zufällig, …? / Ich möchte wissen, … / Ich frage mich, … / Ich weiß nicht, …
 
-علامت آخر جمله به جمله‌ی اصلی بستگی دارد: Wissen Sie, wo er wohnt? با علامت سؤال، ولی Ich weiß nicht, wo er wohnt. با نقطه.
+علامت آخر جمله به جمله‌ی اصلی بستگی دارد. اگر جمله‌ی اصلی سؤال است، علامت سؤال می‌گذاریم: Wissen Sie, wo er wohnt? اگر سؤال نیست، نقطه می‌گذاریم: Ich weiß nicht, wo er wohnt.
 
-فعل جداشدنی در آخر جمله به هم می‌چسبد: Wann fängt der Kurs an? → Wissen Sie, wann der Kurs anfängt?
+دو بخش فعل جداشدنی در آخر جمله به هم می‌چسبند: Wann fängt der Kurs an? → Wissen Sie, wann der Kurs anfängt?
 
-کلمه‌های پرسشی چندکلمه‌ای با هم می‌مانند: wie viel، wie lange، was für ein، welcher، mit wem، worauf: Ich weiß nicht, wie lange der Film dauert.
+عبارت‌های پرسشی هم کامل می‌مانند و از هم جدا نمی‌شوند، مثل wie viel، wie lange، was für ein، welcher، mit wem، worauf: Ich weiß nicht, wie lange der Film dauert.
 
-اشتباه رایج: در فارسی سؤال غیرمستقیم همان ترتیب سؤال عادی را دارد، پس فارسی‌زبان‌ها فعل را جای دوم می‌گذارند: Weißt du, wo ist der Bahnhof? → Weißt du, wo der Bahnhof ist?
+اشتباه رایج: در فارسی ترتیب کلمه‌ها در سؤال غیرمستقیم مثل سؤال عادی است. برای همین فارسی‌زبان‌ها فعل را در جایگاه دوم می‌گذارند: Weißt du, wo ist der Bahnhof? → Weißt du, wo der Bahnhof ist?
 
-اشتباه رایج: ترجمه‌ی «که» فارسی و گذاشتن dass بعد از کلمه‌ی پرسشی: Ich weiß nicht, wo dass er wohnt. → Ich weiß nicht, wo er wohnt.
+اشتباه رایج: بعضی‌ها «که» فارسی را ترجمه می‌کنند و بعد از کلمه‌ی پرسشی dass می‌گذارند: Ich weiß nicht, wo dass er wohnt. → Ich weiß nicht, wo er wohnt.
 
 اشتباه رایج: در فارسی «آیا» را می‌شود حذف کرد («نمی‌دانم می‌آید یا نه»)، ولی در آلمانی ob لازم است: Ich weiß nicht, er kommt. → Ich weiß nicht, ob er kommt.
 
-نکته: برای «… یا نه» بعد از ob می‌شود oder nicht گفت: Ich weiß nicht, ob er kommt oder nicht. در نقل سؤال کسی هم همین ساختار می‌آید: Er fragt, wann wir kommen.
+نکته: برای «یا نه» می‌توانیم آخر جمله‌ی ob عبارت oder nicht بگوییم: Ich weiß nicht, ob er kommt oder nicht. وقتی سؤال کسی را نقل می‌کنیم هم همین ساختار را به کار می‌بریم: Er fragt, wann wir kommen.
 --- en
 An indirect question is a subordinate clause, so the verb goes to the end. It sounds more polite.
 
 • W-questions keep the question word: Können Sie mir sagen, wo der Bahnhof ist?
 • yes/no questions use ob (whether/if): Ich weiß nicht, ob er kommt.
 
-Common mistake: don't use wenn for "if" here – it must be ob.
+Common mistake: wenn for "if"; in an indirect question it must be ob: Ich weiß nicht, wenn er kommt. → Ich weiß nicht, ob er kommt.
 
 Common openings: Wissen Sie, …? / Können Sie mir sagen, …? / Weißt du zufällig, …? / Ich möchte wissen, … / Ich frage mich, … / Ich weiß nicht, …
 
@@ -1049,8 +1046,8 @@ Typischer Fehler: ob fehlt: Ich weiß nicht, er kommt. → Ich weiß nicht, ob e
 
 Hinweis: ob … oder nicht: Ich weiß nicht, ob er kommt oder nicht.
 --- summary.fa
-• سؤال بله/نه با ob غیرمستقیم می‌شود: Ich weiß nicht, ob er kommt.
-• سؤال با کلمه‌ی پرسشی همان کلمه را نگه می‌دارد: Können Sie mir sagen, wo der Bahnhof ist?
+• سؤال بله/خیر را با ob غیرمستقیم می‌کنیم: Ich weiß nicht, ob er kommt.
+• اگر سؤال کلمه‌ی پرسشی دارد، همان کلمه می‌ماند: Können Sie mir sagen, wo der Bahnhof ist?
 • فعل صرف‌شده به آخر جمله می‌رود و این شکل مؤدبانه‌تر است.
 --- summary.en
 • Yes/no questions become indirect with ob: Ich weiß nicht, ob er kommt.
@@ -1071,12 +1068,12 @@ Hat sie Zeit? | Ich frage mich, *ob* sie Zeit *hat*.
 Wissen Sie, *wann* der Zug *abfährt*? | می‌دانید قطار کی حرکت می‌کند؟ | Do you know when the train leaves?
 Ich weiß nicht, *ob* ich morgen Zeit *habe*. | نمی‌دانم فردا وقت دارم یا نه. | I don't know if I'll have time tomorrow.
 Kannst du mir sagen, *wie spät* es *ist*? | می‌توانی بگویی ساعت چند است؟ | Can you tell me what time it is?
-Er fragt, *ob* wir *mitkommen*. | می‌پرسد آیا ما هم می‌آییم. | He's asking whether we're coming along.
-Ich frage mich, *warum* sie nicht angerufen *hat*. | از خودم می‌پرسم چرا زنگ نزد. | I wonder why she didn't call.
+Er fragt, *ob* wir *mitkommen*. | می‌پرسد ما هم می‌آییم یا نه. | He's asking whether we're coming along.
+Ich frage mich, *warum* sie nicht angerufen *hat*. | برایم سؤال است که چرا زنگ نزد. | I wonder why she didn't call.
 Wissen Sie, *wo* hier eine Apotheke *ist*? | می‌دانید این اطراف داروخانه کجاست؟ | Do you know where there's a pharmacy around here?
-Ich weiß nicht, *wie viel* das *kostet*. | نمی‌دانم این چقدر قیمت دارد. | I don't know how much that costs.
+Ich weiß nicht, *wie viel* das *kostet*. | نمی‌دانم قیمت این چقدر است. | I don't know how much that costs.
 Kannst du mir sagen, *wann* der Kurs *anfängt*? | می‌توانی بگویی کلاس کی شروع می‌شود؟ | Can you tell me when the course starts?
-Sie hat mich gefragt, *ob* ich Kinder *habe*. | از من پرسید آیا بچه دارم. | She asked me if I have children.
+Sie hat mich gefragt, *ob* ich Kinder *habe*. | از من پرسید بچه دارم یا نه. | She asked me if I have children.
 Weißt du, *mit wem* sie *gesprochen hat*? | می‌دانی با چه کسی صحبت کرد؟ | Do you know who she talked to?
 
 === de-verbs-prepositions
@@ -1085,42 +1082,42 @@ cat: verbs
 title.fa: فعل با حرف اضافه‌ی ثابت: warten auf، denken an … و darauf / worauf
 title.en: Verbs with prepositions: warten auf, denken an … and darauf / worauf
 title.de: Verben mit Präpositionen, da- und wo-Wörter
-keys: Präpositionalverb, verb preposition, warten auf, denken an, sich freuen auf, sich interessieren für, Angst haben vor, darauf, daran, worauf, woran, dafür, wofür, da-Wort, wo-Wort, sich erinnern an, sich ärgern über, sich gewöhnen an, bitten um, sich bewerben um, fragen nach, sich beschäftigen mit, davor, wovor, warten با چه حرف اضافه‌ای می‌آید, darauf یعنی چه, فرق worauf و auf wen, فعل‌های با حرف اضافه ثابت
+keys: Präpositionalverb, verb preposition, warten auf, denken an, sich freuen auf, sich interessieren für, Angst haben vor, darauf, daran, worauf, woran, dafür, wofür, da-Wort, wo-Wort, sich erinnern an, sich ärgern über, sich gewöhnen an, bitten um, sich bewerben um, fragen nach, sich beschäftigen mit, davor, wovor, warten با چه حرف اضافه‌ای می‌آید, darauf یعنی چه, فرق worauf و auf wen, فعل‌های با حرف اضافه ثابت, Verben mit Präpositionen, Verben mit Präposition, Verben mit fester Präposition, Präpositionalverben, verbs with prepositions, Pronominaladverbien, Präpositionaladverbien, da-Wörter, wo-Wörter, فعل با حرف اضافه, افعال با حرف اضافه, حرف اضافه فعل‌ها
 words: darauf, daran, dafür, damit, davon, darüber, worauf, woran, wofür, womit, wovon, worüber, warten, denken, träumen, sprechen, davor, wovor, erinnern, ärgern, gewöhnen, bewerben, kümmern
 see: de-reflexive-verbs, de-two-way-prepositions
 --- fa
-بسیاری از فعل‌ها همیشه با یک حرف اضافه‌ی مشخص می‌آیند و حالت بعدش هم ثابت است. این‌ها را باید همراه فعل حفظ کرد:
-• warten auf + Akk (منتظر … بودن)
+بسیاری از فعل‌ها همیشه یک حرف اضافه‌ی مشخص می‌گیرند و حالت بعد از آن هم ثابت است. حرف اضافه و حالت را همراه خود فعل حفظ کنید:
+• warten auf + Akk (منتظرِ … بودن)
 • denken an + Akk (به … فکر کردن)
-• sich freuen auf + Akk (منتظر چیزی در آینده بودن) / sich freuen über + Akk (از چیزی خوشحال بودن)
-• sich interessieren für + Akk (علاقه داشتن به)
-• Angst haben vor + Dat (ترسیدن از)
-• sprechen über + Akk / mit + Dat (صحبت کردن درباره / با)
-• träumen von + Dat، teilnehmen an + Dat، sich kümmern um + Akk
+• sich freuen auf + Akk (با خوشحالی منتظر چیزی در آینده بودن) / sich freuen über + Akk (از چیزی خوشحال بودن)
+• sich interessieren für + Akk (به … علاقه داشتن)
+• Angst haben vor + Dat (از … ترسیدن)
+• sprechen über + Akk / mit + Dat (درباره‌ی … / با … صحبت کردن)
+• träumen von + Dat (خواب … را دیدن)، teilnehmen an + Dat (در … شرکت کردن)، sich kümmern um + Akk (به … رسیدگی کردن)
 
-برای چیزها (نه آدم‌ها) به جای «حرف اضافه + ضمیر» از da + حرف اضافه استفاده می‌شود: Ich warte auf den Bus → Ich warte darauf. در سؤال هم wo + حرف اضافه: Worauf wartest du? اگر حرف اضافه با حرف صدادار شروع شود، r اضافه می‌شود: darauf، woran.
+برای چیزها (نه آدم‌ها) به جای «حرف اضافه + ضمیر» از da + حرف اضافه استفاده می‌کنیم: Ich warte auf den Bus → Ich warte darauf. در سؤال هم wo + حرف اضافه می‌گوییم: Worauf wartest du? اگر حرف اضافه با مصوت شروع شود، یک r اضافه می‌کنیم: darauf، woran.
 
-برای آدم‌ها: حرف اضافه + ضمیر / کلمه‌ی پرسشی: Ich warte auf ihn. Auf wen wartest du?
+برای آدم‌ها بعد از حرف اضافه ضمیر یا کلمه‌ی پرسشی می‌آید: Ich warte auf ihn. Auf wen wartest du?
 
-حرف اضافه در این فعل‌ها اغلب منطقی نیست و با فارسی فرق دارد، پس از فارسی ترجمه نکن: «منتظرِ» = warten auf، «ترس از» = Angst haben vor، «علاقه به» = sich interessieren für.
+حرف اضافه‌ی این فعل‌ها اغلب منطق روشنی ندارد و با فارسی فرق دارد، پس آن را از فارسی ترجمه نکنید. مثلاً «منتظرِ» می‌شود warten auf، «ترس از» می‌شود Angst haben vor و «علاقه به» می‌شود sich interessieren für.
 
-حالت: در auf و über، که می‌توانند هر دو حالت را بگیرند، در این فعل‌ها بیشتر وقت‌ها Akkusativ می‌آید: Ich warte auf den Bus. Wir sprechen über das Problem.
+حروف اضافه‌ی auf و über می‌توانند Akkusativ یا Dativ بگیرند، ولی در این فعل‌ها بیشتر وقت‌ها Akkusativ می‌گیرند: Ich warte auf den Bus. Wir sprechen über das Problem.
 
-چند فعل پرکاربرد دیگر:
-• sich erinnern an + Akk (به یاد آوردن)، sich gewöhnen an + Akk (عادت کردن به)
-• sich ärgern über + Akk (عصبانی شدن از)، sich beschweren über + Akk (شکایت کردن از)
-• bitten um + Akk (خواهش کردن)، sich bewerben um + Akk (درخواست دادن برای)
-• fragen nach + Dat (پرسیدن درباره‌ی)، sich beschäftigen mit + Dat (مشغول … بودن)، abhängen von + Dat (بستگی داشتن به)
+چند فعل پرکاربرد دیگر هم این‌ها هستند:
+• sich erinnern an + Akk (… را به یاد آوردن)، sich gewöhnen an + Akk (به … عادت کردن)
+• sich ärgern über + Akk (از … عصبانی شدن)، sich beschweren über + Akk (از … شکایت کردن)
+• bitten um + Akk (… را خواهش کردن)، sich bewerben um + Akk (برای … درخواست دادن)
+• fragen nach + Dat (درباره‌ی … پرسیدن)، sich beschäftigen mit + Dat (مشغول … بودن)، abhängen von + Dat (به … بستگی داشتن)
 
-da-کلمه می‌تواند به یک جمله‌ی کامل هم اشاره کند: Ich freue mich darauf, dich zu sehen. Denk daran, dass morgen Feiertag ist.
+کلمه‌هایی مثل darauf و daran می‌توانند به یک جمله‌ی کامل هم اشاره کنند: Ich freue mich darauf, dich zu sehen. Denk daran, dass morgen Feiertag ist.
 
-اشتباه رایج: ترجمه‌ی کلمه‌به‌کلمه‌ی حرف اضافه از فارسی: Ich warte für den Bus. → Ich warte auf den Bus. / Ich habe Angst von Hunden. → Ich habe Angst vor Hunden.
+اشتباه رایج: بعضی‌ها حرف اضافه را کلمه‌به‌کلمه از فارسی ترجمه می‌کنند: Ich warte für den Bus. → Ich warte auf den Bus. / Ich habe Angst von Hunden. → Ich habe Angst vor Hunden.
 
-اشتباه رایج: es یا das بعد از حرف اضافه به جای da-کلمه: Ich warte auf es. → Ich warte darauf.
+اشتباه رایج: بعضی‌ها برای چیزها بعد از حرف اضافه es یا das می‌گذارند: Ich warte auf es. → Ich warte darauf.
 
-اشتباه رایج: da-کلمه برای آدم‌ها: Ich denke oft an meine Mutter. Ich denke oft daran. → Ich denke oft an sie.
+اشتباه رایج: بعضی‌ها کلمه‌هایی مثل daran را برای آدم‌ها هم به کار می‌برند: Ich denke oft an meine Mutter. Ich denke oft daran. → Ich denke oft an sie.
 
-نکته: در گفتار گاهی به جای wo-کلمه «حرف اضافه + was» می‌گویند: Auf was wartest du? این شکل غیررسمی است؛ در نوشتار Worauf wartest du? بهتر است.
+نکته: در گفتار گاهی به جای کلمه‌هایی مثل worauf از «حرف اضافه + was» استفاده می‌کنند: Auf was wartest du? این شکل غیررسمی است و در نوشتار شکل دیگر بهتر است: Worauf wartest du?
 --- en
 Many verbs always go with a fixed preposition and case – learn them together: warten auf + Akk, denken an + Akk, sich freuen auf / über + Akk, sich interessieren für + Akk, Angst haben vor + Dat, sprechen über / mit, träumen von, teilnehmen an, sich kümmern um.
 
@@ -1167,18 +1164,18 @@ Typischer Fehler: da-Wort für Personen: Ich denke oft daran (an meine Mutter). 
 
 Hinweis: Umgangssprachlich hört man Auf was wartest du?; standardsprachlich heißt es Worauf wartest du?
 --- summary.fa
-• بعضی فعل‌ها حرف اضافه‌ی ثابت دارند که باید با فعل حفظ شود: warten auf, denken an
-• حالت اسم را خود حرف اضافه تعیین می‌کند: Ich warte auf den Bus.
-• برای چیزها da- یا wo- + حرف اضافه: Ich freue mich darauf. Worauf wartest du?
-• برای آدم‌ها حرف اضافه + ضمیر: Auf wen wartest du?
+• بعضی فعل‌ها حرف اضافه‌ی ثابت دارند که باید همراه فعل حفظ کنید: warten auf، denken an
+• حالت را هم باید همراه فعل حفظ کنید: denken an + Akkusativ، ولی teilnehmen an + Dativ
+• برای چیزها da یا wo + حرف اضافه می‌گوییم: Ich freue mich darauf. Worauf wartest du?
+• برای آدم‌ها حرف اضافه + ضمیر می‌گوییم: Auf wen wartest du?
 --- summary.en
 • Some verbs have a fixed preposition to learn with the verb: warten auf, denken an
-• The preposition decides the case: Ich warte auf den Bus.
+• Learn the case with the verb too: denken an + accusative, but teilnehmen an + dative
 • For things use da- or wo- + preposition: Ich freue mich darauf. Worauf wartest du?
 • For people use preposition + pronoun: Auf wen wartest du?
 --- summary.de
 • Manche Verben haben eine feste Präposition, die man mitlernt: warten auf, denken an
-• Die Präposition bestimmt den Kasus: Ich warte auf den Bus.
+• Auch den Kasus lernt man mit: denken an + Akkusativ, aber teilnehmen an + Dativ
 • Für Sachen da- oder wo- + Präposition: Ich freue mich darauf. Worauf wartest du?
 • Für Personen Präposition + Pronomen: Auf wen wartest du?
 --- table
@@ -1191,12 +1188,12 @@ Angst haben vor | davor | Wovor? | vor ihm / Vor wem?
 --- examples
 Ich *warte* seit einer Stunde *auf den Bus*. | یک ساعت است منتظر اتوبوسم. | I've been waiting for the bus for an hour.
 *Denk* bitte *daran*, Brot zu kaufen! | لطفاً یادت باشد نان بخری! | Please remember to buy bread!
-*Worüber* habt ihr *gesprochen*? | درباره‌ی چه صحبت کردید؟ | What did you talk about?
-Sie *interessiert sich* sehr *für Kunst*. | او خیلی به هنر علاقه دارد. | She is very interested in art.
-Ich *freue mich* schon *auf die Ferien*. | از الان منتظر تعطیلاتم. | I'm already looking forward to the holidays.
-Ich *erinnere mich* gern *an meine Kindheit*. | دوست دارم کودکی‌ام را به یاد بیاورم. | I like to remember my childhood.
+*Worüber* habt ihr *gesprochen*? | درباره‌ی چه چیزی صحبت کردید؟ | What did you talk about?
+Sie *interessiert sich* sehr *für Kunst*. | خیلی به هنر علاقه دارد. | She is very interested in art.
+Ich *freue mich* schon *auf die Ferien*. | از الان برای تعطیلات لحظه‌شماری می‌کنم. | I'm already looking forward to the holidays.
+Ich *erinnere mich* gern *an meine Kindheit*. | از یادآوری کودکی‌ام لذت می‌برم. | I like to remember my childhood.
 Er *ärgert sich über* den Lärm. | از سر و صدا عصبانی است. | He's annoyed about the noise.
-*Woran* *denkst* du gerade? | الان به چه فکر می‌کنی؟ | What are you thinking about right now?
+*Woran* *denkst* du gerade? | الان به چه چیزی فکر می‌کنی؟ | What are you thinking about right now?
 Hast du *Angst vor* Spinnen? – Ja, ich habe große Angst *davor*. | از عنکبوت می‌ترسی؟ – آره، خیلی از آن‌ها می‌ترسم. | Are you afraid of spiders? – Yes, I'm very afraid of them.
 Ich habe mich *um* die Stelle *beworben*. | برای آن شغل درخواست دادم. | I applied for the job.
 
@@ -1206,34 +1203,34 @@ cat: sentences
 title.fa: جمله‌های زمانی: als، wenn، während، bevor، nachdem، seit، bis
 title.en: Time clauses: als, wenn, während, bevor, nachdem, seit, bis
 title.de: Temporalsätze: als, wenn, während, bevor, nachdem
-keys: Temporalsatz, als wenn, when, وقتی, هنگامی که, während, bevor, nachdem, seitdem, bis, sobald, solange, immer wenn, whenever, since, until, as soon as, while, از وقتی که, تا, به محض اینکه, فرق wenn و als, als یا wenn, فرق bevor و nachdem, «به محض اینکه» در آلمانی, «وقتی که» در آلمانی
+keys: Temporalsatz, als wenn, when, وقتی, هنگامی که, während, bevor, nachdem, seitdem, bis, sobald, solange, immer wenn, whenever, since, until, as soon as, while, از وقتی که, تا, به محض اینکه, فرق wenn و als, als یا wenn, فرق bevor و nachdem, «به محض اینکه» در آلمانی, «وقتی که» در آلمانی, Temporalsätze, temporale Nebensätze, temporale Konjunktionen, time clauses, time clause, جمله‌های زمانی, جملات زمانی, جمله زمانی
 words: als, wenn, während, bevor, nachdem, seit, seitdem, bis, sobald, solange
 see: de-weil-dass, de-plusquamperfekt
 --- fa
-als یا wenn؟ هر دو یعنی «وقتی»:
-• als: یک اتفاق یک‌باره در گذشته: Als ich ein Kind war, … / Als ich ankam, …
-• wenn: در حال و آینده، و در گذشته برای کارهای تکراری («هر وقت»): Wenn ich nach Hause komme, … / Immer wenn er kam, …
+کلمه‌های als و wenn هر دو یعنی «وقتی»، ولی کاربردشان فرق دارد:
+• برای چیزی که فقط یک بار در گذشته پیش آمده است als می‌گوییم: Als ich ein Kind war, … / Als ich ankam, …
+• برای حال و آینده wenn می‌گوییم. برای کارهای تکراری در گذشته («هر وقت») هم wenn می‌آید: Wenn ich nach Hause komme, … / Immer wenn er kam, …
 
-بقیه:
-• während (در حالی که، همزمان)، bevor (قبل از اینکه)، nachdem (بعد از اینکه؛ معمولاً با زمان قبل‌تر: Perfekt یا Plusquamperfekt)
+حرف ربط‌های زمانی دیگر این‌ها هستند:
+• während (در حالی که، هم‌زمان)، bevor (قبل از اینکه)، nachdem (بعد از اینکه). فعل جمله‌ی nachdem معمولاً یک زمان عقب‌تر است: Perfekt یا Plusquamperfekt
 • seit/seitdem (از وقتی که)، bis (تا، تا اینکه)، sobald (به محض اینکه)، solange (تا وقتی که، در تمام مدتی که)
 
-همه جمله‌ی وابسته می‌سازند، پس فعل آخر می‌آید.
+همه‌ی این‌ها جمله‌ی وابسته می‌سازند، پس فعل آخر می‌آید.
 
-ترتیب: اگر جمله‌ی زمانی اول بیاید، جمله‌ی اصلی با فعل شروع می‌شود: Als ich ankam, regnete es.
+اگر جمله‌ی زمانی اول بیاید، جمله‌ی اصلی با فعل شروع می‌شود: Als ich ankam, regnete es.
 
-• während: دو کار هم‌زمان، معمولاً با یک زمان در هر دو بخش: Während ich koche, hört er Musik.
-• seit / seitdem: از یک نقطه در گذشته تا الان؛ معمولاً با Präsens، چون کار هنوز ادامه دارد: Seit ich in Berlin wohne, fahre ich viel Fahrrad.
-• bis: تا وقتی که: Warte hier, bis ich zurückkomme.
-• bevor و nachdem: با bevor زمان دو بخش معمولاً یکی است؛ با nachdem جمله‌ی nachdem یک قدم عقب‌تر است (درس Plusquamperfekt را ببین).
+• با während دو کار هم‌زمان را می‌گوییم و معمولاً در هر دو بخش یک زمان می‌آید: Während ich koche, hört er Musik.
+• با seit یا seitdem از کاری حرف می‌زنیم که در گذشته شروع شده است. چون این کار هنوز ادامه دارد، معمولاً Präsens می‌آوریم: Seit ich in Berlin wohne, fahre ich viel Fahrrad.
+• کلمه‌ی bis یعنی «تا وقتی که»: Warte hier, bis ich zurückkomme.
+• با bevor زمان دو بخش معمولاً یکی است. ولی جمله‌ی nachdem یک قدم عقب‌تر از جمله‌ی اصلی است (درس Plusquamperfekt را ببینید).
 
-اشتباه رایج: فارسی برای هر دو فقط «وقتی» دارد، پس فارسی‌زبان‌ها برای یک اتفاق یک‌باره در گذشته wenn می‌گذارند: Wenn ich in Deutschland ankam, … → Als ich in Deutschland ankam, …
+اشتباه رایج: فارسی برای هر دو فقط «وقتی» دارد. برای همین فارسی‌زبان‌ها برای یک اتفاق یک‌باره در گذشته هم wenn می‌گویند: Wenn ich in Deutschland ankam, … → Als ich in Deutschland ankam, …
 
-اشتباه رایج: فعل در جای دوم بعد از حرف ربط: Bevor ich gehe nach Hause, … → Bevor ich nach Hause gehe, …
+اشتباه رایج: بعضی‌ها بعد از حرف ربط فعل را در جایگاه دوم می‌گذارند: Bevor ich gehe nach Hause, … → Bevor ich nach Hause gehe, …
 
-اشتباه رایج: nachdem با یک زمان در هر دو بخش: Nachdem ich esse, putze ich die Zähne. → Nachdem ich gegessen habe, putze ich die Zähne.
+اشتباه رایج: بعضی‌ها بعد از nachdem همان زمان جمله‌ی اصلی را می‌آورند: Nachdem ich esse, putze ich mir die Zähne. → Nachdem ich gegessen habe, putze ich mir die Zähne.
 
-نکته: این کلمه‌ها حرف ربط‌اند؛ قبل از اسم باید حرف اضافه بیاید: vor dem Essen، nach der Arbeit، während des Essens، seit einem Jahr، bis morgen. فقط während و seit و bis هر دو نقش را دارند.
+نکته: این کلمه‌ها حرف ربط‌اند و قبل از جمله می‌آیند. قبل از اسم باید حرف اضافه بیاوریم: vor dem Essen، nach der Arbeit، während des Essens، seit einem Jahr، bis morgen. فقط während، seit و bis هم حرف ربط‌اند و هم حرف اضافه.
 --- en
 als or wenn – both mean "when":
 • als: a single event in the past: Als ich ein Kind war, … / Als ich ankam, …
@@ -1252,7 +1249,7 @@ Common mistake: Persian has only one word for "when", so learners use wenn for a
 
 Common mistake: verb in second position after the conjunction: Bevor ich gehe nach Hause, … → Bevor ich nach Hause gehe, …
 
-Common mistake: the same tense in both parts with nachdem: Nachdem ich esse, putze ich die Zähne. → Nachdem ich gegessen habe, putze ich die Zähne.
+Common mistake: the same tense in both parts with nachdem: Nachdem ich esse, putze ich mir die Zähne. → Nachdem ich gegessen habe, putze ich mir die Zähne.
 
 Note: these words are conjunctions; before a noun you need a preposition: vor dem Essen, nach der Arbeit, während des Essens, seit einem Jahr, bis morgen. Only während, seit and bis can be both.
 --- de
@@ -1272,10 +1269,10 @@ Typischer Fehler: nachdem mit gleicher Zeitform: Nachdem ich esse, … → Nachd
 
 Hinweis: Vor Nomen stehen Präpositionen: vor dem Essen, nach der Arbeit, seit einem Jahr.
 --- summary.fa
-• als برای یک بار در گذشته، wenn برای حال، آینده یا کار تکراری: Als ich klein war, …
-• bevor = قبل از اینکه، nachdem = بعد از اینکه (با زمان قدیمی‌تر): Nachdem ich gegessen hatte, …
+• برای یک بار در گذشته als می‌گوییم و برای حال، آینده یا کار تکراری wenn: Als ich klein war, …
+• کلمه‌ی bevor یعنی «قبل از اینکه» و nachdem یعنی «بعد از اینکه». جمله‌ی nachdem یک زمان عقب‌تر است: Nachdem ich gegessen hatte, …
 • während = در حالی که، seit = از وقتی که، bis = تا وقتی که، sobald = به محض اینکه
-• فعل صرف‌شده در جمله‌ی پیرو به آخر می‌رود: …, bevor du gehst.
+• فعل صرف‌شده در جمله‌ی وابسته به آخر می‌رود: …, bevor du gehst.
 --- summary.en
 • als for a single event in the past, wenn for present, future or repeated events: Als ich klein war, …
 • bevor = before, nachdem = after (with an earlier tense): Nachdem ich gegessen hatte, …
@@ -1290,17 +1287,17 @@ Hinweis: Vor Nomen stehen Präpositionen: vor dem Essen, nach der Arbeit, seit e
 Konnektor | Zeitverhältnis | Präposition
 als / wenn | gleichzeitig | bei
 während | gleichzeitig | während
-bevor | Hauptsatz zuerst | vor
-nachdem | Nebensatz zuerst | nach
+bevor | Handlung im Hauptsatz zuerst | vor
+nachdem | Handlung im Nebensatz zuerst | nach
 seit / seitdem | Beginn in der Vergangenheit | seit
 bis | Endpunkt | bis
 --- examples
 *Als* ich in Berlin *ankam*, regnete es. | وقتی به برلین رسیدم، باران می‌آمد. | When I arrived in Berlin, it was raining.
 *Wenn* ich nach Hause *komme*, koche ich zuerst. | وقتی به خانه می‌رسم، اول آشپزی می‌کنم. | When I get home, I cook first.
 *Bevor* du *gehst*, mach bitte das Licht aus. | قبل از اینکه بروی، لطفاً چراغ را خاموش کن. | Before you go, please turn off the light.
-*Nachdem* wir gegessen *hatten*, gingen wir spazieren. | بعد از اینکه غذا خوردیم، قدم زدیم. | After we had eaten, we went for a walk.
+*Nachdem* wir gegessen *hatten*, gingen wir spazieren. | بعد از اینکه غذا خوردیم، رفتیم قدم بزنیم. | After we had eaten, we went for a walk.
 Ruf mich an, *sobald* du da *bist*. | به محض اینکه رسیدی، زنگ بزن. | Call me as soon as you're there.
-*Als* ich ein Kind *war*, hatte ich einen Hund. | وقتی بچه بودم، یک سگ داشتم. | When I was a child, I had a dog.
+*Als* ich ein Kind *war*, hatte ich einen Hund. | وقتی بچه بودم، سگ داشتم. | When I was a child, I had a dog.
 *Während* ich *koche*, hört mein Mann Musik. | وقتی من آشپزی می‌کنم، شوهرم موسیقی گوش می‌دهد. | While I cook, my husband listens to music.
 *Seit* ich in Hamburg *wohne*, fahre ich viel Fahrrad. | از وقتی در هامبورگ زندگی می‌کنم، زیاد دوچرخه‌سواری می‌کنم. | Since I've been living in Hamburg, I've been cycling a lot.
 Warte hier, *bis* ich *zurückkomme*. | اینجا صبر کن تا برگردم. | Wait here until I come back.
@@ -1312,31 +1309,31 @@ cat: sentences
 title.fa: حرف ربط‌های دوقسمتی: sowohl … als auch، weder … noch، entweder … oder
 title.en: Two-part conjunctions: sowohl … als auch, weder … noch, entweder … oder
 title.de: Zweiteilige Konnektoren
-keys: zweiteilig, both and, neither nor, either or, sowohl als auch, weder noch, entweder oder, nicht nur sondern auch, je desto, zwar aber, هم هم, نه نه, یا یا, einerseits andererseits, on the one hand, نه تنها بلکه, از یک طرف, «هم … هم» در آلمانی, «نه … نه» در آلمانی, je desto یعنی چه, «هر چه بیشتر … بهتر» در آلمانی, فرق weder noch و entweder oder
+keys: zweiteilig, both and, neither nor, either or, sowohl als auch, weder noch, entweder oder, nicht nur sondern auch, je desto, zwar aber, هم هم, نه نه, یا یا, einerseits andererseits, on the one hand, نه تنها بلکه, از یک طرف, «هم … هم» در آلمانی, «نه … نه» در آلمانی, je desto یعنی چه, «هر چه بیشتر … بهتر» در آلمانی, فرق weder noch و entweder oder, zweiteilige Konjunktionen, zweiteilige Konnektoren, Doppelkonjunktionen, two-part conjunctions, correlative conjunctions, حروف ربط دوتایی, حروف ربط دو قسمتی
 words: sowohl, weder, noch, entweder, desto, umso, zwar, einerseits, andererseits, sondern
 see: de-conjunctions, de-comparison
 --- fa
+با حرف ربط‌های دوقسمتی دو چیز یا دو جمله را به هم ربط می‌دهیم. این‌ها از همه پرکاربردترند:
 • sowohl … als auch = هم … هم: Er spricht sowohl Deutsch als auch Englisch.
 • nicht nur … sondern auch = نه تنها … بلکه: Sie ist nicht nur klug, sondern auch nett.
 • weder … noch = نه … نه: Ich trinke weder Kaffee noch Tee.
 • entweder … oder = یا … یا: Entweder kommst du mit oder du bleibst hier.
 • zwar … aber = درست است که … ولی: Das Auto ist zwar alt, aber es fährt gut.
-• je … desto/umso = هرچه … ، … ‌تر: Je mehr ich lerne, desto besser spreche ich. (بعد از je فعل آخر می‌آید، بعد از desto فعل بلافاصله)
-
+• je … desto/umso = هرچه بیشتر …، بیشتر …: Je mehr ich lerne, desto besser spreche ich.
 • einerseits … andererseits = از یک طرف … از طرف دیگر: Einerseits ist die Stadt schön, andererseits ist sie sehr teuer.
 
-جای فعل:
+جای فعل در این جمله‌ها این‌طور است:
 • بعد از entweder فعل می‌تواند بلافاصله بیاید یا بعد از فاعل: Entweder kommst du mit … / Entweder du kommst mit …
-• zwar معمولاً بعد از فعل در بخش اول می‌آید و بخش دوم با aber شروع می‌شود: Er ist zwar jung, aber sehr erfahren.
-• بعد از je صفت یا قید تفضیلی و فعل آخر؛ بعد از desto صفت تفضیلی و بلافاصله فعل: Je länger ich hier wohne, desto besser gefällt es mir.
+• کلمه‌ی zwar معمولاً بعد از فعلِ بخش اول می‌آید و بخش دوم با aber شروع می‌شود: Er ist zwar jung, aber sehr erfahren.
+• بعد از je صفت یا قید تفضیلی می‌آید و فعل آخر است. بعد از desto صفت تفضیلی می‌آید و بلافاصله بعد از آن فعل: Je länger ich hier wohne, desto besser gefällt es mir.
 
-اشتباه رایج: در فارسی «نه … نه» با فعل منفی می‌آید («نه وقت دارد نه پول»)، پس فارسی‌زبان‌ها kein یا nicht هم اضافه می‌کنند: Er hat weder keine Zeit noch kein Geld. → Er hat weder Zeit noch Geld.
+اشتباه رایج: بعضی‌ها کنار weder … noch کلمه‌ی kein یا nicht هم می‌آورند. ولی این ساختار خودش منفی است، درست مثل «نه وقت دارد نه پول»: Er hat weder keine Zeit noch kein Geld. → Er hat weder Zeit noch Geld.
 
-اشتباه رایج: ترجمه‌ی «هم … هم» با auch … auch: Ich spreche auch Persisch auch Deutsch. → Ich spreche sowohl Persisch als auch Deutsch.
+اشتباه رایج: بعضی‌ها «هم … هم» را با auch … auch ترجمه می‌کنند: Ich spreche auch Persisch auch Deutsch. → Ich spreche sowohl Persisch als auch Deutsch.
 
-اشتباه رایج: ترتیب کلمه‌ها بعد از desto: Je mehr ich lerne, desto ich spreche besser. → Je mehr ich lerne, desto besser spreche ich.
+اشتباه رایج: بعضی‌ها درست بعد از desto فاعل را می‌آورند، ولی اول صفت و بعد فعل لازم است: Je mehr ich lerne, desto ich spreche besser. → Je mehr ich lerne, desto besser spreche ich.
 
-نکته: je … umso همان معنی je … desto را دارد. بعد از sondern auch ترتیب عادی می‌آید و در nicht nur … sondern auch قبل از sondern ویرگول لازم است.
+نکته: معنی je … umso و je … desto یکی است. بعد از sondern auch ترتیب عادی کلمه‌ها می‌آید. در nicht nur … sondern auch قبل از sondern ویرگول لازم است.
 --- en
 • sowohl … als auch = both … and
 • nicht nur … sondern auch = not only … but also
@@ -1352,7 +1349,7 @@ Word order:
 • zwar usually comes after the verb in the first part, and the second part starts with aber: Er ist zwar jung, aber sehr erfahren.
 • after je: comparative, verb at the end; after desto: comparative, then the verb at once: Je länger ich hier wohne, desto besser gefällt es mir.
 
-Common mistake: Persian uses a negative verb with "na … na", so learners add kein or nicht: Er hat weder keine Zeit noch kein Geld. → Er hat weder Zeit noch Geld.
+Common mistake: adding kein or nicht, although weder … noch is already negative: Er hat weder keine Zeit noch kein Geld. → Er hat weder Zeit noch Geld.
 
 Common mistake: translating Persian "ham … ham" as auch … auch: Ich spreche auch Persisch auch Deutsch. → Ich spreche sowohl Persisch als auch Deutsch.
 
@@ -1376,8 +1373,8 @@ Hinweis: je … umso = je … desto. Vor sondern steht ein Komma.
 --- summary.fa
 • sowohl … als auch = هم … هم، weder … noch = نه … نه: Er hat weder Zeit noch Geld.
 • entweder … oder = یا … یا، nicht nur … sondern auch = نه تنها … بلکه
-• zwar … aber و einerseits … andererseits برای سنجیدن دو طرف: Die Wohnung ist zwar klein, aber gemütlich.
-• je + صفت تفضیلی (فعل در آخر)، desto + صفت تفضیلی (فعل بلافاصله): Je mehr ich lerne, desto besser spreche ich.
+• با zwar … aber و einerseits … andererseits دو طرف یک موضوع را می‌سنجیم: Die Wohnung ist zwar klein, aber gemütlich.
+• بعد از je + صفت تفضیلی فعل آخر می‌آید و بعد از desto + صفت تفضیلی بلافاصله: Je mehr ich lerne, desto besser spreche ich.
 --- summary.en
 • sowohl … als auch = both … and, weder … noch = neither … nor: Er hat weder Zeit noch Geld.
 • entweder … oder = either … or, nicht nur … sondern auch = not only … but also
@@ -1396,14 +1393,14 @@ entweder … oder | either … or · یا … یا | *entweder* heute *oder* mor
 nicht nur … sondern auch | not only … but also · نه تنها … بلکه | *nicht nur* klug, *sondern auch* nett
 zwar … aber | admittedly … but · درست است که … ولی | *zwar* klein, *aber* gemütlich
 einerseits … andererseits | on the one hand … on the other · از یک طرف … از طرف دیگر | *Einerseits* …, *andererseits* …
-je … desto | the more … the more · هرچه … ، … ‌تر | *je* mehr, *desto* besser
+je … desto | the more … the more · هرچه بیشتر …، بیشتر … | *je* mehr, *desto* besser
 --- examples
 Ich spreche *sowohl* Persisch *als auch* Deutsch. | هم فارسی صحبت می‌کنم هم آلمانی. | I speak both Persian and German.
 Er hat *weder* Zeit *noch* Geld. | نه وقت دارد نه پول. | He has neither time nor money.
 *Entweder* wir fahren mit dem Zug *oder* wir nehmen das Auto. | یا با قطار می‌رویم یا با ماشین. | Either we go by train or we take the car.
 Die Wohnung ist *zwar* klein, *aber* sehr gemütlich. | درست است که آپارتمان کوچک است، ولی خیلی دنج است. | The flat is small, but very cosy.
 *Je früher* wir anfangen, *desto schneller* sind wir fertig. | هرچه زودتر شروع کنیم، زودتر تمام می‌شود. | The earlier we start, the sooner we're done.
-Sie ist *nicht nur* Ärztin, *sondern auch* Musikerin. | او نه تنها پزشک است، بلکه نوازنده هم هست. | She is not only a doctor but also a musician.
+Sie ist *nicht nur* Ärztin, *sondern auch* Musikerin. | نه تنها پزشک است، بلکه نوازنده هم هست. | She is not only a doctor but also a musician.
 Ich habe *weder* gefrühstückt *noch* zu Mittag gegessen. | نه صبحانه خورده‌ام نه ناهار. | I've had neither breakfast nor lunch.
 *Je älter* er wird, *desto ruhiger* wird er. | هرچه پیرتر می‌شود، آرام‌تر می‌شود. | The older he gets, the calmer he becomes.
 *Einerseits* möchte ich reisen, *andererseits* habe ich kein Geld. | از یک طرف دلم می‌خواهد سفر کنم، از طرف دیگر پول ندارم. | On the one hand I'd like to travel, on the other hand I have no money.
@@ -1415,36 +1412,36 @@ cat: nouns
 title.fa: اسم‌های مذکر با پسوند ‎-n: den Kollegen، dem Studenten
 title.en: Weak masculine nouns (n-declension): den Kollegen
 title.de: N-Deklination
-keys: n-Deklination, weak nouns, Kollege, Student, Mensch, Herr, Junge, Name, Nachbar, Kunde, Präsident, اسم ضعیف, Herrn, Kollegen, Studenten, Menschen, Junge, schwache Nomen, چرا Herrn و نه Herr, کی Kollegen بگویم, اسم‌های ضعیف آلمانی کدام‌اند, چرا به اسم n اضافه می‌شود
+keys: n-Deklination, weak nouns, Kollege, Student, Mensch, Herr, Junge, Name, Nachbar, Kunde, Präsident, اسم ضعیف, Herrn, Kollegen, Studenten, Menschen, Junge, schwache Nomen, چرا Herrn و نه Herr, کی Kollegen بگویم, اسم‌های ضعیف آلمانی کدام‌اند, چرا به اسم n اضافه می‌شود, N-Deklination, schwache Deklination der Nomen, schwache Maskulina, weak masculine nouns, اسامی ضعیف, اسم‌های ضعیف, صرف اسم
 words: Kollege, Student, Mensch, Herr, Junge, Nachbar, Kunde, Name, Präsident, Löwe, Affe, Journalist, Tourist, Polizist
 see: de-nominative-accusative, de-dative, de-genitive
 --- fa
-گروهی از اسم‌های مذکر در همه‌ی حالت‌ها به جز Nominativ مفرد، ‎-n‎ یا ‎-en‎ می‌گیرند: der Kollege → den Kollegen، dem Kollegen، des Kollegen.
+گروهی از اسم‌های مذکر در همه‌ی حالت‌ها، به‌جز Nominativ مفرد، پسوند ‎-n‎ یا ‎-en‎ می‌گیرند: der Kollege → den Kollegen، dem Kollegen، des Kollegen.
 
-کدام اسم‌ها؟
-• اسم‌های مذکری که به ‎-e‎ تمام می‌شوند و برای آدم یا حیوان‌اند: der Kollege، der Junge، der Kunde، der Löwe
-• اسم‌های مذکر خارجی با ‎-ent، ‎-ant، ‎-ist، ‎-at، ‎-oge: der Student، der Präsident، der Journalist، der Polizist
+سه دسته اسم در این گروه‌اند:
+• اسم‌های مذکر آدم‌ها و حیوان‌ها که به ‎-e‎ ختم می‌شوند: der Kollege، der Junge، der Kunde، der Löwe
+• اسم‌های مذکر خارجی، بیشتر برای آدم‌ها، که به ‎-ent‎، ‎-ant‎، ‎-ist‎، ‎-at‎ یا ‎-oge‎ ختم می‌شوند: der Student، der Präsident، der Journalist، der Polizist (ولی نه der Moment و der Monat)
 • چند اسم دیگر: der Mensch، der Herr (Herrn)، der Nachbar، der Bauer
 
-چند اسم (der Name، der Gedanke، der Glaube) در Genitiv ‎-ns‎ می‌گیرند: des Namens.
+چند اسم (der Name، der Gedanke، der Glaube) در Genitiv پسوند ‎-ns‎ می‌گیرند: des Namens.
 
-در Genitiv مفرد هم این اسم‌ها ‎-n‎ یا ‎-en‎ می‌گیرند، نه ‎-s: des Kollegen، des Menschen، des Studenten.
+بقیه‌ی این اسم‌ها در Genitiv مفرد هم ‎-n‎ یا ‎-en‎ می‌گیرند، نه ‎-s‎: des Kollegen، des Menschen، des Studenten.
 
-Herr در مفرد ‎-n‎ و در جمع ‎-en‎ می‌گیرد: Ich habe mit Herrn Müller gesprochen. Sehr geehrte Damen und Herren.
+اسم Herr در مفرد ‎-n‎ و در جمع ‎-en‎ می‌گیرد: Ich habe mit Herrn Müller gesprochen. Sehr geehrte Damen und Herren.
 
-شکل مؤنث این اسم‌ها اسم عادی است و پسوند نمی‌گیرد: die Kollegin، die Studentin، die Kundin.
+شکل مؤنث این اسم‌ها مثل اسم‌های عادی است و پسوند نمی‌گیرد: die Kollegin، die Studentin، die Kundin.
 
-اشتباه رایج: فارسی حالت ندارد، پس فارسی‌زبان‌ها پسوند را فراموش می‌کنند: Ich kenne den Student. → Ich kenne den Studenten.
+اشتباه رایج: فارسی حالت ندارد. برای همین فارسی‌زبان‌ها پسوند را فراموش می‌کنند: Ich kenne den Student. → Ich kenne den Studenten.
 
-اشتباه رایج: ‎-s‎ در Genitiv مثل اسم‌های دیگر: das Buch des Students → das Buch des Studenten.
+اشتباه رایج: بعضی‌ها در Genitiv مثل اسم‌های دیگر ‎-s‎ می‌گذارند: das Buch des Students → das Buch des Studenten.
 
-اشتباه رایج: ‎-n‎ در Nominativ مفرد: Der Kollegen ist nett. → Der Kollege ist nett.
+اشتباه رایج: بعضی‌ها در Nominativ مفرد هم ‎-n‎ می‌گذارند: Der Kollegen ist nett. → Der Kollege ist nett.
 
-نکته: همه‌ی اسم‌های مذکر با ‎-e‎ این‌طور نیستند؛ تقریباً فقط آن‌هایی که آدم یا حیوان‌اند. der Käse چیز است، پس: mit dem Käse. چند اسم غیرانسانی استثنا هستند و در Genitiv ‎-ns‎ می‌گیرند: der Name، der Gedanke، der Glaube، der Buchstabe (des Namens). das Herz هم استثناست: des Herzens، dem Herzen.
+نکته: از اسم‌های مذکری که به ‎-e‎ ختم می‌شوند، تقریباً فقط اسم آدم‌ها و حیوان‌ها در این گروه‌اند. اسم der Käse برای یک چیز است، پس پسوند نمی‌گیرد: mit dem Käse. چند اسم دیگر آدم یا حیوان نیستند، ولی استثنا هستند و در Genitiv پسوند ‎-ns‎ می‌گیرند: der Name، der Gedanke، der Glaube، der Buchstabe (des Namens). اسم das Herz هم استثناست: des Herzens، dem Herzen.
 --- en
 Some masculine nouns add -n or -en in every case except the nominative singular: der Kollege → den Kollegen, dem Kollegen, des Kollegen.
 
-Which ones? Masculine nouns in -e for people and animals (der Kollege, der Junge, der Kunde, der Löwe); foreign masculine nouns in -ent, -ant, -ist, -at, -oge (der Student, der Präsident, der Journalist); and a few more (der Mensch, der Herr → Herrn, der Nachbar). A few (der Name, der Gedanke) take -ns in the genitive.
+Which ones? Masculine nouns in -e for people and animals (der Kollege, der Junge, der Kunde, der Löwe); foreign masculine nouns, mostly for people, in -ent, -ant, -ist, -at, -oge (der Student, der Präsident, der Journalist; not der Moment, der Monat); and a few more (der Mensch, der Herr → Herrn, der Nachbar). A few (der Name, der Gedanke) take -ns in the genitive.
 
 In the genitive singular these nouns also take -n or -en, not -s: des Kollegen, des Menschen, des Studenten.
 
@@ -1460,7 +1457,7 @@ Common mistake: -n in the nominative singular: Der Kollegen ist nett. → Der Ko
 
 Note: not every masculine noun in -e belongs here – almost only people and animals. der Käse is a thing: mit dem Käse. A few nouns for things are exceptions and take -ns in the genitive: der Name, der Gedanke, der Glaube, der Buchstabe (des Namens). das Herz is irregular: des Herzens, dem Herzen.
 --- de
-N-Deklination: maskuline Nomen auf -e (Personen, Tiere), Fremdwörter auf -ent, -ant, -ist, -at, -oge sowie Mensch, Herr, Nachbar. Sie haben in allen Kasus außer Nominativ Singular die Endung -(e)n.
+N-Deklination: maskuline Nomen auf -e (Personen, Tiere), Fremdwörter auf -ent, -ant, -ist, -at, -oge, meist für Personen (nicht der Moment, der Monat), sowie Mensch, Herr, Nachbar. Sie haben in allen Kasus außer Nominativ Singular die Endung -(e)n.
 
 Auch im Genitiv Singular steht -(e)n, nicht -s: des Kollegen, des Studenten. Herr: Singular Herrn, Plural Herren. Die femininen Formen (die Kollegin, die Studentin) werden normal dekliniert.
 
@@ -1472,17 +1469,17 @@ Typischer Fehler: -n im Nominativ: Der Kollegen ist nett. → Der Kollege ist ne
 
 Hinweis: Von den Maskulina auf -e gehören fast nur Personen und Tiere dazu (nicht der Käse). Ausnahmen mit Genitiv auf -ns: der Name, der Gedanke, der Glaube, der Buchstabe. Sonderfall: das Herz, des Herzens, dem Herzen.
 --- summary.fa
-• بعضی اسم‌های مذکر در همه‌ی حالت‌ها جز Nominativ مفرد -n یا -en می‌گیرند: Ich kenne den Kollegen.
-• کدام اسم‌ها: مذکرهای ‎-e‎ برای آدم و حیوان، مذکرهای خارجی با ‎-ent، ‎-ist، ‎-at و چند اسم دیگر: der Junge, der Student, der Mensch
-• در Genitiv هم ‎-n‎ می‌گیرند، نه ‎-s: des Kollegen. Herr در مفرد Herrn می‌شود: Ich sehe Herrn Müller.
+• بعضی اسم‌های مذکر در همه‌ی حالت‌ها جز Nominativ مفرد ‎-n‎ یا ‎-en‎ می‌گیرند: Ich kenne den Kollegen.
+• اسم آدم‌ها و حیوان‌ها با ‎-e‎، اسم‌های خارجی آدم‌ها با ‎-ent‎، ‎-ist‎ یا ‎-at‎ و چند اسم دیگر در این گروه‌اند: der Junge، der Student، der Mensch
+• این اسم‌ها در Genitiv هم ‎-n‎ یا ‎-en‎ می‌گیرند، نه ‎-s‎: des Kollegen. اسم Herr در مفرد Herrn می‌شود: Ich sehe Herrn Müller.
 --- summary.en
 • Some masculine nouns add -n or -en in every case except nominative singular: Ich kenne den Kollegen.
-• Which nouns: masculine nouns in -e for people and animals, foreign masculine nouns in -ent, -ist, -at, and a few others: der Junge, der Student, der Mensch
-• The genitive also takes -n, not -s: des Kollegen. Herr becomes Herrn in the singular: Ich sehe Herrn Müller.
+• Which nouns: masculine nouns in -e for people and animals, foreign masculine nouns for people in -ent, -ist, -at, and a few others: der Junge, der Student, der Mensch
+• The genitive also takes -n or -en, not -s: des Kollegen. Herr becomes Herrn in the singular: Ich sehe Herrn Müller.
 --- summary.de
 • Manche maskuline Nomen bekommen außer im Nominativ Singular immer -n oder -en: Ich kenne den Kollegen.
-• Welche Nomen: Maskulina auf -e für Personen und Tiere, Fremdwörter auf -ent, -ist, -at und einige andere: der Junge, der Student, der Mensch
-• Auch der Genitiv hat -n, nicht -s: des Kollegen. Herr wird im Singular zu Herrn: Ich sehe Herrn Müller.
+• Welche Nomen: Maskulina auf -e für Personen und Tiere, Fremdwörter für Personen auf -ent, -ist, -at und einige andere: der Junge, der Student, der Mensch
+• Auch der Genitiv hat -n oder -en, nicht -s: des Kollegen. Herr wird im Singular zu Herrn: Ich sehe Herrn Müller.
 --- table
 Kasus | Singular | Plural
 Nominativ | der Kollege | die Kollegen
@@ -1497,45 +1494,45 @@ Ich habe mit dem *Nachbarn* gesprochen. | با همسایه صحبت کردم. |
 Der Polizist hat dem *Touristen* geholfen. | پلیس به گردشگر کمک کرد. | The policeman helped the tourist.
 Kannst du *dem Jungen* helfen? | می‌توانی به آن پسر کمک کنی؟ | Can you help the boy?
 Ich habe *Herrn* Schmidt eine E-Mail geschrieben. | به آقای اشمیت ایمیل نوشتم. | I wrote Mr Schmidt an email.
-Die Verkäuferin berät *den Kunden*. | فروشنده به مشتری مشاوره می‌دهد. | The shop assistant is advising the customer.
+Die Verkäuferin berät *den Kunden*. | فروشنده مشتری را راهنمایی می‌کند. | The shop assistant is advising the customer.
 Das ist das Auto *meines Nachbarn*. | این ماشین همسایه‌ام است. | That's my neighbour's car.
 Im Zoo haben wir *einen Löwen* gesehen. | در باغ‌وحش یک شیر دیدیم. | We saw a lion at the zoo.
 
 === de-lassen
 level: B1
 cat: verbs
-title.fa: فعل lassen: اجازه دادن، گذاشتن، دادن کاری به کسی دیگر
+title.fa: فعل lassen: گذاشتن، اجازه دادن، سپردن کاری به دیگری
 title.en: The verb lassen: let, leave, have something done
 title.de: Das Verb lassen
-keys: lassen, let, leave, have something done, اجازه دادن, گذاشتن, دادن به کسی برای انجام, sich lassen, lass uns, let's, ließ, machen lassen, reparieren lassen, liegen lassen, بیا برویم, lassen یعنی چه, سپردن کاری به دیگری در آلمانی, «بیا برویم» در آلمانی, «جا گذاشتن» در آلمانی
+keys: lassen, let, leave, have something done, اجازه دادن, گذاشتن, دادن به کسی برای انجام, sich lassen, lass uns, let's, ließ, machen lassen, reparieren lassen, liegen lassen, بیا برویم, lassen یعنی چه, سپردن کاری به دیگری در آلمانی, «بیا برویم» در آلمانی, «جا گذاشتن» در آلمانی, lässt, gelassen, lassen mit Infinitiv, causative, let someone do, فعل lassen
 words: lassen, lasse, lässt, ließ, gelassen, lasst, ließen
 see: de-modal-verbs, de-passive-alternatives
 --- fa
-lassen چند معنی مهم دارد:
-• جا گذاشتن / رها کردن: Ich lasse das Auto zu Hause.
+فعل lassen چند معنی مهم دارد:
+• جا گذاشتن یا رها کردن: Ich lasse das Auto zu Hause.
 • اجازه دادن: Lass mich schlafen! (بگذار بخوابم!)
-• دادن کاری به کس دیگر برای انجام (مثل have something done): Ich lasse mein Auto reparieren (ماشینم را می‌دهم تعمیر کنند). Ich lasse mir die Haare schneiden.
-• sich lassen = «قابل … بودن»: Das lässt sich leicht erklären (به‌راحتی می‌شود توضیحش داد).
+• سپردن کاری به کس دیگر (مثل have something done): Ich lasse mein Auto reparieren (ماشینم را می‌دهم تعمیر کنند). Ich lasse mir die Haare schneiden.
+• شدنی بودن یک کار، با sich lassen: Das lässt sich leicht erklären (به‌راحتی می‌شود توضیحش داد).
 
-مثل فعل مُدال، فعل دوم بدون zu در آخر می‌آید. صرف: ich lasse، du lässt، er lässt. در Perfekt با فعل دیگر: Ich habe mein Auto reparieren lassen.
+فعل دوم مثل جمله‌های فعل مُدال بدون zu در آخر می‌آید. برای du و er اوملاوت لازم است: ich lasse، du lässt، er lässt. وقتی فعل دیگری هم هست، در Perfekt مصدر lassen می‌آید: Ich habe mein Auto reparieren lassen.
 
-صرف کامل: ich lasse، du lässt، er/sie/es lässt، wir lassen، ihr lasst، sie lassen. Präteritum: ließ. Partizip: gelassen.
+صرف کامل آن این است: ich lasse، du lässt، er/sie/es lässt، wir lassen، ihr lasst، sie lassen. شکل Präteritum آن ließ است و Partizip II آن gelassen.
 
-Perfekt دو شکل دارد:
-• بدون فعل دوم، Partizip معمولی: Ich habe den Schlüssel zu Hause gelassen.
-• با فعل دوم، دو مصدر پشت هم: Ich habe das Auto reparieren lassen.
+این فعل در Perfekt دو شکل دارد:
+• بدون فعل دوم Partizip II معمولی می‌آید: Ich habe den Schlüssel zu Hause gelassen.
+• با فعل دوم دو مصدر پشت سر هم می‌آیند: Ich habe das Auto reparieren lassen.
 
-Lass uns … = بیا … (پیشنهاد به یک نفر)؛ برای چند نفر Lasst uns …: Lass uns ins Kino gehen!
+برای پیشنهاد دادن به یک نفر Lass uns … می‌گوییم، یعنی «بیا …»: Lass uns ins Kino gehen! به چند نفر می‌گوییم: Lasst uns …
 
-برای کاری که برای خودت انجام می‌دهند، ضمیر Dativ می‌آید: Ich lasse mir die Haare schneiden. Er lässt sich einen Anzug machen.
+وقتی کسی کاری را برای خود ما انجام می‌دهد، یک ضمیر Dativ هم می‌آوریم: Ich lasse mir die Haare schneiden. Er lässt sich einen Anzug machen.
 
-اشتباه رایج: در فارسی «دادم تعمیر کنند» با «دادن» گفته می‌شود، پس فارسی‌زبان‌ها geben به کار می‌برند: Ich gebe mein Auto reparieren. → Ich lasse mein Auto reparieren.
+اشتباه رایج: در فارسی می‌گوییم «دادم تعمیر کنند». برای همین فارسی‌زبان‌ها فعل geben را به کار می‌برند: Ich gebe mein Auto reparieren. → Ich lasse mein Auto reparieren.
 
-اشتباه رایج: zu بعد از lassen: Er lässt mich nicht zu gehen. → Er lässt mich nicht gehen.
+اشتباه رایج: بعضی‌ها بعد از lassen هم zu می‌گذارند: Er lässt mich nicht zu gehen. → Er lässt mich nicht gehen.
 
-اشتباه رایج: gelassen همراه فعل دوم: Ich habe mein Handy reparieren gelassen. → Ich habe mein Handy reparieren lassen.
+اشتباه رایج: بعضی‌ها کنار فعل دوم gelassen می‌گویند: Ich habe mein Handy reparieren gelassen. → Ich habe mein Handy reparieren lassen.
 
-نکته: در جمله‌ی وابسته، haben قبل از دو مصدر می‌آید: …, weil ich mein Auto habe reparieren lassen. و Lass das! یعنی «این کار را نکن!».
+نکته: در جمله‌ی وابسته haben قبل از دو مصدر می‌آید: …, weil ich mein Auto habe reparieren lassen. عبارت Lass das! هم یعنی «این کار را نکن!».
 --- en
 lassen has several key meanings:
 • leave: Ich lasse das Auto zu Hause.
@@ -1577,10 +1574,10 @@ Typischer Fehler: gelassen mit Infinitiv: reparieren gelassen → reparieren las
 
 Hinweis: Im Nebensatz steht haben vor den Infinitiven: …, weil ich mein Auto habe reparieren lassen.
 --- summary.fa
-• lassen + مصدر = اجازه دادن: Lass mich gehen!
-• lassen + مصدر = سپردن کاری به دیگری: Ich lasse mein Auto reparieren.
-• lassen به تنهایی = جا گذاشتن یا رها کردن: Ich habe den Schlüssel zu Hause gelassen.
-• Lass uns + مصدر = بیا …: Lass uns gehen!
+• ساختار lassen + مصدر یعنی «اجازه دادن»: Lass mich gehen!
+• همین ساختار معنی «سپردن کاری به دیگری» هم می‌دهد: Ich lasse mein Auto reparieren.
+• خود lassen بدون فعل دیگر یعنی «جا گذاشتن» یا «رها کردن»: Ich habe den Schlüssel zu Hause gelassen.
+• ساختار Lass uns + مصدر یعنی «بیا …»: Lass uns gehen!
 --- summary.en
 • lassen + infinitive = to let someone do something: Lass mich gehen!
 • lassen + infinitive = to have something done: Ich lasse mein Auto reparieren.
@@ -1603,9 +1600,9 @@ sie / Sie | lassen | ließen
 Bedeutung | Beispiel | Perfekt
 erlauben · اجازه دادن | Er *lässt* mich *gehen*. | Er hat mich gehen lassen.
 veranlassen · سپردن کار به دیگری | Ich *lasse* das Auto *reparieren*. | Ich habe das Auto reparieren lassen.
-zurücklassen · جا گذاشتن | Ich *lasse* den Schlüssel hier. | Ich habe den Schlüssel hier gelassen.
+zurücklassen · جا گذاشتن | Ich *lasse* den Schlüssel hier. | Ich habe den Schlüssel hiergelassen.
 Vorschlag · بیا … | *Lass uns* *gehen*! | –
-Möglichkeit · قابل … بودن | Das *lässt sich* *reparieren*. | Das hat sich reparieren lassen.
+Möglichkeit · شدنی بودن | Das *lässt sich* *reparieren*. | Das hat sich reparieren lassen.
 --- examples
 Ich *lasse* mein Handy *reparieren*. | گوشی‌ام را می‌دهم تعمیر کنند. | I'm having my phone repaired.
 *Lass* mich bitte in Ruhe! | لطفاً راحتم بگذار! | Please leave me alone!
@@ -1624,30 +1621,30 @@ cat: verbs
 title.fa: فعل‌های مُدال در Perfekt و مجهول: hat machen müssen، muss gemacht werden
 title.en: Modal verbs in the Perfekt and the passive: hat machen müssen, muss gemacht werden
 title.de: Modalverben im Perfekt und im Passiv
-keys: Modalverb Perfekt, Ersatzinfinitiv, doppelter Infinitiv, double infinitive, Modalverb Passiv, modal passive, hat machen müssen, muss gemacht werden, kann gelöst werden, gemusst, gekonnt, ماضی نقلی مُدال, مجهول با مُدال, مجبور شدم, گذشته فعل مُدال چطور ساخته می‌شود, «مجبور شدم» در آلمانی, چرا hat machen müssen و نه gemusst, مجهول با müssen
+keys: Modalverb Perfekt, Ersatzinfinitiv, doppelter Infinitiv, double infinitive, Modalverb Passiv, modal passive, hat machen müssen, muss gemacht werden, kann gelöst werden, gemusst, gekonnt, ماضی نقلی مُدال, مجهول با مُدال, مجبور شدم, گذشته فعل مُدال چطور ساخته می‌شود, «مجبور شدم» در آلمانی, چرا hat machen müssen و نه gemusst, مجهول با müssen, Perfekt mit Modalverben, Passiv mit Modalverben, افعال مدال در گذشته, ماضی نقلی مدال, مجهول با مدال
 words: gemusst, gekonnt, gewollt, gedurft, gesollt, gemocht
 tags: de-modal
 see: de-modal-verbs, de-praeteritum-basic, de-perfekt, de-passive
 --- fa
-Perfekt فعل‌های مُدال دو شکل دارد:
-• بدون فعل دیگر، با Partizip معمولی: Das habe ich nicht gewollt. Er hat es nicht gekonnt.
-• همراه یک فعل دیگر، به جای Partizip خود مصدر مُدال می‌آید و دو مصدر در آخر جمله پشت هم قرار می‌گیرند: Ich habe arbeiten müssen. Er hat nicht kommen können.
+فعل‌های مُدال در Perfekt دو شکل دارند:
+• اگر فعل دیگری در جمله نیست، Partizip II معمولی می‌آید: Das habe ich nicht gewollt. Er hat es nicht gekonnt.
+• اگر فعل دیگری هم هست، به جای Partizip II خود مصدر فعل مُدال می‌آید. پس دو مصدر در آخر جمله پشت سر هم می‌آیند: Ich habe arbeiten müssen. Er hat nicht kommen können.
 
-کمکی این ساختار همیشه haben است، حتی اگر فعل اصلی با sein صرف شود: Ich habe nach Hause gehen müssen.
+فعل کمکی این ساختار همیشه haben است، حتی اگر فعل اصلی با sein صرف شود: Ich habe nach Hause gehen müssen.
 
-در گفتار بیشتر Präteritum مُدال را می‌گویند، چون ساده‌تر است: Ich musste arbeiten. Er konnte nicht kommen. معنی فرقی نمی‌کند.
+در گفتار بیشتر Präteritum فعل مُدال را می‌گوییم، چون ساده‌تر است و معنی فرقی نمی‌کند: Ich musste arbeiten. Er konnte nicht kommen.
 
-در جمله‌ی وابسته، haben صرف‌شده آخر نمی‌آید، بلکه قبل از دو مصدر: …, weil ich gestern lange habe arbeiten müssen. خیلی‌ها در گفتار این را با Präteritum دور می‌زنند: …, weil ich gestern lange arbeiten musste.
+در جمله‌ی وابسته haben صرف‌شده آخر نمی‌آید، بلکه قبل از دو مصدر می‌آید: …, weil ich gestern lange habe arbeiten müssen. خیلی‌ها در گفتار به جای این شکل Präteritum می‌گویند: …, weil ich gestern lange arbeiten musste.
 
-مجهول با فعل مُدال: مُدال صرف‌شده در جای دوم، و Partizip II + werden در آخر: Das Fenster muss repariert werden. Die Aufgabe kann heute erledigt werden. برای گذشته فقط مُدال به Präteritum می‌رود: Das Fenster musste repariert werden.
+در مجهول با فعل مُدال، فعل مُدال صرف‌شده در جایگاه دوم است و Partizip II + werden در آخر: Das Fenster muss repariert werden. Die Aufgabe kann heute erledigt werden. برای گذشته فقط فعل مُدال به Präteritum می‌رود: Das Fenster musste repariert werden.
 
-اشتباه رایج: Partizip مُدال کنار یک فعل دیگر، چون فارسی‌زبان‌ها قانون Perfekt معمولی را به کار می‌برند: Ich habe arbeiten gemusst. → Ich habe arbeiten müssen.
+اشتباه رایج: بعضی‌ها قانون Perfekt معمولی را به کار می‌برند و کنار فعل دیگر هم Partizip II فعل مُدال را می‌گذارند: Ich habe arbeiten gemusst. → Ich habe arbeiten müssen.
 
-اشتباه رایج: sein به عنوان کمکی، چون فعل اصلی فعل حرکتی است: Ich bin nach Hause gehen müssen. → Ich habe nach Hause gehen müssen.
+اشتباه رایج: وقتی فعل اصلی فعل حرکتی است، بعضی‌ها sein را فعل کمکی می‌کنند: Ich bin nach Hause gehen müssen. → Ich habe nach Hause gehen müssen.
 
-اشتباه رایج: در فارسی «باید تعمیر شود» فقط یک فعل کمکی دارد، پس werden در مجهول جا می‌افتد: Das Auto muss repariert. → Das Auto muss repariert werden.
+اشتباه رایج: در فارسی «باید تعمیر شود» فقط یک فعل کمکی دارد. برای همین فارسی‌زبان‌ها werden را در مجهول جا می‌اندازند: Das Auto muss repariert. → Das Auto muss repariert werden.
 
-نکته: lassen هم همین رفتار را دارد (Ich habe mein Auto reparieren lassen)، و sehen و hören هم اغلب: Ich habe ihn kommen sehen. در گفتار Ich habe ihn kommen gesehen هم شنیده می‌شود.
+نکته: فعل lassen هم همین‌طور است (Ich habe mein Auto reparieren lassen). برای sehen و hören هم اغلب همین شکل می‌آید: Ich habe ihn kommen sehen. در گفتار این جمله هم شنیده می‌شود: Ich habe ihn kommen gesehen.
 --- en
 The Perfekt of modal verbs has two forms:
 • without another verb, the normal participle: Das habe ich nicht gewollt. Er hat es nicht gekonnt.
@@ -1683,10 +1680,10 @@ Typischer Fehler: werden fehlt: Das Auto muss repariert. → Das Auto muss repar
 
 Hinweis: Auch lassen und oft sehen und hören bilden das Perfekt mit Ersatzinfinitiv: Ich habe mein Auto reparieren lassen.
 --- summary.fa
-• Perfekt مُدال همراه فعل دیگر: haben + مصدر + مصدر مُدال: Ich habe arbeiten müssen.
-• بدون فعل دیگر Partizip عادی می‌آید: Das habe ich nicht gewollt.
-• مجهول با مُدال: مُدال + Partizip II + werden: Das muss gemacht werden.
-• در جمله‌ی پیرو haben پیش از دو مصدر می‌آید: …, weil ich habe arbeiten müssen.
+• در Perfekt کنار یک فعل دیگر haben + مصدر + مصدر فعل مُدال می‌آید: Ich habe arbeiten müssen.
+• بدون فعل دیگر Partizip II معمولی می‌آید: Das habe ich nicht gewollt.
+• مجهول را با فعل مُدال + Partizip II + werden می‌سازیم: Das muss gemacht werden.
+• در جمله‌ی وابسته haben قبل از دو مصدر می‌آید: …, weil ich habe arbeiten müssen.
 --- summary.en
 • Perfekt of a modal with another verb: haben + infinitive + modal infinitive: Ich habe arbeiten müssen.
 • Without another verb, use the normal participle: Das habe ich nicht gewollt.
@@ -1706,7 +1703,7 @@ Präteritum | Ich *musste* lange *warten*.
 Passiv Präsens | Das Auto *muss repariert werden*.
 Passiv Präteritum | Das Auto *musste repariert werden*.
 --- examples
-Ich *habe* gestern lange *arbeiten müssen*. | دیروز مجبور شدم تا دیروقت کار کنم. | I had to work late yesterday.
+Ich *habe* gestern lange *arbeiten müssen*. | دیروز مجبور شدم مدت زیادی کار کنم. | I had to work for a long time yesterday.
 Er *hat* leider nicht *kommen können*. | متأسفانه نتوانست بیاید. | Unfortunately he couldn't come.
 Das *habe* ich nicht *gewollt*. | این را نمی‌خواستم. | I didn't want that.
 Wir *haben* das Formular zweimal *ausfüllen müssen*. | مجبور شدیم فرم را دو بار پر کنیم. | We had to fill in the form twice.
@@ -1720,37 +1717,37 @@ Der Termin *musste* leider *verschoben werden*. | متأسفانه مجبور ش
 === de-konjunktiv2-forms
 level: B1
 cat: conditionals
-title.fa: Konjunktiv II فعل‌های بی‌قاعده و würde: käme، ginge، wüsste، bräuchte
+title.fa: شکل Konjunktiv II فعل‌های بی‌قاعده و würde: käme، ginge، wüsste، bräuchte
 title.en: Konjunktiv II of strong verbs and würde: käme, ginge, wüsste, bräuchte
 title.de: Konjunktiv II: starke Verben und würde-Form
-keys: Konjunktiv II Formen, starke Verben, würde-Form, subjunctive forms, käme, ginge, wüsste, bräuchte, gäbe, bliebe, fände, ließe, wäre, hätte, شکل‌های Konjunktiv II, اوملاوت, کاش, اگر, käme از کجا آمده, کی würde بگویم و کی شکل خود فعل, Konjunktiv II فعل‌های بی‌قاعده, اوملاوت در Konjunktiv II
+keys: Konjunktiv II Formen, starke Verben, würde-Form, subjunctive forms, käme, ginge, wüsste, bräuchte, gäbe, bliebe, fände, ließe, wäre, hätte, شکل‌های Konjunktiv II, اوملاوت, کاش, اگر, käme از کجا آمده, کی würde بگویم و کی شکل خود فعل, Konjunktiv II فعل‌های بی‌قاعده, اوملاوت در Konjunktiv II, Konjunktiv 2 Formen, Konjunktiv II unregelmäßige Verben, شکل‌های Konjunktiv 2
 words: käme, kämen, ginge, wüsste, wüssten, bräuchte, gäbe, bliebe, fände, ließe, hielte, läge, stünde, sähe, nähme, würdest, würden
 tags: de-strong-verb
 see: de-konjunktiv2, de-praeteritum, de-konjunktiv-polite, de-konjunktiv2-past
 --- fa
-Konjunktiv II از Präteritum ساخته می‌شود. در فعل‌های بی‌قاعده: ریشه‌ی Präteritum + اوملاوت (اگر a، o یا u دارد) + پسوند e: kam → käme، ging → ginge، gab → gäbe، war → wäre.
+شکل Konjunktiv II از Präteritum ساخته می‌شود. در فعل‌های بی‌قاعده به ریشه‌ی Präteritum پسوند ‎-e‎ اضافه می‌کنیم. اگر ریشه a، o یا u دارد، اوملاوت هم می‌گیرد: kam → käme، ging → ginge، gab → gäbe، war → wäre.
 
-پسوندها: ich käme، du kämst، er/sie/es käme، wir kämen، ihr kämt، sie kämen. (شکل‌های قدیمی‌تر kämest و kämet در نوشته‌های رسمی دیده می‌شوند.)
+پسوندها این‌ها هستند: ich käme، du kämst، er/sie/es käme، wir kämen، ihr kämt، sie kämen. در نوشته‌های رسمی شکل‌های قدیمی‌تر kämest و kämet هم دیده می‌شوند.
 
-فعل‌های مختلط و چند فعل مهم:
+فعل‌های مختلط و چند فعل مهم این شکل‌ها را دارند:
 • wissen → wüsste، bringen → brächte، denken → dächte
-• brauchen → bräuchte (در گفتار خیلی رایج است؛ شکل رسمی‌تر brauchte است)
+• brauchen → bräuchte (در گفتار خیلی رایج است، ولی شکل رسمی‌تر brauchte است)
 • sein → wäre، haben → hätte، werden → würde
-• مُدال‌ها: könnte، müsste، dürfte، möchte؛ ولی sollte و wollte بدون اوملاوت
+• فعل‌های مُدال: könnte، müsste، dürfte، möchte. فقط sollte و wollte اوملاوت ندارند
 
-فعل‌های باقاعده Konjunktiv II جداگانه ندارند؛ شکلشان همان Präteritum است: ich machte، ich arbeitete. چون با گذشته اشتباه می‌شود، برای آن‌ها würde + مصدر می‌آید: Ich würde gern mehr reisen.
+فعل‌های باقاعده Konjunktiv II جداگانه ندارند و شکلشان همان Präteritum است: ich machte، ich arbeitete. چون این شکل با گذشته اشتباه می‌شود، برای آن‌ها würde + مصدر می‌گوییم: Ich würde gern mehr reisen.
 
-کدام را به کار ببریم؟ در گفتار برای بیشتر فعل‌ها würde + مصدر طبیعی‌تر است. شکل‌های خاص فقط برای فعل‌های پرکاربرد رایج‌اند: wäre، hätte، könnte، müsste، wüsste، gäbe، käme، ginge، bräuchte، ließe، fände، bliebe. شکل‌هایی مثل hülfe یا stürbe قدیمی‌اند و تقریباً فقط در کتاب دیده می‌شوند.
+کدام را به کار ببریم؟ در گفتار برای بیشتر فعل‌ها würde + مصدر طبیعی‌تر است. شکل خاص فقط برای فعل‌های پرکاربرد رایج است: wäre، hätte، könnte، müsste، wüsste، gäbe، käme، ginge، bräuchte، ließe، fände، bliebe. شکل‌هایی مثل hülfe یا stürbe قدیمی‌اند و تقریباً فقط در کتاب دیده می‌شوند.
 
-جای würde مثل فعل مُدال است: würde در جای دوم و مصدر در آخر جمله. در جمله‌ی وابسته würde آخر می‌آید: …, wenn du mitkommen würdest.
+جای würde مثل فعل مُدال است. در جمله‌ی اصلی würde در جایگاه دوم می‌آید و مصدر در آخر. در جمله‌ی وابسته würde آخر می‌آید: …, wenn du mitkommen würdest.
 
-اشتباه رایج: فراموش کردن اوملاوت؛ آن‌وقت جمله Präteritum می‌شود و معنی گذشته پیدا می‌کند: Wenn ich mehr Zeit hatte, kam ich mit. → Wenn ich mehr Zeit hätte, käme ich mit.
+اشتباه رایج: بعضی‌ها اوملاوت را فراموش می‌کنند. آن‌وقت فعل Präteritum می‌شود و جمله معنی گذشته پیدا می‌کند: Wenn ich mehr Zeit hatte, kam ich mit. → Wenn ich mehr Zeit hätte, käme ich mit.
 
-اشتباه رایج: در فارسی فعل آخر جمله است، ولی در جمله‌ی اصلی würde باید جای دوم باشد و مصدر آخر: Ich gern kommen würde. → Ich würde gern kommen.
+اشتباه رایج: در فارسی فعل آخر جمله است. برای همین بعضی‌ها würde را هم آخر می‌گذارند، ولی در جمله‌ی اصلی würde باید در جایگاه دوم باشد و مصدر در آخر: Ich gern kommen würde. → Ich würde gern kommen.
 
-اشتباه رایج: würde همراه sein و haben. از نظر دستوری غلط نیست، ولی سنگین و غیرطبیعی است: Wenn ich reich sein würde, würde ich ein Haus haben. → Wenn ich reich wäre, hätte ich ein Haus.
+اشتباه رایج: بعضی‌ها würde را با sein و haben هم به کار می‌برند. این از نظر دستوری غلط نیست، ولی سنگین و غیرطبیعی است: Wenn ich reich sein würde, würde ich ein Haus haben. → Wenn ich reich wäre, hätte ich ein Haus.
 
-نکته: در بخش wenn و در آرزو، شکل‌های خاص خیلی رایج‌اند: Wenn er doch käme! Ich wünschte, ich wüsste die Antwort. عبارت‌های ثابت هم زیادند: Das ginge. Ich fände es gut. Es gäbe da ein Problem.
+نکته: در بخش wenn و در آرزو شکل خاص فعل خیلی رایج است: Wenn er doch käme! Ich wünschte, ich wüsste die Antwort. این عبارت‌های ثابت را هم زیاد می‌شنوید: Das ginge. Ich fände es gut. Es gäbe da ein Problem.
 --- en
 The Konjunktiv II is built from the Präteritum. Strong verbs: Präteritum stem + umlaut (if it has a, o or u) + e: kam → käme, ging → ginge, gab → gäbe, war → wäre.
 
@@ -1788,10 +1785,10 @@ Typischer Fehler (Stil): würde mit sein und haben: Wenn ich reich sein würde, 
 
 Hinweis: Feste Wendungen: Das ginge. Ich fände es gut. Es gäbe da ein Problem.
 --- summary.fa
-• فعل‌های قوی: ریشه‌ی Präteritum + e و اوملاوت روی a، o، u: kam → käme, ging → ginge
-• شکل‌های پرکاربرد: wäre, hätte, würde, wüsste, gäbe, käme
-• مُدال‌ها: könnte, müsste, dürfte، ولی sollte و wollte اوملاوت ندارند
-• برای بیشتر فعل‌های دیگر würde + مصدر: Ich würde fahren.
+• در فعل‌های بی‌قاعده به ریشه‌ی Präteritum پسوند ‎-e‎ اضافه می‌کنیم و a، o یا u اوملاوت می‌گیرد: kam → käme، ging → ginge
+• پرکاربردترین شکل‌ها این‌ها هستند: wäre، hätte، würde، wüsste، gäbe، käme
+• فعل‌های مُدال اوملاوت می‌گیرند (könnte، müsste، dürfte)، به‌جز sollte و wollte.
+• برای بیشتر فعل‌های دیگر würde + مصدر می‌گوییم: Ich würde fahren.
 --- summary.en
 • Strong verbs: Präteritum stem + e, with umlaut on a, o, u: kam → käme, ging → ginge
 • Common forms: wäre, hätte, würde, wüsste, gäbe, käme
@@ -1820,7 +1817,7 @@ Wenn ich ein Auto hätte, *bräuchte* ich kein Taxi. | اگر ماشین داش�
 Ohne dich *ginge* es nicht. | بدون تو نمی‌شد. | It wouldn't work without you.
 Es *gäbe* weniger Stau, wenn mehr Leute mit dem Rad *fahren würden*. | اگر آدم‌های بیشتری با دوچرخه رفت‌وآمد می‌کردند، ترافیک کمتر می‌شد. | There would be fewer traffic jams if more people cycled.
 Ich *fände* es toll, wenn du *mitkommen würdest*. | خیلی خوب می‌شد اگر با ما می‌آمدی. | I'd love it if you came along.
-An deiner Stelle *bliebe* ich heute zu Hause. | جای تو بودم، امروز در خانه می‌ماندم. | If I were you, I'd stay at home today.
+An deiner Stelle *bliebe* ich heute zu Hause. | اگر جای تو بودم، امروز در خانه می‌ماندم. | If I were you, I'd stay at home today.
 Wenn ich das *wüsste*, *würde* ich es dir *sagen*. | اگر این را می‌دانستم، به تو می‌گفتم. | If I knew, I'd tell you.
 Wir *würden* gern am Wochenende *kommen*. | دوست داریم آخر هفته بیاییم. | We'd like to come at the weekend.
 Morgen *ginge* es auch. | فردا هم می‌شود. | Tomorrow would work too.
@@ -1831,30 +1828,30 @@ cat: verbs
 title.fa: سه کاربرد werden: شدن، آینده، مجهول
 title.en: The three uses of werden: become, future, passive
 title.de: Die drei Funktionen von werden
-keys: werden, become, get, شدن, Vollverb, Hilfsverb, Futur, future, آینده, Passiv, passive, مجهول, wird, wurde, geworden, worden, würde, werden zu, werden چه کاربردهایی دارد, werden یعنی چه, آینده در آلمانی چطور ساخته می‌شود, فرق geworden و worden
+keys: werden, become, get, شدن, Vollverb, Hilfsverb, Futur, future, آینده, Passiv, passive, مجهول, wird, wurde, geworden, worden, würde, werden zu, werden چه کاربردهایی دارد, werden یعنی چه, آینده در آلمانی چطور ساخته می‌شود, فرق geworden و worden, Verwendung von werden, uses of werden, wirst, werdet, کاربردهای werden, فعل werden
 words: werden, werde, wirst, wird, werdet, wurde, wurdest, wurden, geworden, worden
 see: de-future, de-passive, de-konjunktiv2, de-future-perfect
 --- fa
-werden سه نقش اصلی دارد. برای فهمیدن نقشش به کلمه‌ای نگاه کن که آخر جمله می‌آید:
+فعل werden سه نقش اصلی دارد. برای فهمیدن نقشش به کلمه‌ای نگاه کنید که آخر جمله می‌آید:
 • werden + اسم یا صفت = شدن (فعل اصلی): Er wird Arzt. Es wird kalt.
 • werden + مصدر = آینده یا حدس: Ich werde morgen anrufen.
 • werden + Partizip II = مجهول: Das Auto wird repariert.
 
-صرف werden در حال بی‌قاعده است: ich werde، du wirst، er/sie/es wird، wir werden، ihr werdet، sie/Sie werden. Präteritum: wurde. شکل Konjunktiv II آن würde است، که برای شرط و درخواست مؤدبانه به کار می‌رود.
+صرف werden در زمان حال بی‌قاعده است: ich werde، du wirst، er/sie/es wird، wir werden، ihr werdet، sie/Sie werden. شکل Präteritum آن wurde است. شکل Konjunktiv II آن würde است که برای شرط و درخواست مؤدبانه به کار می‌رود.
 
-Perfekt به معنی «شدن» با sein و geworden ساخته می‌شود: Er ist Lehrer geworden. Es ist dunkel geworden. ولی در مجهول geworden کوتاه می‌شود و worden می‌آید: Das Haus ist verkauft worden.
+وقتی werden یعنی «شدن»، در Perfekt از sein و geworden استفاده می‌کنیم: Er ist Lehrer geworden. Es ist dunkel geworden. ولی در مجهول geworden کوتاه می‌شود و worden می‌آید: Das Haus ist verkauft worden.
 
-آینده با werden در آلمانی کمتر از انگلیسی به کار می‌رود. مثل فارسی گفتاری («فردا می‌روم»)، وقتی زمان از متن روشن است، Präsens کافی است: Morgen fahre ich nach Köln. werden + مصدر بیشتر برای قول، تصمیم، پیش‌بینی و حدس است: Er wird wohl krank sein.
+آینده را در آلمانی کمتر از انگلیسی با فعل کمکی می‌گویند. وقتی زمان از متن روشن است، Präsens کافی است، مثل «فردا می‌روم» در فارسی: Morgen fahre ich nach Köln. ساختار werden + مصدر بیشتر برای قول، تصمیم، پیش‌بینی و حدس است: Er wird wohl krank sein.
 
-برای «تبدیل شدن به» werden zu + Dativ می‌آید: Das Wasser wird zu Eis. Der Traum ist zur Wirklichkeit geworden.
+برای «تبدیل شدن به» می‌گوییم werden zu + Dativ: Das Wasser wird zu Eis. Der Traum ist zur Wirklichkeit geworden.
 
-اشتباه رایج: فارسی برای «تبدیل شدن» و برای مجهول هر دو «شدن» دارد، پس فارسی‌زبان‌ها در Perfekt مجهول geworden می‌گویند: Das Auto ist repariert geworden. → Das Auto ist repariert worden.
+اشتباه رایج: فارسی هم برای «تبدیل شدن» و هم برای مجهول «شدن» دارد. برای همین فارسی‌زبان‌ها در Perfekt مجهول geworden می‌گویند: Das Auto ist repariert geworden. → Das Auto ist repariert worden.
 
-اشتباه رایج: Perfekt werden با haben: Er hat Lehrer geworden. → Er ist Lehrer geworden.
+اشتباه رایج: بعضی‌ها Perfekt این فعل را با haben می‌سازند: Er hat Lehrer geworden. → Er ist Lehrer geworden.
 
 اشتباه رایج: کسانی که انگلیسی بلدند become را با bekommen (گرفتن، دریافت کردن) اشتباه می‌گیرند: Ich bekomme müde. → Ich werde müde.
 
-نکته: «شدن» فارسی همیشه werden نیست: «تمام شد» = Es ist zu Ende. «خراب شد» = Es ist kaputtgegangen. ولی «دیر شد» = Es ist spät geworden.
+نکته: «شدن» فارسی در آلمانی همیشه werden نیست. مثلاً برای «تمام شد» می‌گوییم: Es ist zu Ende. برای «خراب شد» هم می‌گوییم: Es ist kaputtgegangen. ولی برای «دیر شد» همین فعل می‌آید: Es ist spät geworden.
 --- en
 werden has three main uses. To see which one, look at the word at the end of the sentence:
 • werden + noun or adjective = become (main verb): Er wird Arzt. Es wird kalt.
@@ -1889,10 +1886,10 @@ Typischer Fehler: bekommen statt werden (engl. become): Ich bekomme müde. → I
 
 Hinweis: Für die Zukunft reicht oft das Präsens mit Zeitangabe; werden + Infinitiv drückt eher Versprechen, Vorhersagen oder Vermutungen aus.
 --- summary.fa
-• werden + اسم یا صفت = شدن: Er wird Arzt. Es wird kalt.
-• werden + مصدر = آینده یا حدس: Ich werde morgen kommen.
-• werden + Partizip II = مجهول: Das Haus wird gebaut.
-• würde + مصدر = Konjunktiv II: Ich würde gern kommen.
+• فعل werden با اسم یا صفت یعنی «شدن»: Er wird Arzt. Es wird kalt.
+• با مصدر آینده یا حدس را نشان می‌دهد: Ich werde morgen kommen.
+• با Partizip II جمله‌ی مجهول می‌سازد: Das Haus wird gebaut.
+• شکل würde + مصدر همان Konjunktiv II است: Ich würde gern kommen.
 --- summary.en
 • werden + noun or adjective = to become: Er wird Arzt. Es wird kalt.
 • werden + infinitive = future or a guess: Ich werde morgen kommen.
@@ -1929,32 +1926,32 @@ cat: verbs
 title.fa: مصدر بدون zu: بعد از sehen، hören، lassen، bleiben، gehen، lernen
 title.en: Infinitive without zu: sehen, hören, lassen, bleiben, gehen, lernen
 title.de: Infinitiv ohne zu
-keys: Infinitiv ohne zu, infinitive without zu, bare infinitive, sehen, hören, fühlen, lassen, bleiben, gehen, fahren, lernen, helfen, einkaufen gehen, spazieren gehen, schwimmen gehen, sitzen bleiben, kennenlernen, مصدر بدون zu, کی zu نمی‌آید, مصدر بدون zu بعد از کدام فعل‌ها, einkaufen gehen یعنی چه, بعد از sehen و hören چه بیاید
+keys: Infinitiv ohne zu, infinitive without zu, bare infinitive, sehen, hören, fühlen, lassen, bleiben, gehen, fahren, lernen, helfen, einkaufen gehen, spazieren gehen, schwimmen gehen, sitzen bleiben, kennenlernen, مصدر بدون zu, کی zu نمی‌آید, مصدر بدون zu بعد از کدام فعل‌ها, einkaufen gehen یعنی چه, بعد از sehen و hören چه بیاید, Infinitive ohne zu, Verben ohne zu, infinitive without to, gehen + Infinitiv, مصدر ساده
 words: spazieren, kennenlernen, einkaufen
 see: de-infinitive-zu, de-modal-verbs, de-lassen, de-modal-perfect-passive
 --- fa
-بیشتر وقت‌ها فعل دوم با zu می‌آید (درس «مصدر با zu»). ولی بعد از چند گروه فعل، مصدر دوم بدون zu و در آخر جمله می‌آید:
+بیشتر وقت‌ها فعل دوم با zu می‌آید (درس «مصدر با zu»). ولی بعد از این گروه‌ها مصدر بدون zu و در آخر جمله می‌آید:
 • فعل‌های مُدال و werden: Ich kann schwimmen. Ich werde kommen.
-• lassen: Ich lasse mein Auto reparieren.
+• فعل lassen: Ich lasse mein Auto reparieren.
 • فعل‌های حسی sehen، hören، fühlen، spüren: Ich höre die Kinder lachen.
-• bleiben با فعل‌های حالت مثل stehen، sitzen، liegen: Bleib bitte sitzen!
-• gehen و fahren برای کاری که برایش می‌روی: Wir gehen schwimmen. Ich fahre einkaufen.
-• lernen و helfen، وقتی عبارت کوتاه است: Ich lerne Auto fahren. Er hilft mir aufräumen.
+• فعل bleiben با فعل‌هایی مثل stehen، sitzen، liegen که حالت بدن را نشان می‌دهند: Bleib bitte sitzen!
+• فعل‌های gehen و fahren، وقتی می‌گوییم برای چه کاری می‌رویم: Wir gehen schwimmen. Ich fahre einkaufen.
+• فعل‌های lernen و helfen، وقتی عبارت کوتاه است: Ich lerne Auto fahren. Er hilft mir aufräumen.
 
-بعد از sehen و hören جمله دو انجام‌دهنده دارد: Ich sehe ihn kommen یعنی «می‌بینم که او می‌آید». شخص دوم Akkusativ است: Ich höre den Hund bellen.
+جمله‌ی sehen و hören دو انجام‌دهنده دارد. مثلاً Ich sehe ihn kommen یعنی «می‌بینم که او می‌آید». کسی که کار دوم را انجام می‌دهد Akkusativ می‌گیرد: Ich höre den Hund bellen.
 
-Perfekt:
-• بعد از lassen همیشه دو مصدر: Ich habe das Auto waschen lassen.
-• بعد از sehen و hören معمولاً دو مصدر، ولی Partizip هم رایج است: Ich habe ihn kommen sehen / kommen gesehen.
-• بعد از bleiben، gehen و lernen Partizip معمولی: Wir sind einkaufen gegangen. Ich habe schwimmen gelernt.
+این فعل‌ها در Perfekt یک‌جور نیستند:
+• با lassen همیشه دو مصدر می‌آید: Ich habe das Auto waschen lassen.
+• با sehen و hören معمولاً دو مصدر می‌آید، ولی Partizip II هم رایج است: Ich habe ihn kommen sehen / kommen gesehen.
+• با bleiben، gehen و lernen همان Partizip II معمولی می‌آید: Wir sind einkaufen gegangen. Ich habe schwimmen gelernt.
 
-بعضی ترکیب‌ها یک کلمه شده‌اند: kennenlernen (آشنا شدن): Wir haben uns im Kurs kennengelernt. ولی spazieren gehen جدا نوشته می‌شود.
+بعضی ترکیب‌ها یک کلمه شده‌اند، مثل kennenlernen (آشنا شدن): Wir haben uns im Kurs kennengelernt. ولی spazieren gehen را جدا می‌نویسیم.
 
-اشتباه رایج: در فارسی بعد از «می‌روم» فعل دوم صرف می‌شود یا «برای» می‌آید، پس فارسی‌زبان‌ها zu اضافه می‌کنند: Ich gehe zu schwimmen. → Ich gehe schwimmen.
+اشتباه رایج: در فارسی بعد از «می‌روم» فعل دوم را صرف می‌کنیم یا «برای» می‌آوریم. برای همین فارسی‌زبان‌ها zu اضافه می‌کنند: Ich gehe zu schwimmen. → Ich gehe schwimmen.
 
-اشتباه رایج: فعل دوم صرف‌شده، مثل «دیدم می‌آید» در فارسی: Ich sehe ihn kommt. → Ich sehe ihn kommen.
+اشتباه رایج: بعضی‌ها فعل دوم را هم صرف می‌کنند، مثل «دیدم می‌آید» در فارسی: Ich sehe ihn kommt. → Ich sehe ihn kommen.
 
-اشتباه رایج: haben در Perfekt gehen + مصدر: Ich habe einkaufen gegangen. → Ich bin einkaufen gegangen.
+اشتباه رایج: بعضی‌ها Perfekt ساختار gehen + مصدر را با haben می‌سازند: Ich habe einkaufen gegangen. → Ich bin einkaufen gegangen.
 
 نکته: اگر عبارت بعد از helfen یا lernen طولانی باشد، zu لازم است: Er hat mir geholfen, die ganze Wohnung aufzuräumen. بعد از sehen و hören جمله‌ی dass هم درست است: Ich sehe, dass er kommt.
 --- en
@@ -1995,9 +1992,9 @@ Typischer Fehler: haben statt sein: Ich habe einkaufen gegangen. → Ich bin ein
 
 Hinweis: Bei längeren Ergänzungen steht nach helfen und lernen zu: Er hat mir geholfen, die ganze Wohnung aufzuräumen.
 --- summary.fa
-• بعد از مُدال‌ها و werden مصدر بدون zu می‌آید: Ich kann schwimmen.
-• بعد از sehen، hören، fühlen و lassen: Ich höre ihn singen.
-• بعد از gehen، fahren، bleiben، lernen و helfen: Wir gehen einkaufen.
+• بعد از فعل‌های مُدال و werden مصدر بدون zu می‌آید: Ich kann schwimmen.
+• بعد از sehen، hören، fühlen و lassen هم zu نمی‌آید: Ich höre ihn singen.
+• بعد از gehen، fahren، bleiben، lernen و helfen هم همین‌طور است: Wir gehen einkaufen.
 --- summary.en
 • After modal verbs and werden the infinitive has no zu: Ich kann schwimmen.
 • After sehen, hören, fühlen and lassen: Ich höre ihn singen.
@@ -2009,7 +2006,7 @@ Hinweis: Bei längeren Ergänzungen steht nach helfen und lernen zu: Er hat mir 
 --- table
 Verb | Präsens | Perfekt
 Modalverb | Ich *kann* gut *kochen*. | Ich habe gut kochen können.
-sehen / hören | Ich *höre* ihn *singen*. | Ich habe ihn singen hören.
+sehen / hören | Ich *höre* ihn *singen*. | Ich habe ihn singen hören. (auch: singen gehört)
 lassen | Ich *lasse* das Auto *waschen*. | Ich habe das Auto waschen lassen.
 bleiben | Er *bleibt* im Bett *liegen*. | Er ist im Bett liegen geblieben.
 gehen / fahren | Wir *gehen* *einkaufen*. | Wir sind einkaufen gegangen.
@@ -2017,8 +2014,8 @@ lernen | Sie *lernt* *schwimmen*. | Sie hat schwimmen gelernt.
 --- examples
 Wir *gehen* heute Abend *essen*. | امشب می‌رویم بیرون غذا بخوریم. | We're going out to eat tonight.
 Ich *höre* die Nachbarn *streiten*. | صدای دعوای همسایه‌ها را می‌شنوم. | I can hear the neighbours arguing.
-Hast du ihn *weggehen sehen*? | دیدی که رفت؟ | Did you see him leave?
-Bitte *bleiben* Sie *sitzen*. | لطفاً بلند نشوید. | Please remain seated.
+Hast du ihn *weggehen sehen*? | رفتنش را دیدی؟ | Did you see him leave?
+Bitte *bleiben* Sie *sitzen*. | لطفاً از جایتان بلند نشوید. | Please remain seated.
 Meine Tochter *lernt* gerade *Fahrrad fahren*. | دخترم دارد دوچرخه‌سواری یاد می‌گیرد. | My daughter is learning to ride a bike.
 Ich *fahre* schnell *tanken*. | سریع می‌روم بنزین بزنم. | I'm just going to get petrol.
 Er *sah* den Bus *wegfahren*. | دید که اتوبوس رفت. | He watched the bus drive away.
@@ -2032,33 +2029,33 @@ cat: adjectives
 title.fa: صفت با حرف اضافه‌ی ثابت: stolz auf، interessiert an، zufrieden mit
 title.en: Adjectives with prepositions: stolz auf, interessiert an, zufrieden mit
 title.de: Adjektive mit Präpositionen
-keys: Adjektiv mit Präposition, adjective preposition, stolz auf, gespannt auf, froh über, verantwortlich für, bekannt für, zufrieden mit, verheiratet mit, fertig mit, interessiert an, abhängig von, überzeugt von, proud of, interested in, happy with, صفت با حرف اضافه, افتخار, راضی, علاقه‌مند, stolz با چه حرف اضافه‌ای می‌آید, «علاقه‌مند به» در آلمانی, «راضی بودن از» در آلمانی, صفت‌های با حرف اضافه ثابت
+keys: Adjektiv mit Präposition, adjective preposition, stolz auf, gespannt auf, froh über, verantwortlich für, bekannt für, zufrieden mit, verheiratet mit, fertig mit, interessiert an, abhängig von, überzeugt von, proud of, interested in, happy with, صفت با حرف اضافه, افتخار, راضی, علاقه‌مند, stolz با چه حرف اضافه‌ای می‌آید, «علاقه‌مند به» در آلمانی, «راضی بودن از» در آلمانی, صفت‌های با حرف اضافه ثابت, Adjektive mit Präposition, Adjektive mit Präpositionen, adjectives with prepositions, صفات با حرف اضافه, صفت‌ها با حرف اضافه
 words: stolz, gespannt, neidisch, froh, verantwortlich, dankbar, bekannt, typisch, zufrieden, fertig, verheiratet, einverstanden, interessiert, abhängig, überzeugt, begeistert
 see: de-verbs-prepositions, de-dative, de-nominative-accusative
 --- fa
-مثل فعل‌ها، خیلی از صفت‌ها هم با یک حرف اضافه‌ی ثابت می‌آیند و حالت بعد از آن هم ثابت است. این‌ها را همراه صفت حفظ کن.
+خیلی از صفت‌ها هم مثل فعل‌ها یک حرف اضافه‌ی ثابت دارند و حالت بعد از آن هم ثابت است. حرف اضافه و حالت را همراه صفت حفظ کنید.
 
-با Akkusativ:
-• stolz auf (افتخار کردن به)، gespannt auf (مشتاق دانستن یا دیدن)، neidisch auf (حسودی کردن به)، böse auf (دلخور از کسی)
+این صفت‌ها Akkusativ می‌گیرند:
+• stolz auf (مفتخر به)، gespannt auf (مشتاق دانستن یا دیدن)، neidisch auf (حسود به)، böse auf (دلخور از کسی)
 • froh über (خوشحال از)، traurig über (ناراحت از)
-• verantwortlich für (مسئولِ)، dankbar für (سپاسگزار برای)، bekannt für (معروف به)، typisch für (مخصوصِ)
+• verantwortlich für (مسئولِ)، dankbar für (سپاسگزار بابتِ)، bekannt für (معروف به)، typisch für (مخصوصِ)
 
-با Dativ:
-• zufrieden mit (راضی از)، fertig mit (تمام کرده)، verheiratet mit (ازدواج کرده با)، einverstanden mit (موافق با)
+این صفت‌ها Dativ می‌گیرند:
+• zufrieden mit (راضی از)، fertig mit (وقتی کاری را تمام کرده‌ایم)، verheiratet mit (ازدواج کرده با)، einverstanden mit (موافق با)
 • interessiert an (علاقه‌مند به)، abhängig von (وابسته به)، überzeugt von (مطمئن از)، begeistert von (شیفته‌ی)
 • freundlich zu، nett zu (مهربان با)
 
-ساختار معمولاً sein + صفت + حرف اضافه + اسم است: Ich bin stolz auf meine Tochter. بخش حرف اضافه می‌تواند قبل از صفت هم بیاید: Ich bin mit dem Ergebnis zufrieden.
+جمله را معمولاً با sein + صفت + حرف اضافه + اسم می‌سازیم: Ich bin stolz auf meine Tochter. بخش حرف اضافه می‌تواند قبل از صفت هم بیاید: Ich bin mit dem Ergebnis zufrieden.
 
-برای چیزها مثل فعل‌ها da(r)- و در سؤال wo(r)- می‌آید: Ich bin stolz darauf. Worauf bist du stolz? برای آدم‌ها حرف اضافه + ضمیر: Ich bin stolz auf ihn. da-کلمه می‌تواند به یک جمله‌ی dass یا zu هم اشاره کند: Ich bin froh darüber, dass du da bist.
+برای چیزها مثل فعل‌ها da(r) + حرف اضافه و در سؤال wo(r) + حرف اضافه می‌گوییم: Ich bin stolz darauf. Worauf bist du stolz? برای آدم‌ها حرف اضافه + ضمیر می‌آید: Ich bin stolz auf ihn. کلمه‌هایی مثل darüber می‌توانند به یک جمله‌ی dass یا zu هم اشاره کنند: Ich bin froh darüber, dass du da bist.
 
-اشتباه رایج: ترجمه‌ی حرف اضافه از فارسی یا انگلیسی: Ich bin stolz von dir. → Ich bin stolz auf dich. / Ich bin interessiert in Musik. → Ich bin an Musik interessiert.
+اشتباه رایج: بعضی‌ها حرف اضافه را از فارسی یا انگلیسی ترجمه می‌کنند: Ich bin stolz von dir. → Ich bin stolz auf dich. / Ich bin interessiert in Musik. → Ich bin an Musik interessiert.
 
-اشتباه رایج: حالت غلط بعد از حرف اضافه، چون فارسی حالت ندارد: Ich bin zufrieden mit meinen Job. → Ich bin zufrieden mit meinem Job.
+اشتباه رایج: فارسی حالت ندارد. برای همین فارسی‌زبان‌ها بعد از حرف اضافه حالت اشتباه می‌گذارند: Ich bin zufrieden mit meinen Job. → Ich bin zufrieden mit meinem Job.
 
-اشتباه رایج: «ازدواج کرده با» مثل انگلیسی married to: Sie ist verheiratet zu einem Arzt. → Sie ist mit einem Arzt verheiratet.
+اشتباه رایج: بعضی‌ها «ازدواج کرده با» را مثل انگلیسی (married to) می‌سازند: Sie ist verheiratet zu einem Arzt. → Sie ist mit einem Arzt verheiratet.
 
-نکته: بعضی صفت‌ها با حرف اضافه‌ی دیگر معنی دیگری دارند: gut zu (مهربان با) ولی gut in (خوب در یک درس): Er ist gut in Mathe. و fertig mit (تمام کرده) ولی fertig für (آماده برای).
+نکته: بعضی صفت‌ها با حرف اضافه‌ی دیگر معنی دیگری دارند. مثلاً gut zu یعنی «مهربان با»، ولی gut in یعنی «خوب در یک درس»: Er ist gut in Mathe. همین‌طور fertig mit یعنی کار را تمام کرده‌ایم، ولی fertig für یعنی «آماده برای».
 --- en
 Like verbs, many adjectives go with a fixed preposition and a fixed case. Learn them together with the adjective.
 
@@ -2096,16 +2093,16 @@ Typischer Fehler: verheiratet zu (engl. married to) → verheiratet mit.
 
 Hinweis: Bedeutungsunterschiede: gut zu (nett zu) – gut in (Er ist gut in Mathe); fertig mit – fertig für.
 --- summary.fa
-• بعضی صفت‌ها حرف اضافه‌ی ثابت دارند که باید با صفت حفظ شود: stolz auf, zufrieden mit, interessiert an
-• حالت اسم را خود حرف اضافه تعیین می‌کند: Ich bin stolz auf meinen Sohn.
-• برای چیزها مثل فعل‌ها da- یا wo-: Ich bin damit zufrieden. Worauf bist du stolz?
+• بعضی صفت‌ها حرف اضافه‌ی ثابت دارند که باید همراه صفت حفظ کنید: stolz auf، zufrieden mit، interessiert an
+• حالت را هم باید همراه صفت حفظ کنید: stolz auf + Akkusativ، ولی interessiert an + Dativ
+• برای چیزها مثل فعل‌ها da یا wo + حرف اضافه می‌گوییم: Ich bin damit zufrieden. Worauf bist du stolz?
 --- summary.en
 • Some adjectives have a fixed preposition to learn with them: stolz auf, zufrieden mit, interessiert an
-• The preposition decides the case: Ich bin stolz auf meinen Sohn.
+• Learn the case with the adjective too: stolz auf + accusative, but interessiert an + dative
 • For things use da- or wo-, as with verbs: Ich bin damit zufrieden. Worauf bist du stolz?
 --- summary.de
 • Manche Adjektive haben eine feste Präposition, die man mitlernt: stolz auf, zufrieden mit, interessiert an
-• Die Präposition bestimmt den Kasus: Ich bin stolz auf meinen Sohn.
+• Auch den Kasus lernt man mit: stolz auf + Akkusativ, aber interessiert an + Dativ
 • Für Sachen wie bei Verben da- oder wo-: Ich bin damit zufrieden. Worauf bist du stolz?
 --- table
 Adjektiv | Präposition | Kasus | Beispiel
@@ -2120,46 +2117,46 @@ abhängig | von | Dativ | Das ist *abhängig vom* Wetter.
 --- examples
 Meine Eltern sind sehr *stolz auf* mich. | پدر و مادرم خیلی به من افتخار می‌کنند. | My parents are very proud of me.
 Bist du *zufrieden mit* deiner neuen Wohnung? | از آپارتمان جدیدت راضی هستی؟ | Are you happy with your new flat?
-Er ist sehr *an* Geschichte *interessiert*. | او خیلی به تاریخ علاقه دارد. | He is very interested in history.
+Er ist sehr *an* Geschichte *interessiert*. | خیلی به تاریخ علاقه دارد. | He is very interested in history.
 Wir sind schon sehr *gespannt auf* den Urlaub. | خیلی مشتاق سفرمان هستیم. | We're already really excited about the holiday.
-Seit wann bist du *mit* Sara *verheiratet*? | از کی با سارا ازدواج کرده‌ای؟ | How long have you been married to Sara?
-Ich bin *froh darüber*, dass alles geklappt hat. | خوشحالم که همه‌چیز درست پیش رفت. | I'm glad that everything worked out.
+Seit wann bist du *mit* Sara *verheiratet*? | چند وقت است با سارا ازدواج کرده‌ای؟ | How long have you been married to Sara?
+Ich bin *froh darüber*, dass alles geklappt hat. | خوشحالم که همه‌چیز خوب پیش رفت. | I'm glad that everything worked out.
 Die Stadt ist *bekannt für* ihre alten Brücken. | این شهر به خاطر پل‌های قدیمی‌اش معروف است. | The city is known for its old bridges.
-*Worauf* bist du am meisten *stolz*? | بیشتر از همه به چه افتخار می‌کنی؟ | What are you most proud of?
+*Worauf* bist du am meisten *stolz*? | بیشتر از همه به چه چیزی افتخار می‌کنی؟ | What are you most proud of?
 Bist du schon *fertig mit* den Hausaufgaben? | تکالیفت را تمام کرده‌ای؟ | Have you finished your homework yet?
 Der Preis ist *abhängig von* der Größe. | قیمت به اندازه بستگی دارد. | The price depends on the size.
 
 === de-word-formation
 level: B1
 cat: adjectives
-title.fa: ساخت صفت: un- و ‎-bar‎، ‎-los‎، ‎-lich‎، ‎-ig‎، ‎-isch‎
+title.fa: ساختن صفت با un-‎، ‎-bar‎، ‎-los‎، ‎-lich‎، ‎-ig‎، ‎-isch‎
 title.en: Word formation: un-, -bar, -los, -lich, -ig, -isch
 title.de: Wortbildung: un-, -bar, -los, -lich, -ig, -isch
-keys: Wortbildung, word formation, Präfix, Suffix, Vorsilbe, Nachsilbe, prefix, suffix, ساخت واژه, پیشوند, پسوند, un-, -bar, -los, -lich, -ig, -isch, -keit, unmöglich, machbar, arbeitslos, freundlich, sonnig, typisch, پیشوند un یعنی چه, پسوندهای صفت در آلمانی, فرق lich و ig, چطور از اسم صفت بسازم
+keys: Wortbildung, word formation, Präfix, Suffix, Vorsilbe, Nachsilbe, prefix, suffix, ساخت واژه, پیشوند, پسوند, un-, -bar, -los, -lich, -ig, -isch, -keit, unmöglich, machbar, arbeitslos, freundlich, sonnig, typisch, پیشوند un یعنی چه, پسوندهای صفت در آلمانی, فرق lich و ig, چطور از اسم صفت بسازم, Präfixe, Suffixe, Vorsilben, Nachsilben, prefixes, suffixes, Adjektive bilden, Nomen bilden, -heit, پیشوندها, پسوندها, پیشوند و پسوند, واژه‌سازی, کلمه‌سازی
 words: unmöglich, unbekannt, unglücklich, unfreundlich, machbar, essbar, lesbar, erreichbar, arbeitslos, kostenlos, hoffnungslos, sprachlos, freundlich, gefährlich, täglich, verständlich, sonnig, lustig, ruhig, salzig, typisch, praktisch, politisch, iranisch
 see: de-passive-alternatives, de-gender-endings, de-adjective-endings
 --- fa
-در آلمانی از یک اسم، فعل یا صفت با پیشوند و پسوند صفت تازه ساخته می‌شود. اگر این قطعه‌ها را بشناسی، معنی خیلی از کلمه‌های تازه را حدس می‌زنی:
-• un- = نا-، غیر- یا بی- (معنی را برعکس می‌کند): möglich → unmöglich، bekannt → unbekannt، freundlich → unfreundlich
-• ‎-bar‎ = «قابلِ … شدن» (از ریشه‌ی فعل، با معنی مجهول): essen → essbar (خوردنی)، machen → machbar (شدنی)، erreichen → erreichbar
-• ‎-los‎ = بی-، بدونِ: Arbeit → arbeitslos، Kosten → kostenlos (رایگان)، Hoffnung → hoffnungslos
-• ‎-lich‎ = دارای ویژگی یا مربوط به: Freund → freundlich، Gefahr → gefährlich، Tag → täglich، verstehen → verständlich
-• ‎-ig‎ = دارای، پر از (بیشتر از اسم): Sonne → sonnig، Ruhe → ruhig، Salz → salzig، Lust → lustig (خنده‌دار)
-• ‎-isch‎ = مربوط به (کشور، زبان، رشته): Politik → politisch، Praxis → praktisch، Iran → iranisch، Italien → italienisch
+در آلمانی می‌شود با یک پیشوند یا پسوند صفت تازه ساخت، هم از اسم و فعل و هم از صفت‌های دیگر. اگر این بخش‌ها را بشناسید، معنی خیلی از کلمه‌های تازه را حدس می‌زنید:
+• پیشوند un-‎ معنی را برعکس می‌کند، مثل «نا-»، «غیر-» یا «بی-» در فارسی: möglich → unmöglich، bekannt → unbekannt، freundlich → unfreundlich
+• پسوند ‎-bar‎ یعنی «قابلِ … شدن». آن را به ریشه‌ی فعل اضافه می‌کنیم و معنی مجهول می‌دهد: essen → essbar (خوردنی)، machen → machbar (شدنی)، erreichen → erreichbar
+• پسوند ‎-los‎ یعنی «بی-» یا «بدونِ»: Arbeit → arbeitslos، Kosten → kostenlos (رایگان)، Hoffnung → hoffnungslos
+• پسوند ‎-lich‎ یعنی «دارای این ویژگی» یا «مربوط به»: Freund → freundlich، Gefahr → gefährlich، Tag → täglich، verstehen → verständlich
+• پسوند ‎-ig‎ یعنی «دارای» یا «پر از» و بیشتر به اسم اضافه می‌شود: Sonne → sonnig، Ruhe → ruhig، Salz → salzig، Lust → lustig (خنده‌دار)
+• پسوند ‎-isch‎ یعنی «مربوط به» یک کشور، زبان یا رشته: Politik → politisch، Praxis → praktisch، Iran → iranisch، Italien → italienisch
 
-گاهی پسوند اوملاوت هم می‌آورد: Gefahr → gefährlich، Tag → täglich، Kraft → kräftig.
+گاهی با این پسوندها اوملاوت هم می‌آید: Gefahr → gefährlich، Tag → täglich، Kraft → kräftig.
 
-پسوند ‎-ig‎ در آخر کلمه مثل ich آلمانی تلفظ می‌شود، نه با صدای «گ». ولی وقتی صفت پسوند بگیرد، g شنیده می‌شود: ein sonniger Tag.
+پسوند ‎-ig‎ در آخر کلمه مثل ich آلمانی تلفظ می‌شود، نه با صدای «گ». ولی وقتی خود صفت پسوند بگیرد، صدای «گ» شنیده می‌شود: ein sonniger Tag.
 
-این صفت‌ها خودشان دوباره اسم می‌سازند؛ با ‎-keit‎ یا ‎-heit‎: freundlich → die Freundlichkeit، möglich → die Möglichkeit، krank → die Krankheit.
+از خود این صفت‌ها هم با ‎-keit‎ یا ‎-heit‎ اسم می‌سازیم: freundlich → die Freundlichkeit، möglich → die Möglichkeit، krank → die Krankheit.
 
-اشتباه رایج: un- را به هر صفتی می‌چسبانند، مثل «نا-» در فارسی. un- فقط برای بعضی صفت‌ها هست؛ برای بقیه متضاد جداگانه لازم است: unteuer → billig، ungroß → klein.
+اشتباه رایج: بعضی‌ها un-‎ را مثل «نا-» در فارسی به هر صفتی می‌چسبانند. ولی un-‎ فقط برای بعضی صفت‌ها هست و بقیه یک متضاد جداگانه دارند: unteuer → billig، ungroß → klein.
 
-اشتباه رایج: قاطی کردن ‎-lich‎ و ‎-ig‎، چون قاعده‌ی ثابتی ندارند و باید با کلمه حفظ شوند: sonnlich → sonnig، freundig → freundlich.
+اشتباه رایج: بعضی‌ها ‎-lich‎ و ‎-ig‎ را با هم اشتباه می‌گیرند. این دو قاعده‌ی ثابتی ندارند و باید همراه کلمه حفظ شوند: sonnlich → sonnig، freundig → freundlich.
 
-اشتباه رایج: فارسی حرف بزرگ ندارد و در انگلیسی صفت ملیت با حرف بزرگ است، پس این صفت‌ها را بزرگ می‌نویسند. در آلمانی صفت همیشه با حرف کوچک است: ein Iranisches Restaurant → ein iranisches Restaurant.
+اشتباه رایج: فارسی حرف بزرگ ندارد و در انگلیسی صفت ملیت با حرف بزرگ است. برای همین بعضی‌ها این صفت‌ها را بزرگ می‌نویسند، ولی در آلمانی صفت همیشه با حرف کوچک است: ein Iranisches Restaurant → ein iranisches Restaurant.
 
-نکته: صفت‌های ‎-bar‎ معنی مجهول دارند و جایگزین ساختار «kann … werden» هستند: Das Wasser kann getrunken werden = Das Wasser ist trinkbar. برای جزئیات درس «جایگزین‌های مجهول» را ببین.
+نکته: صفت‌هایی که ‎-bar‎ دارند معنی مجهول می‌دهند و می‌توانند جای ساختار «kann … werden» را بگیرند: Das Wasser kann getrunken werden = Das Wasser ist trinkbar. جزئیات را در درس «جایگزین‌های مجهول» ببینید.
 --- en
 German builds new adjectives from nouns, verbs and adjectives with prefixes and suffixes. If you know these parts, you can guess the meaning of many new words:
 • un- = un-, in-, dis- (makes the opposite): möglich → unmöglich, bekannt → unbekannt, freundlich → unfreundlich
@@ -2201,10 +2198,10 @@ Typischer Fehler: Großschreibung: ein Iranisches Restaurant → ein iranisches 
 
 Hinweis: Adjektive auf -bar ersetzen das Passiv mit können: Das Wasser ist trinkbar.
 --- summary.fa
-• un- معنی صفت را برعکس می‌کند: möglich → unmöglich
-• -bar یعنی «قابلِ …» و -los یعنی «بدون …»: machbar, arbeitslos
-• -lich، -ig و -isch از اسم صفت می‌سازند: freundlich, sonnig, typisch
-• با -heit یا -keit از صفت اسم مؤنث ساخته می‌شود: die Freundlichkeit
+• پیشوند un-‎ معنی صفت را برعکس می‌کند: möglich → unmöglich
+• پسوند ‎-bar‎ یعنی «قابلِ …» و ‎-los‎ یعنی «بدونِ …»: machbar، arbeitslos
+• پسوندهای ‎-lich‎، ‎-ig‎ و ‎-isch‎ از اسم صفت می‌سازند: freundlich، sonnig، typisch
+• با ‎-heit‎ یا ‎-keit‎ از صفت اسم مؤنث می‌سازیم: die Freundlichkeit
 --- summary.en
 • un- turns an adjective into its opposite: möglich → unmöglich
 • -bar means "can be done" and -los means "without": machbar, arbeitslos
@@ -2241,29 +2238,29 @@ cat: adjectives
 title.fa: صفت به جای اسم: der Deutsche، etwas Neues، nichts Besonderes
 title.en: Adjectives used as nouns: der Deutsche, etwas Neues
 title.de: Nominalisierte Adjektive
-keys: nominalisiertes Adjektiv, substantiviertes Adjektiv, adjectival noun, adjective as noun, der Deutsche, ein Deutscher, der Bekannte, der Erwachsene, der Verwandte, etwas Neues, nichts Besonderes, alles Gute, صفت اسم‌شده, چیز تازه, der Deutsche یا ein Deutscher, چرا etwas Neues با حرف بزرگ, «چیز تازه» در آلمانی, صفت به جای اسم
+keys: nominalisiertes Adjektiv, substantiviertes Adjektiv, adjectival noun, adjective as noun, der Deutsche, ein Deutscher, der Bekannte, der Erwachsene, der Verwandte, etwas Neues, nichts Besonderes, alles Gute, صفت اسم‌شده, چیز تازه, der Deutsche یا ein Deutscher, چرا etwas Neues با حرف بزرگ, «چیز تازه» در آلمانی, صفت به جای اسم, nominalisierte Adjektive, substantivierte Adjektive, adjectival nouns, nominalized adjectives, Adjektiv als Nomen, etwas anderes, صفت به عنوان اسم
 words: Deutsche, Deutscher, Bekannte, Bekannter, Erwachsene, Erwachsener, Verwandte, Verwandter, Jugendliche, Jugendlicher, Angestellte, Angestellter, Arbeitslose, Kranke, Neues, Besonderes, Gute, Gutes, Schönes, Interessantes
 see: de-adjective-endings, de-n-declension, de-participles-adjectives
 --- fa
-در آلمانی می‌شود یک صفت (یا Partizip) را اسم کرد. آن‌وقت با حرف بزرگ نوشته می‌شود، ولی پسوندش مثل صفت عوض می‌شود: der Deutsche (مرد آلمانی)، die Deutsche (زن آلمانی)، die Deutschen (آلمانی‌ها).
+در آلمانی می‌شود یک صفت یا Partizip را به جای اسم به کار برد. در این صورت آن را با حرف بزرگ می‌نویسیم، ولی پسوندش مثل صفت عوض می‌شود: der Deutsche (مرد آلمانی)، die Deutsche (زن آلمانی)، die Deutschen (آلمانی‌ها).
 
-پسوند همان پسوند صفت است، انگار یک اسم بعدش حذف شده: der Deutsche مثل der deutsche Mann، و ein Deutscher مثل ein deutscher Mann. پس بعد از der پسوند e و بعد از ein پسوند er می‌آید.
+پسوند همان پسوند صفت است، انگار اسم بعد از آن حذف شده است. مثلاً der Deutsche مثل der deutsche Mann است و ein Deutscher مثل ein deutscher Mann. پس بعد از der پسوند ‎-e‎ و بعد از ein پسوند ‎-er‎ می‌آید.
 
-پرکاربردها برای آدم‌ها:
+این کلمه‌ها برای آدم‌ها پرکاربردند:
 • der/die Bekannte (آشنا)، der/die Verwandte (خویشاوند)، der/die Erwachsene (بزرگسال)، der/die Jugendliche (نوجوان)
 • der/die Angestellte (کارمند)، der/die Arbeitslose (بیکار)، der/die Kranke (بیمار)
 
-برای چیزها شکل خنثی بعد از etwas، nichts، viel و wenig می‌آید و پسوند es می‌گیرد: etwas Neues (چیز تازه‌ای)، nichts Besonderes، viel Gutes. بعد از alles پسوند e: alles Gute، alles Neue.
+برای چیزها بعد از etwas، nichts، viel و wenig شکل خنثی با پسوند ‎-es‎ می‌آید: etwas Neues (چیز تازه‌ای)، nichts Besonderes، viel Gutes. بعد از alles پسوند ‎-e‎ می‌آید: alles Gute، alles Neue. ولی ander-‎ را معمولاً با حرف کوچک می‌نویسیم: etwas anderes، alles andere.
 
-با das هم معنی کلی می‌دهد: das Gute daran ist … (خوبی‌اش این است که …)، das Schöne am Sommer.
+این شکل بعد از das معنی کلی می‌دهد: das Gute daran ist … (خوبی‌اش این است که …)، das Schöne am Sommer.
 
-اشتباه رایج: فارسی‌زبان‌ها این کلمه‌ها را اسم معمولی فرض می‌کنند و پسوند ثابت می‌گذارند: Er ist ein Deutsche. → Er ist ein Deutscher.
+اشتباه رایج: فارسی‌زبان‌ها این کلمه‌ها را اسم معمولی فرض می‌کنند و پسوندشان را عوض نمی‌کنند: Er ist ein Deutsche. → Er ist ein Deutscher.
 
-اشتباه رایج: فارسی حرف بزرگ ندارد، پس بعد از etwas و nichts حرف کوچک می‌نویسند: etwas neues → etwas Neues.
+اشتباه رایج: فارسی حرف بزرگ ندارد. برای همین فارسی‌زبان‌ها بعد از etwas و nichts حرف کوچک می‌نویسند: etwas neues → etwas Neues.
 
-اشتباه رایج: ترجمه‌ی «چیز» فارسی و اضافه کردن یک اسم: Ich habe etwas neue Sache gekauft. → Ich habe etwas Neues gekauft.
+اشتباه رایج: بعضی‌ها «چیز» را از فارسی ترجمه می‌کنند و یک اسم اضافه می‌آورند: Ich habe etwas neue Sache gekauft. → Ich habe etwas Neues gekauft.
 
-نکته: der Deutsche تنها اسم ملیت است که مثل صفت صرف می‌شود؛ بقیه اسم معمولی‌اند: der Iraner، die Iranerin، der Franzose (n-Deklination). Partizip هم این‌طور اسم می‌شود: der/die Reisende (مسافر)، die Studierenden.
+نکته: از اسم‌های ملیت فقط der Deutsche مثل صفت صرف می‌شود. بقیه اسم معمولی‌اند: der Iraner، die Iranerin، der Franzose (n-Deklination). شکل Partizip هم همین‌طور اسم می‌شود: der/die Reisende (مسافر)، die Studierenden.
 --- en
 In German an adjective (or participle) can be used as a noun. It is then written with a capital letter, but it keeps adjective endings: der Deutsche (the German man), die Deutsche (the German woman), die Deutschen (the Germans).
 
@@ -2273,7 +2270,7 @@ Common ones for people:
 • der/die Bekannte (acquaintance), der/die Verwandte (relative), der/die Erwachsene (adult), der/die Jugendliche (young person)
 • der/die Angestellte (employee), der/die Arbeitslose (unemployed person), der/die Kranke (sick person)
 
-For things, a neuter form follows etwas, nichts, viel and wenig, ending in -es: etwas Neues (something new), nichts Besonderes, viel Gutes. After alles the ending is -e: alles Gute, alles Neue.
+For things, a neuter form follows etwas, nichts, viel and wenig, ending in -es: etwas Neues (something new), nichts Besonderes, viel Gutes. After alles the ending is -e: alles Gute, alles Neue. But ander- normally stays small: etwas anderes, alles andere.
 
 With das it has a general meaning: das Gute daran ist … (the good thing about it is …), das Schöne am Sommer.
 
@@ -2287,7 +2284,7 @@ Note: der Deutsche is the only nationality noun that works like an adjective; th
 --- de
 Adjektive und Partizipien können als Nomen gebraucht werden. Sie werden großgeschrieben, aber wie Adjektive dekliniert: der Deutsche, ein Deutscher, die Deutschen; der/die Bekannte, Verwandte, Erwachsene, Jugendliche, Angestellte.
 
-Nach etwas, nichts, viel, wenig steht das neutrale Adjektiv auf -es: etwas Neues, nichts Besonderes, viel Gutes; nach alles auf -e: alles Gute.
+Nach etwas, nichts, viel, wenig steht das neutrale Adjektiv auf -es: etwas Neues, nichts Besonderes, viel Gutes; nach alles auf -e: alles Gute. Aber ander- bleibt normalerweise klein: etwas anderes, alles andere.
 
 Typischer Fehler: feste Endung: Er ist ein Deutsche. → Er ist ein Deutscher.
 
@@ -2297,9 +2294,9 @@ Typischer Fehler: zusätzliches Nomen: etwas neue Sache → etwas Neues.
 
 Hinweis: Nur der Deutsche wird bei den Nationalitäten wie ein Adjektiv dekliniert (aber: der Iraner, der Franzose). Auch Partizipien: der Reisende, die Studierenden.
 --- summary.fa
-• صفت می‌تواند به جای اسم بیاید و با حرف بزرگ نوشته می‌شود: der Deutsche, die Kranke
-• پسوندش مثل صفت عوض می‌شود: der Deutsche, ein Deutscher
-• بعد از etwas، nichts و viel با -es و بعد از alles با -e: etwas Neues, alles Gute
+• صفت می‌تواند به جای اسم بیاید. در این صورت آن را با حرف بزرگ می‌نویسیم: der Deutsche، die Kranke
+• پسوند آن مثل صفت عوض می‌شود: der Deutsche، ein Deutscher
+• بعد از etwas، nichts و viel پسوند ‎-es‎ و بعد از alles پسوند ‎-e‎ می‌آید: etwas Neues، alles Gute
 --- summary.en
 • An adjective can be used as a noun and is capitalised: der Deutsche, die Kranke
 • Its ending changes like an adjective: der Deutsche, ein Deutscher
@@ -2332,11 +2329,11 @@ cat: pronouns
 title.fa: کلمه‌های irgend-: irgendwo، irgendwann، irgendjemand، irgendein
 title.en: irgend- words: irgendwo, irgendwann, irgendjemand, irgendein
 title.de: Indefinita mit irgend-: irgendwo, irgendwann, irgendjemand
-keys: irgend, irgendwo, irgendwann, irgendwie, irgendwer, irgendjemand, irgendwas, irgendetwas, irgendein, irgendwelche, irgendwohin, nirgendwo, nirgends, somewhere, sometime, somehow, someone, anyone, anything, any, یک جایی, یک وقتی, یک جوری, یک کسی, هیچ جا, irgendwo یعنی چه, «یک جایی» به آلمانی, «هر کدام که باشد» به آلمانی, فرق irgendwo و nirgendwo
+keys: irgend, irgendwo, irgendwann, irgendwie, irgendwer, irgendjemand, irgendwas, irgendetwas, irgendein, irgendwelche, irgendwohin, nirgendwo, nirgends, somewhere, sometime, somehow, someone, anyone, anything, any, یک جایی, یک وقتی, یک جوری, یک کسی, هیچ جا, irgendwo یعنی چه, «یک جایی» به آلمانی, «هر کدام که باشد» به آلمانی, فرق irgendwo و nirgendwo, irgend-Wörter, unbestimmte Pronomen mit irgend, هیچ‌جا, هیچ‌کس, یه جایی
 words: irgendwo, irgendwohin, irgendwoher, irgendwann, irgendwie, irgendwer, irgendjemand, irgendwas, irgendetwas, irgendein, irgendeine, irgendeinen, irgendeinem, irgendwelche, nirgendwo, nirgends
 see: de-indefinite-pronouns, de-questions, de-negation
 --- fa
-اگر irgend- را جلوی یک کلمه‌ی پرسشی بگذاری، معنی «یک … نامعلوم» می‌دهد: جایی، وقتی یا کسی که نمی‌دانی کدام است یا برایت فرقی نمی‌کند.
+وقتی دقیقاً نمی‌دانیم کجا، کی، چه کسی یا چه چیزی، یا برایمان فرقی نمی‌کند، irgend-‎ را جلوی یک کلمه‌ی پرسشی می‌گذاریم. این کلمه‌ها معنی «یک … نامعلوم» می‌دهند.
 
 • irgendwo = یک جایی؛ irgendwohin = به یک جایی؛ irgendwoher = از یک جایی
 • irgendwann = یک وقتی، یک روزی
@@ -2345,24 +2342,24 @@ see: de-indefinite-pronouns, de-questions, de-negation
 • irgendwas / irgendetwas = یک چیزی، چیزی
 • irgendein / irgendeine = یک … (هر کدام که باشد)؛ جمع: irgendwelche
 
-irgendein مثل ein صرف می‌شود: mit irgendeinem Freund، irgendeine Idee. بدون اسم پسوند کامل می‌گیرد: irgendeiner، irgendeine، irgendeins (مثل einer در درس ضمیرهای مبهم).
+کلمه‌ی irgendein مثل ein صرف می‌شود: mit irgendeinem Freund، irgendeine Idee. اگر اسمی بعد از آن نیاید، پسوند کامل می‌گیرد: irgendeiner، irgendeine، irgendeins (مثل einer در درس ضمیرهای مبهم).
 
-در سؤال، irgend- مثل any انگلیسی است و در فارسی معمولاً با «… ی» یا «هیچ» ترجمه می‌شود: Hast du irgendwelche Fragen? (سؤالی داری؟)
+در سؤال، irgend-‎ مثل any انگلیسی است. در فارسی معمولاً «…ی» یا «هیچ» می‌گوییم: Hast du irgendwelche Fragen? (سؤالی داری؟)
 
-منفی این کلمه‌ها کلمه‌ی جداگانه است، نه nicht + irgend-:
-• irgendwo → nirgendwo / nirgends (هیچ جا)
-• irgendwann → nie (هیچ وقت)
-• irgendjemand → niemand (هیچ کس)
-• irgendwas → nichts (هیچ چیز)
+برای منفی کردن، nicht + irgend-‎ نمی‌گوییم. هر کدام یک کلمه‌ی منفی جداگانه دارد:
+• irgendwo → nirgendwo / nirgends (هیچ‌جا)
+• irgendwann → nie (هیچ‌وقت)
+• irgendjemand → niemand (هیچ‌کس)
+• irgendwas → nichts (هیچ‌چیز)
 • irgendein → kein
 
-اشتباه رایج: در فارسی «هیچ» با فعل منفی می‌آید («هیچ جا ندیدم»)، پس فارسی‌زبان‌ها nicht و irgend- را با هم می‌گذارند: Ich habe ihn nicht irgendwo gesehen. → Ich habe ihn nirgends gesehen.
+اشتباه رایج: در فارسی «هیچ» با فعل منفی می‌آید («هیچ‌جا ندیدمش»). برای همین فارسی‌زبان‌ها nicht و irgend-‎ را با هم می‌آورند: Ich habe ihn nicht irgendwo gesehen. → Ich habe ihn nirgends gesehen.
 
-اشتباه رایج: پسوند irgendein را فراموش می‌کنند: mit irgendein Freund → mit irgendeinem Freund.
+اشتباه رایج: بعضی‌ها پسوند irgendein را فراموش می‌کنند: mit irgendein Freund → mit irgendeinem Freund.
 
-اشتباه رایج: جدا نوشتن: irgend wo، irgend jemand → irgendwo، irgendjemand.
+اشتباه رایج: بعضی‌ها این کلمه‌ها را جدا می‌نویسند: irgend wo، irgend jemand → irgendwo، irgendjemand.
 
-نکته: در گفتار irgendwie معنی «یک جورایی، کمی» هم دارد: Das ist irgendwie komisch. (یک جورایی عجیب است.)
+نکته: در گفتار irgendwie معنی «یک جورهایی» یا «کمی» هم می‌دهد: Das ist irgendwie komisch. (یک جورهایی عجیب است.)
 --- en
 Put irgend- in front of a question word and it means "some … or other": a place, time or person you don't know or don't care about.
 
@@ -2406,10 +2403,10 @@ Typischer Fehler: Getrenntschreibung: irgend wo → irgendwo.
 
 Hinweis: Umgangssprachlich heißt irgendwie auch „ein bisschen, auf eine Art“: Das ist irgendwie komisch.
 --- summary.fa
-• irgend- + کلمه‌ی پرسشی = یک … نامعلوم: irgendwo (یک جایی)، irgendwann (یک وقتی)، irgendwer (یک کسی)
-• irgendein مثل ein صرف می‌شود؛ جمعش irgendwelche: mit irgendeinem Freund
+• وقتی irgend-‎ قبل از کلمه‌ی پرسشی می‌آید، معنی «یک … نامعلوم» می‌دهد: irgendwo (یک جایی)، irgendwann (یک وقتی)، irgendwer (یک کسی)
+• کلمه‌ی irgendein مثل ein صرف می‌شود و جمعش irgendwelche است: mit irgendeinem Freund
 • در سؤال مثل any انگلیسی است: Hast du irgendwelche Fragen? (سؤالی داری؟)
-• منفی‌اش کلمه‌ی جداست: nirgends، nie، niemand، nichts، kein
+• برای شکل منفی کلمه‌های جداگانه داریم: nirgends، nie، niemand، nichts، kein
 --- summary.en
 • irgend- + question word = some … or other: irgendwo (somewhere), irgendwann (sometime), irgendwer (someone)
 • irgendein is declined like ein; plural irgendwelche: mit irgendeinem Freund
@@ -2431,12 +2428,12 @@ was | irgendwas / irgendetwas | something · یک چیزی | nichts
 welcher | irgendein / irgendwelche | some, any · یک … (هر کدام) | kein
 --- examples
 Ich habe meine Brille *irgendwo* liegen lassen. | عینکم را یک جایی جا گذاشته‌ام. | I've left my glasses somewhere.
-*Irgendwann* möchte ich in Japan leben. | یک روزی دلم می‌خواهد در ژاپن زندگی کنم. | Some day I'd like to live in Japan.
+*Irgendwann* möchte ich in Japan leben. | دلم می‌خواهد یک روزی در ژاپن زندگی کنم. | Some day I'd like to live in Japan.
 Hat *irgendjemand* mein Handy gesehen? | کسی گوشی مرا ندیده؟ | Has anyone seen my phone?
 *Irgendwie* schaffen wir das schon. | یک جوری از پسش برمی‌آییم. | We'll manage somehow.
 Gib mir bitte *irgendein* Buch, egal welches. | لطفاً یک کتاب به من بده، فرقی نمی‌کند کدام. | Please give me a book, any one will do.
 Hast du noch *irgendwelche* Fragen? | باز هم سؤالی داری؟ | Do you have any more questions?
-Ich habe den Schlüssel *nirgends* gefunden. | کلید را هیچ جا پیدا نکردم. | I couldn't find the key anywhere.
-Er hat *irgendwas* von einem Problem gesagt. | یک چیزی درباره‌ی یک مشکل گفت. | He said something about a problem.
+Ich habe den Schlüssel *nirgends* gefunden. | کلید را هیچ‌جا پیدا نکردم. | I couldn't find the key anywhere.
+Er hat *irgendwas* von einem Problem gesagt. | چیزی درباره‌ی یک مشکل گفت. | He said something about a problem.
 Am Wochenende fahren wir *irgendwohin* ans Meer. | آخر هفته می‌رویم یک جایی کنار دریا. | At the weekend we're going somewhere by the sea.
-Der Film war *irgendwie* komisch. | فیلم یک جورایی عجیب بود. | The film was kind of weird.
+Der Film war *irgendwie* komisch. | فیلم یک جورهایی عجیب بود. | The film was kind of weird.
