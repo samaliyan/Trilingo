@@ -154,6 +154,13 @@ final class Notebook {
 
     private static final String[] ARTICLES = {"der ", "die ", "das "};
 
+    /** "Tisch" for "der Tisch" (one word), any other text as it is. */
+    static String bareNoun(Lang l, String word) {
+        String w = Text.clean(word == null ? "" : word);
+        if (l != Lang.DE || !w.matches("(?i)(der|die|das) \\S+") || !Character.isUpperCase(w.charAt(4))) return w;
+        return w.substring(4);
+    }
+
     /** The key a word has here: its card's own ("Tisch" for "der Tisch" when Tisch is the card), else the word's. */
     private String keyOf(Lang l, String word) {
         Card c = get(l, word);

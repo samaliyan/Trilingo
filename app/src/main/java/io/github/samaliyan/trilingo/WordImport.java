@@ -686,11 +686,15 @@ final class WordImport {
      */
     static int alreadySaved(List<Row> rows, Notebook nb, Lang lang) {
         int n = 0;
-        Set<String> seen = new HashSet<>();
+        Set<String> seen = new HashSet<>(), nouns = new HashSet<>();
         for (Row r : rows) {
             Lang l = r.lang != null ? r.lang : lang;
-            boolean twice = !seen.add(Notebook.Card.key(l, r.word));
-            for (String other : l == Lang.DE ? spellings(r.word) : new String[0]) twice |= seen.contains(Notebook.Card.key(l, other));
+            String key = Notebook.Card.key(l, r.word), w = Text.clean(r.word);
+            boolean twice = !seen.add(key);
+            // (das Schwimmen is not the card of schwimmen)
+            if (!twice && !w.isEmpty() && Character.isUpperCase(w.charAt(0))) nouns.add(key);
+            for (String other : l == Lang.DE ? spellings(r.word) : new String[0])
+                twice |= (other.indexOf(' ') < 0 ? nouns : seen).contains(Notebook.Card.key(l, other));
             if (twice || nb.isSaved(l, r.word)) n++;
         }
         return n;

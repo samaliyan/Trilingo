@@ -274,6 +274,14 @@ final class ReviewModes {
         return r;
     }
 
+    /** As {@link #check} for a word that was heard: written in digits (20 for zwanzig) it was heard right. */
+    static Dictation.Result heard(String expected, String base, String typed, Lang lang, Nouns n) {
+        Dictation.Result r = check(expected, base, typed, lang, n);
+        if (r.grade != Dictation.Grade.WRONG) return r;
+        Dictation.Result digits = Dictation.heard(expected, typed, lang);
+        return digits.grade == Dictation.Grade.WRONG ? r : digits;
+    }
+
     /** Whether {@code word} is the plural form of a German noun (Kinder, Tische, Haustüren), not a singular. */
     static boolean pluralForm(String word, Nouns n) {
         String w = Text.clean(word == null ? "" : word);

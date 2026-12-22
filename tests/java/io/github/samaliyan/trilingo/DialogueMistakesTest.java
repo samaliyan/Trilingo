@@ -70,7 +70,7 @@ public final class DialogueMistakesTest {
         for (String w : words) {
             Dict.Entry e = SkillNotes.entry(de, w, null);
             if (e == null || SkillNotes.number(e)) continue;
-            Course.WordState s = SkillNotes.note(c, Lang.DE, de, nouns, e, null, Course.SPEAKING, 1000L);
+            Course.WordState s = SkillNotes.note(c, Lang.DE, de, nouns, e, null, Course.SPEAKING, 1000L, false);
             if (s != null) notedWords.add(s.display);
         }
         ok(notedWords.contains("die Uhr"), "die Uhr noted with its article: " + notedWords);

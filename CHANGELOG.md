@@ -18,6 +18,7 @@
 - **Listen & write**: two words that sound the same (meat, meet; Seite, Saite) come with the meaning. The right answer is named and no longer red, its missed letters are marked. 20 for zwanzig is "write it in letters". The second try's hint is never the whole answer.
 - **Easier to read**: red, orange, grey and the language colours are a little darker in the light theme (at least 4.5:1). der, die, das have their colours in the drill. Each drill has the name of its tile. The buttons of the review, the saved words and the drills are at least 48dp high.
 - **TalkBack** says whether an answer was right, in the review and the drills.
+- **The word of the day** has a card of its own look, with a picture or without: the style's strong colour with white text, der, die, das on white. The one line above the recent words looks the same.
 - Smaller things: the Plurals drill leaves out plurals nobody uses and rude words; a quick double tap on Next no longer skips a question; the listening drill does not speak behind another app; the reminder keeps its time when summer time begins or ends; made-up wrong sentences stay inside one sentence; a word whose card was deleted no longer keeps its Learn unit unfinished.
 
 ## 2.02 — 2026-12-22

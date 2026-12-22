@@ -344,8 +344,10 @@ public final class ReviewActivity extends Activity {
         if (queue.isEmpty() && done == 0) return false;
         int given = b.getInt("judged", SELF);
         // an answer the app had judged counts (its mistake did at once): the word is not asked again
-        if (given != SELF && !queue.isEmpty() && queue.get(0).key().equals(keys.get(0))) answer(given);
-        else goOn();
+        if (given != SELF && !queue.isEmpty() && queue.get(0).key().equals(keys.get(0))) {
+            page.content.removeAllViews();              // "Loading…", which a hard word's help would leave above it
+            answer(given);
+        } else goOn();
         return true;
     }
 
@@ -1093,6 +1095,7 @@ public final class ReviewActivity extends Activity {
         String form = ReviewModes.retypeForm(expected, m, article);
         java.util.function.Function<String, Dictation.Result> judge = m == ReviewModes.PLURAL
                 ? typed -> ReviewModes.checkPlural(c.word, expected, typed)
+                : m == ReviewModes.LISTEN ? typed -> ReviewModes.heard(expected, base, typed, c.lang, Lexicon.nouns())
                 : typed -> ReviewModes.check(expected, base, typed, c.lang, Lexicon.nouns(), needArticle);
         return typeRow(getString(needArticle ? R.string.rv_type_with_article : m == ReviewModes.PLURAL ? R.string.rv_type_plural
                 : R.string.rm_type_word), R.string.rm_dont_know, typed -> {

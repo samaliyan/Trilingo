@@ -361,11 +361,11 @@ public final class SpeakDrillTest {
         eq(null, SkillNotes.entry(de, "xqzw", Collections.singletonList("yyyy")), "an unknown word");
         Dict.Entry g = SkillNotes.entry(de, "gehst", Collections.singletonList("gehen"));
         ok(g != null && g.word.equals("gehen"), "a form noted as its base");
-        Course.WordState s = SkillNotes.note(c, Lang.DE, de, nouns, e, null, Course.SPEAKING, 1000L);
+        Course.WordState s = SkillNotes.note(c, Lang.DE, de, nouns, e, null, Course.SPEAKING, 1000L, false);
         ok(s != null && s.display.equals("die Schule"), "a noun with its article: " + (s == null ? null : s.display));
         eq(1, s.mistakes[Course.SPEAKING], "one speaking mistake");
         eq(1, c.weak(Lang.DE).size(), "it is a weak word");
-        SkillNotes.note(c, Lang.DE, de, nouns, e, null, Course.SPELLING, 2000L);
+        SkillNotes.note(c, Lang.DE, de, nouns, e, null, Course.SPELLING, 2000L, false);
         eq(1, s.mistakes[Course.SPELLING], "and one spelling mistake, on the same word");
         eq(1, c.weak(Lang.DE).size(), "still one word");
         eq(Course.SPELLING, Course.skill(SkillNotes.kindOf(Course.SPELLING)), "kind of spelling");

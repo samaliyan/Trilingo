@@ -46,7 +46,9 @@ public final class StageOneTest {
         plurals();
         scheduler();
         borrowed();
+        savedInDrill();
         undoneImport();
+        dayCard();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }
@@ -128,6 +130,9 @@ public final class StageOneTest {
         eq(Dictation.NOTE_NUMBER, r.note, "to be written in letters");
         eq(Dictation.Grade.WRONG, Dictation.heard("zwanzig", "12", Lang.DE).grade, "another number");
         eq(Dictation.Grade.ALMOST, Dictation.heard("twenty", "20", Lang.EN).grade, "20 for twenty");
+        eq(Dictation.NOTE_NUMBER, ReviewModes.heard("zwanzig", null, "20", Lang.DE, null).note, "the same in Review");
+        eq(Dictation.Grade.WRONG, ReviewModes.heard("zwanzig", null, "12", Lang.DE, null).grade, "another number in Review");
+        eq(Dictation.Grade.WRONG, ReviewModes.check("zwanzig", null, "20", Lang.DE, null).grade, "asked from its meaning: the word is wanted");
     }
 
     static void gap() {
@@ -242,6 +247,79 @@ public final class StageOneTest {
         eq(null, d.state(Lang.DE, "Stuhl"), "card deleted: introduced once more");
     }
 
+    /** A saved word noted wrong by a drill, not met in Learn: asked once in a lesson and a drill, and put right there. */
+    static void savedInDrill() {
+        List<Course.Entry> unit = new ArrayList<>();
+        for (String[] w : new String[][]{{"Tisch", "der Tisch"}, {"Lampe", "die Lampe"}, {"Haus", "das Haus"}, {"Stuhl", "der Stuhl"}, {"Buch", "das Buch"}})
+            unit.add(new Course.Entry(w[0], w[1], w[0] + "!", true, false));
+        Course c = new Course(null);
+        // borrowed with a mistake, and the same word as the learner's own
+        Course.WordState b = c.visitor(Lang.DE, unit.get(0));
+        c.answer(new Course.Exercise(Course.WRITE, b, new ArrayList<>(), "", "", "", false), WordQuiz.WRONG, true, T0);
+        Course.WordState own = c.candidate(Lang.DE, "Tisch", "der Tisch", "x", true, false);
+        eq(1, own.mistakes[Course.SPELLING], "its past is known");
+        int asked = 0;
+        for (Course.Exercise e : c.drill(Lang.DE, Course.SPELLING, java.util.Collections.singletonList(own), unit, new Random(1), 10))
+            if (e.word.word.equals("Tisch")) asked++;
+        eq(1, asked, "asked once in a drill");
+        int kinds = 0;
+        for (Course.Exercise e : c.lesson(Lang.DE, unit, java.util.Collections.singletonList(own), unit, T0, new Random(1)))
+            if (e.word.word.equals("Tisch")) kinds++;
+        eq(1, kinds, "practised, not introduced as well");
+        // a backup with the word met in Learn: its mistake here is not lost
+        Course other = new Course(null);
+        other.met(other.candidate(Lang.DE, "Tisch", "der Tisch", "x", true, false), T0);
+        c.merge(other.toJson());
+        ok(c.state(Lang.DE, "Tisch") != null, "joined");
+        eq(1, c.state(Lang.DE, "Tisch").mistakes[Course.SPELLING], "with the mistake made here");
+        eq("Tisch", Notebook.bareNoun(Lang.DE, "der Tisch"), "one word");
+        eq("das ist", Notebook.bareNoun(Lang.DE, "das ist"), "no noun");
+        eq("die Hand geben", Notebook.bareNoun(Lang.DE, "die Hand geben"), "a phrase");
+        eq("the table", Notebook.bareNoun(Lang.EN, "the table"), "another language");
+    }
+
+    /** The word of the day's card: every text on its strong colour can be read (4.5:1), in each style, light and dark. */
+    static void dayCard() {
+        for (int style = 0; style < 3; style++) for (boolean dark : new boolean[]{false, true}) {
+            String where = "style " + style + (dark ? " dark" : " light");
+            for (int ground : DayColors.of(style, dark)) {
+                int soft = over(DayColors.SOFT, ground), inset = over(DayColors.INSET, ground);
+                for (int g : new int[]{ground, soft, inset}) {
+                    contrast(DayColors.TEXT, g, 4.5, where + " text");
+                    contrast(over(DayColors.SUB, g), g, g == soft ? 4.2 : 4.5, where + " second-rank text");
+                }
+                contrast(DayColors.SUN, ground, 3, where + " sun");
+                contrast(ground, 0xFFFFFFFF, 4.5, where + " white button's text");
+            }
+            // a white photo under the end of the text column
+            int photo = over(DayColors.OVER_PHOTO << 24 | DayColors.of(style, dark)[0] & 0xFFFFFF, 0xFFFFFFFF);
+            contrast(DayColors.TEXT, photo, 4.5, where + " text's end over a photo");
+        }
+    }
+
+    /** {@code top} (see-through) laid over {@code ground}. */
+    static int over(int top, int ground) {
+        double a = (top >>> 24) / 255.0;
+        int out = 0xFF;
+        for (int s = 16; s >= 0; s -= 8) out = out << 8 | (int) Math.round((top >> s & 255) * a + (ground >> s & 255) * (1 - a));
+        return out;
+    }
+
+    static void contrast(int a, int b, double least, String what) {
+        double x = light(a) + 0.05, y = light(b) + 0.05, c = Math.max(x, y) / Math.min(x, y);
+        ok(c >= least, what + String.format(java.util.Locale.ROOT, ": %.2f on #%06X", c, b & 0xFFFFFF));
+    }
+
+    static double light(int c) {
+        double sum = 0;
+        double[] k = {0.2126, 0.7152, 0.0722};
+        for (int i = 0; i < 3; i++) {
+            double v = (c >> (16 - 8 * i) & 255) / 255.0;
+            sum += k[i] * (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+        }
+        return sum;
+    }
+
     /** A wrong file undone: a word looked up and reviewed before has its own meaning again. */
     static void undoneImport() throws IOException {
         Notebook nb = notebook();
@@ -251,6 +329,9 @@ public final class StageOneTest {
         List<WordImport.Row> rows = WordImport.parse("Hund;FALSCH\nKatze;FALSCH2\nder Tisch;x\nTisch;y\n").rows;
         eq(4, rows.size(), "four rows");
         eq(1, WordImport.alreadySaved(rows, nb, Lang.DE), "der Tisch and Tisch: one word");
+        rows = WordImport.parse("schwimmen;a\ndas Schwimmen;b\nTisch;c\nder Tisch;d\n").rows;
+        eq(1, WordImport.alreadySaved(rows, new Notebook(null), Lang.DE), "schwimmen and das Schwimmen: two words");
+        rows = WordImport.parse("Hund;FALSCH\nKatze;FALSCH2\nder Tisch;x\nTisch;y\n").rows;
         WordImport.Done d = WordImport.importAll(nb, rows, Lang.DE, "", T0 + 5);
         eq("FALSCH", nb.get(Lang.DE, "Hund").back, "imported");
         WordImport.undo(nb, d, T0 + 6);

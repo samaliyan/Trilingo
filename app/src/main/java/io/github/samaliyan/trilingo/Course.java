@@ -339,7 +339,8 @@ final class Course {
         List<Exercise> intros = new ArrayList<>();
         for (Entry e : unit) {
             if (intros.size() >= allowed) break;
-            if (state(l, e.word) != null) continue;
+            // a saved word due today is asked above already, not introduced as well
+            if (state(l, e.word) != null || used.contains(WordState.key(l, e.word))) continue;
             WordState s = fresh(l, e, now);
             intros.add(new Exercise(INTRO, s, Collections.emptyList(), "", "", "", false));
             later.add(new Exercise(CHOOSE_MEANING, s, meanings(s, pool, rnd), "", "", "", false));
@@ -412,12 +413,12 @@ final class Course {
         for (WordState s : words.values()) if (s.lang == l && (skill < 0 ? s.mistakeCount() > 0 : s.mistakes[skill] > 0)) list.add(s);
         list.sort((a, b) -> b.mistakeCount() - a.mistakeCount());
         if (skill >= 0) {
-            // each word once (by identity: a set, as the extra words can be thousands)
-            java.util.Set<WordState> taken = Collections.newSetFromMap(new java.util.IdentityHashMap<>());
-            taken.addAll(list);
+            // each word once (a set, as the extra words can be thousands)
+            java.util.Set<String> taken = new java.util.HashSet<>();
+            for (WordState s : list) taken.add(s.key());
             List<WordState> rest = new ArrayList<>();
-            for (WordState s : words.values()) if (s.lang == l && taken.add(s)) rest.add(s);
-            if (extra != null) for (WordState s : extra) if (taken.add(s)) rest.add(s);
+            for (WordState s : words.values()) if (s.lang == l && taken.add(s.key())) rest.add(s);
+            if (extra != null) for (WordState s : extra) if (taken.add(s.key())) rest.add(s);
             Collections.shuffle(rest, rnd);
             list.addAll(rest);
         }
@@ -909,7 +910,7 @@ final class Course {
         for (WordState o : other.words.values()) {
             WordState s = words.get(o.key());
             if (s != null && s.visitor != o.visitor) {          // the one that joined the course stands
-                if (s.visitor) words.put(o.key(), o);
+                if (s.visitor) words.put(o.key(), withPast(o, s));
                 continue;
             }
             // the state with more answers is the newer one (answers only add up; the stage also goes back)

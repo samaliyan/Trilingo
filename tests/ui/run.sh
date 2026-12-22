@@ -128,6 +128,9 @@ type_text() {
   done
   fail "could not type '$want' (the field shows '$got')"
 }
+# no internet, and back
+net_off() { adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true; }; adb shell svc wifi disable; adb shell svc data disable; sleep 4; }
+net_on() { adb shell cmd connectivity airplane-mode disable 2>/dev/null || { adb shell settings put global airplane_mode_on 0; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false; }; adb shell svc wifi enable; adb shell svc data enable; sleep 8; }
 clear_field() { tap "Clear" > /dev/null || true; }
 # scroll_to LABEL [REGEX] → scrolls the screen down in small steps until it is visible (fails if never)
 scroll_to() {
@@ -220,12 +223,12 @@ meaning_first() {
 # ------------------------------------------------------------------ parts and shards
 # The test in parts, in the order of this file. Each part is one block below ("if part NAME"); the parallel run
 # gives each shard a few parts, about 20 minutes each on the slower emulator.
-ALL_PARTS="words grammar placement saved drills learn textwords lookups recent settings widgets screen import class update"
+ALL_PARTS="words grammar placement saved drills learn textwords lookups recent settings widgets screen import class dayword update"
 declare -A SHARDS=(
   [s1]="grammar placement"            # one chain: the lesson's states, then the level found
   [s2]="words lookups screen"
   [s3]="saved textwords learn"        # the word saved and the folder made are used by Words from a text
-  [s4]="drills recent"
+  [s4]="drills recent dayword"        # dayword clears the app's data: last
   [s5]="settings widgets"
   [s6]="import update"                # the self-update uninstalls the app: last of all
   [s7]="class"
@@ -1687,8 +1690,6 @@ shot 11c_history_on 1
 expect "Recent" "(?i)^recent$"; scroll_to "house"
 
 # 9. Offline: a known word still works, a new word explains the problem
-net_off() { adb shell cmd connectivity airplane-mode enable 2>/dev/null || { adb shell settings put global airplane_mode_on 1; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state true; }; adb shell svc wifi disable; adb shell svc data disable; sleep 4; }
-net_on() { adb shell cmd connectivity airplane-mode disable 2>/dev/null || { adb shell settings put global airplane_mode_on 0; adb shell am broadcast -a android.intent.action.AIRPLANE_MODE --ez state false; }; adb shell svc wifi enable; adb shell svc data enable; sleep 8; }
 net_off
 open_app
 type_text "house"; sleep 2
@@ -2616,6 +2617,54 @@ else
   log "nothing to review here: the review's end not checked"
 fi
 fi  # part class
+
+if part dayword; then
+# 18. 2.03: the word of the day has a look of its own, without a picture (a new install, no internet) and with one,
+# light and dark; one line of the same colour above the recent words
+net_off
+adb shell pm clear "$PKG" > /dev/null; sleep 1
+adb shell am start -W -n "$PKG/.MainActivity" > /dev/null; sleep 3
+tap "Skip" "^Skip$"; sleep 2
+keyboard_up 1 && back
+scroll_to "the word of the day" "^Word of the day · A1$"
+expect "its meaning is to be guessed" "^Guess first, then tap to see the meaning$"
+shot 29_day_card 1
+tap "Guess first" "^Guess first, then tap to see the meaning$"; sleep 1
+expect_not "Guess first, then tap to see the meaning"
+expect "its meaning" "^(EN|FA)$"
+shot 29_day_card_meaning 0.5
+day_dark() {   # $1: Dark or Light
+  open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
+  scroll_to "Theme" "^Theme$"; tap "Theme" "^Theme$"; tap "$1" "^$1$"; sleep 1
+  back; open_app; keyboard_up 1 && back
+}
+day_style() {  # $1: the style's name in its choice, $2: the shot's name
+  open_app; back; tab Me; scroll_to "Settings"; tap "Settings"
+  scroll_to "Style" "^Style$"; tap "Style" "^Style$"; sleep 0.5; tap "$1" "^$1$"; sleep 1.5
+  back; open_app; keyboard_up 1 && back
+  scroll_to "the word of the day" "^Word of the day · A1$"
+  shot "$2" 1
+}
+day_dark Dark
+scroll_to "the word of the day" "^Word of the day · A1$"
+shot 29_day_card_dark 1
+day_style "Notebook: calm, paper and ink" 29_day_card_notebook_dark
+day_style "Three colours: one per language" 29_day_card_colours_dark
+day_dark Light
+day_style "Notebook: calm, paper and ink" 29_day_card_notebook
+day_style "Three colours: one per language" 29_day_card_colours
+day_style "Classic" 29_day_card_again
+net_on
+# with the internet back: its picture, when the day's word has one
+adb shell am force-stop "$PKG"; open_app; sleep 6
+keyboard_up 1 && back
+scroll_to "the word of the day" "^Word of the day · A1$"
+shot 29_day_card_online 3
+# with recent words: one line
+seed_lookup house; open_app; keyboard_up 1 && back
+wait_for "the word of the day on one line" "^Word of the day.*" 10
+shot 29_day_line 1
+fi  # part dayword
 
 # 16. Crash check
 # (with a time limit: without a device, adb logcat waits for one for ever)

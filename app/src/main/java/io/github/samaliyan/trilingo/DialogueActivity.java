@@ -766,7 +766,7 @@ public final class DialogueActivity extends Activity {
             if (n >= SkillNotes.MAX_PER_SENTENCE) break;
             Dict.Entry e = SkillNotes.entry(d, w, r.bases(w, l));
             if (e == null || SkillNotes.number(e) || !seen.add(e.word.toLowerCase(java.util.Locale.ROOT))) continue;
-            if (SkillNotes.note(course, l, d, Lexicon.nouns(), e, null, Course.SPEAKING, now) != null) n++;
+            if (SkillNotes.note(course, l, d, Lexicon.nouns(), e, null, Course.SPEAKING, now, Store.notebook(this).isSaved(l, e.word)) != null) n++;
         }
         if (n > 0) course.save();
     }

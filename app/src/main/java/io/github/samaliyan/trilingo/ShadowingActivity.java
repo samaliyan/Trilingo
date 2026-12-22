@@ -515,7 +515,7 @@ public final class ShadowingActivity extends Activity {
         boolean any = false;
         for (String w : SkillNotes.distinct(java.util.Arrays.asList(missedBest[sentence].split("\n")), SkillNotes.MAX_PER_SENTENCE)) {
             Dict.Entry e = SkillNotes.entry(d, w, r.bases(w, lang));
-            if (e != null && SkillNotes.note(course, lang, d, Lexicon.nouns(), e, null, Course.SPEAKING, now) != null) any = true;
+            if (e != null && SkillNotes.note(course, lang, d, Lexicon.nouns(), e, null, Course.SPEAKING, now, Store.notebook(this).isSaved(lang, e.word)) != null) any = true;
         }
         if (any) course.save();
     }

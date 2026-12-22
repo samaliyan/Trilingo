@@ -57,9 +57,9 @@ final class SkillNotes {
      * Notes a mistake of {@code skill} ({@link Course#SPEAKING}, {@link Course#SPELLING}) on a word of the
      * dictionary: the course's own word when it has it, else a new course word (with its article when it is a
      * German noun). {@code back} is the translation to keep (null: the dictionary's). Returns the course word, or
-     * null when the word could not be noted. The caller saves the course.
+     * null when the word could not be noted. {@code saved}: one of the learner's saved words. The caller saves the course.
      */
-    static Course.WordState note(Course course, Lang l, Dict d, Nouns nouns, Dict.Entry e, String back, int skill, long now) {
+    static Course.WordState note(Course course, Lang l, Dict d, Nouns nouns, Dict.Entry e, String back, int skill, long now, boolean saved) {
         if (course == null || e == null) return null;
         String word = e.word;
         Nouns.Info n = l == Lang.DE && nouns != null && Character.isUpperCase(word.charAt(0)) ? nouns.exact(word) : null;
@@ -68,8 +68,10 @@ final class SkillNotes {
         boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Character.isLowerCase(word.charAt(0))
                 && Conjugation.of(l, word.toLowerCase(Locale.ROOT)) != null;
         String b = back != null && !back.trim().isEmpty() ? back : d == null ? "" : d.summary(word);
-        // a word not met in Learn yet is only borrowed: Learn still introduces it in its unit
-        Course.WordState s = course.visitor(l, new Course.Entry(word, display, b, noun, verb));
+        // a word not met in Learn yet is only borrowed: Learn still introduces it in its unit (a saved one is practised
+        // there as such already)
+        Course.WordState s = saved ? course.adopt(course.candidate(l, word, display, b, noun, verb))
+                : course.visitor(l, new Course.Entry(word, display, b, noun, verb));
         Course.Exercise ex = new Course.Exercise(kindOf(skill), s, new ArrayList<>(), "", "", "", false);
         course.answer(ex, WordQuiz.WRONG, false, now);
         return s;

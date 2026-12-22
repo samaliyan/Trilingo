@@ -63,6 +63,7 @@ final class Ui {
         this.dark = dark;
         this.scale = scale;
         this.style = style;
+        strong = false;
         corners = style == Store.STYLE_COLOURS ? 0.45f : 1f;
         if (style == Store.STYLE_NOTEBOOK) {
             // ink on paper, a yellow highlighter for what is chosen
@@ -121,6 +122,39 @@ final class Ui {
             en = 0xFF2F63D8; de = 0xFF966008; fa = 0xFF0B7A6F;
         }
         navOn = !dark && style != Store.STYLE_NOTEBOOK && style != Store.STYLE_COLOURS ? 0xFF1D4ED8 : accent;
+    }
+
+    /** True for the colours of what stands on a card in one strong colour ({@link #onStrong}). */
+    final boolean strong;
+
+    /** {@code u} with white texts and icons, for what stands on {@link DayColors}. */
+    private Ui(Ui u) {
+        ctx = u.ctx;
+        dark = true;                                    // the light ripple
+        scale = u.scale;
+        style = u.style;
+        corners = u.corners;
+        cardLine = 0;
+        strong = true;
+        bg = surface = onAccent = DayColors.of(u.style, u.dark)[0];
+        text = accent = en = de = fa = DayColors.TEXT;
+        sub = DayColors.SUB;
+        accentSoft = DayColors.SOFT;
+        line = 0x33FFFFFF;
+        danger = u.danger;
+        highlight = u.highlight;
+        good = u.good;
+        goodSoft = u.goodSoft;
+        navOn = u.navOn;
+        navBg = u.navBg;
+        navLine = u.navLine;
+        navPill = u.navPill;
+        navIcon = u.navIcon;
+    }
+
+    /** These measures and fonts with the colours for a card in the style's strong colour (the word of the day). */
+    Ui onStrong() {
+        return strong ? this : new Ui(this);
     }
 
     static Ui of(Context c) {

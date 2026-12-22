@@ -516,7 +516,8 @@ public final class DictationActivity extends Activity {
         Dict.Entry e = SkillNotes.entry(d, item.word, Lexicon.resolver().bases(item.word, lang));
         if (e == null) return;
         Course course = Store.course(this);
-        if (SkillNotes.note(course, lang, d, Lexicon.nouns(), e, item.meaning, Course.SPELLING, now) != null) course.save();
+        if (SkillNotes.note(course, lang, d, Lexicon.nouns(), e, item.meaning, Course.SPELLING, now,
+                Store.notebook(this).isSaved(lang, e.word)) != null) course.save();
     }
 
     private View question(int index, Item item) {

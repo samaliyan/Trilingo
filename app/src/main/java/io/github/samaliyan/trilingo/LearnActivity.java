@@ -968,14 +968,19 @@ public final class LearnActivity extends Activity {
 
     /** A saved word as a course word: the course's own state, else one that joins once it is answered. */
     private Course.WordState own(Notebook.Card card, Dict d) {
-        Course.WordState s = course.state(lang(), card.word);
-        if (s != null) return s;
-        Dict.Entry e = d == null ? null : d.find(card.word);
-        Nouns.Info n = lang() == Lang.DE && Lexicon.nouns() != null && !card.word.isEmpty() && Character.isUpperCase(card.word.charAt(0))
-                ? Lexicon.nouns().exact(card.word) : null;
+        // saved as "der Tisch": the course's word Tisch (a second one would leave that one's unit unfinished); der See
+        // and die See stay two
+        String word = Notebook.bareNoun(lang(), card.word);
+        Nouns.Info n = lang() == Lang.DE && Lexicon.nouns() != null && !word.isEmpty() && Character.isUpperCase(word.charAt(0))
+                ? Lexicon.nouns().exact(word) : null;
         boolean noun = n != null && n.genders.size() == 1;
-        boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Lexicon.mainlyVerb(lang(), card.word);
-        return course.candidate(lang(), card.word, noun ? n.articles() + " " + n.noun : card.word, card.back, noun, verb);
+        if (!noun) word = card.word;
+        Course.WordState s = course.state(lang(), word);
+        if (s == null && noun) s = course.state(lang(), card.word);
+        if (s != null) return s;
+        Dict.Entry e = d == null ? null : d.find(word);
+        boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Lexicon.mainlyVerb(lang(), word);
+        return course.candidate(lang(), word, noun ? n.articles() + " " + n.noun : word, card.back, noun, verb);
     }
 
     /**

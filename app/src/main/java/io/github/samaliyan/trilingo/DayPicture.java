@@ -12,35 +12,33 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 
 /**
- * The background of the word-of-the-day card: the card's colour under the text, turning into a soft sky blue
- * (night blue in the dark theme) towards the right end, and, once one has been found for the day's word
- * ({@link #setPicture}), the word's own picture at that end. A photo fills it and fades into the card's
- * colour towards the text; a drawing (a pictogram on white) is shown whole on a white tile beside the text.
- * No picture of another word is ever shown in its place. Its outline has the card's rounded corners, so the
- * card clips to them.
+ * The background of the word-of-the-day card: one strong colour ({@link DayColors}) with a faint round of light at its
+ * end, and, once one has been found for the day's word ({@link #setPicture}), the word's own picture at that end. A
+ * photo fills it and fades into the card's colour towards the text; a drawing (a pictogram on white) is shown whole on
+ * a white tile beside the text. No picture of another word is ever shown in its place. Its outline has the card's
+ * rounded corners, so the card clips to them.
  */
 final class DayPicture extends Drawable {
     /** Where a photo starts, and where the text column ends (the card gives the text 64% of its width). */
     private static final float PHOTO_FROM = 0.5f, TEXT_TO = 0.66f;
 
-    private final boolean dark;
-    private final int surface;
+    private final int from, to;
     private final float radius;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final RectF rect = new RectF();
-    /** The sky and the fade, made again only when the size changes (not on each frame of a touch ripple). */
-    private Shader sky, fade;
+    /** The colour and the fade, made again only when the size changes (not on each frame of a touch ripple). */
+    private Shader ground, fade;
     private int alpha = 255;
     /** Where a drawing's tile may start: under the card's header (its star). */
     private float topPx;
     private Bitmap picture;
     private boolean drawing;
 
-    /** {@code surface}: the card's colour a photo fades into; {@code radiusPx}: the card's corners. */
-    DayPicture(boolean dark, int surface, float radiusPx) {
-        this.dark = dark;
-        this.surface = surface;
+    /** {@code from}, {@code to}: the card's colour, a photo fades into the first; {@code radiusPx}: the card's corners. */
+    DayPicture(int from, int to, float radiusPx) {
+        this.from = from;
+        this.to = to;
         this.radius = radiusPx;
     }
 
@@ -52,30 +50,36 @@ final class DayPicture extends Drawable {
 
     @Override protected void onBoundsChange(Rect b) {
         float w = b.width(), h = b.height();
-        sky = new LinearGradient(0, 0, 0, Math.max(1, h), dark ? 0xFF0E1930 : 0xFFDCEBFD, dark ? 0xFF1A2B4D : 0xFFF3F8FF,
-                Shader.TileMode.CLAMP);
-        int solid = surface & 0x00FFFFFF;
-        // fully opaque up to where a photo starts (its edge never shows), clear from about four fifths on
+        ground = new LinearGradient(0, 0, Math.max(1, w), Math.max(1, h), from, to, Shader.TileMode.CLAMP);
+        int solid = from & 0x00FFFFFF;
+        // fully opaque up to where a photo starts (its edge never shows), clear near the card's end
         fade = new LinearGradient(0, 0, Math.max(1, w), 0,
-                new int[]{surface, surface, solid | 0xC8000000, solid},
-                new float[]{0f, PHOTO_FROM, TEXT_TO, 0.85f}, Shader.TileMode.CLAMP);
+                new int[]{from, from, solid | DayColors.OVER_PHOTO << 24, solid},
+                new float[]{0f, PHOTO_FROM, TEXT_TO, 0.9f}, Shader.TileMode.CLAMP);
     }
 
     @Override public void draw(Canvas c) {
         Rect b = getBounds();
         float w = b.width(), h = b.height();
-        if (w <= 0 || h <= 0 || sky == null) return;
+        if (w <= 0 || h <= 0 || ground == null) return;
         c.save();
         c.translate(b.left, b.top);
         paint.setColor(0xFFFFFFFF);
         paint.setAlpha(alpha);
-        paint.setShader(sky);
+        paint.setShader(ground);
         c.drawRect(0, 0, w, h, paint);
         boolean shown = picture != null && !picture.isRecycled() && picture.getWidth() > 0 && picture.getHeight() > 0;
-        if (shown && !drawing) photo(c, w, h);
-        paint.setShader(fade);
-        c.drawRect(0, 0, w, h, paint);
+        if (shown && !drawing) {
+            photo(c, w, h);
+            paint.setShader(fade);
+            c.drawRect(0, 0, w, h, paint);
+        }
         paint.setShader(null);
+        if (!shown) {
+            paint.setColor(0xFFFFFFFF);
+            paint.setAlpha(alpha * 18 / 255);
+            c.drawCircle(w * 0.86f, w * 0.12f, w * 0.31f, paint);
+        }
         if (shown && drawing) tile(c, w, h);
         c.restore();
     }
