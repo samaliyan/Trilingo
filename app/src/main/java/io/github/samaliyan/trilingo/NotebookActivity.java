@@ -40,7 +40,7 @@ public final class NotebookActivity extends Activity {
      * removes them all at once. Their keys ({@link Notebook.Card#key}); empty: no selection.
      */
     private final java.util.Set<String> selected = new java.util.LinkedHashSet<>();
-    /** The cards of the rows on the screen now (what Select all takes). */
+    /** The words listed now, with those behind "Show more" (what Select all takes). */
     private List<Notebook.Card> listed = new ArrayList<>();
 
     /** Answers and saved words change what the Word card widget shows. */
@@ -140,10 +140,12 @@ public final class NotebookActivity extends Activity {
 
     private UndoBar undoBar;
 
-    /** Words just removed, while Undo is offered: kept when the screen turns or changes its theme. */
+    /** Words just removed, or just imported, while Undo is offered: kept when the screen turns or changes its theme. */
     private static final class Undoable {
         final String text;
         final List<Notebook.Removed> removed;
+        /** The import to take back; null: words were removed. */
+        WordImport.Done imported;
         long left;
 
         Undoable(String text, List<Notebook.Removed> removed) {
@@ -160,7 +162,10 @@ public final class NotebookActivity extends Activity {
         Runnable undo = () -> {
             undoable = null;
             if (isFinishing() || isDestroyed()) return;
-            nb.undoRemoveAll(u.removed);
+            if (u.imported != null) {
+                WordImport.undo(nb, u.imported, System.currentTimeMillis());
+                Toast.makeText(this, R.string.import_undone, Toast.LENGTH_SHORT).show();
+            } else nb.undoRemoveAll(u.removed);
             render();
         };
         if (ms > 0) undoBar.show(u.text, undo, ms);
@@ -284,11 +289,14 @@ public final class NotebookActivity extends Activity {
         hs.setHorizontalScrollBarEnabled(false);
         LinearLayout row = new LinearLayout(this);
         row.setPadding(0, 0, 0, ui.dp(4));
+        View chosen = null;                           // the chip of the folder shown: kept in sight
         // first, so it is in sight however many folders there are
         TextView add = chip(getString(R.string.new_folder), false, v -> newFolder(), null);
         add.setContentDescription(getString(R.string.new_folder));
         row.addView(add);
-        row.addView(chip(getString(R.string.all_words, all), folder == null, v -> select(null), null));
+        TextView allChip = chip(getString(R.string.all_words, all), folder == null, v -> select(null), null);
+        row.addView(allChip);
+        if (folder == null) chosen = allChip;
         if (noFolder > 0 && !nb.folders().isEmpty())
             row.addView(chip(getString(R.string.no_folder_n, noFolder), "".equals(folder), v -> select(""), null));
         // the hard words of the folder chosen: a filter on top of the folder, not a folder of its own
@@ -299,18 +307,31 @@ public final class NotebookActivity extends Activity {
             }, null);
             row.addView(h, 2);
         }
-        for (String f : nb.folders()) row.addView(chip(f + "  " + count(f), f.equals(folder), v -> select(f), v -> {
-            folderMenu(f);
-            return true;
-        }));
+        for (String f : nb.folders()) {
+            TextView t = chip(f + "  " + count(f), f.equals(folder), v -> select(f), v -> {
+                folderMenu(f);
+                return true;
+            });
+            row.addView(t);
+            if (f.equals(folder)) chosen = t;
+        }
         hs.addView(row);
         c.addView(hs);
+        keepInSight(hs, chosen);
 
-        List<Notebook.Card> words = new ArrayList<>(folderWords);   // a copy: the sort below works in place
         String query = search.getText().toString();
         boolean searching = !Text.clean(query).isEmpty();
-        if (searching && !words.isEmpty()) {
+        if (folder != null && !folder.isEmpty() && selected.isEmpty() && !searching) c.addView(folderLine(folder));
+
+        List<Notebook.Card> words = new ArrayList<>(folderWords);   // a copy: the sort below works in place
+        everywhere = false;
+        if (searching && all > 0) {
             words = Notebook.filter(words, query);
+            // nothing in the folder shown: the word may be in another one, "not found" would be wrong
+            if (words.isEmpty() && (folder != null || hard)) {
+                words = Notebook.filter(nb.saved(null), query);
+                everywhere = !words.isEmpty();
+            }
             if (words.isEmpty()) {
                 // nothing listed: nothing selected, and no bar whose Remove would act on words not in view
                 listed = new ArrayList<>();
@@ -325,7 +346,7 @@ public final class NotebookActivity extends Activity {
             }
         }
         // the hard words stay hardest first: that is the point of the filter
-        if (!hard) Notebook.sort(words, store.notebookSort(), this::level);
+        if (!hard || everywhere) Notebook.sort(words, store.notebookSort(), this::level);
         if (words.isEmpty()) {
             listed = new ArrayList<>();
             selected.clear();
@@ -363,6 +384,13 @@ public final class NotebookActivity extends Activity {
                     .putExtra(ReviewActivity.EXTRA_HARD, hard))));
             if (toReview > 0) c.addView(review, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(48)));
         } else {
+            if (everywhere) {
+                TextView where = ui.text(14, ui.text, Ui.REGULAR);
+                where.setText(folder == null || folder.isEmpty() ? getString(R.string.search_elsewhere_here)
+                        : getString(R.string.search_elsewhere, folder));
+                where.setPadding(ui.dp(6), ui.dp(4), ui.dp(6), ui.dp(4));
+                c.addView(where, Page.full());
+            }
             TextView n = ui.line(13, ui.sub, Ui.MEDIUM);
             n.setText(getResources().getQuantityString(R.plurals.found_n, words.size(), words.size()));
             n.setPadding(ui.dp(6), 0, 0, 0);
@@ -374,7 +402,7 @@ public final class NotebookActivity extends Activity {
         list.setBackground(ui.round(ui.surface, 18));
         // a long list (an imported file can bring thousands) is built a page at a time: every row is a view
         int upTo = Math.min(words.size(), shown);
-        listed = new ArrayList<>(words.subList(0, upTo));
+        listed = words;
         // the selection keeps only words still on the list (a search, another folder)
         java.util.Set<String> here = new java.util.HashSet<>();
         for (Notebook.Card w : listed) here.add(w.key());
@@ -391,6 +419,59 @@ public final class NotebookActivity extends Activity {
             });
             c.addView(m, Page.full(ui.dp(12), 0));
         }
+    }
+
+    /** The words listed come from all folders: the search found none in the folder shown. */
+    private boolean everywhere;
+
+    /** The row of chips as far as it was moved, further only as needed to have {@code chip} in sight; before it is drawn. */
+    private void keepInSight(HorizontalScrollView hs, View chip) {
+        hs.getViewTreeObserver().addOnPreDrawListener(new android.view.ViewTreeObserver.OnPreDrawListener() {
+            @Override public boolean onPreDraw() {
+                hs.getViewTreeObserver().removeOnPreDrawListener(this);
+                int x = chipsAt, w = hs.getWidth(), gap = ui.dp(24);
+                if (chip != null && w > 0) {
+                    if (chip.getRight() + gap > x + w) x = chip.getRight() + gap - w;
+                    if (chip.getLeft() - gap < x) x = Math.max(0, chip.getLeft() - gap);
+                }
+                hs.scrollTo(x, 0);
+                chipsAt = hs.getScrollX();
+                hs.setOnScrollChangeListener((v, l, t, ol, ot) -> chipsAt = l);
+                return true;
+            }
+        });
+    }
+
+    private int chipsAt;
+
+    /** Under the chips: the folder shown by name, and a button to rename or delete it (as a long press on its chip). */
+    private View folderLine(String f) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        TextView name = ui.line(16, ui.text, Ui.BOLD);
+        name.setText(f);
+        Ui.bidi(name);
+        name.setPadding(ui.dp(6), 0, ui.dp(6), 0);
+        row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        ImageButton more = ui.iconButton(Icons.Kind.MORE, ui.sub, getString(R.string.folder_options));
+        more.setOnClickListener(v -> folderMenu(f));
+        row.addView(more, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
+        return row;
+    }
+
+    /** The article of a saved German noun with one gender ("der" for Tisch), or null: also when it is saved with it. */
+    private static String article(Notebook.Card w) {
+        return w.lang == Lang.DE ? ReviewModes.articleOf(w.word, Lexicon.nouns()) : null;
+    }
+
+    /** The word as the list shows it: a German noun with its article, in the article's colour. */
+    private CharSequence named(Notebook.Card w) {
+        String art = article(w), whole = art == null ? w.word : art + " " + w.word;
+        if (art == null && w.lang == Lang.DE && w.word.matches("(der|die|das) \\p{Lu}\\S*")) art = w.word.substring(0, 3);
+        if (art == null) return whole;
+        android.text.SpannableString b = new android.text.SpannableString(whole);
+        b.setSpan(new android.text.style.ForegroundColorSpan(MainActivity.articleColor(art, ui.dark)), 0, 3, 0);
+        return b;
     }
 
     /** Rows built at once in the list; "Show more" adds another page. */
@@ -441,12 +522,12 @@ public final class NotebookActivity extends Activity {
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
         TextView word = ui.line(17, ui.text, Ui.MEDIUM);
-        word.setText(w.word);
+        word.setText(named(w));
         Ui.bidi(word);
         top.addView(word, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView meta = ui.line(12, ui.sub, Ui.MEDIUM);
         String level = level(w);
-        meta.setText(w.lang.label + (level == null ? "" : " · " + level) + (folder == null && !w.folder.isEmpty() ? " · " + w.folder : ""));
+        meta.setText(w.lang.label + (level == null ? "" : " · " + level) + ((folder == null || everywhere) && !w.folder.isEmpty() ? " · " + w.folder : ""));
         top.addView(meta);
         if (Notebook.hard(w)) {
             TextView badge = ui.line(11, ui.danger, Ui.MEDIUM);
@@ -457,11 +538,13 @@ public final class NotebookActivity extends Activity {
             bp.leftMargin = ui.dp(6);
             top.addView(badge, bp);
         }
+        int end = 0;                                   // the speaker reaches nearer to the edge than the text under it
         if (Speech.canSpeak(w.lang)) {
             LinearLayout.LayoutParams sp = ui.speakParams();
             sp.leftMargin = ui.dp(4);
             top.addView(ui.speakButton(w.word, w.lang), sp);
             row.setPadding(ui.dp(18), ui.dp(8), ui.dp(8), ui.dp(12));
+            end = ui.dp(10);
         }
         row.addView(top, Page.full());
         TextView back = ui.text(14, w.back.isEmpty() ? ui.sub : ui.sub, Ui.REGULAR);
@@ -469,6 +552,7 @@ public final class NotebookActivity extends Activity {
         back.setMaxLines(2);
         back.setEllipsize(android.text.TextUtils.TruncateAt.END);
         Ui.bidi(back);
+        back.setPadding(0, 0, end, 0);
         row.addView(back, Page.full(ui.dp(4), 0));
         // where the word stands in review: new, due now, back in 5 days, learned
         TextView st = ui.line(12, statusColor(w), Ui.MEDIUM);
@@ -483,7 +567,7 @@ public final class NotebookActivity extends Activity {
             toggle(w, v);
             return true;
         });
-        row.setTag(R.id.row_desc, w.word + ". " + (w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back)
+        row.setTag(R.id.row_desc, named(w) + ". " + (w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back)
                 + (Notebook.hard(w) ? ". " + getString(R.string.hard_badge) : "") + ". " + st.getText());
         paint(row, w);
         // a screen reader names the long press: "Select", or "Unselect" on a selected row
@@ -529,7 +613,7 @@ public final class NotebookActivity extends Activity {
         row.setContentDescription(desc);              // "selected" is said by the screen reader from setSelected
     }
 
-    /** The selected cards, of the rows on the screen. */
+    /** The selected cards, of the words listed. */
     private List<Notebook.Card> selectedCards() {
         List<Notebook.Card> out = new ArrayList<>();
         for (Notebook.Card w : listed) if (selected.contains(w.key())) out.add(w);
@@ -597,7 +681,7 @@ public final class NotebookActivity extends Activity {
      */
     private void wordSheet(Notebook.Card w) {
         String level = level(w);
-        Sheet s = new Sheet(this, ui, w.word, w.lang.label + (level == null ? "" : " · " + level)
+        Sheet s = new Sheet(this, ui, named(w), w.lang.label + (level == null ? "" : " · " + level)
                 + (w.folder.isEmpty() ? "" : " · " + w.folder));
         TextView m = ui.text(17, w.back.isEmpty() ? ui.sub : ui.text, Ui.REGULAR);
         m.setText(w.back.isEmpty() ? getString(R.string.no_meaning_yet) : w.back);
@@ -622,7 +706,7 @@ public final class NotebookActivity extends Activity {
         s.body.addView(st, Page.full(ui.dp(12), 0));
         PracticeActivity.Flow actions = new PracticeActivity.Flow(this, ui.dp(8));
         LinearLayout edit = ui.actionPill(Icons.Kind.PEN, getString(R.string.edit_meaning), w.back.isEmpty());
-        edit.setOnClickListener(v -> FolderPicker.ask(this, ui, getString(R.string.edit_meaning), w.back, R.string.meaning_hint, text -> {
+        edit.setOnClickListener(v -> FolderPicker.ask(this, ui, getString(R.string.edit_meaning), w.back, R.string.meaning_hint, true, text -> {
             if (nb.editBack(w.lang, w.word, text)) {
                 s.dismiss();
                 render();
@@ -683,11 +767,18 @@ public final class NotebookActivity extends Activity {
                 .setTitle(f)
                 .setItems(items, (d, i) -> {
                     if (i == 0) ask(getString(R.string.rename), f, name -> {
-                        String now = nb.renameFolder(f, name);
-                        // Review's chosen folder follows the new name (else Review would fall back to all words)
-                        if (now != null) store.setReviewScope(Notebook.scopeAfterRename(store.reviewScope(), f, now));
-                        folder = Text.clean(name);
-                        render();
+                        String other = null;
+                        for (String x : nb.folders()) if (!x.equals(f) && x.equalsIgnoreCase(Text.clean(name))) other = x;
+                        if (other == null) {
+                            rename(f, name);
+                            return;
+                        }
+                        // the name of another folder: the two would become one, and nothing takes them apart again
+                        new AlertDialog.Builder(this, ui.dialogTheme())
+                                .setMessage(getString(R.string.folder_merge_ask, other, f))
+                                .setPositiveButton(R.string.folder_merge, (d2, w) -> rename(f, name))
+                                .setNegativeButton(android.R.string.cancel, null)
+                                .show();
                     });
                     else new AlertDialog.Builder(this, ui.dialogTheme())
                             .setMessage(getString(R.string.delete_folder_confirm, f))
@@ -701,6 +792,14 @@ public final class NotebookActivity extends Activity {
                             .show();
                 })
                 .show();
+    }
+
+    private void rename(String f, String name) {
+        String now = nb.renameFolder(f, name);
+        // Review's chosen folder follows the new name (else Review would fall back to all words)
+        if (now != null) store.setReviewScope(Notebook.scopeAfterRename(store.reviewScope(), f, now));
+        folder = Text.clean(name);
+        render();
     }
 
     interface Answer {
@@ -750,7 +849,7 @@ public final class NotebookActivity extends Activity {
                 }
             }
         });
-        w.loadDataWithBaseURL(null, nb.printHtml(folder, title), "text/html", "UTF-8", null);
+        w.loadDataWithBaseURL(null, nb.printHtml(folder, title, NotebookActivity::article), "text/html", "UTF-8", null);
         printView = w;
     }
 
@@ -802,7 +901,7 @@ public final class NotebookActivity extends Activity {
         final String text;
         final int n;
         try {
-            text = nb.ankiExport(folder);
+            text = nb.ankiExport(folder, NotebookActivity::article);
             n = nb.count(folder);
         } catch (RuntimeException e) {
             Toast.makeText(this, R.string.export_failed, Toast.LENGTH_LONG).show();
@@ -950,12 +1049,15 @@ public final class NotebookActivity extends Activity {
         int already = WordImport.alreadySaved(r.rows, nb, lang);
         count.setText(getString(R.string.import_found, r.rows.size() - already, already, r.skippedCount));
         box.addView(count);
-        if (r.truncated) {
-            TextView t = ui.text(14, ui.sub, Ui.REGULAR);
-            t.setText(R.string.import_truncated);
-            t.setPadding(0, ui.dp(6), 0, 0);
-            box.addView(t);
-        }
+        // why lines were left out, and what was changed: said before the import, not found out after it
+        int[] names = {0, R.string.import_reason_word, R.string.import_reason_meaning, R.string.import_reason_long, R.string.import_reason_twice};
+        StringBuilder why = new StringBuilder();
+        for (int i = 1; i < names.length; i++) if (r.reasons[i] > 0)
+            why.append(why.length() == 0 ? "" : " · ").append(getString(names[i], r.reasons[i]));
+        if (why.length() > 0) box.addView(importNote(getString(R.string.import_reasons, why)));
+        if (r.shortened > 0) box.addView(importNote(getResources().getQuantityString(R.plurals.import_shortened, r.shortened, r.shortened)));
+        if (r.swapped && !importSwap) box.addView(importNote(getString(R.string.import_turned)));
+        if (r.truncated) box.addView(importNote(getString(R.string.import_truncated)));
         for (int i = 0; i < Math.min(5, r.rows.size()); i++) {
             WordImport.Row x = r.rows.get(i);
             TextView t = ui.line(15, ui.text, Ui.REGULAR);
@@ -1015,6 +1117,16 @@ public final class NotebookActivity extends Activity {
         importDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(Ui.once(v -> doImport()));
     }
 
+    private static final long IMPORT_UNDO_MS = 20000;
+
+    private TextView importNote(String text) {
+        TextView t = ui.text(14, ui.sub, Ui.REGULAR);
+        t.setText(text);
+        t.setLineSpacing(0, 1.2f);
+        t.setPadding(0, ui.dp(6), 0, 0);
+        return t;
+    }
+
     private TextView choiceRow(String label) {
         TextView t = ui.line(15, ui.accent, Ui.BOLD);
         t.setText(label);
@@ -1061,14 +1173,19 @@ public final class NotebookActivity extends Activity {
         if (r == null) return;
         Lang lang = importLang != null ? importLang : store.learning();
         String into = importFolder;
-        int added = WordImport.importInto(nb, r.rows, lang, into, System.currentTimeMillis());
+        WordImport.Done done = WordImport.importAll(nb, r.rows, lang, into, System.currentTimeMillis());
+        int added = done.cards.size();
         if (importDialog != null) importDialog.dismiss();
         importDialog = null;
         endImport();
         if (added == 0) {
             Toast.makeText(this, R.string.import_nothing_new, Toast.LENGTH_LONG).show();
         } else {
-            Toast.makeText(this, getResources().getQuantityString(R.plurals.import_done, added, added), Toast.LENGTH_LONG).show();
+            // a wrong file, or the wrong way round: taken back as a whole (longer than for one word: it is looked at first)
+            Undoable u = new Undoable(getResources().getQuantityString(R.plurals.import_done, added, added), null);
+            u.imported = done;
+            showUndo(u, IMPORT_UNDO_MS);
+            page.content.announceForAccessibility(u.text + ". " + getString(R.string.undo));
         }
         // show the words where they went: their folder (or all, when the file chose the folders)
         folder = allOwnFolder(r.rows) || into.isEmpty() ? null : into;

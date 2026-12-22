@@ -20,6 +20,42 @@ public class WordImportTest {
         eq(true, c, what);
     }
 
+    /** A wrong file taken back: its words and its folder go, what was saved before stays. */
+    static void undone() {
+        Notebook nb = new Notebook(null);
+        nb.save(Lang.DE, "Tisch", "table", "Zuhause", 1000);
+        List<WordImport.Row> rows = WordImport.parse("Tisch\tdesk\ttrilingo::de trilingo::folder::Neu\n"
+                + "Hund\tdog\ttrilingo::de trilingo::folder::Neu\nHund\thound\tx\nKatze\tcat\tx").rows;
+        WordImport.Done d = WordImport.importAll(nb, rows, Lang.DE, "Kurs", 2000);
+        eq(2, d.cards.size(), "Hund (once) and Katze are new, Tisch was there");
+        eq(Arrays.asList("Neu", "Kurs"), d.folders, "the folders made");
+        eq(3, nb.size(), "three saved words");
+        WordImport.undo(nb, d, 3000);
+        eq(1, nb.size(), "only the word saved before");
+        eq("table", nb.get(Lang.DE, "Tisch").back, "as it was");
+        eq(Arrays.asList("Zuhause"), nb.folders(), "and the new folders are gone");
+    }
+
+    /** The export for Anki has the article of a noun and the sentence saved with a word; an import reads both back. */
+    static void withArticles() {
+        Notebook nb = new Notebook(null);
+        nb.save(Lang.DE, "Tisch", "table", "", 1000);
+        nb.save(Lang.DE, "die Eltern", "parents", "", 2000);
+        Notebook.Card c = nb.save(Lang.DE, "laufen", "to run", "Kurs", 3000);
+        c.example = "Wir laufen\tschnell.";
+        c.exampleTr = "We run fast.";
+        String file = nb.ankiExport(null, w -> w.word.equals("Tisch") ? "der" : null);
+        ok(file.contains("der Tisch\ttable"), "with its article: " + file);
+        ok(file.contains("\tWir laufen schnell.\tWe run fast."), "with its sentence: " + file);
+        ok(nb.printHtml(null, "x", w -> w.word.equals("Tisch") ? "der" : null).contains("<span class=\"der\">der</span> Tisch"), "printed too");
+        Notebook back = new Notebook(null);
+        eq(3, WordImport.importInto(back, WordImport.parse(file).rows, Lang.EN, "", 4000), "all three back");
+        eq("Tisch", back.get(Lang.DE, "Tisch").word, "the article of the export is no part of the word");
+        eq("die Eltern", back.get(Lang.DE, "die Eltern").word, "one the learner saved with it stays");
+        eq("Wir laufen schnell.", back.get(Lang.DE, "laufen").example, "the sentence");
+        eq("We run fast.", back.get(Lang.DE, "laufen").exampleTr, "and its translation");
+    }
+
     public static void main(String[] args) {
         separators();
         quotes();
@@ -36,6 +72,8 @@ public class WordImportTest {
         trilingoTags();
         fixture();
         reviewFixes();
+        undone();
+        withArticles();
         System.out.println(checks + " checks, " + failures + " failures");
         if (failures > 0) System.exit(1);
     }

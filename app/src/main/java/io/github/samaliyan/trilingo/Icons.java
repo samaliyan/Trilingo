@@ -15,7 +15,7 @@ import android.graphics.drawable.Drawable;
 final class Icons {
     private Icons() { }
 
-    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE, SUNRISE, UNDO }
+    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE, SUNRISE, UNDO, MORE }
 
     static Drawable of(Kind kind, int color) {
         return new IconDrawable(kind, color);
@@ -295,6 +295,12 @@ final class Icons {
                     c.drawRoundRect(r, 1, 1, stroke);
                     r.set(15, 4.5f, 18.5f, 20);
                     c.drawRoundRect(r, 1, 1, stroke);
+                    break;
+                case MORE:
+                    // three dots: more to choose
+                    c.drawCircle(5.5f, 12, 1.5f, fill);
+                    c.drawCircle(12, 12, 1.5f, fill);
+                    c.drawCircle(18.5f, 12, 1.5f, fill);
                     break;
                 case SORT:
                     line(c, 4, 7, 20, 7);

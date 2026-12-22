@@ -983,7 +983,7 @@ tab Me
 tap "Saved words"
 sleep 1
 shot 03z5_saved_words 1
-expect "Tisch" "^Tisch$"
+expect "Tisch with its article" "^der Tisch$"
 expect "Import or export"
 tap "+ New folder"
 type_text "Class"
@@ -991,6 +991,7 @@ tap_any "OK" "Ok"
 sleep 1
 shot 03z6_folder 1
 expect "folder chip" "^Class .*"
+expect "rename and delete in sight" "^Folder options$"          # 2.03: not only behind a long press on the chip
 back
 [ -n "$(nfind "Search saved words")" ] && back      # a first Back may only close the keyboard
 tab Practice
@@ -1474,7 +1475,7 @@ wait_for "new words" "^\d+ new words?$" 15
 shot 03z16_text_words 1
 expect "German text · Words new at level"
 # 1.97: the most useful words with a meaning are ticked, not all; a word the dictionary lacks is looked up
-# (under the list, above Save: scrolled to, then back up to the level chips)
+# (under the list: scrolled to, then back up to the level chips)
 scroll_to "what is ticked" "^(The most useful words are ticked|Tap a word to tick it)[.;].*"
 scroll_top
 tap "level C1" "^Words new at C1.*"
@@ -1484,8 +1485,7 @@ tap "level A2" "^Words new at A2.*"
 wait_for "new words" "^\d+ new words?$" 5
 # all of them, so the list is empty after saving (words without a meaning are not ticked at first)
 p=$(nfind "Select all" "^Select all$"); [ -n "$p" ] && { adb shell input tap $p; sleep 0.5; }
-scroll_to "save" "^Save \d+ words?$"
-tap "save" "^Save \d+ words?$"
+tap "save" "^Save \d+ words?$"          # 2.03: always at the bottom of the screen
 sleep 1
 shot 03z18_text_words_folder 0.5
 # the list offers each folder with its number of words, and a new folder asked by name
@@ -1507,12 +1507,18 @@ type_text "tisch"
 sleep 1
 shot 03z19_search 1
 expect "1 word found"
-expect "Tisch" "^Tisch$"
+expect "Tisch" "^der Tisch$"
 back
 tap "Sort"
 tap "A to Z"
 sleep 1
 shot 03z20_sorted 1
+# 2.03: the word is not in this folder: it is found in the others, and that is said
+tap "the folder Class" "^Class +[0-9]+$"
+sleep 1
+expect "found elsewhere" "^Not in “Class”\. Found in all saved words:$"
+expect "Tisch from another folder" "^der Tisch$"
+shot 03z20b_search_elsewhere 0.5
 back
 open_app
 type_text "x"            # the next step starts with clear_field
@@ -2127,9 +2133,11 @@ wait_for "import preview" "^New words: [0-9]+ · already saved: [1-9][0-9]* · l
 expect "quoted meaning kept whole" "^laufen  —  to run, to walk$"
 expect "article kept" "^der Apfel  —  apple$"
 expect "language" "^Words are in: German$"
+expect "why a line is skipped" "^Skipped: without a meaning 1$"
 shot 15c_import_preview 0.5
 tap "Import" "^(Import|IMPORT)$"
-sleep 1.5
+wait_for "imported, and how many" "^[0-9]+ words imported$" 8
+expect "the import can be undone" "^Undo$"
 tap "Search saved words"
 type_text "apfel"
 sleep 1

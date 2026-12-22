@@ -37,7 +37,7 @@ final class Sheet {
     /** The sheets on screen, of every screen (used on the main thread only). */
     private static final java.util.List<Sheet> OPEN = new java.util.ArrayList<>();
 
-    Sheet(Activity a, Ui ui, String title, String subtitle) {
+    Sheet(Activity a, Ui ui, CharSequence title, String subtitle) {
         this.ui = ui;
         owner = a;
         dialog = new Dialog(a);

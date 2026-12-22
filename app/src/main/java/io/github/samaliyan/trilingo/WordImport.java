@@ -57,6 +57,8 @@ final class WordImport {
     /** One word to save. {@link #lang} and {@link #folder} are null unless the file names them (our own tag). */
     static final class Row {
         final String word, meaning, tag;
+        /** The sentence saved with the word and its translation, from our own export ("" else). */
+        String example = "", exampleTr = "";
         final Lang lang;
         final String folder;
         final int line;
@@ -250,6 +252,7 @@ final class WordImport {
             String tag = cell(cells, use[2]).trim();
             Lang lang = null;
             String folder = null;
+            boolean withArticle = false;                // the export put the article before the noun
             Matcher old = OLD_TAG.matcher(tag);
             if (old.matches() && Lang.of(old.group(1)) != null) {
                 // our export before 1.77, its tag cell as written ("trilingo de Folder_Name")
@@ -260,6 +263,7 @@ final class WordImport {
                 String f = "";
                 for (String k : tag.split("\\s+")) {
                     String low = k.toLowerCase(Locale.ROOT);
+                    if (low.equals("trilingo::article")) withArticle = true;
                     if (low.startsWith("trilingo::folder::") && k.length() > 18) f = k.substring(18).replace('_', ' ');
                     else if (low.startsWith("trilingo::") && k.length() == 12 && Lang.of(k.substring(10)) != null) {
                         lang = Lang.of(k.substring(10));
@@ -280,6 +284,7 @@ final class WordImport {
             // swapped, the word column is the meaning's language: the tag's language does not fit it
             if (swap) lang = null;
             String word = oneLine(swap ? b : a);
+            if (own && withArticle && word.matches("(der|die|das) \\S.*")) word = word.substring(4);
             String meaning = lines(swap ? a : b);
             if (article >= 0 && !word.isEmpty()) {
                 String art = cell(cells, article).trim().toLowerCase(Locale.ROOT);
@@ -308,7 +313,12 @@ final class WordImport {
                 continue;
             }
             if (cut) r.shortened++;
-            r.rows.add(new Row(word, meaning, tag, lang, folder, line));
+            Row row = new Row(word, meaning, tag, lang, folder, line);
+            if (own && tagColumn >= 0) {
+                row.example = oneLine(cell(cells, tagColumn + 1));
+                row.exampleTr = row.example.isEmpty() ? "" : oneLine(cell(cells, tagColumn + 2));
+            }
+            r.rows.add(row);
         }
         return r;
     }
@@ -689,6 +699,26 @@ final class WordImport {
      * {@code folder}. Words already saved are left as they are (never overwritten). Returns how many were added.
      */
     static int importInto(Notebook nb, List<Row> rows, Lang lang, String folder, long now) {
+        return importAll(nb, rows, lang, folder, now).cards.size();
+    }
+
+    /** What an import did: the words it saved and the folders it made (for {@link #undo}). */
+    static final class Done {
+        final List<Notebook.Card> cards = new ArrayList<>();
+        final List<String> folders = new ArrayList<>();
+    }
+
+    /**
+     * Takes back an import (a wrong file): its words are no saved words any more, and a folder it made goes too
+     * when it is empty again. Words saved before it stay, wherever they are.
+     */
+    static void undo(Notebook nb, Done d, long now) {
+        nb.removeAll(d.cards, now);
+        for (String f : d.folders) if (nb.folders().contains(f) && nb.count(f) == 0) nb.deleteFolder(f);
+    }
+
+    /** As {@link #importInto}, with what is needed to undo it. */
+    static Done importAll(Notebook nb, List<Row> rows, Lang lang, String folder, long now) {
         // one save per language and folder, in the file's order
         Map<String, List<Row>> groups = new LinkedHashMap<>();
         Map<String, Lang> langs = new HashMap<>();
@@ -707,22 +737,35 @@ final class WordImport {
             langs.put(g, l);
             folders.put(g, f);
         }
-        int added = 0;
+        Done done = new Done();
+        Set<String> before = new HashSet<>(nb.folders());
         long t = now;
         for (Map.Entry<String, List<Row>> e : groups.entrySet()) {
             List<String> words = new ArrayList<>();
             Map<String, String> backs = new HashMap<>();
             final Lang l = langs.get(e.getKey());
+            Map<String, Row> fresh = new LinkedHashMap<>();        // the words this import saves, once each
             for (Row r : e.getValue()) {
                 words.add(r.word);
                 backs.putIfAbsent(SameLetters.key(l, r.word), r.meaning);
+                if (!nb.isSaved(l, r.word)) fresh.putIfAbsent(SameLetters.key(l, r.word), r);
             }
-            added += nb.saveAll(l, words, w -> backs.getOrDefault(SameLetters.key(l, w), ""),
-                    folders.get(e.getKey()), t, false);
+            nb.saveAll(l, words, w -> backs.getOrDefault(SameLetters.key(l, w), ""), folders.get(e.getKey()), t, false);
+            Set<String> counted = new HashSet<>();
+            for (Row r : fresh.values()) {
+                Notebook.Card c = nb.get(l, r.word);
+                if (c == null || !c.saved || !counted.add(c.key())) continue;
+                done.cards.add(c);
+                if (!r.example.isEmpty() && c.example.isEmpty()) {
+                    c.example = r.example;
+                    c.exampleTr = r.exampleTr;
+                }
+            }
             t -= words.size();                         // keeps the file's order among "newest first"
         }
         nb.save();                                     // one write for the whole file
-        return added;
+        for (String f : nb.folders()) if (!before.contains(f)) done.folders.add(f);
+        return done;
     }
 
     /** "Tiere Haus" from a tag: the folder "Tiere_Haus" if there is one (the tag cannot tell _ from a space). */

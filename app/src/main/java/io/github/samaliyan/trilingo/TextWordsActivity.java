@@ -61,6 +61,9 @@ public final class TextWordsActivity extends Activity {
      * level: a filter here only, the learner's level everywhere else is not changed.
      */
     private String shownLevel;
+    /** Rows built at once: a long text has hundreds of words, each row several views. "Show more" adds as many. */
+    private static final int PAGE = 150;
+    private int rows = PAGE;
     /** Words ticked at first: the most useful ones that have a meaning (one tap must not save 60 words). */
     static final int DEFAULT_TICKS = 10;
     /** Words without a meaning in the built-in dictionary looked up online while the list is open, at most. */
@@ -119,6 +122,7 @@ public final class TextWordsActivity extends Activity {
             restoreTicks = null;
             ticksChanged = false;
             results.removeAllViews();
+            page.clearFooter();
         });
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         cp.leftMargin = ui.dp(10);
@@ -189,6 +193,8 @@ public final class TextWordsActivity extends Activity {
         final String text = raw.length() > MAX_TEXT ? raw.substring(0, MAX_TEXT) : raw;
         final int g = ++gen;
         results.removeAllViews();
+        page.clearFooter();
+        rows = PAGE;
         chosen.clear();
         found = new ArrayList<>();
         if (user) {
@@ -261,6 +267,7 @@ public final class TextWordsActivity extends Activity {
 
     private void render(String my) {
         results.removeAllViews();
+        page.clearFooter();
         // "German text · My level:" A1 A2 B1 B2 C1
         TextView head = ui.line(13, ui.accent, Ui.MEDIUM);
         head.setText(getString(R.string.text_lang_level, lang.label));
@@ -322,7 +329,7 @@ public final class TextWordsActivity extends Activity {
             save.setAlpha(chosen.isEmpty() ? 0.5f : 1f);
             all.setText(chosen.size() == found.size() ? R.string.select_none : R.string.select_all);
         };
-        for (TextWords.Item item : found) {
+        for (TextWords.Item item : found.subList(0, Math.min(rows, found.size()))) {
             LinearLayout r = new LinearLayout(this);
             r.setGravity(Gravity.CENTER_VERTICAL);
             r.setPadding(ui.dp(8), ui.dp(8), ui.dp(16), ui.dp(8));
@@ -407,13 +414,22 @@ public final class TextWordsActivity extends Activity {
             update.run();
         });
         results.addView(list, Page.full());
+        if (rows < found.size()) {
+            TextView m = ui.pill(getString(R.string.show_more_words, Math.min(PAGE, found.size() - rows)), false);
+            m.setOnClickListener(v -> {
+                rows += PAGE;
+                gen++;                                // the meanings still being looked up go on for the new rows
+                render(my);
+            });
+            results.addView(m, Page.full(ui.dp(12), 0));
+        }
         TextView tip = ui.text(12, ui.sub, Ui.REGULAR);
         tip.setText(chosen.isEmpty() ? R.string.text_words_tip_none : R.string.text_words_tip);   // none ticked: not "are ticked"
         tip.setPadding(ui.dp(6), ui.dp(8), ui.dp(6), 0);
         results.addView(tip);
         save.setOnClickListener(v -> chooseFolder());
-        results.addView(save, Page.full(ui.dp(14), 0));
-        save.getLayoutParams().height = ui.dp(52);
+        // always in sight, however long the list is
+        page.footer().addView(save, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(52)));
         update.run();
         lookUp(missing);
     }

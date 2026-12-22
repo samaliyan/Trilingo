@@ -501,6 +501,17 @@
     <string name="import_encoding">This file is not saved as UTF-8, so its letters would come out wrong. In your spreadsheet, save it again as “CSV UTF-8” (or as Unicode text) and import that.</string>
     <string name="import_not_text">This is not a text file. Choose a .csv or .txt file: in a spreadsheet, use Save as, CSV.</string>
     <string name="import_none">No words found. Each line needs a word and its meaning, separated by a tab, a semicolon or a comma.</string>
+    <string name="import_reasons">Skipped: %1$s</string>
+    <string name="import_reason_word">without a word %1$d</string>
+    <string name="import_reason_meaning">without a meaning %1$d</string>
+    <string name="import_reason_long">too long for a word %1$d</string>
+    <string name="import_reason_twice">twice in the file %1$d</string>
+    <plurals name="import_shortened">
+        <item quantity="one">%1$d long meaning is cut short.</item>
+        <item quantity="other">%1$d long meanings are cut short.</item>
+    </plurals>
+    <string name="import_turned">The file has the meaning first. It is read that way; if not right, choose Swap columns.</string>
+    <string name="import_undone">Import undone</string>
     <string name="import_nothing_new">All these words are already saved.</string>
     <plurals name="import_done">
         <item quantity="one">%d word imported</item>
@@ -550,6 +561,11 @@
     </plurals>
     <string name="folder_exists">A folder with this name already exists</string>
     <string name="rename">Rename</string>
+    <string name="folder_options">Folder options</string>
+    <string name="folder_merge_ask">There is already a folder “%1$s”. Put the words of “%2$s” into it?</string>
+    <string name="folder_merge">Put together</string>
+    <string name="search_elsewhere">Not in “%1$s”. Found in all saved words:</string>
+    <string name="search_elsewhere_here">Not in this list. Found in all saved words:</string>
     <string name="delete_folder">Delete folder</string>
     <string name="delete_folder_confirm">Delete the folder "%1$s"? Its words stay saved.</string>
     <string name="move_to_folder">Move to folder</string>

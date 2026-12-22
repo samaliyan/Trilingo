@@ -963,29 +963,56 @@ final class Notebook {
 
     // ------------------------------------------------------------------ export
 
-    /** Tab-separated file Anki can import (front, back, tags), for saved words of a folder (null = all). */
+    /** As {@link #ankiExport(String, java.util.function.Function)}, the words as they are saved. */
     String ankiExport(String folder) {
-        StringBuilder b = new StringBuilder("#separator:tab\n#html:false\n#columns:Front\tBack\tTags\n");
+        return ankiExport(folder, null);
+    }
+
+    /**
+     * Tab-separated file Anki can import (front, back, tags, the sentence saved with the word and its translation),
+     * for saved words of a folder (null = all). {@code article}: the article to put before a word (null: none);
+     * those words have a tag that says so, so an import takes it off again.
+     */
+    String ankiExport(String folder, java.util.function.Function<Card, String> article) {
+        StringBuilder b = new StringBuilder("#separator:tab\n#html:false\n#tags column:3\n"
+                + "#columns:Front\tBack\tTags\tExample\tExample translation\n");
         for (Card c : saved(folder)) {
-            b.append(clean(c.word)).append('\t').append(clean(c.back.replace('\n', ';'))).append('\t')
+            String art = article == null ? null : article.apply(c);
+            b.append(clean(art == null ? c.word : art + " " + c.word)).append('\t').append(clean(c.back.replace('\n', ';'))).append('\t')
                     // tags that keep their meaning in any order (Anki sorts a note's tags and may add its own),
                     // so an import can give each word its language and folder back (WordImport)
                     .append("trilingo::").append(c.lang.code)
-                    .append(c.folder.isEmpty() ? "" : " trilingo::folder::" + c.folder.replace(' ', '_')).append('\n');
+                    .append(c.folder.isEmpty() ? "" : " trilingo::folder::" + c.folder.replace(' ', '_'))
+                    .append(art == null ? "" : " trilingo::article");
+            if (!c.example.isEmpty()) {
+                b.append('\t').append(clean(c.example));
+                if (!c.exampleTr.isEmpty()) b.append('\t').append(clean(c.exampleTr));
+            }
+            b.append('\n');
         }
         return b.toString();
     }
 
-    /** The saved words as a page to print or save as PDF: word, its translations, language and folder. */
     String printHtml(String folder, String title) {
+        return printHtml(folder, title, null);
+    }
+
+    /**
+     * The saved words as a page to print or save as PDF: word, its translations, language and folder.
+     * {@code article}: the article to print before a word, in its colour (null: none).
+     */
+    String printHtml(String folder, String title, java.util.function.Function<Card, String> article) {
         StringBuilder b = new StringBuilder("<!doctype html><html><head><meta charset=\"utf-8\"><title>").append(esc(title))
                 .append("</title><style>body{font-family:sans-serif;margin:24px;color:#111}h1{font-size:20px}")
                 .append("table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ccc;padding:6px 8px;")
                 .append("text-align:start;vertical-align:top;font-size:13px}th{background:#eef2fb}.w{font-weight:600;font-size:15px}")
-                .append(".l{color:#666;white-space:nowrap}</style></head><body><h1>").append(esc(title)).append("</h1><table><tr>")
+                .append(".l{color:#666;white-space:nowrap}")
+                .append(".der{color:#2563eb}.die{color:#dc2626}.das{color:#15803d}</style></head><body><h1>").append(esc(title)).append("</h1><table><tr>")
                 .append("<th>Word</th><th>Translation</th><th>Language</th><th>Folder</th></tr>");
         for (Card c : saved(folder)) {
-            b.append("<tr><td dir=\"auto\" class=\"w\">").append(esc(c.word)).append("</td><td dir=\"auto\">")
+            String art = article == null ? null : article.apply(c);
+            b.append("<tr><td dir=\"auto\" class=\"w\">").append(art == null ? "" : "<span class=\"" + art + "\">" + art + "</span> ")
+                    .append(esc(c.word)).append("</td><td dir=\"auto\">")
                     .append(esc(c.back).replace("\n", "<br>")).append("</td><td class=\"l\">").append(c.lang.label)
                     .append("</td><td dir=\"auto\" class=\"l\">").append(esc(c.folder)).append("</td></tr>");
         }

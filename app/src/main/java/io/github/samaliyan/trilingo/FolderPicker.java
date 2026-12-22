@@ -91,16 +91,28 @@ final class FolderPicker {
 
     /** Asks for a line of text (a folder's name); {@code answer} gets it only when it is not empty. */
     static void ask(Activity a, Ui ui, String title, String value, int hint, Answer answer) {
+        ask(a, ui, title, value, hint, false, answer);
+    }
+
+    /** As above; {@code lines}: a text that may have several lines (a word's meaning), all of them in sight. */
+    static void ask(Activity a, Ui ui, String title, String value, int hint, boolean lines, Answer answer) {
         EditText e = new EditText(a);
         e.setText(value);
         if (hint != 0) e.setHint(hint);
         // the app's colours, not the system theme's (dark text on the app's dark dialog could not be read)
         e.setTextColor(ui.text);
         e.setHintTextColor(ui.sub);
-        e.setSingleLine(true);
-        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        e.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        e.setSelectAllOnFocus(!value.isEmpty());
+        if (lines) {
+            e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+            e.setMaxLines(6);
+            e.setSelection(e.length());                 // to add or put right something, not to write it all anew
+            Ui.bidi(e);
+        } else {
+            e.setSingleLine(true);
+            e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+            e.setImeOptions(EditorInfo.IME_ACTION_DONE);
+            e.setSelectAllOnFocus(!value.isEmpty());
+        }
         LinearLayout box = new LinearLayout(a);
         box.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), 0);
         box.addView(e, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
