@@ -689,9 +689,20 @@ final class WordImport {
         Set<String> seen = new HashSet<>();
         for (Row r : rows) {
             Lang l = r.lang != null ? r.lang : lang;
-            if (!seen.add(Notebook.Card.key(l, r.word)) || nb.isSaved(l, r.word)) n++;
+            boolean twice = !seen.add(Notebook.Card.key(l, r.word));
+            for (String other : l == Lang.DE ? spellings(r.word) : new String[0]) twice |= seen.contains(Notebook.Card.key(l, other));
+            if (twice || nb.isSaved(l, r.word)) n++;
         }
         return n;
+    }
+
+    /** A German noun without its article, or with each of them: the spellings {@link Notebook#get} takes for one. */
+    private static String[] spellings(String word) {
+        String w = Text.clean(word);
+        boolean article = w.matches("(?i)(der|die|das) \\S+");
+        String bare = article ? w.substring(4) : w;
+        if (bare.isEmpty() || bare.indexOf(' ') >= 0 || !Character.isUpperCase(bare.charAt(0))) return new String[0];
+        return article ? new String[]{bare} : new String[]{"der " + bare, "die " + bare, "das " + bare};
     }
 
     /**
@@ -706,6 +717,8 @@ final class WordImport {
     static final class Done {
         final List<Notebook.Card> cards = new ArrayList<>();
         final List<String> folders = new ArrayList<>();
+        /** The words that had a card before (looked up and reviewed, not saved): its spelling, meaning, example. */
+        final Map<Notebook.Card, String[]> before = new java.util.IdentityHashMap<>();
     }
 
     /**
@@ -713,6 +726,15 @@ final class WordImport {
      * when it is empty again. Words saved before it stay, wherever they are.
      */
     static void undo(Notebook nb, Done d, long now) {
+        for (Map.Entry<Notebook.Card, String[]> e : d.before.entrySet()) {
+            Notebook.Card c = e.getKey();
+            String[] was = e.getValue();
+            if (!c.key().equals(Notebook.Card.key(c.lang, was[0]))) continue;
+            c.word = was[0];
+            c.back = was[1];
+            c.example = was[2];
+            c.exampleTr = was[3];
+        }
         nb.removeAll(d.cards, now);
         for (String f : d.folders) if (nb.folders().contains(f) && nb.count(f) == 0) nb.deleteFolder(f);
     }
@@ -748,7 +770,10 @@ final class WordImport {
             for (Row r : e.getValue()) {
                 words.add(r.word);
                 backs.putIfAbsent(SameLetters.key(l, r.word), r.meaning);
-                if (!nb.isSaved(l, r.word)) fresh.putIfAbsent(SameLetters.key(l, r.word), r);
+                if (nb.isSaved(l, r.word)) continue;
+                fresh.putIfAbsent(SameLetters.key(l, r.word), r);
+                Notebook.Card c = nb.get(l, r.word);
+                if (c != null) done.before.putIfAbsent(c, new String[]{c.word, c.back, c.example, c.exampleTr});
             }
             nb.saveAll(l, words, w -> backs.getOrDefault(SameLetters.key(l, w), ""), folders.get(e.getKey()), t, false);
             Set<String> counted = new HashSet<>();

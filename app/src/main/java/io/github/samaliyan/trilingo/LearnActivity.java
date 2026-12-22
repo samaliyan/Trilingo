@@ -243,7 +243,7 @@ public final class LearnActivity extends Activity {
         Lang l = Lang.of(x.getString("lang"));
         String word = x.getString("word");
         if (l == null || word == null) return null;
-        Course.WordState s = course.state(l, word);
+        Course.WordState s = x.getBoolean("visitor") ? course.kept(l, word) : course.state(l, word);
         if (s != null) return s;
         String key = l.code + "|" + SameLetters.key(l, word);      // essen and Essen are two words of a lesson
         s = made.get(key);
@@ -495,6 +495,7 @@ public final class LearnActivity extends Activity {
         List<Grammar.Lesson> lessons = grammarLessons();
         List<LearnPath.Item> path = LearnPath.of(units.size(), lessons.size());
         int cur = course.currentUnit(lang(), units);
+        if (!units.isEmpty()) course.release(lang(), units.get(cur), w -> nb.isSaved(lang(), w));
         int here = LearnPath.current(path, cur);
         int gAt = LearnPath.nextGrammar(path, here, j -> gp.done(lessons.get(j).id));
         Grammar.Lesson nextGrammar = gAt < 0 ? null : lessons.get(path.get(gAt).index);
@@ -512,7 +513,9 @@ public final class LearnActivity extends Activity {
         newLeft = Math.min(newLeft, Math.max(0, t.dailyNew - t.newToday));
         int grammarQuestions = GrammarReviewActivity.plan(this).size();
         List<Course.WordState> weakList = course.weak(lang());
-        int weak = Math.min(3, weakList.size());
+        // (a word not met yet has its turn when Learn introduces it)
+        int weak = 0;
+        for (Course.WordState s : weakList) if (!s.visitor && weak < 3) weak++;
         boolean reviewedToday = t.lessonsToday > 0 || gp.dailyDone(now);
         course.listening = Speech.has(lang());
         // a text with today's new words: looked for in the background; the plan is drawn again once found
@@ -1703,9 +1706,8 @@ public final class LearnActivity extends Activity {
         if (answered) return;
         answered = true;
         Course.Exercise e = lesson.get(at);
-        // an own saved word joins the course now that it is practised (not when the plan was drawn), a word a drill
-        // borrowed from the level when it was answered wrong: "My mistakes" has it
-        if (e.word.visitor && verdict == WordQuiz.WRONG) e.word.visitor = false;
+        // an own saved word joins the course now that it is practised (not when the plan was drawn); a word a drill
+        // borrowed from the level does not (its mistake is kept for "My mistakes": Course.keep)
         if (e.word.introduced == 0 && !e.word.visitor && course.state(e.word.lang, e.word.word) == null) {
             Course.WordState kept = course.adopt(e.word);
             if (kept != e.word) e = new Course.Exercise(e.kind, kept, e.choices, e.person, e.tense, e.form, e.again, e.line);

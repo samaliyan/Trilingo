@@ -51,7 +51,7 @@ public final class OnboardingActivity extends Activity {
         skip = ui.text(15, ui.sub, Ui.MEDIUM);
         skip.setText(R.string.skip);
         skip.setGravity(Gravity.CENTER);
-        skip.setMinHeight(ui.dp(44));
+        skip.setMinHeight(ui.dp(48));
         skip.setPadding(ui.dp(16), 0, ui.dp(16), 0);
         skip.setBackground(ui.ripple(null, 0));
         skip.setOnClickListener(v -> finish());

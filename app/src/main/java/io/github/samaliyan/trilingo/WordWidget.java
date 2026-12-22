@@ -108,10 +108,11 @@ public final class WordWidget extends AppWidgetProvider {
     static java.util.List<Notebook.Card> queue(Context c, Notebook nb, long now) {
         Store store = new Store(c);
         String sc = ReviewActivity.savedScope(store, nb);
-        java.util.List<Lookup> recent = store.reviewRecent() ? ReviewActivity.recentFor(sc, DueCount.recent(c)) : null;
-        java.util.List<Notebook.Card> q = WordCards.queue(nb, ReviewActivity.scopeFolder(sc), ReviewActivity.scopeLang(sc), recent, now);
+        java.util.List<Lookup> all = store.reviewRecent() ? DueCount.recent(c) : null;
+        java.util.List<Notebook.Card> q = WordCards.queue(nb, ReviewActivity.scopeFolder(sc), ReviewActivity.scopeLang(sc),
+                ReviewActivity.recentFor(sc, all), now);
         // the chosen scope has none left: all words, as the Practice tab's number counts them
-        return !q.isEmpty() || sc.isEmpty() ? q : WordCards.queue(nb, null, null, recent == null ? null : DueCount.recent(c), now);
+        return !q.isEmpty() || sc.isEmpty() ? q : WordCards.queue(nb, null, null, all, now);
     }
 
     private static void update(Context c, AppWidgetManager m, int id, boolean next) {

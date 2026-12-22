@@ -48,11 +48,17 @@ final class Dictation {
             return new Result(Grade.ALMOST, NOTE_CAPITAL, missed);
         }
         if (lang == Lang.DE && umlautsWritten(e).equalsIgnoreCase(umlautsWritten(t))) return new Result(Grade.ALMOST, NOTE_UMLAUT, missed);
-        // heard right, written in digits: 20 for zwanzig
-        if (t.matches("[0-9]{1,9}") && e.equalsIgnoreCase(Numbers.words(Long.parseLong(t), lang))) return new Result(Grade.ALMOST, NOTE_NUMBER, missed);
         // one small typo in a longer word or sentence
         if (slip(e, t, lang)) return new Result(Grade.ALMOST, NOTE_TYPO, missed);
         return new Result(Grade.WRONG, "", missed);
+    }
+
+    /** As {@link #check} for a word that was heard: written in digits (20 for zwanzig) it was heard right. */
+    static Result heard(String expected, String typed, Lang lang) {
+        Result r = check(expected, typed, lang);
+        String t = plain(typed);
+        return r.grade == Grade.WRONG && t.matches("[0-9]{1,9}") && plain(expected).equalsIgnoreCase(Numbers.words(Long.parseLong(t), lang))
+                ? new Result(Grade.ALMOST, NOTE_NUMBER, r.missed) : r;
     }
 
     /**

@@ -158,7 +158,7 @@ final class ReviewModes {
      * one gender and a plural of its own (not Mädchen → Mädchen, not a plural-only noun).
      */
     static String pluralOf(String word, Nouns n) {
-        if (articleOf(word, n) == null) return null;
+        if (articleOf(word, n) == null || !PluralDrill.asked(word)) return null;
         Nouns.Info info = singular(word, n);
         String p = info.plural();
         return p.isEmpty() || !info.also.isEmpty() || p.equalsIgnoreCase(info.noun) || p.equalsIgnoreCase(word) ? null : p;
@@ -236,7 +236,8 @@ final class ReviewModes {
         String t = typed == null ? "" : typed.trim();
         String article = null;
         // "to go" for go, as it is often learned
-        if (lang == Lang.EN && t.matches("(?i)to\\s+\\S.*") && !expected.matches("(?i)to .+")) t = t.replaceFirst("(?i)^to\\s+", "");
+        if (lang == Lang.EN && t.matches("(?i)to\\s+\\S.*") && !expected.matches("(?i)to .+")
+                && Dictation.check(expected, t, lang).grade == Dictation.Grade.WRONG) t = t.replaceFirst("(?i)^to\\s+", "");
         java.util.regex.Matcher own = java.util.regex.Pattern.compile("(?i)^(der|die|das)\\s+(.+)$").matcher(expected);
         if (lang == Lang.DE && own.matches()) {
             // saved with its article ("das Leben"): "Leben" or "die Leben" misses the article, not the word
@@ -331,13 +332,22 @@ final class ReviewModes {
         return word != null && !gapOf(word, lang).isEmpty();
     }
 
+    /**
+     * A German noun is written with a capital, a verb or an adjective without one (but at the start of a sentence):
+     * "Seit gestern" has no form of Seite, "das Leben" none of leben.
+     */
+    private static boolean otherWord(String w, String sentence, int at) {
+        boolean capital = Character.isUpperCase(sentence.charAt(at));
+        if (Character.isUpperCase(w.charAt(0))) return !capital;
+        return Character.isLowerCase(w.charAt(0)) && capital && !sentence.substring(0, at).matches("(?s)\\P{L}*|.*[.!?:]\\P{L}*");
+    }
+
     static Cloze cloze(String sentence, String word, Lang lang) {
         if (sentence == null || word == null) return null;
         String w = gapOf(word, lang);
         if (w.isEmpty()) return null;
-        java.util.List<int[]> at = Examples.find(sentence, w);
-        if (!at.isEmpty()) {
-            int[] p = at.get(0);
+        for (int[] p : Examples.find(sentence, w)) {
+            if (lang == Lang.DE && otherWord(w, sentence, p[0])) continue;
             return new Cloze(sentence.substring(0, p[0]), sentence.substring(p[0], p[1]), sentence.substring(p[1]));
         }
         if (lang == Lang.FA || w.length() < 4) return null;
@@ -348,11 +358,7 @@ final class ReviewModes {
         while (m.find()) {
             String tok = m.group();
             String low = tok.toLowerCase(Locale.ROOT);
-            // a German noun is written with a capital, a verb or an adjective without one (but at the start): "Seit
-            // gestern" has no form of Seite, "das Leben" none of leben
-            if (lang == Lang.DE && Character.isUpperCase(w.charAt(0)) && !Character.isUpperCase(tok.charAt(0))) continue;
-            if (lang == Lang.DE && Character.isLowerCase(w.charAt(0)) && Character.isUpperCase(tok.charAt(0))
-                    && !sentence.substring(0, m.start()).matches("(?s)\\P{L}*|.*[.!?:]\\P{L}*")) continue;
+            if (lang == Lang.DE && otherWord(w, sentence, m.start())) continue;
             // the bare stem of a noun in -e is no form of it (Seite: "Seit")
             if (lang == Lang.DE && Character.isUpperCase(w.charAt(0)) && low.equals(stem) && !low.equals(w.toLowerCase(Locale.ROOT))) continue;
             if (low.startsWith(stem) && inflection(stem, low.substring(stem.length())))

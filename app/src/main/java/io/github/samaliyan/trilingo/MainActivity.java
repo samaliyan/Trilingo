@@ -118,6 +118,16 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
 
     // ------------------------------------------------------------------ lifecycle
 
+    /** This version is the one installed first: whoever has not seen the introduction yet is new. */
+    private boolean neverUpdated() {
+        try {
+            android.content.pm.PackageInfo i = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return i.firstInstallTime == i.lastUpdateTime;
+        } catch (android.content.pm.PackageManager.NameNotFoundException | RuntimeException e) {
+            return false;
+        }
+    }
+
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         Links.safe(this);
@@ -126,12 +136,14 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         // First start of a new install: a short introduction. (Updated installs already know the app.)
         boolean introduce = false;
         if (!store.onboarded()) {
-            boolean fresh = saved == null && store.isNew() && Store.history(this).items().isEmpty();
-            introduce = fresh && incomingText(getIntent()) == null;
+            boolean fresh = saved == null && (neverUpdated() || store.isNew() && Store.history(this).items().isEmpty());
+            boolean shared = incomingText(getIntent()) != null;
+            introduce = fresh && !shared;
             // a new learner starts at the beginning until the introduction's question (or Me) says otherwise;
             // an app used before keeps the level it had
-            if (fresh) for (Lang l : Profile.LEARNABLE) store.setMyLevel(l, Profile.LEVELS[0]);
-            store.setOnboarded(true);
+            if (fresh) for (Lang l : Profile.LEARNABLE) store.startLevel(l, Profile.LEVELS[0]);
+            // opened the first time with a text from another app: the introduction comes the next time
+            if (!fresh || !shared) store.setOnboarded(true);
         }
         ui = Ui.of(this);
         ui.applyWindow(this);

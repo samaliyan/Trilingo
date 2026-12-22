@@ -144,8 +144,11 @@ final class Notebook {
         }
         String bare = w.substring(space + 1);
         if (bare.isEmpty() || bare.indexOf(' ') >= 0 || !Character.isUpperCase(bare.charAt(0))) return null;
-        for (String a : ARTICLES) if (w.regionMatches(true, 0, a, 0, space + 1) && a.length() == space + 1)
-            return cards.get(Card.key(l, bare));
+        for (String a : ARTICLES) if (w.regionMatches(true, 0, a, 0, space + 1) && a.length() == space + 1) {
+            c = cards.get(Card.key(l, bare));
+            // the card is a noun's: das Schwimmen is not the card of schwimmen
+            return c != null && !c.word.isEmpty() && Character.isUpperCase(c.word.charAt(0)) ? c : null;
+        }
         return null;
     }
 

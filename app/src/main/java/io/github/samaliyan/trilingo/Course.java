@@ -71,7 +71,8 @@ final class Course {
         boolean noun, verb;
         /**
          * A word of the learner's level borrowed by a drill from Practice ({@link #visitor}): practised there, but it
-         * does not join the course, so that Learn still introduces it in its unit. Not saved.
+         * does not join the course, so that Learn still introduces it in its unit. Kept (in "My mistakes") only while it
+         * has a mistake; {@link #state} does not know it.
          */
         boolean visitor;
 
@@ -131,8 +132,24 @@ final class Course {
         return tracks.computeIfAbsent(l, k -> new Track());
     }
 
+    /** The word as the course has it; null when it is not met yet, also when a mistake of a drill is kept of it. */
     WordState state(Lang l, String word) {
+        WordState s = kept(l, word);
+        return s == null || s.visitor ? null : s;
+    }
+
+    /** As {@link #state}, or the borrowed word ({@link WordState#visitor}) whose mistake is kept. */
+    WordState kept(Lang l, String word) {
         return words.get(WordState.key(l, word));
+    }
+
+    /** What was answered on a borrowed word goes with it when it joins the course (or is made anew). */
+    private static WordState withPast(WordState s, WordState borrowed) {
+        if (borrowed == null || borrowed == s || !borrowed.visitor) return s;
+        s.right += borrowed.right;
+        s.wrong += borrowed.wrong;
+        for (int i = 0; i < SKILLS; i++) s.mistakes[i] = Math.max(s.mistakes[i], borrowed.mistakes[i]);
+        return s;
     }
 
     /** Today's counters start again on a new day. */
@@ -238,7 +255,7 @@ final class Course {
         int n = 0;
         for (Entry e : unit) {
             WordState s = state(l, e.word);
-            if (s != null && s.stage >= 3) n++;
+            if (s != null && s.stage >= LEARNED_STAGE) n++;
         }
         return n;
     }
@@ -311,7 +328,7 @@ final class Course {
         // 2. weak words
         List<WordState> weak = new ArrayList<>();
         for (WordState s : words.values())
-            if (s.lang == l && s.mistakeCount() > 0 && s.stage < MASTERED && !used.contains(s.key())) weak.add(s);
+            if (s.lang == l && !s.visitor && s.mistakeCount() > 0 && s.stage < MASTERED && !used.contains(s.key())) weak.add(s);
         weak.sort((a, b) -> b.mistakeCount() - a.mistakeCount());
         for (WordState s : weak.subList(0, Math.min(3, weak.size()))) {
             used.add(s.key());
@@ -656,7 +673,7 @@ final class Course {
         s.noun = e.noun;
         s.verb = e.verb;
         s.introduced = now;
-        return s;
+        return withPast(s, kept(l, e.word));
     }
 
     /** A word met for the first time (after its introduction): counted as one of today's new words. */
@@ -669,7 +686,9 @@ final class Course {
      * words"), not one of today's new words of the path (the path still has its own to learn today).
      */
     void met(WordState s, long now, boolean count) {
-        if (words.containsKey(s.key())) return;
+        WordState had = words.get(s.key());
+        if (had != null && !had.visitor) return;
+        s.visitor = false;
         words.put(s.key(), s);
         newDay(s.lang, now);
         if (count) track(s.lang).newToday++;
@@ -702,7 +721,7 @@ final class Course {
         s.noun = noun;
         s.verb = verb;
         s.stage = 1;
-        return s;
+        return withPast(s, kept(l, word));
     }
 
     /**
@@ -710,7 +729,7 @@ final class Course {
      * ({@link WordState#visitor}) that never joins the course.
      */
     WordState visitor(Lang l, Entry e) {
-        WordState s = state(l, e.word);
+        WordState s = kept(l, e.word);
         if (s != null) return s;
         s = candidate(l, e.word, e.display, e.back, e.noun, e.verb);
         s.visitor = true;
@@ -720,7 +739,8 @@ final class Course {
     /** A word practised joins the course; the state kept is returned (the course's own when it had one already). */
     WordState adopt(WordState s) {
         WordState had = words.get(s.key());
-        if (had != null) return had;
+        if (had != null && !had.visitor) return had;
+        s.visitor = false;
         words.put(s.key(), s);
         return s;
     }
@@ -743,6 +763,32 @@ final class Course {
      * wrong: a stage back and a mistake of that kind.
      */
     void answer(Exercise e, int verdict, boolean firstThisLesson, long now) {
+        judge(e, verdict, firstThisLesson, now);
+        keep(e.word);
+    }
+
+    /**
+     * The unit's words begun but not saved ({@code saved}): known only by an answer given outside Learn, or their card
+     * was deleted. Never due, they would keep the unit unfinished for good. They count as borrowed again, so Learn
+     * introduces them (once more).
+     */
+    void release(Lang l, List<Entry> unit, java.util.function.Predicate<String> saved) {
+        for (Entry e : unit) {
+            WordState s = state(l, e.word);
+            if (s == null || s.stage >= LEARNED_STAGE || saved.test(e.word)) continue;
+            s.visitor = true;
+            keep(s);
+        }
+    }
+
+    /** A borrowed word is kept while it has a mistake (My mistakes), and gone once it is put right. */
+    void keep(WordState s) {
+        if (!s.visitor) return;
+        if (s.mistakeCount() > 0) words.putIfAbsent(s.key(), s);
+        else words.remove(s.key(), s);
+    }
+
+    private static void judge(Exercise e, int verdict, boolean firstThisLesson, long now) {
         WordState s = e.word;
         s.seen = now;
         int skill = skill(e.kind);
@@ -795,7 +841,7 @@ final class Course {
     Map<String, Integer> learnedByLevel(Lang l, java.util.function.Function<String, String> levelOf) {
         Map<String, Integer> out = new java.util.TreeMap<>();
         for (WordState s : words.values()) {
-            if (s.lang != l || s.stage < LEARNED_STAGE) continue;
+            if (s.lang != l || s.visitor || s.stage < LEARNED_STAGE) continue;
             String level = levelOf.apply(s.word);
             if (level != null && !level.isEmpty()) out.merge(level, 1, Integer::sum);
         }
@@ -834,13 +880,14 @@ final class Course {
         b.append("},\"words\":[");
         first = true;
         for (WordState s : words.values()) {
+            if (s.visitor && s.mistakeCount() == 0) continue;
             if (!first) b.append(',');
             first = false;
             b.append("{\"l\":").append(Json.quote(s.lang.code)).append(",\"w\":").append(Json.quote(s.word))
                     .append(",\"d\":").append(Json.quote(s.display)).append(",\"b\":").append(Json.quote(s.back))
                     .append(",\"s\":").append(s.stage).append(",\"r\":").append(s.right).append(",\"x\":").append(s.wrong)
                     .append(",\"i\":").append(s.introduced).append(",\"t\":").append(s.seen)
-                    .append(",\"n\":").append(s.noun ? 1 : 0).append(",\"v\":").append(s.verb ? 1 : 0).append(",\"m\":[");
+                    .append(",\"n\":").append(s.noun ? 1 : 0).append(",\"v\":").append(s.verb ? 1 : 0).append(s.visitor ? ",\"o\":1" : "").append(",\"m\":[");
             for (int i = 0; i < SKILLS; i++) b.append(i > 0 ? "," : "").append(s.mistakes[i]);
             b.append("]}");
         }
@@ -861,6 +908,10 @@ final class Course {
         boolean fresh = words.isEmpty();
         for (WordState o : other.words.values()) {
             WordState s = words.get(o.key());
+            if (s != null && s.visitor != o.visitor) {          // the one that joined the course stands
+                if (s.visitor) words.put(o.key(), o);
+                continue;
+            }
             // the state with more answers is the newer one (answers only add up; the stage also goes back)
             int mine = s == null ? -1 : s.right + s.wrong, theirs = o.right + o.wrong;
             if (s == null || theirs > mine || theirs == mine && o.stage > s.stage) words.put(o.key(), o);
@@ -915,6 +966,7 @@ final class Course {
             s.seen = (long) Json.num(x, "t", 0);
             s.noun = Json.num(x, "n", 0) == 1;
             s.verb = Json.num(x, "v", 0) == 1;
+            s.visitor = Json.num(x, "o", 0) == 1;
             List<Object> mm = Json.arr(x, "m");
             if (mm != null) for (int i = 0; i < Math.min(SKILLS, mm.size()); i++)
                 if (mm.get(i) instanceof Number) s.mistakes[i] = ((Number) mm.get(i)).intValue();

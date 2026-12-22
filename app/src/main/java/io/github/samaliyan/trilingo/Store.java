@@ -31,7 +31,7 @@ final class Store {
     private static final String K_LEARNING = "learning";
 
     private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_BUBBLE = "bubble";
-    private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_DICTATION = "dictationLang";
+    private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_START_LEVEL = "startLevel", K_DICTATION = "dictationLang";
     /** "My class" ({@link ClassActivity}): the Lektion opened last (0: none yet), and whether Home shows its card. */
     private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard", K_CLASS_CAN = "classCan",
             K_CLASS_NOTES = "classNotes";
@@ -598,7 +598,12 @@ final class Store {
     }
 
     void setMyLevel(Lang l, String level) {
-        p.edit().putString(K_MY_LEVEL + l.code, level).apply();
+        p.edit().putString(K_MY_LEVEL + l.code, level).remove(K_START_LEVEL + l.code).apply();
+    }
+
+    /** A new learner's level until they say it: the first one. Only when none is set. */
+    void startLevel(Lang l, String level) {
+        if (!p.contains(K_MY_LEVEL + l.code)) p.edit().putString(K_MY_LEVEL + l.code, level).putBoolean(K_START_LEVEL + l.code, true).apply();
     }
 
     /**
@@ -684,6 +689,8 @@ final class Store {
     /** All settings as "key" → "b:true" / "i:2" / "l:5" / "f:1.0" / "s:text" (without this phone's own state). */
     java.util.Map<String, String> exportSettings() {
         java.util.Map<String, String> out = new java.util.TreeMap<>();
+        // also a level never chosen: a new phone starts at another one
+        for (Lang l : Profile.LEARNABLE) out.put(K_MY_LEVEL + l.code, "s:" + myLevel(l));
         for (java.util.Map.Entry<String, ?> e : p.getAll().entrySet()) {
             Object v = e.getValue();
             if (LOCAL.contains(e.getKey()) || v == null) continue;
@@ -734,6 +741,10 @@ final class Store {
     /** Restores settings written by {@link #exportSettings}; unknown or damaged values are skipped. */
     void importSettings(java.util.Map<String, String> in) {
         SharedPreferences.Editor ed = p.edit();
+        // a backup made before 2.03 of a learner who never chose a level has none: they were at the level the app
+        // had for everyone, not at the one a new phone starts with
+        for (Lang l : Profile.LEARNABLE) if (!in.containsKey(K_MY_LEVEL + l.code) && p.getBoolean(K_START_LEVEL + l.code, false))
+            ed.remove(K_MY_LEVEL + l.code).remove(K_START_LEVEL + l.code);
         for (java.util.Map.Entry<String, String> e : in.entrySet()) {
             String v = e.getValue();
             if (LOCAL.contains(e.getKey()) || v == null || v.length() < 2 || v.charAt(1) != ':') continue;
@@ -760,6 +771,7 @@ final class Store {
                         if (e.getKey().equals("soundStats"))
                             x = SoundPairs.Stats.read(p.getString("soundStats", "")).merge(SoundPairs.Stats.read(x)).write();
                         ed.putString(e.getKey(), x);
+                        if (e.getKey().startsWith(K_MY_LEVEL)) ed.remove(K_START_LEVEL + e.getKey().substring(K_MY_LEVEL.length()));
                         break;
                     case 'S': {
                         java.util.Set<String> set = new java.util.HashSet<>();

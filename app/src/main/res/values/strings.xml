@@ -809,6 +809,7 @@
     <string name="note_capital">mind the capital letters</string>
     <string name="note_umlaut">write ä, ö, ü and ß</string>
     <string name="note_typo">one letter is wrong</string>
+    <string name="note_number">write the number in letters</string>
     <string name="note_article">write the article too</string>
     <string name="no_voice">No %1$s voice on this phone</string>
     <string name="no_voice_hint">Listening practice uses the phone\'s text-to-speech. Install the voice data, then come back.</string>

@@ -296,8 +296,12 @@ public final class MistakesActivity extends Activity {
         undo.setOnClickListener(v -> {
             if (removed != null) progress.restoreMistake(removed, removedAt);
             if (forgotten != null) {
-                System.arraycopy(forgottenWas, 0, forgotten.mistakes, 0, forgottenWas.length);
-                Store.course(this).save();
+                Course course = Store.course(this);
+                Course.WordState w = course.kept(forgotten.lang, forgotten.word);       // as it is now
+                if (w == null) w = forgotten;
+                for (int i = 0; i < forgottenWas.length; i++) w.mistakes[i] += forgottenWas[i];
+                course.keep(w);
+                course.save();
             }
             removed = null;
             forgotten = null;

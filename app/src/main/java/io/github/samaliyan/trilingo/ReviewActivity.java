@@ -110,14 +110,30 @@ public final class ReviewActivity extends Activity {
         waiting = saved == null ? null : saved.getBundle("session");
         Lexicon.load(this, () -> runOnUiThread(() -> {
             if (isDestroyed()) return;
-            Bundle was = waiting;
-            waiting = null;
-            if (was == null || !resume(was)) start(getIntent().getBooleanExtra(EXTRA_ANYWAY, false));
+            // "Listen and write it" waits for the voice, at most three seconds: whether there is one is not known yet
+            if (mode() == ReviewModes.LISTEN && Speech.starting()) {
+                Speech.whenReady(this, begin);
+                page.content.postDelayed(begin, SENTENCE_WAIT);
+            } else begin.run();
         }));
     }
 
+    /** The session begins (or goes on), once. */
+    private final Runnable begin = new Runnable() {
+        private boolean begun;
+
+        @Override public void run() {
+            if (begun || isDestroyed()) return;
+            begun = true;
+            Bundle was = waiting;
+            waiting = null;
+            if (was == null || !resume(was)) start(getIntent().getBooleanExtra(EXTRA_ANYWAY, false));
+        }
+    };
+
     @Override protected void onDestroy() {
         Speech.stop();
+        Speech.cancel(begin);
         Sheet.closeAll(this);       // the options sheet: no window left behind
         super.onDestroy();
     }
@@ -295,6 +311,7 @@ public final class ReviewActivity extends Activity {
         b.putStringArrayList("extra", new ArrayList<>(extra));
         b.putInt("done", done);
         b.putInt("total", total);
+        if (judged != SELF && !onFront && !queue.isEmpty()) b.putInt("judged", judged);     // answered, its result on screen
         b.putInt("fronts", frontCounted && onFront ? fronts - 1 : fronts);       // the card shown is asked anew
         b.putLong("at", System.currentTimeMillis());
         out.putBundle("session", b);
@@ -325,7 +342,10 @@ public final class ReviewActivity extends Activity {
         total = b.getInt("total");
         fronts = Math.max(0, b.getInt("fronts"));
         if (queue.isEmpty() && done == 0) return false;
-        goOn();
+        int given = b.getInt("judged", SELF);
+        // an answer the app had judged counts (its mistake did at once): the word is not asked again
+        if (given != SELF && !queue.isEmpty() && queue.get(0).key().equals(keys.get(0))) answer(given);
+        else goOn();
         return true;
     }
 
@@ -694,7 +714,7 @@ public final class ReviewActivity extends Activity {
         // the words and the way chosen, before the first card of a session (once: not again after an Again)
         frontCounted = true;
         if (fronts++ == 0) content.addView(optionsLine(), Page.full(0, 0));
-        if (mode() == ReviewModes.LISTEN && m != ReviewModes.LISTEN) {
+        if (mode() == ReviewModes.LISTEN && m != ReviewModes.LISTEN && !Speech.has(c.lang) && !Speech.starting()) {
             TextView silent = ui.text(14, ui.sub, Ui.REGULAR);
             silent.setText(getString(R.string.rv_listen_no_voice, c.lang.label));
             silent.setLineSpacing(0, 1.2f);
@@ -1233,7 +1253,9 @@ public final class ReviewActivity extends Activity {
         String a = c.lang == Lang.DE ? ReviewModes.articleOf(w, Lexicon.nouns()) : null;
         Course course = Store.course(this);
         boolean met = course.state(c.lang, w) != null;
-        Course.WordState s = course.adopt(c.lang, w, a != null ? a + " " + w : w, c.back, a != null, false);
+        // a recent word that is not saved is only borrowed, as a word of a drill: Learn still introduces it
+        Course.WordState s = met || c.saved ? course.adopt(c.lang, w, a != null ? a + " " + w : w, c.back, a != null, false)
+                : course.visitor(c.lang, new Course.Entry(w, a != null ? a + " " + w : w, c.back, a != null, false));
         s.seen = System.currentTimeMillis();
         int wrong = s.wrong, before = s.mistakes[skill];
         if (slip) {
@@ -1242,12 +1264,14 @@ public final class ReviewActivity extends Activity {
             s.wrong++;
             s.mistakes[skill]++;
         }
+        course.keep(s);
         course.save();
         int moreWrong = s.wrong - wrong, more = s.mistakes[skill] - before;
         back.add(() -> {
             s.wrong = Math.max(0, s.wrong - moreWrong);
             s.mistakes[skill] = Math.max(0, s.mistakes[skill] - more);
             if (!met) course.unadopt(s);                    // it joined the course only by this mistake
+            course.keep(s);
             course.save();
         });
     }
@@ -1283,6 +1307,7 @@ public final class ReviewActivity extends Activity {
             case Dictation.NOTE_CAPITAL: return getString(R.string.note_capital);
             case Dictation.NOTE_UMLAUT: return getString(R.string.note_umlaut);
             case Dictation.NOTE_TYPO: return getString(R.string.note_typo);
+            case Dictation.NOTE_NUMBER: return getString(R.string.note_number);
             case "article": return getString(R.string.note_article);
             case ReviewModes.NOTE_FORM: return getString(R.string.rm_note_form);
             default:

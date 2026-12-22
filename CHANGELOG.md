@@ -14,11 +14,11 @@
   - Leaving after a typed answer counts it. "to go" is right for go; "Leben" for das Leben is almost right, with its article. The gap is on a form of the word, not on another word (Seit is no form of Seite).
   - Without a voice for the language, "Listen and write it" says why the word is asked in another way.
 - **My mistakes** clears a word once its mistake is put right (each kind is asked again), a word can be removed by hand, and the mistakes of a new learner are kept too. It has an icon of its own.
-- **Progress counts each answer once**, and the tab, the widget and the reminder show the same number of words to review.
+- **Progress counts each answer once**, and the tab, the widget and the reminder count the words to review in the same way.
 - **Listen & write**: two words that sound the same (meat, meet; Seite, Saite) come with the meaning. The right answer is named and no longer red, its missed letters are marked. 20 for zwanzig is "write it in letters". The second try's hint is never the whole answer.
-- **Easier to read**: red, orange, grey and the language colours are a little darker in the light theme (at least 4.5:1). der, die, das have their colours in the drill. Each drill has the name of its tile. Small buttons are at least 48dp high.
+- **Easier to read**: red, orange, grey and the language colours are a little darker in the light theme (at least 4.5:1). der, die, das have their colours in the drill. Each drill has the name of its tile. The buttons of the review, the saved words and the drills are at least 48dp high.
 - **TalkBack** says whether an answer was right, in the review and the drills.
-- Smaller things: the Plurals drill leaves out plurals nobody uses and rude words; a quick double tap on Next no longer skips a question; the listening drill does not speak behind another app; the reminder keeps its time when summer time begins or ends; made-up wrong sentences stay inside one sentence.
+- Smaller things: the Plurals drill leaves out plurals nobody uses and rude words; a quick double tap on Next no longer skips a question; the listening drill does not speak behind another app; the reminder keeps its time when summer time begins or ends; made-up wrong sentences stay inside one sentence; a word whose card was deleted no longer keeps its Learn unit unfinished.
 
 ## 2.02 — 2026-12-22
 

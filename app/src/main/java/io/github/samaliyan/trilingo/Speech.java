@@ -65,6 +65,11 @@ final class Speech {
         return ready && available.contains(l);
     }
 
+    /** The engine has not answered yet: whether there is a voice is not known. */
+    static boolean starting() {
+        return !ready && !failed;
+    }
+
     /** Takes {@code r} (given to {@link #whenReady}) off the waiting list: its screen has closed. */
     static void cancel(Runnable r) {
         waiting.remove(r);

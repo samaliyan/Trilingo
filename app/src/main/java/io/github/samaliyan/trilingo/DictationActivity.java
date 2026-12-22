@@ -672,7 +672,7 @@ public final class DictationActivity extends Activity {
 
     /** German nouns: the article counts, but forgetting it is only "almost". */
     private Dictation.Result grade(String expected, String typed) {
-        Dictation.Result r = Dictation.check(expected, typed, lang);
+        Dictation.Result r = Dictation.heard(expected, typed, lang);
         if (r.grade == Dictation.Grade.WRONG && lang == Lang.DE && expected.matches("(der|die|das) .+")) {
             String noun = expected.substring(4);
             Dictation.Result without = Dictation.check(noun, typed, lang);
@@ -686,6 +686,7 @@ public final class DictationActivity extends Activity {
             case Dictation.NOTE_CAPITAL: return getString(R.string.note_capital);
             case Dictation.NOTE_UMLAUT: return getString(R.string.note_umlaut);
             case Dictation.NOTE_TYPO: return getString(R.string.note_typo);
+            case Dictation.NOTE_NUMBER: return getString(R.string.note_number);
             case "article": return getString(R.string.note_article);
             default: return n;
         }

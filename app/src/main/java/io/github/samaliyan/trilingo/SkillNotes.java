@@ -68,7 +68,8 @@ final class SkillNotes {
         boolean verb = !noun && "verb".equals(Course.firstPos(e)) && Character.isLowerCase(word.charAt(0))
                 && Conjugation.of(l, word.toLowerCase(Locale.ROOT)) != null;
         String b = back != null && !back.trim().isEmpty() ? back : d == null ? "" : d.summary(word);
-        Course.WordState s = course.adopt(course.candidate(l, word, display, b, noun, verb));
+        // a word not met in Learn yet is only borrowed: Learn still introduces it in its unit
+        Course.WordState s = course.visitor(l, new Course.Entry(word, display, b, noun, verb));
         Course.Exercise ex = new Course.Exercise(kindOf(skill), s, new ArrayList<>(), "", "", "", false);
         course.answer(ex, WordQuiz.WRONG, false, now);
         return s;

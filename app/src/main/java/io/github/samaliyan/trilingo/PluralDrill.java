@@ -42,7 +42,7 @@ final class PluralDrill {
             String clean = Text.clean(w);
             for (String a : new String[]{"der ", "die ", "das "}) if (clean.startsWith(a)) clean = clean.substring(4);
             if (clean.isEmpty() || clean.contains(" ")) continue;
-            if (NOT_ASKED.contains(clean.toLowerCase(Locale.ROOT))) continue;
+            if (!asked(clean)) continue;
             // the levels' lists are in small letters ("abendessen"): the word as the word list writes it
             // ("Abendessen"); a verb or an adjective stays small ("essen", "schnell") and is left out
             if (!Character.isUpperCase(clean.charAt(0)) && used != null) clean = used.canonical(clean);
@@ -63,11 +63,20 @@ final class PluralDrill {
     private static final Set<String> NOT_ASKED = new java.util.HashSet<>(java.util.Arrays.asList(
             "milch", "unterricht", "fieber", "gemüse", "obst", "wasser", "brokkoli", "geld", "luft", "sicherheit", "tod", "rum",
             "besitz", "frieden", "donner", "champagner", "gnade", "nebel", "not", "realität", "verantwortung", "höflichkeit",
-            "freiheit", "freude", "schönheit", "himmel", "mitte", "majestät", "wetter", "musik", "liebe", "glück", "hunger",
-            "durst", "schnee", "regen", "ruhe", "stress", "zucker", "reis", "butter", "fleisch", "post", "energie", "status",
-            "interesse", "einkommen", "fräulein", "forschung", "sicht", "launen", "kohle", "krebs", "schlucken",
+            "freiheit", "freude", "schönheit", "iren", "himmel", "mitte", "majestät", "wetter", "musik", "liebe", "glück", "hunger",
+            "durst", "schnee", "regen", "ruhe", "stress", "zucker", "reis", "butter", "fleisch", "post", "status",
+            "einkommen", "fräulein", "forschung", "sicht", "launen", "kohle", "krebs", "schlucken",
             "blas", "west", "arsch", "arschloch", "bastard", "schlampe", "wichser", "mistkerl", "vollidiot", "idiot", "trottel",
-            "sau", "freak", "hintern", "maul"));
+            "sau", "freak", "hintern", "maul", "fotze", "hurensohn", "hure", "nutte", "schwuchtel", "scheißkerl", "scheißer",
+            "klugscheißer", "drecksack", "dreckskerl", "krüppel", "depp", "blödmann", "dummkopf", "penner", "porno",
+            "schwanzlutscher", "schlappschwanz", "spinner", "vergewaltigung", "vergewaltiger", "zigeuner", "bordell", "luder",
+            "schweinehund", "schwanz"));
+
+    /** Whether the plural of this noun ("Haus", "das Haus") is worth asking. */
+    static boolean asked(String noun) {
+        String w = Text.clean(noun == null ? "" : noun).toLowerCase(Locale.ROOT);
+        return !NOT_ASKED.contains(w.replaceFirst("^(der|die|das) ", ""));
+    }
 
     /**
      * A round as text, for the screen's saved state: one noun a line (noun, article, plural), "+" after a noun
