@@ -227,6 +227,8 @@ public final class CoreTest {
         eq("", Services.suggestion(null), "null correction");
         eq("", Services.parseMyMemory(mm("x", 200), Lang.EN).suggestion, "mymemory has no correction");
         ok(Services.googleUrl("x", "auto", Lang.FA).contains("dt=qc"), "google asks for corrections");
+        ok(Services.googleUrl("x", "auto", Lang.FA).contains("dt=md") && !Services.googleUrl("a b", "auto", Lang.FA).contains("dt=md"),
+                "definitions only for one word");
 
         Lookup a = new Lookup("hous", Lang.EN, sample("x", Lang.EN, 1).results, "Google Translate", 1, "house");
         ok(a.hasSuggestion(), "lookup keeps suggestion");

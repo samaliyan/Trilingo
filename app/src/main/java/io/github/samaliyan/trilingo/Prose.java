@@ -113,7 +113,8 @@ final class Prose {
     /**
      * Where a right-to-left mark is needed, for any text on screen: the start of each paragraph that is Persian
      * although its first letter is Latin ("du را برای دوستان … به کار می‌برند"). A word with its meaning, a
-     * sentence with a short gloss or a German example stays left to right. Empty: nothing to mark.
+     * sentence with a short gloss, a German example or a label before the Persian ("Not quite: …",
+     * "Lektion 3 · …") stays left to right. Empty: nothing to mark.
      */
     static List<Integer> persianStarts(CharSequence text) {
         List<Integer> out = new ArrayList<>();
@@ -129,12 +130,13 @@ final class Prose {
 
     private static boolean persianFromLatin(CharSequence s, int from, int to) {
         int persian = 0, latin = 0;
-        boolean first = true, firstLatin = false, inWord = false;
+        boolean first = true, firstLatin = false, inWord = false, label = false;
         for (int k = from; k < to; k++) {
             char c = s.charAt(k);
             // marked already, one way or the other
             if (first && (c == LRM || c == RLM || c == LRI || c == '\u2067' || c == '\u2068')) return false;
             if (!Character.isLetter(c)) {
+                if (persian == 0 && (c == ':' || c == '·')) label = true;
                 // a half space or an apostrophe stays inside its word
                 if (c != '\u200C' && c != '\'' && c != '\u2019' && Character.getType(c) != Character.NON_SPACING_MARK) inWord = false;
                 continue;
@@ -150,6 +152,6 @@ final class Prose {
                 inWord = true;
             }
         }
-        return firstLatin && persian >= 4 && persian > latin;
+        return firstLatin && !label && persian >= 4 && persian > latin;
     }
 }
