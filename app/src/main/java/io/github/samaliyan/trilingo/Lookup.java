@@ -93,6 +93,20 @@ final class Lookup {
         this.baseForm = baseForm == null ? "" : Text.clean(baseForm);
     }
 
+    /**
+     * Words the service explains in its dictionary, by {@link #key}: every copy of such a lookup (and the saved
+     * one, read back) is of a real word.
+     */
+    private static final java.util.Set<String> DEFINED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    void define() {
+        DEFINED.add(key());
+    }
+
+    boolean defined() {
+        return DEFINED.contains(key());
+    }
+
     boolean hasSuggestion() {
         return !suggestion.isEmpty();
     }
@@ -139,6 +153,7 @@ final class Lookup {
                 .append(",\"sg\":").append(Json.quote(suggestion))
                 .append(",\"bf\":").append(Json.quote(baseForm))
                 .append(",\"m\":").append(Json.quote(sense))
+                .append(defined() ? ",\"df\":1" : "")
                 .append(",\"r\":[");
         for (int k = 0; k < results.size(); k++) {
             Result r = results.get(k);
@@ -186,7 +201,9 @@ final class Lookup {
             results.add(new Result(l, x, senses));
         }
         if (results.size() != 2) return null;
-        return new Lookup(q, src, results, Json.str(m, "svc"), (long) Json.num(m, "t", 0), Json.str(m, "sg"), Json.str(m, "bf"),
+        Lookup l = new Lookup(q, src, results, Json.str(m, "svc"), (long) Json.num(m, "t", 0), Json.str(m, "sg"), Json.str(m, "bf"),
                 Json.str(m, "m"));
+        if (Json.num(m, "df", 0) != 0) l.define();
+        return l;
     }
 }

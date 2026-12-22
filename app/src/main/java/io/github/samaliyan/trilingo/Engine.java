@@ -212,7 +212,8 @@ final class Engine {
         if (src != null) {
             Lang[] t = src.targets();
             List<Services.Answer> a = all(end, wanted, gReq(q, src.code, t[0], end), gReq(q, src.code, t[1], end));
-            return verb(make(q, src, a.get(0).result, a.get(1).result, Services.GOOGLE, now, spell(a), base(a)), end, wanted);
+            return verb(defined(make(q, src, a.get(0).result, a.get(1).result, Services.GOOGLE, now, spell(a), base(a)), a),
+                    end, wanted);
         }
         // Automatic Latin text: ask for all three at once and keep what fits the detected language.
         // The Persian answer is always needed (it says the language); of the English and German answers only
@@ -234,13 +235,14 @@ final class Engine {
             if (det == null || det == Lang.FA) det = Text.guessLatin(q);
             Lang[] t = det.targets();
             List<Services.Answer> b = all(end, wanted, gReq(q, det.code, t[0], end), gReq(q, det.code, t[1], end));
-            return verb(make(q, det, b.get(0).result, b.get(1).result, Services.GOOGLE, now, spell(b), base(b)), end, wanted);
+            return verb(defined(make(q, det, b.get(0).result, b.get(1).result, Services.GOOGLE, now, spell(b), base(b)), b),
+                    end, wanted);
         }
         Services.Answer fa = a.get(0), other = det == Lang.EN ? a.get(2) : a.get(1);
         if (other == null) throw failed[det == Lang.EN ? 2 : 1];
         Lang[] t = det.targets();
         Services.Answer r0 = t[0] == Lang.FA ? fa : other, r1 = t[1] == Lang.FA ? fa : other;
-        return verb(make(q, det, r0.result, r1.result, Services.GOOGLE, now, spell(a), base(a)), end, wanted);
+        return verb(defined(make(q, det, r0.result, r1.result, Services.GOOGLE, now, spell(a), base(a)), a), end, wanted);
     }
 
     /**
@@ -380,6 +382,12 @@ final class Engine {
     private static String base(List<Services.Answer> answers) {
         for (Services.Answer x : answers) if (x != null && !x.baseForm.isEmpty()) return x.baseForm;
         return "";
+    }
+
+    /** {@code l}, marked when the service explains its word in its dictionary. */
+    private static Lookup defined(Lookup l, List<Services.Answer> answers) {
+        for (Services.Answer x : answers) if (x != null && x.defined) l.define();
+        return l;
     }
 
     /** The first correction any of the answers gives. */

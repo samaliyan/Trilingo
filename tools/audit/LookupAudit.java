@@ -423,6 +423,8 @@ final class LookupAudit {
         String sourceBy = "";
         Lookup instant, service, shown;
         boolean instantReplaced, correctedWord;
+        /** Google explains the typed word in its dictionary. */
+        boolean defined;
         /** A word nothing knows, not translated: the words offered instead (null: a word that is translated). */
         List<String> unknown;
         String failure = "";
@@ -514,6 +516,7 @@ final class LookupAudit {
                 r = engine.translate(query, source, Services.GOOGLE, System.currentTimeMillis());
                 r = firstMeaning(r);
                 final String serviceFix = r.suggestion;
+                rec.defined = r.defined();
                 boolean unknown = prep.split == null && WordCheck.notAWord(r, prep, d.lists);
                 if (unknown) {
                     String word = WordCheck.asTyped(query, prep);
@@ -994,6 +997,7 @@ final class LookupAudit {
         j.field("suggestion", l == null ? null : l.suggestion);
         j.field("chosen_sense", l == null ? null : l.sense);
         j.field("corrected_word", r.correctedWord);
+        j.field("defined", r.defined);
         if (r.unknown != null) j.strings("unknown_word_offers", r.unknown);
         j.key("results");
         lookupResults(j, l);

@@ -45,6 +45,8 @@ final class Services {
         final String suggestion;
         /** Dictionary form of the typed word (habe → haben), or "". */
         String baseForm = "";
+        /** Google explains the typed word in its own dictionary (English or German): a real word. */
+        boolean defined;
         /** Google's dictionary words with the words they translate back to and how common they are (object form only). */
         final List<Entry> entries = new ArrayList<>();
 
@@ -68,7 +70,8 @@ final class Services {
 
     /** @param sl source code or "auto" */
     static String googleUrl(String q, String sl, Lang tl) {
-        return "https://translate.googleapis.com/translate_a/single?client=gtx&dj=1&hl=en&ie=UTF-8&oe=UTF-8"
+        // dt=md: the dictionary's definitions, which only real words have (quokka), see WordCheck
+        return "https://translate.googleapis.com/translate_a/single?client=gtx&dj=1&dt=md&hl=en&ie=UTF-8&oe=UTF-8"
                 + "&sl=" + sl + "&tl=" + tl.code + "&dt=t&dt=bd&dt=qc&q=" + enc(q);
     }
 
@@ -85,6 +88,7 @@ final class Services {
         String src = null, spell = null, base = null;
         List<String> cands = new ArrayList<>();
         List<Entry> entries = new ArrayList<>();
+        List<Object> definitions = null;
         // each dictionary group's base form, with the group's words
         List<String> groupBase = new ArrayList<>();
         List<List<String>> groupTerms = new ArrayList<>();
@@ -134,6 +138,7 @@ final class Services {
                 }
             }
             src = Json.str(m, "src");
+            definitions = Json.arr(m, "definitions");
             spell = Json.str(Json.obj(m, "spell"), "spell_res");
             List<Object> ls = Json.arr(Json.obj(m, "ld_result"), "srclangs");
             if (ls != null) for (Object l : ls) if (Json.str(l) != null) cands.add((String) l);
@@ -165,6 +170,7 @@ final class Services {
                 }
             }
             src = Json.str(Json.at(a, 2));
+            definitions = Json.arr(Json.at(a, 12));
             spell = Json.str(Json.at(Json.arr(Json.at(a, 7)), 1));
         }
         String t = text.toString().trim();
@@ -188,6 +194,7 @@ final class Services {
         }
         Answer ans = new Answer(new Lookup.Result(target, t, senses), src, cands, suggestion(spell));
         ans.baseForm = base == null ? "" : Text.clean(base);
+        ans.defined = definitions != null && !definitions.isEmpty() && ("en".equals(src) || "de".equals(src));
         ans.entries.addAll(entries);
         return ans;
     }

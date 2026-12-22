@@ -8,7 +8,8 @@ import java.util.Locale;
  * Whether a typed word is a word at all. The translation service answers everything: a word it does not know it
  * writes in Persian letters by its sound (isch → ایش, nain → ناین), reads as another word (dange → خطر) or as a
  * language nobody here learns (kumm: Estonian). Such an answer is no meaning. It is told apart by what knows the
- * word: the word lists, the German nouns, the built-in dictionary, and the service's own dictionary entries.
+ * word: the word lists, the German nouns, the built-in dictionary, and the service's own dictionary entries and
+ * definitions.
  * A word none of them has is not translated; the closest words are offered instead.
  */
 final class WordCheck {
@@ -51,7 +52,8 @@ final class WordCheck {
         if (lists.resolver() != null && lists.resolver().offlineBase(q, null, 0) != null) return false;
         boolean listed = Spelling.known(en, q) || Spelling.known(de, q)
                 || lists.nouns() != null && lists.nouns().lookup(q) != null;
-        if (!listed) return !madeVerb(q, de);
+        // a rare real word the lists lack (quokka): the service explains it
+        if (!listed) return !first.defined() && !madeVerb(q, de);
         // listed only far down, typed small, and the answer is just its sound (isch → Ish · ایش)
         return Character.isLowerCase(q.charAt(0)) && !common(en, q) && !common(de, q) && onlySound(first, q, en, de);
     }

@@ -410,6 +410,14 @@ public class LiveAuditTest {
                 "a dictionary entry of the service: it knows the word");
         ok(!WordCheck.notAWord(de("ich kumm", g("I come", null), g("می‌آیم", null)), null, lists), "a phrase is translated as before");
 
+        // a rare real word no list holds: the service explains it in its dictionary (dt=md)
+        String explained = g("quoll", null).replaceFirst("\\{", "{\"definitions\":[{\"pos\":\"noun\",\"entry\":[{\"gloss\":\"x\"}]}],");
+        Lookup quoll = de("quoll", explained, g("واژه", null));
+        ok(quoll.defined(), "definitions: the word is explained");
+        ok(!WordCheck.notAWord(quoll, null, lists), "an explained word is a word");
+        ok(Lookup.fromJson(Json.parse(quoll.toJson())).defined(), "the mark is saved with the lookup");
+        ok(!de("blorp", g("blorp", null), g("واژه", null)).defined(), "no definitions: not marked");
+
         eq("komm", WordCheck.near("kumm", null, "", lists).get(0).word, "kumm: komm offered first");
         boolean ich = false;
         for (Spelling.Candidate c : WordCheck.near("isch", null, "", lists)) ich |= c.word.equals("ich");
