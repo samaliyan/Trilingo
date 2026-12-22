@@ -419,8 +419,9 @@ public final class BubbleActivity extends Activity {
                 r = engine.translate(q, guess, service, System.currentTimeMillis(),
                         () -> g == generation);        // typed on meanwhile: given up, the thread is free for the new text
                 if (prep.split == null && WordCheck.notAWord(r, prep, Lexicon.LISTS)) {
-                    List<Spelling.Candidate> near = WordCheck.near(q, chosen, r.suggestion, Lexicon.LISTS);
-                    String sure = WordCheck.sure(q, near, r.suggestion);
+                    String word = WordCheck.asTyped(q, prep);
+                    List<Spelling.Candidate> near = WordCheck.near(word, chosen, r.suggestion, Lexicon.LISTS);
+                    String sure = WordCheck.sure(word, near, r.suggestion);
                     offered = new ArrayList<>();
                     for (Spelling.Candidate c : near) offered.add(c.word);
                     r = null;
@@ -445,7 +446,7 @@ public final class BubbleActivity extends Activity {
                 if (words != null) {
                     if (first != null) history.remove(first);   // an older version's guess for it
                     if (oldGuess != null) history.remove(oldGuess);
-                    unknown(q, words);
+                    unknown(WordCheck.asTyped(q, prep), words);
                     return;
                 }
                 boolean none = res != null && MainActivity.echoes(res);

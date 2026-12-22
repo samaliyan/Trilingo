@@ -38,7 +38,7 @@ final class WordCheck {
     static boolean notAWord(Lookup first, Resolver.Prepared prep, Lists lists) {
         if (first == null || lists == null || first.source == null || first.source == Lang.FA) return false;
         if (prep != null && (prep.split != null || prep.corrected || prep.number >= 0 || prep.decimal != null)) return false;
-        String q = Text.clean(first.query);
+        String q = asTyped(first.query, prep);
         if (!oneLatinWord(q) || Names.is(q)) return false;
         for (Lookup.Result r : first.results) if (!r.senses.isEmpty()) return false;
         Words en = lists.words(Lang.EN), de = lists.words(Lang.DE);
@@ -54,6 +54,12 @@ final class WordCheck {
         if (!listed) return !madeVerb(q, de);
         // listed only far down, typed small, and the answer is just its sound (isch → Ish · ایش)
         return Character.isLowerCase(q.charAt(0)) && !common(en, q) && !common(de, q) && onlySound(first, q, en, de);
+    }
+
+    /** {@code query} in the case it was typed (the resolver may have capitalised it). */
+    static String asTyped(String query, Resolver.Prepared prep) {
+        String q = Text.clean(query);
+        return prep != null && prep.typed != null && prep.typed.equalsIgnoreCase(q) ? prep.typed : q;
     }
 
     private static boolean oneLatinWord(String q) {

@@ -516,9 +516,10 @@ final class LookupAudit {
                 final String serviceFix = r.suggestion;
                 boolean unknown = prep.split == null && WordCheck.notAWord(r, prep, d.lists);
                 if (unknown) {
-                    List<Spelling.Candidate> offered = WordCheck.near(query, f, serviceFix, d.lists);
+                    String word = WordCheck.asTyped(query, prep);
+                    List<Spelling.Candidate> offered = WordCheck.near(word, f, serviceFix, d.lists);
                     if (umlautHint != null) offered.add(0, new Spelling.Candidate(umlautHint, 0));
-                    String sure = WordCheck.sure(query, offered, serviceFix);
+                    String sure = WordCheck.sure(word, offered, serviceFix);
                     rec.unknown = new ArrayList<>();
                     for (Spelling.Candidate c : offered) rec.unknown.add(c.word);
                     if (sure != null) try {

@@ -31,6 +31,8 @@ final class Resolver {
     static final class Prepared {
         /** The text to translate. */
         String text;
+        /** The text as typed, cleaned (the resolver may capitalise a noun: isch → Isch). */
+        String typed;
         /** Its language when known here (forced, a number, a German compound); null = the service decides. */
         Lang source;
         /** For a number: its value, else -1. */
@@ -73,6 +75,7 @@ final class Resolver {
         Prepared p = new Prepared();
         String q = Text.clean(typed);
         p.text = q;
+        p.typed = q;
         p.source = forced;
         if (Numbers.decimalWords(q, Lang.EN) != null) {
             Lang l = forced != null ? forced : spoken != null ? spoken : Lang.FA;

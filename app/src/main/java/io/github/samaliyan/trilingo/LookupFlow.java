@@ -284,9 +284,10 @@ final class LookupFlow {
                 // letters or another word altogether, never its meaning
                 boolean unknown = prep.split == null && WordCheck.notAWord(res, prep, Lexicon.LISTS);
                 if (unknown && !exact) {
-                    List<Spelling.Candidate> near = WordCheck.near(query, f, serviceFix, Lexicon.LISTS);
+                    String word = WordCheck.asTyped(query, prep);
+                    List<Spelling.Candidate> near = WordCheck.near(word, f, serviceFix, Lexicon.LISTS);
                     if (umlautHint != null) near.add(0, new Spelling.Candidate(umlautHint, 0));
-                    String sure = WordCheck.sure(query, near, serviceFix);
+                    String sure = WordCheck.sure(word, near, serviceFix);
                     none = near;
                     if (sure != null) try {
                         res = engine.translate(sure, f != null ? f : Lexicon.guessLatin(sure), service, System.currentTimeMillis(), wanted);
@@ -382,7 +383,7 @@ final class LookupFlow {
                     if (oldGuess != null) history.remove(oldGuess);
                     List<String> words = new java.util.ArrayList<>();
                     for (Spelling.Candidate c : offered) words.add(c.word);
-                    host.showUnknown(query, words);
+                    host.showUnknown(WordCheck.asTyped(query, prep), words);
                     shownFor = Text.key(q);
                     return;
                 }

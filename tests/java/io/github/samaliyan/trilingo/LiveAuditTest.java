@@ -396,6 +396,10 @@ public class LiveAuditTest {
                 {"dange", "danger"}, {"nich", "not"}, {"scheen", "shee"}, {"gehn", "go"}, {"vrim", "vrim"}})
             ok(WordCheck.notAWord(de(c[0], g(c[1], null), g("واژه", null)), null, lists), c[0] + ": not a word");
         ok(WordCheck.notAWord(de("isch", g("Ish", null), g("ایش", null)), null, lists), "isch: rare in the list and only sounded out");
+        // the app looks up the noun with its capital (Isch): the word typed small counts
+        Resolver.Prepared typed = r.prepare("isch", null, null);
+        eq("Isch", typed.text, "isch: looked up as the noun");
+        ok(WordCheck.notAWord(de(typed.text, g("Ish", null), g("ایش", null)), typed, lists), "isch typed small: not a word");
         // real words: known, a dictionary entry, a German noun the word list lacks, a made verb, a phrase, Persian
         for (String w : new String[]{"komm", "gut", "Haus", "because", "Kondor", "Kobalt", "Sandale", "anräumen"})
             ok(!WordCheck.notAWord(de(w, g("x", null), g("واژه", null)), null, lists), w + ": a word");
