@@ -151,7 +151,7 @@ public final class ClassActivity extends Activity {
     private final Set<String> openThemes = new HashSet<>();
     /** The part of a Lektion page shown: its overview (what to do next), words, grammar, reading, writing. */
     private int part;
-    private static final int OVERVIEW = 0, WORDS = 1, GRAMMAR = 2, READING = 3, WRITING = 4, QUESTIONS = 5;
+    private static final int OVERVIEW = 0, WORDS = 1, GRAMMAR = 2, READING = 3, WRITING = 4, QUESTIONS = 5, NOTES = 6;
     /** The kind of words the Words part shows ({@link ClassPlan#kind}; -1: all). */
     private int wordKind = -1;
     /** The search of the list (the book's words, questions, subjects …): its field, kept while the list is drawn anew. */
@@ -164,6 +164,9 @@ public final class ClassActivity extends Activity {
     private int allY;
     /** Lektionen whose words are all shown on the page of the book by kind ("Show all"). */
     private final Set<Integer> allOpen = new HashSet<>();
+    /** The notes in one place: only of this kind ("": all), and only the ones not ticked yet. */
+    private String noteKind = "";
+    private boolean notesOpen;
     /** How many of each kind the book has (as {@link ClassPlan#everything} finds them), counted once. */
     private int[] allCounts;
     private final Runnable searchNow = this::showFound;
@@ -243,6 +246,8 @@ public final class ClassActivity extends Activity {
             allKind = saved.getInt("allKind", -1);
             if (allKind >= ClassPlan.ALL_KINDS) allKind = -1;
             allY = saved.getInt("allY");
+            noteKind = saved.getString("noteKind", "");
+            notesOpen = saved.getBoolean("notesOpen");
             ArrayList<Integer> ao = saved.getIntegerArrayList("allOpen");
             if (ao != null) allOpen.addAll(ao);
             quizOn = saved.getBoolean("quizOn");
@@ -327,6 +332,8 @@ public final class ClassActivity extends Activity {
         out.putInt("listY", listY);
         out.putInt("allKind", allKind);
         out.putInt("allY", allY);
+        out.putString("noteKind", noteKind);
+        out.putBoolean("notesOpen", notesOpen);
         out.putIntegerArrayList("allOpen", new ArrayList<>(allOpen));
         out.putInt("lektionY", lektionY);
         out.putBoolean("openedAtLektion", openedAtLektion);
@@ -675,7 +682,7 @@ public final class ClassActivity extends Activity {
         List<ClassPlan.Hit> hits = ClassPlan.search(book, q, id -> {
             Grammar.Lesson l = g == null ? null : g.get(id);
             return l == null ? null : l.title(explain);
-        }, max);
+        }, id -> lessonLines(g, id), max);
         if (hits.isEmpty()) {
             TextView none = ui.text(15, ui.sub, Ui.REGULAR);
             none.setText(getString(R.string.class_search_none, q));
@@ -708,6 +715,15 @@ public final class ClassActivity extends Activity {
         }
     }
 
+    /** A grammar lesson's text as the search reads it: the explanation's lines and the rows of its tables. */
+    private List<String> lessonLines(Grammar g, String id) {
+        Grammar.Lesson l = g == null ? null : g.get(id);
+        if (l == null) return java.util.Collections.emptyList();
+        List<String> out = new ArrayList<>(l.body(explain));
+        for (List<String[]> table : l.tables) for (String[] row : table) out.add(String.join(" – ", row));
+        return out;
+    }
+
     private static int foundTitle(int kind) {
         switch (kind) {
             case ClassPlan.HIT_LEKTION: return R.string.class_found_lektionen;
@@ -723,8 +739,8 @@ public final class ClassActivity extends Activity {
     // ------------------------------------------------------------------ the whole book by kind
 
     /** The kinds of the book by kind, in the order the chips show them. */
-    private static final int[] ALL_ORDER = {ClassPlan.ALL_QUESTIONS, ClassPlan.ALL_CAN, ClassPlan.ALL_TIPS,
-            ClassPlan.ALL_GRAMMAR, ClassPlan.ALL_GROUPS, ClassPlan.ALL_DER, ClassPlan.ALL_DIE, ClassPlan.ALL_DAS,
+    private static final int[] ALL_ORDER = {ClassPlan.ALL_TIPS, ClassPlan.ALL_GRAMMAR, ClassPlan.ALL_QUESTIONS, ClassPlan.ALL_CAN,
+            ClassPlan.ALL_GROUPS, ClassPlan.ALL_DER, ClassPlan.ALL_DIE, ClassPlan.ALL_DAS,
             ClassPlan.ALL_PLURALS, ClassPlan.ALL_VERBS, ClassPlan.ALL_PREFIXES, ClassPlan.ALL_PHRASES, ClassPlan.ALL_OTHER};
 
     /** A chip's text: the kind and how many the book has of it ("Questions · 282"). */
@@ -837,6 +853,10 @@ public final class ClassActivity extends Activity {
         Ui.bidi(intro);
         c.addView(intro, Page.full(0, ui.dp(6)));
         Grammar g = Lexicon.grammar();
+        if (what == ClassPlan.ALL_TIPS) {
+            allNotes(c);
+            return;
+        }
         if (what == ClassPlan.ALL_GRAMMAR) {
             LinearLayout list = allList(c);
             for (ClassPlan.Hit h : hits) {
@@ -1008,6 +1028,7 @@ public final class ClassActivity extends Activity {
             case ClassPlan.HIT_GRAMMAR: {
                 Grammar.Lesson l = g == null ? null : g.get(h.text);
                 title = l == null ? h.text : l.title(explain);
+                if (!h.line.isEmpty()) note = lines(ClassPlan.around(h.line, query, 140), where);
                 go = () -> {
                     if (l != null) GrammarViews.open(this, l);
                 };
@@ -1017,10 +1038,10 @@ public final class ClassActivity extends Activity {
                 ClassBook.Prompt pr = null;
                 for (ClassBook.Prompt x : h.kind == ClassPlan.HIT_CAN ? k.can : k.tips) if (x.en.equals(h.text)) pr = x;
                 title = pr == null ? h.text : pr.in(explain);
-                int at = h.kind == ClassPlan.HIT_CAN ? R.id.class_can_box : R.id.class_tips_box;
                 go = () -> {
-                    openAt(k.number, OVERVIEW);
-                    scrollToView(at);
+                    openAt(k.number, h.kind == ClassPlan.HIT_CAN ? OVERVIEW : NOTES);
+                    if (h.kind == ClassPlan.HIT_CAN) scrollToView(R.id.class_can_box);
+                    else scrollToTag(noteTag(h.text));
                 };
                 break;
             }
@@ -1030,9 +1051,15 @@ public final class ClassActivity extends Activity {
         row.setPadding(ui.dp(16), ui.dp(10), ui.dp(16), ui.dp(10));
         row.setMinimumHeight(ui.dp(56));
         row.setBackground(ui.ripple(ui.round(ui.surface, 0), 0));
-        TextView t = ui.text(16, ui.text, Ui.MEDIUM);
-        t.setText(title);
-        Ui.bidi(t);
+        boolean tip = h.kind == ClassPlan.HIT_TIP;         // a text to read, with examples in it: not a title
+        TextView t = ui.text(tip ? 15 : 16, ui.text, tip ? Ui.REGULAR : Ui.MEDIUM);
+        if (tip) {
+            t.setLineSpacing(0, 1.3f);
+            GrammarViews.prose(t, title.toString(), explain, ui.accent);
+        } else {
+            t.setText(title);
+            Ui.bidi(t);
+        }
         row.addView(t);
         if (note != null && !note.isEmpty()) {
             TextView n = ui.text(13, ui.sub, Ui.REGULAR);
@@ -1181,6 +1208,7 @@ public final class ClassActivity extends Activity {
         // the parts of the page, as tabs: a Lektion has over a hundred words, fifteen lessons, stories and tasks
         List<int[]> parts = new ArrayList<>();
         parts.add(new int[]{OVERVIEW, 0});
+        if (!k.tips.isEmpty()) parts.add(new int[]{NOTES, k.tips.size()});
         parts.add(new int[]{WORDS, k.words.size()});
         if (!k.ask.isEmpty()) parts.add(new int[]{QUESTIONS, k.ask.size()});
         if (g != null && !k.grammar.isEmpty()) parts.add(new int[]{GRAMMAR, k.grammar.size()});
@@ -1214,6 +1242,10 @@ public final class ClassActivity extends Activity {
         if (part == WORDS) {
             words(c, k, folder, p);
             groups(c, k, folder);
+            return;
+        }
+        if (part == NOTES) {
+            notes(c, k);
             return;
         }
         if (part == QUESTIONS) {
@@ -1288,20 +1320,13 @@ public final class ClassActivity extends Activity {
             ab.addView(stepRow(getString(after.writingDone ? R.string.class_after_writing_done : R.string.class_after_writing),
                     after.writingDone, v -> showPart(WRITING)), Page.full(0, ui.dp(4)));
         }
+        if (!k.tips.isEmpty()) {
+            int open = ClassPlan.notes(k, "", store.classNotes()).size();
+            ab.addView(stepRow(open == 0 ? getString(R.string.class_after_notes_done)
+                    : getResources().getQuantityString(R.plurals.class_after_notes, open, open), open == 0, v -> showPart(NOTES)), Page.full(0, ui.dp(4)));
+        }
         c.addView(ab, Page.full(0, ui.dp(10)));
         c.addView(actions(k), Page.full(0, ui.dp(6)));
-        if (!k.tips.isEmpty()) {
-            LinearLayout tb = box(ui.surface);
-            tb.setId(R.id.class_tips_box);
-            tb.addView(heading(getString(R.string.class_tips_title)), Page.full(0, ui.dp(6)));
-            for (ClassBook.Prompt t : k.tips) {
-                TextView line = ui.text(15, ui.text, Ui.REGULAR);
-                line.setLineSpacing(0, 1.3f);
-                GrammarViews.prose(line, "•  " + t.in(explain), explain, ui.accent);
-                tb.addView(line, Page.full(ui.dp(4), 0));
-            }
-            c.addView(tb, Page.full(ui.dp(10), 0));
-        }
         footer(c);
     }
 
@@ -1339,8 +1364,13 @@ public final class ClassActivity extends Activity {
 
     /** A can-do row's description and its checked state for TalkBack. */
     private void canState(View row, ClassBook.Prompt x, boolean on) {
-        row.setContentDescription(getString(R.string.class_can_desc, x.in(explain),
-                getString(on ? R.string.class_can_done : R.string.class_can_open)));
+        checkable(row, getString(R.string.class_can_desc, x.in(explain),
+                getString(on ? R.string.class_can_done : R.string.class_can_open)), on);
+    }
+
+    /** A row that is ticked by a tap: what TalkBack says of it, and whether it is ticked. */
+    private static void checkable(View row, String said, boolean on) {
+        row.setContentDescription(said);
         row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
@@ -1353,6 +1383,176 @@ public final class ClassActivity extends Activity {
     /** A can-do line's key in the settings: the Lektion and its English (a line moved in the file keeps its tick). */
     private static String canKey(ClassBook.Lektion k, ClassBook.Prompt x) {
         return k.number + ":" + x.en;
+    }
+
+    // ------------------------------------------------------------------ the notes
+
+    /** The Notes part: every small thing the Lektion teaches, each ticked by the learner once it is known. */
+    private void notes(LinearLayout c, ClassBook.Lektion k) {
+        TextView intro = ui.text(13, ui.sub, Ui.REGULAR);
+        intro.setText(R.string.class_notes_intro);
+        intro.setLineSpacing(0, 1.25f);
+        c.addView(intro, Page.full(ui.dp(2), ui.dp(8)));
+        TextView count = ui.line(13, ui.accent, Ui.MEDIUM);
+        Runnable counted = () -> count.setText(getString(R.string.class_notes_count,
+                k.tips.size() - ClassPlan.notes(k, "", store.classNotes()).size(), k.tips.size()));
+        counted.run();
+        c.addView(count, Page.full(0, ui.dp(8)));
+        LinearLayout b = box(ui.surface);
+        for (ClassBook.Prompt t : k.tips) b.addView(noteRow(k, t, true, counted), Page.full(ui.dp(2), ui.dp(2)));
+        c.addView(b, Page.full());
+    }
+
+    /**
+     * All the notes of the book: how many are ticked, a chip for each kind and one for the open ones only, and the
+     * notes under their Lektion.
+     */
+    private void allNotes(LinearLayout c) {
+        int total = 0, open = 0;
+        Set<String> known = store.classNotes();
+        java.util.Map<String, Integer> of = new java.util.HashMap<>();
+        for (ClassBook.Lektion k : book) {
+            total += k.tips.size();
+            open += ClassPlan.notes(k, "", known).size();
+            for (ClassBook.Prompt t : k.tips) of.merge(t.kind, 1, Integer::sum);
+        }
+        final int all = total;
+        TextView count = ui.line(13, ui.accent, Ui.MEDIUM);
+        count.setText(getString(R.string.class_notes_count, all - open, all));
+        c.addView(count, Page.full(0, ui.dp(6)));
+        ProgressBar bar = bar(all == 0 ? 0 : (all - open) * 100 / all);
+        c.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ui.dp(6)));
+
+        PracticeActivity.Flow kinds = new PracticeActivity.Flow(this, ui.dp(8));
+        List<String> names = new ArrayList<>();
+        names.add("");
+        names.addAll(ClassBook.NOTE_KINDS);
+        for (String kind : names) {
+            boolean on = kind.equals(noteKind);
+            TextView chip = ui.pill(getString(noteKindName(kind), kind.isEmpty() ? all : of.getOrDefault(kind, 0)), on);
+            chip.setSelected(on);
+            chip.setOnClickListener(v -> {
+                if (kind.equals(noteKind)) return;
+                noteKind = kind;
+                draw(true);
+            });
+            kinds.addView(chip, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        c.addView(kinds, Page.full(ui.dp(12), ui.dp(4)));
+        View only = stepRow(getString(R.string.class_notes_open_only), notesOpen, v -> {
+            notesOpen = !notesOpen;
+            draw(true);
+        });
+        checkable(only, getString(R.string.class_notes_open_only), notesOpen);
+        c.addView(only, Page.full(0, ui.dp(4)));
+
+        Runnable counted = () -> {
+            Set<String> now = store.classNotes();
+            int left = 0;
+            for (ClassBook.Lektion k : book) left += ClassPlan.notes(k, "", now).size();
+            count.setText(getString(R.string.class_notes_count, all - left, all));
+            bar.setProgress(all == 0 ? 0 : (all - left) * 100 / all);
+        };
+        boolean any = false;
+        for (ClassBook.Lektion k : book) {
+            List<ClassBook.Prompt> shownHere = ClassPlan.notes(k, noteKind, notesOpen ? known : null);
+            if (shownHere.isEmpty()) continue;
+            any = true;
+            TextView h = ui.text(15, ui.text, Ui.MEDIUM);
+            h.setText(getString(R.string.class_found_in, k.number, k.title) + "  ·  " + shownHere.size());
+            if (android.os.Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+            c.addView(h, Page.full(ui.dp(12), ui.dp(6)));
+            LinearLayout b = box(ui.surface);
+            for (ClassBook.Prompt t : shownHere) b.addView(noteRow(k, t, noteKind.isEmpty(), counted), Page.full(ui.dp(2), ui.dp(2)));
+            c.addView(b, Page.full(0, ui.dp(4)));
+        }
+        if (!any) {
+            TextView none = ui.text(15, ui.sub, Ui.REGULAR);
+            none.setText(R.string.class_notes_none_open);
+            c.addView(none, Page.full(ui.dp(12), 0));
+        }
+    }
+
+    /** A chip's text of a kind of notes, with how many there are ({@link ClassBook#NOTE_KINDS}; "": all). */
+    private static int noteKindName(String kind) {
+        switch (kind) {
+            case "prep": return R.string.class_note_prep;
+            case "grammar": return R.string.class_note_grammar;
+            case "nouns": return R.string.class_note_nouns;
+            case "time": return R.string.class_note_time;
+            case "words": return R.string.class_note_words;
+            case "life": return R.string.class_note_life;
+            default: return R.string.class_kind_all;
+        }
+    }
+
+    /**
+     * A note with its tick: a tap ticks it as known, or opens it again; {@code withKind}: its kind above it.
+     * {@code changed} runs after a tap. The row changes in place, so the page and TalkBack stay where they are.
+     */
+    private View noteRow(ClassBook.Lektion k, ClassBook.Prompt note, boolean withKind, Runnable changed) {
+        String key = ClassPlan.noteKey(k, note), said = note.in(explain);
+        boolean on = store.classNotes().contains(key);
+        LinearLayout r = new LinearLayout(this);
+        r.setTag(noteTag(note.en));
+        r.setMinimumHeight(ui.dp(48));
+        r.setBackground(ui.ripple(null, 12));
+        r.setPadding(0, ui.dp(8), ui.dp(4), ui.dp(8));
+        TextView tick = ui.line(13, ui.onAccent, Ui.MEDIUM);
+        tick.setGravity(Gravity.CENTER);
+        tick.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(ui.dp(24), ui.dp(24));
+        kp.topMargin = ui.dp(1);
+        r.addView(tick, kp);
+        LinearLayout texts = new LinearLayout(this);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        if (withKind && !note.kind.isEmpty()) {
+            TextView kind = ui.line(12, ui.sub, Ui.MEDIUM);
+            kind.setText(noteKindShort(note.kind));
+            texts.addView(kind, Page.full(0, ui.dp(2)));
+        }
+        TextView t = ui.text(15, ui.text, Ui.REGULAR);
+        t.setLineSpacing(0, 1.3f);
+        GrammarViews.prose(t, said, explain, ui.accent);
+        texts.addView(t);
+        LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        tp.leftMargin = ui.dp(12);
+        r.addView(texts, tp);
+        showTick(tick, on);
+        t.setAlpha(on ? 0.6f : 1f);
+        noteState(r, said, on);
+        r.setClickable(true);
+        r.setFocusable(true);
+        r.setOnClickListener(v -> {
+            boolean now = !store.classNotes().contains(key);
+            store.setClassNote(key, now);
+            Feel.tick(v);
+            showTick(tick, now);
+            t.setAlpha(now ? 0.6f : 1f);
+            noteState(r, said, now);
+            changed.run();
+            drawnState = drawnFrom();
+        });
+        return r;
+    }
+
+    private void noteState(View row, String said, boolean on) {
+        checkable(row, getString(R.string.class_can_desc, said, getString(on ? R.string.class_note_known : R.string.class_note_open)), on);
+    }
+
+    private static String noteTag(String en) {
+        return "note:" + en;
+    }
+
+    private static int noteKindShort(String kind) {
+        switch (kind) {
+            case "prep": return R.string.class_note_prep_one;
+            case "grammar": return R.string.class_note_grammar_one;
+            case "nouns": return R.string.class_note_nouns_one;
+            case "time": return R.string.class_note_time_one;
+            case "words": return R.string.class_note_words_one;
+            default: return R.string.class_note_life_one;
+        }
     }
 
     /** The Questions part: each question with its meaning and an answer, both to hear. */
@@ -1400,7 +1600,7 @@ public final class ClassActivity extends Activity {
     /** A tab of the Lektion page: "Overview", "Words  116", "Grammar  15" … (the count in a lighter colour). */
     private TextView partChip(int which, int count) {
         boolean on = which == part;
-        int name = which == WORDS ? R.string.class_part_words : which == QUESTIONS ? R.string.class_part_questions
+        int name = which == NOTES ? R.string.class_part_notes : which == WORDS ? R.string.class_part_words : which == QUESTIONS ? R.string.class_part_questions
                 : which == GRAMMAR ? R.string.class_part_grammar
                 : which == READING ? R.string.class_part_reading : which == WRITING ? R.string.class_part_writing
                 : R.string.class_part_overview;
@@ -1574,9 +1774,13 @@ public final class ClassActivity extends Activity {
     private void showStep(View row, boolean done) {
         LinearLayout r = (LinearLayout) row;
         TextView tick = (TextView) r.getChildAt(0), t = (TextView) r.getChildAt(1);
+        showTick(tick, done);
+        t.setTextColor(done ? ui.sub : ui.text);
+    }
+
+    private void showTick(TextView tick, boolean done) {
         tick.setText(done ? "✓" : "");
         tick.setBackground(done ? ui.roundFull(ui.accent, 12) : ui.outlineFull(ui.surface, ui.line, 12));
-        t.setTextColor(done ? ui.sub : ui.text);
     }
 
     /** A row with an icon, a title, a note and a tick when done (a conversation, a story, a word group). */

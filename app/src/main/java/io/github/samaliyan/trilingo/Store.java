@@ -33,7 +33,8 @@ final class Store {
     private static final String K_HAPTICS = "haptics", K_ONBOARDED = "onboarded", K_BUBBLE = "bubble";
     private static final String K_SORT = "notebookSort", K_MY_LEVEL = "myLevel", K_DICTATION = "dictationLang";
     /** "My class" ({@link ClassActivity}): the Lektion opened last (0: none yet), and whether Home shows its card. */
-    private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard", K_CLASS_CAN = "classCan";
+    private static final String K_CLASS_LEKTION = "classLektion", K_CLASS_CARD = "classCard", K_CLASS_CAN = "classCan",
+            K_CLASS_NOTES = "classNotes";
     /** Keys that describe this phone, not the user's choices: not part of a backup. */
     private static final String K_HISTORY_CODE = "historyCode", K_STALE = "staleLookups";
     /**
@@ -650,6 +651,16 @@ final class Store {
         if (done ? s.add(key) : s.remove(key)) p.edit().putStringSet(K_CLASS_CAN, s).apply();
     }
 
+    /** "My class": the notes the learner ticked as known, by {@link ClassPlan#noteKey}. */
+    java.util.Set<String> classNotes() {
+        return new java.util.HashSet<>(p.getStringSet(K_CLASS_NOTES, new java.util.HashSet<>()));
+    }
+
+    void setClassNote(String key, boolean known) {
+        java.util.Set<String> s = classNotes();
+        if (known ? s.add(key) : s.remove(key)) p.edit().putStringSet(K_CLASS_NOTES, s).apply();
+    }
+
     /** Whether Home shows the "My class" card (once a Lektion was opened); hidden from the card itself. */
     boolean classCard() {
         return p.getBoolean(K_CLASS_CARD, true);
@@ -713,7 +724,7 @@ final class Store {
             case K_VOICE: case K_EXPLAIN: case K_GRAMMAR_LANG: case K_DICTATION: case K_SHOWN: case K_LEARNING:
             case "storyProgress": case "dialogueBest": case "soundStats": case "reviewScope": case K_AUTO_TREE: case K_AUTO_HASH: case K_AUTO_KEPT: case K_AUTO_LAST_NAME:
                 return 's';
-            case "readLessons": case "storiesRead": case K_CLASS_CAN:
+            case "readLessons": case "storiesRead": case K_CLASS_CAN: case K_CLASS_NOTES:
                 return 'S';
             default:
                 return key.startsWith(K_MY_LEVEL) ? 's' : 0;

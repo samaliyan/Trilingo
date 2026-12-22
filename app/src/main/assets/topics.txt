@@ -102,6 +102,7 @@ ninety|neunzig|نود
 hundred|hundert|صد
 thousand|tausend|هزار
 million|die Million|میلیون
+billion|die Milliarde|میلیارد
 
 @fruits|Fruit|Obst|میوه‌ها|plain
 apple|der Apfel|سیب
@@ -506,6 +507,16 @@ open|offen|باز
 closed|geschlossen|بسته
 light|hell|روشن
 dark|dunkel|تاریک
+correct|richtig|درست
+wrong|falsch|غلط
+much|viel|زیاد
+little|wenig|کم
+beautiful|schön|زیبا
+ugly|hässlich|زشت
+warm|warm|گرم
+cold|kalt|سرد
+single|ledig|مجرد
+married|verheiratet|متأهل
 
 @shapes|Shapes|Formen|شکل‌ها|plain
 circle|der Kreis|دایره
@@ -627,50 +638,50 @@ Dari|Dari|دری
 Pashto|Paschtu|پشتو
 
 @capitals|Capitals|Hauptstädte|پایتخت‌ها|plain
-Berlin|Berlin|برلین
-Vienna|Wien|وین
-Bern|Bern|برن
-Tehran|Teheran|تهران
-Kabul|Kabul|کابل
-Ankara|Ankara|آنکارا
-Baghdad|Bagdad|بغداد
-Damascus|Damaskus|دمشق
-Cairo|Kairo|قاهره
-Islamabad|Islamabad|اسلام‌آباد
-Paris|Paris|پاریس
-Rome|Rom|رم
-Madrid|Madrid|مادرید
-Lisbon|Lissabon|لیسبون
-London|London|لندن
-Dublin|Dublin|دوبلین
-Brussels|Brüssel|بروکسل
-Amsterdam|Amsterdam|آمستردام
+Berlin|Berlin|برلین (آلمان)
+Vienna|Wien|وین (اتریش)
+Bern|Bern|برن (سوئیس)
+Tehran|Teheran|تهران (ایران)
+Kabul|Kabul|کابل (افغانستان)
+Ankara|Ankara|آنکارا (ترکیه)
+Baghdad|Bagdad|بغداد (عراق)
+Damascus|Damaskus|دمشق (سوریه)
+Cairo|Kairo|قاهره (مصر)
+Islamabad|Islamabad|اسلام‌آباد (پاکستان)
+Paris|Paris|پاریس (فرانسه)
+Rome|Rom|رم (ایتالیا)
+Madrid|Madrid|مادرید (اسپانیا)
+Lisbon|Lissabon|لیسبون (پرتغال)
+London|London|لندن (انگلستان)
+Dublin|Dublin|دوبلین (ایرلند)
+Brussels|Brüssel|بروکسل (بلژیک)
+Amsterdam|Amsterdam|آمستردام (هلند)
 Luxembourg|Luxemburg|لوکزامبورگ
-Copenhagen|Kopenhagen|کپنهاگ
-Stockholm|Stockholm|استکهلم
-Helsinki|Helsinki|هلسینکی
-Warsaw|Warschau|ورشو
-Prague|Prag|پراگ
-Budapest|Budapest|بوداپست
-Bratislava|Bratislava|براتیسلاوا
-Ljubljana|Ljubljana|لیوبلیانا
-Zagreb|Zagreb|زاگرب
-Bucharest|Bukarest|بخارست
-Sofia|Sofia|صوفیه
-Athens|Athen|آتن
-Nicosia|Nikosia|نیکوزیا
-Valletta|Valletta|والتا
-Tallinn|Tallinn|تالین
-Riga|Riga|ریگا
-Vilnius|Vilnius|ویلنیوس
-Moscow|Moskau|مسکو
-Beijing|Peking|پکن
-Tokyo|Tokio|توکیو
-New Delhi|Neu-Delhi|دهلی نو
-Washington|Washington|واشنگتن
-Ottawa|Ottawa|اتاوا
-Canberra|Canberra|کانبرا
-Brasília|Brasilia|برازیلیا
+Copenhagen|Kopenhagen|کپنهاگ (دانمارک)
+Stockholm|Stockholm|استکهلم (سوئد)
+Helsinki|Helsinki|هلسینکی (فنلاند)
+Warsaw|Warschau|ورشو (لهستان)
+Prague|Prag|پراگ (جمهوری چک)
+Budapest|Budapest|بوداپست (مجارستان)
+Bratislava|Bratislava|براتیسلاوا (اسلواکی)
+Ljubljana|Ljubljana|لیوبلیانا (اسلوونی)
+Zagreb|Zagreb|زاگرب (کرواسی)
+Bucharest|Bukarest|بخارست (رومانی)
+Sofia|Sofia|صوفیه (بلغارستان)
+Athens|Athen|آتن (یونان)
+Nicosia|Nikosia|نیکوزیا (قبرس)
+Valletta|Valletta|والتا (مالت)
+Tallinn|Tallinn|تالین (استونی)
+Riga|Riga|ریگا (لتونی)
+Vilnius|Vilnius|ویلنیوس (لیتوانی)
+Moscow|Moskau|مسکو (روسیه)
+Beijing|Peking|پکن (چین)
+Tokyo|Tokio|توکیو (ژاپن)
+New Delhi|Neu-Delhi|دهلی نو (هند)
+Washington|Washington|واشنگتن (آمریکا)
+Ottawa|Ottawa|اتاوا (کانادا)
+Canberra|Canberra|کانبرا (استرالیا)
+Brasília|Brasilia|برازیلیا (برزیل)
 
 @cities|Cities in German-speaking countries|Städte in Deutschland, Österreich und der Schweiz|شهرهای آلمانی‌زبان|plain
 Hamburg|Hamburg|هامبورگ

@@ -87,7 +87,7 @@ final class GermanVerbs {
      */
     private static final String[] MORE = {
             "gebären|||gebar|geboren|h", "gedeihen|||gedieh|gediehen|s", "genesen|||genas|genesen|s",
-            "hauen|||haute|gehauen|h",
+            "hauen|||haute|gehauen|h", "updaten|||updatete|upgedatet|h",
             "misslingen|||misslang|misslungen|s", "weichen|||wich|gewichen|s",
             // strong verbs the rules made weak (schwingte, geschwingt). erschrecken is the intransitive verb, the
             // common use (ich erschrak, bin erschrocken); "jemanden erschrecken" is weak (erschreckte, hat erschreckt)

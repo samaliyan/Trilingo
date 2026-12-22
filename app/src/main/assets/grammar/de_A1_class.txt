@@ -588,6 +588,8 @@ Dativ بعد از چند فعل پرکاربرد می‌آید: gefallen، schme
 
 gefallen با چیزی صرف می‌شود که از آن خوشمان می‌آید، نه با آدم: Der Film gefällt mir. Die Schuhe gefallen mir. جواب کوتاه: Mir auch! یا Mir nicht.
 
+در گفتار es بعد از فعل به ‎'s‎ کوتاه می‌شود: Mir gefällt's. = Mir gefällt es.
+
 جای ضمیر: ضمیر معمولاً زود در جمله می‌آید و nicht بعد از آن: Ich kenne ihn nicht. در فعل‌های جداشدنی ضمیر داخل قاب است: Ich hole dich ab.
 
 اشتباه رایج: ضمیر فاعلی به‌جای مفعولی: Ich liebe du. → Ich liebe dich.
@@ -612,6 +614,8 @@ Phrases you have known from day one use these pronouns: Wie geht es dir? – Gut
 
 gefallen agrees with the thing you like, not with the person: Der Film gefällt mir. Die Schuhe gefallen mir. Short answers: Mir auch! or Mir nicht.
 
+In speech es after the verb shortens to 's: Mir gefällt's. = Mir gefällt es.
+
 Position: a pronoun usually comes early in the sentence, and nicht after it: Ich kenne ihn nicht. With separable verbs the pronoun is inside the frame: Ich hole dich ab.
 
 Common mistake: a subject pronoun instead of an object pronoun: Ich liebe du. → Ich liebe dich.
@@ -635,6 +639,8 @@ Auch für Sachen, nach dem Genus: der Pullover → ihn, die Tasche → sie, das 
 Feste Ausdrücke: Wie geht es dir? – Gut, danke. Und dir? / Wie geht es Ihnen? – Danke, gut. Und Ihnen?
 
 gefallen richtet sich nach der Sache: Der Film gefällt mir. Die Schuhe gefallen mir. Kurz: Mir auch! / Mir nicht.
+
+Gesprochen wird es nach dem Verb oft zu 's: Mir gefällt's. = Mir gefällt es.
 
 Position: Das Pronomen steht früh, nicht danach: Ich kenne ihn nicht. Trennbare Verben: Ich hole dich ab.
 
@@ -828,7 +834,7 @@ see: de-time-prepositions, de-place-prepositions, de-a1-dativ-prep, de-jobs, de-
 • خیابان → in: in der Goethestraße.
 • پیش کسی، در مطب یا آرایشگاه → bei: bei meiner Oma، beim Arzt، beim Friseur.
 • خانه‌ی خودت → zu Hause.
-• میان دو جا → zwischen … und: zwischen Köln und Bonn.
+• میان دو جا یا دو زمان → zwischen … und: zwischen Köln und Bonn، zwischen März und Mai.
 
 به کجا (Wohin?):
 • شهر و بیشتر کشورها → nach: nach Köln، nach Italien. کشور با حرف تعریف → in با Akkusativ: in die Schweiz، in die Türkei، in den Iran، in die USA.
@@ -896,7 +902,7 @@ Place (Wo?):
 • A street → in: in der Goethestraße.
 • At someone's, at the doctor's or the hairdresser's → bei: bei meiner Oma, beim Arzt, beim Friseur.
 • Your own home → zu Hause.
-• Between two places → zwischen … und: zwischen Köln und Bonn.
+• Between two places or two times → zwischen … und: zwischen Köln und Bonn, zwischen März und Mai.
 
 Where to (Wohin?):
 • A town and most countries → nach: nach Köln, nach Italien. A country with an article → in with the accusative: in die Schweiz, in die Türkei, in den Iran, in die USA.
@@ -955,7 +961,7 @@ Wo?
 • in Köln, in Spanien; in der Schweiz, in der Türkei, im Iran, in den USA.
 • auf Kreta. Hürth ist bei Köln. im Norden.
 • im Büro, in der Küche, in einem Hotel; auf dem Land, auf der Party; am Meer; in den Bergen; in der Goethestraße.
-• bei meiner Oma, beim Arzt. zu Hause. zwischen Köln und Bonn.
+• bei meiner Oma, beim Arzt. zu Hause. zwischen Köln und Bonn, zwischen März und Mai.
 
 Wohin?
 • nach Köln, nach Italien; in die Schweiz, in die Türkei, in den Iran.

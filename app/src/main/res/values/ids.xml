@@ -9,7 +9,6 @@
     <item name="notebook_search" type="id" />
     <item name="class_search" type="id" />
     <item name="class_can_box" type="id" />
-    <item name="class_tips_box" type="id" />
     <item name="text_words_input" type="id" />
     <item name="letter_input" type="id" />
     <item name="bubble_input" type="id" />

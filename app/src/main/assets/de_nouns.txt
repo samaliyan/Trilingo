@@ -2371,7 +2371,7 @@ Armbinde	f:Armbinden
 Armbruch	m:Armbrüche
 Armbrust	f:Armbrüste
 Armbrustschütze	m:Armbrustschützen
-Arme	f:
+Arme	m:Armen;f:Armen
 Armee	f:Armeen
 Armee-Einheit	f:
 Armeebestand	m:Armeebestände
@@ -7251,6 +7251,7 @@ Caldera	f:Calderen
 Caliche	f:
 Call	m:Calls
 Call-Center	n:Call-Center
+Call-Center-Agent	m:Call-Center-Agenten
 Callboy	m:Callboys
 Callcenter	n:Callcenter
 Callgirl	n:Callgirls
@@ -39817,6 +39818,7 @@ Skeptikerin	f:Skeptikerinnen
 Skeptizismus	m:
 Sketch	m:Sketche
 Ski	m:Ski
+Ski alpin	m:
 Skibrille	f:Skibrillen
 Skidoo	n:Skidoos
 Skifahren	n:
@@ -41566,6 +41568,7 @@ Stenose	f:Stenosen
 Stenotypistin	f:Stenotypistinnen
 Stent	m:Stents
 Stenz	m:Stenze
+Step	m:
 Steppdecke	f:Steppdecken
 Steppe	f:Steppen
 Stepper	m:Stepper
@@ -49123,6 +49126,7 @@ Woopie	m:Woopies
 Worcestersoße	f:Worcestersoßen
 Wording	n:Wordings
 Worfler	m:Worfler
+Work-Life-Balance	f:
 Work-out	n:Work-outs
 Workaholic	m:Workaholics
 Workaround	m:Workarounds

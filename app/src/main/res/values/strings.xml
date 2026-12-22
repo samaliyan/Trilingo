@@ -1645,6 +1645,7 @@
     </plurals>
     <string name="class_learn_all_met">All words met ✓</string>
     <string name="class_part_overview">Overview</string>
+    <string name="class_part_notes">Notes</string>
     <string name="class_part_words">Words</string>
     <string name="class_part_grammar">Grammar</string>
     <string name="class_part_reading">Read &amp; talk</string>
@@ -1655,7 +1656,29 @@
     <string name="class_can_done">ticked: you can do it</string>
     <string name="class_can_open">not ticked yet</string>
     <string name="class_can_count">%1$d of %2$d ticked</string>
-    <string name="class_tips_title">Good to know</string>
+    <string name="class_notes_intro">Every small thing this Lektion teaches. Tick a note once you know it.</string>
+    <string name="class_notes_count">%1$d of %2$d notes ticked</string>
+    <string name="class_notes_open_only">Show only the notes not ticked yet</string>
+    <string name="class_notes_none_open">Every note here is ticked.</string>
+    <string name="class_note_known">ticked: you know it</string>
+    <string name="class_note_open">not ticked yet</string>
+    <string name="class_note_prep">um, am, in, bei … · %1$d</string>
+    <string name="class_note_grammar">Grammar and verbs · %1$d</string>
+    <string name="class_note_nouns">Articles and plurals · %1$d</string>
+    <string name="class_note_time">Numbers and time · %1$d</string>
+    <string name="class_note_words">Words and phrases · %1$d</string>
+    <string name="class_note_life">Everyday life and learning · %1$d</string>
+    <string name="class_note_prep_one">um, am, in, bei …</string>
+    <string name="class_note_grammar_one">Grammar and verbs</string>
+    <string name="class_note_nouns_one">Articles and plurals</string>
+    <string name="class_note_time_one">Numbers and time</string>
+    <string name="class_note_words_one">Words and phrases</string>
+    <string name="class_note_life_one">Everyday life and learning</string>
+    <plurals name="class_after_notes">
+        <item quantity="one">Read the notes: %d not ticked yet</item>
+        <item quantity="other">Read the notes: %d not ticked yet</item>
+    </plurals>
+    <string name="class_after_notes_done">All notes ticked</string>
     <string name="class_questions_intro">Questions to ask and answer in this Lektion, each with an answer you can give.</string>
     <string name="class_answer">Answer: %1$s</string>
     <string name="class_kind_all">All · %1$d</string>
@@ -1671,16 +1694,16 @@
     <string name="class_search_more">At most %1$d of each kind are shown: type more to narrow it down.</string>
     <string name="class_found_lektionen">Lektionen</string>
     <string name="class_all_title">Everything in one place</string>
-    <string name="class_all_sub">All the Lektionen together, by kind: every question, every word with der, die or das, every verb with a prefix …</string>
+    <string name="class_all_sub">All the Lektionen together, by kind: every note, every question, every word with der, die or das, every verb with a prefix …</string>
     <string name="class_all_questions">Questions · %1$d</string>
     <string name="class_all_can">What you learn to do · %1$d</string>
-    <string name="class_all_tips">Good to know · %1$d</string>
+    <string name="class_all_tips">Notes · %1$d</string>
     <string name="class_all_grammar">Grammar · %1$d</string>
     <string name="class_all_groups">Word groups · %1$d</string>
     <string name="class_all_prefixes">Verbs with a prefix · %1$d</string>
     <string name="class_all_intro_questions">All %1$d questions of the book, each with an answer you can give. Tap one to practise it in its Lektion.</string>
     <string name="class_all_intro_can">All %1$d things the Lektionen teach you to do.</string>
-    <string name="class_all_intro_tips">All %1$d notes on the words: what goes with what, and what to watch out for.</string>
+    <string name="class_all_intro_tips">All %1$d notes of the book in one place: um with the time, am with the days, which article, which ending … Tick a note once you know it.</string>
     <string name="class_all_intro_grammar">All %1$d grammar lessons of the book, each once, with the Lektionen it is part of.</string>
     <string name="class_all_intro_groups">All %1$d word groups. Tap one to see its words.</string>
     <string name="class_all_intro_words">All %1$d words of this kind, by Lektion.</string>
@@ -1719,7 +1742,7 @@
     <string name="class_found_questions">Questions</string>
     <string name="class_found_words">Words</string>
     <string name="class_found_grammar">Grammar</string>
-    <string name="class_found_tips">Good to know</string>
+    <string name="class_found_tips">Notes</string>
     <string name="class_found_in">Lektion %1$d · %2$s</string>
     <string name="class_lesson_title">Lektion %1$d · new words</string>
     <plurals name="class_learn_next">

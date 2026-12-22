@@ -6494,3 +6494,29 @@ am Morgen	en=phrase:in the morning	fa=phrase:صبح,در صبح
 am Vormittag	en=phrase:in the morning,before noon	fa=phrase:پیش از ظهر,قبل از ظهر
 am Abend	en=phrase:in the evening	fa=phrase:عصر,سر شب
 Wie geht's dir?	en=phrase:How are you?	fa=phrase:حالت چطوره؟,چطوری؟
+hi	en=interjection:hi,hello	fa=interjection:سلام
+Das ist	en=phrase:this is,that is	fa=phrase:این … است,آن … است
+Und die E-Mail-Adresse, bitte?	en=phrase:and the e-mail address please?	fa=phrase:و آدرس ایمیل لطفاً؟
+Und du?	en=phrase:and you?	fa=phrase:و تو؟,تو چی؟
+Und Sie?	en=phrase:and you?	fa=phrase:و شما؟,شما چطور؟
+Yoga machen	en=phrase:do yoga	fa=phrase:یوگا کار کردن
+Wer sind die?	en=phrase:who are they?	fa=phrase:این‌ها کی‌اند؟,این‌ها کی هستند؟
+Wie geht's denn so?	en=phrase:so how are things?	fa=phrase:خب چه خبر؟,اوضاع چطوره؟
+einkaufen gehen	en=phrase:go shopping	fa=phrase:به خرید رفتن,خرید رفتن
+schlafen gehen	en=phrase:go to bed	fa=phrase:به رختخواب رفتن,خوابیدن
+am Mittag	en=phrase:at midday,at noon	fa=phrase:ظهر,سر ظهر
+am Nachmittag	en=phrase:in the afternoon	fa=phrase:بعدازظهر,در بعدازظهر
+sich verabreden	en=verb:arrange to meet,make plans to meet	fa=verb:قرار گذاشتن,با هم قرار گذاشتن
+in Urlaub	en=phrase:on holiday,on vacation	fa=phrase:در تعطیلات,به تعطیلات
+Da war ich noch nie.	en=phrase:I've never been there.	fa=phrase:آنجا هیچ‌وقت نبوده‌ام.
+pro Tag	en=phrase:per day,a day	fa=phrase:در روز,روزی
+pro Monat	en=phrase:per month,a month	fa=phrase:در ماه,ماهی
+pro Jahr	en=phrase:per year,a year	fa=phrase:در سال,سالی
+Wie geht's Ihnen heute?	en=phrase:How are you today?	fa=phrase:امروز حالتان چطور است؟
+Ach, nicht so gut.	en=phrase:Oh, not so good.	fa=phrase:آخ، زیاد خوب نیستم.
+Tabletten nehmen	en=phrase:take tablets	fa=phrase:قرص خوردن
+Das ist Klasse!	en=phrase:That's great!	fa=phrase:عالی است!
+nicht mehr	en=phrase:no longer,not any more	fa=phrase:دیگر نه
+immer wieder	en=phrase:again and again	fa=phrase:بارها,دوباره و دوباره
+Liebe Grüße	en=phrase:Love,Best wishes	fa=phrase:با محبت,قربانت
+Ich freue mich.	en=phrase:I'm glad.	fa=phrase:خوشحالم.

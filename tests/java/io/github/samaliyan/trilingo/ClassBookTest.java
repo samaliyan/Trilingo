@@ -56,7 +56,7 @@ public final class ClassBookTest {
                 "write: خودت را معرفی کن. | Introduce yourself.",
                 "can: گفتن اسم خود | Say your name",
                 "ask: Wie heißt du? | Ich heiße …. | اسمت چیست؟ | What is your name?",
-                "tip: Frau و Herr با نام خانوادگی | Frau and Herr go with the family name"));
+                "tip: Frau و Herr با نام خانوادگی | Frau and Herr go with the family name | words"));
         return l;
     }
 
@@ -241,13 +241,79 @@ public final class ClassBookTest {
         return null;
     }
 
-    /** The Words part's filter (der, die, das, verbs …) and the search of the whole book. */
+    /** The grammar lessons of the app. */
+    static Grammar grammar() throws IOException {
+        File[] files = new File(A + "grammar").listFiles((d, n) -> n.endsWith(".txt"));
+        Arrays.sort(files);
+        List<Grammar.Lesson> all = new ArrayList<>();
+        for (int i = 0; i < files.length; i++) all.addAll(Grammar.parse(new FileInputStream(files[i]), i * 1000));
+        return new Grammar(all);
+    }
+
+    /**
+     * The notes: each has a kind and can be ticked; and "which small word with what": each search finds the note that
+     * teaches it, before the questions, and the grammar lessons with it.
+     */
+    static void notes(List<ClassBook.Lektion> book) throws IOException {
+        Grammar g = grammar();
+        String[][] taught = {{"um", "um acht Uhr"}, {"am", "am Montag"}, {"im", "im Sommer"}, {"bei", "bei Siemens"}, {"als", "als Koch"},
+                {"nach", "nach Hause"}, {"mit", "mit dem Bus"}, {"seit", "seit acht Jahren"}, {"vor", "vor der Arbeit"},
+                {"zwischen", "zwischen Bonn und Köln"}, {"für", "für meinen Hund"}, {"auf", "auf dem Balkon"}, {"denn", "Was kochst du denn"},
+                {"doch", "Das ist doch Reis"}, {"so um", "so um eins"}, {"ab", "ab 80 Euro"}, {"Lieblings", "der Lieblingsfilm"},
+                {"halb", "halb acht"}, {"zu Hause", "zu Hause"}, {"schon", "Es ist schon elf"}};
+        for (String[] x : taught) {
+            List<ClassPlan.Hit> h = ClassPlan.search(book, x[0], id -> g.get(id).title(Lang.EN), id -> g.get(id).body(Lang.EN), ClassPlan.PER_KIND);
+            int at = 0, found = -1, lessons = 0;
+            boolean early = false;
+            for (ClassPlan.Hit y : h) {
+                if (y.kind == ClassPlan.HIT_TIP) {
+                    at++;
+                    if (found < 0 && y.text.contains(x[1])) found = at;
+                } else if (y.kind == ClassPlan.HIT_QUESTION || y.kind == ClassPlan.HIT_CAN) early |= at == 0;
+                if (y.kind == ClassPlan.HIT_GRAMMAR) lessons++;
+            }
+            ok(found > 0, x[0] + ": the note with " + x[1] + " is found (" + at + " notes)");
+            ok(!early, x[0] + ": the notes come before the questions");
+            if (!x[0].equals("so um") && !x[0].equals("Lieblings")) ok(lessons > 0, x[0] + ": a grammar lesson has it");
+        }
+        // a lesson that has the query only in its text says where
+        boolean line = false;
+        for (ClassPlan.Hit y : ClassPlan.search(book, "hunderteins", id -> g.get(id).title(Lang.EN), id -> g.get(id).body(Lang.EN), 5))
+            line |= y.kind == ClassPlan.HIT_GRAMMAR && y.line.contains("hunderteins");
+        ok(line, "hunderteins: the line of the lesson on numbers");
+        eq("short", ClassPlan.around("short", "o", 20), "a short line whole");
+        String cut = ClassPlan.around("one two three four five six seven eight nine ten eleven twelve thirteen", "nine", 30);
+        ok(cut.contains("nine") && cut.startsWith("… ") && cut.endsWith(" …") && cut.length() < 40, "a long line around the word: " + cut);
+        cut = ClassPlan.around("Datum und Uhrzeit am Montag und um acht Uhr abends in der Schule", "um", 24);
+        ok(cut.contains(" um "), "the word itself, not Datum: " + cut);
+        Map<String, Integer> of = new HashMap<>();
+        int n = 0;
+        for (ClassBook.Lektion k : book) for (ClassBook.Prompt t : k.tips) {
+            of.merge(t.kind, 1, Integer::sum);
+            n++;
+        }
+        System.out.println(n + " notes " + of);
+        eq(new HashSet<>(ClassBook.NOTE_KINDS), of.keySet(), "the kinds of notes");
+        ClassBook.Lektion one = book.get(0);
+        Set<String> known = new HashSet<>(Arrays.asList(ClassPlan.noteKey(one, one.tips.get(0))));
+        eq(one.tips.size() - 1, ClassPlan.notes(one, "", known).size(), "a ticked note is not open");
+        eq(one.tips.size(), ClassPlan.notes(one, "", null).size(), "all of them");
+        for (ClassBook.Prompt t : ClassPlan.notes(one, "prep", null)) eq("prep", t.kind, "one kind only");
+        List<String> odd = new ArrayList<>(sample(1));
+        int errors = ClassBook.parse(odd).errors.size();
+        odd.add("tip: a | b | odd");
+        eq(errors + 1, ClassBook.parse(odd).errors.size(), "an unknown kind is an error");
+        odd.set(odd.size() - 1, "can: a | b | prep");
+        eq(errors + 1, ClassBook.parse(odd).errors.size(), "a can-do line has no kind");
+    }
+
     static int count(List<ClassPlan.Hit> hits, int kind) {
         int n = 0;
         for (ClassPlan.Hit h : hits) if (h.kind == kind) n++;
         return n;
     }
 
+    /** The Words part's filter (der, die, das, verbs …) and the search of the whole book. */
     static void kindsAndSearch() throws IOException {
         // word groups: named in Persian and English, each for a theme the words have
         List<String> g = sample(1);
@@ -291,49 +357,54 @@ public final class ClassBookTest {
         try (InputStream in = new FileInputStream(A + ClassBook.FILE)) {
             book = ClassBook.read(in).lektionen;
         }
-        ClassBook.Word w = firstWord(ClassPlan.search(book, "madchen", null, 50));
+        ClassBook.Word w = firstWord(ClassPlan.search(book, "madchen", null, null, 50));
         ok(w != null && w.de.equals("das Mädchen"), "madchen finds das Mädchen, without the umlaut");
-        w = firstWord(ClassPlan.search(book, "Tisch", null, 50));
+        w = firstWord(ClassPlan.search(book, "Tisch", null, null, 50));
         ok(w != null && w.bare().equals("Tisch"), "Tisch first for Tisch, before Tischtennis");
         List<ClassPlan.Hit> h;
-        h = ClassPlan.search(book, "خانواده", null, 50);
+        h = ClassPlan.search(book, "خانواده", null, null, 50);
         ok(count(h, ClassPlan.HIT_WORD) > 0, "Persian finds words: " + count(h, ClassPlan.HIT_WORD));
-        h = ClassPlan.search(book, "e", null, 50);
+        h = ClassPlan.search(book, "e", null, null, 50);
         eq(0, h.size(), "one letter finds nothing");
-        h = ClassPlan.search(book, "a", null, 50);
+        h = ClassPlan.search(book, "a", null, null, 50);
         eq(0, h.size(), "one letter finds nothing (a)");
         ok(!ClassPlan.searchable("a") && !ClassPlan.searchable(" ?! ") && ClassPlan.searchable("ab"), "searchable from two letters");
-        h = ClassPlan.search(book, "en", null, 5);
+        h = ClassPlan.search(book, "en", null, null, 5);
         for (int kind = ClassPlan.HIT_LEKTION; kind <= ClassPlan.HIT_TIP; kind++)
             ok(count(h, kind) <= 6, "at most the number asked for, and one more, of a kind: " + count(h, kind));
         // the very word typed comes first: "ich" the word, not 60 questions and can-do lines with ich in them
-        h = ClassPlan.search(book, "ich", null, ClassPlan.PER_KIND);
+        h = ClassPlan.search(book, "ich", null, null, ClassPlan.PER_KIND);
         ok(h.get(0).kind == ClassPlan.HIT_WORD && h.get(0).word.de.equals("ich"), "ich: the word ich first, not " + h.get(0).kind);
         // the kinds in their order, after a kind with the word itself
-        h = ClassPlan.search(book, "essen", id -> id.equals("de-present-regular") ? "Present tense: regular verbs" : null, 200);
+        h = ClassPlan.search(book, "essen", id -> id.equals("de-present-regular") ? "Present tense: regular verbs" : null, null, 200);
         ok(h.get(0).kind == ClassPlan.HIT_WORD && h.get(0).word.de.equals("essen"), "essen: the word essen first");
         ok(count(h, ClassPlan.HIT_LEKTION) > 0, "essen: the Lektion Essen und Trinken found too");
-        h = ClassPlan.search(book, "um", id -> id.equals("de-time-prepositions") ? "Time prepositions: am, um, im" : null, 50);
+        h = ClassPlan.search(book, "um", id -> id.equals("de-time-prepositions") ? "Time prepositions: am, um, im" : null, null, 50);
         ok(count(h, ClassPlan.HIT_GRAMMAR) > 0, "um: the grammar lesson on am, um and im found");
+        List<Integer> kinds = Arrays.asList(ClassPlan.HIT_LEKTION, ClassPlan.HIT_GROUP, ClassPlan.HIT_WORD, ClassPlan.HIT_TIP,
+                ClassPlan.HIT_GRAMMAR, ClassPlan.HIT_QUESTION, ClassPlan.HIT_CAN);
         for (int i = 1; i < h.size(); i++)
-            if (h.get(i - 1).kind != ClassPlan.HIT_WORD) ok(h.get(i - 1).kind <= h.get(i).kind, "after the word, the kinds in order");
+            if (h.get(i - 1).kind != ClassPlan.HIT_WORD)
+                ok(kinds.indexOf(h.get(i - 1).kind) <= kinds.indexOf(h.get(i).kind), "after the word, the kinds in order");
+        for (ClassPlan.Hit x : h) ok(x.rank % ClassPlan.IN_LESSON < 3, "um is not looked for inside Datum: " + x.text);
+        notes(book);
         // a Persian word typed without its half space, or with a space for it
         String half = null;
         for (ClassBook.Lektion k : book) for (ClassBook.Word x : k.words) if (half == null && x.fa.matches("[^ ،(]+\u200c[^ ،(]+.*")) half = x.fa.split("[ ،(]")[0];
         ok(half != null, "a Persian word with a half space");
         if (half != null) {
-            ok(count(ClassPlan.search(book, half.replace("\u200c", ""), null, 50), ClassPlan.HIT_WORD) > 0, "found without the half space: " + half);
-            ok(count(ClassPlan.search(book, half.replace("\u200c", " "), null, 50), ClassPlan.HIT_WORD) > 0, "found with a space for it: " + half);
+            ok(count(ClassPlan.search(book, half.replace("\u200c", ""), null, null, 50), ClassPlan.HIT_WORD) > 0, "found without the half space: " + half);
+            ok(count(ClassPlan.search(book, half.replace("\u200c", " "), null, null, 50), ClassPlan.HIT_WORD) > 0, "found with a space for it: " + half);
         }
         // ae for ä: Gruesse finds Grüße words, maedchen finds Mädchen
-        w = firstWord(ClassPlan.search(book, "maedchen", null, 50));
+        w = firstWord(ClassPlan.search(book, "maedchen", null, null, 50));
         ok(w != null && w.de.equals("das Mädchen"), "maedchen finds das Mädchen");
         // a word group by its Persian, English or German name, before the words in it
         String[][] groups = {{"آب و هوا", "Wetter"}, {"وسایل نقلیه", "Verkehrsmittel"}, {"weather", "Wetter"},
                 {"روزهای هفته", "Wochentage"}, {"روز های هفته", "Wochentage"}, {"جهت", "Himmelsrichtungen"},
                 {"Verkehrsmittel", "Verkehrsmittel"}, {"means of transport", "Verkehrsmittel"}, {"ماه ها", "Monate"}};
         for (String[] x : groups) {
-            h = ClassPlan.search(book, x[0], null, ClassPlan.PER_KIND);
+            h = ClassPlan.search(book, x[0], null, null, ClassPlan.PER_KIND);
             ClassPlan.Hit first = null;
             for (ClassPlan.Hit y : h) if (first == null && y.kind == ClassPlan.HIT_GROUP) first = y;
             ok(first != null && first.text.equals(x[1]), x[0] + " finds the word group " + x[1]);

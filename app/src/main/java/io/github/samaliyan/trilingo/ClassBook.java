@@ -33,7 +33,7 @@ import java.util.function.Predicate;
  * write: Persian task | English task
  * can: Persian | English                       what the learner can do after the Lektion
  * ask: Wie heißen Sie? | Ich heiße …. | Persian | English   a question to ask, a short answer to it
- * tip: Persian | English                       a note on the Lektion's words
+ * tip: Persian | English | prep                a note and its kind ({@link #NOTE_KINDS})
  * group: sich vorstellen | Persian | English   what a word group (the theme of word lines) is called
  * </pre>
  * Lines starting with {@code #} are comments. A Lektion with a damaged line is left out (and reported), so a slip
@@ -50,6 +50,14 @@ final class ClassBook {
     static final int MIN_WRITING = 1, MAX_WRITING = 2;
     /** Can-do lines, questions and word tips a Lektion has: some, and few enough to read at once. */
     static final int MIN_CAN = 1, MAX_CAN = 14, MIN_ASK = 1, MAX_ASK = 30, MAX_TIPS = 16;
+
+    /**
+     * The kinds of notes, in the order they are shown: which small word (um, am, in, bei …), grammar and verb forms,
+     * articles with plurals and word building, numbers with clock, dates and prices, words and phrases, everyday
+     * life and how to learn.
+     */
+    static final List<String> NOTE_KINDS = Collections.unmodifiableList(
+            java.util.Arrays.asList("prep", "grammar", "nouns", "time", "words", "life"));
 
     private static final String[] ARTICLES = {"der", "die", "das"};
 
@@ -124,10 +132,17 @@ final class ClassBook {
     /** A short writing task for homework, in Persian and English (and a can-do line or a tip, the same way). */
     static final class Prompt {
         final String fa, en;
+        /** A note's kind ({@link #NOTE_KINDS}); "" for the others. */
+        final String kind;
 
         Prompt(String fa, String en) {
+            this(fa, en, "");
+        }
+
+        Prompt(String fa, String en, String kind) {
             this.fa = fa;
             this.en = en;
+            this.kind = kind;
         }
 
         /** The task in the learner's explanation language: Persian, else English. */
@@ -273,11 +288,17 @@ final class ClassBook {
                 case "can":
                 case "tip": {
                     String[] c = value.split("\\|", -1);
-                    if (c.length != 2 || c[0].trim().isEmpty() || c[1].trim().isEmpty()) {
-                        b.bad("line " + line + ": " + key + ": Persian | English");
+                    boolean tip = key.equals("tip");
+                    if (c.length != 2 && !(tip && c.length == 3) || c[0].trim().isEmpty() || c[1].trim().isEmpty()) {
+                        b.bad("line " + line + ": " + key + ": Persian | English" + (tip ? " | kind" : ""));
                         break;
                     }
-                    (key.equals("can") ? b.can : b.tips).add(new Prompt(c[0].trim(), c[1].trim()));
+                    String kind = c.length == 3 ? c[2].trim() : "";
+                    if (c.length == 3 && !NOTE_KINDS.contains(kind)) {
+                        b.bad("line " + line + ": a note's kind is one of " + NOTE_KINDS + ", not " + kind);
+                        break;
+                    }
+                    (tip ? b.tips : b.can).add(new Prompt(c[0].trim(), c[1].trim(), kind));
                     break;
                 }
                 case "group": {
@@ -372,7 +393,10 @@ final class ClassBook {
             Set<String> lines = new HashSet<>();
             for (Prompt c : k.can) if (!lines.add(c.en)) out.add(at + "the can line " + c.en + " is there twice");
             lines.clear();
-            for (Prompt c : k.tips) if (!lines.add(c.en)) out.add(at + "the tip " + c.en + " is there twice");
+            for (Prompt c : k.tips) {
+                if (!lines.add(c.en)) out.add(at + "the tip " + c.en + " is there twice");
+                if (c.kind.isEmpty()) out.add(at + "the tip " + c.en + " has no kind");
+            }
             // every word group has its name in Persian and English, and every name is for a group the words have
             Set<String> themes = new HashSet<>();
             for (Word w : k.words) if (!w.theme.isEmpty()) themes.add(w.theme);

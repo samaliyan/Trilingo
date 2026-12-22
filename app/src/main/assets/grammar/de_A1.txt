@@ -761,7 +761,7 @@ see: de-gender-articles, de-dative, de-prep-accusative, de-pronouns-cases, de-ar
 
 خبر خوب: در Akkusativ فقط اسم‌های مذکر عوض می‌شوند: der → den و ein → einen. اسم‌های مؤنث، خنثی و جمع مثل Nominativ می‌مانند.
 
-فعل‌های زیادی Akkusativ می‌خواهند: haben، brauchen، kaufen، sehen، es gibt.
+فعل‌های زیادی Akkusativ می‌خواهند: haben، brauchen، nehmen، kaufen، sehen، es gibt.
 
 کلمه‌ی پرسشی هم حالت دارد. برای آدم: Wer? (چه کسی؟ فاعل) و Wen? (چه کسی را؟ مفعول). برای چیز: Was? که در هر دو حالت یکی است. با همین سؤال‌ها حالت را پیدا کن:
 • Wer kommt heute? – Der Lehrer. (فاعل → Nominativ)
@@ -789,7 +789,7 @@ In German the role of a noun in the sentence changes its article. These roles ar
 
 Good news: in the accusative only masculine nouns change: der → den, ein → einen. Feminine, neuter and plural stay as in the nominative.
 
-Many verbs take an accusative object: haben, brauchen, kaufen, sehen, es gibt.
+Many verbs take an accusative object: haben, brauchen, nehmen, kaufen, sehen, es gibt.
 
 Question words have cases too. For a person: Wer? (who? – the subject) and Wen? (whom? – the object). For a thing: Was?, the same in both cases. Use these questions to find the case:
 • Wer kommt heute? – Der Lehrer. (subject → nominative)
@@ -887,6 +887,7 @@ see: de-gender-articles, de-word-order-v2, de-article-declension
 
 • kein برای اسمی که بدون حرف تعریف یا با ein/eine می‌آید. در فارسی معمولاً با «ندارم» یا «نیست» ترجمه می‌شود: Ich habe ein Auto → Ich habe kein Auto. kein مثل ein صرف می‌شود: keine، keinen، keinem.
 • nicht برای بقیه‌ی موارد: فعل، صفت، قید، اسم با der/die/das، و اسم خاص: Ich komme nicht. Das ist nicht der Bus.
+• وقتی بعد از ist فقط یک اسم بدون حرف تعریف را اصلاح می‌کنی، nicht می‌آید: Mein Hobby ist nicht Tennis, mein Hobby ist Schach. برای شغل هر دو درست است: Er ist kein Koch. و Er ist nicht Koch, er ist Kellner.
 
 جای nicht: اگر کل جمله منفی است، معمولاً نزدیک آخر جمله می‌آید، ولی قبل از قسمت دوم فعل، قبل از صفت و قبل از حرف اضافه: Ich kann heute nicht kommen. اگر فقط یک بخش منفی است، nicht درست قبل از همان بخش می‌آید.
 
@@ -907,6 +908,7 @@ German has two main negation words:
 
 • kein for nouns without an article or with ein/eine – "no / not a": Ich habe ein Auto → Ich habe kein Auto. It changes like ein: keine, keinen, keinem.
 • nicht for everything else: verbs, adjectives, adverbs, nouns with der/die/das and names: Ich komme nicht. Das ist nicht der Bus.
+• To correct only a noun without an article after ist, use nicht: Mein Hobby ist nicht Tennis, mein Hobby ist Schach. With a job both are right: Er ist kein Koch. and Er ist nicht Koch, er ist Kellner.
 
 Position of nicht: to negate the whole sentence it usually goes near the end, but before the second verb part, before adjectives and before prepositional phrases: Ich kann heute nicht kommen. To negate one part only, put nicht directly before it.
 
@@ -924,6 +926,8 @@ Common mistake: Persian uses a double negative ("I don't understand nothing"), b
 Note: to correct something, use sondern (but rather) after nicht or kein: Das ist nicht mein Auto, sondern sein Auto. Ich trinke keinen Kaffee, sondern Tee.
 --- de
 kein verneint Nomen ohne Artikel oder mit unbestimmtem Artikel (kein Auto, keine Zeit). nicht verneint Verben, Adjektive, Adverbien und Nomen mit bestimmtem Artikel. nicht steht vor dem zweiten Verbteil, vor Adjektiven und vor Präpositionalangaben.
+
+Korrigiert man nach ist nur ein Nomen ohne Artikel, steht nicht: Mein Hobby ist nicht Tennis, mein Hobby ist Schach. Beim Beruf geht beides: Er ist kein Koch. / Er ist nicht Koch, er ist Kellner.
 
 • kein hat im Gegensatz zu ein einen Plural: Ich habe keine Kinder.
 • nichts und nie: Ich verstehe nichts. Er kommt nie pünktlich.
@@ -1528,7 +1532,7 @@ zu برای جاهایی مثل دکتر، کار و بانک هم به کار �
 
 بیشتر جزیره‌ها، به‌خصوص جزیره‌های تعطیلات، با auf می‌آیند، نه با in: Wo? → auf Mallorca، auf Kreta، auf Sylt. ولی جزیره‌ای که خودش یک کشور است مثل کشورهای دیگر با in می‌آید: in Irland، in Japan. برای سفر به جزیره بیشتر nach می‌گوییم: Wir fliegen nach Mallorca. برای Woher?، aus یعنی اهل آنجا (Sie kommt aus Mallorca) و von یعنی برگشتن از آنجا، مثلاً از سفر (Wir kommen gerade von Mallorca zurück).
 
-bei + اسم شهر یعنی «نزدیکِ»: Potsdam liegt bei Berlin (پوتسدام نزدیک برلین است). برای «دور نیست» می‌گوییم nicht weit von: Unser Dorf ist nicht weit von München.
+bei + اسم شهر یعنی «نزدیکِ»: Potsdam liegt bei Berlin (پوتسدام نزدیک برلین است). برای «دور نیست» می‌گوییم nicht weit von: Unser Dorf ist nicht weit von München. bis + شهر یعنی «تا» (آخر مسیر): Der Zug fährt nur bis Innsbruck.
 
 اشتباه رایج: در فارسی «به» برای همه‌ی مقصدهاست، پس برای شهر zu می‌گذارند: Ich fahre zu Berlin → Ich fahre nach Berlin.
 
@@ -1560,7 +1564,7 @@ For buildings and places in town: Wo? → im Kino, Wohin? → ins Kino. The full
 
 Most islands, especially holiday islands, take auf, not in: Wo? → auf Mallorca, auf Kreta, auf Sylt. But an island that is a country takes in like other countries: in Irland, in Japan. For travelling to an island, nach is the usual word: Wir fliegen nach Mallorca. For Woher?, aus means you are from there (Sie kommt aus Mallorca) and von means coming back from there, for example from a trip (Wir kommen gerade von Mallorca zurück).
 
-bei + a town means "near": Potsdam liegt bei Berlin (Potsdam is near Berlin). "Not far from" is nicht weit von: Unser Dorf ist nicht weit von München.
+bei + a town means "near": Potsdam liegt bei Berlin (Potsdam is near Berlin). "Not far from" is nicht weit von: Unser Dorf ist nicht weit von München. bis + a town means "as far as": Der Zug fährt nur bis Innsbruck.
 
 Common mistake: Persian uses one word "be" (to) for every destination, so learners use zu for cities: Ich fahre zu Berlin → Ich fahre nach Berlin.
 
@@ -1580,7 +1584,7 @@ Zu Hause und nach Hause: Ich bin zu Hause (Wo?). Ich gehe nach Hause (Wohin?).
 
 Länder mit Artikel (der Iran, die Türkei, die Schweiz, die USA) stehen mit in statt nach: aus dem Iran, im Iran, in den Iran; in der Türkei, in die Türkei. Gebäude: im Kino (Wo?), ins Kino (Wohin?); mehr dazu bei den Wechselpräpositionen.
 
-Die meisten Inseln, vor allem Urlaubsinseln: Wo? → auf (auf Mallorca, auf Kreta, auf Sylt); Reise: nach Mallorca; Herkunft: aus Mallorca (Sie kommt aus Mallorca); Rückkehr: von Mallorca (Wir kommen gerade von Mallorca zurück). Inselstaaten stehen wie Länder mit in: in Irland, in Japan. bei + Stadt = in der Nähe: Potsdam liegt bei Berlin. Unser Dorf ist nicht weit von München.
+Die meisten Inseln, vor allem Urlaubsinseln: Wo? → auf (auf Mallorca, auf Kreta, auf Sylt); Reise: nach Mallorca; Herkunft: aus Mallorca (Sie kommt aus Mallorca); Rückkehr: von Mallorca (Wir kommen gerade von Mallorca zurück). Inselstaaten stehen wie Länder mit in: in Irland, in Japan. bei + Stadt = in der Nähe: Potsdam liegt bei Berlin. Unser Dorf ist nicht weit von München. bis + Ort: Der Zug fährt nur bis Innsbruck.
 
 Typischer Fehler: zu bei Städten, weil das Persische nur ein Wort für die Richtung hat: Ich fahre zu Berlin → Ich fahre nach Berlin.
 
@@ -1764,7 +1768,7 @@ see: de-time-date, de-plural, de-gender-articles
 صدها و هزارها: hundert، zweihundert، tausend، zweitausend. عددهای بزرگ هم سرهم نوشته می‌شوند: 345 = dreihundertfünfundvierzig. یک میلیون: eine Million.
 
 • eins فقط وقتی تنها می‌شماریم می‌آید. جلوی اسم ein یا eine می‌گوییم: ein Kind، eine Stunde.
-• در عددهای مرکب s آخر eins حذف می‌شود: einundzwanzig، einhundert.
+• در عددهای مرکب s آخر eins حذف می‌شود: einundzwanzig، einhundert؛ ولی اگر eins آخر عدد باشد، s می‌ماند: hunderteins (۱۰۱).
 • بعد از عددهای بزرگ‌تر از یک، اسم جمع می‌آید: zwei Kinder. ولی Euro معمولاً جمع نمی‌گیرد: drei Euro.
 
 قیمت: اول یورو و بعد سنت را می‌گویند و کلمه‌ی Cent معمولاً گفته نمی‌شود: 3,50 € = drei Euro fünfzig، 1,10 € = ein Euro zehn. قیمت کمتر از یک یورو فقط با Cent گفته می‌شود: 0,25 € = fünfundzwanzig Cent. برای پرسیدن قیمت: Was kostet der Kaffee? – Er kostet zwei Euro zwanzig. اگر چیزی که می‌پرسی جمع باشد، فعل هم جمع است: Was kosten die Äpfel?
@@ -1792,7 +1796,7 @@ The key rule: from 21 to 99 the unit comes first, then und, then the ten – all
 Hundreds and thousands: hundert, zweihundert, tausend, zweitausend. Big numbers are also one word: 345 = dreihundertfünfundvierzig. A million: eine Million.
 
 • eins is only used when counting on its own. Before a noun you say ein or eine: ein Kind, eine Stunde.
-• In compound numbers eins loses its s: einundzwanzig, einhundert.
+• In compound numbers eins loses its s: einundzwanzig, einhundert; but at the end of a number the s stays: hunderteins (101).
 • After numbers bigger than one the noun is plural: zwei Kinder. But Euro usually stays singular: drei Euro.
 
 Prices: say the euros first, then the cents; the word Cent is usually left out: 3,50 € = drei Euro fünfzig, 1,10 € = ein Euro zehn. Prices under one euro are said with Cent only: 0,25 € = fünfundzwanzig Cent. To ask the price: Was kostet der Kaffee? – Er kostet zwei Euro zwanzig. If you ask about something plural, the verb is plural too: Was kosten die Äpfel?
@@ -1816,7 +1820,7 @@ Die Zahlen 0 bis 12 lernt man auswendig: null, eins, zwei, drei, vier, fünf, se
 Ab 21 kommt zuerst der Einer, dann und, dann der Zehner, alles in einem Wort: einundzwanzig, fünfundvierzig. Auch große Zahlen schreibt man zusammen: dreihundertfünfundvierzig.
 
 • eins nur beim Zählen; vor Nomen: ein/eine (ein Kind).
-• In zusammengesetzten Zahlen ohne s: einundzwanzig, einhundert.
+• In zusammengesetzten Zahlen ohne s: einundzwanzig, einhundert; am Ende der Zahl bleibt das s: hunderteins (101).
 • Nach Zahlen ab zwei steht der Plural (zwei Kinder), aber: drei Euro.
 
 Preise: erst Euro, dann Cent, das Wort Cent sagt man meist nicht: 3,50 € = drei Euro fünfzig, 1,10 € = ein Euro zehn. Unter einem Euro nur mit Cent: 0,25 € = fünfundzwanzig Cent. Was kostet der Kaffee? – Er kostet zwei Euro zwanzig. Im Plural: Was kosten die Äpfel?
@@ -1979,10 +1983,16 @@ Hinweis: Im Datum steht der Tag vor dem Monat. Die Woche beginnt mit dem Montag;
 --- table
 Uhrzeit | offiziell | umgangssprachlich
 7:00 | sieben Uhr | sieben
+7:05 | sieben Uhr fünf | fünf nach sieben
 7:10 | sieben Uhr zehn | zehn nach sieben
 7:15 | sieben Uhr fünfzehn | Viertel nach sieben
+7:20 | sieben Uhr zwanzig | zwanzig nach sieben
+7:25 | sieben Uhr fünfundzwanzig | fünf vor halb acht
 7:30 | sieben Uhr dreißig | halb acht
+7:35 | sieben Uhr fünfunddreißig | fünf nach halb acht
+7:40 | sieben Uhr vierzig | zwanzig vor acht
 7:45 | sieben Uhr fünfundvierzig | Viertel vor acht
+7:55 | sieben Uhr fünfundfünfzig | fünf vor acht
 19:50 | neunzehn Uhr fünfzig | zehn vor acht
 --- examples
 Wie spät ist es? – Es ist *halb acht*. | ساعت چند است؟ – ساعت هفت و نیم است. | What time is it? – It's half past seven.

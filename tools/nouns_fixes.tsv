@@ -1,6 +1,7 @@
 # Hand fixes to de_nouns.txt, applied by build_data.py after the Wiktionary data, so a rebuild keeps them.
 # Lemma<TAB>gender:plural[;gender:plural]  sets the noun (p: = plural only); Lemma<TAB>-  removes it.
 Angestellte	m:Angestellten;f:Angestellten
+Arme	m:Armen;f:Armen
 Bank	f:Banken;f:Bänke
 Bar	f:Bars;n:Bar
 Basketballspiel	n:Basketballspiele
@@ -8,6 +9,7 @@ Blog	m:Blogs;n:Blogs
 Bähnchen	n:Bähnchen
 Café	n:Cafés
 Call-Center	n:Call-Center
+Call-Center-Agent	m:Call-Center-Agenten
 Campingurlaub	m:Campingurlaube
 Comicheft	n:Comichefte
 E-Mail-Adresse	f:E-Mail-Adressen
@@ -34,7 +36,9 @@ S-Bahn	f:S-Bahnen
 SMS	f:SMS
 Schweiz	f:
 Sie	-
+Ski alpin	m:
 Stadtrundgang	m:Stadtrundgänge
+Step	m:
 T-Shirt	n:T-Shirts
 TV-Studio	n:TV-Studios
 Tennismatch	n:Tennismatchs
@@ -48,4 +52,5 @@ USB-Stick	m:USB-Sticks
 WC	n:WCs
 WG	f:WGs
 Wintertyp	m:Wintertypen
+Work-Life-Balance	f:
 Yogastudio	n:Yogastudios

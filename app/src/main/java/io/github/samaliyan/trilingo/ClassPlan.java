@@ -358,8 +358,13 @@ final class ClassPlan {
         final ClassBook.Question question;
         /** The can-do line, the tip (in English), the grammar lesson's id, the word group's German name (by kind); else "". */
         final String text;
-        /** 0: a field is the query, 1: a word of a field starts with it, 2: it is inside a field. */
+        /**
+         * 0: a field is the query, 1: it is a word of a field, 2: a word of a field starts with it, 3: it is inside a
+         * field; {@link #IN_LESSON} more: only the text of a grammar lesson has it.
+         */
         final int rank;
+        /** The line of a grammar lesson the query is in, when its title does not have it; else "". */
+        String line = "";
 
         Hit(int kind, ClassBook.Lektion lektion, ClassBook.Word word, ClassBook.Question question, String text, int rank) {
             this.kind = kind;
@@ -400,10 +405,11 @@ final class ClassPlan {
     private static final Map<String, String> FOLDED = new java.util.concurrent.ConcurrentHashMap<>();
 
     /**
-     * How well {@code q} (folded) matches the texts: 0 one is it, 1 a word of one starts with it, 2 inside one, -1
-     * none. Also found: the query with ae, oe, ue for ä, ö, ü (Gruesse: Grüße), and the query without its spaces
-     * inside a text without them (a Persian word typed without its half space, or with a space: میخواهم,
-     * روز های هفته), as good a match as the text when it is all of it.
+     * How well {@code q} (folded) matches the texts: 0 one is it, 1 it is a word of one (um in "um acht Uhr"), 2 a
+     * word of one starts with it, 3 inside one, -1 none. Also found: the query with ae, oe, ue for ä, ö, ü
+     * (Gruesse: Grüße), and the query without its spaces inside a text without them (a Persian word
+     * typed without its half space, or with a space: میخواهم, روز های هفته), as good a match as the text when it
+     * is all of it.
      */
     private static int match(String q, String... texts) {
         String umlauts = q.replace("ae", "a").replace("oe", "o").replace("ue", "u");
@@ -416,7 +422,7 @@ final class ClassPlan {
             if (r < 0 && !umlauts.equals(q)) r = rank(umlauts, f);
             if (r < 0 && bare.length() >= 2) {
                 String fb = f.replace(" ", "");
-                r = fb.equals(bare) ? 0 : fb.contains(bare) ? 2 : -1;
+                r = fb.equals(bare) ? 0 : fb.contains(bare) ? 3 : -1;
             }
             if (r >= 0 && (best < 0 || r < best)) best = r;
         }
@@ -424,8 +430,15 @@ final class ClassPlan {
     }
 
     private static int rank(String q, String f) {
-        return f.equals(q) ? 0 : (" " + f).contains(" " + q) ? 1 : f.contains(q) ? 2 : -1;
+        return f.equals(q) ? 0 : (" " + f + " ").contains(" " + q + " ") ? 1 : (" " + f).contains(" " + q) ? 2 : f.contains(q) ? 3 : -1;
     }
+
+    /** Added to the rank of a grammar lesson that has the query only in its text. */
+    static final int IN_LESSON = 4;
+    /** Up to this many letters a query found as a word or its start is not also shown inside words (um: Datum). */
+    private static final int SHORT_QUERY = 3;
+    /** The kinds as a search shows them: the notes and the grammar before the questions and the can-do lines. */
+    private static final int[] FOUND_ORDER = {HIT_LEKTION, HIT_GROUP, HIT_WORD, HIT_TIP, HIT_GRAMMAR, HIT_QUESTION, HIT_CAN};
 
     /** What a search shows of one kind (the Lektionen, the questions, the words …); one more says there are more. */
     static final int PER_KIND = 12;
@@ -437,17 +450,20 @@ final class ClassPlan {
 
     /**
      * What a query finds in the book: the Lektionen whose title or subject has it, the word groups (by their German,
-     * Persian or English name: "Wetter", "آب و هوا", "weather"), the can-do lines, the questions
-     * (and their answers), the words (German, with or without the article, Persian, English), the grammar lessons
-     * ({@code grammarTitle}: a lesson's title, null when unknown) and the tips. The kinds in that order, but a kind
-     * with the very word typed comes first ("ich": the word ich before the questions with ich); in each kind the
-     * better matches first, then the book's order; at most {@code perKind} + 1 of a kind (the one more: there are
-     * more). A query of one letter finds nothing ({@link #searchable}).
+     * Persian or English name: "Wetter", "آب و هوا", "weather"), the words (German, with or without the article,
+     * Persian, English), the notes, the grammar lessons ({@code grammarTitle}: a lesson's title, null when unknown;
+     * {@code grammarText}: its lines, searched when the title does not have the query, null for none), the
+     * questions (and their answers) and the can-do lines. The kinds in that order, but a kind with the very word
+     * typed comes first ("ich": the word ich before the notes with ich); in each kind the better matches first,
+     * then the book's order; a grammar lesson once, at its first Lektion; at most {@code perKind} + 1 of a kind (the
+     * one more: there are more). A query of one letter finds nothing ({@link #searchable}).
      */
-    static List<Hit> search(List<ClassBook.Lektion> book, String query, Function<String, String> grammarTitle, int perKind) {
+    static List<Hit> search(List<ClassBook.Lektion> book, String query, Function<String, String> grammarTitle,
+                            Function<String, List<String>> grammarText, int perKind) {
         List<Hit> out = new ArrayList<>();
         String q = fold(query);
         if (book == null || !searchable(query)) return out;
+        Set<String> lessons = new java.util.HashSet<>();
         for (ClassBook.Lektion k : book) {
             int r = match(q, k.title, k.subjectFa, k.subjectEn);
             if (r >= 0) out.add(new Hit(HIT_LEKTION, k, null, null, "", r));
@@ -468,25 +484,47 @@ final class ClassPlan {
                 if (r >= 0) out.add(new Hit(HIT_WORD, k, w, null, "", r));
             }
             for (String id : k.grammar) {
+                if (!lessons.add(id)) continue;
                 String t = grammarTitle == null ? null : grammarTitle.apply(id);
                 r = t == null ? -1 : match(q, t);
-                if (r >= 0) out.add(new Hit(HIT_GRAMMAR, k, null, null, id, r));
+                String line = "";
+                if (r < 0 && grammarText != null) {
+                    for (String x : grammarText.apply(id)) {
+                        int at = match(q, x);
+                        if (at >= 0 && (r < 0 || at < r)) {
+                            r = at;
+                            line = x;
+                        }
+                    }
+                    if (r >= 0) r += IN_LESSON;
+                }
+                if (r < 0) continue;
+                Hit h = new Hit(HIT_GRAMMAR, k, null, null, id, r);
+                h.line = line;
+                out.add(h);
             }
             for (ClassBook.Prompt c : k.tips) {
                 r = match(q, c.fa, c.en);
                 if (r >= 0) out.add(new Hit(HIT_TIP, k, null, null, c.en, r));
             }
         }
+        // "um" is a word of the notes on the clock, and three letters of Datum and zum: only the first is meant
+        if (q.length() <= SHORT_QUERY) {
+            boolean word = false;
+            for (Hit h : out) word |= h.rank % IN_LESSON < 3;
+            if (word) out.removeIf(h -> h.rank % IN_LESSON == 3);
+        }
         // a kind with the word itself (rank 0) first, then the kinds in order; in a kind the better match, then the
         // book's order (a stable sort keeps it)
-        int[] best = new int[HIT_TIP + 1];
+        int[] best = new int[HIT_TIP + 1], order = new int[HIT_TIP + 1];
         java.util.Arrays.fill(best, 3);
         for (Hit h : out) best[h.kind] = Math.min(best[h.kind], h.rank);
+        for (int i = 0; i < FOUND_ORDER.length; i++) order[FOUND_ORDER[i]] = i;
         List<Hit> sorted = new ArrayList<>(out);
         sorted.sort((a, b) -> {
             int ea = best[a.kind] == 0 ? 0 : 1, eb = best[b.kind] == 0 ? 0 : 1;
             if (ea != eb) return Integer.compare(ea, eb);
-            return a.kind != b.kind ? Integer.compare(a.kind, b.kind) : Integer.compare(a.rank, b.rank);
+            return a.kind != b.kind ? Integer.compare(order[a.kind], order[b.kind]) : Integer.compare(a.rank, b.rank);
         });
         List<Hit> shown = new ArrayList<>();
         int[] count = new int[HIT_TIP + 1];
@@ -621,6 +659,54 @@ final class ClassPlan {
             return s.substring(0, i) + "äöüÄÖÜ".charAt(at) + s.substring(i + 1);
         }
         return s;
+    }
+
+    /** A note's key among the ticked ones: its Lektion and its English (a note moved in the file keeps its tick). */
+    static String noteKey(ClassBook.Lektion k, ClassBook.Prompt note) {
+        return k.number + ":" + note.en;
+    }
+
+    /** The Lektion's notes of one kind ("" or null: all), without the ones in {@code known} (null: with them). */
+    static List<ClassBook.Prompt> notes(ClassBook.Lektion k, String kind, Set<String> known) {
+        List<ClassBook.Prompt> out = new ArrayList<>();
+        for (ClassBook.Prompt t : k.tips) {
+            if (kind != null && !kind.isEmpty() && !kind.equals(t.kind)) continue;
+            if (known == null || !known.contains(noteKey(k, t))) out.add(t);
+        }
+        return out;
+    }
+
+    /**
+     * A long line cut to about {@code max} letters around the first place that has the query (as a search compares
+     * it), at spaces, with … where something is left out; the line as it is when it is short.
+     */
+    static String around(String line, String query, int max) {
+        String s = line.trim();
+        if (s.length() <= max) return s;
+        String q = fold(query);
+        int at = 0, best = 4;
+        for (int i = 0; i < s.length() && best > 0; ) {
+            int end = i;
+            while (end < s.length() && !Character.isWhitespace(s.charAt(end))) end++;
+            String w = fold(s.substring(i, Math.min(s.length(), Math.max(end, i + query.trim().length()))));
+            int r = w.equals(q) ? 0 : w.startsWith(q) ? 1 : w.contains(q) ? 2 : 4;
+            if (r < best) {
+                best = r;
+                at = i;
+            }
+            i = end + 1;
+        }
+        int from = Math.max(0, at - max / 3), to = Math.min(s.length(), from + max);
+        if (to == s.length()) from = Math.max(0, to - max);
+        if (from > 0) {
+            int sp = s.indexOf(' ', from);
+            from = sp < 0 || sp >= at ? from : sp + 1;
+        }
+        if (to < s.length()) {
+            int sp = s.lastIndexOf(' ', to);
+            to = sp <= at + q.length() ? to : sp;
+        }
+        return (from > 0 ? "… " : "") + s.substring(from, to).trim() + (to < s.length() ? " …" : "");
     }
 
     /** In which Lektionen a grammar lesson is ("4, 5, 7"). */

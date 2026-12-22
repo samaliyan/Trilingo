@@ -2339,20 +2339,72 @@ sleep 1
 wait_for "the list again" "^Everything in one place$" 5
 scroll_to "the Lektionen again" "^Lektion 1, .*"
 scroll_top
-# 2.01: "Good to know" of a Lektion: the Persian right to left, each German example on a line of its own
+# 2.02: which small word goes with the time? "um" finds the word, then the notes that teach it, before the questions;
+# a tap opens the Lektion's Notes at that note
+tap "search the book" "^Search the book: a word, a question, a subject$"
+type_text "um"
+sleep 1.5
+if keyboard_up 1; then back; fi
+expect "found: the word um" "^um$"
+scroll_to "found: the notes" "^Notes$"
+scroll_to "the note on um and the clock" ".*um halb neun.*"
+expect_not "no question before the notes" "^Questions$"
+shot 26x_search_um 0.5
+tap "the note on um and the clock" ".*um halb neun.*"
+sleep 1.5
+expect "the Lektion's notes" "^\d+ of \d+ notes ticked$|.*um halb neun.*"
+expect "the note, not ticked yet" ".*um halb neun.*not ticked yet$"
+shot 26x_note_of_um 0.5
+back
+sleep 1
+clear_field
+sleep 1
+wait_for "the list again" "^Everything in one place$" 5
+scroll_to "the Lektionen again" "^Lektion 1, .*"
+scroll_top
+# 2.02: the notes of a Lektion are a part of their own: the Persian right to left, each German example on its line; a
+# tap ticks a note
 tap "Lektion 1" "^Lektion 1, .*"
 sleep 1.5
-scroll_to "Good to know" "^Good to know$"
-adb shell input swipe 540 1500 540 700 600; sleep 1
-shot 26w_good_to_know 1
+tap "Notes part" "^Notes  \d+$"
+sleep 1
+expect "none ticked yet" "^0 of \d+ notes ticked$"
+shot 26w_notes 1
+tap "the first note" ".*\. not ticked yet$"
+sleep 0.5
+expect "one ticked" "^1 of \d+ notes ticked$"
+expect "the note says so" ".*\. ticked: you know it$"
+shot 26w_note_ticked 0.5
 back
 wait_for "back on the list" "^Search the book: a word, a question, a subject$" 5
 scroll_to "the Lektionen again" "^Lektion 1, .*"
 scroll_top
 # 2.00: everything in one place: all the questions of the book, then all the verbs with a prefix
-KINDS_ROW='^(Questions|What you learn to do|Good to know|Grammar|Word groups|der|die|das|Plurals|Verbs|Verbs with a prefix|Phrases|Other) · \d+$'
+KINDS_ROW='^(Questions|What you learn to do|Notes|Grammar|Word groups|der|die|das|Plurals|Verbs|Verbs with a prefix|Phrases|Other) · \d+$'
 scroll_to "everything in one place" "^Everything in one place$"
-scroll_to "all the questions" "^Questions · \d+$"
+# 2.02: all the notes of the book, by kind, and only the ones not ticked yet
+scroll_to "all the notes" "^Notes · \d+$"
+tap "all the notes" "^Notes · \d+$"
+wait_for "the notes of the whole book" "^All \d+ notes of the book in one place.*" 10
+expect "one ticked, of all" "^1 of \d+ notes ticked$"
+expect "under Lektion 1" "^Lektion 1 · .*  ·  \d+$"
+shot 26y_all_notes 0.5
+tap "the small words" "^um, am, in, bei … · \d+$"
+sleep 1
+shot 26y_notes_small_words 0.5
+scroll_down_to "the note on um and the clock" ".*um halb neun.*"
+scroll_top; scroll_top; scroll_top
+tap "only the open ones" "^Show only the notes not ticked yet.*"
+sleep 1
+tap "all the kinds" "^All · \d+$"
+sleep 1
+scroll_to "the notes of Lektion 1 not ticked" ".*\. not ticked yet$"
+expect_not "no ticked note" ".*\. ticked: you know it$"
+shot 26y_notes_open 0.5
+back
+wait_for "back on the list" "^Everything in one place$" 5
+scroll_to "the kinds" "$KINDS_ROW"
+scroll_side_to "all the questions" "^Questions · \d+$" "$KINDS_ROW"
 tap "all the questions" "^Questions · \d+$"
 wait_for "the questions of the whole book" "^All \d+ questions of the book.*" 10
 expect "under Lektion 1" "^Lektion 1 · .*  ·  \d+$"
@@ -2404,8 +2456,8 @@ scroll_top
 scroll_to "one ticked" "^1 of \d+ ticked$"
 scroll_to "before class: learn the new words" "^Learn the new words: \d+ left$"
 left_before=$(grep -oE 'Learn the new words?: [0-9]+ left' "$OUT/.ui.xml" | grep -oE '[0-9]+' | head -1)
-scroll_to "good to know" "^Good to know$"
-shot 26r_lektion_tips 0.5
+scroll_to "after class: the notes" "^Read the notes: \d+ not ticked yet$"
+shot 26r_lektion_notes_step 0.5
 scroll_top
 tap "Words part" "^Words  \d+$"
 sleep 1
