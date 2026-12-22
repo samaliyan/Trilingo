@@ -51,6 +51,18 @@ final class Backfill {
         return changed;
     }
 
+    /**
+     * The learner's own sentences saved before 2.02 have their lesson's title in place of a meaning: it is taken
+     * away and the translation asked for. On the main thread, once the lessons are read.
+     */
+    static void ownSentences(Context context) {
+        Grammar g = Lexicon.grammar();
+        if (g == null) return;
+        java.util.Set<String> titles = new java.util.HashSet<>();
+        for (Grammar.Lesson l : g.all()) for (Lang t : Lang.values()) if (l.title(t) != null) titles.add(l.title(t));
+        if (Store.notebook(context.getApplicationContext()).dropTitles(titles) > 0) start(context);
+    }
+
     /** Call on the main thread (the notebook lives there). */
     static synchronized void start(Context context) {
         // words saved while a run is going are taken by another run right after it

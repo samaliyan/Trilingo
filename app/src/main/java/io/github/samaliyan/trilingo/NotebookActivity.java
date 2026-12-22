@@ -128,70 +128,49 @@ public final class NotebookActivity extends Activity {
         body.setOrientation(LinearLayout.VERTICAL);
         page.content.addView(body, Page.full());
 
-        // the page under an Undo bar (shown after a word is removed), like the main screen's
         page.content.setPadding(page.content.getPaddingLeft(), page.content.getPaddingTop(),
                 page.content.getPaddingRight(), ui.dp(72));      // room for the bar under the last row
-        ((ViewGroup) page.root.getParent()).removeView(page.root);
-        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
-        frame.addView(page.root);
-        frame.addView(buildUndoBar());
-        setContentView(frame);
+        undoBar = new UndoBar(this, ui);
+        // the screen turned while Undo was offered: offered on, for the rest of its time (some seconds at least)
+        Object kept = getLastNonConfigurationInstance();
+        if (kept instanceof Undoable) showUndo((Undoable) kept, Math.max(4000, ((Undoable) kept).left));
     }
 
     // ------------------------------------------------------------------ undo bar
 
-    private LinearLayout undoBar;
-    private TextView undoText;
-    private Runnable undoAction;
-    private final Runnable hideUndo = () -> {
-        if (undoBar != null) undoBar.setVisibility(View.GONE);
-        undoAction = null;
-    };
+    private UndoBar undoBar;
 
-    /** When the Undo bar came up: a tap on it right after is the second tap of a double tap on Remove. */
-    private long undoShownAt;
+    /** Words just removed, while Undo is offered: kept when the screen turns or changes its theme. */
+    private static final class Undoable {
+        final String text;
+        final List<Notebook.Removed> removed;
+        long left;
 
-    private void showUndo(String text, Runnable undo) {
-        undoText.setText(text);
-        undoAction = undo;
-        undoShownAt = android.os.SystemClock.uptimeMillis();
-        undoBar.setVisibility(View.VISIBLE);
-        Feel.appear(undoBar);
-        undoBar.removeCallbacks(hideUndo);
-        undoBar.postDelayed(hideUndo, 8000);
+        Undoable(String text, List<Notebook.Removed> removed) {
+            this.text = text;
+            this.removed = removed;
+        }
     }
 
-    private View buildUndoBar() {
-        undoBar = new LinearLayout(this);
-        undoBar.setGravity(Gravity.CENTER_VERTICAL);
-        undoBar.setPadding(ui.dp(18), ui.dp(4), ui.dp(6), ui.dp(4));
-        undoBar.setMinimumHeight(ui.dp(52));
-        undoBar.setBackground(ui.round(ui.dark ? 0xFFE6E9EE : 0xFF232A33, 14));
-        undoBar.setElevation(ui.dp(6));
-        undoBar.setClickable(true);                   // a tap on its message does not reach the list under it
-        undoText = ui.line(14, ui.dark ? 0xFF12161C : 0xFFF2F4F7, Ui.REGULAR);
-        undoText.setId(R.id.undo_text);
-        undoBar.addView(undoText, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView undo = ui.text(14, ui.dark ? 0xFF2563EB : 0xFF7AB0FF, Ui.MEDIUM);
-        undo.setText(R.string.undo);
-        undo.setId(R.id.undo_button);
-        undo.setGravity(Gravity.CENTER);
-        undo.setMinHeight(ui.dp(44));
-        undo.setPadding(ui.dp(14), 0, ui.dp(14), 0);
-        undo.setBackground(ui.ripple(null, 0));
-        undo.setOnClickListener(v -> {
-            if (android.os.SystemClock.uptimeMillis() - undoShownAt < 500) return;
-            Runnable r = undoAction;
-            hideUndo.run();
-            if (r != null) r.run();
-        });
-        undoBar.addView(undo);
-        undoBar.setVisibility(View.GONE);
-        android.widget.FrameLayout.LayoutParams lp = new android.widget.FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM);
-        lp.setMargins(ui.dp(12), 0, ui.dp(12), ui.dp(12));
-        undoBar.setLayoutParams(lp);
-        return undoBar;
+    private Undoable undoable;
+
+    /** "3 words removed · Undo"; {@code ms}: for how long (0: as usual). */
+    private void showUndo(Undoable u, long ms) {
+        undoable = u;
+        Runnable undo = () -> {
+            undoable = null;
+            if (isFinishing() || isDestroyed()) return;
+            nb.undoRemoveAll(u.removed);
+            render();
+        };
+        if (ms > 0) undoBar.show(u.text, undo, ms);
+        else undoBar.show(u.text, undo);
+    }
+
+    @Override public Object onRetainNonConfigurationInstance() {
+        if (undoable == null || undoBar.left() == 0) return null;
+        undoable.left = undoBar.left();
+        return undoable;
     }
 
     @Override public void onBackPressed() {
@@ -204,7 +183,7 @@ public final class NotebookActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
-        if (undoBar != null) undoBar.removeCallbacks(hideUndo);
+        if (undoBar != null) undoBar.hide();
         Sheet.closeAll(this);
         typing.removeCallbacks(searchRender);
         importGen++;                                   // a read still running finds no screen to show
@@ -561,7 +540,7 @@ public final class NotebookActivity extends Activity {
     private void selectionBar() {
         page.clearFooter();
         if (selected.isEmpty()) return;
-        hideUndo.run();                               // it sat over Move and Remove
+        undoBar.hide();                               // it sat over Move and Remove
         LinearLayout f = page.footer();
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
@@ -604,11 +583,7 @@ public final class NotebookActivity extends Activity {
             List<Notebook.Removed> removed = nb.removeAll(selectedCards(), System.currentTimeMillis());
             selected.clear();
             render();
-            showUndo(getResources().getQuantityString(R.plurals.removed_n, removed.size(), removed.size()), () -> {
-                if (isFinishing() || isDestroyed()) return;
-                nb.undoRemoveAll(removed);
-                render();
-            });
+            showUndo(new Undoable(getResources().getQuantityString(R.plurals.removed_n, removed.size(), removed.size()), removed), 0);
         });
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         rp.leftMargin = ui.dp(10);
@@ -674,11 +649,8 @@ public final class NotebookActivity extends Activity {
             // folder), and not counted again as a new word of today
             Notebook.Removed removed = nb.remove(w.lang, word, System.currentTimeMillis());
             render();
-            showUndo(getString(R.string.removed_word, word), () -> {
-                if (isFinishing() || isDestroyed()) return;
-                nb.undoRemove(removed);
-                render();
-            });
+            if (removed != null)
+                showUndo(new Undoable(getString(R.string.removed_word, word), java.util.Collections.singletonList(removed)), 0);
         });
         actions.addView(remove, sheetGap());
         LinearLayout open = ui.actionPill(Icons.Kind.SEARCH, getString(R.string.open_translate));

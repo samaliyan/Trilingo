@@ -43,6 +43,7 @@ public final class PhrasesActivity extends Activity {
     private String restore;
     /** The search typed, kept while a situation is open and when Android closes the app in the background. */
     private String query = "";
+    private UndoBar undoBar;
     /** Cover: a situation's sentences are hidden behind their meanings until tapped. */
     private boolean cover;
     /** The sentences uncovered (by their text) in the situation open. */
@@ -58,6 +59,7 @@ public final class PhrasesActivity extends Activity {
         getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
                 | android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
         page = new Page(this, ui, getString(R.string.phrases));
+        undoBar = new UndoBar(this, ui);
         restore = saved == null ? null : saved.getString(STATE_SITUATION);
         if (saved != null) query = saved.getString("query", "");
         cover = getPreferences(MODE_PRIVATE).getBoolean("cover", false);
@@ -318,12 +320,25 @@ public final class PhrasesActivity extends Activity {
         ImageButton star = ui.iconButton(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent,
                 getString(saved ? R.string.unsave_word : R.string.save_word));
         star.setOnClickListener(v -> {
-            boolean now = !nb.isSaved(lang, text);
-            if (now) nb.save(lang, text, meaning, folder, System.currentTimeMillis());
-            else nb.unsave(lang, text);
-            star.setImageDrawable(Icons.of(now ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent));
-            star.setContentDescription(getString(now ? R.string.unsave_word : R.string.save_word));
-            if (now) Toast.makeText(this, getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();
+            Runnable update = () -> {
+                boolean on = nb.isSaved(lang, text);
+                star.setImageDrawable(Icons.of(on ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent));
+                star.setContentDescription(getString(on ? R.string.unsave_word : R.string.save_word));
+            };
+            if (!nb.isSaved(lang, text)) {
+                undoBar.hide();
+                nb.save(lang, text, meaning, folder, System.currentTimeMillis());
+                Toast.makeText(this, getString(R.string.saved_to, folder), Toast.LENGTH_SHORT).show();
+            } else {
+                // with Undo: the review progress and the folder come back with it
+                Notebook.Removed removed = nb.remove(lang, text, System.currentTimeMillis());
+                undoBar.show(getString(R.string.sentence_unsaved), () -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    nb.undoRemove(removed);
+                    update.run();
+                });
+            }
+            update.run();
         });
         actions.addView(star, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
         ImageButton copy = ui.iconButton(Icons.Kind.COPY, ui.sub, getString(R.string.copy));

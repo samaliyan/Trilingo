@@ -76,7 +76,13 @@ final class Course {
         boolean visitor;
 
         String key() {
-            return lang.code + "|" + word.toLowerCase(Locale.ROOT);
+            return key(lang, word);
+        }
+
+        /** Case does not count, but for the German words that are two (essen, Essen: {@link SameLetters}). */
+        static String key(Lang l, String word) {
+            String k = word.toLowerCase(Locale.ROOT);
+            return l.code + "|" + (l == Lang.DE && SameLetters.two(word) ? SameLetters.key(l, word) : k);
         }
 
         int mistakeCount() {
@@ -126,7 +132,7 @@ final class Course {
     }
 
     WordState state(Lang l, String word) {
-        return words.get(l.code + "|" + word.toLowerCase(Locale.ROOT));
+        return words.get(WordState.key(l, word));
     }
 
     /** Today's counters start again on a new day. */

@@ -47,15 +47,17 @@ final class ReviewModes {
      */
     static int forCard(int chosen, Notebook.Card c, boolean canSpeak, boolean hasSentence, boolean hasPlural, boolean canHear) {
         int m = chosen;
+        if (sentence(c.word)) return ofSentence(m, c, canSpeak);
+        int h = Math.abs(c.key().hashCode() % 997) + c.reps;
         if (m == MIXED && !c.isNew() && c.reps >= WELL_KNOWN) {
-            int h = Math.abs(c.key().hashCode() % 997) + c.reps;
             if (hasPlural && h % 4 == 0) return PLURAL;
-            if (canHear && h % 5 == 1) return SPEAK;
+            // every seventh time, whatever the way due then: taken from the five ways below by the same count (h % 5),
+            // it would always be the typing that it takes the place of
+            if (canHear && h % 7 == 3) return SPEAK;
         }
         if (m == MIXED) {
             if (c.isNew()) return FLASH;
             int[] all = {REVERSE, TYPE, LISTEN, SENTENCE, FLASH};
-            int h = Math.abs(c.key().hashCode() % 997) + c.reps;
             for (int i = 0; i < all.length; i++) {
                 int x = all[(h + i) % all.length];
                 if (x == LISTEN && !canSpeak || x == SENTENCE && !hasSentence) continue;
@@ -66,6 +68,28 @@ final class ReviewModes {
         if (m == LISTEN && !canSpeak) return TYPE;
         if (m == SENTENCE && !hasSentence) return TYPE;
         return m;
+    }
+
+    /** Words from which on a card is a sentence (or a whole phrase), not a word: "sich die Zähne putzen" is still one. */
+    private static final int SENTENCE_WORDS = 5;
+
+    /** Whether a card is a saved sentence ("Ich gehe heute ins Kino.", "Wie geht's?"), not a word or a short phrase. */
+    static boolean sentence(String word) {
+        String w = Text.clean(word == null ? "" : word);
+        if (!w.contains(" ")) return false;
+        char last = w.charAt(w.length() - 1);
+        return last == '.' || last == '?' || last == '!' || w.split(" ").length >= SENTENCE_WORDS;
+    }
+
+    /**
+     * The way a saved sentence is asked: a card to turn over (from the sentence, or from its meaning), or heard and
+     * written. Never typed or said from its meaning: many sentences would be right, and only one is accepted.
+     */
+    private static int ofSentence(int chosen, Notebook.Card c, boolean canSpeak) {
+        if (chosen == LISTEN) return canSpeak ? LISTEN : FLASH;
+        if (chosen == REVERSE || chosen == TYPE) return REVERSE;
+        if (chosen != MIXED || c.isNew() || !canSpeak) return FLASH;
+        return (Math.abs(c.key().hashCode() % 997) + c.reps) % 3 == 0 ? LISTEN : FLASH;
     }
 
     /** True for the modes in which the answer is typed. */
@@ -151,15 +175,32 @@ final class ReviewModes {
         return article != null ? article + " " + e : e;
     }
 
-    /** A typed plural: "Häuser" or "die Häuser" (the plural article is die; another one is wrong). */
-    static Dictation.Result checkPlural(String plural, String typed) {
-        String t = typed == null ? "" : typed.trim();
+    /**
+     * A typed plural of {@code noun}: "Häuser" or "die Häuser" (the plural article is die; another one is wrong),
+     * judged as in the plural drill ({@link PluralDrill#check}): the singular again is wrong (Lampe for Lampen), a
+     * second plural is right (Kontos beside Konten). One wrong letter inside a longer plural is a slip; one in its
+     * ending is not (Tischen for Tische).
+     */
+    static Dictation.Result checkPlural(String noun, String plural, String typed) {
+        String t = Text.clean(typed == null ? "" : typed);
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?i)^(der|die|das)\\s+(.+)$").matcher(t);
+        boolean die = true;
         if (m.matches()) {
-            if (!m.group(1).equalsIgnoreCase("die")) return new Dictation.Result(Dictation.Grade.WRONG, "", Dictation.missed(plural, m.group(2)));
+            die = m.group(1).equalsIgnoreCase("die");
             t = m.group(2);
         }
-        return Dictation.check(plural, t, Lang.DE);
+        boolean[] missed = Dictation.missed(plural, t);
+        String singular = SentenceFinder.stripArticle(Text.clean(noun), Lang.DE);
+        int v = die ? PluralDrill.check(t, new PluralDrill.Item(singular, "", plural)) : PluralDrill.WRONG;
+        if (v == PluralDrill.RIGHT) return new Dictation.Result(Dictation.Grade.RIGHT, "", new boolean[plural.length()]);
+        if (v == PluralDrill.ALMOST)
+            return new Dictation.Result(Dictation.Grade.ALMOST, t.equalsIgnoreCase(plural) ? Dictation.NOTE_CAPITAL : Dictation.NOTE_UMLAUT, missed);
+        if (die && !t.equalsIgnoreCase(singular)) {
+            Dictation.Result r = Dictation.check(plural, t, Lang.DE);
+            String end = plural.substring(Math.max(0, plural.length() - 2));
+            if (r.grade == Dictation.Grade.ALMOST && t.toLowerCase(Locale.ROOT).endsWith(end.toLowerCase(Locale.ROOT))) return r;
+        }
+        return new Dictation.Result(Dictation.Grade.WRONG, "", missed);
     }
 
     /**

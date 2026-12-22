@@ -44,8 +44,9 @@ final class Notebook {
             return key(lang, word);
         }
 
+        /** Case does not count ("tisch" is Tisch), but for the German words that are two (essen, Essen). */
         static String key(Lang l, String w) {
-            return l.code + "|" + Text.key(w);
+            return l.code + "|" + SameLetters.key(l, w);
         }
 
         boolean isNew() {
@@ -446,6 +447,21 @@ final class Notebook {
     }
 
     /** Saved words that still have no translation. */
+    /**
+     * Saved sentences whose meaning is only the title of the lesson they were written in (as versions before 2.02
+     * saved them): the title is taken away, so that they get their translation (Backfill). Returns how many.
+     */
+    int dropTitles(java.util.Collection<String> titles) {
+        int n = 0;
+        for (Card c : cards.values()) {
+            if (!c.saved || !ReviewModes.sentence(c.word) || !titles.contains(c.back)) continue;
+            c.back = "";
+            n++;
+        }
+        if (n > 0) save();
+        return n;
+    }
+
     List<Card> withoutBack() {
         List<Card> out = new ArrayList<>();
         for (Card c : cards.values()) if (c.saved && c.back.isEmpty()) out.add(c);
@@ -788,7 +804,9 @@ final class Notebook {
             c.stability = Fsrs.initStability(g);
             c.difficulty = Fsrs.initDifficulty(g);
         } else {
-            double days = c.last > 0 ? Math.max(0, (now - c.last) / (double) DAY) : c.interval;
+            // whole days of the calendar, as the schedule counts them: a word answered at 20:00 and again the next
+            // morning was remembered over a night, though not over 24 hours
+            double days = c.last > 0 ? Math.max(0, Progress.day(now) - Progress.day(c.last)) : c.interval;
             c.stability = c.last > 0 && days < 1 ? Fsrs.sameDayStability(c.stability, g)
                     : Fsrs.nextStability(c.difficulty, c.stability, days, g);
             c.difficulty = Fsrs.nextDifficulty(c.difficulty, g);
@@ -807,13 +825,63 @@ final class Notebook {
         c.reps++;
     }
 
-    void answer(Card c, int answer, long now) {
-        double was = c.interval;
+    /** What {@link #answer} did to a card, so that {@link #undoAnswer} puts back exactly that. */
+    static final class Answered {
+        final Card card;
+        private final Card before;
+        private final boolean right, learned, joined;
+        private final long at;
+
+        private Answered(Card card, Card before, boolean right, boolean learned, boolean joined, long at) {
+            this.card = card;
+            this.before = before;
+            this.right = right;
+            this.learned = learned;
+            this.joined = joined;
+            this.at = at;
+        }
+    }
+
+    Answered answer(Card c, int answer, long now) {
+        Card before = copy(c);
         grade(c, answer, now);
+        boolean right = answer != AGAIN, learned = before.interval < 21 && c.interval >= 21;
         progress.add(now, Progress.REVIEWS, 1);
-        if (answer != AGAIN) progress.add(now, Progress.REVIEWS_RIGHT, 1);
-        if (was < 21 && c.interval >= 21) progress.add(now, Progress.LEARNED, 1);
-        if (!cards.containsKey(c.key())) cards.put(c.key(), c);       // a recent word's first review
+        if (right) progress.add(now, Progress.REVIEWS_RIGHT, 1);
+        if (learned) progress.add(now, Progress.LEARNED, 1);
+        boolean joined = !cards.containsKey(c.key());
+        if (joined) cards.put(c.key(), c);                            // a recent word's first review
+        save();
+        return new Answered(c, before, right, learned, joined, now);
+    }
+
+    /**
+     * Takes back an answer (a tap on the wrong button): the card's schedule and the day's counts are as they were
+     * before it. False when the card was answered again meanwhile (on the widget): that answer stands.
+     */
+    boolean undoAnswer(Answered a) {
+        if (a == null || a.card.last != a.at) return false;
+        Card c = a.card, b = a.before;
+        c.interval = b.interval;
+        c.reps = b.reps;
+        c.lapses = b.lapses;
+        c.stability = b.stability;
+        c.difficulty = b.difficulty;
+        c.last = b.last;
+        c.due = b.due;
+        // a recent word that got its card with this answer (and was not saved since) had none before
+        if (a.joined && !c.saved && cards.get(c.key()) == c) cards.remove(c.key());
+        progress.add(a.at, Progress.REVIEWS, -1);
+        if (a.right) progress.add(a.at, Progress.REVIEWS_RIGHT, -1);
+        if (a.learned) progress.add(a.at, Progress.LEARNED, -1);
+        save();
+        return true;
+    }
+
+    /** Takes back a {@link #practiced} answer. */
+    void undoPracticed(boolean right, long at) {
+        progress.add(at, Progress.PRACTICE, -1);
+        if (right) progress.add(at, Progress.PRACTICE_RIGHT, -1);
         save();
     }
 

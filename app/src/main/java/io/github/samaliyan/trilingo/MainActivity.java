@@ -247,6 +247,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             if (isDestroyed() || input == null) return;
             // a lookup kept from before under a wrong language ("put on" as German) is not shown again
             history.dropMisdetected(Lexicon.words(Lang.EN), Lexicon.words(Lang.DE));
+            Backfill.ownSentences(this);
             // the home page drawn before the lists were there (opened from the widget or the tile, the app not
             // yet running) is drawn again with what needs them: the word of the day, the recent words' levels
             if (shown == null && Text.clean(input.getText().toString()).isEmpty()) showRecent();
@@ -3029,13 +3030,36 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         });
 
         SwipeRow swipe = new SwipeRow(this, ui, row);
-        Runnable toggleSave = () -> {
-            boolean now = !nb.isSaved(l.source, word);
-            if (now) nb.save(l.source, word, Notebook.summary(l), "", System.currentTimeMillis());
-            else nb.unsave(l.source, word);
-            mark.setVisibility(now ? View.VISIBLE : View.GONE);
-            if (now) Feel.pop(mark);
-            Toast.makeText(this, now ? R.string.word_saved : R.string.word_unsaved, Toast.LENGTH_SHORT).show();
+        Runnable[] toggleSave = {null};
+        // the swipe says what it does now: a saved word is taken off the saved words by it
+        Runnable update = () -> {
+            boolean saved = nb.isSaved(l.source, word);
+            mark.setVisibility(saved ? View.VISIBLE : View.GONE);
+            swipe.onRight(saved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, getString(saved ? R.string.unsave_word : R.string.save_word),
+                    saved ? ui.sub : ui.accent, () -> {
+                        toggleSave[0].run();
+                        return false;
+                    });
+        };
+        toggleSave[0] = () -> {
+            if (!nb.isSaved(l.source, word)) {
+                hideUndo.run();                              // an Undo of taking this word off: it is saved again
+                nb.save(l.source, word, Notebook.summary(l), "", System.currentTimeMillis());
+                update.run();
+                Feel.pop(mark);
+                Toast.makeText(this, R.string.word_saved, Toast.LENGTH_SHORT).show();
+            } else {
+                // its folder, the meaning written for it and its review progress come back with Undo
+                Notebook.Removed was = nb.remove(l.source, word, System.currentTimeMillis());
+                update.run();
+                showUndo(getString(R.string.word_unsaved), () -> {
+                    nb.undoRemove(was);
+                    if (row.isAttachedToWindow()) update.run();
+                    else if (Text.clean(input.getText().toString()).isEmpty()) showRecent();
+                    WidgetProvider.updateAll(this);
+                });
+            }
+            WidgetProvider.updateAll(this);
         };
         Runnable remove = () -> {
             int index = history.items().indexOf(l);
@@ -3051,10 +3075,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
                 if (Text.clean(input.getText().toString()).isEmpty()) showRecent();
             });
         };
-        if (canSave) swipe.onRight(Icons.Kind.STAR, getString(R.string.save_word), ui.accent, () -> {
-            toggleSave.run();
-            return false;
-        });
+        if (canSave) update.run();
         swipe.onLeft(Icons.Kind.CLOSE, getString(R.string.remove), ui.danger, () -> {
             remove.run();
             return true;
@@ -3067,7 +3088,7 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
             new AlertDialog.Builder(this, ui.dialogTheme())
                     .setTitle(l.query)
                     .setItems(names.toArray(new String[0]), (d, i) -> {
-                        if (canSave && i == 0) toggleSave.run();
+                        if (canSave && i == 0) toggleSave[0].run();
                         else remove.run();
                     })
                     .show();
@@ -3075,16 +3096,17 @@ public final class MainActivity extends Activity implements DetailSheets.Host {
         });
         // the same actions for screen readers
         row.setContentDescription(l.query + ". " + s.getText());
-        accessibilityActions(row, canSave, toggleSave, remove);
+        accessibilityActions(row, canSave, () -> nb.isSaved(l.source, word), () -> toggleSave[0].run(), remove);
         return swipe;
     }
 
-    /** Custom accessibility actions ("Save word", "Remove"), so the swipes are not the only way. */
-    private void accessibilityActions(View row, boolean canSave, Runnable save, Runnable remove) {
+    /** Custom accessibility actions ("Save word" or "Remove from saved words", "Remove"), so the swipes are not the only way. */
+    private void accessibilityActions(View row, boolean canSave, java.util.function.BooleanSupplier saved, Runnable save, Runnable remove) {
         row.setAccessibilityDelegate(new View.AccessibilityDelegate() {
             @Override public void onInitializeAccessibilityNodeInfo(View host, android.view.accessibility.AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
-                if (canSave) info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.action_save, getString(R.string.save_word)));
+                if (canSave) info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.action_save,
+                        getString(saved.getAsBoolean() ? R.string.unsave_word : R.string.save_word)));
                 info.addAction(new android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction(R.id.action_remove, getString(R.string.remove)));
             }
 

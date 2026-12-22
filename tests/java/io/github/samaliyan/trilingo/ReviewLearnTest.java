@@ -255,11 +255,11 @@ public class ReviewLearnTest {
         eq("Häuser", ReviewModes.pluralOf("Haus", N), "plural");
         eq(null, ReviewModes.pluralOf("Mädchen", N), "the same in the plural");
         eq(null, ReviewModes.pluralOf("Leute", N), "plural only");
-        eq(Dictation.Grade.RIGHT, ReviewModes.checkPlural("Häuser", "die Häuser").grade, "die Häuser");
-        eq(Dictation.Grade.RIGHT, ReviewModes.checkPlural("Häuser", "Häuser").grade, "Häuser");
-        eq(Dictation.Grade.WRONG, ReviewModes.checkPlural("Häuser", "das Häuser").grade, "das Häuser");
-        eq(Dictation.Grade.ALMOST, ReviewModes.checkPlural("Häuser", "Hauser").grade, "umlaut left out");
-        eq(Dictation.Grade.WRONG, ReviewModes.checkPlural("Häuser", "Hause").grade, "wrong plural");
+        eq(Dictation.Grade.RIGHT, ReviewModes.checkPlural("Haus", "Häuser", "die Häuser").grade, "die Häuser");
+        eq(Dictation.Grade.RIGHT, ReviewModes.checkPlural("Haus", "Häuser", "Häuser").grade, "Häuser");
+        eq(Dictation.Grade.WRONG, ReviewModes.checkPlural("Haus", "Häuser", "das Häuser").grade, "das Häuser");
+        eq(Dictation.Grade.ALMOST, ReviewModes.checkPlural("Haus", "Häuser", "Hauser").grade, "umlaut left out");
+        eq(Dictation.Grade.WRONG, ReviewModes.checkPlural("Haus", "Häuser", "Hause").grade, "wrong plural");
     }
 
     static void contrast() {

@@ -103,6 +103,10 @@ final class Lexicon {
                     resolver = r;
                     Polish.persianWords = fa;
                     Engine.polish = new Polish(enDict, deDict, en, de, nouns);
+                    OtherWord.english = enDict;
+                    OtherWord.german = deDict;
+                    OtherWord.englishWords = en;
+                    OtherWord.germanWords = de;
                 } catch (RuntimeException e) {
                     // a damaged list: the app goes on without it, and no screen waits for it forever
                 }

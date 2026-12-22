@@ -80,10 +80,10 @@ final class WordQuiz {
         List<String> seen = new ArrayList<>();
         for (Item it : pool) {
             if (out.size() >= n) break;
-            if (it.lang == Lang.FA || seen.contains(it.lang.code + Text.key(it.word))) continue;
+            if (it.lang == Lang.FA || seen.contains(Notebook.Card.key(it.lang, it.word))) continue;
             Question q = question(kind, it);
             if (q == null) continue;
-            seen.add(it.lang.code + Text.key(it.word));
+            seen.add(Notebook.Card.key(it.lang, it.word));
             out.add(q);
         }
         return out;
@@ -173,7 +173,8 @@ final class WordQuiz {
             String n = norm(q.lang, a);
             // a slip in the noun, not in its article: "den Tisch" for "der Tisch" is one letter off, and wrong
             if (!sameArticle(q.lang, n, t)) continue;
-            if (n.length() >= 4 && Spelling.distance(q.lang, t, n, 1.0) <= 1.0) return ALMOST;
+            // another word is no slip either: Kirsche for Kirche
+            if (n.length() >= 4 && Spelling.distance(q.lang, t, n, 1.0) <= 1.0) return OtherWord.is(q.lang, a, typed) ? WRONG : ALMOST;
         }
         return WRONG;
     }
@@ -216,6 +217,7 @@ final class WordQuiz {
         int best = WRONG;
         for (String g : guesses) {
             String h = norm(q.lang, g);
+            if (otherArticle(q, h)) continue;            // "die Tisch" is not der Tisch, though the noun is in it
             for (String a : q.accepted) {
                 String n = norm(q.lang, a);
                 // the recogniser often adds words around it ("das ist Tisch"): the word in it counts
@@ -225,6 +227,28 @@ final class WordQuiz {
             }
         }
         return best;
+    }
+
+    /**
+     * Whether a German noun is only heard with another article than its own ("die Tisch" for der Tisch). Without one,
+     * or with another word before it ("ein Tisch", "mit dem Tisch"), nothing is said about its article.
+     */
+    private static boolean otherArticle(Question q, String heard) {
+        if (q.lang != Lang.DE) return false;
+        for (String a : q.accepted) {
+            java.util.regex.Matcher own = java.util.regex.Pattern.compile("^((?:der|die|das)(?:/(?:der|die|das))*) (\\S+)$").matcher(norm(q.lang, a));
+            if (!own.matches()) continue;
+            java.util.List<String> right = java.util.Arrays.asList(own.group(1).split("/"));
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("(?<= )(der|die|das) " + java.util.regex.Pattern.quote(own.group(2)) + "(?= )")
+                    .matcher(" " + heard + " ");
+            boolean other = false;
+            while (m.find()) {
+                if (right.contains(m.group(1))) return false;
+                other = true;
+            }
+            if (other) return true;
+        }
+        return false;
     }
 
     /** Case, punctuation and extra spaces do not count; ae/oe/ue/ss are as good as ä/ö/ü/ß. */

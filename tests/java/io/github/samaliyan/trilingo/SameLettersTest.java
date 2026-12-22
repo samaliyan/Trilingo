@@ -205,10 +205,11 @@ public final class SameLettersTest {
         eq(null, nb2.get(Lang.DE, "leben"), "the noun's card left the verb's letters");
         eq("life", nb2.get(Lang.DE, "das Leben").back, "and went to its article");
         nb2.save(Lang.DE, "leben", "to live", "", now + 1);
-        nb2.save(Lang.DE, "Leben", "life again", "", now + 2);   // saved again from the dictionary: on the verb's card
-        eq("Leben", nb2.get(Lang.DE, "leben").word, "the verb's card was taken by the noun");
+        nb2.save(Lang.DE, "Leben", "life again", "", now + 2);   // saved again from the dictionary: a card of its own
+        eq("to live", nb2.get(Lang.DE, "leben").back, "the verb's card is not taken by the noun");
         ClassPlan.tidyShared(nb2, r.lektionen);
-        eq(null, nb2.get(Lang.DE, "leben"), "tidied: the noun's card moved");
+        eq(null, nb2.get(Lang.DE, "Leben"), "tidied: the noun's card moved to its article");
+        eq("leben", nb2.get(Lang.DE, "leben").word, "the verb's stayed");
         ok(nb2.get(Lang.DE, "das Leben").saved, "the noun stays saved");
         ok(ClassPlan.makeRoom(nb2, r.lektionen, noun), "the noun: room");
         Notebook nb3 = new Notebook(new File(dir, "nb3.json"));

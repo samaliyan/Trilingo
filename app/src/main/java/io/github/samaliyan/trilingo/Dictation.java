@@ -48,9 +48,25 @@ final class Dictation {
         }
         if (lang == Lang.DE && umlautsWritten(e).equalsIgnoreCase(umlautsWritten(t))) return new Result(Grade.ALMOST, NOTE_UMLAUT, missed);
         // one small typo in a longer word or sentence
-        if (e.length() >= 6 && distance(e.toLowerCase(Locale.ROOT), t.toLowerCase(Locale.ROOT)) == 1)
-            return new Result(Grade.ALMOST, NOTE_TYPO, missed);
+        if (slip(e, t, lang)) return new Result(Grade.ALMOST, NOTE_TYPO, missed);
         return new Result(Grade.WRONG, "", missed);
+    }
+
+    /**
+     * One wrong letter in a word of six letters or more, or in a sentence. A German noun's article is not counted
+     * in the length and must be right (der Fisch for der Tisch, den Tisch for der Tisch are wrong), and another
+     * word is no slip (Kirsche for Kirche: {@link OtherWord}).
+     */
+    private static boolean slip(String e, String t, Lang lang) {
+        String a = e.toLowerCase(Locale.ROOT), b = t.toLowerCase(Locale.ROOT);
+        if (distance(a, b) != 1) return false;
+        if (lang == Lang.DE && a.matches("(der|die|das) \\S+")) {
+            if (!b.startsWith(a.substring(0, 4))) return false;
+            a = a.substring(4);
+            b = b.substring(4);
+        }
+        if (a.length() < 6) return false;
+        return a.indexOf(' ') >= 0 || !OtherWord.is(lang, a, b);
     }
 
     /** Without punctuation and extra spaces, apostrophes unified. */

@@ -36,7 +36,9 @@ final class History {
     Lookup find(String q, Lang forced) {
         String k = Text.key(q);
         for (Lookup l : items) {
-            if (Text.key(l.query).equals(k) && (forced == null || l.source == forced)) return l;
+            if (Text.key(l.query).equals(k) && (forced == null || l.source == forced)
+                    // "Essen" is not the lookup of "essen"
+                    && SameLetters.key(l.source, l.query).equals(SameLetters.key(l.source, q))) return l;
         }
         return null;
     }

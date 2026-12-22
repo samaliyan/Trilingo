@@ -81,6 +81,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
     private long cameraAt;
     /** Counts {@link #read} calls: only the latest one's picture is shown. */
     private int readGeneration;
+    private UndoBar undoBar;
     /**
      * When any scan screen last opened the camera: a screen that is closed deletes the photo only when no
      * other one has opened the camera since (its new photo is on the way into the same file).
@@ -98,6 +99,7 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         engine = new Engine(Engine.NET);
         engine.fallback = OnDevice::translate;      // no service answers: translated on the phone, if its models are there
         page = new Page(this, ui, getString(R.string.scan_text));
+        undoBar = new UndoBar(this, ui);
         Lexicon.load(this, null);
         Content.load(this, null);            // "Explain this letter" for official mail
         try {
@@ -711,7 +713,9 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
         say.setOnClickListener(v -> speak(word, src));
         say.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
         head.addView(say, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
-        ImageButton star = ui.iconButton(nb.isSaved(src, word) ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent, getString(R.string.save_word));
+        boolean isSaved = nb.isSaved(src, word);
+        ImageButton star = ui.iconButton(isSaved ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent,
+                getString(isSaved ? R.string.unsave_word : R.string.save_word));
         star.setEnabled(false);
         star.setPadding(ui.dp(14), ui.dp(14), ui.dp(14), ui.dp(14));   // 48dp, its icon as large as before
         head.addView(star, new LinearLayout.LayoutParams(ui.dp(48), ui.dp(48)));
@@ -748,19 +752,31 @@ public final class ScanActivity extends Activity implements TextToSpeech.OnInitL
             res.setTextColor(ui.text);
             Ui.bidi(res);
             star.setEnabled(true);
+            Runnable update = () -> {
+                boolean on = nb.isSaved(found.source, found.query);
+                star.setImageDrawable(Icons.of(on ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent));
+                star.setContentDescription(getString(on ? R.string.unsave_word : R.string.save_word));
+                photoView.recolor();
+                WidgetProvider.updateAll(this);
+            };
             star.setOnClickListener(v -> {
-                boolean on = !nb.isSaved(found.source, found.query);
-                if (on) {
+                if (!nb.isSaved(found.source, found.query)) {
+                    undoBar.hide();
                     Notebook.Card saved = nb.save(found.source, found.query, Notebook.summary(found), "", System.currentTimeMillis());
                     // the sentence it stood in comes on the back of its review card (its translation is not at
                     // hand: none is asked for, as for words saved from a text)
                     if (saved != null && saved.example.isEmpty() && !sentence.isEmpty()) nb.setExample(saved, sentence, "");
-                } else nb.unsave(found.source, found.query);
-                star.setImageDrawable(Icons.of(on ? Icons.Kind.STAR_ON : Icons.Kind.STAR, ui.accent));
-                Toast.makeText(this, on ? getString(R.string.scan_saved, found.query) : getString(R.string.removed_word, found.query),
-                        Toast.LENGTH_SHORT).show();
-                photoView.recolor();
-                WidgetProvider.updateAll(this);
+                    Toast.makeText(this, getString(R.string.scan_saved, found.query), Toast.LENGTH_SHORT).show();
+                } else {
+                    // with Undo: the folder, the learner's own meaning and the review progress come back with it
+                    Notebook.Removed removed = nb.remove(found.source, found.query, System.currentTimeMillis());
+                    undoBar.show(getString(R.string.removed_word, found.query), () -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        nb.undoRemove(removed);
+                        update.run();
+                    });
+                }
+                update.run();
             });
             // opens the word on the main screen: all its meanings, examples and grammar
             TextView open = ui.pill(getString(R.string.scan_open_word), false);

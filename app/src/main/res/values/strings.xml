@@ -659,6 +659,10 @@
     <string name="review_think">Do you know what it means?</string>
     <string name="show_answer">Show answer</string>
     <string name="review_how">How well did you know it?</string>
+    <string name="review_how_meaning">And the meaning – how well did you know it?</string>
+    <string name="review_undo">Undo the last answer</string>
+    <string name="review_undone">The last answer is undone</string>
+    <string name="review_extra_note">Extra practice: the next review stays on its day</string>
     <string name="again">Again</string>
     <string name="good">Good</string>
     <string name="easy">Easy</string>
@@ -667,6 +671,7 @@
     <string name="review_too_easy">Too easy · %1$s</string>
     <string name="review_again_instead">Again · %1$s</string>
     <string name="review_count_right">Count it as right · %1$s</string>
+    <string name="review_count_right_extra">Count it as right</string>
     <string name="new_word">new</string>
     <string name="review_nothing">Nothing to review right now</string>
     <plurals name="reviewed_n">

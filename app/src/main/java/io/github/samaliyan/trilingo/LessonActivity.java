@@ -1700,7 +1700,7 @@ public final class LessonActivity extends Activity {
         });
     }
 
-    /** "Save to my words": the learner's own sentence, with the lesson's title on the back, for Review. */
+    /** "Save to my words": the learner's own sentence, for Review; its translation is asked for ({@link Backfill}). */
     private void saveSentence(LinearLayout results, String sentence) {
         Notebook nb = Store.notebook(this);
         boolean was = nb.isSaved(lesson.lang, sentence);
@@ -1708,7 +1708,8 @@ public final class LessonActivity extends Activity {
         save.setEnabled(!was);
         save.setOnClickListener(v -> {
             if (nb.isSaved(lesson.lang, sentence)) return;
-            nb.save(lesson.lang, sentence, lesson.title(store.explainLang()), "", System.currentTimeMillis());
+            nb.save(lesson.lang, sentence, "", "", System.currentTimeMillis());
+            Backfill.start(this);
             save.setText(R.string.lesson_now_you_saved);
             save.setEnabled(false);
             android.widget.Toast.makeText(this, R.string.saved_to_review, android.widget.Toast.LENGTH_SHORT).show();

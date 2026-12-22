@@ -728,8 +728,8 @@ public final class ClassPlanTest {
         twice.add(k.words.get(7));
         eq(8, ClassPlan.toLearn(twice, w -> ClassPlan.NEW, w -> false).size(), "a word twice is to learn once");
 
-        // a noun and a verb spelled alike: the noun met in Learn (from the dictionary, without its article)
-        // holds the letters, so the verb is not counted as a word the lesson can teach (it would skip it)
+        // a noun and a verb spelled alike: the noun met in Learn (from the dictionary, without its article) and the
+        // verb have a place each (SameLetters), so the verb is still a word the lesson can teach
         ClassBook.Lektion two = ClassBook.parse(Arrays.asList("== 1 | A | a | a", "word: das Leben | زندگی | life | -",
                 "word: leben | زندگی کردن | to live", "word: hallo | سلام | hello")).lektionen.get(0);
         ClassBook.Word noun = two.words.get(0), verb = two.words.get(1);
@@ -737,11 +737,11 @@ public final class ClassPlanTest {
         Course c2 = new Course(null);
         c2.adopt(Lang.DE, "Leben", "das Leben", "life", true, false);
         java.util.function.Predicate<ClassBook.Word> taken = w -> ClassPlan.taken(c2, w);
-        ok(taken.test(verb) && !taken.test(noun), "the verb's letters are taken by the noun, the noun's are not");
+        ok(!taken.test(verb) && !taken.test(noun), "neither takes the other's letters");
         // the noun is learning now (met as "Leben"), the other two not met
         List<ClassBook.Word> left = ClassPlan.toLearn(two.words, w -> w == noun ? ClassPlan.LEARNING : ClassPlan.NEW, taken);
-        eq(1, left.size(), "to learn: only hallo (the noun is being learned, the verb's letters are taken)");
-        ok(!left.contains(verb) && !left.contains(noun), "to learn: neither the verb nor the noun");
+        eq(2, left.size(), "to learn: hallo and the verb (the noun is being learned)");
+        ok(left.contains(verb) && !left.contains(noun), "to learn: the verb, not the noun");
         ok(ClassPlan.toLearn(two.words, w -> ClassPlan.NEW, taken).contains(noun), "a noun not met yet is to learn");
         List<Course.Entry> entries = new ArrayList<>();
         for (ClassBook.Word w : left) entries.add(ClassPlan.entry(w, !w.article().isEmpty(), false));

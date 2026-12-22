@@ -1028,11 +1028,19 @@ if [ -n "$(nfind "Type the word mode" "^Type the word$")" ]; then
   tap "Skip the retyping" "^Skip$"
   sleep 1
   # 1.96: a judged answer has one Continue (its grade), and a line to change it
-  scroll_to "Continue (Again)" "^Continue, .*"
-  expect "count it as right" "^Count it as right · .*"
+  # 2.02: extra practice (nothing due) has no date on its answers
+  scroll_to "Continue (Again)" "^Continue(, .*)?$"
+  expect "count it as right" "^Count it as right( · .*)?$"
   shot 03z7d_review_continue 1
-  tap "Continue" "^Continue, .*"
+  tap "Continue" "^Continue(, .*)?$"
   sleep 1
+  # 2.02: the last answer can be taken back: the card is asked again, then answered as before
+  wait_for "Undo the last answer" "^Undo the last answer$" 5
+  tap "Undo the last answer" "^Undo the last answer$"
+  sleep 1
+  expect_not "Undo, after it was used" "^Undo the last answer$"
+  shot 03z7e_review_undone 1
+  wait_for "asked once more" "^(Type the word|Type it with der, die or das)$" 5
   # back to word → meaning cards (the choice is kept for next time)
   tap "Review options" "^Review options$"
   wait_for "options sheet, once more" "^Way to review$" 5
@@ -1044,15 +1052,17 @@ fi
 if [ -n "$(nfind "Show answer")" ]; then
   tap "Show answer"
   shot 03z8_review_back 1
-  tap "Good" "^Good, .*"
+  tap "Good" "^Good(, .*)?$"
   sleep 1
   log "ok: reviewed one card"
 elif [ -n "$(nfind "article chip" "^der$")" ]; then
-  # 1.96: a German noun's flashcard: the article chip answers at once
+  # 1.96: a German noun's flashcard: the article chip answers at once; 2.02: the learner then says how well the
+  # meaning was known (the article alone says nothing about it)
   tap "der chip" "^der$"
   shot 03z8_review_back 1
-  scroll_to "Continue" "^Continue, .*"
-  tap "Continue" "^Continue, .*"
+  expect "the meaning is asked for too" "^And the meaning – how well did you know it\?$"
+  scroll_to "Good" "^Good(, .*)?$"
+  tap "Good" "^Good(, .*)?$"
   sleep 1
   log "ok: reviewed one card (article)"
 else
@@ -1630,6 +1640,15 @@ into_reach "Gift" || true
 P=$(nfind "Gift")
 if [ -n "$P" ]; then set -- $P; adb shell input swipe 150 $2 950 $2 250; sleep 1.2; fi
 shot 10c_swiped_saved 0.3
+# 2.02: the same swipe on a saved word takes it off the saved words, with Undo (its progress would be lost)
+sleep 2
+into_reach "Gift" || true
+P=$(nfind "Gift")
+if [ -n "$P" ]; then set -- $P; adb shell input swipe 150 $2 950 $2 250; sleep 1.2; fi
+expect "swiped again: off the saved words" "^Removed from saved words$"
+tap "Undo" "(?i)^undo$"
+sleep 1
+expect_not "the bar, after Undo" "^Removed from saved words$"
 scroll_to "house"
 tap "house"
 shot 11_from_history 1
@@ -2507,7 +2526,7 @@ PY
     fi
     # the grade row is under the card: to the bottom, then the grade
     adb shell input swipe 540 1600 540 400 200; adb shell input swipe 540 1600 540 400 200; sleep 0.5
-    p=$(nfind grade "^(Good|Continue), .*"); [ -z "$p" ] && p=$(nfind right "^Count it as right · .*")
+    p=$(nfind grade "^(Good|Continue)(, .*)?$"); [ -z "$p" ] && p=$(nfind right "^Count it as right( · .*)?$")
     [ -n "$p" ] && adb shell input tap $p
     sleep 0.8
   done

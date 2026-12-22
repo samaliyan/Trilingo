@@ -15,7 +15,7 @@ import android.graphics.drawable.Drawable;
 final class Icons {
     private Icons() { }
 
-    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE, SUNRISE }
+    enum Kind { BACK, CLOSE, SETTINGS, COPY, SPEAK, PASTE, SEARCH, SHARE, EXAMPLES, TABLE, FAMILY, BOOK, CHEVRON, MIC, PLAY, PAUSE, STAR, STAR_ON, CAMERA, CHECK, CARDS, FOLDER, PLUS, PEN, EAR, LIST, SORT, BUBBLE, CHART, BELL, PERSON, GLOBE, SUNRISE, UNDO }
 
     static Drawable of(Kind kind, int color) {
         return new IconDrawable(kind, color);
@@ -253,6 +253,18 @@ final class Icons {
                     path.moveTo(4.5f, 20.5f);
                     path.cubicTo(4.5f, 16, 8, 13.5f, 12, 13.5f);
                     path.cubicTo(16, 13.5f, 19.5f, 16, 19.5f, 20.5f);
+                    c.drawPath(path, stroke);
+                    break;
+                case UNDO:
+                    // an arrow turning back
+                    path.moveTo(9, 4.5f);
+                    path.lineTo(4.5f, 9);
+                    path.lineTo(9, 13.5f);
+                    path.moveTo(4.5f, 9);
+                    path.lineTo(14.5f, 9);
+                    path.cubicTo(18, 9, 20, 11.2f, 20, 14.2f);
+                    path.cubicTo(20, 17.3f, 18, 19.5f, 14.5f, 19.5f);
+                    path.lineTo(9.5f, 19.5f);
                     c.drawPath(path, stroke);
                     break;
                 case SUNRISE:

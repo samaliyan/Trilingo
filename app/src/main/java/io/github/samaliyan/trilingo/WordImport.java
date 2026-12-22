@@ -276,7 +276,8 @@ final class WordImport {
                 r.skip(line, TOO_LONG);
                 continue;
             }
-            String key = (lang == null ? "" : lang.code) + "|" + Text.key(word);
+            // a word without a language may be German: "essen" and "Essen" are both kept
+            String key = (lang == null ? "" : lang.code) + "|" + SameLetters.key(lang == null ? Lang.DE : lang, word);
             if (!seen.add(key)) {
                 r.skip(line, DUPLICATE);
                 continue;
@@ -597,11 +598,12 @@ final class WordImport {
         for (Map.Entry<String, List<Row>> e : groups.entrySet()) {
             List<String> words = new ArrayList<>();
             Map<String, String> backs = new HashMap<>();
+            final Lang l = langs.get(e.getKey());
             for (Row r : e.getValue()) {
                 words.add(r.word);
-                backs.putIfAbsent(Text.key(r.word), r.meaning);
+                backs.putIfAbsent(SameLetters.key(l, r.word), r.meaning);
             }
-            added += nb.saveAll(langs.get(e.getKey()), words, w -> backs.getOrDefault(Text.key(w), ""),
+            added += nb.saveAll(l, words, w -> backs.getOrDefault(SameLetters.key(l, w), ""),
                     folders.get(e.getKey()), t, false);
             t -= words.size();                         // keeps the file's order among "newest first"
         }

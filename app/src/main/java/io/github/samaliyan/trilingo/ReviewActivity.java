@@ -39,10 +39,7 @@ public final class ReviewActivity extends Activity {
     private boolean frontCounted;
     /** A card's front is on the screen (a new way to review asks it anew); false on its back, the end, a drill. */
     private boolean onFront;
-    /**
-     * Nothing on this card to count as right: "I don't know" (no word was given) or a wrong der, die or das
-     * (the article check is exact).
-     */
+    /** Nothing on this card to count as right: "I don't know" (no word was given). */
     private boolean nothingToCount;
     /** When Show answer or the grades were put in the footer (uptime): a tap sooner is a double tap's second. */
     private long footerAt;
@@ -83,6 +80,11 @@ public final class ReviewActivity extends Activity {
         page = new Page(this, ui, getString(R.string.review));
         android.widget.ImageButton opts = ui.iconButton(Icons.Kind.SETTINGS, ui.text, getString(R.string.review_options));
         opts.setOnClickListener(Ui.once(v -> options()));
+        undoButton = ui.iconButton(Icons.Kind.UNDO, ui.text, getString(R.string.review_undo));
+        undoButton.setTooltipText(getString(R.string.review_undo));
+        undoButton.setVisibility(View.GONE);
+        undoButton.setOnClickListener(v -> undo());
+        page.action(undoButton);
         page.action(opts);
         Speech.warmUp(this);        // the app-wide voice (one engine, so voices of two screens do not overlap)
         // opened by the reminder's "Review now": its notification has done its work
@@ -273,10 +275,15 @@ public final class ReviewActivity extends Activity {
         fronts = 0;
         missed.clear();
         drill = null;
+        noUndo();
+        extra.clear();
         long now = System.currentTimeMillis();
         queue.addAll(hardOnly() ? nb.hardDue(folder(), anyway ? Long.MAX_VALUE : now, SESSION)
                 : nb.due(folder(), lang(), recent(), anyway ? Long.MAX_VALUE : now, SESSION));
-        for (Notebook.Card c : queue) dueHere.put(c.key(), c.due);
+        for (Notebook.Card c : queue) {
+            dueHere.put(c.key(), c.due);
+            if (c.due > now) extra.add(c.key());
+        }
         if (anyway) Collections.shuffle(queue);
         total = queue.size();
         if (queue.isEmpty()) empty();
@@ -609,12 +616,14 @@ public final class ReviewActivity extends Activity {
         Notebook.Card c = queue.get(0);
         LinearLayout content = page.content;
         content.removeAllViews();
-        boolean sentence = cloze(c) != null || (!noSentence.contains(c.key()) && online() && c.lang != Lang.FA);
+        boolean sentence = !ReviewModes.sentence(c.word)
+                && (cloze(c) != null || (!noSentence.contains(c.key()) && online() && c.lang != Lang.FA));
         Nouns nouns = Lexicon.nouns();
         String plural = c.lang == Lang.DE ? ReviewModes.pluralOf(c.word, nouns) : null;
         int m = ReviewModes.forCard(mode(), c, Speech.has(c.lang), sentence, plural != null,
-                c.lang != Lang.FA && canHear());
+                c.lang != Lang.FA && !quiet && canHear());
         curMode = m;
+        afterArticle = 0;
         if (m == ReviewModes.SENTENCE && cloze(c) == null) {
             findSentence(c);
             return;
@@ -662,10 +671,14 @@ public final class ReviewActivity extends Activity {
 
     // ------------------------------------------------------------------ der, die, das
 
+    /** The article of the card shown was chosen: 1 right, -1 wrong; 0 when it was not asked. */
+    private int afterArticle;
+
     /**
      * Under a German noun's flashcard: der, die, das to choose (48dp each, in their colours); a tap answers at once
-     * and turns the card. Right: Continue gives Good; wrong: the right one with the rule that would have told it,
-     * and Continue gives Again.
+     * and turns the card. The article is only a part of the word: the learner then says how well the meaning was
+     * known, as on any flashcard. A wrong article is shown with the rule that would have told it and goes to
+     * My mistakes.
      */
     private void articleChips(Notebook.Card c, String article, LinearLayout content) {
         TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
@@ -694,12 +707,13 @@ public final class ReviewActivity extends Activity {
                 String noun = article + " " + c.word;
                 if (a.equals(article)) {
                     Feel.right(v);
-                    back(Notebook.GOOD, getString(R.string.rv_article_right, noun), ui.good);
+                    afterArticle = 1;
+                    back(SELF, getString(R.string.rv_article_right, noun), ui.good);
                 } else {
                     Feel.wrong(v);
                     mistake(c, Course.ARTICLE, false);
-                    nothingToCount = true;
-                    back(Notebook.AGAIN, getString(R.string.rv_article_wrong, noun, a), ui.danger, genderRule(c.word), null, null);
+                    afterArticle = -1;
+                    back(SELF, getString(R.string.rv_article_wrong, noun, a), ui.danger, genderRule(c.word), null, null);
                 }
             });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ui.dp(48), 1);
@@ -765,7 +779,13 @@ public final class ReviewActivity extends Activity {
         return canHear;
     }
 
-    /** Under the meaning: "Say it" (the speech recogniser), the line for what was heard, and "I don't know". */
+    /** "I can't speak now" was tapped: no card is asked to be said until the screen is opened again. */
+    private boolean quiet;
+
+    /**
+     * Under the meaning: "Say it" (the speech recogniser), the line for what was heard, "I can't speak now" (the same
+     * word is asked in another way, nothing is counted) and "I don't know".
+     */
     private void sayRow(Notebook.Card c, LinearLayout content) {
         TextView hint = ui.text(14, ui.sub, Ui.REGULAR);
         hint.setText(getString(R.string.rv_say_hint, c.lang.label));
@@ -783,6 +803,16 @@ public final class ReviewActivity extends Activity {
         heard.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         content.addView(heard, Page.full(ui.dp(10), 0));
         heardLine = heard;
+        TextView cant = ui.pill(getString(R.string.learn_cant_speak), false);
+        cant.setOnClickListener(Ui.once(v -> {
+            quiet = true;
+            if (frontCounted) fronts--;                 // the same card asked anew
+            front();
+        }));
+        LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        np.gravity = Gravity.CENTER_HORIZONTAL;
+        np.topMargin = ui.dp(12);
+        content.addView(cant, np);
         TextView skip = ui.text(14, ui.accent, Ui.MEDIUM);
         skip.setText(R.string.rm_dont_know);
         skip.setGravity(Gravity.CENTER);
@@ -955,7 +985,7 @@ public final class ReviewActivity extends Activity {
         // what typing it once more after a miss asks for: what this judge wants ("der Tisch", "die Häuser")
         String form = ReviewModes.retypeForm(expected, m, article);
         java.util.function.Function<String, Dictation.Result> judge = m == ReviewModes.PLURAL
-                ? typed -> ReviewModes.checkPlural(expected, typed)
+                ? typed -> ReviewModes.checkPlural(c.word, expected, typed)
                 : typed -> ReviewModes.check(expected, base, typed, c.lang, Lexicon.nouns(), needArticle);
         return typeRow(getString(needArticle ? R.string.rv_type_with_article : m == ReviewModes.PLURAL ? R.string.rv_type_plural
                 : R.string.rm_type_word), R.string.rm_dont_know, typed -> {
@@ -1296,16 +1326,19 @@ public final class ReviewActivity extends Activity {
             judged(c, suggested);
             return;
         }
-        LinearLayout content = page.content;
+        boolean practice = extra.contains(c.key());
         TextView q = ui.text(14, ui.sub, Ui.REGULAR);
-        q.setText(R.string.review_how);
+        q.setText(afterArticle != 0 ? R.string.review_how_meaning : R.string.review_how);
         q.setGravity(Gravity.CENTER);
         LinearLayout foot = page.footer();
         foot.addView(q, Page.full(0, ui.dp(8)));
         String[] when = Notebook.preview(c, System.currentTimeMillis());
         int[] names = {R.string.again, R.string.good, R.string.easy};
         LinearLayout row = new LinearLayout(this);
-        for (int i = 0; i < 3; i++) {
+        // no Easy after a wrong article (the word would be away for weeks with it), nor in extra practice, where
+        // the answer sets no date
+        int buttons = practice || afterArticle < 0 ? 2 : 3;
+        for (int i = 0; i < buttons; i++) {
             final int answer = i;
             LinearLayout b = new LinearLayout(this);
             b.setOrientation(LinearLayout.VERTICAL);
@@ -1317,11 +1350,13 @@ public final class ReviewActivity extends Activity {
             n.setText(names[i]);
             n.setGravity(Gravity.CENTER);
             b.addView(n, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            TextView w = ui.text(12, main ? ui.onAccent : ui.sub, Ui.REGULAR);
-            w.setText(when[i]);
-            w.setGravity(Gravity.CENTER);
-            b.addView(w, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            b.setContentDescription(getString(names[i]) + ", " + when[i]);
+            if (!practice) {
+                TextView w = ui.text(12, main ? ui.onAccent : ui.sub, Ui.REGULAR);
+                w.setText(when[i]);
+                w.setGravity(Gravity.CENTER);
+                b.addView(w, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
+            b.setContentDescription(practice ? getString(names[i]) : getString(names[i]) + ", " + when[i]);
             b.setClickable(true);
             b.setFocusable(true);
             b.setOnClickListener(v -> {
@@ -1335,7 +1370,16 @@ public final class ReviewActivity extends Activity {
             row.addView(b, lp);
         }
         foot.addView(row, Page.full());
+        if (practice) foot.addView(extraNote(), Page.full(ui.dp(8), 0));
         footerAt = android.os.SystemClock.uptimeMillis();
+    }
+
+    /** Under the answer buttons of a word that is not due yet: what the answer does not do. */
+    private TextView extraNote() {
+        TextView t = ui.text(12, ui.sub, Ui.REGULAR);
+        t.setText(R.string.review_extra_note);
+        t.setGravity(Gravity.CENTER);
+        return t;
     }
 
     /**
@@ -1344,6 +1388,7 @@ public final class ReviewActivity extends Activity {
      * after a right answer; Count it as right after a wrong one, for a right word the check did not take.
      */
     private void judged(Notebook.Card c, int suggested) {
+        boolean practice = extra.contains(c.key());
         String[] when = Notebook.preview(c, System.currentTimeMillis());
         LinearLayout col = new LinearLayout(this);
         col.setOrientation(LinearLayout.VERTICAL);
@@ -1355,10 +1400,12 @@ public final class ReviewActivity extends Activity {
         TextView n = ui.text(16, ui.onAccent, Ui.MEDIUM);
         n.setText(R.string.review_continue);
         go.addView(n, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        TextView w = ui.text(12, ui.onAccent, Ui.REGULAR);
-        w.setText(getString(R.string.review_back_in, when[suggested]));
-        go.addView(w, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        go.setContentDescription(getString(R.string.review_continue) + ", " + when[suggested]);
+        if (!practice) {
+            TextView w = ui.text(12, ui.onAccent, Ui.REGULAR);
+            w.setText(getString(R.string.review_back_in, when[suggested]));
+            go.addView(w, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        go.setContentDescription(practice ? getString(R.string.review_continue) : getString(R.string.review_continue) + ", " + when[suggested]);
         go.setClickable(true);
         go.setFocusable(true);
         go.setOnClickListener(Ui.once(v -> {
@@ -1369,13 +1416,15 @@ public final class ReviewActivity extends Activity {
         LinearLayout other = new LinearLayout(this);
         other.setGravity(Gravity.CENTER_HORIZONTAL);
         if (suggested == Notebook.AGAIN) {
-            // after "I don't know" or a wrong article: nothing to count as right
-            if (!nothingToCount) otherGrade(other, getString(R.string.review_count_right, when[Notebook.GOOD]), Notebook.GOOD);
-        } else {
+            // after "I don't know": nothing to count as right
+            if (!nothingToCount) otherGrade(other, practice ? getString(R.string.review_count_right_extra)
+                    : getString(R.string.review_count_right, when[Notebook.GOOD]), Notebook.GOOD);
+        } else if (!practice) {
             otherGrade(other, getString(R.string.review_again_instead, when[Notebook.AGAIN]), Notebook.AGAIN);
             if (suggested == Notebook.GOOD) otherGrade(other, getString(R.string.review_too_easy, when[Notebook.EASY]), Notebook.EASY);
         }
         col.addView(other, Page.full(ui.dp(4), 0));
+        if (practice) col.addView(extraNote(), Page.full(ui.dp(4), 0));
         page.footer().addView(col, Page.full());
     }
 
@@ -1606,6 +1655,7 @@ public final class ReviewActivity extends Activity {
      * its schedule from a few seconds' memory.
      */
     private void startDrill() {
+        noUndo();
         drill = new ArrayList<>(missed.values());
         if (drill.size() > RECAP_MAX) drill = new ArrayList<>(drill.subList(0, RECAP_MAX));
         Collections.shuffle(drill);
@@ -1760,18 +1810,79 @@ public final class ReviewActivity extends Activity {
     /** The due time of each card as this screen last left it: a change means the card was answered elsewhere. */
     private final java.util.Map<String, Long> dueHere = new java.util.HashMap<>();
 
+    /**
+     * The words of this session that are not due yet (Extra practice): an answer to one is counted as practice and
+     * leaves its schedule alone. Four right answers in one evening would else send a word days away.
+     */
+    private final java.util.Set<String> extra = new java.util.HashSet<>();
+
+    /** An answer that Undo (top bar) can take back. */
+    private static final class Last {
+        final Notebook.Card card;
+        final int answer;
+        /** What the answer changed in the notebook; null for extra practice. */
+        final Notebook.Answered answered;
+        /** Whether the word joined the session's missed words with this answer. */
+        final boolean newMiss;
+        final long at;
+
+        Last(Notebook.Card card, int answer, Notebook.Answered answered, boolean newMiss, long at) {
+            this.card = card;
+            this.answer = answer;
+            this.answered = answered;
+            this.newMiss = newMiss;
+            this.at = at;
+        }
+    }
+
+    private Last last;
+    private ImageButton undoButton;
+
+    private void noUndo() {
+        last = null;
+        if (undoButton != null) undoButton.setVisibility(View.GONE);
+    }
+
+    /** The last answer is taken back (a tap on the wrong button) and its card asked again. */
+    private void undo() {
+        Last l = last;
+        noUndo();
+        if (l == null) return;
+        if (l.answered != null) {
+            if (!nb.undoAnswer(l.answered)) return;         // answered on the widget since: that answer stands
+        } else nb.undoPracticed(l.answer != Notebook.AGAIN, l.at);
+        Notebook.Card c = l.card;
+        dueHere.put(c.key(), c.due);
+        if (l.answer == Notebook.AGAIN) {
+            queue.remove(c);                                // the one put at the end
+            if (l.newMiss) missed.remove(c.key());
+        } else done--;
+        queue.add(0, c);
+        Speech.stop();
+        hideKeyboard(page.content);
+        front();
+        page.content.announceForAccessibility(getString(R.string.review_undone));
+    }
+
     private void answer(int a) {
         Notebook.Card c = queue.remove(0);
+        long now = System.currentTimeMillis();
+        boolean again = a == Notebook.AGAIN, newMiss = again && !missed.containsKey(c.key());
         Long was = dueHere.get(c.key());
-        // already answered on the Word card widget meanwhile: not graded a second time
-        if (was == null || was == c.due) nb.answer(c, a, System.currentTimeMillis());
+        if (extra.contains(c.key())) {
+            nb.practiced(!again, now);
+            last = new Last(c, a, null, newMiss, now);
+        } else if (was == null || was == c.due) {
+            last = new Last(c, a, nb.answer(c, a, now), newMiss, now);
+        } else last = null;                            // answered on the Word card widget meanwhile: not graded twice
+        undoButton.setVisibility(last == null ? View.GONE : View.VISIBLE);
         dueHere.put(c.key(), c.due);
-        if (a == Notebook.AGAIN) {
+        if (again) {
             queue.add(c);                              // once more in this session
             missed.put(c.key(), c);                    // and in the summary at its end
         }
         else done++;
-        if (a == Notebook.AGAIN && Notebook.hard(c) && helped.add(c.key())) {
+        if (again && Notebook.hard(c) && helped.add(c.key())) {
             hardHelp(c);
             return;
         }

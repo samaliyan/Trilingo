@@ -53,7 +53,7 @@ final class ClassPlan {
     /**
      * The word as it is saved and looked up: a noun without its article ("der Name" → "Name"), but with it when
      * another word of the book is spelled the same but for capitals ("das Leben", beside "leben"; see
-     * {@link ClassBook.Word#shared}): the saved words tell words apart without regard to case.
+     * {@link ClassBook.Word#shared}), so that the noun is the noun in every list, export and spoken line.
      */
     static String key(ClassBook.Word w) {
         return w.shared && !w.article().isEmpty() ? w.de.trim().replaceAll("\\s+", " ") : w.bare();

@@ -137,9 +137,9 @@ final class Lookup {
         return null;
     }
 
-    /** History key: same text (ignoring case and extra spaces) and same source language. */
+    /** History key: same text (ignoring case, but for essen / Essen, and extra spaces) and same source language. */
     String key() {
-        return Text.key(query) + "|" + source.code;
+        return SameLetters.key(source, query) + "|" + source.code;
     }
 
     // ------------------------------------------------------------------ JSON
