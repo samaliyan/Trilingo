@@ -219,6 +219,16 @@ public final class StudyTest {
         eq("gestern", g.base("Gestern", true), "a small word at the start of a sentence");
         eq(null, g.base("EU", false), "abbreviation");
 
+        // a separable verb is one word: its prefix at the end of the clause belongs to it
+        List<String> sep = words(g.find("Der Kurs fällt heute leider aus. Sie lehnt das Angebot sofort ab, und er ruft später an.", "A1", w -> false));
+        ok(sep.contains("ausfallen") && !sep.contains("fallen"), "fällt … aus → ausfallen: " + sep);
+        ok(sep.contains("ablehnen") && !sep.contains("lehnen"), "lehnt … ab → ablehnen: " + sep);
+        ok(!sep.contains("rufen"), "ruft … an → anrufen, a word of A1: " + sep);
+        ok(!sep.contains("ab") && !sep.contains("aus") && !sep.contains("an"), "and the prefix is no word of its own: " + sep);
+        sep = words(g.find("Bitte warten Sie auf dem Flur. Er kommt aus Köln, das Kind bittet um Hilfe.", "A1", w -> false));
+        ok(!sep.contains("auskommen"), "aus Köln is no prefix: " + sep);
+        for (TextWords.Item i : g.find("Bitte warten Sie auf dem Flur.", "A1", w -> false)) ok(!i.word.equals("bitten"), "Bitte is not bitten");
+
         String text = "Gestern ging ich mit meiner Schwester durch die Stadt. Die Verwaltung hat die Genehmigung "
                 + "für das Gebäude verweigert, obwohl die Anwohner sich beschwert hatten. Die Verwaltung war streng.";
         List<TextWords.Item> a1 = g.find(text, "A1", w -> false);

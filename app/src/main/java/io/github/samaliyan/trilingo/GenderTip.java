@@ -120,6 +120,15 @@ final class GenderTip {
             ending("der", false, "der Frühling, der Lehrling", "ling"),
             ending("der", false, "der Tourismus", "ismus"),
             ending("der", false, "der Motor", "or"),
+            ending("der", true, "der Friseur, der Ingenieur", "eur"),
+            ending("die", true, "die Bäckerei, die Metzgerei", "erei"),
+            ending("die", false, "die Polizei, die Partei", "ei"),
+            ending("die", false, "die Familie, die Energie", "ie"),
+            ending("die", false, "die Musik, die Fabrik", "ik"),
+            ending("die", false, "die Natur, die Kultur", "ur"),
+            ending("die", true, "die Konferenz, die Intelligenz", "enz"),
+            ending("die", false, "die Garage, die Etage", "age"),
+            ending("die", false, "die Lampe, die Tasche", "e"),
     };
 
     /**
@@ -334,6 +343,11 @@ final class GenderTip {
         String low = noun.toLowerCase(Locale.GERMAN);
         if (TIMES.contains(noun) && a.equals("der")) return timesText(fa, null);
         Rule r = rule(noun, a, isVerb, isMasculine);
+        // die Hausaufgabe: "the last part decides, die Aufgabe" says more than "-e is usually die"
+        if (r != null && a.equals(r.article) && low.endsWith("e")) {
+            String c = compound(noun, a, fa, lastPart, lastArticle);
+            if (c != null) return c;
+        }
         if (r != null) return a.equals(r.article) ? r.text(fa) : compound(noun, a, fa, lastPart, lastArticle);   // an exception: no rule
         if (low.endsWith("er") && low.length() > 4) {
             String stem = low.substring(0, low.length() - 2);

@@ -381,11 +381,13 @@ final class Exercises {
 
     // ------------------------------------------------------------------ from the lesson's table
 
-    private List<Question> tableQuestions(Grammar.Lesson l) {
+    List<Question> tableQuestions(Grammar.Lesson l) {
         List<Question> out = new ArrayList<>();
         if (l.table.size() < 4) return out;
         String[] head = l.table.get(0);
         if (!TABLE_KINDS.contains(head[0])) return out;
+        // a sentence laid out in columns (subject | verb | object | place): "I ___ (place)" has no one answer
+        if (Arrays.asList(head).contains("verb") && head[0].equals("subject")) return out;
         for (int c = 1; c < head.length; c++) {
             List<String> column = new ArrayList<>();
             for (int r = 1; r < l.table.size(); r++) {
@@ -640,10 +642,21 @@ final class Exercises {
         return make(who + " ___  (" + v + ")", past ? "Präteritum" : "Präsens", ans, wrong, who + " " + ans, lesson);
     }
 
-    private Question auxQuestion(String lesson) {
+    /**
+     * Verbs whose Perfekt has haben or sein by their sense (ich habe / bin gezogen: pulled / moved house) or by the
+     * region (gelegen, gestanden): "ich ___ gezogen" has two right answers. fahren, fliegen and laufen are asked:
+     * without an object it is sein.
+     */
+    private static final Set<String> TWO_AUX = new HashSet<>(Arrays.asList("liegen", "stehen", "sitzen", "schwimmen", "hängen",
+            "knien", "ziehen", "brechen", "treten", "stoßen", "reißen", "reiten", "biegen", "frieren", "treiben", "schießen",
+            "verderben", "folgen", "stürzen", "starten", "schmelzen", "heilen", "rollen", "trocknen", "irren", "erschrecken",
+            "scheiden", "weichen", "tanzen", "klettern", "rudern", "segeln", "joggen", "surfen", "bummeln", "kippen", "spritzen",
+            "dringen", "schlagen", "streichen", "tauchen", "landen"));
+
+    Question auxQuestion(String lesson) {
         String v = any(verbsFor("all"));
         // verbs both helping verbs are used with (ich habe gelegen; in the south: ich bin gelegen) are not asked
-        if (v == null || v.matches("liegen|stehen|sitzen|schwimmen|hängen|knien")) return null;
+        if (v == null || TWO_AUX.contains(v)) return null;
         Conjugation c = GermanVerbs.conjugate(v);
         String perf = c.tense("Perfect").forms[0];          // "habe gemacht"
         String aux = perf.split(" ")[0];
@@ -764,9 +777,21 @@ final class Exercises {
                 String part = plain.substring(m[0], m[1]);
                 if (!typeable(part, plain)) continue;
                 String h = typeHint(l.lang, plain, m);
+                if (h.isEmpty() && l.lang == Lang.DE) {
+                    h = person(plain, m);
+                    // article + noun has the noun as its hint, mein + noun whose it is and the noun (ich, Schlüssel)
+                    int sp = part.lastIndexOf(' ');
+                    if (h != null && sp > 0 && !h.isEmpty()) {
+                        String noun = bare(part.substring(sp + 1));
+                        Nouns.Info n = nouns == null || noun.isEmpty() || !Character.isUpperCase(noun.charAt(0)) ? null : nouns.exact(noun);
+                        if (n == null && noun.endsWith("s") && nouns != null) n = nouns.exact(noun.substring(0, noun.length() - 1));
+                        h = part.matches("(?i)(mein|dein|sein|ihr|unser|eue?r).*") && n != null ? h + ", " + n.noun : "";
+                    }
+                    if (h == null) continue;                  // sie or Sie, er or es: the translation does not tell which
+                }
                 spans.add(m);
                 hints.add(h);
-                if (!h.isEmpty() && !Character.isUpperCase(h.charAt(0))) {
+                if (!h.isEmpty() && !Character.isUpperCase(h.charAt(0)) && !DE_WHO.contains(h.split(",")[0])) {
                     verbs.add(m);
                     verbHints.add(h);
                 }
@@ -785,18 +810,53 @@ final class Exercises {
         return out;
     }
 
-    /** The accepted answers: the answer, and in English also written out without short forms (don't → do not). */
+    /** The accepted answers: the answer, and in English also with its short forms written out (don't → do not) or the other way round. */
     static List<String> variants(String answer, Lang lang) {
         List<String> out = new ArrayList<>();
         out.add(answer);
-        if (lang != Lang.EN || answer.indexOf('\'') < 0 && answer.indexOf('’') < 0) return out;
+        if (lang != Lang.EN) return out;
+        if (answer.indexOf('\'') < 0 && answer.indexOf('’') < 0) {
+            for (String y : new String[]{
+                    answer.replaceAll("(?i)\\b(do|does|did|is|are|was|were|has|have|had|would|could|should|must) not\\b", "$1n't")
+                            .replaceAll("(?i)\\bcannot\\b", "can't").replaceAll("(?i)\\bwill not\\b", "won't"),
+                    // not at the end of a sentence (Yes, I am.); have only before a participle (I've seen, not I've a dog)
+                    answer.replaceAll("(?i)\\bI am(?= \\w)", "I'm").replaceAll("(?i)\\b(you|we|they) are(?= \\w)", "$1're")
+                            .replaceAll("(?i)\\b(" + SHORT_IS + ") is(?= \\w)", "$1's").replaceAll("(?i)\\b(I|you|he|she|it|we|they) will(?= \\w)", "$1'll")
+                            .replaceAll("(?i)\\b(I|you|he|she|it|we|they) would(?= \\w)", "$1'd")})
+                if (!out.contains(y)) out.add(y);
+            return out;
+        }
         String x = answer.replace('’', '\'');
         String[][] whole = {{"can't", "cannot"}, {"won't", "will not"}, {"shan't", "shall not"}, {"I'm", "I am"}, {"let's", "let us"}};
         for (String[] w : whole) x = x.replaceAll("(?i)\\b" + w[0] + "\\b", w[1]);
         x = x.replaceAll("(?i)n't\\b", " not").replaceAll("(?i)'re\\b", " are").replaceAll("(?i)'ve\\b", " have")
-                .replaceAll("(?i)'ll\\b", " will").replaceAll("(?i)\\b(it|that|there|he|she|what|who|where)'s\\b(?! (been|got)\\b)", "$1 is");
-        if (!x.equals(answer.replace('’', '\''))) out.add(x);
+                .replaceAll("(?i)'ll\\b", " will")
+                .replaceAll("(?i)\\b(" + SHORT_IS + ")'s\\b(?= (been|got|had|become|gone to)\\b)", "$1 has")
+                .replaceAll("(?i)\\b(I|you|he|she|it|we|they|who|that|there)'d\\b(?= (better|been|had)\\b)", "$1 had");
+        // what is still short may be two things (He's finished: is or has; I'd gone: had, I'd go: would): both count
+        for (String is : new String[]{" is", " has"}) for (String would : new String[]{" would", " had"}) {
+            String y = x.replaceAll("(?i)\\b(" + SHORT_IS + ")'s\\b", "$1" + is);
+            y = y.replaceAll("(?i)\\b(I|you|he|she|it|we|they|who|that|there)'d\\b", "$1" + would);
+            // "He has tall" for "He's tall" is no variant: has only before a participle
+            if (is.equals(" has") && !y.equals(x) && x.matches("(?i).*\\b(" + SHORT_IS + ")'s\\b.*") && !participleAfter(x, "'s")) continue;
+            // I'd never seen: had, I'd never go: would
+            if (x.matches("(?i).*'d\\b.*") && would.equals(" had") != participleAfter(x, "'d")) continue;
+            if (!y.equals(answer.replace('’', '\'')) && !out.contains(y)) out.add(y);
+        }
         return out;
+    }
+
+    private static final String SHORT_IS = "it|that|there|he|she|what|who|where|how|when|here";
+
+    /** Whether a past participle that is not also the base form stands after the short form ("He's gone"; not "I'd come"). */
+    private static boolean participleAfter(String s, String shortForm) {
+        int at = s.toLowerCase(Locale.ROOT).indexOf(shortForm);
+        String[] next = at < 0 ? new String[0] : s.substring(at + shortForm.length()).trim().split("[^A-Za-z]+");
+        for (int i = 0; i < next.length && i < 2; i++) {                 // an adverb may stand between (I'd never seen)
+            String n = next[i].toLowerCase(Locale.ROOT), base = n.length() < 2 ? null : EnglishVerbs.lemma(n);
+            if (base != null && !base.equals(n) && EnglishVerbs.participle(base).equals(n)) return true;
+        }
+        return false;
     }
 
     /** A marked part that can be typed: up to three words, letters, not the whole sentence, no gap marks. */
@@ -827,8 +887,46 @@ final class Exercises {
             if (inf == null) continue;
             if (best == null || AUX.contains(best) && !AUX.contains(inf)) best = inf;
         }
-        if (best == null || foldAnswer(best, false).equals(foldAnswer(part, false))) return "";
+        if (best == null) return "";
+        if (lang == Lang.DE && w.length == 1) {
+            // Ich sehe abends fern: the verb is fernsehen, not sehen
+            String clause = plain.substring(m[1]).split("[.,!?;:]", 2)[0].replaceAll(" (und|oder|aber|denn) .*", "").trim();
+            String last = clause.substring(clause.lastIndexOf(' ') + 1);
+            if (TextWords.PREFIXES.contains(last) && !best.startsWith("sich ") && deWords != null && deWords.known(last + best)) best = last + best;
+        }
+        if (foldAnswer(best, false).equals(foldAnswer(part, false))) return "";
         return best;
+    }
+
+    private static final Set<String> DE_WHO = new HashSet<>(Arrays.asList("ich", "du", "er", "er/es", "sie", "wir", "ihr"));
+
+    /**
+     * For a blanked pronoun or possessive, whose it is ("ihr" for euch and eure, "Sie" for Ihnen and Ihre): in the
+     * translation both are "شما", او is er and sie. "" when nothing needs saying, null when the answer itself would
+     * have to be given away (sie / Sie / er / es alone): then it is not asked.
+     */
+    private static String person(String plain, int[] m) {
+        String part = plain.substring(m[0], m[1]);
+        String word = bare(part.split(" ")[0]), low = word.toLowerCase(Locale.GERMAN);
+        boolean start = m[0] == 0, capital = Character.isUpperCase(word.isEmpty() ? 'a' : word.charAt(0)) && !start;
+        boolean alone = !part.contains(" ");
+        if (low.matches("mich|mir|mein(e[mnrs]?)?")) return "ich";
+        if (low.matches("dich|dir|dein(e[mnrs]?)?")) return "du";
+        if (low.equals("ihn")) return "er";
+        if (low.equals("ihm")) return "er/es";
+        if (low.matches("sein(e[mnrs]?)") || low.equals("sein") && !alone) return "er/es";
+        if (low.matches("uns|unser(e[mnrs]?)?")) return "wir";
+        if (low.matches("euch|euer|eure[mnrs]?")) return "ihr";
+        if (low.equals("ihnen")) return capital ? "Sie" : start ? null : "sie";
+        if (low.matches("ihre[mnrs]?")) return capital ? "Sie" : start ? null : "sie";
+        if (alone && low.matches("sie|er|es")) return null;
+        if (low.equals("ihr")) {
+            if (capital) return "Sie";
+            String next = plain.substring(m[1]).trim();
+            boolean noun = !alone && Character.isUpperCase(part.split(" ")[1].charAt(0)) || alone && !next.isEmpty() && Character.isUpperCase(next.charAt(0));
+            return noun ? "sie" : null;
+        }
+        return "";
     }
 
     /** The infinitive of a German verb form in a sentence ("gearbeitet" → "arbeiten"), or null. */
@@ -1168,6 +1266,8 @@ final class Exercises {
                     String own = t.forms[idx].split(" ")[0];
                     if (!own.equals(form)) continue;
                     for (int k = 0; k < 6; k++) {
+                        // "er habe", "er gehe" are right: the reported speech (Konjunktiv I) looks like the ich form
+                        if (idx == 2 && k == 0 && tense.equals("Present")) continue;
                         String other = t.forms[k].split(" ")[0];
                         if (!other.equals(form)) {
                             String[] x = w.clone();
@@ -1247,6 +1347,12 @@ final class Exercises {
         return false;
     }
 
+    /** Past forms that are also a noun, an adjective or an adverb. */
+    private static final Set<String> NOT_ONLY_PAST = new HashSet<>(Arrays.asList("left", "bit", "saw", "thought", "ground", "rose",
+            "wound", "shot", "felt", "spoke", "bore", "stole", "lay", "lit", "broke", "fell", "found", "lost", "kept", "won",
+            "met", "led", "fed", "dove", "wove", "slid", "stuck", "hung", "spent", "bent", "born", "borne"));
+    private static final Set<String> EN_SUBJECTS = new HashSet<>(Arrays.asList("i", "you", "he", "she", "it", "we", "they", "who"));
+
     private static final Set<String> EN_HE = new HashSet<>(Arrays.asList("he", "she", "it"));
 
     /** Wrong versions of a correct English sentence, each with what is wrong. */
@@ -1288,6 +1394,8 @@ final class Exercises {
         for (int i = 0; i < w.length; i++) {
             String b = w[i].replaceAll("[.,!?]", "").toLowerCase(Locale.ROOT);
             if (b.length() < 3) continue;
+            // "Turn left", "a bit cheaper", "I saw a saw": only after its subject is it surely the verb
+            if (NOT_ONLY_PAST.contains(b) && (i == 0 || !EN_SUBJECTS.contains(w[i - 1].toLowerCase(Locale.ROOT)))) continue;
             for (String v : EnglishVerbs.irregularVerbs()) {
                 Conjugation c = EnglishVerbs.conjugate(v);
                 if (c == null || v.equals("be") || v.equals("have") || v.equals("do") || HAS_REGULAR.contains(v)) continue;

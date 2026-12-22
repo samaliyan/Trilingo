@@ -196,18 +196,24 @@ final class GrammarWhy {
         }
         String g = nom == null ? "" : gender(nom, in);
         String own = nom == null ? "" : " (" + nom + " " + n + ")";
+        // these take both: in der Schule (Wo?), in die Schule (Wohin?); a verb or noun may ask for one (Angst vor + Dativ)
+        boolean both = prep != null && ("Dativ".equals(k) || "Akkusativ".equals(k))
+                && prep.toLowerCase(java.util.Locale.ROOT).matches("in|an|auf|hinter|neben|über|unter|vor|zwischen");
         switch (in) {
             case FA: return "«" + n + "» " + g + " است" + own + "، اما "
                     + (prep != null ? "بعد از «" + prep + "» " : "در این جمله ")
-                    + (k == null ? "" : prep != null ? "حالت " + k + " لازم است و " : "در حالت " + k.replace(" or ", " یا ") + " است و ")
+                    + (k == null ? "" : prep != null ? "حالت " + k + " لازم است"
+                            + (both ? " (Wo? و Wann? با Dativ، Wohin? با Akkusativ)" : "") + " و " : "در حالت " + k.replace(" or ", " یا ") + " است و ")
                     + "حرف تعریف " + art + " می‌شود: " + form + ".";
             case DE: return "„" + n + "“ ist " + g + own + ", aber "
                     + (prep != null ? "nach „" + prep + "“ " : "hier ")
-                    + (k == null ? "" : "steht der " + k.replace(" or ", " oder ") + " und ")
+                    + (k == null ? "" : "steht " + (both ? "hier " : "") + "der " + k.replace(" or ", " oder ")
+                            + (both ? " (Wo? und Wann?: Dativ, Wohin?: Akkusativ)" : "") + " und ")
                     + "der Artikel ist " + art + ": " + form + ".";
             default: return "“" + n + "” is " + g + own + ", but "
                     + (prep != null ? "after “" + prep + "” " : "here ")
-                    + (k == null ? "" : "it is in the " + k + ", so ")
+                    + (k == null ? "" : "it is in the " + k
+                            + (both ? " here (Wo? and Wann?: Dativ, Wohin?: Akkusativ)" : "") + ", so ")
                     + "the article is " + art + ": " + form + ".";
         }
     }

@@ -17,7 +17,7 @@ final class EnglishVerbs {
 
     /** base | past | past participle */
     private static final String[] DATA = {
-            "arise|arose|arisen", "awake|awoke|awoken", "be|was|been", "bear|bore|born", "beat|beat|beaten",
+            "arise|arose|arisen", "awake|awoke|awoken", "be|was|been", "bear|bore|borne", "beat|beat|beaten",
             "become|became|become", "begin|began|begun", "bend|bent|bent", "bet|bet|bet", "bind|bound|bound",
             "bite|bit|bitten", "bleed|bled|bled", "blow|blew|blown", "break|broke|broken", "breed|bred|bred",
             "bring|brought|brought", "build|built|built", "burst|burst|burst", "buy|bought|bought",

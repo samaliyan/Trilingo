@@ -450,7 +450,10 @@ public final class PracticeActivity extends Activity {
                     LessonCards.mistake(q, getIntent().getStringExtra(EXTRA_LESSON), String.join(" ", placed));
                 }
                 reveal(b, result, ok, ok ? "" : q.explain);
-                if (!ok) why(b, q, given[qi]);
+                if (!ok) {
+                    why(b, q, given[qi]);
+                    mine(b, q, qi, built, result);
+                }
             }
         };
         for (String w : q.options) {
@@ -487,8 +490,32 @@ public final class PracticeActivity extends Activity {
                 t.setClickable(false);
             }
             reveal(b, result, ok, ok ? "" : q.explain);
-            if (!ok) why(b, q, given[qi]);
+            if (!ok) {
+                why(b, q, given[qi]);
+                b.post(() -> mine(b, q, qi, built, result));       // under the result, which is added after this
+            }
         }
+    }
+
+    /** "My order is right too": the answer counts as right, and the mistake just kept leaves the list. */
+    private void mine(LinearLayout b, Exercises.Question q, int qi, TextView built, TextView result) {
+        GrammarViews.mineRight(this, ui, b, () -> {
+            if (q.explain.equals(given[qi])) return;
+            given[qi] = q.explain;
+            right++;
+            Store.grammarProgress(this).rightAfterAll(q.text());
+            built.setTextColor(ui.good);
+            result.setText(R.string.correct);
+            result.setTextColor(ui.good);
+            View lesson = b.findViewWithTag("lesson");
+            if (lesson != null) lesson.setVisibility(View.GONE);
+            for (String t : new String[]{"why", "mine"}) {
+                View v = b.findViewWithTag(t);
+                if (v != null) b.removeView(v);
+            }
+            Feel.right(built);
+            showScore();
+        });
     }
 
     /** Lays out its children in rows, wrapping like words in a line of text (each row centred, if asked). */

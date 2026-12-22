@@ -33,7 +33,7 @@ final class TextWords {
         }
     }
 
-    private static final Pattern TOKEN = Pattern.compile("[A-Za-zÄÖÜäöüß]+(?:[-'’][A-Za-zÄÖÜäöüß]+)*|[.!?:;\\n]");
+    private static final Pattern TOKEN = Pattern.compile("[A-Za-zÄÖÜäöüß]+(?:[-'’][A-Za-zÄÖÜäöüß]+)*|[.!?:;,\\n]");
     /** For a learner of each level: a word this common (rank in the frequency list) is probably known. */
     private static final int[] KNOWN_RANK = {800, 2000, 4000, 7000, 11000, 16000};
 
@@ -88,31 +88,45 @@ final class TextWords {
         int my = Math.max(0, Arrays.asList(Grammar.LEVELS).indexOf(myLevel));
         Map<String, Item> found = new LinkedHashMap<>();
         Matcher m = TOKEN.matcher(text == null ? "" : text);
-        boolean sentenceStart = true;
+        List<String> tokens = new ArrayList<>();
+        List<Integer> places = new ArrayList<>();
         while (m.find()) {
-            String t = m.group();
+            tokens.add(m.group());
+            places.add(m.start());
+        }
+        java.util.Set<Integer> prefixes = new java.util.HashSet<>();           // the "ab" of "lehnt … ab": no word of its own
+        boolean sentenceStart = true;
+        for (int i = 0; i < tokens.size(); i++) {
+            String t = tokens.get(i);
+            if (t.equals(",") || prefixes.contains(i)) continue;
             if (t.length() == 1 && ".!?:;\n".contains(t)) {
                 sentenceStart = true;
                 continue;
             }
             boolean first = sentenceStart;
             sentenceStart = false;
-            String base = cachedBase(t, first);
+            String base = null;
+            if (lang == Lang.DE && (first || Character.isLowerCase(t.charAt(0)))) {
+                int end = clauseEnd(tokens, i);
+                base = end > i ? separated(t, tokens.get(end)) : null;
+                if (base != null) prefixes.add(end);
+            }
+            if (base == null) base = cachedBase(t, first);
             if (base == null) continue;
-            String key = base.toLowerCase(Locale.ROOT);
+            String key = SameLetters.key(lang, base);                                // essen and Essen are two
             Item have = found.get(key);
             if (have != null) {
                 have.count++;
                 continue;
             }
-            String level = levels == null ? null : levels.get(key);
+            String level = levels == null ? null : levels.get(base.toLowerCase(Locale.ROOT));
             int rank = words == null ? -1 : words.rank(base);
             int li = level == null ? -1 : Arrays.asList(Grammar.LEVELS).indexOf(level);
             if (li >= 0 && li <= my) continue;                                       // known at this level
             if (li < 0 && (rank < 0 || rank < KNOWN_RANK[Math.min(my, KNOWN_RANK.length - 1)])) continue;
             if (saved != null && saved.test(base)) continue;
             Item item = new Item(base, level, rank < 0 ? Integer.MAX_VALUE : rank);
-            item.at = m.start();
+            item.at = places.get(i);
             found.put(key, item);
         }
         List<Item> out = new ArrayList<>(found.values());
@@ -124,6 +138,38 @@ final class TextWords {
         });
         return out;
     }
+
+    /** Prefixes that stand alone at the end of a clause (Der Kurs fällt heute aus). */
+    static final java.util.Set<String> PREFIXES = new java.util.HashSet<>(Arrays.asList("ab", "an", "auf", "aus", "bei",
+            "ein", "fest", "fern", "fort", "her", "herein", "heraus", "herunter", "hin", "hinein", "hinaus", "hinunter", "los", "mit",
+            "nach", "nieder", "statt", "teil", "um", "unter", "vor", "vorbei", "weg", "weiter", "wieder", "zu", "zurück", "zusammen"));
+    private static final java.util.Set<String> CLAUSE_ENDS = new java.util.HashSet<>(Arrays.asList("und", "oder", "aber", "denn", "sondern"));
+
+    /** The last word of the clause the word {@code i} is in (before a punctuation mark or und, oder, aber). */
+    private static int clauseEnd(List<String> tokens, int i) {
+        int k = i;
+        while (k + 1 < tokens.size() && Character.isLetter(tokens.get(k + 1).charAt(0)) && !CLAUSE_ENDS.contains(tokens.get(k + 1))) k++;
+        return k;
+    }
+
+    /** "lehnt" with "ab" at the end of its clause → "ablehnen", when that is a known verb; else null. */
+    private String separated(String token, String last) {
+        if (!PREFIXES.contains(last)) return null;
+        String low = token.toLowerCase(Locale.ROOT), v = GermanVerbs.lemma(low);
+        if (v == null || v.startsWith("sich ") || low.startsWith("ge") && !v.startsWith("ge")) return null;
+        // a finite form of the verb, not a word that only looks like one
+        Conjugation c = GermanVerbs.conjugate(v);
+        boolean finite = false;
+        if (c != null) for (String tense : new String[]{"Present", "Simple past"})
+            for (String f : c.tense(tense).forms) if (f.equals(low)) finite = true;
+        // the imperative: Ruf mich an!
+        if (!finite && c != null && (low + "en").equals(v)) finite = true;
+        String whole = last + v;
+        return finite && (headword(whole) || leveled(whole) || words != null && words.known(whole)) ? whole : null;
+    }
+
+    /** Small words of their own that are also spelled like a verb form: bitte is not bitten, gleich not gleichen. */
+    private static final java.util.Set<String> OWN = new java.util.HashSet<>(Arrays.asList("bitte", "gleich", "heiß", "weise", "schlicht"));
 
     /**
      * {@link #base} once per spelling: the start of a sentence matters only for a word with a capital, so
@@ -187,6 +233,7 @@ final class TextWords {
             if (cs != null && !cs.corrected) return cs.word;
             if (!sentenceStart) return null;                                         // a name
         }
+        if (OWN.contains(low)) return low;
         if (GermanVerbs.isKnownForm(low)) {                                        // ging → gehen
             String v = GermanVerbs.lemma(low);
             if (v != null && has(v)) return v;

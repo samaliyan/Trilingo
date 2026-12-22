@@ -155,11 +155,21 @@ public class GrammarLearnTest {
         ok(lessons > 100, "notes for the lessons (" + lessons + ")");
         // matching words
         eq(Arrays.asList("er", "sprecht"), CommonMistake.words("Er sprecht!"), "Latin words, lower case");
-        eq("b sprecht c", CommonMistake.best(Arrays.asList("a", "b sprecht c"), "er spricht", "er sprecht"), "a wrong word given also fits");
-        eq("spricht d", CommonMistake.best(Arrays.asList("b sprecht c", "spricht d"), "er spricht", "er sprecht"),
-                "the right word counts more than the wrong one");
+        String speak = "er sprecht → er spricht, du fahrst → du fährst", the = "Ich sehe der Mann. → Ich sehe den Mann.",
+                order = "Heute ich gehe. → Heute gehe ich.";
+        List<String> notes = Arrays.asList(the, order, speak);
+        eq(speak, CommonMistake.best(notes, "er spricht", "er sprecht"), "the example puts the same verb right");
+        eq(speak, CommonMistake.best(notes, "du fährst", "du fahrst"), "the second of a list");
+        eq(null, CommonMistake.best(notes, "er sprecht", "er spricht"), "not the other way round");
+        eq(null, CommonMistake.best(notes, "ich fahre", "ich fahrst"), "a verb that is only on the wrong side");
+        eq(the, CommonMistake.best(notes, "den", "der"), "a small word: right and wrong as in the example");
+        eq(null, CommonMistake.best(notes, "den", "dem"), "a small word given for another one: not this mistake");
+        eq(null, CommonMistake.best(notes, "der", "die"), "der instead of die is not der instead of den");
+        eq(order, CommonMistake.best(notes, "Morgen komme ich nach Hause.", "Morgen ich komme nach Hause."), "words in another order");
+        eq(null, CommonMistake.best(Arrays.asList(the, speak), "Morgen komme ich nach Hause.", "Morgen ich komme nach Hause."),
+                "no note on word order");
+        eq(null, CommonMistake.best(notes, "Er spricht sehr gut Deutsch.", "Wir wohnen in Köln."), "another sentence (heard) is no such mistake");
         eq(null, CommonMistake.best(Arrays.asList("x y z"), "er spricht", "er sprecht"), "nothing fits");
-        eq("den Mann", CommonMistake.best(Arrays.asList("der Mann", "den Mann"), "den", "der"), "a short word that is the whole difference");
     }
 
     static void guess(Grammar g) {

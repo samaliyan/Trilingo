@@ -390,11 +390,28 @@ final class GrammarProgress {
         State s = lessons.get(id);
         addDay(now);
         if (s != null && s.done && s.next > 0 && now >= s.next && of > 0) {
+            before = new long[]{s.reviewed, s.next, s.stage};
+            beforeId = id;
             s.reviewed = now;
             if (right * 2 >= of) s.stage++;
             s.next = s.stage >= REVIEW_DAYS.length ? 0 : Progress.dueFrom(now, now + REVIEW_DAYS[s.stage] * DAY);
         }
         save();
+    }
+
+    /** The lesson reviewed last ({@link #reviewed}) and its review dates before that. */
+    private String beforeId;
+    private long[] before;
+
+    /** The review of a lesson just counted had one more right answer: counted again from where it was. */
+    void reviewedAfterAll(String id, int right, int of, long now) {
+        State s = lessons.get(id);
+        if (s == null || before == null || !id.equals(beforeId)) return;
+        s.reviewed = before[0];
+        s.next = before[1];
+        s.stage = (int) before[2];
+        before = null;
+        reviewed(id, right, of, now);
     }
 
     // ------------------------------------------------------------------ "My mistakes"
@@ -444,9 +461,28 @@ final class GrammarProgress {
         String q = mistakeKey(question);
         if (q.isEmpty() || correct == null || correct.trim().isEmpty()) return;
         Mistake old = mistake(q);
+        replacedAt = mistakes.indexOf(old);
+        replaced = old;
         if (old != null) mistakes.remove(old);
-        mistakes.add(0, new Mistake(lessonId, q, given == null ? "" : given.trim(), correct.trim(), time));
+        kept = new Mistake(lessonId, q, given == null ? "" : given.trim(), correct.trim(), time);
+        mistakes.add(0, kept);
         while (mistakes.size() > MISTAKES) mistakes.remove(mistakes.size() - 1);
+        save();
+    }
+
+    /** The mistake kept last, and the one of the same question it took the place of (null: none). */
+    private Mistake kept, replaced;
+    private int replacedAt;
+
+    /**
+     * "My order is right too": the mistake just kept for {@code question} was none. It leaves the list, and an
+     * older one of the same question is back at its place.
+     */
+    void rightAfterAll(String question) {
+        if (kept == null || !kept.question.equals(mistakeKey(question)) || !mistakes.remove(kept)) return;
+        kept = null;
+        if (replaced != null) mistakes.add(Math.min(replacedAt, mistakes.size()), replaced);
+        replaced = null;
         save();
     }
 

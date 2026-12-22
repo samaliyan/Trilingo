@@ -47,6 +47,7 @@ public final class GrammarExtrasTest {
         dayKeys();
         streak();
         mistakes();
+        rightAfterAll();
         daily();
         nodes();
         placement();
@@ -75,6 +76,41 @@ public final class GrammarExtrasTest {
         p.recordMistake("de-x", "Ich ___ müde.", "bist", "bin", T0);
         FileStore.flush(5000);
         eq(1, new GrammarProgress(f).mistakes().size(), "a change saved in the background is there after a restart");
+    }
+
+    /** "My order is right too": the mistake just kept goes, an older one of the same question comes back. */
+    static void rightAfterAll() {
+        GrammarProgress p = fresh(UTC);
+        p.recordMistake("de-x", "Q1", "a", "b", T0);
+        p.recordMistake("de-x", "Q2", "old", "b", T0 + 1);
+        p.recordMistake("de-x", "Q3", "a", "b", T0 + 2);
+        p.recordMistake("de-x", "Q2", "new", "b", T0 + 3);
+        p.rightAfterAll("Q1");
+        eq(3, p.mistakeCount(), "not the one kept last: nothing happens");
+        p.rightAfterAll("Q2");
+        eq("Q3 Q2 Q1", p.mistakes().get(0).question + " " + p.mistakes().get(1).question + " " + p.mistakes().get(2).question, "at its old place");
+        eq("old", p.mistakes().get(1).given, "with its old answer");
+        p.rightAfterAll("Q2");
+        eq(3, p.mistakeCount(), "a second time changes nothing");
+        p.recordMistake("de-x", "Q4", "a", "b", T0 + 4);
+        p.rightAfterAll("Q4");
+        eq(null, p.mistake("Q4"), "a new one is gone");
+
+        // the daily review: one of two right moves it on, none does not
+        GrammarProgress.State s = p.state("de-y");
+        s.done = true;
+        s.stage = 1;
+        s.next = T0 + DAY;
+        long next = s.next, now = T0 + 2 * DAY;
+        p.reviewed("de-y", 0, 2, now);
+        eq(1, s.stage, "none right: the same time again");
+        p.reviewedAfterAll("de-y", 1, 2, now);
+        eq(2, s.stage, "one right after all: further");
+        ok(s.next > now && s.next != next, "and due again later");
+        long kept = s.next;
+        p.reviewedAfterAll("de-y", 2, 2, now);
+        eq(2, s.stage, "only once");
+        eq(kept, s.next, "and nothing else changes");
     }
 
     static GrammarProgress fresh(TimeZone tz) {

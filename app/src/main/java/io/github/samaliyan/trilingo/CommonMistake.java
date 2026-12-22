@@ -10,10 +10,9 @@ import java.util.regex.Pattern;
 
 /**
  * The lesson's own "common mistake" note for a wrong answer: of the lesson's paragraphs that start with
- * "اشتباه رایج" / "Common mistake" / "Typischer Fehler" (in the explanation language), the one that best fits
- * the answer: it has the words of the right answer that the wrong one did not have (or the wrong words given),
- * e.g. "er sprecht → er spricht" for "spricht". When none fits, the lesson's first summary line is the reminder
- * instead (and without a summary the first mistake note). Pure Java.
+ * "اشتباه رایج" / "Common mistake" / "Typischer Fehler" (in the explanation language), the one whose example
+ * puts the same thing right, e.g. "er sprecht → er spricht" for "spricht" ({@link #best}). When none is about the
+ * mistake, the lesson's first summary line is the reminder instead. Pure Java.
  */
 final class CommonMistake {
     private CommonMistake() { }
@@ -71,7 +70,7 @@ final class CommonMistake {
 
     /**
      * The note for answering {@code given} where {@code right} was right (either may be empty), in the
-     * explanation language; null when the lesson has neither mistake notes nor a summary.
+     * explanation language; null when no note is about the mistake and the lesson has no summary.
      */
     static Note note(Grammar.Lesson l, Lang explain, String right, String given) {
         if (l == null) return null;
@@ -84,7 +83,7 @@ final class CommonMistake {
             if (first.startsWith("•")) first = first.substring(1).trim();
             return new Note(first, summaryLang(l, explain), true);
         }
-        return notes.isEmpty() ? null : new Note(notes.get(0), bodyLang(l, explain), false);
+        return null;
     }
 
     /** The language {@link Grammar.Lesson#summary} gives its lines in. */
@@ -96,42 +95,99 @@ final class CommonMistake {
         return explain;
     }
 
-    /** The pairs of words one after another ("er geht" → "er geht"; "heute ich gehe" → "heute ich", "ich gehe"). */
+    /** Words that say nothing about what a mistake is about on their own: articles, pronouns, short verbs, prepositions. */
+    private static final Set<String> SMALL = new HashSet<>(java.util.Arrays.asList(("der die das den dem des ein eine einen einem einer "
+            + "eines kein keine keinen keinem keiner ich du er sie es wir ihr mich dich ihn uns euch mir dir ihm ihnen sich mein dein sein "
+            + "ist sind bin bist war hat habe haben hast wird werden und oder aber nicht auch zu in im an am auf mit von für nach bei aus "
+            + "the a an i you he she it we they me him her us them my your his our their is are am was were be been has have had do does did "
+            + "will would and or but not to of in on at for with from by that this").split(" ")));
+
+    /** The pairs of words one after another ("heute ich gehe" → "heute ich", "ich gehe"). */
     private static Set<String> pairs(List<String> w) {
         Set<String> out = new HashSet<>();
         for (int i = 0; i + 1 < w.size(); i++) out.add(w.get(i) + " " + w.get(i + 1));
         return out;
     }
 
+    /** One "wrong → right" of a note: the words only its wrong side has, those only its right side has, and whether only the order differs. */
+    private static final class Fix {
+        final Set<String> wrong, right, wrongPairs, rightPairs;
+        final boolean order;
+
+        Fix(List<String> l, List<String> r) {
+            wrong = new HashSet<>(l);
+            right = new HashSet<>(r);
+            wrongPairs = pairs(l);
+            rightPairs = pairs(r);
+            wrong.removeAll(r);
+            right.removeAll(l);
+            order = l.size() > 1 && l.size() == r.size() && wrong.isEmpty() && right.isEmpty() && !l.equals(r);
+        }
+    }
+
+    /** The "wrong → right" examples of a note. */
+    private static List<Fix> fixes(String note) {
+        List<Fix> out = new ArrayList<>();
+        String[] parts = note.split("→");
+        for (int i = 0; i + 1 < parts.length; i++) {
+            String l = parts[i].trim().replaceAll("[.!?؟]+$", ""), r = parts[i + 1].trim();
+            l = l.substring(Math.max(0, lastEnd(l, "[.:;!?؛؟()/]")));
+            r = r.split("[.:;!?؛؟()/]", 2)[0];
+            // a list (er sprecht → er spricht, du fahrst → …) or a sentence with a comma: what differs least
+            Fix best = null;
+            for (String x : new String[]{l, l.substring(lastEnd(l, "[,،]"))}) for (String y : new String[]{r, r.split("[,،]", 2)[0]}) {
+                Fix f = new Fix(words(x), words(y));
+                if (words(x).isEmpty() || words(y).isEmpty()) continue;
+                if (best == null || f.wrong.size() + f.right.size() < best.wrong.size() + best.right.size()) best = f;
+            }
+            if (best != null) out.add(best);
+        }
+        return out;
+    }
+
+    /** Where the text after the last of {@code marks} starts (0: none). */
+    private static int lastEnd(String s, String marks) {
+        Matcher m = Pattern.compile(marks).matcher(s);
+        int at = 0;
+        while (m.find()) at = m.end();
+        return at;
+    }
+
     /**
-     * Of {@code notes}, the one with the most of the right answer's own words (those not in the wrong answer;
-     * all its words when it differs only in order), a wrong word given counting half, and the pairs of words
-     * one after another that only the right or only the wrong answer has; null when none has any.
-     * Short words (one or two letters) count only when they are the whole difference.
+     * Of {@code notes}, the one about the mistake made: one of its "wrong → right" examples puts right what the
+     * answer had wrong. A word that says something by itself (spricht, gone) has to be on its right side; for a
+     * small word (der, an, is) the one given has to be on its wrong side too; words only in another order need an
+     * example of word order. null when none is about it, and for another sentence altogether (a sentence heard).
      */
     static String best(List<String> notes, String right, String given) {
         List<String> r = words(right), g = words(given);
         Set<String> key = new HashSet<>(r), wrong = new HashSet<>(g);
         key.removeAll(g);
         wrong.removeAll(r);
-        if (key.isEmpty() && wrong.isEmpty()) key.addAll(r);
-        boolean onlyShort = true;
-        for (String k : key) if (k.length() > 2) onlyShort = false;
-        // word pairs: the same words in another order (word order) differ in their pairs
-        Set<String> rightPairs = pairs(r), wrongPairs = pairs(g);
-        Set<String> keyPairs = new HashSet<>(rightPairs), givenPairs = new HashSet<>(wrongPairs);
-        keyPairs.removeAll(wrongPairs);
-        givenPairs.removeAll(rightPairs);
+        boolean order = key.isEmpty() && wrong.isEmpty() && !g.isEmpty() && !r.equals(g);
+        // more than half of a sentence's words are others: not a mistake, another sentence
+        if (r.size() > 3 && !g.isEmpty() && key.size() * 2 > new HashSet<>(r).size()) return null;
         String best = null;
         int top = 0;
         for (String n : notes) {
-            List<String> nw = words(n);
-            Set<String> in = new HashSet<>(nw), inPairs = pairs(nw);
             int score = 0;
-            for (String k : key) if ((onlyShort || k.length() > 2) && in.contains(k)) score += 2;
-            for (String k : wrong) if (k.length() > 2 && in.contains(k)) score += 1;
-            for (String k : keyPairs) if (inPairs.contains(k)) score += 2;
-            for (String k : givenPairs) if (inPairs.contains(k)) score += 2;
+            for (Fix f : fixes(n)) {
+                if (order) {
+                    if (!f.order) continue;
+                    int same = 1;                              // the nearer the example, the better (Heute ich gehe)
+                    for (String x : pairs(g)) if (!pairs(r).contains(x) && f.wrongPairs.contains(x)) same++;
+                    for (String x : pairs(r)) if (!pairs(g).contains(x) && f.rightPairs.contains(x)) same++;
+                    score = Math.max(score, same);
+                    continue;
+                }
+                int k = 0, w = 0, small = 0;
+                for (String x : key) if (f.right.contains(x)) {
+                    if (SMALL.contains(x)) small++;
+                    else k++;
+                }
+                for (String x : wrong) if (f.wrong.contains(x)) w++;
+                if (k > 0 || small > 0 && w > 0) score = Math.max(score, 2 * k + small + 2 * w);
+            }
             if (score > top) {
                 top = score;
                 best = n;

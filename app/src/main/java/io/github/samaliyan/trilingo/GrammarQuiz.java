@@ -28,6 +28,11 @@ final class GrammarQuiz {
     interface Answered {
         /** {@code given}: the learner's answer as text; {@code correct}: the right one. */
         void answered(boolean ok, String given, String correct);
+
+        /** "My order is right too" after a wrong order: counts it as right; null where that is not offered. */
+        default Runnable rightAfterAll() {
+            return null;
+        }
     }
 
     /**
@@ -79,6 +84,18 @@ final class GrammarQuiz {
                 GrammarViews.afterWrong(a, ui, why, q, lesson != null ? lesson : lessonOf(q), given, explain);
             }
             done.answered(ok, given, correct);
+            Runnable mine = ok || q.type != Exercises.Question.ORDER ? null : done.rightAfterAll();
+            if (mine != null) GrammarViews.mineRight(a, ui, why, () -> {
+                mine.run();
+                why.removeAllViews();
+                show(a, ui, result, true, "");
+                View link = b.findViewWithTag("lesson"), built = b.findViewWithTag("order");
+                if (link != null) link.setVisibility(View.GONE);
+                if (built instanceof TextView) {
+                    ((TextView) built).setTextColor(green(ui));
+                    Feel.right(built);
+                }
+            });
         };
         if (q.type == Exercises.Question.ORDER) order(a, ui, b, q, reveal);
         else choice(a, ui, b, q.options, q.answer, reveal);
@@ -293,6 +310,7 @@ final class GrammarQuiz {
         built.setMinHeight(ui.dp(48));
         built.setPadding(ui.dp(12), ui.dp(10), ui.dp(12), ui.dp(10));
         built.setBackground(ui.round(ui.bg, 12));
+        built.setTag("order");
         built.setHint(R.string.order_hint);
         built.setHintTextColor(ui.sub);
         built.setContentDescription(a.getString(R.string.order_desc));

@@ -90,11 +90,11 @@ public final class ReasonFixTest {
                 reason(small.germanMistakes("Ungeachtet der Arbeit gehe ich heute ins Kino.")), "ungeachtet: the genitive");
 
         // the why in the explanation language: the case and the form, in Persian, English and German
-        eq("«Arbeit» مؤنث است (die Arbeit)، اما بعد از «vor» حالت Dativ لازم است و حرف تعریف der می‌شود: vor der Arbeit.",
+        eq("«Arbeit» مؤنث است (die Arbeit)، اما بعد از «vor» حالت Dativ لازم است (Wo? و Wann? با Dativ، Wohin? با Akkusativ) و حرف تعریف der می‌شود: vor der Arbeit.",
                 GrammarWhy.reason("Case: vor der Arbeit (Dativ) – die Arbeit is feminine", Lang.FA), "Persian: vor der Arbeit");
-        eq("“Arbeit” is feminine (die Arbeit), but after “vor” it is in the Dativ, so the article is der: vor der Arbeit.",
+        eq("“Arbeit” is feminine (die Arbeit), but after “vor” it is in the Dativ here (Wo? and Wann?: Dativ, Wohin?: Akkusativ), so the article is der: vor der Arbeit.",
                 GrammarWhy.reason("Case: vor der Arbeit (Dativ) – die Arbeit is feminine", Lang.EN), "English: vor der Arbeit");
-        eq("„Arbeit“ ist feminin (die Arbeit), aber nach „vor“ steht der Dativ und der Artikel ist der: vor der Arbeit.",
+        eq("„Arbeit“ ist feminin (die Arbeit), aber nach „vor“ steht hier der Dativ (Wo? und Wann?: Dativ, Wohin?: Akkusativ) und der Artikel ist der: vor der Arbeit.",
                 GrammarWhy.reason("Case: vor der Arbeit (Dativ) – die Arbeit is feminine", Lang.DE), "German: vor der Arbeit");
         eq("«Frau» مؤنث است (die Frau)، اما در این جمله در حالت Dativ یا Genitiv است و حرف تعریف der می‌شود: der Frau.",
                 GrammarWhy.reason("Case: here der Frau (Dativ or Genitiv) – die Frau is feminine", Lang.FA), "Persian: no preposition");

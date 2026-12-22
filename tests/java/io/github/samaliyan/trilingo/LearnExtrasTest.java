@@ -52,6 +52,16 @@ public class LearnExtrasTest {
         ok(GenderTip.tip("Frühling", "der", Lang.EN, VERBS, null, null).contains("Days, months"), "a season: der");
         ok(GenderTip.tip("Lehrling", "der", Lang.EN, VERBS, null, null).contains("-ling"), "-ling usually der");
         ok(GenderTip.tip("Lehrer", "der", Lang.EN, VERBS, null, null).contains("made from a verb"), "Lehrer from lehren");
+        // the endings that are usually die, their exceptions, and a compound: its last part says more than -e
+        for (String[] w : new String[][]{{"Bäckerei", "-erei"}, {"Polizei", "-ei"}, {"Familie", "-ie"}, {"Musik", "-ik"}, {"Kultur", "-ur"},
+                {"Konferenz", "-enz"}, {"Garage", "-age"}, {"Lampe", "-e"}}) {
+            String tip = GenderTip.tip(w[0], "die", Lang.EN, VERBS, null, null);
+            ok(tip != null && tip.contains(" " + w[1] + " "), w[0] + ": " + tip);
+        }
+        ok(GenderTip.tip("Friseur", "der", Lang.EN, VERBS, null, null).contains("-eur"), "der Friseur is -eur, not -ur");
+        for (String[] w : new String[][]{{"Käse", "der"}, {"Ende", "das"}, {"Knie", "das"}, {"Abitur", "das"}})
+            eq(null, GenderTip.tip(w[0], w[1], Lang.EN, VERBS, null, null), w[0] + ": an exception, no rule");
+        ok(GenderTip.tip("Hausaufgabe", "die", Lang.EN, VERBS, "Aufgabe", "die").contains("die Aufgabe → die Hausaufgabe"), "the last part first");
         eq(null, GenderTip.tip("Computer", "der", Lang.EN, VERBS, null, null), "Computer: no verb, no rule");
         String bitter = GenderTip.tip("Bitter", "der", Lang.EN, VERBS, null, null);
         ok(bitter == null || !bitter.contains("made from a verb"), "der Bitter is not made from bitten: " + bitter);

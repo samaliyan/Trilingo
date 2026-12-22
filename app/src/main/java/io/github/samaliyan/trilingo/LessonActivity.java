@@ -1243,6 +1243,19 @@ public final class LessonActivity extends Activity {
                         CommonMistake.note(lesson, ex, q.type == Exercises.Question.CHOICE || q.type == Exercises.Question.ARTICLE
                                 ? Exercises.spoken(q) : q.right(), null));
                 else GrammarViews.afterWrong(this, ui, f, q, lesson, given, ex);
+                if (q.type == Exercises.Question.ORDER && given != null && qi >= 0 && !finished) GrammarViews.mineRight(this, ui, f, () -> {
+                    if (answers[qi] == '1') return;
+                    answers[qi] = '1';
+                    typed[qi] = null;
+                    progress.rightAfterAll(q.text());
+                    if (!review) progress.at(lesson.id, pos, cards.size(), new String(answers), seed);
+                    View built = f.getParent() instanceof View ? ((View) f.getParent()).findViewWithTag("order") : null;
+                    if (built instanceof TextView) {
+                        ((TextView) built).setTextColor(GrammarViews.green(ui));
+                        Feel.right(built);
+                    }
+                    showFeedback(f, q, translation, true);
+                });
             }
         }
         f.setVisibility(View.VISIBLE);
@@ -1388,6 +1401,7 @@ public final class LessonActivity extends Activity {
         built.setMinHeight(ui.dp(56));
         built.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(12));
         built.setBackground(ui.outline(ui.bg, ui.line, 14));
+        built.setTag("order");
         built.setHint(R.string.order_hint);
         built.setHintTextColor(ui.sub);
         GrammarViews.direction(built, Lang.EN);

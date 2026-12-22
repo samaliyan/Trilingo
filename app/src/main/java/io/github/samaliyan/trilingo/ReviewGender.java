@@ -56,8 +56,10 @@ final class ReviewGender {
         if (gender.equals("m") && GenderTip.isTime(w)) return GenderTip.timesText(persian, with);
         GenderTip.Rule r = GenderTip.rule(w, article, isVerb, isMasculine);
         // the female form keeps its two examples (die Lehrerin, die Ärztin); the others show the card's noun
-        if (r != null && r.article.equals(article)) return r.text(persian, r.kind == GenderTip.FEMALE ? null : with);
-        if (lastPart != null && !lastPart.isEmpty() && !lastPart.equalsIgnoreCase(w))
+        // die Hausaufgabe: its last part (die Aufgabe) says more than "-e is usually die"
+        boolean parts = lastPart != null && !lastPart.isEmpty() && !lastPart.equalsIgnoreCase(w);
+        if (r != null && r.article.equals(article) && !(parts && w.endsWith("e"))) return r.text(persian, r.kind == GenderTip.FEMALE ? null : with);
+        if (parts)
             return GenderTip.compoundText(article, lastPart, w, persian);
         String low = w.toLowerCase(Locale.GERMAN);
         if (exceptions && r != null && r.kind == GenderTip.ENDING) {

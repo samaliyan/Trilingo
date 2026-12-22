@@ -239,4 +239,17 @@ final class GrammarViews {
         }
         return b;
     }
+
+    /**
+     * "My order is right too" under a wrong order: German often allows more than one (Ich gehe heute mit Anna ins
+     * Kino / Ich gehe mit Anna heute ins Kino), and the app knows only the lesson's.
+     */
+    static void mineRight(Activity a, Ui ui, LinearLayout into, Runnable action) {
+        TextView mine = ui.pill(a.getString(R.string.order_mine_right), false);
+        mine.setTag("mine");
+        mine.setOnClickListener(Ui.once(v -> action.run()));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ui.dp(48));
+        lp.topMargin = ui.dp(12);
+        into.addView(mine, lp);
+    }
 }

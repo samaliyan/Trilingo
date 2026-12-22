@@ -809,7 +809,7 @@ public class FeatureTest {
         ok(got.contains("das Haus → Häuser") && got.contains("die Frau → Frauen") && got.contains("der Tisch → Tische"), "items " + got);
         ok(got.stream().noneMatch(x -> x.contains("Leute") || x.contains("Milch") || x.contains("schnell")), "no plural-only, uncountable, adjective");
         eq(1L, got.stream().filter(x -> x.contains(" Haus ")).count(), "each noun once");
-        eq(0, PluralDrill.items(Arrays.asList("Milch"), nouns, null, 9).size() - 1, "without the list, the dictionary plural Milche comes");
+        eq(0, PluralDrill.items(Arrays.asList("Frühling"), nouns, null, 9).size() - 1, "without the list, the dictionary plural Frühlinge comes");
         eq(2, PluralDrill.items(Arrays.asList("Haus", "Frau", "Tisch"), nouns, used, 2).size(), "max");
         // the levels' lists are in small letters: a noun in them is asked as the word list writes it, a verb is not
         List<String> small = new ArrayList<>();

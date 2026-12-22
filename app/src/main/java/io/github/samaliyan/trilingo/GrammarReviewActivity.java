@@ -129,20 +129,33 @@ public final class GrammarReviewActivity extends Activity {
         TextView next = ui.pill(getString(at + 1 < questions.size() ? R.string.gx_next : R.string.gx_finish), true);
         next.setVisibility(View.GONE);
         LinearLayout card = GrammarQuiz.card(this, ui, q, getString(R.string.gx_question_of, at + 1, questions.size()), l, explain,
-                (ok, given, correct) -> {
-                    long now = System.currentTimeMillis();
-                    if (ok) right++;
-                    else progress.recordMistake(owner, GrammarQuiz.questionText(q), given, correct, now);
-                    int[] s = perLesson.get(owner);
-                    if (s != null) {
-                        s[0]--;
-                        s[2]++;
-                        if (ok) s[1]++;
-                        if (s[0] == 0) progress.reviewed(owner, s[1], s[2], now);
-                        else progress.active(now);
+                new GrammarQuiz.Answered() {
+                    @Override public void answered(boolean ok, String given, String correct) {
+                        long now = System.currentTimeMillis();
+                        if (ok) right++;
+                        else progress.recordMistake(owner, GrammarQuiz.questionText(q), given, correct, now);
+                        int[] s = perLesson.get(owner);
+                        if (s != null) {
+                            s[0]--;
+                            s[2]++;
+                            if (ok) s[1]++;
+                            if (s[0] == 0) progress.reviewed(owner, s[1], s[2], now);
+                            else progress.active(now);
+                        }
+                        next.setVisibility(View.VISIBLE);
+                        page.scroll.post(() -> page.scroll.smoothScrollTo(0, Math.max(0, next.getBottom() + ui.dp(16) - page.scroll.getHeight())));
                     }
-                    next.setVisibility(View.VISIBLE);
-                    page.scroll.post(() -> page.scroll.smoothScrollTo(0, Math.max(0, next.getBottom() + ui.dp(16) - page.scroll.getHeight())));
+
+                    @Override public Runnable rightAfterAll() {
+                        return () -> {
+                            right++;
+                            progress.rightAfterAll(GrammarQuiz.questionText(q));
+                            int[] s = perLesson.get(owner);
+                            if (s == null) return;
+                            s[1]++;
+                            if (s[0] == 0) progress.reviewedAfterAll(owner, s[1], s[2], System.currentTimeMillis());
+                        };
+                    }
                 });
         c.addView(card, Page.full(0, ui.dp(14)));
         Feel.appear(card);

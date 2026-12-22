@@ -699,6 +699,22 @@ public final class LearnTest {
         List<String[]> dm = ex.germanMistakes("Der Hund spielt im Garten.");
         ok(contains(dm, "Die Hund spielt im Garten.") || contains(dm, "Das Hund spielt im Garten."), "wrong article: " + str(dm));
         ok(contains(dm, "Der Hund im Garten spielt."), "verb not second: " + str(dm));
+        for (String[] m : ex.germanMistakes("Er hat einen kleinen Hund.")) ok(!m[0].startsWith("Er habe"), "er habe is right (Konjunktiv I): " + m[0]);
+        for (String[] m : ex.germanMistakes("Er geht nach Hause.")) ok(!m[0].startsWith("Er gehe "), "er gehe too: " + m[0]);
+        for (String s : new String[]{"Turn left at the traffic lights.", "It's a bit cheaper.", "The thought was nice."})
+            for (String[] m : ex.englishMistakes(s)) ok(!m[0].matches(".*(leaved|bited|thinked).*"), "a noun or adverb is no past form: " + m[0]);
+        ok(contains(ex.englishMistakes("She left the house early."), "She leaved the house early."), "after its subject it is the verb");
+        ok(ex.tableQuestions(g.get("en-word-order")).isEmpty(), "a table of sentence patterns asks nothing");
+        for (int i = 0; i < 400; i++) {
+            Exercises.Question q = ex.auxQuestion("de-perfekt");
+            if (q != null) ok(!q.explain.matches(".*(gezogen|gebrochen|gefolgt|getreten|getanzt).*"), "haben or sein, both are right: " + q.explain);
+        }
+        // the whole separable verb, and whose it is
+        for (Grammar.Lesson l : g.of(Lang.DE)) for (Exercises.Question q : ex.typeQuestions(l)) {
+            if (q.prompt.contains(" fern.")) ok(!q.prompt.endsWith("(sehen)"), "fernsehen, not sehen: " + q.prompt);
+            if (q.options.get(0).matches("(?i)ihre|eure|deine|dich|euch|Ihnen")) ok(q.prompt.endsWith(")"), "whose or whom: " + q.prompt);
+            ok(!q.options.get(0).matches("sie|Sie|er|es"), "sie or Sie cannot be known: " + q.prompt);
+        }
         dm = ex.germanMistakes("Ich bin müde.");
         ok(contains(dm, "Ich bist müde.") || contains(dm, "Ich ist müde."), "wrong person: " + str(dm));
         dm = ex.germanMistakes("Sie kommt nicht, obwohl sie Zeit hat.");
@@ -831,6 +847,16 @@ public final class LearnTest {
         eq(Arrays.asList("I'm", "I am"), Exercises.variants("I'm", Lang.EN), "I'm");
         eq(Arrays.asList("It's been raining"), Exercises.variants("It's been raining", Lang.EN).subList(0, 1), "it's been");
         ok(!Exercises.variants("It's been raining", Lang.EN).contains("It is been raining"), "it's been is not it is been");
+        eq(Arrays.asList("It's been raining", "It has been raining"), Exercises.variants("It's been raining", Lang.EN), "it has been");
+        eq(Arrays.asList("I'd like to", "I would like to"), Exercises.variants("I'd like to", Lang.EN), "I would like");
+        eq(Arrays.asList("We'd better", "We had better"), Exercises.variants("We'd better", Lang.EN), "we had better");
+        eq(Arrays.asList("She's finished", "She is finished", "She has finished"), Exercises.variants("She's finished", Lang.EN), "is or has");
+        eq(Arrays.asList("He's tall", "He is tall"), Exercises.variants("He's tall", Lang.EN), "never: he has tall");
+        eq(Arrays.asList("I'd never seen", "I had never seen"), Exercises.variants("I'd never seen", Lang.EN), "had");
+        eq(Arrays.asList("the dog's"), Exercises.variants("the dog's", Lang.EN), "a genitive is no short form");
+        eq(Arrays.asList("is not allowed", "isn't allowed"), Exercises.variants("is not allowed", Lang.EN), "the short form of a long one");
+        eq(Arrays.asList("I am not tired", "I'm not tired"), Exercises.variants("I am not tired", Lang.EN), "I'm");
+        eq(Arrays.asList("Yes, I am"), Exercises.variants("Yes, I am", Lang.EN), "not at the end");
         eq(Arrays.asList("can't", "cannot"), Exercises.variants("can't", Lang.EN), "can't");
         eq(Arrays.asList("Hast"), Exercises.variants("Hast", Lang.DE), "German: the answer only");
         Exercises.Question cq = new Exercises.Question(Exercises.Question.TYPE, "She ___ coffee.", "", Exercises.variants("doesn't drink", Lang.EN), 0, "", null);
