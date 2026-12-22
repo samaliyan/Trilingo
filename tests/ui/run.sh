@@ -2277,7 +2277,12 @@ for q in $(seq 1 10); do
     say) tap "I don't know" "^I don't know – show me$" ;;
     *) if [ -n "$P" ]; then adb shell input tap $P; sleep 0.8; else fail "quiz question $q ($K): no choice to tap"; fi ;;
   esac
-  [ "$K" = type ] || expect "the answer judged" '^(Right!|Right – heard .*|Not quite: .*)$'
+  if [ "$K" != type ]; then
+    JUDGED='^(Right!|Right – heard .*|Not quite: .*)$'
+    # not judged: a picture of what is there (question 10 once, API 26, not understood)
+    [ -n "$(nfind "" "$JUDGED")" ] || shot "26q_quiz_${K}_not_judged" 1
+    expect "the answer judged" "$JUDGED"
+  fi
   [ "$K" = plural ] && expect "the plural's rule" '.*(Most|Many|Masculine|Loan words|no change|no ending|irregular|بیشتر|بسیاری|بدون|واژه|جمع بی).*'
   [ "$NEWKIND" = 1 ] && shot "26q_quiz_${K}_answered" 0.5
   scroll_to "Next" "^Next$" quiet
@@ -2318,6 +2323,7 @@ if keyboard_up 1; then back; fi
 # the word woher may come first: the questions are further down
 scroll_to "found: a question" "^Woher .*\?(\n.*)?$"
 shot 26t_search_question 0.5
+scroll_top       # 2.02: the notes come before the questions, so the field is above the screen now
 clear_field
 # a word group by its English name, before its words; a tap opens the Lektion's words at the group
 tap "search the book" "^Search the book: a word, a question, a subject$"
@@ -2357,6 +2363,7 @@ expect "the note, not ticked yet" ".*um halb neun.*not ticked yet$"
 shot 26x_note_of_um 0.5
 back
 sleep 1
+scroll_top
 clear_field
 sleep 1
 wait_for "the list again" "^Everything in one place$" 5
