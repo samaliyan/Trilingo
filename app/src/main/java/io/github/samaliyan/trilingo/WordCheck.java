@@ -56,9 +56,9 @@ final class WordCheck {
         // (a vulgar answer is junk even then: kumm is "defined" in German, and translated cum)
         if (!listed) return (!first.defined() || rudeAnswer(first, q)) && !madeVerb(q, de);
         // listed only far down, typed small, and the answer is just its sound (isch → Ish · ایش); a rare word the
-        // service explains is one (quokka)
-        return !first.defined() && Character.isLowerCase(q.charAt(0)) && !common(en, q) && !common(de, q)
-                && onlySound(first, q, en, de);
+        // service explains is one (quokka), and so is an English one (festivals: German "Festivals")
+        return !first.defined() && Character.isLowerCase(q.charAt(0)) && !Spelling.known(en, q) && !common(de, q)
+                && !madeVerb(q, de) && onlySound(first, q, en, de);
     }
 
     /** A vulgar English or German answer for a word that is none itself. */
